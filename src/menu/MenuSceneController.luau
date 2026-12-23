@@ -711,6 +711,18 @@ function MenuSceneController.setBoardArtVisible(self: MenuSceneController, visib
 	return true
 end
 
+-- Hide/show only the 3D wordmark + emblem (map/frame stay visible). Voyage
+-- pages use the full opening for their own header/buttons.
+function MenuSceneController.setBoardLogoVisible(self: MenuSceneController, visible: boolean): boolean
+	if self.destroyed then
+		return false
+	end
+	if type(self.scene.setBoardLogoVisible) == "function" then
+		self.scene.setBoardLogoVisible(visible)
+	end
+	return true
+end
+
 function MenuSceneController.setReducedMotion(self: MenuSceneController, enabled: boolean)
 	if self.destroyed then
 		return

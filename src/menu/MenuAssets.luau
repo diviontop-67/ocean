@@ -5,7 +5,7 @@ return {
 	menu = {
 		menu_button_divider = "rbxassetid://111503309309725",
 		menu_button_selection = "rbxassetid://139625767560010",
-		menu_cartography = "rbxassetid://135588941066844",
+		menu_cartography = "rbxassetid://81155819258125",
 		menu_closeup_bg = "rbxassetid://138968854402058",
 		menu_compass_marker = "rbxassetid://126786761400103",
 		menu_emblem = "rbxassetid://81349252620332",
@@ -13,7 +13,7 @@ return {
 		menu_loading_seal = "rbxassetid://74440546210977",
 		menu_logo = "rbxassetid://108440394645802",
 		menu_panel_paper = "rbxassetid://84396112027140",
-		menu_parchment_base = "rbxassetid://137376814251987",
+		menu_parchment_base = "rbxassetid://113909596710343",
 		menu_route_line = "rbxassetid://96387652287381",
 		menu_vignette = "rbxassetid://127939668536484",
 		ui_border_bar_bottom = "rbxassetid://124048221396969",

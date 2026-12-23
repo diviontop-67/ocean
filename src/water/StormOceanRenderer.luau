@@ -34,6 +34,45 @@ local Workspace = game:GetService("Workspace")
 local OceanRenderer = {}
 OceanRenderer.__index = OceanRenderer
 
+local REGION_FALLBACK_POSITION = Vector3.new(-420, 0, 270)
+local REGION_FALLBACK_LOOK = Vector3.new(0, 0, -1)
+local REGION_TRANSITION_LENGTH = 20.0
+local REGION_CAVE_WATER_Y = 0.0
+
+local function resolveSamplerModule(options)
+	if options ~= nil and options.waterSurfaceSampler ~= nil then
+		return options.waterSurfaceSampler
+	end
+	if script ~= nil and script.Parent ~= nil then
+		local ok, mod = pcall(function()
+			return require(script.Parent:WaitForChild("WaterSurfaceSampler", 2))
+		end)
+		if ok and type(mod) == "table" then
+			return mod
+		end
+	end
+	return nil
+end
+
+local function ensureRevealVisualFolder()
+	if Workspace == nil then
+		return nil
+	end
+	local reveal = Workspace:FindFirstChild("WorldRevealVisuals")
+	if reveal == nil then
+		reveal = Instance.new("Folder")
+		reveal.Name = "WorldRevealVisuals"
+		reveal.Parent = Workspace
+	end
+	local exterior = reveal:FindFirstChild("ExteriorOceanVisual")
+	if exterior == nil then
+		exterior = Instance.new("Folder")
+		exterior.Name = "ExteriorOceanVisual"
+		exterior.Parent = reveal
+	end
+	return exterior
+end
+
 local GEO_CHUNKS = 4
 local SHADE_SLICES = 8
 local FRAME_BUDGET_SHARE = 0.45
@@ -253,6 +292,15 @@ function OceanRenderer.new(OceanWaves, config, options)
 	self.Running = false
 	self.FrameCounter = 0
 	self.Mobile = options.mobile == true
+	self.WaterSurfaceSampler = resolveSamplerModule(options)
+	self.Region = {
+		Position = REGION_FALLBACK_POSITION,
+		Look = REGION_FALLBACK_LOOK,
+		Transition = tonumber(config.RegionTransitionLength) or REGION_TRANSITION_LENGTH,
+		CaveWaterY = tonumber(config.RegionCaveWaterY) or REGION_CAVE_WATER_Y,
+		FromPart = false,
+	}
+	self.VisualFolder = nil
 	self.LastUpdateMs = 0
 	self.SmoothedUpdateMs = 0
 	self.SmoothedFps = 60
@@ -318,6 +366,155 @@ function OceanRenderer:getWaveSet()
 	return nil
 end
 
+-- Folder under Workspace.WorldRevealVisuals.ExteriorOceanVisual so
+-- WorldRevealClient can hide the ocean via LocalTransparencyModifier.
+function OceanRenderer:getVisualFolder()
+	return self.VisualFolder or self.Folder
+end
+
+-- Re-read the waterfall gate plane when present; fall back to contract
+-- constants.  Returns true when the gate position/direction changed.
+function OceanRenderer:_refreshRegionGate()
+	local regionCfg = self.Config.OceanRegion
+	local pos = if regionCfg ~= nil and regionCfg.GatePosition ~= nil then regionCfg.GatePosition else REGION_FALLBACK_POSITION
+	local look = if regionCfg ~= nil and regionCfg.GateLook ~= nil then regionCfg.GateLook else REGION_FALLBACK_LOOK
+	local fromPart = false
+	if Workspace ~= nil then
+		local ok, part = pcall(function()
+			local intro = Workspace:FindFirstChild("IntroSequence")
+			if intro == nil then
+				return nil
+			end
+			local wf = intro:FindFirstChild("WaterfallSystem")
+			if wf == nil then
+				return nil
+			end
+			return wf:FindFirstChild("WaterfallGatePlane")
+		end)
+		if ok and part ~= nil and type(part.IsA) == "function" and part:IsA("BasePart") then
+			pos = part.Position
+			local lv = part.CFrame.LookVector
+			if lv.Magnitude > 1.0e-6 then
+				look = lv.Unit
+			end
+			fromPart = true
+		end
+	end
+	local transition = tonumber(self.Config.RegionTransitionLength)
+		or (if regionCfg ~= nil then tonumber(regionCfg.TransitionLength) else nil)
+		or REGION_TRANSITION_LENGTH
+	local caveY = tonumber(self.Config.RegionCaveWaterY)
+		or (if regionCfg ~= nil then tonumber(regionCfg.CaveWaterY) else nil)
+		or REGION_CAVE_WATER_Y
+	local old = self.Region
+	local changed = old == nil
+		or old.FromPart ~= fromPart
+		or old.Transition ~= transition
+		or old.CaveWaterY ~= caveY
+		or (old.Position - pos).Magnitude > 1.0e-4
+		or (old.Look - look).Magnitude > 1.0e-5
+	if changed then
+		self.Region = {
+			Position = pos,
+			Look = look,
+			Transition = transition,
+			CaveWaterY = caveY,
+			FromPart = fromPart,
+		}
+	end
+	return changed
+end
+
+-- Pure region alpha at world XZ; uses the shared WaterSurfaceSampler formula.
+function OceanRenderer:_regionBlendAt(wx, wz)
+	local r = self.Region
+	local sampler = self.WaterSurfaceSampler
+	if sampler ~= nil and type(sampler.computeRegionBlend) == "function" then
+		return sampler.computeRegionBlend(Vector3.new(wx, 0, wz), r.Position, r.Look, r.Transition)
+	end
+	local dx = wx - r.Position.X
+	local dy = 0 - r.Position.Y
+	local dz = wz - r.Position.Z
+	local distance = dx * r.Look.X + dy * r.Look.Y + dz * r.Look.Z
+	return smooth01(distance / math.max(r.Transition, 1.0e-4))
+end
+
+-- Precompute per-vertex region alpha for a LOD.  Called on build, recenter
+-- and preset changes, never per frame; the geometry loop only multiplies by
+-- the cached array (0/1 fast paths skip the multiply).
+function OceanRenderer:_refreshRegionBlend(lod)
+	local n = lod.vertCount
+	local blend = lod.regionBlend
+	if blend == nil then
+		blend = table.create(n, 1)
+		lod.regionBlend = blend
+	end
+	local ox, oz = lod.originX, lod.originZ
+	local baseX, baseZ = lod.baseX, lod.baseZ
+	local r = self.Region
+	local half = lod.half or 0
+	local transition = math.max(r.Transition, 1.0e-4)
+
+	-- Bounding-box early-out: if the whole grid lies beyond the transition
+	-- band (or entirely inside the cave) skip the per-vertex blend loop.
+	local minProj, maxProj = math.huge, -math.huge
+	for ci = 1, 4 do
+		local wx = ox + (if ci == 1 or ci == 3 then -half else half)
+		local wz = oz + (if ci <= 2 then -half else half)
+		local proj = (wx - r.Position.X) * r.Look.X
+			+ (0 - r.Position.Y) * r.Look.Y
+			+ (wz - r.Position.Z) * r.Look.Z
+		if proj < minProj then minProj = proj end
+		if proj > maxProj then maxProj = proj end
+	end
+	if minProj >= transition then
+		table.fill(blend, 1.0)
+		lod.regionAffected = false
+		if lod.geoChunks ~= nil then
+			for ci = 1, #lod.geoChunks do
+				lod.geoChunks[ci].regionAffected = false
+			end
+		end
+		return
+	end
+	if maxProj <= 0.0 then
+		table.fill(blend, 0.0)
+		lod.regionAffected = true
+		if lod.geoChunks ~= nil then
+			for ci = 1, #lod.geoChunks do
+				lod.geoChunks[ci].regionAffected = true
+			end
+		end
+		return
+	end
+
+	local affected = false
+	for j = 1, n do
+		local a = self:_regionBlendAt(ox + baseX[j], oz + baseZ[j])
+		blend[j] = a
+		if a < 1.0 then
+			affected = true
+		end
+	end
+	lod.regionAffected = affected
+
+	-- Per-chunk early-out for the geometry inner loop (chunks are contiguous
+	-- vertex ranges; chunks fully outside the transition band skip the blend).
+	if lod.geoChunks ~= nil then
+		for ci = 1, #lod.geoChunks do
+			local chunk = lod.geoChunks[ci]
+			local any = false
+			for j = chunk.start, chunk.stop do
+				if blend[j] < 1.0 then
+					any = true
+					break
+				end
+			end
+			chunk.regionAffected = any
+		end
+	end
+end
+
 -- Publish multi-scale spectrum metadata for Studio QA (own folder + PoolDebug).
 function OceanRenderer:_publishWaveStats()
 	local near = self.LODs[1]
@@ -343,10 +540,27 @@ function OceanRenderer:_publishWaveStats()
 			rareNext = value
 		end
 	end
+	local waveTimeScale = if ws.config ~= nil then (ws.config.timeScale or 1) else 1
+	local waveComponentCount = if ws.waveCount ~= nil then ws.waveCount else #(ws._waves or {})
+	local dominantOmega = 0
+	local dominantAmp = -1
+	local wavesList = ws._waves or {}
+	for i = 1, #wavesList do
+		local w = wavesList[i]
+		local amp = w.amplitude or 0
+		if amp > dominantAmp then
+			dominantAmp = amp
+			dominantOmega = w.angularFrequency or 0
+		end
+	end
+	local wavePeriodDominant = if dominantOmega > 1.0e-6 then (2.0 * math.pi / dominantOmega) else 0
 	local targets = { self.Folder, Workspace:FindFirstChild("PoolDebug") }
 	for i = 1, #targets do
 		local inst = targets[i]
 		if inst ~= nil then
+			inst:SetAttribute("WaveTimeScale", waveTimeScale)
+			inst:SetAttribute("WavePeriodDominant", wavePeriodDominant)
+			inst:SetAttribute("WaveComponentCount", waveComponentCount)
 			inst:SetAttribute("WaveClasses", classText)
 			inst:SetAttribute("WaveSmall", small)
 			inst:SetAttribute("WaveMedium", medium)
@@ -429,6 +643,7 @@ function OceanRenderer:_syncSeaState(lod, time, force)
 end
 
 function OceanRenderer:_refreshStatic(lod)
+	self:_refreshRegionBlend(lod)
 	local n = lod.vertCount
 	local ox, oz = lod.originX, lod.originZ
 	local baseX, baseZ = lod.baseX, lod.baseZ
@@ -537,6 +752,7 @@ function OceanRenderer:_buildLOD(spec, folder)
 	local cacheNZ = table.create(vertCount, 0)
 	local shoreDepth = table.create(vertCount, 1000)
 	local shoreInfluence = table.create(vertCount, false)
+	local regionBlend = table.create(vertCount, 1)
 	local nbL = table.create(vertCount, 1)
 	local nbR = table.create(vertCount, 1)
 	local nbD = table.create(vertCount, 1)
@@ -628,6 +844,8 @@ function OceanRenderer:_buildLOD(spec, folder)
 		cacheNZ = cacheNZ,
 		shoreDepth = shoreDepth,
 		shoreInfluence = shoreInfluence,
+		regionBlend = regionBlend,
+		regionAffected = false,
 		nbL = nbL,
 		nbR = nbR,
 		nbD = nbD,
@@ -657,6 +875,7 @@ function OceanRenderer:_buildLOD(spec, folder)
 	}
 	prepareWaveArrays(OceanWaves, lod, waves, spec.filterWavelength)
 	rebuildWaveArrayLayout(lod)
+	self:_refreshRegionBlend(lod)
 
 	local scratch = OceanWaves.newSampleTable()
 	local keyX, keyY, keyZ = self.KeyX, self.KeyY, self.KeyZ
@@ -667,9 +886,10 @@ function OceanRenderer:_buildLOD(spec, folder)
 		local wx = originX + baseX[j]
 		local wz = originZ + baseZ[j]
 		OceanWaves.sampleInto(scratch, waves, wx, wz, 0)
-		local dispX = scratch.x - wx
-		local dispZ = scratch.z - wz
-		local y = scratch.y
+		local regionAlpha = regionBlend[j]
+		local dispX = (scratch.x - wx) * regionAlpha
+		local dispZ = (scratch.z - wz) * regionAlpha
+		local y = scratch.y * regionAlpha
 		positions[j] = Vector3.new(baseX[j] + dispX, y + spec.lift, baseZ[j] + dispZ)
 		local n = scratch.normal
 		normals[j] = n
@@ -949,6 +1169,20 @@ function OceanRenderer:_evalGeometryChunk(lod, chunk)
 			stageY[j] = scratch.y
 		end
 	end
+
+	-- Cave/ocean spatial transition: scale the entire Gerstner displacement
+	-- by the shared region alpha (0 inside the cave -> flat y=0, 1 outside).
+	local blend = lod.regionBlend
+	if lod.regionAffected and chunk.regionAffected ~= false and blend ~= nil then
+		for j = startJ, stopJ do
+			local alpha = blend[j]
+			if alpha < 1.0 then
+				stageDX[j] *= alpha
+				stageDZ[j] *= alpha
+				stageY[j] *= alpha
+			end
+		end
+	end
 end
 
 function OceanRenderer:_commitSnapshot(lod)
@@ -966,6 +1200,7 @@ function OceanRenderer:_commitSnapshot(lod)
 	local srcThresh, srcFalloff = lod.sourceFoamThreshold, lod.sourceFoamFalloff
 	local foamBoost = self.FoamBoost * (self.StateFoam or 1.0)
 	local debugFoam = self.DebugFoam and self.DebugFoamField ~= false
+	local blend = lod.regionBlend
 	local evalTime = lod.snapshotTime
 	local elapsed = evalTime - lod.lastCommitTime
 	if lod.lastCommitTime <= 0 or elapsed <= 0 or elapsed > 0.6 then
@@ -997,6 +1232,7 @@ function OceanRenderer:_commitSnapshot(lod)
 		cNX[j], cNY[j], cNZ[j] = nx, ny, nz
 
 		if debugFoam then
+			local alpha = if blend ~= nil then blend[j] else 1.0
 			local src = 0.0
 			if jac < srcThresh then
 				local ft = (srcThresh - jac) * invFalloff
@@ -1015,9 +1251,10 @@ function OceanRenderer:_commitSnapshot(lod)
 				local cs = ct * st * 0.87
 				if cs > src then src = cs end
 			end
-			local f = foam[j] * decay
-			local boosted = src * foamBoost
+			local f = foam[j] * decay * alpha
+			local boosted = src * foamBoost * alpha
 			if boosted > f then f = boosted end
+			if alpha <= 0.0 then f = 0.0 end
 			if f > 1 then f = 1 end
 			foam[j] = f
 			foamSum += f
@@ -1072,6 +1309,7 @@ function OceanRenderer:_updateShadingSlice(lod, slice, time, camPos, targetColor
 	local cDX, cDZ, cY = lod.cacheDX, lod.cacheDZ, lod.cacheY
 	local cNX, cNY, cNZ = lod.cacheNX, lod.cacheNY, lod.cacheNZ
 	local foam = lod.foam
+	local regionBlend = lod.regionBlend
 	local colors = targetColors or slice.colors
 	local baseOffset = targetOffset or 0
 	local wobble, foamNoise = lod.wobble, lod.foamNoise
@@ -1117,13 +1355,14 @@ function OceanRenderer:_updateShadingSlice(lod, slice, time, camPos, targetColor
 		local f = if debugFoam then foam[j] else 0.0
 		local wx = ox + lx + dispX
 		local wz = oz + lz + dispZ
+		local regionAlpha = if regionBlend ~= nil then regionBlend[j] else 1.0
 
 		local wa1 = wx * wDX + wz * wDZ
 		local wc2 = wx * c2x + wz * c2z
 		local wc3 = wx * c3x + wz * c3z
-		local m1 = sin(wa1 * 0.34 - animT * 2.1)
-		local m2 = sin(wc2 * 0.57 + animT * 2.9 + 1.3)
-		local m3 = sin(wc3 * 0.64 - animT * 3.5 + 4.2)
+		local m1 = sin(wa1 * 0.34 - animT * 2.1) * regionAlpha
+		local m2 = sin(wc2 * 0.57 + animT * 2.9 + 1.3) * regionAlpha
+		local m3 = sin(wc3 * 0.64 - animT * 3.5 + 4.2) * regionAlpha
 		local nux = ux - wDX * m1 * 0.060 - c2x * m2 * 0.045 - c3x * m3 * 0.026
 		local nuz = uz - wDZ * m1 * 0.060 - c2z * m2 * 0.045 - c3z * m3 * 0.026
 		local nuy = uy
@@ -1134,7 +1373,7 @@ function OceanRenderer:_updateShadingSlice(lod, slice, time, camPos, targetColor
 		local ndl = nux * kx + nuy * ky + nuz * kz
 		local light = clamp01(ndl * 0.85 + 0.12)
 		local chop = m1 * 0.026 + m2 * 0.018 + m3 * 0.010
-		local t = 0.16 + 0.62 * hn + 0.32 * (light - 0.55) + wobble[j] + detail[j] + chop
+		local t = 0.16 + 0.62 * hn + 0.32 * (light - 0.55) + (wobble[j] + detail[j]) * regionAlpha + chop
 		if t < 0 then t = 0 elseif t > 1 then t = 1 end
 		local color = rampLUT[1 + floor(t * 255)]
 
@@ -1209,6 +1448,15 @@ function OceanRenderer:update(dt)
 	end
 	debug.profilebegin("StormOcean.Update")
 	self.FrameCounter += 1
+	-- The gate plane may stream in after the renderer starts; re-read it
+	-- occasionally and rebuild the cached per-vertex region alpha if moved.
+	if self.FrameCounter % 60 == 0 or self.FrameCounter == 1 then
+		if self:_refreshRegionGate() then
+			for i = 1, #self.LODs do
+				self:_refreshRegionBlend(self.LODs[i])
+			end
+		end
+	end
 	if dt > 0 then
 		self.SmoothedFps = self.SmoothedFps * 0.92 + (1 / dt) * 0.08
 	end
@@ -1338,9 +1586,12 @@ function OceanRenderer:start()
 	end
 	self.Running = true
 	self.DisplayEpoch = Workspace:GetServerTimeNow()
+	self:_refreshRegionGate()
+	local exteriorFolder = ensureRevealVisualFolder()
+	self.VisualFolder = exteriorFolder
 	local folder = Instance.new("Folder")
 	folder.Name = "StormOceanClient"
-	folder.Parent = Workspace
+	folder.Parent = exteriorFolder or Workspace
 	self.Folder = folder
 	local cam = Workspace.CurrentCamera
 	local camPos = if cam ~= nil then cam.CFrame.Position else Vector3.zero
@@ -1386,6 +1637,7 @@ function OceanRenderer:stop()
 		self.Folder:Destroy()
 		self.Folder = nil
 	end
+	self.VisualFolder = nil
 end
 
 function OceanRenderer:getPreset()
@@ -1499,7 +1751,8 @@ function OceanRenderer:verifySampler(samples)
 			dispZ += pk.hdz[i] * e * cos(th)
 			y += pk.amp[i] * e * sin(th)
 		end
-		local pe = sqrt((lx + dispX - refX) ^ 2 + (y - refY) ^ 2 + (lz + dispZ - refZ) ^ 2)
+		local regionAlpha = self:_regionBlendAt(wx, wz)
+		local pe = sqrt((lx + dispX * regionAlpha - refX) ^ 2 + (y * regionAlpha - refY) ^ 2 + (lz + dispZ * regionAlpha - refZ) ^ 2)
 		if pe > maxPosErr then maxPosErr = pe end
 	end
 	return {

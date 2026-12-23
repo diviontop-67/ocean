@@ -111,6 +111,14 @@ local StormOceanConfig = {
 	WavePreset = "stormy",
 	SteepnessBudget = 0.68,
 	TimeScale = 1.0,
+	-- Cave/waterfall still-pool -> ocean transition fallback constants (the
+	-- live WaterfallGatePlane Part overrides GatePosition/GateLook when present).
+	OceanRegion = {
+		GatePosition = Vector3.new(-420, 0, 270),
+		GateLook = Vector3.new(0, 0, -1),
+		TransitionLength = 20,
+		CaveWaterY = 0,
+	},
 	-- Sea-state system defaults (SeaStateController; WeatherDirector calls it).
 	SeaState = {
 		DefaultState = "VeryRough",
@@ -167,7 +175,7 @@ local StormOceanConfig = {
 	-- preserved as metadata; layers drive sea-state amplitude/steepness scaling.
 	Spectrum = {
 		TargetHs = 18,
-		PeakWavelength = 85,
+		PeakWavelength = 250,
 		SteepnessBudget = 0.68,
 		ClassWeights = { small = 0.38, medium = 0.30, big = 0.20, huge = 0.12 },
 		LayerProfileKeys = {
@@ -203,17 +211,26 @@ local StormOceanConfig = {
 		-- Stable deliberate component bank.  NominalAmplitude is the reference
 		-- amplitude before the VeryRough layer multipliers; StormWaveSet rescales
 		-- each preset so the calibrated VeryRough spectrum matches targetHs.
+		-- 38.11 liveliness retune (g = 35.0357, T = sqrt(2*pi*lambda/g)):
+		--   LongSwell  hugeA 250 (6.70 s) longB 205 (6.06 s) longA 175 (5.60 s)
+		--   CrossSwell crossA 120 (4.64 s) crossB 100 (4.23 s)
+		--   WindSea    windA 64 (3.39 s) windB 48 (2.93 s)
+		--   ShortChop  chopA 26 (2.16 s) chopB 22 (1.99 s)
+		--   MicroDetail microA 14 (1.59 s) - tiny amplitude, normal map carries detail
+		-- Mid-frequency (cross + wind sea) nominal amplitudes are raised ~10-15%
+		-- vs the previous bank so the same calibrated Hs feels more alive without
+		-- changing the long-swell dominance or the foldover budget.
 		ComponentBank = {
-			{ Key = "microA", Layer = "MicroDetail", Class = "small", Wavelength = 13.2, DirectionOffsetDeg = 38, Phase = 0.7, NominalAmplitude = 1.14 },
-			{ Key = "chopA", Layer = "ShortChop", Class = "small", Wavelength = 18.6, DirectionOffsetDeg = -18, Phase = 2.1, NominalAmplitude = 3.04 },
-			{ Key = "chopB", Layer = "ShortChop", Class = "small", Wavelength = 23.4, DirectionOffsetDeg = 24, Phase = 4.4, NominalAmplitude = 1.96 },
-			{ Key = "windA", Layer = "WindSea", Class = "medium", Wavelength = 33.5, DirectionOffsetDeg = -6, Phase = 1.3, NominalAmplitude = 1.75 },
-			{ Key = "windB", Layer = "WindSea", Class = "medium", Wavelength = 44.8, DirectionOffsetDeg = 8, Phase = 3.7, NominalAmplitude = 1.25 },
-			{ Key = "crossA", Layer = "CrossSwell", Class = "medium", Wavelength = 67.5, DirectionOffsetDeg = -38, Phase = 5.2, NominalAmplitude = 2.50 },
-			{ Key = "crossB", Layer = "CrossSwell", Class = "medium", Wavelength = 78.5, DirectionOffsetDeg = 48, Phase = 0.4, NominalAmplitude = 2.15 },
-			{ Key = "longA", Layer = "LongSwell", Class = "big", Wavelength = 91.5, DirectionOffsetDeg = 12, Phase = 2.8, NominalAmplitude = 1.55 },
-			{ Key = "longB", Layer = "LongSwell", Class = "big", Wavelength = 103.5, DirectionOffsetDeg = 18, Phase = 5.6, NominalAmplitude = 1.30 },
-			{ Key = "hugeA", Layer = "LongSwell", Class = "huge", Wavelength = 141.5, DirectionOffsetDeg = -16, Phase = 1.1, NominalAmplitude = 4.30, Envelope = true },
+			{ Key = "microA", Layer = "MicroDetail", Class = "small", Wavelength = 14.0, DirectionOffsetDeg = 38, Phase = 0.7, NominalAmplitude = 1.00 },
+			{ Key = "chopA", Layer = "ShortChop", Class = "small", Wavelength = 26.0, DirectionOffsetDeg = -18, Phase = 2.1, NominalAmplitude = 3.00 },
+			{ Key = "chopB", Layer = "ShortChop", Class = "small", Wavelength = 22.0, DirectionOffsetDeg = 24, Phase = 4.4, NominalAmplitude = 1.90 },
+			{ Key = "windA", Layer = "WindSea", Class = "medium", Wavelength = 64.0, DirectionOffsetDeg = -6, Phase = 1.3, NominalAmplitude = 2.00 },
+			{ Key = "windB", Layer = "WindSea", Class = "medium", Wavelength = 48.0, DirectionOffsetDeg = 8, Phase = 3.7, NominalAmplitude = 1.45 },
+			{ Key = "crossA", Layer = "CrossSwell", Class = "medium", Wavelength = 120.0, DirectionOffsetDeg = -38, Phase = 5.2, NominalAmplitude = 2.85 },
+			{ Key = "crossB", Layer = "CrossSwell", Class = "medium", Wavelength = 100.0, DirectionOffsetDeg = 48, Phase = 0.4, NominalAmplitude = 2.50 },
+			{ Key = "longA", Layer = "LongSwell", Class = "big", Wavelength = 175.0, DirectionOffsetDeg = 10, Phase = 2.8, NominalAmplitude = 1.75 },
+			{ Key = "longB", Layer = "LongSwell", Class = "big", Wavelength = 205.0, DirectionOffsetDeg = 20, Phase = 5.6, NominalAmplitude = 1.45 },
+			{ Key = "hugeA", Layer = "LongSwell", Class = "huge", Wavelength = 250.0, DirectionOffsetDeg = -16, Phase = 1.1, NominalAmplitude = 4.30, Envelope = true },
 		},
 	},
 	-- Rocky storm island: shallow bathymetry makes waves shoal/steepen/break and

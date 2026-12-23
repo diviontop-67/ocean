@@ -26,6 +26,8 @@ assert(sharedFolder ~= nil, "OceanShared folder missing in ReplicatedStorage")
 local OceanWaves = require(sharedFolder:WaitForChild("OceanWaves"))
 local StormOceanConfig = require(sharedFolder:WaitForChild("StormOceanConfig"))
 local StormWaveSet = require(sharedFolder:WaitForChild("StormWaveSet"))
+local WaterSurfaceSampler = require(sharedFolder:WaitForChild("WaterSurfaceSampler"))
+local WaveMath = require(sharedFolder:WaitForChild("WaveMath"))
 local StormOceanRenderer = require(sharedFolder:WaitForChild("StormOceanRenderer"))
 local BubbleVfx = require(sharedFolder:WaitForChild("BubbleVfx"))
 local StormWeather = require(sharedFolder:WaitForChild("StormWeather"))
@@ -65,6 +67,7 @@ local STORM_TEXTURES = {
 
 -- Dark abyss underlay: masks LOD-boundary hairlines and hides the old bright
 -- pool seabed so storm water stays dark at depth and between LOD rings.
+local oceanUnderlay = nil
 do
 	local oldUnderlay = Workspace:FindFirstChild("OceanUnderlay")
 	if oldUnderlay ~= nil then
@@ -85,6 +88,7 @@ do
 	underlay.TopSurface = Enum.SurfaceType.Smooth
 	underlay.BottomSurface = Enum.SurfaceType.Smooth
 	underlay.Parent = Workspace
+	oceanUnderlay = underlay
 	local floorSet = Workspace:FindFirstChild("OceanFloorSet")
 	if floorSet ~= nil then
 		for _, d in ipairs(floorSet:GetDescendants()) do
@@ -117,6 +121,81 @@ renderer:start()
 
 local waveSet = renderer:getWaveSet()
 assert(waveSet ~= nil, "StormOceanClient: renderer wave set unavailable")
+
+-- Ocean renderer folder + abyss underlay live under
+-- Workspace.WorldRevealVisuals.ExteriorOceanVisual so WorldRevealClient can
+-- hide the exterior ocean before the waterfall reveal.
+local exteriorOceanFolder = renderer:getVisualFolder()
+if oceanUnderlay ~= nil and exteriorOceanFolder ~= nil then
+	oceanUnderlay.Parent = exteriorOceanFolder
+end
+
+-- ===========================================================================
+-- Client WaterSurfaceSampler (cave still pool <-> storm ocean transition)
+-- ===========================================================================
+local GATE_FALLBACK_REGION = StormOceanConfig.OceanRegion or {}
+local GATE_FALLBACK_POSITION = GATE_FALLBACK_REGION.GatePosition or Vector3.new(-420, 0, 270)
+local GATE_FALLBACK_LOOK = GATE_FALLBACK_REGION.GateLook or Vector3.new(0, 0, -1)
+local GATE_TRANSITION_LENGTH = GATE_FALLBACK_REGION.TransitionLength or 20
+local GATE_CAVE_WATER_Y = GATE_FALLBACK_REGION.CaveWaterY or 0
+local samplerGateFromPart = false
+
+local function findGatePart()
+	local ok, part = pcall(function()
+		local intro = Workspace:FindFirstChild("IntroSequence")
+		if intro == nil then return nil end
+		local wf = intro:FindFirstChild("WaterfallSystem")
+		if wf == nil then return nil end
+		return wf:FindFirstChild("WaterfallGatePlane")
+	end)
+	if ok and part ~= nil and part:IsA("BasePart") then
+		return part
+	end
+	return nil
+end
+
+local function configureWaterSampler()
+	local ws = renderer:getWaveSet() or waveSet
+	if ws == nil then
+		return false
+	end
+	local gatePart = findGatePart()
+	local options = {
+		waveSet = ws,
+		caveWaterY = GATE_CAVE_WATER_Y,
+		transitionLength = GATE_TRANSITION_LENGTH,
+		meanWaterLevel = 0,
+		currentVelocity = WaterSurfaceSampler.getCurrentVelocity(),
+	}
+	if gatePart ~= nil then
+		options.gateCFrame = gatePart.CFrame
+		samplerGateFromPart = true
+	else
+		options.gatePosition = GATE_FALLBACK_POSITION
+		options.gateLook = GATE_FALLBACK_LOOK
+		samplerGateFromPart = false
+	end
+	WaterSurfaceSampler.configure(options)
+	return true
+end
+
+configureWaterSampler()
+
+-- Poll for the WaterfallGatePlane part (streamed in after the renderer starts)
+-- and re-configure with its exact CFrame; fall back to contract constants.
+task.spawn(function()
+	local deadline = os.clock() + 30
+	while os.clock() < deadline do
+		local gatePart = findGatePart()
+		if gatePart ~= nil then
+			if not samplerGateFromPart then
+				configureWaterSampler()
+			end
+			break
+		end
+		task.wait(0.25)
+	end
+end)
 
 -- When the TEMPEST TIDE loading/title experience is installed (ReplicatedFirst
 -- "Menu" folder + Boot script), gameplay rendering, weather and audio wait for
@@ -236,6 +315,13 @@ local function applySlimRockFormations()
 	-- collisions/gameplay queries live in separate StormRockProxies parts.
 	local formations = Workspace:FindFirstChild("StormRockFormations")
 	if formations == nil then
+		local revealRoot = Workspace:FindFirstChild("WorldRevealVisuals")
+		formations = revealRoot and revealRoot:FindFirstChild("ExteriorRockSilhouettes", true)
+	end
+	if formations == nil then
+		formations = Workspace:FindFirstChild("StormRockFormations", true)
+	end
+	if formations == nil then
 		return false
 	end
 	for _, child in ipairs(formations:GetChildren()) do
@@ -320,6 +406,43 @@ end
 -- ===========================================================================
 -- Server-relayed calm / normal / stormy preset switching
 -- ===========================================================================
+local function applyOceanPreset(presetName)
+	if type(presetName) ~= "string" or presetName == "" then
+		return
+	end
+	renderer:setPreset(presetName)
+	local ws = renderer:getWaveSet()
+	if ws ~= nil then
+		waveSet = ws
+	end
+	-- Re-configure the sampler + foam/shore VFX for the rebuilt wave set.
+	configureWaterSampler()
+	if heroVfx ~= nil then
+		heroVfx.WaveSet = waveSet
+	end
+	if shoreVfx ~= nil then
+		shoreVfx:setWaveSet(waveSet)
+	end
+	if foamVfx ~= nil then
+		foamVfx:setWaveSet(waveSet)
+	end
+	if stormFoley ~= nil then
+		stormFoley:setPreset(presetName)
+	end
+	if storm ~= nil then
+		pcall(function()
+			storm:setPreset(WEATHER_FOR_PRESET[presetName] or "storm", 1.8)
+		end)
+	end
+	if weatherDirector ~= nil then
+		local stage = PRESET_TO_STAGE[presetName] or "FullStorm"
+		pcall(function()
+			weatherDirector:SetStormStage(stage, 8)
+		end)
+	end
+	poolDebug:SetAttribute("OceanPreset", presetName)
+end
+
 do
 	local presetEvent = ReplicatedStorage:FindFirstChild("StormOceanPresetChanged")
 	if presetEvent == nil then
@@ -332,40 +455,17 @@ do
 	end
 	if presetEvent ~= nil and presetEvent:IsA("RemoteEvent") then
 		presetEvent.OnClientEvent:Connect(function(presetName)
-			if type(presetName) ~= "string" then
-				return
-			end
-			local applied = renderer:setPreset(presetName)
-			local ws = renderer:getWaveSet()
-			if ws ~= nil then
-				waveSet = ws
-			end
-			if heroVfx ~= nil then
-				heroVfx.WaveSet = waveSet
-			end
-			if shoreVfx ~= nil then
-				shoreVfx:setWaveSet(waveSet)
-			end
-			if foamVfx ~= nil then
-				foamVfx:setWaveSet(waveSet)
-			end
-			if stormFoley ~= nil then
-				stormFoley:setPreset(presetName)
-			end
-			if storm ~= nil then
-				pcall(function()
-					storm:setPreset(WEATHER_FOR_PRESET[presetName] or "storm", 1.8)
-				end)
-			end
-			if weatherDirector ~= nil then
-				local stage = PRESET_TO_STAGE[presetName] or "FullStorm"
-				pcall(function()
-					weatherDirector:SetStormStage(stage, 8)
-				end)
-			end
-			poolDebug:SetAttribute("OceanPreset", presetName)
+			applyOceanPreset(presetName)
 		end)
 	end
+	pcall(function()
+		Workspace:GetAttributeChangedSignal("OceanPreset"):Connect(function()
+			local name = Workspace:GetAttribute("OceanPreset")
+			if type(name) == "string" and name ~= renderer:getPreset() then
+				applyOceanPreset(name)
+			end
+		end)
+	end)
 end
 
 -- ===========================================================================
@@ -508,11 +608,10 @@ do
 	end
 end
 
--- Pooled lacy foam quads at breaking crests and windward rock impacts.
--- Disabled: the flat quads read as detached white stickers above the crests;
--- the renderer's vertex-colour crest foam + shore/spray VFX keep foam attached
--- to the sampled water surface without white sheets.
-local ENABLE_FOAM_QUADS = false
+-- Pooled surface-conforming elongated crest foam patches (StormFoamVfx).
+-- Birth score > 0.58 from WaterSurfaceSampler FoamMask/Compression/Breaking +
+-- wind factor; sparse, capped spawn rate, <=16 desktop / 10 mobile patches.
+local ENABLE_FOAM_QUADS = true
 do
 	local okMod, mod = pcall(function()
 		return require(sharedFolder:WaitForChild("StormFoamVfx", 5))
@@ -526,6 +625,7 @@ do
 				config = StormOceanConfig,
 				windDirection = Vector3.new(-0.88, 0, 0.47),
 				mobile = isMobile,
+				waterSampler = WaterSurfaceSampler,
 			})
 			foamVfx:start()
 		end)
@@ -687,13 +787,26 @@ local function onOceanTime(now)
 	return now
 end
 
+local surfaceSampleScratch = {}
 local function surfaceYAt(x, z, now)
-	local ws = renderer:getWaveSet() or waveSet
+	local cam = Workspace.CurrentCamera
+	local wy = if cam ~= nil then cam.CFrame.Position.Y else 0
 	local ok, y = pcall(function()
-		return OceanWaves.getHeight(ws, x, z, onOceanTime(now))
+		local sample = WaterSurfaceSampler.sample(Vector3.new(x, wy, z), onOceanTime(now), surfaceSampleScratch)
+		if sample ~= nil and sample.Valid ~= false then
+			return sample.Height
+		end
+		return nil
 	end)
 	if ok and type(y) == "number" then
 		return y
+	end
+	local ws = renderer:getWaveSet() or waveSet
+	local ok2, y2 = pcall(function()
+		return OceanWaves.getHeight(ws, x, z, onOceanTime(now))
+	end)
+	if ok2 and type(y2) == "number" then
+		return y2
 	end
 	return 0
 end
@@ -988,14 +1101,37 @@ end
 -- ===========================================================================
 local debugAccum = 0
 local debugState = { key = "", particlesOff = false, savedSpec = nil, weatherPaused = false }
+local cachedAnalysisWaveSet = nil
+local cachedAnalysis = nil
+local function getWaveAnalysis(ws)
+	if ws == nil then
+		return nil
+	end
+	if ws ~= cachedAnalysisWaveSet then
+		local ok, result = pcall(WaveMath.Analyze, ws)
+		cachedAnalysisWaveSet = ws
+		cachedAnalysis = if ok then result else nil
+	end
+	return cachedAnalysis
+end
 
 local function attrEnabled(name)
 	return Workspace:GetAttribute(name) ~= false
 end
 
+local function isRevealHidden(): boolean
+	return Workspace:GetAttribute("LocalSkyOwner") == "WorldReveal" and Workspace:GetAttribute("WorldRevealed") ~= true
+end
+
 local function setRocksVisible(visible)
+	if isRevealHidden() then
+		visible = false
+	end
 	for _, rootName in ipairs({ "StormIsland", "StormRockFormations" }) do
 		local root = Workspace:FindFirstChild(rootName)
+		if root == nil then
+			root = Workspace:FindFirstChild(rootName, true)
+		end
 		if root ~= nil then
 			for _, d in ipairs(root:GetDescendants()) do
 				if d:IsA("BasePart") then
@@ -1029,10 +1165,11 @@ local function applyDebugToggles()
 	local rocks = attrEnabled("OceanDebugRocks")
 	local obstacle = attrEnabled("OceanDebugObstacleInteraction")
 	local proxies = Workspace:GetAttribute("OceanDebugProxies") == true
+	local revealHidden = isRevealHidden()
 	local key = table.concat({
 		tostring(albedo), tostring(normal), tostring(roughness), tostring(overlays),
 		tostring(foam), tostring(particles), tostring(reflections), tostring(waveGeo),
-		tostring(rocks), tostring(obstacle), tostring(proxies),
+		tostring(rocks), tostring(obstacle), tostring(proxies), tostring(revealHidden),
 	}, "|")
 	if key == debugState.key then
 		return
@@ -1053,10 +1190,10 @@ local function applyDebugToggles()
 	renderer.DebugWaveGeometry = waveGeo
 	renderer.DebugObstacleInteraction = obstacle
 	if lod ~= nil and lod.meshPart ~= nil then
-		lod.meshPart.LocalTransparencyModifier = if waveGeo then 0 else 1
+		lod.meshPart.LocalTransparencyModifier = if waveGeo and not revealHidden then 0 else 1
 	end
 	-- Note: OceanDebugProxies true shows collision proxies (debug only).
-	setRocksVisible(rocks)
+	setRocksVisible(rocks and not revealHidden)
 	setProxyDebug(proxies)
 	if foamVfx ~= nil then
 		foamVfx:setEnabled(foam and particles)
@@ -1277,6 +1414,40 @@ RunService.RenderStepped:Connect(function(dt)
 		poolDebug:SetAttribute("BoatVfx", boatVfx ~= nil)
 		poolDebug:SetAttribute("OceanPreset", renderer:getPreset())
 		poolDebug:SetAttribute("CausticOverlay", overlayTemplate ~= nil)
+		-- Sampler / foam / wave-timing parity QA attrs.
+		local wsNow = renderer:getWaveSet() or waveSet
+		local analysis = getWaveAnalysis(wsNow)
+		local samplerCfg = WaterSurfaceSampler.getConfig()
+		local shipPos = nil
+		local shipModel = Workspace:FindFirstChild("ExistingShip")
+		if shipModel ~= nil and shipModel:IsA("Model") and shipModel.PrimaryPart ~= nil then
+			shipPos = shipModel.PrimaryPart.Position
+		elseif root ~= nil and root.Parent ~= nil then
+			shipPos = root.Position
+		elseif cam ~= nil then
+			shipPos = cam.CFrame.Position
+		else
+			shipPos = Vector3.zero
+		end
+		local regionAtShip = WaterSurfaceSampler.getRegionBlend(shipPos)
+		local foamStats = if foamVfx ~= nil then foamVfx:getStats() else nil
+		local samplerReport = WaterSurfaceSampler.sample(shipPos, now, surfaceSampleScratch)
+		poolDebug:SetAttribute("WaveTimeScale", if wsNow ~= nil and wsNow.config ~= nil then wsNow.config.timeScale or 1 else 1)
+		poolDebug:SetAttribute("WavePeriodDominant", if analysis ~= nil then analysis.DominantPeriod else 0)
+		poolDebug:SetAttribute("WavePeakPeriod", if analysis ~= nil then analysis.PeakPeriod else 0)
+		poolDebug:SetAttribute("WaveComponentCount", if analysis ~= nil then analysis.ComponentCount else 0)
+		poolDebug:SetAttribute("WaveBudget", if analysis ~= nil then analysis.Budget else 0)
+		poolDebug:SetAttribute("FoamPatchesActive", if foamStats ~= nil then (foamStats.ActivePatches or foamStats.Active or 0) else 0)
+		poolDebug:SetAttribute("FoamPatchesMax", if foamStats ~= nil then (foamStats.MaxPatches or 0) else 0)
+		poolDebug:SetAttribute("RegionBlendAtShip", regionAtShip)
+		poolDebug:SetAttribute("RegionBlendAtCamera", WaterSurfaceSampler.getRegionBlend(camPos))
+		poolDebug:SetAttribute("SamplerConfigured", samplerCfg.configured == true)
+		poolDebug:SetAttribute("SamplerGateFromPart", samplerGateFromPart)
+		poolDebug:SetAttribute("SamplerRegionBlend", WaterSurfaceSampler.getRegionBlend(Vector3.new(camPos.X, 0, camPos.Z)))
+		poolDebug:SetAttribute("SamplerValid", samplerReport.Valid == true)
+		poolDebug:SetAttribute("SamplerSampleHeight", samplerReport.Height)
+		poolDebug:SetAttribute("SamplerWavePhase", WaterSurfaceSampler.getWavePhase(now))
+		poolDebug:SetAttribute("WaveDebugMode", Workspace:GetAttribute("WaveDebugMode") or "Off")
 		if vfxCuller ~= nil then
 			local cullerStats = vfxCuller:getStats()
 			poolDebug:SetAttribute("DecorVfxTracked", cullerStats.tracked)

@@ -75,7 +75,53 @@ local lensRemote = ensureRemote("TunnelLensDroplets")
 -- Build tunnel + waterfall -----------------------------------------------------
 local cfg = TunnelEnvironment.Config
 local info = TunnelEnvironment.build(Workspace)
-local vfx = StormWaterfallVfx.build(info.model, {
+
+-- Minimal intro contract hierarchy if TunnelEnvironment.build did not create it.
+-- Consumers (ShipSystemServer, IntroSequenceController, WorldRevealClient,
+-- StormOceanClient, ShipCameraController, ShipClient) expect:
+--   Workspace.IntroSequence.WaterfallSystem.WaterfallGatePlane (BasePart)
+--   Workspace.IntroSequence.RevealStreamTarget (BasePart)
+--   Workspace.IntroSequence.ShipSpawn (BasePart)
+local function ensureIntroContract(): ()
+	local intro = Workspace:FindFirstChild("IntroSequence")
+	if intro == nil then
+		intro = Instance.new("Folder")
+		intro.Name = "IntroSequence"
+		intro.Parent = Workspace
+	end
+	local function ensurePart(parent: Instance, name, cf: CFrame, size: Vector3): BasePart
+		local existing = parent:FindFirstChild(name)
+		if existing ~= nil and existing:IsA("BasePart") then
+			return existing
+		end
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CanTouch = false
+		p.CastShadow = false
+		p.Transparency = 1
+		p.Size = size
+		p.CFrame = cf
+		p.Parent = parent
+		return p
+	end
+	local wf = intro:FindFirstChild("WaterfallSystem")
+	if wf == nil then
+		wf = Instance.new("Folder")
+		wf.Name = "WaterfallSystem"
+		wf.Parent = intro
+	end
+	local gateX = cfg.Origin.X
+	local gateZ = cfg.Origin.Z + cfg.PortalZ
+	ensurePart(wf, "WaterfallGatePlane", CFrame.new(gateX, 0, gateZ), Vector3.new(cfg.PortalHalfWidth * 2, cfg.PortalHeight, 1))
+	ensurePart(intro, "RevealStreamTarget", CFrame.new(gateX, 10, gateZ - 90), Vector3.new(4, 4, 4))
+	ensurePart(intro, "ShipSpawn", CFrame.new(gateX, 0.5, gateZ + 128), Vector3.new(4, 4, 4))
+end
+ensureIntroContract()
+
+local vfxOk, vfx = pcall(StormWaterfallVfx.build, info.model, {
 	origin = cfg.Origin,
 	portalZ = cfg.PortalZ,
 	sourceZ = cfg.SourceZ,
@@ -85,6 +131,23 @@ local vfx = StormWaterfallVfx.build(info.model, {
 	portalHeight = cfg.PortalHeight,
 	seed = 17,
 })
+if not vfxOk or type(vfx) ~= "table" then
+	warn("[TunnelEnvironmentServer] StormWaterfallVfx.build failed; continuing with stub waterfall: " .. tostring(vfx))
+	local stubModel = Instance.new("Model")
+	stubModel.Name = "CascadeVfx"
+	stubModel.Parent = info.model
+	stubModel:SetAttribute("BeamCount", 0)
+	stubModel:SetAttribute("EmitterCount", 0)
+	stubModel:SetAttribute("PoolParticlesMax", 0)
+	vfx = setmetatable({
+		Model = stubModel,
+		buildFailed = true,
+	}, {
+		__index = function()
+			return function() end
+		end,
+	})
+end
 
 local tunnel = info.model
 tunnel:SetAttribute("WaterfallBuilt", true)

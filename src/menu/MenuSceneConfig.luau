@@ -8,8 +8,11 @@ MenuSceneController.luau and docs/MENU_SCENE.md).
 Contents
 - Palette: strict project tokens only (no off-palette colors).
 - ORIGIN: isolated world origin. Every layout coordinate below is LOCAL to ORIGIN.
-- Board: HeroBoard (16 x 12 stud parchment art in an 18 x 14 stud layered frame) + SurfaceGui
-  layout measured against MenuArtAssets' TitleScreenMockup_16x9.png / ParchmentCloseup.png.
+- Board: HeroBoard uses the ornate frame model cloned from ReplicatedStorage.MenuFrameModel
+  (frame.glb, scaled to 19.186 x 14.0 studs, opening 15.526 x 9.567 studs) around a Parchment
+  part + SurfaceGui whose art is the wide 2048 x 1262 frame_parchment_wide /
+  frame_cartography_wide pair, with the TitleLogo/Emblem placed in the opening's
+  upper-centre band.
 - Camera: MapCloseCamera / MenuRevealCamera / MenuLookAt CFrames, FOVs and motion tuning.
 - Assets: semantic keys consumed from MenuArtAssets' manifest (+ reused storm texture).
 - MenuLightingSpec: snapshot/restore payload for MenuSceneController (builder never touches Lighting).
@@ -59,53 +62,76 @@ local BOARD_YAW_DEGREES = -11.1 -- square to the reveal camera so the frame is s
 local BOARD_ROLL_DEGREES = 0.0 -- upright 90-degree stand, no crooked lean
 local BOARD_PITCH_DEGREES = 0.0
 
--- Board space: origin at the board centre, front (parchment) side faces -Z.
+-- Board space: origin at the outer frame centre, front (parchment) side faces -Z.
 local BOARD_CF = CFrame.new(ORIGIN + BOARD_CENTER_LOCAL)
 	* CFrame.Angles(math.rad(BOARD_PITCH_DEGREES), math.rad(BOARD_YAW_DEGREES), math.rad(BOARD_ROLL_DEGREES))
 
-local ART_WIDTH = 16.0
-local ART_HEIGHT = 12.0 -- 4:3, exact aspect of ParchmentBase.png / CartographyOverlay.png (2048x1536)
-local FRAME_BORDER = 1.0
-local BOARD_WIDTH = ART_WIDTH + FRAME_BORDER * 2 -- 18.0
-local BOARD_HEIGHT = ART_HEIGHT + FRAME_BORDER * 2 -- 14.0
+-- Ornate frame model (ReplicatedStorage.MenuFrameModel, imported from frame.glb).
+-- Measured in model space (front face +Z, so the board rotates it 180 deg around Y):
+--   bounds  x [-0.500799, 0.500697]  y [-0.365213, 0.365571]  z [-0.062622, 0.063109]
+--   opening x [-0.404917, 0.405531]  y [-0.266501, 0.232906]
+-- Model units -> studs: keep the outer board height at 14.0 studs so the current
+-- vertical UI/camera layout is preserved.
+local FRAME_MODEL_SIZE = Vector3.new(1.0014963, 0.7307837, 0.1257309)
+local FRAME_SCALE = 14.0 / 0.7307837 -- 19.1575
+local BOARD_WIDTH = FRAME_MODEL_SIZE.X * FRAME_SCALE -- 19.186
+local BOARD_HEIGHT = FRAME_MODEL_SIZE.Y * FRAME_SCALE -- 14.0
+local FRAME_THICKNESS = FRAME_MODEL_SIZE.Z * FRAME_SCALE -- 2.409
+
+-- Opening width/height (model units 0.810448 x 0.499408) and its centre offset in
+-- board space after the 180 deg Y rotation (x flips sign; the opening sits lower
+-- than the outer centre because the top border is thicker than the bottom).
+local ART_WIDTH = 0.810448 * FRAME_SCALE -- 15.526
+local ART_HEIGHT = 0.499408 * FRAME_SCALE -- 9.567
+local OPENING_CENTER = Vector2.new(-0.000307 * FRAME_SCALE, -0.016797 * FRAME_SCALE) -- (-0.0059, -0.3218)
 local ART_PLANE_Z = -0.30 -- board-local Z of the parchment's visible front face
-local ART_CENTER_CF = BOARD_CF * CFrame.new(Vector3.new(0, 0, ART_PLANE_Z))
+local ART_CENTER_CF = BOARD_CF * CFrame.new(Vector3.new(OPENING_CENTER.X, OPENING_CENTER.Y, ART_PLANE_Z))
 local ART_CENTER_LOCAL = ART_CENTER_CF.Position - ORIGIN
 
-local SURFACE_PIXELS_W = 1600
-local SURFACE_PIXELS_H = 1200
+-- Ornate frame placement: frame front-most point sits 0.45 studs in front of the
+-- parchment plane, so its back spans to +1.66 in board-local Z (easel sits behind).
+local FRAME_FRONT_Z = ART_PLANE_Z - 0.45 -- -0.75
+local FRAME_CENTER_Z = FRAME_FRONT_Z + 0.063109 * FRAME_SCALE -- 0.459 (model +Z half depth, rotated)
+local FRAME_BACK_Z = FRAME_CENTER_Z + 0.062622 * FRAME_SCALE -- 1.659
+
+-- Parchment SurfaceGui: art PNGs are 2048 x 1262 (aspect 1.6228); 100 px/stud over
+-- the real opening gives a ~1553 x 957 canvas.
+local SURFACE_PIXELS_W = 1553
+local SURFACE_PIXELS_H = 957
 local LOGO_ASPECT = 3600 / 531 -- TEMPEST_TIDE_Logo.png (MenuArtAssets), ~6.78:1
 
--- Fractions of the 1600x1200 art canvas, measured from TitleScreenMockup_16x9.png:
--- logo spans ~41% of the 16:9 frame = ~69% of the 4:3 art width; emblem sits above it.
--- Vertical budget (art canvas fractions, top -> bottom):
---   emblem: 0.0248 .. 0.1222  (size 0.073 x 0.0973, centred y 0.0735, stays below the 0.02 ink border)
---   gap:    0.0118            (clear separation; logo never covers the compass emblem)
---   logo:   0.1340 .. 0.2560  (height 0.122, width 0.6203, centred y 0.195)
-local LOGO_HEIGHT = 0.122
-local LOGO_WIDTH = LOGO_HEIGHT * (SURFACE_PIXELS_H / SURFACE_PIXELS_W) * LOGO_ASPECT -- ~0.6203 (9.93 studs on the 16-stud art width)
-local LOGO_CENTER = Vector2.new(0.500, 0.195) -- upper-centre, below the emblem; the 2D options start at board y 0.335
+-- Fractions of the art canvas (top-left origin).
+-- Vertical budget for the 9.567-stud-tall opening:
+--   emblem: 0.033 .. 0.099  (64 px square, centred y 0.066)
+--   gap:    0.020
+--   logo:   0.119 .. 0.271  (9.8 studs wide -> 1.4455 tall, 6.78:1 exact box; centred y 0.195)
+--   menu options (2D overlay) start at board y 0.40, just below the logo/divider.
+local LOGO_WIDTH = 9.8 / ART_WIDTH -- 0.6312
+local LOGO_HEIGHT = LOGO_WIDTH * (SURFACE_PIXELS_W / SURFACE_PIXELS_H) / LOGO_ASPECT -- 0.1511
+local LOGO_CENTER = Vector2.new(0.500, 0.195)
 
-local EMBLEM_SIZE = 0.073 -- square in pixels (116.8 px on 1600x1200), slightly smaller compass disc
-local EMBLEM_CENTER = Vector2.new(0.500, 0.0735) -- nudged up so the logo clears it
+local EMBLEM_PIXELS = 64
+local EMBLEM_SIZE = EMBLEM_PIXELS / SURFACE_PIXELS_W -- 0.0412 wide; * (W/H) = 0.0669 tall
+local EMBLEM_CENTER = Vector2.new(0.500, 0.066)
 
 --------------------------------------------------------------------------------
 -- Camera markers
 --------------------------------------------------------------------------------
 -- Close-up: camera sits on the board's front normal, up aligned to the board, so the
--- board reads as a centred, unrotated rectangle matching MenuArtAssets ParchmentCloseup.png
--- (measured there: outer frame x 0.179..0.820, y 0.063..0.906 of the 16:9 frame; logo
--- upper-centre, quiet lower/central route area). Visible height at the art plane = 16.0
--- studs -> the 18 x 14 frame spans 63.3% width x 87.5% height, centred; harbor slivers
--- (lantern post right, hoist/pulley left, ship stern/mizzen right) fill the margins.
+-- board reads as a centred, unrotated rectangle. Visible height at the art plane = 16.8
+-- studs -> the 19.19 x 14.0 ornate frame spans 64.2% width x 83.3% height, centred on
+-- the opening; harbor slivers (lantern post right, hoist/pulley left, ship stern/mizzen
+-- right) fill the margins.
 local CLOSE_FOV = 35.0
-local CLOSE_VISIBLE_HEIGHT = 16.0
-local CLOSE_DISTANCE = CLOSE_VISIBLE_HEIGHT / (2 * math.tan(math.rad(CLOSE_FOV * 0.5))) -- 25.3728
+-- 16.8 studs visible height covers the 14.0-stud outer frame (top border is thicker,
+-- so the frame sits 0.32 studs above the opening centre) with ~6% top margin.
+local CLOSE_VISIBLE_HEIGHT = 16.8
+local CLOSE_DISTANCE = CLOSE_VISIBLE_HEIGHT / (2 * math.tan(math.rad(CLOSE_FOV * 0.5))) -- 26.64
 local CLOSE_POSITION = ART_CENTER_CF.Position + BOARD_CF.LookVector * CLOSE_DISTANCE
 local CLOSE_CF = CFrame.lookAt(CLOSE_POSITION, ART_CENTER_CF.Position, BOARD_CF.UpVector)
 
 -- Reveal: pulled back ~10 studs to a near-frontal harbour view. Board frame spans roughly
--- x 0.27..0.69, y 0.14..0.72 (art x 0.31..0.665, y 0.18..0.68) of the 16:9 frame; ship
+-- x 0.265..0.705, y 0.14..0.72 (art x 0.30..0.67, y 0.18..0.68) of the 16:9 frame; ship
 -- revealed on the right (x 0.75..0.87), lantern post between board and ship, hoist /
 -- hanging cargo / foreground piling cropping the left, lighthouse and easel legs below.
 local LOOK_AT_LOCAL = Vector3.new(0.1, 10.6, 0.4)
@@ -187,22 +213,21 @@ local MenuSceneConfig = {
 		ArtWidth = ART_WIDTH,
 		ArtHeight = ART_HEIGHT,
 		ArtPlaneZ = ART_PLANE_Z,
-		FrameBorder = FRAME_BORDER,
+		OpeningCenter = OPENING_CENTER, -- board-plane offset of the opening centre (x, y) from the outer frame centre
 		Width = BOARD_WIDTH,
 		Height = BOARD_HEIGHT,
-		BackingDepth = 0.34,
-		RailDepth = 0.46,
-		RailFrontZ = -0.38, -- front face of the layered rails in board-local Z
+		-- Ornate frame template + placement (cloned from ReplicatedStorage.MenuFrameModel).
+		FrameModelName = "MenuFrameModel",
+		FrameModelSize = FRAME_MODEL_SIZE,
+		FrameScale = FRAME_SCALE,
+		FrameThickness = FRAME_THICKNESS,
+		FrameCenterZ = FRAME_CENTER_Z,
+		FrameFrontZ = FRAME_FRONT_Z,
+		FrameBackZ = FRAME_BACK_Z,
+		BackingDepth = 0.30,
 		ParchmentThickness = 0.12,
-		InnerFilletWidth = 0.12,
-		CornerBlockSize = 1.3,
-		OuterTrimWidth = 0.25,
-		NailDiameter = 0.26,
-		NailDepth = 0.10,
-		CornerBossDiameter = 0.46,
-		CornerBossDepth = 0.14,
 		SurfaceCanvas = Vector2.new(SURFACE_PIXELS_W, SURFACE_PIXELS_H),
-		PixelsPerStud = 100, -- 16 x 12 studs -> 1600 x 1200 canvas
+		PixelsPerStud = 100, -- 15.526 x 9.567 studs -> ~1553 x 957 canvas
 		SurfaceLightInfluence = 0.25,
 	},
 
@@ -217,17 +242,17 @@ local MenuSceneConfig = {
 			Center = EMBLEM_CENTER,
 			Size = Vector2.new(EMBLEM_SIZE, EMBLEM_SIZE * (SURFACE_PIXELS_W / SURFACE_PIXELS_H)),
 		},
-		Inset = 0.02, -- fraction of canvas for the inner ink border
-		EdgeVignette = { Horizontal = 0.05, Vertical = 0.055 },
+		Inset = 0.022, -- fraction of canvas for the inner ink border
+		EdgeVignette = { Horizontal = 0.045, Vertical = 0.052 },
 		CartographyTransparency = 0.12, -- faded map markings under the logo
-		OrnamentSize = Vector2.new(0.15, 0.15 * (SURFACE_PIXELS_W / SURFACE_PIXELS_H)), -- 240x240 px square
+		OrnamentSize = Vector2.new(0.09, 0.09 * (SURFACE_PIXELS_W / SURFACE_PIXELS_H)), -- ~140x140 px square
 		FallbackWordmark = {
 			Center = Vector2.new(0.500, 0.195),
-			Size = Vector2.new(0.62, 0.120),
-			RuleCenterY = 0.276,
+			Size = Vector2.new(0.62, 0.151),
+			RuleCenterY = 0.287,
 			RuleWidth = 0.30,
-			SubtitleCenter = Vector2.new(0.500, 0.302),
-			SubtitleSize = Vector2.new(0.34, 0.042),
+			SubtitleCenter = Vector2.new(0.500, 0.315),
+			SubtitleSize = Vector2.new(0.34, 0.048),
 		},
 		ZIndex = {
 			Root = 1,

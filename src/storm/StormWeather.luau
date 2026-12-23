@@ -785,6 +785,7 @@ local function blendPresets(a: Preset, b: Preset, rawT: number): Preset
 		lighting = {
 			clockTime = n(a.lighting.clockTime, b.lighting.clockTime),
 			brightness = n(a.lighting.brightness, b.lighting.brightness),
+			exposureCompensation = n(a.lighting.exposureCompensation, b.lighting.exposureCompensation),
 			ambient = c(a.lighting.ambient, b.lighting.ambient),
 			outdoorAmbient = c(a.lighting.outdoorAmbient, b.lighting.outdoorAmbient),
 			colorShiftTop = c(a.lighting.colorShiftTop, b.lighting.colorShiftTop),
@@ -2742,6 +2743,14 @@ local function new(parent: Instance, options: StormOptions?): StormController
 	-- ----------------------------------------------------------------
 
 	local function applySkyFaces(lift: number): ()
+		-- World reveal gate: WorldRevealClient owns the local Sky (CaveSky) from
+		-- gameplay handoff until this player's reveal opens. Do not overwrite the
+		-- cave skybox faces during that window.
+		if Workspace:GetAttribute("LocalSkyOwner") == "WorldReveal"
+			and Workspace:GetAttribute("WorldRevealed") ~= true
+		then
+			return
+		end
 		local sky = skyRef
 		if sky == nil or not hasSkyTextures then
 			return
@@ -2791,6 +2800,9 @@ local function new(parent: Instance, options: StormOptions?): StormController
 
 		setEnv(Lighting, "ClockTime", light.clockTime, false)
 		setEnv(Lighting, "Brightness", light.brightness + lift * 2.6, false)
+		if light.exposureCompensation ~= nil then
+			setEnv(Lighting, "ExposureCompensation", light.exposureCompensation, false)
+		end
 		setEnv(Lighting, "Ambient", light.ambient:Lerp(FLASH_AMBIENT, math.clamp(lift * 0.78, 0, 0.92)), false)
 		setEnv(Lighting, "OutdoorAmbient", light.outdoorAmbient:Lerp(FLASH_OUTDOOR, math.clamp(lift * 0.88, 0, 0.96)), false)
 		setEnv(Lighting, "ColorShift_Top", light.colorShiftTop:Lerp(FLASH_TOP, math.clamp(lift * 0.70, 0, 0.90)), false)

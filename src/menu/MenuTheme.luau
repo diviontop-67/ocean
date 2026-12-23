@@ -311,8 +311,10 @@ MenuTheme.Layout = {
 		portrait = Vector2.new(360, 545),
 	},
 	boardAspect = {
-		desktop = 1.46,
-		compact = 1.458,
+		-- Matches the ornate 3D HeroBoard outer frame (19.186 x 14.0 studs = 1.37:1);
+		-- the live title overlay is projected from the 3D board and inherits this aspect.
+		desktop = 1.37,
+		compact = 1.37,
 		portrait = 0.66,
 	},
 	boardMaxSize = {

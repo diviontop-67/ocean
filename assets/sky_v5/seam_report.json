@@ -1,0 +1,80 @@
+{
+  "size": 384,
+  "worstEdgeDiff": 0.03137,
+  "edges": [
+    {
+      "a": "Rt",
+      "side": "L",
+      "b": "Ft",
+      "maxDiff": 0.00392
+    },
+    {
+      "a": "Rt",
+      "side": "R",
+      "b": "Bk",
+      "maxDiff": 0.01176
+    },
+    {
+      "a": "Lf",
+      "side": "R",
+      "b": "Ft",
+      "maxDiff": 0.00392
+    },
+    {
+      "a": "Lf",
+      "side": "L",
+      "b": "Bk",
+      "maxDiff": 0.00392
+    },
+    {
+      "a": "Ft",
+      "side": "T",
+      "b": "Up",
+      "maxDiff": 0.01176
+    },
+    {
+      "a": "Ft",
+      "side": "B",
+      "b": "Dn",
+      "maxDiff": 0.0
+    },
+    {
+      "a": "Bk",
+      "side": "B",
+      "b": "Up",
+      "maxDiff": 0.01961
+    },
+    {
+      "a": "Bk",
+      "side": "T",
+      "b": "Dn",
+      "maxDiff": 0.0
+    },
+    {
+      "a": "Rt",
+      "side": "R",
+      "b": "Up",
+      "maxDiff": 0.03137
+    },
+    {
+      "a": "Rt",
+      "side": "R",
+      "b": "Dn",
+      "maxDiff": 0.0
+    },
+    {
+      "a": "Lf",
+      "side": "L",
+      "b": "Up",
+      "maxDiff": 0.01176
+    },
+    {
+      "a": "Lf",
+      "side": "L",
+      "b": "Dn",
+      "maxDiff": 0.0
+    }
+  ],
+  "computeSize": 384,
+  "outSize": 1024
+}

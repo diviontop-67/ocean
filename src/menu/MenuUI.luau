@@ -806,6 +806,10 @@ end
 local function buildOptionButton(self: any, parent: Instance, name: string, labelText: string, order: number, onActivate: () -> (), silentActivate: boolean?): any
 	local theme = self.Theme
 	local palette = theme.Palette
+	-- Softened dark-brown ink (between MainInk and MutedInk) so the title
+	-- options read lighter on the bright wide parchment map without changing
+	-- the theme palette or the gold-on-wood hover/selected state.
+	local softInk = palette.MainInk:Lerp(palette.MutedInk, 0.46)
 
 	local button = create("TextButton", {
 		Name = name,
@@ -818,7 +822,7 @@ local function buildOptionButton(self: any, parent: Instance, name: string, labe
 		Selectable = true,
 		Active = true,
 		Text = labelText,
-		TextColor3 = palette.MainInk,
+		TextColor3 = softInk,
 		TextTransparency = 0,
 		TextXAlignment = Enum.TextXAlignment.Center,
 		TextYAlignment = Enum.TextYAlignment.Center,
@@ -932,7 +936,7 @@ local function buildOptionButton(self: any, parent: Instance, name: string, labe
 
 		local targetScale = 1
 		local targetBackground = 1
-		local targetText = palette.MainInk
+		local targetText = softInk
 		local targetStroke = 1
 		local targetMarker = 1
 		local targetDivider = normalDivider
@@ -1224,7 +1228,7 @@ local function buildPanelShell(self: any, name: string, board: Instance): (Frame
 		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 	}, edgeShade)
 
-	addSheetBorder(self, panel, { zIndex = 32, cornerScale = 0.17 })
+	addSheetBorder(self, panel, { zIndex = 32, cornerScale = 0.215 })
 
 	pcall(function()
 		panel.SelectionGroup = true
@@ -1446,6 +1450,7 @@ local function buildPageButton(self: any, parent: Instance, spec: any): any
 	local palette = theme.Palette
 	local pill = spec.pill == true
 	local isIcon = type(spec.icon) == "string" and spec.icon ~= ""
+	local softInk = palette.MainInk:Lerp(palette.MutedInk, 0.40)
 	local zIndex = spec.zIndex or 15
 	local button = create("TextButton", {
 		Name = spec.name,
@@ -1460,7 +1465,7 @@ local function buildPageButton(self: any, parent: Instance, spec: any): any
 		Selectable = true,
 		Active = true,
 		Text = spec.text or "",
-		TextColor3 = if pill then palette.LightAntiqueGold else palette.MainInk,
+		TextColor3 = if pill then palette.LightAntiqueGold else softInk,
 		TextXAlignment = Enum.TextXAlignment.Center,
 		TextYAlignment = Enum.TextYAlignment.Center,
 		TextWrapped = spec.wrap == true,
@@ -1563,7 +1568,7 @@ local function buildPageButton(self: any, parent: Instance, spec: any): any
 	local normalDivider = if divider ~= nil and divider:IsA("ImageLabel") then 0.4 else 0.5
 	local baseTransparency = if isIcon then 1 elseif pill then 0.05 else 1
 	local normalStroke = if isIcon then 1 elseif pill then 0.45 else 1
-	local normalText = if pill then palette.LightAntiqueGold else palette.MainInk
+	local normalText = if pill then palette.LightAntiqueGold else softInk
 
 	local function cancelTweens()
 		for _, tween in ipairs(tweens) do
@@ -1809,9 +1814,8 @@ local function buildVoyagePages(self: any, board: Instance)
 		pcall(function()
 			page.SelectionGroup = true
 		end)
-		if name ~= "choose" then
-			addSheetBorder(self, page, { zIndex = 18, cornerScale = 0.14 })
-		end
+		-- Voyage pages intentionally have no extra UI border frame: the map and
+		-- imported ornate frame supply the visual framing (user request).
 		voyage.pages[name] = page
 		return page
 	end
@@ -1876,7 +1880,7 @@ local function buildVoyagePages(self: any, board: Instance)
 		Name = "Actions",
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromScale(0.5, 0.42),
-		Size = UDim2.new(0.80, 0, 0, 40),
+		Size = UDim2.new(0.72, 0, 0, 36),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		ZIndex = 20,
@@ -1885,7 +1889,6 @@ local function buildVoyagePages(self: any, board: Instance)
 	buildPageButton(self, lobbiesActions, {
 		name = "CreateLobbyButton",
 		text = "CREATE LOBBY",
-		pill = true,
 		page = "lobbies",
 		anchorPoint = Vector2.new(0, 0.5),
 		position = UDim2.fromScale(0, 0.5),
@@ -1897,7 +1900,6 @@ local function buildVoyagePages(self: any, board: Instance)
 	buildPageButton(self, lobbiesActions, {
 		name = "RefreshButton",
 		text = "REFRESH",
-		pill = true,
 		page = "lobbies",
 		anchorPoint = Vector2.new(0, 0.5),
 		position = UDim2.fromScale(0.41, 0.5),
@@ -1910,7 +1912,6 @@ local function buildVoyagePages(self: any, board: Instance)
 	buildPageButton(self, lobbiesActions, {
 		name = "BackButton",
 		text = "BACK",
-		pill = true,
 		page = "lobbies",
 		anchorPoint = Vector2.new(0, 0.5),
 		position = UDim2.fromScale(0.69, 0.5),
@@ -2102,7 +2103,7 @@ local function buildVoyagePages(self: any, board: Instance)
 		Name = "Actions",
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromScale(0.5, 0.72),
-		Size = UDim2.new(0.76, 0, 0, 42),
+		Size = UDim2.new(0.64, 0, 0, 36),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		ZIndex = 20,
@@ -2111,7 +2112,6 @@ local function buildVoyagePages(self: any, board: Instance)
 	buildPageButton(self, createActions, {
 		name = "CreateLobbyButton",
 		text = "CREATE LOBBY",
-		pill = true,
 		page = "create",
 		anchorPoint = Vector2.new(0, 0.5),
 		position = UDim2.fromScale(0, 0.5),
@@ -2123,7 +2123,6 @@ local function buildVoyagePages(self: any, board: Instance)
 	buildPageButton(self, createActions, {
 		name = "BackButton",
 		text = "BACK",
-		pill = true,
 		page = "create",
 		anchorPoint = Vector2.new(0, 0.5),
 		position = UDim2.fromScale(0.64, 0.5),
@@ -2274,7 +2273,6 @@ local function buildVoyagePages(self: any, board: Instance)
 	voyage.copyButton = buildPageButton(self, inviteRow, {
 		name = "CopyCodeButton",
 		text = "COPY",
-		pill = true,
 		page = "crew",
 		anchorPoint = Vector2.new(1, 0.5),
 		position = UDim2.new(1, 0, 0.5, 0),
@@ -2328,7 +2326,6 @@ local function buildVoyagePages(self: any, board: Instance)
 	voyage.setSail = buildPageButton(self, crewActions, {
 		name = "SetSailButton",
 		text = "SET SAIL",
-		pill = true,
 		page = "crew",
 		visible = false,
 		anchorPoint = Vector2.new(0, 0.5),
@@ -2342,7 +2339,6 @@ local function buildVoyagePages(self: any, board: Instance)
 	buildPageButton(self, crewActions, {
 		name = "LeaveCrewButton",
 		text = "LEAVE CREW",
-		pill = true,
 		page = "crew",
 		anchorPoint = Vector2.new(0, 0.5),
 		position = UDim2.new(0.51, 2, 0.5, 0),
@@ -2398,7 +2394,6 @@ local function buildVoyagePages(self: any, board: Instance)
 	voyage.cancelCountdown = buildPageButton(self, countdownPage, {
 		name = "CancelCountdownButton",
 		text = "CANCEL",
-		pill = true,
 		page = "countdown",
 		visible = false,
 		anchorPoint = Vector2.new(0.5, 0.5),
@@ -2894,8 +2889,8 @@ local function buildInterface(self: any)
 	create("UICorner", { CornerRadius = UDim.new(0, 5) }, settingsClose)
 	local settingsCloseStroke = create("UIStroke", {
 		Color = palette.LightAntiqueGold,
-		Thickness = 1.5,
-		Transparency = 0.4,
+		Thickness = 1,
+		Transparency = 0.35,
 		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 	}, settingsClose)
 	table.insert(self._controls, { obj = settingsClose, selectable = true })
@@ -3036,8 +3031,8 @@ local function buildInterface(self: any)
 	create("UICorner", { CornerRadius = UDim.new(0, 5) }, creditsClose)
 	local creditsCloseStroke = create("UIStroke", {
 		Color = palette.LightAntiqueGold,
-		Thickness = 1.5,
-		Transparency = 0.4,
+		Thickness = 1,
+		Transparency = 0.35,
 		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 	}, creditsClose)
 	table.insert(self._controls, { obj = creditsClose, selectable = true })
@@ -3181,71 +3176,97 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 	local compact = mode == "compact"
 	local portrait = mode == "portrait"
 	local canvasH = math.max(layout.canvasH or 400, 180)
-	local headingFont = if compact then 21 elseif portrait then 24 else 28
-	local headingH = math.ceil(headingFont * 1.32)
-	local subtitleFont = if compact then 13 elseif portrait then 14 else 15
-	local subtitleH = math.ceil(subtitleFont * 1.3)
-	local optionFont = if compact then 21 elseif portrait then 24 else 27
-	local optionH = if compact then 44 else 50
-	local optionGap = if compact then 4 else 8
-	local pillFont = if compact then 16 elseif portrait then 18 else 20
-	local actionH = if compact then 34 elseif portrait then 38 else 42
-	local infoFont = if compact then 15 elseif portrait then 17 else 20
-	local sizeFont = if compact then 14 elseif portrait then 16 else 18
-	local slotFont = if compact then 16 elseif portrait then 18 else 21
-	local slotH = if compact then 22 elseif portrait then 28 else 32
-	local gap = if compact then 3 else 4
-	local topPx = math.floor(canvasH * (if compact then 0.318 else 0.325))
+	-- When the 2D board overlays the ornate 3D frame, confine all voyage page
+	-- content to the parchment opening (board y 0.181..0.862) so buttons such as
+	-- BACK always stay inside the frame.
+	local hasFrame = self._boardPlacement ~= nil
+	local openingTop = if hasFrame then 0.181 else 0.02
+	local openingBottom = if hasFrame then 0.860 else 0.97
+	local openTopPx = math.floor(canvasH * openingTop)
+	local openBottomPx = math.floor(canvasH * openingBottom)
+	local openH = math.max(openBottomPx - openTopPx, 80)
+	local headingFont = if compact then 19 elseif portrait then 21 else 23
+	local headingH = math.ceil(headingFont * 1.24)
+	local subtitleFont = if compact then 11 elseif portrait then 12 else 13
+	local subtitleH = math.ceil(subtitleFont * 1.25)
+	local optionFont = if compact then 20 elseif portrait then 22 else 24
+	local optionH = 42
+	local optionGap = 6
+	local pillFont = if compact then 14 elseif portrait then 16 else 18
+	local actionH = if compact then 32 elseif portrait then 34 else 36
+	local infoFont = if compact then 14 elseif portrait then 15 else 16
+	local sizeFont = if compact then 12 elseif portrait then 13 else 14
+	local slotFont = if compact then 14 elseif portrait then 15 else 16
+	local slotH = if compact then 17 elseif portrait then 18 else 19
+	local gap = 3
+	local topPx = openTopPx + math.max(2, math.floor(openH * 0.012))
+	local placementCompact = hasFrame -- tighter header when inside the ornate opening
 
 	for _, page in pairs(voyage.pages) do
 		local heading = page:FindFirstChild("Heading")
 		local rule = page:FindFirstChild("Rule")
 		local subtitle = page:FindFirstChild("Subtitle")
+		local isChoose = page == voyage.pages.choose
+		local isCrew = page == voyage.pages.crew
+		local isCountdown = page == voyage.pages.countdown
+		local useSubtitle = not ((isCrew or isCountdown) and placementCompact)
+		local pageHeadingFont = if isChoose then headingFont + (if compact then 1 else 2) else headingFont
+		local pageHeadingH = math.ceil(pageHeadingFont * 1.24)
+		local pageSubtitleFont = if isChoose then subtitleFont + (if compact then 1 else 2) else subtitleFont
+		local pageSubtitleH = math.ceil(pageSubtitleFont * 1.25)
 		if heading ~= nil and heading:IsA("TextLabel") then
 			heading.Position = UDim2.new(0.5, 0, 0, topPx)
-			heading.Size = UDim2.new(0.88, 0, 0, headingH)
-			theme.applyFont(heading, headingFont)
+			heading.Size = UDim2.new(0.88, 0, 0, pageHeadingH)
+			theme.applyFont(heading, pageHeadingFont)
 		end
-		local ruleY = topPx + headingH + 3
+		local ruleY = topPx + pageHeadingH + 2
 		if rule ~= nil and rule:IsA("Frame") then
 			rule.Position = UDim2.new(0.5, 0, 0, ruleY)
 			rule.Size = UDim2.new(0.34, 0, 0, 1)
 		end
 		if subtitle ~= nil and subtitle:IsA("TextLabel") then
-			subtitle.Position = UDim2.new(0.5, 0, 0, ruleY + 6)
-			subtitle.Size = UDim2.new(0.86, 0, 0, subtitleH)
-			theme.applyFont(subtitle, subtitleFont)
+			subtitle.Visible = useSubtitle
+			subtitle.Position = UDim2.new(0.5, 0, 0, ruleY + 4)
+			subtitle.Size = UDim2.new(0.86, 0, 0, pageSubtitleH)
+			theme.applyFont(subtitle, pageSubtitleFont)
 		end
 	end
 
-	local headerEnd = topPx + headingH + 8
-	local contentWithSub = headerEnd + subtitleH + 6
+	local headerEnd = topPx + headingH + 6
+	local contentWithSub = headerEnd + subtitleH + 4
+	local contentNoSub = headerEnd + 4
+	local chooseHeaderH = math.ceil((headingFont + (if compact then 1 else 2)) * 1.24)
+	local chooseSubtitleH = math.ceil((subtitleFont + (if compact then 1 else 2)) * 1.25)
+	local chooseContentWithSub = topPx + chooseHeaderH + 6 + chooseSubtitleH + 4
 
 	-- Choose page
 	if voyage.pages.choose ~= nil then
-		voyage.chooseList.Position = UDim2.new(0.5, 0, 0, contentWithSub + 6)
+		local listTop = chooseContentWithSub + 5
+		local available = math.max((openBottomPx - 4) - listTop, 90)
+		local btnH = math.clamp(math.floor((available - optionGap * 2) / 3), 26, optionH)
+		voyage.chooseList.Position = UDim2.new(0.5, 0, 0, listTop)
 		voyage.chooseList.Size = UDim2.new(if compact then 0.70 else 0.56, 0, 0, 0)
 		local listLayout = voyage.chooseList:FindFirstChildOfClass("UIListLayout")
 		if listLayout ~= nil then
 			listLayout.Padding = UDim.new(0, optionGap)
 		end
 		for _, api in ipairs(voyage.buttons.choose or {}) do
-			api.button.Size = UDim2.new(1, 0, 0, optionH)
-			theme.applyFont(api.button, optionFont)
+			api.button.Size = UDim2.new(1, 0, 0, btnH)
+			theme.applyFont(api.button, if btnH < 34 then math.min(optionFont, 21) else optionFont)
 		end
 	end
 
 	-- Crew Lobbies page
 	if voyage.pages.lobbies ~= nil then
 		voyage.lobbiesActions.Position = UDim2.new(0.5, 0, 0, headerEnd)
-		voyage.lobbiesActions.Size = UDim2.new(if compact then 0.86 else 0.80, 0, 0, actionH)
+		voyage.lobbiesActions.Size = UDim2.new(if compact then 0.84 else 0.72, 0, 0, actionH)
 		for _, api in ipairs(voyage.buttons.lobbies or {}) do
 			if api.button.Parent == voyage.lobbiesActions then
 				theme.applyFont(api.button, pillFont)
 			end
 		end
-		local scrollTop = headerEnd + actionH + 6
-		local scrollBottom = math.floor(canvasH * 0.92)
+		local scrollTop = headerEnd + actionH + 5
+		local scrollBottom = openBottomPx - 4
 		voyage.lobbiesScroll.Position = UDim2.new(0.5, 0, 0, scrollTop)
 		voyage.lobbiesScroll.Size = UDim2.new(if compact then 0.88 else 0.80, 0, 0, math.max(scrollBottom - scrollTop, 40))
 		voyage.lobbiesEmpty.Position = UDim2.new(0.5, 0, 0, math.floor((scrollTop + scrollBottom) * 0.5))
@@ -3267,28 +3288,30 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 
 	-- Create a Crew page
 	if voyage.pages.create ~= nil then
-		local rowsTop = contentWithSub + 6
-		local rowH = if compact then 42 else 50
+		local rowsTop = contentWithSub + 2
+		local createActionH = math.clamp(actionH, 28, 38)
+		local avail = math.max((openBottomPx - 4) - rowsTop - createActionH - 10, 80)
+		local rowH = math.clamp(math.floor((avail - 4) / 2), 26, 44)
 		voyage.createRows.Position = UDim2.new(0.5, 0, 0, rowsTop)
 		voyage.createRows.Size = UDim2.new(if compact then 0.84 else 0.74, 0, 0, rowH * 2 + 4)
 		voyage.createRowCapacity.Position = UDim2.fromOffset(0, 0)
 		voyage.createRowCapacity.Size = UDim2.new(1, 0, 0, rowH)
 		voyage.createRowVisibility.Position = UDim2.fromOffset(0, rowH + 4)
 		voyage.createRowVisibility.Size = UDim2.new(1, 0, 0, rowH)
-		theme.applyFont(voyage.createCapacityLabel, if compact then 18 else 22)
-		theme.applyFont(voyage.createVisibilityLabel, if compact then 18 else 22)
+		theme.applyFont(voyage.createCapacityLabel, if compact then 15 else 18)
+		theme.applyFont(voyage.createVisibilityLabel, if compact then 15 else 18)
 		if voyage.createCapacitySelector ~= nil then
-			theme.applyFont(voyage.createCapacitySelector.valueLabel, pillFont + 4)
-			voyage.createCapacitySelector.left.button.Size = UDim2.new(0, math.clamp(rowH, 34, 48), 1, 0)
-			voyage.createCapacitySelector.right.button.Size = UDim2.new(0, math.clamp(rowH, 34, 48), 1, 0)
+			theme.applyFont(voyage.createCapacitySelector.valueLabel, pillFont + 3)
+			voyage.createCapacitySelector.left.button.Size = UDim2.new(0, math.clamp(rowH, 32, 44), 1, 0)
+			voyage.createCapacitySelector.right.button.Size = UDim2.new(0, math.clamp(rowH, 32, 44), 1, 0)
 		end
 		if voyage.createVisibilitySelector ~= nil then
 			theme.applyFont(voyage.createVisibilitySelector.valueLabel, pillFont)
-			voyage.createVisibilitySelector.left.button.Size = UDim2.new(0, math.clamp(rowH, 34, 48), 1, 0)
-			voyage.createVisibilitySelector.right.button.Size = UDim2.new(0, math.clamp(rowH, 34, 48), 1, 0)
+			voyage.createVisibilitySelector.left.button.Size = UDim2.new(0, math.clamp(rowH, 32, 44), 1, 0)
+			voyage.createVisibilitySelector.right.button.Size = UDim2.new(0, math.clamp(rowH, 32, 44), 1, 0)
 		end
-		voyage.createActions.Position = UDim2.new(0.5, 0, 0, rowsTop + rowH * 2 + 14)
-		voyage.createActions.Size = UDim2.new(if compact then 0.84 else 0.74, 0, 0, actionH)
+		voyage.createActions.Position = UDim2.new(0.5, 0, 0, rowsTop + rowH * 2 + 4 + 6)
+		voyage.createActions.Size = UDim2.new(if compact then 0.84 else 0.64, 0, 0, createActionH)
 		for _, api in ipairs(voyage.buttons.create or {}) do
 			if api.button.Parent == voyage.createActions then
 				theme.applyFont(api.button, pillFont)
@@ -3298,28 +3321,36 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 
 	-- Crew Lobby room
 	if voyage.pages.crew ~= nil then
-		voyage.crewFlow.Position = UDim2.new(0.5, 0, 0, headerEnd)
+		local flowTop = contentNoSub
+		voyage.crewFlow.Position = UDim2.new(0.5, 0, 0, flowTop)
 		voyage.crewFlow.Size = UDim2.new(if compact then 0.82 else 0.72, 0, 0, 0)
 		local flowLayout = voyage.crewFlow:FindFirstChildOfClass("UIListLayout")
 		if flowLayout ~= nil then
 			flowLayout.Padding = UDim.new(0, gap)
 		end
-		voyage.crewInfoRow.Size = UDim2.new(1, 0, 0, if compact then 18 else 24)
+		local crewActionH = math.clamp(actionH, 28, 34)
+		-- Fit 4 slots + info + invite + status + actions inside the opening.
+		local avail = math.max((openBottomPx - 4) - flowTop, 110)
+		local fixedH = slotH * 0 + 18 + 22 + crewActionH + 14
+		local computedSlotH = math.clamp(math.floor((avail - fixedH - gap * 6) / 4), 15, slotH)
+		voyage.crewInfoRow.Size = UDim2.new(1, 0, 0, 18)
 		theme.applyFont(voyage.crewCaptain, infoFont)
 		theme.applyFont(voyage.crewSize, sizeFont)
 		for i = 1, 4 do
 			local slot = voyage.crewSlots[i]
-			slot.frame.Size = UDim2.new(1, 0, 0, slotH)
-			theme.applyFont(slot.index, math.max(slotFont - 4, 11))
-			theme.applyFont(slot.name, slotFont)
-			theme.applyFont(slot.role, if compact then 11 else 13)
+			slot.frame.Size = UDim2.new(1, 0, 0, computedSlotH)
+			theme.applyFont(slot.index, math.max(slotFont - 5, 9))
+			theme.applyFont(slot.name, math.clamp(computedSlotH - 2, 11, slotFont))
+			theme.applyFont(slot.role, if compact then 9 else 10)
 		end
-		voyage.inviteRow.Size = UDim2.new(1, 0, 0, if compact then 26 else 30)
-		theme.applyFont(voyage.inviteCode, if compact then 14 else 18)
-		theme.applyFont(voyage.copyButton.button, pillFont)
-		theme.applyFont(voyage.waitingLabel, if compact then 13 else 15)
-		theme.applyFont(voyage.crewMessage, if compact then 12 else 14)
-		voyage.crewActions.Size = UDim2.new(1, 0, 0, actionH)
+		voyage.inviteRow.Size = UDim2.new(1, 0, 0, 22)
+		theme.applyFont(voyage.inviteCode, if compact then 12 else 14)
+		theme.applyFont(voyage.copyButton.button, math.max(pillFont - 3, 12))
+		theme.applyFont(voyage.waitingLabel, if compact then 10 else 12)
+		theme.applyFont(voyage.crewMessage, if compact then 9 else 10)
+		voyage.waitingLabel.Size = UDim2.new(1, 0, 0, 13)
+		voyage.crewMessage.Size = UDim2.new(1, 0, 0, 12)
+		voyage.crewActions.Size = UDim2.new(1, 0, 0, crewActionH)
 		for _, api in ipairs(voyage.buttons.crew or {}) do
 			theme.applyFont(api.button, pillFont)
 		end
@@ -3327,24 +3358,27 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 
 	-- Countdown / Preparing page
 	if voyage.pages.countdown ~= nil then
-		local bigFont = if compact then 64 elseif portrait then 92 else 112
+		local bigFont = if compact then 54 elseif portrait then 76 else 92
+		local cancelH = math.clamp(actionH, 28, 38)
+		local cancelY = openBottomPx - cancelH - 2
 		theme.applyFont(voyage.countdownNumber, bigFont)
-		voyage.countdownNumber.Position = UDim2.new(0.5, 0, 0, math.floor(canvasH * 0.60))
-		voyage.countdownNumber.Size = UDim2.new(0.7, 0, 0, math.ceil(bigFont * 1.25))
-		theme.applyFont(voyage.preparingLabel, if compact then 22 elseif portrait then 26 else 32)
-		voyage.preparingLabel.Position = UDim2.new(0.5, 0, 0, math.floor(canvasH * 0.60))
-		voyage.preparingLabel.Size = UDim2.new(0.86, 0, 0, 44)
-		theme.applyFont(voyage.countdownSub, subtitleFont + 1)
-		voyage.countdownSub.Position = UDim2.new(0.5, 0, 0, math.floor(canvasH * 0.76))
-		voyage.cancelCountdown.button.Position = UDim2.new(0.5, 0, 0, math.floor(canvasH * 0.86))
-		voyage.cancelCountdown.button.Size = UDim2.new(if compact then 0.38 else 0.28, 0, 0, actionH)
+		voyage.countdownNumber.Position = UDim2.new(0.5, 0, 0, math.floor(openTopPx + openH * 0.44))
+		voyage.countdownNumber.Size = UDim2.new(0.7, 0, 0, math.ceil(bigFont * 1.2))
+		theme.applyFont(voyage.preparingLabel, if compact then 20 elseif portrait then 22 else 26)
+		voyage.preparingLabel.Position = UDim2.new(0.5, 0, 0, math.floor(openTopPx + openH * 0.44))
+		voyage.preparingLabel.Size = UDim2.new(0.86, 0, 0, 40)
+		theme.applyFont(voyage.countdownSub, subtitleFont + 2)
+		voyage.countdownSub.Position = UDim2.new(0.5, 0, 0, cancelY - 30)
+		voyage.countdownSub.Size = UDim2.new(0.86, 0, 0, 22)
+		voyage.cancelCountdown.button.Position = UDim2.new(0.5, 0, 0, cancelY)
+		voyage.cancelCountdown.button.Size = UDim2.new(if compact then 0.38 else 0.28, 0, 0, cancelH)
 		theme.applyFont(voyage.cancelCountdown.button, pillFont)
 	end
 
 	-- Shared status / error line
-	theme.applyFont(voyage.status, if compact then 16 else 20)
-	voyage.status.Position = UDim2.new(0.5, 0, 0, math.floor(canvasH * 0.945))
-	voyage.status.Size = UDim2.new(0.88, 0, 0, 24)
+	theme.applyFont(voyage.status, if compact then 13 else 15)
+	voyage.status.Position = UDim2.new(0.5, 0, 0, openBottomPx - 16)
+	voyage.status.Size = UDim2.new(0.88, 0, 0, 18)
 end
 
 local function applyResponsive(self: any)
@@ -3419,15 +3453,13 @@ local function applyResponsive(self: any)
 	local optionsTop = if portrait then 0.33 elseif mode == "compact" then 0.292 else 0.335
 	local dividerY = if portrait then 0.225 elseif mode == "compact" then 0.250 else 0.258
 	if self._boardPlacement ~= nil then
-		-- 3D HeroBoard overlay (its 2D logo/tagline/heading are hidden): the 3D
-		-- wordmark bottom sits at frame y ≈0.291 in every mode, so the rows start
-		-- just below it with the divider in the gap. Kept snug so all three rows
-		-- sit comfortably inside the parchment.
-		-- 3D wordmark bottom sits at frame y ≈0.291 in every mode; rows start just
-		-- below it with the divider centred in the gap. Desktop 0.335 / compact
-		-- 0.325 sit a touch lower than before; fit guard lifts only if needed.
-		optionsTop = if mode == "compact" then 0.331 elseif portrait then 0.336 else 0.341
-		dividerY = (0.291 + optionsTop) * 0.5
+		-- 3D HeroBoard overlay (its 2D logo/tagline/heading are hidden): the ornate
+		-- frame opening spans board y 0.181..0.865 and the 3D wordmark's bottom sits
+		-- at board y ≈0.366 in every mode. Rows start at board y 0.40, just below the
+		-- wordmark/divider; the fit guard keeps the stack inside the parchment with
+		-- margin above the bottom frame lip (opening bottom 0.865).
+		optionsTop = 0.40
+		dividerY = 0.383 -- midway between wordmark bottom (0.366) and first row (0.40)
 		if layout.canvasH > 1 then
 			local visibleCount = 0
 			for _, api in ipairs(self._orderedApis or {}) do
@@ -3439,10 +3471,10 @@ local function applyResponsive(self: any)
 				visibleCount = 3
 			end
 			local stackFrac = (visibleCount * buttonHeight + (visibleCount - 1) * optionGap) / layout.canvasH
-			local maxBottom = 0.87
+			local maxBottom = 0.84
 			if optionsTop + stackFrac > maxBottom then
 				optionsTop = math.max(0.10, maxBottom - stackFrac)
-				dividerY = math.max(0.09, optionsTop - 0.024)
+				dividerY = math.max(0.09, math.min(0.383, optionsTop - 0.024))
 			end
 		end
 	end
@@ -3518,9 +3550,9 @@ local function applyResponsive(self: any)
 
 	-- Panels ---------------------------------------------------------------
 	local titleFont = fontPx("panelHeading")
-	local closeHeight = math.floor(targetPx(44) + 0.5)
-	local closeWidth = if mode == "compact" then 92 elseif mode == "portrait" then 100 else 116
-	local closeFont = fontPx("secondary")
+	local closeHeight = if mode == "compact" then 30 else 32
+	local closeWidth = if mode == "compact" then 64 elseif mode == "portrait" then 68 else 72
+	local closeFont = math.max(14, fontPx("secondary") - 6)
 	local panelMetrics = {
 		{ panel = elements.settings, dividerY = 0.145, scrollY = 0.170, scrollH = 0.768 },
 		{ panel = elements.credits, dividerY = 0.162, scrollY = 0.180, scrollH = 0.758 },
@@ -3535,7 +3567,7 @@ local function applyResponsive(self: any)
 		panel.scroll.Size = UDim2.new(0.86, 0, metrics.scrollH, 0)
 		panel.close.Size = UDim2.fromOffset(closeWidth, closeHeight)
 		theme.applyFont(panel.close, closeFont)
-		panel.close.Position = UDim2.fromScale(0.955, 0.09)
+		panel.close.Position = UDim2.fromScale(0.945, 0.082)
 	end
 	theme.applyFont(elements.credits.subtitle, fontPx("tagline"))
 	elements.credits.subtitle.Position = UDim2.fromScale(0.5, 0.128)
@@ -4158,6 +4190,9 @@ function Controller:_showVoyagePage(pageId: string?): ()
 	end
 	self._voyagePage = pageId
 	self:_stopCountdownLoop()
+	if type(self.options.onVoyagePage) == "function" then
+		pcall(call, self.options.onVoyagePage, pageId, self)
+	end
 
 	if pageId == nil then
 		-- Back to the title options on the same parchment board.
@@ -4550,7 +4585,6 @@ function Controller:_renderLobbyList(list: any)
 		local joinApi = buildPageButton(self, row, {
 			name = "JoinButton",
 			text = "JOIN",
-			pill = true,
 			page = "lobbies",
 			dynamic = true,
 			anchorPoint = Vector2.new(1, 0.5),

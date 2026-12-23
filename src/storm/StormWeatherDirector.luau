@@ -49,72 +49,76 @@ local function rgb(r: number, g: number, b: number): Color3
 end
 
 local FOG_PROFILES = {
+	-- Second-pass cinematic storm grade (guide 38.10): restrained slate-grey
+	-- aerial perspective, near ship/waves crisp; heavy squall fog is temporary.
 	Lull = {
 		Density = 0.09,
-		Haze = 0.65,
-		StartDistance = 360,
+		Haze = 0.72,
+		StartDistance = 340,
 		Offset = 0.22,
-		Glare = 0,
-		Color = rgb(112, 122, 130),
-		Decay = rgb(54, 63, 72),
+		Glare = 0.02,
+		Color = rgb(122, 128, 133),
+		Decay = rgb(62, 69, 75),
 	},
 	Storm = {
 		Density = 0.13,
-		Haze = 1.0,
-		StartDistance = 280,
+		Haze = 0.90,
+		StartDistance = 270,
 		Offset = 0.22,
-		Glare = 0,
-		Color = rgb(105, 116, 126),
-		Decay = rgb(48, 58, 69),
+		Glare = 0.02,
+		Color = rgb(166, 169, 168),
+		Decay = rgb(91, 96, 100),
 	},
 	Squall = {
 		Density = 0.18,
-		Haze = 1.45,
-		StartDistance = 210,
-		Offset = 0.25,
-		Glare = 0,
-		Color = rgb(96, 106, 116),
-		Decay = rgb(42, 51, 61),
+		Haze = 1.35,
+		StartDistance = 205,
+		Offset = 0.24,
+		Glare = 0.02,
+		Color = rgb(128, 133, 136),
+		Decay = rgb(70, 76, 82),
 	},
 	Extreme = {
-		Density = 0.22,
-		Haze = 1.8,
-		StartDistance = 160,
+		Density = 0.21,
+		Haze = 1.62,
+		StartDistance = 165,
 		Offset = 0.25,
-		Glare = 0,
-		Color = rgb(90, 100, 110),
-		Decay = rgb(38, 46, 55),
+		Glare = 0.02,
+		Color = rgb(116, 121, 125),
+		Decay = rgb(62, 68, 74),
 	},
 	-- Storm visibility pocket: only lightens the storm-grey atmosphere slightly
 	-- (never clear blue).
 	Pocket = {
 		Density = 0.11,
-		Haze = 0.82,
-		StartDistance = 320,
+		Haze = 0.80,
+		StartDistance = 310,
 		Offset = 0.22,
-		Glare = 0,
-		Color = rgb(110, 120, 129),
-		Decay = rgb(52, 61, 70),
+		Glare = 0.02,
+		Color = rgb(142, 146, 147),
+		Decay = rgb(77, 83, 88),
 	},
 	Eye = {
 		Density = 0.10,
-		Haze = 0.75,
-		StartDistance = 340,
+		Haze = 0.74,
+		StartDistance = 330,
 		Offset = 0.22,
-		Glare = 0,
-		Color = rgb(110, 120, 129),
-		Decay = rgb(52, 61, 70),
+		Glare = 0.02,
+		Color = rgb(144, 148, 149),
+		Decay = rgb(79, 85, 90),
 	},
 }
 
 local CLOUD_PROFILES = {
-	Lull = { Cover = 0.24, Density = 0.10, Color = rgb(134, 144, 158) },
-	StormBuilding = { Cover = 0.26, Density = 0.12, Color = rgb(132, 142, 156) },
-	FullStorm = { Cover = 0.28, Density = 0.14, Color = rgb(132, 142, 156) },
-	Squall = { Cover = 0.36, Density = 0.20, Color = rgb(118, 128, 142) },
-	Extreme = { Cover = 0.40, Density = 0.22, Color = rgb(110, 120, 134) },
-	Eye = { Cover = 0.22, Density = 0.09, Color = rgb(136, 146, 160) },
-	Pocket = { Cover = 0.25, Density = 0.11, Color = rgb(134, 144, 158) },
+	-- Restrained native dynamic Clouds (38.9.5): cover 0.65-0.78, density
+	-- 0.30-0.45, neutral storm grey. The skybox carries the storm structure.
+	Lull = { Cover = 0.58, Density = 0.24, Color = rgb(118, 119, 118) },
+	StormBuilding = { Cover = 0.64, Density = 0.28, Color = rgb(112, 113, 112) },
+	FullStorm = { Cover = 0.72, Density = 0.38, Color = rgb(104, 105, 103) },
+	Squall = { Cover = 0.78, Density = 0.44, Color = rgb(92, 94, 94) },
+	Extreme = { Cover = 0.80, Density = 0.46, Color = rgb(86, 88, 89) },
+	Eye = { Cover = 0.55, Density = 0.22, Color = rgb(120, 121, 120) },
+	Pocket = { Cover = 0.62, Density = 0.28, Color = rgb(112, 113, 112) },
 }
 
 -- Wind vectors (studs/sec); all stages share the GlobalWind heading ~ (22, 0, -10).
@@ -147,11 +151,11 @@ local STAGES = {
 		Fog = {
 			Density = 0.11,
 			Haze = 0.82,
-			StartDistance = 320,
+			StartDistance = 315,
 			Offset = 0.22,
-			Glare = 0,
-			Color = rgb(108, 119, 128),
-			Decay = rgb(51, 60, 70),
+			Glare = 0.02,
+			Color = rgb(148, 153, 154),
+			Decay = rgb(82, 88, 93),
 		},
 		Clouds = CLOUD_PROFILES.StormBuilding,
 		Wind = WIND_PROFILES.StormBuilding,
@@ -672,7 +676,11 @@ function DirectorInstance:_applyVisuals(flashEnv: number): ()
 	local clouds = self:_ensureClouds()
 	if clouds ~= nil then
 		local _, cloudEff = self:_effectiveProfile()
-		clouds.Enabled = true
+		-- World reveal gate: keep native Clouds off until this client's local
+		-- reveal opens (WorldRevealClient owns the pre-reveal sky/cloud state).
+		local blockClouds = Workspace:GetAttribute("LocalSkyOwner") == "WorldReveal"
+			and Workspace:GetAttribute("WorldRevealed") ~= true
+		clouds.Enabled = not blockClouds
 		clouds.Cover = cloudEff.Cover
 		clouds.Density = cloudEff.Density
 		local lift = math.clamp(flashEnv, 0, 1.5)

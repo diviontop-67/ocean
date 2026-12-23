@@ -1,0 +1,21 @@
+{
+  "base": {
+    "Bk": { "assetId": 95731327258366, "file": "assets/sky_v5/StormSkyV5_Bk.png" },
+    "Dn": { "assetId": 88526429314886, "file": "assets/sky_v5/StormSkyV5_Dn.png" },
+    "Ft": { "assetId": 95405753533126, "file": "assets/sky_v5/StormSkyV5_Ft.png" },
+    "Lf": { "assetId": 95159345279007, "file": "assets/sky_v5/StormSkyV5_Lf.png" },
+    "Rt": { "assetId": 120674708423501, "file": "assets/sky_v5/StormSkyV5_Rt.png" },
+    "Up": { "assetId": 119194079440491, "file": "assets/sky_v5/StormSkyV5_Up.png" }
+  },
+  "flash": {
+    "Bk": { "assetId": 84353361528501, "file": "assets/sky_v5/StormSkyV5Flash_Bk.png" },
+    "Dn": { "assetId": 91602166262124, "file": "assets/sky_v5/StormSkyV5Flash_Dn.png" },
+    "Ft": { "assetId": 129747215029311, "file": "assets/sky_v5/StormSkyV5Flash_Ft.png" },
+    "Lf": { "assetId": 99017325640263, "file": "assets/sky_v5/StormSkyV5Flash_Lf.png" },
+    "Rt": { "assetId": 131493049241068, "file": "assets/sky_v5/StormSkyV5Flash_Rt.png" },
+    "Up": { "assetId": 117481425335893, "file": "assets/sky_v5/StormSkyV5Flash_Up.png" }
+  },
+  "cave_dark": { "assetId": 74824568540475, "file": "assets/sky_v5/CaveSkyDark.png" },
+  "seam_report": "assets/sky_v5/seam_report.json",
+  "generator": "tools/gen_storm_sky_v5.py"
+}

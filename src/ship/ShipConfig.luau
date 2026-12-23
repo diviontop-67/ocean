@@ -1,0 +1,322 @@
+--!nonstrict
+--[[
+ShipConfig - single source of truth for TEMPEST TIDE ship / intro / sailing tuning.
+
+Pure data + pure helper functions (no Instance access, no globals) so it can be
+required both on server/client from ReplicatedStorage.ShipShared and from Lune
+tests.  Units: 1 stud = 0.28 m, gravity 35.02 studs/s^2, water density 1 RMU/stud^3.
+
+Coordinate convention (ship local space):
+  forward = -Z, starboard = +X, up = +Y.
+World intro layout: cave portal plane at (-420, 0, 270), outward normal (0,0,-1);
+ship spawn root at (-420, 0.5, 398) facing -Z.
+]]
+
+local ShipConfig = {}
+
+ShipConfig.Version = "1.0.0"
+
+ShipConfig.Ship = {
+	MinimumProbeCount = 8,
+	RecommendedProbeCount = 10,
+	MaxCrew = 4,
+	VisualPartsMassless = true,
+	Length = 56,
+	Beam = 18,
+	Height = 40,
+	TargetDraft = 3.5,
+	PlaceholderPartBudget = 150,
+	SeatOrder = { "Helm", "Port", "Starboard", "Lookout" },
+	SeatNames = {
+		Helm = "HelmSeat",
+		Port = "PortSeat",
+		Starboard = "StarboardSeat",
+		Lookout = "LookoutSeat",
+	},
+}
+
+-- Collision groups registered centrally by ShipAssemblySetup.ensureCollisionGroups
+ShipConfig.CollisionGroups = {
+	ShipVisual = "ShipVisual",
+	ShipCollision = "ShipCollision",
+	Crew = "Crew",
+	TunnelCollision = "TunnelCollision",
+	WaterfallVFX = "WaterfallVFX",
+	Decorative = "Decorative",
+}
+
+ShipConfig.Buoyancy = {
+	WaterDensity = 1.0,
+	TargetDraft = 3.5,
+	VerticalDampingRatio = 0.78,
+	LinearDrag = 0.16, -- 1/s (per unit DragArea share)
+	QuadraticDrag = 0.010, -- 1/stud
+	MaxBuoyancyMultiplier = 2.2, -- per-probe lift cap = AssemblyMass*g*this*AreaWeight
+	MaxSubmergenceMultiplier = 1.7, -- MaxSubmergence = TargetDraft*this
+	MaxDragMultiplier = 0.65, -- total water drag capped at AssemblyMass*g*this
+	BowImpactThreshold = 0.34,
+	BowImpactCooldown = 0.9,
+	BowImpactHullThreshold = 0.78,
+	StatsPublishInterval = 0.1,
+}
+
+ShipConfig.Controls = {
+	MaxForwardSpeed = 32,
+	MaxReverseSpeed = 8,
+	MaxAuxMotorAccel = 2.4, -- studs/s^2 at full throttle (relative to g-scaled mass)
+	AuxMotorEnabled = false,
+	BrakeDecel = 3.2, -- studs/s^2 at full brake
+	ThrottleResponse = 2.2,
+	RudderResponse = 3.2,
+	SailTrimResponse = 1.8,
+
+	-- Sail model: F = q * SailArea * C(angle), q = 0.5 * AirDensity * |Va|^2
+	AirDensity = 1.0,
+	SailArea = 520, -- effective sail area (studs^2) of the 56x40 placeholder rig
+	SailMaxAccel = 15.0, -- hard cap on sail drive force / AssemblyMass (studs/s^2)
+	SailLateralMaxAccel = 6.0, -- cap on sail lateral (leeway/heel) force / mass
+	SailMinTrimScale = 0.22,
+	SailDefaultTrim = 0.35, -- normalized input (-1 fold .. +1 full) when no helm input
+	SailUpwindDrive = 0.06,
+	SailDefaultWind = { X = 22, Y = 0, Z = -10 },
+
+	-- Keel lateral resistance at KeelForceReference
+	KeelLinearAccel = 0.9, -- 1/s
+	KeelQuadraticAccel = 0.16, -- 1/stud
+	KeelMaxAccel = 7.5, -- cap force / mass
+
+	-- Rudder lateral force at RudderForceReference
+	RudderAccel = 0.55, -- force/mass = coeff * u * |u| (u = water-relative forward speed)
+	RudderMaxAccel = 8.0,
+
+	SpeedGovernorMargin = 4.0,
+}
+
+ShipConfig.Stability = {
+	RightingAccel = 7.5, -- torque / mass around roll & pitch axis (studs/s^2 per rad-ish)
+	AngularDampingAccel = 5.5, -- torque / mass damping on angular velocity
+	MaxTorqueAccel = 11.0, -- torque cap / mass
+	CapsizeThresholdDeg = 105,
+	CapsizeExitDeg = 45,
+	CapsizeRecoveryAccel = 12.0,
+	HeelWarnDeg = 16,
+	HeelDangerDeg = 28,
+	HeelCapsizeRiskDeg = 75,
+}
+
+ShipConfig.Intro = {
+	BowContactTime = 6.0,
+	MinBowContactTime = 5.0,
+	MaxBowContactTime = 7.0,
+	IntroSpeed = 16.5, -- studs/s | bow starts 100 studs from gate -> ~6.06 s
+	IdleDelay = 0.8,
+	ReadyFallbackDelay = 8.0,
+	AllowHeave = true,
+	AllowPitch = true,
+	AllowRoll = true,
+	KeepBuoyancyEnabled = true,
+	CenterlineX = -420,
+	LateralCorrectionGain = 0.55,
+	LateralCorrectionMax = 5.0, -- studs/s target lateral velocity
+	DriveAccelGain = 2.6, -- 1/s closed-loop horizontal velocity gain
+	MaxIntroAccel = 4.5, -- studs/s^2
+	DriveForceCapAccel = 6.0,
+	CurtainDragDuration = 0.4,
+	CurtainDragAccel = 2.6,
+	WorldRevealDelay = 1.1,
+	NormalSailingDelay = 1.5,
+	Spawn = { X = -420, Y = 0.5, Z = 398 },
+	Gate = { X = -420, Y = 0, Z = 270 },
+	GateLook = { X = 0, Y = 0, Z = -1 },
+}
+
+ShipConfig.Tunnel = {
+	SideClearanceMinimum = 4,
+	SideClearanceRatio = 0.20,
+	OverheadMinimum = 8,
+	OverheadRatio = 0.20,
+	VisualShellCollidable = false,
+	Length = 230,
+	PortalZ = 270,
+	Origin = { X = -420, Y = 0, Z = 270 },
+}
+
+ShipConfig.Waterfall = {
+	VisualCollidable = false,
+	LensDuration = 2.0,
+	SternClearMargin = 3,
+	BowGap = 0,
+}
+
+ShipConfig.StormHandoff = {
+	BlendDuration = 1.5,
+	PreserveWavePhase = true,
+}
+
+ShipConfig.Crew = {
+	UseJumpPower = false,
+	JumpHeight = 7.32,
+	SeatHoverStuds = 4.0,
+	ReseatDelay = 0.25,
+}
+
+ShipConfig.Ownership = {
+	MaxSpeed = 62,
+	MaxAccel = 42,
+	MaxAngularSpeed = 3.4,
+	MaxPosDeltaPerSec = 80,
+	SuspiciousWindow = 1.0,
+	FlagsBeforeRecovery = 4,
+	FlagLogInterval = 4.0,
+	RecoveryCooldown = 1.5,
+	RecoveryDampRate = 6.0,
+	Bounds = { MinX = -950, MaxX = 750, MinZ = -650, MaxZ = 950, MinY = -40, MaxY = 160 },
+}
+
+ShipConfig.Camera = {
+	BaseFOV = 68,
+	WaterfallFOV = 76,
+	FollowBack = 92,
+	FollowUp = 34,
+	LookAhead = 16,
+	PositionSharpness = 2.4,
+	LookSharpness = 4.5,
+	FOVSharpness = 2.2,
+	ShakeAmplitude = 0.55,
+	ShakeFrequency = 26,
+	ShakeDuration = 0.55,
+	ReducedMotionScale = 0.15,
+	IntroDistanceToGateFOV = 140, -- full widen by the time bow is this close
+}
+
+ShipConfig.Hud = {
+	MinimalOnReducedMotion = true,
+	UpdateHz = 12,
+}
+
+ShipConfig.Wake = {
+	MaxParticles = 80,
+	BowSprayRate = 14,
+	SideSprayRate = 8,
+	WakeSpeedMin = 2.0,
+	WakeSpeedMax = 28.0,
+}
+
+-- Audio IDs fall back to the existing uploaded wind/ocean/rain/foley loops so the
+-- intro is never silent before a dedicated ship audio pack is deployed.  A
+-- ReplicatedStorage.ShipShared.ShipAudioAssets module (if generated from
+-- _asset_ids_ship_audio.json) overrides matching keys; see ShipAudioController.
+ShipConfig.Audio = {
+	Fallback = {
+		WindLow = "127466661994811",
+		WindHigh = "107522628617087",
+		OceanBed = "87914915014687",
+		RainFar = "125597653339706",
+		RainNear = "71953586252213",
+		InteriorRain = "139701914699375",
+		HullCreak1 = "92978440202351",
+		HullCreak2 = "132568377484653",
+		Rigging1 = "105123656207763",
+		Rigging2 = "74108230777455",
+		WakeSlosh1 = "124550191786316",
+		WakeSlosh2 = "132237471875621",
+		WaveImpact1 = "106679641127094",
+		WaveImpact2 = "125013212639986",
+		WaveImpact3 = "85029127238101",
+	},
+	-- Optional direct overrides (populate from _asset_ids_ship_audio.json when available).
+	CaveAmbience = nil,
+	WaterfallRoar = nil,
+	BowSplash = nil,
+	HullWash = nil,
+	SternClear = nil,
+	MasterVolumeAttributes = {
+		"TT_MasterVolume",
+		"TT_AudioMasterVolume",
+		"TT_SfxVolume",
+	},
+}
+
+-- Polar / sail efficiency helpers (pure, exported for tests) -------------------
+-- cosA = apparent-wind forward component / |Va_horizontal| in [-1, 1]:
+--   +1 = dead following wind, 0 = beam reach, -1 = dead headwind (no-go).
+local POLAR_POINTS = {
+	{ -1.00, 0.06, 0.28 }, -- headwind / in-irons
+	{ -0.75, 0.12, 0.36 }, -- no-go boundary
+	{ -0.35, 0.62, 0.56 }, -- close reach
+	{ 0.00, 1.00, 0.42 }, -- beam reach
+	{ 0.45, 1.00, 0.22 }, -- broad reach
+	{ 0.85, 0.80, 0.08 }, -- running
+	{ 1.00, 0.66, 0.04 }, -- dead following wind (blanketed, controlled)
+}
+
+local function interp(x, c1, c2)
+	if x <= POLAR_POINTS[1][1] then
+		return POLAR_POINTS[1][c1], POLAR_POINTS[1][c2]
+	end
+	for i = 1, #POLAR_POINTS - 1 do
+		local a = POLAR_POINTS[i]
+		local b = POLAR_POINTS[i + 1]
+		if x <= b[1] then
+			local f = (x - a[1]) / (b[1] - a[1])
+			return a[c1] + (b[c1] - a[c1]) * f, a[c2] + (b[c2] - a[c2]) * f
+		end
+	end
+	local last = POLAR_POINTS[#POLAR_POINTS]
+	return last[c1], last[c2]
+end
+
+--- Sail drive efficiency (0..1) for apparent-wind angle cosA relative to the bow.
+function ShipConfig.sailDriveEfficiency(cosA)
+	cosA = math.clamp(cosA, -1, 1)
+	local drive = interp(cosA, 2, 3)
+	return drive
+end
+
+--- Sail lateral (leeway/heel) coefficient (>=0) for apparent-wind angle cosA.
+function ShipConfig.sailLateralCoefficient(cosA)
+	cosA = math.clamp(cosA, -1, 1)
+	local _, lateral = interp(cosA, 2, 3)
+	return lateral
+end
+
+--- Normalized input SailTrim (-1..1) -> effective sail-area scale (SailMinTrimScale..1).
+function ShipConfig.sailTrimToScale(trim)
+	trim = math.clamp(if type(trim) == "number" and trim == trim then trim else 0, -1, 1)
+	local norm = (trim + 1) * 0.5
+	return ShipConfig.Controls.SailMinTrimScale + (1 - ShipConfig.Controls.SailMinTrimScale) * norm
+end
+
+--- Compute buoyancy calibration shared by server controller + tests.
+-- totalPatchArea = BaseMass / (rho * TargetDraft)
+function ShipConfig.calibratePatchArea(baseMass, waterDensity, targetDraft)
+	local rho = waterDensity or ShipConfig.Buoyancy.WaterDensity
+	local draft = targetDraft or ShipConfig.Buoyancy.TargetDraft
+	if type(baseMass) ~= "number" or baseMass ~= baseMass or baseMass <= 0 then
+		return 0
+	end
+	return baseMass / (rho * draft)
+end
+
+--- Default helm input payload (used when no helm operator is seated).
+function ShipConfig.defaultInput()
+	return { Throttle = 0, Rudder = 0, SailTrim = ShipConfig.Controls.SailDefaultTrim, Brake = 0 }
+end
+
+--- Expected bow contact travel time (QA helper).
+function ShipConfig.expectedBowContactTime(spawnZ, bowLocalZ, gateZ, speed)
+	local distance = math.abs(spawnZ + bowLocalZ - gateZ)
+	return distance / math.max(0.01, speed or ShipConfig.Intro.IntroSpeed)
+end
+
+ShipConfig.Intro.states = {
+	"CaveIdle",
+	"TransitStarted",
+	"BowEntersWaterfall",
+	"HullInsideCurtain",
+	"SternClearsWaterfall",
+	"WorldReveal",
+	"NormalSailing",
+}
+
+return ShipConfig

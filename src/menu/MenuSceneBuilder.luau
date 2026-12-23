@@ -110,6 +110,7 @@ export type BuiltScene = {
 	stats: { parts: number, beams: number, lights: number, attachments: number, guiObjects: number },
 	destroyed: boolean,
 	setBoardArtVisible: (boolean) -> (),
+	setBoardLogoVisible: (boolean) -> (),
 	destroy: () -> (),
 }
 
@@ -511,7 +512,7 @@ local function buildBoardSurface(
 	if parchmentId ~= nil then
 		local base = newImage(stats, root, "ParchmentBase", z.Base)
 		base.Image = parchmentId
-		base.ScaleType = Enum.ScaleType.Crop
+		base.ScaleType = Enum.ScaleType.Stretch
 		base.ImageTransparency = 0
 	else
 		buildParchmentFallback(stats, root, z.Base)
@@ -523,7 +524,7 @@ local function buildBoardSurface(
 	if cartoId ~= nil then
 		local carto = newImage(stats, root, "CartographyOverlay", z.Cartography)
 		carto.Image = cartoId
-		carto.ScaleType = Enum.ScaleType.Crop
+		carto.ScaleType = Enum.ScaleType.Stretch
 		carto.ImageTransparency = SurfaceCfg.CartographyTransparency
 	else
 		buildInkFallback(stats, root, z.FallbackInk)
@@ -569,14 +570,40 @@ local function buildBoardSurface(
 	local logoId = normalizeAsset(assets[AssetKeys.Logo])
 	used[AssetKeys.Logo] = logoId
 	if logoId ~= nil then
+		-- Soft drop shadow + dark outline copies of the wordmark, drawn behind
+		-- the logo. The ornate frame's opening is now filled edge-to-edge by the
+		-- map art, so the dark backing keeps the thin cream serif strokes (e.g.
+		-- the second T of TEMPEST) crisp against the bright parchment.
+		local logoW = SurfaceCfg.Logo.Width
+		local logoH = SurfaceCfg.Logo.Height
+		local logoPos = SurfaceCfg.Logo.Center
+
+		local logoShadow = newImage(stats, root, "TitleLogoShadow", z.Logo)
+		logoShadow.Image = logoId
+		logoShadow.ScaleType = Enum.ScaleType.Stretch
+		logoShadow.Size = UDim2.fromScale(logoW + 0.0075, logoH + 0.011)
+		logoShadow.Position = UDim2.fromScale(logoPos.X + 0.002, logoPos.Y + 0.0045)
+		logoShadow.AnchorPoint = Vector2.new(0.5, 0.5)
+		logoShadow.ImageColor3 = Palette.DarkWood
+		logoShadow.ImageTransparency = 0.52
+
+		local logoOutline = newImage(stats, root, "TitleLogoOutline", z.Logo)
+		logoOutline.Image = logoId
+		logoOutline.ScaleType = Enum.ScaleType.Stretch
+		logoOutline.Size = UDim2.fromScale(logoW + 0.005, logoH + 0.008)
+		logoOutline.Position = UDim2.fromScale(logoPos.X, logoPos.Y)
+		logoOutline.AnchorPoint = Vector2.new(0.5, 0.5)
+		logoOutline.ImageColor3 = Palette.DarkWood
+		logoOutline.ImageTransparency = 0.10
+
 		local logo = newImage(stats, root, "TitleLogo", z.Logo)
 		logo.Image = logoId
 		-- Stretch in an aspect-correct box: Roblox's 3D SurfaceGui Fit path
 		-- cropped the top of wide wordmark images, while Stretch at the exact
 		-- 3600:531 box aspect renders the full lettering undistorted.
 		logo.ScaleType = Enum.ScaleType.Stretch
-		logo.Size = UDim2.fromScale(SurfaceCfg.Logo.Width, SurfaceCfg.Logo.Height)
-		logo.Position = UDim2.fromScale(SurfaceCfg.Logo.Center.X, SurfaceCfg.Logo.Center.Y)
+		logo.Size = UDim2.fromScale(logoW, logoH)
+		logo.Position = UDim2.fromScale(logoPos.X, logoPos.Y)
 		logo.AnchorPoint = Vector2.new(0.5, 0.5)
 	else
 		-- Clearly-marked live-text fallback; disappears automatically once menu_logo is supplied.
@@ -605,68 +632,36 @@ local function buildBoardSurface(
 		subtitle:SetAttribute("Fallback", true)
 	end
 
-	-- 5. Inner ink border + optional corner ornaments --------------------------
-	local inset = SurfaceCfg.Inset
-	local function borderLine(name: string, size: UDim2, position: UDim2)
-		local line = newFrame(stats, root, name, z.Border)
-		line.Size = size
-		line.Position = position
-		line.AnchorPoint = Vector2.new(0.5, 0.5)
-		line.BackgroundColor3 = Palette.MutedInk
-		line.BackgroundTransparency = 0.62
-		return line
-	end
-	borderLine("BorderTop", UDim2.fromScale(1 - inset * 2, 0.0024), UDim2.fromScale(0.5, inset))
-	borderLine("BorderBottom", UDim2.fromScale(1 - inset * 2, 0.0024), UDim2.fromScale(0.5, 1 - inset))
-	borderLine("BorderLeft", UDim2.fromScale(0.0014, 1 - inset * 2), UDim2.fromScale(inset, 0.5))
-	borderLine("BorderRight", UDim2.fromScale(0.0014, 1 - inset * 2), UDim2.fromScale(1 - inset, 0.5))
-
-	local ornamentId = normalizeAsset(assets[AssetKeys.FrameOrnament])
-	used[AssetKeys.FrameOrnament] = ornamentId
-	if ornamentId ~= nil then
-		local oSize = SurfaceCfg.OrnamentSize
-		local corners = {
-			{ name = "OrnamentTL", position = UDim2.fromScale(inset, inset), anchor = Vector2.new(0, 0), rotation = 0 },
-			{ name = "OrnamentTR", position = UDim2.fromScale(1 - inset, inset), anchor = Vector2.new(1, 0), rotation = 90 },
-			{ name = "OrnamentBR", position = UDim2.fromScale(1 - inset, 1 - inset), anchor = Vector2.new(1, 1), rotation = 180 },
-			{ name = "OrnamentBL", position = UDim2.fromScale(inset, 1 - inset), anchor = Vector2.new(0, 1), rotation = 270 },
-		}
-		for _, corner in ipairs(corners) do
-			local img = newImage(stats, root, corner.name, z.Ornament)
-			img.Image = ornamentId
-			img.ScaleType = Enum.ScaleType.Fit
-			img.Size = UDim2.fromScale(oSize.X, oSize.Y)
-			img.Position = corner.position
-			img.AnchorPoint = corner.anchor
-			img.Rotation = corner.rotation
-			img.ImageTransparency = 0.08
-		end
-	end
-
-	-- 6. Aged edge shading (always on; helps both art and fallback read as physical) --
-	local edge = SurfaceCfg.EdgeVignette
-	local function vignette(name: string, size: UDim2, position: UDim2, rotation: number)
-		local strip = newFrame(stats, root, name, z.Vignette)
-		strip.Size = size
-		strip.Position = position
-		strip.BackgroundColor3 = Palette.DarkWood
-		strip.BackgroundTransparency = 0
-		addGradient(strip, Palette.DarkWood, NumberSequence.new({
-			NumberSequenceKeypoint.new(0, 0.52),
-			NumberSequenceKeypoint.new(1, 1),
-		}), rotation)
-	end
-	vignette("VignetteTop", UDim2.fromScale(1, edge.Vertical), UDim2.fromScale(0, 0), 90)
-	vignette("VignetteBottom", UDim2.fromScale(1, edge.Vertical), UDim2.fromScale(0, 1 - edge.Vertical), 270)
-	vignette("VignetteLeft", UDim2.fromScale(edge.Horizontal, 1), UDim2.fromScale(0, 0), 0)
-	vignette("VignetteRight", UDim2.fromScale(edge.Horizontal, 1), UDim2.fromScale(1 - edge.Horizontal, 0), 180)
-
+	-- The ornate frame model supplies the entire border. The map art now fills
+	-- the opening edge-to-edge (no inner ink border, corner ornaments or edge
+	-- vignette here, which previously read as a second wooden frame inside the
+	-- imported one).
 	return gui
 end
 
 --------------------------------------------------------------------------------
--- HeroBoard: layered frame + parchment panel + SurfaceGui + timber easel
+-- HeroBoard: user-supplied ornate frame (MenuFrameModel) + parchment panel + SurfaceGui + timber easel
 --------------------------------------------------------------------------------
+
+-- Locate the mesh inside the template Model cloned from frame.glb. Returns nil when the
+-- template has not been inserted (builder then falls back to the old wooden frame).
+local function findFrameTemplate(): MeshPart?
+	local ok, node = pcall(function()
+		return game:GetService("ReplicatedStorage"):WaitForChild(BoardCfg.FrameModelName, 3)
+	end)
+	if not ok or node == nil then
+		return nil
+	end
+	local inst = node :: Instance
+	if inst:IsA("MeshPart") then
+		return inst
+	end
+	local mesh = inst:FindFirstChildWhichIsA("MeshPart", true)
+	if mesh ~= nil then
+		return mesh
+	end
+	return nil
+end
 
 local function buildHeroBoard(
 	stats: Stats,
@@ -680,15 +675,12 @@ local function buildHeroBoard(
 	model.Parent = menuFolder
 	nodes.HeroBoard = model
 
-	local halfW = BoardCfg.Width * 0.5 -- 9.1
-	local halfH = BoardCfg.Height * 0.5 -- 5.6
-	local artHalfW = BoardCfg.ArtWidth * 0.5 -- 8.0
-	local artHalfH = BoardCfg.ArtHeight * 0.5 -- 4.5
-	local border = BoardCfg.FrameBorder -- 1.1
-	local railZ = BoardCfg.RailFrontZ + BoardCfg.RailDepth * 0.5 -- -0.15
-	local cornerSize = BoardCfg.CornerBlockSize -- 1.3
-	local cornerX = halfW - cornerSize * 0.5 + 0.02 -- 8.47
-	local cornerY = halfH - cornerSize * 0.5 + 0.02 -- 4.97
+	local halfW = BoardCfg.Width * 0.5 -- 9.593
+	local halfH = BoardCfg.Height * 0.5 -- 7.0
+	local artHalfW = BoardCfg.ArtWidth * 0.5 -- 7.763
+	local artHalfH = BoardCfg.ArtHeight * 0.5 -- 4.7835
+	local artCx = BoardCfg.OpeningCenter.X -- -0.006 (opening centre in board-plane space)
+	local artCy = BoardCfg.OpeningCenter.Y -- -0.3218 (opening sits lower: thicker top border)
 
 	local function boardPart(
 		name: string,
@@ -711,105 +703,91 @@ local function buildHeroBoard(
 		})
 	end
 
-	-- Backing board (behind everything) ----------------------------------------
+	-- Dark backing panel directly behind the parchment so nothing shows through the opening.
 	boardPart(
 		"FrameBacking",
-		Vector3.new(BoardCfg.Width - 0.2, BoardCfg.Height - 0.2, BoardCfg.BackingDepth),
-		0,
-		0,
-		BoardCfg.BackingDepth * 0.5,
+		Vector3.new(BoardCfg.ArtWidth + 1.6, BoardCfg.ArtHeight + 1.6, BoardCfg.BackingDepth),
+		artCx,
+		artCy,
+		BoardCfg.ArtPlaneZ + BoardCfg.ParchmentThickness + BoardCfg.BackingDepth * 0.5,
 		Palette.DarkWood,
 		Enum.Material.Wood,
-		true
+		false
 	)
 
-	-- Layered rails: top/bottom dark, left/right secondary wood -----------------
-	local railDepth = BoardCfg.RailDepth
-	boardPart("FrameTop", Vector3.new(BoardCfg.Width, border, railDepth), 0, artHalfH + border * 0.5, railZ, Palette.DarkWood, Enum.Material.Wood, true)
-	boardPart("FrameBottom", Vector3.new(BoardCfg.Width, border, railDepth), 0, -(artHalfH + border * 0.5), railZ, Palette.DarkWood, Enum.Material.Wood, true)
-	boardPart("FrameLeft", Vector3.new(border, BoardCfg.ArtHeight, railDepth), -(artHalfW + border * 0.5), 0, railZ, Palette.SecondaryWood, Enum.Material.Wood, true)
-	boardPart("FrameRight", Vector3.new(border, BoardCfg.ArtHeight, railDepth), artHalfW + border * 0.5, 0, railZ, Palette.SecondaryWood, Enum.Material.Wood, true)
+	local template = findFrameTemplate()
+	if template ~= nil then
+		-- Ornate frame MeshPart (frame.glb). The model's front face is +Z, so rotate
+		-- 180 deg around Y to face the board's -Z front. Uniform world scale keeps the
+		-- outer height at 14.0 studs; the opening is centred on the parchment below.
+		local frameModel = Instance.new("Model")
+		frameModel.Name = "OrnateFrame"
+		frameModel.Parent = model
+		nodes.OrnateFrame = frameModel
 
-	-- Corner joint blocks -------------------------------------------------------
-	local cornerSigns = {
-		{ name = "TL", sx = -1, sy = 1 },
-		{ name = "TR", sx = 1, sy = 1 },
-		{ name = "BL", sx = -1, sy = -1 },
-		{ name = "BR", sx = 1, sy = -1 },
-	}
-	for _, c in ipairs(cornerSigns) do
-		boardPart(
-			"FrameCorner" .. c.name,
-			Vector3.new(cornerSize, cornerSize, railDepth + 0.1),
-			c.sx * cornerX,
-			c.sy * cornerY,
-			railZ,
-			Palette.SecondaryWood,
-			Enum.Material.Wood,
-			false
-		)
-		-- Brass corner boss
-		makeCylinder(
-			stats,
-			model,
-			"FrameBoss" .. c.name,
-			boardPoint(c.sx * cornerX, c.sy * cornerY, -0.45),
-			"Z",
-			BoardCfg.CornerBossDiameter,
-			BoardCfg.CornerBossDepth,
-			Palette.AgedGold,
-			Enum.Material.Metal
-		)
+		local mesh = template:Clone()
+		for _, d in ipairs(mesh:GetDescendants()) do
+			if d:IsA("PackageLink") or d:IsA("LuaSourceContainer") then
+				d:Destroy()
+			end
+		end
+		mesh.Name = "FrameMesh"
+		mesh.Anchored = true
+		mesh.CanCollide = false
+		mesh.CanTouch = false
+		mesh.CanQuery = false
+		mesh.Massless = true
+		mesh.CastShadow = true
+		pcall(function()
+			mesh.CollisionFidelity = Enum.CollisionFidelity.Box
+		end)
+		mesh.Size = BoardCfg.FrameModelSize * BoardCfg.FrameScale
+		mesh.CFrame = BOARD_CF * CFrame.new(0, 0, BoardCfg.FrameCenterZ) * CFrame.Angles(0, math.pi, 0)
+		mesh.Parent = frameModel
+		frameModel.PrimaryPart = mesh
+		stats.parts += 1
+		nodes.OrnateFrameMesh = mesh
+	else
+		-- Legacy fallback (only when ReplicatedStorage.MenuFrameModel is absent): code-built
+		-- wooden rails laid out around the opening rect so the board still reads as framed.
+		local leftBorder = halfW + artCx - artHalfW
+		local rightBorder = halfW - (artCx + artHalfW)
+		local topBorder = halfH - (artCy + artHalfH)
+		local bottomBorder = halfH + (artCy - artHalfH)
+		local railDepth = 0.46
+		local railZ = -0.22
+		boardPart("FrameTop", Vector3.new(BoardCfg.Width, topBorder, railDepth), 0, halfH - topBorder * 0.5, railZ, Palette.DarkWood, Enum.Material.Wood, true)
+		boardPart("FrameBottom", Vector3.new(BoardCfg.Width, bottomBorder, railDepth), 0, -halfH + bottomBorder * 0.5, railZ, Palette.DarkWood, Enum.Material.Wood, true)
+		boardPart("FrameLeft", Vector3.new(leftBorder, BoardCfg.Height - topBorder - bottomBorder, railDepth), -halfW + leftBorder * 0.5, artCy, railZ, Palette.SecondaryWood, Enum.Material.Wood, true)
+		boardPart("FrameRight", Vector3.new(rightBorder, BoardCfg.Height - topBorder - bottomBorder, railDepth), halfW - rightBorder * 0.5, artCy, railZ, Palette.SecondaryWood, Enum.Material.Wood, true)
+
+		local cornerSize = 1.1
+		local cornerSigns = {
+			{ name = "TL", sx = -1, sy = 1 },
+			{ name = "TR", sx = 1, sy = 1 },
+			{ name = "BL", sx = -1, sy = -1 },
+			{ name = "BR", sx = 1, sy = -1 },
+		}
+		for _, c in ipairs(cornerSigns) do
+			local cx = c.sx * (halfW - cornerSize * 0.5)
+			local cy = c.sy * (halfH - cornerSize * 0.5)
+			boardPart("FrameCorner" .. c.name, Vector3.new(cornerSize, cornerSize, railDepth + 0.1), cx, cy, railZ, Palette.SecondaryWood, Enum.Material.Wood, false)
+			makeCylinder(stats, model, "FrameBoss" .. c.name, boardPoint(cx, cy, -0.48), "Z", 0.46, 0.14, Palette.AgedGold, Enum.Material.Metal)
+		end
+
+		local filletW = 0.12
+		boardPart("InnerFilletTop", Vector3.new(BoardCfg.ArtWidth + filletW * 2, filletW, 0.16), artCx, artCy + artHalfH + filletW * 0.5, -0.34, Palette.AgedGold, Enum.Material.Metal, false)
+		boardPart("InnerFilletBottom", Vector3.new(BoardCfg.ArtWidth + filletW * 2, filletW, 0.16), artCx, artCy - artHalfH - filletW * 0.5, -0.34, Palette.AgedGold, Enum.Material.Metal, false)
+		boardPart("InnerFilletLeft", Vector3.new(filletW, BoardCfg.ArtHeight + filletW * 2, 0.16), artCx - artHalfW - filletW * 0.5, artCy, -0.34, Palette.AgedGold, Enum.Material.Metal, false)
+		boardPart("InnerFilletRight", Vector3.new(filletW, BoardCfg.ArtHeight + filletW * 2, 0.16), artCx + artHalfW + filletW * 0.5, artCy, -0.34, Palette.AgedGold, Enum.Material.Metal, false)
 	end
 
-	-- Outer bevel trim strips ---------------------------------------------------
-	local trimW = BoardCfg.OuterTrimWidth
-	boardPart("OuterTrimTop", Vector3.new(BoardCfg.Width + 0.3, trimW, 0.34), 0, halfH + trimW * 0.5, -0.10, Palette.SecondaryWood, Enum.Material.Wood, false)
-	boardPart("OuterTrimBottom", Vector3.new(BoardCfg.Width + 0.3, trimW, 0.34), 0, -(halfH + trimW * 0.5), -0.10, Palette.SecondaryWood, Enum.Material.Wood, false)
-	boardPart("OuterTrimLeft", Vector3.new(trimW, BoardCfg.Height - trimW * 2 + 0.04, 0.34), -(halfW + trimW * 0.5), 0, -0.10, Palette.SecondaryWood, Enum.Material.Wood, false)
-	boardPart("OuterTrimRight", Vector3.new(trimW, BoardCfg.Height - trimW * 2 + 0.04, 0.34), halfW + trimW * 0.5, 0, -0.10, Palette.SecondaryWood, Enum.Material.Wood, false)
-
-	-- Inner antique-gold fillets just outside the art opening -------------------
-	local filletW = BoardCfg.InnerFilletWidth -- 0.12
-	boardPart("InnerFilletTop", Vector3.new(BoardCfg.ArtWidth + filletW * 2, filletW, 0.16), 0, artHalfH + filletW * 0.5, -0.34, Palette.AgedGold, Enum.Material.Metal, false)
-	boardPart("InnerFilletBottom", Vector3.new(BoardCfg.ArtWidth + filletW * 2, filletW, 0.16), 0, -(artHalfH + filletW * 0.5), -0.34, Palette.AgedGold, Enum.Material.Metal, false)
-	boardPart("InnerFilletLeft", Vector3.new(filletW, BoardCfg.ArtHeight + filletW * 2, 0.16), -(artHalfW + filletW * 0.5), 0, -0.34, Palette.AgedGold, Enum.Material.Metal, false)
-	boardPart("InnerFilletRight", Vector3.new(filletW, BoardCfg.ArtHeight + filletW * 2, 0.16), artHalfW + filletW * 0.5, 0, -0.34, Palette.AgedGold, Enum.Material.Metal, false)
-
-	-- Nails (2 per rail, small brass heads) ------------------------------------
-	local nailDiameter = BoardCfg.NailDiameter
-	local nailLength = BoardCfg.NailDepth
-	local nailZ = -0.41
-	local nailPositions = {
-		{ name = "TopL", x = -5.6, y = artHalfH + border * 0.5 },
-		{ name = "TopR", x = 5.6, y = artHalfH + border * 0.5 },
-		{ name = "BottomL", x = -5.6, y = -(artHalfH + border * 0.5) },
-		{ name = "BottomR", x = 5.6, y = -(artHalfH + border * 0.5) },
-		{ name = "LeftT", x = -(artHalfW + border * 0.5), y = 2.8 },
-		{ name = "LeftB", x = -(artHalfW + border * 0.5), y = -2.8 },
-		{ name = "RightT", x = artHalfW + border * 0.5, y = 2.8 },
-		{ name = "RightB", x = artHalfW + border * 0.5, y = -2.8 },
-	}
-	for _, n in ipairs(nailPositions) do
-		makeCylinder(
-			stats,
-			model,
-			"FrameNail" .. n.name,
-			boardPoint(n.x, n.y, nailZ),
-			"Z",
-			nailDiameter,
-			nailLength,
-			Palette.AgedGold,
-			Enum.Material.Metal
-		)
-	end
-
-	-- Parchment panel + SurfaceGui --------------------------------------------
+	-- Parchment panel + SurfaceGui (exact opening size, recessed 0.45 studs behind the frame lip)
 	local parchment = boardPart(
 		"Parchment",
 		Vector3.new(BoardCfg.ArtWidth, BoardCfg.ArtHeight, BoardCfg.ParchmentThickness),
-		0,
-		0,
+		artCx,
+		artCy,
 		BoardCfg.ArtPlaneZ + BoardCfg.ParchmentThickness * 0.5,
 		Palette.ParchmentBase,
 		Enum.Material.SmoothPlastic,
@@ -820,7 +798,8 @@ local function buildHeroBoard(
 	nodes.HeroBoardSurface = surface
 	nodes.BoardArt = surface
 
-	-- Timber easel / stand ------------------------------------------------------
+	-- Timber easel / stand (frame spans board-local z FRAME_FRONT_Z..FRAME_BACK_Z;
+	-- legs, clamp and tray are laid out behind/under the new thicker frame) ---------
 	local stand = Instance.new("Model")
 	stand.Name = "TimberStand"
 	stand.Parent = model
@@ -828,12 +807,14 @@ local function buildHeroBoard(
 
 	local bx = BoardCfg.Center.X
 	local bz = BoardCfg.Center.Z
+	local frameFrontZ = BoardCfg.FrameFrontZ
+	local frameBackZ = BoardCfg.FrameBackZ
 
 	-- Tray + lip are cut in board space so they follow the board tilt.
 	makePart(stats, stand, {
 		Name = "Tray",
-		Size = Vector3.new(BoardCfg.Width + 0.7, 0.34, 1.7),
-		CFrame = BOARD_CF * CFrame.new(0, -halfH - 0.26, -0.52),
+		Size = Vector3.new(BoardCfg.Width + 0.7, 0.34, BoardCfg.FrameThickness + 0.05),
+		CFrame = BOARD_CF * CFrame.new(0, -halfH - 0.26, BoardCfg.FrameCenterZ),
 		Color = Palette.SecondaryWood,
 		Material = Enum.Material.Wood,
 		CastShadow = true,
@@ -841,29 +822,45 @@ local function buildHeroBoard(
 	makePart(stats, stand, {
 		Name = "TrayLip",
 		Size = Vector3.new(BoardCfg.Width + 0.7, 0.26, 0.16),
-		CFrame = BOARD_CF * CFrame.new(0, -halfH - 0.12, -1.37),
+		CFrame = BOARD_CF * CFrame.new(0, -halfH - 0.12, frameFrontZ - 0.10),
 		Color = Palette.DarkWood,
 		Material = Enum.Material.Wood,
 	})
-	-- Rear top clamp: hidden behind the board from the close-up, reads in 3/4 views.
+	-- Rear top clamp: hidden behind the frame from the close-up, reads in 3/4 views.
 	makePart(stats, stand, {
 		Name = "TopClamp",
-		Size = Vector3.new(5.8, 0.5, 0.9),
-		CFrame = BOARD_CF * CFrame.new(0, halfH - 0.70, 0.45),
+		Size = Vector3.new(6.2, 0.5, 0.9),
+		CFrame = BOARD_CF * CFrame.new(0, halfH - 0.70, frameBackZ + 0.35),
 		Color = Palette.SecondaryWood,
 		Material = Enum.Material.Wood,
 	})
 
-	-- Front legs (behind the board, tops stop below the 19.4 top edge so nothing
-	-- pokes into the clean sky band of the close-up composition)
-	partBetween(stats, stand, "FrontLegL", layerPos(Vector3.new(bx - 6.4, DECK_Y, bz + 0.9)), layerPos(Vector3.new(bx - 5.0, 19.1, bz + 1.35)), 0.44, 0.44, Palette.SecondaryWood, Enum.Material.Wood, true)
-	partBetween(stats, stand, "FrontLegR", layerPos(Vector3.new(bx + 6.4, DECK_Y, bz + 0.9)), layerPos(Vector3.new(bx + 5.0, 19.1, bz + 1.35)), 0.44, 0.44, Palette.SecondaryWood, Enum.Material.Wood, true)
+	-- Front legs (behind the frame back, tops stop below the 19.4 top edge so
+	-- nothing pokes into the clean sky band of the close-up composition)
+	local frontBottomL = layerPos(Vector3.new(bx - 7.0, DECK_Y, bz + 1.95))
+	local frontTopL = boardPoint(-5.4, 19.1, frameBackZ + 0.85)
+	local frontBottomR = layerPos(Vector3.new(bx + 7.0, DECK_Y, bz + 1.95))
+	local frontTopR = boardPoint(5.4, 19.1, frameBackZ + 0.85)
+	partBetween(stats, stand, "FrontLegL", frontBottomL, frontTopL, 0.44, 0.44, Palette.SecondaryWood, Enum.Material.Wood, true)
+	partBetween(stats, stand, "FrontLegR", frontBottomR, frontTopR, 0.44, 0.44, Palette.SecondaryWood, Enum.Material.Wood, true)
+
 	-- Rear legs splayed back onto the deck
-	partBetween(stats, stand, "RearLegL", layerPos(Vector3.new(bx - 5.8, DECK_Y, bz + 6.4)), layerPos(Vector3.new(bx - 3.6, 17.2, bz + 1.1)), 0.4, 0.4, Palette.DarkWood, Enum.Material.Wood, true)
-	partBetween(stats, stand, "RearLegR", layerPos(Vector3.new(bx + 5.8, DECK_Y, bz + 6.4)), layerPos(Vector3.new(bx + 3.6, 17.2, bz + 1.1)), 0.4, 0.4, Palette.DarkWood, Enum.Material.Wood, true)
-	-- Crossbars (positions derived from the leg slopes at their heights)
-	partBetween(stats, stand, "CrossbarLow", layerPos(Vector3.new(bx - 6.224, 2.4, bz + 0.957)), layerPos(Vector3.new(bx + 6.224, 2.4, bz + 0.957)), 0.34, 0.46, Palette.DarkWood, Enum.Material.Wood)
-	partBetween(stats, stand, "CrossbarRear", layerPos(Vector3.new(bx - 5.224, 4.5, bz + 5.013)), layerPos(Vector3.new(bx + 5.224, 4.5, bz + 5.013)), 0.3, 0.36, Palette.DarkWood, Enum.Material.Wood)
+	local rearBottomL = layerPos(Vector3.new(bx - 6.4, DECK_Y, bz + 7.2))
+	local rearTopL = boardPoint(-3.9, 17.2, frameBackZ + 0.5)
+	local rearBottomR = layerPos(Vector3.new(bx + 6.4, DECK_Y, bz + 7.2))
+	local rearTopR = boardPoint(3.9, 17.2, frameBackZ + 0.5)
+	partBetween(stats, stand, "RearLegL", rearBottomL, rearTopL, 0.4, 0.4, Palette.DarkWood, Enum.Material.Wood, true)
+	partBetween(stats, stand, "RearLegR", rearBottomR, rearTopR, 0.4, 0.4, Palette.DarkWood, Enum.Material.Wood, true)
+
+	-- Crossbars (interpolated along the leg spans at their heights)
+	local function alongLeg(a: Vector3, b: Vector3, y: number): Vector3
+		local t = if math.abs(b.Y - a.Y) > 1e-4 then (y - a.Y) / (b.Y - a.Y) else 0
+		return a + (b - a) * t
+	end
+	local lowLY = 2.4
+	local lowRY = 4.5
+	partBetween(stats, stand, "CrossbarLow", alongLeg(frontBottomL, frontTopL, lowLY), alongLeg(frontBottomR, frontTopR, lowLY), 0.34, 0.46, Palette.DarkWood, Enum.Material.Wood)
+	partBetween(stats, stand, "CrossbarRear", alongLeg(rearBottomL, rearTopL, lowRY), alongLeg(rearBottomR, rearTopR, lowRY), 0.3, 0.36, Palette.DarkWood, Enum.Material.Wood)
 
 	return model
 end
@@ -1774,6 +1771,22 @@ function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): 
 		end
 	end
 
+	local function setBoardLogoVisible(visible: boolean)
+		if scene.destroyed then
+			return
+		end
+		local surface = nodes.HeroBoardSurface
+		if surface == nil then
+			return
+		end
+		for _, name in ipairs({ "TitleLogo", "TitleLogoOutline", "TitleLogoShadow", "Emblem", "FallbackWordmark", "FallbackEmblem" }) do
+			local node = (surface :: any):FindFirstChild(name, true)
+			if node ~= nil and node:IsA("GuiObject") then
+				node.Visible = visible
+			end
+		end
+	end
+
 	local function destroy()
 		if scene.destroyed then
 			return
@@ -1803,6 +1816,7 @@ function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): 
 		stats = stats,
 		destroyed = false,
 		setBoardArtVisible = setBoardArtVisible,
+		setBoardLogoVisible = setBoardLogoVisible,
 		destroy = destroy,
 	}
 	nodes.MenuScene = folder

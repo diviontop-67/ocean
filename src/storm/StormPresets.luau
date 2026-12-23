@@ -50,6 +50,7 @@ export type CloudPreset = {
 export type LightingPreset = {
 	clockTime: number,
 	brightness: number,
+	exposureCompensation: number,
 	ambient: Color3,
 	outdoorAmbient: Color3,
 	colorShiftTop: Color3,
@@ -225,6 +226,7 @@ local presets: PresetsMap = {
 		lighting = {
 			clockTime = 14.0,
 			brightness = 2.30,
+			exposureCompensation = 0.0,
 			ambient = rgb(141, 163, 184), -- #8DA3B8
 			outdoorAmbient = rgb(194, 211, 226), -- #C2D3E2
 			colorShiftTop = rgb(220, 233, 243), -- #DCE9F3
@@ -356,6 +358,7 @@ local presets: PresetsMap = {
 		lighting = {
 			clockTime = 15.20,
 			brightness = 1.70,
+			exposureCompensation = 0.0,
 			ambient = rgb(110, 129, 150), -- #6E8196
 			outdoorAmbient = rgb(163, 181, 198), -- #A3B5C6
 			colorShiftTop = rgb(198, 212, 224), -- #C6D4E0
@@ -495,25 +498,26 @@ local presets: PresetsMap = {
 			breathSpeed = 0.46,
 		},
 		lighting = {
-			clockTime = 15.20, -- neutral diffuse sky; no visible sun disc or sun rays
-			brightness = 2.02,
-			ambient = rgb(52, 66, 82), -- #344252 cool fill so cloud detail never crushes to black
-			outdoorAmbient = rgb(108, 126, 146), -- #6C7E92
-			colorShiftTop = rgb(160, 176, 194), -- #A0B0C2 cold overcast sky fill
-			colorShiftBottom = rgb(28, 40, 54), -- #1C2836 deep cold bounce
-			environmentDiffuseScale = 0.42,
-			environmentSpecularScale = 0.20, -- restrained dielectric sheen with V5b water maps
+			clockTime = 16.2, -- neutral diffuse late-afternoon storm light; no sun disc
+			brightness = 2.0,
+			exposureCompensation = -0.05,
+			ambient = rgb(66, 69, 72), -- #424548 neutral storm fill (38.10 grade)
+			outdoorAmbient = rgb(82, 84, 84), -- #525454
+			colorShiftTop = rgb(154, 156, 156), -- neutral grey sky fill
+			colorShiftBottom = rgb(42, 46, 50), -- deep grey bounce
+			environmentDiffuseScale = 0.35,
+			environmentSpecularScale = 0.55,
 			globalShadows = true,
 		},
 		atmosphere = {
-			-- Guide FullStorm profile (WeatherDirector is authoritative for Atmosphere).
+			-- Second-pass FullStorm profile (WeatherDirector is authoritative).
 			density = 0.13,
 			offset = 0.22,
-			color = rgb(105, 116, 126),
-			decay = rgb(48, 58, 69),
-			glare = 0,
-			haze = 1.0,
-			startDistance = 280,
+			color = rgb(166, 169, 168),
+			decay = rgb(91, 96, 100),
+			glare = 0.02,
+			haze = 0.90,
+			startDistance = 270,
 		},
 		bloom = {
 			intensity = 0.04, -- near-invisible baseline; lightning lifts it
@@ -521,10 +525,10 @@ local presets: PresetsMap = {
 			threshold = 2.65,
 		},
 		colorCorrection = {
-			brightness = 0.0,
-			contrast = 0.14,
-			saturation = -0.10, -- cold, desaturated storm grading (no bright saturated blue)
-			tint = rgb(208, 220, 234), -- #D0DCEA cool silver-grey
+			brightness = -0.01,
+			contrast = 0.04,
+			saturation = -0.12, -- restrained desaturated storm grade
+			tint = rgb(235, 232, 224), -- #EBE8E0 soft neutral-warm grade
 		},
 		sunRays = {
 			enabled = false, -- no visible sun shafts in the storm

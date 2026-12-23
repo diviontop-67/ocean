@@ -459,11 +459,13 @@ def make_logo():
 
     custom_T = np.zeros((H, W), np.float32)
     for word in words:
-        ch, x_draw, gx0, gx1, gy0, gy1 = glyph_boxes[word][0]
-        cx = (gx0 + gx1) / 2.0
-        half_w = (gx1 - gx0) / 2.0 + 4.0
-        m = _draw_T_with_scrolls(W, H, cx, cap_top, BASELINE, half_w, ss=2)
-        custom_T = np.maximum(custom_T, m)
+        for (ch, x_draw, gx0, gx1, gy0, gy1) in glyph_boxes[word]:
+            if ch != "T":
+                continue
+            cx = (gx0 + gx1) / 2.0
+            half_w = (gx1 - gx0) / 2.0 + 4.0
+            m = _draw_T_with_scrolls(W, H, cx, cap_top, BASELINE, half_w, ss=2)
+            custom_T = np.maximum(custom_T, m)
 
     ivory_mask = np.maximum(letters, custom_T)
 
@@ -506,11 +508,13 @@ def make_logo():
     # Brass rivets at the centre of each custom T crossbar.
     rivets = np.zeros((H, W), np.float32)
     for word in words:
-        ch, x_draw, gx0, gx1, gy0, gy1 = glyph_boxes[word][0]
-        rcx = (gx0 + gx1) / 2.0
-        rivets = np.maximum(rivets, mask_polygon(W, H, [
-            (rcx, cap_top + 19 - 15), (rcx + 12, cap_top + 19),
-            (rcx, cap_top + 19 + 15), (rcx - 12, cap_top + 19)], ss=2))
+        for (ch, x_draw, gx0, gx1, gy0, gy1) in glyph_boxes[word]:
+            if ch != "T":
+                continue
+            rcx = (gx0 + gx1) / 2.0
+            rivets = np.maximum(rivets, mask_polygon(W, H, [
+                (rcx, cap_top + 19 - 15), (rcx + 12, cap_top + 19),
+                (rcx, cap_top + 19 + 15), (rcx - 12, cap_top + 19)], ss=2))
 
     # ---------------- Materials / compositing ----------------
     premul = np.zeros((H, W, 3), np.float32)

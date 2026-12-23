@@ -1,0 +1,23 @@
+{
+  "frame_model": {
+    "place_path": "ReplicatedStorage.MenuFrameModel",
+    "asset_id": 127804231866704,
+    "mesh_id": "rbxassetid://116633528892646"
+  },
+  "menu_parchment_base": {
+    "asset_id": 113909596710343,
+    "file": "assets/menu/frame_parchment_wide.png",
+    "size": [2048, 1262],
+    "display_name": "TempestTide_Menu_FrameParchmentWide"
+  },
+  "menu_cartography": {
+    "asset_id": 81155819258125,
+    "file": "assets/menu/frame_cartography_wide.png",
+    "size": [2048, 1262],
+    "display_name": "TempestTide_Menu_FrameCartographyWide"
+  },
+  "reference": {
+    "file": "assets/menu/frame_mockup.png",
+    "size": [1919, 1400]
+  }
+}

@@ -342,6 +342,10 @@ type WaveGroupDef = {
 -- Constants
 -- ---------------------------------------------------------------------------
 
+-- Legacy storm-wave gravity: 9.81 / 0.28 = 35.0357 studs/s^2.  PhysicsUnits
+-- Path A uses 9.80665 / 0.28 ~= 35.02375 (~0.034% difference); keep this
+-- value so existing calibrated spectra, renderer fast path and the sea-state
+-- tests remain bit-identical.  Dispersion is deep-water sqrt(g*k).
 local GRAVITY: number = 35.0357 -- studs/s^2; 9.81 m/s^2 at 0.28 m per stud
 local TWO_PI: number = 2.0 * math.pi
 
@@ -913,6 +917,9 @@ local function evaluate(
 	end
 	local waves: { WaveComponent } = waveSet._waves
 	local depth: number = resolveDepth(cfg, baseX, baseZ)
+	-- Shared wave clock: t is RAW server time; timeScale is applied exactly
+	-- once here to phase and again only to the matching omega in velocity.
+	-- Callers (renderer, WaterSurfaceSampler, foam) must pass raw time.
 	local tScaled: number = t * cfg.timeScale
 	local transition: number = cfg.shoalTransition
 	local baseSteepnessSum: number = waveSet.steepnessSum

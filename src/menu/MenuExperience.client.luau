@@ -331,14 +331,19 @@ local function updateBoardPlacement()
 		return
 	end
 	local boardCfg = MenuSceneConfig.Board
-	local hw = (boardCfg.ArtWidth or 16) * 0.5 + (boardCfg.FrameBorder or 1)
-	local hh = (boardCfg.ArtHeight or 12) * 0.5 + (boardCfg.FrameBorder or 1)
+	-- The Parchment part is centred on the frame's inner opening, which is offset
+	-- from the outer frame centre (thicker top border; tiny x shift after the 180
+	-- deg Y rotation). Project the real outer frame rectangle in board space.
+	local halfW = (boardCfg.Width or 19.186) * 0.5
+	local halfH = (boardCfg.Height or 14.0) * 0.5
+	local openCx = if boardCfg.OpeningCenter ~= nil then boardCfg.OpeningCenter.X else 0
+	local openCy = if boardCfg.OpeningCenter ~= nil then boardCfg.OpeningCenter.Y else 0
 	local cf = artPart.CFrame
 	local minX, minY = math.huge, math.huge
 	local maxX, maxY = -math.huge, -math.huge
 	for _, sx in ipairs({ -1, 1 }) do
 		for _, sy in ipairs({ -1, 1 }) do
-			local world = cf:PointToWorldSpace(Vector3.new(sx * hw, sy * hh, 0))
+			local world = cf:PointToWorldSpace(Vector3.new(sx * halfW - openCx, sy * halfH - openCy, 0))
 			local vp = camera:WorldToViewportPoint(world)
 			-- WorldToViewportPoint is full-viewport; the ScreenGui's safe-area
 			-- canvas starts below the CoreUI topbar inset (58 px on desktop).
@@ -494,6 +499,13 @@ do
 				end
 			end,
 			onSettingsChanged = applySettings,
+			onVoyagePage = function(pageId)
+				if sceneController ~= nil then
+					pcall(function()
+						sceneController:setBoardLogoVisible(pageId == nil)
+					end)
+				end
+			end,
 			-- BEGIN VOYAGE opens CHOOSE YOUR VOYAGE on the same parchment board;
 			-- solo/lobby remotes are fired from MenuUI's voyage pages.
 			onBeginVoyage = function(controller)
@@ -509,10 +521,13 @@ do
 			end,
 		})
 		-- Align the button layout to the 3D HeroBoard frame at the reveal camera.
+		-- (19.186 x 14.0 outer frame projected at the reveal camera ≈ 0.44 x 0.595
+		-- of the safe-area viewport; updateBoardPlacement refines this once the
+		-- scene exists.)
 		menu:setBoardPlacement({
-			center = Vector2.new(0.480, 0.430),
-			widthScale = 0.45,
-			heightScale = 0.60,
+			center = Vector2.new(0.485, 0.392),
+			widthScale = 0.44,
+			heightScale = 0.595,
 		})
 		hideUiBoardArt()
 		local s = menu:getSettings()

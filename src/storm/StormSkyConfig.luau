@@ -103,6 +103,7 @@ export type StormSkyConfigShape = {
 		base: SkyFaceSet,
 		flash: SkyFaceSet,
 	},
+	CaveSkyFace: string,
 	Assets: { [string]: string },
 	Flash: {
 		CardBoost: number,
@@ -126,44 +127,49 @@ local StormSkyConfig: StormSkyConfigShape = {
 	-- seamless six-face skybox; no near cloud cards or near 3D cloud volumes
 	-- (they read as square planes / floating blobs and looked too close).
 	SkyboxOnly = true,
-	-- Storm skybox: edge-feathered turbulent banded clouds; every face blends to
-	-- the same horizon tone so cube seams stay invisible in both menu and game.
+	-- Storm skybox V5: original seamless six-face cinematic storm sky
+	-- (tools/gen_storm_sky_v5.py; _asset_ids_sky_v5.json). Layered dark slate
+	-- storm ceiling, cumulonimbus masses/anvils, hazy horizon, restrained
+	-- diffused light break ahead; identical-geometry lightning flash set.
 	SkyFacesTitle = {
 		base = {
-			Rt = "rbxassetid://95741356720027",
-			Lf = "rbxassetid://95741356720027",
-			Up = "rbxassetid://95741356720027",
-			Dn = "rbxassetid://95741356720027",
-			Bk = "rbxassetid://139517683918168",
-			Ft = "rbxassetid://95741356720027",
+			Rt = "rbxassetid://120674708423501",
+			Lf = "rbxassetid://95159345279007",
+			Up = "rbxassetid://119194079440491",
+			Dn = "rbxassetid://88526429314886",
+			Bk = "rbxassetid://95731327258366",
+			Ft = "rbxassetid://95405753533126",
 		},
 		flash = {
-			Rt = "rbxassetid://90641533445646",
-			Lf = "rbxassetid://90641533445646",
-			Up = "rbxassetid://90641533445646",
-			Dn = "rbxassetid://90641533445646",
-			Bk = "rbxassetid://129704328919694",
-			Ft = "rbxassetid://90641533445646",
+			Rt = "rbxassetid://131493049241068",
+			Lf = "rbxassetid://99017325640263",
+			Up = "rbxassetid://117481425335893",
+			Dn = "rbxassetid://91602166262124",
+			Bk = "rbxassetid://84353361528501",
+			Ft = "rbxassetid://129747215029311",
 		},
 	},
 	SkyFaces = {
 		base = {
-			Rt = "rbxassetid://95741356720027",
-			Lf = "rbxassetid://95741356720027",
-			Up = "rbxassetid://95741356720027",
-			Dn = "rbxassetid://95741356720027",
-			Bk = "rbxassetid://139517683918168",
-			Ft = "rbxassetid://95741356720027",
+			Rt = "rbxassetid://120674708423501",
+			Lf = "rbxassetid://95159345279007",
+			Up = "rbxassetid://119194079440491",
+			Dn = "rbxassetid://88526429314886",
+			Bk = "rbxassetid://95731327258366",
+			Ft = "rbxassetid://95405753533126",
 		},
 		flash = {
-			Rt = "rbxassetid://90641533445646",
-			Lf = "rbxassetid://90641533445646",
-			Up = "rbxassetid://90641533445646",
-			Dn = "rbxassetid://90641533445646",
-			Bk = "rbxassetid://129704328919694",
-			Ft = "rbxassetid://90641533445646",
+			Rt = "rbxassetid://131493049241068",
+			Lf = "rbxassetid://99017325640263",
+			Up = "rbxassetid://117481425335893",
+			Dn = "rbxassetid://91602166262124",
+			Bk = "rbxassetid://84353361528501",
+			Ft = "rbxassetid://129747215029311",
 		},
 	},
+	-- Dark, low-detail unused-by-gaps cave sky face (WorldRevealClient cave
+	-- template uses this on all six faces with celestial bodies disabled).
+	CaveSkyFace = "rbxassetid://74824568540475",
 
 	-- Skybox-only mode: painted cloud card layers are disabled. Only the rain
 	-- curtain art default remains because rain curtains are a rain visual, not
