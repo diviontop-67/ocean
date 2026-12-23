@@ -1,6 +1,6 @@
 # HANDOFF — TEMPEST TIDE (Roblox storm ocean)
 
-_Last updated: 2026-12-23. GitHub repo: **https://github.com/diviontop-67/ocean.git** (branch `main`). Studio place saved to Roblox **version 167** (place `98704929584390`, universe `10791409101`, Studio place name `Ocean in progress`)._
+_Last updated: 2026-12-23. GitHub repo: **https://github.com/diviontop-67/ocean.git** (branch `main`; initial import pushed as commit `4e032cf`). Studio place saved to Roblox **version 167** (place `98704929584390`, universe `10791409101`, Studio place name `Ocean in progress`)._
 
 This file is the single source of truth for continuing the project in a new chat. Read it fully first, then read the referenced docs/specs.
 
