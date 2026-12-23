@@ -1,0 +1,754 @@
+--!nonstrict
+--[[
+MenuExperience - TEMPEST TIDE loading -> title -> voyage integration controller.
+
+Stage 1 (ReplicatedFirst/MenuBoot): parchment close-up + honest essential-asset
+preload + route progress.  This controller:
+  1. Builds the compact 3D pirate harbor/hero-board set at MenuSceneConfig.ORIGIN
+     (y = 3000) and applies warm-lantern / cool-moon menu lighting.
+  2. Builds the 2D MenuUI (buttons/settings/credits/transition overlay) aligned
+     to the 3D board at the reveal camera; the 3D HeroBoard renders the parchment,
+     cartography and wordmark so the loading close-up fades directly into the
+     physical board.
+  3. On MenuSceneReady, frames the close-up under the loading art, lets the boot
+     loader fade out, pulls the camera back over ~2.2 s, and staggers the menu
+     options in.
+  4. On Begin Voyage, runs the route-wipe/fade overlay, hands the camera/lighting
+     back to gameplay, fires HandoffSignals.VoyageStarted (which starts ocean
+     weather, storm audio, foley and lightning), then fades the overlay out.
+
+Gameplay/client systems (StormOceanClient, StormLightningClient) check for the
+ReplicatedFirst "Menu" folder and stay paused/silent until VoyageStarted.
+]]
+
+local Players = game:GetService("Players")
+local ReplicatedFirst = game:GetService("ReplicatedFirst")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local Workspace = game:GetService("Workspace")
+
+local player = Players.LocalPlayer
+local poolDebug = Workspace:FindFirstChild("PoolDebug")
+if poolDebug == nil then
+	poolDebug = Instance.new("Folder")
+	poolDebug.Name = "PoolDebug"
+	poolDebug.Parent = Workspace
+end
+local function setStage(stage: string)
+	pcall(function()
+		poolDebug:SetAttribute("MenuStage", stage)
+		Workspace:SetAttribute("StormMenuStage", stage)
+	end)
+end
+
+-- Mark gameplay as menu-gated immediately (replicated client attribute shared
+-- with StormOceanClient / StormLightningClient).
+Workspace:SetAttribute("StormMenuActive", true)
+
+local function ensureVoyageSignal()
+	local handoff = ReplicatedFirst:FindFirstChild("HandoffSignals")
+	if handoff == nil then
+		handoff = Instance.new("Folder")
+		handoff.Name = "HandoffSignals"
+		handoff.Parent = ReplicatedFirst
+	end
+	local ev = handoff:FindFirstChild("VoyageStarted")
+	if ev == nil or not ev:IsA("BindableEvent") then
+		if ev ~= nil then ev:Destroy() end
+		ev = Instance.new("BindableEvent")
+		ev.Name = "VoyageStarted"
+		ev.Parent = handoff
+	end
+	if handoff:GetAttribute("VoyageStarted") == nil then
+		handoff:SetAttribute("VoyageStarted", false)
+	end
+	return handoff, ev
+end
+
+local rfMenu = ReplicatedFirst:WaitForChild("Menu", 30)
+local rsMenu = ReplicatedStorage:WaitForChild("Menu", 30)
+if rfMenu == nil or rsMenu == nil then
+	warn("[MenuExperience] menu asset folders missing; skipping menu experience")
+	Workspace:SetAttribute("StormMenuActive", false)
+	return
+end
+
+local okA, MenuAssets = pcall(function()
+	return require(rfMenu:WaitForChild("MenuAssets", 10))
+end)
+if not okA or type(MenuAssets) ~= "table" then
+	warn("[MenuExperience] MenuAssets unavailable")
+	Workspace:SetAttribute("StormMenuActive", false)
+	return
+end
+local IMAGES = MenuAssets.menu or {}
+local AUDIO = MenuAssets.audio or {}
+
+local MenuTheme = require(rsMenu:WaitForChild("MenuTheme", 10))
+local MenuUI = require(rsMenu:WaitForChild("MenuUI", 10))
+local MenuAudio = require(rsMenu:WaitForChild("MenuAudio", 10))
+local MenuSceneBuilder = require(rsMenu:WaitForChild("MenuSceneBuilder", 10))
+local MenuSceneController = require(rsMenu:WaitForChild("MenuSceneController", 10))
+local MenuSceneConfig = require(rsMenu:WaitForChild("MenuSceneConfig", 10))
+local MenuStormVfx = nil
+do
+	local okVfx, mod = pcall(function()
+		return require(rsMenu:WaitForChild("MenuStormVfx", 10))
+	end)
+	if okVfx then
+		MenuStormVfx = mod
+	else
+		warn("[MenuExperience] MenuStormVfx unavailable: " .. tostring(mod))
+	end
+end
+
+local handoffFolder, voyageEvent = ensureVoyageSignal()
+-- Also mirror the standard MenuTheme handoff signals (MenuSceneReady/MainMenuVisible).
+pcall(function()
+	MenuTheme.ensureHandoffSignals()
+end)
+
+-- ---------------------------------------------------------------------------
+-- Audio: continuous loading -> title bed (never restarted at handoff)
+-- ---------------------------------------------------------------------------
+local audio = nil
+do
+	local okAudio, err = pcall(function()
+		audio = MenuAudio.new({ assets = AUDIO, volume = 0.85 })
+		audio:startLoading()
+	end)
+	if not okAudio then
+		warn("[MenuExperience] MenuAudio failed: " .. tostring(err))
+		audio = nil
+	end
+end
+
+-- ---------------------------------------------------------------------------
+-- Storm VFX hook (optional). MenuStormVfx.luau is owned by another agent and
+-- is not required by this controller. The main agent can wire VFX start/stop
+-- by assigning `stormVfx` below (an object with :start()/:stop()) or replacing
+-- the two hook bodies; with `stormVfx == nil` both hooks are no-ops.
+-- ---------------------------------------------------------------------------
+local stormVfx: any = nil
+
+local function startStormVfx()
+	if stormVfx == nil then
+		return
+	end
+	pcall(function()
+		if type(stormVfx.start) == "function" then
+			stormVfx:start()
+		elseif type(stormVfx.Start) == "function" then
+			stormVfx:Start()
+		end
+	end)
+end
+
+local function stopStormVfx()
+	if stormVfx == nil then
+		return
+	end
+	pcall(function()
+		if type(stormVfx.stop) == "function" then
+			stormVfx:stop()
+		elseif type(stormVfx.Stop) == "function" then
+			stormVfx:Stop()
+		end
+	end)
+end
+
+local function destroyStormVfx()
+	stopStormVfx()
+	if stormVfx ~= nil then
+		pcall(function()
+			if type(stormVfx.destroy) == "function" then
+				stormVfx:destroy()
+			end
+		end)
+		stormVfx = nil
+	end
+end
+
+-- ---------------------------------------------------------------------------
+-- 3D harbor / hero-board scene (built locally at isolated ORIGIN)
+-- ---------------------------------------------------------------------------
+local camera = Workspace.CurrentCamera
+local scene = nil
+local sceneController = nil
+do
+	local okScene, err = pcall(function()
+		scene = MenuSceneBuilder.build(Workspace, IMAGES)
+		sceneController = MenuSceneController.new(scene, {
+			reducedMotion = false,
+			autoCameraIdle = true,
+		})
+		sceneController:applyLighting()
+		sceneController:setCameraAtClose(camera)
+	end)
+	if not okScene then
+		warn("[MenuExperience] MenuScene failed: " .. tostring(err))
+		scene = nil
+		sceneController = nil
+	end
+end
+
+-- Title-screen storm weather VFX: skybox storm clouds (no 3D clouds), rain,
+-- visible pooled-beam lightning, sky/lighting flash pulses and 2D thunder.
+if MenuStormVfx ~= nil and camera ~= nil then
+	local skyFaces = nil
+	local okSky, SkyCfg = pcall(function()
+		local shared = ReplicatedStorage:WaitForChild("OceanShared", 10)
+		return shared ~= nil and require(shared:WaitForChild("StormSkyConfig", 10)) or nil
+	end)
+	if okSky and type(SkyCfg) == "table" then
+		if type(SkyCfg.SkyFacesTitle) == "table" then
+			skyFaces = SkyCfg.SkyFacesTitle
+		elseif type(SkyCfg.SkyFaces) == "table" then
+			skyFaces = SkyCfg.SkyFaces
+		end
+	end
+	local okVfx, vfx = pcall(function()
+		return MenuStormVfx.new(camera, {
+			skyBase = if skyFaces ~= nil then skyFaces.base else nil,
+			skyFlash = if skyFaces ~= nil then skyFaces.flash else nil,
+			seed = 31337,
+			reducedMotion = false,
+		})
+	end)
+	if okVfx and vfx ~= nil then
+		stormVfx = vfx
+	else
+		warn("[MenuExperience] MenuStormVfx failed: " .. tostring(vfx))
+		stormVfx = nil
+	end
+end
+
+-- ---------------------------------------------------------------------------
+-- 2D title UI (buttons overlay the 3D HeroBoard; 3D board carries the art)
+-- ---------------------------------------------------------------------------
+local menu = nil
+local voyaging = false
+local revealed = false
+
+-- Runtime mode (contract): Workspace.VoyageRuntimeMode ("Menu" | "Lobby" | "Game")
+-- with the per-player VoyageMode attribute set by the server after validation.
+local function getVoyageMode(): string?
+	local attr = player:GetAttribute("VoyageMode")
+	if attr == "Lobby" or attr == "Game" then
+		return attr
+	end
+	local wsMode = Workspace:GetAttribute("VoyageRuntimeMode")
+	if wsMode == "Lobby" or wsMode == "Game" then
+		return wsMode
+	end
+	return nil
+end
+
+local function applySettings(settings, key)
+	if audio ~= nil and type(settings) == "table" then
+		pcall(function()
+			audio:setVolumeCategory("music", settings.MusicVolume)
+			audio:setVolumeCategory("effects", settings.SfxVolume)
+			audio:setVolumeCategory("ambience", settings.AmbienceVolume)
+			-- MenuAudio:setWaveVariant("Splash A" | "Splash B" | "Splash C")
+			if settings.WaveSound ~= nil then
+				audio:setWaveVariant(settings.WaveSound)
+			end
+		end)
+	end
+	if sceneController ~= nil and type(settings) == "table" then
+		pcall(function()
+			sceneController:setReducedMotion(settings.ReducedMotion == true)
+		end)
+	end
+	if stormVfx ~= nil and type(settings) == "table" then
+		pcall(function()
+			stormVfx:setReducedMotion(settings.ReducedMotion == true)
+		end)
+	end
+	pcall(function()
+		Workspace:SetAttribute("MenuGraphics", settings and settings.Graphics)
+		Workspace:SetAttribute("MenuWaveSound", settings and settings.WaveSound)
+		Workspace:SetAttribute("MenuSubtitles", settings and settings.Subtitles)
+	end)
+end
+
+local function hideUiBoardArt()
+	if menu == nil or menu.elements == nil then
+		return
+	end
+	-- The 3D HeroBoard already renders parchment/cartography/wordmark/emblem so
+	-- the loading close-up transitions seamlessly into the physical board.
+	local board = menu.elements.board
+	if board ~= nil then
+		local hiddenNames = {
+			BoardShadow = true,
+			FrameOrnament = true,
+			InnerTrim = true,
+			ParchmentImage = true,
+			CartographyOverlay = true,
+			BoardFrame = true,
+			TitleLogoImage = true,
+			TaglineLabel = true,
+			BoardHeading = true,
+		}
+		for _, child in ipairs(board:GetChildren()) do
+			if child:IsA("GuiObject") and hiddenNames[child.Name] then
+				pcall(function()
+					child.Visible = false
+				end)
+			end
+		end
+		if menu.elements.boardFrame ~= nil then
+			for _, d in ipairs(menu.elements.boardFrame:GetDescendants()) do
+				if d:IsA("GuiObject") then
+					pcall(function()
+						d.Visible = false
+					end)
+				end
+			end
+			pcall(function()
+				menu.elements.boardFrame.Visible = false
+			end)
+		end
+	end
+end
+
+-- Align the invisible 2D layout canvas (which positions the options) to the
+-- actual screen-space rectangle of the 3D HeroBoard at the current camera.
+local lastPlacementKey = ""
+local function updateBoardPlacement()
+	if menu == nil or menu.elements == nil or camera == nil or scene == nil then
+		return
+	end
+	local guiInset = game:GetService("GuiService"):GetGuiInset()
+	local vpSize = camera.ViewportSize
+	local safeLeft = guiInset.X or 0
+	local safeTop = guiInset.Y or 0
+	local artPart = scene.boardSurface ~= nil and scene.boardSurface.Parent or nil
+	if artPart == nil or not artPart:IsA("BasePart") then
+		return
+	end
+	local boardCfg = MenuSceneConfig.Board
+	local hw = (boardCfg.ArtWidth or 16) * 0.5 + (boardCfg.FrameBorder or 1)
+	local hh = (boardCfg.ArtHeight or 12) * 0.5 + (boardCfg.FrameBorder or 1)
+	local cf = artPart.CFrame
+	local minX, minY = math.huge, math.huge
+	local maxX, maxY = -math.huge, -math.huge
+	for _, sx in ipairs({ -1, 1 }) do
+		for _, sy in ipairs({ -1, 1 }) do
+			local world = cf:PointToWorldSpace(Vector3.new(sx * hw, sy * hh, 0))
+			local vp = camera:WorldToViewportPoint(world)
+			-- WorldToViewportPoint is full-viewport; the ScreenGui's safe-area
+			-- canvas starts below the CoreUI topbar inset (58 px on desktop).
+			local vx = vp.X - safeLeft
+			local vy = vp.Y - safeTop
+			if vx < minX then minX = vx end
+			if vx > maxX then maxX = vx end
+			if vy < minY then minY = vy end
+			if vy > maxY then maxY = vy end
+		end
+	end
+	if maxX <= minX or maxY <= minY then
+		return
+	end
+	local probe = menu.elements.probe
+	local px, py, pw, ph
+	if probe ~= nil and probe.AbsoluteSize.X > 10 and probe.AbsoluteSize.Y > 10 then
+		px, py = probe.AbsolutePosition.X, probe.AbsolutePosition.Y
+		pw, ph = probe.AbsoluteSize.X, probe.AbsoluteSize.Y
+	else
+		px, py, pw, ph = 0, 0, vpSize.X - safeLeft, vpSize.Y - safeTop
+	end
+	-- Guard against a resize race where the camera reports the new viewport
+	-- while the safe-area probe still reports the old width/height.
+	local expectW = vpSize.X - safeLeft
+	local expectH = vpSize.Y - safeTop
+	if math.abs(pw - expectW) > 2 and expectW > 10 then
+		pw = expectW
+	end
+	if math.abs(ph - expectH) > 2 and expectH > 10 then
+		ph = expectH
+	end
+	local cx = ((minX + maxX) * 0.5 - px) / pw
+	local cy = ((minY + maxY) * 0.5 - py) / ph
+	local w = (maxX - minX) / pw
+	local h = (maxY - minY) / ph
+	cx = math.clamp(cx, 0.02, 0.98)
+	cy = math.clamp(cy, 0.02, 0.98)
+	-- The 3D board is straightened at the source (zero roll, camera-aligned yaw),
+	-- so the 2D buttons and voyage pages stay perfectly level.
+	local tiltDeg = 0
+	local key = string.format("%.3f|%.3f|%.3f|%.3f|%.2f|%d|%d", cx, cy, w, h, tiltDeg, math.floor(vpSize.X), math.floor(vpSize.Y))
+	if key == lastPlacementKey then
+		return
+	end
+	lastPlacementKey = key
+	pcall(function()
+		menu:setBoardPlacement({
+			center = Vector2.new(cx, cy),
+			widthScale = w,
+			heightScale = h,
+			rotation = tiltDeg,
+		})
+		hideUiBoardArt()
+		-- MenuUI:applyResponsive owns the title overlay anchors now: option rows sit
+		-- just below the 3D wordmark with a fit guard keeping the stack inside the
+		-- parchment on short canvases. Do not override opts.Position here.
+	end)
+end
+
+local function fireVoyage()
+	if voyaging then
+		return
+	end
+	voyaging = true
+	setStage("voyage")
+	stopStormVfx()
+	local reduced = menu ~= nil and menu:isReducedMotion() or false
+
+	if menu == nil then
+		-- Fallback if UI failed: hand straight over to gameplay.
+		pcall(function()
+			if sceneController ~= nil then
+				sceneController:restoreLighting()
+				sceneController:restoreGameplayCamera(camera, player.Character)
+				sceneController:setSceneVisible(false)
+			end
+		end)
+		destroyStormVfx()
+		Workspace:SetAttribute("StormMenuActive", false)
+		handoffFolder:SetAttribute("VoyageStarted", true)
+		pcall(function()
+			voyageEvent:Fire()
+		end)
+		setStage("gameplay")
+		return
+	end
+
+	if audio ~= nil then
+		pcall(function()
+			audio:playUi("confirm")
+			audio:beginVoyage(function()
+				if audio ~= nil then
+					pcall(function()
+						audio:destroy()
+					end)
+					audio = nil
+				end
+			end)
+		end)
+	end
+
+	menu:fadeOutForVoyage(if reduced then 0.12 else 1.0, reduced, function()
+		-- Screen is fully covered by the Midnight overlay: perform handoff.
+		pcall(function()
+			if sceneController ~= nil then
+				sceneController:restoreLighting()
+				sceneController:restoreGameplayCamera(camera, player.Character)
+				sceneController:setSceneVisible(false)
+			end
+		end)
+		destroyStormVfx()
+		Workspace:SetAttribute("StormMenuActive", false)
+		handoffFolder:SetAttribute("VoyageStarted", true)
+		pcall(function()
+			voyageEvent:Fire()
+		end)
+		-- Give StormWeather/StormAudio a moment to initialize behind the cover.
+		task.wait(if reduced then 0.08 else 0.32)
+		local overlay = menu.elements and menu.elements.transitionOverlay
+		if overlay ~= nil then
+			local fadeOut = TweenService:Create(
+				overlay,
+				TweenInfo.new(if reduced then 0.12 else 0.55, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{ BackgroundTransparency = 1 }
+			)
+			fadeOut:Play()
+			fadeOut.Completed:Wait()
+		end
+		pcall(function()
+			menu:destroy()
+		end)
+		menu = nil
+		pcall(function()
+			if sceneController ~= nil then
+				sceneController:destroy()
+			end
+			sceneController = nil
+		end)
+		setStage("gameplay")
+	end)
+end
+
+do
+	local okUi, err = pcall(function()
+		menu = MenuUI.new({
+			assets = IMAGES,
+			hasSave = false,
+			hideAfterVoyage = false,
+			onUiSound = function(name)
+				if audio ~= nil then
+					audio:playUi(name)
+				end
+			end,
+			onSettingsChanged = applySettings,
+			-- BEGIN VOYAGE opens CHOOSE YOUR VOYAGE on the same parchment board;
+			-- solo/lobby remotes are fired from MenuUI's voyage pages.
+			onBeginVoyage = function(controller)
+				if controller ~= nil then
+					pcall(function()
+						controller:openVoyageChoose()
+					end)
+				elseif menu ~= nil then
+					pcall(function()
+						menu:openVoyageChoose()
+					end)
+				end
+			end,
+		})
+		-- Align the button layout to the 3D HeroBoard frame at the reveal camera.
+		menu:setBoardPlacement({
+			center = Vector2.new(0.480, 0.430),
+			widthScale = 0.45,
+			heightScale = 0.60,
+		})
+		hideUiBoardArt()
+		local s = menu:getSettings()
+		applySettings(s)
+	end)
+	if not okUi then
+		warn("[MenuExperience] MenuUI failed: " .. tostring(err))
+		menu = nil
+	end
+end
+
+-- ---------------------------------------------------------------------------
+-- Reveal choreography
+-- ---------------------------------------------------------------------------
+local function reveal()
+	if revealed or voyaging then
+		return
+	end
+	revealed = true
+	setStage("reveal")
+	local reduced = menu ~= nil and menu:isReducedMotion() or false
+	local cam = Workspace.CurrentCamera or camera
+
+	if sceneController ~= nil then
+		pcall(function()
+			sceneController:setCameraAtClose(cam)
+		end)
+	end
+	if menu ~= nil then
+		-- Keep the 2D board art hidden; show the button layer staged.
+		hideUiBoardArt()
+		menu:showMenu({ revealOptions = false })
+	end
+	-- Let the live 3D close-up render beneath the loading art before fading.
+	task.wait(0.12)
+	if menu ~= nil then
+		pcall(function()
+			menu:notifyMenuVisible()
+		end)
+	end
+	if audio ~= nil then
+		pcall(function()
+			audio:startMenuReveal(reduced and 0.6 or 2.4)
+			audio:setInteractive(true)
+		end)
+	end
+	local pullDuration = if reduced then 0.1 else 2.2
+	if sceneController ~= nil then
+		pcall(function()
+			sceneController:moveCameraToReveal(cam, pullDuration, reduced)
+		end)
+	end
+	if not reduced then
+		task.wait(pullDuration + 0.12)
+	end
+	updateBoardPlacement()
+	if getVoyageMode() == "Lobby" then
+		-- Lobby place: skip the title confirmation and open the Crew Lobby page.
+		if menu ~= nil then
+			pcall(function()
+				menu:openVoyageCrewRoom()
+			end)
+		end
+		setStage("lobby")
+		startStormVfx()
+	else
+		if menu ~= nil then
+			pcall(function()
+				menu:revealMenuOptions(if reduced then 0 else 0.075, reduced)
+			end)
+			task.wait(0.05)
+			updateBoardPlacement()
+		end
+		setStage("title")
+		startStormVfx() -- optional MenuStormVfx hook (no-op until wired)
+	end
+end
+
+if menu ~= nil then
+	menu:bindSceneReady(reveal)
+	-- Keep the 2D option overlay locked to the projected 3D board through
+	-- camera pull-back, window resizes, and safe-area updates.
+	local terrain = Workspace:FindFirstChild("Terrain")
+	local function suppressTitleClouds()
+		if terrain == nil then
+			return
+		end
+		for _, child in ipairs(terrain:GetChildren()) do
+			if child:IsA("Clouds") then
+				child.Enabled = false
+			end
+		end
+	end
+	suppressTitleClouds()
+	if terrain ~= nil then
+		terrain.ChildAdded:Connect(function(child)
+			if child:IsA("Clouds") and not voyaging then
+				child.Enabled = false
+			end
+		end)
+	end
+
+	local alignAccum = 0
+	local lastViewport = if camera ~= nil then camera.ViewportSize else Vector2.zero
+	RunService.Heartbeat:Connect(function(dt)
+		if voyaging or menu == nil or sceneController == nil then
+			return
+		end
+		-- After the reveal settles, keep the 2D overlay fixed. The camera's
+		-- idle breathing should sway the 3D board only; re-projecting every
+		-- 0.2 s made the buttons creep pixel-by-pixel left/right.
+		if revealed then
+			if camera ~= nil and camera.ViewportSize ~= lastViewport then
+				lastViewport = camera.ViewportSize
+				updateBoardPlacement()
+			end
+			return
+		end
+		alignAccum += math.min(dt, 0.1)
+		if alignAccum >= 0.2 then
+			alignAccum = 0
+			updateBoardPlacement()
+		end
+	end)
+	-- Safety fallback if the boot loader timed out / signal was missed.
+	task.delay(14, function()
+		if not revealed and not voyaging then
+			reveal()
+		end
+	end)
+end
+
+-- ---------------------------------------------------------------------------
+-- Voyage runtime-mode routing
+--   Lobby place -> reveal() opens the Crew Lobby page instead of the title.
+--   Game place  -> skip the title entirely and complete the voyage handoff.
+-- ---------------------------------------------------------------------------
+local function handleVoyageMode(mode: string?)
+	if voyaging then
+		return
+	end
+	if mode == "Game" then
+		fireVoyage()
+	elseif mode == "Lobby" and revealed and menu ~= nil then
+		pcall(function()
+			menu:showMenu({ revealOptions = false })
+			menu:openVoyageCrewRoom()
+		end)
+		setStage("lobby")
+	end
+end
+
+pcall(function()
+	player:GetAttributeChangedSignal("VoyageMode"):Connect(function()
+		handleVoyageMode(getVoyageMode())
+	end)
+	Workspace:GetAttributeChangedSignal("VoyageRuntimeMode"):Connect(function()
+		handleVoyageMode(getVoyageMode())
+	end)
+end)
+
+if getVoyageMode() == "Game" then
+	-- Game place (Solo / Multiplayer reserved server): no title, straight to gameplay.
+	pcall(function()
+		fireVoyage()
+	end)
+end
+
+-- Expose minimal handles for QA/automation (e.g., firing Begin Voyage).
+shared.TempestMenu = {
+	getMenu = function() return menu end,
+	getSceneController = function() return sceneController end,
+	beginVoyage = fireVoyage,
+	openVoyageChoose = function()
+		if menu ~= nil then
+			pcall(function()
+				menu:openVoyageChoose()
+			end)
+		end
+	end,
+	openVoyageCrewRoom = function()
+		if menu ~= nil then
+			pcall(function()
+				menu:openVoyageCrewRoom()
+			end)
+		end
+	end,
+	reveal = reveal,
+	-- Storm VFX wiring (MenuStormVfx, owned by another agent): pass an object
+	-- exposing :start() / :stop(); startStormVfx/stopStormVfx will drive it.
+	setStormVfx = function(vfx) stormVfx = vfx end,
+	getStormVfx = function() return stormVfx end,
+	startStormVfx = startStormVfx,
+	stopStormVfx = stopStormVfx,
+}
+do
+	local qa = Instance.new("BindableEvent")
+	qa.Name = "QABeginVoyage"
+	qa.Parent = handoffFolder
+	qa.Event:Connect(function(direct)
+		-- Default: open CHOOSE YOUR VOYAGE (title BEGIN VOYAGE flow).
+		-- Fire with `true` to run the direct voyage handoff (legacy QA / Game mode).
+		if direct == true then
+			fireVoyage()
+		elseif menu ~= nil then
+			pcall(function()
+				menu:openVoyageChoose()
+			end)
+		end
+	end)
+	local qaSettings = Instance.new("BindableEvent")
+	qaSettings.Name = "QAOpenSettings"
+	qaSettings.Parent = handoffFolder
+	qaSettings.Event:Connect(function()
+		if menu ~= nil then
+			menu:openSettings()
+		end
+	end)
+	local qaCredits = Instance.new("BindableEvent")
+	qaCredits.Name = "QAOpenCredits"
+	qaCredits.Parent = handoffFolder
+	qaCredits.Event:Connect(function()
+		if menu ~= nil then
+			menu:openCredits()
+		end
+	end)
+	local qaClose = Instance.new("BindableEvent")
+	qaClose.Name = "QAClosePanel"
+	qaClose.Parent = handoffFolder
+	qaClose.Event:Connect(function()
+		if menu ~= nil then
+			menu:closePanel()
+		end
+	end)
+end
+pcall(function()
+	poolDebug:SetAttribute("MenuInstalled", true)
+	poolDebug:SetAttribute("MenuStage", "loading")
+end)

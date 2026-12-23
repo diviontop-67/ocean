@@ -1,0 +1,3 @@
+GET https://apis.roblox.com/assets/v1/operations/1302f100-c670-4605-9317-580c37d383bf -> 200 OK
+
+{"path":"operations/1302f100-c670-4605-9317-580c37d383bf","operationId":"1302f100-c670-4605-9317-580c37d383bf","done":true,"response":{"path":"assets/88441351756671","revisionId":"1","revisionCreateTime":"2026-12-20T20:35:58.570Z","assetId":"88441351756671","displayName":"StormGrey_skySide","description":"StormGrey_skySide","assetType":"Image","creationContext":{"creator":{"userId":"2891065471"}},"moderationResult":{"moderationState":"Approved"},"state":"Active","isPublished":true}}

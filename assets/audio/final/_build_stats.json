@@ -1,0 +1,488 @@
+{
+  "wind_low": {
+    "duration": 52.0,
+    "channels": 2,
+    "sample_rate": 44100,
+    "loop": true,
+    "category": "wind",
+    "peak_dbfs": -6.78,
+    "rms_dbfs": -24.5,
+    "applied_gain_db": -5.27,
+    "bytes": 9172844,
+    "sha256": "acd748a25b0661d90778ea909fa369678a24d444e849070cf2703ffdfe8e4364",
+    "sources": [
+      "freesound:518092",
+      "freesound:861757"
+    ],
+    "trim_info": ""
+  },
+  "wind_high": {
+    "duration": 30.0,
+    "channels": 2,
+    "sample_rate": 44100,
+    "loop": true,
+    "category": "wind",
+    "peak_dbfs": -7.51,
+    "rms_dbfs": -25.5,
+    "applied_gain_db": -2.15,
+    "bytes": 5292044,
+    "sha256": "6861a29f36d64f26cbae57f1901d89783f28753bd4a2eab6d5ed7662e48cb7b2",
+    "sources": [
+      "freesound:518091"
+    ],
+    "trim_info": ""
+  },
+  "storm_rumble": {
+    "duration": 40.0,
+    "channels": 2,
+    "sample_rate": 44100,
+    "loop": true,
+    "category": "ambience",
+    "peak_dbfs": -10.98,
+    "rms_dbfs": -24.0,
+    "applied_gain_db": -10.27,
+    "bytes": 7056044,
+    "sha256": "6662924a98fd888d3c54648e2052802f6f784012600e34417ae17bd0f23c8eb8",
+    "sources": [
+      "mixkit:1177"
+    ],
+    "trim_info": ""
+  },
+  "rain_far": {
+    "duration": 32.0,
+    "channels": 2,
+    "sample_rate": 44100,
+    "loop": true,
+    "category": "rain",
+    "peak_dbfs": -12.54,
+    "rms_dbfs": -28.0,
+    "applied_gain_db": -10.72,
+    "bytes": 5644844,
+    "sha256": "0714aa1f8ca1f488934398a763e6355cd593171a78536b9f413bb5e7655a1136",
+    "sources": [
+      "mixkit:1265"
+    ],
+    "trim_info": ""
+  },
+  "rain_near": {
+    "duration": 36.0,
+    "channels": 2,
+    "sample_rate": 44100,
+    "loop": true,
+    "category": "rain",
+    "peak_dbfs": -7.66,
+    "rms_dbfs": -22.5,
+    "applied_gain_db": -7.53,
+    "bytes": 6350444,
+    "sha256": "1be7b4caef3dc4841a7abd1ef1caaf30d4522370e81393390ee01097083ff3c5",
+    "sources": [
+      "mixkit:1265"
+    ],
+    "trim_info": ""
+  },
+  "ocean_bed": {
+    "duration": 56.0,
+    "channels": 2,
+    "sample_rate": 44100,
+    "loop": true,
+    "category": "ocean",
+    "peak_dbfs": -5.86,
+    "rms_dbfs": -22.0,
+    "applied_gain_db": -2.12,
+    "bytes": 9878444,
+    "sha256": "bc9ec74fbba3f42f66bb944fadbcff73c485f95bd4bf06f1acc21f4049a01742",
+    "sources": [
+      "mixkit:1199"
+    ],
+    "trim_info": ""
+  },
+  "interior_rain": {
+    "duration": 34.0,
+    "channels": 2,
+    "sample_rate": 44100,
+    "loop": true,
+    "category": "rain",
+    "peak_dbfs": -9.86,
+    "rms_dbfs": -27.0,
+    "applied_gain_db": -8.78,
+    "bytes": 5997644,
+    "sha256": "711c876f0ba1c26e44f3a26d14aae32b7dcd003638f532d8543c2fd1e4189724",
+    "sources": [
+      "mixkit:1248"
+    ],
+    "trim_info": ""
+  },
+  "wind_gust": {
+    "duration": 6.5,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "wind",
+    "peak_dbfs": -4.0,
+    "rms_dbfs": -18.53,
+    "applied_gain_db": -0.6,
+    "bytes": 573344,
+    "sha256": "f17abe1623b6aaac545476eee9f4ccab86c863d37f6a1ab2df560091293cf550",
+    "sources": [
+      "freesound:735350"
+    ],
+    "trim_info": "seg 0.70-7.20s"
+  },
+  "wind_spray_1": {
+    "duration": 3.2,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "wind",
+    "peak_dbfs": -4.0,
+    "rms_dbfs": -18.66,
+    "applied_gain_db": 5.4,
+    "bytes": 282284,
+    "sha256": "199ae849482a09119815718a37bf5bd9bb39ba0d66f4cd744df3941bb3b72eae",
+    "sources": [
+      "freesound:518091"
+    ],
+    "trim_info": "seg 8.40-11.60s"
+  },
+  "wind_spray_2": {
+    "duration": 3.6,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "wind",
+    "peak_dbfs": -4.0,
+    "rms_dbfs": -18.65,
+    "applied_gain_db": 5.82,
+    "bytes": 317564,
+    "sha256": "10f36a1d4879d436cc6301190a25a832889bbbc8df28d24ec483f6c98fea3ec6",
+    "sources": [
+      "freesound:518091"
+    ],
+    "trim_info": "seg 12.60-16.20s"
+  },
+  "wake_slosh_1": {
+    "duration": 1.2,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "ocean",
+    "peak_dbfs": -4.0,
+    "rms_dbfs": -28.66,
+    "applied_gain_db": -3.91,
+    "bytes": 105884,
+    "sha256": "77a240a45b8c023fdc085449fac8689fe03b30dfcb4b8417df67d43f7c21e2d8",
+    "sources": [
+      "mixkit:1198"
+    ],
+    "trim_info": "seg 0.00-1.20s"
+  },
+  "wake_slosh_2": {
+    "duration": 1.7,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "ocean",
+    "peak_dbfs": -4.0,
+    "rms_dbfs": -23.94,
+    "applied_gain_db": -4.25,
+    "bytes": 149984,
+    "sha256": "b4e496778a958804288510f9a6712dc27a8d7ebe8699971dc54474503d603017",
+    "sources": [
+      "mixkit:1180"
+    ],
+    "trim_info": "seg 0.00-1.70s"
+  },
+  "deck_rain_1": {
+    "duration": 1.7,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "rain",
+    "peak_dbfs": -4.0,
+    "rms_dbfs": -18.15,
+    "applied_gain_db": -0.56,
+    "bytes": 149984,
+    "sha256": "b5727e18e974d5aa33a71374e490b626a444ef44babbba080ee37c8c55ddf24c",
+    "sources": [
+      "mixkit:1265"
+    ],
+    "trim_info": "seg 8.00-9.70s"
+  },
+  "deck_rain_2": {
+    "duration": 3.6,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "rain",
+    "peak_dbfs": -4.0,
+    "rms_dbfs": -25.58,
+    "applied_gain_db": 2.12,
+    "bytes": 317564,
+    "sha256": "16046ecc5988415a8ae977a61d606dd8fe5277e690296d415e726eb2d6b5a170",
+    "sources": [
+      "mixkit:2399"
+    ],
+    "trim_info": "seg 2.00-5.60s"
+  },
+  "wave_impact_1": {
+    "duration": 7.0,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "ocean",
+    "peak_dbfs": -2.5,
+    "rms_dbfs": -22.94,
+    "applied_gain_db": 5.72,
+    "bytes": 617444,
+    "sha256": "0dbe94d4a8072b26b865c0fab5395a353c127a987ee0b6ab60aaede9bbf1930f",
+    "sources": [
+      "mixkit:1190"
+    ],
+    "trim_info": "seg 93.20-100.20s"
+  },
+  "wave_impact_2": {
+    "duration": 7.5,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "ocean",
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -20.18,
+    "applied_gain_db": 1.07,
+    "bytes": 661544,
+    "sha256": "07657a8a1c13bedec23f0b2170df219b42b3af5f5f5ecad0405631f6a24d0c58",
+    "sources": [
+      "mixkit:1189"
+    ],
+    "trim_info": "seg 62.30-69.80s"
+  },
+  "wave_impact_3": {
+    "duration": 7.5,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "ocean",
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -20.59,
+    "applied_gain_db": 0.12,
+    "bytes": 661544,
+    "sha256": "b45d1ec9cb7900aed7cd36601d02ff82d6fa903f47b2215e8e80d19c724cafd9",
+    "sources": [
+      "mixkit:1194"
+    ],
+    "trim_info": "seg 11.80-19.30s"
+  },
+  "rock_impact_1": {
+    "duration": 2.8,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "impact",
+    "peak_dbfs": -1.5,
+    "rms_dbfs": -25.2,
+    "applied_gain_db": -1.45,
+    "bytes": 247004,
+    "sha256": "18f42022e38e0bb9d3a160c65f253e26df9e48ca270bac12fef4ecb05f05498f",
+    "sources": [
+      "mixkit:2182",
+      "mixkit:403",
+      "mixkit:400"
+    ],
+    "trim_info": "composite"
+  },
+  "rock_impact_2": {
+    "duration": 2.9,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "impact",
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -22.4,
+    "applied_gain_db": -1.1,
+    "bytes": 255824,
+    "sha256": "55ddda1b624dbf7b5e7b03f64f60fdb9cf47163ae02e7256cc682a15db59f354",
+    "sources": [
+      "mixkit:1202",
+      "mixkit:2182",
+      "mixkit:403",
+      "mixkit:400"
+    ],
+    "trim_info": "composite"
+  },
+  "hull_creak_1": {
+    "duration": 7.5,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "foley",
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -19.71,
+    "applied_gain_db": -1.0,
+    "bytes": 661544,
+    "sha256": "04f57c0f859f44cfa580afea4a61a3f33cd67c542e95445e5973feae28a8a050",
+    "sources": [
+      "mixkit:3076"
+    ],
+    "trim_info": "seg 0.15-7.65s"
+  },
+  "hull_creak_2": {
+    "duration": 2.1,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "foley",
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -16.94,
+    "applied_gain_db": -2.02,
+    "bytes": 185264,
+    "sha256": "52d5514f6837c06993d2033a41d6c8ebe85b8f2e1f6cddcd8e79bb01d5c8b9a4",
+    "sources": [
+      "freesound:113361"
+    ],
+    "trim_info": "seg 0.00-2.10s"
+  },
+  "rigging_1": {
+    "duration": 3.6,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "foley",
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -25.42,
+    "applied_gain_db": -3.97,
+    "bytes": 317564,
+    "sha256": "4ef3dbbd34294a206ce1905065fb8a743bbdd633e289cb5512ce4f87f079b2b9",
+    "sources": [
+      "freesound:145721"
+    ],
+    "trim_info": "seg 31.05-34.65s"
+  },
+  "rigging_2": {
+    "duration": 4.1,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "foley",
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -22.19,
+    "applied_gain_db": 3.46,
+    "bytes": 361664,
+    "sha256": "8a9a352398c153dda6091b7df3748190c3041c61fd5aa519eb96b177813c4d47",
+    "sources": [
+      "freesound:500143"
+    ],
+    "trim_info": "seg 17.50-21.60s"
+  },
+  "thunder_close_1": {
+    "duration": 6.5,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "thunder",
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -22.67,
+    "applied_gain_db": -0.67,
+    "bytes": 573344,
+    "sha256": "c8f9a507c83faa5e31e5f9559776cc5e3c817eed58f882f7734a3545b6842d07",
+    "sources": [
+      "mixkit:1300"
+    ],
+    "trim_info": "auto 0.02-6.52s (peak@1.16s)"
+  },
+  "thunder_close_2": {
+    "duration": 6.23,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "thunder",
+    "peak_dbfs": -1.0,
+    "rms_dbfs": -18.24,
+    "applied_gain_db": 0.18,
+    "bytes": 549530,
+    "sha256": "104b6760c1f710d35d5ceb8d59ff93c6c4338f609e6b5d899a394c56680fb039",
+    "sources": [
+      "mixkit:1279"
+    ],
+    "trim_info": "auto 0.31-6.54s (peak@0.96s)"
+  },
+  "thunder_mid_1": {
+    "duration": 8.0,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "thunder",
+    "peak_dbfs": -2.0,
+    "rms_dbfs": -23.25,
+    "applied_gain_db": -0.49,
+    "bytes": 705644,
+    "sha256": "a79c273a7967c7e2d1e10e8eab0ad958e7291f2e196359f53cbb6b06fb0841f4",
+    "sources": [
+      "mixkit:1298"
+    ],
+    "trim_info": "auto 0.10-8.10s (peak@1.41s)"
+  },
+  "thunder_mid_2": {
+    "duration": 10.5,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "thunder",
+    "peak_dbfs": -2.0,
+    "rms_dbfs": -17.96,
+    "applied_gain_db": -1.6,
+    "bytes": 926144,
+    "sha256": "f69ff17a799f12d56501c46003430668bbe1feed75a0075db7b1d0fd79d0661e",
+    "sources": [
+      "mixkit:1296"
+    ],
+    "trim_info": "seg 0.00-10.50s"
+  },
+  "thunder_far_1": {
+    "duration": 7.0,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "thunder",
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -19.89,
+    "applied_gain_db": -2.49,
+    "bytes": 617444,
+    "sha256": "f6161041ec6bf7ddb17be0291cac081d5c00ee731e85580ba37fa9b2d6054b42",
+    "sources": [
+      "mixkit:1278"
+    ],
+    "trim_info": "auto 0.03-7.03s (peak@1.39s)"
+  },
+  "thunder_far_2": {
+    "duration": 7.5,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "thunder",
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -23.22,
+    "applied_gain_db": -2.63,
+    "bytes": 661544,
+    "sha256": "c2c17869a4f72a889b51ff1d72093fccdd434a24f3c4c90e9ddaa4678b889fae",
+    "sources": [
+      "mixkit:1292"
+    ],
+    "trim_info": "auto 0.06-7.56s (peak@1.11s)"
+  },
+  "thunder_far_3": {
+    "duration": 16.0,
+    "channels": 1,
+    "sample_rate": 44100,
+    "loop": false,
+    "category": "thunder",
+    "peak_dbfs": -3.0,
+    "rms_dbfs": -20.26,
+    "applied_gain_db": -2.7,
+    "bytes": 1411244,
+    "sha256": "90c18de8f89d16f1a3ec47c2582a4605f32bc7708f59b41e29613fd09600b298",
+    "sources": [
+      "mixkit:1297"
+    ],
+    "trim_info": "auto 0.79-16.79s (peak@8.63s)"
+  }
+}

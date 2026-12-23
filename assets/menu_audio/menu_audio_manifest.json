@@ -1,0 +1,227 @@
+{
+  "title": "TEMPEST TIDE - menu audio manifest (raw local files)",
+  "generatedBy": "tools/gen_menu_audio.py",
+  "generatedAt": "2026-12-21T18:11:00Z",
+  "sampleRate": 44100,
+  "channels": 2,
+  "bitDepth": 16,
+  "origin": "100% original offline procedural synthesis (numpy); no external samples or copyrighted material",
+  "assets": {
+    "menu_amb_wind_surf": {
+      "file": "assets/menu_audio/menu_amb_wind_surf.wav",
+      "duration": 32.0,
+      "loop": true,
+      "gain": 0.72,
+      "metrics": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bitDepth": 16,
+        "frames": 1411200,
+        "duration": 32.0,
+        "peak": 0.62,
+        "rms": 0.10366,
+        "peakDbfs": -4.15,
+        "rmsDbfs": -19.69,
+        "bytes": 5644844,
+        "seamJump": 0.01001,
+        "innerStepRms": 0.008054,
+        "seamRatio": 1.243,
+        "edgeRmsRatio": 0.926,
+        "loopSeamless": true
+      }
+    },
+    "menu_amb_harbor": {
+      "file": "assets/menu_audio/menu_amb_harbor.wav",
+      "duration": 24.0,
+      "loop": true,
+      "gain": 0.38,
+      "metrics": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bitDepth": 16,
+        "frames": 1058400,
+        "duration": 24.0,
+        "peak": 0.54999,
+        "rms": 0.05413,
+        "peakDbfs": -5.19,
+        "rmsDbfs": -25.33,
+        "bytes": 4233644,
+        "seamJump": 0.004181,
+        "innerStepRms": 0.012245,
+        "seamRatio": 0.341,
+        "edgeRmsRatio": 0.97,
+        "loopSeamless": true
+      }
+    },
+    "menu_music_loop": {
+      "file": "assets/menu_audio/menu_music_loop.wav",
+      "duration": 36.0,
+      "loop": true,
+      "gain": 0.3,
+      "metrics": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bitDepth": 16,
+        "frames": 1587600,
+        "duration": 36.0,
+        "peak": 0.51999,
+        "rms": 0.11683,
+        "peakDbfs": -5.68,
+        "rmsDbfs": -18.65,
+        "bytes": 6350444,
+        "seamJump": 0.001343,
+        "innerStepRms": 0.003175,
+        "seamRatio": 0.423,
+        "edgeRmsRatio": 1.451,
+        "loopSeamless": true
+      }
+    },
+    "ui_select": {
+      "file": "assets/menu_audio/ui_select.wav",
+      "duration": 0.18,
+      "loop": false,
+      "gain": 0.42,
+      "metrics": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bitDepth": 16,
+        "frames": 7938,
+        "duration": 0.18,
+        "peak": 0.42001,
+        "rms": 0.05546,
+        "peakDbfs": -7.53,
+        "rmsDbfs": -25.12,
+        "bytes": 31796,
+        "startAbsMax": 0.0,
+        "endAbsMax": 0.0,
+        "trimmed": true
+      }
+    },
+    "ui_confirm": {
+      "file": "assets/menu_audio/ui_confirm.wav",
+      "duration": 1.6,
+      "loop": false,
+      "gain": 0.52,
+      "metrics": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bitDepth": 16,
+        "frames": 70560,
+        "duration": 1.6,
+        "peak": 0.62,
+        "rms": 0.09255,
+        "peakDbfs": -4.15,
+        "rmsDbfs": -20.67,
+        "bytes": 282284,
+        "startAbsMax": 0.0,
+        "endAbsMax": 0.0,
+        "trimmed": true
+      }
+    },
+    "ui_panel_open": {
+      "file": "assets/menu_audio/ui_panel_open.wav",
+      "duration": 0.52,
+      "loop": false,
+      "gain": 0.46,
+      "metrics": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bitDepth": 16,
+        "frames": 22932,
+        "duration": 0.52,
+        "peak": 0.43997,
+        "rms": 0.07308,
+        "peakDbfs": -7.13,
+        "rmsDbfs": -22.72,
+        "bytes": 91772,
+        "startAbsMax": 0.0,
+        "endAbsMax": 0.0,
+        "trimmed": true
+      }
+    },
+    "ui_panel_close": {
+      "file": "assets/menu_audio/ui_panel_close.wav",
+      "duration": 0.48,
+      "loop": false,
+      "gain": 0.46,
+      "metrics": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bitDepth": 16,
+        "frames": 21168,
+        "duration": 0.48,
+        "peak": 0.44,
+        "rms": 0.06426,
+        "peakDbfs": -7.13,
+        "rmsDbfs": -23.84,
+        "bytes": 84716,
+        "startAbsMax": 0.0,
+        "endAbsMax": 0.0,
+        "trimmed": true
+      }
+    },
+    "ui_slider": {
+      "file": "assets/menu_audio/ui_slider.wav",
+      "duration": 0.08,
+      "loop": false,
+      "gain": 0.3,
+      "metrics": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bitDepth": 16,
+        "frames": 3528,
+        "duration": 0.08,
+        "peak": 0.29999,
+        "rms": 0.04202,
+        "peakDbfs": -10.46,
+        "rmsDbfs": -27.53,
+        "bytes": 14156,
+        "startAbsMax": 0.0,
+        "endAbsMax": 0.0,
+        "trimmed": true
+      }
+    },
+    "ui_skip": {
+      "file": "assets/menu_audio/ui_skip.wav",
+      "duration": 0.22,
+      "loop": false,
+      "gain": 0.42,
+      "metrics": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bitDepth": 16,
+        "frames": 9702,
+        "duration": 0.22,
+        "peak": 0.43997,
+        "rms": 0.05335,
+        "peakDbfs": -7.13,
+        "rmsDbfs": -25.46,
+        "bytes": 38852,
+        "startAbsMax": 0.0,
+        "endAbsMax": 0.0,
+        "trimmed": true
+      }
+    },
+    "voyage_transition": {
+      "file": "assets/menu_audio/voyage_transition.wav",
+      "duration": 1.9,
+      "loop": false,
+      "gain": 0.72,
+      "metrics": {
+        "sampleRate": 44100,
+        "channels": 2,
+        "bitDepth": 16,
+        "frames": 83790,
+        "duration": 1.9,
+        "peak": 0.67999,
+        "rms": 0.0884,
+        "peakDbfs": -3.35,
+        "rmsDbfs": -21.07,
+        "bytes": 335204,
+        "startAbsMax": 0.0,
+        "endAbsMax": 0.0,
+        "trimmed": true
+      }
+    }
+  }
+}

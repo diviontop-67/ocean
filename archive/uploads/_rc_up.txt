@@ -1,0 +1,3 @@
+POST https://apis.roblox.com/assets/v1/assets -> 200 OK
+
+{"path":"operations/8d274b15-4541-4d37-aa1e-5c90d889c869","operationId":"8d274b15-4541-4d37-aa1e-5c90d889c869","done":false}

@@ -1,0 +1,52 @@
+{
+  "generatedBy": "VoyageBackend",
+  "date": "2026-12-22",
+  "universeId": 10791409101,
+  "menuPlaceId": 98704929584390,
+  "currentPlace": {
+    "placeId": 98704929584390,
+    "displayName": "Ocean in progress",
+    "root": true,
+    "serverSize": 50,
+    "templatePlace": "",
+    "createTime": "2026-12-20T13:42:46.396Z",
+    "updateTime": "2026-12-22T15:43:58.377Z"
+  },
+  "inspectionAttempts": [
+    {
+      "method": "GET",
+      "endpoint": "/cloud/v2/universes/10791409101/places",
+      "result": "404 Not Found (endpoint not available)"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/legacy-develop/v1/universes/10791409101/places?limit=50&sortOrder=Asc",
+      "result": "404 Not Found"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/cloud/v2/universes/10791409101/places/98704929584390",
+      "scopes": ["universe.place:write"],
+      "result": "200 OK (current place metadata above)"
+    }
+  ],
+  "placeCreation": {
+    "attempted": true,
+    "method": "POST",
+    "endpoint": "/universes/v1/user/universes/10791409101/places",
+    "scopes": ["universe.place:write"],
+    "body": {
+      "templatePlaceId": 98704929584390,
+      "anyLatestVersion": true
+    },
+    "result": "403 Forbidden",
+    "error": "Resources not authorized."
+  },
+  "lobbyPlaceId": 98704929584390,
+  "gamePlaceId": 98704929584390,
+  "placeIdsSource": "fallback-single-place-reserved-server",
+  "memoryStores": {
+    "lobbyDirectory": "TempestTide_LobbyDirectory_v1",
+    "voyageSessions": "TempestTide_VoyageSessions_v1"
+  }
+}

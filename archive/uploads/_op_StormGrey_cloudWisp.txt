@@ -1,0 +1,3 @@
+GET https://apis.roblox.com/assets/v1/operations/c9dbf26e-c996-47b2-9bee-5499aed78ecf -> 200 OK
+
+{"path":"operations/c9dbf26e-c996-47b2-9bee-5499aed78ecf","operationId":"c9dbf26e-c996-47b2-9bee-5499aed78ecf","done":true,"response":{"path":"assets/88741848256677","revisionId":"1","revisionCreateTime":"2026-12-20T20:35:56.258Z","assetId":"88741848256677","displayName":"StormGrey_cloudWisp","description":"StormGrey_cloudWisp","assetType":"Image","creationContext":{"creator":{"userId":"2891065471"}},"moderationResult":{"moderationState":"Approved"},"state":"Active","isPublished":true}}

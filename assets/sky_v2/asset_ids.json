@@ -1,0 +1,14 @@
+{
+  "SkyUp": { "key": "StormSkyV2_SkyUp", "assetId": 92516076561264, "file": "StormSkyV2_SkyUp.png", "status": "Approved" },
+  "SkySide": { "key": "StormSkyV2_SkySide", "assetId": 87156141943043, "file": "StormSkyV2_SkySide.png", "status": "Approved" },
+  "SkyDown": { "key": "StormSkyV2_SkyDown", "assetId": 87047056274345, "file": "StormSkyV2_SkyDown.png", "status": "Approved" },
+  "Canopy_A": { "key": "StormSkyV2_Canopy_A", "assetId": 79569834969344, "file": "StormSkyV2_Canopy_A.png", "status": "Approved" },
+  "Canopy_B": { "key": "StormSkyV2_Canopy_B", "assetId": 86398411790655, "file": "StormSkyV2_Canopy_B.png", "status": "Approved" },
+  "Tower": { "key": "StormSkyV2_Tower", "assetId": 72743609054169, "file": "StormSkyV2_Tower.png", "status": "Approved" },
+  "Anvil": { "key": "StormSkyV2_Anvil", "assetId": 85200644667976, "file": "StormSkyV2_Anvil.png", "status": "Approved" },
+  "Shelf": { "key": "StormSkyV2_Shelf", "assetId": 76429580408721, "file": "StormSkyV2_Shelf.png", "status": "Approved" },
+  "Mammatus": { "key": "StormSkyV2_Mammatus", "assetId": 122186625716945, "file": "StormSkyV2_Mammatus.png", "status": "Approved" },
+  "Scud_A": { "key": "StormSkyV2_Scud_A", "assetId": 81462545643466, "file": "StormSkyV2_Scud_A.png", "status": "Approved" },
+  "Scud_B": { "key": "StormSkyV2_Scud_B", "assetId": 133983600267275, "file": "StormSkyV2_Scud_B.png", "status": "Approved" },
+  "RainCurtain": { "key": "StormSkyV2_RainCurtain", "assetId": 109414703704387, "file": "StormSkyV2_RainCurtain.png", "status": "Approved" }
+}

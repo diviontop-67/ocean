@@ -1,0 +1,3 @@
+GET https://apis.roblox.com/assets/v1/operations/37353e8a-dbf5-4e6c-a24f-2d19982e7b06 -> 200 OK
+
+{"path":"operations/37353e8a-dbf5-4e6c-a24f-2d19982e7b06","operationId":"37353e8a-dbf5-4e6c-a24f-2d19982e7b06","done":true,"response":{"path":"assets/73255385541025","revisionId":"1","revisionCreateTime":"2026-12-20T20:35:56.531Z","assetId":"73255385541025","displayName":"StormGrey_cloudPuff","description":"StormGrey_cloudPuff","assetType":"Image","creationContext":{"creator":{"userId":"2891065471"}},"moderationResult":{"moderationState":"Approved"},"state":"Active","isPublished":true}}

@@ -1,0 +1,19 @@
+{
+  "note": "StormSkyV3 seamless 6-face skybox (distant clouds merged into sky). Roblox Skybox property map: Rt=SkyboxRt (+X), Lf=SkyboxLf (-X), Up=SkyboxUp (+Y), Dn=SkyboxDn (-Y), Bk=SkyboxBk (+Z), Ft=SkyboxFt (-Z).",
+  "base": {
+    "Rt": 139738224143384,
+    "Lf": 129383721165708,
+    "Up": 107958140514854,
+    "Dn": 97640684383021,
+    "Bk": 91910119155050,
+    "Ft": 116905266605058
+  },
+  "flash": {
+    "Rt": 95477527182767,
+    "Lf": 109437247014359,
+    "Up": 77110005373807,
+    "Dn": 124136686983212,
+    "Bk": 91362241394503,
+    "Ft": 109029188557157
+  }
+}

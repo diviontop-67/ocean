@@ -1,0 +1,96 @@
+ANIME-STYLE WATER VFX — MASTER PROMPT
+
+MAIN PROMPT / CHARACTERISTICS
+
+Create high-quality, hand-painted ANIME-STYLE WATER EFFECTS, like the water effects in a beautifully animated anime film or action scene.
+
+IMPORTANT STYLE RULE:
+This is stylized illustrated water, NOT photorealistic water and NOT generic magical energy. The result must unmistakably read as liquid water, with visible volume, curved surfaces, folds, flowing ribbons, splashes, and droplets.
+
+1. SHAPE AND SILHOUETTE
+- Build the water from elegant, exaggerated, organic flowing forms.
+- Use large sweeping curves, twisting ribbons, curling waves, spirals, crescent shapes, and S-shaped flows.
+- Include thick streams that narrow into thin, pointed, tapered ends.
+- Include folded sheets of water, rounded bulging sections, and irregular splash crowns that break into sharp tips.
+- Add a few detached droplets, tiny fragments, and thin trailing strands around the main forms.
+- Vary the silhouettes: combine smooth rounded curves with broken, jagged, pointed splash edges.
+- Make each shape feel fluid, weightless, graceful, and powerful, as if captured mid-motion.
+
+2. COLOR PALETTE AND DEPTH
+Use several distinct, visible layers of blue. Do not make the water one flat shade.
+- Deep navy blue for the darkest shadows and deepest folds.
+- Rich royal blue for strong shadow areas.
+- Brilliant ocean blue for the main body.
+- Electric cyan and vivid turquoise for illuminated surfaces.
+- Pale aqua and icy blue for softer light transitions.
+- Pure white for the brightest reflected highlights.
+
+Create strong contrast between deep blue shadows and bright cyan-white illuminated areas. Use gradients within each water form to show volume and curved surfaces.
+
+3. HIGHLIGHTS AND REFLECTIONS
+This is one of the most important features.
+- Paint brilliant white and pale-cyan highlights along selected curved surfaces and edges.
+- Make the highlights follow the direction, folds, and curvature of the water.
+- Use long flowing brushstrokes, short broken streaks, small reflective patches, and thin irregular lines.
+- Let some highlights become thicker and brighter where the water curls, folds, or catches the light.
+- Break highlights into smaller strokes near pointed splash tips.
+- Use pure white sparingly for the hottest reflections, surrounded by pale cyan and bright blue.
+- Do NOT put a continuous white outline around every shape. Highlights must be varied, selective, broken, and painted onto the water itself.
+
+4. INTERNAL SHADING AND PAINTED DETAIL
+- Shade the water with layered bands and patches that follow its flow.
+- Place dark royal-blue tones inside folds and beneath curling sections.
+- Use medium blue to describe the main volume.
+- Add bright cyan streaks across surfaces facing the light.
+- Add pale-blue reflected-light patches and thin white brushstrokes to emphasize movement.
+- Keep internal marks directional and curved; they must describe the liquid's shape, not look like random decoration.
+- Make the water three-dimensional through shading while retaining a clearly illustrated anime appearance.
+
+5. PAINTING STYLE
+- Aim for polished anime key-visual / anime VFX illustration quality.
+- Combine clean, readable anime shapes with expressive hand-painted brushwork.
+- Use crisp cel-shaded shadow shapes, smooth blue gradients, sharp luminous highlights, and slightly irregular painterly edges.
+- Keep the large forms clear and well-designed; use smaller brushstrokes around selected edges for energy and texture.
+- The finish should feel like a skilled anime effects artist painted it, not like a generic 3D liquid simulation or a smooth vector graphic.
+
+6. MOTION AND ENERGY
+- Make the direction of movement easy to read.
+- The water may sweep, curl, twist, burst outward, or break into droplets.
+- Use directional strokes to show the flow.
+- Keep central parts of streams thick and full; taper their ends naturally.
+- Add a limited number of small droplets and detached splashes to support the movement without cluttering the design.
+- The motion should feel graceful, fluid, and energetic rather than chaotic.
+
+7. BACKGROUND AND COMPOSITION
+- Use a solid black or very dark navy background when presenting isolated water effects.
+- Keep the water clearly separated from the background so the blue and white details are easy to see.
+- Make the water the main subject.
+- Do not add characters, scenery, buildings, landscapes, or unrelated decorative elements unless specifically requested.
+
+VISUAL CHARACTERISTICS TO PRIORITIZE
+
+PRIORITY 1 — FLOWING WATER RIBBONS:
+Curved, twisting, sweeping streams with thick central sections and thin pointed ends. Their shapes should look like liquid ribbons, not fabric or energy beams.
+
+PRIORITY 2 — EXPLOSIVE SPLASHES:
+Irregular splash crowns and bursts with sharp, tapered tips, separated droplets, and layered blue interiors. Avoid perfectly symmetrical starbursts.
+
+PRIORITY 3 — CURLING WAVES:
+Thick water forms that bend into crescents, loops, and spirals. Show the volume of each curl with dark inner folds and bright outer surfaces.
+
+PRIORITY 4 — PAINTED WHITE-CYAN HIGHLIGHTS:
+Bright, selective white and pale-cyan strokes that travel along the water's curves. Use broken lines and brush-shaped reflections rather than a uniform outline.
+
+PRIORITY 5 — STRONG BLUE COLOR DEPTH:
+Clearly separate navy and royal-blue shadows from vivid cyan, turquoise, pale aqua, and white highlights. Avoid flat coloring.
+
+PRIORITY 6 — HAND-PAINTED ANIME FINISH:
+Crisp cel-shaded forms, smooth gradients, expressive brushstrokes, clean silhouettes, and controlled painterly detail. Avoid a photorealistic or generic 3D-rendered appearance.
+
+NEGATIVE PROMPT / AVOID
+
+Photorealistic water, realistic ocean photography, swimming-pool photography, realistic liquid simulation, Blender-style 3D water render, generic 3D CGI, plastic material, metallic material, glass, ice, crystal, gemstones, fire, flames, smoke, lightning, electricity, blue energy beams, holograms, fabric, cloth, jelly, slime, foam-heavy water, excessive bubbles, muddy colors, grey water, flat single-color blue, dull lighting, weak contrast, blurry silhouettes, low detail, noisy texture, random scribbles, random decorative lines, geometric patterns, perfectly repetitive shapes, perfectly symmetrical splashes, continuous thick white outlines, excessive bloom, excessive glow, generic magical aura, vague abstract swirls, vector-only graphics.
+
+FINAL INSTRUCTION
+
+The finished image must look like beautifully hand-painted anime water VFX: vivid cyan and turquoise surfaces, deep royal-blue and navy shadows, sweeping liquid ribbons, elegant curls, dramatic irregular splashes, tapered water tips, a few detached droplets, and brilliant white reflective brushstrokes. Preserve clear liquid volume and natural fluid movement. The highlights are reflections ON the water, not electricity AROUND it. The result must read as stylized anime water at first glance.

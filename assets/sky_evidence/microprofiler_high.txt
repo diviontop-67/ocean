@@ -1,0 +1,34 @@
+Storm sky MicroProfiler capture — HIGH tier (StormQualityTier=high, storm preset)
+Date: 2026-12-22 (Studio desktop, place version saved 132 after verification)
+Tool: Roblox LibMP via Studio MCP execute_luau Client:
+  local LibMP = require("@rbx/LibMP")
+  LibMP.Control:SetFrameLimit(256); EnableProfiler(true); wait 0.6
+  EnableCapture(true); wait 2.2; EnableCapture(false); CaptureToBufferSync()
+  Session.OpenFromBuffer(buf) -> frame median/p95 + timer exit-duration averages
+
+Scene state at capture: 23 sky cards (13 clouds + 10 curtains), 19 sculpted 3D hero cloud
+MeshParts (100,500 tris), 341 active rain/mist particles, external lightning mode,
+ocean 36x36 warped mesh (1,369 verts / 2,592 tris). Camera third-person storm view.
+
+Frame timings (MicroProfiler instrumentation adds overhead vs normal 18 FPS):
+  frames=23  frameMedian=73.14ms  frameP95=82.88ms  frameMax=91.82ms
+
+Scope averages per captured frame (from LibMP log iterator; parallel-thread sums can exceed wall)
+  PrepareBound                         27.53 ms
+  Scene                                20.30 ms
+  Script_StormOceanClient              17.80 ms
+  FMOD::updateStreams                  11.84 ms
+  Heartbeat                            11.00 ms
+  FMOD::Output::mix                     7.21 ms
+  StormOcean.Update                     6.71 ms   [custom scope: src/water/StormOceanRenderer.luau]
+  Script_SchedulerHostConfig.default    6.16 ms
+  Script_StormOceanServer               3.50 ms
+  StormWeather.Refresh                  1.74 ms   [custom scope: src/storm/StormWeather.luau]
+  StormOcean.ShadeSlices                1.27 ms   [custom scope]
+  StormWeather.Sky                      1.13 ms   [custom scope: cards + hero clouds single pass]
+  StormOcean.GeometryCommit             0.86 ms   [custom scope]
+  Script_StormLightningClient           0.22 ms
+
+Client telemetry (same tier, no profiler overhead):
+  Fps=18 (one run 18-19); UpdateMs=5.59-6.25; StormRefreshMs=1.00-1.46;
+  StormSkyMs=1.28-1.62; StormRainMs=0.31; StormHintMs=0.39.

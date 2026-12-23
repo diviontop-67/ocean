@@ -1,0 +1,245 @@
+# HANDOFF — TEMPEST TIDE (Roblox storm ocean)
+
+_Last updated: 2026-12-23. GitHub repo: **https://github.com/diviontop-67/ocean.git** (branch `main`). Studio place saved to Roblox **version 167** (place `98704929584390`, universe `10791409101`, Studio place name `Ocean in progress`)._
+
+This file is the single source of truth for continuing the project in a new chat. Read it fully first, then read the referenced docs/specs.
+
+---
+
+## 0. MANDATORY rules for the next AI
+
+1. **ALWAYS use subagents** for non-trivial work. Split independent slices, spawn them in parallel (`task` tool, or `write agent://...` to revive idle agents), assign exact file ownership, and integrate/verify yourself. Do not grind through large multi-system changes solo when work can run in parallel.
+2. **Do not redesign the UI.** Reuse the existing theme/fonts/palette/button styles (`src/menu/MenuUI.luau`, `MenuTheme.luau`). The user explicitly likes the current parchment + dark wood + brass/gold look.
+3. **Never claim success without Studio evidence.** Start Play, query runtime attributes/logs, capture screenshots, actually view them. Be honest about limits, deviations, and skipped work.
+4. **Deploy + save after edits.** Apply local edits to Studio, run Play verification, stop Play, then `mcp__roblox_studio_save_place`. The Studio MCP instance ID changes whenever Studio reopens — always call `mcp__roblox_studio_list_roblox_studios` first.
+5. **No ship stuff has been implemented** from the master guide because the user has not added a ship model yet. Do not implement ship import/physics/buoyancy/sailing/tunnel transit/crossing unless the user supplies the ship and explicitly asks.
+6. **Do not rewrite git history or commit junk.** The repo was initialized from the organized project files; local-only raw research lives in ignored `_local_research/`. Pull/push with normal `git`; never force-push.
+7. **Clean throwaway files** (`_tmp*`, `_p*.json`, test crops) after use. Keep upload records/asset-ID JSONs.
+8. **Be concrete and honest.** The user notices visual details (button fit, wordmark clipping, border placement, brightness, moon recognizability, jitter, foam) and reports exact issues. Verify visually at the actual viewport.
+
+---
+
+## 1. Project locations / repo layout / Studio
+
+- Working directory: `C:/Users/divya/downloads/ocean`
+- GitHub: `https://github.com/diviontop-67/ocean.git` (remote `origin`, branch `main`).
+- Roblox Studio MCP commands are shell commands (`mcp__roblox_studio_*`, e.g. `mcp__roblox_studio_execute_luau --studio-id "$SID" --datamodel-type Client --code "$(cat file.luau)"`).
+- Current place: `98704929584390` (`Ocean in progress`), universe `10791409101`.
+- **Organized repo layout**:
+  - `HANDOFF.md` — this file.
+  - `README.md` — short entry point.
+  - `src/` — all Luau source (`menu`, `storm`, `water`, `shared`, `client`, `server`, `voyage`).
+  - `tools/` — deployment/upload scripts and asset generators.
+  - `docs/` — subsystem implementation notes; `docs/research/` — early research/art-bible/prompt/notes markdown.
+  - `assets/` — generated textures, sky, audio, menu, waterfall, lens, models, final screenshots; `assets/references/` — reference/contact-sheet images.
+  - `blender/` — Blender source assets/scripts.
+  - `tests/` — Lune wave/sea-state tests + Python wave test.
+  - `archive/uploads/` — legacy upload/poll/debug logs split out of root.
+  - `_asset_ids*.json`, `_asset_ids*.txt`, `*_uploads.jsonl` — kept at repo root deliberately because generators (`tools/gen_menu_assets_module.py`, `tools/build_menu_manifest.py`, `tools/gen_audio_overrides.py`, etc.) read/write them from the project root.
+  - `_local_research/` — **gitignored local-only** raw reference material moved here: `.sotref/`, `skills/` (includes nested third-party git repo), raw `videos/` (~210 MB), `water_references/`, `water_references.zip`, `docs_cache/`, `claude-eyes/`. Not needed to run the project; kept on disk.
+- **Auth/pushing**: git remote is HTTPS; Windows Git Credential Manager is configured (`credential.helper=manager`, `selected=wincred`). Local git identity is set for this repo (`diviontop-67` / `diviontop-67@users.noreply.github.com` if unset). If push fails auth, ask the user to authenticate GitHub (no credentials are stored in repo).
+- Studio HTTP/Open Cloud asset upload: `bash tools/upload_menu_assets.sh <StudioID> "key|repo/relative/file.png|DisplayName|description|Image"`; set `OUT_FILE=...jsonl` to record. Uses MCP `open_cloud_invoke`. Retry once on transient `No Roblox Studio instances are connected`.
+- **Deploy everything**: `STUDIO_ID=<sid> bash tools/sync_storm_ocean.sh [noplay|play|stop]`.
+  - Stops play, cleans old scripts/folders, pushes all storm/menu/voyage/tunnel/tunnel-boot modules, resets SurfaceAppearance template to V6 water maps, forces `LightingStyle=Realistic`, optionally starts Play.
+  - It **deletes/recreates** runtime Workspace systems (`StormIsland`, `StormBoat`, `StormRockFormations`, etc. rebuilt by `StormOceanServer`; `Workspace.Tunnel` rebuilt by `TunnelEnvironmentServer`). `Workspace.PoolDebug` / saved workspace props remain.
+- **Selective pushes** are fine for 1–4 files: stop play, wait for `Current Studio Mode: Edit`, destroy old script and `multi_edit` with `old_string=""`. **Always wait/check Edit mode before pushing + restarting Play**; otherwise you may edit Edit while old Play keeps running and misread stale runtime state.
+- Common issue: if `mcp__roblox_studio_*` reports no studio / old SID disconnected, call `mcp__roblox_studio_list_roblox_studios` and use the new ID. If a teleport test runs in Studio, Play may restart/close briefly.
+- Current repo still has **most recent verified local changes saved to Studio v167**, including the resized Choose Voyage buttons. Repo push includes those sources and latest handoff.
+
+---
+
+## 2. What the game is / user's visual direction
+
+TEMPEST TIDE is a stylized-but-realistic storm ocean experience:
+- **Title/menu**: 3D night harbor scene with a dark storm ocean (animated waves + caustics/ripple layers), dock, ship silhouette, storm-cloud skybox with rain and lightning, and a faint **native Sky moon at 2.2°** (detailed lunar disc), with an upright 3D wooden fantasy map board (`HeroBoard`) carrying a parchment map and wordmark `TEMPEST TIDE`. 2D UI overlays the 3D board: title options (BEGIN VOYAGE / SETTINGS / CREDITS), coffee-stained parchment Settings & Credits panels, and voyage pages (Choose Voyage / Crew Lobbies / Create Crew / Crew Room / 15 s Countdown).
+- **UI theme**: pale parchment, thick dark wood frame with brass/gold corner ornaments, aged-gold details, restrained serif typography. Reuse exact existing Theme fonts/palette. Never add modern neon/blue panels.
+- **Title border rule**: **no full-screen border**. Ornate designed border (corner/bar/medallion assets) belongs **inside** Settings panel, Credits panel, and multiplayer voyage pages (Lobbies/Create/Crew/Countdown). **Choose Voyage page has NO extra designed border** (only the 3D board frame).
+- **Buttons**: title options moved slightly down and stable (no jitter), 3D board straightened at source (roll 0, yaw −11.1°), buttons/pages unrotated. Choose Voyage buttons (SOLO/MULTIPLAYER/BACK) were reduced **only on that page** to height 42 / gap 6 so BACK fits inside the big board frame (verified v167).
+- **Max Crew / Visibility** on Create Crew use themed brass/wood **arrow sprite buttons** flanking the value (`assets/menu/UIArrow_Left.png`, `UIArrow_Right.png`) — not dark pill buttons.
+- **Menu wordmark**: complete `TEMPEST TIDE`; 3D SurfaceGui uses `ScaleType.Stretch` in an exact aspect-correct box because Roblox SurfaceGui `Fit` clipped the top of the letter T.
+- **Title audio**: reduced ambience (bed gain .62, harbor .12, music .26) and three distinct uploaded wave loops Splash A/B/C; Wave Sound setting persists.
+- **Gameplay**: dark storm ocean with multi-scale waves (small/medium/big/rare huge packets), V6 elongated-ripple PBR water (no gravel sparkle), real-time lighting/storm weather, rain cycle (wet 1–2 min → fade → dry 2.5–4 min → ramp), skybox-only clouds + subtle native Clouds, far Atmosphere fog, lightning (mostly cloud flashes, occasional thin branching near-white bolts), rocks/island with seabed bases + 12 ocean outcrops, server-simulated test boat, tunnel/waterfall/lens droplets.
+
+---
+
+## 3. MD files / research guides to read
+
+### In repo
+- `docs/MASTER_GUIDE_IMPLEMENTATION.md` — status, verification evidence, and honest deviations from the latest master guide.
+- `docs/VOYAGE_UPGRADE_CONTRACT.md` — RemoteEvent names/payloads and file ownership for voyage UI/backend.
+- `docs/VOYAGE_BACKEND.md` — server architecture, MemoryStore records, TTLs, teleport/failure handling, place deployment notes.
+- `docs/STORM_OCEAN.md` — overall ocean/storm architecture and acceptance status (older pass).
+- `docs/STORM_SKY.md`, `docs/STORM_SKY_FINAL.md`, `docs/STORM_SKY_AUDIT.md`, `docs/STORM_CLOUDS_BLENDER.md`, `docs/STORM_CLOUD_LOD.md` — sky/cloud history.
+- `docs/MENU_SCENE.md`, `docs/MENU_UI.md`, `docs/MENU_ASSETS.md`, `docs/MENU_AUDIO.md` — title board/UI/audio details.
+- `docs/WATER_SYSTEM.md`, `docs/BUBBLES.md`, `docs/STORM_AUDIO*.md`, `docs/STORM_FOLEY.md`, `docs/STORM_DESIGN.md` — subsystem notes.
+- `docs/research/ANIME_WATER_DIRECTION.md`, `docs/research/ART_BIBLE.md`, `docs/research/PHASE0_RESEARCH.md`, `docs/research/REFERENCE_NOTES.md`, `docs/research/VIDEO_NOTES.md`, `docs/research/DOWNLOADS.md`, `docs/research/ORCHESTRATION.md`, `docs/research/anime_water_style_prompt_1.txt` — early art direction/reference notes (blue/illustrative refs were later superseded by user's dark storm direction).
+- `CREDITS.md` — asset provenance/licensing; `_asset_ids_final.json` + other `_asset_ids*.json`/`*_uploads.jsonl` — uploaded asset IDs.
+- `archive/uploads/` — old upload/poll/debug logs; not runtime inputs.
+
+### In `C:/Users/divya/downloads/` (user-provided specs)
+- **`Tempest_Tide_Master_Ship_Physics_Fog_Clouds_SeaStates_Guide_1.md`** — latest master spec (4209 lines). Ship sections are **skipped for now**; non-ship parts (fog Part XXVII lines 2625+, visibility/optimization Part XXVIII 2798+, sky-integrated clouds Part XXIX 2991+, sea states Part XXX 3175+, wave shape/breaking Part XXXII 3694+, weather director XXXIII 3918+, extras XXXIV 3962+, instruction/checklist 4010+) are implemented/deviation-documented.
+- `Roblox_Lightning_Moon_Multiplayer_Lobby_Deep_Research_Guide_1.md` — lightning/moon/Solo-Multiplayer lobby spec (implemented; see §7–8 limits).
+- Older guides for history: `Roblox_Storm_Ocean_Rock_Splash_Continuity_Optimization_Guide.md`, `Roblox_Unified_Cinematic_Loading_Title_Research_Guide_1.md`, `Roblox_Storm_AAA_SFX_Research_Implementation_Guide.md`, `Roblox_Terrifying_Storm_Sky_Research_Guide_1.md`, `Roblox_Storm_Ocean_Wave_Foam_Fix_Guide_1.md`, `Roblox_Storm_Ocean_Water_Deep_Research_Guide_1.md`, `Roblox_Stormy_Weather_Deep_Research_Guide_1.md`, `Roblox_AAA_Water_System_Deep_Research_2.md`.
+
+### Important websites
+- **Roblox Creator Docs**: Atmosphere https://create.roblox.com/docs/environment/atmosphere ; Dynamic Clouds https://create.roblox.com/docs/environment/clouds ; Global Wind https://create.roblox.com/docs/environment/global-wind ; Skyboxes https://create.roblox.com/docs/environment/skybox ; Sky API https://create.roblox.com/docs/reference/engine/classes/Sky ; Lighting https://create.roblox.com/docs/reference/engine/classes/Lighting ; SurfaceAppearance https://create.roblox.com/docs/reference/engine/classes/SurfaceAppearance ; EditableMesh https://create.roblox.com/docs/reference/engine/classes/EditableMesh ; Beams https://create.roblox.com/docs/effects/beams ; ParticleEmitters https://create.roblox.com/docs/reference/engine/classes/ParticleEmitter ; Teleport between places https://create.roblox.com/docs/projects/teleport ; Teleport to private servers https://create.roblox.com/docs/projects/teleport-private-servers ; TeleportOptions https://create.roblox.com/docs/reference/engine/classes/TeleportOptions ; Memory Stores https://create.roblox.com/docs/cloud-services/memory-stores ; MemoryStoreSortedMap https://create.roblox.com/docs/reference/engine/classes/MemoryStoreSortedMap ; MessagingService https://create.roblox.com/docs/cloud-services/cross-server-messaging ; Player:GetJoinData https://create.roblox.com/docs/reference/engine/classes/Player#GetJoinData ; Streaming https://create.roblox.com/docs/workspace/streaming ; Performance https://create.roblox.com/docs/performance-optimization/improve ; Duvall Drive lightning https://create.roblox.com/docs/resources/the-mystery-of-duvall-drive/develop-a-moving-world ; Roblox release notes 743 (legacy reserved server deprecation) https://create.roblox.com/docs/release-notes/release-notes-743
+- **Meteorology / waves**: NOAA JetStream Ocean Waves https://www.noaa.gov/jetstream/ocean/waves ; NOAA lightning types https://www.nssl.noaa.gov/education/svrwx101/lightning/types/ ; NOAA thunder distance https://www.noaa.gov/jetstream/lightning/sound-of-thunder/learning-lesson-determining-distance-to-thunderstorm ; WMO marine/Douglas scale https://community.wmo.int/site/knowledge-hub/programmes-and-initiatives/marine-services/frequently-asked-questions ; NOAA NDBC wind sea/swell https://www.ndbc.noaa.gov/faq/windsea.shtml ; Met Office cumulonimbus https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/clouds/low-level-clouds ; NWS storm spotter glossary https://www.weather.gov/oun/spotterglossary ; TU Delft wave dispersion https://coastal.citg.tudelft.nl/book/2a_pre_knowledge_waves.html ; NVIDIA GPU Gems water https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models ; Self Shadow RNM blending https://blog.selfshadow.com/publications/blending-in-detail/ ; NASA CGI Moon Kit https://science.nasa.gov/svs/cgi-moon-kit/ ; Swinburne angular diameter https://astronomy.swin.edu.au/cosmos/A/Angular%2BDiameter
+- **Tools/other**: Blender docs https://docs.blender.org/ ; Roblox physical units https://create.roblox.com/docs/physics/units
+
+---
+
+## 4. Architecture / important files
+
+- `src/menu/`
+  - `MenuExperience.client.luau` — builds scene/UI/audio, loading→title→voyage handoff, layout alignment to 3D board (`GuiService:GetGuiInset()` correction, throttled during reveal, frozen after reveal to prevent jitter), title clouds suppression, voyage mode handling (`player.VoyageMode`/Workspace attributes), QA events in `ReplicatedFirst.HandoffSignals` (`QABeginVoyage` with `Fire()` = open Choose page, `Fire(true)` = direct voyage; `QAOpenSettings`, `QAOpenCredits`).
+  - `MenuSceneBuilder.luau` / `MenuSceneConfig.luau` / `MenuSceneController.luau` — 3D harbor, HeroBoard (straight: roll 0, yaw −11.1°), SurfaceGui board art (logo uses Stretch fix), native Sky moon (`MoonTextureId` 105054372040323, `MoonAngularSize` 2.2, `ClockTime` 5.3, `GeographicLatitude` 65), animated EditableMesh MenuWater waves + layered caustic/ripple textures, lighting spec, camera guard against respawn reset.
+  - `MenuStormVfx.luau` — title storm skybox swaps (uses `SkyFacesTitle`), rain emitters, branching thin lightning pool (core+halo, 3 L1 + optional L2 fork, varied widths, pulses ≤0.4 s; ~70% cloud-only flash, 30% visible bolt; thunder pool; QA attrs `Workspace.MenuStormDebugBolt`, `MenuStormDebugHold`). Preserves moon props.
+  - `MenuUI.luau` — all 2D UI: title options, Settings/Credits panels, voyage pages, slider (concentric gold knob, exact pointer mapping via inset `KnobTravel`), ornate sheet border helper (`addSheetBorder`/`layoutSheetBorders`), no full-screen border, page visibility root toggle, arrow selectors for Max Crew/Visibility, Choose buttons height 42/gap 6.
+  - `MenuTheme.luau` / `MenuAssets.luau` / `MenuAudio.luau` — palette, fonts, whitelisted asset keys (includes `ui_border_*`, `ui_arrow_left/right`, `menu_logo`, `menu_panel_paper`), audio layers/gains/wave variants.
+- `src/storm/`
+  - `StormWeather.luau` — gameplay rain cycle, storm skybox/cloud state, rain/mist emitters; **no longer writes fog** (director owns it); rain curtain card counts set to 0; `setWindDirection`, `setRainIntensity`.
+  - `StormPresets.luau` — calm/normal/stormy weather presets (no FogStart/FogEnd/FogColor).
+  - `StormSkyConfig.luau` — `SkyboxOnly=true`, `SkyFacesTitle` & `SkyFaces` (all 6 face IDs; Bk = banded 139517683918168 / flash 129704328919694; other faces = isotropic 95741356720027 / flash 90641533445646; feathered 1024²).
+  - `StormSkyMotion.luau` — sky card/curtain drift (curtain counts now 0) & fall direction.
+  - `StormWeatherDirector.luau` — **central weather director** (fog + native Clouds + GlobalWind + sea-state/visibility pockets; see §5).
+- `src/water/`
+  - `StormOceanConfig.luau` — palettes, single warped grid (desktop cells 24, mobile 20, size 2000), V6 CausticOverlay IDs, `PresetOverrides` (storm targetHs 18, normal 12, calm 7), sea state defaults.
+  - `StormOceanRenderer.luau` — EditableMesh ocean; per-frame geometry when affordable (budget share .45 / max 6.5 ms, adaptive spread), UV every 4 frames, single full color batch every 8 frames (every frame during flash), fast arrays + slow `sampleInto` shoal path; state sync with SeaStateController; stats/QA attrs.
+  - `StormWaveSet.luau` — multi-layer component bank (long/cross/wind/chop/micro), classes small/medium/big/huge (10 waves in storm: 3 small, 4 medium, 2 big, 1 huge packet), phase-continuous sea-state scaling, rare escalation, foam threshold scaling.
+  - `TunnelEnvironment.luau` — deterministic slate sea-cave builder + config (origin `(-420,4,420)`).
+  - `StormWaterfallVfx.luau` — layered waterfall rig/controller (19 beams, 9 emitters, bounded bursts, API).
+- `src/shared/`
+  - `OceanWaves.luau` — wave math/sampler API (`getHeight/getNormal/getFlow/sampleInto/listWaves/clone/createWaveSet/newSampleTable/setDepthAt`), deep-water dispersion, breaking/foamMask fields.
+  - `SeaStateProfiles.luau` / `SeaStateController.luau` — 7 sea states (Small→Phenomenal), shared-clock deterministic smooth transitions, rare escalation schedule, QA attrs.
+  - `StormLightningData.luau` — lightning payload/sanitizer (MAX_BOLT_POINTS 16, MAX_BOLT_BRANCHES 4 incl Level 2, WidthProfile, Branches).
+  - Legacy `OceanConfig/OceanRenderer/...` files remain but current stack uses `src/water` + `src/storm`.
+- `src/client/`
+  - `StormOceanClient.luau` — boots renderer/ocean VFX/director after menu handoff; `ENABLE_FOAM_QUADS=false` (detached StormFoamVfx quads disabled); V4_ASSETS points at V6 PBR; starts `DecorativeVfxCuller`; tags optional shore spray; sets SLIM LOD on rock formation models.
+  - `StormLightningClient.luau` — thin near-white branching hero strikes from server payload; mostly cloud flashes; synchronized closest-segment thunder via StormAudio.
+  - `WaterLensDroplets.luau` — local ScreenGui lens droplets (7 sprites, 3 layers, API + QA).
+  - `TunnelClientBoot.luau` — tiny boot requiring WaterLensDroplets + StormWaterfallVfx.
+  - `DecorativeVfxCuller.luau` — client-local distance culler with hysteresis (500/620).
+  - Other VFX: `BubbleVfx`, `StormSpray`, `StormBoatVfx`, `StormShoreVfx`, `StormFoamVfx` (module retained, disabled).
+- `src/server/`
+  - `StormOceanServer.luau` — island slate top + 19 parts with bases to FLOOR_Y −150 + 12 `StormRockFormations` outcrops with seabed shafts, boat assembly `StormBoat` (test boat, server-owned, VectorForce/Torque buoyancy), preset relays, debug attrs.
+  - `StormLightningServer.luau` — server event scheduler/payloads (internal cloud flash majority, C2C, rare CG; steers preset via Workspace.OceanPreset; does not yet read `StormLightningFrequencyMultiplier`).
+  - `StormWeatherDirectorServer.luau` — bootstraps `StormWeatherDirector.getDefault()` server role.
+  - `TunnelEnvironmentServer.luau` — builds `Workspace.Tunnel` + waterfall + `TunnelIntegration` BindableEvent/remote hooks + QA attrs.
+- `src/voyage/`
+  - `VoyageConfig.luau` — place IDs fallback all `98704929584390`, timers (15 s countdown, heartbeat 12 s, TTL 75 s), rate limits, MemoryStore names, remote names.
+  - `VoyageData.luau` — validators/sanitizers/allowlists/session records.
+  - `VoyageMenuServer.luau` — solo reserved GUID teleport, lobby directory listing/create/join atomic UpdateAsync, rollback/errors.
+  - `VoyageLobbyServer.luau` — lobby arrival validation, roster/host transfer, 15 s server countdown, group TeleportAsync to reserved game server, heartbeats/TTL, retry/failure handling.
+  - `VoyageGameValidator.luau` — validates Solo/Multiplayer arrival via GetJoinData + session record, sets `VoyageMode=Game`, `VoyageRuntimeMode=Game`.
+- `tests/test_sea_state_system.luau` — Lune tests for sea states/wave field/sampler; `tests/test_wave_math.py`.
+- `tools/`: `sync_storm_ocean.sh`, `upload_menu_assets.sh`, generators (`gen_storm_moon.py`, `gen_menu_panel_paper.py`, `gen_ui_border_ornament.py`, `gen_menu_wave_variants.py`, `gen_storm_water_v6.py`, `gen_waterfall_assets.py`, `gen_lens_droplets.py`, `gen_caustic_seabed.py`, `build_menu_manifest.py`, `gen_menu_assets_module.py`, etc.).
+- `assets/`: generated textures, sky variants (`assets/sky_v3/hc2..hc6`), moon (`assets/sky_moon`), menu (`assets/menu`), waterfall (`assets/waterfall`), lens (`assets/lens`), reference images (`assets/references`), final screenshots (`assets/final/final_title_2026-12-23.png`, `final_gameplay_2026-12-23.png`, `choose_buttons_fixed_2026-12-23.png`, `lens_droplets_demo_2026-12-23.png`, `tunnel_waterfall_2026-12-23.png`).
+- `blender/` — source Blender files/scripts (storm cloud assets etc.); note older Blender ocean tiles/LOD rings are not used by final build.
+
+---
+
+## 5. Fog system (user asked “why didn’t you work on it” — it IS implemented)
+
+- **File**: `src/storm/StormWeatherDirector.luau` (`FOG_PROFILES`, Atmosphere apply/blend, lightning excluded) + `src/server/StormWeatherDirectorServer.luau` bootstrap + `src/client/StormOceanClient.luau` attaches the client director only after menu handoff.
+- **One Atmosphere** under Lighting (`TempestAtmosphere`, reuses existing `MenuSceneConfig` Atmosphere on client; snapshots/restores on stop). No legacy FogStart/FogEnd/FogColor writes from gameplay weather/presets.
+- **Profiles**: Lull `.09/.65/360`, StormBuilding `.11/.82/320`, **FullStorm `.13/1.0/280`**, Squall `.18/1.45/210`, Extreme `.22/1.8/160`, Eye `.10/.75/340`, Pocket `.11/.82/320`; Offset `.22` (Squall/Extreme `.25`), Glare 0, muted slate-grey Color/Decay. Transitions cancelable/smoothstep (Lull→Storm 10 s, Storm→Squall 6 s, Squall→Storm 14 s).
+- **Title fog** is separate: `MenuSceneConfig.MenuLightingSpec` Atmosphere (Density .16, Haze .8, StartDistance 45) for the close harbor; gameplay fog is controlled by the WeatherDirector.
+- **Verified final smoke**: gameplay Atmosphere `0.13/1.00/280`; PoolDebug attrs `StormFogDensity=0.13`, `StormFogHaze=1`, `StormFogStartDistance=280`. Fog is intentionally restrained per guide; if the user wants visibly heavier fog, tune `FOG_PROFILES` (e.g., FullStorm Density .15–.18 / Haze 1.15–1.4 / Start 220–260) and verify horizon remains readable.
+
+---
+
+## 6. Verified final state (2026-12-23, place v167)
+
+- Title: `stage=title`, `MenuStormVfx=true`, native `Clouds` disabled on title (client), no full-screen border, lens GUI + tunnel + 19 waterfall beams present, 0 relevant script errors. Title screenshot shows complete wordmark, upright board, storm sky clouds, detailed native moon, readable harbor/water; settings/credits/voyage borders only in their panels/pages.
+- Choose Voyage: buttons resized to 42 px / gap 6; measured `SoloButton y=120..153`, `Multiplayer y=155..187`, `Back y=190..222` inside 2D board `y=1..230` (BACK fits). Screenshot `assets/final/choose_buttons_fixed_2026-12-23.png`; saved into Studio v167 (was v165 before this fix; v166/167 save sequence from the new Studio session).
+- Gameplay (after direct handoff `QABeginVoyage:Fire(true)`):
+  - `Fps≈31–34`, `UpdateMs≈5.5–7.9 ms`, `GeoMs≈4–4.9`, `ShadeMs≈1.9–3.0`.
+  - `SamplerOk=true`, `WaveCount=10`, `WaveHs≈21.96`, `SeaState=Huge`, `StormWeatherStage=FullStorm`, `StormFogDensity=.13`, `StormCloudCover=.28` (subtle native Clouds), `GlobalWind=(22,0,-10)`, `StormCloudCards=0`, `StormSkyboxOnly=true`, `BoatHeightError≈0.003–0.74`, `FoamVfx=false`.
+  - Visual: clean banded storm skybox on forward face + isotropic side/up faces (no diagonal stripe artifacts after native Clouds softened), no floating foam sticker quads, V6 elongated-ripple water, multi-scale waves, 12 rock outcrops with seabed bases + island base, rain cycle.
+- Lens droplets demo via server RemoteEvent: `ActiveDroplets=8`, `LastAction=Hull`; visible transparent beads around edges/center.
+- Tunnel: `Workspace.Tunnel` 350+ parts, 19 waterfall beams; interior camera screenshot archived.
+- Voyage UI: Choose → Lobby Browser → Create Crew (arrow selectors) → Crew Room → Countdown verified in Studio; Crew/Countdown triggered through real server `LobbyState` / `CountdownStarted` remote simulation (see limitations for real published teleport test).
+
+---
+
+## 7. NOT done / known limitations / TODO
+
+### Blocked / environment
+- **Dedicated Lobby Place & Game Place not created**: Open Cloud place-creation API returned **403** (`Resources not authorized`). `VoyageConfig` uses same-place fallback (`LobbyPlaceId=GamePlaceId=MenuPlaceId=98704929584390`) with fresh `TeleportOptions.ReservedServerId` GUIDs. To go production: create 2 places in universe `10791409101`, deploy `VoyageShared` + server scripts there, update `VoyageConfig.LobbyPlaceId` / `GamePlaceId`, publish, and run a real 2-client/4-client published test.
+- **Published multi-client teleport test not done**: in Studio Local Play, TeleportAsync restarts/leaves the test session rather than exercising reserved-server `GetJoinData` arrival; server logic validated with Lune tests, UI via simulated remote events.
+- **StreamingEnabled** left off (runtime-created Workspace systems: ocean, tunnel, boat, island, storm folders). `Model.LevelOfDetail=SLIM` set on rock formations, but SLIM/LOD streaming needs `Workspace.StreamingEnabled` after validating those runtime systems. Decorative VFX culler is active for tagged shore spray.
+
+### Intentionally skipped (ship-dependent)
+- Tripo ship import, collision proxy, RootPart/weld assembly, buoyancy Attachments/controller, heave/pitch/roll integration with ship, sailing controls/propulsion/wind/rudder, capsizing/righting, ship crest response, cave/transit 5–7 s approach path, bow/hull/stern waterfall crossing physics, crew seats, multiplayer ship ownership. **User has not added a ship model yet and explicitly said skip ship stuff.**
+- When ship arrives: replace/remove the placeholder `StormBoat` in `StormOceanServer.luau` or integrate a real ship asset; revisit tunnel clearance using `GetBoundingBox()` (currently built for reference envelope 56L×18B×40H, clear passage 34×58); wire `TunnelIntegration` BindableEvent (`"bow"`, `"hull"`, `"stern"`, `"cascadeOn/off"`, `"lensDemo"`) and `TunnelWaterfallTrigger` / `TunnelLensDroplets` remotes.
+- Tunnel cave is deterministic chunky slate assembly (no usable Blender cave GLB existed), non-collidable visible shell + 8 invisible collision proxies; no Blender organic cave mesh, no cave/waterfall audio; tunnel local plunge pool covers most of global ocean mesh underneath but a renderer exclusion mask is still needed to fully hide open-sea waves inside tunnel.
+
+### Visual/technical debt
+- Skybox art is procedural banded/isotropic storm clouds (seamless, readable) rather than a hand-painted single towering cumulonimbus/anvil composition described in guide §32.3; could be replaced later.
+- Native `Clouds` values are intentionally below guide starting range (FullStorm `.28/.14` vs `.82/.62`) because heavier settings rendered as dark diagonal slabs covering the skybox/moon. Native Clouds are disabled locally during title menu; gameplay uses soft cover .28/density .14, color (132,142,156). Tune in `StormWeatherDirector.CLOUD_PROFILES` if user wants more cloud presence.
+- `StormWeatherDirector` publishes `StormLightningFrequencyMultiplier`; `StormLightningServer` does not yet read it (it follows Workspace.OceanPreset changes: Lull→calm, StormBuilding/Eye→normal, FullStorm/Squall/Extreme→storm). Add multiplier read for exact squall frequency.
+- Sea state Hs cap: Storm targetHs 18 mapped to VeryRough/Huge; Phenomenal ≈29.15 studs, not guide's >50 studs; huge moments come from rare escalation + huge packet. Escalation/weather auto events should be checked for desired frequency.
+- StormFoamVfx detached quads remain in repo but disabled (`ENABLE_FOAM_QUADS=false` in StormOceanClient); re-enable only if surface-conforming foam is fixed.
+- Character is the player's own Roblox avatar (no ship/character customization yet). The user's avatar appears in screenshots as the default orange/yellow character.
+- Texture streaming delay after fresh Play start (~seconds to 20 s) can make water/sky look flat initially; wait/retry capture.
+- `MenuBootLoader` sometimes logs 25 s preload timeout on first Play after many new assets; menu still loads after. Consider preloading only essential assets.
+- Studio window/viewport size varies between captures (e.g. logical 1274×406 vs 803×406 vs 1911×609 physical); UI is responsive; re-run viewer checks at target aspect.
+- `shared.TempestMenu` is not readable from `execute_luau` context; use UI mouse clicks / `ReplicatedFirst.HandoffSignals` BindableEvents (`QABeginVoyage`, `QAOpenSettings`, `QAOpenCredits`) or Server remote simulations.
+- Mouse click via MCP `user_mouse_input` needs the correct action schema: `--actions '{"action":"mouseButtonClick","x":626,"y":93,"mouse_button":"left"}'` (coords are logical GUI pixels = AbsolutePosition space).
+- `mcp__roblox_studio_screen_capture` camera args need JSON: `-j '{"camera_position":[-420,20,405],"look_at_position":[-420,18,275]}'`.
+- Title screenshot in v167 came from a new Studio window at 1911×609 physical (logical ~1274×406): the 3D harbor board with ship/harbor/moon looks correct and Choose buttons fit, but always re-check at 16:9 if user changes aspect.
+
+---
+
+## 8. QA / testing commands
+
+- Deploy + Play: `STUDIO_ID=<id> bash tools/sync_storm_ocean.sh play`
+- Deploy only (Edit): `STUDIO_ID=<id> bash tools/sync_storm_ocean.sh noplay`
+- Stop Play: `mcp__roblox_studio_start_stop_play --studio-id "<id>" --is-start=false`, sleep 4, check `get_studio_state` shows `Current Studio Mode: Edit`, then save: `mcp__roblox_studio_save_place "<id>"`.
+- Lune sea-state tests: `cd C:/Users/divya/downloads/ocean && lune run tests/test_sea_state_system.luau` (Lune via installed tool shim/path).
+- Luau syntax/analyze: `/c/Users/divya/.rokit/tool-storage/johnnymorganz/luau-lsp/1.70.1/luau-lsp.exe analyze --platform=roblox --definitions=skills/roblox-suite/types/globalTypes.None.d.luau <file>` (note `skills/` moved to `_local_research/skills/`; update path accordingly or use your own defs).
+- Useful runtime QA:
+  - Title: `workspace.PoolDebug:GetAttribute("MenuStage")`, `MenuStormVfx`; wait for `stage=title`; check `PlayerGui.MainMenuGui` buttons/board.
+  - Gameplay: `PoolDebug` attrs listed in §6; logs via `mcp__roblox_studio_get_console_output "<sid>"`.
+  - Voyage remotes: `ReplicatedStorage.VoyageRemotes` 13 RemoteEvents; trigger UI via `--actions` clicks, or server `execute_luau --datamodel-type Server` `LobbyState:FireAllClients({...})`, `CountdownStarted:FireAllClients(workspace:GetServerTimeNow()+15)`.
+  - Lens demo: Server `ReplicatedStorage.TunnelLensDroplets:FireAllClients("Demo")`; query `WaterLensDropletsGui:GetAttribute("ActiveDroplets")`.
+  - Tunnel: `workspace.Tunnel`; waterfall `Tunnel/WaterfallVfx`; QA attributes on Tunnel (`QA_WaterfallAction`, `QA_LensAction`).
+
+---
+
+## 9. Key asset IDs
+
+Full lists: `_asset_ids_final.json`, `_asset_ids_tunnel_waterfall.json`, `_asset_ids.json`, `_asset_ids_menu*.json`, `_asset_ids_audio.json`, `*_uploads.jsonl`.
+- Menu logo `108440394645802`; panel paper `84396112027140`; UI border corner/bar/medallion IDs + arrows `ui_arrow_left=92657394692247`, `ui_arrow_right=127699461413932`.
+- Wave ambience loops: Splash A `102706135565369`, B `113554351451407`, C `133721476512033`.
+- Moon: `105054372040323`; contrast v2 `115655491928216` (v1 wired).
+- Storm skybox HC5/HC6: banded Bk base `139517683918168` / flash `129704328919694`; isotropic side/up/down base `95741356720027` / flash `90641533445646`.
+- V6 water PBR: ColorMap `103460126307086`, NormalMap `118584742704503`, RoughnessMap `99490818682928` (sync script template updated; client V4_ASSETS updated).
+- Waterfall (Curtain A/B/C, whitewater, foam, mist, spray) and lens sprites: IDs in `_asset_ids_tunnel_waterfall.json` and `_asset_ids_final.json`.
+- Older sky/cloud/audio IDs remain in `_asset_ids.json`.
+
+---
+
+## 10. Suggested next steps (priority order)
+
+1. **Ship arrival**: when user provides the Tripo ship model, implement the skipped master-guide ship sections (proxy/welds/attachments/buoyancy/sailing/transit/crossing) and revisit tunnel clearance; skip nothing else from the master guide.
+2. **Published voyage testing**: create Lobby/Game places, update `VoyageConfig`, publish, and run real 2-player/4-player solo/lobby/countdown/group-teleport verification; fix any MemoryStore/Teleport issues found.
+3. **Visual refinements**: improve skybox art to a coherent cumulonimbus/anvil if user wants; tune native Clouds Cover/Density above .28/.14 only if diagonal-slab artifact avoided; optionally enable `StormLightningFrequencyMultiplier` read in `StormLightningServer`; add cave/waterfall audio if assets supplied.
+4. **Fog tuning if requested**: current fog values are implemented and verified (`FullStorm .13/1.0/280`); if user says it is still not visible enough, raise FullStorm density/haze/lower start distance in `StormWeatherDirector.FOG_PROFILES` and capture horizon screenshot.
+5. **Performance/streaming**: validate and enable `Workspace.StreamingEnabled` safely, verify SLIM/streaming with runtime-created systems, monitor Studio FPS and `UpdateMs`.
+6. **Polish**: add cave ocean exclusion mask, fix any lingering font/border/layout edge cases at 16:9, mobile/tablet test; update docs/changelog and save place after every verified pass.
+
+---
+
+## 11. Git workflow for next chat
+
+- Repo: `https://github.com/diviontop-67/ocean.git` (`main`). Keep `src/`, `tools/`, `docs/`, `assets/`, `tests/` organized; put raw research/reference dumps in `docs/research/` or `assets/references/`, never dump temp logs in root. Keep `_asset_ids*.json` at root because generators read them there.
+- `_local_research/` is gitignored; don't add it or raw video/skills directories.
+- Before finishing substantial work: update this handoff and relevant `docs/`, `CREDITS.md` / `_asset_ids*.json` when uploading assets, save Studio place, commit with a clear message, and push to `origin main`. Never force-push.
+
+## 12. Final reminders
+
+- The user reads UI/visuals closely and reports exact issues (button fitting, wordmark clipping, border placement, brightness, moon recognizability, jitter, foam). Always verify visually with a screenshot at the actual viewport, not just code/metrics.
+- Keep the current visual identity; use existing theme/fonts and procedural assets unless the user supplies new art.
+- Always use subagents and parallelize independent work.
+- Be honest: if something is a fallback, tuned differently, or untested in a published place, state it clearly.

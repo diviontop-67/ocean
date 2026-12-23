@@ -1,0 +1,3 @@
+GET https://apis.roblox.com/assets/v1/operations/3c996ab8-d92c-4a38-9efb-0097c60a1f2c -> 200 OK
+
+{"path":"operations/3c996ab8-d92c-4a38-9efb-0097c60a1f2c","operationId":"3c996ab8-d92c-4a38-9efb-0097c60a1f2c","done":true,"response":{"path":"assets/136758576054978","revisionId":"1","revisionCreateTime":"2026-12-20T21:07:54.741Z","assetId":"136758576054978","displayName":"WaterSurface_BubbleCluster","description":"WaterSurface_BubbleCluster","assetType":"Image","creationContext":{"creator":{"userId":"2891065471"}},"moderationResult":{"moderationState":"Approved"},"state":"Active","isPublished":true}}

@@ -1,0 +1,68 @@
+{
+  "session": "2026-12-23 storm/menu/voyage/master-guide upgrade",
+  "menu_ui": {
+    "menu_logo": 108440394645802,
+    "menu_panel_paper": 84396112027140,
+    "ui_border_corner_tl": 113599066131376,
+    "ui_border_corner_tr": 138387102279976,
+    "ui_border_corner_bl": 104474952153504,
+    "ui_border_corner_br": 136261950695083,
+    "ui_border_bar_top": 91451713151019,
+    "ui_border_bar_bottom": 124048221396969,
+    "ui_border_bar_left": 93776247488188,
+    "ui_border_bar_right": 100707261047867,
+    "ui_border_medallion": 107611118459277,
+    "ui_arrow_left": 92657394692247,
+    "ui_arrow_right": 127699461413932
+  },
+  "title_audio": {
+    "menu_amb_wave_splash_a": 102706135565369,
+    "menu_amb_wave_splash_b": 113554351451407,
+    "menu_amb_wave_splash_c": 133721476512033
+  },
+  "moon": {
+    "stormmoon_v1": 105054372040323,
+    "stormmoon_v2_contrast": 115655491928216
+  },
+  "storm_skybox_hc5_feathered_1024": {
+    "base_banded_Bk": 139517683918168,
+    "flash_banded_Bk": 129704328919694,
+    "base_isotropic": {
+      "Rt": 95741356720027,
+      "Lf": 95741356720027,
+      "Up": 95741356720027,
+      "Dn": 95741356720027,
+      "Ft": 95741356720027
+    },
+    "flash_isotropic": {
+      "Rt": 90641533445646,
+      "Lf": 90641533445646,
+      "Up": 90641533445646,
+      "Dn": 90641533445646,
+      "Ft": 90641533445646
+    }
+  },
+  "water_pbr_v6": {
+    "ColorMap": 103460126307086,
+    "NormalMap": 118584742704503,
+    "RoughnessMap": 99490818682928
+  },
+  "tunnel_waterfall": {
+    "curtain_A": 128748976734664,
+    "curtain_B": 133705048219148,
+    "curtain_C": 78672531776341,
+    "whitewater": 117284275815370,
+    "foam": 86490155283399,
+    "mist": 83004528922399,
+    "spray": 92809445319210
+  },
+  "lens_droplets": {
+    "DropletSmall_01": 100509942809109,
+    "DropletSmall_02": 112986596056602,
+    "DropletLarge_01": 87677205109616,
+    "DropletLarge_02": 105355464371933,
+    "DropletCluster_01": 120317233674544,
+    "DropletStreak_01": 83831418952089,
+    "WaterSmear_Subtle": 74465975606394
+  }
+}

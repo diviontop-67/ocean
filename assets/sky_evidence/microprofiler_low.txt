@@ -1,0 +1,40 @@
+Storm sky MicroProfiler capture — LOW tier (StormQualityTier=low, storm preset)
+Date: 2026-12-22 (same Studio desktop workflow as high capture)
+Tool: same LibMP capture snippet as microprofiler_high.txt.
+
+Scene state at capture: 14 sky cards (7 clouds + 7 curtains), 10 sculpted 3D hero cloud
+MeshParts (52,100 tris), 61 active rain/mist particles, external lightning mode.
+Low tier keeps the full storm silhouette (canopy, wall towers, anvil, shelf, horizon,
+rain cores, near/far curtains) and only trims secondary detail and particle rates.
+
+Frame timings (MicroProfiler instrumentation adds overhead):
+  frames=35  frameMedian=53.17ms  frameP95=70.79ms
+
+Scope averages per captured frame
+  PrepareBound                         22.00 ms
+  Scene                                17.62 ms
+  Script_StormOceanClient              13.32 ms
+  Heartbeat                             6.30 ms
+  StormOcean.Update                     5.91 ms
+  FMOD::updateStreams                   4.79 ms
+  FMOD::Output::mix                     4.07 ms
+  Script_SchedulerHostConfig.default    3.32 ms
+  Script_StormOceanServer               2.25 ms
+  StormOcean.ShadeSlices                1.20 ms
+  StormOcean.GeometryCommit             0.76 ms
+  StormWeather.Refresh                  0.62 ms
+  StormWeather.Sky                      0.25 ms
+
+High -> Low delta (same capture method)
+  frame median        73.14 -> 53.17 ms  (-27%)
+  frame p95           82.88 -> 70.79 ms  (-15%)
+  StormWeather.Refresh  1.74 -> 0.62 ms  (-64%)
+  StormWeather.Sky      1.13 -> 0.25 ms  (-78%)
+  StormOceanClient     17.80 -> 13.32 ms  (-25%)
+  Heartbeat            11.00 ->  6.30 ms
+  cards                   23 -> 14
+  hero cloud triangles 100,500 -> 52,100
+  active particles      341 -> 61
+
+Client telemetry (low, no profiler overhead):
+  Fps=18; UpdateMs=6.50; StormRefreshMs=0.56; StormSkyMs=0.51.

@@ -1,0 +1,272 @@
+{
+  "wind_low": {
+    "assetId": "127466661994811",
+    "path": "assets/audio/final/wind_low.wav",
+    "duration": 52.0,
+    "channels": 2,
+    "loop": true,
+    "category": "wind",
+    "gain": 0.85
+  },
+  "wind_high": {
+    "assetId": "107522628617087",
+    "path": "assets/audio/final/wind_high.wav",
+    "duration": 30.0,
+    "channels": 2,
+    "loop": true,
+    "category": "wind",
+    "gain": 0.75
+  },
+  "storm_rumble": {
+    "assetId": "89016035840223",
+    "path": "assets/audio/final/storm_rumble.wav",
+    "duration": 40.0,
+    "channels": 2,
+    "loop": true,
+    "category": "ambience",
+    "gain": 0.9
+  },
+  "rain_far": {
+    "assetId": "125597653339706",
+    "path": "assets/audio/final/rain_far.wav",
+    "duration": 32.0,
+    "channels": 2,
+    "loop": true,
+    "category": "rain",
+    "gain": 0.85
+  },
+  "rain_near": {
+    "assetId": "71953586252213",
+    "path": "assets/audio/final/rain_near.wav",
+    "duration": 36.0,
+    "channels": 2,
+    "loop": true,
+    "category": "rain",
+    "gain": 0.7
+  },
+  "ocean_bed": {
+    "assetId": "87914915014687",
+    "path": "assets/audio/final/ocean_bed.wav",
+    "duration": 56.0,
+    "channels": 2,
+    "loop": true,
+    "category": "ocean",
+    "gain": 0.7
+  },
+  "interior_rain": {
+    "assetId": "139701914699375",
+    "path": "assets/audio/final/interior_rain.wav",
+    "duration": 34.0,
+    "channels": 2,
+    "loop": true,
+    "category": "rain",
+    "gain": 0.6
+  },
+  "wind_gust": {
+    "assetId": "79258553556158",
+    "path": "assets/audio/final/wind_gust.wav",
+    "duration": 6.5,
+    "channels": 1,
+    "loop": false,
+    "category": "wind",
+    "gain": 0.8
+  },
+  "wind_spray_1": {
+    "assetId": "139276455371095",
+    "path": "assets/audio/final/wind_spray_1.wav",
+    "duration": 3.2,
+    "channels": 1,
+    "loop": false,
+    "category": "wind",
+    "gain": 0.7
+  },
+  "wind_spray_2": {
+    "assetId": "98062807975149",
+    "path": "assets/audio/final/wind_spray_2.wav",
+    "duration": 3.6,
+    "channels": 1,
+    "loop": false,
+    "category": "wind",
+    "gain": 0.7
+  },
+  "wake_slosh_1": {
+    "assetId": "124550191786316",
+    "path": "assets/audio/final/wake_slosh_1.wav",
+    "duration": 1.2,
+    "channels": 1,
+    "loop": false,
+    "category": "ocean",
+    "gain": 0.75
+  },
+  "wake_slosh_2": {
+    "assetId": "132237471875621",
+    "path": "assets/audio/final/wake_slosh_2.wav",
+    "duration": 1.7,
+    "channels": 1,
+    "loop": false,
+    "category": "ocean",
+    "gain": 0.75
+  },
+  "deck_rain_1": {
+    "assetId": "109721693061693",
+    "path": "assets/audio/final/deck_rain_1.wav",
+    "duration": 1.7,
+    "channels": 1,
+    "loop": false,
+    "category": "rain",
+    "gain": 0.65
+  },
+  "deck_rain_2": {
+    "assetId": "70831411929414",
+    "path": "assets/audio/final/deck_rain_2.wav",
+    "duration": 3.6,
+    "channels": 1,
+    "loop": false,
+    "category": "rain",
+    "gain": 0.6
+  },
+  "wave_impact_1": {
+    "assetId": "106679641127094",
+    "path": "assets/audio/final/wave_impact_1.wav",
+    "duration": 7.0,
+    "channels": 1,
+    "loop": false,
+    "category": "ocean",
+    "gain": 0.95
+  },
+  "wave_impact_2": {
+    "assetId": "125013212639986",
+    "path": "assets/audio/final/wave_impact_2.wav",
+    "duration": 7.5,
+    "channels": 1,
+    "loop": false,
+    "category": "ocean",
+    "gain": 0.95
+  },
+  "wave_impact_3": {
+    "assetId": "85029127238101",
+    "path": "assets/audio/final/wave_impact_3.wav",
+    "duration": 7.5,
+    "channels": 1,
+    "loop": false,
+    "category": "ocean",
+    "gain": 0.9
+  },
+  "rock_impact_1": {
+    "assetId": "113866931102242",
+    "path": "assets/audio/final/rock_impact_1.wav",
+    "duration": 2.8,
+    "channels": 1,
+    "loop": false,
+    "category": "impact",
+    "gain": 0.85
+  },
+  "rock_impact_2": {
+    "assetId": "74592023621030",
+    "path": "assets/audio/final/rock_impact_2.wav",
+    "duration": 2.9,
+    "channels": 1,
+    "loop": false,
+    "category": "impact",
+    "gain": 0.95
+  },
+  "hull_creak_1": {
+    "assetId": "92978440202351",
+    "path": "assets/audio/final/hull_creak_1.wav",
+    "duration": 7.5,
+    "channels": 1,
+    "loop": false,
+    "category": "foley",
+    "gain": 0.8
+  },
+  "hull_creak_2": {
+    "assetId": "132568377484653",
+    "path": "assets/audio/final/hull_creak_2.wav",
+    "duration": 2.1,
+    "channels": 1,
+    "loop": false,
+    "category": "foley",
+    "gain": 0.8
+  },
+  "rigging_1": {
+    "assetId": "105123656207763",
+    "path": "assets/audio/final/rigging_1.wav",
+    "duration": 3.6,
+    "channels": 1,
+    "loop": false,
+    "category": "foley",
+    "gain": 0.8
+  },
+  "rigging_2": {
+    "assetId": "74108230777455",
+    "path": "assets/audio/final/rigging_2.wav",
+    "duration": 4.1,
+    "channels": 1,
+    "loop": false,
+    "category": "foley",
+    "gain": 0.8
+  },
+  "thunder_close_1": {
+    "assetId": "103516960482192",
+    "path": "assets/audio/final/thunder_close_1.wav",
+    "duration": 6.5,
+    "channels": 1,
+    "loop": false,
+    "category": "thunder",
+    "gain": 1.0
+  },
+  "thunder_close_2": {
+    "assetId": "135934763853991",
+    "path": "assets/audio/final/thunder_close_2.wav",
+    "duration": 6.23,
+    "channels": 1,
+    "loop": false,
+    "category": "thunder",
+    "gain": 1.0
+  },
+  "thunder_mid_1": {
+    "assetId": "91379128775848",
+    "path": "assets/audio/final/thunder_mid_1.wav",
+    "duration": 8.0,
+    "channels": 1,
+    "loop": false,
+    "category": "thunder",
+    "gain": 0.95
+  },
+  "thunder_mid_2": {
+    "assetId": "100894652962105",
+    "path": "assets/audio/final/thunder_mid_2.wav",
+    "duration": 10.5,
+    "channels": 1,
+    "loop": false,
+    "category": "thunder",
+    "gain": 0.95
+  },
+  "thunder_far_1": {
+    "assetId": "129822760772205",
+    "path": "assets/audio/final/thunder_far_1.wav",
+    "duration": 7.0,
+    "channels": 1,
+    "loop": false,
+    "category": "thunder",
+    "gain": 0.9
+  },
+  "thunder_far_2": {
+    "assetId": "110461749787332",
+    "path": "assets/audio/final/thunder_far_2.wav",
+    "duration": 7.5,
+    "channels": 1,
+    "loop": false,
+    "category": "thunder",
+    "gain": 0.9
+  },
+  "thunder_far_3": {
+    "assetId": "129960995906866",
+    "path": "assets/audio/final/thunder_far_3.wav",
+    "duration": 16.0,
+    "channels": 1,
+    "loop": false,
+    "category": "thunder",
+    "gain": 0.9
+  }
+}

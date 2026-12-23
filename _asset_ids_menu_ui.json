@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "title": "TEMPEST TIDE - MenuUI additions (organic coffee panel paper, ornate UI border ornament set) and wave-variant audio overrides",
+    "generated_by": "tools/gen_menu_panel_paper.py, tools/gen_ui_border_ornament.py",
+    "uploaded_date": "2026-12-22",
+    "upload_log": "_tmp_menu_uploads_ui.jsonl",
+    "source_assets": [
+      "assets/menu/PanelPaper_Coffee.png",
+      "assets/menu/UIBorder_Corner_TL.png",
+      "assets/menu/UIBorder_Corner_TR.png",
+      "assets/menu/UIBorder_Corner_BL.png",
+      "assets/menu/UIBorder_Corner_BR.png",
+      "assets/menu/UIBorder_Bar_Top.png",
+      "assets/menu/UIBorder_Bar_Bottom.png",
+      "assets/menu/UIBorder_Bar_Left.png",
+      "assets/menu/UIBorder_Bar_Right.png",
+      "assets/menu/UIBorder_Medallion.png"
+    ],
+    "wave_audio_source": "_wave_audio_new_uploads.jsonl"
+  },
+  "menu": {
+    "menu_panel_paper": 84396112027140,
+    "ui_border_corner_tl": 113599066131376,
+    "ui_border_corner_tr": 138387102279976,
+    "ui_border_corner_bl": 104474952153504,
+    "ui_border_corner_br": 136261950695083,
+    "ui_border_bar_top": 91451713151019,
+    "ui_border_bar_bottom": 124048221396969,
+    "ui_border_bar_left": 93776247488188,
+    "ui_border_bar_right": 100707261047867,
+    "ui_border_medallion": 107611118459277
+  },
+  "audio": {
+    "menu_amb_wave_splash_a": 102706135565369,
+    "menu_amb_wave_splash_b": 113554351451407,
+    "menu_amb_wave_splash_c": 133721476512033
+  }
+}

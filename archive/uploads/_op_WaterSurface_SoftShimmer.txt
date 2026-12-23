@@ -1,0 +1,3 @@
+GET https://apis.roblox.com/assets/v1/operations/705d7971-cd42-45c6-bddc-d01d6942ec18 -> 200 OK
+
+{"path":"operations/705d7971-cd42-45c6-bddc-d01d6942ec18","operationId":"705d7971-cd42-45c6-bddc-d01d6942ec18","done":true,"response":{"path":"assets/88484149929334","revisionId":"1","revisionCreateTime":"2026-12-20T20:35:52.935Z","assetId":"88484149929334","displayName":"WaterSurface_SoftShimmer","description":"WaterSurface_SoftShimmer","assetType":"Image","creationContext":{"creator":{"userId":"2891065471"}},"moderationResult":{"moderationState":"Approved"},"state":"Active","isPublished":true}}

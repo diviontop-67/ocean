@@ -1,0 +1,3 @@
+GET https://apis.roblox.com/assets/v1/operations/3b565ede-bb19-4a10-a487-5ff3a6c48338 -> 200 OK
+
+{"path":"operations/3b565ede-bb19-4a10-a487-5ff3a6c48338","operationId":"3b565ede-bb19-4a10-a487-5ff3a6c48338","done":true,"response":{"path":"assets/121388592486030","revisionId":"1","revisionCreateTime":"2026-12-20T20:37:15.975Z","assetId":"121388592486030","displayName":"WaterSurface_CausticsA","description":"WaterSurface_CausticsA","assetType":"Image","creationContext":{"creator":{"userId":"2891065471"}},"moderationResult":{"moderationState":"Approved"},"state":"Active","isPublished":true}}

@@ -1,0 +1,86 @@
+{
+  "waterfall_curtain_a": {
+    "id": "rbxassetid://128748976734664",
+    "assetId": "128748976734664",
+    "file": "assets/waterfall/WaterfallCurtain_A.png",
+    "name": "TempestTide_WaterfallCurtainA"
+  },
+  "waterfall_curtain_b": {
+    "id": "rbxassetid://133705048219148",
+    "assetId": "133705048219148",
+    "file": "assets/waterfall/WaterfallCurtain_B.png",
+    "name": "TempestTide_WaterfallCurtainB"
+  },
+  "waterfall_curtain_c": {
+    "id": "rbxassetid://78672531776341",
+    "assetId": "78672531776341",
+    "file": "assets/waterfall/WaterfallCurtain_C.png",
+    "name": "TempestTide_WaterfallCurtainC"
+  },
+  "waterfall_whitewater": {
+    "id": "rbxassetid://117284275815370",
+    "assetId": "117284275815370",
+    "file": "assets/waterfall/WaterfallWhitewater.png",
+    "name": "TempestTide_WaterfallWhitewater"
+  },
+  "waterfall_foam": {
+    "id": "rbxassetid://86490155283399",
+    "assetId": "86490155283399",
+    "file": "assets/waterfall/WaterfallFoam.png",
+    "name": "TempestTide_WaterfallFoam"
+  },
+  "waterfall_mist": {
+    "id": "rbxassetid://83004528922399",
+    "assetId": "83004528922399",
+    "file": "assets/waterfall/WaterfallMist.png",
+    "name": "TempestTide_WaterfallMist"
+  },
+  "waterfall_spray": {
+    "id": "rbxassetid://92809445319210",
+    "assetId": "92809445319210",
+    "file": "assets/waterfall/WaterfallSpray.png",
+    "name": "TempestTide_WaterfallSpray"
+  },
+  "lens_droplet_small_01": {
+    "id": "rbxassetid://100509942809109",
+    "assetId": "100509942809109",
+    "file": "assets/lens/DropletSmall_01.png",
+    "name": "TempestTide_LensDropletSmall01"
+  },
+  "lens_droplet_small_02": {
+    "id": "rbxassetid://112986596056602",
+    "assetId": "112986596056602",
+    "file": "assets/lens/DropletSmall_02.png",
+    "name": "TempestTide_LensDropletSmall02"
+  },
+  "lens_droplet_large_01": {
+    "id": "rbxassetid://87677205109616",
+    "assetId": "87677205109616",
+    "file": "assets/lens/DropletLarge_01.png",
+    "name": "TempestTide_LensDropletLarge01"
+  },
+  "lens_droplet_large_02": {
+    "id": "rbxassetid://105355464371933",
+    "assetId": "105355464371933",
+    "file": "assets/lens/DropletLarge_02.png",
+    "name": "TempestTide_LensDropletLarge02"
+  },
+  "lens_droplet_cluster_01": {
+    "id": "rbxassetid://120317233674544",
+    "assetId": "120317233674544",
+    "file": "assets/lens/DropletCluster_01.png",
+    "name": "TempestTide_LensDropletCluster01"
+  },
+  "lens_droplet_streak_01": {
+    "id": "rbxassetid://83831418952089",
+    "assetId": "83831418952089",
+    "file": "assets/lens/DropletStreak_01.png",
+    "name": "TempestTide_LensDropletStreak01"
+  },
+  "lens_water_smear": {
+    "id": "rbxassetid://74465975606394",
+    "assetId": "74465975606394",
+    "file": "assets/lens/WaterSmear_Subtle.png",
+    "name": "TempestTide_LensWaterSmear"
+  }
+}

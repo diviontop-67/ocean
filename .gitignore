@@ -1,0 +1,9 @@
+# Local-only raw research material (NOT part of the git repo)
+_local_research/
+__pycache__/
+*.pyc
+*.pyo
+_tmp*
+*.log
+.DS_Store
+Thumbs.db

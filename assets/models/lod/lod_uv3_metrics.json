@@ -1,0 +1,313 @@
+{
+  "generator": "blender/build_storm_clouds_lod.py",
+  "variant": "uv3",
+  "out_suffix": "_LOD_UV3",
+  "uv_divisor": 2.8,
+  "unit_scale": "design studs / 3.5 = metres; scale MeshPart by 3.5x in Studio",
+  "albedo": "assets/storm_grey/StormCloud_Albedo.png (embedded in GLB + FBX)",
+  "modules": [
+    {
+      "module": "StormTower",
+      "source_glb": "assets/models/StormTower.glb",
+      "glb": "assets/models/lod/StormTower_LOD_UV3.glb",
+      "fbx": "assets/models/lod/StormTower_LOD_UV3.fbx",
+      "source_tris": 15998,
+      "source_verts": 8001,
+      "tris": 5400,
+      "verts": 2702,
+      "decimate_passes": 1,
+      "target_tris": 5400,
+      "dims_m": [
+        62.8571,
+        40.0,
+        31.4286
+      ],
+      "dims_studs": [
+        220.0,
+        140.0,
+        110.0
+      ],
+      "design_studs": [
+        220.0,
+        140.0,
+        110.0
+      ],
+      "bbox_min_m": [
+        -31.4286,
+        -20.0,
+        0.0
+      ],
+      "bbox_max_m": [
+        31.4286,
+        20.0,
+        31.4286
+      ],
+      "pivot": "bottom-center",
+      "uv_layers": 1,
+      "uv_min": [
+        -2.4195,
+        -0.1174
+      ],
+      "uv_max": [
+        2.4694,
+        2.5799
+      ],
+      "uv_tile_m": 12.857142857142858,
+      "uv_divisor": 2.8,
+      "materials": [
+        "StormCloud_Mat"
+      ],
+      "glb_bytes": 669388,
+      "fbx_bytes": 731308,
+      "tier": "hero warm-wall core (2.2K-4K tris less than source; near/mid)",
+      "nonmanifold_edges": 0,
+      "boundary_edges": 0,
+      "islands": 1,
+      "degenerate_tris": 0,
+      "signed_volume_m3": 30106.79
+    },
+    {
+      "module": "StormAnvil",
+      "source_glb": "assets/models/StormAnvil.glb",
+      "glb": "assets/models/lod/StormAnvil_LOD_UV3.glb",
+      "fbx": "assets/models/lod/StormAnvil_LOD_UV3.fbx",
+      "source_tris": 17000,
+      "source_verts": 8502,
+      "tris": 5500,
+      "verts": 2752,
+      "decimate_passes": 1,
+      "target_tris": 5500,
+      "dims_m": [
+        120.0,
+        51.4286,
+        20.0
+      ],
+      "dims_studs": [
+        420.0,
+        180.0,
+        70.0
+      ],
+      "design_studs": [
+        420.0,
+        180.0,
+        70.0
+      ],
+      "bbox_min_m": [
+        -60.0,
+        -25.7143,
+        0.0
+      ],
+      "bbox_max_m": [
+        60.0,
+        25.7143,
+        20.0
+      ],
+      "pivot": "bottom-center",
+      "uv_layers": 1,
+      "uv_min": [
+        -3.3226,
+        -0.1185
+      ],
+      "uv_max": [
+        3.3974,
+        1.3182
+      ],
+      "uv_tile_m": 17.857142857142858,
+      "uv_divisor": 2.8,
+      "materials": [
+        "StormCloud_Mat"
+      ],
+      "glb_bytes": 671572,
+      "fbx_bytes": 734844,
+      "tier": "hero canopy (mid, widest silhouette; near/mid)",
+      "nonmanifold_edges": 0,
+      "boundary_edges": 0,
+      "islands": 1,
+      "degenerate_tris": 0,
+      "signed_volume_m3": 41609.98
+    },
+    {
+      "module": "StormBillows",
+      "source_glb": "assets/models/StormBillows.glb",
+      "glb": "assets/models/lod/StormBillows_LOD_UV3.glb",
+      "fbx": "assets/models/lod/StormBillows_LOD_UV3.fbx",
+      "source_tris": 14998,
+      "source_verts": 7501,
+      "tris": 5200,
+      "verts": 2602,
+      "decimate_passes": 1,
+      "target_tris": 5200,
+      "dims_m": [
+        57.1429,
+        25.7143,
+        20.0
+      ],
+      "dims_studs": [
+        200.0,
+        90.0,
+        70.0
+      ],
+      "design_studs": [
+        200.0,
+        90.0,
+        70.0
+      ],
+      "bbox_min_m": [
+        -28.5714,
+        -12.8571,
+        0.0
+      ],
+      "bbox_max_m": [
+        28.5714,
+        12.8571,
+        20.0
+      ],
+      "pivot": "bottom-center",
+      "uv_layers": 1,
+      "uv_min": [
+        -2.5,
+        -0.0156
+      ],
+      "uv_max": [
+        2.5,
+        1.8149
+      ],
+      "uv_tile_m": 11.428571428571429,
+      "uv_divisor": 2.8,
+      "materials": [
+        "StormCloud_Mat"
+      ],
+      "glb_bytes": 665008,
+      "fbx_bytes": 725100,
+      "tier": "hero lit shoulder (near/mid; duplicate at 0.8x scale)",
+      "nonmanifold_edges": 0,
+      "boundary_edges": 0,
+      "islands": 1,
+      "degenerate_tris": 0,
+      "signed_volume_m3": 11728.4
+    },
+    {
+      "module": "StormBase",
+      "source_glb": "assets/models/StormBase.glb",
+      "glb": "assets/models/lod/StormBase_LOD_UV3.glb",
+      "fbx": "assets/models/lod/StormBase_LOD_UV3.fbx",
+      "source_tris": 17000,
+      "source_verts": 8492,
+      "tris": 5500,
+      "verts": 2742,
+      "decimate_passes": 1,
+      "target_tris": 5500,
+      "dims_m": [
+        137.1429,
+        45.7143,
+        14.2857
+      ],
+      "dims_studs": [
+        480.0,
+        160.0,
+        50.0
+      ],
+      "design_studs": [
+        480.0,
+        160.0,
+        50.0
+      ],
+      "bbox_min_m": [
+        -68.5714,
+        -22.8571,
+        0.0
+      ],
+      "bbox_max_m": [
+        68.5714,
+        22.8571,
+        14.2857
+      ],
+      "pivot": "bottom-center",
+      "uv_layers": 1,
+      "uv_min": [
+        -3.304,
+        0.0124
+      ],
+      "uv_max": [
+        3.5531,
+        0.9191
+      ],
+      "uv_tile_m": 20.0,
+      "uv_divisor": 2.8,
+      "materials": [
+        "StormCloud_Mat"
+      ],
+      "glb_bytes": 671292,
+      "fbx_bytes": 735372,
+      "tier": "hero dark base shelf (near/mid, lowest tri density)",
+      "nonmanifold_edges": 0,
+      "boundary_edges": 0,
+      "islands": 1,
+      "degenerate_tris": 0,
+      "signed_volume_m3": 32252.24
+    },
+    {
+      "module": "StormMammatus",
+      "source_glb": "assets/models/StormMammatus.glb",
+      "glb": "assets/models/lod/StormMammatus_LOD_UV3.glb",
+      "fbx": "assets/models/lod/StormMammatus_LOD_UV3.fbx",
+      "source_tris": 14000,
+      "source_verts": 6994,
+      "tris": 2900,
+      "verts": 1444,
+      "decimate_passes": 1,
+      "target_tris": 2900,
+      "dims_m": [
+        45.7143,
+        22.8571,
+        10.0
+      ],
+      "dims_studs": [
+        160.0,
+        80.0,
+        35.0
+      ],
+      "design_studs": [
+        160.0,
+        80.0,
+        35.0
+      ],
+      "bbox_min_m": [
+        -22.8571,
+        -11.4286,
+        -10.0
+      ],
+      "bbox_max_m": [
+        22.8571,
+        11.4286,
+        0.0
+      ],
+      "pivot": "top-center (z=0, pouches hang below)",
+      "uv_layers": 1,
+      "uv_min": [
+        -2.3494,
+        -1.062
+      ],
+      "uv_max": [
+        2.5736,
+        0.2856
+      ],
+      "uv_tile_m": 9.285714285714286,
+      "uv_divisor": 2.8,
+      "materials": [
+        "StormCloud_Mat"
+      ],
+      "glb_bytes": 614148,
+      "fbx_bytes": 656140,
+      "tier": "mid/far hanging pouches; also mobile tier",
+      "nonmanifold_edges": 0,
+      "boundary_edges": 0,
+      "islands": 1,
+      "degenerate_tris": 0,
+      "signed_volume_m3": 3038.87
+    }
+  ],
+  "total_tris": 24500,
+  "total_glb_bytes": 3291408,
+  "total_fbx_bytes": 3582764
+}

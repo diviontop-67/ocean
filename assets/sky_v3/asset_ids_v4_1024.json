@@ -1,0 +1,100 @@
+{
+  "skybox_v4_1024": {
+    "stormskyv4_1024_rt": {
+      "id": "rbxassetid://126901179564827",
+      "assetId": "126901179564827",
+      "file": "assets/sky_v3/enhanced_1024/StormSkyV4_Rt.png",
+      "name": "TempestTide_StormSkyV4_1024_Rt",
+      "state": "Active",
+      "moderation": "Reviewing"
+    },
+    "stormskyv4_1024_lf": {
+      "id": "rbxassetid://85236710906434",
+      "assetId": "85236710906434",
+      "file": "assets/sky_v3/enhanced_1024/StormSkyV4_Lf.png",
+      "name": "TempestTide_StormSkyV4_1024_Lf",
+      "state": "Active",
+      "moderation": "Reviewing"
+    },
+    "stormskyv4_1024_up": {
+      "id": "rbxassetid://74639864086465",
+      "assetId": "74639864086465",
+      "file": "assets/sky_v3/enhanced_1024/StormSkyV4_Up.png",
+      "name": "TempestTide_StormSkyV4_1024_Up",
+      "state": "Active",
+      "moderation": "Reviewing"
+    },
+    "stormskyv4_1024_dn": {
+      "id": "rbxassetid://126064670831914",
+      "assetId": "126064670831914",
+      "file": "assets/sky_v3/enhanced_1024/StormSkyV4_Dn.png",
+      "name": "TempestTide_StormSkyV4_1024_Dn",
+      "state": "Active",
+      "moderation": "Reviewing"
+    },
+    "stormskyv4_1024_bk": {
+      "id": "rbxassetid://111668735979653",
+      "assetId": "111668735979653",
+      "file": "assets/sky_v3/enhanced_1024/StormSkyV4_Bk.png",
+      "name": "TempestTide_StormSkyV4_1024_Bk",
+      "state": "Active",
+      "moderation": "Reviewing"
+    },
+    "stormskyv4_1024_ft": {
+      "id": "rbxassetid://97641415905616",
+      "assetId": "97641415905616",
+      "file": "assets/sky_v3/enhanced_1024/StormSkyV4_Ft.png",
+      "name": "TempestTide_StormSkyV4_1024_Ft",
+      "state": "Active",
+      "moderation": "Reviewing"
+    },
+    "stormskyv4flash_1024_rt": {
+      "id": "rbxassetid://111102041936887",
+      "assetId": "111102041936887",
+      "file": "assets/sky_v3/enhanced_1024/StormSkyV4Flash_Rt.png",
+      "name": "TempestTide_StormSkyV4Flash_1024_Rt",
+      "state": "Active",
+      "moderation": "Reviewing"
+    },
+    "stormskyv4flash_1024_lf": {
+      "id": "rbxassetid://134933840469157",
+      "assetId": "134933840469157",
+      "file": "assets/sky_v3/enhanced_1024/StormSkyV4Flash_Lf.png",
+      "name": "TempestTide_StormSkyV4Flash_1024_Lf",
+      "state": "Active",
+      "moderation": "Reviewing"
+    },
+    "stormskyv4flash_1024_up": {
+      "id": "rbxassetid://122557351110796",
+      "assetId": "122557351110796",
+      "file": "assets/sky_v3/enhanced_1024/StormSkyV4Flash_Up.png",
+      "name": "TempestTide_StormSkyV4Flash_1024_Up",
+      "state": "Active",
+      "moderation": "Reviewing"
+    },
+    "stormskyv4flash_1024_dn": {
+      "id": "rbxassetid://102607894784148",
+      "assetId": "102607894784148",
+      "file": "assets/sky_v3/enhanced_1024/StormSkyV4Flash_Dn.png",
+      "name": "TempestTide_StormSkyV4Flash_1024_Dn",
+      "state": "Active",
+      "moderation": "Reviewing"
+    },
+    "stormskyv4flash_1024_bk": {
+      "id": "rbxassetid://106562645901514",
+      "assetId": "106562645901514",
+      "file": "assets/sky_v3/enhanced_1024/StormSkyV4Flash_Bk.png",
+      "name": "TempestTide_StormSkyV4Flash_1024_Bk",
+      "state": "Active",
+      "moderation": "Reviewing"
+    },
+    "stormskyv4flash_1024_ft": {
+      "id": "rbxassetid://95829765884139",
+      "assetId": "95829765884139",
+      "file": "assets/sky_v3/enhanced_1024/StormSkyV4Flash_Ft.png",
+      "name": "TempestTide_StormSkyV4Flash_1024_Ft",
+      "state": "Active",
+      "moderation": "Reviewing"
+    }
+  }
+}
