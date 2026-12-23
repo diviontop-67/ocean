@@ -4,6 +4,7 @@
 -- only essential menu artwork + menu audio, then hands off to the 3D board.
 
 local ReplicatedFirst = game:GetService("ReplicatedFirst")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local menuFolder = ReplicatedFirst:WaitForChild("Menu", 30)
 if menuFolder == nil then
@@ -20,6 +21,20 @@ if not okAssets or type(MenuAssets) ~= "table" or not okLoader or type(MenuBootL
 	return
 end
 
+-- Preload the user-supplied Tripo title pier/hut/lighthouse meshes + their
+-- optimized PBR maps while the loading parchment is visible so the title never
+-- flashes untextured MeshParts after the boot overlay fades.
+local bootPreloadList: { any } = {}
+for _, templateName in ipairs({ "MenuPierModel", "MenuHutModel", "MenuLighthouseModel" }) do
+	local template = ReplicatedStorage:FindFirstChild(templateName)
+	if template ~= nil then
+		local mesh = if template:IsA("MeshPart") then template else template:FindFirstChildWhichIsA("MeshPart", true)
+		if mesh ~= nil then
+			table.insert(bootPreloadList, mesh)
+		end
+	end
+end
+
 -- Audio streams are started by MenuAudio as soon as the loading screen appears;
 -- keep the boot preload list to essential images so it cannot stall on audio.
 MenuBootLoader.start({
@@ -30,8 +45,9 @@ MenuBootLoader.start({
 		"menu_logo",
 		"menu_emblem",
 	},
-		maxWait = 25,
-		preloadTimeout = 12,
+	preloadList = bootPreloadList,
+		maxWait = 45,
+		preloadTimeout = 6,
 		minDisplayTime = 1.0,
 		overlayBranding = false,
 		})

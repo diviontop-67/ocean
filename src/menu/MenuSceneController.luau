@@ -10,6 +10,8 @@ One Heartbeat connection per controller drives:
   - warm lantern flicker (2 PointLights)
   - sway of the flag, hanging cargo and dock lantern (one CFrame write per sway part)
   - MenuWater texture drift (OffsetStudsU / OffsetStudsV)
+  - MenuWaterWaves EditableMesh vertex positions, normals and crest tint (bucket-driven)
+  - MenuWaterCaustics overlay geometry + Texture.OffsetStuds scroll for white caustic lines
 No per-part loops; every phase derives from Workspace:GetServerTimeNow() (server-synced
 and deterministic across clients). Reduced motion cuts the reveal, disables idle
 breathing, settles flicker to steady brightness and freezes sway and water drift.
@@ -94,6 +96,7 @@ export type MenuSceneController = typeof(setmetatable({} :: {
 	_baseFOV: number?,
 	_idleClock: number,
 	_waterBucket: number?,
+	_causticBucket: number?,
 	_snapshot: CameraSnapshot?,
 	_restPoseApplied: boolean,
 	_lightingApplied: boolean,
@@ -160,7 +163,8 @@ local function applySwayRest(scene: BuiltScene)
 end
 
 -- Animated EditableMesh wave field: sum of sinusoidal Gerstner-like waves with analytic
--- normals. Mutates the preallocated positions/normals tables in place (no new tables).
+-- normals and crest-to-trough vertex tint. Mutates the preallocated position/normal/color
+-- tables in place (no new tables) and pushes them to the live EditableMesh.
 local function applyWaterWaves(scene: BuiltScene, t: number)
 	local wave = scene.water.wave
 	if wave == nil or wave.mesh == nil then
@@ -177,6 +181,10 @@ local function applyWaterWaves(scene: BuiltScene, t: number)
 	local amp = wave.amp
 	local phase = wave.phase
 	local waveCount = wave.waveCount
+	local colors = wave.colors
+	local colorLut = wave.colorLut
+	local colorSteps = wave.colorSteps
+	local invAmp = wave.invAmp
 	for j = 1, count do
 		local x = baseX[j]
 		local z = baseZ[j]
@@ -196,9 +204,47 @@ local function applyWaterWaves(scene: BuiltScene, t: number)
 		local inv = 1 / math.sqrt(sx * sx + sz * sz + 1)
 		positions[j] = Vector3.new(x, h, z)
 		normals[j] = Vector3.new(-sx * inv, inv, -sz * inv)
+		-- Crest-to-trough vertex tint: makes wave bands readable even under flat menu light.
+		local hn = 0.5 + 0.5 * h * invAmp
+		if hn < 0 then
+			hn = 0
+		elseif hn > 1 then
+			hn = 1
+		end
+		colors[j] = colorLut[1 + math.floor(hn * (colorSteps - 1) + 0.5)]
 	end
 	wave.mesh:BatchSetValues(wave.vertexIds, positions)
 	wave.mesh:BatchSetValues(wave.normalIds, normals)
+	wave.mesh:BatchSetValues(wave.colorIds, colors)
+	-- Keep the caustic overlay geometry locked to the same wave deformation.
+	local causticMesh = wave.causticMesh
+	if causticMesh ~= nil then
+		local cVertexIds = wave.causticVertexIds
+		local cNormalIds = wave.causticNormalIds
+		if cVertexIds ~= nil then
+			causticMesh:BatchSetValues(cVertexIds, positions)
+		end
+		if cNormalIds ~= nil then
+			causticMesh:BatchSetValues(cNormalIds, normals)
+		end
+	end
+end
+
+-- Scroll the caustic overlay Texture offsets slowly (two-axis drift, wrapping every
+-- CausticTileStuds studs). OffsetStudsU/V are runtime-writable, unlike SurfaceAppearance.
+local function applyCausticScroll(scene: BuiltScene, t: number)
+	local wave = scene.water.wave
+	if wave == nil then
+		return
+	end
+	local texture = wave.causticTexture
+	if texture == nil or texture.Parent == nil then
+		return
+	end
+	local speed = Motion.Water.CausticScrollSpeed or Vector2.new(0.045, -0.028)
+	local tile = Motion.Water.CausticTileStuds or 44
+	texture.OffsetStudsU = (t * speed.X * tile) % tile
+	texture.OffsetStudsV = (t * speed.Y * tile) % tile
 end
 
 -- Texture.OffsetStudsU/V are expressed in studs, wrapping every StudsPerTile studs.
@@ -262,6 +308,7 @@ function MenuSceneController.new(scene: BuiltScene, options: ControllerOptions?)
 		_baseFOV = nil :: number?,
 		_idleClock = 0,
 		_waterBucket = nil :: number?,
+		_causticBucket = nil :: number?,
 		_snapshot = nil :: CameraSnapshot?,
 		_restPoseApplied = false,
 		_lightingApplied = false,
@@ -298,6 +345,7 @@ function MenuSceneController._applyRestPose(self: MenuSceneController)
 	applySwayRest(scene)
 	resetWaterDrift(scene)
 	applyWaterWaves(scene, 0)
+	applyCausticScroll(scene, 0)
 end
 
 --------------------------------------------------------------------------------
@@ -363,12 +411,19 @@ function MenuSceneController._step(self: MenuSceneController, dt: number)
 	applyWarmFlicker(scene, t)
 	applySway(scene, t)
 	applyWaterDrift(scene, t)
-	-- Wave vertices refresh at most WaveUpdateHz (30 Hz) regardless of client FPS.
-	local hz = Motion.Water.WaveUpdateHz or 30
+	-- Wave vertices/colors refresh at WaveUpdateHz (45 Hz) regardless of client FPS.
+	local hz = Motion.Water.WaveUpdateHz or 45
 	local bucket = math.floor(t * hz)
 	if self._waterBucket ~= bucket then
 		self._waterBucket = bucket
 		applyWaterWaves(scene, t)
+	end
+	-- Caustic outline lines drift at a slower bucket (12 Hz) for cheap smooth scroll.
+	local cHz = Motion.Water.CausticUpdateHz or 12
+	local cBucket = math.floor(t * cHz)
+	if self._causticBucket ~= cBucket then
+		self._causticBucket = cBucket
+		applyCausticScroll(scene, t)
 	end
 end
 

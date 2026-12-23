@@ -31,8 +31,9 @@ VoyageConfig.MaxCrew = 4
 VoyageConfig.DefaultCapacity = 4
 
 -- Timers ---------------------------------------------------------------------
-VoyageConfig.LaunchCountdownSeconds = 15
-VoyageConfig.LobbyBrowserRefreshSeconds = 5
+VoyageConfig.LaunchCountdownSeconds = 5
+VoyageConfig.LobbyBrowserRefreshSeconds = 2
+VoyageConfig.InviteTimeoutSeconds = 6
 VoyageConfig.LobbyHeartbeatSeconds = 12
 VoyageConfig.LobbyDirectoryTTLSeconds = 75
 VoyageConfig.VoyageSessionTTLSeconds = 180
@@ -78,6 +79,7 @@ VoyageConfig.TeleportInitRetryDelaySeconds = 2
 -- Payload validation / sanitisation -----------------------------------------
 VoyageConfig.MaxLobbyIdLength = 64
 VoyageConfig.MaxSessionIdLength = 64
+VoyageConfig.MaxInviteIdLength = 64
 VoyageConfig.MaxMessageLength = 160
 VoyageConfig.MaxDisplayNameLength = 50
 VoyageConfig.InviteCodeLength = 6
@@ -94,6 +96,10 @@ VoyageConfig.ClientToServerRemotes = table.freeze({
 	"StartCountdown",
 	"CancelCountdown",
 	"SetLobbyVisibility",
+	"InvitePlayer",
+	"RespondInvite",
+	"KickPlayer",
+	"RequestInviteList",
 })
 VoyageConfig.ServerToClientRemotes = table.freeze({
 	"LobbyList",
@@ -101,6 +107,10 @@ VoyageConfig.ServerToClientRemotes = table.freeze({
 	"CountdownStarted",
 	"VoyageError",
 	"VoyagePreparing",
+	"InvitePlayerList",
+	"LobbyInvite",
+	"InviteResult",
+	"LobbyExited",
 })
 
 return VoyageConfig

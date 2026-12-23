@@ -59,16 +59,61 @@ check(bowCount == 2, "exactly 2 bow probes")
 check(portCount == 5, "5 port probes")
 check(minDrag >= 1.2 and maxDrag <= 2.2, "DragArea within 1.2..2.2")
 
+-- 1b. Waterline / probe plane independence ------------------------------------
+local shipCfg = ShipConfig.Ship
+local probePlaneY = shipCfg.ProbePlaneY
+local targetProbeDepth = shipCfg.TargetProbeDepth
+local waterlineLocalY = shipCfg.WaterlineLocalY
+check(probePlaneY == -4.0, "ProbePlaneY explicit -4.0")
+check(targetProbeDepth == 2.25, "TargetProbeDepth explicit 2.25")
+check(waterlineLocalY == -1.75, "WaterlineLocalY explicit -1.75")
+check(ShipConfig.Buoyancy.TargetProbeDepth == 2.25, "Buoyancy.TargetProbeDepth 2.25")
+check(shipCfg.UseExplicitWaterlineMarker == true, "UseExplicitWaterlineMarker true")
+check(shipCfg.WaterlineAttachmentName == "ShipWaterline", "WaterlineAttachmentName ShipWaterline")
+check(near(probePlaneY + targetProbeDepth, -1.75, 1e-9), "nominal waterline = ProbePlaneY + TargetProbeDepth == -1.75")
+check(not near(probePlaneY, -targetProbeDepth, 0.5), "probe plane is not derived from target depth")
+check(near(ShipAssemblySetup.resolveProbePlaneY({ ProbePlaneY = -4.0 }, nil), -4.0, 1e-9), "probe plane from dims.ProbePlaneY")
+check(near(ShipAssemblySetup.resolveProbePlaneY({ ProbePlaneY = -4.0 }, -5.25), -5.25, 1e-9), "probe plane marker overrides dims")
+check(near(ShipAssemblySetup.resolveProbePlaneY({ ProbePlaneY = -4.0, TargetProbeDepth = 9 }, nil), -4.0, 1e-9), "probe plane ignores TargetProbeDepth")
+check(near(ShipAssemblySetup.resolveWaterlineLocalY(-4.0, { WaterlineLocalY = -1.75 }, nil, 40), -1.75, 1e-9), "waterline from dims.WaterlineLocalY")
+check(near(ShipAssemblySetup.resolveWaterlineLocalY(-5.25, {}, -1.75, 40), -1.75, 1e-9), "ShipWaterline attachment world->root local Y used")
+check(near(ShipAssemblySetup.resolveWaterlineLocalY(-4.0, {}, nil, 40), -1.75, 1e-9), "measured hull waterline -1.75 at height 40")
+check(near(ShipAssemblySetup.resolveTargetProbeDepth(-4.0, -1.75), 2.25, 1e-9), "target probe depth = waterlineY - probePlaneY")
+local controlsCfg = ShipConfig.Controls
+check(controlsCfg.AuxMotorEnabled == true, "Controls.AuxMotorEnabled true")
+check(controlsCfg.MaxAuxMotorAccel == 2.4, "Controls.MaxAuxMotorAccel 2.4")
+check(controlsCfg.MaxForwardSpeed == 32 and controlsCfg.MaxReverseSpeed == 8, "Controls forward/reverse speed caps 32/8")
+check(controlsCfg.LowSpeedYawAssist == 0.6, "Controls.LowSpeedYawAssist 0.6")
+
+-- 1c. Physical keel ballast (pure descriptor) --------------------------------
+local ballast = ShipAssemblySetup.computeBallast({ Length = 56, Beam = 18 })
+check(ballast.name == "PhysicalKeelBallast", "ballast named PhysicalKeelBallast")
+check(ballast.massless == false, "physical keel ballast is massful")
+check(ballast.density == 2.0, "ballast density 2.0")
+check(near(ballast.size.X, 18 * 0.22, 1e-4), "ballast width ~beam*.22")
+check(near(ballast.size.Y, 1.5, 1e-4), "ballast height 1.5")
+check(near(ballast.size.Z, 56 * 0.48, 1e-4), "ballast length ~length*.48")
+check(ballast.localPosition.Y < 0 and ballast.localPosition.Y < waterlineLocalY, "ballast below root and waterline")
+check(ballast.localPosition.Y <= -4.0, "ballast near keel y~-5")
+check(ballast.mass > 0 and ballast.mass < math.huge, "ballast mass finite positive")
+local rootEstimateMass = 9.0 * 12.0 * 57.2 * 0.3
+local ballastShare = ballast.mass / (ballast.mass + rootEstimateMass)
+check(ballastShare > 0.05 and ballastShare < 0.30, "ballast is a meaningful but non-dominant mass share (got " .. tostring(ballastShare) .. ")")
+check(ShipAssemblySetup.BALLAST_SPEC.Massless == false and ShipAssemblySetup.BALLAST_SPEC.Name == "PhysicalKeelBallast", "BALLAST_SPEC massful")
+
 -- 2. Equilibrium math ------------------------------------------------------------
 local rho = 1.0
 local g = 35.02
 local baseMass = 1850
-local draft = 3.5
+local draft = targetProbeDepth
 local totalArea = ShipConfig.calibratePatchArea(baseMass, rho, draft)
-check(near(totalArea, baseMass / draft, 1e-9), "patch area = BaseMass / (rho * draft)")
-check(near(totalArea, 528.571428, 1e-3), "patch area for 1850 RMU @ 3.5 draft")
+check(near(totalArea, baseMass / draft, 1e-9), "patch area = BaseMass / (rho * TargetProbeDepth)")
+check(near(totalArea, 822.222222, 1e-3), "patch area for 1850 RMU @ 2.25 target probe depth")
+check(near(ShipConfig.calibratePatchArea(baseMass, rho), totalArea, 1e-9), "calibratePatchArea defaults to TargetProbeDepth")
 local totalLift = 0
-local maxSub = draft * ShipConfig.Buoyancy.MaxSubmergenceMultiplier
+local maxSub = ShipAssemblySetup.resolveMaxSubmergence(draft)
+check(near(maxSub, draft * ShipConfig.Buoyancy.MaxSubmergenceMultiplier, 1e-9), "max submergence = TargetProbeDepth * MaxSubmergenceMultiplier")
+check(maxSub > draft, "max submergence deeper than nominal target depth")
 for _, name in ipairs(order) do
 	local s = spec[name]
 	local area = totalArea * s.area
@@ -77,7 +122,7 @@ for _, name in ipairs(order) do
 	totalLift += lift
 end
 local weight = baseMass * g
-check(near(totalLift, weight, weight * 1e-6), "sum of probe lift at TargetDraft == weight")
+check(near(totalLift, weight, weight * 1e-6), "static equilibrium: sum of probe lift at TargetProbeDepth == weight")
 check(near(ShipConfig.calibratePatchArea(0, rho, draft), 0, 1e-9), "zero mass -> zero patch area")
 
 -- 3. Buoyancy formula with mocked water ------------------------------------------
@@ -244,6 +289,43 @@ for _, d in ipairs({ -10, 0, 0.01, 3.5, 5.95, 50 }) do
 	end
 end
 check(allFinite, "lift finite and clamped over sweep")
+
+-- 10. Waterline independence / max submergence / no NaN-infinite ----------------
+local altProbeY = -5.25
+local altDepth = ShipAssemblySetup.resolveTargetProbeDepth(altProbeY, waterlineLocalY)
+check(near(altDepth, 3.5, 1e-9), "probe plane marker shifts target depth with fixed waterline")
+local altArea = ShipConfig.calibratePatchArea(baseMass, rho, altDepth)
+check(altArea < totalArea, "deeper target depth needs smaller patch area")
+check(near(altArea, baseMass / altDepth, 1e-9), "patch area follows target probe depth")
+
+local maxSubLiftFinite = true
+local maxSubLiftClamped = 0
+for _, d in ipairs({ 0, targetProbeDepth, maxSub, maxSub * 3, 100 }) do
+	for _, vy in ipairs({ -100, 0, 100 }) do
+		local shareArea = totalArea * 0.15
+		local shareMax = baseMass * g * ShipConfig.Buoyancy.MaxBuoyancyMultiplier * 0.15
+		local lift = ShipBuoyancyController.computeLift(d, vy, shareArea, rho, g, ShipConfig.Buoyancy.VerticalDampingRatio, shareMax)
+		if type(lift) ~= "number" or lift ~= lift or lift == math.huge or lift == -math.huge or lift < 0 or lift > shareMax + 1e-6 then
+			maxSubLiftFinite = false
+		end
+	end
+	local shareArea = totalArea * 0.15
+	local shareMax = baseMass * g * ShipConfig.Buoyancy.MaxBuoyancyMultiplier * 0.15
+	maxSubLiftClamped = ShipBuoyancyController.computeLift(maxSub, 0, shareArea, rho, g, ShipConfig.Buoyancy.VerticalDampingRatio, shareMax)
+end
+check(maxSubLiftFinite, "lift finite/in-range across max submergence sweep")
+check(maxSubLiftClamped > 0 and maxSubLiftClamped == maxSubLiftClamped and maxSubLiftClamped < math.huge, "lift at max submergence finite positive")
+check(near(ShipAssemblySetup.resolveMaxSubmergence(nil), 2.25 * ShipConfig.Buoyancy.MaxSubmergenceMultiplier, 1e-9), "max submergence default stable")
+check(ShipAssemblySetup.resolveMaxSubmergence(0 / 0) == ShipConfig.Buoyancy.TargetProbeDepth * ShipConfig.Buoyancy.MaxSubmergenceMultiplier, "NaN target depth -> finite max submergence")
+check(ShipAssemblySetup.resolveProbePlaneY(nil, 0 / 0) == -4.0, "NaN probe marker falls back to default -4.0")
+check(near(ShipAssemblySetup.resolveTargetProbeDepth(-4.0, -1.75), targetProbeDepth, 1e-9), "target probe depth matches config")
+local sanityOk = true
+for _, v in ipairs({ targetProbeDepth, waterlineLocalY, probePlaneY, maxSub, ballast.mass, ballastShare, totalArea }) do
+	if type(v) ~= "number" or v ~= v or math.abs(v) == math.huge then
+		sanityOk = false
+	end
+end
+check(sanityOk, "waterline constants/ballast/calibration all finite")
 
 print(string.format("test_ship_physics: %d passed, %d failed", passed, failed))
 if failed > 0 then

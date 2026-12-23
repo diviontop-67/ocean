@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "_asset_ids_audio.json"
+SRC = ROOT / "records" / "asset_ids" / "_asset_ids_audio.json"
 OUT = ROOT / "src" / "shared" / "StormAudioAssetOverrides.luau"
 
 def luau_quote(s: str) -> str:

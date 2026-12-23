@@ -17,6 +17,7 @@ StormOceanServer - authoritative storm-sea gameplay server.
   owned by the ship systems: ShipAssemblySetup + Ship*Controller).
 ]]
 
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -206,6 +207,24 @@ local ROCK_OUTCROPS = {
 	{ "StormOutcrop_12", 75, -130, 11.5, 9.8, 11.0, -63, ROCK_PALETTE.Dark },
 }
 
+-- StormRevealLandmark: exterior rock/island assets that the lightning client
+-- may subtly light during a nearby flash. Only visual exterior assets under
+-- WorldRevealVisuals are tagged; cave geometry, ship parts and collision
+-- proxies (Workspace.StormRockProxies) are never tagged.
+local REVEAL_LANDMARK_TAG = "StormRevealLandmark"
+
+local function tagRevealLandmark(asset: Instance, minDistance: number, maxDistance: number, priority: number, cooldown: number): boolean
+	if asset == nil or not (asset:IsA("Model") or asset:IsA("BasePart")) then
+		return false
+	end
+	asset:SetAttribute("RevealMinDistance", minDistance)
+	asset:SetAttribute("RevealMaxDistance", maxDistance)
+	asset:SetAttribute("RevealPriority", priority)
+	asset:SetAttribute("RevealCooldown", cooldown)
+	CollectionService:AddTag(asset, REVEAL_LANDMARK_TAG)
+	return true
+end
+
 local function makeVerticalRock(parent, name, x, z, width, depth, topY, bottomY, rxDeg, yawDeg, rzDeg, color, castShadow)
 	local height = topY - bottomY
 	local cf = CFrame.new(x, (topY + bottomY) * 0.5, z)
@@ -265,6 +284,8 @@ local function buildOutcrop(parentFolder, proxyFolder, index, spec)
 	makeRockBlock(model, "ShoreBoulder", Vector3.new(width * 0.58, shoreH, depth * 0.58), shoreCf, ROCK_PALETTE.Wet, false)
 
 	model.Parent = parentFolder
+	-- Exterior landmark reveal metadata (subtle lightning-side lighting only).
+	tagRevealLandmark(model, 24, 460, 0.55 + math.clamp(topY / 20, 0, 0.5), 10 + (index % 3) * 2)
 
 	-- Surface collision proxies (visual blocks stay non-colliding).
 	makeProxy(proxyFolder, "Proxy_" .. key .. "_Body", Vector3.new(width * 1.6, 14, depth * 1.6),
@@ -347,6 +368,7 @@ local function buildRockWorld()
 	makeProxy(proxyFolder, "Proxy_StormIslandMain_Shoulder", Vector3.new(10, 4, 10), CFrame.new(mainX + 6.5, 2, mainZ - 2), "StormIslandMain")
 
 	model.Parent = islandsFolder
+	tagRevealLandmark(model, 36, 540, 1.0, 14)
 
 	-- Deterministic offshore rock outcrops scattered around the play area.
 	for i, spec in ipairs(ROCK_OUTCROPS) do
@@ -355,6 +377,7 @@ local function buildRockWorld()
 
 	local proxyCount = 3 + #ROCK_OUTCROPS * 2
 	proxyFolder:SetAttribute("RockProxyCount", proxyCount)
+	visuals:SetAttribute("RevealLandmarkCount", 1 + #ROCK_OUTCROPS)
 	return proxyCount
 end
 

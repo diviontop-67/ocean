@@ -304,7 +304,10 @@ end
 
 local ownership = nil
 if ShipOwnershipController ~= nil then
-	local ok, res = pcall(ShipOwnershipController.new, ship, { config = ShipConfig })
+	-- Single authoritative server simulation: helm input reaches the server via
+	-- the validated HelmInput remote, so handing the assembly to a client causes
+	-- ownership-switch impulses and desync. Keep server ownership throughout.
+	local ok, res = pcall(ShipOwnershipController.new, ship, { config = ShipConfig, allowHelmOwnership = false })
 	if ok then
 		ownership = res
 	else
@@ -312,6 +315,8 @@ if ShipOwnershipController ~= nil then
 	end
 end
 
+local ReplicatedFirst = game:GetService("ReplicatedFirst")
+local hasMenuStack = ReplicatedFirst:FindFirstChild("Menu") ~= nil or ReplicatedFirst:FindFirstChild("MenuBoot") ~= nil
 local intro = nil
 if IntroSequenceController ~= nil then
 	local ok, res = pcall(IntroSequenceController.new, ship, {
@@ -319,6 +324,7 @@ if IntroSequenceController ~= nil then
 		sailing = sailing,
 		ownership = ownership,
 		crew = crew,
+		requireClientReady = hasMenuStack,
 	})
 	if ok then
 		intro = res

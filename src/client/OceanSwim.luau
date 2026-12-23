@@ -17,6 +17,18 @@ local ENTER_DEPTH = 1.15
 local EXIT_DEPTH = 0.22
 local NORMAL_WALK_SPEED = 16.0
 local NORMAL_JUMP_POWER = 50.0
+local NORMAL_JUMP_HEIGHT = 7.2
+
+-- Controlled dive tuning.
+local DIVE_VERTICAL_FACTOR = 0.80 -- fraction of SWIM_SPEED used for up/down
+local DEEP_START = 20.0 -- studs below surface where movement starts slowing
+local DEEP_FULL = 90.0 -- depth at which MIN_SPEED_SCALE applies (deep wreck)
+local MIN_SPEED_SCALE = 0.62 -- still >= ~9.3 studs/s so reef is reachable
+local DEEP_BUOYANCY_MAX = 2.2 -- gentle drift up while exploring deep water
+local UNDERWATER_ENTER_MARGIN = 0.25 -- enter below surface - 0.25
+local UNDERWATER_EXIT_MARGIN = 0.12 -- exit above surface + 0.12
+local UNDERWATER_HOLD = 0.10 -- 0.10s hysteresis hold
+local DEEP_DIVE_ROOT_DEPTH = 1.5 -- root-dive consistency (matches camera guard)
 
 function OceanSwim.new(OceanWaves, OceanConfig, options)
 	options = options or {}
@@ -40,21 +52,78 @@ function OceanSwim.new(OceanWaves, OceanConfig, options)
 	self.BubbleRig = nil
 	self.BubbleEmitter = nil
 	self.LightShafts = {}
+	-- Dive input state.
+	self.TouchDive = 0 -- API/attr driven touch dive: +1 descend, -1 ascend
+	self.GamepadInput = { up = false, down = false }
+	self.Diving = false
+	self.Ascending = false
+	self.DiveInput = 0
+	self.SpeedScale = 1
+	self.VerticalSpeed = 0
+	self.DepthFactor = 0
+	self.SurfaceCameraY = 0
+	-- Underwater visibility hysteresis.
+	self.UnderwaterCandidate = false
+	self.UnderwaterCandidateTime = 0
+	self.DeferToOceanTint = options.deferTint ~= false
+	-- Saved humanoid properties (restored on exit/reset/death/stop).
+	self.SavedHumanoid = nil
+	self.DiedConnection = nil
 	return self
 end
 
 function OceanSwim:_setupCharacter(character)
+	if self.DiedConnection ~= nil then
+		self.DiedConnection:Disconnect()
+		self.DiedConnection = nil
+	end
+	if self.Swimming then
+		self:_exitSwim(false)
+	end
+	-- Restore any humanoid from the previous character before swapping.
+	self:_restoreHumanoid()
 	self.Character = character
 	self.Root = character:WaitForChild("HumanoidRootPart", 10)
 	self.Humanoid = character:FindFirstChildOfClass("Humanoid")
 	self.Swimming = false
+	self.UnderwaterCandidate = false
+	self.UnderwaterCandidateTime = 0
 	self:_restoreHumanoid()
+	if self.Humanoid ~= nil then
+		self.DiedConnection = self.Humanoid.Died:Connect(function()
+			self:_exitSwim(false)
+			self:_restoreHumanoid()
+			self.Swimming = false
+			self.Diving = false
+			self.Ascending = false
+		end)
+	end
+end
+
+function OceanSwim:_captureHumanoid()
+	if self.Humanoid == nil or self.SavedHumanoid ~= nil then
+		return
+	end
+	local humanoid = self.Humanoid
+	local jumping, swimmingState = true, true
+	pcall(function()
+		jumping = humanoid:GetStateEnabled(Enum.HumanoidStateType.Jumping)
+		swimmingState = humanoid:GetStateEnabled(Enum.HumanoidStateType.Swimming)
+	end)
+	self.SavedHumanoid = {
+		WalkSpeed = humanoid.WalkSpeed,
+		JumpPower = humanoid.JumpPower,
+		JumpHeight = humanoid.JumpHeight,
+		Jumping = jumping,
+		Swimming = swimmingState,
+	}
 end
 
 function OceanSwim:_enterSwim()
 	if self.Swimming or self.Humanoid == nil then
 		return
 	end
+	self:_captureHumanoid()
 	self.Swimming = true
 	self.Humanoid.WalkSpeed = 0
 	self.Humanoid.JumpPower = 0
@@ -67,23 +136,37 @@ end
 
 function OceanSwim:_restoreHumanoid()
 	if self.Humanoid == nil then
+		self.SavedHumanoid = nil
 		return
 	end
-	self.Humanoid.WalkSpeed = NORMAL_WALK_SPEED
-	self.Humanoid.JumpPower = NORMAL_JUMP_POWER
-	self.Humanoid.JumpHeight = 7.2
+	local saved = self.SavedHumanoid
+	local humanoid = self.Humanoid
+	humanoid.WalkSpeed = if saved ~= nil then saved.WalkSpeed else NORMAL_WALK_SPEED
+	humanoid.JumpPower = if saved ~= nil then saved.JumpPower else NORMAL_JUMP_POWER
+	humanoid.JumpHeight = if saved ~= nil then saved.JumpHeight else NORMAL_JUMP_HEIGHT
+	local jumping = if saved ~= nil then saved.Jumping else true
+	local swimmingState = if saved ~= nil then saved.Swimming else true
 	pcall(function()
-		self.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+		humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, jumping)
+		humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming, swimmingState)
+		humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
 	end)
+	self.SavedHumanoid = nil
 end
 
 function OceanSwim:_exitSwim(boost)
 	if not self.Swimming then
+		self:_restoreHumanoid()
 		return
 	end
 	self.Swimming = false
+	self.Diving = false
+	self.Ascending = false
+	self.DiveInput = 0
+	self.SpeedScale = 1
+	self.VerticalSpeed = 0
 	self:_restoreHumanoid()
-	if self.Root ~= nil and boost then
+	if self.Root ~= nil and boost and self.Root.Parent ~= nil then
 		self.Root.AssemblyLinearVelocity = Vector3.new(
 			self.Root.AssemblyLinearVelocity.X,
 			14,
@@ -203,35 +286,89 @@ function OceanSwim:_buildEffects()
 	end
 end
 
-function OceanSwim:_updateUnderwaterEffects(time, camCF)
+function OceanSwim:_computeUnderwater(time, camCF, dt)
+	local camPos = camCF.Position
+	local camSurface = self.OceanWaves.getHeight(self.WaveSet, camPos.X, camPos.Z, time, { iterations = 2, polish = false })
+	self.SurfaceCameraY = camSurface
+	local camDepth = camSurface - camPos.Y
+	local rootDepth = nil
+	if self.Root ~= nil and self.Root.Parent ~= nil then
+		local rp = self.Root.Position
+		local rootSurface = self.OceanWaves.getHeight(self.WaveSet, rp.X, rp.Z, time, { iterations = 2, polish = false })
+		rootDepth = rootSurface - rp.Y
+	end
+	-- Camera/root consistency: the camera decides the view, but a deliberate
+	-- deep dive (root well below the surface) keeps the underwater state even
+	-- if a third-person camera skims just above a swell.
+	local localUnder = camDepth > UNDERWATER_ENTER_MARGIN
+		or (rootDepth ~= nil and rootDepth > DEEP_DIVE_ROOT_DEPTH and camDepth > -2.5)
+	local localAbove = camDepth < -UNDERWATER_EXIT_MARGIN and (rootDepth == nil or rootDepth < 0.35)
+
+	local target = self.Underwater
+	if not self.Underwater then
+		if localUnder then
+			target = true
+		end
+	else
+		if localAbove then
+			target = false
+		end
+	end
+	if target ~= self.Underwater then
+		if self.UnderwaterCandidate ~= target then
+			self.UnderwaterCandidate = target
+			self.UnderwaterCandidateTime = 0
+		end
+		self.UnderwaterCandidateTime += dt
+		if self.UnderwaterCandidateTime >= UNDERWATER_HOLD then
+			self.Underwater = target
+			self.UnderwaterCandidateTime = 0
+		end
+	else
+		self.UnderwaterCandidate = self.Underwater
+		self.UnderwaterCandidateTime = 0
+	end
+end
+
+function OceanSwim:_updateUnderwaterEffects(time, camCF, dt)
 	local cam = Workspace.CurrentCamera
 	if cam == nil or self.WaveSet == nil then
 		return
 	end
+	self:_computeUnderwater(time, camCF, dt or 0)
+	local underwater = self.Underwater
 	local camPos = camCF.Position
-	local camSurface = self.OceanWaves.getHeight(self.WaveSet, camPos.X, camPos.Z, time, { iterations = 2, polish = false })
-	local underwater = camPos.Y < camSurface - 0.05
-	if underwater ~= self.Underwater then
-		self.Underwater = underwater
+	local camSurface = self.SurfaceCameraY
+
+	-- When OceanClient's single underwater state is active it owns tint,
+	-- bubbles and light shafts (StormOceanClient + UnderwaterVisibilityController).
+	-- In that mode OceanSwim only tracks depth/swim state and leaves the look
+	-- to those owners, avoiding duplicate ColorCorrectionEffects / bubble rigs.
+	local sharedState = Workspace:GetAttribute("OceanCameraUnderwater")
+	local deferVisuals = self.DeferToOceanTint and sharedState ~= nil
+	local visualUnderwater = underwater and not deferVisuals
+
+	if visualUnderwater ~= (self._VisualUnderwater == true) or self.UnderwaterTint == nil then
+		self._VisualUnderwater = visualUnderwater
 		if self.UnderwaterTint ~= nil then
-			self.UnderwaterTint.Enabled = underwater
+			self.UnderwaterTint.Enabled = visualUnderwater
 		end
 		if self.BubbleEmitter ~= nil then
-			self.BubbleEmitter.Enabled = underwater
-			self.BubbleEmitter.Rate = if underwater then 20 else 0
+			self.BubbleEmitter.Enabled = visualUnderwater
+			self.BubbleEmitter.Rate = if visualUnderwater then 20 else 0
 		end
 		for i = 1, #self.LightShafts do
-			self.LightShafts[i].beam.Enabled = underwater
+			self.LightShafts[i].beam.Enabled = visualUnderwater
 		end
 	end
 	if self.BubbleRig ~= nil then
-		if underwater then
+		if visualUnderwater then
 			self.BubbleRig.CFrame = CFrame.new(camPos + camCF.LookVector * 5)
 		else
 			self.BubbleRig.CFrame = CFrame.new(0, -500, 0)
 		end
 	end
-	if underwater then
+	if visualUnderwater then
 		local camLook = camCF.LookVector
 		local right = camCF.RightVector
 		for i = 1, #self.LightShafts do
@@ -256,10 +393,65 @@ function OceanSwim:_updateUnderwaterEffects(time, camCF)
 	end
 end
 
+local function normalizeDiveValue(value)
+	if value == true then
+		return 1
+	elseif value == false or value == nil then
+		return 0
+	elseif type(value) == "number" then
+		if value ~= value then
+			return 0
+		end
+		return math.clamp(value, -1, 1)
+	end
+	return 0
+end
+
+-- Public dive API for touch controls / external UI.
+-- state: +1 (or true) descend, -1 ascend, 0 release; accepts "Down"/"Up"/"Release".
+function OceanSwim:setTouchDive(state)
+	if state == "Down" or state == "Dive" then
+		self.TouchDive = 1
+	elseif state == "Up" or state == "Ascend" then
+		self.TouchDive = -1
+	elseif state == "Release" or state == "None" then
+		self.TouchDive = 0
+	else
+		self.TouchDive = normalizeDiveValue(state)
+	end
+end
+
+function OceanSwim:getDiveState()
+	return {
+		Swimming = self.Swimming,
+		Diving = self.Diving,
+		Ascending = self.Ascending,
+		DiveInput = self.DiveInput,
+		Depth = self.Depth,
+		SpeedScale = self.SpeedScale,
+		TouchDive = self.TouchDive,
+		Underwater = self.Underwater,
+	}
+end
+
+function OceanSwim:_depthSpeedScale(depth)
+	local t = math.clamp((depth - DEEP_START) / (DEEP_FULL - DEEP_START), 0, 1)
+	self.DepthFactor = t
+	return 1 - t * (1 - MIN_SPEED_SCALE)
+end
+
 function OceanSwim:_updateSwim(time, dt)
 	local root = self.Root
 	local humanoid = self.Humanoid
-	if root == nil or humanoid == nil or root.Parent == nil or humanoid.Health <= 0 then
+	if root == nil or humanoid == nil or root.Parent == nil then
+		return
+	end
+	if humanoid.Health <= 0 then
+		if self.Swimming then
+			self:_exitSwim(false)
+		else
+			self:_restoreHumanoid()
+		end
 		return
 	end
 	local pos = root.Position
@@ -267,6 +459,7 @@ function OceanSwim:_updateSwim(time, dt)
 	local depth = surfaceY - pos.Y
 	self.Depth = depth
 	self.SurfaceY = surfaceY
+	self.SpeedScale = self:_depthSpeedScale(depth)
 
 	if not self.Swimming then
 		if depth > ENTER_DEPTH then
@@ -298,12 +491,36 @@ function OceanSwim:_updateSwim(time, dt)
 		if UserInputService:IsKeyDown(Enum.KeyCode.D) then moveX += 1 end
 		if UserInputService:IsKeyDown(Enum.KeyCode.A) then moveX -= 1 end
 		local horiz = forward * moveZ + right * moveX
+		local speedScale = self.SpeedScale
+		local swimSpeed = SWIM_SPEED * speedScale
 		if horiz.Magnitude > 1e-4 then
-			horiz = horiz.Unit * SWIM_SPEED
+			horiz = horiz.Unit * swimSpeed
 		end
 
-		local upInput = (UserInputService:IsKeyDown(Enum.KeyCode.Space) or UserInputService:IsKeyDown(Enum.KeyCode.E)) and 1 or 0
-		local downInput = (UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.Q)) and 1 or 0
+		-- Controlled dive/ascend:
+		--   keyboard: Space/E ascend, LeftControl/RightControl/Q descend
+		--   gamepad: L2 ascend, R2 descend
+		--   touch: Workspace attribute "UnderwaterTouchDive" or :setTouchDive()
+		local attrDive = normalizeDiveValue(Workspace:GetAttribute("UnderwaterTouchDive"))
+		local touchDive = attrDive
+		if touchDive == 0 then
+			touchDive = normalizeDiveValue(self.TouchDive)
+		end
+
+		local upHeld = UserInputService:IsKeyDown(Enum.KeyCode.Space)
+			or UserInputService:IsKeyDown(Enum.KeyCode.E)
+			or self.GamepadInput.up
+			or touchDive < -0.1
+		local downHeld = UserInputService:IsKeyDown(Enum.KeyCode.LeftControl)
+			or UserInputService:IsKeyDown(Enum.KeyCode.RightControl)
+			or UserInputService:IsKeyDown(Enum.KeyCode.Q)
+			or self.GamepadInput.down
+			or touchDive > 0.1
+		local upInput = if upHeld then 1 else 0
+		local downInput = if downHeld and not upHeld then 1 else 0
+		self.Diving = downInput == 1
+		self.Ascending = upInput == 1
+		self.DiveInput = upInput - downInput
 
 		-- Jump out when near the surface and pressing up.
 		if upInput == 1 and depth < 0.95 then
@@ -313,18 +530,26 @@ function OceanSwim:_updateSwim(time, dt)
 
 		local vertical
 		if upInput == 1 or downInput == 1 then
-			vertical = (upInput - downInput) * SWIM_SPEED * 0.80
+			vertical = (upInput - downInput) * SWIM_SPEED * DIVE_VERTICAL_FACTOR * speedScale
 		else
-			-- natural buoyancy floats the player to a half-submerged resting depth
-			vertical = math.clamp((depth - TARGET_DEPTH) * 3.2, -2.5, 7.5)
+			-- Natural buoyancy floats the player back toward the surface. Near
+			-- the surface it settles at the half-submerged resting depth; deeper
+			-- water uses a gentle drift so the reef is explorable without input.
+			local maxRise = if depth > 6 then DEEP_BUOYANCY_MAX else 7.5
+			vertical = math.clamp((depth - TARGET_DEPTH) * 3.2, -2.5, maxRise)
 			-- small wave-following bob
 			vertical += math.sin(time * 1.6) * 0.15
 		end
+		self.VerticalSpeed = vertical
 		local targetVel = horiz + Vector3.new(0, vertical, 0)
 		root.AssemblyLinearVelocity = targetVel
 		root.AssemblyAngularVelocity = Vector3.new(0, root.AssemblyAngularVelocity.Y * 0.5, 0)
 		self.LastSpeed = targetVel.Magnitude
 	else
+		self.Diving = false
+		self.Ascending = false
+		self.DiveInput = 0
+		self.VerticalSpeed = root.AssemblyLinearVelocity.Y
 		self.LastSpeed = root.AssemblyLinearVelocity.Magnitude
 	end
 end
@@ -343,21 +568,45 @@ function OceanSwim:start()
 		self:_setupCharacter(character)
 	end)
 	self.Connections[#self.Connections + 1] = self.Player.CharacterRemoving:Connect(function()
+		if self.DiedConnection ~= nil then
+			self.DiedConnection:Disconnect()
+			self.DiedConnection = nil
+		end
 		self:_exitSwim(false)
+		self:_restoreHumanoid()
 		self.Character = nil
 		self.Root = nil
 		self.Humanoid = nil
+	end)
+
+	self.Connections[#self.Connections + 1] = UserInputService.InputBegan:Connect(function(input, processed)
+		if processed then
+			return
+		end
+		if input.KeyCode == Enum.KeyCode.ButtonR2 or input.KeyCode == Enum.KeyCode.ButtonR3 then
+			self.GamepadInput.down = true
+		elseif input.KeyCode == Enum.KeyCode.ButtonL2 or input.KeyCode == Enum.KeyCode.ButtonL3 then
+			self.GamepadInput.up = true
+		end
+	end)
+	self.Connections[#self.Connections + 1] = UserInputService.InputEnded:Connect(function(input)
+		if input.KeyCode == Enum.KeyCode.ButtonR2 or input.KeyCode == Enum.KeyCode.ButtonR3 then
+			self.GamepadInput.down = false
+		elseif input.KeyCode == Enum.KeyCode.ButtonL2 or input.KeyCode == Enum.KeyCode.ButtonL3 then
+			self.GamepadInput.up = false
+		end
 	end)
 
 	self.Connections[#self.Connections + 1] = RunService.RenderStepped:Connect(function(dt)
 		if not self.Running or self.WaveSet == nil then
 			return
 		end
+		local stepDt = math.clamp(if type(dt) == "number" and dt == dt then dt else 0, 0, 0.1)
 		local time = Workspace:GetServerTimeNow()
-		self:_updateSwim(time, dt)
+		self:_updateSwim(time, stepDt)
 		local cam = Workspace.CurrentCamera
 		if cam ~= nil then
-			self:_updateUnderwaterEffects(time, cam.CFrame)
+			self:_updateUnderwaterEffects(time, cam.CFrame, stepDt)
 		end
 	end)
 
@@ -379,6 +628,18 @@ function OceanSwim:start()
 				self.DebugFolder:SetAttribute("SurfaceY", self.SurfaceY)
 				self.DebugFolder:SetAttribute("RootY", if self.Root ~= nil then self.Root.Position.Y else 0)
 				self.DebugFolder:SetAttribute("Speed", self.LastSpeed)
+				self.DebugFolder:SetAttribute("Diving", self.Diving)
+				self.DebugFolder:SetAttribute("Ascending", self.Ascending)
+				self.DebugFolder:SetAttribute("DiveInput", self.DiveInput)
+				self.DebugFolder:SetAttribute("SpeedScale", self.SpeedScale)
+				self.DebugFolder:SetAttribute("VerticalSpeed", self.VerticalSpeed)
+				self.DebugFolder:SetAttribute("TouchDive", self.TouchDive)
+				self.DebugFolder:SetAttribute("DepthFactor", self.DepthFactor)
+				self.DebugFolder:SetAttribute("SwimSpeed", SWIM_SPEED)
+				self.DebugFolder:SetAttribute("MinSpeedScale", MIN_SPEED_SCALE)
+				self.DebugFolder:SetAttribute("HumanoidSwimming", self.Swimming)
+				self.DebugFolder:SetAttribute("HumanoidWalkSpeed", if self.Humanoid ~= nil then self.Humanoid.WalkSpeed else -1)
+				self.DebugFolder:SetAttribute("UnderwaterSharedAttr", Workspace:GetAttribute("OceanCameraUnderwater") ~= nil)
 			end
 		end
 	end)
@@ -393,7 +654,14 @@ function OceanSwim:stop()
 		self.Connections[i]:Disconnect()
 	end
 	self.Connections = {}
+	self.GamepadInput.up = false
+	self.GamepadInput.down = false
+	if self.DiedConnection ~= nil then
+		self.DiedConnection:Disconnect()
+		self.DiedConnection = nil
+	end
 	self:_exitSwim(false)
+	self:_restoreHumanoid()
 	if self.UnderwaterTint ~= nil then
 		self.UnderwaterTint:Destroy()
 		self.UnderwaterTint = nil

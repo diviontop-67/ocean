@@ -1,0 +1,136 @@
+{
+  "generator": "tools/gen_storm_sky_v6.py",
+  "generatorSha256": "5e74e6ae2178da0a50c6c469c7fba540bec0d155bb54d4552cd686f9a5ac3953",
+  "seed": 20261223,
+  "resolution": {
+    "width": 2048,
+    "height": 2048
+  },
+  "faceOrder": [
+    "Bk",
+    "Dn",
+    "Ft",
+    "Lf",
+    "Rt",
+    "Up"
+  ],
+  "files": {
+    "base": {
+      "Bk": "assets/sky_v6/StormSkyV6_Bk.png",
+      "Dn": "assets/sky_v6/StormSkyV6_Dn.png",
+      "Ft": "assets/sky_v6/StormSkyV6_Ft.png",
+      "Lf": "assets/sky_v6/StormSkyV6_Lf.png",
+      "Rt": "assets/sky_v6/StormSkyV6_Rt.png",
+      "Up": "assets/sky_v6/StormSkyV6_Up.png"
+    },
+    "flash": {
+      "Bk": "assets/sky_v6/StormSkyV6Flash_Bk.png",
+      "Dn": "assets/sky_v6/StormSkyV6Flash_Dn.png",
+      "Ft": "assets/sky_v6/StormSkyV6Flash_Ft.png",
+      "Lf": "assets/sky_v6/StormSkyV6Flash_Lf.png",
+      "Rt": "assets/sky_v6/StormSkyV6Flash_Rt.png",
+      "Up": "assets/sky_v6/StormSkyV6Flash_Up.png"
+    }
+  },
+  "assets": {
+    "base": {
+      "Bk": {
+        "file": "assets/sky_v6/StormSkyV6_Bk.png",
+        "displayName": "TempestTide_StormSkyV6_Bk",
+        "assetId": 133961409066263,
+        "rbxAssetId": "rbxassetid://133961409066263"
+      },
+      "Dn": {
+        "file": "assets/sky_v6/StormSkyV6_Dn.png",
+        "displayName": "TempestTide_StormSkyV6_Dn",
+        "assetId": 100152515762678,
+        "rbxAssetId": "rbxassetid://100152515762678"
+      },
+      "Ft": {
+        "file": "assets/sky_v6/StormSkyV6_Ft.png",
+        "displayName": "TempestTide_StormSkyV6_Ft",
+        "assetId": 73329834237324,
+        "rbxAssetId": "rbxassetid://73329834237324"
+      },
+      "Lf": {
+        "file": "assets/sky_v6/StormSkyV6_Lf.png",
+        "displayName": "TempestTide_StormSkyV6_Lf",
+        "assetId": 92634883027077,
+        "rbxAssetId": "rbxassetid://92634883027077"
+      },
+      "Rt": {
+        "file": "assets/sky_v6/StormSkyV6_Rt.png",
+        "displayName": "TempestTide_StormSkyV6_Rt",
+        "assetId": 98589834136493,
+        "rbxAssetId": "rbxassetid://98589834136493"
+      },
+      "Up": {
+        "file": "assets/sky_v6/StormSkyV6_Up.png",
+        "displayName": "TempestTide_StormSkyV6_Up",
+        "assetId": 102501837799143,
+        "rbxAssetId": "rbxassetid://102501837799143"
+      }
+    },
+    "flash": {
+      "Bk": {
+        "file": "assets/sky_v6/StormSkyV6Flash_Bk.png",
+        "displayName": "TempestTide_StormSkyV6Flash_Bk",
+        "assetId": 115233124673754,
+        "rbxAssetId": "rbxassetid://115233124673754"
+      },
+      "Dn": {
+        "file": "assets/sky_v6/StormSkyV6Flash_Dn.png",
+        "displayName": "TempestTide_StormSkyV6Flash_Dn",
+        "assetId": 101772110110173,
+        "rbxAssetId": "rbxassetid://101772110110173"
+      },
+      "Ft": {
+        "file": "assets/sky_v6/StormSkyV6Flash_Ft.png",
+        "displayName": "TempestTide_StormSkyV6Flash_Ft",
+        "assetId": 115407032628392,
+        "rbxAssetId": "rbxassetid://115407032628392"
+      },
+      "Lf": {
+        "file": "assets/sky_v6/StormSkyV6Flash_Lf.png",
+        "displayName": "TempestTide_StormSkyV6Flash_Lf",
+        "assetId": 134668036058268,
+        "rbxAssetId": "rbxassetid://134668036058268"
+      },
+      "Rt": {
+        "file": "assets/sky_v6/StormSkyV6Flash_Rt.png",
+        "displayName": "TempestTide_StormSkyV6Flash_Rt",
+        "assetId": 135894679072320,
+        "rbxAssetId": "rbxassetid://135894679072320"
+      },
+      "Up": {
+        "file": "assets/sky_v6/StormSkyV6Flash_Up.png",
+        "displayName": "TempestTide_StormSkyV6Flash_Up",
+        "assetId": 106129813542081,
+        "rbxAssetId": "rbxassetid://106129813542081"
+      }
+    }
+  },
+  "assetIds": {
+    "base": {
+      "Bk": 133961409066263,
+      "Dn": 100152515762678,
+      "Ft": 73329834237324,
+      "Lf": 92634883027077,
+      "Rt": 98589834136493,
+      "Up": 102501837799143
+    },
+    "flash": {
+      "Bk": 115233124673754,
+      "Dn": 101772110110173,
+      "Ft": 115407032628392,
+      "Lf": 134668036058268,
+      "Rt": 135894679072320,
+      "Up": 106129813542081
+    }
+  },
+  "uploadStatus": "uploaded",
+  "assetIdSource": "_asset_ids_storm_sky_v6.json",
+  "contactSheet": "assets/sky_v6/contact_sheet.png",
+  "seamReport": "assets/sky_v6/seam_report.json",
+  "panorama": "assets/sky_v6/panorama_equirect.png"
+}

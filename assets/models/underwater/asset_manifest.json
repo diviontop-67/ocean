@@ -1,0 +1,1278 @@
+{
+  "generator": "blender/underwater/build_underwater_assets.py",
+  "launcher": "tools/gen_underwater_models.py",
+  "generatedUtc": "2026-12-23T15:19:43Z",
+  "blenderVersion": "5.3.0",
+  "units": "studs",
+  "coordinateSystem": {
+    "up": "+Y",
+    "front": "-Z",
+    "handedness": "right-handed glTF"
+  },
+  "pivots": {
+    "base": "grounded on min Y = 0, XY bbox centred on origin",
+    "centre": "bbox centred on origin"
+  },
+  "categories": [
+    "reef",
+    "coral",
+    "kelp",
+    "fauna",
+    "wreck"
+  ],
+  "texturesDir": "textures",
+  "textureNote": "Procedural tiling 256px PBR maps (albedo sRGB, tangent-space normal +Y, roughness) shared by material family and embedded in each GLB.",
+  "uploadedAssetIdsAvailable": false,
+  "uploadNote": "No non-Studio upload pipeline exists in this repo (uploads go through Studio MCP open_cloud_invoke, which this generator must not call). assetId is null; upload local GLB files and fill assetId before runtime switches off local files.",
+  "logicalKeyCount": 25,
+  "fileCount": 34,
+  "assets": {
+    "Anemone_Cluster_A": {
+      "category": "coral",
+      "file": "coral/Anemone_Cluster_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 3.504,
+        "y": 2.05,
+        "z": 2.711
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "anemone"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/anemone_albedo.png"
+        ],
+        "normal": [
+          "textures/anemone_normal.png"
+        ],
+        "roughness": [
+          "textures/anemone_roughness.png"
+        ]
+      },
+      "triangles": 2640,
+      "vertices": 1410,
+      "glbBytes": 250368,
+      "sha256": "df0ff66deeec6bbf",
+      "assetId": null,
+      "lods": {
+        "0": "coral/Anemone_Cluster_A.glb"
+      }
+    },
+    "BrokenCrate_A": {
+      "category": "wreck",
+      "file": "wreck/BrokenCrate_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 3.429,
+        "y": 2.807,
+        "z": 3.761
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "crate"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/crate_albedo.png"
+        ],
+        "normal": [
+          "textures/crate_normal.png"
+        ],
+        "roughness": [
+          "textures/crate_roughness.png"
+        ]
+      },
+      "triangles": 616,
+      "vertices": 336,
+      "glbBytes": 262300,
+      "sha256": "eaa45f5fe32567bf",
+      "assetId": null,
+      "lods": {
+        "0": "wreck/BrokenCrate_A.glb"
+      }
+    },
+    "Coral_Branching_A": {
+      "category": "coral",
+      "file": "coral/Coral_Branching_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 2.808,
+        "y": 3.331,
+        "z": 2.943
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "coral_branch"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/coral_branch_albedo.png"
+        ],
+        "normal": [
+          "textures/coral_branch_normal.png"
+        ],
+        "roughness": [
+          "textures/coral_branch_roughness.png"
+        ]
+      },
+      "triangles": 968,
+      "vertices": 554,
+      "glbBytes": 299636,
+      "sha256": "5ba902d7e6121aa2",
+      "assetId": null,
+      "lods": {
+        "0": "coral/Coral_Branching_A.glb"
+      }
+    },
+    "Coral_Branching_B": {
+      "category": "coral",
+      "file": "coral/Coral_Branching_B.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 3.832,
+        "y": 3.711,
+        "z": 4.404
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "coral_branch"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/coral_branch_albedo.png"
+        ],
+        "normal": [
+          "textures/coral_branch_normal.png"
+        ],
+        "roughness": [
+          "textures/coral_branch_roughness.png"
+        ]
+      },
+      "triangles": 1256,
+      "vertices": 720,
+      "glbBytes": 313556,
+      "sha256": "66398f1b14f995e0",
+      "assetId": null,
+      "lods": {
+        "0": "coral/Coral_Branching_B.glb"
+      }
+    },
+    "Coral_Mound_A": {
+      "category": "coral",
+      "file": "coral/Coral_Mound_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 5.473,
+        "y": 3.019,
+        "z": 4.602
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "coral_mound"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/coral_mound_albedo.png"
+        ],
+        "normal": [
+          "textures/coral_mound_normal.png"
+        ],
+        "roughness": [
+          "textures/coral_mound_roughness.png"
+        ]
+      },
+      "triangles": 480,
+      "vertices": 246,
+      "glbBytes": 222800,
+      "sha256": "3a06a779a27ab4b7",
+      "assetId": null,
+      "lods": {
+        "0": "coral/Coral_Mound_A.glb"
+      }
+    },
+    "Coral_SeaFan_A": {
+      "category": "coral",
+      "file": "coral/Coral_SeaFan_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 5.142,
+        "y": 5.27,
+        "z": 0.898
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "coral_fan"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/coral_fan_albedo.png"
+        ],
+        "normal": [
+          "textures/coral_fan_normal.png"
+        ],
+        "roughness": [
+          "textures/coral_fan_roughness.png"
+        ]
+      },
+      "triangles": 1832,
+      "vertices": 1058,
+      "glbBytes": 293424,
+      "sha256": "1180dec79718df8e",
+      "assetId": null,
+      "lods": {
+        "0": "coral/Coral_SeaFan_A.glb"
+      }
+    },
+    "Crab_A": {
+      "category": "fauna",
+      "file": "fauna/Crab_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 3.183,
+        "y": 1.058,
+        "z": 2.27
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "chitin_crab",
+        "eye"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/chitin_crab_albedo.png"
+        ],
+        "normal": [
+          "textures/chitin_crab_normal.png"
+        ],
+        "roughness": [
+          "textures/chitin_crab_roughness.png"
+        ]
+      },
+      "triangles": 1484,
+      "vertices": 776,
+      "glbBytes": 244496,
+      "sha256": "e30424850f8f9d19",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Crab_A.glb"
+      }
+    },
+    "Fish_Angler_A": {
+      "category": "fauna",
+      "file": "fauna/Fish_Angler_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 1.486,
+        "y": 1.484,
+        "z": 2.306
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_angler",
+        "eye",
+        "lure"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/fish_angler_albedo.png"
+        ],
+        "normal": [
+          "textures/fish_angler_normal.png"
+        ],
+        "roughness": [
+          "textures/fish_angler_roughness.png"
+        ]
+      },
+      "triangles": 424,
+      "vertices": 236,
+      "glbBytes": 190564,
+      "sha256": "a551c13abb3afbae",
+      "assetId": null,
+      "lod1File": "fauna/Fish_Angler_A_LOD1.glb",
+      "lods": {
+        "0": "fauna/Fish_Angler_A.glb",
+        "1": "fauna/Fish_Angler_A_LOD1.glb"
+      }
+    },
+    "Fish_Angler_A_LOD1": {
+      "category": "fauna",
+      "file": "fauna/Fish_Angler_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 0.695,
+        "y": 1.153,
+        "z": 2.2
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_angler",
+        "eye",
+        "lure"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/fish_angler_albedo.png"
+        ],
+        "normal": [
+          "textures/fish_angler_normal.png"
+        ],
+        "roughness": [
+          "textures/fish_angler_roughness.png"
+        ]
+      },
+      "triangles": 104,
+      "vertices": 62,
+      "glbBytes": 175920,
+      "sha256": "f849b1814fed3af6",
+      "assetId": null,
+      "baseKey": "Fish_Angler_A",
+      "lods": {
+        "1": "fauna/Fish_Angler_A_LOD1.glb"
+      }
+    },
+    "Fish_Cod_A": {
+      "category": "fauna",
+      "file": "fauna/Fish_Cod_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 1.54,
+        "y": 1.254,
+        "z": 2.6
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_cod",
+        "eye",
+        "lure"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/fish_cod_albedo.png"
+        ],
+        "normal": [
+          "textures/fish_cod_normal.png"
+        ],
+        "roughness": [
+          "textures/fish_cod_roughness.png"
+        ]
+      },
+      "triangles": 360,
+      "vertices": 204,
+      "glbBytes": 200020,
+      "sha256": "806255f26b20e5af",
+      "assetId": null,
+      "lod1File": "fauna/Fish_Cod_A_LOD1.glb",
+      "lods": {
+        "0": "fauna/Fish_Cod_A.glb",
+        "1": "fauna/Fish_Cod_A_LOD1.glb"
+      }
+    },
+    "Fish_Cod_A_LOD1": {
+      "category": "fauna",
+      "file": "fauna/Fish_Cod_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 0.606,
+        "y": 1.254,
+        "z": 2.6
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_cod",
+        "eye",
+        "lure"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/fish_cod_albedo.png"
+        ],
+        "normal": [
+          "textures/fish_cod_normal.png"
+        ],
+        "roughness": [
+          "textures/fish_cod_roughness.png"
+        ]
+      },
+      "triangles": 120,
+      "vertices": 74,
+      "glbBytes": 190308,
+      "sha256": "dd53556426a1a733",
+      "assetId": null,
+      "baseKey": "Fish_Cod_A",
+      "lods": {
+        "1": "fauna/Fish_Cod_A_LOD1.glb"
+      }
+    },
+    "Fish_Herring_A": {
+      "category": "fauna",
+      "file": "fauna/Fish_Herring_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 0.831,
+        "y": 0.646,
+        "z": 1.6
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_herring",
+        "eye",
+        "lure"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/fish_herring_albedo.png"
+        ],
+        "normal": [
+          "textures/fish_herring_normal.png"
+        ],
+        "roughness": [
+          "textures/fish_herring_roughness.png"
+        ]
+      },
+      "triangles": 320,
+      "vertices": 178,
+      "glbBytes": 238632,
+      "sha256": "16fa62790cae0e25",
+      "assetId": null,
+      "lod1File": "fauna/Fish_Herring_A_LOD1.glb",
+      "lods": {
+        "0": "fauna/Fish_Herring_A.glb",
+        "1": "fauna/Fish_Herring_A_LOD1.glb"
+      }
+    },
+    "Fish_Herring_A_LOD1": {
+      "category": "fauna",
+      "file": "fauna/Fish_Herring_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 0.23,
+        "y": 0.646,
+        "z": 1.6
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_herring",
+        "eye",
+        "lure"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/fish_herring_albedo.png"
+        ],
+        "normal": [
+          "textures/fish_herring_normal.png"
+        ],
+        "roughness": [
+          "textures/fish_herring_roughness.png"
+        ]
+      },
+      "triangles": 104,
+      "vertices": 62,
+      "glbBytes": 229772,
+      "sha256": "f2a05b89120e1580",
+      "assetId": null,
+      "baseKey": "Fish_Herring_A",
+      "lods": {
+        "1": "fauna/Fish_Herring_A_LOD1.glb"
+      }
+    },
+    "Fish_Ling_A": {
+      "category": "fauna",
+      "file": "fauna/Fish_Ling_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 1.744,
+        "y": 1.06,
+        "z": 3.2
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_ling",
+        "eye",
+        "lure"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/fish_ling_albedo.png"
+        ],
+        "normal": [
+          "textures/fish_ling_normal.png"
+        ],
+        "roughness": [
+          "textures/fish_ling_roughness.png"
+        ]
+      },
+      "triangles": 328,
+      "vertices": 184,
+      "glbBytes": 200796,
+      "sha256": "dad42596ebbfcec4",
+      "assetId": null,
+      "lod1File": "fauna/Fish_Ling_A_LOD1.glb",
+      "lods": {
+        "0": "fauna/Fish_Ling_A.glb",
+        "1": "fauna/Fish_Ling_A_LOD1.glb"
+      }
+    },
+    "Fish_Ling_A_LOD1": {
+      "category": "fauna",
+      "file": "fauna/Fish_Ling_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 0.53,
+        "y": 1.025,
+        "z": 3.2
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_ling",
+        "eye",
+        "lure"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/fish_ling_albedo.png"
+        ],
+        "normal": [
+          "textures/fish_ling_normal.png"
+        ],
+        "roughness": [
+          "textures/fish_ling_roughness.png"
+        ]
+      },
+      "triangles": 112,
+      "vertices": 68,
+      "glbBytes": 191932,
+      "sha256": "073d8724b7ff53c8",
+      "assetId": null,
+      "baseKey": "Fish_Ling_A",
+      "lods": {
+        "1": "fauna/Fish_Ling_A_LOD1.glb"
+      }
+    },
+    "Fish_Mackerel_A": {
+      "category": "fauna",
+      "file": "fauna/Fish_Mackerel_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 0.905,
+        "y": 0.651,
+        "z": 1.8
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_mackerel",
+        "eye",
+        "lure"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/fish_mackerel_albedo.png"
+        ],
+        "normal": [
+          "textures/fish_mackerel_normal.png"
+        ],
+        "roughness": [
+          "textures/fish_mackerel_roughness.png"
+        ]
+      },
+      "triangles": 328,
+      "vertices": 184,
+      "glbBytes": 163576,
+      "sha256": "1077b60f5d9fd65d",
+      "assetId": null,
+      "lod1File": "fauna/Fish_Mackerel_A_LOD1.glb",
+      "lods": {
+        "0": "fauna/Fish_Mackerel_A.glb",
+        "1": "fauna/Fish_Mackerel_A_LOD1.glb"
+      }
+    },
+    "Fish_Mackerel_A_LOD1": {
+      "category": "fauna",
+      "file": "fauna/Fish_Mackerel_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 0.221,
+        "y": 0.651,
+        "z": 1.8
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_mackerel",
+        "eye",
+        "lure"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/fish_mackerel_albedo.png"
+        ],
+        "normal": [
+          "textures/fish_mackerel_normal.png"
+        ],
+        "roughness": [
+          "textures/fish_mackerel_roughness.png"
+        ]
+      },
+      "triangles": 112,
+      "vertices": 68,
+      "glbBytes": 154712,
+      "sha256": "aac8d2a47d7eed7b",
+      "assetId": null,
+      "baseKey": "Fish_Mackerel_A",
+      "lods": {
+        "1": "fauna/Fish_Mackerel_A_LOD1.glb"
+      }
+    },
+    "Kelp_Blade_Single": {
+      "category": "kelp",
+      "file": "kelp/Kelp_Blade_Single.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 1.154,
+        "y": 11.581,
+        "z": 0.984
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "kelp"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/kelp_albedo.png"
+        ],
+        "normal": [
+          "textures/kelp_normal.png"
+        ],
+        "roughness": [
+          "textures/kelp_roughness.png"
+        ]
+      },
+      "triangles": 172,
+      "vertices": 90,
+      "glbBytes": 136980,
+      "sha256": "cac4c24d424cd6b0",
+      "assetId": null,
+      "lods": {
+        "0": "kelp/Kelp_Blade_Single.glb"
+      }
+    },
+    "Kelp_Cluster_A": {
+      "category": "kelp",
+      "file": "kelp/Kelp_Cluster_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 3.228,
+        "y": 15.574,
+        "z": 2.987
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "kelp"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/kelp_albedo.png"
+        ],
+        "normal": [
+          "textures/kelp_normal.png"
+        ],
+        "roughness": [
+          "textures/kelp_roughness.png"
+        ]
+      },
+      "triangles": 612,
+      "vertices": 322,
+      "glbBytes": 155872,
+      "sha256": "5aa5d091202fd1e1",
+      "assetId": null,
+      "lods": {
+        "0": "kelp/Kelp_Cluster_A.glb"
+      }
+    },
+    "Kelp_Cluster_B": {
+      "category": "kelp",
+      "file": "kelp/Kelp_Cluster_B.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 4.83,
+        "y": 11.886,
+        "z": 4.599
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "kelp"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/kelp_albedo.png"
+        ],
+        "normal": [
+          "textures/kelp_normal.png"
+        ],
+        "roughness": [
+          "textures/kelp_roughness.png"
+        ]
+      },
+      "triangles": 764,
+      "vertices": 402,
+      "glbBytes": 162320,
+      "sha256": "10adfa83718b909a",
+      "assetId": null,
+      "lods": {
+        "0": "kelp/Kelp_Cluster_B.glb"
+      }
+    },
+    "Lobster_A": {
+      "category": "fauna",
+      "file": "fauna/Lobster_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 1.689,
+        "y": 0.814,
+        "z": 3.821
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "chitin_lobster",
+        "eye"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/chitin_lobster_albedo.png"
+        ],
+        "normal": [
+          "textures/chitin_lobster_normal.png"
+        ],
+        "roughness": [
+          "textures/chitin_lobster_roughness.png"
+        ]
+      },
+      "triangles": 2240,
+      "vertices": 1178,
+      "glbBytes": 258252,
+      "sha256": "ecdbff7b3f867adf",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Lobster_A.glb"
+      }
+    },
+    "ReefRock_Arch_A": {
+      "category": "reef",
+      "file": "reef/ReefRock_Arch_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 15.411,
+        "y": 10.235,
+        "z": 8.215
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "rock"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/rock_albedo.png"
+        ],
+        "normal": [
+          "textures/rock_normal.png"
+        ],
+        "roughness": [
+          "textures/rock_roughness.png"
+        ]
+      },
+      "triangles": 1200,
+      "vertices": 612,
+      "glbBytes": 417640,
+      "sha256": "70f107e5572b57b9",
+      "assetId": null,
+      "lod1File": "reef/ReefRock_Arch_A_LOD1.glb",
+      "lods": {
+        "0": "reef/ReefRock_Arch_A.glb",
+        "1": "reef/ReefRock_Arch_A_LOD1.glb"
+      }
+    },
+    "ReefRock_Arch_A_LOD1": {
+      "category": "reef",
+      "file": "reef/ReefRock_Arch_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 14.13,
+        "y": 9.855,
+        "z": 4.826
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "rock"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/rock_albedo.png"
+        ],
+        "normal": [
+          "textures/rock_normal.png"
+        ],
+        "roughness": [
+          "textures/rock_roughness.png"
+        ]
+      },
+      "triangles": 240,
+      "vertices": 126,
+      "glbBytes": 319652,
+      "sha256": "a1eb6963fc08ae0f",
+      "assetId": null,
+      "baseKey": "ReefRock_Arch_A",
+      "lods": {
+        "1": "reef/ReefRock_Arch_A_LOD1.glb"
+      }
+    },
+    "ReefRock_Boulder_A": {
+      "category": "reef",
+      "file": "reef/ReefRock_Boulder_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 8.206,
+        "y": 6.578,
+        "z": 6.836
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "rock"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/rock_albedo.png"
+        ],
+        "normal": [
+          "textures/rock_normal.png"
+        ],
+        "roughness": [
+          "textures/rock_roughness.png"
+        ]
+      },
+      "triangles": 480,
+      "vertices": 246,
+      "glbBytes": 344200,
+      "sha256": "36d330523bbe0d1e",
+      "assetId": null,
+      "lod1File": "reef/ReefRock_Boulder_A_LOD1.glb",
+      "lods": {
+        "0": "reef/ReefRock_Boulder_A.glb",
+        "1": "reef/ReefRock_Boulder_A_LOD1.glb"
+      }
+    },
+    "ReefRock_Boulder_A_LOD1": {
+      "category": "reef",
+      "file": "reef/ReefRock_Boulder_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 7.702,
+        "y": 6.418,
+        "z": 6.102
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "rock"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/rock_albedo.png"
+        ],
+        "normal": [
+          "textures/rock_normal.png"
+        ],
+        "roughness": [
+          "textures/rock_roughness.png"
+        ]
+      },
+      "triangles": 160,
+      "vertices": 84,
+      "glbBytes": 311564,
+      "sha256": "903c7ef32dae6892",
+      "assetId": null,
+      "baseKey": "ReefRock_Boulder_A",
+      "lods": {
+        "1": "reef/ReefRock_Boulder_A_LOD1.glb"
+      }
+    },
+    "ReefRock_Shelf_A": {
+      "category": "reef",
+      "file": "reef/ReefRock_Shelf_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 17.357,
+        "y": 6.099,
+        "z": 11.13
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "rock"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/rock_albedo.png"
+        ],
+        "normal": [
+          "textures/rock_normal.png"
+        ],
+        "roughness": [
+          "textures/rock_roughness.png"
+        ]
+      },
+      "triangles": 1040,
+      "vertices": 528,
+      "glbBytes": 401316,
+      "sha256": "0b722509bae3c8ed",
+      "assetId": null,
+      "lod1File": "reef/ReefRock_Shelf_A_LOD1.glb",
+      "lods": {
+        "0": "reef/ReefRock_Shelf_A.glb",
+        "1": "reef/ReefRock_Shelf_A_LOD1.glb"
+      }
+    },
+    "ReefRock_Shelf_A_LOD1": {
+      "category": "reef",
+      "file": "reef/ReefRock_Shelf_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 15.504,
+        "y": 5.628,
+        "z": 9.7
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "rock"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/rock_albedo.png"
+        ],
+        "normal": [
+          "textures/rock_normal.png"
+        ],
+        "roughness": [
+          "textures/rock_roughness.png"
+        ]
+      },
+      "triangles": 160,
+      "vertices": 84,
+      "glbBytes": 311556,
+      "sha256": "87d87152ee0f6d67",
+      "assetId": null,
+      "baseKey": "ReefRock_Shelf_A",
+      "lods": {
+        "1": "reef/ReefRock_Shelf_A_LOD1.glb"
+      }
+    },
+    "ReefRock_Shelf_B": {
+      "category": "reef",
+      "file": "reef/ReefRock_Shelf_B.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 13.393,
+        "y": 8.105,
+        "z": 14.727
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "rock"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/rock_albedo.png"
+        ],
+        "normal": [
+          "textures/rock_normal.png"
+        ],
+        "roughness": [
+          "textures/rock_roughness.png"
+        ]
+      },
+      "triangles": 800,
+      "vertices": 408,
+      "glbBytes": 376836,
+      "sha256": "5c1b1a9a8cb86029",
+      "assetId": null,
+      "lod1File": "reef/ReefRock_Shelf_B_LOD1.glb",
+      "lods": {
+        "0": "reef/ReefRock_Shelf_B.glb",
+        "1": "reef/ReefRock_Shelf_B_LOD1.glb"
+      }
+    },
+    "ReefRock_Shelf_B_LOD1": {
+      "category": "reef",
+      "file": "reef/ReefRock_Shelf_B_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 12.982,
+        "y": 6.727,
+        "z": 14.458
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "rock"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/rock_albedo.png"
+        ],
+        "normal": [
+          "textures/rock_normal.png"
+        ],
+        "roughness": [
+          "textures/rock_roughness.png"
+        ]
+      },
+      "triangles": 160,
+      "vertices": 84,
+      "glbBytes": 311556,
+      "sha256": "f116a4aac2c2edec",
+      "assetId": null,
+      "baseKey": "ReefRock_Shelf_B",
+      "lods": {
+        "1": "reef/ReefRock_Shelf_B_LOD1.glb"
+      }
+    },
+    "ShellCluster_A": {
+      "category": "coral",
+      "file": "coral/ShellCluster_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 2.575,
+        "y": 0.848,
+        "z": 2.204
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "shell",
+        "rock"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/shell_albedo.png",
+          "textures/rock_albedo.png"
+        ],
+        "normal": [
+          "textures/shell_normal.png",
+          "textures/rock_normal.png"
+        ],
+        "roughness": [
+          "textures/shell_roughness.png",
+          "textures/rock_roughness.png"
+        ]
+      },
+      "triangles": 1860,
+      "vertices": 942,
+      "glbBytes": 534876,
+      "sha256": "42afc3223f22c4f7",
+      "assetId": null,
+      "lods": {
+        "0": "coral/ShellCluster_A.glb"
+      }
+    },
+    "Sponge_TubeCluster_A": {
+      "category": "coral",
+      "file": "coral/Sponge_TubeCluster_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 3.62,
+        "y": 4.5,
+        "z": 3.73
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "sponge"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/sponge_albedo.png"
+        ],
+        "normal": [
+          "textures/sponge_normal.png"
+        ],
+        "roughness": [
+          "textures/sponge_roughness.png"
+        ]
+      },
+      "triangles": 480,
+      "vertices": 252,
+      "glbBytes": 248028,
+      "sha256": "7006cf90128ae96c",
+      "assetId": null,
+      "lods": {
+        "0": "coral/Sponge_TubeCluster_A.glb"
+      }
+    },
+    "Urchin_Cluster_A": {
+      "category": "coral",
+      "file": "coral/Urchin_Cluster_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 3.215,
+        "y": 1.687,
+        "z": 2.68
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "urchin",
+        "rock"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/urchin_albedo.png",
+          "textures/rock_albedo.png"
+        ],
+        "normal": [
+          "textures/urchin_normal.png",
+          "textures/rock_normal.png"
+        ],
+        "roughness": [
+          "textures/urchin_roughness.png",
+          "textures/rock_roughness.png"
+        ]
+      },
+      "triangles": 2192,
+      "vertices": 1218,
+      "glbBytes": 524696,
+      "sha256": "7535490e126c96b1",
+      "assetId": null,
+      "lods": {
+        "0": "coral/Urchin_Cluster_A.glb"
+      }
+    },
+    "WreckRope_A": {
+      "category": "wreck",
+      "file": "wreck/WreckRope_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 2.598,
+        "y": 0.546,
+        "z": 2.563
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "rope"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/rope_albedo.png"
+        ],
+        "normal": [
+          "textures/rope_normal.png"
+        ],
+        "roughness": [
+          "textures/rope_roughness.png"
+        ]
+      },
+      "triangles": 1248,
+      "vertices": 628,
+      "glbBytes": 211468,
+      "sha256": "dbd32d85e0e44e69",
+      "assetId": null,
+      "lods": {
+        "0": "wreck/WreckRope_A.glb"
+      }
+    },
+    "WreckTimber_A": {
+      "category": "wreck",
+      "file": "wreck/WreckTimber_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 11.077,
+        "y": 2.394,
+        "z": 5.207
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "wood"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/wood_albedo.png"
+        ],
+        "normal": [
+          "textures/wood_normal.png"
+        ],
+        "roughness": [
+          "textures/wood_roughness.png"
+        ]
+      },
+      "triangles": 764,
+      "vertices": 400,
+      "glbBytes": 259204,
+      "sha256": "302b99c0cabd4c10",
+      "assetId": null,
+      "lods": {
+        "0": "wreck/WreckTimber_A.glb"
+      }
+    }
+  }
+}

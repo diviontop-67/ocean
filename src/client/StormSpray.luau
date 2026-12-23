@@ -43,7 +43,7 @@ Options (all optional):
     getTime() -> server time seconds (default Workspace:GetServerTimeNow),
     surfaceHeightFn(x, z, t) -> surface Y (for underwater auto-detection),
     autoUnderwater = true, underwaterMargin = 0.08, underwater = false,
-    windDirection = Vector3.new(-0.88, 0, 0.47), -- horizontal, storm wind
+    windDirection = Vector3.new(0, 0, 1), -- horizontal, storm wind (+Z, StormOceanConfig.WindDirection)
     dropletTexture = rbxassetid://84982838027897, mistTexture = nil,
     maxEmitters = 8 (desktop) / 6 (mobile), totalRate = 90 / 35 cap,
     rateScale = 1, updateInterval = 0.1, topPercentile = 0.22,
@@ -72,7 +72,7 @@ local DESKTOP_ANGLES = 9
 local MOBILE_ANGLES = 7
 
 local PARK_CFRAME = CFrame.new(0, -500, 0)
-local DEFAULT_WIND = Vector3.new(-0.88, 0, 0.47)
+local DEFAULT_WIND = Vector3.new(0, 0, 1)
 
 StormSpray.DEFAULTS = {
 	rigParent = nil, -- Workspace

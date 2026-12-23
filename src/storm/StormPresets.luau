@@ -473,62 +473,65 @@ local presets: PresetsMap = {
 
 	-- Storm: oppressive dark cold blue-grey composition. Skybox-only mode:
 	-- clouds come from StormSkyConfig.SkyFaces + Atmosphere/fog (no painted
-	-- cloud cards). Lighting stays readable (ambient lift above black), the
-	-- horizon dissolves into heavy #52647A fog and Atmosphere haze, sun/stars
-	-- are off, and baseline bloom is near-invisible (flashes lift it in
-	-- StormWeather.applyEnvironment). Rain is layered near/mid/far streaks +
-	-- splashes + two mist layers; the numbers here are pre-quality-cap rates.
-	-- Lightning is irregular: mostly in-cloud sheet flashes (sheetChance 0.58)
-	-- with rarer visible bolts (minGap 9 s .. maxGap 20 s).
+	-- cloud cards). Lighting is dark but readable (near ship/waves/HUD still
+	-- visible), stronger contrast, lower exposure and darker ambient/cloud
+	-- bases; the horizon dissolves into heavy cold grey-slate fog and
+	-- Atmosphere haze, sun/stars are off, and baseline bloom is near-invisible
+	-- (strikes lift it). Rain is layered near/mid/far streaks + splashes + two
+	-- mist layers; numbers here are pre-quality-cap rates.
+	-- Lightning is irregular: regular visible cloud-to-sea strikes (3-7.5 s
+	-- main gaps in StormLightningServer) plus sheet/cloud-to-cloud flashes.
 	storm = {
 		name = "storm",
 		label = "Full Storm",
 		cloud = {
 			coverage = 0.84,
 			bands = {
-				rgb(10, 18, 29), -- #0A121D deep cold storm shadow
-				rgb(24, 36, 52), -- #182434 blue-grey base / cloud volume
-				rgb(52, 70, 92), -- #34465C slate mid-tone
-				rgb(126, 148, 170), -- #7E94AA cold silver-blue upper highlight
-				rgb(196, 211, 224), -- #C4D3E0 pale grey rims / openings
+				rgb(6, 11, 18), -- #060B12 near-black storm shadow
+				rgb(15, 24, 36), -- #0F1824 dark blue-grey base / cloud volume
+				rgb(38, 52, 70), -- #263446 slate mid-tone
+				rgb(104, 124, 146), -- #687C92 cold silver upper highlight
+				rgb(164, 180, 196), -- #A4B4C4 pale grey rims / openings
 			},
-			cardTint = rgb(204, 214, 226), -- #CCD6E2 cool grey-blue; per-card multipliers darken bases / lift rims
+			cardTint = rgb(184, 194, 206), -- #B8C2CE cool grey-blue, darker hostile deck
 			driftSpeed = 1.0,
 			breathAmplitude = 2.8,
 			breathSpeed = 0.46,
 		},
 		lighting = {
 			clockTime = 16.2, -- neutral diffuse late-afternoon storm light; no sun disc
-			brightness = 2.0,
-			exposureCompensation = -0.05,
-			ambient = rgb(66, 69, 72), -- #424548 neutral storm fill (38.10 grade)
-			outdoorAmbient = rgb(82, 84, 84), -- #525454
-			colorShiftTop = rgb(154, 156, 156), -- neutral grey sky fill
-			colorShiftBottom = rgb(42, 46, 50), -- deep grey bounce
-			environmentDiffuseScale = 0.35,
-			environmentSpecularScale = 0.55,
+			-- Dark hostile storm that stays readable against the plain open sky:
+			-- dimmer than the old bright pass, but not pitch black.
+			brightness = 1.85,
+			exposureCompensation = -0.10,
+			ambient = rgb(58, 64, 72), -- #3A4048 deep neutral storm fill
+			outdoorAmbient = rgb(78, 86, 96), -- #4E5660
+			colorShiftTop = rgb(124, 130, 138), -- #7C828A muted cold sky fill
+			colorShiftBottom = rgb(32, 38, 46), -- #20262E deep ocean bounce
+			environmentDiffuseScale = 0.34,
+			environmentSpecularScale = 0.50,
 			globalShadows = true,
 		},
 		atmosphere = {
-			-- Second-pass FullStorm profile (WeatherDirector is authoritative).
-			density = 0.13,
+			-- Cold fog/haze profile (WeatherDirector is authoritative).
+			density = 0.14,
 			offset = 0.22,
-			color = rgb(166, 169, 168),
-			decay = rgb(91, 96, 100),
+			color = rgb(132, 141, 150),
+			decay = rgb(64, 73, 84),
 			glare = 0.02,
-			haze = 0.90,
-			startDistance = 270,
+			haze = 0.95,
+			startDistance = 260,
 		},
 		bloom = {
-			intensity = 0.04, -- near-invisible baseline; lightning lifts it
+			intensity = 0.035, -- near-invisible baseline; lightning lifts it
 			size = 20,
 			threshold = 2.65,
 		},
 		colorCorrection = {
-			brightness = -0.01,
-			contrast = 0.04,
-			saturation = -0.12, -- restrained desaturated storm grade
-			tint = rgb(235, 232, 224), -- #EBE8E0 soft neutral-warm grade
+			brightness = -0.02,
+			contrast = 0.10, -- hostile contrast without crushing shadows to black
+			saturation = -0.11, -- restrained desaturated storm grade
+			tint = rgb(230, 234, 238), -- #E6EAEE cold silver-neutral grade
 		},
 		sunRays = {
 			enabled = false, -- no visible sun shafts in the storm
@@ -595,16 +598,16 @@ local presets: PresetsMap = {
 		},
 		lightning = {
 			enabled = true,
-			minGap = 9.0, -- irregular: mostly sheet flashes, rarer visible bolts
-			maxGap = 20.0,
-			sheetChance = 0.58, -- in-cloud sheet flashes reveal cloud volume
+			minGap = 3.0, -- irregular: regular visible strikes + sheet flashes
+			maxGap = 7.5,
+			sheetChance = 0.34, -- in-cloud sheet flashes between visible bolts
 			energy = 1.0,
-			sheetEnergy = 0.95,
+			sheetEnergy = 0.90,
 			branchesMin = 2,
 			branchesMax = 4,
-			boltDistanceMin = 290,
-			boltDistanceMax = 660,
-			boltAngleJitterDeg = 52,
+			boltDistanceMin = 280,
+			boltDistanceMax = 680,
+			boltAngleJitterDeg = 56,
 		},
 		ocean = {
 			tint = rgb(143, 211, 255), -- #8FD3FF
@@ -618,11 +621,39 @@ local presets: PresetsMap = {
 local defaultPreset: PresetName = "storm"
 local order: { PresetName } = { "calm", "overcast", "storm" }
 
+-- Timing/rarity data for the StormWeatherDirector squall-front prelude and
+-- rare EyeRelief calm event. Data-only; the director owns all runtime state.
+local frontTimeline = {
+	WarningEnd = 0.30, -- progress fraction: warning -> wind shift
+	WindShiftEnd = 0.72, -- progress fraction: wind shift -> arrival (storm hits)
+	DefaultDuration = 16,
+	MinDuration = 10,
+	MaxDuration = 22,
+	MinStrength = 0.75,
+	MaxStrength = 1.0,
+	DirectionJitterDeg = 24,
+	HandoffDuration = 6, -- existing Storm -> Squall transition after arrival
+}
+
+local eyeReliefTimeline = {
+	IntervalMin = 300, -- seconds between EyeRelief opportunities (rare)
+	IntervalMax = 540,
+	Rarity = 0.45, -- probability an eligible opportunity actually fires
+	Rise = 5,
+	HoldMin = 16,
+	HoldMax = 26,
+	Fall = 8,
+	MinWindSeaScale = 0.12, -- WindSea+Chop fade; LongSwell/CrossSwell preserved
+	RetrySeconds = 20, -- re-check delay when not eligible (front/Squall/transition)
+}
+
 local StormPresets = {
 	DefaultPreset = defaultPreset,
 	DefaultSeed = 314159,
 	Order = order,
 	Presets = presets,
+	Front = frontTimeline,
+	EyeRelief = eyeReliefTimeline,
 }
 
 return StormPresets

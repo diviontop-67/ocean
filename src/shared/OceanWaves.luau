@@ -66,6 +66,8 @@ API
   OceanWaves.getNormal(waveSet, x, z, t, opts?)   -> Vector3
   OceanWaves.getFlow(waveSet, x, z, t, opts?)     -> Vector3  (dP/dt, studs/s)
   OceanWaves.getSurfaceInfo(waveSet, x, z, t, opts?, out?) -> SurfaceSample
+  OceanWaves.getSurfaceState(waveSet, x, z, t, opts?, out?) -> SurfaceSample
+      (single inversion + fused evaluate producing y/normal/velocity/J/foam)
   OceanWaves.selfTest()                           -> SelfTestResult
 
   presets: "calm", "normal" (default), "stormy".
@@ -279,6 +281,7 @@ export type SurfaceSample = {
 	normal: Vector3, -- unit geometric normal, +Y up
 	tangent: Vector3, -- unit dP/dx
 	bitangent: Vector3, -- unit dP/dz
+	velocity: Vector3, -- surface particle velocity dP/dt (studs/s), timeScale applied once
 	jacobian: number, -- horizontal Jacobian J (positive => no fold/loop)
 	foamSource: number, -- 0..1 from J below foamThreshold
 	breaking: number, -- 0..1 local crest-compression / breaking estimate (= foamSource)
@@ -1122,6 +1125,7 @@ local function newSampleTable(): SurfaceSample
 		normal = Vector3.new(0.0, 1.0, 0.0),
 		tangent = Vector3.new(1.0, 0.0, 0.0),
 		bitangent = Vector3.new(0.0, 0.0, 1.0),
+		velocity = Vector3.new(0.0, 0.0, 0.0),
 		jacobian = 1.0,
 		foamSource = 0.0,
 		breaking = 0.0,
@@ -1144,8 +1148,8 @@ local function sampleSurface(
 	out: SurfaceSample?
 ): SurfaceSample
 	local cfg: OceanConfig = waveSet.config
-	local dx, dy, dz, yx, yz, xx, xz, zx, zz, _, _, _, depth =
-		evaluate(waveSet, x, z, t, true, false, false)
+	local dx, dy, dz, yx, yz, xx, xz, zx, zz, vx, vy, vz, depth =
+		evaluate(waveSet, x, z, t, true, true, false)
 
 	-- dP/dx = (x'_x, y'_x, z'_x); dP/dz = (x'_z, y'_z, z'_z).
 	-- Roblox cross product: dPdz x dPdx gives +Y for flat water.
@@ -1154,6 +1158,7 @@ local function sampleSurface(
 	local normal: Vector3 = dPdz:Cross(dPdx).Unit
 	local tangent: Vector3 = dPdx.Unit
 	local bitangent: Vector3 = dPdz.Unit
+	local velocity: Vector3 = Vector3.new(vx, vy, vz)
 	local jacobian: number = xx * zz - xz * zx
 	local foamSource: number = foamFromJacobian(jacobian, cfg)
 	local breaking: number = foamSource
@@ -1173,6 +1178,7 @@ local function sampleSurface(
 	result.normal = normal
 	result.tangent = tangent
 	result.bitangent = bitangent
+	result.velocity = velocity
 	result.jacobian = jacobian
 	result.foamSource = foamSource
 	result.breaking = breaking
@@ -1299,9 +1305,63 @@ local function getFlow(waveSet: WaveSet, x: number, z: number, t: number, opts: 
 	return Vector3.new(vx, vy, vz)
 end
 
--- Full Eulerian surface sample at world XZ.  x and z are set to the requested
--- target coordinates; baseX/baseZ hold the inverted Lagrangian coordinates;
--- residual is the horizontal error before overwriting x/z.
+-- Fused Eulerian surface state at world XZ: ONE horizontal inversion plus ONE
+-- evaluate pass requesting normal, velocity and horizontal Jacobian together.
+-- x/z are the requested world coordinates; baseX/baseZ hold the inverted
+-- Lagrangian base point; residual is the horizontal error of p + D(p) - target.
+local function getSurfaceState(
+	waveSet: WaveSet,
+	x: number,
+	z: number,
+	t: number,
+	opts: HeightOptions?,
+	out: SurfaceSample?
+): SurfaceSample
+	local cfg: OceanConfig = waveSet.config
+	local px, pz, iterations, polishUsed = invertHorizontal(waveSet, x, z, t, opts)
+	local dx, dy, dz, yx, yz, xx, xz, zx, zz, vx, vy, vz, depth =
+		evaluate(waveSet, px, pz, t, true, true, true)
+
+	-- dP/dx = (x'_x, y'_x, z'_x); dP/dz = (x'_z, y'_z, z'_z).
+	-- Roblox cross product: dPdz x dPdx gives +Y for flat water.
+	local dPdx: Vector3 = Vector3.new(xx, yx, zx)
+	local dPdz: Vector3 = Vector3.new(xz, yz, zz)
+	local normal: Vector3 = dPdz:Cross(dPdx).Unit
+	local jacobian: number = xx * zz - xz * zx
+	local foamSource: number = foamFromJacobian(jacobian, cfg)
+	local foamMask: number = math.clamp(foamSource * (cfg.foamMultiplier or 1.0), 0.0, 1.0)
+	local residualX: number = px + dx - x
+	local residualZ: number = pz + dz - z
+	local residual: number = math.sqrt(residualX * residualX + residualZ * residualZ)
+
+	local result: SurfaceSample
+	if out == nil then
+		result = ({} :: SurfaceSample)
+	else
+		result = out
+	end
+	result.baseX = px
+	result.baseZ = pz
+	result.x = x
+	result.y = dy
+	result.z = z
+	result.normal = normal
+	result.tangent = dPdx.Unit
+	result.bitangent = dPdz.Unit
+	result.velocity = Vector3.new(vx, vy, vz)
+	result.jacobian = jacobian
+	result.foamSource = foamSource
+	result.breaking = foamSource
+	result.foamMask = foamMask
+	result.depth = depth
+	result.iterations = iterations
+	result.polishIterations = polishUsed
+	result.residual = residual
+	result.heightConfidence = heightConfidenceFromResidual(residual)
+	return result
+end
+
+-- Backwards-compatible Eulerian sample: legacy inversion + sampleSurface path.
 local function getSurfaceInfo(
 	waveSet: WaveSet,
 	x: number,
@@ -1774,6 +1834,7 @@ local OceanWaves = {
 	getNormal = getNormal,
 	getFlow = getFlow,
 	getSurfaceInfo = getSurfaceInfo,
+	getSurfaceState = getSurfaceState,
 	selfTest = selfTest,
 }
 

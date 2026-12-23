@@ -1,0 +1,804 @@
+--!nonstrict
+--[[
+	UnderwaterHabitatBuilder
+	Deterministic seeded underwater habitat placement + materialisation.
+
+	Pure planning:
+	  computeLayout(opts) -> { Seed, Tier, FloorY, MeanWaterLevel, Zones, Counts, ... }
+	  Every zone places clustered props inside its radius, outside tunnel/ship/
+	  island exclusions, on the seabed when it lies in the zone depth band or on
+	  a ledge at the zone target depth otherwise.
+
+	Roblox build:
+	  build(workspace, opts) -> Model
+	  Uses uploaded manifest asset IDs when available (opts.manifest / opts.assets
+	  map / opts.loadAsset / opts.assetTemplates), cloning one loaded template per
+	  logical key. Without usable IDs it falls back to a small set of reusable
+	  low-poly procedural cluster definitions (slate rock shelves, cold-water
+	  coral, kelp blades, wreck timbers) - never per-prop random Part spam.
+	  All decorative parts are Anchored + CanCollide=false + CanTouch=false +
+	  CanQuery=false. Only up to two simple major rock shelves per zone get an
+	  invisible collision proxy.
+
+	QA attributes on the returned model: HabitatSeed, HabitatFloorY,
+	HabitatMeanWaterLevel, HabitatTier, HabitatZones, HabitatZoneCount,
+	HabitatSource, HabitatManifestFound, RockCount, CoralCount, KelpCount,
+	WreckCount, FishCount, ClusterCount, PartCount, CollisionProxyCount.
+]]
+
+local UnderwaterConfig
+do
+	local ok, mod = pcall(function()
+		if script ~= nil and script.Parent ~= nil then
+			return require(script.Parent:WaitForChild("UnderwaterConfig", 2))
+		end
+		return require("./UnderwaterConfig")
+	end)
+	if ok and type(mod) == "table" then
+		UnderwaterConfig = mod
+	else
+		UnderwaterConfig = require("./UnderwaterConfig")
+	end
+end
+
+local UnderwaterHabitatBuilder = {}
+
+local TWO_PI = math.pi * 2
+
+-- ---------------------------------------------------------------------------
+-- Deterministic RNG (32-bit LCG in exact double range)
+-- ---------------------------------------------------------------------------
+
+local function newRng(seed)
+	local state = math.floor(tonumber(seed) or 1) % 4294967296
+	if state <= 0 then
+		state = (state + 2147483647) % 4294967296
+	end
+	if state == 0 then
+		state = 1
+	end
+	return function()
+		state = (state * 1664525 + 1013904223) % 4294967296
+		return state / 4294967296
+	end
+end
+
+local function pick(rng, list)
+	if #list == 0 then
+		return nil
+	end
+	local idx = math.floor(rng() * #list) + 1
+	if idx > #list then
+		idx = #list
+	elseif idx < 1 then
+		idx = 1
+	end
+	return list[idx]
+end
+
+-- ---------------------------------------------------------------------------
+-- Pure layout planning
+-- ---------------------------------------------------------------------------
+
+local function fallbackKeys(category)
+	if category == "Wreck" then
+		return UnderwaterConfig.AssetKeys.Wreck
+	end
+	local list = UnderwaterConfig.AssetKeys[category]
+	return list or UnderwaterConfig.AssetKeys.Rocks
+end
+
+local function zoneAssetKeys(zone, category)
+	local keys = zone.AssetKeys and zone.AssetKeys[category]
+	if type(keys) == "table" and #keys > 0 then
+		return keys
+	end
+	return fallbackKeys(category)
+end
+
+local function buildJobs(zone, tier)
+	local budget = UnderwaterConfig.getZoneBudget(zone.Id, tier) or { Rock = 0, Coral = 0, Kelp = 0, Fish = 0 }
+	local jobs = {}
+	local wreckBudget = 0
+	local zoneWreck = zone.AssetKeys and zone.AssetKeys.Wreck
+	if type(zoneWreck) == "table" and #zoneWreck > 0 then
+		wreckBudget = math.min(6, math.floor(budget.Rock * 0.35 + 0.5))
+	end
+	for i = 1, budget.Rock do
+		local kind = if i <= wreckBudget then "Wreck" else "Rock"
+		table.insert(jobs, { Kind = kind, Category = kind })
+	end
+	for _ = 1, budget.Coral do
+		table.insert(jobs, { Kind = "Coral", Category = "Coral" })
+	end
+	for _ = 1, budget.Kelp do
+		table.insert(jobs, { Kind = "Kelp", Category = "Kelp" })
+	end
+	return jobs, budget
+end
+
+local function subPieceCount(kind, rng)
+	if kind == "Rock" then
+		return 1 + (if rng() < 0.35 then 1 else 0)
+	elseif kind == "Wreck" then
+		return 2 + (if rng() < 0.45 then 1 else 0)
+	elseif kind == "Coral" then
+		return 1 + (if rng() < 0.55 then 1 else 0)
+	end
+	return 2 + (if rng() < 0.45 then 1 else 0) -- Kelp
+end
+
+local function baseScale(kind, rng)
+	if kind == "Rock" then
+		return 1.0 + rng() * 0.9
+	elseif kind == "Wreck" then
+		return 0.9 + rng() * 0.5
+	elseif kind == "Coral" then
+		return 0.85 + rng() * 0.6
+	end
+	return 0.85 + rng() * 0.55
+end
+
+-- Pure deterministic layout. opts:
+--   seed (number, default 20261223), tier ("desktop"|"mobile"),
+--   floorY, meanWaterLevel, oceanConfig
+function UnderwaterHabitatBuilder.computeLayout(opts)
+	opts = opts or {}
+	local baseSeed = tonumber(opts.seed) or 20261223
+	local tier = opts.tier or UnderwaterConfig.DefaultTier
+	if tier ~= "desktop" and tier ~= "mobile" then
+		tier = UnderwaterConfig.DefaultTier
+	end
+	local floorY, floorSource = UnderwaterConfig.resolveSeafloorY(opts.oceanConfig, opts.floorY)
+	local meanWater = tonumber(opts.meanWaterLevel) or UnderwaterConfig.MeanWaterLevel
+
+	local layout = {
+		Seed = baseSeed,
+		Tier = tier,
+		FloorY = floorY,
+		FloorSource = floorSource,
+		MeanWaterLevel = meanWater,
+		Zones = {},
+		Counts = { Rock = 0, Coral = 0, Kelp = 0, Wreck = 0, Fish = 0, Clusters = 0, Props = 0, CollisionProxies = 0 },
+	}
+
+	local zoneOrder = UnderwaterConfig.ZoneOrder
+	for zoneIndex, zoneId in ipairs(zoneOrder) do
+		local zone = UnderwaterConfig.getZone(zoneId)
+		if zone ~= nil then
+			local placement = UnderwaterConfig.getZonePlacementY(zone, floorY, meanWater)
+			local rng = newRng((baseSeed % 1000003) + zone.PlacementSeed + zoneIndex * 7919)
+			local jobs, budget = buildJobs(zone, tier)
+			-- Deterministic Fisher-Yates so kinds interleave naturally.
+			for i = #jobs, 2, -1 do
+				local j = math.floor(rng() * i) + 1
+				if j > i then
+					j = i
+				end
+				jobs[i], jobs[j] = jobs[j], jobs[i]
+			end
+
+			local zoneLayout = {
+				ZoneId = zone.Id,
+				Name = zone.Name,
+				MinDepth = zone.MinDepth,
+				MaxDepth = zone.MaxDepth,
+				Depth = placement.Depth,
+				Y = placement.Y,
+				OnSeabed = placement.OnSeabed,
+				InBand = placement.InBand,
+				CenterX = zone.Center.X,
+				CenterZ = zone.Center.Z,
+				Radius = zone.Radius,
+				Seed = zone.PlacementSeed,
+				Species = zone.Species,
+				HabitatTags = zone.HabitatTags,
+				Budget = budget,
+				Props = {},
+				Clusters = {},
+				FishSpots = {},
+				Counts = { Rock = 0, Coral = 0, Kelp = 0, Wreck = 0, Fish = 0, CollisionProxies = 0 },
+			}
+
+			local centers = {}
+			local maxRadius = math.max(1, zone.Radius - 4)
+			local minSpacing = zone.MinSpacing or 6
+			local proxyBudget = 2
+			local clusterId = 0
+
+			for _, job in ipairs(jobs) do
+				local cx, cz
+				for _ = 1, 300 do
+					local r = math.sqrt(rng()) * maxRadius
+					local a = rng() * TWO_PI
+					local x = zone.Center.X + math.cos(a) * r
+					local z = zone.Center.Z + math.sin(a) * r
+					local excluded = UnderwaterConfig.isExcluded(x, z, 4)
+					if not excluded and UnderwaterConfig.isInZoneBounds(zone, x, z, 3) then
+						local okSpacing = true
+						local minSq = minSpacing * minSpacing
+						for _, c in ipairs(centers) do
+							local dx = x - c.X
+							local dz = z - c.Z
+							if dx * dx + dz * dz < minSq then
+								okSpacing = false
+								break
+							end
+						end
+						if okSpacing then
+							cx, cz = x, z
+							break
+						end
+					end
+				end
+				-- Guaranteed fill fallback: deterministic golden-angle ring search so
+				-- per-zone budgets are always met even in pathological layouts.
+				if cx == nil then
+					for attempt = 0, 127 do
+						local a = attempt * 2.399963229728653
+						local r = math.sqrt((attempt + 1) / 128) * maxRadius
+						local x = zone.Center.X + math.cos(a) * r
+						local z = zone.Center.Z + math.sin(a) * r
+						if not UnderwaterConfig.isExcluded(x, z, 4) and UnderwaterConfig.isInZoneBounds(zone, x, z, 3) then
+							cx, cz = x, z
+							break
+						end
+					end
+				end
+				if cx == nil then
+					cx = zone.Center.X + (zone.Radius * 0.5)
+					cz = zone.Center.Z
+				end
+				clusterId += 1
+				table.insert(centers, { X = cx, Z = cz })
+				local keys = zoneAssetKeys(zone, job.Category)
+				local assetKey = pick(rng, keys)
+				local scale = baseScale(job.Kind, rng)
+				local yaw = rng() * TWO_PI
+				local isMajor = job.Kind == "Rock" and proxyBudget > 0 and scale >= 1.15
+				local pieceCount = subPieceCount(job.Kind, rng)
+				local cluster = {
+					Id = clusterId,
+					ZoneId = zone.Id,
+					Kind = job.Kind,
+					AssetKey = assetKey,
+					CenterX = cx,
+					CenterZ = cz,
+					Yaw = yaw,
+					Scale = scale,
+					PieceCount = pieceCount,
+					CollisionProxy = isMajor,
+					ProxyWidth = if isMajor then 7.0 * scale else 0,
+					ProxyHeight = if isMajor then 3.4 * scale else 0,
+					ProxyDepth = if isMajor then 6.0 * scale else 0,
+				}
+				if isMajor then
+					proxyBudget -= 1
+					zoneLayout.Counts.CollisionProxies += 1
+					layout.Counts.CollisionProxies += 1
+				end
+				table.insert(zoneLayout.Clusters, cluster)
+
+				-- One layout prop per budget unit; procedural fallback clusters
+				-- reuse the pieceCount to clone their multi-part template.
+				local prop = {
+					ZoneId = zone.Id,
+					Kind = job.Kind,
+					AssetKey = assetKey,
+					Category = job.Category,
+					ClusterId = clusterId,
+					CenterX = cx,
+					CenterZ = cz,
+					X = cx,
+					Y = placement.Y,
+					Z = cz,
+					Yaw = yaw,
+					Scale = scale,
+					Piece = 1,
+					PieceCount = pieceCount,
+					IsMajor = isMajor,
+				}
+				table.insert(zoneLayout.Props, prop)
+				zoneLayout.Counts[job.Kind] = (zoneLayout.Counts[job.Kind] or 0) + 1
+				layout.Counts[job.Kind] = (layout.Counts[job.Kind] or 0) + 1
+				layout.Counts.Props += 1
+				layout.Counts.Clusters += 1
+			end
+
+			-- Deterministic fish spawn spots (server-owned fauna may consume).
+			local fishBudget = budget.Fish or 0
+			local fishRng = newRng((baseSeed % 65521) + zone.PlacementSeed * 3 + zoneIndex * 104729)
+			for i = 1, fishBudget do
+				local fx, fz
+				for _ = 1, 24 do
+					local r = math.sqrt(fishRng()) * math.max(1, zone.Radius - 8)
+					local a = fishRng() * TWO_PI
+					local x = zone.Center.X + math.cos(a) * r
+					local z = zone.Center.Z + math.sin(a) * r
+					if not UnderwaterConfig.isExcluded(x, z, 4) then
+						fx, fz = x, z
+						break
+					end
+				end
+				if fx == nil then
+					fx = zone.Center.X
+					fz = zone.Center.Z
+				end
+				local species = zone.Species[(i - 1) % #zone.Species + 1]
+				table.insert(zoneLayout.FishSpots, {
+					ZoneId = zone.Id,
+					Species = species,
+					X = fx,
+					Y = placement.Y + 4 + fishRng() * 18,
+					Z = fz,
+					Radius = 3 + fishRng() * 4,
+				})
+			end
+			zoneLayout.Counts.Fish = #zoneLayout.FishSpots
+			layout.Counts.Fish += #zoneLayout.FishSpots
+			table.insert(layout.Zones, zoneLayout)
+		end
+	end
+
+	return layout
+end
+
+-- ---------------------------------------------------------------------------
+-- Manifest resolution (pure)
+-- ---------------------------------------------------------------------------
+
+function UnderwaterHabitatBuilder.resolveAssets(opts)
+	opts = opts or {}
+	local rawManifest = opts.manifest or opts.assetManifest
+	local extra = opts.assets or opts.assetMap
+	local map = {}
+	if rawManifest ~= nil then
+		local resolved = UnderwaterConfig.resolveManifestAssets(rawManifest)
+		for key, entry in pairs(resolved.Assets) do
+			map[key] = entry
+		end
+	end
+	if type(extra) == "table" then
+		for key, value in pairs(extra) do
+			local entry = UnderwaterConfig.lookupManifestAsset({ [key] = value }, key)
+			if entry ~= nil then
+				map[key] = entry
+			end
+		end
+	end
+	local found = 0
+	for _, entry in pairs(map) do
+		if entry.AssetId ~= nil then
+			found += 1
+		end
+	end
+	return { Assets = map, Found = found, Source = if found > 0 then "manifest" else "none" }
+end
+
+-- ---------------------------------------------------------------------------
+-- Roblox materialisation
+-- ---------------------------------------------------------------------------
+
+local function makePart(props)
+	local p = Instance.new("Part")
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanTouch = false
+	p.CanQuery = false
+	p.CastShadow = false
+	p.Massless = true
+	p.TopSurface = Enum.SurfaceType.Smooth
+	p.BottomSurface = Enum.SurfaceType.Smooth
+	p.Size = props.size
+	p.Color = props.color
+	p.Material = props.material
+	p.Name = props.name or "Decor"
+	return p
+end
+
+local function setDecorPart(part)
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanTouch = false
+	part.CanQuery = false
+	part.CastShadow = false
+	part.Massless = true
+end
+
+-- RGB triplets (converted to Color3 lazily inside build so the module can be
+-- required from pure Lune tests without Roblox globals).
+local PALETTE = {
+	Rock = { { 49, 59, 66 }, { 58, 68, 74 }, { 41, 50, 57 } },
+	Coral = { { 126, 86, 78 }, { 150, 112, 92 }, { 98, 104, 116 } },
+	Kelp = { { 48, 78, 54 }, { 62, 92, 60 }, { 40, 68, 50 } },
+	Wreck = { { 58, 46, 36 }, { 72, 58, 44 }, { 44, 36, 30 } },
+}
+
+-- Reusable low-poly cluster definitions: each entry is a local part template
+-- relative to the cluster origin (base at y=0).
+local CLUSTER_DEFS = {
+	Rock = {
+		{ size = { 7.0, 3.2, 6.0 }, offset = { 0, 1.5, 0 }, tilt = { 0.06, 0, -0.05 }, colorIndex = 1 },
+		{ size = { 3.2, 2.2, 2.8 }, offset = { 2.3, 0.9, 1.4 }, tilt = { -0.08, 0.4, 0.1 }, colorIndex = 2 },
+	},
+	Wreck = {
+		{ size = { 6.4, 0.8, 0.8 }, offset = { 0, 0.55, 0 }, tilt = { 0.05, 0.2, 0.28 }, colorIndex = 1 },
+		{ size = { 4.8, 0.7, 0.7 }, offset = { 0.4, 0.75, 0.6 }, tilt = { -0.06, 0.9, -0.22 }, colorIndex = 2 },
+		{ size = { 1.0, 1.0, 1.0 }, offset = { -1.8, 0.5, -0.8 }, tilt = { 0.1, 0.5, 0.1 }, colorIndex = 3 },
+	},
+	Coral = {
+		{ size = { 1.0, 2.8, 1.0 }, offset = { 0, 1.3, 0 }, tilt = { 0.05, 0, 0.08 }, colorIndex = 1 },
+		{ size = { 0.8, 2.1, 0.8 }, offset = { 0.8, 1.0, 0.3 }, tilt = { -0.1, 0.6, 0.32 }, colorIndex = 2 },
+		{ size = { 0.9, 1.6, 0.9 }, offset = { -0.7, 0.8, -0.2 }, tilt = { 0.12, 1.3, -0.34 }, colorIndex = 3 },
+	},
+	Kelp = {
+		{ size = { 0.55, 7.5, 0.55 }, offset = { 0, 3.4, 0 }, tilt = { 0.04, 0, 0.07 }, colorIndex = 1 },
+		{ size = { 0.5, 6.0, 0.5 }, offset = { 0.65, 2.7, 0.2 }, tilt = { -0.06, 0.8, -0.12 }, colorIndex = 2 },
+		{ size = { 0.45, 5.2, 0.45 }, offset = { -0.5, 2.3, -0.3 }, tilt = { 0.08, 1.6, 0.14 }, colorIndex = 3 },
+	},
+}
+
+local function makeProceduralProtos(kind)
+	local defs = CLUSTER_DEFS[kind] or CLUSTER_DEFS.Rock
+	local palette = PALETTE[kind] or PALETTE.Rock
+	local protos = {}
+	for i, def in ipairs(defs) do
+		local isCoral = kind == "Coral"
+		local isKelp = kind == "Kelp"
+		local material = if isKelp then Enum.Material.Grass
+			elseif kind == "Wreck" then Enum.Material.Wood
+			elseif isCoral then Enum.Material.SmoothPlastic
+			else Enum.Material.Slate
+		local rgb = palette[def.colorIndex] or palette[1]
+		protos[i] = makePart({
+			size = Vector3.new(def.size[1], def.size[2], def.size[3]),
+			color = Color3.fromRGB(rgb[1], rgb[2], rgb[3]),
+			material = material,
+			name = kind .. "_Part",
+		})
+	end
+	return protos
+end
+
+-- Clone an uploaded manifest template (Model or MeshPart) once and normalise.
+local function cloneAssetTemplate(template, prop)
+	local ok, clone = pcall(function()
+		return template:Clone()
+	end)
+	if not ok or clone == nil then
+		return nil
+	end
+	local yaw = prop.Yaw
+	local target = CFrame.new(prop.X, prop.Y, prop.Z) * CFrame.Angles(0, yaw, 0)
+	if clone:IsA("Model") then
+		local scale = prop.Scale
+		pcall(function()
+			clone:ScaleTo(scale)
+		end)
+		pcall(function()
+			clone:PivotTo(target)
+		end)
+		local hasPart = false
+		for _, desc in ipairs(clone:GetDescendants()) do
+			if desc:IsA("BasePart") then
+				hasPart = true
+				setDecorPart(desc)
+			end
+		end
+		if not hasPart then
+			clone:Destroy()
+			return nil
+		end
+	elseif clone:IsA("BasePart") then
+		clone.Anchored = true
+		clone.Size = clone.Size * prop.Scale
+		clone.CFrame = target
+		setDecorPart(clone)
+	else
+		clone:Destroy()
+		return nil
+	end
+	return clone
+end
+
+local function countParts(root)
+	local n = 0
+	for _, desc in ipairs(root:GetDescendants()) do
+		if desc:IsA("BasePart") then
+			n += 1
+		end
+	end
+	if root:IsA("BasePart") then
+		n += 1
+	end
+	return n
+end
+
+function UnderwaterHabitatBuilder.build(workspace, opts)
+	opts = opts or {}
+	workspace = workspace or (game and game:GetService("Workspace"))
+	assert(workspace ~= nil, "UnderwaterHabitatBuilder.build requires a workspace")
+
+	local layout = UnderwaterHabitatBuilder.computeLayout(opts)
+	local resolved = UnderwaterHabitatBuilder.resolveAssets(opts)
+
+	local loadAsset = opts.loadAsset
+	if loadAsset == nil and (opts.insertService ~= nil or (game ~= nil and game.GetService ~= nil)) then
+		local insertService = opts.insertService
+		if insertService == nil then
+			local okSvc, svc = pcall(function()
+				return game:GetService("InsertService")
+			end)
+			if okSvc then
+				insertService = svc
+			end
+		end
+		if insertService ~= nil then
+			loadAsset = function(assetId)
+				local ok, result = pcall(function()
+					return insertService:LoadAsset(assetId)
+				end)
+				if ok and result ~= nil then
+					local child = result:FindFirstChildWhichIsA("Model", true) or result:FindFirstChildWhichIsA("MeshPart", true)
+					if child ~= nil then
+						local template = child:Clone()
+						child.Parent = nil
+						-- Parent the container to nil so it can be collected.
+						local okParent, _ = pcall(function()
+							result.Parent = nil
+						end)
+						if okParent then
+							return template
+						end
+					end
+					pcall(function()
+						result:Destroy()
+					end)
+				end
+				return nil
+			end
+		end
+	end
+
+	local assetTemplates = opts.assetTemplates or {}
+	local templateCache = {}
+	local loadedTemplates = {}
+	local templateFailed = {}
+	local protoCache = {}
+	local function getProto(kind)
+		if protoCache[kind] == nil then
+			protoCache[kind] = makeProceduralProtos(kind)
+		end
+		return protoCache[kind]
+	end
+
+	-- Load/cache one template per logical asset key.
+	local function getAssetTemplate(key)
+		if templateCache[key] ~= nil then
+			return templateCache[key]
+		end
+		if templateFailed[key] then
+			return nil
+		end
+		local direct = assetTemplates[key]
+		if direct ~= nil then
+			templateCache[key] = direct
+			return direct
+		end
+		local entry = resolved.Assets[key]
+		if entry == nil or entry.AssetId == nil then
+			templateFailed[key] = true
+			return nil
+		end
+		local template = nil
+		if type(loadAsset) == "function" then
+			local ok, result = pcall(loadAsset, entry.AssetId, key)
+			if ok then
+				template = result
+			end
+		end
+		if template == nil then
+			templateFailed[key] = true
+			return nil
+		end
+		templateCache[key] = template
+		loadedTemplates[key] = template
+		return template
+	end
+
+	local rootName = opts.name or "UnderwaterHabitats"
+	if opts.replace ~= false then
+		local existing = workspace:FindFirstChild(rootName)
+		if existing ~= nil and existing:GetAttribute("UnderwaterHabitats") == true then
+			existing:Destroy()
+		end
+	end
+	local habitat = Instance.new("Model")
+	habitat.Name = rootName
+
+	local partCount = 0
+	local assetProps = 0
+	local fallbackProps = 0
+	local proxyCount = 0
+	local zoneNames = {}
+
+	local function setAttrs(inst, attrs)
+		if inst.SetAttribute == nil then
+			return
+		end
+		for k, v in pairs(attrs) do
+			pcall(function()
+				inst:SetAttribute(k, v)
+			end)
+		end
+	end
+
+	for _, zoneLayout in ipairs(layout.Zones) do
+		table.insert(zoneNames, zoneLayout.ZoneId)
+		local zoneFolder = Instance.new("Folder")
+		zoneFolder.Name = "Zone_" .. zoneLayout.ZoneId
+		zoneFolder.Parent = habitat
+		setAttrs(zoneFolder, {
+			ZoneId = zoneLayout.ZoneId,
+			MinDepth = zoneLayout.MinDepth,
+			MaxDepth = if zoneLayout.MaxDepth == math.huge then 1000 else zoneLayout.MaxDepth,
+			Depth = zoneLayout.Depth,
+			CenterX = zoneLayout.CenterX,
+			CenterY = zoneLayout.Y,
+			CenterZ = zoneLayout.CenterZ,
+			Radius = zoneLayout.Radius,
+			Seed = zoneLayout.Seed,
+			OnSeabed = zoneLayout.OnSeabed,
+			InBand = zoneLayout.InBand,
+			Species = table.concat(zoneLayout.Species, ","),
+			HabitatTags = table.concat(zoneLayout.HabitatTags, ","),
+			FishCount = zoneLayout.Counts.Fish,
+			RockCount = zoneLayout.Counts.Rock,
+			CoralCount = zoneLayout.Counts.Coral,
+			KelpCount = zoneLayout.Counts.Kelp,
+			WreckCount = zoneLayout.Counts.Wreck,
+		})
+
+		local zoneModel = Instance.new("Model")
+		zoneModel.Name = "Props"
+		zoneModel.Parent = zoneFolder
+
+		local propIndex = 0
+		for _, prop in ipairs(zoneLayout.Props) do
+			propIndex += 1
+			local template = getAssetTemplate(prop.AssetKey)
+			local clone = nil
+			if template ~= nil then
+				clone = cloneAssetTemplate(template, prop)
+			end
+			if clone ~= nil then
+				assetProps += 1
+				clone.Name = prop.Kind .. "_" .. tostring(propIndex)
+				if clone.SetAttribute ~= nil then
+					pcall(function()
+						clone:SetAttribute("ZoneId", prop.ZoneId)
+						clone:SetAttribute("Kind", prop.Kind)
+						clone:SetAttribute("AssetKey", prop.AssetKey)
+						clone:SetAttribute("Decorative", true)
+					end)
+				end
+				clone.Parent = zoneModel
+				partCount += countParts(clone)
+			else
+				fallbackProps += 1
+				local protos = getProto(prop.Kind)
+				local defs = CLUSTER_DEFS[prop.Kind] or CLUSTER_DEFS.Rock
+				local clusterModel = Instance.new("Model")
+				clusterModel.Name = prop.Kind .. "_" .. tostring(propIndex)
+				setAttrs(clusterModel, {
+					ZoneId = prop.ZoneId,
+					Kind = prop.Kind,
+					AssetKey = prop.AssetKey,
+					Decorative = true,
+				})
+				local basePos = Vector3.new(prop.X, prop.Y, prop.Z)
+				for pieceIndex, def in ipairs(defs) do
+					if pieceIndex <= prop.PieceCount or prop.PieceCount == nil then
+						local part = protos[pieceIndex]:Clone()
+						local scale = prop.Scale
+						local off = def.offset
+						local tilt = def.tilt
+						local localCF = CFrame.new(off[1] * scale, off[2] * scale, off[3] * scale)
+							* CFrame.Angles(tilt[1], tilt[2] + pieceIndex * 0.35, tilt[3])
+						part.Size = part.Size * scale
+						part.CFrame = CFrame.new(basePos) * CFrame.Angles(0, prop.Yaw, 0) * localCF
+						setDecorPart(part)
+						part.Parent = clusterModel
+						partCount += 1
+					end
+				end
+				clusterModel.Parent = zoneModel
+			end
+		end
+
+		-- Simple collision proxies for major rock shelves only.
+		local proxyIndex = 0
+		for _, cluster in ipairs(zoneLayout.Clusters) do
+			if cluster.CollisionProxy then
+				proxyIndex += 1
+				local proxy = Instance.new("Part")
+				proxy.Name = "CollisionProxy_" .. zoneLayout.ZoneId .. "_" .. tostring(proxyIndex)
+				proxy.Anchored = true
+				proxy.Transparency = 1
+				proxy.CanCollide = true
+				proxy.CanTouch = false
+				proxy.CanQuery = true
+				proxy.CastShadow = false
+				proxy.Massless = true
+				proxy.Size = Vector3.new(cluster.ProxyWidth, cluster.ProxyHeight, cluster.ProxyDepth)
+				proxy.CFrame = CFrame.new(cluster.CenterX, zoneLayout.Y + cluster.ProxyHeight * 0.5, cluster.CenterZ)
+					* CFrame.Angles(0, cluster.Yaw, 0)
+				setAttrs(proxy, { CollisionProxy = true, ZoneId = zoneLayout.ZoneId })
+				proxy.Parent = zoneFolder
+				proxyCount += 1
+			end
+		end
+	end
+
+	-- Clean up unparented prototypes/templates we created.
+	for _, protos in pairs(protoCache) do
+		for _, proto in ipairs(protos) do
+			pcall(function()
+				proto:Destroy()
+			end)
+		end
+	end
+	for _, template in pairs(loadedTemplates) do
+		if template ~= nil then
+			pcall(function()
+				template:Destroy()
+			end)
+		end
+	end
+
+	local source
+	if assetProps == 0 then
+		source = "procedural"
+	elseif fallbackProps == 0 then
+		source = "manifest"
+	else
+		source = "mixed"
+	end
+
+	local zoneIds = table.concat(zoneNames, ",")
+	setAttrs(habitat, {
+		UnderwaterHabitats = true,
+		HabitatSeed = layout.Seed,
+		HabitatFloorY = layout.FloorY,
+		HabitatFloorSource = layout.FloorSource,
+		HabitatMeanWaterLevel = layout.MeanWaterLevel,
+		HabitatTier = layout.Tier,
+		HabitatZones = zoneIds,
+		HabitatZoneCount = #zoneNames,
+		HabitatSource = source,
+		HabitatManifestFound = resolved.Found,
+		HabitatAssetProps = assetProps,
+		HabitatFallbackProps = fallbackProps,
+		RockCount = layout.Counts.Rock,
+		CoralCount = layout.Counts.Coral,
+		KelpCount = layout.Counts.Kelp,
+		WreckCount = layout.Counts.Wreck,
+		FishCount = layout.Counts.Fish,
+		ClusterCount = layout.Counts.Clusters,
+		PartCount = partCount,
+		CollisionProxyCount = proxyCount,
+	})
+	habitat.Parent = opts.parent or workspace
+
+	if workspace.SetAttribute ~= nil then
+		pcall(function()
+			workspace:SetAttribute("UnderwaterHabitatsBuilt", true)
+			workspace:SetAttribute("UnderwaterHabitatsSource", source)
+			workspace:SetAttribute("UnderwaterHabitatsFloorY", layout.FloorY)
+		end)
+	end
+
+	return habitat
+end
+
+return UnderwaterHabitatBuilder

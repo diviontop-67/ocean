@@ -9,10 +9,17 @@ Persistent actuators (created once on the ship root):
   KeelForce         VectorForce  @ KeelForceReference (lateral resistance)
   RudderForce       VectorForce  @ RudderForceReference (aft -> yaw)
   StabilityTorque   Torque       (righting + angular damping + gentle capsize recovery)
+  YawAssistTorque   Torque       (capped low-speed steering assist, separate from rudder)
 
 Ship local axes: forward = -Z, starboard = +X, up = +Y.
 One RunService.PreSimulation connection drives all of it; no CFrame or
 velocity teleports.
+
+The aux motor (controls.AuxMotorEnabled) adds a smoothed forward/reverse drive
+on top of the sail polar.  A bidirectional, water-relative speed governor blocks
+positive forward force above MaxForwardSpeed and negative forward force below
+-MaxReverseSpeed.  Low-speed yaw assist adds a separate capped torque that
+fades out by ~7 studs/s and reverses when moving astern.
 ]]
 
 local ShipSailingController = {}
@@ -21,6 +28,14 @@ ShipSailingController.__index = ShipSailingController
 -- Sail model tuning constant (max effective apparent wind used for scaling).
 -- At 22 studs/s beam reach and default trim this gives ~2.8 studs/s^2 drive.
 ShipSailingController.SailMaxWindSpeed = 36.0
+
+-- Guarded fallbacks for controls fields that may not exist in older configs.
+ShipSailingController.DefaultMaxForwardSpeed = 32.0
+ShipSailingController.DefaultMaxReverseSpeed = 8.0
+ShipSailingController.DefaultMaxAuxMotorAccel = 2.4
+ShipSailingController.DefaultLowSpeedYawAssist = 0.6
+ShipSailingController.LowSpeedAsternFadeSpeed = 7.0
+ShipSailingController.LowSpeedAuthorityFloor = 0.18
 
 local function requireSibling(name)
 	local ok, mod = pcall(function()
@@ -98,7 +113,120 @@ local function flatten(v, fallback)
 	return f.Unit
 end
 
+local function num(v, fallback)
+	if type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge then
+		return v
+	end
+	return fallback
+end
+
 -- Pure model functions (exported for tests) -----------------------------------
+
+--- Water-relative forward speed (studs/s) for velocity `(velX, velZ)` and water
+-- current `(currentX, currentZ)` projected onto horizontal `forward`.
+-- Returns 0 if any component is missing or non-finite.
+function ShipSailingController.computeForwardSpeed(velX, velZ, currentX, currentZ, forwardX, forwardZ)
+	for i = 1, 6 do
+		local v = select(i, velX, velZ, currentX, currentZ, forwardX, forwardZ)
+		if type(v) ~= "number" or v ~= v or v == math.huge or v == -math.huge then
+			return 0
+		end
+	end
+	local s = (velX - currentX) * forwardX + (velZ - currentZ) * forwardZ
+	if s ~= s or s == math.huge or s == -math.huge then
+		return 0
+	end
+	return s
+end
+
+--- Bidirectional speed governor applied to forward acceleration (studs/s^2).
+-- Blocks positive forward force at/above MaxForwardSpeed and negative forward
+-- force at/below -MaxReverseSpeed.  `forwardSpeed` must be water-relative.
+function ShipSailingController.computeSpeedGovernor(forwardAccel, forwardSpeed, controls)
+	local accel = num(forwardAccel, 0)
+	local speed = num(forwardSpeed, 0)
+	local maxFwd = num(controls and controls.MaxForwardSpeed, ShipSailingController.DefaultMaxForwardSpeed)
+	local maxRev = math.abs(num(controls and controls.MaxReverseSpeed, ShipSailingController.DefaultMaxReverseSpeed))
+	if accel > 0 and speed >= maxFwd then
+		return 0
+	end
+	if accel < 0 and speed <= -maxRev then
+		return 0
+	end
+	return accel
+end
+
+--- Aux motor forward acceleration (studs/s^2) for smoothed `throttle`.
+-- Honors controls.AuxMotorEnabled (guarded default true); reverse throttle is
+-- scaled down by MaxReverseSpeed/MaxForwardSpeed.
+function ShipSailingController.computeAuxMotorAccel(throttle, controls)
+	local c = controls or {}
+	if c.AuxMotorEnabled == false then
+		return 0
+	end
+	local t = num(throttle, 0)
+	if t == 0 then
+		return 0
+	end
+	t = math.clamp(t, -1, 1)
+	local maxAccel = math.max(num(c.MaxAuxMotorAccel, ShipSailingController.DefaultMaxAuxMotorAccel), 0)
+	local maxFwd = math.max(num(c.MaxForwardSpeed, ShipSailingController.DefaultMaxForwardSpeed), 1e-3)
+	local maxRev = math.max(num(c.MaxReverseSpeed, ShipSailingController.DefaultMaxReverseSpeed), 0)
+	if t < 0 then
+		t *= math.clamp(maxRev / maxFwd, 0.1, 1)
+	end
+	local accel = t * maxAccel
+	if accel ~= accel then
+		return 0
+	end
+	return accel
+end
+
+--- Low-speed steering authority: 1 - clamp(|forwardSpeed|/7, 0.18, 1).
+-- ~0.82 at rest, falls to 0 by ~7 studs/s; 0 for non-finite speed.
+function ShipSailingController.computeLowSpeedAuthority(forwardSpeed, controls)
+	if type(forwardSpeed) ~= "number" or forwardSpeed ~= forwardSpeed
+		or forwardSpeed == math.huge or forwardSpeed == -math.huge then
+		return 0
+	end
+	local fade = num(controls and controls.LowSpeedYawAssistFadeSpeed, ShipSailingController.LowSpeedAsternFadeSpeed)
+	if fade <= 0 then
+		return 0
+	end
+	local ratio = math.clamp(math.abs(forwardSpeed) / fade, ShipSailingController.LowSpeedAuthorityFloor, 1)
+	return 1 - ratio
+end
+
+--- Signed low-speed yaw-assist angular acceleration about world +Y (rad/s^2).
+-- Negative = starboard turn (positive rudder ahead); flips sign when moving
+-- astern to match rudder reversal.  Magnitude is separately capped at
+-- |LowSpeedYawAssist| (default 0.6), independent of RudderMaxAccel.
+function ShipSailingController.computeYawAssist(rudderInput, forwardSpeed, controls)
+	local assist = math.abs(num(controls and controls.LowSpeedYawAssist, ShipSailingController.DefaultLowSpeedYawAssist))
+	if assist <= 0 then
+		return 0
+	end
+	local rudder = num(rudderInput, 0)
+	if rudder == 0 then
+		return 0
+	end
+	rudder = math.clamp(rudder, -1, 1)
+	local authority = ShipSailingController.computeLowSpeedAuthority(forwardSpeed, controls)
+	if authority <= 0 then
+		return 0
+	end
+	local direction = if type(forwardSpeed) == "number" and forwardSpeed < 0 then -1 else 1
+	local alpha = -rudder * direction * assist * authority
+	if alpha > assist then
+		alpha = assist
+	elseif alpha < -assist then
+		alpha = -assist
+	end
+	if alpha ~= alpha then
+		return 0
+	end
+	return alpha
+end
 
 --- Sail drive + lateral accel (studs/s^2) for apparent wind `va = wind - pointVel`.
 -- Returns driveAccel (signed along `forward`) and lateralAccel (signed along `right`).
@@ -176,9 +304,11 @@ function ShipSailingController.computeRudderAccel(rudderInput, forwardSpeed, con
 end
 
 --- Stability torque (world space) for the current up vector + angular velocity.
--- Righting = (up x +Y) * RightingAccel * mass, damping = -angVel * AngularDampingAccel * mass,
--- capped to MaxTorqueAccel * mass (or MaxTorqueAccel/CapsizeRecoveryAccel when capsized).
-function ShipSailingController.computeStabilityTorque(up, angVel, mass, stability)
+-- Righting = (up x +Y) * RightingAccel * I * sin(tilt), damping = -angVel * AngularDampingAccel * I,
+-- capped to MaxTorqueAccel * I (or max(MaxTorqueAccel, CapsizeRecoveryAccel) * I when capsized).
+-- `inertia` is the effective rotational inertia (defaults to `mass` for the pure model/tests).
+function ShipSailingController.computeStabilityTorque(up, angVel, mass, stability, inertia)
+	local I = inertia or mass
 	local yAxis = Vector3.new(0, 1, 0)
 	local upY = math.clamp(up.Y, -1, 1)
 	local thresholdRad = math.rad(stability.CapsizeThresholdDeg or 105)
@@ -202,8 +332,8 @@ function ShipSailingController.computeStabilityTorque(up, angVel, mass, stabilit
 	end
 	-- Scale righting with sin(tilt) so small heel gets a gentle correction.
 	local sinTilt = math.min(errMag, 1)
-	local torque = dir * (rightingAccel * mass * sinTilt) - angVel * (stability.AngularDampingAccel * mass)
-	local maxMag = capAccel * mass
+	local torque = dir * (rightingAccel * I * sinTilt) - angVel * (stability.AngularDampingAccel * I)
+	local maxMag = capAccel * I
 	local mag = torque.Magnitude
 	if mag > maxMag and mag > 0 then
 		torque = torque / mag * maxMag
@@ -314,6 +444,20 @@ function ShipSailingController.new(ship, opts)
 	self.stabilityTorque.Torque = Vector3.zero
 	self.stabilityTorque.Parent = root
 
+	local yawAtt = root:FindFirstChild("YawAssistAttachment")
+	if yawAtt == nil then
+		yawAtt = Instance.new("Attachment")
+		yawAtt.Name = "YawAssistAttachment"
+		yawAtt.Position = Vector3.zero
+		yawAtt.Parent = root
+	end
+	self.yawAssistTorque = Instance.new("Torque")
+	self.yawAssistTorque.Name = "YawAssistTorque"
+	self.yawAssistTorque.Attachment0 = yawAtt
+	self.yawAssistTorque.RelativeTo = Enum.ActuatorRelativeTo.World
+	self.yawAssistTorque.Torque = Vector3.zero
+	self.yawAssistTorque.Parent = root
+
 	self.stats = {
 		driveMode = "Disabled",
 		speed = 0,
@@ -333,6 +477,8 @@ function ShipSailingController.new(ship, opts)
 		brake = 0,
 		curtainDrag = false,
 		wind = Vector3.zero,
+		waterForwardSpeed = 0,
+		yawAssistTorque = Vector3.zero,
 	}
 	return self
 end
@@ -343,6 +489,7 @@ function ShipSailingController:_zeroActuators()
 	if self.keelForce ~= nil then self.keelForce.Force = Vector3.zero end
 	if self.rudderForce ~= nil then self.rudderForce.Force = Vector3.zero end
 	if self.stabilityTorque ~= nil then self.stabilityTorque.Torque = Vector3.zero end
+	if self.yawAssistTorque ~= nil then self.yawAssistTorque.Torque = Vector3.zero end
 end
 
 function ShipSailingController:_getDebugFolder(ws)
@@ -387,7 +534,7 @@ function ShipSailingController:destroy()
 	end
 	self._destroyed = true
 	self:stop()
-	for _, inst in ipairs({ self.introDriveForce, self.sailForce, self.keelForce, self.rudderForce, self.stabilityTorque }) do
+	for _, inst in ipairs({ self.introDriveForce, self.sailForce, self.keelForce, self.rudderForce, self.stabilityTorque, self.yawAssistTorque }) do
 		if inst ~= nil then
 			pcall(function()
 				inst:Destroy()
@@ -535,10 +682,16 @@ function ShipSailingController:_step(dt)
 
 	-- Smooth helm inputs.
 	local smooth = self.smooth
-	smooth.throttle = approach(smooth.throttle, self.input.Throttle, controls.ThrottleResponse, dt)
-	smooth.rudder = approach(smooth.rudder, self.input.Rudder, controls.RudderResponse, dt)
-	smooth.sailTrim = approach(smooth.sailTrim, self.input.SailTrim, controls.SailTrimResponse, dt)
-	smooth.brake = approach(smooth.brake, self.input.Brake, controls.ThrottleResponse, dt)
+	local throttleResponse = num(controls.ThrottleResponse, 2.2)
+	smooth.throttle = approach(smooth.throttle, self.input.Throttle, throttleResponse, dt)
+	smooth.rudder = approach(smooth.rudder, self.input.Rudder, num(controls.RudderResponse, 3.2), dt)
+	smooth.sailTrim = approach(smooth.sailTrim, self.input.SailTrim, num(controls.SailTrimResponse, 1.8), dt)
+	smooth.brake = approach(smooth.brake, self.input.Brake, throttleResponse, dt)
+
+	-- Water-relative forward speed at the root (used by governor + yaw assist).
+	local waterForwardSpeed = ShipSailingController.computeForwardSpeed(
+		linVel.X, linVel.Z, current.X, current.Z, forward.X, forward.Z
+	)
 
 	local mode
 	if self.introActive then
@@ -592,12 +745,11 @@ function ShipSailingController:_step(dt)
 		)
 		local accelVec = forward * driveAccel + right * latAccel
 
-		if controls.AuxMotorEnabled and math.abs(smooth.throttle) > 1e-4 then
-			local throttle = smooth.throttle
-			if throttle < 0 then
-				throttle *= math.clamp(controls.MaxReverseSpeed / math.max(controls.MaxForwardSpeed, 1), 0.1, 1)
+		if math.abs(smooth.throttle) > 1e-4 then
+			local motorAccel = ShipSailingController.computeAuxMotorAccel(smooth.throttle, controls)
+			if motorAccel ~= 0 then
+				accelVec += forward * motorAccel
 			end
-			accelVec += forward * (throttle * controls.MaxAuxMotorAccel)
 		end
 
 		if smooth.brake > 1e-4 then
@@ -605,17 +757,17 @@ function ShipSailingController:_step(dt)
 			local vh = Vector3.new(vRel.X, 0, vRel.Z)
 			local sp = vh.Magnitude
 			if sp > 0.05 then
-				accelVec -= vh / sp * (smooth.brake * controls.BrakeDecel)
+				accelVec -= vh / sp * (smooth.brake * num(controls.BrakeDecel, 3.2))
 			end
 		end
 
-		-- Forward speed governor as a hard cap on positive forward force.
-		local maxFwd = controls.MaxForwardSpeed
-		if forwardSpeed > maxFwd then
-			local fwdAccel = accelVec.X * forward.X + accelVec.Z * forward.Z
-			if fwdAccel > 0 then
-				accelVec -= forward * fwdAccel
-			end
+		-- Bidirectional water-relative speed governor: block positive forward
+		-- force above MaxForwardSpeed and negative forward force below
+		-- -MaxReverseSpeed (sail, motor and brake combined).
+		local fwdAccel = accelVec.X * forward.X + accelVec.Z * forward.Z
+		local governedFwdAccel = ShipSailingController.computeSpeedGovernor(fwdAccel, waterForwardSpeed, controls)
+		if governedFwdAccel ~= fwdAccel then
+			accelVec -= forward * (fwdAccel - governedFwdAccel)
 		end
 
 		sailForceVec = accelVec * mass
@@ -662,7 +814,24 @@ function ShipSailingController:_step(dt)
 		self.rudderForce.Force = rudderForceVec
 	end
 
-	local torque, capsizedNow = ShipSailingController.computeStabilityTorque(up, angVel, mass, self.stability)
+	-- Stability torque: compute the desired angular acceleration (mass = 1 gives
+	-- rad/s^2 directly with the existing MaxTorqueAccel cap) and convert it to a
+	-- torque with the real rigid-body inertia of the mass-carrying ShipRoot
+	-- (mass is concentrated in the root; welded visuals are Massless). Roll has a
+	-- much smaller inertia than pitch, so a single scalar inertia whipsaws roll.
+	local alpha, capsizedNow = ShipSailingController.computeStabilityTorque(up, angVel, 1, self.stability)
+	local torque = Vector3.zero
+	local inertiaX, inertiaY, inertiaZ = mass, mass, mass
+	local rootSize = root.Size
+	if rootSize ~= nil and rootSize.X > 0 and rootSize.Y > 0 and rootSize.Z > 0 then
+		inertiaX = mass * (rootSize.Y * rootSize.Y + rootSize.Z * rootSize.Z) / 12
+		inertiaY = mass * (rootSize.X * rootSize.X + rootSize.Z * rootSize.Z) / 12
+		inertiaZ = mass * (rootSize.X * rootSize.X + rootSize.Y * rootSize.Y) / 12
+		local localAlpha = cf:VectorToObjectSpace(alpha)
+		torque = cf:VectorToWorldSpace(Vector3.new(localAlpha.X * inertiaX, localAlpha.Y * inertiaY, localAlpha.Z * inertiaZ))
+	else
+		torque = alpha * mass
+	end
 	if capsizedNow and not self._capsized then
 		self._capsized = true
 	elseif not capsizedNow and up.Y > math.cos(math.rad(self.stability.CapsizeExitDeg or 45)) then
@@ -672,10 +841,23 @@ function ShipSailingController:_step(dt)
 		self.stabilityTorque.Torque = torque
 	end
 
+	-- Low-speed yaw assist: separate capped torque (independent of the rudder
+	-- force), authority from water-relative forward speed, reverses astern.
+	local yawAssistTorqueVec = Vector3.zero
+	if mode == "Sailing" then
+		local yawAssistAlpha = ShipSailingController.computeYawAssist(smooth.rudder, waterForwardSpeed, controls)
+		if yawAssistAlpha ~= 0 then
+			yawAssistTorqueVec = cf:VectorToWorldSpace(Vector3.new(0, yawAssistAlpha * inertiaY, 0))
+		end
+	end
+	if self.yawAssistTorque ~= nil then
+		self.yawAssistTorque.Torque = yawAssistTorqueVec
+	end
+
 	-- Stats ------------------------------------------------------------------
 	local vRelCoM = linVel - current
 	local speedThroughWater = math.sqrt(vRelCoM.X * vRelCoM.X + vRelCoM.Z * vRelCoM.Z)
-	local heelDeg = math.deg(math.atan2(up:Dot(cf.RightVector), math.max(up.Y, 1e-4)))
+	local heelDeg = math.deg(math.atan2(Vector3.new(0, 1, 0):Dot(cf.RightVector), up.Y))
 	local pitchDeg = math.deg(math.asin(math.clamp(cf.LookVector.Y, -1, 1)))
 	local tiltDeg = math.deg(math.acos(math.clamp(up.Y, -1, 1)))
 	local warnDeg = self.stability.HeelWarnDeg or 16
@@ -701,6 +883,8 @@ function ShipSailingController:_step(dt)
 	stats.brake = smooth.brake
 	stats.curtainDrag = curtainActive
 	stats.wind = wind
+	stats.waterForwardSpeed = waterForwardSpeed
+	stats.yawAssistTorque = yawAssistTorqueVec
 
 	self._publishAccum += dt
 	if self._publishAccum >= (self.config.Buoyancy.StatsPublishInterval or 0.1) then
@@ -722,6 +906,8 @@ function ShipSailingController:_step(dt)
 			folder:SetAttribute("ShipRudder", stats.rudder)
 			folder:SetAttribute("ShipSailTrim", stats.sailTrim)
 			folder:SetAttribute("ShipBrake", stats.brake)
+			folder:SetAttribute("ShipWaterForwardSpeed", stats.waterForwardSpeed)
+			folder:SetAttribute("ShipYawAssistTorque", stats.yawAssistTorque)
 		end
 	end
 end

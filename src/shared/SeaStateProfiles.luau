@@ -7,16 +7,22 @@ layer multipliers against the calibrated VeryRough baseline.  HsMinMeters /
 HsMaxMeters are Douglas reference bands (metadata); SteepnessBudget is the
 global Gerstner foldover guard sum(Q*k*A) and MaxComponentSteepness is the
 per-component guard for the current state.
+
+The Small / Moderate / VeryHuge / Phenomenal layer multipliers were tuned so
+the non-packet persistent background Hs (StormWaveSet.baseHs, anchored to the
+VeryRough band midpoint) lands inside every declared Douglas band; VeryRough /
+Rough / Huge keep the original guide multipliers so the calibrated playable
+baseline and foldover budgets are unchanged.
 ]]
 
 local SeaStateProfiles = {
 	Small = {
 		HsMinMeters = 0.5,
 		HsMaxMeters = 1.25,
-		LongSwell = 0.35,
-		CrossSwell = 0.12,
-		WindSea = 0.18,
-		Chop = 0.12,
+		LongSwell = 0.19,
+		CrossSwell = 0.065,
+		WindSea = 0.10,
+		Chop = 0.065,
 		Foam = 0.25,
 		BreakThreshold = 0.92,
 		WindMultiplier = 0.35,
@@ -27,10 +33,10 @@ local SeaStateProfiles = {
 	Moderate = {
 		HsMinMeters = 1.25,
 		HsMaxMeters = 2.5,
-		LongSwell = 0.60,
-		CrossSwell = 0.24,
-		WindSea = 0.34,
-		Chop = 0.18,
+		LongSwell = 0.36,
+		CrossSwell = 0.14,
+		WindSea = 0.20,
+		Chop = 0.11,
 		Foam = 0.45,
 		BreakThreshold = 0.86,
 		WindMultiplier = 0.55,
@@ -83,10 +89,10 @@ local SeaStateProfiles = {
 	VeryHuge = {
 		HsMinMeters = 9.0,
 		HsMaxMeters = 14.0,
-		LongSwell = 1.45,
-		CrossSwell = 0.72,
-		WindSea = 0.95,
-		Chop = 0.36,
+		LongSwell = 1.99,
+		CrossSwell = 0.99,
+		WindSea = 1.30,
+		Chop = 0.49,
 		Foam = 1.65,
 		BreakThreshold = 0.64,
 		WindMultiplier = 1.18,
@@ -97,10 +103,10 @@ local SeaStateProfiles = {
 	Phenomenal = {
 		HsMinMeters = 14.0,
 		HsMaxMeters = 18.0,
-		LongSwell = 1.65,
-		CrossSwell = 0.82,
-		WindSea = 1.05,
-		Chop = 0.40,
+		LongSwell = 2.94,
+		CrossSwell = 1.46,
+		WindSea = 1.87,
+		Chop = 0.71,
 		Foam = 2.00,
 		BreakThreshold = 0.60,
 		WindMultiplier = 1.30,

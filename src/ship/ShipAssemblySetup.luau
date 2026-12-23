@@ -20,14 +20,27 @@ local ShipAssemblySetup = {}
 local GROUPS = {
 	ShipVisual = "ShipVisual",
 	ShipCollision = "ShipCollision",
+	ShipDeck = "ShipDeck",
+	ShipRail = "ShipRail",
 	Crew = "Crew",
+	CrewSeated = "CrewSeated",
 	TunnelCollision = "TunnelCollision",
 	WaterfallVFX = "WaterfallVFX",
 	Decorative = "Decorative",
 }
 ShipAssemblySetup.CollisionGroups = GROUPS
 
-local ALL_GROUPS = { "ShipVisual", "ShipCollision", "Crew", "TunnelCollision", "WaterfallVFX", "Decorative" }
+local ALL_GROUPS = {
+	"ShipVisual",
+	"ShipCollision",
+	"ShipDeck",
+	"ShipRail",
+	"Crew",
+	"CrewSeated",
+	"TunnelCollision",
+	"WaterfallVFX",
+	"Decorative",
+}
 
 local PROBE_ORDER = {
 	"BowPort",
@@ -56,6 +69,106 @@ local PROBE_SPEC = {
 }
 ShipAssemblySetup.PROBE_ORDER = PROBE_ORDER
 ShipAssemblySetup.PROBE_SPEC = PROBE_SPEC
+
+-- Waterline / ballast constants (mirror ShipConfig.Ship + ShipConfig.Buoyancy).
+-- Pure helpers below are exported so Lune tests can validate the layout without
+-- constructing Instances.
+local DEFAULT_PROBE_PLANE_Y = -4.0
+local DEFAULT_TARGET_PROBE_DEPTH = 2.25
+local DEFAULT_WATERLINE_LOCAL_Y = -1.75
+local DEFAULT_MAX_SUBMERGENCE_MULTIPLIER = 1.7
+local HULL_WATERLINE_RATIO = 0.04375 -- 40 stud height -> -1.75 underslung waterline
+
+ShipAssemblySetup.DEFAULTS = {
+	ProbePlaneY = DEFAULT_PROBE_PLANE_Y,
+	TargetProbeDepth = DEFAULT_TARGET_PROBE_DEPTH,
+	WaterlineLocalY = DEFAULT_WATERLINE_LOCAL_Y,
+	MaxSubmergenceMultiplier = DEFAULT_MAX_SUBMERGENCE_MULTIPLIER,
+}
+
+ShipAssemblySetup.BALLAST_SPEC = {
+	Name = "PhysicalKeelBallast",
+	Density = 2.0,
+	LocalY = -5.0,
+	SizeY = 1.5,
+	SizeXBeam = 0.22,
+	SizeZLength = 0.48,
+	Massless = false,
+}
+
+local function finiteNumber(v)
+	return type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge
+end
+
+--- Resolve probe plane local Y from an explicit marker Y or dims.ProbePlaneY.
+-- Never derived from TargetProbeDepth.
+function ShipAssemblySetup.resolveProbePlaneY(dims, markerY)
+	if finiteNumber(markerY) then
+		return markerY
+	end
+	if dims ~= nil and finiteNumber(dims.ProbePlaneY) then
+		return dims.ProbePlaneY
+	end
+	return DEFAULT_PROBE_PLANE_Y
+end
+
+--- Measured hull waterline local Y fallback when no ShipWaterline marker exists.
+function ShipAssemblySetup.measureHullWaterlineLocalY(height)
+	local h = if finiteNumber(height) and height > 0 then height else 40
+	return -math.clamp(h * HULL_WATERLINE_RATIO, 0.5, 6.0)
+end
+
+--- Resolve the waterline local Y: explicit attachment > dims.WaterlineLocalY > measured hull.
+function ShipAssemblySetup.resolveWaterlineLocalY(probeY, dims, attachmentY, height)
+	local wy = nil
+	if finiteNumber(attachmentY) then
+		wy = attachmentY
+	elseif dims ~= nil and finiteNumber(dims.WaterlineLocalY) then
+		wy = dims.WaterlineLocalY
+	else
+		wy = ShipAssemblySetup.measureHullWaterlineLocalY(height or (dims and dims.Height))
+	end
+	if finiteNumber(probeY) and wy <= probeY + 0.01 then
+		local fallback = if dims ~= nil and finiteNumber(dims.TargetProbeDepth) and dims.TargetProbeDepth > 0
+			then dims.TargetProbeDepth else DEFAULT_TARGET_PROBE_DEPTH
+		wy = probeY + fallback
+	end
+	return wy
+end
+
+--- Target probe depth = waterline local Y - probe plane local Y.
+function ShipAssemblySetup.resolveTargetProbeDepth(probeY, waterlineLocalY)
+	local depth = (waterlineLocalY or DEFAULT_WATERLINE_LOCAL_Y) - (probeY or DEFAULT_PROBE_PLANE_Y)
+	if not finiteNumber(depth) or depth <= 0 then
+		return DEFAULT_TARGET_PROBE_DEPTH
+	end
+	return depth
+end
+
+--- Max probe submergence cap from target probe depth.
+function ShipAssemblySetup.resolveMaxSubmergence(targetProbeDepth)
+	local depth = if finiteNumber(targetProbeDepth) and targetProbeDepth > 0 then targetProbeDepth else DEFAULT_TARGET_PROBE_DEPTH
+	return depth * DEFAULT_MAX_SUBMERGENCE_MULTIPLIER
+end
+
+--- Pure ballast geometry/density descriptor for a dims table.
+function ShipAssemblySetup.computeBallast(dims)
+	local d = dims or {}
+	local beam = if finiteNumber(d.Beam) and d.Beam > 0 then d.Beam else 18
+	local length = if finiteNumber(d.Length) and d.Length > 0 then d.Length else 56
+	local spec = ShipAssemblySetup.BALLAST_SPEC
+	local size = Vector3.new(beam * spec.SizeXBeam, spec.SizeY, length * spec.SizeZLength)
+	local volume = size.X * size.Y * size.Z
+	return {
+		name = spec.Name,
+		size = size,
+		localPosition = Vector3.new(0, spec.LocalY, 0),
+		density = spec.Density,
+		massless = spec.Massless,
+		volume = volume,
+		mass = volume * spec.Density,
+	}
+end
 
 local PALETTE = {
 	Hull = Color3.fromRGB(92, 58, 35),
@@ -154,22 +267,50 @@ function ShipAssemblySetup.ensureCollisionGroups()
 		end
 		setPair(g, "Default", false)
 	end
-	-- ShipCollision collides hulls, tunnel walls and crew (and solid world).
+	-- ShipCollision collides hulls, tunnel walls and solid world. Crew members are
+	-- seated/welded onto the ship; if their colliders collided with the hull
+	-- proxies every wave pitch crushed the character into the deck and exploded
+	-- the rigid body, so Crew vs ShipCollision must be non-collidable.
 	setPair("ShipCollision", "ShipCollision", true)
 	setPair("ShipCollision", "TunnelCollision", true)
-	setPair("ShipCollision", "Crew", true)
+	setPair("ShipCollision", "Crew", false)
 	setPair("ShipCollision", "Default", true)
 	setPair("ShipCollision", "ShipVisual", false)
 	setPair("ShipCollision", "WaterfallVFX", false)
 	setPair("ShipCollision", "Decorative", false)
-	-- Crew collides crew / ship / tunnel / world.
+	-- Crew collides crew / tunnel / world (never its own ship hull).
 	setPair("Crew", "Crew", true)
-	setPair("Crew", "ShipCollision", true)
+	setPair("Crew", "ShipCollision", false)
 	setPair("Crew", "TunnelCollision", true)
 	setPair("Crew", "Default", true)
 	setPair("Crew", "ShipVisual", false)
 	setPair("Crew", "WaterfallVFX", false)
 	setPair("Crew", "Decorative", false)
+	-- ShipDeck: invisible walkable deck slabs. Walking Crew stand on these; hull
+	-- proxies and seated (CrewSeated) characters never touch them.
+	setPair("ShipDeck", "ShipDeck", true)
+	setPair("ShipDeck", "Crew", true)
+	setPair("ShipDeck", "CrewSeated", false)
+	setPair("ShipDeck", "ShipCollision", false)
+	setPair("ShipDeck", "ShipRail", false)
+	setPair("ShipDeck", "ShipVisual", false)
+	setPair("ShipDeck", "WaterfallVFX", false)
+	setPair("ShipDeck", "Decorative", false)
+	setPair("ShipDeck", "TunnelCollision", true)
+	setPair("ShipDeck", "Default", true)
+	-- ShipRail: invisible bulwarks/rails that only block walking Crew so nobody is
+	-- washed off the deck; no effect on hull physics, world or tunnel collision.
+	for _, other in ipairs(ALL_GROUPS) do
+		setPair("ShipRail", other, false)
+	end
+	setPair("ShipRail", "Crew", true)
+	setPair("ShipRail", "Default", false)
+	-- CrewSeated: sitting characters are welded to their Seat and must not
+	-- collide with anything (prevents crush impulses on the rigid ship body).
+	for _, other in ipairs(ALL_GROUPS) do
+		setPair("CrewSeated", other, false)
+	end
+	setPair("CrewSeated", "Default", false)
 	-- Tunnel collision group pairs.
 	setPair("TunnelCollision", "TunnelCollision", true)
 	setPair("TunnelCollision", "Default", true)
@@ -438,14 +579,15 @@ local function buildPlaceholderVisual(root, baseCF, visual, dims)
 end
 
 -- Collision proxy, probes, refs, seats -----------------------------------------
-local function buildCollisionProxy(root, baseCF, collision, dims)
+local function buildCollisionProxy(root, baseCF, collision, dims, isPlaceholder)
 	local L = dims.Length
 	local B = dims.Beam
 	local deckY = dims.DeckY
 	local halfL = L * 0.5
+	local halfB = B * 0.5
 	local group = GROUPS.ShipCollision
 
-	local function proxy(name, className, size, offsetCF)
+	local function proxy(name, className, size, offsetCF, groupName)
 		local p = Instance.new(className)
 		p.Name = name
 		p.Size = size
@@ -460,7 +602,7 @@ local function buildCollisionProxy(root, baseCF, collision, dims)
 		p.CanTouch = true
 		p.CanQuery = false
 		pcall(function()
-			p.CollisionGroup = group
+			p.CollisionGroup = groupName or group
 		end)
 		p.Color = Color3.fromRGB(255, 0, 200)
 		p.Material = Enum.Material.SmoothPlastic
@@ -476,7 +618,107 @@ local function buildCollisionProxy(root, baseCF, collision, dims)
 	proxy("SternWedge", "WedgePart", Vector3.new(B * 0.76, hullH, L * 0.215),
 		CFrame.new(0, hullY, halfL * 0.8) * CFrame.Angles(0, math.rad(180), 0))
 	proxy("KeelBallast", "Part", Vector3.new(B * 0.5, 2.0, L * 0.62), CFrame.new(0, -(dims.TargetDraft * 1.2), 0))
-	proxy("DeckWalk", "Part", Vector3.new(B * 0.86, 0.5, L * 0.82), CFrame.new(0, deckY, 1.0))
+
+	-- Walkable deck ------------------------------------------------------------
+	-- Invisible walkable slabs (group ShipDeck) let walking Crew stand on the
+	-- ship while seated Crew (CrewSeated) still ignores them completely.
+	local deckWidth = B * 0.86
+	local walkLength = L * 0.82
+	local deckTop = deckY + 0.25
+	proxy("DeckWalk", "Part", Vector3.new(deckWidth, 0.5, walkLength), CFrame.new(0, deckY, 1.0), GROUPS.ShipDeck)
+
+	-- Low invisible rails on deck edges so walking crew cannot step off the ship.
+	-- Group ShipRail only collides with walking Crew.
+	local railHeight = 5.5
+	local railThick = 0.6
+	local railY = deckTop + railHeight * 0.5
+	local mainZMin = 1.0 - walkLength * 0.5
+	local mainZMax = 1.0 + walkLength * 0.5
+	local sternFrontZ = if isPlaceholder then halfL - 10.7 else mainZMax
+	local sideRailZMin = mainZMin + 0.4
+	local sideRailZMax = math.min(sternFrontZ, mainZMax)
+	local sideRailLen = math.max(sideRailZMax - sideRailZMin, 1)
+	local sideRailZ = (sideRailZMin + sideRailZMax) * 0.5
+	local sideRailX = deckWidth * 0.5 - 0.3
+	proxy("DeckRailPort", "Part", Vector3.new(railThick, railHeight, sideRailLen),
+		CFrame.new(-sideRailX, railY, sideRailZ), GROUPS.ShipRail)
+	proxy("DeckRailStarboard", "Part", Vector3.new(railThick, railHeight, sideRailLen),
+		CFrame.new(sideRailX, railY, sideRailZ), GROUPS.ShipRail)
+	proxy("DeckRailBow", "Part", Vector3.new(deckWidth, railHeight, railThick),
+		CFrame.new(0, railY, mainZMin + 0.3), GROUPS.ShipRail)
+
+	if isPlaceholder then
+		-- Raised stern castle deck (matches visual SternCastleDeck at y=5.27).
+		local sternTop = 5.445
+		proxy("SternCastleDeckWalk", "Part", Vector3.new(halfB * 1.62, 0.5, 10.4),
+			CFrame.new(0, sternTop - 0.25, halfL - 5.5), GROUPS.ShipDeck)
+
+		-- Walkable ramp from main deck up to the stern castle front edge.
+		local rampRun = 1.8
+		local rise = sternTop - deckTop
+		local rampLen = math.sqrt(rampRun * rampRun + rise * rise)
+		local rampAngle = math.atan2(rise, rampRun)
+		local rampStartZ = (halfL - 10.7) - rampRun
+		local rampEndZ = halfL - 10.7
+		local rampMidZ = (rampStartZ + rampEndZ) * 0.5
+		local rampMidY = (deckTop + sternTop) * 0.5
+		local rampNormal = Vector3.new(0, rampRun / rampLen, -rise / rampLen)
+		local rampThick = 0.6
+		local rampCF = CFrame.new(Vector3.new(0, rampMidY, rampMidZ) - rampNormal * (rampThick * 0.5))
+			* CFrame.Angles(-rampAngle, 0, 0)
+		proxy("SternDeckRamp", "Part", Vector3.new(3.6, rampThick, rampLen + 0.3), rampCF, GROUPS.ShipDeck)
+
+		-- Stern castle rails (sides + back + front sides leaving the ramp gap).
+		local castleHalfW = halfB * 1.62 * 0.5 - 0.35
+		local castleZ = halfL - 5.5
+		local castleRailY = sternTop + railHeight * 0.5
+		proxy("SternCastleRailPort", "Part", Vector3.new(railThick, railHeight, 10.4),
+			CFrame.new(-castleHalfW, castleRailY, castleZ), GROUPS.ShipRail)
+		proxy("SternCastleRailStarboard", "Part", Vector3.new(railThick, railHeight, 10.4),
+			CFrame.new(castleHalfW, castleRailY, castleZ), GROUPS.ShipRail)
+		proxy("SternCastleRailBack", "Part", Vector3.new(halfB * 1.62, railHeight, railThick),
+			CFrame.new(0, castleRailY, halfL - 0.4), GROUPS.ShipRail)
+		local frontRailW = castleHalfW - 1.9
+		if frontRailW > 0.5 then
+			local frontRailX = 1.9 + frontRailW * 0.5
+			local frontRailZ = (halfL - 10.7) + 0.35
+			proxy("SternCastleFrontRailPort", "Part", Vector3.new(frontRailW, railHeight, railThick),
+				CFrame.new(-frontRailX, castleRailY, frontRailZ), GROUPS.ShipRail)
+			proxy("SternCastleFrontRailStarboard", "Part", Vector3.new(frontRailW, railHeight, railThick),
+				CFrame.new(frontRailX, castleRailY, frontRailZ), GROUPS.ShipRail)
+		end
+	end
+end
+
+-- Massful physical keel ballast (welded to ShipRoot, not in Visual/CollisionProxy).
+-- Keeps the centre of mass low and adds real mass to AssemblyMass so the ship is
+-- less tender and the buoyancy calibration sees the final measured mass.
+local function buildPhysicalKeelBallast(shipModel, root, baseCF, dims)
+	local info = ShipAssemblySetup.computeBallast(dims)
+	local ballast = Instance.new("Part")
+	ballast.Name = info.name
+	ballast.Size = info.size
+	ballast.CFrame = baseCF * CFrame.new(info.localPosition)
+	ballast.Transparency = 1
+	ballast.Anchored = false
+	ballast.Massless = false
+	ballast.CanCollide = false
+	ballast.CanTouch = false
+	ballast.CanQuery = false
+	ballast.CastShadow = false
+	ballast.TopSurface = Enum.SurfaceType.Smooth
+	ballast.BottomSurface = Enum.SurfaceType.Smooth
+	ballast.Color = Color3.fromRGB(30, 32, 36)
+	ballast.Material = Enum.Material.Metal
+	ballast.CollisionGroup = GROUPS.ShipVisual
+	pcall(function()
+		ballast.CustomPhysicalProperties = PhysicalProperties.new(info.density, 0.35, 0.15, 1, 1)
+	end)
+	ballast.Parent = shipModel
+	addWeld(root, ballast)
+	ballast:SetAttribute("BallastDensity", info.density)
+	ballast:SetAttribute("BallastMassless", info.massless)
+	return ballast
 end
 
 local function buildAttachments(root, dims)
@@ -485,9 +727,18 @@ local function buildAttachments(root, dims)
 	local H = dims.Height
 	local halfL = L * 0.5
 	local halfB = B * 0.5
-	local probeY = -dims.TargetDraft * 1.143
-	local maxSub = dims.TargetDraft * 1.7
+	local probeY = ShipAssemblySetup.resolveProbePlaneY(dims)
+	local waterlineY = ShipAssemblySetup.resolveWaterlineLocalY(probeY, dims, nil, H)
+	-- Keep resolved values on dims so attributes / handles stay consistent.
+	dims.ProbePlaneY = probeY
+	dims.WaterlineLocalY = waterlineY
+	dims.TargetProbeDepth = ShipAssemblySetup.resolveTargetProbeDepth(probeY, waterlineY)
+	local maxSub = ShipAssemblySetup.resolveMaxSubmergence(dims.TargetProbeDepth)
 	local dragScale = math.clamp((B * L) / (56 * 18), 0.5, 2.0)
+
+	-- Explicit probe-plane + waterline markers on the root (world-readable).
+	makeAttachment(root, "BuoyancyProbePlane", Vector3.new(0, probeY, 0))
+	local waterlineAtt = makeAttachment(root, "ShipWaterline", Vector3.new(0, waterlineY, 0))
 
 	local probesFolder = Instance.new("Folder")
 	probesFolder.Name = "BuoyancyPoints"
@@ -535,6 +786,8 @@ local function buildAttachments(root, dims)
 		KeelForceReference = ref("KeelForceReference", Vector3.new(0, probeY * 1.25, 0)),
 		SailForceReference = ref("SailForceReference", Vector3.new(0, H * 0.6, 0)),
 		ThrustAttachment = ref("ThrustAttachment", Vector3.new(0, probeY * 0.25, 0)),
+		BuoyancyProbePlane = root:FindFirstChild("BuoyancyProbePlane"),
+		ShipWaterline = waterlineAtt,
 	}
 	return probes, probesByName, refs, bowRef, sternRef
 end
@@ -563,7 +816,9 @@ local function buildSeats(root, baseCF, parent, dims)
 		seat.Anchored = false
 		seat.Massless = true
 		seat.CanCollide = false
-		seat.CanTouch = true
+		-- CanTouch=false: a walking character touching the seat must NOT be
+		-- auto-seated; seating only happens via Seat:Sit() (join/respawn/prompt).
+		seat.CanTouch = false
 		seat.CanQuery = false
 		seat.Transparency = 0.35
 		seat.Color = Color3.fromRGB(104, 76, 48)
@@ -585,6 +840,10 @@ local function applyShipAttributes(target, dims, source)
 	target:SetAttribute("ShipBeam", dims.Beam)
 	target:SetAttribute("ShipHeight", dims.Height)
 	target:SetAttribute("TargetDraft", dims.TargetDraft)
+	target:SetAttribute("ShipProbePlaneY", dims.ProbePlaneY or DEFAULT_PROBE_PLANE_Y)
+	target:SetAttribute("TargetProbeDepth", dims.TargetProbeDepth or DEFAULT_TARGET_PROBE_DEPTH)
+	target:SetAttribute("ShipWaterlineLocalY", dims.WaterlineLocalY or DEFAULT_WATERLINE_LOCAL_Y)
+	target:SetAttribute("ShipDeckY", dims.DeckY or 3.0)
 	target:SetAttribute("EnvelopeSource", source)
 end
 
@@ -593,7 +852,8 @@ local function createRoot(model, baseCF, dims, source)
 	local root = Instance.new("Part")
 	root.Name = "ShipRoot"
 	-- Invisible mass carrier. Volume * density 0.3 ~= 1850 RMU so the placeholder
-	-- floats at TargetDraft with the calibrated buoyancy patch area.
+	-- floats at TargetProbeDepth with the calibrated buoyancy patch area (plus
+	-- PhysicalKeelBallast, which is included in the deferred AssemblyMass).
 	local rootSize = Vector3.new(9.0, 12.0, 57.2)
 	root.Size = rootSize
 	root.CFrame = baseCF
@@ -624,14 +884,14 @@ local function createRoot(model, baseCF, dims, source)
 	return root
 end
 
-local function finalizeHandle(model, root, baseCF)
+local function finalizeHandle(model, root, baseCF, ballast)
 	pcall(function()
 		model.PrimaryPart = root
 		model.WorldPivot = baseCF
 		model.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
 		root:SetNetworkOwner(nil)
 	end)
-	-- Deferred measurement once the assembly has formed.
+	-- Deferred measurement once the assembly (including PhysicalKeelBallast) has formed.
 	task.defer(function()
 		if root.Parent == nil then
 			return
@@ -641,8 +901,23 @@ local function finalizeHandle(model, root, baseCF)
 		end)
 		if okMass and type(assemblyMass) == "number" and assemblyMass > 0 then
 			root:SetAttribute("BaseMass", assemblyMass)
+			root:SetAttribute("ShipAssemblyMass", assemblyMass)
 			if model ~= nil then
 				model:SetAttribute("BaseMass", assemblyMass)
+				model:SetAttribute("ShipAssemblyMass", assemblyMass)
+			end
+			if ballast ~= nil then
+				local okBallastMass, ballastMass = pcall(function()
+					return ballast:GetMass()
+				end)
+				if okBallastMass and type(ballastMass) == "number" and ballastMass > 0 then
+					root:SetAttribute("PhysicalKeelBallastMass", ballastMass)
+					root:SetAttribute("PhysicalKeelBallastMassFraction", ballastMass / assemblyMass)
+					if model ~= nil then
+						model:SetAttribute("PhysicalKeelBallastMass", ballastMass)
+						model:SetAttribute("PhysicalKeelBallastMassFraction", ballastMass / assemblyMass)
+					end
+				end
 			end
 		end
 		local okCom, com = pcall(function()
@@ -650,6 +925,9 @@ local function finalizeHandle(model, root, baseCF)
 		end)
 		if okCom and typeof(com) == "Vector3" then
 			root:SetAttribute("BaseCenterOfMass", com)
+			if model ~= nil then
+				model:SetAttribute("BaseCenterOfMass", com)
+			end
 		end
 	end)
 end
@@ -660,6 +938,9 @@ local function defaultDims()
 		Beam = 18,
 		Height = 40,
 		TargetDraft = 3.5,
+		ProbePlaneY = DEFAULT_PROBE_PLANE_Y,
+		TargetProbeDepth = DEFAULT_TARGET_PROBE_DEPTH,
+		WaterlineLocalY = DEFAULT_WATERLINE_LOCAL_Y,
 		DeckY = 3.0,
 	}
 end
@@ -699,20 +980,24 @@ function ShipAssemblySetup.build(workspace, opts)
 	local collision = Instance.new("Model")
 	collision.Name = "CollisionProxy"
 	collision.Parent = model
-	buildCollisionProxy(root, baseCF, collision, dims)
+	buildCollisionProxy(root, baseCF, collision, dims, true)
+
+	local ballast = buildPhysicalKeelBallast(model, root, baseCF, dims)
 
 	local probes, probesByName, refs, bowRef, sternRef = buildAttachments(root, dims)
 	local seats = buildSeats(root, baseCF, model, dims)
 
+	applyShipAttributes(root, dims, "placeholder")
 	applyShipAttributes(model, dims, "placeholder")
 	model.Parent = ws
-	finalizeHandle(model, root, baseCF)
+	finalizeHandle(model, root, baseCF, ballast)
 
 	local handle = {
 		model = model,
 		root = root,
 		visual = visual,
 		collision = collision,
+		ballast = ballast,
 		probes = probes,
 		probesByName = probesByName,
 		bowRef = bowRef,
@@ -733,6 +1018,53 @@ local function collectBaseParts(container, out)
 			out[#out + 1] = d
 		end
 	end
+end
+
+-- Find a named marker (Attachment or BasePart) inside an imported model and
+-- return its world CFrame; nil when absent.
+local function findMarkerWorldCF(container, name)
+	if container == nil then
+		return nil
+	end
+	local function markerCFFrom(inst)
+		if inst:IsA("Attachment") then
+			local ok, wcf = pcall(function()
+				return inst.WorldCFrame
+			end)
+			if ok and wcf ~= nil and wcf.Position ~= nil then
+				return wcf
+			end
+			local parent = inst.Parent
+			if parent ~= nil and parent:IsA("BasePart") then
+				return parent.CFrame * inst.CFrame
+			end
+		elseif inst:IsA("BasePart") then
+			return inst.CFrame
+		end
+		return nil
+	end
+	if container.Name == name then
+		local cf = markerCFFrom(container)
+		if cf ~= nil then
+			return cf
+		end
+	end
+	for _, d in ipairs(container:GetDescendants()) do
+		if d.Name == name then
+			local cf = markerCFFrom(d)
+			if cf ~= nil then
+				return cf
+			end
+		end
+	end
+	return nil
+end
+
+-- Transform a world CFrame through the imported model's alignment and express
+-- its Y in ship-root local space (nested attachment world -> root local).
+local function alignedLocalY(baseRootCF, rootCF, align, worldCF)
+	local alignedWorld = baseRootCF * align * baseRootCF:ToObjectSpace(worldCF)
+	return rootCF:ToObjectSpace(alignedWorld).Position.Y
 end
 
 --- Auto-fit `Workspace.ShipVisualModel` into the ExistingShip rig.
@@ -784,12 +1116,34 @@ function ShipAssemblySetup.attachVisualModel(model, workspace, opts)
 	local baseRootCF = CFrame.lookAt(rootPos, rootPos + flatLook)
 	local rootCF = baseRootCF
 
+	-- Markers are measured before the imported parts are re-parented (their
+	-- attachment CFrames then follow the visual). Convert world -> root local.
+	local probeMarkerCF = findMarkerWorldCF(model, "BuoyancyProbePlane")
+	local probeMarkerY = if probeMarkerCF ~= nil then alignedLocalY(baseRootCF, rootCF, align, probeMarkerCF) else nil
+	local waterlineMarkerCF = findMarkerWorldCF(model, "ShipWaterline")
+	local waterlineMarkerY = if waterlineMarkerCF ~= nil then alignedLocalY(baseRootCF, rootCF, align, waterlineMarkerCF) else nil
+
+	local probeY = ShipAssemblySetup.resolveProbePlaneY(
+		{ ProbePlaneY = (opts.dims and opts.dims.ProbePlaneY) or opts.probePlaneY },
+		probeMarkerY
+	)
+	local waterlineY = ShipAssemblySetup.resolveWaterlineLocalY(
+		probeY,
+		{ WaterlineLocalY = (opts.dims and opts.dims.WaterlineLocalY) or opts.waterlineLocalY },
+		waterlineMarkerY,
+		height
+	)
+	local targetProbeDepth = ShipAssemblySetup.resolveTargetProbeDepth(probeY, waterlineY)
+
 	local targetDraft = opts.draft or math.clamp(length * 0.0625, 1.5, 10)
 	local dims = {
 		Length = math.max(length, 8),
 		Beam = math.max(beam, 4),
 		Height = math.max(height, 6),
 		TargetDraft = targetDraft,
+		ProbePlaneY = probeY,
+		TargetProbeDepth = targetProbeDepth,
+		WaterlineLocalY = waterlineY,
 		DeckY = math.clamp(height * 0.075, 0.5, 8),
 	}
 
@@ -853,23 +1207,27 @@ function ShipAssemblySetup.attachVisualModel(model, workspace, opts)
 	local collision = Instance.new("Model")
 	collision.Name = "CollisionProxy"
 	collision.Parent = shipModel
-	buildCollisionProxy(root, rootCF, collision, dims)
+	buildCollisionProxy(root, rootCF, collision, dims, false)
+
+	local ballast = buildPhysicalKeelBallast(shipModel, root, rootCF, dims)
 
 	local probes, probesByName, refs, bowRef, sternRef = buildAttachments(root, dims)
 	local seats = buildSeats(root, rootCF, shipModel, dims)
 
+	applyShipAttributes(root, dims, "imported")
 	applyShipAttributes(shipModel, dims, "imported")
 	shipModel.Parent = ws
 	pcall(function()
 		shipModel.WorldPivot = rootCF
 	end)
-	finalizeHandle(shipModel, root, rootCF)
+	finalizeHandle(shipModel, root, rootCF, ballast)
 
 	local handle = {
 		model = shipModel,
 		root = root,
 		visual = visual,
 		collision = collision,
+		ballast = ballast,
 		probes = probes,
 		probesByName = probesByName,
 		bowRef = bowRef,

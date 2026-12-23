@@ -6,8 +6,9 @@ Built by TunnelEnvironmentServer (or any caller) under Tunnel/WaterfallVfx, or
 attached client-side via StormWaterfallVfx.attach(workspace).
 
 Layers (bounded budget, see BUDGET):
-  - Static curtain backing sheets (5 tall textured panels + 2 side panels,
-    neutral grey-white / blue-grey curtain textures with darker gaps).
+  - Faint dark curtain backing panels (5 tall panels + 2 side panels at
+    Transparency 0.86-0.90), with scrolling textured Beams and front/back
+    Decals carrying the visible waterfall (no opaque blue slab).
   - Cascade Beams: 9 broad main ribbons + 4 source/spill ribbons + 4 edge
     rivulets + 2 mid-ledge streams, each with its own TextureSpeed /
     TextureLength / width / colour / texture (never one giant white beam).
@@ -54,16 +55,16 @@ local ASSETS = {
 StormWaterfallVfx.Assets = ASSETS
 
 local DEFAULTS = {
-	Origin = Vector3.new(-420, 4, 420),
-	Length = 150,
-	PortalZ = -150,
-	SourceZ = -146,
+	Origin = Vector3.new(-420, 0, 470),
+	Length = 200,
+	PortalZ = -200,
+	SourceZ = -196,
 	SourceY = 66,
 	PortalHalfWidth = 30,
 	PortalHeight = 60,
-	PoolY = 0.35,
-	CullFar = 420,
-	CullNear = 220,
+	PoolY = 0,
+	CullFar = 480,
+	CullNear = 250,
 }
 StormWaterfallVfx.Defaults = DEFAULTS
 
@@ -96,6 +97,19 @@ local BUDGET = {
 	Lights = 1,
 }
 StormWaterfallVfx.Budget = BUDGET
+
+-- Intentional cascade speed bands (Part XXXVIII 38.8.2): main fast lanes
+-- 1.0-1.35, side rivulets 0.8-1.1, secondary/mid 0.55-0.9, slow broad 0.3-0.5.
+StormWaterfallVfx.LayerSpeeds = {
+	FastMin = 1.0,
+	FastMax = 1.35,
+	RivuletMin = 0.8,
+	RivuletMax = 1.1,
+	SecondaryMin = 0.55,
+	SecondaryMax = 0.9,
+	SlowMin = 0.3,
+	SlowMax = 0.5,
+}
 
 local function ensureFolder(parent, name)
 	local f = parent:FindFirstChild(name)
@@ -155,10 +169,11 @@ local function makeRig(options)
 		poolY = poolY,
 		halfW = halfW,
 		portalH = portalH,
-		-- Water spills from the SourceLedge front lip (portalZ + ~8) forward
-		-- into the cave, so the curtain sits just in front of the portal frame.
-		lipZ = portalZ + 9.8,
-		impactZ = portalZ + 12.6,
+		-- Water spills from the SourceLedge front lip just inside the portal
+		-- plane; the curtain and impact sit at the ocean-facing gate (z=270)
+		-- so bow contact and gate crossing stay tightly synchronized.
+		lipZ = portalZ + 4.6,
+		impactZ = portalZ + 2.4,
 	}
 end
 
@@ -176,25 +191,31 @@ local function buildSheets(vfx, rig, rng)
 		local panel = Instance.new("Part")
 		panel.Name = "CurtainSheet_" .. tostring(i)
 		panel.Anchored = true
-		panel.Size = Vector3.new(widths[i], height + rng(-2.2, 1.4), 0.35)
-		panel.CFrame = baseCF * CFrame.new(xs[i] + rng(-0.4, 0.4), cy + rng(-1.0, 0.6), z - math.abs(xs[i]) * 0.035)
-		panel.Color = color3(126, 143, 156)
+		panel.Size = Vector3.new(widths[i] + rng(-1.1, 1.1), height + rng(-3.4, 2.4), 0.35)
+		panel.CFrame = baseCF * CFrame.new(xs[i] + rng(-0.7, 0.7), cy + rng(-1.4, 0.9), z - math.abs(xs[i]) * 0.035 + rng(-0.3, 0.3))
+			* CFrame.Angles(rng(-0.025, 0.025), rng(-0.05, 0.05), rng(-0.035, 0.035))
+		panel.Color = color3(26, 30, 34) -- dark neutral slate backing (was blue-grey 74,95,112)
 		panel.Material = Enum.Material.SmoothPlastic
-		panel.Transparency = 0.42 + (i % 2) * 0.06
+		-- Faint backing only: the scrolling Beams + textured Decals carry the
+		-- waterfall read. An opaque-ish blue panel read as a solid slab from
+		-- the open ocean.
+		panel.Transparency = 0.86 + (i % 2) * 0.04
 		panel.TopSurface = Enum.SurfaceType.Smooth
 		panel.BottomSurface = Enum.SurfaceType.Smooth
 		panel.CanCollide = false
 		panel.CanQuery = false
 		panel.CanTouch = false
 		panel.CastShadow = false
+		panel:SetAttribute("BaseTransparency", panel.Transparency)
 		panel.Parent = folder
 		for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
 			local d = Instance.new("Decal")
 			d.Name = "CurtainDecal"
 			d.Face = face
 			d.Texture = texList[i]
-			d.Transparency = 0.10 + rng(0, 0.12)
-			d.Color3 = color3(1, 1, 1)
+			d.Transparency = 0.18 + rng(0, 0.16)
+			d:SetAttribute("BaseTransparency", d.Transparency)
+			d.Color3 = color3(166, 180, 192)
 			d.Parent = panel
 		end
 	end
@@ -206,13 +227,14 @@ local function buildSheets(vfx, rig, rng)
 		panel.Anchored = true
 		panel.Size = Vector3.new(13, height - 8, 0.3)
 		panel.CFrame = baseCF * CFrame.new(side * 28.5, cy - 3, z - 1.2) * CFrame.Angles(0, side * -0.24, 0)
-		panel.Color = color3(112, 130, 143)
+		panel.Color = color3(24, 28, 32) -- dark neutral slate backing (was blue-grey 64,84,101)
 		panel.Material = Enum.Material.SmoothPlastic
-		panel.Transparency = 0.52
+		panel.Transparency = 0.88
 		panel.CanCollide = false
 		panel.CanQuery = false
 		panel.CanTouch = false
 		panel.CastShadow = false
+		panel:SetAttribute("BaseTransparency", panel.Transparency)
 		panel.Parent = folder
 		for _, face in ipairs({ Enum.NormalId.Front, Enum.NormalId.Back }) do
 			local d = Instance.new("Decal")
@@ -220,6 +242,8 @@ local function buildSheets(vfx, rig, rng)
 			d.Face = face
 			d.Texture = ASSETS.CurtainB
 			d.Transparency = 0.16
+			d:SetAttribute("BaseTransparency", d.Transparency)
+			d.Color3 = color3(160, 174, 186)
 			d.Parent = panel
 		end
 	end
@@ -268,25 +292,25 @@ local function buildBeams(vfx, rig, rng)
 	local impactZ = rig.impactZ
 
 	local cols = {
-		color3(196, 208, 216),
-		color3(182, 196, 206),
-		color3(204, 214, 221),
-		color3(172, 187, 198),
-		color3(190, 203, 212),
+		color3(102, 122, 139),
+		color3(88, 110, 127),
+		color3(114, 133, 148),
+		color3(78, 101, 119),
+		color3(96, 117, 134),
 	}
 	local texs = { ASSETS.CurtainA, ASSETS.CurtainB, ASSETS.CurtainA, ASSETS.CurtainC, ASSETS.CurtainB }
 
-	-- 9 broad main curtain ribbons fanned across the opening.
+	-- 9 broad main curtain ribbons fanned across the opening (fast 1.0-1.35).
 	for i = 1, BUDGET.MainBeams do
 		local u = (i - (BUDGET.MainBeams + 1) * 0.5) / ((BUDGET.MainBeams - 1) * 0.5) -- -1..1
 		local xTop = u * 23.5 + rng(-0.8, 0.8)
 		local xBot = u * 28.5 + rng(-1.2, 1.2)
-		local w0 = 6.2 + rng(0, 2.4)
-		local w1 = 9.0 + rng(0, 4.0)
+		local w0 = 5.0 + rng(0, 3.4)
+		local w1 = 8.0 + rng(0, 5.0)
 		local yTop = topY - rng(0.4, 3.6)
 		local zTop = lipZ - 0.2 + rng(-0.5, 0.5)
 		local zBot = impactZ + rng(-1.4, 1.8)
-		local speed = 1.25 + rng(0, 1.0) + (if i % 2 == 0 then 0.35 else 0)
+		local speed = 1.08 + rng(0, 0.22)
 		local texLen = 13 + rng(0, 9)
 		local col = cols[(i % #cols) + 1]
 		local b = addBeam(
@@ -323,14 +347,14 @@ local function buildBeams(vfx, rig, rng)
 			4.6 + rng(0, 1.6),
 			6.0 + rng(0, 2.0),
 			ASSETS.CurtainC,
-			2.8 + rng(0, 0.8),
+			0.95 + rng(0, 0.28),
 			6 + rng(0, 3),
-			color3(198, 210, 217),
-			0.12 + rng(0, 0.1),
+			color3(118, 136, 150),
+			0.16 + rng(0, 0.1),
 			rng(-0.04, 0.04),
 			0.8
 		)
-		beams[#beams + 1] = { beam = b, layer = "source", speed = 3.2 }
+		beams[#beams + 1] = { beam = b, layer = "source", speed = 1.1 }
 	end
 
 	-- Edge rivulets breaking off the sides of the curtain.
@@ -348,14 +372,14 @@ local function buildBeams(vfx, rig, rng)
 				2.0 + rng(0, 0.9),
 				3.4 + rng(0, 1.6),
 				ASSETS.CurtainC,
-				3.4 + rng(0, 1.4),
+				0.85 + rng(0, 0.22),
 				5 + rng(0, 4),
-				color3(186, 199, 208),
-				0.16 + rng(0, 0.14),
+				color3(108, 128, 143),
+				0.20 + rng(0, 0.14),
 				rng(-0.07, 0.07),
 				1.2
 			)
-			beams[#beams + 1] = { beam = b, layer = "side", speed = 3.9 }
+			beams[#beams + 1] = { beam = b, layer = "side", speed = 0.95 }
 		end
 	end
 
@@ -372,14 +396,14 @@ local function buildBeams(vfx, rig, rng)
 			1.8 + rng(0, 0.8),
 			3.2 + rng(0, 1.2),
 			ASSETS.CurtainB,
-			2.2 + rng(0, 1.0),
+			0.48 + rng(0, 0.26),
 			8 + rng(0, 5),
-			color3(174, 188, 198),
-			0.20 + rng(0, 0.12),
+			color3(86, 108, 125),
+			0.26 + rng(0, 0.12),
 			rng(-0.06, 0.06),
 			1.0
 		)
-		beams[#beams + 1] = { beam = b, layer = "mid", speed = 2.7 }
+		beams[#beams + 1] = { beam = b, layer = "mid", speed = 0.65 }
 	end
 
 	folder:SetAttribute("BeamCount", #beams)
@@ -418,12 +442,12 @@ local function buildPoolFx(vfx, rig, rng)
 
 	local patches = {}
 	-- Irregular whitewater impact patches (not a ring, not centered perfectly).
-	patches[#patches + 1] = patch("Whitewater_Main", 0, rig.portalZ + 12.2, 30, 11.5, 0.06, ASSETS.Whitewater, 0.18, 0.12, color3(158, 172, 181))
-	patches[#patches + 1] = patch("Whitewater_SideL", -12.5, rig.portalZ + 14.8, 15, 7.5, -0.26, ASSETS.Whitewater, 0.30, 0.24, color3(148, 162, 172))
-	patches[#patches + 1] = patch("Whitewater_SideR", 13.5, rig.portalZ + 15.6, 14, 7.0, 0.34, ASSETS.Whitewater, 0.34, 0.28, color3(148, 162, 172))
+	patches[#patches + 1] = patch("Whitewater_Main", 0, rig.impactZ + 0.4, 30, 11.5, 0.06, ASSETS.Whitewater, 0.18, 0.12, color3(186, 197, 205))
+	patches[#patches + 1] = patch("Whitewater_SideL", -12.5, rig.impactZ + 2.4, 15, 7.5, -0.26, ASSETS.Whitewater, 0.30, 0.24, color3(172, 185, 195))
+	patches[#patches + 1] = patch("Whitewater_SideR", 13.5, rig.impactZ + 3.1, 14, 7.0, 0.34, ASSETS.Whitewater, 0.34, 0.28, color3(172, 185, 195))
 	-- Spreading foam patches with gaps (transparent, drifting outward).
-	patches[#patches + 1] = patch("Foam_Spread1", -3.5, rig.portalZ + 18.4, 36, 15, 0.05, ASSETS.Foam, 0.62, 0.34, color3(138, 152, 162))
-	patches[#patches + 1] = patch("Foam_Spread2", 15.5, rig.portalZ + 22.5, 21, 11, 0.42, ASSETS.Foam, 0.68, 0.46, color3(132, 146, 156))
+	patches[#patches + 1] = patch("Foam_Spread1", -3.5, rig.impactZ + 5.8, 36, 15, 0.05, ASSETS.Foam, 0.62, 0.34, color3(156, 171, 182))
+	patches[#patches + 1] = patch("Foam_Spread2", 15.5, rig.impactZ + 9.2, 21, 11, 0.42, ASSETS.Foam, 0.68, 0.46, color3(150, 165, 176))
 	folder:SetAttribute("PatchCount", #patches)
 	return folder, patches
 end
@@ -461,7 +485,7 @@ local function buildEmitters(vfx, rig)
 	local folder = ensureFolder(vfx, "Emitters")
 	local baseCF = rig.baseCF
 	local y = rig.poolY
-	local impactZ = rig.portalZ + 12.2
+	local impactZ = rig.impactZ
 	local emitters = {}
 	local totalMax = 0
 
@@ -496,7 +520,6 @@ local function buildEmitters(vfx, rig)
 		ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume,
 		ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward,
 		ShapePartial = 1,
-		Size2D = Vector2.new(26, 4),
 	})
 
 	-- 2. Fine airborne droplets.
@@ -519,7 +542,6 @@ local function buildEmitters(vfx, rig)
 		ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume,
 		ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward,
 		ShapePartial = 1,
-		Size2D = Vector2.new(22, 3),
 	})
 
 	-- 3. Impact mist spreading outward low over the pool.
@@ -595,12 +617,11 @@ local function buildEmitters(vfx, rig)
 		ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume,
 		ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward,
 		ShapePartial = 1,
-		Size2D = Vector2.new(16, 2),
 	})
 
 	-- 7 & 8. Side rivulet spray at the left/right splash edges.
 	for _, side in ipairs({ -1, 1 }) do
-		add(if side < 0 then "SideSpray_L" else "SideSpray_R", Vector3.new(side * 28, y + 1.6, rig.portalZ + 11.5), {
+		add(if side < 0 then "SideSpray_L" else "SideSpray_R", Vector3.new(side * 28, y + 1.6, rig.impactZ + 1.8), {
 			Texture = ASSETS.Spray,
 			Rate = 5,
 			Lifetime = NumberRange.new(0.4, 0.9),
@@ -637,7 +658,6 @@ local function buildEmitters(vfx, rig)
 		ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume,
 		ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward,
 		ShapePartial = 1,
-		Size2D = Vector2.new(18, 3),
 	})
 
 	folder:SetAttribute("EmitterCount", #emitters)
@@ -918,10 +938,14 @@ function Controller:setCascade(on)
 			if d:IsA("BasePart") then
 				for _, ch in ipairs(d:GetChildren()) do
 					if ch:IsA("Decal") then
-						ch.Transparency = if on then 0.14 else 0.86
+						local base = ch:GetAttribute("BaseTransparency")
+						local tOn = if type(base) == "number" then base else 0.16
+						ch.Transparency = if on then tOn else 0.86
 					end
 				end
-				d.Transparency = if on then 0.46 else 0.9
+				local basePart = d:GetAttribute("BaseTransparency")
+				local pOn = if type(basePart) == "number" then basePart else 0.88
+				d.Transparency = if on then pOn else 0.96
 			end
 		end
 	end
@@ -959,12 +983,12 @@ function Controller:_emitBurst(pos, count, speedMul)
 	local portalZ = if self.Rig ~= nil and self.Rig.portalZ ~= nil then self.Rig.portalZ else DEFAULTS.PortalZ
 	local p = pos
 	if typeof(p) ~= "Vector3" then
-		p = baseCF * Vector3.new(0, poolY + 1.4, portalZ + 12.2)
+		p = baseCF * Vector3.new(0, poolY + 1.4, portalZ + 2.4)
 	else
 		-- Clamp into the curtain band so callers cannot move the shared burst
 		-- emitter far from the portal.
 		local lx = math.clamp(p.X - baseCF.Position.X, -30, 30)
-		local lz = math.clamp(p.Z - baseCF.Position.Z, portalZ + 8, portalZ + 20)
+		local lz = math.clamp(p.Z - baseCF.Position.Z, portalZ - 1, portalZ + 9)
 		p = Vector3.new(baseCF.Position.X + lx, baseCF.Position.Y + poolY + 1.4, baseCF.Position.Z + lz)
 	end
 	for i = 1, #self.Emitters do
@@ -1036,8 +1060,8 @@ function Controller:burstHullPass()
 	local portalZ = if self.Rig ~= nil then self.Rig.portalZ else DEFAULTS.PortalZ
 	-- Immediate localized secondary burst slightly left/right for a wide pass.
 	local y = self:_portalCenter().Y - 24
-	self:_emitBurst(Vector3.new(portalX - 9, y, origin.Z + portalZ + 12), 14, 1.0)
-	self:_emitBurst(Vector3.new(portalX + 9, y, origin.Z + portalZ + 12), 14, 1.0)
+	self:_emitBurst(Vector3.new(portalX - 9, y, origin.Z + portalZ + 2.4), 14, 1.0)
+	self:_emitBurst(Vector3.new(portalX + 9, y, origin.Z + portalZ + 2.4), 14, 1.0)
 	if self.Model ~= nil and self.Model.Parent ~= nil then
 		self.Model:SetAttribute("BurstCount", self.BurstCount)
 		self.Model:SetAttribute("LastBurst", "Hull")

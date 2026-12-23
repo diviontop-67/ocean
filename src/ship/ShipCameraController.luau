@@ -2,19 +2,45 @@
 --[[
 ShipCameraController - third-person ship follow camera.
 
-Owns Workspace.CurrentCamera after start(): CameraType Scriptable, follows
-behind/above the ship using a yaw-flattened ship-space offset (0, 8.5, 24) and
-looks at root + (0, 4, -6) in ship space (i.e. forward of the root), smoothed.
-FOV widens 68 -> 76 as the bow nears the waterfall gate (~90 studs) and returns
-to 68 after the stern clears.  Small bounded shake on impact / bow crossing
-decays over ~0.35 s and is scaled down when reduced motion is requested
-(TT_ReducedMotion player or Workspace attribute).
+Intro (before NormalSailing): unchanged cinematic follow. The camera trails
+behind/above the ship using a yaw-flattened ship-space offset (0, 8.5, 24),
+looks at root + (0, 4, -6) in ship space and widens FOV 68 -> 76 as the bow
+nears the waterfall gate (~90 studs). Small bounded impact shake scales down
+when reduced motion is requested (TT_ReducedMotion player or Workspace attr).
 
-API: new(ship, opts) / start() / stop() / onImpact(strength) / setState(state)
+Sailing (NormalSailing): when the local Humanoid occupies HelmSeat the orbit
+camera follows the ship (free-look, no helmOccupied gating).  When the local
+Humanoid is NOT at the helm (walking the deck or passenger) the controller
+releases the camera completely: CameraType=Custom, CameraSubject=humanoid and
+the pre-ship FOV/Focus are restored, and no CFrame is written so Roblox's own
+character camera is free.  Seat occupancy is polled ~10 Hz and switched
+seamlessly; re-taking the helm reacquires the Scriptable orbit camera without
+a jolt.  QA PlayerGui attributes ShipCameraMode ("ship"|"character") and
+ShipCameraOrbitEnabled report the live mode.
+  * Right-mouse drag (MouseButton2 + GetMouseDelta, MouseBehavior locked to
+    LockCurrentPosition; previous MouseBehavior restored on release / unseat /
+    modal / respawn / stop / destroy).
+  * Mouse wheel zoom, target distance 30..105 (default 74).
+  * Gamepad right stick orbit (0.15 radial deadzone, dt-based).
+  * Touch drag inside the designated camera region (filter supplied by HUD);
+    two-finger pinch zoom (also +/- via zoomBy()).
+  * Pitch clamp -55..75 deg, yaw relative to flattened ship heading,
+    exponential damping, obstruction raycast with cached RaycastParams
+    excluding ship/character/ocean/VFX/decorative instances.
+  * BindToRenderStep after the default camera priority; unbinds on stop().
+  * camera.CFrame and camera.Focus updated every frame; existing waterfall FOV
+    and impact shake preserved.
+
+API: new(ship, opts) / start() / stop() / destroy() / onImpact(strength) /
+     setState(state) / orbitBy(dYaw, dPitch) / zoomBy(delta) /
+     setZoomTarget(distance) / setTouchRegionFilter(fn) / getOrbitState()
 ]]
 
+local CollectionService = game:GetService("CollectionService")
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local ShipCameraController = {}
@@ -23,8 +49,14 @@ ShipCameraController.__index = ShipCameraController
 local DEFAULTS = {
 	BaseFOV = 68,
 	WaterfallFOV = 76,
-	OffsetBack = 24,
-	OffsetUp = 8.5,
+	-- Intro cinematic framing: far enough behind/above the 56-stud ship that
+	-- the whole vessel + cave/waterfall read and the seated Helm character
+	-- (z ~ +21) never occludes the view.
+	OffsetBack = 54,
+	OffsetUp = 24,
+	IntroLookUp = 8,
+	IntroLookForward = 8,
+	-- Sailing orbit look target (unchanged orbit framing).
 	LookUp = 4,
 	LookForward = 6,
 	PositionSharpness = 2.4,
@@ -34,10 +66,49 @@ local DEFAULTS = {
 	ShakeDuration = 0.35,
 	ReducedMotionScale = 0.12,
 	FovNearDistance = 90,
+
+	-- Orbit tuning
+	MinDistance = 30,
+	MaxDistance = 105,
+	DefaultDistance = 74,
+	MinPitchDeg = -55,
+	MaxPitchDeg = 75,
+	SeatCheckInterval = 0.1,
+	DefaultPitchDeg = 14,
+	OrbitSharpness = 7.5,
+	OrbitLookSharpness = 9.0,
+	CollisionSharpness = 26.0,
+	CollisionMargin = 0.8,
+	MinCollisionDistance = 4.0,
+	YawSensitivity = 0.0052,
+	PitchSensitivity = 0.0040,
+	TouchSensitivityScale = 1.5,
+	StickOrbitSpeed = 2.4,
+	StickPitchSpeed = 1.6,
+	StickDeadzone = 0.15,
+	ZoomStep = 7.0,
+	QaPublishInterval = 0.2,
+	RayFilterRefreshInterval = 1.0,
 }
 
 local GATE_FALLBACK = Vector3.new(-420, 0, 270)
 local DEFAULT_FORWARD = Vector3.new(0, 0, -1)
+local UP = Vector3.new(0, 1, 0)
+local RENDER_STEP_NAME = "ShipCameraControllerOrbit"
+
+-- Workspace containers/parts that must never obstruct the sailing camera.
+local CAMERA_EXCLUDE_NAMES = {
+	"OceanUnderlay",
+	"StormBoatVfx",
+	"StormFoamVfx",
+	"StormSprayRig",
+	"StormSpray",
+	"StormOcean",
+	"Ocean",
+	"OceanVfx",
+	"PoolDebug",
+	"DecorativeVfx",
+}
 
 local function resolveConfig(opts)
 	if opts and opts.config ~= nil then
@@ -62,6 +133,22 @@ local function findGatePart()
 	return nil
 end
 
+local function rotateAroundY(v, angle)
+	local c = math.cos(angle)
+	local s = math.sin(angle)
+	return Vector3.new(v.X * c + v.Z * s, v.Y, -v.X * s + v.Z * c)
+end
+
+local function deadzoneAxis(x, y, dz)
+	local mag = math.sqrt(x * x + y * y)
+	if mag <= dz or mag < 1.0e-5 then
+		return 0, 0
+	end
+	local scaled = (mag - dz) / (1 - dz)
+	local inv = 1 / mag
+	return x * inv * scaled, y * inv * scaled
+end
+
 function ShipCameraController.new(ship, opts)
 	opts = opts or {}
 	local config = resolveConfig(opts)
@@ -77,6 +164,8 @@ function ShipCameraController.new(ship, opts)
 	self.offsetUp = opts.offsetUp or DEFAULTS.OffsetUp
 	self.lookUp = DEFAULTS.LookUp
 	self.lookForward = DEFAULTS.LookForward
+	self.introLookUp = DEFAULTS.IntroLookUp
+	self.introLookForward = DEFAULTS.IntroLookForward
 	self.positionSharpness = camCfg.PositionSharpness or DEFAULTS.PositionSharpness
 	self.lookSharpness = camCfg.LookSharpness or DEFAULTS.LookSharpness
 	self.fovSharpness = camCfg.FOVSharpness or DEFAULTS.FOVSharpness
@@ -85,9 +174,38 @@ function ShipCameraController.new(ship, opts)
 	self.reducedMotionScale = camCfg.ReducedMotionScale or DEFAULTS.ReducedMotionScale
 	self.fovNearDistance = DEFAULTS.FovNearDistance
 
+	-- Orbit tuning (new ShipConfig.Camera fields guarded with defaults).
+	self.orbitMinDistance = camCfg.OrbitMinDistance or camCfg.MinDistance or DEFAULTS.MinDistance
+	self.orbitMaxDistance = camCfg.OrbitMaxDistance or camCfg.MaxDistance or DEFAULTS.MaxDistance
+	local defaultDist = camCfg.OrbitDefaultDistance or camCfg.DefaultDistance or camCfg.OrbitDistance or DEFAULTS.DefaultDistance
+	self.orbitTargetDistance = math.clamp(defaultDist, self.orbitMinDistance, self.orbitMaxDistance)
+	self.orbitDistance = self.orbitTargetDistance
+	self.minPitch = math.rad(camCfg.OrbitMinPitchDeg or camCfg.MinPitchDeg or DEFAULTS.MinPitchDeg)
+	self.maxPitch = math.rad(camCfg.OrbitMaxPitchDeg or camCfg.MaxPitchDeg or DEFAULTS.MaxPitchDeg)
+	self.orbitYaw = 0
+	self.orbitPitch = math.clamp(math.rad(camCfg.DefaultPitchDeg or DEFAULTS.DefaultPitchDeg), self.minPitch, self.maxPitch)
+	self.orbitSharpness = camCfg.OrbitSharpness or DEFAULTS.OrbitSharpness
+	self.orbitLookSharpness = camCfg.OrbitLookSharpness or DEFAULTS.OrbitLookSharpness
+	self.collisionSharpness = camCfg.CollisionSharpness or DEFAULTS.CollisionSharpness
+	self.collisionMargin = camCfg.CollisionMargin or DEFAULTS.CollisionMargin
+	self.minCollisionDistance = camCfg.MinCollisionDistance or DEFAULTS.MinCollisionDistance
+	self.yawSensitivity = camCfg.OrbitYawSensitivity or camCfg.YawSensitivity or DEFAULTS.YawSensitivity
+	self.pitchSensitivity = camCfg.OrbitPitchSensitivity or camCfg.PitchSensitivity or DEFAULTS.PitchSensitivity
+	self.touchSensitivity = self.yawSensitivity * DEFAULTS.TouchSensitivityScale
+	self.stickOrbitSpeed = camCfg.GamepadOrbitSpeed or camCfg.StickOrbitSpeed or DEFAULTS.StickOrbitSpeed
+	self.stickPitchSpeed = camCfg.GamepadPitchSpeed or DEFAULTS.StickPitchSpeed
+	self.stickDeadzone = camCfg.GamepadDeadzone or camCfg.StickDeadzone or DEFAULTS.StickDeadzone
+	self.zoomStep = camCfg.ZoomStep or DEFAULTS.ZoomStep
+
 	self.started = false
-	self.conn = nil
+	self.inputConns = nil
 	self.state = "CaveIdle"
+	self.orbitEnabled = false
+	self.cameraMode = "ship"
+	self.shipCameraActive = true
+	self.helmSeated = nil
+	self.lastSeatCheckAt = 0
+	self.savedCamera = nil
 	self.afterSternClear = false
 	self.gatePos = GATE_FALLBACK
 	self.gatePart = nil
@@ -97,9 +215,29 @@ function ShipCameraController.new(ship, opts)
 	self.currentPos = nil
 	self.currentLook = nil
 	self.currentFov = self.baseFOV
+	self.currentFocus = nil
 
 	self.shakeStart = -100
 	self.shakeStrength = 0
+
+	-- Orbit input state
+	self.mouseDragging = false
+	self.mouseLocked = false
+	self.savedMouseBehavior = nil
+	self.activeTouch = nil
+	self.lastTouchPos = nil
+	self.pinchActive = false
+	self.pinchStartDistance = nil
+	self.touchRegionFilter = nil
+	self.cameraObstructed = false
+
+	-- Cached obstruction query
+	self.rayParams = nil
+	self.filterList = {}
+	self.rayFilterAt = 0
+
+	self.lastQaAt = 0
+	self.playerGui = nil
 	return self
 end
 
@@ -155,6 +293,484 @@ function ShipCameraController:_getBowPos(rootPos, flatFwd)
 	return rootPos + flatFwd * 28
 end
 
+function ShipCameraController:_helmOccupied()
+	local ship = self.ship
+	if ship == nil or ship.seats == nil then
+		return true
+	end
+	local helmSeat = ship.seats.Helm
+	if helmSeat == nil then
+		return true
+	end
+	local character = self.player ~= nil and self.player.Character or nil
+	local humanoid = character ~= nil and character:FindFirstChildOfClass("Humanoid") or nil
+	if humanoid == nil then
+		return false
+	end
+	return helmSeat.Occupant == humanoid
+end
+
+function ShipCameraController:_getHumanoid()
+	local character = self.player ~= nil and self.player.Character or nil
+	if character == nil then
+		return nil
+	end
+	return character:FindFirstChildOfClass("Humanoid")
+end
+
+function ShipCameraController:_captureCameraBaseline()
+	if self.savedCamera ~= nil then
+		return
+	end
+	local cam = Workspace.CurrentCamera
+	if cam == nil then
+		return
+	end
+	local ok, data = pcall(function()
+		return {
+			cameraType = cam.CameraType,
+			subject = cam.CameraSubject,
+			fov = cam.FieldOfView,
+			focus = cam.Focus,
+		}
+	end)
+	if ok and type(data) == "table" then
+		self.savedCamera = data
+	end
+end
+
+function ShipCameraController:_updateSeatOccupancy(now, force)
+	if not force and now - self.lastSeatCheckAt < DEFAULTS.SeatCheckInterval then
+		return self.helmSeated
+	end
+	self.lastSeatCheckAt = now
+	self.helmSeated = self:_helmOccupied() == true
+	return self.helmSeated
+end
+
+function ShipCameraController:_setOrbitEnabled(enabled)
+	enabled = enabled == true
+	if enabled ~= self.orbitEnabled then
+		self.orbitEnabled = enabled
+		if not enabled then
+			self:_releaseAllInput()
+		end
+		self:_publishQa(true)
+	end
+end
+
+function ShipCameraController:_applyCharacterCamera()
+	local cam = Workspace.CurrentCamera
+	if cam == nil then
+		return
+	end
+	local saved = self.savedCamera
+	local humanoid = self:_getHumanoid()
+	pcall(function()
+		cam.CameraType = Enum.CameraType.Custom
+		if humanoid ~= nil then
+			cam.CameraSubject = humanoid
+		elseif saved ~= nil and saved.subject ~= nil then
+			cam.CameraSubject = saved.subject
+		end
+		cam.FieldOfView = if saved ~= nil and type(saved.fov) == "number" then saved.fov else self.baseFOV
+		if saved ~= nil and saved.focus ~= nil then
+			cam.Focus = saved.focus
+		end
+	end)
+end
+
+function ShipCameraController:_releaseShipCamera()
+	local wasActive = self.shipCameraActive
+	local wasCharacter = self.cameraMode == "character"
+	self.shipCameraActive = false
+	self.cameraMode = "character"
+	self:_releaseAllInput()
+	self:_setOrbitEnabled(false)
+	self:_applyCharacterCamera()
+	if wasActive or not wasCharacter then
+		self:_publishQa(true)
+	end
+end
+
+function ShipCameraController:_activateShipCamera()
+	if self.shipCameraActive and self.cameraMode == "ship" then
+		return
+	end
+	self:_captureCameraBaseline()
+	self.shipCameraActive = true
+	self.cameraMode = "ship"
+	-- Snap to the new orbit framing on the first ship-camera frame (no stale lerp
+	-- from the pre-unseat orbit position, and no jolt on re-acquire).
+	self.initialized = false
+	self.currentPos = nil
+	self.currentLook = nil
+	local cam = Workspace.CurrentCamera
+	if cam ~= nil then
+		pcall(function()
+			cam.CameraType = Enum.CameraType.Scriptable
+		end)
+	end
+	self:_publishQa(true)
+end
+
+function ShipCameraController:_isModalOpen()
+	if GuiService ~= nil and GuiService.MenuIsOpen == true then
+		return true
+	end
+	local ok, box = pcall(function()
+		return UserInputService:GetFocusedTextBox()
+	end)
+	return ok and box ~= nil
+end
+
+-- Mouse lock lifecycle ---------------------------------------------------------
+function ShipCameraController:_lockMouse()
+	if self.mouseLocked then
+		return
+	end
+	self.savedMouseBehavior = UserInputService.MouseBehavior
+	pcall(function()
+		UserInputService.MouseBehavior = Enum.MouseBehavior.LockCurrentPosition
+	end)
+	self.mouseLocked = true
+	self.mouseDragging = true
+end
+
+function ShipCameraController:_releaseDrag()
+	if self.mouseLocked or self.mouseDragging then
+		self.mouseDragging = false
+		self.mouseLocked = false
+		local prev = self.savedMouseBehavior
+		self.savedMouseBehavior = nil
+		pcall(function()
+			UserInputService.MouseBehavior = prev or Enum.MouseBehavior.Default
+		end)
+	end
+end
+
+function ShipCameraController:_releaseTouch()
+	self.activeTouch = nil
+	self.lastTouchPos = nil
+	self.pinchActive = false
+	self.pinchStartDistance = nil
+end
+
+function ShipCameraController:_releaseAllInput()
+	self:_releaseDrag()
+	self:_releaseTouch()
+end
+
+-- Orbit input ------------------------------------------------------------------
+function ShipCameraController:orbitBy(deltaYaw, deltaPitch)
+	if type(deltaYaw) ~= "number" or deltaYaw ~= deltaYaw then
+		deltaYaw = 0
+	end
+	if type(deltaPitch) ~= "number" or deltaPitch ~= deltaPitch then
+		deltaPitch = 0
+	end
+	self.orbitYaw = self.orbitYaw + deltaYaw
+	if self.orbitYaw > math.pi then
+		self.orbitYaw -= math.pi * 2
+	elseif self.orbitYaw < -math.pi then
+		self.orbitYaw += math.pi * 2
+	end
+	self.orbitPitch = math.clamp(self.orbitPitch + deltaPitch, self.minPitch, self.maxPitch)
+end
+
+function ShipCameraController:zoomBy(delta)
+	if type(delta) ~= "number" or delta ~= delta then
+		return
+	end
+	self:setZoomTarget(self.orbitTargetDistance + delta)
+end
+
+function ShipCameraController:setZoomTarget(distance)
+	if type(distance) ~= "number" or distance ~= distance then
+		return
+	end
+	self.orbitTargetDistance = math.clamp(distance, self.orbitMinDistance, self.orbitMaxDistance)
+end
+
+function ShipCameraController:setTouchRegionFilter(filter)
+	self.touchRegionFilter = if type(filter) == "function" then filter else nil
+end
+
+function ShipCameraController:_touchAllowed(pos)
+	if pos == nil then
+		return false
+	end
+	local filter = self.touchRegionFilter
+	if filter == nil then
+		return true
+	end
+	local ok, allowed = pcall(filter, pos)
+	return ok and allowed ~= false
+end
+
+function ShipCameraController:_onInputBegan(input, gameProcessed)
+	if not self.started or not self.orbitEnabled or gameProcessed then
+		return
+	end
+	local t = input.UserInputType
+	if t == Enum.UserInputType.MouseButton2 then
+		if not self:_isModalOpen() then
+			self:_lockMouse()
+		end
+	elseif t == Enum.UserInputType.Touch then
+		if not self:_isModalOpen() and self.activeTouch == nil then
+			local pos = input.Position
+			if self:_touchAllowed(pos) then
+				self.activeTouch = input
+				self.lastTouchPos = Vector2.new(pos.X, pos.Y)
+			end
+		end
+	end
+end
+
+function ShipCameraController:_onInputChanged(input)
+	if not self.started or not self.orbitEnabled then
+		return
+	end
+	if input.UserInputType == Enum.UserInputType.MouseWheel then
+		if not self:_isModalOpen() then
+			self:zoomBy(-input.Position.Z * self.zoomStep)
+		end
+	elseif input.UserInputType == Enum.UserInputType.Touch and input == self.activeTouch then
+		if self.pinchActive then
+			self.lastTouchPos = Vector2.new(input.Position.X, input.Position.Y)
+			return
+		end
+		local pos = Vector2.new(input.Position.X, input.Position.Y)
+		local last = self.lastTouchPos
+		self.lastTouchPos = pos
+		if last ~= nil then
+			local dx = pos.X - last.X
+			local dy = pos.Y - last.Y
+			if dx ~= 0 or dy ~= 0 then
+				self:orbitBy(-dx * self.touchSensitivity, dy * self.touchSensitivity)
+			end
+		end
+	end
+end
+
+function ShipCameraController:_onInputEnded(input)
+	if self.activeTouch ~= nil and input == self.activeTouch then
+		self.activeTouch = nil
+		self.lastTouchPos = nil
+	end
+	if input.UserInputType == Enum.UserInputType.MouseButton2 then
+		self:_releaseDrag()
+	end
+end
+
+function ShipCameraController:_onTouchPinch(_positions, scale, _velocity, state)
+	if not self.started or not self.orbitEnabled then
+		return
+	end
+	if self:_isModalOpen() then
+		self.pinchActive = false
+		return
+	end
+	if state == Enum.UserInputState.Begin then
+		self.pinchActive = true
+		self.pinchStartDistance = self.orbitTargetDistance
+		return
+	end
+	if state == Enum.UserInputState.Change then
+		if not self.pinchActive then
+			self.pinchActive = true
+			self.pinchStartDistance = self.orbitTargetDistance
+			return
+		end
+		local s = tonumber(scale) or 1
+		if s > 0.05 and self.pinchStartDistance ~= nil then
+			self:setZoomTarget(self.pinchStartDistance / s)
+		end
+		return
+	end
+	if state == Enum.UserInputState.End or state == Enum.UserInputState.Cancel then
+		self.pinchActive = false
+		self.pinchStartDistance = nil
+	end
+end
+
+function ShipCameraController:_readGamepadOrbit()
+	local xSum, ySum = 0, 0
+	local found = false
+	local pads = nil
+	local okPads, res = pcall(function()
+		return UserInputService:GetConnectedGamepads()
+	end)
+	if okPads and type(res) == "table" then
+		pads = res
+	end
+	if pads == nil then
+		pads = {
+			Enum.UserInputType.Gamepad1,
+			Enum.UserInputType.Gamepad2,
+			Enum.UserInputType.Gamepad3,
+			Enum.UserInputType.Gamepad4,
+		}
+	end
+	for _, pad in ipairs(pads) do
+		local ok, state = pcall(function()
+			return UserInputService:GetGamepadState(pad)
+		end)
+		if ok and type(state) == "table" then
+			local stick = state[Enum.KeyCode.Thumbstick2]
+			if stick ~= nil and stick.Position ~= nil then
+				local x, y = deadzoneAxis(stick.Position.X, stick.Position.Y, self.stickDeadzone)
+				if x ~= 0 or y ~= 0 then
+					xSum += x
+					ySum += y
+					found = true
+				end
+			end
+		end
+	end
+	if not found then
+		return 0, 0
+	end
+	return math.clamp(xSum, -1, 1), math.clamp(ySum, -1, 1)
+end
+
+function ShipCameraController:_updateOrbitInput(dt)
+	if not self.orbitEnabled then
+		self:_releaseDrag()
+		return
+	end
+	if self:_isModalOpen() then
+		self:_releaseDrag()
+		self:_releaseTouch()
+		return
+	end
+
+	-- Mouse drag: delta per frame while button held.
+	if self.mouseDragging then
+		if not UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton2) then
+			self:_releaseDrag()
+		else
+			local delta = UserInputService:GetMouseDelta()
+			if delta.X ~= 0 or delta.Y ~= 0 then
+				self:orbitBy(-delta.X * self.yawSensitivity, delta.Y * self.pitchSensitivity)
+			end
+		end
+	end
+
+	-- Gamepad right stick orbit (dt based, 0.15 deadzone).
+	local gx, gy = self:_readGamepadOrbit()
+	if gx ~= 0 or gy ~= 0 then
+		self:orbitBy(-gx * self.stickOrbitSpeed * dt, -gy * self.stickPitchSpeed * dt)
+	end
+end
+
+-- Obstruction raycast ----------------------------------------------------------
+function ShipCameraController:_refreshRayFilter(now)
+	if self.rayParams ~= nil and now < self.rayFilterAt then
+		return
+	end
+	self.rayFilterAt = now + DEFAULTS.RayFilterRefreshInterval
+	if self.rayParams == nil then
+		local params = RaycastParams.new()
+		params.FilterType = Enum.RaycastFilterType.Exclude
+		params.IgnoreWater = true
+		params.RespectCanCollide = true
+		self.rayParams = params
+	end
+	local list = self.filterList
+	if list == nil then
+		list = {}
+		self.filterList = list
+	end
+	table.clear(list)
+
+	local ship = self.ship
+	if ship ~= nil then
+		if ship.model ~= nil then
+			table.insert(list, ship.model)
+		end
+		if ship.root ~= nil then
+			table.insert(list, ship.root)
+		end
+		if ship.seats ~= nil then
+			for _, seat in pairs(ship.seats) do
+				if seat ~= nil then
+					table.insert(list, seat)
+				end
+			end
+		end
+	end
+	local character = self.player ~= nil and self.player.Character or nil
+	if character ~= nil then
+		table.insert(list, character)
+	end
+	local cam = Workspace.CurrentCamera
+	if cam ~= nil then
+		table.insert(list, cam)
+	end
+	for _, name in ipairs(CAMERA_EXCLUDE_NAMES) do
+		local inst = Workspace:FindFirstChild(name)
+		if inst ~= nil then
+			table.insert(list, inst)
+		end
+	end
+	local okTag, tagged = pcall(function()
+		return CollectionService:GetTagged("DistanceCullDecorativeVFX")
+	end)
+	if okTag and type(tagged) == "table" then
+		for _, inst in ipairs(tagged) do
+			table.insert(list, inst)
+		end
+	end
+	self.rayParams.FilterDescendantsInstances = list
+end
+
+-- QA state ---------------------------------------------------------------------
+function ShipCameraController:_publishQa(force)
+	local now = os.clock()
+	if not force and now - self.lastQaAt < DEFAULTS.QaPublishInterval then
+		return
+	end
+	self.lastQaAt = now
+	if self.playerGui == nil and self.player ~= nil then
+		self.playerGui = self.player:FindFirstChildOfClass("PlayerGui")
+	end
+	local gui = self.playerGui
+	if gui == nil then
+		return
+	end
+	gui:SetAttribute("ShipCameraMode", self.cameraMode)
+	gui:SetAttribute("ShipCameraOrbitEnabled", self.orbitEnabled == true and self.shipCameraActive == true)
+	gui:SetAttribute("ShipCameraState", self.state)
+	gui:SetAttribute("ShipCameraYaw", math.deg(self.orbitYaw))
+	gui:SetAttribute("ShipCameraPitch", math.deg(self.orbitPitch))
+	gui:SetAttribute("ShipCameraDistance", self.orbitDistance)
+	gui:SetAttribute("ShipCameraTargetDistance", self.orbitTargetDistance)
+	gui:SetAttribute("ShipCameraDragging", self.mouseDragging == true or self.activeTouch ~= nil)
+	gui:SetAttribute("ShipCameraMouseLocked", self.mouseLocked == true)
+	gui:SetAttribute("ShipCameraColliding", self.cameraObstructed == true)
+end
+
+function ShipCameraController:getOrbitState()
+	return {
+		enabled = self.orbitEnabled == true and self.shipCameraActive == true,
+		mode = self.cameraMode,
+		shipCameraActive = self.shipCameraActive == true,
+		helmSeated = self.helmSeated == true,
+		yaw = self.orbitYaw,
+		pitch = self.orbitPitch,
+		distance = self.orbitDistance,
+		targetDistance = self.orbitTargetDistance,
+		minDistance = self.orbitMinDistance,
+		maxDistance = self.orbitMaxDistance,
+		obstructed = self.cameraObstructed == true,
+		dragging = self.mouseDragging == true or self.activeTouch ~= nil,
+		mouseLocked = self.mouseLocked == true,
+	}
+end
+
+-- Frame update -----------------------------------------------------------------
 function ShipCameraController:_update(dt)
 	if not self.started then
 		return
@@ -172,6 +788,21 @@ function ShipCameraController:_update(dt)
 	end
 	local now = os.clock()
 	self:_refreshGate(now)
+	self:_updateSeatOccupancy(now)
+	local inSailing = self.state == "NormalSailing"
+	local helmSeated = self.helmSeated == true
+	local wantShip = (not inSailing) or helmSeated
+	self:_setOrbitEnabled(inSailing and helmSeated)
+	if not wantShip then
+		if self.shipCameraActive then
+			self:_releaseShipCamera()
+		end
+		self:_publishQa(false)
+		return
+	end
+	if not self.shipCameraActive then
+		self:_activateShipCamera()
+	end
 
 	local rootCF = root.CFrame
 	local rootPos = rootCF.Position
@@ -182,18 +813,63 @@ function ShipCameraController:_update(dt)
 	else
 		flatFwd = flatFwd.Unit
 	end
-	local up = Vector3.new(0, 1, 0)
 
-	local desiredPos = rootPos - flatFwd * self.offsetBack + up * self.offsetUp
-	local lookTarget = rootPos + up * self.lookUp + flatFwd * self.lookForward
+	local lookTarget = rootPos + UP * self.lookUp + flatFwd * self.lookForward
+	local introLookTarget = rootPos + UP * self.introLookUp + flatFwd * self.introLookForward
+	local desiredPos = rootPos - flatFwd * self.offsetBack + UP * self.offsetUp
+	local posSharpness = self.positionSharpness
+	local lookSharpness = self.lookSharpness
+
+	if self.orbitEnabled then
+		self:_updateOrbitInput(dt)
+		self:_refreshRayFilter(now)
+
+		-- Orbit direction relative to flattened ship heading.
+		local behind = -flatFwd
+		local yawed = rotateAroundY(behind, self.orbitYaw)
+		local cp = math.cos(self.orbitPitch)
+		local sp = math.sin(self.orbitPitch)
+		local dirToCam = Vector3.new(yawed.X * cp, sp, yawed.Z * cp)
+
+		-- Exponential zoom-distance damping.
+		local zoomAlpha = 1 - math.exp(-self.orbitSharpness * dt)
+		self.orbitDistance = self.orbitDistance + (self.orbitTargetDistance - self.orbitDistance) * zoomAlpha
+		local dist = math.clamp(self.orbitDistance, self.orbitMinDistance, self.orbitMaxDistance)
+
+		-- Pull the camera in when terrain / cave geometry blocks it.
+		local resolvedDist = dist
+		local rayParams = self.rayParams
+		if rayParams ~= nil and dist > 0.05 then
+			local hit = Workspace:Raycast(lookTarget, dirToCam * dist, rayParams)
+			if hit ~= nil then
+				self.cameraObstructed = true
+				local pull = math.max(self.minCollisionDistance, hit.Distance - self.collisionMargin)
+				resolvedDist = math.min(dist, pull)
+			else
+				self.cameraObstructed = false
+			end
+		else
+			self.cameraObstructed = false
+		end
+
+		desiredPos = lookTarget + dirToCam * resolvedDist
+		posSharpness = if self.cameraObstructed then self.collisionSharpness else self.orbitSharpness
+		lookSharpness = self.orbitLookSharpness
+	else
+		self.cameraObstructed = false
+		lookTarget = introLookTarget
+		self:_releaseAllInput()
+	end
+
+	local up = UP
 
 	if not self.initialized or self.currentPos == nil or self.currentLook == nil then
 		self.currentPos = desiredPos
 		self.currentLook = lookTarget
 		self.initialized = true
 	else
-		local posAlpha = 1 - math.exp(-self.positionSharpness * dt)
-		local lookAlpha = 1 - math.exp(-self.lookSharpness * dt)
+		local posAlpha = 1 - math.exp(-posSharpness * dt)
+		local lookAlpha = 1 - math.exp(-lookSharpness * dt)
 		self.currentPos = self.currentPos + (desiredPos - self.currentPos) * posAlpha
 		self.currentLook = self.currentLook + (lookTarget - self.currentLook) * lookAlpha
 	end
@@ -203,8 +879,8 @@ function ShipCameraController:_update(dt)
 	if not self.afterSternClear then
 		local bowPos = self:_getBowPos(rootPos, flatFwd)
 		local planarDelta = Vector3.new(bowPos.X - self.gatePos.X, 0, bowPos.Z - self.gatePos.Z)
-		local dist = planarDelta.Magnitude
-		local t = math.clamp(1 - dist / self.fovNearDistance, 0, 1)
+		local distToGate = planarDelta.Magnitude
+		local t = math.clamp(1 - distToGate / self.fovNearDistance, 0, 1)
 		targetFov = self.baseFOV + (self.waterfallFOV - self.baseFOV) * t
 	end
 	local fovAlpha = 1 - math.exp(-self.fovSharpness * dt)
@@ -232,12 +908,80 @@ function ShipCameraController:_update(dt)
 	if (target - eye).Magnitude < 0.05 then
 		target = eye + flatFwd
 	end
+	local lookCF = CFrame.lookAt(eye, target, up)
+	local focusCF = CFrame.lookAt(target, target + (target - eye), up)
 
 	pcall(function()
 		cam.CameraType = Enum.CameraType.Scriptable
-		cam.CFrame = CFrame.lookAt(eye, target, up)
+		cam.CFrame = lookCF
+		cam.Focus = focusCF
 		cam.FieldOfView = self.currentFov
 	end)
+	self.currentFocus = focusCF
+	self:_publishQa(false)
+end
+
+function ShipCameraController:_connectInput()
+	local connections = {}
+	local function add(conn)
+		if conn ~= nil then
+			table.insert(connections, conn)
+		end
+	end
+	add(UserInputService.InputBegan:Connect(function(input, gameProcessed)
+		self:_onInputBegan(input, gameProcessed)
+	end))
+	add(UserInputService.InputChanged:Connect(function(input)
+		self:_onInputChanged(input)
+	end))
+	add(UserInputService.InputEnded:Connect(function(input)
+		self:_onInputEnded(input)
+	end))
+	local okPinch, pinchConn = pcall(function()
+		return UserInputService.TouchPinch:Connect(function(positions, scale, velocity, state)
+			self:_onTouchPinch(positions, scale, velocity, state)
+		end)
+	end)
+	if okPinch and pinchConn ~= nil then
+		add(pinchConn)
+	end
+	if self.player ~= nil then
+		add(self.player.CharacterAdded:Connect(function()
+			self:_releaseAllInput()
+			self:_updateSeatOccupancy(os.clock(), true)
+			task.defer(function()
+				if not self.started then
+					return
+				end
+				local inSailing = self.state == "NormalSailing"
+				local wantShip = (not inSailing) or self.helmSeated == true
+				if not wantShip then
+					self:_applyCharacterCamera()
+				end
+			end)
+		end))
+	end
+	local okLost, lostConn = pcall(function()
+		return GuiService.MenuOpened:Connect(function()
+			self:_releaseAllInput()
+		end)
+	end)
+	if okLost and lostConn ~= nil then
+		add(lostConn)
+	end
+	self.inputConns = connections
+end
+
+function ShipCameraController:_disconnectInput()
+	local list = self.inputConns
+	self.inputConns = nil
+	if list ~= nil then
+		for _, conn in ipairs(list) do
+			pcall(function()
+				conn:Disconnect()
+			end)
+		end
+	end
 end
 
 function ShipCameraController:start()
@@ -247,26 +991,42 @@ function ShipCameraController:start()
 	self.started = true
 	self.initialized = false
 	self.shakeStrength = 0
+	self.cameraMode = "ship"
+	self.shipCameraActive = true
+	self:_captureCameraBaseline()
+	self:_updateSeatOccupancy(os.clock(), true)
+	self.orbitEnabled = self.state == "NormalSailing" and self.helmSeated == true
 	local cam = Workspace.CurrentCamera
 	if cam ~= nil then
 		pcall(function()
 			cam.CameraType = Enum.CameraType.Scriptable
 		end)
 	end
-	self.conn = RunService.RenderStepped:Connect(function(dt)
+	self:_connectInput()
+	pcall(function()
+		RunService:UnbindFromRenderStep(RENDER_STEP_NAME)
+	end)
+	RunService:BindToRenderStep(RENDER_STEP_NAME, Enum.RenderPriority.Camera.Value + 1, function(dt)
 		self:_update(dt)
 	end)
+	self:_publishQa(true)
 end
 
 function ShipCameraController:stop()
 	self.started = false
-	if self.conn ~= nil then
-		pcall(function()
-			self.conn:Disconnect()
-		end)
-		self.conn = nil
-	end
+	pcall(function()
+		RunService:UnbindFromRenderStep(RENDER_STEP_NAME)
+	end)
+	self:_disconnectInput()
+	self:_releaseAllInput()
 	self.shakeStrength = 0
+	self:_publishQa(true)
+end
+
+function ShipCameraController:destroy()
+	self:stop()
+	self.touchRegionFilter = nil
+	self.ship = nil
 end
 
 function ShipCameraController:onImpact(strength)
@@ -299,6 +1059,19 @@ function ShipCameraController:setState(state)
 	elseif state == "WorldReveal" or state == "NormalSailing" then
 		self.afterSternClear = true
 	end
+	local inSailing = state == "NormalSailing"
+	self:_updateSeatOccupancy(os.clock(), true)
+	local helmSeated = self.helmSeated == true
+	local wantShip = (not inSailing) or helmSeated
+	if wantShip then
+		if not self.shipCameraActive then
+			self:_activateShipCamera()
+		end
+	else
+		self:_releaseShipCamera()
+	end
+	self:_setOrbitEnabled(inSailing and helmSeated)
+	self:_publishQa(true)
 end
 
 return ShipCameraController

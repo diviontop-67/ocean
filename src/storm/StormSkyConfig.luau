@@ -10,9 +10,10 @@
 	StormWeatherDirector use the same heading so sky drift, rain fall
 	direction, rain curtains and GlobalWind all lean the same way.
 
-	Assets: legacy cloud card defaults are empty in skybox-only mode; only the
-	rain-curtain art default remains. StormWeather uses these ids only when the
-	caller does not pass a matching texture key; passing "" disables a layer.
+	Assets: approved soft V2 cloud card defaults (StormSkyConfig.Assets) feed the
+	partial CloudCards deck built by StormWeather; StormWeather uses these ids
+	only when the caller does not pass a matching texture key; passing ""
+	disables a layer. The skybox itself is only a clean open-sky gradient.
 ]]
 
 export type SkyLayerName =
@@ -98,7 +99,7 @@ export type SkyFaceSet = {
 export type StormSkyConfigShape = {
 	WindHeading: Vector3,
 	ReferenceWindSpeed: number,
-	SkyboxOnly: boolean, -- true: no near cloud cards/3D volumes; clouds live in seamless skybox
+	SkyboxOnly: boolean, -- true: no cloud cards (skybox-only); false: partial CloudCards deck
 	SkyFaces: {
 		base: SkyFaceSet,
 		flash: SkyFaceSet,
@@ -123,68 +124,70 @@ local StormSkyConfig: StormSkyConfigShape = {
 	WindHeading = Vector3.new(22, 0, -10).Unit, -- canonical wind heading (matches WeatherDirector GlobalWind)
 	ReferenceWindSpeed = 30,
 
-	-- User-directed sky approach: distant storm cloud bands merged into a
-	-- seamless six-face skybox; no near cloud cards or near 3D cloud volumes
-	-- (they read as square planes / floating blobs and looked too close).
-	SkyboxOnly = true,
-	-- Storm skybox V5: original seamless six-face cinematic storm sky
-	-- (tools/gen_storm_sky_v5.py; _asset_ids_sky_v5.json). Layered dark slate
-	-- storm ceiling, cumulonimbus masses/anvils, hazy horizon, restrained
-	-- diffused light break ahead; identical-geometry lightning flash set.
+	-- User-directed sky approach: clean open-sky gradient backdrop (plain
+	-- StormGrey sky textures; no cloud images painted onto the skybox) plus a
+	-- PARTIAL deck of soft painted CloudCards clustered in storm sectors
+	-- (StormWeather buildCloudDeck). No 3D hero cloud meshes.
+	SkyboxOnly = false,
+	-- Plain gradient StormGrey skybox (sides/up/down) from _asset_ids.json:
+	-- sides (Rt/Lf/Bk/Ft) = StormGrey_skySide 88441351756671,
+	-- Up = StormGrey_skyUp 80154768900085, Dn = StormGrey_skyDown 130165588077738.
+	-- Base and flash use the SAME plain gradient faces (no skybox cloud images
+	-- or swap that reads as a painted cloud picture); lightning flashes through
+	-- Lighting + CloudCards + beams. Title menu uses the same set.
 	SkyFacesTitle = {
 		base = {
-			Rt = "rbxassetid://120674708423501",
-			Lf = "rbxassetid://95159345279007",
-			Up = "rbxassetid://119194079440491",
-			Dn = "rbxassetid://88526429314886",
-			Bk = "rbxassetid://95731327258366",
-			Ft = "rbxassetid://95405753533126",
+			Rt = "rbxassetid://88441351756671",
+			Lf = "rbxassetid://88441351756671",
+			Up = "rbxassetid://80154768900085",
+			Dn = "rbxassetid://130165588077738",
+			Bk = "rbxassetid://88441351756671",
+			Ft = "rbxassetid://88441351756671",
 		},
 		flash = {
-			Rt = "rbxassetid://131493049241068",
-			Lf = "rbxassetid://99017325640263",
-			Up = "rbxassetid://117481425335893",
-			Dn = "rbxassetid://91602166262124",
-			Bk = "rbxassetid://84353361528501",
-			Ft = "rbxassetid://129747215029311",
+			Rt = "rbxassetid://88441351756671",
+			Lf = "rbxassetid://88441351756671",
+			Up = "rbxassetid://80154768900085",
+			Dn = "rbxassetid://130165588077738",
+			Bk = "rbxassetid://88441351756671",
+			Ft = "rbxassetid://88441351756671",
 		},
 	},
 	SkyFaces = {
 		base = {
-			Rt = "rbxassetid://120674708423501",
-			Lf = "rbxassetid://95159345279007",
-			Up = "rbxassetid://119194079440491",
-			Dn = "rbxassetid://88526429314886",
-			Bk = "rbxassetid://95731327258366",
-			Ft = "rbxassetid://95405753533126",
+			Rt = "rbxassetid://88441351756671",
+			Lf = "rbxassetid://88441351756671",
+			Up = "rbxassetid://80154768900085",
+			Dn = "rbxassetid://130165588077738",
+			Bk = "rbxassetid://88441351756671",
+			Ft = "rbxassetid://88441351756671",
 		},
 		flash = {
-			Rt = "rbxassetid://131493049241068",
-			Lf = "rbxassetid://99017325640263",
-			Up = "rbxassetid://117481425335893",
-			Dn = "rbxassetid://91602166262124",
-			Bk = "rbxassetid://84353361528501",
-			Ft = "rbxassetid://129747215029311",
+			Rt = "rbxassetid://88441351756671",
+			Lf = "rbxassetid://88441351756671",
+			Up = "rbxassetid://80154768900085",
+			Dn = "rbxassetid://130165588077738",
+			Bk = "rbxassetid://88441351756671",
+			Ft = "rbxassetid://88441351756671",
 		},
 	},
 	-- Dark, low-detail unused-by-gaps cave sky face (WorldRevealClient cave
 	-- template uses this on all six faces with celestial bodies disabled).
 	CaveSkyFace = "rbxassetid://74824568540475",
 
-	-- Skybox-only mode: painted cloud card layers are disabled. Only the rain
-	-- curtain art default remains because rain curtains are a rain visual, not
-	-- clouds (hidden during the rain cycle's dry pause). The storm clouds come
-	-- exclusively from the seamless SkyFaces skybox above + Atmosphere/fog.
+	-- Sparse painted CloudCards deck: approved high-res soft V2 storm art
+	-- (assets/sky_v2, Approved in _asset_ids.json) only. No StormGrey low-res
+	-- cloud textures and no cloud images on the skybox.
 	Assets = {
-		canopyCeiling = "", -- disabled (skybox-only clouds)
-		canopyAlt = "", -- disabled (skybox-only clouds)
-		stormTower = "", -- disabled (skybox-only clouds)
-		stormAnvil = "", -- disabled (skybox-only clouds)
-		shelfCloud = "", -- disabled (skybox-only clouds)
-		mammatus = "", -- disabled (skybox-only clouds)
-		scudRagged = "", -- disabled (skybox-only clouds)
-		scudRaggedB = "", -- disabled (skybox-only clouds)
-		rainCurtainWide = "rbxassetid://109414703704387", -- assets/sky_v2/StormSkyV2_RainCurtain.png
+		canopyCeiling = "rbxassetid://79569834969344", -- StormSkyV2_Canopy_A
+		canopyAlt = "rbxassetid://86398411790655", -- StormSkyV2_Canopy_B
+		stormTower = "rbxassetid://72743609054169", -- StormSkyV2_Tower
+		stormAnvil = "rbxassetid://85200644667976", -- StormSkyV2_Anvil
+		shelfCloud = "rbxassetid://76429580408721", -- StormSkyV2_Shelf
+		mammatus = "rbxassetid://122186625716945", -- StormSkyV2_Mammatus
+		scudRagged = "rbxassetid://81462545643466", -- StormSkyV2_Scud_A
+		scudRaggedB = "rbxassetid://133983600267275", -- StormSkyV2_Scud_B
+		rainCurtainWide = "rbxassetid://109414703704387", -- StormSkyV2_RainCurtain
 	},
 
 	-- Shared with StormWeather's lightning-driven card Brightness lift.
@@ -225,7 +228,7 @@ local StormSkyConfig: StormSkyConfigShape = {
 	-- and one restrained mammatus patch. Cards remain for soft distant fill and
 	-- rain curtains. Tiers: 1=low (10 volumes), 2=medium (+6), 3=high (+3).
 	HeroClouds = {
-		Enabled = false, -- skybox-only mode: near cloud volumes removed by user request
+		Enabled = false, -- 3D cloud volumes disabled by user request; clouds are painted CloudCards only
 		TextureId = "rbxassetid://77144676795949", -- StormCloud_Albedo (embedded on import)
 		FlashColor = Color3.fromRGB(226, 236, 246),
 		-- MeshId values are read-only at runtime: templates live in

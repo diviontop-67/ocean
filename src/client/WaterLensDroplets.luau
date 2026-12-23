@@ -8,6 +8,14 @@ per-player ScreenGui, animated purely on the client.  Three pooled layers:
   B. Larger lens beads             (edges + some centre, clear vision kept)
   C. Runoff streaks / smear        (slide down, fade; 1-2.5 s after stern clear)
 
+Runtime spawning is waterfall-only: droplets appear from the Bow/Hull/Stern/Clear
+events sent by the island tunnel waterfall crossing, and are fully cleared
+within ~2.4 s after Stern.  Ambient rain/wind exposure and ocean surface splash
+no longer spawn droplets (setEnvironment still publishes exposure/shelter/
+underwater/wind observability and clears streaks underwater; pure compute*
+helpers remain intact for audio/QA).  QA scenario names are still supported as
+explicit one-shot demonstrations.
+
 Sprites are original transparent PNGs (assets/lens/*, uploaded; IDs recorded in
 _asset_ids_tunnel_waterfall.json).  If an asset ID is unavailable a transparent
 procedural rounded-bead Frame is used instead.
@@ -22,10 +30,23 @@ Public API (module-level; forwards to the local controller):
 
 QA hooks:
   RemoteEvent  ReplicatedStorage.TunnelLensDroplets   (server -> all clients;
-                                                       FireAllClients("Bow"|"Hull"|"Stern"|"Clear"|"Demo"))
+                                                       FireAllClients("Bow"|"Hull"|"Stern"|"Clear"|"Demo"
+                                                       | "RainLight"|"RainHeavy"|"SplashMedium"|"SplashStrong"
+                                                       | "Sheltered"|"DryClear"|"UnderwaterClear"))
   BindableEvent ReplicatedStorage.TunnelLensDropletsQA (client-only local QA;
-                                                       Event:Fire("Demo"))
-  Attribute    Workspace.Tunnel "QA_LensAction"        (string action, e.g. "Demo")
+                                                       Event:Fire("Demo") / scenario names above)
+  Attribute    Workspace.Tunnel "QA_LensAction"        (string action or scenario name)
+
+QA attributes (only while the client is running):
+  ScreenGui Workspace.<LocalPlayer>.PlayerGui.WaterLensDropletsGui:
+    ActiveDroplets, Exposure (alias exposure), SplashCount (alias splashCount),
+    RainFactor, RainIntensity, Shelter, Underwater, Scenario, LastAction,
+    TriggerCount, DemoRunning, ClearedAt
+  Workspace.PoolDebug (mirror, safe to poll from server-side QA):
+    LensExposure, LensActiveDroplets, LensSplashCount, LensScenario, LensUnderwater
+  Camera immersion state (published by StormOceanClient, immediate on start):
+    Workspace.OceanCameraUnderwater (boolean), Workspace.OceanCameraDepth (number),
+    Workspace.OceanCameraInCave (boolean), Workspace.StormIndoorFactor (0..1)
 
 Require this ModuleScript from a LocalScript (or any client script) to boot it:
     local WaterLensDroplets = require(ReplicatedStorage.OceanShared.WaterLensDroplets)
@@ -67,6 +88,225 @@ local DEFAULTS = {
 	PoolSmears = 2,
 }
 WaterLensDroplets.Defaults = DEFAULTS
+
+-- Ambient rain tuning kept in one place so the tests and controller agree.
+local AMBIENT = {
+	Interval = 0.12, -- ~8.3 Hz spawn cadence (contract: 5-10 Hz)
+	MaxRate = 2.5, -- drops/second at full exposure (contract: ~2-3/s)
+	WindScale = 0.004, -- wind studs/s -> normalized screen-units/s
+	MaxWindDrift = 0.18, -- clamp on projected normalized drift
+	RunoffChance = 0.07, -- occasional runoff streak per ambient drop
+}
+WaterLensDroplets.Ambient = AMBIENT
+
+local function clamp01(v)
+	if v ~= v then
+		return 0
+	end
+	if v < 0 then
+		return 0
+	elseif v > 1 then
+		return 1
+	end
+	return v
+end
+
+local function finiteNumber(v, fallback)
+	local n = tonumber(v)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
+-- Pure exposure envelope: 0 when dry, underwater or fully sheltered; ~1 at
+-- full storm rain in the open. All inputs sanitized/clamped.
+function WaterLensDroplets.computeExposure(rainFactor, rainIntensity, shelter, underwater)
+	if underwater == true then
+		return 0
+	end
+	local shelterK = clamp01(finiteNumber(shelter, 0))
+	if shelterK >= 1 then
+		return 0
+	end
+	local factor = clamp01(finiteNumber(rainFactor, 0))
+	local intensity = math.clamp(finiteNumber(rainIntensity, 0), 0, 3)
+	if factor <= 0 or intensity <= 0 then
+		return 0
+	end
+	local base = factor * (0.35 + 0.65 * math.min(intensity, 1))
+	if intensity > 1 then
+		base *= 1 + math.min(intensity - 1, 1) * 0.15
+	end
+	return clamp01(base * (1 - shelterK))
+end
+
+-- Ambient rain spawn rating (drops/second). Full exposure = 2.5/s (within the
+-- contract's 2-3/s ceiling); zero whenever computeExposure is zero.
+function WaterLensDroplets.computeSpawnRate(exposure)
+	return clamp01(finiteNumber(exposure, 0)) * AMBIENT.MaxRate
+end
+
+-- Probability that one cadence tick (interval seconds) spawns a drop.
+function WaterLensDroplets.computeSpawnProbability(exposure, interval)
+	local step = math.max(finiteNumber(interval, AMBIENT.Interval), 1e-4)
+	return clamp01(WaterLensDroplets.computeSpawnRate(exposure) * step)
+end
+
+local function readVec3(v)
+	if v == nil then
+		return nil
+	end
+	local ok, x, y, z = pcall(function()
+		return v.X, v.Y, v.Z
+	end)
+	if ok and type(x) == "number" and type(y) == "number" and type(z) == "number" then
+		return x, y, z
+	end
+	return nil
+end
+
+local function readCameraAxes(cf)
+	if cf == nil then
+		return nil
+	end
+	local ok, rx, ry, rz, ux, uy, uz = pcall(function()
+		local r = cf.RightVector
+		local u = cf.UpVector
+		return r.X, r.Y, r.Z, u.X, u.Y, u.Z
+	end)
+	if ok
+		and type(rx) == "number" and type(ry) == "number" and type(rz) == "number"
+		and type(ux) == "number" and type(uy) == "number" and type(uz) == "number"
+	then
+		return rx, ry, rz, ux, uy, uz
+	end
+	return nil
+end
+
+-- Project world wind onto camera screen axes (x right, y down in normalized
+-- screen units/second) and clamp the drift magnitude. Pure and deterministic.
+function WaterLensDroplets.computeWindProjection(wind, cameraCFrame, maxDrift)
+	local wx, wy, wz = readVec3(wind)
+	if wx == nil then
+		return Vector2.new(0, 0)
+	end
+	if wx ~= wx or wy ~= wy or wz ~= wz then
+		return Vector2.new(0, 0)
+	end
+	local rx, ry, rz, ux, uy, uz = readCameraAxes(cameraCFrame)
+	if rx == nil then
+		return Vector2.new(0, 0)
+	end
+	local sx = wx * rx + wy * ry + wz * rz
+	local sy = -(wx * ux + wy * uy + wz * uz)
+	local drift = Vector2.new(sx * AMBIENT.WindScale, sy * AMBIENT.WindScale)
+	local limit = math.max(finiteNumber(maxDrift, AMBIENT.MaxWindDrift), 0)
+	local mag = drift.Magnitude
+	if mag > limit and mag > 1e-9 then
+		drift *= limit / mag
+	end
+	return drift
+end
+
+-- Underwater camera hysteresis helper. Enter when depth > enterDepth (camera
+-- below surface - 0.25), exit when depth < -exitDepth (camera above
+-- surface + 0.12), each held for `hold` seconds (0.10s). Mutates `state`
+-- ({underwater, pendingTarget, pendingTime, hold, enterDepth, exitDepth}) and
+-- returns (underwater, depth).
+function WaterLensDroplets.stepUnderwaterHysteresis(state, surfaceY, camY, dt)
+	if type(state) ~= "table" then
+		state = {}
+	end
+	local hold = math.max(finiteNumber(state.hold, 0.10), 0)
+	local enterDepth = finiteNumber(state.enterDepth, 0.25)
+	local exitDepth = finiteNumber(state.exitDepth, 0.12)
+	local step = math.max(finiteNumber(dt, 0), 0)
+	local depth = finiteNumber(surfaceY, 0) - finiteNumber(camY, 0)
+	local current = state.underwater == true
+	local target = current
+	if current then
+		if depth < -exitDepth then
+			target = false
+		end
+	elseif depth > enterDepth then
+		target = true
+	end
+	if target == current then
+		state.underwater = current
+		state.pendingTarget = nil
+		state.pendingTime = 0
+	else
+		if state.pendingTarget ~= target then
+			state.pendingTarget = target
+			state.pendingTime = 0
+		end
+		state.pendingTime = finiteNumber(state.pendingTime, 0) + step
+		if state.pendingTime >= hold then
+			current = target
+			state.pendingTarget = nil
+			state.pendingTime = 0
+		end
+		state.underwater = current
+	end
+	return current, depth
+end
+
+local function smooth01(v)
+	if v ~= v then
+		return 0
+	end
+	if v <= 0 then
+		return 0
+	elseif v >= 1 then
+		return 1
+	end
+	return v * v * (3 - 2 * v)
+end
+
+-- Cave indoor factor from Tunnel model attributes. `tunnel` =
+-- {origin: Vector3, length: number, clearWidth: number, clearHeight: number,
+--   axis: string?}. Returns 0..1, smooth near the portal/walls/floor.
+function WaterLensDroplets.computeIndoorFactor(camPos, tunnel)
+	if type(tunnel) ~= "table" then
+		return 0
+	end
+	local cx, cy, cz = readVec3(camPos)
+	if cx == nil then
+		return 0
+	end
+	local ox, oy, oz = readVec3(tunnel.origin)
+	if ox == nil then
+		return 0
+	end
+	local length = math.max(finiteNumber(tunnel.length, 200), 1)
+	local halfW = math.max(finiteNumber(tunnel.clearWidth, 34) * 0.5, 1)
+	local clearH = math.max(finiteNumber(tunnel.clearHeight, 58), 1)
+	local axis = tunnel.axis or "-Z"
+	local dx = cx - ox
+	local dz = cz - oz
+	local lateralX
+	local axial
+	if axis == "+Z" then
+		lateralX = dx
+		axial = dz
+	elseif axis == "-X" then
+		lateralX = dz
+		axial = -dx
+	elseif axis == "+X" then
+		lateralX = -dz
+		axial = dx
+	else -- "-Z" (canonical tunnel axis)
+		lateralX = dx
+		axial = -dz
+	end
+	local axialIn = smooth01((axial + 2) / 10)
+	local axialRear = smooth01((length + 2 - axial) / 4)
+	local lateral = 1 - smooth01((math.abs(lateralX) - (halfW - 2)) / 4)
+	local relY = cy - oy
+	local vertical = smooth01((relY + 3) / 3) * (1 - smooth01((relY - (clearH - 2)) / 4))
+	return clamp01(axialIn * axialRear * lateral * vertical)
+end
 
 local function isReducedMotion()
 	local ok, res = pcall(function()
@@ -182,6 +422,19 @@ function Controller.new(player)
 	self.BlurSize = 0
 	self.ActiveCount = 0
 	self.Triggers = 0
+
+	-- Environment / ambient rain state (fed every ~8 Hz by StormOceanClient).
+	self.RainFactor = 0
+	self.RainIntensity = 0
+	self.Shelter = 0
+	self.Underwater = false
+	self.Wind = Vector3.new(0, 0, 0)
+	self.Exposure = 0
+	self.AmbientAccum = 0
+	self.AmbientSpawned = 0
+	self.SplashCount = 0
+	self.Scenario = ""
+	self._poolDebug = nil
 
 	local playerGui = player:WaitForChild("PlayerGui", 30)
 	if playerGui == nil then
@@ -625,7 +878,281 @@ function Controller:onSternClear()
 	return self
 end
 
-function Controller:clearDrops()
+function Controller:_publishEnvironment()
+	local gui = self.Gui
+	if gui ~= nil then
+		gui:SetAttribute("Exposure", self.Exposure)
+		gui:SetAttribute("exposure", self.Exposure)
+		gui:SetAttribute("RainFactor", self.RainFactor)
+		gui:SetAttribute("RainIntensity", self.RainIntensity)
+		gui:SetAttribute("Shelter", self.Shelter)
+		gui:SetAttribute("Underwater", self.Underwater)
+		gui:SetAttribute("SplashCount", self.SplashCount)
+		gui:SetAttribute("splashCount", self.SplashCount)
+		gui:SetAttribute("Scenario", self.Scenario)
+		gui:SetAttribute("ActiveDroplets", self.ActiveCount)
+	end
+	local dbg = self._poolDebug
+	if dbg == nil or dbg.Parent == nil then
+		dbg = Workspace:FindFirstChild("PoolDebug")
+		self._poolDebug = dbg
+	end
+	if dbg ~= nil then
+		dbg:SetAttribute("LensExposure", self.Exposure)
+		dbg:SetAttribute("LensActiveDroplets", self.ActiveCount)
+		dbg:SetAttribute("LensSplashCount", self.SplashCount)
+		dbg:SetAttribute("LensScenario", self.Scenario)
+		dbg:SetAttribute("LensUnderwater", self.Underwater)
+	end
+end
+
+function Controller:_setActiveCount(active)
+	if active == self.ActiveCount then
+		return
+	end
+	self.ActiveCount = active
+	local gui = self.Gui
+	if gui ~= nil then
+		gui:SetAttribute("ActiveDroplets", active)
+	end
+	local dbg = self._poolDebug
+	if dbg == nil or dbg.Parent == nil then
+		dbg = Workspace:FindFirstChild("PoolDebug")
+		self._poolDebug = dbg
+	end
+	if dbg ~= nil then
+		dbg:SetAttribute("LensActiveDroplets", active)
+	end
+end
+
+local SCENARIOS = {
+	rainlight = { name = "RainLight", env = { rainFactor = 0.35, rainIntensity = 0.5, shelter = 0, underwater = false }, prime = 3 },
+	rainheavy = { name = "RainHeavy", env = { rainFactor = 1, rainIntensity = 1.5, shelter = 0, underwater = false }, prime = 6 },
+	splashmedium = { name = "SplashMedium", env = { rainFactor = 0.4, rainIntensity = 0.6, shelter = 0, underwater = false }, splash = 0.6 },
+	splashstrong = { name = "SplashStrong", env = { rainFactor = 0.7, rainIntensity = 1.0, shelter = 0, underwater = false }, splash = 1.4 },
+	sheltered = { name = "Sheltered", env = { rainFactor = 1, rainIntensity = 1.2, shelter = 1, underwater = false }, clear = true },
+	dryclear = { name = "DryClear", env = { rainFactor = 0, rainIntensity = 0, shelter = 0, underwater = false }, clear = true },
+	underwaterclear = { name = "UnderwaterClear", env = { rainFactor = 1, rainIntensity = 1.2, shelter = 0, underwater = true }, clear = true },
+}
+WaterLensDroplets.Scenarios = {
+	"RainLight",
+	"RainHeavy",
+	"SplashMedium",
+	"SplashStrong",
+	"Sheltered",
+	"DryClear",
+	"UnderwaterClear",
+}
+
+-- Environment snapshot from StormOceanClient (rain, shelter, underwater, wind).
+function Controller:setEnvironment(state)
+	if type(state) ~= "table" then
+		return self
+	end
+	local prevUnderwater = self.Underwater
+	self.RainFactor = clamp01(finiteNumber(state.rainFactor, 0))
+	self.RainIntensity = math.clamp(finiteNumber(state.rainIntensity, 0), 0, 3)
+	self.Shelter = clamp01(finiteNumber(state.shelter, 0))
+	local wind = state.wind
+	self.Wind = if typeof(wind) == "Vector3" then wind else Vector3.new(0, 0, 0)
+	self.Underwater = state.underwater == true
+	self.Exposure = WaterLensDroplets.computeExposure(self.RainFactor, self.RainIntensity, self.Shelter, self.Underwater)
+	if self.Exposure <= 0 or self.Shelter >= 1 then
+		self.AmbientAccum = 0
+	end
+	if self.Underwater and not prevUnderwater and self.Ready then
+		-- Surface drops are cleared while the camera is underwater.
+		self:_clearSprites()
+	end
+	if self.Ready then
+		self:_publishEnvironment()
+	end
+	return self
+end
+
+-- Internal pooled impact splash used by QA scenarios only.
+function Controller:_spawnSplash(strength, wind)
+	if not self.Ready then
+		return self
+	end
+	if self.Underwater or self.Shelter >= 1 then
+		return self
+	end
+	self.Reduced = isReducedMotion()
+	local s = math.clamp(finiteNumber(strength, 1), 0, 2)
+	if typeof(wind) == "Vector3" then
+		self.Wind = wind
+	end
+	self.SplashCount += 1
+	local vw, vh = self:_viewport()
+	local scale = math.clamp(math.min(vw, vh) / 720, 0.65, 1.9)
+	local reduced = self.Reduced
+	local cam = Workspace.CurrentCamera
+	local drift = if cam ~= nil
+		then WaterLensDroplets.computeWindProjection(self.Wind, cam.CFrame, AMBIENT.MaxWindDrift)
+		else Vector2.new(0, 0)
+	local nSpecks = math.clamp(math.floor(2 + 4 * s + 0.5), 2, 10)
+	if reduced then
+		nSpecks = math.min(nSpecks, 3)
+	end
+	for _ = 1, nSpecks do
+		self:_spawnSpeck({
+			nx = 0.10 + math.random() * 0.80,
+			ny = 0.10 + math.random() * 0.72,
+			pxSize = (9 + math.random() * (12 + 10 * s)) * scale,
+			rot = math.random() * 360,
+			rotSpeed = (math.random() - 0.5) * 40,
+			vnx = if reduced then 0 else drift.X * 1.4 + (math.random() - 0.5) * 0.05,
+			vny = if reduced then 0 else drift.Y * 1.4 + 0.04 + math.random() * 0.06 * (0.5 + s),
+			life = 0.32 + math.random() * 0.26,
+			fadeIn = 0.03,
+			fadeOut = 0.26,
+			peak = math.clamp(0.75 + math.random() * 0.2, 0, 1),
+		})
+	end
+	local nBeads = math.clamp(math.floor(1 + 2 * s + 0.5), 1, 4)
+	if reduced then
+		nBeads = 1
+	end
+	for _ = 1, nBeads do
+		local p = self:_edgeBeadParams(vw, vh)
+		p.vnx = if reduced then 0 else drift.X * 1.2 + (p.vnx or 0)
+		p.vny = if reduced then 0 else drift.Y * 1.2 + (p.vny or 0)
+		p.pxSize *= 0.85 + 0.20 * s
+		self:_spawnBead(p)
+	end
+	self:_publishEnvironment()
+	return self
+end
+
+-- Runtime ocean crest / boat impact splashes no longer put droplets on the
+-- lens; screen droplets are waterfall-crossing only. Kept as a stable facade
+-- for callers/tests (use QA scenarios to demo a splash explicitly).
+function Controller:onSurfaceSplash(_strength, _wind)
+	return self
+end
+
+-- QA scenarios (RemoteEvent / BindableEvent / Tunnel.QA_LensAction).
+function Controller:applyScenario(name)
+	if not self.Ready then
+		return self
+	end
+	local key = string.lower(tostring(name or ""))
+	local scenario = SCENARIOS[key]
+	if scenario == nil then
+		return self
+	end
+	self.Reduced = isReducedMotion()
+	self.Scenario = scenario.name
+	local env = scenario.env
+	local wind = self.Wind
+	if scenario.clear then
+		self:_clearSprites()
+	end
+	self:setEnvironment({
+		rainFactor = env.rainFactor,
+		rainIntensity = env.rainIntensity,
+		shelter = env.shelter,
+		underwater = env.underwater,
+		wind = wind,
+	})
+	if scenario.splash ~= nil then
+		self:_spawnSplash(scenario.splash, wind)
+	end
+	if scenario.prime ~= nil and self.Exposure > 0 then
+		for _ = 1, scenario.prime do
+			self:_spawnAmbient()
+		end
+	end
+	if self.Gui ~= nil then
+		self.Gui:SetAttribute("Scenario", scenario.name)
+		self.Gui:SetAttribute("LastAction", scenario.name)
+	end
+	self:_publishEnvironment()
+	return self
+end
+
+-- Ambient rain drop: edge-biased pooled bead/speck, wind-projected drift,
+-- occasional runoff streak. Never creates new sprites (pre-created pools only).
+function Controller:_spawnAmbient(forceKind)
+	if not self.Ready or self.Exposure <= 0 then
+		return
+	end
+	local vw, vh = self:_viewport()
+	local scale = math.clamp(math.min(vw, vh) / 720, 0.65, 1.9)
+	local reduced = isReducedMotion()
+	self.Reduced = reduced
+	local exposure = clamp01(self.Exposure)
+	local cam = Workspace.CurrentCamera
+	local wind = if cam ~= nil
+		then WaterLensDroplets.computeWindProjection(self.Wind, cam.CFrame, AMBIENT.MaxWindDrift)
+		else Vector2.new(0, 0)
+	local beadEdge = math.random() < 0.78
+	local left = math.random() < 0.5
+	local nx = if beadEdge
+		then (if left then 0.06 + math.random() * 0.16 else 0.78 + math.random() * 0.16)
+		else 0.28 + math.random() * 0.44
+	local ny = 0.10 + math.random() * 0.78
+	local slide = (3 + math.random() * 5) / vh
+	local vnx = if reduced then 0 else wind.X + (math.random() - 0.5) * 6 / vw
+	local vny = if reduced then 0 else wind.Y + slide
+	local beadChance = 0.30 + exposure * 0.20
+	if forceKind == "bead" or (forceKind == nil and math.random() < beadChance) then
+		local size = (if beadEdge then 78 + math.random() * 50 else 54 + math.random() * 30) * scale * (0.75 + 0.25 * exposure)
+		self:_spawnBead({
+			nx = nx,
+			ny = ny,
+			pxSize = size,
+			rot = (math.random() - 0.5) * (if beadEdge then 26 else 14),
+			rotSpeed = 0,
+			vnx = vnx,
+			vny = vny,
+			peak = (0.62 + math.random() * 0.24) * (0.70 + 0.30 * exposure),
+			life = if reduced then 1.3 + math.random() * 0.6 else 1.8 + math.random() * 1.1,
+			fadeIn = 0.10,
+			fadeOut = 0.70,
+		})
+	else
+		self:_spawnSpeck({
+			nx = math.clamp(nx + (math.random() - 0.5) * 0.08, 0.03, 0.97),
+			ny = ny,
+			pxSize = (8 + math.random() * 12) * scale,
+			rot = math.random() * 360,
+			rotSpeed = (math.random() - 0.5) * 35,
+			vnx = vnx * 0.8,
+			vny = vny * 0.9,
+			life = 0.34 + math.random() * 0.34,
+			fadeIn = 0.04,
+			fadeOut = 0.30,
+			peak = 0.60 + math.random() * 0.26,
+		})
+	end
+	self.AmbientSpawned += 1
+	if not reduced and math.random() < AMBIENT.RunoffChance * (0.5 + exposure) then
+		local bead = self:_pickActiveBead()
+		local sx = if bead ~= nil then bead.nx else nx
+		local sy = if bead ~= nil then bead.ny else ny
+		local size = if bead ~= nil then bead.pxSize * 1.6 else (96 + math.random() * 40) * scale
+		local life = 0.80 + math.random() * 0.30
+		local down = 0.18 + math.random() * 0.22
+		self:_spawnStreak({
+			nx = sx,
+			ny = sy,
+			pxSize = size,
+			rot = (math.random() - 0.5) * 8,
+			vny = down / life + wind.Y * 0.5,
+			vnx = wind.X * 0.8,
+			accelY = 0.18,
+			delay = 0.04,
+			life = life,
+			fadeIn = 0.08,
+			fadeOut = 0.42,
+			peak = 0.55 + 0.25 * exposure,
+		})
+	end
+end
+
+function Controller:_clearSprites()
 	self.Pending = {}
 	self.ClearAt = nil
 	self.DemoEndAt = nil
@@ -646,7 +1173,12 @@ function Controller:clearDrops()
 		self.Blur.Size = 0
 	end
 	self.BlurTimer = 0
-	self.ActiveCount = 0
+	self.AmbientAccum = 0
+	self:_setActiveCount(0)
+end
+
+function Controller:clearDrops()
+	self:_clearSprites()
 	self:_noteAction("Clear")
 	return self
 end
@@ -797,6 +1329,10 @@ function Controller:update(dt)
 	if not self.Gui.Parent then
 		return
 	end
+	-- Runtime ambient rain/wind spawning is disabled: screen droplets only come
+	-- from the waterfall crossing events (Bow/Hull/Stern/Clear). Exposure is
+	-- still published for QA/audio observability.
+	self.AmbientAccum = 0
 	local vw, vh = self:_viewport()
 	local active = 0
 	local pools = { self.Specks, self.Beads, self.Streaks, self.Smears }
@@ -812,10 +1348,7 @@ function Controller:update(dt)
 			end
 		end
 	end
-	if active ~= self.ActiveCount then
-		self.ActiveCount = active
-		self.Gui:SetAttribute("ActiveDroplets", active)
-	end
+	self:_setActiveCount(active)
 end
 
 -- Client bootstrap / module facade ---------------------------------------------
@@ -840,6 +1373,8 @@ local function dispatchLocal(action, ...)
 		c:clearDrops()
 	elseif a == "demo" or a == "full" or a == "triggerfulldemo" then
 		c:triggerFullDemo()
+	elseif a == "rainlight" or a == "rainheavy" or a == "splashmedium" or a == "splashstrong" or a == "sheltered" or a == "dryclear" or a == "underwaterclear" then
+		c:applyScenario(action)
 	end
 end
 
@@ -878,6 +1413,27 @@ end
 function WaterLensDroplets.triggerFullDemo()
 	if LocalController ~= nil then
 		return LocalController:triggerFullDemo()
+	end
+	return nil
+end
+
+function WaterLensDroplets.setEnvironment(state)
+	if LocalController ~= nil then
+		return LocalController:setEnvironment(state)
+	end
+	return nil
+end
+
+function WaterLensDroplets.onSurfaceSplash(strength, wind)
+	if LocalController ~= nil then
+		return LocalController:onSurfaceSplash(strength, wind)
+	end
+	return nil
+end
+
+function WaterLensDroplets.applyScenario(name)
+	if LocalController ~= nil then
+		return LocalController:applyScenario(name)
 	end
 	return nil
 end

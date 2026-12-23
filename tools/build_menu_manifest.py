@@ -135,7 +135,7 @@ def main():
         "reference_only": refs,
         "upload_failures": [],
     }
-    out = ROOT / "_asset_ids_menu.json"
+    out = ROOT / "records" / "asset_ids" / "_asset_ids_menu.json"
     out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {out} with {len(assets)} uploaded keys + {len(refs)} reference-only entries")
 

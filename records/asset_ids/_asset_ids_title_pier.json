@@ -1,0 +1,36 @@
+{
+  "titlemenuwoodenpier": {
+    "source_zip": "titlemenuwoodenpier.zip",
+    "source_fbx": "assets/models/title_pier/tripo_convert_c3499582-6669-48bd-ba52-0525abb54b5c.fbx",
+    "converted_glb": "assets/models/title_pier/titlemenuwoodenpier.glb",
+    "place_path": "ReplicatedStorage.MenuPierModel",
+    "asset_id": 114067308603493,
+    "textures": {
+      "ColorMap": 93203918248808,
+      "NormalMap": 92243941632088,
+      "RoughnessMap": 129638096113596,
+      "MetalnessMap": 127857352091816
+    },
+    "texture_files": {
+      "BaseColor": "assets/models/title_pier/optimized/BaseColor_1024.jpg",
+      "Normal": "assets/models/title_pier/optimized/Normal_1024.png",
+      "Roughness": "assets/models/title_pier/optimized/Roughness_512.jpg",
+      "Metallic": "assets/models/title_pier/optimized/Metallic_512.jpg"
+    },
+    "auto_import_textures": {
+      "ColorMap": 131987138794443,
+      "NormalMap": 125472637498486,
+      "RoughnessMap": 130875881666302,
+      "MetalnessMap": 99038249859918
+    },
+    "original_size_studs": [0.4847179, 0.7066695, 1.0],
+    "deck_height_normalized": 0.328,
+    "placement": {
+      "scale": 38.0,
+      "yaw_degrees": 90,
+      "center_local": [2.0, 0.9627087, 2.0],
+      "lantern_local": [-9.78, 9.76, 6.18],
+      "tint_rgb": [145, 120, 98]
+    }
+  }
+}

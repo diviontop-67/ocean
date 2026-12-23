@@ -5,12 +5,12 @@
 
 	Responsibilities (this slice):
 	  - Seeded, deterministic variable-interval lightning events per preset:
-	      storm (default): base gap 5-19 s, occasional clusters, rare hero
-	                       bolts capped at <= 3 per rolling minute
-	      overcast:        14-34 s, sparse clusters, no hero bolts
-	      calm:            42-95 s, faint distant discharges, no hero bolts
-	  - Event mix: InternalCloudFlash (most common), DistantCloudToCloud
-	    (some), RareNearbyStrike (very rare; <= 3/min, >= 12 s spacing).
+	      storm (default): base gap 3.0-7.5 s, occasional clusters, 54% visible
+	                       cloud-to-sea bolts (no per-minute sea-strike cap)
+	      overcast:        14-34 s, sparse clusters, no sea strikes
+	      calm:            42-95 s, faint distant discharges, no sea strikes
+	  - Event mix: RareNearbyStrike (cloud-to-sea hero bolt; storm majority),
+	    DistantCloudToCloud (cloud-to-cloud), InternalCloudFlash (in-cloud sheet).
 	  - Each event builds a world-space BoltPoints polyline used by clients for
 	    closest-point thunder timing and (for RareNearbyStrike) pooled beam
 	    rendering. A ServerTime StartTime with a short lead lets clients line
@@ -92,13 +92,48 @@ local function bind(signal: RBXScriptSignal, fn: (...any) -> ()): ()
 	table.insert(connectionsList, signal:Connect(fn))
 end
 
+-- [LIGHTNING_GAP_PURE_BEGIN]
+-- Pure gap helpers (no game services / RNG state) shared with
+-- tests/test_lightning_multiplier.luau. Multiplier semantics: a higher
+-- frequency multiplier shortens ONLY the main event gap; cluster gaps and
+-- global rate limits stay untouched.
+local StormLightningGap = {}
+
+local MULTIPLIER_MIN = 0.5
+local MULTIPLIER_MAX = 1.5
+
+local function isFiniteNumber(value: any): boolean
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+function StormLightningGap.sanitizeMultiplier(value: any): number
+	if not isFiniteNumber(value) then
+		return 1
+	end
+	return math.clamp(value, MULTIPLIER_MIN, MULTIPLIER_MAX)
+end
+
+function StormLightningGap.scaleMainGapSeconds(gapSeconds: number, multiplier: any, minSpacing: number): number
+	local m = StormLightningGap.sanitizeMultiplier(multiplier)
+	local gap = if isFiniteNumber(gapSeconds) then math.max(gapSeconds, 0) else 0
+	local floor = if isFiniteNumber(minSpacing) then math.max(minSpacing, 0) else 0
+	return math.max(gap / m, floor)
+end
+-- [LIGHTNING_GAP_PURE_END]
+
+local function currentFrequencyMultiplier(): number
+	return StormLightningGap.sanitizeMultiplier(Workspace:GetAttribute("StormLightningFrequencyMultiplier"))
+end
+
 -- Deterministic schedule ------------------------------------------------------
 local function nextGapSeconds(isCluster: boolean): number
 	local spec = Data.getPresetSpec(currentPreset)
 	if isCluster then
+		-- Cluster cadence is never scaled by the storm frequency multiplier.
 		return rng:NextNumber(spec.clusterGapMin, spec.clusterGapMax)
 	end
-	return rng:NextNumber(spec.gapMin, spec.gapMax)
+	local baseGap = rng:NextNumber(spec.gapMin, spec.gapMax)
+	return StormLightningGap.scaleMainGapSeconds(baseGap, currentFrequencyMultiplier(), Data.MIN_BROADCAST_SPACING)
 end
 
 local function resetScheduleSoon(delaySeconds: number): ()
@@ -230,7 +265,7 @@ local function buildWidthProfile(pointCount: number): { number }
 		widths[i] = math.clamp(taper * knot, 0.25, 1.9)
 	end
 	widths[1] = rng:NextNumber(0.95, 1.15)
-	widths[pointCount] = rng:NextNumber(0.24, 0.36)
+	widths[pointCount] = rng:NextNumber(0.30, 0.46)
 	return widths
 end
 
@@ -276,14 +311,14 @@ local function buildBranches(
 		local spread = rng:NextNumber(0.8, 1.55)
 		local drop = rng:NextNumber(0.10, 0.55)
 		local dir = (parentDir * 0.55 + perp * side * spread + Vector3.new(0, -drop, 0)).Unit
-		local length = (if isRare then rng:NextNumber(60, 125) else rng:NextNumber(70, 150)) * (1 - 0.10 * (b - 1))
+		local length = (if isRare then rng:NextNumber(75, 150) else rng:NextNumber(70, 150)) * (1 - 0.10 * (b - 1))
 		local endpoint = parent + dir * length
 		if not isRare then
 			local yLo = (spec.yMin or -60) - 60
 			local yHi = (spec.yMax or 160) + 60
 			endpoint = Vector3.new(endpoint.X, math.clamp(endpoint.Y, yLo, yHi), endpoint.Z)
 		else
-			endpoint = Vector3.new(endpoint.X, math.max(endpoint.Y, 3), endpoint.Z)
+			endpoint = Vector3.new(endpoint.X, math.max(endpoint.Y, 1.2), endpoint.Z)
 		end
 		local branchPerp = dir:Cross(Vector3.new(0, 1, 0))
 		if branchPerp.Magnitude < 0.05 then
@@ -297,7 +332,7 @@ local function buildBranches(
 			Data.MAX_BRANCH_POINTS,
 			branchPerp,
 			dir,
-			if isRare then 5.5 else 9.0,
+			if isRare then 7.5 else 9.0,
 			if isRare then 0.8 else 0.5
 		)
 		table.insert(branches, { Level = 1, Points = branchPoints })
@@ -335,7 +370,7 @@ local function buildBranches(
 				local yHi = (spec.yMax or 160) + 60
 				endpoint2 = Vector3.new(endpoint2.X, math.clamp(endpoint2.Y, yLo, yHi), endpoint2.Z)
 			else
-				endpoint2 = Vector3.new(endpoint2.X, math.max(endpoint2.Y, 3), endpoint2.Z)
+				endpoint2 = Vector3.new(endpoint2.X, math.max(endpoint2.Y, 1.2), endpoint2.Z)
 			end
 			local bPerp2 = dir2:Cross(Vector3.new(0, 1, 0))
 			if bPerp2.Magnitude < 0.05 then
@@ -349,7 +384,7 @@ local function buildBranches(
 				math.min(6, Data.MAX_BRANCH_POINTS),
 				bPerp2,
 				dir2,
-				if isRare then 3.5 else 6.0,
+				if isRare then 5.0 else 6.0,
 				0.7
 			)
 			table.insert(branches, { Level = 2, Points = pts2 })
@@ -365,16 +400,17 @@ local function buildPolyline(eventType: string, centre: Vector3, direction: Vect
 	pointCount = math.clamp(pointCount, Data.MIN_BOLT_POINTS, Data.MAX_BOLT_POINTS)
 
 	if eventType == "RareNearbyStrike" then
-		-- Cloud-to-sea bolt: cloud start high, slanting down to the sea surface.
-		local target = Vector3.new(centre.X + direction.X * distanceStuds, 0.4, centre.Z + direction.Z * distanceStuds)
+		-- Cloud-to-sea bolt: cloud base high, slanting down to the sea surface.
+		local target = Vector3.new(centre.X + direction.X * distanceStuds, 0.5, centre.Z + direction.Z * distanceStuds)
 		local cloudStartRadius = distanceStuds + rng:NextNumber(-70, 90)
 		local cloudBaseY = rng:NextNumber(spec.yMin, spec.yMax)
 		local cloudStart = Vector3.new(
-			centre.X + direction.X * cloudStartRadius + perp.X * rng:NextNumber(-46, 46),
+			centre.X + direction.X * cloudStartRadius + perp.X * rng:NextNumber(-42, 42),
 			cloudBaseY,
-			centre.Z + direction.Z * cloudStartRadius + perp.Z * rng:NextNumber(-46, 46)
+			centre.Z + direction.Z * cloudStartRadius + perp.Z * rng:NextNumber(-42, 42)
 		)
-		local points = buildOrganicPath(cloudStart, target, pointCount, perp, direction, 8.0, 1.0)
+		local points = buildOrganicPath(cloudStart, target, pointCount, perp, direction, 12.0, 1.0)
+		points[1] = cloudStart
 		points[#points] = target
 		return points
 	elseif eventType == "DistantCloudToCloud" then
@@ -437,14 +473,10 @@ local function chooseEventType(isCluster: boolean, centre: Vector3, now: number)
 	local spec = Data.getPresetSpec(currentPreset)
 	local roll = rng:NextNumber()
 	local eventType = Data.pickEventType(spec, roll)
-	if isCluster and eventType == "RareNearbyStrike" then
-		-- Clusters only extend internal / distant cloud discharges.
-		eventType = if rng:NextNumber() < 0.72 then "InternalCloudFlash" else "DistantCloudToCloud"
-	end
 	if eventType == "RareNearbyStrike" then
 		pruneTimes(rareTimes, now, 60)
 		local lastRare = if #rareTimes > 0 then rareTimes[#rareTimes] else -math.huge
-		local capReached = spec.rarePerMinuteCap <= 0 or #rareTimes >= spec.rarePerMinuteCap
+		local capReached = spec.rarePerMinuteCap > 0 and #rareTimes >= spec.rarePerMinuteCap
 		local spacing = now - lastRare < spec.rareMinSpacing
 		if capReached or spacing then
 			eventType = if rng:NextNumber() < 0.6 then "DistantCloudToCloud" else "InternalCloudFlash"
@@ -454,10 +486,8 @@ local function chooseEventType(isCluster: boolean, centre: Vector3, now: number)
 end
 
 local function buildPayload(eventType: string, isCluster: boolean): any
-	-- Event mix comes from StormLightningData.PRESETS.storm:
-	--   75% InternalCloudFlash (dominant cloud-only sky flash)
-	--   18% DistantCloudToCloud
-	--    7% RareNearbyStrike (capped at <= 3/min, >= 4.5 s spacing)
+	-- Event mix comes from StormLightningData.PRESETS.storm: 54% visible
+	-- cloud-to-sea bolts, 24% distant cloud-to-cloud, 22% in-cloud sheets.
 	local spec = Data.getPresetSpec(currentPreset)
 	local now = Workspace:GetServerTimeNow()
 	local centre = computeEventCentre()
@@ -469,9 +499,10 @@ local function buildPayload(eventType: string, isCluster: boolean): any
 	local azimuth: number
 	if viewDir ~= nil then
 		local baseAz = math.atan2(viewDir.Z, viewDir.X)
-		local spread = if eventType == "RareNearbyStrike" then 0.55 elseif eventType == "DistantCloudToCloud" then 0.85 else 1.15
+		local spread = if eventType == "RareNearbyStrike" then 0.50 elseif eventType == "DistantCloudToCloud" then 0.85 else 1.15
 		azimuth = baseAz + rng:NextNumber(-spread, spread)
-		if rng:NextNumber() < 0.12 then
+		local behindChance = if eventType == "RareNearbyStrike" then 0.04 else 0.12
+		if rng:NextNumber() < behindChance then
 			azimuth = rng:NextNumber(0, math.pi * 2)
 		end
 	else
@@ -550,6 +581,7 @@ local function broadcastEvent(eventType: string, isCluster: boolean): ()
 	Workspace:SetAttribute("StormLightningEventCount", eventCounter)
 	Workspace:SetAttribute("StormLightningLastType", payload.Type)
 	Workspace:SetAttribute("StormLightningLastEventId", payload.EventId)
+	Workspace:SetAttribute("StormLightningEffectiveMultiplier", currentFrequencyMultiplier())
 end
 
 local function scheduleClusters(baseTime: number): ()

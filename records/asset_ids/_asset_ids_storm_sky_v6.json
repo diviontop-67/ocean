@@ -1,0 +1,29 @@
+{
+  "status": "uploaded",
+  "generator": "tools/gen_storm_sky_v6.py",
+  "manifest": "assets/sky_v6/manifest.json",
+  "resolution": { "width": 2048, "height": 2048 },
+  "uploadFile": "_tmp_sky_v6_uploads.jsonl",
+  "moderation": {
+    "state": "Active",
+    "moderationState": "Reviewing",
+    "note": "All 12 faces returned OK with state Active and moderationState Reviewing; asset IDs are valid."
+  },
+  "notes": "Sky V6 PNGs are generated locally at 2048x2048 (12 RGB faces) and uploaded as Roblox Image assets via Open Cloud. StormSkyConfig.luau points at these aligned V6 base/flash IDs. V5 files in assets/sky_v5 remain untouched.",
+  "base": {
+    "Bk": { "assetId": 133961409066263, "file": "assets/sky_v6/StormSkyV6_Bk.png", "displayName": "TempestTide_StormSkyV6_Bk", "assetType": "Image", "state": "Active", "moderationState": "Reviewing" },
+    "Dn": { "assetId": 100152515762678, "file": "assets/sky_v6/StormSkyV6_Dn.png", "displayName": "TempestTide_StormSkyV6_Dn", "assetType": "Image", "state": "Active", "moderationState": "Reviewing" },
+    "Ft": { "assetId": 73329834237324, "file": "assets/sky_v6/StormSkyV6_Ft.png", "displayName": "TempestTide_StormSkyV6_Ft", "assetType": "Image", "state": "Active", "moderationState": "Reviewing" },
+    "Lf": { "assetId": 92634883027077, "file": "assets/sky_v6/StormSkyV6_Lf.png", "displayName": "TempestTide_StormSkyV6_Lf", "assetType": "Image", "state": "Active", "moderationState": "Reviewing" },
+    "Rt": { "assetId": 98589834136493, "file": "assets/sky_v6/StormSkyV6_Rt.png", "displayName": "TempestTide_StormSkyV6_Rt", "assetType": "Image", "state": "Active", "moderationState": "Reviewing" },
+    "Up": { "assetId": 102501837799143, "file": "assets/sky_v6/StormSkyV6_Up.png", "displayName": "TempestTide_StormSkyV6_Up", "assetType": "Image", "state": "Active", "moderationState": "Reviewing" }
+  },
+  "flash": {
+    "Bk": { "assetId": 115233124673754, "file": "assets/sky_v6/StormSkyV6Flash_Bk.png", "displayName": "TempestTide_StormSkyV6Flash_Bk", "assetType": "Image", "state": "Active", "moderationState": "Reviewing" },
+    "Dn": { "assetId": 101772110110173, "file": "assets/sky_v6/StormSkyV6Flash_Dn.png", "displayName": "TempestTide_StormSkyV6Flash_Dn", "assetType": "Image", "state": "Active", "moderationState": "Reviewing" },
+    "Ft": { "assetId": 115407032628392, "file": "assets/sky_v6/StormSkyV6Flash_Ft.png", "displayName": "TempestTide_StormSkyV6Flash_Ft", "assetType": "Image", "state": "Active", "moderationState": "Reviewing" },
+    "Lf": { "assetId": 134668036058268, "file": "assets/sky_v6/StormSkyV6Flash_Lf.png", "displayName": "TempestTide_StormSkyV6Flash_Lf", "assetType": "Image", "state": "Active", "moderationState": "Reviewing" },
+    "Rt": { "assetId": 135894679072320, "file": "assets/sky_v6/StormSkyV6Flash_Rt.png", "displayName": "TempestTide_StormSkyV6Flash_Rt", "assetType": "Image", "state": "Active", "moderationState": "Reviewing" },
+    "Up": { "assetId": 106129813542081, "file": "assets/sky_v6/StormSkyV6Flash_Up.png", "displayName": "TempestTide_StormSkyV6Flash_Up", "assetType": "Image", "state": "Active", "moderationState": "Reviewing" }
+  }
+}

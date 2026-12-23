@@ -59,6 +59,7 @@ BubbleVfx.DEFAULTS = {
 	autoUpdate = true, -- connect RenderStepped in :start()
 	lightEmission = 0.35,
 	lightInfluence = 0.1,
+	fadeTime = 0.30, -- default smooth fade duration for setUnderwater/setFade
 }
 
 -- Accepts "rbxassetid://123", "123", 123, or any full asset URI; "" stays "".
@@ -225,6 +226,13 @@ function BubbleVfx.new(options)
 	self._throttle = 1
 	self._burstActive = 0
 	self._conn = nil
+	-- Smooth visibility fade (0..1). _fade follows the underwater gate,
+	-- _userFade is an optional extra multiplier from setFade().
+	self._fade = 0
+	self._fadeTarget = 0
+	self._fadeDuration = math.max(tonumber(options.fadeTime) or defs.fadeTime or 0.30, 0.01)
+	self._userFade = 1
+	self._userFadeTarget = 1
 
 	local bubbleTex = normalizeAssetId(textures.bubble or defs.textures.bubble)
 	local flipTex = normalizeAssetId(textures.bubbleFlipbook or defs.textures.bubbleFlipbook)
@@ -289,6 +297,7 @@ function BubbleVfx:_governRates(dt)
 	if self._near == nil or self._far == nil then
 		return
 	end
+	local visible = self._fade * self._userFade
 	local nearRate = 0
 	local farRate = 0
 	if self._underwater then
@@ -306,12 +315,24 @@ function BubbleVfx:_governRates(dt)
 			k = 1
 		end
 		self._throttle = self._throttle + (target - self._throttle) * k
-		nearRate = self._nearRate * self._throttle
-		farRate = self._farRate * self._throttle
+		nearRate = self._nearRate * self._throttle * visible
+		farRate = self._farRate * self._throttle * visible
 	end
 	if self._near.Rate ~= nearRate then
 		self._near.Rate = nearRate
 		self._far.Rate = farRate
+	end
+	if not self._underwater and visible <= 0.01 then
+		if self._near.Enabled then
+			self._near.Enabled = false
+			self._far.Enabled = false
+		end
+		if self._rig ~= nil then
+			local pos = self._rig.Position
+			if pos.X ~= 0 or pos.Y ~= -500 or pos.Z ~= 0 then
+				self._rig.CFrame = CFrame.new(0, -500, 0)
+			end
+		end
 	end
 end
 
@@ -320,7 +341,22 @@ function BubbleVfx:update(dt)
 		return
 	end
 	dt = tonumber(dt) or 0
-	if self._underwater then
+	if dt < 0 then
+		dt = 0
+	end
+	-- Smooth underwater gate fade + optional user fade multiplier.
+	local step = if self._fadeDuration > 0 then dt / self._fadeDuration else 1
+	if self._fade < self._fadeTarget then
+		self._fade = math.min(self._fadeTarget, self._fade + step)
+	elseif self._fade > self._fadeTarget then
+		self._fade = math.max(self._fadeTarget, self._fade - step)
+	end
+	if self._userFade < self._userFadeTarget then
+		self._userFade = math.min(self._userFadeTarget, self._userFade + step)
+	elseif self._userFade > self._userFadeTarget then
+		self._userFade = math.max(self._userFadeTarget, self._userFade - step)
+	end
+	if self._underwater or self._fade * self._userFade > 0.01 then
 		self:_placeRig()
 	end
 	self:_governRates(dt)
@@ -340,29 +376,72 @@ function BubbleVfx:start()
 	return self
 end
 
-function BubbleVfx:setUnderwater(underwater)
+-- setUnderwater(underwater, fadeTime?)
+--   Optional fadeTime (seconds) ramps near/far rates smoothly; 0 snaps.
+--   The logical underwater flag and isUnderwater() update immediately.
+function BubbleVfx:setUnderwater(underwater, fadeTime)
 	if self._destroyed then
 		return self
 	end
 	underwater = underwater == true
-	if self._underwater == underwater then
+	if type(fadeTime) == "number" and fadeTime >= 0 then
+		self._fadeDuration = math.max(fadeTime, 0.01)
+	end
+	local target = if underwater then 1 else 0
+	if self._underwater == underwater and self._fadeTarget == target then
 		return self
 	end
 	self._underwater = underwater
+	self._fadeTarget = target
 	self._throttle = 1
-	if self._near ~= nil then
-		self._near.Enabled = underwater
-		self._near.Rate = 0
-		self._far.Enabled = underwater
-		self._far.Rate = 0
-	end
-	if underwater then
-		self:_placeRig()
-		self:_governRates(0)
-	elseif self._rig ~= nil then
-		self._rig.CFrame = CFrame.new(0, -500, 0)
+	if self._near ~= nil and self._far ~= nil then
+		if underwater then
+			if fadeTime == 0 then
+				self._fade = 1
+			end
+			self._near.Enabled = true
+			self._far.Enabled = true
+			self:_placeRig()
+			self:_governRates(0)
+		else
+			if fadeTime == 0 then
+				self._fade = 0
+				self._near.Enabled = false
+				self._far.Enabled = false
+				if self._rig ~= nil then
+					self._rig.CFrame = CFrame.new(0, -500, 0)
+				end
+			end
+			self._near.Rate = 0
+			self._far.Rate = 0
+		end
 	end
 	return self
+end
+
+-- Extra visibility multiplier (0..1) on top of the underwater gate.
+function BubbleVfx:setFade(alpha, fadeTime)
+	if self._destroyed then
+		return self
+	end
+	local a = math.clamp(tonumber(alpha) or 1, 0, 1)
+	if type(fadeTime) == "number" and fadeTime >= 0 then
+		self._fadeDuration = math.max(fadeTime, 0.01)
+	end
+	self._userFadeTarget = a
+	if fadeTime == 0 then
+		self._userFade = a
+	end
+	if a > 0 and self._near ~= nil and self._far ~= nil and self._underwater then
+		self._near.Enabled = true
+		self._far.Enabled = true
+		self:_placeRig()
+	end
+	return self
+end
+
+function BubbleVfx:getFade()
+	return self._fade * self._userFade
 end
 
 function BubbleVfx:isUnderwater()

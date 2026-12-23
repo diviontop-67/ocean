@@ -5,13 +5,18 @@
 	Owns:
 	  * ONE Atmosphere under Lighting (far-fog system; legacy FogStart/FogEnd/FogColor
 	    are never written) with per-stage profiles and cancelable smooth transitions.
-	  * ONE native Clouds instance under Workspace.Terrain (Cover / Density / Color),
-	    tweened with the same stage transitions and briefly pulse-lifted by lightning
-	    then restored to the exact baseline colour.
+	  * Native Terrain Clouds kept OFF (Enabled=false, Cover=0, Density=0): the
+	    storm sky is the plain gradient backdrop + sparse StormCloudDeck cards.
 	  * Workspace.GlobalWind as a smoothly blended vector (~Vector3(22, 0, -10) in
 	    FullStorm); StormWeather rain/mist/curtains follow its normalised direction.
 	  * Stage state machine (Lull / StormBuilding / FullStorm / Squall / EyeRelief /
 	    optional Extreme), optional rare squall escalation, rare storm visibility pockets.
+	  * Synchronized squall-front prelude (Warning -> WindShift -> Arrival) before
+	    the existing FullStorm -> Squall transition, replicated through Workspace
+	    StormFront* attributes and reconstructed from server time on late join.
+	  * Rare EyeRelief calm event (Entering/Holding/Returning) that fades only
+	    WindSea+Chop through SeaStateController.setWindSeaScale so long swell
+	    persists; QA attrs under Workspace/PoolDebug StormEyeRelief*.
 	  * Sea state handoff to ReplicatedStorage.OceanShared.SeaStateController (if present)
 	    via setState(name, duration) / getCurrent(); graceful local fallback.
 	  * Rain intensity + StormWeather preset per stage; lightning frequency multiplier
@@ -61,13 +66,15 @@ local FOG_PROFILES = {
 		Decay = rgb(62, 69, 75),
 	},
 	Storm = {
-		Density = 0.13,
-		Haze = 0.90,
-		StartDistance = 270,
+		-- Cold slate haze that swallows the far horizon while near ship,
+		-- waves and sky cloud cards stay readable; lightning reads against it.
+		Density = 0.14,
+		Haze = 0.95,
+		StartDistance = 260,
 		Offset = 0.22,
 		Glare = 0.02,
-		Color = rgb(166, 169, 168),
-		Decay = rgb(91, 96, 100),
+		Color = rgb(132, 141, 150),
+		Decay = rgb(64, 73, 84),
 	},
 	Squall = {
 		Density = 0.18,
@@ -110,15 +117,18 @@ local FOG_PROFILES = {
 }
 
 local CLOUD_PROFILES = {
-	-- Restrained native dynamic Clouds (38.9.5): cover 0.65-0.78, density
-	-- 0.30-0.45, neutral storm grey. The skybox carries the storm structure.
-	Lull = { Cover = 0.58, Density = 0.24, Color = rgb(118, 119, 118) },
-	StormBuilding = { Cover = 0.64, Density = 0.28, Color = rgb(112, 113, 112) },
-	FullStorm = { Cover = 0.72, Density = 0.38, Color = rgb(104, 105, 103) },
-	Squall = { Cover = 0.78, Density = 0.44, Color = rgb(92, 94, 94) },
-	Extreme = { Cover = 0.80, Density = 0.46, Color = rgb(86, 88, 89) },
-	Eye = { Cover = 0.55, Density = 0.22, Color = rgb(120, 121, 120) },
-	Pocket = { Cover = 0.62, Density = 0.28, Color = rgb(112, 113, 112) },
+	-- Native dynamic Clouds are DISABLED for gameplay (Cover 0, Density 0) to
+	-- match the title sky: plain StormGrey gradient backdrop + the sparse
+	-- StormCloudDeck cards. Keeping the profiles zeroed makes every blend /
+	-- squall-front overlay / pocket stay cloud-free; Atmosphere/fog and
+	-- lightning flashes remain active.
+	Lull = { Cover = 0.0, Density = 0.0, Color = rgb(118, 119, 118) },
+	StormBuilding = { Cover = 0.0, Density = 0.0, Color = rgb(112, 113, 112) },
+	FullStorm = { Cover = 0.0, Density = 0.0, Color = rgb(78, 86, 96) },
+	Squall = { Cover = 0.0, Density = 0.0, Color = rgb(92, 94, 94) },
+	Extreme = { Cover = 0.0, Density = 0.0, Color = rgb(86, 88, 89) },
+	Eye = { Cover = 0.0, Density = 0.0, Color = rgb(120, 121, 120) },
+	Pocket = { Cover = 0.0, Density = 0.0, Color = rgb(112, 113, 112) },
 }
 
 -- Wind vectors (studs/sec); all stages share the GlobalWind heading ~ (22, 0, -10).
@@ -149,13 +159,13 @@ local STAGES = {
 		Name = "StormBuilding",
 		Label = "Storm Building",
 		Fog = {
-			Density = 0.11,
-			Haze = 0.82,
-			StartDistance = 315,
+			Density = 0.12,
+			Haze = 0.88,
+			StartDistance = 290,
 			Offset = 0.22,
 			Glare = 0.02,
-			Color = rgb(148, 153, 154),
-			Decay = rgb(82, 88, 93),
+			Color = rgb(132, 141, 150),
+			Decay = rgb(70, 79, 90),
 		},
 		Clouds = CLOUD_PROFILES.StormBuilding,
 		Wind = WIND_PROFILES.StormBuilding,
@@ -291,6 +301,280 @@ end
 local function smoothstep01(t: number): number
 	t = math.clamp(t, 0, 1)
 	return t * t * (3 - 2 * t)
+end
+
+-- Optional shared timing data (same folder in Roblox; absent in bare Lune stubs).
+local PresetTimeline: any = nil
+if script ~= nil and script.Parent ~= nil then
+	pcall(function()
+		local ok, mod = pcall(require, script.Parent:WaitForChild("StormPresets", 2))
+		if ok and type(mod) == "table" then
+			PresetTimeline = mod
+		end
+	end)
+end
+
+local FRONT_WARNING_END = 0.30
+local FRONT_WIND_SHIFT_END = 0.72
+local FRONT_MIN_DURATION = 10
+local FRONT_MAX_DURATION = 22
+local FRONT_MIN_STRENGTH = 0.75
+local FRONT_MAX_STRENGTH = 1.0
+local FRONT_DIR_JITTER_DEG = 24
+local FRONT_HANDOFF_DURATION = 6
+local EYE_INTERVAL_MIN = 300
+local EYE_INTERVAL_MAX = 540
+local EYE_RARITY = 0.45
+local EYE_RISE = 5
+local EYE_HOLD_MIN = 16
+local EYE_HOLD_MAX = 26
+local EYE_FALL = 8
+local EYE_MIN_WIND_SEA_SCALE = 0.12
+local EYE_RETRY_SECONDS = 20
+if PresetTimeline ~= nil then
+	local f = PresetTimeline.Front
+	if type(f) == "table" then
+		FRONT_WARNING_END = tonumber(f.WarningEnd) or FRONT_WARNING_END
+		FRONT_WIND_SHIFT_END = tonumber(f.WindShiftEnd) or FRONT_WIND_SHIFT_END
+		FRONT_MIN_DURATION = tonumber(f.MinDuration) or FRONT_MIN_DURATION
+		FRONT_MAX_DURATION = tonumber(f.MaxDuration) or FRONT_MAX_DURATION
+		FRONT_MIN_STRENGTH = tonumber(f.MinStrength) or FRONT_MIN_STRENGTH
+		FRONT_MAX_STRENGTH = tonumber(f.MaxStrength) or FRONT_MAX_STRENGTH
+		FRONT_DIR_JITTER_DEG = tonumber(f.DirectionJitterDeg) or FRONT_DIR_JITTER_DEG
+		FRONT_HANDOFF_DURATION = tonumber(f.HandoffDuration) or FRONT_HANDOFF_DURATION
+	end
+	local e = PresetTimeline.EyeRelief
+	if type(e) == "table" then
+		EYE_INTERVAL_MIN = tonumber(e.IntervalMin) or EYE_INTERVAL_MIN
+		EYE_INTERVAL_MAX = tonumber(e.IntervalMax) or EYE_INTERVAL_MAX
+		EYE_RARITY = tonumber(e.Rarity) or EYE_RARITY
+		EYE_RISE = tonumber(e.Rise) or EYE_RISE
+		EYE_HOLD_MIN = tonumber(e.HoldMin) or EYE_HOLD_MIN
+		EYE_HOLD_MAX = tonumber(e.HoldMax) or EYE_HOLD_MAX
+		EYE_FALL = tonumber(e.Fall) or EYE_FALL
+		EYE_MIN_WIND_SEA_SCALE = tonumber(e.MinWindSeaScale) or EYE_MIN_WIND_SEA_SCALE
+		EYE_RETRY_SECONDS = tonumber(e.RetrySeconds) or EYE_RETRY_SECONDS
+	end
+end
+
+-- ---------------------------------------------------------------------------
+-- Pure front / eye-relief timeline helpers (exported for Lune tests)
+-- ---------------------------------------------------------------------------
+
+local FrontTimeline = {}
+FrontTimeline.WarningEnd = FRONT_WARNING_END
+FrontTimeline.WindShiftEnd = FRONT_WIND_SHIFT_END
+FrontTimeline.ArrivalStart = FRONT_WIND_SHIFT_END
+
+function FrontTimeline.progress(startTime: number?, duration: number?, now: number?): number
+	local st = tonumber(startTime) or 0
+	local dur = tonumber(duration) or 0
+	local n = tonumber(now) or st
+	if n ~= n then
+		n = st
+	end
+	if dur ~= dur or dur <= 0.0001 then
+		return if n >= st then 1 else 0
+	end
+	return math.clamp((n - st) / dur, 0, 1)
+end
+
+function FrontTimeline.smooth(progress: number?): number
+	return smoothstep01(tonumber(progress) or 0)
+end
+
+function FrontTimeline.stage(progress: number?): string
+	local p = math.clamp(tonumber(progress) or 0, 0, 1)
+	if p < FRONT_WARNING_END then
+		return "Warning"
+	elseif p < FRONT_WIND_SHIFT_END then
+		return "WindShift"
+	end
+	return "Arrival"
+end
+
+function FrontTimeline.windBlend(progress: number?): number
+	local p = math.clamp(tonumber(progress) or 0, 0, 1)
+	if p <= FRONT_WARNING_END then
+		return 0
+	end
+	return smoothstep01((p - FRONT_WARNING_END) / math.max(0.0001, FRONT_WIND_SHIFT_END - FRONT_WARNING_END))
+end
+
+function FrontTimeline.rainBlend(progress: number?): number
+	return smoothstep01(tonumber(progress) or 0)
+end
+
+function FrontTimeline.timeToArrival(startTime: number?, duration: number?, now: number?): number
+	local st = tonumber(startTime) or 0
+	local dur = math.max(0, tonumber(duration) or 0)
+	local n = tonumber(now) or st
+	local arrivalAt = st + dur * FRONT_WIND_SHIFT_END
+	return math.max(0, arrivalAt - n)
+end
+
+function FrontTimeline.windSpeed(progress: number?, baseSpeed: number?, targetSpeed: number?, strength: number?): number
+	local base = math.max(0, tonumber(baseSpeed) or 0)
+	local target = math.max(0, tonumber(targetSpeed) or base)
+	local str = math.clamp(tonumber(strength) or 1, 0, 1)
+	return base + (target - base) * FrontTimeline.windBlend(progress) * str
+end
+
+function FrontTimeline.direction(baseX: number?, baseZ: number?, dirX: number?, dirZ: number?, blend: number?): (number, number)
+	local bx = tonumber(baseX) or 0
+	local bz = tonumber(baseZ) or 0
+	local dx = tonumber(dirX) or bx
+	local dz = tonumber(dirZ) or bz
+	local t = math.clamp(tonumber(blend) or 0, 0, 1)
+	local x = bx + (dx - bx) * t
+	local z = bz + (dz - bz) * t
+	local mag = math.sqrt(x * x + z * z)
+	if mag < 0.0001 then
+		mag = math.sqrt(bx * bx + bz * bz)
+		x = bx
+		z = bz
+		if mag < 0.0001 then
+			return 0, -1
+		end
+	end
+	return x / mag, z / mag
+end
+
+-- No-retrigger guard: one front at a time, never during a transition, an
+-- active Squall, or an EyeRelief calm.
+function FrontTimeline.canStart(state: any?): boolean
+	if type(state) ~= "table" then
+		return false
+	end
+	if state.FrontActive == true or state.Active == true then
+		return false
+	end
+	if state.Transitioning == true or state.Transition == true then
+		return false
+	end
+	local stage = state.Stage or state.TargetStage
+	if stage == "Squall" then
+		return false
+	end
+	if state.EyeReliefActive == true or state.EyeRelief == true then
+		return false
+	end
+	return true
+end
+
+-- Reconstruct front progress purely from replicated Workspace attributes and
+-- the shared server clock (late-join safe; stored Progress is never trusted).
+function FrontTimeline.reconstruct(attrs: any?, now: number?): any
+	local src = if type(attrs) == "table" then attrs else {}
+	local active = (src.StormFrontActive == true) or (src.StormFrontActive == nil and src.Active == true)
+	local revision = tonumber(src.StormFrontRevision) or 0
+	local startTime = tonumber(src.StormFrontStartTime) or 0
+	local duration = math.max(0, tonumber(src.StormFrontDuration) or 0)
+	local dirX = tonumber(src.StormFrontDirX) or 0
+	local dirZ = tonumber(src.StormFrontDirZ) or -1
+	local strength = math.clamp(tonumber(src.StormFrontStrength) or 0, 0, 1)
+	-- Persisted arrival marker (Active false, Stage Arrival, Progress 1) lets a
+	-- late joiner still adopt the arrival wind/profile at handoff.
+	local storedStage = src.StormFrontStage
+	local storedProgress = tonumber(src.StormFrontProgress) or 0
+	local completeMarker = not active and storedStage == "Arrival" and storedProgress >= 0.999
+	local p = if active then FrontTimeline.progress(startTime, duration, now) elseif completeMarker then 1 else 0
+	local complete = completeMarker or (active and (duration <= 0.0001 or p >= 1))
+	if complete then
+		active = false
+	end
+	local stage = if active or complete then FrontTimeline.stage(p) else "Idle"
+	local timeToArrival = if active then FrontTimeline.timeToArrival(startTime, duration, now) else 0
+	local windBlend = if active then FrontTimeline.windBlend(p) * strength else 0
+	local rainBlend = if active then FrontTimeline.rainBlend(p) * strength else 0
+	return {
+		Active = active,
+		Complete = complete,
+		Revision = revision,
+		StartTime = startTime,
+		Duration = duration,
+		DirX = dirX,
+		DirZ = dirZ,
+		Strength = strength,
+		Progress = if active or complete then p else 0,
+		SmoothProgress = if active or complete then FrontTimeline.smooth(p) else 0,
+		Stage = stage,
+		TimeToArrival = timeToArrival,
+		WindBlend = windBlend,
+		RainBlend = rainBlend,
+	}
+end
+
+local EyeReliefTimeline = {}
+EyeReliefTimeline.IntervalMin = EYE_INTERVAL_MIN
+EyeReliefTimeline.IntervalMax = EYE_INTERVAL_MAX
+EyeReliefTimeline.Rarity = EYE_RARITY
+EyeReliefTimeline.Rise = EYE_RISE
+EyeReliefTimeline.HoldMin = EYE_HOLD_MIN
+EyeReliefTimeline.HoldMax = EYE_HOLD_MAX
+EyeReliefTimeline.Fall = EYE_FALL
+EyeReliefTimeline.MinWindSeaScale = EYE_MIN_WIND_SEA_SCALE
+EyeReliefTimeline.RetrySeconds = EYE_RETRY_SECONDS
+
+function EyeReliefTimeline.stage(elapsed: number?, rise: number?, hold: number?, fall: number?): string
+	local e = tonumber(elapsed) or 0
+	local r = math.max(0, tonumber(rise) or 0)
+	local h = math.max(0, tonumber(hold) or 0)
+	local f = math.max(0, tonumber(fall) or 0)
+	if e < 0 then
+		return "Idle"
+	elseif e < r then
+		return "Entering"
+	elseif e < r + h then
+		return "Holding"
+	elseif e < r + h + f then
+		return "Returning"
+	end
+	return "Idle"
+end
+
+function EyeReliefTimeline.totalDuration(rise: number?, hold: number?, fall: number?): number
+	return math.max(0, tonumber(rise) or 0) + math.max(0, tonumber(hold) or 0) + math.max(0, tonumber(fall) or 0)
+end
+
+function EyeReliefTimeline.envelope(elapsed: number?, rise: number?, hold: number?, fall: number?): number
+	local e = tonumber(elapsed) or 0
+	local r = math.max(0.0001, tonumber(rise) or 0)
+	local h = math.max(0, tonumber(hold) or 0)
+	local f = math.max(0.0001, tonumber(fall) or 0)
+	if e <= 0 or e >= r + h + f then
+		return 0
+	elseif e < r then
+		return smoothstep01(e / r)
+	elseif e < r + h then
+		return 1
+	end
+	return 1 - smoothstep01((e - r - h) / f)
+end
+
+-- 1 = full storm wind-sea; MinWindSeaScale = glassy chop with long swell intact.
+function EyeReliefTimeline.windSeaScale(envelope: number?, minScale: number?): number
+	local env = math.clamp(tonumber(envelope) or 0, 0, 1)
+	local m = math.clamp(tonumber(minScale) or EYE_MIN_WIND_SEA_SCALE, 0, 1)
+	return 1 + (m - 1) * env
+end
+
+function EyeReliefTimeline.shouldStart(now: number?, nextAt: number?, roll: number?, rarity: number?): boolean
+	local n = tonumber(now) or 0
+	local at = tonumber(nextAt) or 0
+	local r = tonumber(roll) or 1
+	local chance = tonumber(rarity) or EYE_RARITY
+	if at <= 0 or n < at then
+		return false
+	end
+	return r >= 0 and r < chance
+end
+
+function EyeReliefTimeline.nextInterval(roll: number?, minSeconds: number?, maxSeconds: number?): number
+	local t = math.clamp(tonumber(roll) or 0, 0, 1)
+	local lo = tonumber(minSeconds) or EYE_INTERVAL_MIN
+	local hi = math.max(lo, tonumber(maxSeconds) or EYE_INTERVAL_MAX)
+	return lo + (hi - lo) * t
 end
 
 local function copyFogInto(out, src: any): ()
@@ -465,6 +749,51 @@ local function new(parent: Instance?, options: DirectorOptions?)
 	self._pocketFall = 7
 	self._nextPocketAt = 0
 
+	-- synchronized squall-front prelude (FullStorm -> Squall)
+	self._front = {
+		Active = false,
+		Revision = 0,
+		StartTime = 0,
+		Duration = 0,
+		DirX = 0,
+		DirZ = -1,
+		Strength = 1,
+		Kind = "",
+		Hold = 10,
+		Progress = 0,
+		SmoothProgress = 0,
+		Stage = "Idle",
+		TimeToArrival = 0,
+		BaseRain = STAGES[DEFAULT_STAGE].RainIntensity,
+		BaseWind = STAGES[DEFAULT_STAGE].Wind,
+		LastRainApplied = -1,
+	}
+	self._frontBlend = 0
+	self._frontOutputWind = STAGES[DEFAULT_STAGE].Wind
+	self._frontLastAttrsAt = 0
+	self._frontPollAt = 0
+	self._eyePollAt = 0
+	self._frontFog = newFog()
+	self._frontClouds = newClouds()
+	self._frontFogEffective = newFog()
+	self._frontCloudsEffective = newClouds()
+
+	-- rare EyeRelief calm event (wind-sea/chop fade, long swell preserved)
+	self._eyeRelief = {
+		Active = false,
+		StartTime = 0,
+		Rise = EYE_RISE,
+		Hold = EYE_HOLD_MIN,
+		Fall = EYE_FALL,
+		Envelope = 0,
+		Stage = "Idle",
+		ReturnStarted = false,
+		Scale = 1,
+	}
+	self._eyeReliefScaleApplied = nil
+	self._eyeReliefLastAttrsAt = 0
+	self._nextEyeReliefAt = 0
+
 	-- lightning cloud pulse
 	self._cloudFlashActive = false
 
@@ -542,12 +871,14 @@ function DirectorInstance:_resolveSeaController(): any
 		end
 		local mod = require(module :: any)
 		if type(mod) == "table" or type(mod) == "userdata" then
-			if type(mod.setState) == "function" or type(mod.SetState) == "function" then
+			local hasState = type(mod.setState) == "function" or type(mod.SetState) == "function"
+			local hasScale = type(mod.setWindSeaScale) == "function" or type(mod.clearWindSeaScale) == "function"
+			if hasState or hasScale then
 				return mod
 			end
 			if type(mod.new) == "function" then
 				local instance = mod.new()
-				if instance ~= nil and (type(instance.setState) == "function" or type(instance.SetState) == "function") then
+				if instance ~= nil and (type(instance.setState) == "function" or type(instance.SetState) == "function" or type(instance.setWindSeaScale) == "function") then
 					return instance
 				end
 			end
@@ -559,6 +890,46 @@ function DirectorInstance:_resolveSeaController(): any
 		return controller
 	end
 	return nil
+end
+
+function DirectorInstance:_callSeaMethod(methodName: string, arg: any?): boolean
+	local controller = self:_resolveSeaController()
+	if controller == nil then
+		return false
+	end
+	local fn = controller[methodName]
+	if type(fn) ~= "function" then
+		return false
+	end
+	local ok = pcall(fn, arg)
+	if ok then
+		return true
+	end
+	local ok2 = pcall(function()
+		controller[methodName](controller, arg)
+	end)
+	return ok2
+end
+
+function DirectorInstance:_applyWindSeaScale(scale: number): ()
+	if type(scale) ~= "number" or scale ~= scale then
+		return
+	end
+	local clamped = math.clamp(scale, 0, 4)
+	local last = self._eyeReliefScaleApplied
+	if last ~= nil and math.abs(clamped - last) < 0.005 then
+		return
+	end
+	self._eyeReliefScaleApplied = clamped
+	self:_callSeaMethod("setWindSeaScale", clamped)
+end
+
+function DirectorInstance:_clearWindSeaScale(): ()
+	if self._eyeReliefScaleApplied == nil then
+		return
+	end
+	self._eyeReliefScaleApplied = nil
+	self:_callSeaMethod("clearWindSeaScale", nil)
 end
 
 function DirectorInstance:_applySeaState(name: string, duration: number): ()
@@ -643,19 +1014,32 @@ function DirectorInstance:_ensureClouds(): Clouds?
 end
 
 function DirectorInstance:_effectiveProfile(): (any, any, number)
-	-- Returns effective fog table, cloud table, pocket amount. When the pocket is
-	-- inactive the preallocated base tables are returned directly.
+	-- Returns effective fog table, cloud table, pocket amount. When neither the
+	-- squall-front overlay nor the pocket is active the preallocated base tables
+	-- are returned directly.
+	local baseFog = self._fogNow
+	local baseClouds = self._cloudsNow
+	local front = self._front
+	if front.Active then
+		local visualBlend = math.clamp((front.SmoothProgress or 0) * (front.Strength or 1), 0, 1)
+		if visualBlend > 0.0001 then
+			blendFogInto(self._frontFog, baseFog, FOG_PROFILES.Squall, visualBlend)
+			blendCloudsInto(self._frontClouds, baseClouds, CLOUD_PROFILES.Squall, visualBlend)
+			baseFog = self._frontFog
+			baseClouds = self._frontClouds
+		end
+	end
 	local amount = self._pocketAmount
 	if amount <= 0.0001 then
-		return self._fogNow, self._cloudsNow, 0
+		return baseFog, baseClouds, 0
 	end
 	local e = smoothstep01(amount)
 	local fog = self._fogEffective or newFog()
 	local clouds = self._cloudsEffective or newClouds()
 	self._fogEffective = fog
 	self._cloudsEffective = clouds
-	blendFogInto(fog, self._fogNow, FOG_PROFILES.Pocket, e)
-	blendCloudsInto(clouds, self._cloudsNow, CLOUD_PROFILES.Pocket, e)
+	blendFogInto(fog, baseFog, FOG_PROFILES.Pocket, e)
+	blendCloudsInto(clouds, baseClouds, CLOUD_PROFILES.Pocket, e)
 	return fog, clouds, e
 end
 
@@ -676,23 +1060,23 @@ function DirectorInstance:_applyVisuals(flashEnv: number): ()
 	local clouds = self:_ensureClouds()
 	if clouds ~= nil then
 		local _, cloudEff = self:_effectiveProfile()
-		-- World reveal gate: keep native Clouds off until this client's local
-		-- reveal opens (WorldRevealClient owns the pre-reveal sky/cloud state).
-		local blockClouds = Workspace:GetAttribute("LocalSkyOwner") == "WorldReveal"
-			and Workspace:GetAttribute("WorldRevealed") ~= true
-		clouds.Enabled = not blockClouds
-		clouds.Cover = cloudEff.Cover
-		clouds.Density = cloudEff.Density
-		local lift = math.clamp(flashEnv, 0, 1.5)
-		if lift > 0.005 then
-			clouds.Color = cloudEff.Color:Lerp(FLASH_CLOUD_COLOR, math.clamp(lift * 0.58, 0, 0.62))
-			self._cloudFlashActive = true
-		else
-			-- Exact baseline restore (including after lightning pulses).
-			clouds.Color = cloudEff.Color
-			self._cloudFlashActive = false
-		end
+		-- Native Terrain Clouds are disabled for the whole experience (title
+		-- and gameplay): dense procedural clouds blanket the clean gradient
+		-- sky. Keep Enabled=false / Cover=0 / Density=0 every frame so no
+		-- stage, squall-front overlay or pocket can re-enable them.
+		clouds.Enabled = false
+		clouds.Cover = 0
+		clouds.Density = 0
+		clouds.Color = cloudEff.Color
+		self._cloudFlashActive = false
 	end
+end
+
+function DirectorInstance:_outputWind(): Vector3
+	if self._front.Active then
+		return self._frontOutputWind or self._windNow
+	end
+	return self._windNow
 end
 
 function DirectorInstance:_pushWindToStorm(): ()
@@ -701,7 +1085,8 @@ function DirectorInstance:_pushWindToStorm(): ()
 		return
 	end
 	local now = self:_now()
-	local flat = Vector3.new(self._windNow.X, 0, self._windNow.Z)
+	local windOut = self:_outputWind()
+	local flat = Vector3.new(windOut.X, 0, windOut.Z)
 	if flat.Magnitude < 0.001 then
 		return
 	end
@@ -773,6 +1158,452 @@ function DirectorInstance:_applyStormStage(stageName: string, duration: number, 
 		end)
 	end
 	self._rainIntensity = clampedRain
+end
+
+-- ---------------------------------------------------------------------------
+-- Squall-front prelude + rare EyeRelief calm (inside the single director loop)
+-- ---------------------------------------------------------------------------
+
+function DirectorInstance:_canPublishFrontAttrs(): boolean
+	return self.Role == "server" or not self._serverAuthoritative
+end
+
+function DirectorInstance:_setRainIntensityHook(value: number): ()
+	local storm = self.StormWeather
+	if storm == nil then
+		return
+	end
+	local clamped = math.clamp(value, 0, 2.5)
+	pcall(function()
+		if type(storm.setRainIntensity) == "function" then
+			storm:setRainIntensity(clamped)
+		end
+	end)
+end
+
+function DirectorInstance:_frontWindAt(progress: number): Vector3
+	local f = self._front
+	local base = if typeof(f.BaseWind) == "Vector3" then f.BaseWind else self._windNow
+	local baseSpeed = base.Magnitude
+	local targetSpeed = WIND_PROFILES.Squall.Magnitude
+	local speed = FrontTimeline.windSpeed(progress, baseSpeed, targetSpeed, f.Strength)
+	local wb = FrontTimeline.windBlend(progress) * f.Strength
+	local dx, dz = FrontTimeline.direction(base.X, base.Z, f.DirX, f.DirZ, wb)
+	return Vector3.new(dx * speed, 0, dz * speed)
+end
+
+function DirectorInstance:_publishFrontAttrs(force: boolean): ()
+	if not self:_canPublishFrontAttrs() then
+		return
+	end
+	local now = self:_now()
+	if not force and (now - self._frontLastAttrsAt) < 0.12 then
+		return
+	end
+	self._frontLastAttrsAt = now
+	local f = self._front
+	local windOut = self:_outputWind()
+	Workspace:SetAttribute("StormFrontActive", f.Active == true)
+	Workspace:SetAttribute("StormFrontRevision", f.Revision or 0)
+	Workspace:SetAttribute("StormFrontStartTime", f.StartTime or 0)
+	Workspace:SetAttribute("StormFrontDuration", f.Duration or 0)
+	Workspace:SetAttribute("StormFrontDirX", f.DirX or 0)
+	Workspace:SetAttribute("StormFrontDirZ", f.DirZ or -1)
+	Workspace:SetAttribute("StormFrontStrength", f.Strength or 0)
+	Workspace:SetAttribute("StormFrontProgress", f.Progress or 0)
+	Workspace:SetAttribute("StormFrontStage", f.Stage or "Idle")
+	Workspace:SetAttribute("StormFrontTimeToArrival", f.TimeToArrival or 0)
+	Workspace:SetAttribute("StormFrontWindSpeed", windOut.Magnitude)
+end
+
+function DirectorInstance:_tryStartFront(kind: string?, hold: number?, durationOverride: number?, strengthOverride: number?): boolean
+	local now = self:_now()
+	local state = {
+		FrontActive = self._front.Active,
+		Transitioning = self._transitioning,
+		Stage = self._targetStage,
+		EyeReliefActive = self._eyeRelief.Active,
+	}
+	if self._targetStage ~= "FullStorm" or not FrontTimeline.canStart(state) then
+		return false
+	end
+	if self:_isMenuBlocked() then
+		return false
+	end
+	local dur = tonumber(durationOverride)
+	if dur == nil or dur ~= dur then
+		dur = self._rng:NextNumber(FRONT_MIN_DURATION, FRONT_MAX_DURATION)
+	end
+	dur = math.clamp(dur, 6, 40)
+	local str = tonumber(strengthOverride)
+	if str == nil or str ~= str then
+		str = self._rng:NextNumber(FRONT_MIN_STRENGTH, FRONT_MAX_STRENGTH)
+	end
+	str = math.clamp(str, 0.1, 1)
+	-- Approach direction tracks the squall wind heading with bounded jitter.
+	local sx = WIND_PROFILES.Squall.X
+	local sz = WIND_PROFILES.Squall.Z
+	local sm = math.max(0.0001, math.sqrt(sx * sx + sz * sz))
+	sx /= sm
+	sz /= sm
+	local ang = math.rad(self._rng:NextNumber(-FRONT_DIR_JITTER_DEG, FRONT_DIR_JITTER_DEG))
+	local ca, sa = math.cos(ang), math.sin(ang)
+	local dirX = sx * ca - sz * sa
+	local dirZ = sx * sa + sz * ca
+	local f = self._front
+	f.Active = true
+	f.Revision = (f.Revision or 0) + 1
+	f.StartTime = now
+	f.Duration = dur
+	f.DirX = dirX
+	f.DirZ = dirZ
+	f.Strength = str
+	f.Kind = if type(kind) == "string" and kind ~= "" then kind else "HeavyRain"
+	f.Hold = if type(hold) == "number" and hold == hold then math.clamp(hold, 2, 60) else 10
+	f.Progress = 0
+	f.SmoothProgress = 0
+	f.Stage = "Warning"
+	f.TimeToArrival = dur * FRONT_WIND_SHIFT_END
+	f.BaseRain = self._rainIntensity
+	f.BaseWind = self._windNow
+	f.LastRainApplied = -1
+	f.WindSpeed = self._windNow.Magnitude
+	self._frontBlend = 0
+	self._frontOutputWind = self._windNow
+	-- Cancel any in-flight rain tween so it never fights the front blend.
+	self._rainToken = (self._rainToken or 0) + 1
+	self:_publishFrontAttrs(true)
+	self:_publishDebug(true)
+	return true
+end
+
+function DirectorInstance:_cancelFront(reason: string?): ()
+	local f = self._front
+	if not f.Active then
+		return
+	end
+	f.Active = false
+	f.Progress = 0
+	f.SmoothProgress = 0
+	f.Stage = "Idle"
+	f.TimeToArrival = 0
+	f.Kind = ""
+	f.LastRainApplied = -1
+	self._frontBlend = 0
+	self._frontOutputWind = self._windNow
+	self._rainToken = (self._rainToken or 0) + 1
+	local def = STAGES[self._targetStage]
+	local baseRain = if def ~= nil then def.RainIntensity else STAGES.FullStorm.RainIntensity
+	self._rainIntensity = baseRain
+	self:_setRainIntensityHook(baseRain)
+	if self:_canPublishFrontAttrs() then
+		f.Revision = (f.Revision or 0) + 1
+		self:_publishFrontAttrs(true)
+	end
+	self:_publishDebug(true)
+end
+
+function DirectorInstance:_completeFront(now: number): ()
+	local f = self._front
+	if not f.Active then
+		return
+	end
+	-- Bake the arrival look into the base profile so the handoff to the
+	-- existing Squall transition never snaps (fog/cloud/wind all continuous).
+	local strength = f.Strength or 1
+	blendFogInto(self._frontFog, self._fogNow, FOG_PROFILES.Squall, math.clamp(strength, 0, 1))
+	blendCloudsInto(self._frontClouds, self._cloudsNow, CLOUD_PROFILES.Squall, math.clamp(strength, 0, 1))
+	copyFogInto(self._fogNow, self._frontFog)
+	copyCloudsInto(self._cloudsNow, self._frontClouds)
+	local endWind = self:_frontWindAt(1)
+	self._windNow = endWind
+	self._windFrom = endWind
+	self._windBlendDuration = 0
+	self._frontOutputWind = endWind
+	local kind = if type(f.Kind) == "string" and f.Kind ~= "" then f.Kind else "HeavyRain"
+	local hold = f.Hold or 10
+	f.Active = false
+	f.Progress = 1
+	f.SmoothProgress = 1
+	f.Stage = "Arrival"
+	f.TimeToArrival = 0
+	f.WindSpeed = endWind.Magnitude
+	self._frontBlend = 0
+	if self:_canPublishFrontAttrs() then
+		f.Revision = (f.Revision or 0) + 1
+	end
+	self:_publishFrontAttrs(true)
+	if self.Role == "server" then
+		self:_setServerStage("Squall", FRONT_HANDOFF_DURATION, { Kind = kind, SkipFront = true })
+		self._squallHoldUntil = now + FRONT_HANDOFF_DURATION + hold
+	else
+		self._stageBeforeSquall = "FullStorm"
+		self:_beginTransition("Squall", FRONT_HANDOFF_DURATION, now, { Kind = kind })
+		self._squallHoldUntil = now + FRONT_HANDOFF_DURATION + hold
+	end
+end
+
+function DirectorInstance:_advanceFront(now: number): boolean
+	local f = self._front
+	if not f.Active then
+		if self._frontBlend ~= 0 then
+			self._frontBlend = 0
+			self._frontOutputWind = self._windNow
+			return true
+		end
+		return false
+	end
+	local p = FrontTimeline.progress(f.StartTime, f.Duration, now)
+	f.Progress = p
+	f.SmoothProgress = FrontTimeline.smooth(p)
+	f.Stage = FrontTimeline.stage(p)
+	f.TimeToArrival = FrontTimeline.timeToArrival(f.StartTime, f.Duration, now)
+	self._frontBlend = FrontTimeline.windBlend(p) * (f.Strength or 1)
+	local windOut = self:_frontWindAt(p)
+	f.WindSpeed = windOut.Magnitude
+	self._frontOutputWind = windOut
+	local baseRain = if type(f.BaseRain) == "number" then f.BaseRain else STAGES.FullStorm.RainIntensity
+	local targetRain = STAGES.Squall.RainIntensity
+	local rain = baseRain + (targetRain - baseRain) * FrontTimeline.rainBlend(p) * (f.Strength or 1)
+	if math.abs(rain - (f.LastRainApplied or -999)) > 0.004 then
+		f.LastRainApplied = rain
+		self._rainIntensity = rain
+		self:_setRainIntensityHook(rain)
+	end
+	if p >= 1 then
+		if self.Role ~= "server" and self._serverAuthoritative then
+			-- Wait for the server's completion attrs / Squall state handoff.
+			return true
+		end
+		self:_completeFront(now)
+		return true
+	end
+	self:_publishFrontAttrs(false)
+	return true
+end
+
+function DirectorInstance:_syncFrontFromAttributes(force: boolean?): ()
+	if self.Role == "server" or not self._serverAuthoritative then
+		return
+	end
+	local activeAttr = Workspace:GetAttribute("StormFrontActive") == true
+	local rev = tonumber(Workspace:GetAttribute("StormFrontRevision")) or 0
+	local f = self._front
+	if not force and rev == (f.Revision or 0) and activeAttr == (f.Active == true) then
+		return
+	end
+	local attrs = {
+		StormFrontActive = activeAttr,
+		StormFrontRevision = rev,
+		StormFrontStartTime = Workspace:GetAttribute("StormFrontStartTime"),
+		StormFrontDuration = Workspace:GetAttribute("StormFrontDuration"),
+		StormFrontDirX = Workspace:GetAttribute("StormFrontDirX"),
+		StormFrontDirZ = Workspace:GetAttribute("StormFrontDirZ"),
+		StormFrontStrength = Workspace:GetAttribute("StormFrontStrength"),
+		StormFrontStage = Workspace:GetAttribute("StormFrontStage"),
+		StormFrontProgress = Workspace:GetAttribute("StormFrontProgress"),
+	}
+	local state = FrontTimeline.reconstruct(attrs, self:_now())
+	local wasActive = f.Active == true
+	local hadProgress = (f.Progress or 0) > 0
+	f.Revision = state.Revision
+	f.StartTime = state.StartTime
+	f.Duration = state.Duration
+	f.DirX = state.DirX
+	f.DirZ = state.DirZ
+	f.Strength = state.Strength
+	f.Active = state.Active
+	if state.Active then
+		if not wasActive then
+			f.BaseRain = self._rainIntensity
+			f.BaseWind = self._windNow
+			f.LastRainApplied = -1
+			self._rainToken = (self._rainToken or 0) + 1
+		end
+		f.Progress = state.Progress
+		f.SmoothProgress = state.SmoothProgress
+		f.Stage = state.Stage
+		f.TimeToArrival = state.TimeToArrival
+		self._frontBlend = state.WindBlend
+	else
+		local completed = state.Complete or (wasActive and hadProgress and state.Stage == "Arrival")
+		if completed then
+			-- Late-join / handoff: adopt the arrival wind so the incoming Squall
+			-- transition starts from the same vector the server used. Skip if a
+			-- transition is already running (duplicate delayed attr delivery).
+			if not self._transitioning then
+				if f.BaseWind == nil then
+					f.BaseWind = self._windNow
+				end
+				local endWind = self:_frontWindAt(1)
+				self._windNow = endWind
+				self._frontOutputWind = endWind
+			end
+		elseif wasActive then
+			-- Interrupted/cancelled: restore base wind and rain immediately.
+			self._frontBlend = 0
+			self._frontOutputWind = self._windNow
+			local def = STAGES[self._targetStage]
+			local baseRain = if def ~= nil then def.RainIntensity else STAGES.FullStorm.RainIntensity
+			self._rainIntensity = baseRain
+			self:_setRainIntensityHook(baseRain)
+			f.LastRainApplied = -1
+		end
+		f.Progress = if state.Complete then 1 else 0
+		f.SmoothProgress = if state.Complete then 1 else 0
+		f.Stage = state.Stage
+		f.TimeToArrival = 0
+		f.Kind = ""
+		if completed then
+			f.LastRainApplied = -1
+		end
+		self._frontBlend = 0
+	end
+end
+
+function DirectorInstance:_publishEyeReliefAttrs(force: boolean): ()
+	if not self:_canPublishFrontAttrs() then
+		return
+	end
+	local now = self:_now()
+	if not force and (now - self._eyeReliefLastAttrsAt) < 0.15 then
+		return
+	end
+	self._eyeReliefLastAttrsAt = now
+	local e = self._eyeRelief
+	Workspace:SetAttribute("StormEyeReliefActive", e.Active == true)
+	Workspace:SetAttribute("StormEyeReliefStartTime", e.StartTime or 0)
+	Workspace:SetAttribute("StormEyeReliefRise", e.Rise or EYE_RISE)
+	Workspace:SetAttribute("StormEyeReliefHold", e.Hold or EYE_HOLD_MIN)
+	Workspace:SetAttribute("StormEyeReliefFall", e.Fall or EYE_FALL)
+	Workspace:SetAttribute("StormEyeReliefStage", e.Stage or "Idle")
+	Workspace:SetAttribute("StormEyeReliefProgress", e.Envelope or 0)
+	Workspace:SetAttribute("StormEyeReliefWindSeaScale", e.Scale or 1)
+end
+
+function DirectorInstance:_startEyeRelief(): boolean
+	local now = self:_now()
+	local e = self._eyeRelief
+	if e.Active or self._front.Active or self._transitioning or self._targetStage ~= "FullStorm" then
+		return false
+	end
+	if self:_isMenuBlocked() then
+		return false
+	end
+	e.Active = true
+	e.StartTime = now
+	e.Rise = EYE_RISE
+	e.Hold = self._rng:NextNumber(EYE_HOLD_MIN, EYE_HOLD_MAX)
+	e.Fall = EYE_FALL
+	e.Envelope = 0
+	e.Stage = "Entering"
+	e.ReturnStarted = false
+	e.Scale = 1
+	self._eyeReliefScaleApplied = nil
+	-- Keep the current sea state (long swell) and fade only WindSea+Chop.
+	local sea = self._seaState or STAGES.FullStorm.SeaState
+	local extra = { Kind = "EyeRelief", SeaState = sea }
+	self:_publishEyeReliefAttrs(true)
+	if self.Role == "server" then
+		self:_setServerStage("EyeRelief", e.Rise, extra)
+	else
+		self:_beginTransition("EyeRelief", e.Rise, now, extra)
+	end
+	self:_publishEyeReliefAttrs(true)
+	self:_publishDebug(true)
+	return true
+end
+
+function DirectorInstance:_stopEyeRelief(reason: string?): ()
+	local e = self._eyeRelief
+	if not e.Active and self._eyeReliefScaleApplied == nil then
+		return
+	end
+	e.Active = false
+	e.Envelope = 0
+	e.Stage = "Idle"
+	e.ReturnStarted = false
+	e.Scale = 1
+	self:_clearWindSeaScale()
+	self:_publishEyeReliefAttrs(true)
+end
+
+function DirectorInstance:_advanceEyeRelief(now: number): ()
+	if self.Role ~= "server" and self._serverAuthoritative then
+		if (now - self._eyePollAt) >= 0.1 then
+			self._eyePollAt = now
+			self:_syncEyeReliefFromAttributes(false)
+		end
+		return
+	end
+	local e = self._eyeRelief
+	if not e.Active then
+		return
+	end
+	local elapsed = now - e.StartTime
+	local env = EyeReliefTimeline.envelope(elapsed, e.Rise, e.Hold, e.Fall)
+	local stage = EyeReliefTimeline.stage(elapsed, e.Rise, e.Hold, e.Fall)
+	e.Envelope = env
+	e.Stage = stage
+	local scale = EyeReliefTimeline.windSeaScale(env, EYE_MIN_WIND_SEA_SCALE)
+	e.Scale = scale
+	self:_applyWindSeaScale(scale)
+	if not e.ReturnStarted and elapsed >= e.Rise + e.Hold then
+		e.ReturnStarted = true
+		local extra = { Kind = "EyeReliefEnd", SeaState = self._seaState }
+		if self.Role == "server" then
+			self:_setServerStage("FullStorm", e.Fall, extra)
+		else
+			self:_beginTransition("FullStorm", e.Fall, now, extra)
+		end
+	end
+	if elapsed >= EyeReliefTimeline.totalDuration(e.Rise, e.Hold, e.Fall) then
+		e.Active = false
+		e.Envelope = 0
+		e.Stage = "Idle"
+		e.Scale = 1
+		self:_clearWindSeaScale()
+		if self.AutoEvents ~= false then
+			self._nextEyeReliefAt = now + self._rng:NextNumber(EYE_INTERVAL_MIN, EYE_INTERVAL_MAX)
+		end
+		self:_publishEyeReliefAttrs(true)
+		return
+	end
+	self:_publishEyeReliefAttrs(false)
+end
+
+function DirectorInstance:_syncEyeReliefFromAttributes(force: boolean?): ()
+	if self.Role == "server" or not self._serverAuthoritative then
+		return
+	end
+	local e = self._eyeRelief
+	local activeAttr = Workspace:GetAttribute("StormEyeReliefActive") == true
+	if activeAttr then
+		local startTime = tonumber(Workspace:GetAttribute("StormEyeReliefStartTime")) or 0
+		local rise = tonumber(Workspace:GetAttribute("StormEyeReliefRise")) or EYE_RISE
+		local hold = tonumber(Workspace:GetAttribute("StormEyeReliefHold")) or EYE_HOLD_MIN
+		local fall = tonumber(Workspace:GetAttribute("StormEyeReliefFall")) or EYE_FALL
+		e.Active = true
+		e.StartTime = startTime
+		e.Rise = rise
+		e.Hold = hold
+		e.Fall = fall
+		local elapsed = self:_now() - startTime
+		local env = EyeReliefTimeline.envelope(elapsed, rise, hold, fall)
+		e.Envelope = env
+		e.Stage = EyeReliefTimeline.stage(elapsed, rise, hold, fall)
+		local scale = EyeReliefTimeline.windSeaScale(env, EYE_MIN_WIND_SEA_SCALE)
+		e.Scale = scale
+		self:_applyWindSeaScale(scale)
+	else
+		if e.Active or self._eyeReliefScaleApplied ~= nil then
+			e.Active = false
+			e.Envelope = 0
+			e.Stage = "Idle"
+			e.Scale = 1
+			self:_clearWindSeaScale()
+		end
+	end
 end
 
 function DirectorInstance:_beginTransition(stageName: string, duration: number?, startTime: number?, options: any?): ()
@@ -854,6 +1685,10 @@ function DirectorInstance:_advanceVisuals(now: number): ()
 			self._windNow = self._windTo
 			self._windBlendDuration = 0
 		end
+		changed = true
+	end
+	-- Synchronized squall-front prelude overlay (wind/rain/fog/clouds toward Squall).
+	if self:_advanceFront(now) then
 		changed = true
 	end
 	return changed
@@ -945,13 +1780,23 @@ function DirectorInstance:_publishDebug(force: boolean): ()
 	set("StormCloudColorR", clouds.Color.R)
 	set("StormCloudColorG", clouds.Color.G)
 	set("StormCloudColorB", clouds.Color.B)
-	set("StormWindX", self._windNow.X)
-	set("StormWindY", self._windNow.Y)
-	set("StormWindZ", self._windNow.Z)
-	set("StormWindSpeed", self._windNow.Magnitude)
+	local windOut = self:_outputWind()
+	set("StormWindX", windOut.X)
+	set("StormWindY", windOut.Y)
+	set("StormWindZ", windOut.Z)
+	set("StormWindSpeed", windOut.Magnitude)
 	set("StormLightningFrequencyMultiplier", self._lightningMultiplier)
 	set("StormWeatherRainIntensity", self._rainIntensity)
 	set("StormWeatherVisibilityPocket", self._pocketAmount > 0.01)
+	set("StormFrontActive", self._front.Active == true)
+	set("StormFrontStage", self._front.Stage or "Idle")
+	set("StormFrontProgress", self._front.Progress or 0)
+	set("StormFrontTimeToArrival", self._front.TimeToArrival or 0)
+	set("StormFrontWindSpeed", windOut.Magnitude)
+	set("StormEyeReliefActive", self._eyeRelief.Active == true)
+	set("StormEyeReliefStage", self._eyeRelief.Stage or "Idle")
+	set("StormEyeReliefEnvelope", self._eyeRelief.Envelope or 0)
+	set("StormEyeReliefWindSeaScale", self._eyeRelief.Scale or 1)
 	set("StormWeatherDirectorRole", self.Role)
 	set("StormWeatherVisibilityProfile", string.format(
 		"%s | sea=%s | fog=%.2f/%.2f/start%d | clouds=%.2f/%.2f | far=%d",
@@ -964,9 +1809,14 @@ function DirectorInstance:_publishDebug(force: boolean): ()
 		clouds.Density,
 		profile.FarVisibilityStuds
 	))
-	if cache._workspaceLightningMultiplier ~= self._lightningMultiplier then
-		cache._workspaceLightningMultiplier = self._lightningMultiplier
-		Workspace:SetAttribute("StormLightningFrequencyMultiplier", self._lightningMultiplier)
+	local mult = tonumber(self._lightningMultiplier) or 1
+	if mult ~= mult then
+		mult = 1
+	end
+	mult = math.clamp(mult, 0.5, 1.5)
+	if cache._workspaceLightningMultiplier ~= mult then
+		cache._workspaceLightningMultiplier = mult
+		Workspace:SetAttribute("StormLightningFrequencyMultiplier", mult)
 	end
 end
 
@@ -1042,6 +1892,31 @@ function DirectorInstance:_setServerStage(stageName: string, duration: number?, 
 	end
 	local now = self:_now()
 	local fromStage = self._targetStage
+	local skipFront = extra ~= nil and (extra.SkipFront == true or extra.Kind == "SquallPreCommit")
+	if stageName == "Squall" and not skipFront then
+		if self._front.Active or self._transitioning or fromStage == "Squall" then
+			return false
+		end
+	end
+	if stageName == "Squall" and fromStage == "FullStorm" and not skipFront then
+		-- FullStorm -> Squall always runs the synchronized squall-front prelude.
+		if self._eyeRelief.Active then
+			return false
+		end
+		local kind = if extra ~= nil and type(extra.Kind) == "string" then extra.Kind else "HeavyRain"
+		local hold = if extra ~= nil then tonumber(extra.Hold) else nil
+		local frontDuration = if extra ~= nil then tonumber(extra.FrontDuration) else nil
+		return self:_tryStartFront(kind, hold, frontDuration)
+	end
+	-- Any other stage change interrupts/cancels an in-flight prelude.
+	if self._front.Active then
+		self:_cancelFront("Interrupted")
+	end
+	local isEyeStage = stageName == "EyeRelief"
+	local isEyeEnd = extra ~= nil and extra.Kind == "EyeReliefEnd"
+	if self._eyeRelief.Active and not isEyeStage and not isEyeEnd then
+		self:_stopEyeRelief("Interrupted")
+	end
 	local dur = transitionDurationFor(fromStage, stageName, duration)
 	if stageName ~= "Squall" then
 		self._squallHoldUntil = 0
@@ -1056,43 +1931,74 @@ function DirectorInstance:_setServerStage(stageName: string, duration: number?, 
 end
 
 function DirectorInstance:_startServerAutoEvents(now: number): ()
+	self._pocketActive = false
+	self._nextPocketAt = now + self._rng:NextNumber(75, 165)
 	if self.AutoEvents == false then
 		self._nextSquallAt = 0
+		self._nextEyeReliefAt = 0
 		return
 	end
 	self._nextSquallAt = now + self._rng:NextNumber(150, 260)
-	self._pocketActive = false
-	self._nextPocketAt = now + self._rng:NextNumber(75, 165)
+	self._nextEyeReliefAt = now + self._rng:NextNumber(EYE_INTERVAL_MIN, EYE_INTERVAL_MAX)
 end
 
 function DirectorInstance:_serverStep(dt: number): ()
 	local now = self:_now()
 	local changed = self:_advanceVisuals(now)
+	local windOut = self:_outputWind()
 	if changed then
-		Workspace.GlobalWind = self._windNow
+		Workspace.GlobalWind = windOut
 	end
-	if self._windBlendDuration == 0 and self._lastWindWritten ~= self._windNow then
+	if self._windBlendDuration == 0 and self._lastWindWritten ~= windOut then
 		-- Initial write / exact target sync.
-		Workspace.GlobalWind = self._windNow
+		Workspace.GlobalWind = windOut
 	end
-	self._lastWindWritten = self._windNow
+	self._lastWindWritten = windOut
 
 	-- Optional rare squall every several minutes while in FullStorm.
+	-- The front prelude runs first and commits the existing Squall transition.
 	if self.AutoEvents ~= false and now >= self._nextSquallAt and self._nextSquallAt > 0 then
-		if self._targetStage == "FullStorm" and not self._transitioning then
+		if self._targetStage == "FullStorm"
+			and not self._transitioning
+			and not self._front.Active
+			and not self._eyeRelief.Active then
 			local hold = self._rng:NextNumber(8, 14)
-			self:_setServerStage("Squall", 6, { Kind = "AutoSquall" })
-			self._squallHoldUntil = now + 6 + hold
-			self._nextSquallAt = now + self._rng:NextNumber(150, 260)
+			if self:_tryStartFront("AutoSquall", hold) then
+				self._nextSquallAt = now + self._rng:NextNumber(150, 260)
+			else
+				self._nextSquallAt = now + EYE_RETRY_SECONDS
+			end
 		else
-			self._nextSquallAt = now + 20
+			self._nextSquallAt = now + EYE_RETRY_SECONDS
 		end
 	end
+	-- Rare EyeRelief calm event while in FullStorm (never during front/Squall).
+	if self.AutoEvents ~= false
+		and self._nextEyeReliefAt > 0
+		and now >= self._nextEyeReliefAt
+		and not self._eyeRelief.Active then
+		if self._targetStage == "FullStorm"
+			and not self._transitioning
+			and not self._front.Active then
+			local roll = self._rng:NextNumber()
+			if EyeReliefTimeline.shouldStart(now, self._nextEyeReliefAt, roll, EYE_RARITY) then
+				if not self:_startEyeRelief() then
+					self._nextEyeReliefAt = now + EYE_RETRY_SECONDS
+				end
+			else
+				self._nextEyeReliefAt = now + self._rng:NextNumber(EYE_INTERVAL_MIN, EYE_INTERVAL_MAX)
+			end
+		else
+			self._nextEyeReliefAt = now + EYE_RETRY_SECONDS
+		end
+	end
+	self:_advanceEyeRelief(now)
 	if self._targetStage == "Squall" and self._squallHoldUntil > 0 and now >= self._squallHoldUntil then
 		local back = if STAGES[self._stageBeforeSquall] ~= nil and self._stageBeforeSquall ~= "Squall" then self._stageBeforeSquall else "FullStorm"
 		self._squallHoldUntil = 0
 		self:_setServerStage(back, 14, { Kind = "SquallEnd" })
 	end
+	self:_publishFrontAttrs(false)
 	self:_publishDebug(false)
 end
 
@@ -1123,7 +2029,9 @@ function DirectorInstance:_syncFromAttributes(): boolean
 	self._nextPocketAt = self:_now() + self._rng:NextNumber(75, 165)
 	-- Apply from exact server timestamp/duration; late joiners jump to the
 	-- current interpolated pose automatically (alpha clamped 0..1).
+	self:_syncFrontFromAttributes(true)
 	self:_beginTransition(stageName, duration, startTime, { SeaState = self._seaState })
+	self:_syncEyeReliefFromAttributes(true)
 	return true
 end
 
@@ -1154,7 +2062,9 @@ function DirectorInstance:_handleReplicatedPayload(payload: any): ()
 	self._pocketActive = false
 	self._pocketAmount = 0
 	self._nextPocketAt = self:_now() + self._rng:NextNumber(75, 165)
+	self:_syncFrontFromAttributes(true)
 	self:_beginTransition(stageName, duration, startTime, { SeaState = self._seaState })
+	self:_syncEyeReliefFromAttributes(true)
 	if payload.Kind == "SquallEnd" then
 		self._squallHoldUntil = 0
 	elseif stageName == "Squall" then
@@ -1173,6 +2083,10 @@ function DirectorInstance:_clientStep(dt: number): ()
 		self._visualsApplied = true
 	end
 	local now = self:_now()
+	if self._serverAuthoritative and (now - self._frontPollAt) >= 0.1 then
+		self._frontPollAt = now
+		self:_syncFrontFromAttributes(false)
+	end
 	local changed = self:_advanceVisuals(now)
 	if not self._windApplied then
 		changed = true
@@ -1181,15 +2095,40 @@ function DirectorInstance:_clientStep(dt: number): ()
 
 	-- Client-local fallback state machine (used only when no server state exists).
 	if not self._serverAuthoritative then
+		-- Rare EyeRelief calm event (server mirrors the same event on clients).
+		if self.AutoEvents ~= false
+			and self._nextEyeReliefAt > 0
+			and now >= self._nextEyeReliefAt
+			and not self._eyeRelief.Active then
+			if self._targetStage == "FullStorm"
+				and not self._transitioning
+				and not self._front.Active then
+				local roll = self._rng:NextNumber()
+				if EyeReliefTimeline.shouldStart(now, self._nextEyeReliefAt, roll, EYE_RARITY) then
+					if not self:_startEyeRelief() then
+						self._nextEyeReliefAt = now + EYE_RETRY_SECONDS
+					end
+				else
+					self._nextEyeReliefAt = now + self._rng:NextNumber(EYE_INTERVAL_MIN, EYE_INTERVAL_MAX)
+				end
+			else
+				self._nextEyeReliefAt = now + EYE_RETRY_SECONDS
+			end
+		end
 		if self.AutoEvents ~= false and now >= self._nextSquallAt and self._nextSquallAt > 0 then
-			if self._targetStage == "FullStorm" and not self._transitioning then
+			if self._targetStage == "FullStorm"
+				and not self._transitioning
+				and not self._front.Active
+				and not self._eyeRelief.Active then
 				local hold = self._rng:NextNumber(8, 14)
 				self._stageBeforeSquall = "FullStorm"
-				self:_beginTransition("Squall", 6, now, { Kind = "AutoSquall" })
-				self._squallHoldUntil = now + 6 + hold
-				self._nextSquallAt = now + self._rng:NextNumber(150, 260)
+				if self:_tryStartFront("AutoSquall", hold) then
+					self._nextSquallAt = now + self._rng:NextNumber(150, 260)
+				else
+					self._nextSquallAt = now + EYE_RETRY_SECONDS
+				end
 			else
-				self._nextSquallAt = now + 20
+				self._nextSquallAt = now + EYE_RETRY_SECONDS
 			end
 		end
 		if self._targetStage == "Squall" and self._squallHoldUntil > 0 and now >= self._squallHoldUntil then
@@ -1198,6 +2137,7 @@ function DirectorInstance:_clientStep(dt: number): ()
 			self:_beginTransition(back, 14, now, { Kind = "SquallEnd" })
 		end
 	end
+	self:_advanceEyeRelief(now)
 
 	-- Storm visibility pockets (client-local visual overlay, FullStorm only).
 	local pocket = self:_readPocketAmount(now, dt)
@@ -1214,7 +2154,7 @@ function DirectorInstance:_clientStep(dt: number): ()
 		self:_applyVisuals(flashEnv)
 	end
 	if changed then
-		Workspace.GlobalWind = self._windNow
+		Workspace.GlobalWind = self:_outputWind()
 	end
 	self:_pushWindToStorm()
 	self:_publishDebug(false)
@@ -1245,6 +2185,17 @@ function DirectorInstance:_startClient(now: number): ()
 			self:_syncFromAttributes()
 		end))
 	end
+	for _, attr in ipairs({
+		"StormFrontRevision",
+		"StormFrontActive",
+		"StormEyeReliefActive",
+		"StormEyeReliefStartTime",
+	}) do
+		table.insert(self._connections, Workspace:GetAttributeChangedSignal(attr):Connect(function()
+			self:_syncFrontFromAttributes(false)
+			self:_syncEyeReliefFromAttributes(false)
+		end))
+	end
 	-- Wait for authoritative state if present; else local fallback.
 	local synced = self:_syncFromAttributes()
 	if not synced then
@@ -1253,12 +2204,17 @@ function DirectorInstance:_startClient(now: number): ()
 		local def = STAGES[startStage]
 		self._nextSquallAt = now + self._rng:NextNumber(150, 260)
 		self._nextPocketAt = now + self._rng:NextNumber(75, 165)
+		self._nextEyeReliefAt = now + self._rng:NextNumber(EYE_INTERVAL_MIN, EYE_INTERVAL_MAX)
 		self:_beginTransition(startStage, 0, now, { SeaState = def.SeaState })
+	else
+		-- Late join: reconstruct any active prelude / calm from replicated attrs.
+		self:_syncFrontFromAttributes(true)
+		self:_syncEyeReliefFromAttributes(true)
 	end
 	-- If menu gate is active, visuals are applied as soon as it releases.
 	if not self:_isMenuBlocked() then
 		self:_applyVisuals(0)
-		Workspace.GlobalWind = self._windNow
+		Workspace.GlobalWind = self:_outputWind()
 		self._visualsApplied = true
 		self._windApplied = true
 	end
@@ -1283,6 +2239,8 @@ function DirectorInstance:_startServer(now: number): ()
 	self:_publishServerState(startStage, 0, now, { SeaState = def.SeaState, Kind = "Initial" })
 	self:_applyVisuals(0)
 	self:_startServerAutoEvents(now)
+	self:_publishFrontAttrs(true)
+	self:_publishEyeReliefAttrs(true)
 	if self._remoteRequest ~= nil then
 		table.insert(self._connections, self._remoteRequest.OnServerEvent:Connect(function(_player, payload)
 			if type(payload) ~= "table" then
@@ -1295,14 +2253,16 @@ function DirectorInstance:_startServer(now: number): ()
 					self:_setServerStage(stageName, tonumber(payload.Duration))
 				end
 			elseif action == "SetSquall" then
-				local hold = tonumber(payload.Duration) or 10
+				local hold = math.clamp(tonumber(payload.Duration) or 10, 2, 60)
 				local fromStage = self._targetStage
 				if fromStage ~= "Squall" then
 					self._stageBeforeSquall = fromStage
 				end
 				local kind = if type(payload.Kind) == "string" then payload.Kind else "HeavyRain"
-				self:_setServerStage("Squall", 6, { Kind = kind })
-				self._squallHoldUntil = self:_now() + 6 + math.clamp(hold, 2, 60)
+				local accepted = self:_setServerStage("Squall", 6, { Kind = kind, Hold = hold })
+				if accepted and not self._front.Active then
+					self._squallHoldUntil = self:_now() + 6 + hold
+				end
 			elseif action == "SetSeaState" then
 				local seaName = resolveSeaState(payload.SeaState)
 				if seaName ~= nil then
@@ -1312,7 +2272,7 @@ function DirectorInstance:_startServer(now: number): ()
 			end
 		end))
 	end
-	Workspace.GlobalWind = self._windNow
+	Workspace.GlobalWind = self:_outputWind()
 end
 
 function DirectorInstance:_captureGlobalWind(): ()
@@ -1364,6 +2324,13 @@ function DirectorInstance:stop(): ()
 	end
 	table.clear(self._connections)
 	self._started = false
+	if self._front.Active then
+		self:_cancelFront("Stop")
+	end
+	if self._eyeRelief.Active then
+		self:_stopEyeRelief("Stop")
+	end
+	self:_clearWindSeaScale()
 	if self.Role == "client" then
 		if self._atmosphereCreated and self._atmosphere ~= nil then
 			self._atmosphere:Destroy()
@@ -1451,6 +2418,22 @@ function DirectorInstance:SetStormStage(stageName: string, duration: number?): b
 		return true
 	end
 	local now = self:_now()
+	if resolved == "Squall" then
+		if self._front.Active or self._transitioning or self._eyeRelief.Active or self._targetStage == "Squall" then
+			return false
+		end
+		if self._targetStage == "FullStorm" then
+			self._stageBeforeSquall = "FullStorm"
+			self._nextPocketAt = now + self._rng:NextNumber(75, 165)
+			return self:_tryStartFront("HeavyRain", 10, duration)
+		end
+	end
+	if self._front.Active then
+		self:_cancelFront("Interrupted")
+	end
+	if self._eyeRelief.Active and resolved ~= "EyeRelief" then
+		self:_stopEyeRelief("Interrupted")
+	end
 	if resolved ~= "Squall" then
 		self._squallHoldUntil = 0
 		self._squallKind = ""
@@ -1496,17 +2479,25 @@ function DirectorInstance:SetSquall(kind: string?, duration: number?): boolean
 	self._squallKind = squallKind
 	self._nextPocketAt = now + self._rng:NextNumber(75, 165)
 	if self.Role == "server" then
-		self:_setServerStage("Squall", 6, { Kind = squallKind })
-		self._squallHoldUntil = now + 6 + hold
-	else
-		self:_beginTransition("Squall", 6, now, { Kind = squallKind })
-		self._squallHoldUntil = now + 6 + hold
+		local accepted = self:_setServerStage("Squall", 6, { Kind = squallKind, Hold = hold })
+		if accepted and not self._front.Active then
+			self._squallHoldUntil = now + 6 + hold
+		end
+		return accepted
 	end
+	if self._front.Active or self._transitioning or self._eyeRelief.Active or self._targetStage == "Squall" then
+		return false
+	end
+	if self._targetStage == "FullStorm" then
+		return self:_tryStartFront(squallKind, hold)
+	end
+	self:_beginTransition("Squall", 6, now, { Kind = squallKind })
+	self._squallHoldUntil = now + 6 + hold
 	return true
 end
 
 function DirectorInstance:GetCurrentWind(): Vector3
-	return self._windNow
+	return self:_outputWind()
 end
 
 function DirectorInstance:GetCurrentSeaState(): string
@@ -1589,5 +2580,7 @@ StormWeatherDirector.FogProfiles = FOG_PROFILES
 StormWeatherDirector.CloudProfiles = CLOUD_PROFILES
 StormWeatherDirector.Stages = STAGES
 StormWeatherDirector.DefaultStage = DEFAULT_STAGE
+StormWeatherDirector.FrontTimeline = FrontTimeline
+StormWeatherDirector.EyeReliefTimeline = EyeReliefTimeline
 
 return StormWeatherDirector

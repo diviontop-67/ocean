@@ -7,9 +7,9 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MENU = ROOT / "_asset_ids_menu.json"
-AUDIO = ROOT / "_asset_ids_menu_audio.json"
-UI_OVERRIDES = ROOT / "_asset_ids_menu_ui.json"
+MENU = ROOT / "records" / "asset_ids" / "_asset_ids_menu.json"
+AUDIO = ROOT / "records" / "asset_ids" / "_asset_ids_menu_audio.json"
+UI_OVERRIDES = ROOT / "records" / "asset_ids" / "_asset_ids_menu_ui.json"
 OUT = ROOT / "src" / "menu" / "MenuAssets.luau"
 
 

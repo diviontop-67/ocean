@@ -70,6 +70,7 @@ local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TextService = game:GetService("TextService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
@@ -1434,17 +1435,44 @@ local VOYAGE_REMOTE_NAMES = {
 	"StartCountdown",
 	"CancelCountdown",
 	"SetLobbyVisibility",
+	"InvitePlayer",
+	"RespondInvite",
+	"KickPlayer",
+	"RequestInviteList",
 	"LobbyList",
 	"LobbyState",
 	"CountdownStarted",
 	"VoyageError",
 	"VoyagePreparing",
+	"InvitePlayerList",
+	"LobbyInvite",
+	"InviteResult",
+	"LobbyExited",
 }
 
--- Clones the title option-button visual language (MainInk text, DarkWood backing
--- on hover/selection, LightAntiqueGold text + SelectionMarker, UICorner 5,
--- menu_button_selection / menu_button_divider art, UIScale hover/press) for the
--- voyage pages, or the panel button look (pill=true: solid DarkWood, gold text).
+local LOBBY_REFRESH_SECONDS = 2
+
+-- Synchronous text measurement for the create-page arrow selectors.
+local function measureTextWidth(text: string, fontSize: number): number
+	local content = string.sub(tostring(text), 1, 64)
+	local ok, result = pcall(function()
+		return TextService:GetTextSize(
+			content,
+			math.max(math.floor(fontSize), 1),
+			Enum.Font.Garamond,
+			Vector2.new(10000, 200)
+		)
+	end)
+	if ok and typeof(result) == "Vector2" then
+		return result.X
+	end
+	return #content * math.max(fontSize, 1) * 0.55
+end
+
+-- Clones the title option-button visual language (MainInk text, DarkWood text
+-- darkening on hover/selection, UICorner 5, UIScale hover/press) for the voyage
+-- page text buttons (no divider/marker ornaments, which read as stray lines on
+-- the parchment), or the panel button look (pill=true: solid DarkWood, gold text).
 local function buildPageButton(self: any, parent: Instance, spec: any): any
 	local theme = self.Theme
 	local palette = theme.Palette
@@ -1490,13 +1518,13 @@ local function buildPageButton(self: any, parent: Instance, spec: any): any
 			Name = "ThemedIcon",
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromScale(0.5, 0.5),
-			Size = UDim2.fromScale(0.94, 0.94),
+			Size = UDim2.fromScale(0.68, 0.68),
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			ScaleType = Enum.ScaleType.Fit,
 			Image = "",
 			ImageTransparency = 0,
-			ImageColor3 = Color3.fromRGB(236, 224, 196),
+			ImageColor3 = Color3.fromRGB(116, 88, 48),
 			Active = false,
 			ZIndex = zIndex + 1,
 		}, button)
@@ -1504,68 +1532,12 @@ local function buildPageButton(self: any, parent: Instance, spec: any): any
 		iconImage = img
 	end
 
-	local marker: Instance? = nil
-	local divider: Instance? = nil
-	if not pill then
-		if self.assets.menu_button_selection then
-			local markerImage = create("ImageLabel", {
-				Name = "SelectionMarker",
-				AnchorPoint = Vector2.new(0.5, 1),
-				Position = UDim2.new(0.5, 0, 1, 0),
-				Size = UDim2.new(0.4, 0, 0, 9),
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				ScaleType = Enum.ScaleType.Fit,
-				Image = "",
-				ImageTransparency = 1,
-				ZIndex = zIndex + 1,
-			}, button)
-			theme.applyImage(markerImage, self.assets.menu_button_selection)
-			marker = markerImage
-		else
-			marker = create("Frame", {
-				Name = "SelectionMarker",
-				AnchorPoint = Vector2.new(0.5, 1),
-				Position = UDim2.new(0.5, 0, 1, -1),
-				Size = UDim2.new(0.3, 0, 0, 2),
-				BackgroundColor3 = palette.LightAntiqueGold,
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				ZIndex = zIndex + 1,
-			}, button)
-		end
-		if self.assets.menu_button_divider then
-			local dividerImage = create("ImageLabel", {
-				Name = "ButtonDivider",
-				AnchorPoint = Vector2.new(0.5, 1),
-				Position = UDim2.new(0.5, 0, 1, -1),
-				Size = UDim2.new(0.5, 0, 0, 7),
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				ScaleType = Enum.ScaleType.Fit,
-				Image = "",
-				ImageTransparency = 0.4,
-				ZIndex = zIndex - 1,
-			}, button)
-			theme.applyImage(dividerImage, self.assets.menu_button_divider)
-			divider = dividerImage
-		else
-			divider = create("Frame", {
-				Name = "ButtonDivider",
-				AnchorPoint = Vector2.new(0.5, 1),
-				Position = UDim2.new(0.5, 0, 1, -1),
-				Size = UDim2.new(0.7, 0, 0, 1),
-				BackgroundColor3 = palette.ParchmentShadow,
-				BackgroundTransparency = 0.5,
-				BorderSizePixel = 0,
-				ZIndex = zIndex - 1,
-			}, button)
-		end
-	end
-
+	-- Voyage page text buttons intentionally omit SelectionMarker/ButtonDivider
+	-- ornaments: on the parchment map they read as stray extra lines under the
+	-- labels. Hover/selection stays a subtle text darkening + scale (pill
+	-- buttons keep their solid dark pill and gold stroke).
 	local state = { hovered = false, selected = false, pressed = false }
 	local tweens: { Tween } = {}
-	local normalDivider = if divider ~= nil and divider:IsA("ImageLabel") then 0.4 else 0.5
 	local baseTransparency = if isIcon then 1 elseif pill then 0.05 else 1
 	local normalStroke = if isIcon then 1 elseif pill then 0.45 else 1
 	local normalText = if pill then palette.LightAntiqueGold else softInk
@@ -1591,34 +1563,27 @@ local function buildPageButton(self: any, parent: Instance, spec: any): any
 		local targetBackground = baseTransparency
 		local targetText = normalText
 		local targetStroke = normalStroke
-		local targetMarker = 1
-		local targetDivider = if divider ~= nil and not pill then normalDivider else 1
 		if active then
 			targetScale = if reduced then 1 else theme.Motion.hoverScale
-			targetBackground = if isIcon then 1 elseif pill then 0 else 0.06
-			targetText = palette.LightAntiqueGold
-			targetStroke = if isIcon then 1 else 0.12
-			targetMarker = 0
-			targetDivider = 1
+			-- Non-pill buttons sit directly on the parchment map: no DarkWood
+			-- backing on hover/selection, only a subtle text darkening. Pill
+			-- buttons keep their solid dark pill.
+			targetBackground = if isIcon then 1 elseif pill then 0 else 1
+			targetText = if pill then palette.LightAntiqueGold else palette.DarkWood
+			targetStroke = if isIcon then 1 elseif pill then 0.12 else 1
 		end
 		if active and state.pressed then
 			targetScale = if reduced then 1 else theme.Motion.pressedScale
-			targetBackground = if isIcon then 1 else 0
+			targetBackground = if isIcon then 1 elseif pill then 0 else 1
 		end
 		if iconImage ~= nil then
-			iconImage.ImageColor3 = if active then Color3.new(1, 1, 1) else Color3.fromRGB(232, 219, 190)
+			iconImage.ImageColor3 = if active then Color3.fromRGB(74, 56, 34) else Color3.fromRGB(116, 88, 48)
 		end
 		if reduced then
 			scale.Scale = targetScale
 			button.BackgroundTransparency = targetBackground
 			button.TextColor3 = targetText
 			stroke.Transparency = targetStroke
-			if marker ~= nil then
-				setTransparency(marker, targetMarker)
-			end
-			if divider ~= nil then
-				setTransparency(divider, targetDivider)
-			end
 			return
 		end
 		local info = TweenInfo.new(theme.Motion.fast, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
@@ -1629,12 +1594,6 @@ local function buildPageButton(self: any, parent: Instance, spec: any): any
 		play(TweenService:Create(scale, info, { Scale = targetScale }))
 		play(TweenService:Create(button, info, { BackgroundTransparency = targetBackground, TextColor3 = targetText }))
 		play(TweenService:Create(stroke, info, { Transparency = targetStroke }))
-		if marker ~= nil then
-			play(tweenTransparency(marker, targetMarker, info))
-		end
-		if divider ~= nil then
-			play(tweenTransparency(divider, targetDivider, info))
-		end
 	end
 
 	local api: any = {
@@ -1711,7 +1670,9 @@ local function buildPageButton(self: any, parent: Instance, spec: any): any
 	table.insert(self._controls, { obj = button, selectable = true })
 	local voyage = self._voyageElements
 	if voyage ~= nil then
-		if spec.dynamic == true then
+		if spec.floating == true then
+			table.insert(voyage.floatingButtons, api)
+		elseif spec.dynamic == true then
 			table.insert(voyage.dynamicButtons, api)
 		elseif voyage.buttons[spec.page] ~= nil then
 			table.insert(voyage.buttons[spec.page], api)
@@ -1721,7 +1682,7 @@ local function buildPageButton(self: any, parent: Instance, spec: any): any
 	return api
 end
 
-local function makePageHeader(self: any, page: Instance, titleText: string, subtitleText: string?)
+local function makePageHeader(self: any, page: Instance, titleText: string, subtitleText: string?, darkSubtitle: boolean?)
 	local theme = self.Theme
 	local palette = theme.Palette
 	create("TextLabel", {
@@ -1766,7 +1727,7 @@ local function makePageHeader(self: any, page: Instance, titleText: string, subt
 			Size = UDim2.new(0.8, 0, 0, 18),
 			BackgroundTransparency = 1,
 			Text = subtitleText,
-			TextColor3 = palette.MutedInk,
+			TextColor3 = if darkSubtitle then palette.DarkWood else palette.MutedInk,
 			TextXAlignment = Enum.TextXAlignment.Center,
 			TextYAlignment = Enum.TextYAlignment.Center,
 			TextTruncate = Enum.TextTruncate.AtEnd,
@@ -1775,7 +1736,7 @@ local function makePageHeader(self: any, page: Instance, titleText: string, subt
 	end
 end
 
-local function buildVoyagePages(self: any, board: Instance)
+local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 	local theme = self.Theme
 	local palette = theme.Palette
 
@@ -1796,8 +1757,11 @@ local function buildVoyagePages(self: any, board: Instance)
 		pages = {},
 		buttons = { choose = {}, lobbies = {}, create = {}, crew = {}, countdown = {} },
 		dynamicButtons = {},
+		floatingButtons = {},
+		inviteRowApis = {},
 		crewSlots = {},
 		lobbyRows = {},
+		inviteRows = {},
 	}
 	self._voyageElements = voyage
 
@@ -1892,30 +1856,18 @@ local function buildVoyagePages(self: any, board: Instance)
 		page = "lobbies",
 		anchorPoint = Vector2.new(0, 0.5),
 		position = UDim2.fromScale(0, 0.5),
-		size = UDim2.new(0.40, -4, 1, 0),
+		size = UDim2.new(0.62, -4, 1, 0),
 		onActivate = function()
 			self:_showVoyagePage("create")
 		end,
-	})
-	buildPageButton(self, lobbiesActions, {
-		name = "RefreshButton",
-		text = "REFRESH",
-		page = "lobbies",
-		anchorPoint = Vector2.new(0, 0.5),
-		position = UDim2.fromScale(0.41, 0.5),
-		size = UDim2.new(0.27, -4, 1, 0),
-		onActivate = function()
-			self:_requestLobbyList(true)
-		end,
-		silent = true,
 	})
 	buildPageButton(self, lobbiesActions, {
 		name = "BackButton",
 		text = "BACK",
 		page = "lobbies",
 		anchorPoint = Vector2.new(0, 0.5),
-		position = UDim2.fromScale(0.69, 0.5),
-		size = UDim2.new(0.31, 0, 1, 0),
+		position = UDim2.fromScale(0.64, 0.5),
+		size = UDim2.new(0.36, -4, 1, 0),
 		onActivate = function()
 			self:_showVoyagePage("choose")
 		end,
@@ -1970,7 +1922,7 @@ local function buildVoyagePages(self: any, board: Instance)
 
 	-- 3. CREATE A CREW ---------------------------------------------------------
 	local createPage = newPage("create")
-	makePageHeader(self, createPage, "CREATE A CREW", "Choose your crew size and who can join.")
+	makePageHeader(self, createPage, "CREATE A CREW", "Choose your crew size and who can join.", true)
 	local createRows = create("Frame", {
 		Name = "Rows",
 		AnchorPoint = Vector2.new(0.5, 0),
@@ -1995,8 +1947,8 @@ local function buildVoyagePages(self: any, board: Instance)
 		local label = create("TextLabel", {
 			Name = "Label",
 			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.new(0.02, 0, 0.5, 0),
-			Size = UDim2.new(0.46, 0, 1, 0),
+			Position = UDim2.new(0.08, 0, 0.5, 0),
+			Size = UDim2.new(0.42, 0, 1, 0),
 			BackgroundTransparency = 1,
 			Text = labelText,
 			TextColor3 = palette.DarkWood,
@@ -2016,6 +1968,8 @@ local function buildVoyagePages(self: any, board: Instance)
 	voyage.createCapacityLabel = capacityLabel
 	voyage.createVisibilityLabel = visibilityLabel
 
+	local ARROW_SIZE = 26
+	local ARROW_GAP = 14
 	local function buildArrowSelector(namePrefix: string, row: Instance, onCycle: (number) -> ()): any
 		local holder = create("Frame", {
 			Name = namePrefix .. "_Selector",
@@ -2046,9 +2000,9 @@ local function buildVoyagePages(self: any, board: Instance)
 			icon = self.assets.ui_arrow_left,
 			pill = true,
 			page = "create",
-			anchorPoint = Vector2.new(0, 0.5),
-			position = UDim2.fromScale(0, 0.5),
-			size = UDim2.new(0, 46, 1, 0),
+			anchorPoint = Vector2.new(1, 0.5),
+			position = UDim2.new(0.5, -(ARROW_GAP + ARROW_SIZE), 0.5, 0),
+			size = UDim2.fromOffset(ARROW_SIZE, ARROW_SIZE),
 			silent = true,
 			onActivate = function()
 				onCycle(-1)
@@ -2060,9 +2014,9 @@ local function buildVoyagePages(self: any, board: Instance)
 			icon = self.assets.ui_arrow_right,
 			pill = true,
 			page = "create",
-			anchorPoint = Vector2.new(1, 0.5),
-			position = UDim2.fromScale(1, 0.5),
-			size = UDim2.new(0, 46, 1, 0),
+			anchorPoint = Vector2.new(0, 0.5),
+			position = UDim2.new(0.5, ARROW_GAP + ARROW_SIZE, 0.5, 0),
+			size = UDim2.fromOffset(ARROW_SIZE, ARROW_SIZE),
 			silent = true,
 			onActivate = function()
 				onCycle(1)
@@ -2074,15 +2028,29 @@ local function buildVoyagePages(self: any, board: Instance)
 		self._navControls[right.button] = function(_direction: number)
 			onCycle(1)
 		end
-		return { holder = holder, valueLabel = valueLabel, left = left, right = right }
+		local selector: any = { holder = holder, valueLabel = valueLabel, left = left, right = right }
+		-- Positions the arrows directly beside the measured value text so both
+		-- "4" and "INVITE ONLY" keep a tight ~14 px gap on every viewport.
+		function selector.layout()
+			local fontSize = tonumber(valueLabel.TextSize) or 24
+			local width = measureTextWidth(valueLabel.Text, fontSize)
+			local halfSpan = width * 0.5 + ARROW_GAP
+			valueLabel.Size = UDim2.new(0, math.max(width + 16, 36), 1, 0)
+			left.button.Position = UDim2.new(0.5, -halfSpan, 0.5, 0)
+			right.button.Position = UDim2.new(0.5, halfSpan, 0.5, 0)
+		end
+		selector.layout()
+		return selector
 	end
 
 	local function refreshCreateControls()
 		if voyage.createCapacitySelector ~= nil then
 			voyage.createCapacitySelector.valueLabel.Text = tostring(self._createCapacity)
+			voyage.createCapacitySelector.layout()
 		end
 		if voyage.createVisibilitySelector ~= nil then
 			voyage.createVisibilitySelector.valueLabel.Text = if self._createVisibility == "InviteOnly" then "INVITE ONLY" else "PUBLIC"
+			voyage.createVisibilitySelector.layout()
 		end
 	end
 	local function cycleCapacity(direction: number)
@@ -2167,7 +2135,7 @@ local function buildVoyagePages(self: any, board: Instance)
 	voyage.crewCaptain = create("TextLabel", {
 		Name = "Captain",
 		AnchorPoint = Vector2.new(0, 0.5),
-		Position = UDim2.new(0, 0, 0.5, 0),
+		Position = UDim2.new(0, 4, 0.5, 0),
 		Size = UDim2.new(0.66, 0, 1, 0),
 		BackgroundTransparency = 1,
 		Text = "CAPTAIN: —",
@@ -2206,7 +2174,7 @@ local function buildVoyagePages(self: any, board: Instance)
 		local indexLabel = create("TextLabel", {
 			Name = "Index",
 			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.new(0, 8, 0.5, 0),
+			Position = UDim2.new(0, 12, 0.5, 0),
 			Size = UDim2.new(0, 24, 1, 0),
 			BackgroundTransparency = 1,
 			Text = tostring(i),
@@ -2218,7 +2186,7 @@ local function buildVoyagePages(self: any, board: Instance)
 		local nameLabel = create("TextLabel", {
 			Name = "Name",
 			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.new(0, 34, 0.5, 0),
+			Position = UDim2.new(0, 40, 0.5, 0),
 			Size = UDim2.new(0.62, 0, 1, 0),
 			BackgroundTransparency = 1,
 			Text = "Empty",
@@ -2243,7 +2211,26 @@ local function buildVoyagePages(self: any, board: Instance)
 		theme.applyFont(indexLabel, 14)
 		theme.applyFont(nameLabel, 20)
 		theme.applyFont(roleLabel, 12)
-		voyage.crewSlots[i] = { frame = slot, index = indexLabel, name = nameLabel, role = roleLabel }
+		local record: any = { frame = slot, index = indexLabel, name = nameLabel, role = roleLabel, kickUserId = nil, kick = nil }
+		record.kick = buildPageButton(self, slot, {
+			name = "KickButton",
+			text = "KICK",
+			page = "crew",
+			dynamic = true,
+			pill = true,
+			visible = false,
+			anchorPoint = Vector2.new(1, 0.5),
+			position = UDim2.new(1, -8, 0.5, 0),
+			size = UDim2.fromOffset(48, 20),
+			fontSize = 11,
+			silent = true,
+			onActivate = function()
+				if record.kickUserId ~= nil then
+					self:_kickPlayer(record.kickUserId)
+				end
+			end,
+		})
+		voyage.crewSlots[i] = record
 	end
 
 	local inviteRow = create("Frame", {
@@ -2256,32 +2243,19 @@ local function buildVoyagePages(self: any, board: Instance)
 		ZIndex = 20,
 	}, crewFlow)
 	voyage.inviteRow = inviteRow
-	voyage.inviteCode = create("TextLabel", {
-		Name = "InviteCode",
-		AnchorPoint = Vector2.new(0, 0.5),
-		Position = UDim2.new(0, 0, 0.5, 0),
-		Size = UDim2.new(0.66, 0, 1, 0),
-		BackgroundTransparency = 1,
-		Text = "",
-		TextColor3 = palette.DarkWood,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextYAlignment = Enum.TextYAlignment.Center,
-		TextTruncate = Enum.TextTruncate.AtEnd,
-		ZIndex = 21,
-	}, inviteRow)
-	theme.applyFont(voyage.inviteCode, 18)
-	voyage.copyButton = buildPageButton(self, inviteRow, {
-		name = "CopyCodeButton",
-		text = "COPY",
+	voyage.inviteButton = buildPageButton(self, inviteRow, {
+		name = "InviteButton",
+		text = "INVITE",
 		page = "crew",
-		anchorPoint = Vector2.new(1, 0.5),
-		position = UDim2.new(1, 0, 0.5, 0),
-		size = UDim2.new(0.32, 0, 1, 0),
-		fontSize = 17,
-		onActivate = function()
-			self:_copyInviteCode()
-		end,
+		visible = false,
+		anchorPoint = Vector2.new(0.5, 0.5),
+		position = UDim2.fromScale(0.5, 0.5),
+		size = UDim2.new(0.46, 0, 1, 0),
+		fontSize = 16,
 		silent = true,
+		onActivate = function()
+			self:_openInvitePanel()
+		end,
 	})
 
 	voyage.crewMessage = create("TextLabel", {
@@ -2357,7 +2331,7 @@ local function buildVoyagePages(self: any, board: Instance)
 		Position = UDim2.fromScale(0.5, 0.60),
 		Size = UDim2.new(0.6, 0, 0, 120),
 		BackgroundTransparency = 1,
-		Text = "10",
+		Text = "5",
 		TextColor3 = palette.DarkWood,
 		TextXAlignment = Enum.TextXAlignment.Center,
 		TextYAlignment = Enum.TextYAlignment.Center,
@@ -2420,6 +2394,215 @@ local function buildVoyagePages(self: any, board: Instance)
 		ZIndex = 25,
 	}, root)
 	theme.applyFont(voyage.status, 20)
+
+	-- 6. INVITE PANEL (host-only crew overlay) ---------------------------------
+	local invitePanel = create("Frame", {
+		Name = "InvitePanel",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = palette.Midnight,
+		BackgroundTransparency = 0.45,
+		BorderSizePixel = 0,
+		Visible = false,
+		Active = true,
+		ZIndex = 35,
+	}, root)
+	voyage.invitePanel = invitePanel
+	local inviteCard = create("Frame", {
+		Name = "Card",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.52),
+		Size = UDim2.new(0.60, 0, 0.66, 0),
+		BackgroundColor3 = palette.ParchmentBase,
+		BackgroundTransparency = 0,
+		BorderSizePixel = 0,
+		Active = true,
+		ZIndex = 36,
+	}, invitePanel)
+	voyage.inviteCard = inviteCard
+	create("UICorner", { CornerRadius = UDim.new(0, 8) }, inviteCard)
+	create("UIStroke", {
+		Name = "CardStroke",
+		Color = palette.AgedGold,
+		Thickness = 2.5,
+		Transparency = 0.15,
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+	}, inviteCard)
+	voyage.inviteTitle = create("TextLabel", {
+		Name = "Heading",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.055),
+		Size = UDim2.new(0.86, 0, 0, 30),
+		BackgroundTransparency = 1,
+		Text = "INVITE A SAILOR",
+		TextColor3 = palette.DarkWood,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextYAlignment = Enum.TextYAlignment.Center,
+		ZIndex = 38,
+	}, inviteCard)
+	theme.applyFont(voyage.inviteTitle, 22)
+	voyage.inviteHint = create("TextLabel", {
+		Name = "Hint",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.155),
+		Size = UDim2.new(0.86, 0, 0, 18),
+		BackgroundTransparency = 1,
+		Text = "Choose a sailor on this server.",
+		TextColor3 = palette.MutedInk,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextYAlignment = Enum.TextYAlignment.Center,
+		ZIndex = 38,
+	}, inviteCard)
+	theme.applyFont(voyage.inviteHint, 14)
+	local inviteScroll = create("ScrollingFrame", {
+		Name = "List",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.23),
+		Size = UDim2.new(0.88, 0, 0.58, 0),
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		CanvasSize = UDim2.new(0, 0, 0, 0),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		ScrollingDirection = Enum.ScrollingDirection.Y,
+		ScrollingEnabled = true,
+		ScrollBarThickness = 4,
+		ScrollBarImageColor3 = palette.AgedGold,
+		ScrollBarImageTransparency = 0.35,
+		ClipsDescendants = true,
+		ZIndex = 37,
+	}, inviteCard)
+	create("UIListLayout", {
+		Name = "Rows",
+		FillDirection = Enum.FillDirection.Vertical,
+		HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		Padding = UDim.new(0, 4),
+	}, inviteScroll)
+	create("UIPadding", {
+		Name = "Padding",
+		PaddingTop = UDim.new(0, 2),
+		PaddingBottom = UDim.new(0, 6),
+		PaddingLeft = UDim.new(0, 2),
+		PaddingRight = UDim.new(0, 6),
+	}, inviteScroll)
+	voyage.inviteScroll = inviteScroll
+	voyage.inviteEmpty = create("TextLabel", {
+		Name = "Empty",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.52),
+		Size = UDim2.new(0.84, 0, 0, 40),
+		BackgroundTransparency = 1,
+		Text = "Looking for sailors…",
+		TextColor3 = palette.MutedInk,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextYAlignment = Enum.TextYAlignment.Center,
+		TextWrapped = true,
+		ZIndex = 38,
+	}, inviteCard)
+	theme.applyFont(voyage.inviteEmpty, 16)
+	voyage.inviteClose = buildPageButton(self, inviteCard, {
+		name = "InviteCloseButton",
+		text = "CLOSE",
+		page = "crew",
+		dynamic = true,
+		pill = true,
+		anchorPoint = Vector2.new(0.5, 0.5),
+		position = UDim2.fromScale(0.5, 0.90),
+		size = UDim2.new(0.34, 0, 0, 32),
+		fontSize = 15,
+		zIndex = 38,
+		silent = true,
+		onActivate = function()
+			self:_closeInvitePanel()
+		end,
+	})
+
+	-- 7. INCOMING INVITE TOAST (screen-space so it shows over title + all pages)
+	local toast = create("Frame", {
+		Name = "InviteToast",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, 24),
+		Size = UDim2.new(0.44, 0, 0, 108),
+		BackgroundColor3 = palette.DarkWood,
+		BackgroundTransparency = 0.04,
+		BorderSizePixel = 0,
+		Visible = false,
+		Active = true,
+		ZIndex = 90,
+	}, gui)
+	create("UICorner", { CornerRadius = UDim.new(0, 6) }, toast)
+	create("UIStroke", {
+		Name = "ToastStroke",
+		Color = palette.LightAntiqueGold,
+		Thickness = 1.5,
+		Transparency = 0.25,
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+	}, toast)
+	create("UISizeConstraint", {
+		Name = "ToastSize",
+		MinSize = Vector2.new(280, 96),
+		MaxSize = Vector2.new(540, 130),
+	}, toast)
+	voyage.inviteToast = toast
+	voyage.inviteToastTitle = create("TextLabel", {
+		Name = "Title",
+		AnchorPoint = Vector2.new(0, 0),
+		Position = UDim2.new(0.04, 0, 0, 8),
+		Size = UDim2.new(0.92, 0, 0, 16),
+		BackgroundTransparency = 1,
+		Text = "CREW INVITATION",
+		TextColor3 = palette.LightAntiqueGold,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextYAlignment = Enum.TextYAlignment.Center,
+		ZIndex = 92,
+	}, toast)
+	theme.applyFont(voyage.inviteToastTitle, 13)
+	voyage.inviteToastMessage = create("TextLabel", {
+		Name = "Message",
+		AnchorPoint = Vector2.new(0, 0),
+		Position = UDim2.new(0.04, 0, 0, 26),
+		Size = UDim2.new(0.92, 0, 0, 38),
+		BackgroundTransparency = 1,
+		Text = "",
+		TextColor3 = palette.ParchmentBase,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextYAlignment = Enum.TextYAlignment.Center,
+		TextWrapped = true,
+		ZIndex = 92,
+	}, toast)
+	theme.applyFont(voyage.inviteToastMessage, 17)
+	voyage.inviteAccept = buildPageButton(self, toast, {
+		name = "AcceptInviteButton",
+		text = "ACCEPT",
+		page = "toast",
+		floating = true,
+		pill = true,
+		visible = false,
+		anchorPoint = Vector2.new(0.5, 1),
+		position = UDim2.new(0.32, 0, 1, -8),
+		size = UDim2.new(0.34, 0, 0, 30),
+		fontSize = 15,
+		zIndex = 92,
+		onActivate = function()
+			self:_respondInvite(true)
+		end,
+	})
+	voyage.inviteDecline = buildPageButton(self, toast, {
+		name = "DeclineInviteButton",
+		text = "DECLINE",
+		page = "toast",
+		floating = true,
+		pill = true,
+		visible = false,
+		anchorPoint = Vector2.new(0.5, 1),
+		position = UDim2.new(0.68, 0, 1, -8),
+		size = UDim2.new(0.34, 0, 0, 30),
+		fontSize = 15,
+		zIndex = 92,
+		silent = true,
+		onActivate = function()
+			self:_respondInvite(false)
+		end,
+	})
 
 	return voyage
 end
@@ -3079,7 +3262,7 @@ local function buildInterface(self: any)
 	theme.applyFont(creditsBody, 16)
 
 	-- Voyage pages (Choose / Crew Lobbies / Create a Crew / Crew Lobby / Countdown)
-	buildVoyagePages(self, board)
+	buildVoyagePages(self, board, gui)
 
 	self.elements = {
 		gui = gui,
@@ -3188,7 +3371,6 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 	local headingFont = if compact then 19 elseif portrait then 21 else 23
 	local headingH = math.ceil(headingFont * 1.24)
 	local subtitleFont = if compact then 11 elseif portrait then 12 else 13
-	local subtitleH = math.ceil(subtitleFont * 1.25)
 	local optionFont = if compact then 20 elseif portrait then 22 else 24
 	local optionH = 42
 	local optionGap = 6
@@ -3197,22 +3379,29 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 	local infoFont = if compact then 14 elseif portrait then 15 else 16
 	local sizeFont = if compact then 12 elseif portrait then 13 else 14
 	local slotFont = if compact then 14 elseif portrait then 15 else 16
-	local slotH = if compact then 17 elseif portrait then 18 else 19
+	local slotH = if compact then 24 elseif portrait then 26 else 28
 	local gap = 3
 	local topPx = openTopPx + math.max(2, math.floor(openH * 0.012))
 	local placementCompact = hasFrame -- tighter header when inside the ornate opening
+	local createSubtitleFont = if compact then 14 elseif portrait then 16 else 17
+	local createSubtitleH = math.ceil(createSubtitleFont * 1.25)
+	local arrowSize = if compact then 22 elseif portrait then 24 else 26
 
 	for _, page in pairs(voyage.pages) do
 		local heading = page:FindFirstChild("Heading")
 		local rule = page:FindFirstChild("Rule")
 		local subtitle = page:FindFirstChild("Subtitle")
 		local isChoose = page == voyage.pages.choose
+		local isCreate = page == voyage.pages.create
 		local isCrew = page == voyage.pages.crew
 		local isCountdown = page == voyage.pages.countdown
 		local useSubtitle = not ((isCrew or isCountdown) and placementCompact)
 		local pageHeadingFont = if isChoose then headingFont + (if compact then 1 else 2) else headingFont
 		local pageHeadingH = math.ceil(pageHeadingFont * 1.24)
-		local pageSubtitleFont = if isChoose then subtitleFont + (if compact then 1 else 2) else subtitleFont
+		local pageSubtitleFont = if isChoose
+			then subtitleFont + (if compact then 1 else 2)
+			elseif isCreate then createSubtitleFont
+			else subtitleFont
 		local pageSubtitleH = math.ceil(pageSubtitleFont * 1.25)
 		if heading ~= nil and heading:IsA("TextLabel") then
 			heading.Position = UDim2.new(0.5, 0, 0, topPx)
@@ -3233,11 +3422,11 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 	end
 
 	local headerEnd = topPx + headingH + 6
-	local contentWithSub = headerEnd + subtitleH + 4
 	local contentNoSub = headerEnd + 4
 	local chooseHeaderH = math.ceil((headingFont + (if compact then 1 else 2)) * 1.24)
 	local chooseSubtitleH = math.ceil((subtitleFont + (if compact then 1 else 2)) * 1.25)
 	local chooseContentWithSub = topPx + chooseHeaderH + 6 + chooseSubtitleH + 4
+	local createContentWithSub = topPx + headingH + 6 + createSubtitleH + 4
 
 	-- Choose page
 	if voyage.pages.choose ~= nil then
@@ -3288,7 +3477,7 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 
 	-- Create a Crew page
 	if voyage.pages.create ~= nil then
-		local rowsTop = contentWithSub + 2
+		local rowsTop = createContentWithSub + 2
 		local createActionH = math.clamp(actionH, 28, 38)
 		local avail = math.max((openBottomPx - 4) - rowsTop - createActionH - 10, 80)
 		local rowH = math.clamp(math.floor((avail - 4) / 2), 26, 44)
@@ -3302,13 +3491,15 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 		theme.applyFont(voyage.createVisibilityLabel, if compact then 15 else 18)
 		if voyage.createCapacitySelector ~= nil then
 			theme.applyFont(voyage.createCapacitySelector.valueLabel, pillFont + 3)
-			voyage.createCapacitySelector.left.button.Size = UDim2.new(0, math.clamp(rowH, 32, 44), 1, 0)
-			voyage.createCapacitySelector.right.button.Size = UDim2.new(0, math.clamp(rowH, 32, 44), 1, 0)
+			voyage.createCapacitySelector.left.button.Size = UDim2.fromOffset(arrowSize, arrowSize)
+			voyage.createCapacitySelector.right.button.Size = UDim2.fromOffset(arrowSize, arrowSize)
+			voyage.createCapacitySelector.layout()
 		end
 		if voyage.createVisibilitySelector ~= nil then
 			theme.applyFont(voyage.createVisibilitySelector.valueLabel, pillFont)
-			voyage.createVisibilitySelector.left.button.Size = UDim2.new(0, math.clamp(rowH, 32, 44), 1, 0)
-			voyage.createVisibilitySelector.right.button.Size = UDim2.new(0, math.clamp(rowH, 32, 44), 1, 0)
+			voyage.createVisibilitySelector.left.button.Size = UDim2.fromOffset(arrowSize, arrowSize)
+			voyage.createVisibilitySelector.right.button.Size = UDim2.fromOffset(arrowSize, arrowSize)
+			voyage.createVisibilitySelector.layout()
 		end
 		voyage.createActions.Position = UDim2.new(0.5, 0, 0, rowsTop + rowH * 2 + 4 + 6)
 		voyage.createActions.Size = UDim2.new(if compact then 0.84 else 0.64, 0, 0, createActionH)
@@ -3323,37 +3514,101 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 	if voyage.pages.crew ~= nil then
 		local flowTop = contentNoSub
 		voyage.crewFlow.Position = UDim2.new(0.5, 0, 0, flowTop)
-		voyage.crewFlow.Size = UDim2.new(if compact then 0.82 else 0.72, 0, 0, 0)
+		-- Inset from the parchment/wood board edges so CAPTAIN, slot labels and
+		-- invite controls never touch the frame trim.
+		voyage.crewFlow.Size = UDim2.new(if compact then 0.72 else 0.62, 0, 0, 0)
 		local flowLayout = voyage.crewFlow:FindFirstChildOfClass("UIListLayout")
 		if flowLayout ~= nil then
 			flowLayout.Padding = UDim.new(0, gap)
 		end
 		local crewActionH = math.clamp(actionH, 28, 34)
-		-- Fit 4 slots + info + invite + status + actions inside the opening.
+		local inviteH = if compact then 24 else 28
+		local msgH = if compact then 14 else 16
+		local waitH = if compact then 14 else 16
+		-- Fit info + invite + message + waiting + actions + 4 slots inside the opening.
 		local avail = math.max((openBottomPx - 4) - flowTop, 110)
-		local fixedH = slotH * 0 + 18 + 22 + crewActionH + 14
-		local computedSlotH = math.clamp(math.floor((avail - fixedH - gap * 6) / 4), 15, slotH)
+		local fixedH = 18 + inviteH + msgH + waitH + crewActionH
+		local computedSlotH = math.clamp(math.floor((avail - fixedH - gap * 8) / 4), 15, slotH)
 		voyage.crewInfoRow.Size = UDim2.new(1, 0, 0, 18)
 		theme.applyFont(voyage.crewCaptain, infoFont)
 		theme.applyFont(voyage.crewSize, sizeFont)
+		local kickW = if compact then 40 else 48
+		local kickH = math.max(computedSlotH - 6, 14)
 		for i = 1, 4 do
 			local slot = voyage.crewSlots[i]
 			slot.frame.Size = UDim2.new(1, 0, 0, computedSlotH)
 			theme.applyFont(slot.index, math.max(slotFont - 5, 9))
 			theme.applyFont(slot.name, math.clamp(computedSlotH - 2, 11, slotFont))
 			theme.applyFont(slot.role, if compact then 9 else 10)
+			if slot.kick ~= nil then
+				slot.kick.button.Size = UDim2.fromOffset(kickW, kickH)
+				slot.kick.button.Position = UDim2.new(1, -8, 0.5, 0)
+				theme.applyFont(slot.kick.button, if compact then 9 else 11)
+			end
 		end
-		voyage.inviteRow.Size = UDim2.new(1, 0, 0, 22)
-		theme.applyFont(voyage.inviteCode, if compact then 12 else 14)
-		theme.applyFont(voyage.copyButton.button, math.max(pillFont - 3, 12))
-		theme.applyFont(voyage.waitingLabel, if compact then 10 else 12)
-		theme.applyFont(voyage.crewMessage, if compact then 9 else 10)
-		voyage.waitingLabel.Size = UDim2.new(1, 0, 0, 13)
-		voyage.crewMessage.Size = UDim2.new(1, 0, 0, 12)
+		voyage.inviteRow.Size = UDim2.new(1, 0, 0, inviteH)
+		theme.applyFont(voyage.inviteButton.button, math.max(pillFont - 2, 12))
+		theme.applyFont(voyage.waitingLabel, if compact then 12 else 14)
+		theme.applyFont(voyage.crewMessage, if compact then 11 else 13)
+		voyage.waitingLabel.Size = UDim2.new(1, 0, 0, waitH)
+		voyage.crewMessage.Size = UDim2.new(1, 0, 0, msgH)
 		voyage.crewActions.Size = UDim2.new(1, 0, 0, crewActionH)
 		for _, api in ipairs(voyage.buttons.crew or {}) do
 			theme.applyFont(api.button, pillFont)
 		end
+	end
+
+	-- Invite panel (host-only crew overlay)
+	if voyage.invitePanel ~= nil then
+		voyage.inviteCard.Position = UDim2.fromScale(0.5, 0.52)
+		voyage.inviteCard.Size = UDim2.new(if compact then 0.80 elseif portrait then 0.74 else 0.62, 0, 0.68, 0)
+		local inviteTitleFont = if compact then 18 elseif portrait then 20 else 22
+		theme.applyFont(voyage.inviteTitle, inviteTitleFont)
+		voyage.inviteTitle.Position = UDim2.fromScale(0.5, 0.05)
+		voyage.inviteTitle.Size = UDim2.new(0.86, 0, 0, math.ceil(inviteTitleFont * 1.25))
+		theme.applyFont(voyage.inviteHint, if compact then 12 else 14)
+		voyage.inviteHint.Position = UDim2.fromScale(0.5, 0.15)
+		voyage.inviteHint.Size = UDim2.new(0.86, 0, 0, 18)
+		voyage.inviteScroll.Position = UDim2.fromScale(0.5, 0.22)
+		voyage.inviteScroll.Size = UDim2.new(0.88, 0, 0.60, 0)
+		theme.applyFont(voyage.inviteEmpty, if compact then 14 else 16)
+		voyage.inviteEmpty.Position = UDim2.fromScale(0.5, 0.52)
+		voyage.inviteEmpty.Size = UDim2.new(0.84, 0, 0, 40)
+		voyage.inviteClose.button.Position = UDim2.fromScale(0.5, 0.91)
+		voyage.inviteClose.button.Size = UDim2.new(0.34, 0, 0, math.clamp(actionH, 26, 32))
+		theme.applyFont(voyage.inviteClose.button, if compact then 12 else 15)
+		local inviteRowH = if compact then 28 elseif portrait then 32 else 36
+		local inviteFont = if compact then 14 elseif portrait then 16 else 18
+		local inviteBtnFont = if compact then 12 elseif portrait then 13 else 14
+		self._inviteRowHeight = inviteRowH
+		self._inviteRowFont = inviteFont
+		self._inviteRowSmallFont = inviteBtnFont
+		local inviteMetricKey = string.format("%d|%d|%d", inviteRowH, inviteFont, inviteBtnFont)
+		if inviteMetricKey ~= self._inviteRowMetricKey then
+			self._inviteRowMetricKey = inviteMetricKey
+			if self._invitePanelOpen == true and type(self._inviteList) == "table" then
+				self:_renderInviteList(self._inviteList)
+			end
+		end
+	end
+
+	-- Incoming invite toast (screen-space, top centre)
+	if voyage.inviteToast ~= nil then
+		voyage.inviteToast.Position = UDim2.new(0.5, 0, 0, if compact then 10 else 22)
+		voyage.inviteToast.Size = UDim2.new(if compact then 0.72 elseif portrait then 0.66 else 0.44, 0, 0, if compact then 98 else 108)
+		theme.applyFont(voyage.inviteToastTitle, if compact then 11 else 13)
+		voyage.inviteToastTitle.Position = UDim2.new(0.04, 0, 0, if compact then 6 else 8)
+		voyage.inviteToastTitle.Size = UDim2.new(0.92, 0, 0, 16)
+		theme.applyFont(voyage.inviteToastMessage, if compact then 14 else 17)
+		voyage.inviteToastMessage.Position = UDim2.new(0.04, 0, 0, if compact then 24 else 28)
+		voyage.inviteToastMessage.Size = UDim2.new(0.92, 0, 0, if compact then 34 else 38)
+		local toastBtnH = if compact then 26 else 30
+		voyage.inviteAccept.button.Size = UDim2.new(0.34, 0, 0, toastBtnH)
+		voyage.inviteAccept.button.Position = UDim2.new(0.32, 0, 1, if compact then -6 else -8)
+		voyage.inviteDecline.button.Size = UDim2.new(0.34, 0, 0, toastBtnH)
+		voyage.inviteDecline.button.Position = UDim2.new(0.68, 0, 1, if compact then -6 else -8)
+		theme.applyFont(voyage.inviteAccept.button, if compact then 12 else 15)
+		theme.applyFont(voyage.inviteDecline.button, if compact then 12 else 15)
 	end
 
 	-- Countdown / Preparing page
@@ -3510,8 +3765,9 @@ local function applyResponsive(self: any)
 		dividerDiamond.Size = UDim2.fromOffset(diamondSize, diamondSize)
 	end
 
-	-- BoardHeading (kept off compact short-landscape canvases to protect buttons)
-	elements.heading.Visible = not (mode == "compact")
+	-- BoardHeading (kept off compact short-landscape canvases to protect buttons,
+	-- and hidden while a voyage page owns the board)
+	elements.heading.Visible = not (mode == "compact") and self._voyagePage == nil
 	elements.heading.Position = UDim2.fromScale(0.5, if portrait then 0.284 else 0.292)
 	elements.heading.Size = UDim2.new(0.66, 0, 0, 26)
 	theme.applyFont(elements.heading, fontPx("boardHeading"))
@@ -3762,6 +4018,13 @@ function Controller:_applyControlLock()
 			end
 		end
 		for _, api in ipairs(voyage.dynamicButtons) do
+			if api.button.Parent ~= nil then
+				api.button.Selectable = (not locked) and api.button.Visible
+				api.button.Active = not locked and api.button.Visible
+				api.refresh(true)
+			end
+		end
+		for _, api in ipairs(voyage.floatingButtons or {}) do
 			if api.button.Parent ~= nil then
 				api.button.Selectable = (not locked) and api.button.Visible
 				api.button.Active = not locked and api.button.Visible
@@ -4110,6 +4373,42 @@ function Controller:_refreshVoyageVisibility()
 	end
 	local current = self._voyagePage
 	elements.root.Visible = current ~= nil
+	-- Hide the title wordmark/tagline/divider/heading while a voyage page owns
+	-- the board (they otherwise peek out as stray lines/diamonds), restoring
+	-- whatever was visible before the page opened.
+	local main = self.elements
+	if main ~= nil then
+		local chrome = { main.titleLogo, main.tagline, main.divider, main.heading }
+		if current ~= nil then
+			if self._titleChromeHidden ~= true then
+				self._titleChromeHidden = true
+				local saved = {}
+				for _, object in ipairs(chrome) do
+					if object ~= nil then
+						saved[object] = object.Visible
+					end
+				end
+				self._titleChromeVisibility = saved
+			end
+			for _, object in ipairs(chrome) do
+				if object ~= nil then
+					object.Visible = false
+				end
+			end
+		elseif self._titleChromeHidden == true then
+			self._titleChromeHidden = false
+			local saved = self._titleChromeVisibility or {}
+			for _, object in ipairs(chrome) do
+				if object ~= nil then
+					object.Visible = saved[object] == true
+				end
+			end
+			self._titleChromeVisibility = nil
+			if main.heading ~= nil and self._layout ~= nil and self._layout.mode == "compact" then
+				main.heading.Visible = false
+			end
+		end
+	end
 	for pageId, page in pairs(elements.pages) do
 		page.Visible = (current == pageId)
 	end
@@ -4127,6 +4426,18 @@ function Controller:_refreshVoyageVisibility()
 			table.remove(elements.dynamicButtons, index)
 		else
 			api.button.Visible = (current == api.page) and api.shown ~= false
+		end
+	end
+	local inviteShown = current == "crew" and self._invitePanelOpen == true and elements.invitePanel ~= nil
+	if elements.invitePanel ~= nil then
+		elements.invitePanel.Visible = inviteShown
+	end
+	if elements.inviteClose ~= nil and elements.inviteClose.button ~= nil then
+		elements.inviteClose.button.Visible = inviteShown and elements.inviteClose.shown ~= false
+	end
+	for _, api in ipairs(elements.inviteRowApis or {}) do
+		if api.button.Parent ~= nil then
+			api.button.Visible = inviteShown and api.shown ~= false
 		end
 	end
 end
@@ -4189,6 +4500,9 @@ function Controller:_showVoyagePage(pageId: string?): ()
 		self:_setVoyageStatus(nil)
 	end
 	self._voyagePage = pageId
+	if pageId ~= "crew" then
+		self._invitePanelOpen = false
+	end
 	self:_stopCountdownLoop()
 	if type(self.options.onVoyagePage) == "function" then
 		pcall(call, self.options.onVoyagePage, pageId, self)
@@ -4332,17 +4646,30 @@ function Controller:_bindVoyageRemotes(remotes: any): ()
 	connect(remotes.VoyagePreparing, function(message: any)
 		self:_handleVoyagePreparing(message)
 	end)
+	connect(remotes.InvitePlayerList, function(list: any)
+		self:_handleInvitePlayerList(list)
+	end)
+	connect(remotes.LobbyInvite, function(payload: any)
+		self:_handleLobbyInvite(payload)
+	end)
+	connect(remotes.InviteResult, function(payload: any)
+		self:_handleInviteResult(payload)
+	end)
+	connect(remotes.LobbyExited, function(payload: any)
+		self:_handleLobbyExited(payload)
+	end)
 	if self._voyagePage == "lobbies" then
 		self._lobbyRefreshAt = 0
 	end
 
-	-- Refresh the Crew Lobbies list every 5 s while that page is visible.
+	-- Auto-refresh the Crew Lobbies list every LOBBY_REFRESH_SECONDS (2 s) while
+	-- that page is visible; the old manual Refresh button is gone.
 	task.spawn(function()
 		while not self._destroyed do
 			task.wait(0.5)
 			if not self._destroyed and self._voyagePage == "lobbies" and self._voyageBusy == nil then
 				local now = os.clock()
-				if now - (self._lobbyRefreshAt or 0) >= 5 then
+				if now - (self._lobbyRefreshAt or 0) >= LOBBY_REFRESH_SECONDS then
 					self:_requestLobbyList(false)
 				end
 			end
@@ -4482,23 +4809,401 @@ function Controller:_cancelCountdownRequest(): ()
 	end)
 end
 
-function Controller:_copyInviteCode(): ()
-	local state = self._voyageLobbyState
-	local code = if type(state) == "table" and type(state.InviteCode) == "string" then state.InviteCode else nil
-	if code == nil or code == "" then
+function Controller:_openInvitePanel(): ()
+	if self._voyageIsHost ~= true then
+		return
+	end
+	local elements = self._voyageElements
+	if elements == nil or elements.invitePanel == nil then
+		return
+	end
+	self._invitePanelOpen = true
+	self._inviteList = nil
+	self:_renderInviteList(nil)
+	local remotes = self:_ensureVoyageRemotes(0.4)
+	if remotes == nil then
+		self._inviteList = {}
+		self:_renderInviteList({}, "Voyage service unavailable.")
+		self:_refreshVoyageVisibility()
+		self:_applyControlLock()
 		return
 	end
 	local ok = pcall(function()
-		setclipboard(code)
+		remotes.RequestInviteList:FireServer()
 	end)
-	if ok then
-		self:_setVoyageStatus("Invite code copied: " .. string.upper(code))
+	if not ok then
+		self._inviteList = {}
+		self:_renderInviteList({}, "Voyage service unavailable.")
+	end
+	self:_refreshVoyageVisibility()
+	self:_applyControlLock()
+	if not self._inputLocked and self:_isOwnedSelection(GuiService.SelectedObject) then
+		GuiService.SelectedObject = nil
+	end
+end
+
+function Controller:_closeInvitePanel(silent: boolean?): ()
+	if self._invitePanelOpen ~= true then
+		return
+	end
+	self._invitePanelOpen = false
+	self:_refreshVoyageVisibility()
+	self:_applyControlLock()
+	if self:_isOwnedSelection(GuiService.SelectedObject) then
+		GuiService.SelectedObject = nil
+	end
+	if silent ~= true then
+		self:_sound("select")
+	end
+end
+
+function Controller:_renderInviteList(list: any, emptyText: string?): ()
+	local elements = self._voyageElements
+	if elements == nil or elements.inviteScroll == nil then
+		return
+	end
+	local theme = self.Theme
+	local palette = theme.Palette
+	local scroll = elements.inviteScroll
+	local rowH = self._inviteRowHeight or 34
+	local nameFont = self._inviteRowFont or 18
+	local buttonFont = self._inviteRowSmallFont or 14
+	for _, row in ipairs(elements.inviteRows) do
+		if row ~= nil and row.Parent ~= nil then
+			row:Destroy()
+		end
+	end
+	table.clear(elements.inviteRows)
+	table.clear(elements.inviteRowApis)
+	local valid = {}
+	if type(list) == "table" then
+		for _, entry in ipairs(list) do
+			if #valid >= 24 then
+				break
+			end
+			if type(entry) == "table" then
+				local userId = tonumber(entry.UserId)
+				if type(userId) == "number" and userId == userId and userId > 0 and math.floor(userId) ~= self.player.UserId then
+					local displayName = if type(entry.DisplayName) == "string" and entry.DisplayName ~= ""
+						then string.sub(entry.DisplayName, 1, 50)
+						else "Sailor"
+					valid[#valid + 1] = { UserId = math.floor(userId), DisplayName = displayName }
+				end
+			end
+		end
+	end
+	if list == nil then
+		elements.inviteEmpty.Text = "Looking for sailors…"
 	else
-		self:_setVoyageStatus("Invite code: " .. string.upper(code))
+		elements.inviteEmpty.Text = if type(emptyText) == "string" and emptyText ~= ""
+			then emptyText
+			else "No sailors available to invite right now."
+	end
+	elements.inviteEmpty.Visible = (#valid == 0)
+	local buttonWidth = math.max(math.floor(rowH * 1.9), 56)
+	for index, entry in ipairs(valid) do
+		local row = create("Frame", {
+			Name = "InviteRow_" .. tostring(index),
+			LayoutOrder = index,
+			Size = UDim2.new(1, 0, 0, rowH),
+			BackgroundColor3 = palette.DarkWood,
+			BackgroundTransparency = 0.94,
+			BorderSizePixel = 0,
+			ZIndex = 37,
+		}, scroll)
+		create("UICorner", { CornerRadius = UDim.new(0, 4) }, row)
+		local nameLabel = create("TextLabel", {
+			Name = "Name",
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.new(0, 10, 0.5, 0),
+			Size = UDim2.new(1, -(buttonWidth + 20), 1, 0),
+			BackgroundTransparency = 1,
+			Text = entry.DisplayName,
+			TextColor3 = palette.DarkWood,
+			TextXAlignment = Enum.TextXAlignment.Left,
+			TextYAlignment = Enum.TextYAlignment.Center,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+			ZIndex = 38,
+		}, row)
+		theme.applyFont(nameLabel, nameFont)
+		local userId = entry.UserId
+		local displayName = entry.DisplayName
+		local inviteApi = buildPageButton(self, row, {
+			name = "InvitePlayerButton",
+			text = "INVITE",
+			page = "crew",
+			dynamic = true,
+			pill = true,
+			anchorPoint = Vector2.new(1, 0.5),
+			position = UDim2.new(1, -6, 0.5, 0),
+			size = UDim2.fromOffset(buttonWidth, math.max(rowH - 8, 18)),
+			fontSize = buttonFont,
+			zIndex = 38,
+			silent = true,
+			onActivate = function()
+				self:_invitePlayer(userId, displayName)
+			end,
+		})
+		inviteApi.button.Visible = (self._voyagePage == "crew") and self._invitePanelOpen == true
+		elements.inviteRows[#elements.inviteRows + 1] = row
+		elements.inviteRowApis[#elements.inviteRowApis + 1] = inviteApi
+	end
+	-- Drop destroyed dynamic button records from the previous build.
+	for index = #elements.dynamicButtons, 1, -1 do
+		local api = elements.dynamicButtons[index]
+		if api.button.Parent == nil then
+			table.remove(elements.dynamicButtons, index)
+		end
+	end
+	self:_refreshVoyageVisibility()
+	self:_applyControlLock()
+end
+
+function Controller:_invitePlayer(targetUserId: any, displayName: any): ()
+	if self._voyageIsHost ~= true then
+		return
+	end
+	local userId = tonumber(targetUserId)
+	if type(userId) ~= "number" or userId ~= userId or userId <= 0 or math.floor(userId) == self.player.UserId then
+		return
+	end
+	local remotes = self:_ensureVoyageRemotes(0.4)
+	if remotes == nil then
+		self:_closeInvitePanel(true)
+		self:_showVoyageError("Voyage service unavailable")
+		return
+	end
+	local ok = pcall(function()
+		remotes.InvitePlayer:FireServer(math.floor(userId))
+	end)
+	self:_closeInvitePanel(true)
+	if ok then
+		local name = if type(displayName) == "string" and displayName ~= "" then displayName else "Sailor"
+		self:_setVoyageStatus("Invite sent to " .. name)
+		self:_refreshVoyageVisibility()
+	else
+		self:_showVoyageError("Voyage service unavailable")
+	end
+end
+
+function Controller:_kickPlayer(targetUserId: any): ()
+	if self._voyageIsHost ~= true then
+		return
+	end
+	local userId = tonumber(targetUserId)
+	if type(userId) ~= "number" or userId ~= userId or userId <= 0 or math.floor(userId) == self.player.UserId then
+		return
+	end
+	local remotes = self:_ensureVoyageRemotes(0.4)
+	if remotes == nil then
+		self:_showVoyageError("Voyage service unavailable")
+		return
+	end
+	local ok = pcall(function()
+		remotes.KickPlayer:FireServer(math.floor(userId))
+	end)
+	if not ok then
+		self:_showVoyageError("Voyage service unavailable")
+	end
+end
+
+function Controller:_showInviteToast(payload: any): ()
+	if type(payload) ~= "table" then
+		return
+	end
+	local elements = self._voyageElements
+	if elements == nil or elements.inviteToast == nil then
+		return
+	end
+	local inviteId = if type(payload.InviteId) == "string" then payload.InviteId else ""
+	if inviteId == "" then
+		return
+	end
+	local timeout = tonumber(payload.TimeoutSeconds) or 6
+	if timeout ~= timeout then
+		timeout = 6
+	end
+	timeout = clamp(timeout, 1, 30)
+	local capacity = clamp(math.floor(tonumber(payload.Capacity) or 4), 1, 4)
+	local memberCount = clamp(math.floor(tonumber(payload.MemberCount) or 0), 0, capacity)
+	local fromUserId = tonumber(payload.FromUserId)
+	if type(fromUserId) ~= "number" or fromUserId ~= fromUserId then
+		fromUserId = 0
+	end
+	local fromName = if type(payload.FromDisplayName) == "string" and payload.FromDisplayName ~= ""
+		then string.sub(payload.FromDisplayName, 1, 50)
+		else "A sailor"
+	local expiresAt = tonumber(payload.ExpiresAt)
+	if type(expiresAt) ~= "number" or expiresAt ~= expiresAt then
+		expiresAt = nil
+	end
+	self._inviteToastToken = (self._inviteToastToken or 0) + 1
+	local token = self._inviteToastToken
+	self._incomingInvite = {
+		InviteId = inviteId,
+		FromUserId = math.floor(fromUserId),
+		FromDisplayName = fromName,
+		LobbyId = if type(payload.LobbyId) == "string" then payload.LobbyId else "",
+		Capacity = capacity,
+		MemberCount = memberCount,
+		TimeoutSeconds = timeout,
+		ExpiresAt = expiresAt,
+		Token = token,
+	}
+	elements.inviteToastMessage.Text = string.format(
+		"%s invites you to join their crew (%d/%d).",
+		fromName,
+		memberCount,
+		capacity
+	)
+	elements.inviteToast.Visible = true
+	elements.inviteAccept.button.Visible = true
+	elements.inviteDecline.button.Visible = true
+	self:_applyControlLock()
+	task.delay(timeout, function()
+		if self._destroyed then
+			return
+		end
+		if self._inviteToastToken == token
+			and type(self._incomingInvite) == "table"
+			and self._incomingInvite.InviteId == inviteId
+		then
+			self:_hideInviteToast()
+		end
+	end)
+end
+
+function Controller:_hideInviteToast(): ()
+	local elements = self._voyageElements
+	self._inviteToastToken = (self._inviteToastToken or 0) + 1
+	self._incomingInvite = nil
+	if elements ~= nil then
+		if elements.inviteToast ~= nil then
+			elements.inviteToast.Visible = false
+		end
+		if elements.inviteAccept ~= nil and elements.inviteAccept.button ~= nil then
+			elements.inviteAccept.button.Visible = false
+		end
+		if elements.inviteDecline ~= nil and elements.inviteDecline.button ~= nil then
+			elements.inviteDecline.button.Visible = false
+		end
+	end
+	self:_applyControlLock()
+end
+
+function Controller:_respondInvite(accept: boolean): ()
+	local invite = self._incomingInvite
+	if type(invite) ~= "table" then
+		self:_hideInviteToast()
+		return
+	end
+	local inviteId = invite.InviteId
+	local expiresAt = invite.ExpiresAt
+	if type(expiresAt) == "number" and Workspace:GetServerTimeNow() > expiresAt then
+		self:_hideInviteToast()
+		return
+	end
+	self:_hideInviteToast()
+	local remotes = self:_ensureVoyageRemotes(0.4)
+	if remotes == nil then
+		self:_showVoyageError("Voyage service unavailable")
+		return
+	end
+	local ok = pcall(function()
+		remotes.RespondInvite:FireServer(inviteId, accept == true)
+	end)
+	if not ok then
+		self:_showVoyageError("Voyage service unavailable")
 	end
 end
 
 -- Voyage remote handlers ------------------------------------------------------
+
+function Controller:_handleInvitePlayerList(list: any)
+	if type(list) ~= "table" then
+		self._inviteList = {}
+	else
+		local valid = {}
+		for _, entry in ipairs(list) do
+			if #valid >= 24 then
+				break
+			end
+			if type(entry) == "table" then
+				local userId = tonumber(entry.UserId)
+				if type(userId) == "number" and userId == userId and userId > 0 and math.floor(userId) ~= self.player.UserId then
+					local displayName = if type(entry.DisplayName) == "string" and entry.DisplayName ~= ""
+						then string.sub(entry.DisplayName, 1, 50)
+						else "Sailor"
+					valid[#valid + 1] = { UserId = math.floor(userId), DisplayName = displayName }
+				end
+			end
+		end
+		self._inviteList = valid
+	end
+	if self._invitePanelOpen == true then
+		self:_renderInviteList(self._inviteList)
+	end
+end
+
+function Controller:_handleLobbyInvite(payload: any)
+	if type(payload) ~= "table" then
+		return
+	end
+	self:_showInviteToast(payload)
+end
+
+function Controller:_handleInviteResult(payload: any)
+	if type(payload) ~= "table" then
+		return
+	end
+	local name = if type(payload.TargetDisplayName) == "string" and payload.TargetDisplayName ~= ""
+		then string.sub(payload.TargetDisplayName, 1, 50)
+		else "The sailor"
+	local text: string
+	if payload.Accepted == true then
+		text = name .. " joined the crew."
+	else
+		local reason = payload.Reason
+		if reason == "full" then
+			text = name .. " couldn't join — crew is full."
+		elseif reason == "unavailable" then
+			text = name .. " couldn't join — unavailable."
+		else
+			text = name .. " didn't join."
+		end
+	end
+	self:_setVoyageStatus(text)
+	self:_refreshVoyageVisibility()
+	self:_applyControlLock()
+end
+
+function Controller:_handleLobbyExited(payload: any)
+	local data = if type(payload) == "table" then payload else {}
+	local reason = if type(data.Reason) == "string" then data.Reason else "left"
+	local defaultMessage = if reason == "kicked"
+		then "The captain removed you from the crew."
+		elseif reason == "closed" then "The crew was closed."
+		else "You left the crew."
+	local message = if type(data.Message) == "string" and data.Message ~= ""
+		then string.sub(data.Message, 1, 160)
+		else defaultMessage
+	self:_stopCountdownState()
+	self._voyageLobbyState = nil
+	self._voyageIsHost = false
+	self._voyageBusy = nil
+	self._invitePanelOpen = false
+	self:_hideInviteToast()
+	self:setInputLocked(false)
+	local page = self._voyagePage
+	if page ~= "lobbies" then
+		self:_showVoyagePage("lobbies")
+	else
+		self:_refreshVoyageVisibility()
+		self:_applyControlLock()
+	end
+	self:_setVoyageStatus(message)
+	self:_refreshVoyageVisibility()
+end
 
 function Controller:_handleLobbyList(list: any)
 	if type(list) ~= "table" then
@@ -4619,14 +5324,17 @@ function Controller:_renderLobbyState(state: any)
 	local memberCount = clamp(math.floor(tonumber(state.MemberCount) or #members), 0, capacity)
 	local hostUserId = tonumber(state.HostUserId)
 	local hostName = tostring(state.HostDisplayName or "—")
+	local isHost = (hostUserId ~= nil and hostUserId == self.player.UserId) or state.IsHost == true
+	self._voyageIsHost = isHost
+	local preparing = self._voyagePreparing == true
 	elements.crewCaptain.Text = "CAPTAIN: " .. string.upper(hostName)
 	elements.crewSize.Text = string.format("CREW SIZE %d/%d", memberCount, capacity)
 	local ordered = {}
 	local hostEntry = nil
 	for _, member in ipairs(members) do
 		if type(member) == "table" then
-			local isHost = member.IsHost == true or (hostUserId ~= nil and tonumber(member.UserId) == hostUserId)
-			if isHost and hostEntry == nil then
+			local memberIsHost = member.IsHost == true or (hostUserId ~= nil and tonumber(member.UserId) == hostUserId)
+			if memberIsHost and hostEntry == nil then
 				hostEntry = { member = member, isHost = true }
 			else
 				ordered[#ordered + 1] = { member = member, isHost = false }
@@ -4639,12 +5347,21 @@ function Controller:_renderLobbyState(state: any)
 	for i = 1, 4 do
 		local slot = elements.crewSlots[i]
 		if slot ~= nil then
-			local entry = ordered[i]
+			local entry = if i <= capacity then ordered[i] else nil
 			slot.index.Text = tostring(i)
+			slot.kickUserId = nil
+			local canKick = false
 			if i <= capacity and entry ~= nil then
 				slot.name.Text = tostring(entry.member.DisplayName or "Sailor")
 				slot.name.TextColor3 = palette.DarkWood
 				slot.role.Text = if entry.isHost then "CAPTAIN" else ""
+				if not entry.isHost and isHost and not preparing then
+					local targetId = tonumber(entry.member.UserId)
+					if type(targetId) == "number" and targetId == targetId and targetId > 0 and math.floor(targetId) ~= self.player.UserId then
+						slot.kickUserId = math.floor(targetId)
+						canKick = true
+					end
+				end
 			elseif i <= capacity then
 				slot.name.Text = "Empty"
 				slot.name.TextColor3 = palette.MutedInk
@@ -4654,18 +5371,17 @@ function Controller:_renderLobbyState(state: any)
 				slot.name.TextColor3 = palette.MutedInk
 				slot.role.Text = ""
 			end
+			if slot.kick ~= nil then
+				slot.kick.shown = canKick
+			end
 		end
 	end
-	local code = state.InviteCode
-	local showInvite = state.Visibility == "InviteOnly" and type(code) == "string" and code ~= ""
+	local showInvite = isHost and not preparing
 	elements.inviteRow.Visible = showInvite
-	elements.copyButton.shown = showInvite
-	if showInvite then
-		elements.inviteCode.Text = "INVITE CODE  " .. string.upper(code)
+	elements.inviteButton.shown = showInvite
+	if not isHost and self._invitePanelOpen == true then
+		self._invitePanelOpen = false
 	end
-	local isHost = (hostUserId ~= nil and hostUserId == self.player.UserId) or state.IsHost == true
-	self._voyageIsHost = isHost
-	local preparing = self._voyagePreparing == true
 	elements.setSail.shown = isHost and not preparing
 	elements.cancelCountdown.shown = isHost and not preparing
 	elements.waitingLabel.Visible = (not isHost) and not preparing
@@ -4807,6 +5523,19 @@ function Controller:_handleVoyagePreparing(message: any)
 		elements.cancelCountdown.shown = false
 		elements.waitingLabel.Visible = false
 		elements.preparingLabel.Text = text
+		if elements.inviteRow ~= nil then
+			elements.inviteRow.Visible = false
+		end
+		if elements.inviteButton ~= nil then
+			elements.inviteButton.shown = false
+		end
+		for i = 1, 4 do
+			local slot = elements.crewSlots[i]
+			if slot ~= nil and slot.kick ~= nil then
+				slot.kick.shown = false
+			end
+		end
+		self._invitePanelOpen = false
 	end
 	if self._voyagePage == "countdown" then
 		self:_updateCountdownLabels()
@@ -5077,6 +5806,9 @@ function Controller:destroy(): ()
 		for _, api in ipairs(self._voyageElements.dynamicButtons or {}) do
 			api.cancelTweens()
 		end
+		for _, api in ipairs(self._voyageElements.floatingButtons or {}) do
+			api.cancelTweens()
+		end
 	end
 	if self._borderOverlay ~= nil then
 		pcall(function()
@@ -5251,6 +5983,16 @@ function MenuUI.new(options: any?): any
 	self._voyageLobbyMetricKey = nil
 	self._createCapacity = 4
 	self._createVisibility = "Public"
+	self._invitePanelOpen = false
+	self._inviteList = nil
+	self._incomingInvite = nil
+	self._inviteToastToken = 0
+	self._inviteRowMetricKey = nil
+	self._inviteRowHeight = 34
+	self._inviteRowFont = 18
+	self._inviteRowSmallFont = 14
+	self._titleChromeHidden = false
+	self._titleChromeVisibility = nil
 	self._borderOverlay = nil
 	if type(opts.boardPlacement) == "table" then
 		self:setBoardPlacement(opts.boardPlacement)

@@ -12,8 +12,10 @@ attachments.  Each probe:
   drag    = -(LinearDrag * vRel + 0.5 * rho * QuadraticDrag * DragArea * |vRel| * vRel) * wetFraction
             capped to AssemblyMass * g * MaxDragMultiplier * AreaWeight
 where area_i = totalPatchArea * AreaWeight and
-totalPatchArea = BaseMass / (rho * TargetDraft) is calibrated ONCE from the
-empty-ship BaseMass (crew mass changes draft, never the patch area).
+totalPatchArea = BaseMass / (rho * TargetProbeDepth) is calibrated ONCE from the
+final measured ship BaseMass (crew mass changes draft, never the patch area).
+TargetProbeDepth is independent of the probe plane Y: nominal waterline =
+ProbePlaneY + TargetProbeDepth (default -4.0 + 2.25 = -1.75).
 
 WaterSurfaceSampler.sample(pos, workspace:GetServerTimeNow()) is the water
 source (raw shared time).  Buoyancy is world-up only.
@@ -21,6 +23,13 @@ source (raw shared time).  Buoyancy is world-up only.
 
 local ShipBuoyancyController = {}
 ShipBuoyancyController.__index = ShipBuoyancyController
+
+local function finiteOr(value, fallback)
+	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
+		return value
+	end
+	return fallback
+end
 
 local function requireSibling(name)
 	local ok, mod = pcall(function()
@@ -200,7 +209,19 @@ function ShipBuoyancyController.new(ship, opts)
 		assemblyMass = 0,
 		patchArea = 0,
 		totalLift = 0,
+		weightForce = 0,
+		liftToWeight = 0,
 		floatError = 0,
+		targetProbeDepth = 0,
+		probePlaneY = 0,
+		waterlineLocalY = 0,
+		actualAvgProbeDepth = 0,
+		avgRawDepth = 0,
+		avgWaterHeight = 0,
+		avgProbeWorldY = 0,
+		comWorldY = 0,
+		rootWorldY = 0,
+		deckFreeboard = 0,
 		draft = 0,
 		wetFraction = 0,
 		buoyancyMs = 0,
@@ -307,7 +328,20 @@ function ShipBuoyancyController:_step(dt)
 	if type(g) ~= "number" or g <= 0 then
 		g = (self.units and self.units.GravityStudsPerSecond2) or 35.02
 	end
-	local targetDraft = root:GetAttribute("TargetDraft") or self.config.Ship.TargetDraft or buoy.TargetDraft or 3.5
+	local shipCfg = self.config.Ship or {}
+	local targetDepth = root:GetAttribute("TargetProbeDepth")
+		or shipCfg.TargetProbeDepth
+		or buoy.TargetProbeDepth
+		or root:GetAttribute("TargetDraft")
+		or buoy.TargetDraft
+		or 2.25
+	targetDepth = finiteOr(targetDepth, 2.25)
+	if targetDepth <= 0 then
+		targetDepth = 2.25
+	end
+	local probePlaneY = finiteOr(root:GetAttribute("ShipProbePlaneY") or shipCfg.ProbePlaneY or -4.0, -4.0)
+	local waterlineLocalY = finiteOr(root:GetAttribute("ShipWaterlineLocalY") or shipCfg.WaterlineLocalY or -1.75, -1.75)
+	local deckLocalY = finiteOr(root:GetAttribute("ShipDeckY") or shipCfg.DeckY or 3.0, 3.0)
 	local baseMass = root:GetAttribute("BaseMass")
 	local okMass, assemblyMass = pcall(function()
 		return root.AssemblyMass
@@ -319,9 +353,10 @@ function ShipBuoyancyController:_step(dt)
 		baseMass = assemblyMass
 	end
 
-	-- Calibrate total patch area ONCE from the empty-ship base mass.
+	-- Calibrate total patch area ONCE from the final measured BaseMass and
+	-- TargetProbeDepth (independent of the probe plane Y).
 	if self._totalPatchArea == nil or self._baseMassUsed ~= baseMass then
-		self._totalPatchArea = self.config.calibratePatchArea(baseMass, rho, targetDraft)
+		self._totalPatchArea = self.config.calibratePatchArea(baseMass, rho, targetDepth)
 		self._baseMassUsed = baseMass
 	end
 	local totalPatchArea = self._totalPatchArea or 0
@@ -344,6 +379,8 @@ function ShipBuoyancyController:_step(dt)
 	local dragCapUsed = 0
 	local wetCount = 0
 	local submergenceSum = 0
+	local actualDepthSum = 0
+	local rawDepthSum = 0
 	local waterHeightSum = 0
 	local probeYSum = 0
 	local bowScoreMax = 0
@@ -423,6 +460,8 @@ function ShipBuoyancyController:_step(dt)
 
 		totalLift += lift
 		submergenceSum += rawDepth
+		actualDepthSum += clampedDepth
+		rawDepthSum += rawDepth
 		waterHeightSum += waterHeight
 		probeYSum += pos.Y
 
@@ -456,16 +495,56 @@ function ShipBuoyancyController:_step(dt)
 		end
 	end
 
-	local elapsedMs = (os.clock() - startClock) * 1000
+	local elapsedMs = finiteOr((os.clock() - startClock) * 1000, 0)
+	local invN = 1 / n
+	local actualAvgProbeDepth = finiteOr(actualDepthSum * invN, 0)
+	local avgRawDepth = finiteOr(rawDepthSum * invN, 0)
+	local avgWaterHeight = finiteOr(waterHeightSum * invN, 0)
+	local avgProbeWorldY = finiteOr(probeYSum * invN, 0)
+	local weightForce = finiteOr(assemblyMass * g, 0)
+	local liftToWeight = if weightForce > 0 then finiteOr(totalLift / weightForce, 0) else 0
+	local floatError = finiteOr(targetDepth - actualAvgProbeDepth, 0)
+	local rootWorldY = finiteOr(root.Position.Y, 0)
+	local comWorldY = rootWorldY
+	pcall(function()
+		local com = root.AssemblyCenterOfMass
+		if com ~= nil then
+			comWorldY = finiteOr(com.Y, rootWorldY)
+		end
+	end)
+	local deckWorldPos = root.CFrame:PointToWorldSpace(Vector3.new(0, deckLocalY, 0))
+	local deckWaterHeight = 0
+	if sampler ~= nil and type(sampler.sample) == "function" then
+		local ds = self._sampleScratch
+		ds.Height = 0
+		local okDeck, deckS = pcall(sampler.sample, deckWorldPos, sampleTime, ds)
+		if okDeck and deckS ~= nil then
+			deckWaterHeight = finiteOr(deckS.Height, 0)
+		end
+	end
+	local deckFreeboard = finiteOr(deckWorldPos.Y - deckWaterHeight, 0)
+	local wetFraction = finiteOr(wetCount * invN, 0)
 	local stats = self.stats
 	stats.probeCount = n
 	stats.baseMass = baseMass
 	stats.assemblyMass = assemblyMass
 	stats.patchArea = totalPatchArea
 	stats.totalLift = totalLift
-	stats.floatError = (waterHeightSum / n) - (probeYSum / n) - targetDraft
-	stats.draft = submergenceSum / n
-	stats.wetFraction = wetCount / n
+	stats.weightForce = weightForce
+	stats.liftToWeight = liftToWeight
+	stats.floatError = floatError
+	stats.targetProbeDepth = targetDepth
+	stats.probePlaneY = probePlaneY
+	stats.waterlineLocalY = waterlineLocalY
+	stats.actualAvgProbeDepth = actualAvgProbeDepth
+	stats.avgRawDepth = avgRawDepth
+	stats.avgWaterHeight = avgWaterHeight
+	stats.avgProbeWorldY = avgProbeWorldY
+	stats.comWorldY = comWorldY
+	stats.rootWorldY = rootWorldY
+	stats.deckFreeboard = deckFreeboard
+	stats.draft = finiteOr(submergenceSum * invN, 0)
+	stats.wetFraction = wetFraction
 	stats.buoyancyMs = elapsedMs
 	stats.samples += 1
 
@@ -476,20 +555,34 @@ function ShipBuoyancyController:_step(dt)
 		self._publishAccum = 0
 		local folder = self:_getDebugFolder(ws)
 		if folder ~= nil then
+			-- Legacy attributes (preserved).
 			folder:SetAttribute("ShipProbeCount", n)
 			folder:SetAttribute("ShipBaseMass", baseMass)
-			folder:SetAttribute("ShipAssemblyMass", assemblyMass)
 			folder:SetAttribute("ShipPatchArea", totalPatchArea)
-			folder:SetAttribute("ShipTotalLift", totalLift)
-			folder:SetAttribute("ShipFloatError", stats.floatError)
 			folder:SetAttribute("ShipDraft", stats.draft)
-			folder:SetAttribute("ShipProbeWetFraction", stats.wetFraction)
-			folder:SetAttribute("ShipBuoyancyMs", elapsedMs)
 			folder:SetAttribute("ShipBuoyancySamples", stats.samples)
 			folder:SetAttribute("ShipLastImpactPos", stats.lastImpactPosition)
 			folder:SetAttribute("ShipLastImpactStrength", stats.lastImpactStrength)
 			folder:SetAttribute("ShipLastImpactScore", stats.lastImpactScore)
 			folder:SetAttribute("ShipLastImpactTime", stats.lastImpactTime)
+			-- Waterline / buoyancy QA attributes.
+			folder:SetAttribute("ShipTargetProbeDepth", targetDepth)
+			folder:SetAttribute("ShipProbePlaneY", probePlaneY)
+			folder:SetAttribute("ShipWaterlineLocalY", waterlineLocalY)
+			folder:SetAttribute("ShipActualAvgProbeDepth", actualAvgProbeDepth)
+			folder:SetAttribute("ShipAvgProbeRawDepth", avgRawDepth)
+			folder:SetAttribute("ShipAvgWaterHeight", avgWaterHeight)
+			folder:SetAttribute("ShipAvgProbeWorldY", avgProbeWorldY)
+			folder:SetAttribute("ShipTotalLift", totalLift)
+			folder:SetAttribute("ShipWeightForce", weightForce)
+			folder:SetAttribute("ShipLiftToWeight", liftToWeight)
+			folder:SetAttribute("ShipAssemblyMass", assemblyMass)
+			folder:SetAttribute("ShipCOMWorldY", comWorldY)
+			folder:SetAttribute("ShipRootWorldY", rootWorldY)
+			folder:SetAttribute("ShipDeckFreeboard", deckFreeboard)
+			folder:SetAttribute("ShipProbeWetFraction", wetFraction)
+			folder:SetAttribute("ShipBuoyancyMs", elapsedMs)
+			folder:SetAttribute("ShipFloatError", floatError)
 		end
 	end
 end

@@ -670,6 +670,12 @@ local function handleVoyageMode(mode: string?)
 		return
 	end
 	if mode == "Game" then
+		pcall(function()
+			local bl = require(ReplicatedFirst.Menu:WaitForChild("MenuBootLoader", 2))
+			if type(bl) == "table" and type(bl.destroy) == "function" then
+				bl.destroy()
+			end
+		end)
 		fireVoyage()
 	elseif mode == "Lobby" and revealed and menu ~= nil then
 		pcall(function()
@@ -691,8 +697,31 @@ end)
 
 if getVoyageMode() == "Game" then
 	-- Game place (Solo / Multiplayer reserved server): no title, straight to gameplay.
+	-- Dismiss the loading overlay immediately so it does not linger waiting for a
+	-- MainMenuVisible signal that never arrives in Game mode.
+	pcall(function()
+		local bl = require(ReplicatedFirst.Menu:WaitForChild("MenuBootLoader", 5))
+		if type(bl) == "table" and type(bl.destroy) == "function" then
+			bl.destroy()
+		end
+	end)
 	pcall(function()
 		fireVoyage()
+	end)
+	-- The server may set VoyageMode slightly after this script starts; also react
+	-- to the runtime-mode attribute/player attribute changes once.
+	task.defer(function()
+		if not voyaging then
+			pcall(function()
+				local bl = require(ReplicatedFirst.Menu:WaitForChild("MenuBootLoader", 2))
+				if type(bl) == "table" and type(bl.destroy) == "function" then
+					bl.destroy()
+				end
+			end)
+			pcall(function()
+				fireVoyage()
+			end)
+		end
 	end)
 end
 

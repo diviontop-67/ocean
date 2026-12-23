@@ -27,9 +27,12 @@ What happens here:
            game.ServerScriptService.TunnelIntegration:Fire("hull")
            game.ServerScriptService.TunnelIntegration:Fire("lensDemo")
 
-Audio: no cave/waterfall audio assets exist in the repo yet, so no Sound
-instances or audio uploads are made here.  A future audio pass can parent
-Sounds under Workspace.Tunnel (e.g. Tunnel/Audio) without touching this rig.
+Audio: one spatial legacy Sound (TunnelWaterfallRoar, looped, bounded
+InverseTapered rolloff 24..260, EmitterSize 12) using uploaded asset
+rbxassetid://73608289157591 is parented to Attachment "WaterfallRoarAttachment"
+under Workspace.IntroSequence/WaterfallSystem/SourceLedgeAnchor. It is
+best-effort (pcall-guarded) and never creates a full-screen loop or alters
+tunnel geometry.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -121,6 +124,91 @@ local function ensureIntroContract(): ()
 end
 ensureIntroContract()
 
+-- Spatial cave waterfall roar (one bounded positional source at the source
+-- ledge; never a second full-screen loop). Asset: uploaded
+-- assets/ship_audio/waterfall_roar_loop.wav -> rbxassetid://73608289157591.
+local WATERFALL_ROAR_ID = "rbxassetid://73608289157591"
+local function ensureWaterfallAudioSource()
+	local ok, result = pcall(function()
+		local intro = Workspace:FindFirstChild("IntroSequence")
+		if intro == nil then
+			return nil
+		end
+		local wf = intro:FindFirstChild("WaterfallSystem")
+		if wf == nil then
+			return nil
+		end
+		local anchor = wf:FindFirstChild("SourceLedgeAnchor", true)
+		if anchor ~= nil and not anchor:IsA("BasePart") and not anchor:IsA("Attachment") then
+			anchor = nil
+		end
+		if anchor == nil then
+			local part = Instance.new("Part")
+			part.Name = "SourceLedgeAnchor"
+			part.Anchored = true
+			part.CanCollide = false
+			part.CanQuery = false
+			part.CanTouch = false
+			part.CastShadow = false
+			part.Transparency = 1
+			part.Size = Vector3.new(4, 4, 4)
+			part.CFrame = CFrame.new(cfg.Origin.X, cfg.Origin.Y + cfg.SourceY, cfg.Origin.Z + cfg.SourceZ)
+			part.Parent = wf
+			anchor = part
+		end
+		local attachment
+		if anchor:IsA("Attachment") then
+			attachment = anchor
+		else
+			local existingAtt = anchor:FindFirstChild("WaterfallRoarAttachment")
+			if existingAtt ~= nil and existingAtt:IsA("Attachment") then
+				attachment = existingAtt
+			else
+				if existingAtt ~= nil then
+					existingAtt:Destroy()
+				end
+				attachment = Instance.new("Attachment")
+				attachment.Name = "WaterfallRoarAttachment"
+				attachment.Parent = anchor
+			end
+		end
+		-- Remove any stale duplicate source before creating ours.
+		for _, existing in ipairs(attachment:GetChildren()) do
+			if existing:IsA("Sound") and existing.Name == "TunnelWaterfallRoar" then
+				existing:Destroy()
+			end
+		end
+		local sound = Instance.new("Sound")
+		sound.Name = "TunnelWaterfallRoar"
+		sound.SoundId = WATERFALL_ROAR_ID
+		sound.Looped = true
+		sound.Volume = 0.62
+		sound.PlaybackSpeed = 1
+		sound.RollOffMode = Enum.RollOffMode.InverseTapered
+		sound.RollOffMinDistance = 24
+		sound.RollOffMaxDistance = 260
+		sound.EmitterSize = 12
+		sound.Parent = attachment
+		pcall(function()
+			sound:Play()
+		end)
+		return {
+			sound = sound,
+			attachment = attachment,
+			source = anchor,
+		}
+	end)
+	if not ok then
+		warn("[TunnelEnvironmentServer] waterfall audio source skipped: " .. tostring(result))
+		return nil
+	end
+	if type(result) ~= "table" then
+		return nil
+	end
+	return result
+end
+local waterfallAudio = ensureWaterfallAudioSource()
+
 local vfxOk, vfx = pcall(StormWaterfallVfx.build, info.model, {
 	origin = cfg.Origin,
 	portalZ = cfg.PortalZ,
@@ -157,6 +245,13 @@ tunnel:SetAttribute("QaWaterfallBeams", vfx.Model:GetAttribute("BeamCount"))
 tunnel:SetAttribute("QaWaterfallEmitters", vfx.Model:GetAttribute("EmitterCount"))
 tunnel:SetAttribute("QaWaterfallParticlesMax", vfx.Model:GetAttribute("PoolParticlesMax"))
 tunnel:SetAttribute("QaWaterfallBudget", "9 main beams + 4 source spill + 4 side rivulets + 2 mid streams; 8 ambient emitters + 1 pooled burst emitter; 5 curtain sheets + 2 side panels; 3 whitewater + 2 foam patches; 1 backlight")
+tunnel:SetAttribute("QaWaterfallAudioSource", "IntroSequence/WaterfallSystem/SourceLedgeAnchor")
+tunnel:SetAttribute("QaWaterfallAudioId", WATERFALL_ROAR_ID)
+tunnel:SetAttribute("QaWaterfallAudioSpatial", waterfallAudio ~= nil)
+if waterfallAudio ~= nil then
+	tunnel:SetAttribute("QaWaterfallAudioRollOffMin", waterfallAudio.sound.RollOffMinDistance)
+	tunnel:SetAttribute("QaWaterfallAudioRollOffMax", waterfallAudio.sound.RollOffMaxDistance)
+end
 
 print(string.format(
 	"[TunnelEnvironmentServer] Tunnel built at %s len=%d clear=%dx%d parts=%s waterfall beams=%s emitters=%s",

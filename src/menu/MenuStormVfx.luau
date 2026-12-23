@@ -3,7 +3,12 @@
 	MenuStormVfx - storm weather VFX for the TEMPEST TIDE title screen.
 
 	Self-contained local client controller:
-	  * swaps the existing Sky to the seamless V3 storm skybox (base + lightning-lit)
+	  * applies the clean plain-gradient menu sky (SkyFacesTitle base/flash are
+	    the same StormGrey gradient faces - no cloud images on the skybox)
+	  * a lightweight partial CloudCards deck (4-6 camera-facing SurfaceGui
+	    image cards using approved V2 Tower/Canopy/Shelf/Scud/Anvil art) in
+	    selected sky sectors around the title board; centre, zenith and moon
+	    stay clear, cards drift slowly and brighten briefly on cloud flashes
 	  * camera-following slanted rain particle rigs (near / mid / far sheet)
 	  * seeded pooled branching Beam lightning in the sky around the title board
 	  * brief cloud-sky / Lighting flash pulses, restored to exact menu baseline
@@ -26,9 +31,33 @@
 
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
 local Workspace = game:GetService("Workspace")
+
+-- Shared sparse CloudCards deck (src/storm/StormCloudDeck.luau mapped to
+-- ReplicatedStorage.OceanShared.StormCloudDeck). Loaded lazily so the menu
+-- module still loads safely if the shared folder is slow.
+local StormCloudDeckModule = nil
+local function getCloudDeckModule()
+	if StormCloudDeckModule ~= nil then
+		return StormCloudDeckModule
+	end
+	local ok, mod = pcall(function()
+		local shared = ReplicatedStorage:WaitForChild("OceanShared", 5)
+		if shared == nil then
+			return nil
+		end
+		return require(shared:WaitForChild("StormCloudDeck", 5))
+	end)
+	if ok and type(mod) == "table" then
+		StormCloudDeckModule = mod
+		return mod
+	end
+	warn("[MenuStormVfx] StormCloudDeck shared module unavailable; title cloud cards skipped")
+	return nil
+end
 
 local MenuStormVfx = {}
 MenuStormVfx.__index = MenuStormVfx
@@ -202,6 +231,7 @@ function MenuStormVfx.new(camera: Camera?, options: any?)
 	self._soundPool = {}
 	self._thunderBusy = {}
 	self._rainRigs = {}
+	self._cloudDeck = nil
 	self._skyRef = nil
 	self._skyOwned = false
 	self._skySnapshot = nil
@@ -465,6 +495,62 @@ function MenuStormVfx:_ensureSky()
 	end
 end
 
+-- ---------------------------------------------------------------------------
+-- Partial title CloudCards deck (shared StormCloudDeck module: same 6
+-- camera-facing soft V2 cards as gameplay; no 3D meshes, no skybox clouds)
+-- ---------------------------------------------------------------------------
+
+function MenuStormVfx:_buildCloudCards()
+	if self._cloudDeck ~= nil then
+		return
+	end
+	local deckMod = getCloudDeckModule()
+	if deckMod == nil then
+		return
+	end
+	local parent = self._folder
+	if parent == nil then
+		parent = Workspace
+	end
+	local ok, deck = pcall(function()
+		local options: any = { visible = true }
+		if type((deckMod :: any).TitleDefinitions) == "table" then
+			options.definitions = (deckMod :: any).TitleDefinitions
+		end
+		return deckMod.new(parent, options)
+	end)
+	if ok and deck ~= nil then
+		self._cloudDeck = deck
+		deck:update(0, self._camera or Workspace.CurrentCamera)
+	else
+		warn("[MenuStormVfx] failed to build title CloudCards deck")
+	end
+end
+
+function MenuStormVfx:_destroyCloudCards()
+	local deck = self._cloudDeck
+	if deck ~= nil then
+		pcall(function()
+			deck:destroy()
+		end)
+		self._cloudDeck = nil
+	end
+end
+
+function MenuStormVfx:_updateCloudCards(dt: number, cam: Camera?)
+	local deck = self._cloudDeck
+	if deck ~= nil then
+		deck:update(dt, cam)
+	end
+end
+
+function MenuStormVfx:_applyCloudFlash(env: number)
+	local deck = self._cloudDeck
+	if deck ~= nil then
+		deck:setFlash(env)
+	end
+end
+
 function MenuStormVfx:_snapshotLighting()
 	local snap = {}
 	if self._lightSnapshot ~= nil then
@@ -570,11 +656,13 @@ function MenuStormVfx:_applyFlash(env: number)
 		if not self._skyLit then
 			self:_applySkyFaces(true)
 		end
+		self:_applyCloudFlash(a)
 		self._flashActive = true
 	elseif self._flashActive then
 		self._flashActive = false
 		self:_applySkyFaces(false)
 		self:_restoreLighting()
+		self:_applyCloudFlash(0)
 	end
 end
 
@@ -1098,6 +1186,7 @@ function MenuStormVfx:_step(dt: number)
 		return
 	end
 	self:_updateRain(step, cam)
+	self:_updateCloudCards(step, cam)
 	self:_updateBolt(step)
 	local debugBolt = Workspace:GetAttribute("MenuStormDebugBolt")
 	if debugBolt ~= nil and debugBolt ~= self._lastDebugBolt then
@@ -1136,6 +1225,7 @@ function MenuStormVfx:start()
 	self._nextBoltAt = self._rng:NextNumber(1.2, 2.8)
 	self:_snapshotLighting()
 	self:_ensureSky()
+	self:_buildCloudCards()
 	if self._flashActive then
 		self._flashActive = false
 		self:_applySkyFaces(false)
@@ -1183,6 +1273,7 @@ function MenuStormVfx:stop()
 			sound:Stop()
 		end)
 	end
+	self:_destroyCloudCards()
 	-- Restore sky + Lighting to the exact menu baseline snapshot.
 	if self._skyRef ~= nil then
 		if self._skyOwned then
@@ -1253,6 +1344,7 @@ function MenuStormVfx:destroy()
 	end
 	table.clear(self._boltSlots)
 	table.clear(self._rainRigs)
+	self._cloudDeck = nil
 	table.clear(self._players)
 	table.clear(self._soundPool)
 end

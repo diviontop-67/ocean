@@ -2,8 +2,21 @@
 --[[
 StormOceanRenderer (v6 adaptive per-frame snapshot renderer)
 
-- One continuous warped-grid EditableMesh (+/-1000 studs). Desktop 36x36
-  (1,369 verts / 2,592 tris); mobile 32x32 (1,089 verts / 2,048 tris).
+- One continuous warped-grid EditableMesh (+/-1000 studs). Desktop 24x24
+  (625 verts / 1,152 tris); mobile 20x20 (441 verts / 800 tris).
+- Full finite-difference vertex frames: tangentX/tangentZ from base-grid
+  neighbour displacements -> normal = tangentZ:Cross(tangentX) and exact
+  Jacobian (negative J preserved for foam, non-finite -> flat +Y).
+- Time-based cadence accumulators (TargetUvHz=13, TargetShadeHz=10, capped
+  catch-up; lightning refresh remains immediate). Geometry budget unchanged.
+- Live cave still-pool exclusion mask (Workspace.Tunnel/WaterChannel/StillSurface,
+  fallback PlungePool) removes ocean triangles intersecting the pool rectangle
+  + margin; rebuilt only on recenter or pool CFrame/Size change.
+- Snapshot/simulation timestamps + measured diagnostics published to
+  Workspace.PoolDebug (NearMs, UpdateMs, GeoChunkMs, GeoSnapshotMs, ShadeMs,
+  UvMs, ShadeHz, UvHz, SnapshotHz, SnapshotFrames, SnapshotTime,
+  SnapshotCommitTime, SimulationSampleTime, SnapshotLeadMs, OceanHoleFaces,
+  OceanFaceCount, CavePoolFound, CaveMaskVersion).
 - The shared StormWaveSet provides a multi-scale small/medium/big/huge
   spectrum + localized huge packet. Visual geometry evaluates the full
   spectrum; shallow-band vertices use OceanWaves.sampleInto for exact
@@ -78,6 +91,128 @@ local SHADE_SLICES = 8
 local FRAME_BUDGET_SHARE = 0.45
 local MAX_FRAME_BUDGET_MS = 6.5
 local MIN_FRAME_BUDGET_MS = 3.5
+
+-- Time-based refresh cadence (replaces frame-counter modulo cadence).
+local TARGET_UV_HZ = 13
+local TARGET_SHADE_HZ = 10
+local CADENCE_MAX_CATCH_UP = 2
+local CAVE_POOL_MARGIN = 4.0
+local POOL_SEARCH_INTERVAL = 0.5
+local DIAG_PUBLISH_INTERVAL = 0.1
+local DEFAULT_DIAG_ATTRS = {
+	"NearMs", "UpdateMs", "GeoChunkMs", "GeoSnapshotMs", "ShadeMs", "UvMs",
+	"ShadeHz", "UvHz", "SnapshotHz", "SnapshotFrames", "SnapshotTime",
+	"SnapshotCommitTime", "SimulationSampleTime", "SnapshotLeadMs",
+	"OceanHoleFaces", "OceanFaceCount", "CavePoolFound", "CaveMaskVersion",
+}
+
+OceanRenderer.TargetUvHz = TARGET_UV_HZ
+OceanRenderer.TargetShadeHz = TARGET_SHADE_HZ
+OceanRenderer.CadenceMaxCatchUp = CADENCE_MAX_CATCH_UP
+OceanRenderer.CAVE_POOL_MARGIN = CAVE_POOL_MARGIN
+
+local function finiteNumber(value, fallback)
+	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
+		return value
+	end
+	return fallback
+end
+
+-- Capped time-based cadence accumulator.  `accum` counts fractional intervals
+-- (seconds * targetHz).  Returns newAccum, due, steps where steps is capped at
+-- maxCatchUp so a long frame/lag spike can never trigger unbounded refreshes.
+function OceanRenderer.stepCadence(accum, dt, targetHz, maxCatchUp)
+	accum = finiteNumber(accum, 0)
+	if accum < 0 then accum = 0 end
+	dt = finiteNumber(dt, 0)
+	if dt < 0 then dt = 0 end
+	targetHz = finiteNumber(targetHz, 0)
+	if targetHz <= 0 then
+		return accum, false, 0
+	end
+	local cap = math.max(1, math.floor(finiteNumber(maxCatchUp, CADENCE_MAX_CATCH_UP)))
+	accum += dt * targetHz
+	local steps = 0
+	local eps = 1.0e-9
+	while accum >= 1 - eps and steps < cap do
+		accum -= 1
+		steps += 1
+		if accum < 0 and accum > -eps then
+			accum = 0
+		end
+	end
+	if accum >= 1 - eps then
+		-- Drop excess catch-up (we perform at most one refresh per frame anyway).
+		accum = 0
+	end
+	return accum, steps > 0, steps
+end
+
+-- Full finite-difference vertex frame from the Gerstner displacement
+-- derivatives (all w.r.t. base XZ coordinates):
+--   tangentX = (1 + dXdx, yx, dZdx)
+--   tangentZ = (dXdz, yz, 1 + dZdz)
+--   normal   = tangentZ:Cross(tangentX) unit, else +Y
+--   jac      = (1 + dXdx)(1 + dZdz) - dXdz*dZdx
+-- Negative J is returned unclamped (crests compress/fold); non-finite inputs
+-- sanitize to a flat +Y frame so no NaN can reach the mesh.
+function OceanRenderer.computeVertexFrame(dXdx, yx, dZdx, dXdz, yz, dZdz)
+	dXdx = finiteNumber(dXdx, 0)
+	yx = finiteNumber(yx, 0)
+	dZdx = finiteNumber(dZdx, 0)
+	dXdz = finiteNumber(dXdz, 0)
+	yz = finiteNumber(yz, 0)
+	dZdz = finiteNumber(dZdz, 0)
+	local txx, txy, txz = 1 + dXdx, yx, dZdx
+	local tzx, tzy, tzz = dXdz, yz, 1 + dZdz
+	-- tangentZ x tangentX
+	local nx = tzy * txz - tzz * txy
+	local ny = tzz * txx - tzx * txz
+	local nz = tzx * txy - tzy * txx
+	local jac = txx * tzz - tzx * txz
+	local len2 = nx * nx + ny * ny + nz * nz
+	if len2 > 1.0e-20 and len2 == len2 and len2 < math.huge then
+		local invLen = 1 / math.sqrt(len2)
+		local ux, uy, uz = nx * invLen, ny * invLen, nz * invLen
+		if ux == ux and uy == uy and uz == uz then
+			return ux, uy, uz, jac
+		end
+	end
+	return 0, 1, 0, jac
+end
+
+-- 2D separating-axis test: triangle (ax,az)-(bx,bz)-(cx,cz) vs the centred
+-- rectangle [-hx,hx] x [-hz,hz].  Touching counts as intersecting; this is a
+-- full edge/vertex test (never a centroid-only approximation).
+function OceanRenderer.triangleIntersectsRect(ax, az, bx, bz, cx, cz, hx, hz)
+	hx = math.max(finiteNumber(hx, 0), 0)
+	hz = math.max(finiteNumber(hz, 0), 0)
+	if (ax ~= ax or az ~= az or bx ~= bx or bz ~= bz or cx ~= cx or cz ~= cz) then
+		return false
+	end
+	local minX = math.min(ax, bx, cx)
+	local maxX = math.max(ax, bx, cx)
+	local minZ = math.min(az, bz, cz)
+	local maxZ = math.max(az, bz, cz)
+	if maxX < -hx or minX > hx or maxZ < -hz or minZ > hz then
+		return false
+	end
+	local function separated(x1, z1, x2, z2, x3, z3)
+		local nx = z2 - z1
+		local nz = -(x2 - x1)
+		local p1 = nx * x1 + nz * z1
+		local p2 = nx * x2 + nz * z2
+		local p3 = nx * x3 + nz * z3
+		local tMin = math.min(p1, p2, p3)
+		local tMax = math.max(p1, p2, p3)
+		local extent = hx * math.abs(nx) + hz * math.abs(nz)
+		return tMax < -extent or tMin > extent
+	end
+	if separated(ax, az, bx, bz, cx, cz) then return false end
+	if separated(bx, bz, cx, cz, ax, az) then return false end
+	if separated(cx, cz, ax, az, bx, bz) then return false end
+	return true
+end
 
 local function resolveSeaStateController(config, options)
 	if options ~= nil and options.seaStateController ~= nil then
@@ -348,7 +483,26 @@ function OceanRenderer.new(OceanWaves, config, options)
 	self.DebugObstacleInteraction = true
 	self.Paused = false
 	self._lastFlash = 0
-	local wa = config.WindDirection or 0.47
+	-- Cave exclusion mask state (live StillSurface pool; see _updateCavePool).
+	local regionPoolCfg = config.OceanRegion
+	self.CavePoolMargin = tonumber(config.CavePoolMargin)
+		or (if regionPoolCfg ~= nil then tonumber(regionPoolCfg.CavePoolMargin) else nil)
+		or CAVE_POOL_MARGIN
+	self.CavePoolPart = nil
+	self.CavePoolCFrame = nil
+	self.CavePoolSize = nil
+	self.CavePoolFound = false
+	self.CaveMaskVersion = 0
+	self._poolSearchAccum = POOL_SEARCH_INTERVAL
+	-- Time-based refresh cadence accumulators + measured diagnostics.
+	self.UvAccum = 0
+	self.ShadeAccum = 0
+	self.ShadeHz = 0
+	self.UvHz = 0
+	self.SnapshotHz = 0
+	self._diagAccum = 0
+	self._lastDiagPublish = 0
+	local wa = config.WindDirection or (math.pi * 0.5)
 	local aTex = math.rad(-14.04)
 	local uvRot = aTex - wa
 	self.UVRC, self.UVRS = math.cos(uvRot), math.sin(uvRot)
@@ -468,7 +622,9 @@ function OceanRenderer:_refreshRegionBlend(lod)
 		if proj > maxProj then maxProj = proj end
 	end
 	if minProj >= transition then
-		table.fill(blend, 1.0)
+		for j = 1, n do
+			blend[j] = 1.0
+		end
 		lod.regionAffected = false
 		if lod.geoChunks ~= nil then
 			for ci = 1, #lod.geoChunks do
@@ -478,7 +634,9 @@ function OceanRenderer:_refreshRegionBlend(lod)
 		return
 	end
 	if maxProj <= 0.0 then
-		table.fill(blend, 0.0)
+		for j = 1, n do
+			blend[j] = 0.0
+		end
 		lod.regionAffected = true
 		if lod.geoChunks ~= nil then
 			for ci = 1, #lod.geoChunks do
@@ -698,6 +856,267 @@ function OceanRenderer:_refreshStatic(lod)
 	end
 end
 
+-- ---------------------------------------------------------------------------
+-- Cave exclusion mask (live StillSurface pool, fallback PlungePool)
+-- ---------------------------------------------------------------------------
+function OceanRenderer:_findCavePoolPart()
+	if Workspace == nil then
+		return nil
+	end
+	local ok, part = pcall(function()
+		local tunnel = Workspace:FindFirstChild("Tunnel")
+		if tunnel ~= nil then
+			local channel = tunnel:FindFirstChild("WaterChannel")
+			if channel ~= nil then
+				local still = channel:FindFirstChild("StillSurface")
+				if still ~= nil then
+					return still
+				end
+			end
+			local still = tunnel:FindFirstChild("StillSurface", true)
+			if still ~= nil then
+				return still
+			end
+		end
+		local plunge = Workspace:FindFirstChild("PlungePool")
+		if plunge == nil then
+			plunge = Workspace:FindFirstChild("PlungePool", true)
+		end
+		return plunge
+	end)
+	if ok and part ~= nil and type(part.IsA) == "function" and part:IsA("BasePart") then
+		return part
+	end
+	return nil
+end
+
+-- Poll the live pool part.  Cheap: compares the cached part's CFrame/Size, and
+-- only searches the hierarchy when no part is cached or after it is destroyed.
+-- Returns true when the mask must be rebuilt (found/lost/CFrame/Size changed).
+function OceanRenderer:_updateCavePool(dt)
+	local changed = false
+	local part = self.CavePoolPart
+	if part ~= nil and part.Parent == nil then
+		part = nil
+		self.CavePoolPart = nil
+		self.CavePoolFound = false
+		self.CavePoolCFrame = nil
+		self.CavePoolSize = nil
+		changed = true
+	end
+	if part == nil then
+		self._poolSearchAccum = (self._poolSearchAccum or 0) + math.max(finiteNumber(dt, 0), 0)
+		if self._poolSearchAccum >= POOL_SEARCH_INTERVAL then
+			self._poolSearchAccum = 0
+			local found = self:_findCavePoolPart()
+			if found ~= nil then
+				self.CavePoolPart = found
+				self.CavePoolFound = true
+				self.CavePoolCFrame = found.CFrame
+				self.CavePoolSize = found.Size
+				changed = true
+			end
+		end
+		return changed
+	end
+	local cframe = part.CFrame
+	local size = part.Size
+	local oldCFrame = self.CavePoolCFrame
+	local oldSize = self.CavePoolSize
+	if oldCFrame == nil or oldSize == nil or cframe ~= oldCFrame or size ~= oldSize then
+		self.CavePoolCFrame = cframe
+		self.CavePoolSize = size
+		changed = true
+	end
+	return changed
+end
+
+-- Recompute per-triangle inclusion: exclude triangles intersecting the pool's
+-- local XZ rectangle + margin (full triangle-vs-rect test, not centroid-only).
+-- Base centre hole (spec.holeCells) is preserved.  Never called per frame;
+-- callers rebuild only on recenter or pool CFrame/Size change.
+function OceanRenderer:_computeCaveMask(lod)
+	local total = lod.totalFaceCount or 0
+	local included = table.create(total, true)
+	local baseHole = lod.baseHole
+	local hasPool = self.CavePoolFound and self.CavePoolCFrame ~= nil and self.CavePoolSize ~= nil
+	if not hasPool or total == 0 then
+		for t = 1, total do
+			included[t] = not (baseHole ~= nil and baseHole[t] == true)
+		end
+		return included
+	end
+	local cframe = self.CavePoolCFrame
+	local size = self.CavePoolSize
+	local margin = self.CavePoolMargin or CAVE_POOL_MARGIN
+	local hx, hz = size.X * 0.5 + margin, size.Z * 0.5 + margin
+	local ox, oz = lod.originX, lod.originZ
+	local baseX, baseZ = lod.baseX, lod.baseZ
+	local vertCount = lod.vertCount
+	local maskLX, maskLZ = lod.maskLX, lod.maskLZ
+	if maskLX == nil or maskLZ == nil then
+		maskLX = table.create(vertCount, 0)
+		maskLZ = table.create(vertCount, 0)
+		lod.maskLX, lod.maskLZ = maskLX, maskLZ
+	end
+	local poolY = cframe.Position.Y
+	for j = 1, vertCount do
+		local localPos = cframe:PointToObjectSpace(Vector3.new(ox + baseX[j], poolY, oz + baseZ[j]))
+		maskLX[j] = localPos.X
+		maskLZ[j] = localPos.Z
+	end
+	local corners = lod.triCorners
+	for t = 1, total do
+		if baseHole ~= nil and baseHole[t] then
+			included[t] = false
+		else
+			local c = corners[t]
+			included[t] = not OceanRenderer.triangleIntersectsRect(
+				maskLX[c[1]], maskLZ[c[1]],
+				maskLX[c[2]], maskLZ[c[2]],
+				maskLX[c[3]], maskLZ[c[3]],
+				hx, hz
+			)
+		end
+	end
+	return included
+end
+
+-- Rebuild mesh faces against the current cave mask, adding/removing only the
+-- triangles that changed.  Existing vertex/normal/colour/UV IDs and per-corner
+-- attributes are reused, so UVs/normals/colours survive recenter and pool
+-- moves untouched.
+function OceanRenderer:_refreshCaveMask(lod)
+	if lod == nil or lod.mesh == nil or lod.triCorners == nil then
+		return false
+	end
+	local included = self:_computeCaveMask(lod)
+	local oldIncluded = lod.triIncluded
+	local triFaceIds = lod.triFaceIds
+	local mesh = lod.mesh
+	local total = lod.totalFaceCount or 0
+	local toRemove, toAdd = {}, {}
+	for t = 1, total do
+		local newIn = included[t] == true
+		local oldIn = oldIncluded[t] == true
+		if oldIn and not newIn then
+			toRemove[#toRemove + 1] = t
+		elseif newIn and not oldIn then
+			toAdd[#toAdd + 1] = t
+		end
+	end
+	local canRemove = type(mesh.RemoveFace) == "function"
+	if #toRemove > 0 and canRemove then
+		for i = 1, #toRemove do
+			local t = toRemove[i]
+			local faceId = triFaceIds[t]
+			if faceId ~= nil and faceId ~= 0 then
+				mesh:RemoveFace(faceId)
+				triFaceIds[t] = 0
+				oldIncluded[t] = false
+			end
+		end
+	end
+	if #toAdd > 0 then
+		local vertexIds, normalIds, colorIds, uvIds = lod.vertexIds, lod.normalIds, lod.colorIds, lod.uvIds
+		local triFaces = table.create(#toAdd)
+		local attColors = table.create(#toAdd)
+		local attNormals = table.create(#toAdd)
+		local attUvs = if uvIds ~= nil then table.create(#toAdd) else nil
+		local corners = lod.triCorners
+		for k = 1, #toAdd do
+			local c = corners[toAdd[k]]
+			triFaces[k] = { vertexIds[c[1]], vertexIds[c[2]], vertexIds[c[3]] }
+			attColors[k] = { colorIds[c[1]], colorIds[c[2]], colorIds[c[3]] }
+			attNormals[k] = { normalIds[c[1]], normalIds[c[2]], normalIds[c[3]] }
+			if attUvs ~= nil then
+				attUvs[k] = { uvIds[c[1]], uvIds[c[2]], uvIds[c[3]] }
+			end
+		end
+		local newFaceIds = mesh:BatchAdd(Enum.MeshAttribute.Face, triFaces)
+		if newFaceIds ~= nil then
+			mesh:BatchSetFaceAttributes(newFaceIds, attColors)
+			mesh:BatchSetFaceAttributes(newFaceIds, attNormals)
+			if attUvs ~= nil then
+				mesh:BatchSetFaceAttributes(newFaceIds, attUvs)
+			end
+			for k = 1, #toAdd do
+				local t = toAdd[k]
+				triFaceIds[t] = newFaceIds[k]
+				oldIncluded[t] = true
+			end
+		end
+	end
+	local faceCount = 0
+	for t = 1, total do
+		if oldIncluded[t] == true then
+			faceCount += 1
+		end
+	end
+	local oldTriCount = lod.triCount or 0
+	lod.faceCount = faceCount
+	lod.holeFaceCount = total - faceCount
+	lod.triCount = faceCount
+	self.TotalTriangles += faceCount - oldTriCount
+	self.CaveMaskVersion += 1
+	lod.caveMaskVersion = self.CaveMaskVersion
+	return true
+end
+
+-- ---------------------------------------------------------------------------
+-- Contract diagnostics (Workspace.PoolDebug + own folder)
+-- ---------------------------------------------------------------------------
+function OceanRenderer:_publishDiagnostics()
+	if Workspace == nil then
+		return
+	end
+	local poolDebug = Workspace:FindFirstChild("PoolDebug")
+	if poolDebug == nil then
+		local ok, folder = pcall(function()
+			local f = Instance.new("Folder")
+			f.Name = "PoolDebug"
+			f.Parent = Workspace
+			return f
+		end)
+		if not ok or folder == nil then
+			return
+		end
+		poolDebug = folder
+	end
+	local stats = self:getStats()
+	local values = {
+		NearMs = stats.nearMs,
+		UpdateMs = stats.updateMs,
+		GeoChunkMs = stats.geoChunkMs,
+		GeoSnapshotMs = stats.geoSnapshotMs,
+		ShadeMs = stats.shadeMs,
+		UvMs = stats.uvMs,
+		ShadeHz = stats.shadeHz,
+		UvHz = stats.uvHz,
+		SnapshotHz = stats.snapshotHz,
+		SnapshotFrames = stats.snapshotFrames,
+		SnapshotTime = stats.snapshotTime,
+		SnapshotCommitTime = stats.snapshotCommitTime,
+		SimulationSampleTime = stats.simulationSampleTime,
+		SnapshotLeadMs = stats.snapshotLeadMs,
+		OceanHoleFaces = stats.oceanHoleFaces,
+		OceanFaceCount = stats.oceanFaceCount,
+		CavePoolFound = stats.cavePoolFound,
+		CaveMaskVersion = stats.caveMaskVersion,
+	}
+	local targets = { poolDebug, self.Folder }
+	for i = 1, #targets do
+		local inst = targets[i]
+		if inst ~= nil then
+			for k = 1, #DEFAULT_DIAG_ATTRS do
+				local key = DEFAULT_DIAG_ATTRS[k]
+				inst:SetAttribute(key, values[key])
+			end
+		end
+	end
+	self._lastDiagPublish = os.clock()
+end
+
 local function rebuildWaveArrayLayout(lod)
 	local n = lod.vertCount
 	local wx = table.create(n, 0)
@@ -816,6 +1235,30 @@ function OceanRenderer:_buildLOD(spec, folder)
 		end
 	end
 
+	-- Full ocean topology: 2 triangles per cell, stored in a fixed order so the
+	-- cave mask can add/remove individual triangles without rebuilding vertices.
+	local holeCells = spec.holeCells or 0
+	local holeStart = floor((cells - holeCells) / 2)
+	local holeEnd = holeStart + holeCells
+	local triCorners = {}
+	local baseHole = {}
+	for iz = 0, cells - 1 do
+		for ix = 0, cells - 1 do
+			local inHole = holeCells > 0
+				and ix >= holeStart and ix < holeEnd
+				and iz >= holeStart and iz < holeEnd
+			local a = iz * row + ix + 1
+			local b = a + 1
+			local c = a + row + 1
+			local d = a + row
+			triCorners[#triCorners + 1] = { a, c, b }
+			baseHole[#baseHole + 1] = inHole
+			triCorners[#triCorners + 1] = { a, d, c }
+			baseHole[#baseHole + 1] = inHole
+		end
+	end
+	local totalFaceCount = #triCorners
+
 	local lod = {
 		spec = spec,
 		originX = originX,
@@ -872,6 +1315,34 @@ function OceanRenderer:_buildLOD(spec, folder)
 		snapshotCostMs = 0,
 		shadeSliceMs = 0,
 		uvMs = 0,
+		-- Topology + cave mask state
+		triCorners = triCorners,
+		baseHole = baseHole,
+		totalFaceCount = totalFaceCount,
+		triIncluded = table.create(totalFaceCount, false),
+		triFaceIds = table.create(totalFaceCount, 0),
+		faceCount = 0,
+		holeFaceCount = totalFaceCount,
+		maskLX = nil,
+		maskLZ = nil,
+		caveMaskVersion = 0,
+		-- Measured diagnostics (real timestamps/costs/frequencies)
+		snapshotStartTime = 0,
+		snapshotCommitTime = 0,
+		simulationSampleTime = 0,
+		snapshotFrames = 1,
+		snapshotHz = 0,
+		lastCommitClock = 0,
+		geoChunkMs = 0,
+		geoCommitMs = 0,
+		geoSnapshotMs = 0,
+		shadeMs = 0,
+		shadeHz = 0,
+		uvHz = 0,
+		lastShadeClock = 0,
+		lastUvClock = 0,
+		frameMs = 0,
+		lastFrameMs = 0,
 	}
 	prepareWaveArrays(OceanWaves, lod, waves, spec.filterWavelength)
 	rebuildWaveArrayLayout(lod)
@@ -916,43 +1387,45 @@ function OceanRenderer:_buildLOD(spec, folder)
 	end
 	lod.vertexIds, lod.normalIds, lod.colorIds = vertexIds, normalIds, colorIds
 
+	local included = self:_computeCaveMask(lod)
+	self.CaveMaskVersion += 1
+	lod.caveMaskVersion = self.CaveMaskVersion
 	local triFaces = {}
-	local cornerIdx = {}
-	local holeCells = spec.holeCells or 0
-	local holeStart = floor((cells - holeCells) / 2)
-	local holeEnd = holeStart + holeCells
-	for iz = 0, cells - 1 do
-		for ix = 0, cells - 1 do
-			local inHole = holeCells > 0
-				and ix >= holeStart and ix < holeEnd
-				and iz >= holeStart and iz < holeEnd
-			if not inHole then
-				local a = iz * row + ix + 1
-				local b = a + 1
-				local c = a + row + 1
-				local d = a + row
-				triFaces[#triFaces + 1] = { vertexIds[a], vertexIds[c], vertexIds[b] }
-				triFaces[#triFaces + 1] = { vertexIds[a], vertexIds[d], vertexIds[c] }
-				cornerIdx[#cornerIdx + 1] = { a, c, b }
-				cornerIdx[#cornerIdx + 1] = { a, d, c }
-			end
+	local activeTri = {}
+	for t = 1, totalFaceCount do
+		if included[t] then
+			local ids = triCorners[t]
+			triFaces[#triFaces + 1] = { vertexIds[ids[1]], vertexIds[ids[2]], vertexIds[ids[3]] }
+			activeTri[#activeTri + 1] = t
 		end
 	end
-	local faceIds = mesh:BatchAdd(Enum.MeshAttribute.Face, triFaces)
+	local faceIds = {}
+	if #triFaces > 0 then
+		faceIds = mesh:BatchAdd(Enum.MeshAttribute.Face, triFaces)
+	else
+		faceIds = {}
+	end
 	local cColors, cNormals, cUvs = {}, {}, {}
-	for f = 1, #cornerIdx do
-		local ids = cornerIdx[f]
+	for f = 1, #activeTri do
+		local t = activeTri[f]
+		local ids = triCorners[t]
+		lod.triFaceIds[t] = faceIds[f] or 0
+		lod.triIncluded[t] = true
 		cColors[f] = { colorIds[ids[1]], colorIds[ids[2]], colorIds[ids[3]] }
 		cNormals[f] = { normalIds[ids[1]], normalIds[ids[2]], normalIds[ids[3]] }
 		if uvIds ~= nil then
 			cUvs[f] = { uvIds[ids[1]], uvIds[ids[2]], uvIds[ids[3]] }
 		end
 	end
-	mesh:BatchSetFaceAttributes(faceIds, cColors)
-	mesh:BatchSetFaceAttributes(faceIds, cNormals)
-	if uvIds ~= nil then
-		mesh:BatchSetFaceAttributes(faceIds, cUvs)
+	if #faceIds > 0 then
+		mesh:BatchSetFaceAttributes(faceIds, cColors)
+		mesh:BatchSetFaceAttributes(faceIds, cNormals)
+		if uvIds ~= nil then
+			mesh:BatchSetFaceAttributes(faceIds, cUvs)
+		end
 	end
+	lod.faceCount = #triFaces
+	lod.holeFaceCount = totalFaceCount - #triFaces
 	lod.triCount = #triFaces
 
 	local meshPart = AssetService:CreateMeshPartAsync(Content.fromObject(mesh), {
@@ -1064,6 +1537,8 @@ function OceanRenderer:_setSharedOrigin(ox, oz)
 		lod.originX, lod.originZ = ox, oz
 		lod.meshPart.CFrame = CFrame.new(ox, lod.spec.lift or 0, oz)
 		self:_refreshStatic(lod)
+		-- Recenter moves the grid relative to the world-space cave pool.
+		self:_refreshCaveMask(lod)
 	end
 end
 
@@ -1080,6 +1555,8 @@ function OceanRenderer:_beginSnapshot(lod, time, framesToComplete)
 	-- Slight look-ahead so the snapshot commit lands near real time (half the
 	-- frames needed to finish this snapshot).
 	local evalTime = time + math.min(0.16, frameDt * frames * 0.5)
+	lod.snapshotStartTime = time
+	lod.simulationSampleTime = time
 	lod.snapshotTime = evalTime
 	for i = 1, m do
 		originPhase[i] = phase[i] - omegaScaled[i] * evalTime + kdx[i] * ox + kdz[i] * oz
@@ -1202,6 +1679,16 @@ function OceanRenderer:_commitSnapshot(lod)
 	local debugFoam = self.DebugFoam and self.DebugFoamField ~= false
 	local blend = lod.regionBlend
 	local evalTime = lod.snapshotTime
+	local commitClock = os.clock()
+	local lastCommitClock = lod.lastCommitClock or 0
+	if lastCommitClock > 0 and commitClock > lastCommitClock then
+		local hz = 1 / (commitClock - lastCommitClock)
+		lod.snapshotHz = if (lod.snapshotHz or 0) == 0 then hz else lod.snapshotHz * 0.85 + hz * 0.15
+		self.SnapshotHz = lod.snapshotHz
+	end
+	lod.lastCommitClock = commitClock
+	local commitTime = Workspace:GetServerTimeNow()
+	lod.snapshotCommitTime = commitTime
 	local elapsed = evalTime - lod.lastCommitTime
 	if lod.lastCommitTime <= 0 or elapsed <= 0 or elapsed > 0.6 then
 		elapsed = 1 / 15
@@ -1214,16 +1701,20 @@ function OceanRenderer:_commitSnapshot(lod)
 	for j = 1, n do
 		local jL, jR, jD, jU = nbL[j], nbR[j], nbD[j], nbU[j]
 		local ibx, ibz = invBX[j], invBZ[j]
-		-- Height-field normals + linearized horizontal divergence (trace of the
-		-- Gerstner displacement Jacobian): ~4x cheaper than full 2-D finite
-		-- differences while preserving smooth shading and crest compression foam.
+		-- Full finite-difference tangent frame from the base-grid neighbours:
+		--   tangentX = (1 + dXdx, yx, dZdx)
+		--   tangentZ = (dXdz, yz, 1 + dZdz)
+		--   normal   = tangentZ x tangentX (unit, +Y fallback)
+		--   jac      = (1 + dXdx)(1 + dZdz) - dXdz*dZdx
+		-- Negative J (compressed/folded crests) is preserved for foam; non-finite
+		-- derivatives sanitize to a flat +Y frame inside computeVertexFrame.
 		local yx = (stageY[jR] - stageY[jL]) * ibx
 		local yz = (stageY[jU] - stageY[jD]) * ibz
-		local invLen = 1.0 / sqrt(yx * yx + 1.0 + yz * yz)
-		local nx = -yx * invLen
-		local ny = invLen
-		local nz = -yz * invLen
-		local jac = 1.0 + (stageDX[jR] - stageDX[jL]) * ibx + (stageDZ[jU] - stageDZ[jD]) * ibz
+		local dXdx = (stageDX[jR] - stageDX[jL]) * ibx
+		local dZdx = (stageDZ[jR] - stageDZ[jL]) * ibx
+		local dXdz = (stageDX[jU] - stageDX[jD]) * ibz
+		local dZdz = (stageDZ[jU] - stageDZ[jD]) * ibz
+		local nx, ny, nz, jac = OceanRenderer.computeVertexFrame(dXdx, yx, dZdx, dXdz, yz, dZdz)
 		local y = stageY[j]
 
 		positions[j] = Vector3.new(baseX[j] + stageDX[j], y + lift, baseZ[j] + stageDZ[j])
@@ -1278,6 +1769,7 @@ function OceanRenderer:_fullSnapshot(lod, time)
 	self:_commitSnapshot(lod)
 	local ms = (os.clock() - t0) * 1000
 	lod.geoFullMs = if (lod.geoFullMs or 0) == 0 then ms else lod.geoFullMs * 0.8 + ms * 0.2
+	lod.geoSnapshotMs = lod.geoFullMs
 	lod.lastGeoFrameMs = ms
 end
 
@@ -1460,19 +1952,27 @@ function OceanRenderer:update(dt)
 	if dt > 0 then
 		self.SmoothedFps = self.SmoothedFps * 0.92 + (1 / dt) * 0.08
 	end
+	local frameDt = if dt ~= nil and dt > 0 then math.clamp(dt, 0.001, 0.25) else 1 / math.max(self.SmoothedFps, 20)
+	local frameMs = frameDt * 1000
+	local budgetMs = math.clamp(frameMs * FRAME_BUDGET_SHARE, MIN_FRAME_BUDGET_MS, MAX_FRAME_BUDGET_MS)
 	local t0 = os.clock()
 	local time = Workspace:GetServerTimeNow()
 	if self.SeaStateController ~= nil and type(self.SeaStateController.update) == "function" then
 		pcall(self.SeaStateController.update, time)
 	end
 	for i = 1, #self.LODs do
-		self:_syncSeaState(self.LODs[i], time, false)
+		local lod = self.LODs[i]
+		lod.simulationSampleTime = time
+		self:_syncSeaState(lod, time, false)
 	end
 	if self._stateDirty and os.clock() - (self._lastStatePublish or 0) > 0.35 then
 		self._stateDirty = false
 		self._lastStatePublish = os.clock()
 		self:_publishWaveStats()
 	end
+	-- Live cave pool poll: cheap CFrame/Size compare, hierarchy search only when
+	-- missing/destroyed.  Mask rebuilds on recenter or pool CFrame/Size change.
+	local poolChanged = self:_updateCavePool(frameDt)
 	local camPos = cam.CFrame.Position
 	local recentered = false
 	if abs(camPos.X - self.OriginX) > self.SharedRecenter or abs(camPos.Z - self.OriginZ) > self.SharedRecenter then
@@ -1481,6 +1981,10 @@ function OceanRenderer:update(dt)
 			self:_fullSnapshot(self.LODs[i], time)
 		end
 		recentered = true
+	elseif poolChanged then
+		for i = 1, #self.LODs do
+			self:_refreshCaveMask(self.LODs[i])
+		end
 	end
 
 	local rawBolt = Workspace:GetAttribute("StormLightningFlash")
@@ -1489,12 +1993,21 @@ function OceanRenderer:update(dt)
 	local flashing = flashNow > 0.02 or self._lastFlash > 0.02
 	self._lastFlash = flashNow
 
-	local frameDt = if dt ~= nil and dt > 0 then math.clamp(dt, 0.001, 0.25) else 1 / math.max(self.SmoothedFps, 20)
-	local frameMs = frameDt * 1000
-	local budgetMs = math.clamp(frameMs * FRAME_BUDGET_SHARE, MIN_FRAME_BUDGET_MS, MAX_FRAME_BUDGET_MS)
+	-- Time-based cadence (TargetUvHz=13 / TargetShadeHz=10) with capped
+	-- catch-up; lightning refresh stays immediate every frame.
+	local uvAccum, uvDue = OceanRenderer.stepCadence(self.UvAccum, frameDt, TARGET_UV_HZ, CADENCE_MAX_CATCH_UP)
+	local shadeAccum, shadeDue = OceanRenderer.stepCadence(self.ShadeAccum, frameDt, TARGET_SHADE_HZ, CADENCE_MAX_CATCH_UP)
+	if flashing then
+		uvDue = true
+		shadeDue = true
+		uvAccum = 0
+		shadeAccum = 0
+	end
+	self.UvAccum, self.ShadeAccum = uvAccum, shadeAccum
 
 	for i = 1, #self.LODs do
 		local lod = self.LODs[i]
+		local lodStart = os.clock()
 		local chunks = lod.geoChunks
 		local nChunks = #chunks
 		if not recentered and nChunks > 0 then
@@ -1513,6 +2026,7 @@ function OceanRenderer:update(dt)
 				self:_beginSnapshot(lod, time, math.ceil(nChunks / chunksPerFrame))
 			end
 			local perFrame = lod.snapshotChunksPerFrame or nChunks
+			local chunkStart = os.clock()
 			for _ = 1, perFrame do
 				local ci = lod.snapshotChunk + 1
 				if ci <= nChunks then
@@ -1520,11 +2034,16 @@ function OceanRenderer:update(dt)
 					self:_evalGeometryChunk(lod, chunks[ci])
 				end
 			end
+			local chunkMs = (os.clock() - chunkStart) * 1000
+			lod.geoChunkMs = if (lod.geoChunkMs or 0) == 0 then chunkMs else lod.geoChunkMs * 0.85 + chunkMs * 0.15
 			local committed = false
 			if lod.snapshotChunk >= nChunks then
+				local c0 = os.clock()
 				debug.profilebegin("StormOcean.GeometryCommit")
 				self:_commitSnapshot(lod)
 				debug.profileend()
+				local commitMs = (os.clock() - c0) * 1000
+				lod.geoCommitMs = if (lod.geoCommitMs or 0) == 0 then commitMs else lod.geoCommitMs * 0.85 + commitMs * 0.15
 				committed = true
 			end
 			local gm = (os.clock() - g0) * 1000
@@ -1534,28 +2053,34 @@ function OceanRenderer:update(dt)
 				local totalMs = lod.snapshotCostMs
 				lod.snapshotCostMs = 0
 				lod.geoFullMs = if (lod.geoFullMs or 0) == 0 then totalMs else lod.geoFullMs * 0.8 + totalMs * 0.2
+				lod.geoSnapshotMs = lod.geoFullMs
 			end
 			lod.geoMs = if (lod.geoMs or 0) == 0 then gm else lod.geoMs * 0.85 + gm * 0.15
 			lod.lastMs = gm
 		end
 
-		-- UV scroll: one batched table refresh every other frame (texture scroll
-		-- is slow; half-rate UV commits look identical and halve commit cost).
+		-- UV scroll: time-based full-table pass at TargetUvHz (13 Hz), immediate
+		-- during lightning; precomputed rotated base UVs keep this a single batch.
 		local animT = time - self.DisplayEpoch
-		local uvMs = 0
-		if (self.FrameCounter % 4 == 0 or flashing) and lod.uvIds ~= nil and self.CausticCfg.Enabled ~= false and self.DebugOverlays ~= false then
+		if uvDue and lod.uvIds ~= nil and self.CausticCfg.Enabled ~= false and self.DebugOverlays ~= false then
 			local u0 = os.clock()
 			self:_updateUVAll(lod, animT)
-			uvMs = (os.clock() - u0) * 1000
+			local uvMs = (os.clock() - u0) * 1000
 			lod.uvMs = if (lod.uvMs or 0) == 0 then uvMs else lod.uvMs * 0.85 + uvMs * 0.15
+			local lastUv = lod.lastUvClock or 0
+			if lastUv > 0 and u0 > lastUv then
+				local hz = 1 / (u0 - lastUv)
+				lod.uvHz = if (lod.uvHz or 0) == 0 then hz else lod.uvHz * 0.85 + hz * 0.15
+				self.UvHz = lod.uvHz
+			end
+			lod.lastUvClock = u0
 		end
 
-		-- Full vertex-colour refresh in ONE EditableMesh batch every other frame
-		-- (every frame during lightning). BatchSetValues is call-bound, so one
-		-- full pass is far cheaper than eight slice calls per frame.
+		-- Full vertex-colour refresh in ONE EditableMesh batch at TargetShadeHz
+		-- (10 Hz), every frame during lightning. BatchSetValues is call-bound.
 		local slices = lod.shadeSlices
 		local nS = #slices
-		if nS > 0 and (self.FrameCounter % 8 == 0 or flashing) then
+		if nS > 0 and shadeDue then
 			local s0 = os.clock()
 			debug.profilebegin("StormOcean.ShadeAll")
 			self:_updateShadingAll(lod, time, camPos)
@@ -1564,7 +2089,17 @@ function OceanRenderer:update(dt)
 			local sm = (os.clock() - s0) * 1000
 			lod.shadeMs = if (lod.shadeMs or 0) == 0 then sm else lod.shadeMs * 0.85 + sm * 0.15
 			lod.shadeSliceMs = sm / math.max(nS, 1)
+			local lastShade = lod.lastShadeClock or 0
+			if lastShade > 0 and s0 > lastShade then
+				local hz = 1 / (s0 - lastShade)
+				lod.shadeHz = if (lod.shadeHz or 0) == 0 then hz else lod.shadeHz * 0.85 + hz * 0.15
+				self.ShadeHz = lod.shadeHz
+			end
+			lod.lastShadeClock = s0
 		end
+		local lodMs = (os.clock() - lodStart) * 1000
+		lod.lastFrameMs = lodMs
+		lod.frameMs = if (lod.frameMs or 0) == 0 then lodMs else lod.frameMs * 0.85 + lodMs * 0.15
 	end
 
 	if self.FrameCounter % 120 == 0 then
@@ -1574,6 +2109,11 @@ function OceanRenderer:update(dt)
 	local ms = (os.clock() - t0) * 1000
 	self.LastUpdateMs = ms
 	self.SmoothedUpdateMs = if self.SmoothedUpdateMs == 0 then ms else self.SmoothedUpdateMs * 0.9 + ms * 0.1
+	self._diagAccum = (self._diagAccum or 0) + frameDt
+	if self._diagAccum >= DIAG_PUBLISH_INTERVAL then
+		self._diagAccum = 0
+		self:_publishDiagnostics()
+	end
 	if self.OnAfterUpdate ~= nil then
 		self.OnAfterUpdate(self, time, dt)
 	end
@@ -1597,6 +2137,10 @@ function OceanRenderer:start()
 	local camPos = if cam ~= nil then cam.CFrame.Position else Vector3.zero
 	self.OriginX = gridCellOrigin(camPos.X, self.OriginSnap)
 	self.OriginZ = gridCellOrigin(camPos.Z, self.OriginSnap)
+	-- Resolve the live cave still pool before building initial topology so
+	-- excluded triangles never enter the mesh in the first place.
+	self._poolSearchAccum = POOL_SEARCH_INTERVAL
+	self:_updateCavePool(0)
 	local specs = if self.Mobile then self.Config.MobileLODs else self.Config.LODs
 	for i = 1, #specs do
 		self.LODs[i] = self:_buildLOD(specs[i], folder)
@@ -1613,6 +2157,7 @@ function OceanRenderer:start()
 		self:_updateUVAll(lod, animStart)
 	end
 	self:_publishWaveStats()
+	self:_publishDiagnostics()
 	self.Connections[#self.Connections + 1] = RunService.RenderStepped:Connect(function(dt)
 		self:update(dt)
 	end)
@@ -1709,12 +2254,14 @@ function OceanRenderer:verifySampler(samples)
 		pkConstS[i] = pk.dx[i] * ox + pk.dz[i] * oz - pk.s0[i] - pk.cg[i] * (tScaled - pk.tRefScaled[i])
 		pkConstU[i] = -pk.dz[i] * ox + pk.dx[i] * oz - pk.u0[i]
 	end
-	local maxPosErr = 0
+	local maxPosErr, maxNormalErr, maxJErr, maxFoamErr = 0, 0, 0, 0
 	local state = 1234567
 	local half = lod.half - 2
 	local checked = 0
 	local attempts = 0
 	local cutoff = (lod.shoreCutoff or 0) + 2
+	local srcThreshold = lod.sourceFoamThreshold or 0.64
+	local srcFalloff = math.max(lod.sourceFoamFalloff or 0.28, 1.0e-4)
 	while checked < samples and attempts < samples * 8 do
 		attempts += 1
 		state = (state * 1664525 + 1013904223) % 4294967296
@@ -1725,15 +2272,31 @@ function OceanRenderer:verifySampler(samples)
 		if cutoff > 0 and self.StormWaveSet.depthAt(self.Config, wx, wz) < cutoff then
 			continue
 		end
+		local regionAlpha = self:_regionBlendAt(wx, wz)
+		if regionAlpha < 0.999 then
+			continue
+		end
 		checked += 1
 		OceanWaves.sampleInto(scratch, lod.waves, wx, wz, time)
 		local refX, refY, refZ = scratch.x - ox, scratch.y, scratch.z - oz
+		local refNormal = scratch.normal
+		local refJ = scratch.jacobian or 1
+		local refFoam = scratch.foamSource or 0
 		local dispX, dispZ, y = 0, 0, 0
+		local yx, yz, dXdx, dXdz, dZdx, dZdz = 0, 0, 0, 0, 0, 0
 		for i = 1, m do
 			local th = kdx[i] * lx + kdz[i] * lz + originPhase[i]
-			dispX += hdx[i] * cos(th)
-			dispZ += hdz[i] * cos(th)
-			y += amp[i] * sin(th)
+			local cs, sn = cos(th), sin(th)
+			local hx, hz, a = hdx[i], hdz[i], amp[i]
+			dispX += hx * cs
+			dispZ += hz * cs
+			y += a * sn
+			yx += a * kdx[i] * cs
+			yz += a * kdz[i] * cs
+			dXdx -= hx * kdx[i] * sn
+			dXdz -= hx * kdz[i] * sn
+			dZdx -= hz * kdx[i] * sn
+			dZdz -= hz * kdz[i] * sn
 		end
 		for i = 1, pk.count do
 			local dirX, dirZ = pk.dx[i], pk.dz[i]
@@ -1743,25 +2306,55 @@ function OceanRenderer:verifySampler(samples)
 			local rel = s / wrapLen
 			rel -= floor(rel)
 			local sRel = (rel - 0.5) * wrapLen
-			local a = sRel * pk.invSA[i]
-			local b = u * pk.invSC[i]
+			local invSA, invSC = pk.invSA[i], pk.invSC[i]
+			local a = sRel * invSA
+			local b = u * invSC
 			local e = exp(-(a * a + b * b))
-			local th = pk.kdx[i] * lx + pk.kdz[i] * lz + (pk.phase[i] - pk.omegaScaled[i] * time + pk.kdx[i] * ox + pk.kdz[i] * oz)
-			dispX += pk.hdx[i] * e * cos(th)
-			dispZ += pk.hdz[i] * e * cos(th)
-			y += pk.amp[i] * e * sin(th)
+			local kx_i, kz_i = pk.kdx[i], pk.kdz[i]
+			local pkPhase = pk.phase[i] - pk.omegaScaled[i] * time + kx_i * ox + kz_i * oz
+			local th = kx_i * lx + kz_i * lz + pkPhase
+			local cs, sn = cos(th), sin(th)
+			local hx, hz, ampPk = pk.hdx[i], pk.hdz[i], pk.amp[i]
+			local da_dx, da_dz = dirX * invSA, dirZ * invSA
+			local db_dx, db_dz = -dirZ * invSC, dirX * invSC
+			local de_dx = -2 * e * (a * da_dx + b * db_dx)
+			local de_dz = -2 * e * (a * da_dz + b * db_dz)
+			dispX += hx * e * cs
+			dispZ += hz * e * cs
+			y += ampPk * e * sn
+			local dcos_dx, dcos_dz = -sn * kx_i, -sn * kz_i
+			local dsin_dx, dsin_dz = cs * kx_i, cs * kz_i
+			dXdx += hx * (de_dx * cs + e * dcos_dx)
+			dXdz += hx * (de_dz * cs + e * dcos_dz)
+			dZdx += hz * (de_dx * cs + e * dcos_dx)
+			dZdz += hz * (de_dz * cs + e * dcos_dz)
+			yx += ampPk * (de_dx * sn + e * dsin_dx)
+			yz += ampPk * (de_dz * sn + e * dsin_dz)
 		end
-		local regionAlpha = self:_regionBlendAt(wx, wz)
-		local pe = sqrt((lx + dispX * regionAlpha - refX) ^ 2 + (y * regionAlpha - refY) ^ 2 + (lz + dispZ * regionAlpha - refZ) ^ 2)
+		local pe = sqrt((lx + dispX - refX) ^ 2 + (y - refY) ^ 2 + (lz + dispZ - refZ) ^ 2)
 		if pe > maxPosErr then maxPosErr = pe end
+		local nx, ny, nz, jac = OceanRenderer.computeVertexFrame(dXdx, yx, dZdx, dXdz, yz, dZdz)
+		local nErr = sqrt((nx - refNormal.X) ^ 2 + (ny - refNormal.Y) ^ 2 + (nz - refNormal.Z) ^ 2)
+		if nErr > maxNormalErr then maxNormalErr = nErr end
+		local jErr = abs(jac - refJ)
+		if jErr > maxJErr then maxJErr = jErr end
+		local fastFoam = 0.0
+		if jac < srcThreshold then
+			local ft = (srcThreshold - jac) / srcFalloff
+			if ft > 1 then ft = 1 end
+			fastFoam = ft * ft * (3 - 2 * ft)
+		end
+		local foamErr = abs(fastFoam - refFoam)
+		if foamErr > maxFoamErr then maxFoamErr = foamErr end
 	end
 	return {
-		ok = maxPosErr < 1e-3,
+		ok = checked > 0 and maxPosErr < 1e-3 and maxNormalErr < 1e-3 and maxJErr < 1e-4 and maxFoamErr < 1e-3,
 		maxPosErr = maxPosErr,
-		maxNormalErr = 0,
-		maxJErr = 0,
-		heightOnly = true,
-		samples = samples,
+		maxNormalErr = maxNormalErr,
+		maxJErr = maxJErr,
+		maxFoamErr = maxFoamErr,
+		heightOnly = false,
+		samples = checked,
 		waveCount = m + pk.count,
 	}
 end
@@ -1772,6 +2365,18 @@ function OceanRenderer:getStats()
 	local ws = if near ~= nil then near.waves else nil
 	local cc = if ws ~= nil then ws.classCounts else nil
 	local ca = if ws ~= nil then ws.classAmplitudes else nil
+	local snapshotTime = if near ~= nil then near.snapshotTime or 0 else 0
+	local simulationSampleTime = if near ~= nil then near.simulationSampleTime or 0 else 0
+	local snapshotLeadMs = (snapshotTime - simulationSampleTime) * 1000
+	local geoChunkMs = if near ~= nil then near.geoChunkMs or 0 else 0
+	local geoCommitMs = if near ~= nil then near.geoCommitMs or 0 else 0
+	local geoFullMs = if near ~= nil then near.geoFullMs or 0 else 0
+	local geoSnapshotMs = if near ~= nil then (near.geoSnapshotMs or geoFullMs) else 0
+	local snapshotFrames = if near ~= nil then near.snapshotFrames or 1 else 1
+	local snapshotHz = if near ~= nil then near.snapshotHz or 0 else 0
+	local shadeHz = if near ~= nil then near.shadeHz or 0 else 0
+	local uvHz = if near ~= nil then near.uvHz or 0 else 0
+	local nearMs = if near ~= nil then (near.frameMs or near.lastFrameMs or 0) else 0
 	return {
 		updateMs = self.SmoothedUpdateMs,
 		lastMs = self.LastUpdateMs,
@@ -1780,13 +2385,19 @@ function OceanRenderer:getStats()
 		totalTriangles = self.TotalTriangles,
 		nearVerts = if near ~= nil then near.vertCount else 0,
 		nearTris = if near ~= nil then near.triCount else 0,
-		nearMs = if near ~= nil then near.lastMs or 0 else 0,
+		nearMs = nearMs,
 		geoMs = if near ~= nil then near.geoMs or 0 else 0,
+		geoChunkMs = geoChunkMs,
+		geoCommitMs = geoCommitMs,
+		geoSnapshotMs = geoSnapshotMs,
 		shadeMs = if near ~= nil then near.shadeMs or 0 else 0,
+		shadeHz = shadeHz,
+		uvHz = uvHz,
 		geoLoopMs = if near ~= nil then near.geoMs or 0 else 0,
-		geoSlowMs = 0,
-		geoBatchMs = 0,
-		geoSlowCount = 0,
+		-- Legacy QA aliases now backed by real measured phase costs (no fake zeros).
+		geoSlowMs = geoChunkMs,
+		geoBatchMs = geoCommitMs,
+		geoSlowCount = snapshotFrames,
 		shadeStride = if near ~= nil and #near.shadeSlices > 0 then math.max(#near.shadeSlices / math.max(near.shadeSlicesPerFrame or 1, 1), 1) else 0,
 		waveCount = if near ~= nil then near.waveCount + near.pk.count else 0,
 		baseWaves = if near ~= nil then near.waveCount else 0,
@@ -1803,10 +2414,19 @@ function OceanRenderer:getStats()
 		totalAmp = if near ~= nil then near.totalAmp else 0,
 		foamAvg = if near ~= nil and foamN > 0 then (near.foamSum or 0) / foamN else 0,
 		uvMs = if near ~= nil then near.uvMs or 0 else 0,
-		geoFullMs = if near ~= nil then near.geoFullMs or 0 else 0,
+		geoFullMs = geoFullMs,
 		shadeSliceMs = if near ~= nil then near.shadeSliceMs or 0 else 0,
-		snapshotFrames = if near ~= nil then near.snapshotFrames or 1 else 1,
-		snapshotHz = if near ~= nil then math.max(self.SmoothedFps, 1) / math.max(near.snapshotFrames or 1, 1) else 0,
+		snapshotFrames = snapshotFrames,
+		snapshotHz = snapshotHz,
+		snapshotTime = snapshotTime,
+		snapshotStartTime = if near ~= nil then near.snapshotStartTime or 0 else 0,
+		snapshotCommitTime = if near ~= nil then near.snapshotCommitTime or 0 else 0,
+		simulationSampleTime = simulationSampleTime,
+		snapshotLeadMs = snapshotLeadMs,
+		oceanHoleFaces = if near ~= nil then near.holeFaceCount or 0 else 0,
+		oceanFaceCount = if near ~= nil then (near.faceCount or near.triCount or 0) else 0,
+		cavePoolFound = self.CavePoolFound == true,
+		caveMaskVersion = self.CaveMaskVersion or 0,
 		seaState = if ws ~= nil then ws.seaStateName or "VeryRough" else "VeryRough",
 		seaStateTarget = if ws ~= nil then ws.seaStateTarget or "VeryRough" else "VeryRough",
 		seaStateTransitioning = ws ~= nil and ws.seaStateTransitioning == true,

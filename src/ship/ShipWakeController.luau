@@ -3,10 +3,22 @@
 ShipWakeController - pooled client-side bow/stern wake VFX.
 
 Pool: 10 wake quads + 2 foam mounds (with splash ParticleEmitters) + 2 hull
-side-spray strips = 14 anchored, non-collidable, non-query/non-touch parts.
-No instances are created per frame; slots are recycled.  All parts conform to
-WaterSurfaceSampler.sample() height/normal and drift with water velocity.
-Intensity comes from the ship's speed through the water.  Inside the cave
+side-spray strips (with pooled splash emitters) = 14 anchored, non-collidable,
+non-query/non-touch parts.  No instances are created per frame; slots are
+recycled.  All parts conform to WaterSurfaceSampler.sample() height/normal at
+the shared physics timestamp (Workspace:GetServerTimeNow()) and drift with
+water velocity.
+
+Optional named attachments on the ship (resolved with safe fallback):
+  BowVfxAttachment, SternVfxAttachment,
+  PortWaterlineAttachment, StarboardWaterlineAttachment.
+Fallback order: named attachment -> ship.bowRef/ship.sternRef ->
+root-relative placeholder offsets (ShipConfig.Ship Length/Beam, not final dims).
+
+Intensity follows the ship's speed through the water (relative velocity), with
+lateral drift offsetting the wake trail and crest Breaking/FoamMask plus wave
+normal impact boosting foam/spray.  Side spray is asymmetric on roll and
+cross-wave drift (low side / down-drift side splashes harder).  Inside the cave
 (region blend < 0.2) every pooled part is hidden (pool kept, no wake).
 
 API: new(ship, opts) / start() / stop() / onImpact(strength, pos?) /
@@ -27,6 +39,14 @@ local ZERO = Vector3.new(0, 0, 0)
 local DEFAULT_FORWARD = Vector3.new(0, 0, -1)
 local WAKE_LIFE = 2.2
 local WAKE_COLOR = Color3.fromRGB(232, 240, 245)
+local ANCHOR_REFRESH_INTERVAL = 0.5
+local SIDE_EMITTER_MAX_RATE = 7
+local ATTACHMENT_NAMES = {
+	bow = "BowVfxAttachment",
+	stern = "SternVfxAttachment",
+	port = "PortWaterlineAttachment",
+	starboard = "StarboardWaterlineAttachment",
+}
 
 local function resolveConfig(opts)
 	if opts and opts.config ~= nil then
@@ -107,6 +127,14 @@ function ShipWakeController.new(ship, opts)
 	local wakeCfg = (config and config.Wake) or {}
 	self.wakeSpeedMin = wakeCfg.WakeSpeedMin or 2.0
 	self.wakeSpeedMax = wakeCfg.WakeSpeedMax or 28.0
+	-- Placeholder fallback offsets (replaced by named attachments when present).
+	local shipCfg = (config and config.Ship) or {}
+	self.halfLength = (tonumber(shipCfg.Length) or 56) * 0.5
+	self.halfBeam = (tonumber(shipCfg.Beam) or 18) * 0.5
+	self.anchors = {}
+	self._anchorRefreshAt = -10
+	self._sampleScratch = {}
+	self._impactCooldown = 0
 	return self
 end
 
@@ -141,10 +169,62 @@ function ShipWakeController:_refPos(ref, rootCF, offset)
 	return ZERO
 end
 
-function ShipWakeController:_sample(pos)
+function ShipWakeController:_findNamedAttachment(model, root, name)
+	local found = nil
+	if root ~= nil then
+		found = root:FindFirstChild(name, true)
+	end
+	if found == nil and model ~= nil and model ~= root then
+		found = model:FindFirstChild(name, true)
+	end
+	if found ~= nil and not found:IsA("Attachment") then
+		return nil
+	end
+	return found
+end
+
+function ShipWakeController:_resolveAnchors(root, model, force)
+	local now = os.clock()
+	if not force and now - self._anchorRefreshAt < ANCHOR_REFRESH_INTERVAL then
+		return
+	end
+	self._anchorRefreshAt = now
+	local anchors = self.anchors
+	for key, name in pairs(ATTACHMENT_NAMES) do
+		anchors[key] = self:_findNamedAttachment(model, root, name)
+	end
+	-- Safe fallback to existing ship refs (placeholder), then root offsets.
+	local ship = self.ship
+	if anchors.bow == nil and ship ~= nil and ship.bowRef ~= nil then
+		anchors.bow = ship.bowRef
+	end
+	if anchors.stern == nil and ship ~= nil and ship.sternRef ~= nil then
+		anchors.stern = ship.sternRef
+	end
+end
+
+function ShipWakeController:_anchorPos(key, rootCF, fallbackOffset)
+	local ref = self.anchors[key]
+	if ref ~= nil then
+		if ref.Parent == nil then
+			self.anchors[key] = nil
+			self._anchorRefreshAt = -10
+		else
+			local ok, pos = pcall(function()
+				return ref.WorldPosition
+			end)
+			if ok and typeof(pos) == "Vector3" then
+				return pos
+			end
+		end
+	end
+	return self:_refPos(nil, rootCF, fallbackOffset)
+end
+
+function ShipWakeController:_sample(pos, time)
 	local sampler = self.sampler
 	if sampler ~= nil and sampler.sample ~= nil then
-		local ok, s = pcall(sampler.sample, pos)
+		local ok, s = pcall(sampler.sample, pos, time, self._sampleScratch)
 		if ok and type(s) == "table" then
 			return s
 		end
@@ -254,9 +334,11 @@ function ShipWakeController:start()
 	for i = 1, SIDE_COUNT do
 		local part = makeQuadPart(if i == 1 then "SideSprayPort" else "SideSprayStarboard", folder)
 		part.Size = Vector3.new(2.4, 0.12, 13)
+		local emitter = makeSplashEmitter(part)
 		local entry = {
 			kind = "side",
 			part = part,
+			emitter = emitter,
 			age = 0,
 			life = 0,
 			active = true,
@@ -279,7 +361,7 @@ function ShipWakeController:start()
 	end)
 end
 
-function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity)
+function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity, drift, crest, time)
 	local target = nil
 	local oldest = nil
 	local oldestT = -1
@@ -301,14 +383,18 @@ function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity)
 		return
 	end
 	local lateral = (self.rng:NextNumber() * 2 - 1) * 3.0
+	-- Sideways slip through the water leaves the wake behind on the opposite
+	-- side of the stern; clamp so drift never swims out of the hull beam.
+	local driftShift = math.clamp(-(drift or 0) * 0.22, -self.halfBeam * 0.5, self.halfBeam * 0.5)
 	local back = self.rng:NextNumber() * 4.0
-	local spawnPos = sternPos + right * lateral - fwd * back
-	local sample = self:_sample(spawnPos)
+	local spawnPos = sternPos + right * (lateral + driftShift) - fwd * back
+	local sample = self:_sample(spawnPos, time)
 	local h = sample and sample.Height or 0
 	local vel = (sample and sample.Velocity) or ZERO
 	local pos = Vector3.new(spawnPos.X, h + 0.14, spawnPos.Z)
-	local width = 5.0 + 1.5 * intensity + self.rng:NextNumber() * 0.8
-	local length = 8.5 + 2.5 * intensity + self.rng:NextNumber() * 1.2
+	local crestBoost = math.clamp(crest or 0, 0, 1)
+	local width = 5.0 + 1.5 * intensity + 1.6 * crestBoost + self.rng:NextNumber() * 0.8
+	local length = 8.5 + 2.5 * intensity + 2.0 * crestBoost + self.rng:NextNumber() * 1.2
 
 	target.active = true
 	target.age = 0
@@ -317,15 +403,16 @@ function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity)
 	target.vel = Vector3.new(vel.X, 0, vel.Z)
 	target.width = width
 	target.length = length
+	target.crest = crestBoost
 	local normal = (sample and sample.Normal) or UP
 	pcall(function()
 		target.part.Size = Vector3.new(width, 0.12, length)
-		target.part.Transparency = 0.4
+		target.part.Transparency = math.clamp(0.4 - 0.12 * crestBoost, 0.14, 0.6)
 		target.part.CFrame = self:_conform(pos, fwd, normal)
 	end)
 end
 
-function ShipWakeController:_updateWake(dt, fwd, right, intensity)
+function ShipWakeController:_updateWake(dt, fwd, right, intensity, time)
 	for _, entry in ipairs(self.wake) do
 		if entry.active then
 			entry.age += dt
@@ -335,13 +422,14 @@ function ShipWakeController:_updateWake(dt, fwd, right, intensity)
 			else
 				local pos = entry.pos + entry.vel * dt
 				entry.pos = pos
-				local sample = self:_sample(pos)
+				local sample = self:_sample(pos, time)
 				local h = sample and sample.Height or 0
 				local normal = (sample and sample.Normal) or UP
 				local t = entry.age / entry.life
 				local width = entry.width * (0.75 + 0.85 * t)
 				local length = entry.length * (0.8 + 0.7 * t)
-				local alpha = math.clamp(0.32 + 0.66 * t, 0, 1)
+				local crest = entry.crest or 0
+				local alpha = math.clamp(0.34 + 0.62 * t - 0.16 * crest, 0.12, 1)
 				local part = entry.part
 				pcall(function()
 					part.CFrame = self:_conform(Vector3.new(pos.X, h + 0.14, pos.Z), fwd, normal)
@@ -353,11 +441,11 @@ function ShipWakeController:_updateWake(dt, fwd, right, intensity)
 	end
 end
 
-function ShipWakeController:_updateFoam(entry, pos, fwd, sizeBase, alpha, emitterOn, rate, splashiness)
-	local sample = self:_sample(pos)
+function ShipWakeController:_updateFoam(entry, pos, fwd, sizeX, sizeZ, alpha, emitterOn, rate, splashiness, time)
+	local sample = self:_sample(pos, time)
 	local h = sample and sample.Height or 0
 	local normal = (sample and sample.Normal) or UP
-	local size = Vector3.new(sizeBase[1], 0.22, sizeBase[2])
+	local size = Vector3.new(sizeX, 0.22, sizeZ)
 	local cf = self:_conform(Vector3.new(pos.X, h + 0.28, pos.Z), fwd, normal)
 	pcall(function()
 		entry.part.CFrame = cf
@@ -388,13 +476,21 @@ function ShipWakeController:_update(dt)
 	end
 	local root = self:_getRoot()
 	if root == nil then
+		self:_hideAll()
 		return
 	end
 	if dt <= 0 then
 		dt = 1 / 60
 	end
 
+	local model = self.ship and self.ship.model
+	if model == nil then
+		model = Workspace:FindFirstChild("ExistingShip") or Workspace:FindFirstChild("StormBoat")
+	end
+	self:_resolveAnchors(root, model, false)
+
 	local rootCF = root.CFrame
+	local rootPos = rootCF.Position
 	local rawFwd = rootCF.LookVector
 	local fwd = Vector3.new(rawFwd.X, 0, rawFwd.Z)
 	if fwd.Magnitude < 1.0e-3 then
@@ -409,19 +505,42 @@ function ShipWakeController:_update(dt)
 		right = right.Unit
 	end
 
-	local bowPos = self:_refPos(self.ship and self.ship.bowRef, rootCF, Vector3.new(0, 0, -28))
-	local sternPos = self:_refPos(self.ship and self.ship.sternRef, rootCF, Vector3.new(0, 0, 28))
+	local bowPos = self:_anchorPos("bow", rootCF, Vector3.new(0, 0, -self.halfLength))
+	local sternPos = self:_anchorPos("stern", rootCF, Vector3.new(0, 0, self.halfLength))
+	local portPos = self:_anchorPos("port", rootCF, Vector3.new(-self.halfBeam * 0.7, 0, -2))
+	local starboardPos = self:_anchorPos("starboard", rootCF, Vector3.new(self.halfBeam * 0.7, 0, -2))
 
 	if self:_regionBlend(bowPos) < 0.2 then
 		self:_hideAll()
 		return
 	end
 
+	-- Physics-timestamp water sampling (raw shared clock, same as buoyancy).
+	local now = Workspace:GetServerTimeNow()
 	local velocity = root.AssemblyLinearVelocity or ZERO
-	local bowSample = self:_sample(bowPos)
-	local waterVel = (bowSample and bowSample.Velocity) or ZERO
-	local relSpeed = (velocity - waterVel).Magnitude
-	local intensity = math.clamp((relSpeed - self.wakeSpeedMin) / math.max(0.01, self.wakeSpeedMax - self.wakeSpeedMin), 0, 1)
+	local angular = (root :: any).AssemblyAngularVelocity or ZERO
+
+	local bowSample = self:_sample(bowPos, now)
+	local bowWaterVel = (bowSample and bowSample.Velocity) or ZERO
+	local bowNormal = (bowSample and bowSample.Normal) or UP
+	if bowNormal.Magnitude < 1.0e-3 then
+		bowNormal = UP
+	else
+		bowNormal = bowNormal.Unit
+	end
+	local bowBreaking = math.clamp(tonumber(bowSample and bowSample.Breaking) or 0, 0, 1)
+	local bowFoamMask = math.clamp(tonumber(bowSample and bowSample.FoamMask) or 0, 0, 1)
+	local crestFactor = math.clamp(bowBreaking + bowFoamMask * 0.8, 0, 1)
+
+	-- Speed through water = |relative velocity| (ship velocity minus water
+	-- velocity), evaluated at the bow with rigid-body angular contribution.
+	local bowVel = velocity + angular:Cross(bowPos - rootPos)
+	local bowRel = bowVel - bowWaterVel
+	local bowHoriz = Vector3.new(bowRel.X, 0, bowRel.Z)
+	local throughSpeed = bowHoriz.Magnitude
+	local drift = bowRel:Dot(right)
+	local normalImpact = math.max(0, -bowRel:Dot(bowNormal))
+	local intensity = math.clamp((throughSpeed - self.wakeSpeedMin) / math.max(0.01, self.wakeSpeedMax - self.wakeSpeedMin), 0, 1)
 
 	if self.splashTimer > 0 then
 		self.splashTimer = math.max(0, self.splashTimer - dt)
@@ -429,56 +548,95 @@ function ShipWakeController:_update(dt)
 	if self.washTimer > 0 then
 		self.washTimer = math.max(0, self.washTimer - dt)
 	end
+	if self._impactCooldown > 0 then
+		self._impactCooldown = math.max(0, self._impactCooldown - dt)
+	end
+	-- Wave-face normal impact splash trigger (cooldown-bounded).
+	if normalImpact > 4.0 and throughSpeed > 1.0 and self._impactCooldown <= 0 then
+		local s = math.clamp(normalImpact / 14, 0.25, 1)
+		self.splashStrength = math.max(self.splashStrength, s)
+		self.splashTimer = math.max(self.splashTimer, 0.35 + 0.35 * s)
+		self._impactCooldown = 0.8
+	end
 	if self.washTimer <= 0 and self.splashTimer <= 0 then
 		self.splashStrength = 0
 	end
-	local splashActive = self.splashTimer > 0 or self.washTimer > 0
 	local splash = self.splashStrength
 
-	-- Spawn wake quads behind the stern while the ship moves through water.
-	if intensity > 0.02 then
+	-- Spawn wake quads behind the stern while the ship moves through water or
+	-- a breaking crest pushes foam past the stern.
+	local wakeDrive = math.max(intensity, crestFactor * 0.35 * math.clamp(throughSpeed / math.max(1, self.wakeSpeedMin), 0, 1))
+	if wakeDrive > 0.02 then
 		self.spawnTimer += dt
-		local interval = 0.36 + (0.09 - 0.36) * intensity
+		local interval = (0.36 + (0.09 - 0.36) * intensity) * (1 - 0.35 * crestFactor)
+		interval = math.max(0.08, interval)
 		local guard = 0
 		while self.spawnTimer >= interval and guard < 3 do
 			self.spawnTimer -= interval
 			guard += 1
-			self:_spawnWake(sternPos, right, fwd, intensity)
+			self:_spawnWake(sternPos, right, fwd, intensity, drift, crestFactor, now)
 		end
 	else
 		self.spawnTimer = 0
 	end
-	self:_updateWake(dt, fwd, right, intensity)
+	self:_updateWake(dt, fwd, right, intensity, now)
 
 	-- Foam mound 1: bow; foam mound 2: stern / wash.
 	local bowFoam = self.foam[1]
 	if bowFoam ~= nil then
-		local visible = intensity > 0.02 or self.splashTimer > 0
-		local scale = 0.55 + 0.6 * intensity + (self.splashTimer > 0 and 0.35 * splash or 0)
-		local alpha = if visible then math.clamp(0.62 - 0.35 * intensity - 0.2 * splash, 0.08, 1) else 1
-		local emitterOn = self.splashTimer > 0
-		local rate = 16 + 54 * splash
-		self:_updateFoam(bowFoam, bowPos + fwd * 1.5, fwd, { 7 * scale, 10 * scale }, alpha, emitterOn, rate, splash)
+		local impactTerm = math.clamp(normalImpact / 12, 0, 1)
+		local bowDrive = math.clamp(crestFactor * 0.8 + impactTerm * 0.9, 0, 1)
+		local visible = intensity > 0.02 or self.splashTimer > 0 or (throughSpeed > 1.5 and bowDrive > 0.25)
+		local scale = 0.55 + 0.6 * intensity + (if self.splashTimer > 0 then 0.35 * splash else 0) + 0.2 * crestFactor
+		local alpha = if visible then math.clamp(0.62 - 0.35 * intensity - 0.2 * splash - 0.12 * crestFactor, 0.08, 1) else 1
+		local emitterOn = self.splashTimer > 0 or (throughSpeed > 2.0 and bowDrive > 0.18)
+		local rate = 16 + 54 * splash + 38 * bowDrive * math.clamp(throughSpeed / 6, 0.3, 1)
+		self:_updateFoam(bowFoam, bowPos + fwd * 1.5, fwd, 7 * scale, 10 * scale, alpha, emitterOn, rate, math.max(splash, bowDrive * 0.85, 0.35), now)
 	end
 	local sternFoam = self.foam[2]
 	if sternFoam ~= nil then
-		local visible = intensity > 0.02 or self.washTimer > 0
-		local scale = 0.5 + 0.5 * intensity + (self.washTimer > 0 and 0.4 * math.max(0.5, splash) or 0)
-		local alpha = if visible then math.clamp(0.68 - 0.35 * intensity - 0.2 * splash, 0.08, 1) else 1
-		local emitterOn = self.washTimer > 0 or self.splashTimer > 0
-		local rate = 14 + 50 * math.max(0.4, splash)
-		self:_updateFoam(sternFoam, sternPos - fwd * 1.0, fwd, { 8 * scale, 11 * scale }, alpha, emitterOn, rate, math.max(0.4, splash))
+		local visible = intensity > 0.02 or self.washTimer > 0 or (throughSpeed > 1.0 and crestFactor > 0.35)
+		local scale = 0.5 + 0.5 * intensity + (if self.washTimer > 0 then 0.4 * math.max(0.5, splash) else 0) + 0.25 * crestFactor
+		local alpha = if visible then math.clamp(0.68 - 0.35 * intensity - 0.2 * splash - 0.12 * crestFactor, 0.08, 1) else 1
+		local emitterOn = self.washTimer > 0 or self.splashTimer > 0 or (crestFactor > 0.3 and throughSpeed > 1.0)
+		local rate = 14 + 50 * math.max(0.4, splash) + 26 * crestFactor
+		self:_updateFoam(sternFoam, sternPos - fwd * 1.0, fwd, 8 * scale, 11 * scale, alpha, emitterOn, rate, math.max(0.4, splash, crestFactor * 0.7), now)
 	end
 
-	-- Hull side spray strips.
+	-- Hull side spray strips (port index 1, starboard index 2): asymmetric on
+	-- roll (RightVector.Y) and cross-wave drift, with pooled side emitters.
+	local roll = rootCF.RightVector.Y
 	for i, entry in ipairs(self.side) do
 		local sign = if i == 1 then -1 else 1
-		local sidePos = root.Position + right * (sign * 6.0) + fwd * 2.0
-		local sample = self:_sample(sidePos)
-		local h = sample and sample.Height or 0
+		local sidePos = if sign < 0 then portPos else starboardPos
+		local sample = self:_sample(sidePos, now)
+		local waterVel = (sample and sample.Velocity) or ZERO
 		local normal = (sample and sample.Normal) or UP
-		local alpha = if intensity > 0.02 then math.clamp(0.85 - 0.6 * intensity, 0.15, 1) else 1
-		local length = 12 + 9 * intensity
+		local h = (sample and sample.Height) or 0
+		if normal.Magnitude < 1.0e-3 then
+			normal = UP
+		else
+			normal = normal.Unit
+		end
+		local sideBreaking = math.clamp(tonumber(sample and sample.Breaking) or 0, 0, 1)
+		local sideFoamMask = math.clamp(tonumber(sample and sample.FoamMask) or 0, 0, 1)
+		local sideCrest = math.clamp(sideBreaking + sideFoamMask * 0.8, 0, 1)
+		local sideVel = velocity + angular:Cross(sidePos - rootPos)
+		local sideRel = sideVel - waterVel
+		local sideThrough = math.sqrt(sideRel.X * sideRel.X + sideRel.Z * sideRel.Z)
+		local sideDrift = sideRel:Dot(right)
+		local sideImpact = math.max(0, -sideRel:Dot(normal))
+		local immersion
+		if sign < 0 then
+			immersion = math.max(0, roll * 1.5) + math.max(0, -sideDrift * 0.14)
+		else
+			immersion = math.max(0, -roll * 1.5) + math.max(0, sideDrift * 0.14)
+		end
+		immersion = math.clamp(immersion + sideImpact * 0.10 + sideCrest * 0.30 + math.clamp(sideThrough / 24, 0, 1) * 0.25, 0, 1)
+		local drive = math.clamp(0.2 * intensity + immersion * (0.35 + 0.65 * math.max(intensity, sideCrest)), 0, 1)
+		local visible = drive > 0.04 or self.splashTimer > 0
+		local alpha = if visible then math.clamp(0.9 - 0.55 * drive - 0.15 * splash, 0.18, 1) else 1
+		local length = 12 + 9 * intensity + 4 * sideCrest
 		local cf = self:_conform(Vector3.new(sidePos.X, h + 0.16, sidePos.Z), fwd, normal)
 		local part = entry.part
 		pcall(function()
@@ -486,6 +644,23 @@ function ShipWakeController:_update(dt)
 			part.Size = Vector3.new(2.4, 0.12, length)
 			part.Transparency = alpha
 		end)
+		local emitter = entry.emitter
+		if emitter ~= nil then
+			local emitOn = immersion > 0.22 and (sideThrough > 1.2 or sideCrest > 0.35 or self.splashTimer > 0)
+			if emitOn then
+				local rate = SIDE_EMITTER_MAX_RATE * immersion
+				pcall(function()
+					emitter.Rate = rate
+					emitter.Speed = NumberRange.new(6 + 6 * immersion, 13 + 8 * immersion)
+					emitter.Enabled = true
+				end)
+			elseif emitter.Enabled then
+				pcall(function()
+					emitter.Enabled = false
+					emitter.Rate = 0
+				end)
+			end
+		end
 	end
 end
 
@@ -526,6 +701,7 @@ function ShipWakeController:stop()
 	self.splashTimer = 0
 	self.washTimer = 0
 	self.splashStrength = 0
+	self._impactCooldown = 0
 end
 
 return ShipWakeController

@@ -15,6 +15,10 @@
 	    restore everything on untag/removal/destroy.
 	  * A tag may sit on an emitter itself or on a container (Model/Folder/BasePart);
 	    containers register their descendant emitters/beams/trails.
+	  * Tagged containers listen to DescendantAdded/DescendantRemoving so effects
+	    added later are tracked and effects that leave/destroy are restored and
+	    unregistered immediately. All listeners are disconnected on
+	    unregister/stop/destroy.
 
 	Usage:
 		local Culler = require(ReplicatedStorage.OceanShared.DecorativeVfxCuller)
@@ -46,7 +50,16 @@ DecorativeVfxCuller.Tag = TAG
 DecorativeVfxCuller.DEFAULTS = DEFAULTS
 
 local function isEffect(instance: Instance): boolean
-	return EFFECT_CLASSES[instance.ClassName] == true
+	return instance ~= nil and EFFECT_CLASSES[instance.ClassName] == true
+end
+
+local function isContainer(instance: Instance): boolean
+	return instance ~= nil and (
+		instance:IsA("Folder")
+		or instance:IsA("Model")
+		or instance:IsA("BasePart")
+		or instance:IsA("Attachment")
+	)
 end
 
 local function effectPosition(effect: Instance): Vector3?
@@ -98,7 +111,9 @@ function DecorativeVfxCuller.new(options: any?)
 
 	self._registered = {} -- [Instance] = originalEnabled:boolean
 	self._culled = {} -- [Instance] = true while disabled by this manager
-	self._taggedRoots = {} -- [Instance] = true
+	self._owners = {} -- [Instance] = { [ownerKey] = true } tagged root/effect owners
+	self._taggedRoots = {} -- [Instance] = { effects = { [Instance] = true }, connections = { RBXScriptConnection } }
+	self._direct = {} -- [Instance] = { conn = RBXScriptConnection? } directly tagged emitter
 	self._connections = {}
 	self._timer = 0
 	self._running = false
@@ -111,35 +126,164 @@ function DecorativeVfxCuller.new(options: any?)
 	return self
 end
 
-function DecorativeVfxCuller:_registerEffect(effect: Instance, originalEnabled: boolean?): ()
+function DecorativeVfxCuller:_registerEffect(effect: Instance, owner: Instance): ()
 	if self._destroyed or not isEffect(effect) then
 		return
 	end
-	if self._registered[effect] == nil then
-		local enabled = originalEnabled
-		if enabled == nil then
-			local ok, value = pcall(function()
-				return (effect :: any).Enabled
-			end)
-			enabled = if ok and type(value) == "boolean" then value else true
-		end
-		self._registered[effect] = enabled == true
+	local owners = self._owners[effect]
+	if owners == nil then
+		local ok, value = pcall(function()
+			return (effect :: any).Enabled
+		end)
+		local enabled = if ok and type(value) == "boolean" then value else true
+		self._registered[effect] = enabled
 		self._culled[effect] = false
+		owners = {}
+		self._owners[effect] = owners
+	end
+	owners[owner] = true
+end
+
+function DecorativeVfxCuller:_unregisterEffect(effect: Instance, owner: Instance?): ()
+	local owners = self._owners[effect]
+	if owners == nil then
+		return
+	end
+	if owner ~= nil then
+		owners[owner] = nil
+		if next(owners) ~= nil then
+			return
+		end
+	end
+	if self._culled[effect] == true then
+		local original = self._registered[effect]
+		if original ~= nil then
+			pcall(function()
+				(effect :: any).Enabled = original
+			end)
+		end
+	end
+	self._owners[effect] = nil
+	self._registered[effect] = nil
+	self._culled[effect] = nil
+	-- Force-release: drop stale container references too.
+	for _, entry in pairs(self._taggedRoots) do
+		entry.effects[effect] = nil
 	end
 end
 
-function DecorativeVfxCuller:_unregisterEffect(effect: Instance): ()
-	local original = self._registered[effect]
-	if original == nil then
+function DecorativeVfxCuller:_rootTrackEffect(root: Instance, entry: any, effect: Instance): ()
+	if self._destroyed or not isEffect(effect) then
 		return
 	end
-	if self._culled[effect] == true then
-		pcall(function()
-			(effect :: any).Enabled = original
-		end)
+	entry.effects[effect] = true
+	self:_registerEffect(effect, root)
+end
+
+function DecorativeVfxCuller:_attachRoot(root: Instance): ()
+	if self._destroyed or self._taggedRoots[root] ~= nil then
+		return
 	end
-	self._registered[effect] = nil
-	self._culled[effect] = nil
+	local entry = {
+		effects = {},
+		connections = {},
+	}
+	self._taggedRoots[root] = entry
+
+	for _, desc in ipairs(root:GetDescendants()) do
+		if isEffect(desc) then
+			self:_rootTrackEffect(root, entry, desc)
+		end
+	end
+
+	table.insert(entry.connections, root.DescendantAdded:Connect(function(desc: Instance)
+		self:_onDescendantAdded(root, desc)
+	end))
+	table.insert(entry.connections, root.DescendantRemoving:Connect(function(desc: Instance)
+		self:_onDescendantRemoving(root, desc)
+	end))
+	table.insert(entry.connections, root.AncestryChanged:Connect(function()
+		if self._destroyed then
+			return
+		end
+		-- Root destroyed or detached: disconnect listeners and restore effects.
+		if root.Parent == nil then
+			self:unregister(root)
+		end
+	end))
+end
+
+function DecorativeVfxCuller:_detachRoot(root: Instance): any?
+	local entry = self._taggedRoots[root]
+	if entry == nil then
+		return nil
+	end
+	self._taggedRoots[root] = nil
+	for _, conn in ipairs(entry.connections) do
+		conn:Disconnect()
+	end
+	table.clear(entry.connections)
+	for effect in pairs(entry.effects) do
+		self:_unregisterEffect(effect, root)
+	end
+	table.clear(entry.effects)
+	return entry
+end
+
+function DecorativeVfxCuller:_onDescendantAdded(root: Instance, desc: Instance): ()
+	local entry = self._taggedRoots[root]
+	if entry == nil or self._destroyed then
+		return
+	end
+	if isEffect(desc) then
+		if not entry.effects[desc] then
+			self:_rootTrackEffect(root, entry, desc)
+		end
+		return
+	end
+	if isContainer(desc) then
+		-- DescendantAdded also fires for the container's children; the owner
+		-- map makes duplicate registration harmless.
+		for _, sub in ipairs(desc:GetDescendants()) do
+			if isEffect(sub) and not entry.effects[sub] then
+				self:_rootTrackEffect(root, entry, sub)
+			end
+		end
+	end
+end
+
+function DecorativeVfxCuller:_onDescendantRemoving(root: Instance, desc: Instance): ()
+	local entry = self._taggedRoots[root]
+	if entry == nil or self._destroyed then
+		return
+	end
+	if isEffect(desc) then
+		if entry.effects[desc] then
+			entry.effects[desc] = nil
+			self:_unregisterEffect(desc, root)
+		end
+		return
+	end
+	if not isContainer(desc) then
+		return
+	end
+	-- A container (Model/Folder/BasePart/Attachment) left the tagged root:
+	-- release every effect under it that this root owns.
+	local stale: { Instance }? = nil
+	for effect in pairs(entry.effects) do
+		if effect == desc or desc:IsAncestorOf(effect) then
+			if stale == nil then
+				stale = {}
+			end
+			table.insert(stale, effect)
+		end
+	end
+	if stale ~= nil then
+		for _, effect in ipairs(stale) do
+			entry.effects[effect] = nil
+			self:_unregisterEffect(effect, root)
+		end
+	end
 end
 
 function DecorativeVfxCuller:register(instance: Instance): ()
@@ -147,17 +291,26 @@ function DecorativeVfxCuller:register(instance: Instance): ()
 		return
 	end
 	if isEffect(instance) then
-		self:_registerEffect(instance)
+		if self._direct[instance] ~= nil then
+			return
+		end
+		local entry = {}
+		self._direct[instance] = entry
+		self:_registerEffect(instance, instance)
+		entry.conn = instance.AncestryChanged:Connect(function()
+			if self._destroyed then
+				return
+			end
+			if instance.Parent == nil then
+				self:unregister(instance)
+			end
+		end)
 		return
 	end
-	-- Container tag: register descendant optional emitters/beams/trails.
-	if instance:IsA("Folder") or instance:IsA("Model") or instance:IsA("BasePart") or instance:IsA("Attachment") then
-		self._taggedRoots[instance] = true
-		for _, desc in ipairs(instance:GetDescendants()) do
-			if isEffect(desc) then
-				self:_registerEffect(desc)
-			end
-		end
+	-- Container tag: register descendant optional emitters/beams/trails and
+	-- track future descendants.
+	if isContainer(instance) then
+		self:_attachRoot(instance)
 	end
 end
 
@@ -166,15 +319,59 @@ function DecorativeVfxCuller:unregister(instance: Instance): ()
 		return
 	end
 	if isEffect(instance) then
-		self:_unregisterEffect(instance)
+		local direct = self._direct[instance]
+		if direct ~= nil then
+			if direct.conn ~= nil then
+				direct.conn:Disconnect()
+				direct.conn = nil
+			end
+			self._direct[instance] = nil
+			self:_unregisterEffect(instance, instance)
+			return
+		end
+		-- Explicit unregister of a container-owned effect releases all owners.
+		self:_unregisterEffect(instance, nil)
 		return
 	end
-	self._taggedRoots[instance] = nil
-	for _, desc in ipairs(instance:GetDescendants()) do
-		if isEffect(desc) then
-			self:_unregisterEffect(desc)
+	-- Container: disconnect listeners and release every effect it owned.
+	self:_detachRoot(instance)
+end
+
+function DecorativeVfxCuller:_releaseAll(): ()
+	-- Disconnect every per-root / direct listener.
+	local roots: { Instance } = {}
+	for root in pairs(self._taggedRoots) do
+		table.insert(roots, root)
+	end
+	for _, root in ipairs(roots) do
+		self:_detachRoot(root)
+	end
+	table.clear(self._taggedRoots)
+	local directEffects: { Instance } = {}
+	for effect in pairs(self._direct) do
+		table.insert(directEffects, effect)
+	end
+	for _, effect in ipairs(directEffects) do
+		local entry = self._direct[effect]
+		if entry ~= nil and entry.conn ~= nil then
+			entry.conn:Disconnect()
+			entry.conn = nil
+		end
+		self._direct[effect] = nil
+	end
+	table.clear(self._direct)
+	-- Restore every managed effect to its original Enabled state.
+	for effect, originalEnabled in pairs(self._registered) do
+		if self._culled[effect] == true then
+			pcall(function()
+				(effect :: any).Enabled = originalEnabled
+			end)
 		end
 	end
+	table.clear(self._registered)
+	table.clear(self._culled)
+	table.clear(self._owners)
+	self._disabledCount = 0
 end
 
 function DecorativeVfxCuller:_onTagAdded(instance: Instance): ()
@@ -200,11 +397,24 @@ function DecorativeVfxCuller:update(force: boolean?): ()
 	local camPos = camera.CFrame.Position
 	local started = os.clock()
 	local disabled = 0
+	local dead: { Instance }? = nil
 
 	for effect, originalEnabled in pairs(self._registered) do
 		if not effect:IsDescendantOf(Workspace) then
-			self._registered[effect] = nil
-			self._culled[effect] = nil
+			if effect.Parent == nil then
+				-- Destroyed/detached emitter: release every owner (restores if culled).
+				if dead == nil then
+					dead = {}
+				end
+				table.insert(dead, effect)
+			elseif self._culled[effect] == true then
+				-- Reparented outside Workspace: hold the original state without
+				-- dropping the registration (container listeners manage lifecycle).
+				pcall(function()
+					(effect :: any).Enabled = originalEnabled
+				end)
+				self._culled[effect] = false
+			end
 			continue
 		end
 		local pos = effectPosition(effect)
@@ -235,6 +445,12 @@ function DecorativeVfxCuller:update(force: boolean?): ()
 		end
 		if culled then
 			disabled += 1
+		end
+	end
+
+	if dead ~= nil then
+		for _, effect in ipairs(dead) do
+			self:_unregisterEffect(effect, nil)
 		end
 	end
 
@@ -285,16 +501,8 @@ function DecorativeVfxCuller:stop(): ()
 		conn:Disconnect()
 	end
 	table.clear(self._connections)
-	-- Restore every managed effect to its original Enabled state.
-	for effect, originalEnabled in pairs(self._registered) do
-		if self._culled[effect] == true then
-			pcall(function()
-				(effect :: any).Enabled = originalEnabled
-			end)
-		end
-		self._culled[effect] = false
-	end
-	self._disabledCount = 0
+	-- Disconnect per-root/direct listeners, restore and clear all tracking.
+	self:_releaseAll()
 end
 
 function DecorativeVfxCuller:destroy(): ()
@@ -305,7 +513,10 @@ function DecorativeVfxCuller:destroy(): ()
 	self._destroyed = true
 	table.clear(self._registered)
 	table.clear(self._culled)
+	table.clear(self._owners)
 	table.clear(self._taggedRoots)
+	table.clear(self._direct)
+	table.clear(self._connections)
 end
 
 function DecorativeVfxCuller:getStats(): { [string]: any }
@@ -313,9 +524,14 @@ function DecorativeVfxCuller:getStats(): { [string]: any }
 	for _ in pairs(self._registered) do
 		tracked += 1
 	end
+	local roots = 0
+	for _ in pairs(self._taggedRoots) do
+		roots += 1
+	end
 	return {
 		tracked = tracked,
 		culled = self._disabledCount,
+		roots = roots,
 		updates = self._updates,
 		lastUpdateMs = self._lastUpdateMs,
 		lastUpdateAt = self._lastUpdateAt,

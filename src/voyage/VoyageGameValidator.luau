@@ -16,7 +16,8 @@
 
 	Multiplayer validation:
 	  * TeleportData.mode == "Multiplayer", lobbyId + sessionId strings, version == 1
-	  * SourcePlaceId == LobbyPlaceId (same-place fallback allowed)
+	  * SourcePlaceId == LobbyPlaceId or MenuPlaceId (in-place invite-only lobbies launch
+	    from the Menu server; same-place fallback allowed)
 	  * MemoryStore voyage session record exists, not expired/closed, user in
 	    ExpectedUserIds, lobby + place match; atomically mark ArrivedUserIds/Active
 
@@ -268,7 +269,8 @@ end
 -- ---------------------------------------------------------------------------
 
 local function validateMultiplayerArrival(player: any, joinData: any, parsed: any): ()
-	if not isAllowedSource(joinData, Config.LobbyPlaceId) then
+	-- In-place invite-only lobbies launch from the Menu server; public lobbies launch from the Lobby place.
+	if not isAllowedSource(joinData, Config.LobbyPlaceId) and not isAllowedSource(joinData, Config.MenuPlaceId) then
 		rejectArrival(player, "This voyage cannot be joined from here.")
 		return
 	end

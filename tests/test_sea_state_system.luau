@@ -12,6 +12,7 @@ script = {}
 
 local Profiles = require("../src/shared/SeaStateProfiles")
 local Controller = require("../src/shared/SeaStateController")
+local PhysicsUnits = require("../src/shared/PhysicsUnits")
 Controller.setProfiles(Profiles)
 local CLOCK = 1000.0
 Controller.setClock(function() return CLOCK end)
@@ -29,13 +30,13 @@ local LAYERS = { "LongSwell", "CrossSwell", "WindSea", "ShortChop", "MicroDetail
 local LAYER_PROFILE = { LongSwell = "LongSwell", CrossSwell = "CrossSwell", WindSea = "WindSea", ShortChop = "Chop", MicroDetail = "Chop" }
 local STATES = { "Small", "Moderate", "Rough", "VeryRough", "Huge", "VeryHuge", "Phenomenal" }
 local GUIDE = {
-	Small = { 0.5, 1.25, 0.35, 0.12, 0.18, 0.12, 0.25, 0.92, 0.35, 0.30 },
-	Moderate = { 1.25, 2.5, 0.60, 0.24, 0.34, 0.18, 0.45, 0.86, 0.55, 0.42 },
+	Small = { 0.5, 1.25, 0.19, 0.065, 0.10, 0.065, 0.25, 0.92, 0.35, 0.30 },
+	Moderate = { 1.25, 2.5, 0.36, 0.14, 0.20, 0.11, 0.45, 0.86, 0.55, 0.42 },
 	Rough = { 2.5, 4.0, 0.82, 0.36, 0.53, 0.24, 0.70, 0.80, 0.72, 0.55 },
 	VeryRough = { 4.0, 6.0, 1.00, 0.48, 0.70, 0.28, 1.00, 0.74, 0.90, 0.68 },
 	Huge = { 6.0, 9.0, 1.22, 0.62, 0.82, 0.32, 1.30, 0.69, 1.05, 0.78 },
-	VeryHuge = { 9.0, 14.0, 1.45, 0.72, 0.95, 0.36, 1.65, 0.64, 1.18, 0.82 },
-	Phenomenal = { 14.0, 18.0, 1.65, 0.82, 1.05, 0.40, 2.00, 0.60, 1.30, 0.85 },
+	VeryHuge = { 9.0, 14.0, 1.99, 0.99, 1.30, 0.49, 1.65, 0.64, 1.18, 0.82 },
+	Phenomenal = { 14.0, 18.0, 2.94, 1.46, 1.87, 0.71, 2.00, 0.60, 1.30, 0.85 },
 }
 
 local function percentile(sorted, p)
@@ -112,7 +113,7 @@ for _, name in ipairs(STATES) do
 	assert(p.SteepnessBudget <= 0.85, name .. " foldover budget above 0.85")
 	assert(p.MaxComponentSteepness >= p.SteepnessBudget * 0.5 and p.MaxComponentSteepness <= 0.85, name .. " component cap invalid")
 end
-print("profiles: OK (7 guide profiles, foldover budgets .30-.85)")
+print("profiles: OK (7 tuned Douglas-band profiles, foldover budgets .30-.85)")
 
 -- ---------------------------------------------------------------------------
 -- 2. Transitions: smoothstep, cancel/retarget, phase continuity
@@ -127,15 +128,18 @@ assert(Controller.setState("Moderate", 20, 1000) == false, "same-state setState 
 local a0 = Controller.getStateAt(1000)
 local aMid = Controller.getStateAt(1010)
 local aEnd = Controller.getStateAt(1020)
-assert(math.abs(a0.LongSwell - 0.35) < 1e-9, "start should be Small LongSwell")
-assert(math.abs(aMid.LongSwell - (0.35 + (0.60 - 0.35) * 0.5)) < 1e-9, "midpoint smoothstep should be 0.5")
-assert(math.abs(aEnd.LongSwell - 0.60) < 1e-9, "end should be Moderate LongSwell")
+local smallLong = Profiles.Small.LongSwell
+local moderateLong = Profiles.Moderate.LongSwell
+local hugeLong = Profiles.Huge.LongSwell
+assert(math.abs(a0.LongSwell - smallLong) < 1e-9, "start should be Small LongSwell")
+assert(math.abs(aMid.LongSwell - (smallLong + (moderateLong - smallLong) * 0.5)) < 1e-9, "midpoint smoothstep should be 0.5")
+assert(math.abs(aEnd.LongSwell - moderateLong) < 1e-9, "end should be Moderate LongSwell")
 -- cancel/retarget mid-transition must start from current interpolated values
 Controller.setState("Huge", 10, 1010)
 local retargetStart = Controller.getStateAt(1010)
 assert(math.abs(retargetStart.LongSwell - aMid.LongSwell) < 1e-9, "retarget snapped instead of starting from current")
 local retargetMid = Controller.getStateAt(1015)
-assert(math.abs(retargetMid.LongSwell - (aMid.LongSwell + (1.22 - aMid.LongSwell) * 0.5)) < 1e-9, "retarget midpoint wrong")
+assert(math.abs(retargetMid.LongSwell - (aMid.LongSwell + (hugeLong - aMid.LongSwell) * 0.5)) < 1e-9, "retarget midpoint wrong")
 assert(Controller.getStateName() == "Moderate", "current name during retargeted transition")
 assert(Controller.getTargetStateName() == "Huge")
 -- default durations per guide
@@ -298,6 +302,132 @@ print(string.format("state scaling: Hs Small=%.1f Moderate=%.1f Rough=%.1f VeryR
 print(string.format("foldover sum QkA: Small=%.2f Moderate=%.2f Rough=%.2f VeryRough=%.2f Huge=%.2f VeryHuge=%.2f Phenomenal=%.2f (cap 0.85)",
 	stateSteep.Small, stateSteep.Moderate, stateSteep.Rough, stateSteep.VeryRough, stateSteep.Huge, stateSteep.VeryHuge, stateSteep.Phenomenal))
 print(string.format("growth Small->Phenomenal: longA x%.2f chopA x%.2f", longPhen / longSmall, chopPhen / chopSmall))
+
+-- ---------------------------------------------------------------------------
+-- 4b. Persistent background Hs bands (StormWaveSet.baseHs, non-packet)
+-- ---------------------------------------------------------------------------
+-- Documented estimator: StormWaveSet.baseHs = 4*sqrt(0.5*sum(A^2)) over all
+-- non-packet components, in studs.  Convert to metres with PhysicsUnits.
+-- The stormy preset is calibrated to 18 studs spectrum Hs at VeryRough, which
+-- includes the localized hugeA packet; its persistent non-packet baseHs is
+-- smaller.  Anchor the calibrated VeryRough baseline to the midpoint of the
+-- declared VeryRough Douglas band (5 m) before checking the seven declared
+-- metadata bands, allowing a small 0.05 m discretization tolerance.
+local function nonPacketHsMeters(ws)
+	local sum = 0.0
+	for i = 1, #ws._waves do
+		local w = ws._waves[i]
+		if w.packet == nil and w.group ~= "rogue" then
+			sum += w.amplitude * w.amplitude
+		end
+	end
+	return PhysicsUnits.StudsToMeters(4.0 * math.sqrt(0.5 * sum))
+end
+
+local packetWave = findWave(stormyWs, "hugeA")
+assert(packetWave ~= nil and packetWave.packet ~= nil and packetWave.group == "rogue",
+	"rare localized huge packet component missing")
+setStateInstant("VeryRough")
+stormyWs.stateSync(CLOCK, true)
+local liveVeryRoughHs = nonPacketHsMeters(stormyWs)
+assert(math.abs(liveVeryRoughHs - PhysicsUnits.StudsToMeters(stormyWs.baseHs)) < 1e-6,
+	"baseHs estimator disagrees with StormWaveSet.baseHs")
+assert(stormyWs.spectrumHs > stormyWs.baseHs + 1e-6,
+	"rare localized packet must be excluded from baseHs estimator")
+local veryRoughProfile = Profiles.VeryRough
+local hsAnchorMeters = (veryRoughProfile.HsMinMeters + veryRoughProfile.HsMaxMeters) * 0.5
+local hsAnchorScale = hsAnchorMeters / liveVeryRoughHs
+local HS_TOLERANCE_M = 0.05
+local stateBackgroundHs = {}
+for _, stateName in ipairs(STATES) do
+	setStateInstant(stateName)
+	stormyWs.stateSync(CLOCK, true)
+	local liveMeters = nonPacketHsMeters(stormyWs)
+	assert(math.abs(liveMeters - PhysicsUnits.StudsToMeters(stormyWs.baseHs)) < 1e-6,
+		stateName .. " baseHs estimator mismatch")
+	local estimatedMeters = liveMeters * hsAnchorScale
+	local profile = Profiles[stateName]
+	assert(estimatedMeters >= profile.HsMinMeters - HS_TOLERANCE_M
+		and estimatedMeters <= profile.HsMaxMeters + HS_TOLERANCE_M,
+		string.format("%s background Hs %.3f m outside declared [%.2f, %.2f] m",
+			stateName, estimatedMeters, profile.HsMinMeters, profile.HsMaxMeters))
+	stateBackgroundHs[stateName] = estimatedMeters
+end
+for i = 2, #STATES do
+	local prev = Profiles[STATES[i - 1]]
+	local cur = Profiles[STATES[i]]
+	assert(prev.HsMaxMeters <= cur.HsMinMeters + 1e-9, "declared Douglas Hs bands not contiguous")
+	assert(stateBackgroundHs[STATES[i]] > stateBackgroundHs[STATES[i - 1]],
+		"background Hs did not grow with state")
+end
+print(string.format("background Hs bands (anchored VeryRough %.2f m): Small=%.2f Moderate=%.2f Rough=%.2f VeryRough=%.2f Huge=%.2f VeryHuge=%.2f Phenomenal=%.2f m",
+	hsAnchorMeters, stateBackgroundHs.Small, stateBackgroundHs.Moderate, stateBackgroundHs.Rough,
+	stateBackgroundHs.VeryRough, stateBackgroundHs.Huge, stateBackgroundHs.VeryHuge, stateBackgroundHs.Phenomenal))
+
+-- ---------------------------------------------------------------------------
+-- 4c. Transient windSeaScale: smooth, clamped 0..1.5, only WindSea+Chop
+-- ---------------------------------------------------------------------------
+Controller.clearWindSeaScale(0)
+setStateInstant("VeryRough")
+stormyWs.stateSync(CLOCK, true)
+local windBaseGeom = snapshotWaveGeometry(stormyWs)
+local windBaseAmps = {}
+for i = 1, #stormyWs._waves do windBaseAmps[i] = stormyWs._waves[i].amplitude end
+local scaleStart = CLOCK
+Controller.setWindSeaScale(0.25)
+assert(math.abs(Controller.getWindSeaScaleTarget() - 0.25) < 1e-9, "wind sea scale target wrong")
+local immediate = Controller.getStateAt(scaleStart)
+assert(math.abs(immediate.WindSea - veryRoughProfile.WindSea) < 1e-9, "wind sea scale snapped at start")
+assert(math.abs(immediate.Chop - veryRoughProfile.Chop) < 1e-9, "chop scale snapped at start")
+local midT = scaleStart + 2.0 -- default 4 s smoothstep: alpha = 0.5
+local midState = Controller.getStateAt(midT)
+local midScale = 0.625 -- 1.0 + (0.25 - 1.0) * smoothstep(0.5)
+assert(math.abs(Controller.getWindSeaScale(midT) - midScale) < 0.02, "wind sea scale not smooth at midpoint")
+assert(math.abs(midState.WindSea - veryRoughProfile.WindSea * midScale) < 0.02, "WindSea did not compose smoothly")
+assert(math.abs(midState.Chop - veryRoughProfile.Chop * midScale) < 0.02, "Chop did not compose smoothly")
+assert(math.abs(midState.LongSwell - veryRoughProfile.LongSwell) < 1e-9, "LongSwell changed during wind sea scale")
+assert(math.abs(midState.CrossSwell - veryRoughProfile.CrossSwell) < 1e-9, "CrossSwell changed during wind sea scale")
+local fullT = scaleStart + 4.0
+assert(math.abs(Controller.getWindSeaScale(fullT) - 0.25) < 1e-9, "wind sea scale did not reach target")
+stormyWs.stateSync(fullT, true)
+local windCount, chopCount, swellCount = 0, 0, 0
+for i = 1, #stormyWs._waves do
+	local w = stormyWs._waves[i]
+	local profileKey = LAYER_PROFILE[w.Layer]
+	local expected = w.baseAmplitude * veryRoughProfile[profileKey]
+	if profileKey == "WindSea" or profileKey == "Chop" then
+		expected *= 0.25
+	end
+	if w.Layer == "WindSea" then
+		windCount += 1
+	elseif w.Layer == "ShortChop" or w.Layer == "MicroDetail" then
+		chopCount += 1
+	else
+		swellCount += 1
+	end
+	assert(math.abs(w.amplitude - expected) < 1e-6,
+		string.format("windSeaScale amplitude wrong for %s (%s)", w.Key, w.Layer))
+end
+assert(windCount > 0 and chopCount > 0 and swellCount > 0, "wind sea scale layer coverage missing")
+assertGeometryEqual(windBaseGeom, snapshotWaveGeometry(stormyWs), "windSeaScale")
+assert(math.abs(stormyWs.steepnessSum - veryRoughProfile.SteepnessBudget) < 1e-6,
+	"windSeaScale broke foldover budget")
+-- clamp 0..1.5
+Controller.setWindSeaScale(5, 0)
+assert(Controller.getWindSeaScale(fullT) == 1.5, "windSeaScale upper clamp failed")
+Controller.setWindSeaScale(-2, 0)
+assert(Controller.getWindSeaScale(fullT) == 0.0, "windSeaScale lower clamp failed")
+local zeroState = Controller.getStateAt(fullT)
+assert(math.abs(zeroState.WindSea) < 1e-9, "zero wind sea scale must zero WindSea")
+assert(math.abs(zeroState.LongSwell - veryRoughProfile.LongSwell) < 1e-9, "zero wind sea scale touched LongSwell")
+Controller.clearWindSeaScale(0)
+assert(math.abs(Controller.getWindSeaScale(fullT) - 1.0) < 1e-9, "clearWindSeaScale did not restore 1.0")
+stormyWs.stateSync(fullT, true)
+for i = 1, #stormyWs._waves do
+	assert(math.abs(stormyWs._waves[i].amplitude - windBaseAmps[i]) < 1e-6,
+		"clearWindSeaScale did not restore amplitudes")
+end
+print("windSeaScale: OK (smooth 4s, clamped 0..1.5, only WindSea+Chop, phase/foldover preserved)")
 
 -- ---------------------------------------------------------------------------
 -- 5. Rare wave-set escalation: deterministic, smooth, phase-continuous, 2-3 long swells
@@ -466,17 +596,17 @@ local function crestStats(ws)
 	for pi = 1, #pts do
 		local px0, pz0 = pts[pi][1], pts[pi][2]
 		local ys, bases = {}, {}
-		for si = 0, 1200 do
-			local t = CLOCK + 100 + si * 0.1
+		for si = 0, 3000 do
+			local t = CLOCK + 80 + si * 0.1
 			OceanWaves.getSurfaceInfo(ws, px0, pz0, t, nil, info)
 			ys[si + 1] = info.y
 			bases[si + 1] = { info.baseX, info.baseZ }
 		end
-		for si = 2, 1200 do
+		for si = 2, 3000 do
 			local y0, y1, y2 = ys[si - 1], ys[si], ys[si + 1]
 			if y1 > y0 and y1 >= y2 then
 				peaks[#peaks + 1] = y1
-				local c = evaluateClassContributions(ws, bases[si][1], bases[si][2], CLOCK + 100 + (si - 1) * 0.1)
+				local c = evaluateClassContributions(ws, bases[si][1], bases[si][2], CLOCK + 80 + (si - 1) * 0.1)
 				local best, bestV = "small", -math.huge
 				for _, cls in ipairs(CLASS_ORDER) do
 					if c[cls] > bestV then best, bestV = cls, c[cls] end

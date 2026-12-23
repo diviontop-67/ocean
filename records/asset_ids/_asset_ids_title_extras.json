@@ -1,0 +1,31 @@
+{
+  "note": "Title-menu extras: user-supplied lighthouse.glb and hut.glb (uploaded as Model assets) plus optimized PBR maps extracted from those GLBs. The second pier reuses MenuPierModel (woodenpiertitlemenu.zip, asset 114067308603493); no new pier asset was uploaded.",
+  "models": {
+    "MenuLighthouseModel": {
+      "assetId": 92082142204239,
+      "source": "lighthouse.glb",
+      "displayName": "TempestTide_MenuLighthouse"
+    },
+    "MenuHutModel": {
+      "assetId": 105361968336783,
+      "source": "hut.glb",
+      "displayName": "TempestTide_MenuHut"
+    }
+  },
+  "textures": {
+    "lighthouse_color": 119971537620001,
+    "lighthouse_normal": 75227378337662,
+    "lighthouse_roughness": 107349958155743,
+    "lighthouse_metallic": 113811778631860,
+    "hut_color": 98066771135925,
+    "hut_normal": 109311989808942
+  },
+  "files": {
+    "lighthouse_color": "assets/models/title_extras/lighthouse_lighthouse_basecolor_jpg_1024.jpg",
+    "lighthouse_normal": "assets/models/title_extras/lighthouse_lighthouse_normal_jpg_512.jpg",
+    "lighthouse_roughness": "assets/models/title_extras/lighthouse_roughness_512.jpg",
+    "lighthouse_metallic": "assets/models/title_extras/lighthouse_metallic_512.jpg",
+    "hut_color": "assets/models/title_extras/hut_hut_basecolor_jpg_1024.jpg",
+    "hut_normal": "assets/models/title_extras/hut_hut_normal_png_512.jpg"
+  }
+}

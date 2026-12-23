@@ -223,6 +223,7 @@ function StormFoley.new(options)
 	self.IndoorFactor = 0
 	self.ManualIndoor = nil
 	self.RoomName = nil
+	self.Zone = nil
 	self.Duck = 0
 	self.Gust = 0.5
 	self.ListenerPos = nil
@@ -262,6 +263,8 @@ function StormFoley.new(options)
 	self._lastSlope = 0
 	self._indoorApplied = -1
 	self._indoorRoomApplied = nil
+	self._lastPlayAt = {}
+	self._lastWaterAt = 0
 	self._hasPresetRemote = false
 	self._hasFader = false
 	self._hasEq = false
@@ -766,7 +769,9 @@ function StormFoley:setListenerPosition(pos)
 end
 
 -- indoors: true / false / 0..1 factor / nil (clear manual override -> attributes)
-function StormFoley:setEnvironment(indoors, roomName)
+-- zone: optional zone/room name ("cave", "tunnel", "cabin", ...). Zone names
+-- containing cave/tunnel add extra high/mid cut whenever indoor > 0.
+function StormFoley:setEnvironment(indoors, zone)
 	if indoors == nil then
 		self.ManualIndoor = nil
 	elseif type(indoors) == "boolean" then
@@ -776,13 +781,16 @@ function StormFoley:setEnvironment(indoors, roomName)
 	else
 		return self
 	end
-	if roomName ~= nil then
-		self.RoomName = tostring(roomName)
+	if zone ~= nil then
+		self.RoomName = tostring(zone)
+		self.Zone = string.lower(self.RoomName)
 	elseif indoors == false then
 		self.RoomName = nil
+		self.Zone = nil
 	end
 	if self.Supported then
 		self:_applyIndoor(false)
+		self:_publishDebug()
 	end
 	return self
 end
@@ -846,6 +854,7 @@ function StormFoley:getStats()
 		preset = self.PresetName,
 		indoor = self.IndoorFactor,
 		room = self.RoomName,
+		zone = self.Zone,
 		gust = self.Gust,
 		duck = self.Duck,
 		active = self._activeCount,
@@ -1008,6 +1017,20 @@ function StormFoley:_applyIndoor(force)
 	local low = (cfg.LowGainDb or 0) * f
 	local mid = (cfg.MidGainDb or -7) * f
 	local high = (cfg.HighGainDb or -24) * f
+	local zone = self.Zone or (if self.RoomName ~= nil then string.lower(self.RoomName) else "")
+	if zone ~= "" and f > 0 then
+		if string.find(zone, "cave") ~= nil or string.find(zone, "tunnel") ~= nil then
+			high -= 6 * f
+			mid -= 2 * f
+		elseif string.find(zone, "underwater") ~= nil or string.find(zone, "submerged") ~= nil then
+			high -= 10 * f
+			mid -= 3 * f
+			low += 2 * f
+		end
+	end
+	low = clamp(low, -24, 6)
+	mid = clamp(mid, -24, 6)
+	high = clamp(high, -36, 6)
 	for i = 1, #self._pool do
 		local slot = self._pool[i]
 		if slot.fader ~= nil then
@@ -1200,6 +1223,15 @@ function StormFoley:_updateBoat(now, dt)
 
 	if dist > (bcfg.AudibleRange or 130) then
 		bs.heeled = tilt >= (bcfg.CreakHeelTilt or 0.3)
+		return
+	end
+
+	-- ShipAudioController owns ship-local hull creaks / rigging / wake when
+	-- active (avoids duplicate wave/creak events); StormFoley keeps its
+	-- environmental rock/shore wave impacts and its physics state tracking.
+	if Workspace:GetAttribute("ShipAudioActive") == true then
+		bs.heeled = tilt >= (bcfg.CreakHeelTilt or 0.3)
+		bs.dist = dist
 		return
 	end
 
@@ -1551,6 +1583,25 @@ function StormFoley:_play(catName, x, y, z, gainScale, pitchScale)
 		return false
 	end
 
+	-- Duplicate guard: never stack two wave/water impacts or two creak/rigging
+	-- samples from adjacent sites/ticks (StormAudio / ShipAudio own the beds).
+	local playNow = os.clock()
+	local isWater = catName == "waveImpact" or catName == "rockImpact"
+	if isWater and playNow - (self._lastWaterAt or 0) < 0.18 then
+		self._stats.rejected += 1
+		return false
+	end
+	local dupWindow = if catName == "hullCreak" then 0.30 elseif catName == "rigging" then 0.28 elseif isWater then 0.20 else 0
+	local lastPlay = self._lastPlayAt[catName]
+	if dupWindow > 0 and lastPlay ~= nil and playNow - lastPlay < dupWindow then
+		self._stats.rejected += 1
+		return false
+	end
+	self._lastPlayAt[catName] = playNow
+	if isWater then
+		self._lastWaterAt = playNow
+	end
+
 	local rng = self._rand
 	local vol = (cat.volume or 1) * (preset.gain or 1) * asset.gain
 	if usedFallback then
@@ -1658,6 +1709,7 @@ function StormFoley:_publishDebug()
 		dbg:SetAttribute("FoleyMissing", self._stats.missing)
 		dbg:SetAttribute("FoleyPreset", self.PresetName)
 		dbg:SetAttribute("FoleyIndoor", round2(self.IndoorFactor))
+		dbg:SetAttribute("FoleyZone", if type(self.RoomName) == "string" then self.RoomName else "")
 		dbg:SetAttribute("FoleyGust", round2(self.Gust))
 		dbg:SetAttribute("FoleyDuck", round2(self.Duck))
 		dbg:SetAttribute("FoleyCrest", math.floor((self._lastCrest or 0) * 10 + 0.5) / 10)

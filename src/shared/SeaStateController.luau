@@ -16,6 +16,10 @@ API:
   SeaStateController.clearRareSet()
   SeaStateController.setEscalationConfig(opts)
   SeaStateController.getEscalationConfig()
+  SeaStateController.setWindSeaScale(scale, duration?)  -- transient 0..1.5 WindSea+Chop scale
+  SeaStateController.clearWindSeaScale(duration?)       -- smooth back to 1.0
+  SeaStateController.getWindSeaScale(now?)              -- pure effective scale at time
+  SeaStateController.getWindSeaScaleTarget()
   SeaStateController.setClock(fn)           -- deterministic tests
   SeaStateController.setProfiles(table)     -- Lune / explicit injection
   SeaStateController.defaultDuration(from, to)
@@ -24,6 +28,9 @@ State transitions are anchored to a shared-clock timestamp (quantised to
 0.05 s) and interpolated analytically, so server and clients evaluating the
 same shared time get identical multipliers.  Component phases/wavelengths
 never change here; only layer amplitudes/foam/steepness multipliers move.
+The transient wind-sea scale multiplies only the WindSea and Chop profile
+values (long/cross swell amplitudes and all phases stay untouched) and
+composes multiplicatively with the active state transition.
 ]]
 
 local SeaStateController = {}
@@ -360,6 +367,92 @@ function SeaStateController.getEscalationConfig()
 end
 
 -- ---------------------------------------------------------------------------
+-- Transient wind-sea scale (eerie calm): multiplies ONLY WindSea + Chop.
+-- Starts smoothly from the current effective scale so repeated calls and
+-- mid-transition retargets never jump; phases are untouched because the
+-- wave set only consumes layer multipliers.
+-- ---------------------------------------------------------------------------
+local WIND_SEA_SCALE_MIN = 0.0
+local WIND_SEA_SCALE_MAX = 1.5
+local WIND_SEA_SCALE_DEFAULT_DURATION = 4.0
+
+local windSeaScaleFrom = 1.0
+local windSeaScaleTo = 1.0
+local windSeaScaleTarget = 1.0
+local windSeaScaleStartTime = 0.0
+local windSeaScaleDuration = 0.0
+
+local function clampWindSeaScale(scale)
+	if type(scale) ~= "number" or scale ~= scale then
+		return nil
+	end
+	return math.clamp(scale, WIND_SEA_SCALE_MIN, WIND_SEA_SCALE_MAX)
+end
+
+local function windSeaScaleAt(t)
+	if windSeaScaleDuration <= 1.0e-6 then
+		return windSeaScaleTo
+	end
+	local alpha = smoothstep((t - windSeaScaleStartTime) / windSeaScaleDuration)
+	return windSeaScaleFrom + (windSeaScaleTo - windSeaScaleFrom) * alpha
+end
+
+local function applyWindSeaScale(values, t)
+	local scale = windSeaScaleAt(t)
+	if scale ~= 1.0 then
+		local wind = tonumber(values.WindSea)
+		local chop = tonumber(values.Chop)
+		if wind ~= nil then
+			values.WindSea = math.max(wind * scale, 0.0)
+		end
+		if chop ~= nil then
+			values.Chop = math.max(chop * scale, 0.0)
+		end
+	end
+	return scale
+end
+
+local function resetWindSeaScale()
+	windSeaScaleFrom = 1.0
+	windSeaScaleTo = 1.0
+	windSeaScaleTarget = 1.0
+	windSeaScaleStartTime = 0.0
+	windSeaScaleDuration = 0.0
+end
+
+function SeaStateController.setWindSeaScale(scale, duration)
+	local clamped = clampWindSeaScale(scale)
+	if clamped == nil then
+		return windSeaScaleTarget
+	end
+	local now = quantize(resolveClock())
+	local from = windSeaScaleAt(now)
+	local dur = tonumber(duration)
+	if dur == nil or dur ~= dur then
+		dur = WIND_SEA_SCALE_DEFAULT_DURATION
+	end
+	dur = math.max(dur, 0.0)
+	windSeaScaleFrom = from
+	windSeaScaleTo = clamped
+	windSeaScaleTarget = clamped
+	windSeaScaleStartTime = now
+	windSeaScaleDuration = dur
+	return clamped
+end
+
+function SeaStateController.clearWindSeaScale(duration)
+	return SeaStateController.setWindSeaScale(1.0, duration)
+end
+
+function SeaStateController.getWindSeaScale(now)
+	return windSeaScaleAt(quantize(now or resolveClock()))
+end
+
+function SeaStateController.getWindSeaScaleTarget()
+	return windSeaScaleTarget
+end
+
+-- ---------------------------------------------------------------------------
 -- Transition state
 -- ---------------------------------------------------------------------------
 local current = nil
@@ -462,6 +555,7 @@ end
 function SeaStateController.update(now)
 	local t = quantize(now or resolveClock())
 	local values, alpha = transitionValuesAt(t)
+	local windSeaScale = applyWindSeaScale(values, t)
 	if alpha >= 1.0 and transitioning then
 		currentName = targetName
 		transitioning = false
@@ -481,6 +575,7 @@ function SeaStateController.update(now)
 	out.HsMaxMeters = profile.HsMaxMeters
 	out.StateName = currentName
 	out.TargetState = targetName
+	out.WindSeaScale = windSeaScale
 	out.RareStrength = rare.strength
 	out.RareActive = rare.active
 	out.RareBoost = rare.boost
@@ -507,6 +602,7 @@ end
 function SeaStateController.getStateAt(now)
 	local t = quantize(now or resolveClock())
 	local values, alpha = transitionValuesAt(t)
+	local windSeaScale = applyWindSeaScale(values, t)
 	if alpha >= 1.0 and transitioning then
 		-- pure read: report the completed target name
 	end
@@ -524,6 +620,7 @@ function SeaStateController.getStateAt(now)
 	out.Transitioning = transitioning and alpha < 1.0
 	out.TransitionAlpha = alpha
 	out.TransitionDuration = transitionDuration
+	out.WindSeaScale = windSeaScale
 	out.RareStrength = rare.strength
 	out.RareActive = rare.active
 	out.RareBoost = rare.boost
@@ -546,6 +643,8 @@ function SeaStateController.getTransitionInfo()
 		startTime = transitionStartTime,
 		alpha = alpha,
 		elapsed = math.max(0, t - transitionStartTime),
+		windSeaScale = windSeaScaleAt(t),
+		windSeaScaleTarget = windSeaScaleTarget,
 		rareActive = lastRareActive,
 		rareStrength = lastRareStrength,
 		rareSource = lastRareSource,
@@ -562,6 +661,7 @@ function SeaStateController.setProfiles(table_)
 		error("SeaStateController.setProfiles expects a table")
 	end
 	Profiles = table_
+	resetWindSeaScale()
 	local p = Profiles[DEFAULT_STATE] or Profiles.VeryRough
 	if p ~= nil then
 		current = copyProfile(p)

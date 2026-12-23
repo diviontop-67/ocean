@@ -341,7 +341,7 @@ local function constructSpectrum(waveSet, config, presetName)
 		return v
 	end
 
-	local windAngle = tonumber(config.WindDirection) or 0.47
+	local windAngle = tonumber(config.WindDirection) or (math.pi * 0.5)
 	local targetHs = math.max(tonumber(presetCfg.targetHs) or tonumber(spectrum.TargetHs) or 18.0, 0.01)
 	local timeScale = math.max(tonumber(presetCfg.timeScale) or tonumber(config.TimeScale) or 1.0, 0.05)
 	local peakWavelength = math.max(tonumber(spectrum.PeakWavelength) or 85.0, 1.0)
@@ -450,7 +450,7 @@ local function constructSpectrum(waveSet, config, presetName)
 		}
 		if isPacket then
 			local env = if type(def.Envelope) == "table" then def.Envelope else envelopeCfg
-			local gs = (omega / (2.0 * k)) * (tonumber(env.groupSpeedScale) or 1.70)
+			local gs = (omega / (2.0 * k)) * (tonumber(env.groupSpeedScale) or 1.0)
 			local wrapLen = math.max(tonumber(env.wrapLength) or 3200.0, 1.0)
 			local realPeriod = wrapLen / math.max(gs * timeScale, 0.01)
 			local tRef = math.floor(now / realPeriod) * realPeriod

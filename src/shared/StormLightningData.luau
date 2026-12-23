@@ -12,9 +12,9 @@
 	  server-authored lightning polyline (BoltPoints) to the listener.
 
 	Event types:
-	  InternalCloudFlash   most common; sheet flash inside the storm canopy
-	  DistantCloudToCloud  some; high horizontal discharge between cloud towers
-	  RareNearbyStrike     very rare hero bolt (<= 3/min); cloud-to-sea path,
+	  InternalCloudFlash   in-cloud sheet flash; minority in storm
+	  DistantCloudToCloud  horizontal discharge between cloud towers
+	  RareNearbyStrike     cloud-to-sea hero bolt (now the storm majority);
 	                       rendered by StormLightningClient with pooled beams
 
 	No services are touched here; StormLightningServer owns authority and
@@ -47,7 +47,7 @@ export type PresetSpec = {
 	weights: { InternalCloudFlash: number, DistantCloudToCloud: number, RareNearbyStrike: number },
 	intensityMin: number,
 	intensityMax: number,
-	rarePerMinuteCap: number, -- sliding 60 s cap for hero bolts
+	rarePerMinuteCap: number, -- sliding 60 s cap for sea strikes; 0 = unlimited
 	rareMinSpacing: number, -- seconds between hero bolts
 }
 
@@ -78,7 +78,7 @@ export type LightningEventPayload = {
 	BoltPoints: { Vector3 }?, -- main polyline (2..MAX_BOLT_POINTS vertices)
 	WidthProfile: { number }?, -- per-vertex core width multipliers (0.25..1.9)
 	Branches: { BranchPayload }?, -- 3 level-1 forks + optional level-2 terminal fork (up to MAX_BOLT_BRANCHES)
-	Visible: boolean, -- true only for nearby hero strikes
+	Visible: boolean, -- true for rendered bolts (cloud-to-sea or cloud-to-cloud)
 }
 
 -- ---------------------------------------------------------------------------
@@ -161,19 +161,19 @@ StormLightningData.PRESETS = {
 		rareMinSpacing = 30,
 	},
 	storm = {
-		gapMin = 3.0,
-		gapMax = 8.5,
-		clusterChance = 0.42,
+		gapMin = 8.0,
+		gapMax = 16.0,
+		clusterChance = 0.34,
 		clusterGapMin = 0.9,
 		clusterGapMax = 2.5,
-		-- Storm event mix (stormy preset): 75% InternalCloudFlash (dominant,
-		-- cloud-only sky flash), 18% DistantCloudToCloud, 7% RareNearbyStrike.
-		-- Rare bolts stay capped at <= 3 per rolling minute.
-		weights = { InternalCloudFlash = 0.75, DistantCloudToCloud = 0.18, RareNearbyStrike = 0.07 },
+		-- Storm event mix: 50% cloud-to-sea bolts (regular, visible strikes),
+		-- 24% distant cloud-to-cloud and 26% internal cloud flashes. Gaps are
+		-- 8-16 s so visible ground strikes feel special, never a strobe.
+		weights = { InternalCloudFlash = 0.26, DistantCloudToCloud = 0.24, RareNearbyStrike = 0.50 },
 		intensityMin = 0.72,
 		intensityMax = 1.0,
-		rarePerMinuteCap = 3,
-		rareMinSpacing = 4.5,
+		rarePerMinuteCap = 0,
+		rareMinSpacing = 1.5,
 	},
 } :: { [string]: PresetSpec }
 
@@ -182,7 +182,9 @@ StormLightningData.PRESETS = {
 StormLightningData.TYPE_DISTANCE = {
 	InternalCloudFlash = { min = 280, max = 950, yMin = 220, yMax = 380, pointsMin = 4, pointsMax = 6 },
 	DistantCloudToCloud = { min = 380, max = 1300, yMin = 240, yMax = 460, pointsMin = 5, pointsMax = 7 },
-	RareNearbyStrike = { min = 130, max = 380, yMin = 260, yMax = 430, pointsMin = 7, pointsMax = 10 },
+	-- Hero bolts start at the cloud base (y ~380-540) and descend to the sea
+	-- surface (y ~0.5) 280-680 studs from the event centre.
+	RareNearbyStrike = { min = 280, max = 680, yMin = 380, yMax = 540, pointsMin = 7, pointsMax = 10 },
 } :: { [string]: TypeDistanceSpec }
 
 StormLightningData.VALID_TYPES = {

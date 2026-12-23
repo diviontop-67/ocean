@@ -64,6 +64,39 @@ export type LobbyStatePayload = {
 	Message: string?,
 }
 
+export type InviteCandidate = {
+	UserId: number,
+	DisplayName: string,
+}
+
+export type LobbyInvitePayload = {
+	InviteId: string,
+	FromUserId: number,
+	FromDisplayName: string,
+	LobbyId: string,
+	Capacity: number,
+	MemberCount: number,
+	TimeoutSeconds: number,
+	ExpiresAt: number,
+}
+
+export type InviteResultReason = "joined" | "declined" | "expired" | "full" | "unavailable"
+
+export type InviteResultPayload = {
+	InviteId: string,
+	TargetUserId: number,
+	TargetDisplayName: string,
+	Accepted: boolean,
+	Reason: InviteResultReason,
+}
+
+export type LobbyExitedReason = "left" | "kicked" | "closed"
+
+export type LobbyExitedPayload = {
+	Reason: LobbyExitedReason,
+	Message: string,
+}
+
 export type LobbyDirectoryRecord = {
 	LobbyId: string,
 	HostUserId: number,
@@ -200,6 +233,23 @@ end
 function VoyageData.validateSessionId(value: any): string?
 	local c = getConfig()
 	return validateId(value, c.MaxSessionIdLength)
+end
+
+function VoyageData.validateInviteId(value: any): string?
+	local c = getConfig()
+	return validateId(value, c.MaxInviteIdLength or 64)
+end
+
+--- Positive integer Roblox UserId; returns nil for anything else (incl. non-integers).
+function VoyageData.validateUserId(value: any): number?
+	if not VoyageData.isFiniteNumber(value) then
+		return nil
+	end
+	local id = math.floor(value)
+	if id ~= value or id <= 0 then
+		return nil
+	end
+	return id
 end
 
 function VoyageData.isValidState(value: any): boolean
@@ -601,6 +651,121 @@ function VoyageData.buildLobbyState(fields: any, includeInviteCode: boolean?): L
 		end
 	end
 	return payload
+end
+
+-- ---------------------------------------------------------------------------
+-- Invite / kick / exit payloads (explicit allowlists, server-authoritative)
+-- ---------------------------------------------------------------------------
+
+--- LobbyInvite payload sent to an invited player. Clamps every field.
+function VoyageData.buildLobbyInvite(params: any): LobbyInvitePayload
+	local c = getConfig()
+	local source = if type(params) == "table" then params else {}
+
+	local timeout = c.InviteTimeoutSeconds or 6
+	if VoyageData.isFiniteNumber(source.TimeoutSeconds) then
+		timeout = math.clamp(math.floor(source.TimeoutSeconds), 1, 60)
+	end
+
+	local capacity = VoyageData.normalizeCapacity(source.Capacity) or c.DefaultCapacity
+	local memberCount = 0
+	if VoyageData.isFiniteNumber(source.MemberCount) then
+		memberCount = math.floor(source.MemberCount)
+	end
+	memberCount = math.clamp(memberCount, 0, capacity)
+
+	local fromUserId = VoyageData.validateUserId(source.FromUserId) or 0
+	local expiresAt = if VoyageData.isFiniteNumber(source.ExpiresAt)
+		then source.ExpiresAt
+		else VoyageData.serverNow() + timeout
+
+	return {
+		InviteId = VoyageData.validateInviteId(source.InviteId) or "",
+		FromUserId = fromUserId,
+		FromDisplayName = VoyageData.sanitizeDisplayName(source.FromDisplayName),
+		LobbyId = VoyageData.validateLobbyId(source.LobbyId) or "",
+		Capacity = capacity,
+		MemberCount = memberCount,
+		TimeoutSeconds = timeout,
+		ExpiresAt = expiresAt,
+	}
+end
+
+local INVITE_RESULT_REASONS = {
+	joined = true,
+	declined = true,
+	expired = true,
+	full = true,
+	unavailable = true,
+}
+
+--- InviteResult payload sent to the inviter when a pending invite resolves.
+function VoyageData.buildInviteResult(params: any): InviteResultPayload
+	local source = if type(params) == "table" then params else {}
+	local reason: InviteResultReason = "unavailable"
+	if type(source.Reason) == "string" and INVITE_RESULT_REASONS[source.Reason] == true then
+		reason = source.Reason
+	end
+	return {
+		InviteId = VoyageData.validateInviteId(source.InviteId) or "",
+		TargetUserId = VoyageData.validateUserId(source.TargetUserId) or 0,
+		TargetDisplayName = VoyageData.sanitizeDisplayName(source.TargetDisplayName),
+		Accepted = source.Accepted == true,
+		Reason = reason,
+	}
+end
+
+local LOBBY_EXITED_REASONS = {
+	left = true,
+	kicked = true,
+	closed = true,
+}
+
+--- LobbyExited payload sent to a player removed from a crew.
+function VoyageData.buildLobbyExited(reason: any, message: any?): LobbyExitedPayload
+	local resolved: LobbyExitedReason = "left"
+	if type(reason) == "string" and LOBBY_EXITED_REASONS[reason] == true then
+		resolved = reason
+	end
+	local text = VoyageData.truncateMessage(message)
+	if text == "" then
+		if resolved == "kicked" then
+			text = "The captain removed you from the crew."
+		elseif resolved == "closed" then
+			text = "The crew lobby was closed."
+		else
+			text = "You left the crew."
+		end
+	end
+	return {
+		Reason = resolved,
+		Message = text,
+	}
+end
+
+--- InvitePlayerList payload: [{ UserId, DisplayName }], deduped by UserId, sorted by UserId.
+function VoyageData.buildInviteCandidateList(entries: any): { InviteCandidate }
+	local result: { InviteCandidate } = {}
+	if type(entries) ~= "table" then
+		return result
+	end
+	local seen: { [number]: boolean } = {}
+	for _, entry in ipairs(entries) do
+		if type(entry) == "table" then
+			local userId = VoyageData.validateUserId(entry.UserId)
+			if userId ~= nil and not seen[userId] then
+				seen[userId] = true
+				table.insert(result, {
+					UserId = userId,
+					DisplayName = VoyageData.sanitizeDisplayName(entry.DisplayName),
+				})
+			end
+		end
+	end
+	table.sort(result, function(a, b)
+		return a.UserId < b.UserId
+	end)
+	return result
 end
 
 -- ---------------------------------------------------------------------------

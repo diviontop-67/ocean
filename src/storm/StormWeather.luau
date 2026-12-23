@@ -2,17 +2,21 @@
 --[[
 	StormWeather — client-side cosmetic storm system.
 
-	Skybox-only storm composition: the storm clouds come ONLY from the
-	seamless six-face skybox in StormSkyConfig.SkyFaces (in the Lighting Sky)
-	plus heavy Atmosphere / fog haze. No painted 3D cloud card deck and no 3D
-	cloud volumes are created; Workspace storm folders contain only rain
-	curtains (`RainCurtains/`, hidden during the dry pause) and `Weather/`
-	(rain emitters, splashes, mist, lightning, thunder). Deterministic
-	multi-stage lightning with branching bolts and sheet flashes, camera-local
-	rain with flat sea-surface splash rings and two mist layers, and smoothly
-	blended Lighting / Atmosphere / post-processing presets. Native Roblox
-	instances only: no EditableMesh, EditableImage, custom shaders, uploads, or
-	server logic are required.
+	Open-sky gradient backdrop + sparse CloudCards: the skybox in
+	StormSkyConfig.SkyFaces (in the Lighting Sky) is a clean plain StormGrey
+	gradient (no cloud images). Storm clouds come from the shared sparse
+	StormCloudDeck module: the same 6 soft V2 camera-facing cards as the title
+	menu (open centre/zenith/opposite sky), hidden until
+	Workspace.WorldRevealed == true and visible for NormalSailing. No dense
+	full-ring card deck and no 3D hero cloud volumes are ever built
+	(StormSkyConfig.HeroClouds.Enabled = false). Workspace storm folders
+	contain `CloudCards/` (sparse deck), and `Weather/` (rain emitters,
+	splashes, mist, lightning, thunder). Deterministic multi-stage lightning
+	with branching bolts and sheet flashes, camera-local rain with flat
+	sea-surface splash rings and two mist layers, and smoothly blended
+	Lighting / Atmosphere / post-processing presets. Native Roblox instances
+	only: no EditableMesh, EditableImage, custom shaders, uploads, or server
+	logic are required.
 
 	RAIN CYCLE (server-clock deterministic, seeded by `seed`):
 		wet 60-120 s (1-2 min, randomized each cycle) -> fade-out 12-18 s ->
@@ -58,7 +62,7 @@
 			--     scudRagged = "rbxassetid://...",    -- sky_scud_ragged.png (ragged fractus)
 			--     rainCurtainWide = "rbxassetid://...", -- sky_rain_curtain_wide.png (far rain shafts / cores)
 			-- },
-			-- cloudsEnabled = true,      -- false => skip the painted cloud card deck
+			-- cloudsEnabled = false,     -- legacy dense ring deck option (retired; ignored)
 			-- thunderClose = "",         -- optional SoundId: near thunder (<= 420 studs), delayed by distance / 1225 studs/s
 			-- thunderFar = "",           -- optional SoundId: far thunder (> 420 studs); both empty => no audio is created
 			-- onOceanHint = function(hint) print(hint.tint, hint.waveBoost) end,
@@ -73,17 +77,17 @@
 		-- storm:getStats()                    -- card counts + per-emitter Rate/Lifetime/active estimates
 
 	TEXTURE WIRING:
-		Without cloud textures the sky is still the seamless skybox + Atmosphere.
-		Without rain textures the emitters use Roblox's default sparkle squashed
-		into streaks. Without a lightningGlow / lightningCore texture the wide
-		halo beam is disabled so it can never show a hard-edged quad.
-		Cloud card keys (cloudBank/cloudPuff/cloudWisp/cloudCeiling and the
-		canopy/tower/anvil/shelf/mammatus/scud layer keys) are inert while
-		StormSkyConfig.SkyboxOnly is true; no cloud card Parts are created.
-		The rainCurtain key creates near rain curtain cards; rainCurtainWide
-		(or the built-in default) creates far rain regions and storm-wall rain
-		sources (active in skybox-only mode). Skybox faces come from
-		StormSkyConfig.SkyFaces (base + flash variants).
+		Without cloud textures the sky is still the clean gradient skybox +
+		Atmosphere. Cloud card keys (cloudBank/cloudPuff/cloudWisp/cloudCeiling
+		and the canopy/tower/anvil/shelf/mammatus/scud layer keys) default to
+		approved V2/StormGrey soft textures in StormSkyConfig.Assets; passing ""
+		disables a layer. Cloud cards are only built while
+		StormSkyConfig.SkyboxOnly is false. Without rain textures the emitters
+		use Roblox's default sparkle squashed into streaks. Without a
+		lightningGlow / lightningCore texture the wide halo beam is disabled so
+		it can never show a hard-edged quad. Skybox faces come from
+		StormSkyConfig.SkyFaces (plain gradient base = flash; lightning flashes
+		through Lighting + CloudCards + beams).
 		Optional thunderClose / thunderFar SoundIds play local delayed thunder
 		(distance / 1225 studs/s) through a small pooled Sound rig; when both are
 		empty no audio is created.
@@ -131,6 +135,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Presets = require(script.Parent.StormPresets)
+local StormCloudDeck = require(script.Parent.StormCloudDeck)
 local StormSkyConfig = require(script.Parent.StormSkyConfig)
 local StormSkyMotion = require(script.Parent.StormSkyMotion)
 type PresetName = Presets.PresetName
@@ -224,7 +229,7 @@ export type StormOptions = {
 	autoUpdate: boolean?,
 	seaLevel: number?,
 	quality: QualityName?,
-	cloudsEnabled: boolean?, -- default true; cloud card deck is never built while SkyboxOnly
+	cloudsEnabled: boolean?, -- legacy dense ring deck option (retired); sparse StormCloudDeck is always built
 	manageAtmosphere: boolean?, -- default false: StormWeatherDirector owns the single Atmosphere; true keeps legacy preset-atmosphere fallback (never touched by flashes)
 	thunderClose: string?, -- optional SoundId played for near strikes (<= 420 studs)
 	thunderFar: string?, -- optional SoundId played for far strikes (> 420 studs)
@@ -495,10 +500,10 @@ local CANVAS_CURTAIN_WIDE = Vector2.new(512, 1024) -- 1:2 far rain-curtain regio
 
 -- Storm-sky placement bands in studs from the camera. Cards are anchored,
 -- camera-following billboard parts, so these radii ARE the apparent distance.
--- Everything sits far beyond the ~200-stud playable ocean. The composition is
--- deliberately uneven: the storm wall + shelf + mammatus are massed toward
--- WALL_FOCUS_AZ (in front of the default -Z view), while LOW_GAP_AZ is a lower
--- sector where the horizon is swallowed by rain curtains and haze.
+-- Everything sits far beyond the ~200-stud playable ocean. Partial-sky
+-- composition: the storm wall + shelf + mammatus are massed around
+-- WALL_FOCUS_AZ (in front of the default -Z view), a secondary low bank sits
+-- around SECONDARY_FOCUS_AZ, and the rest of the dome stays open gradient sky.
 local CLOUD_HORIZON_RADIUS_MIN = 1240
 local CLOUD_HORIZON_RADIUS_MAX = 1500
 local CLOUD_TOWER_RADIUS_MIN = 1060
@@ -524,11 +529,14 @@ local CURTAIN_FAR_RADIUS_MAX = 900
 
 -- Card-ring azimuths (x = cos, z = sin). -pi/2 faces world -Z, the default
 -- camera look direction.
-local WALL_FOCUS_AZ = -math.pi * 0.5 -- storm wall / tower / anvil mass sits ahead
-local SHELF_FOCUS_AZ = -math.pi * 0.5 - 0.15 -- broad shelf arcs across the view
-local MAMMATUS_AZ = -math.pi * 0.5 - 0.85 -- one restrained mammatus patch, upper-left
+-- Partial-coverage sky: clouds are clustered in the primary storm-wall sector
+-- ahead (-Z) plus one secondary side/back bank; most of the dome (zenith,
+-- centre, opposite sector) stays open gradient sky.
+local WALL_FOCUS_AZ = -math.pi * 0.5 -- primary storm wall / tower / anvil sector (-Z)
+local SECONDARY_FOCUS_AZ = WALL_FOCUS_AZ + 2.2 -- secondary side/back bank (~right-rear flank)
+local SHELF_FOCUS_AZ = -math.pi * 0.5 - 0.15 -- broad shelf arcs across the primary view
+local MAMMATUS_AZ = -math.pi * 0.5 - 0.85 -- one restrained mammatus patch, upper-left of wall
 local LOW_GAP_AZ = 0.95 -- lower/right sector: wall thins, far rain + haze swallow the horizon
-local GAP_HALF_ANGLE = 0.55 -- rad half-angle kept clear of horizon banks and tower centres
 
 -- Three quick restrikes, then a bounded fade. Consumed for both the Lighting
 -- flash and the bolt/beam pulse so geometry and light always agree.
@@ -555,24 +563,23 @@ local SHEET_ENVELOPE: { EnvelopeKey } = {
 	{ t = 0.90, v = 0.00 },
 }
 
--- Quality tiers: card counts, CFrame update cadence and particle shaping.
--- Every tier keeps the full storm-sky silhouette hierarchy (canopy, storm wall
--- towers + anvils + rain cores, shelf front, canopy ring, near curtains) and
--- only trims secondary detail (ragged scud, mammatus patch, horizon fill,
--- far rain regions, high-tier ceiling pair) plus particle rates on lower tiers.
+-- Quality tiers: partial-sky card counts, CFrame update cadence and particle
+-- shaping. Clouds are clustered in 2 sectors (primary storm wall ahead + one
+-- secondary side/back bank) with clear gaps; no overhead ceiling sheet and no
+-- full 360-degree ring, so most of the sky stays open gradient (~50-70% open).
 -- "auto" picks medium on touch-only devices, high otherwise.
 local QUALITY: { [string]: QualityConfig } = {
 	high = {
 		name = "high",
-		horizonCards = 4,
-		wallTowers = 2,
+		horizonCards = 2, -- 1 primary bank + 1 secondary bank
+		wallTowers = 2, -- clustered across the primary storm wall
 		wallAnvils = 1,
-		wallCores = 3,
-		canopyCards = 2,
-		ceilingCards = 1,
+		wallCores = 2, -- rain feet under the wall only
+		canopyCards = 2, -- upper-left / upper-right flanks of the wall
+		ceilingCards = 0, -- no overhead ceiling sheet (open zenith)
 		shelfCards = 1,
-		mammatusCards = 0,
-		scudCards = 2,
+		mammatusCards = 1,
+		scudCards = 2, -- 1 primary + 1 secondary
 		rainCurtains = 0,
 		farCurtains = 0,
 		rateScale = 0.82,
@@ -584,12 +591,12 @@ local QUALITY: { [string]: QualityConfig } = {
 	},
 	medium = {
 		name = "medium",
-		horizonCards = 3,
+		horizonCards = 1, -- primary bank only
 		wallTowers = 1,
 		wallAnvils = 1,
-		wallCores = 2,
+		wallCores = 1,
 		canopyCards = 1,
-		ceilingCards = 1,
+		ceilingCards = 0,
 		shelfCards = 1,
 		mammatusCards = 0,
 		scudCards = 1,
@@ -604,12 +611,12 @@ local QUALITY: { [string]: QualityConfig } = {
 	},
 	low = {
 		name = "low",
-		horizonCards = 2,
+		horizonCards = 1,
 		wallTowers = 1,
 		wallAnvils = 1,
-		wallCores = 2,
+		wallCores = 1,
 		canopyCards = 1,
-		ceilingCards = 1,
+		ceilingCards = 0,
 		shelfCards = 1,
 		mammatusCards = 0,
 		scudCards = 0,
@@ -1254,10 +1261,11 @@ type CardSpec = {
 }
 
 -- Builds the layered storm-sky card deck as ONE flat list of SkyCards for
--- StormSkyMotion.update(). In skybox-only mode (StormSkyConfig.SkyboxOnly) the
--- cloud sections are skipped entirely and only the rain-curtain sections
--- (wall rain sources, near curtains, far curtain regions) are created, so
--- zero cloud card Parts exist while rain visuals remain.
+-- StormSkyMotion.update(). With SkyboxOnly=true the cloud sections are skipped
+-- and only the rain-curtain sections are created; in the partial-sky mode
+-- (SkyboxOnly=false) clouds are built ONLY in the primary WALL_FOCUS_AZ sector
+-- and one secondary SECONDARY_FOCUS_AZ bank, leaving most of the dome open
+-- gradient sky (no overhead ceiling, no full ring).
 local function buildCloudDeck(
 	cloudFolder: Folder?,
 	curtainFolder: Folder,
@@ -1406,16 +1414,18 @@ local function buildCloudDeck(
 		end
 	end
 
-	-- 2) Distant horizon bank: overlapping wide strips hugging the sea line
-	--    all around the ring except the LOW_GAP sector (swallowed by rain).
+	-- 2) Distant horizon bank: 1-2 wide strips in the primary storm sector and
+	--    one secondary side/back sector only. The rest of the horizon stays
+	--    open gradient sky (no full 360-degree ring).
 	if quality.horizonCards > 0 then
 		local n = quality.horizonCards
-		local arc = math.pi * 2 - GAP_HALF_ANGLE * 2
 		local motion = layerOf("horizon")
 		for i = 1, n do
-			local az = LOW_GAP_AZ + GAP_HALF_ANGLE + (i - 0.5) / n * arc + rr(-0.10, 0.10)
+			local az = if i % 2 == 1
+				then WALL_FOCUS_AZ + rr(-0.38, 0.38)
+				else SECONDARY_FOCUS_AZ + rr(-0.32, 0.32)
 			local texture = pickCardTexture(rng, { tex.bank, tex.bank, tex.bank, tex.puff, tex.wisp })
-			local width = rr(1200, 1720)
+			local width = rr(1000, 1400)
 			local aspect = rr(3.0, 4.0)
 			local height = width / aspect
 			addCard({
@@ -1444,15 +1454,15 @@ local function buildCloudDeck(
 		end
 	end
 
-	-- 3) Storm wall: tall cumulonimbus towers rising off the horizon, unevenly
-	--    weighted toward WALL_FOCUS_AZ (taller, wider, slightly closer there).
+	-- 3) Storm wall: tall cumulonimbus towers rising off the horizon, clustered
+	--    across the primary WALL_FOCUS_AZ sector (no full ring).
 	local towerTex = if tex.tower ~= "" then tex.tower elseif tex.puff ~= "" then tex.puff else tex.bank
 	if towerTex ~= "" and quality.wallTowers > 0 then
 		local n = quality.wallTowers
-		local arc = math.pi * 2 - GAP_HALF_ANGLE * 2
 		local motion = layerOf("wall")
 		for i = 1, n do
-			local az = LOW_GAP_AZ + GAP_HALF_ANGLE + (i - 0.5) / n * arc + rr(-0.12, 0.12)
+			local t = if n > 1 then (i - (n + 1) * 0.5) / (n - 1) else 0
+			local az = WALL_FOCUS_AZ + t * 0.95 + rr(-0.10, 0.10)
 			local focus = math.exp(-((angleDelta(az, WALL_FOCUS_AZ) / 1.15) ^ 2))
 			local weight = 0.55 + 0.45 * focus
 			local width = rr(560, 760) * (0.85 + 0.30 * weight)
@@ -1493,9 +1503,9 @@ local function buildCloudDeck(
 		local motion = layerOf("anvil")
 		for i = 1, n do
 			local t = if n > 1 then (i - 0.5) / n - 0.5 else 0
-			local az = WALL_FOCUS_AZ + t * 2.7 + rr(-0.14, 0.14)
+			local az = WALL_FOCUS_AZ + t * 1.15 + rr(-0.12, 0.12)
 			local focus = math.exp(-((angleDelta(az, WALL_FOCUS_AZ) / 1.1) ^ 2))
-			local width = rr(1150, 1500) * (0.94 + 0.12 * focus)
+			local width = rr(950, 1300) * (0.94 + 0.12 * focus)
 			local height = width * 0.375
 			addCard({
 				kind = "wallAnvil",
@@ -1526,14 +1536,15 @@ local function buildCloudDeck(
 
 	-- 5) Dark rain cores hanging beneath the wall: wide curtain cards tinted
 	--    deep slate-blue (unlit) so the wall has visible rain feet / dark
-	--    bases. They lean onto the same rain fall vector as every streak.
+	--    bases. Clustered under the primary storm wall, lean onto the same
+	--    rain fall vector as every streak.
 	local wideCurtainTex = if tex.curtainWide ~= "" then tex.curtainWide else tex.curtainNear
 	if wideCurtainTex ~= "" and quality.wallCores > 0 then
 		local n = quality.wallCores
-		local arc = math.pi * 2 - GAP_HALF_ANGLE * 2
 		local motion = layerOf("core")
 		for i = 1, n do
-			local az = LOW_GAP_AZ + GAP_HALF_ANGLE + (i - 0.5) / n * arc + rr(-0.16, 0.16)
+			local t = if n > 1 then (i - (n + 1) * 0.5) / (n - 1) else 0
+			local az = WALL_FOCUS_AZ + t * 0.72 + rr(-0.10, 0.10)
 			local height = rr(360, 600)
 			addCard({
 				kind = "rainCore",
@@ -1561,17 +1572,19 @@ local function buildCloudDeck(
 		end
 	end
 
-	-- 6) Canopy ring: huge dark masses 660-900 studs out whose bases sit
-	--    330-470 up, bridging the overhead ceiling to the wall tops.
+	-- 6) Canopy flank masses: huge dark masses 720-980 studs out whose bases
+	--    sit 380-470 up, flanking the wall left/right only (no full ring and
+	--    no overhead ceiling; the zenith and centre stay open).
 	if quality.canopyCards > 0 then
 		local n = quality.canopyCards
 		local motion = layerOf("canopy")
 		for i = 1, n do
-			local az = WALL_FOCUS_AZ + 0.7 + (i - 1) * 2.39996 + rr(-0.20, 0.20)
+			local t = if n > 1 then (i - (n + 1) * 0.5) / (n - 1) else 0
+			local az = WALL_FOCUS_AZ + t * 2.0 + rr(-0.16, 0.16)
 			local texture = pickCardTexture(rng, { tex.canopyCeiling, tex.canopyAlt, tex.canopyCeiling, tex.bank })
 			if texture ~= "" then
 				local isV2Canopy = texture == tex.canopyCeiling or texture == tex.canopyAlt
-				local width = rr(1500, 1850)
+				local width = rr(1150, 1500)
 				local aspect = rr(1.6, 2.1)
 				local height = width / aspect
 				addCard({
@@ -1583,8 +1596,8 @@ local function buildCloudDeck(
 					width = width,
 					height = height,
 					azimuth = az,
-					radius = rr(720, 980),
-					centerY = rr(430, 520) + height * 0.5,
+					radius = rr(760, 980),
+					centerY = rr(380, 470) + height * 0.5,
 					threshold = rr(0.30, 0.42),
 					baseOpacity = rr(0.76, 0.90),
 					tintMul = if isV2Canopy then tintMulFor(rr(0.82, 0.95), 1.05) else tintMulFor(rr(0.60, 0.72), 1.05),
@@ -1602,18 +1615,18 @@ local function buildCloudDeck(
 		end
 	end
 
-	-- 7) Broad low shelf / gust front: 3 huge overlapping 3:1 wedges arcing
-	--    across the primary view, low over the horizon with ragged undersides.
+	-- 7) Broad low shelf / gust front: wedge(s) arcing across the primary
+	--    view only, low over the horizon with ragged undersides.
 	local shelfTex = tex.shelf
 	if shelfTex == "" then
 		shelfTex = tex.bank
 	end
 	if shelfTex ~= "" and quality.shelfCards > 0 then
 		local n = quality.shelfCards
-		local arc = 4.2
+		local arc = 1.4
 		local motion = layerOf("shelf")
 		for i = 1, n do
-			local width = math.min(rr(1500, 1780), StormSkyConfig.Limits.CardWidthMax)
+			local width = math.min(rr(1300, 1600), StormSkyConfig.Limits.CardWidthMax)
 			local height = width / 3.0 * rr(0.92, 1.08)
 			addCard({
 				kind = "shelf",
@@ -1623,7 +1636,7 @@ local function buildCloudDeck(
 				partName = "ShelfFront",
 				width = width,
 				height = height,
-				azimuth = SHELF_FOCUS_AZ - arc * 0.5 + (i - 0.5) / n * arc + rr(-0.14, 0.14),
+				azimuth = SHELF_FOCUS_AZ - arc * 0.5 + (i - 0.5) / n * arc + rr(-0.10, 0.10),
 				radius = rr(1000, 1100),
 				centerY = rr(120, 190) + height * 0.5,
 				threshold = rr(0.30, 0.42),
@@ -1676,14 +1689,17 @@ local function buildCloudDeck(
 		end
 	end
 
-	-- 9) Ragged fractus scud: fastest low shreds racing under the canopy.
+	-- 9) Ragged fractus scud: fastest low shreds racing under the storm mass
+	--    (primary sector + secondary bank only, no ring).
 	if quality.scudCards > 0 then
 		local n = quality.scudCards
 		local motion = layerOf("scud")
 		for i = 1, n do
 			local texture = pickCardTexture(rng, { tex.scudRagged, tex.scudRaggedB, tex.scudRagged })
 			if texture ~= "" then
-				local az = WALL_FOCUS_AZ + 1.9 + (i - 1) * 2.39996 + rr(-0.30, 0.30)
+				local az = if i % 2 == 1
+					then WALL_FOCUS_AZ + rr(-0.50, 0.50)
+					else SECONDARY_FOCUS_AZ + rr(-0.38, 0.38)
 				local width = rr(520, 780)
 				local aspect = rr(3.4, 4.2)
 				local height = width / aspect
@@ -2167,14 +2183,7 @@ local function new(parent: Instance, options: StormOptions?): StormController
 	local texRainFar = textureId(textureOptions.rainFar)
 	local texSplash = textureId(textureOptions.splash)
 	local texRainCurtain = textureId(textureOptions.rainCurtain)
-	local texBank = textureId(textureOptions.cloudBank)
-	local texPuffRaw = textureId(textureOptions.cloudPuff)
-	local texWispRaw = textureId(textureOptions.cloudWisp)
-	local texCeilingRaw = textureId(textureOptions.cloudCeiling)
-	local texPuff = if texPuffRaw ~= "" then texPuffRaw else texBank
-	local texWisp = if texWispRaw ~= "" then texWispRaw elseif texPuff ~= "" then texPuff else texBank
-	local texCeilingOld = if texCeilingRaw ~= "" then texCeilingRaw else texBank
-	-- Atmospheric composition layers: nil => built-in uploaded default from
+	-- Atmospheric/card composition layers: nil => built-in approved default from
 	-- StormSkyConfig.Assets; "" => explicitly disabled; non-empty => override.
 	local function skyTexture(key: string, value: string?): string
 		if value ~= nil then
@@ -2189,6 +2198,13 @@ local function new(parent: Instance, options: StormOptions?): StormController
 		end
 		return ""
 	end
+	local texBank = skyTexture("cloudBank", textureOptions.cloudBank)
+	local texPuffRaw = skyTexture("cloudPuff", textureOptions.cloudPuff)
+	local texWispRaw = skyTexture("cloudWisp", textureOptions.cloudWisp)
+	local texCeilingRaw = skyTexture("cloudCeiling", textureOptions.cloudCeiling)
+	local texPuff = if texPuffRaw ~= "" then texPuffRaw else texBank
+	local texWisp = if texWispRaw ~= "" then texWispRaw elseif texPuff ~= "" then texPuff else texBank
+	local texCeilingOld = if texCeilingRaw ~= "" then texCeilingRaw else texBank
 	local deckTextures: DeckTextures = {
 		bank = texBank,
 		puff = texPuff,
@@ -2364,6 +2380,7 @@ local function new(parent: Instance, options: StormOptions?): StormController
 	-- motion through StormSkyMotion.update)
 	local rootFolder: Folder? = nil
 	local skyCards: { SkyCard } = {}
+	local cloudDeck: any = nil
 	local heroClouds: { HeroCloudState } = {}
 	local cloudCardCount = 0
 	local heroCloudCount = 0
@@ -2619,37 +2636,27 @@ local function new(parent: Instance, options: StormOptions?): StormController
 		weather.Parent = root
 
 		local buildRng = Random.new(seedFor(seedValue, 9001))
-		local skyboxOnly = StormSkyConfig.SkyboxOnly == true
-		local buildCloudCards = cloudsEnabled and not skyboxOnly
-		local buildCurtains = skyboxOnly or buildCloudCards
-		if buildCloudCards or buildCurtains then
-			local cardFolder: Folder? = nil
-			if buildCloudCards then
-				local folder = Instance.new("Folder")
-				folder.Name = "CloudCards"
-				folder.Parent = root
-				cardFolder = folder
-			end
-			local curtainFolder: Folder? = nil
-			if buildCurtains then
-				local folder = Instance.new("Folder")
-				folder.Name = "RainCurtains"
-				folder.Parent = root
-				curtainFolder = folder
-			end
-			if curtainFolder ~= nil then
-				skyCards, cloudCardCount, curtainCardCount = buildCloudDeck(
-					cardFolder,
-					curtainFolder,
-					buildRng,
-					quality,
-					deckTextures,
-					skyboxOnly
-				)
-			end
-			if buildCloudCards then
-				heroClouds, heroCloudCount, heroTriCount = buildHeroClouds(root, quality.name, quality)
-			end
+		-- Dense full-ring card deck retired: gameplay uses the shared sparse
+		-- StormCloudDeck (same 6 soft V2 cards as the title menu), hidden
+		-- behind the WorldReveal gate until Workspace.WorldRevealed == true.
+		-- No rain-curtain card regions are configured in the quality table.
+		skyCards = {}
+		cloudCardCount = 0
+		curtainCardCount = 0
+		cloudDeck = StormCloudDeck.new(root, {
+			visible = false,
+			worldFixed = true,
+			referenceForward = Vector3.new(0, 0, -1),
+			-- Same distances/sizes as the title menu (340-740 studs) so the
+			-- cards stay inside the fog range and read like the title sky;
+			-- world-fixed so turning the camera does not drag clouds with it.
+			radiusScale = 1.0,
+			sizeScale = 1.0,
+			yScale = 1.0,
+		})
+		cloudCardCount = cloudDeck:getCardCount()
+		if StormSkyConfig.HeroClouds.Enabled == true then
+			heroClouds, heroCloudCount, heroTriCount = buildHeroClouds(root, quality.name, quality)
 		end
 
 		thunderPool = buildThunderPool(weather, hasThunderAudio)
@@ -3762,7 +3769,7 @@ local function new(parent: Instance, options: StormOptions?): StormController
 		local kind = tostring(raw.Type or "InternalCloudFlash")
 		local energy = math.clamp(tonumber(raw.Intensity) or 0.7, 0.2, 1.4)
 		local dir = raw.Direction
-		local az = math.atan2(-0.88, 0.47)
+		local az = math.pi * 0.5 -- +Z, matches StormOceanConfig.WindDirection
 		if typeof(dir) == "Vector3" and dir.Magnitude > 1e-4 then
 			az = math.atan2(dir.Z, dir.X)
 		else
@@ -3993,6 +4000,14 @@ local function new(parent: Instance, options: StormOptions?): StormController
 			camCFrame = CFrame.lookAt(Vector3.new(0, 20, 28), Vector3.new(0, 12, 0))
 		end
 
+		-- Sparse gameplay CloudCards deck: hidden through the cave intro until
+		-- WorldRevealClient publishes WorldRevealed=true, then visible for
+		-- NormalSailing; cloud-flash brightening follows the same envelope.
+		if cloudDeck ~= nil then
+			cloudDeck:setVisible(Workspace:GetAttribute("WorldRevealed") == true)
+			cloudDeck:setFlash(math.clamp(flashLift, 0, 1))
+		end
+
 		-- Adaptive motion cadence: clouds/rain rigs move very slowly, so when the
 		-- client is below ~33 FPS only refresh their CFrames on alternate frames
 		-- (lightning brightness/flash updates still run every frame via
@@ -4005,6 +4020,9 @@ local function new(parent: Instance, options: StormOptions?): StormController
 				or (rainCycleFactor >= 1 and rainCycleLastApplied < 1)
 			local pSky = os.clock()
 			updateSky(camCFrame, motionNow, visualDirty or rainCycleDirty, boltEnv, sheetEnv, sheetAzimuth, rainCycleFactor)
+			if cloudDeck ~= nil then
+				cloudDeck:update(step, cam)
+			end
 			local pRain = os.clock()
 			updateRainAndSplash(camCFrame, presetDirty or rainCycleDirty or not rainApplied or not splashApplied)
 			local pEnd = os.clock()
@@ -4036,7 +4054,7 @@ local function new(parent: Instance, options: StormOptions?): StormController
 				dbg:SetAttribute("StormLightningMode", if externalLightningMode then "external" else "internal")
 				dbg:SetAttribute("StormLightningSeen", externalLightningSeen)
 				dbg:SetAttribute("StormLightningConsumed", externalLightningFired)
-				dbg:SetAttribute("StormCards", #skyCards)
+				dbg:SetAttribute("StormCards", #skyCards + cloudCardCount)
 				dbg:SetAttribute("StormCloudCards", cloudCardCount)
 				dbg:SetAttribute("StormCurtainCards", curtainCardCount)
 				dbg:SetAttribute("StormHeroClouds", heroCloudCount)
@@ -4230,6 +4248,12 @@ local function new(parent: Instance, options: StormOptions?): StormController
 			root:Destroy()
 		end
 		rootFolder = nil
+		if cloudDeck ~= nil then
+			pcall(function()
+				cloudDeck:destroy()
+			end)
+			cloudDeck = nil
+		end
 		for _, effect in ownedEffects do
 			effect:Destroy()
 		end
@@ -4408,7 +4432,7 @@ local function new(parent: Instance, options: StormOptions?): StormController
 		addEmitter("mistNear", mistNearEmitter)
 		return {
 			quality = quality.name,
-			cards = #skyCards,
+			cards = #skyCards + cloudCardCount,
 			cloudCards = cloudCardCount,
 			curtainCards = curtainCardCount,
 			emitters = emitters,

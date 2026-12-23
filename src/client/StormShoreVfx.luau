@@ -31,10 +31,10 @@ function StormShoreVfx.new(OceanWaves, options)
 	self.FolderParent = options.folder or Workspace
 	self.MaxRate = options.maxRate or DEFAULTS.maxRate
 	self.Texture = options.dropletTexture or DEFAULTS.dropletTexture
-	self.WindDir = options.windDirection or Vector3.new(-0.88, 0, 0.47)
+	self.WindDir = options.windDirection or Vector3.new(0, 0, 1)
 	local wm = math.sqrt(self.WindDir.X ^ 2 + self.WindDir.Z ^ 2)
-	self.WindX = if wm > 1e-4 then self.WindDir.X / wm else -0.88
-	self.WindZ = if wm > 1e-4 then self.WindDir.Z / wm else 0.47
+	self.WindX = if wm > 1e-4 then self.WindDir.X / wm else 0
+	self.WindZ = if wm > 1e-4 then self.WindDir.Z / wm else 1
 	self.Running = false
 	self.Enabled = true
 	self.Conn = nil

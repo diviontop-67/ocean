@@ -17,9 +17,10 @@ The exterior is unmasked for THIS player only after:
   3. the reveal stream region / WorldRevealReady marker is present, AND
   4. both sky templates finished preloading.
 
-On reveal: restore exterior visuals, swap in StormOceanSky in place (keeping the
-Sky instance StormWeather captured for lightning flashes), enable native Clouds,
-tween Atmosphere to the full storm grade and publish Workspace.WorldRevealed=true.
+On reveal: restore exterior visuals, swap in the plain StormGrey gradient storm
+sky in place (keeping the Sky instance StormWeather captured for lightning
+flashes), keep native Clouds disabled with Cover=0/Density=0, tween Atmosphere
+to the full storm grade and publish Workspace.WorldRevealed=true.
 
 QA force hook: Workspace:SetAttribute("QA_ForceWorldReveal", true) reveals for
 Studio screenshots/tests only.
@@ -60,8 +61,10 @@ local REVEAL_ATMOSPHERE = {
 }
 
 local REVEAL_CLOUDS = {
-	Cover = 0.72,
-	Density = 0.38,
+	-- Native Terrain Clouds stay off in gameplay: the sky is the plain
+	-- StormGrey gradient + the sparse StormCloudDeck cards.
+	Cover = 0.0,
+	Density = 0.0,
 	Color = Color3.fromRGB(104, 105, 103),
 }
 
@@ -189,26 +192,38 @@ local function getSkyTemplates(): (Instance?, Instance?)
 	return nil, nil
 end
 
-local function buildFallbackSky(kind: string): Sky
-	local sky = Instance.new("Sky")
-	sky.Name = kind == "Cave" and "CaveSky" or "StormOceanSky"
-	if kind == "Cave" then
-		-- Very dark low-detail fallback: empty cubemap faces (no stars, no
-		-- celestial bodies) so only the cave shell and waterfall are visible.
-		sky.SkyboxBk = ""
-		sky.SkyboxDn = ""
-		sky.SkyboxFt = ""
-		sky.SkyboxLf = ""
-		sky.SkyboxRt = ""
-		sky.SkyboxUp = ""
-		sky.CelestialBodiesShown = false
-		sky.StarCount = 0
-	else
-		local ok, cfg = pcall(function()
-			local shared = ReplicatedStorage:WaitForChild("OceanShared", 10)
-			return shared ~= nil and require(shared:WaitForChild("StormSkyConfig", 10)) or nil
-		end)
-		if ok and cfg ~= nil and type(cfg.SkyFaces) == "table" and type(cfg.SkyFaces.base) == "table" then
+local CAVE_FACE_FALLBACK = "rbxassetid://74824568540475"
+local STORM_GRADIENT_FALLBACK = {
+	Rt = "rbxassetid://88441351756671",
+	Lf = "rbxassetid://88441351756671",
+	Up = "rbxassetid://80154768900085",
+	Dn = "rbxassetid://130165588077738",
+	Bk = "rbxassetid://88441351756671",
+	Ft = "rbxassetid://88441351756671",
+}
+
+-- Authoritative sky faces: ignore stale template face IDs (e.g. the old V6
+-- 2048 cloud-image StormOceanSky in WeatherAssets) and always write the six
+-- faces from StormSkyConfig. CaveSky uses CaveSkyFace on all six faces;
+-- StormOceanSky uses the plain StormGrey gradient SkyFaces.base. Celestial
+-- bodies/stars are off for both (matches StormPresets.storm sky settings).
+local function applyAuthoritativeSky(sky: Sky, assetName: string): boolean
+	local ok, cfg = pcall(function()
+		local shared = ReplicatedStorage:WaitForChild("OceanShared", 10)
+		return shared ~= nil and require(shared:WaitForChild("StormSkyConfig", 10)) or nil
+	end)
+	local applied = false
+	if ok and cfg ~= nil then
+		if assetName == "CaveSky" then
+			local face = if type(cfg.CaveSkyFace) == "string" and cfg.CaveSkyFace ~= "" then cfg.CaveSkyFace else CAVE_FACE_FALLBACK
+			sky.SkyboxBk = face
+			sky.SkyboxDn = face
+			sky.SkyboxFt = face
+			sky.SkyboxLf = face
+			sky.SkyboxRt = face
+			sky.SkyboxUp = face
+			applied = true
+		elseif type(cfg.SkyFaces) == "table" and type(cfg.SkyFaces.base) == "table" then
 			local f = cfg.SkyFaces.base
 			sky.SkyboxBk = f.Bk
 			sky.SkyboxDn = f.Dn
@@ -216,10 +231,39 @@ local function buildFallbackSky(kind: string): Sky
 			sky.SkyboxLf = f.Lf
 			sky.SkyboxRt = f.Rt
 			sky.SkyboxUp = f.Up
+			applied = true
+		end
+	end
+	pcall(function()
+		if not applied then
+			if assetName == "CaveSky" then
+				sky.SkyboxBk = CAVE_FACE_FALLBACK
+				sky.SkyboxDn = CAVE_FACE_FALLBACK
+				sky.SkyboxFt = CAVE_FACE_FALLBACK
+				sky.SkyboxLf = CAVE_FACE_FALLBACK
+				sky.SkyboxRt = CAVE_FACE_FALLBACK
+				sky.SkyboxUp = CAVE_FACE_FALLBACK
+			else
+				sky.SkyboxBk = STORM_GRADIENT_FALLBACK.Bk
+				sky.SkyboxDn = STORM_GRADIENT_FALLBACK.Dn
+				sky.SkyboxFt = STORM_GRADIENT_FALLBACK.Ft
+				sky.SkyboxLf = STORM_GRADIENT_FALLBACK.Lf
+				sky.SkyboxRt = STORM_GRADIENT_FALLBACK.Rt
+				sky.SkyboxUp = STORM_GRADIENT_FALLBACK.Up
+			end
 		end
 		sky.CelestialBodiesShown = false
 		sky.StarCount = 0
-	end
+		sky.SunAngularSize = 0
+		sky.MoonAngularSize = 0
+	end)
+	return applied
+end
+
+local function buildFallbackSky(kind: string): Sky
+	local sky = Instance.new("Sky")
+	sky.Name = kind == "Cave" and "CaveSky" or "StormOceanSky"
+	applyAuthoritativeSky(sky, if kind == "Cave" then "CaveSky" else "StormOceanSky")
 	return sky
 end
 
@@ -241,6 +285,8 @@ local function replaceLocalSky(templateName: string, assetName: string): boolean
 	destroyLocalSkies(nil)
 	local newSky = template:Clone()
 	newSky.Name = "ActiveTempestSky"
+	-- Template faces are never trusted: CaveSky -> CaveSkyFace, Storm -> gradient.
+	applyAuthoritativeSky(newSky, assetName)
 	newSky.Parent = Lighting
 	return true
 end
@@ -257,6 +303,7 @@ local function copySkyFromTemplate(templateName: string, assetName: string): boo
 	if sky == nil then
 		sky = template:Clone()
 		sky.Name = "ActiveTempestSky"
+		applyAuthoritativeSky(sky, assetName)
 		sky.Parent = Lighting
 		return true
 	end
@@ -276,6 +323,8 @@ local function copySkyFromTemplate(templateName: string, assetName: string): boo
 			end)
 		end
 	end
+	-- Never let the V6 cloud-image template override the plain gradient sky.
+	applyAuthoritativeSky(sky, assetName)
 	return true
 end
 
@@ -288,13 +337,19 @@ local function setNativeCloudsEnabled(enabled: boolean): ()
 		end
 		clouds = Instance.new("Clouds")
 		clouds.Name = "StormCloudLayer"
-		clouds.Cover = REVEAL_CLOUDS.Cover
-		clouds.Density = REVEAL_CLOUDS.Density
+		clouds.Cover = 0
+		clouds.Density = 0
 		clouds.Color = REVEAL_CLOUDS.Color
 		clouds.Parent = terrain
 	end
 	pcall(function()
-		(clouds :: Clouds).Enabled = enabled
+		local cloudObj = clouds :: Clouds
+		cloudObj.Enabled = enabled
+		if not enabled then
+			-- Dense procedural clouds must never return: zero the layer too.
+			cloudObj.Cover = 0
+			cloudObj.Density = 0
+		end
 	end)
 end
 
@@ -331,16 +386,20 @@ local function restoreExterior(): ()
 	table.clear(hiddenRoots)
 
 	-- Swap in the storm sky in place (keeps StormWeather's Sky reference valid).
+	-- StormOceanSky template props are copied, then the plain StormGrey gradient
+	-- faces from StormSkyConfig.SkyFaces are enforced.
 	copySkyFromTemplate("StormOceanSky", "StormOceanSky")
-	setNativeCloudsEnabled(true)
+	-- Native Terrain Clouds stay disabled (Cover 0 / Density 0): gameplay sky
+	-- matches the title gradient + sparse StormCloudDeck look.
+	setNativeCloudsEnabled(false)
 	local clouds = Workspace.Terrain:FindFirstChildOfClass("Clouds")
 	if clouds ~= nil then
 		pcall(function()
 			local cloudObj = clouds :: Clouds
-			cloudObj.Cover = REVEAL_CLOUDS.Cover
-			cloudObj.Density = REVEAL_CLOUDS.Density
+			cloudObj.Cover = 0
+			cloudObj.Density = 0
 			cloudObj.Color = REVEAL_CLOUDS.Color
-			cloudObj.Enabled = true
+			cloudObj.Enabled = false
 		end)
 	end
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
@@ -484,10 +543,8 @@ task.spawn(function()
 		end
 		local gateCF = if gatePart ~= nil and gatePart.Parent ~= nil then gatePart.CFrame else GATE_FALLBACK_CF
 		if shipSternCleared and streamRequestFinished and assetsReady and characterIsOutside(gateCF) then
-			if markerFound() or not Workspace.StreamingEnabled then
-				restoreExterior()
-				break
-			end
+			restoreExterior()
+			break
 		end
 		task.wait(0.08)
 	end

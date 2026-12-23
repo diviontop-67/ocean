@@ -11,10 +11,12 @@
 	  * Per-player rate limits (create 3/min, join 1/sec, general cooldown) + teleport guard
 	  * RequestSoloVoyage  -> reserved game server (TeleportData mode="Solo")
 	  * RequestLobbyList   -> MemoryStoreSortedMap directory scan, sanitised, cached, retried
-	  * CreateLobby        -> directory record then reserved lobby server (mode="MultiplayerLobby")
+	  * CreateLobby        -> Public: directory record then reserved lobby server (mode="MultiplayerLobby");
+	                          InviteOnly: in-place local crew lobby (multiple per server, no teleport)
 	  * JoinLobby          -> atomic UpdateAsync reservation then teleport to lobby server
-	  * Menu-side graceful errors for LeaveLobby / StartCountdown / CancelCountdown /
-	    SetLobbyVisibility (authoritative handling happens in VoyageLobbyServer)
+	  * RequestInviteList / InvitePlayer / RespondInvite / KickPlayer / LeaveLobby /
+	    StartCountdown / CancelCountdown for in-place InviteOnly crews
+	  * Menu-side graceful errors for lobby-only actions on non-member players
 
 	No client ever supplies or receives a ReservedServerId / ReservedLobbyServerId.
 	All MemoryStore and TeleportService calls are pcall-wrapped with bounded retries.
@@ -23,6 +25,7 @@
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local TeleportService = game:GetService("TeleportService")
 local Workspace = game:GetService("Workspace")
 
@@ -285,16 +288,929 @@ local function findActiveHostedLobby(player: any, guard: PlayerGuard): (boolean,
 end
 
 -- ---------------------------------------------------------------------------
+-- In-place invite-only lobby (local to this Menu server; never listed/reserved)
+-- ---------------------------------------------------------------------------
+
+local localLobbies = {} :: { [string]: any }
+local playerLobby = {} :: { [number]: string }
+local pendingInvites = {} :: { [number]: { lobbyId: string, inviteId: string } }
+local lastActiveLobbyId: string? = nil
+
+local beginLocalLaunch: (any, number) -> ()
+local handleLocalLaunchFailure: (any, number, string?) -> ()
+local cancelLocalCountdown: (any, string?) -> boolean
+local deleteLocalLobby: (any, any?, boolean?) -> ()
+local scheduleInviteExpiry: (any, any) -> ()
+
+local function findPlayerByUserId(userId: number): any?
+	for _, candidate in ipairs(Players:GetPlayers()) do
+		if candidate.UserId == userId then
+			return candidate
+		end
+	end
+	return nil
+end
+
+local function getPlayerLocalLobby(player: any): any?
+	if player == nil then
+		return nil
+	end
+	local lobbyId = playerLobby[player.UserId]
+	if lobbyId == nil then
+		return nil
+	end
+	return localLobbies[lobbyId]
+end
+
+local function isLocalLobbyMember(player: any): boolean
+	return getPlayerLocalLobby(player) ~= nil
+end
+
+local function getLocalHostDisplayName(lobby: any): string
+	if lobby == nil or lobby.hostUserId == nil then
+		return "Sailor"
+	end
+	local member = lobby.members[lobby.hostUserId]
+	if member ~= nil then
+		return member.displayName
+	end
+	return "Sailor"
+end
+
+local function updateLocalLobbyAttributes(): ()
+	local lobby = nil
+	if lastActiveLobbyId ~= nil then
+		lobby = localLobbies[lastActiveLobbyId]
+	end
+	if lobby == nil then
+		for _, candidate in pairs(localLobbies) do
+			lobby = candidate
+			break
+		end
+	end
+	if lobby == nil then
+		Workspace:SetAttribute("VoyageState", States.Closed)
+		Workspace:SetAttribute("VoyageHostUserId", nil)
+		Workspace:SetAttribute("VoyageMemberCount", 0)
+		Workspace:SetAttribute("VoyageCountdownRemaining", 0)
+		return
+	end
+	Workspace:SetAttribute("VoyageState", lobby.state)
+	Workspace:SetAttribute("VoyageHostUserId", lobby.hostUserId)
+	Workspace:SetAttribute("VoyageMemberCount", #lobby.memberOrder)
+	local remaining = 0
+	if lobby.state == States.Countdown and lobby.launchAt ~= nil then
+		remaining = math.max(0, lobby.launchAt - Workspace:GetServerTimeNow())
+	end
+	Workspace:SetAttribute("VoyageCountdownRemaining", remaining)
+end
+
+local function buildLocalLobbyState(lobby: any): any
+	local members = {}
+	for _, userId in ipairs(lobby.memberOrder) do
+		local member = lobby.members[userId]
+		if member ~= nil then
+			table.insert(members, {
+				UserId = userId,
+				DisplayName = member.displayName,
+				IsHost = userId == lobby.hostUserId,
+			})
+		end
+	end
+	return VoyageData.buildLobbyState({
+		LobbyId = lobby.lobbyId,
+		HostUserId = lobby.hostUserId,
+		HostDisplayName = getLocalHostDisplayName(lobby),
+		Capacity = lobby.capacity,
+		Members = members,
+		State = lobby.state,
+		Visibility = lobby.visibility,
+		InviteCode = lobby.inviteCode,
+		LaunchAt = lobby.launchAt,
+		SessionId = lobby.sessionId,
+		Message = lobby.message,
+	}, true)
+end
+
+local function publishLocalLobbyState(lobby: any): ()
+	if lobby == nil or localLobbies[lobby.lobbyId] ~= lobby then
+		return
+	end
+	lastActiveLobbyId = lobby.lobbyId
+	local payload = buildLocalLobbyState(lobby)
+	for _, userId in ipairs(lobby.memberOrder) do
+		local memberPlayer = findPlayerByUserId(userId)
+		if memberPlayer ~= nil then
+			VoyageData.safeFire(Remotes.LobbyState, memberPlayer, payload)
+		end
+	end
+	updateLocalLobbyAttributes()
+end
+
+-- Pending invites ------------------------------------------------------------
+
+local function clearLocalInviteRecord(lobby: any, record: any): ()
+	if type(lobby) ~= "table" or type(record) ~= "table" then
+		return
+	end
+	local inviteId = record.inviteId
+	if inviteId ~= nil and lobby.invites[inviteId] == record then
+		lobby.invites[inviteId] = nil
+	end
+	local pending = pendingInvites[record.targetUserId]
+	if pending ~= nil and pending.lobbyId == lobby.lobbyId and pending.inviteId == inviteId then
+		pendingInvites[record.targetUserId] = nil
+	end
+end
+
+local function clearLobbyInvites(lobby: any): ()
+	if type(lobby) ~= "table" or lobby.invites == nil then
+		return
+	end
+	for _, record in pairs(lobby.invites) do
+		local pending = pendingInvites[record.targetUserId]
+		if pending ~= nil and pending.lobbyId == lobby.lobbyId and pending.inviteId == record.inviteId then
+			pendingInvites[record.targetUserId] = nil
+		end
+	end
+	lobby.invites = {}
+end
+
+local function cancelPendingInviteForUser(userId: number): ()
+	local pending = pendingInvites[userId]
+	if pending == nil then
+		return
+	end
+	local lobby = localLobbies[pending.lobbyId]
+	if lobby ~= nil then
+		local record = lobby.invites[pending.inviteId]
+		if record ~= nil then
+			clearLocalInviteRecord(lobby, record)
+			return
+		end
+	end
+	pendingInvites[userId] = nil
+end
+
+local function sendInviteResult(record: any, accepted: boolean, reason: string): ()
+	if type(record) ~= "table" then
+		return
+	end
+	local inviter = findPlayerByUserId(record.fromUserId)
+	if inviter == nil then
+		return
+	end
+	VoyageData.safeFire(Remotes.InviteResult, inviter, VoyageData.buildInviteResult({
+		InviteId = record.inviteId,
+		TargetUserId = record.targetUserId,
+		TargetDisplayName = record.targetDisplayName,
+		Accepted = accepted,
+		Reason = reason,
+	}))
+end
+
+local function expireLocalInvite(lobby: any, record: any): ()
+	if localLobbies[lobby.lobbyId] ~= lobby or lobby.invites[record.inviteId] ~= record then
+		return
+	end
+	clearLocalInviteRecord(lobby, record)
+	sendInviteResult(record, false, "expired")
+end
+
+scheduleInviteExpiry = function(lobby: any, record: any): ()
+	task.spawn(function()
+		while localLobbies[lobby.lobbyId] == lobby and lobby.invites[record.inviteId] == record do
+			local remaining = record.expiresAt - Workspace:GetServerTimeNow()
+			if remaining <= 0 then
+				break
+			end
+			task.wait(remaining)
+		end
+		expireLocalInvite(lobby, record)
+	end)
+end
+
+-- Members --------------------------------------------------------------------
+
+local addLocalMember: (any, any) -> boolean
+
+local function createLocalLobby(player: any, capacity: number): any?
+	local lobbyId = VoyageData.generateGuid(HttpService)
+	if lobbyId == nil then
+		return nil
+	end
+	local lobby = {
+		lobbyId = lobbyId,
+		inviteCode = VoyageData.makeInviteCode(),
+		hostUserId = nil :: number?,
+		capacity = capacity,
+		visibility = "InviteOnly",
+		state = States.Open,
+		launchAt = nil :: number?,
+		sessionId = nil :: string?,
+		gameServerId = nil :: string?,
+		sessionExpectedUserIds = nil :: { number }?,
+		sessionCreatedAt = nil :: number?,
+		message = nil :: string?,
+		generation = 0,
+		launchToken = 0,
+		launchFailed = false,
+		joinCounter = 0,
+		memberOrder = {} :: { number },
+		members = {} :: { [number]: any },
+		invites = {} :: { [string]: any },
+	}
+	localLobbies[lobbyId] = lobby
+	addLocalMember(lobby, player)
+	return lobby
+end
+
+addLocalMember = function(lobby: any, player: any): boolean
+	local userId = player.UserId
+	if lobby.members[userId] ~= nil or playerLobby[userId] ~= nil then
+		return false
+	end
+	if #lobby.memberOrder >= lobby.capacity then
+		return false
+	end
+	if lobby.hostUserId == nil then
+		lobby.hostUserId = userId
+	end
+	lobby.joinCounter += 1
+	lobby.members[userId] = {
+		userId = userId,
+		displayName = VoyageData.sanitizeDisplayName(player.DisplayName),
+		joinOrder = lobby.joinCounter,
+	}
+	table.insert(lobby.memberOrder, userId)
+	playerLobby[userId] = lobby.lobbyId
+	player:SetAttribute("VoyageLobbyId", lobby.lobbyId)
+	return true
+end
+
+local function removeLocalMember(lobby: any, userId: number): boolean
+	if lobby.members[userId] == nil then
+		return false
+	end
+	lobby.members[userId] = nil
+	local index = table.find(lobby.memberOrder, userId)
+	if index ~= nil then
+		table.remove(lobby.memberOrder, index)
+	end
+	if playerLobby[userId] == lobby.lobbyId then
+		playerLobby[userId] = nil
+	end
+	local pending = pendingInvites[userId]
+	if pending ~= nil and pending.lobbyId == lobby.lobbyId then
+		local record = lobby.invites[pending.inviteId]
+		if record ~= nil then
+			clearLocalInviteRecord(lobby, record)
+		else
+			pendingInvites[userId] = nil
+		end
+	end
+	local memberPlayer = findPlayerByUserId(userId)
+	if memberPlayer ~= nil then
+		memberPlayer:SetAttribute("VoyageLobbyId", nil)
+	end
+	return true
+end
+
+deleteLocalLobby = function(lobby: any, message: any?, notifyMembers: boolean?): ()
+	if type(lobby) ~= "table" then
+		return
+	end
+	local remaining = {}
+	if notifyMembers ~= false then
+		for _, userId in ipairs(lobby.memberOrder) do
+			local memberPlayer = findPlayerByUserId(userId)
+			if memberPlayer ~= nil then
+				table.insert(remaining, memberPlayer)
+			end
+		end
+	end
+	local exited = VoyageData.buildLobbyExited("closed", message)
+	localLobbies[lobby.lobbyId] = nil
+	lobby.generation += 1
+	lobby.launchToken += 1
+	for _, userId in ipairs(lobby.memberOrder) do
+		if playerLobby[userId] == lobby.lobbyId then
+			playerLobby[userId] = nil
+		end
+	end
+	clearLobbyInvites(lobby)
+	lobby.memberOrder = {}
+	lobby.members = {}
+	lobby.state = States.Closed
+	if lastActiveLobbyId == lobby.lobbyId then
+		lastActiveLobbyId = nil
+	end
+	updateLocalLobbyAttributes()
+	for _, memberPlayer in ipairs(remaining) do
+		memberPlayer:SetAttribute("VoyageLobbyId", nil)
+		VoyageData.safeFire(Remotes.LobbyExited, memberPlayer, exited)
+	end
+end
+
+-- Countdown / launch ---------------------------------------------------------
+
+cancelLocalCountdown = function(lobby: any, message: string?): boolean
+	if localLobbies[lobby.lobbyId] ~= lobby or lobby.state ~= States.Countdown then
+		return false
+	end
+	lobby.generation += 1
+	lobby.launchToken += 1
+	lobby.state = States.Open
+	lobby.launchAt = nil
+	lobby.sessionId = nil
+	lobby.gameServerId = nil
+	lobby.sessionExpectedUserIds = nil
+	lobby.sessionCreatedAt = nil
+	lobby.message = nil
+	lobby.launchFailed = false
+	publishLocalLobbyState(lobby)
+	if message ~= nil then
+		for _, userId in ipairs(lobby.memberOrder) do
+			local memberPlayer = findPlayerByUserId(userId)
+			if memberPlayer ~= nil then
+				VoyageData.safeFire(Remotes.VoyageError, memberPlayer, message)
+			end
+		end
+	end
+	return true
+end
+
+handleLocalLaunchFailure = function(lobby: any, token: number, detail: string?): ()
+	if localLobbies[lobby.lobbyId] ~= lobby or lobby.state ~= States.Launching then
+		return
+	end
+	if lobby.launchToken ~= token then
+		return
+	end
+	if detail ~= nil then
+		warn("[VoyageMenuServer] local launch failure: " .. tostring(detail))
+		setLastError(detail)
+	end
+	lobby.launchToken += 1
+	lobby.generation += 1
+	lobby.state = States.Open
+	lobby.launchAt = nil
+	lobby.sessionId = nil
+	lobby.gameServerId = nil
+	lobby.sessionExpectedUserIds = nil
+	lobby.sessionCreatedAt = nil
+	lobby.launchFailed = false
+	lobby.message = "Voyage could not begin — try again"
+	publishLocalLobbyState(lobby)
+	for _, userId in ipairs(lobby.memberOrder) do
+		local memberPlayer = findPlayerByUserId(userId)
+		if memberPlayer ~= nil then
+			VoyageData.safeFire(Remotes.VoyageError, memberPlayer, lobby.message)
+		end
+	end
+end
+
+local spawnLocalCountdownWorker: (any, number) -> ()
+
+beginLocalLaunch = function(lobby: any, generation: number): ()
+	if localLobbies[lobby.lobbyId] ~= lobby or lobby.generation ~= generation or lobby.state ~= States.Countdown then
+		return
+	end
+	local lobbyId = lobby.lobbyId
+	if lobbyId == nil then
+		return
+	end
+
+	local crew = {}
+	local roster = {}
+	for _, userId in ipairs(lobby.memberOrder) do
+		local memberPlayer = findPlayerByUserId(userId)
+		if memberPlayer ~= nil then
+			table.insert(crew, memberPlayer)
+			table.insert(roster, userId)
+		end
+	end
+	if #crew == 0 then
+		deleteLocalLobby(lobby, "The crew has dispersed — the voyage was cancelled.", false)
+		return
+	end
+	if #crew < Config.MinCrew then
+		cancelLocalCountdown(lobby, "Not enough crew to set sail.")
+		return
+	end
+	if #crew > Config.MaxCrew then
+		cancelLocalCountdown(lobby, "The crew is larger than the ship allows.")
+		return
+	end
+
+	lobby.generation += 1
+	lobby.state = States.Launching
+	lobby.message = nil
+	lobby.launchFailed = false
+	lobby.launchToken += 1
+	local token = lobby.launchToken
+
+	if lobby.sessionId == nil or lobby.gameServerId == nil then
+		local sessionId = VoyageData.generateGuid(HttpService)
+		local gameServerId = VoyageData.generateGuid(HttpService)
+		if sessionId == nil or gameServerId == nil then
+			handleLocalLaunchFailure(lobby, token, "GUID generation failed for voyage session")
+			return
+		end
+		lobby.sessionId = sessionId
+		lobby.gameServerId = gameServerId
+		lobby.sessionExpectedUserIds = roster
+		lobby.sessionCreatedAt = Workspace:GetServerTimeNow()
+	end
+
+	local sessions = getSessionsMap()
+	if sessions == nil then
+		handleLocalLaunchFailure(lobby, token, "Voyage sessions store unavailable")
+		return
+	end
+
+	local baseRecord = VoyageData.newSessionRecord({
+		SessionId = lobby.sessionId,
+		Mode = "Multiplayer",
+		LobbyId = lobbyId,
+		GameServerId = lobby.gameServerId,
+		PlaceId = Config.GamePlaceId,
+		ExpectedUserIds = lobby.sessionExpectedUserIds,
+		HostUserId = lobby.hostUserId,
+		State = "Launching",
+		CreatedAt = lobby.sessionCreatedAt,
+		TTLSeconds = Config.VoyageSessionTTLSeconds,
+	})
+	local sessionTransform = function(oldValue: any, oldSortKey: any): (any, any?)
+		local updated = VoyageData.copyTable(baseRecord)
+		if type(oldValue) == "table" then
+			updated.ArrivedUserIds = VoyageData.copyNumberList(oldValue.ArrivedUserIds)
+			if oldValue.State == "Active" then
+				updated.State = "Active"
+			end
+			if VoyageData.isFiniteNumber(oldValue.CreatedAt) then
+				updated.CreatedAt = oldValue.CreatedAt
+			end
+			local oldExpected = VoyageData.copyNumberList(oldValue.ExpectedUserIds)
+			if #oldExpected > 0 then
+				updated.ExpectedUserIds = oldExpected
+			end
+		end
+		local now = Workspace:GetServerTimeNow()
+		updated.LastHeartbeat = now
+		updated.Expiry = now + Config.VoyageSessionTTLSeconds
+		return updated, oldSortKey or updated.CreatedAt or now
+	end
+	local sessionOk, _, _, sessionErr = VoyageData.updateAsync(
+		sessions,
+		lobby.sessionId,
+		sessionTransform,
+		Config.VoyageSessionTTLSeconds,
+		Config.MemoryStoreMaxAttempts,
+		Config.MemoryStoreBackoffBaseSeconds
+	)
+	if not sessionOk then
+		handleLocalLaunchFailure(lobby, token, "Session record write failed: " .. tostring(sessionErr))
+		return
+	end
+
+	local options = Instance.new("TeleportOptions")
+	options.ReservedServerId = lobby.gameServerId
+	options:SetTeleportData(VoyageData.gameTeleportData(lobbyId, lobby.sessionId))
+
+	for _, memberPlayer in ipairs(crew) do
+		VoyageData.safeFire(Remotes.VoyagePreparing, memberPlayer, "Setting sail…")
+	end
+	publishLocalLobbyState(lobby)
+
+	local ok, err = pcall(function()
+		TeleportService:TeleportAsync(Config.GamePlaceId, crew, options)
+	end)
+	if not ok then
+		handleLocalLaunchFailure(lobby, token, "TeleportAsync error: " .. tostring(err))
+		return
+	end
+
+	task.delay(Config.LaunchWatchdogSeconds, function()
+		if localLobbies[lobby.lobbyId] ~= lobby or lobby.state ~= States.Launching then
+			return
+		end
+		if lobby.launchToken ~= token then
+			return
+		end
+		if #lobby.memberOrder > 0 then
+			handleLocalLaunchFailure(lobby, token, "Teleport did not complete before watchdog")
+		end
+	end)
+end
+
+spawnLocalCountdownWorker = function(lobby: any, generation: number): ()
+	task.spawn(function()
+		while true do
+			if localLobbies[lobby.lobbyId] ~= lobby or lobby.generation ~= generation or lobby.state ~= States.Countdown then
+				return
+			end
+			local launchAt = lobby.launchAt
+			if launchAt == nil then
+				return
+			end
+			local remaining = launchAt - Workspace:GetServerTimeNow()
+			if remaining <= 0 then
+				break
+			end
+			Workspace:SetAttribute("VoyageCountdownRemaining", remaining)
+			task.wait(math.min(Config.CountdownAttributeIntervalSeconds, remaining))
+		end
+		if localLobbies[lobby.lobbyId] ~= lobby or lobby.generation ~= generation or lobby.state ~= States.Countdown then
+			return
+		end
+		Workspace:SetAttribute("VoyageCountdownRemaining", 0)
+		beginLocalLaunch(lobby, generation)
+	end)
+end
+
+-- Remote handlers (Menu runtime) --------------------------------------------
+
+local function handleRequestInviteList(player: any): ()
+	local candidates = {}
+	local lobby = getPlayerLocalLobby(player)
+	if lobby ~= nil and lobby.hostUserId == player.UserId then
+		for _, candidate in ipairs(Players:GetPlayers()) do
+			local userId = candidate.UserId
+			if userId ~= player.UserId
+				and playerLobby[userId] == nil
+				and pendingInvites[userId] == nil
+			then
+				local candidateGuard = guards[candidate]
+				local occupied = candidateGuard ~= nil and (candidateGuard.busy or candidateGuard.pendingTeleport ~= nil)
+				if not occupied then
+					table.insert(candidates, {
+						UserId = userId,
+						DisplayName = candidate.DisplayName,
+					})
+				end
+			end
+		end
+	end
+	VoyageData.safeFire(Remotes.InvitePlayerList, player, VoyageData.buildInviteCandidateList(candidates))
+end
+
+local function handleInvitePlayer(player: any, rawTargetUserId: any): ()
+	local targetUserId = VoyageData.validateUserId(rawTargetUserId)
+	if targetUserId == nil then
+		return
+	end
+	local lobby = getPlayerLocalLobby(player)
+	if lobby == nil then
+		sendError(player, "Open an invite-only crew before inviting sailors.")
+		return
+	end
+	if lobby.hostUserId ~= player.UserId then
+		sendError(player, "Only the crew leader can invite sailors.")
+		return
+	end
+	if lobby.state ~= States.Open then
+		sendError(player, "Invites can only be sent before the countdown starts.")
+		return
+	end
+	if targetUserId == player.UserId then
+		sendError(player, "You cannot invite yourself.")
+		return
+	end
+	if #lobby.memberOrder >= lobby.capacity then
+		sendError(player, "Your crew is already full.")
+		return
+	end
+	local targetPlayer = findPlayerByUserId(targetUserId)
+	if targetPlayer == nil then
+		sendError(player, "That sailor is no longer in the harbor.")
+		return
+	end
+	if playerLobby[targetUserId] ~= nil then
+		sendError(player, "That sailor is already in a crew.")
+		return
+	end
+	if pendingInvites[targetUserId] ~= nil then
+		sendError(player, "That sailor already has a pending invite.")
+		return
+	end
+	local targetGuard = guards[targetPlayer]
+	if targetGuard ~= nil and (targetGuard.busy or targetGuard.pendingTeleport ~= nil) then
+		sendError(player, "That sailor is already booked on a voyage.")
+		return
+	end
+	local inviteId = VoyageData.generateGuid(HttpService)
+	if inviteId == nil then
+		sendError(player, "Could not send the invite — try again.")
+		return
+	end
+	local timeout = Config.InviteTimeoutSeconds
+	local now = Workspace:GetServerTimeNow()
+	local record = {
+		inviteId = inviteId,
+		lobbyId = lobby.lobbyId,
+		fromUserId = player.UserId,
+		targetUserId = targetUserId,
+		targetDisplayName = VoyageData.sanitizeDisplayName(targetPlayer.DisplayName),
+		expiresAt = now + timeout,
+	}
+	lobby.invites[inviteId] = record
+	pendingInvites[targetUserId] = {
+		lobbyId = lobby.lobbyId,
+		inviteId = inviteId,
+	}
+
+	VoyageData.safeFire(Remotes.LobbyInvite, targetPlayer, VoyageData.buildLobbyInvite({
+		InviteId = inviteId,
+		FromUserId = player.UserId,
+		FromDisplayName = getLocalHostDisplayName(lobby),
+		LobbyId = lobby.lobbyId,
+		Capacity = lobby.capacity,
+		MemberCount = #lobby.memberOrder,
+		TimeoutSeconds = timeout,
+		ExpiresAt = record.expiresAt,
+	}))
+	scheduleInviteExpiry(lobby, record)
+end
+
+local function handleRespondInvite(player: any, rawInviteId: any, rawAccept: any): ()
+	if type(rawAccept) ~= "boolean" then
+		return
+	end
+	local inviteId = VoyageData.validateInviteId(rawInviteId)
+	if inviteId == nil then
+		sendError(player, "That crew invite is no longer available.")
+		return
+	end
+	local pending = pendingInvites[player.UserId]
+	if pending == nil or pending.inviteId ~= inviteId then
+		sendError(player, "That crew invite is no longer available.")
+		return
+	end
+	local lobby = localLobbies[pending.lobbyId]
+	local record = if lobby ~= nil then lobby.invites[inviteId] else nil
+	if type(record) ~= "table" then
+		if lobby ~= nil then
+			local stillPending = pendingInvites[player.UserId]
+			if stillPending ~= nil and stillPending.inviteId == inviteId then
+				pendingInvites[player.UserId] = nil
+			end
+		else
+			pendingInvites[player.UserId] = nil
+		end
+		sendError(player, "That crew invite is no longer available.")
+		return
+	end
+	if Workspace:GetServerTimeNow() > record.expiresAt then
+		clearLocalInviteRecord(lobby, record)
+		sendInviteResult(record, false, "expired")
+		sendError(player, "That crew invite has expired.")
+		return
+	end
+	if not rawAccept then
+		clearLocalInviteRecord(lobby, record)
+		sendInviteResult(record, false, "declined")
+		return
+	end
+	if lobby.state ~= States.Open then
+		clearLocalInviteRecord(lobby, record)
+		sendInviteResult(record, false, "unavailable")
+		sendError(player, "That crew is no longer available.")
+		return
+	end
+	if playerLobby[player.UserId] ~= nil then
+		clearLocalInviteRecord(lobby, record)
+		sendInviteResult(record, false, "unavailable")
+		sendError(player, "You are already in a crew.")
+		return
+	end
+	if #lobby.memberOrder >= lobby.capacity then
+		clearLocalInviteRecord(lobby, record)
+		sendInviteResult(record, false, "full")
+		sendError(player, "That crew is already full.")
+		return
+	end
+	local guard = getGuard(player)
+	if guard.busy or guard.pendingTeleport ~= nil then
+		clearLocalInviteRecord(lobby, record)
+		sendInviteResult(record, false, "unavailable")
+		sendError(player, "A voyage request is already in progress.")
+		return
+	end
+	clearLocalInviteRecord(lobby, record)
+	if not addLocalMember(lobby, player) then
+		sendInviteResult(record, false, "full")
+		sendError(player, "That crew is already full.")
+		return
+	end
+	publishLocalLobbyState(lobby)
+	sendInviteResult(record, true, "joined")
+end
+
+local function handleLocalHostLeft(lobby: any): ()
+	-- Invites belong to the departing host; cancel them so nobody joins on a stale invite.
+	clearLobbyInvites(lobby)
+	if #lobby.memberOrder == 0 then
+		deleteLocalLobby(lobby, "The captain closed the crew.", false)
+		return
+	end
+	local newHostId = lobby.memberOrder[1]
+	lobby.hostUserId = newHostId
+	if lobby.state == States.Countdown and #lobby.memberOrder < Config.MinCrew then
+		cancelLocalCountdown(lobby, "Not enough crew to set sail.")
+		return
+	end
+	publishLocalLobbyState(lobby)
+end
+
+local function handleKickLocalPlayer(player: any, rawTargetUserId: any): ()
+	local targetUserId = VoyageData.validateUserId(rawTargetUserId)
+	if targetUserId == nil then
+		return
+	end
+	local lobby = getPlayerLocalLobby(player)
+	if lobby == nil then
+		sendError(player, "You are not aboard a crew lobby.")
+		return
+	end
+	if lobby.hostUserId ~= player.UserId then
+		sendError(player, "Only the crew leader can remove sailors.")
+		return
+	end
+	if targetUserId == player.UserId then
+		sendError(player, "You cannot remove yourself from the crew.")
+		return
+	end
+	if lobby.state == States.Launching then
+		sendError(player, "The voyage is already setting sail.")
+		return
+	end
+	if lobby.members[targetUserId] == nil then
+		sendError(player, "That sailor is not in your crew.")
+		return
+	end
+	local wasCountdown = lobby.state == States.Countdown
+	removeLocalMember(lobby, targetUserId)
+	local targetPlayer = findPlayerByUserId(targetUserId)
+	if targetPlayer ~= nil then
+		VoyageData.safeFire(Remotes.LobbyExited, targetPlayer, VoyageData.buildLobbyExited("kicked", "The captain removed you from the crew."))
+	end
+	if #lobby.memberOrder == 0 then
+		deleteLocalLobby(lobby, "The captain closed the crew.", false)
+		return
+	end
+	if wasCountdown and #lobby.memberOrder < Config.MinCrew then
+		cancelLocalCountdown(lobby, "Not enough crew to set sail.")
+		return
+	end
+	publishLocalLobbyState(lobby)
+end
+
+local function handleLeaveLocalLobby(player: any): ()
+	local lobby = getPlayerLocalLobby(player)
+	if lobby == nil then
+		sendError(player, "You are not aboard a crew lobby.")
+		return
+	end
+	if lobby.state == States.Launching then
+		sendError(player, "The voyage is already setting sail.")
+		return
+	end
+	local wasHost = lobby.hostUserId == player.UserId
+	local wasCountdown = lobby.state == States.Countdown
+	removeLocalMember(lobby, player.UserId)
+	VoyageData.safeFire(Remotes.LobbyExited, player, VoyageData.buildLobbyExited("left", "You left the crew."))
+	if wasHost then
+		handleLocalHostLeft(lobby)
+		return
+	end
+	if #lobby.memberOrder == 0 then
+		deleteLocalLobby(lobby, nil, false)
+		return
+	end
+	if wasCountdown and #lobby.memberOrder < Config.MinCrew then
+		cancelLocalCountdown(lobby, "Not enough crew to set sail.")
+		return
+	end
+	publishLocalLobbyState(lobby)
+end
+
+local function handleStartLocalCountdown(lobby: any, player: any): ()
+	if lobby == nil or localLobbies[lobby.lobbyId] ~= lobby or lobby.members[player.UserId] == nil then
+		sendError(player, "You are not aboard a crew lobby.")
+		return
+	end
+	if player.UserId ~= lobby.hostUserId then
+		sendError(player, "Only the crew leader can start the voyage.")
+		return
+	end
+	if lobby.state == States.Countdown then
+		sendError(player, "The countdown is already underway.")
+		return
+	elseif lobby.state == States.Launching then
+		sendError(player, "The voyage is already setting sail.")
+		return
+	elseif lobby.state ~= States.Open then
+		sendError(player, "The voyage is not ready to start.")
+		return
+	end
+	local count = #lobby.memberOrder
+	if count < Config.MinCrew then
+		sendError(player, "At least one sailor is needed to set sail.")
+		return
+	end
+	if count > Config.MaxCrew then
+		sendError(player, "The crew is larger than the ship allows.")
+		return
+	end
+	local launchAt = Workspace:GetServerTimeNow() + Config.LaunchCountdownSeconds
+	lobby.state = States.Countdown
+	lobby.launchAt = launchAt
+	lobby.sessionId = nil
+	lobby.gameServerId = nil
+	lobby.sessionExpectedUserIds = nil
+	lobby.sessionCreatedAt = nil
+	lobby.message = nil
+	lobby.launchFailed = false
+	lobby.launchToken += 1
+	lobby.generation += 1
+	local generation = lobby.generation
+	publishLocalLobbyState(lobby)
+	for _, userId in ipairs(lobby.memberOrder) do
+		local memberPlayer = findPlayerByUserId(userId)
+		if memberPlayer ~= nil then
+			VoyageData.safeFire(Remotes.CountdownStarted, memberPlayer, launchAt)
+		end
+	end
+	spawnLocalCountdownWorker(lobby, generation)
+end
+
+local function handleCancelLocalCountdown(lobby: any, player: any): ()
+	if lobby == nil or localLobbies[lobby.lobbyId] ~= lobby or lobby.members[player.UserId] == nil then
+		sendError(player, "You are not aboard a crew lobby.")
+		return
+	end
+	if player.UserId ~= lobby.hostUserId then
+		sendError(player, "Only the crew leader can cancel the countdown.")
+		return
+	end
+	if lobby.state == States.Launching then
+		sendError(player, "The voyage is already setting sail.")
+		return
+	end
+	if lobby.state ~= States.Countdown or not cancelLocalCountdown(lobby, nil) then
+		sendError(player, "There is no countdown to cancel.")
+	end
+end
+
+local function handleLocalPlayerRemoving(player: any): ()
+	local userId = player.UserId
+	local lobby = getPlayerLocalLobby(player)
+	if lobby == nil then
+		cancelPendingInviteForUser(userId)
+		return
+	end
+	local wasHost = lobby.hostUserId == userId
+	local wasCountdown = lobby.state == States.Countdown
+	local wasLaunching = lobby.state == States.Launching
+	removeLocalMember(lobby, userId)
+	if #lobby.memberOrder == 0 then
+		deleteLocalLobby(lobby, "The crew has dispersed — the voyage was cancelled.", false)
+		return
+	end
+	if wasHost then
+		handleLocalHostLeft(lobby)
+		return
+	end
+	if wasLaunching then
+		return
+	end
+	if wasCountdown and #lobby.memberOrder < Config.MinCrew then
+		cancelLocalCountdown(lobby, "Not enough crew to set sail.")
+		return
+	end
+	publishLocalLobbyState(lobby)
+end
+
+-- ---------------------------------------------------------------------------
 -- TeleportInitFailed: clear guards, roll back pending records, notify player
 -- ---------------------------------------------------------------------------
 
 TeleportService.TeleportInitFailed:Connect(function(player: any, teleportResult: any, errorMessage: any, placeId: any, teleportOptions: any)
 	local guard = guards[player]
-	if guard == nil then
-		return
-	end
-	local pending = guard.pendingTeleport
+	local pending = if guard ~= nil then guard.pendingTeleport else nil
 	if pending == nil then
+		local lobby = getPlayerLocalLobby(player)
+		if lobby ~= nil and lobby.state == States.Launching then
+			local structured = string.format(
+				"LocalLaunch TeleportInitFailed player=%s result=%s place=%s message=%s",
+				tostring(player.UserId),
+				tostring(teleportResult),
+				tostring(placeId),
+				tostring(errorMessage)
+			)
+			handleLocalLaunchFailure(lobby, lobby.launchToken, structured)
+		end
 		return
 	end
 	local structured = string.format(
@@ -336,6 +1252,10 @@ end)
 -- ---------------------------------------------------------------------------
 
 local function handleRequestSoloVoyage(player: any): ()
+	if isLocalLobbyMember(player) then
+		sendError(player, "Leave your crew before setting a new course.")
+		return
+	end
 	local guard = getGuard(player)
 	if not consumeGeneralCooldown(guard) then
 		sendError(player, "Please wait a moment before setting a new course.")
@@ -391,6 +1311,17 @@ local function handleRequestSoloVoyage(player: any): ()
 		sessionId = sessionId,
 	}
 	sendPreparing(player, "Charting a course for open water…")
+
+	-- Studio local Play cannot teleport to the same place; hand off in-place so
+	-- the Solo flow can be played and verified directly in Studio. Published
+	-- servers still use TeleportService below.
+	if RunService:IsStudio() and Config.GamePlaceId == game.PlaceId then
+		guard.pendingTeleport = nil
+		guard.busy = false
+		Workspace:SetAttribute("VoyageRuntimeMode", "Game")
+		player:SetAttribute("VoyageMode", "Game")
+		return
+	end
 
 	local options = Instance.new("TeleportOptions")
 	options.ReservedServerId = reservedServerId
@@ -486,6 +1417,10 @@ end
 -- ---------------------------------------------------------------------------
 
 local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: any): ()
+	if isLocalLobbyMember(player) then
+		sendError(player, "You already have an active crew lobby.")
+		return
+	end
 	local guard = getGuard(player)
 	if not consumeGeneralCooldown(guard) then
 		sendError(player, "Please wait a moment before opening another crew lobby.")
@@ -520,6 +1455,23 @@ local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: a
 		if existingId ~= nil then
 			guard.activeLobbyId = existingId
 		end
+		return
+	end
+
+	-- Invite-only crews stay in this Menu server: no directory entry, no
+	-- reserved server, no teleport. Reply immediately with LobbyState.
+	-- Multiple crews may coexist; a player can only be in one at a time.
+	if visibility == "InviteOnly" then
+		local lobby = createLocalLobby(player, capacity)
+		if lobby == nil then
+			guard.busy = false
+			setLastError("GUID generation failed during CreateLobby")
+			sendError(player, "Could not open your crew lobby — try again.")
+			return
+		end
+		guard.busy = false
+		guard.pendingTeleport = nil
+		publishLocalLobbyState(lobby)
 		return
 	end
 
@@ -602,6 +1554,10 @@ end
 -- ---------------------------------------------------------------------------
 
 local function handleJoinLobby(player: any, rawLobbyId: any): ()
+	if isLocalLobbyMember(player) then
+		sendError(player, "Leave your crew before joining another crew.")
+		return
+	end
 	local guard = getGuard(player)
 	if not consumeGeneralCooldown(guard) then
 		sendError(player, "Please wait a moment before joining a crew.")
@@ -790,6 +1746,7 @@ end
 
 local function onPlayerRemoving(player: any): ()
 	guards[player] = nil
+	handleLocalPlayerRemoving(player)
 end
 
 -- ---------------------------------------------------------------------------
@@ -836,8 +1793,14 @@ Remotes.JoinLobby.OnServerEvent:Connect(function(player: any, lobbyId: any)
 	handleJoinLobby(player, lobbyId)
 end)
 
--- The menu place is not a lobby; authoritative handling lives in VoyageLobbyServer.
 Remotes.LeaveLobby.OnServerEvent:Connect(function(player: any)
+	if runtimeMode ~= "Menu" then
+		return
+	end
+	if isLocalLobbyMember(player) then
+		handleLeaveLocalLobby(player)
+		return
+	end
 	if not guardMenuOnly(player) then
 		return
 	end
@@ -845,6 +1808,13 @@ Remotes.LeaveLobby.OnServerEvent:Connect(function(player: any)
 end)
 
 Remotes.StartCountdown.OnServerEvent:Connect(function(player: any)
+	if runtimeMode ~= "Menu" then
+		return
+	end
+	if isLocalLobbyMember(player) then
+		handleStartLocalCountdown(getPlayerLocalLobby(player), player)
+		return
+	end
 	if not guardMenuOnly(player) then
 		return
 	end
@@ -852,6 +1822,13 @@ Remotes.StartCountdown.OnServerEvent:Connect(function(player: any)
 end)
 
 Remotes.CancelCountdown.OnServerEvent:Connect(function(player: any)
+	if runtimeMode ~= "Menu" then
+		return
+	end
+	if isLocalLobbyMember(player) then
+		handleCancelLocalCountdown(getPlayerLocalLobby(player), player)
+		return
+	end
 	if not guardMenuOnly(player) then
 		return
 	end
@@ -859,10 +1836,45 @@ Remotes.CancelCountdown.OnServerEvent:Connect(function(player: any)
 end)
 
 Remotes.SetLobbyVisibility.OnServerEvent:Connect(function(player: any, _visibility: any)
+	if runtimeMode ~= "Menu" then
+		return
+	end
+	if isLocalLobbyMember(player) then
+		sendError(player, "Invite-only crews cannot be listed publicly.")
+		return
+	end
 	if not guardMenuOnly(player) then
 		return
 	end
 	sendError(player, "You are not aboard a crew lobby.")
+end)
+
+Remotes.RequestInviteList.OnServerEvent:Connect(function(player: any)
+	if runtimeMode ~= "Menu" then
+		return
+	end
+	handleRequestInviteList(player)
+end)
+
+Remotes.InvitePlayer.OnServerEvent:Connect(function(player: any, targetUserId: any)
+	if runtimeMode ~= "Menu" then
+		return
+	end
+	handleInvitePlayer(player, targetUserId)
+end)
+
+Remotes.RespondInvite.OnServerEvent:Connect(function(player: any, inviteId: any, accept: any)
+	if runtimeMode ~= "Menu" then
+		return
+	end
+	handleRespondInvite(player, inviteId, accept)
+end)
+
+Remotes.KickPlayer.OnServerEvent:Connect(function(player: any, targetUserId: any)
+	if runtimeMode ~= "Menu" then
+		return
+	end
+	handleKickLocalPlayer(player, targetUserId)
 end)
 
 -- ---------------------------------------------------------------------------

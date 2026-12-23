@@ -335,3 +335,119 @@ bash tools/sync_storm_ocean.sh noplay   # deploy scripts + lighting style
 ```
 QA hooks: `Workspace.StormQualityTier` = low/medium/high; `ReplicatedFirst.HandoffSignals`
 QA events; `PoolDebug` attributes listed in §2.
+
+---
+
+## 10. Revisions (2026-12-23): open gradient sky + partial CloudCards, darker sailing light, waterfall blue-block fix
+
+- **Sky mechanism (supersedes earlier full-cloud skybox reverts)**: user rejected full-cloud
+  skybox imagery ("the whole sky shouldn't be clouds, only some parts") and asked for the
+  pre-3D-cloud painted CloudCards mechanism. `StormSkyConfig`:
+  - `SkyboxOnly = false` so `StormWeather` builds the painted `CloudCards/` deck again;
+    `HeroClouds.Enabled = false` and the hero-builder call is gated on
+    `StormSkyConfig.HeroClouds.Enabled == true` (no 3D cloud meshes ever run).
+  - `SkyFacesTitle` and `SkyFaces` (base AND flash) are the plain gradient StormGrey sky
+    textures (verified in `_asset_ids.json`):
+    sides Rt/Lf/Bk/Ft = `rbxassetid://88441351756671` (StormGrey_skySide),
+    Up = `rbxassetid://80154768900085` (StormGrey_skyUp),
+    Dn = `rbxassetid://130165588077738` (StormGrey_skyDown). No cloud images and no
+    flash face swap; lightning flashes through Lighting/cards/beams. `CaveSkyFace`
+    unchanged (`rbxassetid://74824568540475`).
+  - `StormSkyConfig.Assets` re-enabled approved soft V2 art: Canopy_A 79569834969344,
+    Canopy_B 86398411790655, Tower 72743609054169, Anvil 85200644667976, Shelf
+    76429580408721, Mammatus 122186625716945, Scud_A 81462545643466, Scud_B
+    133983600267275, RainCurtain 109414703704387. Generic `cloudBank/cloudPuff/
+    cloudWisp/cloudCeiling` defaults resolve to approved StormGrey IDs (110612097648761,
+    73255385541025, 88741848256677, 121313455807034) via `skyTexture()` in StormWeather.
+- **Partial sky coverage (StormWeather)**: cloud cards are clustered in two sectors -
+  primary storm wall around `WALL_FOCUS_AZ` (-Z) and one secondary side/back bank at
+  `SECONDARY_FOCUS_AZ = WALL_FOCUS_AZ + 2.2`. Overhead ceiling sheet removed
+  (`ceilingCards = 0` all tiers), horizon banks/towers/anvils/rain cores/canopy/scud are
+  sector-limited (no 2pi rings), shelf arc shortened to 1.4 rad, canopy widths reduced to
+  1150-1500 on wall flanks. Counts: high 2 horizon / 2 tower / 1 anvil / 2 core / 2 canopy /
+  1 shelf / 1 mammatus / 2 scud; medium 1/1/1/1/1/1/0/1; low 1/1/1/1/1/1/0/0. Open
+  sky/zenith/opposite sector left as gradient (~50-70% open).
+- **Title menu (`MenuStormVfx`)**: builds a 6-card partial CloudCards deck on `start()`
+  (camera-facing SurfaceGui/ImageLabels using approved V2 Tower/Canopy/Shelf/Scud/Anvil
+  art, LightInfluence 0, dark cool tint, no CanCollide/Query/Touch, no 3D meshes / no
+  skybox cloud images), placed in left upper/low and right high flank sectors around the
+  title board with centre/zenith/moon sector clear; gently drifts/follows the camera,
+  brightens on cloud flash via `_applyCloudFlash`, destroyed on `stop()`/`destroy()`.
+  Sky base/flash application is safe (identical gradient faces).
+- **Sailing lighting (preserved)**: `StormPresets.storm` `brightness` 1.65,
+  `exposureCompensation` -0.2, `ambient` #3A3D40, `outdoorAmbient` #484A4B,
+  `colorShiftTop` #8E8E8E, `colorShiftBottom` #24282C, diffuse 0.30, specular 0.48,
+  ColorCorrection brightness -0.04; lightning flash lift unchanged. Title lighting untouched.
+- **Blue block fixes (preserved)**: `StormWaterfallVfx` curtain backing panels are dark
+  neutral slate (26,30,34 / 24,28,32) at Transparency 0.86-0.90 with front/back decals and
+  scrolling Beams carrying the waterfall; `TunnelEnvironment` `StillSurface` confined to
+  cave bounds (108 x 196, local z -198..-2), Transparency 0.10, Reflectance 0.06.
+
+---
+
+## 11. Revision (2026-12-24): gameplay sky matches the approved title look
+
+- **Shared sparse deck module**: new `src/storm/StormCloudDeck.luau` (sync map to
+  `game.ReplicatedStorage.OceanShared.StormCloudDeck`). Builds the same 6 camera-facing
+  Soft V2 SurfaceGui/ImageLabel cards used by the title menu (TowerLeft, CanopyLeft,
+  ShelfLowLeft, ScudLowLeft, AnvilRight, TowerFarLeft; same offsets, radii, heights,
+  dark cool tints, opacities and drift), with camera-following motion, gentle bob,
+  cloud-flash brightening (`setFlash`), `setVisible`, `getCardCount`, `destroy`.
+  `MenuStormVfx` now requires this module; title appearance unchanged.
+- **Gameplay**: `StormWeather` retires the dense full-ring `buildCloudDeck` output and
+  builds `StormCloudDeck` under its root instead (`visible = false` until
+  `Workspace.WorldRevealed == true`, then visible for NormalSailing; flash envelope
+  from `boltEnv + sheetEnv * 0.75`). No StormGrey low-res cloud textures (removed from
+  `StormSkyConfig.Assets`), no 3D hero meshes (`HeroClouds.Enabled = false`).
+  `StormCards`/`stats.cards` now report 6 sparse cards.
+- **Native Terrain.Clouds disabled everywhere**: `StormWeatherDirector` `CLOUD_PROFILES`
+  are all Cover 0 / Density 0 and `_applyVisuals` forces `Enabled=false, Cover=0,
+  Density=0` every frame (Atmosphere/fog + lightning lighting flashes remain).
+  `WorldRevealClient` no longer enables clouds on reveal (`REVEAL_CLOUDS` Cover/Density
+  0; `setNativeCloudsEnabled(false)` also zeroes Cover/Density). `applyAuthoritativeSky`
+  runs in `buildFallbackSky`, `replaceLocalSky` and `copySkyFromTemplate` (both paths):
+  StormOceanSky always gets the six plain StormGrey gradient faces from
+  `StormSkyConfig.SkyFaces.base` and CaveSky always gets `StormSkyConfig.CaveSkyFace`,
+  with celestial bodies/stars off, ignoring any stale template face IDs (the sync
+  script's WeatherAssets `StormOceanSky` still had old V6 2048 cloud faces).
+- **Skybox faces** remain plain StormGrey gradient (sides `88441351756671`, Up
+  `80154768900085`, Dn `130165588077738`), base = flash; title lighting unchanged;
+  `StormPresets.storm` stays slightly dark-but-readable (brightness 1.65, exposure -0.2,
+  ambient #3A3D40, outdoorAmbient #484A4B, diffuse 0.30, specular 0.48, CC brightness -0.04).
+
+---
+
+## 12. Revision (2026-12-24): more storm clouds in the shared sparse deck
+
+User request: "add more of those storm clouds to the sky." `StormCloudDeck` expanded
+from 6 to 11 soft V2 camera-facing cards (V2 IDs only, no StormGrey, no 3D meshes),
+used automatically by title (`MenuStormVfx`) and gameplay (`StormWeather` after reveal).
+Original 6 unchanged; added: `MenuCloud_HorizonRight` (Shelf low-right horizon bank),
+`MenuCloud_ScudRight` (Scud mid-right), `MenuCloud_TowerRight` (Tower mid-right),
+`MenuCloud_AnvilFarLeft` (far upper-left anvil wisp), `MenuCloud_FrontLowLeft`
+(Canopy_B small low-left/front bank). Varied radius (340-740), size, tint and opacity
+(0.80-0.90) for layered depth; open forward centre gap (~17 degrees), open zenith,
+open opposite sky, and low moon sector clear (low right bank below ~4 deg elevation,
+higher right cards above ~9 deg; far-right tower angular span starts past +0.70).
+Native Terrain Clouds remain disabled (Cover/Density 0); camera-follow drift/bob,
+flash brightening, reveal-gated visibility and destroy logic unchanged.
+
+---
+
+## 13. Revision (2026-12-24): gameplay clouds world-fixed sky dome (no screen-stick)
+
+- `StormCloudDeck` gained `worldFixed` mode options: `worldFixed=true`,
+  `referenceForward=Vector3.new(0,0,-1)`, `radiusScale`, `sizeScale`, `yScale`
+  (defaults 2.4 when worldFixed). In world-fixed mode card azimuth = fixed world
+  reference + `def.offset` (+ slow small sway), radius = `def.radius * radiusScale`,
+  height = `def.y * yScale` (+ bob), positions = cameraPos + world direction * radius,
+  cards face the camera. Turning the camera reveals other fixed clouds instead of
+  rotating the deck with the view; camera translation keeps the dome far/infinite-ish.
+- `StormWeather` gameplay deck now uses `worldFixed=true, referenceForward=(0,0,-1),
+  radiusScale=2.4, sizeScale=2.4, yScale=2.4`: same 11 V2 cards/layout relative to
+  world -Z (default forward view matches title composition), radii 816-1776 studs and
+  card sizes ~456-1032 studs so they read as distant sky clouds in gameplay FOV 68 and
+  never sit near the ship/waves; open gaps/zenith preserved. Visible only after
+  `WorldRevealed`; flash/bob/destroy unchanged.
+- `MenuStormVfx` title deck stays camera-relative (`worldFixed` unset, scales 1): same
+  approved title look, no visual regression. Native Terrain Clouds remain disabled.

@@ -21,6 +21,15 @@ local Workspace = game:GetService("Workspace")
 
 local player = Players.LocalPlayer
 
+-- Publish initial camera immersion state immediately (before any WaitForChild
+-- yields) so downstream consumers (UnderwaterClient, UnderwaterAudio,
+-- UnderwaterVisibility, StormAudio) never observe nil. A nil
+-- OceanCameraUnderwater used to be treated as underwater by UnderwaterClient.
+Workspace:SetAttribute("OceanCameraUnderwater", false)
+Workspace:SetAttribute("OceanCameraDepth", 0)
+Workspace:SetAttribute("OceanCameraInCave", false)
+Workspace:SetAttribute("StormIndoorFactor", 0)
+
 local sharedFolder = ReplicatedStorage:WaitForChild("OceanShared", 15)
 assert(sharedFolder ~= nil, "OceanShared folder missing in ReplicatedStorage")
 local OceanWaves = require(sharedFolder:WaitForChild("OceanWaves"))
@@ -31,6 +40,11 @@ local WaveMath = require(sharedFolder:WaitForChild("WaveMath"))
 local StormOceanRenderer = require(sharedFolder:WaitForChild("StormOceanRenderer"))
 local BubbleVfx = require(sharedFolder:WaitForChild("BubbleVfx"))
 local StormWeather = require(sharedFolder:WaitForChild("StormWeather"))
+local WaterLensDroplets = require(sharedFolder:WaitForChild("WaterLensDroplets", 10))
+
+-- Coherent storm wind drift direction (+Z, toward the player) from shared config.
+local stormWindAngle = tonumber(StormOceanConfig.WindDirection) or (math.pi * 0.5)
+local stormWindDir = Vector3.new(math.cos(stormWindAngle), 0, math.sin(stormWindAngle))
 
 local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 local function resolveQualityTier(): string
@@ -136,9 +150,36 @@ end
 local GATE_FALLBACK_REGION = StormOceanConfig.OceanRegion or {}
 local GATE_FALLBACK_POSITION = GATE_FALLBACK_REGION.GatePosition or Vector3.new(-420, 0, 270)
 local GATE_FALLBACK_LOOK = GATE_FALLBACK_REGION.GateLook or Vector3.new(0, 0, -1)
-local GATE_TRANSITION_LENGTH = GATE_FALLBACK_REGION.TransitionLength or 20
-local GATE_CAVE_WATER_Y = GATE_FALLBACK_REGION.CaveWaterY or 0
+local GATE_TRANSITION_LENGTH = tonumber(GATE_FALLBACK_REGION.TransitionLength) or 20
+local GATE_CAVE_WATER_Y = tonumber(GATE_FALLBACK_REGION.CaveWaterY) or 0
 local samplerGateFromPart = false
+
+-- Canonical gate state (single source of truth for sampler + renderer).
+local gateState = {
+	version = 0,
+	cframe = nil,
+	position = GATE_FALLBACK_POSITION,
+	look = GATE_FALLBACK_LOOK,
+	transitionLength = GATE_TRANSITION_LENGTH,
+	caveWaterY = GATE_CAVE_WATER_Y,
+	fromPart = false,
+	part = nil,
+}
+local gateResolverStopped = false
+local gateRootConnections = {}
+local gatePartConnections = {}
+
+local function disconnectGateList(list)
+	for i = #list, 1, -1 do
+		local conn = list[i]
+		if conn ~= nil then
+			pcall(function()
+				conn:Disconnect()
+			end)
+			list[i] = nil
+		end
+	end
+end
 
 local function findGatePart()
 	local ok, part = pcall(function()
@@ -154,48 +195,174 @@ local function findGatePart()
 	return nil
 end
 
+local function readCanonicalGate()
+	local part = findGatePart()
+	if part ~= nil then
+		local cf = part.CFrame
+		local look = cf.LookVector
+		if look.Magnitude > 1e-6 then
+			look = look.Unit
+		else
+			look = GATE_FALLBACK_LOOK
+		end
+		return {
+			part = part,
+			cframe = cf,
+			position = cf.Position,
+			look = look,
+			transitionLength = GATE_TRANSITION_LENGTH,
+			caveWaterY = GATE_CAVE_WATER_Y,
+			fromPart = true,
+		}
+	end
+	-- Fallback: StormOceanConfig.OceanRegion contract constants.
+	local region = StormOceanConfig.OceanRegion or {}
+	return {
+		part = nil,
+		cframe = nil,
+		position = region.GatePosition or GATE_FALLBACK_POSITION,
+		look = region.GateLook or GATE_FALLBACK_LOOK,
+		transitionLength = tonumber(region.TransitionLength) or GATE_TRANSITION_LENGTH,
+		caveWaterY = tonumber(region.CaveWaterY) or GATE_CAVE_WATER_Y,
+		fromPart = false,
+	}
+end
+
 local function configureWaterSampler()
 	local ws = renderer:getWaveSet() or waveSet
 	if ws == nil then
 		return false
 	end
-	local gatePart = findGatePart()
 	local options = {
 		waveSet = ws,
-		caveWaterY = GATE_CAVE_WATER_Y,
-		transitionLength = GATE_TRANSITION_LENGTH,
+		caveWaterY = gateState.caveWaterY,
+		transitionLength = gateState.transitionLength,
 		meanWaterLevel = 0,
 		currentVelocity = WaterSurfaceSampler.getCurrentVelocity(),
 	}
-	if gatePart ~= nil then
-		options.gateCFrame = gatePart.CFrame
-		samplerGateFromPart = true
+	if gateState.cframe ~= nil then
+		options.gateCFrame = gateState.cframe
 	else
-		options.gatePosition = GATE_FALLBACK_POSITION
-		options.gateLook = GATE_FALLBACK_LOOK
-		samplerGateFromPart = false
+		options.gatePosition = gateState.position
+		options.gateLook = gateState.look
 	end
 	WaterSurfaceSampler.configure(options)
+	samplerGateFromPart = gateState.fromPart
+	-- Keep the renderer's region block in lockstep with the canonical gate.
+	if renderer ~= nil then
+		pcall(function()
+			renderer.Region = {
+				Position = gateState.position,
+				Look = gateState.look,
+				Transition = gateState.transitionLength,
+				CaveWaterY = gateState.caveWaterY,
+				FromPart = gateState.fromPart,
+			}
+		end)
+	end
 	return true
 end
 
-configureWaterSampler()
+local refreshCanonicalGate
 
--- Poll for the WaterfallGatePlane part (streamed in after the renderer starts)
--- and re-configure with its exact CFrame; fall back to contract constants.
-task.spawn(function()
-	local deadline = os.clock() + 30
-	while os.clock() < deadline do
-		local gatePart = findGatePart()
-		if gatePart ~= nil then
-			if not samplerGateFromPart then
-				configureWaterSampler()
-			end
-			break
-		end
-		task.wait(0.25)
+local function watchGatePart(part)
+	disconnectGateList(gatePartConnections)
+	if part == nil or gateResolverStopped then
+		return
+	end
+	local function onPartChanged()
+		refreshCanonicalGate(false)
+	end
+	gatePartConnections[#gatePartConnections + 1] = part:GetPropertyChangedSignal("CFrame"):Connect(onPartChanged)
+	gatePartConnections[#gatePartConnections + 1] = part:GetPropertyChangedSignal("Size"):Connect(onPartChanged)
+	gatePartConnections[#gatePartConnections + 1] = part:GetPropertyChangedSignal("Parent"):Connect(onPartChanged)
+	gatePartConnections[#gatePartConnections + 1] = part.AncestryChanged:Connect(onPartChanged)
+end
+
+refreshCanonicalGate = function(force)
+	if gateResolverStopped then
+		return false
+	end
+	local nextGate = readCanonicalGate()
+	local changed = force == true
+		or gateState.fromPart ~= nextGate.fromPart
+		or (gateState.position - nextGate.position).Magnitude > 1e-4
+		or (gateState.look - nextGate.look).Magnitude > 1e-5
+		or math.abs(gateState.transitionLength - nextGate.transitionLength) > 1e-6
+		or math.abs(gateState.caveWaterY - nextGate.caveWaterY) > 1e-6
+		or gateState.cframe ~= nextGate.cframe
+		or gateState.part ~= nextGate.part
+	if nextGate.part ~= gateState.part then
+		gateState.part = nextGate.part
+		watchGatePart(nextGate.part)
+	end
+	if not changed then
+		return false
+	end
+	gateState.cframe = nextGate.cframe
+	gateState.position = nextGate.position
+	gateState.look = nextGate.look
+	gateState.transitionLength = nextGate.transitionLength
+	gateState.caveWaterY = nextGate.caveWaterY
+	gateState.fromPart = nextGate.fromPart
+	gateState.version += 1
+	configureWaterSampler()
+	if poolDebug ~= nil then
+		poolDebug:SetAttribute("GateVersion", gateState.version)
+		poolDebug:SetAttribute("GateSource", if gateState.fromPart then "WaterfallGatePlane" else "Fallback")
+		poolDebug:SetAttribute("GatePosition", gateState.position)
+		poolDebug:SetAttribute("GateLook", gateState.look)
+		poolDebug:SetAttribute("GateTransitionLength", gateState.transitionLength)
+		poolDebug:SetAttribute("GateCaveWaterY", gateState.caveWaterY)
+	end
+	return true
+end
+
+local function stopGateResolver()
+	if gateResolverStopped then
+		return
+	end
+	gateResolverStopped = true
+	disconnectGateList(gateRootConnections)
+	disconnectGateList(gatePartConnections)
+	gateState.part = nil
+end
+
+-- Persistent listeners: streamed-in/removed gate part, CFrame/Size/Ancestry.
+refreshCanonicalGate(true)
+gateRootConnections[#gateRootConnections + 1] = Workspace.DescendantAdded:Connect(function(inst)
+	if gateResolverStopped then
+		return
+	end
+	if inst ~= nil and inst.Name == "WaterfallGatePlane" then
+		refreshCanonicalGate(false)
 	end
 end)
+gateRootConnections[#gateRootConnections + 1] = Workspace.DescendantRemoving:Connect(function(inst)
+	if gateResolverStopped then
+		return
+	end
+	if inst ~= nil and inst.Name == "WaterfallGatePlane" then
+		-- Re-resolve after the removal has actually completed.
+		task.defer(function()
+			refreshCanonicalGate(false)
+		end)
+	end
+end)
+pcall(function()
+	game:BindToClose(function()
+		stopGateResolver()
+	end)
+end)
+if player ~= nil then
+	pcall(function()
+		player.AncestryChanged:Connect(function(_, parent)
+			if parent == nil then
+				stopGateResolver()
+			end
+		end)
+	end)
+end
 
 -- When the TEMPEST TIDE loading/title experience is installed (ReplicatedFirst
 -- "Menu" folder + Boot script), gameplay rendering, weather and audio wait for
@@ -598,7 +765,7 @@ do
 				folder = Workspace,
 				breakers = StormOceanConfig.HeroBreakers or {},
 				rockFormations = StormOceanConfig.RockFormations or {},
-				windDirection = Vector3.new(-0.88, 0, 0.47),
+				windDirection = stormWindDir,
 			})
 			shoreVfx:start()
 		end)
@@ -623,7 +790,7 @@ do
 				folder = Workspace,
 				texture = V4_ASSETS.foamLace,
 				config = StormOceanConfig,
-				windDirection = Vector3.new(-0.88, 0, 0.47),
+				windDirection = stormWindDir,
 				mobile = isMobile,
 				waterSampler = WaterSurfaceSampler,
 			})
@@ -669,6 +836,7 @@ do
 				rigParent = Workspace,
 				rateScale = if isMobile then 0.75 else 0.9,
 				maxEmitters = if isMobile then 6 else 8,
+				windDirection = stormWindDir,
 				autoUpdate = false,
 			})
 			stormSpray:start()
@@ -714,6 +882,32 @@ end
 local tintEffect = nil
 underwater = false
 
+local TINT_ON = {
+	Brightness = 0.06,
+	Contrast = 0.08,
+	Saturation = 0.06,
+	TintColor = Color3.fromRGB(132, 176, 198),
+}
+local TINT_OFF_COLOR = Color3.fromRGB(255, 255, 255)
+local UNDERWATER_HYSTERESIS = {
+	enterDepth = 0.25, -- enter when camera below surface - 0.25
+	exitDepth = 0.12, -- exit when camera above surface + 0.12
+	hold = 0.10, -- hold candidate state for 0.10s
+	FadeRate = 6.0, -- tint smoothing speed (1/s)
+	BubbleFadeTime = 0.35, -- BubbleVfx smooth fade-out/in duration
+}
+local underwaterState = {
+	underwater = false,
+	pendingTarget = nil,
+	pendingTime = 0,
+	hold = UNDERWATER_HYSTERESIS.hold,
+	enterDepth = UNDERWATER_HYSTERESIS.enterDepth,
+	exitDepth = UNDERWATER_HYSTERESIS.exitDepth,
+}
+local tintAlpha = 0
+local cameraDepth = 0
+local cameraDepthPublished = 0
+
 local function ensureTint(cam)
 	if cam == nil then
 		return nil
@@ -725,14 +919,31 @@ local function ensureTint(cam)
 	end
 	local cc = Instance.new("ColorCorrectionEffect")
 	cc.Name = TINT_NAME
-	cc.Brightness = 0.06
-	cc.Contrast = 0.08
-	cc.Saturation = 0.06
-	cc.TintColor = Color3.fromRGB(132, 176, 198)
-	cc.Enabled = underwater
+	cc.Brightness = 0
+	cc.Contrast = 0
+	cc.Saturation = 0
+	cc.TintColor = TINT_OFF_COLOR
+	cc.Enabled = false
 	cc.Parent = cam
 	tintEffect = cc
 	return cc
+end
+
+local function applyTintAlpha(alpha)
+	local cc = tintEffect
+	if cc == nil or cc.Parent == nil then
+		return
+	end
+	alpha = math.clamp(alpha, 0, 1)
+	cc.Brightness = TINT_ON.Brightness * alpha
+	cc.Contrast = TINT_ON.Contrast * alpha
+	cc.Saturation = TINT_ON.Saturation * alpha
+	cc.TintColor = TINT_OFF_COLOR:Lerp(TINT_ON.TintColor, alpha)
+	if alpha <= 0.002 then
+		cc.Enabled = false
+	else
+		cc.Enabled = true
+	end
 end
 
 local function setUnderwaterState(isUnder)
@@ -740,18 +951,26 @@ local function setUnderwaterState(isUnder)
 		return
 	end
 	underwater = isUnder
-	bubbleVfx:setUnderwater(isUnder)
+	Workspace:SetAttribute("OceanCameraUnderwater", isUnder)
+	if bubbleVfx ~= nil then
+		pcall(function()
+			bubbleVfx:setUnderwater(isUnder, UNDERWATER_HYSTERESIS.BubbleFadeTime)
+		end)
+		if isUnder then
+			-- Entry burst: small camera-space pop, pooled emitter (no GUI).
+			pcall(function()
+				bubbleVfx:emitBurst(nil, 7)
+			end)
+		end
+	end
 	if stormSpray ~= nil then
 		stormSpray:setUnderwater(isUnder)
 	end
 	if foamVfx ~= nil then
 		foamVfx:setUnderwater(isUnder)
 	end
-	if bubbleLight ~= nil then
-		bubbleLight.Enabled = isUnder
-	end
-	if tintEffect ~= nil then
-		tintEffect.Enabled = isUnder
+	if bubbleLight ~= nil and isUnder then
+		bubbleLight.Enabled = true
 	end
 end
 
@@ -987,20 +1206,40 @@ local function updateSwim(now, rawDt)
 	applySwimVelocity(now, dt, depth, upHeld)
 end
 
-local function updateUnderwater(now, cam)
+local function updateUnderwater(now, cam, dt)
 	if cam == nil then
 		return
 	end
+	local step = math.clamp(tonumber(dt) or 0, 0, 0.1)
 	local camPos = cam.CFrame.Position
 	local surf = surfaceYAt(camPos.X, camPos.Z, now)
-	local isUnder = camPos.Y < surf - 0.08
-	if tintEffect == nil or tintEffect.Parent ~= cam then
-		ensureTint(cam)
-		if tintEffect ~= nil then
-			tintEffect.Enabled = underwater
-		end
+	local isUnder, depth = WaterLensDroplets.stepUnderwaterHysteresis(underwaterState, surf, camPos.Y, step)
+	cameraDepth = depth
+	if math.abs(cameraDepth - cameraDepthPublished) > 0.005 or isUnder ~= underwater then
+		cameraDepthPublished = cameraDepth
+		Workspace:SetAttribute("OceanCameraDepth", cameraDepth)
 	end
 	setUnderwaterState(isUnder)
+	if tintEffect == nil or tintEffect.Parent ~= cam then
+		ensureTint(cam)
+	end
+	-- Smooth tint fade (no chatter; ColorCorrection stays the single instance).
+	local targetAlpha = if underwater then 1 else 0
+	local k = 1 - math.exp(-UNDERWATER_HYSTERESIS.FadeRate * step)
+	tintAlpha += (targetAlpha - tintAlpha) * k
+	if math.abs(tintAlpha - targetAlpha) < 0.003 then
+		tintAlpha = targetAlpha
+	end
+	applyTintAlpha(tintAlpha)
+	if bubbleLight ~= nil then
+		local shouldLight = underwater or tintAlpha > 0.02
+		if bubbleLight.Enabled ~= shouldLight then
+			bubbleLight.Enabled = shouldLight
+		end
+		if shouldLight then
+			bubbleLight.Brightness = 2.2 * math.clamp(0.55 + 0.45 * tintAlpha, 0, 1)
+		end
+	end
 end
 
 -- ===========================================================================
@@ -1039,6 +1278,205 @@ local function startFoley()
 end
 if gameplayActive then
 	startFoley()
+end
+
+-- ===========================================================================
+-- Immersion environment: cave indoor probe, underwater/tint feed, 8 Hz
+-- snapshot to lens / StormAudio / StormFoley, surface splash events
+-- ===========================================================================
+local ENV_INTERVAL = 0.125 -- 8 Hz snapshot (contract: 5-10 Hz)
+local envAccum = 0
+local indoorFactor = 0
+local indoorPublished = nil
+local cavePublished = false
+local foleyEnvRef = nil
+local foleyEnvIndoors = nil
+local stormAudioModule = nil
+local stormAudioRef = nil
+
+local function getTunnelInfo()
+	local tun = Workspace:FindFirstChild("Tunnel")
+	if tun == nil then
+		return nil
+	end
+	local origin = tun:GetAttribute("TunnelOrigin")
+	if typeof(origin) ~= "Vector3" then
+		local gatePos = tun:GetAttribute("GatePosition")
+		if typeof(gatePos) == "Vector3" then
+			local portalZ = tonumber(tun:GetAttribute("PortalZ"))
+			if portalZ ~= nil then
+				origin = Vector3.new(gatePos.X, gatePos.Y, gatePos.Z - portalZ)
+			else
+				origin = Vector3.new(gatePos.X, gatePos.Y, gatePos.Z + (tonumber(tun:GetAttribute("TunnelLength")) or 200))
+			end
+		end
+	end
+	if typeof(origin) ~= "Vector3" then
+		return nil
+	end
+	local length = tonumber(tun:GetAttribute("TunnelLength")) or 200
+	local clearWidth = tonumber(tun:GetAttribute("TunnelClearWidth"))
+		or tonumber(tun:GetAttribute("RequiredClearWidth"))
+		or (tonumber(tun:GetAttribute("PortalHalfWidth")) or 30) * 2
+	local clearHeight = tonumber(tun:GetAttribute("TunnelClearHeight"))
+		or tonumber(tun:GetAttribute("RequiredClearHeight"))
+		or tonumber(tun:GetAttribute("PortalHeight"))
+		or 58
+	return {
+		model = tun,
+		origin = origin,
+		length = length,
+		clearWidth = clearWidth,
+		clearHeight = clearHeight,
+		axis = tun:GetAttribute("TunnelAxis") or "-Z",
+	}
+end
+
+local function updateIndoor(now, cam, dt)
+	local target = 0
+	if cam ~= nil then
+		local info = getTunnelInfo()
+		if info ~= nil then
+			target = WaterLensDroplets.computeIndoorFactor(cam.CFrame.Position, info)
+		end
+	end
+	local step = math.clamp(tonumber(dt) or 0, 0, 0.1)
+	local k = 1 - math.exp(-3.5 * step)
+	indoorFactor = math.clamp(indoorFactor + (target - indoorFactor) * k, 0, 1)
+	if math.abs(indoorFactor - target) < 0.003 then
+		indoorFactor = target
+	end
+	if indoorPublished == nil or math.abs(indoorFactor - indoorPublished) > 0.004 then
+		indoorPublished = indoorFactor
+		Workspace:SetAttribute("StormIndoorFactor", indoorFactor)
+	end
+	local indoors = indoorFactor > 0.5
+	if indoors ~= cavePublished then
+		cavePublished = indoors
+		Workspace:SetAttribute("OceanCameraInCave", indoors)
+	end
+	local foley = stormFoley
+	if foley ~= nil and type(foley.setEnvironment) == "function" then
+		if foleyEnvRef ~= foley or foleyEnvIndoors ~= indoors then
+			foleyEnvRef = foley
+			foleyEnvIndoors = indoors
+			pcall(function()
+				foley:setEnvironment(indoors, if indoors then "Tunnel" else nil)
+			end)
+		end
+	end
+end
+
+-- Resolve the active StormAudio controller exposed by AudioAgent's module.
+local function resolveStormAudio()
+	if stormAudioRef ~= nil then
+		return stormAudioRef
+	end
+	if stormAudioModule == nil then
+		local mod = sharedFolder:FindFirstChild("StormAudio")
+		if mod == nil or not mod:IsA("ModuleScript") then
+			return nil
+		end
+		local ok, res = pcall(require, mod)
+		if not ok or type(res) ~= "table" then
+			return nil
+		end
+		stormAudioModule = res
+	end
+	local m = stormAudioModule
+	local getter = m.getActiveInstance or m.GetActiveInstance or m.getActive
+	if type(getter) == "function" then
+		local ok, inst = pcall(getter)
+		if ok and type(inst) == "table" and type(inst.setEnvironment) == "function" then
+			stormAudioRef = inst
+			return inst
+		end
+	end
+	for _, key in ipairs({ "_activeInstance", "ActiveInstance", "CurrentInstance", "activeInstance" }) do
+		local inst = m[key]
+		if type(inst) == "table" and type(inst.setEnvironment) == "function" then
+			stormAudioRef = inst
+			return inst
+		end
+	end
+	if type(m.setEnvironment) == "function" then
+		-- Module-table facade to the active StormAudio instance.
+		return m
+	end
+	return nil
+end
+
+local function readEnvironment()
+	local rawFactor = Workspace:GetAttribute("StormRainFactor")
+	if type(rawFactor) ~= "number" then
+		rawFactor = Workspace:GetAttribute("StormRainCycleFactor")
+	end
+	local intensity = Workspace:GetAttribute("StormWeatherRainIntensity")
+	if type(intensity) ~= "number" then
+		intensity = Workspace:GetAttribute("StormRainIntensity")
+	end
+	if type(intensity) ~= "number" then
+		intensity = if type(rawFactor) == "number" then 1.0 else 0.0
+	end
+	if type(rawFactor) ~= "number" then
+		rawFactor = math.clamp(intensity / 1.7, 0, 1)
+	end
+	local wind = nil
+	local okWind, gw = pcall(function()
+		return Workspace.GlobalWind
+	end)
+	if okWind and typeof(gw) == "Vector3" and gw.Magnitude > 1e-3 then
+		wind = gw
+	else
+		local wx = Workspace:GetAttribute("StormWindX")
+		local wy = Workspace:GetAttribute("StormWindY")
+		local wz = Workspace:GetAttribute("StormWindZ")
+		if type(wx) == "number" and type(wz) == "number" then
+			wind = Vector3.new(wx, tonumber(wy) or 0, wz)
+		else
+			local angle = Workspace:GetAttribute("StormWindDir")
+			if type(angle) ~= "number" then
+				angle = tonumber(StormOceanConfig.WindDirection)
+			end
+			local speed = Workspace:GetAttribute("StormWindSpeed")
+			if type(speed) ~= "number" then
+				speed = tonumber(StormOceanConfig.WindSpeed) or 0
+			end
+			if angle ~= nil then
+				wind = Vector3.new(math.cos(angle) * speed, 0, math.sin(angle) * speed)
+			else
+				wind = Vector3.new(0, 0, 0)
+			end
+		end
+	end
+	local shelterAttr = Workspace:GetAttribute("StormShelterFactor")
+	local shelter = math.max(indoorFactor, if type(shelterAttr) == "number" then math.clamp(shelterAttr, 0, 1) else 0)
+	return {
+		rainFactor = math.clamp(tonumber(rawFactor) or 0, 0, 1),
+		rainIntensity = math.clamp(tonumber(intensity) or 0, 0, 3),
+		shelter = math.clamp(shelter, 0, 1),
+		underwater = underwater,
+		wind = wind,
+	}
+end
+
+local function runEnvironmentSnapshot()
+	local env = readEnvironment()
+	if WaterLensDroplets ~= nil then
+		WaterLensDroplets.setEnvironment(env)
+	end
+	local audio = resolveStormAudio()
+	if audio ~= nil and type(audio.setEnvironment) == "function" then
+		local exposure = WaterLensDroplets.computeExposure(env.rainFactor, env.rainIntensity, 0, env.underwater)
+		pcall(function()
+			audio:setEnvironment({
+				underwater = env.underwater,
+				indoorFactor = indoorFactor,
+				rainExposure = exposure,
+				intensity = env.rainIntensity,
+			})
+		end)
+	end
 end
 
 -- ===========================================================================
@@ -1327,8 +1765,14 @@ RunService.RenderStepped:Connect(function(dt)
 	end
 	local cam = Workspace.CurrentCamera
 	if not pauseSwim then
-		updateUnderwater(now, cam)
+		updateUnderwater(now, cam, dt)
 		if gameplayActive then
+			updateIndoor(now, cam, dt)
+			envAccum += dt
+			if envAccum >= ENV_INTERVAL then
+				envAccum = 0
+				runEnvironmentSnapshot()
+			end
 			updateSunGlow(cam)
 		elseif sunGlowPart ~= nil then
 			sunGlowPart.LocalTransparencyModifier = 1
@@ -1380,17 +1824,35 @@ RunService.RenderStepped:Connect(function(dt)
 		poolDebug:SetAttribute("SurfaceHeight", surf)
 		poolDebug:SetAttribute("Swimming", swimming)
 		poolDebug:SetAttribute("Underwater", underwater)
+		poolDebug:SetAttribute("CameraDepth", cameraDepth)
+		poolDebug:SetAttribute("CameraUnderwater", underwater)
+		poolDebug:SetAttribute("IndoorFactor", indoorFactor)
 		poolDebug:SetAttribute("CameraSwellLift", cameraSwellLift)
 		poolDebug:SetAttribute("Fps", math.floor(stats.fps + 0.5))
 		poolDebug:SetAttribute("UpdateMs", stats.updateMs)
-		poolDebug:SetAttribute("NearMs", stats.updateMs)
+		poolDebug:SetAttribute("NearMs", stats.nearMs or 0)
 		poolDebug:SetAttribute("GeoMs", stats.geoMs)
+		poolDebug:SetAttribute("GeoChunkMs", stats.geoChunkMs or stats.geoMs or 0)
+		poolDebug:SetAttribute("GeoSnapshotMs", stats.geoSnapshotMs or stats.snapshotMs or 0)
 		poolDebug:SetAttribute("GeoLoopMs", stats.geoLoopMs)
 		poolDebug:SetAttribute("GeoSlowMs", stats.geoSlowMs)
 		poolDebug:SetAttribute("GeoBatchMs", stats.geoBatchMs)
 		poolDebug:SetAttribute("GeoSlowCount", stats.geoSlowCount)
 		poolDebug:SetAttribute("ShadeMs", stats.shadeMs)
 		poolDebug:SetAttribute("ShadeStride", stats.shadeStride)
+		poolDebug:SetAttribute("UvMs", stats.uvMs or 0)
+		poolDebug:SetAttribute("ShadeHz", stats.shadeHz or 0)
+		poolDebug:SetAttribute("UvHz", stats.uvHz or 0)
+		poolDebug:SetAttribute("SnapshotHz", stats.snapshotHz or 0)
+		poolDebug:SetAttribute("SnapshotFrames", stats.snapshotFrames or 0)
+		poolDebug:SetAttribute("SnapshotTime", stats.snapshotTime or 0)
+		poolDebug:SetAttribute("SnapshotCommitTime", stats.snapshotCommitTime or 0)
+		poolDebug:SetAttribute("SimulationSampleTime", stats.simulationSampleTime or 0)
+		poolDebug:SetAttribute("SnapshotLeadMs", stats.snapshotLeadMs or 0)
+		poolDebug:SetAttribute("OceanHoleFaces", stats.oceanHoleFaces or 0)
+		poolDebug:SetAttribute("OceanFaceCount", stats.oceanFaceCount or stats.totalTriangles or 0)
+		poolDebug:SetAttribute("CavePoolFound", stats.cavePoolFound == true)
+		poolDebug:SetAttribute("CaveMaskVersion", stats.caveMaskVersion or 0)
 		poolDebug:SetAttribute("Vertices", stats.totalVertices)
 		poolDebug:SetAttribute("Triangles", stats.totalTriangles)
 		poolDebug:SetAttribute("WaveCount", stats.waveCount)

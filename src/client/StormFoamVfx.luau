@@ -44,7 +44,7 @@ local DEFAULTS = {
 	holdScore = 0.40,
 	minLife = 1.0,
 	maxLife = 4.0,
-	windDirection = Vector3.new(-0.88, 0, 0.47),
+	windDirection = Vector3.new(0, 0, 1),
 	windSpeed = 58,
 }
 
@@ -125,7 +125,7 @@ function StormFoamVfx.new(OceanWaves, options)
 		self.WindX = windDir.X / wmag
 		self.WindZ = windDir.Z / wmag
 	else
-		self.WindX, self.WindZ = -0.88, 0.47
+		self.WindX, self.WindZ = 0, 1
 	end
 	local windSpeed = tonumber(options.windSpeed)
 		or (if self.Config ~= nil then tonumber(self.Config.WindSpeed) else nil)

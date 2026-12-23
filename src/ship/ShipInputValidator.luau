@@ -5,6 +5,8 @@ ShipInputValidator - pure helm input validation, clamping and rate limiting.
 The server never trusts client values:
   * payload must be a table with finite numeric fields (NaN/inf rejected)
   * Throttle / Rudder / SailTrim clamped to [-1, 1], Brake to [0, 1]
+  * optional Mode whitelist "Assist" | "SailOnly" (default "Assist");
+    any other value rejects the payload
   * rate limited per player (default 15 messages / second sliding window)
   * only the current helm operator may send HelmInput
 
@@ -20,12 +22,34 @@ ShipInputValidator.Limits = {
 	Brake = { Min = 0, Max = 1, Default = 0 },
 }
 
+ShipInputValidator.DefaultMode = "Assist"
+ShipInputValidator.ModeWhitelist = {
+	Assist = true,
+	SailOnly = true,
+}
+
 local function isFiniteNumber(v)
 	return type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge
 end
 
+--- Validate a Mode value against the whitelist. Nil selects the default.
+-- Returns the normalized mode string, or nil if the mode is not allowed.
+function ShipInputValidator.sanitizeMode(value)
+	if value == nil then
+		return ShipInputValidator.DefaultMode
+	end
+	if type(value) ~= "string" then
+		return nil
+	end
+	if ShipInputValidator.ModeWhitelist[value] ~= true then
+		return nil
+	end
+	return value
+end
+
 --- Validate and clamp a raw payload. Returns a fresh normalized table or nil if
--- the payload is malformed (non-table or contains a non-finite number).
+-- the payload is malformed (non-table, non-finite numeric field, or an
+-- unsupported Mode value).
 function ShipInputValidator.sanitize(raw)
 	if type(raw) ~= "table" then
 		return nil
@@ -39,6 +63,10 @@ function ShipInputValidator.sanitize(raw)
 			end
 		end
 	end
+	local mode = ShipInputValidator.sanitizeMode(raw.Mode)
+	if mode == nil then
+		return nil
+	end
 	local out = {}
 	for key, lim in pairs(limits) do
 		local v = raw[key]
@@ -47,6 +75,7 @@ function ShipInputValidator.sanitize(raw)
 		end
 		out[key] = math.clamp(v, lim.Min, lim.Max)
 	end
+	out.Mode = mode
 	return out
 end
 

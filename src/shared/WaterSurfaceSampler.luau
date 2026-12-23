@@ -10,9 +10,10 @@ Two regions share one smooth spatial transition band at the waterfall gate:
     0 < alpha < 1 : smooth blend of still + ocean (bow enters ocean before stern)
     alpha >= 1 : full storm ocean sample
 
-Ocean sampling uses OceanWaves.getSurfaceInfo/getFlow with the configured
-waveSet (which already applies timeScale internally exactly once).  Pass the
-RAW shared clock (workspace:GetServerTimeNow()) to sample/sampleOcean;
+Ocean sampling uses OceanWaves.getSurfaceState once per sample with the
+configured waveSet (which already applies timeScale internally exactly once),
+adding configured meanWaterLevel and currentVelocity once.  Pass the RAW shared
+clock (workspace:GetServerTimeNow()) to sample/sampleOcean;
 getWavePhase(time) returns the effective scaled wave time (time * timeScale)
 for diagnostics/QA.  Passing an already-scaled time to OceanWaves would apply
 timeScale twice - never do that.
@@ -76,6 +77,7 @@ local state = {
 }
 
 local blendOceanScratch = {}
+local oceanSurfaceScratch = OceanWaves.newSampleTable()
 local blendStill = {
 	Height = DEFAULT_CAVE_WATER_Y,
 	Normal = Y_AXIS,
@@ -323,8 +325,15 @@ function WaterSurfaceSampler.sampleOcean(worldPos, time, out)
 		return copyStill(result, state.caveWaterY, false)
 	end
 
-	local info = OceanWaves.getSurfaceInfo(waveSet, worldPos.X, worldPos.Z, rawTime)
-	local flow = OceanWaves.getFlow(waveSet, worldPos.X, worldPos.Z, rawTime)
+	-- One inversion + one fused evaluate; add global level/current exactly once.
+	local info = OceanWaves.getSurfaceState(
+		waveSet,
+		worldPos.X,
+		worldPos.Z,
+		rawTime,
+		nil,
+		oceanSurfaceScratch
+	)
 	local normal = info.normal
 	if normal == nil or normal.Magnitude < 1.0e-5 then
 		normal = Y_AXIS
@@ -332,9 +341,10 @@ function WaterSurfaceSampler.sampleOcean(worldPos, time, out)
 		normal = normal.Unit
 	end
 	local breaking = info.breaking or 0.0
+	local velocity = info.velocity or ZERO
 	result.Height = (info.y or 0.0) + state.meanWaterLevel
 	result.Normal = normal
-	result.Velocity = flow + state.currentVelocity
+	result.Velocity = velocity + state.currentVelocity
 	result.Breaking = breaking
 	result.BreakingPotential = breaking
 	result.FoamMask = clamp01(info.foamMask or 0.0)

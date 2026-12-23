@@ -11,9 +11,15 @@ Flow:
   4. Build the client ship handle, start camera / audio / wake / HUD, then fire
      ShipIntroReady:FireServer() once.
   5. React to IntroStateChanged + Workspace ShipIntroState and impact remotes.
-  6. Poll helm keys each Heartbeat while the local Humanoid occupies
-     ExistingShip.Seats.HelmSeat and send HelmInput at <= 10 Hz while changed
-     or held; send a single zero payload on release/unseat; never when not helm.
+  6. Cross-device helm input while the local Humanoid occupies
+     ExistingShip.Seats.Helm: keyboard W/S throttle, A/D rudder, Q/E sail trim,
+     Space brake; gamepad left stick (throttle/rudder, 0.15 deadzone), triggers
+     or shoulders (trim), B (brake); touch helm cluster from ShipHud. Payload is
+     exactly {Throttle, Rudder, SailTrim, Brake}, sent at <= 10 Hz while changed
+     or held, plus a zero payload on release/unseat; never when not helm.
+     Camera gestures (right mouse, right stick, touch camera region) never feed
+     helm input. QA state is exposed as PlayerGui attributes (ShipHelm*,
+     ShipHud*, ShipCamera*).
 ]]
 
 local Players = game:GetService("Players")
@@ -25,20 +31,57 @@ local Workspace = game:GetService("Workspace")
 
 local player = Players.LocalPlayer
 
+local MENU_PROBE_SECONDS = 5
+local HANDOFF_WAIT_RETRY = 30
+local HANDOFF_SOFT_WARN_SECONDS = 300
+
+local function hasMenuStack()
+	return ReplicatedFirst:FindFirstChild("Menu") ~= nil or ReplicatedFirst:FindFirstChild("MenuBoot") ~= nil
+end
+
+-- Title-menu gate: blocks ShipClient (controllers + ShipIntroReady) until the
+-- menu handoff completes, or returns only for a genuine game place (no menu
+-- stack present after a replication grace window).
 local function waitForMenuHandoff()
-	local hasMenu = ReplicatedFirst:FindFirstChild("Menu") ~= nil or ReplicatedFirst:FindFirstChild("MenuBoot") ~= nil
+	local hasMenu = hasMenuStack()
 	if not hasMenu then
+		local probeStart = os.clock()
+		while not hasMenu and os.clock() - probeStart < MENU_PROBE_SECONDS do
+			if Workspace:GetAttribute("StormMenuActive") == true then
+				hasMenu = true
+				break
+			end
+			task.wait(0.1)
+			hasMenu = hasMenuStack()
+		end
+	end
+	if not hasMenu then
+		-- Genuine game place (no ReplicatedFirst menu stack). Still honor an
+		-- explicit menu-active guard if one is set.
+		while Workspace:GetAttribute("StormMenuActive") == true do
+			task.wait(0.1)
+		end
 		return
 	end
-	local handoff = ReplicatedFirst:WaitForChild("HandoffSignals", 30)
-	if handoff == nil then
-		return
+
+	-- Menu stack exists: wait for HandoffSignals with safe retries. Never
+	-- proceed on a WaitForChild timeout while the title is up.
+	local handoff = ReplicatedFirst:FindFirstChild("HandoffSignals")
+	while handoff == nil do
+		handoff = ReplicatedFirst:WaitForChild("HandoffSignals", HANDOFF_WAIT_RETRY)
+		if handoff == nil then
+			task.wait(0.25)
+		end
 	end
-	if handoff:GetAttribute("VoyageStarted") == true then
-		return
-	end
+
 	local startedAt = os.clock()
-	while handoff:GetAttribute("VoyageStarted") ~= true and os.clock() - startedAt < 300 do
+	local lastWarnAt = 0
+	while handoff:GetAttribute("VoyageStarted") ~= true or Workspace:GetAttribute("StormMenuActive") == true do
+		local now = os.clock()
+		if now - startedAt > HANDOFF_SOFT_WARN_SECONDS and now - lastWarnAt > 60 then
+			lastWarnAt = now
+			warn("[ShipClient] still waiting for title menu VoyageStarted handoff; intro held")
+		end
 		task.wait(0.1)
 	end
 end
@@ -181,6 +224,14 @@ if ShipHud ~= nil then
 	end
 end
 
+if camera ~= nil and camera.setTouchRegionFilter ~= nil and hud ~= nil and hud.isCameraTouchAllowed ~= nil then
+	pcall(function()
+		camera:setTouchRegionFilter(function(pos)
+			return hud:isCameraTouchAllowed(pos)
+		end)
+	end)
+end
+
 -- Intro state handling ----------------------------------------------------------
 local currentState = nil
 local function applyState(state)
@@ -280,6 +331,7 @@ end)
 
 -- Helm input + HUD + gate distance loop -----------------------------------------
 local SEND_INTERVAL = 0.1
+local GAMEPAD_DEADZONE = 0.15
 local HudUpdateHz = (ShipConfig.Hud and ShipConfig.Hud.UpdateHz) or 12
 local hudInterval = 1 / math.max(1, HudUpdateHz)
 local hudAccum = 0
@@ -289,30 +341,229 @@ local wasHelm = false
 local gatePos = Vector3.new(-420, 0, 270)
 local gateCheckAt = 0
 local ZERO_INPUT = { Throttle = 0, Rudder = 0, SailTrim = 0, Brake = 0 }
+local inputScratch = { Throttle = 0, Rudder = 0, SailTrim = 0, Brake = 0 }
+local LEAVE_HELM_KEY = Enum.KeyCode.X
+local leaveKeyWasDown = false
+local touchLeaveWasDown = false
+local allowStandUntil = 0
+local SHIP_HALF_LENGTH = (ShipConfig.Ship and ShipConfig.Ship.Length or 56) * 0.5
+local SHIP_HALF_BEAM = (ShipConfig.Ship and ShipConfig.Ship.Beam or 18) * 0.5
+local STERN_FRONT_OFFSET = 10.7
+local RAMP_RUN = 1.8
+local RAMP_HALF_WIDTH = 1.8
+local prevShipRootCF = nil
+local sternCastleChecked = false
+local hasSternCastleDeck = false
 
-local function readHelmInput()
-	local throttle = 0
+local function shipHasSternCastle()
+	if not sternCastleChecked then
+		sternCastleChecked = true
+		local ok, found = pcall(function()
+			return shipModel:FindFirstChild("SternCastleDeck", true) ~= nil
+		end)
+		hasSternCastleDeck = ok and found == true
+	end
+	return hasSternCastleDeck
+end
+
+-- Ship-local deck surface height at (localX, localZ): main deck, stern castle
+-- deck (placeholder) and the ramp joining them.
+local function deckSurfaceLocalY(localX, localZ, deckY, halfL, hasStern)
+	local mainTop = deckY + 0.25
+	if not hasStern then
+		return mainTop
+	end
+	local sternTop = deckY + 2.445
+	local sternFrontZ = halfL - STERN_FRONT_OFFSET
+	if localZ >= sternFrontZ then
+		return sternTop
+	end
+	local rampStartZ = sternFrontZ - RAMP_RUN
+	if localZ > rampStartZ and math.abs(localX) <= RAMP_HALF_WIDTH then
+		local t = (localZ - rampStartZ) / RAMP_RUN
+		return mainTop + (sternTop - mainTop) * math.clamp(t, 0, 1)
+	end
+	return mainTop
+end
+local playerGui = player:FindFirstChildOfClass("PlayerGui")
+local gamepadScratch = { Throttle = 0, Rudder = 0, Trim = 0, Brake = 0 }
+
+local function deadzoneAxis(x, y, dz)
+	local mag = math.sqrt(x * x + y * y)
+	if mag <= dz or mag < 1.0e-5 then
+		return 0, 0
+	end
+	local scaled = (mag - dz) / (1 - dz)
+	local inv = 1 / mag
+	return x * inv * scaled, y * inv * scaled
+end
+
+local function isActionPressed(state, keyCode)
+	local kp = state[keyCode]
+	if kp == nil then
+		return false
+	end
+	if kp.Pressed == true then
+		return true
+	end
+	if kp.Position ~= nil and kp.Position.Z > 0.35 then
+		return true
+	end
+	return false
+end
+
+-- Gamepad left stick (throttle/rudder), triggers/shoulders (sail trim), B (brake).
+local function readGamepadInput(out)
+	out.Throttle = 0
+	out.Rudder = 0
+	out.Trim = 0
+	out.Brake = 0
+	local pads = nil
+	local okPads, res = pcall(function()
+		return UserInputService:GetConnectedGamepads()
+	end)
+	if okPads and type(res) == "table" then
+		pads = res
+	end
+	if pads == nil then
+		pads = {
+			Enum.UserInputType.Gamepad1,
+			Enum.UserInputType.Gamepad2,
+			Enum.UserInputType.Gamepad3,
+			Enum.UserInputType.Gamepad4,
+		}
+	end
+	for _, pad in ipairs(pads) do
+		local ok, state = pcall(function()
+			return UserInputService:GetGamepadState(pad)
+		end)
+		if ok and type(state) == "table" then
+			local stick = state[Enum.KeyCode.Thumbstick1]
+			if stick ~= nil and stick.Position ~= nil then
+				local x, y = deadzoneAxis(stick.Position.X, stick.Position.Y, GAMEPAD_DEADZONE)
+				if x ~= 0 or y ~= 0 then
+					out.Throttle += y
+					out.Rudder += x
+				end
+			end
+			local trimRight = isActionPressed(state, Enum.KeyCode.ButtonR2) or isActionPressed(state, Enum.KeyCode.ButtonR1)
+			local trimLeft = isActionPressed(state, Enum.KeyCode.ButtonL2) or isActionPressed(state, Enum.KeyCode.ButtonL1)
+			if trimRight and not trimLeft then
+				out.Trim += 1
+			elseif trimLeft and not trimRight then
+				out.Trim -= 1
+			end
+			if isActionPressed(state, Enum.KeyCode.ButtonB) then
+				out.Brake = 1
+			end
+		end
+	end
+	out.Throttle = math.clamp(out.Throttle, -1, 1)
+	out.Rudder = math.clamp(out.Rudder, -1, 1)
+	out.Trim = math.clamp(out.Trim, -1, 1)
+	return out
+end
+
+local function readWindVector()
+	local wind = nil
+	local okGw, gw = pcall(function()
+		return Workspace.GlobalWind
+	end)
+	if okGw and typeof(gw) == "Vector3" then
+		wind = gw
+	end
+	if wind == nil then
+		local okAttr, attr = pcall(function()
+			return Workspace:GetAttribute("GlobalWind")
+		end)
+		if okAttr and typeof(attr) == "Vector3" then
+			wind = attr
+		end
+	end
+	if wind == nil then
+		local d = ShipConfig.Controls and ShipConfig.Controls.SailDefaultWind
+		wind = if type(d) == "table" then Vector3.new(d.X or 22, d.Y or 0, d.Z or -10) else Vector3.new(22, 0, -10)
+	end
+	return wind
+end
+
+local function publishHelmQa(isHelm, payload)
+	if playerGui == nil then
+		playerGui = player:FindFirstChildOfClass("PlayerGui")
+	end
+	if playerGui == nil then
+		return
+	end
+	playerGui:SetAttribute("ShipHelmActive", isHelm == true)
+	playerGui:SetAttribute("ShipHelmThrottle", payload.Throttle)
+	playerGui:SetAttribute("ShipHelmRudder", payload.Rudder)
+	playerGui:SetAttribute("ShipHelmSailTrim", payload.SailTrim)
+	playerGui:SetAttribute("ShipHelmBrake", payload.Brake)
+	playerGui:SetAttribute("ShipHudState", currentState or "CaveIdle")
+	if hud ~= nil and hud.gui ~= nil then
+		hud.gui:SetAttribute("ShipHelmActive", isHelm == true)
+		hud.gui:SetAttribute("ShipHelmThrottle", payload.Throttle)
+		hud.gui:SetAttribute("ShipHelmRudder", payload.Rudder)
+		hud.gui:SetAttribute("ShipHelmSailTrim", payload.SailTrim)
+		hud.gui:SetAttribute("ShipHelmBrake", payload.Brake)
+	end
+end
+
+-- Keyboard + gamepad + touch helm cluster merged into the exact payload
+-- { Throttle, Rudder, SailTrim, Brake }.  Camera gestures (right mouse, right
+-- stick, touch camera region) never enter this path, so orbiting cannot steer.
+local function readHelmInput(out)
+	local throttle, rudder, trim, brake = 0, 0, 0, 0
+
 	if UserInputService:IsKeyDown(Enum.KeyCode.W) then
 		throttle += 1
 	end
 	if UserInputService:IsKeyDown(Enum.KeyCode.S) then
 		throttle -= 1
 	end
-	local rudder = 0
 	if UserInputService:IsKeyDown(Enum.KeyCode.D) then
 		rudder += 1
 	end
 	if UserInputService:IsKeyDown(Enum.KeyCode.A) then
 		rudder -= 1
 	end
-	local trim = 0
 	if UserInputService:IsKeyDown(Enum.KeyCode.E) then
-		trim = 1
-	elseif UserInputService:IsKeyDown(Enum.KeyCode.Q) then
-		trim = -1
+		trim += 1
 	end
-	local brake = if UserInputService:IsKeyDown(Enum.KeyCode.Space) then 1 else 0
-	return { Throttle = throttle, Rudder = rudder, SailTrim = trim, Brake = brake }
+	if UserInputService:IsKeyDown(Enum.KeyCode.Q) then
+		trim -= 1
+	end
+	if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+		brake = 1
+	end
+
+	local gamepad = readGamepadInput(gamepadScratch)
+	throttle += gamepad.Throttle
+	rudder += gamepad.Rudder
+	trim += gamepad.Trim
+	if gamepad.Brake > brake then
+		brake = gamepad.Brake
+	end
+
+	if hud ~= nil and hud.getTouchInput ~= nil then
+		local ok, touch = pcall(function()
+			return hud:getTouchInput()
+		end)
+		if ok and type(touch) == "table" then
+			throttle += touch.Throttle or 0
+			rudder += touch.Rudder or 0
+			trim += touch.SailTrim or 0
+			if (touch.Brake or 0) > brake then
+				brake = touch.Brake
+			end
+		end
+	end
+
+	out.Throttle = math.clamp(throttle, -1, 1)
+	out.Rudder = math.clamp(rudder, -1, 1)
+	out.SailTrim = math.clamp(trim, -1, 1)
+	out.Brake = math.clamp(brake, 0, 1)
+	return out
 end
 
 local function payloadsEqual(a, b)
@@ -348,6 +599,21 @@ local function refreshGatePos(now)
 	end
 end
 
+local hudData = {
+	Speed = 0,
+	Heading = 0,
+	Heel = 0,
+	State = "CaveIdle",
+	Rudder = 0,
+	SailTrim = 0,
+	WindAngle = 0,
+	WindSpeed = 0,
+	Brake = 0,
+	HelmActive = false,
+}
+
+publishHelmQa(false, ZERO_INPUT)
+
 RunService.Heartbeat:Connect(function(dt)
 	local now = os.clock()
 
@@ -355,27 +621,148 @@ RunService.Heartbeat:Connect(function(dt)
 	local character = player.Character
 	local humanoid = character ~= nil and character:FindFirstChildOfClass("Humanoid") or nil
 	local isHelm = helmSeat ~= nil and humanoid ~= nil and helmSeat.Occupant == humanoid
+	local displayInput = ZERO_INPUT
 	if isHelm then
 		wasHelm = true
-		local payload = readHelmInput()
-		local changed = not payloadsEqual(payload, lastPayload)
-		local held = isNonZero(payload) and (now - lastSendTime >= SEND_INTERVAL)
-		if changed or held then
-			if now - lastSendTime >= SEND_INTERVAL or lastPayload == nil then
-				sendInput(payload)
+		-- Explicit leave input: X key or the touch LEAVE HELM button. Space stays
+		-- the helm brake while seated; any stray jump request that would stand
+		-- the character out of the seat is cleared unless a leave was requested.
+		local leaveKeyDown = UserInputService:IsKeyDown(LEAVE_HELM_KEY)
+		local touchLeaveDown = false
+		if hud ~= nil and hud.getTouchInput ~= nil then
+			local okTouch, touch = pcall(function()
+				return hud:getTouchInput()
+			end)
+			if okTouch and type(touch) == "table" then
+				touchLeaveDown = touch.LeaveHelm == true
+			end
+		end
+		local leaveRequested = (leaveKeyDown and not leaveKeyWasDown) or (touchLeaveDown and not touchLeaveWasDown)
+		leaveKeyWasDown = leaveKeyDown
+		touchLeaveWasDown = touchLeaveDown
+		if leaveRequested then
+			allowStandUntil = now + 0.6
+			pcall(function()
+				humanoid.Jump = true
+			end)
+			pcall(function()
+				humanoid.Sit = false
+			end)
+			if hud ~= nil and hud.clearTouchInput ~= nil then
+				pcall(function()
+					hud:clearTouchInput()
+				end)
+			end
+			sendInput(ZERO_INPUT)
+			lastPayload = nil
+			lastSendTime = now
+		elseif now > allowStandUntil then
+			pcall(function()
+				if humanoid.Sit then
+					humanoid.Jump = false
+				end
+			end)
+		end
+		if not leaveRequested and isHelm and helmSeat.Occupant == humanoid then
+			local payload = readHelmInput(inputScratch)
+			displayInput = payload
+			local changed = not payloadsEqual(payload, lastPayload)
+			local held = isNonZero(payload) and (now - lastSendTime >= SEND_INTERVAL)
+			if (changed or held) and (now - lastSendTime >= SEND_INTERVAL or lastPayload == nil) then
+				local toSend = {
+					Throttle = payload.Throttle,
+					Rudder = payload.Rudder,
+					SailTrim = payload.SailTrim,
+					Brake = payload.Brake,
+				}
+				sendInput(toSend)
 				lastSendTime = now
-				lastPayload = payload
+				lastPayload = toSend
+				publishHelmQa(true, toSend)
 			end
 		end
 	else
+		leaveKeyWasDown = false
+		touchLeaveWasDown = false
 		if wasHelm then
 			wasHelm = false
-			if isNonZero(lastPayload) then
-				sendInput(ZERO_INPUT)
+			if hud ~= nil and hud.clearTouchInput ~= nil then
+				pcall(function()
+					hud:clearTouchInput()
+				end)
 			end
+			sendInput(ZERO_INPUT)
+			publishHelmQa(false, ZERO_INPUT)
 			lastPayload = nil
 			lastSendTime = now
 		end
+	end
+
+	-- Deck riding: keep a standing crew member attached to the moving deck.
+	-- Horizontal velocity is set to the ship's own horizontal velocity plus the
+	-- player's world walk input (MoveDirection * WalkSpeed), so idle crew ride
+	-- with zero relative slide/creep and walking works at normal speed relative
+	-- to the deck. Position is only clamped inside the inner walkable deck
+	-- bounds and lifted if it ever sinks below the deck surface. Seated / helm /
+	-- intro characters are never touched, and the ship is never moved.
+	local deckAttached = false
+	if currentState == "NormalSailing" and not isHelm and character ~= nil and humanoid ~= nil and root ~= nil
+		and humanoid.Health > 0 and not humanoid.Sit and humanoid.SeatPart == nil then
+		local hrp = character:FindFirstChild("HumanoidRootPart")
+		local okRoot, rootCF = pcall(function()
+			return root.CFrame
+		end)
+		if hrp ~= nil and okRoot and typeof(rootCF) == "CFrame" then
+			local rootVel = root.AssemblyLinearVelocity
+			local moveDir = humanoid.MoveDirection
+			local moveMag = math.min(moveDir.Magnitude, 1)
+			local walkSpeed = if type(humanoid.WalkSpeed) == "number" and humanoid.WalkSpeed > 0 then humanoid.WalkSpeed else 16
+			local moveX, moveZ = 0, 0
+			if moveMag > 0.01 then
+				moveX = moveDir.X * walkSpeed * moveMag / math.max(moveDir.Magnitude, 1e-4)
+				moveZ = moveDir.Z * walkSpeed * moveMag / math.max(moveDir.Magnitude, 1e-4)
+			end
+			local localPos = rootCF:PointToObjectSpace(hrp.Position)
+			local deckY = 3.0
+			local okAttr, attrY = pcall(function()
+				return root:GetAttribute("ShipDeckY")
+			end)
+			if okAttr and type(attrY) == "number" then
+				deckY = attrY
+			end
+			local maxX = SHIP_HALF_BEAM * 0.67
+			local zMin = -SHIP_HALF_LENGTH * 0.72
+			local zMax = SHIP_HALF_LENGTH - 0.8
+			local cx = math.clamp(localPos.X, -maxX, maxX)
+			local cz = math.clamp(localPos.Z, zMin, zMax)
+			local surfaceY = deckSurfaceLocalY(cx, cz, deckY, SHIP_HALF_LENGTH, shipHasSternCastle())
+			local cy = localPos.Y
+			local needsLift = cy < surfaceY + 2.6
+			local clamped = cx ~= localPos.X or cz ~= localPos.Z
+			if needsLift then
+				cy = surfaceY + 3.0
+			end
+			if clamped or needsLift then
+				local okNew, worldPos = pcall(function()
+					return (rootCF * CFrame.new(cx, cy, cz)).Position
+				end)
+				if okNew and worldPos ~= nil then
+					local rot = hrp.CFrame - hrp.Position
+					pcall(function()
+						hrp.CFrame = CFrame.new(worldPos) * rot
+					end)
+				end
+			end
+			local v = hrp.AssemblyLinearVelocity
+			local vy = if needsLift and v.Y < 0 then 0 else v.Y
+			pcall(function()
+				hrp.AssemblyLinearVelocity = Vector3.new(rootVel.X + moveX, vy, rootVel.Z + moveZ)
+			end)
+			deckAttached = true
+		end
+	end
+	if not deckAttached then
+		prevShipRootCF = nil
 	end
 
 	-- Gate distance for audio ---------------------------------------------------
@@ -400,7 +787,7 @@ RunService.Heartbeat:Connect(function(dt)
 	hudAccum += dt
 	if hudAccum >= hudInterval then
 		hudAccum = 0
-		if hud ~= nil and hud.update ~= nil and root ~= nil then
+		if root ~= nil then
 			local rootCF = root.CFrame
 			local velocity = root.AssemblyLinearVelocity
 			local speed = velocity.Magnitude
@@ -408,14 +795,30 @@ RunService.Heartbeat:Connect(function(dt)
 			local heading = math.deg(math.atan2(-look.X, -look.Z))
 			local right = rootCF.RightVector
 			local heel = math.deg(math.asin(math.clamp(right.Y, -1, 1)))
-			pcall(function()
-				hud:update({
-					Speed = speed,
-					Heading = heading,
-					Heel = heel,
-					State = currentState,
-				})
-			end)
+
+			local wind = readWindVector()
+			local localX = wind.X * right.X + wind.Z * right.Z
+			local localZ = wind.X * look.X + wind.Z * look.Z
+			local windAngle = math.deg(math.atan2(localX, localZ))
+			local windSpeed = math.sqrt(wind.X * wind.X + wind.Z * wind.Z)
+
+			hudData.Speed = speed
+			hudData.Heading = heading
+			hudData.Heel = heel
+			hudData.State = currentState
+			hudData.Rudder = displayInput.Rudder
+			hudData.SailTrim = displayInput.SailTrim
+			hudData.WindAngle = windAngle
+			hudData.WindSpeed = windSpeed
+			hudData.Brake = displayInput.Brake
+			hudData.HelmActive = isHelm
+
+			if hud ~= nil and hud.update ~= nil then
+				pcall(function()
+					hud:update(hudData)
+				end)
+			end
+			publishHelmQa(isHelm, displayInput)
 		end
 	end
 end)

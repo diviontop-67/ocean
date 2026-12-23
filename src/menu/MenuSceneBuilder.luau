@@ -21,6 +21,7 @@ Nodes (see docs/MENU_SCENE.md for the full tree):
 ]]
 
 local AssetService = game:GetService("AssetService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local MenuSceneConfig = require(script.Parent.MenuSceneConfig)
 
@@ -84,6 +85,16 @@ export type WaterWaveField = {
 	omega: { number },
 	amp: { number },
 	phase: { number },
+	colorIds: { any },
+	colors: { Color3 }, -- crest-to-trough vertex tint, refreshed with positions
+	colorLut: { Color3 },
+	colorSteps: number,
+	invAmp: number, -- 1 / sum(amp) to normalise height into [0, 1]
+	-- Matching EditableMesh + Texture child for the wave-following caustic overlay.
+	causticMesh: any?,
+	causticVertexIds: { any }?,
+	causticNormalIds: { any }?,
+	causticTexture: Texture?,
 }
 
 export type BuiltScene = {
@@ -96,6 +107,7 @@ export type BuiltScene = {
 	water: {
 		part: Part,
 		meshPart: MeshPart?,
+		caustics: MeshPart?,
 		texture: Texture?,
 		extra: { WaterTextureLayer },
 		wave: WaterWaveField?,
@@ -782,6 +794,38 @@ local function buildHeroBoard(
 		boardPart("InnerFilletRight", Vector3.new(filletW, BoardCfg.ArtHeight + filletW * 2, 0.16), artCx + artHalfW + filletW * 0.5, artCy, -0.34, Palette.AgedGold, Enum.Material.Metal, false)
 	end
 
+	-- Gentle warm accent lights grazing only the ornate frame corners. The
+	-- parchment art is a SurfaceGui, so it is not washed out by these lamps;
+	-- they just pick out the wood/brass moldings and give the frame a soft halo.
+	local frameLightColor = Color3.fromRGB(255, 204, 132)
+	local frameLightSpecs = {
+		{ Name = "BoardFrameLightTL", Offset = Vector3.new(-9.2, 5.3, -2.0), Brightness = 0.95, Range = 6.5 },
+		{ Name = "BoardFrameLightTR", Offset = Vector3.new(9.2, 5.3, -2.0), Brightness = 0.95, Range = 6.5 },
+		{ Name = "BoardFrameLightBL", Offset = Vector3.new(-9.2, -5.3, -2.0), Brightness = 0.72, Range = 5.4 },
+		{ Name = "BoardFrameLightBR", Offset = Vector3.new(9.2, -5.3, -2.0), Brightness = 0.72, Range = 5.4 },
+	}
+	for _, spec in ipairs(frameLightSpecs) do
+		local host = makePart(stats, model, {
+			Name = spec.Name .. "Host",
+			Size = Vector3.new(0.08, 0.08, 0.08),
+			CFrame = BOARD_CF * CFrame.new(spec.Offset),
+			Color = frameLightColor,
+			Material = Enum.Material.Neon,
+			Transparency = 1,
+			CastShadow = false,
+		})
+		local light = Instance.new("PointLight")
+		light.Name = spec.Name
+		light.Color = frameLightColor
+		light.Brightness = spec.Brightness
+		light.Range = spec.Range
+		light.Shadows = false
+		light.Enabled = true
+		light.Parent = host
+		stats.lights += 1
+		nodes[spec.Name] = light
+	end
+
 	-- Parchment panel + SurfaceGui (exact opening size, recessed 0.45 studs behind the frame lip)
 	local parchment = boardPart(
 		"Parchment",
@@ -868,6 +912,262 @@ end
 --------------------------------------------------------------------------------
 -- Dock, props, lantern post
 --------------------------------------------------------------------------------
+
+-- User-supplied Tripo wooden pier (ReplicatedStorage.MenuPierModel, from
+-- titlemenuwoodenpier.zip). Clones the imported MeshPart + its SurfaceAppearance
+-- PBR maps, scales/places it to the old dock deck line (top at DECK_Y) and uses
+-- the model's own lantern post/lantern mesh. Returns true when the model is used;
+-- otherwise the legacy procedural dock/props/lantern remain as a fallback.
+local function buildPier(stats: Stats, harbor: Model, nodes: { [string]: Instance }): boolean
+	local pierCfg = Layout.Pier
+	if pierCfg == nil then
+		return false
+	end
+	local template = ReplicatedStorage:FindFirstChild(pierCfg.ModelName)
+	if template == nil then
+		return false
+	end
+	local templateMesh = if template:IsA("MeshPart") then template else template:FindFirstChildWhichIsA("MeshPart", true)
+	if templateMesh == nil then
+		return false
+	end
+
+	local dock = Instance.new("Folder")
+	dock.Name = "Dock"
+	dock.Parent = harbor
+	nodes.Pier = dock
+
+	local mesh = templateMesh:Clone()
+	mesh.Name = "PierMesh"
+	mesh.Anchored = true
+	mesh.CanCollide = false
+	mesh.CanTouch = false
+	mesh.CanQuery = false
+	mesh.CastShadow = true
+	mesh.Size = templateMesh.Size * pierCfg.Scale
+	mesh.CFrame = layerCF(
+		CFrame.new(pierCfg.CenterLocal) * CFrame.Angles(0, math.rad(pierCfg.YawDegrees), 0)
+	)
+	mesh.Parent = dock
+	stats.parts += 1
+	mesh:SetAttribute("SourceAssetId", 114067308603493)
+	mesh:SetAttribute("PierScale", pierCfg.Scale)
+	local appearance = mesh:FindFirstChildOfClass("SurfaceAppearance")
+	if appearance ~= nil and pierCfg.TintColor ~= nil then
+		pcall(function()
+			appearance.Color = pierCfg.TintColor
+		end)
+	elseif pierCfg.TintColor ~= nil then
+		mesh.Color = pierCfg.TintColor
+	end
+	nodes.PierMesh = mesh
+	return true
+end
+
+local function addLightGlow(
+	stats: Stats,
+	parent: Instance,
+	namePrefix: string,
+	worldPos: Vector3,
+	color: Color3,
+	coreSize: number,
+	haloSize: number,
+	outerSize: number
+): Part
+	local core = makePart(stats, parent, {
+		Name = namePrefix .. "Core",
+		Size = Vector3.new(coreSize, coreSize, coreSize),
+		CFrame = CFrame.new(worldPos),
+		Color = color,
+		Material = Enum.Material.Neon,
+		Transparency = 0.02,
+		Shape = Enum.PartType.Ball,
+		CastShadow = false,
+	})
+	if haloSize > coreSize then
+		makePart(stats, parent, {
+			Name = namePrefix .. "GlowHalo",
+			Size = Vector3.new(haloSize, haloSize, haloSize),
+			CFrame = CFrame.new(worldPos),
+			Color = color,
+			Material = Enum.Material.Neon,
+			Transparency = 0.8,
+			Shape = Enum.PartType.Ball,
+			CastShadow = false,
+		})
+	end
+	if outerSize > haloSize then
+		makePart(stats, parent, {
+			Name = namePrefix .. "GlowOuter",
+			Size = Vector3.new(outerSize, outerSize, outerSize),
+			CFrame = CFrame.new(worldPos),
+			Color = color,
+			Material = Enum.Material.Neon,
+			Transparency = 0.92,
+			Shape = Enum.PartType.Ball,
+			CastShadow = false,
+		})
+	end
+	return core
+end
+
+local function makePointLight(
+	stats: Stats,
+	parent: Instance,
+	name: string,
+	color: Color3,
+	brightness: number,
+	range: number,
+	baseBrightness: number?
+): PointLight
+	local light = Instance.new("PointLight")
+	light.Name = name
+	light.Color = color
+	light.Brightness = brightness
+	light.Range = range
+	light.Shadows = false
+	light.Enabled = true
+	if baseBrightness ~= nil then
+		light:SetAttribute("BaseBrightness", baseBrightness)
+	end
+	light.Parent = parent
+	stats.lights += 1
+	return light
+end
+
+local function cloneLayoutMesh(
+	stats: Stats,
+	cfg: any,
+	meshName: string,
+	parent: Instance,
+	castShadow: boolean?,
+	sourceAssetId: number?
+): MeshPart?
+	local template = ReplicatedStorage:FindFirstChild(cfg.ModelName)
+	if template == nil then
+		warn(string.format("[MenuSceneBuilder] missing %s template for %s", tostring(cfg.ModelName), meshName))
+		return nil
+	end
+	local templateMesh = if template:IsA("MeshPart") then template else template:FindFirstChildWhichIsA("MeshPart", true)
+	if templateMesh == nil then
+		warn(string.format("[MenuSceneBuilder] no MeshPart in %s for %s", tostring(cfg.ModelName), meshName))
+		return nil
+	end
+	local mesh = templateMesh:Clone()
+	mesh.Name = meshName
+	mesh.Anchored = true
+	mesh.CanCollide = false
+	mesh.CanTouch = false
+	mesh.CanQuery = false
+	mesh.CastShadow = castShadow ~= false
+	mesh.Size = templateMesh.Size * cfg.Scale
+	mesh.CFrame = layerCF(
+		CFrame.new(cfg.CenterLocal) * CFrame.Angles(0, math.rad(cfg.YawDegrees or 0), 0)
+	)
+	mesh.Parent = parent
+	stats.parts += 1
+	if sourceAssetId ~= nil then
+		mesh:SetAttribute("SourceAssetId", sourceAssetId)
+	end
+	local appearance = mesh:FindFirstChildOfClass("SurfaceAppearance")
+	if appearance ~= nil and cfg.TintColor ~= nil then
+		pcall(function()
+			appearance.Color = cfg.TintColor
+		end)
+	elseif cfg.TintColor ~= nil then
+		mesh.Color = cfg.TintColor
+	end
+	return mesh
+end
+
+local function buildExtraHarborModels(stats: Stats, harbor: Model, nodes: { [string]: Instance })
+	-- Second Tripo pier, vertical (long axis Z), left of the main pier, with the
+	-- user's hut sitting on its deck.
+	local pier2Cfg = Layout.Pier2
+	if pier2Cfg ~= nil then
+		local dockLeft = Instance.new("Folder")
+		dockLeft.Name = "DockLeft"
+		dockLeft.Parent = harbor
+		nodes.Pier2 = dockLeft
+		local pier2Mesh = cloneLayoutMesh(stats, pier2Cfg, "PierMesh", dockLeft, true, 114067308603493)
+		if pier2Mesh ~= nil then
+			nodes.Pier2Mesh = pier2Mesh
+		end
+		local lampColor = Color3.fromRGB(255, 186, 104)
+		local lampPos = layerPos(pier2Cfg.LanternLocal)
+		local lampCore = addLightGlow(stats, dockLeft, "Pier2Lantern", lampPos, lampColor, 0.44, 0.86, 1.38)
+		local light = makePointLight(
+			stats,
+			lampCore,
+			"Pier2LanternLight",
+			lampColor,
+			(pier2Cfg.LightBrightness or 1.1) * 1.25,
+			(pier2Cfg.LightRange or 22) + 4
+		)
+		nodes.Pier2Lantern = lampCore
+		nodes.Pier2LanternLight = light
+	end
+
+	local hutCfg = Layout.Hut
+	if hutCfg ~= nil then
+		local hut = cloneLayoutMesh(stats, hutCfg, "Hut", harbor, true, 105361968336783)
+		if hut ~= nil then
+			nodes.Hut = hut
+			-- Large rotated timber apron + pilings under the enlarged hut so every
+			-- overhanging corner rests on a deck grounded below the waterline.
+			local yaw = math.rad(hutCfg.YawDegrees or 0)
+			local baseCenter = Vector3.new(hutCfg.CenterLocal.X, -0.45, hutCfg.CenterLocal.Z)
+			local deckCF = layerCF(CFrame.new(baseCenter) * CFrame.Angles(0, yaw, 0))
+			local deck = makePart(stats, harbor, {
+				Name = "HutDeck",
+				Size = Vector3.new(29.0, 0.9, 25.8),
+				CFrame = deckCF,
+				Color = Palette.DarkWood,
+				Material = Enum.Material.WoodPlanks,
+				CastShadow = false,
+			})
+			nodes.HutDeck = deck
+			local pileOffsets = {
+				Vector3.new(-13.2, 0, -11.4),
+				Vector3.new(13.2, 0, -11.4),
+				Vector3.new(-13.2, 0, 11.4),
+				Vector3.new(13.2, 0, 11.4),
+				Vector3.new(0, 0, -11.4),
+				Vector3.new(0, 0, 11.4),
+			}
+			for i, off in ipairs(pileOffsets) do
+				local p = deckCF:PointToWorldSpace(Vector3.new(off.X, -4.3, off.Z))
+				makePart(stats, harbor, {
+					Name = "HutPiling" .. tostring(i),
+					Size = Vector3.new(1.15, 9.4, 1.15),
+					CFrame = CFrame.new(p),
+					Color = if i % 2 == 0 then Palette.DarkWood else Palette.SecondaryWood,
+					Material = Enum.Material.Wood,
+					CastShadow = false,
+				})
+			end
+			-- (No extra floating lamp inside the hut: glow belongs in the pier's
+			-- actual hanging lantern cages only.)
+		end
+	end
+
+	local lighthouseCfg = Layout.Lighthouse
+	if lighthouseCfg ~= nil and nodes.DistantLand ~= nil then
+		local lighthouse = cloneLayoutMesh(stats, lighthouseCfg, "LighthouseModel", nodes.DistantLand, false, 92082142204239)
+		if lighthouse ~= nil then
+			nodes.Lighthouse = lighthouse
+			local baseY = lighthouseCfg.BaseY or (Layout.WaterTopY or -3.2)
+			local beaconY = baseY + lighthouseCfg.OriginalSize.Y * lighthouseCfg.Scale * (lighthouseCfg.BeaconHeight or 0.82)
+			local beaconPos = Vector3.new(lighthouseCfg.CenterLocal.X, beaconY, lighthouseCfg.CenterLocal.Z)
+			local beaconColor = Color3.fromRGB(255, 218, 152)
+			local beacon = addLightGlow(stats, nodes.DistantLand, "LighthouseBeacon", layerPos(beaconPos), beaconColor, 1.35, 2.9, 4.9)
+			beacon.Name = "LighthouseBeacon"
+			local beaconLight = makePointLight(stats, beacon, "LighthouseBeaconLight", beaconColor, 2.0, 70)
+			nodes.LighthouseBeacon = beacon
+			nodes.LighthouseBeaconLight = beaconLight
+		end
+	end
+end
 
 local function buildDock(stats: Stats, harbor: Model)
 	local dock = Instance.new("Folder")
@@ -1245,34 +1545,98 @@ local function buildDistantLand(stats: Stats, menuFolder: Folder, nodes: { [stri
 	land.Parent = menuFolder
 	nodes.DistantLand = land
 
-	local function slab(name: string, size: Vector3, x: number, y: number, z: number, yawDeg: number, color: Color3)
+	-- Desaturated storm-slate rock tones close to the night horizon (no teal slabs).
+	local rockCharcoal = Color3.fromRGB(10, 19, 25)
+	local rockSlate = Color3.fromRGB(20, 28, 34)
+	local rockRidge = Color3.fromRGB(29, 37, 43)
+
+	local function rockChunk(
+		name: string,
+		size: Vector3,
+		x: number,
+		y: number,
+		z: number,
+		yawDeg: number,
+		rollDeg: number,
+		color: Color3
+	): Part
 		return makePart(stats, land, {
 			Name = name,
 			Size = size,
-			CFrame = layerCF(CFrame.new(x, y, z) * CFrame.Angles(0, math.rad(yawDeg), 0)),
+			CFrame = layerCF(
+				CFrame.new(x, y, z)
+					* CFrame.Angles(0, math.rad(yawDeg), 0)
+					* CFrame.Angles(0, 0, math.rad(rollDeg))
+			),
 			Color = color,
-			Material = Enum.Material.SmoothPlastic,
+			Material = Enum.Material.Slate,
+			CastShadow = false,
 		})
 	end
 
-	-- Horizon silhouettes (bases sit below the water plane at y = -3.2).
-	slab("CliffLeft", Vector3.new(70, 11, 14), 26, 1.5, 88, -6, Palette.DeepTeal)
-	slab("CliffRightFar", Vector3.new(42, 9, 14), -58, 2.0, 30, 12, Palette.DeepTeal)
-	slab("CliffRightNear", Vector3.new(26, 7, 10), -47, 0.8, 40, -10, Palette.Midnight)
-	slab("SeaStack", Vector3.new(5, 7, 4), 44, -0.5, 70, 25, Palette.DeepTeal)
+	local function rockWedge(
+		name: string,
+		size: Vector3,
+		x: number,
+		y: number,
+		z: number,
+		yawDeg: number,
+		rollDeg: number,
+		color: Color3
+	): WedgePart
+		local wedge = Instance.new("WedgePart")
+		wedge.Name = name
+		wedge.Anchored = true
+		wedge.CanCollide = false
+		wedge.CanQuery = false
+		wedge.CanTouch = false
+		wedge.CastShadow = false
+		wedge.Reflectance = 0
+		wedge.Material = Enum.Material.Slate
+		wedge.Color = color
+		wedge.TopSurface = Enum.SurfaceType.Smooth
+		wedge.BottomSurface = Enum.SurfaceType.Smooth
+		wedge.Size = size
+		wedge.CFrame = layerCF(
+			CFrame.new(x, y, z)
+				* CFrame.Angles(0, math.rad(yawDeg), 0)
+				* CFrame.Angles(0, 0, math.rad(rollDeg))
+		)
+		wedge.Parent = land
+		stats.parts += 1
+		return wedge
+	end
 
-	-- Distant lighthouse on a low rock (amber beacon gives the horizon a warm point).
-	slab("LighthouseRock", Vector3.new(7, 5.5, 6), 18, -0.8, 62, 15, Palette.Midnight)
-	makeCylinder(stats, land, "LighthouseTower", layerPos(Vector3.new(18, 4.9, 62)), "Y", 2.6, 10.5, Palette.DeepTeal, Enum.Material.SmoothPlastic)
-	slab("LighthouseGallery", Vector3.new(2.4, 0.34, 2.4), 18, 10.32, 62, 0, Palette.DarkWood)
-	makePart(stats, land, {
-		Name = "LighthouseBeacon",
-		Size = Vector3.new(0.95, 1.0, 0.95),
-		CFrame = layerCF(CFrame.new(18, 10.98, 62)),
-		Color = Palette.WarmAmber,
-		Material = Enum.Material.Neon,
-	})
-	slab("LighthouseRoof", Vector3.new(1.7, 0.36, 1.7), 18, 11.65, 62, 0, Palette.DarkWood)
+	-- Distant stormy headlands: clustered, rolled rock chunks + wedge peaks pushed back
+	-- to z ~150-190 (inside the 360 x 280 water plane) so the horizon reads as natural
+	-- jagged coastline instead of a flat rectangle behind the ship.
+	-- Left headland (screen-left / +X). Bases run well below the -5.2 wave troughs.
+	rockChunk("HeadlandLeftBase", Vector3.new(26, 7.5, 15), 64, -2.3, 160, -12, 3, rockSlate)
+	rockChunk("HeadlandLeftSpine", Vector3.new(18, 11, 12), 55, -0.6, 156, 18, -4, rockCharcoal)
+	rockWedge("HeadlandLeftPeakA", Vector3.new(14, 12, 16), 48, -0.2, 158, 20, 4, rockRidge)
+	rockWedge("HeadlandLeftPeakB", Vector3.new(10, 11, 12), 73, -0.5, 168, -35, -3, rockSlate)
+	rockChunk("HeadlandLeftToe", Vector3.new(14, 4.5, 10), 40, -3.9, 150, 28, 2, rockCharcoal)
+	rockWedge("HeadlandLeftSlope", Vector3.new(18, 10, 12), 84, -1.0, 172, -20, 0, rockCharcoal)
+
+	-- Right headland (screen-right / -X, behind the moored ship at a distance).
+	rockChunk("HeadlandRightBase", Vector3.new(25, 7, 15), -74, -2.5, 164, 10, -2, rockSlate)
+	rockChunk("HeadlandRightSpine", Vector3.new(17, 11.5, 12), -63, -0.4, 158, -16, 3, rockCharcoal)
+	rockWedge("HeadlandRightPeak", Vector3.new(13, 13, 15), -56, -0.1, 160, -18, -3, rockRidge)
+	rockWedge("HeadlandRightSlope", Vector3.new(15, 12, 12), -87, -0.3, 170, 25, 2, rockSlate)
+	rockChunk("HeadlandRightToe", Vector3.new(13, 4.2, 9), -46, -4.0, 151, -30, 2, rockCharcoal)
+	rockWedge("HeadlandRightFar", Vector3.new(19, 12, 13), -100, -2.0, 178, 15, 0, rockCharcoal)
+
+	-- Low far ridge fragments filling the deepest horizon (kept subtle, below lighthouse).
+	rockWedge("FarRidgeA", Vector3.new(26, 8, 12), 12, -3.2, 184, 8, 2, rockCharcoal)
+	rockWedge("FarRidgeB", Vector3.new(22, 7, 11), -20, -3.4, 188, -14, -2, rockSlate)
+
+	-- Sea stack: low jagged rock cluster with a wedge crown.
+	rockChunk("SeaStackBase", Vector3.new(7, 5, 5), 44, -3.5, 70, 22, 4, rockCharcoal)
+	rockWedge("SeaStackCrown", Vector3.new(5, 6.2, 5), 44, 2.0, 70, 22, -5, rockSlate)
+	rockChunk("SeaStackFoot", Vector3.new(3.4, 4.0, 2.8), 47.4, -3.8, 72, -18, 3, rockCharcoal)
+
+	-- Lighthouse landmark comes from the uploaded MenuLighthouseModel GLB in
+	-- buildExtraHarborModels (placed far out in the right-hand sea).
 
 	-- The moon is rendered natively by the skybox (MenuLightingSpec.Sky, driven by
 	-- MenuSceneController.applyLighting); no 3D moon part is built here.
@@ -1281,7 +1645,8 @@ local function buildDistantLand(stats: Stats, menuFolder: Folder, nodes: { [stri
 end
 
 --------------------------------------------------------------------------------
--- Foreground framing (near-camera piling at the lower-left of the reveal shot)
+-- Foreground framing (intentionally empty: old near-camera procedural piling
+-- was removed per user request now that the detailed Tripo pier is in place)
 --------------------------------------------------------------------------------
 
 local function buildForeground(stats: Stats, menuFolder: Folder, nodes: { [string]: Instance }): Model
@@ -1289,26 +1654,6 @@ local function buildForeground(stats: Stats, menuFolder: Folder, nodes: { [strin
 	fg.Name = "Foreground"
 	fg.Parent = menuFolder
 	nodes.Foreground = fg
-
-	-- Near-camera mooring piling: crops the lower-left edge of the reveal frame
-	-- (screen x ~0.02..0.11 from y ~0.50 down) and sits outside the close-up frustum.
-	makePart(stats, fg, {
-		Name = "NearPiling",
-		Size = Vector3.new(1.35, 19.1, 1.35),
-		CFrame = layerCF(CFrame.new(10.8, 3.05, -19.4)),
-		Color = Palette.DarkWood,
-		Material = Enum.Material.Wood,
-	})
-	makePart(stats, fg, {
-		Name = "NearPilingCap",
-		Size = Vector3.new(1.6, 0.28, 1.6),
-		CFrame = layerCF(CFrame.new(10.8, 12.74, -19.4)),
-		Color = Palette.SecondaryWood,
-		Material = Enum.Material.Wood,
-	})
-	makeCylinder(stats, fg, "NearPilingRopeA", layerPos(Vector3.new(10.8, 9.6, -19.4)), "Y", 1.62, 0.42, Palette.ParchmentShadow, Enum.Material.Fabric)
-	makeCylinder(stats, fg, "NearPilingRopeB", layerPos(Vector3.new(10.8, 10.15, -19.4)), "Y", 1.62, 0.42, Palette.ParchmentShadow, Enum.Material.Fabric)
-
 	return fg
 end
 
@@ -1351,72 +1696,108 @@ local function buildLanterns(stats: Stats, menuFolder: Folder, nodes: { [string]
 
 	local warmLights: { PointLight } = scene.lights.warm
 
-	-- Dock lantern (key light, hangs from the lantern post arm) -----------------
+	-- Dock lantern (key light). The Tripo pier model includes its own detailed
+	-- lantern mesh/arm, so when the model is active we only place the warm
+	-- PointLight at the mesh lantern position; the legacy procedural lantern
+	-- mesh + sway remain for the fallback dock.
 	local dockLantern = Instance.new("Model")
 	dockLantern.Name = "DockLantern"
 	dockLantern.Parent = lanterns
 	nodes.DockLantern = dockLantern
 
-	local hookPos = layerPos(Layout.KeyLantern.HookLocal)
-	local glassPos = layerPos(Layout.KeyLantern.PositionLocal)
-
-	-- Fixed hook eye on the arm
-	local hook = makeCylinder(stats, dockLantern, "Hook", hookPos, "X", 0.34, 0.12, Palette.AgedGold, Enum.Material.Metal)
-	hook.CFrame = hook.CFrame * CFrame.Angles(0, math.rad(90), 0) -- ring faces the front
-
-	local chain = makePart(stats, dockLantern, {
-		Name = "Chain",
-		Size = Vector3.new(0.08, 0.47, 0.08),
-		CFrame = CFrame.new(Vector3.new(glassPos.X, glassPos.Y + 0.905, glassPos.Z)),
-		Color = Palette.DarkWood,
-		Material = Enum.Material.Metal,
-	})
-	local cap = makePart(stats, dockLantern, {
-		Name = "Cap",
-		Size = Vector3.new(0.62, 0.24, 0.62),
-		CFrame = CFrame.new(Vector3.new(glassPos.X, glassPos.Y + 0.55, glassPos.Z)),
-		Color = Palette.DarkWood,
-		Material = Enum.Material.Metal,
-	})
-	local base = makePart(stats, dockLantern, {
-		Name = "Base",
-		Size = Vector3.new(0.58, 0.18, 0.58),
-		CFrame = CFrame.new(Vector3.new(glassPos.X, glassPos.Y - 0.50, glassPos.Z)),
-		Color = Palette.DarkWood,
-		Material = Enum.Material.Metal,
-	})
-	local glass = makePart(stats, dockLantern, {
-		Name = "Glass",
-		Size = Vector3.new(0.48, 0.86, 0.48),
-		CFrame = CFrame.new(glassPos),
-		Color = Palette.WarmAmber,
-		Material = Enum.Material.Neon,
-		Transparency = 0.1,
-	})
 	local keyLight = Instance.new("PointLight")
 	keyLight.Name = "KeyLanternLight"
-	keyLight.Color = Palette.WarmAmber
+	keyLight.Color = Layout.KeyLantern.Color or Palette.WarmAmber
 	keyLight.Brightness = Layout.KeyLantern.Brightness
 	keyLight.Range = Layout.KeyLantern.Range
 	keyLight.Shadows = false
 	keyLight.Enabled = true
 	keyLight:SetAttribute("BaseBrightness", Layout.KeyLantern.Brightness)
-	keyLight.Parent = glass
+
+	local useModelLantern = nodes.Pier ~= nil
+		and Layout.Pier ~= nil
+		and Layout.Pier.UseModelLantern == true
+	if useModelLantern then
+		local glassPos = layerPos(Layout.Pier.LanternLocal)
+		local glass = makePart(stats, dockLantern, {
+			Name = "Glass",
+			Size = Vector3.new(0.12, 0.12, 0.12),
+			CFrame = CFrame.new(glassPos),
+			Color = Palette.WarmAmber,
+			Material = Enum.Material.Neon,
+			Transparency = 1,
+		})
+		glass:SetAttribute("ModelLantern", true)
+		keyLight.Parent = glass
+		nodes.KeyLanternHost = glass
+	else
+		local hookPos = layerPos(Layout.KeyLantern.HookLocal)
+		local glassPos = layerPos(Layout.KeyLantern.PositionLocal)
+
+		-- Fixed hook eye on the arm
+		local hook = makeCylinder(stats, dockLantern, "Hook", hookPos, "X", 0.34, 0.12, Palette.AgedGold, Enum.Material.Metal)
+		hook.CFrame = hook.CFrame * CFrame.Angles(0, math.rad(90), 0) -- ring faces the front
+
+		local chain = makePart(stats, dockLantern, {
+			Name = "Chain",
+			Size = Vector3.new(0.08, 0.47, 0.08),
+			CFrame = CFrame.new(Vector3.new(glassPos.X, glassPos.Y + 0.905, glassPos.Z)),
+			Color = Palette.DarkWood,
+			Material = Enum.Material.Metal,
+		})
+		local cap = makePart(stats, dockLantern, {
+			Name = "Cap",
+			Size = Vector3.new(0.62, 0.24, 0.62),
+			CFrame = CFrame.new(Vector3.new(glassPos.X, glassPos.Y + 0.55, glassPos.Z)),
+			Color = Palette.DarkWood,
+			Material = Enum.Material.Metal,
+		})
+		local base = makePart(stats, dockLantern, {
+			Name = "Base",
+			Size = Vector3.new(0.58, 0.18, 0.58),
+			CFrame = CFrame.new(Vector3.new(glassPos.X, glassPos.Y - 0.50, glassPos.Z)),
+			Color = Palette.DarkWood,
+			Material = Enum.Material.Metal,
+		})
+		local glass = makePart(stats, dockLantern, {
+			Name = "Glass",
+			Size = Vector3.new(0.48, 0.86, 0.48),
+			CFrame = CFrame.new(glassPos),
+			Color = Palette.WarmAmber,
+			Material = Enum.Material.Neon,
+			Transparency = 0.1,
+		})
+		keyLight.Parent = glass
+
+		local swayCfg = Motion.Sway.DockLantern
+		registerSwayGroup(scene, {
+			folder = dockLantern,
+			pivotWorld = hookPos,
+			parts = { chain, cap, glass, base },
+			ampPitchDeg = swayCfg.PitchDegrees,
+			ampRollDeg = swayCfg.RollDegrees,
+			ampYawDeg = 0,
+			frequency = swayCfg.Frequency,
+			phase = swayCfg.Phase,
+		})
+	end
+
+	local keyGlowPos = if useModelLantern then layerPos(Layout.Pier.LanternLocal) else layerPos(Layout.KeyLantern.PositionLocal)
+	local keyColor = Color3.fromRGB(255, 192, 112)
+	local keyCore = addLightGlow(
+		stats,
+		dockLantern,
+		"KeyLantern",
+		keyGlowPos,
+		keyColor,
+		if useModelLantern then 0.42 else 0.34,
+		0.84,
+		1.36
+	)
+	nodes.KeyLanternCore = keyCore
 	stats.lights += 1
 	table.insert(warmLights, keyLight)
 	nodes.KeyLanternLight = keyLight
-
-	local swayCfg = Motion.Sway.DockLantern
-	registerSwayGroup(scene, {
-		folder = dockLantern,
-		pivotWorld = hookPos,
-		parts = { chain, cap, glass, base },
-		ampPitchDeg = swayCfg.PitchDegrees,
-		ampRollDeg = swayCfg.RollDegrees,
-		ampYawDeg = 0,
-		frequency = swayCfg.Frequency,
-		phase = swayCfg.Phase,
-	})
 
 	-- Ship stern lantern (second warm light, distant depth accent) --------------
 	local shipLantern = Instance.new("Model")
@@ -1433,6 +1814,7 @@ local function buildLanterns(stats: Stats, menuFolder: Folder, nodes: { [string]
 		Material = Enum.Material.Neon,
 		Transparency = 0.1,
 	})
+	addLightGlow(stats, shipLantern, "ShipLantern", shipGlassPos, Color3.fromRGB(255, 190, 110), 0.3, 0.64, 1.06)
 	makePart(stats, shipLantern, {
 		Name = "Chain",
 		Size = Vector3.new(0.07, 0.38, 0.07),
@@ -1498,7 +1880,7 @@ local function buildWaveField(
 	stats: Stats,
 	menuFolder: Folder,
 	nodes: { [string]: Instance }
-): (MeshPart?, WaterWaveField?)
+): (MeshPart?, WaterWaveField?, MeshPart?)
 	local grid = Layout.Water.WaveGrid
 	local cols = grid.CellsX
 	local rows = grid.CellsZ
@@ -1526,6 +1908,14 @@ local function buildWaveField(
 		end
 	end
 
+	-- Tiled UVs for the caustic overlay mesh (texture repeat set by its Texture child).
+	local tileStuds = Motion.Water.CausticTileStuds or 44
+	local invTile = 1 / tileStuds
+	local uvs: { Vector2 } = table.create(count)
+	for j = 1, count do
+		uvs[j] = Vector2.new(baseX[j] * invTile, baseZ[j] * invTile)
+	end
+
 	local waveCfg = Motion.Water.Waves
 	local waveCount = #waveCfg
 	local kx = table.create(waveCount)
@@ -1533,6 +1923,7 @@ local function buildWaveField(
 	local omega = table.create(waveCount)
 	local amp = table.create(waveCount)
 	local phase = table.create(waveCount)
+	local ampSum = 0.0
 	for i, w in ipairs(waveCfg) do
 		local mag = math.sqrt(w.Dir.X * w.Dir.X + w.Dir.Y * w.Dir.Y)
 		local dx = if mag > 0 then w.Dir.X / mag else 1
@@ -1543,7 +1934,26 @@ local function buildWaveField(
 		omega[i] = k * w.Speed
 		amp[i] = w.Amplitude
 		phase[i] = w.Phase
+		ampSum += w.Amplitude
 	end
+	local invAmp = if ampSum > 0 then 1 / ampSum else 1
+
+	-- Preallocated crest-to-trough tint LUT (dark trough -> storm teal -> restrained sheen).
+	local colorSteps = 32
+	local colorLut: { Color3 } = table.create(colorSteps)
+	local troughColor = Motion.Water.WaveTroughColor or Color3.fromRGB(8, 22, 34)
+	local crestColor = Motion.Water.WaveCrestColor or Color3.fromRGB(26, 62, 82)
+	local highlightColor = Motion.Water.WaveHighlightColor or Color3.fromRGB(44, 82, 96)
+	for i = 1, colorSteps do
+		local f = (i - 1) / (colorSteps - 1)
+		if f <= 0.78 then
+			colorLut[i] = troughColor:Lerp(crestColor, f / 0.78)
+		else
+			colorLut[i] = crestColor:Lerp(highlightColor, ((f - 0.78) / 0.22) * 0.35)
+		end
+	end
+	local colors: { Color3 } = table.create(count, colorLut[1])
+	local alphas: { number } = table.create(count, 1)
 
 	local okMesh, em = pcall(function()
 		local mesh = AssetService:CreateEditableMesh()
@@ -1555,12 +1965,14 @@ local function buildWaveField(
 		return nil, nil
 	end
 
-	local okBuild, wavePart, waveField = pcall(function()
+	local okBuild, wavePart, waveField, waveCaustic = pcall(function()
 		local mesh = em :: any
 		local vertexIds = mesh:BatchAdd(Enum.MeshAttribute.Vertex, positions)
 		local normalIds = mesh:BatchAdd(Enum.MeshAttribute.Normal, normals)
+		local colorIds = mesh:BatchAdd(Enum.MeshAttribute.Color, colors, alphas)
 		local triFaces = {}
 		local cornerNormals = {}
+		local cornerColors = {}
 		for iz = 0, rows - 1 do
 			for ix = 0, cols - 1 do
 				local a = iz * row + ix + 1
@@ -1571,10 +1983,13 @@ local function buildWaveField(
 				triFaces[#triFaces + 1] = { vertexIds[a], vertexIds[d], vertexIds[c] }
 				cornerNormals[#cornerNormals + 1] = { normalIds[a], normalIds[c], normalIds[b] }
 				cornerNormals[#cornerNormals + 1] = { normalIds[a], normalIds[d], normalIds[c] }
+				cornerColors[#cornerColors + 1] = { colorIds[a], colorIds[c], colorIds[b] }
+				cornerColors[#cornerColors + 1] = { colorIds[a], colorIds[d], colorIds[c] }
 			end
 		end
 		local faceIds = mesh:BatchAdd(Enum.MeshAttribute.Face, triFaces)
 		mesh:BatchSetFaceAttributes(faceIds, cornerNormals)
+		mesh:BatchSetFaceAttributes(faceIds, cornerColors)
 
 		local part = AssetService:CreateMeshPartAsync(Content.fromObject(mesh), {
 			CollisionFidelity = Enum.CollisionFidelity.Default,
@@ -1587,9 +2002,9 @@ local function buildWaveField(
 		part.CanTouch = false
 		part.CastShadow = false
 		part.Material = Enum.Material.SmoothPlastic
-		part.Color = Color3.fromRGB(22, 58, 82) -- storm-teal wave body, readable under moonlight
-		part.Reflectance = 0.30
-		part.Transparency = 0.24 -- lets the scrolling caustic/ripple layers show through
+		part.Color = Color3.new(1, 1, 1) -- tints come from the crest-to-trough vertex colors
+		part.Reflectance = Motion.Water.WaveReflectance or 0.16
+		part.Transparency = Motion.Water.WaveTransparency or 0.22
 		part.CFrame = layerCF(CFrame.new(Layout.Water.WaveCenterLocal))
 		pcall(function()
 			part.DoubleSided = true
@@ -1613,8 +2028,97 @@ local function buildWaveField(
 			omega = omega,
 			amp = amp,
 			phase = phase,
+			colorIds = colorIds,
+			colors = colors,
+			colorLut = colorLut,
+			colorSteps = colorSteps,
+			invAmp = invAmp,
+			causticMesh = nil,
+			causticVertexIds = nil,
+			causticNormalIds = nil,
+			causticTexture = nil,
 		}
-		return part, field
+
+		-- Wave-following caustic overlay: matching EditableMesh + a legacy Texture child on
+		-- a fully transparent MeshPart. Texture.OffsetStudsU/V are runtime-writable, unlike
+		-- SurfaceAppearance.ColorMap (plugin-only capability). Failure here only drops the
+		-- overlay, never the wave surface.
+		local okCaustic, causticPart = pcall(function()
+			local cmesh = AssetService:CreateEditableMesh()
+			assert(cmesh ~= nil, "CreateEditableMesh returned nil")
+			local cVertexIds = cmesh:BatchAdd(Enum.MeshAttribute.Vertex, positions)
+			local cNormalIds = cmesh:BatchAdd(Enum.MeshAttribute.Normal, normals)
+			local cUvIds = cmesh:BatchAdd(Enum.MeshAttribute.UV, uvs)
+			local cFaces = {}
+			local cCornerNormals = {}
+			local cCornerUvs = {}
+			for iz = 0, rows - 1 do
+				for ix = 0, cols - 1 do
+					local a = iz * row + ix + 1
+					local b = a + 1
+					local c = a + row + 1
+					local d = a + row
+					cFaces[#cFaces + 1] = { cVertexIds[a], cVertexIds[c], cVertexIds[b] }
+					cFaces[#cFaces + 1] = { cVertexIds[a], cVertexIds[d], cVertexIds[c] }
+					cCornerNormals[#cCornerNormals + 1] = { cNormalIds[a], cNormalIds[c], cNormalIds[b] }
+					cCornerNormals[#cCornerNormals + 1] = { cNormalIds[a], cNormalIds[d], cNormalIds[c] }
+					cCornerUvs[#cCornerUvs + 1] = { cUvIds[a], cUvIds[c], cUvIds[b] }
+					cCornerUvs[#cCornerUvs + 1] = { cUvIds[a], cUvIds[d], cUvIds[c] }
+				end
+			end
+			local cFaceIds = cmesh:BatchAdd(Enum.MeshAttribute.Face, cFaces)
+			cmesh:BatchSetFaceAttributes(cFaceIds, cCornerNormals)
+			cmesh:BatchSetFaceAttributes(cFaceIds, cCornerUvs)
+
+			local part = AssetService:CreateMeshPartAsync(Content.fromObject(cmesh), {
+				CollisionFidelity = Enum.CollisionFidelity.Default,
+				RenderFidelity = Enum.RenderFidelity.Automatic,
+			})
+			local lift = Motion.Water.CausticLift or 0.06
+			part.Name = "MenuWaterCaustics"
+			part.Anchored = true
+			part.CanCollide = false
+			part.CanQuery = false
+			part.CanTouch = false
+			part.CastShadow = false
+			part.Material = Enum.Material.SmoothPlastic
+			part.Color = Color3.fromRGB(18, 34, 44) -- neutral dark base; part itself is invisible
+			part.Reflectance = 0
+			part.Transparency = 1 -- base invisible: only the Texture child renders
+			part.CFrame = layerCF(CFrame.new(Layout.Water.WaveCenterLocal + Vector3.new(0, lift, 0)))
+			pcall(function()
+				part.DoubleSided = true
+			end)
+
+			local colorMap = MenuSceneConfig.ReusedTextures.WaterCausticsA
+			assert(type(colorMap) == "string" and colorMap ~= "", "WaterCausticsA asset missing")
+			local texture = Instance.new("Texture")
+			texture.Name = "CausticLines"
+			texture.Face = Enum.NormalId.Top
+			texture.Texture = colorMap
+			texture.StudsPerTileU = tileStuds
+			texture.StudsPerTileV = tileStuds
+			texture.OffsetStudsU = 0
+			texture.OffsetStudsV = 0
+			texture.Color3 = Motion.Water.CausticColor or Color3.fromRGB(205, 222, 232)
+			texture.Transparency = Motion.Water.CausticTransparency or 0.26
+			texture.Parent = part
+			part.Parent = menuFolder
+			stats.parts += 1
+			nodes.MenuWaterCaustics = part
+			nodes.WaterCausticLines = texture
+
+			field.causticMesh = cmesh
+			field.causticVertexIds = cVertexIds
+			field.causticNormalIds = cNormalIds
+			field.causticTexture = texture
+			return part
+		end)
+		if not okCaustic then
+			warn("[MenuSceneBuilder] water caustic overlay failed: " .. tostring(causticPart))
+			causticPart = nil
+		end
+		return part, field, causticPart
 	end)
 
 	if not okBuild or wavePart == nil then
@@ -1622,10 +2126,10 @@ local function buildWaveField(
 		pcall(function()
 			(em :: any):Destroy()
 		end)
-		return nil, nil
+		return nil, nil, nil
 	end
 
-	return wavePart :: any, waveField :: any
+	return wavePart :: any, waveField :: any, waveCaustic :: any
 end
 
 local function buildWater(
@@ -1682,23 +2186,16 @@ local function buildWater(
 	)
 	local extraLayers = {}
 	local reused = MenuSceneConfig.ReusedTextures
-	if reused.WaterCausticsA ~= nil and reused.WaterCausticsA ~= "" then
-		local layer = addWaterTexture("CausticsA", reused.WaterCausticsA, 18, Color3.fromRGB(84, 156, 186), 0.62)
-		table.insert(extraLayers, { texture = layer, speed = Vector2.new(-0.013, 0.009), tile = Vector2.new(18, 18) })
-	end
-	if reused.WaterCausticsB ~= nil and reused.WaterCausticsB ~= "" then
-		local layer = addWaterTexture("CausticsB", reused.WaterCausticsB, 25, Color3.fromRGB(112, 170, 196), 0.72)
-		table.insert(extraLayers, { texture = layer, speed = Vector2.new(0.009, -0.012), tile = Vector2.new(25, 25) })
-	end
 	if reused.WaterDetailV3 ~= nil and reused.WaterDetailV3 ~= "" then
 		local layer = addWaterTexture("StormDetailV3", reused.WaterDetailV3, 13, Color3.fromRGB(110, 160, 188), 0.50)
 		table.insert(extraLayers, { texture = layer, speed = Vector2.new(0.021, 0.006), tile = Vector2.new(13, 13) })
 	end
 
-	local wavePart, waveField = buildWaveField(stats, menuFolder, nodes)
+	local wavePart, waveField, causticPart = buildWaveField(stats, menuFolder, nodes)
 
 	scene.water.part = water
 	scene.water.meshPart = wavePart
+	scene.water.caustics = causticPart
 	scene.water.wave = waveField
 	scene.water.texture = texture
 	scene.water.extra = extraLayers
@@ -1805,7 +2302,7 @@ function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): 
 		nodes = nodes,
 		boardSurface = nil :: any,
 		lights = { warm = {}, cool = nil :: any },
-		water = { part = nil :: any, meshPart = nil :: any, texture = nil :: any, extra = {}, wave = nil :: any },
+		water = { part = nil :: any, meshPart = nil :: any, caustics = nil :: any, texture = nil :: any, extra = {}, wave = nil :: any },
 		sway = {},
 		usedAssets = usedAssets,
 		closeCameraCFrame = CamCfg.CloseCFrame,
@@ -1827,14 +2324,17 @@ function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): 
 	-- HeroBoard ------------------------------------------------------------------
 	buildHeroBoard(stats, folder, assetTable, usedAssets, nodes)
 
-	-- Harbor (dock + props + lantern post) ---------------------------------------
+	-- Harbor (new Tripo pier model; legacy procedural dock/props fallback) ------
 	local harbor = Instance.new("Model")
 	harbor.Name = "Harbor"
 	harbor.Parent = folder
 	nodes.Harbor = harbor
-	buildDock(stats, harbor)
-	buildProps(stats, harbor)
-	buildLanternPost(stats, harbor)
+	local pierBuilt = buildPier(stats, harbor, nodes)
+	if not pierBuilt then
+		buildDock(stats, harbor)
+		buildProps(stats, harbor)
+		buildLanternPost(stats, harbor)
+	end
 
 	-- Ship -----------------------------------------------------------------------
 	local ship = buildShip(stats, folder, nodes)
@@ -1885,6 +2385,7 @@ function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): 
 
 	-- Distant land + foreground framing ------------------------------------------
 	buildDistantLand(stats, folder, nodes)
+	buildExtraHarborModels(stats, harbor, nodes)
 	buildForeground(stats, folder, nodes)
 
 	-- Lanterns + water -----------------------------------------------------------

@@ -60,7 +60,7 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDIO_DIR = ROOT / "assets" / "audio"
 RAW_DIR = AUDIO_DIR / "_raw"
 FINAL_DIR = AUDIO_DIR / "final"
-REGISTRY_PATH = ROOT / "_asset_ids_audio.json"
+REGISTRY_PATH = ROOT / "records" / "asset_ids" / "_asset_ids_audio.json"
 LEDGER_PATH = ROOT / "docs" / "STORM_AUDIO_LEDGER.md"
 MANIFEST_PATH = ROOT / "docs" / "STORM_AUDIO_MANIFEST.md"
 

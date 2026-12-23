@@ -63,18 +63,22 @@ local oldOcean=rs:FindFirstChild("OceanShared"); if oldOcean then oldOcean:Destr
 local ocean=Instance.new("Folder"); ocean.Name="OceanShared"; ocean.Parent=rs
 local oldShip=rs:FindFirstChild("ShipShared"); if oldShip then oldShip:Destroy() end
 local ship=Instance.new("Folder"); ship.Name="ShipShared"; ship.Parent=rs
+local oldUnderwater=rs:FindFirstChild("UnderwaterShared"); if oldUnderwater then oldUnderwater:Destroy() end
+local underwater=Instance.new("Folder"); underwater.Name="UnderwaterShared"; underwater.Parent=rs
+local oldFishing=rs:FindFirstChild("FishingShared"); if oldFishing then oldFishing:Destroy() end
+local fishing=Instance.new("Folder"); fishing.Name="FishingShared"; fishing.Parent=rs
 
-local killSP={"StormOceanClient","WaterClient","WaterSurfaceGui","OceanClient","OceanSeabedAnimator","StormLightningClient","TunnelClientBoot","DecorativeVfxCuller","MenuExperience","ShipClient","WorldRevealClient"}
+local killSP={"StormOceanClient","WaterClient","WaterSurfaceGui","OceanClient","OceanSeabedAnimator","StormLightningClient","TunnelClientBoot","DecorativeVfxCuller","MenuExperience","ShipClient","WorldRevealClient","UnderwaterClient","FishingClient"}
 for _,n in ipairs(killSP) do local s=sp:FindFirstChild(n); if s then s:Destroy() end end
 
-for _,n in ipairs({"WaterSystem","StormOceanClient","OceanFloorSet","StormIsland","StormBoat","StormBoatVfx","StormRockFormations","StormRockProxies","StormFoamVfx","StormShoreBreakers","StormSprayRig","OceanBubbleVfxRig","IntroSequence","ExistingShip","WorldRevealVisuals","Tunnel","OceanUnderlay","StormAudioEmitters","StormLightningVFX"}) do
+for _,n in ipairs({"WaterSystem","StormOceanClient","OceanFloorSet","StormIsland","StormBoat","StormBoatVfx","StormRockFormations","StormRockProxies","StormFoamVfx","StormShoreBreakers","StormSprayRig","OceanBubbleVfxRig","IntroSequence","ExistingShip","WorldRevealVisuals","Tunnel","UnderwaterWorld","UnderwaterHabitats","OceanUnderlay","StormAudioEmitters","StormLightningVFX"}) do
   local s=ws:FindFirstChild(n); if s then s:Destroy() end
 end
 for _,child in ipairs(ws:GetChildren()) do
   if child:IsA("Folder") and string.sub(child.Name,1,13)=="StormWeather_" then child:Destroy() end
 end
 
-for _,n in ipairs({"StormOceanServer","OceanServer","StormLightningServer","VoyageMenuServer","VoyageLobbyServer","VoyageGameValidator","TunnelEnvironmentServer","StormWeatherDirectorServer","ShipSystemServer"}) do
+for _,n in ipairs({"StormOceanServer","OceanServer","StormLightningServer","VoyageMenuServer","VoyageLobbyServer","VoyageGameValidator","TunnelEnvironmentServer","StormWeatherDirectorServer","ShipSystemServer","UnderwaterServer","FishingService"}) do
   local s=sss:FindFirstChild(n); if s then s:Destroy() end
 end
 
@@ -94,7 +98,8 @@ for _,rn in ipairs({"HelmInput","IntroStateChanged","IntroShipSternCleared","Wat
   local ev=Instance.new("RemoteEvent"); ev.Name=rn; ev.Parent=remotes
 end
 
--- Sky templates: dark CaveSky + StormOceanSky (StormSky V5 faces).
+-- Sky templates: dark CaveSky + StormOceanSky (plain StormGrey open gradient;
+-- clouds are runtime CloudCards, never a painted cloud skybox image).
 local caveFace="rbxassetid://74824568540475"
 local cave=Instance.new("Sky"); cave.Name="CaveSky"
 cave.SkyboxBk=caveFace; cave.SkyboxDn=caveFace; cave.SkyboxFt=caveFace
@@ -102,12 +107,12 @@ cave.SkyboxLf=caveFace; cave.SkyboxRt=caveFace; cave.SkyboxUp=caveFace
 cave.CelestialBodiesShown=false; cave.StarCount=0; cave.SunAngularSize=0; cave.MoonAngularSize=0
 cave.Parent=weatherAssets
 local storm=Instance.new("Sky"); storm.Name="StormOceanSky"
-storm.SkyboxRt="rbxassetid://120674708423501"
-storm.SkyboxLf="rbxassetid://95159345279007"
-storm.SkyboxUp="rbxassetid://119194079440491"
-storm.SkyboxDn="rbxassetid://88526429314886"
-storm.SkyboxBk="rbxassetid://95731327258366"
-storm.SkyboxFt="rbxassetid://95405753533126"
+storm.SkyboxRt="rbxassetid://88441351756671"
+storm.SkyboxLf="rbxassetid://88441351756671"
+storm.SkyboxUp="rbxassetid://80154768900085"
+storm.SkyboxDn="rbxassetid://130165588077738"
+storm.SkyboxBk="rbxassetid://88441351756671"
+storm.SkyboxFt="rbxassetid://88441351756671"
 storm.CelestialBodiesShown=false; storm.StarCount=0; storm.SunAngularSize=0; storm.MoonAngularSize=0
 storm.Parent=weatherAssets
 
@@ -128,6 +133,11 @@ end
 
 -- Path A physically scaled units: 1 stud = 0.28 m -> real gravity ~35.02 studs/s^2.
 ws.Gravity = 35.02
+-- Runtime-created world systems (menu scene at y=3000, ocean, tunnel, ship, underwater)
+-- require Instance Streaming OFF; validate separately before ever enabling it.
+pcall(function()
+  ws.StreamingEnabled = false
+end)
 if ws:FindFirstChild("SpawnLocation") then
   local sp0=ws:FindFirstChild("SpawnLocation")
   if sp0:IsA("BasePart") then
@@ -158,6 +168,7 @@ items=[
  ("src/water/StormWaveSet.luau","game.ReplicatedStorage.OceanShared.StormWaveSet","ModuleScript"),
  ("src/water/TunnelEnvironment.luau","game.ReplicatedStorage.OceanShared.TunnelEnvironment","ModuleScript"),
  ("src/water/StormWaterfallVfx.luau","game.ReplicatedStorage.OceanShared.StormWaterfallVfx","ModuleScript"),
+ ("src/storm/StormCloudDeck.luau","game.ReplicatedStorage.OceanShared.StormCloudDeck","ModuleScript"),
  ("src/storm/StormPresets.luau","game.ReplicatedStorage.OceanShared.StormPresets","ModuleScript"),
  ("src/storm/StormWeather.luau","game.ReplicatedStorage.OceanShared.StormWeather","ModuleScript"),
  ("src/storm/StormSkyConfig.luau","game.ReplicatedStorage.OceanShared.StormSkyConfig","ModuleScript"),
@@ -212,6 +223,22 @@ if os.path.exists("src/server/ShipSystemServer.luau"):
     items.append(("src/server/ShipSystemServer.luau","game.ServerScriptService.ShipSystemServer","Script"))
 if os.path.exists("src/client/ShipClient.luau"):
     items.append(("src/client/ShipClient.luau","game.StarterPlayer.StarterPlayerScripts.ShipClient","LocalScript"))
+# Underwater shared modules + server/client scripts
+for path in sorted(glob.glob("src/underwater/*.luau")):
+    name=os.path.splitext(os.path.basename(path))[0]
+    items.append((path, "game.ReplicatedStorage.UnderwaterShared."+name, "ModuleScript"))
+if os.path.exists("src/server/UnderwaterServer.luau"):
+    items.append(("src/server/UnderwaterServer.luau","game.ServerScriptService.UnderwaterServer","Script"))
+if os.path.exists("src/client/UnderwaterClient.luau"):
+    items.append(("src/client/UnderwaterClient.luau","game.StarterPlayer.StarterPlayerScripts.UnderwaterClient","LocalScript"))
+# Fishing shared modules + server/client scripts
+for path in sorted(glob.glob("src/fishing/*.luau")):
+    name=os.path.splitext(os.path.basename(path))[0]
+    items.append((path, "game.ReplicatedStorage.FishingShared."+name, "ModuleScript"))
+if os.path.exists("src/server/FishingService.server.luau"):
+    items.append(("src/server/FishingService.server.luau","game.ServerScriptService.FishingService","Script"))
+if os.path.exists("src/client/FishingClient.client.luau"):
+    items.append(("src/client/FishingClient.client.luau","game.StarterPlayer.StarterPlayerScripts.FishingClient","LocalScript"))
 if os.environ.get("SKIP_SKY")=="1":
     items=[it for it in items if not (it[0].startswith("src/storm/") or it[0].startswith("src/audio/") or "StormLightning" in it[0])]
 manifest=[]
@@ -223,7 +250,7 @@ for i,(src,path,cls) in enumerate(items):
           "edits":[{"old_string":"","new_string":open(src,encoding='utf-8').read()}]}
     json.dump(args,open(out,'w',encoding='utf-8'),ensure_ascii=False)
     manifest.append(out)
-open("_tmp_push_list.txt","w").write("\n".join(manifest))
+open("_tmp_push_list.txt","w").write("\n".join(manifest)+"\n")
 print("prepared",len(manifest),"pushes")
 PY
 

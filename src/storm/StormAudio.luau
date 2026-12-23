@@ -127,6 +127,17 @@ local BED_LAYERS = {
 	{ layer = "rain_near", assetKey = "rain_near", pitch = 1.07, group = "rain", quality = "high" },
 	{ layer = "ocean_bed", assetKey = "ocean_bed", pitch = 0.96, group = "surf", quality = "low" },
 	{ layer = "interior_rain", assetKey = "interior_rain", pitch = 0.90, group = "rain", quality = "high" },
+	-- Subtle underwater bubble / detritus texture. Reuses existing licensed
+	-- short water assets (never a second ocean/wind bed) and is only audible
+	-- while submerged (see computeEnvironmentMix).
+	{
+		layer = "bubble_detritus",
+		assetKey = "underwater_bubble",
+		fallbackKeys = { "wake_slosh_1", "wake_slosh_2", "ocean_bed" },
+		pitch = 1.85,
+		group = "surf",
+		quality = "low",
+	},
 }
 
 -- Target linear gains (before master volume ~0.68 and headroom compressor).
@@ -177,6 +188,124 @@ local THUNDER_PLAY_RETRIES = 8
 local THUNDER_RETRY_INTERVAL = 0.12
 local DUCK_DEPTH = 0.34 -- max bed duck fraction on close thunder
 local DUCK_HOLD = 0.55
+-- Environment transitions: exp time constant 0.17s reaches ~95% in ~0.51s,
+-- inside the required 0.35-0.7s window.
+local ENV_SMOOTH_TAU = 0.17
+local ENV_DEFAULT = {
+	underwater = false,
+	indoorFactor = 0,
+	rainExposure = 1,
+	intensity = 1,
+}
+StormAudio.ENV_SMOOTH_TAU = ENV_SMOOTH_TAU
+
+local function clampNumber(value: any, lo: number, hi: number, fallback: number): number
+	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
+		return fallback
+	end
+	if value < lo then
+		return lo
+	elseif value > hi then
+		return hi
+	end
+	return value
+end
+
+-- Accepts {underwater, indoorFactor, rainExposure, intensity} (all optional)
+-- and returns a sanitized copy layered on top of `base`.
+function StormAudio.sanitizeEnvironment(opts: any, base: any): any
+	local out = {
+		underwater = if type(base) == "table" and type(base.underwater) == "boolean" then base.underwater else false,
+		indoorFactor = clampNumber(if type(base) == "table" then base.indoorFactor else nil, 0, 1, 0),
+		rainExposure = clampNumber(if type(base) == "table" then base.rainExposure else nil, 0, 1, 1),
+		intensity = clampNumber(if type(base) == "table" then base.intensity else nil, 0, 2, 1),
+	}
+	if type(opts) ~= "table" then
+		return out
+	end
+	if type(opts.underwater) == "boolean" then
+		out.underwater = opts.underwater
+	elseif type(opts.underwater) == "number" then
+		out.underwater = opts.underwater >= 0.5
+	end
+	if opts.indoorFactor ~= nil then
+		out.indoorFactor = clampNumber(opts.indoorFactor, 0, 1, out.indoorFactor)
+	end
+	if opts.rainExposure ~= nil then
+		out.rainExposure = clampNumber(opts.rainExposure, 0, 1, out.rainExposure)
+	end
+	if opts.intensity ~= nil then
+		out.intensity = clampNumber(opts.intensity, 0, 2, out.intensity)
+	end
+	return out
+end
+
+-- Pure mix helper: smoothed environment -> per-layer attenuation multipliers,
+-- equalizer gains (dB) and reverb send. Underwater suppresses high wind/rain
+-- and lifts low rumble while keeping low/mid ocean + thunder; indoor/cave cuts
+-- highs/rain/wind and adds a short reverb. `rainExposure` scales rain only.
+local function computeEnvironmentMixRaw(
+	under: number,
+	indoor: number,
+	exposure: number,
+	intensity: number
+): any
+	under = clampNumber(under, 0, 1, 0)
+	indoor = clampNumber(indoor, 0, 1, 0)
+	exposure = clampNumber(exposure, 0, 1, 1)
+	intensity = clampNumber(intensity, 0, 2, 1)
+	local weather = 0.55 + 0.45 * intensity
+
+	local windLowCut = math.clamp(1 - 0.32 * under - 0.45 * indoor, 0, 1.5) * weather
+	local windHighCut = math.clamp(1 - 0.85 * under - 0.75 * indoor, 0, 1.5) * weather
+	local rainFarCut = math.clamp(1 - 0.55 * under - 0.55 * indoor, 0, 1) * exposure
+	local rainNearCut = math.clamp(1 - 0.88 * under - 0.85 * indoor, 0, 1) * exposure
+	local oceanCut = math.clamp(1 - 0.28 * under - 0.30 * indoor, 0, 1.5)
+	local rumbleCut = math.clamp(1 + 0.18 * under - 0.10 * indoor, 0, 1.5) * weather
+	local interiorCut = math.clamp(1 - 0.35 * under, 0, 1) * weather
+
+	local lowGainDb = 4.5 * under + 1.0 * indoor
+	local midGainDb = -5.0 * under - 3.0 * indoor
+	local highGainDb = -18.0 * under - 10.0 * indoor
+	local reverbWet = math.clamp(0.12 * under + 0.24 * indoor, 0, 0.4)
+	local reverbDecay = if indoor > 0.01 then (0.55 + 0.55 * (1 - indoor)) * (0.6 + 0.4 * indoor) else 1.4
+	if under > 0.01 and indoor <= 0.01 then
+		reverbDecay = 1.1
+	end
+	local eqBypass = under < 0.01 and indoor < 0.01
+	local bubble = under * (0.55 + 0.45 * (1 - indoor))
+
+	return {
+		underwater = under,
+		indoorFactor = indoor,
+		rainExposure = exposure,
+		intensity = intensity,
+		windLowCut = windLowCut,
+		windHighCut = windHighCut,
+		rainFarCut = rainFarCut,
+		rainNearCut = rainNearCut,
+		oceanCut = oceanCut,
+		rumbleCut = rumbleCut,
+		interiorCut = interiorCut,
+		bubbleGain = bubble,
+		lowGainDb = math.clamp(lowGainDb, -6, 8),
+		midGainDb = math.clamp(midGainDb, -12, 4),
+		highGainDb = math.clamp(highGainDb, -24, 4),
+		reverbWet = reverbWet,
+		reverbDecay = reverbDecay,
+		eqBypass = eqBypass,
+	}
+end
+
+-- Pure mix helper: environment -> per-layer attenuation multipliers,
+-- equalizer gains (dB) and reverb send. Underwater suppresses high wind/rain
+-- and lifts low rumble while keeping low/mid ocean + thunder; indoor/cave cuts
+-- highs/rain/wind and adds a short reverb. `rainExposure` scales rain only.
+function StormAudio.computeEnvironmentMix(env: any): any
+	local e = StormAudio.sanitizeEnvironment(env, nil)
+	local under = if e.underwater then 1 else 0
+	return computeEnvironmentMixRaw(under, e.indoorFactor, e.rainExposure, e.intensity)
+end
 
 -- ---------------------------------------------------------------------------
 -- Helpers
@@ -260,6 +389,13 @@ function StormAudio.setDefaultAssets(raw: any): { [string]: string }
 		moduleDefaultAssets[key] = id
 	end
 	return normalized
+end
+
+-- Active controller created by StormAudio.new() (cleared in destroy()).
+-- Lets other client modules (e.g. StormOceanClient) forward environment
+-- snapshots without holding a handle: StormAudio.getActiveInstance().
+function StormAudio.getActiveInstance(): any
+	return StormAudio._activeInstance
 end
 
 local function buildAssetTable(options: any): { [string]: string }
@@ -398,6 +534,16 @@ function StormAudio.new(options: any)
 	self._thunderMode = "2d"
 	self._thunderBus = nil
 	self._thunderFader = nil
+	self._envTarget = table.clone(ENV_DEFAULT)
+	self._envCurrent = { underwater = 0, indoorFactor = 0, rainExposure = 1, intensity = 1 }
+	self._envMix = computeEnvironmentMixRaw(0, 0, 1, 1)
+	self._envEq = nil
+	self._envReverb = nil
+	self._legacyEnvGroup = nil
+	self._legacyEnvEq = nil
+	self._legacyEnvReverb = nil
+	self._envLastApplied = nil
+	StormAudio._activeInstance = self
 
 	-- Clean stale rig from a previous destroyed/abandoned instance.
 	local oldRig = SoundService:FindFirstChild("StormAudioRig")
@@ -426,6 +572,8 @@ function StormAudio.new(options: any)
 			self._compressor = nil
 			self._thunderFader = nil
 			self._thunderBus = nil
+			self._envEq = nil
+			self._envReverb = nil
 			self._mode = "legacy"
 			if not ok then
 				warn("[StormAudio] modern Audio API setup failed, using legacy fallback: " .. tostring(err))
@@ -450,6 +598,24 @@ function StormAudio:_preload(instances: { Instance }): ()
 	end)
 end
 
+-- Resolve a bed layer's asset id, honouring optional fallback keys (used by
+-- the underwater bubble/detritus layer so it reuses existing assets).
+function StormAudio:_resolveLayerAsset(def: any): string?
+	local id = self._assets[def.assetKey]
+	if type(id) == "string" and id ~= "" then
+		return id
+	end
+	if type(def.fallbackKeys) == "table" then
+		for _, key in ipairs(def.fallbackKeys) do
+			local fid = self._assets[key]
+			if type(fid) == "string" and fid ~= "" then
+				return fid
+			end
+		end
+	end
+	return nil
+end
+
 -- ---------------------------------------------------------------------------
 -- Modern Audio API rig
 -- ---------------------------------------------------------------------------
@@ -468,7 +634,65 @@ function StormAudio:_buildModern(rig: Folder): ()
 	bus.Parent = rig
 	self._busFader = bus
 
+	-- Dedicated environmental EQ + reverb on the bed chain only (thunder has
+	-- its own direct bus; UI/music never pass through this graph).
 	local tail: Instance = bus
+	local eqOk = pcall(function()
+		local eq = Instance.new("AudioEqualizer")
+		eq.Name = "EnvironmentEqualizer"
+		eq.LowGain = 0
+		eq.MidGain = 0
+		eq.HighGain = 0
+		pcall(function()
+			eq.MidRange = NumberRange.new(500, 2400)
+		end)
+		pcall(function()
+			eq.Bypass = true
+		end)
+		eq.Parent = rig
+		if makeWire(rig, tail, eq) == nil then
+			eq:Destroy()
+			error("bed bus -> environment equalizer wire failed")
+		end
+		self._envEq = eq
+		tail = eq
+	end)
+	if not eqOk then
+		self._envEq = nil
+	end
+	local reverbOk = pcall(function()
+		local reverb = Instance.new("AudioReverb")
+		reverb.Name = "EnvironmentReverb"
+		pcall(function()
+			reverb.DecayTime = 1.0
+		end)
+		pcall(function()
+			reverb.Density = 0.55
+		end)
+		pcall(function()
+			reverb.Diffusion = 0.6
+		end)
+		pcall(function()
+			reverb.DryLevel = 0
+		end)
+		pcall(function()
+			reverb.WetLevel = -40
+		end)
+		pcall(function()
+			reverb.Bypass = true
+		end)
+		reverb.Parent = rig
+		if makeWire(rig, tail, reverb) == nil then
+			reverb:Destroy()
+			error("environment equalizer -> reverb wire failed")
+		end
+		self._envReverb = reverb
+		tail = reverb
+	end)
+	if not reverbOk then
+		self._envReverb = nil
+	end
+
 	local compressorOk = pcall(function()
 		local comp = Instance.new("AudioCompressor")
 		comp.Name = "HeadroomCompressor"
@@ -479,13 +703,13 @@ function StormAudio:_buildModern(rig: Folder): ()
 		comp.MakeupGain = 1.2
 		comp.Parent = rig
 		self._compressor = comp
-		if makeWire(rig, bus, comp) == nil then
+		if makeWire(rig, tail, comp) == nil then
 			error("bed bus -> compressor wire failed")
 		end
 		tail = comp
 	end)
 	if not compressorOk then
-		tail = bus
+		tail = if self._envReverb ~= nil then self._envReverb elseif self._envEq ~= nil then self._envEq else bus
 		self._compressor = nil
 	end
 	if makeWire(rig, tail, output) == nil then
@@ -498,7 +722,7 @@ function StormAudio:_buildModern(rig: Folder): ()
 	local preloadList: { Instance } = {}
 	local totalLayers = 0
 	for _, def in ipairs(BED_LAYERS) do
-		local assetId = self._assets[def.assetKey]
+		local assetId = self:_resolveLayerAsset(def)
 		if assetId ~= nil and assetId ~= "" and not (self._quality == "low" and def.quality == "high") then
 			local player = Instance.new("AudioPlayer")
 			player.Name = "Bed_" .. def.layer
@@ -618,6 +842,73 @@ function StormAudio:_applyFaderVolumes(): ()
 	end
 end
 
+-- Apply the smoothed environmental mix to the feature-detected EQ/reverb
+-- nodes (modern AudioEqualizer/AudioReverb or legacy SoundGroup effects).
+function StormAudio:_applyEnvironmentMix(mix: any): ()
+	if self._envEq ~= nil then
+		local eq = self._envEq
+		pcall(function()
+			local okBypass = pcall(function()
+				eq.Bypass = mix.eqBypass
+			end)
+			if not okBypass then
+				eq.LowGain = mix.lowGainDb
+				eq.MidGain = mix.midGainDb
+				eq.HighGain = mix.highGainDb
+			end
+			eq.LowGain = mix.lowGainDb
+			eq.MidGain = mix.midGainDb
+			eq.HighGain = mix.highGainDb
+		end)
+	end
+	if self._envReverb ~= nil then
+		local reverb = self._envReverb
+		pcall(function()
+			pcall(function()
+				reverb.Bypass = mix.reverbWet < 0.005
+			end)
+			pcall(function()
+				reverb.DecayTime = mix.reverbDecay
+			end)
+			pcall(function()
+				reverb.Density = 0.55 + 0.25 * math.min(1, mix.reverbWet * 2.5)
+			end)
+			pcall(function()
+				reverb.Diffusion = 0.6
+			end)
+		end)
+		local wetNorm = math.clamp(mix.reverbWet / 0.4, 0, 1)
+		local wetDb = if wetNorm > 0.01 then -60 + 38 * wetNorm else -80
+		if not pcall(function()
+			reverb.WetLevel = wetDb
+		end) then
+			pcall(function()
+				reverb.WetLevel = mix.reverbWet
+			end)
+		end
+	end
+	if self._legacyEnvEq ~= nil then
+		local eq = self._legacyEnvEq
+		pcall(function()
+			eq.LowGain = mix.lowGainDb
+			eq.MidGain = mix.midGainDb
+			eq.HighGain = mix.highGainDb
+		end)
+	end
+	if self._legacyEnvReverb ~= nil then
+		local reverb = self._legacyEnvReverb
+		local wetNorm = math.clamp(mix.reverbWet / 0.4, 0, 1)
+		local wetDb = if wetNorm > 0.01 then -42 + 32 * wetNorm else -80
+		pcall(function()
+			reverb.DecayTime = mix.reverbDecay
+			reverb.Density = 0.55 + 0.25 * math.min(1, mix.reverbWet * 2.5)
+			reverb.Diffusion = 0.6
+			reverb.DryLevel = 0
+			reverb.WetLevel = wetDb
+		end)
+	end
+end
+
 -- Publish runtime-verification attributes (thunder count/mode, per-slot state).
 function StormAudio:_publishDebug(): ()
 	pcall(function()
@@ -634,6 +925,26 @@ function StormAudio:_publishDebug(): ()
 		Workspace:SetAttribute("StormAudioThunderLastVolume", self._stats.lastVolume)
 		Workspace:SetAttribute("StormAudioThunderMasterVolume", self._masterVolume)
 		Workspace:SetAttribute("StormAudioThunderDuck", self._currentDuck)
+		local envCur = self._envCurrent or { underwater = 0, indoorFactor = 0, rainExposure = 1, intensity = 1 }
+		Workspace:SetAttribute("StormAudioEnvironmentUnderwater", envCur.underwater >= 0.5)
+		Workspace:SetAttribute("StormAudioUnderwaterMix", envCur.underwater)
+		Workspace:SetAttribute("StormAudioIndoorFactor", envCur.indoorFactor)
+		Workspace:SetAttribute("StormAudioRainExposure", envCur.rainExposure)
+		Workspace:SetAttribute("StormAudioIntensity", envCur.intensity)
+		local eqMode = "none"
+		if self._envEq ~= nil then
+			eqMode = "modern-equalizer"
+		elseif self._legacyEnvEq ~= nil then
+			eqMode = "legacy-effect"
+		end
+		local reverbMode = "none"
+		if self._envReverb ~= nil then
+			reverbMode = "modern-reverb"
+		elseif self._legacyEnvReverb ~= nil then
+			reverbMode = "legacy-effect"
+		end
+		Workspace:SetAttribute("StormAudioEnvEqMode", eqMode)
+		Workspace:SetAttribute("StormAudioEnvReverbMode", reverbMode)
 		local thunderBusVolume = 0
 		if self._thunderFader ~= nil then
 			pcall(function()
@@ -770,17 +1081,57 @@ function StormAudio:_buildLegacy(rig: Folder): ()
 		return group
 	end
 
+	-- Dedicated environmental SoundGroup: EqualizerSoundEffect +
+	-- ReverbSoundEffect feature-detected (legacy fallback for the modern
+	-- AudioEqualizer/AudioReverb chain). Thunder keeps its own dry group.
+	local envGroup = makeGroup("StormAudioEnv")
+	self._legacyEnvGroup = envGroup
+	pcall(function()
+		local eq = Instance.new("EqualizerSoundEffect")
+		eq.Name = "EnvironmentEqualizer"
+		eq.LowGain = 0
+		eq.MidGain = 0
+		eq.HighGain = 0
+		eq.Priority = 1
+		eq.Parent = envGroup
+		self._legacyEnvEq = eq
+	end)
+	pcall(function()
+		local reverb = Instance.new("ReverbSoundEffect")
+		reverb.Name = "EnvironmentReverb"
+		pcall(function()
+			reverb.DecayTime = 0.8
+		end)
+		pcall(function()
+			reverb.Density = 0.55
+		end)
+		pcall(function()
+			reverb.Diffusion = 0.6
+		end)
+		pcall(function()
+			reverb.DryLevel = 0
+		end)
+		pcall(function()
+			reverb.WetLevel = -80
+		end)
+		reverb.Priority = 2
+		reverb.Parent = envGroup
+		self._legacyEnvReverb = reverb
+	end)
+
+	local thunderGroup = makeGroup("StormAudioThunder")
 	local groups = {
-		wind = makeGroup("StormAudioWind"),
-		rain = makeGroup("StormAudioRain"),
-		surf = makeGroup("StormAudioSurf"),
-		rumble = makeGroup("StormAudioRumble"),
-		thunder = makeGroup("StormAudioThunder"),
+		env = envGroup,
+		wind = envGroup,
+		rain = envGroup,
+		surf = envGroup,
+		rumble = envGroup,
+		thunder = thunderGroup,
 	}
 
 	local preloadList: { Instance } = {}
 	for _, def in ipairs(BED_LAYERS) do
-		local assetId = self._assets[def.assetKey]
+		local assetId = self:_resolveLayerAsset(def)
 		if assetId ~= nil and assetId ~= "" and not (self._quality == "low" and def.quality == "high") then
 			local sound = Instance.new("Sound")
 			sound.Name = "Bed_" .. def.layer
@@ -894,6 +1245,7 @@ function StormAudio:start(): ()
 
 	if self._mode == "modern" then
 		self:_applyFaderVolumes()
+		self:_applyEnvironmentMix(self._envMix or computeEnvironmentMixRaw(0, 0, 1, 1))
 		for _, node in pairs(self._layerNodes) do
 			pcall(function()
 				node.inst:Play()
@@ -1015,6 +1367,14 @@ function StormAudio:destroy(): ()
 	self._pendingDucks = {}
 	self._thunderFader = nil
 	self._thunderBus = nil
+	self._envEq = nil
+	self._envReverb = nil
+	self._legacyEnvGroup = nil
+	self._legacyEnvEq = nil
+	self._legacyEnvReverb = nil
+	if StormAudio._activeInstance == self then
+		StormAudio._activeInstance = nil
+	end
 end
 
 function StormAudio:_stopInternal(): ()
@@ -1073,6 +1433,57 @@ end
 
 function StormAudio:getMasterVolume(): number
 	return self._masterVolume
+end
+
+-- Public environment control (controller method; also callable on the module
+-- table via `StormAudio:setEnvironment(opts)` to reach the active instance).
+-- opts = { underwater:boolean?, indoorFactor:number?, rainExposure:number?,
+--          intensity:number? }
+-- Unspecified fields keep their previous target. Values are smoothed over
+-- ~0.5s (ENV_SMOOTH_TAU) inside _update.
+function StormAudio:setEnvironment(opts: any): any
+	if self == StormAudio then
+		local inst = StormAudio._activeInstance
+		if inst ~= nil and inst ~= StormAudio then
+			return inst:setEnvironment(opts)
+		end
+		return self
+	end
+	if opts == nil and type(self) == "table" and self._envTarget == nil then
+		-- Dot-call on the module table: StormAudio.setEnvironment(opts).
+		local inst = StormAudio._activeInstance
+		if inst ~= nil then
+			return inst:setEnvironment(self)
+		end
+		return self
+	end
+	if type(opts) ~= "table" then
+		return self
+	end
+	if self._destroyed then
+		return self
+	end
+	self._envTarget = StormAudio.sanitizeEnvironment(opts, self._envTarget)
+	pcall(function()
+		Workspace:SetAttribute("StormAudioEnvUnderwaterTarget", self._envTarget.underwater)
+		Workspace:SetAttribute("StormAudioEnvIndoorTarget", self._envTarget.indoorFactor)
+		Workspace:SetAttribute("StormAudioEnvRainExposureTarget", self._envTarget.rainExposure)
+		Workspace:SetAttribute("StormAudioEnvIntensityTarget", self._envTarget.intensity)
+	end)
+	return self
+end
+
+function StormAudio:getEnvironment(): any
+	local out: any = {
+		underwater = self._envCurrent.underwater >= 0.5,
+		indoorFactor = self._envCurrent.indoorFactor,
+		rainExposure = self._envCurrent.rainExposure,
+		intensity = self._envCurrent.intensity,
+	}
+	if type(self._envTarget) == "table" then
+		out.target = table.clone(self._envTarget)
+	end
+	return out
 end
 
 -- Play a distance-delayed thunder event.
@@ -1458,6 +1869,24 @@ function StormAudio:getDebugState(): any
 		lastSlot = self._stats.lastSlot,
 		lastVolume = self._stats.lastVolume,
 		compressor = self._compressor ~= nil,
+		environment = {
+			underwater = self._envCurrent.underwater,
+			indoorFactor = self._envCurrent.indoorFactor,
+			rainExposure = self._envCurrent.rainExposure,
+			intensity = self._envCurrent.intensity,
+			target = table.clone(self._envTarget),
+			eq = self._envMix.lowGainDb ~= nil and {
+				low = self._envMix.lowGainDb,
+				mid = self._envMix.midGainDb,
+				high = self._envMix.highGainDb,
+				bypass = self._envMix.eqBypass,
+			} or nil,
+			reverbWet = self._envMix.reverbWet,
+			reverbDecay = self._envMix.reverbDecay,
+			bubbleGain = self._envMix.bubbleGain,
+			eqMode = if self._envEq ~= nil then "modern-equalizer" elseif self._legacyEnvEq ~= nil then "legacy-effect" else "none",
+			reverbMode = if self._envReverb ~= nil then "modern-reverb" elseif self._legacyEnvReverb ~= nil then "legacy-effect" else "none",
+		},
 	}
 end
 
@@ -1474,18 +1903,49 @@ function StormAudio:_update(dt: number): ()
 	local gains = PRESET_GAINS[self._preset] or PRESET_GAINS.storm
 	local gs = gains.gustStrength or 1
 
-	-- Environment attenuation (optional hooks; default no attenuation).
+	-- Environment (setEnvironment + StormAudioMuffle / underwater attr hooks).
+	-- Smoothed with ENV_SMOOTH_TAU (~0.5s settle) so transitions never pop.
 	local muffle = Workspace:GetAttribute("StormAudioMuffle")
 	if type(muffle) ~= "number" or muffle ~= muffle then
 		muffle = 0
 	end
 	muffle = math.clamp(muffle, 0, 1)
-	local underwater = false
 	local poolDebug = Workspace:FindFirstChild("PoolDebug")
+	local poolUnderwater = false
 	if poolDebug ~= nil and poolDebug:GetAttribute("Underwater") == true then
-		underwater = true
+		poolUnderwater = true
 	end
-	local under = if underwater then 1 else 0
+	if Workspace:GetAttribute("OceanCameraUnderwater") == true then
+		poolUnderwater = true
+	end
+	local envTarget = self._envTarget or ENV_DEFAULT
+	local targetUnder = if envTarget.underwater or poolUnderwater then 1 else 0
+	local targetIndoor = math.max(clampNumber(envTarget.indoorFactor, 0, 1, 0), muffle)
+	local targetRain = clampNumber(envTarget.rainExposure, 0, 1, 1)
+	local targetIntensity = clampNumber(envTarget.intensity, 0, 2, 1)
+
+	local envCur = self._envCurrent
+	local envAlpha = 1 - math.exp(-dt / ENV_SMOOTH_TAU)
+	envCur.underwater += (targetUnder - envCur.underwater) * envAlpha
+	envCur.indoorFactor += (targetIndoor - envCur.indoorFactor) * envAlpha
+	envCur.rainExposure += (targetRain - envCur.rainExposure) * envAlpha
+	envCur.intensity += (targetIntensity - envCur.intensity) * envAlpha
+	if math.abs(envCur.underwater - targetUnder) < 0.002 then
+		envCur.underwater = targetUnder
+	end
+	if math.abs(envCur.indoorFactor - targetIndoor) < 0.002 then
+		envCur.indoorFactor = targetIndoor
+	end
+	if math.abs(envCur.rainExposure - targetRain) < 0.002 then
+		envCur.rainExposure = targetRain
+	end
+	if math.abs(envCur.intensity - targetIntensity) < 0.002 then
+		envCur.intensity = targetIntensity
+	end
+	local mix = computeEnvironmentMixRaw(envCur.underwater, envCur.indoorFactor, envCur.rainExposure, envCur.intensity)
+	self._envMix = mix
+	self:_applyEnvironmentMix(mix)
+	local under = mix.underwater
 
 	-- Smooth pseudo-random gust signal in [0, 1] (no allocation).
 	local n1 = math.noise(t * 0.13 + 11.3, 4.2)
@@ -1495,26 +1955,27 @@ function StormAudio:_update(dt: number): ()
 	local slow = math.clamp(0.5 + 0.5 * math.noise(t * 0.07 + 5.1, 2.3), 0, 1)
 	local swell = math.clamp(0.5 + 0.5 * math.noise(t * 0.09 + 17.7, 6.4), 0, 1)
 
-	local windCut = math.max(0, 1 - 0.45 * muffle - 0.35 * under)
-	local rainCut = math.max(0, 1 - 0.55 * muffle - 0.55 * under)
-	local rainNearCut = math.max(0, 1 - 0.85 * muffle - 0.85 * under)
-	local oceanCut = math.max(0, 1 - 0.30 * muffle - 0.40 * under)
-	local rumbleCut = math.max(0, 1 - 0.10 * muffle + 0.15 * under)
-	local interiorGain = math.clamp(muffle * 0.9 + 0.1 * under, 0, 1)
+	local windCut = mix.windLowCut
+	local windHighCut = mix.windHighCut
+	local rainCut = mix.rainFarCut
+	local rainNearCut = mix.rainNearCut
+	local oceanCut = mix.oceanCut
+	local rumbleCut = mix.rumbleCut
+	local interiorGain = math.clamp(mix.interiorCut * (mix.indoorFactor * 0.9 + 0.1 * under), 0, 1)
 
 	-- Target volume/pitch per bed layer.
 	local function target(layer: string): (number, number)
 		if layer == "wind_low" then
 			local v = (gains.wind_low or 0) * (0.76 + 0.42 * gs * gust) * windCut
-			local p = 0.95 + 0.11 * gs * gust
+			local p = 0.95 + 0.11 * gs * gust - 0.06 * under
 			return v, p
 		elseif layer == "wind_high" then
-			local v = (gains.wind_high or 0) * (0.28 + 1.05 * gs * howl) * windCut
+			local v = (gains.wind_high or 0) * (0.28 + 1.05 * gs * howl) * windHighCut
 			local p = 0.97 + 0.17 * gs * gust
 			return v, p
 		elseif layer == "storm_rumble" then
 			local v = (gains.storm_rumble or 0) * (0.82 + 0.30 * slow) * rumbleCut
-			local p = 0.94 + 0.08 * slow
+			local p = 0.94 + 0.08 * slow - 0.08 * under
 			return v, p
 		elseif layer == "rain_far" then
 			local v = (gains.rain_far or 0) * (0.88 + 0.20 * gs * gust) * rainCut
@@ -1530,6 +1991,11 @@ function StormAudio:_update(dt: number): ()
 		elseif layer == "interior_rain" then
 			local v = (gains.interior_rain or 0) * interiorGain * 0.8
 			return v, 1.0
+		elseif layer == "bubble_detritus" then
+			-- Subtle underwater bubble / detritus shimmer; silent above water.
+			local v = 0.16 * mix.bubbleGain * (0.72 + 0.28 * swell)
+			local p = 1.0 + 0.10 * swell
+			return v, p
 		end
 		return 0, 1
 	end
@@ -1629,7 +2095,7 @@ function StormAudio:_update(dt: number): ()
 	-- Optional wind gust accent one-shot on rising gust peaks.
 	self._gustCooldown = math.max(0, self._gustCooldown - dt)
 	if self._gustNode ~= nil and gs > 0.35 and self._prevGust < 0.80 and gust >= 0.80 and self._gustCooldown <= 0 then
-		local gustGain = (gains.wind_gust or 0) * (0.75 + 0.5 * self._rng:NextNumber()) * windCut
+		local gustGain = (gains.wind_gust or 0) * (0.75 + 0.5 * self._rng:NextNumber()) * windHighCut
 		if gustGain > 0.02 then
 			local node = self._gustNode
 			pcall(function()

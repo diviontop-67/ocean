@@ -391,8 +391,10 @@ local function closeLobby(message: string?): ()
 
 	if next(accepted) ~= nil then
 		local payload = buildStatePayload(true)
+		local exited = VoyageData.buildLobbyExited("closed", message)
 		for player in pairs(accepted) do
 			VoyageData.safeFire(Remotes.LobbyState, player, payload)
+			VoyageData.safeFire(Remotes.LobbyExited, player, exited)
 		end
 	end
 	accepted = {}
@@ -1046,6 +1048,67 @@ end
 -- Player leaving: roster update, host transfer, close when empty
 -- ---------------------------------------------------------------------------
 
+--- Rewrite MemberUserIds/PendingUserIds in the directory after a roster change
+--- (leave or kick). accepted[] must already reflect the remaining members.
+local function syncDirectoryAfterRosterChange(removedUserId: number?): ()
+	local lobbyId = lobby.lobbyId
+	if lobbyId == nil then
+		return
+	end
+	local map = getDirectoryMap()
+	if map == nil then
+		return
+	end
+	local transform = function(oldValue: any, oldSortKey: any): (any, any?)
+		if type(oldValue) ~= "table" then
+			return nil
+		end
+		if not lobby.active or lobby.closing or lobby.state == States.Closed then
+			return nil
+		end
+		local currentRoster = getRoster()
+		if #currentRoster == 0 then
+			return nil
+		end
+		local memberIds = {}
+		for _, entry in ipairs(currentRoster) do
+			table.insert(memberIds, entry.userId)
+		end
+		local now = Workspace:GetServerTimeNow()
+		local updated = VoyageData.copyTable(oldValue)
+		updated.MemberUserIds = memberIds
+		updated.MemberCount = #memberIds
+		local pending = VoyageData.copyNumberList(oldValue.PendingUserIds)
+		if removedUserId ~= nil then
+			local index = table.find(pending, removedUserId)
+			if index ~= nil then
+				table.remove(pending, index)
+			end
+		end
+		updated.PendingUserIds = pending
+		updated.HostUserId = lobby.hostUserId or oldValue.HostUserId
+		updated.HostDisplayName = lobby.hostDisplayName or oldValue.HostDisplayName
+		updated.State = lobby.state
+		updated.LaunchAt = lobby.launchAt
+		updated.SessionId = lobby.sessionId
+		updated.LastHeartbeat = now
+		updated.Expiry = now + Config.LobbyDirectoryTTLSeconds
+		return updated, oldSortKey or updated.CreatedAt or now
+	end
+	local ok, _, _, err = VoyageData.updateAsync(
+		map,
+		lobbyId,
+		transform,
+		Config.LobbyDirectoryTTLSeconds,
+		Config.MemoryStoreMaxAttempts,
+		Config.MemoryStoreBackoffBaseSeconds
+	)
+	if not ok then
+		warn("[VoyageLobbyServer] roster update failed: " .. tostring(err))
+		setLastError("Roster update failed: " .. tostring(err))
+	end
+end
+
 local function onPlayerRemoving(player: any): ()
 	returningToMenu[player] = nil
 	local info = accepted[player]
@@ -1072,59 +1135,7 @@ local function onPlayerRemoving(player: any): ()
 		end
 	end
 
-	local lobbyId = lobby.lobbyId
-	if lobbyId ~= nil then
-		local map = getDirectoryMap()
-		if map ~= nil then
-			local transform = function(oldValue: any, oldSortKey: any): (any, any?)
-				if type(oldValue) ~= "table" then
-					return nil
-				end
-				if not lobby.active or lobby.closing or lobby.state == States.Closed then
-					return nil
-				end
-				local currentRoster = getRoster()
-				if #currentRoster == 0 then
-					return nil
-				end
-				local memberIds = {}
-				for _, entry in ipairs(currentRoster) do
-					table.insert(memberIds, entry.userId)
-				end
-				local now = Workspace:GetServerTimeNow()
-				local updated = VoyageData.copyTable(oldValue)
-				updated.MemberUserIds = memberIds
-				updated.MemberCount = #memberIds
-				local pending = VoyageData.copyNumberList(oldValue.PendingUserIds)
-				local index = table.find(pending, player.UserId)
-				if index ~= nil then
-					table.remove(pending, index)
-				end
-				updated.PendingUserIds = pending
-				updated.HostUserId = lobby.hostUserId or oldValue.HostUserId
-				updated.HostDisplayName = lobby.hostDisplayName or oldValue.HostDisplayName
-				updated.State = lobby.state
-				updated.LaunchAt = lobby.launchAt
-				updated.SessionId = lobby.sessionId
-				updated.LastHeartbeat = now
-				updated.Expiry = now + Config.LobbyDirectoryTTLSeconds
-				return updated, oldSortKey or updated.CreatedAt or now
-			end
-			local ok, _, _, err = VoyageData.updateAsync(
-				map,
-				lobbyId,
-				transform,
-				Config.LobbyDirectoryTTLSeconds,
-				Config.MemoryStoreMaxAttempts,
-				Config.MemoryStoreBackoffBaseSeconds
-			)
-			if not ok then
-				warn("[VoyageLobbyServer] leave update failed: " .. tostring(err))
-				setLastError("Leave update failed: " .. tostring(err))
-			end
-		end
-	end
-
+	syncDirectoryAfterRosterChange(player.UserId)
 	publishLobbyState()
 end
 
@@ -1312,6 +1323,7 @@ Remotes.LeaveLobby.OnServerEvent:Connect(function(player: any)
 		sendError(player, "The voyage is already setting sail.")
 		return
 	end
+	VoyageData.safeFire(Remotes.LobbyExited, player, VoyageData.buildLobbyExited("left", "You left the crew."))
 	returningToMenu[player] = true
 	local options = Instance.new("TeleportOptions")
 	options:SetTeleportData(VoyageData.returnTeleportData(nil))
@@ -1324,6 +1336,94 @@ Remotes.LeaveLobby.OnServerEvent:Connect(function(player: any)
 		setLastError("LeaveLobby teleport failed: " .. tostring(err))
 		sendError(player, "Could not return to the harbor — try again.")
 	end
+end)
+
+Remotes.KickPlayer.OnServerEvent:Connect(function(player: any, rawTargetUserId: any)
+	if runtimeMode ~= "Lobby" then
+		return
+	end
+	if not lobby.active or accepted[player] == nil then
+		sendError(player, "You are not aboard a crew lobby.")
+		return
+	end
+	if player.UserId ~= lobby.hostUserId then
+		sendError(player, "Only the crew leader can remove sailors.")
+		return
+	end
+	local targetUserId = VoyageData.validateUserId(rawTargetUserId)
+	if targetUserId == nil then
+		return
+	end
+	if targetUserId == player.UserId then
+		sendError(player, "You cannot remove yourself from the crew.")
+		return
+	end
+	if lobby.state == States.Launching and not lobby.launchFailed then
+		sendError(player, "The voyage is already setting sail.")
+		return
+	end
+	local targetPlayer: any = nil
+	for candidate, info in pairs(accepted) do
+		if info.userId == targetUserId then
+			targetPlayer = candidate
+			break
+		end
+	end
+	if targetPlayer == nil then
+		sendError(player, "That sailor is not in your crew.")
+		return
+	end
+
+	accepted[targetPlayer] = nil
+	targetPlayer:SetAttribute("VoyageMode", nil)
+	targetPlayer:SetAttribute("VoyageLobbyId", nil)
+	VoyageData.safeFire(
+		Remotes.LobbyExited,
+		targetPlayer,
+		VoyageData.buildLobbyExited("kicked", "The captain removed you from the crew.")
+	)
+	returningToMenu[targetPlayer] = true
+	local options = Instance.new("TeleportOptions")
+	options:SetTeleportData(VoyageData.returnTeleportData("The captain removed you from the crew."))
+	local ok, err = pcall(function()
+		TeleportService:TeleportAsync(Config.MenuPlaceId, { targetPlayer }, options)
+	end)
+	if not ok then
+		returningToMenu[targetPlayer] = nil
+		warn("[VoyageLobbyServer] kick teleport failed: " .. tostring(err))
+		setLastError("Kick teleport failed: " .. tostring(err))
+		sendError(targetPlayer, "Could not return to the harbor — try again.")
+	end
+
+	if #getRoster() == 0 then
+		closeLobby("The crew has dispersed — the voyage was cancelled.")
+		return
+	end
+	syncDirectoryAfterRosterChange(targetUserId)
+	publishLobbyState()
+end)
+
+-- Reserved lobby mode has no menu-side player pool to invite from: the invite
+-- list is empty and invite actions return a clear error (kicking still works).
+Remotes.RequestInviteList.OnServerEvent:Connect(function(player: any)
+	if runtimeMode ~= "Lobby" then
+		return
+	end
+	VoyageData.safeFire(Remotes.InvitePlayerList, player, {})
+end)
+
+Remotes.InvitePlayer.OnServerEvent:Connect(function(player: any, _targetUserId: any)
+	if runtimeMode ~= "Lobby" then
+		return
+	end
+	sendError(player, "Crew invites can only be sent from the harbor menu.")
+end)
+
+Remotes.RespondInvite.OnServerEvent:Connect(function(player: any, _inviteId: any, _accept: any)
+	if runtimeMode ~= "Lobby" then
+		return
+	end
+	sendError(player, "That crew invite is no longer available.")
 end)
 
 -- Client-side lobby-only events handled by the menu server should never arrive here;

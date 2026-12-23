@@ -24,7 +24,12 @@ ShipConfig.Ship = {
 	Length = 56,
 	Beam = 18,
 	Height = 40,
-	TargetDraft = 3.5,
+	TargetDraft = 3.5, -- legacy alias; nominal waterline is now ProbePlaneY + TargetProbeDepth
+	ProbePlaneY = -4.0, -- local Y of the buoyancy probe plane (never derived from target depth)
+	TargetProbeDepth = 2.25, -- nominal probe-plane submergence at rest; waterline = -4.0 + 2.25 = -1.75
+	UseExplicitWaterlineMarker = true,
+	WaterlineAttachmentName = "ShipWaterline",
+	WaterlineLocalY = -1.75,
 	PlaceholderPartBudget = 150,
 	SeatOrder = { "Helm", "Port", "Starboard", "Lookout" },
 	SeatNames = {
@@ -39,7 +44,10 @@ ShipConfig.Ship = {
 ShipConfig.CollisionGroups = {
 	ShipVisual = "ShipVisual",
 	ShipCollision = "ShipCollision",
+	ShipDeck = "ShipDeck",
+	ShipRail = "ShipRail",
 	Crew = "Crew",
+	CrewSeated = "CrewSeated",
 	TunnelCollision = "TunnelCollision",
 	WaterfallVFX = "WaterfallVFX",
 	Decorative = "Decorative",
@@ -47,12 +55,13 @@ ShipConfig.CollisionGroups = {
 
 ShipConfig.Buoyancy = {
 	WaterDensity = 1.0,
-	TargetDraft = 3.5,
+	TargetDraft = 3.5, -- legacy alias (kept for old callers/tests)
+	TargetProbeDepth = 2.25, -- nominal submergence of the probe plane; used to calibrate patch area
 	VerticalDampingRatio = 0.78,
 	LinearDrag = 0.16, -- 1/s (per unit DragArea share)
 	QuadraticDrag = 0.010, -- 1/stud
 	MaxBuoyancyMultiplier = 2.2, -- per-probe lift cap = AssemblyMass*g*this*AreaWeight
-	MaxSubmergenceMultiplier = 1.7, -- MaxSubmergence = TargetDraft*this
+	MaxSubmergenceMultiplier = 1.7, -- MaxSubmergence = TargetProbeDepth * this
 	MaxDragMultiplier = 0.65, -- total water drag capped at AssemblyMass*g*this
 	BowImpactThreshold = 0.34,
 	BowImpactCooldown = 0.9,
@@ -64,7 +73,8 @@ ShipConfig.Controls = {
 	MaxForwardSpeed = 32,
 	MaxReverseSpeed = 8,
 	MaxAuxMotorAccel = 2.4, -- studs/s^2 at full throttle (relative to g-scaled mass)
-	AuxMotorEnabled = false,
+	AuxMotorEnabled = true,
+	LowSpeedYawAssist = 0.6, -- capped low-speed yaw assist torque/force factor; fades by ~7 studs/s
 	BrakeDecel = 3.2, -- studs/s^2 at full brake
 	ThrottleResponse = 2.2,
 	RudderResponse = 3.2,
@@ -93,12 +103,12 @@ ShipConfig.Controls = {
 }
 
 ShipConfig.Stability = {
-	RightingAccel = 7.5, -- torque / mass around roll & pitch axis (studs/s^2 per rad-ish)
-	AngularDampingAccel = 5.5, -- torque / mass damping on angular velocity
-	MaxTorqueAccel = 11.0, -- torque cap / mass
+	RightingAccel = 12.0, -- angular accel (rad/s^2) around roll & pitch axis at sin(tilt)=1
+	AngularDampingAccel = 25.0, -- angular velocity damping (1/s) — holds upright against Hs-18 probe torques
+	MaxTorqueAccel = 40.0, -- angular accel cap (rad/s^2)
 	CapsizeThresholdDeg = 105,
 	CapsizeExitDeg = 45,
-	CapsizeRecoveryAccel = 12.0,
+	CapsizeRecoveryAccel = 50.0,
 	HeelWarnDeg = 16,
 	HeelDangerDeg = 28,
 	HeelCapsizeRiskDeg = 75,
@@ -187,6 +197,8 @@ ShipConfig.Camera = {
 	ShakeDuration = 0.55,
 	ReducedMotionScale = 0.15,
 	IntroDistanceToGateFOV = 140, -- full widen by the time bow is this close
+	OrbitMinPitchDeg = -55,
+	OrbitMaxPitchDeg = 75,
 }
 
 ShipConfig.Hud = {
@@ -288,14 +300,20 @@ function ShipConfig.sailTrimToScale(trim)
 end
 
 --- Compute buoyancy calibration shared by server controller + tests.
--- totalPatchArea = BaseMass / (rho * TargetDraft)
-function ShipConfig.calibratePatchArea(baseMass, waterDensity, targetDraft)
+-- totalPatchArea = BaseMass / (rho * TargetProbeDepth)
+function ShipConfig.calibratePatchArea(baseMass, waterDensity, targetDepth)
 	local rho = waterDensity or ShipConfig.Buoyancy.WaterDensity
-	local draft = targetDraft or ShipConfig.Buoyancy.TargetDraft
+	local depth = targetDepth
+	if depth == nil then
+		depth = ShipConfig.Buoyancy.TargetProbeDepth or ShipConfig.Ship.TargetProbeDepth or ShipConfig.Buoyancy.TargetDraft
+	end
 	if type(baseMass) ~= "number" or baseMass ~= baseMass or baseMass <= 0 then
 		return 0
 	end
-	return baseMass / (rho * draft)
+	if type(depth) ~= "number" or depth ~= depth or depth <= 0 then
+		return 0
+	end
+	return baseMass / (rho * depth)
 end
 
 --- Default helm input payload (used when no helm operator is seated).

@@ -153,6 +153,10 @@ function IntroSequenceController.new(ship, opts)
 	self.ownership = opts.ownership
 	self.crew = opts.crew
 	self.onStateChanged = opts.onStateChanged
+	-- When the title/menu stack is installed, only the ShipClient handoff
+	-- (ShipIntroReady, fired after HandoffSignals.VoyageStarted) may start the
+	-- intro; otherwise the ship would depart the cave behind the title screen.
+	self.requireClientReady = opts.requireClientReady == true
 
 	local introCfg = config and config.Intro or {}
 	self.idleDelay = introCfg.IdleDelay or DEFAULT_IDLE_DELAY
@@ -412,7 +416,7 @@ function IntroSequenceController:_tickCaveIdle(now, crewCount)
 	local ready = self.forceStartFlag
 		or Workspace:GetAttribute("QA_ForceShipIntro") == true
 		or next(self.readyPlayers) ~= nil
-		or (now - self.firstCrewSeated >= self.readyFallbackDelay)
+		or ((not self.requireClientReady) and (now - self.firstCrewSeated >= self.readyFallbackDelay))
 	if not ready then
 		return
 	end

@@ -32,9 +32,12 @@ crossing/trigger physics is implemented here).
 local TunnelEnvironment = {}
 
 local Config = {
-	-- Dedicated distant origin (away from StormIsland ~ (30,-26) and boat spawn (-17, 3)).
-	Origin = Vector3.new(-420, 4, 420),
-	Length = 150, -- local z 0 .. -150
+	-- Dedicated origin on the waterline (world y=0) so the cave pool and the
+	-- open ocean share one mean water level.  Entrance/rear mouth at world
+	-- z=470, waterfall portal at z=270 (PortalZ=-200), ship spawn z=398 is
+	-- local z=-72 — a long 200-stud dark cavern approach.
+	Origin = Vector3.new(-420, 0, 470),
+	Length = 200, -- local z 0 .. -200
 	Seed = 91337,
 
 	-- Reference ship envelope and rule-derived clearances.
@@ -45,18 +48,19 @@ local Config = {
 	OverheadMargin = 10,
 
 	-- Cave cross-section (generous compared to the clearance envelope).
-	ArchBaseHalfWidth = 42,
-	ArchBaseHeight = 76,
+	ArchBaseHalfWidth = 46,
+	ArchBaseHeight = 82,
 	ArchCenterY = 26,
 	PortalHalfWidth = 30,
 	PortalHeight = 60,
 
 	-- Water / waterfall anchors (local coordinates, relative to Origin).
+	-- WaterY/PoolY = 0 matches WaterSurfaceSampler caveWaterY and ocean mean.
 	WaterY = 0,
-	PoolY = 0.35,
+	PoolY = 0,
 	SourceY = 66,
-	SourceZ = -146, -- -Length + 4
-	PortalZ = -150,
+	SourceZ = -196,
+	PortalZ = -200,
 	HazeTransparency = 0.95,
 }
 
@@ -147,6 +151,9 @@ local function makeProxy(parent, baseCF, name, size, localCF)
 	p.CanQuery = false
 	p.CanTouch = false
 	p.CastShadow = false
+	pcall(function()
+		p.CollisionGroup = "TunnelCollision"
+	end)
 	p.Parent = parent
 	return p
 end
@@ -435,55 +442,162 @@ end
 local function buildPortalRim(tunnel, baseCF, rng)
 	local rim = ensureFolder(tunnel, "PortalRim")
 	rim:SetAttribute("Category", "PortalRim")
-	local z = Config.PortalZ - 1.5
+	rim:SetAttribute("Silhouette", "organic-horseshoe")
+	local z = Config.PortalZ - 1.2
 	local pz = Config.PortalHalfWidth
 	local ph = Config.PortalHeight
-	-- Side pillars: inner faces at +-PortalHalfWidth (60-wide opening).
-	local pillarSpecs = {
-		{ -(pz + 11), 16, 22, 34, 20 },
-		{ -(pz + 12), 44, 24, 26, 20 },
-		{ (pz + 11), 15, 22, 32, 21 },
-		{ (pz + 12), 44, 23, 27, 19 },
-	}
-	for i, s in ipairs(pillarSpecs) do
-		local cf = CFrame.new(s[1] + rng(-1, 1), s[2] + rng(-1.5, 1.5), z + rng(-1, 1))
-			* CFrame.Angles(rng(-0.06, 0.06), rng(-0.10, 0.10), rng(-0.10, 0.10))
+	local cy = 26
+	local ry = ph - cy
+	local rx = pz + 1.5
+
+	-- Curved horseshoe arch ring: tangent-aligned chunks around an irregular
+	-- ellipse, an off-centre broken crown and asymmetric shoulders (left
+	-- heavier and recessed, right thrust slightly forward).  No flat lintel,
+	-- no vertical square pillars, no straight doorway.
+	local segs = 14
+	local phi0 = -0.10
+	local phi1 = math.pi + 0.10
+	for i = 0, segs - 1 do
+		local t = i / (segs - 1)
+		local phi = phi0 + t * (phi1 - phi0) + rng(-0.025, 0.025)
+		local sx, sy = math.cos(phi), math.sin(phi)
+		local side = if sx < 0 then -1 else 1
+		-- Off-centre crown: push the top sector toward -X and raise the right shoulder.
+		local crownWeight = math.clamp((sy - 0.55) / 0.45, 0, 1)
+		local cx = rx * sx - 3.8 * crownWeight
+		local cyLocal = cy + ry * sy + (if side > 0 then 2.4 else 1.0) * sy
+		local tangentX, tangentY = -rx * sy, ry * sx
+		local alpha = math.atan2(tangentY, tangentX)
+		local arcStep = (phi1 - phi0) / segs * math.sqrt(tangentX * tangentX + tangentY * tangentY)
+		local thick = (if side < 0 then 18 else 14.5) + rng(-2.0, 3.0)
+		local depth = (if side < 0 then 25 else 20) + rng(-2.0, 3.0)
+		-- Uneven crown protrusions stay outside the 34x58 envelope.
+		local crownBump = if i >= 5 and i <= 8 then rng(0.8, 2.2) else rng(-1.2, 0.8)
+		local push = math.min(crownBump, 2.0)
+		local px = cx + sx * (thick * 0.5 - push)
+		local py = cyLocal + sy * (thick * 0.5 - push)
+		-- Guarantee the roof inner edge never dips below the 58-stud clearance.
+		if py - thick * 0.5 < 59.0 and math.abs(px) < pz + 8 then
+			py += 59.0 - (py - thick * 0.5)
+		end
+		local cf = CFrame.new(px + rng(-1.2, 1.2), py + rng(-1.0, 1.0), z + (if side > 0 then -1.4 else 1.2) + rng(-1.2, 1.2))
+			* CFrame.Angles(rng(-0.08, 0.08), rng(-0.12, 0.12), alpha + rng(-0.06, 0.06))
+		local wet = py < 16
 		makeRock(
 			rim,
 			baseCF,
-			string.format("PortalPillar_%02d", i),
-			Vector3.new(s[3], s[4], s[5]),
+			string.format("PortalArch_%02d", i),
+			Vector3.new(arcStep * (1.35 + rng(0.0, 0.22)), thick, depth),
 			cf,
-			pick(rng, PALETTE.Upper),
+			if wet then pick(rng, PALETTE.Lower) else pick(rng, PALETTE.Upper),
 			Enum.Material.Slate,
-			0.07, -- subtle wet highlight near the waterfall
+			if wet then 0.07 else 0.04,
 			true
 		)
 	end
-	-- Top lintel chunks above the opening (bottom >= PortalHeight).
-	local lintelY = ph + 11
-	for i, x in ipairs({ -34, -11, 12, 34 }) do
-		local cf = CFrame.new(x + rng(-1.5, 1.5), lintelY + rng(-0.8, 1.5), z + rng(-1, 1))
-			* CFrame.Angles(rng(-0.05, 0.05), rng(-0.08, 0.08), rng(-0.09, 0.09))
+
+	-- Broken crown outcrops: a few larger angular protrusions off-centre.
+	for i, spec in ipairs({
+		{ x = -13, y = 67, size = Vector3.new(23, 10, 25), roll = 0.14 },
+		{ x = 7, y = 69, size = Vector3.new(21, 9, 23), roll = -0.08 },
+		{ x = 24, y = 64, size = Vector3.new(17, 8, 21), roll = -0.18 },
+	}) do
+		local cf = CFrame.new(spec.x + rng(-1.5, 1.5), spec.y + rng(-1.0, 1.0), z + rng(-1.5, 1.5))
+			* CFrame.Angles(rng(-0.05, 0.05), rng(-0.14, 0.14), spec.roll + rng(-0.04, 0.04))
 		makeRock(
 			rim,
 			baseCF,
-			string.format("PortalLintel_%02d", i),
-			Vector3.new(26, 17, 21),
+			string.format("PortalCrown_%02d", i),
+			spec.size,
 			cf,
 			pick(rng, PALETTE.Upper),
 			Enum.Material.Slate,
-			0.06,
+			0.05,
 			true
 		)
+	end
+
+	-- Tapered shoulders flowing into wet banks at the lower corners.  The
+	-- opening remains >= 60 studs wide at the waterline and blends via angled
+	-- low rocks rather than right-angle jambs.
+	for _, side in ipairs({ -1, 1 }) do
+		local shoulderScale = if side < 0 then 1.12 else 0.94
+		for k = 0, 2 do
+			local y = 7 + k * 8.2 + rng(-1.0, 1.0)
+			local x = side * (pz + 13 + 2.2 * math.sin(k * 0.9 + 0.6)) + rng(-1.0, 1.0)
+			local cf = CFrame.new(x, y, z + rng(-1.3, 1.3))
+				* CFrame.Angles(rng(-0.06, 0.06), rng(-0.16, 0.16), side * (-0.16 - k * 0.03) + rng(-0.04, 0.04))
+			makeRock(
+				rim,
+				baseCF,
+				string.format("PortalShoulder_%s_%d", if side < 0 then "L" else "R", k),
+				Vector3.new(18 * shoulderScale + rng(-1.5, 2.0), 15 + rng(-1.5, 2.0), 23 + rng(-2.0, 2.5)),
+				cf,
+				if y < 13 then pick(rng, PALETTE.Lower) else pick(rng, PALETTE.Upper),
+				Enum.Material.Slate,
+				if y < 14 then 0.07 else 0.04,
+				true
+			)
+		end
+		-- Wet bank wedges at the waterline corners.
+		for k = 0, 1 do
+			local cf = CFrame.new(side * (pz + 12 + k * 15), 1.2 - k * 2.2 + rng(-0.6, 0.6), z + rng(-1.0, 1.0))
+				* CFrame.Angles(rng(-0.05, 0.05), rng(-0.25, 0.25), side * (-0.26 - k * 0.08))
+			makeRock(
+				rim,
+				baseCF,
+				string.format("PortalBank_%s_%d", if side < 0 then "L" else "R", k),
+				Vector3.new(24, 9 - k * 2, 20 + rng(-2, 2)),
+				cf,
+				pick(rng, PALETTE.Lower),
+				Enum.Material.Slate,
+				0.08,
+				true
+			)
+		end
 	end
 	return rim
+end
+
+local function buildRearClosure(tunnel, baseCF, rng)
+	local rear = ensureFolder(tunnel, "RearClosure")
+	rear:SetAttribute("Category", "RearClosure")
+	rear:SetAttribute("Purpose", "Seal the cave behind the spawn/intro camera so no sky/exterior is visible")
+	local z = 10
+	local cols = { PALETTE.Upper[1], PALETTE.Upper[3], PALETTE.Upper[2], PALETTE.Upper[4] }
+	local colIndex = 0
+	for row, y in ipairs({ 14, 46, 78 }) do
+		local xs
+		if row == 2 then
+			xs = { -44, -22, 0, 22, 44 }
+		else
+			xs = { -40, -18, 4, 26, 46 }
+		end
+		for _, x in ipairs(xs) do
+			colIndex += 1
+			local size = Vector3.new(27 + rng(-2, 3), 36 + rng(-2, 4), 12 + rng(-1.5, 2.5))
+			local cf = CFrame.new(x + rng(-2, 2), y + rng(-2, 2), z + rng(-1.5, 1.5))
+				* CFrame.Angles(rng(-0.06, 0.06), rng(-0.16, 0.16), rng(-0.08, 0.08))
+			makeRock(
+				rear,
+				baseCF,
+				string.format("RearRock_%d_%02d", row, colIndex),
+				size,
+				cf,
+				cols[(colIndex % #cols) + 1],
+				Enum.Material.Slate,
+				0.01,
+				false
+			)
+		end
+	end
+	return rear
 end
 
 local function buildRockRibs(tunnel, baseCF, rng)
 	local ribs = ensureFolder(tunnel, "RockRibs")
 	ribs:SetAttribute("Category", "RockRibs")
-	local ribZ = { -36, -74, -110 }
+	local ribZ = { -48, -98, -148 }
 	for r, z in ipairs(ribZ) do
 		local halfW, archH = archProfile(z)
 		-- Broken partial rib: thicker chunks protruding ~4.5 studs inward,
@@ -598,39 +712,59 @@ local function buildWaterChannel(tunnel, baseCF)
 	channel:SetAttribute("Category", "WaterChannel")
 	channel:SetAttribute("Collidable", false)
 
-	-- Dark local plunge pool plane inside the cave (kept local to the tunnel).
-	local pool = Instance.new("Part")
-	pool.Name = "PlungePool"
-	pool.Anchored = true
-	pool.Size = Vector3.new(84, 0.5, Config.Length + 16)
-	pool.CFrame = baseCF * CFrame.new(0, Config.PoolY, -Config.Length * 0.5 + 4)
-	pool.Color = PALETTE.Pool
-	pool.Material = Enum.Material.Glass
-	pool.Transparency = 0.10
-	pool.Reflectance = 0.3
-	pool.TopSurface = Enum.SurfaceType.Smooth
-	pool.BottomSurface = Enum.SurfaceType.Smooth
-	pool.CanCollide = false
-	pool.CanQuery = false
-	pool.CanTouch = false
-	pool.CastShadow = false
-	pool.Parent = channel
+	-- Dedicated calm cave pool.  Mean height = world y 0.04 (ocean mean is 0;
+	-- the 4 cm lift avoids z-fighting with the flat cave region of the ocean
+	-- mesh and is hidden at the portal by the waterfall/foam/mist).  It has
+	-- no wave displacement, no foam and no whitecaps.
+	local still = Instance.new("Part")
+	still.Name = "StillSurface"
+	still.Anchored = true
+	-- Kept strictly inside the cave shell (local z -2 .. -198, i.e. 2 studs
+	-- inside the entrance mouth and portal plane). Previously 108x222 at
+	-- z -210..+12 protruded 12 studs into the open ocean and read as a flat
+	-- teal-blue slab from a sailing camera.
+	local poolLen = Config.Length - 4
+	still.Size = Vector3.new(108, 0.4, poolLen)
+	still.CFrame = baseCF * CFrame.new(0, 0.04, -Config.Length * 0.5)
+	still.Color = Color3.fromRGB(44, 58, 70)
+	still.Material = Enum.Material.Glass
+	still.Transparency = 0.10
+	still.Reflectance = 0.06
+	still.TopSurface = Enum.SurfaceType.Smooth
+	still.BottomSurface = Enum.SurfaceType.Smooth
+	still.CanCollide = false
+	still.CanQuery = false
+	still.CanTouch = false
+	still.CastShadow = false
+	still.Parent = channel
+	still:SetAttribute("Role", "CaveStillPool")
+	still:SetAttribute("MeanHeight", 0.04)
+	still:SetAttribute("NoWaves", true)
+	still:SetAttribute("NoFoam", true)
 
-	-- Darker impact basin directly under the curtain (reads as deeper water).
-	local basin = Instance.new("Part")
-	basin.Name = "ImpactBasin"
-	basin.Anchored = true
-	basin.Size = Vector3.new(64, 0.4, 22)
-	basin.CFrame = baseCF * CFrame.new(0, Config.PoolY + 0.06, Config.PortalZ + 9)
-	basin.Color = Color3.fromRGB(5, 12, 18)
-	basin.Material = Enum.Material.Glass
-	basin.Transparency = 0.06
-	basin.Reflectance = 0.36
-	basin.CanCollide = false
-	basin.CanQuery = false
-	basin.CanTouch = false
-	basin.CastShadow = false
-	basin.Parent = channel
+	-- Very subtle static sheen streaks (no animation, no crests).
+	for i, s in ipairs({
+		{ x = -18, z = -34, w = 38, d = 1.2, t = 0.90 },
+		{ x = 22, z = -82, w = 46, d = 1.0, t = 0.92 },
+		{ x = -8, z = -128, w = 54, d = 1.4, t = 0.90 },
+		{ x = 16, z = -166, w = 42, d = 1.2, t = 0.91 },
+		{ x = -24, z = -62, w = 26, d = 0.9, t = 0.93 },
+	}) do
+		local sheen = Instance.new("Part")
+		sheen.Name = "StillSheen_" .. tostring(i)
+		sheen.Anchored = true
+		sheen.Size = Vector3.new(s.w, 0.06, s.d)
+		sheen.CFrame = baseCF * CFrame.new(s.x, 0.27, s.z) * CFrame.Angles(0, 0.04 * i - 0.1, 0)
+		sheen.Color = Color3.fromRGB(132, 152, 166)
+		sheen.Material = Enum.Material.SmoothPlastic
+		sheen.Transparency = s.t
+		sheen.CanCollide = false
+		sheen.CanQuery = false
+		sheen.CanTouch = false
+		sheen.CastShadow = false
+		sheen.Parent = channel
+	end
+	channel:SetAttribute("StillSurfacePath", "Workspace.Tunnel/WaterChannel/StillSurface")
 
 	-- Visible source channel water strip on top of the SourceLedge shelf.
 	local sourceWater = Instance.new("Part")
@@ -678,19 +812,22 @@ local function buildCollisionProxies(tunnel, baseCF)
 	proxies:SetAttribute("ClearHeight", Config.ClearHeight)
 
 	local L = Config.Length
-	-- Generous wall proxies at +-38 (inner faces +-34 => 68 clear width).
-	makeProxy(proxies, baseCF, "Proxy_WallLeft", Vector3.new(8, 110, L + 22), CFrame.new(-38, 46, -L * 0.5))
-	makeProxy(proxies, baseCF, "Proxy_WallRight", Vector3.new(8, 110, L + 22), CFrame.new(38, 46, -L * 0.5))
-	-- Ceiling proxy bottom at y = 66 (clear height 66).
-	makeProxy(proxies, baseCF, "Proxy_Ceiling", Vector3.new(84, 8, L + 22), CFrame.new(0, 70, -L * 0.5))
+	-- Generous wall proxies at +-40 (inner faces +-36 => 72 clear width).
+	makeProxy(proxies, baseCF, "Proxy_WallLeft", Vector3.new(8, 120, L + 34), CFrame.new(-40, 44, -L * 0.5 + 4))
+	makeProxy(proxies, baseCF, "Proxy_WallRight", Vector3.new(8, 120, L + 34), CFrame.new(40, 44, -L * 0.5 + 4))
+	-- Ceiling proxy bottom at y = 66 (>= 58 clear height).
+	makeProxy(proxies, baseCF, "Proxy_Ceiling", Vector3.new(88, 8, L + 34), CFrame.new(0, 70, -L * 0.5 + 4))
+	-- Rock floor below the still pool (top at y = -5; ship keel stays above).
+	makeProxy(proxies, baseCF, "Proxy_Floor", Vector3.new(88, 6, L + 34), CFrame.new(0, -8, -L * 0.5 + 4))
+	-- Rear rock wall behind spawn/camera (world z ~484).
+	makeProxy(proxies, baseCF, "Proxy_RearWall", Vector3.new(92, 110, 6), CFrame.new(0, 40, 14))
 	-- Portal frame proxies: opening 60 wide x 60 tall (>= 34 x 58 clear).
 	local pz = Config.PortalHalfWidth
 	local ph = Config.PortalHeight
 	makeProxy(proxies, baseCF, "Proxy_PortalLeft", Vector3.new(16, 100, 10), CFrame.new(-(pz + 8), 46, Config.PortalZ - 2))
 	makeProxy(proxies, baseCF, "Proxy_PortalRight", Vector3.new(16, 100, 10), CFrame.new((pz + 8), 46, Config.PortalZ - 2))
 	makeProxy(proxies, baseCF, "Proxy_PortalTop", Vector3.new(92, 16, 10), CFrame.new(0, ph + 8, Config.PortalZ - 2))
-	-- Back wall beyond the portal, either side of the opening (keeps the ship
-	-- from sailing out past the curtain until crossing logic exists).
+	-- Shoulder rocks outside the opening (do not close the passage).
 	makeProxy(proxies, baseCF, "Proxy_PortalBackLeft", Vector3.new(30, 100, 6), CFrame.new(-(pz + 23), 46, Config.PortalZ - 6))
 	makeProxy(proxies, baseCF, "Proxy_PortalBackRight", Vector3.new(30, 100, 6), CFrame.new((pz + 23), 46, Config.PortalZ - 6))
 	return proxies
@@ -751,9 +888,15 @@ function TunnelEnvironment.build(workspace, options)
 	local tunnel = Instance.new("Model")
 	tunnel.Name = "Tunnel"
 
+	-- Register TunnelCollision before creating proxies (may already exist from ShipAssemblySetup).
+	pcall(function()
+		game:GetService("PhysicsService"):RegisterCollisionGroup("TunnelCollision")
+	end)
+
 	buildVisualShell(tunnel, baseCF, rng)
 	buildEntranceRim(tunnel, baseCF, rng)
 	buildPortalRim(tunnel, baseCF, rng)
+	buildRearClosure(tunnel, baseCF, rng)
 	buildRockRibs(tunnel, baseCF, rng)
 	buildSourceLedge(tunnel, baseCF, rng)
 	buildWaterChannel(tunnel, baseCF)
@@ -781,7 +924,15 @@ function TunnelEnvironment.build(workspace, options)
 	tunnel:SetAttribute("PortalZ", cfg.PortalZ)
 	tunnel:SetAttribute("WaterY", cfg.WaterY)
 	tunnel:SetAttribute("PoolY", cfg.PoolY)
-	tunnel:SetAttribute("CaveForm", "irregular horseshoe arch with staging chamber, broken rock ribs, overhangs, source ledge and waterfall bay")
+	tunnel:SetAttribute("CaveWaterY", 0)
+	tunnel:SetAttribute("ArchStyle", "organic-horseshoe")
+	tunnel:SetAttribute("StillSurfacePath", "Workspace.Tunnel/WaterChannel/StillSurface")
+	tunnel:SetAttribute("CaveForm", "long organic horseshoe coastal cave: irregular arch crown, asymmetric shoulders, wet banks, rear closure, still pool, source ledge and waterfall bay")
+	local gateX = origin.X
+	local gateZ = origin.Z + cfg.PortalZ
+	tunnel:SetAttribute("GatePosition", Vector3.new(gateX, 0, gateZ))
+	tunnel:SetAttribute("GateLook", Vector3.new(0, 0, -1))
+	tunnel:SetAttribute("SpawnPosition", Vector3.new(gateX, 0.5, gateZ + 128))
 	local partCount = 0
 	for _, d in ipairs(tunnel:GetDescendants()) do
 		if d:IsA("BasePart") then
@@ -789,11 +940,52 @@ function TunnelEnvironment.build(workspace, options)
 		end
 	end
 	tunnel:SetAttribute("QaPartCount", partCount)
-	tunnel:SetAttribute("QaFolderNames", "VisualShell,EntranceRim,PortalRim,RockRibs,SourceLedge,WaterChannel,CollisionProxies,CameraMarkers")
+	tunnel:SetAttribute("QaFolderNames", "VisualShell,EntranceRim,PortalRim,RearClosure,RockRibs,SourceLedge,WaterChannel,CollisionProxies,CameraMarkers")
 	tunnel:SetAttribute("QA_LensAction", "")
 	tunnel:SetAttribute("QA_WaterfallAction", "")
 
 	tunnel.Parent = workspace
+
+	-- Authoritative intro contract hierarchy (the same gate plane is used by
+	-- IntroSequenceController, ShipSystemServer, WorldRevealClient, StormOceanClient,
+	-- StormOceanRenderer, ShipCameraController and ShipClient).
+	local oldIntro = workspace:FindFirstChild("IntroSequence")
+	if oldIntro ~= nil then
+		oldIntro:Destroy()
+	end
+	local intro = Instance.new("Model")
+	intro.Name = "IntroSequence"
+	local function marker(parent, name, cf, size)
+		local p = Instance.new("Part")
+		p.Name = name
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanQuery = false
+		p.CanTouch = false
+		p.CastShadow = false
+		p.Transparency = 1
+		p.Size = size
+		p.CFrame = cf
+		p.Parent = parent
+		return p
+	end
+	local wfModel = Instance.new("Model")
+	wfModel.Name = "WaterfallSystem"
+	wfModel.Parent = intro
+	local gate = marker(wfModel, "WaterfallGatePlane", CFrame.new(gateX, 0, gateZ), Vector3.new(70, 70, 1))
+	gate:SetAttribute("GatePosition", Vector3.new(gateX, 0, gateZ))
+	gate:SetAttribute("GateLook", Vector3.new(0, 0, -1))
+	marker(wfModel, "SourceLedgeAnchor", CFrame.new(gateX, cfg.SourceY, origin.Z + cfg.SourceZ), Vector3.new(4, 4, 4))
+	local shipSpawn = marker(intro, "ShipSpawn", CFrame.new(gateX, 0.5, gateZ + 128), Vector3.new(4, 4, 4))
+	shipSpawn:SetAttribute("SpawnRootY", 0.5)
+	marker(intro, "RevealStreamTarget", CFrame.new(gateX, 4, gateZ - 58), Vector3.new(4, 4, 4))
+	marker(intro, "WorldRevealReady", CFrame.new(gateX, 4, gateZ - 50), Vector3.new(4, 4, 4))
+	intro:SetAttribute("GatePosition", Vector3.new(gateX, 0, gateZ))
+	intro:SetAttribute("GateLook", Vector3.new(0, 0, -1))
+	intro:SetAttribute("ShipSpawn", Vector3.new(gateX, 0.5, gateZ + 128))
+	intro:SetAttribute("TunnelOrigin", origin)
+	intro:SetAttribute("ShipSternCleared", false)
+	intro.Parent = workspace
 
 	-- Local cave lighting (subtle; global Atmosphere stays with weather director).
 	local lights = Instance.new("Folder")
@@ -832,6 +1024,9 @@ function TunnelEnvironment.build(workspace, options)
 		portalCF = baseCF * CFrame.new(0, 0, cfg.PortalZ),
 		sourceCF = baseCF * CFrame.new(0, cfg.SourceY, cfg.SourceZ),
 		poolY = origin.Y + cfg.PoolY,
+		intro = intro,
+		gatePart = gate,
+		stillSurface = tunnel:FindFirstChild("StillSurface", true),
 	}
 end
 

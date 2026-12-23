@@ -150,18 +150,60 @@ local SHIP_YAW_DEGREES = 155.0 -- ship space: +Z = bow, +Y = up; bow points towa
 local SHIP_CF = CFrame.new(ORIGIN + SHIP_CENTER_LOCAL) * CFrame.Angles(0, math.rad(SHIP_YAW_DEGREES), 0)
 local SHIP_LANTERN_LOCAL = Vector3.new(0, 8.55, -14.6) -- glass centre in ship space (stern lantern)
 local WATER_TOP_Y = -3.2
-local WATER_CENTER_LOCAL = Vector3.new(0, WATER_TOP_Y - 1.39, 55.0) -- deep textured body plane below the wave troughs
+local WATER_CENTER_LOCAL = Vector3.new(0, WATER_TOP_Y - 2.65, 55.0) -- deep textured body plane below the wave troughs
 local WATER_SIZE = Vector3.new(360, 0.5, 280)
--- Animated EditableMesh wave surface: mean sits 0.55 studs below the old waterline and the
--- summed wave amplitudes (0.34 + 0.14 + 0.04 = 0.52) keep every crest at or below
--- WATER_TOP_Y while still reading clearly against the dock / ship.
-local WATER_WAVE_CENTER_LOCAL = Vector3.new(0, WATER_TOP_Y - 0.55, 55.0)
-local WATER_WAVE_GRID = { CellsX = 36, CellsZ = 28 } -- 37 x 29 = 1073 verts, 2016 tris
+-- Animated EditableMesh wave surface: mean sits at the waterline and the summed wave
+-- amplitudes (1.15 + 0.55 + 0.22 + 0.10 = 2.02) keep crests around y = -1.2 (well
+-- below the dock deck / underside at y >= -0.85) while troughs reach y = -5.2, still
+-- above the body plane's top face at y = -5.6 so no flat sheet clips through.
+local WATER_WAVE_CENTER_LOCAL = Vector3.new(0, WATER_TOP_Y, 55.0)
+local WATER_WAVE_GRID = { CellsX = 88, CellsZ = 68 } -- 89 x 69 = 6141 verts, ~4.1-stud cells
 
 -- Warm dock lantern (key) hangs from the arm of the post to the board's -X side.
 local KEY_LANTERN_LOCAL = Vector3.new(-8.5, 10.2, -2.6)
 local KEY_LANTERN_HOOK_LOCAL = Vector3.new(-8.5, 11.32, -2.6) -- sway pivot (under the arm)
 local MOON_FILL_LOCAL = Vector3.new(15.5, 21.0, -11.0) -- cool fill from the opposite (camera-side) flank
+
+-- User-supplied Tripo title-menu wooden pier (ReplicatedStorage.MenuPierModel,
+-- imported from titlemenuwoodenpier.zip / titlemenuwoodenpier.glb; Model asset
+-- 114067308603493).  Original glTF mesh bounds 0.48472 x 0.70667 x 1.0 (Y up,
+-- long axis Z); deck plank top sits at normalized height 0.328 from the bottom,
+-- lantern hangs near model (-0.11, 0.585, +0.31 Blender Y).  Rotated 90 deg so
+-- the long axis runs along world X; scaled 38x (deck ~33.3 x 18.0 studs, lantern
+-- post ~14.4 studs above the y=0 deck) to replace the old procedural dock.
+local PIER_MODEL_NAME = "MenuPierModel"
+local PIER_ORIGINAL_SIZE = Vector3.new(0.4847179, 0.7066695, 1.0)
+local PIER_SCALE = 38.0
+local PIER_YAW_DEGREES = 90
+local PIER_DECK_HEIGHT_NORM = 0.328
+local PIER_CENTER_Y = (PIER_ORIGINAL_SIZE.Y * 0.5 - PIER_DECK_HEIGHT_NORM) * PIER_SCALE
+local PIER_CENTER_LOCAL = Vector3.new(2.0, PIER_CENTER_Y, 2.0)
+-- Exact Roblox-space lantern-cage centroid measured from the imported mesh
+-- (imported local offset (+0.1074, +0.2917, +0.3055) * 38, rotated by the
+-- pier's +90 deg yaw around its centre).
+local PIER_LANTERN_LOCAL = Vector3.new(13.61, 12.05, -2.08)
+
+-- Second copy of the same Tripo pier placed to the left of the main pier
+-- (screen-left = +X), rotated vertically (long axis along Z; yaw 0). The user's
+-- hut.glb sits on top of this pier; lighthouse.glb sits far out in the sea on
+-- the right (screen-right = -X), visible but distant.
+local PIER2_CENTER_LOCAL = Vector3.new(31.6, PIER_CENTER_Y, 9.5)
+local PIER2_YAW_DEGREES = 0
+-- Same imported-mesh lantern offset with yaw 0: centre + (+4.081, +11.085, +11.609).
+local PIER2_LANTERN_LOCAL = Vector3.new(35.68, 12.05, 21.11)
+local HUT_MODEL_NAME = "MenuHutModel"
+local HUT_ORIGINAL_SIZE = Vector3.new(1.0, 0.5415809, 0.8806378)
+local HUT_SCALE = 26.0
+local HUT_CENTER_LOCAL = Vector3.new(31.6, HUT_ORIGINAL_SIZE.Y * 0.5 * HUT_SCALE, 13.8)
+local HUT_YAW_DEGREES = 55.0
+local LIGHTHOUSE_MODEL_NAME = "MenuLighthouseModel"
+local LIGHTHOUSE_ORIGINAL_SIZE = Vector3.new(0.9640752, 1.0, 0.9000219)
+local LIGHTHOUSE_SCALE = 50.0
+-- Sink the lighthouse rock base below the wave troughs so it sits solidly in
+-- the water (rock still emerges above the surface) and never appears floating.
+local LIGHTHOUSE_BASE_Y = -8.0
+local LIGHTHOUSE_CENTER_LOCAL = Vector3.new(-157.0, LIGHTHOUSE_BASE_Y + LIGHTHOUSE_ORIGINAL_SIZE.Y * 0.5 * LIGHTHOUSE_SCALE, 142.0)
+local LIGHTHOUSE_YAW_DEGREES = 18.0
 
 local MenuSceneConfig = {
 	ORIGIN = ORIGIN,
@@ -304,20 +346,62 @@ local MenuSceneConfig = {
 			CFrame = SHIP_CF,
 			LanternLocal = SHIP_LANTERN_LOCAL,
 		},
+		Pier = {
+			ModelName = PIER_MODEL_NAME,
+			OriginalSize = PIER_ORIGINAL_SIZE,
+			Scale = PIER_SCALE,
+			YawDegrees = PIER_YAW_DEGREES,
+			CenterLocal = PIER_CENTER_LOCAL,
+			LanternLocal = PIER_LANTERN_LOCAL,
+			UseModelLantern = true,
+			-- Darker warm timber: multiplies the Tripo ColorMap so the pier
+			-- sits in warm lantern light instead of washing out pale grey.
+			TintColor = Color3.fromRGB(145, 120, 98),
+		},
+		Pier2 = {
+			ModelName = PIER_MODEL_NAME,
+			OriginalSize = PIER_ORIGINAL_SIZE,
+			Scale = PIER_SCALE,
+			YawDegrees = PIER2_YAW_DEGREES,
+			CenterLocal = PIER2_CENTER_LOCAL,
+			LanternLocal = PIER2_LANTERN_LOCAL,
+			TintColor = Color3.fromRGB(145, 120, 98),
+			LightBrightness = 1.1,
+			LightRange = 22,
+		},
+		Hut = {
+			ModelName = HUT_MODEL_NAME,
+			OriginalSize = HUT_ORIGINAL_SIZE,
+			Scale = HUT_SCALE,
+			YawDegrees = HUT_YAW_DEGREES,
+			CenterLocal = HUT_CENTER_LOCAL,
+			TintColor = Color3.fromRGB(220, 202, 182),
+		},
+		Lighthouse = {
+			ModelName = LIGHTHOUSE_MODEL_NAME,
+			OriginalSize = LIGHTHOUSE_ORIGINAL_SIZE,
+			Scale = LIGHTHOUSE_SCALE,
+			YawDegrees = LIGHTHOUSE_YAW_DEGREES,
+			CenterLocal = LIGHTHOUSE_CENTER_LOCAL,
+			BaseY = LIGHTHOUSE_BASE_Y,
+			TintColor = Color3.fromRGB(215, 220, 226),
+			BeaconHeight = 0.82,
+		},
 		KeyLantern = {
 			PositionLocal = KEY_LANTERN_LOCAL,
 			HookLocal = KEY_LANTERN_HOOK_LOCAL,
-			Brightness = 2.7,
-			Range = 30,
+			Color = Color3.fromRGB(255, 178, 96),
+			Brightness = 1.55,
+			Range = 26,
 		},
 		ShipLantern = {
-			Brightness = 1.3,
-			Range = 17,
+			Brightness = 1.5,
+			Range = 19,
 		},
 		MoonFill = {
 			PositionLocal = MOON_FILL_LOCAL,
 			TargetLocal = ART_CENTER_LOCAL,
-			Brightness = 5.2,
+			Brightness = 3.8,
 			Range = 125,
 			Angle = 95,
 		},
@@ -344,13 +428,32 @@ local MenuSceneConfig = {
 			Transparency = 0.2,
 			TextureColor = Palette.CoolMoonTeal,
 			-- Animated wave mesh (EditableMesh): values mirror Motion.Water.Waves amplitudes.
-			WaveUpdateHz = 30, -- max vertex refresh rate
+			-- 45 Hz keeps crests smooth at 60 fps (bucket-driven, server-time derived).
+			WaveUpdateHz = 45, -- max vertex refresh rate
+			-- Wave mesh appearance: dark slate/storm-teal body with restrained crest tint so
+			-- the deformation reads under cloud/moon light without glowing cyan.
+			WaveTransparency = 0.22,
+			WaveReflectance = 0.16,
+			WaveTroughColor = Color3.fromRGB(8, 22, 34), -- submerged trough (Midnight/DeepTeal)
+			WaveCrestColor = Color3.fromRGB(26, 62, 82), -- lit storm-teal crest
+			WaveHighlightColor = Color3.fromRGB(44, 82, 96), -- restrained cool sheen on top crests
+			-- Wave-following caustic outline overlay (MenuWaterCaustics MeshPart with a legacy
+			-- Texture child; the base part is Transparency=1 so only the Texture renders).
+			CausticTileStuds = 44, -- Texture StudsPerTile, ~1.4 repeats across visible harbor
+			CausticScrollSpeed = Vector2.new(0.045, -0.028), -- tile offsets per second
+			CausticUpdateHz = 12, -- offset refresh rate (slow drift, cheap)
+			CausticLift = 0.06, -- studs above the wave mesh to avoid z-fighting
+			CausticTransparency = 0.26, -- Texture.Transparency: subtle pale outlines, not neon
+			CausticColor = Color3.fromRGB(205, 222, 232), -- pale cool silver-white
 			Waves = {
 				-- Dir = horizontal travel direction (XZ, normalised at runtime), Length in studs,
-				-- Amplitude in studs, Speed in studs/sec, Phase in radians.
-				{ Dir = Vector2.new(0.92, 0.39), Length = 44.0, Amplitude = 0.48, Speed = 4.3, Phase = 0.0 },
-				{ Dir = Vector2.new(-0.36, 0.93), Length = 27.0, Amplitude = 0.22, Speed = 3.5, Phase = 1.7 },
-				{ Dir = Vector2.new(0.55, -0.84), Length = 18.0, Amplitude = 0.07, Speed = 2.8, Phase = 4.1 },
+				-- Amplitude in studs, Speed in studs/sec, Phase in radians. Sum of amplitudes
+				-- (2.02) must stay under the crest / trough clearance documented at WATER_WAVE_*.
+				-- Wavelengths >= ~15 studs resolve against the ~4.1-stud grid cells.
+				{ Dir = Vector2.new(0.92, 0.39), Length = 68.0, Amplitude = 1.15, Speed = 10.5, Phase = 0.0 },
+				{ Dir = Vector2.new(-0.36, 0.93), Length = 38.0, Amplitude = 0.55, Speed = 8.0, Phase = 1.7 },
+				{ Dir = Vector2.new(0.55, -0.84), Length = 23.0, Amplitude = 0.22, Speed = 6.0, Phase = 4.1 },
+				{ Dir = Vector2.new(-0.78, -0.62), Length = 15.0, Amplitude = 0.10, Speed = 4.8, Phase = 2.6 },
 			},
 		},
 		Sway = {
@@ -376,12 +479,18 @@ local MenuSceneConfig = {
 			-- moon (-0.578, 0.107, 0.809), ~upper-right at reveal.
 			ClockTime = 5.3,
 			GeographicLatitude = 65,
-			Brightness = 2.25,
-			Ambient = Color3.fromRGB(76, 98, 122),
-			OutdoorAmbient = Color3.fromRGB(114, 136, 158),
-			EnvironmentDiffuseScale = 0.62,
-			EnvironmentSpecularScale = 0.28,
-			ExposureCompensation = 0.42,
+			-- Plain gradient storm backdrop (no painted sky clouds) no longer
+			-- supplies the old bright skybox environment light, so lift the
+			-- title-scene fill/exposure to keep the harbor, ship and board
+			-- readable under the dark open sky (clouds come from CloudCards).
+			-- Kept a little lower than the first pass so the dark timber pier
+			-- stays moody under the warm lantern instead of washing out.
+			Brightness = 2.75,
+			Ambient = Color3.fromRGB(96, 116, 136),
+			OutdoorAmbient = Color3.fromRGB(134, 152, 168),
+			EnvironmentDiffuseScale = 0.95,
+			EnvironmentSpecularScale = 0.45,
+			ExposureCompensation = 0.55,
 			GlobalShadows = false,
 			-- Storm distance haze that still lets the seamless skybox clouds read.
 			FogStart = 110,
@@ -393,7 +502,7 @@ local MenuSceneConfig = {
 		-- MenuStormVfx later swaps only the six sky faces on the same Sky instance.
 		Sky = {
 			MoonTextureId = "rbxassetid://105054372040323", -- assets/sky_moon/StormMoon_1024.png (detailed RGBA lunar disc)
-			MoonAngularSize = 2.2, -- cinematic closer moon so maria/crater detail reads
+			MoonAngularSize = 2.6, -- cinematic closer moon so maria/crater detail reads
 			SunAngularSize = 0, -- hide the oversized default sunset sun disc at ClockTime 17.4
 			CelestialBodiesShown = true,
 		},
@@ -408,9 +517,9 @@ local MenuSceneConfig = {
 				StartDistance = 45,
 			},
 			BloomEffect = {
-				Intensity = 0.7,
-				Size = 26,
-				Threshold = 1.15,
+				Intensity = 1.25,
+				Size = 38,
+				Threshold = 0.92,
 				Enabled = true,
 			},
 			ColorCorrectionEffect = {

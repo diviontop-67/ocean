@@ -57,8 +57,18 @@ local RampBands = {
 	{ Palette.Band3Dark, Palette.Band3Light },
 }
 
--- Single continuous warped-grid ocean sheet: fine ~4.3-stud cells around the
--- camera that stretch smoothly to ~128-stud cells at the ±1000-stud horizon.
+-- Single continuous warped-grid ocean sheet (warpAlpha 0.12 desktop / 0.11
+-- mobile). Actual measured XZ cell spacing:
+--   desktop 24x24: ~10.0 studs at the recentre centre, stretching to
+--                  ~276 studs at the +/-1000-stud horizon (625 verts / 1,152 tris)
+--   mobile  20x20: ~11.0 studs at the recentre centre, stretching to
+--                  ~325 studs at the +/-1000-stud horizon (441 verts / 800 tris)
+-- Nyquist wavelength (2 * spacing): ~20 studs desktop (~22 mobile) at centre,
+-- ~553 (~650 mobile) studs at the horizon. Shortest geometric component in
+-- the spectrum bank is microA at 14 studs (chopB 22, chopA 26) - shorter than
+-- the centre Nyquist wavelength on both grids, so that final micro band is
+-- undersampled in vertex geometry (carried mostly by analytic shading
+-- normals / detail maps, not as a clean resolved mesh wave).
 -- One mesh eliminates LOD holes, cracks and overlap seams entirely.
 local LODs: { LodSpec } = {
 	{
@@ -104,7 +114,7 @@ local StormOceanConfig = {
 	HorizonHazeEnd = StormHorizonHaze.End,
 	HorizonHazeStrength = StormHorizonHaze.Strength,
 	HorizonHazeColor = StormHorizonHaze.Color,
-	WindDirection = math.atan2(0.47, -0.88), -- canonical storm wind: waves, rain, spray, foam streaks
+	WindDirection = math.pi * 0.5, -- canonical storm wind blows toward +Z (head-on into the forward-sailing ship); 0 = +X, pi/2 = +Z
 	WindSpeed = 58,
 	WaveCount = 10,
 	SeaDepth = 1000,
@@ -118,6 +128,9 @@ local StormOceanConfig = {
 		GateLook = Vector3.new(0, 0, -1),
 		TransitionLength = 20,
 		CaveWaterY = 0,
+		-- Ocean triangles intersecting the live cave StillSurface local XZ
+		-- rectangle expanded by this margin (studs) are excluded from the mesh.
+		CavePoolMargin = 4,
 	},
 	-- Sea-state system defaults (SeaStateController; WeatherDirector calls it).
 	SeaState = {
@@ -204,10 +217,16 @@ local StormOceanConfig = {
 			sigmaAlong = 230,
 			sigmaCross = 150,
 			wrapLength = 3200,
-			groupSpeedScale = 1.70,
+			groupSpeedScale = 1.0, -- physical deep-water group speed (contract default)
 			s0 = 0,
 			u0 = 0,
 		},
+		-- Directions: every component angle = WindDirection (+Z, pi/2) +
+		-- DirectionOffsetDeg, with offsets clamped to +/-25 deg so all wave
+		-- energy propagates toward +Z (into the player / oncoming sea) and none
+		-- sweeps sideways or backward.  Offsets still differ per component so
+		-- cross-swell roll and phase variety are preserved; spreadS stays 0
+		-- because this bank is explicit (no random directional sampling).
 		-- Stable deliberate component bank.  NominalAmplitude is the reference
 		-- amplitude before the VeryRough layer multipliers; StormWaveSet rescales
 		-- each preset so the calibrated VeryRough spectrum matches targetHs.
@@ -221,13 +240,13 @@ local StormOceanConfig = {
 		-- vs the previous bank so the same calibrated Hs feels more alive without
 		-- changing the long-swell dominance or the foldover budget.
 		ComponentBank = {
-			{ Key = "microA", Layer = "MicroDetail", Class = "small", Wavelength = 14.0, DirectionOffsetDeg = 38, Phase = 0.7, NominalAmplitude = 1.00 },
+			{ Key = "microA", Layer = "MicroDetail", Class = "small", Wavelength = 14.0, DirectionOffsetDeg = 22, Phase = 0.7, NominalAmplitude = 1.00 },
 			{ Key = "chopA", Layer = "ShortChop", Class = "small", Wavelength = 26.0, DirectionOffsetDeg = -18, Phase = 2.1, NominalAmplitude = 3.00 },
 			{ Key = "chopB", Layer = "ShortChop", Class = "small", Wavelength = 22.0, DirectionOffsetDeg = 24, Phase = 4.4, NominalAmplitude = 1.90 },
 			{ Key = "windA", Layer = "WindSea", Class = "medium", Wavelength = 64.0, DirectionOffsetDeg = -6, Phase = 1.3, NominalAmplitude = 2.00 },
 			{ Key = "windB", Layer = "WindSea", Class = "medium", Wavelength = 48.0, DirectionOffsetDeg = 8, Phase = 3.7, NominalAmplitude = 1.45 },
-			{ Key = "crossA", Layer = "CrossSwell", Class = "medium", Wavelength = 120.0, DirectionOffsetDeg = -38, Phase = 5.2, NominalAmplitude = 2.85 },
-			{ Key = "crossB", Layer = "CrossSwell", Class = "medium", Wavelength = 100.0, DirectionOffsetDeg = 48, Phase = 0.4, NominalAmplitude = 2.50 },
+			{ Key = "crossA", Layer = "CrossSwell", Class = "medium", Wavelength = 120.0, DirectionOffsetDeg = -25, Phase = 5.2, NominalAmplitude = 2.85 },
+			{ Key = "crossB", Layer = "CrossSwell", Class = "medium", Wavelength = 100.0, DirectionOffsetDeg = 25, Phase = 0.4, NominalAmplitude = 2.50 },
 			{ Key = "longA", Layer = "LongSwell", Class = "big", Wavelength = 175.0, DirectionOffsetDeg = 10, Phase = 2.8, NominalAmplitude = 1.75 },
 			{ Key = "longB", Layer = "LongSwell", Class = "big", Wavelength = 205.0, DirectionOffsetDeg = 20, Phase = 5.6, NominalAmplitude = 1.45 },
 			{ Key = "hugeA", Layer = "LongSwell", Class = "huge", Wavelength = 250.0, DirectionOffsetDeg = -16, Phase = 1.1, NominalAmplitude = 4.30, Envelope = true },
@@ -271,8 +290,9 @@ local StormOceanConfig = {
 	-- Small storm curl meshes at the breaker points (lip spray + shore spray).
 	HeroCurlsEnabled = false, -- curl mesh module available; disabled (flat plate look); shore break uses shoaling foam + spray
 	-- Safe minimum wavelength for the sampled wave set.  Must stay at or below
-	-- the smallest class wavelength (small starts at 12) so the renderer fast
-	-- path and OceanWaves slow path include the exact same components.
+	-- the shortest bank component (microA = 14 studs; next shortest chopB = 22)
+	-- so the renderer fast path and OceanWaves slow path include the exact
+	-- same components.
 	FilterWavelength = 10,
 
 	-- Lighting/specular styling (renderer-side, independent of Lighting service).
@@ -300,8 +320,9 @@ local StormOceanConfig = {
 	CausticOverlay = {
 		Enabled = true,
 		TemplateName = "StormWaterAppearance",
-		-- UVs are rotated so the detail texture streak axis maps to wind (-0.88,+0.47);
-		-- scroll = -(1.2 studs/s / TilePeriod) * texture-wind-axis (advects downwind).
+		-- UVs are rotated by (aTex - WindDirection) so the detail texture streak
+		-- axis maps to the live WindDirection; ScrollU/V are fixed in texture
+		-- space (opposite the streak axis) and therefore advect downwind of +Z.
 		TilePeriod = 70,
 		ScrollU = -0.01663,
 		ScrollV = 0.00417,
