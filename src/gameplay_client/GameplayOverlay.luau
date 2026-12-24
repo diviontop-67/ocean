@@ -132,8 +132,10 @@ function GameplayOverlay.new(player: Player, playerGui: PlayerGui, remotes: any,
 	self.PlayerGui = playerGui
 	self.Remotes = remotes or {}
 	self.Coordinator = coordinator
+	self.Shared = shared
 	self.Math = shared and shared.NavigationMath or nil
 	self.Hooks = { OpenChart = nil }
+	self.PendingToast = nil
 	self.State = {
 		Profile = nil,
 		Hunger = 100,
@@ -150,6 +152,8 @@ function GameplayOverlay.new(player: Player, playerGui: PlayerGui, remotes: any,
 		Debrief = nil,
 		LastStationId = nil,
 		LastStationKind = nil,
+		LastCritical = false,
+		LastLeakSignature = "",
 	}
 	self.PromptButtons = {}
 	self.CookingRows = {}
@@ -218,7 +222,45 @@ function GameplayOverlay:_refreshStatus()
 	local bilge = math.floor(tonumber(cond.BilgeWater) or 0)
 	local anchor = tostring(self.State.Anchor or "Raised")
 	self.ShipLabel.Text = string.format("HULL %d · BILGE %d · ANCHOR %s", hull, bilge, string.upper(anchor))
-	self.ShipLabel.TextColor3 = if hull <= 25 or bilge >= 70 then PAL.Red else PAL.Parchment
+	local unpatched = {}
+	for _, leak in ipairs(type(cond.Leaks) == "table" and cond.Leaks or {}) do
+		if type(leak) == "table" and leak.IsPatched ~= true then
+			table.insert(unpatched, tostring(leak.ZoneId or "Hull"))
+		end
+	end
+	table.sort(unpatched)
+	local leakSignature = table.concat(unpatched, ",")
+	if leakSignature ~= "" and leakSignature ~= (self.State.LastLeakSignature or "") then
+		local port, starboard = false, false
+		for _, zone in ipairs(unpatched) do
+			if string.sub(zone, -7) == "Port" then
+				port = true
+			elseif string.sub(zone, -9) == "Starboard" then
+				starboard = true
+			end
+		end
+		local where = if port and starboard then "port/starboard repair points"
+			elseif port then "port repair point"
+			elseif starboard then "starboard repair point"
+			else "repair point"
+		self:ShowToast("HULL BREACH", string.format("Leak at %s — patch it at the %s, then pump the bilge.", table.concat(unpatched, ", "), where), "warning")
+	end
+	self.State.LastLeakSignature = leakSignature
+	local critical = cond.Critical == true or hull <= 25 or bilge >= 70
+	self.ShipLabel.TextColor3 = if critical then PAL.Red else PAL.Parchment
+	local stripStroke = self.StatusStrip and self.StatusStrip:FindFirstChildOfClass("UIStroke")
+	if stripStroke ~= nil then
+		stripStroke.Color = if critical then PAL.Red else PAL.Brass
+	end
+	if critical and self.State.LastCritical ~= true then
+		self:ShowToast("CRITICAL", "Hull or bilge critical — repair leaks and pump the bilge!", "warning")
+	end
+	self.State.LastCritical = critical
+	if self.Coordinator ~= nil then
+		pcall(function()
+			self.Coordinator:set("CriticalWarning", critical)
+		end)
+	end
 	local cam = Workspace.CurrentCamera
 	local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
 	local compact = vp.X < 760
@@ -250,6 +292,15 @@ function GameplayOverlay:ShowToast(title: string, body: string, kind: string?)
 	if self.Toast == nil then
 		return
 	end
+	if self.Coordinator ~= nil then
+		local ok, state = pcall(function()
+			return self.Coordinator:getState()
+		end)
+		if ok and type(state) == "table" and state.Creel == true then
+			self.PendingToast = { title = title, body = body, kind = kind }
+			return
+		end
+	end
 	self.ToastTitle.Text = tostring(title or "")
 	self.ToastBody.Text = tostring(body or "")
 	local color = PAL.Brass
@@ -271,7 +322,7 @@ end
 
 -- Monster HUD ------------------------------------------------------------------
 function GameplayOverlay:_buildMonsterHud(gui: ScreenGui)
-	local frame = makeFrame(gui, "MonsterHud", UDim2.new(0.5, 0, 0, 152), UDim2.new(0, 330, 0, 42), PAL.DarkWood, 0.08)
+	local frame = makeFrame(gui, "MonsterHud", UDim2.new(0.5, 0, 0, 198), UDim2.new(0, 330, 0, 42), PAL.DarkWood, 0.08)
 	frame.AnchorPoint = Vector2.new(0.5, 0)
 	frame.Visible = false
 	addCorner(frame, 8)
@@ -816,6 +867,61 @@ function GameplayOverlay:_showDebrief(payload: any)
 		local cargo = payload.CargoSummary or {}
 		table.insert(lines, string.format("Cargo returned: %d/%d units (est. %d Marks)", tonumber(cargo.UsedUnits) or 0, tonumber(cargo.MaxUnits) or 100, tonumber(cargo.EstimatedMarks) or 0))
 		table.insert(lines, string.format("Monster: %s", tostring(payload.MonsterOutcome or "None")))
+		table.insert(lines, string.format("Fish: %d caught · %d cooked", tonumber(payload.FishCaught) or 0, tonumber(payload.FishCooked) or 0))
+		local discoveries = payload.NewDiscoveries
+		if type(discoveries) == "table" then
+			local found = {}
+			local placeCat = self.Shared and self.Shared.POICatalog and self.Shared.POICatalog.Places or {}
+			for _, id in ipairs(discoveries.Places or {}) do
+				local place = placeCat[id]
+				table.insert(found, (place and place.DisplayName) or tostring(id))
+			end
+			for _, id in ipairs(discoveries.Fish or {}) do
+				table.insert(found, "Fish " .. tostring(id))
+			end
+			for _, id in ipairs(discoveries.Monsters or {}) do
+				local name = if id == "Kraken" then "The Kraken" elseif id == "AbyssalSerpent" then "The Abyssal Serpent" else tostring(id)
+				table.insert(found, name)
+			end
+			if #found > 0 then
+				table.insert(lines, "New Atlas entries: " .. table.concat(found, ", "))
+			end
+		end
+		local rankBefore = tonumber(payload.CaptainRankBefore)
+		local profile = self.State.Profile
+		local rankAfter = profile and tonumber(profile.CaptainRank) or nil
+		if rankBefore ~= nil and rankAfter ~= nil and rankAfter > rankBefore then
+			table.insert(lines, string.format("Captain Rank: %d → %d", rankBefore, rankAfter))
+		end
+		local refitCat = self.Shared and self.Shared.RefitCatalog
+		local refitRules = self.Shared and self.Shared.RefitRules
+		if outcome == "Returned" and type(profile) == "table" and refitCat ~= nil and refitRules ~= nil then
+			for _, refitId in ipairs(refitCat.Order or {}) do
+				local spec = refitCat.Refits and refitCat.Refits[refitId]
+				if type(spec) == "table" then
+					local level = 0
+					if type(refitRules.CurrentLevel) == "function" then
+						level = tonumber(refitRules.CurrentLevel(profile, refitId)) or 0
+					end
+					local maxLevel = tonumber(spec.MaxLevel) or 0
+					if level < maxLevel then
+						local nextLevel = level + 1
+						local cost = tonumber(spec.Costs and spec.Costs[nextLevel]) or 0
+						local reqRank = tonumber(spec.RankRequired and spec.RankRequired[nextLevel]) or 1
+						local marks = tonumber(profile.Marks) or 0
+						local rank = tonumber(profile.CaptainRank) or 1
+						if rank < reqRank then
+							table.insert(lines, string.format("Next refit: %s Lv%d — Rank %d required (%d Marks)", spec.DisplayName or refitId, nextLevel, reqRank, cost))
+						elseif marks < cost then
+							table.insert(lines, string.format("Next refit: %s Lv%d — %d Marks (%d short)", spec.DisplayName or refitId, nextLevel, cost, cost - marks))
+						else
+							table.insert(lines, string.format("Next refit available: %s Lv%d — %d Marks", spec.DisplayName or refitId, nextLevel, cost))
+						end
+						break
+					end
+				end
+			end
+		end
 		if outcome ~= "Returned" then
 			table.insert(lines, "Unbanked salvage was lost. Permanent rank, refits and Atlas discoveries remain.")
 		end
@@ -1145,6 +1251,14 @@ function GameplayOverlay:Update(dt: number)
 	local now = Workspace:GetServerTimeNow()
 	local cam = Workspace.CurrentCamera
 	local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
+	local cstate = if self.Coordinator ~= nil then self.Coordinator:getState() else {}
+	if cstate.Creel == true and self.Toast.Visible then
+		self.Toast.Visible = false
+	elseif self.PendingToast ~= nil and cstate.Creel ~= true then
+		local queued = self.PendingToast
+		self.PendingToast = nil
+		self:ShowToast(queued.title, queued.body, queued.kind)
+	end
 	local scaleFactor = math.clamp(math.min((vp.X - 24) / 430, (vp.Y - 24) / 330), 0.68, 1)
 	self.CookingScale.Scale = scaleFactor
 	self.RefitScale.Scale = scaleFactor

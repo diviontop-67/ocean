@@ -9,11 +9,13 @@ local MonsterCatalog = {
 		Id = "Kraken",
 		DisplayName = "The Kraken",
 		Kind = "Grappler",
+		AttackStyle = "Grapple",
 		BaseHealth = 100,
 		HealthPerExtraCrew = 40,
 		MaxHealth = 260,
 		AttackDamage = 16,
 		LeakZone = "MidPort",
+		LeakZones = { Port = "MidPort", Starboard = "MidStarboard" },
 		LeakSeverity = 0.55,
 		TelegraphSeconds = 3.0,
 		AttackSeconds = 1.2,
@@ -37,11 +39,13 @@ local MonsterCatalog = {
 		Id = "AbyssalSerpent",
 		DisplayName = "The Abyssal Serpent",
 		Kind = "Pursuer",
+		AttackStyle = "Pass",
 		BaseHealth = 110,
 		HealthPerExtraCrew = 45,
 		MaxHealth = 290,
 		AttackDamage = 14,
 		LeakZone = "BowStarboard",
+		LeakZones = { Port = "BowPort", Starboard = "BowStarboard" },
 		LeakSeverity = 0.45,
 		TelegraphSeconds = 2.6,
 		AttackSeconds = 1.0,
@@ -79,9 +83,16 @@ function MonsterCatalog.HealthFor(id: string, crewCount: number): number
 end
 
 function MonsterCatalog.Pick(seed: number, index: number?): string
+	-- Deterministic server-side species roll from the voyage/encounter seed;
+	-- avoids a fixed Kraken-then-Serpent alternation while remaining pure and
+	-- reproducible for tests. `index` mixes in the encounter ordinal.
+	local s = (math.floor(math.abs(tonumber(seed) or 1)) % 2147483646) + 1
+	s = (s * 48271) % 2147483647
+	s = (s * 48271) % 2147483647
 	local i = math.max(1, math.floor(tonumber(index) or 1))
-	local idx = ((i - 1) % #Order) + 1
-	return Order[idx]
+	s = (s + (i - 1) * 104729 + 7919) % 2147483647
+	s = (s * 16807) % 2147483647
+	return Order[(s % #Order) + 1]
 end
 
 return table.freeze({

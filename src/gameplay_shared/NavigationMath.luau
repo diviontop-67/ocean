@@ -69,6 +69,21 @@ function NavigationMath.chartToWorld(chartPos: Vector2, bounds: { [string]: numb
 	)
 end
 
+function NavigationMath.shouldShowMarker(visibility: string?, discovered: boolean?, sighted: boolean?): boolean
+	local mode = tostring(visibility or "Always")
+	if mode == "Always" then
+		return true
+	end
+	if mode == "AfterSighting" then
+		return discovered == true or sighted == true
+	end
+	if mode == "AfterDiscovery" then
+		return discovered == true
+	end
+	-- Unknown/future visibility modes default to the safe visible contract.
+	return true
+end
+
 function NavigationMath.signedDistancePct(position: Vector3, bounds: { [string]: number }): Vector2
 	local p = NavigationMath.worldToChart(position, bounds)
 	return Vector2.new(p.X * 2 - 1, p.Y * 2 - 1)

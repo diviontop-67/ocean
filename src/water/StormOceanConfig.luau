@@ -2,10 +2,9 @@
 --[[
 StormOceanConfig - configuration for the intense stylized storm ocean.
 
-Visual target: intense Gerstner storm swells whose surface carries the clean
-turquoise/cyan pool-caustic palette from the user's reference, with strong
-directional lighting, deep trough contrast, cyan crest glow, restrained white
-caps and a slowly scrolling caustic highlight network on the near LOD.
+Visual target: cold North Atlantic storm ocean — dark blue-black troughs,
+desaturated slate-blue wave faces, steel-slate lit shoulders, cold silver
+specular highlights, irregular breaking crests and off-white localized foam.
 ]]
 
 export type LodSpec = {
@@ -213,11 +212,12 @@ local StormOceanConfig = {
 			u0 = 0,
 		},
 		-- Directions: every component angle = WindDirection (+Z, pi/2) +
-		-- DirectionOffsetDeg, with offsets clamped to +/-25 deg so all wave
-		-- energy propagates toward +Z (into the player / oncoming sea) and none
-		-- sweeps sideways or backward.  Offsets still differ per component so
-		-- cross-swell roll and phase variety are preserved; spreadS stays 0
-		-- because this bank is explicit (no random directional sampling).
+		-- DirectionOffsetDeg.  Long swell stays within +5..+13 deg of the
+		-- dominant heading; wind sea and short chop stay within +/-14 deg;
+		-- the two cross-swell components are deliberately angled -36/+32 deg
+		-- with smaller effective layer energy so the sea is not a single train
+		-- of parallel ridges while still propagating broadly downwind (+Z).
+		-- spreadS stays 0 because this bank is explicit (no random sampling).
 		-- Stable deliberate component bank.  NominalAmplitude is the reference
 		-- amplitude before the VeryRough layer multipliers; StormWaveSet rescales
 		-- each preset so the calibrated VeryRough spectrum matches targetHs.
@@ -304,9 +304,10 @@ local StormOceanConfig = {
 	MaxFoamOpacity = 0.80,
 
 	-- PBR surface-detail stack on the dynamic Near mesh (SurfaceAppearance template):
-	--   ColorMap     = StormOcean_DetailV4 (subtle wind-ripple brush lines, no foam flecks)
-	--   NormalMap    = StormOcean_NormalV4  (restrained seamless ripple normal)
-	--   RoughnessMap = StormOcean_RoughnessV4 (rough dielectric storm water, no hot mirror)
+	--   ColorMap     = StormOcean_DetailV3 (subtle low-contrast wind-ripple streaks, no foam flecks)
+	--   NormalMap    = StormOcean_NormalV6 (restrained elongated ripple RNM normal)
+	--   RoughnessMap = StormOcean_RoughnessV6 (mostly rough dielectric water, small wet highlights)
+	-- MetalnessMap stays empty (non-metal water).
 	-- UVs are world-space and scrolled slowly with elapsed animation time.
 	CausticOverlay = {
 		Enabled = true,
@@ -327,7 +328,7 @@ local StormOceanConfig = {
 	-- Optional defaults for the client lighting tune / debug.
 	LightingHint = {
 		Brightness = 1.68,
-		EnvironmentSpecularScale = 0.58,
+		EnvironmentSpecularScale = 0.50,
 		EnvironmentDiffuseScale = 0.28,
 		ColorCorrectionBrightness = 0.01,
 		ColorCorrectionContrast = 0.16,

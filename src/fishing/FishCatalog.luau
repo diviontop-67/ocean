@@ -55,6 +55,16 @@ local TIME_MODIFIERS = {
 	Night = { Anglerfish = 1.4, Ling = 1.25 },
 }
 
+-- FishShoal ambient event: an unusual gathering near the surface shifts the
+-- mix toward deeper/rarer species without removing common fish entirely.
+local SHOAL_MODIFIERS = {
+	Herring = 0.9,
+	Mackerel = 1.2,
+	Cod = 1.3,
+	Ling = 1.45,
+	Anglerfish = 1.55,
+}
+
 -- Ordered list is the deterministic roll order (pairs is never relied on).
 local SPECIES_ORDER = { "Herring", "Mackerel", "Cod", "Ling", "Anglerfish" }
 
@@ -323,6 +333,9 @@ function FishCatalog.speciesWeight(speciesOrKey, zone, depth, baitKey, opts)
 		local timeTable = TIME_MODIFIERS[opts.TimeOfDay]
 		if timeTable ~= nil and timeTable[species.Key] ~= nil then
 			weight *= timeTable[species.Key]
+		end
+		if opts.FishShoal == true and SHOAL_MODIFIERS[species.Key] ~= nil then
+			weight *= SHOAL_MODIFIERS[species.Key]
 		end
 	end
 	if weight < 0 or not isFiniteNumber(weight) then

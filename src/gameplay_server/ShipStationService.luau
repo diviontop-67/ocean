@@ -248,6 +248,11 @@ function ShipStationService:HandleAction(player: Player, stationId: string, acti
 	perPlayer[stationId] = now
 
 	if stationId == "Helm" then
+		if self.Ctx.Tutorial ~= nil then
+			pcall(function()
+				self.Ctx.Tutorial:Show(player, "Helm")
+			end)
+		end
 		self:_fireResult(player, stationId, true, "Take the wheel to steer.")
 		return true
 	end
@@ -265,6 +270,9 @@ function ShipStationService:HandleAction(player: Player, stationId: string, acti
 		end
 		local nextTrim = math.clamp(current + delta, -1, 1)
 		root:SetAttribute("StationSailTrim", nextTrim)
+		if self.Ctx.AudioEvent ~= nil then
+			pcall(self.Ctx.AudioEvent, "Ship.Sail.Trim")
+		end
 		if self.Ctx.Tutorial ~= nil then
 			pcall(function()
 				self.Ctx.Tutorial:Show(player, "SailTrim")
@@ -304,9 +312,12 @@ function ShipStationService:HandleAction(player: Player, stationId: string, acti
 		if damage == nil then
 			return false
 		end
-		local zone = damage:RepairWorstLeak(0.4)
+		local side = if stationId == "RepairPointPort" then "Port" elseif stationId == "RepairPointStarboard" then "Starboard" else nil
+		local zone = if type(damage.RepairWorstLeakForSide) == "function" and side ~= nil
+			then damage:RepairWorstLeakForSide(side, 0.4)
+			else damage:RepairWorstLeak(0.4)
 		if zone == nil then
-			self:_fireResult(player, stationId, false, "No active leaks.")
+			self:_fireResult(player, stationId, false, if side ~= nil then "No active leaks on this side." else "No active leaks.")
 			return false
 		end
 		self:_fireResult(player, stationId, true, "Patched leak at " .. tostring(zone) .. ".", { ZoneId = zone })

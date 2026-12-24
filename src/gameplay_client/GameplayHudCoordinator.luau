@@ -48,12 +48,8 @@ function Coordinator:set(name: string, enabled: boolean): ()
 	self.active[name] = nextValue
 	self.version += 1
 	local state = self:getState()
-	local conns = {}
 	for _, callback in ipairs(self.listeners) do
-		local ok, res = pcall(callback, state)
-		if ok and type(res) == "function" then
-			table.insert(conns, res)
-		end
+		pcall(callback, state)
 	end
 	-- Publish compact state for decoupled scripts (ShipHud/FishingClient fallback).
 	pcall(function()

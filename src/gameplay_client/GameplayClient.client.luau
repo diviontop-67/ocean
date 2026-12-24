@@ -87,6 +87,8 @@ local shared = {
 	StationCatalog = safeRequire(sharedFolder, "StationCatalog"),
 	CrewSignalCatalog = safeRequire(sharedFolder, "CrewSignalCatalog"),
 	TutorialCatalog = safeRequire(sharedFolder, "TutorialCatalog"),
+	RefitCatalog = safeRequire(sharedFolder, "RefitCatalog"),
+	RefitRules = safeRequire(sharedFolder, "RefitRules"),
 }
 local CoordinatorModule = safeRequire(clientFolder, "GameplayHudCoordinator")
 local OverlayModule = safeRequire(clientFolder, "GameplayOverlay")
@@ -115,7 +117,14 @@ for key, remoteName in pairs(names) do
 end
 
 local overlay = OverlayModule.new(player, playerGui, remotes, coordinator, shared)
-local navigation = NavigationModule ~= nil and NavigationModule.new(overlay.Gui, player, coordinator, shared) or nil
+local navigation = NavigationModule ~= nil and NavigationModule.new(overlay.Gui, player, coordinator, shared, function(placeId: string): boolean
+	local profile = overlay.State ~= nil and overlay.State.Profile or nil
+	if type(profile) ~= "table" or type(profile.Atlas) ~= "table" then
+		return false
+	end
+	local places = profile.Atlas.DiscoveredPlaces
+	return type(places) == "table" and places[placeId] == true
+end) or nil
 if navigation ~= nil then
 	overlay.Hooks.OpenChart = function()
 		navigation:Toggle()

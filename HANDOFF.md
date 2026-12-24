@@ -1,8 +1,8 @@
 # HANDOFF — TEMPEST TIDE (Roblox storm ocean)
 
-_Last updated: 2026-12-24. GitHub repo: **https://github.com/diviontop-67/ocean.git** (branch `main`; initial import pushed as commit `4e032cf`). Studio place saved to Roblox **version 228** (place `98704929584390`, universe `10791409101`, Studio place name `Ocean in progress`)._
+_Last updated: 2026-12-24 (final visual/gameplay verification pass). GitHub repo: **https://github.com/diviontop-67/ocean.git** (branch `main`; initial import pushed as commit `4e032cf`). Studio place saved to Roblox **version 235** (place `98704929584390`, universe `10791409101`, Studio place name `Ocean in progress`)._
 
-> **2026-12-24 addendum — read this first.** Sections 1–12 below are retained from the 2026-12-23 baseline; where they conflict with this addendum, the addendum is newer. See also `docs/GAMEPLAY_SYSTEMS.md`.
+> **2026-12-24 addendum — read this first.** Sections 0.A–0.B and `docs/GAMEPLAY_SYSTEMS.md` / `docs/VISUAL_OVERHAUL_REPORT.md` supersede the 2026-12-23 baseline below. Sections 1–12 are retained from the 2026-12-23 baseline; where they conflict with the 2026-12-24 addenda, the addenda are newer.
 
 ### 0.A 2026-12-24 verified additions (place v228)
 
@@ -40,6 +40,31 @@ _Last updated: 2026-12-24. GitHub repo: **https://github.com/diviontop-67/ocean.
 - No physical mobile device test; responsive rules were verified only at the Studio 1274×406 short/wide window (compact logic now width-based).
 - Studio place v228 saved; source/docs/tests/screenshot committed and pushed to `origin main` after this save. `dbg` wake texture warning for `rbxassetid://134499178161727` appeared in console ("No asset content representation found") while a wake still rendered from cached/fallback; verify asset in published place.
 - The gameplay roadmap is launch-scope greybox/proxy systems, not final art/audio polish; existing ship features beyond this addendum remain as previously implemented in repo.
+
+### 0.B 2026-12-24 final visual/gameplay pass (place v235)
+
+**Visual overhaul (`visuals.txt` implementation)**
+- Single wake owner enforced: `StormOceanClient` no longer starts legacy `StormBoatVfx` (`ENABLE_LEGACY_BOAT_VFX=false`); `ShipWakeController` owns 10 pooled alpha-textured `FoamLaceV4` wake patches + bow/stern/side spray. Runtime: `ShipWakeSingleOwner=true`, `BoatVfx=false`, `StormBoatVfx` folder absent, `ShipWakeVfx` 14 children; screenshot `assets/final/final_gameplay_wake_single_2026-12-24.png`.
+- Sky flash fix: `StormWeather.ensureActiveSky()` re-adopts the live `Lighting` Sky after `WorldRevealClient` replaces it, so lightning swaps now hit `ActiveTempestSky`. Forced `RareNearbyStrike` verified `SkyboxBk` base `133961409066263` → flash `115233124673754` → base; base/flash V6 faces wired, `SkyboxOnly=true`, `StormCloudCards=0`, `StormHeroClouds=0`, Terrain Clouds off.
+- Ocean/waves: 28 desktop / 24 mobile cells kept after Studio 24-vs-28 measurement (spacing 10.21 vs 8.70; NearMs 8.96 vs 8.7–11.6; no consistent penalty; 32/26 not tested); 10-component wave bank with cross-swell; cold palette + live Blinn specular; `OceanDebugGridCells/Specular/ColorCorrection` debug switches. Foam tuned `birthScore=0.50`, `holdScore=0.36`, spawn 3.0/1.7; sampled active patches 0–1, total 10–18, `CrestSpray=true`.
+- HUD: `ShipHud` fixed invalid `LastInputType` property (`GetLastInputType`), `ShipHudHelmActive` published on start/no-op updates; `InputActionSystemActive=true`, `InputActionTouchBindings=0`. Contextual fishing hint now only within ≤14 studs of rail/shore and hidden on helm/modal. Tutorial cue relocates to a left side slot beside centered modals (verified beside chart and debrief). Debrief adds next-refit availability, leak-location breach toast, and no longer overlaps modal text.
+- Sky direction captures `assets/final/final_sky_*.png`; overall report/limits in `docs/VISUAL_OVERHAUL_REPORT.md`. Residual: straight-up V6 cubemap face-edge banding, sparse active crest-foam patches, no physical mobile/low-tier or per-map A/B capture.
+
+**Gameplay correctness fixes**
+- Ship world bounds wired from `ShipConfig.Bounds` into `ShipOwnershipController` (`-950..750`, `-650..950`), recovery turns runaway ship inward; runtime verified heading south at boundary recovered to heading north (`look.Z=+1`, velZ+14).
+- Docked moored hold: `TT_Moored` set in `Debrief/RescuedAfterShipLoss/Closed`, cleared on `TunnelPreparation/Departing/ActiveVoyage/MonsterEncounter/ReturningToTunnel`; `ShipSailingController` zeroes propulsion and holds hull; `AnchorService` keeps Deployed while moored. Verified 6 s Debrief drift `vel=0.3`; Continue Closed keeps ship at dock; hull100/bilge0.
+- `ShipClient` deck-riding clamp disabled while `TT_Moored=true`, allowing crew to walk off the ship to the tunnel refit counter; verified refit prompt (`Ship Refit Counter`, `OPEN REFITS`, `NEXT VOYAGE`) and panel open via real clicks.
+- Refit server transaction verified via remotes: Marks 187→87, rank2, `Refit_HullLevel=1` on ship + profile; Next Voyage UI button starts new GUID session in open water with Marks/refit preserved and `TT_Moored=false`.
+- Monster guarantee verified: reaching return zone with no spawn forces `AbyssalSerpent` `MonsterEncounter/Approaching`; DrivenOff/Escaped and ship-loss/debrief paths settle. Monster visuals/attack style/leak zones derived per species; solo scales telegraph/vulnerability/damage.
+- Crew ping verified with real UI open+click in validated runtime (`VoyageRuntimeMode=Game` + active phase): `QA_CrewSignalsSent=1`, event marker shown.
+- Hardening: `PlayerDataService` serializes saves, renews lease, retries release save if revision changed mid-write; per-session cleanup closures no-op if a new session has already started (prevents stale delayed cleanup wiping a fresh voyage); state-request throttle entries cleared on player removal; `SessionCleanup`/compact-bounds tests added.
+- Full Lune suite passes: 16/16 files (`test_gameplay_rules` 219, `test_ship_physics` 141, fishing 1730 assertions, all wave/immersion/front/underwater/tunnel/lobby tests pass); compile check 164 files, 0 failed.
+
+**Screenshots (all under `assets/final/`)**
+`final_gameplay_wake_single_2026-12-24.png`, `final_sky_forward/left/right/back/up_2026-12-24.png`, `final_sky_right_lightning_2026-12-24.png`, `final_chart_modal_cue_2026-12-24.png`, `final_debrief_returned_2026-12-24.png`, `final_refit_prompt_2026-12-24.png`, `final_refit_panel_2026-12-24.png`.
+
+**Still unverified / limits**
+- Published 2/4-player reserved-server/lobby flow, live DataStore, physical mobile/tablet/portrait devices, low graphics tier profiling, per-map albedo/normal/roughness A/B; Studio FPS 13–17 at 1274×406 high tier (NearMs 8.7–11.6, ShadeMs 4.4–5.4). Straight-up V6 sky shows subtle cube-edge banding. `rbxassetid://134499178161727` logs a content-representation warning in Studio while textured wake/foam still render; re-upload/verify in published place.
 
 This file is the single source of truth for continuing the project in a new chat. Read it fully first, then read the referenced docs/specs.
 

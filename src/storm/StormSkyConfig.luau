@@ -128,12 +128,10 @@ local StormSkyConfig: StormSkyConfigShape = {
 	-- the six base faces and swapped to matching flash faces during lightning.
 	-- No cloud cards, no 3D hero cloud meshes, no native Terrain Clouds.
 	SkyboxOnly = true,
-	-- Plain gradient StormGrey skybox (sides/up/down) from _asset_ids.json:
+	-- Title/cave-reveal sky remains the separate plain gradient StormGrey set
+	-- owned by MenuStormVfx / MenuSceneConfig:
 	-- sides (Rt/Lf/Bk/Ft) = StormGrey_skySide 88441351756671,
 	-- Up = StormGrey_skyUp 80154768900085, Dn = StormGrey_skyDown 130165588077738.
-	-- Base and flash use the SAME plain gradient faces (no skybox cloud images
-	-- or swap that reads as a painted cloud picture); lightning flashes through
-	-- Lighting + CloudCards + beams. Title menu uses the same set.
 	SkyFacesTitle = {
 		base = {
 			Rt = "rbxassetid://88441351756671",

@@ -32,7 +32,8 @@ end
 
 function AnchorService:_publish()
 	local root = self.Ctx.ServiceUtil ~= nil and self.Ctx.ServiceUtil.getShipRoot() or nil
-	local holdActive = self.Phase == "Deployed"
+	local moored = root ~= nil and root:GetAttribute("TT_Moored") == true
+	local holdActive = self.Phase == "Deployed" or (moored and self.Phase == "Dragging")
 	if root ~= nil then
 		pcall(function()
 			root:SetAttribute("TT_AnchorDeployed", self.Phase == "Deployed" or self.Phase == "Dragging")
@@ -106,11 +107,17 @@ function AnchorService:RequestToggle(player: Player?): (boolean, string)
 		self.Phase = "Lowering"
 		self.PhaseEndsAt = os.clock() + 2.0
 		self:_publish()
+		if self.Ctx.AudioEvent ~= nil then
+			pcall(self.Ctx.AudioEvent, "Ship.Anchor.Lower")
+		end
 		return true, "Lowering"
 	elseif self.Phase == "Deployed" or self.Phase == "Dragging" then
 		self.Phase = "Raising"
 		self.PhaseEndsAt = os.clock() + 1.5
 		self:_publish()
+		if self.Ctx.AudioEvent ~= nil then
+			pcall(self.Ctx.AudioEvent, "Ship.Anchor.Raise")
+		end
 		return true, "Raising"
 	end
 	return false, "Busy"
@@ -139,6 +146,14 @@ function AnchorService:Step()
 			self:_publish()
 		end
 	elseif self.Phase == "Deployed" or self.Phase == "Dragging" then
+		local root = self.Ctx.ServiceUtil ~= nil and self.Ctx.ServiceUtil.getShipRoot() or nil
+		if root ~= nil and root:GetAttribute("TT_Moored") == true then
+			if self.Phase ~= "Deployed" then
+				self.Phase = "Deployed"
+				self:_publish()
+			end
+			return
+		end
 		local storm = self._isStorm(self)
 		if storm and self.Phase ~= "Dragging" then
 			self.Phase = "Dragging"
@@ -166,6 +181,10 @@ function AnchorService:Start()
 				return
 			end
 			pcall(function()
+				local phase = self.Ctx.Voyage ~= nil and self.Ctx.Voyage.Phase or "AwaitingValidatedPlayers"
+				if phase ~= "ActiveVoyage" and phase ~= "MonsterEncounter" then
+					return
+				end
 				if self.Ctx.Stations ~= nil and type(self.Ctx.Stations.IsNearStation) == "function" and not self.Ctx.Stations:IsNearStation(player, "AnchorWindlass") then
 					return
 				end

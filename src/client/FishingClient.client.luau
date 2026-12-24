@@ -676,6 +676,24 @@ local touchRoot = new("Frame", {
 	BackgroundTransparency = 1,
 	Visible = touchEnabled,
 }, gui)
+
+-- Forward declarations: touch controls are defined before the fishable-point
+-- predicate in this module.
+local isNearFishablePoint: () -> boolean = function()
+	return false
+end
+
+local function isShipHelmActive(): boolean
+	local pg = player:FindFirstChildOfClass("PlayerGui")
+	local shipGui = pg and pg:FindFirstChild("ShipHudGui")
+	if shipGui ~= nil then
+		local active = shipGui:GetAttribute("ShipHudHelmActive")
+		if type(active) == "boolean" then
+			return active
+		end
+	end
+	return false
+end
 local touchScale = new("UIScale", { Scale = 1 }, touchRoot)
 
 local function makeTouchButton(name, text, pos, size)
@@ -760,10 +778,21 @@ end)
 local function updateTouchControls()
 	if not touchEnabled then
 		touchRoot.Visible = false
+		gui:SetAttribute("FishingTouchControlsVisible", false)
 		return
 	end
-	touchRoot.Visible = true
 	local state = session and session.state or "Idle"
+	local cstate = coordinator ~= nil and coordinator:getState() or {}
+	local modalOpen = cstate.ModalOpen == true or cstate.Creel == true or cstate.Chart == true
+		or cstate.Debrief == true or cstate.CookingPanel == true or cstate.RefitPanel == true
+		or cstate.PingWheel == true or cstate.CatchCard == true
+	local near = session ~= nil or isNearFishablePoint()
+	local visible = near and not modalOpen and not isShipHelmActive()
+	touchRoot.Visible = visible
+	gui:SetAttribute("FishingTouchControlsVisible", visible)
+	if not visible then
+		return
+	end
 	if state == "Idle" then
 		btnPrimary.Text = "CAST"
 	elseif state == "BiteWindow" then
@@ -1022,7 +1051,7 @@ end
 -- ---------------------------------------------------------------------------
 -- Session cleanup + state transitions
 -- ---------------------------------------------------------------------------
-local function isNearFishablePoint(): boolean
+isNearFishablePoint = function(): boolean
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	if root == nil or not root:IsA("BasePart") then
@@ -1034,7 +1063,8 @@ local function isNearFishablePoint(): boolean
 			local stType = inst:GetAttribute("StationType")
 			local stId = inst:GetAttribute("StationId")
 			if stType == "Fishing" or stId == "FishingRail" then
-				if (pos - inst.Position).Magnitude <= 22 then
+				local maxUse = tonumber(inst:GetAttribute("MaxUseDistance")) or 14
+				if (pos - inst.Position).Magnitude <= math.min(maxUse, 14) then
 					return true
 				end
 			end
@@ -1043,7 +1073,7 @@ local function isNearFishablePoint(): boolean
 	-- Shore fishing near the launch island (compact map fallback).
 	local islandCenter = Vector3.new(30, 0, -26)
 	local flatDist = Vector3.new(pos.X - islandCenter.X, 0, pos.Z - islandCenter.Z).Magnitude
-	return flatDist <= 48
+	return flatDist <= 32
 end
 
 local function refreshIdleHintVisibility()
@@ -1056,10 +1086,12 @@ local function refreshIdleHintVisibility()
 		and inVoyage
 		and not menuActive
 		and isNearFishablePoint()
+		and not isShipHelmActive()
 		and state.HideIdleHint ~= true
 		and state.ModalOpen ~= true
 	idleHint.Visible = visible
 	gui:SetAttribute("FishingIdleHintVisible", visible)
+	updateTouchControls()
 	if coordinator ~= nil then
 		-- Avoid recursive state churn: only update our own hint priority if changed.
 		local current = coordinator:get("IdleFishingHint")

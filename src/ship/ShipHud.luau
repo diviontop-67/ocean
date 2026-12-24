@@ -80,6 +80,8 @@ local STATE_HINTS = {
 }
 local WALK_HINT_DESKTOP = "Walk the deck · press F at the wheel to take the helm"
 local WALK_HINT_MOBILE = "Walk the deck · tap the wheel prompt to take the helm"
+local HELM_HINT_KEYBOARD = "W/S throttle · A/D rudder · Q/E sails · Space brake · X leave helm"
+local HELM_HINT_GAMEPAD = "RT/LT throttle · D-pad steer/trim · B brake · X leave helm"
 
 local function resolveConfig(opts)
 	if opts and opts.config ~= nil then
@@ -559,7 +561,7 @@ function ShipHud:start()
 	strip.Name = "Strip"
 	strip.AnchorPoint = Vector2.new(0.5, 1)
 	strip.Position = UDim2.new(0.5, 0, 1, if mobile then -8 else -12)
-	strip.Size = UDim2.new(0, if mobile then 196 else 556, 0, if mobile then 54 else 90)
+	strip.Size = UDim2.new(0, if mobile then 196 else 556, 0, if mobile then 54 else 88)
 	strip.BackgroundColor3 = PALETTE.DarkWood
 	strip.BackgroundTransparency = if reduced then 0.04 else 0.12
 	strip.BorderSizePixel = 0
@@ -639,6 +641,14 @@ function ShipHud:start()
 	table.insert(conns, UserInputService.WindowFocusReleased:Connect(function()
 		self:_releaseAllTouch()
 	end))
+	local okInputSignal, inputConn = pcall(function()
+		return UserInputService.LastInputTypeChanged:Connect(function()
+			self:_refreshHint()
+		end)
+	end)
+	if okInputSignal and inputConn ~= nil then
+		table.insert(conns, inputConn)
+	end
 	self.inputConns = conns
 
 	-- Initial QA attributes.
@@ -654,6 +664,7 @@ function ShipHud:start()
 	gui:SetAttribute("ShipHudWindSpeed", 0)
 	gui:SetAttribute("ShipHudWindAngle", 0)
 	gui:SetAttribute("ShipHudTouchControls", self.showTouchControls == true)
+	gui:SetAttribute("ShipHudHelmActive", self.helmActive == true)
 
 	self:setState(self.state)
 
@@ -749,6 +760,18 @@ function ShipHud:setState(state)
 	end
 end
 
+function ShipHud:_helmControlHint(): string
+	local last = UserInputService:GetLastInputType()
+	if last == Enum.UserInputType.Gamepad1 or last == Enum.UserInputType.Gamepad2
+		or last == Enum.UserInputType.Gamepad3 or last == Enum.UserInputType.Gamepad4 then
+		return HELM_HINT_GAMEPAD
+	end
+	if last == Enum.UserInputType.Touch then
+		return "Use on-screen throttle, rudder, trim and brake"
+	end
+	return HELM_HINT_KEYBOARD
+end
+
 function ShipHud:_refreshHint()
 	local hint = self.hintLabel
 	if hint == nil then
@@ -756,7 +779,7 @@ function ShipHud:_refreshHint()
 	end
 	if self.state == "NormalSailing" then
 		if self.helmActive then
-			hint.Text = STATE_HINTS.NormalSailing
+			hint.Text = self:_helmControlHint()
 		else
 			hint.Text = if self.mobile then WALK_HINT_MOBILE else WALK_HINT_DESKTOP
 		end
@@ -805,7 +828,7 @@ function ShipHud:_applyHelmVisibility()
 				self.stripScale.Scale = 0.78
 			end
 		else
-			self.strip.Size = UDim2.new(0, 556, 0, 90)
+			self.strip.Size = UDim2.new(0, 556, 0, 88)
 			if self.stripScale ~= nil then
 				self.stripScale.Scale = 0.82
 			end
@@ -832,6 +855,9 @@ end
 -- hidden controls never intercept touch camera drags.
 function ShipHud:setHelmActive(active)
 	active = active == true
+	if self.gui ~= nil then
+		self.gui:SetAttribute("ShipHudHelmActive", active)
+	end
 	if self.helmActive == active then
 		return
 	end
@@ -841,9 +867,6 @@ function ShipHud:setHelmActive(active)
 	end
 	self:_applyHelmVisibility()
 	self:_refreshHint()
-	if self.gui ~= nil then
-		self.gui:SetAttribute("ShipHudHelmActive", active)
-	end
 end
 
 function ShipHud:update(data)

@@ -251,6 +251,25 @@ local EVENT_MAP = {
 	SternWater = { "SternWake" },
 	Sail = { "Rigging" },
 	SailRigging = { "Rigging" },
+	-- Semantic gameplay events routed to existing owned ship/water one-shots.
+	["Monster.Clue"] = { "WaveImpact" },
+	["Monster.Reveal"] = { "WaveImpact", "BowSplash" },
+	["Monster.Attack"] = { "WaveImpact", "Creak" },
+	["Monster.Retreat"] = { "HullWash" },
+	["Ship.Anchor.Lower"] = { "Creak" },
+	["Ship.Anchor.Raise"] = { "Creak", "Rigging" },
+	["Ship.Sail.Trim"] = { "SailRigging" },
+	["Ship.Repair"] = { "Creak" },
+	["Ship.BilgePump"] = { "BowWake" },
+	["Ship.Hull.Leak"] = { "Creak" },
+	["Monster.Hull.Leak"] = { "Creak" },
+	["Fishing.Catch"] = { "BowWake" },
+	kraken_clue = { "WaveImpact" },
+	serpent_clue = { "WaveImpact" },
+	kraken_reveal = { "WaveImpact", "BowSplash" },
+	serpent_reveal = { "WaveImpact", "HullWash" },
+	kraken_attack = { "WaveImpact", "Creak" },
+	serpent_attack = { "BowWake", "WaveImpact" },
 }
 
 local NAME_COOLDOWNS = {

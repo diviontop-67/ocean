@@ -15,7 +15,68 @@ function ProgressionService.new(ctx: any)
 	self.Ctx = ctx
 	self.ProgressionConfig = ctx.ProgressionConfig
 	self.Remotes = ctx.Remotes
+	self.VoyageDiscoveries = {}
 	return self
+end
+
+function ProgressionService:_rankFor(xp: number): number
+	local schema = self.Ctx and self.Ctx.ProfileSchema
+	if schema ~= nil and type(schema.GetRank) == "function" then
+		return schema.GetRank(xp)
+	end
+	local thresholds = (self.ProgressionConfig and self.ProgressionConfig.XPThresholds) or { 0, 100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700 }
+	local rank = 1
+	for i, t in ipairs(thresholds) do
+		if xp >= t then
+			rank = i
+		else
+			break
+		end
+	end
+	return rank
+end
+
+function ProgressionService:ResetVoyageTracking(sessionId: string?)
+	self.VoyageDiscoveries = {}
+	if type(sessionId) == "string" and sessionId ~= "" then
+		self.VoyageDiscoveries[sessionId] = { Places = {}, Fish = {}, Monsters = {} }
+	end
+end
+
+function ProgressionService:_recordDiscovery(kind: string, id: string)
+	local sessionId = self.Ctx.Voyage ~= nil and self.Ctx.Voyage.SessionId or nil
+	if type(sessionId) ~= "string" or type(kind) ~= "string" or type(id) ~= "string" then
+		return
+	end
+	local record = self.VoyageDiscoveries[sessionId]
+	if record == nil then
+		record = { Places = {}, Fish = {}, Monsters = {} }
+		self.VoyageDiscoveries[sessionId] = record
+	end
+	local bucket = record[kind]
+	if type(bucket) ~= "table" then
+		bucket = {}
+		record[kind] = bucket
+	end
+	for _, existing in ipairs(bucket) do
+		if existing == id then
+			return
+		end
+	end
+	table.insert(bucket, id)
+end
+
+function ProgressionService:GetVoyageDiscoveries(sessionId: string?): any
+	local sid = sessionId or (self.Ctx.Voyage ~= nil and self.Ctx.Voyage.SessionId or nil)
+	local record = sid ~= nil and self.VoyageDiscoveries[sid] or nil
+	if record == nil then
+		return { Places = {}, Fish = {}, Monsters = {} }
+	end
+	return {
+		Places = table.clone(record.Places or {}),
+		Fish = table.clone(record.Fish or {}),
+		Monsters = table.clone(record.Monsters or {}),
+	}
 end
 
 function ProgressionService:_emit(player: Player, profile: any)
@@ -155,6 +216,7 @@ function ProgressionService:AwardDiscovery(player: Player, placeId: string, xp: 
 		if profile ~= nil then
 			self:_emit(player, profile)
 		end
+		self:_recordDiscovery("Places", placeId)
 		if self.Ctx.Analytics ~= nil then
 			self.Ctx.Analytics.Log(player, "POIDiscovered", 1)
 			self.Ctx.Analytics.LogFunnel(player, "FirstDiscovery")
@@ -172,10 +234,13 @@ function ProgressionService:RecordFishDiscovery(player: Player, speciesId: strin
 		return false
 	end
 	local firstTime = false
+	local firstCatchEver = false
 	local rewards = (self.ProgressionConfig and self.ProgressionConfig.Rewards) or {}
 	local ok = adapter:Mutate(player, function(profile)
 		profile.Atlas = type(profile.Atlas) == "table" and profile.Atlas or {}
 		profile.Atlas.DiscoveredFish = type(profile.Atlas.DiscoveredFish) == "table" and profile.Atlas.DiscoveredFish or {}
+		profile.LifetimeStats = type(profile.LifetimeStats) == "table" and profile.LifetimeStats or {}
+		firstCatchEver = (tonumber(profile.LifetimeStats.FishCaught) or 0) == 0
 		local existing = profile.Atlas.DiscoveredFish[speciesId]
 		if existing == nil then
 			profile.Atlas.DiscoveredFish[speciesId] = true
@@ -183,20 +248,25 @@ function ProgressionService:RecordFishDiscovery(player: Player, speciesId: strin
 			local current = math.max(0, math.floor(tonumber(profile.CaptainXP or profile.RankXP) or 0))
 			profile.CaptainXP = current + (rewards.FirstFishSpeciesXP or 10)
 			profile.RankXP = profile.CaptainXP
+			profile.CaptainRank = self:_rankFor(profile.CaptainXP)
 		elseif type(existing) == "table" then
 			existing.Count = (tonumber(existing.Count) or 0) + 1
 		end
-		profile.LifetimeStats = type(profile.LifetimeStats) == "table" and profile.LifetimeStats or {}
 		profile.LifetimeStats.FishCaught = math.max(0, math.floor(tonumber(profile.LifetimeStats.FishCaught) or 0)) + 1
-		return profile, { FirstTime = firstTime, SpeciesId = speciesId }
+		return profile, { FirstTime = firstTime, SpeciesId = speciesId, FirstCatch = firstCatchEver }
 	end)
-	if ok and firstTime then
+	if ok then
 		local profile = adapter:Get(player)
 		if profile ~= nil then
 			self:_emit(player, profile)
 		end
-		if self.Ctx.Analytics ~= nil then
+		if firstTime then
+			self:_recordDiscovery("Fish", speciesId)
+		end
+		if firstCatchEver and self.Ctx.Analytics ~= nil then
 			self.Ctx.Analytics.Log(player, "FirstFishCaught", 1)
+		elseif self.Ctx.Analytics ~= nil and type(self.Ctx.Analytics.Increment) == "function" then
+			self.Ctx.Analytics.Increment("QA_FishCaught", 1)
 		end
 	end
 	return ok and firstTime
@@ -211,13 +281,16 @@ function ProgressionService:MarkFishCooked(player: Player): boolean
 		return false
 	end
 	local rewards = (self.ProgressionConfig and self.ProgressionConfig.Rewards) or {}
+	local firstCookEver = false
 	local ok = adapter:Mutate(player, function(profile)
 		local current = math.max(0, math.floor(tonumber(profile.CaptainXP or profile.RankXP) or 0))
 		profile.CaptainXP = current + (rewards.FishCookedXP or 5)
 		profile.RankXP = profile.CaptainXP
+		profile.CaptainRank = self:_rankFor(profile.CaptainXP)
 		profile.LifetimeStats = type(profile.LifetimeStats) == "table" and profile.LifetimeStats or {}
+		firstCookEver = (tonumber(profile.LifetimeStats.FishCooked) or 0) == 0
 		profile.LifetimeStats.FishCooked = math.max(0, math.floor(tonumber(profile.LifetimeStats.FishCooked) or 0)) + 1
-		return profile, { CaptainXP = profile.CaptainXP }
+		return profile, { CaptainXP = profile.CaptainXP, FirstCook = firstCookEver }
 	end)
 	if ok then
 		local profile = adapter:Get(player)
@@ -225,7 +298,11 @@ function ProgressionService:MarkFishCooked(player: Player): boolean
 			self:_emit(player, profile)
 		end
 		if self.Ctx.Analytics ~= nil then
-			self.Ctx.Analytics.Log(player, "FirstFishCooked", 1)
+			if firstCookEver then
+				self.Ctx.Analytics.Log(player, "FirstFishCooked", 1)
+			elseif type(self.Ctx.Analytics.Increment) == "function" then
+				self.Ctx.Analytics.Increment("QA_FishCooked", 1)
+			end
 		end
 	end
 	return ok
@@ -242,6 +319,7 @@ function ProgressionService:AwardMonsterOutcome(player: Player, monsterId: strin
 	local monsterCatalog = self.Ctx.MonsterCatalog
 	local spec = if monsterCatalog ~= nil and monsterCatalog.Get ~= nil then monsterCatalog.Get(monsterId) else nil
 	local rewardSpec = rewards or (spec and spec.Rewards and spec.Rewards[outcome]) or { Marks = 0, CaptainXP = 0 }
+	local firstSeen = false
 	local ok = adapter:Mutate(player, function(profile)
 		profile.Bestiary = type(profile.Bestiary) == "table" and profile.Bestiary or {}
 		local entry = profile.Bestiary[monsterId]
@@ -249,6 +327,7 @@ function ProgressionService:AwardMonsterOutcome(player: Player, monsterId: strin
 			entry = { Seen = false, Encounters = 0, Wins = 0, Escaped = 0, DrivenOff = 0, Defeated = 0 }
 			profile.Bestiary[monsterId] = entry
 		end
+		firstSeen = entry.Seen ~= true
 		entry.Seen = true
 		entry.Encounters = math.max(0, math.floor(tonumber(entry.Encounters) or 0)) + 1
 		profile.Atlas = type(profile.Atlas) == "table" and profile.Atlas or {}
@@ -286,6 +365,9 @@ function ProgressionService:AwardMonsterOutcome(player: Player, monsterId: strin
 		local profile = adapter:Get(player)
 		if profile ~= nil then
 			self:_emit(player, profile)
+		end
+		if firstSeen then
+			self:_recordDiscovery("Monsters", monsterId)
 		end
 	end
 	return ok

@@ -2,12 +2,15 @@
 --[[
 ShipWakeController - pooled client-side bow/stern wake VFX.
 
-Pool: 10 wake quads + 2 foam mounds (with splash ParticleEmitters) + 2 hull
-side-spray strips (with pooled splash emitters) = 14 anchored, non-collidable,
-non-query/non-touch parts.  No instances are created per frame; slots are
-recycled.  All parts conform to WaterSurfaceSampler.sample() height/normal at
-the shared physics timestamp (Workspace:GetServerTimeNow()) and drift with
-water velocity.
+Pool: 10 pooled alpha-textured wake patches (SurfaceGui + FoamLaceV4
+ImageLabel; no opaque plates), 2 invisible particle host attachments for
+bow/stern splash bursts, and 2 hull-side splash emitters = 14 anchored,
+non-collidable, non-query/non-touch parts. No instances are created per frame;
+slots are recycled. Every patch samples WaterSurfaceSampler at the shared
+physics timestamp (Workspace:GetServerTimeNow()), conforms to surface
+height/normal, advects with sampled water velocity + decaying lateral drift,
+and fades with a monotonic alpha envelope. Bounded pools, zero per-frame
+Instance creation, and non-collidable/non-query/non-touch visual parts.
 
 Optional named attachments on the ship (resolved with safe fallback):
   BowVfxAttachment, SternVfxAttachment,
@@ -153,6 +156,8 @@ function ShipWakeController.new(ship, opts)
 	self.splashStrength = 0
 	self.washTimer = 0
 	self.rng = Random.new(20261223)
+	self.statsAccum = 0
+	self.activeWakeCount = 0
 	local wakeCfg = (config and config.Wake) or {}
 	self.wakeSpeedMin = wakeCfg.WakeSpeedMin or 2.0
 	self.wakeSpeedMax = wakeCfg.WakeSpeedMax or 28.0
@@ -318,6 +323,7 @@ function ShipWakeController:_hideAll()
 		if entry.kind == "wake" then
 			entry.active = false
 			entry.age = 0
+			entry.driftVel = ZERO
 		end
 		self:_setHidden(entry)
 	end
@@ -351,6 +357,7 @@ function ShipWakeController:start()
 			active = false,
 			pos = ZERO,
 			vel = ZERO,
+			driftVel = ZERO,
 			width = 6,
 			length = 9,
 			opacity = 0.7,
@@ -394,6 +401,10 @@ function ShipWakeController:start()
 	self.splashTimer = 0
 	self.splashStrength = 0
 	self.washTimer = 0
+	self.statsAccum = 0
+	pcall(function()
+		Workspace:SetAttribute("ShipWakeOwner", "ShipWakeController")
+	end)
 	if self.conn ~= nil then
 		pcall(function()
 			self.conn:Disconnect()
@@ -401,6 +412,7 @@ function ShipWakeController:start()
 	end
 	self.conn = RunService.Heartbeat:Connect(function(dt)
 		self:_update(dt)
+		self:_reportStats(dt or 0)
 	end)
 end
 
@@ -441,30 +453,34 @@ function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity, drift, c
 
 	target.active = true
 	target.age = 0
-	target.life = WAKE_LIFE * (0.6 + 0.35 * self.rng:NextNumber())
+	target.life = WAKE_LIFE * (0.65 + 0.5 * self.rng:NextNumber())
 	target.pos = pos
 	target.vel = Vector3.new(vel.X, 0, vel.Z)
+	-- Water-relative sideways slip leaves a small decaying lateral component so
+	-- turning wakes curve/fragment instead of remaining a straight ribbon.
+	local lateralDrift = math.clamp(-(drift or 0) * 0.12, -2.2, 2.2) * (0.35 + 0.65 * intensity)
+		+ (self.rng:NextNumber() * 2 - 1) * 0.35
+	target.driftVel = right * lateralDrift
 	target.width = width
 	target.length = length
 	target.crest = crestBoost
 	target.opacity = math.clamp(0.46 + 0.28 * intensity + 0.18 * crestBoost, 0.3, 0.86)
 	target.rotation = self.rng:NextNumber(-28, 28)
 	local normal = (sample and sample.Normal) or UP
-	pcall(function()
-		target.part.Size = Vector3.new(width, 0.08, length)
-		target.part.Transparency = 1
-		target.part.CFrame = self:_conform(pos, fwd, normal)
-		if target.gui ~= nil then
-			target.gui.Enabled = true
-		end
-		if target.image ~= nil then
-			target.image.ImageTransparency = 1 - target.opacity * 0.4
-			target.image.Rotation = target.rotation
-		end
-	end)
+	target.part.Size = Vector3.new(width, 0.08, length)
+	target.part.Transparency = 1
+	target.part.CFrame = self:_conform(pos, fwd, normal)
+	if target.gui ~= nil then
+		target.gui.Enabled = true
+	end
+	if target.image ~= nil then
+		target.image.ImageTransparency = 1 - target.opacity * 0.4
+		target.image.Rotation = target.rotation
+	end
 end
 
 function ShipWakeController:_updateWake(dt, fwd, right, intensity, time)
+	local driftDecay = math.exp(-0.9 * dt)
 	for _, entry in ipairs(self.wake) do
 		if entry.active then
 			entry.age += dt
@@ -472,8 +488,14 @@ function ShipWakeController:_updateWake(dt, fwd, right, intensity, time)
 				entry.active = false
 				self:_setHidden(entry)
 			else
-				local pos = entry.pos + entry.vel * dt
+				local drift = entry.driftVel or ZERO
+				local pos = entry.pos + (entry.vel + drift) * dt
 				entry.pos = pos
+				if drift.Magnitude > 0.01 then
+					entry.driftVel = drift * driftDecay
+				else
+					entry.driftVel = ZERO
+				end
 				local sample = self:_sample(pos, time)
 				local h = sample and sample.Height or 0
 				local normal = (sample and sample.Normal) or UP
@@ -484,7 +506,7 @@ function ShipWakeController:_updateWake(dt, fwd, right, intensity, time)
 				local fadeOut = 1 - math.clamp((t - 0.42) / 0.58, 0, 1)
 				local alpha = fadeIn * fadeOut * (entry.opacity or 0.6)
 				local part = entry.part
-				pcall(function()
+				if part ~= nil and part.Parent ~= nil then
 					part.CFrame = self:_conform(Vector3.new(pos.X, h + 0.10, pos.Z), fwd, normal)
 					part.Size = Vector3.new(width, 0.08, length)
 					part.Transparency = 1
@@ -492,7 +514,7 @@ function ShipWakeController:_updateWake(dt, fwd, right, intensity, time)
 						entry.image.ImageTransparency = 1 - alpha
 						entry.image.Rotation = (entry.rotation or 0) + t * 8
 					end
-				end)
+				end
 			end
 		end
 	end
@@ -503,26 +525,22 @@ function ShipWakeController:_updateFoam(entry, pos, fwd, sizeX, sizeZ, alpha, em
 	local h = sample and sample.Height or 0
 	local normal = (sample and sample.Normal) or UP
 	local cf = self:_conform(Vector3.new(pos.X, h + 0.28, pos.Z), fwd, normal)
-	pcall(function()
+	if entry.part ~= nil and entry.part.Parent ~= nil then
 		-- Host part stays invisible; only the textured particle emitter renders.
 		entry.part.CFrame = cf
 		entry.part.Size = Vector3.new(math.max(1.5, sizeX * 0.45), 0.12, math.max(1.5, sizeZ * 0.45))
 		entry.part.Transparency = 1
-	end)
+	end
 	local emitter = entry.emitter
 	if emitter ~= nil then
 		if emitterOn then
-			pcall(function()
-				emitter.Rate = rate
-				local sp = splashiness or 0.5
-				emitter.Speed = NumberRange.new(7 + 8 * sp, 15 + 10 * sp)
-				emitter.Enabled = true
-			end)
+			emitter.Rate = rate
+			local sp = splashiness or 0.5
+			emitter.Speed = NumberRange.new(7 + 8 * sp, 15 + 10 * sp)
+			emitter.Enabled = true
 		elseif emitter.Enabled then
-			pcall(function()
-				emitter.Enabled = false
-				emitter.Rate = 0
-			end)
+			emitter.Enabled = false
+			emitter.Rate = 0
 		end
 	end
 end
@@ -696,28 +714,51 @@ function ShipWakeController:_update(dt)
 		local length = 12 + 9 * intensity + 4 * sideCrest
 		local cf = self:_conform(Vector3.new(sidePos.X, h + 0.16, sidePos.Z), fwd, normal)
 		local part = entry.part
-		pcall(function()
+		if part ~= nil and part.Parent ~= nil then
 			part.CFrame = cf
 			part.Size = Vector3.new(1.5, 0.12, length)
 			part.Transparency = 1
-		end)
+		end
 		local emitter = entry.emitter
 		if emitter ~= nil then
 			local emitOn = immersion > 0.22 and (sideThrough > 1.2 or sideCrest > 0.35 or self.splashTimer > 0)
 			if emitOn then
 				local rate = SIDE_EMITTER_MAX_RATE * immersion
-				pcall(function()
-					emitter.Rate = rate
-					emitter.Speed = NumberRange.new(6 + 6 * immersion, 13 + 8 * immersion)
-					emitter.Enabled = true
-				end)
+				emitter.Rate = rate
+				emitter.Speed = NumberRange.new(6 + 6 * immersion, 13 + 8 * immersion)
+				emitter.Enabled = true
 			elseif emitter.Enabled then
-				pcall(function()
-					emitter.Enabled = false
-					emitter.Rate = 0
-				end)
+				emitter.Enabled = false
+				emitter.Rate = 0
 			end
 		end
+	end
+end
+
+function ShipWakeController:_reportStats(dt)
+	self.statsAccum += dt
+	if self.statsAccum < 0.2 then
+		return
+	end
+	self.statsAccum = 0
+	local active = 0
+	for i = 1, #self.wake do
+		if self.wake[i].active then
+			active += 1
+		end
+	end
+	if self.lastReportedActive == active then
+		return
+	end
+	self.lastReportedActive = active
+	self.activeWakeCount = active
+	local dbg = Workspace:FindFirstChild("PoolDebug")
+	if dbg ~= nil then
+		dbg:SetAttribute("ShipWakeActivePatches", active)
+		dbg:SetAttribute("ShipWakePool", #self.wake)
+		dbg:SetAttribute("ShipWakeOwner", "ShipWakeController")
+		dbg:SetAttribute("ShipWakeTexture", WAKE_TEXTURE)
+		dbg:SetAttribute("ShipWakeSingleOwner", Workspace:FindFirstChild("StormBoatVfx") == nil)
 	end
 end
 
@@ -759,6 +800,11 @@ function ShipWakeController:stop()
 	self.washTimer = 0
 	self.splashStrength = 0
 	self._impactCooldown = 0
+	pcall(function()
+		if Workspace:GetAttribute("ShipWakeOwner") == "ShipWakeController" then
+			Workspace:SetAttribute("ShipWakeOwner", nil)
+		end
+	end)
 end
 
 return ShipWakeController

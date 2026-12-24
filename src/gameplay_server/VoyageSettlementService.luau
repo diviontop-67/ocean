@@ -91,6 +91,22 @@ function VoyageSettlementService:_buildFrozen(sessionId: string, outcome: string
 	local completionXP = if outcome == "Returned" then (rewardsCfg.VoyageReturnedXP or 50) else (rewardsCfg.VoyageLostXP or 10)
 	local cargoSummary = if self.Ctx.Cargo ~= nil then self.Ctx.Cargo:GetSummary(sessionId) else { UsedUnits = 0, MaxUnits = 100, EstimatedMarks = 0, Items = {} }
 	local monsterOutcome = self.Ctx.Monsters ~= nil and self.Ctx.Monsters:GetLastOutcome() or nil
+	local fishTotals = if self.Ctx.Inventory ~= nil and type(self.Ctx.Inventory.GetSessionTotals) == "function"
+		then self.Ctx.Inventory:GetSessionTotals()
+		else { Caught = 0, Cooked = 0 }
+	local discoveries = if self.Ctx.Progression ~= nil and type(self.Ctx.Progression.GetVoyageDiscoveries) == "function"
+		then self.Ctx.Progression:GetVoyageDiscoveries(sessionId)
+		else { Places = {}, Fish = {}, Monsters = {} }
+	local rankBefore = nil
+	if self.Ctx.ProfileAdapter ~= nil then
+		for _, player in ipairs(self:_crew(sessionId)) do
+			local profile = self.Ctx.ProfileAdapter:Get(player)
+			if type(profile) == "table" then
+				rankBefore = tonumber(profile.CaptainRank) or 1
+				break
+			end
+		end
+	end
 	return {
 		SessionId = sessionId,
 		Outcome = outcome,
@@ -100,6 +116,10 @@ function VoyageSettlementService:_buildFrozen(sessionId: string, outcome: string
 		},
 		CargoSummary = cargoSummary,
 		MonsterOutcome = monsterOutcome or "None",
+		FishCaught = math.max(0, math.floor(tonumber(fishTotals.Caught) or 0)),
+		FishCooked = math.max(0, math.floor(tonumber(fishTotals.Cooked) or 0)),
+		NewDiscoveries = discoveries,
+		CaptainRankBefore = rankBefore,
 		CreatedAt = Workspace:GetServerTimeNow(),
 	}
 end
@@ -170,15 +190,23 @@ function VoyageSettlementService:_finalize(sessionId: string, frozen: any, playe
 		CaptainXPEarned = frozen.Rewards.CaptainXP,
 		CargoSummary = frozen.CargoSummary,
 		MonsterOutcome = frozen.MonsterOutcome,
+		FishCaught = frozen.FishCaught or 0,
+		FishCooked = frozen.FishCooked or 0,
+		NewDiscoveries = frozen.NewDiscoveries,
+		CaptainRankBefore = frozen.CaptainRankBefore,
 		Players = playerResults,
 		ServerTime = Workspace:GetServerTimeNow(),
 	}
 	self:_fireDebrief(sessionId, payload)
 	self.Frozen[sessionId] = nil
 	if self.Ctx.Analytics ~= nil then
-		self.Ctx.Analytics.Log(nil, if outcome == "Returned" then "VoyageReturned" else "VoyageLost", 1)
+		local crewNow = self:_crew(sessionId)
+		local primary = crewNow[1]
+		self.Ctx.Analytics.Log(primary, if outcome == "Returned" then "VoyageReturned" else "VoyageLost", 1)
 		if outcome == "Returned" then
-			self.Ctx.Analytics.LogFunnel(nil, "FirstReturn")
+			for _, p in ipairs(crewNow) do
+				self.Ctx.Analytics.LogFunnel(p, "FirstReturn")
+			end
 		end
 	end
 	if self.Ctx.ServiceUtil ~= nil then
@@ -208,7 +236,7 @@ function VoyageSettlementService:Settle(sessionId: string, outcome: string): boo
 		return false
 	end
 	local state = self.StateBySession[sessionId]
-	if state == "Settling" or state == "Settled" then
+	if state == "Settling" or state == "Settled" or state == "Failed" then
 		return false
 	end
 	local frozen = self.Frozen[sessionId]
@@ -236,10 +264,23 @@ function VoyageSettlementService:Settle(sessionId: string, outcome: string): boo
 	local maxRetries = (self.Ctx.GameConfig and self.Ctx.GameConfig.Limits.SettlementRetryLimit) or 3
 	if attempt > maxRetries then
 		warn("[VoyageSettlementService] settlement retry limit reached for " .. sessionId)
+		self.StateBySession[sessionId] = "Failed"
+		if self.Ctx.Voyage ~= nil and self.Ctx.Voyage.Phase == "ReturningToTunnel" then
+			pcall(function()
+				self.Ctx.Voyage:CompleteReturn()
+			end)
+		end
+		if self.Ctx.CleanupRegistry ~= nil then
+			task.delay(0.2, function()
+				pcall(function()
+					self.Ctx.CleanupRegistry:Run(sessionId)
+				end)
+			end)
+		end
 		self:_fireDebrief(sessionId, {
 			SessionId = sessionId,
 			Outcome = "SaveFailed",
-			Message = "Reward saving failed; please rejoin or contact support.",
+			Message = "Reward saving failed; cargo was not banked. Please rejoin or contact support.",
 			ServerTime = Workspace:GetServerTimeNow(),
 		})
 		return false
@@ -307,8 +348,21 @@ function VoyageSettlementService:CheckReturn()
 	if not self:_shipInReturnZone() then
 		return
 	end
-	if self.StateBySession[voyage.SessionId] == "Settling" or self.StateBySession[voyage.SessionId] == "Settled" then
+	if self.StateBySession[voyage.SessionId] == "Settling" or self.StateBySession[voyage.SessionId] == "Settled" or self.StateBySession[voyage.SessionId] == "Failed" then
 		return
+	end
+	-- Guaranteed major encounter: if the crew reaches the tunnel before the
+	-- first monster has appeared, reveal it immediately and wait for the
+	-- encounter to resolve before banking/returning. Never silently skip it.
+	local monsters = self.Ctx.Monsters
+	if monsters ~= nil and (phase == "ActiveVoyage" or phase == "MonsterEncounter") then
+		if type(monsters.HasPendingGuaranteedAppearance) == "function" and monsters:HasPendingGuaranteedAppearance() then
+			monsters:ForceGuaranteedAppearance()
+			return
+		end
+		if phase == "MonsterEncounter" and monsters:IsEncounterActive() then
+			return
+		end
 	end
 	if voyage.Phase ~= "ReturningToTunnel" then
 		voyage:BeginReturn()

@@ -37,13 +37,16 @@ local function stroke(parent: Instance, color: Color3, thickness: number)
 	s.Parent = parent
 end
 
-function NavigationHUD.new(gui: Instance, player: Player, coordinator: any, shared: any)
+function NavigationHUD.new(gui: Instance, player: Player, coordinator: any, shared: any, discoveryFn: ((string) -> boolean)?)
 	local self = setmetatable({}, NavigationHUD)
 	self.gui = gui
 	self.player = player
 	self.coordinator = coordinator
 	self.Math = shared and shared.NavigationMath or nil
 	self.Config = shared and shared.GameConfig or nil
+	self.DiscoveryFn = discoveryFn
+	self.Sighted = {}
+	self._waypointSignature = ""
 	self.Bounds = self.Config and self.Config.MapBounds or { MinX = -950, MaxX = 750, MinZ = -650, MaxZ = 950 }
 	self.Open = false
 	self.WaypointId = nil
@@ -275,6 +278,57 @@ function NavigationHUD.new(gui: Instance, player: Player, coordinator: any, shar
 	return self
 end
 
+function NavigationHUD:_isDiscovered(id: string): boolean
+	if type(self.DiscoveryFn) ~= "function" then
+		return false
+	end
+	local ok, result = pcall(self.DiscoveryFn, id)
+	return ok and result == true
+end
+
+function NavigationHUD:_updateSightings(shipPos: Vector3?)
+	if shipPos == nil or self.Markers == nil then
+		return
+	end
+	for id, info in pairs(self.Markers) do
+		if info.Visibility == "AfterSighting" then
+			local radius = tonumber(info.DiscoveryRadius) or 180
+			local dx = info.Position.X - shipPos.X
+			local dz = info.Position.Z - shipPos.Z
+			if dx * dx + dz * dz <= radius * radius then
+				self.Sighted[id] = true
+			end
+		end
+	end
+end
+
+function NavigationHUD:_isVisible(info: any, shipPos: Vector3?): boolean
+	if info == nil then
+		return false
+	end
+	if shipPos ~= nil then
+		local radius = tonumber(info.DiscoveryRadius) or 0
+		if info.Visibility == "AfterSighting" and radius > 0 then
+			local dx = info.Position.X - shipPos.X
+			local dz = info.Position.Z - shipPos.Z
+			if dx * dx + dz * dz <= radius * radius then
+				self.Sighted[info.Id] = true
+			end
+		end
+	end
+	local discovered = self:_isDiscovered(info.Id)
+	if self.Math ~= nil and type(self.Math.shouldShowMarker) == "function" then
+		return self.Math.shouldShowMarker(info.Visibility, discovered, self.Sighted[info.Id] == true)
+	end
+	if info.Visibility == "Always" then
+		return true
+	end
+	if info.Visibility == "AfterSighting" then
+		return discovered or self.Sighted[info.Id] == true
+	end
+	return discovered
+end
+
 function NavigationHUD:ScanMarkers()
 	self.Markers = {}
 	local seen = {}
@@ -288,6 +342,7 @@ function NavigationHUD:ScanMarkers()
 					Name = tostring(inst:GetAttribute("DisplayName") or id),
 					Position = inst.Position,
 					Visibility = tostring(inst:GetAttribute("MapVisibility") or "Always"),
+					DiscoveryRadius = tonumber(inst:GetAttribute("DiscoveryRadius")) or 180,
 					Icon = self.MarkerIcons[id],
 				}
 			end
@@ -307,6 +362,7 @@ function NavigationHUD:ScanMarkers()
 			icon.Size = UDim2.new(0, 10, 0, 10)
 			icon.BackgroundColor3 = PALETTE.Brass
 			icon.BorderSizePixel = 0
+			icon.Visible = false
 			icon.Parent = self.Plot
 			corner(icon, 5)
 			stroke(icon, PALETTE.Ink, 1)
@@ -314,44 +370,84 @@ function NavigationHUD:ScanMarkers()
 			self.Markers[id].Icon = icon
 		end
 	end
-	self:_rebuildWaypointButtons()
+	local shipPos = nil
+	if self.Math ~= nil then
+		local pos = select(1, self:_shipInfo())
+		shipPos = pos
+		self:_updateSightings(shipPos)
+	end
+	-- Rebuild waypoint buttons only when the visible/known set changes.
+	local visibleIds = {}
+	for id, info in pairs(self.Markers) do
+		if self:_isVisible(info, shipPos) then
+			table.insert(visibleIds, id)
+		end
+	end
+	table.sort(visibleIds)
+	local signature = table.concat(visibleIds, "|")
+	if signature ~= self._waypointSignature then
+		self._waypointSignature = signature
+		self:_rebuildWaypointButtons(visibleIds)
+	end
+	if self.WaypointId ~= nil then
+		local wp = self.Markers[self.WaypointId]
+		if wp == nil or not self:_isVisible(wp, shipPos) then
+			self.WaypointId = nil
+		end
+	end
 end
 
-function NavigationHUD:_rebuildWaypointButtons()
+function NavigationHUD:_rebuildWaypointButtons(sortedIds: { string }?)
 	for _, child in ipairs(self.WaypointList:GetChildren()) do
 		child:Destroy()
 	end
 	self.WaypointButtons = {}
 	local y = 0
-	for id, info in pairs(self.Markers) do
-		local btn = Instance.new("TextButton")
-		btn.Name = "Wp_" .. id
-		btn.Position = UDim2.new(0, 0, 0, y)
-		btn.Size = UDim2.new(1, 0, 0, 24)
-		btn.BackgroundColor3 = PALETTE.Parchment
-		btn.BackgroundTransparency = 0.15
-		btn.BorderSizePixel = 0
-		btn.Font = Enum.Font.Garamond
-		btn.TextSize = 11
-		btn.TextColor3 = PALETTE.Ink
-		btn.Text = info.Name
-		btn.TextTruncate = Enum.TextTruncate.AtEnd
-		btn.Parent = self.WaypointList
-		corner(btn, 4)
-		btn.Activated:Connect(function()
-			self:SetWaypoint(id)
-		end)
-		self.WaypointButtons[id] = btn
-		y += 27
-		if y > 120 then
-			break
+	local ids = sortedIds
+	if ids == nil then
+		ids = {}
+		for id, info in pairs(self.Markers) do
+			if self:_isVisible(info, nil) then
+				table.insert(ids, id)
+			end
+		end
+		table.sort(ids)
+	end
+	for _, id in ipairs(ids) do
+		local info = self.Markers[id]
+		if info ~= nil then
+			local btn = Instance.new("TextButton")
+			btn.Name = "Wp_" .. id
+			btn.Position = UDim2.new(0, 0, 0, y)
+			btn.Size = UDim2.new(1, 0, 0, 24)
+			btn.BackgroundColor3 = PALETTE.Parchment
+			btn.BackgroundTransparency = 0.15
+			btn.BorderSizePixel = 0
+			btn.Font = Enum.Font.Garamond
+			btn.TextSize = 11
+			btn.TextColor3 = PALETTE.Ink
+			btn.Text = info.Name
+			btn.TextTruncate = Enum.TextTruncate.AtEnd
+			btn.Parent = self.WaypointList
+			corner(btn, 4)
+			btn.Activated:Connect(function()
+				self:SetWaypoint(id)
+			end)
+			self.WaypointButtons[id] = btn
+			y += 27
+			if y > 120 then
+				break
+			end
 		end
 	end
 end
 
 function NavigationHUD:SetWaypoint(id: string?)
-	if id ~= nil and self.Markers[id] == nil then
-		id = nil
+	if id ~= nil then
+		local info = self.Markers[id]
+		if info == nil or not self:_isVisible(info, nil) then
+			id = nil
+		end
 	end
 	self.WaypointId = id
 	self:UpdateReadout()
@@ -440,10 +536,14 @@ function NavigationHUD:Update(force: boolean?)
 		self.ShipIcon.Position = UDim2.new(chartPos.X, 0, chartPos.Y, 0)
 		self.ShipIcon.Rotation = heading
 		for id, info in pairs(self.Markers) do
+			local visible = self:_isVisible(info, pos)
 			if info.Icon ~= nil and info.Icon.Parent ~= nil then
-				local p = self.Math.worldToChart(info.Position, self.Bounds)
-				info.Icon.Position = UDim2.new(p.X, 0, p.Y, 0)
-				info.Icon.BackgroundColor3 = if id == self.WaypointId then PALETTE.Teal else PALETTE.Brass
+				info.Icon.Visible = visible
+				if visible then
+					local p = self.Math.worldToChart(info.Position, self.Bounds)
+					info.Icon.Position = UDim2.new(p.X, 0, p.Y, 0)
+					info.Icon.BackgroundColor3 = if id == self.WaypointId then PALETTE.Teal else PALETTE.Brass
+				end
 			end
 		end
 		for id, btn in pairs(self.WaypointButtons) do

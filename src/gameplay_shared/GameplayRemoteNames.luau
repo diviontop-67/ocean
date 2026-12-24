@@ -55,6 +55,7 @@ return table.freeze({
 	SeaEventNotice = "SeaEventNotice",
 	MonsterNotice = "MonsterNotice",
 	StationPrompt = "StationPrompt",
+	GameplayAudioEvent = "GameplayAudioEvent",
 
 	-- Fishing (owned by existing FishingService; listed for documentation only)
 	FishingCastRequest = "FishingCastRequest",

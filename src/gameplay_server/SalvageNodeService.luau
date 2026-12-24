@@ -99,6 +99,7 @@ function SalvageNodeService:RequestSearch(player: Player, rawNodeId: any): boole
 	self.ActiveByUser[player.UserId] = {
 		NodeId = rawNodeId,
 		Node = node,
+		SessionId = sessionId,
 		StartedAt = Workspace:GetServerTimeNow(),
 		Duration = duration,
 	}
@@ -129,6 +130,20 @@ function SalvageNodeService:_completeSearch(player: Player, search: any, session
 	self.ActiveByUser[player.UserId] = nil
 	local lootTableId = tostring(search.Node:GetAttribute("LootTableId") or "WreckCommon")
 	local loot = self.Ctx.SalvageLootTables ~= nil and self.Ctx.SalvageLootTables.Roll(lootTableId, self.Rng, self.Ctx.ItemCatalog.Items) or {}
+	if next(loot) == nil then
+		opened[search.NodeId] = nil
+		if self.Ctx.Remotes ~= nil and self.Ctx.Remotes.SalvageSearchResult ~= nil then
+			pcall(function()
+				self.Ctx.Remotes.SalvageSearchResult:FireClient(player, {
+					Success = false,
+					NodeId = search.NodeId,
+					Loot = {},
+					Message = "Nothing salvageable remains in this cache.",
+				})
+			end)
+		end
+		return
+	end
 	local ok, message = false, "Salvage unavailable."
 	if self.Ctx.Cargo ~= nil then
 		ok, message = self.Ctx.Cargo:AddItemsToVoyage(sessionId, loot, player)
@@ -182,10 +197,15 @@ end
 
 function SalvageNodeService:_tick()
 	local now = Workspace:GetServerTimeNow()
+	local phase = self.Ctx.Voyage ~= nil and self.Ctx.Voyage.Phase or "AwaitingValidatedPlayers"
+	local activePhase = phase == "ActiveVoyage" or phase == "MonsterEncounter"
+	local voyageSession = self.Ctx.Voyage ~= nil and self.Ctx.Voyage.SessionId or nil
 	for userId, search in pairs(self.ActiveByUser) do
 		local player = Players:GetPlayerByUserId(userId)
 		if player == nil or player.Parent ~= Players then
 			self.ActiveByUser[userId] = nil
+		elseif not activePhase or search.SessionId ~= voyageSession then
+			self:_cancel(player, "Voyage ended.")
 		elseif search.Node == nil or search.Node.Parent == nil then
 			self:_cancel(player, "Search interrupted.")
 		else
@@ -202,6 +222,17 @@ function SalvageNodeService:_tick()
 end
 
 function SalvageNodeService:ResetSession(sessionId: string?)
+	-- Cancel any search still running outside the newly active session.
+	for userId, search in pairs(self.ActiveByUser) do
+		local player = Players:GetPlayerByUserId(userId)
+		if player ~= nil then
+			if sessionId == nil or search.SessionId ~= sessionId then
+				self:_cancel(player, "Voyage ended.")
+			end
+		elseif sessionId == nil or search.SessionId ~= sessionId then
+			self.ActiveByUser[userId] = nil
+		end
+	end
 	if type(sessionId) == "string" then
 		self.OpenedBySession[sessionId] = nil
 		for _, node in ipairs(CollectionService:GetTagged("TT_SalvageNode")) do

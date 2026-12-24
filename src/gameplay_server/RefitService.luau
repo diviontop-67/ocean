@@ -20,6 +20,7 @@ function RefitService.new(ctx: any)
 	self.Rules = ctx.RefitRules
 	self.LastRequest = {}
 	self.LastInfo = {}
+	self.LastShopLog = {}
 	return self
 end
 
@@ -35,11 +36,19 @@ end
 function RefitService:_isMooringSafe(): boolean
 	local root = self.Ctx.ServiceUtil ~= nil and self.Ctx.ServiceUtil.getShipRoot() or nil
 	local phase = self.Ctx.Voyage ~= nil and self.Ctx.Voyage.Phase or "AwaitingValidatedPlayers"
+	-- Refits are a tunnel/dock interaction; blocked while the voyage is active
+	-- or the ship is underway/returning. The docked Closed state is produced by
+	-- the Debrief CONTINUE step.
+	local dockedPhase = phase == "TunnelPreparation" or phase == "Departing"
+		or phase == "Debrief" or phase == "Closed"
+	if not dockedPhase then
+		return false
+	end
 	local config = self.Ctx.GameConfig
 	local tunnel = config and config.Tunnel or nil
 	local refitPos = tunnel and tunnel.RefitPointPosition or Vector3.new(-420, 2, 372)
 	if root == nil then
-		return phase == "TunnelPreparation" or phase == "Debrief"
+		return true
 	end
 	local inSafeZone = root.Position.Z >= ((tunnel and tunnel.SafeZoneMinZ) or 285)
 		and (root.Position - refitPos).Magnitude <= 130
@@ -53,14 +62,7 @@ function RefitService:_isMooringSafe(): boolean
 	if ok and typeof(vel) == "Vector3" then
 		speed = Vector3.new(vel.X, 0, vel.Z).Magnitude
 	end
-	if speed > 5.0 then
-		return false
-	end
-	if phase == "ActiveVoyage" or phase == "MonsterEncounter" or phase == "ReturningToTunnel" then
-		-- Allowed only while physically inside the tunnel safe zone.
-		return inSafeZone and root.Position.Z >= ((tunnel and tunnel.SafeZoneMinZ) or 285)
-	end
-	return true
+	return speed <= 5.0
 end
 
 function RefitService:_validAtCounter(player: Player): (boolean, string?)
@@ -209,11 +211,7 @@ function RefitService:RequestPurchase(player: Player, refitId: any): boolean
 	if self.Ctx.Analytics ~= nil then
 		self.Ctx.Analytics.Log(player, "RefitPurchased", data.NewLevel or 1)
 	end
-	if self.Ctx.Tutorial ~= nil then
-		pcall(function()
-			self.Ctx.Tutorial:Show(player, "SailTrim")
-		end)
-	end
+	-- SailTrim tutorial is triggered by the sail-trim station action, not refit purchase.
 	task.spawn(function()
 		pcall(function()
 			adapter:Save(player)
@@ -273,6 +271,10 @@ function RefitService:Start()
 				end
 				self.LastInfo[player] = now
 				pcall(function()
+					if self.Ctx.Analytics ~= nil and now - (self.LastShopLog[player] or -math.huge) >= 5 then
+						self.LastShopLog[player] = now
+						self.Ctx.Analytics.Log(player, "RefitShopOpened", 1)
+					end
 					self:SendState(player)
 				end)
 			end)
@@ -283,6 +285,7 @@ end
 function RefitService:RemovePlayer(player: Player)
 	self.LastRequest[player] = nil
 	self.LastInfo[player] = nil
+	self.LastShopLog[player] = nil
 end
 
 return RefitService

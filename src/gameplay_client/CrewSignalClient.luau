@@ -152,7 +152,7 @@ function CrewSignalClient.new(gui: Instance, remotes: any, coordinator: any, sha
 	local marker = Instance.new("TextLabel")
 	marker.Name = "CrewSignalMarker"
 	marker.AnchorPoint = Vector2.new(0.5, 0)
-	marker.Position = UDim2.new(0.5, 0, 0, 170)
+	marker.Position = UDim2.new(0.5, 0, 0, 244)
 	marker.Size = UDim2.new(0, 320, 0, 24)
 	marker.BackgroundColor3 = PALETTE.DarkWood
 	marker.BackgroundTransparency = 0.12

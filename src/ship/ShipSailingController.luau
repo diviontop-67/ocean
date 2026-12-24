@@ -786,7 +786,18 @@ function ShipSailingController:_step(dt)
 			sailForceVec -= vh / sp * (mag * mass)
 		end
 	end
-	if root:GetAttribute("TT_AnchorHolding") == true then
+	if root:GetAttribute("TT_Moored") == true then
+		-- Docked/debrief: zero all propulsion and hold the hull in place even
+		-- if the anchor state is dragging in storm weather.
+		sailForceVec = Vector3.zero
+		local vRel = linVel - current
+		local vh = Vector3.new(vRel.X, 0, vRel.Z)
+		local sp = vh.Magnitude
+		if sp > 0.05 then
+			local mooredDecel = math.min(sp * 6.0, 14.0)
+			sailForceVec -= vh / sp * (mooredDecel * mass)
+		end
+	elseif root:GetAttribute("TT_AnchorHolding") == true then
 		local vRel = linVel - current
 		local vh = Vector3.new(vRel.X, 0, vRel.Z)
 		local sp = vh.Magnitude

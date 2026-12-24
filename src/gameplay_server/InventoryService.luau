@@ -16,7 +16,13 @@ function InventoryService.new(ctx: any)
 	self.Raw = {}
 	self.Cooked = {}
 	self.NextItemId = 1
+	self.SessionCaught = 0
+	self.SessionCooked = 0
 	return self
+end
+
+function InventoryService:GetSessionTotals()
+	return { Caught = self.SessionCaught, Cooked = self.SessionCooked }
 end
 
 function InventoryService:_bucket(player: Player, cooked: boolean)
@@ -89,6 +95,7 @@ function InventoryService:AddRawFishFromCatch(userId: number, catch: any): boole
 		Category = "RawFish",
 		AddedAt = os.time(),
 	})
+	self.SessionCaught += 1
 	self:_publish(player)
 	-- Atlas discovery / first catch analytics + tutorial.
 	if self.Ctx.Progression ~= nil then
@@ -175,6 +182,7 @@ function InventoryService:AddCookedFish(player: Player, reserved: any)
 		AddedAt = os.time(),
 	}
 	table.insert(self:_bucket(player, true), entry)
+	self.SessionCooked += 1
 	self:_publish(player)
 	return table.clone(entry)
 end
@@ -196,11 +204,20 @@ function InventoryService:ClearPlayer(player: Player)
 end
 
 function InventoryService:ClearAll()
+	local affected = {}
 	for player in pairs(self.Raw) do
-		self:_publish(player)
+		affected[player] = true
+	end
+	for player in pairs(self.Cooked) do
+		affected[player] = true
 	end
 	table.clear(self.Raw)
 	table.clear(self.Cooked)
+	self.SessionCaught = 0
+	self.SessionCooked = 0
+	for player in pairs(affected) do
+		self:_publish(player)
+	end
 end
 
 return InventoryService

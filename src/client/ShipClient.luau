@@ -195,6 +195,20 @@ if ShipAudioController ~= nil then
 	end
 end
 
+-- Gameplay semantic audio router (single owner: ShipAudioController one-shots).
+if audio ~= nil and remotes ~= nil then
+	local okAudioRemote, audioRemote = pcall(function()
+		return remotes:FindFirstChild("GameplayAudioEvent") or remotes:WaitForChild("GameplayAudioEvent", 5)
+	end)
+	if okAudioRemote and audioRemote ~= nil and audioRemote:IsA("RemoteEvent") then
+		audioRemote.OnClientEvent:Connect(function(eventName)
+			if type(eventName) == "string" and audio.playEvent ~= nil then
+				audio:playEvent(eventName)
+			end
+		end)
+	end
+end
+
 local wake = nil
 if ShipWakeController ~= nil then
 	local ok, res = pcall(ShipWakeController.new, ship, {
@@ -231,6 +245,8 @@ if camera ~= nil and camera.setTouchRegionFilter ~= nil and hud ~= nil and hud.i
 		end)
 	end)
 end
+
+local playerGui = player:FindFirstChildOfClass("PlayerGui")
 
 -- Cross-platform helm input via Input Action System (legacy polling fallback).
 local inputSetup = nil
@@ -411,7 +427,6 @@ local function deckSurfaceLocalY(localX, localZ, deckY, halfL, hasStern)
 	end
 	return mainTop
 end
-local playerGui = player:FindFirstChildOfClass("PlayerGui")
 local gamepadScratch = { Throttle = 0, Rudder = 0, Trim = 0, Brake = 0 }
 
 local function deadzoneAxis(x, y, dz)
@@ -627,6 +642,33 @@ local function sendInput(payload)
 	end)
 end
 
+local leaveKeyWasDown = false
+local touchLeaveWasDown = false
+local padLeaveWasDown = false
+
+local function readGamepadButton(button: Enum.KeyCode): boolean
+	local okPads, pads = pcall(function()
+		return UserInputService:GetConnectedGamepads()
+	end)
+	if not okPads or type(pads) ~= "table" then
+		pads = {
+			Enum.UserInputType.Gamepad1,
+			Enum.UserInputType.Gamepad2,
+			Enum.UserInputType.Gamepad3,
+			Enum.UserInputType.Gamepad4,
+		}
+	end
+	for _, pad in ipairs(pads) do
+		local ok, state = pcall(function()
+			return UserInputService:GetGamepadState(pad)
+		end)
+		if ok and type(state) == "table" and isActionPressed(state, button) then
+			return true
+		end
+	end
+	return false
+end
+
 local function refreshGatePos(now)
 	if now < gateCheckAt then
 		return
@@ -672,6 +714,7 @@ RunService.Heartbeat:Connect(function(dt)
 		-- the helm brake while seated; any stray jump request that would stand
 		-- the character out of the seat is cleared unless a leave was requested.
 		local leaveKeyDown = UserInputService:IsKeyDown(LEAVE_HELM_KEY)
+		local padLeaveDown = readGamepadButton(Enum.KeyCode.ButtonX)
 		local touchLeaveDown = false
 		if hud ~= nil and hud.getTouchInput ~= nil then
 			local okTouch, touch = pcall(function()
@@ -681,8 +724,11 @@ RunService.Heartbeat:Connect(function(dt)
 				touchLeaveDown = touch.LeaveHelm == true
 			end
 		end
-		local leaveRequested = (leaveKeyDown and not leaveKeyWasDown) or (touchLeaveDown and not touchLeaveWasDown)
+		local leaveRequested = (leaveKeyDown and not leaveKeyWasDown)
+			or (padLeaveDown and not padLeaveWasDown)
+			or (touchLeaveDown and not touchLeaveWasDown)
 		leaveKeyWasDown = leaveKeyDown
+		padLeaveWasDown = padLeaveDown
 		touchLeaveWasDown = touchLeaveDown
 		if leaveRequested then
 			allowStandUntil = now + 0.6
@@ -728,6 +774,7 @@ RunService.Heartbeat:Connect(function(dt)
 	else
 		leaveKeyWasDown = false
 		touchLeaveWasDown = false
+		padLeaveWasDown = false
 		if inputSetup ~= nil then
 			inputSetup:setEnabled(false)
 		end
@@ -754,7 +801,8 @@ RunService.Heartbeat:Connect(function(dt)
 	-- intro characters are never touched, and the ship is never moved.
 	local deckAttached = false
 	if currentState == "NormalSailing" and not isHelm and character ~= nil and humanoid ~= nil and root ~= nil
-		and humanoid.Health > 0 and not humanoid.Sit and humanoid.SeatPart == nil then
+		and humanoid.Health > 0 and not humanoid.Sit and humanoid.SeatPart == nil
+		and root:GetAttribute("TT_Moored") ~= true then
 		local hrp = character:FindFirstChild("HumanoidRootPart")
 		local okRoot, rootCF = pcall(function()
 			return root.CFrame

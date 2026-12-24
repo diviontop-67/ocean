@@ -2754,6 +2754,38 @@ local function new(parent: Instance, options: StormOptions?): StormController
 	-- Environment application (base preset + lightning flash lift)
 	-- ----------------------------------------------------------------
 
+	-- WorldRevealClient replaces the local Sky at handoff; if that happens after
+	-- StormWeather captured its reference, re-adopt the live Lighting Sky so
+	-- preset sky props and lightning base/flash swaps target the visible sky.
+	local function ensureActiveSky(): Sky?
+		if Workspace:GetAttribute("LocalSkyOwner") == "WorldReveal"
+			and Workspace:GetAttribute("WorldRevealed") ~= true
+		then
+			return nil
+		end
+		local current = skyRef
+		if current ~= nil and current.Parent == Lighting then
+			return current
+		end
+		local existing = Lighting:FindFirstChildOfClass("Sky")
+		if existing ~= nil then
+			skyRef = existing
+			skyOwned = false
+			skyLitActive = nil
+			return existing
+		end
+		if not hasSkyTextures then
+			return nil
+		end
+		local created = Instance.new("Sky")
+		created.Name = "StormWeather_Sky"
+		created.Parent = Lighting
+		skyRef = created
+		skyOwned = true
+		skyLitActive = nil
+		return created
+	end
+
 	local function applySkyFaces(lift: number): ()
 		-- World reveal gate: WorldRevealClient owns the local Sky (CaveSky) from
 		-- gameplay handoff until this player's reveal opens. Do not overwrite the
@@ -2763,7 +2795,7 @@ local function new(parent: Instance, options: StormOptions?): StormController
 		then
 			return
 		end
-		local sky = skyRef
+		local sky = ensureActiveSky()
 		if sky == nil or not hasSkyTextures then
 			return
 		end
@@ -2877,7 +2909,7 @@ local function new(parent: Instance, options: StormOptions?): StormController
 			setEnv(dof, "NearIntensity", preset.nearIntensity, dofOwned)
 		end
 
-		local sky = skyRef
+		local sky = ensureActiveSky()
 		if sky ~= nil then
 			local preset = state.sky
 			setEnv(sky, "StarCount", preset.starCount, skyOwned)

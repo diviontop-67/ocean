@@ -153,12 +153,37 @@ end
 function ContextualGuide:Update(): ()
 	if self.ActiveTipId ~= nil and Workspace:GetServerTimeNow() >= self.ExpiresAt then
 		self.ActiveTipId = nil
-		self.Frame.Visible = false
 	end
-	if self.Scale ~= nil then
-		local cam = Workspace.CurrentCamera
-		local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
-		self.Scale.Scale = math.clamp((vp.X - 24) / 380, 0.72, 1)
+	local cam = Workspace.CurrentCamera
+	local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
+	local pg = self.player and self.player:FindFirstChildOfClass("PlayerGui") or nil
+	local modalOpen = pg ~= nil and pg:GetAttribute("HudOverlayMask") == true
+	if modalOpen then
+		-- Derive the side slot left of centered modals (chart/refit/debrief/etc.)
+		-- instead of covering their text; fall back to hidden on narrow viewports.
+		local sideWidth = math.clamp(math.floor(vp.X * 0.29), 220, 360)
+		local fitsSide = vp.X >= 1060 and sideWidth >= 240
+		if self.Frame ~= nil then
+			self.Frame.Visible = self.ActiveTipId ~= nil and fitsSide
+			if fitsSide then
+				self.Frame.AnchorPoint = Vector2.new(0, 0)
+				self.Frame.Position = UDim2.new(0, 10, 0, 54)
+				self.Frame.Size = UDim2.new(0, sideWidth, 0, 78)
+			end
+		end
+		if self.Scale ~= nil and fitsSide then
+			self.Scale.Scale = 1
+		end
+	else
+		if self.Frame ~= nil then
+			self.Frame.Visible = self.ActiveTipId ~= nil
+			self.Frame.AnchorPoint = Vector2.new(0.5, 0)
+			self.Frame.Position = UDim2.new(0.5, 0, 0, 112)
+			self.Frame.Size = UDim2.new(0, 380, 0, 78)
+		end
+		if self.Scale ~= nil then
+			self.Scale.Scale = math.clamp((vp.X - 24) / 380, 0.72, 1)
+		end
 	end
 end
 

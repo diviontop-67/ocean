@@ -104,6 +104,7 @@ local DEFAULT_DIAG_ATTRS = {
 	"ShadeHz", "UvHz", "SnapshotHz", "SnapshotFrames", "SnapshotTime",
 	"SnapshotCommitTime", "SimulationSampleTime", "SnapshotLeadMs",
 	"OceanHoleFaces", "OceanFaceCount", "CavePoolFound", "CaveMaskVersion",
+	"GridCells", "GridCellSizeNominal", "GridCenterSpacing",
 }
 
 OceanRenderer.TargetUvHz = TARGET_UV_HZ
@@ -481,6 +482,7 @@ function OceanRenderer.new(OceanWaves, config, options)
 	self.DebugFoamField = true
 	self.DebugWaveGeometry = true
 	self.DebugObstacleInteraction = true
+	self.DebugSpecular = true
 	self.Paused = false
 	self._lastFlash = 0
 	-- Cave exclusion mask state (live StillSurface pool; see _updateCavePool).
@@ -1086,6 +1088,9 @@ function OceanRenderer:_publishDiagnostics()
 	local stats = self:getStats()
 	local values = {
 		NearMs = stats.nearMs,
+		GridCells = stats.gridCells,
+		GridCellSizeNominal = stats.gridCellSizeNominal,
+		GridCenterSpacing = stats.gridCenterSpacing,
 		UpdateMs = stats.updateMs,
 		GeoChunkMs = stats.geoChunkMs,
 		GeoSnapshotMs = stats.geoSnapshotMs,
@@ -1134,6 +1139,12 @@ function OceanRenderer:_buildLOD(spec, folder)
 	local OceanWaves = self.OceanWaves
 	local Config = self.Config
 	local cells = spec.cells
+	-- Debug A/B profiling: Workspace.OceanDebugGridCells overrides the cell
+	-- count before the mesh is built (e.g. 24 vs 28 vs 32). Unset = config.
+	local gridOverride = tonumber(Workspace:GetAttribute("OceanDebugGridCells"))
+	if gridOverride ~= nil and gridOverride == gridOverride then
+		cells = math.clamp(math.floor(gridOverride), 8, 64)
+	end
 	local size = spec.size
 	local half = size * 0.5
 	local cellSize = size / cells
@@ -1259,6 +1270,29 @@ function OceanRenderer:_buildLOD(spec, folder)
 	end
 	local totalFaceCount = #triCorners
 
+	-- Actual nearest-neighbour spacing at the warped-grid center (not size/cells).
+	local mid = math.floor(cells * 0.5)
+	local centerIdx = mid * row + mid + 1
+	local centerX, centerZ = baseX[centerIdx], baseZ[centerIdx]
+	local gridCenterSpacing = math.huge
+	for _, ni in ipairs({
+		mid * row + math.max(mid - 1, 0) + 1,
+		mid * row + math.min(mid + 1, cells) + 1,
+		math.max(mid - 1, 0) * row + mid + 1,
+		math.min(mid + 1, cells) * row + mid + 1,
+	}) do
+		if ni ~= centerIdx then
+			local dx = baseX[ni] - centerX
+			local dz = baseZ[ni] - centerZ
+			local d = math.sqrt(dx * dx + dz * dz)
+			if d < gridCenterSpacing then
+				gridCenterSpacing = d
+			end
+		end
+	end
+	if gridCenterSpacing == math.huge then
+		gridCenterSpacing = 0
+	end
 	local lod = {
 		spec = spec,
 		originX = originX,
@@ -1300,6 +1334,8 @@ function OceanRenderer:_buildLOD(spec, folder)
 		vertCount = vertCount,
 		cells = cells,
 		cellSize = cellSize,
+		gridCellSizeNominal = cellSize,
+		gridCenterSpacing = gridCenterSpacing,
 		row = row,
 		half = half,
 		warpAlpha = warpAlpha or 0,
@@ -1885,10 +1921,10 @@ function OceanRenderer:_updateShadingSlice(lod, slice, time, camPos, targetColor
 			end
 
 			-- Restrained Blinn-style wet highlight driven by config SpecPower/
-			-- SpecStrength/SpecThreshold (previously stored but never used).
+			-- SpecStrength/SpecThreshold. DebugSpecular=false isolates it for A/B.
 			local hx, hy, hz = vx + kx, vy + ky, vz + kz
 			local hLen = sqrt(hx * hx + hy * hy + hz * hz)
-			if hLen > 1e-4 then
+			if self.DebugSpecular ~= false and hLen > 1e-4 then
 				hx, hy, hz = hx / hLen, hy / hLen, hz / hLen
 				local ndh = nux * hx + nuy * hy + nuz * hz
 				if ndh > specThreshold then
@@ -2406,6 +2442,9 @@ function OceanRenderer:getStats()
 		totalTriangles = self.TotalTriangles,
 		nearVerts = if near ~= nil then near.vertCount else 0,
 		nearTris = if near ~= nil then near.triCount else 0,
+		gridCells = if near ~= nil then near.cells else 0,
+		gridCellSizeNominal = if near ~= nil then near.gridCellSizeNominal or near.cellSize or 0 else 0,
+		gridCenterSpacing = if near ~= nil then near.gridCenterSpacing or 0 else 0,
 		nearMs = nearMs,
 		geoMs = if near ~= nil then near.geoMs or 0 else 0,
 		geoChunkMs = geoChunkMs,

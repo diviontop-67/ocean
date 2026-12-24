@@ -83,6 +83,7 @@ function PlayerDataService:_setUnavailable(player: Player, reason: string)
 		Key = "User_" .. tostring(player.UserId),
 		Reason = reason,
 		Loaded = true,
+		LastLoadAttempt = os.clock(),
 		LastSaveAt = os.clock(),
 	}
 	pcall(function()
@@ -144,8 +145,13 @@ function PlayerDataService:Load(player: Player): boolean
 		return false
 	end
 	local existing = self.Profiles[player]
-	if existing ~= nil and existing.Loaded == true then
-		return existing.Available == true
+	if existing ~= nil then
+		if existing.Loaded == true and existing.Available == true then
+			return true
+		end
+		if existing.Loaded == true and existing.Available ~= true and os.clock() - (existing.LastLoadAttempt or 0) < 2 then
+			return false
+		end
 	end
 	local entry = {
 		Data = nil,
@@ -154,7 +160,11 @@ function PlayerDataService:Load(player: Player): boolean
 		Token = nil,
 		Key = "User_" .. tostring(player.UserId),
 		Loaded = false,
+		LastLoadAttempt = os.clock(),
 		LastSaveAt = os.clock(),
+		LastLeaseAt = os.clock(),
+		Revision = 0,
+		Saving = false,
 	}
 	self.Profiles[player] = entry
 	local ok, envelope = self:_loadEnvelope(player)
@@ -168,6 +178,7 @@ function PlayerDataService:Load(player: Player): boolean
 	entry.Token = if type(envelope.SessionLock) == "table" then envelope.SessionLock.Token else nil
 	entry.Dirty = false
 	entry.LastSaveAt = os.clock()
+	entry.LastLeaseAt = os.clock()
 	entry.StudioMock = self.StudioMock
 	if self.StudioMock then
 		self.MemoryStore[entry.Key] = entry.Data
@@ -197,6 +208,7 @@ function PlayerDataService:MarkDirty(player: Player): ()
 	local entry = self.Profiles[player]
 	if entry ~= nil and entry.Available == true then
 		entry.Dirty = true
+		entry.Revision = (entry.Revision or 0) + 1
 		if entry.StudioMock then
 			self.MemoryStore[entry.Key] = entry.Data
 		end
@@ -220,13 +232,15 @@ function PlayerDataService:Mutate(player: Player, callback: (any) -> (any, any))
 		entry.Data = changedProfile
 	end
 	entry.Dirty = true
+	entry.Revision = (entry.Revision or 0) + 1
 	if entry.StudioMock then
 		self.MemoryStore[entry.Key] = entry.Data
 	end
 	return true, result
 end
 
-function PlayerDataService:Save(player: Player, release: boolean?): boolean
+function PlayerDataService:Save(player: Player, release: boolean?, pass: number?): boolean
+	local passIndex = tonumber(pass) or 1
 	local entry = self.Profiles[player]
 	if entry == nil or entry.Available ~= true or entry.Data == nil then
 		return false
@@ -235,10 +249,20 @@ function PlayerDataService:Save(player: Player, release: boolean?): boolean
 		self.MemoryStore[entry.Key] = entry.Data
 		entry.Dirty = false
 		entry.LastSaveAt = os.clock()
+		entry.LastLeaseAt = os.clock()
 		if release == true then
 			self.Profiles[player] = nil
 		end
 		return true
+	end
+	-- Serialize writes per profile so an older snapshot can never land after a
+	-- newer one (mutations may happen while UpdateAsync yields).
+	while entry.Saving == true do
+		task.wait(0.05)
+		entry = self.Profiles[player]
+		if entry == nil or entry.Available ~= true or entry.Data == nil then
+			return false
+		end
 	end
 	if self.Store == nil then
 		return false
@@ -247,10 +271,13 @@ function PlayerDataService:Save(player: Player, release: boolean?): boolean
 	if token == nil then
 		return false
 	end
+	entry.Saving = true
+	local revisionAtSave = entry.Revision or 0
 	local snapshot = reconcile(entry.Data)
-	local now = os.time()
+	local success = false
 	for attempt = 1, MAX_RETRIES do
 		waitAttempt(attempt)
+		local now = os.time()
 		local ok, result = pcall(function()
 			return self.Store:UpdateAsync(entry.Key, function(old)
 				if type(old) ~= "table" or type(old.SessionLock) ~= "table" then
@@ -277,15 +304,73 @@ function PlayerDataService:Save(player: Player, release: boolean?): boolean
 			end)
 		end)
 		if ok and type(result) == "table" then
+			success = true
+			break
+		end
+	end
+	entry.Saving = false
+	if success then
+		entry.LastSaveAt = os.clock()
+		entry.LastLeaseAt = os.clock()
+		if (entry.Revision or 0) == revisionAtSave then
 			entry.Dirty = false
-			entry.LastSaveAt = os.clock()
 			if release == true then
 				self.Profiles[player] = nil
 			end
-			return true
+		else
+			-- A mutation landed while the async write was in flight; keep dirty
+			-- so the next autosave/checkpoint writes the newer revision.
+			entry.Dirty = true
+			if release == true then
+				if passIndex < 3 then
+					return self:Save(player, true, passIndex + 1)
+				end
+				warn(string.format("[PlayerDataService] profile for %s kept after repeated mid-save mutations", tostring(player.Name)))
+				return false
+			end
 		end
+		return true
 	end
 	warn(string.format("[PlayerDataService] save failed for %s", tostring(player.Name)))
+	return false
+end
+
+-- Extend the DataStore session lease without rewriting profile data. Needs to
+-- run well inside LEASE_SECONDS while a player stays connected, even when idle.
+function PlayerDataService:RenewLease(player: Player): boolean
+	local entry = self.Profiles[player]
+	if entry == nil or entry.Available ~= true or entry.StudioMock == true or self.Store == nil or entry.Token == nil then
+		return false
+	end
+	if entry.Saving == true then
+		return false
+	end
+	local token = entry.Token
+	local ok, result = pcall(function()
+		return self.Store:UpdateAsync(entry.Key, function(old)
+			if type(old) ~= "table" or type(old.SessionLock) ~= "table" then
+				return nil
+			end
+			if old.SessionLock.Token ~= token then
+				return nil
+			end
+			local nextEnvelope = {}
+			for k, v in pairs(old) do
+				nextEnvelope[k] = v
+			end
+			nextEnvelope.SessionLock = {
+				Token = token,
+				JobId = game.JobId,
+				ExpiresAt = os.time() + LEASE_SECONDS,
+			}
+			return nextEnvelope
+		end)
+	end)
+	if ok and type(result) == "table" then
+		entry.LastLeaseAt = os.clock()
+		return true
+	end
+	warn(string.format("[PlayerDataService] lease renewal failed for %s", tostring(player.Name)))
 	return false
 end
 
@@ -339,19 +424,41 @@ function PlayerDataService:Start(): ()
 		end)
 	end
 	local lastAutosave = os.clock()
-	local hb = RunService.Heartbeat:Connect(function()
+	local renewAccum = 0
+	local RENEW_CHECK_SECONDS = 5
+	local RENEW_EVERY_SECONDS = 45
+	local hb = RunService.Heartbeat:Connect(function(dt)
 		local now = os.clock()
-		if now - lastAutosave < AUTOSAVE_SECONDS then
-			return
-		end
-		lastAutosave = now
-		for player, entry in pairs(self.Profiles) do
-			if player.Parent == Players and entry.Available == true and entry.Dirty == true then
-				task.spawn(function()
-					pcall(function()
-						self:Save(player, false)
+		renewAccum += math.clamp(tonumber(dt) or 0, 0, 1)
+		if renewAccum >= RENEW_CHECK_SECONDS then
+			renewAccum = 0
+			for player, entry in pairs(self.Profiles) do
+				if player.Parent == Players
+					and entry.Available == true
+					and entry.StudioMock ~= true
+					and entry.Token ~= nil
+					and entry.Saving ~= true
+					and now - (entry.LastLeaseAttempt or entry.LastLeaseAt or 0) >= RENEW_EVERY_SECONDS
+				then
+					entry.LastLeaseAttempt = now
+					task.spawn(function()
+						pcall(function()
+							self:RenewLease(player)
+						end)
 					end)
-				end)
+				end
+			end
+		end
+		if now - lastAutosave >= AUTOSAVE_SECONDS then
+			lastAutosave = now
+			for player, entry in pairs(self.Profiles) do
+				if player.Parent == Players and entry.Available == true and entry.Dirty == true then
+					task.spawn(function()
+						pcall(function()
+							self:Save(player, false)
+						end)
+					end)
+				end
 			end
 		end
 	end)

@@ -47,6 +47,14 @@ Actions: `GetDebugState`, `ForcePOI`, `ForceEvent` (`FloatingCargo|FishShoal|Dis
 
 ## Verification summary
 
-- Lune: all 16 `tests/test_*.luau` pass; `test_gameplay_rules.luau` covers rules/settlements/phase transitions.
-- Studio Local Play single player (place v228): solo handoff → ActiveVoyage; chart/crew ping; cooking/eating; salvage + cargo; refit purchase and next-voyage reset; Returned and Lost debrief; monster reveal/resolve + HUD; ambient event spawn/recover; tunnel dock walk-up and next-voyage loop. Details/evidence in `HANDOFF.md` §0.A.
-- Unverified: published 2/4-player reserved-server/lobby + live DataStore; physical mobile devices; final art/audio polish. Greybox markers/proxies stand in for final models by design.
+- Lune: all 16 `tests/test_*.luau` pass (`test_gameplay_rules` 219/219, `test_ship_physics` 141/141, fishing core 1730 assertions, wave system all pass). Added coverage for navigation marker visibility, fish-shoal species weights, monster species/attack-style/leak-zone data, compact ship bounds, and `SessionCleanup`.
+- Studio Local Play single player (place v235, final pass):
+  - Solo handoff (`VoyageMode=Game`, `VoyageRuntimeMode=Game`) → tunnel transit → `ActiveVoyage/NormalSailing`; ship stays inside configured compact bounds, and boundary recovery turns the ship back inward instead of teleport-looping.
+  - Helm/IAS: real `X` press leaves the helm (`ShipHelmActive=false`, `ShipHudHelmActive=false`, hint switches to walk-the-deck); wheel zoom changes orbit distance `74→81`; `InputActionSystemActive=true`; contextual fishing hint/touch controls hide at helm (`FishingIdleHint=false`).
+  - Crew ping: real UI open + click sent `QA_CrewSignalsSent=1` (requires validated `VoyageRuntimeMode=Game` and sea phase) and showed the event marker.
+  - Guaranteed monster: reaching the return zone before any spawn forced a guaranteed `AbyssalSerpent` encounter (`MonsterEncounter/Approaching`); resolve then return settlement produced Returned debrief; ship-loss path also settled Lost/Debrief.
+  - Debrief + moored dock: Debrief marks ship `TT_Moored=true` (verified drift `vel≈0.3` over 6 s); Continue → Closed resets hull 100 / bilge 0, anchor Deployed; walk-off to refit counter shows `Ship Refit Counter` prompt (`OPEN REFITS`, `NEXT VOYAGE`); refit panel opens by real click; server refit purchase debits Marks and sets profile/ship attributes atomically; Next Voyage starts a new GUID session in open water with refits preserved and moored cleared.
+  - Tutorial cue overlap fixed: tutorial cue relocates to the left of centered modals (verified beside chart and beside Returned debrief); debrief includes next-refit availability line; leak location toast added.
+  - Visual telemetry: `StormSkyboxOnly=true`, `StormCloudCards=0`, `StormHeroClouds=0`; forced lightning swapped `SkyboxBk` base→flash→base; `ShipWakeSingleOwner=true`, `StormBoatVfx` not started, `ShipWakeVfx` has 14 pooled children; see `docs/VISUAL_OVERHAUL_REPORT.md` for screenshots/perf.
+  - Profile save/release race hardened (serialized saves, revision-aware retry before release, lease renewal) and stale per-session cleanup guarded against racing a newly started voyage.
+- Unverified: published 2/4-player reserved-server/lobby + live DataStore; physical mobile/phone-portrait device; low-graphics tier profiling; full albedo/normal/roughness-only material A/B. Greybox markers/proxies stand in for final models by design.

@@ -98,7 +98,7 @@ function CargoService:MarkBanked(sessionId: string)
 	end
 	local manifest = self.Manifests[sessionId]
 	if manifest ~= nil then
-		local marks = self.CargoRules.Bank(manifest)
+		local _, marks = self.CargoRules.Bank(manifest)
 		self:_broadcast(sessionId)
 		if self.Ctx.Analytics ~= nil and type(self.Ctx.Analytics.Increment) == "function" then
 			self.Ctx.Analytics.Increment("QA_CargoBankedMarks", tonumber(marks) or 0)

@@ -562,7 +562,7 @@ local function isCharacterAlive(player)
 	return true, root
 end
 
-local function getWeatherOpts()
+local function getWeatherOpts(player)
 	local weather = "Storm"
 	local timeOfDay = "Night"
 	local okW, rain = pcall(function()
@@ -577,7 +577,19 @@ local function getWeatherOpts()
 			weather = "Storm"
 		end
 	end
-	return { Weather = weather, TimeOfDay = timeOfDay }
+	local fishShoal = false
+	if Workspace:GetAttribute("TT_FishShoalActive") == true and player ~= nil then
+		local shoalPos = Workspace:GetAttribute("TT_FishShoalPosition")
+		local _, root = isCharacterAlive(player)
+		if typeof(shoalPos) == "Vector3" and root ~= nil then
+			local dx = root.Position.X - shoalPos.X
+			local dz = root.Position.Z - shoalPos.Z
+			if dx * dx + dz * dz <= 140 * 140 then
+				fishShoal = true
+			end
+		end
+	end
+	return { Weather = weather, TimeOfDay = timeOfDay, FishShoal = fishShoal }
 end
 
 -- ---------------------------------------------------------------------------
@@ -781,7 +793,12 @@ local function handleCast(player, payload)
 			return
 		end
 		local rng = Random.new()
-		local opts = getWeatherOpts()
+		local opts = getWeatherOpts(player)
+		if opts.FishShoal == true then
+			local dbg = getPoolDebug()
+			dbg:SetAttribute("FishingShoalBonus", true)
+			dbg:SetAttribute("QA_FishShoalCasts", (tonumber(dbg:GetAttribute("QA_FishShoalCasts")) or 0) + 1)
+		end
 		local species, totalWeight = FishCatalog.selectEligibleSpecies(s.zone, s.depth, s.baitKey, rng, opts)
 		if species == nil then
 			sendIdle(player, "Nothing is biting here")

@@ -206,10 +206,37 @@ local function sendInitialState(player: Player)
 	end
 end
 
+-- Helm first-control analytics + contextual Helm tip tracking.
+local firstHelmControl: { [Player]: boolean } = {}
+local helmTipShown: { [Player]: boolean } = {}
+local lastHelmTipAttempt: { [Player]: number } = {}
+local lastStateRequestAt: { [number]: number } = {}
+
+-- Docked/debrief hold: keep the hull at the tunnel/return point while the crew
+-- reads the debrief or refits, instead of letting default sail trim drift away.
+local function applyShipMoored(moored: boolean)
+	local root = ServiceUtil.getShipRoot()
+	if root == nil then
+		return
+	end
+	pcall(function()
+		root:SetAttribute("TT_Moored", moored == true)
+		if moored == true then
+			root.AssemblyLinearVelocity = Vector3.zero
+			root.AssemblyAngularVelocity = Vector3.zero
+		end
+	end)
+end
+
 -- Services --------------------------------------------------------------------
 local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
 	cleanupRegistry = cleanupRegistry,
 	onPhaseChanged = function(nextPhase: string, previousPhase: string, selfCtx: any)
+		if nextPhase == "Debrief" or nextPhase == "RescuedAfterShipLoss" or nextPhase == "Closed" then
+			applyShipMoored(true)
+		elseif nextPhase == "TunnelPreparation" or nextPhase == "Departing" or nextPhase == "ActiveVoyage" or nextPhase == "MonsterEncounter" or nextPhase == "ReturningToTunnel" then
+			applyShipMoored(false)
+		end
 		if remotes.VoyagePhaseChanged ~= nil then
 			local sessionId = selfCtx ~= nil and selfCtx.SessionId or nil
 			for _, player in ipairs(ServiceUtil.getCrewPlayersInSession(sessionId)) do
@@ -251,44 +278,63 @@ local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
 			if ctx.Refit ~= nil then
 				ctx.Refit:ApplyProfileRefitsToShip(nil)
 			end
+			if ctx.Progression ~= nil and type(ctx.Progression.ResetVoyageTracking) == "function" then
+				ctx.Progression:ResetVoyageTracking(sessionId)
+			end
 			if ctx.Analytics ~= nil then
-				ctx.Analytics.Log(nil, "VoyageStarted", 1)
-				ctx.Analytics.LogFunnel(nil, "ClearedTunnel")
+				local crew = ServiceUtil.getCrewPlayersInSession(sessionId)
+				ctx.Analytics.Log(crew[1], "VoyageStarted", 1)
+				for _, p in ipairs(crew) do
+					ctx.Analytics.LogFunnel(p, "ClearedTunnel")
+				end
 			end
 			if cleanupRegistry ~= nil and type(sessionId) == "string" then
-				cleanupRegistry:Register(sessionId, "Events", function()
+				local function registerCleanup(key: string, callback: () -> ())
+					cleanupRegistry:Register(sessionId, key, function()
+						if ctx.Voyage ~= nil and ctx.Voyage.SessionId ~= sessionId then
+							return
+						end
+						callback()
+					end)
+				end
+				registerCleanup("Events", function()
 					if ctx.Events ~= nil then
 						ctx.Events:CleanupAll()
 					end
 				end)
-				cleanupRegistry:Register(sessionId, "Monsters", function()
+				registerCleanup("Monsters", function()
 					if ctx.Monsters ~= nil then
 						ctx.Monsters:ResetForVoyage(nil, 1)
 					end
 				end)
-				cleanupRegistry:Register(sessionId, "Salvage", function()
+				registerCleanup("Salvage", function()
 					if ctx.Salvage ~= nil then
 						ctx.Salvage:ResetSession(nil)
 					end
 				end)
-				cleanupRegistry:Register(sessionId, "Inventory", function()
+				registerCleanup("Inventory", function()
 					if ctx.Inventory ~= nil then
 						ctx.Inventory:ClearAll()
 					end
 				end)
-				cleanupRegistry:Register(sessionId, "Cooking", function()
+				registerCleanup("Cooking", function()
 					if ctx.Cooking ~= nil then
 						ctx.Cooking:CancelForVoyageEnd()
 					end
 				end)
-				cleanupRegistry:Register(sessionId, "Cargo", function()
+				registerCleanup("Cargo", function()
 					if ctx.Cargo ~= nil then
 						ctx.Cargo:CleanupSession(sessionId)
 					end
 				end)
-				cleanupRegistry:Register(sessionId, "POI", function()
+				registerCleanup("POI", function()
 					if ctx.POI ~= nil then
 						ctx.POI:ClearAnnouncements()
+					end
+				end)
+				registerCleanup("Progression", function()
+					if ctx.Progression ~= nil and type(ctx.Progression.ResetVoyageTracking) == "function" then
+						ctx.Progression:ResetVoyageTracking(nil)
 					end
 				end)
 			end
@@ -353,11 +399,20 @@ local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
 		if ctx.Anchor ~= nil then
 			ctx.Anchor:RemovePlayer(player)
 		end
+		if ctx.POI ~= nil then
+			ctx.POI:RemovePlayer(player)
+		end
 		if ctx.Inventory ~= nil then
 			ctx.Inventory:ClearPlayer(player)
 		end
 		if ctx.Analytics ~= nil then
 			ctx.Analytics.RemovePlayer(player)
+		end
+		firstHelmControl[player] = nil
+		helmTipShown[player] = nil
+		lastHelmTipAttempt[player] = nil
+		if lastStateRequestAt ~= nil then
+			lastStateRequestAt[player.UserId] = nil
 		end
 	end,
 }) or nil
@@ -388,11 +443,16 @@ ctx.onShipLost = function(reason: string?)
 	end
 end
 ctx.AudioEvent = function(eventName: string)
-	-- Semantic audio event hook; existing ship/storm audio remains owned by their
-	-- modules. Publish for audio routers / future localized emitters without
-	-- creating duplicate global weather beds.
+	-- Semantic audio event hook: fire the one-shot event name to clients so the
+	-- existing ShipAudioController router can map it onto owned ship/water
+	-- one-shots without creating duplicate global weather/ocean beds.
 	if ServiceUtil ~= nil then
 		ServiceUtil.setDebugAttribute("TT_LastAudioEvent", eventName)
+	end
+	if remotes.GameplayAudioEvent ~= nil then
+		pcall(function()
+			remotes.GameplayAudioEvent:FireAllClients(eventName)
+		end)
 	end
 end
 ctx.MonsterProxyFolder = nil
@@ -559,9 +619,12 @@ if ctx.Stations ~= nil then
 		shipSyncAccum = 0
 		if ServiceUtil.getShipRoot() ~= nil then
 			if ctx.Refit ~= nil then
-				pcall(function()
-					ctx.Refit:ApplyProfileRefitsToShip(nil)
-				end)
+				local phase = ctx.Voyage ~= nil and ctx.Voyage.Phase or "AwaitingValidatedPlayers"
+				if phase ~= "ActiveVoyage" and phase ~= "MonsterEncounter" and phase ~= "ReturningToTunnel" then
+					pcall(function()
+						ctx.Refit:ApplyProfileRefitsToShip(nil)
+					end)
+				end
 			end
 			if ctx.Stations ~= nil and (ctx.Stations.MarkersFolder == nil or ctx.Stations.MarkersFolder.Parent == nil) then
 				pcall(function()
@@ -659,6 +722,11 @@ end
 
 if remotes.RequestGameplayState ~= nil then
 	remotes.RequestGameplayState.OnServerEvent:Connect(function(player)
+		local now = os.clock()
+		if now - (lastStateRequestAt[player.UserId] or 0) < 0.25 then
+			return
+		end
+		lastStateRequestAt[player.UserId] = now
 		pcall(function()
 			if ctx.ProfileAdapter ~= nil then
 				ctx.ProfileAdapter:Load(player)
@@ -681,6 +749,51 @@ if remotes.RequestGameplayState ~= nil then
 				ctx.Refit:SendState(player)
 			end
 		end)
+	end)
+end
+
+-- First helm control analytics + Helm tip, validated against the real seat.
+if remotes.HelmInput ~= nil then
+	remotes.HelmInput.OnServerEvent:Connect(function(player, payload)
+		if type(payload) ~= "table" then
+			return
+		end
+		local ship = ServiceUtil.getShipModel()
+		local seats = ship ~= nil and ship:FindFirstChild("Seats") or nil
+		local helmSeat = seats ~= nil and seats:FindFirstChild("HelmSeat") or nil
+		local char = player.Character
+		local humanoid = char ~= nil and char:FindFirstChildOfClass("Humanoid") or nil
+		if helmSeat == nil or not helmSeat:IsA("Seat") or humanoid == nil or helmSeat.Occupant ~= humanoid then
+			return
+		end
+		local throttle = tonumber(payload.Throttle) or 0
+		local rudder = tonumber(payload.Rudder) or 0
+		local trim = tonumber(payload.SailTrim) or 0
+		local brake = tonumber(payload.Brake) or 0
+		if throttle == 0 and rudder == 0 and trim == 0 and brake == 0 then
+			return
+		end
+		if not firstHelmControl[player] then
+			firstHelmControl[player] = true
+			if ctx.Analytics ~= nil then
+				ctx.Analytics.Log(player, "FirstHelmControl", 1)
+				ctx.Analytics.LogFunnel(player, "FirstHelmControl")
+			end
+		end
+		if not helmTipShown[player] and ctx.Tutorial ~= nil then
+			local profile = profileAdapter ~= nil and profileAdapter:Get(player) or nil
+			if type(profile) == "table" and type(profile.TutorialSeen) == "table" and profile.TutorialSeen.Helm == true then
+				helmTipShown[player] = true
+			else
+				local now = os.clock()
+				if now - (lastHelmTipAttempt[player] or 0) >= 1.0 then
+					lastHelmTipAttempt[player] = now
+					if ctx.Tutorial:Show(player, "Helm") then
+						helmTipShown[player] = true
+					end
+				end
+			end
+		end
 	end)
 end
 

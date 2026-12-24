@@ -202,6 +202,11 @@ local stormAngler = FishCatalog.speciesWeight(angler, "DeepWreck", 90, "Squid", 
 check(nightAngler > dayAngler, "night boosts anglerfish")
 check(stormAngler > nightAngler, "storm + night stacks")
 check(baseAngler == dayAngler, "day has no modifier")
+local shoalAngler = FishCatalog.speciesWeight(angler, "DeepWreck", 90, "Squid", { FishShoal = true })
+local shoalHerring = FishCatalog.speciesWeight(FishCatalog.Get("Herring"), "ShallowKelp", 15, "Worm", { FishShoal = true })
+local baseHerring = FishCatalog.speciesWeight(FishCatalog.Get("Herring"), "ShallowKelp", 15, "Worm", nil)
+check(shoalAngler > baseAngler, "fish shoal boosts rare deep species")
+check(shoalHerring < baseHerring, "fish shoal shifts mix away from common baitfish")
 local speciesWithOpts = FishCatalog.selectEligibleSpecies("DeepWreck", 90, "Squid", zeroRng, { Weather = "Storm", TimeOfDay = "Night" })
 check(speciesWithOpts ~= nil and speciesWithOpts.Key == "Ling", "opts accepted by selector")
 -- same seeded rng -> same species sequence

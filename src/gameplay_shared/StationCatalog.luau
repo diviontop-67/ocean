@@ -40,7 +40,7 @@ local StationCatalog = {
 		DisplayName = "Anchor Windlass",
 		Position = Vector3.new(0, 2, -22),
 		MaxUseDistance = 12,
-		RequiresActiveVoyage = false,
+		RequiresActiveVoyage = true,
 		CooldownSeconds = 0.6,
 	},
 	BilgePump = {

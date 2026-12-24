@@ -21,6 +21,7 @@ local ALLOWED_EVENTS = {
 	FirstFishCaught = true,
 	FirstFishCooked = true,
 	RefitPurchased = true,
+	RefitShopOpened = true,
 	ShipBoarded = true,
 	FirstHelmControl = true,
 }
@@ -35,6 +36,7 @@ local COUNTER_BY_EVENT = {
 	FirstFishCaught = "QA_FishCaught",
 	FirstFishCooked = "QA_FishCooked",
 	RefitPurchased = "QA_RefitsPurchased",
+	RefitShopOpened = "QA_RefitShopOpened",
 	ShipBoarded = "QA_ShipBoarded",
 	FirstHelmControl = "QA_FirstHelmControl",
 }

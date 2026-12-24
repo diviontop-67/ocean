@@ -279,6 +279,13 @@ check(ShipOwnershipController.evaluateFlags(snap({ z = -3600 }), limits) == "bou
 check(ShipOwnershipController.evaluateFlags(snap({ y = -90 }), limits) == "bounds_y", "below world flagged")
 check(ShipOwnershipController.evaluateFlags(snap({ y = 160 }), limits) == "bounds_y", "above sky flagged")
 check(ShipOwnershipController.evaluateFlags(snap({ x = 0 / 0 }), limits) == "nonfinite", "NaN position flagged")
+local compactLimits = table.clone(limits)
+compactLimits.bounds = { minX = -950, maxX = 750, minZ = -650, maxZ = 950, minY = -40, maxY = 160 }
+check(ShipOwnershipController.evaluateFlags(snap({ x = 760, z = 0 }), compactLimits) == "bounds_xz", "compact map east edge flagged")
+check(ShipOwnershipController.evaluateFlags(snap({ x = -960, z = 0 }), compactLimits) == "bounds_xz", "compact map west edge flagged")
+check(ShipOwnershipController.evaluateFlags(snap({ x = -420, z = -660 }), compactLimits) == "bounds_xz", "compact map south edge flagged")
+check(ShipOwnershipController.evaluateFlags(snap({ x = -420, z = 300 }), compactLimits) == nil, "tunnel inside compact map bounds")
+check(ShipOwnershipController.evaluateFlags(snap({ x = 150, z = 110 }), compactLimits) == nil, "Broken Fleet inside compact map bounds")
 
 -- 9. Finite sanity sweep ---------------------------------------------------------
 local allFinite = true

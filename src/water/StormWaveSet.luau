@@ -8,11 +8,11 @@ spray / shore VFX), StormShoreVfx, StormFoamVfx and StormOceanServer (boat
 buoyancy + height parity) so every system samples the exact same surface.
 
 Spectrum model (config.Spectrum):
-  * Stable component bank of 6-10 deliberate components per preset mapped to
+  * Stable component bank of 10 deliberate components per storm preset mapped to
     five frequency layers (LongSwell, CrossSwell, WindSea, ShortChop,
     MicroDetail) and multi-scale classes small/medium/big/huge:
-      - long swell (big + rare huge packet), cross swell (big), wind sea
-        (medium), short chop + micro detail (small).
+      - long swell (big + rare huge packet), cross swell (medium),
+        wind sea (medium), short chop + micro detail (small).
   * Every component has its own fixed wavelength, direction, phase and
     deep-water dispersion omega = sqrt(g*k) (1 stud = 0.28 m); phases never
     reset when the sea state changes.

@@ -849,8 +849,12 @@ do
 end
 
 -- Boat wake rings + bow spray + impact splash bursts.
+-- Single wake owner contract (visuals overhaul): ShipWakeController owns the
+-- active textured stern wake and bow/side spray. Keep the legacy adapter module
+-- available as a fallback, but do not start it alongside ShipWakeController.
+local ENABLE_LEGACY_BOAT_VFX = false
 local boatVfx = nil
-do
+if ENABLE_LEGACY_BOAT_VFX then
 	local okMod, mod = pcall(function()
 		return require(sharedFolder:WaitForChild("StormBoatVfx", 5))
 	end)
@@ -932,6 +936,10 @@ end
 local function applyTintAlpha(alpha)
 	local cc = tintEffect
 	if cc == nil or cc.Parent == nil then
+		return
+	end
+	if Workspace:GetAttribute("OceanDebugColorCorrection") == false then
+		cc.Enabled = false
 		return
 	end
 	alpha = math.clamp(alpha, 0, 1)
@@ -1538,7 +1546,7 @@ end
 -- Loop + debug
 -- ===========================================================================
 local debugAccum = 0
-local debugState = { key = "", particlesOff = false, savedSpec = nil, weatherPaused = false }
+local debugState = { key = "", particlesOff = false, savedSpec = nil, weatherPaused = false, ccOff = false, ccSaved = nil }
 local cachedAnalysisWaveSet = nil
 local cachedAnalysis = nil
 local function getWaveAnalysis(ws)
@@ -1602,12 +1610,15 @@ local function applyDebugToggles()
 	local waveGeo = attrEnabled("OceanDebugWaveGeometry") and attrEnabled("OceanDebugBaseWater")
 	local rocks = attrEnabled("OceanDebugRocks")
 	local obstacle = attrEnabled("OceanDebugObstacleInteraction")
-	local proxies = Workspace:GetAttribute("OceanDebugProxies") == true
+	local probes = Workspace:GetAttribute("OceanDebugProxies") == true
+	local specular = Workspace:GetAttribute("OceanDebugSpecular") ~= false
+	local colorCorrection = Workspace:GetAttribute("OceanDebugColorCorrection") ~= false
 	local revealHidden = isRevealHidden()
 	local key = table.concat({
 		tostring(albedo), tostring(normal), tostring(roughness), tostring(overlays),
 		tostring(foam), tostring(particles), tostring(reflections), tostring(waveGeo),
 		tostring(rocks), tostring(obstacle), tostring(proxies), tostring(revealHidden),
+		tostring(specular), tostring(colorCorrection),
 	}, "|")
 	if key == debugState.key then
 		return
@@ -1627,6 +1638,7 @@ local function applyDebugToggles()
 	renderer.DebugOverlays = overlays
 	renderer.DebugWaveGeometry = waveGeo
 	renderer.DebugObstacleInteraction = obstacle
+	renderer.DebugSpecular = specular
 	if lod ~= nil and lod.meshPart ~= nil then
 		lod.meshPart.LocalTransparencyModifier = if waveGeo and not revealHidden then 0 else 1
 	end
@@ -1674,6 +1686,38 @@ local function applyDebugToggles()
 	elseif debugState.savedSpec ~= nil then
 		light.EnvironmentSpecularScale = debugState.savedSpec
 		debugState.savedSpec = nil
+	end
+	-- Material A/B isolation: OceanDebugColorCorrection=false disables every
+	-- ColorCorrectionEffect (Lighting storm grade + camera tint) without
+	-- changing the weather owner's values, and restores them on re-enable.
+	if not colorCorrection then
+		if not debugState.ccOff then
+			debugState.ccOff = true
+			debugState.ccSaved = {}
+			local function capture(root)
+				if root == nil then
+					return
+				end
+				for _, d in ipairs(root:GetDescendants()) do
+					if d:IsA("ColorCorrectionEffect") then
+						table.insert(debugState.ccSaved, { inst = d, enabled = d.Enabled })
+						d.Enabled = false
+					end
+				end
+			end
+			capture(light)
+			capture(Workspace.CurrentCamera)
+		end
+	elseif debugState.ccOff then
+		for _, saved in ipairs(debugState.ccSaved or {}) do
+			if saved.inst ~= nil and saved.inst.Parent ~= nil then
+				pcall(function()
+					saved.inst.Enabled = saved.enabled
+				end)
+			end
+		end
+		debugState.ccOff = false
+		debugState.ccSaved = nil
 	end
 end
 

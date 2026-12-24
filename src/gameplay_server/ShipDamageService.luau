@@ -109,6 +109,9 @@ function ShipDamageService:AddLeak(zoneId: string, severity: number): boolean
 	self.State.Leaks[zoneId] = zone
 	self.Dirty = true
 	self:_publish()
+	if self.Ctx.AudioEvent ~= nil then
+		pcall(self.Ctx.AudioEvent, "Ship.Hull.Leak")
+	end
 	return true
 end
 
@@ -125,15 +128,24 @@ function ShipDamageService:RepairLeak(zoneId: string, amount: number): boolean
 	end
 	self.Dirty = true
 	self:_publish()
+	if self.Ctx.AudioEvent ~= nil then
+		pcall(self.Ctx.AudioEvent, "Ship.Repair")
+	end
 	return true
 end
 
 function ShipDamageService:RepairWorstLeak(amount: number): string?
+	return self:RepairWorstLeakForSide(nil, amount)
+end
+
+function ShipDamageService:RepairWorstLeakForSide(side: string?, amount: number): string?
+	local wantSuffix = if side == "Port" then "Port" elseif side == "Starboard" then "Starboard" else nil
 	local bestId, bestSeverity = nil, 0
 	for zoneId, leak in pairs(self.State.Leaks) do
 		if leak.IsPatched ~= true and leak.Severity > bestSeverity then
-			bestId = zoneId
-			bestSeverity = leak.Severity
+			if wantSuffix == nil or string.sub(zoneId, -#wantSuffix) == wantSuffix then
+				bestId, bestSeverity = zoneId, leak.Severity
+			end
 		end
 	end
 	if bestId == nil then
@@ -149,6 +161,9 @@ function ShipDamageService:PumpBurst(amount: number): number
 	self.State.BilgeWater = math.max(0, before - removed)
 	self.Dirty = true
 	self:_publish()
+	if self.Ctx.AudioEvent ~= nil then
+		pcall(self.Ctx.AudioEvent, "Ship.BilgePump")
+	end
 	return before - self.State.BilgeWater
 end
 
@@ -179,7 +194,10 @@ function ShipDamageService:TakeDamage(amount: number, zoneId: string?, leakSever
 		end)
 	end
 	if self.State.HullHealth <= 0 then
-		self:_triggerLost("HullFailure")
+		-- Sustained critical window (handled in Step) gives the crew a fair
+		-- warning/recovery beat before rescue rather than instant sinking.
+		self.Dirty = true
+		self:_publish()
 	end
 end
 
@@ -210,11 +228,13 @@ function ShipDamageService:Step(dt: number)
 		self.State.BilgeWater = math.clamp(self.State.BilgeWater + inflow * safeDt, 0, 100)
 		self.Dirty = true
 	end
-	if self.State.BilgeWater >= 100 then
+	local hullCritical = self.State.HullHealth <= 0
+	local bilgeCritical = self.State.BilgeWater >= 100
+	if hullCritical or bilgeCritical then
 		if self.CriticalSince == nil then
 			self.CriticalSince = Workspace:GetServerTimeNow()
 		elseif Workspace:GetServerTimeNow() - self.CriticalSince >= 4 then
-			self:_triggerLost("Flooded")
+			self:_triggerLost(if hullCritical then "HullFailure" else "Flooded")
 		end
 	else
 		self.CriticalSince = nil

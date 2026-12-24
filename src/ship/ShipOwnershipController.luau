@@ -108,6 +108,7 @@ function ShipOwnershipController.new(ship, opts)
 
 	local controls = self.config.Controls or {}
 	local own = self.config.Ownership or {}
+	local ownBounds = own.Bounds or self.config.Bounds
 	local maxSpeed = controls.MaxForwardSpeed or 32
 	self.limits = {
 		maxSpeed = math.max(own.MaxSpeed or 0, maxSpeed * 1.8 + 8),
@@ -116,12 +117,12 @@ function ShipOwnershipController.new(ship, opts)
 		teleportDelta = 26.0,
 		teleportExplainMargin = 20.0,
 		bounds = {
-			minX = -3500,
-			maxX = 3500,
-			minZ = -3500,
-			maxZ = 3500,
-			minY = -80,
-			maxY = 150,
+			minX = (ownBounds and (ownBounds.minX or ownBounds.MinX)) or -3500,
+			maxX = (ownBounds and (ownBounds.maxX or ownBounds.MaxX)) or 3500,
+			minZ = (ownBounds and (ownBounds.minZ or ownBounds.MinZ)) or -3500,
+			maxZ = (ownBounds and (ownBounds.maxZ or ownBounds.MaxZ)) or 3500,
+			minY = (ownBounds and (ownBounds.minY or ownBounds.MinY)) or -80,
+			maxY = (ownBounds and (ownBounds.maxY or ownBounds.MaxY)) or 150,
 		},
 		flagsBeforeRecovery = 3,
 		flagLogInterval = own.FlagLogInterval or 4.0,
@@ -282,11 +283,27 @@ function ShipOwnershipController:_recover(reason, pos, velocity)
 
 	if reason == "bounds_xz" or reason == "bounds_y" then
 		-- Large out-of-bounds failure: snap back inside the play volume.
-		local bx = math.clamp(pos.X, -3200, 3200)
-		local by = math.clamp(pos.Y, 6, 120)
-		local bz = math.clamp(pos.Z, -3200, 3200)
+		local b = limits.bounds or {}
+		local minX, maxX = tonumber(b.minX or b.MinX) or -3500, tonumber(b.maxX or b.MaxX) or 3500
+		local minZ, maxZ = tonumber(b.minZ or b.MinZ) or -3500, tonumber(b.maxZ or b.MaxZ) or 3500
+		local minY, maxY = tonumber(b.minY or b.MinY) or 4, tonumber(b.maxY or b.MaxY) or 140
+		local bx = math.clamp(pos.X, minX + 24, maxX - 24)
+		local by = math.clamp(pos.Y, math.max(6, minY + 4), maxY - 4)
+		local bz = math.clamp(pos.Z, minZ + 24, maxZ - 24)
+		local clampedPos = Vector3.new(bx, by, bz)
+		local inward = Vector3.zero
+		if pos.Z < minZ or pos.Z > maxZ then
+			inward = Vector3.new(0, 0, if pos.Z < minZ then 1 else -1)
+		elseif pos.X < minX or pos.X > maxX then
+			inward = Vector3.new(if pos.X < minX then 1 else -1, 0, 0)
+		end
 		pcall(function()
-			root.CFrame = CFrame.new(bx, by, bz) * root.CFrame.Rotation
+			if inward.Magnitude > 0.5 then
+				local flat = Vector3.new(inward.X, 0, inward.Z).Unit
+				root.CFrame = CFrame.lookAt(clampedPos, clampedPos + flat)
+			else
+				root.CFrame = CFrame.new(bx, by, bz) * root.CFrame.Rotation
+			end
 			root.AssemblyLinearVelocity = Vector3.zero
 			root.AssemblyAngularVelocity = Vector3.zero
 		end)

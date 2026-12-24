@@ -5,10 +5,10 @@ StormFoamVfx - pooled, surface-conforming elongated crest foam patches.
 - Bounded pool (<=16 desktop / <=10 mobile) built once in start(); no
   per-frame Instance creation.  No collision, touch or query on any patch.
 - Scoring reads WaterSurfaceSampler.sample (FoamMask / Compression /
-  Breaking) plus a wind factor:
+      Breaking) plus a wind factor:
       score = crestFoam * (0.78 + 0.22*wind) + wind*steepGate*0.16
   Wind can only modulate physically compressed/breaking crests; it can never
-  spawn foam on a smooth surface.  Birth threshold > 0.58, hold > 0.40 with
+  spawn foam on a smooth surface.  Birth threshold 0.50, hold 0.36 with
   hysteresis via life shortening, lifetime 1-4 s.
 - Spawn rate is token-bucket capped (sparse, never blankets the sea) and
   uses deterministic golden-angle ring scans around the camera.
@@ -38,10 +38,10 @@ local DEFAULTS = {
 	scanInterval = 0.18,
 	rockScanInterval = 0.70,
 	conformInterval = 1 / 15,
-	spawnRateDesktop = 2.8,
-	spawnRateMobile = 1.6,
-	birthScore = 0.54,
-	holdScore = 0.38,
+	spawnRateDesktop = 3.0,
+	spawnRateMobile = 1.7,
+	birthScore = 0.50,
+	holdScore = 0.36,
 	minLife = 1.0,
 	maxLife = 4.0,
 	windDirection = Vector3.new(0, 0, 1),
