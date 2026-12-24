@@ -1,0 +1,93 @@
+--!strict
+--[[
+MonsterCatalog - launch roster (Kraken grappler, Abyssal Serpent pursuer) with
+server-authoritative health, damage, telegraph, vulnerability and reward data.
+]]
+
+local MonsterCatalog = {
+	Kraken = {
+		Id = "Kraken",
+		DisplayName = "The Kraken",
+		Kind = "Grappler",
+		BaseHealth = 100,
+		HealthPerExtraCrew = 40,
+		MaxHealth = 260,
+		AttackDamage = 16,
+		LeakZone = "MidPort",
+		LeakSeverity = 0.55,
+		TelegraphSeconds = 3.0,
+		AttackSeconds = 1.2,
+		VulnerableSeconds = 5.0,
+		RetreatSeconds = 4.0,
+		AttackInterval = 9.0,
+		HarpoonDamage = 24,
+		HarpoonCooldown = 1.1,
+		EscapeDistance = 260,
+		EscapeAfterSeconds = 120,
+		Rewards = {
+			Escaped = { Marks = 15, CaptainXP = 25 },
+			DrivenOff = { Marks = 40, CaptainXP = 60 },
+			Defeated = { Marks = 75, CaptainXP = 100 },
+		},
+		AudioClue = "kraken_clue",
+		AudioReveal = "kraken_reveal",
+		AudioAttack = "kraken_attack",
+	},
+	AbyssalSerpent = {
+		Id = "AbyssalSerpent",
+		DisplayName = "The Abyssal Serpent",
+		Kind = "Pursuer",
+		BaseHealth = 110,
+		HealthPerExtraCrew = 45,
+		MaxHealth = 290,
+		AttackDamage = 14,
+		LeakZone = "BowStarboard",
+		LeakSeverity = 0.45,
+		TelegraphSeconds = 2.6,
+		AttackSeconds = 1.0,
+		VulnerableSeconds = 4.5,
+		RetreatSeconds = 4.0,
+		AttackInterval = 8.0,
+		HarpoonDamage = 26,
+		HarpoonCooldown = 1.0,
+		EscapeDistance = 280,
+		EscapeAfterSeconds = 120,
+		Rewards = {
+			Escaped = { Marks = 15, CaptainXP = 25 },
+			DrivenOff = { Marks = 45, CaptainXP = 65 },
+			Defeated = { Marks = 80, CaptainXP = 110 },
+		},
+		AudioClue = "serpent_clue",
+		AudioReveal = "serpent_reveal",
+		AudioAttack = "serpent_attack",
+	},
+}
+
+local Order = { "Kraken", "AbyssalSerpent" }
+
+function MonsterCatalog.Get(id: string)
+	return MonsterCatalog[id]
+end
+
+function MonsterCatalog.HealthFor(id: string, crewCount: number): number
+	local spec = MonsterCatalog[id]
+	if type(spec) ~= "table" then
+		return 100
+	end
+	local extra = math.clamp(math.floor(tonumber(crewCount) or 1) - 1, 0, 3)
+	return math.min(spec.MaxHealth, spec.BaseHealth + spec.HealthPerExtraCrew * extra)
+end
+
+function MonsterCatalog.Pick(seed: number, index: number?): string
+	local i = math.max(1, math.floor(tonumber(index) or 1))
+	local idx = ((i - 1) % #Order) + 1
+	return Order[idx]
+end
+
+return table.freeze({
+	Roster = table.freeze(MonsterCatalog),
+	Order = table.freeze(Order),
+	Get = MonsterCatalog.Get,
+	HealthFor = MonsterCatalog.HealthFor,
+	Pick = MonsterCatalog.Pick,
+})

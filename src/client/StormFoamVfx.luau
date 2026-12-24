@@ -38,10 +38,10 @@ local DEFAULTS = {
 	scanInterval = 0.18,
 	rockScanInterval = 0.70,
 	conformInterval = 1 / 15,
-	spawnRateDesktop = 2.2,
-	spawnRateMobile = 1.35,
-	birthScore = 0.58,
-	holdScore = 0.40,
+	spawnRateDesktop = 2.8,
+	spawnRateMobile = 1.6,
+	birthScore = 0.54,
+	holdScore = 0.38,
 	minLife = 1.0,
 	maxLife = 4.0,
 	windDirection = Vector3.new(0, 0, 1),
@@ -239,7 +239,7 @@ function StormFoamVfx:_build()
 		img.BackgroundTransparency = 1
 		img.Size = UDim2.fromScale(1, 1)
 		img.Image = self.Texture
-		img.ImageColor3 = Color3.fromRGB(232, 238, 242)
+		img.ImageColor3 = Color3.fromRGB(205, 216, 221)
 		img.ImageTransparency = 1
 		img.ScaleType = Enum.ScaleType.Stretch
 		img.ResampleMode = Enum.ResamplerMode.Default
@@ -362,9 +362,9 @@ function StormFoamVfx:_spawn(x, z, height, normal, velocity, length, width, life
 	best.seed = self:_nextUnit() * 6.283
 	local shade = 0.86 + 0.14 * self:_nextUnit()
 	best.img.ImageColor3 = Color3.fromRGB(
-		math.floor(220 * shade),
-		math.floor(228 * shade),
-		math.floor(234 * shade)
+		math.floor(198 * shade),
+		math.floor(209 * shade),
+		math.floor(214 * shade)
 	)
 	pcall(function()
 		best.img.Rotation = math.floor(self:_nextUnit() * 360)
@@ -414,6 +414,15 @@ function StormFoamVfx:_scanCrests(time, camPos)
 	end
 	local length = clamp(8.0 + bestDist * 0.09, 8.0, 16.0)
 	local width = clamp(length * (0.26 + 0.10 * bestComp), 2.2, 5.0)
+	-- Irregular variety: elongated 55%, small scattered 25%, broad crest patch 20%.
+	local shapeRoll = self:_nextUnit()
+	if shapeRoll < 0.25 then
+		length *= 0.55
+		width *= 0.8
+	elseif shapeRoll > 0.80 then
+		width *= 1.55
+		length *= 1.12
+	end
 	if self:_nearActive(bestX, bestZ, length * 0.55) then
 		return
 	end
@@ -534,10 +543,40 @@ function StormFoamVfx:_applyTransform(slot)
 	slot.img.ImageTransparency = 1.0 - alpha
 end
 
+function StormFoamVfx:getActiveCount(): number
+	local count = 0
+	for _, slot in ipairs(self.Slots) do
+		if slot.active then
+			count += 1
+		end
+	end
+	return count
+end
+
+function StormFoamVfx:_publishStatsIfDue(dt: number)
+	self._statsAccum = (self._statsAccum or 0) + (tonumber(dt) or 0)
+	if self._statsAccum < 0.5 then
+		return
+	end
+	self._statsAccum = 0
+	pcall(function()
+		local dbg = Workspace:FindFirstChild("PoolDebug")
+		if dbg == nil then
+			dbg = Instance.new("Folder")
+			dbg.Name = "PoolDebug"
+			dbg.Parent = Workspace
+		end
+		dbg:SetAttribute("FoamPatchesActive", self:getActiveCount())
+		dbg:SetAttribute("FoamPatchesMax", self.MaxPatches)
+		dbg:SetAttribute("FoamTotalSpawned", self.Spawned)
+	end)
+end
+
 function StormFoamVfx:update(dt, waveSet, camera)
 	if not self.Running then
 		return
 	end
+	self:_publishStatsIfDue(dt)
 	if waveSet ~= nil and waveSet ~= self.WaveSet then
 		self:setWaveSet(waveSet)
 	end

@@ -492,6 +492,38 @@ function ShipCameraController:setZoomTarget(distance)
 	self.orbitTargetDistance = math.clamp(distance, self.orbitMinDistance, self.orbitMaxDistance)
 end
 
+-- Guide-compatible external orbit/zoom API (Input Action System / custom input).
+function ShipCameraController:setOrbitInput(delta: Vector2)
+	if typeof(delta) ~= "Vector2" then
+		return
+	end
+	local dx, dy = delta.X, delta.Y
+	if dx ~= dx or dx == math.huge or dx == -math.huge then
+		dx = 0
+	end
+	if dy ~= dy or dy == math.huge or dy == -math.huge then
+		dy = 0
+	end
+	if self.orbitEnabled then
+		self:orbitBy(-dx * self.yawSensitivity, -dy * self.pitchSensitivity)
+	end
+end
+
+function ShipCameraController:setOrbitEnabled(enabled: boolean)
+	self.apiOrbitEnabled = enabled == true
+	if not self.apiOrbitEnabled then
+		self:_releaseAllInput()
+		self:_setOrbitEnabled(false)
+	end
+end
+
+function ShipCameraController:setZoomInput(amount: number)
+	if type(amount) ~= "number" or amount ~= amount then
+		return
+	end
+	self:zoomBy(amount)
+end
+
 function ShipCameraController:setTouchRegionFilter(filter)
 	self.touchRegionFilter = if type(filter) == "function" then filter else nil
 end

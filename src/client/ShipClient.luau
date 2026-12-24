@@ -232,6 +232,32 @@ if camera ~= nil and camera.setTouchRegionFilter ~= nil and hud ~= nil and hud.i
 	end)
 end
 
+-- Cross-platform helm input via Input Action System (legacy polling fallback).
+local inputSetup = nil
+do
+	local okFolder, clientFolder = pcall(function()
+		return ReplicatedStorage:WaitForChild("GameplayClient", 8)
+	end)
+	if okFolder and clientFolder ~= nil then
+		local setupModule = clientFolder:FindFirstChild("ShipInputSetup")
+		if setupModule ~= nil then
+			local okReq, mod = pcall(require, setupModule)
+			if okReq and type(mod) == "table" and type(mod.new) == "function" then
+				local okNew, instance = pcall(mod.new, { hud = hud, player = player })
+				if okNew and type(instance) == "table" then
+					inputSetup = instance
+					pcall(function()
+						if playerGui ~= nil then
+							playerGui:SetAttribute("InputActionSystemActive", instance.Available == true)
+							playerGui:SetAttribute("InputActionTouchBindings", instance.TouchBindings or 0)
+						end
+					end)
+				end
+			end
+		end
+	end
+end
+
 -- Intro state handling ----------------------------------------------------------
 local currentState = nil
 local function applyState(state)
@@ -515,46 +541,61 @@ end
 local function readHelmInput(out)
 	local throttle, rudder, trim, brake = 0, 0, 0, 0
 
-	if UserInputService:IsKeyDown(Enum.KeyCode.W) then
-		throttle += 1
-	end
-	if UserInputService:IsKeyDown(Enum.KeyCode.S) then
-		throttle -= 1
-	end
-	if UserInputService:IsKeyDown(Enum.KeyCode.D) then
-		rudder += 1
-	end
-	if UserInputService:IsKeyDown(Enum.KeyCode.A) then
-		rudder -= 1
-	end
-	if UserInputService:IsKeyDown(Enum.KeyCode.E) then
-		trim += 1
-	end
-	if UserInputService:IsKeyDown(Enum.KeyCode.Q) then
-		trim -= 1
-	end
-	if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
-		brake = 1
-	end
+	if inputSetup ~= nil and inputSetup.Available == true then
+		local actionInput = inputSetup:read()
+		throttle += actionInput.Throttle or 0
+		rudder += actionInput.Rudder or 0
+		trim += actionInput.SailTrim or 0
+		brake = math.max(brake, actionInput.Brake or 0)
+	else
+		if UserInputService:IsKeyDown(Enum.KeyCode.W) then
+			throttle += 1
+		end
+		if UserInputService:IsKeyDown(Enum.KeyCode.S) then
+			throttle -= 1
+		end
+		if UserInputService:IsKeyDown(Enum.KeyCode.D) then
+			rudder += 1
+		end
+		if UserInputService:IsKeyDown(Enum.KeyCode.A) then
+			rudder -= 1
+		end
+		if UserInputService:IsKeyDown(Enum.KeyCode.E) then
+			trim += 1
+		end
+		if UserInputService:IsKeyDown(Enum.KeyCode.Q) then
+			trim -= 1
+		end
+		if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+			brake = 1
+		end
 
-	local gamepad = readGamepadInput(gamepadScratch)
-	throttle += gamepad.Throttle
-	rudder += gamepad.Rudder
-	trim += gamepad.Trim
-	if gamepad.Brake > brake then
-		brake = gamepad.Brake
+		local gamepad = readGamepadInput(gamepadScratch)
+		throttle += gamepad.Throttle
+		rudder += gamepad.Rudder
+		trim += gamepad.Trim
+		if gamepad.Brake > brake then
+			brake = gamepad.Brake
+		end
 	end
 
 	if hud ~= nil and hud.getTouchInput ~= nil then
-		local ok, touch = pcall(function()
-			return hud:getTouchInput()
-		end)
-		if ok and type(touch) == "table" then
-			throttle += touch.Throttle or 0
-			rudder += touch.Rudder or 0
-			trim += touch.SailTrim or 0
-			if (touch.Brake or 0) > brake then
-				brake = touch.Brake
+		local useHudTouch = true
+		if inputSetup ~= nil and inputSetup.Available == true and (inputSetup.TouchBindings or 0) > 0 then
+			-- Touch UIButton bindings already feed InputAction state.
+			useHudTouch = false
+		end
+		if useHudTouch then
+			local ok, touch = pcall(function()
+				return hud:getTouchInput()
+			end)
+			if ok and type(touch) == "table" then
+				throttle += touch.Throttle or 0
+				rudder += touch.Rudder or 0
+				trim += touch.SailTrim or 0
+				if (touch.Brake or 0) > brake then
+					brake = touch.Brake
+				end
 			end
 		end
 	end
@@ -624,6 +665,9 @@ RunService.Heartbeat:Connect(function(dt)
 	local displayInput = ZERO_INPUT
 	if isHelm then
 		wasHelm = true
+		if inputSetup ~= nil then
+			inputSetup:setEnabled(true)
+		end
 		-- Explicit leave input: X key or the touch LEAVE HELM button. Space stays
 		-- the helm brake while seated; any stray jump request that would stand
 		-- the character out of the seat is cleared unless a leave was requested.
@@ -684,6 +728,9 @@ RunService.Heartbeat:Connect(function(dt)
 	else
 		leaveKeyWasDown = false
 		touchLeaveWasDown = false
+		if inputSetup ~= nil then
+			inputSetup:setEnabled(false)
+		end
 		if wasHelm then
 			wasHelm = false
 			if hud ~= nil and hud.clearTouchInput ~= nil then

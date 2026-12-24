@@ -25,7 +25,7 @@ end
 -- optimized PBR maps while the loading parchment is visible so the title never
 -- flashes untextured MeshParts after the boot overlay fades.
 local bootPreloadList: { any } = {}
-for _, templateName in ipairs({ "MenuPierModel", "MenuHutModel", "MenuLighthouseModel" }) do
+for _, templateName in ipairs({ "MenuPierModel", "MenuHutModel", "MenuShipModel" }) do
 	local template = ReplicatedStorage:FindFirstChild(templateName)
 	if template ~= nil then
 		local mesh = if template:IsA("MeshPart") then template else template:FindFirstChildWhichIsA("MeshPart", true)

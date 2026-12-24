@@ -21,25 +21,25 @@ export type LodSpec = {
 }
 
 local Palette = {
-	-- Dark cold storm-sea palette (Sea of Thieves / North Sea refs):
-	-- near-black navy troughs, slate blue-grey faces, silver-grey wet crests,
-	-- off-white/grey foam. Deliberately desaturated; no turquoise.
-	Band0Dark = Color3.fromRGB(5, 13, 21), -- #050D15 deepest trough
-	Band0Light = Color3.fromRGB(10, 22, 33), -- #0A1621
-	Band1Dark = Color3.fromRGB(13, 28, 40), -- #0D1C28 main deep water
-	Band1Light = Color3.fromRGB(28, 48, 62), -- #1C303E main deep water
-	Band2Dark = Color3.fromRGB(36, 58, 66), -- #243A42 mid wave face (muted slate-teal)
-	Band2Light = Color3.fromRGB(68, 96, 104), -- #446068 lit steel-slate face
-	Band3Dark = Color3.fromRGB(114, 138, 144), -- #728A90 silver-slate crest
-	Band3Light = Color3.fromRGB(190, 204, 208), -- #BECCD0 bright wet crest
-	FoamShadow = Color3.fromRGB(137, 148, 154), -- #89949A grey foam body
-	FoamBody = Color3.fromRGB(212, 218, 221), -- #D4DADD off-white foam
-	FoamBright = Color3.fromRGB(241, 243, 243), -- #F1F3F3 spray tips
+	-- Cold North Atlantic storm palette: near-black navy troughs, desaturated
+	-- slate-blue wave faces, steel-slate lit shoulders, cold silver highlights
+	-- and off-white/grey foam. No tropical turquoise.
+	Band0Dark = Color3.fromRGB(3, 9, 17),
+	Band0Light = Color3.fromRGB(7, 17, 29),
+	Band1Dark = Color3.fromRGB(9, 22, 36),
+	Band1Light = Color3.fromRGB(20, 39, 56),
+	Band2Dark = Color3.fromRGB(30, 49, 63),
+	Band2Light = Color3.fromRGB(54, 76, 91),
+	Band3Dark = Color3.fromRGB(93, 116, 129),
+	Band3Light = Color3.fromRGB(151, 171, 181),
+	FoamShadow = Color3.fromRGB(113, 127, 134),
+	FoamBody = Color3.fromRGB(196, 207, 211),
+	FoamBright = Color3.fromRGB(231, 238, 239),
 	-- Legacy aliases used by shared utilities.
-	FoamWhite = Color3.fromRGB(241, 243, 243),
+	FoamWhite = Color3.fromRGB(231, 238, 239),
 	MintPale = Color3.fromRGB(172, 188, 198),
-	Specular = Color3.fromRGB(230, 240, 246), -- cold silver highlight
-	Fresnel = Color3.fromRGB(146, 170, 186), -- cold sky-grey grazing reflection
+	Specular = Color3.fromRGB(218, 231, 238),
+	Fresnel = Color3.fromRGB(112, 141, 160),
 }
 
 local StormHorizonHaze = {
@@ -57,23 +57,14 @@ local RampBands = {
 	{ Palette.Band3Dark, Palette.Band3Light },
 }
 
--- Single continuous warped-grid ocean sheet (warpAlpha 0.12 desktop / 0.11
--- mobile). Actual measured XZ cell spacing:
---   desktop 24x24: ~10.0 studs at the recentre centre, stretching to
---                  ~276 studs at the +/-1000-stud horizon (625 verts / 1,152 tris)
---   mobile  20x20: ~11.0 studs at the recentre centre, stretching to
---                  ~325 studs at the +/-1000-stud horizon (441 verts / 800 tris)
--- Nyquist wavelength (2 * spacing): ~20 studs desktop (~22 mobile) at centre,
--- ~553 (~650 mobile) studs at the horizon. Shortest geometric component in
--- the spectrum bank is microA at 14 studs (chopB 22, chopA 26) - shorter than
--- the centre Nyquist wavelength on both grids, so that final micro band is
--- undersampled in vertex geometry (carried mostly by analytic shading
--- normals / detail maps, not as a clean resolved mesh wave).
--- One mesh eliminates LOD holes, cracks and overlap seams entirely.
+-- Single continuous warped-grid ocean sheet. First test tier (guide Phase C):
+-- desktop 28x28 (~8.6 studs centre spacing), mobile 24x24 (~9.2 studs).
+-- One mesh eliminates LOD holes, cracks and overlap seams entirely. Profile
+-- OceanNear UpdateMs/ShadeMs before considering 32/26.
 local LODs: { LodSpec } = {
 	{
 		name = "OceanNear",
-		cells = 24,
+		cells = 28,
 		size = 2000,
 		recenterRadius = 30,
 		updateEvery = 1,
@@ -87,7 +78,7 @@ local LODs: { LodSpec } = {
 local MobileLODs: { LodSpec } = {
 	{
 		name = "OceanNear",
-		cells = 20,
+		cells = 24,
 		size = 2000,
 		recenterRadius = 30,
 		updateEvery = 1,
@@ -240,16 +231,16 @@ local StormOceanConfig = {
 		-- vs the previous bank so the same calibrated Hs feels more alive without
 		-- changing the long-swell dominance or the foldover budget.
 		ComponentBank = {
-			{ Key = "microA", Layer = "MicroDetail", Class = "small", Wavelength = 14.0, DirectionOffsetDeg = 22, Phase = 0.7, NominalAmplitude = 1.00 },
-			{ Key = "chopA", Layer = "ShortChop", Class = "small", Wavelength = 26.0, DirectionOffsetDeg = -18, Phase = 2.1, NominalAmplitude = 3.00 },
-			{ Key = "chopB", Layer = "ShortChop", Class = "small", Wavelength = 22.0, DirectionOffsetDeg = 24, Phase = 4.4, NominalAmplitude = 1.90 },
-			{ Key = "windA", Layer = "WindSea", Class = "medium", Wavelength = 64.0, DirectionOffsetDeg = -6, Phase = 1.3, NominalAmplitude = 2.00 },
-			{ Key = "windB", Layer = "WindSea", Class = "medium", Wavelength = 48.0, DirectionOffsetDeg = 8, Phase = 3.7, NominalAmplitude = 1.45 },
-			{ Key = "crossA", Layer = "CrossSwell", Class = "medium", Wavelength = 120.0, DirectionOffsetDeg = -25, Phase = 5.2, NominalAmplitude = 2.85 },
-			{ Key = "crossB", Layer = "CrossSwell", Class = "medium", Wavelength = 100.0, DirectionOffsetDeg = 25, Phase = 0.4, NominalAmplitude = 2.50 },
-			{ Key = "longA", Layer = "LongSwell", Class = "big", Wavelength = 175.0, DirectionOffsetDeg = 10, Phase = 2.8, NominalAmplitude = 1.75 },
-			{ Key = "longB", Layer = "LongSwell", Class = "big", Wavelength = 205.0, DirectionOffsetDeg = 20, Phase = 5.6, NominalAmplitude = 1.45 },
-			{ Key = "hugeA", Layer = "LongSwell", Class = "huge", Wavelength = 250.0, DirectionOffsetDeg = -16, Phase = 1.1, NominalAmplitude = 4.30, Envelope = true },
+			{ Key = "microA", Layer = "MicroDetail", Class = "small", Wavelength = 14.0, DirectionOffsetDeg = 18, Phase = 0.7, NominalAmplitude = 1.00 },
+			{ Key = "chopA", Layer = "ShortChop", Class = "small", Wavelength = 26.0, DirectionOffsetDeg = -14, Phase = 2.1, NominalAmplitude = 3.00 },
+			{ Key = "chopB", Layer = "ShortChop", Class = "small", Wavelength = 22.0, DirectionOffsetDeg = 12, Phase = 4.4, NominalAmplitude = 1.90 },
+			{ Key = "windA", Layer = "WindSea", Class = "medium", Wavelength = 64.0, DirectionOffsetDeg = -8, Phase = 1.3, NominalAmplitude = 2.00 },
+			{ Key = "windB", Layer = "WindSea", Class = "medium", Wavelength = 48.0, DirectionOffsetDeg = 6, Phase = 3.7, NominalAmplitude = 1.45 },
+			{ Key = "crossA", Layer = "CrossSwell", Class = "medium", Wavelength = 120.0, DirectionOffsetDeg = -36, Phase = 5.2, NominalAmplitude = 2.85 },
+			{ Key = "crossB", Layer = "CrossSwell", Class = "medium", Wavelength = 100.0, DirectionOffsetDeg = 32, Phase = 0.4, NominalAmplitude = 2.50 },
+			{ Key = "longA", Layer = "LongSwell", Class = "big", Wavelength = 175.0, DirectionOffsetDeg = 5, Phase = 2.8, NominalAmplitude = 1.75 },
+			{ Key = "longB", Layer = "LongSwell", Class = "big", Wavelength = 205.0, DirectionOffsetDeg = 13, Phase = 5.6, NominalAmplitude = 1.45 },
+			{ Key = "hugeA", Layer = "LongSwell", Class = "huge", Wavelength = 250.0, DirectionOffsetDeg = -7, Phase = 1.1, NominalAmplitude = 4.30, Envelope = true },
 		},
 	},
 	-- Rocky storm island: shallow bathymetry makes waves shoal/steepen/break and
@@ -297,20 +288,20 @@ local StormOceanConfig = {
 
 	-- Lighting/specular styling (renderer-side, independent of Lighting service).
 	KeyLightDirection = Vector3.new(-0.42, 0.50, -0.76).Unit, -- matches cloud gap (-Z) + sunbreak glow
-	SpecularPower = 64,
-	SpecularStrength = 0.08,
-	SpecularThreshold = 0.58,
-	FresnelStrength = 0.15,
+	SpecularPower = 36,
+	SpecularStrength = 0.09,
+	SpecularThreshold = 0.78,
+	FresnelStrength = 0.10,
 
 	-- Foam: persistent per-vertex foam buffer from Jacobian compression + crest
-	-- steepness breaking; decays over ~6.5 s and trails behind breaking crests.
+	-- steepness breaking; decays over ~5 s and trails behind breaking crests.
 	FoamSourceThreshold = 0.64,
 	FoamSourceFalloff = 0.28,
-	FoamRimThreshold = 0.68,
+	FoamRimThreshold = 0.70,
 	FoamRimWidth = 0.40,
 	FoamNoiseAmount = 0.36,
 	FoamDecaySeconds = 5.0,
-	MaxFoamOpacity = 0.84,
+	MaxFoamOpacity = 0.80,
 
 	-- PBR surface-detail stack on the dynamic Near mesh (SurfaceAppearance template):
 	--   ColorMap     = StormOcean_DetailV4 (subtle wind-ripple brush lines, no foam flecks)

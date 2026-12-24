@@ -4,6 +4,8 @@ __pycache__/
 *.pyc
 *.pyo
 _tmp*
+_tmp_push_list.txt
+_push_*.json
 *.log
 .DS_Store
 Thumbs.db

@@ -1,6 +1,45 @@
 # HANDOFF — TEMPEST TIDE (Roblox storm ocean)
 
-_Last updated: 2026-12-23. GitHub repo: **https://github.com/diviontop-67/ocean.git** (branch `main`; initial import pushed as commit `4e032cf`). Studio place saved to Roblox **version 167** (place `98704929584390`, universe `10791409101`, Studio place name `Ocean in progress`)._
+_Last updated: 2026-12-24. GitHub repo: **https://github.com/diviontop-67/ocean.git** (branch `main`; initial import pushed as commit `4e032cf`). Studio place saved to Roblox **version 228** (place `98704929584390`, universe `10791409101`, Studio place name `Ocean in progress`)._
+
+> **2026-12-24 addendum — read this first.** Sections 1–12 below are retained from the 2026-12-23 baseline; where they conflict with this addendum, the addendum is newer. See also `docs/GAMEPLAY_SYSTEMS.md`.
+
+### 0.A 2026-12-24 verified additions (place v228)
+
+**Visual overhaul (gameplay)**
+- Gameplay sky is now V6 skybox-only: `StormSkyConfig.SkyFaces` base/flash V6 2048px face sets; `SkyboxOnly=true`; `StormWeather.ensureBuilt()` now skips `StormCloudDeck.new` entirely under SkyboxOnly (no cloud card Parts, no hero mesh volumes, Terrain Clouds disabled). Runtime verified: `StormSkyboxOnly=true`, `StormCloudCards=0`, `StormHeroClouds=0`; screenshot `assets/final/gameplay_v6_skyboxonly_2026-12-24.png` shows clean V6 painted sky without blurry cloud cards. `StormSkyConfig.SkyFaces.flash` remains wired for lightning swaps.
+- Water: cold North Atlantic palette in `StormOceanConfig.Palette` + real Blinn specular lobe in `StormOceanRenderer` using `SpecularPower/Strength/Threshold` (`ndh` half-vector, restrained max lerp 0.18).
+- Waves: restrained cross-swell directional spread in `StormWaveSet`; all wave/sea-state tests pass. `tests/test_wave_system.luau` foam check now derives its compression lower bound from `foamThreshold`/`foamFalloff` instead of the old fixed 0.36.
+- Foam/wake: `StormOceanConfig` crest foam tuned; `ShipWakeController` uses pooled alpha-textured sampler-conforming wake patches (`StormOcean_FoamLaceV4`), plus bow/stern foam mounds and side spray; runtime screenshot shows textured wake patch trailing the stern (no flat plates).
+- Client HUD coordination: `GameplayHudCoordinator` shared state coordinates ShipHud/FishingClient/new gameplay overlay; responsive logic keys compact layout off viewport width `<900` (not short Studio window height), prompts hide for Helm/Fishing stations and render actionable buttons only.
+
+**Core pre-model gameplay (new modules; all registered in `tools/sync_storm_ocean.sh`)**
+- Shared pure rules (`src/gameplay_shared/`): `GameConfig`, `GameplayRemoteNames`, `FishCatalog`, `HungerRules`, `ItemCatalog`, `ProgressionConfig`, `ProfileSchema`, `POICatalog`, `MonsterCatalog`, `VoyageRules`, `RefitCatalog`, `RefitRules`, `SalvageLootTables`, `CargoRules`, `SettlementRules`, `CrewSignalCatalog`, `TutorialCatalog`, `NavigationMath`, `OceanConfig`.
+- Server (`src/gameplay_server/`): `GameplayBootstrap.server` (single composition root + Studio QA hook `ServerScriptService.TT_GameplayQAHook`), `ServiceUtil`, `VoyageContextService`, `PlayerDataService` (DataStore lease/reconcile/autosave; StudioMock in Studio), `ProfileAdapter`, `HungerService`, `InventoryService`, `CookingService`, `CargoService`, `ProgressionService`, `POIService`, `SalvageNodeService`, `SeaEventDirector`, `MonsterEncounterService`, `ShipStationService`, `ShipDamageService`, `AnchorService`, `RefitService`, `CrewSignalService`, `TutorialService`, `VoyageSettlementService`, `GreyboxWorld`, `GameplayAnalytics`, `SessionCleanup`, `RateLimiter`.
+- Client (`src/gameplay_client/`): `GameplayClient.client` boot, `GameplayOverlay` (status strip/readiness/station prompt/toast/monster HUD/salvage progress/cooking/refit/debrief), `NavigationHUD` (chart/waypoint), `CrewSignalClient` (ping wheel/marker/toast), `ContextualGuide` (tutorial cue), `GameplayHudCoordinator`.
+- Helm input extended via Input Action System + touch controls in existing ship client/ship camera orbit/zoom/collision, preserving `HelmInput` payload/rate/seat rules. Audit `src/ship/ShipClient.luau`, `ShipSystemServer.luau`, `ShipCameraController.luau` for exact integration points.
+- Tunnel refit loop: Greybox `TunnelRefitPoint`, walkable `TunnelDock` (collision group `ShipRail` so only standing `Crew` collide; ship hull/decks pass through, verified transit reaches `ActiveVoyage`), refit transaction (Marks debit, profile `PurchasedRefits`, ship `Refit_*` attrs, next-voyage application), and two-stage post-voyage flow:
+  1. `VoyageDebrief` modal (Continue) → server `RequestContinueVoyage` first press moves `Debrief → Closed`, repairs ship condition (`Hull 100/Bilge 0`), docks ship for refitting/exploration; tunnel dock + `ShipCrewManager` recovery exemption (radius 30 around refit marker in docked phases) lets crew walk to the counter.
+  2. At refit counter prompt: `OPEN REFITS` + `NEXT VOYAGE` (phase `Closed`); refit panel also has `NEXT VOYAGE`. Second `RequestContinueVoyage` starts a fresh session: new GUID `VoyageSessionId`, new seed, `Awaiting → TunnelPreparation → Departing → ActiveVoyage`, ship moved to `(-420,4.5,220)`, crew healed/placed on deck, cargo/inventory/hunger/salvage/monsters/events/settlement reset, profile Marks/refits preserved.
+- Voyage phase fixes: `onPhaseChanged` only resets per-voyage resources when entering `ActiveVoyage` from a non-`MonsterEncounter` phase (stops monster/voyage reset loops); monster funnel count only on first spawn; `SeaEventDirector:Start()` actually called in bootstrap so ambient events tick/recover; `GameplayAnalytics.Increment` added and CargoService no longer calls a nonexistent `incrementCounter`; settlement apply/finalize wrapped in `pcall` with frozen retry; debrief summary built with `table.insert` (fixes nil hole/error on Returned outcome).
+
+**Studio runtime evidence (single-player Studio Local Play, place v228)**
+- Solo handoff from title: `VoyageMode=Game`, `VoyageRuntimeMode=Game`, tunnel transit reaches `ActiveVoyage/NormalSailing` after dock collision fix.
+- HUD/prompt: status strip, rank/marks/hold/hunger/hull/bilge/anchor, chart and crew callout panels opened via real mouse clicks; crew ping `MonsterSighted` produced `QA_CrewSignalsSent=1`, marker visible, toast `Fury · MONSTER SIGHTED`.
+- Cooking/eating: galley prompt → panel → `COOK` (8 s) → `EAT`; hunger 55→100, `QA_FishCooked=1`.
+- Salvage: `BrokenFleet_Crate_02` prompt → `SEARCH` → cargo 0→16/100 (est 32 Marks), `QA_CargoItemsAdded=1`, node `OpenedBySession` set, toast + cargo HUD updated.
+- Refit: at docked counter (`Closed`) prompt `OPEN REFITS`/`NEXT VOYAGE`; panel displayed 3 refits + NEXT VOYAGE; bought Hull Reinforcement (Marks 240→140, `RefitHullLevel=1`, ship `Refit_HullLevel=1`, `QA_RefitsPurchased=1`); `NEXT VOYAGE` started fresh session at ocean with Marks 140, `Refit_HullLevel=1`, hull100/bilge0, `QA_VoyagesStarted` incremented.
+- Settlement/debrief: `ForceReturnSettlement` after 5 cargo units → `Debrief` phase, `QA_SettlementsReturned=1`, Marks 0→15, debrief visible with title `VOYAGE COMPLETE`, summary `Outcome: Returned | Marks earned: 15 · Captain XP: 50 | Cargo returned: 5/100 units (est. 15 Marks) | Monster: None | ...`; Continue → `Closed`, hull100/bilge0, hold reset. Lost path earlier verified title `RESCUED`, Lost summary, Continue dock/refit access.
+- Monsters: `ForceMonsterReveal` → Kraken, phase `MonsterEncounter`, HUD `THE KRAKEN / APPROACHING`; `ForceMonsterResolve DrivenOff` → `ActiveVoyage`, marks +40, HUD hidden, `QA_VoyagesStarted` unchanged (no reset loop).
+- Ambient: after `SeaEventDirector:Start` fix, `ForceEvent FloatingCargo` spawned near ship, ship overlap recovered it: cargo 0→5, `ActiveAmbientEvents=0`, parts destroyed, `QA_AmbientEventsSpawned=1`, `QA_CargoItemsAdded=1`.
+- Navigation chart, crew wheel, refit panel, cooking panel, debrief panel and ocean skybox-only view verified by screenshots (viewport logical 1274×406, physical 1911×609).
+- Full Lune suite: all 16 `tests/test_*.luau` pass (gameplay rules 87/87; wave system all pass; etc.). Compile check: 164 Luau files, 0 failed.
+
+**Limits / still unverified**
+- Published 2/4-player reserved-server/lobby flow and live DataStore saves not tested (existing Blocked/environment notes below; Studio uses ProfileAdapter StudioMock + solo same-place handoff).
+- No physical mobile device test; responsive rules were verified only at the Studio 1274×406 short/wide window (compact logic now width-based).
+- Studio place v228 saved; source/docs/tests/screenshot committed and pushed to `origin main` after this save. `dbg` wake texture warning for `rbxassetid://134499178161727` appeared in console ("No asset content representation found") while a wake still rendered from cached/fallback; verify asset in published place.
+- The gameplay roadmap is launch-scope greybox/proxy systems, not final art/audio polish; existing ship features beyond this addendum remain as previously implemented in repo.
 
 This file is the single source of truth for continuing the project in a new chat. Read it fully first, then read the referenced docs/specs.
 

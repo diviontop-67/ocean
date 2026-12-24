@@ -799,10 +799,10 @@ local function buildHeroBoard(
 	-- they just pick out the wood/brass moldings and give the frame a soft halo.
 	local frameLightColor = Color3.fromRGB(255, 204, 132)
 	local frameLightSpecs = {
-		{ Name = "BoardFrameLightTL", Offset = Vector3.new(-9.2, 5.3, -2.0), Brightness = 0.95, Range = 6.5 },
-		{ Name = "BoardFrameLightTR", Offset = Vector3.new(9.2, 5.3, -2.0), Brightness = 0.95, Range = 6.5 },
-		{ Name = "BoardFrameLightBL", Offset = Vector3.new(-9.2, -5.3, -2.0), Brightness = 0.72, Range = 5.4 },
-		{ Name = "BoardFrameLightBR", Offset = Vector3.new(9.2, -5.3, -2.0), Brightness = 0.72, Range = 5.4 },
+		{ Name = "BoardFrameLightTL", Offset = Vector3.new(-9.6, 5.6, -2.4), Brightness = 0.48, Range = 4.8 },
+		{ Name = "BoardFrameLightTR", Offset = Vector3.new(9.6, 5.6, -2.4), Brightness = 0.48, Range = 4.8 },
+		{ Name = "BoardFrameLightBL", Offset = Vector3.new(-9.6, -5.6, -2.4), Brightness = 0.32, Range = 4.0 },
+		{ Name = "BoardFrameLightBR", Offset = Vector3.new(9.6, -5.6, -2.4), Brightness = 0.32, Range = 4.0 },
 	}
 	for _, spec in ipairs(frameLightSpecs) do
 		local host = makePart(stats, model, {
@@ -991,7 +991,7 @@ local function addLightGlow(
 			CFrame = CFrame.new(worldPos),
 			Color = color,
 			Material = Enum.Material.Neon,
-			Transparency = 0.8,
+			Transparency = 0.85,
 			Shape = Enum.PartType.Ball,
 			CastShadow = false,
 		})
@@ -1003,7 +1003,7 @@ local function addLightGlow(
 			CFrame = CFrame.new(worldPos),
 			Color = color,
 			Material = Enum.Material.Neon,
-			Transparency = 0.92,
+			Transparency = 0.95,
 			Shape = Enum.PartType.Ball,
 			CastShadow = false,
 		})
@@ -1095,7 +1095,7 @@ local function buildExtraHarborModels(stats: Stats, harbor: Model, nodes: { [str
 		end
 		local lampColor = Color3.fromRGB(255, 186, 104)
 		local lampPos = layerPos(pier2Cfg.LanternLocal)
-		local lampCore = addLightGlow(stats, dockLeft, "Pier2Lantern", lampPos, lampColor, 0.44, 0.86, 1.38)
+		local lampCore = addLightGlow(stats, dockLeft, "Pier2Lantern", lampPos, lampColor, 0.26, 0.52, 0.78)
 		local light = makePointLight(
 			stats,
 			lampCore,
@@ -1118,22 +1118,26 @@ local function buildExtraHarborModels(stats: Stats, harbor: Model, nodes: { [str
 			local yaw = math.rad(hutCfg.YawDegrees or 0)
 			local baseCenter = Vector3.new(hutCfg.CenterLocal.X, -0.45, hutCfg.CenterLocal.Z)
 			local deckCF = layerCF(CFrame.new(baseCenter) * CFrame.Angles(0, yaw, 0))
+			local deckW = math.max(hut.Size.X + 3.0, 20)
+			local deckD = math.max(hut.Size.Z + 3.0, 20)
 			local deck = makePart(stats, harbor, {
 				Name = "HutDeck",
-				Size = Vector3.new(29.0, 0.9, 25.8),
+				Size = Vector3.new(deckW, 0.9, deckD),
 				CFrame = deckCF,
 				Color = Palette.DarkWood,
 				Material = Enum.Material.WoodPlanks,
 				CastShadow = false,
 			})
 			nodes.HutDeck = deck
+			local halfW = deckW * 0.5 - 1.2
+			local halfD = deckD * 0.5 - 1.2
 			local pileOffsets = {
-				Vector3.new(-13.2, 0, -11.4),
-				Vector3.new(13.2, 0, -11.4),
-				Vector3.new(-13.2, 0, 11.4),
-				Vector3.new(13.2, 0, 11.4),
-				Vector3.new(0, 0, -11.4),
-				Vector3.new(0, 0, 11.4),
+				Vector3.new(-halfW, 0, -halfD),
+				Vector3.new(halfW, 0, -halfD),
+				Vector3.new(-halfW, 0, halfD),
+				Vector3.new(halfW, 0, halfD),
+				Vector3.new(0, 0, -halfD),
+				Vector3.new(0, 0, halfD),
 			}
 			for i, off in ipairs(pileOffsets) do
 				local p = deckCF:PointToWorldSpace(Vector3.new(off.X, -4.3, off.Z))
@@ -1150,24 +1154,9 @@ local function buildExtraHarborModels(stats: Stats, harbor: Model, nodes: { [str
 			-- actual hanging lantern cages only.)
 		end
 	end
-
-	local lighthouseCfg = Layout.Lighthouse
-	if lighthouseCfg ~= nil and nodes.DistantLand ~= nil then
-		local lighthouse = cloneLayoutMesh(stats, lighthouseCfg, "LighthouseModel", nodes.DistantLand, false, 92082142204239)
-		if lighthouse ~= nil then
-			nodes.Lighthouse = lighthouse
-			local baseY = lighthouseCfg.BaseY or (Layout.WaterTopY or -3.2)
-			local beaconY = baseY + lighthouseCfg.OriginalSize.Y * lighthouseCfg.Scale * (lighthouseCfg.BeaconHeight or 0.82)
-			local beaconPos = Vector3.new(lighthouseCfg.CenterLocal.X, beaconY, lighthouseCfg.CenterLocal.Z)
-			local beaconColor = Color3.fromRGB(255, 218, 152)
-			local beacon = addLightGlow(stats, nodes.DistantLand, "LighthouseBeacon", layerPos(beaconPos), beaconColor, 1.35, 2.9, 4.9)
-			beacon.Name = "LighthouseBeacon"
-			local beaconLight = makePointLight(stats, beacon, "LighthouseBeaconLight", beaconColor, 2.0, 70)
-			nodes.LighthouseBeacon = beacon
-			nodes.LighthouseBeaconLight = beaconLight
-		end
-	end
 end
+
+
 
 local function buildDock(stats: Stats, harbor: Model)
 	local dock = Instance.new("Folder")
@@ -1649,6 +1638,67 @@ end
 -- was removed per user request now that the detailed Tripo pier is in place)
 --------------------------------------------------------------------------------
 
+local function hideBaseParts(container: Instance?, except: Instance?)
+	if container == nil then
+		return
+	end
+	for _, d in ipairs(container:GetDescendants()) do
+		if d ~= except and d:IsA("BasePart") then
+			d.Transparency = 1
+			d.CanCollide = false
+			d.CanTouch = false
+			d.CanQuery = false
+		elseif d ~= except and d:IsA("Beam") then
+			d.Enabled = false
+		elseif d:IsA("PointLight") or d:IsA("SpotLight") then
+			d.Enabled = false
+		end
+	end
+end
+
+local function buildTitleModelShip(stats: Stats, menuFolder: Folder, nodes: { [string]: Instance }): MeshPart?
+	local cfg = Layout.ShipModel
+	if cfg == nil then
+		return nil
+	end
+	local template = ReplicatedStorage:FindFirstChild(cfg.ModelName)
+	if template == nil then
+		return nil
+	end
+	local templateMesh = if template:IsA("MeshPart") then template else template:FindFirstChildWhichIsA("MeshPart", true)
+	if templateMesh == nil then
+		return nil
+	end
+	local mesh = templateMesh:Clone()
+	mesh.Name = "ModelShipMesh"
+	mesh.Anchored = true
+	mesh.CanCollide = false
+	mesh.CanTouch = false
+	mesh.CanQuery = false
+	mesh.CastShadow = true
+	mesh.Size = templateMesh.Size * cfg.Scale
+	mesh.CFrame = layerCF(CFrame.new(cfg.CenterLocal) * CFrame.Angles(0, math.rad(cfg.YawDegrees or 0), 0))
+	local appearance = mesh:FindFirstChildOfClass("SurfaceAppearance")
+	if appearance ~= nil and cfg.TintColor ~= nil then
+		pcall(function()
+			appearance.Color = cfg.TintColor
+		end)
+	end
+	mesh.Parent = menuFolder
+	stats.parts += 1
+	nodes.ModelShip = mesh
+	-- Replace the procedural placeholder silhouette and its floating stern
+	-- lantern glow with the imported detailed ship model.
+	hideBaseParts(nodes.Ship)
+	if nodes.ShipLantern ~= nil then
+		hideBaseParts(nodes.ShipLantern)
+	end
+	if nodes.ShipLanternLight ~= nil then
+		nodes.ShipLanternLight.Enabled = false
+	end
+	return mesh
+end
+
 local function buildForeground(stats: Stats, menuFolder: Folder, nodes: { [string]: Instance }): Model
 	local fg = Instance.new("Model")
 	fg.Name = "Foreground"
@@ -1783,16 +1833,16 @@ local function buildLanterns(stats: Stats, menuFolder: Folder, nodes: { [string]
 	end
 
 	local keyGlowPos = if useModelLantern then layerPos(Layout.Pier.LanternLocal) else layerPos(Layout.KeyLantern.PositionLocal)
-	local keyColor = Color3.fromRGB(255, 192, 112)
+	local keyColor = Color3.fromRGB(255, 178, 92)
 	local keyCore = addLightGlow(
 		stats,
 		dockLantern,
 		"KeyLantern",
 		keyGlowPos,
 		keyColor,
-		if useModelLantern then 0.42 else 0.34,
-		0.84,
-		1.36
+		if useModelLantern then 0.26 else 0.28,
+		0.52,
+		0.78
 	)
 	nodes.KeyLanternCore = keyCore
 	stats.lights += 1
@@ -1814,7 +1864,7 @@ local function buildLanterns(stats: Stats, menuFolder: Folder, nodes: { [string]
 		Material = Enum.Material.Neon,
 		Transparency = 0.1,
 	})
-	addLightGlow(stats, shipLantern, "ShipLantern", shipGlassPos, Color3.fromRGB(255, 190, 110), 0.3, 0.64, 1.06)
+	addLightGlow(stats, shipLantern, "ShipLantern", shipGlassPos, Color3.fromRGB(255, 178, 92), 0.22, 0.46, 0.70)
 	makePart(stats, shipLantern, {
 		Name = "Chain",
 		Size = Vector3.new(0.07, 0.38, 0.07),
@@ -2390,6 +2440,7 @@ function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): 
 
 	-- Lanterns + water -----------------------------------------------------------
 	buildLanterns(stats, folder, nodes, scene)
+	buildTitleModelShip(stats, folder, nodes)
 	buildWater(stats, folder, assetTable, usedAssets, nodes, scene)
 
 	scene.boardSurface = nodes.HeroBoardSurface :: SurfaceGui

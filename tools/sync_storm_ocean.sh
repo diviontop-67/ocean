@@ -67,8 +67,15 @@ local oldUnderwater=rs:FindFirstChild("UnderwaterShared"); if oldUnderwater then
 local underwater=Instance.new("Folder"); underwater.Name="UnderwaterShared"; underwater.Parent=rs
 local oldFishing=rs:FindFirstChild("FishingShared"); if oldFishing then oldFishing:Destroy() end
 local fishing=Instance.new("Folder"); fishing.Name="FishingShared"; fishing.Parent=rs
+for _,n in ipairs({"GameplayShared","GameplayClient"}) do local old=rs:FindFirstChild(n); if old then old:Destroy() end end
+local gpShared=Instance.new("Folder"); gpShared.Name="GameplayShared"; gpShared.Parent=rs
+local gpClient=Instance.new("Folder"); gpClient.Name="GameplayClient"; gpClient.Parent=rs
+local oldGpServer=sss:FindFirstChild("GameplayServer"); if oldGpServer then oldGpServer:Destroy() end
+local gpServer=Instance.new("Folder"); gpServer.Name="GameplayServer"; gpServer.Parent=sss
+local oldQaHook=sss:FindFirstChild("TT_GameplayQAHook"); if oldQaHook then oldQaHook:Destroy() end
+local oldTtGreybox=ws:FindFirstChild("TT_Greybox"); if oldTtGreybox then oldTtGreybox:Destroy() end
 
-local killSP={"StormOceanClient","WaterClient","WaterSurfaceGui","OceanClient","OceanSeabedAnimator","StormLightningClient","TunnelClientBoot","DecorativeVfxCuller","MenuExperience","ShipClient","WorldRevealClient","UnderwaterClient","FishingClient"}
+local killSP={"StormOceanClient","WaterClient","WaterSurfaceGui","OceanClient","OceanSeabedAnimator","StormLightningClient","TunnelClientBoot","DecorativeVfxCuller","MenuExperience","ShipClient","WorldRevealClient","UnderwaterClient","FishingClient","GameplayClient"}
 for _,n in ipairs(killSP) do local s=sp:FindFirstChild(n); if s then s:Destroy() end end
 
 for _,n in ipairs({"WaterSystem","StormOceanClient","OceanFloorSet","StormIsland","StormBoat","StormBoatVfx","StormRockFormations","StormRockProxies","StormFoamVfx","StormShoreBreakers","StormSprayRig","OceanBubbleVfxRig","IntroSequence","ExistingShip","WorldRevealVisuals","Tunnel","UnderwaterWorld","UnderwaterHabitats","OceanUnderlay","StormAudioEmitters","StormLightningVFX"}) do
@@ -239,6 +246,28 @@ if os.path.exists("src/server/FishingService.server.luau"):
     items.append(("src/server/FishingService.server.luau","game.ServerScriptService.FishingService","Script"))
 if os.path.exists("src/client/FishingClient.client.luau"):
     items.append(("src/client/FishingClient.client.luau","game.StarterPlayer.StarterPlayerScripts.FishingClient","LocalScript"))
+# Gameplay shared pure modules
+for path in sorted(glob.glob("src/gameplay_shared/*.luau")):
+    name=os.path.splitext(os.path.basename(path))[0]
+    items.append((path, "game.ReplicatedStorage.GameplayShared."+name, "ModuleScript"))
+# Gameplay client modules + single bootstrap LocalScript
+for path in sorted(glob.glob("src/gameplay_client/*.luau")):
+    base=os.path.basename(path)
+    if base.endswith(".client.luau"):
+        name=base[:-len(".client.luau")]
+        items.append((path, "game.StarterPlayer.StarterPlayerScripts."+name, "LocalScript"))
+    else:
+        name=os.path.splitext(base)[0]
+        items.append((path, "game.ReplicatedStorage.GameplayClient."+name, "ModuleScript"))
+# Gameplay server folder modules + bootstrap Script
+for path in sorted(glob.glob("src/gameplay_server/*.luau")):
+    base=os.path.basename(path)
+    if base.endswith(".server.luau"):
+        name=base[:-len(".server.luau")]
+        items.append((path, "game.ServerScriptService.GameplayServer."+name, "Script"))
+    else:
+        name=os.path.splitext(base)[0]
+        items.append((path, "game.ServerScriptService.GameplayServer."+name, "ModuleScript"))
 if os.environ.get("SKIP_SKY")=="1":
     items=[it for it in items if not (it[0].startswith("src/storm/") or it[0].startswith("src/audio/") or "StormLightning" in it[0])]
 manifest=[]

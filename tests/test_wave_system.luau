@@ -478,7 +478,8 @@ for iz = 0, 24 do
 	end
 end
 assert(checkedFoam > 50 and maxMask > 0.05, "no foam seen in outside grid")
-assert(maxMaskComp > 0.36, "foam appeared without compression")
+local minFoamCompression = (1 - waveSet.config.foamThreshold) + 0.05 * waveSet.config.foamFalloff
+assert(maxMaskComp >= minFoamCompression, "foam appeared below its compression threshold")
 -- Sampler Blend scales FoamMask by alpha monotonically (same ocean sample).
 local still = {
 	Height = 0, Normal = Vector3.new(0, 1, 0), Velocity = Vector3.zero,

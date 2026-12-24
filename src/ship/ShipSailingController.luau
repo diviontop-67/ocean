@@ -735,7 +735,9 @@ function ShipSailingController:_step(dt)
 	if mode == "Sailing" and sailRef ~= nil then
 		local sailPos = sailRef.WorldPosition
 		local vSail = root:GetVelocityAtPosition(sailPos) - current
-		local trimNorm = math.clamp((controls.SailDefaultTrim or 0.35) + smooth.sailTrim, 0, 1)
+		local stationTrim = math.clamp(tonumber(root:GetAttribute("StationSailTrim")) or 0, -1, 1)
+		local sailRefit = math.clamp(math.floor(tonumber(root:GetAttribute("Refit_SailLevel")) or 0), 0, 3)
+		local trimNorm = math.clamp((controls.SailDefaultTrim or 0.35) + smooth.sailTrim + stationTrim * 0.5 + sailRefit * 0.03, 0, 1)
 		local trimScale = controls.SailMinTrimScale + (1 - controls.SailMinTrimScale) * trimNorm
 		local forwardSpeed = vSail.X * forward.X + vSail.Z * forward.Z
 		local driveAccel, latAccel = ShipSailingController.computeSailAccel(
@@ -782,6 +784,15 @@ function ShipSailingController:_step(dt)
 		if sp > 0.05 then
 			local mag = self.introCfg.CurtainDragAccel or 1.2
 			sailForceVec -= vh / sp * (mag * mass)
+		end
+	end
+	if root:GetAttribute("TT_AnchorHolding") == true then
+		local vRel = linVel - current
+		local vh = Vector3.new(vRel.X, 0, vRel.Z)
+		local sp = vh.Magnitude
+		if sp > 0.05 then
+			local anchorDecel = math.min(sp * 2.4, 6.0)
+			sailForceVec -= vh / sp * (anchorDecel * mass)
 		end
 	end
 	if self.sailForce ~= nil then

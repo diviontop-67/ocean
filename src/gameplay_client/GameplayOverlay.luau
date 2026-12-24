@@ -1,0 +1,1218 @@
+--!strict
+--[[
+GameplayOverlay - coordinated client HUD and panels for the pre-model launch
+systems: compact top-right status strip (rank/marks, hold, hunger, hull/bilge,
+anchor, heading), contextual station/salvage/refit prompts, galley cooking
+panel, refit counter modal, salvage progress, monster indicator, notices/toasts,
+pre-departure readiness panel and voyage debrief modal. Parchment / dark wood /
+brass styling matches the existing menu theme; no contract tracker.
+]]
+
+local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local CollectionService = game:GetService("CollectionService")
+local UserInputService = game:GetService("UserInputService")
+
+local GameplayOverlay = {}
+GameplayOverlay.__index = GameplayOverlay
+
+local PAL = {
+	Parchment = Color3.fromRGB(216, 200, 164),
+	ParchmentShadow = Color3.fromRGB(143, 124, 91),
+	ParchmentDark = Color3.fromRGB(180, 160, 124),
+	Ink = Color3.fromRGB(41, 34, 27),
+	Muted = Color3.fromRGB(91, 76, 56),
+	DarkWood = Color3.fromRGB(36, 27, 24),
+	WoodLight = Color3.fromRGB(73, 51, 41),
+	Brass = Color3.fromRGB(201, 158, 82),
+	Gold = Color3.fromRGB(214, 179, 108),
+	AgedGold = Color3.fromRGB(154, 112, 47),
+	Amber = Color3.fromRGB(217, 154, 59),
+	Red = Color3.fromRGB(200, 58, 50),
+	Teal = Color3.fromRGB(16, 43, 49),
+	Green = Color3.fromRGB(128, 168, 118),
+}
+
+local function addCorner(parent: Instance, radius: number)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, radius)
+	c.Parent = parent
+end
+
+local function addStroke(parent: Instance, color: Color3, thickness: number)
+	local s = Instance.new("UIStroke")
+	s.Color = color
+	s.Thickness = thickness
+	s.Parent = parent
+end
+
+local function makeFrame(parent: Instance, name: string, pos: UDim2, size: UDim2, color: Color3?, transparency: number?): Frame
+	local f = Instance.new("Frame")
+	f.Name = name
+	f.Position = pos
+	f.Size = size
+	f.BackgroundColor3 = color or PAL.DarkWood
+	f.BackgroundTransparency = transparency or 0.06
+	f.BorderSizePixel = 0
+	f.Parent = parent
+	return f
+end
+
+local function makeLabel(parent: Instance, name: string, text: string, pos: UDim2, size: UDim2, textSize: number, color: Color3, align: Enum.TextXAlignment?): TextLabel
+	local l = Instance.new("TextLabel")
+	l.Name = name
+	l.BackgroundTransparency = 1
+	l.BorderSizePixel = 0
+	l.Position = pos
+	l.Size = size
+	l.Font = Enum.Font.Garamond
+	l.TextSize = textSize
+	l.TextColor3 = color
+	l.TextXAlignment = align or Enum.TextXAlignment.Left
+	l.TextYAlignment = Enum.TextYAlignment.Center
+	l.TextTruncate = Enum.TextTruncate.AtEnd
+	l.Text = text
+	l.Parent = parent
+	return l
+end
+
+local function makeButton(parent: Instance, name: string, text: string, pos: UDim2, size: UDim2, textSize: number?, accent: boolean?): TextButton
+	local b = Instance.new("TextButton")
+	b.Name = name
+	b.Position = pos
+	b.Size = size
+	b.BackgroundColor3 = if accent == true then PAL.Brass else PAL.Parchment
+	b.BackgroundTransparency = 0.02
+	b.BorderSizePixel = 0
+	b.AutoButtonColor = true
+	b.Font = Enum.Font.Garamond
+	b.TextSize = textSize or 12
+	b.TextColor3 = if accent == true then PAL.DarkWood else PAL.Ink
+	b.TextWrapped = true
+	b.Text = text
+	b.Parent = parent
+	addCorner(b, 5)
+	addStroke(b, PAL.AgedGold, 1.0)
+	return b
+end
+
+local function makeModal(parent: Instance, name: string, size: Vector2): (Frame, UIScale)
+	local f = makeFrame(parent, name, UDim2.new(0.5, 0, 0.5, 0), UDim2.new(0, size.X, 0, size.Y), PAL.DarkWood, 0.03)
+	f.AnchorPoint = Vector2.new(0.5, 0.5)
+	f.Visible = false
+	addCorner(f, 12)
+	addStroke(f, PAL.Brass, 2)
+	local scale = Instance.new("UIScale")
+	scale.Name = "Scale"
+	scale.Parent = f
+	return f, scale
+end
+
+local function makeParchmentBody(modal: Frame, margin: number?): Frame
+	local m = margin or 7
+	local body = makeFrame(modal, "Parchment", UDim2.new(0, m, 0, m), UDim2.new(1, -m * 2, 1, -m * 2), PAL.Parchment, 0)
+	addCorner(body, 8)
+	addStroke(body, PAL.AgedGold, 1.4)
+	return body
+end
+
+local function makeBar(parent: Instance, name: string, pos: UDim2, size: UDim2, fillColor: Color3): (Frame, Frame)
+	local track = makeFrame(parent, name, pos, size, PAL.WoodLight, 0.05)
+	track.BorderSizePixel = 0
+	addCorner(track, 3)
+	local fill = makeFrame(track, name .. "Fill", UDim2.new(0, 0, 0, 0), UDim2.fromScale(1, 1), fillColor, 0)
+	fill.BorderSizePixel = 0
+	addCorner(fill, 3)
+	return track, fill
+end
+
+function GameplayOverlay.new(player: Player, playerGui: PlayerGui, remotes: any, coordinator: any, shared: any)
+	local self = setmetatable({}, GameplayOverlay)
+	self.Player = player
+	self.PlayerGui = playerGui
+	self.Remotes = remotes or {}
+	self.Coordinator = coordinator
+	self.Math = shared and shared.NavigationMath or nil
+	self.Hooks = { OpenChart = nil }
+	self.State = {
+		Profile = nil,
+		Hunger = 100,
+		Cargo = { UsedUnits = 0, MaxUnits = 100, EstimatedMarks = 0, Items = {} },
+		Inventory = { Raw = {}, Cooked = {} },
+		Condition = { HullHealth = 100, BilgeWater = 0, Leaks = {}, Critical = false },
+		Anchor = "Raised",
+		Phase = tostring(Workspace:GetAttribute("TT_VoyagePhase") or "AwaitingValidatedPlayers"),
+		Monster = { Active = false, Id = nil, Phase = "Dormant", Health = 0, MaxHealth = 0, Vulnerable = false, Outcome = nil },
+		Cooking = nil,
+		Refit = nil,
+		Search = nil,
+		ToastUntil = 0,
+		Debrief = nil,
+		LastStationId = nil,
+		LastStationKind = nil,
+	}
+	self.PromptButtons = {}
+	self.CookingRows = {}
+	self.RefitRows = {}
+	self.UpdateAccum = 0
+	self.PromptAccum = 0
+
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "GameplayOverlayGui"
+	gui.DisplayOrder = 34
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	gui.Parent = playerGui
+	self.Gui = gui
+
+	self:_buildStatusStrip(gui)
+	self:_buildToast(gui)
+	self:_buildMonsterHud(gui)
+	self:_buildStationPrompt(gui)
+	self:_buildSalvageProgress(gui)
+	self:_buildCookingPanel(gui)
+	self:_buildRefitPanel(gui)
+	self:_buildDebriefPanel(gui)
+	self:_buildReadinessPanel(gui)
+	self:_connectRemotes()
+	return self
+end
+
+-- Status strip -----------------------------------------------------------------
+function GameplayOverlay:_buildStatusStrip(gui: ScreenGui)
+	local strip = makeFrame(gui, "VoyageStatus", UDim2.new(1, -12, 0, 12), UDim2.new(0, 248, 0, 86), PAL.DarkWood, 0.08)
+	strip.AnchorPoint = Vector2.new(1, 0)
+	addCorner(strip, 10)
+	addStroke(strip, PAL.Brass, 1.5)
+	self.StatusStrip = strip
+	local scale = Instance.new("UIScale")
+	scale.Name = "Scale"
+	scale.Parent = strip
+	self.StatusScale = scale
+	self.ProfileLabel = makeLabel(strip, "ProfileLabel", "RANK 1  ·  0 MARKS", UDim2.new(0, 10, 0, 4), UDim2.new(1, -20, 0, 18), 13, PAL.Gold)
+	self.HoldLabel = makeLabel(strip, "HoldLabel", "HOLD 0/100  ·  EST. 0 MARKS", UDim2.new(0, 10, 0, 21), UDim2.new(1, -20, 0, 16), 11, PAL.Parchment)
+	local hungerLabel = makeLabel(strip, "HungerLabel", "HUNGER 100", UDim2.new(0, 10, 0, 38), UDim2.new(1, -20, 0, 14), 10, PAL.Parchment)
+	self.HungerLabel = hungerLabel
+	local hTrack, hFill = makeBar(strip, "HungerBar", UDim2.new(0, 10, 0, 53), UDim2.new(1, -20, 0, 7), PAL.Amber)
+	self.HungerFill = hFill
+	self.ShipLabel = makeLabel(strip, "ShipLabel", "HULL 100 · BILGE 0 · ANCHOR RAISED", UDim2.new(0, 10, 0, 62), UDim2.new(1, -20, 0, 16), 10, PAL.Parchment)
+end
+
+function GameplayOverlay:_refreshStatus()
+	local profile = self.State.Profile
+	local marks = if profile ~= nil and profile.Marks ~= nil then tonumber(profile.Marks) or 0 else tonumber(self.Player:GetAttribute("Marks")) or 0
+	local rank = if profile ~= nil and profile.CaptainRank ~= nil then tonumber(profile.CaptainRank) or 1 else tonumber(self.Player:GetAttribute("CaptainRank")) or 1
+	self.ProfileLabel.Text = string.format("RANK %d  ·  %d MARKS", math.floor(rank), math.floor(marks))
+	local cargo = self.State.Cargo or {}
+	local used = math.floor(tonumber(cargo.UsedUnits) or 0)
+	local maxU = math.floor(tonumber(cargo.MaxUnits) or 100)
+	local est = math.floor(tonumber(cargo.EstimatedMarks) or 0)
+	self.HoldLabel.Text = string.format("HOLD %d/%d  ·  EST. %d MARKS", used, maxU, est)
+	local hunger = math.clamp(tonumber(self.State.Hunger) or 100, 0, 100)
+	self.HungerLabel.Text = string.format("HUNGER %d", math.floor(hunger + 0.5))
+	self.HungerFill.Size = UDim2.fromScale(math.max(0.02, hunger / 100), 1)
+	self.HungerFill.BackgroundColor3 = if hunger < 25 then PAL.Red elseif hunger < 50 then PAL.Amber else PAL.Green
+	local cond = self.State.Condition or {}
+	local hull = math.floor(tonumber(cond.HullHealth) or 100)
+	local bilge = math.floor(tonumber(cond.BilgeWater) or 0)
+	local anchor = tostring(self.State.Anchor or "Raised")
+	self.ShipLabel.Text = string.format("HULL %d · BILGE %d · ANCHOR %s", hull, bilge, string.upper(anchor))
+	self.ShipLabel.TextColor3 = if hull <= 25 or bilge >= 70 then PAL.Red else PAL.Parchment
+	local cam = Workspace.CurrentCamera
+	local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
+	local compact = vp.X < 760
+	self.StatusScale.Scale = if compact then 0.82 else 1
+end
+
+-- Toast / notices --------------------------------------------------------------
+function GameplayOverlay:_buildToast(gui: ScreenGui)
+	local toast = makeFrame(gui, "NoticeToast", UDim2.new(0.5, 0, 0, 62), UDim2.new(0, 420, 0, 44), PAL.DarkWood, 0.06)
+	toast.AnchorPoint = Vector2.new(0.5, 0)
+	toast.Visible = false
+	addCorner(toast, 9)
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = PAL.Brass
+	stroke.Thickness = 1.5
+	stroke.Parent = toast
+	self.ToastStroke = stroke
+	local tscale = Instance.new("UIScale")
+	tscale.Name = "Scale"
+	tscale.Parent = toast
+	self.ToastScale = tscale
+	self.ToastTitle = makeLabel(toast, "Title", "", UDim2.new(0, 12, 0, 3), UDim2.new(1, -24, 0, 18), 13, PAL.Gold)
+	self.ToastBody = makeLabel(toast, "Body", "", UDim2.new(0, 12, 0, 20), UDim2.new(1, -24, 0, 20), 11, PAL.Parchment)
+	self.ToastBody.TextTruncate = Enum.TextTruncate.AtEnd
+	self.Toast = toast
+end
+
+function GameplayOverlay:ShowToast(title: string, body: string, kind: string?)
+	if self.Toast == nil then
+		return
+	end
+	self.ToastTitle.Text = tostring(title or "")
+	self.ToastBody.Text = tostring(body or "")
+	local color = PAL.Brass
+	if kind == "warning" then
+		color = PAL.Amber
+	elseif kind == "error" then
+		color = PAL.Red
+	elseif kind == "success" or kind == "action" then
+		color = PAL.Gold
+	end
+	if self.ToastStroke ~= nil then
+		self.ToastStroke.Color = color
+	end
+	self.ToastTitle.TextColor3 = color
+	self.Toast.Visible = true
+	local now = Workspace:GetServerTimeNow()
+	self.State.ToastUntil = now + math.clamp(2.8 + #tostring(body or "") * 0.02, 2.8, 6.0)
+end
+
+-- Monster HUD ------------------------------------------------------------------
+function GameplayOverlay:_buildMonsterHud(gui: ScreenGui)
+	local frame = makeFrame(gui, "MonsterHud", UDim2.new(0.5, 0, 0, 152), UDim2.new(0, 330, 0, 42), PAL.DarkWood, 0.08)
+	frame.AnchorPoint = Vector2.new(0.5, 0)
+	frame.Visible = false
+	addCorner(frame, 8)
+	addStroke(frame, PAL.Amber, 1.4)
+	self.MonsterFrame = frame
+	self.MonsterName = makeLabel(frame, "Name", "", UDim2.new(0, 10, 0, 2), UDim2.new(1, -130, 0, 16), 12, PAL.Gold)
+	self.MonsterState = makeLabel(frame, "State", "", UDim2.new(1, -120, 0, 2), UDim2.new(0, 110, 0, 16), 11, PAL.Parchment, Enum.TextXAlignment.Right)
+	local _, fill = makeBar(frame, "MonsterHealthBar", UDim2.new(0, 10, 0, 22), UDim2.new(1, -20, 0, 10), PAL.Red)
+	self.MonsterHealthFill = fill
+end
+
+function GameplayOverlay:_refreshMonsterHud()
+	local monster = self.State.Monster
+	local active = monster.Active == true
+	self.MonsterFrame.Visible = active
+	if not active then
+		return
+	end
+	local name = if monster.Id == "Kraken" then "THE KRAKEN" elseif monster.Id == "AbyssalSerpent" then "THE ABYSSAL SERPENT" else tostring(monster.Id or "MONSTER")
+	self.MonsterName.Text = name
+	local maxH = math.max(1, tonumber(monster.MaxHealth) or 1)
+	local hp = math.clamp(tonumber(monster.Health) or 0, 0, maxH)
+	self.MonsterHealthFill.Size = UDim2.fromScale(math.max(0.01, hp / maxH), 1)
+	local stateText = if monster.Vulnerable then "WEAK POINT!" else string.upper(tostring(monster.Phase or "Active"))
+	self.MonsterState.Text = stateText
+	self.MonsterState.TextColor3 = if monster.Vulnerable then PAL.Gold else PAL.Parchment
+end
+
+-- Station / interaction prompt --------------------------------------------------
+function GameplayOverlay:_buildStationPrompt(gui: ScreenGui)
+	local frame = makeFrame(gui, "StationPrompt", UDim2.new(0, 12, 1, -92), UDim2.new(0, 280, 0, 62), PAL.DarkWood, 0.06)
+	frame.AnchorPoint = Vector2.new(0, 1)
+	frame.Visible = false
+	addCorner(frame, 9)
+	addStroke(frame, PAL.Brass, 1.5)
+	self.PromptFrame = frame
+	self.PromptTitle = makeLabel(frame, "Title", "", UDim2.new(0, 10, 0, 4), UDim2.new(1, -20, 0, 18), 13, PAL.Gold)
+	local btnFrame = makeFrame(frame, "Actions", UDim2.new(0, 8, 0, 24), UDim2.new(1, -16, 0, 32), PAL.DarkWood, 1)
+	btnFrame.BackgroundTransparency = 1
+	for i = 1, 3 do
+		local btn = makeButton(btnFrame, "Action" .. tostring(i), "", UDim2.new(0, (i - 1) * 88, 0, 0), UDim2.new(0, 84, 0, 30), 11, true)
+		btn.Visible = false
+		self.PromptButtons[i] = btn
+	end
+	self:_wirePromptButtons()
+end
+
+function GameplayOverlay:_shipRoot(): BasePart?
+	local ship = Workspace:FindFirstChild("ExistingShip")
+	if ship == nil then
+		return nil
+	end
+	local root = ship:FindFirstChild("ShipRoot")
+	if root ~= nil and root:IsA("BasePart") then
+		return root
+	end
+	local primary = ship.PrimaryPart
+	if primary ~= nil and primary:IsA("BasePart") then
+		return primary
+	end
+	return nil
+end
+
+function GameplayOverlay:_characterRoot(): BasePart?
+	local char = self.Player.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if hrp ~= nil and hrp:IsA("BasePart") then
+		return hrp
+	end
+	return nil
+end
+
+function GameplayOverlay:_isModalOpen(): boolean
+	if self.CookingFrame.Visible or self.RefitFrame.Visible or self.DebriefFrame.Visible then
+		return true
+	end
+	if self.Coordinator ~= nil then
+		local ok, state = pcall(function()
+			return self.Coordinator:getState()
+		end)
+		if ok and type(state) == "table" and (state.ModalOpen == true or state.FishingMinigame == true or state.Creel == true) then
+			return true
+		end
+	end
+	return false
+end
+
+function GameplayOverlay:_setPromptActions(actions: { { Text: string, Callback: () -> () } })
+	for i, btn in ipairs(self.PromptButtons) do
+		local spec = actions[i]
+		if spec ~= nil then
+			btn.Visible = true
+			btn.Text = spec.Text
+			btn:SetAttribute("ActionIndex", i)
+			self.PromptActions = self.PromptActions or {}
+			self.PromptActions[i] = spec.Callback
+		else
+			btn.Visible = false
+			if self.PromptActions ~= nil then
+				self.PromptActions[i] = nil
+			end
+		end
+	end
+end
+
+function GameplayOverlay:_wirePromptButtons()
+	for i, btn in ipairs(self.PromptButtons) do
+		btn.Activated:Connect(function()
+			local actions = self.PromptActions
+			local cb = actions and actions[i]
+			if type(cb) == "function" then
+				pcall(cb)
+			end
+		end)
+	end
+end
+
+function GameplayOverlay:_sendStation(stationId: string, action: string)
+	if self.Remotes.RequestStationAction ~= nil then
+		pcall(function()
+			self.Remotes.RequestStationAction:FireServer(stationId, action)
+		end)
+	end
+end
+
+function GameplayOverlay:_updateStationPrompt()
+	if self.PromptFrame == nil then
+		return
+	end
+	if self:_isModalOpen() then
+		self.PromptFrame.Visible = false
+		self.State.LastStationId = nil
+		return
+	end
+	local cam = Workspace.CurrentCamera
+	local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
+	local compactViewport = vp.X < 900
+	self.PromptFrame.Position = if compactViewport then UDim2.new(0, 12, 1, -190) else UDim2.new(0, 12, 1, -96)
+	local root = self:_characterRoot()
+	if root == nil then
+		self.PromptFrame.Visible = false
+		return
+	end
+	local phase = tostring(Workspace:GetAttribute("TT_VoyagePhase") or self.State.Phase or "")
+	if phase == "AwaitingValidatedPlayers" or phase == "Debrief" or phase == "Aborted" then
+		self.PromptFrame.Visible = false
+		return
+	end
+	local pos = root.Position
+	local bestKind, bestId, bestDist, bestTitle, bestPart = nil, nil, math.huge, nil, nil
+	-- Salvage nodes first (wreck field).
+	for _, inst in ipairs(CollectionService:GetTagged("TT_SalvageNode")) do
+		if inst:IsA("BasePart") and inst:IsDescendantOf(Workspace) then
+			local d = (pos - inst.Position).Magnitude
+			if d <= 14 and d < bestDist then
+				local nodeId = inst:GetAttribute("NodeId")
+				if type(nodeId) == "string" and inst:GetAttribute("OpenedBySession") == nil then
+					bestKind, bestId, bestDist, bestTitle, bestPart = "salvage", nodeId, d, "Salvage Cache", inst
+				end
+			end
+		end
+	end
+	-- Refit counter.
+	for _, inst in ipairs(CollectionService:GetTagged("TT_TunnelRefitPoint")) do
+		if inst:IsA("BasePart") and inst:IsDescendantOf(Workspace) then
+			local d = (pos - inst.Position).Magnitude
+			if d <= 18 and d < bestDist then
+				bestKind, bestId, bestDist, bestTitle, bestPart = "refit", "TunnelRefitPoint", d, "Ship Refit Counter", inst
+			end
+		end
+	end
+	-- Ship stations.
+	for _, inst in ipairs(CollectionService:GetTagged("TT_Station")) do
+		if inst:IsA("BasePart") and inst:IsDescendantOf(Workspace) then
+			local maxDist = (tonumber(inst:GetAttribute("MaxUseDistance")) or 12) + 3
+			local d = (pos - inst.Position).Magnitude
+			if d <= maxDist and d < bestDist then
+				local stationId = inst:GetAttribute("StationId")
+				if type(stationId) == "string" then
+					bestKind, bestId, bestDist, bestTitle, bestPart = "station", stationId, d, tostring(inst:GetAttribute("DisplayName") or stationId), inst
+				end
+			end
+		end
+	end
+	if bestId == nil then
+		self.PromptFrame.Visible = false
+		self.State.LastStationId = nil
+		return
+	end
+	if bestKind == "station" and bestPart ~= nil then
+		local st = tostring(bestPart:GetAttribute("StationType") or "")
+		if st == "Helm" or st == "Fishing" then
+			self.PromptFrame.Visible = false
+			self.State.LastStationId = nil
+			return
+		end
+	end
+	self.PromptFrame.Visible = true
+	if self.State.LastStationId == bestKind .. ":" .. tostring(bestId) then
+		return
+	end
+	self.State.LastStationId = bestKind .. ":" .. tostring(bestId)
+	self.PromptTitle.Text = tostring(bestTitle or "Interact")
+	if bestKind == "salvage" then
+		local nodeId = tostring(bestId)
+		self:_setPromptActions({
+			{ Text = "SEARCH", Callback = function()
+				if self.Remotes.RequestSalvageSearch ~= nil then
+					pcall(function()
+						self.Remotes.RequestSalvageSearch:FireServer(nodeId)
+					end)
+				end
+			end },
+		})
+	elseif bestKind == "refit" then
+		local refitActions = {
+			{ Text = "OPEN REFITS", Callback = function()
+				self:OpenRefitPanel()
+			end },
+		}
+		if phase == "Closed" then
+			table.insert(refitActions, { Text = "NEXT VOYAGE", Callback = function()
+				if self.Remotes.RequestContinueVoyage ~= nil then
+					pcall(function()
+						self.Remotes.RequestContinueVoyage:FireServer()
+					end)
+				end
+			end })
+		end
+		self:_setPromptActions(refitActions)
+	else
+		local stationId = tostring(bestId)
+		local stationType = bestPart and tostring(bestPart:GetAttribute("StationType") or "") or ""
+		if stationType == "SailTrim" then
+			self:_setPromptActions({
+				{ Text = "TRIM +", Callback = function() self:_sendStation(stationId, "Increase") end },
+				{ Text = "TRIM −", Callback = function() self:_sendStation(stationId, "Decrease") end },
+			})
+		elseif stationType == "Anchor" then
+			self:_setPromptActions({
+				{ Text = if self.State.Anchor == "Raised" then "LOWER ANCHOR" else "RAISE ANCHOR", Callback = function() self:_sendStation(stationId, "Toggle") end },
+			})
+		elseif stationType == "BilgePump" then
+			self:_setPromptActions({ { Text = "PUMP BILGE", Callback = function() self:_sendStation(stationId, "Pump") end } })
+		elseif stationType == "Repair" then
+			self:_setPromptActions({ { Text = "REPAIR LEAK", Callback = function() self:_sendStation(stationId, "Repair") end } })
+		elseif stationType == "Harpoon" then
+			self:_setPromptActions({ { Text = "FIRE HARPOON", Callback = function()
+				if self.Remotes.HarpoonRequest ~= nil then
+					pcall(function()
+						self.Remotes.HarpoonRequest:FireServer(stationId)
+					end)
+				end
+			end } })
+		elseif stationType == "Cooker" then
+			self:_setPromptActions({ { Text = "GALLEY", Callback = function() self:OpenCookingPanel() end } })
+		elseif stationType == "Cargo" then
+			self:_setPromptActions({ { Text = "CHECK HOLD", Callback = function() self:_sendStation(stationId, "Check") end } })
+		elseif stationType == "Navigation" then
+			self:_setPromptActions({ { Text = "OPEN CHART", Callback = function()
+				if type(self.Hooks.OpenChart) == "function" then
+					self.Hooks.OpenChart()
+				end
+			end } })
+		elseif stationType == "Helm" then
+			self:_setPromptActions({})
+		elseif stationType == "Fishing" then
+			self:_setPromptActions({})
+		else
+			self:_setPromptActions({ { Text = "USE", Callback = function() self:_sendStation(stationId, "Use") end } })
+		end
+	end
+end
+
+-- Salvage search progress -------------------------------------------------------
+function GameplayOverlay:_buildSalvageProgress(gui: ScreenGui)
+	local frame = makeFrame(gui, "SalvageProgress", UDim2.new(0.5, 0, 0, 216), UDim2.new(0, 300, 0, 42), PAL.DarkWood, 0.08)
+	frame.AnchorPoint = Vector2.new(0.5, 0)
+	frame.Visible = false
+	addCorner(frame, 8)
+	addStroke(frame, PAL.Brass, 1.4)
+	self.SalvageFrame = frame
+	self.SalvageLabel = makeLabel(frame, "Label", "SEARCHING…", UDim2.new(0, 10, 0, 3), UDim2.new(1, -20, 0, 17), 12, PAL.Gold)
+	local _, fill = makeBar(frame, "SalvageBar", UDim2.new(0, 10, 0, 25), UDim2.new(1, -20, 0, 9), PAL.Brass)
+	self.SalvageFill = fill
+end
+
+-- Cooking panel -----------------------------------------------------------------
+function GameplayOverlay:_buildCookingPanel(gui: ScreenGui)
+	local frame, scale = makeModal(gui, "CookingPanel", Vector2.new(390, 310))
+	self.CookingFrame = frame
+	self.CookingScale = scale
+	local body = makeParchmentBody(frame)
+	self.CookingBody = body
+	makeLabel(body, "Title", "GALLEY COOKER", UDim2.new(0, 12, 0, 6), UDim2.new(1, -60, 0, 22), 18, PAL.Ink)
+	local close = makeButton(body, "Close", "X", UDim2.new(1, -36, 0, 8), UDim2.new(0, 26, 0, 24), 13, true)
+	self.CookingClose = close
+	close.Activated:Connect(function()
+		self:CloseCookingPanel()
+	end)
+	self.CookingStatus = makeLabel(body, "Status", "Select a raw fish to cook (8 s).", UDim2.new(0, 12, 0, 30), UDim2.new(1, -24, 0, 18), 12, PAL.Muted)
+	self.CookingProgressTrack, self.CookingProgressFill = makeBar(body, "CookProgress", UDim2.new(0, 12, 0, 50), UDim2.new(1, -24, 0, 6), PAL.AgedGold)
+	makeLabel(body, "RawTitle", "RAW FISH", UDim2.new(0, 12, 0, 62), UDim2.new(0.5, -12, 0, 16), 12, PAL.Muted)
+	makeLabel(body, "CookedTitle", "COOKED FISH", UDim2.new(0.5, 0, 0, 62), UDim2.new(0.5, -12, 0, 16), 12, PAL.Muted)
+	self.RawList = Instance.new("ScrollingFrame")
+	self.RawList.Name = "RawList"
+	self.RawList.Position = UDim2.new(0, 12, 0, 80)
+	self.RawList.Size = UDim2.new(0.5, -16, 1, -92)
+	self.RawList.BackgroundTransparency = 1
+	self.RawList.BorderSizePixel = 0
+	self.RawList.ScrollBarThickness = 4
+	self.RawList.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	self.RawList.CanvasSize = UDim2.new(0, 0, 0, 0)
+	self.RawList.Parent = body
+	self.CookedList = Instance.new("ScrollingFrame")
+	self.CookedList.Name = "CookedList"
+	self.CookedList.Position = UDim2.new(0.5, 4, 0, 80)
+	self.CookedList.Size = UDim2.new(0.5, -16, 1, -92)
+	self.CookedList.BackgroundTransparency = 1
+	self.CookedList.BorderSizePixel = 0
+	self.CookedList.ScrollBarThickness = 4
+	self.CookedList.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	self.CookedList.CanvasSize = UDim2.new(0, 0, 0, 0)
+	self.CookedList.Parent = body
+end
+
+function GameplayOverlay:OpenCookingPanel()
+	if self.CookingFrame.Visible then
+		return
+	end
+	self.CookingFrame.Visible = true
+	if self.Coordinator ~= nil then
+		pcall(function()
+			self.Coordinator:set("CookingPanel", true)
+		end)
+	end
+	self:_renderCookingLists()
+end
+
+function GameplayOverlay:CloseCookingPanel()
+	self.CookingFrame.Visible = false
+	if self.Coordinator ~= nil then
+		pcall(function()
+			self.Coordinator:set("CookingPanel", false)
+		end)
+	end
+end
+
+function GameplayOverlay:_renderCookingLists()
+	for _, child in ipairs(self.RawList:GetChildren()) do
+		child:Destroy()
+	end
+	for _, child in ipairs(self.CookedList:GetChildren()) do
+		child:Destroy()
+	end
+	local raw = self.State.Inventory and self.State.Inventory.Raw or {}
+	local cooked = self.State.Inventory and self.State.Inventory.Cooked or {}
+	local function addRow(list: Instance, entry: any, actionText: string, cb: () -> ())
+		local idx = #list:GetChildren()
+		local row = makeFrame(list, "Row", UDim2.new(0, 0, 0, idx * 34), UDim2.new(1, -6, 0, 30), PAL.ParchmentDark, 0.35)
+		row.BorderSizePixel = 0
+		addCorner(row, 5)
+		local label = string.format("%s · %s", tostring(entry.DisplayName or entry.SpeciesId or "Fish"), tostring(entry.Rarity or "Common"))
+		makeLabel(row, "Name", label, UDim2.new(0, 6, 0, 0), UDim2.new(1, -60, 1, 0), 11, PAL.Ink)
+		local b = makeButton(row, "Action", actionText, UDim2.new(1, -54, 0, 4), UDim2.new(0, 48, 0, 22), 10, true)
+		b.Activated:Connect(function()
+			pcall(cb)
+		end)
+	end
+	for _, entry in ipairs(raw) do
+		local itemId = tostring(entry.ItemId or "")
+		addRow(self.RawList, entry, "COOK", function()
+			if self.Remotes.RequestCookFish ~= nil and itemId ~= "" then
+				self.Remotes.RequestCookFish:FireServer(itemId)
+			end
+		end)
+	end
+	for _, entry in ipairs(cooked) do
+		local itemId = tostring(entry.ItemId or "")
+		addRow(self.CookedList, entry, "EAT", function()
+			if self.Remotes.RequestEatFish ~= nil and itemId ~= "" then
+				self.Remotes.RequestEatFish:FireServer(itemId)
+			end
+		end)
+	end
+	if #raw == 0 then
+		makeLabel(self.RawList, "Empty", "No raw fish. Catch one at the fishing rail.", UDim2.new(0, 4, 0, 2), UDim2.new(0.96, 0, 0, 30), 11, PAL.Muted)
+	end
+	if #cooked == 0 then
+		makeLabel(self.CookedList, "Empty", "No cooked fish yet.", UDim2.new(0, 4, 0, 2), UDim2.new(0.96, 0, 0, 30), 11, PAL.Muted)
+	end
+end
+
+-- Refit panel -------------------------------------------------------------------
+function GameplayOverlay:_buildRefitPanel(gui: ScreenGui)
+	local frame, scale = makeModal(gui, "RefitPanel", Vector2.new(430, 330))
+	self.RefitFrame = frame
+	self.RefitScale = scale
+	local body = makeParchmentBody(frame)
+	self.RefitBody = body
+	makeLabel(body, "Title", "SHIP REFITS", UDim2.new(0, 12, 0, 6), UDim2.new(1, -60, 0, 22), 18, PAL.Ink)
+	local close = makeButton(body, "Close", "X", UDim2.new(1, -36, 0, 8), UDim2.new(0, 26, 0, 24), 13, true)
+	close.Activated:Connect(function()
+		self:CloseRefitPanel()
+	end)
+	self.RefitSummary = makeLabel(body, "Summary", "Marks 0 · Rank 1", UDim2.new(0, 12, 0, 31), UDim2.new(1, -24, 0, 18), 12, PAL.Muted)
+	self.RefitNote = makeLabel(body, "Note", "Refits are installed at the tunnel counter and apply to the next voyage.", UDim2.new(0, 12, 1, -44), UDim2.new(1, -148, 0, 32), 11, PAL.Muted)
+	self.RefitNote.TextWrapped = true
+	self.RefitSail = makeButton(body, "NextVoyage", "NEXT VOYAGE", UDim2.new(1, -128, 1, -38), UDim2.new(0, 112, 0, 30), 12, true)
+	self.RefitSail.Visible = false
+	self.RefitSail.Activated:Connect(function()
+		if self.Remotes.RequestContinueVoyage ~= nil then
+			pcall(function()
+				self.Remotes.RequestContinueVoyage:FireServer()
+			end)
+		end
+		self:CloseRefitPanel()
+	end)
+end
+
+function GameplayOverlay:OpenRefitPanel()
+	self.RefitFrame.Visible = true
+	if self.Coordinator ~= nil then
+		pcall(function()
+			self.Coordinator:set("RefitPanel", true)
+		end)
+	end
+	if self.Remotes.RequestRefitInfo ~= nil then
+		pcall(function()
+			self.Remotes.RequestRefitInfo:FireServer()
+		end)
+	end
+end
+
+function GameplayOverlay:CloseRefitPanel()
+	self.RefitFrame.Visible = false
+	if self.Coordinator ~= nil then
+		pcall(function()
+			self.Coordinator:set("RefitPanel", false)
+		end)
+	end
+end
+
+function GameplayOverlay:_renderRefitPanel()
+	local state = self.State.Refit
+	if type(state) ~= "table" then
+		self.RefitSummary.Text = "Loading refit counter…"
+		return
+	end
+	self.RefitSummary.Text = string.format("Marks %d · Rank %d%s", tonumber(state.Marks) or 0, tonumber(state.CaptainRank) or 1, if state.CanPurchase == false then " · Refits unavailable while underway" else "")
+	if self.RefitSail ~= nil then
+		self.RefitSail.Visible = self.State.Phase == "Closed"
+	end
+	-- Remove old rows (keep Parchment children built earlier).
+	for _, child in ipairs(self.RefitBody:GetChildren()) do
+		if child.Name == "RefitRow" then
+			child:Destroy()
+		end
+	end
+	local order = state.Order or { "HullReinforcement", "SailHandling", "HarpoonWinch" }
+	local refits = state.Refits or {}
+	for idx, id in ipairs(order) do
+		local info = refits[id]
+		if type(info) == "table" then
+			local level = tonumber(info.Level) or 0
+			local maxLevel = tonumber(info.MaxLevel) or 3
+			local row = makeFrame(self.RefitBody, "RefitRow", UDim2.new(0, 12, 0, 56 + (idx - 1) * 62), UDim2.new(1, -24, 0, 56), PAL.ParchmentDark, 0.25)
+			addCorner(row, 6)
+			makeLabel(row, "Name", string.format("%s  ·  Lv %d/%d", tostring(info.DisplayName or id), level, maxLevel), UDim2.new(0, 8, 0, 2), UDim2.new(1, -90, 0, 18), 13, PAL.Ink)
+			local desc = tostring(info.Description or "")
+			local nextCost = info.Costs and info.Costs[level + 1]
+			local nextRank = info.RankRequired and info.RankRequired[level + 1]
+			local sub = if level >= maxLevel then "MAX LEVEL" else string.format("Next: %d Marks · Rank %d", tonumber(nextCost) or 0, tonumber(nextRank) or 1)
+			local descLabel = makeLabel(row, "Desc", desc .. "  " .. sub, UDim2.new(0, 8, 0, 21), UDim2.new(1, -92, 0, 33), 11, PAL.Muted)
+			descLabel.TextWrapped = true
+			descLabel.TextYAlignment = Enum.TextYAlignment.Top
+			local buy = makeButton(row, "Buy", if level >= maxLevel then "MAX" else "BUY", UDim2.new(1, -76, 0, 13), UDim2.new(0, 68, 0, 30), 12, true)
+			buy.Activated:Connect(function()
+				if level >= maxLevel then
+					return
+				end
+				if self.Remotes.RequestRefitPurchase ~= nil then
+					pcall(function()
+						self.Remotes.RequestRefitPurchase:FireServer(id)
+					end)
+				end
+			end)
+		end
+	end
+end
+
+-- Debrief modal -----------------------------------------------------------------
+function GameplayOverlay:_buildDebriefPanel(gui: ScreenGui)
+	local frame, scale = makeModal(gui, "DebriefPanel", Vector2.new(430, 300))
+	self.DebriefFrame = frame
+	self.DebriefScale = scale
+	local body = makeParchmentBody(frame)
+	self.DebriefBody = body
+	self.DebriefTitle = makeLabel(body, "Title", "VOYAGE COMPLETE", UDim2.new(0, 14, 0, 8), UDim2.new(1, -28, 0, 24), 19, PAL.Ink, Enum.TextXAlignment.Center)
+	self.DebriefText = Instance.new("TextLabel")
+	self.DebriefText.Name = "Summary"
+	self.DebriefText.BackgroundTransparency = 1
+	self.DebriefText.Position = UDim2.new(0, 16, 0, 38)
+	self.DebriefText.Size = UDim2.new(1, -32, 0, 190)
+	self.DebriefText.Font = Enum.Font.Garamond
+	self.DebriefText.TextSize = 13
+	self.DebriefText.TextWrapped = true
+	self.DebriefText.TextXAlignment = Enum.TextXAlignment.Left
+	self.DebriefText.TextYAlignment = Enum.TextYAlignment.Top
+	self.DebriefText.TextColor3 = PAL.Ink
+	self.DebriefText.Text = ""
+	self.DebriefText.Parent = body
+	self.DebriefText = self.DebriefText
+	self.DebriefClose = makeButton(body, "Close", "CONTINUE", UDim2.new(0.5, -60, 1, -40), UDim2.new(0, 120, 0, 30), 13, true)
+	self.DebriefClose.Activated:Connect(function()
+		if self.Remotes.RequestContinueVoyage ~= nil then
+			pcall(function()
+				self.Remotes.RequestContinueVoyage:FireServer()
+			end)
+		end
+		self.DebriefFrame.Visible = false
+		if self.Coordinator ~= nil then
+			pcall(function()
+				self.Coordinator:set("Debrief", false)
+			end)
+		end
+	end)
+end
+
+function GameplayOverlay:_showDebrief(payload: any)
+	if type(payload) ~= "table" then
+		return
+	end
+	local outcome = tostring(payload.Outcome or "Returned")
+	self.DebriefTitle.Text = if outcome == "Returned" then "VOYAGE COMPLETE" elseif outcome == "SaveFailed" then "SAVE FAILED" else "RESCUED"
+	local lines = {}
+	if outcome == "SaveFailed" then
+		table.insert(lines, tostring(payload.Message or "Reward saving failed; please rejoin or contact support."))
+	else
+		table.insert(lines, string.format("Outcome: %s", outcome))
+		table.insert(lines, string.format("Marks earned: %d   ·   Captain XP: %d", tonumber(payload.MarksEarned) or 0, tonumber(payload.CaptainXPEarned) or 0))
+		local cargo = payload.CargoSummary or {}
+		table.insert(lines, string.format("Cargo returned: %d/%d units (est. %d Marks)", tonumber(cargo.UsedUnits) or 0, tonumber(cargo.MaxUnits) or 100, tonumber(cargo.EstimatedMarks) or 0))
+		table.insert(lines, string.format("Monster: %s", tostring(payload.MonsterOutcome or "None")))
+		if outcome ~= "Returned" then
+			table.insert(lines, "Unbanked salvage was lost. Permanent rank, refits and Atlas discoveries remain.")
+		end
+		table.insert(lines, "Permanent rewards are saved to your captain profile.")
+		table.insert(lines, "CONTINUE docks at the tunnel so you can refit, then sail the next voyage from the refit counter.")
+	end
+	self.DebriefText.Text = table.concat(lines, "\n")
+	self.DebriefFrame.Visible = true
+	if self.Coordinator ~= nil then
+		pcall(function()
+			self.Coordinator:set("Debrief", true)
+		end)
+	end
+end
+
+-- Readiness panel ---------------------------------------------------------------
+function GameplayOverlay:_buildReadinessPanel(gui: ScreenGui)
+	local frame = makeFrame(gui, "ReadinessPanel", UDim2.new(0, 12, 0, 52), UDim2.new(0, 236, 0, 80), PAL.DarkWood, 0.1)
+	frame.Visible = false
+	addCorner(frame, 8)
+	addStroke(frame, PAL.Brass, 1.2)
+	self.ReadinessFrame = frame
+	self.ReadinessTitle = makeLabel(frame, "Title", "PRE-DEPARTURE", UDim2.new(0, 10, 0, 3), UDim2.new(1, -20, 0, 16), 11, PAL.Gold)
+	self.ReadinessBody = makeLabel(frame, "Body", "", UDim2.new(0, 10, 0, 20), UDim2.new(1, -20, 0, 54), 10, PAL.Parchment)
+	self.ReadinessBody.TextWrapped = true
+	self.ReadinessBody.TextYAlignment = Enum.TextYAlignment.Top
+end
+
+function GameplayOverlay:_updateReadiness()
+	local phase = tostring(Workspace:GetAttribute("TT_VoyagePhase") or self.State.Phase or "")
+	local show = (phase == "TunnelPreparation" or phase == "Departing") and not self:_isModalOpen()
+	if show and self.Coordinator ~= nil then
+		local ok, state = pcall(function()
+			return self.Coordinator:getState()
+		end)
+		if ok and type(state) == "table" and (state.Creel == true or state.Chart == true or state.PingWheel == true) then
+			show = false
+		end
+	end
+	self.ReadinessFrame.Visible = show
+	if not show then
+		return
+	end
+	local crew = 0
+	local mode = "Solo"
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p:GetAttribute("VoyageMode") == "Game" then
+			crew += 1
+		end
+	end
+	if crew > 1 then
+		mode = "Crew"
+	end
+	local ship = Workspace:FindFirstChild("ExistingShip")
+	local seats = ship and ship:FindFirstChild("Seats")
+	local helmSeat = seats and seats:FindFirstChild("HelmSeat")
+	local helmAssigned = helmSeat ~= nil and helmSeat:IsA("Seat") and helmSeat.Occupant ~= nil
+	local cond = self.State.Condition or {}
+	local hull = math.floor(tonumber(cond.HullHealth) or 100)
+	local bilge = math.floor(tonumber(cond.BilgeWater) or 0)
+	local ready = hull > 60 and bilge < 40
+	local cargo = self.State.Cargo or {}
+	local rawCount = tonumber(self.Player:GetAttribute("RawFishCount")) or #(self.State.Inventory.Raw or {})
+	local cookedCount = tonumber(self.Player:GetAttribute("CookedFishCount")) or #(self.State.Inventory.Cooked or {})
+	self.ReadinessBody.Text = string.format("Crew %d/%d · %s\nHelm: %s · Ship: %s\nCargo %d/%d · Fish raw %d / cooked %d", crew, 4, mode, if helmAssigned then "manned" else "unmanned", if ready then "ready" else "needs attention", tonumber(cargo.UsedUnits) or 0, tonumber(cargo.MaxUnits) or 100, rawCount, cookedCount)
+end
+
+-- Remote wiring -----------------------------------------------------------------
+function GameplayOverlay:_connectRemotes()
+	local R = self.Remotes
+	if R == nil then
+		return
+	end
+	local function on(name: string, key: string, cb: (any) -> ())
+		local remote = R[name]
+		if remote ~= nil and remote.OnClientEvent ~= nil then
+			remote.OnClientEvent:Connect(function(payload)
+				pcall(function()
+					cb(payload)
+				end)
+			end)
+		end
+	end
+	on("HungerUpdate", "HungerUpdate", function(value)
+		if type(value) == "number" and value == value then
+			self.State.Hunger = math.clamp(value, 0, 100)
+			self:_refreshStatus()
+		end
+	end)
+	on("CargoUpdate", "CargoUpdate", function(summary)
+		if type(summary) == "table" then
+			self.State.Cargo = summary
+			self:_refreshStatus()
+		end
+	end)
+	on("ProfileUpdate", "ProfileUpdate", function(profile)
+		if type(profile) == "table" then
+			self.State.Profile = profile
+			self:_refreshStatus()
+		end
+	end)
+	on("InventoryUpdate", "InventoryUpdate", function(summary)
+		if type(summary) == "table" then
+			self.State.Inventory = summary
+			if self.CookingFrame.Visible then
+				self:_renderCookingLists()
+			end
+		end
+	end)
+	on("ShipCondition", "ShipCondition", function(payload)
+		if type(payload) == "table" then
+			self.State.Condition = payload
+			self:_refreshStatus()
+		end
+	end)
+	on("AnchorState", "AnchorState", function(payload)
+		if type(payload) == "table" and type(payload.State) == "string" then
+			self.State.Anchor = payload.State
+			self:_refreshStatus()
+			self.State.LastStationId = nil
+		end
+	end)
+	on("VoyagePhaseChanged", "VoyagePhaseChanged", function(payload)
+		if type(payload) == "table" then
+			self.State.Phase = tostring(payload.Phase or self.State.Phase)
+			self.State.LastStationId = nil
+			if self.State.Phase == "Debrief" or self.State.Phase == "Aborted" or self.State.Phase == "Closed" then
+				if self.CookingFrame.Visible then
+					self:CloseCookingPanel()
+				end
+				if self.State.Phase ~= "Closed" and self.RefitFrame.Visible then
+					self:CloseRefitPanel()
+				end
+			end
+			if self.State.Phase == "ActiveVoyage" or self.State.Phase == "TunnelPreparation" or self.State.Phase == "Departing" or self.State.Phase == "AwaitingValidatedPlayers" or self.State.Phase == "ReturningToTunnel" or self.State.Phase == "MonsterEncounter" then
+				if self.CookingFrame.Visible then
+					self:CloseCookingPanel()
+				end
+				if self.RefitFrame.Visible then
+					self:CloseRefitPanel()
+				end
+			end
+			if self.State.Phase ~= "Debrief" and self.DebriefFrame.Visible then
+				self.DebriefFrame.Visible = false
+				if self.Coordinator ~= nil then
+					pcall(function()
+						self.Coordinator:set("Debrief", false)
+					end)
+				end
+			end
+		end
+	end)
+	on("CookingState", "CookingState", function(payload)
+		if type(payload) ~= "table" then
+			return
+		end
+		self.State.Cooking = payload
+		local st = tostring(payload.State or "")
+		if st == "Cooking" then
+			self.CookingStatus.Text = string.format("Cooking %s… (%.0f s)", tostring(payload.SpeciesId or payload.FishRarity or "fish"), tonumber(payload.CookSeconds) or 8)
+			self.CookingProgressFill.Size = UDim2.fromScale(0, 1)
+		elseif st == "Complete" then
+			self.State.Cooking = nil
+			self.CookingStatus.Text = "Cooked fish ready to eat."
+			self.CookingProgressFill.Size = UDim2.fromScale(0, 1)
+			self:ShowToast("Galley", string.format("Cooked %s %s", tostring(payload.FishRarity or ""), tostring(payload.SpeciesId or "fish")), "success")
+		elseif st == "Rejected" then
+			self.State.Cooking = nil
+			self.CookingStatus.Text = "Cooker unavailable: " .. tostring(payload.Reason or "rejected")
+		else
+			self.State.Cooking = nil
+		end
+	end)
+	on("EatResult", "EatResult", function(payload)
+		if type(payload) ~= "table" then
+			return
+		end
+		if payload.Success == true then
+			self.State.Hunger = math.clamp(tonumber(payload.Hunger) or self.State.Hunger, 0, 100)
+			self:_refreshStatus()
+			self:ShowToast("Hunger restored", string.format("+%d hunger (%s)", tonumber(payload.Restored) or 0, tostring(payload.Rarity or "Common")), "success")
+		else
+			self:ShowToast("Cannot eat", tostring(payload.Reason or "unavailable"), "warning")
+		end
+	end)
+	on("RefitState", "RefitState", function(state)
+		if type(state) == "table" then
+			self.State.Refit = state
+			if self.RefitFrame.Visible then
+				self:_renderRefitPanel()
+			end
+		end
+	end)
+	on("RefitPurchaseResult", "RefitPurchaseResult", function(payload)
+		if type(payload) ~= "table" then
+			return
+		end
+		if payload.Success == true then
+			self:ShowToast("Refit installed", string.format("%s → level %d (next voyage)", tostring(payload.RefitId or "Refit"), tonumber(payload.NewLevel) or 1), "success")
+		else
+			self:ShowToast("Refit unavailable", tostring(payload.Message or "Purchase rejected"), "warning")
+		end
+		if self.RefitFrame.Visible and R.RequestRefitInfo ~= nil then
+			pcall(function()
+				R.RequestRefitInfo:FireServer()
+			end)
+		end
+	end)
+	on("SalvageSearchState", "SalvageSearchState", function(payload)
+		if type(payload) ~= "table" then
+			return
+		end
+		local st = tostring(payload.State or "")
+		if st == "Searching" then
+			self.State.Search = {
+				NodeId = payload.NodeId,
+				StartedAt = Workspace:GetServerTimeNow(),
+				Duration = math.clamp(tonumber(payload.Duration) or 3, 1, 8),
+			}
+			self.SalvageFrame.Visible = true
+			self.SalvageLabel.Text = "SEARCHING SALVAGE…"
+			self.PromptFrame.Visible = false
+		elseif st == "Cancelled" then
+			self.State.Search = nil
+			self.SalvageFrame.Visible = false
+			self.State.LastStationId = nil
+			if type(payload.Reason) == "string" and payload.Reason ~= "" then
+				self:ShowToast("Search cancelled", payload.Reason, "warning")
+			end
+		elseif st == "NodeOpened" then
+			self.State.Search = nil
+			self.SalvageFrame.Visible = false
+		end
+	end)
+	on("SalvageSearchResult", "SalvageSearchResult", function(payload)
+		if type(payload) ~= "table" then
+			return
+		end
+		if payload.Success == true then
+			local parts = {}
+			for itemId, count in pairs(payload.Loot or {}) do
+				table.insert(parts, string.format("%s x%d", tostring(itemId), tonumber(count) or 1))
+			end
+			self:ShowToast("Salvage recovered", #parts > 0 and table.concat(parts, ", ") or tostring(payload.Message or "Added to cargo"), "success")
+			self.State.Search = nil
+			self.SalvageFrame.Visible = false
+		else
+			self:ShowToast("Search failed", tostring(payload.Message or "No salvage recovered"), "warning")
+			self.State.Search = nil
+			self.SalvageFrame.Visible = false
+		end
+		self.State.LastStationId = nil
+	end)
+	on("VoyageDebrief", "VoyageDebrief", function(payload)
+		self:_showDebrief(payload)
+	end)
+	on("SeaEventNotice", "SeaEventNotice", function(payload)
+		if type(payload) ~= "table" then
+			return
+		end
+		local kind = if payload.Kind == "EventRecovered" then "success" elseif payload.Kind == "POI" then "success" else "info"
+		self:ShowToast(tostring(payload.Title or "Notice"), tostring(payload.Body or ""), kind)
+	end)
+	on("MonsterNotice", "MonsterNotice", function(payload)
+		if type(payload) ~= "table" then
+			return
+		end
+		local kind = tostring(payload.Kind or "")
+		if kind == "Reveal" then
+			self.State.Monster = {
+				Active = true,
+				Id = payload.MonsterId,
+				Phase = "Approaching",
+				Health = tonumber(payload.Health) or 100,
+				MaxHealth = tonumber(payload.MaxHealth) or 100,
+				Vulnerable = false,
+			}
+			self:ShowToast(tostring(payload.Title or "Monster!"), tostring(payload.Body or ""), "warning")
+		elseif kind == "AttackWarning" then
+			self.State.Monster.Phase = "Attacking"
+			self.State.Monster.Vulnerable = false
+			self:ShowToast(tostring(payload.Title or "Attack incoming"), tostring(payload.Body or ""), "warning")
+		elseif kind == "Vulnerable" then
+			self.State.Monster.Phase = "VulnerableWindow"
+			self.State.Monster.Vulnerable = true
+			self.State.Monster.Health = tonumber(payload.Health) or self.State.Monster.Health
+			self.State.Monster.MaxHealth = tonumber(payload.MaxHealth) or self.State.Monster.MaxHealth
+			self:ShowToast(tostring(payload.Title or "Weak point exposed!"), tostring(payload.Body or ""), "action")
+		elseif kind == "Resolved" then
+			self.State.Monster.Active = false
+			self.State.Monster.Outcome = payload.Outcome
+			self:ShowToast(tostring(payload.Title or "Encounter resolved"), tostring(payload.Body or ""), if payload.Outcome == "Defeated" then "success" else "info")
+		elseif kind == "Clue" then
+			self:ShowToast(tostring(payload.Title or "Something stirs"), tostring(payload.Body or ""), "warning")
+		end
+		self:_refreshMonsterHud()
+	end)
+	on("StationResult", "StationResult", function(payload)
+		if type(payload) ~= "table" then
+			return
+		end
+		if payload.Success == true then
+			if payload.Message ~= nil and payload.Message ~= "" then
+				self:ShowToast(tostring(payload.StationId or "Station"), tostring(payload.Message), "info")
+			end
+		else
+			self:ShowToast("Interaction failed", tostring(payload.Message or "Unavailable"), "warning")
+		end
+	end)
+	on("HarpoonResult", "HarpoonResult", function(payload)
+		if type(payload) ~= "table" then
+			return
+		end
+		if payload.Success == true then
+			self.State.Monster.Health = tonumber(payload.Health) or self.State.Monster.Health
+			self.State.Monster.MaxHealth = tonumber(payload.MaxHealth) or self.State.Monster.MaxHealth
+			self:_refreshMonsterHud()
+			self:ShowToast("Harpoon hit", tostring(payload.Message or "Hit!"), "success")
+		else
+			self:ShowToast("Harpoon", tostring(payload.Message or "No shot"), "warning")
+		end
+	end)
+end
+
+-- Update loop -------------------------------------------------------------------
+function GameplayOverlay:Update(dt: number)
+	local now = Workspace:GetServerTimeNow()
+	local cam = Workspace.CurrentCamera
+	local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
+	local scaleFactor = math.clamp(math.min((vp.X - 24) / 430, (vp.Y - 24) / 330), 0.68, 1)
+	self.CookingScale.Scale = scaleFactor
+	self.RefitScale.Scale = scaleFactor
+	self.DebriefScale.Scale = scaleFactor
+	self.ToastScale.Scale = math.clamp((vp.X - 24) / 420, 0.74, 1)
+
+	if self.Toast.Visible and now >= (self.State.ToastUntil or 0) then
+		self.Toast.Visible = false
+	end
+	if self.State.Search ~= nil then
+		local s = self.State.Search
+		local progress = math.clamp((now - s.StartedAt) / math.max(0.1, s.Duration or 3), 0, 1)
+		self.SalvageFill.Size = UDim2.fromScale(math.max(0.02, progress), 1)
+		self.SalvageLabel.Text = string.format("SEARCHING SALVAGE… %d%%", math.floor(progress * 100))
+	end
+	if self.State.Cooking ~= nil and tostring(self.State.Cooking.State) == "Cooking" then
+		local total = math.max(0.1, tonumber(self.State.Cooking.CookSeconds) or 8)
+		local finish = tonumber(self.State.Cooking.FinishAt) or now
+		local progress = math.clamp(1 - (finish - now) / total, 0, 1)
+		self.CookingProgressFill.Size = UDim2.fromScale(math.max(0.02, progress), 1)
+	end
+	self.UpdateAccum += math.clamp(dt, 0, 0.25)
+	if self.UpdateAccum >= 0.25 then
+		self.UpdateAccum = 0
+		-- Attribute fallbacks keep HUD correct after respawn/reconnect.
+		local skinHunger = self.Player:GetAttribute("Hunger")
+		if type(skinHunger) == "number" and skinHunger == skinHunger then
+			self.State.Hunger = math.clamp(skinHunger, 0, 100)
+		end
+		local root = self:_shipRoot()
+		if root ~= nil then
+			local cargoUsed = tonumber(root:GetAttribute("CargoUsedUnits"))
+			if cargoUsed ~= nil then
+				self.State.Cargo.UsedUnits = cargoUsed
+				self.State.Cargo.MaxUnits = tonumber(root:GetAttribute("CargoMaxUnits")) or self.State.Cargo.MaxUnits
+				self.State.Cargo.EstimatedMarks = tonumber(root:GetAttribute("CargoEstimatedMarks")) or self.State.Cargo.EstimatedMarks
+			end
+			self.State.Anchor = tostring(root:GetAttribute("TT_AnchorState") or self.State.Anchor or "Raised")
+			self.State.Monster.Active = root:GetAttribute("TT_MonsterActive") == true
+			self.State.Monster.Id = root:GetAttribute("TT_MonsterId") or self.State.Monster.Id
+			self.State.Monster.Phase = tostring(root:GetAttribute("TT_MonsterPhase") or self.State.Monster.Phase or "Dormant")
+			self.State.Monster.Health = tonumber(root:GetAttribute("TT_MonsterHealth")) or self.State.Monster.Health
+			self.State.Monster.MaxHealth = tonumber(root:GetAttribute("TT_MonsterMaxHealth")) or self.State.Monster.MaxHealth
+			self.State.Monster.Vulnerable = root:GetAttribute("TT_MonsterVulnerable") == true
+			if root:GetAttribute("TT_MonsterLastOutcome") ~= nil then
+				self.State.Monster.Outcome = root:GetAttribute("TT_MonsterLastOutcome")
+			end
+		end
+		self.State.Phase = tostring(Workspace:GetAttribute("TT_VoyagePhase") or self.State.Phase)
+		self:_refreshStatus()
+		self:_refreshMonsterHud()
+		self:_updateReadiness()
+	end
+	self.PromptAccum += math.clamp(dt, 0, 0.25)
+	if self.PromptAccum >= 0.2 then
+		self.PromptAccum = 0
+		self:_updateStationPrompt()
+	end
+	-- Keep cooking panel list fresh if inventory changed via attributes.
+	if self.CookingFrame.Visible then
+		local rawAttr = tonumber(self.Player:GetAttribute("RawFishCount"))
+		local cookedAttr = tonumber(self.Player:GetAttribute("CookedFishCount"))
+		local currentRaw = #(self.State.Inventory.Raw or {})
+		local currentCooked = #(self.State.Inventory.Cooked or {})
+		if (rawAttr ~= nil and rawAttr ~= currentRaw) or (cookedAttr ~= nil and cookedAttr ~= currentCooked) then
+			-- Request a fresh summary from attributes only as count fallback; server Update populates rows.
+		end
+	end
+end
+
+return GameplayOverlay

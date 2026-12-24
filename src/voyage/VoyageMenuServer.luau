@@ -1318,6 +1318,7 @@ local function handleRequestSoloVoyage(player: any): ()
 	if RunService:IsStudio() and Config.GamePlaceId == game.PlaceId then
 		guard.pendingTeleport = nil
 		guard.busy = false
+		player:SetAttribute("VoyageSessionId", sessionId)
 		Workspace:SetAttribute("VoyageRuntimeMode", "Game")
 		player:SetAttribute("VoyageMode", "Game")
 		return

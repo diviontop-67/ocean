@@ -1,0 +1,25 @@
+{
+  "note": "User-supplied shipreplacement.glb uploaded as a Roblox Model asset; optimized basecolor/normal maps extracted from the GLB. Used as Workspace.ShipVisualModel (gameplay ship rig via ShipAssemblySetup.attachVisualModel) and ReplicatedStorage.MenuShipModel (title harbor ship). The circular display podium is sunk below the waterline via AttachWaterlineLocalY / attrs on ShipVisualModel and title layout CenterLocal.Y.",
+  "source": "shipreplacement.glb",
+  "model": {
+    "assetId": 139265374000481,
+    "displayName": "TempestTide_ShipReplacement",
+    "placePath": "ReplicatedStorage.MenuShipModel (+ Workspace.ShipVisualModel clone)",
+    "gameplayScale": 56,
+    "titleScale": 34
+  },
+  "textures": {
+    "baseColor": 113438438869195,
+    "normal": 139040823561122,
+    "files": {
+      "baseColor": "assets/models/ship_replacement/wooden_ship_model_3d_Clone1_basecolor_jpg_1024.jpg",
+      "normal": "assets/models/ship_replacement/wooden_ship_model_3d_Clone1_normal_jpg_1024.jpg"
+    }
+  },
+  "gameplayFitOverrides": {
+    "AttachYawDegrees": -90,
+    "AttachDeckY": -3.0,
+    "AttachProbePlaneY": -8.0,
+    "AttachWaterlineLocalY": -4.3
+  }
+}

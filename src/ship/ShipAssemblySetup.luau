@@ -1096,12 +1096,24 @@ function ShipAssemblySetup.attachVisualModel(model, workspace, opts)
 		return nil
 	end
 
+	-- Optional per-model fit overrides (used by custom imported ships such as
+	-- shipreplacement.glb so deck height, bow direction and podium submergence
+	-- can be specified on Workspace.ShipVisualModel without changing gameplay code).
+	local attrYaw = model:GetAttribute("AttachYawDegrees")
+	local attrDeckY = model:GetAttribute("AttachDeckY")
+	local attrProbeY = model:GetAttribute("AttachProbePlaneY")
+	local attrWaterlineY = model:GetAttribute("AttachWaterlineLocalY")
+	local attrDraft = model:GetAttribute("AttachDraft")
+
 	-- Align the long horizontal axis to ship Z (forward -Z).
 	local swapped = boxSize.X > boxSize.Z
 	local length = if swapped then boxSize.X else boxSize.Z
 	local beam = if swapped then boxSize.Z else boxSize.X
 	local height = boxSize.Y
-	local align = if swapped then CFrame.Angles(0, math.rad(90), 0) else CFrame.new()
+	local align = if finiteNumber(attrYaw)
+		then CFrame.Angles(0, math.rad(attrYaw), 0)
+		elseif swapped then CFrame.Angles(0, math.rad(90), 0)
+		else CFrame.new()
 
 	local boxPos = boxCF.Position
 	local lowerCenterY = boxPos.Y - height * 0.5 + height * 0.25
@@ -1124,18 +1136,19 @@ function ShipAssemblySetup.attachVisualModel(model, workspace, opts)
 	local waterlineMarkerY = if waterlineMarkerCF ~= nil then alignedLocalY(baseRootCF, rootCF, align, waterlineMarkerCF) else nil
 
 	local probeY = ShipAssemblySetup.resolveProbePlaneY(
-		{ ProbePlaneY = (opts.dims and opts.dims.ProbePlaneY) or opts.probePlaneY },
+		{ ProbePlaneY = (opts.dims and opts.dims.ProbePlaneY) or opts.probePlaneY or attrProbeY },
 		probeMarkerY
 	)
 	local waterlineY = ShipAssemblySetup.resolveWaterlineLocalY(
 		probeY,
-		{ WaterlineLocalY = (opts.dims and opts.dims.WaterlineLocalY) or opts.waterlineLocalY },
+		{ WaterlineLocalY = (opts.dims and opts.dims.WaterlineLocalY) or opts.waterlineLocalY or attrWaterlineY },
 		waterlineMarkerY,
 		height
 	)
 	local targetProbeDepth = ShipAssemblySetup.resolveTargetProbeDepth(probeY, waterlineY)
 
-	local targetDraft = opts.draft or math.clamp(length * 0.0625, 1.5, 10)
+	local targetDraft = opts.draft
+		or (if finiteNumber(attrDraft) then attrDraft else math.clamp(length * 0.0625, 1.5, 10))
 	local dims = {
 		Length = math.max(length, 8),
 		Beam = math.max(beam, 4),
@@ -1144,7 +1157,7 @@ function ShipAssemblySetup.attachVisualModel(model, workspace, opts)
 		ProbePlaneY = probeY,
 		TargetProbeDepth = targetProbeDepth,
 		WaterlineLocalY = waterlineY,
-		DeckY = math.clamp(height * 0.075, 0.5, 8),
+		DeckY = if finiteNumber(attrDeckY) then attrDeckY else math.clamp(height * 0.075, 0.5, 8),
 	}
 
 	-- Collect incoming parts and remember their world CFrames before moving.

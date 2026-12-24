@@ -22,6 +22,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
+local CollectionService = game:GetService("CollectionService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -275,22 +276,47 @@ local gui = new("ScreenGui", {
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 }, playerGui)
 
+-- Shared HUD layout/priority coordinator (guarded; falls back to PlayerGui attrs).
+local coordinator = nil
+do
+	local okFolder, clientFolder = pcall(function()
+		return ReplicatedStorage:WaitForChild("GameplayClient", 5)
+	end)
+	if okFolder and clientFolder ~= nil then
+		local mod = clientFolder:FindFirstChild("GameplayHudCoordinator")
+		if mod ~= nil then
+			local okReq, res = pcall(require, mod)
+			if okReq and type(res) == "table" and type(res.shared) == "function" then
+				coordinator = res.shared()
+			end
+		end
+	end
+end
+local function setCoordinator(name, enabled)
+	if coordinator ~= nil then
+		pcall(function()
+			coordinator:set(name, enabled == true)
+		end)
+	end
+end
+
 -- Idle prompt (small, not a cover) --------------------------------------------
 local idleHint = new("Frame", {
 	Name = "IdleHint",
 	AnchorPoint = Vector2.new(0, 1),
 	Position = UDim2.new(0, 14, 1, -14),
-	Size = UDim2.new(0, 290, 0, 46),
-	Visible = true,
+	Size = UDim2.new(0, 240, 0, 34),
+	Visible = false,
 }, gui)
 THEME.styleWoodFrame(idleHint, 8)
 local idleHintScale = new("UIScale", { Scale = 1 }, idleHint)
-local idleHintLabel = makeLabel(idleHint, "F / Click / Cast — fish from the rail or shore", UDim2.new(1, -16, 1, 0), UDim2.new(0, 8, 0, 0), 13, PAL.LightAntiqueGold, Enum.TextXAlignment.Center)
-THEME.applyFont(idleHintLabel, 13)
+local idleHintLabel = makeLabel(idleHint, "F  CAST", UDim2.new(1, -16, 1, 0), UDim2.new(0, 8, 0, 0), 12, PAL.LightAntiqueGold, Enum.TextXAlignment.Center)
+THEME.applyFont(idleHintLabel, 12)
 idleHintLabel.TextWrapped = true
 
 local function updateIdleHintEquipment()
-	local text = "F / Click / Cast — fish from the rail or shore"
+	local touch = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+	local text = if touch then "TAP TO CAST" else "F  CAST"
 	if inventory ~= nil then
 		local rodKey = inventory.EquippedRod or "Basic"
 		local baitKey = inventory.EquippedBait or "Worm"
@@ -300,7 +326,11 @@ local function updateIdleHintEquipment()
 		if type(inventory.Baits) == "table" then
 			count = tonumber(inventory.Baits[baitKey]) or 0
 		end
-		text = string.format("%s  ·  %s x%d\nF / Click / Cast — fish from the rail or shore", rodName, baitName, count)
+		if touch then
+			text = string.format("TAP TO CAST  ·  %s", rodName)
+		else
+			text = string.format("%s  ·  %s  ·  %s x%d", text, rodName, baitName, count)
+		end
 	end
 	idleHintLabel.Text = text
 end
@@ -309,8 +339,8 @@ end
 local panel = new("Frame", {
 	Name = "FightPanel",
 	AnchorPoint = Vector2.new(0.5, 1),
-	Position = UDim2.new(0.5, 0, 1, -16),
-	Size = UDim2.new(0, 360, 0, 236),
+	Position = UDim2.new(0.5, 0, 1, -108),
+	Size = UDim2.new(0, 340, 0, 206),
 	Visible = false,
 }, gui)
 THEME.styleWoodFrame(panel, 10)
@@ -455,8 +485,8 @@ end
 local catchCard = new("Frame", {
 	Name = "CatchCard",
 	AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.new(0.5, 0, 0.42, 0),
-	Size = UDim2.new(0, 340, 0, 190),
+	Position = UDim2.new(0.5, 0, 0.4, 0),
+	Size = UDim2.new(0, 320, 0, 176),
 	Visible = false,
 }, gui)
 THEME.styleWoodFrame(catchCard, 10)
@@ -490,19 +520,21 @@ local function playCatchCard(catch)
 	catchScaleToken += 1
 	local token = catchScaleToken
 	catchCard.Visible = true
+	setCoordinator("CatchCard", true)
 	if reduced then
 		catchScale.Scale = 1
-		catchCard.Position = UDim2.new(0.5, 0, 0.42, 0)
+		catchCard.Position = UDim2.new(0.5, 0, 0.4, 0)
 	else
 		catchScale.Scale = 0.82
-		catchCard.Position = UDim2.new(0.5, 0, 0.48, 0)
+		catchCard.Position = UDim2.new(0.5, 0, 0.46, 0)
 		TweenService:Create(catchScale, TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
-		TweenService:Create(catchCard, TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Position = UDim2.new(0.5, 0, 0.42, 0) }):Play()
+		TweenService:Create(catchCard, TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Position = UDim2.new(0.5, 0, 0.4, 0) }):Play()
 	end
 	local lifetime = 2.2
 	task.delay(lifetime, function()
 		if catchScaleToken == token then
 			catchCard.Visible = false
+			setCoordinator("CatchCard", false)
 		end
 	end)
 end
@@ -512,23 +544,23 @@ local creelButton = new("TextButton", {
 	Name = "CreelButton",
 	AnchorPoint = Vector2.new(0, 0),
 	Position = UDim2.new(0, 12, 0, 12),
-	Size = UDim2.new(0, 126, 0, 36),
+	Size = UDim2.new(0, 112, 0, 32),
 	Text = "CREEL (0)",
 	TextColor3 = PAL.LightAntiqueGold,
-	TextSize = 15,
+	TextSize = 13,
 	AutoButtonColor = true,
 	BorderSizePixel = 0,
 	BackgroundTransparency = 0,
 }, gui)
 THEME.styleWoodFrame(creelButton, 8)
-THEME.applyFont(creelButton, 15)
+THEME.applyFont(creelButton, 13)
 local creelButtonScale = new("UIScale", { Scale = 1 }, creelButton)
 
 local creelPanel = new("Frame", {
 	Name = "CreelPanel",
 	AnchorPoint = Vector2.new(0, 0),
-	Position = UDim2.new(0, 12, 0, 56),
-	Size = UDim2.new(0, 300, 0, 300),
+	Position = UDim2.new(0, 12, 0, 50),
+	Size = UDim2.new(0, 280, 0, 280),
 	Visible = false,
 }, gui)
 THEME.styleWoodFrame(creelPanel, 10)
@@ -625,7 +657,11 @@ local function applyInventory(summary)
 end
 
 creelButton.Activated:Connect(function()
+	if session ~= nil then
+		return
+	end
 	creelPanel.Visible = not creelPanel.Visible
+	setCoordinator("Creel", creelPanel.Visible)
 end)
 
 -- ---------------------------------------------------------------------------
@@ -986,18 +1022,77 @@ end
 -- ---------------------------------------------------------------------------
 -- Session cleanup + state transitions
 -- ---------------------------------------------------------------------------
+local function isNearFishablePoint(): boolean
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if root == nil or not root:IsA("BasePart") then
+		return false
+	end
+	local pos = root.Position
+	for _, inst in ipairs(CollectionService:GetTagged("TT_Station")) do
+		if inst:IsA("BasePart") and inst:IsDescendantOf(Workspace) then
+			local stType = inst:GetAttribute("StationType")
+			local stId = inst:GetAttribute("StationId")
+			if stType == "Fishing" or stId == "FishingRail" then
+				if (pos - inst.Position).Magnitude <= 22 then
+					return true
+				end
+			end
+		end
+	end
+	-- Shore fishing near the launch island (compact map fallback).
+	local islandCenter = Vector3.new(30, 0, -26)
+	local flatDist = Vector3.new(pos.X - islandCenter.X, 0, pos.Z - islandCenter.Z).Magnitude
+	return flatDist <= 48
+end
+
+local function refreshIdleHintVisibility()
+	local state = coordinator ~= nil and coordinator:getState() or {}
+	local phase = Workspace:GetAttribute("TT_VoyagePhase")
+	local inVoyage = Workspace:GetAttribute("ShipIntroState") == "NormalSailing"
+		or phase == "ActiveVoyage" or phase == "MonsterEncounter" or phase == "ReturningToTunnel"
+	local menuActive = Workspace:GetAttribute("StormMenuActive") == true
+	local visible = session == nil
+		and inVoyage
+		and not menuActive
+		and isNearFishablePoint()
+		and state.HideIdleHint ~= true
+		and state.ModalOpen ~= true
+	idleHint.Visible = visible
+	gui:SetAttribute("FishingIdleHintVisible", visible)
+	if coordinator ~= nil then
+		-- Avoid recursive state churn: only update our own hint priority if changed.
+		local current = coordinator:get("IdleFishingHint")
+		if current ~= visible then
+			pcall(function()
+				coordinator:set("IdleFishingHint", visible)
+			end)
+		end
+	end
+end
+
+if coordinator ~= nil then
+	pcall(function()
+		coordinator:subscribe(function(_state)
+			pcall(refreshIdleHintVisibility)
+		end)
+	end)
+end
+
 local function refreshGuiState()
 	local st = session and session.state or "Idle"
 	gui:SetAttribute("FishingState", st)
 	gui:SetAttribute("FishingSessionId", session and session.sessionId or "")
 	gui:SetAttribute("FishingPanelVisible", panel.Visible)
 	gui:SetAttribute("FishingInventoryCount", inventory and type(inventory.Catches) == "table" and #inventory.Catches or 0)
-	idleHint.Visible = session == nil
+	setCoordinator("FishingMinigame", panel.Visible and session ~= nil and st ~= "Caught")
 	updateIdleHintEquipment()
 	if session == nil then
 		panel.Visible = false
+		setCoordinator("FishingMinigame", false)
 		hideRig()
 	end
+	refreshIdleHintVisibility()
 	updateTouchControls()
 end
 
@@ -1011,6 +1106,7 @@ local function cleanupSession()
 	lastSentAction = nil
 	lastSentSteer = 0
 	lastSentSession = nil
+	setCoordinator("FishingMinigame", false)
 	refreshGuiState()
 end
 
@@ -1041,21 +1137,22 @@ local function zoneLabelText()
 	return zname
 end
 
-local function applySafeBand(minRatio, maxRatio)
-	local lo = clamp(isFiniteNumber(minRatio) and minRatio or FightCfg.SafeBandMin or 0.25, 0, 1)
-	local hi = clamp(isFiniteNumber(maxRatio) and maxRatio or FightCfg.SafeBandMax or 0.78, lo, 1)
-	safeBand.Position = UDim2.new(lo, 0, 0, 2)
-	safeBand.Size = UDim2.new(math.max(0.01, hi - lo), 0, 1, -4)
-end
+	local function applySafeBand(minRatio, maxRatio)
+		local lo = clamp(isFiniteNumber(minRatio) and minRatio or FightCfg.SafeBandMin or 0.25, 0, 1)
+		local hi = clamp(isFiniteNumber(maxRatio) and maxRatio or FightCfg.SafeBandMax or 0.78, lo, 1)
+		safeBand.Position = UDim2.new(lo, 0, 0, 2)
+		safeBand.Size = UDim2.new(math.max(0.01, hi - lo), 0, 1, -4)
+	end
 
 local function refreshPanelMode()
 	if session == nil then
 		panel.Visible = false
+		setCoordinator("FishingMinigame", false)
 		refreshGuiState()
 		return
 	end
 	panel.Visible = true
-	idleHint.Visible = false
+	setCoordinator("FishingMinigame", true)
 	local st = session.state
 	titleLabel.Text = if st == "Fighting" then "FISH ON!" elseif st == "BiteWindow" then "BITE!" elseif st == "Casting" then "CASTING" elseif st == "Waiting" then "WAITING" elseif st == "Caught" then "CAUGHT!" else "FISHING"
 	zoneLabel.Text = zoneLabelText()
@@ -1639,14 +1736,36 @@ end
 -- ---------------------------------------------------------------------------
 local function updateScale()
 	local viewport = Workspace.CurrentCamera and Workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
+	local portrait = viewport.Y > viewport.X * 1.15
+	local compact = viewport.X < 820 or viewport.Y < 500 or portrait
 	local s = clamp((viewport.X - 24) / 380, 0.62, 1)
-	panelScale.Scale = s
+	panelScale.Scale = clamp(s, 0.82, 1)
 	catchScale.Scale = 1
-	idleHintScale.Scale = clamp(s, 0.7, 1)
+	idleHintScale.Scale = clamp(s, 0.78, 1)
 	touchScale.Scale = clamp(s, 0.72, 1)
-	creelButtonScale.Scale = clamp(s, 0.75, 1)
-	creelScale.Scale = clamp(s, 0.72, 1)
-	toastScale.Scale = clamp(s, 0.72, 1)
+	creelButtonScale.Scale = clamp(s, 0.85, 1)
+	creelScale.Scale = clamp(s, 0.84, 1)
+	toastScale.Scale = clamp(s, 0.78, 1)
+	-- Responsive positions/sizes: fight panel sits above the compact ship HUD.
+	if compact then
+		panel.Size = UDim2.new(0, math.min(320, math.max(268, viewport.X - 40)), 0, 196)
+		panel.Position = UDim2.new(0.5, 0, 1, -78)
+		catchCard.Size = UDim2.new(0, math.min(300, math.max(260, viewport.X - 44)), 0, 164)
+		creelButton.Position = UDim2.new(0, 10, 0, 10)
+		creelPanel.Position = UDim2.new(0, 10, 0, 46)
+		creelPanel.Size = UDim2.new(0, math.min(280, math.max(250, viewport.X - 28)), 0, math.min(280, math.max(220, viewport.Y - 96)))
+		idleHint.Position = UDim2.new(0, 10, 1, -70)
+		idleHint.Size = UDim2.new(0, math.min(230, math.max(190, viewport.X - 28)), 0, 32)
+	else
+		panel.Size = UDim2.new(0, 340, 0, 206)
+		panel.Position = UDim2.new(0.5, 0, 1, -108)
+		catchCard.Size = UDim2.new(0, 320, 0, 176)
+		creelButton.Position = UDim2.new(0, 12, 0, 12)
+		creelPanel.Position = UDim2.new(0, 12, 0, 50)
+		creelPanel.Size = UDim2.new(0, 280, 0, 280)
+		idleHint.Position = UDim2.new(0, 14, 1, -14)
+		idleHint.Size = UDim2.new(0, 240, 0, 34)
+	end
 end
 
 local function updateBiteBar()
@@ -1663,10 +1782,16 @@ local function updateBiteBar()
 end
 
 local lastFrameClock = os.clock()
+local hintRefreshAccum = 0
 local renderConnection = RunService.RenderStepped:Connect(function()
 	local clock = os.clock()
 	local dt = clamp(clock - lastFrameClock, 0, 0.1)
 	lastFrameClock = clock
+	hintRefreshAccum += dt
+	if hintRefreshAccum >= 0.25 then
+		hintRefreshAccum = 0
+		pcall(refreshIdleHintVisibility)
+	end
 	pcall(updateWorld, dt)
 	if session ~= nil and session.state == "BiteWindow" then
 		pcall(updateBiteBar)

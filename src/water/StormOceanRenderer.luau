@@ -1818,6 +1818,11 @@ function OceanRenderer:_updateShadingSlice(lod, slice, time, camPos, targetColor
 	local camX, camY, camZ = camPos.X, camPos.Y, camPos.Z
 	local fresnelStrength = self.FresnelStrength
 	local fresnelColor = self.Config.Palette.Fresnel
+	local specularColor = self.Config.Palette.Specular
+	local specPower = self.SpecPower
+	local specStrength = self.SpecStrength
+	local specThreshold = math.clamp(self.SpecThreshold, 0.01, 0.99)
+	local specDenom = 1.0 / math.max(1e-4, 1.0 - specThreshold)
 	local wDX, wDZ = self.WindX, self.WindZ
 	local c2x, c2z = self.ChopX2, self.ChopZ2
 	local c3x, c3z = self.ChopX3, self.ChopZ3
@@ -1877,6 +1882,22 @@ function OceanRenderer:_updateShadingSlice(lod, slice, time, camPos, targetColor
 			local fres = ((1 - ndv) ^ 3) * fresnelStrength * (0.45 + 0.55 * hn)
 			if fres > 0.002 then
 				color = color:Lerp(fresnelColor, clamp01(fres))
+			end
+
+			-- Restrained Blinn-style wet highlight driven by config SpecPower/
+			-- SpecStrength/SpecThreshold (previously stored but never used).
+			local hx, hy, hz = vx + kx, vy + ky, vz + kz
+			local hLen = sqrt(hx * hx + hy * hy + hz * hz)
+			if hLen > 1e-4 then
+				hx, hy, hz = hx / hLen, hy / hLen, hz / hLen
+				local ndh = nux * hx + nuy * hy + nuz * hz
+				if ndh > specThreshold then
+					local spec = math.max(0, (ndh - specThreshold) * specDenom)
+					spec = (spec ^ specPower) * specStrength
+					if spec > 0.001 then
+						color = color:Lerp(specularColor, math.min(spec, 0.18))
+					end
+				end
 			end
 		end
 

@@ -37,8 +37,9 @@ local SIDE_COUNT = 2
 local UP = Vector3.new(0, 1, 0)
 local ZERO = Vector3.new(0, 0, 0)
 local DEFAULT_FORWARD = Vector3.new(0, 0, -1)
-local WAKE_LIFE = 2.2
-local WAKE_COLOR = Color3.fromRGB(232, 240, 245)
+local WAKE_LIFE = 2.0
+local WAKE_COLOR = Color3.fromRGB(205, 216, 221)
+local WAKE_TEXTURE = "rbxassetid://134499178161727" -- StormOcean_FoamLaceV4 (alpha-transparent foam lace)
 local ANCHOR_REFRESH_INTERVAL = 0.5
 local SIDE_EMITTER_MAX_RATE = 7
 local ATTACHMENT_NAMES = {
@@ -80,9 +81,36 @@ local function makeQuadPart(name, parent)
 	return part
 end
 
+local function makeWakePatch(name, parent)
+	local part = makeQuadPart(name, parent)
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = "WakeSurface"
+	gui.Face = Enum.NormalId.Top
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = 8
+	gui.LightInfluence = 0
+	gui.Brightness = 1
+	gui.Enabled = false
+	gui.Parent = part
+	local image = Instance.new("ImageLabel")
+	image.Name = "FoamTexture"
+	image.BackgroundTransparency = 1
+	image.BorderSizePixel = 0
+	image.Size = UDim2.fromScale(1, 1)
+	image.Position = UDim2.fromScale(0, 0)
+	image.Image = WAKE_TEXTURE
+	image.ImageColor3 = WAKE_COLOR
+	image.ImageTransparency = 1
+	image.ScaleType = Enum.ScaleType.Stretch
+	image.ZIndex = 1
+	image.Parent = gui
+	return part, gui, image
+end
+
 local function makeSplashEmitter(parent)
 	local emitter = Instance.new("ParticleEmitter")
 	emitter.Name = "Splash"
+	emitter.Texture = WAKE_TEXTURE
 	emitter.Enabled = false
 	emitter.Rate = 0
 	emitter.Lifetime = NumberRange.new(0.35, 0.75)
@@ -91,6 +119,7 @@ local function makeSplashEmitter(parent)
 	emitter.Acceleration = Vector3.new(0, -14, 0)
 	emitter.Drag = 1.5
 	emitter.Rotation = NumberRange.new(0, 360)
+	emitter.RotSpeed = NumberRange.new(-35, 35)
 	emitter.Size = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 1.3),
 		NumberSequenceKeypoint.new(1, 2.8),
@@ -99,7 +128,7 @@ local function makeSplashEmitter(parent)
 		NumberSequenceKeypoint.new(0, 0.25),
 		NumberSequenceKeypoint.new(1, 1),
 	})
-	emitter.Color = ColorSequence.new(Color3.fromRGB(235, 243, 248))
+	emitter.Color = ColorSequence.new(Color3.fromRGB(205, 216, 221))
 	emitter.LightEmission = 0
 	emitter.Parent = parent
 	return emitter
@@ -266,6 +295,16 @@ function ShipWakeController:_setHidden(entry)
 	pcall(function()
 		part.Transparency = 1
 	end)
+	if entry.gui ~= nil then
+		pcall(function()
+			entry.gui.Enabled = false
+		end)
+	end
+	if entry.image ~= nil then
+		pcall(function()
+			entry.image.ImageTransparency = 1
+		end)
+	end
 	if entry.emitter ~= nil then
 		pcall(function()
 			entry.emitter.Enabled = false
@@ -301,10 +340,12 @@ function ShipWakeController:start()
 	self.folder = folder
 
 	for i = 1, WAKE_QUAD_COUNT do
-		local part = makeQuadPart("Wake" .. i, folder)
+		local part, gui, image = makeWakePatch("Wake" .. i, folder)
 		local entry = {
 			kind = "wake",
 			part = part,
+			gui = gui,
+			image = image,
 			age = 0,
 			life = WAKE_LIFE,
 			active = false,
@@ -312,13 +353,15 @@ function ShipWakeController:start()
 			vel = ZERO,
 			width = 6,
 			length = 9,
+			opacity = 0.7,
+			rotation = 0,
 		}
 		self.wake[#self.wake + 1] = entry
 		self.allEntries[#self.allEntries + 1] = entry
 	end
 	for i = 1, FOAM_COUNT do
-		local part = makeQuadPart(if i == 1 then "BowFoam" else "SternFoam", folder)
-		part.Size = Vector3.new(8, 0.22, 10)
+		local part = makeQuadPart(if i == 1 then "BowSpray" else "SternSpray", folder)
+		part.Size = Vector3.new(4, 0.12, 5)
 		local emitter = makeSplashEmitter(part)
 		local entry = {
 			kind = "foam",
@@ -333,7 +376,7 @@ function ShipWakeController:start()
 	end
 	for i = 1, SIDE_COUNT do
 		local part = makeQuadPart(if i == 1 then "SideSprayPort" else "SideSprayStarboard", folder)
-		part.Size = Vector3.new(2.4, 0.12, 13)
+		part.Size = Vector3.new(1.5, 0.12, 8)
 		local emitter = makeSplashEmitter(part)
 		local entry = {
 			kind = "side",
@@ -398,17 +441,26 @@ function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity, drift, c
 
 	target.active = true
 	target.age = 0
-	target.life = WAKE_LIFE * (0.85 + 0.3 * self.rng:NextNumber())
+	target.life = WAKE_LIFE * (0.6 + 0.35 * self.rng:NextNumber())
 	target.pos = pos
 	target.vel = Vector3.new(vel.X, 0, vel.Z)
 	target.width = width
 	target.length = length
 	target.crest = crestBoost
+	target.opacity = math.clamp(0.46 + 0.28 * intensity + 0.18 * crestBoost, 0.3, 0.86)
+	target.rotation = self.rng:NextNumber(-28, 28)
 	local normal = (sample and sample.Normal) or UP
 	pcall(function()
-		target.part.Size = Vector3.new(width, 0.12, length)
-		target.part.Transparency = math.clamp(0.4 - 0.12 * crestBoost, 0.14, 0.6)
+		target.part.Size = Vector3.new(width, 0.08, length)
+		target.part.Transparency = 1
 		target.part.CFrame = self:_conform(pos, fwd, normal)
+		if target.gui ~= nil then
+			target.gui.Enabled = true
+		end
+		if target.image ~= nil then
+			target.image.ImageTransparency = 1 - target.opacity * 0.4
+			target.image.Rotation = target.rotation
+		end
 	end)
 end
 
@@ -425,16 +477,21 @@ function ShipWakeController:_updateWake(dt, fwd, right, intensity, time)
 				local sample = self:_sample(pos, time)
 				local h = sample and sample.Height or 0
 				local normal = (sample and sample.Normal) or UP
-				local t = entry.age / entry.life
-				local width = entry.width * (0.75 + 0.85 * t)
-				local length = entry.length * (0.8 + 0.7 * t)
-				local crest = entry.crest or 0
-				local alpha = math.clamp(0.34 + 0.62 * t - 0.16 * crest, 0.12, 1)
+				local t = math.clamp(entry.age / math.max(0.01, entry.life), 0, 1)
+				local width = entry.width * (0.78 + 0.95 * t)
+				local length = entry.length * (0.82 + 0.8 * t)
+				local fadeIn = math.clamp(t / 0.12, 0, 1)
+				local fadeOut = 1 - math.clamp((t - 0.42) / 0.58, 0, 1)
+				local alpha = fadeIn * fadeOut * (entry.opacity or 0.6)
 				local part = entry.part
 				pcall(function()
-					part.CFrame = self:_conform(Vector3.new(pos.X, h + 0.14, pos.Z), fwd, normal)
-					part.Size = Vector3.new(width, 0.12, length)
-					part.Transparency = alpha
+					part.CFrame = self:_conform(Vector3.new(pos.X, h + 0.10, pos.Z), fwd, normal)
+					part.Size = Vector3.new(width, 0.08, length)
+					part.Transparency = 1
+					if entry.image ~= nil then
+						entry.image.ImageTransparency = 1 - alpha
+						entry.image.Rotation = (entry.rotation or 0) + t * 8
+					end
 				end)
 			end
 		end
@@ -445,12 +502,12 @@ function ShipWakeController:_updateFoam(entry, pos, fwd, sizeX, sizeZ, alpha, em
 	local sample = self:_sample(pos, time)
 	local h = sample and sample.Height or 0
 	local normal = (sample and sample.Normal) or UP
-	local size = Vector3.new(sizeX, 0.22, sizeZ)
 	local cf = self:_conform(Vector3.new(pos.X, h + 0.28, pos.Z), fwd, normal)
 	pcall(function()
+		-- Host part stays invisible; only the textured particle emitter renders.
 		entry.part.CFrame = cf
-		entry.part.Size = size
-		entry.part.Transparency = math.clamp(alpha, 0.08, 1)
+		entry.part.Size = Vector3.new(math.max(1.5, sizeX * 0.45), 0.12, math.max(1.5, sizeZ * 0.45))
+		entry.part.Transparency = 1
 	end)
 	local emitter = entry.emitter
 	if emitter ~= nil then
@@ -641,8 +698,8 @@ function ShipWakeController:_update(dt)
 		local part = entry.part
 		pcall(function()
 			part.CFrame = cf
-			part.Size = Vector3.new(2.4, 0.12, length)
-			part.Transparency = alpha
+			part.Size = Vector3.new(1.5, 0.12, length)
+			part.Transparency = 1
 		end)
 		local emitter = entry.emitter
 		if emitter ~= nil then

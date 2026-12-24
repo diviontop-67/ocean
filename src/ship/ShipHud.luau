@@ -35,6 +35,25 @@ local Workspace = game:GetService("Workspace")
 local ShipHud = {}
 ShipHud.__index = ShipHud
 
+local function getHudCoordinator()
+	local ok, Res = pcall(function()
+		local rs = game:GetService("ReplicatedStorage")
+		local folder = rs:FindFirstChild("GameplayClient")
+		if folder == nil then
+			return nil
+		end
+		local mod = folder:FindFirstChild("GameplayHudCoordinator")
+		if mod == nil then
+			return nil
+		end
+		return require(mod)
+	end)
+	if ok and type(Res) == "table" and type(Res.shared) == "function" then
+		return Res.shared()
+	end
+	return nil
+end
+
 local PALETTE = {
 	ParchmentBase = Color3.fromRGB(0xD8, 0xC8, 0xA4),
 	DarkWood = Color3.fromRGB(0x24, 0x1B, 0x18),
@@ -546,6 +565,12 @@ function ShipHud:start()
 	strip.BorderSizePixel = 0
 	strip.Parent = gui
 	self.strip = strip
+	local stripScale = Instance.new("UIScale")
+	stripScale.Name = "StripScale"
+	stripScale.Scale = if mobile then 1 else 0.82
+	stripScale.Parent = strip
+	self.stripScale = stripScale
+	self.hudCompact = false
 	addCorner(strip, if mobile then 8 else 10)
 	addStroke(strip, PALETTE.AgedGold, 1.5, 0.25)
 
@@ -631,6 +656,25 @@ function ShipHud:start()
 	gui:SetAttribute("ShipHudTouchControls", self.showTouchControls == true)
 
 	self:setState(self.state)
+
+	local coordinator = getHudCoordinator()
+	if coordinator ~= nil then
+		local ok, unsubscribe = pcall(function()
+			return coordinator:subscribe(function(state)
+				self:_applyCoordinatorState(state)
+			end)
+		end)
+		if ok and type(unsubscribe) == "function" then
+			self._coordinatorUnsubscribe = unsubscribe
+		end
+		local okState, current = pcall(function()
+			return coordinator:getState()
+		end)
+		if okState and type(current) == "table" then
+			self:_applyCoordinatorState(current)
+		end
+	end
+	self:_applyHelmVisibility()
 end
 
 function ShipHud:_applyMobileLayout()
@@ -725,13 +769,14 @@ end
 -- player is walking the deck (NormalSailing with HelmActive=false); compass,
 -- speed and state stay readable.
 function ShipHud:_applyHelmVisibility()
+	local compact = self.hudCompact == true
 	local showHelm = self.helmActive ~= false or self.state ~= "NormalSailing"
-	local showBars = showHelm and not self.mobile
+	local showBars = showHelm and not self.mobile and not compact
 	if self.helmThrottle ~= nil then
-		self.helmThrottle.Visible = self.helmActive
+		self.helmThrottle.Visible = self.helmActive and not compact
 	end
 	if self.helmRight ~= nil then
-		self.helmRight.Visible = self.helmActive
+		self.helmRight.Visible = self.helmActive and not compact
 	end
 	if self.rudderBlock ~= nil then
 		self.rudderBlock.Visible = showBars
@@ -742,10 +787,44 @@ function ShipHud:_applyHelmVisibility()
 	if self.windBlock ~= nil then
 		self.windBlock.Visible = showBars
 	end
+	if self.stateLabel ~= nil then
+		self.stateLabel.Visible = not compact and not self.mobile
+	end
+	if self.hintLabel ~= nil then
+		self.hintLabel.Visible = not compact and not self.mobile and not (self.state == "NormalSailing" and self.helmActive)
+	end
 	if self.stopHint ~= nil then
-		if not showHelm then
+		if compact or not showHelm then
 			self.stopHint.Visible = false
 		end
+	end
+	if self.strip ~= nil and not self.mobile then
+		if compact then
+			self.strip.Size = UDim2.new(0, 228, 0, 64)
+			if self.stripScale ~= nil then
+				self.stripScale.Scale = 0.78
+			end
+		else
+			self.strip.Size = UDim2.new(0, 556, 0, 90)
+			if self.stripScale ~= nil then
+				self.stripScale.Scale = 0.82
+			end
+		end
+	end
+end
+
+function ShipHud:_applyCoordinatorState(state)
+	if type(state) ~= "table" then
+		return
+	end
+	local compact = state.CompactShipHud == true or state.ModalOpen == true
+	if self.hudCompact == compact then
+		return
+	end
+	self.hudCompact = compact
+	self:_applyHelmVisibility()
+	if self.gui ~= nil then
+		self.gui:SetAttribute("ShipHudCompact", compact)
 	end
 end
 
@@ -934,6 +1013,10 @@ end
 function ShipHud:stop()
 	self.started = false
 	self:_releaseAllTouch()
+	if type(self._coordinatorUnsubscribe) == "function" then
+		pcall(self._coordinatorUnsubscribe)
+		self._coordinatorUnsubscribe = nil
+	end
 	local conns = self.inputConns
 	self.inputConns = nil
 	if conns ~= nil then

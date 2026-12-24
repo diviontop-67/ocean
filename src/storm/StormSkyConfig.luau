@@ -124,11 +124,10 @@ local StormSkyConfig: StormSkyConfigShape = {
 	WindHeading = Vector3.new(22, 0, -10).Unit, -- canonical wind heading (matches WeatherDirector GlobalWind)
 	ReferenceWindSpeed = 30,
 
-	-- User-directed sky approach: clean open-sky gradient backdrop (plain
-	-- StormGrey sky textures; no cloud images painted onto the skybox) plus a
-	-- PARTIAL deck of soft painted CloudCards clustered in storm sectors
-	-- (StormWeather buildCloudDeck). No 3D hero cloud meshes.
-	SkyboxOnly = false,
+	-- Gameplay sky is skybox-only: V6 2048px cloud formations are painted into
+	-- the six base faces and swapped to matching flash faces during lightning.
+	-- No cloud cards, no 3D hero cloud meshes, no native Terrain Clouds.
+	SkyboxOnly = true,
 	-- Plain gradient StormGrey skybox (sides/up/down) from _asset_ids.json:
 	-- sides (Rt/Lf/Bk/Ft) = StormGrey_skySide 88441351756671,
 	-- Up = StormGrey_skyUp 80154768900085, Dn = StormGrey_skyDown 130165588077738.
@@ -155,20 +154,20 @@ local StormSkyConfig: StormSkyConfigShape = {
 	},
 	SkyFaces = {
 		base = {
-			Rt = "rbxassetid://88441351756671",
-			Lf = "rbxassetid://88441351756671",
-			Up = "rbxassetid://80154768900085",
-			Dn = "rbxassetid://130165588077738",
-			Bk = "rbxassetid://88441351756671",
-			Ft = "rbxassetid://88441351756671",
+			Rt = "rbxassetid://98589834136493",
+			Lf = "rbxassetid://92634883027077",
+			Up = "rbxassetid://102501837799143",
+			Dn = "rbxassetid://100152515762678",
+			Bk = "rbxassetid://133961409066263",
+			Ft = "rbxassetid://73329834237324",
 		},
 		flash = {
-			Rt = "rbxassetid://88441351756671",
-			Lf = "rbxassetid://88441351756671",
-			Up = "rbxassetid://80154768900085",
-			Dn = "rbxassetid://130165588077738",
-			Bk = "rbxassetid://88441351756671",
-			Ft = "rbxassetid://88441351756671",
+			Rt = "rbxassetid://135894679072320",
+			Lf = "rbxassetid://134668036058268",
+			Up = "rbxassetid://106129813542081",
+			Dn = "rbxassetid://101772110110173",
+			Bk = "rbxassetid://115233124673754",
+			Ft = "rbxassetid://115407032628392",
 		},
 	},
 	-- Dark, low-detail unused-by-gaps cave sky face (WorldRevealClient cave

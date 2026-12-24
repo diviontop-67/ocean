@@ -373,6 +373,18 @@ function ShipCrewManager:_checkStandingRecovery(player, character, humanoid)
 	if not ok or typeof(rootCF) ~= "CFrame" then
 		return
 	end
+	-- Docked tunnel phases: allow crew to step off the ship onto the tunnel
+	-- dock and walk to the refit counter instead of recovering them to deck.
+	local phase = Workspace:GetAttribute("TT_VoyagePhase")
+	if phase == "ReturningToTunnel" or phase == "Debrief" or phase == "Closed" or phase == "TunnelPreparation" or phase == "Departing" then
+		local greybox = Workspace:FindFirstChild("TT_Greybox")
+		local marker = greybox ~= nil and greybox:FindFirstChild("TunnelRefitPoint", true) or nil
+		if marker ~= nil and marker:IsA("BasePart") then
+			if (hrp.Position - marker.Position).Magnitude <= 30 then
+				return
+			end
+		end
+	end
 	local dims = self.ship and self.ship.dims
 	local shipCfg = self.config and self.config.Ship
 	local L = (dims and dims.Length) or (shipCfg and shipCfg.Length) or 56

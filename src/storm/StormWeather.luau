@@ -2643,18 +2643,23 @@ local function new(parent: Instance, options: StormOptions?): StormController
 		skyCards = {}
 		cloudCardCount = 0
 		curtainCardCount = 0
-		cloudDeck = StormCloudDeck.new(root, {
-			visible = false,
-			worldFixed = true,
-			referenceForward = Vector3.new(0, 0, -1),
-			-- Same distances/sizes as the title menu (340-740 studs) so the
-			-- cards stay inside the fog range and read like the title sky;
-			-- world-fixed so turning the camera does not drag clouds with it.
-			radiusScale = 1.0,
-			sizeScale = 1.0,
-			yScale = 1.0,
-		})
-		cloudCardCount = cloudDeck:getCardCount()
+		if StormSkyConfig.SkyboxOnly == true then
+			cloudDeck = nil
+			cloudCardCount = 0
+		else
+			cloudDeck = StormCloudDeck.new(root, {
+				visible = false,
+				worldFixed = true,
+				referenceForward = Vector3.new(0, 0, -1),
+				-- Same distances/sizes as the title menu (340-740 studs) so the
+				-- cards stay inside the fog range and read like the title sky;
+				-- world-fixed so turning the camera does not drag clouds with it.
+				radiusScale = 1.0,
+				sizeScale = 1.0,
+				yScale = 1.0,
+			})
+			cloudCardCount = cloudDeck:getCardCount()
+		end
 		if StormSkyConfig.HeroClouds.Enabled == true then
 			heroClouds, heroCloudCount, heroTriCount = buildHeroClouds(root, quality.name, quality)
 		end

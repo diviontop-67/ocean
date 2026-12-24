@@ -181,29 +181,21 @@ local PIER_CENTER_LOCAL = Vector3.new(2.0, PIER_CENTER_Y, 2.0)
 -- Exact Roblox-space lantern-cage centroid measured from the imported mesh
 -- (imported local offset (+0.1074, +0.2917, +0.3055) * 38, rotated by the
 -- pier's +90 deg yaw around its centre).
-local PIER_LANTERN_LOCAL = Vector3.new(13.61, 12.05, -2.08)
+local PIER_LANTERN_LOCAL = Vector3.new(13.69, 11.26, -2.05)
 
 -- Second copy of the same Tripo pier placed to the left of the main pier
 -- (screen-left = +X), rotated vertically (long axis along Z; yaw 0). The user's
--- hut.glb sits on top of this pier; lighthouse.glb sits far out in the sea on
--- the right (screen-right = -X), visible but distant.
-local PIER2_CENTER_LOCAL = Vector3.new(31.6, PIER_CENTER_Y, 9.5)
+-- hut.glb sits on top of this pier. The lighthouse has been removed from the
+-- scene by request (source GLB/template kept for later use).
+local PIER2_CENTER_LOCAL = Vector3.new(27.8, PIER_CENTER_Y, 9.5)
 local PIER2_YAW_DEGREES = 0
--- Same imported-mesh lantern offset with yaw 0: centre + (+4.081, +11.085, +11.609).
-local PIER2_LANTERN_LOCAL = Vector3.new(35.68, 12.05, 21.11)
+-- Same imported-mesh lantern offset with yaw 0: centre + (+4.05, +10.30, +11.69).
+local PIER2_LANTERN_LOCAL = Vector3.new(31.85, 11.26, 21.19)
 local HUT_MODEL_NAME = "MenuHutModel"
 local HUT_ORIGINAL_SIZE = Vector3.new(1.0, 0.5415809, 0.8806378)
-local HUT_SCALE = 26.0
-local HUT_CENTER_LOCAL = Vector3.new(31.6, HUT_ORIGINAL_SIZE.Y * 0.5 * HUT_SCALE, 13.8)
+local HUT_SCALE = 30.0
+local HUT_CENTER_LOCAL = Vector3.new(27.8, HUT_ORIGINAL_SIZE.Y * 0.5 * HUT_SCALE, 12.2)
 local HUT_YAW_DEGREES = 55.0
-local LIGHTHOUSE_MODEL_NAME = "MenuLighthouseModel"
-local LIGHTHOUSE_ORIGINAL_SIZE = Vector3.new(0.9640752, 1.0, 0.9000219)
-local LIGHTHOUSE_SCALE = 50.0
--- Sink the lighthouse rock base below the wave troughs so it sits solidly in
--- the water (rock still emerges above the surface) and never appears floating.
-local LIGHTHOUSE_BASE_Y = -8.0
-local LIGHTHOUSE_CENTER_LOCAL = Vector3.new(-157.0, LIGHTHOUSE_BASE_Y + LIGHTHOUSE_ORIGINAL_SIZE.Y * 0.5 * LIGHTHOUSE_SCALE, 142.0)
-local LIGHTHOUSE_YAW_DEGREES = 18.0
 
 local MenuSceneConfig = {
 	ORIGIN = ORIGIN,
@@ -346,6 +338,16 @@ local MenuSceneConfig = {
 			CFrame = SHIP_CF,
 			LanternLocal = SHIP_LANTERN_LOCAL,
 		},
+		-- User-supplied shipreplacement.glb (ReplicatedStorage.MenuShipModel) for
+		-- the title harbor; model bottom sits well below WATER_TOP_Y so its
+		-- circular display podium stays submerged under the waves.
+		ShipModel = {
+			ModelName = "MenuShipModel",
+			Scale = 34.0,
+			YawDegrees = SHIP_YAW_DEGREES + 90 + 45,
+			CenterLocal = Vector3.new(SHIP_CENTER_LOCAL.X - 3.0, 7.4, SHIP_CENTER_LOCAL.Z),
+			TintColor = Color3.fromRGB(198, 204, 214),
+		},
 		Pier = {
 			ModelName = PIER_MODEL_NAME,
 			OriginalSize = PIER_ORIGINAL_SIZE,
@@ -376,16 +378,6 @@ local MenuSceneConfig = {
 			YawDegrees = HUT_YAW_DEGREES,
 			CenterLocal = HUT_CENTER_LOCAL,
 			TintColor = Color3.fromRGB(220, 202, 182),
-		},
-		Lighthouse = {
-			ModelName = LIGHTHOUSE_MODEL_NAME,
-			OriginalSize = LIGHTHOUSE_ORIGINAL_SIZE,
-			Scale = LIGHTHOUSE_SCALE,
-			YawDegrees = LIGHTHOUSE_YAW_DEGREES,
-			CenterLocal = LIGHTHOUSE_CENTER_LOCAL,
-			BaseY = LIGHTHOUSE_BASE_Y,
-			TintColor = Color3.fromRGB(215, 220, 226),
-			BeaconHeight = 0.82,
 		},
 		KeyLantern = {
 			PositionLocal = KEY_LANTERN_LOCAL,
@@ -517,9 +509,9 @@ local MenuSceneConfig = {
 				StartDistance = 45,
 			},
 			BloomEffect = {
-				Intensity = 1.25,
-				Size = 38,
-				Threshold = 0.92,
+				Intensity = 1.05,
+				Size = 32,
+				Threshold = 0.95,
 				Enabled = true,
 			},
 			ColorCorrectionEffect = {

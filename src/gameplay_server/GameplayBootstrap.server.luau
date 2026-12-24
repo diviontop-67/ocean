@@ -1,0 +1,888 @@
+--!strict
+--[[
+GameplayBootstrap - single server entry point for the pre-model gameplay
+foundation and additional systems. Reuses existing ship / voyage / fishing /
+ocean systems; owns no second lobby, teleporter, ocean renderer, weather
+director, ship bootstrap or camera writer. Creates shared remotes + bindable
+hooks, constructs all services with one GameplayContext, wires lifecycle and
+exposes Studio-only QA hooks on ServerScriptService.TT_GameplayQAHook.
+]]
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
+local Workspace = game:GetService("Workspace")
+local CollectionService = game:GetService("CollectionService")
+
+local folder = script.Parent
+local function req(name: string): any
+	local mod = folder:WaitForChild(name, 15)
+	if mod == nil then
+		warn("[GameplayBootstrap] missing module " .. name)
+		return nil
+	end
+	local ok, result = pcall(require, mod)
+	if not ok then
+		warn(string.format("[GameplayBootstrap] require %s failed: %s", name, tostring(result)))
+		return nil
+	end
+	return result
+end
+
+local ServiceUtil = req("ServiceUtil")
+if ServiceUtil == nil then
+	return
+end
+local RateLimiter = req("RateLimiter")
+local SessionCleanupModule = req("SessionCleanup")
+local GameplayAnalytics = req("GameplayAnalytics")
+local PlayerDataServiceModule = req("PlayerDataService")
+local ProfileAdapterModule = req("ProfileAdapter")
+local VoyageContextServiceModule = req("VoyageContextService")
+local HungerServiceModule = req("HungerService")
+local InventoryServiceModule = req("InventoryService")
+local CookingServiceModule = req("CookingService")
+local CargoServiceModule = req("CargoService")
+local ProgressionServiceModule = req("ProgressionService")
+local TutorialServiceModule = req("TutorialService")
+local CrewSignalServiceModule = req("CrewSignalService")
+local RefitServiceModule = req("RefitService")
+local ShipDamageServiceModule = req("ShipDamageService")
+local AnchorServiceModule = req("AnchorService")
+local ShipStationServiceModule = req("ShipStationService")
+local POIServiceModule = req("POIService")
+local SalvageNodeServiceModule = req("SalvageNodeService")
+local SeaEventDirectorModule = req("SeaEventDirector")
+local MonsterEncounterServiceModule = req("MonsterEncounterService")
+local VoyageSettlementServiceModule = req("VoyageSettlementService")
+local GreyboxWorld = req("GreyboxWorld")
+
+-- Shared pure modules ---------------------------------------------------------
+local GameplayShared = ReplicatedStorage:WaitForChild("GameplayShared", 20)
+local function shared(name: string): any
+	if GameplayShared == nil then
+		return ServiceUtil.requireShared(name)
+	end
+	local mod = GameplayShared:FindFirstChild(name) or GameplayShared:WaitForChild(name, 10)
+	if mod == nil then
+		warn("[GameplayBootstrap] missing GameplayShared." .. name)
+		return nil
+	end
+	local ok, result = pcall(require, mod)
+	if not ok then
+		warn(string.format("[GameplayBootstrap] require GameplayShared.%s failed: %s", name, tostring(result)))
+		return nil
+	end
+	return result
+end
+
+local GameConfig = shared("GameConfig")
+local RemoteNames = shared("GameplayRemoteNames")
+local POICatalog = shared("POICatalog")
+local StationCatalog = shared("StationCatalog")
+local ItemCatalog = shared("ItemCatalog")
+local RefitCatalog = shared("RefitCatalog")
+local RefitRules = shared("RefitRules")
+local SalvageLootTables = shared("SalvageLootTables")
+local HungerRules = shared("HungerRules")
+local ProgressionConfig = shared("ProgressionConfig")
+local ProfileSchema = shared("ProfileSchema")
+local SettlementRules = shared("SettlementRules")
+local VoyageRules = shared("VoyageRules")
+local CargoRules = shared("CargoRules")
+local MonsterCatalog = shared("MonsterCatalog")
+local TutorialCatalog = shared("TutorialCatalog")
+local CrewSignalCatalog = shared("CrewSignalCatalog")
+
+-- Remote + bindable folders ---------------------------------------------------
+local tide = ServiceUtil.ensureFolder(ReplicatedStorage, "TempestTide")
+local Remotes = ServiceUtil.ensureFolder(tide, "Remotes")
+local GameplayEvents = ServiceUtil.ensureFolder(tide, "GameplayEvents")
+local remotes: { [string]: RemoteEvent } = {}
+if RemoteNames ~= nil then
+	for key, remoteName in pairs(RemoteNames) do
+		if type(remoteName) == "string" and remoteName ~= "" then
+			-- Fishing remotes are owned by existing FishingService; ensure idempotently too.
+			remotes[key] = ServiceUtil.ensureRemoteEvent(Remotes, remoteName) :: RemoteEvent
+		end
+	end
+end
+-- Preserve existing ship/voyage remotes names in the same folder.
+for _, name in ipairs({
+	"HelmInput",
+	"IntroStateChanged",
+	"IntroShipSternCleared",
+	"WaterfallLensEvent",
+	"ShipIntroReady",
+	"ShipBowImpact",
+	"ShipHullImpact",
+	"SternSternClear",
+	"ShipSternClear",
+}) do
+	if Remotes:FindFirstChild(name) == nil then
+		ServiceUtil.ensureRemoteEvent(Remotes, name)
+	end
+end
+local fishingCaughtEvent = ServiceUtil.ensureBindableEvent(GameplayEvents, "FishingCaught")
+local profileChangedEvent = ServiceUtil.ensureBindableEvent(GameplayEvents, "ProfileChanged")
+
+-- Context ---------------------------------------------------------------------
+local ctx: any = {
+	GameConfig = GameConfig,
+	POICatalog = POICatalog,
+	StationCatalog = StationCatalog,
+	ItemCatalog = ItemCatalog,
+	RefitCatalog = RefitCatalog,
+	RefitRules = RefitRules,
+	SalvageLootTables = SalvageLootTables,
+	HungerRules = HungerRules,
+	ProgressionConfig = ProgressionConfig,
+	ProfileSchema = ProfileSchema,
+	SettlementRules = SettlementRules,
+	VoyageRules = VoyageRules,
+	CargoRules = CargoRules,
+	MonsterCatalog = MonsterCatalog,
+	TutorialCatalog = TutorialCatalog,
+	CrewSignalCatalog = CrewSignalCatalog,
+	Remotes = remotes,
+	Events = GameplayEvents,
+	ServiceUtil = ServiceUtil,
+}
+ctx.RateLimiterNew = function(windowSeconds: number, maxCalls: number)
+	return RateLimiter and RateLimiter.new(windowSeconds, maxCalls) or nil
+end
+
+local cleanupRegistry = SessionCleanupModule and SessionCleanupModule.new() or nil
+ctx.CleanupRegistry = cleanupRegistry
+ctx.Analytics = GameplayAnalytics
+if GameplayAnalytics ~= nil and type(GameplayAnalytics.Init) == "function" then
+	pcall(GameplayAnalytics.Init)
+end
+
+-- Profile layer ---------------------------------------------------------------
+local dataService = PlayerDataServiceModule and PlayerDataServiceModule.new({ storeName = "TempestTide_Player_v1" }) or nil
+ctx.PlayerData = dataService
+local profileAdapter = dataService and ProfileAdapterModule and ProfileAdapterModule.new(dataService) or nil
+ctx.ProfileAdapter = profileAdapter
+
+local function sendInitialState(player: Player)
+	if player == nil or player.Parent ~= Players then
+		return
+	end
+	local profile = profileAdapter ~= nil and profileAdapter:Get(player) or nil
+	if profile ~= nil and remotes.ProfileUpdate ~= nil then
+		pcall(function()
+			remotes.ProfileUpdate:FireClient(player, {
+				Marks = profile.Marks,
+				CaptainXP = profile.CaptainXP or profile.RankXP,
+				CaptainRank = profile.CaptainRank,
+				Refits = profile.PurchasedRefits or {},
+				Atlas = profile.Atlas,
+				Bestiary = profile.Bestiary,
+				LifetimeStats = profile.LifetimeStats,
+			})
+		end)
+	end
+	if ctx.Hunger ~= nil and remotes.HungerUpdate ~= nil then
+		pcall(function()
+			remotes.HungerUpdate:FireClient(player, ctx.Hunger:Get(player))
+		end)
+	end
+	if ctx.Inventory ~= nil and remotes.InventoryUpdate ~= nil then
+		pcall(function()
+			remotes.InventoryUpdate:FireClient(player, ctx.Inventory:Summary(player))
+		end)
+	end
+	if ctx.Cargo ~= nil and remotes.CargoUpdate ~= nil then
+		pcall(function()
+			remotes.CargoUpdate:FireClient(player, ctx.Cargo:GetSummary())
+		end)
+	end
+	if ctx.Refit ~= nil then
+		ctx.Refit:SendState(player)
+	end
+	if ctx.ShipDamage ~= nil then
+		-- ShipDamage publishes global condition on its own cadence.
+	end
+end
+
+-- Services --------------------------------------------------------------------
+local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
+	cleanupRegistry = cleanupRegistry,
+	onPhaseChanged = function(nextPhase: string, previousPhase: string, selfCtx: any)
+		if remotes.VoyagePhaseChanged ~= nil then
+			local sessionId = selfCtx ~= nil and selfCtx.SessionId or nil
+			for _, player in ipairs(ServiceUtil.getCrewPlayersInSession(sessionId)) do
+				pcall(function()
+					remotes.VoyagePhaseChanged:FireClient(player, { Phase = nextPhase, Previous = previousPhase })
+				end)
+			end
+		end
+		if nextPhase == "ActiveVoyage" and previousPhase ~= "MonsterEncounter" then
+			local sessionId = selfCtx ~= nil and selfCtx.SessionId or nil
+			local seed = selfCtx ~= nil and selfCtx.Seed or 1
+			if ctx.Hunger ~= nil then
+				ctx.Hunger:ResetForVoyage()
+			end
+			if ctx.Inventory ~= nil then
+				ctx.Inventory:ClearAll()
+			end
+			if ctx.Cargo ~= nil then
+				ctx.Cargo:GetSummary(sessionId)
+			end
+			if ctx.Salvage ~= nil then
+				ctx.Salvage:ResetSession(sessionId)
+			end
+			if ctx.Events ~= nil then
+				ctx.Events:ResetForVoyage(sessionId, seed)
+			end
+			if ctx.Monsters ~= nil then
+				ctx.Monsters:ResetForVoyage(sessionId, seed)
+			end
+			if ctx.ShipDamage ~= nil then
+				ctx.ShipDamage:ResetForVoyage()
+			end
+			if ctx.Anchor ~= nil then
+				ctx.Anchor:SetState("Raised")
+			end
+			if ctx.Settlement ~= nil then
+				ctx.Settlement:ResetSession(sessionId)
+			end
+			if ctx.Refit ~= nil then
+				ctx.Refit:ApplyProfileRefitsToShip(nil)
+			end
+			if ctx.Analytics ~= nil then
+				ctx.Analytics.Log(nil, "VoyageStarted", 1)
+				ctx.Analytics.LogFunnel(nil, "ClearedTunnel")
+			end
+			if cleanupRegistry ~= nil and type(sessionId) == "string" then
+				cleanupRegistry:Register(sessionId, "Events", function()
+					if ctx.Events ~= nil then
+						ctx.Events:CleanupAll()
+					end
+				end)
+				cleanupRegistry:Register(sessionId, "Monsters", function()
+					if ctx.Monsters ~= nil then
+						ctx.Monsters:ResetForVoyage(nil, 1)
+					end
+				end)
+				cleanupRegistry:Register(sessionId, "Salvage", function()
+					if ctx.Salvage ~= nil then
+						ctx.Salvage:ResetSession(nil)
+					end
+				end)
+				cleanupRegistry:Register(sessionId, "Inventory", function()
+					if ctx.Inventory ~= nil then
+						ctx.Inventory:ClearAll()
+					end
+				end)
+				cleanupRegistry:Register(sessionId, "Cooking", function()
+					if ctx.Cooking ~= nil then
+						ctx.Cooking:CancelForVoyageEnd()
+					end
+				end)
+				cleanupRegistry:Register(sessionId, "Cargo", function()
+					if ctx.Cargo ~= nil then
+						ctx.Cargo:CleanupSession(sessionId)
+					end
+				end)
+				cleanupRegistry:Register(sessionId, "POI", function()
+					if ctx.POI ~= nil then
+						ctx.POI:ClearAnnouncements()
+					end
+				end)
+			end
+		elseif nextPhase == "Debrief" or nextPhase == "Aborted" or nextPhase == "Closed" then
+			if ctx.Cooking ~= nil then
+				ctx.Cooking:CancelForVoyageEnd()
+			end
+			if ctx.Events ~= nil then
+				ctx.Events:CleanupAll()
+			end
+		end
+	end,
+	onPlayerAccepted = function(player: Player, voyageCtx: any)
+		task.spawn(function()
+			if profileAdapter ~= nil then
+				pcall(function()
+					profileAdapter:Load(player)
+				end)
+			end
+			if ctx.Hunger ~= nil then
+				ctx.Hunger:AddPlayer(player, false)
+			end
+			if ctx.Salvage ~= nil then
+				-- no-op; per-node state is server registry
+			end
+			sendInitialState(player)
+			if ctx.Tutorial ~= nil then
+				ctx.Tutorial:Show(player, "TunnelBoarding")
+			end
+			if ctx.Analytics ~= nil then
+				ctx.Analytics.Log(player, "ShipBoarded", 1)
+				ctx.Analytics.LogFunnel(player, "TunnelSpawn")
+				ctx.Analytics.LogFunnel(player, "BoardedShip")
+			end
+		end)
+	end,
+	onPlayerRemoved = function(player: Player, voyageCtx: any)
+		if ctx.Hunger ~= nil then
+			ctx.Hunger:RemovePlayer(player)
+		end
+		if ctx.Cooking ~= nil then
+			ctx.Cooking:RemovePlayer(player)
+		end
+		if ctx.Tutorial ~= nil then
+			ctx.Tutorial:RemovePlayer(player)
+		end
+		if ctx.CrewSignal ~= nil then
+			ctx.CrewSignal:RemovePlayer(player)
+		end
+		if ctx.Refit ~= nil then
+			ctx.Refit:RemovePlayer(player)
+		end
+		if ctx.Stations ~= nil then
+			ctx.Stations:RemovePlayer(player)
+		end
+		if ctx.Salvage ~= nil then
+			ctx.Salvage:RemovePlayer(player)
+		end
+		if ctx.Monsters ~= nil then
+			ctx.Monsters:RemovePlayer(player)
+		end
+		if ctx.Anchor ~= nil then
+			ctx.Anchor:RemovePlayer(player)
+		end
+		if ctx.Inventory ~= nil then
+			ctx.Inventory:ClearPlayer(player)
+		end
+		if ctx.Analytics ~= nil then
+			ctx.Analytics.RemovePlayer(player)
+		end
+	end,
+}) or nil
+ctx.Voyage = voyage
+
+ctx.Cargo = CargoServiceModule and CargoServiceModule.new(ctx) or nil
+ctx.Progression = ProgressionServiceModule and ProgressionServiceModule.new(ctx) or nil
+ctx.Hunger = HungerServiceModule and HungerServiceModule.new(ctx) or nil
+ctx.Inventory = InventoryServiceModule and InventoryServiceModule.new(ctx) or nil
+ctx.Cooking = CookingServiceModule and CookingServiceModule.new(ctx) or nil
+ctx.Tutorial = TutorialServiceModule and TutorialServiceModule.new(ctx) or nil
+ctx.CrewSignal = CrewSignalServiceModule and CrewSignalServiceModule.new(ctx) or nil
+ctx.Refit = RefitServiceModule and RefitServiceModule.new(ctx) or nil
+ctx.ShipDamage = ShipDamageServiceModule and ShipDamageServiceModule.new(ctx) or nil
+ctx.Anchor = AnchorServiceModule and AnchorServiceModule.new(ctx) or nil
+ctx.Stations = ShipStationServiceModule and ShipStationServiceModule.new(ctx) or nil
+ctx.POI = POIServiceModule and POIServiceModule.new(ctx) or nil
+ctx.Salvage = SalvageNodeServiceModule and SalvageNodeServiceModule.new(ctx) or nil
+ctx.Events = SeaEventDirectorModule and SeaEventDirectorModule.new(ctx) or nil
+ctx.Monsters = MonsterEncounterServiceModule and MonsterEncounterServiceModule.new(ctx) or nil
+ctx.Settlement = VoyageSettlementServiceModule and VoyageSettlementServiceModule.new(ctx) or nil
+
+ctx.onShipLost = function(reason: string?)
+	if ctx.Settlement ~= nil then
+		pcall(function()
+			ctx.Settlement:HandleShipLost(reason)
+		end)
+	end
+end
+ctx.AudioEvent = function(eventName: string)
+	-- Semantic audio event hook; existing ship/storm audio remains owned by their
+	-- modules. Publish for audio routers / future localized emitters without
+	-- creating duplicate global weather beds.
+	if ServiceUtil ~= nil then
+		ServiceUtil.setDebugAttribute("TT_LastAudioEvent", eventName)
+	end
+end
+ctx.MonsterProxyFolder = nil
+
+-- Greybox landmarks / POI + station markers ------------------------------------
+if GreyboxWorld ~= nil then
+	pcall(function()
+		GreyboxWorld.Build(ctx)
+	end)
+end
+local monsterFolder = Workspace:FindFirstChild("MonsterEncounter")
+if monsterFolder ~= nil and monsterFolder:IsA("Folder") then
+	ctx.MonsterProxyFolder = monsterFolder
+end
+
+-- Profile event wiring --------------------------------------------------------
+if profileAdapter ~= nil then
+	profileAdapter:Subscribe(function(player: Player, profile: any)
+		pcall(function()
+			profileChangedEvent:Fire(player.UserId, profile)
+		end)
+		if player ~= nil and player.Parent == Players and remotes.ProfileUpdate ~= nil then
+			pcall(function()
+				remotes.ProfileUpdate:FireClient(player, {
+					Marks = profile.Marks,
+					CaptainXP = profile.CaptainXP or profile.RankXP,
+					CaptainRank = profile.CaptainRank,
+					Refits = profile.PurchasedRefits or {},
+					Atlas = profile.Atlas,
+					Bestiary = profile.Bestiary,
+					LifetimeStats = profile.LifetimeStats,
+				})
+			end)
+		end
+		if ctx.Refit ~= nil then
+			pcall(function()
+				ctx.Refit:ApplyProfileRefitsToShip(player)
+			end)
+		end
+	end)
+end
+
+if fishingCaughtEvent ~= nil then
+	fishingCaughtEvent.Event:Connect(function(userId, catch)
+		if ctx.Inventory ~= nil then
+			pcall(function()
+				ctx.Inventory:AddRawFishFromCatch(userId, catch)
+			end)
+		end
+	end)
+end
+
+-- Start services --------------------------------------------------------------
+if dataService ~= nil then
+	pcall(function()
+		dataService:Start()
+	end)
+end
+if ctx.Hunger ~= nil then
+	pcall(function()
+		ctx.Hunger:Start()
+	end)
+end
+if ctx.Cooking ~= nil then
+	pcall(function()
+		ctx.Cooking:Start()
+	end)
+end
+if ctx.Tutorial ~= nil then
+	pcall(function()
+		ctx.Tutorial:Start()
+	end)
+end
+if ctx.CrewSignal ~= nil then
+	pcall(function()
+		ctx.CrewSignal:Start()
+	end)
+end
+if ctx.Refit ~= nil then
+	pcall(function()
+		ctx.Refit:Start()
+	end)
+end
+if ctx.ShipDamage ~= nil then
+	pcall(function()
+		ctx.ShipDamage:Start()
+	end)
+end
+if ctx.Anchor ~= nil then
+	pcall(function()
+		ctx.Anchor:Start()
+	end)
+end
+if ctx.Stations ~= nil then
+	pcall(function()
+		ctx.Stations:Start()
+	end)
+end
+if ctx.POI ~= nil then
+	pcall(function()
+		ctx.POI:Start()
+	end)
+end
+if ctx.Salvage ~= nil then
+	pcall(function()
+		ctx.Salvage:Start()
+	end)
+end
+if ctx.Events ~= nil then
+	pcall(function()
+		ctx.Events:Start()
+	end)
+end
+if ctx.Monsters ~= nil then
+	pcall(function()
+		ctx.Monsters:Start()
+	end)
+end
+if ctx.Settlement ~= nil then
+	pcall(function()
+		ctx.Settlement:Start()
+	end)
+end
+if voyage ~= nil then
+	pcall(function()
+		voyage:Start()
+	end)
+end
+
+-- Ensure profiles + initial state for players already present.
+for _, player in ipairs(Players:GetPlayers()) do
+	task.spawn(function()
+		if profileAdapter ~= nil then
+			pcall(function()
+				profileAdapter:Load(player)
+			end)
+		end
+		sendInitialState(player)
+		if ServiceUtil.getPlayerSessionId(player) ~= nil and ctx.Hunger ~= nil then
+			ctx.Hunger:AddPlayer(player, false)
+		end
+	end)
+end
+table.insert(voyage and voyage.Connections or {}, Players.PlayerAdded:Connect(function(player)
+	task.spawn(function()
+		if profileAdapter ~= nil then
+			pcall(function()
+				profileAdapter:Load(player)
+			end)
+		end
+		sendInitialState(player)
+	end)
+end))
+
+-- Periodic ship refit application / station marker ensure.
+local shipSyncAccum = 0
+local shipSyncConn = nil
+if ctx.Stations ~= nil then
+	shipSyncConn = game:GetService("RunService").Heartbeat:Connect(function(dt)
+		shipSyncAccum += math.clamp(dt, 0, 0.5)
+		if shipSyncAccum < 2 then
+			return
+		end
+		shipSyncAccum = 0
+		if ServiceUtil.getShipRoot() ~= nil then
+			if ctx.Refit ~= nil then
+				pcall(function()
+					ctx.Refit:ApplyProfileRefitsToShip(nil)
+				end)
+			end
+			if ctx.Stations ~= nil and (ctx.Stations.MarkersFolder == nil or ctx.Stations.MarkersFolder.Parent == nil) then
+				pcall(function()
+					ctx.Stations:EnsureMarkers()
+				end)
+			end
+		end
+	end)
+end
+
+if remotes.RequestContinueVoyage ~= nil then
+	local HttpService = game:GetService("HttpService")
+	local lastContinueAt: { [number]: number } = {}
+	remotes.RequestContinueVoyage.OnServerEvent:Connect(function(player)
+		local now = os.clock()
+		if now - (lastContinueAt[player.UserId] or 0) < 1.0 then
+			return
+		end
+		lastContinueAt[player.UserId] = now
+		pcall(function()
+			if ctx.Voyage == nil then
+				return
+			end
+			if ctx.Voyage.Phase ~= "Debrief" and ctx.Voyage.Phase ~= "Closed" then
+				return
+			end
+			if ServiceUtil.getPlayerSessionId(player) == nil then
+				return
+			end
+			if ctx.Voyage.Phase == "Debrief" then
+				-- First press dismisses debrief and docks the ship in the tunnel:
+				-- crew can step onto the tunnel dock and buy refits with Marks.
+				ctx.Voyage:SetPhase("Closed")
+				if ctx.ShipDamage ~= nil then
+					pcall(function()
+						ctx.ShipDamage:ResetForVoyage()
+					end)
+				end
+				if ctx.Anchor ~= nil then
+					pcall(function()
+						ctx.Anchor:SetState("Deployed")
+					end)
+				end
+				local shipRoot = ServiceUtil.getShipRoot()
+				if shipRoot ~= nil then
+					pcall(function()
+						shipRoot.AssemblyLinearVelocity = Vector3.zero
+						shipRoot.AssemblyAngularVelocity = Vector3.zero
+					end)
+				end
+				return
+			end
+			local oldSession = ctx.Voyage.SessionId
+			local crew = if type(oldSession) == "string" then ServiceUtil.getCrewPlayersInSession(oldSession) else {}
+			if #crew == 0 then
+				crew = { player }
+			end
+			if cleanupRegistry ~= nil and type(oldSession) == "string" then
+				cleanupRegistry:Run(oldSession)
+			end
+			local newSessionId = HttpService:GenerateGUID(false)
+			local startPos = Vector3.new(-420, 4.5, 220)
+			local startCF = CFrame.new(startPos)
+			local root = ServiceUtil.getShipRoot()
+			if root ~= nil then
+				pcall(function()
+					root.AssemblyLinearVelocity = Vector3.zero
+					root.AssemblyAngularVelocity = Vector3.zero
+					local ship = ServiceUtil.getShipModel()
+					if ship ~= nil then
+						ship:PivotTo(startCF)
+					end
+					root.CFrame = startCF
+				end)
+			end
+			for _, crewPlayer in ipairs(crew) do
+				if crewPlayer.Parent == Players then
+					pcall(function()
+						local char = crewPlayer.Character
+						local humanoid = char and char:FindFirstChildOfClass("Humanoid")
+						if humanoid ~= nil and humanoid.Health > 0 then
+							humanoid.Health = humanoid.MaxHealth
+						end
+						local hrp = char and char:FindFirstChild("HumanoidRootPart")
+						if hrp ~= nil and hrp:IsA("BasePart") then
+							hrp.CFrame = startCF * CFrame.new(0, 1.5, 6)
+						end
+					end)
+				end
+			end
+			ctx.Voyage:BeginNextVoyage(newSessionId)
+		end)
+	end)
+end
+
+if remotes.RequestGameplayState ~= nil then
+	remotes.RequestGameplayState.OnServerEvent:Connect(function(player)
+		pcall(function()
+			if ctx.ProfileAdapter ~= nil then
+				ctx.ProfileAdapter:Load(player)
+			end
+			sendInitialState(player)
+			if ctx.Voyage ~= nil and remotes.VoyagePhaseChanged ~= nil then
+				remotes.VoyagePhaseChanged:FireClient(player, { Phase = ctx.Voyage.Phase, Previous = ctx.Voyage.Phase })
+			end
+			if ctx.Hunger ~= nil then
+				ctx.Hunger:AddPlayer(player, false)
+			end
+			if ctx.ShipDamage ~= nil then
+				ctx.ShipDamage.Dirty = true
+				ctx.ShipDamage:_publish()
+			end
+			if ctx.Anchor ~= nil then
+				ctx.Anchor:_publish()
+			end
+			if ctx.Refit ~= nil then
+				ctx.Refit:SendState(player)
+			end
+		end)
+	end)
+end
+
+-- Studio / server QA hook (server-only BindableEvent, never a RemoteEvent).
+local qaHook = ServiceUtil.ensureBindableEvent(ServerScriptService, "TT_GameplayQAHook")
+local function setQA(name: string, value: any)
+	pcall(function()
+		ServiceUtil.setDebugAttribute(name, value)
+	end)
+end
+local function movePlayerTo(player: Player, position: Vector3)
+	local root = ServiceUtil.getCharacterRoot(player)
+	if root ~= nil then
+		pcall(function()
+			root.CFrame = CFrame.new(position + Vector3.new(0, 4, 0))
+		end)
+	end
+end
+local function firstCrewPlayer(payload: any): Player?
+	if type(payload) == "table" then
+		local uid = tonumber(payload.UserId)
+		if uid ~= nil then
+			local p = Players:GetPlayerByUserId(uid)
+			if p ~= nil then
+				return p
+			end
+		end
+	end
+	for _, player in ipairs(Players:GetPlayers()) do
+		if ServiceUtil.getPlayerSessionId(player) ~= nil then
+			return player
+		end
+	end
+	return Players:GetPlayers()[1]
+end
+
+qaHook.Event:Connect(function(action, payload)
+	if type(action) ~= "string" then
+		return
+	end
+	local ok, err = pcall(function()
+		if action == "ForceMonsterClue" then
+			if ctx.Monsters ~= nil then
+				ctx.Monsters:ForceClue()
+			end
+		elseif action == "ForceMonsterReveal" then
+			local id = if type(payload) == "table" then payload.MonsterId else payload
+			if ctx.Monsters ~= nil then
+				ctx.Monsters:ForceRevealNow(if type(id) == "string" then id else nil)
+			end
+		elseif action == "ForceMonsterResolve" then
+			local outcome = if type(payload) == "table" then payload.Outcome else payload
+			if ctx.Monsters ~= nil then
+				ctx.Monsters:ForceResolve(if type(outcome) == "string" then outcome else "DrivenOff")
+			end
+		elseif action == "ForceEvent" then
+			local eventType = if type(payload) == "table" then payload.EventType else payload
+			if ctx.Events ~= nil then
+				ctx.Events:ForceSpawn(if type(eventType) == "string" then eventType else nil)
+			end
+		elseif action == "ForceReturnSettlement" then
+			if ctx.Settlement ~= nil then
+				ctx.Settlement:ForceSettle("Returned")
+			end
+		elseif action == "ForceShipLoss" then
+			if ctx.Settlement ~= nil then
+				ctx.Settlement:HandleShipLost("QA")
+			end
+		elseif action == "GrantRawFish" then
+			local player = firstCrewPlayer(payload)
+			local speciesId = if type(payload) == "table" and type(payload.Species) == "string" then payload.Species else "Herring"
+			local rarity = if type(payload) == "table" and type(payload.Rarity) == "string" then payload.Rarity else "Rare"
+			if player ~= nil and ctx.Inventory ~= nil then
+				ctx.Inventory:AddRawFishFromCatch(player.UserId, {
+					CatchId = "qa_" .. tostring(os.clock()),
+					Species = speciesId,
+					DisplayName = speciesId,
+					Rarity = rarity,
+					Weight = 3.2,
+				})
+			end
+		elseif action == "AddMarks" then
+			local player = firstCrewPlayer(payload)
+			local amount = if type(payload) == "table" and tonumber(payload.Amount) ~= nil then tonumber(payload.Amount) else 200
+			if player ~= nil and ctx.Progression ~= nil then
+				ctx.Progression:GrantMarks(player, amount, "QA")
+			end
+		elseif action == "ForcePOI" then
+			local placeId = if type(payload) == "table" then payload.POIId else payload
+			local sessionId = voyage ~= nil and voyage.SessionId or nil
+			for _, player in ipairs(ServiceUtil.getCrewPlayersInSession(sessionId)) do
+				if ctx.Progression ~= nil and type(placeId) == "string" then
+					ctx.Progression:AwardDiscovery(player, placeId)
+				end
+			end
+		elseif action == "ForceHunger" then
+			local player = firstCrewPlayer(payload)
+			local value = if type(payload) == "table" and tonumber(payload.Value) ~= nil then tonumber(payload.Value) else 30
+			if player ~= nil and ctx.Hunger ~= nil then
+				ctx.Hunger:Set(player, value)
+			end
+		elseif action == "TeleportShipToReturnZone" then
+			local root = ServiceUtil.getShipRoot()
+			local config = ctx.GameConfig
+			local pos = if config ~= nil and config.Tunnel ~= nil then config.Tunnel.ReturnZonePosition else Vector3.new(-420, 6, 322)
+			if root ~= nil then
+				pcall(function()
+					root.AssemblyLinearVelocity = Vector3.zero
+					root.AssemblyAngularVelocity = Vector3.zero
+					local ship = ServiceUtil.getShipModel()
+					local cf = CFrame.new(pos - Vector3.new(0, 3, 0))
+					if ship ~= nil then
+						ship:PivotTo(cf)
+					end
+					root.CFrame = cf
+				end)
+			end
+		elseif action == "TeleportPlayerToRefit" then
+			local player = firstCrewPlayer(payload)
+			local config = ctx.GameConfig
+			local pos = if config ~= nil and config.Tunnel ~= nil then config.Tunnel.ReturnZonePosition else Vector3.new(-420, 6, 322)
+			local refitPos = if config ~= nil and config.Tunnel ~= nil then config.Tunnel.RefitPointPosition else Vector3.new(-420, 2, 372)
+			local root = ServiceUtil.getShipRoot()
+			if root ~= nil then
+				pcall(function()
+					root.AssemblyLinearVelocity = Vector3.zero
+					root.AssemblyAngularVelocity = Vector3.zero
+					local ship = ServiceUtil.getShipModel()
+					local shipCF = CFrame.new(pos + Vector3.new(0, -4, 0))
+					if ship ~= nil then
+						ship:PivotTo(shipCF)
+					end
+					root.CFrame = shipCF
+				end)
+			end
+			if player ~= nil then
+				movePlayerTo(player, refitPos)
+			end
+		elseif action == "TeleportPlayerToWreck" then
+			local player = firstCrewPlayer(payload)
+			local pos = if POICatalog ~= nil and POICatalog.Places.BrokenFleet ~= nil then POICatalog.Places.BrokenFleet.Position else Vector3.new(150, 2, 110)
+			local shipRoot = ServiceUtil.getShipRoot()
+			if shipRoot ~= nil then
+				pcall(function()
+					shipRoot.CFrame = CFrame.new(pos + Vector3.new(0, 4, 0))
+				end)
+			end
+			if player ~= nil then
+				movePlayerTo(player, pos)
+			end
+		elseif action == "TeleportShipToOpenOcean" then
+			local root = ServiceUtil.getShipRoot()
+			if root ~= nil then
+				pcall(function()
+					local cf = CFrame.new(-380, 0, -20)
+					local ship = ServiceUtil.getShipModel()
+					if ship ~= nil then
+						ship:PivotTo(cf)
+					end
+					root.CFrame = cf
+					root.AssemblyLinearVelocity = Vector3.zero
+				end)
+			end
+		elseif action == "SetAnchor" then
+			local state = if type(payload) == "table" then payload.State else payload
+			if ctx.Anchor ~= nil and type(state) == "string" then
+				ctx.Anchor:SetState(state)
+			end
+		elseif action == "DamageShip" then
+			local amount = if type(payload) == "table" and tonumber(payload.Amount) ~= nil then tonumber(payload.Amount) else 20
+			local zone = if type(payload) == "table" and type(payload.ZoneId) == "string" then payload.ZoneId else "MidPort"
+			if ctx.ShipDamage ~= nil then
+				ctx.ShipDamage:TakeDamage(amount, zone, 0.5)
+			end
+		elseif action == "GetDebugState" then
+			local root = ServiceUtil.getShipRoot()
+			local state = {
+				Phase = voyage and voyage.Phase or "none",
+				SessionId = voyage and voyage.SessionId or "none",
+				MonsterActive = ctx.Monsters ~= nil and ctx.Monsters:IsEncounterActive() or false,
+				MonsterOutcome = ctx.Monsters ~= nil and ctx.Monsters:GetLastOutcome() or "none",
+				Anchor = ctx.Anchor ~= nil and ctx.Anchor:GetState() or "none",
+				ShipPos = root and tostring(root.Position) or "none",
+				Cargo = ctx.Cargo and ctx.Cargo:GetSummary() or nil,
+				Settlement = ctx.Settlement and ctx.Settlement.StateBySession or nil,
+			}
+			setQA("QA_LastState", string.format(
+				"phase=%s session=%s monster=%s/%s anchor=%s ship=%s cargoUsed=%s",
+				tostring(state.Phase), tostring(state.SessionId), tostring(state.MonsterActive), tostring(state.MonsterOutcome),
+				tostring(state.Anchor), tostring(state.ShipPos), tostring(state.Cargo and state.Cargo.UsedUnits)
+			))
+		end
+	end)
+	if not ok then
+		warn("[GameplayBootstrap] QA hook failed: " .. tostring(err))
+		setQA("QA_LastHookError", tostring(err))
+	end
+	setQA("QA_LastHookAction", action)
+end)
+
+ServiceUtil.setDebugAttribute("GameplayBootstrapReady", true)
+ServiceUtil.setDebugAttribute("TT_GameplayServices", "Voyage/Profile/Hunger/Inventory/Cooking/Cargo/Progression/POI/Salvage/Events/Monsters/Stations/Damage/Anchor/Refit/Tutorial/CrewSignal/Settlement")
+print("[GameplayBootstrap] ready (Phase=" .. ServiceUtil.getVoyagePhase() .. ")")
+
+return nil

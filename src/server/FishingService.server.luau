@@ -974,6 +974,15 @@ local function finishCatch(player, session, now)
 	profile.inv = sanitizeInv(newInv)
 	requestSave(player)
 	totalCatches += 1
+	-- Gameplay addon hook: session raw-fish inventory / Atlas discovery / tutorial.
+	pcall(function()
+		local tide = ReplicatedStorage:FindFirstChild("TempestTide")
+		local events = tide and tide:FindFirstChild("GameplayEvents")
+		local caught = events and events:FindFirstChild("FishingCaught")
+		if caught ~= nil and caught:IsA("BindableEvent") then
+			caught:Fire(player.UserId, catch)
+		end
+	end)
 
 	local summary = inventorySummary(player)
 	lastEndAt[player] = now
