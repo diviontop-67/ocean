@@ -1,7 +1,7 @@
 # TEMPEST TIDE — Visual Overhaul Verification Report (2026-12-24)
 
 Source spec: `C:/Users/divya/downloads/visuals.txt` (Version 2, audited commit `245c30f`).
-Baseline edited: repo commit `cfb21f1` plus the uncommitted visual/gameplay pass recorded here.
+Baseline edited: repo commit `cfb21f1` plus the visual/gameplay pass committed as **`c0bb128`** (parent `cfb21f1`).
 Studio place: `98704929584390` ("Ocean in progress"), saved version **235**.
 Verification environment: Roblox Studio Local Play, single client, logical viewport **1274×406** (physical capture **1911×609**), quality tier `high`, storm preset. No physical mobile device or published-server run was available.
 

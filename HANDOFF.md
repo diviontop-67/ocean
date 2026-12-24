@@ -41,7 +41,7 @@ _Last updated: 2026-12-24 (final visual/gameplay verification pass). GitHub repo
 - Studio place v228 saved; source/docs/tests/screenshot committed and pushed to `origin main` after this save. `dbg` wake texture warning for `rbxassetid://134499178161727` appeared in console ("No asset content representation found") while a wake still rendered from cached/fallback; verify asset in published place.
 - The gameplay roadmap is launch-scope greybox/proxy systems, not final art/audio polish; existing ship features beyond this addendum remain as previously implemented in repo.
 
-### 0.B 2026-12-24 final visual/gameplay pass (place v235)
+### 0.B 2026-12-24 final visual/gameplay pass (place v235; commit `c0bb128` on top of `cfb21f1`)
 
 **Visual overhaul (`visuals.txt` implementation)**
 - Single wake owner enforced: `StormOceanClient` no longer starts legacy `StormBoatVfx` (`ENABLE_LEGACY_BOAT_VFX=false`); `ShipWakeController` owns 10 pooled alpha-textured `FoamLaceV4` wake patches + bow/stern/side spray. Runtime: `ShipWakeSingleOwner=true`, `BoatVfx=false`, `StormBoatVfx` folder absent, `ShipWakeVfx` 14 children; screenshot `assets/final/final_gameplay_wake_single_2026-12-24.png`.
