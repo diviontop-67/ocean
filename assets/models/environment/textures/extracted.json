@@ -1,0 +1,314 @@
+{
+  "lighthouse": {
+    "source": "lighthouse.glb",
+    "sourceBytes": 5200496,
+    "images": [
+      {
+        "name": "lighthouse_basecolor.jpg",
+        "mime": "image/jpeg",
+        "size": [
+          4096,
+          4096
+        ],
+        "mode": "RGB",
+        "bytes": 2267374
+      },
+      {
+        "name": "lighthouse_rm.jpg",
+        "mime": "image/jpeg",
+        "size": [
+          4096,
+          4096
+        ],
+        "mode": "RGB",
+        "bytes": 705856
+      },
+      {
+        "name": "lighthouse_normal.jpg",
+        "mime": "image/jpeg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGB",
+        "bytes": 1292427
+      }
+    ],
+    "maps": {
+      "basecolor": {
+        "hero": {
+          "file": "lighthouse/basecolor_hero_1024.jpg",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 292627
+        },
+        "lod1": {
+          "file": "lighthouse/basecolor_lod1_512.jpg",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 83434
+        }
+      },
+      "rm": {
+        "hero": {
+          "file": "lighthouse/rm_hero_1024.jpg",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 138515
+        },
+        "lod1": {
+          "file": "lighthouse/rm_lod1_512.jpg",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 44467
+        }
+      },
+      "normal": {
+        "hero": {
+          "file": "lighthouse/normal_hero_1024.jpg",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 349699
+        },
+        "lod1": {
+          "file": "lighthouse/normal_lod1_512.jpg",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 110017
+        }
+      }
+    }
+  },
+  "hut": {
+    "source": "hut.glb",
+    "sourceBytes": 8620304,
+    "images": [
+      {
+        "name": "hut_basecolor.jpg",
+        "mime": "image/jpeg",
+        "size": [
+          4096,
+          4096
+        ],
+        "mode": "RGB",
+        "bytes": 3736937
+      },
+      {
+        "name": "hut_normal.png",
+        "mime": "image/png",
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGBA",
+        "bytes": 4276648
+      }
+    ],
+    "maps": {
+      "basecolor": {
+        "hero": {
+          "file": "hut/basecolor_hero_1024.jpg",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 255752
+        },
+        "lod1": {
+          "file": "hut/basecolor_lod1_512.jpg",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 71080
+        }
+      },
+      "normal": {
+        "hero": {
+          "file": "hut/normal_hero_1024.jpg",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 148612
+        },
+        "lod1": {
+          "file": "hut/normal_lod1_512.jpg",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 53225
+        }
+      }
+    }
+  },
+  "ship": {
+    "source": "shipreplacement.glb",
+    "sourceBytes": 4804620,
+    "images": [
+      {
+        "name": "wooden_ship_model_3d_Clone1_basecolor.jpg",
+        "mime": "image/jpeg",
+        "size": [
+          4096,
+          4096
+        ],
+        "mode": "RGB",
+        "bytes": 2658997
+      },
+      {
+        "name": "wooden_ship_model_3d_Clone1_normal.jpg",
+        "mime": "image/jpeg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGB",
+        "bytes": 1394228
+      }
+    ],
+    "maps": {
+      "basecolor": {
+        "hero": {
+          "file": "ship/basecolor_hero_1024.jpg",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 205162
+        },
+        "lod1": {
+          "file": "ship/basecolor_lod1_512.jpg",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 71119
+        }
+      },
+      "normal": {
+        "hero": {
+          "file": "ship/normal_hero_1024.jpg",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 275266
+        },
+        "lod1": {
+          "file": "ship/normal_lod1_512.jpg",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 87617
+        }
+      }
+    }
+  },
+  "frame": {
+    "source": "frame.glb",
+    "sourceBytes": 2548860,
+    "images": [
+      {
+        "name": "normal",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 739170
+      },
+      {
+        "name": "basecolor",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 871441
+      },
+      {
+        "name": "metallic_roughness",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 702817
+      }
+    ],
+    "maps": {
+      "basecolor": {
+        "hero": {
+          "file": "frame/basecolor_hero_1024.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 803167
+        },
+        "lod1": {
+          "file": "frame/basecolor_lod1_512.png",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 226190
+        }
+      },
+      "normal": {
+        "hero": {
+          "file": "frame/normal_hero_1024.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 589694
+        },
+        "lod1": {
+          "file": "frame/normal_lod1_512.png",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 195661
+        }
+      },
+      "metallic_roughness": {
+        "hero": {
+          "file": "frame/metallic_roughness_hero_1024.png",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 578071
+        },
+        "lod1": {
+          "file": "frame/metallic_roughness_lod1_512.png",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 171393
+        }
+      }
+    }
+  }
+}

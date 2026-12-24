@@ -2,10 +2,12 @@
 --[[
 GameplayOverlay - coordinated client HUD and panels for the pre-model launch
 systems: compact top-right status strip (rank/marks, hold, hunger, hull/bilge,
-anchor, heading), contextual station/salvage/refit prompts, galley cooking
-panel, refit counter modal, salvage progress, monster indicator, notices/toasts,
-pre-departure readiness panel and voyage debrief modal. Parchment / dark wood /
-brass styling matches the existing menu theme; no contract tracker.
+anchor, heading), contextual station/salvage/refit prompts, compact non-modal
+galley cooker prompt (E place / 30s cook / E claim) with held raw fish
+selection, galley food (cooked/eating) panel, refit counter modal, salvage
+progress, monster indicator, notices/toasts, pre-departure readiness panel and
+voyage debrief modal. Parchment / dark wood / brass styling matches the
+existing menu theme; no contract tracker.
 ]]
 
 local Players = game:GetService("Players")
@@ -15,6 +17,38 @@ local UserInputService = game:GetService("UserInputService")
 
 local GameplayOverlay = {}
 GameplayOverlay.__index = GameplayOverlay
+
+local function requireSibling(name: string): any
+	local ok, mod = pcall(function()
+		if script == nil or script.Parent == nil then
+			return nil
+		end
+		return script.Parent:FindFirstChild(name)
+	end)
+	if ok and mod ~= nil then
+		local okReq, result = pcall(require, mod)
+		if okReq then
+			return result
+		end
+	end
+	return nil
+end
+
+local HeldFishControllerModule = requireSibling("HeldFishController")
+local CookerVisualControllerModule = requireSibling("CookerVisualController")
+
+local COOKER_REJECT_TEXT = {
+	NotAtSea = "You can only cook while underway at sea.",
+	TooFar = "Move closer to the galley cooker.",
+	CookerBusy = "The galley cooker is already in use.",
+	FishNotFound = "That fish is no longer in your catch.",
+	NotOwner = "That fish belongs to another crew member.",
+	NotReady = "Still cooking — wait for it to finish.",
+	InvalidCook = "That cook request was invalid.",
+	InventoryFull = "Your cooked fish storage is full.",
+	RateLimited = "Too fast — try again in a moment.",
+	StaleCook = "That cook is no longer on the cooker.",
+}
 
 local PAL = {
 	Parchment = Color3.fromRGB(216, 200, 164),
@@ -154,12 +188,22 @@ function GameplayOverlay.new(player: Player, playerGui: PlayerGui, remotes: any,
 		LastStationKind = nil,
 		LastCritical = false,
 		LastLeakSignature = "",
+		CookerNearest = false,
 	}
 	self.PromptButtons = {}
-	self.CookingRows = {}
 	self.RefitRows = {}
 	self.UpdateAccum = 0
 	self.PromptAccum = 0
+	self.CookerAccum = 0
+	self.CookerActionPendingUntil = 0
+	self.EKeyDown = false
+	self.InputConnections = {}
+	self.CookingStateReceived = false
+	self.CookingStateRetries = 0
+	self.CookingStateNextRequestAt = 0
+	self.CookingStateRetryDelay = 4
+	self.HeldFish = nil
+	self.CookerVisual = nil
 
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "GameplayOverlayGui"
@@ -176,16 +220,53 @@ function GameplayOverlay.new(player: Player, playerGui: PlayerGui, remotes: any,
 	self:_buildStationPrompt(gui)
 	self:_buildSalvageProgress(gui)
 	self:_buildCookingPanel(gui)
+	self:_buildCookerPrompt(gui)
 	self:_buildRefitPanel(gui)
 	self:_buildDebriefPanel(gui)
 	self:_buildReadinessPanel(gui)
 	self:_connectRemotes()
+	self:_connectInput()
+	self:_sendCookingStateRequest()
+	if HeldFishControllerModule ~= nil then
+		self.HeldFish = HeldFishControllerModule.new(player, playerGui, {
+			GetRawFish = function()
+				return if self.State.Inventory ~= nil and type(self.State.Inventory.Raw) == "table" then self.State.Inventory.Raw else {}
+			end,
+			IsNearCooker = function()
+				return self.State.CookerNearest == true and not self:_isCookerBlocked()
+			end,
+			IsCookerBusy = function()
+				local cooking = self.State.Cooking
+				if type(cooking) ~= "table" then
+					return false
+				end
+				local state = tostring(cooking.State or "")
+				return state == "Cooking" or state == "Ready"
+			end,
+			OnSelectionChanged = function()
+				self:_updateCookerPrompt()
+			end,
+		})
+	end
+	if CookerVisualControllerModule ~= nil then
+		self.CookerVisual = CookerVisualControllerModule.new(player, playerGui, {
+			GetCookingState = function()
+				return self.State.Cooking
+			end,
+		})
+	end
+	if self.HeldFish ~= nil then
+		pcall(function()
+			self.HeldFish:Update()
+		end)
+	end
+	self:_updateCookerPrompt()
 	return self
 end
 
 -- Status strip -----------------------------------------------------------------
 function GameplayOverlay:_buildStatusStrip(gui: ScreenGui)
-	local strip = makeFrame(gui, "VoyageStatus", UDim2.new(1, -12, 0, 12), UDim2.new(0, 248, 0, 86), PAL.DarkWood, 0.08)
+	local strip = makeFrame(gui, "VoyageStatus", UDim2.new(1, -12, 0, 12), UDim2.new(0, 248, 0, 120), PAL.DarkWood, 0.08)
 	strip.AnchorPoint = Vector2.new(1, 0)
 	addCorner(strip, 10)
 	addStroke(strip, PAL.Brass, 1.5)
@@ -201,6 +282,8 @@ function GameplayOverlay:_buildStatusStrip(gui: ScreenGui)
 	local hTrack, hFill = makeBar(strip, "HungerBar", UDim2.new(0, 10, 0, 53), UDim2.new(1, -20, 0, 7), PAL.Amber)
 	self.HungerFill = hFill
 	self.ShipLabel = makeLabel(strip, "ShipLabel", "HULL 100 · BILGE 0 · ANCHOR RAISED", UDim2.new(0, 10, 0, 62), UDim2.new(1, -20, 0, 16), 10, PAL.Parchment)
+	self.WeatherLabel = makeLabel(strip, "WeatherLabel", "WX CALM · SEA ROUGH", UDim2.new(0, 10, 0, 80), UDim2.new(1, -20, 0, 14), 10, PAL.Parchment)
+	self.CrewLabel = makeLabel(strip, "CrewLabel", "CREW 1/4 · STATIONS NONE", UDim2.new(0, 10, 0, 98), UDim2.new(1, -20, 0, 14), 10, PAL.Parchment)
 end
 
 function GameplayOverlay:_refreshStatus()
@@ -222,6 +305,35 @@ function GameplayOverlay:_refreshStatus()
 	local bilge = math.floor(tonumber(cond.BilgeWater) or 0)
 	local anchor = tostring(self.State.Anchor or "Raised")
 	self.ShipLabel.Text = string.format("HULL %d · BILGE %d · ANCHOR %s", hull, bilge, string.upper(anchor))
+	local weatherStage = tostring(Workspace:GetAttribute("StormWeatherStage") or "Calm")
+	local seaState = tostring(Workspace:GetAttribute("StormWeatherSeaState") or "Rough")
+	self.WeatherLabel.Text = string.format("WX %s · SEA %s", string.upper(weatherStage), string.upper(seaState))
+	local crewCount = 0
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p:GetAttribute("VoyageMode") == "Game" then
+			crewCount += 1
+		end
+	end
+	local seatedNames = {}
+	local ship = Workspace:FindFirstChild("ExistingShip")
+	local seats = ship ~= nil and ship:FindFirstChild("Seats") or nil
+	if seats ~= nil then
+		local labelBySeat = {
+			HelmSeat = "HELM",
+			PortSeat = "PORT",
+			StarboardSeat = "STBD",
+			LookoutSeat = "LOOK",
+		}
+		for _, seat in ipairs(seats:GetChildren()) do
+			if seat:IsA("Seat") and seat.Occupant ~= nil then
+				table.insert(seatedNames, labelBySeat[seat.Name] or string.upper(seat.Name))
+			end
+		end
+	end
+	local stationText = if #seatedNames == 0 then "NONE"
+		elseif #seatedNames >= 4 then "ALL 4"
+		else table.concat(seatedNames, "/")
+	self.CrewLabel.Text = string.format("CREW %d/4 · STATIONS %s", crewCount, stationText)
 	local unpatched = {}
 	for _, leak in ipairs(type(cond.Leaks) == "table" and cond.Leaks or {}) do
 		if type(leak) == "table" and leak.IsPatched ~= true then
@@ -395,15 +507,90 @@ function GameplayOverlay:_characterRoot(): BasePart?
 	return nil
 end
 
+function GameplayOverlay:_coordinatorState(): any
+	if self.Coordinator == nil then
+		return {}
+	end
+	local ok, state = pcall(function()
+		return self.Coordinator:getState()
+	end)
+	if ok and type(state) == "table" then
+		return state
+	end
+	return {}
+end
+
 function GameplayOverlay:_isModalOpen(): boolean
 	if self.CookingFrame.Visible or self.RefitFrame.Visible or self.DebriefFrame.Visible then
 		return true
 	end
 	if self.Coordinator ~= nil then
-		local ok, state = pcall(function()
-			return self.Coordinator:getState()
-		end)
-		if ok and type(state) == "table" and (state.ModalOpen == true or state.FishingMinigame == true or state.Creel == true) then
+		local state = self:_coordinatorState()
+		if state.ModalOpen == true or state.FishingMinigame == true or state.Creel == true then
+			return true
+		end
+	end
+	return false
+end
+
+function GameplayOverlay:_isHelmActive(): boolean
+	if self.PlayerGui ~= nil and self.PlayerGui:GetAttribute("ShipHelmActive") == true then
+		return true
+	end
+	local pg = self.PlayerGui or self.Player:FindFirstChildOfClass("PlayerGui")
+	local shipHud = pg ~= nil and pg:FindFirstChild("ShipHudGui") or nil
+	if shipHud ~= nil then
+		if shipHud:GetAttribute("ShipHudHelmActive") == true or shipHud:GetAttribute("ShipHelmActive") == true then
+			return true
+		end
+	end
+	return false
+end
+
+function GameplayOverlay:_isCharacterAlive(): boolean
+	local char = self.Player.Character
+	if char == nil then
+		return false
+	end
+	local humanoid = char:FindFirstChildOfClass("Humanoid")
+	if humanoid == nil or humanoid.Health <= 0 then
+		return false
+	end
+	local root = char:FindFirstChild("HumanoidRootPart")
+	return root ~= nil and root:IsA("BasePart")
+end
+
+-- Blocks the cooker prompt/held fish/ E action while another UI owns input:
+-- food/refit/debrief modals, chart, crew ping wheel, fishing minigame, creel,
+-- helm control, salvage search or a dead/removed character. Typing is handled
+-- separately for key input so the prompt can stay visible.
+function GameplayOverlay:_isCookerBlocked(): boolean
+	if self:_isModalOpen() then
+		return true
+	end
+	if self.State.Search ~= nil then
+		return true
+	end
+	if self:_isHelmActive() then
+		return true
+	end
+	if not self:_isCharacterAlive() then
+		return true
+	end
+	local state = self:_coordinatorState()
+	if state.Fishing == true
+		or state.FishingMinigame == true
+		or state.Creel == true
+		or state.Chart == true
+		or state.PingWheel == true
+		or state.RefitPanel == true
+		or state.Debrief == true
+		or state.CookingPanel == true
+	then
+		return true
+	end
+	if self.PlayerGui ~= nil then
+		if self.PlayerGui:GetAttribute("HudCreelOpen") == true or self.PlayerGui:GetAttribute("HudFishingMinigame") == true then
 			return true
 		end
 	end
@@ -449,10 +636,11 @@ function GameplayOverlay:_sendStation(stationId: string, action: string)
 end
 
 function GameplayOverlay:_updateStationPrompt()
+	self.State.CookerNearest = false
 	if self.PromptFrame == nil then
 		return
 	end
-	if self:_isModalOpen() then
+	if self:_isModalOpen() or self.State.Search ~= nil then
 		self.PromptFrame.Visible = false
 		self.State.LastStationId = nil
 		return
@@ -519,6 +707,13 @@ function GameplayOverlay:_updateStationPrompt()
 			self.State.LastStationId = nil
 			return
 		end
+		if st == "Cooker" or tostring(bestId) == "GalleyCooker" then
+			-- Owned by the compact non-modal cooker prompt below.
+			self.PromptFrame.Visible = false
+			self.State.LastStationId = nil
+			self.State.CookerNearest = true
+			return
+		end
 	end
 	self.PromptFrame.Visible = true
 	if self.State.LastStationId == bestKind .. ":" .. tostring(bestId) then
@@ -577,8 +772,6 @@ function GameplayOverlay:_updateStationPrompt()
 					end)
 				end
 			end } })
-		elseif stationType == "Cooker" then
-			self:_setPromptActions({ { Text = "GALLEY", Callback = function() self:OpenCookingPanel() end } })
 		elseif stationType == "Cargo" then
 			self:_setPromptActions({ { Text = "CHECK HOLD", Callback = function() self:_sendStation(stationId, "Check") end } })
 		elseif stationType == "Navigation" then
@@ -610,37 +803,25 @@ function GameplayOverlay:_buildSalvageProgress(gui: ScreenGui)
 	self.SalvageFill = fill
 end
 
--- Cooking panel -----------------------------------------------------------------
+-- Galley food panel (cooked fish / eating; cooking is non-modal) ---------------
 function GameplayOverlay:_buildCookingPanel(gui: ScreenGui)
-	local frame, scale = makeModal(gui, "CookingPanel", Vector2.new(390, 310))
+	local frame, scale = makeModal(gui, "CookingPanel", Vector2.new(370, 290))
 	self.CookingFrame = frame
 	self.CookingScale = scale
 	local body = makeParchmentBody(frame)
 	self.CookingBody = body
-	makeLabel(body, "Title", "GALLEY COOKER", UDim2.new(0, 12, 0, 6), UDim2.new(1, -60, 0, 22), 18, PAL.Ink)
+	makeLabel(body, "Title", "GALLEY FOOD", UDim2.new(0, 12, 0, 6), UDim2.new(1, -60, 0, 22), 18, PAL.Ink)
 	local close = makeButton(body, "Close", "X", UDim2.new(1, -36, 0, 8), UDim2.new(0, 26, 0, 24), 13, true)
 	self.CookingClose = close
 	close.Activated:Connect(function()
 		self:CloseCookingPanel()
 	end)
-	self.CookingStatus = makeLabel(body, "Status", "Select a raw fish to cook (8 s).", UDim2.new(0, 12, 0, 30), UDim2.new(1, -24, 0, 18), 12, PAL.Muted)
-	self.CookingProgressTrack, self.CookingProgressFill = makeBar(body, "CookProgress", UDim2.new(0, 12, 0, 50), UDim2.new(1, -24, 0, 6), PAL.AgedGold)
-	makeLabel(body, "RawTitle", "RAW FISH", UDim2.new(0, 12, 0, 62), UDim2.new(0.5, -12, 0, 16), 12, PAL.Muted)
-	makeLabel(body, "CookedTitle", "COOKED FISH", UDim2.new(0.5, 0, 0, 62), UDim2.new(0.5, -12, 0, 16), 12, PAL.Muted)
-	self.RawList = Instance.new("ScrollingFrame")
-	self.RawList.Name = "RawList"
-	self.RawList.Position = UDim2.new(0, 12, 0, 80)
-	self.RawList.Size = UDim2.new(0.5, -16, 1, -92)
-	self.RawList.BackgroundTransparency = 1
-	self.RawList.BorderSizePixel = 0
-	self.RawList.ScrollBarThickness = 4
-	self.RawList.AutomaticCanvasSize = Enum.AutomaticSize.Y
-	self.RawList.CanvasSize = UDim2.new(0, 0, 0, 0)
-	self.RawList.Parent = body
+	self.CookingSummary = makeLabel(body, "Summary", "Cooked fish: 0 · Eat to restore hunger.", UDim2.new(0, 12, 0, 30), UDim2.new(1, -24, 0, 18), 12, PAL.Muted)
+	makeLabel(body, "CookedTitle", "COOKED FISH", UDim2.new(0, 12, 0, 52), UDim2.new(1, -24, 0, 16), 12, PAL.Muted)
 	self.CookedList = Instance.new("ScrollingFrame")
 	self.CookedList.Name = "CookedList"
-	self.CookedList.Position = UDim2.new(0.5, 4, 0, 80)
-	self.CookedList.Size = UDim2.new(0.5, -16, 1, -92)
+	self.CookedList.Position = UDim2.new(0, 12, 0, 72)
+	self.CookedList.Size = UDim2.new(1, -24, 1, -84)
 	self.CookedList.BackgroundTransparency = 1
 	self.CookedList.BorderSizePixel = 0
 	self.CookedList.ScrollBarThickness = 4
@@ -659,7 +840,7 @@ function GameplayOverlay:OpenCookingPanel()
 			self.Coordinator:set("CookingPanel", true)
 		end)
 	end
-	self:_renderCookingLists()
+	self:_renderFoodPanel()
 end
 
 function GameplayOverlay:CloseCookingPanel()
@@ -671,49 +852,394 @@ function GameplayOverlay:CloseCookingPanel()
 	end
 end
 
-function GameplayOverlay:_renderCookingLists()
-	for _, child in ipairs(self.RawList:GetChildren()) do
+function GameplayOverlay:_renderFoodPanel()
+	local list = self.CookedList
+	if list == nil then
+		return
+	end
+	for _, child in ipairs(list:GetChildren()) do
 		child:Destroy()
 	end
-	for _, child in ipairs(self.CookedList:GetChildren()) do
-		child:Destroy()
-	end
-	local raw = self.State.Inventory and self.State.Inventory.Raw or {}
-	local cooked = self.State.Inventory and self.State.Inventory.Cooked or {}
-	local function addRow(list: Instance, entry: any, actionText: string, cb: () -> ())
-		local idx = #list:GetChildren()
-		local row = makeFrame(list, "Row", UDim2.new(0, 0, 0, idx * 34), UDim2.new(1, -6, 0, 30), PAL.ParchmentDark, 0.35)
-		row.BorderSizePixel = 0
-		addCorner(row, 5)
-		local label = string.format("%s · %s", tostring(entry.DisplayName or entry.SpeciesId or "Fish"), tostring(entry.Rarity or "Common"))
-		makeLabel(row, "Name", label, UDim2.new(0, 6, 0, 0), UDim2.new(1, -60, 1, 0), 11, PAL.Ink)
-		local b = makeButton(row, "Action", actionText, UDim2.new(1, -54, 0, 4), UDim2.new(0, 48, 0, 22), 10, true)
-		b.Activated:Connect(function()
-			pcall(cb)
-		end)
-	end
-	for _, entry in ipairs(raw) do
-		local itemId = tostring(entry.ItemId or "")
-		addRow(self.RawList, entry, "COOK", function()
-			if self.Remotes.RequestCookFish ~= nil and itemId ~= "" then
-				self.Remotes.RequestCookFish:FireServer(itemId)
-			end
-		end)
-	end
+	local cooked = if self.State.Inventory ~= nil and type(self.State.Inventory.Cooked) == "table" then self.State.Inventory.Cooked else {}
+	local count = 0
 	for _, entry in ipairs(cooked) do
-		local itemId = tostring(entry.ItemId or "")
-		addRow(self.CookedList, entry, "EAT", function()
-			if self.Remotes.RequestEatFish ~= nil and itemId ~= "" then
-				self.Remotes.RequestEatFish:FireServer(itemId)
+		if type(entry) == "table" then
+			local itemId = tostring(entry.ItemId or "")
+			if itemId ~= "" then
+				local row = makeFrame(list, "Row", UDim2.new(0, 0, 0, count * 36), UDim2.new(1, -6, 0, 32), PAL.ParchmentDark, 0.35)
+				row.BorderSizePixel = 0
+				addCorner(row, 5)
+				local displayName = tostring(entry.DisplayName or entry.SpeciesId or "Fish")
+				local rarity = tostring(entry.Rarity or "Common")
+				local weight = tonumber(entry.WeightKg)
+				local detail = if weight ~= nil
+					then string.format("%s · %s · %.1f kg", displayName, rarity, weight)
+					else string.format("%s · %s", displayName, rarity)
+				makeLabel(row, "Name", detail, UDim2.new(0, 8, 0, 0), UDim2.new(1, -66, 1, 0), 11, PAL.Ink)
+				local eat = makeButton(row, "Action", "EAT", UDim2.new(1, -56, 0, 3), UDim2.new(0, 50, 0, 26), 10, true)
+				eat.Activated:Connect(function()
+					if self.Remotes.RequestEatFish ~= nil then
+						pcall(function()
+							self.Remotes.RequestEatFish:FireServer(itemId)
+						end)
+					end
+				end)
+				count += 1
 			end
+		end
+	end
+	if count == 0 then
+		local empty = makeLabel(list, "Empty", "No cooked fish yet. Place a raw fish at the cooker — ready in 30s.", UDim2.new(0, 4, 0, 4), UDim2.new(0.96, 0, 0, 44), 11, PAL.Muted)
+		empty.TextWrapped = true
+		empty.TextYAlignment = Enum.TextYAlignment.Top
+	end
+	if self.CookingSummary ~= nil then
+		self.CookingSummary.Text = string.format("Cooked fish: %d · Eat to restore hunger.", count)
+	end
+end
+
+-- Compact non-modal galley cooker prompt ----------------------------------------
+function GameplayOverlay:_buildCookerPrompt(gui: ScreenGui)
+	local frame = makeFrame(gui, "CookerPrompt", UDim2.new(0, 12, 1, -96), UDim2.new(0, 300, 0, 116), PAL.DarkWood, 0.04)
+	frame.AnchorPoint = Vector2.new(0, 1)
+	frame.Visible = false
+	addCorner(frame, 9)
+	addStroke(frame, PAL.Brass, 1.5)
+	self.CookerPrompt = frame
+	local scale = Instance.new("UIScale")
+	scale.Name = "Scale"
+	scale.Parent = frame
+	self.CookerScale = scale
+
+	self.CookerTitle = makeLabel(frame, "Title", "GALLEY COOKER", UDim2.new(0, 10, 0, 7), UDim2.new(1, -84, 0, 16), 12, PAL.Gold)
+	local food = makeButton(frame, "FoodButton", "FOOD", UDim2.new(1, -66, 0, 6), UDim2.new(0, 56, 0, 24), 10, true)
+	food.Visible = false
+	self.CookerFoodButton = food
+	food.Activated:Connect(function()
+		if self.CookingFrame ~= nil and self.CookingFrame.Visible then
+			return
+		end
+		self:OpenCookingPanel()
+	end)
+
+	local selector = makeFrame(frame, "Selector", UDim2.new(0, 10, 0, 32), UDim2.new(1, -20, 0, 34), PAL.WoodLight, 0.12)
+	selector.BorderSizePixel = 0
+	addCorner(selector, 6)
+	addStroke(selector, PAL.AgedGold, 1)
+	selector.Visible = false
+	self.CookerSelector = selector
+	local prev = makeButton(selector, "Prev", "‹", UDim2.new(0, 4, 0, 4), UDim2.new(0, 28, 0, 28), 16, false)
+	self.CookerPrev = prev
+	prev.Activated:Connect(function()
+		if self.HeldFish ~= nil then
+			self.HeldFish:Cycle(-1)
+		end
+	end)
+	local nextButton = makeButton(selector, "Next", "›", UDim2.new(1, -32, 0, 4), UDim2.new(0, 28, 0, 28), 16, false)
+	self.CookerNext = nextButton
+	nextButton.Activated:Connect(function()
+		if self.HeldFish ~= nil then
+			self.HeldFish:Cycle(1)
+		end
+	end)
+	self.CookerFishLabel = makeLabel(selector, "FishLabel", "", UDim2.new(0, 34, 0, 0), UDim2.new(1, -68, 1, 0), 12, PAL.Parchment, Enum.TextXAlignment.Center)
+
+	self.CookerStatus = makeLabel(frame, "Status", "", UDim2.new(0, 12, 0, 32), UDim2.new(1, -24, 0, 22), 14, PAL.Parchment)
+	self.CookerStatus.Visible = false
+	self.CookerSub = makeLabel(frame, "Sub", "", UDim2.new(0, 12, 0, 54), UDim2.new(1, -24, 0, 16), 10, PAL.ParchmentDark)
+	self.CookerSub.Visible = false
+	self.CookerProgressTrack, self.CookerProgressFill = makeBar(frame, "CookerProgress", UDim2.new(0, 10, 0, 58), UDim2.new(1, -20, 0, 8), PAL.Amber)
+	self.CookerProgressTrack.Visible = false
+	local action = makeButton(frame, "Action", "[E] PLACE FISH", UDim2.new(0, 10, 1, -8), UDim2.new(1, -20, 0, 36), 12, true)
+	action.AnchorPoint = Vector2.new(0, 1)
+	action.Visible = false
+	self.CookerAction = action
+	action.Activated:Connect(function()
+		self:_cookerPrimaryAction()
+	end)
+end
+
+function GameplayOverlay:_getSelectedRawFish(): any?
+	if self.HeldFish ~= nil then
+		return self.HeldFish:GetSelected()
+	end
+	local raw = if self.State.Inventory ~= nil and type(self.State.Inventory.Raw) == "table" then self.State.Inventory.Raw else {}
+	for _, entry in ipairs(raw) do
+		if type(entry) == "table" and type(entry.ItemId) == "string" and entry.ItemId ~= "" then
+			return entry
+		end
+	end
+	return nil
+end
+
+function GameplayOverlay:_publishCookerPromptAttributes(visible: boolean, mode: string, state: string, actionKind: string, selectedItemId: string)
+	if self.PlayerGui == nil then
+		return
+	end
+	local signature = string.format("%s|%s|%s|%s|%s", tostring(visible), mode, state, actionKind, selectedItemId)
+	if signature == (self.LastCookerPromptPublish or "") then
+		return
+	end
+	self.LastCookerPromptPublish = signature
+	self.PlayerGui:SetAttribute("CookerPromptVisible", visible)
+	self.PlayerGui:SetAttribute("CookerPromptMode", mode)
+	self.PlayerGui:SetAttribute("CookerPromptState", state)
+	self.PlayerGui:SetAttribute("CookerPromptAction", actionKind)
+	self.PlayerGui:SetAttribute("CookerSelectedItemId", selectedItemId)
+end
+
+function GameplayOverlay:_updateCookerPrompt()
+	if self.CookerPrompt == nil then
+		return
+	end
+	local now = Workspace:GetServerTimeNow()
+	local visible = self.State.CookerNearest == true and not self:_isCookerBlocked()
+	if visible and not self:_isCharacterAlive() then
+		visible = false
+	end
+	local cam = Workspace.CurrentCamera
+	local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
+	local compactViewport = vp.X < 900
+	self.CookerPrompt.Position = if compactViewport then UDim2.new(0, 12, 1, -190) else UDim2.new(0, 12, 1, -96)
+	self.CookerScale.Scale = math.clamp((vp.X - 40) / 300, 0.72, 1)
+	if not visible then
+		if self.CookerPrompt.Visible then
+			self.CookerPrompt.Visible = false
+		end
+		self.CookerFoodButton.Visible = false
+		self:_publishCookerPromptAttributes(false, "Hidden", "Idle", "None", "")
+		return
+	end
+
+	local cooking = self.State.Cooking
+	local state = if type(cooking) == "table" then tostring(cooking.State or "Idle") else "Idle"
+	if state ~= "Cooking" and state ~= "Ready" then
+		state = "Idle"
+	end
+	local ownerId = if type(cooking) == "table" then tonumber(cooking.CookOwner) else nil
+	local isOwner = ownerId ~= nil and ownerId == self.Player.UserId
+	local selected = self:_getSelectedRawFish()
+	local selectedItemId = if selected ~= nil then tostring(selected.ItemId or "") else ""
+	local cooked = if self.State.Inventory ~= nil and type(self.State.Inventory.Cooked) == "table" then self.State.Inventory.Cooked else {}
+	self.CookerFoodButton.Visible = #cooked > 0
+
+	self.CookerSelector.Visible = false
+	self.CookerStatus.Visible = false
+	self.CookerSub.Visible = false
+	self.CookerProgressTrack.Visible = false
+	self.CookerAction.Visible = false
+
+	local mode = "IdleEmpty"
+	local actionKind = "None"
+	local height = 84
+	if state == "Idle" then
+		if selected ~= nil then
+			mode = "IdleRaw"
+			actionKind = "PlaceFish"
+			height = 116
+			local displayName = tostring(selected.DisplayName or selected.SpeciesId or "Fish")
+			local weight = tonumber(selected.WeightKg) or 0
+			self.CookerFishLabel.Text = string.format("%s  %.1f kg", displayName, weight)
+			self.CookerSelector.Visible = true
+			self.CookerAction.Text = "[E] PLACE FISH"
+			self.CookerAction.Visible = true
+		else
+			mode = "IdleEmpty"
+			height = 84
+			self.CookerStatus.Position = UDim2.new(0, 12, 0, 32)
+			self.CookerStatus.Size = UDim2.new(1, -24, 0, 22)
+			self.CookerStatus.TextSize = 14
+			self.CookerStatus.TextColor3 = PAL.Amber
+			self.CookerStatus.Text = "RAW FISH REQUIRED"
+			self.CookerStatus.Visible = true
+			self.CookerSub.Position = UDim2.new(0, 12, 0, 54)
+			self.CookerSub.Size = UDim2.new(1, -24, 0, 16)
+			self.CookerSub.Text = "Catch a fish at the fishing rail."
+			self.CookerSub.Visible = true
+		end
+	elseif state == "Cooking" then
+		height = 88
+		local total = math.max(1, tonumber(cooking.CookSeconds) or 30)
+		local finishAt = tonumber(cooking.FinishAt) or now
+		local remaining = math.max(0, finishAt - now)
+		local seconds = math.max(0, math.ceil(remaining))
+		self.CookerStatus.Position = UDim2.new(0, 12, 0, 32)
+		self.CookerStatus.Size = UDim2.new(1, -24, 0, 22)
+		self.CookerStatus.TextSize = 14
+		if isOwner then
+			mode = "CookingOwn"
+			self.CookerStatus.TextColor3 = PAL.Gold
+			self.CookerStatus.Text = string.format("COOKING · %ds", seconds)
+		else
+			mode = "CookingOther"
+			self.CookerStatus.TextColor3 = PAL.Parchment
+			self.CookerStatus.Text = string.format("Cooking · %s · %ds", tostring(cooking.CookOwnerName or "Crew"), seconds)
+		end
+		self.CookerStatus.Visible = true
+		local progress = math.clamp(1 - remaining / total, 0, 1)
+		self.CookerProgressFill.Size = UDim2.fromScale(math.max(0.02, progress), 1)
+		self.CookerProgressTrack.Visible = true
+	else
+		if isOwner then
+			mode = "ReadyOwn"
+			actionKind = "ClaimFish"
+			height = 116
+			self.CookerStatus.Position = UDim2.new(0, 12, 0, 32)
+			self.CookerStatus.Size = UDim2.new(1, -24, 0, 22)
+			self.CookerStatus.TextSize = 14
+			self.CookerStatus.TextColor3 = PAL.Gold
+			self.CookerStatus.Text = "✓ COOKED"
+			self.CookerStatus.Visible = true
+			self.CookerSub.Position = UDim2.new(0, 12, 0, 54)
+			self.CookerSub.Size = UDim2.new(1, -24, 0, 16)
+			self.CookerSub.Text = string.format("%s · %s", tostring(cooking.DisplayName or "Fish"), tostring(cooking.FishRarity or "Common"))
+			self.CookerSub.Visible = true
+			self.CookerAction.Text = "[E] CLAIM FISH"
+			self.CookerAction.Visible = true
+		else
+			mode = "ReadyOther"
+			height = 84
+			self.CookerStatus.Position = UDim2.new(0, 12, 0, 32)
+			self.CookerStatus.Size = UDim2.new(1, -24, 0, 22)
+			self.CookerStatus.TextSize = 14
+			self.CookerStatus.TextColor3 = PAL.Parchment
+			self.CookerStatus.Text = string.format("Ready for %s", tostring(cooking.CookOwnerName or "Crew"))
+			self.CookerStatus.Visible = true
+		end
+	end
+
+	self.CookerPrompt.Size = UDim2.new(0, 300, 0, height)
+	if not self.CookerPrompt.Visible then
+		self.CookerPrompt.Visible = true
+	end
+	self:_publishCookerPromptAttributes(true, mode, state, actionKind, selectedItemId)
+end
+
+function GameplayOverlay:_cookingRejectText(reason: string): string
+	local text = COOKER_REJECT_TEXT[reason]
+	if text ~= nil then
+		return text
+	end
+	if reason ~= "" then
+		return string.format("Cooking unavailable (%s).", reason)
+	end
+	return "Cooking is unavailable right now."
+end
+
+function GameplayOverlay:_sendCookingStateRequest()
+	local remote = self.Remotes ~= nil and self.Remotes.RequestCookingState or nil
+	if remote == nil then
+		return
+	end
+	local now = Workspace:GetServerTimeNow()
+	self.CookingStateRetries += 1
+	self.CookingStateNextRequestAt = now + self.CookingStateRetryDelay
+	self.CookingStateRetryDelay = 8
+	pcall(function()
+		remote:FireServer()
+	end)
+end
+
+function GameplayOverlay:_refreshCookingPresentation()
+	if self.HeldFish ~= nil then
+		self.HeldFish:Refresh()
+	end
+	self:_updateCookerPrompt()
+end
+
+function GameplayOverlay:_cookerPrimaryAction()
+	if self:_isCookerBlocked() or self.State.CookerNearest ~= true then
+		return
+	end
+	local now = Workspace:GetServerTimeNow()
+	if now < (self.CookerActionPendingUntil or 0) then
+		return
+	end
+	local cooking = self.State.Cooking
+	local state = if type(cooking) == "table" then tostring(cooking.State or "Idle") else "Idle"
+	if state == "Idle" then
+		local selected = self:_getSelectedRawFish()
+		if selected == nil then
+			return
+		end
+		local itemId = tostring(selected.ItemId or "")
+		if itemId == "" or self.Remotes == nil or self.Remotes.RequestCookFish == nil then
+			return
+		end
+		self.CookerActionPendingUntil = now + 0.5
+		local ok = pcall(function()
+			self.Remotes.RequestCookFish:FireServer(itemId)
 		end)
+		if not ok then
+			self.CookerActionPendingUntil = 0
+		end
+	elseif state == "Ready" then
+		if tonumber(cooking.CookOwner) ~= self.Player.UserId then
+			return
+		end
+		local cookId = tostring(cooking.CookId or "")
+		if cookId == "" or self.Remotes == nil or self.Remotes.RequestClaimCookedFish == nil then
+			return
+		end
+		self.CookerActionPendingUntil = now + 0.6
+		local ok = pcall(function()
+			self.Remotes.RequestClaimCookedFish:FireServer(cookId)
+		end)
+		if not ok then
+			self.CookerActionPendingUntil = 0
+		end
 	end
-	if #raw == 0 then
-		makeLabel(self.RawList, "Empty", "No raw fish. Catch one at the fishing rail.", UDim2.new(0, 4, 0, 2), UDim2.new(0.96, 0, 0, 30), 11, PAL.Muted)
+end
+
+function GameplayOverlay:_onCookerKey()
+	if self.CookerPrompt == nil or not self.CookerPrompt.Visible then
+		return
 	end
-	if #cooked == 0 then
-		makeLabel(self.CookedList, "Empty", "No cooked fish yet.", UDim2.new(0, 4, 0, 2), UDim2.new(0.96, 0, 0, 30), 11, PAL.Muted)
+	if self.State.CookerNearest ~= true then
+		return
 	end
+	if self:_isCookerBlocked() then
+		return
+	end
+	if UserInputService:GetFocusedTextBox() ~= nil then
+		return
+	end
+	self:_cookerPrimaryAction()
+end
+
+function GameplayOverlay:_connectInput()
+	self.InputConnections = {}
+	local began = UserInputService.InputBegan:Connect(function(input, gameProcessed)
+		if input.UserInputType ~= Enum.UserInputType.Keyboard then
+			return
+		end
+		local key = input.KeyCode
+		if key == Enum.KeyCode.E then
+			if gameProcessed then
+				return
+			end
+			if self.EKeyDown then
+				return
+			end
+			self.EKeyDown = true
+			self:_onCookerKey()
+		elseif key == Enum.KeyCode.Escape then
+			if self.CookingFrame ~= nil and self.CookingFrame.Visible then
+				self:CloseCookingPanel()
+			end
+		end
+	end)
+	table.insert(self.InputConnections, began)
+	local ended = UserInputService.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Enum.KeyCode.E then
+			self.EKeyDown = false
+		end
+	end)
+	table.insert(self.InputConnections, ended)
+	local focusLost = UserInputService.WindowFocusReleased:Connect(function()
+		self.EKeyDown = false
+	end)
+	table.insert(self.InputConnections, focusLost)
 end
 
 -- Refit panel -------------------------------------------------------------------
@@ -1027,8 +1553,9 @@ function GameplayOverlay:_connectRemotes()
 		if type(summary) == "table" then
 			self.State.Inventory = summary
 			if self.CookingFrame.Visible then
-				self:_renderCookingLists()
+				self:_renderFoodPanel()
 			end
+			self:_refreshCookingPresentation()
 		end
 	end)
 	on("ShipCondition", "ShipCondition", function(payload)
@@ -1078,22 +1605,52 @@ function GameplayOverlay:_connectRemotes()
 		if type(payload) ~= "table" then
 			return
 		end
-		self.State.Cooking = payload
-		local st = tostring(payload.State or "")
-		if st == "Cooking" then
-			self.CookingStatus.Text = string.format("Cooking %s… (%.0f s)", tostring(payload.SpeciesId or payload.FishRarity or "fish"), tonumber(payload.CookSeconds) or 8)
-			self.CookingProgressFill.Size = UDim2.fromScale(0, 1)
-		elseif st == "Complete" then
-			self.State.Cooking = nil
-			self.CookingStatus.Text = "Cooked fish ready to eat."
-			self.CookingProgressFill.Size = UDim2.fromScale(0, 1)
-			self:ShowToast("Galley", string.format("Cooked %s %s", tostring(payload.FishRarity or ""), tostring(payload.SpeciesId or "fish")), "success")
-		elseif st == "Rejected" then
-			self.State.Cooking = nil
-			self.CookingStatus.Text = "Cooker unavailable: " .. tostring(payload.Reason or "rejected")
-		else
+		local event = tostring(payload.Event or "")
+		local state = tostring(payload.State or "")
+		if event == "Rejected" then
+			local reason = tostring(payload.Reason or "")
+			self:ShowToast("Galley cooker", self:_cookingRejectText(reason), "warning")
+			self.CookerActionPendingUntil = 0
+			self:_refreshCookingPresentation()
+			return
+		end
+		self.CookingStateReceived = true
+		if state == "Cooking" or state == "Ready" then
+			self.State.Cooking = payload
+		elseif state == "Idle" then
 			self.State.Cooking = nil
 		end
+		local localId = self.Player.UserId
+		if event == "Placed" then
+			self.CookerActionPendingUntil = 0
+		elseif event == "Ready" then
+			self.CookerActionPendingUntil = 0
+			if tonumber(payload.CookOwner) == localId then
+				self:ShowToast("Fish ready", "Press E at the galley cooker to claim your fish.", "success")
+			end
+		elseif event == "Claimed" then
+			self.CookerActionPendingUntil = 0
+			if tonumber(payload.ActorUserId) == localId then
+				local fish = if type(payload.CookedFish) == "table" then payload.CookedFish else {}
+				self:ShowToast(
+					"Cooked fish claimed",
+					string.format("%s (%s) added to your food.", tostring(fish.DisplayName or fish.SpeciesId or "Fish"), tostring(fish.Rarity or "Common")),
+					"success"
+				)
+			end
+		elseif event == "Settled" then
+			self.CookerActionPendingUntil = 0
+			if tonumber(payload.CookOwner) == localId then
+				local reason = tostring(payload.Reason or "VoyageEnded")
+				local body = if reason == "OwnerAway"
+					then "Your finished fish was moved to your food store while you were away."
+					elseif reason == "Disconnected"
+						then "Your fish was settled when you disconnected."
+						else "Your fish was settled as the voyage ended."
+				self:ShowToast("Cooker settled", body, "info")
+			end
+		end
+		self:_refreshCookingPresentation()
 	end)
 	on("EatResult", "EatResult", function(payload)
 		if type(payload) ~= "table" then
@@ -1263,7 +1820,21 @@ function GameplayOverlay:Update(dt: number)
 	self.CookingScale.Scale = scaleFactor
 	self.RefitScale.Scale = scaleFactor
 	self.DebriefScale.Scale = scaleFactor
-	self.ToastScale.Scale = math.clamp((vp.X - 24) / 420, 0.74, 1)
+	local portrait = vp.Y > vp.X * 1.15
+	if portrait then
+		-- Clear the top status strip, Creel button and CHART/CREW buttons.
+		self.Toast.Position = UDim2.new(0.5, 0, 0, 142)
+		self.ToastScale.Scale = math.clamp((vp.X - 24) / 420, 0.74, 1)
+	elseif vp.X < 950 then
+		-- Keep the centered toast clear of the right-hand buttons on tablet
+		-- landscape and narrow desktop windows.
+		self.Toast.Position = UDim2.new(0.5, 0, 0, 86)
+		self.ToastScale.Scale = math.clamp((vp.X - 500) / 420, 0.68, 1)
+	else
+		self.Toast.Position = UDim2.new(0.5, 0, 0, 86)
+		self.ToastScale.Scale = math.clamp((vp.X - 24) / 420, 0.74, 1)
+	end
+	self.MonsterFrame.Size = UDim2.new(0, math.clamp(vp.X - 24, 220, 330), 0, 42)
 
 	if self.Toast.Visible and now >= (self.State.ToastUntil or 0) then
 		self.Toast.Visible = false
@@ -1274,15 +1845,12 @@ function GameplayOverlay:Update(dt: number)
 		self.SalvageFill.Size = UDim2.fromScale(math.max(0.02, progress), 1)
 		self.SalvageLabel.Text = string.format("SEARCHING SALVAGE… %d%%", math.floor(progress * 100))
 	end
-	if self.State.Cooking ~= nil and tostring(self.State.Cooking.State) == "Cooking" then
-		local total = math.max(0.1, tonumber(self.State.Cooking.CookSeconds) or 8)
-		local finish = tonumber(self.State.Cooking.FinishAt) or now
-		local progress = math.clamp(1 - (finish - now) / total, 0, 1)
-		self.CookingProgressFill.Size = UDim2.fromScale(math.max(0.02, progress), 1)
-	end
 	self.UpdateAccum += math.clamp(dt, 0, 0.25)
 	if self.UpdateAccum >= 0.25 then
 		self.UpdateAccum = 0
+		if not self.CookingStateReceived and self.CookingStateRetries < 3 and self.Remotes ~= nil and self.Remotes.RequestCookingState ~= nil and now >= (self.CookingStateNextRequestAt or 0) then
+			self:_sendCookingStateRequest()
+		end
 		-- Attribute fallbacks keep HUD correct after respawn/reconnect.
 		local skinHunger = self.Player:GetAttribute("Hunger")
 		if type(skinHunger) == "number" and skinHunger == skinHunger then
@@ -1316,16 +1884,10 @@ function GameplayOverlay:Update(dt: number)
 	if self.PromptAccum >= 0.2 then
 		self.PromptAccum = 0
 		self:_updateStationPrompt()
-	end
-	-- Keep cooking panel list fresh if inventory changed via attributes.
-	if self.CookingFrame.Visible then
-		local rawAttr = tonumber(self.Player:GetAttribute("RawFishCount"))
-		local cookedAttr = tonumber(self.Player:GetAttribute("CookedFishCount"))
-		local currentRaw = #(self.State.Inventory.Raw or {})
-		local currentCooked = #(self.State.Inventory.Cooked or {})
-		if (rawAttr ~= nil and rawAttr ~= currentRaw) or (cookedAttr ~= nil and cookedAttr ~= currentCooked) then
-			-- Request a fresh summary from attributes only as count fallback; server Update populates rows.
+		if self.HeldFish ~= nil then
+			self.HeldFish:Update()
 		end
+		self:_updateCookerPrompt()
 	end
 end
 

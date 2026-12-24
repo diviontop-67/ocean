@@ -32,21 +32,28 @@
       "maxDiff": 0.00392
     },
     {
+      "a": "Bk",
+      "side": "L",
+      "b": "Up",
+      "transpose": false,
+      "maxDiff": 0.00784
+    },
+    {
       "a": "Ft",
+      "side": "R",
+      "b": "Up",
+      "transpose": true,
+      "maxDiff": 0.00392
+    },
+    {
+      "a": "Lf",
       "side": "T",
       "b": "Up",
       "transpose": true,
       "maxDiff": 0.00392
     },
     {
-      "a": "Ft",
-      "side": "B",
-      "b": "Dn",
-      "transpose": true,
-      "maxDiff": 0.00392
-    },
-    {
-      "a": "Bk",
+      "a": "Rt",
       "side": "B",
       "b": "Up",
       "transpose": false,
@@ -54,35 +61,28 @@
     },
     {
       "a": "Bk",
+      "side": "L",
+      "b": "Dn",
+      "transpose": true,
+      "maxDiff": 0.00392
+    },
+    {
+      "a": "Ft",
+      "side": "R",
+      "b": "Dn",
+      "transpose": false,
+      "maxDiff": 0.00392
+    },
+    {
+      "a": "Rt",
       "side": "T",
       "b": "Dn",
       "transpose": false,
       "maxDiff": 0.00392
     },
     {
-      "a": "Rt",
-      "side": "R",
-      "b": "Up",
-      "transpose": true,
-      "maxDiff": 0.00784
-    },
-    {
-      "a": "Rt",
-      "side": "R",
-      "b": "Dn",
-      "transpose": false,
-      "maxDiff": 0.00392
-    },
-    {
       "a": "Lf",
-      "side": "L",
-      "b": "Up",
-      "transpose": false,
-      "maxDiff": 0.00392
-    },
-    {
-      "a": "Lf",
-      "side": "L",
+      "side": "B",
       "b": "Dn",
       "transpose": true,
       "maxDiff": 0.00392

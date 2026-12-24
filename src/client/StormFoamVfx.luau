@@ -135,7 +135,8 @@ function StormFoamVfx.new(OceanWaves, options)
 
 	local isMobile = options.mobile
 	if type(isMobile) ~= "boolean" then
-		isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+		isMobile = (UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled)
+			or Workspace:GetAttribute("StormForceMobile") == true
 	end
 	self.Mobile = isMobile
 	local cap = if isMobile then DEFAULTS.maxPatchesMobile else DEFAULTS.maxPatchesDesktop

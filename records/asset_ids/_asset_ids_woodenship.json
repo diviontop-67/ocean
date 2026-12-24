@@ -1,0 +1,126 @@
+{
+  "note": "New wooden sailing ship (woodenshipfr.glb) plus fishing rod holder (fishrodholder.glb) and hero fishing rod (fishing rod.glb / FishingRod_Basic_A). Ship and holder processed locally to optimized GLBs and uploaded as Roblox Models with importer-generated SurfaceAppearance maps. Gameplay ship uses Workspace.ShipVisualModel containing Hull + FishRodHolder + FishRodInHolder (all welded to ShipRoot by ShipAssemblySetup.attachVisualModel). Title uses ReplicatedStorage.MenuShipModel (Hull only) with soft warm lights and wave riding.",
+  "sources": {
+    "ship": "woodenshipfr.glb",
+    "rodHolder": "fishrodholder.glb",
+    "rod": "fishing rod.glb",
+    "shipFbxArchive": "woodenshipfr.zip",
+    "rodHolderFbxArchive": "fishrodholder.zip"
+  },
+  "models": {
+    "WoodenShip_A": {
+      "assetId": 99243161071346,
+      "displayName": "TempestTide_WoodenShip_A",
+      "assetType": "Model",
+      "state": "Active",
+      "moderationState": "Approved",
+      "meshId": 84314212082603,
+      "size": [19.615, 37.7802, 56.0],
+      "triangles": 17723,
+      "vertices": 13276,
+      "sourceGlb": "assets/models/woodenship/WoodenShip_A.glb",
+      "sourceNormalized": {
+        "front": "+Z on Roblox mesh (raw glTF bow was +Z; gameplay AttachYawDegrees=180 flips bow to ship forward -Z)",
+        "up": "+Y",
+        "pivot": "centre",
+        "lengthStuds": 56.0
+      },
+      "importerSurfaceAppearance": {
+        "color": 121324875171902,
+        "normal": 107502560289755,
+        "roughness": 72657043825911,
+        "metalness": 112121238388963
+      },
+      "textureFiles": {
+        "basecolor2048": "assets/models/woodenship/textures/woodenship_basecolor_2048.jpg",
+        "normal1024": "assets/models/woodenship/textures/woodenship_normal_1024.jpg",
+        "orm1024": "assets/models/woodenship/textures/woodenship_orm_1024.jpg"
+      }
+    },
+    "FishRodHolder_A": {
+      "assetId": 107033150780253,
+      "displayName": "TempestTide_FishRodHolder_A",
+      "assetType": "Model",
+      "state": "Active",
+      "moderationState": "Approved",
+      "meshId": 90038237980282,
+      "size": [5.0, 2.498, 1.5515],
+      "triangles": 7141,
+      "vertices": 7553,
+      "sourceGlb": "assets/models/woodenship/FishRodHolder_A.glb",
+      "importerSurfaceAppearance": {
+        "color": 136565063438207,
+        "normal": 127355217728156
+      },
+      "textureFiles": {
+        "basecolor1024": "assets/models/woodenship/textures/fishrodholder_basecolor_1024.jpg",
+        "normal1024": "assets/models/woodenship/textures/fishrodholder_normal_1024.jpg"
+      }
+    },
+    "FishingRod_Basic_A": {
+      "assetId": 81466539814810,
+      "displayName": "TempestTide_FishingRod_Basic_A",
+      "assetType": "Model",
+      "state": "Active",
+      "moderationState": "Approved",
+      "meshId": 98060867844302,
+      "size": [1.4048, 4.5939, 6.5653],
+      "sourceGlb": "assets/models/underwater/equipment/FishingRod_Basic_A.glb",
+      "lod1Glb": "assets/models/underwater/equipment/FishingRod_Basic_A_LOD1.glb",
+      "note": "Rod local +Z is the tip direction (reel/grip at -Z). Displayed/held at 0.72 scale."
+    }
+  },
+  "gameplayFitOverrides": {
+    "AttachYawDegrees": 180,
+    "AttachDeckY": 2.2,
+    "AttachProbePlaneY": -8.6,
+    "AttachWaterlineLocalY": -5.4,
+    "AttachDraft": 3.2
+  },
+  "gameplayTemplate": {
+    "path": "Workspace.ShipVisualModel",
+    "hullCFramePosition": [27.8, 3008.0, 16.0],
+    "hullSize": [19.615, 37.7802, 56.0],
+    "holder": {
+      "name": "FishRodHolder",
+      "partCenter": [27.8, 3002.0, 3.0],
+      "note": "Between the sterncastle stairs, in front of the central white panel; welded to ShipRoot by attachVisualModel."
+    },
+    "displayRod": {
+      "name": "FishRodInHolder",
+      "partCenter": [27.2, 3004.7135, 3.0],
+      "size": [1.0115, 3.3076, 4.727],
+      "orientationBasis": {
+        "x": [-1, 0, 0],
+        "y": [0, 0, 1],
+        "z": [0, 1, 0]
+      },
+      "note": "Vertical rod through the second holder socket, tip (+Z local) up, reel/grip (-Z local) seated in the socket."
+    }
+  },
+  "titleFit": {
+    "ModelName": "MenuShipModel",
+    "Scale": 0.78,
+    "YawDegrees": 55.0,
+    "CenterLocal": [-31.0, 8.38, 23.0],
+    "TintColor": [255, 255, 255],
+    "warmLights": [
+      { "name": "ShipWarmStern", "color": [255, 226, 196], "brightness": 1.0, "range": 24 },
+      { "name": "ShipWarmDeck", "color": [255, 226, 196], "brightness": 0.7, "range": 18 }
+    ]
+  },
+  "gameplayWarmLights": [
+    { "name": "ShipWarmLightStern", "color": [255, 226, 196], "brightness": 1.05, "range": 24, "localPosition": [0, "DeckY + max(2.4, H*0.08)", "L*0.20"] },
+    { "name": "ShipWarmLightDeck", "color": [255, 226, 196], "brightness": 0.75, "range": 18, "localPosition": [0, "DeckY + max(2.8, H*0.10)", "-L*0.04"] }
+  ],
+  "rodPickup": {
+    "module": "src/gameplay_client/FishingRodController.luau",
+    "interaction": "Hold E (or gamepad X) for 0.45s within 9 studs of FishRodHolder; local player receives HeldFishingRod welded to right hand with FishingRodMount at the tip and HasFishingRod attribute; rack rod hidden locally. No UI."
+  },
+  "inGameUiDisable": {
+    "module": "src/gameplay_client/GameHudSwitch.luau",
+    "behavior": "When DisableInGame=true (default), GameplayClient starts GameHudSwitch and returns before creating HUD modules; all non-loading PlayerGui ScreenGuis are disabled and CoreGui hidden during actual gameplay. Title menu unaffected. Override with Workspace attribute EnableGameplayUi=true or DisableInGame=false."
+  },
+  "manifest": "assets/models/woodenship/woodenship_manifest.json",
+  "uploadLog": "_woodenship_uploads.jsonl"
+}

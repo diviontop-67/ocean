@@ -22,6 +22,17 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
+local function emitGameplayAudio(eventName)
+	pcall(function()
+		local tide = ReplicatedStorage:FindFirstChild("TempestTide")
+		local events = tide and tide:FindFirstChild("GameplayEvents")
+		local request = events and events:FindFirstChild("GameplayAudioRequest")
+		if request ~= nil and request:IsA("BindableEvent") then
+			request:Fire(eventName)
+		end
+	end)
+end
+
 -- ---------------------------------------------------------------------------
 -- Shared modules (guarded; service stays dormant if core is unavailable)
 -- ---------------------------------------------------------------------------
@@ -52,6 +63,13 @@ local FishingConfig = safeRequire(fishingShared, "FishingConfig", 20)
 local FishCatalog = safeRequire(fishingShared, "FishCatalog", 20)
 local FishingMath = safeRequire(fishingShared, "FishingMath", 20)
 local FishingInventory = safeRequire(fishingShared, "FishingInventory", 20)
+
+-- Shared Lantern Reef region (optional; used to bias shallow reef catches).
+local LanternReefConfig = nil
+local gameplayShared = ReplicatedStorage:FindFirstChild("GameplayShared")
+if gameplayShared ~= nil then
+	LanternReefConfig = safeRequire(gameplayShared, "LanternReefConfig", 5)
+end
 
 if FishingConfig == nil or FishCatalog == nil or FishingMath == nil or FishingInventory == nil then
 	warn("[FishingService] FishingShared modules unavailable; fishing service not started")
@@ -730,6 +748,20 @@ local function handleCast(player, payload)
 			depth = clamp(depth, zdef.MinDepth, zdef.MaxDepth)
 		end
 	end
+	-- Lantern Reef is a shallow sheltered sanctuary: casts landing inside the
+	-- reef region fish the reef's shallow band regardless of open-ocean floor.
+	local reefCast = false
+	if LanternReefConfig ~= nil and type(LanternReefConfig.IsInReef) == "function" then
+		local okReef, inReef = pcall(function()
+			return LanternReefConfig.IsInReef(target.X, target.Z, 2)
+		end)
+		if okReef and inReef == true then
+			reefCast = true
+			zone = "ShallowKelp"
+			local zdef = FishingConfig.Zones[zone]
+			depth = clamp(tonumber(LanternReefConfig.TargetDepth) or 6, if zdef ~= nil then zdef.MinDepth else 1, if zdef ~= nil then zdef.MaxDepth else 30)
+		end
+	end
 
 	-- Consume bait only after every validation passed.
 	local newInv, consumed, consumeReason = nil, false, "consume_failed"
@@ -759,6 +791,7 @@ local function handleCast(player, payload)
 		targetXZ = Vector3.new(target.X, 0, target.Z),
 		zone = zone,
 		depth = depth,
+		reefCast = reefCast,
 		castAt = now,
 		action = "Idle",
 		steer = 0,
@@ -794,6 +827,12 @@ local function handleCast(player, payload)
 		end
 		local rng = Random.new()
 		local opts = getWeatherOpts(player)
+		if s.reefCast == true and LanternReefConfig ~= nil then
+			opts.LanternReef = true
+			opts.ReefSpeciesBonus = LanternReefConfig.FishingBonus
+			local dbg = getPoolDebug()
+			dbg:SetAttribute("QA_LanternReefCasts", (tonumber(dbg:GetAttribute("QA_LanternReefCasts")) or 0) + 1)
+		end
 		if opts.FishShoal == true then
 			local dbg = getPoolDebug()
 			dbg:SetAttribute("FishingShoalBonus", true)
@@ -803,6 +842,10 @@ local function handleCast(player, payload)
 		if species == nil then
 			sendIdle(player, "Nothing is biting here")
 			return
+		end
+		if s.reefCast == true then
+			local dbg = getPoolDebug()
+			dbg:SetAttribute("QA_LanternReefLastSpecies", tostring(species.Key))
 		end
 		local weight = 0
 		if type(FishCatalog.rollWeight) == "function" then
@@ -838,6 +881,7 @@ local function handleCast(player, payload)
 				WindowEnd = bt + HOOK_WINDOW,
 				Window = HOOK_WINDOW,
 			})
+			emitGameplayAudio("Fishing.Bite")
 			-- Late-hook expiry (window + grace + small scheduling margin).
 			task.delay(HOOK_WINDOW + HOOK_GRACE + 0.05, function()
 				local s3 = sessions[player]
@@ -1000,6 +1044,7 @@ local function finishCatch(player, session, now)
 			caught:Fire(player.UserId, catch)
 		end
 	end)
+	emitGameplayAudio("Fishing.Catch")
 
 	local summary = inventorySummary(player)
 	lastEndAt[player] = now

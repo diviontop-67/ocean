@@ -26,13 +26,51 @@ UnderwaterConfig.AssetManifestPath = "assets/models/underwater/asset_manifest.js
 UnderwaterConfig.DefaultTier = "desktop"
 UnderwaterConfig.Tiers = { "desktop", "mobile" }
 
+-- Optional shared Lantern Reef region (GameplayShared.LanternReefConfig).
+-- Falls back to identical embedded constants when unavailable (e.g. pure tests).
+local function loadLanternReefConfig(): any
+	local ok, result = pcall(function()
+		if script ~= nil and script.Parent ~= nil and script.Parent.Parent ~= nil then
+			local gp = script.Parent.Parent:FindFirstChild("GameplayShared")
+			if gp ~= nil then
+				local mod = gp:FindFirstChild("LanternReefConfig")
+				if mod ~= nil then
+					return require(mod)
+				end
+			end
+		end
+		return nil
+	end)
+	if ok and type(result) == "table" then
+		return result
+	end
+	local ok2, result2 = pcall(function()
+		return require("../gameplay_shared/LanternReefConfig")
+	end)
+	if ok2 and type(result2) == "table" then
+		return result2
+	end
+	return nil
+end
+local ReefCfg = loadLanternReefConfig()
+
 -- Logical keys must match assets/models/underwater/asset_manifest.json.
 UnderwaterConfig.AssetKeys = {
 	Rocks = { "ReefRock_Shelf_A", "ReefRock_Shelf_B", "ReefRock_Boulder_A", "ReefRock_Arch_A" },
-	Coral = { "Coral_Branching_A", "Coral_Fan_A", "Coral_Mound_A", "Sponge_Tube_A", "Anemone_A" },
+	Coral = { "Coral_Branching_A", "Coral_Fan_A", "Coral_Mound_A", "Sponge_Tube_A", "Anemone_A", "Coral_ReefCluster_A" },
 	Kelp = { "Kelp_Cluster_A", "Kelp_Cluster_B" },
 	Wreck = { "Wreck_Timber_A", "Wreck_Crate_A", "Wreck_Rope_A" },
-	Fish = { "Fish_Herring_A", "Fish_Cod_A", "Fish_Ling_A", "Fish_Mackerel_A", "Fish_Anglerfish_A" },
+	Fish = {
+		"Fish_Herring_A",
+		"Fish_Cod_A",
+		"Fish_Ling_A",
+		"Fish_Mackerel_A",
+		"Fish_Anglerfish_A",
+		"Fish_ReefFish_A",
+		"Fish_LongBass_A",
+		"Fish_LargemouthBass_A",
+		"Fish_Koi_A",
+	},
 }
 
 -- Placement exclusions. Zones and every prop must stay outside these regions.
@@ -124,9 +162,55 @@ UnderwaterConfig.Zones = {
 			{ Rock = 6, Coral = 3, Kelp = 2, Fish = 10 }
 		),
 	},
+	{
+		Id = (ReefCfg and ReefCfg.Id) or "LanternReef",
+		Name = (ReefCfg and ReefCfg.DisplayName) or "Lantern Reef",
+		MinDepth = tonumber(ReefCfg and ReefCfg.MinDepth) or 3,
+		MaxDepth = tonumber(ReefCfg and ReefCfg.MaxDepth) or 12,
+		TargetDepth = tonumber(ReefCfg and ReefCfg.TargetDepth) or 8,
+		Seed = tonumber(ReefCfg and ReefCfg.Seed) or 864213,
+		PlacementSeed = tonumber(ReefCfg and ReefCfg.PlacementSeed) or 97531,
+		Center = {
+			X = tonumber(ReefCfg and ReefCfg.CenterX) or -100,
+			Z = tonumber(ReefCfg and ReefCfg.CenterZ) or 150,
+		},
+		Radius = tonumber(ReefCfg and ReefCfg.Radius) or 34,
+		MinSpacing = tonumber(ReefCfg and ReefCfg.MinSpacing) or 4.2,
+		Species = if ReefCfg ~= nil and type(ReefCfg.Species) == "table"
+			then table.clone(ReefCfg.Species)
+			else { "ReefFish", "Koi", "LongBass", "LargemouthBass", "Herring", "Mackerel" },
+		HabitatTags = { "Coral", "Reef", "Shallow", "Sanctuary" },
+		HeroCoralKey = (ReefCfg and ReefCfg.AssetKeys and ReefCfg.AssetKeys.Hero) or "Coral_ReefCluster_A",
+		HeroCoralBudget = {
+			desktop = tonumber(ReefCfg and ReefCfg.Budgets and ReefCfg.Budgets.desktop and ReefCfg.Budgets.desktop.HeroFormations) or 2,
+			mobile = tonumber(ReefCfg and ReefCfg.Budgets and ReefCfg.Budgets.mobile and ReefCfg.Budgets.mobile.HeroFormations) or 1,
+		},
+		NoCollisionProxies = true,
+		AssetKeys = {
+			Rock = { "ReefRock_Shelf_A", "ReefRock_Boulder_A", "ReefRock_Shelf_B" },
+			Coral = { "Coral_ReefCluster_A", "Coral_Branching_A", "Coral_Fan_A", "Coral_Mound_A" },
+			Kelp = { "Kelp_Cluster_A" },
+			Wreck = {},
+		},
+		Budgets = zoneBudget(
+			{
+				Rock = tonumber(ReefCfg and ReefCfg.Budgets and ReefCfg.Budgets.desktop and ReefCfg.Budgets.desktop.Rock) or 6,
+				Coral = tonumber(ReefCfg and ReefCfg.Budgets and ReefCfg.Budgets.desktop and ReefCfg.Budgets.desktop.Coral) or 10,
+				Kelp = tonumber(ReefCfg and ReefCfg.Budgets and ReefCfg.Budgets.desktop and ReefCfg.Budgets.desktop.Kelp) or 4,
+				Fish = tonumber(ReefCfg and ReefCfg.Budgets and ReefCfg.Budgets.desktop and ReefCfg.Budgets.desktop.Fish) or 48,
+			},
+			{
+				Rock = tonumber(ReefCfg and ReefCfg.Budgets and ReefCfg.Budgets.mobile and ReefCfg.Budgets.mobile.Rock) or 3,
+				Coral = tonumber(ReefCfg and ReefCfg.Budgets and ReefCfg.Budgets.mobile and ReefCfg.Budgets.mobile.Coral) or 4,
+				Kelp = tonumber(ReefCfg and ReefCfg.Budgets and ReefCfg.Budgets.mobile and ReefCfg.Budgets.mobile.Kelp) or 1,
+				Fish = tonumber(ReefCfg and ReefCfg.Budgets and ReefCfg.Budgets.mobile and ReefCfg.Budgets.mobile.Fish) or 18,
+			}
+		),
+	},
 }
 
-UnderwaterConfig.ZoneOrder = { "ShallowKelp", "RockyShelf", "DeepWreck" }
+UnderwaterConfig.ZoneOrder = { "ShallowKelp", "RockyShelf", "DeepWreck", "LanternReef" }
+UnderwaterConfig.LanternReefConfig = ReefCfg
 
 local zoneById = {}
 for _, zone in ipairs(UnderwaterConfig.Zones) do

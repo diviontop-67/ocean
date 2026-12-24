@@ -94,7 +94,8 @@ if sharedFolder ~= nil then
 	end
 end
 
-local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+local isMobile = (UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled)
+	or Workspace:GetAttribute("StormForceMobile") == true
 
 -- Existing storm lightning textures (same IDs as StormOceanClient STORM_TEXTURES).
 local LIGHTNING_CORE = "rbxassetid://140500783287783" -- assets/storm/lightning_core.png

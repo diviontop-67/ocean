@@ -66,7 +66,7 @@ local SHOAL_MODIFIERS = {
 }
 
 -- Ordered list is the deterministic roll order (pairs is never relied on).
-local SPECIES_ORDER = { "Herring", "Mackerel", "Cod", "Ling", "Anglerfish" }
+local SPECIES_ORDER = { "Herring", "Mackerel", "Cod", "Ling", "Anglerfish", "ReefFish", "LongBass", "LargemouthBass", "Koi" }
 
 local SPECIES = {
 	Herring = {
@@ -173,6 +173,91 @@ local SPECIES = {
 		ModelKey = "Fish_Anglerfish_A",
 		ZoneBias = { DeepWreck = 1.4 },
 		BaitAffinity = { Worm = 1.1, Herring = 0.7, Squid = 1.5 },
+	},
+	-- Harbor-shallow / brackish sanctuary species (new imported models).
+	ReefFish = {
+		Key = "ReefFish",
+		DisplayName = "Reef Fish",
+		Rarity = "Common",
+		RarityWeight = 0.9,
+		BaseWeight = 0.30,
+		Habitat = { "ShallowKelp", "RockyReef" },
+		DepthMin = 2,
+		DepthMax = 28,
+		Tags = { "Reef", "Pelagic", "Schooling" },
+		WeightMin = 0.3,
+		WeightMax = 2.0,
+		BiteMin = 2.2,
+		BiteMax = 4.6,
+		Pull = 0.8,
+		Stamina = 14,
+		EscapeSeconds = 24,
+		ModelKey = "Fish_ReefFish_A",
+		ZoneBias = { ShallowKelp = 1.1, RockyReef = 1.0 },
+		BaitAffinity = { Worm = 1.2, Herring = 1.0, Squid = 0.7 },
+	},
+	LongBass = {
+		Key = "LongBass",
+		DisplayName = "Long Bass",
+		Rarity = "Uncommon",
+		RarityWeight = 0.45,
+		BaseWeight = 0.22,
+		Habitat = { "ShallowKelp", "RockyReef" },
+		DepthMin = 4,
+		DepthMax = 40,
+		Tags = { "Reef", "Predator", "Fast" },
+		WeightMin = 0.8,
+		WeightMax = 4.5,
+		BiteMin = 2.8,
+		BiteMax = 5.4,
+		Pull = 1.1,
+		Stamina = 24,
+		EscapeSeconds = 30,
+		ModelKey = "Fish_LongBass_A",
+		ZoneBias = { ShallowKelp = 0.9, RockyReef = 1.0 },
+		BaitAffinity = { Worm = 1.0, Herring = 1.3, Squid = 0.8 },
+	},
+	LargemouthBass = {
+		Key = "LargemouthBass",
+		DisplayName = "Largemouth Bass",
+		Rarity = "Uncommon",
+		RarityWeight = 0.38,
+		BaseWeight = 0.20,
+		Habitat = { "ShallowKelp" },
+		DepthMin = 2,
+		DepthMax = 16,
+		Tags = { "Reef", "Predator", "Sheltered" },
+		WeightMin = 0.7,
+		WeightMax = 5.5,
+		BiteMin = 3.0,
+		BiteMax = 5.8,
+		Pull = 1.25,
+		Stamina = 26,
+		EscapeSeconds = 32,
+		ModelKey = "Fish_LargemouthBass_A",
+		ZoneBias = { ShallowKelp = 0.95 },
+		BaitAffinity = { Worm = 1.35, Herring = 1.1, Squid = 0.5 },
+	},
+	Koi = {
+		Key = "Koi",
+		DisplayName = "Koi",
+		Rarity = "Rare",
+		RarityWeight = 0.1,
+		BaseWeight = 0.07,
+		Habitat = { "ShallowKelp" },
+		DepthMin = 1,
+		DepthMax = 8,
+		Tags = { "Reef", "Sheltered", "Rare" },
+		WeightMin = 0.5,
+		WeightMax = 3.5,
+		BiteMin = 4.2,
+		BiteMax = 7.5,
+		Pull = 0.95,
+		Stamina = 30,
+		EscapeSeconds = 36,
+		ModelKey = "Fish_Koi_A",
+		ZoneBias = { ShallowKelp = 1.2 },
+		BaitAffinity = { Worm = 1.2, Herring = 0.8, Squid = 0.4 },
 	},
 }
 
@@ -326,6 +411,15 @@ function FishCatalog.speciesWeight(speciesOrKey, zone, depth, baitKey, opts)
 		weight *= species.BaitAffinity[baitKey]
 	end
 	if opts ~= nil then
+		if opts.LanternReef == true then
+			local reefBonus = opts.ReefSpeciesBonus
+			if type(reefBonus) == "table" and reefBonus[species.Key] ~= nil then
+				local mult = tonumber(reefBonus[species.Key])
+				if mult ~= nil and mult >= 0 and isFiniteNumber(mult) then
+					weight *= mult
+				end
+			end
+		end
 		local weatherTable = WEATHER_MODIFIERS[opts.Weather]
 		if weatherTable ~= nil and weatherTable[species.Key] ~= nil then
 			weight *= weatherTable[species.Key]

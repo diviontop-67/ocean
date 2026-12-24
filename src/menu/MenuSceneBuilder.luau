@@ -97,6 +97,16 @@ export type WaterWaveField = {
 	causticTexture: Texture?,
 }
 
+export type ShipWaveRide = {
+	mesh: BasePart,
+	anchorX: number,
+	anchorY: number,
+	anchorZ: number,
+	yawRadians: number,
+	sampleX: number,
+	sampleZ: number,
+}
+
 export type BuiltScene = {
 	folder: Folder,
 	parent: Instance,
@@ -112,6 +122,7 @@ export type BuiltScene = {
 		extra: { WaterTextureLayer },
 		wave: WaterWaveField?,
 	},
+	shipRide: ShipWaveRide?,
 	sway: { SwayItem },
 	usedAssets: { [string]: string? },
 	closeCameraCFrame: CFrame,
@@ -1093,7 +1104,7 @@ local function buildExtraHarborModels(stats: Stats, harbor: Model, nodes: { [str
 		if pier2Mesh ~= nil then
 			nodes.Pier2Mesh = pier2Mesh
 		end
-		local lampColor = Color3.fromRGB(255, 186, 104)
+		local lampColor = pier2Cfg.LightColor or Color3.fromRGB(255, 214, 172)
 		local lampPos = layerPos(pier2Cfg.LanternLocal)
 		local lampCore = addLightGlow(stats, dockLeft, "Pier2Lantern", lampPos, lampColor, 0.26, 0.52, 0.78)
 		local light = makePointLight(
@@ -1676,6 +1687,11 @@ local function buildTitleModelShip(stats: Stats, menuFolder: Folder, nodes: { [s
 	mesh.CanTouch = false
 	mesh.CanQuery = false
 	mesh.CastShadow = true
+	-- River/rigging cloth faces are thin single-sided sheets in the GLB; render
+	-- both sides so sails stay visible when the harbor view swings behind them.
+	pcall(function()
+		(mesh :: any).DoubleSided = true
+	end)
 	mesh.Size = templateMesh.Size * cfg.Scale
 	mesh.CFrame = layerCF(CFrame.new(cfg.CenterLocal) * CFrame.Angles(0, math.rad(cfg.YawDegrees or 0), 0))
 	local appearance = mesh:FindFirstChildOfClass("SurfaceAppearance")
@@ -1687,6 +1703,30 @@ local function buildTitleModelShip(stats: Stats, menuFolder: Folder, nodes: { [s
 	mesh.Parent = menuFolder
 	stats.parts += 1
 	nodes.ModelShip = mesh
+
+	-- Soft warm ship lighting (travels with the wave-riding mesh): warm-white
+	-- deck lantern fill that brings out the wood/gold without turning the ship
+	-- orange like the dock lantern key light.
+	local function addWarmShipLight(name: string, position: Vector3, brightness: number, range: number)
+		local attachment = Instance.new("Attachment")
+		attachment.Name = name
+		attachment.Position = position
+		attachment.Parent = mesh
+		local light = Instance.new("PointLight")
+		light.Name = name .. "Light"
+		light.Color = Color3.fromRGB(255, 226, 196)
+		light.Brightness = brightness
+		light.Range = range
+		light.Shadows = false
+		light.Enabled = true
+		light.Parent = attachment
+		stats.lights += 1
+	end
+	local scaledHeight = mesh.Size.Y
+	local scaledLength = mesh.Size.Z
+	addWarmShipLight("ShipWarmStern", Vector3.new(0, -scaledHeight * 0.09, -scaledLength * 0.22), 1.0, 24)
+	addWarmShipLight("ShipWarmDeck", Vector3.new(0, -scaledHeight * 0.10, scaledLength * 0.03), 0.7, 18)
+
 	-- Replace the procedural placeholder silhouette and its floating stern
 	-- lantern glow with the imported detailed ship model.
 	hideBaseParts(nodes.Ship)
@@ -2353,6 +2393,7 @@ function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): 
 		boardSurface = nil :: any,
 		lights = { warm = {}, cool = nil :: any },
 		water = { part = nil :: any, meshPart = nil :: any, caustics = nil :: any, texture = nil :: any, extra = {}, wave = nil :: any },
+		shipRide = nil,
 		sway = {},
 		usedAssets = usedAssets,
 		closeCameraCFrame = CamCfg.CloseCFrame,
@@ -2442,6 +2483,26 @@ function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): 
 	buildLanterns(stats, folder, nodes, scene)
 	buildTitleModelShip(stats, folder, nodes)
 	buildWater(stats, folder, assetTable, usedAssets, nodes, scene)
+
+	-- The imported title ship stays anchored at its XZ mooring but heaves/pitches/
+	-- rolls with the same wave field that deforms MenuWaterWaves.
+	local shipMesh = nodes.ModelShip
+	if shipMesh ~= nil and shipMesh:IsA("BasePart") and Layout.ShipModel ~= nil then
+		local shipCfg = Layout.ShipModel
+		local waveCenter = Layout.Water.WaveCenterLocal
+		scene.shipRide = {
+			mesh = shipMesh,
+			anchorX = shipCfg.CenterLocal.X,
+			anchorY = shipCfg.CenterLocal.Y,
+			anchorZ = shipCfg.CenterLocal.Z,
+			yawRadians = math.rad(shipCfg.YawDegrees or 0),
+			sampleX = shipCfg.CenterLocal.X - waveCenter.X,
+			sampleZ = shipCfg.CenterLocal.Z - waveCenter.Z,
+		}
+		shipMesh:SetAttribute("TitleShipAnchored", true)
+		shipMesh:SetAttribute("TitleShipAnchorX", shipCfg.CenterLocal.X)
+		shipMesh:SetAttribute("TitleShipAnchorZ", shipCfg.CenterLocal.Z)
+	end
 
 	scene.boardSurface = nodes.HeroBoardSurface :: SurfaceGui
 

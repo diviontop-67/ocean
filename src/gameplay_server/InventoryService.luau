@@ -5,7 +5,10 @@ galley cooker and eating. Raw fish arrive from existing FishingService catch
 events; cooked fish preserve rarity. Everything clears at voyage end.
 ]]
 
-local Players = game:GetService("Players")
+local Players: any = nil
+pcall(function()
+	Players = game:GetService("Players")
+end)
 
 local InventoryService = {}
 InventoryService.__index = InventoryService
@@ -18,6 +21,8 @@ function InventoryService.new(ctx: any)
 	self.NextItemId = 1
 	self.SessionCaught = 0
 	self.SessionCooked = 0
+	-- Optional cooked-slot cap (nil = unlimited, the normal-play default).
+	self.MaxCooked = nil
 	return self
 end
 
@@ -166,8 +171,21 @@ function InventoryService:ReturnRawFish(player: Player, reserved: any)
 	return true
 end
 
+function InventoryService:CanAddCookedFish(player: Player): boolean
+	if player == nil then
+		return false
+	end
+	if self.MaxCooked == nil then
+		return true
+	end
+	return #(self.Cooked[player] or {}) < self.MaxCooked
+end
+
 function InventoryService:AddCookedFish(player: Player, reserved: any)
 	if player == nil or player.Parent ~= Players or type(reserved) ~= "table" then
+		return nil
+	end
+	if not self:CanAddCookedFish(player) then
 		return nil
 	end
 	self.NextItemId += 1

@@ -79,6 +79,31 @@ local function safeRequire(folder: Instance, name: string): any
 	return res
 end
 
+-- Temporary game-mode HUD/UI disable (user request: no UI while playing the
+-- actual game; title menu unaffected). The loading screen keeps running.
+local HUD_SWITCH = safeRequire(clientFolder, "GameHudSwitch")
+
+-- Independent 3D fishing rod holder pickup/held visual (no ScreenGui).
+local ROD_CONTROLLER = safeRequire(clientFolder, "FishingRodController")
+if ROD_CONTROLLER ~= nil and type(ROD_CONTROLLER.new) == "function" then
+	local okRod, rodCtrl = pcall(function()
+		return ROD_CONTROLLER.new()
+	end)
+	if okRod and rodCtrl ~= nil and type(rodCtrl.start) == "function" then
+		pcall(function()
+			rodCtrl:start()
+		end)
+	end
+end
+
+if HUD_SWITCH ~= nil and HUD_SWITCH.shouldHide() == true then
+	HUD_SWITCH.start()
+	pcall(function()
+		playerGui:SetAttribute("GameplayClientReady", true)
+	end)
+	return nil
+end
+
 local shared = {
 	GameConfig = safeRequire(sharedFolder, "GameConfig"),
 	GameplayRemoteNames = safeRequire(sharedFolder, "GameplayRemoteNames"),

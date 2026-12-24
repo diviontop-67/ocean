@@ -46,7 +46,8 @@ local WaterLensDroplets = require(sharedFolder:WaitForChild("WaterLensDroplets",
 local stormWindAngle = tonumber(StormOceanConfig.WindDirection) or (math.pi * 0.5)
 local stormWindDir = Vector3.new(math.cos(stormWindAngle), 0, math.sin(stormWindAngle))
 
-local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+local isMobile = (UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled)
+	or Workspace:GetAttribute("StormForceMobile") == true
 local function resolveQualityTier(): string
 	local override = Workspace:GetAttribute("StormQualityTier")
 	if override == "low" or override == "medium" or override == "high" then

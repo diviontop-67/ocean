@@ -1199,6 +1199,11 @@ function ShipAssemblySetup.attachVisualModel(model, workspace, opts)
 		part.CanCollide = false
 		part.CanTouch = false
 		part.CanQuery = false
+		if part:IsA("MeshPart") then
+			pcall(function()
+				(part :: any).DoubleSided = true
+			end)
+		end
 		part.Parent = visual
 		addWeld(root, part)
 	end
@@ -1226,6 +1231,25 @@ function ShipAssemblySetup.attachVisualModel(model, workspace, opts)
 
 	local probes, probesByName, refs, bowRef, sternRef = buildAttachments(root, dims)
 	local seats = buildSeats(root, rootCF, shipModel, dims)
+
+	-- Soft warm-white deck lantern fill for imported ships (matches the title
+	-- ship lights; restrained so the wood reads without an orange wash).
+	local function addWarmShipLight(name: string, position: Vector3, brightness: number, range: number)
+		local attachment = Instance.new("Attachment")
+		attachment.Name = name
+		attachment.Position = position
+		attachment.Parent = root
+		local light = Instance.new("PointLight")
+		light.Name = name .. "Light"
+		light.Color = Color3.fromRGB(255, 226, 196)
+		light.Brightness = brightness
+		light.Range = range
+		light.Shadows = false
+		light.Enabled = true
+		light.Parent = attachment
+	end
+	addWarmShipLight("ShipWarmLightStern", Vector3.new(0, dims.DeckY + math.max(2.4, dims.Height * 0.08), dims.Length * 0.20), 1.05, 24)
+	addWarmShipLight("ShipWarmLightDeck", Vector3.new(0, dims.DeckY + math.max(2.8, dims.Height * 0.10), -dims.Length * 0.04), 0.75, 18)
 
 	applyShipAttributes(root, dims, "imported")
 	applyShipAttributes(shipModel, dims, "imported")

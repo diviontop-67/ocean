@@ -83,7 +83,8 @@ if manifestModule ~= nil then
 	end
 end
 
-local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+local isMobile = (UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled)
+	or Workspace:GetAttribute("StormForceMobile") == true
 local tier = if isMobile then "Mobile" else "Desktop"
 local quality = if isMobile then "mobile" else "desktop"
 

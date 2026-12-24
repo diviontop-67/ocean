@@ -1,6 +1,6 @@
 {
   "generator": "tools/gen_storm_sky_v6.py",
-  "generatorSha256": "5e74e6ae2178da0a50c6c469c7fba540bec0d155bb54d4552cd686f9a5ac3953",
+  "generatorSha256": "fcb0d458bfff22fde9c09e26a2bf7e0aa81b5d3b1feddc0a7ea7b28c136a52d4",
   "seed": 20261223,
   "resolution": {
     "width": 2048,
@@ -43,8 +43,8 @@
       "Dn": {
         "file": "assets/sky_v6/StormSkyV6_Dn.png",
         "displayName": "TempestTide_StormSkyV6_Dn",
-        "assetId": 100152515762678,
-        "rbxAssetId": "rbxassetid://100152515762678"
+        "assetId": 75614170523891,
+        "rbxAssetId": "rbxassetid://75614170523891"
       },
       "Ft": {
         "file": "assets/sky_v6/StormSkyV6_Ft.png",
@@ -67,8 +67,8 @@
       "Up": {
         "file": "assets/sky_v6/StormSkyV6_Up.png",
         "displayName": "TempestTide_StormSkyV6_Up",
-        "assetId": 102501837799143,
-        "rbxAssetId": "rbxassetid://102501837799143"
+        "assetId": 91969099307155,
+        "rbxAssetId": "rbxassetid://91969099307155"
       }
     },
     "flash": {
@@ -81,8 +81,8 @@
       "Dn": {
         "file": "assets/sky_v6/StormSkyV6Flash_Dn.png",
         "displayName": "TempestTide_StormSkyV6Flash_Dn",
-        "assetId": 101772110110173,
-        "rbxAssetId": "rbxassetid://101772110110173"
+        "assetId": 120910072374864,
+        "rbxAssetId": "rbxassetid://120910072374864"
       },
       "Ft": {
         "file": "assets/sky_v6/StormSkyV6Flash_Ft.png",
@@ -105,31 +105,31 @@
       "Up": {
         "file": "assets/sky_v6/StormSkyV6Flash_Up.png",
         "displayName": "TempestTide_StormSkyV6Flash_Up",
-        "assetId": 106129813542081,
-        "rbxAssetId": "rbxassetid://106129813542081"
+        "assetId": 86897102228339,
+        "rbxAssetId": "rbxassetid://86897102228339"
       }
     }
   },
   "assetIds": {
     "base": {
       "Bk": 133961409066263,
-      "Dn": 100152515762678,
+      "Dn": 75614170523891,
       "Ft": 73329834237324,
       "Lf": 92634883027077,
       "Rt": 98589834136493,
-      "Up": 102501837799143
+      "Up": 91969099307155
     },
     "flash": {
       "Bk": 115233124673754,
-      "Dn": 101772110110173,
+      "Dn": 120910072374864,
       "Ft": 115407032628392,
       "Lf": 134668036058268,
       "Rt": 135894679072320,
-      "Up": 106129813542081
+      "Up": 86897102228339
     }
   },
   "uploadStatus": "uploaded",
-  "assetIdSource": "_asset_ids_storm_sky_v6.json",
+  "assetIdSource": "records/asset_ids/_asset_ids_storm_sky_v6.json",
   "contactSheet": "assets/sky_v6/contact_sheet.png",
   "seamReport": "assets/sky_v6/seam_report.json",
   "panorama": "assets/sky_v6/panorama_equirect.png"

@@ -233,6 +233,9 @@ local revealed = false
 
 -- Runtime mode (contract): Workspace.VoyageRuntimeMode ("Menu" | "Lobby" | "Game")
 -- with the per-player VoyageMode attribute set by the server after validation.
+-- Also checks Workspace.VoyageMode and the early GetJoinData TeleportData so a
+-- reserved-server arrival switches to the blue loading gate even if the server
+-- attributes arrive a beat later.
 local function getVoyageMode(): string?
 	local attr = player:GetAttribute("VoyageMode")
 	if attr == "Lobby" or attr == "Game" then
@@ -242,7 +245,92 @@ local function getVoyageMode(): string?
 	if wsMode == "Lobby" or wsMode == "Game" then
 		return wsMode
 	end
+	local wsLegacy = Workspace:GetAttribute("VoyageMode")
+	if wsLegacy == "Lobby" or wsLegacy == "Game" then
+		return wsLegacy
+	end
+	local teleportMode: string? = nil
+	pcall(function()
+		if type(player.GetJoinData) == "function" then
+			local joinData = player:GetJoinData()
+			if type(joinData) == "table" and type(joinData.TeleportData) == "table" then
+				local mode = joinData.TeleportData.mode
+				if mode == "Solo" or mode == "Multiplayer" then
+					teleportMode = "Game"
+				elseif mode == "MultiplayerLobby" or mode == "Lobby" then
+					teleportMode = "Lobby"
+				end
+			end
+		end
+	end)
+	return teleportMode
+end
+
+local function getMenuBootLoader(): any
+	local ok, mod = pcall(function()
+		return require(ReplicatedFirst.Menu:WaitForChild("MenuBootLoader", 5))
+	end)
+	if ok and type(mod) == "table" then
+		return mod
+	end
 	return nil
+end
+
+-- Switches an existing BootLoader overlay to the blue arrival variant and
+-- keeps it visible through fireVoyage()/gameplay startup. If the boot loader
+-- already faded (timeout / direct Studio entry), shows a blue overlay that
+-- runs the gameplay arrival gate so the splash still covers world loading.
+local function activateGameArrivalLoading()
+	local bl = getMenuBootLoader()
+	if bl == nil then
+		return
+	end
+	local switched = false
+	if type(bl.enterArrivalMode) == "function" then
+		local okCall, result = pcall(bl.enterArrivalMode, "Game")
+		switched = okCall and result == true
+	end
+	if not switched and type(bl.setVariant) == "function" then
+		pcall(bl.setVariant, "blue")
+	end
+	if type(bl.ensureGameArrivalGate) == "function" then
+		pcall(bl.ensureGameArrivalGate, {
+			message = "Sailing to your server…",
+			routeText = "PREPARING THE VOYAGE",
+			assets = IMAGES,
+		})
+		return
+	end
+	local active = false
+	if type(bl.isActive) == "function" then
+		local okActive, isActive = pcall(bl.isActive)
+		active = okActive and isActive == true
+	end
+	if not active and type(bl.showBlueOverlay) == "function" then
+		pcall(bl.showBlueOverlay, {
+			message = "Sailing to your server…",
+			routeText = "PREPARING THE VOYAGE",
+			gateGameplay = true,
+			gateReason = "gameplay-arrival",
+			assets = IMAGES,
+		})
+	end
+end
+
+local function activateLobbyLoading()
+	local bl = getMenuBootLoader()
+	if bl == nil then
+		return
+	end
+	if type(bl.enterArrivalMode) == "function" then
+		local okCall, result = pcall(bl.enterArrivalMode, "Lobby")
+		if okCall and result == true then
+			return
+		end
+	end
+	if type(bl.setVariant) == "function" then
+		pcall(bl.setVariant, "blue")
+	end
 end
 
 local function applySettings(settings, key)
@@ -546,6 +634,30 @@ local function reveal()
 	if revealed or voyaging then
 		return
 	end
+	-- Title branch must never reveal ahead of the loader's strict content gate.
+	do
+		local bl = getMenuBootLoader()
+		if bl ~= nil and type(bl.isGateReady) == "function" and type(bl.isActive) == "function" then
+			local okActive, active = pcall(bl.isActive)
+			if okActive and active == true then
+				local gateStart = os.clock()
+				while os.clock() - gateStart < 120 do
+					if revealed or voyaging then
+						return
+					end
+					local okReady, ready = pcall(bl.isGateReady)
+					if okReady and ready == true then
+						break
+					end
+					local okStill, stillActive = pcall(bl.isActive)
+					if not okStill or stillActive ~= true then
+						break
+					end
+					task.wait(0.1)
+				end
+			end
+		end
+	end
 	revealed = true
 	setStage("reveal")
 	local reduced = menu ~= nil and menu:isReducedMotion() or false
@@ -652,8 +764,24 @@ if menu ~= nil then
 			updateBoardPlacement()
 		end
 	end)
-	-- Safety fallback if the boot loader timed out / signal was missed.
-	task.delay(14, function()
+	-- Safety fallback if the boot loader timed out / signal was missed. It must
+	-- not bypass the loader content gate: wait until the gate is ready (or the
+	-- boot loader is gone) before revealing.
+	task.spawn(function()
+		for _ = 1, 1500 do
+			if revealed or voyaging then
+				return
+			end
+			local bl = getMenuBootLoader()
+			if bl == nil or type(bl.isGateReady) ~= "function" then
+				break
+			end
+			local okReady, ready = pcall(bl.isGateReady)
+			if okReady and ready == true then
+				break
+			end
+			task.wait(0.1)
+		end
 		if not revealed and not voyaging then
 			reveal()
 		end
@@ -670,19 +798,21 @@ local function handleVoyageMode(mode: string?)
 		return
 	end
 	if mode == "Game" then
-		pcall(function()
-			local bl = require(ReplicatedFirst.Menu:WaitForChild("MenuBootLoader", 2))
-			if type(bl) == "table" and type(bl.destroy) == "function" then
-				bl.destroy()
-			end
-		end)
+		-- Keep the blue loading overlay up through fireVoyage()/gameplay startup;
+		-- the BootLoader's arrival gate fades it once world roots + ocean/weather
+		-- telemetry + Sky/Atmosphere are ready (never destroy it early here).
+		activateGameArrivalLoading()
 		fireVoyage()
-	elseif mode == "Lobby" and revealed and menu ~= nil then
-		pcall(function()
-			menu:showMenu({ revealOptions = false })
-			menu:openVoyageCrewRoom()
-		end)
-		setStage("lobby")
+	elseif mode == "Lobby" then
+		if not revealed then
+			activateLobbyLoading()
+		elseif menu ~= nil then
+			pcall(function()
+				menu:showMenu({ revealOptions = false })
+				menu:openVoyageCrewRoom()
+			end)
+			setStage("lobby")
+		end
 	end
 end
 
@@ -693,18 +823,16 @@ pcall(function()
 	Workspace:GetAttributeChangedSignal("VoyageRuntimeMode"):Connect(function()
 		handleVoyageMode(getVoyageMode())
 	end)
+	Workspace:GetAttributeChangedSignal("VoyageMode"):Connect(function()
+		handleVoyageMode(getVoyageMode())
+	end)
 end)
 
 if getVoyageMode() == "Game" then
 	-- Game place (Solo / Multiplayer reserved server): no title, straight to gameplay.
-	-- Dismiss the loading overlay immediately so it does not linger waiting for a
-	-- MainMenuVisible signal that never arrives in Game mode.
-	pcall(function()
-		local bl = require(ReplicatedFirst.Menu:WaitForChild("MenuBootLoader", 5))
-		if type(bl) == "table" and type(bl.destroy) == "function" then
-			bl.destroy()
-		end
-	end)
+	-- Switch the boot overlay to the blue variant and let its arrival gate keep it
+	-- visible until gameplay systems are ready, then fade.
+	activateGameArrivalLoading()
 	pcall(function()
 		fireVoyage()
 	end)
@@ -712,17 +840,16 @@ if getVoyageMode() == "Game" then
 	-- to the runtime-mode attribute/player attribute changes once.
 	task.defer(function()
 		if not voyaging then
-			pcall(function()
-				local bl = require(ReplicatedFirst.Menu:WaitForChild("MenuBootLoader", 2))
-				if type(bl) == "table" and type(bl.destroy) == "function" then
-					bl.destroy()
-				end
-			end)
+			activateGameArrivalLoading()
 			pcall(function()
 				fireVoyage()
 			end)
 		end
 	end)
+elseif getVoyageMode() == "Lobby" then
+	-- Lobby arrival: blue loading gate through the menu-scene content gate; reveal
+	-- opens the Crew Lobby page once MenuSceneReady fires.
+	activateLobbyLoading()
 end
 
 -- Expose minimal handles for QA/automation (e.g., firing Begin Voyage).

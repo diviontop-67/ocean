@@ -338,15 +338,17 @@ local MenuSceneConfig = {
 			CFrame = SHIP_CF,
 			LanternLocal = SHIP_LANTERN_LOCAL,
 		},
-		-- User-supplied shipreplacement.glb (ReplicatedStorage.MenuShipModel) for
-		-- the title harbor; model bottom sits well below WATER_TOP_Y so its
-		-- circular display podium stays submerged under the waves.
+		-- New wooden Tripo sailing ship (ReplicatedStorage.MenuShipModel, 56-stud
+		-- source scaled to 0.78 for the title harbor; visual bow is +Z on the
+		-- Roblox mesh, so yaw 55 gives the same three-quarter stern/starboard
+		-- turn-away view as the previous ship. CenterLocal.Y puts the hull
+		-- waterline on WATER_TOP_Y; controller adds live wave heave/tilt.
 		ShipModel = {
 			ModelName = "MenuShipModel",
-			Scale = 34.0,
-			YawDegrees = SHIP_YAW_DEGREES + 90 + 45,
-			CenterLocal = Vector3.new(SHIP_CENTER_LOCAL.X - 3.0, 7.4, SHIP_CENTER_LOCAL.Z),
-			TintColor = Color3.fromRGB(198, 204, 214),
+			Scale = 0.78,
+			YawDegrees = 55.0,
+			CenterLocal = Vector3.new(-31.0, 8.38, 23.0),
+			TintColor = Color3.fromRGB(255, 255, 255),
 		},
 		Pier = {
 			ModelName = PIER_MODEL_NAME,
@@ -368,7 +370,8 @@ local MenuSceneConfig = {
 			CenterLocal = PIER2_CENTER_LOCAL,
 			LanternLocal = PIER2_LANTERN_LOCAL,
 			TintColor = Color3.fromRGB(145, 120, 98),
-			LightBrightness = 1.1,
+			LightColor = Color3.fromRGB(255, 214, 172),
+			LightBrightness = 0.95,
 			LightRange = 22,
 		},
 		Hut = {
@@ -377,7 +380,9 @@ local MenuSceneConfig = {
 			Scale = HUT_SCALE,
 			YawDegrees = HUT_YAW_DEGREES,
 			CenterLocal = HUT_CENTER_LOCAL,
-			TintColor = Color3.fromRGB(220, 202, 182),
+			-- Cool-neutral multiply knocks back the Tripo hut's intense orange
+			-- roof/wall tones while keeping the warm pier lantern readable.
+			TintColor = Color3.fromRGB(190, 199, 210),
 		},
 		KeyLantern = {
 			PositionLocal = KEY_LANTERN_LOCAL,

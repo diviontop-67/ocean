@@ -1,0 +1,57 @@
+{
+  "note": "Final Tripo trader ship (finalship.zip) processed locally: 180-degree yaw so bow is -Z, Y-up, centered bbox, normalized to 56 studs length (18.63 beam x 29.74 height). Uploaded as Roblox Model asset; the uploaded model carries importer-generated embedded PBR textures. Used in Workspace.ShipVisualModel (gameplay rig via ShipAssemblySetup.attachVisualModel) and ReplicatedStorage.MenuShipModel (title harbor ship, 56-stud title length, wave-riding anchored pose). On-water custom re-texture pass pending/recorded below.",
+  "source": "finalship.zip",
+  "sourceFbx": "assets/models/_build_finalship/source/tripo_convert_78dc8410-ea52-48fe-93b3-ee0b51ad2c3c.fbx",
+  "sourceTouched": false,
+  "model": {
+    "assetId": 78343920920571,
+    "displayName": "TempestTide_Ship_Final_A",
+    "assetType": "Model",
+    "state": "Active",
+    "moderationState": "Approved",
+    "meshId": 92090015267196,
+    "size": [18.6302, 29.7372, 56.0],
+    "triangles": 16118,
+    "vertices": 8811,
+    "front": "-Z",
+    "up": "+Y",
+    "pivot": "centre",
+    "lods": {
+      "Ship_Final_A_LOD1": {
+        "file": "assets/models/finalship/Ship_Final_A_LOD1.glb",
+        "triangles": 6442,
+        "uploaded": false
+      }
+    },
+    "placePath": "Workspace.ShipVisualModel (+ ReplicatedStorage.MenuShipModel clone)"
+  },
+  "embeddedTextures": {
+    "color": 92235422773452,
+    "normal": 138076277640669,
+    "roughness": 118994868699510,
+    "metalness": 81995690787570
+  },
+  "separateTextureUploads": {
+    "baseColor": 127315554526760,
+    "normal": 106802475471733,
+    "roughness": 109884535519610,
+    "metallic": 131421951462975,
+    "note": "Raw Tripo-derived maps uploaded separately; superseded by custom clean re-texture pass (see files/custom fields below when wiring)."
+  },
+  "gameplayFitOverrides": {
+    "AttachYawDegrees": 0,
+    "AttachDeckY": -0.85,
+    "AttachProbePlaneY": -7.0,
+    "AttachWaterlineLocalY": -4.5,
+    "AttachDraft": 3.5
+  },
+  "titleFit": {
+    "ModelName": "MenuShipModel",
+    "Scale": 1.0,
+    "YawDegrees": 235.0,
+    "CenterLocal": [-30.0, 8.74, 24.0],
+    "TintColor": [255, 255, 255],
+    "waveRide": "Anchored XZ at CenterLocal.X/Z; heaves with summed title wave height and tilts (damped 0.8, max 12 deg) to the local water-plane normal in MenuSceneController.applyShipRide."
+  },
+  "manifest": "assets/models/finalship/ship_final_manifest.json"
+}

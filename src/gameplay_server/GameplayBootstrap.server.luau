@@ -85,6 +85,7 @@ local RefitCatalog = shared("RefitCatalog")
 local RefitRules = shared("RefitRules")
 local SalvageLootTables = shared("SalvageLootTables")
 local HungerRules = shared("HungerRules")
+local CookingRules = shared("CookingRules")
 local ProgressionConfig = shared("ProgressionConfig")
 local ProfileSchema = shared("ProfileSchema")
 local SettlementRules = shared("SettlementRules")
@@ -125,6 +126,7 @@ for _, name in ipairs({
 end
 local fishingCaughtEvent = ServiceUtil.ensureBindableEvent(GameplayEvents, "FishingCaught")
 local profileChangedEvent = ServiceUtil.ensureBindableEvent(GameplayEvents, "ProfileChanged")
+ServiceUtil.ensureBindableEvent(GameplayEvents, "GameplayAudioRequest")
 
 -- Context ---------------------------------------------------------------------
 local ctx: any = {
@@ -136,6 +138,7 @@ local ctx: any = {
 	RefitRules = RefitRules,
 	SalvageLootTables = SalvageLootTables,
 	HungerRules = HungerRules,
+	CookingRules = CookingRules,
 	ProgressionConfig = ProgressionConfig,
 	ProfileSchema = ProfileSchema,
 	SettlementRules = SettlementRules,
@@ -248,6 +251,9 @@ local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
 		if nextPhase == "ActiveVoyage" and previousPhase ~= "MonsterEncounter" then
 			local sessionId = selfCtx ~= nil and selfCtx.SessionId or nil
 			local seed = selfCtx ~= nil and selfCtx.Seed or 1
+			if ctx.Cooking ~= nil then
+				ctx.Cooking:CancelForVoyageEnd()
+			end
 			if ctx.Hunger ~= nil then
 				ctx.Hunger:ResetForVoyage()
 			end
@@ -288,6 +294,7 @@ local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
 					ctx.Analytics.LogFunnel(p, "ClearedTunnel")
 				end
 			end
+			pcall(ctx.AudioEvent, "Voyage.DepartureCleared")
 			if cleanupRegistry ~= nil and type(sessionId) == "string" then
 				local function registerCleanup(key: string, callback: () -> ())
 					cleanupRegistry:Register(sessionId, key, function()
@@ -312,14 +319,14 @@ local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
 						ctx.Salvage:ResetSession(nil)
 					end
 				end)
-				registerCleanup("Inventory", function()
-					if ctx.Inventory ~= nil then
-						ctx.Inventory:ClearAll()
-					end
-				end)
 				registerCleanup("Cooking", function()
+					-- Settle the cooker before inventory is wiped so a finished fish
+					-- is granted once and an unfinished raw fish is returned first.
 					if ctx.Cooking ~= nil then
 						ctx.Cooking:CancelForVoyageEnd()
+					end
+					if ctx.Inventory ~= nil then
+						ctx.Inventory:ClearAll()
 					end
 				end)
 				registerCleanup("Cargo", function()
@@ -345,6 +352,11 @@ local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
 			if ctx.Events ~= nil then
 				ctx.Events:CleanupAll()
 			end
+		end
+		-- Returning to the tunnel immediately precedes settlement summaries
+		-- (FishCooked), so settle the cooker before they are built.
+		if nextPhase == "ReturningToTunnel" and ctx.Cooking ~= nil then
+			ctx.Cooking:CancelForVoyageEnd()
 		end
 	end,
 	onPlayerAccepted = function(player: Player, voyageCtx: any)
@@ -436,6 +448,11 @@ ctx.Monsters = MonsterEncounterServiceModule and MonsterEncounterServiceModule.n
 ctx.Settlement = VoyageSettlementServiceModule and VoyageSettlementServiceModule.new(ctx) or nil
 
 ctx.onShipLost = function(reason: string?)
+	if ctx.Cooking ~= nil then
+		pcall(function()
+			ctx.Cooking:CancelForVoyageEnd()
+		end)
+	end
 	if ctx.Settlement ~= nil then
 		pcall(function()
 			ctx.Settlement:HandleShipLost(reason)
@@ -454,6 +471,14 @@ ctx.AudioEvent = function(eventName: string)
 			remotes.GameplayAudioEvent:FireAllClients(eventName)
 		end)
 	end
+end
+local gameplayAudioRequest = GameplayEvents:FindFirstChild("GameplayAudioRequest")
+if gameplayAudioRequest ~= nil and gameplayAudioRequest:IsA("BindableEvent") then
+	gameplayAudioRequest.Event:Connect(function(eventName)
+		if type(eventName) == "string" and #eventName >= 1 and #eventName <= 64 then
+			pcall(ctx.AudioEvent, eventName)
+		end
+	end)
 end
 ctx.MonsterProxyFolder = nil
 
@@ -985,6 +1010,15 @@ qaHook.Event:Connect(function(action, payload)
 				tostring(state.Phase), tostring(state.SessionId), tostring(state.MonsterActive), tostring(state.MonsterOutcome),
 				tostring(state.Anchor), tostring(state.ShipPos), tostring(state.Cargo and state.Cargo.UsedUnits)
 			))
+			if ctx.Cooking ~= nil then
+				local cookingSnapshot = ctx.Cooking:GetSnapshot()
+				setQA("QA_CookingState", string.format(
+					"state=%s cookId=%s owner=%s finishAt=%s revision=%s",
+					tostring(cookingSnapshot.State), tostring(cookingSnapshot.CookId),
+					tostring(cookingSnapshot.CookOwner), tostring(cookingSnapshot.FinishAt),
+					tostring(cookingSnapshot.Revision)
+				))
+			end
 		end
 	end)
 	if not ok then

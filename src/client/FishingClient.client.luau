@@ -667,7 +667,7 @@ end)
 -- ---------------------------------------------------------------------------
 -- Touch controls
 -- ---------------------------------------------------------------------------
-local touchEnabled = UserInputService.TouchEnabled
+local touchEnabled = UserInputService.TouchEnabled or Workspace:GetAttribute("FishingForceTouch") == true
 local touchRoot = new("Frame", {
 	Name = "TouchControls",
 	AnchorPoint = Vector2.new(1, 1),
@@ -1770,23 +1770,43 @@ local function updateScale()
 	local viewport = Workspace.CurrentCamera and Workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
 	local portrait = viewport.Y > viewport.X * 1.15
 	local compact = viewport.X < 820 or viewport.Y < 500 or portrait
+	local narrow = viewport.X < 620
 	local s = clamp((viewport.X - 24) / 380, 0.62, 1)
 	panelScale.Scale = clamp(s, 0.82, 1)
 	catchScale.Scale = 1
 	idleHintScale.Scale = clamp(s, 0.78, 1)
 	touchScale.Scale = clamp(s, 0.72, 1)
-	creelButtonScale.Scale = clamp(s, 0.85, 1)
-	creelScale.Scale = clamp(s, 0.84, 1)
+	creelButtonScale.Scale = clamp(s, 0.78, 1)
+	creelScale.Scale = clamp(s, 0.78, 1)
 	toastScale.Scale = clamp(s, 0.78, 1)
+	toast.Size = UDim2.new(0, math.min(340, math.max(220, viewport.X - 24)), 0, 42)
+	-- Keep the fishing toast clear of the top status strip and the CHART /
+	-- CREW PING buttons on narrow portrait/tablet layouts.
+	if portrait then
+		toast.Position = UDim2.new(0.5, 0, 0, 142)
+		toastScale.Scale = clamp((viewport.X - 24) / 420, 0.74, 1)
+	elseif viewport.X < 950 then
+		toast.Position = UDim2.new(0.5, 0, 0, 86)
+		toastScale.Scale = clamp((viewport.X - 500) / 420, 0.68, 1)
+	else
+		toast.Position = UDim2.new(0.5, 0, 0, 86)
+		toastScale.Scale = clamp((viewport.X - 24) / 420, 0.74, 1)
+	end
 	-- Responsive positions/sizes: fight panel sits above the compact ship HUD.
 	if compact then
 		panel.Size = UDim2.new(0, math.min(320, math.max(268, viewport.X - 40)), 0, 196)
-		panel.Position = UDim2.new(0.5, 0, 1, -78)
+		panel.Position = if touchEnabled and (portrait or narrow)
+			then UDim2.new(0.5, 0, 1, -190)
+			else UDim2.new(0.5, 0, 1, -78)
 		catchCard.Size = UDim2.new(0, math.min(300, math.max(260, viewport.X - 44)), 0, 164)
 		creelButton.Position = UDim2.new(0, 10, 0, 10)
-		creelPanel.Position = UDim2.new(0, 10, 0, 46)
-		creelPanel.Size = UDim2.new(0, math.min(280, math.max(250, viewport.X - 28)), 0, math.min(280, math.max(220, viewport.Y - 96)))
-		idleHint.Position = UDim2.new(0, 10, 1, -70)
+		-- On narrow portrait, clear the top-right status strip and CHART/CREW
+		-- buttons (y 12..134) so the journal never covers them.
+		creelPanel.Position = if narrow then UDim2.new(0, 10, 0, 142) else UDim2.new(0, 10, 0, 46)
+		creelPanel.Size = UDim2.new(0, math.min(280, math.max(230, viewport.X - 28)), 0, math.min(280, math.max(200, viewport.Y - 160)))
+		idleHint.Position = if touchEnabled and (portrait or narrow)
+			then UDim2.new(0, 10, 1, -184)
+			else UDim2.new(0, 10, 1, -70)
 		idleHint.Size = UDim2.new(0, math.min(230, math.max(190, viewport.X - 28)), 0, 32)
 	else
 		panel.Size = UDim2.new(0, 340, 0, 206)

@@ -1,0 +1,184 @@
+{
+  "logicalKey": "Ship_Final_A",
+  "source": "finalship.zip",
+  "sourceFbx": "assets/models/_build_finalship/source/tripo_convert_78dc8410-ea52-48fe-93b3-ee0b51ad2c3c.fbx",
+  "sourceTouched": false,
+  "front": "-Z",
+  "up": "+Y",
+  "pivot": "centre",
+  "units": "studs",
+  "targetLengthStuds": 56.0,
+  "hero": {
+    "triangles": 16118,
+    "vertices": 8811,
+    "bbox_min_gltf": [
+      -9.3151,
+      -14.8686,
+      -28.0
+    ],
+    "bbox_max_gltf": [
+      9.3151,
+      14.8686,
+      28.0
+    ],
+    "dimensions_gltf": [
+      18.6302,
+      29.7372,
+      56.0
+    ],
+    "file": "assets/models/finalship/Ship_Final_A.glb",
+    "glbBytes": 1213684,
+    "sha256": "c91225d079a9fa06fd16924d7e7dd9be9a1e6bd0aa3d3ee32bc48be752c4b07a"
+  },
+  "lods": {
+    "0": "Ship_Final_A.glb",
+    "1": "Ship_Final_A_LOD1.glb"
+  },
+  "variants": {
+    "Ship_Final_A": {
+      "triangles": 16118,
+      "vertices": 8811,
+      "bbox_min_gltf": [
+        -9.3151,
+        -14.8686,
+        -28.0
+      ],
+      "bbox_max_gltf": [
+        9.3151,
+        14.8686,
+        28.0
+      ],
+      "dimensions_gltf": [
+        18.6302,
+        29.7372,
+        56.0
+      ],
+      "file": "assets/models/finalship/Ship_Final_A.glb",
+      "glbBytes": 1213684,
+      "sha256": "c91225d079a9fa06fd16924d7e7dd9be9a1e6bd0aa3d3ee32bc48be752c4b07a"
+    },
+    "Ship_Final_A_LOD1": {
+      "triangles": 6442,
+      "vertices": 3748,
+      "bbox_min_gltf": [
+        -9.3202,
+        -14.8517,
+        -28.0
+      ],
+      "bbox_max_gltf": [
+        9.3209,
+        14.8687,
+        28.0
+      ],
+      "dimensions_gltf": [
+        18.6411,
+        29.7204,
+        56.0
+      ],
+      "file": "assets/models/finalship/Ship_Final_A_LOD1.glb",
+      "glbBytes": 523300,
+      "sha256": "9860287444b4640377b1a01e429bf3e73e79daf8b47bd2f1f3df25f9e01c89bb"
+    }
+  },
+  "textures": {
+    "basecolor": {
+      "1024": "assets/models/finalship/textures/finalship_basecolor_1024.jpg",
+      "512": "assets/models/finalship/textures/finalship_basecolor_512.jpg"
+    },
+    "normal": {
+      "1024": "assets/models/finalship/textures/finalship_normal_1024.jpg",
+      "512": "assets/models/finalship/textures/finalship_normal_512.jpg"
+    },
+    "roughness": {
+      "1024": "assets/models/finalship/textures/finalship_roughness_1024.jpg",
+      "512": "assets/models/finalship/textures/finalship_roughness_512.jpg"
+    },
+    "metallic": {
+      "1024": "assets/models/finalship/textures/finalship_metallic_1024.jpg",
+      "512": "assets/models/finalship/textures/finalship_metallic_512.jpg"
+    },
+    "orm": {
+      "1024": "assets/models/finalship/textures/finalship_orm_1024.jpg",
+      "512": "assets/models/finalship/textures/finalship_orm_512.jpg"
+    }
+  },
+  "attachMetadata": {
+    "AttachYawDegrees": 0,
+    "AttachDeckY": -0.85,
+    "AttachProbePlaneY": -7.0,
+    "AttachWaterlineLocalY": -4.5,
+    "AttachDraft": 3.5,
+    "rootLocalYAboveBottom": 7.434,
+    "gameplayLengthStuds": 56.0,
+    "gameplayBeamStuds": 18.6302,
+    "gameplayHeightStuds": 29.7372,
+    "titleScaleFor34Studs": 0.60714,
+    "note": "Bow = -Z, up = +Y, bbox centred. DeckY aligns with main deck (~22% height); waterline/probe chosen for ~3 stud draft and ~3.7 stud freeboard."
+  },
+  "recommended": {
+    "titleMenuShipModel": {
+      "Scale": 0.60714,
+      "baseTint": [
+        232,
+        236,
+        244
+      ]
+    },
+    "gameplayShipVisualModel": {
+      "size": [
+        18.6302,
+        29.7372,
+        56.0
+      ],
+      "attributes": {
+        "AttachYawDegrees": 0,
+        "AttachDeckY": -0.85,
+        "AttachProbePlaneY": -7.0,
+        "AttachWaterlineLocalY": -4.5,
+        "AttachDraft": 3.5
+      }
+    }
+  },
+  "uploads": {
+    "uploadedAt": "2026-12-24",
+    "creatorUserId": "2891065471",
+    "model": {
+      "assetId": 78343920920571,
+      "displayName": "TempestTide_Ship_Final_A",
+      "assetType": "Model",
+      "state": "Active",
+      "moderationState": "Approved",
+      "meshId": 92090015267196
+    },
+    "embeddedTextures": {
+      "color": 92235422773452,
+      "normal": 138076277640669,
+      "roughness": 118994868699510,
+      "metalness": 81995690787570
+    },
+    "separateTextureUploads": {
+      "basecolor_1024": 127315554526760,
+      "normal_1024": 106802475471733,
+      "roughness_512": 109884535519610,
+      "metallic_512": 131421951462975,
+      "note": "Uploaded as backups/re-use; the uploaded Model's importer-generated SurfaceAppearance maps (embeddedTextures) are wired in Studio."
+    },
+    "placeTemplates": {
+      "Workspace.ShipVisualModel": {
+        "size": [18.6302, 29.7372, 56.0],
+        "cframePosition": [27.8, 3008.0, 16.0],
+        "attributes": {
+          "AttachYawDegrees": 0,
+          "AttachDeckY": -0.85,
+          "AttachProbePlaneY": -7.0,
+          "AttachWaterlineLocalY": -4.5,
+          "AttachDraft": 3.5
+        }
+      },
+      "ReplicatedStorage.MenuShipModel": {
+        "size": [18.6302, 29.7372, 56.0],
+        "sourceAssetId": 78343920920571
+      }
+    }
+  }
+}

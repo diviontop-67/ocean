@@ -44,6 +44,8 @@ return table.freeze({
 	InventoryUpdate = "InventoryUpdate",
 	CookingState = "CookingState",
 	RequestCookFish = "RequestCookFish",
+	RequestClaimCookedFish = "RequestClaimCookedFish",
+	RequestCookingState = "RequestCookingState",
 	RequestEatFish = "RequestEatFish",
 	EatResult = "EatResult",
 

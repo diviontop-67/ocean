@@ -54,6 +54,7 @@ local DEFAULT_ZONE_SPECIES = {
 	ShallowKelp = { "Herring", "Mackerel" },
 	RockyShelf = { "Cod", "Mackerel", "Herring" },
 	DeepWreck = { "Ling", "Angler", "Cod" },
+	LanternReef = { "ReefFish", "Koi", "LongBass", "LargemouthBass", "Herring", "Mackerel" },
 }
 
 local DEFAULT_ZONES = {
@@ -89,6 +90,17 @@ local DEFAULT_ZONES = {
 		surfaceY = 0,
 		floorY = -150,
 		species = { "Ling", "Angler", "Cod" },
+	},
+	{
+		id = "LanternReef",
+		name = "LanternReef",
+		center = Vector3.new(-100, 0, 150),
+		radius = 34,
+		depthMin = 3,
+		depthMax = 12,
+		surfaceY = 0,
+		floorY = -8,
+		species = { "ReefFish", "Koi", "LongBass", "LargemouthBass", "Herring", "Mackerel" },
 	},
 }
 

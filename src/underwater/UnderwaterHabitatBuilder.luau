@@ -91,6 +91,17 @@ end
 local function zoneAssetKeys(zone, category)
 	local keys = zone.AssetKeys and zone.AssetKeys[category]
 	if type(keys) == "table" and #keys > 0 then
+		if category == "Coral" and zone.HeroCoralKey ~= nil then
+			local filtered = {}
+			for _, key in ipairs(keys) do
+				if key ~= zone.HeroCoralKey then
+					table.insert(filtered, key)
+				end
+			end
+			if #filtered > 0 then
+				return filtered
+			end
+		end
 		return keys
 	end
 	return fallbackKeys(category)
@@ -203,7 +214,7 @@ function UnderwaterHabitatBuilder.computeLayout(opts)
 			local centers = {}
 			local maxRadius = math.max(1, zone.Radius - 4)
 			local minSpacing = zone.MinSpacing or 6
-			local proxyBudget = 2
+			local proxyBudget = if zone.NoCollisionProxies == true then 0 else 2
 			local clusterId = 0
 
 			for _, job in ipairs(jobs) do
@@ -305,6 +316,62 @@ function UnderwaterHabitatBuilder.computeLayout(opts)
 				layout.Counts.Clusters += 1
 			end
 
+			-- Lantern Reef showcase formations: promote a bounded number of
+			-- coral clusters (closest to reef center) to the imported hero reef
+			-- model so the detailed formation count stays within quality budgets.
+			if zone.HeroCoralKey ~= nil then
+				local heroLimit = 0
+				if type(zone.HeroCoralBudget) == "table" then
+					heroLimit = tonumber(zone.HeroCoralBudget[tier]) or 0
+				elseif type(zone.HeroCoralBudget) == "number" then
+					heroLimit = zone.HeroCoralBudget
+				end
+				if heroLimit > 0 then
+					local coralProps = {}
+					for _, prop in ipairs(zoneLayout.Props) do
+						if prop.Kind == "Coral" then
+							table.insert(coralProps, prop)
+						end
+					end
+					table.sort(coralProps, function(a, b)
+						local dax = a.CenterX - zone.Center.X
+						local daz = a.CenterZ - zone.Center.Z
+						local dbx = b.CenterX - zone.Center.X
+						local dbz = b.CenterZ - zone.Center.Z
+						local da = dax * dax + daz * daz
+						local db = dbx * dbx + dbz * dbz
+						if math.abs(da - db) > 1e-6 then
+							return da < db
+						end
+						return (a.ClusterId or 0) < (b.ClusterId or 0)
+					end)
+					local clusterById = {}
+					for _, c in ipairs(zoneLayout.Clusters) do
+						clusterById[c.Id] = c
+					end
+					local applied = 0
+					for _, prop in ipairs(coralProps) do
+						if applied >= heroLimit then
+							break
+						end
+						prop.AssetKey = zone.HeroCoralKey
+						prop.IsHeroReef = true
+						if (tonumber(prop.Scale) or 1) < 1.0 then
+							prop.Scale = 1.0
+						end
+						local cluster = clusterById[prop.ClusterId]
+						if cluster ~= nil then
+							cluster.AssetKey = zone.HeroCoralKey
+							cluster.IsHeroReef = true
+							if (tonumber(cluster.Scale) or 1) < 1.0 then
+								cluster.Scale = 1.0
+							end
+						end
+						applied += 1
+					end
+				end
+			end
+
 			-- Deterministic fish spawn spots (server-owned fauna may consume).
 			local fishBudget = budget.Fish or 0
 			local fishRng = newRng((baseSeed % 65521) + zone.PlacementSeed * 3 + zoneIndex * 104729)
@@ -325,11 +392,12 @@ function UnderwaterHabitatBuilder.computeLayout(opts)
 					fz = zone.Center.Z
 				end
 				local species = zone.Species[(i - 1) % #zone.Species + 1]
+				local verticalSpan = math.min(18, math.max(1, (tonumber(placement.Depth) or 20) - 2))
 				table.insert(zoneLayout.FishSpots, {
 					ZoneId = zone.Id,
 					Species = species,
 					X = fx,
-					Y = placement.Y + 4 + fishRng() * 18,
+					Y = placement.Y + 1 + fishRng() * verticalSpan,
 					Z = fz,
 					Radius = 3 + fishRng() * 4,
 				})

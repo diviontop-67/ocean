@@ -55,7 +55,7 @@ function CrewSignalClient.new(gui: Instance, remotes: any, coordinator: any, sha
 	local pingButton = Instance.new("TextButton")
 	pingButton.Name = "CrewSignalButton"
 	pingButton.AnchorPoint = Vector2.new(1, 0)
-	pingButton.Position = UDim2.new(1, -12, 0, 104)
+	pingButton.Position = UDim2.new(1, -12, 0, 140)
 	pingButton.Size = UDim2.new(0, 104, 0, 30)
 	pingButton.BackgroundColor3 = PALETTE.DarkWood
 	pingButton.BackgroundTransparency = 0.08

@@ -1,0 +1,125 @@
+{
+  "generator": "tools/process_woodenship.py",
+  "sourceTouched": false,
+  "ship": {
+    "logicalKey": "WoodenShip_A",
+    "file": "assets/models/woodenship/WoodenShip_A.glb",
+    "source": "woodenshipfr.glb",
+    "sourceTouched": false,
+    "triangles": 17723,
+    "vertices": 13276,
+    "bboxMin": [
+      -9.8075,
+      -18.8901,
+      -28.0
+    ],
+    "bboxMax": [
+      9.8075,
+      18.8901,
+      28.0
+    ],
+    "dimensions": [
+      19.615,
+      37.7802,
+      56.0
+    ],
+    "glbBytes": 1883852,
+    "textures": {
+      "woodenship_basecolor_2048.jpg": {
+        "size": [
+          2048,
+          2048
+        ],
+        "bytes": 938297
+      },
+      "woodenship_orm_1024.jpg": {
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 173650
+      },
+      "woodenship_normal_1024.jpg": {
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 132329
+      }
+    },
+    "front": "-Z",
+    "up": "+Y",
+    "pivot": "centre",
+    "units": "studs",
+    "lengthStuds": 56.0,
+    "attachMetadata": {
+      "AttachYawDegrees": 0,
+      "AttachDeckY": 2.2,
+      "AttachProbePlaneY": -8.6,
+      "AttachWaterlineLocalY": -5.4,
+      "AttachDraft": 3.2,
+      "rootLocalYAboveBottom": 9.444,
+      "waterlineHeightAboveBottomStuds": 4.044,
+      "waterlineBelowCenterStuds": 14.844,
+      "gameplayLengthStuds": 56.0,
+      "gameplayBeamStuds": 19.615,
+      "gameplayHeightStuds": 37.78,
+      "note": "Bow was +Z in source; rotated 180 about Y. Centered bbox pivot. Main deck peak at ~0.31 of height; sterncastle rises to ~0.56 height. Title scale ~0.8 recommended; waterline center offset = 14.844 * scale."
+    }
+  },
+  "rodHolder": {
+    "logicalKey": "FishRodHolder_A",
+    "file": "assets/models/woodenship/FishRodHolder_A.glb",
+    "source": "fishrodholder.glb",
+    "sourceTouched": false,
+    "triangles": 7141,
+    "vertices": 7553,
+    "bboxMin": [
+      -2.5,
+      0.0,
+      -0.7757
+    ],
+    "bboxMax": [
+      2.5,
+      2.498,
+      0.7757
+    ],
+    "dimensions": [
+      5.0,
+      2.498,
+      1.5515
+    ],
+    "glbBytes": 853912,
+    "textures": {
+      "fishrodholder_basecolor_1024.jpg": {
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 218150
+      },
+      "fishrodholder_normal_1024.jpg": {
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 306296
+      }
+    },
+    "front": "-Z",
+    "up": "+Y",
+    "pivot": "base",
+    "units": "studs",
+    "widthStuds": 5.0,
+    "note": "Grounded on min Y=0, centered XZ, scaled x5 (5.0 wide x 2.50 high x 1.55 deep). Wall/deck-mounted wooden rod rack."
+  },
+  "rod": {
+    "logicalKey": "FishingRod_Basic_A",
+    "file": "assets/models/underwater/equipment/FishingRod_Basic_A.glb",
+    "lods": {
+      "0": "assets/models/underwater/equipment/FishingRod_Basic_A.glb",
+      "1": "assets/models/underwater/equipment/FishingRod_Basic_A_LOD1.glb"
+    },
+    "note": "Already processed previously (6.5 studs long, grip pivot, rod extends -Z, arcs +Y, LOD1 available)."
+  }
+}

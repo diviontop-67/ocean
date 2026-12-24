@@ -59,7 +59,7 @@ function NavigationHUD.new(gui: Instance, player: Player, coordinator: any, shar
 	local button = Instance.new("TextButton")
 	button.Name = "ChartButton"
 	button.AnchorPoint = Vector2.new(1, 0)
-	button.Position = UDim2.new(1, -122, 0, 104)
+	button.Position = UDim2.new(1, -122, 0, 140)
 	button.Size = UDim2.new(0, 104, 0, 30)
 	button.BackgroundColor3 = PALETTE.DarkWood
 	button.BackgroundTransparency = 0.08

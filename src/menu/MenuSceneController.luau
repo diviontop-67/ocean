@@ -162,6 +162,71 @@ local function applySwayRest(scene: BuiltScene)
 	end
 end
 
+-- Sample the same summed wave field used by applyWaterWaves at one XZ point:
+-- returns height plus dh/dx and dh/dz slopes (pure vertical wave sum).
+local function sampleWaveAt(wave: any, x: number, z: number, t: number): (number, number, number)
+	local h = 0.0
+	local sx = 0.0
+	local sz = 0.0
+	local kx = wave.kx
+	local kz = wave.kz
+	local omega = wave.omega
+	local amp = wave.amp
+	local phase = wave.phase
+	for i = 1, wave.waveCount do
+		local theta = kx[i] * x + kz[i] * z - omega[i] * t + phase[i]
+		h += amp[i] * math.sin(theta)
+		local slope = amp[i] * math.cos(theta)
+		sx += slope * kx[i]
+		sz += slope * kz[i]
+	end
+	return h, sx, sz
+end
+
+local TITLE_SHIP_TILT_DAMPING = 0.8
+local TITLE_SHIP_MAX_TILT = math.rad(12)
+
+-- The title ship stays anchored at its XZ mooring (no drift or yaw swing) while
+-- its hull heaves with local wave height and pitches/rolls to follow the local
+-- water-plane normal, matching the MenuWaterWaves mesh deformation.
+local function applyShipRide(scene: BuiltScene, t: number)
+	local ride = scene.shipRide
+	if ride == nil then
+		return
+	end
+	local mesh = ride.mesh
+	if mesh == nil or mesh.Parent == nil then
+		return
+	end
+	local wave = scene.water.wave
+	local h = 0.0
+	local rot = CFrame.Angles(0, ride.yawRadians, 0)
+	if wave ~= nil and wave.waveCount > 0 then
+		local sx, sz
+		h, sx, sz = sampleWaveAt(wave, ride.sampleX, ride.sampleZ, t)
+		sx *= TITLE_SHIP_TILT_DAMPING
+		sz *= TITLE_SHIP_TILT_DAMPING
+		local slopeMag = math.sqrt(sx * sx + sz * sz)
+		local maxSlope = math.tan(TITLE_SHIP_MAX_TILT)
+		if slopeMag > maxSlope and slopeMag > 1e-6 then
+			local scale = maxSlope / slopeMag
+			sx *= scale
+			sz *= scale
+		end
+		local normal = Vector3.new(-sx, 1, -sz).Unit
+		local yawCF = CFrame.Angles(0, ride.yawRadians, 0)
+		local forward = yawCF.LookVector
+		local projected = forward - normal * forward:Dot(normal)
+		if projected.Magnitude > 1e-4 then
+			forward = projected.Unit
+		end
+		local right = forward:Cross(normal).Unit
+		rot = CFrame.fromMatrix(Vector3.zero, right, normal, -forward)
+	end
+	local worldPos = scene.origin + Vector3.new(ride.anchorX, ride.anchorY + h, ride.anchorZ)
+	mesh.CFrame = CFrame.new(worldPos) * rot
+end
+
 -- Animated EditableMesh wave field: sum of sinusoidal Gerstner-like waves with analytic
 -- normals and crest-to-trough vertex tint. Mutates the preallocated position/normal/color
 -- tables in place (no new tables) and pushes them to the live EditableMesh.
@@ -345,6 +410,7 @@ function MenuSceneController._applyRestPose(self: MenuSceneController)
 	applySwayRest(scene)
 	resetWaterDrift(scene)
 	applyWaterWaves(scene, 0)
+	applyShipRide(scene, 0)
 	applyCausticScroll(scene, 0)
 end
 
@@ -418,6 +484,9 @@ function MenuSceneController._step(self: MenuSceneController, dt: number)
 		self._waterBucket = bucket
 		applyWaterWaves(scene, t)
 	end
+	-- Ship follows the continuous wave sum every frame so its bob/tilt stays
+	-- smooth even when the EditableMesh refresh runs at 45 Hz.
+	applyShipRide(scene, t)
 	-- Caustic outline lines drift at a slower bucket (12 Hz) for cheap smooth scroll.
 	local cHz = Motion.Water.CausticUpdateHz or 12
 	local cBucket = math.floor(t * cHz)

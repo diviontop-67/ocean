@@ -87,6 +87,9 @@ function POIService:_announce(player: Player, record: any, firstTime: boolean)
 		return
 	end
 	self.Announced[key] = true
+	if firstTime and self.Ctx.AudioEvent ~= nil then
+		pcall(self.Ctx.AudioEvent, "POI.Discovery")
+	end
 	if self.Ctx.Remotes ~= nil and self.Ctx.Remotes.SeaEventNotice ~= nil then
 		pcall(function()
 			self.Ctx.Remotes.SeaEventNotice:FireClient(player, {

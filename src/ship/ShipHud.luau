@@ -190,10 +190,30 @@ function ShipHud.new(player, opts)
 	self.heelDangerDeg = stabilityCfg.HeelDangerDeg or DEFAULT_HEEL_DANGER
 	self.heelRedDeg = stabilityCfg.HeelRedDeg or (self.heelDangerDeg + DEFAULT_HEEL_RED_OFFSET)
 	local hudCfg = (config and config.Hud) or {}
+	local forceMobile = Workspace:GetAttribute("ShipHudForceMobile") == true
+	local forceTouch = Workspace:GetAttribute("ShipHudForceTouch") == true
 	self.mobile = (UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled)
-		or hudCfg.ForceMobileCollapse == true
-	self.showTouchControls = self.mobile or hudCfg.TouchControlsOnHybrid == true
+		or hudCfg.ForceMobileCollapse == true or forceMobile
+	self.showTouchControls = self.mobile or hudCfg.TouchControlsOnHybrid == true or forceTouch
 	return self
+end
+
+-- Stack the touch helm cluster above the compact strip on narrow portrait
+-- viewports so the bottom-center instruments never overlap throttle/rudder.
+function ShipHud:_applyTouchLayout()
+	if self.helmThrottle == nil or self.helmRight == nil then
+		return
+	end
+	local cam = Workspace.CurrentCamera
+	local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
+	local stack = self.mobile and vp.X < 560 and (vp.Y > vp.X * 1.05 or vp.X < 520)
+	if stack then
+		self.helmThrottle.Position = UDim2.new(0, 12, 1, -72)
+		self.helmRight.Position = UDim2.new(1, -12, 1, -72)
+	else
+		self.helmThrottle.Position = UDim2.new(0, 12, 1, -12)
+		self.helmRight.Position = UDim2.new(1, -12, 1, -12)
+	end
 end
 
 function ShipHud:_isReducedMotion()
@@ -636,6 +656,18 @@ function ShipHud:start()
 		local touchConns = self:_buildTouchHelm(gui, font)
 		for _, conn in ipairs(touchConns) do
 			table.insert(conns, conn)
+		end
+		self:_applyTouchLayout()
+		local cam = Workspace.CurrentCamera
+		if cam ~= nil then
+			local okVp, vpConn = pcall(function()
+				return cam:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+					self:_applyTouchLayout()
+				end)
+			end)
+			if okVp and vpConn ~= nil then
+				table.insert(conns, vpConn)
+			end
 		end
 	end
 	table.insert(conns, UserInputService.WindowFocusReleased:Connect(function()

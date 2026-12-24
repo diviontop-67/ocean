@@ -1,10 +1,15 @@
 --!nonstrict
 -- ReplicatedFirst boot loader for the TEMPEST TIDE loading/title experience.
--- Replaces Roblox's default loading screen with the parchment close-up, preloads
--- only essential menu artwork + menu audio, then hands off to the 3D board.
+-- Replaces Roblox's default loading screen with the parchment close-up (menu
+-- place) or the blue-only loading variant (reserved Lobby/Game arrival),
+-- preloads all menu art + template meshes/PBR maps + Lighting/Sky content,
+-- then hands off to the 3D board or the gameplay arrival gate.
 
+local Players = game:GetService("Players")
 local ReplicatedFirst = game:GetService("ReplicatedFirst")
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local player = Players.LocalPlayer
 
 local menuFolder = ReplicatedFirst:WaitForChild("Menu", 30)
 if menuFolder == nil then
@@ -21,33 +26,82 @@ if not okAssets or type(MenuAssets) ~= "table" or not okLoader or type(MenuBootL
 	return
 end
 
--- Preload the user-supplied Tripo title pier/hut/lighthouse meshes + their
--- optimized PBR maps while the loading parchment is visible so the title never
--- flashes untextured MeshParts after the boot overlay fades.
-local bootPreloadList: { any } = {}
-for _, templateName in ipairs({ "MenuPierModel", "MenuHutModel", "MenuShipModel" }) do
-	local template = ReplicatedStorage:FindFirstChild(templateName)
-	if template ~= nil then
-		local mesh = if template:IsA("MeshPart") then template else template:FindFirstChildWhichIsA("MeshPart", true)
-		if mesh ~= nil then
-			table.insert(bootPreloadList, mesh)
+-- Early arrival detection: reserved Solo/Multiplayer Game or MultiplayerLobby
+-- arrival must show the blue-only loading variant (no map/cartography art).
+local function detectArrivalMode(): string?
+	if type(MenuBootLoader.detectArrivalMode) == "function" then
+		local ok, mode = pcall(MenuBootLoader.detectArrivalMode)
+		if ok and (mode == "Game" or mode == "Lobby") then
+			return mode
 		end
 	end
+	local mode: string? = nil
+	pcall(function()
+		if type(player.GetJoinData) == "function" then
+			local joinData = player:GetJoinData()
+			if type(joinData) == "table" and type(joinData.TeleportData) == "table" then
+				local tdMode = joinData.TeleportData.mode
+				if tdMode == "Solo" or tdMode == "Multiplayer" then
+					mode = "Game"
+				elseif tdMode == "MultiplayerLobby" or tdMode == "Lobby" then
+					mode = "Lobby"
+				end
+			end
+		end
+	end)
+	if mode ~= nil then
+		return mode
+	end
+	pcall(function()
+		local wsMode = Workspace:GetAttribute("VoyageRuntimeMode") or Workspace:GetAttribute("VoyageMode")
+		local playerMode = player:GetAttribute("VoyageMode")
+		if wsMode == "Game" or playerMode == "Game" then
+			mode = "Game"
+		elseif wsMode == "Lobby" or playerMode == "Lobby" then
+			mode = "Lobby"
+		end
+	end)
+	return mode
+end
+
+local arrivalMode = detectArrivalMode()
+local variant = if arrivalMode ~= nil then "blue" else "menu"
+local routeText: string? = nil
+if arrivalMode == "Game" then
+	routeText = "PREPARING THE VOYAGE"
+elseif arrivalMode == "Lobby" then
+	routeText = "ENTERING THE CREW LOBBY"
+end
+
+-- Collect the user-supplied Tripo title pier/hut/ship/lighthouse/frame meshes
+-- + their optimized PBR maps (and Lighting/Sky content) so the title never
+-- flashes untextured MeshParts after the boot overlay fades. buildPreloadList
+-- deduplicates these against templates=true / lighting=true.
+local bootPreloadList: { any } = {}
+if type(MenuBootLoader.collectTemplateContent) == "function" then
+	pcall(function()
+		MenuBootLoader.collectTemplateContent(bootPreloadList)
+	end)
+end
+if type(MenuBootLoader.collectLightingContent) == "function" then
+	pcall(function()
+		MenuBootLoader.collectLightingContent(bootPreloadList)
+	end)
 end
 
 -- Audio streams are started by MenuAudio as soon as the loading screen appears;
--- keep the boot preload list to essential images so it cannot stall on audio.
+-- keep the boot preload list to images, meshes, Sky/Lighting content.
 MenuBootLoader.start({
 	assets = MenuAssets.menu or {},
-	imageKeys = {
-		"menu_closeup_bg",
-		"menu_vignette",
-		"menu_logo",
-		"menu_emblem",
-	},
+	-- All MenuAssets.menu images are preloaded (no narrow imageKeys subset).
+	templates = true,
+	lighting = true,
 	preloadList = bootPreloadList,
-		maxWait = 45,
-		preloadTimeout = 6,
-		minDisplayTime = 1.0,
-		overlayBranding = false,
-		})
+	variant = variant,
+	arrivalMode = arrivalMode,
+	routeText = routeText,
+	maxWait = 150,
+	preloadTimeout = 90,
+	minDisplayTime = 1.0,
+	overlayBranding = false,
+})

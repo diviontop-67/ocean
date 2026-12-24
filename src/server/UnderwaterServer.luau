@@ -91,6 +91,18 @@ local FALLBACK_ZONES = {
 		Species = { "Ling", "Anglerfish", "Lobster" },
 		Budgets = { desktop = { Fish = 24 }, mobile = { Fish = 10 } },
 	},
+	{
+		Id = "LanternReef",
+		Name = "Lantern Reef",
+		MinDepth = 3,
+		MaxDepth = 12,
+		TargetDepth = 8,
+		Seed = 864213,
+		Center = { X = -100, Z = 150 },
+		Radius = 34,
+		Species = { "ReefFish", "Koi", "LongBass", "LargemouthBass", "Herring", "Mackerel" },
+		Budgets = { desktop = { Fish = 48 }, mobile = { Fish = 18 } },
+	},
 }
 
 -- Clean previous world / loose habitat model from earlier runs.
@@ -287,6 +299,7 @@ local function buildWorld(opts)
 
 	local Config = opts.Config
 	local Builder = opts.Builder
+	local Manifest = opts.Manifest
 	local zones = if Config ~= nil and type(Config.Zones) == "table" and #Config.Zones > 0 then Config.Zones else FALLBACK_ZONES
 
 	-- Resolve seabed Y for zone folders (matches habitat builder).
@@ -337,6 +350,7 @@ local function buildWorld(opts)
 	local habitatError = nil
 	local habitat = nil
 	local partCount = 0
+	world:SetAttribute("UnderwaterManifestFound", Manifest ~= nil)
 	if Builder ~= nil and type(Builder.build) == "function" then
 		local ok, result = pcall(Builder.build, Workspace, {
 			parent = world,
@@ -346,6 +360,7 @@ local function buildWorld(opts)
 			tier = opts.tier or "desktop",
 			floorY = floorY,
 			meanWaterLevel = meanWater,
+			manifest = Manifest,
 		})
 		if ok and result ~= nil then
 			habitat = result
@@ -390,6 +405,7 @@ end
 task.spawn(function()
 	local Config = requireShared("UnderwaterConfig", 15)
 	local Builder = requireShared("UnderwaterHabitatBuilder", 5)
+	local Manifest = requireShared("UnderwaterAssetManifest", 5)
 	if Config == nil then
 		warn("[UnderwaterServer] UnderwaterConfig missing; using fallback zone metadata")
 	end
@@ -408,6 +424,7 @@ task.spawn(function()
 		worldSeed = worldSeed,
 		Config = Config,
 		Builder = Builder,
+		Manifest = Manifest,
 	})
 	if not ok or world == nil then
 		warn("[UnderwaterServer] buildWorld failed: " .. tostring(world))

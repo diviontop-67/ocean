@@ -44,18 +44,26 @@ local function deepEqual(a, b)
 end
 
 -- 1. Zones, depth bands and classification ----------------------------------
-check(#Config.Zones == 3, "three underwater zones configured (got " .. tostring(#Config.Zones) .. ")")
+check(#Config.Zones == 4, "four underwater zones configured (got " .. tostring(#Config.Zones) .. ")")
 check(Config.ZoneOrder[1] == "ShallowKelp", "zone order 1 = ShallowKelp")
 check(Config.ZoneOrder[2] == "RockyShelf", "zone order 2 = RockyShelf")
 check(Config.ZoneOrder[3] == "DeepWreck", "zone order 3 = DeepWreck")
+check(Config.ZoneOrder[4] == "LanternReef", "zone order 4 = LanternReef")
 
 local shallow = Config.getZone("ShallowKelp")
 local rocky = Config.getZone("RockyShelf")
 local deep = Config.getZone("DeepWreck")
+local reef = Config.getZone("LanternReef")
 check(shallow ~= nil and shallow.MinDepth == 15 and shallow.MaxDepth == 30, "ShallowKelp band 15-30")
 check(rocky ~= nil and rocky.MinDepth == 30 and rocky.MaxDepth == 60, "RockyShelf band 30-60")
 check(deep ~= nil and deep.MinDepth == 60 and deep.MaxDepth >= 100, "DeepWreck band 60-100+")
 check(deep.MaxDepth == math.huge, "DeepWreck band is unbounded above 60")
+check(reef ~= nil and reef.MinDepth == 3 and reef.MaxDepth == 12 and reef.TargetDepth == 8, "LanternReef shallow 3-12 band target 8")
+check(reef ~= nil and reef.HeroCoralKey == "Coral_ReefCluster_A", "LanternReef uses imported coral cluster key")
+check(reef ~= nil and reef.NoCollisionProxies == true, "LanternReef decorative without collision proxies")
+check(reef ~= nil and reef.HeroCoralBudget.desktop == 2 and reef.HeroCoralBudget.mobile == 1, "LanternReef hero formation quality caps")
+check(reef ~= nil and table.find(reef.Species, "ReefFish") ~= nil and table.find(reef.Species, "Koi") ~= nil, "LanternReef includes reef fish species")
+check(reef ~= nil and not Config.isExcluded(reef.Center.X, reef.Center.Z, 0), "LanternReef center outside exclusions")
 
 check(Config.classifyDepth(14.99) == nil, "depth 14.99 above shallow band -> nil")
 check(Config.classifyDepth(15) == "ShallowKelp", "depth 15 -> ShallowKelp")
@@ -122,6 +130,7 @@ check(allKeys.Coral_Branching_A and allKeys.Coral_Fan_A and allKeys.Coral_Mound_
 check(allKeys.Kelp_Cluster_A and allKeys.Kelp_Cluster_B, "kelp logical keys present")
 check(allKeys.Wreck_Timber_A and allKeys.Wreck_Crate_A and allKeys.Wreck_Rope_A, "wreck logical keys present")
 check(allKeys.Fish_Herring_A and allKeys.Fish_Cod_A and allKeys.Fish_Ling_A and allKeys.Fish_Mackerel_A and allKeys.Fish_Anglerfish_A, "fish logical keys present")
+check(allKeys.Coral_ReefCluster_A and allKeys.Fish_ReefFish_A and allKeys.Fish_LongBass_A and allKeys.Fish_LargemouthBass_A and allKeys.Fish_Koi_A, "imported reef/fish logical keys present")
 
 -- Zone centers themselves must avoid tunnel/ship spawn/island.
 for _, zone in ipairs(Config.Zones) do
@@ -214,7 +223,7 @@ check(deepEqual(layoutA, layoutB), "same seed produces identical layout")
 check(layoutA.Seed == 424242 and layoutA.Tier == "desktop", "layout echoes seed/tier")
 check(near(layoutA.FloorY, -150) and layoutA.FloorSource == "fallback", "layout default floorY = -150 fallback")
 check(not deepEqual(layoutA, layoutC), "different seed produces different layout")
-check(#layoutA.Zones == 3, "layout contains all three zones")
+check(#layoutA.Zones == 4, "layout contains all four zones")
 
 local function findFirstPropDiff(a, b)
 	for zi = 1, #a.Zones do

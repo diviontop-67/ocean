@@ -97,15 +97,29 @@ end
 
 -- 2. FishCatalog ----------------------------------------------------------------
 do
-local speciesKeys = { "Herring", "Cod", "Ling", "Mackerel", "Anglerfish" }
+local speciesKeys = { "Herring", "Cod", "Ling", "Mackerel", "Anglerfish", "ReefFish", "LongBass", "LargemouthBass", "Koi" }
 local manifestKeys = {
 	Herring = "Fish_Herring_A",
 	Cod = "Fish_Cod_A",
 	Ling = "Fish_Ling_A",
 	Mackerel = "Fish_Mackerel_A",
 	Anglerfish = "Fish_Anglerfish_A",
+	ReefFish = "Fish_ReefFish_A",
+	LongBass = "Fish_LongBass_A",
+	LargemouthBass = "Fish_LargemouthBass_A",
+	Koi = "Fish_Koi_A",
 }
-local rarities = { Herring = "Common", Mackerel = "Common", Cod = "Uncommon", Ling = "Rare", Anglerfish = "Epic" }
+local rarities = {
+	Herring = "Common",
+	Mackerel = "Common",
+	Cod = "Uncommon",
+	Ling = "Rare",
+	Anglerfish = "Epic",
+	ReefFish = "Common",
+	LongBass = "Uncommon",
+	LargemouthBass = "Uncommon",
+	Koi = "Rare",
+}
 for _, key in ipairs(speciesKeys) do
 	local species = FishCatalog.Get(key)
 	check(species ~= nil, "species exists: " .. key)
@@ -124,7 +138,8 @@ for _, key in ipairs(speciesKeys) do
 		check(FishingConfig.isValidZone(zoneKey), "habitat zone valid: " .. key .. " " .. zoneKey)
 	end
 end
-check(#FishCatalog.GetAll() == 5, "catalog has 5 species")
+check(#FishCatalog.GetAll() == 9, "catalog has 9 species")
+check(#FishCatalog.GetKeys() == 9, "catalog key list matches species count")
 check(FishCatalog.Get("Shark") == nil and FishCatalog.Get(nil) == nil and FishCatalog.Get(42) == nil, "unknown species nil")
 
 check(FishCatalog.zoneForDepth(0) == "ShallowKelp", "zone depth 0")
@@ -154,12 +169,34 @@ approx(bite1, 3.0 + 0.25 * 3.5, 1e-9, "bite delay deterministic")
 check(FishCatalog.rollBiteDelay("Nope", function() return 0 end) == nil, "bite delay unknown nil")
 
 -- eligibility: shallow water never yields deep species, regardless of bait
-local allowedShallow = { Herring = true, Mackerel = true }
+local allowedShallow = { Herring = true, Mackerel = true, ReefFish = true, LongBass = true, LargemouthBass = true }
 local rngShallow = seededRng(7)
 for i = 1, 80 do
 	local species = FishCatalog.selectEligibleSpecies("ShallowKelp", 15, "Squid", rngShallow)
 	check(species ~= nil and allowedShallow[species.Key] == true, "shallow species only " .. tostring(species and species.Key))
 end
+-- Koi is a rare sheltered-shallows catch only in the top few studs.
+local allowedKoiBand = { Herring = true, Mackerel = true, ReefFish = true, LongBass = true, LargemouthBass = true, Koi = true }
+local rngKoi = seededRng(11)
+local sawKoi = false
+for i = 1, 120 do
+	local species = FishCatalog.selectEligibleSpecies("ShallowKelp", 5, "Worm", rngKoi)
+	check(species ~= nil and allowedKoiBand[species.Key] == true, "shallow top-band species only " .. tostring(species and species.Key))
+	if species ~= nil and species.Key == "Koi" then
+		sawKoi = true
+	end
+end
+check(sawKoi, "Koi is catchable in sheltered shallow water")
+check(FishCatalog.speciesWeight("Koi", "ShallowKelp", 12, "Worm") == 0, "Koi not eligible below shallow band")
+check(FishCatalog.speciesWeight("LargemouthBass", "RockyReef", 35, "Worm") == 0, "Largemouth Bass sheltered shallow only")
+local wReef = FishCatalog.speciesWeight("ReefFish", "ShallowKelp", 15, "Worm")
+local wLongBass = FishCatalog.speciesWeight("LongBass", "ShallowKelp", 15, "Worm")
+local wLargemouth = FishCatalog.speciesWeight("LargemouthBass", "ShallowKelp", 15, "Worm")
+check(wReef > 0 and wLongBass > 0 and wLargemouth > 0, "new shallow species eligible")
+check(FishCatalog.speciesWeight("LongBass", "ShallowKelp", 15, "Herring") > FishCatalog.speciesWeight("LongBass", "ShallowKelp", 15, "Squid"), "Long Bass prefers small fish bait")
+check(FishCatalog.speciesWeight("LargemouthBass", "ShallowKelp", 10, "Worm") > FishCatalog.speciesWeight("LargemouthBass", "ShallowKelp", 10, "Squid"), "Largemouth Bass prefers worm")
+check(FishCatalog.rollWeight("LongBass", function() return 0.5 end) == 2.65, "Long Bass weight roll deterministic")
+check(FishCatalog.rollWeight("Koi", function() return 0.9999 end) <= 3.5, "Koi weight within range")
 -- deep wreck 90m: Cod's DepthMax (78) makes Ling/Anglerfish the only eligible
 local zeroRng = function() return 0 end
 local firstDeep = FishCatalog.selectEligibleSpecies("DeepWreck", 90, "Squid", zeroRng)
@@ -209,6 +246,19 @@ check(shoalAngler > baseAngler, "fish shoal boosts rare deep species")
 check(shoalHerring < baseHerring, "fish shoal shifts mix away from common baitfish")
 local speciesWithOpts = FishCatalog.selectEligibleSpecies("DeepWreck", 90, "Squid", zeroRng, { Weather = "Storm", TimeOfDay = "Night" })
 check(speciesWithOpts ~= nil and speciesWithOpts.Key == "Ling", "opts accepted by selector")
+-- Lantern Reef region bonus is applied server-side through opts only.
+local reefCfg = require("../src/gameplay_shared/LanternReefConfig")
+check(reefCfg.IsInReef(reefCfg.CenterX, reefCfg.CenterZ, 0), "reef center inside region")
+check(not reefCfg.IsInReef(reefCfg.CenterX + 50, reefCfg.CenterZ, 0), "reef exterior outside region")
+check(reefCfg.SpeciesMultiplier("Koi") > 1 and reefCfg.SpeciesMultiplier("Cod") == 1, "reef bonus table favors reef species")
+local baseReef = FishCatalog.speciesWeight("ReefFish", "ShallowKelp", 6, "Worm", nil)
+local boostedReef = FishCatalog.speciesWeight("ReefFish", "ShallowKelp", 6, "Worm", { LanternReef = true, ReefSpeciesBonus = reefCfg.FishingBonus })
+local boostedKoi = FishCatalog.speciesWeight("Koi", "ShallowKelp", 6, "Worm", { LanternReef = true, ReefSpeciesBonus = reefCfg.FishingBonus })
+local baseKoi = FishCatalog.speciesWeight("Koi", "ShallowKelp", 6, "Worm", nil)
+check(boostedReef > baseReef and boostedKoi > baseKoi, "Lantern Reef opts boost reef species")
+check(FishCatalog.speciesWeight("ReefFish", "ShallowKelp", 6, "Worm", { LanternReef = true, ReefSpeciesBonus = { ReefFish = 0 / 0 } }) == baseReef, "invalid reef bonus safely ignored")
+local reefRoll = FishCatalog.selectEligibleSpecies("ShallowKelp", 6, "Worm", seededRng(31), { LanternReef = true, ReefSpeciesBonus = reefCfg.FishingBonus })
+check(reefRoll ~= nil and allowedKoiBand[reefRoll.Key] == true, "reef selector returns eligible species")
 -- same seeded rng -> same species sequence
 local seqA = {}
 local seqB = {}

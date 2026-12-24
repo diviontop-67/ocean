@@ -68,6 +68,7 @@
 local ContentProvider = game:GetService("ContentProvider")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
+local ReplicatedFirst = game:GetService("ReplicatedFirst")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TextService = game:GetService("TextService")
@@ -4480,6 +4481,7 @@ function Controller:_clearVoyageBusy(keepStatus: boolean?)
 end
 
 function Controller:_showVoyageError(message: string?)
+	self:_hideTeleportOverlay()
 	local text = if type(message) == "string" and message ~= "" then message else "Voyage service unavailable"
 	self._voyageBusy = nil
 	self:setInputLocked(false)
@@ -4677,6 +4679,153 @@ function Controller:_bindVoyageRemotes(remotes: any): ()
 	end)
 end
 
+-- ---------------------------------------------------------------------------
+-- Manual teleport blue overlay (same blue-only BootScreen variant, above menu)
+-- ---------------------------------------------------------------------------
+
+local function getMenuBootLoader(): any
+	local ok, mod = pcall(function()
+		local folder = ReplicatedFirst:FindFirstChild("Menu")
+		if folder == nil then
+			return nil
+		end
+		local loader = folder:FindFirstChild("MenuBootLoader")
+		if loader == nil or not loader:IsA("ModuleScript") then
+			return nil
+		end
+		return require(loader)
+	end)
+	if ok and type(mod) == "table" then
+		return mod
+	end
+	return nil
+end
+
+local function createTeleportFallbackGui(theme: any, message: string, routeText: string): ScreenGui
+	local palette = theme.Palette
+	local gui = create("ScreenGui", {
+		Name = "BlueTeleportOverlay",
+		ResetOnSpawn = false,
+		DisplayOrder = 1100,
+		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+		IgnoreGuiInset = true,
+		Enabled = true,
+	})
+	pcall(function()
+		gui.ScreenInsets = Enum.ScreenInsets.None
+	end)
+	local backdrop = create("Frame", {
+		Name = "Backdrop",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = palette.DeepTeal,
+		BorderSizePixel = 0,
+	}, gui)
+	create("UIGradient", {
+		Rotation = 118,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, palette.Midnight),
+			ColorSequenceKeypoint.new(0.5, palette.DeepTeal),
+			ColorSequenceKeypoint.new(1, palette.Midnight),
+		}),
+	}, backdrop)
+	local route = create("TextLabel", {
+		Name = "RouteText",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.46),
+		Size = UDim2.new(0.8, 0, 0, 26),
+		BackgroundTransparency = 1,
+		Text = routeText,
+		TextColor3 = palette.LightAntiqueGold,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextYAlignment = Enum.TextYAlignment.Center,
+		ZIndex = 2,
+	}, gui)
+	theme.applyFont(route, 18)
+	local status = create("TextLabel", {
+		Name = "StatusText",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.54),
+		Size = UDim2.new(0.8, 0, 0, 28),
+		BackgroundTransparency = 1,
+		Text = message,
+		TextColor3 = palette.ParchmentHighlight,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextYAlignment = Enum.TextYAlignment.Center,
+		ZIndex = 2,
+	}, gui)
+	theme.applyFont(status, 22)
+	gui.Parent = playerGui
+	return gui
+end
+
+function Controller:_showTeleportOverlay(message: string?, routeText: string?): ()
+	if self._destroyed then
+		return
+	end
+	local msg = if type(message) == "string" and message ~= "" then message else "Sailing to your server…"
+	local route = if type(routeText) == "string" and routeText ~= "" then routeText else "PREPARING THE VOYAGE"
+	self._teleportOverlayActive = true
+	self._teleportOverlayMessage = msg
+	self._teleportOverlayRouteText = route
+	local bl = getMenuBootLoader()
+	if bl ~= nil and type(bl.showBlueOverlay) == "function" then
+		local ok, overlay = pcall(bl.showBlueOverlay, {
+			message = msg,
+			routeText = route,
+			assets = self.assets,
+		})
+		if ok and overlay ~= nil then
+			self._teleportOverlayOwned = false
+			if self._teleportFallbackGui ~= nil then
+				pcall(function()
+					self._teleportFallbackGui:Destroy()
+				end)
+				self._teleportFallbackGui = nil
+			end
+			return
+		end
+	end
+	-- Fallback when MenuBootLoader is unavailable: palette-only blue backdrop.
+	self._teleportOverlayOwned = true
+	if self._teleportFallbackGui ~= nil then
+		pcall(function()
+			self._teleportFallbackGui:Destroy()
+		end)
+		self._teleportFallbackGui = nil
+	end
+	local okGui, gui = pcall(function()
+		return createTeleportFallbackGui(self.Theme, msg, route)
+	end)
+	if okGui and gui ~= nil then
+		self._teleportFallbackGui = gui
+	else
+		self._teleportOverlayActive = false
+	end
+end
+
+function Controller:_hideTeleportOverlay(): ()
+	if self._teleportOverlayActive ~= true then
+		return
+	end
+	self._teleportOverlayActive = false
+	self._teleportOverlayMessage = nil
+	self._teleportOverlayRouteText = nil
+	if self._teleportFallbackGui ~= nil then
+		pcall(function()
+			self._teleportFallbackGui:Destroy()
+		end)
+		self._teleportFallbackGui = nil
+	end
+	local owned = self._teleportOverlayOwned
+	self._teleportOverlayOwned = nil
+	if owned == false then
+		local bl = getMenuBootLoader()
+		if bl ~= nil and type(bl.hideBlueOverlay) == "function" then
+			pcall(bl.hideBlueOverlay)
+		end
+	end
+end
+
 function Controller:_requestLobbyList(fromUser: boolean?): ()
 	local remotes = self:_ensureVoyageRemotes(if fromUser == true then 0.3 else 0)
 	if remotes == nil then
@@ -4701,6 +4850,7 @@ function Controller:_startSoloVoyage(): ()
 		return
 	end
 	self:_setVoyageBusy("PREPARING THE VOYAGE")
+	self:_showTeleportOverlay("Sailing to your server…", "PREPARING THE VOYAGE")
 	local ok = pcall(function()
 		remotes.RequestSoloVoyage:FireServer()
 	end)
@@ -4721,6 +4871,7 @@ function Controller:_createLobbyRequest(): ()
 	local capacity = clamp(math.floor(tonumber(self._createCapacity) or 4), 1, 4)
 	local visibility = if self._createVisibility == "InviteOnly" then "InviteOnly" else "Public"
 	self:_setVoyageBusy("CREATING CREW…")
+	self:_showTeleportOverlay("Sailing to your crew…", "OPENING YOUR CREW LOBBY")
 	local ok = pcall(function()
 		remotes.CreateLobby:FireServer(capacity, visibility)
 	end)
@@ -4739,6 +4890,7 @@ function Controller:_joinLobby(lobbyId: any): ()
 		return
 	end
 	self:_setVoyageBusy("JOINING CREW…")
+	self:_showTeleportOverlay("Sailing to your crew…", "JOINING CREW…")
 	local ok = pcall(function()
 		remotes.JoinLobby:FireServer(lobbyId)
 	end)
@@ -4764,6 +4916,7 @@ function Controller:_leaveLobby(): ()
 		self:_showVoyageError("Voyage service unavailable")
 		return
 	end
+	self:_hideTeleportOverlay()
 	-- If the server teleports back to the menu place this client is torn down;
 	-- in single-place Studio fallback release the lock and return to the list.
 	task.delay(1.6, function()
@@ -4787,6 +4940,7 @@ function Controller:_startCountdownRequest(): ()
 		self:_showVoyageError("Voyage service unavailable")
 		return
 	end
+	self:_showTeleportOverlay("Sailing to your server…", "PREPARING THE VOYAGE")
 	local ok = pcall(function()
 		remotes.StartCountdown:FireServer()
 	end)
@@ -4804,9 +4958,14 @@ function Controller:_cancelCountdownRequest(): ()
 		self:_showVoyageError("Voyage service unavailable")
 		return
 	end
-	pcall(function()
+	local ok = pcall(function()
 		remotes.CancelCountdown:FireServer()
 	end)
+	if ok then
+		self:_hideTeleportOverlay()
+	else
+		self:_showVoyageError("Voyage service unavailable")
+	end
 end
 
 function Controller:_openInvitePanel(): ()
@@ -5178,6 +5337,7 @@ function Controller:_handleInviteResult(payload: any)
 end
 
 function Controller:_handleLobbyExited(payload: any)
+	self:_hideTeleportOverlay()
 	local data = if type(payload) == "table" then payload else {}
 	local reason = if type(data.Reason) == "string" then data.Reason else "left"
 	local defaultMessage = if reason == "kicked"
@@ -5401,6 +5561,9 @@ function Controller:_handleLobbyState(state: any)
 	if type(state) ~= "table" then
 		return
 	end
+	if state.State == "Open" or state.State == "Closed" then
+		self:_hideTeleportOverlay()
+	end
 	self._voyageLobbyState = state
 	self._voyageBusy = nil
 	self:setInputLocked(false)
@@ -5517,6 +5680,7 @@ end
 function Controller:_handleVoyagePreparing(message: any)
 	local text = if type(message) == "string" and message ~= "" then message else "PREPARING THE VOYAGE"
 	self._voyagePreparing = true
+	self:_showTeleportOverlay("Sailing to your server…", "PREPARING THE VOYAGE")
 	local elements = self._voyageElements
 	if elements ~= nil then
 		elements.setSail.shown = false
@@ -5547,6 +5711,7 @@ function Controller:_handleVoyagePreparing(message: any)
 end
 
 function Controller:_handleVoyageError(message: any)
+	self:_hideTeleportOverlay()
 	local text = if type(message) == "string" and message ~= "" then message else "Voyage service unavailable"
 	local page = self._voyagePage
 	self._voyageBusy = nil
@@ -5775,6 +5940,7 @@ function Controller:destroy(): ()
 		return
 	end
 	self._destroyed = true
+	self:_hideTeleportOverlay()
 	self:_cancelRevealTweens()
 	self:_stopCountdownLoop()
 	self:_stopCountdownState()

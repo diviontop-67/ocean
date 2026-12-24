@@ -56,8 +56,10 @@
 ]]
 
 local ContentProvider = game:GetService("ContentProvider")
+local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedFirst = game:GetService("ReplicatedFirst")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
@@ -281,16 +283,157 @@ end
 
 local MenuBootLoader = {}
 
-MenuBootLoader.MaxWait = 12 -- absolute cap (s) before handoff fade even without MainMenuVisible
-MenuBootLoader.PreloadTimeout = 6 -- cap (s) on optional essential preload
+MenuBootLoader.MaxWait = 150 -- absolute emergency cap (s) for the full boot flow
+MenuBootLoader.PreloadTimeout = 120 -- emergency cap (s) on the initial required preload batch
+MenuBootLoader.ContentGateTimeout = 90 -- emergency cap (s) on the scene content gate preload
+MenuBootLoader.GameGateTimeout = 120 -- emergency cap (s) on the gameplay arrival gate
+MenuBootLoader.WorldReadyTimeout = 45 -- emergency cap (s) waiting for world roots/lighting
+MenuBootLoader.TitleSceneTimeout = 20 -- emergency cap (s) waiting for the menu scene/lighting
+MenuBootLoader.QueueSettleTimeout = 20 -- emergency cap (s) waiting for RequestQueueSize to settle
+MenuBootLoader.PreloadChunkSize = 24 -- ContentProvider batch size
 MenuBootLoader.MinDisplayTime = 0.8 -- avoid a 1-frame flash on fast joins
 MenuBootLoader.FadeDuration = 0.35
 MenuBootLoader.SignalNames = { SceneReady = "MenuSceneReady", MainMenuVisible = "MainMenuVisible" }
+MenuBootLoader.Variants = { Menu = "menu", Blue = "blue" }
+MenuBootLoader.QueueStableFrames = 6 -- consecutive frames with RequestQueueSize == 0
+MenuBootLoader.LaunchSignalTimeout = 30 -- emergency cap (s) waiting for VoyageStarted in Game arrival
+MenuBootLoader.GameContentTimeout = 60 -- emergency cap (s) preloading gameplay world content
+MenuBootLoader.MenuVisibleTimeout = 30 -- emergency cap (s) waiting for MainMenuVisible after MenuSceneReady
+MenuBootLoader.TemplateNames = {
+	"MenuPierModel",
+	"MenuHutModel",
+	"MenuShipModel",
+	"MenuLighthouseModel",
+	"MenuFrameModel",
+}
+
+local BlueStatusLines = {
+	"Loading textures and meshes…",
+	"Lighting the harbor…",
+	"Raising the sails…",
+	"Raising the sails…",
+}
+local BlueReadyText = "Ready"
 
 local active: any = nil
+local blueOverlay: any = nil
 
 local function clamp(value: number, lo: number, hi: number): number
 	return math.max(lo, math.min(hi, value))
+end
+
+local function normalizeArrivalMode(mode: any): string?
+	if mode == "Game" or mode == "game" or mode == "Solo" or mode == "Multiplayer" then
+		return "Game"
+	end
+	if mode == "Lobby" or mode == "lobby" or mode == "MultiplayerLobby" then
+		return "Lobby"
+	end
+	return nil
+end
+
+-- Detects reserved-server arrival from TeleportData or the VoyageMode /
+-- VoyageRuntimeMode attributes. All optional APIs are pcall-wrapped because
+-- GetJoinData may be unavailable early or in Studio.
+function MenuBootLoader.detectArrivalMode(): string?
+	local mode: string? = nil
+	pcall(function()
+		local localPlayer = Players.LocalPlayer
+		if localPlayer ~= nil and type(localPlayer.GetJoinData) == "function" then
+			local joinData = localPlayer:GetJoinData()
+			if type(joinData) == "table" then
+				local data = joinData.TeleportData
+				if type(data) == "table" then
+					local detected = normalizeArrivalMode(data.mode)
+					if detected ~= nil then
+						mode = detected
+					end
+				end
+			end
+		end
+	end)
+	if mode ~= nil then
+		return mode
+	end
+	pcall(function()
+		local wsMode = Workspace:GetAttribute("VoyageRuntimeMode") or Workspace:GetAttribute("VoyageMode")
+		local playerMode = player:GetAttribute("VoyageMode")
+		local resolved = normalizeArrivalMode(wsMode) or normalizeArrivalMode(playerMode)
+		if resolved ~= nil then
+			mode = resolved
+		end
+	end)
+	return mode
+end
+
+-- Content-bearing classes collected for the strict PreloadAsync gate.
+local CONTENT_CLASSES: { [string]: boolean } = {
+	MeshPart = true,
+	SurfaceAppearance = true,
+	Decal = true,
+	Texture = true,
+	ImageLabel = true,
+	ImageButton = true,
+	Sky = true,
+}
+
+-- Recursively collects content-bearing instances under `root` (deduplicated).
+function MenuBootLoader.collectContent(root: Instance?, list: { any }?, seen: { [string]: boolean }?): { any }
+	local out = if type(list) == "table" then list else {}
+	local seenMap = if type(seen) == "table" then seen else {}
+	local function visit(instance: Instance?)
+		if instance == nil then
+			return
+		end
+		local okClass, className = pcall(function()
+			return instance.ClassName
+		end)
+		if okClass and type(className) == "string" and CONTENT_CLASSES[className] then
+			local okName, fullName = pcall(function()
+				return instance:GetFullName()
+			end)
+			local key = if okName and type(fullName) == "string" then fullName else tostring(instance)
+			if not seenMap[key] then
+				seenMap[key] = true
+				out[#out + 1] = instance
+			end
+		end
+		local okChildren, children = pcall(function()
+			return instance:GetChildren()
+		end)
+		if okChildren and type(children) == "table" then
+			for _, child in ipairs(children) do
+				visit(child)
+			end
+		end
+	end
+	visit(root)
+	return out
+end
+
+local function appendTemplateContent(out: { any }, seenMap: { [string]: boolean })
+	for _, templateName in ipairs(MenuBootLoader.TemplateNames) do
+		local template = ReplicatedStorage:FindFirstChild(templateName)
+		if template ~= nil then
+			MenuBootLoader.collectContent(template, out, seenMap)
+		end
+	end
+end
+
+-- Collects MeshParts + SurfaceAppearance maps from the 5 menu template models.
+function MenuBootLoader.collectTemplateContent(list: { any }?): { any }
+	local out = if type(list) == "table" then list else {}
+	local seenMap: { [string]: boolean } = {}
+	appendTemplateContent(out, seenMap)
+	return out
+end
+
+-- Collects Lighting/Sky content (sky faces, lighting GUI, etc.).
+function MenuBootLoader.collectLightingContent(list: { any }?): { any }
+	local out = if type(list) == "table" then list else {}
+	local seenMap: { [string]: boolean } = {}
+	MenuBootLoader.collectContent(Lighting, out, seenMap)
+	return out
 end
 
 local function create(className: string, props: { [string]: any }?, parent: Instance?): any
@@ -304,6 +447,48 @@ local function create(className: string, props: { [string]: any }?, parent: Inst
 		instance.Parent = parent
 	end
 	return instance
+end
+
+-- ---------------------------------------------------------------------------
+-- QA telemetry (Workspace.PoolDebug + PlayerGui attributes)
+-- ---------------------------------------------------------------------------
+
+local function getTelemetryFolder(): Instance
+	local folder = Workspace:FindFirstChild("PoolDebug")
+	if folder == nil then
+		folder = Instance.new("Folder")
+		folder.Name = "PoolDebug"
+		folder.Parent = Workspace
+	end
+	return folder
+end
+
+local function setTelemetry(ctrl: any, key: string, value: any)
+	local folder = if ctrl ~= nil and ctrl._telemetryFolder ~= nil then ctrl._telemetryFolder else getTelemetryFolder()
+	if ctrl ~= nil then
+		ctrl._telemetryFolder = folder
+	end
+	pcall(function()
+		folder:SetAttribute(key, value)
+	end)
+	pcall(function()
+		playerGui:SetAttribute(key, value)
+	end)
+end
+
+local function recordFinishedTelemetry(ctrl: any, reason: string?)
+	if ctrl == nil or ctrl._telemetryFinished then
+		return
+	end
+	ctrl._telemetryFinished = true
+	local finalReason = if type(reason) == "string" and reason ~= "" then reason else "destroyed"
+	setTelemetry(ctrl, "LoadingFinishedReason", finalReason)
+	setTelemetry(ctrl, "LoadingFinishedAt", os.time())
+	setTelemetry(ctrl, "LoadingPhase", "finished")
+end
+
+local function normalizeVariant(variant: any): string
+	return if variant == "blue" then "blue" else "menu"
 end
 
 local function getViewport(ctrl: any): Vector2
@@ -359,9 +544,31 @@ function MenuBootLoader.buildPreloadList(assets: any, options: any?): { any }
 	end
 
 	-- Essential UI image keys (only those that resolved to a real ID).
-	local keys = opts.imageKeys or Theme.BootImageKeys or {}
-	for _, key in ipairs(keys) do
-		add(assets[key])
+	-- Without an explicit imageKeys list, preload every entry in `assets` so
+	-- callers that pass the full MenuAssets.menu table get complete coverage.
+	if type(opts.imageKeys) == "table" then
+		for _, key in ipairs(opts.imageKeys) do
+			if type(assets) == "table" then
+				add(assets[key])
+			end
+		end
+	else
+		if type(assets) == "table" then
+			local keys: { string } = {}
+			for key in pairs(assets) do
+				if type(key) == "string" then
+					keys[#keys + 1] = key
+				end
+			end
+			table.sort(keys)
+			for _, key in ipairs(keys) do
+				add(assets[key])
+			end
+		else
+			for _, key in ipairs(Theme.BootImageKeys or {}) do
+				add(assets[key])
+			end
+		end
 	end
 
 	-- Menu audio: array or semantic->id map (e.g. MenuAudio assets).
@@ -378,6 +585,25 @@ function MenuBootLoader.buildPreloadList(assets: any, options: any?): { any }
 		end
 	end
 
+	-- Template models (MeshParts + SurfaceAppearance maps) in ReplicatedStorage.
+	if opts.templates == true or opts.templateModels == true then
+		appendTemplateContent(list, seen)
+	end
+
+	-- Lighting / Sky content.
+	if opts.lighting == true then
+		MenuBootLoader.collectContent(Lighting, list, seen)
+	end
+
+	-- Arbitrary content roots (menu scene folder, gameplay roots, etc.).
+	if type(opts.contentRoots) == "table" then
+		for _, root in ipairs(opts.contentRoots) do
+			if typeof(root) == "Instance" then
+				MenuBootLoader.collectContent(root, list, seen)
+			end
+		end
+	end
+
 	return list
 end
 
@@ -387,6 +613,8 @@ end
 
 local function buildScreen(ctrl: any, theme: any, assets: any, opts: any): ScreenGui
 	local palette = theme.Palette
+	local variant = ctrl._variant or normalizeVariant(opts.variant)
+	local isBlue = variant == "blue"
 
 	local gui = create("ScreenGui", {
 		Name = "BootScreen",
@@ -435,7 +663,9 @@ local function buildScreen(ctrl: any, theme: any, assets: any, opts: any): Scree
 		ZIndex = 1,
 	}, root)
 
-	-- 2. Loading close-up artwork (or parchment-colour fallback) -------------
+	-- 2. Loading close-up artwork (or parchment-colour fallback).
+	-- In the "blue" variant this layer is hidden so no map/cartography artwork
+	-- is ever shown while teleporting into a reserved Lobby/Game server.
 	local closeupUri = assets.menu_closeup_bg
 	local closeup = create("ImageLabel", {
 		Name = "ParchmentCloseup",
@@ -447,6 +677,7 @@ local function buildScreen(ctrl: any, theme: any, assets: any, opts: any): Scree
 		Image = "",
 		ImageTransparency = 0,
 		ZIndex = 2,
+		Visible = not isBlue,
 	}, root)
 	if closeupUri then
 		theme.applyImage(closeup, closeupUri)
@@ -477,39 +708,83 @@ local function buildScreen(ctrl: any, theme: any, assets: any, opts: any): Scree
 		end
 	end
 
-	-- 3. Edge vignette -------------------------------------------------------
+	-- 2b. Blue-only backdrop (variant "blue"): Midnight -> DeepTeal gradient
+	-- with a soft CoolMoonTeal glow. No map artwork is used.
+	local blueBackdrop = create("Frame", {
+		Name = "BlueBackdrop",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = palette.DeepTeal,
+		BackgroundTransparency = 0,
+		BorderSizePixel = 0,
+		ZIndex = 2,
+		Visible = isBlue,
+	}, root)
+	create("UIGradient", {
+		Rotation = 118,
+		Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, palette.Midnight),
+			ColorSequenceKeypoint.new(0.44, palette.DeepTeal),
+			ColorSequenceKeypoint.new(0.62, palette.DeepTeal:Lerp(palette.CoolMoonTeal, 0.28)),
+			ColorSequenceKeypoint.new(1, palette.Midnight),
+		}),
+	}, blueBackdrop)
+	local blueGlow = create("Frame", {
+		Name = "BlueGlow",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.42),
+		Size = UDim2.fromScale(0.9, 0.7),
+		BackgroundColor3 = palette.CoolMoonTeal,
+		BackgroundTransparency = 0.88,
+		BorderSizePixel = 0,
+		ZIndex = 1,
+	}, blueBackdrop)
+	local glowGradient = create("UIGradient", {
+		Rotation = 90,
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(0.5, 0),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+	}, blueGlow)
+	glowGradient.Enabled = true
+
+	-- 3. Edge vignette: menu variant uses menu_vignette artwork; blue variant
+	-- uses a palette-only Midnight gradient so no map/cartography art shows.
 	local vignetteUri = assets.menu_vignette
-	if vignetteUri then
+	local vignetteImage: ImageLabel? = nil
+	if vignetteUri ~= nil then
 		local vignette = create("ImageLabel", {
-			Name = "Vignette",
+			Name = "VignetteImage",
 			Size = UDim2.fromScale(1, 1),
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			ScaleType = Enum.ScaleType.Stretch,
 			Image = "",
 			ImageTransparency = 0.08,
+			Visible = not isBlue,
 			ZIndex = 3,
 		}, root)
 		theme.applyImage(vignette, vignetteUri)
-	else
-		local vignette = create("Frame", {
-			Name = "Vignette",
-			Size = UDim2.fromScale(1, 1),
-			BackgroundColor3 = palette.Midnight,
-			BackgroundTransparency = 0,
-			BorderSizePixel = 0,
-			ZIndex = 3,
-		}, root)
-		create("UIGradient", {
-			Rotation = 90,
-			Transparency = NumberSequence.new({
-				NumberSequenceKeypoint.new(0, 0.35),
-				NumberSequenceKeypoint.new(0.35, 1),
-				NumberSequenceKeypoint.new(0.65, 1),
-				NumberSequenceKeypoint.new(1, 0.55),
-			}),
-		}, vignette)
+		vignetteImage = vignette
 	end
+	local vignetteGradient = create("Frame", {
+		Name = "VignetteGradient",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = palette.Midnight,
+		BackgroundTransparency = 0,
+		BorderSizePixel = 0,
+		Visible = isBlue or vignetteImage == nil,
+		ZIndex = 3,
+	}, root)
+	create("UIGradient", {
+		Rotation = 90,
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.35),
+			NumberSequenceKeypoint.new(0.35, 1),
+			NumberSequenceKeypoint.new(0.65, 1),
+			NumberSequenceKeypoint.new(1, 0.55),
+		}),
+	}, vignetteGradient)
 
 	-- 4. Centered content aligned with the parchment board region -----------
 	local content = create("Frame", {
@@ -525,6 +800,9 @@ local function buildScreen(ctrl: any, theme: any, assets: any, opts: any): Scree
 	local elements: any = {
 		content = content,
 		closeup = closeup,
+		blueBackdrop = blueBackdrop,
+		vignetteImage = vignetteImage,
+		vignetteGradient = vignetteGradient,
 	}
 
 	-- SmallGameEmblem --------------------------------------------------------
@@ -771,6 +1049,22 @@ local function buildScreen(ctrl: any, theme: any, assets: any, opts: any): Scree
 		theme.applyImage(seal, assets.menu_loading_seal)
 	end
 
+	-- Optional route caption (used by the blue teleport/Game variant) ---------
+	local routeText = create("TextLabel", {
+		Name = "RouteText",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.72),
+		Size = UDim2.new(0.74, 0, 0, 20),
+		BackgroundTransparency = 1,
+		Text = if type(ctrl._routeText) == "string" then ctrl._routeText else "",
+		TextColor3 = palette.LightAntiqueGold,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		TextYAlignment = Enum.TextYAlignment.Center,
+		Visible = type(ctrl._routeText) == "string" and ctrl._routeText ~= "",
+		ZIndex = 4,
+	}, content)
+	theme.applyFont(routeText, 15)
+
 	-- Status + honest percentage --------------------------------------------
 	local status = create("TextLabel", {
 		Name = "StatusText",
@@ -778,7 +1072,7 @@ local function buildScreen(ctrl: any, theme: any, assets: any, opts: any): Scree
 		Position = UDim2.fromScale(0.5, 0.875),
 		Size = UDim2.new(0.86, 0, 0, 26),
 		BackgroundTransparency = 1,
-		Text = ctrl._statusLines[1],
+		Text = if type(ctrl._statusText) == "string" then ctrl._statusText else ctrl._statusLines[1],
 		TextColor3 = palette.MainInk,
 		TextWrapped = true,
 		TextXAlignment = Enum.TextXAlignment.Center,
@@ -794,6 +1088,7 @@ local function buildScreen(ctrl: any, theme: any, assets: any, opts: any): Scree
 		Size = UDim2.new(0.5, 0, 0, 18),
 		BackgroundTransparency = 1,
 		Text = "0%",
+		Visible = ctrl._showPercent ~= false,
 		TextColor3 = palette.MutedInk,
 		TextXAlignment = Enum.TextXAlignment.Center,
 		TextYAlignment = Enum.TextYAlignment.Center,
@@ -801,7 +1096,9 @@ local function buildScreen(ctrl: any, theme: any, assets: any, opts: any): Scree
 	}, content)
 	theme.applyFont(percent, theme.fontSize("bootPercent", "desktop"))
 
-	-- Subtle SkipButton (outside BootContent, safe bottom-right) -------------
+	-- Skip is removed from the required-content gate: it is only shown when a
+	-- caller explicitly opts out of strict preloading.
+	local canSkip = opts.showSkip == true and opts.strictPreload == false
 	local skip = create("TextButton", {
 		Name = "SkipButton",
 		AnchorPoint = Vector2.new(1, 1),
@@ -815,6 +1112,7 @@ local function buildScreen(ctrl: any, theme: any, assets: any, opts: any): Scree
 		Text = theme.BootSkipText or "Skip",
 		TextColor3 = palette.ParchmentBase,
 		TextTransparency = 0.08,
+		Visible = canSkip,
 		ZIndex = 20,
 	}, root)
 	theme.applyFont(skip, 17)
@@ -829,10 +1127,13 @@ local function buildScreen(ctrl: any, theme: any, assets: any, opts: any): Scree
 		skip.BackgroundTransparency = 0.34
 	end)
 	skip.Activated:Connect(function()
+		if not canSkip then
+			return
+		end
 		if ctrl._destroyed or ctrl._sceneSignaled or ctrl._preloadDone then
 			return
 		end
-		-- Bypasses the optional preload wait only; scene readiness still runs.
+		-- Only available when strict preloading was explicitly disabled.
 		ctrl._skipped = true
 		ctrl._preloadAborted = true
 		skip.Visible = false
@@ -846,6 +1147,7 @@ local function buildScreen(ctrl: any, theme: any, assets: any, opts: any): Scree
 	elements.logoFallback = logoFallback
 	elements.tagline = tagline
 	elements.routeTrack = routeTrack
+	elements.routeText = routeText
 	elements.routeLine = routeLine
 	elements.progressTrack = progressTrack
 	elements.fill = fill
@@ -876,11 +1178,25 @@ local function applyResponsive(ctrl: any)
 	local mode = layout.mode
 	local portrait = mode == "portrait"
 	ctrl._layout = layout
+	local isBlue = (ctrl._variant or "menu") == "blue"
+
+	-- Variant visibility: "blue" hides the map close-up and shows only the
+	-- Midnight/DeepTeal backdrop; "menu" keeps the parchment close-up.
+	elements.closeup.Visible = not isBlue
+	if elements.blueBackdrop ~= nil then
+		elements.blueBackdrop.Visible = isBlue
+	end
+	if elements.vignetteImage ~= nil then
+		elements.vignetteImage.Visible = not isBlue
+	end
+	if elements.vignetteGradient ~= nil then
+		elements.vignetteGradient.Visible = isBlue or elements.vignetteImage == nil
+	end
 
 	-- ParchmentCloseup.png (16:9) composes its board at 62.5% width x 85% height,
 	-- centered at y = 0.4917. In desktop landscape we anchor BootContent to that
 	-- exact box so the live progress overlay sits inside the baked parchment.
-	local hasCloseup = ctrl._assets.menu_closeup_bg ~= nil
+	local hasCloseup = ctrl._assets.menu_closeup_bg ~= nil and not isBlue
 	local closeupBoard = hasCloseup and mode == "desktop"
 	local wpx: number
 	local hpx: number
@@ -936,7 +1252,9 @@ local function applyResponsive(ctrl: any)
 	-- 16:9 composition. To avoid a double image, overlay branding is only shown
 	-- when the close-up is absent or cropped (portrait/compact), unless forced.
 	local overlayBranding
-	if ctrl._options.overlayBranding ~= nil then
+	if isBlue then
+		overlayBranding = true
+	elseif ctrl._options.overlayBranding ~= nil then
 		overlayBranding = ctrl._options.overlayBranding == true
 	else
 		overlayBranding = (not closeupBoard)
@@ -957,14 +1275,37 @@ local function applyResponsive(ctrl: any)
 	elements.marker.Size = UDim2.fromOffset(markerSize, markerSize)
 	elements.fill.Size = UDim2.fromScale(ctrl._progress, 1)
 	elements.marker.Position = UDim2.fromScale(ctrl._progress, 0.5)
-	elements.routeLine.BackgroundColor3 = palette.ParchmentShadow
+	elements.routeLine.BackgroundColor3 = if isBlue then palette.CoolMoonTeal else palette.ParchmentShadow
+
+	-- Optional route caption just above the route track.
+	if elements.routeText ~= nil then
+		local captionY = routeY - (if closeupBoard then 0.075 else 0.085)
+		elements.routeText.Position = UDim2.fromScale(0.5, captionY)
+		elements.routeText.Size = UDim2.new(0.78, 0, 0, 20)
+		theme.applyFont(elements.routeText, if mode == "compact" then 13 else 15)
+		elements.routeText.Visible = type(elements.routeText.Text) == "string" and elements.routeText.Text ~= ""
+	end
+
+	-- Readable palette per variant (blue variant is dark, menu is parchment).
+	local mainText = if isBlue then palette.ParchmentHighlight else palette.MainInk
+	local mutedText = if isBlue then palette.CoolMoonTeal else palette.MutedInk
+	local accentText = if isBlue then palette.LightAntiqueGold else palette.MutedInk
+	elements.logoFallback.TextColor3 = mainText
+	elements.logoFallback.TextStrokeColor3 = if isBlue then palette.Midnight else palette.ParchmentHighlight
+	elements.logoFallback.TextStrokeTransparency = if isBlue then 0.25 else 0.6
+	elements.tagline.TextColor3 = mutedText
+	elements.routeText.TextColor3 = if isBlue then palette.LightAntiqueGold else palette.AgedGold
+	elements.progressTrack.BackgroundColor3 = if isBlue then palette.Midnight else palette.DarkWood
+	elements.progressTrack.BackgroundTransparency = if isBlue then 0.2 else 0.5
 
 	-- Status + percent
 	elements.status.Position = UDim2.fromScale(0.5, statusY)
 	elements.status.Size = UDim2.new(0.86, 0, 0, 26)
+	elements.status.TextColor3 = mainText
 	theme.applyFont(elements.status, theme.fontSize("bootStatus", mode))
 
 	elements.percent.Position = UDim2.fromScale(0.5, percentY)
+	elements.percent.TextColor3 = accentText
 	theme.applyFont(elements.percent, theme.fontSize("bootPercent", mode))
 
 	-- Skip button stays a 44px+ target; sits in the dark lower-right corner.
@@ -981,6 +1322,11 @@ local function setProgress(ctrl: any, fraction: number, animate: boolean?)
 		return
 	end
 	local nextProgress = clamp(fraction, 0, 1)
+	-- 100% is reserved for the completed gate (allowComplete); while work is
+	-- still pending the bar caps at 99% so it never lies about being finished.
+	if not ctrl._allowComplete and nextProgress > 0.99 then
+		nextProgress = 0.99
+	end
 	if nextProgress < ctrl._progress then
 		nextProgress = ctrl._progress -- monotonic; never runs backwards
 	end
@@ -1000,9 +1346,9 @@ local function setProgress(ctrl: any, fraction: number, animate: boolean?)
 
 	elements.percent.Text = string.format("%d%%", math.floor(nextProgress * 100 + 0.5))
 
-	if not ctrl._sceneSignaled then
+	if not ctrl._sceneSignaled and not ctrl._statusLocked then
 		local lines = ctrl._statusLines
-		if nextProgress >= 1 then
+		if nextProgress >= 1 and ctrl._allowComplete then
 			elements.status.Text = ctrl._readyText
 		else
 			local index = clamp(math.floor(nextProgress * #lines) + 1, 1, #lines)
@@ -1011,7 +1357,194 @@ local function setProgress(ctrl: any, fraction: number, animate: boolean?)
 	end
 end
 
-local function fadeOutFallback(ctrl: any, duration: number, destroyAfter: boolean)
+local function setStatus(ctrl: any, text: string?, lock: boolean?)
+	if ctrl == nil or ctrl._destroyed then
+		return
+	end
+	if type(text) ~= "string" or text == "" then
+		return
+	end
+	ctrl._statusLocked = lock ~= false
+	ctrl._statusText = text
+	if ctrl.elements ~= nil and ctrl.elements.status ~= nil then
+		ctrl.elements.status.Text = text
+	end
+	setTelemetry(ctrl, "LoadingStatusText", text)
+end
+
+local function setRouteText(ctrl: any, text: string?)
+	if ctrl == nil or ctrl._destroyed then
+		return
+	end
+	local value = if type(text) == "string" and text ~= "" then text else nil
+	ctrl._routeText = value
+	if ctrl.elements ~= nil and ctrl.elements.routeText ~= nil then
+		local label = ctrl.elements.routeText
+		label.Text = value or ""
+		label.Visible = value ~= nil
+	end
+end
+
+local function setPhase(ctrl: any, phase: string, gateReason: string?)
+	if ctrl == nil or ctrl._destroyed then
+		return
+	end
+	ctrl._phase = phase
+	setTelemetry(ctrl, "LoadingPhase", phase)
+	if type(gateReason) == "string" and gateReason ~= "" then
+		ctrl._gateReason = gateReason
+		setTelemetry(ctrl, "LoadingGateReason", gateReason)
+	end
+end
+
+local function applyVariant(ctrl: any, variant: any): string
+	local nextVariant = normalizeVariant(variant)
+	if ctrl._variant == nextVariant then
+		return nextVariant
+	end
+	ctrl._variant = nextVariant
+	ctrl._variantIsBlue = nextVariant == "blue"
+	if ctrl._overlayOnly or ctrl._arrivalMode ~= nil then
+		ctrl._statusLines = BlueStatusLines
+		ctrl._readyText = BlueReadyText
+	else
+		ctrl._statusLines = if nextVariant == "blue" then BlueStatusLines else (ctrl._theme.BootStatusLines or { "Loading the voyage…" })
+		ctrl._readyText = if nextVariant == "blue" then BlueReadyText else (ctrl._theme.BootReadyText or "The harbor is ready…")
+	end
+	setTelemetry(ctrl, "LoadingVariant", nextVariant)
+	if not ctrl._destroyed and ctrl.elements ~= nil then
+		pcall(applyResponsive, ctrl)
+	end
+	return nextVariant
+end
+
+local function enterArrivalMode(ctrl: any, mode: any): boolean
+	local resolved = normalizeArrivalMode(mode)
+	if ctrl == nil or ctrl._destroyed or resolved == nil then
+		return false
+	end
+	ctrl._arrivalMode = resolved
+	applyVariant(ctrl, "blue")
+
+	-- Cancel an in-flight fade / finished state so the blue overlay stays up
+	-- when attributes arrive late in a title boot.
+	if ctrl._fadeTween ~= nil then
+		pcall(function()
+			ctrl._fadeTween:Cancel()
+		end)
+		ctrl._fadeTween = nil
+	end
+	ctrl._fading = false
+	if ctrl.gui ~= nil then
+		ctrl.gui.Enabled = true
+	end
+	if ctrl._rootIsCanvas and ctrl.root ~= nil then
+		pcall(function()
+			ctrl.root.GroupTransparency = 0
+		end)
+	end
+	if ctrl._telemetryFinished then
+		ctrl._telemetryFinished = false
+		setTelemetry(ctrl, "LoadingFinishedReason", "")
+		setTelemetry(ctrl, "LoadingFinishedAt", 0)
+	end
+	setTelemetry(ctrl, "LoadingGateTimedOut", false)
+
+	if resolved == "Game" then
+		setRouteText(ctrl, "PREPARING THE VOYAGE")
+		setStatus(ctrl, "Sailing to your server…", true)
+		setPhase(ctrl, "game-arrival", "waiting-voyage-started")
+	else
+		setRouteText(ctrl, "ENTERING THE CREW LOBBY")
+		setStatus(ctrl, "Sailing to your crew…", true)
+		setPhase(ctrl, "lobby-arrival", "waiting-crew-lobby")
+	end
+	return true
+end
+
+local function waitQueueSettle(ctrl: any, timeout: number): boolean
+	local limit = tonumber(timeout) or MenuBootLoader.QueueSettleTimeout
+	local deadline = os.clock() + math.max(limit, 0)
+	local stable = 0
+	local framesNeeded = math.max(1, math.floor(MenuBootLoader.QueueStableFrames or 1))
+	while not ctrl._destroyed and os.clock() < deadline do
+		local ok, size = pcall(function()
+			return ContentProvider.RequestQueueSize
+		end)
+		if ok and type(size) == "number" and size <= 0 then
+			stable += 1
+			if stable >= framesNeeded then
+				return true
+			end
+		else
+			stable = 0
+		end
+		task.wait()
+	end
+	return false
+end
+
+-- Preloads `items` one by one, honestly counting finished items. Returns
+-- (finished, timedOut). Timed-out batches stop the worker between items.
+local function preloadBatch(ctrl: any, items: { any }, timeout: number, label: string?): (boolean, boolean)
+	local count = if type(items) == "table" then #items else 0
+	if count <= 0 then
+		return true, false
+	end
+	ctrl._stats.total += count
+	setTelemetry(ctrl, "LoadingPreloadTotal", ctrl._stats.total)
+	local startClock = os.clock()
+	local limit = tonumber(timeout) or 0
+	if limit <= 0 then
+		return false, true
+	end
+	local cancelled = false
+	local finished = false
+	task.spawn(function()
+		for _, item in ipairs(items) do
+			if cancelled or ctrl._destroyed then
+				break
+			end
+			if ctrl._skipped then
+				ctrl._preloadAborted = true
+				break
+			end
+			if limit > 0 and os.clock() - startClock >= limit then
+				break
+			end
+			local ok = pcall(function()
+				ContentProvider:PreloadAsync({ item })
+			end)
+			if ctrl._destroyed then
+				break
+			end
+			ctrl._stats.processed += 1
+			if ok then
+				ctrl._stats.succeeded += 1
+			else
+				ctrl._stats.failed += 1
+				warn(string.format("[MenuBootLoader] Preload failed (%s): %s", tostring(label or "content"), tostring(item)))
+			end
+			setTelemetry(ctrl, "LoadingPreloadDone", ctrl._stats.processed)
+			setProgress(ctrl, ctrl._stats.processed / math.max(ctrl._stats.total, 1), true)
+		end
+		finished = true
+	end)
+	while not finished and not ctrl._destroyed do
+		if limit > 0 and os.clock() - startClock >= limit then
+			break
+		end
+		task.wait(0.03)
+	end
+	local timedOut = not finished
+	if timedOut then
+		cancelled = true
+	end
+	return finished, timedOut
+end
+
+
+local function fadeOutFallback(ctrl: any, duration: number, onDone: (() -> ())?)
 	for _, obj in ipairs(ctrl.root:GetDescendants()) do
 		local props: { [string]: any } = {}
 		if obj:IsA("GuiObject") then
@@ -1031,73 +1564,24 @@ local function fadeOutFallback(ctrl: any, duration: number, destroyAfter: boolea
 			end)
 		end
 	end
-	if destroyAfter then
-		task.delay(duration, function()
-			if active == ctrl then
-				MenuBootLoader.destroy()
-			end
-		end)
+	if onDone ~= nil then
+		task.delay(duration, onDone)
 	end
 end
 
---[[
-	Fades the boot overlay out over `duration` (default 0.35 s). Non-blocking.
-	destroysAfter defaults to true so the 2D paper layer is removed once invisible.
-]]
-function MenuBootLoader.fadeOut(duration: number?, destroyAfter: boolean?): boolean
-	local ctrl = active
+local function destroyController(ctrl: any)
 	if ctrl == nil or ctrl._destroyed then
-		return false
-	end
-	if ctrl._fading then
-		return false
-	end
-	ctrl._fading = true
-	local d = tonumber(duration) or MenuBootLoader.FadeDuration
-	if d < 0 then
-		d = 0
-	end
-	local shouldDestroy = destroyAfter ~= false
-
-	if d <= 0 then
-		if ctrl._rootIsCanvas and ctrl.root ~= nil then
-			pcall(function()
-				ctrl.root.GroupTransparency = 1
-			end)
-		end
-		if shouldDestroy then
-			MenuBootLoader.destroy()
-		end
-		return true
-	end
-
-	if ctrl._rootIsCanvas and ctrl.root ~= nil then
-		local info = TweenInfo.new(d, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-		local tween = TweenService:Create(ctrl.root, info, { GroupTransparency = 1 })
-		if shouldDestroy then
-			tween.Completed:Connect(function()
-				if active == ctrl then
-					MenuBootLoader.destroy()
-				end
-			end)
-		end
-		tween:Play()
-	elseif ctrl.root ~= nil then
-		fadeOutFallback(ctrl, d, shouldDestroy)
-	elseif shouldDestroy then
-		MenuBootLoader.destroy()
-	end
-	return true
-end
-
-function MenuBootLoader.destroy()
-	local ctrl = active
-	if ctrl == nil then
 		return
 	end
-	active = nil
 	ctrl._destroyed = true
 	ctrl._preloadAborted = true
+	if ctrl._fadeTween ~= nil then
+		pcall(function()
+			ctrl._fadeTween:Cancel()
+		end)
+		ctrl._fadeTween = nil
+	end
+	recordFinishedTelemetry(ctrl, ctrl._finishReason or "destroyed")
 	for _, connection in ipairs(ctrl._connections) do
 		pcall(function()
 			connection:Disconnect()
@@ -1112,6 +1596,73 @@ function MenuBootLoader.destroy()
 	end
 	ctrl.root = nil
 	ctrl.elements = nil
+	if active == ctrl then
+		active = nil
+	end
+	if blueOverlay == ctrl then
+		blueOverlay = nil
+	end
+end
+
+local function fadeController(ctrl: any, duration: number?, destroyAfter: boolean?): boolean
+	if ctrl == nil or ctrl._destroyed then
+		return false
+	end
+	if ctrl._fading then
+		return false
+	end
+	ctrl._fading = true
+	recordFinishedTelemetry(ctrl, ctrl._finishReason or "fade-out")
+	local d = tonumber(duration) or MenuBootLoader.FadeDuration
+	if d < 0 then
+		d = 0
+	end
+	local shouldDestroy = destroyAfter ~= false
+
+	if d <= 0 then
+		if ctrl._rootIsCanvas and ctrl.root ~= nil then
+			pcall(function()
+				ctrl.root.GroupTransparency = 1
+			end)
+		end
+		if shouldDestroy then
+			destroyController(ctrl)
+		end
+		return true
+	end
+
+	if ctrl._rootIsCanvas and ctrl.root ~= nil then
+		local info = TweenInfo.new(d, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+		local tween = TweenService:Create(ctrl.root, info, { GroupTransparency = 1 })
+		ctrl._fadeTween = tween
+		tween.Completed:Connect(function()
+			if ctrl._fadeTween == tween then
+				ctrl._fadeTween = nil
+			end
+			if shouldDestroy then
+				destroyController(ctrl)
+			end
+		end)
+		tween:Play()
+	elseif ctrl.root ~= nil then
+		fadeOutFallback(ctrl, d, if shouldDestroy then function() destroyController(ctrl) end else nil)
+	elseif shouldDestroy then
+		destroyController(ctrl)
+	end
+	return true
+end
+
+--[[
+	Fades the boot overlay out over `duration` (default 0.35 s). Non-blocking.
+	destroysAfter defaults to true so the 2D paper layer is removed once invisible.
+]]
+function MenuBootLoader.fadeOut(duration: number?, destroyAfter: boolean?): boolean
+	return fadeController(active, duration, destroyAfter)
+end
+
+function MenuBootLoader.destroy()
+	destroyController(active)
+	destroyController(blueOverlay)
 end
 
 function MenuBootLoader.getBootGui(): ScreenGui?
@@ -1125,114 +1676,317 @@ function MenuBootLoader.isActive(): boolean
 	return active ~= nil and not active._destroyed
 end
 
+-- True when no boot gate is pending (no active boot screen, or its content
+-- gate has completed). Used by MenuExperience's safety fallback so it never
+-- reveals ahead of the loader gate.
+function MenuBootLoader.isGateReady(): boolean
+	if active == nil or active._destroyed then
+		return true
+	end
+	return active._contentGateReady == true
+end
+
+
 -- ---------------------------------------------------------------------------
--- Flow
+-- Flow helpers
 -- ---------------------------------------------------------------------------
 
-local function runFlow(ctrl: any, opts: any)
-	local theme = ctrl._theme
-	local startedAt = os.clock()
-	local maxWait = tonumber(opts.maxWait) or MenuBootLoader.MaxWait
-	local preloadTimeout = tonumber(opts.preloadTimeout) or MenuBootLoader.PreloadTimeout
-	local minDisplay = tonumber(opts.minDisplayTime) or MenuBootLoader.MinDisplayTime
-	if maxWait < 1 then
-		maxWait = 1
+local function waitForVoyageStarted(ctrl: any, timeout: number): boolean
+	local deadline = os.clock() + math.max(timeout, 0)
+	while not ctrl._destroyed and os.clock() < deadline do
+		local handoff = ReplicatedFirst:FindFirstChild("HandoffSignals")
+		if handoff ~= nil and handoff:GetAttribute("VoyageStarted") == true then
+			return true
+		end
+		if Workspace:GetAttribute("StormMenuActive") == false then
+			return true
+		end
+		task.wait(0.05)
 	end
-	if preloadTimeout < 0 then
-		preloadTimeout = 0
-	end
-	local deadline = startedAt + maxWait
+	return false
+end
 
-	local list = ctrl._preloadList
-	local total = #list
-	ctrl._stats.total = total
-
-	-- 1. Essential preload worker (honest counting of finished items) --------
-	if total > 0 and preloadTimeout > 0 then
-		task.spawn(function()
-			local preloadDeadline = startedAt + preloadTimeout
-			for _, item in ipairs(list) do
-				if ctrl._destroyed or ctrl._preloadAborted or ctrl._skipped then
-					break
-				end
-				if os.clock() >= preloadDeadline then
-					ctrl._preloadTimedOut = true
-					break
-				end
-				local ok = pcall(function()
-					ContentProvider:PreloadAsync({ item })
-				end)
-				if ctrl._destroyed then
-					break
-				end
-				ctrl._stats.processed += 1
-				if ok then
-					ctrl._stats.succeeded += 1
-				else
-					ctrl._stats.failed += 1
-					warn("[MenuBootLoader] Essential preload failed (using fallback): " .. tostring(item))
-				end
-				if ctrl._preloadAborted then
-					break
-				end
-				setProgress(ctrl, ctrl._stats.processed / math.max(total, 1), true)
-			end
-			ctrl._preloadDone = true
-		end)
-	else
-		ctrl._preloadDone = true
-		ctrl._preloadTimedOut = preloadTimeout <= 0 and total > 0
+local function checkWorldRoots(): (boolean, boolean, boolean, boolean)
+	local shipReady = false
+	local ship = Workspace:FindFirstChild("ExistingShip")
+	if ship ~= nil then
+		shipReady = ship:FindFirstChild("ShipRoot") ~= nil or ship:FindFirstChild("ShipRoot", true) ~= nil
 	end
+	local tunnelReady = Workspace:FindFirstChild("Tunnel") ~= nil
+	local skyReady, atmosphereReady = false, false
+	pcall(function()
+		skyReady = Lighting:FindFirstChildOfClass("Sky") ~= nil
+		atmosphereReady = Lighting:FindFirstChildOfClass("Atmosphere") ~= nil
+			or Lighting:FindFirstChildWhichIsA("Atmosphere", true) ~= nil
+	end)
+	return shipReady, tunnelReady, skyReady, atmosphereReady
+end
 
-	-- 2. Wait for preload / Skip / preloadTimeout / destroy ------------------
-	local preloadEnd = startedAt + preloadTimeout
-	while not ctrl._preloadDone and not ctrl._skipped and not ctrl._destroyed and os.clock() < preloadEnd do
-		task.wait(0.03)
+local function checkGameplayTelemetry(): (boolean, boolean, boolean, boolean)
+	local dbg = Workspace:FindFirstChild("PoolDebug")
+	local gameplay = false
+	local weather = false
+	local ocean = false
+	if dbg ~= nil then
+		gameplay = dbg:GetAttribute("GameplayActive") == true
+		weather = dbg:GetAttribute("WeatherDirector") == true or dbg:GetAttribute("WeatherDirectorRole") ~= nil
+		ocean = dbg:GetAttribute("OceanPreset") ~= nil
 	end
-	if ctrl._destroyed then
+	local menuInactive = Workspace:GetAttribute("StormMenuActive") == false
+	return gameplay, weather, ocean, menuInactive
+end
+
+local function completeGateAndFade(ctrl: any, gateReason: string?, timedOut: boolean?)
+	if ctrl == nil or ctrl._destroyed then
 		return
 	end
-	if ctrl._skipped then
-		ctrl._preloadAborted = true
+	local reason = if type(gateReason) == "string" and gateReason ~= "" then gateReason else "unknown"
+	local didTimeout = timedOut == true
+	ctrl._gateTimedOut = didTimeout
+	ctrl._gateReason = if didTimeout then ("timeout:" .. reason) else ("ok:" .. reason)
+	if didTimeout then
+		ctrl._finishReason = "gate-timeout:" .. reason
+	elseif reason == "skipped-by-caller" then
+		ctrl._finishReason = "skipped"
+	else
+		ctrl._finishReason = "completed"
 	end
-	if not ctrl._preloadDone then
-		ctrl._preloadAborted = true
-		if not ctrl._skipped then
-			ctrl._preloadTimedOut = true
-			warn("[MenuBootLoader] Essential preload timed out; continuing with available assets.")
-		end
-	end
-
-	-- Finish the visual bar so nobody is parked at 97%.
-	setProgress(ctrl, 1, not ctrl._reducedMotion)
-	if ctrl._skipped and ctrl.elements ~= nil then
-		local lines = ctrl._statusLines
-		ctrl.elements.status.Text = lines[math.min(4, #lines)]
+	ctrl._allowComplete = true
+	ctrl._contentGateReady = true
+	ctrl._statusLocked = true
+	setTelemetry(ctrl, "LoadingGateTimedOut", didTimeout)
+	setTelemetry(ctrl, "LoadingGateReason", ctrl._gateReason)
+	if didTimeout then
+		warn("[MenuBootLoader] Loading gate timed out at '" .. reason .. "'; fading with timeout telemetry.")
 	end
 	if ctrl.elements ~= nil then
 		ctrl.elements.skip.Visible = false
+		ctrl.elements.status.Text = ctrl._readyText or "Ready"
 	end
-
-	-- 3. Minimum display time (no 1-frame flash), bounded by deadline --------
-	local minUntil = math.min(startedAt + minDisplay, deadline)
-	while os.clock() < minUntil and not ctrl._destroyed do
-		task.wait(0.03)
-	end
+	setTelemetry(ctrl, "LoadingStatusText", ctrl._readyText or "Ready")
+	setProgress(ctrl, 1, not ctrl._reducedMotion)
+	setPhase(ctrl, "ready")
+	setTelemetry(ctrl, "LoadingGateReason", ctrl._gateReason)
 	if ctrl._destroyed then
 		return
 	end
-
-	-- 4. Scene readiness: Skip must NOT bypass this. -------------------------
-	while not game:IsLoaded() and not ctrl._destroyed and os.clock() < deadline do
-		task.wait(0.05)
-	end
+	task.wait(0.04)
 	if ctrl._destroyed then
 		return
 	end
+	if not fadeController(ctrl, MenuBootLoader.FadeDuration, true) then
+		destroyController(ctrl)
+	end
+end
 
-	-- 5. Signal the main-menu controller to prepare the live scene ----------
-	-- Connect to MainMenuVisible BEFORE firing MenuSceneReady: a fast controller
-	-- may call notifyMenuVisible() synchronously inside its handler.
+-- Game / reserved-server arrival gate: blue overlay stays up through
+-- VoyageStarted, world-root loading, ocean/weather telemetry, Sky/Atmosphere
+-- presence and queue settling, then fades.
+local function runGameArrivalGate(ctrl: any, deadline: number): (string, boolean)
+	local timedOutStage: string? = nil
+	local function noteTimeout(stage: string)
+		if timedOutStage == nil then
+			timedOutStage = stage
+		end
+		ctrl._gateTimedOut = true
+	end
+	local function remaining(): number
+		return math.max(deadline - os.clock(), 0)
+	end
+
+	enterArrivalMode(ctrl, "Game")
+	setPhase(ctrl, "game-arrival", "waiting-voyage-started")
+	setStatus(ctrl, "Sailing to your server…", true)
+
+	local launchOk = waitForVoyageStarted(ctrl, math.min(MenuBootLoader.LaunchSignalTimeout, remaining()))
+	if ctrl._destroyed then
+		return "destroyed", true
+	end
+	if not launchOk then
+		noteTimeout("voyage-signal")
+	end
+
+	-- World roots + Sky/Atmosphere presence.
+	setPhase(ctrl, "world-ready", "waiting-world-roots")
+	setStatus(ctrl, "Lighting the harbor…", true)
+	local worldDeadline = math.min(deadline, os.clock() + MenuBootLoader.WorldReadyTimeout)
+	local shipReady, tunnelReady, skyReady, atmosphereReady = false, false, false, false
+	while not ctrl._destroyed and os.clock() < worldDeadline do
+		shipReady, tunnelReady, skyReady, atmosphereReady = checkWorldRoots()
+		if shipReady and tunnelReady and skyReady and atmosphereReady then
+			break
+		end
+		task.wait(0.1)
+	end
+	if ctrl._destroyed then
+		return "destroyed", true
+	end
+	if not (shipReady and tunnelReady and skyReady and atmosphereReady) then
+		if not shipReady then
+			noteTimeout("world-existing-ship")
+		elseif not tunnelReady then
+			noteTimeout("world-tunnel")
+		elseif not skyReady then
+			noteTimeout("lighting-sky")
+		else
+			noteTimeout("lighting-atmosphere")
+		end
+	end
+
+	-- Preload gameplay world content (ship, tunnel, lighting/sky/gui).
+	local gameItems: { any } = {}
+	local seen: { [string]: boolean } = {}
+	local ship = Workspace:FindFirstChild("ExistingShip")
+	if ship ~= nil then
+		MenuBootLoader.collectContent(ship, gameItems, seen)
+	end
+	local tunnel = Workspace:FindFirstChild("Tunnel")
+	if tunnel ~= nil then
+		MenuBootLoader.collectContent(tunnel, gameItems, seen)
+	end
+	MenuBootLoader.collectContent(Lighting, gameItems, seen)
+	appendTemplateContent(gameItems, seen)
+	if #gameItems > 0 then
+		setPhase(ctrl, "game-content", "preloading-game-content")
+		setStatus(ctrl, "Loading textures and meshes…", true)
+		local _, contentTimedOut = preloadBatch(
+			ctrl,
+			gameItems,
+			math.min(MenuBootLoader.GameContentTimeout, remaining()),
+			"game-content"
+		)
+		if contentTimedOut then
+			noteTimeout("game-content")
+		end
+	end
+	if ctrl._destroyed then
+		return "destroyed", true
+	end
+
+	-- Ocean renderer / weather startup telemetry.
+	setPhase(ctrl, "game-telemetry", "waiting-gameplay-telemetry")
+	setStatus(ctrl, "Raising the sails…", true)
+	local telemetryDeadline = math.min(deadline, os.clock() + MenuBootLoader.WorldReadyTimeout)
+	local gameplay, weather, ocean, menuInactive = false, false, false, false
+	while not ctrl._destroyed and os.clock() < telemetryDeadline do
+		gameplay, weather, ocean, menuInactive = checkGameplayTelemetry()
+		if gameplay and weather and ocean and menuInactive then
+			break
+		end
+		task.wait(0.1)
+	end
+	if ctrl._destroyed then
+		return "destroyed", true
+	end
+	if not (gameplay and weather and ocean and menuInactive) then
+		if not menuInactive then
+			noteTimeout("storm-menu-active")
+		elseif not gameplay then
+			noteTimeout("gameplay-active")
+		elseif not weather then
+			noteTimeout("weather-director")
+		else
+			noteTimeout("ocean-preset")
+		end
+	end
+
+	-- Bounded queue settle before fade.
+	setPhase(ctrl, "queue", "waiting-queue")
+	setStatus(ctrl, "Lighting the harbor…", true)
+	local queueOk = waitQueueSettle(ctrl, math.min(MenuBootLoader.QueueSettleTimeout, remaining()))
+	if not queueOk then
+		noteTimeout("queue-settle")
+	end
+	if ctrl._destroyed then
+		return "destroyed", true
+	end
+	if timedOutStage ~= nil then
+		return timedOutStage, true
+	end
+	return "game-ready", false
+end
+
+-- Title / lobby gate: wait for the y~3000 menu scene, preload its + Lighting
+-- content, settle the content queue, then signal MenuSceneReady and wait for
+-- MainMenuVisible before the caller fades.
+local function runTitleGate(ctrl: any, deadline: number): (string, boolean)
+	local timedOutStage: string? = nil
+	local function noteTimeout(stage: string)
+		if timedOutStage == nil then
+			timedOutStage = stage
+		end
+		ctrl._gateTimedOut = true
+	end
+	local function remaining(): number
+		return math.max(deadline - os.clock(), 0)
+	end
+
+	setPhase(ctrl, "title-scene", "waiting-title-scene")
+	setStatus(ctrl, "Lighting the harbor…", true)
+
+	local scene = Workspace:FindFirstChild("MenuScene")
+	local sceneDeadline = math.min(deadline, os.clock() + MenuBootLoader.TitleSceneTimeout)
+	while scene == nil and not ctrl._destroyed and os.clock() < sceneDeadline do
+		if ctrl._arrivalMode == "Game" then
+			return "switched-game", false
+		end
+		task.wait(0.1)
+		scene = Workspace:FindFirstChild("MenuScene")
+	end
+	if ctrl._destroyed then
+		return "destroyed", true
+	end
+	if ctrl._arrivalMode == "Game" then
+		return "switched-game", false
+	end
+	if scene == nil then
+		noteTimeout("title-scene")
+	end
+
+	-- Collect + preload the menu scene (Workspace.MenuScene at y~3000) and
+	-- Lighting/Sky/SurfaceGui content.
+	local gateItems: { any } = {}
+	local seen: { [string]: boolean } = {}
+	if scene ~= nil then
+		MenuBootLoader.collectContent(scene, gateItems, seen)
+	end
+	MenuBootLoader.collectContent(Lighting, gateItems, seen)
+	appendTemplateContent(gateItems, seen)
+	if #gateItems > 0 then
+		setPhase(ctrl, "scene-content", "preloading-scene-content")
+		setStatus(ctrl, "Loading textures and meshes…", true)
+		local _, contentTimedOut = preloadBatch(
+			ctrl,
+			gateItems,
+			math.min(MenuBootLoader.ContentGateTimeout, remaining()),
+			"scene-content"
+		)
+		if contentTimedOut then
+			noteTimeout("scene-content")
+		end
+	end
+	if ctrl._destroyed then
+		return "destroyed", true
+	end
+	if ctrl._arrivalMode == "Game" then
+		return "switched-game", false
+	end
+
+	setPhase(ctrl, "scene-queue", "waiting-queue")
+	setStatus(ctrl, "Lighting the harbor…", true)
+	local sceneQueueOk = waitQueueSettle(ctrl, math.min(MenuBootLoader.QueueSettleTimeout, remaining()))
+	if not sceneQueueOk then
+		noteTimeout("scene-queue")
+	end
+	if ctrl._destroyed then
+		return "destroyed", true
+	end
+	if ctrl._arrivalMode == "Game" then
+		return "switched-game", false
+	end
+
+	-- Connect to MainMenuVisible BEFORE firing MenuSceneReady.
+	local theme = ctrl._theme
 	local folder = theme.ensureHandoffSignals()
 	local menuSignal = folder:FindFirstChild(theme.HandoffSignals.MainMenuVisible)
 	local menuVisible = folder:GetAttribute("MainMenuVisible") == true
@@ -1243,10 +1997,10 @@ local function runFlow(ctrl: any, opts: any)
 		end)
 	end
 
+	setPhase(ctrl, "handoff", "menu-scene-ready")
+	setStatus(ctrl, "Lighting the harbor…", true)
 	ctrl._sceneSignaled = true
-	if ctrl.elements ~= nil then
-		ctrl.elements.status.Text = ctrl._readyText
-	end
+	ctrl._contentGateReady = true
 	pcall(function()
 		folder:SetAttribute("MenuSceneReady", true)
 	end)
@@ -1259,33 +2013,561 @@ local function runFlow(ctrl: any, opts: any)
 		warn("[MenuBootLoader] MenuSceneReady signal unavailable.")
 	end
 
-	-- 6. Wait for MainMenuVisible (or maxWait) -------------------------------
-	while not menuVisible and not ctrl._destroyed and os.clock() < deadline do
+	local visibleDeadline = math.min(deadline, os.clock() + MenuBootLoader.MenuVisibleTimeout)
+	while not menuVisible and not ctrl._destroyed and os.clock() < visibleDeadline do
+		if ctrl._arrivalMode == "Game" then
+			break
+		end
 		task.wait(0.05)
 	end
 	if menuConnection ~= nil then
 		menuConnection:Disconnect()
 	end
 	if ctrl._destroyed then
-		return
+		return "destroyed", true
+	end
+	if ctrl._arrivalMode == "Game" then
+		return "switched-game", false
 	end
 	if not menuVisible then
-		warn(string.format("[MenuBootLoader] MainMenuVisible not received within %.1fs; handing off safely.", maxWait))
+		noteTimeout("main-menu-visible")
 	end
 
-	-- 7. Let the final state paint, then fade the 2D paper away --------------
-	task.wait(0.04)
+	setPhase(ctrl, "queue", "waiting-queue")
+	setStatus(ctrl, "Lighting the harbor…", true)
+	local queueOk = waitQueueSettle(ctrl, math.min(MenuBootLoader.QueueSettleTimeout, remaining()))
+	if not queueOk then
+		noteTimeout("queue-settle")
+	end
+	if ctrl._destroyed then
+		return "destroyed", true
+	end
+	if ctrl._arrivalMode == "Game" then
+		return "switched-game", false
+	end
+	if timedOutStage ~= nil then
+		return timedOutStage, true
+	end
+	return "title-ready", false
+end
+
+local function runFlow(ctrl: any, opts: any)
+	local startedAt = os.clock()
+	local maxWait = tonumber(opts.maxWait) or MenuBootLoader.MaxWait
+	local preloadTimeout = tonumber(opts.preloadTimeout) or MenuBootLoader.PreloadTimeout
+	local minDisplay = tonumber(opts.minDisplayTime) or MenuBootLoader.MinDisplayTime
+	if maxWait < 1 then
+		maxWait = 1
+	end
+	if preloadTimeout < 0 then
+		preloadTimeout = 0
+	end
+	local deadline = startedAt + maxWait
+	ctrl._deadline = deadline
+
+	local timedOutStage: string? = nil
+	local function noteTimeout(stage: string)
+		if timedOutStage == nil then
+			timedOutStage = stage
+		end
+		ctrl._gateTimedOut = true
+	end
+
+	local list = ctrl._preloadList
+	-- preloadBatch adds its item count to stats.total; reset before the first batch.
+	ctrl._stats.total = 0
+	ctrl._stats.processed = 0
+	setTelemetry(ctrl, "LoadingPreloadTotal", #list)
+	setTelemetry(ctrl, "LoadingPreloadDone", 0)
+
+	-- 1. Essential preload (all MenuAssets.menu + templates + Lighting) ------
+	setPhase(ctrl, "preload", "preloading-assets")
+	if ctrl._variantIsBlue then
+		setStatus(ctrl, "Loading textures and meshes…", true)
+	end
+	if #list > 0 and preloadTimeout > 0 then
+		local _, batchTimedOut = preloadBatch(
+			ctrl,
+			list,
+			math.min(preloadTimeout, math.max(deadline - os.clock(), 0)),
+			"essential"
+		)
+		if batchTimedOut then
+			ctrl._preloadTimedOut = true
+			noteTimeout("preload")
+			warn("[MenuBootLoader] Essential preload timed out; continuing with content gate.")
+		end
+	elseif #list > 0 then
+		ctrl._preloadTimedOut = true
+	end
+	ctrl._preloadDone = true
 	if ctrl._destroyed then
 		return
 	end
-	if not MenuBootLoader.fadeOut(MenuBootLoader.FadeDuration, true) then
-		MenuBootLoader.destroy()
+	if ctrl._skipped then
+		ctrl._preloadAborted = true
 	end
+	if ctrl.elements ~= nil then
+		ctrl.elements.skip.Visible = false
+	end
+
+	-- 2. Minimum display time (no 1-frame flash), bounded by deadline --------
+	local minUntil = math.min(startedAt + minDisplay, deadline)
+	while os.clock() < minUntil and not ctrl._destroyed do
+		task.wait(0.03)
+	end
+	if ctrl._destroyed then
+		return
+	end
+
+	-- 3. Wait for game:IsLoaded() (bounded). Skip only when explicitly
+	-- non-strict (strictPreload == false + showSkip), never the default.
+	if not ctrl._skipped then
+		setPhase(ctrl, "game-load", "waiting-game-loaded")
+		if ctrl._arrivalMode == "Game" then
+			setStatus(ctrl, "Sailing to your server…", true)
+		end
+		local loaded = game:IsLoaded()
+		while not loaded and not ctrl._destroyed and os.clock() < deadline do
+			if ctrl._arrivalMode == nil then
+				local lateMode = MenuBootLoader.detectArrivalMode()
+				if lateMode ~= nil then
+					enterArrivalMode(ctrl, lateMode)
+				end
+			end
+			task.wait(0.05)
+			loaded = game:IsLoaded()
+		end
+		if ctrl._destroyed then
+			return
+		end
+		if not loaded then
+			noteTimeout("game-loaded")
+		end
+	end
+
+	if ctrl._skipped then
+		completeGateAndFade(ctrl, "skipped-by-caller", false)
+		return
+	end
+
+	-- 4. Late-arriving VoyageMode/VoyageRuntimeMode attributes switch an
+	-- existing boot overlay to the blue arrival gate.
+	if ctrl._arrivalMode == nil then
+		local lateMode = MenuBootLoader.detectArrivalMode()
+		if lateMode ~= nil then
+			enterArrivalMode(ctrl, lateMode)
+		end
+	end
+
+	if ctrl._arrivalMode == "Game" then
+		local reason, timedOut = runGameArrivalGate(ctrl, deadline)
+		if ctrl._destroyed then
+			return
+		end
+		if timedOutStage ~= nil and not timedOut then
+			completeGateAndFade(ctrl, timedOutStage, true)
+			return
+		end
+		completeGateAndFade(ctrl, reason, timedOut)
+		return
+	end
+
+	local reason, timedOut = runTitleGate(ctrl, deadline)
+	if ctrl._destroyed then
+		return
+	end
+	if reason == "switched-game" then
+		local gameReason, gameTimedOut = runGameArrivalGate(ctrl, deadline)
+		if ctrl._destroyed then
+			return
+		end
+		completeGateAndFade(ctrl, gameReason, gameTimedOut)
+		return
+	end
+	if timedOutStage ~= nil and not timedOut then
+		completeGateAndFade(ctrl, timedOutStage, true)
+		return
+	end
+	completeGateAndFade(ctrl, reason, timedOut)
 end
 
 -- ---------------------------------------------------------------------------
--- Public start
+-- Controller factory + blue overlay API
 -- ---------------------------------------------------------------------------
+
+local function createController(opts: any, overlayOnly: boolean): any
+	local theme = Theme
+	local assets = theme.resolveAssets(opts.assets)
+	local arrivalMode = normalizeArrivalMode(opts.arrivalMode)
+	if arrivalMode == nil and not overlayOnly then
+		arrivalMode = MenuBootLoader.detectArrivalMode()
+	end
+	local variant: string
+	if overlayOnly or arrivalMode ~= nil then
+		variant = "blue"
+	elseif opts.variant ~= nil then
+		variant = normalizeVariant(opts.variant)
+	else
+		variant = "menu"
+	end
+	local isBlue = variant == "blue" or arrivalMode ~= nil
+	local statusLines = if isBlue then BlueStatusLines else (theme.BootStatusLines or { "Loading the voyage…" })
+	local readyText = if isBlue then BlueReadyText else (theme.BootReadyText or "The harbor is ready…")
+	local defaultRouteText: string? = nil
+	if type(opts.routeText) == "string" and opts.routeText ~= "" then
+		defaultRouteText = opts.routeText
+	elseif arrivalMode == "Game" then
+		defaultRouteText = "PREPARING THE VOYAGE"
+	elseif arrivalMode == "Lobby" then
+		defaultRouteText = "ENTERING THE CREW LOBBY"
+	end
+	local defaultStatus: string
+	if type(opts.message) == "string" and opts.message ~= "" then
+		defaultStatus = opts.message
+	elseif arrivalMode == "Game" then
+		defaultStatus = "Sailing to your server…"
+	elseif arrivalMode == "Lobby" then
+		defaultStatus = "Sailing to your crew…"
+	else
+		defaultStatus = statusLines[1]
+	end
+
+	local ctrl: any = {
+		_theme = theme,
+		_assets = assets,
+		_options = opts,
+		_overlayOnly = overlayOnly,
+		_variant = variant,
+		_variantIsBlue = variant == "blue",
+		_arrivalMode = arrivalMode,
+		_destroyed = false,
+		_fading = false,
+		_skipped = false,
+		_preloadDone = false,
+		_preloadAborted = false,
+		_preloadTimedOut = false,
+		_sceneSignaled = false,
+		_progress = 0,
+		_allowComplete = false,
+		_statusLocked = overlayOnly or arrivalMode ~= nil,
+		_contentGateReady = overlayOnly and opts.gateGameplay ~= true,
+		_gateTimedOut = false,
+		_gateReason = "pending",
+		_phase = "init",
+		_telemetryFinished = false,
+		_finishReason = nil,
+		_flowDone = false,
+		_gateRestarted = false,
+		_connections = {},
+		_stats = { total = 0, processed = 0, succeeded = 0, failed = 0 },
+		_statusLines = statusLines,
+		_readyText = readyText,
+		_statusText = defaultStatus,
+		_routeText = defaultRouteText,
+		_showPercent = if opts.showPercent ~= nil then opts.showPercent == true else not overlayOnly,
+		_reducedMotion = opts.reducedMotion == true,
+		_preloadList = if overlayOnly then {} else MenuBootLoader.buildPreloadList(assets, opts),
+	}
+	ctrl.elements = nil
+	ctrl.gui = nil
+	ctrl.root = nil
+
+	function ctrl.getBootGui()
+		if ctrl._destroyed then
+			return nil
+		end
+		return ctrl.gui
+	end
+	function ctrl.fadeOut(duration, destroyAfter)
+		return fadeController(ctrl, duration, destroyAfter)
+	end
+	function ctrl.destroy()
+		destroyController(ctrl)
+	end
+	function ctrl.getStats()
+		return {
+			total = ctrl._stats.total,
+			processed = ctrl._stats.processed,
+			succeeded = ctrl._stats.succeeded,
+			failed = ctrl._stats.failed,
+			skipped = ctrl._skipped,
+			timedOut = ctrl._preloadTimedOut or ctrl._gateTimedOut,
+			gateTimedOut = ctrl._gateTimedOut,
+			variant = ctrl._variant,
+			phase = ctrl._phase,
+			gateReason = ctrl._gateReason,
+		}
+	end
+	function ctrl.getLayout()
+		return ctrl._layout
+	end
+	function ctrl.setVariant(nextVariant)
+		return applyVariant(ctrl, nextVariant)
+	end
+	function ctrl.setStatus(text, lock)
+		setStatus(ctrl, text, lock)
+	end
+	function ctrl.setRouteText(text)
+		setRouteText(ctrl, text)
+	end
+	function ctrl.setProgress(fraction)
+		setProgress(ctrl, fraction, true)
+	end
+	function ctrl.enterArrivalMode(mode)
+		return enterArrivalMode(ctrl, mode)
+	end
+	function ctrl.showBlueOverlay(options)
+		local overlayOpts = if type(options) == "table" then options else {}
+		if ctrl._variant ~= "blue" then
+			ctrl._preBlueVariant = ctrl._variant
+		end
+		applyVariant(ctrl, "blue")
+		if ctrl._overlayOnly == true then
+			if type(overlayOpts.message) == "string" and overlayOpts.message ~= "" then
+				setStatus(ctrl, overlayOpts.message, true)
+			end
+			if type(overlayOpts.routeText) == "string" and overlayOpts.routeText ~= "" then
+				setRouteText(ctrl, overlayOpts.routeText)
+			end
+			return ctrl
+		end
+		if ctrl._fadeTween ~= nil then
+			pcall(function()
+				ctrl._fadeTween:Cancel()
+			end)
+			ctrl._fadeTween = nil
+		end
+		ctrl._fading = false
+		if ctrl.gui ~= nil then
+			ctrl.gui.Enabled = true
+		end
+		if ctrl._rootIsCanvas and ctrl.root ~= nil then
+			pcall(function()
+				ctrl.root.GroupTransparency = 0
+			end)
+		end
+		if ctrl._telemetryFinished then
+			ctrl._telemetryFinished = false
+			setTelemetry(ctrl, "LoadingFinishedReason", "")
+			setTelemetry(ctrl, "LoadingFinishedAt", 0)
+		end
+		setRouteText(ctrl, if type(overlayOpts.routeText) == "string" then overlayOpts.routeText else "PREPARING THE VOYAGE")
+		setStatus(ctrl, if type(overlayOpts.message) == "string" then overlayOpts.message else "Sailing to your server…", true)
+		return ctrl
+	end
+	function ctrl.hideBlueOverlay(force)
+		if ctrl._overlayOnly == true then
+			if ctrl._gateStarted == true and force ~= true then
+				return false
+			end
+			destroyController(ctrl)
+			return true
+		end
+		applyVariant(ctrl, ctrl._preBlueVariant or "menu")
+		setRouteText(ctrl, nil)
+		return true
+	end
+	function ctrl.isActive()
+		return not ctrl._destroyed
+	end
+	function ctrl.isGateReady()
+		return ctrl._contentGateReady == true
+	end
+	return ctrl
+end
+
+-- Shows the blue-only loading overlay (same BootScreen component, no map art)
+-- above the menu while a manual teleport is in flight. Returns the overlay
+-- controller. opts may be a message string or:
+--   { message, routeText, assets, gateGameplay = boolean, gateReason, maxWait }
+function MenuBootLoader.showBlueOverlay(options: any?): any
+	local opts: any
+	if type(options) == "string" then
+		opts = { message = options }
+	elseif type(options) == "table" then
+		opts = table.clone(options)
+	else
+		opts = {}
+	end
+	opts.variant = "blue"
+	opts.overlayOnly = true
+
+	local function startGate(ctrl: any)
+		if opts.gateGameplay ~= true or ctrl._gateStarted == true then
+			return
+		end
+		ctrl._gateStarted = true
+		ctrl._arrivalMode = "Game"
+		ctrl._contentGateReady = false
+		setPhase(ctrl, "game-arrival", if type(opts.gateReason) == "string" then opts.gateReason else "waiting-voyage-started")
+		task.spawn(function()
+			local deadline = os.clock() + (tonumber(opts.maxWait) or MenuBootLoader.MaxWait)
+			local ok, reason, timedOut = pcall(runGameArrivalGate, ctrl, deadline)
+			if not ok then
+				warn("[MenuBootLoader] Blue overlay gate error: " .. tostring(reason))
+				completeGateAndFade(ctrl, "error", true)
+			else
+				completeGateAndFade(ctrl, reason, timedOut)
+			end
+		end)
+	end
+
+	if blueOverlay ~= nil and not blueOverlay._destroyed then
+		if type(opts.message) == "string" and opts.message ~= "" then
+			setStatus(blueOverlay, opts.message, true)
+		end
+		if type(opts.routeText) == "string" and opts.routeText ~= "" then
+			setRouteText(blueOverlay, opts.routeText)
+		end
+		startGate(blueOverlay)
+		return blueOverlay
+	end
+
+	local ctrl = createController(opts, true)
+	local okBuild, guiOrErr = pcall(function()
+		return buildScreen(ctrl, ctrl._theme, ctrl._assets, opts)
+	end)
+	if not okBuild or guiOrErr == nil then
+		warn("[MenuBootLoader] Could not build blue overlay: " .. tostring(guiOrErr))
+		return nil
+	end
+	ctrl.gui = guiOrErr
+	ctrl.gui.Name = "BlueLoadingOverlay"
+	ctrl.gui.DisplayOrder = 1100
+	ctrl.gui.Parent = playerGui
+	blueOverlay = ctrl
+
+	local pendingResize = false
+	local resizeConnection = ctrl.gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+		if pendingResize then
+			return
+		end
+		pendingResize = true
+		task.defer(function()
+			pendingResize = false
+			if not ctrl._destroyed then
+				pcall(applyResponsive, ctrl)
+			end
+		end)
+	end)
+	table.insert(ctrl._connections, resizeConnection)
+
+	pcall(applyResponsive, ctrl)
+	pcall(setProgress, ctrl, 0, false)
+	setRouteText(ctrl, ctrl._routeText or "PREPARING THE VOYAGE")
+	setStatus(ctrl, ctrl._statusText or "Sailing to your server…", true)
+	setTelemetry(ctrl, "LoadingVariant", "blue")
+	setTelemetry(ctrl, "LoadingPreloadTotal", 0)
+	setTelemetry(ctrl, "LoadingPreloadDone", 0)
+	setTelemetry(ctrl, "LoadingGateTimedOut", false)
+	setTelemetry(ctrl, "LoadingFinishedReason", "")
+	setTelemetry(ctrl, "LoadingFinishedAt", 0)
+	if opts.gateGameplay == true then
+		setPhase(ctrl, "game-arrival", if type(opts.gateReason) == "string" then opts.gateReason else "waiting-voyage-started")
+		setRouteText(ctrl, if type(opts.routeText) == "string" then opts.routeText else "PREPARING THE VOYAGE")
+		setStatus(ctrl, if type(opts.message) == "string" then opts.message else "Sailing to your server…", true)
+		startGate(ctrl)
+	else
+		setPhase(ctrl, "teleport", if type(opts.gateReason) == "string" then opts.gateReason else "manual-teleport")
+	end
+	return ctrl
+end
+
+-- Hides/destroys the standalone blue teleport overlay (no-op when absent).
+-- An overlay that was promoted to the gameplay arrival gate keeps running and
+-- fades itself once gameplay is ready unless `force == true`.
+function MenuBootLoader.hideBlueOverlay(force: any?): boolean
+	if blueOverlay == nil or blueOverlay._destroyed then
+		blueOverlay = nil
+		return false
+	end
+	if blueOverlay._gateStarted == true and force ~= true then
+		return false
+	end
+	local ctrl = blueOverlay
+	blueOverlay = nil
+	pcall(function()
+		recordFinishedTelemetry(ctrl, ctrl._finishReason or "overlay-hidden")
+	end)
+	destroyController(ctrl)
+	return true
+end
+
+MenuBootLoader.clearBlueOverlay = MenuBootLoader.hideBlueOverlay
+
+function MenuBootLoader.setVariant(variant: any): string
+	local ctrl = active
+	if ctrl == nil or ctrl._destroyed then
+		local overlayCtrl = blueOverlay
+		if overlayCtrl ~= nil and not overlayCtrl._destroyed then
+			return applyVariant(overlayCtrl, variant)
+		end
+		return normalizeVariant(variant)
+	end
+	return applyVariant(ctrl, variant)
+end
+
+function MenuBootLoader.enterArrivalMode(mode: any): boolean
+	local resolved = normalizeArrivalMode(mode)
+	if resolved == nil then
+		return false
+	end
+	if active ~= nil and not active._destroyed then
+		return enterArrivalMode(active, resolved)
+	end
+	if blueOverlay ~= nil and not blueOverlay._destroyed then
+		return enterArrivalMode(blueOverlay, resolved)
+	end
+	return false
+end
+
+-- Ensures the game-arrival gate is running for the active boot controller (or
+-- the blue overlay) even when Game mode arrives late — e.g. during the final
+-- fade or after the title flow already finished. Safe to call repeatedly.
+function MenuBootLoader.ensureGameArrivalGate(options: any?): boolean
+	local gateOpts: any = {
+		message = "Sailing to your server…",
+		routeText = "PREPARING THE VOYAGE",
+		gateGameplay = true,
+		gateReason = "gameplay-arrival",
+	}
+	if type(options) == "table" then
+		for key, value in pairs(options) do
+			gateOpts[key] = value
+		end
+	end
+	local ctrl = active
+	if ctrl ~= nil and not ctrl._destroyed then
+		if ctrl._arrivalMode ~= "Game" then
+			return false
+		end
+		if ctrl._flowDone == true and ctrl._gateRestarted ~= true then
+			ctrl._gateRestarted = true
+			task.spawn(function()
+				local deadline = os.clock() + (tonumber(ctrl._options.maxWait) or MenuBootLoader.MaxWait)
+				local ok, reason, timedOut = pcall(runGameArrivalGate, ctrl, deadline)
+				if not ok then
+					warn("[MenuBootLoader] Late game gate error: " .. tostring(reason))
+					completeGateAndFade(ctrl, "error", true)
+				else
+					completeGateAndFade(ctrl, reason, timedOut)
+				end
+			end)
+			return true
+		end
+		return ctrl._flowDone ~= true
+	end
+	if blueOverlay ~= nil and not blueOverlay._destroyed then
+		if blueOverlay._gateStarted == true then
+			return true
+		end
+		return MenuBootLoader.showBlueOverlay(gateOpts) ~= nil
+	end
+	return MenuBootLoader.showBlueOverlay(gateOpts) ~= nil
+end
+
+
 
 --[[
 	Builds and shows the boot screen, removes the default Roblox loading screen,
@@ -1295,13 +2577,19 @@ end
 	  assets = { [semanticKey] = number | "rbxassetid://..." }  (see MenuTheme.AssetKeys)
 	  audio = { ids/strings/Instances }   menu audio to preload (optional)
 	  preloadList = { ... }               extra essential preload items (optional)
-	  imageKeys = { ... }                 override essential image keys (optional)
-	  maxWait = 12                        hard cap before safe handoff (seconds)
-	  preloadTimeout = 6                  cap on optional preload wait (seconds)
+	  imageKeys = { ... }                 override essential image keys (optional; default = all assets)
+	  templates = true                    collect the 5 menu template MeshPart/SurfaceAppearance content
+	  lighting = true                     collect Lighting/Sky content
+	  contentRoots = { Instance }         extra content trees to preload
+	  variant = "menu" | "blue"           blue = midnight/deep-teal backdrop only
+	  arrivalMode = "Game" | "Lobby"      reserved-server arrival (forces blue + arrival gate)
+	  routeText = "..."                   optional caption above the route track
+	  maxWait = 150                       hard emergency cap before safe handoff (seconds)
+	  preloadTimeout = 120                cap on the essential preload batch (seconds)
 	  minDisplayTime = 0.8                minimum visible time (seconds)
 	  reducedMotion = false
 	  overlayBranding = true|false|nil    nil = auto (show only without close-up or in portrait)
-	  onSkip = function() ... end         optional UI sound hook
+	  onSkip = function() ... end         optional UI sound hook (only when showSkip + strictPreload=false)
 
 	Returns the boot controller (also reachable through module functions).
 ]]
@@ -1313,83 +2601,39 @@ function MenuBootLoader.start(options: any?): any
 		return active
 	end
 
-	local theme = Theme
-	local assets = theme.resolveAssets(opts.assets)
+	local ctrl = createController(opts, false)
+	local theme = ctrl._theme
 
-	local ctrl: any = {
-		_theme = theme,
-		_assets = assets,
-		_options = opts,
-		_destroyed = false,
-		_fading = false,
-		_skipped = false,
-		_preloadDone = false,
-		_preloadAborted = false,
-		_preloadTimedOut = false,
-		_sceneSignaled = false,
-		_progress = 0,
-		_connections = {},
-		_stats = { total = 0, processed = 0, succeeded = 0, failed = 0 },
-		_statusLines = theme.BootStatusLines or { "Loading the voyage…" },
-		_readyText = theme.BootReadyText or "The harbor is ready…",
-		_reducedMotion = opts.reducedMotion == true,
-		_preloadList = MenuBootLoader.buildPreloadList(assets, opts),
-	}
-	ctrl.elements = nil
-	ctrl.gui = nil
-	ctrl.root = nil
-
-	-- Methods for callers that hold the controller.
-	function ctrl.getBootGui()
-		if ctrl._destroyed then
-			return nil
-		end
-		return ctrl.gui
-	end
-	function ctrl.fadeOut(duration, destroyAfter)
-		if active == ctrl then
-			return MenuBootLoader.fadeOut(duration, destroyAfter)
-		end
-		return false
-	end
-	function ctrl.destroy()
-		if active == ctrl then
-			MenuBootLoader.destroy()
-		else
-			ctrl._destroyed = true
-			if ctrl.gui ~= nil then
-				ctrl.gui:Destroy()
-				ctrl.gui = nil
-			end
-		end
-	end
-	function ctrl.getStats()
-		return {
-			total = ctrl._stats.total,
-			processed = ctrl._stats.processed,
-			succeeded = ctrl._stats.succeeded,
-			failed = ctrl._stats.failed,
-			skipped = ctrl._skipped,
-			timedOut = ctrl._preloadTimedOut,
-		}
-	end
-	function ctrl.getLayout()
-		return ctrl._layout
-	end
+	-- Telemetry is published from the first frame so QA can poll it.
+	setTelemetry(ctrl, "LoadingVariant", ctrl._variant)
+	setTelemetry(ctrl, "LoadingPreloadTotal", #ctrl._preloadList)
+	setTelemetry(ctrl, "LoadingPreloadDone", 0)
+	setTelemetry(ctrl, "LoadingPhase", "init")
+	setTelemetry(ctrl, "LoadingGateReason", "pending")
+	setTelemetry(ctrl, "LoadingGateTimedOut", false)
+	setTelemetry(ctrl, "LoadingFinishedReason", "")
+	setTelemetry(ctrl, "LoadingFinishedAt", 0)
+	setTelemetry(ctrl, "LoadingStatusText", ctrl._statusText)
 
 	-- Build the ScreenGui before touching the default loading screen.
 	local okBuild, guiOrErr = pcall(function()
-		return buildScreen(ctrl, theme, assets, opts)
+		return buildScreen(ctrl, theme, ctrl._assets, opts)
 	end)
 	if not okBuild or guiOrErr == nil then
 		warn("[MenuBootLoader] Could not build BootScreen: " .. tostring(guiOrErr))
+		ctrl._contentGateReady = true
 		pcall(function()
 			ReplicatedFirst:RemoveDefaultLoadingScreen()
 		end)
 		local folder = theme.ensureHandoffSignals()
+		pcall(function()
+			folder:SetAttribute("MenuSceneReady", true)
+		end)
 		local sceneEvent = folder:FindFirstChild(theme.HandoffSignals.SceneReady)
 		if sceneEvent and sceneEvent:IsA("BindableEvent") then
-			sceneEvent:Fire()
+			pcall(function()
+				sceneEvent:Fire()
+			end)
 		end
 		return ctrl
 	end
@@ -1425,15 +2669,14 @@ function MenuBootLoader.start(options: any?): any
 	pcall(applyResponsive, ctrl)
 	pcall(setProgress, ctrl, 0, false)
 
-	-- Drive the async handoff flow on its own thread.
+	-- Drive the async gate + handoff flow on its own thread.
 	task.spawn(function()
 		local okFlow, flowErr = pcall(runFlow, ctrl, opts)
+		ctrl._flowDone = true
 		if not okFlow and not ctrl._destroyed then
 			warn("[MenuBootLoader] Boot flow error: " .. tostring(flowErr))
-			-- Never leave the player behind the overlay.
-			if not MenuBootLoader.fadeOut(MenuBootLoader.FadeDuration, true) then
-				MenuBootLoader.destroy()
-			end
+			ctrl._finishReason = "flow-error"
+			completeGateAndFade(ctrl, "flow-error", true)
 		end
 	end)
 

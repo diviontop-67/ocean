@@ -13,8 +13,9 @@ break ahead) and upgrades the rendering pipeline:
     the target resolution; fine octaves are kept low-amplitude and smooth
     (no pepper noise);
   * the six faces are sampled from one continuous 360-degree direction field
-    using the standard OpenGL/Roblox cubemap mapping, so all cube edges and
-    corners match mathematically;
+    using the standard cubemap mapping, then Up/Dn are rotated 90 deg CW/CCW
+    to Roblox's SkyboxUp/SkyboxDn pole convention, so all cube edges and
+    corners match in-engine;
   * base and flash sets share one geometry pass: lightning only changes
     intensity/light color, never cloud shape;
   * subtle deterministic triangular dither before 8-bit RGB quantization to
@@ -65,6 +66,18 @@ FACES = {
     "Ft": lambda s, t: (-s, -t, -1.0),
 }
 ROBLOX_ORDER = ["Bk", "Dn", "Ft", "Lf", "Rt", "Up"]
+
+# Roblox Sky applies its own pole convention on top of the standard cubemap
+# face order: relative to raw OpenGL cube faces, SkyboxUp is rotated 90 deg CW
+# and SkyboxDn 90 deg CCW (Roblox Staff "Custom Skyboxes 101"). Rendering in
+# OpenGL direction space and rotating the two pole faces at export keeps every
+# shared edge continuous in the engine.
+def orient_for_roblox(face: str, arr: np.ndarray) -> np.ndarray:
+    if face == "Up":
+        return np.rot90(arr, k=-1)  # 90 deg clockwise
+    if face == "Dn":
+        return np.rot90(arr, k=1)   # 90 deg counter-clockwise
+    return arr
 
 
 class Noise3D:
@@ -402,20 +415,21 @@ def edge_line(img: np.ndarray, side: str) -> np.ndarray:
     return img[-1, :, :]
 
 
-# Verified shared-edge adjacencies for the standard cubemap mapping above.
+# Verified shared-edge adjacencies for the exported Roblox-oriented faces
+# (OpenGL side faces; Up rotated 90 deg CW; Dn rotated 90 deg CCW).
 EDGE_CHECKS = [
     ("Rt", "R", "Ft", "L", False),
     ("Rt", "L", "Bk", "R", False),
     ("Lf", "L", "Ft", "R", False),
     ("Lf", "R", "Bk", "L", False),
-    ("Ft", "T", "Up", "T", True),
-    ("Ft", "B", "Dn", "B", True),
-    ("Bk", "T", "Up", "B", False),
-    ("Bk", "B", "Dn", "T", False),
-    ("Rt", "T", "Up", "R", True),
-    ("Rt", "B", "Dn", "R", False),
-    ("Lf", "T", "Up", "L", False),
-    ("Lf", "B", "Dn", "L", True),
+    ("Bk", "T", "Up", "L", False),
+    ("Ft", "T", "Up", "R", True),
+    ("Lf", "T", "Up", "T", True),
+    ("Rt", "T", "Up", "B", False),
+    ("Bk", "B", "Dn", "L", True),
+    ("Ft", "B", "Dn", "R", False),
+    ("Rt", "B", "Dn", "T", False),
+    ("Lf", "B", "Dn", "B", True),
 ]
 
 
@@ -426,9 +440,9 @@ def corner_pixels(face: str, cx: int, cy: int, cz: int, size: int) -> tuple[int,
     elif face == "Lf":
         s, t = cz, -cy
     elif face == "Up":
-        s, t = cx, cz
+        s, t = -cz, cx
     elif face == "Dn":
-        s, t = cx, -cz
+        s, t = -cz, -cx
     elif face == "Bk":
         s, t = cx, -cy
     else:  # Ft
@@ -500,6 +514,8 @@ def render_face_job(job: tuple) -> tuple:
     """Worker: render one face at output resolution and write base+flash PNGs."""
     face, size, out_dir = job
     base_arr, flash_arr = render_face(face, size)
+    base_arr = orient_for_roblox(face, base_arr)
+    flash_arr = orient_for_roblox(face, flash_arr)
     Image.fromarray(base_arr, "RGB").save(os.path.join(out_dir, f"StormSkyV6_{face}.png"))
     Image.fromarray(flash_arr, "RGB").save(os.path.join(out_dir, f"StormSkyV6Flash_{face}.png"))
     return ("face", face)
