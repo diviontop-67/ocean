@@ -2,9 +2,14 @@
 
 Captured in Roblox Studio Local Play (runtime `Client`, single client, quality tier `high`, logical viewport `1274x406`, physical capture `1911x609`) using the in-game Studio-only **Ocean Look Lab** (`OceanLookComparisonController`) and real mouse clicks. The weather stages were switched through the lab's existing `SetStormStage` path; the three looks were switched through `StormOceanRenderer:setLook` via the lab buttons.
 
-## Matched captures (3 looks × 4 stages)
+## Matched conditions
 
-Each PNG was captured with the same explicit world camera (`camera_position = -181.3, 20.7, 8.0`, `look_at = -215.5, 5.7, 44.4`), the same storm preset path, and the same quality tier. Each `CAPTURE COMPARISON` record in `comparison_records.json` confirms the active `LookId`, `Stage`, resolved sea state, template applied, map IDs, camera CFrame, viewport and server time.
+- **Fixed ship pose:** `ShipRoot` was temporarily anchored at open-ocean pose `(-300, 4, -120)` facing `-Z` (`anchored=true`, `SailFurled=true`, `AnchorState=Raised`, zero linear/angular velocity) for the whole capture session. `camera_pose_log.json` confirms the ship stayed at `-300.000, 4.000, -120.000` for all 12 captures.
+- **Camera:** the standard helm chase camera followed the fixed ship. Camera CFrame was logged before every capture; all 12 captures stayed within `0.134` studs position and `0.00076` look-vector delta of the first capture (`-300.000, 25.902, -54.198` / look `0.000, -0.242, -0.970`). No `screen_capture` camera override was relied on.
+- **Capture records:** each `CAPTURE COMPARISON` click wrote `OceanComparisonRecord` confirming active `LookId`, `Stage`, resolved sea state, template applied, map IDs, camera CFrame, viewport and server time; all 12 records matched their intended look/stage (`ALL_MATCHED true`) and Reset returned to `NorthAtlanticV6` / `FullStorm`.
+- **Capture timing:** FullStorm was captured in a fresh session before any auto EyeRelief/Squall event; stage transitions settled for 5.5 s before capture and look blends settled for 2.1 s.
+
+## Matched captures (3 looks × 4 stages)
 
 | Stage (sea state) | NorthAtlanticV6 | AbyssalGlass | WindCombedSteel |
 |---|---|---|---|
@@ -15,7 +20,7 @@ Each PNG was captured with the same explicit world camera (`camera_position = -1
 
 Contact sheet: `contact_sheet.png` (labels row = stage, column = look; left HUD/lab panel cropped in the sheet only).
 
-Visible result: V6 remains the cold navy/slate baseline; Abyssal Glass reads smoother and glossier with broader soft highlights and restrained foam; Wind-Combed Steel reads rougher with dense wind-aligned ripple ridges and more broken foam/streaks. Stage transitions remain readable in all three looks. Default remains `NorthAtlanticV6`.
+Visible result with identical ship pose and camera: V6 remains the deep navy/slate baseline; Abyssal Glass reads smoother and glossier with broad soft silver-blue reflection and restrained foam; Wind-Combed Steel reads rougher with dense wind-aligned ripple ridges and more broken foam/streaks. Stage transitions remain readable in all three looks. Default remains `NorthAtlanticV6`.
 
 ## 50-switch leak check
 
