@@ -38,6 +38,27 @@ function SalvageNodeService:_sessionId(player: Player): string?
 	return self.Ctx.ServiceUtil ~= nil and self.Ctx.ServiceUtil.getPlayerSessionId(player) or nil
 end
 
+-- Physical character proximity, or (for solo helm access) the active ship
+-- alongside the wreck while the player is actually seated at the HelmSeat.
+function SalvageNodeService:_withinSearchReach(player: Player, node: BasePart, root: BasePart?, maxDist: number): boolean
+	if node == nil then
+		return false
+	end
+	if root ~= nil and (root.Position - node.Position).Magnitude <= maxDist + 2 then
+		return true
+	end
+	if self.Ctx.Stations ~= nil and type(self.Ctx.Stations.IsHelmSeated) == "function" then
+		local okSeat, seated = pcall(self.Ctx.Stations.IsHelmSeated, self.Ctx.Stations, player)
+		if okSeat and seated == true and self.Ctx.ServiceUtil ~= nil then
+			local shipRoot = self.Ctx.ServiceUtil.getShipRoot()
+			if shipRoot ~= nil and shipRoot:IsA("BasePart") then
+				return (shipRoot.Position - node.Position).Magnitude <= maxDist + 26
+			end
+		end
+	end
+	return false
+end
+
 function SalvageNodeService:_cancel(player: Player, reason: string)
 	if self.ActiveByUser[player.UserId] ~= nil then
 		self.ActiveByUser[player.UserId] = nil
@@ -78,7 +99,8 @@ function SalvageNodeService:RequestSearch(player: Player, rawNodeId: any): boole
 		return false
 	end
 	local maxDist = (self.Ctx.GameConfig and self.Ctx.GameConfig.Limits.SalvageNodeMaxDistance) or 12
-	if (root.Position - node.Position).Magnitude > maxDist + 1 then
+	local withinReach = self:_withinSearchReach(player, node, root, maxDist)
+	if not withinReach then
 		if self.Ctx.Remotes ~= nil and self.Ctx.Remotes.SalvageSearchResult ~= nil then
 			pcall(function()
 				self.Ctx.Remotes.SalvageSearchResult:FireClient(player, { Success = false, NodeId = rawNodeId, Message = "Move closer to search." })
@@ -212,7 +234,7 @@ function SalvageNodeService:_tick()
 			local sessionId = self:_sessionId(player)
 			local root = self.Ctx.ServiceUtil ~= nil and self.Ctx.ServiceUtil.getCharacterRoot(player) or nil
 			local maxDist = (self.Ctx.GameConfig and self.Ctx.GameConfig.Limits.SalvageNodeMaxDistance) or 12
-			if sessionId == nil or root == nil or (root.Position - search.Node.Position).Magnitude > maxDist + 2 then
+			if sessionId == nil or root == nil or not self:_withinSearchReach(player, search.Node, root, maxDist) then
 				self:_cancel(player, "Move closer to continue searching.")
 			elseif now - search.StartedAt >= search.Duration then
 				self:_completeSearch(player, search, sessionId)

@@ -57,6 +57,23 @@ local MonsterEncounterServiceModule = req("MonsterEncounterService")
 local VoyageSettlementServiceModule = req("VoyageSettlementService")
 local GreyboxWorld = req("GreyboxWorld")
 
+-- Ship-shared systems live in ReplicatedStorage.ShipShared.
+local ShipDeckWaterControllerModule = nil
+do
+	local shipShared = ReplicatedStorage:FindFirstChild("ShipShared") or ReplicatedStorage:WaitForChild("ShipShared", 15)
+	if shipShared ~= nil then
+		local mod = shipShared:FindFirstChild("ShipDeckWaterController") or shipShared:WaitForChild("ShipDeckWaterController", 10)
+		if mod ~= nil then
+			local ok, res = pcall(require, mod)
+			if ok then
+				ShipDeckWaterControllerModule = res
+			else
+				warn("[GameplayBootstrap] require ShipDeckWaterController failed: " .. tostring(res))
+			end
+		end
+	end
+end
+
 -- Shared pure modules ---------------------------------------------------------
 local GameplayShared = ReplicatedStorage:WaitForChild("GameplayShared", 20)
 local function shared(name: string): any
@@ -92,6 +109,7 @@ local SettlementRules = shared("SettlementRules")
 local VoyageRules = shared("VoyageRules")
 local CargoRules = shared("CargoRules")
 local MonsterCatalog = shared("MonsterCatalog")
+local BrokenFleetTrapRules = shared("BrokenFleetTrapRules")
 local TutorialCatalog = shared("TutorialCatalog")
 local CrewSignalCatalog = shared("CrewSignalCatalog")
 
@@ -145,6 +163,7 @@ local ctx: any = {
 	VoyageRules = VoyageRules,
 	CargoRules = CargoRules,
 	MonsterCatalog = MonsterCatalog,
+	BrokenFleetTrapRules = BrokenFleetTrapRules,
 	TutorialCatalog = TutorialCatalog,
 	CrewSignalCatalog = CrewSignalCatalog,
 	Remotes = remotes,
@@ -183,6 +202,8 @@ local function sendInitialState(player: Player)
 				Atlas = profile.Atlas,
 				Bestiary = profile.Bestiary,
 				LifetimeStats = profile.LifetimeStats,
+				SpecimensCollected = profile.SpecimensCollected or 0,
+				TrapSpecimen = profile.TrapSpecimen or {},
 			})
 		end)
 	end
@@ -274,6 +295,11 @@ local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
 			end
 			if ctx.ShipDamage ~= nil then
 				ctx.ShipDamage:ResetForVoyage()
+			end
+			if ctx.DeckWater ~= nil then
+				pcall(function()
+					ctx.DeckWater:reset()
+				end)
 			end
 			if ctx.Anchor ~= nil then
 				ctx.Anchor:SetState("Raised")
@@ -439,6 +465,7 @@ ctx.Tutorial = TutorialServiceModule and TutorialServiceModule.new(ctx) or nil
 ctx.CrewSignal = CrewSignalServiceModule and CrewSignalServiceModule.new(ctx) or nil
 ctx.Refit = RefitServiceModule and RefitServiceModule.new(ctx) or nil
 ctx.ShipDamage = ShipDamageServiceModule and ShipDamageServiceModule.new(ctx) or nil
+ctx.DeckWater = nil
 ctx.Anchor = AnchorServiceModule and AnchorServiceModule.new(ctx) or nil
 ctx.Stations = ShipStationServiceModule and ShipStationServiceModule.new(ctx) or nil
 ctx.POI = POIServiceModule and POIServiceModule.new(ctx) or nil
@@ -509,6 +536,8 @@ if profileAdapter ~= nil then
 					Atlas = profile.Atlas,
 					Bestiary = profile.Bestiary,
 					LifetimeStats = profile.LifetimeStats,
+					SpecimensCollected = profile.SpecimensCollected or 0,
+					TrapSpecimen = profile.TrapSpecimen or {},
 				})
 			end)
 		end
@@ -564,6 +593,36 @@ end
 if ctx.ShipDamage ~= nil then
 	pcall(function()
 		ctx.ShipDamage:Start()
+	end)
+end
+-- Server-owned deck water / green-water simulation (single sampler and ship root).
+if ShipDeckWaterControllerModule ~= nil and ctx.ShipDamage ~= nil then
+	task.spawn(function()
+		local shipModel = Workspace:WaitForChild("ExistingShip", 25)
+		if shipModel == nil then
+			return
+		end
+		local root = shipModel.PrimaryPart or shipModel:FindFirstChild("ShipRoot")
+		if root == nil then
+			return
+		end
+		local ok, controller = pcall(ShipDeckWaterControllerModule.new, { root = root, model = shipModel }, {
+			shipDamage = ctx.ShipDamage,
+			getShipDamage = function()
+				return ctx.ShipDamage
+			end,
+		})
+		if not ok or controller == nil then
+			warn("[GameplayBootstrap] ShipDeckWaterController.new failed: " .. tostring(controller))
+			return
+		end
+		ctx.DeckWater = controller
+		local okStart, err = pcall(function()
+			controller:start()
+		end)
+		if not okStart then
+			warn("[GameplayBootstrap] ShipDeckWaterController:start failed: " .. tostring(err))
+		end
 	end)
 end
 if ctx.Anchor ~= nil then
@@ -718,6 +777,7 @@ if remotes.RequestContinueVoyage ~= nil then
 				pcall(function()
 					root.AssemblyLinearVelocity = Vector3.zero
 					root.AssemblyAngularVelocity = Vector3.zero
+					root:SetAttribute("TT_HatchesSecured", true)
 					local ship = ServiceUtil.getShipModel()
 					if ship ~= nil then
 						ship:PivotTo(startCF)

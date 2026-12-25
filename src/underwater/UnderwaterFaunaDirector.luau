@@ -8,9 +8,13 @@ UnderwaterFaunaDirector - client-side spawner/culler for fish schools.
   despawn beyond FarRadius) so schools never pop in/out at the boundary.
 - Tier budgets: Desktop vs Mobile cap visible schools and fish; the nearest
   schools win.
-- Visuals are pooled low-poly Parts / MeshParts (manifest asset IDs when
-  available, procedural wedge fallback) and driven analytically from each
-  school's interpolated centre.
+- Visuals are pooled pre-imported fish template clones (Model/MeshPart from
+  ReplicatedStorage.TempestTideAssets.Underwater via UnderwaterAssetManifest,
+  LOD1 preferred on Mobile) with procedural wedge fallback when a template is
+  missing, driven analytically from each school's interpolated centre.
+- Asset wiring QA attrs published on the world folder (client-local):
+  AssetReady_<key> / AssetMissing_<key> plus FaunaTemplatesFound,
+  FaunaAssetReady, FaunaAssetMissing, FaunaAssetManifest.
 - QA attrs published on the world folder (client-local): FaunaReady,
   FaunaSeed, FaunaTier, FaunaSchoolTotal, FaunaVisibleSchools,
   FaunaVisibleFish, FaunaCulledSchools, FaunaSimTicks, FaunaUpdateMs,
@@ -39,6 +43,27 @@ if FishSchool == nil then
 	end)
 	if ok then
 		FishSchool = mod
+	end
+end
+
+-- Runtime manifest module (UnderwaterAssetManifest); optional in pure tests.
+local UnderwaterAssetManifest = nil
+do
+	local ok, mod = pcall(function()
+		if script ~= nil and script.Parent ~= nil then
+			return require(script.Parent:WaitForChild("UnderwaterAssetManifest", 2))
+		end
+		return require("./UnderwaterAssetManifest")
+	end)
+	if ok and type(mod) == "table" then
+		UnderwaterAssetManifest = mod
+	else
+		local ok2, mod2 = pcall(function()
+			return require("./UnderwaterAssetManifest")
+		end)
+		if ok2 and type(mod2) == "table" then
+			UnderwaterAssetManifest = mod2
+		end
 	end
 end
 
@@ -135,12 +160,15 @@ end
 local FishPool = {}
 FishPool.__index = FishPool
 
-function FishPool.new(root)
+function FishPool.new(root, templates)
 	local self = setmetatable({}, FishPool)
 	self.Root = root
 	self.FreeProcedural = {}
 	self.FreeMesh = {}
+	self.FreeTemplate = {}
+	self.Templates = templates or {}
 	self.Total = 0
+	self.TemplateClones = 0
 	return self
 end
 
@@ -227,8 +255,119 @@ function FishPool:acquireMesh(key, size, color)
 	return part
 end
 
+function FishPool:_makeTemplate(templateKey, template, qaKey)
+	local ok, clone = pcall(function()
+		return template:Clone()
+	end)
+	if not ok or clone == nil then
+		return nil
+	end
+	local hasPart = false
+	local function decorate(inst)
+		if inst:IsA("BasePart") then
+			hasPart = true
+			inst.Anchored = true
+			inst.CanCollide = false
+			inst.CanQuery = false
+			inst.CanTouch = false
+			inst.CastShadow = false
+			inst.Massless = true
+			if inst.SetAttribute ~= nil then
+				pcall(function()
+					inst:SetAttribute("Decorative", true)
+					inst:SetAttribute("TemplateKey", templateKey)
+					if qaKey ~= nil then
+						inst:SetAttribute("AssetKey", qaKey)
+					end
+				end)
+			end
+		end
+	end
+	if clone:IsA("Model") then
+		for _, desc in ipairs(clone:GetDescendants()) do
+			decorate(desc)
+		end
+		pcall(function()
+			clone:PivotTo(CFrame.new(0, -5000, 0))
+		end)
+	elseif clone:IsA("BasePart") then
+		decorate(clone)
+		clone.CFrame = CFrame.new(0, -5000, 0)
+	else
+		clone:Destroy()
+		return nil
+	end
+	if not hasPart then
+		clone:Destroy()
+		return nil
+	end
+	if clone.SetAttribute ~= nil then
+		pcall(function()
+			clone:SetAttribute("Decorative", true)
+			clone:SetAttribute("TemplateKey", templateKey)
+			clone:SetAttribute("PoolBucket", templateKey)
+			if qaKey ~= nil then
+				clone:SetAttribute("AssetKey", qaKey)
+			end
+		end)
+	end
+	self.Total += 1
+	self.TemplateClones += 1
+	return clone
+end
+
+-- Acquire a pooled clone of a pre-imported fish template (Model or MeshPart).
+-- No per-frame allocation: clones are created once and reused by bucket key.
+function FishPool:acquireTemplate(templateKey, template, qaKey)
+	if type(templateKey) ~= "string" or template == nil then
+		return nil
+	end
+	local bucket = self.FreeTemplate[templateKey]
+	if bucket == nil then
+		bucket = {}
+		self.FreeTemplate[templateKey] = bucket
+	end
+	local inst = table.remove(bucket)
+	if inst == nil then
+		inst = self:_makeTemplate(templateKey, template, qaKey)
+		if inst == nil then
+			return nil
+		end
+	end
+	if inst:IsA("BasePart") then
+		inst.Transparency = 0
+	end
+	return inst
+end
+
 function FishPool:release(part)
 	if part == nil then
+		return
+	end
+	local bucketKey = nil
+	if part.SetAttribute ~= nil then
+		local ok, value = pcall(function()
+			return part:GetAttribute("PoolBucket")
+		end)
+		if ok and type(value) == "string" then
+			bucketKey = value
+		end
+	end
+	if bucketKey ~= nil then
+		if part:IsA("Model") then
+			pcall(function()
+				part:PivotTo(CFrame.new(0, -5000, 0))
+			end)
+		else
+			part.CFrame = CFrame.new(0, -5000, 0)
+		end
+		part.Parent = self.Root
+		local bucket = self.FreeTemplate[bucketKey]
+		if bucket == nil then
+			bucket = {}
+			self.FreeTemplate[bucketKey] = bucket
+		end
+		bucket[#bucket + 1] = part
 		return
 	end
 	part.CFrame = CFrame.new(0, -5000, 0)
@@ -252,8 +391,14 @@ function FishPool:destroy()
 			list[i]:Destroy()
 		end
 	end
+	for _, list in pairs(self.FreeTemplate) do
+		for i = 1, #list do
+			list[i]:Destroy()
+		end
+	end
 	self.FreeProcedural = {}
 	self.FreeMesh = {}
+	self.FreeTemplate = {}
 	self.Total = 0
 end
 
@@ -453,6 +598,18 @@ local function resolveTierBudgets(config, tier)
 	return { maxSchools = base.maxSchools, maxFish = base.maxFish, stepHz = base.stepHz }
 end
 
+local function countTemplateInstances(map)
+	local n = 0
+	if type(map) == "table" then
+		for key, value in pairs(map) do
+			if type(key) == "string" and typeof(value) == "Instance" then
+				n += 1
+			end
+		end
+	end
+	return n
+end
+
 function UnderwaterFaunaDirector.new(options)
 	options = options or {}
 	if FishSchool == nil then
@@ -463,7 +620,7 @@ function UnderwaterFaunaDirector.new(options)
 	self.World = options.world or Workspace:FindFirstChild("UnderwaterWorld")
 	self.Config = options.config or {}
 	self.Habitat = options.habitat
-	self.Manifest = options.manifest
+	self.Manifest = options.manifest or UnderwaterAssetManifest
 	self.Root = options.parent
 	self.Running = false
 	self.Active = true
@@ -477,6 +634,31 @@ function UnderwaterFaunaDirector.new(options)
 	self.CullingAccumulator = 0
 	self.AttrAccumulator = 0
 	self.SimTicks = 0
+	self.AssetQa = {}
+	self.AssetReadyCount = 0
+	self.AssetMissingCount = 0
+
+	-- Resolve pre-imported fish templates (ReplicatedStorage.TempestTideAssets.
+	-- Underwater) once at construction; missing templates -> procedural fallback.
+	if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.resolveTemplates) == "function" then
+		local templates = UnderwaterAssetManifest.resolveTemplates({
+			assetTemplates = options.assetTemplates or options.templates,
+			assetFolder = options.assetFolder or options.assetsFolder,
+		})
+		self.Templates = templates
+	else
+		local templates = {}
+		local explicit = options.assetTemplates or options.templates
+		if type(explicit) == "table" then
+			for key, value in pairs(explicit) do
+				if type(key) == "string" and typeof(value) == "Instance" then
+					templates[key] = value
+				end
+			end
+		end
+		self.Templates = templates
+	end
+	self.TemplateCount = countTemplateInstances(self.Templates)
 
 	-- Tier: explicit option wins, otherwise touch-only devices are Mobile.
 	local tier = options.tier
@@ -558,6 +740,9 @@ function UnderwaterFaunaDirector.new(options)
 		CulledSchools = #self.Schools,
 		SimTicks = 0,
 		Pooled = 0,
+		TemplatesFound = self.TemplateCount,
+		AssetsReady = 0,
+		AssetsMissing = 0,
 	}
 	return self
 end
@@ -616,6 +801,92 @@ function UnderwaterFaunaDirector:_neighborsFor(school)
 	return out
 end
 
+-- Asset wiring QA: AssetReady_<key> / AssetMissing_<key> on the world folder.
+-- Only writes when a key's state changes (never per-frame, no allocations).
+function UnderwaterFaunaDirector:_publishAssetStatus(key, ready)
+	if type(key) ~= "string" or key == "" then
+		return
+	end
+	ready = ready == true
+	local previous = self.AssetQa[key]
+	if previous == ready then
+		return
+	end
+	self.AssetQa[key] = ready
+	if previous == nil then
+		if ready then
+			self.AssetReadyCount += 1
+		else
+			self.AssetMissingCount += 1
+		end
+	elseif ready then
+		self.AssetReadyCount += 1
+		self.AssetMissingCount -= 1
+	else
+		self.AssetReadyCount -= 1
+		self.AssetMissingCount += 1
+	end
+	self.State.AssetsReady = self.AssetReadyCount
+	self.State.AssetsMissing = self.AssetMissingCount
+	if self.World ~= nil and self.World.Parent ~= nil then
+		self.World:SetAttribute("AssetReady_" .. key, ready)
+		self.World:SetAttribute("AssetMissing_" .. key, not ready)
+	end
+end
+
+function UnderwaterFaunaDirector:_flushAssetAttrs()
+	if self.World == nil or self.World.Parent == nil then
+		return
+	end
+	for key, ready in pairs(self.AssetQa) do
+		self.World:SetAttribute("AssetReady_" .. key, ready)
+		self.World:SetAttribute("AssetMissing_" .. key, not ready)
+	end
+end
+
+-- Seed QA for every species used by the deterministic school specs so missing
+-- templates are visible before a school first enters view distance.
+function UnderwaterFaunaDirector:_seedAssetQa()
+	if FishSchool == nil then
+		return
+	end
+	local preferredLod = if self.Tier == "Mobile" then 1 else 0
+	local seen = {}
+	for i = 1, #self.Schools do
+		local school = self.Schools[i]
+		local sp = school.Species
+		if type(sp) == "table" then
+			local keys = sp.modelKeys or if sp.modelKey ~= nil then { sp.modelKey } else nil
+			if type(keys) == "table" and #keys > 0 then
+				local first = keys[1]
+				local canonical = first
+				if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.resolveKey) == "function" then
+					canonical = UnderwaterAssetManifest.resolveKey(first) or first
+					canonical = UnderwaterAssetManifest.resolveLogicalKey(canonical) or canonical
+				end
+				if not seen[canonical] then
+					seen[canonical] = true
+					local templateKey, template = FishSchool.pickSpeciesTemplate(self.Templates, sp, preferredLod)
+					local ready = templateKey ~= nil and template ~= nil
+					if not ready and self.Manifest ~= nil then
+						local assets = self.Manifest.Assets or self.Manifest.assets
+						if type(assets) == "table" then
+							local entry = assets[canonical]
+							if entry == nil and #keys > 0 then
+								entry = assets[keys[1]]
+							end
+							if entry ~= nil and FishSchool.meshIdFromEntry(entry) ~= nil then
+								ready = true
+							end
+						end
+					end
+					self:_publishAssetStatus(canonical, ready)
+				end
+			end
+		end
+	end
+end
+
 function UnderwaterFaunaDirector:_showSchool(school)
 	if school.VisualState == "Visible" and school.Visual ~= nil then
 		return
@@ -630,7 +901,13 @@ function UnderwaterFaunaDirector:_showSchool(school)
 	end
 	school.Visible = true
 	school.VisualState = "Visible"
-	school:buildVisual(folder, self.Manifest, self.Pool)
+	local visual = school:buildVisual(folder, self.Manifest, self.Pool, self.Templates, {
+		tier = self.Tier,
+		preferLod = if self.Tier == "Mobile" then 1 else 0,
+	})
+	if visual ~= nil and type(visual.assetKey) == "string" then
+		self:_publishAssetStatus(visual.assetKey, visual.assetReady == true)
+	end
 end
 
 function UnderwaterFaunaDirector:_hideSchool(school)
@@ -742,6 +1019,10 @@ function UnderwaterFaunaDirector:_publishAttrs(force)
 	self.World:SetAttribute("FaunaFarRadius", self.FarRadius)
 	self.World:SetAttribute("FaunaMaxSchools", self.Budget.maxSchools)
 	self.World:SetAttribute("FaunaMaxFish", self.Budget.maxFish)
+	self.World:SetAttribute("FaunaTemplatesFound", self.TemplateCount)
+	self.World:SetAttribute("FaunaAssetReady", self.AssetReadyCount)
+	self.World:SetAttribute("FaunaAssetMissing", self.AssetMissingCount)
+	self.World:SetAttribute("FaunaAssetManifest", self.Manifest ~= nil)
 end
 
 function UnderwaterFaunaDirector:setDiverPosition(pos)
@@ -800,7 +1081,7 @@ function UnderwaterFaunaDirector:start()
 			poolFolder.Name = "FishPool"
 			poolFolder.Parent = root
 		end
-		self.Pool = FishPool.new(poolFolder)
+		self.Pool = FishPool.new(poolFolder, self.Templates)
 	end)
 	if not ok then
 		warn("[UnderwaterFaunaDirector] pool init failed: " .. tostring(err))
@@ -811,6 +1092,8 @@ function UnderwaterFaunaDirector:start()
 	self.State.Ready = true
 	self.State.Pooled = self.Pool.Total
 	self:_rebuildGrid()
+	self:_seedAssetQa()
+	self:_flushAssetAttrs()
 	local cam = Workspace.CurrentCamera
 	local camPos = if cam ~= nil then cam.CFrame.Position else Vector3.zero
 	self:_cull(camPos)
@@ -883,8 +1166,22 @@ function UnderwaterFaunaDirector:setTier(tier)
 		self.Schools[i].StepHz = self.Budget.stepHz
 		self.Schools[i].StepDt = 1 / self.Budget.stepHz
 	end
+	-- Rebuild visible visuals so LOD preference (desktop base / mobile LOD1)
+	-- matches the new tier; pooled clones are reused on the next cull.
+	for i = 1, #self.Schools do
+		local school = self.Schools[i]
+		if school.Visible or school.Visual ~= nil then
+			self:_hideSchool(school)
+		end
+	end
+	self.VisibleSchools = {}
+	self.State.VisibleSchools = 0
+	self.State.VisibleFish = 0
+	self.State.CulledSchools = #self.Schools
 	self._forceCull = true
+	self.CullingAccumulator = CULL_INTERVAL
 	self.State.Tier = self.Tier
+	self:_publishAttrs(true)
 end
 
 function UnderwaterFaunaDirector:getState()

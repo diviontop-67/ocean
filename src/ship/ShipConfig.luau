@@ -57,7 +57,7 @@ ShipConfig.Buoyancy = {
 	WaterDensity = 1.0,
 	TargetDraft = 3.5, -- legacy alias (kept for old callers/tests)
 	TargetProbeDepth = 2.25, -- nominal submergence of the probe plane; used to calibrate patch area
-	VerticalDampingRatio = 0.78,
+	VerticalDampingRatio = 2.0, -- ~1.0 critical heave damping: follows storm swell without porpoising
 	LinearDrag = 0.16, -- 1/s (per unit DragArea share)
 	QuadraticDrag = 0.010, -- 1/stud
 	MaxBuoyancyMultiplier = 2.2, -- per-probe lift cap = AssemblyMass*g*this*AreaWeight
@@ -67,26 +67,41 @@ ShipConfig.Buoyancy = {
 	BowImpactCooldown = 0.9,
 	BowImpactHullThreshold = 0.78,
 	StatsPublishInterval = 0.1,
+	-- Shared sample-time note: buoyancy and sailing each take the raw
+	-- Workspace:GetServerTimeNow() once per physics step and pass it unscaled to
+	-- WaterSurfaceSampler; wave timeScale is applied exactly once in OceanWaves.
+	-- Keeping both on the raw clock gives parity without a shared-state object.
 }
 
 ShipConfig.Controls = {
 	MaxForwardSpeed = 32,
 	MaxReverseSpeed = 8,
 	MaxAuxMotorAccel = 2.4, -- studs/s^2 at full throttle (relative to g-scaled mass)
-	AuxMotorEnabled = true,
+	-- The wooden brigantine is sail-driven: throttle must not add hidden motor force.
+	-- (Hem is exposed for tests/future powered vessels.)
+	AuxMotorEnabled = false,
 	LowSpeedYawAssist = 0.6, -- capped low-speed yaw assist torque/force factor; fades by ~7 studs/s
 	BrakeDecel = 3.2, -- studs/s^2 at full brake
 	ThrottleResponse = 2.2,
 	RudderResponse = 3.2,
 	SailTrimResponse = 1.8,
 
-	-- Sail model: F = q * SailArea * C(angle), q = 0.5 * AirDensity * |Va|^2
-	AirDensity = 1.0,
+	-- Sail model: F = q * SailArea * Cd * C(angle), q = 0.5 * AirDensity * |Va|^2.
+	-- Drive/lateral accelerations are F / hullMass and hard-capped below; pure
+	-- calls without a hullMass use SailReferenceMass (calibrated to the default
+	-- 56x40 brigantine: beam reach at 22 studs/s, default trim ~= 2.8 studs/s^2).
+	AirDensity = 1.0, -- RMU/stud^3 (game-scale air density)
 	SailArea = 520, -- effective sail area (studs^2) of the 56x40 placeholder rig
+	SailDragCoefficient = 0.10, -- calibrated drive coefficient (dimensionless)
+	SailLateralCoefficient = 0.10, -- calibrated leeway/heel coefficient
+	SailReferenceMass = 2200, -- fallback hull mass (RMU) when caller omits mass
+	SailMaxWindSpeed = 36.0, -- apparent-wind clamp before squaring (bounds q)
 	SailMaxAccel = 15.0, -- hard cap on sail drive force / AssemblyMass (studs/s^2)
 	SailLateralMaxAccel = 6.0, -- cap on sail lateral (leeway/heel) force / mass
 	SailMinTrimScale = 0.22,
 	SailDefaultTrim = 0.35, -- normalized input (-1 fold .. +1 full) when no helm input
+	SailFurledAttribute = "SailFurled", -- boolean root attribute: fully furled sails
+	SailReefAttribute = "ReefLevel", -- number 0..1 root attribute: 1 = fully furled
 	SailUpwindDrive = 0.06,
 	SailDefaultWind = { X = 22, Y = 0, Z = -10 },
 
@@ -103,8 +118,17 @@ ShipConfig.Controls = {
 }
 
 ShipConfig.Stability = {
-	RightingAccel = 12.0, -- angular accel (rad/s^2) around roll & pitch axis at sin(tilt)=1
-	AngularDampingAccel = 25.0, -- angular velocity damping (1/s) — holds upright against Hs-18 probe torques
+	-- Starting seakeeping tune (master Phase C/P1-A): gentle passive righting so
+	-- buoyancy probes drive visible roll/pitch, with powerful recovery reserved
+	-- for the emergency capsize guard.
+	RightingAccel = 6.0, -- scalar angular accel (rad/s^2) at sin(tilt)=1 (roll+pitch fallback)
+	AngularDampingAccel = 5.0, -- scalar roll/pitch damping (1/s); yaw excluded in computeStabilityTorque
+	-- Optional per-axis gains (nil -> scalar fallback above). Roll rotates about
+	-- ship forward; pitch rotates about ship right/starboard.
+	-- RollRightingAccel = nil,
+	-- PitchRightingAccel = nil,
+	-- RollAngularDamping = nil,
+	-- PitchAngularDamping = nil,
 	MaxTorqueAccel = 40.0, -- angular accel cap (rad/s^2)
 	CapsizeThresholdDeg = 105,
 	CapsizeExitDeg = 45,
@@ -112,6 +136,18 @@ ShipConfig.Stability = {
 	HeelWarnDeg = 16,
 	HeelDangerDeg = 28,
 	HeelCapsizeRiskDeg = 75,
+}
+
+-- Trial block for sea-keeping sweeps (master P1-A). Each per-axis gain may be
+-- copied onto ShipConfig.Stability (RollRightingAccel / PitchRightingAccel /
+-- RollAngularDamping / PitchAngularDamping) while staying inside RangeMin..Max.
+ShipConfig.SeakeepingTest = {
+	RangeMin = 3.0,
+	RangeMax = 8.0,
+	RollRightingAccel = 6.0,
+	PitchRightingAccel = 6.0,
+	RollAngularDamping = 5.0,
+	PitchAngularDamping = 5.0,
 }
 
 ShipConfig.Intro = {
@@ -292,11 +328,18 @@ function ShipConfig.sailLateralCoefficient(cosA)
 	return lateral
 end
 
---- Normalized input SailTrim (-1..1) -> effective sail-area scale (SailMinTrimScale..1).
-function ShipConfig.sailTrimToScale(trim)
+--- Normalized helm SailTrim input (-1 fully eased/furled .. +1 full sail) ->
+-- effective sail-area scale. Exactly -1 (or ReefLevel >= 1 / SailFurled) gives
+-- zero drive; partial reef multiplies the remaining scale linearly.
+function ShipConfig.sailTrimToScale(trim, reefLevel)
 	trim = math.clamp(if type(trim) == "number" and trim == trim then trim else 0, -1, 1)
+	local reef = if type(reefLevel) == "number" and reefLevel == reefLevel then math.clamp(reefLevel, 0, 1) else 0
+	if reef >= 1 or trim <= -1 + 1e-6 then
+		return 0
+	end
 	local norm = (trim + 1) * 0.5
-	return ShipConfig.Controls.SailMinTrimScale + (1 - ShipConfig.Controls.SailMinTrimScale) * norm
+	local scale = ShipConfig.Controls.SailMinTrimScale + (1 - ShipConfig.Controls.SailMinTrimScale) * norm
+	return scale * (1 - reef)
 end
 
 --- Compute buoyancy calibration shared by server controller + tests.

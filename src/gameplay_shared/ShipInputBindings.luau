@@ -3,6 +3,10 @@
 ShipInputBindings - client-side Input Action System binding description for the
 helm controls. ShipInputSetup applies this once; ShipClient keeps keyboard /
 gamepad / touch polling as a guarded fallback if InputContext is unavailable.
+
+Actions marked MotorOnly are applied only when Controls.AuxMotorEnabled == true.
+The sailing brigantine disables the aux motor, so W/S and RT/LT are never bound
+to Throttle and the resulting payload always carries Throttle = 0.
 ]]
 
 return table.freeze({
@@ -10,8 +14,8 @@ return table.freeze({
 	ContextPriority = 2000,
 	ContextSink = true,
 	BoolActions = table.freeze({
-		{ Action = "HelmThrottleForward", StateKey = "forward", Keyboard = "W", Gamepad = "ButtonR2", TouchButton = "ThrottleUp" },
-		{ Action = "HelmThrottleReverse", StateKey = "reverse", Keyboard = "S", Gamepad = "ButtonL2", TouchButton = "ThrottleDown" },
+		{ Action = "HelmThrottleForward", StateKey = "forward", Keyboard = "W", Gamepad = "ButtonR2", TouchButton = "ThrottleUp", MotorOnly = true },
+		{ Action = "HelmThrottleReverse", StateKey = "reverse", Keyboard = "S", Gamepad = "ButtonL2", TouchButton = "ThrottleDown", MotorOnly = true },
 		{ Action = "HelmRudderLeft", StateKey = "rudderLeft", Keyboard = "A", Gamepad = "DPadLeft", TouchButton = "RudderLeft" },
 		{ Action = "HelmRudderRight", StateKey = "rudderRight", Keyboard = "D", Gamepad = "DPadRight", TouchButton = "RudderRight" },
 		{ Action = "HelmSailIncrease", StateKey = "sailIncrease", Keyboard = "E", Gamepad = "DPadUp", TouchButton = "TrimUp" },

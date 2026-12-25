@@ -19,31 +19,78 @@ export type LodSpec = {
 	warpAlpha: number?,
 }
 
+-- Weather-stage palette authority (Revision 3 Section 37). The renderer
+-- resolves live stage palettes from this shared module through the sibling
+-- ReplicatedStorage.OceanShared folder; the fallback below keeps the config
+-- self-contained (and Lune-loadable) without duplicating the module tables.
+local VisualProfiles = nil
+if script ~= nil and script.Parent ~= nil then
+	local ok, mod = pcall(function()
+		local child = script.Parent:FindFirstChild("StormOceanVisualProfiles")
+		if child ~= nil then
+			return require(child)
+		end
+		return nil
+	end)
+	if ok and type(mod) == "table" then
+		VisualProfiles = mod
+	end
+end
+
+-- Fallback FullStorm row (exact Rev3 Section 37 values) when the module is
+-- unavailable (e.g. pure unit tests or a partial sync).
+local FallbackFullStormPalette = {
+	Band0Dark = Color3.fromRGB(2, 7, 13),
+	Band0Light = Color3.fromRGB(5, 14, 24),
+	Band1Dark = Color3.fromRGB(12, 27, 40),
+	Band1Light = Color3.fromRGB(21, 44, 57),
+	Band2Dark = Color3.fromRGB(33, 58, 71),
+	Band2Light = Color3.fromRGB(52, 79, 91),
+	Band3Dark = Color3.fromRGB(77, 103, 115),
+	Band3Light = Color3.fromRGB(149, 169, 178),
+	FoamShadow = Color3.fromRGB(91, 106, 115),
+	FoamBody = Color3.fromRGB(164, 178, 184),
+	FoamBright = Color3.fromRGB(215, 225, 228),
+	Specular = Color3.fromRGB(195, 211, 219),
+	Fresnel = Color3.fromRGB(82, 111, 131),
+}
+
+local BaselineProfile: any = nil
+if VisualProfiles ~= nil and type(VisualProfiles.getProfile) == "function" then
+	local ok, profile = pcall(VisualProfiles.getProfile, "FullStorm")
+	if ok and type(profile) == "table" then
+		BaselineProfile = profile
+	end
+end
+local SourcePalette = if BaselineProfile ~= nil and type(BaselineProfile.Palette) == "table"
+	then BaselineProfile.Palette
+	else FallbackFullStormPalette
+
 local Palette = {
-	-- Cold North Atlantic storm palette: near-black navy troughs, desaturated
-	-- slate-blue wave faces, steel-slate lit shoulders, cold silver highlights
-	-- and off-white/grey foam. No tropical turquoise.
-	Band0Dark = Color3.fromRGB(3, 9, 17),
-	Band0Light = Color3.fromRGB(7, 17, 29),
-	Band1Dark = Color3.fromRGB(9, 22, 36),
-	Band1Light = Color3.fromRGB(20, 39, 56),
-	Band2Dark = Color3.fromRGB(30, 49, 63),
-	Band2Light = Color3.fromRGB(54, 76, 91),
-	Band3Dark = Color3.fromRGB(93, 116, 129),
-	Band3Light = Color3.fromRGB(151, 171, 181),
-	FoamShadow = Color3.fromRGB(113, 127, 134),
-	FoamBody = Color3.fromRGB(196, 207, 211),
-	FoamBright = Color3.fromRGB(231, 238, 239),
+	-- Cold North Atlantic storm palette (FullStorm baseline): near-black navy
+	-- troughs, desaturated slate-blue wave faces, steel-slate lit shoulders,
+	-- cold silver highlights and off-white/grey foam. No tropical turquoise.
+	Band0Dark = SourcePalette.Band0Dark or FallbackFullStormPalette.Band0Dark,
+	Band0Light = SourcePalette.Band0Light or FallbackFullStormPalette.Band0Light,
+	Band1Dark = SourcePalette.Band1Dark or FallbackFullStormPalette.Band1Dark,
+	Band1Light = SourcePalette.Band1Light or FallbackFullStormPalette.Band1Light,
+	Band2Dark = SourcePalette.Band2Dark or FallbackFullStormPalette.Band2Dark,
+	Band2Light = SourcePalette.Band2Light or FallbackFullStormPalette.Band2Light,
+	Band3Dark = SourcePalette.Band3Dark or FallbackFullStormPalette.Band3Dark,
+	Band3Light = SourcePalette.Band3Light or FallbackFullStormPalette.Band3Light,
+	FoamShadow = SourcePalette.FoamShadow or FallbackFullStormPalette.FoamShadow,
+	FoamBody = SourcePalette.FoamBody or FallbackFullStormPalette.FoamBody,
+	FoamBright = SourcePalette.FoamBright or FallbackFullStormPalette.FoamBright,
 	-- Legacy aliases used by shared utilities.
-	FoamWhite = Color3.fromRGB(231, 238, 239),
+	FoamWhite = SourcePalette.FoamBright or FallbackFullStormPalette.FoamBright,
 	MintPale = Color3.fromRGB(172, 188, 198),
-	Specular = Color3.fromRGB(218, 231, 238),
-	Fresnel = Color3.fromRGB(112, 141, 160),
+	Specular = SourcePalette.Specular or FallbackFullStormPalette.Specular,
+	Fresnel = SourcePalette.Fresnel or FallbackFullStormPalette.Fresnel,
 }
 
 local StormHorizonHaze = {
 	Start = 360, -- studs from camera where the sea begins blending into storm haze
-	End = 980, -- outer grid boundary fully blended
+	End = 980, -- outer grid boundary fully blended (grid half-size 1000)
 	Strength = 0.88,
 	Color = Color3.fromRGB(56, 70, 86), -- #384656 cold storm horizon haze
 }
@@ -56,10 +103,12 @@ local RampBands = {
 	{ Palette.Band3Dark, Palette.Band3Light },
 }
 
--- Single continuous warped-grid ocean sheet. First test tier (guide Phase C):
--- desktop 28x28 (~8.6 studs centre spacing), mobile 24x24 (~9.2 studs).
--- One mesh eliminates LOD holes, cracks and overlap seams entirely. Profile
--- OceanNear UpdateMs/ShadeMs before considering 32/26.
+-- Single continuous 2,000-stud ocean sheet. Desktop 28 cells / mobile 24 cells
+-- is the measured baseline (HANDOFF 2026-12-24: centre neighbour spacing
+-- 8.70 studs desktop vs 10.21 mobile; no consistent frame-time penalty vs 24
+-- cells; 32/26 untested, so do not raise without a measured A/B). warpAlpha
+-- .12/.11 concentrates vertices near the camera/ship while keeping the wide
+-- 2,000-stud domain.
 local LODs: { LodSpec } = {
 	{
 		name = "OceanNear",
@@ -88,8 +137,18 @@ local MobileLODs: { LodSpec } = {
 	},
 }
 
+-- Canonical horizontal wind heading shared with StormWeatherDirector
+-- (Workspace.GlobalWind ~= Vector3.new(22, 0, -10)) and StormSkyConfig.WindHeading.
+local WIND_HEADING = math.atan2(-10, 22) -- ~= -0.4266 rad (toward +X, -Z)
+-- Legacy swell heading (+Z) retained for the older LongSwell/CrossSwell trains.
+local SWELL_HEADING = math.pi * 0.5
+
 local StormOceanConfig = {
 	Palette = Palette,
+	VisualProfiles = VisualProfiles,
+	VisualStageDefault = "FullStorm",
+	StagePaletteBlendSeconds = 1.0,
+	SunDirectionRefreshSeconds = 0.5,
 	RampThresholds = RampThresholds,
 	RampBands = RampBands,
 	LODs = LODs,
@@ -104,7 +163,8 @@ local StormOceanConfig = {
 	HorizonHazeEnd = StormHorizonHaze.End,
 	HorizonHazeStrength = StormHorizonHaze.Strength,
 	HorizonHazeColor = StormHorizonHaze.Color,
-	WindDirection = math.pi * 0.5, -- canonical storm wind blows toward +Z (head-on into the forward-sailing ship); 0 = +X, pi/2 = +Z
+	WindDirection = WIND_HEADING, -- canonical storm wind heading toward (22, 0, -10): atan2(-10, 22) ~= -0.4266 rad; 0 = +X
+	SwellDirection = SWELL_HEADING, -- legacy +Z swell heading for LongSwell/CrossSwell; 0 = +X, pi/2 = +Z
 	WindSpeed = 58,
 	WaveCount = 10,
 	SeaDepth = 1000,
@@ -118,6 +178,12 @@ local StormOceanConfig = {
 		GateLook = Vector3.new(0, 0, -1),
 		TransitionLength = 20,
 		CaveWaterY = 0,
+		-- The still-water cave region is a FINITE corridor matching the tunnel
+		-- (origin x=-420, portal z=270, length 200). Outside this corridor the
+		-- whole ocean is live waves, including behind/around the tunnel +Z side.
+		CaveCorridorHalfWidth = 44,
+		CaveCorridorOuterHalfWidth = 62,
+		CaveCorridorLength = 220,
 		-- Ocean triangles intersecting the live cave StillSurface local XZ
 		-- rectangle expanded by this margin (studs) are excluded from the mesh.
 		CavePoolMargin = 4,
@@ -211,12 +277,21 @@ local StormOceanConfig = {
 			s0 = 0,
 			u0 = 0,
 		},
-		-- Directions: every component angle = WindDirection (+Z, pi/2) +
-		-- DirectionOffsetDeg.  Long swell stays within +5..+13 deg of the
-		-- dominant heading; wind sea and short chop stay within +/-14 deg;
+		-- Directions: every component angle = its layer base heading +
+		-- DirectionOffsetDeg. WindSea/ShortChop/MicroDetail follow the
+		-- canonical GlobalWind heading (22, 0, -10); LongSwell/CrossSwell keep
+		-- the legacy +Z swell heading. Long swell stays within +5..+13 deg of
+		-- the swell heading; wind sea and short chop stay within +/-14 deg;
 		-- the two cross-swell components are deliberately angled -36/+32 deg
 		-- with smaller effective layer energy so the sea is not a single train
-		-- of parallel ridges while still propagating broadly downwind (+Z).
+		-- of parallel ridges while still propagating broadly with the swell.
+		LayerBaseHeading = {
+			LongSwell = SWELL_HEADING,
+			CrossSwell = SWELL_HEADING,
+			WindSea = WIND_HEADING,
+			ShortChop = WIND_HEADING,
+			MicroDetail = WIND_HEADING,
+		},
 		-- spreadS stays 0 because this bank is explicit (no random sampling).
 		-- Stable deliberate component bank.  NominalAmplitude is the reference
 		-- amplitude before the VeryRough layer multipliers; StormWaveSet rescales
@@ -295,8 +370,8 @@ local StormOceanConfig = {
 
 	-- Foam: persistent per-vertex foam buffer from Jacobian compression + crest
 	-- steepness breaking; decays over ~5 s and trails behind breaking crests.
-	FoamSourceThreshold = 0.64,
-	FoamSourceFalloff = 0.28,
+	FoamSourceThreshold = 0.52,
+	FoamSourceFalloff = 0.30,
 	FoamRimThreshold = 0.70,
 	FoamRimWidth = 0.40,
 	FoamNoiseAmount = 0.36,
@@ -314,7 +389,8 @@ local StormOceanConfig = {
 		TemplateName = "StormWaterAppearance",
 		-- UVs are rotated by (aTex - WindDirection) so the detail texture streak
 		-- axis maps to the live WindDirection; ScrollU/V are fixed in texture
-		-- space (opposite the streak axis) and therefore advect downwind of +Z.
+		-- space (opposite the streak axis) and therefore advect downwind along
+		-- WindDirection.
 		TilePeriod = 70,
 		ScrollU = -0.01663,
 		ScrollV = 0.00417,

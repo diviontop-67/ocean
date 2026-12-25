@@ -312,3 +312,43 @@ if failed > 0 then
 end
 print(string.format("Weather front/eye-relief pure checks: OK (%d assertions)", passed))
 print("ALL WEATHER-FRONT / EYE-RELIEF CHECKS PASSED")
+
+-- 11. Extreme rare-set policy, calibrated wind and deterministic gust envelope --
+local Stages = Director.Stages
+local Wind = Director.WindTimeline
+local Rare = Director.RareSetTimeline
+check(Stages.Lull.StormPreset == "calm", "Lull maps to calm preset")
+check(Stages.EyeRelief.StormPreset == "overcast", "EyeRelief stays overcast")
+check(Stages.Extreme.SeaState == "VeryHuge", "Extreme baseline VeryHuge")
+check(Stages.Extreme.RareSetTelegraphSeconds == 6 and Stages.Extreme.RareSetHoldSeconds == 8
+	and Stages.Extreme.RareSetRecoverySeconds == 14, "Extreme rare-set window 6/8/14 s")
+check(near(Wind.SlowHz, 0.075) and near(Wind.MediumHz, 0.23), "gust slow/medium frequencies")
+check(Wind.gustFactor(100) == Wind.gustFactor(100), "gust deterministic")
+local gMin, gMax = math.huge, -math.huge
+local ts = 0
+while ts < 2000 do
+	local g = Wind.gustFactor(ts)
+	gMin = math.min(gMin, g)
+	gMax = math.max(gMax, g)
+	ts += 0.25
+end
+check(gMin >= Wind.MinGain and gMax <= Wind.MaxGain, "gust bounded")
+check(Stages.Lull.Wind.Magnitude * Wind.MeanGain >= 14 and Stages.Lull.Wind.Magnitude * Wind.MeanGain <= 21,
+	"Lull mean wind target")
+check(Stages.Squall.Wind.Magnitude * Wind.MeanGain >= 64 and Stages.Squall.Wind.Magnitude * Wind.MeanGain <= 82,
+	"Squall sustained wind target")
+check(Stages.Extreme.Wind.Magnitude * gMax >= 86 and Stages.Extreme.Wind.Magnitude * gMax <= 107,
+	"Extreme gust peak target")
+check(near(Wind.apply(Stages.FullStorm.Wind, 42).Magnitude, Stages.FullStorm.Wind.Magnitude * Wind.gustFactor(42), 1e-3),
+	"gust envelope scales wind magnitude")
+check(Rare.stageAt(1000, 1000, 6, 8, 14) == "Telegraph", "rare set starts Telegraph")
+check(Rare.stageAt(1006, 1000, 6, 8, 14) == "Hold", "rare set Hold boundary")
+check(Rare.stageAt(1014, 1000, 6, 8, 14) == "Recovery", "rare set Recovery boundary")
+check(Rare.stageAt(1028, 1000, 6, 8, 14) == "Idle", "rare set Idle after release")
+check(near(Rare.strengthAt(1003, 1000, 6, 8, 14), 0.5), "rare set smoothstep attack")
+check(Rare.windowSnapshot(1003, 1000, 6, 8, 14, { Revision = 1 }).Active == true, "rare window active snapshot")
+check(Rare.shouldAutoStart(1068, 1068, false, "Extreme") == true, "rare set deterministic repeat")
+if failed > 0 then
+	error("weather extreme append checks failed")
+end
+print(string.format("Extreme/wind append checks: OK (%d total assertions)", passed))

@@ -137,6 +137,9 @@ function VoyageContextService:_acceptPlayer(player: Player): boolean
 	local already = self.Players[player] == true
 	self.SessionId = sessionId
 	self.Players[player] = true
+	pcall(function()
+		Workspace:SetAttribute("TT_VoyageSessionId", sessionId)
+	end)
 	self:_ensureSeed()
 	if not already and self.OnPlayerAccepted ~= nil then
 		pcall(self.OnPlayerAccepted, player, self)
@@ -243,6 +246,7 @@ function VoyageContextService:BeginNextVoyage(newSessionId: string): boolean
 	self.ReturnCommitted = false
 	pcall(function()
 		Workspace:SetAttribute("TT_VoyagePhase", self.Phase)
+		Workspace:SetAttribute("TT_VoyageSessionId", newSessionId)
 	end)
 	for _, player in ipairs(Players:GetPlayers()) do
 		if player:GetAttribute("VoyageMode") == "Game" then

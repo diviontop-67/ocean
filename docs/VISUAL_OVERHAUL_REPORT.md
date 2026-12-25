@@ -41,3 +41,44 @@ Verification environment: Roblox Studio Local Play, single client, logical viewp
 - V6 sky straight-up view retains subtle cubemap face-edge banding; straight-ahead/left/right/back views are clean.
 - Active crest-foam patch count remains low at sampled instants; renderer foam and wake carry most of the visible whitewater. Further foam tuning should be data-driven against `FoamPatchesActive` / `WaveDebug`.
 - Published-server / multi-client behavior was not tested here (single-client Studio Local Play).
+
+---
+
+## Revision 4 + living-ocean + full-game pass — 2026-12-25 (place v288)
+
+Spec sources: `Tempest_Tide_Ultimate_Visual_Water_Weather_And_Models_Implementation_Master2.md` (Rev4 controlling), plus the 2026-12-25 full-game playtest/fix pass documented in `HANDOFF.md` §0.C.
+
+### What changed this pass
+
+- **Three real ocean looks:** `NorthAtlanticV6`, `AbyssalGlass`, `WindCombedSteel` in `StormOceanLookProfiles`; generated 1024² PBR Color/Normal/Roughness packs uploaded (`records/asset_ids/_asset_ids_ocean_looks.json`); Studio `ReplicatedStorage.TT_OceanLooks` templates; 1.2 s renderer palette/scalar blend; look-specific foam/wake style; Studio-only `OceanLookLabGui` comparison controller.
+- **Weather / live wind:** calibrated stage wind, deterministic gust timeline, Extreme rare-set lifecycle, Lull→calm mapping; no changes to approved skybox/cloud/lightning (unauthorized `MenuStormVfx` edits reverted to baseline).
+- **Seakeeping / green water:** sail physics/reef/furl/motor-off, derived ballast, deck-water probes/scuppers, hatches default secured (reset per voyage), tuned conservation/downflood/drainage, repair telemetry pulse.
+- **Living ocean / Broken Fleet:** `SurfaceLifeDirector` ambient scheduler with session reseeding + monster suppression + truthful missing-model states (no procedural substitute geometry); `SurfaceEventPresentation` floating scenes; rock catalog unification; full Broken Fleet trap server/UI/visual integration (lure, approach route, chains, tension, specimen, cleanup).
+- **Solo helm UX / bug fixes:** Galley Food raw-cook/claim/eat, Fishing Rail cast intent + bait restock + `Random:NextNumber` fix, salvage nearest-wreck with helm ship reach (request + tick), topbar-inset HUD layout (Ship Systems/Atlas/Creel/Chart/Crew Pings clear of status strip), EnvironmentAssetCatalog Vector3/dotted-path validation fixes.
+
+### Evidence highlights (v288)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Ocean looks / PBR maps | **Pass** | `test_ocean_look_maps.py` 87/87; `test_ocean_look_profiles` 628; `test_ocean_look_invariance` 846 (15,240 sampler comparisons, max diff 0). Studio: AbyssalGlass + WindCombedSteel switched by real UI click (`OceanLookTransitioning true→false`, template applied), reset V6. |
+| Real solo flow | **Pass** | Title → BEGIN VOYAGE → SOLO by real clicks → `TunnelPreparation` → `ActiveVoyage/NormalSailing`, GUID session, `TT_HatchesSecured=true`, hull 100/bilge 0. |
+| Ship Systems solo access | **Pass** | Real UI clicks: pump/repair pulse/hatch toggle/trim/anchor; Galley raw→COOK 30s→CLAIM→EAT (hunger 30→85); Fishing Rail cast → Waiting + session + bait restock; SEARCH NEAREST WRECK at Broken Fleet → salvage progress + `QA_CargoItemsAdded=1`. |
+| Broken Fleet trap | **Pass (rules) / partial UI** | Studio UI lure deploy (`QA_TrapSuccesses=1`), Kraken reveal/approach→TrapWindow; full restraint/specimen/cleanup covered by `test_trap_server` 105 checks. Full UI chain expired its 40 s window between test calls in one pass. |
+| Lune suite | **Pass** | 32/32 files, 0 failed (`test_deck_water` 214, `test_fishing_system` 1,921 assertions, `test_ship_physics` 203, `test_ship_drive` 149, `test_weather_extreme` 199, `test_rock_catalog` 766, `test_foam_look` 132, etc.). |
+| Static analysis | **Pass (syntax)** | `luau-lsp analyze` on 173 src files: 0 syntax/parse errors; 1,791 pre-existing type/lint diagnostics remain. |
+| HUD layout | **Pass at 1274×406** | Final capture `assets/final/final_gameplay_storm_sailing_2026-12-25.png` shows clean top-left tabs, Creel, status strip, Chart/Crew Pings and bottom ship HUD without overlap. |
+| Model readiness | **11 ready / 34 missing / 1 virtual** | `ClientSurfaceLife` readiness attrs: Cooker, Anchor, Cannon, Hull, MenuLighthouse/Hut/Frame/Pier/Ship + ShipVisualModel ready; missing keys are user-authoring gaps, reported honestly. |
+
+### Screenshots (inspected)
+
+- `assets/final/final_gameplay_storm_sailing_2026-12-25.png`
+- `assets/final/final_look_abyssal_glass_2026-12-25.png`
+- `assets/final/final_look_wind_combed_steel_2026-12-25.png`
+- `assets/final/final_ship_tunnel_v6_2026-12-25.png`
+
+### Remaining limits
+
+- 34 user-authored model keys are still absent (surface/wildlife/monsters/sea-stacks/supplied prop keys: HelmWheel, NavTable, CargoHatch, Lantern, Harpoon). Missing keys are skipped/reported, not replaced with procedural art. `Ship_RepairBox_A` is a single MeshPart without a separate lid, so only the repair-active pulse is verified until a rigged model is supplied.
+- Physical mobile/portrait, published 2–4 player reserved-server teleport, and low-tier profiling remain untested; Studio validation used one client at 1274×406.
+- Studio MCP `user_keyboard_input` returned `Argument 2 missing or nil`; keyboard control paths were verified via real UI buttons and the validated `HelmInput` remote instead.
+- 1,791 pre-existing Luau type/lint diagnostics remain (non-strict table/Instance typing); 0 syntax errors and no runtime script errors observed in the tested flows.

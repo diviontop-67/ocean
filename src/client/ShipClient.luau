@@ -12,9 +12,10 @@ Flow:
      ShipIntroReady:FireServer() once.
   5. React to IntroStateChanged + Workspace ShipIntroState and impact remotes.
   6. Cross-device helm input while the local Humanoid occupies
-     ExistingShip.Seats.Helm: keyboard W/S throttle, A/D rudder, Q/E sail trim,
-     Space brake; gamepad left stick (throttle/rudder, 0.15 deadzone), triggers
-     or shoulders (trim), B (brake); touch helm cluster from ShipHud. Payload is
+     ExistingShip.Seats.Helm: keyboard A/D rudder, Q/E sail trim, Space brake,
+     X leave helm (W/S throttle only when Controls.AuxMotorEnabled is true);
+     gamepad left stick (rudder, + throttle only with aux motor), triggers or
+     shoulders (trim), B (brake); touch helm cluster from ShipHud. Payload is
      exactly {Throttle, Rudder, SailTrim, Brake}, sent at <= 10 Hz while changed
      or held, plus a zero payload on release/unseat; never when not helm.
      Camera gestures (right mouse, right stick, touch camera region) never feed
@@ -250,6 +251,7 @@ local playerGui = player:FindFirstChildOfClass("PlayerGui")
 
 -- Cross-platform helm input via Input Action System (legacy polling fallback).
 local inputSetup = nil
+local AuxMotorEnabled = ShipConfig.Controls ~= nil and ShipConfig.Controls.AuxMotorEnabled == true
 do
 	local okFolder, clientFolder = pcall(function()
 		return ReplicatedStorage:WaitForChild("GameplayClient", 8)
@@ -259,7 +261,7 @@ do
 		if setupModule ~= nil then
 			local okReq, mod = pcall(require, setupModule)
 			if okReq and type(mod) == "table" and type(mod.new) == "function" then
-				local okNew, instance = pcall(mod.new, { hud = hud, player = player })
+				local okNew, instance = pcall(mod.new, { hud = hud, player = player, auxMotorEnabled = AuxMotorEnabled })
 				if okNew and type(instance) == "table" then
 					inputSetup = instance
 					pcall(function()
@@ -317,9 +319,9 @@ end)
 
 bowImpactRemote.OnClientEvent:Connect(function(pos, strength, _score)
 	local s = tonumber(strength) or 0.5
-	if camera ~= nil and camera.onImpact ~= nil then
+	if camera ~= nil and camera.applyImpact ~= nil then
 		pcall(function()
-			camera:onImpact(s)
+			camera:applyImpact(s, "bow")
 		end)
 	end
 	if wake ~= nil and wake.onImpact ~= nil then
@@ -336,9 +338,9 @@ end)
 
 hullImpactRemote.OnClientEvent:Connect(function(pos, strength)
 	local s = tonumber(strength) or 0.4
-	if camera ~= nil and camera.onImpact ~= nil then
+	if camera ~= nil and camera.applyImpact ~= nil then
 		pcall(function()
-			camera:onImpact(s * 0.7)
+			camera:applyImpact(s * 0.7, "hull")
 		end)
 	end
 	if wake ~= nil and wake.onImpact ~= nil then
@@ -453,8 +455,9 @@ local function isActionPressed(state, keyCode)
 	return false
 end
 
--- Gamepad left stick (throttle/rudder), triggers/shoulders (sail trim), B (brake).
-local function readGamepadInput(out)
+-- Gamepad left stick (rudder, plus throttle only when the aux motor is enabled),
+-- triggers/shoulders (sail trim), B (brake).
+local function readGamepadInput(out, allowThrottle)
 	out.Throttle = 0
 	out.Rudder = 0
 	out.Trim = 0
@@ -483,7 +486,9 @@ local function readGamepadInput(out)
 			if stick ~= nil and stick.Position ~= nil then
 				local x, y = deadzoneAxis(stick.Position.X, stick.Position.Y, GAMEPAD_DEADZONE)
 				if x ~= 0 or y ~= 0 then
-					out.Throttle += y
+					if allowThrottle == true then
+						out.Throttle += y
+					end
 					out.Rudder += x
 				end
 			end
@@ -553,21 +558,28 @@ end
 -- Keyboard + gamepad + touch helm cluster merged into the exact payload
 -- { Throttle, Rudder, SailTrim, Brake }.  Camera gestures (right mouse, right
 -- stick, touch camera region) never enter this path, so orbiting cannot steer.
+-- When Controls.AuxMotorEnabled is false (sailing brigantine), W/S, RT/LT,
+-- stick-Y and touch throttle are ignored and Throttle is forced to 0 while
+-- rudder, sail trim and brake keep working.
 local function readHelmInput(out)
 	local throttle, rudder, trim, brake = 0, 0, 0, 0
 
 	if inputSetup ~= nil and inputSetup.Available == true then
 		local actionInput = inputSetup:read()
-		throttle += actionInput.Throttle or 0
+		if AuxMotorEnabled then
+			throttle += actionInput.Throttle or 0
+		end
 		rudder += actionInput.Rudder or 0
 		trim += actionInput.SailTrim or 0
 		brake = math.max(brake, actionInput.Brake or 0)
 	else
-		if UserInputService:IsKeyDown(Enum.KeyCode.W) then
-			throttle += 1
-		end
-		if UserInputService:IsKeyDown(Enum.KeyCode.S) then
-			throttle -= 1
+		if AuxMotorEnabled then
+			if UserInputService:IsKeyDown(Enum.KeyCode.W) then
+				throttle += 1
+			end
+			if UserInputService:IsKeyDown(Enum.KeyCode.S) then
+				throttle -= 1
+			end
 		end
 		if UserInputService:IsKeyDown(Enum.KeyCode.D) then
 			rudder += 1
@@ -585,8 +597,10 @@ local function readHelmInput(out)
 			brake = 1
 		end
 
-		local gamepad = readGamepadInput(gamepadScratch)
-		throttle += gamepad.Throttle
+		local gamepad = readGamepadInput(gamepadScratch, AuxMotorEnabled)
+		if AuxMotorEnabled then
+			throttle += gamepad.Throttle
+		end
 		rudder += gamepad.Rudder
 		trim += gamepad.Trim
 		if gamepad.Brake > brake then
@@ -605,7 +619,9 @@ local function readHelmInput(out)
 				return hud:getTouchInput()
 			end)
 			if ok and type(touch) == "table" then
-				throttle += touch.Throttle or 0
+				if AuxMotorEnabled then
+					throttle += touch.Throttle or 0
+				end
 				rudder += touch.Rudder or 0
 				trim += touch.SailTrim or 0
 				if (touch.Brake or 0) > brake then
@@ -615,7 +631,7 @@ local function readHelmInput(out)
 		end
 	end
 
-	out.Throttle = math.clamp(throttle, -1, 1)
+	out.Throttle = if AuxMotorEnabled then math.clamp(throttle, -1, 1) else 0
 	out.Rudder = math.clamp(rudder, -1, 1)
 	out.SailTrim = math.clamp(trim, -1, 1)
 	out.Brake = math.clamp(brake, 0, 1)

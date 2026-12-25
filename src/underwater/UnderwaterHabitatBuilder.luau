@@ -11,19 +11,25 @@
 
 	Roblox build:
 	  build(workspace, opts) -> Model
-	  Uses uploaded manifest asset IDs when available (opts.manifest / opts.assets
-	  map / opts.loadAsset / opts.assetTemplates), cloning one loaded template per
-	  logical key. Without usable IDs it falls back to a small set of reusable
-	  low-poly procedural cluster definitions (slate rock shelves, cold-water
-	  coral, kelp blades, wreck timbers) - never per-prop random Part spam.
+	  Resolves pre-imported Model/MeshPart templates from
+	  ReplicatedStorage.TempestTideAssets.Underwater by logical key (manifest
+	  aliases + LOD variants per tier), cloning one template per prop and forcing
+	  it decorative (Anchored, CanCollide/CanTouch/CanQuery false, no shadows,
+	  Massless). Falls back to uploaded model assetIds via InsertService when a
+	  manifest entry has one, then to a small set of reusable low-poly procedural
+	  cluster definitions (slate rock shelves, cold-water coral, kelp blades,
+	  wreck timbers) - never per-prop random Part spam.
 	  All decorative parts are Anchored + CanCollide=false + CanTouch=false +
 	  CanQuery=false. Only up to two simple major rock shelves per zone get an
 	  invisible collision proxy.
 
 	QA attributes on the returned model: HabitatSeed, HabitatFloorY,
 	HabitatMeanWaterLevel, HabitatTier, HabitatZones, HabitatZoneCount,
-	HabitatSource, HabitatManifestFound, RockCount, CoralCount, KelpCount,
-	WreckCount, FishCount, ClusterCount, PartCount, CollisionProxyCount.
+	HabitatSource, HabitatManifestFound, HabitatAssetProps, HabitatFallbackProps,
+	HabitatAssetReadyCount, HabitatAssetMissingCount, HabitatAssetUsedKeys,
+	HabitatAssetLODVariants, AssetReady_<manifestKey>, AssetMissing_<manifestKey>,
+	RockCount, CoralCount, KelpCount, WreckCount, FishCount, ClusterCount,
+	PartCount, CollisionProxyCount.
 ]]
 
 local UnderwaterConfig
@@ -38,6 +44,30 @@ do
 		UnderwaterConfig = mod
 	else
 		UnderwaterConfig = require("./UnderwaterConfig")
+	end
+end
+
+-- Runtime view of assets/models/underwater/asset_manifest.json (25 logical
+-- keys / 34 GLBs) and helpers for resolving pre-imported templates under
+-- ReplicatedStorage.TempestTideAssets.Underwater. Optional: the builder still
+-- works with direct template names / procedural fallback if it is absent.
+local UnderwaterAssetManifest = nil
+do
+	local ok, mod = pcall(function()
+		if script ~= nil and script.Parent ~= nil then
+			return require(script.Parent:WaitForChild("UnderwaterAssetManifest", 2))
+		end
+		return require("./UnderwaterAssetManifest")
+	end)
+	if ok and type(mod) == "table" then
+		UnderwaterAssetManifest = mod
+	else
+		local ok2, mod2 = pcall(function()
+			return require("./UnderwaterAssetManifest")
+		end)
+		if ok2 and type(mod2) == "table" then
+			UnderwaterAssetManifest = mod2
+		end
 	end
 end
 
@@ -444,6 +474,124 @@ function UnderwaterHabitatBuilder.resolveAssets(opts)
 end
 
 -- ---------------------------------------------------------------------------
+-- Pre-imported template resolution (pure helpers + runtime collection)
+-- ---------------------------------------------------------------------------
+
+local function isTemplateInstance(value)
+	if typeof(value) ~= "Instance" then
+		return false
+	end
+	local ok, valid = pcall(function()
+		return value:IsA("Model") or value:IsA("MeshPart") or value:IsA("BasePart")
+	end)
+	return ok and valid == true
+end
+
+function UnderwaterHabitatBuilder.getTemplateCandidates(assetKey, tier)
+	local preferredLod = if tier == "mobile" or tier == "Mobile" then 1 else 0
+	if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.getTemplateCandidates) == "function" then
+		return UnderwaterAssetManifest.getTemplateCandidates(assetKey, preferredLod)
+	end
+	if type(assetKey) ~= "string" or assetKey == "" then
+		return {}
+	end
+	if preferredLod == 1 then
+		return { assetKey .. "_LOD1", assetKey }
+	end
+	return { assetKey, assetKey .. "_LOD1" }
+end
+
+-- Pick the template key for a logical asset key from an availability map.
+-- Mobile prefers LOD variants; desktop prefers the base mesh. Pure + testable.
+function UnderwaterHabitatBuilder.pickTemplateKey(assetKey, availableTemplates, tier)
+	if type(availableTemplates) ~= "table" then
+		return nil
+	end
+	local preferredLod = if tier == "mobile" or tier == "Mobile" then 1 else 0
+	if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.pickTemplateKey) == "function" then
+		return UnderwaterAssetManifest.pickTemplateKey(assetKey, availableTemplates, preferredLod)
+	end
+	for _, candidate in ipairs(UnderwaterHabitatBuilder.getTemplateCandidates(assetKey, tier)) do
+		if availableTemplates[candidate] ~= nil then
+			return candidate
+		end
+	end
+	return nil
+end
+
+-- Pure plan: map every requested logical key to the template key the builder
+-- would clone (or false when no template is available -> procedural fallback).
+function UnderwaterHabitatBuilder.resolveTemplatePlan(assetKeys, availableTemplates, tier)
+	local plan = {}
+	if type(assetKeys) ~= "table" then
+		return plan
+	end
+	for _, key in ipairs(assetKeys) do
+		local picked = UnderwaterHabitatBuilder.pickTemplateKey(key, availableTemplates, tier)
+		plan[key] = picked or false
+	end
+	return plan
+end
+
+function UnderwaterHabitatBuilder.collectTemplates(opts)
+	opts = opts or {}
+	if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.resolveTemplates) == "function" then
+		local templates, folder = UnderwaterAssetManifest.resolveTemplates({
+			assetTemplates = opts.assetTemplates or opts.templates,
+			assetFolder = opts.assetFolder or opts.assetsFolder,
+			autoDiscover = opts.autoDiscoverTemplates,
+		})
+		return templates, folder
+	end
+	local templates = {}
+	local folder = opts.assetFolder or opts.assetsFolder
+	if typeof(folder) == "Instance" then
+		local ok, children = pcall(function()
+			return folder:GetChildren()
+		end)
+		if ok and type(children) == "table" then
+			for i = 1, #children do
+				local child = children[i]
+				if isTemplateInstance(child) then
+					templates[child.Name] = child
+				end
+			end
+		end
+	end
+	local explicit = opts.assetTemplates or opts.templates
+	if type(explicit) == "table" then
+		for key, value in pairs(explicit) do
+			if type(key) == "string" and isTemplateInstance(value) then
+				templates[key] = value
+			end
+		end
+	elseif typeof(explicit) == "Instance" then
+		local ok, children = pcall(function()
+			return explicit:GetChildren()
+		end)
+		if ok and type(children) == "table" then
+			for i = 1, #children do
+				local child = children[i]
+				if isTemplateInstance(child) then
+					templates[child.Name] = child
+				end
+			end
+		end
+	end
+	return templates, folder
+end
+
+local function nominalAssetKey(key)
+	if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.resolveKey) == "function" then
+		local resolved = UnderwaterAssetManifest.resolveKey(key)
+		if resolved ~= nil then
+			return UnderwaterAssetManifest.resolveLogicalKey(resolved) or resolved
+		end
+	end
+	return key
+end
+
+-- ---------------------------------------------------------------------------
 -- Roblox materialisation
 -- ---------------------------------------------------------------------------
 
@@ -528,8 +676,44 @@ local function makeProceduralProtos(kind)
 	return protos
 end
 
--- Clone an uploaded manifest template (Model or MeshPart) once and normalise.
-local function cloneAssetTemplate(template, prop)
+-- Clone an uploaded/pre-imported template (Model or MeshPart) once and normalise
+-- every BasePart to non-interactive decor (Anchored, CanCollide/CanTouch/CanQuery
+-- false, CastShadow/Massless) plus Decorative attributes.
+local function decorateTemplateTree(root, assetKey)
+	local hasPart = false
+	local function decorate(inst)
+		if inst:IsA("BasePart") then
+			hasPart = true
+			setDecorPart(inst)
+			if inst.SetAttribute ~= nil then
+				pcall(function()
+					inst:SetAttribute("Decorative", true)
+					if assetKey ~= nil then
+						inst:SetAttribute("AssetKey", assetKey)
+					end
+				end)
+			end
+		end
+	end
+	if root:IsA("BasePart") then
+		decorate(root)
+	else
+		for _, desc in ipairs(root:GetDescendants()) do
+			decorate(desc)
+		end
+	end
+	if root.SetAttribute ~= nil then
+		pcall(function()
+			root:SetAttribute("Decorative", true)
+			if assetKey ~= nil then
+				root:SetAttribute("AssetKey", assetKey)
+			end
+		end)
+	end
+	return hasPart
+end
+
+local function cloneAssetTemplate(template, prop, assetKey)
 	local ok, clone = pcall(function()
 		return template:Clone()
 	end)
@@ -546,14 +730,7 @@ local function cloneAssetTemplate(template, prop)
 		pcall(function()
 			clone:PivotTo(target)
 		end)
-		local hasPart = false
-		for _, desc in ipairs(clone:GetDescendants()) do
-			if desc:IsA("BasePart") then
-				hasPart = true
-				setDecorPart(desc)
-			end
-		end
-		if not hasPart then
+		if not decorateTemplateTree(clone, assetKey) then
 			clone:Destroy()
 			return nil
 		end
@@ -561,7 +738,7 @@ local function cloneAssetTemplate(template, prop)
 		clone.Anchored = true
 		clone.Size = clone.Size * prop.Scale
 		clone.CFrame = target
-		setDecorPart(clone)
+		decorateTemplateTree(clone, assetKey)
 	else
 		clone:Destroy()
 		return nil
@@ -628,11 +805,16 @@ function UnderwaterHabitatBuilder.build(workspace, opts)
 		end
 	end
 
-	local assetTemplates = opts.assetTemplates or {}
+	local templates, templateFolder = UnderwaterHabitatBuilder.collectTemplates(opts)
 	local templateCache = {}
 	local loadedTemplates = {}
 	local templateFailed = {}
 	local protoCache = {}
+	-- Per-key QA evidence (no per-frame work; build-time only).
+	local propQaKeys = {}
+	local usedAssetKeys = {}
+	local usedVariantKeys = {}
+	local missingAssetKeys = {}
 	local function getProto(kind)
 		if protoCache[kind] == nil then
 			protoCache[kind] = makeProceduralProtos(kind)
@@ -640,38 +822,61 @@ function UnderwaterHabitatBuilder.build(workspace, opts)
 		return protoCache[kind]
 	end
 
-	-- Load/cache one template per logical asset key.
+	-- Resolve a pre-imported Model/MeshPart template for a logical key:
+	--   1. ReplicatedStorage.TempestTideAssets.Underwater templates (direct key,
+	--      manifest alias, or LOD variant per tier).
+	--   2. Uploaded model assetId via InsertService when the manifest has one
+	--      (meshId is never used here; model and mesh IDs are not mixed).
+	--   3. nil -> procedural fallback.
 	local function getAssetTemplate(key)
-		if templateCache[key] ~= nil then
-			return templateCache[key]
+		local qaKey = nominalAssetKey(key)
+		propQaKeys[qaKey] = true
+		local cached = templateCache[qaKey]
+		if cached ~= nil then
+			return cached.template, cached.key
 		end
-		if templateFailed[key] then
-			return nil
+		if templateFailed[qaKey] then
+			return nil, nil
 		end
-		local direct = assetTemplates[key]
-		if direct ~= nil then
-			templateCache[key] = direct
-			return direct
+
+		local templateKey = UnderwaterHabitatBuilder.pickTemplateKey(key, templates, layout.Tier)
+		if templateKey == nil and qaKey ~= key then
+			templateKey = UnderwaterHabitatBuilder.pickTemplateKey(qaKey, templates, layout.Tier)
 		end
+		if templateKey ~= nil and isTemplateInstance(templates[templateKey]) then
+			local picked = templates[templateKey]
+			templateCache[qaKey] = { template = picked, key = templateKey }
+			usedAssetKeys[qaKey] = templateKey
+			if templateKey ~= qaKey then
+				usedVariantKeys[templateKey] = true
+			end
+			return picked, templateKey
+		end
+
 		local entry = resolved.Assets[key]
-		if entry == nil or entry.AssetId == nil then
-			templateFailed[key] = true
-			return nil
+		if entry == nil then
+			entry = resolved.Assets[qaKey]
+		end
+		local modelAssetId = if entry ~= nil and type(entry.AssetId) == "number" then entry.AssetId else nil
+		if modelAssetId == nil or type(loadAsset) ~= "function" then
+			templateFailed[qaKey] = true
+			missingAssetKeys[qaKey] = true
+			return nil, nil
 		end
 		local template = nil
-		if type(loadAsset) == "function" then
-			local ok, result = pcall(loadAsset, entry.AssetId, key)
-			if ok then
-				template = result
-			end
+		local ok, result = pcall(loadAsset, modelAssetId, qaKey)
+		if ok then
+			template = result
 		end
-		if template == nil then
-			templateFailed[key] = true
-			return nil
+		if template == nil or not isTemplateInstance(template) then
+			templateFailed[qaKey] = true
+			missingAssetKeys[qaKey] = true
+			return nil, nil
 		end
-		templateCache[key] = template
-		loadedTemplates[key] = template
-		return template
+		templateCache[qaKey] = { template = template, key = qaKey }
+		usedAssetKeys[qaKey] = qaKey
+		loadedTemplates[qaKey] = template
+		return template, qaKey
 	end
 
 	local rootName = opts.name or "UnderwaterHabitats"
@@ -734,10 +939,10 @@ function UnderwaterHabitatBuilder.build(workspace, opts)
 		local propIndex = 0
 		for _, prop in ipairs(zoneLayout.Props) do
 			propIndex += 1
-			local template = getAssetTemplate(prop.AssetKey)
+			local template, templateKey = getAssetTemplate(prop.AssetKey)
 			local clone = nil
 			if template ~= nil then
-				clone = cloneAssetTemplate(template, prop)
+				clone = cloneAssetTemplate(template, prop, prop.AssetKey)
 			end
 			if clone ~= nil then
 				assetProps += 1
@@ -747,12 +952,15 @@ function UnderwaterHabitatBuilder.build(workspace, opts)
 						clone:SetAttribute("ZoneId", prop.ZoneId)
 						clone:SetAttribute("Kind", prop.Kind)
 						clone:SetAttribute("AssetKey", prop.AssetKey)
+						clone:SetAttribute("TemplateKey", templateKey)
 						clone:SetAttribute("Decorative", true)
 					end)
 				end
 				clone.Parent = zoneModel
 				partCount += countParts(clone)
 			else
+				missingAssetKeys[nominalAssetKey(prop.AssetKey)] = true
+				usedAssetKeys[nominalAssetKey(prop.AssetKey)] = nil
 				fallbackProps += 1
 				local protos = getProto(prop.Kind)
 				local defs = CLUSTER_DEFS[prop.Kind] or CLUSTER_DEFS.Rock
@@ -833,8 +1041,84 @@ function UnderwaterHabitatBuilder.build(workspace, opts)
 		source = "mixed"
 	end
 
+	-- Asset wiring QA: publish AssetReady_<key> / AssetMissing_<key> for every
+	-- manifest key (25 logical + LOD variants) and any extra referenced key.
+	local assetQaAttrs = {}
+	local assetReadyCount = 0
+	local assetMissingCount = 0
+	local function manifestEntry(key)
+		if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.Assets) == "table" then
+			return UnderwaterAssetManifest.Assets[key]
+		end
+		return nil
+	end
+	local function templateReadyFor(key)
+		if isTemplateInstance(templates[key]) then
+			return true
+		end
+		if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.resolveKey) == "function" then
+			local canonical = UnderwaterAssetManifest.resolveKey(key)
+			if canonical ~= nil and canonical ~= key and isTemplateInstance(templates[canonical]) then
+				return true
+			end
+		end
+		if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.Aliases) == "table" then
+			for aliasKey, target in pairs(UnderwaterAssetManifest.Aliases) do
+				if target == key and isTemplateInstance(templates[aliasKey]) then
+					return true
+				end
+			end
+		end
+		local entry = manifestEntry(key)
+		if entry == nil or entry.logical == true then
+			local picked = UnderwaterHabitatBuilder.pickTemplateKey(key, templates, layout.Tier)
+			return picked ~= nil and isTemplateInstance(templates[picked])
+		end
+		return false
+	end
+	local function markAssetQa(key)
+		if type(key) ~= "string" or key == "" then
+			return
+		end
+		local readyAttr = "AssetReady_" .. key
+		if assetQaAttrs[readyAttr] ~= nil then
+			return
+		end
+		local ready = templateReadyFor(key)
+		if ready then
+			assetReadyCount += 1
+		else
+			assetMissingCount += 1
+		end
+		assetQaAttrs[readyAttr] = ready
+		assetQaAttrs["AssetMissing_" .. key] = not ready
+	end
+	if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.Keys) == "table" then
+		for _, key in ipairs(UnderwaterAssetManifest.Keys) do
+			markAssetQa(key)
+		end
+	end
+	for key in pairs(propQaKeys) do
+		markAssetQa(key)
+	end
+	for key in pairs(usedAssetKeys) do
+		markAssetQa(key)
+	end
+	for key in pairs(missingAssetKeys) do
+		markAssetQa(key)
+	end
+
+	local usedAssetCount = 0
+	for _ in pairs(usedAssetKeys) do
+		usedAssetCount += 1
+	end
+	local usedVariantCount = 0
+	for _ in pairs(usedVariantKeys) do
+		usedVariantCount += 1
+	end
+
 	local zoneIds = table.concat(zoneNames, ",")
-	setAttrs(habitat, {
+	local habitatAttrs = {
 		UnderwaterHabitats = true,
 		HabitatSeed = layout.Seed,
 		HabitatFloorY = layout.FloorY,
@@ -845,8 +1129,15 @@ function UnderwaterHabitatBuilder.build(workspace, opts)
 		HabitatZoneCount = #zoneNames,
 		HabitatSource = source,
 		HabitatManifestFound = resolved.Found,
+		HabitatManifestLoaded = UnderwaterAssetManifest ~= nil,
+		HabitatManifestKeys = if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.Keys) == "table" then #UnderwaterAssetManifest.Keys else 0,
 		HabitatAssetProps = assetProps,
 		HabitatFallbackProps = fallbackProps,
+		HabitatAssetReadyCount = assetReadyCount,
+		HabitatAssetMissingCount = assetMissingCount,
+		HabitatAssetUsedKeys = usedAssetCount,
+		HabitatAssetLODVariants = usedVariantCount,
+		HabitatTemplateFolder = if templateFolder ~= nil then templateFolder:GetFullName() else "",
 		RockCount = layout.Counts.Rock,
 		CoralCount = layout.Counts.Coral,
 		KelpCount = layout.Counts.Kelp,
@@ -855,7 +1146,14 @@ function UnderwaterHabitatBuilder.build(workspace, opts)
 		ClusterCount = layout.Counts.Clusters,
 		PartCount = partCount,
 		CollisionProxyCount = proxyCount,
-	})
+	}
+	for key, value in pairs(assetQaAttrs) do
+		habitatAttrs[key] = value
+	end
+	setAttrs(habitat, habitatAttrs)
+	if opts.parent ~= nil and opts.parent ~= workspace and opts.parent.SetAttribute ~= nil then
+		setAttrs(opts.parent, assetQaAttrs)
+	end
 	habitat.Parent = opts.parent or workspace
 
 	if workspace.SetAttribute ~= nil then
@@ -863,6 +1161,9 @@ function UnderwaterHabitatBuilder.build(workspace, opts)
 			workspace:SetAttribute("UnderwaterHabitatsBuilt", true)
 			workspace:SetAttribute("UnderwaterHabitatsSource", source)
 			workspace:SetAttribute("UnderwaterHabitatsFloorY", layout.FloorY)
+			workspace:SetAttribute("UnderwaterHabitatsAssetReady", assetReadyCount)
+			workspace:SetAttribute("UnderwaterHabitatsAssetMissing", assetMissingCount)
+			workspace:SetAttribute("UnderwaterHabitatsTemplates", usedAssetCount)
 		end)
 	end
 

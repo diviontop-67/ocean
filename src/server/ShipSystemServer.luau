@@ -179,13 +179,17 @@ local function rebuildWaveSet()
 		warn("[ShipSystemServer] StormWaveSet.create failed: " .. tostring(ws))
 	end
 	pcall(function()
+		local region = StormOceanConfig.OceanRegion or {}
 		WaterSurfaceSampler.configure({
 			waveSet = serverWaveSet,
 			gatePosition = gatePos,
 			gateLook = gateLook,
 			caveWaterY = 0,
-			transitionLength = 20,
+			transitionLength = tonumber(region.TransitionLength) or 20,
 			meanWaterLevel = 0,
+			corridorHalfWidth = tonumber(region.CaveCorridorHalfWidth),
+			corridorOuterHalfWidth = tonumber(region.CaveCorridorOuterHalfWidth),
+			corridorLength = tonumber(region.CaveCorridorLength),
 		})
 	end)
 end
@@ -261,15 +265,40 @@ if ShipCrewManager ~= nil then
 	end
 end
 
+local lastWindTelemetryAt = -math.huge
 local function getWind()
+	-- Explicit test/gameplay override wins.
 	local attr = Workspace:GetAttribute("ShipWindVector")
 	if typeof(attr) == "Vector3" then
-		return attr
+		return Vector3.new(attr.X, 0, attr.Z)
 	end
-	local w = (ShipConfig.Controls and ShipConfig.Controls.SailDefaultWind) or { X = 22, Y = 0, Z = -10 }
-	return Vector3.new(w.X or 22, w.Y or 0, w.Z or -10)
+	-- StormWeatherDirector owns Workspace.GlobalWind and smoothly changes it
+	-- through every stage, squall front and eye-relief envelope. An explicitly
+	-- present zero wind (true lull) must stay zero; fallback only when absent.
+	local gw = Workspace.GlobalWind
+	local hasGlobalWind = typeof(gw) == "Vector3"
+	local wind
+	if hasGlobalWind then
+		wind = Vector3.new(gw.X, 0, gw.Z)
+	else
+		local w = (ShipConfig.Controls and ShipConfig.Controls.SailDefaultWind) or { X = 22, Y = 0, Z = -10 }
+		wind = Vector3.new(w.X or 22, 0, w.Z or -10)
+	end
+	local now = os.clock()
+	if now - lastWindTelemetryAt >= 0.25 then
+		lastWindTelemetryAt = now
+		local dbg = getPoolDebug()
+		if dbg ~= nil then
+			dbg:SetAttribute("ShipWindInputMagnitude", wind.Magnitude)
+			dbg:SetAttribute("ShipWindInputDirectionDeg", math.deg(math.atan2(wind.X, -wind.Z)))
+			dbg:SetAttribute("ShipWindSource", if typeof(attr) == "Vector3" then "override" elseif hasGlobalWind then "GlobalWind" else "fallback")
+		end
+	end
+	return wind
 end
 
+local lastBowImpulseAt = -math.huge
+local bowScratch = {}
 local buoyancy = nil
 if ShipBuoyancyController ~= nil then
 	local ok, res = pcall(ShipBuoyancyController.new, ship, {
@@ -277,6 +306,41 @@ if ShipBuoyancyController ~= nil then
 		units = PhysicsUnits,
 		config = ShipConfig,
 		onBowImpact = function(pos, strength, score)
+			-- One capped physical accent at the bow impact point (never a second
+			-- propulsion system). Buoyancy probes remain the primary wave response.
+			local root = ship.root or (ship.model and ship.model.PrimaryPart)
+			if root ~= nil and root:IsA("BasePart") and root.Parent ~= nil then
+				local now = Workspace:GetServerTimeNow()
+				if now - lastBowImpulseAt >= 0.55 then
+					lastBowImpulseAt = now
+					local worldPos = if typeof(pos) == "Vector3" then pos else root.Position
+					local hullVel = root:GetVelocityAtPosition(worldPos)
+					local waterVel = Vector3.zero
+					if WaterSurfaceSampler ~= nil and type(WaterSurfaceSampler.sample) == "function" then
+						local okS, sample = pcall(WaterSurfaceSampler.sample, worldPos, now, bowScratch)
+						if okS and type(sample) == "table" and sample.Valid ~= false and typeof(sample.Velocity) == "Vector3" then
+							waterVel = sample.Velocity
+						end
+					end
+					local relative = waterVel - hullVel
+					local horizontal = Vector3.new(relative.X, 0, relative.Z)
+					local s = math.clamp(tonumber(strength) or 0.2, 0, 2)
+					if horizontal.Magnitude > 0.1 then
+						local deltaV = math.clamp(s * 0.25, 0.08, 1.4)
+						local mass = root.AssemblyMass
+						if mass > 0 and mass < math.huge then
+							pcall(function()
+								root:ApplyImpulseAtPosition(horizontal.Unit * mass * deltaV, worldPos)
+							end)
+						end
+					end
+					local dbg = getPoolDebug()
+					if dbg ~= nil then
+						dbg:SetAttribute("ShipBowImpulseLastDeltaV", math.clamp(s * 0.25, 0.08, 1.4))
+						dbg:SetAttribute("ShipBowImpulseCount", (tonumber(dbg:GetAttribute("ShipBowImpulseCount")) or 0) + 1)
+					end
+				end
+			end
 			pcall(function()
 				bowImpactRemote:FireAllClients(pos, strength, score)
 			end)
@@ -294,6 +358,7 @@ if ShipSailingController ~= nil then
 	local ok, res = pcall(ShipSailingController.new, ship, {
 		config = ShipConfig,
 		getWind = getWind,
+		sampler = WaterSurfaceSampler,
 	})
 	if ok then
 		sailing = res

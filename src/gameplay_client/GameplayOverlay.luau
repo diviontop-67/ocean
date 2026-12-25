@@ -11,9 +11,20 @@ existing menu theme; no contract tracker.
 ]]
 
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 local CollectionService = game:GetService("CollectionService")
 local UserInputService = game:GetService("UserInputService")
+local GuiService = game:GetService("GuiService")
+
+-- IgnoreGuiInset=true draws at raw screen coordinates while AbsolutePosition /
+-- pointer hit-testing subtracts the Roblox topbar inset. Offset top-anchored
+-- controls down by the inset so they render below the topbar and stay clickable.
+local TOP_BAR_INSET = 0
+pcall(function()
+	local inset = GuiService:GetGuiInset()
+	TOP_BAR_INSET = math.clamp((inset and inset.Y) or 0, 0, 200)
+end)
 
 local GameplayOverlay = {}
 GameplayOverlay.__index = GameplayOverlay
@@ -179,6 +190,17 @@ function GameplayOverlay.new(player: Player, playerGui: PlayerGui, remotes: any,
 		Anchor = "Raised",
 		Phase = tostring(Workspace:GetAttribute("TT_VoyagePhase") or "AwaitingValidatedPlayers"),
 		Monster = { Active = false, Id = nil, Phase = "Dormant", Health = 0, MaxHealth = 0, Vulnerable = false, Outcome = nil },
+		Trap = {
+			State = "Unavailable",
+			PortChainReady = false,
+			StarboardChainReady = false,
+			TensionProgress = 0,
+			HoldRemaining = 80,
+			LureExpiresAt = 0,
+			MonsterId = nil,
+			LastFailure = nil,
+		},
+		HatchesSecured = false,
 		Cooking = nil,
 		Refit = nil,
 		Search = nil,
@@ -224,6 +246,8 @@ function GameplayOverlay.new(player: Player, playerGui: PlayerGui, remotes: any,
 	self:_buildRefitPanel(gui)
 	self:_buildDebriefPanel(gui)
 	self:_buildReadinessPanel(gui)
+	self:_buildAtlasPanel(gui)
+	self:_buildShipSystemsPanel(gui)
 	self:_connectRemotes()
 	self:_connectInput()
 	self:_sendCookingStateRequest()
@@ -266,7 +290,7 @@ end
 
 -- Status strip -----------------------------------------------------------------
 function GameplayOverlay:_buildStatusStrip(gui: ScreenGui)
-	local strip = makeFrame(gui, "VoyageStatus", UDim2.new(1, -12, 0, 12), UDim2.new(0, 248, 0, 120), PAL.DarkWood, 0.08)
+	local strip = makeFrame(gui, "VoyageStatus", UDim2.new(1, -12, 0, 12 + TOP_BAR_INSET), UDim2.new(0, 248, 0, 120), PAL.DarkWood, 0.08)
 	strip.AnchorPoint = Vector2.new(1, 0)
 	addCorner(strip, 10)
 	addStroke(strip, PAL.Brass, 1.5)
@@ -521,7 +545,7 @@ function GameplayOverlay:_coordinatorState(): any
 end
 
 function GameplayOverlay:_isModalOpen(): boolean
-	if self.CookingFrame.Visible or self.RefitFrame.Visible or self.DebriefFrame.Visible then
+	if self.CookingFrame.Visible or self.RefitFrame.Visible or self.DebriefFrame.Visible or (self.AtlasFrame ~= nil and self.AtlasFrame.Visible) or (self.ShipSystemsFrame ~= nil and self.ShipSystemsFrame.Visible) then
 		return true
 	end
 	if self.Coordinator ~= nil then
@@ -586,6 +610,7 @@ function GameplayOverlay:_isCookerBlocked(): boolean
 		or state.RefitPanel == true
 		or state.Debrief == true
 		or state.CookingPanel == true
+		or state.ShipSystemsPanel == true
 	then
 		return true
 	end
@@ -633,6 +658,20 @@ function GameplayOverlay:_sendStation(stationId: string, action: string)
 			self.Remotes.RequestStationAction:FireServer(stationId, action)
 		end)
 	end
+end
+
+function GameplayOverlay:_requestFishingCast()
+	local tide = ReplicatedStorage:FindFirstChild("TempestTide")
+	local remotesFolder = tide ~= nil and tide:FindFirstChild("Remotes") or nil
+	local intent = remotesFolder ~= nil and remotesFolder:FindFirstChild("FishingIntent") or nil
+	if intent ~= nil and intent:IsA("BindableEvent") then
+		pcall(function()
+			intent:Fire("Cast")
+		end)
+		return
+	end
+	-- Fallback if FishingClient has not created the local intent signal yet.
+	self:_sendStation("FishingRail", "Use")
 end
 
 function GameplayOverlay:_updateStationPrompt()
@@ -714,6 +753,18 @@ function GameplayOverlay:_updateStationPrompt()
 			self.State.CookerNearest = true
 			return
 		end
+		if st == "Harpoon" then
+			-- Rev3 39.4: launcher prompts stay hidden until a verified real
+			-- weapon model is registered. No fake cannon/harpoon placeholders.
+			local assets = ReplicatedStorage:FindFirstChild("TempestTideAssets")
+			local props = assets ~= nil and assets:FindFirstChild("ShipProps") or nil
+			local hasHarpoon = props ~= nil and props:FindFirstChild("Ship_Harpoon_A") ~= nil
+			if not hasHarpoon then
+				self.PromptFrame.Visible = false
+				self.State.LastStationId = nil
+				return
+			end
+		end
 	end
 	self.PromptFrame.Visible = true
 	if self.State.LastStationId == bestKind .. ":" .. tostring(bestId) then
@@ -767,8 +818,10 @@ function GameplayOverlay:_updateStationPrompt()
 		elseif stationType == "Harpoon" then
 			self:_setPromptActions({ { Text = "FIRE HARPOON", Callback = function()
 				if self.Remotes.HarpoonRequest ~= nil then
+					local cam = Workspace.CurrentCamera
+					local aim = if cam ~= nil then cam.CFrame.LookVector else Vector3.new(0, 0, -1)
 					pcall(function()
-						self.Remotes.HarpoonRequest:FireServer(stationId)
+						self.Remotes.HarpoonRequest:FireServer(stationId, aim)
 					end)
 				end
 			end } })
@@ -803,9 +856,9 @@ function GameplayOverlay:_buildSalvageProgress(gui: ScreenGui)
 	self.SalvageFill = fill
 end
 
--- Galley food panel (cooked fish / eating; cooking is non-modal) ---------------
+-- Galley food panel: cooked fish/eating plus helm-panel raw cook + claim -------
 function GameplayOverlay:_buildCookingPanel(gui: ScreenGui)
-	local frame, scale = makeModal(gui, "CookingPanel", Vector2.new(370, 290))
+	local frame, scale = makeModal(gui, "CookingPanel", Vector2.new(390, 336))
 	self.CookingFrame = frame
 	self.CookingScale = scale
 	local body = makeParchmentBody(frame)
@@ -816,18 +869,81 @@ function GameplayOverlay:_buildCookingPanel(gui: ScreenGui)
 	close.Activated:Connect(function()
 		self:CloseCookingPanel()
 	end)
-	self.CookingSummary = makeLabel(body, "Summary", "Cooked fish: 0 · Eat to restore hunger.", UDim2.new(0, 12, 0, 30), UDim2.new(1, -24, 0, 18), 12, PAL.Muted)
-	makeLabel(body, "CookedTitle", "COOKED FISH", UDim2.new(0, 12, 0, 52), UDim2.new(1, -24, 0, 16), 12, PAL.Muted)
+	self.CookingStatus = makeLabel(body, "CookingStatus", "Cooker idle · 30s per fish", UDim2.new(0, 12, 0, 28), UDim2.new(1, -24, 0, 16), 11, PAL.Muted)
+	self.CookClaimButton = makeButton(body, "CookClaim", "CLAIM", UDim2.new(1, -102, 0, 48), UDim2.new(0, 90, 0, 20), 11, true)
+	self.CookClaimButton.Visible = false
+	self.CookClaimButton.Activated:Connect(function()
+		self:_claimCookedFromPanel()
+	end)
+	makeLabel(body, "RawTitle", "RAW CATCH — COOK (30s)", UDim2.new(0, 12, 0, 50), UDim2.new(1, -114, 0, 16), 12, PAL.Muted)
+	self.RawList = Instance.new("ScrollingFrame")
+	self.RawList.Name = "RawList"
+	self.RawList.Position = UDim2.new(0, 12, 0, 70)
+	self.RawList.Size = UDim2.new(1, -24, 0, 84)
+	self.RawList.BackgroundTransparency = 1
+	self.RawList.BorderSizePixel = 0
+	self.RawList.ScrollBarThickness = 4
+	self.RawList.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	self.RawList.CanvasSize = UDim2.new(0, 0, 0, 0)
+	self.RawList.Parent = body
+	makeLabel(body, "CookedTitle", "COOKED FISH — EAT", UDim2.new(0, 12, 0, 160), UDim2.new(1, -24, 0, 16), 12, PAL.Muted)
 	self.CookedList = Instance.new("ScrollingFrame")
 	self.CookedList.Name = "CookedList"
-	self.CookedList.Position = UDim2.new(0, 12, 0, 72)
-	self.CookedList.Size = UDim2.new(1, -24, 1, -84)
+	self.CookedList.Position = UDim2.new(0, 12, 0, 178)
+	self.CookedList.Size = UDim2.new(1, -24, 1, -190)
 	self.CookedList.BackgroundTransparency = 1
 	self.CookedList.BorderSizePixel = 0
 	self.CookedList.ScrollBarThickness = 4
 	self.CookedList.AutomaticCanvasSize = Enum.AutomaticSize.Y
 	self.CookedList.CanvasSize = UDim2.new(0, 0, 0, 0)
 	self.CookedList.Parent = body
+end
+
+function GameplayOverlay:_claimCookedFromPanel()
+	local cooking = self.State.Cooking
+	if type(cooking) ~= "table" or tostring(cooking.State or "") ~= "Ready" then
+		return
+	end
+	if tonumber(cooking.CookOwner) ~= self.Player.UserId then
+		return
+	end
+	local cookId = tostring(cooking.CookId or "")
+	if cookId == "" or self.Remotes == nil or self.Remotes.RequestClaimCookedFish == nil then
+		return
+	end
+	local now = Workspace:GetServerTimeNow()
+	if now < (self.CookerActionPendingUntil or 0) then
+		return
+	end
+	self.CookerActionPendingUntil = now + 0.6
+	pcall(function()
+		self.Remotes.RequestClaimCookedFish:FireServer(cookId)
+	end)
+end
+
+function GameplayOverlay:_refreshGalleyStatus()
+	if self.CookingStatus == nil then
+		return
+	end
+	local cooking = self.State.Cooking
+	local state = if type(cooking) == "table" then tostring(cooking.State or "Idle") else "Idle"
+	local ownerId = if type(cooking) == "table" then tonumber(cooking.CookOwner) else nil
+	local isOwner = ownerId ~= nil and ownerId == self.Player.UserId
+	if state == "Cooking" then
+		local remaining = math.max(0, (tonumber(cooking.FinishAt) or Workspace:GetServerTimeNow()) - Workspace:GetServerTimeNow())
+		if isOwner then
+			self.CookingStatus.Text = string.format("Cooker: COOKING · %ds remaining", math.ceil(remaining))
+		else
+			self.CookingStatus.Text = string.format("Cooker: cooking for %s · %ds", tostring(cooking.CookOwnerName or "crew"), math.ceil(remaining))
+		end
+	elseif state == "Ready" then
+		self.CookingStatus.Text = if isOwner then "Cooker: ✓ COOKED — claim below" else "Cooker: ready for " .. tostring(cooking and cooking.CookOwnerName or "crew")
+	else
+		self.CookingStatus.Text = "Cooker idle · 30s per fish"
+	end
+	if self.CookClaimButton ~= nil then
+		self.CookClaimButton.Visible = state == "Ready" and isOwner
+	end
 end
 
 function GameplayOverlay:OpenCookingPanel()
@@ -854,12 +970,71 @@ end
 
 function GameplayOverlay:_renderFoodPanel()
 	local list = self.CookedList
+	local rawList = self.RawList
 	if list == nil then
 		return
 	end
 	for _, child in ipairs(list:GetChildren()) do
 		child:Destroy()
 	end
+	if rawList ~= nil then
+		for _, child in ipairs(rawList:GetChildren()) do
+			child:Destroy()
+		end
+	end
+	local cooking = self.State.Cooking
+	local cookState = if type(cooking) == "table" then tostring(cooking.State or "Idle") else "Idle"
+	local cookerBusy = cookState == "Cooking" or cookState == "Ready"
+
+	-- Raw catch list: solo helm cooking runs through the same server-validated
+	-- RequestCookFish remote as the physical galley station.
+	local raw = if self.State.Inventory ~= nil and type(self.State.Inventory.Raw) == "table" then self.State.Inventory.Raw else {}
+	local rawCount = 0
+	if rawList ~= nil then
+		for _, entry in ipairs(raw) do
+			if type(entry) == "table" then
+				local itemId = tostring(entry.ItemId or "")
+				if itemId ~= "" then
+					local row = makeFrame(rawList, "RawRow", UDim2.new(0, 0, 0, rawCount * 36), UDim2.new(1, -6, 0, 32), PAL.ParchmentDark, 0.35)
+					row.BorderSizePixel = 0
+					addCorner(row, 5)
+					local displayName = tostring(entry.DisplayName or entry.SpeciesId or "Fish")
+					local rarity = tostring(entry.Rarity or "Common")
+					local weight = tonumber(entry.WeightKg)
+					local detail = if weight ~= nil
+						then string.format("%s · %s · %.1f kg", displayName, rarity, weight)
+						else string.format("%s · %s", displayName, rarity)
+					makeLabel(row, "Name", detail, UDim2.new(0, 8, 0, 0), UDim2.new(1, -66, 1, 0), 11, PAL.Ink)
+					local cook = makeButton(row, "Action", if cookerBusy then "BUSY" else "COOK", UDim2.new(1, -56, 0, 3), UDim2.new(0, 50, 0, 26), 10, not cookerBusy)
+					cook.Active = not cookerBusy
+					cook.AutoButtonColor = not cookerBusy
+					cook.Activated:Connect(function()
+						if cookerBusy then
+							return
+						end
+						local now = Workspace:GetServerTimeNow()
+						if now < (self.CookerActionPendingUntil or 0) then
+							return
+						end
+						if self.Remotes == nil or self.Remotes.RequestCookFish == nil then
+							return
+						end
+						self.CookerActionPendingUntil = now + 0.5
+						pcall(function()
+							self.Remotes.RequestCookFish:FireServer(itemId)
+						end)
+					end)
+					rawCount += 1
+				end
+			end
+		end
+		if rawCount == 0 then
+			local empty = makeLabel(rawList, "Empty", "No raw fish yet. Catch one at the fishing rail, then cook it here or at the galley.", UDim2.new(0, 4, 0, 4), UDim2.new(0.96, 0, 0, 44), 11, PAL.Muted)
+			empty.TextWrapped = true
+			empty.TextYAlignment = Enum.TextYAlignment.Top
+		end
+	end
+
 	local cooked = if self.State.Inventory ~= nil and type(self.State.Inventory.Cooked) == "table" then self.State.Inventory.Cooked else {}
 	local count = 0
 	for _, entry in ipairs(cooked) do
@@ -889,13 +1064,11 @@ function GameplayOverlay:_renderFoodPanel()
 		end
 	end
 	if count == 0 then
-		local empty = makeLabel(list, "Empty", "No cooked fish yet. Place a raw fish at the cooker — ready in 30s.", UDim2.new(0, 4, 0, 4), UDim2.new(0.96, 0, 0, 44), 11, PAL.Muted)
+		local empty = makeLabel(list, "Empty", "No cooked fish yet. Cook a raw catch — ready in 30s.", UDim2.new(0, 4, 0, 4), UDim2.new(0.96, 0, 0, 44), 11, PAL.Muted)
 		empty.TextWrapped = true
 		empty.TextYAlignment = Enum.TextYAlignment.Top
 	end
-	if self.CookingSummary ~= nil then
-		self.CookingSummary.Text = string.format("Cooked fish: %d · Eat to restore hunger.", count)
-	end
+	self:_refreshGalleyStatus()
 end
 
 -- Compact non-modal galley cooker prompt ----------------------------------------
@@ -989,6 +1162,9 @@ function GameplayOverlay:_publishCookerPromptAttributes(visible: boolean, mode: 
 end
 
 function GameplayOverlay:_updateCookerPrompt()
+	if self.CookingFrame ~= nil and self.CookingFrame.Visible then
+		self:_refreshGalleyStatus()
+	end
 	if self.CookerPrompt == nil then
 		return
 	end
@@ -1143,6 +1319,9 @@ end
 function GameplayOverlay:_refreshCookingPresentation()
 	if self.HeldFish ~= nil then
 		self.HeldFish:Refresh()
+	end
+	if self.CookingFrame ~= nil and self.CookingFrame.Visible then
+		self:_renderFoodPanel()
 	end
 	self:_updateCookerPrompt()
 end
@@ -1463,6 +1642,173 @@ function GameplayOverlay:_showDebrief(payload: any)
 	end
 end
 
+-- Atlas / Bestiary -------------------------------------------------------------
+local ATLAS_TABS = { "Places", "Fish", "Monsters" }
+
+function GameplayOverlay:_buildAtlasPanel(gui: ScreenGui)
+	local button = Instance.new("TextButton")
+	button.Name = "AtlasButton"
+	button.Position = UDim2.new(0, 132, 0, 12 + TOP_BAR_INSET)
+	button.Size = UDim2.new(0, 78, 0, 32)
+	button.BackgroundColor3 = PAL.DarkWood
+	button.BackgroundTransparency = 0.08
+	button.BorderSizePixel = 0
+	button.AutoButtonColor = true
+	button.Font = Enum.Font.Garamond
+	button.TextSize = 12
+	button.TextColor3 = PAL.Gold
+	button.Text = "ATLAS"
+	button.Parent = gui
+	addCorner(button, 8)
+	addStroke(button, PAL.Brass, 1.2)
+	self.AtlasButton = button
+
+	local frame, scale = makeModal(gui, "AtlasPanelModal", Vector2.new(500, 340))
+	self.AtlasFrame = frame
+	self.AtlasScale = scale
+	local body = makeParchmentBody(frame, 7)
+	self.AtlasTitle = makeLabel(body, "Title", "ATLAS & BESTIARY", UDim2.new(0, 12, 0, 4), UDim2.new(1, -52, 0, 22), 17, PAL.Ink, Enum.TextXAlignment.Center)
+	self.AtlasClose = makeButton(body, "Close", "X", UDim2.new(1, -36, 0, 5), UDim2.new(0, 26, 0, 22), 12, false)
+	self.AtlasClose.TextColor3 = PAL.Ink
+	self.AtlasTabs = {}
+	for i, tabName in ipairs(ATLAS_TABS) do
+		local tab = makeButton(body, "Tab" .. tabName, string.upper(tabName), UDim2.new(0, 12 + (i - 1) * 114, 0, 30), UDim2.new(0, 106, 0, 24), 12, false)
+		tab.MouseButton1Click:Connect(function()
+			self.AtlasTab = tabName
+			self:_renderAtlasPanel()
+		end)
+		self.AtlasTabs[i] = tab
+	end
+	local bodyLabel = makeLabel(body, "Body", "", UDim2.new(0, 16, 0, 62), UDim2.new(1, -32, 1, -72), 12, PAL.Ink, Enum.TextXAlignment.Left)
+	bodyLabel.TextWrapped = true
+	bodyLabel.TextYAlignment = Enum.TextYAlignment.Top
+	bodyLabel.TextXAlignment = Enum.TextXAlignment.Left
+	bodyLabel.TextTruncate = Enum.TextTruncate.None
+	self.AtlasBody = bodyLabel
+	self.AtlasTab = "Places"
+
+	button.MouseButton1Click:Connect(function()
+		self:ToggleAtlasPanel()
+	end)
+	self.AtlasClose.MouseButton1Click:Connect(function()
+		self:CloseAtlasPanel()
+	end)
+end
+
+function GameplayOverlay:_renderAtlasPanel()
+	if self.AtlasFrame == nil then
+		return
+	end
+	local tab = self.AtlasTab or "Places"
+	for i, tabName in ipairs(ATLAS_TABS) do
+		local button = self.AtlasTabs[i]
+		if button ~= nil then
+			local active = tabName == tab
+			button.BackgroundColor3 = if active then PAL.Brass else PAL.Parchment
+			button.BackgroundTransparency = if active then 0.02 else 0.2
+		end
+	end
+	local profile = self.State.Profile
+	local atlas = if type(profile) == "table" and type(profile.Atlas) == "table" then profile.Atlas else {}
+	local lines = {}
+	if tab == "Places" then
+		table.insert(lines, "PLACES")
+		table.insert(lines, "")
+		local catalog = self.Shared and self.Shared.POICatalog or nil
+		local places = if type(catalog) == "table" and type(catalog.Places) == "table" then catalog.Places else {}
+		local order = if type(catalog) == "table" and type(catalog.Order) == "table" then catalog.Order else { "StartingTunnel", "BrokenFleet", "LanternHouse" }
+		local discovered = if type(atlas.DiscoveredPlaces) == "table" then atlas.DiscoveredPlaces else {}
+		local foundCount = 0
+		for _, id in ipairs(order) do
+			local spec = places[id]
+			local displayName = if type(spec) == "table" and spec.DisplayName ~= nil then tostring(spec.DisplayName) else tostring(id)
+			local found = discovered[id] == true or id == "StartingTunnel"
+			if found then
+				foundCount += 1
+			end
+			table.insert(lines, string.format("%s  %s", if found then "[FOUND]" else "[     ]", displayName))
+		end
+		table.insert(lines, "")
+		table.insert(lines, string.format("Places recorded: %d / %d", foundCount, #order))
+	elseif tab == "Fish" then
+		table.insert(lines, "FISH")
+		table.insert(lines, "")
+		local catalog = self.Shared and self.Shared.FishCatalog or nil
+		local species = if type(catalog) == "table" and type(catalog.Species) == "table" then catalog.Species else {}
+		local order = if type(catalog) == "table" and type(catalog.Order) == "table" then catalog.Order else {}
+		local discovered = if type(atlas.DiscoveredFish) == "table" then atlas.DiscoveredFish else {}
+		local foundCount = 0
+		for _, id in ipairs(order) do
+			local spec = species[id]
+			local displayName = if type(spec) == "table" and spec.DisplayName ~= nil then tostring(spec.DisplayName) else tostring(id)
+			local rarity = if type(spec) == "table" and spec.Rarity ~= nil then " · " .. tostring(spec.Rarity) else ""
+			local found = discovered[id] == true
+			if found then
+				foundCount += 1
+			end
+			table.insert(lines, string.format("%s  %s%s", if found then "[FOUND]" else "[     ]", displayName, rarity))
+		end
+		table.insert(lines, "")
+		table.insert(lines, string.format("Fish recorded: %d / %d", foundCount, #order))
+	else
+		table.insert(lines, "MONSTERS")
+		table.insert(lines, "")
+		local catalog = self.Shared and self.Shared.MonsterCatalog or nil
+		local order = { "Kraken", "AbyssalSerpent" }
+		local seen = if type(atlas.SeenMonsters) == "table" then atlas.SeenMonsters else {}
+		local bestiary = if type(profile) == "table" and type(profile.Bestiary) == "table" then profile.Bestiary else {}
+		local outcomes = if type(atlas.EncounterOutcomes) == "table" then atlas.EncounterOutcomes else {}
+		local seenCount = 0
+		for _, id in ipairs(order) do
+			local spec = if type(catalog) == "table" and type(catalog.Get) == "function" then catalog.Get(id) else nil
+			local entry = if type(bestiary[id]) == "table" then bestiary[id] else {}
+			local displayName = if type(spec) == "table" and spec.DisplayName ~= nil then tostring(spec.DisplayName) else tostring(id)
+			local found = seen[id] == true or entry.Seen == true
+			if found then
+				seenCount += 1
+			end
+			table.insert(lines, string.format("%s  %s", if found then "[FOUND]" else "[     ]", displayName))
+			if found then
+				local lastOutcome = outcomes[id]
+				table.insert(lines, string.format("     Defeated %d · Driven off %d · Escaped %d%s", math.floor(tonumber(entry.Defeated) or 0), math.floor(tonumber(entry.DrivenOff) or 0), math.floor(tonumber(entry.Escaped) or 0), if lastOutcome ~= nil then " · Last: " .. tostring(lastOutcome) else ""))
+			end
+		end
+		table.insert(lines, "")
+		table.insert(lines, string.format("Monsters recorded: %d / %d", seenCount, #order))
+	end
+	self.AtlasBody.Text = table.concat(lines, "\n")
+	local cam = Workspace.CurrentCamera
+	local vp = if cam ~= nil and cam.ViewportSize ~= nil then cam.ViewportSize else Vector2.new(1280, 720)
+	if self.AtlasScale ~= nil then
+		self.AtlasScale.Scale = math.clamp((vp.X - 32) / 500, 0.72, 1)
+	end
+end
+
+function GameplayOverlay:OpenAtlasPanel()
+	if self.AtlasFrame == nil then
+		return
+	end
+	self.AtlasFrame.Visible = true
+	self:_renderAtlasPanel()
+end
+
+function GameplayOverlay:CloseAtlasPanel()
+	if self.AtlasFrame ~= nil then
+		self.AtlasFrame.Visible = false
+	end
+end
+
+function GameplayOverlay:ToggleAtlasPanel()
+	if self.AtlasFrame == nil then
+		return
+	end
+	if self.AtlasFrame.Visible then
+		self:CloseAtlasPanel()
+	else
+		self:OpenAtlasPanel()
+	end
+end
+
 -- Readiness panel ---------------------------------------------------------------
 function GameplayOverlay:_buildReadinessPanel(gui: ScreenGui)
 	local frame = makeFrame(gui, "ReadinessPanel", UDim2.new(0, 12, 0, 52), UDim2.new(0, 236, 0, 80), PAL.DarkWood, 0.1)
@@ -1516,6 +1862,355 @@ function GameplayOverlay:_updateReadiness()
 end
 
 -- Remote wiring -----------------------------------------------------------------
+-- Single Ship Systems panel (Rev3 7.2 / 39.3): solo helm access to every
+-- essential ship action through server-validated RequestStationAction and
+-- BrokenFleetTrapRequest remotes. Parchment/dark-wood/brass styling.
+function GameplayOverlay:_buildShipSystemsPanel(gui: ScreenGui)
+	local button = Instance.new("TextButton")
+	button.Name = "ShipSystemsButton"
+	button.Position = UDim2.new(0, 12, 0, 12 + TOP_BAR_INSET)
+	button.Size = UDim2.new(0, 128, 0, 32)
+	button.BackgroundColor3 = PAL.DarkWood
+	button.BackgroundTransparency = 0.08
+	button.BorderSizePixel = 0
+	button.AutoButtonColor = true
+	button.Font = Enum.Font.Garamond
+	button.TextSize = 12
+	button.TextColor3 = PAL.Gold
+	button.Text = "SHIP SYSTEMS"
+	button.Parent = gui
+	addCorner(button, 8)
+	addStroke(button, PAL.Brass, 1.2)
+	self.ShipSystemsButton = button
+	button.Activated:Connect(function()
+		self:ToggleShipSystems()
+	end)
+
+	local frame, scale = makeModal(gui, "ShipSystemsPanel", Vector2.new(560, 452))
+	self.ShipSystemsFrame = frame
+	self.ShipSystemsScale = scale
+	local body = makeParchmentBody(frame, 7)
+	makeLabel(body, "Title", "SHIP SYSTEMS", UDim2.new(0, 12, 0, 4), UDim2.new(1, -56, 0, 22), 17, PAL.Ink, Enum.TextXAlignment.Center)
+	local close = makeButton(body, "Close", "X", UDim2.new(1, -36, 0, 5), UDim2.new(0, 26, 0, 22), 12, false)
+	self.ShipSystemsClose = close
+	close.Activated:Connect(function()
+		self:CloseShipSystems()
+	end)
+	self.ShipSystemsStatus = makeLabel(body, "Status", "", UDim2.new(0, 12, 0, 26), UDim2.new(1, -24, 0, 16), 11, PAL.Muted)
+
+	local left = makeFrame(body, "LeftColumn", UDim2.new(0, 10, 0, 46), UDim2.new(0, 258, 0, 384), PAL.ParchmentDark, 0.45)
+	addCorner(left, 6)
+	local right = makeFrame(body, "RightColumn", UDim2.new(0, 280, 0, 46), UDim2.new(0, 258, 0, 384), PAL.ParchmentDark, 0.45)
+	addCorner(right, 6)
+
+	local function sectionLabel(parent, text, y)
+		return makeLabel(parent, "Section_" .. text, text, UDim2.new(0, 10, 0, y), UDim2.new(1, -20, 0, 14), 11, PAL.DarkWood)
+	end
+	local function smallStatus(parent, name, y, h)
+		local l = makeLabel(parent, name, "", UDim2.new(0, 10, 0, y), UDim2.new(1, -20, 0, h or 16), 10, PAL.Ink)
+		l.TextWrapped = true
+		l.TextYAlignment = Enum.TextYAlignment.Top
+		return l
+	end
+	local function buttonAt(parent, name, text, x, y, w, h, cb, accent)
+		local b = makeButton(parent, name, text, UDim2.new(0, x, 0, y), UDim2.new(0, w, 0, h or 26), 11, accent)
+		b.Activated:Connect(function()
+			pcall(cb)
+		end)
+		return b
+	end
+
+	-- Left column: sails / anchor / bilge & repair / galley & nav / fishing ----
+	sectionLabel(left, "SAILS", 4)
+	self.ShipSystemsTrimLabel = smallStatus(left, "TrimStatus", 19)
+	buttonAt(left, "ForeTrimMinus", "FORE −", 8, 38, 116, 26, function() self:_sendStation("ForeSailTrim", "Decrease") end, false)
+	buttonAt(left, "ForeTrimPlus", "FORE +", 132, 38, 116, 26, function() self:_sendStation("ForeSailTrim", "Increase") end, true)
+	buttonAt(left, "MainTrimMinus", "MAIN −", 8, 68, 116, 26, function() self:_sendStation("MainSailTrim", "Decrease") end, false)
+	buttonAt(left, "MainTrimPlus", "MAIN +", 132, 68, 116, 26, function() self:_sendStation("MainSailTrim", "Increase") end, true)
+	buttonAt(left, "CenterTrim", "CENTER TRIM", 8, 98, 240, 26, function() self:_sendStation("MainSailTrim", "Set") end, false)
+
+	sectionLabel(left, "ANCHOR", 130)
+	self.ShipSystemsAnchorBtn = buttonAt(left, "AnchorToggle", "LOWER ANCHOR", 8, 146, 116, 26, function() self:_sendStation("AnchorWindlass", "Toggle") end, true)
+	self.ShipSystemsAnchorLabel = smallStatus(left, "AnchorStatus", 146)
+	self.ShipSystemsAnchorLabel.Position = UDim2.new(0, 130, 0, 146)
+	self.ShipSystemsAnchorLabel.Size = UDim2.new(0, 116, 0, 26)
+
+	sectionLabel(left, "BILGE & REPAIRS", 178)
+	buttonAt(left, "PumpBilge", "PUMP", 8, 194, 76, 26, function() self:_sendStation("BilgePump", "Pump") end, true)
+	buttonAt(left, "RepairPort", "PORT", 90, 194, 76, 26, function() self:_sendStation("RepairPointPort", "Repair") end, false)
+	buttonAt(left, "RepairStarboard", "STBD", 172, 194, 76, 26, function() self:_sendStation("RepairPointStarboard", "Repair") end, false)
+	self.ShipSystemsHullLabel = smallStatus(left, "HullStatus", 222)
+
+	sectionLabel(left, "GALLEY & NAVIGATION", 244)
+	buttonAt(left, "OpenGalley", "GALLEY FOOD", 8, 260, 114, 26, function()
+		self:CloseShipSystems()
+		self:OpenCookingPanel()
+	end, false)
+	buttonAt(left, "OpenChart", "OPEN CHART", 126, 260, 122, 26, function()
+		self:CloseShipSystems()
+		if type(self.Hooks.OpenChart) == "function" then
+			self.Hooks.OpenChart()
+		end
+	end, false)
+	self.ShipSystemsGalleyLabel = smallStatus(left, "GalleyStatus", 290, 30)
+
+	sectionLabel(left, "FISHING", 322)
+	buttonAt(left, "FishingRail", "FISHING RAIL", 8, 338, 240, 26, function()
+		self:CloseShipSystems()
+		self:_requestFishingCast()
+	end, false)
+	self.ShipSystemsFishingLabel = smallStatus(left, "FishingStatus", 366, 16)
+
+	-- Right column: cargo & hatch / Broken Fleet trap ---------------------------
+	sectionLabel(right, "CARGO & HATCH", 4)
+	buttonAt(right, "CheckHold", "CHECK HOLD", 8, 22, 112, 26, function() self:_sendStation("CargoHatch", "Check") end, false)
+	self.ShipSystemsHatchBtn = buttonAt(right, "ToggleHatch", "SECURE HATCH", 124, 22, 126, 26, function() self:_sendStation("CargoHatch", "Toggle") end, true)
+	self.ShipSystemsCargoLabel = smallStatus(right, "CargoStatus", 50, 16)
+	buttonAt(right, "SalvageSearch", "SEARCH NEAREST WRECK", 8, 68, 242, 22, function() self:_searchNearestSalvage() end, false)
+
+	sectionLabel(right, "BROKEN FLEET TRAP", 94)
+	self.ShipSystemsTrapLabel = smallStatus(right, "TrapStatus", 110, 40)
+	self.ShipSystemsTrapDeploy = buttonAt(right, "TrapDeployLure", "DEPLOY LURE", 8, 152, 118, 26, function() self:_sendTrap("DeployLure") end, true)
+	self.ShipSystemsTrapPort = buttonAt(right, "TrapRaisePort", "RAISE PORT CHAIN", 132, 152, 118, 26, function() self:_sendTrap("RaisePortChain") end, true)
+	self.ShipSystemsTrapStarboard = buttonAt(right, "TrapRaiseStarboard", "RAISE STBD CHAIN", 8, 182, 118, 26, function() self:_sendTrap("RaiseStarboardChain") end, true)
+	self.ShipSystemsTrapRelease = buttonAt(right, "TrapRelease", "RELEASE TRAP", 132, 182, 118, 26, function() self:_sendTrap("ReleaseTrap") end, false)
+	self.ShipSystemsTrapWinchOn = buttonAt(right, "TrapWinchStart", "WINCH ON", 8, 212, 118, 26, function() self:_sendTrap("WinchTensionStart") end, true)
+	self.ShipSystemsTrapWinchOff = buttonAt(right, "TrapWinchStop", "WINCH OFF", 132, 212, 118, 26, function() self:_sendTrap("WinchTensionStop") end, false)
+	self.ShipSystemsTrapCollect = buttonAt(right, "TrapCollect", "COLLECT SPECIMEN", 8, 242, 242, 28, function() self:_sendTrap("CollectSpecimen") end, true)
+	local trapBar, trapFill = makeBar(right, "TrapTensionBar", UDim2.new(0, 8, 0, 278), UDim2.new(0, 242, 0, 10), PAL.Teal)
+	self.ShipSystemsTrapBarTrack = trapBar
+	self.ShipSystemsTrapBarFill = trapFill
+	self.ShipSystemsTrapTensionLabel = smallStatus(right, "TrapTensionLabel", 292, 16)
+	local trapHelp = makeLabel(right, "TrapHelp", "Solo helm actions are server-validated. Tension decays when untended; the monster escapes at zero tension or timer end.", UDim2.new(0, 10, 0, 312), UDim2.new(1, -20, 0, 54), 9, PAL.Muted)
+	trapHelp.TextWrapped = true
+	trapHelp.TextYAlignment = Enum.TextYAlignment.Top
+
+	self.ShipSystemsFrame.Visible = false
+end
+
+function GameplayOverlay:_setControlEnabled(button: TextButton?, enabled: boolean)
+	if button == nil then
+		return
+	end
+	button.Active = enabled
+	button.AutoButtonColor = enabled
+	button.TextTransparency = if enabled then 0 else 0.55
+	button.BackgroundTransparency = if enabled then 0.02 else 0.45
+end
+
+function GameplayOverlay:_searchNearestSalvage()
+	local ship = Workspace:FindFirstChild("ExistingShip")
+	local root = ship ~= nil and (ship.PrimaryPart or ship:FindFirstChild("ShipRoot")) or nil
+	if root == nil then
+		root = self:_characterRoot()
+	end
+	if root == nil then
+		self:ShowToast("Salvage", "No ship position available.", "warning")
+		return
+	end
+	local origin = root.Position
+	local bestId, bestDist = nil, math.huge
+	for _, inst in ipairs(CollectionService:GetTagged("TT_SalvageNode")) do
+		if inst:IsA("BasePart") and inst:IsDescendantOf(Workspace) and inst:GetAttribute("OpenedBySession") == nil then
+			local nodeId = inst:GetAttribute("NodeId")
+			if type(nodeId) == "string" and nodeId ~= "" then
+				local d = (origin - inst.Position).Magnitude
+				if d <= 38 and d < bestDist then
+					bestDist = d
+					bestId = nodeId
+				end
+			end
+		end
+	end
+	if bestId == nil then
+		self:ShowToast("Salvage", "No unopened wreck within reach; steer closer to a wreck cache.", "info")
+		return
+	end
+	if self.Remotes ~= nil and self.Remotes.RequestSalvageSearch ~= nil then
+		pcall(function()
+			self.Remotes.RequestSalvageSearch:FireServer(bestId)
+		end)
+	end
+end
+
+function GameplayOverlay:_sendTrap(action: string, payload: any?)
+	local remote = self.Remotes ~= nil and self.Remotes.BrokenFleetTrapRequest or nil
+	if remote == nil or type(remote.FireServer) ~= "function" then
+		self:ShowToast("Broken Fleet Trap", "Trap control unavailable.", "warning")
+		return
+	end
+	pcall(function()
+		if payload ~= nil then
+			remote:FireServer(action, payload)
+		else
+			remote:FireServer(action)
+		end
+	end)
+end
+
+function GameplayOverlay:_applyTrapPayload(payload: any)
+	if type(payload) ~= "table" then
+		return
+	end
+	local trap = self.State.Trap
+	local state = payload.TrapState or payload.State
+	if type(state) == "string" and state ~= "" then
+		trap.State = state
+	end
+	if payload.PortChainReady ~= nil then
+		trap.PortChainReady = payload.PortChainReady == true
+	end
+	if payload.StarboardChainReady ~= nil then
+		trap.StarboardChainReady = payload.StarboardChainReady == true
+	end
+	if type(payload.TensionProgress) == "number" then
+		trap.TensionProgress = math.clamp(payload.TensionProgress, 0, 100)
+	end
+	if type(payload.HoldRemaining) == "number" then
+		trap.HoldRemaining = math.max(0, payload.HoldRemaining)
+	end
+	if type(payload.LureExpiresAt) == "number" then
+		trap.LureExpiresAt = payload.LureExpiresAt
+	end
+	if payload.MonsterId ~= nil then
+		trap.MonsterId = payload.MonsterId
+	end
+	if payload.LastFailure ~= nil then
+		trap.LastFailure = payload.LastFailure
+	end
+end
+
+function GameplayOverlay:OpenShipSystems()
+	if self.ShipSystemsFrame == nil or self.ShipSystemsFrame.Visible then
+		return
+	end
+	self.ShipSystemsFrame.Visible = true
+	if self.Coordinator ~= nil then
+		pcall(function()
+			self.Coordinator:set("ShipSystemsPanel", true)
+		end)
+	end
+	self:_refreshShipSystems()
+end
+
+function GameplayOverlay:CloseShipSystems()
+	if self.ShipSystemsFrame == nil then
+		return
+	end
+	self.ShipSystemsFrame.Visible = false
+	if self.Coordinator ~= nil then
+		pcall(function()
+			self.Coordinator:set("ShipSystemsPanel", false)
+		end)
+	end
+end
+
+function GameplayOverlay:ToggleShipSystems()
+	if self.ShipSystemsFrame ~= nil and self.ShipSystemsFrame.Visible then
+		self:CloseShipSystems()
+	else
+		self:OpenShipSystems()
+	end
+end
+
+function GameplayOverlay:_refreshShipSystems()
+	if self.ShipSystemsFrame == nil then
+		return
+	end
+	local root = self:_shipRoot()
+	local cond = self.State.Condition or {}
+	local hull = math.floor(tonumber(cond.HullHealth) or 100)
+	local bilge = math.floor(tonumber(cond.BilgeWater) or 0)
+	local anchor = tostring(self.State.Anchor or "Raised")
+	local anchorLoad = root ~= nil and tonumber(root:GetAttribute("TT_AnchorLoad")) or 0
+	local trim = root ~= nil and tonumber(root:GetAttribute("StationSailTrim")) or 0
+	local trimPct = math.floor(math.clamp(trim, -1, 1) * 100 + 0.5)
+	local hatchSecured = self.State.HatchesSecured == true
+	local phase = tostring(self.State.Phase or "")
+	local helm = self:_isHelmActive()
+	if self.ShipSystemsStatus ~= nil then
+		self.ShipSystemsStatus.Text = string.format(
+			"Phase: %s  ·  %s  ·  Hold %d/%d units  ·  Raw fish %d",
+			phase,
+			if helm then "HELM SEATED" else "DECK / STATION ACCESS",
+			math.floor(tonumber(self.State.Cargo and self.State.Cargo.UsedUnits) or 0),
+			math.floor(tonumber(self.State.Cargo and self.State.Cargo.MaxUnits) or 100),
+			#(if self.State.Inventory ~= nil and type(self.State.Inventory.Raw) == "table" then self.State.Inventory.Raw else {})
+		)
+	end
+	if self.ShipSystemsTrimLabel ~= nil then
+		self.ShipSystemsTrimLabel.Text = string.format("Trim %+d%%  ·  use FORE/MAIN buttons or CENTER", trimPct)
+	end
+	if self.ShipSystemsAnchorBtn ~= nil then
+		self.ShipSystemsAnchorBtn.Text = if anchor == "Raised" then "LOWER ANCHOR" else "RAISE ANCHOR"
+	end
+	if self.ShipSystemsAnchorLabel ~= nil then
+		self.ShipSystemsAnchorLabel.Text = string.format("%s · load %d%%", anchor, math.floor(math.clamp(anchorLoad, 0, 1) * 100 + 0.5))
+	end
+	if self.ShipSystemsHullLabel ~= nil then
+		local leakCount = 0
+		for _, leak in ipairs(type(cond.Leaks) == "table" and cond.Leaks or {}) do
+			if type(leak) == "table" and leak.IsPatched ~= true then
+				leakCount += 1
+			end
+		end
+		self.ShipSystemsHullLabel.Text = string.format("Hull %d%% · Bilge %d%% · %d unpatched leak(s)", hull, bilge, leakCount)
+	end
+	if self.ShipSystemsGalleyLabel ~= nil then
+		local cooking = self.State.Cooking
+		local cookState = if type(cooking) == "table" then tostring(cooking.State or "Idle") else "Idle"
+		self.ShipSystemsGalleyLabel.Text = string.format("Cooker: %s  ·  Cook 30s at the galley or from the helm panel.", cookState)
+	end
+	if self.ShipSystemsFishingLabel ~= nil then
+		self.ShipSystemsFishingLabel.Text = "Cast from the helm panel; slow below 8 studs/s. F/click fights, C cancels."
+	end
+	if self.ShipSystemsCargoLabel ~= nil then
+		self.ShipSystemsCargoLabel.Text = string.format("Hatch: %s", if hatchSecured then "SECURED" else "OPEN")
+	end
+	if self.ShipSystemsHatchBtn ~= nil then
+		self.ShipSystemsHatchBtn.Text = if hatchSecured then "OPEN HATCH" else "SECURE HATCH"
+	end
+
+	local trap = self.State.Trap
+	local ts = tostring(trap.State or "Unavailable")
+	local now = Workspace:GetServerTimeNow()
+	local lureRemain = if trap.LureExpiresAt ~= nil and trap.LureExpiresAt > now then math.ceil(trap.LureExpiresAt - now) else 0
+	local statusParts = { "State: " .. ts }
+	if trap.MonsterId ~= nil and trap.MonsterId ~= "" then
+		table.insert(statusParts, "Monster: " .. tostring(trap.MonsterId))
+	end
+	table.insert(statusParts, "Port chain: " .. (if trap.PortChainReady then "RAISED" else "down"))
+	table.insert(statusParts, "Stbd chain: " .. (if trap.StarboardChainReady then "RAISED" else "down"))
+	if lureRemain > 0 then
+		table.insert(statusParts, string.format("Lure: %ds", lureRemain))
+	end
+	if trap.LastFailure ~= nil and trap.LastFailure ~= "" then
+		table.insert(statusParts, "Last: " .. tostring(trap.LastFailure))
+	end
+	if self.ShipSystemsTrapLabel ~= nil then
+		self.ShipSystemsTrapLabel.Text = table.concat(statusParts, "  ·  ")
+	end
+	local tension = math.clamp(tonumber(trap.TensionProgress) or 0, 0, 100)
+	if self.ShipSystemsTrapBarFill ~= nil then
+		self.ShipSystemsTrapBarFill.Size = UDim2.fromScale(math.max(0.01, tension / 100), 1)
+	end
+	if self.ShipSystemsTrapTensionLabel ~= nil then
+		self.ShipSystemsTrapTensionLabel.Text = string.format("Tension %.0f / 80 hold  ·  remaining %.0fs", tension, math.max(0, tonumber(trap.HoldRemaining) or 0))
+	end
+
+	local trapActive = ts == "LureDeployed" or ts == "MonsterApproaching" or ts == "TrapWindow"
+		or ts == "PortChainRaised" or ts == "StarboardChainRaised" or ts == "Tensioning"
+		or ts == "Restrained" or ts == "SpecimenWindow"
+	local chainWindow = ts == "TrapWindow" or ts == "PortChainRaised" or ts == "StarboardChainRaised"
+	self:_setControlEnabled(self.ShipSystemsTrapDeploy, ts == "Ready")
+	self:_setControlEnabled(self.ShipSystemsTrapPort, chainWindow and trap.PortChainReady ~= true)
+	self:_setControlEnabled(self.ShipSystemsTrapStarboard, chainWindow and trap.StarboardChainReady ~= true)
+	self:_setControlEnabled(self.ShipSystemsTrapWinchOn, ts == "Tensioning")
+	self:_setControlEnabled(self.ShipSystemsTrapWinchOff, ts == "Tensioning")
+	self:_setControlEnabled(self.ShipSystemsTrapCollect, ts == "SpecimenWindow")
+	self:_setControlEnabled(self.ShipSystemsTrapRelease, trapActive)
+end
+
 function GameplayOverlay:_connectRemotes()
 	local R = self.Remotes
 	if R == nil then
@@ -1547,14 +2242,14 @@ function GameplayOverlay:_connectRemotes()
 		if type(profile) == "table" then
 			self.State.Profile = profile
 			self:_refreshStatus()
+			if self.AtlasFrame ~= nil and self.AtlasFrame.Visible then
+				self:_renderAtlasPanel()
+			end
 		end
 	end)
 	on("InventoryUpdate", "InventoryUpdate", function(summary)
 		if type(summary) == "table" then
 			self.State.Inventory = summary
-			if self.CookingFrame.Visible then
-				self:_renderFoodPanel()
-			end
 			self:_refreshCookingPresentation()
 		end
 	end)
@@ -1581,6 +2276,9 @@ function GameplayOverlay:_connectRemotes()
 				end
 				if self.State.Phase ~= "Closed" and self.RefitFrame.Visible then
 					self:CloseRefitPanel()
+				end
+				if self.ShipSystemsFrame ~= nil and self.ShipSystemsFrame.Visible then
+					self:CloseShipSystems()
 				end
 			end
 			if self.State.Phase == "ActiveVoyage" or self.State.Phase == "TunnelPreparation" or self.State.Phase == "Departing" or self.State.Phase == "AwaitingValidatedPlayers" or self.State.Phase == "ReturningToTunnel" or self.State.Phase == "MonsterEncounter" then
@@ -1801,6 +2499,24 @@ function GameplayOverlay:_connectRemotes()
 			self:ShowToast("Harpoon", tostring(payload.Message or "No shot"), "warning")
 		end
 	end)
+	on("BrokenFleetTrapState", "BrokenFleetTrapState", function(payload)
+		self:_applyTrapPayload(payload)
+		if self.ShipSystemsFrame ~= nil and self.ShipSystemsFrame.Visible then
+			self:_refreshShipSystems()
+		end
+	end)
+	on("BrokenFleetTrapResult", "BrokenFleetTrapResult", function(payload)
+		if type(payload) ~= "table" then
+			return
+		end
+		self:_applyTrapPayload(payload)
+		local ok = payload.Success == true
+		local msg = tostring(payload.Message or payload.Reason or (if ok then "Trap action accepted" else "Trap action rejected"))
+		self:ShowToast("Broken Fleet Trap", msg, if ok then "info" else "warning")
+		if self.ShipSystemsFrame ~= nil and self.ShipSystemsFrame.Visible then
+			self:_refreshShipSystems()
+		end
+	end)
 end
 
 -- Update loop -------------------------------------------------------------------
@@ -1820,6 +2536,9 @@ function GameplayOverlay:Update(dt: number)
 	self.CookingScale.Scale = scaleFactor
 	self.RefitScale.Scale = scaleFactor
 	self.DebriefScale.Scale = scaleFactor
+	if self.ShipSystemsScale ~= nil then
+		self.ShipSystemsScale.Scale = math.clamp(math.min((vp.X - 24) / 560, (vp.Y - 24) / 452), 0.55, 1)
+	end
 	local portrait = vp.Y > vp.X * 1.15
 	if portrait then
 		-- Clear the top status strip, Creel button and CHART/CREW buttons.
@@ -1874,11 +2593,28 @@ function GameplayOverlay:Update(dt: number)
 			if root:GetAttribute("TT_MonsterLastOutcome") ~= nil then
 				self.State.Monster.Outcome = root:GetAttribute("TT_MonsterLastOutcome")
 			end
+			self.State.HatchesSecured = root:GetAttribute("TT_HatchesSecured") == true
+				or root:GetAttribute("TT_DeckWaterHatchesSecured") == true
+			local trap = self.State.Trap
+			local trapAttr = root:GetAttribute("TrapState")
+			if type(trapAttr) == "string" and trapAttr ~= "" then
+				trap.State = trapAttr
+			end
+			trap.PortChainReady = root:GetAttribute("TrapPortChainReady") == true
+			trap.StarboardChainReady = root:GetAttribute("TrapStarboardChainReady") == true
+			trap.TensionProgress = tonumber(root:GetAttribute("TrapTensionProgress")) or trap.TensionProgress or 0
+			trap.HoldRemaining = tonumber(root:GetAttribute("TrapHoldRemaining")) or trap.HoldRemaining or 0
+			trap.LureExpiresAt = tonumber(root:GetAttribute("TrapLureExpiresAt")) or trap.LureExpiresAt or 0
+			trap.MonsterId = root:GetAttribute("TrapMonsterId") or trap.MonsterId
+			trap.LastFailure = root:GetAttribute("TrapLastFailure") or trap.LastFailure
 		end
 		self.State.Phase = tostring(Workspace:GetAttribute("TT_VoyagePhase") or self.State.Phase)
 		self:_refreshStatus()
 		self:_refreshMonsterHud()
 		self:_updateReadiness()
+		if self.ShipSystemsFrame ~= nil and self.ShipSystemsFrame.Visible then
+			self:_refreshShipSystems()
+		end
 	end
 	self.PromptAccum += math.clamp(dt, 0, 0.25)
 	if self.PromptAccum >= 0.2 then

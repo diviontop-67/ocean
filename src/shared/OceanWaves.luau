@@ -1050,6 +1050,7 @@ local function evaluate(
 		local theta: number = k * (dirX * baseX + dirZ * baseZ)
 			- omega * tScaled
 			+ wave.phase
+			+ (wave.phaseCorrection or 0)
 		local sinTheta: number = math.sin(theta)
 		local cosTheta: number = math.cos(theta)
 
@@ -1437,6 +1438,7 @@ local function copyWave(wave: WaveComponent): WaveComponent
 		directionOffset = wave.directionOffset,
 		spreadS = wave.spreadS,
 		phase = wave.phase,
+		phaseCorrection = wave.phaseCorrection or 0,
 		angularFrequency = wave.angularFrequency,
 		period = wave.period,
 		spectralWeight = wave.spectralWeight,

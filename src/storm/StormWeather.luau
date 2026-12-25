@@ -799,6 +799,7 @@ local function blendPresets(a: Preset, b: Preset, rawT: number): Preset
 			colorShiftBottom = c(a.lighting.colorShiftBottom, b.lighting.colorShiftBottom),
 			environmentDiffuseScale = n(a.lighting.environmentDiffuseScale, b.lighting.environmentDiffuseScale),
 			environmentSpecularScale = n(a.lighting.environmentSpecularScale, b.lighting.environmentSpecularScale),
+			shadowSoftness = n(a.lighting.shadowSoftness, b.lighting.shadowSoftness),
 			globalShadows = if useB then b.lighting.globalShadows else a.lighting.globalShadows,
 		},
 		atmosphere = {
@@ -2687,12 +2688,9 @@ local function new(parent: Instance, options: StormOptions?): StormController
 		table.clear(snapshotIndex)
 
 		local styleEnum: any = (Enum :: any).LightingStyle
-		if styleEnum ~= nil and safeGet(Lighting, "LightingStyle") then
-			local desiredStyle: any = styleEnum.Realistic or styleEnum.Soft
-			if desiredStyle ~= nil then
-				captureProp(Lighting, "LightingStyle")
-				safeSet(Lighting, "LightingStyle", desiredStyle)
-			end
+		if styleEnum ~= nil and styleEnum.Realistic ~= nil and safeGet(Lighting, "LightingStyle") then
+			captureProp(Lighting, "LightingStyle")
+			safeSet(Lighting, "LightingStyle", styleEnum.Realistic)
 		end
 		if safeGet(Lighting, "PrioritizeLightingQuality") then
 			captureProp(Lighting, "PrioritizeLightingQuality")
@@ -2854,6 +2852,7 @@ local function new(parent: Instance, options: StormOptions?): StormController
 		setEnv(Lighting, "GlobalShadows", light.globalShadows, false)
 		setEnv(Lighting, "EnvironmentDiffuseScale", light.environmentDiffuseScale, false)
 		setEnv(Lighting, "EnvironmentSpecularScale", light.environmentSpecularScale, false)
+		setEnv(Lighting, "ShadowSoftness", light.shadowSoftness, false)
 
 		-- Legacy Lighting.FogStart/FogEnd/FogColor are intentionally never written:
 		-- the single Atmosphere under Lighting is the far-fog system.
@@ -2901,12 +2900,13 @@ local function new(parent: Instance, options: StormOptions?): StormController
 
 		local dof = dofRef
 		if dof ~= nil then
+			-- Revision 3 Sec 36: depth of field is off in every gameplay preset.
 			local preset = state.depthOfField
-			setEnv(dof, "Enabled", preset.enabled, dofOwned)
-			setEnv(dof, "FarIntensity", preset.farIntensity, dofOwned)
+			setEnv(dof, "Enabled", false, dofOwned)
+			setEnv(dof, "FarIntensity", 0, dofOwned)
 			setEnv(dof, "FocusDistance", preset.focusDistance, dofOwned)
 			setEnv(dof, "InFocusRadius", preset.inFocusRadius, dofOwned)
-			setEnv(dof, "NearIntensity", preset.nearIntensity, dofOwned)
+			setEnv(dof, "NearIntensity", 0, dofOwned)
 		end
 
 		local sky = ensureActiveSky()
@@ -3666,6 +3666,11 @@ local function new(parent: Instance, options: StormOptions?): StormController
 
 	local hintCache = {
 		preset = "",
+		currentPreset = "",
+		sunX = math.huge,
+		sunY = math.huge,
+		sunZ = math.huge,
+		shadowSoftness = math.huge,
 		wx = math.huge,
 		wy = math.huge,
 		wz = math.huge,
@@ -3720,6 +3725,31 @@ local function new(parent: Instance, options: StormOptions?): StormController
 		if math.abs(ocean.waveBoost - hintCache.waveBoost) > 0.01 then
 			hintCache.waveBoost = ocean.waveBoost
 			setWorkspaceAttribute("StormWaveBoost", ocean.waveBoost)
+		end
+
+		-- QA attributes (Revision 3 Sec 36): applied preset, sun direction and
+		-- shadow softness, cheap and diff-cached alongside the ocean hints.
+		if preset.name ~= hintCache.currentPreset then
+			hintCache.currentPreset = preset.name
+			setWorkspaceAttribute("StormCurrentPreset", preset.name)
+		end
+		if math.abs(preset.lighting.shadowSoftness - hintCache.shadowSoftness) > 0.001 then
+			hintCache.shadowSoftness = preset.lighting.shadowSoftness
+			setWorkspaceAttribute("StormShadowSoftness", preset.lighting.shadowSoftness)
+		end
+		local sunOk, sunDir = pcall(function()
+			return (Lighting :: any):GetSunDirection()
+		end)
+		if sunOk and typeof(sunDir) == "Vector3" then
+			if
+				math.abs(sunDir.X - hintCache.sunX)
+					+ math.abs(sunDir.Y - hintCache.sunY)
+					+ math.abs(sunDir.Z - hintCache.sunZ)
+				> 0.002
+			then
+				hintCache.sunX, hintCache.sunY, hintCache.sunZ = sunDir.X, sunDir.Y, sunDir.Z
+				setWorkspaceAttribute("StormSunDirection", sunDir)
+			end
 		end
 
 		-- Workspace.GlobalWind is owned by StormWeatherDirector (blended vector).

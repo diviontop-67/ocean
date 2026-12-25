@@ -121,14 +121,54 @@ if poolDebug == nil then
 	poolDebug.Parent = Workspace
 end
 
+-- Rock formation catalog: single source of truth for StormIslandMain + the 12
+-- offshore outcrops (mirrored from StormOceanServer.buildRockWorld). Falls
+-- back to StormOceanConfig.RockFormations if the catalog has not replicated.
+local rockFormationCatalog = nil
+do
+	local ok, mod = pcall(function()
+		return require(sharedFolder:WaitForChild("StormRockFormationCatalog", 5))
+	end)
+	if ok and type(mod) == "table" and type(mod.Formations) == "table" then
+		rockFormationCatalog = mod.Formations
+		poolDebug:SetAttribute("RockFormationCatalogCount", #mod.Formations)
+	else
+		poolDebug:SetAttribute("RockFormationCatalogCount", 0)
+	end
+end
+
 -- ===========================================================================
 -- Renderer
 -- ===========================================================================
 local overlayTemplate = ReplicatedStorage:FindFirstChild(StormOceanConfig.CausticOverlay.TemplateName)
 
+-- Revision 4: pre-authored SurfaceAppearance templates configured in Studio
+-- under ReplicatedStorage.TT_OceanLooks (sync_storm_ocean.sh). Missing
+-- templates are reported honestly; V6 remains the fallback appearance.
+local lookAppearanceTemplates = {}
+local lookTemplatesFolder = ReplicatedStorage:FindFirstChild("TT_OceanLooks")
+for _, lookId in ipairs({ "NorthAtlanticV6", "AbyssalGlass", "WindCombedSteel" }) do
+	local template = lookTemplatesFolder ~= nil and lookTemplatesFolder:FindFirstChild(lookId) or nil
+	if template ~= nil and template:IsA("SurfaceAppearance") then
+		lookAppearanceTemplates[lookId] = template
+	end
+end
+if lookAppearanceTemplates.NorthAtlanticV6 == nil and overlayTemplate ~= nil and overlayTemplate:IsA("SurfaceAppearance") then
+	lookAppearanceTemplates.NorthAtlanticV6 = overlayTemplate
+end
+
+local lookTemplateCount = 0
+for _ in pairs(lookAppearanceTemplates) do
+	lookTemplateCount += 1
+end
+if poolDebug ~= nil then
+	poolDebug:SetAttribute("OceanLookTemplates", lookTemplateCount)
+end
+
 local renderer = StormOceanRenderer.new(OceanWaves, StormOceanConfig, {
 	mobile = isMobile,
 	overlayAppearanceTemplate = overlayTemplate,
+	lookAppearanceTemplates = lookAppearanceTemplates,
 	foamBoost = 1.0,
 	stormWaveSet = StormWaveSet,
 })
@@ -153,6 +193,9 @@ local GATE_FALLBACK_POSITION = GATE_FALLBACK_REGION.GatePosition or Vector3.new(
 local GATE_FALLBACK_LOOK = GATE_FALLBACK_REGION.GateLook or Vector3.new(0, 0, -1)
 local GATE_TRANSITION_LENGTH = tonumber(GATE_FALLBACK_REGION.TransitionLength) or 20
 local GATE_CAVE_WATER_Y = tonumber(GATE_FALLBACK_REGION.CaveWaterY) or 0
+local GATE_CORRIDOR_HALF = tonumber(GATE_FALLBACK_REGION.CaveCorridorHalfWidth)
+local GATE_CORRIDOR_OUTER = tonumber(GATE_FALLBACK_REGION.CaveCorridorOuterHalfWidth)
+local GATE_CORRIDOR_LENGTH = tonumber(GATE_FALLBACK_REGION.CaveCorridorLength)
 local samplerGateFromPart = false
 
 -- Canonical gate state (single source of truth for sampler + renderer).
@@ -163,6 +206,9 @@ local gateState = {
 	look = GATE_FALLBACK_LOOK,
 	transitionLength = GATE_TRANSITION_LENGTH,
 	caveWaterY = GATE_CAVE_WATER_Y,
+	corridorHalfWidth = GATE_CORRIDOR_HALF,
+	corridorOuterHalfWidth = GATE_CORRIDOR_OUTER,
+	corridorLength = GATE_CORRIDOR_LENGTH,
 	fromPart = false,
 	part = nil,
 }
@@ -213,6 +259,9 @@ local function readCanonicalGate()
 			look = look,
 			transitionLength = GATE_TRANSITION_LENGTH,
 			caveWaterY = GATE_CAVE_WATER_Y,
+			corridorHalfWidth = GATE_CORRIDOR_HALF,
+			corridorOuterHalfWidth = GATE_CORRIDOR_OUTER,
+			corridorLength = GATE_CORRIDOR_LENGTH,
 			fromPart = true,
 		}
 	end
@@ -225,6 +274,9 @@ local function readCanonicalGate()
 		look = region.GateLook or GATE_FALLBACK_LOOK,
 		transitionLength = tonumber(region.TransitionLength) or GATE_TRANSITION_LENGTH,
 		caveWaterY = tonumber(region.CaveWaterY) or GATE_CAVE_WATER_Y,
+		corridorHalfWidth = tonumber(region.CaveCorridorHalfWidth),
+		corridorOuterHalfWidth = tonumber(region.CaveCorridorOuterHalfWidth),
+		corridorLength = tonumber(region.CaveCorridorLength),
 		fromPart = false,
 	}
 end
@@ -240,6 +292,9 @@ local function configureWaterSampler()
 		transitionLength = gateState.transitionLength,
 		meanWaterLevel = 0,
 		currentVelocity = WaterSurfaceSampler.getCurrentVelocity(),
+		corridorHalfWidth = gateState.corridorHalfWidth,
+		corridorOuterHalfWidth = gateState.corridorOuterHalfWidth,
+		corridorLength = gateState.corridorLength,
 	}
 	if gateState.cframe ~= nil then
 		options.gateCFrame = gateState.cframe
@@ -258,6 +313,9 @@ local function configureWaterSampler()
 				Transition = gateState.transitionLength,
 				CaveWaterY = gateState.caveWaterY,
 				FromPart = gateState.fromPart,
+				CorridorHalfWidth = gateState.corridorHalfWidth,
+				CorridorOuterHalfWidth = gateState.corridorOuterHalfWidth,
+				CorridorLength = gateState.corridorLength,
 			}
 		end)
 	end
@@ -305,6 +363,9 @@ refreshCanonicalGate = function(force)
 	gateState.look = nextGate.look
 	gateState.transitionLength = nextGate.transitionLength
 	gateState.caveWaterY = nextGate.caveWaterY
+	gateState.corridorHalfWidth = nextGate.corridorHalfWidth
+	gateState.corridorOuterHalfWidth = nextGate.corridorOuterHalfWidth
+	gateState.corridorLength = nextGate.corridorLength
 	gateState.fromPart = nextGate.fromPart
 	gateState.version += 1
 	configureWaterSampler()
@@ -578,12 +639,24 @@ local function applyOceanPreset(presetName)
 	if type(presetName) ~= "string" or presetName == "" then
 		return
 	end
+	-- One authoritative weather owner: route legacy preset switches through the
+	-- existing StormWeatherDirector stage transitions. Never rebuild the wave
+	-- set (StormWaveSet.create reset phases) just to change weather.
+	if weatherDirector ~= nil then
+		local stage = PRESET_TO_STAGE[presetName] or "FullStorm"
+		pcall(function()
+			weatherDirector:SetStormStage(stage, 8)
+		end)
+		poolDebug:SetAttribute("OceanPreset", presetName)
+		return
+	end
+	-- Local fallback only when no director exists (tests/boot): keep the same
+	-- behavior but never run this path while the director owns weather.
 	renderer:setPreset(presetName)
 	local ws = renderer:getWaveSet()
 	if ws ~= nil then
 		waveSet = ws
 	end
-	-- Re-configure the sampler + foam/shore VFX for the rebuilt wave set.
 	configureWaterSampler()
 	if heroVfx ~= nil then
 		heroVfx.WaveSet = waveSet
@@ -600,12 +673,6 @@ local function applyOceanPreset(presetName)
 	if storm ~= nil then
 		pcall(function()
 			storm:setPreset(WEATHER_FOR_PRESET[presetName] or "storm", 1.8)
-		end)
-	end
-	if weatherDirector ~= nil then
-		local stage = PRESET_TO_STAGE[presetName] or "FullStorm"
-		pcall(function()
-			weatherDirector:SetStormStage(stage, 8)
 		end)
 	end
 	poolDebug:SetAttribute("OceanPreset", presetName)
@@ -765,7 +832,7 @@ do
 				waveSet = waveSet,
 				folder = Workspace,
 				breakers = StormOceanConfig.HeroBreakers or {},
-				rockFormations = StormOceanConfig.RockFormations or {},
+				rockFormations = rockFormationCatalog or StormOceanConfig.RockFormations or {},
 				windDirection = stormWindDir,
 			})
 			shoreVfx:start()
@@ -791,11 +858,30 @@ do
 				folder = Workspace,
 				texture = V4_ASSETS.foamLace,
 				config = StormOceanConfig,
+				rockFormations = rockFormationCatalog or StormOceanConfig.RockFormations or {},
 				windDirection = stormWindDir,
 				mobile = isMobile,
 				waterSampler = WaterSurfaceSampler,
 			})
 			foamVfx:start()
+			-- Look-specific foam patch opacity/spawn multipliers (Abyssal Glass,
+			-- Wind-Combed Steel, NorthAtlantic V6). Synced to renderer look.
+			local function applyFoamLookStyle()
+				if foamVfx == nil or type(foamVfx.setLookStyle) ~= "function" then
+					return
+				end
+				local lookId = Workspace:GetAttribute("OceanLookActive")
+				if type(lookId) ~= "string" or lookId == "" then
+					lookId = "NorthAtlanticV6"
+				end
+				pcall(function()
+					foamVfx:setLookStyle(lookId)
+				end)
+			end
+			applyFoamLookStyle()
+			pcall(function()
+				Workspace:GetAttributeChangedSignal("OceanLookActive"):Connect(applyFoamLookStyle)
+			end)
 		end)
 		if not okNew then
 			warn("[StormOceanClient] StormFoamVfx failed: " .. tostring(errNew))
@@ -1302,6 +1388,9 @@ local foleyEnvRef = nil
 local foleyEnvIndoors = nil
 local stormAudioModule = nil
 local stormAudioRef = nil
+-- VFX wind handoff state (heading change threshold: 3 degrees).
+local VFX_WIND_DOT_THRESHOLD = math.cos(math.rad(3))
+local lastVfxWindX, lastVfxWindZ = nil, nil
 
 local function getTunnelInfo()
 	local tun = Workspace:FindFirstChild("Tunnel")
@@ -1474,6 +1563,33 @@ local function runEnvironmentSnapshot()
 	if WaterLensDroplets ~= nil then
 		WaterLensDroplets.setEnvironment(env)
 	end
+	-- Wind heading handoff to ocean VFX on the same 8 Hz snapshot (no second
+	-- weather loop). Only call setters when the normalized GlobalWind heading
+	-- changes by >= 3 degrees; each VFX module smooths over ~1-3 s itself.
+	if typeof(env.wind) == "Vector3" then
+		local wx, wz = env.wind.X, env.wind.Z
+		local wmag = math.sqrt(wx * wx + wz * wz)
+		if wmag > 1e-3 then
+			local nx, nz = wx / wmag, wz / wmag
+			local lastX, lastZ = lastVfxWindX, lastVfxWindZ
+			if lastX == nil or (nx * lastX + nz * lastZ) < VFX_WIND_DOT_THRESHOLD then
+				lastVfxWindX, lastVfxWindZ = nx, nz
+				local windVec = Vector3.new(nx, 0, nz)
+				if type(renderer) == "table" and type(renderer.setWindDirection) == "function" then
+					pcall(function() renderer:setWindDirection(windVec) end)
+				end
+				if foamVfx ~= nil and type(foamVfx.setWindDirection) == "function" then
+					pcall(function() foamVfx:setWindDirection(windVec) end)
+				end
+				if stormSpray ~= nil and type(stormSpray.setWindDirection) == "function" then
+					pcall(function() stormSpray:setWindDirection(windVec) end)
+				end
+				if shoreVfx ~= nil and type(shoreVfx.setWindDirection) == "function" then
+					pcall(function() shoreVfx:setWindDirection(windVec) end)
+				end
+			end
+		end
+	end
 	local audio = resolveStormAudio()
 	if audio ~= nil and type(audio.setEnvironment) == "function" then
 		local exposure = WaterLensDroplets.computeExposure(env.rainFactor, env.rainIntensity, 0, env.underwater)
@@ -1491,6 +1607,87 @@ end
 -- ===========================================================================
 -- Voyage handoff from the title menu (ReplicatedFirst.HandoffSignals)
 -- ===========================================================================
+local oceanLookLab = nil
+local function startOceanLookLab()
+	if oceanLookLab ~= nil then
+		return
+	end
+	local ok, mod = pcall(function()
+		return require(sharedFolder:WaitForChild("OceanLookComparisonController", 8))
+	end)
+	if not ok or type(mod) ~= "table" or type(mod.new) ~= "function" then
+		poolDebug:SetAttribute("OceanLookLabAvailable", false)
+		return
+	end
+	local playerGui = if player ~= nil then player:WaitForChild("PlayerGui", 10) else nil
+	local okNew, instance = pcall(function()
+		return mod.new({
+			renderer = renderer,
+			playerGui = playerGui,
+			getWeatherDirector = function()
+				return weatherDirector
+			end,
+			forceEnabled = Workspace:GetAttribute("EnableOceanLookLab") == true,
+		})
+	end)
+	if not okNew or instance == nil or type(instance.start) ~= "function" then
+		poolDebug:SetAttribute("OceanLookLabAvailable", false)
+		warn("[StormOceanClient] OceanLookComparisonController failed: " .. tostring(instance))
+		return
+	end
+	local okStart, err = pcall(function()
+		instance:start()
+	end)
+	if okStart then
+		oceanLookLab = instance
+		poolDebug:SetAttribute("OceanLookLabAvailable", true)
+	else
+		warn("[StormOceanClient] OceanLookComparisonController start failed: " .. tostring(err))
+	end
+end
+
+local surfaceLife = nil
+local function startSurfaceLife()
+	if surfaceLife ~= nil then
+		return
+	end
+	local ok, mod = pcall(function()
+		return require(sharedFolder:WaitForChild("SurfaceLifeDirector", 8))
+	end)
+	if not ok or type(mod) ~= "table" or type(mod.new) ~= "function" then
+		poolDebug:SetAttribute("SurfaceLifeAvailable", false)
+		return
+	end
+	local okNew, instance = pcall(function()
+		return mod.new({
+			quality = quality,
+			mobile = isMobile,
+		})
+	end)
+	if not okNew or instance == nil or type(instance.start) ~= "function" then
+		poolDebug:SetAttribute("SurfaceLifeAvailable", false)
+		warn("[StormOceanClient] SurfaceLifeDirector failed: " .. tostring(instance))
+		return
+	end
+	local okStart, err = pcall(function()
+		instance:start()
+	end)
+	if okStart then
+		surfaceLife = instance
+		poolDebug:SetAttribute("SurfaceLifeAvailable", true)
+	else
+		warn("[StormOceanClient] SurfaceLifeDirector start failed: " .. tostring(err))
+		poolDebug:SetAttribute("SurfaceLifeAvailable", false)
+	end
+end
+
+-- Direct gameplay boot (no ReplicatedFirst menu gate): onVoyageStarted is
+-- never invoked, so start the post-handoff-only directors here once.
+if gameplayActive then
+	startOceanLookLab()
+	startSurfaceLife()
+end
+
 local function onVoyageStarted()
 	if gameplayActive then
 		return
@@ -1500,6 +1697,8 @@ local function onVoyageStarted()
 	Workspace:SetAttribute("StormMenuActive", false)
 	startStormWeather()
 	startWeatherDirector()
+	startOceanLookLab()
+	startSurfaceLife()
 	startVisibilityOptimizations()
 	startFoley()
 	poolDebug:SetAttribute("GameplayActive", true)
@@ -1626,14 +1825,10 @@ local function applyDebugToggles()
 	end
 	debugState.key = key
 	local lod = renderer.LODs and renderer.LODs[1]
-	local sa = lod and lod.overlay
-	if sa ~= nil then
-		pcall(function() sa.ColorMap = if albedo and overlays then V4_ASSETS.detail else "" end)
-		pcall(function() sa.NormalMap = if normal then V4_ASSETS.normal else "" end)
-		pcall(function() sa.RoughnessMap = if roughness then V4_ASSETS.roughness else "" end)
-		pcall(function() sa.MetalnessMap = "" end) -- dielectric: non-metal
-		pcall(function() sa.EmissiveMask = "" end)
-	end
+	-- SurfaceAppearance maps are pre-authored per look template in Studio and
+	-- most map properties are not script-writable at runtime. Debug toggles
+	-- only hide/show geometry/material flags; they never rewrite the active
+	-- template's ColorMap/NormalMap/RoughnessMap.
 	renderer.DebugFoam = foam
 	renderer.DebugFoamField = foam
 	renderer.DebugOverlays = overlays

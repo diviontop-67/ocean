@@ -24,8 +24,20 @@ normal impact boosting foam/spray.  Side spray is asymmetric on roll and
 cross-wave drift (low side / down-drift side splashes harder).  Inside the cave
 (region blend < 0.2) every pooled part is hidden (pool kept, no wake).
 
+Look styles (Revision 4 Sections 51.4 / 52.4 / 56.2): the default
+NorthAtlanticV6 look keeps the exact original wake (tint 205,216,221; opacity
+and shape multipliers 1.0).  AbyssalGlass renders a narrower, softer, dimmer
+trail; WindCombedSteel renders a brighter, more fragmented trail.  Look
+selection comes from opts.lookId / opts.lookStyle / opts.wakeTint /
+opts.wakeOpacityMultiplier, from setLookStyle(styleOrLookId, foamBody?) /
+setWakeTint(color, opacityMultiplier?) called by the client, or automatically
+from Workspace.OceanLookActive (optional OceanLookFoamBody / FoamBody palette
+attribute).  Pure helper: ShipWakeController.resolveLookStyle(look, foamBody?).
+
 API: new(ship, opts) / start() / stop() / onImpact(strength, pos?) /
-     onSternClear()
+     onSternClear() / setLookStyle(styleOrLookId, foamBody?) /
+     setWakeTint(color, opacityMultiplier?) / refreshLookStyle() /
+     getLookStyle()
 ]]
 
 local RunService = game:GetService("RunService")
@@ -45,6 +57,43 @@ local WAKE_COLOR = Color3.fromRGB(205, 216, 221)
 local WAKE_TEXTURE = "rbxassetid://134499178161727" -- StormOcean_FoamLaceV4 (alpha-transparent foam lace)
 local ANCHOR_REFRESH_INTERVAL = 0.5
 local SIDE_EMITTER_MAX_RATE = 7
+local LOOK_REFRESH_INTERVAL = 0.5
+local WAKE_LOOK_BASE = {
+	NorthAtlanticV6 = {
+		Tint = { 205, 216, 221 },
+		OpacityMultiplier = 1.00,
+		WidthScale = 1.00,
+		LengthScale = 1.00,
+		Fragment = 1.00,
+		LifeScale = 1.00,
+		SpawnIntervalScale = 1.00,
+	},
+	AbyssalGlass = {
+		-- Narrower, softer, dimmer trail for the calm glossy look.
+		Tint = { 158, 175, 189 },
+		OpacityMultiplier = 0.72,
+		WidthScale = 0.84,
+		LengthScale = 0.94,
+		Fragment = 0.86,
+		LifeScale = 1.08,
+		SpawnIntervalScale = 1.12,
+	},
+	WindCombedSteel = {
+		-- Brighter, more broken-up trail for the wind-combed look.
+		Tint = { 228, 238, 244 },
+		OpacityMultiplier = 1.12,
+		WidthScale = 1.04,
+		LengthScale = 1.03,
+		Fragment = 1.35,
+		LifeScale = 0.84,
+		SpawnIntervalScale = 0.92,
+	},
+}
+local WAKE_LOOK_ALIASES = {
+	northatlanticv6 = "NorthAtlanticV6", v6 = "NorthAtlanticV6",
+	abyssalglass = "AbyssalGlass", abyssal = "AbyssalGlass",
+	windcombedsteel = "WindCombedSteel", steel = "WindCombedSteel",
+}
 local ATTACHMENT_NAMES = {
 	bow = "BowVfxAttachment",
 	stern = "SternVfxAttachment",
@@ -63,6 +112,142 @@ local function resolveConfig(opts)
 		return mod
 	end
 	return nil
+end
+
+local function clampNum(v, lo, hi, fallback)
+	v = tonumber(v)
+	if v == nil or v ~= v then
+		return fallback
+	end
+	if v < lo then
+		return lo
+	elseif v > hi then
+		return hi
+	end
+	return v
+end
+
+local function bytesColor(r, g, b)
+	return Color3.fromRGB(
+		math.clamp(math.floor(r + 0.5), 1, 255),
+		math.clamp(math.floor(g + 0.5), 1, 255),
+		math.clamp(math.floor(b + 0.5), 1, 255)
+	)
+end
+
+local function scaleColor(c, mul)
+	local r = math.floor(c.R * 255 * mul + 0.5)
+	local g = math.floor(c.G * 255 * mul + 0.5)
+	local b = math.floor(c.B * 255 * mul + 0.5)
+	return bytesColor(r, g, b)
+end
+
+local function mixColor(a, b, t)
+	t = math.clamp(tonumber(t) or 0, 0, 1)
+	return Color3.new(
+		a.R + (b.R - a.R) * t,
+		a.G + (b.G - a.G) * t,
+		a.B + (b.B - a.B) * t
+	)
+end
+
+local function normalizeWakeLookId(raw)
+	if type(raw) == "table" then
+		raw = raw.LookId or raw.Id or raw.lookId or raw.Look or raw.id
+	end
+	if type(raw) ~= "string" then
+		return "NorthAtlanticV6"
+	end
+	if WAKE_LOOK_BASE[raw] ~= nil then
+		return raw
+	end
+	local key = string.lower(string.gsub(raw, "[%s_%-]", ""))
+	return WAKE_LOOK_ALIASES[key] or "NorthAtlanticV6"
+end
+
+-- Pure look-style resolver.  `look` may be a canonical look id, a profile
+-- table ({ Id = "..." }), or an override table with LookId/Tint/OpacityMultiplier/
+-- WidthScale/LengthScale/Fragment/LifeScale/SpawnIntervalScale (also snake/camel
+-- aliases).  `foamBody` (optional Color3, or Palette.FoamBody on the table)
+-- adapts the tint to the active stage FoamBody palette.  Unknown ids fall back
+-- to the exact V6 default so behaviour is unchanged without wiring.
+function ShipWakeController.resolveLookStyle(look, foamBody)
+	local styleTable = if type(look) == "table" then look else nil
+	local id = normalizeWakeLookId(look)
+	if styleTable ~= nil then
+		if styleTable.Palette ~= nil and type(styleTable.Palette) == "table" and foamBody == nil then
+			foamBody = styleTable.Palette.FoamBody
+		end
+		if foamBody == nil then
+			foamBody = styleTable.FoamBody
+		end
+	end
+	local def = WAKE_LOOK_BASE[id]
+	local tint = bytesColor(def.Tint[1], def.Tint[2], def.Tint[3])
+	if id ~= "NorthAtlanticV6" and typeof(foamBody) == "Color3" then
+		local mixed = mixColor(tint, foamBody, 0.55)
+		tint = scaleColor(mixed, if id == "AbyssalGlass" then 0.88 else 1.08)
+	end
+	local overrides = styleTable or {}
+	local tintOverride = overrides.Tint
+	if tintOverride == nil then tintOverride = overrides.wakeTint end
+	if tintOverride == nil then tintOverride = overrides.tint end
+	if typeof(tintOverride) == "Color3" then
+		tint = bytesColor(tintOverride.R * 255, tintOverride.G * 255, tintOverride.B * 255)
+	end
+	local function readOpt(...)
+		local args = { ... }
+		for i = 1, #args do
+			local v = overrides[args[i]]
+			if v ~= nil then
+				return v
+			end
+		end
+		return nil
+	end
+	return {
+		LookId = id,
+		Tint = tint,
+		OpacityMultiplier = clampNum(readOpt("OpacityMultiplier", "opacityMultiplier", "wakeOpacityMultiplier"),
+			0.2, 2.0, def.OpacityMultiplier),
+		WidthScale = clampNum(readOpt("WidthScale", "widthScale", "wakeWidthScale"), 0.5, 1.5, def.WidthScale),
+		LengthScale = clampNum(readOpt("LengthScale", "lengthScale", "wakeLengthScale"), 0.5, 1.5, def.LengthScale),
+		Fragment = clampNum(readOpt("Fragment", "fragment", "wakeFragment"), 0.5, 2.0, def.Fragment),
+		LifeScale = clampNum(readOpt("LifeScale", "lifeScale", "wakeLifeScale"), 0.5, 1.5, def.LifeScale),
+		SpawnIntervalScale = clampNum(readOpt("SpawnIntervalScale", "spawnIntervalScale", "wakeSpawnIntervalScale"),
+			0.5, 1.5, def.SpawnIntervalScale),
+	}
+end
+
+local function readWorkspaceLook()
+	local lookId = nil
+	local foamBody = nil
+	pcall(function()
+		if Workspace ~= nil and type(Workspace.GetAttribute) == "function" then
+			lookId = Workspace:GetAttribute("OceanLookActive")
+			local fb = Workspace:GetAttribute("OceanLookFoamBody")
+			if typeof(fb) ~= "Color3" then
+				fb = Workspace:GetAttribute("FoamBody")
+			end
+			if typeof(fb) == "Color3" then
+				foamBody = fb
+			end
+		end
+	end)
+	if type(lookId) ~= "string" then
+		lookId = "NorthAtlanticV6"
+	end
+	return lookId, foamBody
+end
+
+local function lookAttributeKey(lookId, foamBody)
+	local key = tostring(lookId)
+	if typeof(foamBody) == "Color3" then
+		key ..= "|" .. tostring(math.floor(foamBody.R * 255 + 0.5))
+			.. "," .. tostring(math.floor(foamBody.G * 255 + 0.5))
+			.. "," .. tostring(math.floor(foamBody.B * 255 + 0.5))
+	end
+	return key
 end
 
 local function makeQuadPart(name, parent)
@@ -169,6 +354,58 @@ function ShipWakeController.new(ship, opts)
 	self._anchorRefreshAt = -10
 	self._sampleScratch = {}
 	self._impactCooldown = 0
+	-- Look style (V6 default keeps the exact original wake).
+	self.lookId = "NorthAtlanticV6"
+	self.lookStyle = nil
+	self.wakeTint = WAKE_COLOR
+	self.wakeOpacityMultiplier = 1.0
+	self.wakeWidthScale = 1.0
+	self.wakeLengthScale = 1.0
+	self.wakeFragment = 1.0
+	self.wakeLifeScale = 1.0
+	self.wakeSpawnIntervalScale = 1.0
+	self._lookPinned = false
+	self._lookAttrKey = nil
+	self._lookAccum = 0
+	local styleInput = nil
+	if opts.lookStyle ~= nil then
+		styleInput = opts.lookStyle
+	elseif opts.lookId ~= nil then
+		styleInput = opts.lookId
+	elseif opts.wakeTint ~= nil or opts.wakeOpacityMultiplier ~= nil then
+		styleInput = {}
+	end
+	if styleInput ~= nil then
+		if type(styleInput) == "table" then
+			styleInput = table.clone(styleInput)
+		else
+			styleInput = { LookId = styleInput }
+		end
+		if opts.lookId ~= nil and styleInput.LookId == nil and styleInput.Id == nil then
+			styleInput.LookId = opts.lookId
+		end
+		if opts.wakeTint ~= nil then
+			styleInput.Tint = opts.wakeTint
+		end
+		if opts.wakeOpacityMultiplier ~= nil then
+			styleInput.OpacityMultiplier = opts.wakeOpacityMultiplier
+		end
+		if opts.wakeWidthScale ~= nil then
+			styleInput.WidthScale = opts.wakeWidthScale
+		end
+		if opts.wakeLengthScale ~= nil then
+			styleInput.LengthScale = opts.wakeLengthScale
+		end
+		if opts.wakeFragment ~= nil then
+			styleInput.Fragment = opts.wakeFragment
+		end
+		local foamBody = opts.FoamBody or (if type(opts.palette) == "table" then opts.palette.FoamBody else nil)
+		local style = ShipWakeController.resolveLookStyle(styleInput, foamBody)
+		self:_applyLookStyle(style)
+		self._lookPinned = true
+	elseif opts.followWorkspaceLook == false then
+		self._lookPinned = true
+	end
 	return self
 end
 
@@ -275,6 +512,157 @@ function ShipWakeController:_regionBlend(pos)
 		end
 	end
 	return 1
+end
+
+-- Apply tint / opacity / shape / fragmentation to existing pooled visuals
+-- (never creates Instances; used on look switch and start()).
+function ShipWakeController:_applyLookVisuals()
+	local tint = self.wakeTint or WAKE_COLOR
+	for _, entry in ipairs(self.wake or {}) do
+		if entry.image ~= nil then
+			pcall(function()
+				entry.image.ImageColor3 = tint
+			end)
+		end
+		if entry.part ~= nil then
+			pcall(function()
+				entry.part.Color = tint
+			end)
+		end
+	end
+	local function applyEmitterList(list)
+		for _, entry in ipairs(list or {}) do
+			if entry.emitter ~= nil then
+				pcall(function()
+					entry.emitter.Color = ColorSequence.new(tint)
+				end)
+			end
+			if entry.part ~= nil then
+				pcall(function()
+					entry.part.Color = tint
+				end)
+			end
+		end
+	end
+	applyEmitterList(self.foam)
+	applyEmitterList(self.side)
+end
+
+function ShipWakeController:_publishLookStyle()
+	pcall(function()
+		if Workspace == nil or type(Workspace.FindFirstChild) ~= "function" then
+			return
+		end
+		local dbg = Workspace:FindFirstChild("PoolDebug")
+		if dbg == nil then
+			return
+		end
+		local tint = self.wakeTint or WAKE_COLOR
+		dbg:SetAttribute("ShipWakeLookId", self.lookId or "NorthAtlanticV6")
+		dbg:SetAttribute("ShipWakeTintR", math.floor(tint.R * 255 + 0.5))
+		dbg:SetAttribute("ShipWakeTintG", math.floor(tint.G * 255 + 0.5))
+		dbg:SetAttribute("ShipWakeTintB", math.floor(tint.B * 255 + 0.5))
+		dbg:SetAttribute("ShipWakeOpacityMultiplier", self.wakeOpacityMultiplier or 1.0)
+		dbg:SetAttribute("ShipWakeWidthScale", self.wakeWidthScale or 1.0)
+		dbg:SetAttribute("ShipWakeLengthScale", self.wakeLengthScale or 1.0)
+		dbg:SetAttribute("ShipWakeFragment", self.wakeFragment or 1.0)
+		dbg:SetAttribute("ShipWakeLifeScale", self.wakeLifeScale or 1.0)
+		dbg:SetAttribute("ShipWakeSpawnIntervalScale", self.wakeSpawnIntervalScale or 1.0)
+	end)
+end
+
+function ShipWakeController:_applyLookStyle(style)
+	if style == nil then
+		return
+	end
+	self.lookStyle = style
+	self.lookId = style.LookId
+	self.wakeTint = style.Tint
+	self.wakeOpacityMultiplier = style.OpacityMultiplier
+	self.wakeWidthScale = style.WidthScale
+	self.wakeLengthScale = style.LengthScale
+	self.wakeFragment = style.Fragment
+	self.wakeLifeScale = style.LifeScale
+	self.wakeSpawnIntervalScale = style.SpawnIntervalScale
+	self:_applyLookVisuals()
+	self:_publishLookStyle()
+end
+
+-- Client-callable look style setter.  Accepts a look id, a profile table or a
+-- style override table (see resolveLookStyle).  Pins the look so the optional
+-- Workspace.OceanLookActive poll does not override it until refreshLookStyle().
+function ShipWakeController:setLookStyle(styleOrLookId, foamBody)
+	local kind = type(styleOrLookId)
+	if kind ~= "table" and kind ~= "string" then
+		return nil
+	end
+	local style = ShipWakeController.resolveLookStyle(styleOrLookId, foamBody)
+	self:_applyLookStyle(style)
+	self._lookPinned = true
+	return style
+end
+
+-- Re-read Workspace.OceanLookActive (and optional OceanLookFoamBody / FoamBody)
+-- and apply the matching style.  Called automatically when unpinned.
+function ShipWakeController:refreshLookStyle()
+	local lookId, foamBody = readWorkspaceLook()
+	local style = ShipWakeController.resolveLookStyle(lookId, foamBody)
+	self:_applyLookStyle(style)
+	self._lookAttrKey = lookAttributeKey(lookId, foamBody)
+	return style
+end
+
+-- Convenience override for tint and optional opacity multiplier while keeping
+-- the current look's shape/fragmentation scales.
+function ShipWakeController:setWakeTint(color, opacityMultiplier)
+	if typeof(color) ~= "Color3" then
+		return false
+	end
+	self.wakeTint = bytesColor(color.R * 255, color.G * 255, color.B * 255)
+	if type(opacityMultiplier) == "number" and opacityMultiplier == opacityMultiplier then
+		self.wakeOpacityMultiplier = clampNum(opacityMultiplier, 0.2, 2.0, self.wakeOpacityMultiplier)
+	end
+	if self.lookStyle ~= nil then
+		self.lookStyle.Tint = self.wakeTint
+		self.lookStyle.OpacityMultiplier = self.wakeOpacityMultiplier
+	end
+	self:_applyLookVisuals()
+	self:_publishLookStyle()
+	self._lookPinned = true
+	return true
+end
+
+function ShipWakeController:getLookStyle()
+	return {
+		LookId = self.lookId or "NorthAtlanticV6",
+		Tint = self.wakeTint or WAKE_COLOR,
+		OpacityMultiplier = self.wakeOpacityMultiplier or 1.0,
+		WidthScale = self.wakeWidthScale or 1.0,
+		LengthScale = self.wakeLengthScale or 1.0,
+		Fragment = self.wakeFragment or 1.0,
+		LifeScale = self.wakeLifeScale or 1.0,
+		SpawnIntervalScale = self.wakeSpawnIntervalScale or 1.0,
+		Pinned = self._lookPinned == true,
+	}
+end
+
+function ShipWakeController:_refreshLookIfDue(dt)
+	if self._lookPinned then
+		return
+	end
+	self._lookAccum = (self._lookAccum or 0) + (tonumber(dt) or 0)
+	if self._lookAccum < LOOK_REFRESH_INTERVAL then
+		return
+	end
+	self._lookAccum = 0
+	local lookId, foamBody = readWorkspaceLook()
+	local key = lookAttributeKey(lookId, foamBody)
+	if key == self._lookAttrKey then
+		return
+	end
+	self._lookAttrKey = key
+	local style = ShipWakeController.resolveLookStyle(lookId, foamBody)
+	self:_applyLookStyle(style)
 end
 
 function ShipWakeController:_conform(pos, fwd, normal)
@@ -402,6 +790,8 @@ function ShipWakeController:start()
 	self.splashStrength = 0
 	self.washTimer = 0
 	self.statsAccum = 0
+	self:_applyLookVisuals()
+	self:_publishLookStyle()
 	pcall(function()
 		Workspace:SetAttribute("ShipWakeOwner", "ShipWakeController")
 	end)
@@ -448,12 +838,24 @@ function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity, drift, c
 	local vel = (sample and sample.Velocity) or ZERO
 	local pos = Vector3.new(spawnPos.X, h + 0.14, spawnPos.Z)
 	local crestBoost = math.clamp(crest or 0, 0, 1)
-	local width = 5.0 + 1.5 * intensity + 1.6 * crestBoost + self.rng:NextNumber() * 0.8
-	local length = 8.5 + 2.5 * intensity + 2.0 * crestBoost + self.rng:NextNumber() * 1.2
+	local widthScale = self.wakeWidthScale or 1.0
+	local lengthScale = self.wakeLengthScale or 1.0
+	local fragment = self.wakeFragment or 1.0
+	local opacityMul = self.wakeOpacityMultiplier or 1.0
+	local width = (5.0 + 1.5 * intensity + 1.6 * crestBoost + self.rng:NextNumber() * 0.8) * widthScale
+	local length = (8.5 + 2.5 * intensity + 2.0 * crestBoost + self.rng:NextNumber() * 1.2) * lengthScale
+	local baseOpacity = math.clamp(0.46 + 0.28 * intensity + 0.18 * crestBoost, 0.3, 0.86)
+	-- WindCombedSteel fragments the trail into smaller, dimmer pieces; V6 and
+	-- AbyssalGlass take no extra break roll (fragment <= 1.01).
+	if fragment > 1.01 and self.rng:NextNumber() < (fragment - 1.0) * 0.10 then
+		width *= 0.72
+		length *= 0.82
+		baseOpacity *= 0.82
+	end
 
 	target.active = true
 	target.age = 0
-	target.life = WAKE_LIFE * (0.65 + 0.5 * self.rng:NextNumber())
+	target.life = WAKE_LIFE * (0.65 + 0.5 * self.rng:NextNumber()) * (self.wakeLifeScale or 1.0)
 	target.pos = pos
 	target.vel = Vector3.new(vel.X, 0, vel.Z)
 	-- Water-relative sideways slip leaves a small decaying lateral component so
@@ -464,8 +866,8 @@ function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity, drift, c
 	target.width = width
 	target.length = length
 	target.crest = crestBoost
-	target.opacity = math.clamp(0.46 + 0.28 * intensity + 0.18 * crestBoost, 0.3, 0.86)
-	target.rotation = self.rng:NextNumber(-28, 28)
+	target.opacity = baseOpacity
+	target.rotation = self.rng:NextNumber(-28 * fragment, 28 * fragment)
 	local normal = (sample and sample.Normal) or UP
 	target.part.Size = Vector3.new(width, 0.08, length)
 	target.part.Transparency = 1
@@ -474,7 +876,9 @@ function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity, drift, c
 		target.gui.Enabled = true
 	end
 	if target.image ~= nil then
-		target.image.ImageTransparency = 1 - target.opacity * 0.4
+		local previewAlpha = math.clamp(baseOpacity * opacityMul, 0, 1)
+		target.image.ImageColor3 = self.wakeTint or WAKE_COLOR
+		target.image.ImageTransparency = 1 - previewAlpha * 0.4
 		target.image.Rotation = target.rotation
 	end
 end
@@ -504,14 +908,14 @@ function ShipWakeController:_updateWake(dt, fwd, right, intensity, time)
 				local length = entry.length * (0.82 + 0.8 * t)
 				local fadeIn = math.clamp(t / 0.12, 0, 1)
 				local fadeOut = 1 - math.clamp((t - 0.42) / 0.58, 0, 1)
-				local alpha = fadeIn * fadeOut * (entry.opacity or 0.6)
+				local alpha = fadeIn * fadeOut * (entry.opacity or 0.6) * (self.wakeOpacityMultiplier or 1.0)
 				local part = entry.part
 				if part ~= nil and part.Parent ~= nil then
 					part.CFrame = self:_conform(Vector3.new(pos.X, h + 0.10, pos.Z), fwd, normal)
 					part.Size = Vector3.new(width, 0.08, length)
 					part.Transparency = 1
 					if entry.image ~= nil then
-						entry.image.ImageTransparency = 1 - alpha
+						entry.image.ImageTransparency = 1 - math.clamp(alpha, 0, 1)
 						entry.image.Rotation = (entry.rotation or 0) + t * 8
 					end
 				end
@@ -534,7 +938,7 @@ function ShipWakeController:_updateFoam(entry, pos, fwd, sizeX, sizeZ, alpha, em
 	local emitter = entry.emitter
 	if emitter ~= nil then
 		if emitterOn then
-			emitter.Rate = rate
+			emitter.Rate = rate * clampNum(self.wakeOpacityMultiplier, 0.4, 1.5, 1.0)
 			local sp = splashiness or 0.5
 			emitter.Speed = NumberRange.new(7 + 8 * sp, 15 + 10 * sp)
 			emitter.Enabled = true
@@ -557,6 +961,7 @@ function ShipWakeController:_update(dt)
 	if dt <= 0 then
 		dt = 1 / 60
 	end
+	self:_refreshLookIfDue(dt)
 
 	local model = self.ship and self.ship.model
 	if model == nil then
@@ -644,7 +1049,7 @@ function ShipWakeController:_update(dt)
 	if wakeDrive > 0.02 then
 		self.spawnTimer += dt
 		local interval = (0.36 + (0.09 - 0.36) * intensity) * (1 - 0.35 * crestFactor)
-		interval = math.max(0.08, interval)
+		interval = math.max(0.08, interval) * (self.wakeSpawnIntervalScale or 1.0)
 		local guard = 0
 		while self.spawnTimer >= interval and guard < 3 do
 			self.spawnTimer -= interval
@@ -723,7 +1128,7 @@ function ShipWakeController:_update(dt)
 		if emitter ~= nil then
 			local emitOn = immersion > 0.22 and (sideThrough > 1.2 or sideCrest > 0.35 or self.splashTimer > 0)
 			if emitOn then
-				local rate = SIDE_EMITTER_MAX_RATE * immersion
+				local rate = SIDE_EMITTER_MAX_RATE * immersion * clampNum(self.wakeOpacityMultiplier, 0.4, 1.5, 1.0)
 				emitter.Rate = rate
 				emitter.Speed = NumberRange.new(6 + 6 * immersion, 13 + 8 * immersion)
 				emitter.Enabled = true
@@ -747,12 +1152,16 @@ function ShipWakeController:_reportStats(dt)
 			active += 1
 		end
 	end
+	local dbg = if type(Workspace.FindFirstChild) == "function" then Workspace:FindFirstChild("PoolDebug") else nil
+	if dbg ~= nil and not self._lookReported then
+		self._lookReported = true
+		self:_publishLookStyle()
+	end
 	if self.lastReportedActive == active then
 		return
 	end
 	self.lastReportedActive = active
 	self.activeWakeCount = active
-	local dbg = Workspace:FindFirstChild("PoolDebug")
 	if dbg ~= nil then
 		dbg:SetAttribute("ShipWakeActivePatches", active)
 		dbg:SetAttribute("ShipWakePool", #self.wake)

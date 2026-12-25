@@ -7,7 +7,9 @@ Waits for ReplicatedStorage.UnderwaterShared and Workspace.UnderwaterWorld, then
     shafts; it never creates a ColorCorrectionEffect, ScreenGui or bubbles -
     StormOceanClient owns the single underwater tint/bubble look);
   - builds UnderwaterFaunaDirector from UnderwaterConfig zones + the server
-    world seed and the habitat module (getZones if present);
+    world seed and the habitat module (getZones if present), passing the
+    generated UnderwaterAssetManifest and pre-imported fish templates from
+    ReplicatedStorage.TempestTideAssets.Underwater (LOD1 on mobile);
   - drives both bounded on RenderStepped: fauna interpolation every frame with
     a clamped dt, visibility at ~10 Hz, culling ~5 Hz inside the director;
   - connects OceanSwim dive state (Workspace.OceanSwimDebug attrs) by mirroring
@@ -73,13 +75,39 @@ local VisibilityController = requireModule("UnderwaterVisibilityController", 6)
 local FaunaDirector = requireModule("UnderwaterFaunaDirector", 10)
 local HabitatBuilder = requireModule("UnderwaterHabitatBuilder", 4)
 
--- Optional manifest module if the deploy step ever replicates asset IDs.
-local manifest = nil
-local manifestModule = shared:FindFirstChild("UnderwaterAssetManifest")
-if manifestModule ~= nil then
-	local ok, result = pcall(require, manifestModule)
-	if ok and type(result) == "table" then
-		manifest = result
+-- Generated manifest module (25 logical keys / 34 GLBs) + pre-imported fish
+-- templates under ReplicatedStorage.TempestTideAssets.Underwater. Both are
+-- optional: missing module/templates degrade to procedural fish visuals.
+local manifest = requireModule("UnderwaterAssetManifest", 8)
+local assetTemplates = {}
+local templateFolder = nil
+if manifest ~= nil and type(manifest.resolveTemplates) == "function" then
+	local ok, templates, folder = pcall(function()
+		return manifest.resolveTemplates({})
+	end)
+	if ok and type(templates) == "table" then
+		assetTemplates = templates
+		templateFolder = folder
+	end
+end
+if templateFolder == nil then
+	pcall(function()
+		local root = ReplicatedStorage:FindFirstChild("TempestTideAssets")
+		local folder = if root ~= nil then root:FindFirstChild("Underwater") else nil
+		if folder ~= nil then
+			templateFolder = folder
+			for _, child in ipairs(folder:GetChildren()) do
+				if (child:IsA("Model") or child:IsA("MeshPart")) and assetTemplates[child.Name] == nil then
+					assetTemplates[child.Name] = child
+				end
+			end
+		end
+	end)
+end
+local templateCount = 0
+for key, value in pairs(assetTemplates) do
+	if type(key) == "string" and typeof(value) == "Instance" then
+		templateCount += 1
 	end
 end
 
@@ -201,6 +229,8 @@ if FaunaDirector ~= nil and type(FaunaDirector.new) == "function" then
 			config = Config or {},
 			habitat = HabitatBuilder,
 			manifest = manifest,
+			assetTemplates = assetTemplates,
+			assetFolder = templateFolder,
 			tier = tier,
 			diverProvider = getDiverPosition,
 		})
@@ -279,6 +309,9 @@ local function publishClientAttrs(active, reason, inMenu, inCave)
 	world:SetAttribute("UnderwaterClientTier", tier)
 	world:SetAttribute("UnderwaterClientMobile", isMobile)
 	world:SetAttribute("UnderwaterClientManifest", manifest ~= nil)
+	world:SetAttribute("UnderwaterClientManifestKeys", if manifest ~= nil and type(manifest.Keys) == "table" then #manifest.Keys else 0)
+	world:SetAttribute("UnderwaterClientTemplatesFound", templateCount)
+	world:SetAttribute("UnderwaterClientTemplateFolder", if templateFolder ~= nil then templateFolder:GetFullName() else "")
 end
 
 local function onRenderStepped()

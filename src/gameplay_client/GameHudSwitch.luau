@@ -13,7 +13,9 @@ local StarterGui = game:GetService("StarterGui")
 local Workspace = game:GetService("Workspace")
 
 local GameHudSwitch = {}
-GameHudSwitch.DisableInGame = true -- user request: in-game UI disabled for now
+-- Master Revision 3/4 requires the helm HUD + Ship Systems panel (solo access).
+-- Set true (or Workspace.DisableGameplayUi=true) to hide in-game UI again.
+GameHudSwitch.DisableInGame = false
 
 local KEEP_GUI_NAMES = {
 	BootScreen = true,
@@ -25,6 +27,9 @@ local started = false
 function GameHudSwitch.shouldHide(): boolean
 	if Workspace:GetAttribute("EnableGameplayUi") == true then
 		return false
+	end
+	if Workspace:GetAttribute("DisableGameplayUi") == true then
+		return true
 	end
 	return GameHudSwitch.DisableInGame == true
 end

@@ -53,62 +53,11 @@ local function getOrCreate(className, name, parent)
 end
 
 local function applyLightingBaseline()
-	local b = OceanConfig.LightingBaseline
-	pcall(function()
-		Lighting.LightingStyle = Enum.LightingStyle.Soft
-	end)
-	pcall(function()
-		Lighting.PrioritizeLightingQuality = true
-	end)
-	Lighting.ClockTime = b.ClockTime
-	Lighting.GeographicLatitude = b.GeographicLatitude
-	Lighting.Brightness = b.Brightness
-	Lighting.Ambient = b.Ambient
-	Lighting.OutdoorAmbient = b.OutdoorAmbient
-	Lighting.EnvironmentDiffuseScale = b.EnvironmentDiffuseScale
-	Lighting.EnvironmentSpecularScale = b.EnvironmentSpecularScale
-	Lighting.ExposureCompensation = b.ExposureCompensation
-	Lighting.GlobalShadows = b.GlobalShadows
-	pcall(function()
-		Lighting.ShadowSoftness = b.ShadowSoftness
-	end)
-
-	local atmosphere = getOrCreate("Atmosphere", "OceanAtmosphere", Lighting)
-	atmosphere.Density = b.AtmosphereDensity
-	atmosphere.Offset = b.AtmosphereOffset
-	atmosphere.Haze = b.AtmosphereHaze
-	atmosphere.Glare = b.AtmosphereGlare
-	atmosphere.Color = b.AtmosphereColor
-	atmosphere.Decay = b.AtmosphereDecay
-
-	local bloom = getOrCreate("BloomEffect", "OceanBloom", Lighting)
-	bloom.Intensity = b.BloomIntensity
-	bloom.Size = b.BloomSize
-	bloom.Threshold = b.BloomThreshold
-	bloom.Enabled = true
-
-	local cc = getOrCreate("ColorCorrectionEffect", "OceanColorCorrection", Lighting)
-	cc.Brightness = b.ColorCorrectionBrightness
-	cc.Contrast = b.ColorCorrectionContrast
-	cc.Saturation = b.ColorCorrectionSaturation
-	cc.TintColor = b.ColorCorrectionTint
-	cc.Enabled = true
-
-	local sunRays = Lighting:FindFirstChildOfClass("SunRaysEffect")
-	if sunRays ~= nil then
-		sunRays.Intensity = b.SunRaysIntensity
-		sunRays.Spread = b.SunRaysSpread
-		sunRays.Enabled = true
-	end
-	local dof = Lighting:FindFirstChildOfClass("DepthOfFieldEffect")
-	if dof ~= nil then
-		dof.Enabled = false
-	end
-	local sky = Lighting:FindFirstChildOfClass("Sky")
-	if sky ~= nil then
-		-- Keep the default sky but soften it into the illustrative palette.
-		sky.StarCount = 0
-	end
+	-- Legacy standalone bootstrap: global Lighting, Atmosphere and post effects
+	-- are owned solely by StormWeather (and the single Atmosphere by
+	-- StormWeatherDirector). This file used to write a second set of values and
+	-- could create duplicate Bloom/ColorCorrection effects; keep it a no-op so
+	-- there is exactly one lighting writer.
 end
 
 applyLightingBaseline()

@@ -21,8 +21,9 @@ Usage (manual driving, recommended with StormOceanClient):
     spray:start() -- enables; first external update() also detaches the optional
                   -- RenderStepped hook
     -- in RenderStepped:
-    spray:update(dt, waveSet, camera)
+    self:update(dt, waveSet, camera)
     spray:setUnderwater(underwater)
+    spray:setWindDirection(Vector3.new(1, 0, 0)) -- live heading, ~2 s smooth
     -- on teardown:
     spray:destroy()
 
@@ -36,6 +37,8 @@ API:
     self:stop()
     self:update(dt, waveSet, camera)
     self:setUnderwater(bool)
+    self:setWindDirection(vector3)
+    self:getWindDirection() -> Vector3
     self:destroy()
 
 Options (all optional):
@@ -43,7 +46,7 @@ Options (all optional):
     getTime() -> server time seconds (default Workspace:GetServerTimeNow),
     surfaceHeightFn(x, z, t) -> surface Y (for underwater auto-detection),
     autoUnderwater = true, underwaterMargin = 0.08, underwater = false,
-    windDirection = Vector3.new(0, 0, 1), -- horizontal, storm wind (+Z, StormOceanConfig.WindDirection)
+    windDirection = Vector3.new(22, 0, -10).Unit, -- horizontal, canonical storm wind heading (matches Workspace.GlobalWind / StormOceanConfig.WindDirection)
     dropletTexture = rbxassetid://84982838027897, mistTexture = nil,
     maxEmitters = 8 (desktop) / 6 (mobile), totalRate = 90 / 35 cap,
     rateScale = 1, updateInterval = 0.1, topPercentile = 0.22,
@@ -72,7 +75,8 @@ local DESKTOP_ANGLES = 9
 local MOBILE_ANGLES = 7
 
 local PARK_CFRAME = CFrame.new(0, -500, 0)
-local DEFAULT_WIND = Vector3.new(0, 0, 1)
+-- Canonical storm wind heading shared with Workspace.GlobalWind (+22, 0, -10).
+local DEFAULT_WIND = Vector3.new(22, 0, -10).Unit
 
 StormSpray.DEFAULTS = {
 	rigParent = nil, -- Workspace
@@ -145,6 +149,29 @@ end
 
 local function sortScoredByScore(a, b)
 	return a.score > b.score
+end
+
+-- Shortest-arc heading blend in the XZ plane (handles 180 deg turns safely).
+local function smoothHeading(cx, cz, tx, tz, alpha)
+	local dot = cx * tx + cz * tz
+	if dot > 0.999999 then
+		return tx, tz
+	end
+	local cross = cx * tz - cz * tx
+	local delta = math.atan2(cross, dot)
+	local a = delta * alpha
+	local c, s = math.cos(a), math.sin(a)
+	local nx = cx * c - cz * s
+	local nz = cx * s + cz * c
+	local remaining = math.atan2(nx * tz - nz * tx, nx * tx + nz * tz)
+	if math.abs(remaining) < 0.015 then
+		return tx, tz
+	end
+	return nx, nz
+end
+
+local function headingDeg(x, z)
+	return math.floor(math.deg(math.atan2(z, x)) * 10 + 0.5) / 10
 end
 
 local function serverNowSeconds()
@@ -333,8 +360,12 @@ function StormSpray.new(options)
 		end
 	end
 	self._windDir = wind
+	self._targetWindDir = wind
 	local tilt = tonumber(options.emissionTilt) or defs.emissionTilt
+	self._emissionTilt = tilt
 	self._emitDir = (wind * math.cos(tilt) + Vector3.new(0, math.sin(tilt), 0)).Unit
+	self._windSmoothTau = 0.6 -- exponential heading time constant (~2.5 s to settle)
+	self._windDebugAccum = 0.5 -- publish applied heading on first refresh
 
 	self._updateInterval = math.clamp(tonumber(options.updateInterval) or defs.updateInterval, 0.05, 0.5)
 	self._topPercentile = math.clamp(tonumber(options.topPercentile) or defs.topPercentile, 0.05, 0.5)
@@ -520,6 +551,9 @@ function StormSpray:_refresh(elapsed, camera)
 	if slots == nil then
 		return
 	end
+	self._windDebugAccum += math.max(elapsed, 0)
+	self:_updateWind(elapsed)
+	self:_publishWindDebug(false)
 	if camera == nil then
 		camera = self._camera or Workspace.CurrentCamera
 	end
@@ -893,6 +927,60 @@ function StormSpray:update(dt, waveSet, camera)
 	self:_refresh(elapsed, cam)
 end
 
+function StormSpray:_updateWind(dt)
+	local target = self._targetWindDir
+	local cur = self._windDir
+	if cur.X == target.X and cur.Z == target.Z then
+		return false
+	end
+	local alpha = 1 - math.exp(-math.max(dt, 0) / self._windSmoothTau)
+	if alpha <= 0 then
+		return false
+	end
+	local nx, nz = smoothHeading(cur.X, cur.Z, target.X, target.Z, alpha)
+	self._windDir = if nx == target.X and nz == target.Z then target else Vector3.new(nx, 0, nz)
+	local tilt = self._emissionTilt
+	self._emitDir = (self._windDir * math.cos(tilt) + Vector3.new(0, math.sin(tilt), 0)).Unit
+	return true
+end
+
+function StormSpray:_publishWindDebug(force)
+	if not force and self._windDebugAccum < 0.5 then
+		return
+	end
+	self._windDebugAccum = 0
+	local live = self._targetWindDir
+	local applied = self._windDir
+	pcall(function()
+		local dbg = Workspace:FindFirstChild("PoolDebug")
+		if dbg == nil then
+			dbg = Instance.new("Folder")
+			dbg.Name = "PoolDebug"
+			dbg.Parent = Workspace
+		end
+		dbg:SetAttribute("SprayWindTargetDeg", headingDeg(live.X, live.Z))
+		dbg:SetAttribute("SprayWindAppliedDeg", headingDeg(applied.X, applied.Z))
+	end)
+end
+
+function StormSpray:setWindDirection(vector)
+	if self._destroyed or typeof(vector) ~= "Vector3" then
+		return false
+	end
+	local vx, vz = vector.X, vector.Z
+	local mag = math.sqrt(vx * vx + vz * vz)
+	if mag < 1e-4 or mag ~= mag then
+		return false
+	end
+	self._targetWindDir = Vector3.new(vx / mag, 0, vz / mag)
+	self:_publishWindDebug(true)
+	return true
+end
+
+function StormSpray:getWindDirection()
+	return self._windDir
+end
+
 function StormSpray:setUnderwater(underwater)
 	if self._destroyed then
 		return self
@@ -945,6 +1033,8 @@ function StormSpray:destroy()
 	self._oceanWavesOption = nil
 	self._surfaceHeightFn = nil
 	self._getTime = nil
+	self._targetWindDir = nil
+	self._emitDir = nil
 end
 
 return StormSpray

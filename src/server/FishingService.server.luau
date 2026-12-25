@@ -439,6 +439,41 @@ makeIdlePayload = function(player)
 	}
 end
 
+-- The ship's tackle box tops the equipped starter bait up to its configured
+-- starter stack once per voyage session when the player runs dry. Without this
+-- a crew that exhausts its five starter worms could never fish again.
+local function ensureVoyageStarterBait(player, profile)
+	if profile == nil or type(profile.inv) ~= "table" then
+		return false
+	end
+	local sessionId = if Workspace ~= nil then tostring(Workspace:GetAttribute("TT_VoyageSessionId") or "menu") else "menu"
+	if profile.restockedSession == sessionId then
+		return false
+	end
+	profile.restockedSession = sessionId
+	local baitKey = profile.inv.EquippedBait or "Worm"
+	local starter = math.floor(tonumber(FishingConfig.StarterBaits and FishingConfig.StarterBaits[baitKey]) or 0)
+	if starter <= 0 then
+		return false
+	end
+	local have = 0
+	if type(FishingInventory.getBaitCount) == "function" then
+		have = tonumber(FishingInventory.getBaitCount(profile.inv, baitKey)) or 0
+	elseif type(profile.inv.Baits) == "table" then
+		have = tonumber(profile.inv.Baits[baitKey]) or 0
+	end
+	if have >= starter then
+		return false
+	end
+	local newInv, ok = FishingInventory.addBait(profile.inv, baitKey, starter - have)
+	if ok and newInv ~= nil then
+		profile.inv = newInv
+		requestSave(player)
+		return true
+	end
+	return false
+end
+
 local function sendIdle(player, reason)
 	local session = sessions[player]
 	if session ~= nil then
@@ -668,6 +703,14 @@ local function handleCast(player, payload)
 	elseif type(inv.Baits) == "table" then
 		baitCount = inv.Baits[baitKey] or 0
 	end
+	if baitCount <= 0 and ensureVoyageStarterBait(player, profile) then
+		inv = profile.inv
+		if type(FishingInventory.getBaitCount) == "function" then
+			baitCount = FishingInventory.getBaitCount(inv, baitKey) or 0
+		elseif type(inv.Baits) == "table" then
+			baitCount = inv.Baits[baitKey] or 0
+		end
+	end
 	if baitCount <= 0 then
 		rejectCast(player, "Out of " .. ((FishingConfig.Baits[baitKey] and FishingConfig.Baits[baitKey].DisplayName) or baitKey))
 		return
@@ -851,13 +894,25 @@ local function handleCast(player, payload)
 		if type(FishCatalog.rollWeight) == "function" then
 			weight = FishCatalog.rollWeight(species, rng)
 		else
-			weight = species.WeightMin + (species.WeightMax - species.WeightMin) * rng:Next()
+			local okR, r = pcall(function()
+				return rng:NextNumber()
+			end)
+			if not okR or type(r) ~= "number" then
+				r = 0.5
+			end
+			weight = species.WeightMin + (species.WeightMax - species.WeightMin) * r
 		end
 		local biteDelay = 3.0
 		if type(FishCatalog.rollBiteDelay) == "function" then
 			biteDelay = FishCatalog.rollBiteDelay(species, rng)
 		elseif isFiniteNumber(species.BiteMin) and isFiniteNumber(species.BiteMax) then
-			biteDelay = species.BiteMin + (species.BiteMax - species.BiteMin) * rng:Next()
+			local okR, r = pcall(function()
+				return rng:NextNumber()
+			end)
+			if not okR or type(r) ~= "number" then
+				r = 0.5
+			end
+			biteDelay = species.BiteMin + (species.BiteMax - species.BiteMin) * r
 		end
 		biteDelay = clamp(tonumber(biteDelay) or 3.0, 0.8, 9.0)
 		s.speciesRecord = species

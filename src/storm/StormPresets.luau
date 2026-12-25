@@ -23,7 +23,11 @@
 	lift, no flat black), cold and desaturated, with near-invisible baseline
 	bloom, no sun rays/stars/sun disc and heavy fog; calm stays a bright blue
 	day, overcast a lighter grey-blue deck. Coverage is 0.84 in storm / 0.72
-	overcast.
+	overcast. StormWeatherDirector stage mapping: Lull -> calm (the calm preset
+	is reachable through the Lull stage), StormBuilding/EyeRelief -> overcast
+	(EyeRelief is a storm lull with lingering long swell, so it never becomes
+	clear calm), FullStorm/Squall/Extreme -> storm. Preset numeric values below
+	are the approved Rev3 36.2/37.3 values and stay unchanged.
 
 	Rain is layered (near streaks / mid streaks / far sheet sprites) plus flat
 	splash rings, low mist, and rain-curtain cards. StormWeather cycles rain
@@ -57,6 +61,7 @@ export type LightingPreset = {
 	colorShiftBottom: Color3,
 	environmentDiffuseScale: number,
 	environmentSpecularScale: number,
+	shadowSoftness: number,
 	globalShadows: boolean,
 	-- Legacy Lighting.FogStart/FogEnd/FogColor removed: far fog is owned by the
 	-- single Atmosphere profile in StormWeatherDirector (Atmosphere hides legacy fog).
@@ -225,14 +230,15 @@ local presets: PresetsMap = {
 		},
 		lighting = {
 			clockTime = 14.0,
-			brightness = 2.30,
+			brightness = 2.15,
 			exposureCompensation = 0.0,
-			ambient = rgb(141, 163, 184), -- #8DA3B8
-			outdoorAmbient = rgb(194, 211, 226), -- #C2D3E2
-			colorShiftTop = rgb(220, 233, 243), -- #DCE9F3
-			colorShiftBottom = rgb(62, 90, 114), -- #3E5A72
-			environmentDiffuseScale = 0.55,
-			environmentSpecularScale = 0.60,
+			ambient = rgb(122, 143, 163), -- #7A8FA3
+			outdoorAmbient = rgb(178, 196, 210), -- #B2C4D2
+			colorShiftTop = rgb(218, 230, 240), -- #DAE6F0
+			colorShiftBottom = rgb(45, 67, 87), -- #2D4357
+			environmentDiffuseScale = 0.48,
+			environmentSpecularScale = 0.62,
+			shadowSoftness = 0.24,
 			globalShadows = true,
 		},
 		atmosphere = {
@@ -246,19 +252,19 @@ local presets: PresetsMap = {
 			startDistance = 360,
 		},
 		bloom = {
-			intensity = 0.14,
-			size = 22,
-			threshold = 1.45,
+			intensity = 0.12,
+			size = 18,
+			threshold = 1.70,
 		},
 		colorCorrection = {
-			brightness = 0.02,
+			brightness = 0.01,
 			contrast = 0.05,
-			saturation = 0.00,
-			tint = rgb(235, 242, 247), -- #EBF2F7
+			saturation = -0.02,
+			tint = rgb(236, 243, 248), -- #ECF3F8
 		},
 		sunRays = {
 			enabled = true,
-			intensity = 0.06,
+			intensity = 0.02,
 			spread = 0.95,
 		},
 		depthOfField = {
@@ -331,8 +337,8 @@ local presets: PresetsMap = {
 			boltAngleJitterDeg = 40,
 		},
 		ocean = {
-			tint = rgb(143, 211, 255), -- #8FD3FF light cyan anchor
-			tintStrength = 0.08,
+			tint = rgb(164, 184, 197),
+			tintStrength = 0.035,
 			foamBoost = 0.90,
 			waveBoost = 0.82,
 		},
@@ -356,15 +362,16 @@ local presets: PresetsMap = {
 			breathSpeed = 0.36,
 		},
 		lighting = {
-			clockTime = 15.20,
-			brightness = 1.70,
-			exposureCompensation = 0.0,
-			ambient = rgb(110, 129, 150), -- #6E8196
-			outdoorAmbient = rgb(163, 181, 198), -- #A3B5C6
-			colorShiftTop = rgb(198, 212, 224), -- #C6D4E0
-			colorShiftBottom = rgb(46, 64, 82), -- #2E4052
-			environmentDiffuseScale = 0.42,
-			environmentSpecularScale = 0.16,
+			clockTime = 15.2,
+			brightness = 1.80,
+			exposureCompensation = -0.02,
+			ambient = rgb(62, 75, 89), -- #3E4B59
+			outdoorAmbient = rgb(102, 118, 133), -- #667685
+			colorShiftTop = rgb(140, 154, 168), -- #8C9AA8
+			colorShiftBottom = rgb(28, 40, 52), -- #1C2834
+			environmentDiffuseScale = 0.30,
+			environmentSpecularScale = 0.36,
+			shadowSoftness = 0.30,
 			globalShadows = true,
 		},
 		atmosphere = {
@@ -378,15 +385,15 @@ local presets: PresetsMap = {
 			startDistance = 320,
 		},
 		bloom = {
-			intensity = 0.11,
-			size = 22,
-			threshold = 1.95,
+			intensity = 0.045,
+			size = 18,
+			threshold = 2.20,
 		},
 		colorCorrection = {
-			brightness = 0.01,
-			contrast = 0.09,
-			saturation = -0.03,
-			tint = rgb(222, 230, 236), -- #DEE6EC
+			brightness = 0.0,
+			contrast = 0.10,
+			saturation = -0.07,
+			tint = rgb(234, 239, 243), -- #EAEFF3
 		},
 		sunRays = {
 			enabled = false,
@@ -395,7 +402,7 @@ local presets: PresetsMap = {
 		},
 		depthOfField = {
 			enabled = false,
-			farIntensity = 0.02,
+			farIntensity = 0.0,
 			focusDistance = 100,
 			inFocusRadius = 180,
 			nearIntensity = 0.0,
@@ -464,8 +471,8 @@ local presets: PresetsMap = {
 			boltAngleJitterDeg = 48,
 		},
 		ocean = {
-			tint = rgb(143, 211, 255),
-			tintStrength = 0.12,
+			tint = rgb(151, 169, 181),
+			tintStrength = 0.025,
 			foamBoost = 1.15,
 			waveBoost = 1.15,
 		},
@@ -502,14 +509,15 @@ local presets: PresetsMap = {
 			clockTime = 16.2, -- neutral diffuse late-afternoon storm light; no sun disc
 			-- Dark hostile storm that stays readable against the plain open sky:
 			-- dimmer than the old bright pass, but not pitch black.
-			brightness = 1.85,
+			brightness = 1.75,
 			exposureCompensation = -0.10,
-			ambient = rgb(58, 64, 72), -- #3A4048 deep neutral storm fill
-			outdoorAmbient = rgb(78, 86, 96), -- #4E5660
-			colorShiftTop = rgb(124, 130, 138), -- #7C828A muted cold sky fill
-			colorShiftBottom = rgb(32, 38, 46), -- #20262E deep ocean bounce
-			environmentDiffuseScale = 0.34,
-			environmentSpecularScale = 0.50,
+			ambient = rgb(34, 42, 52), -- #222A34 deep neutral storm fill
+			outdoorAmbient = rgb(55, 67, 80), -- #374350
+			colorShiftTop = rgb(103, 114, 125), -- #67727D muted cold sky fill
+			colorShiftBottom = rgb(17, 25, 35), -- #111923 deep ocean bounce
+			environmentDiffuseScale = 0.22,
+			environmentSpecularScale = 0.46,
+			shadowSoftness = 0.36,
 			globalShadows = true,
 		},
 		atmosphere = {
@@ -523,15 +531,15 @@ local presets: PresetsMap = {
 			startDistance = 260,
 		},
 		bloom = {
-			intensity = 0.035, -- near-invisible baseline; lightning lifts it
-			size = 20,
-			threshold = 2.65,
+			intensity = 0.025, -- near-invisible baseline; lightning lifts it
+			size = 18,
+			threshold = 2.80,
 		},
 		colorCorrection = {
-			brightness = -0.02,
-			contrast = 0.10, -- hostile contrast without crushing shadows to black
-			saturation = -0.11, -- restrained desaturated storm grade
-			tint = rgb(230, 234, 238), -- #E6EAEE cold silver-neutral grade
+			brightness = -0.01,
+			contrast = 0.13, -- hostile contrast without crushing shadows to black
+			saturation = -0.18, -- restrained desaturated storm grade
+			tint = rgb(229, 235, 240), -- #E5EBF0 cold silver-neutral grade
 		},
 		sunRays = {
 			enabled = false, -- no visible sun shafts in the storm
@@ -539,8 +547,8 @@ local presets: PresetsMap = {
 			spread = 0.70,
 		},
 		depthOfField = {
-			enabled = true,
-			farIntensity = 0.05,
+			enabled = false,
+			farIntensity = 0.0,
 			focusDistance = 80,
 			inFocusRadius = 160,
 			nearIntensity = 0.0,
@@ -610,8 +618,8 @@ local presets: PresetsMap = {
 			boltAngleJitterDeg = 56,
 		},
 		ocean = {
-			tint = rgb(143, 211, 255), -- #8FD3FF
-			tintStrength = 0.16,
+			tint = rgb(133, 151, 163),
+			tintStrength = 0.015,
 			foamBoost = 1.50,
 			waveBoost = 1.35,
 		},

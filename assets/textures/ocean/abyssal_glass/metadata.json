@@ -1,0 +1,169 @@
+{
+  "schema": "tempest_tide.ocean_look_maps.v1",
+  "lookId": "AbyssalGlass",
+  "displayName": "Abyssal Glass",
+  "generator": "tools/generate_ocean_surface_maps.py",
+  "generatorSha256": "89ad3bc2e40ffca4a385e5dd10f009fbdafed60db1ac59e09b2b61dc5a1cefca",
+  "seed": 20261251,
+  "resolution": {
+    "width": 1024,
+    "height": 1024
+  },
+  "tileable": true,
+  "deterministic": true,
+  "metalnessMap": null,
+  "metalnessNote": "Water is dielectric; no metalness map is generated or bound.",
+  "uv": {
+    "baseUvAngleDeg": -14.04,
+    "uvAngleOffsetDeg": 4.0,
+    "primaryStreakAxisDeg": -10.04,
+    "textureSpace": "U right, V down; ridges run along the streak axis; wavevectors are perpendicular (axis + 90 deg)"
+  },
+  "noise": {
+    "method": "periodic Hermitian FFT integer wavevectors (seamless in U and V), deterministic seeded",
+    "primaryFeaturePx": [
+      80.0,
+      180.0
+    ],
+    "secondaryFeaturePx": [
+      140.0,
+      280.0
+    ],
+    "secondaryAmplitudeRatio": 0.185,
+    "secondaryAngleOffsetDeg": null,
+    "thirdAmplitudeRatio": 0.0,
+    "normalSlopeRmsTarget": 0.11,
+    "normalStrength": 2.014529,
+    "normalEncoding": "OpenGL tangent-space, green NOT inverted, flat = (127,127,255)",
+    "normalOrientationSelfTest": "pass",
+    "colorAmplitude": 5.0
+  },
+  "roughnessTarget": {
+    "median": 0.36,
+    "range": [
+      0.28,
+      0.52
+    ],
+    "fleckMax": 0.62,
+    "smoothLaneMin": null,
+    "measured": {
+      "mean": 0.3528,
+      "median": 0.3529,
+      "min": 0.2392,
+      "max": 0.5647,
+      "p10": 0.298,
+      "p25": 0.3255,
+      "p75": 0.3804,
+      "p90": 0.4078,
+      "std": 0.0417
+    },
+    "fractionWithinRange": 0.9547
+  },
+  "maps": {
+    "Color": {
+      "file": "StormOcean_AbyssalGlass_Color.png",
+      "relativePath": "assets/textures/ocean/abyssal_glass/StormOcean_AbyssalGlass_Color.png",
+      "sha256": "68ac89b757b0973482dc334ba415a609907c9ee4bd7ce7e63ba58448319bfa4d",
+      "bytes": 91966,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "pixelFormat": "RGB PNG, 24-bit (no alpha)",
+      "seam": {
+        "edgeRatio": 0.9284,
+        "derivativeRatio": 0.8189,
+        "threshold": 1.35,
+        "pass": true
+      },
+      "stats": {
+        "meanRGB01": [
+          0.502,
+          0.5098,
+          0.5177
+        ],
+        "stdRGB01": [
+          0.0196,
+          0.0196,
+          0.0196
+        ],
+        "min": 0.4275,
+        "max": 0.5882,
+        "contrastStd": 0.0196
+      }
+    },
+    "Normal": {
+      "file": "StormOcean_AbyssalGlass_Normal.png",
+      "relativePath": "assets/textures/ocean/abyssal_glass/StormOcean_AbyssalGlass_Normal.png",
+      "sha256": "1f78ca444c060d48e9edc51e11e266e020defc6fc7ba34b893421252d47d86e2",
+      "bytes": 266879,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "pixelFormat": "RGB PNG, 24-bit (no alpha)",
+      "seam": {
+        "edgeRatio": 0.9369,
+        "derivativeRatio": 0.8736,
+        "threshold": 1.35,
+        "pass": true
+      },
+      "stats": {
+        "slopeStdX": 0.0427,
+        "slopeStdY": 0.0995,
+        "minBlue": 0.9216,
+        "meanRGB01": [
+          0.498,
+          0.4981,
+          0.9945
+        ],
+        "sampleCenterRGB": [
+          123,
+          131,
+          254
+        ],
+        "convention": "OpenGL tangent-space; green not inverted; flat reference (127,127,255)"
+      }
+    },
+    "Roughness": {
+      "file": "StormOcean_AbyssalGlass_Roughness.png",
+      "relativePath": "assets/textures/ocean/abyssal_glass/StormOcean_AbyssalGlass_Roughness.png",
+      "sha256": "b85d17660c4c4c49c4acc4aa3f721a28252b17eb73e9f4473c4e61dc527d2a52",
+      "bytes": 137538,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "L",
+      "pixelFormat": "8-bit grayscale PNG (L)",
+      "seam": {
+        "edgeRatio": 0.801,
+        "derivativeRatio": 0.9078,
+        "threshold": 1.35,
+        "pass": true
+      },
+      "stats": {
+        "mean": 0.3528,
+        "median": 0.3529,
+        "min": 0.2392,
+        "max": 0.5647,
+        "p10": 0.298,
+        "p25": 0.3255,
+        "p75": 0.3804,
+        "p90": 0.4078,
+        "std": 0.0417
+      }
+    }
+  },
+  "seamSummary": {
+    "checkedMaps": [
+      "Color",
+      "Normal",
+      "Roughness"
+    ],
+    "allPass": true
+  },
+  "notes": "Neutral detail only: no ocean stage colour, foam, lighting, silver glints, alpha or metalness is baked into these maps."
+}

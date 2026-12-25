@@ -1,0 +1,158 @@
+{
+  "_meta": {
+    "title": "TEMPEST TIDE - Storm Ocean look SurfaceAppearance texture registry (Revision 4 Sections 51-53)",
+    "status": "uploaded_reviewing",
+    "generated_by": "tools/generate_ocean_surface_maps.py",
+    "generated_date": "2026-12-25",
+    "uploaded_date": "2026-12-25",
+    "upload_log": "_ocean_look_uploads.jsonl",
+    "resolution": { "width": 1024, "height": 1024 },
+    "template_folder": "ReplicatedStorage.TT_OceanLooks",
+    "notes": "AbyssalGlass and WindCombedSteel PNGs were generated, validated and uploaded via Open Cloud (asset IDs recorded below; moderation state was Reviewing at upload time). NorthAtlanticV6 keeps its existing published V6 map IDs for reference/fallback. MetalnessMap stays empty for all looks (dielectric water)."
+  },
+  "templates": {
+    "NorthAtlanticV6": "ReplicatedStorage.TT_OceanLooks.NorthAtlanticV6",
+    "AbyssalGlass": "ReplicatedStorage.TT_OceanLooks.AbyssalGlass",
+    "WindCombedSteel": "ReplicatedStorage.TT_OceanLooks.WindCombedSteel"
+  },
+  "NorthAtlanticV6": {
+    "status": "existing",
+    "displayName": "North Atlantic V6",
+    "templateName": "ReplicatedStorage.TT_OceanLooks.NorthAtlanticV6",
+    "fallbackAppearance": "StormWaterAppearance",
+    "maps": {
+      "ColorMap": {
+        "id": "rbxassetid://103460126307086",
+        "assetId": "103460126307086",
+        "file": "assets/textures/Storm_WaterDetail.png",
+        "displayName": "StormOcean_DetailV3",
+        "dimensions": [1024, 1024]
+      },
+      "NormalMap": {
+        "id": "rbxassetid://118584742704503",
+        "assetId": "118584742704503",
+        "file": "assets/textures/StormOcean_NormalV6.png",
+        "displayName": "TempestTide_StormOcean_NormalV6",
+        "dimensions": [1024, 1024]
+      },
+      "RoughnessMap": {
+        "id": "rbxassetid://99490818682928",
+        "assetId": "99490818682928",
+        "file": "assets/textures/StormOcean_RoughnessV6.png",
+        "displayName": "TempestTide_StormOcean_RoughnessV6",
+        "dimensions": [1024, 1024]
+      },
+      "MetalnessMap": {
+        "id": null,
+        "assetId": null,
+        "enabled": false
+      }
+    }
+  },
+  "AbyssalGlass": {
+    "status": "uploaded_reviewing",
+    "displayName": "Abyssal Glass",
+    "templateName": "ReplicatedStorage.TT_OceanLooks.AbyssalGlass",
+    "metadataFile": "assets/textures/ocean/abyssal_glass/metadata.json",
+    "generatorSeed": 20261251,
+    "uploadedDate": "2026-12-25",
+    "maps": {
+      "ColorMap": {
+        "id": "rbxassetid://138364821820287",
+        "assetId": "138364821820287",
+        "moderationState": "Reviewing",
+        "file": "assets/textures/ocean/abyssal_glass/StormOcean_AbyssalGlass_Color.png",
+        "expectedDisplayName": "TempestTide_StormOcean_AbyssalGlass_Color",
+        "sha256": "68ac89b757b0973482dc334ba415a609907c9ee4bd7ce7e63ba58448319bfa4d",
+        "bytes": 91966,
+        "dimensions": [1024, 1024],
+        "pixelFormat": "RGB PNG, 24-bit (no alpha)",
+        "seamPass": true
+      },
+      "NormalMap": {
+        "id": "rbxassetid://75122607752023",
+        "assetId": "75122607752023",
+        "moderationState": "Reviewing",
+        "file": "assets/textures/ocean/abyssal_glass/StormOcean_AbyssalGlass_Normal.png",
+        "expectedDisplayName": "TempestTide_StormOcean_AbyssalGlass_Normal",
+        "sha256": "1f78ca444c060d48e9edc51e11e266e020defc6fc7ba34b893421252d47d86e2",
+        "bytes": 266879,
+        "dimensions": [1024, 1024],
+        "pixelFormat": "RGB PNG, 24-bit (no alpha)",
+        "normalConvention": "OpenGL tangent-space, green not inverted, flat (127,127,255)",
+        "seamPass": true
+      },
+      "RoughnessMap": {
+        "id": "rbxassetid://84200227392951",
+        "assetId": "84200227392951",
+        "moderationState": "Reviewing",
+        "file": "assets/textures/ocean/abyssal_glass/StormOcean_AbyssalGlass_Roughness.png",
+        "expectedDisplayName": "TempestTide_StormOcean_AbyssalGlass_Roughness",
+        "sha256": "b85d17660c4c4c49c4acc4aa3f721a28252b17eb73e9f4473c4e61dc527d2a52",
+        "bytes": 137538,
+        "dimensions": [1024, 1024],
+        "pixelFormat": "8-bit grayscale PNG (L)",
+        "roughnessMedian": 0.3529,
+        "seamPass": true
+      },
+      "MetalnessMap": {
+        "id": null,
+        "assetId": null,
+        "enabled": false
+      }
+    }
+  },
+  "WindCombedSteel": {
+    "status": "uploaded_reviewing",
+    "displayName": "Wind-Combed Steel",
+    "templateName": "ReplicatedStorage.TT_OceanLooks.WindCombedSteel",
+    "metadataFile": "assets/textures/ocean/wind_combed_steel/metadata.json",
+    "generatorSeed": 20261252,
+    "uploadedDate": "2026-12-25",
+    "maps": {
+      "ColorMap": {
+        "id": "rbxassetid://84414282665911",
+        "assetId": "84414282665911",
+        "moderationState": "Reviewing",
+        "file": "assets/textures/ocean/wind_combed_steel/StormOcean_WindCombedSteel_Color.png",
+        "expectedDisplayName": "TempestTide_StormOcean_WindCombedSteel_Color",
+        "sha256": "3be6897e4cecedc43270227826a510953c12a4e0adc294372fa2d68d59eee003",
+        "bytes": 285650,
+        "dimensions": [1024, 1024],
+        "pixelFormat": "RGB PNG, 24-bit (no alpha)",
+        "seamPass": true
+      },
+      "NormalMap": {
+        "id": "rbxassetid://108774385257248",
+        "assetId": "108774385257248",
+        "moderationState": "Reviewing",
+        "file": "assets/textures/ocean/wind_combed_steel/StormOcean_WindCombedSteel_Normal.png",
+        "expectedDisplayName": "TempestTide_StormOcean_WindCombedSteel_Normal",
+        "sha256": "15b5142292f87cff490752e9d86554d94cb81787fadd943b85fc1c1baa6e97ec",
+        "bytes": 813334,
+        "dimensions": [1024, 1024],
+        "pixelFormat": "RGB PNG, 24-bit (no alpha)",
+        "normalConvention": "OpenGL tangent-space, green not inverted, flat (127,127,255)",
+        "seamPass": true
+      },
+      "RoughnessMap": {
+        "id": "rbxassetid://114759324122904",
+        "assetId": "114759324122904",
+        "moderationState": "Reviewing",
+        "file": "assets/textures/ocean/wind_combed_steel/StormOcean_WindCombedSteel_Roughness.png",
+        "expectedDisplayName": "TempestTide_StormOcean_WindCombedSteel_Roughness",
+        "sha256": "892c628508589c83b1671ee19e6ea2aad1f1f5d872b264029261f41a7bbac227",
+        "bytes": 288614,
+        "dimensions": [1024, 1024],
+        "pixelFormat": "8-bit grayscale PNG (L)",
+        "roughnessMedian": 0.6784,
+        "seamPass": true
+      },
+      "MetalnessMap": {
+        "id": null,
+        "assetId": null,
+        "enabled": false
+      }
+    }
+  }
+}

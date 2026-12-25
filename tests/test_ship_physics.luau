@@ -80,7 +80,7 @@ check(near(ShipAssemblySetup.resolveWaterlineLocalY(-5.25, {}, -1.75, 40), -1.75
 check(near(ShipAssemblySetup.resolveWaterlineLocalY(-4.0, {}, nil, 40), -1.75, 1e-9), "measured hull waterline -1.75 at height 40")
 check(near(ShipAssemblySetup.resolveTargetProbeDepth(-4.0, -1.75), 2.25, 1e-9), "target probe depth = waterlineY - probePlaneY")
 local controlsCfg = ShipConfig.Controls
-check(controlsCfg.AuxMotorEnabled == true, "Controls.AuxMotorEnabled true")
+check(controlsCfg.AuxMotorEnabled == false, "Controls.AuxMotorEnabled false (sailing brigantine has no hidden motor)")
 check(controlsCfg.MaxAuxMotorAccel == 2.4, "Controls.MaxAuxMotorAccel 2.4")
 check(controlsCfg.MaxForwardSpeed == 32 and controlsCfg.MaxReverseSpeed == 8, "Controls forward/reverse speed caps 32/8")
 check(controlsCfg.LowSpeedYawAssist == 0.6, "Controls.LowSpeedYawAssist 0.6")
@@ -100,6 +100,34 @@ local rootEstimateMass = 9.0 * 12.0 * 57.2 * 0.3
 local ballastShare = ballast.mass / (ballast.mass + rootEstimateMass)
 check(ballastShare > 0.05 and ballastShare < 0.30, "ballast is a meaningful but non-dominant mass share (got " .. tostring(ballastShare) .. ")")
 check(ShipAssemblySetup.BALLAST_SPEC.Massless == false and ShipAssemblySetup.BALLAST_SPEC.Name == "PhysicalKeelBallast", "BALLAST_SPEC massful")
+
+-- Imported WoodenShip_A metadata: ProbePlaneY=-8.6, Waterline=-5.4, Draft=3.2.
+-- Ballast must sit on the deeper imported hull bottom, not fixed -5.0 above waterline.
+local importedDims = {
+	Length = 56,
+	Beam = 19.615,
+	Height = 37.78,
+	ProbePlaneY = -8.6,
+	WaterlineLocalY = -5.4,
+	TargetDraft = 3.2,
+	TargetProbeDepth = 3.2,
+	HullBottomY = -37.78 * 0.25,
+}
+local importedBallast = ShipAssemblySetup.computeBallast(importedDims)
+local importedBallastTop = importedBallast.localPosition.Y + importedBallast.size.Y * 0.5
+check(importedBallast.localPosition.Y < importedDims.WaterlineLocalY, "imported ballast center below WoodenShip_A waterline -5.4")
+check(importedBallast.localPosition.Y < -8.6, "imported ballast center below WoodenShip_A probe plane -8.6")
+check(importedBallastTop < importedDims.WaterlineLocalY, "imported ballast fully below waterline -5.4")
+check(near(importedBallast.localPosition.Y - importedBallast.size.Y * 0.5, importedDims.HullBottomY, 1e-4), "imported ballast sits flush with resolved hull bottom")
+local importedNoBottom = ShipAssemblySetup.computeBallast({
+	Length = 56, Beam = 19.615, Height = 37.78,
+	ProbePlaneY = -8.6, WaterlineLocalY = -5.4, TargetDraft = 3.2,
+})
+check(importedNoBottom.localPosition.Y < -8.6 and near(importedNoBottom.localPosition.Y, importedBallast.localPosition.Y, 1e-6), "imported ballast derives bottom from Height when HullBottomY omitted")
+local explicitBottomY = ShipAssemblySetup.resolveBallastLocalY({ HullBottomY = -10.0, ProbePlaneY = -8.6, WaterlineLocalY = -5.4 }, 1.5)
+check(near(explicitBottomY, -10.0 + 0.75, 1e-9), "explicit HullBottomY drives ballast local Y")
+local shallowWL = ShipAssemblySetup.resolveBallastLocalY({ HullBottomY = -4.0, ProbePlaneY = -3.0, WaterlineLocalY = -2.0 }, 1.5)
+check(shallowWL + 0.75 <= -2.0, "ballast top clamped below waterline")
 
 -- 2. Equilibrium math ------------------------------------------------------------
 local rho = 1.0
@@ -185,6 +213,15 @@ check(torqueTilted.Magnitude <= maxNonCapsize + 1e-6, "righting torque within Ma
 
 local torqueSpinning = ShipSailingController.computeStabilityTorque(upTilted, Vector3.new(0, 50, 0), mass, stability)
 check(finiteVec(torqueSpinning) and torqueSpinning.Magnitude <= maxNonCapsize + 1e-6, "angular damping torque capped")
+-- Yaw (angular velocity around the vessel's local up) must not be damped by the upright lock.
+local torquePureYaw = ShipSailingController.computeStabilityTorque(upUpright, Vector3.new(0, 12, 0), mass, stability)
+check(finiteVec(torquePureYaw) and torquePureYaw.Magnitude < 1e-6, "pure local-up yaw produces no stability damping torque")
+local upHeel30 = Vector3.new(math.sin(math.rad(30)), math.cos(math.rad(30)), 0)
+local torqueYawHeeled = ShipSailingController.computeStabilityTorque(upHeel30, upHeel30.Unit * 12, mass, stability)
+local expectedRestoring = ShipSailingController.computeStabilityTorque(upHeel30, Vector3.zero, mass, stability)
+check(near((torqueYawHeeled - expectedRestoring).Magnitude, 0, 0.05), "yaw component on heeled vessel also excluded from damping")
+local torqueRollDamping = ShipSailingController.computeStabilityTorque(upUpright, Vector3.new(2, 0, 0), mass, stability)
+check(finiteVec(torqueRollDamping) and torqueRollDamping.X < -1e-3, "roll angular velocity still receives damping torque")
 
 local upCapsized = Vector3.new(0.1, -0.95, 0.1)
 local torqueCapsized, capsizedFlag = ShipSailingController.computeStabilityTorque(upCapsized, Vector3.new(0, 0, 0), mass, stability)
@@ -194,10 +231,66 @@ local maxCapsize = math.max(stability.MaxTorqueAccel, stability.CapsizeRecoveryA
 check(torqueCapsized.Magnitude <= maxCapsize + 1e-6, "capsize torque capped")
 local torqueInverted = ShipSailingController.computeStabilityTorque(Vector3.new(0, -1, 0), Vector3.new(0, 0, 0), mass, stability)
 check(finiteVec(torqueInverted), "fully inverted torque finite")
+check(torqueInverted.Magnitude > 0.2 * maxCapsize, "fully inverted torque is nonzero recovery (got " .. tostring(torqueInverted.Magnitude) .. ")")
+local fwdAxis = Vector3.new(0, 0, -1)
+local rightAxis = Vector3.new(1, 0, 0)
+local torqueInvAxes, invAxesFlag = ShipSailingController.computeStabilityTorque(
+	Vector3.new(0, -1, 0), Vector3.new(0, 0, 0), mass, stability, nil, fwdAxis, rightAxis
+)
+check(invAxesFlag == true and finiteVec(torqueInvAxes), "fully inverted with ship axes finite/capsized")
+check(torqueInvAxes.Magnitude > 0.2 * maxCapsize, "fully inverted with ship axes has recovery magnitude")
+check(torqueInvAxes:Dot(fwdAxis) > 0, "fully inverted recovery rolls about safe ship forward axis")
+check(torqueCapsized:Cross(upCapsized).Y > 0, "capsized righting torque drives up toward +Y")
 -- 60 deg heel stays in the non-capsize torque cap
 local upHeel = Vector3.new(math.sin(math.rad(60)), math.cos(math.rad(60)), 0)
 local torqueHeel, heelCapsized = ShipSailingController.computeStabilityTorque(upHeel, Vector3.new(0, 0, 0), mass, stability)
 check(not heelCapsized and torqueHeel.Magnitude <= maxNonCapsize + 1e-6, "60deg heel within normal cap")
+
+-- Optional separate roll/pitch righting + damping gains, with scalar fallback.
+local axisStability = {
+	RightingAccel = 6.0,
+	AngularDampingAccel = 5.0,
+	RollRightingAccel = 8.0,
+	PitchRightingAccel = 3.0,
+	RollAngularDamping = 8.0,
+	PitchAngularDamping = 3.0,
+	MaxTorqueAccel = 40.0,
+	CapsizeThresholdDeg = 105,
+	CapsizeExitDeg = 45,
+	CapsizeRecoveryAccel = 50.0,
+}
+local sin20 = math.sin(math.rad(20))
+local upRoll20 = Vector3.new(sin20, math.cos(math.rad(20)), 0)
+local torqueRollGain = ShipSailingController.computeStabilityTorque(upRoll20, Vector3.zero, mass, axisStability, nil, fwdAxis, rightAxis)
+check(near(torqueRollGain.Magnitude, 8.0 * mass * sin20, 1e-3), "roll righting uses RollRightingAccel")
+check(torqueRollGain.Z > 0, "roll righting direction preserved")
+local upPitch20 = Vector3.new(0, math.cos(math.rad(20)), sin20)
+local torquePitchGain = ShipSailingController.computeStabilityTorque(upPitch20, Vector3.zero, mass, axisStability, nil, fwdAxis, rightAxis)
+check(near(torquePitchGain.Magnitude, 3.0 * mass * sin20, 1e-3), "pitch righting uses PitchRightingAccel")
+check(torquePitchGain.X < 0, "pitch righting direction preserved")
+local torqueRollDamp = ShipSailingController.computeStabilityTorque(upUpright, Vector3.new(0, 0, 2), mass, axisStability, nil, fwdAxis, rightAxis)
+check(near(torqueRollDamp.Z, -16.0 * mass, 1e-3), "roll damping uses RollAngularDamping")
+local torquePitchDamp = ShipSailingController.computeStabilityTorque(upUpright, Vector3.new(2, 0, 0), mass, axisStability, nil, fwdAxis, rightAxis)
+check(near(torquePitchDamp.X, -6.0 * mass, 1e-3), "pitch damping uses PitchAngularDamping")
+local scalarOnlyStability = {
+	RightingAccel = 6.0,
+	AngularDampingAccel = 5.0,
+	MaxTorqueAccel = 40.0,
+	CapsizeThresholdDeg = 105,
+	CapsizeExitDeg = 45,
+	CapsizeRecoveryAccel = 50.0,
+}
+local torqueScalarFallback = ShipSailingController.computeStabilityTorque(upRoll20, Vector3.zero, mass, scalarOnlyStability, nil, fwdAxis, rightAxis)
+check(near(torqueScalarFallback.Magnitude, 6.0 * mass * sin20, 1e-3), "missing per-axis gains fall back to scalar RightingAccel")
+local torqueScalarDamp = ShipSailingController.computeStabilityTorque(upUpright, Vector3.new(2, 0, 0), mass, scalarOnlyStability, nil, fwdAxis, rightAxis)
+check(near(torqueScalarDamp.X, -10.0 * mass, 1e-3), "missing per-axis damping falls back to scalar AngularDampingAccel")
+local seakeeping = ShipConfig.SeakeepingTest
+check(type(seakeeping) == "table", "ShipConfig.SeakeepingTest trial block exists")
+check(seakeeping.RangeMin == 3.0 and seakeeping.RangeMax == 8.0, "SeakeepingTest range is 3..8")
+for _, key in ipairs({ "RollRightingAccel", "PitchRightingAccel", "RollAngularDamping", "PitchAngularDamping" }) do
+	local v = seakeeping[key]
+	check(type(v) == "number" and v >= seakeeping.RangeMin and v <= seakeeping.RangeMax, "SeakeepingTest " .. key .. " within 3..8")
+end
 
 -- 5. Sailing polar ---------------------------------------------------------------
 local controls = ShipConfig.Controls
@@ -229,6 +322,57 @@ check(highTrim > lowTrim, "fuller trim gives more drive")
 -- calm wind => zero
 local calmDrive, calmLat = ShipSailingController.computeSailAccel(0, 0, 0, 0, 0, 0, forward, right, trimScale, controls, 0)
 check(calmDrive == 0 and calmLat == 0, "no wind -> no sail force")
+
+-- SailArea / AirDensity / hull mass are live force terms (q = 0.5*rho*V^2).
+local function withControls(over)
+	local out = {}
+	for k, v in pairs(controls) do out[k] = v end
+	for k, v in pairs(over or {}) do out[k] = v end
+	return out
+end
+local doubleArea = withControls({ SailArea = controls.SailArea * 2 })
+local halfArea = withControls({ SailArea = controls.SailArea * 0.5 })
+local zeroAir = withControls({ AirDensity = 0 })
+local driveDoubleArea = ShipSailingController.computeSailAccel(-22, 0, 0, 0, 0, 0, forward, right, trimScale, doubleArea, 0)
+local driveHalfArea = ShipSailingController.computeSailAccel(-22, 0, 0, 0, 0, 0, forward, right, trimScale, halfArea, 0)
+local driveZeroAir = ShipSailingController.computeSailAccel(-22, 0, 0, 0, 0, 0, forward, right, trimScale, zeroAir, 0)
+local driveHeavy = ShipSailingController.computeSailAccel(-22, 0, 0, 0, 0, 0, forward, right, trimScale, controls, 0, controls.SailReferenceMass * 2)
+check(near(driveDoubleArea, beamDrive * 2, 1e-6), "doubling SailArea doubles sail drive")
+check(near(driveHalfArea, beamDrive * 0.5, 1e-6), "halving SailArea halves sail drive")
+check(driveZeroAir == 0, "zero AirDensity -> zero sail drive")
+check(near(driveHeavy, beamDrive * 0.5, 1e-6), "hull mass scales sail accel inversely")
+local driveStorm = ShipSailingController.computeSailAccel(-200, 0, 0, 0, 0, 0, forward, right, 1.0, controls, 0)
+check(driveStorm <= controls.SailMaxAccel + 1e-6, "storm wind capped at SailMaxAccel")
+check(driveStorm > 0 and driveStorm == driveStorm and driveStorm ~= math.huge, "storm wind cap finite positive")
+
+-- Furl / reef reaches exactly zero drive and lateral force.
+local furledDrive, furledLat = ShipSailingController.computeSailAccel(-22, 0, 0, 0, 0, 0, forward, right, 0, controls, 0)
+check(furledDrive == 0 and furledLat == 0, "furled trim scale 0 -> zero sail drive and lateral")
+local reefedScale = ShipSailingController.computeSailTrimScale(0.35, 1.0, controls)
+check(reefedScale == 0, "ReefLevel 1 -> zero trim scale")
+local reefedDrive = ShipSailingController.computeSailAccel(-22, 0, 0, 0, 0, 0, forward, right, reefedScale, controls, 0)
+check(reefedDrive == 0, "fully reefed sails -> zero drive")
+local easedScale = ShipSailingController.computeSailTrimScale(0, 0, controls)
+check(easedScale == 0, "fully eased trim (norm 0) -> zero drive")
+local defaultScale = ShipSailingController.computeSailTrimScale(controls.SailDefaultTrim, 0, controls)
+check(near(defaultScale, trimScale, 1e-9), "controller default trim scale matches config trim formula")
+local halfReefScale = ShipSailingController.computeSailTrimScale(controls.SailDefaultTrim, 0.5, controls)
+check(near(halfReefScale, defaultScale * 0.5, 1e-9), "half reef halves trim scale")
+check(ShipConfig.sailTrimToScale(-1) == 0, "sailTrimToScale(-1) fully furled -> 0")
+check(ShipConfig.sailTrimToScale(1, 1) == 0, "sailTrimToScale full reef -> 0")
+check(near(ShipConfig.sailTrimToScale(1, 0), 1, 1e-9), "sailTrimToScale full trim -> 1")
+check(near(ShipConfig.sailTrimToScale(1, 0.5), 0.5, 1e-9), "sailTrimToScale half reef -> 0.5")
+check(ShipConfig.sailTrimToScale(-1, 0.5) == 0, "sailTrimToScale negative trim furled -> 0")
+
+-- Heading polar: wind ahead gives little drive; beam and quartering drive well.
+local quarterDrive, quarterLat = ShipSailingController.computeSailAccel(-15.5, 0, -15.5, 0, 0, 0, forward, right, trimScale, controls, 0)
+check(headDrive > 0 and headDrive < 0.25 * beamDrive, "headwind drive small vs beam")
+check(headDrive < 0.35, "headwind drive under 0.35 studs/s^2 at 22 wind")
+check(beamDrive > headDrive * 3, "beam reach drives much stronger than headwind")
+check(quarterDrive > 1.5, "quartering wind drives meaningfully (got " .. tostring(quarterDrive) .. ")")
+check(quarterDrive > headDrive * 3, "quartering wind drives much stronger than headwind")
+check(quarterDrive <= controls.SailMaxAccel and quarterLat == quarterLat and quarterLat ~= math.huge, "quartering drive capped and lateral finite")
+check(followDrive > 1.5 and followDrive > headDrive * 3, "following wind still strong")
 
 -- 6. Keel / rudder signs ---------------------------------------------------------
 check(ShipSailingController.computeKeelAccel(5, controls) < 0, "positive lateral speed -> port keel force")
@@ -286,6 +430,34 @@ check(ShipOwnershipController.evaluateFlags(snap({ x = -960, z = 0 }), compactLi
 check(ShipOwnershipController.evaluateFlags(snap({ x = -420, z = -660 }), compactLimits) == "bounds_xz", "compact map south edge flagged")
 check(ShipOwnershipController.evaluateFlags(snap({ x = -420, z = 300 }), compactLimits) == nil, "tunnel inside compact map bounds")
 check(ShipOwnershipController.evaluateFlags(snap({ x = 150, z = 110 }), compactLimits) == nil, "Broken Fleet inside compact map bounds")
+
+-- Ownership controller reads ShipConfig.Ownership (no hard-coded drift).
+local ownershipController = ShipOwnershipController.new({ root = nil }, { config = ShipConfig })
+check(ownershipController.limits.maxAngularSpeed == ShipConfig.Ownership.MaxAngularSpeed, "ownership maxAngularSpeed uses ShipConfig.Ownership")
+check(ShipConfig.Ownership.MaxAngularSpeed == 3.4, "Ownership.MaxAngularSpeed tuned 3.4")
+check(ownershipController.limits.flagsBeforeRecovery == ShipConfig.Ownership.FlagsBeforeRecovery, "ownership flagsBeforeRecovery uses ShipConfig.Ownership")
+check(ShipConfig.Ownership.FlagsBeforeRecovery == 4, "Ownership.FlagsBeforeRecovery tuned 4")
+
+-- Zero wind is preserved; SailDefaultWind only applies when no source exists.
+local windHelper = setmetatable({ controls = controls }, ShipSailingController)
+local zeroGlobalWind = windHelper:_resolveWind({ GlobalWind = Vector3.zero, GetAttribute = function() return nil end })
+check(zeroGlobalWind.Magnitude == 0, "existing zero Workspace.GlobalWind is preserved (not replaced by default)")
+local absentWind = windHelper:_resolveWind({ GetAttribute = function() return nil end })
+check(near(absentWind.X, 22, 1e-9) and near(absentWind.Z, -10, 1e-9), "absent GlobalWind falls back to SailDefaultWind")
+local zeroAttrWind = windHelper:_resolveWind({ GetAttribute = function(_, k) if k == "GlobalWind" then return Vector3.zero end return nil end })
+check(zeroAttrWind.Magnitude == 0, "zero GlobalWind attribute is preserved")
+local getWindZero = setmetatable({ getWind = function() return Vector3.zero end, controls = controls }, ShipSailingController)
+check(getWindZero:_resolveWind({ GlobalWind = Vector3.new(20, 0, 0), GetAttribute = function() return nil end }).Magnitude == 0, "getWind returning zero is preserved")
+local getWindCalled = 0
+local getWindLive = setmetatable({
+	getWind = function()
+		getWindCalled += 1
+		return Vector3.new(5, 0, -5)
+	end,
+	controls = controls,
+}, ShipSailingController)
+local liveWind = getWindLive:_resolveWind({ GlobalWind = Vector3.zero, GetAttribute = function() return nil end })
+check(getWindCalled == 1 and near(liveWind.X, 5, 1e-9) and near(liveWind.Z, -5, 1e-9), "getWind vector takes precedence")
 
 -- 9. Finite sanity sweep ---------------------------------------------------------
 local allFinite = true

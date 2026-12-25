@@ -34,6 +34,8 @@ ShipSailingController.DefaultMaxForwardSpeed = 32.0
 ShipSailingController.DefaultMaxReverseSpeed = 8.0
 ShipSailingController.DefaultMaxAuxMotorAccel = 2.4
 ShipSailingController.DefaultLowSpeedYawAssist = 0.6
+ShipSailingController.DefaultSailMaxAccel = 15.0
+ShipSailingController.DefaultSailLateralMaxAccel = 6.0
 ShipSailingController.LowSpeedAsternFadeSpeed = 7.0
 ShipSailingController.LowSpeedAuthorityFloor = 0.18
 
@@ -230,14 +232,20 @@ end
 
 --- Sail drive + lateral accel (studs/s^2) for apparent wind `va = wind - pointVel`.
 -- Returns driveAccel (signed along `forward`) and lateralAccel (signed along `right`).
+-- Uses q = 0.5 * AirDensity * min(|Va_horiz|, SailMaxWindSpeed)^2 so SailArea
+-- and AirDensity are the real force terms; `hullMass` defaults to
+-- SailReferenceMass for pure tests. Both outputs are capped by SailMaxAccel /
+-- SailLateralMaxAccel and scale linearly to zero with trimScale (furled/reefed).
 function ShipSailingController.computeSailAccel(
 	windX, windY, windZ,
 	velX, velY, velZ,
 	forward, right,
 	trimScale,
 	controls,
-	forwardSpeed
+	forwardSpeed,
+	hullMass
 )
+	local c = controls or {}
 	local vax = windX - velX
 	local vay = windY - velY
 	local vaz = windZ - velZ
@@ -252,31 +260,60 @@ function ShipSailingController.computeSailAccel(
 	local cosA = (ahx * forward.X + ahz * forward.Z) / horizSpeed
 	cosA = math.clamp(cosA, -1, 1)
 
-	local maxWind = ShipSailingController.SailMaxWindSpeed
-	local effSpeed = math.min(horizSpeed, maxWind)
-	local ratio = effSpeed / maxWind
-	local effRatio = ratio * ratio
-
 	local config = configCache
 	local drivePolar = if config ~= nil then config.sailDriveEfficiency(cosA) else math.clamp(cosA + 0.6, 0.06, 1)
 	local lateralPolar = if config ~= nil then config.sailLateralCoefficient(cosA) else 0.3
-	local _ = vay
+	local _ = vay -- wind Y is ignored by the horizontal sail polar
 
-	local driveAccel = controls.SailMaxAccel * effRatio * drivePolar * trimScale
+	local maxWind = math.max(num(c.SailMaxWindSpeed, ShipSailingController.SailMaxWindSpeed), 0)
+	local effSpeed = math.min(horizSpeed, maxWind)
+	local airDensity = math.max(num(c.AirDensity, 1.0), 0)
+	local sailArea = math.max(num(c.SailArea, 0), 0)
+	local driveCoeff = math.max(num(c.SailDragCoefficient, 0.10), 0)
+	local lateralCoeff = math.max(num(c.SailLateralCoefficient, 0.10), 0)
+	local mass = hullMass
+	if not (type(mass) == "number" and mass == mass and mass > 0 and mass < math.huge) then
+		mass = num(c.SailReferenceMass, 2200)
+	end
+	local massSafe = math.max(mass, 1e-3)
+	local qAreaMass = 0.5 * airDensity * effSpeed * effSpeed * sailArea / massSafe
+	local trim = math.clamp(num(trimScale, 0), 0, 1)
+	local maxAccel = math.max(num(c.SailMaxAccel, ShipSailingController.DefaultSailMaxAccel), 0)
+
+	local driveAccel = qAreaMass * driveCoeff * drivePolar * trim
+	if driveAccel > maxAccel then
+		driveAccel = maxAccel
+	end
 	-- Speed governor: bleed off excess forward speed above MaxForwardSpeed.
-	local maxFwd = controls.MaxForwardSpeed
+	local maxFwd = num(c.MaxForwardSpeed, ShipSailingController.DefaultMaxForwardSpeed)
 	if forwardSpeed ~= nil and forwardSpeed > maxFwd then
-		local excess = math.min((forwardSpeed - maxFwd) * controls.ThrottleResponse, controls.SailMaxAccel)
+		local excess = math.min((forwardSpeed - maxFwd) * num(c.ThrottleResponse, 2.2), maxAccel)
 		driveAccel -= excess
 	end
 
 	local vaRight = ahx * right.X + ahz * right.Z
-	local lateralAccel = math.clamp(vaRight * 0.12 * trimScale * lateralPolar * 2.0, -controls.SailLateralMaxAccel, controls.SailLateralMaxAccel)
+	local sideFrac = math.clamp(vaRight / horizSpeed, -1, 1)
+	local lateralMax = math.max(num(c.SailLateralMaxAccel, ShipSailingController.DefaultSailLateralMaxAccel), 0)
+	local lateralAccel = math.clamp(qAreaMass * lateralCoeff * lateralPolar * trim * sideFrac, -lateralMax, lateralMax)
 
 	if driveAccel ~= driveAccel or lateralAccel ~= lateralAccel then
 		return 0, 0
 	end
 	return driveAccel, lateralAccel
+end
+
+--- Effective sail-area scale from normalized helm sail trim (0..1) and reef
+-- level (0..1; 1 = fully furled). Fully eased trim (0) or full reef yields 0.
+function ShipSailingController.computeSailTrimScale(trimNorm, reefLevel, controls)
+	local norm = math.clamp(num(trimNorm, 0), 0, 1)
+	local reef = if type(reefLevel) == "number" and reefLevel == reefLevel then math.clamp(reefLevel, 0, 1) else 0
+	if reef >= 1 or norm <= 1e-6 then
+		return 0
+	end
+	local c = controls or (configCache and configCache.Controls) or {}
+	local minScale = math.clamp(num(c.SailMinTrimScale, 0.22), 0, 1)
+	local base = minScale + (1 - minScale) * norm
+	return base * (1 - reef)
 end
 
 --- Keel lateral accel (signed along `right`) opposing lateral water-relative speed.
@@ -303,36 +340,83 @@ function ShipSailingController.computeRudderAccel(rudderInput, forwardSpeed, con
 	return accel
 end
 
+local function horizontalUnit(v, fallback)
+	if v == nil then
+		return fallback
+	end
+	local f = Vector3.new(v.X, 0, v.Z)
+	if f.Magnitude < 1e-4 then
+		return fallback
+	end
+	return f.Unit
+end
+
 --- Stability torque (world space) for the current up vector + angular velocity.
--- Righting = (up x +Y) * RightingAccel * I * sin(tilt), damping = -angVel * AngularDampingAccel * I,
+-- Righting = (up x +Y) * rightingGain * I * sin(tilt), damping = -rollPitchVel * gain * I,
 -- capped to MaxTorqueAccel * I (or max(MaxTorqueAccel, CapsizeRecoveryAccel) * I when capsized).
--- `inertia` is the effective rotational inertia (defaults to `mass` for the pure model/tests).
-function ShipSailingController.computeStabilityTorque(up, angVel, mass, stability, inertia)
+-- Optional `forward`/`right` ship axes enable separate Roll*/Pitch* gains
+-- (nil -> scalar RightingAccel/AngularDampingAccel) and provide a safe roll
+-- axis when exactly inverted (up x +Y == 0). `inertia` defaults to `mass`.
+function ShipSailingController.computeStabilityTorque(up, angVel, mass, stability, inertia, forward, right)
 	local I = inertia or mass
 	local yAxis = Vector3.new(0, 1, 0)
 	local upY = math.clamp(up.Y, -1, 1)
 	local thresholdRad = math.rad(stability.CapsizeThresholdDeg or 105)
 	local capCos = math.cos(thresholdRad)
 	local capsized = upY < capCos
+	local fwd = horizontalUnit(forward, nil)
+	local rgt = horizontalUnit(right, nil)
 	local errAxis = up:Cross(yAxis)
 	local errMag = errAxis.Magnitude
 	local dir
 	if errMag > 1e-4 then
 		dir = errAxis / errMag
 	else
-		-- Fully inverted: roll recovery around the ship's forward/backward axis.
-		dir = Vector3.new(0, 0, 1)
+		-- Fully inverted (or upright): the cross product is zero. Roll recovery
+		-- about the vessel's horizontal forward axis when known so an exact
+		-- 180 deg inversion still produces a restoring torque (world Z fallback).
+		dir = fwd or Vector3.new(0, 0, 1)
 	end
-	local rightingAccel = stability.RightingAccel
+	local scalarRighting = num(stability.RightingAccel, 6.0)
+	local scalarDamping = num(stability.AngularDampingAccel, 0.0)
+	local rollRighting = num(stability.RollRightingAccel, scalarRighting)
+	local pitchRighting = num(stability.PitchRightingAccel, scalarRighting)
+	local rollDamping = num(stability.RollAngularDamping, scalarDamping)
+	local pitchDamping = num(stability.PitchAngularDamping, scalarDamping)
 	local capAccel = stability.MaxTorqueAccel
 	if capsized then
 		local recovery = math.clamp((-upY - capCos) / math.max(1 + capCos, 1e-3), 0, 1)
-		rightingAccel = stability.RightingAccel + (stability.CapsizeRecoveryAccel - stability.RightingAccel) * recovery
-		capAccel = math.max(stability.MaxTorqueAccel, stability.CapsizeRecoveryAccel)
+		local recoveryAccel = num(stability.CapsizeRecoveryAccel, scalarRighting)
+		rollRighting = rollRighting + (recoveryAccel - rollRighting) * recovery
+		pitchRighting = pitchRighting + (recoveryAccel - pitchRighting) * recovery
+		capAccel = math.max(stability.MaxTorqueAccel, recoveryAccel)
 	end
-	-- Scale righting with sin(tilt) so small heel gets a gentle correction.
+	-- Scale righting with sin(tilt) so small heel gets a gentle correction, but
+	-- never vanish at exact 180 deg (sin=0): past 135 deg ramp toward full torque.
 	local sinTilt = math.min(errMag, 1)
-	local torque = dir * (rightingAccel * I * sinTilt) - angVel * (stability.AngularDampingAccel * I)
+	if capsized then
+		sinTilt = math.max(sinTilt, math.clamp(-upY, 0, 1))
+	end
+	-- Damp only roll/pitch angular velocity. Projecting out the local-up yaw
+	-- component keeps rudder authority and cross-sea yaw free of the upright lock.
+	local upUnit = if up.Magnitude > 1e-6 then up.Unit else yAxis
+	local yawRateVec = upUnit * angVel:Dot(upUnit)
+	local rollPitchVel = angVel - yawRateVec
+	local torque
+	if fwd ~= nil and rgt ~= nil then
+		local rollDir = dir:Dot(fwd)
+		local pitchDir = dir:Dot(rgt)
+		local rightingVec = fwd * (rollDir * rollRighting) + rgt * (pitchDir * pitchRighting)
+		local rollVel = rollPitchVel:Dot(fwd)
+		local pitchVel = rollPitchVel:Dot(rgt)
+		local dampingVec = fwd * (rollVel * rollDamping) + rgt * (pitchVel * pitchDamping)
+		torque = rightingVec * (I * sinTilt) - dampingVec * I
+	else
+		torque = dir * (scalarRighting * I * sinTilt) - rollPitchVel * (scalarDamping * I)
+		if capsized then
+			torque = dir * (rollRighting * I * sinTilt) - rollPitchVel * (scalarDamping * I)
+		end
+	end
 	local maxMag = capAccel * I
 	local mag = torque.Magnitude
 	if mag > maxMag and mag > 0 then
@@ -386,6 +470,8 @@ function ShipSailingController.new(ship, opts)
 	self._debugFolderCheck = 0
 	self._capsized = false
 	self._lastImpact = nil
+	self._keelScratch = {}
+	self._rudderScratch = {}
 
 	local inputDefaults = self.config.defaultInput()
 	self.input = {
@@ -604,44 +690,64 @@ function ShipSailingController:getStats()
 	return self.stats
 end
 
+local function toWindVector(v)
+	if v == nil then
+		return nil
+	end
+	local x, y, z
+	if type(v) == "table" then
+		x, y, z = v.X, v.Y, v.Z
+	else
+		local ok, vx, vy, vz = pcall(function()
+			return v.X, v.Y, v.Z
+		end)
+		if not ok then
+			return nil
+		end
+		x, y, z = vx, vy, vz
+	end
+	if type(x) ~= "number" then
+		return nil
+	end
+	if x ~= x or (type(y) == "number" and y ~= y) or (type(z) == "number" and z ~= z) then
+		return Vector3.zero
+	end
+	return Vector3.new(x, if type(y) == "number" then y else 0, if type(z) == "number" then z else 0)
+end
+
 function ShipSailingController:_resolveWind(ws)
-	local wind = nil
+	-- Supply-order: explicit getWind (may legitimately return zero) > existing
+	-- Workspace.GlobalWind (zero is preserved) > GlobalWind attribute > config
+	-- default only when no wind source exists at all.
 	if self.getWind ~= nil then
 		local ok, w = pcall(self.getWind)
 		if ok then
-			wind = w
+			local vec = toWindVector(w)
+			if vec ~= nil then
+				return vec
+			end
 		end
 	end
-	if wind == nil then
-		local okGw, gw = pcall(function()
-			return ws.GlobalWind
-		end)
-		if okGw and gw ~= nil and gw.Magnitude > 0.05 then
-			wind = gw
+	local okGw, gw = pcall(function()
+		return ws.GlobalWind
+	end)
+	if okGw and gw ~= nil then
+		local vec = toWindVector(gw)
+		if vec ~= nil then
+			return vec
 		end
 	end
-	if wind == nil then
-		local okAttr, attrWind = pcall(function()
-			return ws:GetAttribute("GlobalWind")
-		end)
-		if okAttr and attrWind ~= nil then
-			wind = attrWind
+	local okAttr, attrWind = pcall(function()
+		return ws:GetAttribute("GlobalWind")
+	end)
+	if okAttr and attrWind ~= nil then
+		local vec = toWindVector(attrWind)
+		if vec ~= nil then
+			return vec
 		end
 	end
-	if wind == nil then
-		local d = self.controls.SailDefaultWind
-		return Vector3.new(d.X or 22, d.Y or 0, d.Z or -10)
-	end
-	if typeof(wind) == "Vector3" then
-		if wind.X ~= wind.X or wind.Y ~= wind.Y or wind.Z ~= wind.Z then
-			return Vector3.zero
-		end
-		return wind
-	end
-	if type(wind) == "table" and type(wind.X) == "number" then
-		return Vector3.new(wind.X, wind.Y or 0, wind.Z or 0)
-	end
-	return Vector3.zero
+	local d = self.controls.SailDefaultWind
+	return Vector3.new(d.X or 22, d.Y or 0, d.Z or -10)
 end
 
 function ShipSailingController:_step(dt)
@@ -738,12 +844,16 @@ function ShipSailingController:_step(dt)
 		local stationTrim = math.clamp(tonumber(root:GetAttribute("StationSailTrim")) or 0, -1, 1)
 		local sailRefit = math.clamp(math.floor(tonumber(root:GetAttribute("Refit_SailLevel")) or 0), 0, 3)
 		local trimNorm = math.clamp((controls.SailDefaultTrim or 0.35) + smooth.sailTrim + stationTrim * 0.5 + sailRefit * 0.03, 0, 1)
-		local trimScale = controls.SailMinTrimScale + (1 - controls.SailMinTrimScale) * trimNorm
+		local reefLevel = math.clamp(tonumber(root:GetAttribute(controls.SailReefAttribute or "ReefLevel")) or 0, 0, 1)
+		if root:GetAttribute(controls.SailFurledAttribute or "SailFurled") == true then
+			reefLevel = 1
+		end
+		local trimScale = ShipSailingController.computeSailTrimScale(trimNorm, reefLevel, controls)
 		local forwardSpeed = vSail.X * forward.X + vSail.Z * forward.Z
 		local driveAccel, latAccel = ShipSailingController.computeSailAccel(
 			wind.X, wind.Y, wind.Z,
 			vSail.X, vSail.Y, vSail.Z,
-			forward, right, trimScale, controls, forwardSpeed
+			forward, right, trimScale, controls, forwardSpeed, mass
 		)
 		local accelVec = forward * driveAccel + right * latAccel
 
@@ -813,17 +923,42 @@ function ShipSailingController:_step(dt)
 	-- 3. Keel / rudder / stability ------------------------------------------------
 	local keelForceVec = Vector3.zero
 	local rudderForceVec = Vector3.zero
+	-- Local water-relative flow at the keel/rudder reference points. Each sample
+	-- uses the same raw shared server clock (never pre-scaled), with current as
+	-- the safe fallback when the sampler/wave set is unavailable.
+	-- Shared sample time note: buoyancy takes its own raw GetServerTimeNow() per
+	-- step; both are identical raw clock domains and timeScale is applied once in
+	-- WaterSurfaceSampler/OceanWaves. A shared per-step timestamp can be passed
+	-- in later without changing the sampler contract.
+	local sharedNow = nil
+	pcall(function()
+		sharedNow = ws:GetServerTimeNow()
+	end)
+	local function localWaterRelative(ref: BasePart, scratch: any): Vector3
+		local worldPos = ref.WorldPosition
+		local hullVel = root:GetVelocityAtPosition(worldPos)
+		if self.sampler ~= nil and type(self.sampler.sample) == "function" and sharedNow ~= nil then
+			local ok, sample = pcall(self.sampler.sample, worldPos, sharedNow, scratch)
+			if ok and type(sample) == "table" and sample.Valid ~= false then
+				local wv = sample.Velocity
+				if typeof(wv) == "Vector3" then
+					return hullVel - wv
+				end
+			end
+		end
+		return hullVel - current
+	end
 	if active then
 		local keelRef = self.keelRef
 		if keelRef ~= nil then
-			local vKeel = root:GetVelocityAtPosition(keelRef.WorldPosition) - current
+			local vKeel = localWaterRelative(keelRef, self._keelScratch)
 			local lat = vKeel.X * right.X + vKeel.Z * right.Z
 			local keelAccel = ShipSailingController.computeKeelAccel(lat, controls)
 			keelForceVec = right * (keelAccel * mass)
 		end
 		local rudderRef = self.rudderRef
 		if rudderRef ~= nil then
-			local vRudder = root:GetVelocityAtPosition(rudderRef.WorldPosition) - current
+			local vRudder = localWaterRelative(rudderRef, self._rudderScratch)
 			local u = vRudder.X * forward.X + vRudder.Z * forward.Z
 			local rudderAccel = ShipSailingController.computeRudderAccel(smooth.rudder, u, controls)
 			rudderForceVec = right * (rudderAccel * mass)
@@ -841,7 +976,7 @@ function ShipSailingController:_step(dt)
 	-- torque with the real rigid-body inertia of the mass-carrying ShipRoot
 	-- (mass is concentrated in the root; welded visuals are Massless). Roll has a
 	-- much smaller inertia than pitch, so a single scalar inertia whipsaws roll.
-	local alpha, capsizedNow = ShipSailingController.computeStabilityTorque(up, angVel, 1, self.stability)
+	local alpha, capsizedNow = ShipSailingController.computeStabilityTorque(up, angVel, 1, self.stability, nil, forward, right)
 	local torque = Vector3.zero
 	local inertiaX, inertiaY, inertiaZ = mass, mass, mass
 	local rootSize = root.Size

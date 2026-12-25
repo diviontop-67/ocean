@@ -137,6 +137,127 @@ end
 local LAYER_ORDER = { "LongSwell", "CrossSwell", "WindSea", "ShortChop", "MicroDetail" }
 local CLASS_INDEX = { small = 1, medium = 2, big = 3, huge = 4 }
 local STATE_TICK = 0.05
+-- Fallback headings when config.Spectrum.LayerBaseHeading is absent:
+-- local wind sea follows Workspace.GlobalWind (22, 0, -10); old swell keeps +Z.
+local DEFAULT_WIND_HEADING = math.atan2(-10, 22)
+local DEFAULT_SWELL_HEADING = math.pi * 0.5
+
+-- Local wind-generated layers follow a squall front; older swell stays put.
+-- Cross swell only leans slightly toward the new fetch.
+local WIND_SHIFT_LAYER_WEIGHT = {
+	LongSwell = 0.0,
+	CrossSwell = 0.12,
+	WindSea = 1.0,
+	ShortChop = 1.0,
+	MicroDetail = 1.0,
+}
+-- Matches StormWeatherDirector FrontTimeline fractions (warning end / wind-shift end).
+local FRONT_WARNING_END = 0.30
+local FRONT_WIND_SHIFT_END = 0.72
+
+local function wrapAngle(a)
+	a = (a + math.pi) % (2.0 * math.pi) - math.pi
+	return a
+end
+
+local function smoothstep01(x)
+	local t = math.clamp(x, 0, 1)
+	return t * t * (3 - 2 * t)
+end
+
+--- Phase compensation at fixed world reference pRef so rotating a component's
+-- direction never pops its crest/trough phase there:
+--   correction = k * (baseDir - currentDir) · pRef
+function StormWaveSet.phaseCompensation(wave, dirX, dirZ, refX, refZ)
+	local bx = wave.baseDirectionX or wave.directionX
+	local bz = wave.baseDirectionZ or wave.directionZ
+	local k = wave.wavenumber or 0
+	return k * ((bx - dirX) * (refX or 0) + (bz - dirZ) * (refZ or 0))
+end
+
+--- Apply a wind-direction blend to a wave set in place (pure math, no services).
+-- `blend` is 0..1 raw; this function applies smoothstep. `strength` (optional,
+-- default 1) scales the eased blend after smoothing so
+-- smoothstep(blend) * strength matches the FrontTimeline wind envelope.
+-- LongSwell keeps direction and phase; WindSea/ShortChop/MicroDetail rotate fully;
+-- CrossSwell rotates only ~12%. All components keep unit directions.
+function StormWaveSet.applyWindShift(waveSet, targetX, targetZ, blend, refX, refZ, strength)
+	local waves = waveSet._waves or {}
+	local tx, tz = tonumber(targetX) or 0, tonumber(targetZ) or 0
+	local tmag = math.sqrt(tx * tx + tz * tz)
+	if tmag < 1e-6 then
+		return 0
+	end
+	tx /= tmag
+	tz /= tmag
+	local alpha = smoothstep01(tonumber(blend) or 0)
+	if strength ~= nil then
+		alpha *= clamp(tonumber(strength) or 1, 0, 1)
+	end
+	local targetWindAngle = math.atan2(tz, tx)
+	waveSet._windShiftBlend = alpha
+	for i = 1, #waves do
+		local wave = waves[i]
+		local weight = WIND_SHIFT_LAYER_WEIGHT[wave.Layer or "LongSwell"] or 0
+		if wave.baseDirectionX == nil then
+			wave.baseDirectionX = wave.directionX
+			wave.baseDirectionZ = wave.directionZ
+			wave.baseDirectionAngle = wave.directionAngle
+		end
+		if weight > 0 and alpha > 0 then
+			local baseAngle = wave.baseDirectionAngle or wave.directionAngle
+			local targetAngle = targetWindAngle + (wave.directionOffset or 0)
+			local delta = wrapAngle(targetAngle - baseAngle)
+			local angle = baseAngle + delta * alpha * weight
+			local dx, dz = math.cos(angle), math.sin(angle)
+			wave.directionX = dx
+			wave.directionZ = dz
+			wave.directionAngle = angle
+			wave.phaseCorrection = StormWaveSet.phaseCompensation(wave, dx, dz, refX, refZ)
+		else
+			wave.directionX = wave.baseDirectionX or wave.directionX
+			wave.directionZ = wave.baseDirectionZ or wave.directionZ
+			wave.directionAngle = wave.baseDirectionAngle or wave.directionAngle
+			wave.phaseCorrection = 0
+		end
+	end
+	return alpha
+end
+
+--- Read replicated StormFront* attributes and update local wind-generated wave
+-- directions. Call on the shared state tick; reference point is world origin
+-- so server and every client reconstruct the identical phase field.
+function StormWaveSet.refreshWindShift(waveSet, refX, refZ)
+	local ok, active, progress, strength, dirX, dirZ, stage = pcall(function()
+		local ws = workspace
+		if ws == nil then
+			return false, 0, 0, 0, 0, 0, ""
+		end
+		return ws:GetAttribute("StormFrontActive") == true,
+			tonumber(ws:GetAttribute("StormFrontProgress")) or 0,
+			math.clamp(tonumber(ws:GetAttribute("StormFrontStrength")) or 1, 0, 1),
+			tonumber(ws:GetAttribute("StormFrontDirX")) or 0,
+			tonumber(ws:GetAttribute("StormFrontDirZ")) or -1,
+			tostring(ws:GetAttribute("StormFrontStage") or "")
+	end)
+	if not ok then
+		return 0
+	end
+	-- Arrival handoff marker: the front completes with Active=false,
+	-- Stage="Arrival", Progress=1 while DirX/DirZ retain the front heading.
+	-- Keep the rotated wind-sea/chop directions there; reset only on explicit
+	-- cancel (Stage="Idle" / no active front and no arrival marker).
+	local completeHandoff = active ~= true and stage == "Arrival" and progress >= 0.999
+	if active ~= true and not completeHandoff then
+		return StormWaveSet.applyWindShift(waveSet, 0, 1, 0, refX or 0, refZ or 0)
+	end
+	local raw = 1
+	if not completeHandoff then
+		local span = math.max(1e-4, FRONT_WIND_SHIFT_END - FRONT_WARNING_END)
+		raw = math.clamp((progress - FRONT_WARNING_END) / span, 0, 1)
+	end
+	return StormWaveSet.applyWindShift(waveSet, dirX, dirZ, raw, refX or 0, refZ or 0, strength)
+end
 
 local FALLBACK_BASELINE = {
 	LongSwell = 1.00,
@@ -341,7 +462,9 @@ local function constructSpectrum(waveSet, config, presetName)
 		return v
 	end
 
-	local windAngle = tonumber(config.WindDirection) or (math.pi * 0.5)
+	local windAngle = tonumber(config.WindDirection) or DEFAULT_WIND_HEADING
+	local swellAngle = tonumber(config.SwellDirection) or DEFAULT_SWELL_HEADING
+	local layerBaseHeading = spectrum.LayerBaseHeading or {}
 	local targetHs = math.max(tonumber(presetCfg.targetHs) or tonumber(spectrum.TargetHs) or 18.0, 0.01)
 	local timeScale = math.max(tonumber(presetCfg.timeScale) or tonumber(config.TimeScale) or 1.0, 0.05)
 	local peakWavelength = math.max(tonumber(spectrum.PeakWavelength) or 85.0, 1.0)
@@ -413,7 +536,11 @@ local function constructSpectrum(waveSet, config, presetName)
 		local k = TWO_PI / wavelength
 		local omega = math.sqrt(GRAVITY * k) -- == sqrt(g_m*k_m), 1 stud = 0.28 m
 		local offset = math.rad(tonumber(def.DirectionOffsetDeg) or 0.0)
-		local angle = windAngle + offset
+		local baseHeading = tonumber(layerBaseHeading[def.Layer])
+		if baseHeading == nil then
+			baseHeading = if def.Layer == "LongSwell" or def.Layer == "CrossSwell" then swellAngle else windAngle
+		end
+		local angle = baseHeading + offset
 		local dx, dz = math.cos(angle), math.sin(angle)
 		local baseAmp = math.max(tonumber(def.NominalAmplitude) or 1.0, 0.0) * scaleA
 		local cls = def.Class or "medium"
@@ -433,6 +560,10 @@ local function constructSpectrum(waveSet, config, presetName)
 			directionX = dx,
 			directionZ = dz,
 			directionAngle = angle,
+			baseDirectionX = dx,
+			baseDirectionZ = dz,
+			baseDirectionAngle = angle,
+			phaseCorrection = 0,
 			directionOffset = offset,
 			spreadS = 0,
 			phase = tonumber(def.Phase) or (i * 1.37),
@@ -510,6 +641,7 @@ local function constructSpectrum(waveSet, config, presetName)
 		end
 		waveSet._stateTick = tick
 		StormWaveSet.applySeaState(waveSet, state, t)
+		StormWaveSet.refreshWindShift(waveSet, 0, 0)
 		return waveSet._stateVersion or 0
 	end
 
@@ -529,6 +661,7 @@ local function constructSpectrum(waveSet, config, presetName)
 	end
 	waveSet._stateTick = math.floor(now / STATE_TICK)
 	StormWaveSet.applySeaState(waveSet, initialState, now)
+	StormWaveSet.refreshWindShift(waveSet, 0, 0)
 	return waveSet
 end
 

@@ -37,6 +37,26 @@
         "orm1024": "assets/models/woodenship/textures/woodenship_orm_1024.jpg"
       }
     },
+    "WoodenShip_A_Contrast": {
+      "assetId": 119361409953818,
+      "displayName": "TempestTide_WoodenShip_AContrast",
+      "assetType": "Model",
+      "state": "Active",
+      "moderationState": "Approved",
+      "meshId": 84314212082603,
+      "size": [19.615, 37.7802, 56.0],
+      "sourceGlb": "assets/models/woodenship/WoodenShip_A_Contrast.glb",
+      "importerSurfaceAppearance": {
+        "color": 134680416766367,
+        "normal": 107502560289755,
+        "roughness": 72657043825911,
+        "metalness": 112121238388963
+      },
+      "textureFiles": {
+        "basecolorContrast2048": "assets/models/woodenship/textures/woodenship_basecolor_2048_contrast.jpg"
+      },
+      "note": "Same normalized mesh as WoodenShip_A.glb with contrast-enhanced embedded basecolor; wired to Workspace.ShipVisualModel.Hull and ReplicatedStorage.MenuShipModel.Hull. Separate Image upload 117194370379758 is an unused backup (Model-embedded importer map 134680416766367 is used)."
+    },
     "FishRodHolder_A": {
       "assetId": 107033150780253,
       "displayName": "TempestTide_FishRodHolder_A",
@@ -101,17 +121,17 @@
   "titleFit": {
     "ModelName": "MenuShipModel",
     "Scale": 0.78,
-    "YawDegrees": 55.0,
-    "CenterLocal": [-31.0, 8.38, 23.0],
-    "TintColor": [255, 255, 255],
+    "YawDegrees": 155.0,
+    "CenterLocal": [-30.0, 8.38, 23.0],
+    "TintColor": [236, 234, 230],
     "warmLights": [
-      { "name": "ShipWarmStern", "color": [255, 226, 196], "brightness": 1.0, "range": 24 },
-      { "name": "ShipWarmDeck", "color": [255, 226, 196], "brightness": 0.7, "range": 18 }
+      { "name": "ShipWarmStern", "color": [255, 226, 196], "brightness": 0.55, "range": 20 },
+      { "name": "ShipWarmDeck", "color": [255, 226, 196], "brightness": 0.36, "range": 15 }
     ]
   },
   "gameplayWarmLights": [
-    { "name": "ShipWarmLightStern", "color": [255, 226, 196], "brightness": 1.05, "range": 24, "localPosition": [0, "DeckY + max(2.4, H*0.08)", "L*0.20"] },
-    { "name": "ShipWarmLightDeck", "color": [255, 226, 196], "brightness": 0.75, "range": 18, "localPosition": [0, "DeckY + max(2.8, H*0.10)", "-L*0.04"] }
+    { "name": "ShipWarmLightStern", "color": [255, 226, 196], "brightness": 0.78, "range": 22, "localPosition": [0, "DeckY + max(2.4, H*0.08)", "L*0.20"] },
+    { "name": "ShipWarmLightDeck", "color": [255, 226, 196], "brightness": 0.48, "range": 16, "localPosition": [0, "DeckY + max(2.8, H*0.10)", "-L*0.04"] }
   ],
   "rodPickup": {
     "module": "src/gameplay_client/FishingRodController.luau",

@@ -25,7 +25,7 @@ for spec in "$@"; do
   IFS='|' read -r key file name desc type <<< "$spec"
   asset_type="${type:-Image}"
   case "$asset_type" in
-    Image|Audio) ;;
+    Image|Audio|Model) ;;
     *) echo "BADTYPE|$key|$file|$asset_type" | tee -a "$OUT_FILE"; continue ;;
   esac
   if [ -f "$ROOT/$file" ]; then

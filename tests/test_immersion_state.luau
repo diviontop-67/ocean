@@ -200,3 +200,15 @@ print(string.format("test_immersion_state: %d passed, %d failed", passed, failed
 if failed > 0 then
 	error(string.format("%d immersion state checks failed", failed))
 end
+
+-- Appended: calibrated Extreme wind (with max gust) still clamps lens drift.
+local Director = require("../src/storm/StormWeatherDirector")
+local extremeWind = Director.Stages.Extreme.Wind * Director.WindTimeline.MaxGain
+local extremeProj = Lens.computeWindProjection(extremeWind, CFrame.new(0, 0, 0), Lens.Ambient.MaxWindDrift)
+check(extremeProj.Magnitude <= Lens.Ambient.MaxWindDrift + 1e-6, "extreme gust wind lens drift stays clamped")
+check(Lens.computeWindProjection(Director.Stages.FullStorm.Wind, CFrame.new(0, 0, 0), Lens.Ambient.MaxWindDrift).Magnitude > 0,
+	"calibrated FullStorm wind projects visible drift")
+if failed > 0 then
+	error(string.format("%d immersion state checks failed (append)", failed))
+end
+print(string.format("test_immersion_state append: OK (%d total assertions)", passed))

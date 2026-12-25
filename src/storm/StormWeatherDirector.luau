@@ -7,10 +7,20 @@
 	    are never written) with per-stage profiles and cancelable smooth transitions.
 	  * Native Terrain Clouds kept OFF (Enabled=false, Cover=0, Density=0): the
 	    storm sky is the plain gradient backdrop + sparse StormCloudDeck cards.
-	  * Workspace.GlobalWind as a smoothly blended vector (~Vector3(22, 0, -10) in
-	    FullStorm); StormWeather rain/mist/curtains follow its normalised direction.
+	  * Workspace.GlobalWind as a smoothly blended vector (~Vector3(53.7, 0, -24.4)
+	    in FullStorm, calibrated to master addendum 4.2 targets) multiplied by a
+	    bounded deterministic gust envelope (WindTimeline: 0.075 Hz slow +
+	    0.23 Hz medium, shared server-time phase). Rain/mist/curtains follow its
+	    normalised direction; StormWindGustFactor is published for QA.
 	  * Stage state machine (Lull / StormBuilding / FullStorm / Squall / EyeRelief /
-	    optional Extreme), optional rare squall escalation, rare storm visibility pockets.
+	    Extreme), optional rare squall escalation, rare storm visibility pockets.
+	  * Extreme rare set: sustained VeryHuge baseline with a bounded telegraphed
+	    long-swell escalation (Telegraph -> Hold -> Recovery) triggered on stage
+	    entry and repeated on a deterministic interval while Extreme holds. Drives
+	    SeaStateController.triggerRareSet() on server + mirrored clients (auto
+	    escalation stays globally disabled) and publishes Window/telegraph attrs.
+	  * Lull maps to the calm StormPreset (making "calm" reachable); EyeRelief
+	    stays "overcast" because it is a storm lull, not clear weather.
 	  * Synchronized squall-front prelude (Warning -> WindShift -> Arrival) before
 	    the existing FullStorm -> Squall transition, replicated through Workspace
 	    StormFront* attributes and reconstructed from server time on late join.
@@ -131,14 +141,34 @@ local CLOUD_PROFILES = {
 	Pocket = { Cover = 0.0, Density = 0.0, Color = rgb(112, 113, 112) },
 }
 
--- Wind vectors (studs/sec); all stages share the GlobalWind heading ~ (22, 0, -10).
+-- Wind vectors (studs/sec). Every stage preserves the canonical GlobalWind
+-- heading (22, 0, -10) and is scaled to the master addendum 4.2 starting
+-- targets once the deterministic gust envelope (mean ~0.87, peak ~1.02) is
+-- applied:
+--   Lull 20          -> mean ~17.4   (target 14-21)
+--   StormBuilding 41 -> mean ~35.7   (target 29-43)
+--   FullStorm 59     -> mean ~51.3   (target 46-61)
+--   Squall 80        -> mean ~69.6   (target 64-82 sustained)
+--   Extreme 100      -> gust peak ~102 (target 86-107)
+--   Eye 32           -> relief wind between Lull and StormBuilding
+local WIND_HEADING_X = 22
+local WIND_HEADING_Z = -10
+local WIND_HEADING_LEN = math.sqrt(WIND_HEADING_X * WIND_HEADING_X + WIND_HEADING_Z * WIND_HEADING_Z)
+local function windVector(magnitude: number): Vector3
+	return Vector3.new(
+		(WIND_HEADING_X / WIND_HEADING_LEN) * magnitude,
+		0,
+		(WIND_HEADING_Z / WIND_HEADING_LEN) * magnitude
+	)
+end
+
 local WIND_PROFILES = {
-	Lull = Vector3.new(10, 0, -4.55),
-	StormBuilding = Vector3.new(16, 0, -7.27),
-	FullStorm = Vector3.new(22, 0, -10),
-	Squall = Vector3.new(34, 0, -15.45),
-	Extreme = Vector3.new(40, 0, -18.18),
-	Eye = Vector3.new(14, 0, -6.36),
+	Lull = windVector(20),
+	StormBuilding = windVector(41),
+	FullStorm = windVector(59),
+	Squall = windVector(80),
+	Extreme = windVector(100),
+	Eye = windVector(32),
 }
 
 local STAGES = {
@@ -151,7 +181,8 @@ local STAGES = {
 		SeaState = "Rough",
 		RainIntensity = 0.45,
 		LightningMultiplier = 0.45,
-		StormPreset = "overcast",
+		-- P1-7: the calm preset is reachable through the Lull stage.
+		StormPreset = "calm",
 		FarVisibility = 1600,
 		TransitionDefault = 10,
 	},
@@ -208,7 +239,16 @@ local STAGES = {
 		Fog = FOG_PROFILES.Extreme,
 		Clouds = CLOUD_PROFILES.Extreme,
 		Wind = WIND_PROFILES.Extreme,
+		-- Master policy: sustained VeryHuge mean sea (recoverable), dramatic
+		-- signature comes from rare bounded long-swell sets / telegraphed gusts
+		-- rather than a permanently Phenomenal baseline.
 		SeaState = "VeryHuge",
+		ExtremePolicy = "VeryHugeSustained+RareSet",
+		RareSetTelegraphSeconds = 6,
+		RareSetHoldSeconds = 8,
+		RareSetRecoverySeconds = 14,
+		RareSetBoost = 0.42,
+		RareSetIntervalSeconds = 40, -- quiescent gap after Recovery before the next set
 		RainIntensity = 1.7,
 		LightningMultiplier = 1.7,
 		StormPreset = "storm",
@@ -224,6 +264,7 @@ local STAGES = {
 		SeaState = "VeryRough",
 		RainIntensity = 0.5,
 		LightningMultiplier = 0.5,
+		-- EyeRelief stays overcast: a storm lull with lingering long swell, never clear calm.
 		StormPreset = "overcast",
 		FarVisibility = 1300,
 		TransitionDefault = 8,
@@ -577,6 +618,166 @@ function EyeReliefTimeline.nextInterval(roll: number?, minSeconds: number?, maxS
 	return lo + (hi - lo) * t
 end
 
+-- ---------------------------------------------------------------------------
+-- Deterministic gust envelope (master addendum 4.2) + Extreme rare-set timeline
+-- Pure functions shared by server, clients and Lune tests.
+-- ---------------------------------------------------------------------------
+local WindTimeline = {}
+WindTimeline.SlowHz = 0.075
+WindTimeline.MediumHz = 0.23
+WindTimeline.DefaultSeedPhase = 0.37
+WindTimeline.MinGain = 0.65
+WindTimeline.MaxGain = 1.05
+WindTimeline.MeanGain = 0.87 -- 0.72 + 0.20*0.5 + 0.10*0.5
+
+function WindTimeline.gustFactor(serverTime: number?, seedPhase: number?): number
+	local t = tonumber(serverTime) or 0
+	if t ~= t or t == math.huge or t == -math.huge then
+		t = 0
+	end
+	local phase = tonumber(seedPhase) or WindTimeline.DefaultSeedPhase
+	if phase ~= phase then
+		phase = WindTimeline.DefaultSeedPhase
+	end
+	local slow = 0.5 + 0.5 * math.sin(t * WindTimeline.SlowHz + phase)
+	local medium = 0.5 + 0.5 * math.sin(t * WindTimeline.MediumHz + phase * 1.7)
+	return math.clamp(0.72 + 0.20 * slow + 0.10 * medium, WindTimeline.MinGain, WindTimeline.MaxGain)
+end
+
+function WindTimeline.apply(wind: any, serverTime: number?, seedPhase: number?): any
+	if wind == nil or type(wind.X) ~= "number" or type(wind.Z) ~= "number" then
+		return wind
+	end
+	local g = WindTimeline.gustFactor(serverTime, seedPhase)
+	local y = type(wind.Y) == "number" and wind.Y or 0
+	return Vector3.new(wind.X * g, y * g, wind.Z * g)
+end
+
+local RareSetTimeline = {}
+RareSetTimeline.Quantum = 0.05
+
+function RareSetTimeline.quantize(t: number?): number
+	local q = tonumber(t) or 0
+	if q ~= q or q == math.huge or q == -math.huge then
+		q = 0
+	end
+	return math.floor(q / RareSetTimeline.Quantum) * RareSetTimeline.Quantum
+end
+
+function RareSetTimeline.totalDuration(attack: number?, hold: number?, release: number?): number
+	return math.max(tonumber(attack) or 0, 0) + math.max(tonumber(hold) or 0, 0) + math.max(tonumber(release) or 0, 0)
+end
+
+-- elapsed < 0 -> Idle; [0, attack) Telegraph; [attack, attack+hold) Hold;
+-- [attack+hold, total) Recovery; >= total -> Idle.
+function RareSetTimeline.stageAt(now: number?, startTime: number?, attack: number?, hold: number?, release: number?): string
+	local startT = tonumber(startTime) or 0
+	local a = math.max(tonumber(attack) or 0, 0)
+	local h = math.max(tonumber(hold) or 0, 0)
+	local r = math.max(tonumber(release) or 0, 0)
+	local total = a + h + r
+	local elapsed = (tonumber(now) or 0) - startT
+	if total <= 1.0e-6 or elapsed < 0 or elapsed >= total then
+		return "Idle"
+	end
+	if elapsed < a then
+		return "Telegraph"
+	end
+	if elapsed < a + h then
+		return "Hold"
+	end
+	return "Recovery"
+end
+
+-- Same smoothstep envelope as SeaStateController.getEscalationAt: rises during
+-- Telegraph, holds at 1, eases out during Recovery, 0 outside the window.
+function RareSetTimeline.strengthAt(now: number?, startTime: number?, attack: number?, hold: number?, release: number?): number
+	local startT = tonumber(startTime) or 0
+	local a = math.max(tonumber(attack) or 0, 0)
+	local h = math.max(tonumber(hold) or 0, 0)
+	local r = math.max(tonumber(release) or 0, 0)
+	local total = a + h + r
+	local t = tonumber(now) or 0
+	if total <= 1.0e-6 or t < startT or t > startT + total then
+		return 0
+	end
+	local x = t - startT
+	if a > 1.0e-6 and x < a then
+		return smoothstep01(x / a)
+	end
+	if x <= a + h then
+		return 1
+	end
+	if r > 1.0e-6 then
+		return smoothstep01((startT + total - t) / r)
+	end
+	return 0
+end
+
+function RareSetTimeline.timeToPeak(now: number?, startTime: number?, attack: number?): number
+	local startT = tonumber(startTime) or 0
+	local a = math.max(tonumber(attack) or 0, 0)
+	return math.max(0, startT + a - (tonumber(now) or 0))
+end
+
+function RareSetTimeline.timeToEnd(now: number?, startTime: number?, attack: number?, hold: number?, release: number?): number
+	local startT = tonumber(startTime) or 0
+	return math.max(0, startT + RareSetTimeline.totalDuration(attack, hold, release) - (tonumber(now) or 0))
+end
+
+function RareSetTimeline.nextStartTime(startTime: number?, attack: number?, hold: number?, release: number?, interval: number?): number
+	local startT = tonumber(startTime) or 0
+	local gap = math.max(tonumber(interval) or 0, 0)
+	return startT + RareSetTimeline.totalDuration(attack, hold, release) + gap
+end
+
+function RareSetTimeline.shouldAutoStart(now: number?, nextStartTime: number?, active: boolean?, stageName: string?): boolean
+	if stageName ~= "Extreme" or active == true then
+		return false
+	end
+	local nextAt = tonumber(nextStartTime) or 0
+	return nextAt > 0 and (tonumber(now) or 0) >= nextAt
+end
+
+-- Full window snapshot mirrored into Workspace StormWeatherRareSetWindow and
+-- PoolDebug. Active/Stage/Strength are derived from shared server time so
+-- server and clients agree without per-frame remotes.
+function RareSetTimeline.windowSnapshot(
+	now: number?,
+	startTime: number?,
+	attack: number?,
+	hold: number?,
+	release: number?,
+	opts: any?
+): any
+	local o = if type(opts) == "table" then opts else {}
+	local startT = tonumber(startTime) or 0
+	local a = math.max(tonumber(attack) or 0, 0)
+	local h = math.max(tonumber(hold) or 0, 0)
+	local r = math.max(tonumber(release) or 0, 0)
+	local total = a + h + r
+	local t = tonumber(now) or 0
+	local stage = RareSetTimeline.stageAt(t, startT, a, h, r)
+	return {
+		Telegraph = a,
+		Hold = h,
+		Recovery = r,
+		Boost = tonumber(o.Boost) or 0.42,
+		StartTime = startT,
+		TelegraphEnd = if startT > 0 then startT + a else 0,
+		HoldEnd = if startT > 0 then startT + a + h else 0,
+		ReleaseEnd = if startT > 0 then startT + total else 0,
+		Active = stage ~= "Idle",
+		Stage = stage,
+		Strength = RareSetTimeline.strengthAt(t, startT, a, h, r),
+		TimeToPeak = if startT > 0 then RareSetTimeline.timeToPeak(t, startT, a) else 0,
+		TimeToEnd = if startT > 0 then RareSetTimeline.timeToEnd(t, startT, a, h, r) else 0,
+		Revision = tonumber(o.Revision) or 0,
+		Source = tostring(o.Source or "none"),
+		NextStartTime = tonumber(o.NextStartTime) or 0,
+	}
+end
+
 local function copyFogInto(out, src: any): ()
 	out.Density = src.Density
 	out.Haze = src.Haze
@@ -674,6 +875,7 @@ export type DirectorOptions = {
 	autoEvents: boolean?,
 	seed: number?,
 	menuGate: boolean?,
+	gustSeedPhase: number?,
 }
 
 export type VisibilityProfile = {
@@ -734,6 +936,11 @@ local function new(parent: Instance?, options: DirectorOptions?)
 	self._windNow = STAGES[DEFAULT_STAGE].Wind
 	self._windBlendStart = 0
 	self._windBlendDuration = 0
+	-- Shared deterministic gust envelope phase (same value on server and client).
+	self._windGustPhase = tonumber(opts.gustSeedPhase) or WindTimeline.DefaultSeedPhase
+	self._windGustFactor = 1.0
+	self._lastWindWritten = nil
+	self._lastWindWriteAt = 0
 
 	self._transitionStart = 0
 	self._transitionDuration = 0
@@ -793,6 +1000,21 @@ local function new(parent: Instance?, options: DirectorOptions?)
 	self._eyeReliefScaleApplied = nil
 	self._eyeReliefLastAttrsAt = 0
 	self._nextEyeReliefAt = 0
+
+	-- Extreme rare-set window (bounded long-swell escalation; VeryHuge baseline)
+	self._rareSet = {
+		Active = false,
+		Revision = 0,
+		StartTime = 0,
+		Attack = 0,
+		Hold = 0,
+		Release = 0,
+		Boost = tonumber(STAGES.Extreme.RareSetBoost) or 0.42,
+		NextStartTime = 0,
+		Source = "none",
+		Stage = "Idle",
+		LastAttrsAt = -math.huge,
+	}
 
 	-- lightning cloud pulse
 	self._cloudFlashActive = false
@@ -955,6 +1177,276 @@ function DirectorInstance:_applySeaState(name: string, duration: number): ()
 	end
 end
 
+-- ---------------------------------------------------------------------------
+-- Extreme rare set (bounded long-swell escalation on a VeryHuge baseline)
+-- ---------------------------------------------------------------------------
+
+function DirectorInstance:_canPublishRareSetAttrs(): boolean
+	return self.Role == "server" or not self._serverAuthoritative
+end
+
+function DirectorInstance:_rareSetBoost(): number
+	local r = self._rareSet
+	if r ~= nil then
+		local b = tonumber(r.Boost)
+		if b ~= nil then
+			return b
+		end
+	end
+	return tonumber(STAGES.Extreme.RareSetBoost) or 0.42
+end
+
+function DirectorInstance:_rareSetSnapshot(now: number?): any
+	local r = self._rareSet
+	local t = tonumber(now) or self:_now()
+	return RareSetTimeline.windowSnapshot(t, r.StartTime, r.Attack, r.Hold, r.Release, {
+		Revision = r.Revision or 0,
+		Source = r.Source or "none",
+		Boost = self:_rareSetBoost(),
+		NextStartTime = r.NextStartTime or 0,
+	})
+end
+
+function DirectorInstance:_publishRareSetAttrs(force: boolean): ()
+	if not self:_canPublishRareSetAttrs() then
+		return
+	end
+	local r = self._rareSet
+	local now = self:_now()
+	if not force and (now - (r.LastAttrsAt or -math.huge)) < 0.1 then
+		return
+	end
+	r.LastAttrsAt = now
+	local snap = self:_rareSetSnapshot(now)
+	Workspace:SetAttribute("StormWeatherRareSetRevision", snap.Revision)
+	Workspace:SetAttribute("StormWeatherRareSetActive", snap.Active)
+	Workspace:SetAttribute("StormWeatherRareSetStage", snap.Stage)
+	Workspace:SetAttribute("StormWeatherRareSetStrength", snap.Strength)
+	Workspace:SetAttribute("StormWeatherRareSetStartTime", snap.StartTime)
+	Workspace:SetAttribute("StormWeatherRareSetAttack", snap.Telegraph)
+	Workspace:SetAttribute("StormWeatherRareSetHold", snap.Hold)
+	Workspace:SetAttribute("StormWeatherRareSetRelease", snap.Recovery)
+	Workspace:SetAttribute("StormWeatherRareSetBoost", snap.Boost)
+	Workspace:SetAttribute("StormWeatherRareSetTelegraphEnd", snap.TelegraphEnd)
+	Workspace:SetAttribute("StormWeatherRareSetHoldEnd", snap.HoldEnd)
+	Workspace:SetAttribute("StormWeatherRareSetReleaseEnd", snap.ReleaseEnd)
+	Workspace:SetAttribute("StormWeatherRareSetTimeToPeak", snap.TimeToPeak)
+	Workspace:SetAttribute("StormWeatherRareSetTimeToEnd", snap.TimeToEnd)
+	Workspace:SetAttribute("StormWeatherRareSetNextStartTime", snap.NextStartTime)
+	Workspace:SetAttribute("StormWeatherRareSetSource", snap.Source)
+	local inExtreme = self._targetStage == "Extreme" and (snap.Revision or 0) > 0
+	Workspace:SetAttribute("StormWeatherRareSetWindow", if inExtreme then snap else nil)
+end
+
+function DirectorInstance:_triggerRareSet(startTime: number, source: string): ()
+	local def = STAGES.Extreme
+	local attack = math.max(tonumber(def.RareSetTelegraphSeconds) or 6, 0)
+	local hold = math.max(tonumber(def.RareSetHoldSeconds) or 8, 0)
+	local release = math.max(tonumber(def.RareSetRecoverySeconds) or 14, 0)
+	local boost = math.clamp(tonumber(def.RareSetBoost) or 0.42, 0, 0.85)
+	local startT = RareSetTimeline.quantize(startTime)
+	local r = self._rareSet
+	r.Revision = (r.Revision or 0) + 1
+	r.StartTime = startT
+	r.Attack = attack
+	r.Hold = hold
+	r.Release = release
+	r.Boost = boost
+	r.Source = source
+	r.NextStartTime = 0
+	r.Stage = RareSetTimeline.stageAt(self:_now(), startT, attack, hold, release)
+	r.Active = r.Stage ~= "Idle"
+	-- Global auto escalation stays disabled; drive one bounded manual set.
+	self:_callSeaMethod("setEscalationConfig", { Enabled = false, Boost = boost })
+	self:_callSeaMethod("triggerRareSet", { startTime = startT, attack = attack, hold = hold, release = release })
+	if self:_canPublishRareSetAttrs() then
+		self:_publishRareSetAttrs(true)
+	end
+	self:_publishDebug(true)
+end
+
+function DirectorInstance:_clearRareSet(reason: string?): ()
+	local r = self._rareSet
+	local had = (r.StartTime or 0) > 0 or r.Active == true or (r.NextStartTime or 0) > 0
+	r.Revision = (r.Revision or 0)
+	r.Active = false
+	r.StartTime = 0
+	r.Attack = 0
+	r.Hold = 0
+	r.Release = 0
+	r.Stage = "Idle"
+	r.Source = if type(reason) == "string" and reason ~= "" then "cleared:" .. reason else "none"
+	r.NextStartTime = 0
+	if self.Role == "server" or not self._serverAuthoritative then
+		self:_callSeaMethod("clearRareSet", nil)
+	end
+	if self:_canPublishRareSetAttrs() then
+		self:_publishRareSetAttrs(true)
+	end
+	self:_publishDebug(true)
+end
+
+function DirectorInstance:_serverPrepareStageRareSet(stageName: string, startTime: number): ()
+	if self.Role ~= "server" then
+		return
+	end
+	local r = self._rareSet
+	if stageName == "Extreme" then
+		local wasExtreme = self._stage == "Extreme"
+		if not wasExtreme or (r.StartTime or 0) <= 0 then
+			-- Entering Extreme: arm the first bounded rare set immediately
+			-- (Telegraph 6 s -> Hold 8 s -> Recovery 14 s, then VeryHuge baseline).
+			self:_triggerRareSet(startTime, if self._stage == nil then "initial" else "stage")
+		end
+	elseif self._stage == "Extreme" or (r.StartTime or 0) > 0 or r.Active == true then
+		self:_clearRareSet("stage")
+	else
+		-- Keep scalar QA attrs and Window consistent on non-Extreme stages.
+		r.Source = "none"
+		self:_publishRareSetAttrs(true)
+	end
+end
+
+function DirectorInstance:_advanceRareSet(now: number): ()
+	local canLocalDrive = self.Role == "server" or (self.Role == "client" and not self._serverAuthoritative)
+	if not canLocalDrive then
+		-- Server-authoritative client mirrors the set from replicated attrs/payload.
+		return
+	end
+	local r = self._rareSet
+	if self._targetStage ~= "Extreme" then
+		if (r.StartTime or 0) > 0 then
+			self:_clearRareSet("stage")
+		end
+		return
+	end
+	if (r.StartTime or 0) <= 0 then
+		return
+	end
+	local snap = self:_rareSetSnapshot(now)
+	local prevStage = r.Stage or "Idle"
+	r.Stage = snap.Stage
+	r.Active = snap.Active
+	if snap.Stage == "Idle" then
+		-- Recovery finished: escalation envelope is 0 (back to VeryHuge baseline).
+		-- Schedule the next bounded set deterministically while Extreme holds.
+		if self.AutoEvents ~= false and (r.NextStartTime or 0) <= 0 then
+			local def = STAGES.Extreme
+			local interval = tonumber(def.RareSetIntervalSeconds) or 40
+			r.NextStartTime = RareSetTimeline.nextStartTime(r.StartTime, r.Attack, r.Hold, r.Release, interval)
+			self:_publishRareSetAttrs(true)
+		end
+		if RareSetTimeline.shouldAutoStart(now, r.NextStartTime, false, self._targetStage) then
+			self:_triggerRareSet(now, "auto")
+			return
+		end
+	else
+		self:_publishRareSetAttrs(false)
+	end
+	if r.Stage ~= prevStage then
+		self:_publishRareSetAttrs(true)
+	end
+end
+
+function DirectorInstance:_applyRareSetSnapshot(snap: any): boolean
+	if type(snap) ~= "table" then
+		return false
+	end
+	if self.Role ~= "client" or not self._serverAuthoritative then
+		return false
+	end
+	local r = self._rareSet
+	local revision = tonumber(snap.Revision) or 0
+	local startT = tonumber(snap.StartTime) or 0
+	local attack = math.max(tonumber(snap.Telegraph) or tonumber(snap.Attack) or 0, 0)
+	local hold = math.max(tonumber(snap.Hold) or 0, 0)
+	local release = math.max(tonumber(snap.Recovery) or tonumber(snap.Release) or 0, 0)
+	local boost = math.clamp(tonumber(snap.Boost) or self:_rareSetBoost(), 0, 0.85)
+	local active = snap.Active == true
+	local changed = revision ~= (r.Revision or 0)
+		or startT ~= (r.StartTime or 0)
+		or attack ~= (r.Attack or 0)
+		or hold ~= (r.Hold or 0)
+		or release ~= (r.Release or 0)
+		or active ~= (r.Active == true)
+	r.Revision = revision
+	r.StartTime = startT
+	r.Attack = attack
+	r.Hold = hold
+	r.Release = release
+	r.Boost = boost
+	r.Source = tostring(snap.Source or "none")
+	r.NextStartTime = tonumber(snap.NextStartTime) or 0
+	r.Active = active
+	r.Stage = tostring(snap.Stage or "Idle")
+	-- Mirror the server's bounded manual set into this client's shared controller.
+	-- Auto escalation stays disabled here too so no other stage can fire a set.
+	self:_callSeaMethod("setEscalationConfig", { Enabled = false, Boost = boost })
+	if self._targetStage == "Extreme" and startT > 0 and revision > 0 and active then
+		self:_callSeaMethod("triggerRareSet", {
+			startTime = RareSetTimeline.quantize(startT),
+			attack = attack,
+			hold = hold,
+			release = release,
+		})
+	else
+		self:_callSeaMethod("clearRareSet", nil)
+	end
+	if changed then
+		self:_publishDebug(true)
+	end
+	return changed
+end
+
+function DirectorInstance:_syncRareSetFromAttributes(): ()
+	if self.Role ~= "client" or not self._serverAuthoritative then
+		return
+	end
+	local r = self._rareSet
+	if self._targetStage ~= "Extreme" then
+		if (r.StartTime or 0) > 0 or r.Active == true then
+			r.Revision = (r.Revision or 0)
+			r.Active = false
+			r.StartTime = 0
+			r.Attack = 0
+			r.Hold = 0
+			r.Release = 0
+			r.Stage = "Idle"
+			r.Source = "none"
+			r.NextStartTime = 0
+			self:_callSeaMethod("clearRareSet", nil)
+			self:_publishDebug(true)
+		end
+		return
+	end
+	local snap = {
+		Revision = tonumber(Workspace:GetAttribute("StormWeatherRareSetRevision")) or 0,
+		StartTime = tonumber(Workspace:GetAttribute("StormWeatherRareSetStartTime")) or 0,
+		Active = Workspace:GetAttribute("StormWeatherRareSetActive") == true,
+		Stage = Workspace:GetAttribute("StormWeatherRareSetStage"),
+		Source = Workspace:GetAttribute("StormWeatherRareSetSource"),
+		Telegraph = tonumber(Workspace:GetAttribute("StormWeatherRareSetAttack")) or 0,
+		Hold = tonumber(Workspace:GetAttribute("StormWeatherRareSetHold")) or 0,
+		Recovery = tonumber(Workspace:GetAttribute("StormWeatherRareSetRelease")) or 0,
+		Boost = tonumber(Workspace:GetAttribute("StormWeatherRareSetBoost")),
+		NextStartTime = tonumber(Workspace:GetAttribute("StormWeatherRareSetNextStartTime")) or 0,
+	}
+	local window = Workspace:GetAttribute("StormWeatherRareSetWindow")
+	if type(window) == "table" then
+		if snap.Telegraph <= 0 then snap.Telegraph = tonumber(window.Telegraph) or 0 end
+		if snap.Hold <= 0 then snap.Hold = tonumber(window.Hold) or 0 end
+		if snap.Recovery <= 0 then snap.Recovery = tonumber(window.Recovery) or 0 end
+		snap.Boost = snap.Boost or tonumber(window.Boost)
+		if snap.StartTime <= 0 then snap.StartTime = tonumber(window.StartTime) or 0 end
+		if snap.Revision <= 0 then snap.Revision = tonumber(window.Revision) or 0 end
+		if snap.NextStartTime <= 0 then snap.NextStartTime = tonumber(window.NextStartTime) or 0 end
+	end
+	if snap.Revision <= 0 and snap.StartTime <= 0 then
+		return
+	end
+	self:_applyRareSetSnapshot(snap)
+end
+
 function DirectorInstance:_ensureAtmosphere(): Atmosphere?
 	if self._atmosphere ~= nil and self._atmosphere.Parent ~= nil then
 		return self._atmosphere
@@ -1073,10 +1565,11 @@ function DirectorInstance:_applyVisuals(flashEnv: number): ()
 end
 
 function DirectorInstance:_outputWind(): Vector3
-	if self._front.Active then
-		return self._frontOutputWind or self._windNow
-	end
-	return self._windNow
+	local base = if self._front.Active then (self._frontOutputWind or self._windNow) else self._windNow
+	local now = self:_now()
+	local gain = WindTimeline.gustFactor(now, self._windGustPhase)
+	self._windGustFactor = gain
+	return Vector3.new(base.X * gain, base.Y * gain, base.Z * gain)
 end
 
 function DirectorInstance:_pushWindToStorm(): ()
@@ -1659,6 +2152,16 @@ function DirectorInstance:_beginTransition(stageName: string, duration: number?,
 	local seaName = if options ~= nil and type(options.SeaState) == "string" then options.SeaState else def.SeaState
 	self:_applySeaState(seaName, dur)
 	self:_applyStormStage(stageName, dur, immediate)
+	-- Client-local fallback (no server state): drive the Extreme rare set locally.
+	-- Server role arms it in _publishServerState; server-authoritative clients
+	-- mirror the replicated snapshot instead.
+	if self.Role ~= "server" and not self._serverAuthoritative then
+		if stageName == "Extreme" and prevStage ~= "Extreme" then
+			self:_triggerRareSet(tStart, if prevStage == nil then "initial" else "stage")
+		elseif stageName ~= "Extreme" and prevStage == "Extreme" then
+			self:_clearRareSet("stage")
+		end
+	end
 	self:_pushWindToStorm()
 	self:_publishDebug(true)
 end
@@ -1785,6 +2288,7 @@ function DirectorInstance:_publishDebug(force: boolean): ()
 	set("StormWindY", windOut.Y)
 	set("StormWindZ", windOut.Z)
 	set("StormWindSpeed", windOut.Magnitude)
+	set("StormWindGustFactor", self._windGustFactor or 1)
 	set("StormLightningFrequencyMultiplier", self._lightningMultiplier)
 	set("StormWeatherRainIntensity", self._rainIntensity)
 	set("StormWeatherVisibilityPocket", self._pocketAmount > 0.01)
@@ -1797,6 +2301,20 @@ function DirectorInstance:_publishDebug(force: boolean): ()
 	set("StormEyeReliefStage", self._eyeRelief.Stage or "Idle")
 	set("StormEyeReliefEnvelope", self._eyeRelief.Envelope or 0)
 	set("StormEyeReliefWindSeaScale", self._eyeRelief.Scale or 1)
+	local rareSnap = self:_rareSetSnapshot(now)
+	set("StormWeatherRareSetActive", rareSnap.Active)
+	set("StormWeatherRareSetStage", rareSnap.Stage)
+	set("StormWeatherRareSetStrength", rareSnap.Strength)
+	set("StormWeatherRareSetStartTime", rareSnap.StartTime)
+	set("StormWeatherRareSetTelegraph", rareSnap.Telegraph)
+	set("StormWeatherRareSetHold", rareSnap.Hold)
+	set("StormWeatherRareSetRecovery", rareSnap.Recovery)
+	set("StormWeatherRareSetTimeToPeak", rareSnap.TimeToPeak)
+	set("StormWeatherRareSetTimeToEnd", rareSnap.TimeToEnd)
+	set("StormWeatherRareSetNextStartTime", rareSnap.NextStartTime)
+	set("StormWeatherRareSetRevision", rareSnap.Revision)
+	set("StormWeatherRareSetSource", rareSnap.Source)
+	set("StormWeatherExtremePolicy", if self._targetStage == "Extreme" then (STAGES.Extreme.ExtremePolicy or "") else "")
 	set("StormWeatherDirectorRole", self.Role)
 	set("StormWeatherVisibilityProfile", string.format(
 		"%s | sea=%s | fog=%.2f/%.2f/start%d | clouds=%.2f/%.2f | far=%d",
@@ -1817,6 +2335,13 @@ function DirectorInstance:_publishDebug(force: boolean): ()
 	if cache._workspaceLightningMultiplier ~= mult then
 		cache._workspaceLightningMultiplier = mult
 		Workspace:SetAttribute("StormLightningFrequencyMultiplier", mult)
+	end
+	if self:_canPublishRareSetAttrs() then
+		local gust = self._windGustFactor or 1
+		if cache._workspaceGustFactor ~= gust then
+			cache._workspaceGustFactor = gust
+			Workspace:SetAttribute("StormWindGustFactor", gust)
+		end
 	end
 end
 
@@ -1843,6 +2368,10 @@ function DirectorInstance:_publishServerState(stageName: string, duration: numbe
 	if def == nil then
 		return
 	end
+	self._targetStage = stageName
+	-- Entering/leaving Extreme arms/clears the bounded rare set and publishes
+	-- StormWeatherRareSetWindow (Telegraph/Hold/Recovery + runtime window).
+	self:_serverPrepareStageRareSet(stageName, startTime)
 	self._stateVersion += 1
 	local version = self._stateVersion
 	local seaName = if extra ~= nil and type(extra.SeaState) == "string" then extra.SeaState else def.SeaState
@@ -1857,6 +2386,7 @@ function DirectorInstance:_publishServerState(stageName: string, duration: numbe
 		Wind = def.Wind,
 		Version = version,
 		Kind = if extra ~= nil and type(extra.Kind) == "string" then extra.Kind else "",
+		RareSet = self:_rareSetSnapshot(self:_now()),
 	}
 	Workspace:SetAttribute("StormWeatherStage", stageName)
 	Workspace:SetAttribute("StormWeatherSeaState", seaName)
@@ -1864,6 +2394,7 @@ function DirectorInstance:_publishServerState(stageName: string, duration: numbe
 	Workspace:SetAttribute("StormWeatherStateDuration", duration)
 	Workspace:SetAttribute("StormWeatherLightningMultiplier", def.LightningMultiplier)
 	Workspace:SetAttribute("StormWeatherStateVersion", version)
+	Workspace:SetAttribute("StormWeatherExtremePolicy", if stageName == "Extreme" then (def.ExtremePolicy or "VeryHugeSustained+RareSet") else "")
 	-- Existing StormLightningServer scheduler remains authoritative; steer its
 	-- frequency through the preset attribute it already listens to (calm 42-95s,
 	-- overcast 14-34s, storm 3-8.5s). The finer Stage.LightningMultiplier is
@@ -1946,14 +2477,14 @@ function DirectorInstance:_serverStep(dt: number): ()
 	local now = self:_now()
 	local changed = self:_advanceVisuals(now)
 	local windOut = self:_outputWind()
-	if changed then
+	-- Gust envelope changes continuously: publish at a slow 10 Hz cadence (plus
+	-- immediately on stage/front changes). Deterministic from shared server time.
+	if (changed or self._lastWindWritten == nil or (now - (self._lastWindWriteAt or 0)) >= 0.1)
+		and self._lastWindWritten ~= windOut then
 		Workspace.GlobalWind = windOut
+		self._lastWindWritten = windOut
+		self._lastWindWriteAt = now
 	end
-	if self._windBlendDuration == 0 and self._lastWindWritten ~= windOut then
-		-- Initial write / exact target sync.
-		Workspace.GlobalWind = windOut
-	end
-	self._lastWindWritten = windOut
 
 	-- Optional rare squall every several minutes while in FullStorm.
 	-- The front prelude runs first and commits the existing Squall transition.
@@ -1993,6 +2524,7 @@ function DirectorInstance:_serverStep(dt: number): ()
 		end
 	end
 	self:_advanceEyeRelief(now)
+	self:_advanceRareSet(now)
 	if self._targetStage == "Squall" and self._squallHoldUntil > 0 and now >= self._squallHoldUntil then
 		local back = if STAGES[self._stageBeforeSquall] ~= nil and self._stageBeforeSquall ~= "Squall" then self._stageBeforeSquall else "FullStorm"
 		self._squallHoldUntil = 0
@@ -2032,6 +2564,7 @@ function DirectorInstance:_syncFromAttributes(): boolean
 	self:_syncFrontFromAttributes(true)
 	self:_beginTransition(stageName, duration, startTime, { SeaState = self._seaState })
 	self:_syncEyeReliefFromAttributes(true)
+	self:_syncRareSetFromAttributes()
 	return true
 end
 
@@ -2065,6 +2598,11 @@ function DirectorInstance:_handleReplicatedPayload(payload: any): ()
 	self:_syncFrontFromAttributes(true)
 	self:_beginTransition(stageName, duration, startTime, { SeaState = self._seaState })
 	self:_syncEyeReliefFromAttributes(true)
+	if type(payload.RareSet) == "table" then
+		self:_applyRareSetSnapshot(payload.RareSet)
+	else
+		self:_syncRareSetFromAttributes()
+	end
 	if payload.Kind == "SquallEnd" then
 		self._squallHoldUntil = 0
 	elseif stageName == "Squall" then
@@ -2138,6 +2676,7 @@ function DirectorInstance:_clientStep(dt: number): ()
 		end
 	end
 	self:_advanceEyeRelief(now)
+	self:_advanceRareSet(now)
 
 	-- Storm visibility pockets (client-local visual overlay, FullStorm only).
 	local pocket = self:_readPocketAmount(now, dt)
@@ -2153,8 +2692,17 @@ function DirectorInstance:_clientStep(dt: number): ()
 	if changed then
 		self:_applyVisuals(flashEnv)
 	end
-	if changed then
-		Workspace.GlobalWind = self:_outputWind()
+	-- Deterministic gust envelope from shared server time. Only the client-local
+	-- fallback writes Workspace.GlobalWind; when a server director is authoritative
+	-- its replicated GlobalWind is the single source of truth (no double-apply).
+	local windOut = self:_outputWind()
+	if self.Role ~= "client" or not self._serverAuthoritative then
+		if (changed or self._lastWindWritten == nil or (now - (self._lastWindWriteAt or 0)) >= 0.1)
+			and self._lastWindWritten ~= windOut then
+			Workspace.GlobalWind = windOut
+			self._lastWindWritten = windOut
+			self._lastWindWriteAt = now
+		end
 	end
 	self:_pushWindToStorm()
 	self:_publishDebug(false)
@@ -2196,6 +2744,15 @@ function DirectorInstance:_startClient(now: number): ()
 			self:_syncEyeReliefFromAttributes(false)
 		end))
 	end
+	for _, attr in ipairs({
+		"StormWeatherRareSetRevision",
+		"StormWeatherRareSetActive",
+		"StormWeatherExtremePolicy",
+	}) do
+		table.insert(self._connections, Workspace:GetAttributeChangedSignal(attr):Connect(function()
+			self:_syncRareSetFromAttributes()
+		end))
+	end
 	-- Wait for authoritative state if present; else local fallback.
 	local synced = self:_syncFromAttributes()
 	if not synced then
@@ -2210,11 +2767,21 @@ function DirectorInstance:_startClient(now: number): ()
 		-- Late join: reconstruct any active prelude / calm from replicated attrs.
 		self:_syncFrontFromAttributes(true)
 		self:_syncEyeReliefFromAttributes(true)
+		self:_syncRareSetFromAttributes()
 	end
 	-- If menu gate is active, visuals are applied as soon as it releases.
 	if not self:_isMenuBlocked() then
 		self:_applyVisuals(0)
-		Workspace.GlobalWind = self:_outputWind()
+		if self.Role ~= "client" or not self._serverAuthoritative then
+			local w = self:_outputWind()
+			Workspace.GlobalWind = w
+			self._lastWindWritten = w
+			self._lastWindWriteAt = now
+		else
+			-- Server-authoritative client: server-replicated GlobalWind stays the
+			-- single source of truth; only mirror the deterministic gust factor.
+			self:_outputWind()
+		end
 		self._visualsApplied = true
 		self._windApplied = true
 	end
@@ -2233,6 +2800,9 @@ function DirectorInstance:_startServer(now: number): ()
 	local def = STAGES[startStage]
 	self._stateVersion = 0
 	self._serverAuthoritative = true
+	-- Only the Extreme stage may drive rare long-swell sets; keep SeaStateController's
+	-- built-in auto schedule off globally.
+	self:_callSeaMethod("setEscalationConfig", { Enabled = false })
 	self._pocketActive = false
 	self._nextPocketAt = now + self._rng:NextNumber(75, 165)
 	self._stage = nil
@@ -2272,7 +2842,10 @@ function DirectorInstance:_startServer(now: number): ()
 			end
 		end))
 	end
-	Workspace.GlobalWind = self:_outputWind()
+	local initialWind = self:_outputWind()
+	Workspace.GlobalWind = initialWind
+	self._lastWindWritten = initialWind
+	self._lastWindWriteAt = now
 end
 
 function DirectorInstance:_captureGlobalWind(): ()
@@ -2331,6 +2904,14 @@ function DirectorInstance:stop(): ()
 		self:_stopEyeRelief("Stop")
 	end
 	self:_clearWindSeaScale()
+	if self._rareSet.Active or (self._rareSet.StartTime or 0) > 0 then
+		self:_callSeaMethod("clearRareSet", nil)
+		self._rareSet.Active = false
+		self._rareSet.StartTime = 0
+		self._rareSet.Stage = "Idle"
+		self._rareSet.NextStartTime = 0
+		self._rareSet.Source = "none"
+	end
 	if self.Role == "client" then
 		if self._atmosphereCreated and self._atmosphere ~= nil then
 			self._atmosphere:Destroy()
@@ -2582,5 +3163,7 @@ StormWeatherDirector.Stages = STAGES
 StormWeatherDirector.DefaultStage = DEFAULT_STAGE
 StormWeatherDirector.FrontTimeline = FrontTimeline
 StormWeatherDirector.EyeReliefTimeline = EyeReliefTimeline
+StormWeatherDirector.WindTimeline = WindTimeline
+StormWeatherDirector.RareSetTimeline = RareSetTimeline
 
 return StormWeatherDirector

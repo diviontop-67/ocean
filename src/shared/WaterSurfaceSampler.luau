@@ -74,6 +74,10 @@ local state = {
 	transitionLength = DEFAULT_TRANSITION_LENGTH,
 	meanWaterLevel = DEFAULT_MEAN_WATER_LEVEL,
 	currentVelocity = ZERO,
+	-- Optional finite tunnel corridor mask. nil = legacy infinite half-space cave.
+	corridorHalfWidth = nil,
+	corridorOuterHalfWidth = nil,
+	corridorLength = nil,
 }
 
 local blendOceanScratch = {}
@@ -171,6 +175,17 @@ function WaterSurfaceSampler.configure(options)
 	if options.currentVelocity ~= nil then
 		state.currentVelocity = options.currentVelocity
 	end
+	if type(options.corridorHalfWidth) == "number" then
+		state.corridorHalfWidth = math.max(options.corridorHalfWidth, 0)
+		if type(options.corridorOuterHalfWidth) == "number" then
+			state.corridorOuterHalfWidth = math.max(options.corridorOuterHalfWidth, state.corridorHalfWidth + 1e-3)
+		else
+			state.corridorOuterHalfWidth = state.corridorHalfWidth + 18
+		end
+		state.corridorLength = if type(options.corridorLength) == "number"
+			then math.max(options.corridorLength, 1)
+			else 220
+	end
 	state.configured = true
 	return state.waveSet
 end
@@ -185,16 +200,45 @@ function WaterSurfaceSampler.reset()
 	state.transitionLength = DEFAULT_TRANSITION_LENGTH
 	state.meanWaterLevel = DEFAULT_MEAN_WATER_LEVEL
 	state.currentVelocity = ZERO
+	state.corridorHalfWidth = nil
+	state.corridorOuterHalfWidth = nil
+	state.corridorLength = nil
 end
 
 -- Pure shared transition function (same formula used by the renderer).
-function WaterSurfaceSampler.computeRegionBlend(worldPos, gatePosition, gateLook, transitionLength)
+-- Without corridor args this is the legacy half-space (everything behind the
+-- portal is cave). With a finite corridor (width around the tunnel axis and
+-- length behind the portal), only the tunnel interior is still water; the open
+-- ocean to the sides and behind the tunnel stays live waves.
+function WaterSurfaceSampler.computeRegionBlend(worldPos, gatePosition, gateLook, transitionLength, corridorHalfWidth, corridorOuterHalfWidth, corridorLength)
 	local dx = worldPos.X - gatePosition.X
 	local dy = worldPos.Y - gatePosition.Y
 	local dz = worldPos.Z - gatePosition.Z
-	local distance = dx * gateLook.X + dy * gateLook.Y + dz * gateLook.Z
+	local along = dx * gateLook.X + dy * gateLook.Y + dz * gateLook.Z
 	local span = math.max(if type(transitionLength) == "number" then transitionLength else DEFAULT_TRANSITION_LENGTH, 1.0e-4)
-	return smooth01(distance / span)
+	local oceanAlong = smooth01(along / span)
+	if type(corridorHalfWidth) ~= "number" then
+		return oceanAlong
+	end
+	local inner = math.max(corridorHalfWidth, 0)
+	local outer = math.max(if type(corridorOuterHalfWidth) == "number" then corridorOuterHalfWidth else inner + 18, inner + 1e-3)
+	local depth = math.max(if type(corridorLength) == "number" then corridorLength else 220, 1)
+	-- Lateral distance from the tunnel longitudinal axis (perpendicular to gate look in XZ).
+	local rx, rz = -gateLook.Z, gateLook.X
+	local rmag = math.sqrt(rx * rx + rz * rz)
+	if rmag > 1e-6 then
+		rx /= rmag
+		rz /= rmag
+	else
+		rx, rz = 1, 0
+	end
+	local lateral = math.abs(dx * rx + dz * rz)
+	local outsideLateral = smooth01((lateral - inner) / (outer - inner))
+	local caveLong = if along <= 0
+		then (if along >= -depth then 1 else 0)
+		else (1 - oceanAlong)
+	local caveMask = (1 - outsideLateral) * caveLong
+	return clamp01(1 - caveMask)
 end
 
 function WaterSurfaceSampler.signedDistance(worldPos)
@@ -204,10 +248,15 @@ function WaterSurfaceSampler.signedDistance(worldPos)
 end
 
 function WaterSurfaceSampler.getRegionBlend(worldPos)
-	local gp = state.gatePosition
-	local gl = state.gateLook
-	local distance = (worldPos.X - gp.X) * gl.X + (worldPos.Y - gp.Y) * gl.Y + (worldPos.Z - gp.Z) * gl.Z
-	return smooth01(distance / state.transitionLength)
+	return WaterSurfaceSampler.computeRegionBlend(
+		worldPos,
+		state.gatePosition,
+		state.gateLook,
+		state.transitionLength,
+		state.corridorHalfWidth,
+		state.corridorOuterHalfWidth,
+		state.corridorLength
+	)
 end
 
 WaterSurfaceSampler.getOceanBlend = WaterSurfaceSampler.getRegionBlend
@@ -388,6 +437,9 @@ function WaterSurfaceSampler.getConfig()
 		transitionLength = state.transitionLength,
 		meanWaterLevel = state.meanWaterLevel,
 		currentVelocity = state.currentVelocity,
+		corridorHalfWidth = state.corridorHalfWidth,
+		corridorOuterHalfWidth = state.corridorOuterHalfWidth,
+		corridorLength = state.corridorLength,
 	}
 end
 

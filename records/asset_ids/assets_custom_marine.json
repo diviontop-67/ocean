@@ -1,0 +1,1534 @@
+{
+  "generator": "tools/process_custom_marine_assets.py",
+  "generatedUtc": "2026-12-24T22:06:41Z",
+  "status": "pending_upload",
+  "note": "Runtime-optimized custom marine assets derived from root source GLBs (sources untouched). assetId null until parent uploads the GLBs via Studio MCP and fills ids here and in assets/models/underwater/asset_manifest.json. FishingRod_Basic_A hero reuses the already-uploaded Model id 81466539814810 from records/asset_ids/_asset_ids_woodenship.json; its LOD1 and the other five hero GLBs remain pending.",
+  "manifest": "assets/models/underwater/asset_manifest.json",
+  "uploadManifest": "assets/models/underwater/custom_marine_upload_manifest.json",
+  "texturesDir": "assets/models/underwater/textures/custom",
+  "sources": {
+    "fishing rod.glb": {
+      "bytes": 7480776,
+      "sha256": "dda7c5cf9d8da889241dce4bbe0554dc9db08da20eb92976544c1b2820613d0a"
+    },
+    "longbass.glb": {
+      "bytes": 4386128,
+      "sha256": "aebc1f5b2e49b1864da8368d352b0546bfba75bed95af3c597b633a4d63123fd"
+    },
+    "largemouthbass.glb": {
+      "bytes": 5104360,
+      "sha256": "236de177a2a2f0c69765d2800690ceff3562359bc5a1e32390693731655655bb"
+    },
+    "koifish.glb": {
+      "bytes": 2108104,
+      "sha256": "33654d8aa968995e9857d4e7788aeed9973b719d49bc5fc2fc8cb5becf4cf441"
+    },
+    "realisticfish1.glb": {
+      "bytes": 7195852,
+      "sha256": "3fe429e04edcd899ccb6fcaca05b990f7815509ab7ebee751f0a6e6ea33ae3f6"
+    },
+    "coralreef.glb": {
+      "bytes": 6893772,
+      "sha256": "b484120e2c5cd6639f0df908854aa5333e6ff1311f7655c3f7806f039d0f3274"
+    }
+  },
+  "assets": {
+    "FishingRod_Basic_A": {
+      "logicalKey": "FishingRod_Basic_A",
+      "category": "equipment",
+      "variant": "A",
+      "ids": {
+        "itemId": "fishing_rod_basic"
+      },
+      "source": {
+        "file": "fishing rod.glb",
+        "path": "fishing rod.glb",
+        "bytes": 7480776,
+        "sha256": "dda7c5cf9d8da889241dce4bbe0554dc9db08da20eb92976544c1b2820613d0a",
+        "untouched": true
+      },
+      "pivot": "grip",
+      "front": "-Z",
+      "up": "+Y",
+      "hero": {
+        "file": "assets/models/underwater/equipment/FishingRod_Basic_A.glb",
+        "triangles": 5000,
+        "vertices": 7820,
+        "dimensionsStuds": {
+          "x": 1.405,
+          "y": 4.594,
+          "z": 6.565
+        },
+        "glbBytes": 2974116,
+        "sha256": "99b51c13ed881f42d816dc93dadddc1c944529aa4afc522ebfce955456e4cf98"
+      },
+      "lods": {
+        "FishingRod_Basic_A": {
+          "lod": 0,
+          "file": "assets/models/underwater/equipment/FishingRod_Basic_A.glb",
+          "triangles": 5000,
+          "vertices": 7820,
+          "bboxStuds": {
+            "min": [
+              -0.5631,
+              -1.4305,
+              -5.3953
+            ],
+            "max": [
+              0.8417,
+              3.1634,
+              1.17
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.405,
+            "y": 4.594,
+            "z": 6.565
+          },
+          "glbBytes": 2974116,
+          "sha256": "99b51c13ed881f42d816dc93dadddc1c944529aa4afc522ebfce955456e4cf98",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fishingrod_basic_a_albedo.jpg",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 201584,
+              "sourceImage": "fishing_rod_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fishingrod_basic_a_normal.png",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 1449787,
+              "sourceImage": "fishing_rod_normal.jpg"
+            },
+            "orm": {
+              "path": "assets/models/underwater/textures/custom/fishingrod_basic_a_orm.png",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 1040722,
+              "sourceImage": "fishing_rod_rm.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fishingrod_basic_a_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 1449787
+            },
+            {
+              "name": "fishingrod_basic_a_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 201584
+            },
+            {
+              "name": "fishingrod_basic_a_orm",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 1040722
+            }
+          ],
+          "material": {
+            "name": "fishingrod_basic",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": true,
+            "roughnessFactor": 1.0,
+            "metallicFactor": 1.0
+          },
+          "assetId": 81466539814810,
+          "uploadStatus": "uploaded"
+        },
+        "FishingRod_Basic_A_LOD1": {
+          "lod": 1,
+          "file": "assets/models/underwater/equipment/FishingRod_Basic_A_LOD1.glb",
+          "triangles": 2000,
+          "vertices": 2892,
+          "bboxStuds": {
+            "min": [
+              -0.5475,
+              -1.39,
+              -5.3953
+            ],
+            "max": [
+              0.8689,
+              3.1503,
+              1.151
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.416,
+            "y": 4.54,
+            "z": 6.546
+          },
+          "glbBytes": 604300,
+          "sha256": "931fd9347b26a8ac20beb9087d62adb5410ce4a3ea29d5bed43ed69e5dbc3006",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fishingrod_basic_a_lod1_albedo.jpg",
+              "size": [
+                512,
+                512
+              ],
+              "bytes": 71898,
+              "sourceImage": "fishing_rod_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fishingrod_basic_a_lod1_normal.png",
+              "size": [
+                512,
+                512
+              ],
+              "bytes": 426179,
+              "sourceImage": "fishing_rod_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fishingrod_basic_a_lod1_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 512,
+              "height": 512,
+              "bytes": 426179
+            },
+            {
+              "name": "fishingrod_basic_a_lod1_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 512,
+              "height": 512,
+              "bytes": 71898
+            }
+          ],
+          "material": {
+            "name": "fishingrod_basic",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.8799999952316284,
+            "metallicFactor": 0.05000000074505806
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        }
+      },
+      "assetId": 81466539814810,
+      "assetIds": {
+        "FishingRod_Basic_A": 81466539814810,
+        "FishingRod_Basic_A_LOD1": null
+      },
+      "uploadStatus": "uploaded",
+      "assetType": "Model",
+      "existingUpload": {
+        "assetId": 81466539814810,
+        "displayName": "TempestTide_FishingRod_Basic_A",
+        "recordName": "FishingRod_Basic_A",
+        "record": "records/asset_ids/_asset_ids_woodenship.json",
+        "note": "Hero GLB was already uploaded as a Roblox Model; keep this id instead of re-uploading. LOD1 remains pending."
+      },
+      "modelMeshId": 98060867844302,
+      "modelMeshIdNote": "Importer-generated MeshPart id inside the uploaded Model; kept separate from the Model assetId.",
+      "gripMetadata": {
+        "pivot": "grip",
+        "gripAnchorLocal": [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "gripAnchorNormalized": {
+          "x": 0.4008,
+          "y": 0.3114,
+          "z": 0.8218
+        },
+        "gripFractionFromButt": 0.18,
+        "buttAnchorLocal": [
+          0.0029,
+          -1.1547,
+          1.0955
+        ],
+        "buttAnchorNormalized": {
+          "x": 0.4029,
+          "y": 0.06,
+          "z": 0.9887
+        },
+        "tipAnchorLocal": [
+          0.0242,
+          2.9893,
+          -5.1561
+        ],
+        "tipAnchorNormalized": {
+          "x": 0.4181,
+          "y": 0.9621,
+          "z": 0.0364
+        },
+        "rodLengthStuds": 6.5,
+        "forwardAxis": "-Z",
+        "upAxis": "+Y",
+        "holdNotes": "Origin is the hand grip (grip wrap, 18% from butt). Butt sits at +Z behind the hand, rod arcs forward/up toward -Z, tip anchor is the rod tip above the hanging line/hook."
+      }
+    },
+    "Fish_LongBass_A": {
+      "logicalKey": "Fish_LongBass_A",
+      "category": "fauna",
+      "variant": "A",
+      "ids": {
+        "speciesId": "longbass"
+      },
+      "source": {
+        "file": "longbass.glb",
+        "path": "longbass.glb",
+        "bytes": 4386128,
+        "sha256": "aebc1f5b2e49b1864da8368d352b0546bfba75bed95af3c597b633a4d63123fd",
+        "untouched": true
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "hero": {
+        "file": "assets/models/underwater/fauna/Fish_LongBass_A.glb",
+        "triangles": 3600,
+        "vertices": 4938,
+        "dimensionsStuds": {
+          "x": 1.143,
+          "y": 2.549,
+          "z": 4.499
+        },
+        "glbBytes": 2104384,
+        "sha256": "e5707b84325d097f8df2c113c9db4d2fb7ca682974d922c100115a6a0c6d99af"
+      },
+      "lods": {
+        "Fish_LongBass_A": {
+          "lod": 0,
+          "file": "assets/models/underwater/fauna/Fish_LongBass_A.glb",
+          "triangles": 3600,
+          "vertices": 4938,
+          "bboxStuds": {
+            "min": [
+              -0.5772,
+              -1.2729,
+              -2.2493
+            ],
+            "max": [
+              0.5654,
+              1.2765,
+              2.25
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.143,
+            "y": 2.549,
+            "z": 4.499
+          },
+          "glbBytes": 2104384,
+          "sha256": "e5707b84325d097f8df2c113c9db4d2fb7ca682974d922c100115a6a0c6d99af",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fish_longbass_a_albedo.jpg",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 186219,
+              "sourceImage": "bass_fish_3d_model_Clone1_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fish_longbass_a_normal.png",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 1736933,
+              "sourceImage": "bass_fish_3d_model_Clone1_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fish_longbass_a_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 1736933
+            },
+            {
+              "name": "fish_longbass_a_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 186219
+            }
+          ],
+          "material": {
+            "name": "fish_longbass",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.6499999761581421,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        },
+        "Fish_LongBass_A_LOD1": {
+          "lod": 1,
+          "file": "assets/models/underwater/fauna/Fish_LongBass_A_LOD1.glb",
+          "triangles": 1000,
+          "vertices": 1422,
+          "bboxStuds": {
+            "min": [
+              -0.5805,
+              -1.2512,
+              -2.0809
+            ],
+            "max": [
+              0.5724,
+              1.2651,
+              2.2465
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.153,
+            "y": 2.516,
+            "z": 4.327
+          },
+          "glbBytes": 626584,
+          "sha256": "2dea8bdf9dfb678e980261b8beee69e9189e50b68a25b5846c789d715f999a91",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fish_longbass_a_lod1_albedo.jpg",
+              "size": [
+                512,
+                512
+              ],
+              "bytes": 68915,
+              "sourceImage": "bass_fish_3d_model_Clone1_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fish_longbass_a_lod1_normal.png",
+              "size": [
+                512,
+                512
+              ],
+              "bytes": 504526,
+              "sourceImage": "bass_fish_3d_model_Clone1_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fish_longbass_a_lod1_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 512,
+              "height": 512,
+              "bytes": 504526
+            },
+            {
+              "name": "fish_longbass_a_lod1_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 512,
+              "height": 512,
+              "bytes": 68915
+            }
+          ],
+          "material": {
+            "name": "fish_longbass",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.6499999761581421,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        },
+        "Fish_LongBass_A_LOD2": {
+          "lod": 2,
+          "file": "assets/models/underwater/fauna/Fish_LongBass_A_LOD2.glb",
+          "triangles": 260,
+          "vertices": 528,
+          "bboxStuds": {
+            "min": [
+              -0.5983,
+              -1.2414,
+              -1.7048
+            ],
+            "max": [
+              0.6344,
+              1.2318,
+              2.1561
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.233,
+            "y": 2.473,
+            "z": 3.861
+          },
+          "glbBytes": 184776,
+          "sha256": "7046680af79307ebeca36bc14aee468318a1ce2d9bea43af1d9b3c4d435246a8",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fish_longbass_a_lod2_albedo.jpg",
+              "size": [
+                256,
+                256
+              ],
+              "bytes": 23651,
+              "sourceImage": "bass_fish_3d_model_Clone1_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fish_longbass_a_lod2_normal.png",
+              "size": [
+                256,
+                256
+              ],
+              "bytes": 141036,
+              "sourceImage": "bass_fish_3d_model_Clone1_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fish_longbass_a_lod2_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 256,
+              "height": 256,
+              "bytes": 141036
+            },
+            {
+              "name": "fish_longbass_a_lod2_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 256,
+              "height": 256,
+              "bytes": 23651
+            }
+          ],
+          "material": {
+            "name": "fish_longbass",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.6499999761581421,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        }
+      },
+      "assetId": null,
+      "assetIds": {
+        "Fish_LongBass_A": null,
+        "Fish_LongBass_A_LOD1": null,
+        "Fish_LongBass_A_LOD2": null
+      },
+      "uploadStatus": "pending",
+      "recommendedStudLength": 4.5
+    },
+    "Fish_LargemouthBass_A": {
+      "logicalKey": "Fish_LargemouthBass_A",
+      "category": "fauna",
+      "variant": "A",
+      "ids": {
+        "speciesId": "largemouthbass"
+      },
+      "source": {
+        "file": "largemouthbass.glb",
+        "path": "largemouthbass.glb",
+        "bytes": 5104360,
+        "sha256": "236de177a2a2f0c69765d2800690ceff3562359bc5a1e32390693731655655bb",
+        "untouched": true
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "hero": {
+        "file": "assets/models/underwater/fauna/Fish_LargemouthBass_A.glb",
+        "triangles": 4200,
+        "vertices": 5881,
+        "dimensionsStuds": {
+          "x": 1.678,
+          "y": 2.106,
+          "z": 4.204
+        },
+        "glbBytes": 2253636,
+        "sha256": "28c5145fe366bddf02f0afad2d2226cba2a7c8c0e8d5ca3f2b0dcd87c839995c"
+      },
+      "lods": {
+        "Fish_LargemouthBass_A": {
+          "lod": 0,
+          "file": "assets/models/underwater/fauna/Fish_LargemouthBass_A.glb",
+          "triangles": 4200,
+          "vertices": 5881,
+          "bboxStuds": {
+            "min": [
+              -0.8406,
+              -1.0541,
+              -2.1
+            ],
+            "max": [
+              0.837,
+              1.0522,
+              2.1044
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.678,
+            "y": 2.106,
+            "z": 4.204
+          },
+          "glbBytes": 2253636,
+          "sha256": "28c5145fe366bddf02f0afad2d2226cba2a7c8c0e8d5ca3f2b0dcd87c839995c",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fish_largemouthbass_a_albedo.jpg",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 217544,
+              "sourceImage": "largemouth_bass_3d_model_Clone1_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fish_largemouthbass_a_normal.png",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 1821038,
+              "sourceImage": "largemouth_bass_3d_model_Clone1_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fish_largemouthbass_a_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 1821038
+            },
+            {
+              "name": "fish_largemouthbass_a_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 217544
+            }
+          ],
+          "material": {
+            "name": "fish_largemouthbass",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.6499999761581421,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        },
+        "Fish_LargemouthBass_A_LOD1": {
+          "lod": 1,
+          "file": "assets/models/underwater/fauna/Fish_LargemouthBass_A_LOD1.glb",
+          "triangles": 1100,
+          "vertices": 1656,
+          "bboxStuds": {
+            "min": [
+              -0.836,
+              -1.0473,
+              -1.899
+            ],
+            "max": [
+              0.8269,
+              1.0522,
+              2.0908
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.663,
+            "y": 2.099,
+            "z": 3.99
+          },
+          "glbBytes": 662208,
+          "sha256": "557cfcb7e389de65b36712cd30eb28642f1b05e5430e782591f933b57250d906",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fish_largemouthbass_a_lod1_albedo.jpg",
+              "size": [
+                512,
+                512
+              ],
+              "bytes": 76168,
+              "sourceImage": "largemouth_bass_3d_model_Clone1_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fish_largemouthbass_a_lod1_normal.png",
+              "size": [
+                512,
+                512
+              ],
+              "bytes": 524775,
+              "sourceImage": "largemouth_bass_3d_model_Clone1_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fish_largemouthbass_a_lod1_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 512,
+              "height": 512,
+              "bytes": 524775
+            },
+            {
+              "name": "fish_largemouthbass_a_lod1_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 512,
+              "height": 512,
+              "bytes": 76168
+            }
+          ],
+          "material": {
+            "name": "fish_largemouthbass",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.6499999761581421,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        },
+        "Fish_LargemouthBass_A_LOD2": {
+          "lod": 2,
+          "file": "assets/models/underwater/fauna/Fish_LargemouthBass_A_LOD2.glb",
+          "triangles": 279,
+          "vertices": 595,
+          "bboxStuds": {
+            "min": [
+              -0.8088,
+              -0.9652,
+              -1.7938
+            ],
+            "max": [
+              0.7989,
+              1.0522,
+              2.084
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.608,
+            "y": 2.017,
+            "z": 3.878
+          },
+          "glbBytes": 193188,
+          "sha256": "4107686d8bbbcd01963a6dbfb1aa5ec8c7e6523f776df768fc3b02a55431f1ca",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fish_largemouthbass_a_lod2_albedo.jpg",
+              "size": [
+                256,
+                256
+              ],
+              "bytes": 25556,
+              "sourceImage": "largemouth_bass_3d_model_Clone1_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fish_largemouthbass_a_lod2_normal.png",
+              "size": [
+                256,
+                256
+              ],
+              "bytes": 145251,
+              "sourceImage": "largemouth_bass_3d_model_Clone1_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fish_largemouthbass_a_lod2_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 256,
+              "height": 256,
+              "bytes": 145251
+            },
+            {
+              "name": "fish_largemouthbass_a_lod2_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 256,
+              "height": 256,
+              "bytes": 25556
+            }
+          ],
+          "material": {
+            "name": "fish_largemouthbass",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.6499999761581421,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        }
+      },
+      "assetId": null,
+      "assetIds": {
+        "Fish_LargemouthBass_A": null,
+        "Fish_LargemouthBass_A_LOD1": null,
+        "Fish_LargemouthBass_A_LOD2": null
+      },
+      "uploadStatus": "pending",
+      "recommendedStudLength": 4.2
+    },
+    "Fish_Koi_A": {
+      "logicalKey": "Fish_Koi_A",
+      "category": "fauna",
+      "variant": "A",
+      "ids": {
+        "speciesId": "koi"
+      },
+      "source": {
+        "file": "koifish.glb",
+        "path": "koifish.glb",
+        "bytes": 2108104,
+        "sha256": "33654d8aa968995e9857d4e7788aeed9973b719d49bc5fc2fc8cb5becf4cf441",
+        "untouched": true
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "hero": {
+        "file": "assets/models/underwater/fauna/Fish_Koi_A.glb",
+        "triangles": 3400,
+        "vertices": 6312,
+        "dimensionsStuds": {
+          "x": 1.969,
+          "y": 3.881,
+          "z": 3.004
+        },
+        "glbBytes": 1923892,
+        "sha256": "b9f96ccdb0c350222175591c0de7622b18fb2c4fddd9039dd0849ab8d0ab0f5a"
+      },
+      "lods": {
+        "Fish_Koi_A": {
+          "lod": 0,
+          "file": "assets/models/underwater/fauna/Fish_Koi_A.glb",
+          "triangles": 3400,
+          "vertices": 6312,
+          "bboxStuds": {
+            "min": [
+              -0.9799,
+              -1.9404,
+              -1.5
+            ],
+            "max": [
+              0.9889,
+              1.9404,
+              1.5042
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.969,
+            "y": 3.881,
+            "z": 3.004
+          },
+          "glbBytes": 1923892,
+          "sha256": "b9f96ccdb0c350222175591c0de7622b18fb2c4fddd9039dd0849ab8d0ab0f5a",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fish_koi_a_albedo.jpg",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 168415,
+              "sourceImage": "koi_fish_3d_model_Clone1_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fish_koi_a_normal.png",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 1531504,
+              "sourceImage": "koi_fish_3d_model_Clone1_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fish_koi_a_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 1531504
+            },
+            {
+              "name": "fish_koi_a_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 168415
+            }
+          ],
+          "material": {
+            "name": "fish_koi",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.6000000238418579,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        },
+        "Fish_Koi_A_LOD1": {
+          "lod": 1,
+          "file": "assets/models/underwater/fauna/Fish_Koi_A_LOD1.glb",
+          "triangles": 1000,
+          "vertices": 1971,
+          "bboxStuds": {
+            "min": [
+              -1.1143,
+              -1.9086,
+              -1.5284
+            ],
+            "max": [
+              0.9868,
+              1.9404,
+              1.5042
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 2.101,
+            "y": 3.849,
+            "z": 3.033
+          },
+          "glbBytes": 577864,
+          "sha256": "61c7388869b75b52ce7e23fd97b82f1c7adbd59d367ee707a56b5de57a25c39c",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fish_koi_a_lod1_albedo.jpg",
+              "size": [
+                512,
+                512
+              ],
+              "bytes": 61428,
+              "sourceImage": "koi_fish_3d_model_Clone1_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fish_koi_a_lod1_normal.png",
+              "size": [
+                512,
+                512
+              ],
+              "bytes": 445745,
+              "sourceImage": "koi_fish_3d_model_Clone1_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fish_koi_a_lod1_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 512,
+              "height": 512,
+              "bytes": 445745
+            },
+            {
+              "name": "fish_koi_a_lod1_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 512,
+              "height": 512,
+              "bytes": 61428
+            }
+          ],
+          "material": {
+            "name": "fish_koi",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.6000000238418579,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        },
+        "Fish_Koi_A_LOD2": {
+          "lod": 2,
+          "file": "assets/models/underwater/fauna/Fish_Koi_A_LOD2.glb",
+          "triangles": 240,
+          "vertices": 524,
+          "bboxStuds": {
+            "min": [
+              -1.0158,
+              -1.9086,
+              -1.4472
+            ],
+            "max": [
+              0.9515,
+              2.0938,
+              1.4356
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.967,
+            "y": 4.002,
+            "z": 2.883
+          },
+          "glbBytes": 170792,
+          "sha256": "a4bbc21e91267446ceab6c93f95f6185fe6dfd752b867cf66a4781e02478a92d",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fish_koi_a_lod2_albedo.jpg",
+              "size": [
+                256,
+                256
+              ],
+              "bytes": 22409,
+              "sourceImage": "koi_fish_3d_model_Clone1_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fish_koi_a_lod2_normal.png",
+              "size": [
+                256,
+                256
+              ],
+              "bytes": 128563,
+              "sourceImage": "koi_fish_3d_model_Clone1_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fish_koi_a_lod2_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 256,
+              "height": 256,
+              "bytes": 128563
+            },
+            {
+              "name": "fish_koi_a_lod2_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 256,
+              "height": 256,
+              "bytes": 22409
+            }
+          ],
+          "material": {
+            "name": "fish_koi",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.6000000238418579,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        }
+      },
+      "assetId": null,
+      "assetIds": {
+        "Fish_Koi_A": null,
+        "Fish_Koi_A_LOD1": null,
+        "Fish_Koi_A_LOD2": null
+      },
+      "uploadStatus": "pending",
+      "recommendedStudLength": 3.0
+    },
+    "Fish_ReefFish_A": {
+      "logicalKey": "Fish_ReefFish_A",
+      "category": "fauna",
+      "variant": "A",
+      "ids": {
+        "speciesId": "reef_fish"
+      },
+      "source": {
+        "file": "realisticfish1.glb",
+        "path": "realisticfish1.glb",
+        "bytes": 7195852,
+        "sha256": "3fe429e04edcd899ccb6fcaca05b990f7815509ab7ebee751f0a6e6ea33ae3f6",
+        "untouched": true
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "hero": {
+        "file": "assets/models/underwater/fauna/Fish_ReefFish_A.glb",
+        "triangles": 4200,
+        "vertices": 7459,
+        "dimensionsStuds": {
+          "x": 1.28,
+          "y": 0.747,
+          "z": 2.613
+        },
+        "glbBytes": 2576804,
+        "sha256": "83d6040fcbdef6c4707d150afaeaa8c6f8d579fa77b9ac597874ea639e593205"
+      },
+      "lods": {
+        "Fish_ReefFish_A": {
+          "lod": 0,
+          "file": "assets/models/underwater/fauna/Fish_ReefFish_A.glb",
+          "triangles": 4200,
+          "vertices": 7459,
+          "bboxStuds": {
+            "min": [
+              -0.641,
+              -0.3742,
+              -1.3072
+            ],
+            "max": [
+              0.639,
+              0.3728,
+              1.3061
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.28,
+            "y": 0.747,
+            "z": 2.613
+          },
+          "glbBytes": 2576804,
+          "sha256": "83d6040fcbdef6c4707d150afaeaa8c6f8d579fa77b9ac597874ea639e593205",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fish_reeffish_a_albedo.jpg",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 431282,
+              "sourceImage": "realisticfish1_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fish_reeffish_a_normal.png",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 1182722,
+              "sourceImage": "realisticfish1_normal.jpg"
+            },
+            "orm": {
+              "path": "assets/models/underwater/textures/custom/fish_reeffish_a_orm.png",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 697145,
+              "sourceImage": "realisticfish1_rm.png"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fish_reeffish_a_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 1182722
+            },
+            {
+              "name": "fish_reeffish_a_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 431282
+            },
+            {
+              "name": "fish_reeffish_a_orm",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 697145
+            }
+          ],
+          "material": {
+            "name": "fish_reeffish",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": true,
+            "roughnessFactor": 1.0,
+            "metallicFactor": 1.0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        },
+        "Fish_ReefFish_A_LOD1": {
+          "lod": 1,
+          "file": "assets/models/underwater/fauna/Fish_ReefFish_A_LOD1.glb",
+          "triangles": 1100,
+          "vertices": 2145,
+          "bboxStuds": {
+            "min": [
+              -0.6452,
+              -0.3736,
+              -1.2969
+            ],
+            "max": [
+              0.6354,
+              0.3679,
+              1.2966
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.281,
+            "y": 0.741,
+            "z": 2.593
+          },
+          "glbBytes": 570948,
+          "sha256": "0ac0df9876e3868a83df5be2609d949f6b0970e6e58c943ac76ce6ce356c818d",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fish_reeffish_a_lod1_albedo.jpg",
+              "size": [
+                512,
+                512
+              ],
+              "bytes": 140970,
+              "sourceImage": "realisticfish1_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fish_reeffish_a_lod1_normal.png",
+              "size": [
+                512,
+                512
+              ],
+              "bytes": 353091,
+              "sourceImage": "realisticfish1_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fish_reeffish_a_lod1_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 512,
+              "height": 512,
+              "bytes": 353091
+            },
+            {
+              "name": "fish_reeffish_a_lod1_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 512,
+              "height": 512,
+              "bytes": 140970
+            }
+          ],
+          "material": {
+            "name": "fish_reeffish",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.20000000298023224,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        },
+        "Fish_ReefFish_A_LOD2": {
+          "lod": 2,
+          "file": "assets/models/underwater/fauna/Fish_ReefFish_A_LOD2.glb",
+          "triangles": 300,
+          "vertices": 718,
+          "bboxStuds": {
+            "min": [
+              -0.6488,
+              -0.3644,
+              -1.2872
+            ],
+            "max": [
+              0.6354,
+              0.3383,
+              1.2856
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 1.284,
+            "y": 0.703,
+            "z": 2.573
+          },
+          "glbBytes": 169656,
+          "sha256": "2daff9944ee94f1d34bd80ab7deb068e180635aaa66a6d7fe40809544f435003",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/fish_reeffish_a_lod2_albedo.jpg",
+              "size": [
+                256,
+                256
+              ],
+              "bytes": 42140,
+              "sourceImage": "realisticfish1_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/fish_reeffish_a_lod2_normal.png",
+              "size": [
+                256,
+                256
+              ],
+              "bytes": 101106,
+              "sourceImage": "realisticfish1_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "fish_reeffish_a_lod2_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 256,
+              "height": 256,
+              "bytes": 101106
+            },
+            {
+              "name": "fish_reeffish_a_lod2_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 256,
+              "height": 256,
+              "bytes": 42140
+            }
+          ],
+          "material": {
+            "name": "fish_reeffish",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.20000000298023224,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        }
+      },
+      "assetId": null,
+      "assetIds": {
+        "Fish_ReefFish_A": null,
+        "Fish_ReefFish_A_LOD1": null,
+        "Fish_ReefFish_A_LOD2": null
+      },
+      "uploadStatus": "pending",
+      "recommendedStudLength": 2.6
+    },
+    "Coral_ReefCluster_A": {
+      "logicalKey": "Coral_ReefCluster_A",
+      "category": "coral",
+      "variant": "A",
+      "ids": {
+        "clusterId": "coral_reef"
+      },
+      "source": {
+        "file": "coralreef.glb",
+        "path": "coralreef.glb",
+        "bytes": 6893772,
+        "sha256": "b484120e2c5cd6639f0df908854aa5333e6ff1311f7655c3f7806f039d0f3274",
+        "untouched": true
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "hero": {
+        "file": "assets/models/underwater/coral/Coral_ReefCluster_A.glb",
+        "triangles": 5200,
+        "vertices": 9766,
+        "dimensionsStuds": {
+          "x": 14.404,
+          "y": 16.16,
+          "z": 12.38
+        },
+        "glbBytes": 2498292,
+        "sha256": "9680a855316e5cd600574fa6646e5830f86735de0f880f54bc28116d08d553ae"
+      },
+      "lods": {
+        "Coral_ReefCluster_A": {
+          "lod": 0,
+          "file": "assets/models/underwater/coral/Coral_ReefCluster_A.glb",
+          "triangles": 5200,
+          "vertices": 9766,
+          "bboxStuds": {
+            "min": [
+              -7.2039,
+              -0.1598,
+              -6.2926
+            ],
+            "max": [
+              7.2006,
+              16,
+              6.0872
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 14.404,
+            "y": 16.16,
+            "z": 12.38
+          },
+          "glbBytes": 2498292,
+          "sha256": "9680a855316e5cd600574fa6646e5830f86735de0f880f54bc28116d08d553ae",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/coral_reefcluster_a_albedo.jpg",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 376292,
+              "sourceImage": "coralreef_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/coral_reefcluster_a_normal.png",
+              "size": [
+                1024,
+                1024
+              ],
+              "bytes": 1776650,
+              "sourceImage": "coralreef_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "coral_reefcluster_a_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 1776650
+            },
+            {
+              "name": "coral_reefcluster_a_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 1024,
+              "height": 1024,
+              "bytes": 376292
+            }
+          ],
+          "material": {
+            "name": "coral_reefcluster",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.8500000238418579,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        },
+        "Coral_ReefCluster_A_LOD1": {
+          "lod": 1,
+          "file": "assets/models/underwater/coral/Coral_ReefCluster_A_LOD1.glb",
+          "triangles": 1600,
+          "vertices": 3181,
+          "bboxStuds": {
+            "min": [
+              -7.2039,
+              -0.0933,
+              -6.0928
+            ],
+            "max": [
+              7.2006,
+              15.5617,
+              6.0254
+            ]
+          },
+          "dimensionsStuds": {
+            "x": 14.404,
+            "y": 15.655,
+            "z": 12.118
+          },
+          "glbBytes": 742112,
+          "sha256": "58e8871c4c41902931065c697fcf5b068f2525a721ed0dabab9338e46face531",
+          "textures": {
+            "albedo": {
+              "path": "assets/models/underwater/textures/custom/coral_reefcluster_a_lod1_albedo.jpg",
+              "size": [
+                512,
+                512
+              ],
+              "bytes": 115200,
+              "sourceImage": "coralreef_basecolor.jpg"
+            },
+            "normal": {
+              "path": "assets/models/underwater/textures/custom/coral_reefcluster_a_lod1_normal.png",
+              "size": [
+                512,
+                512
+              ],
+              "bytes": 513860,
+              "sourceImage": "coralreef_normal.jpg"
+            }
+          },
+          "embeddedTextures": [
+            {
+              "name": "coral_reefcluster_a_lod1_normal",
+              "mimeType": "image/png",
+              "embedded": true,
+              "width": 512,
+              "height": 512,
+              "bytes": 513860
+            },
+            {
+              "name": "coral_reefcluster_a_lod1_albedo",
+              "mimeType": "image/jpeg",
+              "embedded": true,
+              "width": 512,
+              "height": 512,
+              "bytes": 115200
+            }
+          ],
+          "material": {
+            "name": "coral_reefcluster",
+            "baseColorTexture": true,
+            "normalTexture": true,
+            "metallicRoughnessTexture": false,
+            "roughnessFactor": 0.8500000238418579,
+            "metallicFactor": 0
+          },
+          "assetId": null,
+          "uploadStatus": "pending"
+        }
+      },
+      "assetId": null,
+      "assetIds": {
+        "Coral_ReefCluster_A": null,
+        "Coral_ReefCluster_A_LOD1": null
+      },
+      "uploadStatus": "pending",
+      "recommendedStudHeight": 16.0
+    }
+  },
+  "assetIds": {
+    "FishingRod_Basic_A": 81466539814810,
+    "Fish_LongBass_A": null,
+    "Fish_LargemouthBass_A": null,
+    "Fish_Koi_A": null,
+    "Fish_ReefFish_A": null,
+    "Coral_ReefCluster_A": null
+  },
+  "pendingAssetCount": 5,
+  "uploadedAssetCount": 1
+}

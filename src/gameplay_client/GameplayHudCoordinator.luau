@@ -90,11 +90,12 @@ function Coordinator:getState()
 		PingWheel = self.active.PingWheel == true,
 		Debrief = self.active.Debrief == true,
 		CookingPanel = self.active.CookingPanel == true,
+		ShipSystemsPanel = self.active.ShipSystemsPanel == true,
 		Readiness = self.active.Readiness == true,
-		CompactShipHud = self.active.FishingMinigame == true or self.active.Fishing == true or self.active.Creel == true or self.active.RefitPanel == true or self.active.Chart == true or self.active.Debrief == true or self.active.CookingPanel == true,
-		HideIdleHint = self.active.FishingMinigame == true or self.active.Fishing == true or self.active.Creel == true or self.active.CatchCard == true or self.active.Chart == true or self.active.RefitPanel == true or self.active.Debrief == true or self.active.CookingPanel == true,
-		ModalOpen = self.active.RefitPanel == true or self.active.Chart == true or self.active.Debrief == true or self.active.PingWheel == true or self.active.CookingPanel == true,
-		OverlayMask = self.active.FishingMinigame == true or self.active.Fishing == true or self.active.Creel == true or self.active.CatchCard == true or self.active.CriticalWarning == true or self.active.RefitPanel == true or self.active.Chart == true or self.active.PingWheel == true or self.active.Debrief == true or self.active.CookingPanel == true,
+		CompactShipHud = self.active.FishingMinigame == true or self.active.Fishing == true or self.active.Creel == true or self.active.RefitPanel == true or self.active.Chart == true or self.active.Debrief == true or self.active.CookingPanel == true or self.active.ShipSystemsPanel == true,
+		HideIdleHint = self.active.FishingMinigame == true or self.active.Fishing == true or self.active.Creel == true or self.active.CatchCard == true or self.active.Chart == true or self.active.RefitPanel == true or self.active.Debrief == true or self.active.CookingPanel == true or self.active.ShipSystemsPanel == true,
+		ModalOpen = self.active.RefitPanel == true or self.active.Chart == true or self.active.Debrief == true or self.active.PingWheel == true or self.active.CookingPanel == true or self.active.ShipSystemsPanel == true,
+		OverlayMask = self.active.FishingMinigame == true or self.active.Fishing == true or self.active.Creel == true or self.active.CatchCard == true or self.active.CriticalWarning == true or self.active.RefitPanel == true or self.active.Chart == true or self.active.PingWheel == true or self.active.Debrief == true or self.active.CookingPanel == true or self.active.ShipSystemsPanel == true,
 	}
 	return naming
 end

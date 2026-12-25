@@ -14,7 +14,8 @@ never covers the bow or horizon:
   * Anchor / stop hint + state / control hints
 
 Mobile (touch-only) collapses to compass + speed and adds a dark-wood / brass
-touch helm cluster (vertical throttle, rudder left/right, sail trim, brake).
+touch helm cluster (rudder left/right, sail trim, brake, plus vertical throttle
+only when Controls.AuxMotorEnabled is true).
 The cluster is built as separate ScreenGui controls; isCameraTouchAllowed(pos)
 reserves the bottom region and control rects so camera drags never steer.
 
@@ -70,6 +71,15 @@ local DEFAULT_HEEL_DANGER = 28
 local DEFAULT_HEEL_RED_OFFSET = 18
 
 local STATE_HINTS = {
+	CaveIdle = "A/D rudder · Q/E sails · Space brake",
+	TransitStarted = "Entering the waterfall…",
+	BowEntersWaterfall = "Hold on!",
+	HullInsideCurtain = "Inside the curtain…",
+	SternClearsWaterfall = "Stern cleared!",
+	WorldReveal = "The storm opens ahead…",
+	NormalSailing = "A/D rudder · Q/E sails · Space brake · X leave helm",
+}
+local STATE_HINTS_MOTOR = {
 	CaveIdle = "W/S throttle · A/D rudder · Q/E sails · Space brake",
 	TransitStarted = "Entering the waterfall…",
 	BowEntersWaterfall = "Hold on!",
@@ -80,8 +90,27 @@ local STATE_HINTS = {
 }
 local WALK_HINT_DESKTOP = "Walk the deck · press F at the wheel to take the helm"
 local WALK_HINT_MOBILE = "Walk the deck · tap the wheel prompt to take the helm"
-local HELM_HINT_KEYBOARD = "W/S throttle · A/D rudder · Q/E sails · Space brake · X leave helm"
-local HELM_HINT_GAMEPAD = "RT/LT throttle · D-pad steer/trim · B brake · X leave helm"
+local HELM_HINT_KEYBOARD = "A/D rudder · Q/E sails · Space brake · X leave helm"
+local HELM_HINT_KEYBOARD_MOTOR = "W/S throttle · A/D rudder · Q/E sails · Space brake · X leave helm"
+local HELM_HINT_GAMEPAD = "D-pad steer/trim · B brake · X leave helm"
+local HELM_HINT_GAMEPAD_MOTOR = "RT/LT throttle · D-pad steer/trim · B brake · X leave helm"
+local HELM_HINT_TOUCH = "Use on-screen rudder, trim and brake"
+local HELM_HINT_TOUCH_MOTOR = "Use on-screen throttle, rudder, trim and brake"
+
+local function buildHintTexts(auxMotorEnabled)
+	local motor = auxMotorEnabled == true
+	return {
+		StateHints = if motor then STATE_HINTS_MOTOR else STATE_HINTS,
+		Keyboard = if motor then HELM_HINT_KEYBOARD_MOTOR else HELM_HINT_KEYBOARD,
+		Gamepad = if motor then HELM_HINT_GAMEPAD_MOTOR else HELM_HINT_GAMEPAD,
+		Touch = if motor then HELM_HINT_TOUCH_MOTOR else HELM_HINT_TOUCH,
+	}
+end
+
+--- Pure hint copy for tests; throttle text only appears with the aux motor on.
+function ShipHud.hintTexts(auxMotorEnabled)
+	return buildHintTexts(auxMotorEnabled)
+end
 
 local function resolveConfig(opts)
 	if opts and opts.config ~= nil then
@@ -186,6 +215,9 @@ function ShipHud.new(player, opts)
 	self.state = "CaveIdle"
 	self.helmActive = true
 
+	local controlsCfg = (config and config.Controls) or {}
+	self.auxMotorEnabled = controlsCfg.AuxMotorEnabled == true
+	self.hintTexts = buildHintTexts(self.auxMotorEnabled)
 	local stabilityCfg = (config and config.Stability) or {}
 	self.heelDangerDeg = stabilityCfg.HeelDangerDeg or DEFAULT_HEEL_DANGER
 	self.heelRedDeg = stabilityCfg.HeelRedDeg or (self.heelDangerDeg + DEFAULT_HEEL_RED_OFFSET)
@@ -199,19 +231,23 @@ function ShipHud.new(player, opts)
 end
 
 -- Stack the touch helm cluster above the compact strip on narrow portrait
--- viewports so the bottom-center instruments never overlap throttle/rudder.
+-- viewports so the bottom-center instruments never overlap the controls.
 function ShipHud:_applyTouchLayout()
-	if self.helmThrottle == nil or self.helmRight == nil then
+	if self.helmRight == nil then
 		return
 	end
 	local cam = Workspace.CurrentCamera
 	local vp = cam and cam.ViewportSize or Vector2.new(1280, 720)
 	local stack = self.mobile and vp.X < 560 and (vp.Y > vp.X * 1.05 or vp.X < 520)
 	if stack then
-		self.helmThrottle.Position = UDim2.new(0, 12, 1, -72)
+		if self.helmThrottle ~= nil then
+			self.helmThrottle.Position = UDim2.new(0, 12, 1, -72)
+		end
 		self.helmRight.Position = UDim2.new(1, -12, 1, -72)
 	else
-		self.helmThrottle.Position = UDim2.new(0, 12, 1, -12)
+		if self.helmThrottle ~= nil then
+			self.helmThrottle.Position = UDim2.new(0, 12, 1, -12)
+		end
 		self.helmRight.Position = UDim2.new(1, -12, 1, -12)
 	end
 end
@@ -480,12 +516,14 @@ function ShipHud:_buildTouchHelm(gui, font)
 	}
 	self.touchEntries = {}
 
-	local throttleFrame = makeFrame(gui, "HelmThrottle", UDim2.new(0, 12, 1, -12), UDim2.new(0, 72, 0, 154), PALETTE.DarkWood, 1)
-	throttleFrame.AnchorPoint = Vector2.new(0, 1)
-	throttleFrame.ZIndex = 4
-	self.helmThrottle = throttleFrame
-	self:_buildButton(throttleFrame, "ThrottleUp", "▲\nAHEAD", UDim2.new(0, 0, 0, 0), UDim2.new(0, 72, 0, 74), "throttleUp", font)
-	self:_buildButton(throttleFrame, "ThrottleDown", "▼\nASTERN", UDim2.new(0, 0, 0, 80), UDim2.new(0, 72, 0, 74), "throttleDown", font)
+	if self.auxMotorEnabled then
+		local throttleFrame = makeFrame(gui, "HelmThrottle", UDim2.new(0, 12, 1, -12), UDim2.new(0, 72, 0, 154), PALETTE.DarkWood, 1)
+		throttleFrame.AnchorPoint = Vector2.new(0, 1)
+		throttleFrame.ZIndex = 4
+		self.helmThrottle = throttleFrame
+		self:_buildButton(throttleFrame, "ThrottleUp", "▲\nAHEAD", UDim2.new(0, 0, 0, 0), UDim2.new(0, 72, 0, 74), "throttleUp", font)
+		self:_buildButton(throttleFrame, "ThrottleDown", "▼\nASTERN", UDim2.new(0, 0, 0, 80), UDim2.new(0, 72, 0, 74), "throttleDown", font)
+	end
 
 	local rightFrame = makeFrame(gui, "HelmRight", UDim2.new(1, -12, 1, -12), UDim2.new(0, 148, 0, 196), PALETTE.DarkWood, 1)
 	rightFrame.AnchorPoint = Vector2.new(1, 1)
@@ -793,15 +831,16 @@ function ShipHud:setState(state)
 end
 
 function ShipHud:_helmControlHint(): string
+	local texts = self.hintTexts or buildHintTexts(self.auxMotorEnabled == true)
 	local last = UserInputService:GetLastInputType()
 	if last == Enum.UserInputType.Gamepad1 or last == Enum.UserInputType.Gamepad2
 		or last == Enum.UserInputType.Gamepad3 or last == Enum.UserInputType.Gamepad4 then
-		return HELM_HINT_GAMEPAD
+		return texts.Gamepad
 	end
 	if last == Enum.UserInputType.Touch then
-		return "Use on-screen throttle, rudder, trim and brake"
+		return texts.Touch
 	end
-	return HELM_HINT_KEYBOARD
+	return texts.Keyboard
 end
 
 function ShipHud:_refreshHint()
@@ -816,7 +855,8 @@ function ShipHud:_refreshHint()
 			hint.Text = if self.mobile then WALK_HINT_MOBILE else WALK_HINT_DESKTOP
 		end
 	else
-		hint.Text = STATE_HINTS[self.state] or self.state
+		local texts = self.hintTexts or buildHintTexts(self.auxMotorEnabled == true)
+		hint.Text = texts.StateHints[self.state] or self.state
 	end
 end
 
@@ -1010,7 +1050,7 @@ function ShipHud:getTouchInput()
 		out.LeaveHelm = false
 		return out
 	end
-	out.Throttle = (if t.throttleUp then 1 else 0) - (if t.throttleDown then 1 else 0)
+	out.Throttle = if self.auxMotorEnabled then (if t.throttleUp then 1 else 0) - (if t.throttleDown then 1 else 0) else 0
 	out.Rudder = (if t.rudderRight then 1 else 0) - (if t.rudderLeft then 1 else 0)
 	out.SailTrim = (if t.trimUp then 1 else 0) - (if t.trimDown then 1 else 0)
 	out.Brake = if t.brake then 1 else 0

@@ -182,9 +182,13 @@ end
 
 -- ---------------------------------------------------------------------------
 -- Rare wave-set escalation (deterministic shared-clock schedule)
+-- Auto escalation is DISABLED by default so no sea state fires unrequested
+-- long-swell sets anywhere in normal play. StormWeatherDirector owns the one
+-- bounded Extreme rare set and drives it through triggerRareSet(); tests and
+-- QA may opt into the deterministic auto schedule via setEscalationConfig.
 -- ---------------------------------------------------------------------------
 local DEFAULT_ESCALATION = {
-	Enabled = true,
+	Enabled = false,
 	CooldownSeconds = 180.0,
 	JitterSeconds = 45.0,
 	Rarity = 0.65,

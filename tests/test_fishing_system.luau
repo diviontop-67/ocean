@@ -931,5 +931,19 @@ check(FishingInventory.validate(corruptedSave), "deserialize repairs corrupted s
 
 end
 
+do
+	-- Roblox Random instances expose NextNumber(), not Next(); the selection
+	-- and catch-id helpers must accept that interface.
+	local robloxRandomLike = {
+		NextNumber = function(_self)
+			return 0.5
+		end,
+	}
+	local species, totalWeight = FishCatalog.selectEligibleSpecies("ShallowKelp", 12, "Worm", robloxRandomLike, { Weather = "Storm", TimeOfDay = "Night" })
+	check(species ~= nil and totalWeight > 0, "selectEligibleSpecies supports Roblox Random:NextNumber objects")
+	local catchId = FishingInventory.generateCatchId(robloxRandomLike, 123.456)
+	check(type(catchId) == "string" and string.sub(catchId, 1, 2) == "C_", "generateCatchId supports Roblox Random:NextNumber objects")
+end
+
 print(string.format("Fishing core checks: OK (%d assertions)", passed))
 print("ALL FISHING CORE CHECKS PASSED")

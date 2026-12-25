@@ -16,7 +16,14 @@ StormOceanRenderer (v6 adaptive per-frame snapshot renderer)
   Workspace.PoolDebug (NearMs, UpdateMs, GeoChunkMs, GeoSnapshotMs, ShadeMs,
   UvMs, ShadeHz, UvHz, SnapshotHz, SnapshotFrames, SnapshotTime,
   SnapshotCommitTime, SimulationSampleTime, SnapshotLeadMs, OceanHoleFaces,
-  OceanFaceCount, CavePoolFound, CaveMaskVersion).
+  OceanFaceCount, CavePoolFound, CaveMaskVersion, ActiveStageProfile,
+  OceanLookActive).
+- Weather-stage vertex shading: Workspace.StormWeatherStage resolves through
+  StormOceanVisualProfiles (Rev3 Section 37 five-stage palettes, aliases) and
+  blends the existing 4-band ramp/foam LUTs in place over ~1 s on the existing
+  shade cadence. Lighting:GetSunDirection() is the cached key light.
+  setLook(lookId) applies StormOceanLookProfiles style scalars/multipliers and
+  forces a shade refresh; neither path rebuilds the mesh or changes waves.
 - The shared StormWaveSet provides a multi-scale small/medium/big/huge
   spectrum + localized huge packet. Visual geometry evaluates the full
   spectrum; shallow-band vertices use OceanWaves.sampleInto for exact
@@ -41,11 +48,48 @@ StormOceanRenderer (v6 adaptive per-frame snapshot renderer)
 ]]
 
 local AssetService = game:GetService("AssetService")
+local Lighting = game:GetService("Lighting")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local OceanRenderer = {}
 OceanRenderer.__index = OceanRenderer
+
+local STAGE_BLEND_SECONDS = 1.0
+local STAGE_POLL_INTERVAL = 0.1
+local SUN_REFRESH_SECONDS = 0.5
+local DEFAULT_LOOK_ID = "NorthAtlanticV6"
+local DEFAULT_STAGE = "FullStorm"
+local BASE_UV_ANGLE = math.rad(-14.04)
+local LOOK_BLEND_SECONDS = 1.2
+
+local PALETTE_COLOR_KEYS = {
+	"Band0Dark", "Band0Light",
+	"Band1Dark", "Band1Light",
+	"Band2Dark", "Band2Light",
+	"Band3Dark", "Band3Light",
+	"FoamShadow", "FoamBody", "FoamBright",
+	"Specular", "Fresnel",
+}
+
+local STAGE_ALIAS_FALLBACK = {
+	lull = "Lull",
+	calm = "Lull",
+	stormbuilding = "StormBuilding",
+	building = "StormBuilding",
+	fullstorm = "FullStorm",
+	storm = "FullStorm",
+	overcast = "FullStorm",
+	pocket = "FullStorm",
+	visibilitypocket = "FullStorm",
+	squall = "Squall",
+	heavysquall = "Squall",
+	heavyrain = "Squall",
+	extreme = "Squall",
+	extremeevent = "Squall",
+	eyerelief = "EyeRelief",
+	eye = "EyeRelief",
+}
 
 local REGION_FALLBACK_POSITION = Vector3.new(-420, 0, 270)
 local REGION_FALLBACK_LOOK = Vector3.new(0, 0, -1)
@@ -105,6 +149,7 @@ local DEFAULT_DIAG_ATTRS = {
 	"SnapshotCommitTime", "SimulationSampleTime", "SnapshotLeadMs",
 	"OceanHoleFaces", "OceanFaceCount", "CavePoolFound", "CaveMaskVersion",
 	"GridCells", "GridCellSizeNominal", "GridCenterSpacing",
+	"ActiveStageProfile", "OceanLookActive",
 }
 
 OceanRenderer.TargetUvHz = TARGET_UV_HZ
@@ -233,6 +278,63 @@ local function resolveSeaStateController(config, options)
 	return nil
 end
 
+local function resolveVisualProfilesModule(config, options)
+	if options ~= nil and options.visualProfiles ~= nil then
+		return options.visualProfiles
+	end
+	if config ~= nil and config.VisualProfiles ~= nil then
+		return config.VisualProfiles
+	end
+	if script ~= nil and script.Parent ~= nil then
+		local ok, mod = pcall(function()
+			local child = script.Parent:FindFirstChild("StormOceanVisualProfiles")
+			if child == nil then
+				return nil
+			end
+			return require(child)
+		end)
+		if ok and type(mod) == "table" then
+			return mod
+		end
+	end
+	return nil
+end
+
+-- Look profile module is created by the look-shipping track; resolve it
+-- lazily and guard every call so a missing module never breaks the renderer.
+local function resolveLookProfilesModule(options)
+	if options ~= nil and options.lookProfiles ~= nil then
+		return options.lookProfiles
+	end
+	if script ~= nil and script.Parent ~= nil then
+		local ok, mod = pcall(function()
+			local child = script.Parent:FindFirstChild("StormOceanLookProfiles")
+			if child == nil then
+				return nil
+			end
+			return require(child)
+		end)
+		if ok and type(mod) == "table" then
+			return mod
+		end
+	end
+	local ok, mod = pcall(function()
+		local replicated = game:GetService("ReplicatedStorage")
+		if replicated == nil or type(replicated.FindFirstChild) ~= "function" then
+			return nil
+		end
+		local child = replicated:FindFirstChild("StormOceanLookProfiles", true)
+		if child == nil then
+			return nil
+		end
+		return require(child)
+	end)
+	if ok and type(mod) == "table" then
+		return mod
+	end
+	return nil
+end
+
 local floor = math.floor
 local sin = math.sin
 local cos = math.cos
@@ -248,6 +350,261 @@ end
 local function smooth01(x)
 	x = clamp01(x)
 	return x * x * (3 - 2 * x)
+end
+
+local function normalizePalette(value)
+	if type(value) ~= "table" then
+		return nil
+	end
+	if value.Band0Dark ~= nil and value.FoamBright ~= nil then
+		return value
+	end
+	if type(value.Palette) == "table" then
+		return value.Palette
+	end
+	return nil
+end
+
+local function copyPalette(palette)
+	local out = {}
+	for i = 1, #PALETTE_COLOR_KEYS do
+		local key = PALETTE_COLOR_KEYS[i]
+		out[key] = palette[key]
+	end
+	return out
+end
+
+local function blendPaletteFallback(a, b, t)
+	local out = {}
+	for i = 1, #PALETTE_COLOR_KEYS do
+		local key = PALETTE_COLOR_KEYS[i]
+		local ca, cb = a[key], b[key]
+		if ca ~= nil and cb ~= nil then
+			out[key] = ca:Lerp(cb, t)
+		else
+			out[key] = ca or cb
+		end
+	end
+	return out
+end
+
+-- Look profile helpers. The look module may expose its profile fields at the
+-- top level or under a nested renderer/settings table, so scalar lookup is
+-- tolerant while still deterministic.
+local function lookNumber(profile, keys)
+	if type(profile) ~= "table" then
+		return nil
+	end
+	local sources = {
+		profile,
+		profile.Renderer,
+		profile.Scalars,
+		profile.Settings,
+		profile.Material,
+		profile.Params,
+		profile.Parameters,
+		profile.Specular,
+		profile.Foam,
+		profile.UV,
+		profile.Uv,
+	}
+	for s = 1, #sources do
+		local src = sources[s]
+		if type(src) == "table" then
+			for k = 1, #keys do
+				local v = src[keys[k]]
+				if type(v) == "number" and v == v then
+					return v
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function srgbToLinear(c)
+	if c <= 0.04045 then
+		return c / 12.92
+	end
+	return ((c + 0.055) / 1.055) ^ 2.4
+end
+
+local function linearToSrgb(c)
+	if c <= 0.0 then
+		return 0.0
+	elseif c >= 1.0 then
+		return 1.0
+	elseif c <= 0.0031308 then
+		return c * 12.92
+	end
+	return 1.055 * (c ^ (1 / 2.4)) - 0.055
+end
+
+local function isColorLike(value)
+	return (type(value) == "table" or type(value) == "userdata")
+		and type(value.R) == "number" and type(value.G) == "number" and type(value.B) == "number"
+end
+
+local function linearToByte(linear)
+	local srgb = linearToSrgb(math.clamp(linear, 0, 1))
+	local byte = math.floor(srgb * 255 + 0.5)
+	if byte < 1 then
+		byte = 1
+	elseif byte > 255 then
+		byte = 255
+	end
+	return byte
+end
+
+-- Linear-space multiplier + capped tint blend matching the look profile
+-- contract (quantized 0..255, non-black floor 1, identity keeps exact bytes).
+local function transformColorLinear(color, multiplier, blend, tint)
+	if not isColorLike(color) then
+		return color
+	end
+	local m = if type(multiplier) == "number" and multiplier == multiplier then multiplier else 1
+	local t = if type(blend) == "number" and blend == blend then clamp01(blend) else 0
+	if m == 1 and t <= 0 then
+		return color
+	end
+	local r = srgbToLinear(color.R) * m
+	local g = srgbToLinear(color.G) * m
+	local b = srgbToLinear(color.B) * m
+	if t > 0 and isColorLike(tint) then
+		local tr, tg, tb = srgbToLinear(tint.R), srgbToLinear(tint.G), srgbToLinear(tint.B)
+		r += (tr - r) * t
+		g += (tg - g) * t
+		b += (tb - b) * t
+	end
+	return Color3.fromRGB(linearToByte(r), linearToByte(g), linearToByte(b))
+end
+
+local function applyLookPaletteFallback(profile, basePalette)
+	local out = copyPalette(basePalette)
+	if type(profile) ~= "table" then
+		return out
+	end
+	local mults = profile.BandMultipliers or profile.BandGain or profile.BandGains
+	local blends = profile.BandBlends
+	local tint = profile.BandTint
+	for band = 0, 3 do
+		local m = 1
+		local bl = 0
+		if type(mults) == "table" then
+			local v = mults["Band" .. band] or mults["band" .. band]
+			if type(v) == "number" then m = v end
+		elseif type(mults) == "number" then
+			m = mults
+		end
+		if type(blends) == "table" then
+			local v = blends["Band" .. band] or blends["band" .. band]
+			if type(v) == "number" then bl = v end
+		end
+		local dark = "Band" .. band .. "Dark"
+		local light = "Band" .. band .. "Light"
+		out[dark] = transformColorLinear(out[dark], m, bl, tint)
+		out[light] = transformColorLinear(out[light], m, bl, tint)
+	end
+	local specBlend = profile.SpecularReferenceBlend
+	if isColorLike(profile.SpecularReference) and type(specBlend) == "number" then
+		out.Specular = transformColorLinear(out.Specular, 1, specBlend, profile.SpecularReference)
+	end
+	local fresBlend = profile.FresnelReferenceBlend
+	if isColorLike(profile.FresnelReference) and type(fresBlend) == "number" then
+		out.Fresnel = transformColorLinear(out.Fresnel, 1, fresBlend, profile.FresnelReference)
+	end
+	return out
+end
+
+local function paletteUnchanged(a, b)
+	for i = 1, #PALETTE_COLOR_KEYS do
+		local key = PALETTE_COLOR_KEYS[i]
+		if a[key] ~= b[key] then
+			return false
+		end
+	end
+	return true
+end
+
+local function isIdentityLook(profile)
+	if type(profile) ~= "table" then
+		return true
+	end
+	local mults = profile.BandMultipliers
+	if type(mults) == "table" then
+		for band = 0, 3 do
+			local m = mults["Band" .. band] or mults["band" .. band]
+			if type(m) == "number" and math.abs(m - 1) > 1e-6 then
+				return false
+			end
+		end
+	end
+	local blends = profile.BandBlends
+	if type(blends) == "table" then
+		for band = 0, 3 do
+			local v = blends["Band" .. band] or blends["band" .. band]
+			if type(v) == "number" and v > 1e-6 then
+				return false
+			end
+		end
+	end
+	if (type(profile.SpecularReferenceBlend) == "number" and profile.SpecularReferenceBlend > 1e-6)
+		or (type(profile.FresnelReferenceBlend) == "number" and profile.FresnelReferenceBlend > 1e-6) then
+		return false
+	end
+	return true
+end
+
+local function applyLookToStagePalette(lookModule, lookProfile, lookId, basePalette)
+	if lookModule ~= nil and type(lookModule.applyLookToStagePalette) == "function" then
+		local calls = {
+			function() return lookModule.applyLookToStagePalette(basePalette, lookId) end,
+			function() return lookModule.applyLookToStagePalette(basePalette, lookProfile) end,
+			function() return lookModule.applyLookToStagePalette(lookProfile, basePalette) end,
+			function() return lookModule.applyLookToStagePalette(lookId, basePalette) end,
+		}
+		for i = 1, #calls do
+			local ok, out = pcall(calls[i])
+			if ok then
+				local normalized = normalizePalette(out)
+				if normalized ~= nil then
+					-- Guard against a look module returning the input palette
+					-- untouched for a non-identity look: fall back to our own
+					-- linear-space multipliers/tints instead of silently
+					-- dropping the style layer.
+					if not (paletteUnchanged(normalized, basePalette) and not isIdentityLook(lookProfile)) then
+						return normalized
+					end
+				end
+			end
+		end
+	end
+	return applyLookPaletteFallback(lookProfile, basePalette)
+end
+
+local function resolveLookProfile(lookModule, lookId)
+	if lookModule == nil or type(lookId) ~= "string" then
+		return nil
+	end
+	if type(lookModule.resolveLook) == "function" then
+		local ok, resolved = pcall(lookModule.resolveLook, lookId)
+		if ok and type(resolved) == "table" then
+			return resolved
+		elseif ok and type(resolved) == "string" then
+			lookId = resolved
+		end
+	end
+	local containers = { lookModule.Looks, lookModule.Profiles, lookModule.LookProfiles }
+	for i = 1, #containers do
+		local container = containers[i]
+		if type(container) == "table" and type(container[lookId]) == "table" then
+			return container[lookId]
+		end
+	end
+	if type(lookModule[lookId]) == "table" then
+		return lookModule[lookId]
+	end
+	return nil
 end
 
 local function buildRampLUT(config, steps)
@@ -273,11 +630,56 @@ local function buildRampLUT(config, steps)
 	return lut
 end
 
-local function buildFoamLUT(palette, steps)
+-- Refresh the existing 4-band ramp LUT in place from a palette table.
+-- Reuses the allocated LUT table (no mesh rebuild, no new table per vertex).
+local function writeRampLUTFromPalette(lut, thresholds, palette, steps)
+	if palette == nil then
+		return
+	end
+	local th = thresholds
+	local b0d, b0l = palette.Band0Dark, palette.Band0Light
+	local b1d, b1l = palette.Band1Dark, palette.Band1Light
+	local b2d, b2l = palette.Band2Dark, palette.Band2Light
+	local b3d, b3l = palette.Band3Dark, palette.Band3Light
+	for i = 1, steps do
+		local t = (i - 1) / (steps - 1)
+		local bandIndex = 1
+		if t >= th[3] then
+			bandIndex = 4
+		elseif t >= th[2] then
+			bandIndex = 3
+		elseif t >= th[1] then
+			bandIndex = 2
+		end
+		local lo = if bandIndex == 1 then 0 else th[bandIndex - 1]
+		local hi = if bandIndex == 4 then 1 else th[bandIndex]
+		local f = clamp01((t - lo) / math.max(hi - lo, 1e-6))
+		local dark, light
+		if bandIndex == 1 then
+			dark, light = b0d, b0l
+		elseif bandIndex == 2 then
+			dark, light = b1d, b1l
+		elseif bandIndex == 3 then
+			dark, light = b2d, b2l
+		else
+			dark, light = b3d, b3l
+		end
+		if dark ~= nil and light ~= nil then
+			lut[i] = dark:Lerp(light, f)
+		end
+	end
+end
+
+local function writeFoamLUT(lut, palette, steps)
+	if palette == nil then
+		return
+	end
 	local shadow = palette.FoamShadow or palette.MintPale or palette.FoamWhite
 	local body = palette.FoamBody or palette.FoamWhite
 	local bright = palette.FoamBright or palette.FoamWhite
-	local lut = table.create(steps)
+	if shadow == nil or body == nil or bright == nil then
+		return
+	end
 	for i = 1, steps do
 		local f = (i - 1) / (steps - 1)
 		local c
@@ -288,6 +690,11 @@ local function buildFoamLUT(palette, steps)
 		end
 		lut[i] = c
 	end
+end
+
+local function buildFoamLUT(palette, steps)
+	local lut = table.create(steps)
+	writeFoamLUT(lut, palette, steps)
 	return lut
 end
 
@@ -339,7 +746,7 @@ local function prepareWaveArrays(OceanWaves, lod, waveSet, filterWavelength)
 				pk.hdx[n], pk.hdz[n] = horiz * dx, horiz * dz
 				pk.kdx[n], pk.kdz[n] = k * dx, k * dz
 				pk.omegaScaled[n] = w.angularFrequency * timeScale
-				pk.phase[n] = w.phase
+				pk.phase[n] = w.phase + (w.phaseCorrection or 0)
 				pk.s0[n], pk.u0[n] = p.s0, p.u0
 				pk.cg[n] = p.groupSpeed
 				pk.invSA[n] = 1.0 / math.max(p.sigmaAlong, 1.0)
@@ -356,7 +763,7 @@ local function prepareWaveArrays(OceanWaves, lod, waveSet, filterWavelength)
 				hdx[count] = horiz * dx
 				hdz[count] = horiz * dz
 				omegaScaled[count] = w.angularFrequency * timeScale
-				phase[count] = w.phase
+				phase[count] = w.phase + (w.phaseCorrection or 0)
 				totalA += abs(a)
 			end
 		end
@@ -445,6 +852,13 @@ function OceanRenderer.new(OceanWaves, config, options)
 	self.RampLUT = buildRampLUT(config, 256)
 	self.FoamLUT = buildFoamLUT(config.Palette, 16)
 	self.OverlayTemplate = options.overlayAppearanceTemplate
+	self.LookTemplates = if type(options.lookAppearanceTemplates) == "table" then options.lookAppearanceTemplates else nil
+	self._lookTemplateRequested = nil
+	self._lookTemplateApplied = nil
+	self._lookTemplateMissing = false
+	self._lookTemplateFallback = false
+	self._lookTemplateInstance = nil
+	self._lookTemplateMaps = {}
 	self.DisplayEpoch = Workspace:GetServerTimeNow()
 	self.OriginX = 0
 	self.OriginZ = 0
@@ -470,7 +884,9 @@ function OceanRenderer.new(OceanWaves, config, options)
 	self.FoamRimWidth = config.FoamRimWidth or 0.40
 	self.FoamNoiseAmount = config.FoamNoiseAmount or 0.36
 	self.MaxFoamOpacity = self.PresetMaxFoam
-	self.CausticCfg = config.CausticOverlay or {}
+	-- Renderer owns a shallow copy so look profile UV settings never mutate
+	-- the shared StormOceanConfig.CausticOverlay baseline.
+	self.CausticCfg = table.clone(config.CausticOverlay or {})
 	self.SeaStateController = resolveSeaStateController(config, options)
 	self.StateFoam = 1.0
 	self.StateBreakThreshold = 0.74
@@ -505,14 +921,707 @@ function OceanRenderer.new(OceanWaves, config, options)
 	self._diagAccum = 0
 	self._lastDiagPublish = 0
 	local wa = config.WindDirection or (math.pi * 0.5)
-	local aTex = math.rad(-14.04)
-	local uvRot = aTex - wa
+	self.WindAngleRad = wa
+	self.UVAngleOffsetDeg = 0
+	local uvRot = BASE_UV_ANGLE - wa
 	self.UVRC, self.UVRS = math.cos(uvRot), math.sin(uvRot)
 	self.WindX, self.WindZ = math.cos(wa), math.sin(wa)
 	local wa2, wa3 = wa + 0.62, wa - 0.55
 	self.ChopX2, self.ChopZ2 = math.cos(wa2), math.sin(wa2)
 	self.ChopX3, self.ChopZ3 = math.cos(wa3), math.sin(wa3)
+	self._windAppliedAngle = wa
+	self._windTargetAngle = nil
+
+	-- Weather-stage palettes + look profile state (visual only; wave physics
+	-- and the shared base config are never mutated).
+	self.VisualProfiles = resolveVisualProfilesModule(config, options)
+	self.FallbackPalette = normalizePalette(config.Palette) or config.Palette
+	self.StageBlendSeconds = math.max(0.05, tonumber(config.StagePaletteBlendSeconds) or STAGE_BLEND_SECONDS)
+	self.ActiveStageProfile = DEFAULT_STAGE
+	self.StageTargetName = DEFAULT_STAGE
+	self.StageFromName = DEFAULT_STAGE
+	self.StageToName = DEFAULT_STAGE
+	self.StageFromPalette = self.FallbackPalette
+	self.StageToPalette = self.FallbackPalette
+	self.StageBlend = 1
+	self._paletteDirty = true
+	self.ActiveLookId = tostring(options.lookId or DEFAULT_LOOK_ID)
+	self.LookId = self.ActiveLookId
+	self.LookProfile = nil
+	self.LookProfiles = resolveLookProfilesModule(options)
+	self._lookProfilesMissing = self.LookProfiles == nil
+	-- Resolve the pre-authored SurfaceAppearance template for the active look.
+	-- Map properties are configured in Studio (TT_OceanLooks) and never
+	-- rewritten at runtime; missing templates fall back to V6 appearance.
+	if self.LookProfiles ~= nil then
+		local initialProfile = resolveLookProfile(self.LookProfiles, self.ActiveLookId)
+		if initialProfile == nil then
+			self.ActiveLookId = DEFAULT_LOOK_ID
+			self.LookId = DEFAULT_LOOK_ID
+			initialProfile = resolveLookProfile(self.LookProfiles, DEFAULT_LOOK_ID)
+		end
+		if initialProfile ~= nil then
+			local canonicalId = initialProfile.Id or initialProfile.Key or self.ActiveLookId
+			self.ActiveLookId = tostring(canonicalId)
+			self.LookId = self.ActiveLookId
+			self.LookProfile = initialProfile
+			self:_applyLookScalars(initialProfile)
+			self:_refreshUVBasis()
+		end
+	end
+	self:_resolveLookTemplate(self.ActiveLookId)
+	self._sunAccum = 0
+	self._stagePollAccum = 0
+	self._sunInterval = math.max(0.1, tonumber(config.SunDirectionRefreshSeconds) or SUN_REFRESH_SECONDS)
+	-- Use the live sun as the key light, falling back to the art-directed
+	-- config vector when Lighting returns no usable direction.
+	local kd = config.KeyLightDirection or Vector3.new(-0.42, 0.50, -0.76)
+	local km = sqrt(kd.X * kd.X + kd.Y * kd.Y + kd.Z * kd.Z)
+	if km > 1e-6 then
+		self.KeyX, self.KeyY, self.KeyZ = kd.X / km, kd.Y / km, kd.Z / km
+	end
+	self:_refreshSunDirection()
+	self:_setStage(config.VisualStageDefault or DEFAULT_STAGE, true)
+	self:_refreshPaletteLUTs()
 	return self
+end
+
+-- ---------------------------------------------------------------------------
+-- Weather-stage palette + look profile integration (visual-only)
+-- ---------------------------------------------------------------------------
+local function normalizeStageFallback(name)
+	if type(name) ~= "string" then
+		return DEFAULT_STAGE
+	end
+	local key = string.gsub(string.lower(name), "[%s_%-]", "")
+	return STAGE_ALIAS_FALLBACK[key] or DEFAULT_STAGE
+end
+
+function OceanRenderer:_resolveStageName(name)
+	local vp = self.VisualProfiles
+	if vp ~= nil and type(vp.resolveStage) == "function" then
+		local ok, resolved = pcall(vp.resolveStage, name)
+		if ok and type(resolved) == "string" and resolved ~= "" then
+			return resolved
+		end
+	end
+	return normalizeStageFallback(name)
+end
+
+function OceanRenderer:_getStagePalette(stageName)
+	local vp = self.VisualProfiles
+	if vp ~= nil then
+		if type(vp.getPalette) == "function" then
+			local ok, palette = pcall(vp.getPalette, stageName)
+			if ok then
+				local normalized = normalizePalette(palette)
+				if normalized ~= nil then
+					return normalized
+				end
+			end
+		end
+		if type(vp.getProfile) == "function" then
+			local ok, profile = pcall(vp.getProfile, stageName)
+			if ok then
+				local normalized = normalizePalette(profile)
+				if normalized ~= nil then
+					return normalized
+				end
+			end
+		end
+	end
+	return self.FallbackPalette or self.Config.Palette
+end
+
+function OceanRenderer:_blendStagePalettes(a, b, t)
+	if t <= 0 then
+		return a
+	elseif t >= 1 then
+		return b
+	end
+	local vp = self.VisualProfiles
+	if vp ~= nil then
+		if type(vp.blendPalettes) == "function" then
+			local ok, out = pcall(vp.blendPalettes, a, b, t)
+			if ok then
+				local normalized = normalizePalette(out)
+				if normalized ~= nil then
+					return normalized
+				end
+			end
+		end
+		if type(vp.blendProfiles) == "function" then
+			local ok, out = pcall(vp.blendProfiles, a, b, t)
+			if ok then
+				local normalized = normalizePalette(out)
+				if normalized ~= nil then
+					return normalized
+				end
+			end
+		end
+	end
+	return blendPaletteFallback(a, b, t)
+end
+
+-- Begin or complete a weather stage transition. `immediate` is used for the
+-- initial stage read; live changes ease over StageBlendSeconds (~1 s) and are
+-- sampled on the existing shade cadence.
+function OceanRenderer:_setStage(stageName, immediate)
+	local resolved = self:_resolveStageName(stageName)
+	if immediate then
+		local target = self:_getStagePalette(resolved)
+		self.StageFromName = resolved
+		self.StageToName = resolved
+		self.StageFromPalette = target
+		self.StageToPalette = target
+		self.StageBlend = 1
+	else
+		if resolved == self.StageTargetName and self.StageToName == resolved then
+			return false
+		end
+		local current = self.StageToPalette
+		if self.StageBlend < 1 then
+			current = self:_blendStagePalettes(self.StageFromPalette, self.StageToPalette, smooth01(self.StageBlend))
+		end
+		self.StageFromName = self.StageToName or resolved
+		self.StageFromPalette = current
+		self.StageToName = resolved
+		self.StageToPalette = self:_getStagePalette(resolved)
+		self.StageBlend = 0
+	end
+	self.StageTargetName = resolved
+	self.ActiveStageProfile = resolved
+	self._paletteDirty = true
+	return true
+end
+
+function OceanRenderer:_advanceStageBlend(dt)
+	if self.StageBlend >= 1 then
+		return false
+	end
+	local step = math.max(finiteNumber(dt, 0), 0) / self.StageBlendSeconds
+	self.StageBlend = math.min(1, self.StageBlend + step)
+	if self.StageBlend >= 1 then
+		self.StageFromPalette = self.StageToPalette
+		self.StageFromName = self.StageToName
+	end
+	self._paletteDirty = true
+	return true
+end
+
+-- Rebuild the existing 4-band ramp LUT and foam LUT from the current blended
+-- weather palette composed with the active look multipliers.
+function OceanRenderer:_refreshPaletteLUTs()
+	local raw
+	if self.StageBlend >= 1 then
+		raw = self.StageToPalette
+	else
+		raw = self:_blendStagePalettes(self.StageFromPalette, self.StageToPalette, smooth01(self.StageBlend))
+	end
+	if raw == nil then
+		raw = self.FallbackPalette or self.Config.Palette
+	end
+	self.StageCurrentRawPalette = raw
+	local effective = raw
+	if self._lookBlend ~= nil then
+		local b = self._lookBlend
+		local fromProfile = b.FromProfile or self.LookProfile
+		local toProfile = b.ToProfile or self.LookProfile
+		local fromId = if type(fromProfile) == "table" then (fromProfile.Id or fromProfile.Key or "NorthAtlanticV6") else "NorthAtlanticV6"
+		local toId = if type(toProfile) == "table" then (toProfile.Id or toProfile.Key or self.LookId) else self.LookId
+		local fromEff = applyLookToStagePalette(self.LookProfiles, fromProfile, fromId, raw) or raw
+		local toEff = applyLookToStagePalette(self.LookProfiles, toProfile, toId, raw) or raw
+		effective = blendPaletteFallback(fromEff, toEff, smooth01(b.Alpha or 0))
+	elseif self.LookProfile ~= nil then
+		effective = applyLookToStagePalette(self.LookProfiles, self.LookProfile, self.LookId, raw)
+		if effective == nil then
+			effective = raw
+		end
+	end
+	self.ActivePalette = effective
+	writeRampLUTFromPalette(self.RampLUT, self.Config.RampThresholds, effective, 256)
+	writeFoamLUT(self.FoamLUT, effective, 16)
+	self._paletteDirty = false
+end
+
+function OceanRenderer:_refreshSunDirection()
+	local ok, dir = pcall(function()
+		return Lighting:GetSunDirection()
+	end)
+	if ok and dir ~= nil then
+		local ok2, x, y, z = pcall(function()
+			return dir.X, dir.Y, dir.Z
+		end)
+		if ok2 and type(x) == "number" and type(y) == "number" and type(z) == "number" then
+			local mag = sqrt(x * x + y * y + z * z)
+			if mag > 1e-4 and mag < math.huge then
+				self.KeyX, self.KeyY, self.KeyZ = x / mag, y / mag, z / mag
+				return true
+			end
+		end
+	end
+	return false
+end
+
+function OceanRenderer:_refreshUVBasis()
+	local wa = self.WindAngleRad or 0
+	local offset = math.rad(finiteNumber(self.UVAngleOffsetDeg, 0))
+	local uvRot = BASE_UV_ANGLE + offset - wa
+	self.UVRC, self.UVRS = math.cos(uvRot), math.sin(uvRot)
+end
+
+local function wrapAngleDelta(delta)
+	local d = finiteNumber(delta, 0)
+	while d > math.pi do
+		d -= math.pi * 2
+	end
+	while d < -math.pi do
+		d += math.pi * 2
+	end
+	return d
+end
+
+function OceanRenderer:_applyWindAngle(angle, rebuildUV)
+	local wa = finiteNumber(angle, self.WindAngleRad or 0)
+	self.WindAngleRad = wa
+	self.WindX, self.WindZ = cos(wa), sin(wa)
+	local wa2, wa3 = wa + 0.62, wa - 0.55
+	self.ChopX2, self.ChopZ2 = cos(wa2), sin(wa2)
+	self.ChopX3, self.ChopZ3 = cos(wa3), sin(wa3)
+	self:_refreshUVBasis()
+	if rebuildUV then
+		local uvrc, uvrs = self.UVRC, self.UVRS
+		local uvScale = 1 / ((self.CausticCfg and self.CausticCfg.TilePeriod) or 70)
+		for i = 1, #self.LODs do
+			local lod = self.LODs[i]
+			local baseU, baseV = lod.baseU, lod.baseV
+			if baseU ~= nil and baseV ~= nil and lod.vertCount ~= nil then
+				local ox, oz = lod.originX, lod.originZ
+				local baseX, baseZ = lod.baseX, lod.baseZ
+				local uvJX, uvJZ = lod.uvJX, lod.uvJZ
+				for j = 1, lod.vertCount do
+					local wx = ox + baseX[j]
+					local wz = oz + baseZ[j]
+					baseU[j] = (wx * uvrc - wz * uvrs) * uvScale + uvJX[j]
+					baseV[j] = (wx * uvrs + wz * uvrc) * uvScale + uvJZ[j]
+				end
+			end
+		end
+		self._windAppliedAngle = wa
+	end
+end
+
+-- Live wind heading for detail UV rotation / wind-aligned shading. Called from
+-- the existing client weather snapshot when GlobalWind heading changes; visual
+-- only (never mutates StormWaveSet physics phases).
+function OceanRenderer:setWindDirection(direction, immediate)
+	if typeof(direction) ~= "Vector3" then
+		return false
+	end
+	local h = Vector3.new(direction.X, 0, direction.Z)
+	if h.Magnitude < 1e-4 or h.X ~= h.X or h.Z ~= h.Z then
+		return false
+	end
+	local angle = math.atan2(h.Z, h.X)
+	self._windTargetAngle = angle
+	if immediate == true or not self.Running then
+		self:_applyWindAngle(angle, true)
+		self._windTargetAngle = nil
+	end
+	return true
+end
+
+function OceanRenderer:_updateLiveWind(dt)
+	local target = self._windTargetAngle
+	if target == nil then
+		return
+	end
+	local delta = wrapAngleDelta(target - (self.WindAngleRad or 0))
+	local step = math.clamp(finiteNumber(dt, 0), 0, 0.25)
+	if math.abs(delta) < 0.001 then
+		self:_applyWindAngle(target, true)
+		self._windTargetAngle = nil
+		return
+	end
+	-- ~2.5 rad/s exponential ease toward the new replicated wind heading.
+	local nextAngle = (self.WindAngleRad or 0) + delta * (1 - math.exp(-step * 2.5))
+	self.WindAngleRad = nextAngle
+	self.WindX, self.WindZ = cos(nextAngle), sin(nextAngle)
+	self.ChopX2, self.ChopZ2 = cos(nextAngle + 0.62), sin(nextAngle + 0.62)
+	self.ChopX3, self.ChopZ3 = cos(nextAngle - 0.55), sin(nextAngle - 0.55)
+	if abs(nextAngle - (self._windAppliedAngle or (nextAngle + 1))) >= 0.008 then
+		self:_applyWindAngle(nextAngle, true)
+	end
+end
+
+-- Reset renderer appearance scalars to the V6 config baseline, then apply
+-- any look-profile overrides (specular, Fresnel, foam, UV).
+function OceanRenderer:_applyLookScalars(profile)
+	local cfg = self.Config
+	self.SpecPower = cfg.SpecularPower or 64
+	self.SpecStrength = cfg.SpecularStrength or 0.08
+	self.SpecThreshold = cfg.SpecularThreshold or 0.58
+	self.FresnelStrength = cfg.FresnelStrength or 0.16
+	self.FoamRimThreshold = cfg.FoamRimThreshold or 0.68
+	self.FoamRimWidth = cfg.FoamRimWidth or 0.40
+	self.FoamNoiseAmount = cfg.FoamNoiseAmount or 0.36
+	self.FoamDecay = cfg.FoamDecaySeconds or 5.0
+	self.MaxFoamOpacity = self.PresetMaxFoam
+	self.SpecCap = 0.18
+	self.CausticCfg = table.clone(cfg.CausticOverlay or {})
+	self.UVAngleOffsetDeg = 0
+	self.FoamPatchOpacityMultiplier = 1.0
+	self.FoamPatchSpawnRateMultiplier = 1.0
+	if type(profile) ~= "table" then
+		return
+	end
+	local v = lookNumber(profile, { "SpecularPower", "SpecPower" })
+	if v ~= nil then self.SpecPower = math.clamp(v, 1, 512) end
+	v = lookNumber(profile, { "SpecularStrength", "SpecStrength" })
+	if v ~= nil then self.SpecStrength = math.clamp(v, 0, 1) end
+	v = lookNumber(profile, { "SpecularThreshold", "SpecThreshold" })
+	if v ~= nil then self.SpecThreshold = math.clamp(v, 0.01, 0.99) end
+	v = lookNumber(profile, { "FresnelStrength" })
+	if v ~= nil then self.FresnelStrength = math.clamp(v, 0, 1) end
+	v = lookNumber(profile, { "FoamRimThreshold" })
+	if v ~= nil then self.FoamRimThreshold = math.clamp(v, 0, 1) end
+	v = lookNumber(profile, { "FoamRimWidth" })
+	if v ~= nil then self.FoamRimWidth = math.max(v, 0.01) end
+	v = lookNumber(profile, { "FoamNoiseAmount" })
+	if v ~= nil then self.FoamNoiseAmount = math.clamp(v, 0, 2) end
+	v = lookNumber(profile, { "FoamDecaySeconds", "FoamDecay" })
+	if v ~= nil then self.FoamDecay = math.max(v, 0.1) end
+	v = lookNumber(profile, { "MaxFoamOpacity", "FoamMaxOpacity" })
+	if v ~= nil then self.MaxFoamOpacity = math.clamp(v, 0, 1) end
+	v = lookNumber(profile, { "SpecularCap", "SpecCap" })
+	if v ~= nil then self.SpecCap = math.clamp(v, 0, 0.18) end
+	local scrollMult = lookNumber(profile, { "ScrollMultiplier", "ScrollFactor", "UVScrollMultiplier" })
+	if scrollMult ~= nil then
+		local base = cfg.CausticOverlay or {}
+		self.CausticCfg.ScrollU = (base.ScrollU or -0.01663) * scrollMult
+		self.CausticCfg.ScrollV = (base.ScrollV or 0.00417) * scrollMult
+	end
+	v = lookNumber(profile, { "TilePeriod", "UvTilePeriod", "UVTilePeriod" })
+	if v ~= nil and v > 0 then self.CausticCfg.TilePeriod = v end
+	v = lookNumber(profile, { "ScrollU", "UvScrollU", "UVScrollU" })
+	if v ~= nil then self.CausticCfg.ScrollU = v end
+	v = lookNumber(profile, { "ScrollV", "UvScrollV", "UVScrollV" })
+	if v ~= nil then self.CausticCfg.ScrollV = v end
+	v = lookNumber(profile, { "UVAngleOffsetDeg", "UvAngleOffsetDeg", "AngleOffsetDeg", "UVAngleOffset", "UvAngleOffset" })
+	if v ~= nil then self.UVAngleOffsetDeg = v end
+	-- Preserve pooled-patch multipliers for client VFX readers / diagnostics.
+	v = lookNumber(profile, { "FoamPatchOpacityMultiplier" })
+	self.FoamPatchOpacityMultiplier = if v ~= nil then v else 1.0
+	v = lookNumber(profile, { "FoamPatchSpawnRateMultiplier" })
+	self.FoamPatchSpawnRateMultiplier = if v ~= nil then v else 1.0
+end
+
+function OceanRenderer:_publishVisualState()
+	if Workspace == nil then
+		return
+	end
+	local stage = self.ActiveStageProfile or DEFAULT_STAGE
+	local look = self.ActiveLookId or DEFAULT_LOOK_ID
+	local blendAlpha = if self._lookBlend ~= nil then (self._lookBlend.Alpha or 0) else 1
+	local targets = { Workspace, self.Folder }
+	local ok, poolDebug = pcall(function()
+		return Workspace:FindFirstChild("PoolDebug")
+	end)
+	if ok and poolDebug ~= nil then
+		targets[#targets + 1] = poolDebug
+	end
+	local maps = self._lookTemplateMaps or {}
+	for i = 1, #targets do
+		local inst = targets[i]
+		if inst ~= nil then
+			pcall(function()
+				inst:SetAttribute("ActiveStageProfile", stage)
+				inst:SetAttribute("OceanLookActive", look)
+				inst:SetAttribute("OceanLookTemplateRequested", self._lookTemplateRequested)
+				inst:SetAttribute("OceanLookTemplateApplied", self._lookTemplateApplied)
+				inst:SetAttribute("OceanLookTemplateMissing", self._lookTemplateMissing == true)
+				inst:SetAttribute("OceanLookTemplateFallback", self._lookTemplateFallback == true)
+				inst:SetAttribute("OceanLookTemplateColor", maps.Color or "")
+				inst:SetAttribute("OceanLookTemplateNormal", maps.Normal or "")
+				inst:SetAttribute("OceanLookTemplateRoughness", maps.Roughness or "")
+				inst:SetAttribute("OceanLookTemplateMetalness", maps.Metalness or "")
+				inst:SetAttribute("OceanLookTransitioning", self._lookBlend ~= nil)
+				inst:SetAttribute("OceanLookTransitionAlpha", blendAlpha)
+			end)
+		end
+	end
+end
+
+local function snapshotAppearanceMaps(template)
+	local out = { Color = "", Normal = "", Roughness = "", Metalness = "" }
+	if template == nil then
+		return out
+	end
+	pcall(function()
+		local c = template.ColorMap
+		if type(c) == "string" then out.Color = c end
+	end)
+	pcall(function()
+		local n = template.NormalMap
+		if type(n) == "string" then out.Normal = n end
+	end)
+	pcall(function()
+		local r = template.RoughnessMap
+		if type(r) == "string" then out.Roughness = r end
+	end)
+	pcall(function()
+		local m = template.MetalnessMap
+		if type(m) == "string" then out.Metalness = m end
+	end)
+	return out
+end
+
+-- Resolve the pre-authored SurfaceAppearance template for a look. Unknown or
+-- missing look templates fall back to NorthAtlanticV6 (and then the legacy
+-- StormWaterAppearance template). Diagnostics report the exact outcome; a
+-- protected call that does not throw is never treated as proof of a map swap.
+function OceanRenderer:_resolveLookTemplate(lookId)
+	local requested = if type(lookId) == "string" and lookId ~= "" then lookId else (self.ActiveLookId or DEFAULT_LOOK_ID)
+	local templates = self.LookTemplates
+	local template = nil
+	if type(templates) == "table" then
+		template = templates[requested]
+	end
+	local applied = requested
+	local missing = template == nil
+	local fallback = false
+	if template == nil then
+		if type(templates) == "table" then
+			template = templates[DEFAULT_LOOK_ID]
+			if template ~= nil then
+				applied = DEFAULT_LOOK_ID
+			end
+		end
+		if template == nil then
+			template = self.OverlayTemplate
+			if template ~= nil then
+				applied = DEFAULT_LOOK_ID
+			end
+		end
+		fallback = template ~= nil and requested ~= DEFAULT_LOOK_ID
+	end
+	if template == nil then
+		applied = nil
+	end
+	self._lookTemplateRequested = requested
+	self._lookTemplateApplied = applied
+	self._lookTemplateMissing = template == nil
+	self._lookTemplateFallback = fallback
+	self._lookTemplateInstance = template
+	self._lookTemplateMaps = snapshotAppearanceMaps(template)
+	return template
+end
+
+function OceanRenderer:_applyLookTemplateToLOD(lod, template)
+	if lod == nil or lod.meshPart == nil then
+		return
+	end
+	if lod.overlay ~= nil then
+		pcall(function()
+			lod.overlay:Destroy()
+		end)
+		lod.overlay = nil
+	end
+	for _, child in ipairs(lod.meshPart:GetChildren()) do
+		if child:IsA("SurfaceAppearance") then
+			pcall(function()
+				child:Destroy()
+			end)
+		end
+	end
+	if template == nil then
+		return
+	end
+	local ok, appearance = pcall(function()
+		return template:Clone()
+	end)
+	if not ok or appearance == nil then
+		self._lookTemplateMissing = true
+		return
+	end
+	appearance.Name = "OceanLookSurfaceAppearance"
+	appearance.Parent = lod.meshPart
+	lod.overlay = appearance
+end
+
+function OceanRenderer:_refreshLookTemplateOnLODs()
+	for i = 1, #self.LODs do
+		self:_applyLookTemplateToLOD(self.LODs[i], self._lookTemplateInstance)
+	end
+end
+
+function OceanRenderer:_pollWeatherStage()
+	local ok, raw = pcall(function()
+		return Workspace:GetAttribute("StormWeatherStage")
+	end)
+	local resolved = self:_resolveStageName(if ok then raw else nil)
+	if resolved ~= self.StageTargetName then
+		if self:_setStage(resolved, false) then
+			self:_publishVisualState()
+		end
+	end
+end
+
+function OceanRenderer:_forceShadeRefresh()
+	if not self.Running then
+		return
+	end
+	local cam = Workspace.CurrentCamera
+	if cam == nil then
+		return
+	end
+	local now = Workspace:GetServerTimeNow()
+	local camPos = cam.CFrame.Position
+	for i = 1, #self.LODs do
+		local lod = self.LODs[i]
+		if #lod.shadeSlices > 0 then
+			self:_updateShadingAll(lod, now, camPos)
+		end
+	end
+end
+
+local function captureLookScalars(renderer)
+	local caustic = renderer.CausticCfg or {}
+	return {
+		SpecPower = renderer.SpecPower,
+		SpecStrength = renderer.SpecStrength,
+		SpecThreshold = renderer.SpecThreshold,
+		FresnelStrength = renderer.FresnelStrength,
+		SpecCap = renderer.SpecCap,
+		FoamRimThreshold = renderer.FoamRimThreshold,
+		FoamRimWidth = renderer.FoamRimWidth,
+		FoamNoiseAmount = renderer.FoamNoiseAmount,
+		FoamDecay = renderer.FoamDecay,
+		MaxFoamOpacity = renderer.MaxFoamOpacity,
+		UVAngleOffsetDeg = renderer.UVAngleOffsetDeg,
+		FoamPatchOpacityMultiplier = renderer.FoamPatchOpacityMultiplier,
+		FoamPatchSpawnRateMultiplier = renderer.FoamPatchSpawnRateMultiplier,
+		TilePeriod = caustic.TilePeriod or 70,
+		ScrollU = caustic.ScrollU or -0.01663,
+		ScrollV = caustic.ScrollV or 0.00417,
+	}
+end
+
+local function lerpNum(a, b, t, fallback)
+	local fa = finiteNumber(a, fallback)
+	local fb = finiteNumber(b, fa)
+	return fa + (fb - fa) * t
+end
+
+local function applyLookScalarsMix(renderer, from, to, t)
+	if type(from) ~= "table" or type(to) ~= "table" then
+		return
+	end
+	local a = clamp01(t)
+	renderer.SpecPower = lerpNum(from.SpecPower, to.SpecPower, a, 64)
+	renderer.SpecStrength = lerpNum(from.SpecStrength, to.SpecStrength, a, 0.08)
+	renderer.SpecThreshold = lerpNum(from.SpecThreshold, to.SpecThreshold, a, 0.58)
+	renderer.FresnelStrength = lerpNum(from.FresnelStrength, to.FresnelStrength, a, 0.16)
+	renderer.SpecCap = math.clamp(lerpNum(from.SpecCap, to.SpecCap, a, 0.18), 0, 0.18)
+	renderer.FoamRimThreshold = lerpNum(from.FoamRimThreshold, to.FoamRimThreshold, a, 0.70)
+	renderer.FoamRimWidth = math.max(0.01, lerpNum(from.FoamRimWidth, to.FoamRimWidth, a, 0.40))
+	renderer.FoamNoiseAmount = lerpNum(from.FoamNoiseAmount, to.FoamNoiseAmount, a, 0.36)
+	renderer.FoamDecay = math.max(0.1, lerpNum(from.FoamDecay, to.FoamDecay, a, 5.0))
+	renderer.MaxFoamOpacity = lerpNum(from.MaxFoamOpacity, to.MaxFoamOpacity, a, 0.80)
+	renderer.UVAngleOffsetDeg = lerpNum(from.UVAngleOffsetDeg, to.UVAngleOffsetDeg, a, 0)
+	renderer.FoamPatchOpacityMultiplier = lerpNum(from.FoamPatchOpacityMultiplier, to.FoamPatchOpacityMultiplier, a, 1)
+	renderer.FoamPatchSpawnRateMultiplier = lerpNum(from.FoamPatchSpawnRateMultiplier, to.FoamPatchSpawnRateMultiplier, a, 1)
+	renderer.CausticCfg = renderer.CausticCfg or {}
+	renderer.CausticCfg.TilePeriod = lerpNum(from.TilePeriod, to.TilePeriod, a, 70)
+	renderer.CausticCfg.ScrollU = lerpNum(from.ScrollU, to.ScrollU, a, -0.01663)
+	renderer.CausticCfg.ScrollV = lerpNum(from.ScrollV, to.ScrollV, a, 0.00417)
+	renderer:_refreshUVBasis()
+end
+
+function OceanRenderer:_updateLookBlend(dt)
+	local blend = self._lookBlend
+	if blend == nil then
+		return
+	end
+	blend.Alpha = math.min(1, (blend.Alpha or 0) + math.clamp(finiteNumber(dt, 0), 0, 0.25) / LOOK_BLEND_SECONDS)
+	applyLookScalarsMix(self, blend.FromScalars, blend.ToScalars, smooth01(blend.Alpha))
+	self._paletteDirty = true
+	self:_refreshPaletteLUTs()
+	if blend.Alpha >= 1 then
+		self._lookBlend = nil
+		self:_publishVisualState()
+	end
+end
+
+-- Apply a validated look profile (V6 / AbyssalGlass / WindCombedSteel or any
+-- future profile exposed by StormOceanLookProfiles). Visual response only:
+-- never rebuilds the mesh, never touches wave physics or base config tables.
+function OceanRenderer:setLook(lookId)
+	if type(lookId) ~= "string" or lookId == "" then
+		return false, "invalid look id"
+	end
+	local lookModule = self.LookProfiles
+	if lookModule == nil then
+		lookModule = resolveLookProfilesModule(nil)
+		self.LookProfiles = lookModule
+		self._lookProfilesMissing = lookModule == nil
+	end
+	if lookModule == nil then
+		return false, "look profiles unavailable"
+	end
+	local profile = resolveLookProfile(lookModule, lookId)
+	if profile == nil then
+		return false, "unknown look id: " .. lookId
+	end
+	local canonicalId = lookId
+	if type(profile.Id) == "string" and profile.Id ~= "" then
+		canonicalId = profile.Id
+	elseif type(profile.Key) == "string" and profile.Key ~= "" then
+		canonicalId = profile.Key
+	elseif type(lookModule.resolveLook) == "function" then
+		local ok, resolvedId = pcall(lookModule.resolveLook, lookId)
+		if ok and type(resolvedId) == "string" and resolvedId ~= "" then
+			canonicalId = resolvedId
+		end
+	end
+	local prevProfile = self.LookProfile
+	local prevId = self.ActiveLookId
+	local prevScalars = captureLookScalars(self)
+	local changing = self.Running and prevProfile ~= nil and prevId ~= canonicalId
+	self.LookProfile = profile
+	self.LookId = canonicalId
+	self.ActiveLookId = canonicalId
+	self._lookProfilesMissing = false
+	self:_applyLookScalars(profile)
+	local targetScalars = captureLookScalars(self)
+	if changing then
+		self._lookBlend = {
+			FromProfile = prevProfile,
+			ToProfile = profile,
+			FromScalars = prevScalars,
+			ToScalars = targetScalars,
+			Alpha = 0,
+		}
+		applyLookScalarsMix(self, prevScalars, targetScalars, 0)
+	else
+		self._lookBlend = nil
+	end
+	self:_refreshUVBasis()
+	self:_resolveLookTemplate(canonicalId)
+	if self._lookTemplateFallback then
+		warn(string.format("[StormOceanRenderer] look template %s missing; keeping %s appearance fallback", tostring(canonicalId), tostring(self._lookTemplateApplied)))
+	end
+	if self.Running then
+		self:_refreshLookTemplateOnLODs()
+		for i = 1, #self.LODs do
+			self:_refreshStatic(self.LODs[i])
+		end
+	end
+	self._paletteDirty = true
+	self:_refreshPaletteLUTs()
+	self:_publishVisualState()
+	self:_forceShadeRefresh()
+	return true
 end
 
 function OceanRenderer:getWaveSet()
@@ -562,11 +1671,17 @@ function OceanRenderer:_refreshRegionGate()
 	local caveY = tonumber(self.Config.RegionCaveWaterY)
 		or (if regionCfg ~= nil then tonumber(regionCfg.CaveWaterY) else nil)
 		or REGION_CAVE_WATER_Y
+	local corridorHalf = if regionCfg ~= nil then tonumber(regionCfg.CaveCorridorHalfWidth) else nil
+	local corridorOuter = if regionCfg ~= nil then tonumber(regionCfg.CaveCorridorOuterHalfWidth) else nil
+	local corridorLength = if regionCfg ~= nil then tonumber(regionCfg.CaveCorridorLength) else nil
 	local old = self.Region
 	local changed = old == nil
 		or old.FromPart ~= fromPart
 		or old.Transition ~= transition
 		or old.CaveWaterY ~= caveY
+		or old.CorridorHalfWidth ~= corridorHalf
+		or old.CorridorOuterHalfWidth ~= corridorOuter
+		or old.CorridorLength ~= corridorLength
 		or (old.Position - pos).Magnitude > 1.0e-4
 		or (old.Look - look).Magnitude > 1.0e-5
 	if changed then
@@ -576,6 +1691,9 @@ function OceanRenderer:_refreshRegionGate()
 			Transition = transition,
 			CaveWaterY = caveY,
 			FromPart = fromPart,
+			CorridorHalfWidth = corridorHalf,
+			CorridorOuterHalfWidth = corridorOuter,
+			CorridorLength = corridorLength,
 		}
 	end
 	return changed
@@ -586,13 +1704,41 @@ function OceanRenderer:_regionBlendAt(wx, wz)
 	local r = self.Region
 	local sampler = self.WaterSurfaceSampler
 	if sampler ~= nil and type(sampler.computeRegionBlend) == "function" then
-		return sampler.computeRegionBlend(Vector3.new(wx, 0, wz), r.Position, r.Look, r.Transition)
+		return sampler.computeRegionBlend(
+			Vector3.new(wx, 0, wz),
+			r.Position,
+			r.Look,
+			r.Transition,
+			r.CorridorHalfWidth,
+			r.CorridorOuterHalfWidth,
+			r.CorridorLength
+		)
 	end
 	local dx = wx - r.Position.X
 	local dy = 0 - r.Position.Y
 	local dz = wz - r.Position.Z
-	local distance = dx * r.Look.X + dy * r.Look.Y + dz * r.Look.Z
-	return smooth01(distance / math.max(r.Transition, 1.0e-4))
+	local along = dx * r.Look.X + dy * r.Look.Y + dz * r.Look.Z
+	local oceanAlong = smooth01(along / math.max(r.Transition, 1.0e-4))
+	if r.CorridorHalfWidth == nil then
+		return oceanAlong
+	end
+	local inner = math.max(r.CorridorHalfWidth, 0)
+	local outer = math.max(r.CorridorOuterHalfWidth or (inner + 18), inner + 1e-3)
+	local depth = math.max(r.CorridorLength or 220, 1)
+	local rx, rz = -r.Look.Z, r.Look.X
+	local rmag = math.sqrt(rx * rx + rz * rz)
+	if rmag > 1e-6 then
+		rx /= rmag
+		rz /= rmag
+	else
+		rx, rz = 1, 0
+	end
+	local lateral = math.abs(dx * rx + dz * rz)
+	local outsideLateral = smooth01((lateral - inner) / (outer - inner))
+	local caveLong = if along <= 0
+		then (if along >= -depth then 1 else 0)
+		else (1 - oceanAlong)
+	return 1 - (1 - outsideLateral) * caveLong
 end
 
 -- Precompute per-vertex region alpha for a LOD.  Called on build, recenter
@@ -636,16 +1782,44 @@ function OceanRenderer:_refreshRegionBlend(lod)
 		return
 	end
 	if maxProj <= 0.0 then
-		for j = 1, n do
-			blend[j] = 0.0
-		end
-		lod.regionAffected = true
-		if lod.geoChunks ~= nil then
-			for ci = 1, #lod.geoChunks do
-				lod.geoChunks[ci].regionAffected = true
+		local caveWholeGrid = r.CorridorHalfWidth == nil
+		if not caveWholeGrid then
+			-- Finite tunnel corridor: only an all-cave grid if its entire box is
+			-- inside the lateral corridor and within the tunnel length.
+			local rx, rz = -r.Look.Z, r.Look.X
+			local rmag = math.sqrt(rx * rx + rz * rz)
+			if rmag > 1e-6 then
+				rx /= rmag
+				rz /= rmag
+			else
+				rx, rz = 1, 0
 			end
+			local maxLateral = 0
+			local minAlong = math.huge
+			for ci = 1, 4 do
+				local wx = ox + (if ci == 1 or ci == 3 then -half else half)
+				local wz = oz + (if ci <= 2 then -half else half)
+				local dx = wx - r.Position.X
+				local dz = wz - r.Position.Z
+				local lateral = math.abs(dx * rx + dz * rz)
+				local along = dx * r.Look.X + (0 - r.Position.Y) * r.Look.Y + dz * r.Look.Z
+				if lateral > maxLateral then maxLateral = lateral end
+				if along < minAlong then minAlong = along end
+			end
+			caveWholeGrid = maxLateral <= r.CorridorHalfWidth and minAlong >= -(r.CorridorLength or 220)
 		end
-		return
+		if caveWholeGrid then
+			for j = 1, n do
+				blend[j] = 0.0
+			end
+			lod.regionAffected = true
+			if lod.geoChunks ~= nil then
+				for ci = 1, #lod.geoChunks do
+					lod.geoChunks[ci].regionAffected = true
+				end
+			end
+			return
+		end
 	end
 
 	local affected = false
@@ -1108,6 +2282,8 @@ function OceanRenderer:_publishDiagnostics()
 		OceanFaceCount = stats.oceanFaceCount,
 		CavePoolFound = stats.cavePoolFound,
 		CaveMaskVersion = stats.caveMaskVersion,
+		ActiveStageProfile = stats.activeStageProfile,
+		OceanLookActive = stats.activeLookId,
 	}
 	local targets = { poolDebug, self.Folder }
 	for i = 1, #targets do
@@ -1481,16 +2657,12 @@ function OceanRenderer:_buildLOD(spec, folder)
 	pcall(function()
 		meshPart.DoubleSided = true
 	end)
-	if spec.name == "OceanNear" and self.OverlayTemplate ~= nil and self.CausticCfg.Enabled ~= false then
-		local appearance = self.OverlayTemplate:Clone()
-		appearance.Name = "OceanCausticOverlay"
-		self:_applyAppearanceTextures(appearance)
-		appearance.Parent = meshPart
-		lod.overlay = appearance
-	end
 	meshPart.CFrame = CFrame.new(originX, spec.lift, originZ)
 	meshPart.Parent = folder
 	lod.meshPart = meshPart
+	if spec.name == "OceanNear" then
+		self:_applyLookTemplateToLOD(lod, self._lookTemplateInstance)
+	end
 
 	-- Geometry chunks: contiguous vertex ranges evaluated spread over frames.
 	local per = math.ceil(vertCount / GEO_CHUNKS)
@@ -1853,11 +3025,13 @@ function OceanRenderer:_updateShadingSlice(lod, slice, time, camPos, targetColor
 	local lift = spec.lift
 	local camX, camY, camZ = camPos.X, camPos.Y, camPos.Z
 	local fresnelStrength = self.FresnelStrength
-	local fresnelColor = self.Config.Palette.Fresnel
-	local specularColor = self.Config.Palette.Specular
+	local palette = self.ActivePalette or self.Config.Palette
+	local fresnelColor = palette.Fresnel or self.Config.Palette.Fresnel
+	local specularColor = palette.Specular or self.Config.Palette.Specular
 	local specPower = self.SpecPower
 	local specStrength = self.SpecStrength
 	local specThreshold = math.clamp(self.SpecThreshold, 0.01, 0.99)
+	local specCap = self.SpecCap or 0.18
 	local specDenom = 1.0 / math.max(1e-4, 1.0 - specThreshold)
 	local wDX, wDZ = self.WindX, self.WindZ
 	local c2x, c2z = self.ChopX2, self.ChopZ2
@@ -1931,7 +3105,7 @@ function OceanRenderer:_updateShadingSlice(lod, slice, time, camPos, targetColor
 					local spec = math.max(0, (ndh - specThreshold) * specDenom)
 					spec = (spec ^ specPower) * specStrength
 					if spec > 0.001 then
-						color = color:Lerp(specularColor, math.min(spec, 0.18))
+						color = color:Lerp(specularColor, math.min(spec, specCap))
 					end
 				end
 			end
@@ -2014,6 +3188,24 @@ function OceanRenderer:update(dt)
 	local budgetMs = math.clamp(frameMs * FRAME_BUDGET_SHARE, MIN_FRAME_BUDGET_MS, MAX_FRAME_BUDGET_MS)
 	local t0 = os.clock()
 	local time = Workspace:GetServerTimeNow()
+	-- Key light: live sun direction cached at a low cadence (0.5 s default).
+	self._sunAccum = (self._sunAccum or 0) + frameDt
+	if self._sunAccum >= self._sunInterval then
+		self._sunAccum = 0
+		self:_refreshSunDirection()
+	end
+	-- Live wind heading drives UV rotation/detail orientation on squall shifts.
+	self:_updateLiveWind(frameDt)
+	-- Smooth 1.2 s material transition between ocean looks (LUT + scalars).
+	self:_updateLookBlend(frameDt)
+	-- Weather stage palette: replicated director stage drives a ~1 s visual
+	-- blend on the existing shade cadence; never touches wave physics/mesh.
+	self._stagePollAccum = (self._stagePollAccum or 0) + frameDt
+	if self._stagePollAccum >= STAGE_POLL_INTERVAL then
+		self._stagePollAccum = 0
+		self:_pollWeatherStage()
+	end
+	self:_advanceStageBlend(frameDt)
 	if self.SeaStateController ~= nil and type(self.SeaStateController.update) == "function" then
 		pcall(self.SeaStateController.update, time)
 	end
@@ -2061,6 +3253,12 @@ function OceanRenderer:update(dt)
 		shadeAccum = 0
 	end
 	self.UvAccum, self.ShadeAccum = uvAccum, shadeAccum
+
+	-- Rebuild the compact ramp/foam LUTs on the existing shade cadence while
+	-- a weather-stage transition (or look change) is pending.
+	if shadeDue and (self._paletteDirty or self.StageBlend < 1) then
+		self:_refreshPaletteLUTs()
+	end
 
 	for i = 1, #self.LODs do
 		local lod = self.LODs[i]
@@ -2198,6 +3396,16 @@ function OceanRenderer:start()
 	-- excluded triangles never enter the mesh in the first place.
 	self._poolSearchAccum = POOL_SEARCH_INTERVAL
 	self:_updateCavePool(0)
+	-- Initial visual state: live sun key light, current director stage palette
+	-- (immediate, no start pop), active look composition and QA attributes.
+	local okStage, rawStage = pcall(function()
+		return Workspace:GetAttribute("StormWeatherStage")
+	end)
+	self:_refreshSunDirection()
+	self:_resolveLookTemplate(self.ActiveLookId)
+	self:_setStage(if okStage and rawStage ~= nil then rawStage else self.Config.VisualStageDefault, true)
+	self:_refreshPaletteLUTs()
+	self:_publishVisualState()
 	local specs = if self.Mobile then self.Config.MobileLODs else self.Config.LODs
 	for i = 1, #specs do
 		self.LODs[i] = self:_buildLOD(specs[i], folder)
@@ -2255,6 +3463,8 @@ function OceanRenderer:setPreset(presetName)
 	local presetCfg = self.Config.PresetOverrides and self.Config.PresetOverrides[presetName]
 	self.PresetMaxFoam = (presetCfg and presetCfg.maxFoamOpacity) or self.Config.MaxFoamOpacity
 	self.MaxFoamOpacity = self.PresetMaxFoam
+	-- Preserve the active look's foam appearance over the new preset baseline.
+	self:_applyLookScalars(self.LookProfile)
 	if not self.Running then
 		return true
 	end
@@ -2496,6 +3706,10 @@ function OceanRenderer:getStats()
 		steepnessBudget = if ws ~= nil then ws.stateSteepnessBudget or 0 else 0,
 		rareActive = ws ~= nil and ws.rareActive == true,
 		rareStrength = if ws ~= nil then ws.rareStrength or 0 else 0,
+		activeStageProfile = self.ActiveStageProfile or DEFAULT_STAGE,
+		activeLookId = self.ActiveLookId or DEFAULT_LOOK_ID,
+		stageBlend = self.StageBlend or 1,
+		specCap = self.SpecCap or 0.18,
 	}
 end
 

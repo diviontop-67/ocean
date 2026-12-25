@@ -9,6 +9,13 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
+local GuiService = game:GetService("GuiService")
+
+local TOP_BAR_INSET = 0
+pcall(function()
+	local inset = GuiService:GetGuiInset()
+	TOP_BAR_INSET = math.clamp((inset and inset.Y) or 0, 0, 200)
+end)
 
 local CrewSignalClient = {}
 CrewSignalClient.__index = CrewSignalClient
@@ -55,7 +62,7 @@ function CrewSignalClient.new(gui: Instance, remotes: any, coordinator: any, sha
 	local pingButton = Instance.new("TextButton")
 	pingButton.Name = "CrewSignalButton"
 	pingButton.AnchorPoint = Vector2.new(1, 0)
-	pingButton.Position = UDim2.new(1, -12, 0, 140)
+	pingButton.Position = UDim2.new(1, -12, 0, 140 + TOP_BAR_INSET)
 	pingButton.Size = UDim2.new(0, 104, 0, 30)
 	pingButton.BackgroundColor3 = PALETTE.DarkWood
 	pingButton.BackgroundTransparency = 0.08

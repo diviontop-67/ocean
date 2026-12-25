@@ -6,20 +6,113 @@ ship systems (sail trim, anchor, bilge pump, repair, harpoons, navigation/cargo
 hints). Station identity uses StationId attributes, never decorative mesh names.
 ]]
 
-local Players = game:GetService("Players")
-local Workspace = game:GetService("Workspace")
-local CollectionService = game:GetService("CollectionService")
-local RunService = game:GetService("RunService")
+local Players: any = nil
+local Workspace: any = nil
+local CollectionService: any = nil
+local RunService: any = nil
+pcall(function()
+	Players = game:GetService("Players")
+end)
+pcall(function()
+	Workspace = game:GetService("Workspace")
+end)
+pcall(function()
+	CollectionService = game:GetService("CollectionService")
+end)
+pcall(function()
+	RunService = game:GetService("RunService")
+end)
+
+local LayoutModule: any = nil
+pcall(function()
+	LayoutModule = require("../gameplay_shared/ShipLayout")
+end)
+if LayoutModule == nil then
+	pcall(function()
+		local rs = game:GetService("ReplicatedStorage")
+		local folder = rs:FindFirstChild("GameplayShared")
+		local mod = folder and folder:FindFirstChild("ShipLayout")
+		if mod ~= nil then
+			LayoutModule = require(mod)
+		end
+	end)
+end
 
 local ShipStationService = {}
 ShipStationService.__index = ShipStationService
+ShipStationService.Layout = LayoutModule
+
+-- Broken Fleet trap actions and the physical trap markers that may authorise
+-- each one for a player who is not seated at the helm. Helm panel access is
+-- validated separately via IsHelmSeated (server-derived seat ownership).
+ShipStationService.TrapActionMarkers = table.freeze({
+	DeployLure = { "BaitSocket", "ReleaseLever", "PortWinchBase", "StarboardWinchBase" },
+	RaisePortChain = { "PortGatePost", "PortChainAnchor", "PortWinchBase", "ReleaseLever" },
+	RaiseStarboardChain = { "StarboardGatePost", "StarboardChainAnchor", "StarboardWinchBase", "ReleaseLever" },
+	WinchTensionStart = { "PortWinchBase", "StarboardWinchBase", "ReleaseLever" },
+	WinchTensionStop = { "PortWinchBase", "StarboardWinchBase", "ReleaseLever" },
+	Tension = { "PortWinchBase", "StarboardWinchBase", "ReleaseLever" },
+	CollectSpecimen = { "TrapCenter", "TrapWeakPointMarker", "ReleaseLever", "PortWinchBase", "StarboardWinchBase" },
+	ReleaseTrap = { "ReleaseLever", "PortWinchBase", "StarboardWinchBase", "TrapCenter" },
+})
+ShipStationService.TrapMarkerMaxDistance = 16
+ShipStationService.TrapActionCooldown = 0.15
+
+local function resolveLayout(ctx: any): any
+	if LayoutModule ~= nil and type(LayoutModule.computeLayout) == "function" then
+		return LayoutModule
+	end
+	if ctx ~= nil then
+		if type(ctx.ShipLayout) == "table" then
+			return ctx.ShipLayout
+		end
+		if ctx.ServiceUtil ~= nil and type(ctx.ServiceUtil.requireShared) == "function" then
+			local ok, res = pcall(ctx.ServiceUtil.requireShared, "ShipLayout")
+			if ok and type(res) == "table" and type(res.computeLayout) == "function" then
+				return res
+			end
+		end
+	end
+	return nil
+end
+
+--- Normalize a station id/alias to its canonical StationCatalog id.
+function ShipStationService.resolveStationId(stationId: any): string?
+	if LayoutModule ~= nil and type(LayoutModule.resolveStationId) == "function" then
+		return LayoutModule.resolveStationId(stationId)
+	end
+	if type(stationId) == "string" then
+		return stationId
+	end
+	return nil
+end
+
+--- Whether a station is allowlisted for server-derived helm-panel access.
+function ShipStationService.isHelmPanelStation(stationId: any, weaponsReady: boolean?): boolean
+	if LayoutModule ~= nil and type(LayoutModule.isHelmPanelStation) == "function" then
+		return LayoutModule.isHelmPanelStation(stationId, { weaponsReady = weaponsReady == true })
+	end
+	return false
+end
+
+--- Pure access decision (also testable from Lune). ClientFromHelm in state is
+-- intentionally ignored; SeatedAtHelm/NearStation are server-derived.
+function ShipStationService.resolveStationAccess(state: any): (boolean, string?)
+	if LayoutModule ~= nil and type(LayoutModule.canUseStation) == "function" then
+		return LayoutModule.canUseStation(state)
+	end
+	return false, "Station access unavailable."
+end
 
 function ShipStationService.new(ctx: any)
 	local self = setmetatable({}, ShipStationService)
 	self.Ctx = ctx
 	self.Catalog = ctx.StationCatalog
+	self.Layout = resolveLayout(ctx)
 	self.Registry = {}
 	self.LastUse = {}
+	self.TrapLastUse = {}
+	self.TrapActionCooldown = ShipStationService.TrapActionCooldown
 	self.RefreshAccum = 0
 	self.Connection = nil
 	self.MarkersFolder = nil
@@ -40,6 +133,49 @@ function ShipStationService:_computeLocalPosition(spec: any, root: BasePart, dec
 	return Vector3.new(x, deckY + 2.6 + math.max(0, base.Y - 2) * 0.5, z)
 end
 
+--- Compute the authoritative layout for the active ship root using its attributes.
+function ShipStationService:GetLayout(root: BasePart): any
+	local layoutModule = self.Layout or resolveLayout(self.Ctx)
+	if layoutModule == nil or type(layoutModule.computeLayout) ~= "function" then
+		return nil
+	end
+	local dims = {
+		Length = tonumber(root:GetAttribute("ShipLength")) or 56,
+		Beam = tonumber(root:GetAttribute("ShipBeam")) or 18,
+		Height = tonumber(root:GetAttribute("ShipHeight")) or 40,
+		DeckY = tonumber(root:GetAttribute("ShipDeckY")) or 3.0,
+	}
+	local ok, layout = pcall(layoutModule.computeLayout, dims)
+	if ok and type(layout) == "table" then
+		return layout
+	end
+	return nil
+end
+
+--- Prefer a root Attachment Station_<Id> (placed by ShipAssemblySetup from
+-- imported markers or layout), else the computed ShipLayout position, else the
+-- legacy generic formula.
+function ShipStationService:_resolveLocalPosition(stationId: string, spec: any, root: BasePart, layout: any): Vector3
+	local attachment = root:FindFirstChild("Station_" .. stationId)
+	if attachment ~= nil and attachment:IsA("Attachment") then
+		return attachment.Position
+	end
+	if layout ~= nil then
+		local entry = if layout.stations ~= nil then layout.stations[stationId] else nil
+		if entry == nil and layout.byName ~= nil then
+			entry = layout.byName["Station_" .. stationId]
+		end
+		if entry ~= nil and entry.position ~= nil then
+			return entry.position
+		end
+	end
+	local deckY = tonumber(root:GetAttribute("ShipDeckY")) or 2.5
+	if deckY <= -1 then
+		deckY += 1.5
+	end
+	return self:_computeLocalPosition(spec, root, deckY)
+end
+
 function ShipStationService:EnsureMarkers(): boolean
 	local ship = Workspace:FindFirstChild("ExistingShip")
 	if ship == nil or not ship:IsA("Model") then
@@ -48,6 +184,11 @@ function ShipStationService:EnsureMarkers(): boolean
 	local root = ship:FindFirstChild("ShipRoot") or ship.PrimaryPart
 	if root == nil or not root:IsA("BasePart") then
 		return false
+	end
+	if root:GetAttribute("TT_HatchesSecured") == nil then
+		pcall(function()
+			root:SetAttribute("TT_HatchesSecured", true)
+		end)
 	end
 	local existing = ship:FindFirstChild("TT_Stations")
 	if existing ~= nil and #existing:GetChildren() >= #self.Catalog.Order then
@@ -65,15 +206,11 @@ function ShipStationService:EnsureMarkers(): boolean
 	self.Registry = {}
 
 	local rootCF = root.CFrame
-	local deckY = tonumber(root:GetAttribute("ShipDeckY")) or 2.5
-	-- Imported ship deck is below root origin; station markers use DeckY directly.
-	if deckY <= -1 then
-		deckY += 1.5
-	end
+	local layout = self:GetLayout(root)
 	for _, stationId in ipairs(self.Catalog.Order) do
 		local spec = self.Catalog.Stations[stationId]
 		if spec ~= nil then
-			local localPos = self:_computeLocalPosition(spec, root, deckY)
+			local localPos = self:_resolveLocalPosition(stationId, spec, root, layout)
 			local marker = Instance.new("Part")
 			marker.Name = "Station_" .. stationId
 			marker.Anchored = false
@@ -152,9 +289,103 @@ function ShipStationService:GetStationMarker(stationId: string): BasePart?
 	return nil
 end
 
-function ShipStationService:IsNearStation(player: Player, stationId: string, extraMargin: number?): boolean
+--- Current voyage phase from the gameplay context (fallback workspace attr).
+function ShipStationService:GetVoyagePhase(): string
+	if self.Ctx ~= nil and self.Ctx.Voyage ~= nil and type(self.Ctx.Voyage.Phase) == "string" then
+		return self.Ctx.Voyage.Phase
+	end
+	if Workspace ~= nil then
+		local attr = Workspace:GetAttribute("TT_VoyagePhase")
+		if type(attr) == "string" and attr ~= "" then
+			return attr
+		end
+	end
+	return "AwaitingValidatedPlayers"
+end
+
+--- Weapon window readiness: launchers are only helm-panel accessible while
+-- the monster is active and vulnerable.
+function ShipStationService:GetWeaponsReady(): boolean
+	local monsters = if self.Ctx ~= nil then self.Ctx.Monsters else nil
+	if monsters == nil then
+		return false
+	end
+	return monsters.Active == true and monsters.Phase == "VulnerableWindow"
+end
+
+--- Server-derived seat check: alive Humanoid seated on the HelmSeat that
+-- belongs to the active ExistingShip, while the voyage allows helm control.
+-- Never reads any client-supplied flag.
+function ShipStationService:IsHelmSeated(player: Player): boolean
 	if player == nil or player.Parent ~= Players then
 		return false
+	end
+	local phase = self:GetVoyagePhase()
+	if LayoutModule ~= nil and type(LayoutModule.isHelmVoyagePhase) == "function" then
+		if not LayoutModule.isHelmVoyagePhase(phase) then
+			return false
+		end
+	elseif phase ~= "ActiveVoyage" and phase ~= "MonsterEncounter" and phase ~= "ReturningToTunnel" then
+		return false
+	end
+	local character = player.Character
+	if character == nil then
+		return false
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if humanoid == nil or humanoid.Health <= 0 then
+		return false
+	end
+	local seat = humanoid.SeatPart
+	if seat == nil or not seat:IsA("Seat") or seat.Name ~= "HelmSeat" then
+		return false
+	end
+	if Workspace == nil then
+		return false
+	end
+	local ship = Workspace:FindFirstChild("ExistingShip")
+	if ship == nil or not ship:IsA("Model") then
+		return false
+	end
+	local root = ship:FindFirstChild("ShipRoot") or ship.PrimaryPart
+	if root == nil or not root:IsA("BasePart") then
+		return false
+	end
+	if root.Parent ~= ship or not root:IsDescendantOf(ship) then
+		return false
+	end
+	if not seat:IsDescendantOf(ship) then
+		return false
+	end
+	if seat.Occupant ~= nil and seat.Occupant ~= humanoid then
+		return false
+	end
+	return true
+end
+
+--- Whether `player` may use `stationId` from the helm panel. When stationId is
+-- given, the station must be allowlisted (launchers only when weapons ready).
+function ShipStationService:isPlayerSeatedAtHelm(player: Player, stationId: string?): boolean
+	if player == nil or player.Parent ~= Players then
+		return false
+	end
+	if stationId ~= nil then
+		if not ShipStationService.isHelmPanelStation(stationId, self:GetWeaponsReady()) then
+			return false
+		end
+	end
+	return self:IsHelmSeated(player)
+end
+
+--- Purely physical proximity check against the station marker (no helm-panel
+-- allowance).
+function ShipStationService:IsNearStationPhysical(player: Player, stationId: string, extraMargin: number?): boolean
+	if player == nil or player.Parent ~= Players then
+		return false
+	end
+	local canonicalId = ShipStationService.resolveStationId(stationId)
+	if canonicalId ~= nil then
+		stationId = canonicalId
 	end
 	local entry = self.Registry[stationId]
 	if entry == nil or entry.Instance == nil or entry.Instance.Parent == nil then
@@ -170,6 +401,117 @@ function ShipStationService:IsNearStation(player: Player, stationId: string, ext
 	end
 	local maxDist = (entry.MaxDistance or 12) + 2 + (extraMargin or 0)
 	return (root.Position - entry.Instance.Position).Magnitude <= maxDist
+end
+
+--- Physical proximity OR server-derived helm-panel access. Used by sibling
+-- services (anchor, cooker, harpoons) alongside their own phase validation.
+function ShipStationService:IsNearStation(player: Player, stationId: string, extraMargin: number?): boolean
+	if self:IsNearStationPhysical(player, stationId, extraMargin) then
+		return true
+	end
+	local canonicalId = ShipStationService.resolveStationId(stationId) or stationId
+	return self:isPlayerSeatedAtHelm(player, canonicalId)
+end
+
+--- Broken Fleet trap marker folder (owned by GreyboxWorld).
+function ShipStationService:GetTrapFolder(): Instance?
+	if Workspace == nil then
+		return nil
+	end
+	local greybox = Workspace:FindFirstChild("TT_Greybox")
+	if greybox == nil then
+		return nil
+	end
+	local fleet = greybox:FindFirstChild("BrokenFleet")
+	if fleet == nil then
+		return nil
+	end
+	return fleet:FindFirstChild("EnvironmentalTrap")
+end
+
+--- Purely physical proximity check against one or more Broken Fleet trap
+-- markers. Requires an alive character; no helm-panel allowance.
+function ShipStationService:IsNearTrapMarker(player: Player, markers: any?, extraMargin: number?): boolean
+	if player == nil or player.Parent ~= Players then
+		return false
+	end
+	local character = player.Character
+	if character == nil then
+		return false
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if humanoid == nil or humanoid.Health <= 0 then
+		return false
+	end
+	local folder = self:GetTrapFolder()
+	if folder == nil then
+		return false
+	end
+	local root = self.Ctx.ServiceUtil ~= nil and self.Ctx.ServiceUtil.getCharacterRoot(player) or nil
+	if root == nil then
+		return false
+	end
+	local names: { string }
+	if type(markers) == "string" then
+		names = { markers }
+	elseif type(markers) == "table" then
+		names = markers
+	else
+		names = { "TrapCenter", "BaitSocket", "ReleaseLever", "PortWinchBase", "StarboardWinchBase", "PortGatePost", "StarboardGatePost" }
+	end
+	local maxDist = (ShipStationService.TrapMarkerMaxDistance or 16) + (extraMargin or 0)
+	for _, markerName in ipairs(names) do
+		if type(markerName) == "string" then
+			local marker = folder:FindFirstChild(markerName)
+			if marker ~= nil and marker:IsA("BasePart") then
+				if (root.Position - marker.Position).Magnitude <= maxDist then
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
+
+--- Server-derived trap action access: alive crew member in an active voyage
+-- phase, either seated at the helm (solo helm-panel access) or physically near
+-- the relevant trap marker, with a per-player action cooldown.
+function ShipStationService:CanUseTrapAction(player: Player, action: any, opts: any?): (boolean, string, any?)
+	if player == nil or player.Parent ~= Players then
+		return false, "Unauthorized", nil
+	end
+	if type(action) ~= "string" or ShipStationService.TrapActionMarkers[action] == nil then
+		return false, "InvalidAction", nil
+	end
+	local character = player.Character
+	local humanoid = character ~= nil and character:FindFirstChildOfClass("Humanoid") or nil
+	if humanoid == nil or humanoid.Health <= 0 then
+		return false, "Unauthorized", nil
+	end
+	local sessionId = self.Ctx.ServiceUtil ~= nil and self.Ctx.ServiceUtil.getPlayerSessionId(player) or nil
+	if sessionId == nil then
+		return false, "NotCrew", nil
+	end
+	local phase = self:GetVoyagePhase()
+	if phase ~= "ActiveVoyage" and phase ~= "MonsterEncounter" then
+		return false, "NotInVoyage", nil
+	end
+	local atHelm = self:IsHelmSeated(player)
+	local nearMarker = self:IsNearTrapMarker(player, ShipStationService.TrapActionMarkers[action])
+	if not atHelm and not nearMarker then
+		return false, "NotInRange", { AtHelm = false, NearTrapMarker = false }
+	end
+	local options = if type(opts) == "table" then opts else {}
+	local now = os.clock()
+	local cooldown = tonumber(options.Cooldown) or self.TrapActionCooldown or ShipStationService.TrapActionCooldown
+	local last = self.TrapLastUse[player]
+	if options.CheckOnly ~= true then
+		if last ~= nil and now - last < cooldown then
+			return false, "RateLimited", { AtHelm = atHelm, NearTrapMarker = nearMarker }
+		end
+		self.TrapLastUse[player] = now
+	end
+	return true, "Ok", { AtHelm = atHelm, NearTrapMarker = nearMarker }
 end
 
 function ShipStationService:_fireResult(player: Player, stationId: string, success: boolean, message: string?, extra: any?)
@@ -196,13 +538,19 @@ function ShipStationService:_fireResult(player: Player, stationId: string, succe
 			SailTrim = root ~= nil and tonumber(root:GetAttribute("StationSailTrim")) or 0,
 			Cargo = self.Ctx.Cargo ~= nil and self.Ctx.Cargo:GetSummary() or nil,
 		}
+		if root ~= nil then
+			local hatchesSecured = root:GetAttribute("TT_HatchesSecured")
+			if hatchesSecured ~= nil then
+				state.HatchesSecured = hatchesSecured == true
+			end
+		end
 		pcall(function()
 			self.Ctx.Remotes.StationState:FireClient(player, state)
 		end)
 	end
 end
 
-function ShipStationService:HandleAction(player: Player, stationId: string, action: string): boolean
+function ShipStationService:HandleAction(player: Player, stationId: string, action: string, clientFromHelm: boolean?): boolean
 	if player == nil or player.Parent ~= Players then
 		return false
 	end
@@ -211,6 +559,11 @@ function ShipStationService:HandleAction(player: Player, stationId: string, acti
 	end
 	if type(action) ~= "string" or #action < 1 or #action > 32 then
 		return false
+	end
+	-- Accept panel aliases (e.g. "Anchor" / "RepairPort") as canonical IDs.
+	local canonicalId = ShipStationService.resolveStationId(stationId)
+	if canonicalId ~= nil then
+		stationId = canonicalId
 	end
 	local entry = self.Registry[stationId]
 	if entry == nil then
@@ -227,13 +580,24 @@ function ShipStationService:HandleAction(player: Player, stationId: string, acti
 	if sessionId == nil then
 		return false
 	end
-	local phase = self.Ctx.Voyage ~= nil and self.Ctx.Voyage.Phase or "AwaitingValidatedPlayers"
-	if entry.RequiresActiveVoyage and phase ~= "ActiveVoyage" and phase ~= "MonsterEncounter" then
-		self:_fireResult(player, stationId, false, "Not underway.")
-		return false
-	end
-	if not self:IsNearStation(player, stationId) then
-		self:_fireResult(player, stationId, false, "Too far from station.")
+	-- Server-derived access: helm-panel access requires the alive Humanoid to
+	-- actually occupy HelmSeat on the active ExistingShip, a helm-allowed voyage
+	-- phase, and an allowlisted station (launchers only when weapons are ready).
+	-- The client's fromHelm boolean is deliberately ignored.
+	local seatedAtHelm = self:IsHelmSeated(player)
+	local nearStation = self:IsNearStationPhysical(player, stationId)
+	local allowed, reason = ShipStationService.resolveStationAccess({
+		StationId = stationId,
+		Action = action,
+		Phase = self:GetVoyagePhase(),
+		RequiresActiveVoyage = entry.RequiresActiveVoyage == true,
+		SeatedAtHelm = seatedAtHelm,
+		NearStation = nearStation,
+		WeaponsReady = self:GetWeaponsReady(),
+		ClientFromHelm = clientFromHelm,
+	})
+	if not allowed then
+		self:_fireResult(player, stationId, false, reason or "Too far from station.")
 		return false
 	end
 	local now = os.clock()
@@ -341,7 +705,46 @@ function ShipStationService:HandleAction(player: Player, stationId: string, acti
 	end
 	if entry.Type == "Cargo" then
 		local summary = self.Ctx.Cargo ~= nil and self.Ctx.Cargo:GetSummary() or { UsedUnits = 0, MaxUnits = 100, EstimatedMarks = 0 }
-		self:_fireResult(player, stationId, true, string.format("Hold %d/%d · est. %d Marks", summary.UsedUnits, summary.MaxUnits, summary.EstimatedMarks), { Cargo = summary })
+		local root = self.Ctx.ServiceUtil.getShipRoot()
+		if root ~= nil and root:GetAttribute("TT_HatchesSecured") == nil then
+			-- New voyages start secured; first toggle opens the hatch.
+			pcall(function()
+				root:SetAttribute("TT_HatchesSecured", true)
+			end)
+		end
+		local currentSecured = root ~= nil and root:GetAttribute("TT_HatchesSecured") == true
+		if action == "SecureHatch" or action == "OpenHatch" or action == "Toggle" then
+			if root == nil then
+				self:_fireResult(player, stationId, false, "Hatch unavailable.", { Cargo = summary })
+				return false
+			end
+			local nextSecured = if action == "SecureHatch" then true
+				elseif action == "OpenHatch" then false
+				else (not currentSecured)
+			root:SetAttribute("TT_HatchesSecured", nextSecured)
+			if self.Ctx.AudioEvent ~= nil then
+				pcall(self.Ctx.AudioEvent, if nextSecured then "Ship.Hatch.Secure" else "Ship.Hatch.Open")
+			end
+			self:_fireResult(
+				player,
+				stationId,
+				true,
+				if nextSecured then "Cargo hatch secured." else "Cargo hatch opened.",
+				{ Cargo = summary, HatchesSecured = nextSecured }
+			)
+			return true
+		end
+		if action == "Check" or action == "Menu" then
+			self:_fireResult(
+				player,
+				stationId,
+				true,
+				if currentSecured then "Cargo hatch secured." else "Cargo hatch open.",
+				{ Cargo = summary, HatchesSecured = currentSecured }
+			)
+			return true
+		end
+		self:_fireResult(player, stationId, true, string.format("Hold %d/%d · est. %d Marks", summary.UsedUnits, summary.MaxUnits, summary.EstimatedMarks), { Cargo = summary, HatchesSecured = currentSecured })
 		return true
 	end
 	if entry.Type == "Navigation" then
@@ -359,15 +762,20 @@ end
 function ShipStationService:Start()
 	self:EnsureMarkers()
 	if self.Ctx.Remotes ~= nil and self.Ctx.Remotes.RequestStationAction ~= nil then
-		self.Ctx.Remotes.RequestStationAction.OnServerEvent:Connect(function(player, stationId, action)
+		self.Ctx.Remotes.RequestStationAction.OnServerEvent:Connect(function(player, stationId, action, fromHelm)
 			if type(stationId) ~= "string" or #stationId < 1 or #stationId > 48 then
 				return
 			end
 			if type(action) ~= "string" or #action < 1 or #action > 32 then
 				return
 			end
+			-- Validate the optional client hint's type, then ignore its value:
+			-- HandleAction derives seat access from server state.
+			if fromHelm ~= nil and type(fromHelm) ~= "boolean" then
+				return
+			end
 			pcall(function()
-				self:HandleAction(player, stationId, action)
+				self:HandleAction(player, stationId, action, fromHelm)
 			end)
 		end)
 	end
@@ -387,6 +795,7 @@ end
 
 function ShipStationService:RemovePlayer(player: Player)
 	self.LastUse[player] = nil
+	self.TrapLastUse[player] = nil
 end
 
 function ShipStationService:Stop()

@@ -4,6 +4,9 @@ ShipInputSetup - builds the Input Action System ShipContext once on the client
 (ReplicatedStorage.Inputs.ShipContext) with keyboard/gamepad bindings and
 best-effort touch UIButton bindings. ShipClient consumes the state cache and
 falls back to its legacy polling when InputContext is unavailable.
+
+MotorOnly actions (throttle W/S, RT/LT, touch AHEAD/ASTERN) are only created
+when opts.auxMotorEnabled == true (or ShipConfig.Controls.AuxMotorEnabled).
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -87,10 +90,40 @@ local function ensureBinding(action: any, name: string, properties: { [string]: 
 	return binding
 end
 
+--- Filter binding specs for the current motor configuration (pure, exported for tests).
+function ShipInputSetup.resolveActions(bindings, auxMotorEnabled)
+	local out = {}
+	for _, spec in ipairs((bindings and bindings.BoolActions) or {}) do
+		if spec.MotorOnly ~= true or auxMotorEnabled == true then
+			out[#out + 1] = spec
+		end
+	end
+	return out
+end
+
+local function resolveAuxMotorEnabled(opts)
+	if type(opts.auxMotorEnabled) == "boolean" then
+		return opts.auxMotorEnabled
+	end
+	local ok, config = pcall(function()
+		local folder = ReplicatedStorage:FindFirstChild("ShipShared")
+		local mod = folder ~= nil and folder:FindFirstChild("ShipConfig")
+		if mod == nil then
+			return nil
+		end
+		return require(mod)
+	end)
+	if ok and type(config) == "table" and type(config.Controls) == "table" then
+		return config.Controls.AuxMotorEnabled == true
+	end
+	return false
+end
+
 function ShipInputSetup.new(opts: any?)
 	opts = if type(opts) == "table" then opts else {}
 	local self = setmetatable({}, ShipInputSetup)
 	self.Available = false
+	self.AuxMotorEnabled = resolveAuxMotorEnabled(opts)
 	self.State = {
 		forward = false,
 		reverse = false,
@@ -133,8 +166,8 @@ function ShipInputSetup.new(opts: any?)
 			ContextPriority = 2000,
 			ContextSink = true,
 			BoolActions = {
-				{ Action = "HelmThrottleForward", StateKey = "forward", Keyboard = "W", Gamepad = "ButtonR2", TouchButton = "ThrottleUp" },
-				{ Action = "HelmThrottleReverse", StateKey = "reverse", Keyboard = "S", Gamepad = "ButtonL2", TouchButton = "ThrottleDown" },
+				{ Action = "HelmThrottleForward", StateKey = "forward", Keyboard = "W", Gamepad = "ButtonR2", TouchButton = "ThrottleUp", MotorOnly = true },
+				{ Action = "HelmThrottleReverse", StateKey = "reverse", Keyboard = "S", Gamepad = "ButtonL2", TouchButton = "ThrottleDown", MotorOnly = true },
 				{ Action = "HelmRudderLeft", StateKey = "rudderLeft", Keyboard = "A", Gamepad = "DPadLeft", TouchButton = "RudderLeft" },
 				{ Action = "HelmRudderRight", StateKey = "rudderRight", Keyboard = "D", Gamepad = "DPadRight", TouchButton = "RudderRight" },
 				{ Action = "HelmSailIncrease", StateKey = "sailIncrease", Keyboard = "E", Gamepad = "DPadUp", TouchButton = "TrimUp" },
@@ -182,7 +215,7 @@ function ShipInputSetup.new(opts: any?)
 		return nil
 	end
 
-	for _, spec in ipairs(bindingsModule.BoolActions or {}) do
+	for _, spec in ipairs(ShipInputSetup.resolveActions(bindingsModule, self.AuxMotorEnabled)) do
 		local action = ensureAction(context, spec.Action, (Enum :: any).InputActionType.Bool)
 		if action ~= nil then
 			local kb = keyCode(spec.Keyboard)
@@ -253,8 +286,12 @@ end
 
 function ShipInputSetup:read()
 	local s = self.State
+	local throttle = 0
+	if self.AuxMotorEnabled then
+		throttle = math.clamp((if s.forward then 1 else 0) - (if s.reverse then 1 else 0), -1, 1)
+	end
 	return {
-		Throttle = math.clamp((if s.forward then 1 else 0) - (if s.reverse then 1 else 0), -1, 1),
+		Throttle = throttle,
 		Rudder = math.clamp((if s.rudderRight then 1 else 0) - (if s.rudderLeft then 1 else 0), -1, 1),
 		SailTrim = math.clamp((if s.sailIncrease then 1 else 0) - (if s.sailDecrease then 1 else 0), -1, 1),
 		Brake = if s.brake then 1 else 0,

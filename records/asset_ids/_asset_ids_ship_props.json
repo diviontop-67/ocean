@@ -1,0 +1,67 @@
+{
+  "note": "User-supplied ship props processed by tools/process_ship_props.py, uploaded via Studio MCP open_cloud_invoke POST /assets/v1/assets (assetType Model), then inserted with InsertService:LoadAsset into ReplicatedStorage.TempestTideAssets. Studio Edit verification: every template is a Model with a MeshPart and importer-generated SurfaceAppearance ColorMap.",
+  "registry": "records/asset_ids/_asset_ids_ship_props.json",
+  "date": "2026-12-25",
+  "models": {
+    "Ship_Cooker_A": {
+      "assetId": 92157408831523,
+      "displayName": "TempestTide_Ship_Cooker_A",
+      "state": "Active",
+      "moderationState": "Approved",
+      "meshId": 120385453736628,
+      "colorMap": 131496485666870,
+      "sourceGlb": "assets/models/shipprops/Ship_Cooker_A.glb",
+      "templatePath": "ReplicatedStorage.TempestTideAssets.ShipProps.Ship_Cooker_A",
+      "dimensionsStuds": [5.4, 2.9537, 3.4173],
+      "triangles": 9000
+    },
+    "Ship_Anchor_A": {
+      "assetId": 104875168614414,
+      "displayName": "TempestTide_Ship_Anchor_A",
+      "state": "Active",
+      "moderationState": "Approved",
+      "meshId": 108637003297747,
+      "colorMap": 104875865729708,
+      "sourceGlb": "assets/models/shipprops/Ship_Anchor_A.glb",
+      "templatePath": "ReplicatedStorage.TempestTideAssets.ShipProps.Ship_Anchor_A",
+      "dimensionsStuds": [4.8, 1.8455, 3.7153],
+      "triangles": 6999
+    },
+    "Ship_RepairBox_A": {
+      "assetId": 75536244708518,
+      "displayName": "TempestTide_Ship_RepairBox_A",
+      "state": "Active",
+      "moderationState": "Approved",
+      "meshId": 93265568729086,
+      "colorMap": 116362996542535,
+      "sourceGlb": "assets/models/shipprops/Ship_RepairBox_A.glb",
+      "templatePath": "ReplicatedStorage.TempestTideAssets.ShipProps.Ship_RepairBox_A",
+      "dimensionsStuds": [3.8, 2.4322, 2.3158],
+      "triangles": 6000
+    },
+    "Ship_Cannon_A": {
+      "assetId": 85701504729221,
+      "displayName": "TempestTide_Ship_Cannon_A",
+      "state": "Active",
+      "moderationState": "Approved",
+      "meshId": 122976323125565,
+      "colorMap": 74811730335454,
+      "sourceGlb": "assets/models/shipprops/Ship_Cannon_A.glb",
+      "templatePath": "ReplicatedStorage.TempestTideAssets.ShipProps.Ship_Cannon_A",
+      "dimensionsStuds": [7.2, 4.0985, 5.3408],
+      "triangles": 7000
+    },
+    "Ship_Hull_A": {
+      "assetId": 98958693425745,
+      "displayName": "TempestTide_Ship_Hull_A",
+      "state": "Active",
+      "moderationState": "Approved",
+      "meshId": 88524084115312,
+      "colorMap": 127474475103799,
+      "sourceGlb": "assets/models/shipprops/Ship_Hull_A.glb",
+      "templatePath": "ReplicatedStorage.TempestTideAssets.Wrecks.Ship_Hull_A",
+      "dimensionsStuds": [40, 10.7158, 14.6109],
+      "triangles": 10000
+    }
+  }
+}

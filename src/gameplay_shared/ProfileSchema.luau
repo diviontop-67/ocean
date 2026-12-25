@@ -88,6 +88,9 @@ function Schema.Default(): { [string]: any }
 		TutorialSeen = {},
 		ProcessedSettlements = {},
 		ProcessedSettlementOrder = {},
+		-- Broken Fleet trap specimen collection (bounded lifetime count + per-monster record).
+		SpecimensCollected = 0,
+		TrapSpecimen = {},
 		LifetimeStats = {
 			VoyagesCompleted = 0,
 			VoyagesReturned = 0,
@@ -98,6 +101,7 @@ function Schema.Default(): { [string]: any }
 			FishCaught = 0,
 			FishCooked = 0,
 			RefitsPurchased = 0,
+			TrapSpecimens = 0,
 		},
 		LifetimeVoyages = 0,
 		LifetimeMonsterEncounters = 0,
@@ -250,6 +254,18 @@ function Schema.Reconcile(data: any): { [string]: any }
 	end
 	out.LifetimeVoyages = finiteInt(out.LifetimeVoyages, out.LifetimeStats.VoyagesCompleted, 0)
 	out.LifetimeMonsterEncounters = finiteInt(out.LifetimeMonsterEncounters, out.LifetimeStats.MonstersEscaped + out.LifetimeStats.MonstersDrivenOff + out.LifetimeStats.MonstersDefeated, 0)
+	out.SpecimensCollected = math.clamp(finiteInt(out.SpecimensCollected, 0, 0), 0, 999)
+	if type(out.TrapSpecimen) ~= "table" then
+		out.TrapSpecimen = {}
+	end
+	for monsterId, entry in pairs(out.TrapSpecimen) do
+		if type(monsterId) ~= "string" or type(entry) ~= "table" then
+			out.TrapSpecimen[monsterId] = nil
+		else
+			entry.Count = math.clamp(finiteInt(entry.Count, 0, 0), 0, 999)
+			entry.LastCollectedAt = finiteInt(entry.LastCollectedAt, 0, 0)
+		end
+	end
 	if type(out.UnlockedCosmetics) ~= "table" then
 		out.UnlockedCosmetics = {}
 	end

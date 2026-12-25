@@ -1,0 +1,169 @@
+{
+  "schema": "tempest_tide.ocean_look_maps.v1",
+  "lookId": "WindCombedSteel",
+  "displayName": "Wind-Combed Steel",
+  "generator": "tools/generate_ocean_surface_maps.py",
+  "generatorSha256": "89ad3bc2e40ffca4a385e5dd10f009fbdafed60db1ac59e09b2b61dc5a1cefca",
+  "seed": 20261252,
+  "resolution": {
+    "width": 1024,
+    "height": 1024
+  },
+  "tileable": true,
+  "deterministic": true,
+  "metalnessMap": null,
+  "metalnessNote": "Water is dielectric; no metalness map is generated or bound.",
+  "uv": {
+    "baseUvAngleDeg": -14.04,
+    "uvAngleOffsetDeg": 0.0,
+    "primaryStreakAxisDeg": -14.04,
+    "textureSpace": "U right, V down; ridges run along the streak axis; wavevectors are perpendicular (axis + 90 deg)"
+  },
+  "noise": {
+    "method": "periodic Hermitian FFT integer wavevectors (seamless in U and V), deterministic seeded",
+    "primaryFeaturePx": [
+      20.0,
+      72.0
+    ],
+    "secondaryFeaturePx": [
+      52.0,
+      116.0
+    ],
+    "secondaryAmplitudeRatio": 0.285,
+    "secondaryAngleOffsetDeg": -28.0,
+    "thirdAmplitudeRatio": 0.1,
+    "normalSlopeRmsTarget": 0.165,
+    "normalStrength": 0.957632,
+    "normalEncoding": "OpenGL tangent-space, green NOT inverted, flat = (127,127,255)",
+    "normalOrientationSelfTest": "pass",
+    "colorAmplitude": 13.5
+  },
+  "roughnessTarget": {
+    "median": 0.68,
+    "range": [
+      0.55,
+      0.82
+    ],
+    "fleckMax": null,
+    "smoothLaneMin": 0.42,
+    "measured": {
+      "mean": 0.6753,
+      "median": 0.6784,
+      "min": 0.4196,
+      "max": 0.8392,
+      "p10": 0.5765,
+      "p25": 0.6275,
+      "p75": 0.7255,
+      "p90": 0.7686,
+      "std": 0.0762
+    },
+    "fractionWithinRange": 0.9181
+  },
+  "maps": {
+    "Color": {
+      "file": "StormOcean_WindCombedSteel_Color.png",
+      "relativePath": "assets/textures/ocean/wind_combed_steel/StormOcean_WindCombedSteel_Color.png",
+      "sha256": "3be6897e4cecedc43270227826a510953c12a4e0adc294372fa2d68d59eee003",
+      "bytes": 285650,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "pixelFormat": "RGB PNG, 24-bit (no alpha)",
+      "seam": {
+        "edgeRatio": 1.0111,
+        "derivativeRatio": 1.0506,
+        "threshold": 1.35,
+        "pass": true
+      },
+      "stats": {
+        "meanRGB01": [
+          0.4902,
+          0.502,
+          0.5137
+        ],
+        "stdRGB01": [
+          0.053,
+          0.053,
+          0.053
+        ],
+        "min": 0.2314,
+        "max": 0.749,
+        "contrastStd": 0.053
+      }
+    },
+    "Normal": {
+      "file": "StormOcean_WindCombedSteel_Normal.png",
+      "relativePath": "assets/textures/ocean/wind_combed_steel/StormOcean_WindCombedSteel_Normal.png",
+      "sha256": "15b5142292f87cff490752e9d86554d94cb81787fadd943b85fc1c1baa6e97ec",
+      "bytes": 813334,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "pixelFormat": "RGB PNG, 24-bit (no alpha)",
+      "seam": {
+        "edgeRatio": 1.0742,
+        "derivativeRatio": 1.0009,
+        "threshold": 1.35,
+        "pass": true
+      },
+      "stats": {
+        "slopeStdX": 0.0546,
+        "slopeStdY": 0.1487,
+        "minBlue": 0.8039,
+        "meanRGB01": [
+          0.498,
+          0.498,
+          0.9912
+        ],
+        "sampleCenterRGB": [
+          127,
+          113,
+          254
+        ],
+        "convention": "OpenGL tangent-space; green not inverted; flat reference (127,127,255)"
+      }
+    },
+    "Roughness": {
+      "file": "StormOcean_WindCombedSteel_Roughness.png",
+      "relativePath": "assets/textures/ocean/wind_combed_steel/StormOcean_WindCombedSteel_Roughness.png",
+      "sha256": "892c628508589c83b1671ee19e6ea2aad1f1f5d872b264029261f41a7bbac227",
+      "bytes": 288614,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "L",
+      "pixelFormat": "8-bit grayscale PNG (L)",
+      "seam": {
+        "edgeRatio": 0.9696,
+        "derivativeRatio": 0.951,
+        "threshold": 1.35,
+        "pass": true
+      },
+      "stats": {
+        "mean": 0.6753,
+        "median": 0.6784,
+        "min": 0.4196,
+        "max": 0.8392,
+        "p10": 0.5765,
+        "p25": 0.6275,
+        "p75": 0.7255,
+        "p90": 0.7686,
+        "std": 0.0762
+      }
+    }
+  },
+  "seamSummary": {
+    "checkedMaps": [
+      "Color",
+      "Normal",
+      "Roughness"
+    ],
+    "allPass": true
+  },
+  "notes": "Neutral detail only: no ocean stage colour, foam, lighting, silver glints, alpha or metalness is baked into these maps."
+}

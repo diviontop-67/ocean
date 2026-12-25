@@ -1,0 +1,551 @@
+{
+  "generator": "tools/process_custom_marine_assets.py",
+  "generatedUtc": "2026-12-24T22:06:41Z",
+  "units": "studs",
+  "coordinateSystem": {
+    "up": "+Y",
+    "front": "-Z",
+    "handedness": "right-handed glTF"
+  },
+  "note": "Upload each GLB via Studio MCP (open_cloud_invoke style asset upload) in uploadOrder: hero LODs first, then LOD1/LOD2. Embedded textures travel with the GLB; shared copies live under textures/custom/. Items with uploadStatus='uploaded' already have a real Roblox assetId (e.g. FishingRod_Basic_A hero Model from records/asset_ids/_asset_ids_woodenship.json) and must not be re-uploaded; pending items still need upload. After upload, set assetId on the matching entry in asset_manifest.json and in records/asset_ids/assets_custom_marine.json.",
+  "assetIdPolicy": "assetId null = pending upload; fill integer Roblox asset id after Studio MCP upload.",
+  "logicalKeys": [
+    "FishingRod_Basic_A",
+    "Fish_LongBass_A",
+    "Fish_LargemouthBass_A",
+    "Fish_Koi_A",
+    "Fish_ReefFish_A",
+    "Coral_ReefCluster_A"
+  ],
+  "count": 16,
+  "pendingCount": 15,
+  "uploadedCount": 1,
+  "items": [
+    {
+      "uploadOrder": 1,
+      "logicalKey": "FishingRod_Basic_A",
+      "baseKey": "FishingRod_Basic_A",
+      "lod": 0,
+      "category": "equipment",
+      "file": "equipment/FishingRod_Basic_A.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/equipment/FishingRod_Basic_A.glb",
+      "displayName": "Fishing Rod - Basic A",
+      "description": "Hero bamboo fishing rod with reel, line and hook. Grip pivot at origin; rod extends toward -Z, arcs +Y, hook hangs below tip. Static mesh.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "equipment",
+        "custom-marine",
+        "lod0"
+      ],
+      "triangles": 5000,
+      "vertices": 7820,
+      "glbBytes": 2974116,
+      "sha256": "99b51c13ed881f42d816dc93dadddc1c944529aa4afc522ebfce955456e4cf98",
+      "textures": {
+        "albedo": "textures/custom/fishingrod_basic_a_albedo.jpg",
+        "normal": "textures/custom/fishingrod_basic_a_normal.png",
+        "orm": "textures/custom/fishingrod_basic_a_orm.png"
+      },
+      "manifestLods": [
+        "equipment/FishingRod_Basic_A.glb",
+        "equipment/FishingRod_Basic_A_LOD1.glb"
+      ],
+      "assetId": 81466539814810,
+      "uploadStatus": "uploaded"
+    },
+    {
+      "uploadOrder": 2,
+      "logicalKey": "FishingRod_Basic_A_LOD1",
+      "baseKey": "FishingRod_Basic_A",
+      "lod": 1,
+      "category": "equipment",
+      "file": "equipment/FishingRod_Basic_A_LOD1.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/equipment/FishingRod_Basic_A_LOD1.glb",
+      "displayName": "Fishing Rod - Basic A (LOD1)",
+      "description": "LOD1 for Fishing Rod - Basic A. Hero bamboo fishing rod with reel, line and hook. Grip pivot at origin; rod extends toward -Z, arcs +Y, hook hangs below tip. Static mesh.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "equipment",
+        "custom-marine",
+        "lod1"
+      ],
+      "triangles": 2000,
+      "vertices": 2892,
+      "glbBytes": 604300,
+      "sha256": "931fd9347b26a8ac20beb9087d62adb5410ce4a3ea29d5bed43ed69e5dbc3006",
+      "textures": {
+        "albedo": "textures/custom/fishingrod_basic_a_lod1_albedo.jpg",
+        "normal": "textures/custom/fishingrod_basic_a_lod1_normal.png"
+      },
+      "manifestLods": [
+        "equipment/FishingRod_Basic_A.glb",
+        "equipment/FishingRod_Basic_A_LOD1.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 3,
+      "logicalKey": "Fish_LongBass_A",
+      "baseKey": "Fish_LongBass_A",
+      "lod": 0,
+      "category": "fauna",
+      "file": "fauna/Fish_LongBass_A.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/fauna/Fish_LongBass_A.glb",
+      "displayName": "Long Bass",
+      "description": "Long slender bass game fish, preserved fins. Centered pivot, +Y up, -Z forward.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "fauna",
+        "custom-marine",
+        "lod0"
+      ],
+      "triangles": 3600,
+      "vertices": 4938,
+      "glbBytes": 2104384,
+      "sha256": "e5707b84325d097f8df2c113c9db4d2fb7ca682974d922c100115a6a0c6d99af",
+      "textures": {
+        "albedo": "textures/custom/fish_longbass_a_albedo.jpg",
+        "normal": "textures/custom/fish_longbass_a_normal.png"
+      },
+      "manifestLods": [
+        "fauna/Fish_LongBass_A.glb",
+        "fauna/Fish_LongBass_A_LOD1.glb",
+        "fauna/Fish_LongBass_A_LOD2.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 4,
+      "logicalKey": "Fish_LongBass_A_LOD1",
+      "baseKey": "Fish_LongBass_A",
+      "lod": 1,
+      "category": "fauna",
+      "file": "fauna/Fish_LongBass_A_LOD1.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/fauna/Fish_LongBass_A_LOD1.glb",
+      "displayName": "Long Bass (LOD1)",
+      "description": "LOD1 for Long Bass. Long slender bass game fish, preserved fins. Centered pivot, +Y up, -Z forward.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "fauna",
+        "custom-marine",
+        "lod1"
+      ],
+      "triangles": 1000,
+      "vertices": 1422,
+      "glbBytes": 626584,
+      "sha256": "2dea8bdf9dfb678e980261b8beee69e9189e50b68a25b5846c789d715f999a91",
+      "textures": {
+        "albedo": "textures/custom/fish_longbass_a_lod1_albedo.jpg",
+        "normal": "textures/custom/fish_longbass_a_lod1_normal.png"
+      },
+      "manifestLods": [
+        "fauna/Fish_LongBass_A.glb",
+        "fauna/Fish_LongBass_A_LOD1.glb",
+        "fauna/Fish_LongBass_A_LOD2.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 5,
+      "logicalKey": "Fish_LongBass_A_LOD2",
+      "baseKey": "Fish_LongBass_A",
+      "lod": 2,
+      "category": "fauna",
+      "file": "fauna/Fish_LongBass_A_LOD2.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/fauna/Fish_LongBass_A_LOD2.glb",
+      "displayName": "Long Bass (LOD2)",
+      "description": "LOD2 for Long Bass. Long slender bass game fish, preserved fins. Centered pivot, +Y up, -Z forward.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "fauna",
+        "custom-marine",
+        "lod2"
+      ],
+      "triangles": 260,
+      "vertices": 528,
+      "glbBytes": 184776,
+      "sha256": "7046680af79307ebeca36bc14aee468318a1ce2d9bea43af1d9b3c4d435246a8",
+      "textures": {
+        "albedo": "textures/custom/fish_longbass_a_lod2_albedo.jpg",
+        "normal": "textures/custom/fish_longbass_a_lod2_normal.png"
+      },
+      "manifestLods": [
+        "fauna/Fish_LongBass_A.glb",
+        "fauna/Fish_LongBass_A_LOD1.glb",
+        "fauna/Fish_LongBass_A_LOD2.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 6,
+      "logicalKey": "Fish_LargemouthBass_A",
+      "baseKey": "Fish_LargemouthBass_A",
+      "lod": 0,
+      "category": "fauna",
+      "file": "fauna/Fish_LargemouthBass_A.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/fauna/Fish_LargemouthBass_A.glb",
+      "displayName": "Largemouth Bass",
+      "description": "Chunky largemouth bass with red fins and open mouth. Centered pivot, +Y up, -Z forward.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "fauna",
+        "custom-marine",
+        "lod0"
+      ],
+      "triangles": 4200,
+      "vertices": 5881,
+      "glbBytes": 2253636,
+      "sha256": "28c5145fe366bddf02f0afad2d2226cba2a7c8c0e8d5ca3f2b0dcd87c839995c",
+      "textures": {
+        "albedo": "textures/custom/fish_largemouthbass_a_albedo.jpg",
+        "normal": "textures/custom/fish_largemouthbass_a_normal.png"
+      },
+      "manifestLods": [
+        "fauna/Fish_LargemouthBass_A.glb",
+        "fauna/Fish_LargemouthBass_A_LOD1.glb",
+        "fauna/Fish_LargemouthBass_A_LOD2.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 7,
+      "logicalKey": "Fish_LargemouthBass_A_LOD1",
+      "baseKey": "Fish_LargemouthBass_A",
+      "lod": 1,
+      "category": "fauna",
+      "file": "fauna/Fish_LargemouthBass_A_LOD1.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/fauna/Fish_LargemouthBass_A_LOD1.glb",
+      "displayName": "Largemouth Bass (LOD1)",
+      "description": "LOD1 for Largemouth Bass. Chunky largemouth bass with red fins and open mouth. Centered pivot, +Y up, -Z forward.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "fauna",
+        "custom-marine",
+        "lod1"
+      ],
+      "triangles": 1100,
+      "vertices": 1656,
+      "glbBytes": 662208,
+      "sha256": "557cfcb7e389de65b36712cd30eb28642f1b05e5430e782591f933b57250d906",
+      "textures": {
+        "albedo": "textures/custom/fish_largemouthbass_a_lod1_albedo.jpg",
+        "normal": "textures/custom/fish_largemouthbass_a_lod1_normal.png"
+      },
+      "manifestLods": [
+        "fauna/Fish_LargemouthBass_A.glb",
+        "fauna/Fish_LargemouthBass_A_LOD1.glb",
+        "fauna/Fish_LargemouthBass_A_LOD2.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 8,
+      "logicalKey": "Fish_LargemouthBass_A_LOD2",
+      "baseKey": "Fish_LargemouthBass_A",
+      "lod": 2,
+      "category": "fauna",
+      "file": "fauna/Fish_LargemouthBass_A_LOD2.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/fauna/Fish_LargemouthBass_A_LOD2.glb",
+      "displayName": "Largemouth Bass (LOD2)",
+      "description": "LOD2 for Largemouth Bass. Chunky largemouth bass with red fins and open mouth. Centered pivot, +Y up, -Z forward.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "fauna",
+        "custom-marine",
+        "lod2"
+      ],
+      "triangles": 279,
+      "vertices": 595,
+      "glbBytes": 193188,
+      "sha256": "4107686d8bbbcd01963a6dbfb1aa5ec8c7e6523f776df768fc3b02a55431f1ca",
+      "textures": {
+        "albedo": "textures/custom/fish_largemouthbass_a_lod2_albedo.jpg",
+        "normal": "textures/custom/fish_largemouthbass_a_lod2_normal.png"
+      },
+      "manifestLods": [
+        "fauna/Fish_LargemouthBass_A.glb",
+        "fauna/Fish_LargemouthBass_A_LOD1.glb",
+        "fauna/Fish_LargemouthBass_A_LOD2.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 9,
+      "logicalKey": "Fish_Koi_A",
+      "baseKey": "Fish_Koi_A",
+      "lod": 0,
+      "category": "fauna",
+      "file": "fauna/Fish_Koi_A.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/fauna/Fish_Koi_A.glb",
+      "displayName": "Koi Fish",
+      "description": "Red-and-white koi in an arched leaping pose. Centered pivot, +Y up, head toward -Z.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "fauna",
+        "custom-marine",
+        "lod0"
+      ],
+      "triangles": 3400,
+      "vertices": 6312,
+      "glbBytes": 1923892,
+      "sha256": "b9f96ccdb0c350222175591c0de7622b18fb2c4fddd9039dd0849ab8d0ab0f5a",
+      "textures": {
+        "albedo": "textures/custom/fish_koi_a_albedo.jpg",
+        "normal": "textures/custom/fish_koi_a_normal.png"
+      },
+      "manifestLods": [
+        "fauna/Fish_Koi_A.glb",
+        "fauna/Fish_Koi_A_LOD1.glb",
+        "fauna/Fish_Koi_A_LOD2.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 10,
+      "logicalKey": "Fish_Koi_A_LOD1",
+      "baseKey": "Fish_Koi_A",
+      "lod": 1,
+      "category": "fauna",
+      "file": "fauna/Fish_Koi_A_LOD1.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/fauna/Fish_Koi_A_LOD1.glb",
+      "displayName": "Koi Fish (LOD1)",
+      "description": "LOD1 for Koi Fish. Red-and-white koi in an arched leaping pose. Centered pivot, +Y up, head toward -Z.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "fauna",
+        "custom-marine",
+        "lod1"
+      ],
+      "triangles": 1000,
+      "vertices": 1971,
+      "glbBytes": 577864,
+      "sha256": "61c7388869b75b52ce7e23fd97b82f1c7adbd59d367ee707a56b5de57a25c39c",
+      "textures": {
+        "albedo": "textures/custom/fish_koi_a_lod1_albedo.jpg",
+        "normal": "textures/custom/fish_koi_a_lod1_normal.png"
+      },
+      "manifestLods": [
+        "fauna/Fish_Koi_A.glb",
+        "fauna/Fish_Koi_A_LOD1.glb",
+        "fauna/Fish_Koi_A_LOD2.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 11,
+      "logicalKey": "Fish_Koi_A_LOD2",
+      "baseKey": "Fish_Koi_A",
+      "lod": 2,
+      "category": "fauna",
+      "file": "fauna/Fish_Koi_A_LOD2.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/fauna/Fish_Koi_A_LOD2.glb",
+      "displayName": "Koi Fish (LOD2)",
+      "description": "LOD2 for Koi Fish. Red-and-white koi in an arched leaping pose. Centered pivot, +Y up, head toward -Z.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "fauna",
+        "custom-marine",
+        "lod2"
+      ],
+      "triangles": 240,
+      "vertices": 524,
+      "glbBytes": 170792,
+      "sha256": "a4bbc21e91267446ceab6c93f95f6185fe6dfd752b867cf66a4781e02478a92d",
+      "textures": {
+        "albedo": "textures/custom/fish_koi_a_lod2_albedo.jpg",
+        "normal": "textures/custom/fish_koi_a_lod2_normal.png"
+      },
+      "manifestLods": [
+        "fauna/Fish_Koi_A.glb",
+        "fauna/Fish_Koi_A_LOD1.glb",
+        "fauna/Fish_Koi_A_LOD2.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 12,
+      "logicalKey": "Fish_ReefFish_A",
+      "baseKey": "Fish_ReefFish_A",
+      "lod": 0,
+      "category": "fauna",
+      "file": "fauna/Fish_ReefFish_A.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/fauna/Fish_ReefFish_A.glb",
+      "displayName": "Reef Fish (Realisticfish1)",
+      "description": "Mottled realistic reef fish (source realisticfish1.glb) with wet-sheen roughness map on hero. Centered pivot, +Y up, -Z forward.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "fauna",
+        "custom-marine",
+        "lod0"
+      ],
+      "triangles": 4200,
+      "vertices": 7459,
+      "glbBytes": 2576804,
+      "sha256": "83d6040fcbdef6c4707d150afaeaa8c6f8d579fa77b9ac597874ea639e593205",
+      "textures": {
+        "albedo": "textures/custom/fish_reeffish_a_albedo.jpg",
+        "normal": "textures/custom/fish_reeffish_a_normal.png",
+        "orm": "textures/custom/fish_reeffish_a_orm.png"
+      },
+      "manifestLods": [
+        "fauna/Fish_ReefFish_A.glb",
+        "fauna/Fish_ReefFish_A_LOD1.glb",
+        "fauna/Fish_ReefFish_A_LOD2.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 13,
+      "logicalKey": "Fish_ReefFish_A_LOD1",
+      "baseKey": "Fish_ReefFish_A",
+      "lod": 1,
+      "category": "fauna",
+      "file": "fauna/Fish_ReefFish_A_LOD1.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/fauna/Fish_ReefFish_A_LOD1.glb",
+      "displayName": "Reef Fish (Realisticfish1) (LOD1)",
+      "description": "LOD1 for Reef Fish (Realisticfish1). Mottled realistic reef fish (source realisticfish1.glb) with wet-sheen roughness map on hero. Centered pivot, +Y up, -Z forward.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "fauna",
+        "custom-marine",
+        "lod1"
+      ],
+      "triangles": 1100,
+      "vertices": 2145,
+      "glbBytes": 570948,
+      "sha256": "0ac0df9876e3868a83df5be2609d949f6b0970e6e58c943ac76ce6ce356c818d",
+      "textures": {
+        "albedo": "textures/custom/fish_reeffish_a_lod1_albedo.jpg",
+        "normal": "textures/custom/fish_reeffish_a_lod1_normal.png"
+      },
+      "manifestLods": [
+        "fauna/Fish_ReefFish_A.glb",
+        "fauna/Fish_ReefFish_A_LOD1.glb",
+        "fauna/Fish_ReefFish_A_LOD2.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 14,
+      "logicalKey": "Fish_ReefFish_A_LOD2",
+      "baseKey": "Fish_ReefFish_A",
+      "lod": 2,
+      "category": "fauna",
+      "file": "fauna/Fish_ReefFish_A_LOD2.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/fauna/Fish_ReefFish_A_LOD2.glb",
+      "displayName": "Reef Fish (Realisticfish1) (LOD2)",
+      "description": "LOD2 for Reef Fish (Realisticfish1). Mottled realistic reef fish (source realisticfish1.glb) with wet-sheen roughness map on hero. Centered pivot, +Y up, -Z forward.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "fauna",
+        "custom-marine",
+        "lod2"
+      ],
+      "triangles": 300,
+      "vertices": 718,
+      "glbBytes": 169656,
+      "sha256": "2daff9944ee94f1d34bd80ab7deb068e180635aaa66a6d7fe40809544f435003",
+      "textures": {
+        "albedo": "textures/custom/fish_reeffish_a_lod2_albedo.jpg",
+        "normal": "textures/custom/fish_reeffish_a_lod2_normal.png"
+      },
+      "manifestLods": [
+        "fauna/Fish_ReefFish_A.glb",
+        "fauna/Fish_ReefFish_A_LOD1.glb",
+        "fauna/Fish_ReefFish_A_LOD2.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 15,
+      "logicalKey": "Coral_ReefCluster_A",
+      "baseKey": "Coral_ReefCluster_A",
+      "lod": 0,
+      "category": "coral",
+      "file": "coral/Coral_ReefCluster_A.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/coral/Coral_ReefCluster_A.glb",
+      "displayName": "Reef Coral Cluster",
+      "description": "Mixed branching/sea-fan coral reef centerpiece on rock base. Grounded base pivot (min Y=0, XY centered), +Y up, front faces -Z. Sized for a 12-20 stud reef centerpiece.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "coral",
+        "custom-marine",
+        "lod0"
+      ],
+      "triangles": 5200,
+      "vertices": 9766,
+      "glbBytes": 2498292,
+      "sha256": "9680a855316e5cd600574fa6646e5830f86735de0f880f54bc28116d08d553ae",
+      "textures": {
+        "albedo": "textures/custom/coral_reefcluster_a_albedo.jpg",
+        "normal": "textures/custom/coral_reefcluster_a_normal.png"
+      },
+      "manifestLods": [
+        "coral/Coral_ReefCluster_A.glb",
+        "coral/Coral_ReefCluster_A_LOD1.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    },
+    {
+      "uploadOrder": 16,
+      "logicalKey": "Coral_ReefCluster_A_LOD1",
+      "baseKey": "Coral_ReefCluster_A",
+      "lod": 1,
+      "category": "coral",
+      "file": "coral/Coral_ReefCluster_A_LOD1.glb",
+      "absolutePath": "C:/Users/divya/downloads/ocean/assets/models/underwater/coral/Coral_ReefCluster_A_LOD1.glb",
+      "displayName": "Reef Coral Cluster (LOD1)",
+      "description": "LOD1 for Reef Coral Cluster. Mixed branching/sea-fan coral reef centerpiece on rock base. Grounded base pivot (min Y=0, XY centered), +Y up, front faces -Z. Sized for a 12-20 stud reef centerpiece.",
+      "tags": [
+        "tempest-tide",
+        "underwater",
+        "coral",
+        "custom-marine",
+        "lod1"
+      ],
+      "triangles": 1600,
+      "vertices": 3181,
+      "glbBytes": 742112,
+      "sha256": "58e8871c4c41902931065c697fcf5b068f2525a721ed0dabab9338e46face531",
+      "textures": {
+        "albedo": "textures/custom/coral_reefcluster_a_lod1_albedo.jpg",
+        "normal": "textures/custom/coral_reefcluster_a_lod1_normal.png"
+      },
+      "manifestLods": [
+        "coral/Coral_ReefCluster_A.glb",
+        "coral/Coral_ReefCluster_A_LOD1.glb"
+      ],
+      "assetId": null,
+      "uploadStatus": "pending"
+    }
+  ]
+}

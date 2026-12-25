@@ -10,20 +10,15 @@ Vector2 = roblox.Vector2
 CFrame = roblox.CFrame
 
 local CLOCK = 1000.0
-local workspaceMock = { debugMode = nil }
+local workspaceMock = { attrs = {} }
 function workspaceMock:GetServerTimeNow()
 	return CLOCK
 end
 function workspaceMock:GetAttribute(name)
-	if name == "WaveDebugMode" then
-		return self.debugMode
-	end
-	return nil
+	return self.attrs[name]
 end
 function workspaceMock:SetAttribute(name, value)
-	if name == "WaveDebugMode" then
-		self.debugMode = value
-	end
+	self.attrs[name] = value
 end
 workspace = workspaceMock
 Workspace = workspaceMock
@@ -297,6 +292,16 @@ approx(WaterSurfaceSampler.getRegionBlend(Vector3.new(-420, 0, 245)), 1, 1e-12, 
 assert(WaterSurfaceSampler.isCaveRegion(Vector3.new(-420, 0, 300)) == true, "isCaveRegion inside")
 assert(WaterSurfaceSampler.isCaveRegion(Vector3.new(-420, 0, 260)) == false, "isCaveRegion outside")
 
+-- Finite tunnel cave corridor: only the tunnel box is flat; the open sea on
+-- the +Z/behind side and outside the lateral corridor must be full ocean waves.
+local GP = Vector3.new(-420, 0, 270)
+local GL = Vector3.new(0, 0, -1)
+approx(WaterSurfaceSampler.computeRegionBlend(Vector3.new(-420, 0, 400), GP, GL, 20, 44, 62, 220), 0, 1e-12, "corridor inside tunnel is cave")
+approx(WaterSurfaceSampler.computeRegionBlend(Vector3.new(-420, 0, 600), GP, GL, 20, 44, 62, 220), 1, 1e-12, "behind tunnel rear is ocean")
+approx(WaterSurfaceSampler.computeRegionBlend(Vector3.new(50, 0, 400), GP, GL, 20, 44, 62, 220), 1, 1e-12, "open ocean on +Z side outside corridor has waves")
+approx(WaterSurfaceSampler.computeRegionBlend(Vector3.new(-420, 0, 260), GP, GL, 20, 44, 62, 220), 0.5, 1e-9, "corridor portal transition still smooth")
+approx(WaterSurfaceSampler.computeRegionBlend(Vector3.new(-367, 0, 400), GP, GL, 20, 44, 62, 220), 0.5, 1e-9, "corridor lateral edge blends to ocean")
+
 local t0 = CLOCK + 12.345
 local insidePos = Vector3.new(-420, 5, 300)
 local inside = WaterSurfaceSampler.sample(insidePos, t0)
@@ -351,7 +356,7 @@ approx((blend10.Velocity - oceanAt10.Velocity * alpha10).Magnitude, 0, 1e-9, "bl
 approx(blend10.Breaking, oceanAt10.Breaking * alpha10, 1e-9, "blend Breaking")
 approx(blend10.FoamMask, oceanAt10.FoamMask * alpha10, 1e-9, "blend FoamMask")
 approx(blend10.Compression, oceanAt10.Compression * alpha10, 1e-9, "blend Compression")
-approx(blend10.Normal.Magnitude, 1, 1e-9, "blend Normal unit")
+approx(blend10.Normal.Magnitude, 1, 1e-6, "blend Normal unit") -- Vector3 is f32; ~6e-8 rounding is expected
 assert(blend10.Normal.Y > 0.8, "blend Normal upward")
 assert(blend10.Valid == true, "blend Valid")
 local expectedNormal = Vector3.new(0, 1, 0):Lerp(oceanAt10.Normal, alpha10).Unit
@@ -423,6 +428,12 @@ local fakeRenderer = setmetatable({
 approx(OceanRenderer._regionBlendAt(fakeRenderer, -420, 300), 0, 1e-12, "renderer blend inside cave")
 approx(OceanRenderer._regionBlendAt(fakeRenderer, -420, 260), 0.5, 1e-9, "renderer blend 10 studs outside")
 approx(OceanRenderer._regionBlendAt(fakeRenderer, -420, 245), 1, 1e-12, "renderer blend 25 studs outside")
+fakeRenderer.Region.CorridorHalfWidth = 44
+fakeRenderer.Region.CorridorOuterHalfWidth = 62
+fakeRenderer.Region.CorridorLength = 220
+approx(OceanRenderer._regionBlendAt(fakeRenderer, -420, 300), 0, 1e-12, "renderer finite cave inside tunnel")
+approx(OceanRenderer._regionBlendAt(fakeRenderer, 50, 400), 1, 1e-12, "renderer finite corridor open ocean +Z")
+approx(OceanRenderer._regionBlendAt(fakeRenderer, -420, 600), 1, 1e-12, "renderer finite corridor behind tunnel ocean")
 local fakeLod = {
 	vertCount = 3,
 	originX = 0,
@@ -593,5 +604,213 @@ local overrideSample = WaveDebug.sample(debugPos, debugTime, waveSet, "SingleSin
 approx(overrideSample.Height, modeSamples.SingleSine.Height, 1e-12, "WaveDebug override arg")
 assert(WaveDebug.resolveMode("bogus") == "Off", "unknown debug mode -> Off")
 print(string.format("WaveDebug: OK (8 modes; rough vertical step %.3f > swell %.3f)", roughEnergy, swellEnergy))
+
+-- ---------------------------------------------------------------------------
+-- Phase-continuous squall-front direction shift (master P0 1.2 / Phase B)
+-- ---------------------------------------------------------------------------
+do
+	local before = {}
+	for i, w in ipairs(waveSet._waves) do
+		before[i] = { dx = w.directionX, dz = w.directionZ, angle = w.directionAngle }
+	end
+	local refX, refZ = 37.0, -23.0
+	local function lagrangianHeight(ws)
+		-- Component height at the fixed reference (before Gerstner horizontal
+		-- displacement); carrier phase at pRef must be invariant across rotation.
+		local tScaled = CLOCK * (ws.config.timeScale or 1)
+		local y = 0
+		for _, w in ipairs(ws._waves) do
+			local theta = w.wavenumber * (w.directionX * refX + w.directionZ * refZ)
+				- w.angularFrequency * tScaled + w.phase + (w.phaseCorrection or 0)
+			y += w.amplitude * math.sin(theta)
+		end
+		return y
+	end
+	local hBefore = lagrangianHeight(waveSet)
+
+	-- alpha 0: nothing rotates, phase correction is zero.
+	StormWaveSet.applyWindShift(waveSet, -0.6, 0.8, 0, refX, refZ)
+	for i, w in ipairs(waveSet._waves) do
+		assert(math.abs(w.directionX - before[i].dx) < 1e-12, "alpha0 directionX unchanged")
+		assert(math.abs(w.directionZ - before[i].dz) < 1e-12, "alpha0 directionZ unchanged")
+		assert(math.abs(w.phaseCorrection or 0) < 1e-12, "alpha0 phase correction zero")
+	end
+
+	-- alpha 1: WindSea/ShortChop/MicroDetail rotate to target+offset; LongSwell fixed; CrossSwell partial.
+	local tx, tz = -0.6, 0.8
+	local tmag = math.sqrt(tx * tx + tz * tz)
+	tx /= tmag
+	tz /= tmag
+	local targetAngle = math.atan2(tz, tx)
+	StormWaveSet.applyWindShift(waveSet, tx, tz, 1, refX, refZ)
+	local checkedWind, checkedLong = 0, 0
+	for i, w in ipairs(waveSet._waves) do
+		local mag = math.sqrt(w.directionX * w.directionX + w.directionZ * w.directionZ)
+		assert(math.abs(mag - 1) < 1e-9, "direction remains unit length")
+		if w.Layer == "LongSwell" then
+			assert(math.abs(w.directionX - before[i].dx) < 1e-12 and math.abs(w.directionZ - before[i].dz) < 1e-12,
+				"LongSwell direction stays fixed when local wind turns")
+			checkedLong += 1
+		elseif w.Layer == "WindSea" or w.Layer == "ShortChop" or w.Layer == "MicroDetail" then
+			local want = targetAngle + (w.directionOffset or 0)
+			local got = math.atan2(w.directionZ, w.directionX)
+			local diff = ((got - want + math.pi) % (2 * math.pi)) - math.pi
+			assert(math.abs(diff) < 1e-6, "wind-generated layer reaches target direction")
+			checkedWind += 1
+		elseif w.Layer == "CrossSwell" then
+			-- CrossSwell only leans 12% toward the new fetch.
+			local bx, bz = w.baseDirectionX, w.baseDirectionZ
+			assert(math.abs(w.directionX - bx) > 1e-4 or math.abs(w.directionZ - bz) > 1e-4,
+				"CrossSwell leans slightly toward new fetch")
+		end
+	end
+	assert(checkedWind >= 3 and checkedLong >= 2, "wind shift covered expected layers")
+
+	-- Height at the fixed reference point is unchanged when direction rotates,
+	-- and every component's carrier phase at pRef is invariant.
+	local hAfter = lagrangianHeight(waveSet)
+	assert(math.abs(hAfter - hBefore) < 1e-6,
+		string.format("component height at reference preserved (%.9f vs %.9f)", hBefore, hAfter))
+	for i, w in ipairs(waveSet._waves) do
+		local baseX, baseZ = before[i].dx, before[i].dz
+		local phaseBefore = w.wavenumber * (baseX * refX + baseZ * refZ)
+		local phaseAfter = w.wavenumber * (w.directionX * refX + w.directionZ * refZ) + (w.phaseCorrection or 0)
+		assert(math.abs(phaseAfter - phaseBefore) < 1e-6,
+			"carrier phase at pRef preserved for " .. tostring(w.Key or w.Layer))
+	end
+
+	-- Alpha 0 restores baseline directions and removes correction.
+	StormWaveSet.applyWindShift(waveSet, tx, tz, 0, refX, refZ)
+	for i, w in ipairs(waveSet._waves) do
+		assert(math.abs(w.directionX - before[i].dx) < 1e-12, "restore base directionX")
+		assert(math.abs(w.directionZ - before[i].dz) < 1e-12, "restore base directionZ")
+		assert(math.abs(w.phaseCorrection or 0) < 1e-12, "restore zero phase correction")
+	end
+	print("WindShift: OK (phase-continuous, LongSwell fixed, wind layers rotate, CrossSwell partial)")
+end
+
+-- ---------------------------------------------------------------------------
+-- Base heading alignment: local wind sea follows canonical GlobalWind;
+-- older LongSwell/CrossSwell keep the legacy +Z swell heading.
+-- ---------------------------------------------------------------------------
+do
+	local SkyConfig = require("../src/storm/StormSkyConfig")
+	local windHeading = math.atan2(-10, 22)
+	local swellHeading = math.pi * 0.5
+	approx(Config.WindDirection, windHeading, 1e-9, "config WindDirection matches canonical GlobalWind")
+	approx(math.atan2(SkyConfig.WindHeading.Z, SkyConfig.WindHeading.X), windHeading, 1e-6,
+		"StormSkyConfig.WindHeading matches canonical GlobalWind") -- Vector3 is f32
+	local hs = StormWaveSet.create(OceanWaves, Config, "stormy")
+	hs.stateSync(CLOCK, true)
+	local seen = {}
+	for _, w in ipairs(hs._waves) do
+		local expectedBase = if w.Layer == "LongSwell" or w.Layer == "CrossSwell" then swellHeading else windHeading
+		local want = expectedBase + (w.directionOffset or 0)
+		local got = math.atan2(w.directionZ, w.directionX)
+		local diff = ((got - want + math.pi) % (2 * math.pi)) - math.pi
+		assert(math.abs(diff) < 1e-6,
+			string.format("base heading %s (%s): got %.6f want %.6f", tostring(w.Key), tostring(w.Layer), got, want))
+		seen[w.Layer] = (seen[w.Layer] or 0) + 1
+	end
+	for _, layer in ipairs({ "LongSwell", "CrossSwell", "WindSea", "ShortChop", "MicroDetail" }) do
+		assert((seen[layer] or 0) > 0, "missing layer " .. layer)
+	end
+	print("BaseHeading: OK (WindSea/ShortChop/MicroDetail follow GlobalWind; swell keeps +Z)")
+end
+
+-- ---------------------------------------------------------------------------
+-- Arrival handoff persistence: Active=false + Stage="Arrival" + Progress=1
+-- keeps the rotated wind sea/chop; only Idle/cancel resets to base.
+-- ---------------------------------------------------------------------------
+do
+	local hs = StormWaveSet.create(OceanWaves, Config, "stormy")
+	hs.stateSync(CLOCK, true)
+	local base = {}
+	for i, w in ipairs(hs._waves) do
+		base[i] = { x = w.directionX, z = w.directionZ, angle = w.directionAngle }
+	end
+	local function setFront(active, stage, progress, strength, dirX, dirZ)
+		workspaceMock:SetAttribute("StormFrontActive", active)
+		workspaceMock:SetAttribute("StormFrontStage", stage)
+		workspaceMock:SetAttribute("StormFrontProgress", progress)
+		workspaceMock:SetAttribute("StormFrontStrength", strength)
+		workspaceMock:SetAttribute("StormFrontDirX", dirX)
+		workspaceMock:SetAttribute("StormFrontDirZ", dirZ)
+	end
+	local function wrap(a)
+		return ((a + math.pi) % (2 * math.pi)) - math.pi
+	end
+	local refX, refZ = 37.0, -23.0
+	local targetX, targetZ = 0.6, -0.8
+	local targetAngle = math.atan2(targetZ, targetX)
+	local strength = 0.8
+	local function expectedWindAngle(i, w, alpha)
+		local baseAngle = base[i].angle
+		local delta = wrap((targetAngle + (w.directionOffset or 0)) - baseAngle)
+		return baseAngle + delta * alpha
+	end
+
+	-- Mid-front WindShift: smoothstep(raw) * strength matches FrontTimeline wind.
+	setFront(true, "WindShift", 0.5, strength, targetX, targetZ)
+	StormWaveSet.refreshWindShift(hs, refX, refZ)
+	local span = 0.72 - 0.30
+	local raw = math.clamp((0.5 - 0.30) / span, 0, 1)
+	local eased = raw * raw * (3 - 2 * raw)
+	local midAlpha = eased * strength
+	for i, w in ipairs(hs._waves) do
+		if w.Layer == "WindSea" or w.Layer == "ShortChop" or w.Layer == "MicroDetail" then
+			local want = expectedWindAngle(i, w, midAlpha)
+			local diff = wrap(math.atan2(w.directionZ, w.directionX) - want)
+			assert(math.abs(diff) < 1e-6,
+				string.format("mid-front %s alpha %.6f vs %.6f", tostring(w.Key), math.atan2(w.directionZ, w.directionX), want))
+			local bx, bz = base[i].x, base[i].z
+			local wantPhase = w.wavenumber * ((bx - w.directionX) * refX + (bz - w.directionZ) * refZ)
+			approx(w.phaseCorrection or 0, wantPhase, 1e-9, "mid-front phase correction " .. tostring(w.Key))
+		elseif w.Layer == "LongSwell" then
+			assert(math.abs(w.directionX - base[i].x) < 1e-12 and math.abs(w.directionZ - base[i].z) < 1e-12,
+				"LongSwell stays fixed during front")
+		end
+	end
+
+	-- Active front reaching Arrival at Progress=1: full strength-scaled rotation.
+	setFront(true, "Arrival", 1, strength, targetX, targetZ)
+	StormWaveSet.refreshWindShift(hs, refX, refZ)
+	local snapshot = {}
+	for i, w in ipairs(hs._waves) do
+		snapshot[i] = { x = w.directionX, z = w.directionZ, phase = w.phaseCorrection or 0 }
+	end
+
+	-- Server completes front: Active=false, Stage="Arrival", Progress=1 handoff
+	-- marker. Wind sea/chop must keep the rotated directions (no snap back).
+	setFront(false, "Arrival", 1, strength, targetX, targetZ)
+	StormWaveSet.refreshWindShift(hs, refX, refZ)
+	for i, w in ipairs(hs._waves) do
+		if w.Layer == "WindSea" or w.Layer == "ShortChop" or w.Layer == "MicroDetail" then
+			local want = expectedWindAngle(i, w, strength)
+			local diff = wrap(math.atan2(w.directionZ, w.directionX) - want)
+			assert(math.abs(diff) < 1e-6,
+				string.format("handoff keeps rotated %s: got %.6f want %.6f", tostring(w.Key), math.atan2(w.directionZ, w.directionX), want))
+			assert(math.abs(w.directionX - snapshot[i].x) < 1e-12 and math.abs(w.directionZ - snapshot[i].z) < 1e-12,
+				"handoff direction identical to active arrival for " .. tostring(w.Key))
+			approx(w.phaseCorrection or 0, snapshot[i].phase, 1e-12, "handoff keeps phase correction " .. tostring(w.Key))
+			local bx, bz = base[i].x, base[i].z
+			local wantPhase = w.wavenumber * ((bx - w.directionX) * refX + (bz - w.directionZ) * refZ)
+			approx(w.phaseCorrection or 0, wantPhase, 1e-9, "handoff phase compensation " .. tostring(w.Key))
+			assert(math.abs(w.directionX - base[i].x) > 1e-4 or math.abs(w.directionZ - base[i].z) > 1e-4,
+				"handoff must not snap wind layer back to base")
+		end
+	end
+
+	-- Explicit cancel/Idle resets rotations and phase correction.
+	setFront(false, "Idle", 0, strength, targetX, targetZ)
+	StormWaveSet.refreshWindShift(hs, refX, refZ)
+	for i, w in ipairs(hs._waves) do
+		assert(math.abs(w.directionX - base[i].x) < 1e-12 and math.abs(w.directionZ - base[i].z) < 1e-12,
+			"Idle resets direction for " .. tostring(w.Key))
+		assert(math.abs(w.phaseCorrection or 0) < 1e-12, "Idle resets phase correction for " .. tostring(w.Key))
+	end
+	setFront(nil, nil, nil, nil, nil, nil)
+	print("ArrivalHandoff: OK (rotated wind sea persists across Active=false Arrival; Idle resets)")
+end
 
 print("\nALL WAVE-SYSTEM CHECKS PASSED")

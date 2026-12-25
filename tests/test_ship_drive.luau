@@ -14,6 +14,9 @@ script = {}
 local ShipConfig = require("../src/ship/ShipConfig")
 local ShipSailingController = require("../src/ship/ShipSailingController")
 local ShipInputValidator = require("../src/ship/ShipInputValidator")
+local ShipInputBindings = require("../src/gameplay_shared/ShipInputBindings")
+local ShipInputSetup = require("../src/gameplay_client/ShipInputSetup")
+local ShipHud = require("../src/ship/ShipHud")
 
 local passed = 0
 local failed = 0
@@ -293,6 +296,47 @@ for _, bad in ipairs({ 0 / 0, math.huge, -math.huge }) do
 	end
 end
 check(malformedFinite, "all non-finite fields rejected across payload keys")
+
+-- 8. Motor-disabled input bindings + HUD hints -----------------------------------
+check(ShipConfig.Controls.AuxMotorEnabled == false, "config aux motor disabled")
+local motorOff = ShipInputSetup.resolveActions(ShipInputBindings, false)
+local motorOn = ShipInputSetup.resolveActions(ShipInputBindings, true)
+local offThrottle, offRudder, offTrim, offBrake = false, false, false, false
+for _, spec in ipairs(motorOff) do
+	if spec.StateKey == "forward" or spec.StateKey == "reverse" or string.find(spec.Action, "Throttle", 1, true) ~= nil then
+		offThrottle = true
+	end
+	if spec.StateKey == "rudderLeft" or spec.StateKey == "rudderRight" then offRudder = true end
+	if spec.StateKey == "sailIncrease" or spec.StateKey == "sailDecrease" then offTrim = true end
+	if spec.StateKey == "brake" then offBrake = true end
+end
+check(not offThrottle, "motor-off bindings exclude W/S/RT/LT throttle actions")
+check(offRudder and offTrim and offBrake, "motor-off bindings keep rudder/sail/brake")
+check(#motorOn == #ShipInputBindings.BoolActions, "motor-on bindings include all actions")
+check(#motorOff == #ShipInputBindings.BoolActions - 2, "exactly two throttle actions are motor-only")
+local onThrottle = 0
+for _, spec in ipairs(motorOn) do
+	if spec.StateKey == "forward" or spec.StateKey == "reverse" then onThrottle += 1 end
+end
+check(onThrottle == 2, "motor-on bindings include forward/reverse throttle")
+check(ShipInputSetup.resolveActions(ShipInputBindings, nil) ~= nil and #ShipInputSetup.resolveActions(ShipInputBindings, nil) == #motorOff, "nil motor flag treated as disabled")
+
+local function containsText(haystack, needle)
+	return string.find(string.lower(tostring(haystack)), string.lower(needle), 1, true) ~= nil
+end
+local hudOff = ShipHud.hintTexts(false)
+local hudOn = ShipHud.hintTexts(true)
+for _, state in ipairs({ "CaveIdle", "NormalSailing" }) do
+	check(not containsText(hudOff.StateHints[state], "throttle"), "motor-off " .. state .. " hint has no throttle")
+	check(not containsText(hudOff.StateHints[state], "W/S"), "motor-off " .. state .. " hint has no W/S")
+	check(containsText(hudOff.StateHints[state], "rudder") and containsText(hudOff.StateHints[state], "sails"), "motor-off " .. state .. " hint keeps rudder/sails")
+	check(containsText(hudOn.StateHints[state], "throttle") and containsText(hudOn.StateHints[state], "W/S"), "motor-on " .. state .. " hint mentions throttle")
+end
+check(not containsText(hudOff.Keyboard, "W/S") and not containsText(hudOff.Keyboard, "throttle"), "motor-off keyboard hint has no throttle")
+check(not containsText(hudOff.Gamepad, "RT/LT") and not containsText(hudOff.Gamepad, "throttle"), "motor-off gamepad hint has no throttle")
+check(not containsText(hudOff.Touch, "throttle"), "motor-off touch hint has no throttle")
+check(containsText(hudOff.Keyboard, "A/D") and containsText(hudOff.Keyboard, "Q/E"), "motor-off keyboard hint keeps rudder/sail keys")
+check(containsText(hudOn.Keyboard, "W/S") and containsText(hudOn.Gamepad, "RT/LT") and containsText(hudOn.Touch, "throttle"), "motor-on hints mention throttle inputs")
 
 print(string.format("test_ship_drive: %d passed, %d failed", passed, failed))
 if failed > 0 then

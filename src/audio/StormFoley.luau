@@ -20,7 +20,10 @@ What drives it (all read-only observations, one centralized ~9 Hz tick):
     and optional options.surfaceSteepnessFn(x, z, serverNow) (rise/run slope).
   * Workspace.StormBoat root CFrame / linear and angular velocity + optional
     StormBoatImpact remote slam strength
-    -> hullCreak, rigging, wake, optional deckRain.
+    -> hullCreak, rigging, wake, optional deckRain. Deck rain stays with
+    StormFoley even when ShipAudioActive (ShipAudioController has no deck rain
+    assets); hullCreak/rigging/wake hand off to ShipAudioController when it is
+    active.
   * Workspace attributes StormWindSpeed / StormWindDir (written by
     StormWeather), or StormFoley:notifyGust(strength, direction)
     -> wind-driven spray one-shot + ducking request.
@@ -1226,10 +1229,25 @@ function StormFoley:_updateBoat(now, dt)
 		return
 	end
 
-	-- ShipAudioController owns ship-local hull creaks / rigging / wake when
-	-- active (avoids duplicate wave/creak events); StormFoley keeps its
-	-- environmental rock/shore wave impacts and its physics state tracking.
-	if Workspace:GetAttribute("ShipAudioActive") == true then
+	-- Optional deck rain bursts when the listener is near the hull. StormFoley
+	-- is the single owner of deckRain even while ShipAudioController is active
+	-- (ShipAudioController has no deck rain assets), so evaluate it before the
+	-- ship-local ownership handoff below.
+	local rain = self.Preset.rain or 0
+	if rain > 0.2 and dist <= (bcfg.DeckRange or 46) and self:_ready("deckRain", now) then
+		self:_armCooldown("deckRain", now)
+		if self._rand:NextNumber() <= (0.4 + 0.6 * rain) * self:_chance() then
+			local deck = cf * CFrame.new(bcfg.DeckOffset)
+			self:_play("deckRain", deck.X, deck.Y, deck.Z, clamp(0.45 + 0.55 * rain, 0.3, 1.0), 1)
+		end
+	end
+
+	-- Ownership handoff: when ShipAudioController is active it owns hull creak /
+	-- rigging / wake (physical creak + impact creak in ShipAudioController), so
+	-- StormFoley skips its own duplicates. StormFoley keeps its environmental
+	-- rock/shore wave impacts and its physics state tracking.
+	local shipAudioActive = Workspace:GetAttribute("ShipAudioActive") == true
+	if Config.resolveBoatOwner("hullCreak", shipAudioActive) ~= "stormFoley" then
 		bs.heeled = tilt >= (bcfg.CreakHeelTilt or 0.3)
 		bs.dist = dist
 		return
@@ -1286,15 +1304,6 @@ function StormFoley:_updateBoat(now, dt)
 		end
 	end
 
-	-- Optional deck rain bursts when the listener is near the hull.
-	local rain = self.Preset.rain or 0
-	if rain > 0.2 and dist <= (bcfg.DeckRange or 46) and self:_ready("deckRain", now) then
-		self:_armCooldown("deckRain", now)
-		if self._rand:NextNumber() <= (0.4 + 0.6 * rain) * self:_chance() then
-			local deck = cf * CFrame.new(bcfg.DeckOffset)
-			self:_play("deckRain", deck.X, deck.Y, deck.Z, clamp(0.45 + 0.55 * rain, 0.3, 1.0), 1)
-		end
-	end
 end
 
 -- ===========================================================================
@@ -1401,6 +1410,11 @@ function StormFoley:_evalPlayer(site, lp, now, waveNow)
 	local slopeMin = (wcfg.WaveSlopeThreshold or 0.24) * (wcfg.PlayerSlopeMultiplier or 1.1)
 	site.x = lp.X
 	site.z = lp.Z
+	-- When ShipAudioController is active, server bow/hull impact events already
+	-- drive wave impact audio on the ship; skip the listener-position duplicate.
+	if Config.resolveBoatOwner("playerWaveImpact", Workspace:GetAttribute("ShipAudioActive") == true) ~= "stormFoley" then
+		return
+	end
 	local h, steep = self:_sampleWave(lp.X, lp.Z, waveNow)
 	if h == nil then
 		return

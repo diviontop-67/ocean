@@ -4,11 +4,15 @@ StationCatalog - stable station IDs/types and estimated anchor offsets in ship
 root-local space (forward -Z, starboard +X, up +Y). Runtime places invisible
 anchored=false markers welded to ShipRoot; final ship art only needs to keep the
 same station IDs.
+
+LayoutKey maps each station onto its authoritative mount in ShipLayout
+(Station_<LayoutKey> attachment / computed layout position).
 ]]
 
 local StationCatalog = {
 	Helm = {
 		Id = "Helm",
+		LayoutKey = "Helm",
 		Type = "Helm",
 		DisplayName = "Ship's Wheel",
 		Position = Vector3.new(0, 0, 18),
@@ -18,6 +22,7 @@ local StationCatalog = {
 	},
 	ForeSailTrim = {
 		Id = "ForeSailTrim",
+		LayoutKey = "ForeSailTrim",
 		Type = "SailTrim",
 		DisplayName = "Fore Sail Trim",
 		Position = Vector3.new(0, 3, -9),
@@ -27,6 +32,7 @@ local StationCatalog = {
 	},
 	MainSailTrim = {
 		Id = "MainSailTrim",
+		LayoutKey = "MainSailTrim",
 		Type = "SailTrim",
 		DisplayName = "Main Sail Trim",
 		Position = Vector3.new(0, 3, -2),
@@ -36,6 +42,7 @@ local StationCatalog = {
 	},
 	AnchorWindlass = {
 		Id = "AnchorWindlass",
+		LayoutKey = "AnchorWindlass",
 		Type = "Anchor",
 		DisplayName = "Anchor Windlass",
 		Position = Vector3.new(0, 2, -22),
@@ -45,6 +52,7 @@ local StationCatalog = {
 	},
 	BilgePump = {
 		Id = "BilgePump",
+		LayoutKey = "BilgePump",
 		Type = "BilgePump",
 		DisplayName = "Bilge Pump",
 		Position = Vector3.new(-5, 1, 4),
@@ -54,6 +62,7 @@ local StationCatalog = {
 	},
 	RepairPointPort = {
 		Id = "RepairPointPort",
+		LayoutKey = "RepairPointPort",
 		Type = "Repair",
 		DisplayName = "Port Repair Point",
 		Position = Vector3.new(-10, 2, 2),
@@ -63,6 +72,7 @@ local StationCatalog = {
 	},
 	RepairPointStarboard = {
 		Id = "RepairPointStarboard",
+		LayoutKey = "RepairPointStarboard",
 		Type = "Repair",
 		DisplayName = "Starboard Repair Point",
 		Position = Vector3.new(10, 2, 2),
@@ -72,6 +82,7 @@ local StationCatalog = {
 	},
 	HarpoonPort = {
 		Id = "HarpoonPort",
+		LayoutKey = "HarpoonPort",
 		Type = "Harpoon",
 		DisplayName = "Port Harpoon Launcher",
 		Position = Vector3.new(-11, 4, -4),
@@ -81,6 +92,7 @@ local StationCatalog = {
 	},
 	HarpoonStarboard = {
 		Id = "HarpoonStarboard",
+		LayoutKey = "HarpoonStarboard",
 		Type = "Harpoon",
 		DisplayName = "Starboard Harpoon Launcher",
 		Position = Vector3.new(11, 4, -4),
@@ -90,6 +102,7 @@ local StationCatalog = {
 	},
 	FishingRail = {
 		Id = "FishingRail",
+		LayoutKey = "FishingRail",
 		Type = "Fishing",
 		DisplayName = "Fishing Rail",
 		Position = Vector3.new(11, 2, 9),
@@ -99,6 +112,7 @@ local StationCatalog = {
 	},
 	GalleyCooker = {
 		Id = "GalleyCooker",
+		LayoutKey = "GalleyCooker",
 		Type = "Cooker",
 		DisplayName = "Galley Cooker",
 		Position = Vector3.new(-6, 1, 7),
@@ -108,6 +122,7 @@ local StationCatalog = {
 	},
 	NavigationTable = {
 		Id = "NavigationTable",
+		LayoutKey = "NavigationTable",
 		Type = "Navigation",
 		DisplayName = "Navigation Table",
 		Position = Vector3.new(5, 2, -10),
@@ -117,6 +132,7 @@ local StationCatalog = {
 	},
 	CargoHatch = {
 		Id = "CargoHatch",
+		LayoutKey = "CargoHatch",
 		Type = "Cargo",
 		DisplayName = "Cargo Hatch",
 		Position = Vector3.new(0, 2, 8),
@@ -126,21 +142,30 @@ local StationCatalog = {
 	},
 }
 
+local Order = table.freeze({
+	"Helm",
+	"ForeSailTrim",
+	"MainSailTrim",
+	"AnchorWindlass",
+	"BilgePump",
+	"RepairPointPort",
+	"RepairPointStarboard",
+	"HarpoonPort",
+	"HarpoonStarboard",
+	"FishingRail",
+	"GalleyCooker",
+	"NavigationTable",
+	"CargoHatch",
+})
+
+local LayoutKeys = {}
+for _, id in ipairs(Order) do
+	local spec = StationCatalog[id]
+	LayoutKeys[id] = if spec ~= nil then spec.LayoutKey else id
+end
+
 return table.freeze({
 	Stations = table.freeze(StationCatalog),
-	Order = table.freeze({
-		"Helm",
-		"ForeSailTrim",
-		"MainSailTrim",
-		"AnchorWindlass",
-		"BilgePump",
-		"RepairPointPort",
-		"RepairPointStarboard",
-		"HarpoonPort",
-		"HarpoonStarboard",
-		"FishingRail",
-		"GalleyCooker",
-		"NavigationTable",
-		"CargoHatch",
-	}),
+	Order = Order,
+	LayoutKeys = table.freeze(LayoutKeys),
 })

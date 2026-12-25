@@ -100,6 +100,18 @@ function CookingService:_nearCooker(player: any): boolean
 		local ok, near = pcall(self.Opts.isNearCooker, player)
 		return ok and near == true
 	end
+	if self.Ctx.Stations ~= nil then
+		-- Explicit secure helm-panel access (Rev3 39.3): the server verifies
+		-- the alive Humanoid is seated in the active ship's HelmSeat and that
+		-- GalleyCooker is helm-panel allowlisted. Never trusts a client flag.
+		local seatedFn = self.Ctx.Stations.isPlayerSeatedAtHelm or self.Ctx.Stations.IsHelmSeated
+		if type(seatedFn) == "function" then
+			local ok, seated = pcall(seatedFn, self.Ctx.Stations, player, self.StationId)
+			if ok and seated == true then
+				return true
+			end
+		end
+	end
 	if self.Ctx.Stations ~= nil and type(self.Ctx.Stations.IsNearStation) == "function" then
 		local ok, near = pcall(function()
 			return self.Ctx.Stations:IsNearStation(player, self.StationId)

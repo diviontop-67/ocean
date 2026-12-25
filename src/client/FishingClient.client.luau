@@ -23,6 +23,17 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 local CollectionService = game:GetService("CollectionService")
+local GuiService = game:GetService("GuiService")
+
+local function currentTopInset(): number
+	local ok, inset = pcall(function()
+		return GuiService:GetGuiInset()
+	end)
+	if ok and inset ~= nil then
+		return math.clamp((inset.Y or 0), 0, 200)
+	end
+	return 0
+end
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -76,6 +87,22 @@ local stateRemote = remotes:WaitForChild(REMOTES.State or "FishingState", 20)
 local fightUpdateRemote = remotes:WaitForChild(REMOTES.FightUpdate or "FishingFightUpdate", 20)
 local catchResultRemote = remotes:WaitForChild(REMOTES.CatchResult or "FishingCatchResult", 20)
 local cancelRemote = remotes:WaitForChild(REMOTES.Cancel or "FishingCancel", 20)
+
+-- Client-local intent signal from the helm Ship Systems panel (GameplayOverlay)
+-- so solo players can start a cast without walking to the rail. FishingClient
+-- remains the single owner of cast origin/target, minigame input and cleanup.
+local fishingIntent = remotes:FindFirstChild("FishingIntent")
+if fishingIntent ~= nil and not fishingIntent:IsA("BindableEvent") then
+	pcall(function()
+		fishingIntent:Destroy()
+	end)
+	fishingIntent = nil
+end
+if fishingIntent == nil then
+	fishingIntent = Instance.new("BindableEvent")
+	fishingIntent.Name = "FishingIntent"
+	fishingIntent.Parent = remotes
+end
 
 local THEME = FishingUITheme
 local PAL = THEME.Palette
@@ -543,7 +570,7 @@ end
 local creelButton = new("TextButton", {
 	Name = "CreelButton",
 	AnchorPoint = Vector2.new(0, 0),
-	Position = UDim2.new(0, 12, 0, 12),
+	Position = UDim2.new(0, 218, 0, 12 + currentTopInset()),
 	Size = UDim2.new(0, 112, 0, 32),
 	Text = "CREEL (0)",
 	TextColor3 = PAL.LightAntiqueGold,
@@ -1309,6 +1336,20 @@ local function beginPrimary()
 	end
 end
 
+if fishingIntent ~= nil then
+	fishingIntent.Event:Connect(function(intent)
+		if intent == "Cast" then
+			if session == nil then
+				requestCast()
+			elseif session.state == "BiteWindow" then
+				requestHook()
+			else
+				beginPrimary()
+			end
+		end
+	end)
+end
+
 UserInputService.InputBegan:Connect(function(input, gameProcessed)
 	if gameProcessed then
 		return
@@ -1799,7 +1840,7 @@ local function updateScale()
 			then UDim2.new(0.5, 0, 1, -190)
 			else UDim2.new(0.5, 0, 1, -78)
 		catchCard.Size = UDim2.new(0, math.min(300, math.max(260, viewport.X - 44)), 0, 164)
-		creelButton.Position = UDim2.new(0, 10, 0, 10)
+		creelButton.Position = UDim2.new(0, 218, 0, 10 + currentTopInset())
 		-- On narrow portrait, clear the top-right status strip and CHART/CREW
 		-- buttons (y 12..134) so the journal never covers them.
 		creelPanel.Position = if narrow then UDim2.new(0, 10, 0, 142) else UDim2.new(0, 10, 0, 46)
@@ -1812,7 +1853,7 @@ local function updateScale()
 		panel.Size = UDim2.new(0, 340, 0, 206)
 		panel.Position = UDim2.new(0.5, 0, 1, -108)
 		catchCard.Size = UDim2.new(0, 320, 0, 176)
-		creelButton.Position = UDim2.new(0, 12, 0, 12)
+		creelButton.Position = UDim2.new(0, 218, 0, 12 + currentTopInset())
 		creelPanel.Position = UDim2.new(0, 12, 0, 50)
 		creelPanel.Size = UDim2.new(0, 280, 0, 280)
 		idleHint.Position = UDim2.new(0, 14, 1, -14)
@@ -1859,6 +1900,11 @@ local function hookViewport()
 			pcall(updateScale)
 		end)
 	end
+	pcall(function()
+		GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(function()
+			pcall(updateScale)
+		end)
+	end)
 	pcall(updateScale)
 end
 hookViewport()

@@ -9,9 +9,11 @@ Rules:
   * notifySternClear() hands ownership to the helm player when
     allowHelmOwnership is true and a helm player is seated, else server owned.
   * Heartbeat validation watches speed, position delta (teleport detection),
-    angular speed and world bounds.  After 3 consecutive flags it applies a
-    gentle recovery (clamp velocities), or snaps back only for out-of-bounds /
-    below-world failures.  Small deviations are never CFrame-snapped.
+    angular speed and world bounds using ShipConfig.Ownership limits (falling
+    back to guarded defaults).  After FlagsBeforeRecovery consecutive flags
+    (default 4) it applies a gentle recovery (clamp velocities), or snaps back
+    only for out-of-bounds / below-world failures.  Small deviations are never
+    CFrame-snapped.
 ]]
 
 local ShipOwnershipController = {}
@@ -113,7 +115,7 @@ function ShipOwnershipController.new(ship, opts)
 	self.limits = {
 		maxSpeed = math.max(own.MaxSpeed or 0, maxSpeed * 1.8 + 8),
 		maxPosDeltaPerSec = math.max(own.MaxPosDeltaPerSec or 80, 26),
-		maxAngularSpeed = 4.0,
+		maxAngularSpeed = tonumber(own.MaxAngularSpeed) or 4.0,
 		teleportDelta = 26.0,
 		teleportExplainMargin = 20.0,
 		bounds = {
@@ -124,7 +126,7 @@ function ShipOwnershipController.new(ship, opts)
 			minY = (ownBounds and (ownBounds.minY or ownBounds.MinY)) or -80,
 			maxY = (ownBounds and (ownBounds.maxY or ownBounds.MaxY)) or 150,
 		},
-		flagsBeforeRecovery = 3,
+		flagsBeforeRecovery = math.max(math.floor(tonumber(own.FlagsBeforeRecovery) or 4), 1),
 		flagLogInterval = own.FlagLogInterval or 4.0,
 		recoveryCooldown = own.RecoveryCooldown or 1.5,
 	}

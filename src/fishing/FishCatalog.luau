@@ -279,9 +279,15 @@ local function nextRandom(rng)
 		return nil
 	end
 	if type(rng) == "table" or type(rng) == "userdata" then
+		-- Roblox Random instances expose NextNumber(); Lune mocks use Next().
 		local ok, value = pcall(function()
-			return rng:Next()
+			return rng:NextNumber()
 		end)
+		if (not ok or not isFiniteNumber(value)) then
+			ok, value = pcall(function()
+				return rng:Next()
+			end)
+		end
 		if ok and isFiniteNumber(value) then
 			return math.clamp(value, 0, 0.999999999)
 		end

@@ -145,8 +145,11 @@ local REVEAL_CF = CFrame.lookAt(ORIGIN + REVEAL_POSITION_LOCAL, LOOK_AT_CF.Posit
 --------------------------------------------------------------------------------
 -- Ship + props anchors shared by builder and docs
 --------------------------------------------------------------------------------
-local SHIP_CENTER_LOCAL = Vector3.new(-27.0, -3.2, 16.0) -- on the water, moored off the dock's left side
-local SHIP_YAW_DEGREES = 155.0 -- ship space: +Z = bow, +Y = up; bow points toward camera / dock
+local SHIP_CENTER_LOCAL = Vector3.new(-38.0, -3.2, 16.0) -- on the water, moored off the dock's right side
+-- Ship space: +Z = bow, +Y = up. Camera is at local (6.8, 13.6, -30.5), so yaw
+-- 132 keeps the bow mostly toward the reveal camera while swinging the stern to
+-- screen right (world -X is screen right from the reveal camera).
+local SHIP_YAW_DEGREES = 132.0
 local SHIP_CF = CFrame.new(ORIGIN + SHIP_CENTER_LOCAL) * CFrame.Angles(0, math.rad(SHIP_YAW_DEGREES), 0)
 local SHIP_LANTERN_LOCAL = Vector3.new(0, 8.55, -14.6) -- glass centre in ship space (stern lantern)
 local WATER_TOP_Y = -3.2
@@ -340,15 +343,21 @@ local MenuSceneConfig = {
 		},
 		-- New wooden Tripo sailing ship (ReplicatedStorage.MenuShipModel, 56-stud
 		-- source scaled to 0.78 for the title harbor; visual bow is +Z on the
-		-- Roblox mesh, so yaw 55 gives the same three-quarter stern/starboard
-		-- turn-away view as the previous ship. CenterLocal.Y puts the hull
-		-- waterline on WATER_TOP_Y; controller adds live wave heave/tilt.
+		-- Roblox mesh, so Yaw 132 = SHIP_YAW_DEGREES keeps the bow mostly toward
+		-- the camera/dock with the stern swung to screen right. CenterLocal.Y
+		-- puts the hull waterline on WATER_TOP_Y; controller adds live wave
+		-- heave/tilt.
+		-- ColorMap is the contrast-corrected base color (2d image asset); the
+		-- imported normal/roughness/metal maps were failing to render on the
+		-- cloned hull SurfaceAppearance, so they are cleared explicitly.
 		ShipModel = {
 			ModelName = "MenuShipModel",
 			Scale = 0.78,
-			YawDegrees = 55.0,
-			CenterLocal = Vector3.new(-31.0, 8.38, 23.0),
-			TintColor = Color3.fromRGB(255, 255, 255),
+			YawDegrees = SHIP_YAW_DEGREES,
+			CenterLocal = Vector3.new(-38.0, 8.38, 23.0),
+			TintColor = Color3.fromRGB(236, 234, 230),
+			ColorMap = "rbxassetid://117194370379758",
+			ClearDetailMaps = true,
 		},
 		Pier = {
 			ModelName = PIER_MODEL_NAME,

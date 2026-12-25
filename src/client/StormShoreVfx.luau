@@ -7,6 +7,12 @@ Pooled anchors + one ParticleEmitter per impact point; emission rate is driven
 by local wave crest height normalised to the shared wave-set total amplitude
 and wind-aligned. Bounded <= 14 particles/s per point, distance-culled at 480
 studs, neutral cool-white droplet palette.
+
+Wind heading is live: setWindDirection(vector) smoothly turns the cached
+windward basis (formation point bases + emitter acceleration) over ~1-3 s on
+the existing update cadence, without recreating any instances.  Live/target
+heading degrees are published to Workspace.PoolDebug (ShoreWindTargetDeg /
+ShoreWindAppliedDeg).
 ]]
 
 local RunService = game:GetService("RunService")
@@ -19,7 +25,48 @@ local DEFAULTS = {
 	dropletTexture = "rbxassetid://84982838027897",
 	maxRate = 14,
 	distance = 480,
+	windwardOffset = 0.82,
+	windAccel = 11.0,
+	windSmoothTau = 0.6, -- exponential heading time constant (~2.5 s to settle)
+	debugInterval = 0.5,
 }
+
+local function clamp(v, lo, hi)
+	if v < lo then return lo elseif v > hi then return hi end
+	return v
+end
+
+-- Shortest-arc heading blend in the XZ plane (handles 180 deg turns safely).
+local function smoothHeading(cx, cz, tx, tz, alpha)
+	local dot = cx * tx + cz * tz
+	if dot > 0.999999 then
+		return tx, tz
+	end
+	local cross = cx * tz - cz * tx
+	local delta = math.atan2(cross, dot)
+	local a = delta * alpha
+	local c, s = math.cos(a), math.sin(a)
+	local nx = cx * c - cz * s
+	local nz = cx * s + cz * c
+	local remaining = math.atan2(nx * tz - nz * tx, nx * tx + nz * tz)
+	if math.abs(remaining) < 0.015 then
+		return tx, tz
+	end
+	return nx, nz
+end
+
+local function headingDeg(x, z)
+	return math.floor(math.deg(math.atan2(z, x)) * 10 + 0.5) / 10
+end
+
+local function windwardPoint(f, wx, wz, lateral)
+	local radius = tonumber(f.Radius) or 8
+	local off = tonumber(f.WindwardOffset) or DEFAULTS.windwardOffset
+	local cx = (tonumber(f.X) or 0) - wx * radius * off
+	local cz = (tonumber(f.Z) or 0) - wz * radius * off
+	local sideX, sideZ = -wz, wx
+	return cx + sideX * lateral, cz + sideZ * lateral
+end
 
 function StormShoreVfx.new(OceanWaves, options)
 	options = options or {}
@@ -31,10 +78,19 @@ function StormShoreVfx.new(OceanWaves, options)
 	self.FolderParent = options.folder or Workspace
 	self.MaxRate = options.maxRate or DEFAULTS.maxRate
 	self.Texture = options.dropletTexture or DEFAULTS.dropletTexture
-	self.WindDir = options.windDirection or Vector3.new(0, 0, 1)
-	local wm = math.sqrt(self.WindDir.X ^ 2 + self.WindDir.Z ^ 2)
-	self.WindX = if wm > 1e-4 then self.WindDir.X / wm else 0
-	self.WindZ = if wm > 1e-4 then self.WindDir.Z / wm else 1
+	local windDir = options.windDirection or Vector3.new(0, 0, 1)
+	local wm = math.sqrt(windDir.X ^ 2 + windDir.Z ^ 2)
+	if wm > 1e-4 and wm == wm then
+		self.WindX = windDir.X / wm
+		self.WindZ = windDir.Z / wm
+	else
+		self.WindX, self.WindZ = 0, 1
+	end
+	self.WindDir = Vector3.new(self.WindX, 0, self.WindZ)
+	self.TargetWindX, self.TargetWindZ = self.WindX, self.WindZ
+	self.WindSmoothTau = DEFAULTS.windSmoothTau
+	self._debugAccum = DEFAULTS.debugInterval -- publish on first update
+	self._lastUpdateClock = nil
 	self.Running = false
 	self.Enabled = true
 	self.Conn = nil
@@ -60,6 +116,11 @@ function StormShoreVfx:setWaveSet(waveSet)
 	self.SumAmp = math.max(amp, 1)
 end
 
+function StormShoreVfx:_windAccel()
+	local a = DEFAULTS.windAccel
+	return Vector3.new(self.WindX * a, -24.0, self.WindZ * a)
+end
+
 function StormShoreVfx:_collectPoints()
 	local pts = {}
 	-- Authored breaker points around the main island windward face.
@@ -69,16 +130,12 @@ function StormShoreVfx:_collectPoints()
 	-- Rock formations: place spray on the windward (upstream) face.
 	for fi, f in ipairs(self.RockFormations) do
 		if f.Spray ~= false then
-			local radius = f.Radius or 8
-			local count = math.max(1, math.floor(f.SprayCount or 1))
-			local cx = f.X - self.WindX * radius * 0.87
-			local cz = f.Z - self.WindZ * radius * 0.87
-			local sideX, sideZ = -self.WindZ, self.WindX
+			local radius = tonumber(f.Radius) or 8
+			local count = math.max(1, math.floor(tonumber(f.SprayCount) or 1))
 			for k = 1, count do
 				local lateral = if count == 1 then 0 else (k - (count + 1) * 0.5) * radius * 0.62
+				local x, z = windwardPoint(f, self.WindX, self.WindZ, lateral)
 				-- Skip main-island duplicates if near authored breakers.
-				local x = cx + sideX * lateral
-				local z = cz + sideZ * lateral
 				local dup = false
 				for pi = 1, #pts do
 					local dx = pts[pi].x - x
@@ -95,6 +152,8 @@ function StormShoreVfx:_collectPoints()
 						lift = 0.3 + 0.15 * count,
 						scale = math.max(0.7, math.min(1.6, radius / 12)),
 						phase = (fi + k) * 1.7,
+						formation = f,
+						lateral = lateral,
 					}
 				end
 			end
@@ -109,7 +168,7 @@ function StormShoreVfx:_build()
 	folder.Parent = self.FolderParent
 	self.Folder = folder
 	local points = self:_collectPoints()
-	local accel = Vector3.new(self.WindX * 11.0, -24.0, self.WindZ * 11.0)
+	local accel = self:_windAccel()
 	for i, b in ipairs(points) do
 		local anchor = Instance.new("Part")
 		anchor.Name = "ShoreBreak_" .. tostring(i)
@@ -171,7 +230,78 @@ function StormShoreVfx:_build()
 			emitter = e,
 			phase = b.phase or (i * 1.3),
 			rate = 0,
+			formation = b.formation,
+			lateral = b.lateral,
 		}
+	end
+end
+
+function StormShoreVfx:_publishWindDebug(force)
+	if not force then
+		if self._debugAccum < DEFAULTS.debugInterval then
+			return
+		end
+	end
+	self._debugAccum = 0
+	pcall(function()
+		local dbg = Workspace:FindFirstChild("PoolDebug")
+		if dbg == nil then
+			dbg = Instance.new("Folder")
+			dbg.Name = "PoolDebug"
+			dbg.Parent = Workspace
+		end
+		dbg:SetAttribute("ShoreWindTargetDeg", headingDeg(self.TargetWindX, self.TargetWindZ))
+		dbg:SetAttribute("ShoreWindAppliedDeg", headingDeg(self.WindX, self.WindZ))
+	end)
+end
+
+function StormShoreVfx:setWindDirection(vector)
+	if typeof(vector) ~= "Vector3" then
+		return false
+	end
+	local vx, vz = vector.X, vector.Z
+	local mag = math.sqrt(vx * vx + vz * vz)
+	if mag < 1e-4 or mag ~= mag then
+		return false
+	end
+	self.TargetWindX, self.TargetWindZ = vx / mag, vz / mag
+	self:_publishWindDebug(true)
+	return true
+end
+
+function StormShoreVfx:getWindDirection()
+	return Vector3.new(self.WindX, 0, self.WindZ)
+end
+
+-- Smooth applied heading toward target; returns true when it moved.
+function StormShoreVfx:_updateWind(dt)
+	local tx, tz = self.TargetWindX, self.TargetWindZ
+	if self.WindX == tx and self.WindZ == tz then
+		return false
+	end
+	local alpha = 1 - math.exp(-math.max(dt, 0) / self.WindSmoothTau)
+	if alpha <= 0 then
+		return false
+	end
+	local nx, nz = smoothHeading(self.WindX, self.WindZ, tx, tz, alpha)
+	self.WindX, self.WindZ = nx, nz
+	self.WindDir = Vector3.new(nx, 0, nz)
+	return true
+end
+
+-- Recompute cached windward bases and emitter accelerations in place.
+function StormShoreVfx:_applyWindToPoints()
+	local accel = self:_windAccel()
+	for i = 1, #self.Points do
+		local p = self.Points[i]
+		local f = p.formation
+		if f ~= nil then
+			local lateral = p.lateral or 0
+			p.x, p.z = windwardPoint(f, self.WindX, self.WindZ, lateral)
+		end
+		if p.emitter.Acceleration ~= accel then
+			p.emitter.Acceleration = accel
+		end
 	end
 end
 
@@ -182,9 +312,10 @@ function StormShoreVfx:start()
 	self.Running = true
 	if self.Folder == nil then
 		self:_build()
+		self:_publishWindDebug(true)
 	end
-	self.Conn = RunService.RenderStepped:Connect(function()
-		self:update()
+	self.Conn = RunService.RenderStepped:Connect(function(dt)
+		self:update(dt)
 	end)
 	return self
 end
@@ -200,10 +331,22 @@ function StormShoreVfx:setEnabled(enabled)
 	end
 end
 
-function StormShoreVfx:update()
+function StormShoreVfx:update(dt)
 	if not self.Running or self.WaveSet == nil then
 		return
 	end
+	local step = tonumber(dt)
+	if step == nil or step ~= step or step < 0 then
+		local nowClock = os.clock()
+		step = if self._lastUpdateClock ~= nil then nowClock - self._lastUpdateClock else 0
+		self._lastUpdateClock = nowClock
+	end
+	step = clamp(step, 0, 0.25)
+	self._debugAccum += step
+	if self:_updateWind(step) then
+		self:_applyWindToPoints()
+	end
+	self:_publishWindDebug(false)
 	if not self.Enabled then
 		for i = 1, #self.Points do
 			local p = self.Points[i]

@@ -31,15 +31,58 @@ function ShipDamageService.new(ctx: any)
 	self.Dirty = true
 	self.LastPublished = ""
 	self.Connection = nil
+	self.RepairPulseToken = 0
+	self.RepairActive = false
 	return self
 end
 
 function ShipDamageService:ResetForVoyage()
+	self.RepairPulseToken = (self.RepairPulseToken or 0) + 1
+	self:_setRepairActive(false)
 	self.State = { HullHealth = self.MaxHull, BilgeWater = 0, Leaks = {} }
 	self.LostFired = false
 	self.CriticalSince = nil
 	self.Dirty = true
 	self:_publish()
+end
+
+-- Server-authoritative repair activity for ShipPropRigController's repair-box
+-- lid. Each successful repair pulses the flag briefly; token prevents an older
+-- delayed clear from cancelling a newer repair pulse.
+function ShipDamageService:_setRepairActive(active: boolean)
+	self.RepairActive = active == true
+	local root = nil
+	if self.Ctx ~= nil and self.Ctx.ServiceUtil ~= nil and type(self.Ctx.ServiceUtil.getShipRoot) == "function" then
+		local okRoot, resolved = pcall(self.Ctx.ServiceUtil.getShipRoot)
+		if okRoot then
+			root = resolved
+		end
+	end
+	if root ~= nil then
+		pcall(function()
+			root:SetAttribute("TT_RepairActive", self.RepairActive)
+			root:SetAttribute("ShipRepairing", self.RepairActive)
+		end)
+	end
+	if self.Ctx ~= nil and self.Ctx.ServiceUtil ~= nil and type(self.Ctx.ServiceUtil.setDebugAttribute) == "function" then
+		pcall(self.Ctx.ServiceUtil.setDebugAttribute, "ShipRepairing", self.RepairActive)
+	end
+end
+
+function ShipDamageService:_pulseRepairActive()
+	self.RepairPulseToken = (self.RepairPulseToken or 0) + 1
+	local token = self.RepairPulseToken
+	self:_setRepairActive(true)
+	if type(task) == "table" and type(task.delay) == "function" then
+		task.delay(1.25, function()
+			if self.RepairPulseToken ~= token then
+				return
+			end
+			self:_setRepairActive(false)
+		end)
+	else
+		self:_setRepairActive(false)
+	end
 end
 
 function ShipDamageService:IsCritical(): boolean
@@ -128,6 +171,9 @@ function ShipDamageService:RepairLeak(zoneId: string, amount: number): boolean
 	end
 	self.Dirty = true
 	self:_publish()
+	if reduce > 0 then
+		self:_pulseRepairActive()
+	end
 	if self.Ctx.AudioEvent ~= nil then
 		pcall(self.Ctx.AudioEvent, "Ship.Repair")
 	end
@@ -153,6 +199,25 @@ function ShipDamageService:RepairWorstLeakForSide(side: string?, amount: number)
 	end
 	self:RepairLeak(bestId, amount)
 	return bestId
+end
+
+--- Add bilge water (server-only; clamped 0..100). Used by deck downflood.
+-- Publishes the existing condition snapshot without touching hull damage.
+function ShipDamageService:AddBilgeWater(amount: number): number
+	local add = tonumber(amount) or 0
+	if add ~= add or add <= 0 then
+		return 0
+	end
+	local before = self.State.BilgeWater
+	local after = math.clamp(before + add, 0, 100)
+	local added = after - before
+	if added <= 0 then
+		return 0
+	end
+	self.State.BilgeWater = after
+	self.Dirty = true
+	self:_publish()
+	return added
 end
 
 function ShipDamageService:PumpBurst(amount: number): number
@@ -257,6 +322,8 @@ function ShipDamageService:Start()
 end
 
 function ShipDamageService:Stop()
+	self.RepairPulseToken = (self.RepairPulseToken or 0) + 1
+	self:_setRepairActive(false)
 	if self.Connection ~= nil then
 		pcall(function()
 			self.Connection:Disconnect()

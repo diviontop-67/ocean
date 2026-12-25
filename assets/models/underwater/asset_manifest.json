@@ -18,14 +18,15 @@
     "coral",
     "kelp",
     "fauna",
-    "wreck"
+    "wreck",
+    "equipment"
   ],
   "texturesDir": "textures",
   "textureNote": "Procedural tiling 256px PBR maps (albedo sRGB, tangent-space normal +Y, roughness) shared by material family and embedded in each GLB.",
-  "uploadedAssetIdsAvailable": false,
-  "uploadNote": "No non-Studio upload pipeline exists in this repo (uploads go through Studio MCP open_cloud_invoke, which this generator must not call). assetId is null; upload local GLB files and fill assetId before runtime switches off local files.",
-  "logicalKeyCount": 25,
-  "fileCount": 34,
+  "uploadedAssetIdsAvailable": true,
+  "uploadNote": "assetId is null for any GLB not yet uploaded (fill it after Studio MCP upload); FishingRod_Basic_A and any other keys listed in uploadedAssetIds come from existing upload records. Custom marine GLB upload status lives in custom_marine_upload_manifest.json.",
+  "logicalKeyCount": 31,
+  "fileCount": 50,
   "assets": {
     "Anemone_Cluster_A": {
       "category": "coral",
@@ -201,6 +202,122 @@
       "lods": {
         "0": "coral/Coral_Mound_A.glb"
       }
+    },
+    "Coral_ReefCluster_A": {
+      "category": "coral",
+      "file": "coral/Coral_ReefCluster_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 14.404,
+        "y": 16.16,
+        "z": 12.38
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "coral_reefcluster"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/coral_reefcluster_a_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/coral_reefcluster_a_normal.png"
+        ]
+      },
+      "triangles": 5200,
+      "vertices": 9766,
+      "glbBytes": 2498292,
+      "sha256": "9680a855316e5cd6",
+      "assetId": null,
+      "lods": {
+        "0": "coral/Coral_ReefCluster_A.glb",
+        "1": "coral/Coral_ReefCluster_A_LOD1.glb"
+      },
+      "sourceFile": "coralreef.glb",
+      "sourceSha256": "b484120e2c5cd663",
+      "sourceTriangles": 10000,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -7.2039,
+        -0.1598,
+        -6.2926
+      ],
+      "bboxMax": [
+        7.2006,
+        16,
+        6.0872
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 1024,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "clusterId": "coral_reef",
+      "scaleGuidance": {
+        "sourceNormalized": true,
+        "uniformScaleFactor": 16.0,
+        "targetHeightStuds": 16.0,
+        "recommendedStudFootprint": "12-20 stud reef centerpiece (16 studs tall)",
+        "note": "Grounded base pivot, XY centered. Uniform scale for other reef sizes."
+      },
+      "recommendedStudHeight": 16.0,
+      "lod1File": "coral/Coral_ReefCluster_A_LOD1.glb"
+    },
+    "Coral_ReefCluster_A_LOD1": {
+      "category": "coral",
+      "file": "coral/Coral_ReefCluster_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 14.404,
+        "y": 15.655,
+        "z": 12.118
+      },
+      "pivot": "base",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "coral_reefcluster"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/coral_reefcluster_a_lod1_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/coral_reefcluster_a_lod1_normal.png"
+        ]
+      },
+      "triangles": 1600,
+      "vertices": 3181,
+      "glbBytes": 742112,
+      "sha256": "58e8871c4c419029",
+      "assetId": null,
+      "lods": {
+        "0": "coral/Coral_ReefCluster_A.glb",
+        "1": "coral/Coral_ReefCluster_A_LOD1.glb"
+      },
+      "baseKey": "Coral_ReefCluster_A",
+      "sourceFile": "coralreef.glb",
+      "sourceSha256": "b484120e2c5cd663",
+      "sourceTriangles": 10000,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -7.2039,
+        -0.0933,
+        -6.0928
+      ],
+      "bboxMax": [
+        7.2006,
+        15.5617,
+        6.0254
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 512,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "lodSourceTexturePx": 512
     },
     "Coral_SeaFan_A": {
       "category": "coral",
@@ -504,6 +621,354 @@
         "1": "fauna/Fish_Herring_A_LOD1.glb"
       }
     },
+    "Fish_Koi_A": {
+      "category": "fauna",
+      "file": "fauna/Fish_Koi_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 1.969,
+        "y": 3.881,
+        "z": 3.004
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_koi"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fish_koi_a_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fish_koi_a_normal.png"
+        ]
+      },
+      "triangles": 3400,
+      "vertices": 6312,
+      "glbBytes": 1923892,
+      "sha256": "b9f96ccdb0c35022",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Fish_Koi_A.glb",
+        "1": "fauna/Fish_Koi_A_LOD1.glb",
+        "2": "fauna/Fish_Koi_A_LOD2.glb"
+      },
+      "sourceFile": "koifish.glb",
+      "sourceSha256": "33654d8aa968995e",
+      "sourceTriangles": 5000,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -0.9799,
+        -1.9404,
+        -1.5
+      ],
+      "bboxMax": [
+        0.9889,
+        1.9404,
+        1.5042
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 1024,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "speciesId": "koi",
+      "scaleGuidance": {
+        "sourceNormalized": true,
+        "uniformScaleFactor": 3.88082,
+        "targetLengthStuds": 3.0,
+        "recommendedStudLength": 3.0,
+        "note": "Source GLB max dimension was normalized to 1.0; uniform scale gives the recommended length in studs. Scale uniformly in Studio."
+      },
+      "recommendedStudLength": 3.0,
+      "lod1File": "fauna/Fish_Koi_A_LOD1.glb",
+      "lod2File": "fauna/Fish_Koi_A_LOD2.glb"
+    },
+    "Fish_Koi_A_LOD1": {
+      "category": "fauna",
+      "file": "fauna/Fish_Koi_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 2.101,
+        "y": 3.849,
+        "z": 3.033
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_koi"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fish_koi_a_lod1_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fish_koi_a_lod1_normal.png"
+        ]
+      },
+      "triangles": 1000,
+      "vertices": 1971,
+      "glbBytes": 577864,
+      "sha256": "61c7388869b75b52",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Fish_Koi_A.glb",
+        "1": "fauna/Fish_Koi_A_LOD1.glb",
+        "2": "fauna/Fish_Koi_A_LOD2.glb"
+      },
+      "baseKey": "Fish_Koi_A",
+      "sourceFile": "koifish.glb",
+      "sourceSha256": "33654d8aa968995e",
+      "sourceTriangles": 5000,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -1.1143,
+        -1.9086,
+        -1.5284
+      ],
+      "bboxMax": [
+        0.9868,
+        1.9404,
+        1.5042
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 512,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "lodSourceTexturePx": 512
+    },
+    "Fish_Koi_A_LOD2": {
+      "category": "fauna",
+      "file": "fauna/Fish_Koi_A_LOD2.glb",
+      "lod": 2,
+      "dimensions": {
+        "x": 1.967,
+        "y": 4.002,
+        "z": 2.883
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_koi"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fish_koi_a_lod2_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fish_koi_a_lod2_normal.png"
+        ]
+      },
+      "triangles": 240,
+      "vertices": 524,
+      "glbBytes": 170792,
+      "sha256": "a4bbc21e91267446",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Fish_Koi_A.glb",
+        "1": "fauna/Fish_Koi_A_LOD1.glb",
+        "2": "fauna/Fish_Koi_A_LOD2.glb"
+      },
+      "baseKey": "Fish_Koi_A",
+      "sourceFile": "koifish.glb",
+      "sourceSha256": "33654d8aa968995e",
+      "sourceTriangles": 5000,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -1.0158,
+        -1.9086,
+        -1.4472
+      ],
+      "bboxMax": [
+        0.9515,
+        2.0938,
+        1.4356
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 256,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "lodSourceTexturePx": 256
+    },
+    "Fish_LargemouthBass_A": {
+      "category": "fauna",
+      "file": "fauna/Fish_LargemouthBass_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 1.678,
+        "y": 2.106,
+        "z": 4.204
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_largemouthbass"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fish_largemouthbass_a_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fish_largemouthbass_a_normal.png"
+        ]
+      },
+      "triangles": 4200,
+      "vertices": 5881,
+      "glbBytes": 2253636,
+      "sha256": "28c5145fe366bddf",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Fish_LargemouthBass_A.glb",
+        "1": "fauna/Fish_LargemouthBass_A_LOD1.glb",
+        "2": "fauna/Fish_LargemouthBass_A_LOD2.glb"
+      },
+      "sourceFile": "largemouthbass.glb",
+      "sourceSha256": "236de177a2a2f0c6",
+      "sourceTriangles": 7500,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -0.8406,
+        -1.0541,
+        -2.1
+      ],
+      "bboxMax": [
+        0.837,
+        1.0522,
+        2.1044
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 1024,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "speciesId": "largemouthbass",
+      "scaleGuidance": {
+        "sourceNormalized": true,
+        "uniformScaleFactor": 4.2,
+        "targetLengthStuds": 4.2,
+        "recommendedStudLength": 4.2,
+        "note": "Source GLB max dimension was normalized to 1.0; uniform scale gives the recommended length in studs. Scale uniformly in Studio."
+      },
+      "recommendedStudLength": 4.2,
+      "lod1File": "fauna/Fish_LargemouthBass_A_LOD1.glb",
+      "lod2File": "fauna/Fish_LargemouthBass_A_LOD2.glb"
+    },
+    "Fish_LargemouthBass_A_LOD1": {
+      "category": "fauna",
+      "file": "fauna/Fish_LargemouthBass_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 1.663,
+        "y": 2.099,
+        "z": 3.99
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_largemouthbass"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fish_largemouthbass_a_lod1_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fish_largemouthbass_a_lod1_normal.png"
+        ]
+      },
+      "triangles": 1100,
+      "vertices": 1656,
+      "glbBytes": 662208,
+      "sha256": "557cfcb7e389de65",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Fish_LargemouthBass_A.glb",
+        "1": "fauna/Fish_LargemouthBass_A_LOD1.glb",
+        "2": "fauna/Fish_LargemouthBass_A_LOD2.glb"
+      },
+      "baseKey": "Fish_LargemouthBass_A",
+      "sourceFile": "largemouthbass.glb",
+      "sourceSha256": "236de177a2a2f0c6",
+      "sourceTriangles": 7500,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -0.836,
+        -1.0473,
+        -1.899
+      ],
+      "bboxMax": [
+        0.8269,
+        1.0522,
+        2.0908
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 512,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "lodSourceTexturePx": 512
+    },
+    "Fish_LargemouthBass_A_LOD2": {
+      "category": "fauna",
+      "file": "fauna/Fish_LargemouthBass_A_LOD2.glb",
+      "lod": 2,
+      "dimensions": {
+        "x": 1.608,
+        "y": 2.017,
+        "z": 3.878
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_largemouthbass"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fish_largemouthbass_a_lod2_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fish_largemouthbass_a_lod2_normal.png"
+        ]
+      },
+      "triangles": 279,
+      "vertices": 595,
+      "glbBytes": 193188,
+      "sha256": "4107686d8bbbcd01",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Fish_LargemouthBass_A.glb",
+        "1": "fauna/Fish_LargemouthBass_A_LOD1.glb",
+        "2": "fauna/Fish_LargemouthBass_A_LOD2.glb"
+      },
+      "baseKey": "Fish_LargemouthBass_A",
+      "sourceFile": "largemouthbass.glb",
+      "sourceSha256": "236de177a2a2f0c6",
+      "sourceTriangles": 7500,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -0.8088,
+        -0.9652,
+        -1.7938
+      ],
+      "bboxMax": [
+        0.7989,
+        1.0522,
+        2.084
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 256,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "lodSourceTexturePx": 256
+    },
     "Fish_Ling_A": {
       "category": "fauna",
       "file": "fauna/Fish_Ling_A.glb",
@@ -581,6 +1046,180 @@
         "1": "fauna/Fish_Ling_A_LOD1.glb"
       }
     },
+    "Fish_LongBass_A": {
+      "category": "fauna",
+      "file": "fauna/Fish_LongBass_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 1.143,
+        "y": 2.549,
+        "z": 4.499
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_longbass"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fish_longbass_a_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fish_longbass_a_normal.png"
+        ]
+      },
+      "triangles": 3600,
+      "vertices": 4938,
+      "glbBytes": 2104384,
+      "sha256": "e5707b84325d097f",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Fish_LongBass_A.glb",
+        "1": "fauna/Fish_LongBass_A_LOD1.glb",
+        "2": "fauna/Fish_LongBass_A_LOD2.glb"
+      },
+      "sourceFile": "longbass.glb",
+      "sourceSha256": "aebc1f5b2e49b186",
+      "sourceTriangles": 5000,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -0.5772,
+        -1.2729,
+        -2.2493
+      ],
+      "bboxMax": [
+        0.5654,
+        1.2765,
+        2.25
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 1024,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "speciesId": "longbass",
+      "scaleGuidance": {
+        "sourceNormalized": true,
+        "uniformScaleFactor": 4.5,
+        "targetLengthStuds": 4.5,
+        "recommendedStudLength": 4.5,
+        "note": "Source GLB max dimension was normalized to 1.0; uniform scale gives the recommended length in studs. Scale uniformly in Studio."
+      },
+      "recommendedStudLength": 4.5,
+      "lod1File": "fauna/Fish_LongBass_A_LOD1.glb",
+      "lod2File": "fauna/Fish_LongBass_A_LOD2.glb"
+    },
+    "Fish_LongBass_A_LOD1": {
+      "category": "fauna",
+      "file": "fauna/Fish_LongBass_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 1.153,
+        "y": 2.516,
+        "z": 4.327
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_longbass"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fish_longbass_a_lod1_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fish_longbass_a_lod1_normal.png"
+        ]
+      },
+      "triangles": 1000,
+      "vertices": 1422,
+      "glbBytes": 626584,
+      "sha256": "2dea8bdf9dfb678e",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Fish_LongBass_A.glb",
+        "1": "fauna/Fish_LongBass_A_LOD1.glb",
+        "2": "fauna/Fish_LongBass_A_LOD2.glb"
+      },
+      "baseKey": "Fish_LongBass_A",
+      "sourceFile": "longbass.glb",
+      "sourceSha256": "aebc1f5b2e49b186",
+      "sourceTriangles": 5000,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -0.5805,
+        -1.2512,
+        -2.0809
+      ],
+      "bboxMax": [
+        0.5724,
+        1.2651,
+        2.2465
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 512,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "lodSourceTexturePx": 512
+    },
+    "Fish_LongBass_A_LOD2": {
+      "category": "fauna",
+      "file": "fauna/Fish_LongBass_A_LOD2.glb",
+      "lod": 2,
+      "dimensions": {
+        "x": 1.233,
+        "y": 2.473,
+        "z": 3.861
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_longbass"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fish_longbass_a_lod2_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fish_longbass_a_lod2_normal.png"
+        ]
+      },
+      "triangles": 260,
+      "vertices": 528,
+      "glbBytes": 184776,
+      "sha256": "7046680af79307eb",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Fish_LongBass_A.glb",
+        "1": "fauna/Fish_LongBass_A_LOD1.glb",
+        "2": "fauna/Fish_LongBass_A_LOD2.glb"
+      },
+      "baseKey": "Fish_LongBass_A",
+      "sourceFile": "longbass.glb",
+      "sourceSha256": "aebc1f5b2e49b186",
+      "sourceTriangles": 5000,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -0.5983,
+        -1.2414,
+        -1.7048
+      ],
+      "bboxMax": [
+        0.6344,
+        1.2318,
+        2.1561
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 256,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "lodSourceTexturePx": 256
+    },
     "Fish_Mackerel_A": {
       "category": "fauna",
       "file": "fauna/Fish_Mackerel_A.glb",
@@ -657,6 +1296,341 @@
       "lods": {
         "1": "fauna/Fish_Mackerel_A_LOD1.glb"
       }
+    },
+    "Fish_ReefFish_A": {
+      "category": "fauna",
+      "file": "fauna/Fish_ReefFish_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 1.28,
+        "y": 0.747,
+        "z": 2.613
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_reeffish"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fish_reeffish_a_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fish_reeffish_a_normal.png"
+        ],
+        "orm": [
+          "textures/custom/fish_reeffish_a_orm.png"
+        ]
+      },
+      "triangles": 4200,
+      "vertices": 7459,
+      "glbBytes": 2576804,
+      "sha256": "83d6040fcbdef6c4",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Fish_ReefFish_A.glb",
+        "1": "fauna/Fish_ReefFish_A_LOD1.glb",
+        "2": "fauna/Fish_ReefFish_A_LOD2.glb"
+      },
+      "sourceFile": "realisticfish1.glb",
+      "sourceSha256": "3fe429e04edcd899",
+      "sourceTriangles": 10186,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -0.641,
+        -0.3742,
+        -1.3072
+      ],
+      "bboxMax": [
+        0.639,
+        0.3728,
+        1.3061
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 1024,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "speciesId": "reef_fish",
+      "scaleGuidance": {
+        "sourceNormalized": true,
+        "uniformScaleFactor": 2.6,
+        "targetLengthStuds": 2.6,
+        "recommendedStudLength": 2.6,
+        "note": "Source GLB max dimension was normalized to 1.0; uniform scale gives the recommended length in studs. Scale uniformly in Studio."
+      },
+      "recommendedStudLength": 2.6,
+      "lod1File": "fauna/Fish_ReefFish_A_LOD1.glb",
+      "lod2File": "fauna/Fish_ReefFish_A_LOD2.glb"
+    },
+    "Fish_ReefFish_A_LOD1": {
+      "category": "fauna",
+      "file": "fauna/Fish_ReefFish_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 1.281,
+        "y": 0.741,
+        "z": 2.593
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_reeffish"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fish_reeffish_a_lod1_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fish_reeffish_a_lod1_normal.png"
+        ]
+      },
+      "triangles": 1100,
+      "vertices": 2145,
+      "glbBytes": 570948,
+      "sha256": "0ac0df9876e3868a",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Fish_ReefFish_A.glb",
+        "1": "fauna/Fish_ReefFish_A_LOD1.glb",
+        "2": "fauna/Fish_ReefFish_A_LOD2.glb"
+      },
+      "baseKey": "Fish_ReefFish_A",
+      "sourceFile": "realisticfish1.glb",
+      "sourceSha256": "3fe429e04edcd899",
+      "sourceTriangles": 10186,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -0.6452,
+        -0.3736,
+        -1.2969
+      ],
+      "bboxMax": [
+        0.6354,
+        0.3679,
+        1.2966
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 512,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "lodSourceTexturePx": 512
+    },
+    "Fish_ReefFish_A_LOD2": {
+      "category": "fauna",
+      "file": "fauna/Fish_ReefFish_A_LOD2.glb",
+      "lod": 2,
+      "dimensions": {
+        "x": 1.284,
+        "y": 0.703,
+        "z": 2.573
+      },
+      "pivot": "centre",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fish_reeffish"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fish_reeffish_a_lod2_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fish_reeffish_a_lod2_normal.png"
+        ]
+      },
+      "triangles": 300,
+      "vertices": 718,
+      "glbBytes": 169656,
+      "sha256": "2daff9944ee94f1d",
+      "assetId": null,
+      "lods": {
+        "0": "fauna/Fish_ReefFish_A.glb",
+        "1": "fauna/Fish_ReefFish_A_LOD1.glb",
+        "2": "fauna/Fish_ReefFish_A_LOD2.glb"
+      },
+      "baseKey": "Fish_ReefFish_A",
+      "sourceFile": "realisticfish1.glb",
+      "sourceSha256": "3fe429e04edcd899",
+      "sourceTriangles": 10186,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -0.6488,
+        -0.3644,
+        -1.2872
+      ],
+      "bboxMax": [
+        0.6354,
+        0.3383,
+        1.2856
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 256,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "lodSourceTexturePx": 256
+    },
+    "FishingRod_Basic_A": {
+      "category": "equipment",
+      "file": "equipment/FishingRod_Basic_A.glb",
+      "lod": 0,
+      "dimensions": {
+        "x": 1.405,
+        "y": 4.594,
+        "z": 6.565
+      },
+      "pivot": "grip",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fishingrod_basic"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fishingrod_basic_a_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fishingrod_basic_a_normal.png"
+        ],
+        "orm": [
+          "textures/custom/fishingrod_basic_a_orm.png"
+        ]
+      },
+      "triangles": 5000,
+      "vertices": 7820,
+      "glbBytes": 2974116,
+      "sha256": "99b51c13ed881f42",
+      "assetId": 81466539814810,
+      "lods": {
+        "0": "equipment/FishingRod_Basic_A.glb",
+        "1": "equipment/FishingRod_Basic_A_LOD1.glb"
+      },
+      "pivotNote": "origin at grip point; rod extends -Z, arcs +Y; hook hangs below tip",
+      "sourceFile": "fishing rod.glb",
+      "sourceSha256": "dda7c5cf9d8da889",
+      "sourceTriangles": 9998,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -0.5631,
+        -1.4305,
+        -5.3953
+      ],
+      "bboxMax": [
+        0.8417,
+        3.1634,
+        1.17
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 1024,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "itemId": "fishing_rod_basic",
+      "scaleGuidance": {
+        "sourceNormalized": true,
+        "uniformScaleFactor": 6.5,
+        "targetLengthStuds": 6.5,
+        "gripFractionFromButt": 0.18,
+        "note": "Grip pivot at origin; total bbox length along -Z is 6.5 studs. Scale uniformly for different rod sizes."
+      },
+      "gripMetadata": {
+        "pivot": "grip",
+        "gripAnchorLocal": [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "gripAnchorNormalized": {
+          "x": 0.4008,
+          "y": 0.3114,
+          "z": 0.8218
+        },
+        "gripFractionFromButt": 0.18,
+        "buttAnchorLocal": [
+          0.0029,
+          -1.1547,
+          1.0955
+        ],
+        "buttAnchorNormalized": {
+          "x": 0.4029,
+          "y": 0.06,
+          "z": 0.9887
+        },
+        "tipAnchorLocal": [
+          0.0242,
+          2.9893,
+          -5.1561
+        ],
+        "tipAnchorNormalized": {
+          "x": 0.4181,
+          "y": 0.9621,
+          "z": 0.0364
+        },
+        "rodLengthStuds": 6.5,
+        "forwardAxis": "-Z",
+        "upAxis": "+Y",
+        "holdNotes": "Origin is the hand grip (grip wrap, 18% from butt). Butt sits at +Z behind the hand, rod arcs forward/up toward -Z, tip anchor is the rod tip above the hanging line/hook."
+      },
+      "lod1File": "equipment/FishingRod_Basic_A_LOD1.glb"
+    },
+    "FishingRod_Basic_A_LOD1": {
+      "category": "equipment",
+      "file": "equipment/FishingRod_Basic_A_LOD1.glb",
+      "lod": 1,
+      "dimensions": {
+        "x": 1.416,
+        "y": 4.54,
+        "z": 6.546
+      },
+      "pivot": "grip",
+      "front": "-Z",
+      "up": "+Y",
+      "materials": [
+        "fishingrod_basic"
+      ],
+      "textures": {
+        "albedo": [
+          "textures/custom/fishingrod_basic_a_lod1_albedo.jpg"
+        ],
+        "normal": [
+          "textures/custom/fishingrod_basic_a_lod1_normal.png"
+        ]
+      },
+      "triangles": 2000,
+      "vertices": 2892,
+      "glbBytes": 604300,
+      "sha256": "931fd9347b26a8ac",
+      "assetId": null,
+      "lods": {
+        "0": "equipment/FishingRod_Basic_A.glb",
+        "1": "equipment/FishingRod_Basic_A_LOD1.glb"
+      },
+      "pivotNote": "origin at grip point; rod extends -Z, arcs +Y; hook hangs below tip",
+      "baseKey": "FishingRod_Basic_A",
+      "sourceFile": "fishing rod.glb",
+      "sourceSha256": "dda7c5cf9d8da889",
+      "sourceTriangles": 9998,
+      "variant": "A",
+      "forwardAxis": "-Z",
+      "bboxMin": [
+        -0.5475,
+        -1.39,
+        -5.3953
+      ],
+      "bboxMax": [
+        0.8689,
+        3.1503,
+        1.151
+      ],
+      "texturesEmbedded": true,
+      "textureBudgetPx": 512,
+      "origin": "custom_marine_v1",
+      "glbGenerator": "Khronos glTF Blender I/O v5.3.43",
+      "lodSourceTexturePx": 512
     },
     "Kelp_Blade_Single": {
       "category": "kelp",
@@ -1273,6 +2247,49 @@
       "lods": {
         "0": "wreck/WreckTimber_A.glb"
       }
+    }
+  },
+  "uploadedAssetIdCount": 1,
+  "customMarine": {
+    "generator": "tools/process_custom_marine_assets.py",
+    "blenderBackend": "assets/models/_build_custom_marine/build_runtime_assets.py",
+    "addedUtc": "2026-12-24T22:06:41Z",
+    "sources": {
+      "fishing rod.glb": {
+        "sha256": "dda7c5cf9d8da889241dce4bbe0554dc9db08da20eb92976544c1b2820613d0a",
+        "bytes": 7480776,
+        "touched": false
+      },
+      "longbass.glb": {
+        "sha256": "aebc1f5b2e49b1864da8368d352b0546bfba75bed95af3c597b633a4d63123fd",
+        "bytes": 4386128,
+        "touched": false
+      },
+      "largemouthbass.glb": {
+        "sha256": "236de177a2a2f0c69765d2800690ceff3562359bc5a1e32390693731655655bb",
+        "bytes": 5104360,
+        "touched": false
+      },
+      "koifish.glb": {
+        "sha256": "33654d8aa968995e9857d4e7788aeed9973b719d49bc5fc2fc8cb5becf4cf441",
+        "bytes": 2108104,
+        "touched": false
+      },
+      "realisticfish1.glb": {
+        "sha256": "3fe429e04edcd899ccb6fcaca05b990f7815509ab7ebee751f0a6e6ea33ae3f6",
+        "bytes": 7195852,
+        "touched": false
+      },
+      "coralreef.glb": {
+        "sha256": "b484120e2c5cd6639f0df908854aa5333e6ff1311f7655c3f7806f039d0f3274",
+        "bytes": 6893772,
+        "touched": false
+      }
+    },
+    "note": "Custom Tripo-derived marine assets: hero 2500-6000 tris @<=1024, LOD1 800-2500 @512, LOD2 150-350 @256. Textures re-encoded under textures/custom/ and embedded in each GLB. assetId null until uploaded via Studio MCP (see custom_marine_upload_manifest.json); FishingRod_Basic_A reuses the existing uploaded Model id from records/asset_ids/_asset_ids_woodenship.json.",
+    "customTextureDir": "textures/custom",
+    "uploadedAssetIds": {
+      "FishingRod_Basic_A": 81466539814810
     }
   }
 }

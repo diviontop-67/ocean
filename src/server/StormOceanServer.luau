@@ -5,12 +5,14 @@ StormOceanServer - authoritative storm-sea gameplay server.
 - Shares StormWaveSet (4-band storm spectrum + rogue packet + island bathymetry)
   with client renderer/swimming/VFX and exposes StormOceanVerify for height
   parity checks.
-- Builds StormIsland from anchored, rotated Slate rock blocks (chunky core
-  cluster plus shore boulders) on dark slate base pillars reaching the seabed,
-  plus deterministic offshore slate outcrops.  Visual rocks live under
-  Workspace.WorldRevealVisuals (ExteriorIslands / ExteriorRockSilhouettes);
-  invisible collision proxies stay in Workspace.StormRockProxies so collision
-  is unaffected while the reveal visuals are locally hidden.
+- Builds StormIsland from the shared StormRockFormationCatalog entry (authored
+  SeaStack_* template when available under ReplicatedStorage.TempestTideAssets
+  .Landmarks, otherwise anchored, rotated Slate rock blocks plus dark slate
+  base pillars reaching the seabed) and the 12 catalog offshore outcrops.
+  Visual rocks live under Workspace.WorldRevealVisuals (ExteriorIslands /
+  ExteriorRockSilhouettes); invisible collision proxies stay in
+  Workspace.StormRockProxies so collision is unaffected while the reveal
+  visuals are locally hidden or swapped.
 - Relays preset changes (calm / normal / stormy) to all clients and publishes
   Workspace attribute StormOceanPresetName.
 - Keeps the legacy StormBoatImpact RemoteEvent for compatibility (the boat is
@@ -30,6 +32,7 @@ end
 local OceanWaves = require(shared:WaitForChild("OceanWaves"))
 local Config = require(shared:WaitForChild("StormOceanConfig"))
 local StormWaveSet = require(shared:WaitForChild("StormWaveSet"))
+local StormRockFormationCatalog = require(shared:WaitForChild("StormRockFormationCatalog"))
 
 local VALID_PRESETS = { calm = true, normal = true, stormy = true }
 local currentPreset = Config.WavePreset or "stormy"
@@ -154,12 +157,27 @@ local ROCK_PALETTE = {
 	WetMid = Color3.fromRGB(68, 86, 98),
 }
 
+-- Palette lookup for procedural greybox fallback rocks (catalog Palette key).
+local function paletteColor(name: string?)
+	if name == "WetMid" then
+		return ROCK_PALETTE.WetMid
+	elseif name == "Wet" then
+		return ROCK_PALETTE.Wet
+	elseif name == "Mid" then
+		return ROCK_PALETTE.Mid
+	end
+	return ROCK_PALETTE.Dark
+end
+
 -- Seabed floor Y shared with the client abyss underlay.
 local FLOOR_Y = Config.OceanFloorY or -150
 
--- StormIsland rock specs (dx, cy, dz, sx, sy, sz, rx, ry, rz, color).
+-- Procedural greybox fallback layout for the main island: offsets relative to
+-- the StormRockFormationCatalog island entry at (X, Z). Used only when no
+-- authored SeaStack template is available under TempestTideAssets.Landmarks.
+-- StormIsland block specs (dx, cy, dz, sx, sy, sz, rx, ry, rz, color).
 -- Chunky angular blocks only: no thin peaks or outer radial crag rings.
-local ISLAND_ROCKS = {
+local ISLAND_FALLBACK_BLOCKS = {
 	-- Core cluster rising from the sea.
 	{ 0.0, 1.8, 0.0, 13.0, 6.0, 11.0, 0, 18, 4, ROCK_PALETTE.Dark },
 	{ -1.6, 4.0, -0.5, 5.8, 6.8, 5.4, -8, 22, 12, ROCK_PALETTE.Mid },
@@ -178,33 +196,16 @@ local ISLAND_ROCKS = {
 	{ -8.4, 0.7, -0.2, 4.4, 2.6, 4.0, 6, -30, 18, ROCK_PALETTE.Wet },
 }
 
--- Island base blocks (dx, dz, sx, sz, topY, bottomY, rx, ry, rz, color).
--- Chunky rotated pillars overlap each other from the island underside down to
--- the seabed floor at FLOOR_Y (bottoms extend 2-4 studs below the floor plane).
-local ISLAND_BASE_ROCKS = {
+-- Procedural fallback island base blocks (dx, dz, sx, sz, topY, bottomY,
+-- rx, ry, rz, color). Chunky rotated pillars overlap each other from the
+-- island underside down to the seabed floor at FLOOR_Y (bottoms extend 2-4
+-- studs below the floor plane).
+local ISLAND_FALLBACK_BASE_ROCKS = {
 	{ 0.0, 0.0, 15.5, 13.5, 0.8, -26.0, 4, -14, -6, ROCK_PALETTE.Dark },
 	{ -0.8, 0.6, 12.5, 11.5, -17.0, FLOOR_Y - 2, 0, 24, 0, ROCK_PALETTE.Mid },
 	{ 0.5, -0.5, 16.0, 14.0, -112.0, FLOOR_Y - 4, 0, -18, 0, ROCK_PALETTE.Dark },
 	{ -5.4, 1.6, 8.5, 9.0, -0.5, FLOOR_Y - 2, 0, 38, 0, ROCK_PALETTE.Dark },
 	{ 5.0, -2.0, 9.0, 8.0, 0.0, FLOOR_Y - 2, 0, -32, 0, ROCK_PALETTE.WetMid },
-}
-
--- Deterministic offshore outcrops: { key, x, z, width, depth, topY, yaw, color }.
--- Scattered across the play area (45-150 studs from origin), clear of the boat
--- spawn/heading lane and the island shoal center (30,-26).
-local ROCK_OUTCROPS = {
-	{ "StormOutcrop_01", -22, 44, 8.0, 6.8, 7.5, 18, ROCK_PALETTE.Dark },
-	{ "StormOutcrop_02", 32, 32, 10.5, 9.0, 10.0, -24, ROCK_PALETTE.Dark },
-	{ "StormOutcrop_03", -10, 62, 7.0, 6.2, 6.5, 42, ROCK_PALETTE.WetMid },
-	{ "StormOutcrop_04", -62, 34, 12.0, 10.0, 12.5, 11, ROCK_PALETTE.Dark },
-	{ "StormOutcrop_05", 65, 38, 9.0, 8.0, 8.5, -52, ROCK_PALETTE.WetMid },
-	{ "StormOutcrop_06", 28, 106, 11.0, 9.5, 11.5, 33, ROCK_PALETTE.Dark },
-	{ "StormOutcrop_07", -38, 82, 8.5, 7.2, 7.0, -15, ROCK_PALETTE.WetMid },
-	{ "StormOutcrop_08", -82, -47, 10.0, 8.5, 10.5, -38, ROCK_PALETTE.Dark },
-	{ "StormOutcrop_09", -115, -4, 7.5, 7.0, 6.5, 64, ROCK_PALETTE.WetMid },
-	{ "StormOutcrop_10", 101, -27, 12.5, 10.5, 13.0, -9, ROCK_PALETTE.Dark },
-	{ "StormOutcrop_11", 112, -65, 8.8, 7.6, 8.0, 47, ROCK_PALETTE.WetMid },
-	{ "StormOutcrop_12", 75, -130, 11.5, 9.8, 11.0, -63, ROCK_PALETTE.Dark },
 }
 
 -- StormRevealLandmark: exterior rock/island assets that the lightning client
@@ -232,66 +233,258 @@ local function makeVerticalRock(parent, name, x, z, width, depth, topY, bottomY,
 	return makeRockBlock(parent, name, Vector3.new(width, height, depth), cf, color, castShadow)
 end
 
-local function buildOutcrop(parentFolder, proxyFolder, index, spec)
-	local key = spec[1]
-	local x = spec[2]
-	local z = spec[3]
-	local width = spec[4]
-	local depth = spec[5]
-	local topY = spec[6]
-	local yaw = spec[7]
-	local baseColor = spec[8]
+-- Authored sea-stack templates ------------------------------------------------
+-- User-authored SeaStack_* models live under
+-- ReplicatedStorage.TempestTideAssets.Landmarks. Templates are cloned and
+-- sanitized into decorative visuals only; collision stays in StormRockProxies.
+-- When a template is missing the procedural slate-block builder is used.
+
+local TEMPLATE_FOLDER_NAME = "TempestTideAssets"
+local TEMPLATE_SUBFOLDER_NAME = "Landmarks"
+
+local function getLandmarksFolder(): Instance?
+	local assets = ReplicatedStorage:FindFirstChild(TEMPLATE_FOLDER_NAME)
+	if assets == nil then
+		return nil
+	end
+	return assets:FindFirstChild(TEMPLATE_SUBFOLDER_NAME)
+end
+
+local function findVisualTemplate(formation: any): (Instance?, string?)
+	local landmarks = getLandmarksFolder()
+	if landmarks == nil then
+		return nil, nil
+	end
+	for _, name in ipairs(StormRockFormationCatalog.getTemplateCandidates(formation)) do
+		local template = landmarks:FindFirstChild(name)
+		if template ~= nil and (template:IsA("Model") or template:IsA("BasePart")) then
+			return template, name
+		end
+	end
+	return nil, nil
+end
+
+local function countVisibleTemplateParts(root: Instance): number
+	local visible = 0
+	local function visit(inst: Instance)
+		if inst:IsA("BasePart") then
+			local size = inst.Size
+			local finite = size.X == size.X and size.Y == size.Y and size.Z == size.Z
+				and math.abs(size.X) < math.huge and math.abs(size.Y) < math.huge and math.abs(size.Z) < math.huge
+			if finite and size.X > 0 and size.Y > 0 and size.Z > 0 and inst.Transparency < 0.999 then
+				visible += 1
+			end
+		end
+	end
+	if root:IsA("BasePart") then
+		visit(root)
+	end
+	for _, descendant in ipairs(root:GetDescendants()) do
+		visit(descendant)
+	end
+	return visible
+end
+
+local function sanitizeTemplatePart(part: BasePart)
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanTouch = false
+	part.CanQuery = false
+	part.Massless = true
+	part.CastShadow = false
+end
+
+local function sanitizeTemplateClone(clone: Instance)
+	if clone:IsA("BasePart") then
+		sanitizeTemplatePart(clone)
+	end
+	for _, descendant in ipairs(clone:GetDescendants()) do
+		if descendant:IsA("BasePart") then
+			sanitizeTemplatePart(descendant)
+		elseif descendant:IsA("Script") or descendant:IsA("LocalScript") or descendant:IsA("ModuleScript") then
+			pcall(function()
+				descendant:Destroy()
+			end)
+		elseif descendant:IsA("PointLight") or descendant:IsA("SpotLight") or descendant:IsA("SurfaceLight") then
+			pcall(function()
+				descendant.Enabled = false
+			end)
+		end
+	end
+end
+
+local function scaleTemplateClone(clone: Instance, factor: number)
+	if math.abs(factor - 1) < 0.001 then
+		return
+	end
+	if clone:IsA("Model") then
+		pcall(function()
+			clone:ScaleTo(clone:GetScale() * factor)
+		end)
+	elseif clone:IsA("BasePart") then
+		clone.Size = clone.Size * factor
+	end
+end
+
+-- Fit the authored template to the catalog footprint/height and place it at
+-- the catalog (X, Z, Yaw) with its base embedded by WaterlineHeight.
+local function placeTemplateClone(clone: Instance, formation: any)
+	local targetWidth = tonumber(formation.Width) or (tonumber(formation.Radius) or 6) / 0.8
+	local targetDepth = tonumber(formation.Depth) or targetWidth
+	local waterline = tonumber(formation.WaterlineHeight) or 1.5
+	local peak = tonumber(formation.PeakHeight) or tonumber(formation.TopY) or 8
+	local targetHeight = peak + waterline
+
+	local boxCf, size = nil, nil
+	if clone:IsA("Model") then
+		boxCf, size = clone:GetBoundingBox()
+	else
+		boxCf, size = (clone :: BasePart).CFrame, (clone :: BasePart).Size
+	end
+	if size.X > 0 and size.Y > 0 and size.Z > 0 then
+		local sx = targetWidth / size.X
+		local sz = targetDepth / size.Z
+		local sy = targetHeight / size.Y
+		local factor = math.clamp(math.min(sx, sz, sy), 0.25, 4)
+		scaleTemplateClone(clone, factor)
+		if clone:IsA("Model") then
+			boxCf, size = clone:GetBoundingBox()
+		else
+			boxCf, size = (clone :: BasePart).CFrame, (clone :: BasePart).Size
+		end
+	end
+
+	local yaw = math.rad(tonumber(formation.Yaw) or 0)
+	local targetCenter = Vector3.new(formation.X, -waterline + size.Y * 0.5, formation.Z)
+	local transform = CFrame.new(targetCenter) * CFrame.Angles(0, yaw, 0) * CFrame.new(-boxCf.Position)
+	if clone:IsA("Model") then
+		clone:PivotTo(transform * clone:GetPivot())
+	else
+		(clone :: BasePart).CFrame = transform * (clone :: BasePart).CFrame
+	end
+end
+
+-- Clone + sanitize the matching SeaStack_* template as a decorative formation
+-- model. Returns nil when no usable template exists (procedural fallback).
+local function tryBuildTemplateVisual(formation: any): (Model?, string?)
+	local template, templateName = findVisualTemplate(formation)
+	if template == nil then
+		return nil, nil
+	end
+	if countVisibleTemplateParts(template) == 0 then
+		return nil, nil
+	end
+	local ok, result = pcall(function()
+		local clone = template:Clone()
+		sanitizeTemplateClone(clone)
+		local model: Model
+		if clone:IsA("Model") then
+			model = clone
+		else
+			model = Instance.new("Model")
+			clone.Parent = model
+			model.PrimaryPart = clone
+		end
+		model.Name = formation.Key
+		placeTemplateClone(model, formation)
+		if model.PrimaryPart == nil then
+			for _, descendant in ipairs(model:GetDescendants()) do
+				if descendant:IsA("BasePart") then
+					model.PrimaryPart = descendant
+					break
+				end
+			end
+		end
+		model:SetAttribute("FormationKey", formation.Key)
+		model:SetAttribute("VisualAssetKey", formation.VisualAssetKey)
+		model:SetAttribute("TemplateName", templateName)
+		model:SetAttribute("VisualSource", "Template")
+		return model
+	end)
+	if not ok or result == nil then
+		warn("[StormOceanServer] failed to build template visual for " .. tostring(formation.Key) .. ": " .. tostring(result))
+		return nil, nil
+	end
+	return result, templateName
+end
+
+local function buildOutcrop(parentFolder: Instance, proxyFolder: Instance, index: number, formation: any): string
+	local key = formation.Key
+	local x = formation.X
+	local z = formation.Z
+	local width = formation.Width
+	local depth = formation.Depth
+	local topY = formation.TopY or formation.PeakHeight
+	local yaw = formation.Yaw or 0
+	local baseColor = paletteColor(formation.Palette)
 	local side = if index % 2 == 0 then 1 else -1
 
-	local model = Instance.new("Model")
-	model.Name = key
-
-	-- Seabed foot, main shaft from floor to just above waterline, tilted collar.
-	local footTop = -88 + (index % 4) * 6
-	makeVerticalRock(model, "BaseFoot", x, z, width * 1.45, depth * 1.45, footTop, FLOOR_Y - 3, 0, yaw + 21, 0, ROCK_PALETTE.Wet, false)
-
-	local shaftTop = 2.5 + (index % 3) * 0.5
-	makeVerticalRock(model, "BaseShaft", x, z, width, depth, shaftTop, FLOOR_Y - 2, 0, yaw - 12, 0, baseColor, false)
-
-	local collarH = 36
-	local collarY = shaftTop + 0.5 - collarH * 0.5
-	local collarCf = CFrame.new(x, collarY, z) * CFrame.Angles(math.rad(4), math.rad(yaw + 27), math.rad(-5))
-	makeRockBlock(model, "WaterlineCollar", Vector3.new(width * 1.15, collarH, depth * 1.15), collarCf, ROCK_PALETTE.Mid, true)
-
-	-- Chunky crown blocks above the waterline (no thin spikes).
+	-- Crown offsets are shared by the procedural fallback and the Peak proxy so
+	-- collision never follows which visual path was chosen.
 	local crownBaseY = 0.5
 	local crownH = topY - crownBaseY
 	local crownOffX = side * width * 0.06
 	local crownOffZ = -side * depth * 0.05
-	local crownCf = CFrame.new(x + crownOffX, crownBaseY + crownH * 0.5, z + crownOffZ)
-		* CFrame.Angles(math.rad(side * (7 + (index % 4) * 2)), math.rad(yaw + 25), math.rad(side * (8 + (index % 3) * 2)))
-	local crown = makeRockBlock(model, "Crown", Vector3.new(width * 0.86, crownH, depth * 0.86), crownCf, baseColor, true)
-	model.PrimaryPart = crown
 
-	local secondBase = -1.5
-	local secondTop = math.max(3.8, topY * 0.68)
-	local secondH = secondTop - secondBase
-	local secondCf = CFrame.new(x - side * width * 0.38, secondBase + secondH * 0.5, z + side * depth * 0.34)
-		* CFrame.Angles(math.rad(-side * (8 + (index % 3) * 2)), math.rad(yaw - 36), math.rad(side * 9))
-	makeRockBlock(model, "CrownB", Vector3.new(width * 0.58, secondH, depth * 0.58), secondCf,
-		if index % 2 == 0 then ROCK_PALETTE.WetMid else ROCK_PALETTE.Mid, true)
+	local model: Model
+	local visualSource: string
+	local templateModel, templateName = tryBuildTemplateVisual(formation)
+	if templateModel ~= nil then
+		model = templateModel
+		visualSource = "Template"
+	else
+		model = Instance.new("Model")
+		model.Name = key
 
-	-- Low shore boulder on the opposite side of the crown cluster.
-	local shoreH = 3.6 + (index % 3) * 0.5
-	local shoreTop = 2.0 + (index % 2) * 0.6
-	local shoreCf = CFrame.new(x + side * width * 0.5, shoreTop - shoreH * 0.5, z - side * depth * 0.42)
-		* CFrame.Angles(math.rad(side * 8), math.rad(yaw + 52), math.rad(-side * 8))
-	makeRockBlock(model, "ShoreBoulder", Vector3.new(width * 0.58, shoreH, depth * 0.58), shoreCf, ROCK_PALETTE.Wet, false)
+		-- Seabed foot, main shaft from floor to just above waterline, tilted collar.
+		local footTop = -88 + (index % 4) * 6
+		makeVerticalRock(model, "BaseFoot", x, z, width * 1.45, depth * 1.45, footTop, FLOOR_Y - 3, 0, yaw + 21, 0, ROCK_PALETTE.Wet, false)
 
+		local shaftTop = 2.5 + (index % 3) * 0.5
+		makeVerticalRock(model, "BaseShaft", x, z, width, depth, shaftTop, FLOOR_Y - 2, 0, yaw - 12, 0, baseColor, false)
+
+		local collarH = 36
+		local collarY = shaftTop + 0.5 - collarH * 0.5
+		local collarCf = CFrame.new(x, collarY, z) * CFrame.Angles(math.rad(4), math.rad(yaw + 27), math.rad(-5))
+		makeRockBlock(model, "WaterlineCollar", Vector3.new(width * 1.15, collarH, depth * 1.15), collarCf, ROCK_PALETTE.Mid, true)
+
+		-- Chunky crown blocks above the waterline (no thin spikes).
+		local crownCf = CFrame.new(x + crownOffX, crownBaseY + crownH * 0.5, z + crownOffZ)
+			* CFrame.Angles(math.rad(side * (7 + (index % 4) * 2)), math.rad(yaw + 25), math.rad(side * (8 + (index % 3) * 2)))
+		local crown = makeRockBlock(model, "Crown", Vector3.new(width * 0.86, crownH, depth * 0.86), crownCf, baseColor, true)
+		model.PrimaryPart = crown
+
+		local secondBase = -1.5
+		local secondTop = math.max(3.8, topY * 0.68)
+		local secondH = secondTop - secondBase
+		local secondCf = CFrame.new(x - side * width * 0.38, secondBase + secondH * 0.5, z + side * depth * 0.34)
+			* CFrame.Angles(math.rad(-side * (8 + (index % 3) * 2)), math.rad(yaw - 36), math.rad(side * 9))
+		makeRockBlock(model, "CrownB", Vector3.new(width * 0.58, secondH, depth * 0.58), secondCf,
+			if index % 2 == 0 then ROCK_PALETTE.WetMid else ROCK_PALETTE.Mid, true)
+
+		-- Low shore boulder on the opposite side of the crown cluster.
+		local shoreH = 3.6 + (index % 3) * 0.5
+		local shoreTop = 2.0 + (index % 2) * 0.6
+		local shoreCf = CFrame.new(x + side * width * 0.5, shoreTop - shoreH * 0.5, z - side * depth * 0.42)
+			* CFrame.Angles(math.rad(side * 8), math.rad(yaw + 52), math.rad(-side * 8))
+		makeRockBlock(model, "ShoreBoulder", Vector3.new(width * 0.58, shoreH, depth * 0.58), shoreCf, ROCK_PALETTE.Wet, false)
+		visualSource = "Procedural"
+	end
+
+	model:SetAttribute("VisualSource", visualSource)
+	if templateName ~= nil then
+		model:SetAttribute("TemplateName", templateName)
+	end
 	model.Parent = parentFolder
 	-- Exterior landmark reveal metadata (subtle lightning-side lighting only).
-	tagRevealLandmark(model, 24, 460, 0.55 + math.clamp(topY / 20, 0, 0.5), 10 + (index % 3) * 2)
+	tagRevealLandmark(model, formation.RevealMinDistance, formation.RevealMaxDistance, formation.RevealPriority, formation.RevealCooldown)
 
 	-- Surface collision proxies (visual blocks stay non-colliding).
 	makeProxy(proxyFolder, "Proxy_" .. key .. "_Body", Vector3.new(width * 1.6, 14, depth * 1.6),
 		CFrame.new(x, 1.5, z) * CFrame.Angles(0, math.rad(yaw - 12), 0), key)
 	makeProxy(proxyFolder, "Proxy_" .. key .. "_Peak", Vector3.new(width * 0.86, crownH + 2.5, depth * 0.86),
 		CFrame.new(x + crownOffX, crownBaseY + crownH * 0.5, z + crownOffZ) * CFrame.Angles(0, math.rad(yaw + 25), 0), key)
+	return visualSource
 end
 
 local function ensureWorldRevealVisuals()
@@ -334,50 +527,112 @@ local function buildRockWorld()
 	silhouettesFolder.Parent = visuals
 
 	local island = Config.Island
-	if island == nil or island.Enabled == false then
+	local islandEntry = StormRockFormationCatalog.getIsland()
+	if island == nil or island.Enabled == false or islandEntry == nil then
+		if islandEntry == nil then
+			warn("[StormOceanServer] StormRockFormationCatalog missing island entry; rock world skipped")
+		end
 		proxyFolder:SetAttribute("RockProxyCount", 0)
+		proxyFolder:SetAttribute("RockVisualTemplateCount", 0)
+		proxyFolder:SetAttribute("RockVisualProceduralCount", 0)
+		proxyFolder:SetAttribute("RockVisualCount", 0)
+		visuals:SetAttribute("RockVisualTemplateCount", 0)
+		visuals:SetAttribute("RockVisualProceduralCount", 0)
+		visuals:SetAttribute("RockVisualCount", 0)
+		visuals:SetAttribute("RevealLandmarkCount", 0)
 		return 0
 	end
-	local mainX = island.X
-	local mainZ = island.Z
-
-	-- Restored StormIsland cluster: 14 anchored, rotated Slate blocks at their
-	-- configured offsets (chunky faceted core + low shore boulders).
-	local model = Instance.new("Model")
-	model.Name = "StormIsland"
-	for i, spec in ipairs(ISLAND_ROCKS) do
-		local cf = CFrame.new(mainX + spec[1], spec[2], mainZ + spec[3])
-			* CFrame.Angles(math.rad(spec[7]), math.rad(spec[8]), math.rad(spec[9]))
-		local size = Vector3.new(spec[4], spec[5], spec[6])
-		local part = makeRockBlock(model, "Rock_" .. tostring(i), size, cf, spec[10], spec[5] > 4.5)
-		if i == 1 then
-			model.PrimaryPart = part
-		end
+	if island.X ~= islandEntry.X or island.Z ~= islandEntry.Z then
+		warn(string.format(
+			"[StormOceanServer] StormOceanConfig.Island (%s,%s) differs from StormRockFormationCatalog (%s,%s); using catalog",
+			tostring(island.X), tostring(island.Z), tostring(islandEntry.X), tostring(islandEntry.Z)
+		))
 	end
+	-- Positions, radii, proxy extents and reveal metadata all come from the
+	-- shared catalog; Config.Island only gates whether the island is enabled.
+	local mainX = islandEntry.X
+	local mainZ = islandEntry.Z
+	local visualSources = {}
+	local templateCount = 0
+	local proceduralCount = 0
 
-	-- Dark slate base pillars connecting the island underside to the seabed.
-	for i, spec in ipairs(ISLAND_BASE_ROCKS) do
-		makeVerticalRock(model, "Base_" .. tostring(i), mainX + spec[1], mainZ + spec[2],
-			spec[3], spec[4], spec[5], spec[6], spec[7], spec[8], spec[9], spec[10], false)
+	-- Main island: authored SeaStack template when available, otherwise the
+	-- restored StormIsland cluster of 14 anchored, rotated Slate blocks at
+	-- catalog-relative offsets (chunky faceted core + low shore boulders).
+	local model: Model
+	local islandTemplateModel = tryBuildTemplateVisual(islandEntry)
+	if islandTemplateModel ~= nil then
+		model = islandTemplateModel
+		model.Name = "StormIsland"
+		visualSources[islandEntry.Key] = "Template"
+		templateCount += 1
+	else
+		model = Instance.new("Model")
+		model.Name = "StormIsland"
+		for i, spec in ipairs(ISLAND_FALLBACK_BLOCKS) do
+			local cf = CFrame.new(mainX + spec[1], spec[2], mainZ + spec[3])
+				* CFrame.Angles(math.rad(spec[7]), math.rad(spec[8]), math.rad(spec[9]))
+			local size = Vector3.new(spec[4], spec[5], spec[6])
+			local part = makeRockBlock(model, "Rock_" .. tostring(i), size, cf, spec[10], spec[5] > 4.5)
+			if i == 1 then
+				model.PrimaryPart = part
+			end
+		end
+
+		-- Dark slate base pillars connecting the island underside to the seabed.
+		for i, spec in ipairs(ISLAND_FALLBACK_BASE_ROCKS) do
+			makeVerticalRock(model, "Base_" .. tostring(i), mainX + spec[1], mainZ + spec[2],
+				spec[3], spec[4], spec[5], spec[6], spec[7], spec[8], spec[9], spec[10], false)
+		end
+		model:SetAttribute("VisualSource", "Procedural")
+		model:SetAttribute("FormationKey", islandEntry.Key)
+		model:SetAttribute("VisualAssetKey", islandEntry.VisualAssetKey)
+		visualSources[islandEntry.Key] = "Procedural"
+		proceduralCount += 1
 	end
 
 	-- Simple convex collision proxies approximating the original cluster:
 	-- footprint ~25 x 22 studs, rotated peak top ~10.2 studs above sea level.
-	makeProxy(proxyFolder, "Proxy_StormIslandMain_Base", Vector3.new(22, 8, 20), CFrame.new(mainX, 1, mainZ), "StormIslandMain")
-	makeProxy(proxyFolder, "Proxy_StormIslandMain_Peak", Vector3.new(7, 7, 6), CFrame.new(mainX - 2.4, 6.5, mainZ + 0.1), "StormIslandMain")
-	makeProxy(proxyFolder, "Proxy_StormIslandMain_Shoulder", Vector3.new(10, 4, 10), CFrame.new(mainX + 6.5, 2, mainZ - 2), "StormIslandMain")
+	-- These never depend on whether the visual is a template or greybox.
+	makeProxy(proxyFolder, "Proxy_StormIslandMain_Base", Vector3.new(22, 8, 20), CFrame.new(mainX, 1, mainZ), islandEntry.Key)
+	makeProxy(proxyFolder, "Proxy_StormIslandMain_Peak", Vector3.new(7, 7, 6), CFrame.new(mainX - 2.4, 6.5, mainZ + 0.1), islandEntry.Key)
+	makeProxy(proxyFolder, "Proxy_StormIslandMain_Shoulder", Vector3.new(10, 4, 10), CFrame.new(mainX + 6.5, 2, mainZ - 2), islandEntry.Key)
 
 	model.Parent = islandsFolder
-	tagRevealLandmark(model, 36, 540, 1.0, 14)
+	tagRevealLandmark(model, islandEntry.RevealMinDistance, islandEntry.RevealMaxDistance, islandEntry.RevealPriority, islandEntry.RevealCooldown)
 
-	-- Deterministic offshore rock outcrops scattered around the play area.
-	for i, spec in ipairs(ROCK_OUTCROPS) do
-		buildOutcrop(silhouettesFolder, proxyFolder, i, spec)
+	-- Deterministic offshore rock outcrops from the shared catalog.
+	local outcrops = StormRockFormationCatalog.getOutcrops()
+	for i, formation in ipairs(outcrops) do
+		local source = buildOutcrop(silhouettesFolder, proxyFolder, i, formation)
+		visualSources[formation.Key] = source
+		if source == "Template" then
+			templateCount += 1
+		else
+			proceduralCount += 1
+		end
 	end
 
-	local proxyCount = 3 + #ROCK_OUTCROPS * 2
+	local proxyCount = 3 + #outcrops * 2
 	proxyFolder:SetAttribute("RockProxyCount", proxyCount)
-	visuals:SetAttribute("RevealLandmarkCount", 1 + #ROCK_OUTCROPS)
+	visuals:SetAttribute("RevealLandmarkCount", 1 + #outcrops)
+
+	-- Honest QA publication: AssetReady_<FormationKey> is true only when an
+	-- authored SeaStack_* template was actually cloned into the world.
+	for key, source in pairs(visualSources) do
+		local ready = source == "Template"
+		proxyFolder:SetAttribute("AssetReady_" .. key, ready)
+		proxyFolder:SetAttribute("RockVisualSource_" .. key, source)
+		visuals:SetAttribute("AssetReady_" .. key, ready)
+		visuals:SetAttribute("RockVisualSource_" .. key, source)
+	end
+	for _, target in ipairs({ proxyFolder, visuals }) do
+		target:SetAttribute("RockVisualTemplateCount", templateCount)
+		target:SetAttribute("RockVisualProceduralCount", proceduralCount)
+		target:SetAttribute("RockVisualCount", templateCount + proceduralCount)
+		target:SetAttribute("AssetReadyCount", templateCount)
+		target:SetAttribute("AssetMissingCount", proceduralCount)
+	end
 	return proxyCount
 end
 

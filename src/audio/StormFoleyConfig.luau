@@ -255,4 +255,21 @@ local StormFoleyConfig = {
 	},
 }
 
+-- Pure ownership policy for boat-centered foley categories.
+-- While ShipAudioController is active (Workspace attr ShipAudioActive) it owns
+-- hull creak, rigging, wake slosh and server-driven bow/hull wave impacts.
+-- StormFoley always owns deck rain (it holds the deck_rain presets/assets) and
+-- all environmental rock/shore impacts and wind spray.
+function StormFoleyConfig.resolveBoatOwner(category, shipAudioActive)
+	if category == "deckRain" then
+		return "stormFoley"
+	end
+	if shipAudioActive == true then
+		if category == "hullCreak" or category == "rigging" or category == "wake" or category == "playerWaveImpact" then
+			return "shipAudio"
+		end
+	end
+	return "stormFoley"
+end
+
 return StormFoleyConfig

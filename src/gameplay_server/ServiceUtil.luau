@@ -55,7 +55,16 @@ function ServiceUtil.requireShared(name: string): any
 		warn("[ServiceUtil] GameplayShared folder missing while requiring " .. name)
 		return nil
 	end
-	local mod = folder:FindFirstChild(name) or folder:WaitForChild(name, 10)
+	local mod = folder:FindFirstChild(name)
+	if mod == nil then
+		local ocean = ReplicatedStorage:FindFirstChild("OceanShared")
+		if ocean ~= nil then
+			mod = ocean:FindFirstChild(name)
+		end
+	end
+	if mod == nil then
+		mod = folder:WaitForChild(name, 10)
+	end
 	if mod == nil then
 		warn("[ServiceUtil] GameplayShared." .. name .. " missing")
 		return nil

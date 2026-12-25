@@ -9,6 +9,13 @@ local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
 local CollectionService = game:GetService("CollectionService")
 local UserInputService = game:GetService("UserInputService")
+local GuiService = game:GetService("GuiService")
+
+local TOP_BAR_INSET = 0
+pcall(function()
+	local inset = GuiService:GetGuiInset()
+	TOP_BAR_INSET = math.clamp((inset and inset.Y) or 0, 0, 200)
+end)
 
 local NavigationHUD = {}
 NavigationHUD.__index = NavigationHUD
@@ -59,7 +66,7 @@ function NavigationHUD.new(gui: Instance, player: Player, coordinator: any, shar
 	local button = Instance.new("TextButton")
 	button.Name = "ChartButton"
 	button.AnchorPoint = Vector2.new(1, 0)
-	button.Position = UDim2.new(1, -122, 0, 140)
+	button.Position = UDim2.new(1, -122, 0, 140 + TOP_BAR_INSET)
 	button.Size = UDim2.new(0, 104, 0, 30)
 	button.BackgroundColor3 = PALETTE.DarkWood
 	button.BackgroundTransparency = 0.08

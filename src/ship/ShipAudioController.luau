@@ -12,12 +12,19 @@ Legacy Sound rolloff: InverseTapered, min 12, max 220, EmitterSize 8.
 Semantic sound map (see SOUND_DEFS / ShipAudioController.SemanticSoundMap):
   engineMovementAssist  EngineAssist loop (hull wash pitched low, throttle/speed reactive)
   sailRigging           Rigging / Rigging2 one-shots on MastRiggingAttachment
-  hullCreak             Creak1 / Creak2 one-shots on EngineAudioAttachment
+  hullCreak             Creak1 / Creak2 one-shots on EngineAudioAttachment,
+                        triggered physically by deep heel tilt, roll/pitch rate
+                        and bow/hull slam events (no random creak timer)
   bowWater              BowSplash / BowWake1 / BowWake2 on BowVfxAttachment
   sideWater             PortWake / StarboardWake on port/starboard waterlines
   sternWater            HullWash / SternWake on SternVfxAttachment
   waveImpacts           WaveImpact1..3 on bow/port/starboard attachments
   caveWaterfall         CaveAmbience loop, WaterfallRoar loop, Crossing one-shot
+
+Semantic gameplay events (EVENT_MAP, all resolved to the bounded one-shots
+above — no new asset IDs): BowImpact, SideSlap, GreenWater, DeckRunoff,
+AnchorChain, Cooker, Repair (plus dotted "Ship.*", "Cooker.*", "Repair.*",
+"Monster.*", "Fishing.*", "Cooking.*", "POI.*", "Voyage.*" aliases).
 
 Asset IDs come only from _asset_ids_ship_audio.json:
   CaveAmbience   129482638543834  loop
@@ -34,11 +41,13 @@ Inside cave: cave ambience + waterfall roar.  Bow crossing plays bow splash +
 crossing.  Stern clear fades cave ambience / waterfall over 1.5 s and plays
 hull wash.  No storm wind/ocean beds are created here (StormAudio owns them).
 While active, Workspace attribute ShipAudioActive lets StormFoley suppress
-its own ship-local creak/rigging/wake triggers (no duplicate events).
+its own ship-local creak/rigging/wake and player-position wave triggers (no
+duplicate events). StormFoley keeps deck rain (the only deck_rain_1/2 owner)
+and environmental rock/shore impacts.
 
 API: new(opts) / start() / stop() / destroy() / setIntroState(state) /
-     setGateDistance(d) / playEvent(name) / setMotion({throttle, speed}) /
-     getDebugState()
+     setGateDistance(d) / playEvent(name) / playOneShot(soundName, volume?) /
+     setMotion({throttle, speed}) / getDebugState()
 ]]
 
 local Players = game:GetService("Players")
@@ -88,6 +97,23 @@ local WATERFALL_FAR = 150
 local STERN_FADE_DURATION = 1.5
 local ENGINE_BASE_VOLUME = 0.10
 local ENGINE_MAX_VOLUME = 0.42
+
+-- Physical hull-creak tuning (radians / rad/s / normalized impact score).
+local CREAK_HEEL_ENTER = 0.30
+local CREAK_HEEL_RELEASE = 0.18
+local CREAK_RATE_THRESHOLD = 0.55
+local CREAK_IMPACT_THRESHOLD = 0.34
+-- Impact scores synthesized from ship audio events. ShipClient routes server
+-- bow/hull impacts through playEvent("BowImpact") / playEvent("WaveImpact").
+local IMPACT_SCORES = {
+	BowImpact = 0.75,
+	["Ship.BowImpact"] = 0.75,
+	GreenWater = 0.9,
+	["Ship.GreenWater"] = 0.9,
+	HullImpact = 0.6,
+	["Ship.HullImpact"] = 0.6,
+	WaveImpact = 0.55,
+}
 
 local SOUND_DEFS = {
 	CaveAmbience = {
@@ -233,6 +259,12 @@ local ONE_SHOT_NAMES = {
 	"SternWake",
 }
 
+local ONE_SHOT_SET = {}
+for _, name in ipairs(ONE_SHOT_NAMES) do
+	ONE_SHOT_SET[name] = true
+end
+ShipAudioController.OneShotNames = ONE_SHOT_NAMES
+
 local EVENT_MAP = {
 	Bow = { "BowSplash", "Crossing" },
 	BowSplash = { "BowSplash" },
@@ -251,6 +283,23 @@ local EVENT_MAP = {
 	SternWater = { "SternWake" },
 	Sail = { "Rigging" },
 	SailRigging = { "Rigging" },
+	-- Storm/hull impact + deck-water + station events (existing one-shots only).
+	SideSlap = { "SideWater", "WaveImpact" },
+	GreenWater = { "BowSplash", "WaveImpact", "HullWash" },
+	DeckRunoff = { "SternWake", "SideWater" },
+	AnchorChain = { "Creak", "Rigging" },
+	Cooker = { "Creak" },
+	["Cooker.Start"] = { "Creak" },
+	["Cooker.Complete"] = { "Rigging", "BowWake" },
+	Repair = { "Creak" },
+	["Repair.Complete"] = { "Rigging", "HullWash" },
+	["Ship.BowImpact"] = { "WaveImpact", "BowSplash" },
+	["Ship.SideSlap"] = { "SideWater", "WaveImpact" },
+	["Ship.GreenWater"] = { "BowSplash", "WaveImpact", "HullWash" },
+	["Ship.DeckRunoff"] = { "SternWake", "SideWater" },
+	["Ship.AnchorChain"] = { "Creak", "Rigging" },
+	["Ship.Cooker"] = { "Creak" },
+	["Ship.Repair"] = { "Creak" },
 	-- Semantic gameplay events routed to existing owned ship/water one-shots.
 	["Monster.Clue"] = { "WaveImpact" },
 	["Monster.Reveal"] = { "WaveImpact", "BowSplash" },
@@ -276,6 +325,7 @@ local EVENT_MAP = {
 	kraken_attack = { "WaveImpact", "Creak" },
 	serpent_attack = { "BowWake", "WaveImpact" },
 }
+ShipAudioController.EventMap = EVENT_MAP
 
 local NAME_COOLDOWNS = {
 	Creak1 = 2.0,
@@ -399,6 +449,51 @@ local function resolveAssetIds(config)
 	return ids
 end
 
+local function finiteNumber(value, fallback)
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
+-- Pure physical hull-creak trigger: deep heel rising edge, large roll/pitch
+-- rate, or a slam impact. Returns shouldCreak, heeled, intensity (0..1).
+function ShipAudioController.evaluateCreak(state, tuning)
+	state = if type(state) == "table" then state else {}
+	tuning = if type(tuning) == "table" then tuning else {}
+	local tilt = math.clamp(finiteNumber(state.tilt, 0), 0, math.pi)
+	local rate = math.max(0, finiteNumber(state.rollPitchRate, 0))
+	local impact = math.clamp(finiteNumber(state.impact, 0), 0, 1)
+	local heelEnter = math.max(finiteNumber(tuning.heelEnter, CREAK_HEEL_ENTER), 0.01)
+	local heelRelease = math.clamp(finiteNumber(tuning.heelRelease, CREAK_HEEL_RELEASE), 0, heelEnter)
+	local rateThreshold = math.max(finiteNumber(tuning.rateThreshold, CREAK_RATE_THRESHOLD), 0.01)
+	local impactThreshold = math.clamp(finiteNumber(tuning.impactThreshold, CREAK_IMPACT_THRESHOLD), 0, 1)
+
+	local heeled = state.heeled == true or state.prevHeeled == true
+	local heelEdge = false
+	if tilt >= heelEnter then
+		if not heeled then
+			heelEdge = true
+		end
+		heeled = true
+	elseif tilt <= heelRelease then
+		heeled = false
+	end
+	local rateHit = rate >= rateThreshold
+	local impactHit = impact >= impactThreshold
+	local shouldCreak = heelEdge or rateHit or impactHit
+	local intensity = 0
+	if impactHit then
+		intensity = impact
+	elseif rateHit then
+		intensity = math.clamp(rate / (rateThreshold * 2), 0.25, 1)
+	elseif heelEdge then
+		intensity = math.clamp((tilt - heelRelease) / heelEnter, 0.2, 0.8) * 0.75
+	end
+	return shouldCreak, heeled, intensity
+end
+
 function ShipAudioController.new(opts)
 	opts = opts or {}
 	local config = resolveConfig(opts)
@@ -422,6 +517,8 @@ function ShipAudioController.new(opts)
 	self.volumeCheckAt = 0
 	self.throttle = 0
 	self.speed = 0
+	self.creakHeeled = false
+	self.pendingImpact = 0
 	self.model = nil
 	self.root = nil
 	self.attachments = {}
@@ -618,7 +715,10 @@ function ShipAudioController:_readPoolDebugAttrs()
 	return throttle, speed
 end
 
-function ShipAudioController:_playResolved(name, volume)
+function ShipAudioController:_playResolved(name, volume, pitch)
+	if not self.started then
+		return false
+	end
 	local sound = self.sounds[name]
 	if sound == nil then
 		return false
@@ -639,13 +739,62 @@ function ShipAudioController:_playResolved(name, volume)
 		self.groupCooldowns[group] = now
 	end
 	self.cooldowns[name] = now
+	local speed = math.clamp(finiteNumber(pitch, 1), 0.5, 2)
 	pcall(function()
 		sound:Stop()
 		sound.TimePosition = 0
 		sound.Volume = math.clamp((volume or 0.8) * self.sfxVolume, 0, 3)
+		sound.PlaybackSpeed = speed
 		sound:Play()
 	end)
 	return true
+end
+
+function ShipAudioController:_playCreak(volume, pitch)
+	local name = self:_randomOf({ "Creak1", "Creak2" })
+	return self:_playResolved(name, volume or 0.55, pitch or 1)
+end
+
+-- Physical hull creak: deep heel / roll-pitch rate / slam impact.
+function ShipAudioController:_updateHullCreak()
+	local root = self:_resolveRoot()
+	if root == nil then
+		return
+	end
+	local okCF, cf = pcall(function()
+		return root.CFrame
+	end)
+	if not okCF or cf == nil then
+		return
+	end
+	local tilt = math.acos(math.clamp(finiteNumber(cf.UpVector.Y, 1), -1, 1))
+	local rate = 0
+	local okAng, ang = pcall(function()
+		return root.AssemblyAngularVelocity
+	end)
+	if okAng and typeof(ang) == "Vector3" then
+		local okLocal, localAng = pcall(function()
+			return cf:VectorToObjectSpace(ang)
+		end)
+		if okLocal and typeof(localAng) == "Vector3" then
+			-- Ship local X = pitch axis, Z = roll axis; yaw (Y) excluded.
+			rate = math.sqrt(localAng.X * localAng.X + localAng.Z * localAng.Z)
+		end
+	end
+	local impact = self.pendingImpact or 0
+	self.pendingImpact = 0
+	local shouldCreak, heeled, intensity = ShipAudioController.evaluateCreak({
+		tilt = tilt,
+		heeled = self.creakHeeled,
+		rollPitchRate = rate,
+		impact = impact,
+	})
+	self.creakHeeled = heeled
+	if shouldCreak then
+		local volume = math.clamp(0.38 + 0.42 * intensity, 0.34, 0.82)
+		local pitch = 1 - 0.1 * math.clamp(intensity, 0, 1)
+		self:_playCreak(volume, pitch)
+	end
 end
 
 function ShipAudioController:_randomOf(names)
@@ -725,6 +874,8 @@ function ShipAudioController:start()
 	self.fade = nil
 	self.ambientTimer = 4.0
 	self.engineVolume = 0
+	self.creakHeeled = false
+	self.pendingImpact = 0
 	self.cooldowns = {}
 	self.groupCooldowns = {}
 
@@ -832,18 +983,17 @@ function ShipAudioController:_update(dt)
 		end)
 	end
 
-	-- Sparse creaks / rigging / side slosh while sailing in the open storm.
+	-- Physical hull creak (deep heel, roll/pitch rate, bow/hull slam events).
 	if self.state == "NormalSailing" then
+		self:_updateHullCreak()
+		-- Occasional storm rigging / slosh flavor only; hull creak is physical.
 		self.ambientTimer -= dt
 		if self.ambientTimer <= 0 then
-			self.ambientTimer = 6.5 + math.random() * 4.0
-			local roll = math.random()
-			if roll < 0.45 then
-				self:_playResolved(self:_randomOf({ "Creak1", "Creak2" }), 0.4)
-			elseif roll < 0.75 then
-				self:_playResolved(self:_randomOf({ "Rigging", "Rigging2" }), 0.35)
+			self.ambientTimer = 9.0 + math.random() * 5.0
+			if math.random() < 0.55 then
+				self:_playResolved(self:_randomOf({ "Rigging", "Rigging2" }), 0.32)
 			else
-				self:_playResolved(self:_randomOf({ "PortWake", "StarboardWake", "SternWake" }), 0.28)
+				self:_playResolved(self:_randomOf({ "PortWake", "StarboardWake", "SternWake" }), 0.26)
 			end
 		end
 	end
@@ -854,6 +1004,8 @@ function ShipAudioController:setIntroState(state)
 		return
 	end
 	self.state = state
+	self.creakHeeled = false
+	self.pendingImpact = 0
 	if not self.started then
 		return
 	end
@@ -895,15 +1047,19 @@ end
 
 function ShipAudioController:playEvent(name)
 	if type(name) ~= "string" then
-		return
+		return false
 	end
 	if not self.started then
 		-- Remember nothing for one-shots before start; state handles beds.
-		return
+		return false
 	end
 	local entry = EVENT_MAP[name]
 	if entry == nil then
-		return
+		return false
+	end
+	local impactScore = IMPACT_SCORES[name]
+	if impactScore ~= nil and impactScore > (self.pendingImpact or 0) then
+		self.pendingImpact = impactScore
 	end
 	for _, resolved in ipairs(entry) do
 		if resolved == "Creak" then
@@ -916,7 +1072,7 @@ function ShipAudioController:playEvent(name)
 			self:_playResolved("HullWash", 0.85)
 		elseif resolved == "Crossing" then
 			self:_playResolved("Crossing", 0.85)
-		elseif resolved == "Rigging" then
+		elseif resolved == "Rigging" or resolved == "SailRigging" then
 			self:_playResolved(self:_randomOf({ "Rigging", "Rigging2" }), 0.4)
 		elseif resolved == "BowWake" then
 			self:_playResolved(self:_randomOf({ "BowWake1", "BowWake2" }), 0.5)
@@ -926,6 +1082,21 @@ function ShipAudioController:playEvent(name)
 			self:_playResolved("SternWake", 0.5)
 		end
 	end
+	return true
+end
+
+-- Bounded one-shot helper: only the whitelisted ship one-shots above can play
+-- (existing asset IDs on their fixed spatial attachments), through the shared
+-- per-name/group cooldown gate, and only while this controller is active.
+function ShipAudioController:playOneShot(soundName, volume)
+	if not self.started or type(soundName) ~= "string" or ONE_SHOT_SET[soundName] ~= true then
+		return false
+	end
+	local v = tonumber(volume)
+	if v == nil or v ~= v or v == math.huge or v == -math.huge then
+		v = 0.8
+	end
+	return self:_playResolved(soundName, math.clamp(v, 0, 1.5))
 end
 
 function ShipAudioController:getDebugState()

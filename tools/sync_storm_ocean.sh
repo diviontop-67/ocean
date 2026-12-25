@@ -134,6 +134,41 @@ pcall(function() tpl.RoughnessMap="rbxassetid://99490818682928" end)
 pcall(function() tpl.MetalnessMap="" end)
 pcall(function() tpl.EmissiveMask="" end)
 pcall(function() tpl.AlphaMode=Enum.AlphaMode.Overlay end)
+
+-- Revision 4 pre-authored ocean look templates. Roblox does not allow most
+-- SurfaceAppearance map properties to be changed reliably at runtime, so each
+-- look is configured here in Studio and the client selects one prebuilt clone.
+local looks=rs:FindFirstChild("TT_OceanLooks")
+if looks==nil then
+  looks=Instance.new("Folder"); looks.Name="TT_OceanLooks"; looks.Parent=rs
+end
+local function setLookTemplate(name, colorMap, normalMap, roughnessMap)
+  local sa=looks:FindFirstChild(name)
+  if sa~=nil and not sa:IsA("SurfaceAppearance") then sa:Destroy(); sa=nil end
+  if sa==nil then
+    sa=Instance.new("SurfaceAppearance"); sa.Name=name; sa.Parent=looks
+  end
+  pcall(function() sa.ColorMap=colorMap end)
+  pcall(function() sa.NormalMap=normalMap end)
+  pcall(function() sa.RoughnessMap=roughnessMap end)
+  pcall(function() sa.MetalnessMap="" end)
+  pcall(function() sa.EmissiveMask="" end)
+  pcall(function() sa.AlphaMode=Enum.AlphaMode.Overlay end)
+  return sa
+end
+setLookTemplate("NorthAtlanticV6",
+  "rbxassetid://103460126307086",
+  "rbxassetid://118584742704503",
+  "rbxassetid://99490818682928")
+setLookTemplate("AbyssalGlass",
+  "rbxassetid://138364821820287",
+  "rbxassetid://75122607752023",
+  "rbxassetid://84200227392951")
+setLookTemplate("WindCombedSteel",
+  "rbxassetid://84414282665911",
+  "rbxassetid://108774385257248",
+  "rbxassetid://114759324122904")
+
 for _,n in ipairs({"OceanOverlayAppearance","StormCloudTemplates","StormLightningView"}) do
   local old=rs:FindFirstChild(n); if old then old:Destroy() end
 end
@@ -172,7 +207,14 @@ items=[
  ("src/shared/WaveDebug.luau","game.ReplicatedStorage.OceanShared.WaveDebug","ModuleScript"),
  ("src/water/StormOceanConfig.luau","game.ReplicatedStorage.OceanShared.StormOceanConfig","ModuleScript"),
  ("src/water/StormOceanRenderer.luau","game.ReplicatedStorage.OceanShared.StormOceanRenderer","ModuleScript"),
+ ("src/water/StormOceanVisualProfiles.luau","game.ReplicatedStorage.OceanShared.StormOceanVisualProfiles","ModuleScript"),
+ ("src/water/StormOceanLookProfiles.luau","game.ReplicatedStorage.OceanShared.StormOceanLookProfiles","ModuleScript"),
+ ("src/client/OceanLookComparisonController.luau","game.ReplicatedStorage.OceanShared.OceanLookComparisonController","ModuleScript"),
  ("src/water/StormWaveSet.luau","game.ReplicatedStorage.OceanShared.StormWaveSet","ModuleScript"),
+ ("src/shared/StormRockFormationCatalog.luau","game.ReplicatedStorage.OceanShared.StormRockFormationCatalog","ModuleScript"),
+ ("src/shared/EnvironmentAssetCatalog.luau","game.ReplicatedStorage.OceanShared.EnvironmentAssetCatalog","ModuleScript"),
+ ("src/shared/SurfaceMotionMath.luau","game.ReplicatedStorage.OceanShared.SurfaceMotionMath","ModuleScript"),
+ ("src/client/SurfaceLifeDirector.luau","game.ReplicatedStorage.OceanShared.SurfaceLifeDirector","ModuleScript"),
  ("src/water/TunnelEnvironment.luau","game.ReplicatedStorage.OceanShared.TunnelEnvironment","ModuleScript"),
  ("src/water/StormWaterfallVfx.luau","game.ReplicatedStorage.OceanShared.StormWaterfallVfx","ModuleScript"),
  ("src/storm/StormCloudDeck.luau","game.ReplicatedStorage.OceanShared.StormCloudDeck","ModuleScript"),

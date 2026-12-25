@@ -79,6 +79,8 @@ local function safeRequire(folder: Instance, name: string): any
 	return res
 end
 
+local fishingFolder = ReplicatedStorage:FindFirstChild("FishingShared") or ReplicatedStorage:WaitForChild("FishingShared", 10)
+
 -- Temporary game-mode HUD/UI disable (user request: no UI while playing the
 -- actual game; title menu unaffected). The loading screen keeps running.
 local HUD_SWITCH = safeRequire(clientFolder, "GameHudSwitch")
@@ -96,12 +98,10 @@ if ROD_CONTROLLER ~= nil and type(ROD_CONTROLLER.new) == "function" then
 	end
 end
 
-if HUD_SWITCH ~= nil and HUD_SWITCH.shouldHide() == true then
-	HUD_SWITCH.start()
+if HUD_SWITCH ~= nil and type(HUD_SWITCH.start) == "function" then
 	pcall(function()
-		playerGui:SetAttribute("GameplayClientReady", true)
+		HUD_SWITCH.start()
 	end)
-	return nil
 end
 
 local shared = {
@@ -114,6 +114,8 @@ local shared = {
 	TutorialCatalog = safeRequire(sharedFolder, "TutorialCatalog"),
 	RefitCatalog = safeRequire(sharedFolder, "RefitCatalog"),
 	RefitRules = safeRequire(sharedFolder, "RefitRules"),
+	FishCatalog = safeRequire(fishingFolder or sharedFolder, "FishCatalog"),
+	MonsterCatalog = safeRequire(sharedFolder, "MonsterCatalog"),
 }
 local CoordinatorModule = safeRequire(clientFolder, "GameplayHudCoordinator")
 local OverlayModule = safeRequire(clientFolder, "GameplayOverlay")
@@ -159,6 +161,92 @@ local crewSignals = CrewSignalModule ~= nil and CrewSignalModule.new(overlay.Gui
 	overlay:ShowToast(title, body, kind)
 end) or nil
 local guide = GuideModule ~= nil and GuideModule.new(overlay.Gui, remotes, player) or nil
+
+-- 3D visual controllers (independent of ScreenGui visibility): static props,
+-- mechanical rigs (wheel/compass/repair box), anchor chain/windlass, monster
+-- hero presentation and pooled green-water deck visuals. Each controller
+-- polls for Workspace.ExistingShip and is duplicate-safe / cleanup-safe.
+local startedVisualControllers = {}
+local function startClientVisualModule(moduleName, factory)
+	local mod = safeRequire(clientFolder, moduleName)
+	if mod == nil then
+		return nil
+	end
+	local ok, instance = pcall(function()
+		return factory(mod)
+	end)
+	if ok and instance ~= nil then
+		startedVisualControllers[moduleName] = instance
+		pcall(function()
+			playerGui:SetAttribute(moduleName .. "Started", true)
+		end)
+		return instance
+	end
+	warn(string.format("[GameplayClient] %s failed: %s", moduleName, tostring(instance)))
+	return nil
+end
+
+startClientVisualModule("ShipPropAssemblyController", function(mod)
+	return mod.new({ AutoStart = true })
+end)
+startClientVisualModule("ShipPropRigController", function(mod)
+	return mod.new(player, playerGui, { AutoStart = true })
+end)
+startClientVisualModule("ShipAnchorVisualController", function(mod)
+	return mod.new(player, playerGui, { AutoStart = true })
+end)
+startClientVisualModule("MonsterVisualController", function(mod)
+	if type(mod.start) == "function" then
+		return mod.start(player, playerGui, remotes, { shared = shared })
+	end
+	local instance = mod.new(player, playerGui, remotes, { shared = shared })
+	instance:Start()
+	return instance
+end)
+do
+	local shipShared = ReplicatedStorage:FindFirstChild("ShipShared")
+	local deckVfxModule = shipShared ~= nil and shipShared:FindFirstChild("ShipDeckWaterVfx") or nil
+	if deckVfxModule ~= nil then
+		local okReq, mod = pcall(require, deckVfxModule)
+		if okReq and type(mod) == "table" and type(mod.new) == "function" then
+			local okNew, instance = pcall(function()
+				return mod.new(nil, {})
+			end)
+			if okNew and instance ~= nil then
+				local okStart, err = pcall(function()
+					instance:start()
+				end)
+				if okStart then
+					startedVisualControllers.ShipDeckWaterVfx = instance
+				else
+					warn("[GameplayClient] ShipDeckWaterVfx start failed: " .. tostring(err))
+				end
+			end
+		end
+	end
+end
+
+-- Cosmetic ambient sea-event visuals (template/fallback clones + float motion).
+-- Guarded and idempotent: missing module/shared math leaves gameplay untouched.
+local SurfaceEventModule = safeRequire(clientFolder, "SurfaceEventPresentation")
+local surfaceEvents = nil
+if SurfaceEventModule ~= nil and type(SurfaceEventModule.new) == "function" then
+	local okNew, instance = pcall(function()
+		return SurfaceEventModule.new(remotes, shared)
+	end)
+	if okNew and instance ~= nil and type(instance.start) == "function" then
+		local okStart, startErr = pcall(function()
+			instance:start()
+		end)
+		if okStart then
+			surfaceEvents = instance
+		else
+			warn("[GameplayClient] SurfaceEventPresentation start failed: " .. tostring(startErr))
+		end
+	elseif not okNew then
+		warn("[GameplayClient] SurfaceEventPresentation new failed: " .. tostring(instance))
+	end
+end
 
 -- Request authoritative initial state now that all handlers are connected.
 if remotes.RequestGameplayState ~= nil then

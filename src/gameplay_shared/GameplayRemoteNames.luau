@@ -39,6 +39,11 @@ return table.freeze({
 	HarpoonRequest = "HarpoonRequest",
 	HarpoonResult = "HarpoonResult",
 
+	-- Broken Fleet environmental trap
+	BrokenFleetTrapRequest = "BrokenFleetTrapRequest",
+	BrokenFleetTrapState = "BrokenFleetTrapState",
+	BrokenFleetTrapResult = "BrokenFleetTrapResult",
+
 	-- Hunger / inventory / cooking
 	HungerUpdate = "HungerUpdate",
 	InventoryUpdate = "InventoryUpdate",

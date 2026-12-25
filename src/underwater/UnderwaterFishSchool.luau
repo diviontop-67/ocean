@@ -28,15 +28,40 @@ Deterministic: all randomness comes from the integer seed (hash streams), so
 the same server seed + zone + species produce identical schools on every
 client.  Depth bands are relative to `surfaceY` (zone water line).
 
-Visuals use assets/models/underwater/asset_manifest.json entries (keyed by
-species) when an uploaded `assetId` is present (MeshPart).  Otherwise the
-documented procedural fallback is used: a single anchored low-poly Part per
-fish (SpecialMesh Wedge silhouette, species colour, cast shadows off,
-CanCollide/CanTouch/CanQuery false).  Parts are reused via the director pool.
+Visuals prefer pre-imported Model/MeshPart templates from
+ReplicatedStorage.TempestTideAssets.Underwater (logical keys + LOD variants,
+via the manifest module), cloned into the director pool with decorative flags.
+If no template is present, an explicit manifest `meshId` may build a MeshPart
+(model `assetId` is never reused as a MeshId). Otherwise the documented
+procedural fallback is used: a single anchored low-poly Part per fish
+(SpecialMesh Wedge silhouette, species colour, cast shadows off,
+CanCollide/CanTouch/CanQuery false). Parts are reused via the director pool.
 ]]
 
 local UnderwaterFishSchool = {}
 UnderwaterFishSchool.__index = UnderwaterFishSchool
+
+-- Runtime manifest module (UnderwaterAssetManifest) for alias/LOD resolution.
+-- Optional so the school stays usable in pure Lune tests.
+local UnderwaterAssetManifest = nil
+do
+	local ok, mod = pcall(function()
+		if script ~= nil and script.Parent ~= nil then
+			return require(script.Parent:WaitForChild("UnderwaterAssetManifest", 2))
+		end
+		return require("./UnderwaterAssetManifest")
+	end)
+	if ok and type(mod) == "table" then
+		UnderwaterAssetManifest = mod
+	else
+		local ok2, mod2 = pcall(function()
+			return require("./UnderwaterAssetManifest")
+		end)
+		if ok2 and type(mod2) == "table" then
+			UnderwaterAssetManifest = mod2
+		end
+	end
+end
 
 -- Species table (visual + motion defaults). Distances in studs, seconds.
 UnderwaterFishSchool.Species = {
@@ -563,60 +588,6 @@ end
 
 -- Visual construction --------------------------------------------------------
 
-local function normalizeManifestEntry(entry)
-	if type(entry) ~= "table" then
-		return nil
-	end
-	local id = entry.AssetIdString or entry.assetIdString or entry.assetId or entry.AssetId
-	local assetId = nil
-	if type(id) == "string" and id ~= "" then
-		if string.match(id, "^rbxassetid://%d+$") then
-			assetId = id
-		else
-			local digits = string.match(id, "(%d+)")
-			if digits ~= nil then
-				assetId = "rbxassetid://" .. digits
-			end
-		end
-	elseif type(id) == "number" and id > 0 then
-		assetId = "rbxassetid://" .. tostring(math.floor(id))
-	end
-	if assetId == nil then
-		return nil
-	end
-	local dims = entry.dimensions or entry.Dimensions
-	return { assetId = assetId, dimensions = dims }
-end
-
-local function findManifestEntry(manifest, sp)
-	if manifest == nil or sp == nil then
-		return nil
-	end
-	local assets = manifest.Assets or manifest.assets or manifest
-	local keys = sp.modelKeys or { sp.modelKey }
-	for i = 1, #keys do
-		local key = keys[i]
-		if key ~= nil then
-			local entry = assets[key]
-			local normalized = normalizeManifestEntry(entry)
-			if normalized ~= nil then
-				return normalized
-			end
-			-- Case-insensitive lookup.
-			local lower = string.lower(key)
-			for k, v in pairs(assets) do
-				if type(k) == "string" and string.lower(k) == lower then
-					normalized = normalizeManifestEntry(v)
-					if normalized ~= nil then
-						return normalized
-					end
-				end
-			end
-		end
-	end
-	return nil
-end
-
 local function makeProceduralFish(sp, length, color)
 	local part = Instance.new("Part")
 	part.Name = "Fish"
@@ -660,36 +631,233 @@ local function makeMeshFish(assetId, size, color)
 	return part
 end
 
-function UnderwaterFishSchool:buildVisual(parent, manifest, pool)
+-- Normalise a meshId value from a manifest entry. Only the explicit meshId
+-- field is accepted for MeshParts; model assetId is never reused as a mesh.
+function UnderwaterFishSchool.meshIdFromEntry(entry)
+	if type(entry) ~= "table" then
+		return nil
+	end
+	local raw = entry.meshId or entry.MeshId or entry.meshAssetId or entry.MeshAssetId
+	if type(raw) == "number" and raw > 0 then
+		return "rbxassetid://" .. tostring(math.floor(raw))
+	end
+	if type(raw) == "string" and raw ~= "" then
+		if string.match(raw, "^rbxassetid://%d+$") then
+			return raw
+		end
+		local digits = string.match(raw, "(%d+)")
+		if digits ~= nil then
+			return "rbxassetid://" .. digits
+		end
+	end
+	return nil
+end
+
+function UnderwaterFishSchool.getTemplateCandidates(key, preferredLod)
+	if type(key) ~= "string" or key == "" then
+		return {}
+	end
+	local lod = if preferredLod == nil then 0 else preferredLod
+	if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.getTemplateCandidates) == "function" then
+		return UnderwaterAssetManifest.getTemplateCandidates(key, lod)
+	end
+	if lod == 1 or lod == "mobile" or lod == "Mobile" then
+		return { key .. "_LOD1", key }
+	end
+	return { key, key .. "_LOD1" }
+end
+
+-- Pick the first template present for a species' modelKeys (supports LOD
+-- variants and legacy aliases). Pure: templates is a key -> Instance map.
+function UnderwaterFishSchool.pickSpeciesTemplate(templates, sp, preferredLod)
+	if type(templates) ~= "table" or type(sp) ~= "table" then
+		return nil, nil
+	end
+	local keys = sp.modelKeys or if sp.modelKey ~= nil then { sp.modelKey } else nil
+	if type(keys) ~= "table" then
+		return nil, nil
+	end
+	for i = 1, #keys do
+		local candidates = UnderwaterFishSchool.getTemplateCandidates(keys[i], preferredLod)
+		for j = 1, #candidates do
+			local template = templates[candidates[j]]
+			if template ~= nil then
+				return candidates[j], template
+			end
+		end
+	end
+	return nil, nil
+end
+
+local function resolveManifestEntry(manifest, keys)
+	local assets = nil
+	if type(manifest) == "table" then
+		if type(manifest.Assets) == "table" then
+			assets = manifest.Assets
+		elseif type(manifest.assets) == "table" then
+			assets = manifest.assets
+		end
+	end
+	for i = 1, #keys do
+		local key = keys[i]
+		local canonical = key
+		if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.resolveKey) == "function" then
+			canonical = UnderwaterAssetManifest.resolveKey(key) or key
+		end
+		if type(assets) == "table" then
+			local entry = assets[canonical]
+			if entry == nil and canonical ~= key then
+				entry = assets[key]
+			end
+			if entry == nil then
+				local lower = string.lower(key)
+				for k, v in pairs(assets) do
+					if type(k) == "string" and string.lower(k) == lower then
+						entry = v
+						canonical = k
+						break
+					end
+				end
+			end
+			if type(entry) == "table" then
+				return { key = canonical, entry = entry }
+			end
+		end
+	end
+	return nil
+end
+
+local function speciesAssetKey(keys)
+	local first = keys[1]
+	if UnderwaterAssetManifest ~= nil and type(UnderwaterAssetManifest.resolveKey) == "function" then
+		local canonical = UnderwaterAssetManifest.resolveKey(first) or first
+		return UnderwaterAssetManifest.resolveLogicalKey(canonical) or canonical
+	end
+	return first
+end
+
+local function decorateFishTemplate(clone, templateKey, qaKey)
+	local hasPart = false
+	local function decorate(inst)
+		if inst:IsA("BasePart") then
+			hasPart = true
+			inst.Anchored = true
+			inst.CanCollide = false
+			inst.CanQuery = false
+			inst.CanTouch = false
+			inst.CastShadow = false
+			inst.Massless = true
+			if inst.SetAttribute ~= nil then
+				pcall(function()
+					inst:SetAttribute("Decorative", true)
+					inst:SetAttribute("TemplateKey", templateKey)
+					if qaKey ~= nil then
+						inst:SetAttribute("AssetKey", qaKey)
+					end
+				end)
+			end
+		end
+	end
+	if clone:IsA("Model") then
+		for _, desc in ipairs(clone:GetDescendants()) do
+			decorate(desc)
+		end
+		pcall(function()
+			clone:PivotTo(CFrame.new(0, -5000, 0))
+		end)
+	elseif clone:IsA("BasePart") then
+		decorate(clone)
+		clone.CFrame = CFrame.new(0, -5000, 0)
+	else
+		return false
+	end
+	if clone.SetAttribute ~= nil then
+		pcall(function()
+			clone:SetAttribute("Decorative", true)
+			clone:SetAttribute("TemplateKey", templateKey)
+			clone:SetAttribute("PoolBucket", templateKey)
+			if qaKey ~= nil then
+				clone:SetAttribute("AssetKey", qaKey)
+			end
+		end)
+	end
+	return hasPart
+end
+
+local function makeTemplateFish(template, templateKey, qaKey)
+	local ok, clone = pcall(function()
+		return template:Clone()
+	end)
+	if not ok or clone == nil then
+		return nil
+	end
+	if not decorateFishTemplate(clone, templateKey, qaKey) then
+		pcall(function()
+			clone:Destroy()
+		end)
+		return nil
+	end
+	return clone
+end
+
+function UnderwaterFishSchool:buildVisual(parent, manifest, pool, templates, opts)
 	if self.Visual ~= nil then
 		return self.Visual
 	end
+	opts = opts or {}
 	local sp = self.Species
-	local entry = findManifestEntry(manifest, sp)
-	local parts = table.create(self.Count)
-	local assetId = if entry ~= nil and type(entry.assetId) == "string" and entry.assetId ~= "" then entry.assetId else nil
-	local dims = entry ~= nil and entry.dimensions or nil
+	local preferredLod = opts.preferLod
+	if preferredLod == nil then
+		preferredLod = if opts.tier == "Mobile" or opts.tier == "mobile" then 1 else 0
+	end
+	if templates == nil and pool ~= nil then
+		templates = pool.Templates
+	end
+	local speciesKeys = sp.modelKeys or { sp.modelKey }
+	local qaKey = speciesAssetKey(speciesKeys)
+	local templateKey, template = UnderwaterFishSchool.pickSpeciesTemplate(templates, sp, preferredLod)
+	local resolved = resolveManifestEntry(manifest, speciesKeys)
+	local entry = if resolved ~= nil then resolved.entry else nil
+	local meshId = if template == nil then UnderwaterFishSchool.meshIdFromEntry(entry) else nil
+	local dims = if entry ~= nil then (entry.dimensions or entry.Dimensions) else nil
 	local meshSize = Vector3.new(
 		if dims ~= nil and dims.x then dims.x * 0.55 else sp.length * 0.55,
 		if dims ~= nil and dims.y then dims.y * 1.5 else sp.length * 0.7,
 		if dims ~= nil and dims.z then dims.z else sp.length
 	)
+	local parts = table.create(self.Count)
 	local usedMesh = 0
+	local usedTemplate = 0
 	for i = 1, self.Count do
 		local part = nil
-		if assetId ~= nil and pool ~= nil then
-			local key = "Mesh:" .. assetId
-			part = pool:acquireMesh(key, meshSize, sp.color)
+		if template ~= nil then
+			if pool ~= nil and type(pool.acquireTemplate) == "function" then
+				part = pool:acquireTemplate(templateKey, template, qaKey)
+			end
+			if part == nil then
+				part = makeTemplateFish(template, templateKey, qaKey)
+			end
 			if part ~= nil then
-				usedMesh += 1
+				usedTemplate += 1
 			end
 		end
-		if part == nil and pool ~= nil then
-			part = pool:acquireProcedural(sp.length, sp.color)
+		if part == nil and meshId ~= nil then
+			if pool ~= nil then
+				part = pool:acquireMesh("Mesh:" .. meshId, meshSize, sp.color)
+				if part ~= nil then
+					usedMesh += 1
+				end
+			end
+			if part == nil then
+				part = makeMeshFish(meshId, meshSize, sp.color)
+				if part ~= nil then
+					usedMesh += 1
+				end
+			end
 		end
 		if part == nil then
-			if assetId ~= nil then
-				part = makeMeshFish(assetId, meshSize, sp.color)
+			if pool ~= nil then
+				part = pool:acquireProcedural(sp.length, sp.color)
 			end
 			if part == nil then
 				part = makeProceduralFish(sp, sp.length, sp.color)
@@ -699,11 +867,24 @@ function UnderwaterFishSchool:buildVisual(parent, manifest, pool)
 		part.Parent = parent
 		parts[i] = part
 	end
+	local mode
+	if usedTemplate > 0 then
+		mode = "Template"
+	elseif usedMesh > 0 then
+		mode = "MeshPart"
+	else
+		mode = "ProceduralWedge"
+	end
 	self.Visual = {
 		parts = parts,
 		folder = nil,
 		usedMesh = usedMesh,
-		mode = if usedMesh > 0 then "MeshPart" else "ProceduralWedge",
+		usedTemplate = usedTemplate,
+		templateKey = templateKey,
+		templateReady = template ~= nil and usedTemplate > 0,
+		assetReady = usedTemplate > 0 or usedMesh > 0,
+		assetKey = qaKey,
+		mode = mode,
 	}
 	return self.Visual
 end
@@ -718,7 +899,12 @@ function UnderwaterFishSchool:updateVisual(time)
 	for i = 1, count do
 		local part = parts[i]
 		if part ~= nil and part.Parent ~= nil then
-			part.CFrame = self:getFishTransform(i, time)
+			local cf = self:getFishTransform(i, time)
+			if part:IsA("Model") then
+				part:PivotTo(cf)
+			else
+				part.CFrame = cf
+			end
 		end
 	end
 end

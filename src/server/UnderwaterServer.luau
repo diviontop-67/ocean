@@ -23,7 +23,11 @@ What it does (server state only, no per-fish physics, no remotes):
      closes.
 
 Requires ReplicatedStorage.UnderwaterShared (UnderwaterConfig,
-UnderwaterHabitatBuilder); guarded with pcall.
+UnderwaterHabitatBuilder, UnderwaterAssetManifest) plus pre-imported
+Model/MeshPart templates under ReplicatedStorage.TempestTideAssets.Underwater
+(children named by manifest key, e.g. ReefRock_Shelf_A, ReefRock_Shelf_A_LOD1).
+Missing modules/templates degrade to zone metadata + procedural clusters
+(UnderwaterAssetTemplatesFound=0, AssetMissing_<key>=true). Guarded with pcall.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -302,6 +306,51 @@ local function buildWorld(opts)
 	local Manifest = opts.Manifest
 	local zones = if Config ~= nil and type(Config.Zones) == "table" and #Config.Zones > 0 then Config.Zones else FALLBACK_ZONES
 
+	-- Resolve pre-imported underwater templates from
+	-- ReplicatedStorage.TempestTideAssets.Underwater (Model/MeshPart) once.
+	-- Manifest module (when synced) supplies aliases + LOD metadata; if it is
+	-- missing we still collect templates by direct child name.
+	local assetTemplates = {}
+	local templateFolder = nil
+	if Manifest ~= nil and type(Manifest.resolveTemplates) == "function" then
+		local resolvedTemplates, folder = Manifest.resolveTemplates({})
+		if type(resolvedTemplates) == "table" then
+			assetTemplates = resolvedTemplates
+		end
+		templateFolder = folder
+	end
+	if templateFolder == nil then
+		local okFolder, folder = pcall(function()
+			local root = ReplicatedStorage:FindFirstChild("TempestTideAssets")
+			if root == nil then
+				return nil
+			end
+			return root:FindFirstChild("Underwater")
+		end)
+		if okFolder and typeof(folder) == "Instance" then
+			templateFolder = folder
+			local okChildren, children = pcall(function()
+				return folder:GetChildren()
+			end)
+			if okChildren and type(children) == "table" then
+				for i = 1, #children do
+					local child = children[i]
+					if child:IsA("Model") or child:IsA("MeshPart") then
+						if assetTemplates[child.Name] == nil then
+							assetTemplates[child.Name] = child
+						end
+					end
+				end
+			end
+		end
+	end
+	local templateCount = 0
+	for key, value in pairs(assetTemplates) do
+		if type(key) == "string" and typeof(value) == "Instance" then
+			templateCount += 1
+		end
+	end
+
 	-- Resolve seabed Y for zone folders (matches habitat builder).
 	local floorY = -150
 	if Config ~= nil and type(Config.resolveSeafloorY) == "function" then
@@ -325,6 +374,11 @@ local function buildWorld(opts)
 	world:SetAttribute("UnderwaterServerRemotes", 0)
 	world:SetAttribute("UnderwaterMeanWaterLevel", meanWater)
 	world:SetAttribute("UnderwaterFloorY", floorY)
+	world:SetAttribute("UnderwaterAssetManifestLoaded", Manifest ~= nil)
+	world:SetAttribute("UnderwaterAssetManifestKeys", if Manifest ~= nil and type(Manifest.Keys) == "table" then #Manifest.Keys else 0)
+	world:SetAttribute("UnderwaterAssetManifestStatus", if Manifest ~= nil and Manifest.Status ~= nil then tostring(Manifest.Status) else "missing")
+	world:SetAttribute("UnderwaterAssetTemplatesFound", templateCount)
+	world:SetAttribute("UnderwaterAssetTemplateFolder", if templateFolder ~= nil then templateFolder:GetFullName() else "")
 	world.Parent = Workspace
 
 	local zonesFolder = Instance.new("Folder")
@@ -361,6 +415,8 @@ local function buildWorld(opts)
 			floorY = floorY,
 			meanWaterLevel = meanWater,
 			manifest = Manifest,
+			assetTemplates = assetTemplates,
+			assetFolder = templateFolder,
 		})
 		if ok and result ~= nil then
 			habitat = result
@@ -368,6 +424,11 @@ local function buildWorld(opts)
 			partCount = tonumber(habitat:GetAttribute("PartCount")) or 0
 			habitat:SetAttribute("UnderwaterWorldSeed", worldSeed)
 			habitat:SetAttribute("UnderwaterHabitatOwner", "UnderwaterServer")
+			world:SetAttribute("UnderwaterHabitatSource", tostring(habitat:GetAttribute("HabitatSource") or ""))
+			world:SetAttribute("UnderwaterAssetReady", tonumber(habitat:GetAttribute("HabitatAssetReadyCount")) or 0)
+			world:SetAttribute("UnderwaterAssetMissing", tonumber(habitat:GetAttribute("HabitatAssetMissingCount")) or 0)
+			world:SetAttribute("UnderwaterAssetUsed", tonumber(habitat:GetAttribute("HabitatAssetUsedKeys")) or 0)
+			world:SetAttribute("UnderwaterAssetLODVariants", tonumber(habitat:GetAttribute("HabitatAssetLODVariants")) or 0)
 		else
 			habitatError = tostring(result)
 			warn("[UnderwaterServer] Habitat build failed: " .. habitatError)

@@ -106,6 +106,8 @@ function ProgressionService:PublicProfile(profile: any)
 		},
 		Bestiary = table.clone(type(profile.Bestiary) == "table" and profile.Bestiary or {}),
 		LifetimeStats = table.clone(type(profile.LifetimeStats) == "table" and profile.LifetimeStats or {}),
+		SpecimensCollected = math.max(0, math.floor(tonumber(profile.SpecimensCollected) or 0)),
+		TrapSpecimen = table.clone(type(profile.TrapSpecimen) == "table" and profile.TrapSpecimen or {}),
 	}
 end
 
@@ -371,6 +373,52 @@ function ProgressionService:AwardMonsterOutcome(player: Player, monsterId: strin
 		end
 	end
 	return ok
+end
+
+function ProgressionService:AwardTrapSpecimen(player: Player, monsterId: string, bonusMarks: number?): (boolean, number)
+	if player == nil or player.Parent ~= Players then
+		return false, 0
+	end
+	if type(monsterId) ~= "string" or monsterId == "" or #monsterId > 48 then
+		return false, 0
+	end
+	local adapter = self.Ctx.ProfileAdapter
+	if adapter == nil then
+		return false, 0
+	end
+	-- Bounded one-shot bonus: the trap rules specify 10 Marks; clamp any caller value.
+	local bonus = math.clamp(math.floor(tonumber(bonusMarks) or 10), 0, 50)
+	local ok = adapter:Mutate(player, function(profile)
+		profile.SpecimensCollected = math.clamp(math.max(0, math.floor(tonumber(profile.SpecimensCollected) or 0)) + 1, 0, 999)
+		profile.TrapSpecimen = type(profile.TrapSpecimen) == "table" and profile.TrapSpecimen or {}
+		local entry = profile.TrapSpecimen[monsterId]
+		if type(entry) ~= "table" then
+			entry = { Count = 0, LastCollectedAt = 0 }
+			profile.TrapSpecimen[monsterId] = entry
+		end
+		entry.Count = math.clamp(math.max(0, math.floor(tonumber(entry.Count) or 0)) + 1, 0, 999)
+		entry.LastCollectedAt = os.time()
+		profile.Atlas = type(profile.Atlas) == "table" and profile.Atlas or {}
+		profile.Atlas.SeenMonsters = type(profile.Atlas.SeenMonsters) == "table" and profile.Atlas.SeenMonsters or {}
+		profile.Atlas.SeenMonsters[monsterId] = true
+		profile.LifetimeStats = type(profile.LifetimeStats) == "table" and profile.LifetimeStats or {}
+		profile.LifetimeStats.TrapSpecimens = math.clamp(math.max(0, math.floor(tonumber(profile.LifetimeStats.TrapSpecimens) or 0)) + 1, 0, 999)
+		profile.Marks = math.max(0, math.floor(tonumber(profile.Marks) or 0)) + bonus
+		return profile, {
+			MonsterId = monsterId,
+			BonusMarks = bonus,
+			Marks = profile.Marks,
+			SpecimensCollected = profile.SpecimensCollected,
+		}
+	end)
+	if ok then
+		local profile = adapter:Get(player)
+		if profile ~= nil then
+			self:_emit(player, profile)
+		end
+		return true, bonus
+	end
+	return false, 0
 end
 
 function ProgressionService:GetRank(player: Player): number

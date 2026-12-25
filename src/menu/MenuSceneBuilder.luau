@@ -1695,10 +1695,26 @@ local function buildTitleModelShip(stats: Stats, menuFolder: Folder, nodes: { [s
 	mesh.Size = templateMesh.Size * cfg.Scale
 	mesh.CFrame = layerCF(CFrame.new(cfg.CenterLocal) * CFrame.Angles(0, math.rad(cfg.YawDegrees or 0), 0))
 	local appearance = mesh:FindFirstChildOfClass("SurfaceAppearance")
-	if appearance ~= nil and cfg.TintColor ~= nil then
-		pcall(function()
-			appearance.Color = cfg.TintColor
-		end)
+	if appearance ~= nil then
+		if cfg.ColorMap ~= nil then
+			pcall(function()
+				appearance.ColorMap = cfg.ColorMap
+			end)
+		end
+		if cfg.ClearDetailMaps then
+			pcall(function()
+				appearance.NormalMap = ""
+				appearance.RoughnessMap = ""
+				appearance.MetalnessMap = ""
+			end)
+		end
+		if cfg.TintColor ~= nil then
+			pcall(function()
+				appearance.Color = cfg.TintColor
+			end)
+		end
+	elseif cfg.TintColor ~= nil then
+		mesh.Color = cfg.TintColor
 	end
 	mesh.Parent = menuFolder
 	stats.parts += 1
@@ -1724,8 +1740,8 @@ local function buildTitleModelShip(stats: Stats, menuFolder: Folder, nodes: { [s
 	end
 	local scaledHeight = mesh.Size.Y
 	local scaledLength = mesh.Size.Z
-	addWarmShipLight("ShipWarmStern", Vector3.new(0, -scaledHeight * 0.09, -scaledLength * 0.22), 1.0, 24)
-	addWarmShipLight("ShipWarmDeck", Vector3.new(0, -scaledHeight * 0.10, scaledLength * 0.03), 0.7, 18)
+	addWarmShipLight("ShipWarmStern", Vector3.new(0, -scaledHeight * 0.09, -scaledLength * 0.22), 0.55, 20)
+	addWarmShipLight("ShipWarmDeck", Vector3.new(0, -scaledHeight * 0.10, scaledLength * 0.03), 0.36, 15)
 
 	-- Replace the procedural placeholder silhouette and its floating stern
 	-- lantern glow with the imported detailed ship model.

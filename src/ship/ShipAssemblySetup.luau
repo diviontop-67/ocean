@@ -86,10 +86,25 @@ ShipAssemblySetup.DEFAULTS = {
 	MaxSubmergenceMultiplier = DEFAULT_MAX_SUBMERGENCE_MULTIPLIER,
 }
 
+-- Default placeholder hull dimensions (56x18 brigantine, DeckY 3.0).
+-- ShipLayout.DEFAULT_DIMS mirrors these values.
+ShipAssemblySetup.DEFAULT_DIMS = table.freeze({
+	Length = 56,
+	Beam = 18,
+	Height = 40,
+	TargetDraft = 3.5,
+	ProbePlaneY = DEFAULT_PROBE_PLANE_Y,
+	TargetProbeDepth = DEFAULT_TARGET_PROBE_DEPTH,
+	WaterlineLocalY = DEFAULT_WATERLINE_LOCAL_Y,
+	DeckY = 3.0,
+	HullBottomY = -6.1, -- placeholder keel bottom (Keel center -4.8, height 2.6)
+})
+
 ShipAssemblySetup.BALLAST_SPEC = {
 	Name = "PhysicalKeelBallast",
 	Density = 2.0,
-	LocalY = -5.0,
+	-- LocalY is derived by resolveBallastLocalY from resolved hull bottom /
+	-- probe plane / waterline (never a fixed Y above a deeper imported keel).
 	SizeY = 1.5,
 	SizeXBeam = 0.22,
 	SizeZLength = 0.48,
@@ -151,6 +166,36 @@ function ShipAssemblySetup.resolveMaxSubmergence(targetProbeDepth)
 	return depth * DEFAULT_MAX_SUBMERGENCE_MULTIPLIER
 end
 
+--- Resolve the ballast center local Y so the keel mass sits flush with the hull
+-- bottom (or deeper), always below the resolved probe plane and waterline.
+-- Imported ships supply dims.HullBottomY; otherwise the bottom is inferred from
+-- Height (imported root sits 25% of bbox height above the bottom) or one draft
+-- below the probe plane.
+function ShipAssemblySetup.resolveBallastLocalY(dims, sizeY)
+	local spec = ShipAssemblySetup.BALLAST_SPEC
+	local d = dims or {}
+	local height = math.max(if finiteNumber(sizeY) then sizeY else spec.SizeY, 0.01)
+	local halfY = height * 0.5
+	local probeY = ShipAssemblySetup.resolveProbePlaneY(d)
+	local waterlineY = ShipAssemblySetup.resolveWaterlineLocalY(probeY, d, nil, d.Height)
+	local bottomY
+	if finiteNumber(d.HullBottomY) then
+		bottomY = d.HullBottomY
+	elseif finiteNumber(d.Height) and d.Height > 0 and finiteNumber(d.ProbePlaneY) then
+		bottomY = -d.Height * 0.25 -- imported root is placed 25% of height above bbox bottom
+	else
+		local depth = math.max(waterlineY - probeY, 0.5)
+		bottomY = probeY - depth -- default: one target draft below the probe plane
+	end
+	local y = bottomY + halfY
+	-- Never let the ballast top rise above the waterline.
+	local maxY = waterlineY - halfY - 0.1
+	if y > maxY then
+		y = maxY
+	end
+	return y
+end
+
 --- Pure ballast geometry/density descriptor for a dims table.
 function ShipAssemblySetup.computeBallast(dims)
 	local d = dims or {}
@@ -162,7 +207,7 @@ function ShipAssemblySetup.computeBallast(dims)
 	return {
 		name = spec.Name,
 		size = size,
-		localPosition = Vector3.new(0, spec.LocalY, 0),
+		localPosition = Vector3.new(0, ShipAssemblySetup.resolveBallastLocalY(d, size.Y), 0),
 		density = spec.Density,
 		massless = spec.Massless,
 		volume = volume,
@@ -721,6 +766,67 @@ local function buildPhysicalKeelBallast(shipModel, root, baseCF, dims)
 	return ballast
 end
 
+-- Deck-water (green water) sector probe attachments consumed by
+-- ShipDeckWaterController.collectAttachmentOverrides. Positions use the
+-- resolved ship-local dims so imported hulls get probes on their own deck.
+local function buildDeckWaterAttachments(root, dims)
+	local L = dims.Length or 56
+	local B = dims.Beam or 18
+	local H = dims.Height or 40
+	local deckY = if finiteNumber(dims.DeckY) then dims.DeckY else 3.0
+	local railHeight = math.clamp(H * 0.045, 1.2, 2.2)
+	local railTop = deckY + railHeight
+	local sectorArea = L * B * 0.72 * 0.25
+	local sectorCapacity = math.clamp(sectorArea * 0.22, 30, 55)
+
+	local function ensureAttachment(name, pos)
+		local att = root:FindFirstChild(name)
+		if att == nil or not att:IsA("Attachment") then
+			att = makeAttachment(root, name, pos)
+		else
+			att.Position = pos
+		end
+		return att
+	end
+
+	local sectorPositions = {
+		BowPort = Vector3.new(-B * 0.36, railTop, -L * 0.30),
+		BowStarboard = Vector3.new(B * 0.36, railTop, -L * 0.30),
+		AftPort = Vector3.new(-B * 0.36, railTop, L * 0.26),
+		AftStarboard = Vector3.new(B * 0.36, railTop, L * 0.26),
+	}
+	for name, pos in pairs(sectorPositions) do
+		local att = ensureAttachment("DeckWater_" .. name, pos)
+		att:SetAttribute("RailTopY", railTop)
+		att:SetAttribute("Area", sectorArea)
+		att:SetAttribute("Capacity", sectorCapacity)
+		att:SetAttribute("Sector", name)
+	end
+
+	local hatchY = deckY + 0.10
+	local hatch = ensureAttachment("DeckWater_Hatch", Vector3.new(0, hatchY, L * 0.16))
+	hatch:SetAttribute("RailTopY", railTop)
+	hatch:SetAttribute("HatchY", hatchY)
+	hatch:SetAttribute("DownfloodDepth", 0.10)
+	hatch:SetAttribute("DepthThreshold", 0.10)
+	hatch:SetAttribute("Threshold", 0.10)
+
+	local scupperPort = ensureAttachment("DeckWater_ScupperPort", Vector3.new(-B * 0.44, deckY + 0.05, L * 0.10))
+	scupperPort:SetAttribute("RailTopY", deckY + 0.05)
+	scupperPort:SetAttribute("Side", "Port")
+	scupperPort:SetAttribute("Kind", "Scupper")
+	local scupperStarboard = ensureAttachment("DeckWater_ScupperStarboard", Vector3.new(B * 0.44, deckY + 0.05, L * 0.10))
+	scupperStarboard:SetAttribute("RailTopY", deckY + 0.05)
+	scupperStarboard:SetAttribute("Side", "Starboard")
+	scupperStarboard:SetAttribute("Kind", "Scupper")
+
+	if root:GetAttribute("TT_HatchesSecured") == nil then
+		-- New voyages put to sea battened down: deck water drains overboard
+		-- until the crew opens the hatch (severe weather can then downflood).
+		root:SetAttribute("TT_HatchesSecured", true)
+	end
+end
+
 local function buildAttachments(root, dims)
 	local L = dims.Length
 	local B = dims.Beam
@@ -739,6 +845,8 @@ local function buildAttachments(root, dims)
 	-- Explicit probe-plane + waterline markers on the root (world-readable).
 	makeAttachment(root, "BuoyancyProbePlane", Vector3.new(0, probeY, 0))
 	local waterlineAtt = makeAttachment(root, "ShipWaterline", Vector3.new(0, waterlineY, 0))
+
+	buildDeckWaterAttachments(root, dims)
 
 	local probesFolder = Instance.new("Folder")
 	probesFolder.Name = "BuoyancyPoints"
@@ -932,17 +1040,279 @@ local function finalizeHandle(model, root, baseCF, ballast)
 	end)
 end
 
-local function defaultDims()
-	return {
-		Length = 56,
-		Beam = 18,
-		Height = 40,
-		TargetDraft = 3.5,
-		ProbePlaneY = DEFAULT_PROBE_PLANE_Y,
-		TargetProbeDepth = DEFAULT_TARGET_PROBE_DEPTH,
-		WaterlineLocalY = DEFAULT_WATERLINE_LOCAL_Y,
-		DeckY = 3.0,
+-- ShipLayout mount integration -------------------------------------------------
+-- Resolves Station_* / Prop_* attachments authored on an imported model, or
+-- creates runtime root Attachments at ShipLayout.computeLayout(dims) positions
+-- so ShipStationService and prop placement can rely on root children.
+local layoutModuleCache = nil
+
+local function resolveShipLayoutModule()
+	if layoutModuleCache ~= nil then
+		return layoutModuleCache
+	end
+	local okFolder, folderMod = pcall(function()
+		local parent = script.Parent
+		if parent == nil or parent.Parent == nil then
+			return nil
+		end
+		local folder = parent.Parent:FindFirstChild("GameplayShared")
+		local mod = folder and folder:FindFirstChild("ShipLayout")
+		if mod == nil then
+			return nil
+		end
+		return require(mod)
+	end)
+	if okFolder and type(folderMod) == "table" then
+		layoutModuleCache = folderMod
+		return layoutModuleCache
+	end
+	local okRel, relMod = pcall(function()
+		return require("../gameplay_shared/ShipLayout")
+	end)
+	if okRel and type(relMod) == "table" then
+		layoutModuleCache = relMod
+		return layoutModuleCache
+	end
+	pcall(function()
+		local rs = game:GetService("ReplicatedStorage")
+		local folder = rs:FindFirstChild("GameplayShared")
+		local mod = folder and folder:FindFirstChild("ShipLayout")
+		if mod ~= nil then
+			local okReq, res = pcall(require, mod)
+			if okReq and type(res) == "table" then
+				layoutModuleCache = res
+			end
+		end
+	end)
+	return layoutModuleCache
+end
+
+local function attachmentLocalCFrame(root, rootCF, inst)
+	if inst == nil then
+		return nil
+	end
+	if inst:IsA("Attachment") then
+		if inst.Parent == root then
+			return inst.CFrame
+		end
+		local ok, wcf = pcall(function()
+			return inst.WorldCFrame
+		end)
+		if ok and wcf ~= nil then
+			return rootCF:ToObjectSpace(wcf)
+		end
+		local parent = inst.Parent
+		if parent ~= nil and parent:IsA("BasePart") then
+			return rootCF:ToObjectSpace(parent.CFrame * inst.CFrame)
+		end
+		return rootCF:ToObjectSpace(inst.CFrame)
+	elseif inst:IsA("BasePart") then
+		return rootCF:ToObjectSpace(inst.CFrame)
+	end
+	return nil
+end
+
+local function isMountMarkerName(name: any): boolean
+	if type(name) ~= "string" then
+		return false
+	end
+	local lower = string.lower(name)
+	return string.sub(lower, 1, 8) == "station_" or string.sub(lower, 1, 4) == "prop_"
+end
+
+-- Capture Station_*/Prop_* markers on the source model before its parts are
+-- aligned/reparented, expressed in ship-root local space.
+local function captureImportedMounts(model, baseRootCF, rootCF, align)
+	local overrides = {}
+	local mod = resolveShipLayoutModule()
+	if model == nil or mod == nil or type(mod.resolveMountName) ~= "function" then
+		return overrides
+	end
+	local function consider(inst)
+		if not (inst:IsA("Attachment") or inst:IsA("BasePart")) then
+			return
+		end
+		if not isMountMarkerName(inst.Name) then
+			return
+		end
+		local resolvedName = mod.resolveMountName(inst.Name)
+		if resolvedName == nil or overrides[resolvedName] ~= nil then
+			return
+		end
+		local worldCF = nil
+		if inst:IsA("Attachment") then
+			local ok, wcf = pcall(function()
+				return inst.WorldCFrame
+			end)
+			if ok and wcf ~= nil then
+				worldCF = wcf
+			elseif inst.Parent ~= nil and inst.Parent:IsA("BasePart") then
+				worldCF = inst.Parent.CFrame * inst.CFrame
+			else
+				worldCF = inst.CFrame
+			end
+		else
+			worldCF = inst.CFrame
+		end
+		if worldCF == nil then
+			return
+		end
+		local alignedWorld = baseRootCF * align * baseRootCF:ToObjectSpace(worldCF)
+		overrides[resolvedName] = rootCF:ToObjectSpace(alignedWorld)
+	end
+	if model:IsA("BasePart") or model:IsA("Attachment") then
+		consider(model)
+	end
+	for _, d in ipairs(model:GetDescendants()) do
+		consider(d)
+	end
+	return overrides
+end
+
+local function installLayoutAttachments(root, shipModel, visual, dims, importedOverrides)
+	local mod = resolveShipLayoutModule()
+	local layoutData = nil
+	if mod ~= nil and type(mod.computeLayout) == "function" then
+		local ok, res = pcall(mod.computeLayout, dims)
+		if ok and type(res) == "table" then
+			layoutData = res
+		end
+	end
+	local layout = {
+		dims = if layoutData ~= nil then layoutData.dims else dims,
+		deckY = if layoutData ~= nil then layoutData.deckY else (dims and dims.DeckY) or 3.0,
+		stations = {},
+		props = {},
+		byName = {},
+		attachments = {},
+		positions = {},
+		cframes = {},
+		stationPositions = {},
+		propPositions = {},
 	}
+	if mod == nil or layoutData == nil then
+		return layout
+	end
+
+	local rootCF = root.CFrame
+	local existingByName = {}
+	local function considerExisting(inst)
+		if not (inst:IsA("Attachment") or inst:IsA("BasePart")) then
+			return
+		end
+		if not isMountMarkerName(inst.Name) then
+			return
+		end
+		-- A runtime attachment installed by a previous call must not shadow an
+		-- authored marker on the imported visual.
+		if inst.Parent == root and inst:IsA("Attachment") and inst:GetAttribute("LayoutRuntime") == true then
+			return
+		end
+		local resolvedName = mod.resolveMountName(inst.Name)
+		if resolvedName == nil or existingByName[resolvedName] ~= nil then
+			return
+		end
+		local cf = attachmentLocalCFrame(root, rootCF, inst)
+		if cf == nil then
+			return
+		end
+		existingByName[resolvedName] = {
+			cframe = cf,
+			source = if inst.Parent == root then "root" else "imported",
+			instance = inst,
+		}
+	end
+	-- Root attachments win, then visual descendants, then the rest of the ship.
+	for _, child in ipairs(root:GetChildren()) do
+		considerExisting(child)
+	end
+	if visual ~= nil then
+		for _, d in ipairs(visual:GetDescendants()) do
+			considerExisting(d)
+		end
+	end
+	if shipModel ~= nil then
+		for _, d in ipairs(shipModel:GetDescendants()) do
+			considerExisting(d)
+		end
+	end
+
+	local overrides = importedOverrides or {}
+	local function installKind(kind, ids, baseEntries, store)
+		local prefix = if kind == "Station" then "Station_" else "Prop_"
+		for _, id in ipairs(ids) do
+			local name = prefix .. id
+			local overrideCF = overrides[name]
+			local existing = existingByName[name]
+			local base = if type(baseEntries) == "table" then baseEntries[id] else nil
+			local cf = nil
+			local source = nil
+			if overrideCF ~= nil then
+				cf = overrideCF
+				source = "imported"
+			elseif existing ~= nil then
+				cf = existing.cframe
+				source = existing.source
+			elseif base ~= nil then
+				cf = base.cframe
+				source = "layout"
+			end
+			if cf ~= nil then
+				local rootAtt = root:FindFirstChild(name)
+				if rootAtt == nil or not rootAtt:IsA("Attachment") then
+					rootAtt = Instance.new("Attachment")
+					rootAtt.Name = name
+					rootAtt.Parent = root
+				end
+				if source == "root" and rootAtt == existing.instance then
+					cf = rootAtt.CFrame
+				else
+					rootAtt.CFrame = cf
+					rootAtt:SetAttribute("LayoutRuntime", true)
+				end
+				rootAtt:SetAttribute("LayoutKey", id)
+				rootAtt:SetAttribute("LayoutKind", kind)
+				rootAtt:SetAttribute("LayoutSource", source)
+				local entry = {
+					id = id,
+					key = id,
+					kind = kind,
+					name = name,
+					position = cf.Position,
+					cframe = cf,
+					attachment = rootAtt,
+					source = source,
+				}
+				store[id] = entry
+				layout.byName[name] = entry
+				layout.attachments[name] = rootAtt
+				layout.positions[name] = cf.Position
+				layout.cframes[name] = cf
+				if kind == "Station" then
+					layout.stationPositions[id] = cf.Position
+				else
+					layout.propPositions[id] = cf.Position
+				end
+			end
+		end
+	end
+
+	installKind("Station", layoutData.stationOrder, layoutData.stations, layout.stations)
+	installKind("Prop", layoutData.propOrder, layoutData.props, layout.props)
+	layout.layoutData = layoutData
+	return layout
+end
+
+-- Exported for Lune validation and prop-placement consumers.
+ShipAssemblySetup.installLayoutAttachments = installLayoutAttachments
+ShipAssemblySetup.captureImportedMounts = captureImportedMounts
+
+local function defaultDims()
+	local dims = {}
+	for k, v in pairs(ShipAssemblySetup.DEFAULT_DIMS) do
+		dims[k] = v
+	end
+	return dims
 end
 
 --- Build the procedural medium 4-person sailing ship placeholder.
@@ -986,6 +1356,7 @@ function ShipAssemblySetup.build(workspace, opts)
 
 	local probes, probesByName, refs, bowRef, sternRef = buildAttachments(root, dims)
 	local seats = buildSeats(root, baseCF, model, dims)
+	local layout = installLayoutAttachments(root, model, visual, dims)
 
 	applyShipAttributes(root, dims, "placeholder")
 	applyShipAttributes(model, dims, "placeholder")
@@ -1004,6 +1375,7 @@ function ShipAssemblySetup.build(workspace, opts)
 		sternRef = sternRef,
 		refs = refs,
 		seats = seats,
+		layout = layout,
 		dims = dims,
 		source = "placeholder",
 	}
@@ -1157,8 +1529,12 @@ function ShipAssemblySetup.attachVisualModel(model, workspace, opts)
 		ProbePlaneY = probeY,
 		TargetProbeDepth = targetProbeDepth,
 		WaterlineLocalY = waterlineY,
+		HullBottomY = -height * 0.25, -- bbox bottom relative to the root position
 		DeckY = if finiteNumber(attrDeckY) then attrDeckY else math.clamp(height * 0.075, 0.5, 8),
 	}
+
+	-- Capture authored Station_*/Prop_* markers before parts move/reparent.
+	local importedMounts = captureImportedMounts(model, baseRootCF, rootCF, align)
 
 	-- Collect incoming parts and remember their world CFrames before moving.
 	local incoming = {}
@@ -1231,6 +1607,7 @@ function ShipAssemblySetup.attachVisualModel(model, workspace, opts)
 
 	local probes, probesByName, refs, bowRef, sternRef = buildAttachments(root, dims)
 	local seats = buildSeats(root, rootCF, shipModel, dims)
+	local layout = installLayoutAttachments(root, shipModel, visual, dims, importedMounts)
 
 	-- Soft warm-white deck lantern fill for imported ships (matches the title
 	-- ship lights; restrained so the wood reads without an orange wash).
@@ -1248,8 +1625,8 @@ function ShipAssemblySetup.attachVisualModel(model, workspace, opts)
 		light.Enabled = true
 		light.Parent = attachment
 	end
-	addWarmShipLight("ShipWarmLightStern", Vector3.new(0, dims.DeckY + math.max(2.4, dims.Height * 0.08), dims.Length * 0.20), 1.05, 24)
-	addWarmShipLight("ShipWarmLightDeck", Vector3.new(0, dims.DeckY + math.max(2.8, dims.Height * 0.10), -dims.Length * 0.04), 0.75, 18)
+	addWarmShipLight("ShipWarmLightStern", Vector3.new(0, dims.DeckY + math.max(2.4, dims.Height * 0.08), dims.Length * 0.20), 0.78, 22)
+	addWarmShipLight("ShipWarmLightDeck", Vector3.new(0, dims.DeckY + math.max(2.8, dims.Height * 0.10), -dims.Length * 0.04), 0.48, 16)
 
 	applyShipAttributes(root, dims, "imported")
 	applyShipAttributes(shipModel, dims, "imported")
@@ -1271,6 +1648,7 @@ function ShipAssemblySetup.attachVisualModel(model, workspace, opts)
 		sternRef = sternRef,
 		refs = refs,
 		seats = seats,
+		layout = layout,
 		dims = dims,
 		source = "imported",
 	}

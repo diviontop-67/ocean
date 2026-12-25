@@ -5,8 +5,10 @@ ShipCameraController - third-person ship follow camera.
 Intro (before NormalSailing): unchanged cinematic follow. The camera trails
 behind/above the ship using a yaw-flattened ship-space offset (0, 8.5, 24),
 looks at root + (0, 4, -6) in ship space and widens FOV 68 -> 76 as the bow
-nears the waterfall gate (~90 studs). Small bounded impact shake scales down
-when reduced motion is requested (TT_ReducedMotion player or Workspace attr).
+nears the waterfall gate (~90 studs). Event-driven impact impulses (intro
+wall impacts + bow/hull wave slams) use a small, capped, fast-decaying
+envelope and are exactly zero when reduced motion is requested (TT_ReducedMotion
+player or Workspace attr). No constant wave shake, no motion blur.
 
 Sailing (NormalSailing): when the local Humanoid occupies HelmSeat the orbit
 camera follows the ship (free-look, no helmOccupied gating).  When the local
@@ -24,16 +26,24 @@ ShipCameraOrbitEnabled report the live mode.
   * Gamepad right stick orbit (0.15 radial deadzone, dt-based).
   * Touch drag inside the designated camera region (filter supplied by HUD);
     two-finger pinch zoom (also +/- via zoomBy()).
-  * Pitch clamp -55..75 deg, yaw relative to flattened ship heading,
-    exponential damping, obstruction raycast with cached RaycastParams
-    excluding ship/character/ocean/VFX/decorative instances.
+  * Pitch clamp -12..75 deg (never far below the hull), plus a per-frame
+    sea-surface clamp on the orbit pitch (the obstruction ray ignores water),
+    yaw relative to flattened ship heading, exponential damping.
+  * Obstruction: terrain/cave raycast excludes root/seats/character/ocean/VFX;
+    ship geometry (masts, sails, hull) is tested analytically against its
+    oriented part boxes so it can block the camera without pinning the default
+    chase view behind the rigging.
   * BindToRenderStep after the default camera priority; unbinds on stop().
   * camera.CFrame and camera.Focus updated every frame; existing waterfall FOV
     and impact shake preserved.
 
-API: new(ship, opts) / start() / stop() / destroy() / onImpact(strength) /
-     setState(state) / orbitBy(dYaw, dPitch) / zoomBy(delta) /
+API: new(ship, opts) / start() / stop() / destroy() / applyImpact(strength, kind) /
+     onImpact(strength) (legacy alias -> applyImpact("generic")) /
+     getImpactState() / setState(state) / orbitBy(dYaw, dPitch) / zoomBy(delta) /
      setZoomTarget(distance) / setTouchRegionFilter(fn) / getOrbitState()
+     Impulse kinds: "bow" | "hull" | "side" | "generic". Zero amplitude when
+     reduced motion is enabled; pure envelope exported as
+     ShipCameraController.evaluateImpact(strength, kind, elapsed, amplitude, reducedMotion).
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -63,16 +73,21 @@ local DEFAULTS = {
 	LookSharpness = 4.5,
 	FOVSharpness = 2.2,
 	ShakeAmplitude = 0.55,
-	ShakeDuration = 0.35,
-	ReducedMotionScale = 0.12,
+	MaxImpactAmplitude = 0.9,
+	MaxImpactStrength = 1.0,
 	FovNearDistance = 90,
 
 	-- Orbit tuning
 	MinDistance = 30,
 	MaxDistance = 105,
 	DefaultDistance = 74,
-	MinPitchDeg = -55,
+	-- Never pitch the orbit far below the hull (config values below
+	-- MaxPitchDownDeg are clamped in new()). Sea-level clamp is applied
+	-- per-frame in _update via clampPitchAboveSea.
+	MinPitchDeg = -12,
 	MaxPitchDeg = 75,
+	SeaClearance = 2.5,
+	ShipBlockClearance = 3.0,
 	SeatCheckInterval = 0.1,
 	DefaultPitchDeg = 14,
 	OrbitSharpness = 7.5,
@@ -95,6 +110,171 @@ local GATE_FALLBACK = Vector3.new(-420, 0, 270)
 local DEFAULT_FORWARD = Vector3.new(0, 0, -1)
 local UP = Vector3.new(0, 1, 0)
 local RENDER_STEP_NAME = "ShipCameraControllerOrbit"
+local SEA_LEVEL_Y = 0
+local MAX_PITCH_DOWN_DEG = -12
+
+-- Event-driven impact impulse profiles. All decay fast (< 0.4 s) and are
+-- amplitude-capped by evaluateImpact, so no sustained wave shake is possible.
+local IMPACT_KINDS = {
+	bow = { amplitudeScale = 1.0, duration = 0.24, frequency = 1.0, lateral = 0.35, vertical = 1.0 },
+	hull = { amplitudeScale = 0.85, duration = 0.28, frequency = 0.85, lateral = 1.0, vertical = 0.7 },
+	side = { amplitudeScale = 0.75, duration = 0.22, frequency = 1.1, lateral = 1.0, vertical = 0.45 },
+	generic = { amplitudeScale = 1.0, duration = 0.35, frequency = 1.0, lateral = 0.5, vertical = 0.75 },
+}
+local IMPACT_KIND_ALIASES = {
+	bow = "bow",
+	bowimpact = "bow",
+	greenwater = "bow",
+	hull = "hull",
+	hullimpact = "hull",
+	waveimpact = "hull",
+	side = "side",
+	sideslap = "side",
+	sidewater = "side",
+	generic = "generic",
+	impact = "generic",
+}
+ShipCameraController.ImpactKinds = IMPACT_KINDS
+ShipCameraController.MaxImpactAmplitude = DEFAULTS.MaxImpactAmplitude
+ShipCameraController.MaxImpactStrength = DEFAULTS.MaxImpactStrength
+
+local function finiteNumber(value, fallback)
+	local n = tonumber(value)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
+function ShipCameraController.resolveImpactKind(kind)
+	if type(kind) == "string" then
+		local key = kind:lower():gsub("[%s_%-%.]", "")
+		local resolved = IMPACT_KIND_ALIASES[key]
+		if resolved ~= nil then
+			return resolved
+		end
+	end
+	return "generic"
+end
+
+-- Pure impulse envelope. Returns plain numbers (no Vector3) so tests can run
+-- without Roblox instances. Reduced motion => exactly zero offset/envelope.
+function ShipCameraController.evaluateImpact(strength, kind, elapsed, amplitude, reducedMotion)
+	local profile = IMPACT_KINDS[ShipCameraController.resolveImpactKind(kind)] or IMPACT_KINDS.generic
+	local s = math.clamp(finiteNumber(strength, 0), 0, DEFAULTS.MaxImpactStrength)
+	local e = math.max(0, finiteNumber(elapsed, 0))
+	local amp = math.clamp(finiteNumber(amplitude, DEFAULTS.ShakeAmplitude), 0, DEFAULTS.MaxImpactAmplitude)
+	if reducedMotion == true or s <= 0 or amp <= 0 or e >= profile.duration then
+		return { X = 0, Y = 0, Z = 0, Envelope = 0, Amplitude = 0 }
+	end
+	local t = e / profile.duration
+	local decay = (1 - t) * (1 - t)
+	local envelope = math.min(amp * profile.amplitudeScale * s * decay, DEFAULTS.MaxImpactAmplitude)
+	local phase = e * profile.frequency
+	return {
+		X = math.sin(phase * 57.0) * envelope * profile.lateral,
+		Y = math.cos(phase * 49.0) * envelope * profile.vertical * 0.75,
+		Z = math.sin(phase * 63.0 + 1.3) * envelope * 0.35,
+		Envelope = envelope,
+		Amplitude = amp,
+	}
+end
+
+-- Pure: minimum orbit pitch (radians) that keeps the eye at or above the sea
+-- surface. The eye sits at lookTarget + dir * distance with dir.Y = sin(pitch).
+function ShipCameraController.minPitchAboveSea(targetY, distance, seaY, clearance)
+	targetY = finiteNumber(targetY, 0)
+	distance = math.max(finiteNumber(distance, 0), 0)
+	seaY = finiteNumber(seaY, SEA_LEVEL_Y)
+	clearance = math.max(finiteNumber(clearance, DEFAULTS.SeaClearance), 0)
+	if distance <= 1.0e-3 then
+		return 0
+	end
+	local maxDrop = math.max(0, targetY - (seaY + clearance))
+	return -math.asin(math.clamp(maxDrop / distance, -1, 1))
+end
+
+-- Pure: clamp pitch so the resulting orbit eye stays above the sea surface.
+function ShipCameraController.clampPitchAboveSea(pitch, targetY, distance, seaY, clearance)
+	pitch = finiteNumber(pitch, 0)
+	local floorPitch = ShipCameraController.minPitchAboveSea(targetY, distance, seaY, clearance)
+	if pitch < floorPitch then
+		return floorPitch
+	end
+	return pitch
+end
+
+local function obbSlab(o, d, h, tMin, tMax)
+	if math.abs(d) < 1.0e-8 then
+		if o < -h or o > h then
+			return nil
+		end
+		return tMin, tMax
+	end
+	local inv = 1 / d
+	local t1 = (-h - o) * inv
+	local t2 = (h - o) * inv
+	if t1 > t2 then
+		t1, t2 = t2, t1
+	end
+	if t1 > tMin then
+		tMin = t1
+	end
+	if t2 < tMax then
+		tMax = t2
+	end
+	if tMin > tMax then
+		return nil
+	end
+	return tMin, tMax
+end
+
+-- Pure ray vs oriented box (slab test). origin/direction are in box-local
+-- space, halfSize is the half extents. Returns entry/exit distance or nil.
+function ShipCameraController.rayOBB(origin, direction, halfSize)
+	if origin == nil or direction == nil or halfSize == nil then
+		return nil
+	end
+	local ox, oy, oz = finiteNumber(origin.X, 0), finiteNumber(origin.Y, 0), finiteNumber(origin.Z, 0)
+	local dx, dy, dz = finiteNumber(direction.X, 0), finiteNumber(direction.Y, 0), finiteNumber(direction.Z, 0)
+	local hx = math.abs(finiteNumber(halfSize.X, 0))
+	local hy = math.abs(finiteNumber(halfSize.Y, 0))
+	local hz = math.abs(finiteNumber(halfSize.Z, 0))
+	local tMin, tMax = 0, math.huge
+	tMin, tMax = obbSlab(ox, dx, hx, tMin, tMax)
+	if tMin == nil then
+		return nil
+	end
+	tMin, tMax = obbSlab(oy, dy, hy, tMin, tMax)
+	if tMin == nil then
+		return nil
+	end
+	tMin, tMax = obbSlab(oz, dz, hz, tMin, tMax)
+	if tMin == nil then
+		return nil
+	end
+	return tMin, tMax
+end
+
+-- Pure: decide whether a ship part box blocks the camera eye at `distance`
+-- along the target->camera ray. Returns the pull-in distance when the eye
+-- would sit inside the box or right behind it (within clearance); a box fully
+-- in front of a distant camera (foreground rigging) does not block.
+function ShipCameraController.resolveShipBoxBlock(tEntry, tExit, distance, clearance, margin, minDistance)
+	if tEntry == nil or tExit == nil then
+		return nil
+	end
+	tEntry = finiteNumber(tEntry, 0)
+	tExit = finiteNumber(tExit, 0)
+	distance = finiteNumber(distance, 0)
+	clearance = math.max(finiteNumber(clearance, DEFAULTS.ShipBlockClearance), 0)
+	margin = math.max(finiteNumber(margin, DEFAULTS.CollisionMargin), 0)
+	minDistance = math.max(finiteNumber(minDistance, DEFAULTS.MinCollisionDistance), 0)
+	if distance <= tEntry or distance >= tExit + clearance then
+		return nil
+	end
+	return math.max(minDistance, tEntry - margin)
+end
 
 -- Workspace containers/parts that must never obstruct the sailing camera.
 local CAMERA_EXCLUDE_NAMES = {
@@ -169,9 +349,7 @@ function ShipCameraController.new(ship, opts)
 	self.positionSharpness = camCfg.PositionSharpness or DEFAULTS.PositionSharpness
 	self.lookSharpness = camCfg.LookSharpness or DEFAULTS.LookSharpness
 	self.fovSharpness = camCfg.FOVSharpness or DEFAULTS.FOVSharpness
-	self.shakeAmplitude = camCfg.ShakeAmplitude or DEFAULTS.ShakeAmplitude
-	self.shakeDuration = DEFAULTS.ShakeDuration
-	self.reducedMotionScale = camCfg.ReducedMotionScale or DEFAULTS.ReducedMotionScale
+	self.shakeAmplitude = math.clamp(finiteNumber(camCfg.ShakeAmplitude, DEFAULTS.ShakeAmplitude), 0, DEFAULTS.MaxImpactAmplitude)
 	self.fovNearDistance = DEFAULTS.FovNearDistance
 
 	-- Orbit tuning (new ShipConfig.Camera fields guarded with defaults).
@@ -180,8 +358,26 @@ function ShipCameraController.new(ship, opts)
 	local defaultDist = camCfg.OrbitDefaultDistance or camCfg.DefaultDistance or camCfg.OrbitDistance or DEFAULTS.DefaultDistance
 	self.orbitTargetDistance = math.clamp(defaultDist, self.orbitMinDistance, self.orbitMaxDistance)
 	self.orbitDistance = self.orbitTargetDistance
-	self.minPitch = math.rad(camCfg.OrbitMinPitchDeg or camCfg.MinPitchDeg or DEFAULTS.MinPitchDeg)
-	self.maxPitch = math.rad(camCfg.OrbitMaxPitchDeg or camCfg.MaxPitchDeg or DEFAULTS.MaxPitchDeg)
+	local minPitchDeg = finiteNumber(
+		camCfg.OrbitMinPitchDeg or camCfg.MinPitchDeg or DEFAULTS.MinPitchDeg,
+		DEFAULTS.MinPitchDeg
+	)
+	-- Never allow a configured deep negative pitch (the sea ray ignores water,
+	-- so -55 deg would put the eye far below the surface).
+	minPitchDeg = math.clamp(minPitchDeg, MAX_PITCH_DOWN_DEG, 89)
+	local maxPitchDeg = math.clamp(
+		finiteNumber(camCfg.OrbitMaxPitchDeg or camCfg.MaxPitchDeg or DEFAULTS.MaxPitchDeg, DEFAULTS.MaxPitchDeg),
+		MAX_PITCH_DOWN_DEG,
+		89
+	)
+	if maxPitchDeg < minPitchDeg then
+		maxPitchDeg = minPitchDeg
+	end
+	self.minPitch = math.rad(minPitchDeg)
+	self.maxPitch = math.rad(maxPitchDeg)
+	self.seaLevelY = SEA_LEVEL_Y
+	self.seaClearance = DEFAULTS.SeaClearance
+	self.shipBlockClearance = DEFAULTS.ShipBlockClearance
 	self.orbitYaw = 0
 	self.orbitPitch = math.clamp(math.rad(camCfg.DefaultPitchDeg or DEFAULTS.DefaultPitchDeg), self.minPitch, self.maxPitch)
 	self.orbitSharpness = camCfg.OrbitSharpness or DEFAULTS.OrbitSharpness
@@ -217,8 +413,11 @@ function ShipCameraController.new(ship, opts)
 	self.currentFov = self.baseFOV
 	self.currentFocus = nil
 
-	self.shakeStart = -100
-	self.shakeStrength = 0
+	-- Event-driven impact impulse state (never a persistent ambient shake).
+	self.impactStrength = 0
+	self.impactKind = "generic"
+	self.impactDuration = IMPACT_KINDS.generic.duration
+	self.impactStart = -100
 
 	-- Orbit input state
 	self.mouseDragging = false
@@ -234,6 +433,7 @@ function ShipCameraController.new(ship, opts)
 	-- Cached obstruction query
 	self.rayParams = nil
 	self.filterList = {}
+	self.shipBoxes = {}
 	self.rayFilterAt = 0
 
 	self.lastQaAt = 0
@@ -719,9 +919,9 @@ function ShipCameraController:_refreshRayFilter(now)
 
 	local ship = self.ship
 	if ship ~= nil then
-		if ship.model ~= nil then
-			table.insert(list, ship.model)
-		end
+		-- Only the root part and seats are excluded from the terrain ray so the
+		-- orbiting camera never collides with the pivot it orbits around. The
+		-- rest of ExistingShip (masts/sails/hull) is tested analytically below.
 		if ship.root ~= nil then
 			table.insert(list, ship.root)
 		end
@@ -756,6 +956,71 @@ function ShipCameraController:_refreshRayFilter(now)
 		end
 	end
 	self.rayParams.FilterDescendantsInstances = list
+
+	-- Collect oriented boxes for ship geometry (masts, sails, hull, deckhouse,
+	-- collision proxies). Ship visual/collision parts are CanQuery=false, so a
+	-- Roblox raycast can never see them; we test their boxes directly. Thin
+	-- ropes/rigging and small fittings are skipped via the mid-size filter.
+	local boxes = self.shipBoxes
+	if boxes == nil then
+		boxes = {}
+		self.shipBoxes = boxes
+	end
+	table.clear(boxes)
+	local model = ship and ship.model
+	local root = self:_getRoot()
+	if model ~= nil and root ~= nil then
+		local seats = ship.seats
+		local okSeat, seatSet = pcall(function()
+			local set = {}
+			if seats ~= nil then
+				for _, seat in pairs(seats) do
+					if seat ~= nil then
+						set[seat] = true
+					end
+				end
+			end
+			return set
+		end)
+		if not okSeat or type(seatSet) ~= "table" then
+			seatSet = {}
+		end
+		local okDesc, descendants = pcall(function()
+			return model:GetDescendants()
+		end)
+		local rootCF = root.CFrame
+		if okDesc and type(descendants) == "table" then
+			for _, part in ipairs(descendants) do
+				if part ~= root and part ~= character and seatSet[part] ~= true and part:IsA("BasePart") then
+					local okSize, size = pcall(function()
+						return part.Size
+					end)
+					local okCF, cf = pcall(function()
+						return part.CFrame
+					end)
+					if okSize and okCF and typeof(size) == "Vector3" and cf ~= nil then
+						local x, y, z = size.X, size.Y, size.Z
+						local maxDim = math.max(x, y, z)
+						local minDim = math.min(x, y, z)
+						local midDim = x + y + z - maxDim - minDim
+						if maxDim >= 4 and midDim >= 0.5 then
+							-- Root-relative box transform so the boxes follow the
+							-- moving ship between 1 Hz refreshes.
+							local okInv, inv = pcall(function()
+								return cf:Inverse() * rootCF
+							end)
+							if okInv and inv ~= nil then
+								boxes[#boxes + 1] = {
+									inv = inv,
+									half = Vector3.new(x * 0.5, y * 0.5, z * 0.5),
+								}
+							end
+						end
+					end
+				end
+			end
+		end
+	end
 end
 
 -- QA state ---------------------------------------------------------------------
@@ -782,6 +1047,8 @@ function ShipCameraController:_publishQa(force)
 	gui:SetAttribute("ShipCameraDragging", self.mouseDragging == true or self.activeTouch ~= nil)
 	gui:SetAttribute("ShipCameraMouseLocked", self.mouseLocked == true)
 	gui:SetAttribute("ShipCameraColliding", self.cameraObstructed == true)
+	gui:SetAttribute("ShipCameraImpact", self.impactStrength)
+	gui:SetAttribute("ShipCameraImpactKind", self.impactKind)
 end
 
 function ShipCameraController:getOrbitState()
@@ -799,6 +1066,8 @@ function ShipCameraController:getOrbitState()
 		obstructed = self.cameraObstructed == true,
 		dragging = self.mouseDragging == true or self.activeTouch ~= nil,
 		mouseLocked = self.mouseLocked == true,
+		impactStrength = self.impactStrength,
+		impactKind = self.impactKind,
 	}
 end
 
@@ -856,35 +1125,107 @@ function ShipCameraController:_update(dt)
 		self:_updateOrbitInput(dt)
 		self:_refreshRayFilter(now)
 
-		-- Orbit direction relative to flattened ship heading.
-		local behind = -flatFwd
-		local yawed = rotateAroundY(behind, self.orbitYaw)
-		local cp = math.cos(self.orbitPitch)
-		local sp = math.sin(self.orbitPitch)
-		local dirToCam = Vector3.new(yawed.X * cp, sp, yawed.Z * cp)
-
 		-- Exponential zoom-distance damping.
 		local zoomAlpha = 1 - math.exp(-self.orbitSharpness * dt)
 		self.orbitDistance = self.orbitDistance + (self.orbitTargetDistance - self.orbitDistance) * zoomAlpha
 		local dist = math.clamp(self.orbitDistance, self.orbitMinDistance, self.orbitMaxDistance)
 
+		-- Orbit direction relative to flattened ship heading, with a dynamic
+		-- pitch floor so the eye never drops below the sea surface (the
+		-- terrain ray ignores water).
+		local behind = -flatFwd
+		local seaFloorY = self.seaLevelY + self.seaClearance
+		local pitch = ShipCameraController.clampPitchAboveSea(
+			self.orbitPitch,
+			lookTarget.Y,
+			dist,
+			self.seaLevelY,
+			self.seaClearance
+		)
+		if pitch > self.orbitPitch then
+			self.orbitPitch = math.min(pitch, self.maxPitch)
+		end
+		pitch = math.min(self.orbitPitch, self.maxPitch)
+		local yawed = rotateAroundY(behind, self.orbitYaw)
+		local cp = math.cos(pitch)
+		local sp = math.sin(pitch)
+		local dirToCam = Vector3.new(yawed.X * cp, sp, yawed.Z * cp)
+
 		-- Pull the camera in when terrain / cave geometry blocks it.
 		local resolvedDist = dist
+		local obstructed = false
 		local rayParams = self.rayParams
 		if rayParams ~= nil and dist > 0.05 then
 			local hit = Workspace:Raycast(lookTarget, dirToCam * dist, rayParams)
 			if hit ~= nil then
-				self.cameraObstructed = true
+				obstructed = true
 				local pull = math.max(self.minCollisionDistance, hit.Distance - self.collisionMargin)
 				resolvedDist = math.min(dist, pull)
-			else
-				self.cameraObstructed = false
 			end
-		else
-			self.cameraObstructed = false
+		end
+
+		-- Ship geometry obstruction (masts/sails/hull). Parts are
+		-- CanQuery=false, so test their oriented boxes analytically. A box
+		-- only blocks when the eye would sit inside it or right behind it;
+		-- distant foreground rigging does not pin the chase view.
+		local shipBoxes = self.shipBoxes
+		if shipBoxes ~= nil and #shipBoxes > 0 and resolvedDist > 0.05 then
+			local bestPull = nil
+			local okRootInv, rootInv = pcall(function()
+				return rootCF:Inverse()
+			end)
+			if okRootInv and rootInv ~= nil then
+				local localLook = rootInv * lookTarget
+				local localDir = rootInv:VectorToObjectSpace(dirToCam)
+				for i = 1, #shipBoxes do
+					local box = shipBoxes[i]
+					local originLocal = box.inv:PointToObjectSpace(localLook)
+					local dirLocal = box.inv:VectorToObjectSpace(localDir)
+					local tEntry, tExit = ShipCameraController.rayOBB(originLocal, dirLocal, box.half)
+					if tEntry ~= nil then
+						local pull = ShipCameraController.resolveShipBoxBlock(
+							tEntry,
+							tExit,
+							resolvedDist,
+							self.shipBlockClearance,
+							self.collisionMargin,
+							self.minCollisionDistance
+						)
+						if pull ~= nil and pull < resolvedDist and (bestPull == nil or pull < bestPull) then
+							bestPull = pull
+						end
+					end
+				end
+			end
+			if bestPull ~= nil then
+				resolvedDist = bestPull
+				obstructed = true
+			end
+		end
+		self.cameraObstructed = obstructed
+
+		-- Re-clamp pitch for the resolved (possibly shorter) distance.
+		local finalPitch = ShipCameraController.clampPitchAboveSea(
+			self.orbitPitch,
+			lookTarget.Y,
+			resolvedDist,
+			self.seaLevelY,
+			self.seaClearance
+		)
+		if finalPitch > self.orbitPitch then
+			self.orbitPitch = math.min(finalPitch, self.maxPitch)
+		end
+		finalPitch = math.min(self.orbitPitch, self.maxPitch)
+		if finalPitch ~= pitch then
+			cp = math.cos(finalPitch)
+			sp = math.sin(finalPitch)
+			dirToCam = Vector3.new(yawed.X * cp, sp, yawed.Z * cp)
 		end
 
 		desiredPos = lookTarget + dirToCam * resolvedDist
+		if desiredPos.Y < seaFloorY then
+			desiredPos = Vector3.new(desiredPos.X, seaFloorY, desiredPos.Z)
+		end
 		posSharpness = if self.cameraObstructed then self.collisionSharpness else self.orbitSharpness
 		lookSharpness = self.orbitLookSharpness
 	else
@@ -918,21 +1259,22 @@ function ShipCameraController:_update(dt)
 	local fovAlpha = 1 - math.exp(-self.fovSharpness * dt)
 	self.currentFov = self.currentFov + (targetFov - self.currentFov) * fovAlpha
 
-	-- Bounded decaying shake.
+	-- Event-driven, bounded, fast-decaying impact impulse (zero under reduced motion).
 	local shakeOffset = Vector3.zero
-	local elapsed = now - self.shakeStart
-	if self.shakeStrength > 0 and elapsed >= 0 and elapsed < self.shakeDuration then
-		local decay = 1 - (elapsed / self.shakeDuration)
-		local strength = math.clamp(self.shakeStrength, 0, 1)
-		local scale = if self:_isReducedMotion() then self.reducedMotionScale else 1
-		local amp = math.min(self.shakeAmplitude * strength * decay * scale, 1.5)
-		shakeOffset = Vector3.new(
-			math.sin(now * 57.0) * amp,
-			math.cos(now * 49.0) * amp * 0.75,
-			math.sin(now * 63.0 + 1.3) * amp * 0.5
-		)
-	elseif elapsed >= self.shakeDuration then
-		self.shakeStrength = 0
+	if self.impactStrength > 0 then
+		local elapsed = now - self.impactStart
+		if elapsed >= self.impactDuration then
+			self.impactStrength = 0
+		else
+			local sample = ShipCameraController.evaluateImpact(
+				self.impactStrength,
+				self.impactKind,
+				elapsed,
+				self.shakeAmplitude,
+				self:_isReducedMotion()
+			)
+			shakeOffset = Vector3.new(sample.X, sample.Y, sample.Z)
+		end
 	end
 
 	local eye = self.currentPos + shakeOffset
@@ -1022,7 +1364,7 @@ function ShipCameraController:start()
 	end
 	self.started = true
 	self.initialized = false
-	self.shakeStrength = 0
+	self.impactStrength = 0
 	self.cameraMode = "ship"
 	self.shipCameraActive = true
 	self:_captureCameraBaseline()
@@ -1051,7 +1393,7 @@ function ShipCameraController:stop()
 	end)
 	self:_disconnectInput()
 	self:_releaseAllInput()
-	self.shakeStrength = 0
+	self.impactStrength = 0
 	self:_publishQa(true)
 end
 
@@ -1061,18 +1403,58 @@ function ShipCameraController:destroy()
 	self.ship = nil
 end
 
-function ShipCameraController:onImpact(strength)
-	local s = tonumber(strength) or 0
+-- Event-driven impact impulse. `strength` is normalized 0..1 (values above 1
+-- clamp; NaN/non-numbers are ignored). `kind` selects the profile
+-- ("bow" | "hull" | "side" | "generic"). Returns the applied strength (0 when
+-- ignored or when reduced motion is enabled: impulse is exactly zero).
+function ShipCameraController:applyImpact(strength, kind)
+	if self:_isReducedMotion() then
+		self.impactStrength = 0
+		return 0
+	end
+	local s = finiteNumber(strength, 0)
 	if s <= 0 then
-		return
+		return 0
 	end
-	s = math.clamp(s, 0, 1)
+	s = math.clamp(s, 0, DEFAULTS.MaxImpactStrength)
 	local now = os.clock()
-	local remaining = self.shakeStrength * math.max(0, 1 - (now - self.shakeStart) / self.shakeDuration)
-	if s >= remaining or now - self.shakeStart >= self.shakeDuration then
-		self.shakeStrength = math.min(s, 1)
-		self.shakeStart = now
+	local remaining = 0
+	if self.impactStrength > 0 then
+		local elapsed = now - self.impactStart
+		if elapsed >= 0 and elapsed < self.impactDuration then
+			local remainT = 1 - elapsed / self.impactDuration
+			remaining = self.impactStrength * remainT * remainT
+		else
+			self.impactStrength = 0
+		end
 	end
+	if self.impactStrength <= 0 or s >= remaining then
+		local resolved = ShipCameraController.resolveImpactKind(kind)
+		self.impactStrength = s
+		self.impactKind = resolved
+		self.impactDuration = (IMPACT_KINDS[resolved] or IMPACT_KINDS.generic).duration
+		self.impactStart = now
+	end
+	return self.impactStrength
+end
+
+-- Legacy alias kept for existing call sites (intro states etc.).
+function ShipCameraController:onImpact(strength)
+	return self:applyImpact(strength, "generic")
+end
+
+function ShipCameraController:getImpactState()
+	local now = os.clock()
+	local elapsed = math.max(0, now - self.impactStart)
+	local active = self.impactStrength > 0 and elapsed < self.impactDuration and not self:_isReducedMotion()
+	return {
+		strength = if active then self.impactStrength else 0,
+		kind = self.impactKind,
+		elapsed = elapsed,
+		duration = self.impactDuration,
+		active = active,
+		reducedMotion = self:_isReducedMotion(),
+	}
 end
 
 function ShipCameraController:setState(state)
@@ -1082,11 +1464,11 @@ function ShipCameraController:setState(state)
 	local previous = self.state
 	self.state = state
 	if state == "BowEntersWaterfall" and previous ~= state then
-		self:onImpact(0.5)
+		self:applyImpact(0.5, "bow")
 	elseif state == "SternClearsWaterfall" then
 		self.afterSternClear = true
 		if previous ~= state then
-			self:onImpact(0.6)
+			self:applyImpact(0.6, "hull")
 		end
 	elseif state == "WorldReveal" or state == "NormalSailing" then
 		self.afterSternClear = true

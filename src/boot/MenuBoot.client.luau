@@ -65,7 +65,10 @@ local function detectArrivalMode(): string?
 end
 
 local arrivalMode = detectArrivalMode()
-local variant = if arrivalMode ~= nil then "blue" else "menu"
+-- User request: every loading screen (including title placement) uses the
+-- blue background-only variant with the HUD elements, never the parchment map
+-- close-up artwork.
+local variant = "blue"
 local routeText: string? = nil
 if arrivalMode == "Game" then
 	routeText = "PREPARING THE VOYAGE"
