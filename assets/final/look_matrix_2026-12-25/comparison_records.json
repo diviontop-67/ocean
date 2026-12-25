@@ -1,0 +1,746 @@
+{
+  "FullStorm_NorthAtlanticV6": {
+    "CameraCFrame": {
+      "LookVector": {
+        "Y": -0.23819957673549652,
+        "X": 0.6529931426048279,
+        "Z": -0.7189303636550903
+      },
+      "UpVector": {
+        "Y": 0.9712162017822266,
+        "X": 0.16015249490737915,
+        "Z": -0.17632418870925903
+      },
+      "Position": {
+        "Y": 24.59098243713379,
+        "X": -279.65625,
+        "Z": 89.4343032836914
+      }
+    },
+    "TemplateFallback": false,
+    "Lighting": {
+      "ClockTime": 16.200000762939453,
+      "GlobalShadows": true,
+      "ExposureCompensation": -0.10000000149011612,
+      "Brightness": 1.75,
+      "EnvironmentDiffuseScale": 0.2199999988079071,
+      "EnvironmentSpecularScale": 0.46000000834465027
+    },
+    "OceanFaceCount": 1550,
+    "TimestampUtc": "2026-12-25T03:19:35Z",
+    "TemplateApplied": "NorthAtlanticV6",
+    "LookId": "NorthAtlanticV6",
+    "GridCells": 28,
+    "ViewportSize": {
+      "Y": 406,
+      "X": 1274
+    },
+    "WaveStateVersion": 1,
+    "GlobalWind": {
+      "Y": 0,
+      "X": 42.98937225341797,
+      "Z": -19.540624618530273
+    },
+    "PoolDebug": {
+      "ActiveStageProfile": "FullStorm",
+      "OceanLookActive": "NorthAtlanticV6"
+    },
+    "QualityTier": "high",
+    "WavePreset": "stormy",
+    "LightingPreset": "storm",
+    "TemplateMaps": {
+      "Color": "rbxassetid://103460126307086",
+      "Metalness": "",
+      "Normal": "rbxassetid://118584742704503",
+      "Roughness": "rbxassetid://99490818682928"
+    },
+    "TemplateRequested": "NorthAtlanticV6",
+    "TemplateMissing": false,
+    "SeaState": "Huge",
+    "Stage": "FullStorm",
+    "Schema": "tempest_tide.ocean_look_comparison.v1",
+    "ServerTime": 1798168775.469324
+  },
+  "FullStorm_AbyssalGlass": {
+    "CameraCFrame": {
+      "LookVector": {
+        "Y": -0.24153080582618713,
+        "X": -0.07989755272865295,
+        "Z": 0.9670982956886292
+      },
+      "UpVector": {
+        "Y": 0.9703931212425232,
+        "X": -0.019886499270796776,
+        "Z": 0.24071075022220612
+      },
+      "Position": {
+        "Y": 29.879322052001953,
+        "X": -223.92185974121094,
+        "Z": -19.36324119567871
+      }
+    },
+    "TemplateFallback": false,
+    "Lighting": {
+      "ClockTime": 16.200000762939453,
+      "GlobalShadows": true,
+      "ExposureCompensation": -0.10000000149011612,
+      "Brightness": 1.75,
+      "EnvironmentDiffuseScale": 0.2199999988079071,
+      "EnvironmentSpecularScale": 0.46000000834465027
+    },
+    "OceanFaceCount": 1552,
+    "TimestampUtc": "2026-12-25T03:19:42Z",
+    "TemplateApplied": "AbyssalGlass",
+    "LookId": "AbyssalGlass",
+    "GridCells": 28,
+    "ViewportSize": {
+      "Y": 406,
+      "X": 1274
+    },
+    "WaveStateVersion": 1,
+    "GlobalWind": {
+      "Y": 0,
+      "X": 39.72682189941406,
+      "Z": -18.057645797729492
+    },
+    "PoolDebug": {
+      "ActiveStageProfile": "FullStorm",
+      "OceanLookActive": "AbyssalGlass"
+    },
+    "QualityTier": "high",
+    "WavePreset": "stormy",
+    "LightingPreset": "storm",
+    "TemplateMaps": {
+      "Color": "rbxassetid://138364821820287",
+      "Metalness": "",
+      "Normal": "rbxassetid://75122607752023",
+      "Roughness": "rbxassetid://84200227392951"
+    },
+    "TemplateRequested": "AbyssalGlass",
+    "TemplateMissing": false,
+    "SeaState": "Huge",
+    "Stage": "FullStorm",
+    "Schema": "tempest_tide.ocean_look_comparison.v1",
+    "ServerTime": 1798168782.652085
+  },
+  "FullStorm_WindCombedSteel": {
+    "CameraCFrame": {
+      "LookVector": {
+        "Y": -0.24205616116523743,
+        "X": -0.8785197734832764,
+        "Z": 0.41183963418006897
+      },
+      "UpVector": {
+        "Y": 0.9702622890472412,
+        "X": -0.21916870772838593,
+        "Z": 0.10274368524551392
+      },
+      "Position": {
+        "Y": 19.178972244262695,
+        "X": -172.61582946777344,
+        "Z": 21.325719833374023
+      }
+    },
+    "TemplateFallback": false,
+    "Lighting": {
+      "ClockTime": 16.200000762939453,
+      "GlobalShadows": true,
+      "ExposureCompensation": -0.10000000149011612,
+      "Brightness": 1.75,
+      "EnvironmentDiffuseScale": 0.2199999988079071,
+      "EnvironmentSpecularScale": 0.46000000834465027
+    },
+    "OceanFaceCount": 1552,
+    "TimestampUtc": "2026-12-25T03:19:49Z",
+    "TemplateApplied": "WindCombedSteel",
+    "LookId": "WindCombedSteel",
+    "GridCells": 28,
+    "ViewportSize": {
+      "Y": 406,
+      "X": 1274
+    },
+    "WaveStateVersion": 1,
+    "GlobalWind": {
+      "Y": 0,
+      "X": 42.79973220825195,
+      "Z": -19.454423904418945
+    },
+    "PoolDebug": {
+      "ActiveStageProfile": "FullStorm",
+      "OceanLookActive": "WindCombedSteel"
+    },
+    "QualityTier": "high",
+    "WavePreset": "stormy",
+    "LightingPreset": "storm",
+    "TemplateMaps": {
+      "Color": "rbxassetid://84414282665911",
+      "Metalness": "",
+      "Normal": "rbxassetid://108774385257248",
+      "Roughness": "rbxassetid://114759324122904"
+    },
+    "TemplateRequested": "WindCombedSteel",
+    "TemplateMissing": false,
+    "SeaState": "Huge",
+    "Stage": "FullStorm",
+    "Schema": "tempest_tide.ocean_look_comparison.v1",
+    "ServerTime": 1798168789.997631
+  },
+  "Lull_NorthAtlanticV6": {
+    "CameraCFrame": {
+      "LookVector": {
+        "Y": -0.24224278330802917,
+        "X": -0.9699841141700745,
+        "Z": 0.02119413949549198
+      },
+      "UpVector": {
+        "Y": 0.9702157378196716,
+        "X": -0.24218499660491943,
+        "Z": 0.005291739013046026
+      },
+      "Position": {
+        "Y": 26.213682174682617,
+        "X": -176.742431640625,
+        "Z": 49.947998046875
+      }
+    },
+    "TemplateFallback": false,
+    "Lighting": {
+      "ClockTime": 14,
+      "GlobalShadows": true,
+      "ExposureCompensation": 0,
+      "Brightness": 2.1500000953674316,
+      "EnvironmentDiffuseScale": 0.47999998927116394,
+      "EnvironmentSpecularScale": 0.6200000047683716
+    },
+    "OceanFaceCount": 1552,
+    "TimestampUtc": "2026-12-25T03:20:04Z",
+    "TemplateApplied": "NorthAtlanticV6",
+    "LookId": "NorthAtlanticV6",
+    "GridCells": 28,
+    "ViewportSize": {
+      "Y": 406,
+      "X": 1274
+    },
+    "WaveStateVersion": 2,
+    "GlobalWind": {
+      "Y": 0,
+      "X": 17.06704330444336,
+      "Z": -7.757747650146484
+    },
+    "PoolDebug": {
+      "ActiveStageProfile": "Lull",
+      "OceanLookActive": "NorthAtlanticV6"
+    },
+    "QualityTier": "high",
+    "WavePreset": "stormy",
+    "LightingPreset": "calm",
+    "TemplateMaps": {
+      "Color": "rbxassetid://103460126307086",
+      "Metalness": "",
+      "Normal": "rbxassetid://118584742704503",
+      "Roughness": "rbxassetid://99490818682928"
+    },
+    "TemplateRequested": "NorthAtlanticV6",
+    "TemplateMissing": false,
+    "SeaState": "Rough",
+    "Stage": "Lull",
+    "Schema": "tempest_tide.ocean_look_comparison.v1",
+    "ServerTime": 1798168804.116887
+  },
+  "Lull_AbyssalGlass": {
+    "CameraCFrame": {
+      "LookVector": {
+        "Y": -0.24212242662906647,
+        "X": -0.9690317511558533,
+        "Z": -0.04852031171321869
+      },
+      "UpVector": {
+        "Y": 0.9702457189559937,
+        "X": -0.24181947112083435,
+        "Z": -0.012108123861253262
+      },
+      "Position": {
+        "Y": 26.670074462890625,
+        "X": -177.04823303222656,
+        "Z": 54.66815185546875
+      }
+    },
+    "TemplateFallback": false,
+    "Lighting": {
+      "ClockTime": 14,
+      "GlobalShadows": true,
+      "ExposureCompensation": 0,
+      "Brightness": 2.1500000953674316,
+      "EnvironmentDiffuseScale": 0.47999998927116394,
+      "EnvironmentSpecularScale": 0.6200000047683716
+    },
+    "OceanFaceCount": 1552,
+    "TimestampUtc": "2026-12-25T03:20:11Z",
+    "TemplateApplied": "AbyssalGlass",
+    "LookId": "AbyssalGlass",
+    "GridCells": 28,
+    "ViewportSize": {
+      "Y": 406,
+      "X": 1274
+    },
+    "WaveStateVersion": 2,
+    "GlobalWind": {
+      "Y": 0,
+      "X": 16.568214416503906,
+      "Z": -7.531006813049316
+    },
+    "PoolDebug": {
+      "ActiveStageProfile": "Lull",
+      "OceanLookActive": "AbyssalGlass"
+    },
+    "QualityTier": "high",
+    "WavePreset": "stormy",
+    "LightingPreset": "calm",
+    "TemplateMaps": {
+      "Color": "rbxassetid://138364821820287",
+      "Metalness": "",
+      "Normal": "rbxassetid://75122607752023",
+      "Roughness": "rbxassetid://84200227392951"
+    },
+    "TemplateRequested": "AbyssalGlass",
+    "TemplateMissing": false,
+    "SeaState": "Rough",
+    "Stage": "Lull",
+    "Schema": "tempest_tide.ocean_look_comparison.v1",
+    "ServerTime": 1798168811.789781
+  },
+  "Lull_WindCombedSteel": {
+    "CameraCFrame": {
+      "LookVector": {
+        "Y": -0.2405242770910263,
+        "X": -0.9673935770988464,
+        "Z": -0.0793587937951088
+      },
+      "UpVector": {
+        "Y": 0.970643162727356,
+        "X": -0.23971903324127197,
+        "Z": -0.01966501772403717
+      },
+      "Position": {
+        "Y": 26.501039505004883,
+        "X": -177.36990356445312,
+        "Z": 56.60932922363281
+      }
+    },
+    "TemplateFallback": false,
+    "Lighting": {
+      "ClockTime": 14,
+      "GlobalShadows": true,
+      "ExposureCompensation": 0,
+      "Brightness": 2.1500000953674316,
+      "EnvironmentDiffuseScale": 0.47999998927116394,
+      "EnvironmentSpecularScale": 0.6200000047683716
+    },
+    "OceanFaceCount": 1552,
+    "TimestampUtc": "2026-12-25T03:20:19Z",
+    "TemplateApplied": "WindCombedSteel",
+    "LookId": "WindCombedSteel",
+    "GridCells": 28,
+    "ViewportSize": {
+      "Y": 406,
+      "X": 1274
+    },
+    "WaveStateVersion": 2,
+    "GlobalWind": {
+      "Y": 0,
+      "X": 17.76149559020996,
+      "Z": -8.073408126831055
+    },
+    "PoolDebug": {
+      "ActiveStageProfile": "Lull",
+      "OceanLookActive": "WindCombedSteel"
+    },
+    "QualityTier": "high",
+    "WavePreset": "stormy",
+    "LightingPreset": "calm",
+    "TemplateMaps": {
+      "Color": "rbxassetid://84414282665911",
+      "Metalness": "",
+      "Normal": "rbxassetid://108774385257248",
+      "Roughness": "rbxassetid://114759324122904"
+    },
+    "TemplateRequested": "WindCombedSteel",
+    "TemplateMissing": false,
+    "SeaState": "Rough",
+    "Stage": "Lull",
+    "Schema": "tempest_tide.ocean_look_comparison.v1",
+    "ServerTime": 1798168819.790645
+  },
+  "Squall_NorthAtlanticV6": {
+    "CameraCFrame": {
+      "LookVector": {
+        "Y": -0.24913078546524048,
+        "X": 0.6634465456008911,
+        "Z": 0.7055299878120422
+      },
+      "UpVector": {
+        "Y": 0.9684699177742004,
+        "X": 0.17066608369350433,
+        "Z": 0.1814917027950287
+      },
+      "Position": {
+        "Y": 14.719813346862793,
+        "X": -288.8706970214844,
+        "Z": 18.329200744628906
+      }
+    },
+    "TemplateFallback": false,
+    "Lighting": {
+      "ClockTime": 16.200000762939453,
+      "GlobalShadows": true,
+      "ExposureCompensation": -0.10000000149011612,
+      "Brightness": 1.75,
+      "EnvironmentDiffuseScale": 0.2199999988079071,
+      "EnvironmentSpecularScale": 0.46000000834465027
+    },
+    "OceanFaceCount": 1545,
+    "TimestampUtc": "2026-12-25T03:20:34Z",
+    "TemplateApplied": "NorthAtlanticV6",
+    "LookId": "NorthAtlanticV6",
+    "GridCells": 28,
+    "ViewportSize": {
+      "Y": 406,
+      "X": 1274
+    },
+    "WaveStateVersion": 3,
+    "GlobalWind": {
+      "Y": 0,
+      "X": 64.93537139892578,
+      "Z": -29.51607894897461
+    },
+    "PoolDebug": {
+      "ActiveStageProfile": "Squall",
+      "OceanLookActive": "NorthAtlanticV6"
+    },
+    "QualityTier": "high",
+    "WavePreset": "stormy",
+    "LightingPreset": "storm",
+    "TemplateMaps": {
+      "Color": "rbxassetid://103460126307086",
+      "Metalness": "",
+      "Normal": "rbxassetid://118584742704503",
+      "Roughness": "rbxassetid://99490818682928"
+    },
+    "TemplateRequested": "NorthAtlanticV6",
+    "TemplateMissing": false,
+    "SeaState": "VeryHuge",
+    "Stage": "Squall",
+    "Schema": "tempest_tide.ocean_look_comparison.v1",
+    "ServerTime": 1798168834.161449
+  },
+  "Squall_AbyssalGlass": {
+    "CameraCFrame": {
+      "LookVector": {
+        "Y": -0.25820764899253845,
+        "X": 0.547367513179779,
+        "Z": 0.7960638999938965
+      },
+      "UpVector": {
+        "Y": 0.9660894870758057,
+        "X": 0.146295428276062,
+        "Z": 0.21276475489139557
+      },
+      "Position": {
+        "Y": 37.19248962402344,
+        "X": -276.6669006347656,
+        "Z": 4.879646301269531
+      }
+    },
+    "TemplateFallback": false,
+    "Lighting": {
+      "ClockTime": 16.200000762939453,
+      "GlobalShadows": true,
+      "ExposureCompensation": -0.10000000149011612,
+      "Brightness": 1.7504568099975586,
+      "EnvironmentDiffuseScale": 0.2199999988079071,
+      "EnvironmentSpecularScale": 0.46000000834465027
+    },
+    "OceanFaceCount": 1545,
+    "TimestampUtc": "2026-12-25T03:20:41Z",
+    "TemplateApplied": "AbyssalGlass",
+    "LookId": "AbyssalGlass",
+    "GridCells": 28,
+    "ViewportSize": {
+      "Y": 406,
+      "X": 1274
+    },
+    "WaveStateVersion": 3,
+    "GlobalWind": {
+      "Y": 0,
+      "X": 58.68162536621094,
+      "Z": -26.6734676361084
+    },
+    "PoolDebug": {
+      "ActiveStageProfile": "Squall",
+      "OceanLookActive": "AbyssalGlass"
+    },
+    "QualityTier": "high",
+    "WavePreset": "stormy",
+    "LightingPreset": "storm",
+    "TemplateMaps": {
+      "Color": "rbxassetid://138364821820287",
+      "Metalness": "",
+      "Normal": "rbxassetid://75122607752023",
+      "Roughness": "rbxassetid://84200227392951"
+    },
+    "TemplateRequested": "AbyssalGlass",
+    "TemplateMissing": false,
+    "SeaState": "VeryHuge",
+    "Stage": "Squall",
+    "Schema": "tempest_tide.ocean_look_comparison.v1",
+    "ServerTime": 1798168841.340061
+  },
+  "Squall_WindCombedSteel": {
+    "CameraCFrame": {
+      "LookVector": {
+        "Y": -0.25072020292282104,
+        "X": -0.514877200126648,
+        "Z": 0.8197808861732483
+      },
+      "UpVector": {
+        "Y": 0.9680594205856323,
+        "X": -0.13334934413433075,
+        "Z": 0.21231712400913239
+      },
+      "Position": {
+        "Y": 11.268973350524902,
+        "X": -211.77198791503906,
+        "Z": 2.4655158519744873
+      }
+    },
+    "TemplateFallback": false,
+    "Lighting": {
+      "ClockTime": 16.200000762939453,
+      "GlobalShadows": true,
+      "ExposureCompensation": -0.10000000149011612,
+      "Brightness": 1.75,
+      "EnvironmentDiffuseScale": 0.2199999988079071,
+      "EnvironmentSpecularScale": 0.46000000834465027
+    },
+    "OceanFaceCount": 1552,
+    "TimestampUtc": "2026-12-25T03:20:48Z",
+    "TemplateApplied": "WindCombedSteel",
+    "LookId": "WindCombedSteel",
+    "GridCells": 28,
+    "ViewportSize": {
+      "Y": 406,
+      "X": 1274
+    },
+    "WaveStateVersion": 3,
+    "GlobalWind": {
+      "Y": 0,
+      "X": 60.15545654296875,
+      "Z": -27.34339141845703
+    },
+    "PoolDebug": {
+      "ActiveStageProfile": "Squall",
+      "OceanLookActive": "WindCombedSteel"
+    },
+    "QualityTier": "high",
+    "WavePreset": "stormy",
+    "LightingPreset": "storm",
+    "TemplateMaps": {
+      "Color": "rbxassetid://84414282665911",
+      "Metalness": "",
+      "Normal": "rbxassetid://108774385257248",
+      "Roughness": "rbxassetid://114759324122904"
+    },
+    "TemplateRequested": "WindCombedSteel",
+    "TemplateMissing": false,
+    "SeaState": "VeryHuge",
+    "Stage": "Squall",
+    "Schema": "tempest_tide.ocean_look_comparison.v1",
+    "ServerTime": 1798168848.584455
+  },
+  "EyeRelief_NorthAtlanticV6": {
+    "CameraCFrame": {
+      "LookVector": {
+        "Y": -0.252068430185318,
+        "X": 0.8420771360397339,
+        "Z": 0.47683098912239075
+      },
+      "UpVector": {
+        "Y": 0.9677095413208008,
+        "X": 0.21934378147125244,
+        "Z": 0.12420467287302017
+      },
+      "Position": {
+        "Y": 23.472267150878906,
+        "X": -300.97723388671875,
+        "Z": 18.062416076660156
+      }
+    },
+    "TemplateFallback": false,
+    "Lighting": {
+      "ClockTime": 15.199999809265137,
+      "GlobalShadows": true,
+      "ExposureCompensation": -0.019999999552965164,
+      "Brightness": 1.7999999523162842,
+      "EnvironmentDiffuseScale": 0.30000001192092896,
+      "EnvironmentSpecularScale": 0.36000001430511475
+    },
+    "OceanFaceCount": 1545,
+    "TimestampUtc": "2026-12-25T03:21:03Z",
+    "TemplateApplied": "NorthAtlanticV6",
+    "LookId": "NorthAtlanticV6",
+    "GridCells": 28,
+    "ViewportSize": {
+      "Y": 406,
+      "X": 1274
+    },
+    "WaveStateVersion": 4,
+    "GlobalWind": {
+      "Y": 0,
+      "X": 21.627727508544922,
+      "Z": -9.830785751342773
+    },
+    "PoolDebug": {
+      "ActiveStageProfile": "EyeRelief",
+      "OceanLookActive": "NorthAtlanticV6"
+    },
+    "QualityTier": "high",
+    "WavePreset": "stormy",
+    "LightingPreset": "overcast",
+    "TemplateMaps": {
+      "Color": "rbxassetid://103460126307086",
+      "Metalness": "",
+      "Normal": "rbxassetid://118584742704503",
+      "Roughness": "rbxassetid://99490818682928"
+    },
+    "TemplateRequested": "NorthAtlanticV6",
+    "TemplateMissing": false,
+    "SeaState": "VeryRough",
+    "Stage": "EyeRelief",
+    "Schema": "tempest_tide.ocean_look_comparison.v1",
+    "ServerTime": 1798168863.070688
+  },
+  "EyeRelief_AbyssalGlass": {
+    "CameraCFrame": {
+      "LookVector": {
+        "Y": -0.25237998366355896,
+        "X": 0.20423564314842224,
+        "Z": -0.9458287954330444
+      },
+      "UpVector": {
+        "Y": 0.9676281809806824,
+        "X": 0.053269416093826294,
+        "Z": -0.2466941922903061
+      },
+      "Position": {
+        "Y": 28.977954864501953,
+        "X": -257.507568359375,
+        "Z": 108.13236236572266
+      }
+    },
+    "TemplateFallback": false,
+    "Lighting": {
+      "ClockTime": 15.199999809265137,
+      "GlobalShadows": true,
+      "ExposureCompensation": -0.019999999552965164,
+      "Brightness": 1.7999999523162842,
+      "EnvironmentDiffuseScale": 0.30000001192092896,
+      "EnvironmentSpecularScale": 0.36000001430511475
+    },
+    "OceanFaceCount": 1545,
+    "TimestampUtc": "2026-12-25T03:21:10Z",
+    "TemplateApplied": "AbyssalGlass",
+    "LookId": "AbyssalGlass",
+    "GridCells": 28,
+    "ViewportSize": {
+      "Y": 406,
+      "X": 1274
+    },
+    "WaveStateVersion": 4,
+    "GlobalWind": {
+      "Y": 0,
+      "X": 22.183732986450195,
+      "Z": -10.083515167236328
+    },
+    "PoolDebug": {
+      "ActiveStageProfile": "EyeRelief",
+      "OceanLookActive": "AbyssalGlass"
+    },
+    "QualityTier": "high",
+    "WavePreset": "stormy",
+    "LightingPreset": "overcast",
+    "TemplateMaps": {
+      "Color": "rbxassetid://138364821820287",
+      "Metalness": "",
+      "Normal": "rbxassetid://75122607752023",
+      "Roughness": "rbxassetid://84200227392951"
+    },
+    "TemplateRequested": "AbyssalGlass",
+    "TemplateMissing": false,
+    "SeaState": "VeryRough",
+    "Stage": "EyeRelief",
+    "Schema": "tempest_tide.ocean_look_comparison.v1",
+    "ServerTime": 1798168870.252981
+  },
+  "EyeRelief_WindCombedSteel": {
+    "CameraCFrame": {
+      "LookVector": {
+        "Y": -0.2506301999092102,
+        "X": 0.960678219795227,
+        "Z": 0.11950711905956268
+      },
+      "UpVector": {
+        "Y": 0.9680829644203186,
+        "X": 0.2487131804227829,
+        "Z": 0.03093959577381611
+      },
+      "Position": {
+        "Y": 27.425458908081055,
+        "X": -306.6083679199219,
+        "Z": 38.383575439453125
+      }
+    },
+    "TemplateFallback": false,
+    "Lighting": {
+      "ClockTime": 15.199999809265137,
+      "GlobalShadows": true,
+      "ExposureCompensation": -0.019999999552965164,
+      "Brightness": 1.7999999523162842,
+      "EnvironmentDiffuseScale": 0.30000001192092896,
+      "EnvironmentSpecularScale": 0.36000001430511475
+    },
+    "OceanFaceCount": 1545,
+    "TimestampUtc": "2026-12-25T03:21:17Z",
+    "TemplateApplied": "WindCombedSteel",
+    "LookId": "WindCombedSteel",
+    "GridCells": 28,
+    "ViewportSize": {
+      "Y": 406,
+      "X": 1274
+    },
+    "WaveStateVersion": 4,
+    "GlobalWind": {
+      "Y": 0,
+      "X": 25.83200454711914,
+      "Z": -11.741820335388184
+    },
+    "PoolDebug": {
+      "ActiveStageProfile": "EyeRelief",
+      "OceanLookActive": "WindCombedSteel"
+    },
+    "QualityTier": "high",
+    "WavePreset": "stormy",
+    "LightingPreset": "overcast",
+    "TemplateMaps": {
+      "Color": "rbxassetid://84414282665911",
+      "Metalness": "",
+      "Normal": "rbxassetid://108774385257248",
+      "Roughness": "rbxassetid://114759324122904"
+    },
+    "TemplateRequested": "WindCombedSteel",
+    "TemplateMissing": false,
+    "SeaState": "VeryRough",
+    "Stage": "EyeRelief",
+    "Schema": "tempest_tide.ocean_look_comparison.v1",
+    "ServerTime": 1798168877.770255
+  }
+}
