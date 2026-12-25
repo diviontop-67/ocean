@@ -2532,12 +2532,13 @@ function GameplayOverlay:Update(dt: number)
 		self.PendingToast = nil
 		self:ShowToast(queued.title, queued.body, queued.kind)
 	end
-	local scaleFactor = math.clamp(math.min((vp.X - 24) / 430, (vp.Y - 24) / 330), 0.68, 1)
+	local safeHeight = math.max(120, vp.Y - 2 * TOP_BAR_INSET - 16)
+	local scaleFactor = math.clamp(math.min((vp.X - 24) / 430, safeHeight / 330), 0.68, 1)
 	self.CookingScale.Scale = scaleFactor
 	self.RefitScale.Scale = scaleFactor
 	self.DebriefScale.Scale = scaleFactor
 	if self.ShipSystemsScale ~= nil then
-		self.ShipSystemsScale.Scale = math.clamp(math.min((vp.X - 24) / 560, (vp.Y - 24) / 452), 0.55, 1)
+		self.ShipSystemsScale.Scale = math.clamp(math.min((vp.X - 24) / 560, safeHeight / 452), 0.55, 1)
 	end
 	local portrait = vp.Y > vp.X * 1.15
 	if portrait then

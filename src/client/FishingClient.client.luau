@@ -1840,7 +1840,7 @@ local function updateScale()
 			then UDim2.new(0.5, 0, 1, -190)
 			else UDim2.new(0.5, 0, 1, -78)
 		catchCard.Size = UDim2.new(0, math.min(300, math.max(260, viewport.X - 44)), 0, 164)
-		creelButton.Position = UDim2.new(0, 218, 0, 10 + currentTopInset())
+		creelButton.Position = UDim2.new(0, 218, 0, 12 + currentTopInset())
 		-- On narrow portrait, clear the top-right status strip and CHART/CREW
 		-- buttons (y 12..134) so the journal never covers them.
 		creelPanel.Position = if narrow then UDim2.new(0, 10, 0, 142) else UDim2.new(0, 10, 0, 46)

@@ -7,6 +7,17 @@ Dismissal sends TutorialDismiss(tipId); server persists TutorialSeen.
 
 local Players = game:GetService("Players")
 local Workspace = game:GetService("Workspace")
+local GuiService = game:GetService("GuiService")
+
+local function currentTopInset(): number
+	local ok, inset = pcall(function()
+		return GuiService:GetGuiInset()
+	end)
+	if ok and inset ~= nil then
+		return math.clamp((inset.Y or 0), 0, 200)
+	end
+	return 0
+end
 
 local ContextualGuide = {}
 ContextualGuide.__index = ContextualGuide
@@ -167,7 +178,7 @@ function ContextualGuide:Update(): ()
 			self.Frame.Visible = self.ActiveTipId ~= nil and fitsSide
 			if fitsSide then
 				self.Frame.AnchorPoint = Vector2.new(0, 0)
-				self.Frame.Position = UDim2.new(0, 10, 0, 54)
+				self.Frame.Position = UDim2.new(0, 10, 0, 54 + currentTopInset())
 				self.Frame.Size = UDim2.new(0, sideWidth, 0, 78)
 			end
 		end

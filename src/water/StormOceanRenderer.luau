@@ -1316,6 +1316,8 @@ function OceanRenderer:_applyLookScalars(profile)
 	self.FoamPatchSpawnRateMultiplier = if v ~= nil then v else 1.0
 end
 
+local snapshotAppearanceMaps
+
 function OceanRenderer:_publishVisualState()
 	if Workspace == nil then
 		return
@@ -1330,7 +1332,27 @@ function OceanRenderer:_publishVisualState()
 	if ok and poolDebug ~= nil then
 		targets[#targets + 1] = poolDebug
 	end
-	local maps = self._lookTemplateMaps or {}
+	local maps = snapshotAppearanceMaps(self._lookTemplateInstance)
+	local appliedProfile = nil
+	if self.LookProfiles ~= nil and type(self._lookTemplateApplied) == "string" then
+		local okP, resolved = pcall(resolveLookProfile, self.LookProfiles, self._lookTemplateApplied)
+		if okP and type(resolved) == "table" then
+			appliedProfile = resolved
+		end
+	end
+	local material = if type(appliedProfile) == "table" then appliedProfile.Material else nil
+	if maps == nil or (maps.Color == nil or maps.Color == "") then
+		maps = self._lookTemplateMaps or maps
+	end
+	if type(material) == "table" and (maps == nil or maps.Color == nil or maps.Color == "") then
+		maps = {
+			Color = tostring(material.ColorMapAsset or ""),
+			Normal = tostring(material.NormalMapAsset or ""),
+			Roughness = tostring(material.RoughnessMapAsset or ""),
+			Metalness = tostring(material.MetalnessMapAsset or ""),
+		}
+	end
+	self._lookTemplateMaps = maps or { Color = "", Normal = "", Roughness = "", Metalness = "" }
 	for i = 1, #targets do
 		local inst = targets[i]
 		if inst ~= nil then
@@ -1352,26 +1374,36 @@ function OceanRenderer:_publishVisualState()
 	end
 end
 
-local function snapshotAppearanceMaps(template)
+snapshotAppearanceMaps = function(template)
 	local out = { Color = "", Normal = "", Roughness = "", Metalness = "" }
 	if template == nil then
 		return out
 	end
+	local function text(value: any): string
+		if value == nil then
+			return ""
+		end
+		local ok, str = pcall(tostring, value)
+		if not ok or type(str) ~= "string" or str == "nil" then
+			return ""
+		end
+		return str
+	end
 	pcall(function()
 		local c = template.ColorMap
-		if type(c) == "string" then out.Color = c end
+		if c ~= nil then out.Color = text(c) end
 	end)
 	pcall(function()
 		local n = template.NormalMap
-		if type(n) == "string" then out.Normal = n end
+		if n ~= nil then out.Normal = text(n) end
 	end)
 	pcall(function()
 		local r = template.RoughnessMap
-		if type(r) == "string" then out.Roughness = r end
+		if r ~= nil then out.Roughness = text(r) end
 	end)
 	pcall(function()
 		local m = template.MetalnessMap
-		if type(m) == "string" then out.Metalness = m end
+		if m ~= nil then out.Metalness = text(m) end
 	end)
 	return out
 end

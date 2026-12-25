@@ -11,11 +11,13 @@ and sanitizes every part (anchored, massless, collisionless, non-query,
 non-touch), then floats it using WaterSurfaceSampler.sample() at the shared
 Workspace:GetServerTimeNow() clock and SurfaceMotionMath.solveFloatPose().
 
-If a template is missing, a clearly logged procedural fallback is built and
-published with EventVisualFallback = true attributes; imported models are
-never pretended to exist. Once a client visual is live, matching server
-greybox parts (EventId_*) under AmbientEvents are removed locally so only one
-visual is shown. Purely cosmetic; no gameplay state or loot is touched.
+If a template is missing, the visual is skipped and reported honestly
+(MissingCount/MissingKeys on Workspace.ClientSurfaceEvents + one warning per
+key); the server event cue/parts and all event rewards remain untouched. No
+procedural substitute geometry is generated. Once a client visual is live,
+matching server greybox parts (EventId_*) under AmbientEvents are removed
+locally so only one visual is shown. Purely cosmetic; no gameplay state or
+loot is touched.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -62,13 +64,6 @@ local MAX_ELAPSED = 3600.0
 local MAX_GREYBOX_ATTEMPTS = 12
 local DEFAULT_WIND = Vector3.new(-2.4, 0, 1.2)
 local ZERO = Vector3.new(0, 0, 0)
-
-local WOOD_LIGHT = Color3.fromRGB(96, 70, 46)
-local WOOD_DARK = Color3.fromRGB(72, 52, 34)
-local BARREL_COLOR = Color3.fromRGB(84, 58, 36)
-local FLARE_COLOR = Color3.fromRGB(255, 170, 86)
-local FISH_COLOR = Color3.fromRGB(150, 172, 186)
-local FISH_ACCENT = Color3.fromRGB(112, 136, 150)
 
 local function finiteNumber(value: any, fallback: number): number
 	if type(value) ~= "number" or value ~= value or value == math.huge or value == -math.huge then
@@ -122,36 +117,6 @@ local function sanitizeVisual(root: Instance)
 	end
 end
 
-local function makePart(
-	parent: Instance,
-	name: string,
-	size: Vector3,
-	cframe: CFrame,
-	color: Color3,
-	material: Enum.Material,
-	shape: Enum.PartType?
-): Part
-	local part = Instance.new("Part")
-	part.Name = name
-	part.Anchored = true
-	part.Massless = true
-	part.CanCollide = false
-	part.CanQuery = false
-	part.CanTouch = false
-	part.CastShadow = false
-	part.TopSurface = Enum.SurfaceType.Smooth
-	part.BottomSurface = Enum.SurfaceType.Smooth
-	part.Size = size
-	part.CFrame = cframe
-	part.Color = color
-	part.Material = material
-	if shape ~= nil then
-		part.Shape = shape
-	end
-	part.Parent = parent
-	return part
-end
-
 function SurfaceEventPresentation.new(remotes: any, shared: any?)
 	local self = setmetatable({}, SurfaceEventPresentation)
 	self.Remotes = remotes or {}
@@ -164,7 +129,9 @@ function SurfaceEventPresentation.new(remotes: any, shared: any?)
 	self.Started = false
 	self.Sampler = nil
 	self.Math = nil
-	self.WarnedFallback = {}
+	self.WarnedMissing = {}
+	self.MissingKeys = {}
+	self.MissingOrder = {}
 	self.LastWind = DEFAULT_WIND
 	self.Probes = {
 		Bow = ZERO,
@@ -226,6 +193,8 @@ function SurfaceEventPresentation:_ensureFolder(): Folder
 	self.Folder:SetAttribute("FallbackCount", 0)
 	self.Folder:SetAttribute("AnyFallback", false)
 	self.Folder:SetAttribute("EventVisualFallback", false)
+	self.Folder:SetAttribute("MissingCount", 0)
+	self.Folder:SetAttribute("MissingKeys", "")
 	return self.Folder
 end
 
@@ -299,6 +268,8 @@ function SurfaceEventPresentation:_publishCounts()
 	folder:SetAttribute("FallbackCount", fallbacks)
 	folder:SetAttribute("AnyFallback", fallbacks > 0)
 	folder:SetAttribute("EventVisualFallback", fallbacks > 0)
+	folder:SetAttribute("MissingCount", #self.MissingOrder)
+	folder:SetAttribute("MissingKeys", table.concat(self.MissingOrder, ","))
 end
 
 function SurfaceEventPresentation:_onVoyagePhase(payload: any)
@@ -401,6 +372,8 @@ function SurfaceEventPresentation:_clearAll()
 		folder:SetAttribute("FallbackCount", 0)
 		folder:SetAttribute("AnyFallback", false)
 		folder:SetAttribute("EventVisualFallback", false)
+		folder:SetAttribute("MissingCount", 0)
+		folder:SetAttribute("MissingKeys", "")
 	end
 end
 
@@ -419,77 +392,21 @@ function SurfaceEventPresentation:_findTemplate(visualKey: string): Instance?
 	return assets:FindFirstChild(visualKey)
 end
 
-function SurfaceEventPresentation:_logFallback(entry: any)
-	local key = entry.VisualKey
-	if self.WarnedFallback[key] ~= true then
-		self.WarnedFallback[key] = true
+function SurfaceEventPresentation:_recordMissing(entry: any)
+	local key = tostring(entry.VisualKey)
+	if self.WarnedMissing[key] ~= true then
+		self.WarnedMissing[key] = true
+		table.insert(self.MissingKeys, key)
+		table.insert(self.MissingOrder, key)
 		warn(string.format(
-			"[SurfaceEventPresentation] template '%s' missing in ReplicatedStorage.TempestTideAssets.Surface (or TempestTideAssets); using logged procedural fallback (EventVisualFallback=true)",
-			tostring(key)
+			"[SurfaceEventPresentation] template '%s' missing in ReplicatedStorage.TempestTideAssets.Surface (or TempestTideAssets); skipping client visual (server cue retained; no substitute geometry)",
+			key
 		))
 	end
-end
-
-function SurfaceEventPresentation:_buildCargoFallback(entry: any): Model
-	local model = Instance.new("Model")
-	model.Name = entry.EventId .. "_Fallback"
-	makePart(model, "PlankA", Vector3.new(5.4, 0.32, 1.25), CFrame.new(0, 0.02, -0.68), WOOD_LIGHT, Enum.Material.WoodPlanks)
-	makePart(model, "PlankB", Vector3.new(5.4, 0.32, 1.25), CFrame.new(0, 0.02, 0.68), WOOD_DARK, Enum.Material.WoodPlanks)
-	-- Upright barrel-like cylinder (X axis rotated onto +Y).
-	makePart(model, "Barrel", Vector3.new(1.4, 1.45, 1.45), CFrame.new(0.6, 0.78, 0.0) * CFrame.Angles(0, 0, math.rad(90)), BARREL_COLOR, Enum.Material.WoodPlanks, Enum.PartType.Cylinder)
-	model.WorldPivot = CFrame.new(0, 0, 0)
-	return model
-end
-
-function SurfaceEventPresentation:_buildDistressFallback(entry: any): Model
-	local model = Instance.new("Model")
-	model.Name = entry.EventId .. "_Fallback"
-	makePart(model, "PlankA", Vector3.new(5.0, 0.3, 0.95), CFrame.new(0, 0.02, -0.52), WOOD_LIGHT, Enum.Material.WoodPlanks)
-	makePart(model, "PlankB", Vector3.new(5.0, 0.3, 0.95), CFrame.new(0, 0.02, 0.52), WOOD_DARK, Enum.Material.WoodPlanks)
-	makePart(model, "RailPort", Vector3.new(0.34, 0.62, 4.3), CFrame.new(-1.2, 0.34, 0), WOOD_DARK, Enum.Material.WoodPlanks)
-	makePart(model, "RailStarboard", Vector3.new(0.34, 0.62, 4.3), CFrame.new(1.2, 0.34, 0), WOOD_DARK, Enum.Material.WoodPlanks)
-	local flare = makePart(model, "Flare", Vector3.new(0.72, 0.72, 0.72), CFrame.new(0, 1.55, 0), FLARE_COLOR, Enum.Material.Neon, Enum.PartType.Ball)
-	local light = Instance.new("PointLight")
-	light.Name = "FlareLight"
-	light.Color = FLARE_COLOR
-	light.Brightness = 2.0
-	light.Range = 46
-	light.Shadows = false
-	light.Parent = flare
-	model.WorldPivot = CFrame.new(0, 0, 0)
-	return model
-end
-
-function SurfaceEventPresentation:_buildShoalFallback(entry: any): Model
-	local model = Instance.new("Model")
-	model.Name = entry.EventId .. "_Fallback"
-	for i = 1, 8 do
-		local angle = (i - 1) * (math.pi * 2 / 8) + 0.35
-		local radius = 2.9 + (i % 3) * 0.85
-		local x = math.cos(angle) * radius
-		local z = math.sin(angle) * radius
-		local yaw = -angle + math.pi * 0.5
-		local color = if i % 2 == 0 then FISH_COLOR else FISH_ACCENT
-		makePart(
-			model,
-			"Fish" .. tostring(i),
-			Vector3.new(1.1, 0.32, 2.2),
-			CFrame.new(x, 0.05, z) * CFrame.Angles(0, yaw, 0),
-			color,
-			Enum.Material.SmoothPlastic
-		)
+	if self.Folder ~= nil then
+		self.Folder:SetAttribute("MissingCount", #self.MissingOrder)
+		self.Folder:SetAttribute("MissingKeys", table.concat(self.MissingOrder, ","))
 	end
-	model.WorldPivot = CFrame.new(0, 0, 0)
-	return model
-end
-
-function SurfaceEventPresentation:_buildFallback(entry: any): Model
-	if entry.EventType == "DistressLight" then
-		return self:_buildDistressFallback(entry)
-	elseif entry.EventType == "FishShoal" then
-		return self:_buildShoalFallback(entry)
-	end
-	return self:_buildCargoFallback(entry)
 end
 
 function SurfaceEventPresentation:_toContainer(instance: Instance, entry: any, baseCFrame: CFrame): Model
@@ -528,43 +445,37 @@ function SurfaceEventPresentation:_buildVisual(entry: any, now: number): any
 	local spec = VISUAL_SPECS[entry.VisualKey] or TYPE_SPECS[entry.EventType] or DEFAULT_SPEC
 	local baseCFrame = CFrame.new(entry.WorldPosition) * CFrame.Angles(0, entry.InitialYaw, 0)
 	local template = self:_findTemplate(entry.VisualKey)
-	local isFallback = false
-	local containerOrNil: Model? = nil
-
-	if template ~= nil then
-		local ok, clone = pcall(function()
-			return template:Clone()
+	if template == nil then
+		self:_recordMissing(entry)
+		return nil
+	end
+	local ok, clone = pcall(function()
+		return template:Clone()
+	end)
+	if not ok or clone == nil then
+		self:_recordMissing(entry)
+		return nil
+	end
+	local okContainer, result = pcall(function()
+		sanitizeVisual(clone)
+		return self:_toContainer(clone, entry, baseCFrame)
+	end)
+	if not okContainer or result == nil then
+		warn(string.format(
+			"[SurfaceEventPresentation] template '%s' failed to instantiate (%s); skipping visual",
+			tostring(entry.VisualKey),
+			tostring(result)
+		))
+		pcall(function()
+			clone:Destroy()
 		end)
-		if ok and clone ~= nil then
-			local okContainer, result = pcall(function()
-				sanitizeVisual(clone)
-				return self:_toContainer(clone, entry, baseCFrame)
-			end)
-			if okContainer and result ~= nil then
-				containerOrNil = result
-			else
-				warn(string.format(
-					"[SurfaceEventPresentation] template '%s' failed to instantiate (%s); falling back",
-					tostring(entry.VisualKey),
-					tostring(result)
-				))
-				pcall(function()
-					clone:Destroy()
-				end)
-			end
-		end
+		return nil
 	end
-	if containerOrNil == nil then
-		isFallback = true
-		self:_logFallback(entry)
-		local fallback = self:_buildFallback(entry)
-		containerOrNil = self:_toContainer(fallback, entry, baseCFrame)
-	end
-	local container: Model = containerOrNil :: Model
+	local container: Model = result
 
 	local length = spec.Length
 	local beam = spec.Beam
-	if template ~= nil and VISUAL_SPECS[entry.VisualKey] == nil then
+	if VISUAL_SPECS[entry.VisualKey] == nil then
 		local ok, _, size = pcall(function()
 			return container:GetBoundingBox()
 		end)
@@ -591,13 +502,13 @@ function SurfaceEventPresentation:_buildVisual(entry: any, now: number): any
 	container:SetAttribute("EventId", entry.EventId)
 	container:SetAttribute("EventType", entry.EventType)
 	container:SetAttribute("VisualKey", entry.VisualKey)
-	container:SetAttribute("EventVisualFallback", isFallback)
-	container:SetAttribute("EventVisualSource", if isFallback then "ProceduralFallback" else "Template")
+	container:SetAttribute("EventVisualFallback", false)
+	container:SetAttribute("EventVisualSource", "Template")
 	container.Parent = self.Folder
 
 	return {
 		Root = container,
-		Fallback = isFallback,
+		Fallback = false,
 		Length = length,
 		Beam = beam,
 		WaterlineOffset = spec.WaterlineOffset,
@@ -782,8 +693,13 @@ function SurfaceEventPresentation:_upsertEvent(payload: any, snapshotBatch: bool
 		GreyboxAttempts = 0,
 	}
 	local okBuild, visual = pcall(self._buildVisual, self, entry, now)
-	if not okBuild or visual == nil then
+	if not okBuild then
 		warn(string.format("[SurfaceEventPresentation] failed to build visual for %s: %s", eventId, tostring(visual)))
+		return
+	end
+	if visual == nil then
+		-- Missing template: no client visual is created, and the server event
+		-- cue/parts remain visible and authoritative.
 		return
 	end
 	entry.Root = visual.Root

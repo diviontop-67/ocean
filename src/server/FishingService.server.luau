@@ -850,6 +850,7 @@ local function handleCast(player, payload)
 		fightLastTick = nil,
 	}
 	sessions[player] = session
+	updateQa()
 	emitState(player, session, States.Casting or "Casting", {
 		CastAt = now,
 		Inventory = inventorySummary(player),

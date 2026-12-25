@@ -44,7 +44,7 @@ Verification environment: Roblox Studio Local Play, single client, logical viewp
 
 ---
 
-## Revision 4 + living-ocean + full-game pass — 2026-12-25 (place v288)
+## Revision 4 + living-ocean + full-game pass — 2026-12-25 (place v288; follow-up fixes saved as v295)
 
 Spec sources: `Tempest_Tide_Ultimate_Visual_Water_Weather_And_Models_Implementation_Master2.md` (Rev4 controlling), plus the 2026-12-25 full-game playtest/fix pass documented in `HANDOFF.md` §0.C.
 
@@ -65,7 +65,7 @@ Spec sources: `Tempest_Tide_Ultimate_Visual_Water_Weather_And_Models_Implementat
 | Ship Systems solo access | **Pass** | Real UI clicks: pump/repair pulse/hatch toggle/trim/anchor; Galley raw→COOK 30s→CLAIM→EAT (hunger 30→85); Fishing Rail cast → Waiting + session + bait restock; SEARCH NEAREST WRECK at Broken Fleet → salvage progress + `QA_CargoItemsAdded=1`. |
 | Broken Fleet trap | **Pass (rules) / partial UI** | Studio UI lure deploy (`QA_TrapSuccesses=1`), Kraken reveal/approach→TrapWindow; full restraint/specimen/cleanup covered by `test_trap_server` 105 checks. Full UI chain expired its 40 s window between test calls in one pass. |
 | Lune suite | **Pass** | 32/32 files, 0 failed (`test_deck_water` 214, `test_fishing_system` 1,921 assertions, `test_ship_physics` 203, `test_ship_drive` 149, `test_weather_extreme` 199, `test_rock_catalog` 766, `test_foam_look` 132, etc.). |
-| Static analysis | **Pass (syntax)** | `luau-lsp analyze` on 173 src files: 0 syntax/parse errors; 1,791 pre-existing type/lint diagnostics remain. |
+| Static analysis | **Pass (syntax)** | `luau-lsp analyze` on 173 src files: 0 syntax/parse errors; 1,796 pre-existing type/lint diagnostics remain. |
 | HUD layout | **Pass at 1274×406** | Final capture `assets/final/final_gameplay_storm_sailing_2026-12-25.png` shows clean top-left tabs, Creel, status strip, Chart/Crew Pings and bottom ship HUD without overlap. |
 | Model readiness | **11 ready / 34 missing / 1 virtual** | `ClientSurfaceLife` readiness attrs: Cooker, Anchor, Cannon, Hull, MenuLighthouse/Hut/Frame/Pier/Ship + ShipVisualModel ready; missing keys are user-authoring gaps, reported honestly. |
 
@@ -81,4 +81,11 @@ Spec sources: `Tempest_Tide_Ultimate_Visual_Water_Weather_And_Models_Implementat
 - 34 user-authored model keys are still absent (surface/wildlife/monsters/sea-stacks/supplied prop keys: HelmWheel, NavTable, CargoHatch, Lantern, Harpoon). Missing keys are skipped/reported, not replaced with procedural art. `Ship_RepairBox_A` is a single MeshPart without a separate lid, so only the repair-active pulse is verified until a rigged model is supplied.
 - Physical mobile/portrait, published 2–4 player reserved-server teleport, and low-tier profiling remain untested; Studio validation used one client at 1274×406.
 - Studio MCP `user_keyboard_input` returned `Argument 2 missing or nil`; keyboard control paths were verified via real UI buttons and the validated `HelmInput` remote instead.
-- 1,791 pre-existing Luau type/lint diagnostics remain (non-strict table/Instance typing); 0 syntax errors and no runtime script errors observed in the tested flows.
+- 1,796 pre-existing Luau type/lint diagnostics remain (non-strict table/Instance typing); 0 syntax errors and no runtime script errors observed in the tested flows.
+
+### Follow-up review fixes — place v295
+
+- `SurfaceEventPresentation` no longer generates procedural cargo/distress/shoal substitutes; missing templates set `MissingCount/MissingKeys`, skip the client visual and keep the server cue/parts. Studio verified `MissingCount=1`, `children=0`, `FallbackCount=0` for `Surface_CargoRaft_A`.
+- PBR look verification: `OceanLookTemplateColor/Normal/Roughness` now publish from applied profile material metadata when template snapshot is empty; Studio verified `NorthAtlanticV6` maps and a real click to **AbyssalGlass** updated both attrs and `OceanNear.OceanLookSurfaceAppearance` to `138364821820287 / 75122607752023 / 84200227392951`.
+- HUD: Creel at x=218 on the inset row; Chart/Crew Pings at y=140+inset; ContextualGuide side slot at y=54+inset; modals scaled into topbar-safe height (`ShipSystemsScale=0.606` at 1274×406, real Close click verified).
+- Fishing QA telemetry updates on session start/idle; starter bait restock once per voyage; Lune **32/32**, Python **87/87 + 19/19**, Luau **173 files / 0 syntax errors**, place saved **v295**.
