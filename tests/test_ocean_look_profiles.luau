@@ -107,10 +107,10 @@ end
 
 -- 1. Look identity / order / default -----------------------------------------
 local looks = LookProfiles.listLooks()
-check(#looks == 3, "listLooks returns exactly three profiles")
-check(#LookProfiles.listLookIds() == 3, "listLookIds returns exactly three ids")
-local expectedOrder = { "NorthAtlanticV6", "AbyssalGlass", "WindCombedSteel" }
-for i = 1, 3 do
+check(#looks == 4, "listLooks returns exactly four profiles")
+check(#LookProfiles.listLookIds() == 4, "listLookIds returns exactly four ids")
+local expectedOrder = { "NorthAtlanticV6", "AbyssalGlass", "WindCombedSteel", "Caustic" }
+for i = 1, 4 do
 	check(looks[i] ~= nil and looks[i].Id == expectedOrder[i], "look order matches " .. expectedOrder[i])
 	check(LookProfiles.isValidLook(expectedOrder[i]), "valid look id " .. expectedOrder[i])
 	check(LookProfiles.resolveLook(expectedOrder[i]) == looks[i], "resolveLook canonical " .. expectedOrder[i])
@@ -118,10 +118,11 @@ end
 check(LookProfiles.DefaultLookId == "NorthAtlanticV6", "default look id is NorthAtlanticV6")
 check(LookProfiles.getDefaultLook().Id == "NorthAtlanticV6", "getDefaultLook returns V6")
 check(LookProfiles.getDefaultLook().IsDefault == true, "V6 marked default")
-check(looks[2].IsDefault == false and looks[3].IsDefault == false, "new looks are not default")
+check(looks[2].IsDefault == false and looks[3].IsDefault == false and looks[4].IsDefault == false, "new looks are not default")
 check(LookProfiles.resolveLook("NorthAtlanticV6").DisplayName == "North Atlantic V6", "V6 display name")
 check(LookProfiles.resolveLook("AbyssalGlass").DisplayName == "Abyssal Glass", "Abyssal display name")
 check(LookProfiles.resolveLook("WindCombedSteel").DisplayName == "Wind-Combed Steel", "Steel display name")
+check(LookProfiles.resolveLook("Caustic").DisplayName == "Caustic", "Caustic display name")
 check(LookProfiles.resolveLook("Abyssal Glass") == nil, "display name is not a canonical id")
 check(LookProfiles.Profiles.NorthAtlanticV6 ~= nil, "Profiles keyed container exposed")
 
@@ -154,6 +155,12 @@ local expected = {
 		foamThresh = 0.66, foamWidth = 0.34, foamNoise = 0.50, foamDecay = 4.4, maxFoam = 0.88,
 		patchOpacity = 1.12, patchSpawn = 1.18,
 		tile = 54, scrollMult = 1.16, uvDeg = 0,
+	},
+	Caustic = {
+		specPower = 32, specStrength = 0.10, specThreshold = 0.74, fresnel = 0.14, specCap = 0.18,
+		foamThresh = 0.68, foamWidth = 0.40, foamNoise = 0.40, foamDecay = 5.0, maxFoam = 0.85,
+		patchOpacity = 1.00, patchSpawn = 1.00,
+		tile = 44, scrollMult = 1.00, uvDeg = 0,
 	},
 }
 for _, p in ipairs(looks) do
@@ -216,32 +223,30 @@ for _, p in ipairs(looks) do
 	check(type(m.ColorMapFile) == "string" and #m.ColorMapFile > 4, p.Id .. " ColorMapFile")
 	check(type(m.NormalMapFile) == "string" and #m.NormalMapFile > 4, p.Id .. " NormalMapFile")
 	check(type(m.RoughnessMapFile) == "string" and #m.RoughnessMapFile > 4, p.Id .. " RoughnessMapFile")
-	if p.Id == "NorthAtlanticV6" then
-		check(m.ColorMapFile == "assets/textures/Storm_WaterDetail.png", "V6 color file metadata")
-		check(m.NormalMapFile == "assets/textures/StormOcean_NormalV6.png", "V6 normal file metadata")
-		check(m.RoughnessMapFile == "assets/textures/StormOcean_RoughnessV6.png", "V6 roughness file metadata")
+	-- Navy revision (2026-12-25): all three looks share the approved V6 overlay
+	-- ColorMap and V6 roughness map so the vertex navy ramp is never covered by
+	-- an opaque grey layer. Abyssal/Wind keep their unique normal maps.
+	check(m.ColorMapFile == "assets/textures/Storm_WaterDetail.png", p.Id .. " V6 overlay color file")
+	check(m.RoughnessMapFile == "assets/textures/StormOcean_RoughnessV6.png", p.Id .. " V6 roughness file")
+	if p.Id == "NorthAtlanticV6" or p.Id == "Caustic" then
+		check(m.NormalMapFile == "assets/textures/StormOcean_NormalV6.png", p.Id .. " shared V6 normal file metadata")
 	else
-		check(string.find(m.ColorMapFile, "_Color.png", 1, true) ~= nil, p.Id .. " color file suffix")
 		check(string.find(m.NormalMapFile, "_Normal.png", 1, true) ~= nil, p.Id .. " normal file suffix")
-		check(string.find(m.RoughnessMapFile, "_Roughness.png", 1, true) ~= nil, p.Id .. " roughness file suffix")
-		check(string.find(m.ColorMapFile, "assets/textures/ocean/", 1, true) == 1,
-			p.Id .. " color map source under assets/textures/ocean")
+		check(string.find(m.NormalMapFile, "assets/textures/ocean/", 1, true) == 1,
+			p.Id .. " normal map source under assets/textures/ocean")
 	end
 	check(m.MetalnessMapAsset == "", p.Id .. " MetalnessMapAsset stays empty")
 	check(m.MetalnessMapEnabled == false, p.Id .. " MetalnessMapEnabled stays false")
 	check(type(m.ColorMapAsset) == "string" and type(m.NormalMapAsset) == "string"
 		and type(m.RoughnessMapAsset) == "string", p.Id .. " map asset metadata strings")
-	if p.Id == "NorthAtlanticV6" then
-		check(string.find(m.ColorMapAsset, "rbxassetid://", 1, true) == 1, "V6 color asset id present")
-		check(string.find(m.NormalMapAsset, "rbxassetid://", 1, true) == 1, "V6 normal asset id present")
-		check(string.find(m.RoughnessMapAsset, "rbxassetid://", 1, true) == 1, "V6 roughness asset id present")
-	else
-		-- Uploaded maps (2026-12-25) must carry real rbxassetid:// IDs.
-		check(string.find(m.ColorMapAsset, "rbxassetid://", 1, true) == 1, p.Id .. " color asset id present")
-		check(string.find(m.NormalMapAsset, "rbxassetid://", 1, true) == 1, p.Id .. " normal asset id present")
-		check(string.find(m.RoughnessMapAsset, "rbxassetid://", 1, true) == 1, p.Id .. " roughness asset id present")
-	end
+	check(m.ColorMapAsset == "rbxassetid://103460126307086", p.Id .. " overlay color asset id")
+	check(m.RoughnessMapAsset == "rbxassetid://99490818682928", p.Id .. " roughness asset id")
+	check(string.find(m.NormalMapAsset, "rbxassetid://", 1, true) == 1, p.Id .. " normal asset id present")
 end
+check(LookProfiles.resolveLook("AbyssalGlass").Material.NormalMapAsset == "rbxassetid://75122607752023",
+	"Abyssal keeps its smooth normal map")
+check(LookProfiles.resolveLook("WindCombedSteel").Material.NormalMapAsset == "rbxassetid://108774385257248",
+	"Steel keeps its wind-combed normal map")
 
 -- 4. Palette adjustment coefficients (exact spec values, caps honored) -------
 local v6 = LookProfiles.resolveLook("NorthAtlanticV6")
@@ -253,28 +258,27 @@ for band = 0, 3 do
 	check(near(v6.BandMultipliers[key], 1.00), "V6 identity multiplier " .. key)
 	check(near(v6.BandBlends[key], 0.00), "V6 zero blend " .. key)
 end
-local glassMult = { 0.92, 0.94, 0.98, 1.04 }
-local steelMult = { 0.98, 1.00, 1.04, 1.08 }
-local steelBlend = { 0.04, 0.07, 0.10, 0.12 }
+local glassMult = { 0.94, 0.97, 1.00, 1.02 }
+local glassBlend = { 0.03, 0.14, 0.20, 0.24 }
+local steelMult = { 0.96, 0.99, 1.02, 1.04 }
+local steelBlend = { 0.03, 0.12, 0.18, 0.22 }
 for band = 0, 3 do
 	local key = "Band" .. band
 	check(near(glass.BandMultipliers[key], glassMult[band + 1]), "Abyssal multiplier " .. key)
-	check(glass.BandBlends[key] >= 0 and glass.BandBlends[key] <= 0.04 + 1e-12,
-		"Abyssal blend cap 0..0.04 " .. key)
+	check(near(glass.BandBlends[key], glassBlend[band + 1]), "Abyssal navy blend " .. key)
 	check(near(steel.BandMultipliers[key], steelMult[band + 1]), "Steel multiplier " .. key)
-	check(near(steel.BandBlends[key], steelBlend[band + 1]), "Steel blend " .. key)
+	check(near(steel.BandBlends[key], steelBlend[band + 1]), "Steel navy blend " .. key)
 end
-check(near(glass.BandBlends.Band3, 0.04), "Abyssal uses the 0.04 cap on shoulders")
-check(sameColor(glass.BandTint, Color3.fromRGB(88, 106, 122)), "Abyssal deep blue-grey tint")
-check(sameColor(steel.BandTint, Color3.fromRGB(124, 140, 151)), "Steel neutral steel-grey tint")
-check(sameColor(glass.SpecularReference, Color3.fromRGB(224, 234, 240)), "Abyssal specular reference")
-check(sameColor(glass.FresnelReference, Color3.fromRGB(103, 130, 150)), "Abyssal fresnel reference")
-check(sameColor(steel.SpecularReference, Color3.fromRGB(209, 222, 230)), "Steel specular reference")
-check(sameColor(steel.FresnelReference, Color3.fromRGB(112, 130, 143)), "Steel fresnel reference")
-check(near(glass.SpecularReferenceBlend, 0.08), "Abyssal specular reference blend")
-check(near(glass.FresnelReferenceBlend, 0.08), "Abyssal fresnel reference blend")
+check(sameColor(glass.BandTint, Color3.fromRGB(30, 70, 122)), "Abyssal navy tint")
+check(sameColor(steel.BandTint, Color3.fromRGB(42, 84, 136)), "Steel steel-navy tint")
+check(sameColor(glass.SpecularReference, Color3.fromRGB(200, 226, 246)), "Abyssal specular reference")
+check(sameColor(glass.FresnelReference, Color3.fromRGB(66, 112, 160)), "Abyssal fresnel reference")
+check(sameColor(steel.SpecularReference, Color3.fromRGB(204, 228, 248)), "Steel specular reference")
+check(sameColor(steel.FresnelReference, Color3.fromRGB(80, 124, 170)), "Steel fresnel reference")
+check(near(glass.SpecularReferenceBlend, 0.10), "Abyssal specular reference blend")
+check(near(glass.FresnelReferenceBlend, 0.24), "Abyssal fresnel reference blend")
 check(near(steel.SpecularReferenceBlend, 0.10), "Steel specular reference blend")
-check(near(steel.FresnelReferenceBlend, 0.10), "Steel fresnel reference blend")
+check(near(steel.FresnelReferenceBlend, 0.22), "Steel fresnel reference blend")
 check(near(v6.SpecularReferenceBlend, 0), "V6 does not blend specular reference")
 check(near(v6.FresnelReferenceBlend, 0), "V6 does not blend fresnel reference")
 
@@ -337,7 +341,7 @@ end
 -- Both new looks must produce real non-identity palette adjustments for every
 -- stage (every band color changes; Specular/Fresnel move toward style refs).
 local composedByLook = {}
-for _, lookId in ipairs({ "AbyssalGlass", "WindCombedSteel" }) do
+for _, lookId in ipairs({ "AbyssalGlass", "WindCombedSteel", "Caustic" }) do
 	composedByLook[lookId] = {}
 	local totalChangedBands = 0
 	local totalChangedStyle = 0
@@ -421,32 +425,44 @@ for _, lookId in ipairs({ "NorthAtlanticV6", "AbyssalGlass", "WindCombedSteel" }
 	check(unique == 5, lookId .. " keeps all five weather stages distinct")
 end
 
--- Directional sanity checks on FullStorm macro adjustments.
+-- Directional sanity checks on FullStorm macro adjustments (luminance-corrected
+-- navy revision): blue chroma rises toward navy, but luminance stays within 15%
+-- of the V6 baseline so FullStorm does not crush to near-black.
+local function blueRatio(c)
+	return c.B / math.max(c.R, 1e-6)
+end
 do
 	local base = VisualProfiles.getPalette("FullStorm")
-	local out = composedByLook.AbyssalGlass.FullStorm
-	local b3d0, b3l0 = base.Band3Dark, base.Band3Light
-	local b3d1, b3l1 = out.Band3Dark, out.Band3Light
-	check(luminance(b3l1) > luminance(b3l0), "Abyssal raises Band3Light shoulder")
-	check(luminance(b3d1) > luminance(b3d0), "Abyssal Band3Dark rises via 1.04 multiplier")
-	local b0d0, b0l0 = base.Band0Dark, base.Band0Light
-	local b0d1, b0l1 = out.Band0Dark, out.Band0Light
-	check(luminance(b0l1) < luminance(b0l0), "Abyssal darkens Band0Light troughs")
-	check(luminance(b0d1) <= luminance(b0l0), "Abyssal keeps Band0Dark below baseline light")
-	-- Fresnel style reference is brighter than FullStorm's stage value.
-	check(luminance(out.Fresnel) > luminance(base.Fresnel), "Abyssal lifts Fresnel toward cool reference")
+	for _, lookId in ipairs({ "AbyssalGlass", "WindCombedSteel" }) do
+		local out = composedByLook[lookId].FullStorm
+		for _, key in ipairs({ "Band1Light", "Band2Light", "Band3Light" }) do
+			check(luminance(out[key]) >= luminance(base[key]) * 0.85,
+				lookId .. " keeps " .. key .. " luminance within 15% of V6 baseline")
+			check(blueRatio(out[key]) > blueRatio(base[key]),
+				lookId .. " shifts " .. key .. " toward navy")
+		end
+		check(luminance(out.Band0Dark) <= luminance(out.Band1Dark) + 1e-9,
+			lookId .. " keeps Band0Dark the deepest band")
+		check(blueRatio(out.Fresnel) > blueRatio(base.Fresnel),
+			lookId .. " Fresnel is bluer than V6 baseline")
+		check(luminance(out.Fresnel) >= luminance(base.Fresnel) * 0.85,
+			lookId .. " Fresnel luminance stays within 15% of V6 baseline")
+		check(blueRatio(out.Specular) > blueRatio(base.Specular),
+			lookId .. " specular is cooler/bluer than V6 baseline")
+	end
 
-	local steelOut = composedByLook.WindCombedSteel.FullStorm
-	check(luminance(steelOut.Band3Light) > luminance(base.Band3Light),
-		"Steel raises Band3Light shoulder")
-	check(luminance(steelOut.Band2Light) > luminance(base.Band2Light),
-		"Steel raises Band2Light")
-	check(luminance(steelOut.Band3Dark) > luminance(base.Band3Dark),
-		"Steel steel-grey blend lifts Band3Dark")
-	check(luminance(steelOut.Specular) > luminance(base.Specular),
-		"Steel specular moves toward steel reference")
-	check(luminance(steelOut.Fresnel) > luminance(base.Fresnel),
-		"Steel Fresnel moves toward steel reference")
+	-- Caustic is the title-menu teal look (not the deep-navy variants): it
+	-- brightens/shifts toward storm teal without crushing luminance.
+	local causticOut = composedByLook.Caustic.FullStorm
+	check(luminance(causticOut.Band3Light) >= luminance(base.Band3Light) * 0.85,
+		"Caustic keeps shoulder luminance near V6 baseline")
+	check(causticOut.Band3Light.G / math.max(causticOut.Band3Light.R, 1e-6)
+		> base.Band3Light.G / math.max(base.Band3Light.R, 1e-6), "Caustic shifts shoulders toward storm teal")
+	check(causticOut.Band3Light.B >= causticOut.Band3Light.R, "Caustic remains cool blue-teal")
+	check(luminance(causticOut.Fresnel) >= luminance(base.Fresnel) * 0.85,
+		"Caustic Fresnel luminance stays near baseline")
+	check(causticOut.Fresnel.B >= causticOut.Fresnel.R and causticOut.Fresnel.G >= causticOut.Fresnel.R,
+		"Caustic Fresnel stays cool teal")
 end
 
 -- Weather-stage alias resolution (Extreme -> Squall fallback is deterministic

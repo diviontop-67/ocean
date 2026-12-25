@@ -1,0 +1,90 @@
+name: Validate
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate (Python + Lune + syntax)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # Known pre-existing luau-lsp diagnostic backlog; informational unless
+      # QUALITY_STRICT_DIAGNOSTICS=1. Syntax errors always fail.
+      LUAU_DIAGNOSTIC_BASELINE: "1796"
+      QUALITY_STRICT_DIAGNOSTICS: "0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --disable-pip-version-check numpy pillow
+          python --version
+
+      # Best-effort tool installs (no secrets, no GitHub token required).
+      # Lune 0.11.0 is required for the Lune test loop and the Lune-compile
+      # syntax check. If the release download fails the workflow tries cargo;
+      # if both fail, validate.sh reports the Lune steps as FAIL.
+      - name: Install Lune 0.11.0 (best effort)
+        run: |
+          set -u
+          mkdir -p "$RUNNER_TEMP/lune"
+          if curl -fsSL --retry 3 -o "$RUNNER_TEMP/lune.zip" \
+            https://github.com/lune-org/lune/releases/download/v0.11.0/lune-0.11.0-linux-x86_64.zip; then
+            python -m zipfile -e "$RUNNER_TEMP/lune.zip" "$RUNNER_TEMP/lune"
+            LUNE_BIN="$(find "$RUNNER_TEMP/lune" -type f -name lune | head -1)"
+            if [ -n "$LUNE_BIN" ]; then
+              chmod +x "$LUNE_BIN"
+              echo "LUNE_BIN=$LUNE_BIN" >> "$GITHUB_ENV"
+              "$LUNE_BIN" --version
+              exit 0
+            fi
+          fi
+          if command -v cargo >/dev/null 2>&1; then
+            echo "::warning::Lune release download failed; falling back to cargo install"
+            cargo install lune --version 0.11.0 --locked
+            echo "LUNE_BIN=$(command -v lune)" >> "$GITHUB_ENV"
+            lune --version
+            exit 0
+          fi
+          echo "::warning::Lune could not be installed; Lune steps will fail locally in validate.sh"
+
+      # Best-effort luau-lsp 1.70.1 install for static analysis. The gate always
+      # runs the Lune-compile syntax check even when luau-lsp is unavailable.
+      - name: Install luau-lsp 1.70.1 (best effort, optional)
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/luau-lsp"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/luau-lsp.zip" \
+            https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-linux-x86_64.zip
+          python -m zipfile -e "$RUNNER_TEMP/luau-lsp.zip" "$RUNNER_TEMP/luau-lsp"
+          LUAU_LSP_BIN="$(find "$RUNNER_TEMP/luau-lsp" -type f -name luau-lsp | head -1)"
+          if [ -n "$LUAU_LSP_BIN" ]; then
+            chmod +x "$LUAU_LSP_BIN"
+            echo "LUAU_LSP_BIN=$LUAU_LSP_BIN" >> "$GITHUB_ENV"
+            "$LUAU_LSP_BIN" --version
+          else
+            echo "::warning::luau-lsp binary not found in archive; analyze step will be skipped"
+          fi
+
+      # One-command gate: repo hygiene, manifest deployment checks, asset
+      # readiness audit, markdown fences, Luau syntax/analyze, Python tests,
+      # Lune tests. See docs/QUALITY_GATES.md for rules and baseline policy.
+      - name: Run validation gate
+        run: bash tools/validate.sh

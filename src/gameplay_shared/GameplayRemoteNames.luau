@@ -64,6 +64,22 @@ return table.freeze({
 	StationPrompt = "StationPrompt",
 	GameplayAudioEvent = "GameplayAudioEvent",
 
+	-- Voyage objectives / crew coordination
+	VoyageObjectiveState = "VoyageObjectiveState",
+	VoyageObjectiveRequest = "VoyageObjectiveRequest",
+	VoyageObjectiveResult = "VoyageObjectiveResult",
+	CrewCoordinationState = "CrewCoordinationState",
+	CrewCoordinationRequest = "CrewCoordinationRequest",
+
+	-- Cosmetics / progression / logbook / underwater survey
+	CosmeticRequest = "CosmeticRequest",
+	CosmeticState = "CosmeticState",
+	CosmeticResult = "CosmeticResult",
+	VoyageLogbookState = "VoyageLogbookState",
+	UnderwaterSurveyRequest = "UnderwaterSurveyRequest",
+	UnderwaterSurveyState = "UnderwaterSurveyState",
+	UnderwaterSurveyResult = "UnderwaterSurveyResult",
+
 	-- Fishing (owned by existing FishingService; listed for documentation only)
 	FishingCastRequest = "FishingCastRequest",
 	FishingHookRequest = "FishingHookRequest",

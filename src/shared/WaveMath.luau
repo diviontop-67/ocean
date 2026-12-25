@@ -6,6 +6,8 @@ tests and diagnostics.
   * deep-water dispersion / period / phase-speed / group-speed helpers
   * finite-depth dispersion omega(k, h) and Newton wavenumber solve (precompute only)
   * FiniteDepthWavenumber(omega, depth, gravityStuds)  (5-8 Newton iterations)
+  * NominalPeriod / EffectiveOmega / EffectivePeriod (waveSet timeScale aware)
+  * GroupSpeedFiniteDepth(omega, k, depth) with stable shallow/deep limits
   * Analyze(waveSet) -> dominant period, per-layer component table, Hs, budget
   * SignificantHeightFromSeries(samples, dt) -> average height of top 1/3 waves
   * TargetVariance(hs), VarianceToAmplitudes(variances)
@@ -48,6 +50,23 @@ local function clamp(v: number, lo: number, hi: number): number
 	return v
 end
 
+-- Positive finite number or 0 (guards NaN / zero / infinity / non-number).
+local function finitePositive(value: any): number
+	if type(value) ~= "number" or value ~= value or value <= 0.0 or value == math.huge then
+		return 0.0
+	end
+	return value
+end
+
+-- Playback multiplier: only positive finite values are meaningful; anything
+-- else (nil, NaN, zero, negative, infinity) falls back to 1.
+local function normalizedTimeScale(timeScale: any): number
+	if type(timeScale) == "number" and timeScale == timeScale and timeScale > 0.0 and timeScale ~= math.huge then
+		return timeScale
+	end
+	return 1.0
+end
+
 function WaveMath.Wavenumber(wavelengthStuds: number): number
 	return TWO_PI / math.max(wavelengthStuds, 1.0e-4)
 end
@@ -84,6 +103,73 @@ function WaveMath.FiniteDepthOmega(k: number, depth: number, gravityStuds: numbe
 		return math.sqrt(g * kk)
 	end
 	return math.sqrt(g * kk * math.tanh(kk * depth))
+end
+
+-- Period in seconds for an unscaled angular frequency: T = 2*pi/omega.
+-- Non-finite / zero / negative omega -> 0.
+function WaveMath.NominalPeriod(omega: number): number
+	local w = finitePositive(omega)
+	if w <= 0.0 then
+		return 0.0
+	end
+	return TWO_PI / w
+end
+
+-- Angular frequency as seen by the sampler: omega * timeScale.
+-- timeScale nil/invalid/non-positive falls back to 1; invalid omega -> 0.
+function WaveMath.EffectiveOmega(omega: number, timeScale: number?): number
+	local w = finitePositive(omega)
+	if w <= 0.0 then
+		return 0.0
+	end
+	return w * normalizedTimeScale(timeScale)
+end
+
+-- Period in raw-clock seconds: T_eff = 2*pi/(omega*timeScale) = T_nom/timeScale.
+function WaveMath.EffectivePeriod(omega: number, timeScale: number?): number
+	local wEff = WaveMath.EffectiveOmega(omega, timeScale)
+	if wEff <= 0.0 then
+		return 0.0
+	end
+	return TWO_PI / wEff
+end
+
+-- Deep-water group speed on the sampler clock: cg = 0.5*(omega/k)*timeScale.
+-- Effective period and effective group speed use the same timeScale contract
+-- so envelope travel and crest phase stay coherent in raw-clock seconds.
+function WaveMath.EffectiveGroupSpeed(omega: number, k: number, timeScale: number?): number
+	local w = finitePositive(omega)
+	local kk = finitePositive(k)
+	if w <= 0.0 or kk <= 0.0 then
+		return 0.0
+	end
+	return 0.5 * (w / kk) * normalizedTimeScale(timeScale)
+end
+
+-- Finite-depth group speed: cg = 0.5 * cp * (1 + 2*k*h / sinh(2*k*h)),
+-- cp = omega/k.  Limits: kh -> 0 gives cg -> cp (shallow water); kh -> inf
+-- gives cg -> 0.5*cp (deep water).  For 2*k*h >= 20 the sinh term is < 1e-7
+-- and treated as the deep limit so sinh never overflows.  depth nil/<=0 uses
+-- the deep-water formula.
+function WaveMath.GroupSpeedFiniteDepth(omega: number, k: number, depth: number, gravityStuds: number?): number
+	local w = finitePositive(omega)
+	local kk = finitePositive(k)
+	if w <= 0.0 or kk <= 0.0 then
+		return 0.0
+	end
+	local smallK = kk <= 1.0e-9
+	if type(depth) ~= "number" or depth ~= depth or depth <= 0.0 or depth == math.huge then
+		if smallK then
+			return 0.0
+		end
+		return 0.5 * (w / kk)
+	end
+	local g = gravityOr(gravityStuds)
+	-- In the shallow limit k -> 0, omega/k is 0/0-prone; use sqrt(g*h).
+	local phase = if smallK then math.sqrt(g * depth) else w / kk
+	local x = 2.0 * kk * depth
+	local ratio = if x >= 20.0 then 0.0 else x / math.sinh(x)
+	return phase * 0.5 * (1.0 + ratio)
 end
 
 -- Solve g * k * tanh(k * h) = omega^2 for k with Newton iterations.
@@ -241,6 +327,18 @@ function WaveMath.Analyze(waveSet: any)
 			TotalVariance = 0,
 			Budget = 0,
 			Components = {},
+			Dominant = {
+				Key = nil,
+				Layer = nil,
+				Class = nil,
+				Wavelength = 0,
+				Amplitude = 0,
+				Omega = 0,
+				K = 0,
+				Period = 0,
+				NominalPeriod = 0,
+				EffectivePeriod = 0,
+			},
 		}
 	end
 	local waves = waveSet._waves
@@ -264,7 +362,17 @@ function WaveMath.Analyze(waveSet: any)
 	local budget = 0.0
 	local dominantWavelength = 0.0
 	local dominantAmplitude = -1.0
+	local dominantOmega = 0.0
+	local dominantK = 0.0
+	local dominantKey = nil
+	local dominantLayer = nil
+	local dominantClass = nil
 	local g = gravityOr(nil)
+	local timeScaleRaw: any = nil
+	if waveSet.config ~= nil then
+		timeScaleRaw = waveSet.config.timeScale
+	end
+	local timeScale = tonumber(timeScaleRaw) or 1.0
 	for i = 1, #waves do
 		local w = waves[i]
 		local wavelength = tonumber(w.wavelength) or 0.0
@@ -273,6 +381,9 @@ function WaveMath.Analyze(waveSet: any)
 		local omega = tonumber(w.angularFrequency) or PhysicsUnits.DeepWaterAngularFrequency(wavelength, g)
 		local steepness = tonumber(w.steepness) or 0.0
 		local period = TWO_PI / math.max(omega, 1.0e-9)
+		local nominalPeriod = WaveMath.NominalPeriod(omega)
+		local effectivePeriod = WaveMath.EffectivePeriod(omega, timeScale)
+		local groupSpeed = WaveMath.EffectiveGroupSpeed(omega, k, timeScale)
 		local variance = 0.5 * amplitude * amplitude
 		totalVariance += variance
 		budget += steepness
@@ -286,6 +397,12 @@ function WaveMath.Analyze(waveSet: any)
 			K = k,
 			Q = tonumber(w.Q) or 0.0,
 			Period = period,
+			NominalPeriod = nominalPeriod,
+			EffectivePeriod = effectivePeriod,
+			GroupSpeed = groupSpeed,
+			DirectionX = tonumber(w.directionX) or 0.0,
+			DirectionZ = tonumber(w.directionZ) or 0.0,
+			Phase = tonumber(w.phase) or 0.0,
 			Steepness = steepness,
 			Variance = variance,
 		}
@@ -294,11 +411,25 @@ function WaveMath.Analyze(waveSet: any)
 		then
 			dominantAmplitude = amplitude
 			dominantWavelength = wavelength
+			dominantOmega = omega
+			dominantK = k
+			dominantKey = w.Key
+			dominantLayer = w.Layer
+			dominantClass = w.Class or w.group
 		end
 	end
 
 	local dominantPeriod = if dominantWavelength > 0
 		then PhysicsUnits.DeepWaterPeriod(dominantWavelength, g)
+		else 0.0
+	local dominantNominalPeriod = if dominantOmega > 0
+		then WaveMath.NominalPeriod(dominantOmega)
+		else dominantPeriod
+	local dominantEffectivePeriod = if dominantOmega > 0
+		then WaveMath.EffectivePeriod(dominantOmega, timeScale)
+		else dominantPeriod
+	local dominantGroupSpeed = if dominantOmega > 0 and dominantK > 0
+		then WaveMath.EffectiveGroupSpeed(dominantOmega, dominantK, timeScale)
 		else 0.0
 
 	local peakWavelength = dominantWavelength
@@ -329,6 +460,19 @@ function WaveMath.Analyze(waveSet: any)
 		TotalVariance = totalVariance,
 		Budget = budget,
 		Components = components,
+		Dominant = {
+			Key = dominantKey,
+			Layer = dominantLayer,
+			Class = dominantClass,
+			Wavelength = dominantWavelength,
+			Amplitude = if dominantAmplitude > 0 then dominantAmplitude else 0.0,
+			Omega = dominantOmega,
+			K = dominantK,
+			Period = dominantPeriod,
+			NominalPeriod = dominantNominalPeriod,
+			EffectivePeriod = dominantEffectivePeriod,
+			GroupSpeed = dominantGroupSpeed,
+		},
 	}
 end
 

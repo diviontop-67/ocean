@@ -74,6 +74,12 @@ function VoyageSettlementService:_crew(sessionId: string): { Player }
 end
 
 function VoyageSettlementService:_fireDebrief(sessionId: string, payload: any)
+	-- Persist the bounded voyage logbook summary once per settled session.
+	if self.Ctx ~= nil and self.Ctx.VoyageLogbook ~= nil and type(self.Ctx.VoyageLogbook.RecordDebrief) == "function" then
+		pcall(function()
+			self.Ctx.VoyageLogbook:RecordDebrief(sessionId, payload)
+		end)
+	end
 	for _, player in ipairs(self:_crew(sessionId)) do
 		if player.Parent == Players and self.Ctx.Remotes ~= nil and self.Ctx.Remotes.VoyageDebrief ~= nil then
 			pcall(function()

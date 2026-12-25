@@ -68,6 +68,40 @@ function TutorialService:Show(player: Player, tipId: string): boolean
 	return true
 end
 
+--- Re-send an unexpired active cue to a late-joining/reloading client. Safe to
+--- call repeatedly; returns true only when a cue is actually emitted.
+function TutorialService:ResendActive(player: Player): boolean
+	if player == nil or player.Parent ~= Players then
+		return false
+	end
+	local active = self.ActiveTip[player]
+	if type(active) ~= "table" or type(active.TipId) ~= "string" then
+		return false
+	end
+	if Workspace:GetServerTimeNow() >= (tonumber(active.ExpiresAt) or 0) then
+		self.ActiveTip[player] = nil
+		return false
+	end
+	local catalog = self.Catalog
+	local tip = catalog ~= nil and catalog.Tips and catalog.Tips[active.TipId] or nil
+	if tip == nil then
+		return false
+	end
+	if self.Ctx.Remotes ~= nil and self.Ctx.Remotes.TutorialCue ~= nil then
+		pcall(function()
+			self.Ctx.Remotes.TutorialCue:FireClient(player, {
+				TipId = active.TipId,
+				Title = tip.Title,
+				Body = tip.Body,
+				ExpiresAt = active.ExpiresAt,
+				Resent = true,
+			})
+		end)
+		return true
+	end
+	return false
+end
+
 function TutorialService:Dismiss(player: Player, tipId: string): boolean
 	if player == nil or player.Parent ~= Players or type(tipId) ~= "string" or #tipId < 1 or #tipId > 48 then
 		return false

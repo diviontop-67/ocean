@@ -108,6 +108,10 @@ function ProgressionService:PublicProfile(profile: any)
 		LifetimeStats = table.clone(type(profile.LifetimeStats) == "table" and profile.LifetimeStats or {}),
 		SpecimensCollected = math.max(0, math.floor(tonumber(profile.SpecimensCollected) or 0)),
 		TrapSpecimen = table.clone(type(profile.TrapSpecimen) == "table" and profile.TrapSpecimen or {}),
+		UnlockedCosmetics = table.clone(type(profile.UnlockedCosmetics) == "table" and profile.UnlockedCosmetics or {}),
+		EquippedCosmetics = table.clone(type(profile.EquippedCosmetics) == "table" and profile.EquippedCosmetics or {}),
+		ProgressionUnlocks = table.clone(type(profile.ProgressionUnlocks) == "table" and profile.ProgressionUnlocks or {}),
+		VoyageLogbook = table.clone(type(profile.VoyageLogbook) == "table" and profile.VoyageLogbook or {}),
 	}
 end
 

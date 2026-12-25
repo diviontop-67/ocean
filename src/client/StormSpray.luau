@@ -39,7 +39,18 @@ API:
     self:setUnderwater(bool)
     self:setWindDirection(vector3)
     self:getWindDirection() -> Vector3
+    self:submitOceanEvent(raw) -- alias consumeOceanEvent; bounded queue
+    self:getEventStats()
     self:destroy()
+
+Crest spindrift improvements:
+  * Anchor emission direction combines the sampled crest normal with the live
+    wind heading + tilt (computeEmitDirection).
+  * Particle speed scales bounded with StormWindSpeed and local crest velocity.
+  * Emitter density follows score + breaking (+ wind factor); typed events
+    (CrestBreak/BowSplash/HullImpact/SideWash/RockImpact/DebrisSplash/
+    CharacterEntry) queue into <=6 pending bursts applied as bounded
+    ParticleEmitter:Emit packets on the nearest active pooled crest emitter.
 
 Options (all optional):
     waveSet, rigParent, camera, oceanWaves (OceanWaves module override),
@@ -319,6 +330,121 @@ local function newSprayEmitter(parent, name, texture, isMist)
 	return e
 end
 
+-- Typed crest/impact events -> bounded spray bursts (pure response table).
+local EVENT_BURSTS = {
+	CrestBreak = { Emission = 1.0, MaxParticles = 6, Density = 0.8 },
+	BowSplash = { Emission = 0.85, MaxParticles = 5, Density = 0.65 },
+	HullImpact = { Emission = 0.9, MaxParticles = 5, Density = 0.7 },
+	SideWash = { Emission = 0.8, MaxParticles = 4, Density = 0.6 },
+	RockImpact = { Emission = 1.0, MaxParticles = 6, Density = 0.75 },
+	DebrisSplash = { Emission = 0.6, MaxParticles = 3, Density = 0.5 },
+	CharacterEntry = { Emission = 0.45, MaxParticles = 3, Density = 0.4 },
+}
+
+function StormSpray.getEventBurst(kind)
+	if type(kind) ~= "string" then
+		return nil
+	end
+	local src = EVENT_BURSTS[kind]
+	if src == nil then
+		return nil
+	end
+	return { Emission = src.Emission, MaxParticles = src.MaxParticles, Density = src.Density }
+end
+
+-- Bounded particle packet count for one event burst.
+function StormSpray.computeEventEmitCount(energy, breaking, response, mobile)
+	if type(response) ~= "table" then
+		return 0
+	end
+	local e = tonumber(energy) or 0
+	if e ~= e or e < 0 then e = 0 elseif e > 1 then e = 1 end
+	local b = tonumber(breaking) or 0
+	if b ~= b or b < 0 then b = 0 elseif b > 1 then b = 1 end
+	local maxP = math.floor(tonumber(response.MaxParticles) or 4)
+	if maxP ~= maxP or maxP < 0 then maxP = 4 end
+	if mobile then
+		maxP = math.max(1, math.floor(maxP * 0.65))
+	end
+	local strength = 0.55 * e + 0.45 * b
+	local count = math.floor(1 + (maxP - 1) * strength * (tonumber(response.Emission) or 1) + 0.5)
+	if count < 1 then count = 1 elseif count > maxP then count = maxP end
+	return count
+end
+
+-- Emission direction from local crest normal + wind heading (radians above
+-- horizontal). Falls back to wind + tilt when the normal is invalid.
+function StormSpray.computeEmitDirection(normal, windDir, tiltRad)
+	local wind = windDir
+	if typeof(wind) ~= "Vector3" then
+		wind = DEFAULT_WIND
+	end
+	local wx, wz = wind.X, wind.Z
+	local wmag = math.sqrt(wx * wx + wz * wz)
+	if wmag < 1.0e-4 or wmag ~= wmag then
+		wx, wz = 0, 1
+	else
+		wx, wz = wx / wmag, wz / wmag
+	end
+	local tilt = tonumber(tiltRad) or 0.29
+	if tilt ~= tilt then
+		tilt = 0.29
+	end
+	local flat = Vector3.new(wx * math.cos(tilt), math.sin(tilt), wz * math.cos(tilt))
+	if typeof(normal) ~= "Vector3" then
+		return flat.Unit
+	end
+	local nx, ny, nz = normal.X, normal.Y, normal.Z
+	if nx ~= nx or ny ~= ny or nz ~= nz or math.abs(ny) < 1.0e-4 then
+		return flat.Unit
+	end
+	-- Combine wind heading with the crest's upwind-facing normal component.
+	local nFlat = math.sqrt(nx * nx + nz * nz)
+	local dir = flat
+	if nFlat > 1.0e-4 then
+		local strength = math.clamp(nFlat * (0.45 + 0.55 * math.abs(ny)) * 0.55, 0, 0.55)
+		dir = flat * (1 - strength) + Vector3.new(nx / nFlat, 0.35 * ny, nz / nFlat) * strength
+	end
+	if dir.Magnitude < 1.0e-4 then
+		return flat.Unit
+	end
+	local unit = dir.Unit
+	if unit.Y < -0.2 then
+		unit = Vector3.new(unit.X, -unit.Y * 0.5, unit.Z).Unit
+	end
+	return unit
+end
+
+-- Spray density factor from breaker/compression score and wind factor.
+function StormSpray.computeSprayDensity(score, breaking, windFactor)
+	local s = tonumber(score) or 0
+	if s ~= s then s = 0 elseif s < 0 then s = 0 elseif s > 1 then s = 1 end
+	local b = tonumber(breaking) or 0
+	if b ~= b then b = 0 elseif b < 0 then b = 0 elseif b > 1 then b = 1 end
+	local w = tonumber(windFactor) or 0
+	if w ~= w then w = 0 elseif w < 0 then w = 0 elseif w > 1 then w = 1 end
+	return math.clamp(s * (0.72 + 0.28 * w) + b * 0.22, 0, 1)
+end
+
+local function resolveOceanEvents(options, scriptObj)
+	if options ~= nil and options.oceanEvents ~= nil then
+		return options.oceanEvents
+	end
+	if scriptObj ~= nil and scriptObj.Parent ~= nil then
+		local ok, mod = pcall(function()
+			local child = scriptObj.Parent:FindFirstChild("OceanWaveEvents")
+			if child ~= nil then
+				return require(child)
+			end
+			return require(scriptObj.Parent:WaitForChild("OceanWaveEvents", 1))
+		end)
+		if ok and type(mod) == "table" and type(mod.sanitizeEvent) == "function" then
+			return mod
+		end
+	end
+	return nil
+end
+
 -- ===========================================================================
 -- Construction
 -- ===========================================================================
@@ -423,6 +549,13 @@ function StormSpray.new(options)
 			rate = baseRate * (if isMist then 0.35 else 1),
 			mist = isMist,
 			active = false,
+			normal = nil,
+			velocity = nil,
+			burst = 0,
+			speedFactor = 1,
+			baseSpeedMin = emitter.Speed.Min,
+			baseSpeedMax = emitter.Speed.Max,
+			emitDir = self._emitDir,
 		}
 	end
 	self._slots = slots
@@ -464,6 +597,35 @@ function StormSpray.new(options)
 	self._accum = 0
 	self._hasRefreshed = false
 
+	-- Bounded typed-event queue consumed on the existing refresh cadence.
+	self._oceanEvents = resolveOceanEvents(options, if script ~= nil then script else nil)
+	self._eventQueueCap = math.clamp(math.floor(tonumber(options.eventQueueCap) or (if isMobile then 10 else 16)), 4, 24)
+	self._eventQueue = {}
+	self._eventQueueDropped = 0
+	self._eventThrottle = nil
+	if self._oceanEvents ~= nil and type(self._oceanEvents.newThrottle) == "function" then
+		local okT, throttle = pcall(self._oceanEvents.newThrottle, {
+			cooldown = 0.12,
+			rateWindow = 1.0,
+			maxPerKind = 5,
+			maxActivePerKind = 2,
+			activeWindow = 0.5,
+			maxPerWindowGlobal = 8,
+			kinds = {
+				CrestBreak = { cooldown = 0.25, maxPerWindow = 4, activeWindow = 0.8, maxActivePerKind = 2 },
+				BowSplash = { cooldown = 0.25, maxPerWindow = 3, activeWindow = 0.6, maxActivePerKind = 1 },
+				HullImpact = { cooldown = 0.25, maxPerWindow = 3, activeWindow = 0.6, maxActivePerKind = 1 },
+				RockImpact = { cooldown = 0.25, maxPerWindow = 3, activeWindow = 0.7, maxActivePerKind = 2 },
+			},
+		})
+		if okT and throttle ~= nil then
+			self._eventThrottle = throttle
+		end
+	end
+	self._pendingBursts = {}
+	self._maxPendingBursts = 6
+	self._eventStats = { queued = 0, dropped = 0, processed = 0, throttled = 0, emitted = 0, skipped = 0 }
+
 	return self
 end
 
@@ -501,6 +663,9 @@ function StormSpray:_disableAll()
 	for i = 1, #slots do
 		local slot = slots[i]
 		slot.target = nil
+		slot.normal = nil
+		slot.velocity = nil
+		slot.burst = 0
 		if slot.active then
 			slot.active = false
 			slot.part.CFrame = PARK_CFRAME
@@ -513,6 +678,166 @@ function StormSpray:_disableAll()
 			emitter.Rate = 0
 		end
 	end
+	if self._pendingBursts ~= nil then
+		for i = #self._pendingBursts, 1, -1 do
+			self._pendingBursts[i] = nil
+		end
+	end
+end
+
+-- ===========================================================================
+-- Typed ocean event intake (bounded queue -> pending burst packets)
+-- ===========================================================================
+
+local function rawSprayFiniteNumber(value)
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+local function validateRawSprayEvent(raw)
+	if type(raw) ~= "table" or type(raw.Kind) ~= "string" then
+		return false
+	end
+	for _, key in ipairs({ "Sequence", "Time", "Energy", "Compression", "Breaking", "Seed" }) do
+		local value = raw[key]
+		if value ~= nil and not rawSprayFiniteNumber(value) then
+			return false
+		end
+	end
+	for _, key in ipairs({ "Position", "Normal", "WaterVelocity", "SourceVelocity" }) do
+		local value = raw[key]
+		if value ~= nil then
+			if typeof(value) == "Vector3" then
+				if not (rawSprayFiniteNumber(value.X) and rawSprayFiniteNumber(value.Y) and rawSprayFiniteNumber(value.Z)) then
+					return false
+				end
+			else
+				return false
+			end
+		end
+	end
+	return true
+end
+
+function StormSpray:submitOceanEvent(rawEvent)
+	if self._destroyed then
+		return false
+	end
+	local events = self._oceanEvents
+	if events == nil or type(events.sanitizeEvent) ~= "function" or self._eventQueue == nil then
+		return false
+	end
+	if not validateRawSprayEvent(rawEvent) then
+		return false
+	end
+	local event = events.sanitizeEvent(rawEvent)
+	if event == nil or EVENT_BURSTS[event.Kind] == nil then
+		return false
+	end
+	local queue = self._eventQueue
+	if #queue >= self._eventQueueCap then
+		table.remove(queue, 1)
+		self._eventQueueDropped += 1
+		self._eventStats.dropped += 1
+	end
+	queue[#queue + 1] = event
+	self._eventStats.queued += 1
+	return true
+end
+
+StormSpray.consumeOceanEvent = StormSpray.submitOceanEvent
+
+function StormSpray:_drainEventsToBursts(now)
+	local queue = self._eventQueue
+	if queue == nil or #queue == 0 then
+		return
+	end
+	local handled = 0
+	while #queue > 0 and handled < 4 do
+		local event = table.remove(queue, 1)
+		handled += 1
+		self._eventStats.processed += 1
+		if self._eventThrottle ~= nil and not self._eventThrottle:accept(event, now) then
+			self._eventStats.throttled += 1
+		else
+			local response = EVENT_BURSTS[event.Kind]
+			if response ~= nil then
+				local bursts = self._pendingBursts
+				if #bursts >= (self._maxPendingBursts or 6) then
+					table.remove(bursts, 1)
+					self._eventStats.skipped += 1
+				end
+				bursts[#bursts + 1] = {
+					kind = event.Kind,
+					x = event.Position.X,
+					y = event.Position.Y,
+					z = event.Position.Z,
+					energy = event.Energy,
+					breaking = event.Breaking,
+					response = response,
+				}
+			end
+		end
+	end
+end
+
+function StormSpray:_applyPendingBursts()
+	local bursts = self._pendingBursts
+	local slots = self._slots
+	if bursts == nil or slots == nil or #bursts == 0 then
+		return
+	end
+	local slotCount = #slots
+	for b = 1, #bursts do
+		local burst = bursts[b]
+		local bestSlot, bestD = nil, 10000 -- within ~100 studs of the event
+		for i = 1, slotCount do
+			local slot = slots[i]
+			if slot.active and slot.target ~= nil then
+				local tgt = slot.target
+				local dx = tgt.X - burst.x
+				local dz = tgt.Z - burst.z
+				local dSq = dx * dx + dz * dz
+				if dSq < bestD then
+					bestD = dSq
+					bestSlot = slot
+				end
+			end
+		end
+		if bestSlot ~= nil then
+			local count = StormSpray.computeEventEmitCount(burst.energy, burst.breaking, burst.response, self._mobile)
+			if count > 0 then
+				local ok = pcall(function()
+					bestSlot.emitter:Emit(count)
+				end)
+				if ok then
+					self._eventStats.emitted += count
+					local energy = math.clamp(tonumber(burst.energy) or 0, 0, 1)
+					local emission = tonumber(burst.response.Emission) or 0.5
+					bestSlot.burst = math.clamp((bestSlot.burst or 0) + emission * (0.5 + 0.5 * energy), 0, 1)
+				end
+			end
+		else
+			self._eventStats.skipped += 1
+		end
+	end
+	for b = #bursts, 1, -1 do
+		bursts[b] = nil
+	end
+end
+
+function StormSpray:getEventStats()
+	local stats = self._eventStats or {}
+	return {
+		queued = stats.queued or 0,
+		dropped = stats.dropped or 0,
+		processed = stats.processed or 0,
+		throttled = stats.throttled or 0,
+		emitted = stats.emitted or 0,
+		skipped = stats.skipped or 0,
+		queueSize = if self._eventQueue ~= nil then #self._eventQueue else 0,
+		capacity = self._eventQueueCap or 0,
+		pendingBursts = if self._pendingBursts ~= nil then #self._pendingBursts else 0,
+	}
 end
 
 function StormSpray:_isCameraUnderwater(waveSet, oceanWaves, camPos, t)
@@ -564,6 +889,7 @@ function StormSpray:_refresh(elapsed, camera)
 	self._camera = camera
 	local camPos = camera.CFrame.Position
 	local t = self:_now()
+	self:_drainEventsToBursts(t)
 	local waveSet = self._waveSet
 	local oceanWaves = resolveOceanWaves(self)
 	if waveSet == nil or oceanWaves == nil then
@@ -677,6 +1003,20 @@ function StormSpray:_refresh(elapsed, camera)
 						entry.z = s.z
 						entry.y = y
 						entry.score = score
+						entry.breaking = if breaking then math.clamp(foam + 0.25, 0, 1) else math.clamp(foam * 0.5, 0, 1)
+						local n = scratch.normal
+						if typeof(n) == "Vector3" and n.Magnitude > 1.0e-4 then
+							local nu = n.Unit
+							entry.nx, entry.ny, entry.nz = nu.X, nu.Y, nu.Z
+						else
+							entry.nx, entry.ny, entry.nz = 0, 1, 0
+						end
+						local v = scratch.velocity
+						if typeof(v) == "Vector3" then
+							entry.vx, entry.vy, entry.vz = v.X, v.Y, v.Z
+						else
+							entry.vx, entry.vy, entry.vz = 0, 0, 0
+						end
 					end
 				end
 			end
@@ -716,6 +1056,9 @@ function StormSpray:_refresh(elapsed, camera)
 			e.y = c.y
 			e.z = c.z
 			e.score = c.score
+			e.breaking = c.breaking or 0
+			e.nx, e.ny, e.nz = c.nx or 0, c.ny or 1, c.nz or 0
+			e.vx, e.vy, e.vz = c.vx or 0, c.vy or 0, c.vz or 0
 		end
 	end
 
@@ -792,8 +1135,22 @@ function StormSpray:_refresh(elapsed, camera)
 	if alpha > 1 then
 		alpha = 1
 	end
-	local emitDir = self._emitDir
 	local spawnLift = self._spawnLift
+	-- Wind speed from existing Workspace attrs (drives particle speed/density).
+	local windSpeed = 24
+	local wsAttr = Workspace:GetAttribute("StormWindSpeed")
+	if type(wsAttr) == "number" and wsAttr == wsAttr and wsAttr >= 0 then
+		windSpeed = math.clamp(wsAttr, 0, 80)
+	else
+		local okW, gw = pcall(function()
+			return Workspace.GlobalWind
+		end)
+		if okW and typeof(gw) == "Vector3" then
+			windSpeed = math.clamp(gw.Magnitude, 0, 80)
+		end
+	end
+	local windFactor = math.clamp(windSpeed / 48, 0, 1)
+	local burstDecay = math.exp(-math.max(elapsed, 0.001) * 2.2)
 
 	for i = 1, slotCount do
 		local slot = slots[i]
@@ -814,11 +1171,34 @@ function StormSpray:_refresh(elapsed, camera)
 					newPos = want
 				end
 			end
-			slot.part.CFrame = CFrame.lookAt(newPos, newPos + emitDir)
+			local crestNormal = nil
+			if c.nx ~= nil then
+				local nvec = Vector3.new(c.nx, c.ny or 1, c.nz or 0)
+				if nvec.Magnitude > 1.0e-4 then
+					crestNormal = nvec.Unit
+				end
+			end
+			local slotEmitDir = StormSpray.computeEmitDirection(crestNormal, self._windDir, self._emissionTilt)
+			slot.part.CFrame = CFrame.lookAt(newPos, newPos + slotEmitDir)
 			slot.target = want
 			slot.active = true
+			slot.normal = crestNormal
+			slot.emitDir = slotEmitDir
+			slot.burst = math.clamp((tonumber(slot.burst) or 0) * burstDecay, 0, 1)
 
-			local rate = slot.rate * (0.5 + 0.5 * math.clamp(c.score, 0, 1))
+			-- Speed follows wind + local crest orbital velocity; bounded scale.
+			local crestSpeed = math.sqrt((c.vx or 0) ^ 2 + (c.vy or 0) ^ 2 + (c.vz or 0) ^ 2)
+			local speedFactor = 0.78 + 0.34 * windFactor + 0.22 * math.clamp(crestSpeed / 12, 0, 1)
+			if math.abs((slot.speedFactor or 1) - speedFactor) > 0.03 and slot.baseSpeedMin ~= nil and slot.baseSpeedMax ~= nil then
+				slot.speedFactor = speedFactor
+				local emitterRef = slot.emitter
+				pcall(function()
+					emitterRef.Speed = NumberRange.new(slot.baseSpeedMin * speedFactor, slot.baseSpeedMax * speedFactor)
+				end)
+			end
+
+			local density = StormSpray.computeSprayDensity(c.score, c.breaking or 0, windFactor)
+			local rate = slot.rate * math.clamp(0.45 + 0.55 * density + 0.35 * slot.burst, 0, 1)
 			if rate < 0.05 then
 				rate = 0
 			end
@@ -832,6 +1212,8 @@ function StormSpray:_refresh(elapsed, camera)
 			end
 		else
 			slot.target = nil
+			slot.normal = nil
+			slot.burst = 0
 			if slot.active then
 				slot.active = false
 				slot.part.CFrame = PARK_CFRAME
@@ -845,6 +1227,7 @@ function StormSpray:_refresh(elapsed, camera)
 			end
 		end
 	end
+	self:_applyPendingBursts()
 end
 
 -- ===========================================================================
@@ -1035,6 +1418,13 @@ function StormSpray:destroy()
 	self._getTime = nil
 	self._targetWindDir = nil
 	self._emitDir = nil
+	self._eventQueue = nil
+	self._pendingBursts = nil
+	self._oceanEvents = nil
+	if self._eventThrottle ~= nil and type(self._eventThrottle.reset) == "function" then
+		self._eventThrottle:reset()
+	end
+	self._eventThrottle = nil
 end
 
 return StormSpray

@@ -55,6 +55,7 @@ function VoyageContextService.new(opts: any?)
 	opts = if type(opts) == "table" then opts else {}
 	local self = setmetatable({}, VoyageContextService)
 	self.Phase = "AwaitingValidatedPlayers"
+	self.PhaseRevision = 0
 	self.SessionId = nil
 	self.Seed = nil
 	self.Players = {}
@@ -83,8 +84,10 @@ function VoyageContextService:SetPhase(nextPhase: string): boolean
 	end
 	local previous = self.Phase
 	self.Phase = nextPhase
+	self.PhaseRevision = ((self.PhaseRevision or 0) + 1) % 4294967296
 	pcall(function()
 		Workspace:SetAttribute("TT_VoyagePhase", nextPhase)
+		Workspace:SetAttribute("TT_VoyagePhaseRevision", self.PhaseRevision)
 	end)
 	if self.OnPhaseChanged ~= nil then
 		pcall(self.OnPhaseChanged, nextPhase, previous, self)
@@ -108,6 +111,9 @@ function VoyageContextService:_ensureSeed()
 		seed = math.max(1, math.floor(os.clock() * 100000) % 2147483647)
 	end
 	self.Seed = seed
+	pcall(function()
+		Workspace:SetAttribute("TT_VoyageSeed", seed)
+	end)
 end
 
 function VoyageContextService:_acceptPlayer(player: Player): boolean
@@ -141,6 +147,10 @@ function VoyageContextService:_acceptPlayer(player: Player): boolean
 		Workspace:SetAttribute("TT_VoyageSessionId", sessionId)
 	end)
 	self:_ensureSeed()
+	pcall(function()
+		Workspace:SetAttribute("TT_VoyageSeed", self.Seed)
+		Workspace:SetAttribute("TT_VoyagePhaseRevision", self.PhaseRevision or 0)
+	end)
 	if not already and self.OnPlayerAccepted ~= nil then
 		pcall(self.OnPlayerAccepted, player, self)
 	end
@@ -160,9 +170,15 @@ function VoyageContextService:CheckNormalSailing(): ()
 	end
 	if self.Phase == "Departing" then
 		self.StartedAt = Workspace:GetServerTimeNow()
-		if self:SetPhase("ActiveVoyage") then
+		-- Publish the start timestamp before the durable phase revision so any
+		-- snapshot triggered by the phase attribute sees a complete voyage block.
+		pcall(function()
+			Workspace:SetAttribute("TT_VoyageStartedAt", self.StartedAt)
+		end)
+		if not self:SetPhase("ActiveVoyage") then
+			self.StartedAt = nil
 			pcall(function()
-				Workspace:SetAttribute("TT_VoyageStartedAt", self.StartedAt)
+				Workspace:SetAttribute("TT_VoyageStartedAt", nil)
 			end)
 		end
 	end
@@ -173,6 +189,10 @@ function VoyageContextService:Start(): ()
 		return
 	end
 	self.Started = true
+	pcall(function()
+		Workspace:SetAttribute("TT_VoyagePhase", self.Phase)
+		Workspace:SetAttribute("TT_VoyagePhaseRevision", self.PhaseRevision or 0)
+	end)
 	local function watchPlayer(player: Player)
 		self:_acceptPlayer(player)
 		table.insert(self.Connections, player:GetAttributeChangedSignal("VoyageMode"):Connect(function()
@@ -203,8 +223,11 @@ function VoyageContextService:Start(): ()
 			end
 			if self.Phase ~= "Closed" then
 				self.Phase = "AwaitingValidatedPlayers"
+				self.PhaseRevision = 0
 				pcall(function()
 					Workspace:SetAttribute("TT_VoyagePhase", self.Phase)
+					Workspace:SetAttribute("TT_VoyagePhaseRevision", 0)
+					Workspace:SetAttribute("TT_VoyageSeed", nil)
 				end)
 				if self.OnPhaseChanged ~= nil then
 					pcall(self.OnPhaseChanged, self.Phase, "Previous", self)
@@ -238,6 +261,7 @@ function VoyageContextService:BeginNextVoyage(newSessionId: string): boolean
 		self:SetPhase("Closed")
 	end
 	self.Phase = "AwaitingValidatedPlayers"
+	self.PhaseRevision = 0
 	self.SessionId = newSessionId
 	self.Seed = nil
 	self.Players = {}
@@ -246,6 +270,9 @@ function VoyageContextService:BeginNextVoyage(newSessionId: string): boolean
 	self.ReturnCommitted = false
 	pcall(function()
 		Workspace:SetAttribute("TT_VoyagePhase", self.Phase)
+		Workspace:SetAttribute("TT_VoyagePhaseRevision", 0)
+		Workspace:SetAttribute("TT_VoyageSeed", nil)
+		Workspace:SetAttribute("TT_VoyageStartedAt", nil)
 		Workspace:SetAttribute("TT_VoyageSessionId", newSessionId)
 	end)
 	for _, player in ipairs(Players:GetPlayers()) do
@@ -320,8 +347,10 @@ function VoyageContextService:Abort(reason: string?): boolean
 		ok = self:SetPhase("Aborted")
 	else
 		self.Phase = "Aborted"
+		self.PhaseRevision = ((self.PhaseRevision or 0) + 1) % 4294967296
 		pcall(function()
 			Workspace:SetAttribute("TT_VoyagePhase", "Aborted")
+			Workspace:SetAttribute("TT_VoyagePhaseRevision", self.PhaseRevision)
 		end)
 		if self.OnPhaseChanged ~= nil then
 			pcall(self.OnPhaseChanged, "Aborted", self.Phase, self)

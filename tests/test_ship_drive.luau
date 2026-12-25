@@ -15,7 +15,7 @@ local ShipConfig = require("../src/ship/ShipConfig")
 local ShipSailingController = require("../src/ship/ShipSailingController")
 local ShipInputValidator = require("../src/ship/ShipInputValidator")
 local ShipInputBindings = require("../src/gameplay_shared/ShipInputBindings")
-local ShipInputSetup = require("../src/gameplay_client/ShipInputSetup")
+local ShipInputSetup = require("../src/ship/ShipInputSetup")
 local ShipHud = require("../src/ship/ShipHud")
 
 local passed = 0
@@ -75,7 +75,7 @@ local controls = withControls({
 	MaxReverseSpeed = 8,
 	MaxAuxMotorAccel = 2.4,
 	AuxMotorEnabled = true,
-	LowSpeedYawAssist = 0.6,
+	LowSpeedYawAssist = 0.0,
 	ThrottleResponse = 2.2,
 })
 local gov = ShipSailingController.computeSpeedGovernor
@@ -149,7 +149,7 @@ local tRev = approach(0, -1, controls.ThrottleResponse, dt)
 check(tRev < 0 and tRev > -1, "reverse throttle smoothed smoothly")
 check(approach(0, 1, controls.ThrottleResponse, 0) == 0, "zero dt -> no throttle change")
 
--- 4. Low-speed yaw assist -------------------------------------------------------
+-- 4. Low-speed yaw assist (disabled in production; compatibility helper kept) ---
 local authority = ShipSailingController.computeLowSpeedAuthority
 check(near(authority(0, controls), 0.82, 1e-9), "authority at rest = 1 - 0.18")
 check(near(authority(3.5, controls), 0.5, 1e-9), "authority at 3.5 studs/s = 0.5")
@@ -161,51 +161,64 @@ check(near(authority(0.1, controls), 0.82, 1e-9), "authority floor keeps max at 
 check(authority(0 / 0, controls) == 0, "NaN speed -> zero authority")
 check(finite(authority(math.huge, controls)) and authority(math.huge, controls) == 0, "infinite speed -> zero authority")
 
+-- Locked P0: production config disables low-speed yaw assist entirely, so the
+-- helper yields zero at every speed with the real ShipConfig.Controls.
+check(ShipConfig.Controls.LowSpeedYawAssist == 0, "config LowSpeedYawAssist disabled (0.0)")
 local yawAssist = ShipSailingController.computeYawAssist
-local yawFwdRest = yawAssist(1, 0, controls)
+local prodAssistZero = true
+for _, speed in ipairs({ -10, -3, 0, 3, 10, 30 }) do
+	if yawAssist(1, speed, ShipConfig.Controls) ~= 0 or yawAssist(-1, speed, ShipConfig.Controls) ~= 0 then
+		prodAssistZero = false
+	end
+end
+check(prodAssistZero, "production controls produce zero yaw assist at every speed and rudder")
+check(yawAssist(1, 0, {}) == 0, "default LowSpeedYawAssist 0 when config field absent (assist disabled)")
+
+-- Compatibility math still works when a legacy config explicitly enables it.
+local assistControls = withControls({ LowSpeedYawAssist = 0.6 })
+local yawFwdRest = yawAssist(1, 0, assistControls)
 check(yawFwdRest < 0, "positive rudder at rest yaws starboard (negative world +Y)")
 check(near(yawFwdRest, -0.6 * 0.82, 1e-9), "yaw assist magnitude = LowSpeedYawAssist * authority at rest")
-check(yawAssist(-1, 0, controls) > 0, "negative rudder yaws port")
-check(near(yawAssist(-1, 0, controls), -yawFwdRest, 1e-9), "rudder sign symmetry")
-check(yawAssist(0, 0, controls) == 0, "zero rudder -> zero yaw assist")
-check(yawAssist(1, 7, controls) == 0 and yawAssist(1, 12, controls) == 0, "no yaw assist at/above fade speed")
-local yawFwd3 = yawAssist(1, 3, controls)
-local yawFwd5 = yawAssist(1, 5, controls)
+check(yawAssist(-1, 0, assistControls) > 0, "negative rudder yaws port")
+check(near(yawAssist(-1, 0, assistControls), -yawFwdRest, 1e-9), "rudder sign symmetry")
+check(yawAssist(0, 0, assistControls) == 0, "zero rudder -> zero yaw assist")
+check(yawAssist(1, 7, assistControls) == 0 and yawAssist(1, 12, assistControls) == 0, "no yaw assist at/above fade speed")
+local yawFwd3 = yawAssist(1, 3, assistControls)
+local yawFwd5 = yawAssist(1, 5, assistControls)
 check(yawFwd3 < 0 and math.abs(yawFwd3) < math.abs(yawFwdRest), "yaw assist fades with forward speed")
 check(math.abs(yawFwd5) < math.abs(yawFwd3) and yawFwd5 < 0, "yaw assist fades further at 5 studs/s")
-check(yawAssist(-1, 3, controls) > 0, "negative rudder assist sign forward at speed")
+check(yawAssist(-1, 3, assistControls) > 0, "negative rudder assist sign forward at speed")
 
 -- Astern reverses appropriately (matches rudder reversal).
-local yawAstern = yawAssist(1, -3, controls)
+local yawAstern = yawAssist(1, -3, assistControls)
 check(yawAstern > 0, "positive rudder astern yaws opposite sign (rudder reversal)")
 check(near(yawAstern, -yawFwd3, 1e-9), "astern yaw assist mirrors forward magnitude")
-check(yawAssist(-1, -3, controls) < 0, "port rudder astern mirrors")
+check(yawAssist(-1, -3, assistControls) < 0, "port rudder astern mirrors")
 
 -- Fade sweep: finite, capped by LowSpeedYawAssist, separate from rudder.
 local capped = true
 local maxAbs = 0
 for _, speed in ipairs({ -10, -7, -5, -2, -0.5, 0, 0.5, 2, 5, 7, 10, 30 }) do
-	local y = yawAssist(1, speed, controls)
-	if not finite(y) or math.abs(y) > controls.LowSpeedYawAssist + 1e-9 then
+	local y = yawAssist(1, speed, assistControls)
+	if not finite(y) or math.abs(y) > assistControls.LowSpeedYawAssist + 1e-9 then
 		capped = false
 	end
 	maxAbs = math.max(maxAbs, math.abs(y))
 end
 check(capped, "yaw assist finite and capped by LowSpeedYawAssist")
-check(maxAbs <= controls.LowSpeedYawAssist + 1e-9, "yaw assist never exceeds configured cap")
+check(maxAbs <= assistControls.LowSpeedYawAssist + 1e-9, "yaw assist never exceeds configured cap")
 
 local custom = withControls({ LowSpeedYawAssist = 0.3 })
 check(math.abs(yawAssist(1, 0, custom)) <= 0.3 + 1e-9, "custom LowSpeedYawAssist cap respected")
 check(near(yawAssist(1, 0, custom), -0.3 * 0.82, 1e-9), "custom LowSpeedYawAssist scales assist")
-check(near(yawAssist(1, 0, {}), -0.6 * 0.82, 1e-9), "default LowSpeedYawAssist 0.6 when config field absent")
-check(yawAssist(0 / 0, 0, controls) == 0, "NaN rudder -> zero yaw assist")
-check(yawAssist(math.huge, 0, controls) == 0, "huge rudder clamped to full, finite")
+check(yawAssist(0 / 0, 0, assistControls) == 0, "NaN rudder -> zero yaw assist")
+check(yawAssist(math.huge, 0, assistControls) == 0, "huge rudder clamped to full, finite")
 
 -- Separate from rudder: assist exists at zero speed where rudder force is zero,
 -- and changing RudderMaxAccel does not change the assist.
-check(ShipSailingController.computeRudderAccel(1, 0, controls) == 0, "rudder force zero at zero speed")
-check(yawAssist(1, 0, controls) ~= 0, "yaw assist active at zero speed")
-local rudderCapped = withControls({ RudderMaxAccel = 0.5 })
+check(ShipSailingController.computeRudderAccel(1, 0, assistControls) == 0, "rudder force zero at zero speed")
+check(yawAssist(1, 0, assistControls) ~= 0, "legacy-enabled yaw assist active at zero speed")
+local rudderCapped = withControls({ LowSpeedYawAssist = 0.6, RudderMaxAccel = 0.5 })
 check(near(yawAssist(1, 0, rudderCapped), yawFwdRest, 1e-9), "yaw assist independent of RudderMaxAccel cap")
 
 -- 5. Sail polar / existing governor behavior preserved ---------------------------

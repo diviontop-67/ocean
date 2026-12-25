@@ -48,6 +48,28 @@ end
 local HeldFishControllerModule = requireSibling("HeldFishController")
 local CookerVisualControllerModule = requireSibling("CookerVisualController")
 
+local function requireShared(name: string): any
+	local ok, mod = pcall(function()
+		if script == nil or script.Parent == nil or script.Parent.Parent == nil then
+			return nil
+		end
+		local shared = script.Parent.Parent:FindFirstChild("GameplayShared")
+		if shared == nil then
+			return nil
+		end
+		return shared:FindFirstChild(name)
+	end)
+	if ok and mod ~= nil then
+		local okReq, result = pcall(require, mod)
+		if okReq then
+			return result
+		end
+	end
+	return nil
+end
+
+local ShipConditionRules = requireShared("ShipConditionRules")
+
 local COOKER_REJECT_TEXT = {
 	NotAtSea = "You can only cook while underway at sea.",
 	TooFar = "Move closer to the galley cooker.",
@@ -189,7 +211,7 @@ function GameplayOverlay.new(player: Player, playerGui: PlayerGui, remotes: any,
 		Condition = { HullHealth = 100, BilgeWater = 0, Leaks = {}, Critical = false },
 		Anchor = "Raised",
 		Phase = tostring(Workspace:GetAttribute("TT_VoyagePhase") or "AwaitingValidatedPlayers"),
-		Monster = { Active = false, Id = nil, Phase = "Dormant", Health = 0, MaxHealth = 0, Vulnerable = false, Outcome = nil },
+		Monster = { Active = false, Id = nil, Phase = "Dormant", Health = 0, MaxHealth = 0, Vulnerable = false, Outcome = nil, AttackSide = nil, Objective = nil },
 		Trap = {
 			State = "Unavailable",
 			PortChainReady = false,
@@ -210,6 +232,7 @@ function GameplayOverlay.new(player: Player, playerGui: PlayerGui, remotes: any,
 		LastStationKind = nil,
 		LastCritical = false,
 		LastLeakSignature = "",
+		LastBilgeBand = "Dry",
 		CookerNearest = false,
 	}
 	self.PromptButtons = {}
@@ -328,7 +351,17 @@ function GameplayOverlay:_refreshStatus()
 	local hull = math.floor(tonumber(cond.HullHealth) or 100)
 	local bilge = math.floor(tonumber(cond.BilgeWater) or 0)
 	local anchor = tostring(self.State.Anchor or "Raised")
-	self.ShipLabel.Text = string.format("HULL %d · BILGE %d · ANCHOR %s", hull, bilge, string.upper(anchor))
+	local condView = if ShipConditionRules ~= nil then ShipConditionRules.Summarize({
+		HullHealth = hull,
+		BilgeWater = bilge,
+		Leaks = cond.Leaks,
+		HatchesSecured = cond.HatchesSecured == true or self.State.HatchesSecured == true,
+	}) else nil
+	if condView ~= nil then
+		self.ShipLabel.Text = string.format("%s · ANCHOR %s", condView.StatusText, string.upper(anchor))
+	else
+		self.ShipLabel.Text = string.format("HULL %d · BILGE %d · ANCHOR %s", hull, bilge, string.upper(anchor))
+	end
 	local weatherStage = tostring(Workspace:GetAttribute("StormWeatherStage") or "Calm")
 	local seaState = tostring(Workspace:GetAttribute("StormWeatherSeaState") or "Rough")
 	self.WeatherLabel.Text = string.format("WX %s · SEA %s", string.upper(weatherStage), string.upper(seaState))
@@ -359,37 +392,54 @@ function GameplayOverlay:_refreshStatus()
 		else table.concat(seatedNames, "/")
 	self.CrewLabel.Text = string.format("CREW %d/4 · STATIONS %s", crewCount, stationText)
 	local unpatched = {}
-	for _, leak in ipairs(type(cond.Leaks) == "table" and cond.Leaks or {}) do
-		if type(leak) == "table" and leak.IsPatched ~= true then
-			table.insert(unpatched, tostring(leak.ZoneId or "Hull"))
+	if condView ~= nil then
+		for _, zone in ipairs(condView.UnpatchedZones or {}) do
+			table.insert(unpatched, zone)
 		end
-	end
-	table.sort(unpatched)
-	local leakSignature = table.concat(unpatched, ",")
-	if leakSignature ~= "" and leakSignature ~= (self.State.LastLeakSignature or "") then
-		local port, starboard = false, false
-		for _, zone in ipairs(unpatched) do
-			if string.sub(zone, -7) == "Port" then
-				port = true
-			elseif string.sub(zone, -9) == "Starboard" then
-				starboard = true
+	else
+		for _, leak in ipairs(type(cond.Leaks) == "table" and cond.Leaks or {}) do
+			if type(leak) == "table" and leak.IsPatched ~= true then
+				table.insert(unpatched, tostring(leak.ZoneId or "Hull"))
 			end
 		end
-		local where = if port and starboard then "port/starboard repair points"
-			elseif port then "port repair point"
-			elseif starboard then "starboard repair point"
-			else "repair point"
-		self:ShowToast("HULL BREACH", string.format("Leak at %s — patch it at the %s, then pump the bilge.", table.concat(unpatched, ", "), where), "warning")
+		table.sort(unpatched)
+	end
+	local leakSignature = table.concat(unpatched, ",")
+	local showedLeakToast = false
+	if leakSignature ~= "" and leakSignature ~= (self.State.LastLeakSignature or "") then
+		local body = if condView ~= nil and type(condView.RepairHint) == "string"
+			then condView.RepairHint
+			else string.format("Leak at %s — patch it at a repair point, then pump the bilge.", table.concat(unpatched, ", "))
+		self:ShowToast("HULL BREACH", body, "warning")
+		showedLeakToast = true
 	end
 	self.State.LastLeakSignature = leakSignature
-	local critical = cond.Critical == true or hull <= 25 or bilge >= 70
+	local bilgeBand = if condView ~= nil then condView.BilgeState
+		elseif bilge >= 70 then "Flooding"
+		elseif bilge >= 40 then "Rising"
+		elseif bilge >= 10 then "Low"
+		else "Dry"
+	local bilgeRank = { Dry = 0, Low = 1, Rising = 2, Flooding = 3, Overflow = 4 }
+	local bandRank = bilgeRank[bilgeBand] or 0
+	local prevRank = bilgeRank[self.State.LastBilgeBand or "Dry"] or 0
+	if bandRank > prevRank and bandRank >= 2 and not showedLeakToast then
+		local body = if condView ~= nil and type(condView.RepairHint) == "string"
+			then condView.RepairHint
+			else "Bilge water rising — pump the bilge before it floods!"
+		self:ShowToast(if bilgeBand == "Rising" then "BILGE RISING" else "BILGE FLOODING", body, "warning")
+	end
+	self.State.LastBilgeBand = bilgeBand
+	local critical = cond.Critical == true or (condView ~= nil and condView.Critical == true) or hull <= 25 or bilge >= 70
 	self.ShipLabel.TextColor3 = if critical then PAL.Red else PAL.Parchment
 	local stripStroke = self.StatusStrip and self.StatusStrip:FindFirstChildOfClass("UIStroke")
 	if stripStroke ~= nil then
 		stripStroke.Color = if critical then PAL.Red else PAL.Brass
 	end
 	if critical and self.State.LastCritical ~= true then
-		self:ShowToast("CRITICAL", "Hull or bilge critical — repair leaks and pump the bilge!", "warning")
+		local body = if condView ~= nil and type(condView.RepairHint) == "string"
+			then condView.RepairHint
+			else "Hull or bilge critical — repair leaks and pump the bilge!"
+		self:ShowToast("CRITICAL", body, "warning")
 	end
 	self.State.LastCritical = critical
 	if self.Coordinator ~= nil then
@@ -482,9 +532,18 @@ function GameplayOverlay:_refreshMonsterHud()
 	local maxH = math.max(1, tonumber(monster.MaxHealth) or 1)
 	local hp = math.clamp(tonumber(monster.Health) or 0, 0, maxH)
 	self.MonsterHealthFill.Size = UDim2.fromScale(math.max(0.01, hp / maxH), 1)
-	local stateText = if monster.Vulnerable then "WEAK POINT!" else string.upper(tostring(monster.Phase or "Active"))
+	local stateText
+	if monster.Vulnerable then
+		stateText = "WEAK POINT!"
+	elseif monster.Phase == "Attacking" and type(monster.AttackSide) == "string" then
+		stateText = "BRACE " .. string.upper(monster.AttackSide)
+	elseif monster.Phase == "Resolved" and type(monster.Outcome) == "string" then
+		stateText = string.upper(monster.Outcome)
+	else
+		stateText = string.upper(tostring(monster.Phase or "Active"))
+	end
 	self.MonsterState.Text = stateText
-	self.MonsterState.TextColor3 = if monster.Vulnerable then PAL.Gold else PAL.Parchment
+	self.MonsterState.TextColor3 = if monster.Vulnerable then PAL.Gold else if monster.Phase == "Attacking" then PAL.Amber else PAL.Parchment
 end
 
 -- Station / interaction prompt --------------------------------------------------
@@ -1855,10 +1914,15 @@ function GameplayOverlay:_updateReadiness()
 	local hull = math.floor(tonumber(cond.HullHealth) or 100)
 	local bilge = math.floor(tonumber(cond.BilgeWater) or 0)
 	local ready = hull > 60 and bilge < 40
+	local shipStatus = if ready then "ready" else "needs attention"
+	if not ready and ShipConditionRules ~= nil then
+		local view = ShipConditionRules.Summarize({ HullHealth = hull, BilgeWater = bilge, Leaks = cond.Leaks })
+		shipStatus = string.format("needs attention (%s hull, %s bilge)", view.HullState, view.BilgeState)
+	end
 	local cargo = self.State.Cargo or {}
 	local rawCount = tonumber(self.Player:GetAttribute("RawFishCount")) or #(self.State.Inventory.Raw or {})
 	local cookedCount = tonumber(self.Player:GetAttribute("CookedFishCount")) or #(self.State.Inventory.Cooked or {})
-	self.ReadinessBody.Text = string.format("Crew %d/%d · %s\nHelm: %s · Ship: %s\nCargo %d/%d · Fish raw %d / cooked %d", crew, 4, mode, if helmAssigned then "manned" else "unmanned", if ready then "ready" else "needs attention", tonumber(cargo.UsedUnits) or 0, tonumber(cargo.MaxUnits) or 100, rawCount, cookedCount)
+	self.ReadinessBody.Text = string.format("Crew %d/%d · %s\nHelm: %s · Ship: %s\nCargo %d/%d · Fish raw %d / cooked %d", crew, 4, mode, if helmAssigned then "manned" else "unmanned", shipStatus, tonumber(cargo.UsedUnits) or 0, tonumber(cargo.MaxUnits) or 100, rawCount, cookedCount)
 end
 
 -- Remote wiring -----------------------------------------------------------------
@@ -2148,13 +2212,26 @@ function GameplayOverlay:_refreshShipSystems()
 		self.ShipSystemsAnchorLabel.Text = string.format("%s · load %d%%", anchor, math.floor(math.clamp(anchorLoad, 0, 1) * 100 + 0.5))
 	end
 	if self.ShipSystemsHullLabel ~= nil then
-		local leakCount = 0
-		for _, leak in ipairs(type(cond.Leaks) == "table" and cond.Leaks or {}) do
-			if type(leak) == "table" and leak.IsPatched ~= true then
-				leakCount += 1
+		if ShipConditionRules ~= nil then
+			local view = ShipConditionRules.Summarize({
+				HullHealth = hull,
+				BilgeWater = bilge,
+				Leaks = cond.Leaks,
+				HatchesSecured = self.State.HatchesSecured == true,
+			})
+			local leakPart = if view.UnpatchedCount > 0
+				then string.format("%d leak (%s)", view.UnpatchedCount, view.ZoneText)
+				else "No leaks"
+			self.ShipSystemsHullLabel.Text = string.format("Hull %d%% %s · Bilge %d%% %s · %s", hull, view.HullState, bilge, view.BilgeState, leakPart)
+		else
+			local leakCount = 0
+			for _, leak in ipairs(type(cond.Leaks) == "table" and cond.Leaks or {}) do
+				if type(leak) == "table" and leak.IsPatched ~= true then
+					leakCount += 1
+				end
 			end
+			self.ShipSystemsHullLabel.Text = string.format("Hull %d%% · Bilge %d%% · %d unpatched leak(s)", hull, bilge, leakCount)
 		end
-		self.ShipSystemsHullLabel.Text = string.format("Hull %d%% · Bilge %d%% · %d unpatched leak(s)", hull, bilge, leakCount)
 	end
 	if self.ShipSystemsGalleyLabel ~= nil then
 		local cooking = self.State.Cooking
@@ -2165,7 +2242,12 @@ function GameplayOverlay:_refreshShipSystems()
 		self.ShipSystemsFishingLabel.Text = "Cast from the helm panel; slow below 8 studs/s. F/click fights, C cancels."
 	end
 	if self.ShipSystemsCargoLabel ~= nil then
-		self.ShipSystemsCargoLabel.Text = string.format("Hatch: %s", if hatchSecured then "SECURED" else "OPEN")
+		if ShipConditionRules ~= nil then
+			local deck = ShipConditionRules.DeckStatus(hatchSecured, bilge)
+			self.ShipSystemsCargoLabel.Text = string.format("Hatch: %s · %s", if hatchSecured then "SECURED" else "OPEN", if deck.HighRisk then "DOWNFLOOD RISK — secure it" elseif hatchSecured then "no downflooding" else "secure before heavy seas")
+		else
+			self.ShipSystemsCargoLabel.Text = string.format("Hatch: %s", if hatchSecured then "SECURED" else "OPEN")
+		end
 	end
 	if self.ShipSystemsHatchBtn ~= nil then
 		self.ShipSystemsHatchBtn.Text = if hatchSecured then "OPEN HATCH" else "SECURE HATCH"
@@ -2453,20 +2535,27 @@ function GameplayOverlay:_connectRemotes()
 				Health = tonumber(payload.Health) or 100,
 				MaxHealth = tonumber(payload.MaxHealth) or 100,
 				Vulnerable = false,
+				AttackSide = nil,
+				Objective = payload.Objective,
 			}
 			self:ShowToast(tostring(payload.Title or "Monster!"), tostring(payload.Body or ""), "warning")
 		elseif kind == "AttackWarning" then
 			self.State.Monster.Phase = "Attacking"
 			self.State.Monster.Vulnerable = false
+			self.State.Monster.AttackSide = payload.Side
+			self.State.Monster.Objective = payload.Objective
 			self:ShowToast(tostring(payload.Title or "Attack incoming"), tostring(payload.Body or ""), "warning")
 		elseif kind == "Vulnerable" then
 			self.State.Monster.Phase = "VulnerableWindow"
 			self.State.Monster.Vulnerable = true
+			self.State.Monster.AttackSide = nil
+			self.State.Monster.Objective = payload.Objective or self.State.Monster.Objective
 			self.State.Monster.Health = tonumber(payload.Health) or self.State.Monster.Health
 			self.State.Monster.MaxHealth = tonumber(payload.MaxHealth) or self.State.Monster.MaxHealth
 			self:ShowToast(tostring(payload.Title or "Weak point exposed!"), tostring(payload.Body or ""), "action")
 		elseif kind == "Resolved" then
 			self.State.Monster.Active = false
+			self.State.Monster.AttackSide = nil
 			self.State.Monster.Outcome = payload.Outcome
 			self:ShowToast(tostring(payload.Title or "Encounter resolved"), tostring(payload.Body or ""), if payload.Outcome == "Defeated" then "success" else "info")
 		elseif kind == "Clue" then
@@ -2591,6 +2680,11 @@ function GameplayOverlay:Update(dt: number)
 			self.State.Monster.Health = tonumber(root:GetAttribute("TT_MonsterHealth")) or self.State.Monster.Health
 			self.State.Monster.MaxHealth = tonumber(root:GetAttribute("TT_MonsterMaxHealth")) or self.State.Monster.MaxHealth
 			self.State.Monster.Vulnerable = root:GetAttribute("TT_MonsterVulnerable") == true
+			self.State.Monster.AttackSide = root:GetAttribute("TT_MonsterAttackSide")
+			local objectiveAttr = root:GetAttribute("TT_MonsterObjective")
+			if type(objectiveAttr) == "string" and objectiveAttr ~= "" then
+				self.State.Monster.Objective = objectiveAttr
+			end
 			if root:GetAttribute("TT_MonsterLastOutcome") ~= nil then
 				self.State.Monster.Outcome = root:GetAttribute("TT_MonsterLastOutcome")
 			end

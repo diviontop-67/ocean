@@ -35,3 +35,25 @@ Evidence: `switch_loop_evidence.json`. Two consecutive 50-switch loops were driv
 - Face/triangle count varied 1544–1556 with dynamic cave-mask/region state (vertices fixed at 841); not an instance or material leak.
 
 The first loop's Workspace child count grew once (27 → 28) from a transient non-ocean scene object, while `OceanNear`, its SurfaceAppearance child and the look template folder stayed fixed; the second isolated loop showed zero Workspace child/descendant change. Pure profile/palette stability is additionally covered by `tests/test_ocean_look_switch_loop.luau` (516 checks).
+
+## Navy revision (2026-12-25, post-matrix)
+
+The original matrix above captures the pre-fix material binding, where the generated Abyssal Glass / Wind-Combed Steel `ColorMap` PNGs were opaque grey RGB and, under `SurfaceAppearance.AlphaMode.Overlay`, covered the vertex navy palette with silver-grey.
+
+Fix applied after the matrix:
+
+- `StormOceanLookProfiles`: both new looks now bind the approved V6 alpha-fleck overlay ColorMap (`rbxassetid://103460126307086`) and V6 roughness map (`rbxassetid://99490818682928`); each keeps its unique NormalMap (`75122607752023` / `108774385257248`), UV/scroll profile, foam scalars and wave shape.
+- Palette transforms moved to visible navy without crushing luminance: Abyssal Glass `BandTint = rgb(30, 70, 122)`, multipliers `0.94/0.97/1.00/1.02`; Steel `BandTint = rgb(42, 84, 136)`, multipliers `0.96/0.99/1.02/1.04`; bands 1-3 blend toward navy (0.12-0.24), Band0 uses a light 0.03 navy lift so troughs do not quantize to black; Fresnel/Specular references are cool navy-blue.
+- `ReplicatedStorage.TT_OceanLooks` templates and `tools/sync_storm_ocean.sh` updated to the same bindings; place saved (v302).
+- Verification captures (anchored ship `-300, 4, -120`, FullStorm; plus Abyssal Lull) are in `navy_revision_2026-12-25/`. Sampled FullStorm ocean patch means: V6 `rgb(9.2,10.9,14.2)` lum `10.8`, Abyssal `rgb(9.4,10.4,20.6)` lum `10.9`, Wind `rgb(9.7,14.9,27.8)` lum `14.7`; B/R ratios `1.54 / 2.19 / 2.85`. Both new looks now read as visible navy close to V6 luminance, with distinct smooth vs wind-combed wave structure.
+
+
+## Caustic look (2026-12-25, place v307)
+
+Added a fourth ocean look, `Caustic`, without changing V6 / Abyssal Glass / Wind-Combed Steel. It reuses the title-menu water assets as a wave-following overlay on `OceanNear`:
+
+- `WaterCausticsA` `rbxassetid://121388592486030` (primary caustic lines, `rgb(205,222,232)`, transparency 0.24)
+- `WaterCausticsB` `rbxassetid://100144539724164` (secondary network, `rgb(214,255,248)`, transparency 0.42)
+- 44-stud texture tiling, slow caustic scroll `(0.045,-0.028)` / `(-0.024,0.032)`, V6 overlay/roughness base maps, storm-teal palette tint, caustic wake/foam styling.
+- Studio `TT_OceanLooks.Caustic` template created; Ocean Look Lab has a fourth **Caustic** button (dynamic layout).
+- Verified in Studio via real click: `OceanLookActive=Caustic`, `OceanLookTemplateApplied=Caustic`, template maps V6 Color/Normal/Roughness; caustic line network rendered across the ocean in FullStorm. Capture: `Caustic_FullStorm_2026-12-25.png`.

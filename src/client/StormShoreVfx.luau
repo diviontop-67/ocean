@@ -13,6 +13,13 @@ windward basis (formation point bases + emitter acceleration) over ~1-3 s on
 the existing update cadence, without recreating any instances.  Live/target
 heading degrees are published to Workspace.PoolDebug (ShoreWindTargetDeg /
 ShoreWindAppliedDeg).
+
+Typed ocean events: submitOceanEvent(raw) / consumeOceanEvent normalize via
+OceanWaveEvents into a bounded drop-oldest queue (<=16). update() drains <=2
+events/frame through a per-kind throttle; RockImpact / WaveSlap / CrestBreak /
+DebrisSplash / SideWash select the nearest breaker/rock point (point scale
+stretches reach), add a decaying burst/surf density boost and emit a bounded
+packet (<=8 particles) on that point's existing pooled ParticleEmitter.
 ]]
 
 local RunService = game:GetService("RunService")
@@ -68,6 +75,90 @@ local function windwardPoint(f, wx, wz, lateral)
 	return cx + sideX * lateral, cz + sideZ * lateral
 end
 
+-- Typed shore-break / surf event responses (RockImpact, WaveSlap, CrestBreak...)
+local EVENT_RESPONSES = {
+	RockImpact = { Burst = 1.0, Radius = 30, Emission = 6 },
+	WaveSlap = { Burst = 0.8, Radius = 38, Emission = 5 },
+	CrestBreak = { Burst = 0.7, Radius = 46, Emission = 4 },
+	DebrisSplash = { Burst = 0.45, Radius = 26, Emission = 3 },
+	SideWash = { Burst = 0.5, Radius = 30, Emission = 3 },
+}
+
+function StormShoreVfx.getEventResponse(kind)
+	if type(kind) ~= "string" then
+		return nil
+	end
+	local src = EVENT_RESPONSES[kind]
+	if src == nil then
+		return nil
+	end
+	return { Burst = src.Burst, Radius = src.Radius, Emission = src.Emission }
+end
+
+-- Nearest shore/rock point within maxDist (point.scale stretches reach).
+-- points: array of { x = number, z = number, scale = number? }.
+-- Returns index, distance (nil, math.huge when none in range).
+function StormShoreVfx.selectShorePoint(points, x, z, maxDist)
+	if type(points) ~= "table" then
+		return nil, math.huge
+	end
+	local px = tonumber(x) or 0
+	local pz = tonumber(z) or 0
+	local baseReach = math.max(tonumber(maxDist) or 30, 1)
+	local bestIndex, bestDistSq = nil, math.huge
+	for i = 1, #points do
+		local p = points[i]
+		if type(p) == "table" then
+			local dx = (tonumber(p.x) or tonumber(p.X) or 0) - px
+			local dz = (tonumber(p.z) or tonumber(p.Z) or 0) - pz
+			local reach = baseReach * math.max(tonumber(p.scale) or 1, 0.25)
+			local dSq = dx * dx + dz * dz
+			if dSq <= reach * reach and dSq < bestDistSq then
+				bestDistSq = dSq
+				bestIndex = i
+			end
+		end
+	end
+	if bestIndex == nil then
+		return nil, math.huge
+	end
+	return bestIndex, math.sqrt(bestDistSq)
+end
+
+-- Bounded particle count for one shore event burst (never a giant packet).
+function StormShoreVfx.computeEventEmitCount(energy, breaking, scale, baseEmission)
+	local e = tonumber(energy) or 0
+	if e ~= e or e < 0 then e = 0 elseif e > 1 then e = 1 end
+	local b = tonumber(breaking) or 0
+	if b ~= b or b < 0 then b = 0 elseif b > 1 then b = 1 end
+	local s = tonumber(scale) or 1
+	if s ~= s or s <= 0 then s = 1 elseif s > 2.5 then s = 2.5 end
+	local base = tonumber(baseEmission) or 4
+	if base ~= base or base < 0 then base = 4 end
+	local count = math.floor((1 + base * (0.45 + 0.55 * e + 0.2 * b)) * s + 0.5)
+	if count < 1 then count = 1 elseif count > 8 then count = 8 end
+	return count
+end
+
+local function resolveOceanEvents(options, scriptObj)
+	if options ~= nil and options.oceanEvents ~= nil then
+		return options.oceanEvents
+	end
+	if scriptObj ~= nil and scriptObj.Parent ~= nil then
+		local ok, mod = pcall(function()
+			local child = scriptObj.Parent:FindFirstChild("OceanWaveEvents")
+			if child ~= nil then
+				return require(child)
+			end
+			return require(scriptObj.Parent:WaitForChild("OceanWaveEvents", 1))
+		end)
+		if ok and type(mod) == "table" and type(mod.sanitizeEvent) == "function" then
+			return mod
+		end
+	end
+	return nil
+end
+
 function StormShoreVfx.new(OceanWaves, options)
 	options = options or {}
 	local self = setmetatable({}, StormShoreVfx)
@@ -98,6 +189,32 @@ function StormShoreVfx.new(OceanWaves, options)
 	self.Folder = nil
 	self.SumAmp = 12
 	self.Scratch = OceanWaves.newSampleTable()
+	self.OceanEvents = resolveOceanEvents(options, if script ~= nil then script else nil)
+	self.EventQueueCap = math.clamp(math.floor(tonumber(options.eventQueueCap) or 16), 4, 32)
+	self.EventQueue = {}
+	self.EventQueueDropped = 0
+	self.EventEmitted = 0
+	self.EventProcessed = 0
+	self.EventThrottled = 0
+	self.EventThrottle = nil
+	if self.OceanEvents ~= nil and type(self.OceanEvents.newThrottle) == "function" then
+		local okT, throttle = pcall(self.OceanEvents.newThrottle, {
+			cooldown = 0.15,
+			rateWindow = 1.0,
+			maxPerKind = 4,
+			maxActivePerKind = 2,
+			activeWindow = 0.6,
+			maxPerWindowGlobal = 6,
+			kinds = {
+				RockImpact = { cooldown = 0.20, maxPerWindow = 3, activeWindow = 0.8, maxActivePerKind = 2 },
+				WaveSlap = { cooldown = 0.20, maxPerWindow = 3, activeWindow = 0.7, maxActivePerKind = 2 },
+				CrestBreak = { cooldown = 0.25, maxPerWindow = 3, activeWindow = 0.8, maxActivePerKind = 2 },
+			},
+		})
+		if okT and throttle ~= nil then
+			self.EventThrottle = throttle
+		end
+	end
 	self:setWaveSet(self.WaveSet)
 	return self
 end
@@ -230,6 +347,8 @@ function StormShoreVfx:_build()
 			emitter = e,
 			phase = b.phase or (i * 1.3),
 			rate = 0,
+			burst = 0,
+			surf = 0,
 			formation = b.formation,
 			lateral = b.lateral,
 		}
@@ -305,6 +424,121 @@ function StormShoreVfx:_applyWindToPoints()
 	end
 end
 
+local function rawEventFiniteNumber(value)
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+local function validateRawShoreEvent(raw)
+	if type(raw) ~= "table" or type(raw.Kind) ~= "string" then
+		return false
+	end
+	for _, key in ipairs({ "Sequence", "Time", "Energy", "Compression", "Breaking", "Seed" }) do
+		local value = raw[key]
+		if value ~= nil and not rawEventFiniteNumber(value) then
+			return false
+		end
+	end
+	for _, key in ipairs({ "Position", "Normal", "WaterVelocity", "SourceVelocity" }) do
+		local value = raw[key]
+		if value ~= nil then
+			if typeof(value) == "Vector3" then
+				if not (rawEventFiniteNumber(value.X) and rawEventFiniteNumber(value.Y) and rawEventFiniteNumber(value.Z)) then
+					return false
+				end
+			else
+				return false
+			end
+		end
+	end
+	return true
+end
+
+-- Bounded typed-event sink for shore break / surf events.
+function StormShoreVfx:submitOceanEvent(rawEvent)
+	local events = self.OceanEvents
+	if events == nil or type(events.sanitizeEvent) ~= "function" or self.EventQueue == nil then
+		return false
+	end
+	if not validateRawShoreEvent(rawEvent) then
+		return false
+	end
+	local event = events.sanitizeEvent(rawEvent)
+	if event == nil or EVENT_RESPONSES[event.Kind] == nil then
+		return false
+	end
+	local queue = self.EventQueue
+	if #queue >= (self.EventQueueCap or 16) then
+		table.remove(queue, 1)
+		self.EventQueueDropped += 1
+	end
+	queue[#queue + 1] = event
+	return true
+end
+
+StormShoreVfx.consumeOceanEvent = StormShoreVfx.submitOceanEvent
+
+function StormShoreVfx:_drainOceanEvents(now)
+	local queue = self.EventQueue
+	if queue == nil or #queue == 0 then
+		return 0
+	end
+	local handled = 0
+	local limit = 2
+	while handled < limit and #queue > 0 do
+		local event = table.remove(queue, 1)
+		handled += 1
+		self.EventProcessed += 1
+		if self.EventThrottle ~= nil and not self.EventThrottle:accept(event, now) then
+			self.EventThrottled += 1
+		else
+			self:_applyShoreEvent(event, now)
+		end
+	end
+	return handled
+end
+
+function StormShoreVfx:_applyShoreEvent(event, now)
+	local response = EVENT_RESPONSES[event.Kind]
+	if response == nil then
+		return false
+	end
+	local pos = event.Position
+	local index = StormShoreVfx.selectShorePoint(self.Points, pos.X, pos.Z, response.Radius or 30)
+	if index == nil then
+		return false
+	end
+	local p = self.Points[index]
+	if p == nil or p.emitter == nil then
+		return false
+	end
+	local energy = clamp(tonumber(event.Energy) or 0, 0, 1)
+	local breaking = clamp(tonumber(event.Breaking) or 0, 0, 1)
+	local compression = clamp(tonumber(event.Compression) or 0, 0, 1)
+	local strength = clamp(0.6 * energy + 0.3 * breaking + 0.1 * compression, 0, 1)
+	p.burst = clamp((tonumber(p.burst) or 0) + strength * (response.Burst or 0.5), 0, 1)
+	p.surf = clamp(math.max(tonumber(p.surf) or 0, 0.35 + 0.65 * strength), 0, 1)
+	local count = StormShoreVfx.computeEventEmitCount(energy, breaking, p.scale or 1, response.Emission or 4)
+	local ok = pcall(function()
+		p.emitter:Emit(count)
+	end)
+	if ok then
+		self.EventEmitted += count
+		return true
+	end
+	return false
+end
+
+function StormShoreVfx:getEventStats()
+	return {
+		queued = if self.EventQueue ~= nil then #self.EventQueue else 0,
+		capacity = self.EventQueueCap or 0,
+		dropped = self.EventQueueDropped or 0,
+		processed = self.EventProcessed or 0,
+		emitted = self.EventEmitted or 0,
+		throttled = self.EventThrottled or 0,
+	}
+end
+
 function StormShoreVfx:start()
 	if self.Running then
 		return self
@@ -359,14 +593,19 @@ function StormShoreVfx:update(dt)
 	end
 	local OceanWaves = self.OceanWaves
 	local t = Workspace:GetServerTimeNow()
+	self:_drainOceanEvents(t)
 	local cam = Workspace.CurrentCamera
 	local camPos = if cam ~= nil then cam.CFrame.Position else Vector3.zero
 	local threshold = self.SumAmp * 0.13
 	local norm = math.max(self.SumAmp * 0.52, 1e-3)
 	local scratch = self.Scratch
 	local cull2 = DEFAULTS.distance * DEFAULTS.distance
+	local burstDecay = math.exp(-step * 1.8)
+	local surfDecay = math.exp(-step * 1.1)
 	for i = 1, #self.Points do
 		local p = self.Points[i]
+		p.burst = (p.burst or 0) * burstDecay
+		p.surf = (p.surf or 0) * surfDecay
 		local dx = p.x - camPos.X
 		local dz = p.z - camPos.Z
 		if dx * dx + dz * dz > cull2 then
@@ -387,7 +626,10 @@ function StormShoreVfx:update(dt)
 		local distCam = (Vector3.new(wx, h, wz) - camPos).Magnitude
 		local crest = math.clamp((h - threshold) / norm, 0, 1)
 		local pulse = 0.68 + 0.32 * math.sin(t * 1.9 + p.phase)
-		local target = if distCam < DEFAULTS.distance then crest * crest * pulse * self.MaxRate else 0
+		-- Event-driven surf/rock bursts raise density without exceeding MaxRate.
+		local boost = math.clamp((p.burst or 0) * 0.55 + (p.surf or 0) * 0.35, 0, 1)
+		local activity = math.clamp(crest * crest + boost * 0.55, 0, 1)
+		local target = if distCam < DEFAULTS.distance then activity * pulse * self.MaxRate else 0
 		p.rate += (target - p.rate) * 0.35
 		if math.abs(p.rate - p.emitter.Rate) > 0.2 then
 			p.emitter.Rate = p.rate
@@ -407,6 +649,10 @@ function StormShoreVfx:destroy()
 		self.Folder = nil
 	end
 	self.Points = {}
+	self.EventQueue = {}
+	if self.EventThrottle ~= nil and type(self.EventThrottle.reset) == "function" then
+		self.EventThrottle:reset()
+	end
 end
 
 return StormShoreVfx

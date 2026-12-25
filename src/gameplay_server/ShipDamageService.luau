@@ -5,11 +5,48 @@ Repairs patch leaks; bilge pump removes accumulated water; sustained flooding or
 zero hull triggers the ship-loss rescue outcome once per voyage.
 ]]
 
-local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
+local Workspace: any = nil
+local RunService: any = nil
+pcall(function()
+	Workspace = game:GetService("Workspace")
+end)
+pcall(function()
+	RunService = game:GetService("RunService")
+end)
+
+local ShipConditionRules: any = nil
+pcall(function()
+	ShipConditionRules = require("../gameplay_shared/ShipConditionRules")
+end)
+if ShipConditionRules == nil then
+	pcall(function()
+		local rs = game:GetService("ReplicatedStorage")
+		local folder = rs:FindFirstChild("GameplayShared")
+		local mod = folder and folder:FindFirstChild("ShipConditionRules")
+		if mod ~= nil then
+			ShipConditionRules = require(mod)
+		end
+	end)
+end
+
+local AnalyticsSchema: any = nil
+pcall(function()
+	AnalyticsSchema = require("../gameplay_shared/AnalyticsSchema")
+end)
+if AnalyticsSchema == nil then
+	pcall(function()
+		local rs = game:GetService("ReplicatedStorage")
+		local folder = rs:FindFirstChild("GameplayShared")
+		local mod = folder and folder:FindFirstChild("AnalyticsSchema")
+		if mod ~= nil then
+			AnalyticsSchema = require(mod)
+		end
+	end)
+end
 
 local ShipDamageService = {}
 ShipDamageService.__index = ShipDamageService
+ShipDamageService.Rules = ShipConditionRules
 
 local VALID_ZONES = {
 	BowPort = true,
@@ -33,7 +70,20 @@ function ShipDamageService.new(ctx: any)
 	self.Connection = nil
 	self.RepairPulseToken = 0
 	self.RepairActive = false
+	self.CriticalLogged = false
 	return self
+end
+
+local function nowSeconds(): number
+	if Workspace ~= nil then
+		local ok, value = pcall(function()
+			return Workspace:GetServerTimeNow()
+		end)
+		if ok and type(value) == "number" then
+			return value
+		end
+	end
+	return os.clock()
 end
 
 function ShipDamageService:ResetForVoyage()
@@ -42,6 +92,7 @@ function ShipDamageService:ResetForVoyage()
 	self.State = { HullHealth = self.MaxHull, BilgeWater = 0, Leaks = {} }
 	self.LostFired = false
 	self.CriticalSince = nil
+	self.CriticalLogged = false
 	self.Dirty = true
 	self:_publish()
 end
@@ -86,7 +137,54 @@ function ShipDamageService:_pulseRepairActive()
 end
 
 function ShipDamageService:IsCritical(): boolean
+	if ShipConditionRules ~= nil then
+		return ShipConditionRules.IsCritical(self.State.HullHealth, self.State.BilgeWater)
+	end
 	return self.State.HullHealth <= 25 or self.State.BilgeWater >= 70
+end
+
+function ShipDamageService:_hatchesSecured(root: any): boolean
+	if root == nil then
+		return false
+	end
+	local ok, secured = pcall(function()
+		return root:GetAttribute("TT_HatchesSecured") == true or root:GetAttribute("TT_DeckWaterHatchesSecured") == true
+	end)
+	return ok and secured == true
+end
+
+function ShipDamageService:GetConditionSnapshot(): any
+	local root = self.Ctx ~= nil and self.Ctx.ServiceUtil ~= nil and self.Ctx.ServiceUtil.getShipRoot() or nil
+	local hatchesSecured = self:_hatchesSecured(root)
+	if ShipConditionRules ~= nil then
+		return ShipConditionRules.Summarize({
+			HullHealth = self.State.HullHealth,
+			BilgeWater = self.State.BilgeWater,
+			Leaks = self:GetLeakList(),
+			HatchesSecured = hatchesSecured,
+		})
+	end
+	return {
+		HullHealth = math.floor(self.State.HullHealth + 0.5),
+		BilgeWater = math.floor(self.State.BilgeWater + 0.5),
+		Critical = self:IsCritical(),
+		HatchesSecured = hatchesSecured,
+	}
+end
+
+--- Server-side structured analytics helper (primary crew player, bounded value).
+function ShipDamageService:_logAnalytics(eventName: string, value: number?)
+	if self.Ctx == nil or self.Ctx.Analytics == nil or type(self.Ctx.Analytics.Log) ~= "function" then
+		return
+	end
+	local sessionId = self.Ctx.Voyage ~= nil and self.Ctx.Voyage.SessionId or nil
+	local crew = self.Ctx.ServiceUtil ~= nil and self.Ctx.ServiceUtil.getCrewPlayersInSession(sessionId) or nil
+	local primary = if type(crew) == "table" then crew[1] else nil
+	local safeValue = value
+	if AnalyticsSchema ~= nil and type(AnalyticsSchema.SanitizeValue) == "function" then
+		safeValue = AnalyticsSchema.SanitizeValue(eventName, value)
+	end
+	pcall(self.Ctx.Analytics.Log, primary, eventName, safeValue)
 end
 
 function ShipDamageService:GetLeakList()
@@ -101,25 +199,46 @@ function ShipDamageService:GetLeakList()
 end
 
 function ShipDamageService:_publish()
+	local root = self.Ctx.ServiceUtil ~= nil and self.Ctx.ServiceUtil.getShipRoot() or nil
+	local hatchesSecured = self:_hatchesSecured(root)
 	local payload = {
 		HullHealth = math.floor(self.State.HullHealth + 0.5),
 		BilgeWater = math.floor(self.State.BilgeWater + 0.5),
 		Leaks = self:GetLeakList(),
 		Critical = self:IsCritical(),
 	}
+	if ShipConditionRules ~= nil then
+		local summary = ShipConditionRules.Summarize({
+			HullHealth = self.State.HullHealth,
+			BilgeWater = self.State.BilgeWater,
+			Leaks = payload.Leaks,
+			HatchesSecured = hatchesSecured,
+		})
+		for key, value in pairs(summary) do
+			if payload[key] == nil then
+				payload[key] = value
+			end
+		end
+	end
 	local key = tostring(payload.HullHealth) .. ":" .. tostring(payload.BilgeWater) .. ":" .. tostring(#payload.Leaks)
 	if key == self.LastPublished and not self.Dirty then
 		return
 	end
 	self.LastPublished = key
 	self.Dirty = false
-	local root = self.Ctx.ServiceUtil ~= nil and self.Ctx.ServiceUtil.getShipRoot() or nil
 	if root ~= nil then
 		pcall(function()
 			root:SetAttribute("ShipHullHealth", payload.HullHealth)
 			root:SetAttribute("ShipBilgeWater", payload.BilgeWater)
 			root:SetAttribute("ShipLeakCount", #payload.Leaks)
 			root:SetAttribute("ShipCritical", payload.Critical)
+			root:SetAttribute("ShipHullState", payload.HullState)
+			root:SetAttribute("ShipBilgeState", payload.BilgeState)
+			root:SetAttribute("ShipUnpatchedLeaks", payload.UnpatchedCount or 0)
+			root:SetAttribute("ShipDeckRisk", payload.DeckRisk == true)
+			root:SetAttribute("ShipHatchesSecured", payload.HatchesSecured == true or payload.DeckHatchSecured == true or hatchesSecured)
+			root:SetAttribute("ShipRepairHint", payload.RepairHint or "")
+			root:SetAttribute("ShipLeakZones", payload.ZoneText or "")
 		end)
 	end
 	local sessionId = self.Ctx.Voyage ~= nil and self.Ctx.Voyage.SessionId or nil
@@ -135,6 +254,9 @@ function ShipDamageService:_publish()
 		self.Ctx.ServiceUtil.setDebugAttribute("ShipConditionHull", payload.HullHealth)
 		self.Ctx.ServiceUtil.setDebugAttribute("ShipConditionBilge", payload.BilgeWater)
 		self.Ctx.ServiceUtil.setDebugAttribute("ShipConditionLeaks", #payload.Leaks)
+		self.Ctx.ServiceUtil.setDebugAttribute("ShipConditionHullState", payload.HullState)
+		self.Ctx.ServiceUtil.setDebugAttribute("ShipConditionBilgeState", payload.BilgeState)
+		self.Ctx.ServiceUtil.setDebugAttribute("ShipConditionUnpatched", payload.UnpatchedCount or 0)
 	end
 end
 
@@ -165,7 +287,11 @@ function ShipDamageService:RepairLeak(zoneId: string, amount: number): boolean
 	end
 	local reduce = math.clamp(tonumber(amount) or 0, 0, 1)
 	zone.Severity = math.max(0, zone.Severity - reduce)
+	local becamePatched = false
 	if zone.Severity <= 0.05 then
+		if zone.IsPatched ~= true then
+			becamePatched = true
+		end
 		zone.Severity = 0
 		zone.IsPatched = true
 	end
@@ -173,6 +299,10 @@ function ShipDamageService:RepairLeak(zoneId: string, amount: number): boolean
 	self:_publish()
 	if reduce > 0 then
 		self:_pulseRepairActive()
+		self:_logAnalytics("ShipRepairCompleted", 1)
+	end
+	if becamePatched then
+		self:_logAnalytics("ShipLeakSealed", 1)
 	end
 	if self.Ctx.AudioEvent ~= nil then
 		pcall(self.Ctx.AudioEvent, "Ship.Repair")
@@ -226,10 +356,14 @@ function ShipDamageService:PumpBurst(amount: number): number
 	self.State.BilgeWater = math.max(0, before - removed)
 	self.Dirty = true
 	self:_publish()
+	local pumped = before - self.State.BilgeWater
+	if pumped > 0 then
+		self:_logAnalytics("BilgePumped", math.floor(pumped + 0.5))
+	end
 	if self.Ctx.AudioEvent ~= nil then
 		pcall(self.Ctx.AudioEvent, "Ship.BilgePump")
 	end
-	return before - self.State.BilgeWater
+	return pumped
 end
 
 function ShipDamageService:TakeDamage(amount: number, zoneId: string?, leakSeverity: number?): ()
@@ -250,6 +384,7 @@ function ShipDamageService:TakeDamage(amount: number, zoneId: string?, leakSever
 	end
 	self.Dirty = true
 	self:_publish()
+	self:_logAnalytics("ShipDamaged", math.floor(damage * reduction + 0.5))
 	if self.Ctx.Tutorial ~= nil and next(self.State.Leaks) ~= nil then
 		pcall(function()
 			local sessionId = self.Ctx.Voyage ~= nil and self.Ctx.Voyage.SessionId or nil
@@ -280,26 +415,41 @@ function ShipDamageService:Step(dt: number)
 	local phase = self.Ctx.Voyage ~= nil and self.Ctx.Voyage.Phase or "AwaitingValidatedPlayers"
 	if phase ~= "ActiveVoyage" and phase ~= "MonsterEncounter" and phase ~= "ReturningToTunnel" then
 		self.CriticalSince = nil
+		self.CriticalLogged = false
 		return
 	end
 	local safeDt = math.clamp(tonumber(dt) or 0, 0, 0.5)
 	local inflow = 0
 	for _, leak in pairs(self.State.Leaks) do
 		if leak.IsPatched ~= true then
-			inflow += math.max(0, leak.Severity) * 1.2
+			-- Forgiving leak inflow so one or two unpatched hits are repairable;
+			-- sustained flooding (many leaks / ignored bilge) still becomes critical.
+			inflow += math.max(0, leak.Severity) * 0.45
 		end
 	end
 	if inflow > 0 then
 		self.State.BilgeWater = math.clamp(self.State.BilgeWater + inflow * safeDt, 0, 100)
 		self.Dirty = true
 	end
+	local critical = self:IsCritical()
+	if critical and self.CriticalLogged ~= true then
+		self.CriticalLogged = true
+		self:_logAnalytics("ShipCritical", 1)
+	elseif not critical then
+		self.CriticalLogged = false
+	end
 	local hullCritical = self.State.HullHealth <= 0
 	local bilgeCritical = self.State.BilgeWater >= 100
 	if hullCritical or bilgeCritical then
 		if self.CriticalSince == nil then
-			self.CriticalSince = Workspace:GetServerTimeNow()
-		elseif Workspace:GetServerTimeNow() - self.CriticalSince >= 4 then
-			self:_triggerLost(if hullCritical then "HullFailure" else "Flooded")
+			self.CriticalSince = nowSeconds()
+		else
+			-- Hull failure resolves quickly; full-bilge flooding gives the crew a
+			-- longer window to pump/repair instead of sinking almost instantly.
+			local grace = if hullCritical then 6 else 12
+			if nowSeconds() - self.CriticalSince >= grace then
+				self:_triggerLost(if hullCritical then "HullFailure" else "Flooded")
+			end
 		end
 	else
 		self.CriticalSince = nil
@@ -307,7 +457,7 @@ function ShipDamageService:Step(dt: number)
 end
 
 function ShipDamageService:Start()
-	if self.Connection ~= nil then
+	if self.Connection ~= nil or RunService == nil then
 		return
 	end
 	self.Connection = RunService.Heartbeat:Connect(function(dt)

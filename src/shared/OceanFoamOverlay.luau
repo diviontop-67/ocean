@@ -22,6 +22,102 @@ local MAX_POINTS = 6
 local RIM_STRIPS = 22
 local CRACK_STRIPS = 12
 
+-- Cold off-white / grey-white ribbon palette per ocean look. Body is shaded
+-- grey-white, edges stay bright and broken, tips dim; no pure-white paint and
+-- no neon cyan. Look multipliers match StormFoamVfx / ShipWakeController.
+local LOOK_STYLES = {
+	NorthAtlanticV6 = {
+		OpacityMultiplier = 1.00,
+		Body = Color3.fromRGB(178, 194, 202),
+		Edge = Color3.fromRGB(218, 229, 235),
+		Tip = Color3.fromRGB(198, 212, 220),
+		Crack = Color3.fromRGB(170, 202, 206),
+	},
+	AbyssalGlass = {
+		OpacityMultiplier = 0.78,
+		Body = Color3.fromRGB(150, 172, 186),
+		Edge = Color3.fromRGB(182, 204, 216),
+		Tip = Color3.fromRGB(166, 188, 200),
+		Crack = Color3.fromRGB(150, 184, 194),
+	},
+	WindCombedSteel = {
+		OpacityMultiplier = 1.12,
+		Body = Color3.fromRGB(196, 210, 218),
+		Edge = Color3.fromRGB(236, 242, 245),
+		Tip = Color3.fromRGB(218, 228, 234),
+		Crack = Color3.fromRGB(188, 216, 220),
+	},
+}
+local LOOK_ALIASES = {
+	northatlanticv6 = "NorthAtlanticV6", v6 = "NorthAtlanticV6",
+	abyssalglass = "AbyssalGlass", abyssal = "AbyssalGlass",
+	windcombedsteel = "WindCombedSteel", steel = "WindCombedSteel",
+}
+
+local function clamp01(v)
+	if v ~= v then return 0 end
+	if v < 0 then return 0 elseif v > 1 then return 1 end
+	return v
+end
+
+local function scaleColor(color, multiplier)
+	local m = tonumber(multiplier) or 1
+	if m ~= m or m < 0 then m = 1 end
+	return Color3.new(
+		clamp01(color.R * m),
+		clamp01(color.G * m),
+		clamp01(color.B * m)
+	)
+end
+
+-- Pure look resolution (string id, profile table or nil). Returns a fresh table.
+function OceanFoamOverlay.resolveLookStyle(look)
+	local id = "NorthAtlanticV6"
+	local om = nil
+	if type(look) == "table" then
+		om = look.OpacityMultiplier or look.FoamPatchOpacityMultiplier
+		local rawId = look.LookId or look.Id or look.lookId or look.id
+		if type(rawId) == "string" then
+			id = rawId
+		end
+	elseif type(look) == "string" then
+		id = look
+	end
+	if LOOK_STYLES[id] == nil then
+		local key = string.lower(string.gsub(id, "[%s_%-]", ""))
+		id = LOOK_ALIASES[key] or "NorthAtlanticV6"
+	end
+	local base = LOOK_STYLES[id]
+	local multiplier = base.OpacityMultiplier
+	local requested = tonumber(om)
+	if requested ~= nil and requested == requested and requested > 0 then
+		multiplier = math.clamp(requested, 0.25, 2.0)
+	end
+	return {
+		LookId = id,
+		OpacityMultiplier = multiplier,
+		Body = base.Body,
+		Edge = base.Edge,
+		Tip = base.Tip,
+		Crack = base.Crack,
+	}
+end
+
+-- Scale a palette for a look opacity multiplier (kept for pure QA tests).
+function OceanFoamOverlay.scaledPalette(style)
+	local s = if type(style) == "table" and style.Body ~= nil then style else OceanFoamOverlay.resolveLookStyle(style)
+	local m = tonumber(s.OpacityMultiplier) or 1
+	if m ~= m or m < 0 then m = 1 end
+	return {
+		LookId = s.LookId,
+		OpacityMultiplier = m,
+		Body = scaleColor(s.Body, m),
+		Edge = scaleColor(s.Edge, m),
+		Tip = scaleColor(s.Tip, m),
+		Crack = scaleColor(s.Crack, m),
+	}
+end
+
 local function hash01(n)
 	local x = (n * 1103515245 + 12345) % 2147483648
 	x = (x * 1103515245 + 12345) % 2147483648
@@ -41,6 +137,10 @@ function OceanFoamOverlay.new(nearLod, config, options)
 	self.UpdateInterval = options.updateInterval or 0.18
 	self.LastUpdateAnimTime = -1e9
 	self.Enabled = true
+	self.LookPinned = options.look ~= nil or options.lookId ~= nil
+	self.LookStyle = OceanFoamOverlay.resolveLookStyle(options.look or options.lookId or "NorthAtlanticV6")
+	self.LookId = self.LookStyle.LookId
+	self.Palette = OceanFoamOverlay.scaledPalette(self.LookStyle)
 	self.Strips = 0
 	self.LastMs = 0
 	self.Stats = {
@@ -60,7 +160,7 @@ function OceanFoamOverlay:_build()
 	local nVertices = MAX_STRIPS * MAX_POINTS * 2
 	local positions = table.create(nVertices, Vector3.new(0, -200, 0))
 	local normals = table.create(nVertices, Vector3.new(0, 1, 0))
-	local colors = table.create(nVertices, Color3.fromRGB(242, 250, 251))
+	local colors = table.create(nVertices, self.Palette.Tip)
 	local alphas = table.create(nVertices, 1)
 	local triIndices = {}
 	for s = 0, MAX_STRIPS - 1 do
@@ -121,7 +221,7 @@ function OceanFoamOverlay:_build()
 	self.colorIds = colorIds
 	self.positions = table.create(nVertices, Vector3.new(0, -200, 0))
 	self.normals = table.create(nVertices, Vector3.new(0, 1, 0))
-	self.colors = table.create(nVertices, Color3.fromRGB(242, 250, 251))
+	self.colors = table.create(nVertices, self.Palette.Tip)
 end
 
 -- Write one jagged ribbon crossing cell (ix, iz) following local foam gradient.
@@ -192,6 +292,7 @@ function OceanFoamOverlay:_writeCellStrip(stripIdx, ix, iz, avgFoam, isCrack, ti
 	end
 
 	local lift = if isCrack then 0.12 else 0.18
+	local palette = self.Palette or OceanFoamOverlay.scaledPalette(self.LookStyle)
 	for p = 1, MAX_POINTS do
 		local idxL = base + (p - 1) * 2 + 1
 		local idxR = idxL + 1
@@ -200,8 +301,8 @@ function OceanFoamOverlay:_writeCellStrip(stripIdx, ix, iz, avgFoam, isCrack, ti
 			positions[idxR] = Vector3.new(0, -200, 0)
 			normals[idxL] = Vector3.new(0, 1, 0)
 			normals[idxR] = Vector3.new(0, 1, 0)
-			colors[idxL] = Color3.fromRGB(242, 250, 251)
-			colors[idxR] = Color3.fromRGB(242, 250, 251)
+			colors[idxL] = palette.Tip
+			colors[idxR] = palette.Tip
 		else
 			local pcur = pts[p]
 			local px, pz
@@ -231,25 +332,35 @@ function OceanFoamOverlay:_writeCellStrip(stripIdx, ix, iz, avgFoam, isCrack, ti
 			normals[idxR] = pn[p]
 			local isTip = (p == 1 or p == n)
 			if isCrack then
-				local col = if isTip then Color3.fromRGB(154, 250, 241) else Color3.fromRGB(242, 250, 251)
+				-- Cracks: cool grey-white lace, never neon cyan.
+				local col = if isTip then palette.Crack else palette.Edge
 				colors[idxL] = col
 				colors[idxR] = col
 			else
+				-- Shadowed foam body with bright broken edges and dim tips.
 				local col
 				if isTip then
-					col = Color3.fromRGB(224, 250, 255)
+					col = palette.Tip
 				elseif tooth > 1.18 then
-					col = Color3.fromRGB(255, 255, 255)
+					col = palette.Edge
 				elseif hash01(seed + p * 61) < 0.22 then
-					col = Color3.fromRGB(154, 250, 241)
+					col = palette.Crack
 				else
-					col = Color3.fromRGB(242, 250, 251)
+					col = palette.Body
 				end
 				colors[idxL] = col
 				colors[idxR] = col
 			end
 		end
 	end
+end
+
+function OceanFoamOverlay:setLookStyle(look)
+	local style = OceanFoamOverlay.resolveLookStyle(look)
+	self.LookStyle = style
+	self.LookId = style.LookId
+	self.Palette = OceanFoamOverlay.scaledPalette(style)
+	return true
 end
 
 function OceanFoamOverlay:update(animTime)
@@ -265,6 +376,16 @@ function OceanFoamOverlay:update(animTime)
 	if near == nil then
 		return
 	end
+	-- Follow the active ocean look (Workspace.OceanLookActive) unless pinned.
+	if not self.LookPinned then
+		local okLook, lookId = pcall(function()
+			return Workspace:GetAttribute("OceanLookActive")
+		end)
+		if okLook and type(lookId) == "string" and lookId ~= "" and lookId ~= self.LookId then
+			self:setLookStyle(lookId)
+		end
+	end
+	local palette = self.Palette or OceanFoamOverlay.scaledPalette(self.LookStyle)
 	local cells = near.cells
 	local row = cells + 1
 	local foam = near.foam
@@ -328,7 +449,7 @@ function OceanFoamOverlay:update(animTime)
 	for i = 1, #positions do
 		positions[i] = Vector3.new(0, -200, 0)
 		normals[i] = Vector3.new(0, 1, 0)
-		colors[i] = Color3.fromRGB(242, 250, 251)
+		colors[i] = palette.Tip
 	end
 
 	local strip = 0

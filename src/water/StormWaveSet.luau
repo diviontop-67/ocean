@@ -8,20 +8,26 @@ spray / shore VFX), StormShoreVfx, StormFoamVfx and StormOceanServer (boat
 buoyancy + height parity) so every system samples the exact same surface.
 
 Spectrum model (config.Spectrum):
-  * Stable component bank of 10 deliberate components per storm preset mapped to
-    five frequency layers (LongSwell, CrossSwell, WindSea, ShortChop,
-    MicroDetail) and multi-scale classes small/medium/big/huge:
-      - long swell (big + rare huge packet), cross swell (medium),
-        wind sea (medium), short chop + micro detail (small).
+  * Partitions five directional layers (LongSwell, CrossSwell, WindSea,
+    ShortChop, MicroDetail) across 16-20 stable components (20 stormy/normal,
+    19 calm) from one deliberate component bank.  Each partition owns a
+    variance share (config.Spectrum.PartitionVarianceShare) and the sea-state
+    profile owns its layer multipliers/steepness budget.
   * Every component has its own fixed wavelength, direction, phase and
     deep-water dispersion omega = sqrt(g*k) (1 stud = 0.28 m); phases never
-    reset when the sea state changes.
+    reset when the sea state changes.  Components expose nominal/effective
+    period and group speed.
   * SeaStateController layer multipliers scale amplitudes; the foldover guard
     sum(Q*k*A) is allocated per layer within the current profile budget
     (<= 0.85) so huge seas stay broad without folding.
-  * The single huge component rides a rare moving Gaussian envelope (packet).
+  * Rare long-swell packet trains (config.Spectrum.PacketLibrary: PrimarySwell,
+    SecondarySwell, LongShelf) ride independent moving Gaussian envelopes with
+    along-wave modulation and deep-water group velocities; phase continuity is
+    preserved through the quantized reference epoch.
   * Rare 2-3 long-swell escalation is applied as a phase-continuous amplitude
     boost driven by SeaStateController's deterministic shared-clock schedule.
+  * StormWaveSet.debugHash() hashes the resolved wave bank + state values for
+    parity diagnostics.
 ]]
 
 local StormWaveSet = {}
@@ -93,10 +99,13 @@ function StormWaveSet.computeWaveMetrics(waveSet)
 	local waves = waveSet._waves
 	local sumVar, baseVar, maxA, minW, maxW, steepSum, totalAmp = 0, 0, 0, math.huge, 0, 0, 0
 	local classCounts, classAmplitudes = {}, {}
+	local layerVariances = {}
 	for i = 1, #waves do
 		local w = waves[i]
 		local a = w.amplitude
 		sumVar += a * a
+		local layer = w.Layer or "LongSwell"
+		layerVariances[layer] = (layerVariances[layer] or 0.0) + a * a
 		if w.packet == nil and w.group ~= "rogue" then
 			baseVar += a * a
 		end
@@ -124,6 +133,13 @@ function StormWaveSet.computeWaveMetrics(waveSet)
 	waveSet.baseHs = 4.0 * math.sqrt(0.5 * baseVar)
 	waveSet.classCounts = classCounts
 	waveSet.classAmplitudes = classAmplitudes
+	waveSet.layerVariances = layerVariances
+	local layerVarianceShares = {}
+	local invVar = if sumVar > 1.0e-12 then 1.0 / sumVar else 0.0
+	for layer, variance in pairs(layerVariances) do
+		layerVarianceShares[layer] = variance * invVar
+	end
+	waveSet.layerVarianceShares = layerVarianceShares
 	local cfg = waveSet.config
 	cfg.waveCount = #waves
 	cfg.maxAmplitude = maxA
@@ -395,7 +411,9 @@ function StormWaveSet.applySeaState(waveSet, state, _t)
 	-- BreakThreshold from the profile maps to the Jacobian foam threshold
 	-- (higher BreakThreshold = harder to break = sparser foam).
 	local breakThreshold = tonumber(state.BreakThreshold) or 0.74
-	local foamThreshold = clamp(0.70 - (breakThreshold - 0.74) * 0.50, 0.50, 0.80)
+	local foamBase = tonumber(spectrumCfg.FoamThresholdBase) or 0.74
+	local foamSlope = tonumber(spectrumCfg.FoamThresholdBreakSlope) or 0.50
+	local foamThreshold = clamp(foamBase - (breakThreshold - 0.74) * foamSlope, 0.50, 0.85)
 	local foamMultiplier = math.max(tonumber(state.Foam) or 1.0, 0.0)
 	cfg.foamThreshold = foamThreshold
 	if cfg.foamFalloff == nil then
@@ -426,11 +444,152 @@ function StormWaveSet.applySeaState(waveSet, state, _t)
 	}
 	waveSet._stateVersion = (waveSet._stateVersion or 0) + 1
 	StormWaveSet.computeWaveMetrics(waveSet)
+	StormWaveSet.debugHash(waveSet)
 	return waveSet._stateVersion
 end
 
+--- Deep-water packet group speed in studs/s.  The rare envelope must move at
+-- the group velocity (half the deep-water phase speed), scaled by an optional
+-- art/contract multiplier (1.0 = physical deep-water relation).
+function StormWaveSet.packetGroupSpeed(omega, k, groupSpeedScale)
+	local w = tonumber(omega) or 0
+	local kk = tonumber(k) or 0
+	if w <= 1e-9 or kk <= 1e-9 then
+		return 0
+	end
+	local scale = clamp(tonumber(groupSpeedScale) or 1.0, 0.05, 4.0)
+	return 0.5 * (w / kk) * scale
+end
+
+--- Quantize the packet reference epoch so s0/wrap phase is continuous across
+-- local reconstruction: realPeriod = wrapLength / (groupSpeed * timeScale).
+function StormWaveSet.packetReferenceEpoch(referenceTime, wrapLength, groupSpeed, timeScale)
+	local wrap = math.max(tonumber(wrapLength) or 3200.0, 1.0)
+	local speed = math.max((tonumber(groupSpeed) or 0) * math.max(tonumber(timeScale) or 1.0, 0.05), 0.01)
+	local realPeriod = wrap / speed
+	local t = tonumber(referenceTime) or 0
+	if t ~= t or t == math.huge or t == -math.huge then
+		t = 0
+	end
+	return math.floor(t / realPeriod) * realPeriod, realPeriod
+end
+
+--- Resolve a component's packet envelope config from either an inline Envelope
+-- table, config.Spectrum.PacketLibrary[PacketKey], or the default Envelope.
+function StormWaveSet.resolvePacketConfig(spectrum, def, defaultEnvelope)
+	if type(def) == "table" and type(def.Envelope) == "table" then
+		return def.Envelope, def.PacketKey or "Inline"
+	end
+	local library = spectrum and spectrum.PacketLibrary
+	local key = if type(def) == "table" then def.PacketKey else nil
+	if key ~= nil and type(library) == "table" and type(library[key]) == "table" then
+		return library[key], key
+	end
+	return defaultEnvelope or (spectrum and spectrum.Envelope) or {}, key
+end
+
+--- Pure packet envelope evaluator matching OceanWaves / renderer fast path.
+-- Returns env (>= 0), dEnvDx, dEnvDz for a carrier moving with packet.groupSpeed.
+-- tScaled is raw time * timeScale; referenceTime is multiplied by timeScale.
+function StormWaveSet.packetEnvelopeAt(packet, dirX, dirZ, x, z, tScaled, timeScale)
+	if type(packet) ~= "table" then
+		return 1.0, 0.0, 0.0
+	end
+	local dx, dz = tonumber(dirX) or 1.0, tonumber(dirZ) or 0.0
+	local ts = tonumber(tScaled) or 0.0
+	local scale = math.max(tonumber(timeScale) or 1.0, 0.05)
+	local wrapLen = math.max(tonumber(packet.wrapLength) or 3200.0, 1.0)
+	local tRef = (tonumber(packet.referenceTime) or 0.0) * scale
+	local s = dx * x + dz * z
+	local u = -dz * x + dx * z
+	local rel = (s - (tonumber(packet.s0) or 0.0) - (tonumber(packet.groupSpeed) or 0.0) * (ts - tRef)) / wrapLen
+	rel -= math.floor(rel)
+	local sRel = (rel - 0.5) * wrapLen
+	local uRel = u - (tonumber(packet.u0) or 0.0)
+	local invSA = 1.0 / math.max(tonumber(packet.sigmaAlong) or 230.0, 1.0)
+	local invSC = 1.0 / math.max(tonumber(packet.sigmaCross) or 150.0, 1.0)
+	local a = sRel * invSA
+	local b = uRel * invSC
+	local base = math.exp(-(a * a + b * b))
+	local modDepth = tonumber(packet.modDepth) or 0.0
+	local modRate = tonumber(packet.modRate) or 0.0
+	local modPhase = tonumber(packet.modPhase) or 0.0
+	local mod = 1.0
+	local dModDs = 0.0
+	if modDepth ~= 0.0 and modRate ~= 0.0 then
+		local arg = modRate * sRel + modPhase
+		mod = 1.0 + modDepth * math.sin(arg)
+		dModDs = modDepth * modRate * math.cos(arg)
+	end
+	local env = base * mod
+	local dBaseDs = base * (-2.0 * a * invSA)
+	local dBaseDu = base * (-2.0 * b * invSC)
+	local dE_ds = dBaseDs * mod + base * dModDs
+	local dE_du = dBaseDu * mod
+	return env, dE_ds * dx - dE_du * dz, dE_ds * dz + dE_du * dx
+end
+
+--- Deterministic FNV-style 32-bit hash over the resolved active wave bank and
+-- state values (no full table replication required for parity diagnostics).
+function StormWaveSet.debugHash(waveSet)
+	if type(waveSet) ~= "table" then
+		return "00000000", 0
+	end
+	local h = 2166136261.0
+	local function mixNumber(v)
+		local n = tonumber(v) or 0.0
+		if n ~= n or n == math.huge or n == -math.huge then
+			n = 0.0
+		end
+		n = math.floor(math.abs(n) * 10000.0 + 0.5) % 4294967296.0
+		h = (h * 16777619.0 + n) % 4294967296.0
+	end
+	local function mixString(str)
+		for i = 1, #str do
+			h = (h * 16777619.0 + string.byte(str, i)) % 4294967296.0
+		end
+	end
+	mixNumber(waveSet.seed)
+	mixNumber(waveSet.referenceTime)
+	mixString(tostring(waveSet.presetName or ""))
+	mixNumber(waveSet.presetRevision)
+	mixNumber(waveSet.configVersion)
+	mixNumber(waveSet._stateVersion)
+	mixString(tostring(waveSet.seaStateName or ""))
+	mixNumber(waveSet.rareStrength)
+	local waves = waveSet._waves or {}
+	mixNumber(#waves)
+	for i = 1, #waves do
+		local w = waves[i]
+		mixString(tostring(w.Key or i))
+		mixString(tostring(w.Layer or ""))
+		mixNumber(w.wavelength)
+		mixNumber(w.phase)
+		mixNumber(w.directionX)
+		mixNumber(w.directionZ)
+		mixNumber(w.amplitude)
+		mixNumber(w.baseAmplitude)
+		mixNumber(w.steepness)
+		mixNumber(w.Q)
+		if w.packet ~= nil then
+			mixNumber(w.packet.groupSpeed)
+			mixNumber(w.packet.sigmaAlong)
+			mixNumber(w.packet.sigmaCross)
+			mixNumber(w.packet.wrapLength)
+			mixNumber(w.packet.modDepth)
+			mixNumber(w.packet.modRate)
+		end
+	end
+	local value = math.floor(h) % 4294967296
+	local hex = string.format("%08x", value)
+	waveSet.debugHashValue = value
+	waveSet.debugHashString = hex
+	return hex, value
+end
+
 -- Create the multi-layer wave set from the stable component bank.
-local function constructSpectrum(waveSet, config, presetName)
+local function constructSpectrum(waveSet, config, presetName, opts)
+	opts = if type(opts) == "table" then opts else {}
 	local spectrum = config.Spectrum
 	if spectrum == nil or spectrum.ComponentBank == nil then
 		return waveSet
@@ -470,15 +629,19 @@ local function constructSpectrum(waveSet, config, presetName)
 	local peakWavelength = math.max(tonumber(spectrum.PeakWavelength) or 85.0, 1.0)
 	local omegaRef = math.sqrt(GRAVITY * TWO_PI / peakWavelength)
 
-	-- Active components in preset order + calibrated base amplitudes.
+	-- Active components in preset order + partition variance calibration.
 	local active = {}
 	local rawEffectiveVar = 0.0
+	local layerNominalSq = {}
 	for i = 1, #keys do
 		local key = keys[i]
 		local def = bankByKey[key]
 		if def ~= nil then
 			local mult = baselineMul(def.Layer)
-			rawEffectiveVar += (def.NominalAmplitude * mult) ^ 2
+			local nominal = math.max(tonumber(def.NominalAmplitude) or 1.0, 0.0)
+			rawEffectiveVar += (nominal * mult) ^ 2
+			local layer = def.Layer or "LongSwell"
+			layerNominalSq[layer] = (layerNominalSq[layer] or 0.0) + nominal * nominal
 			active[#active + 1] = def
 		end
 	end
@@ -488,6 +651,39 @@ local function constructSpectrum(waveSet, config, presetName)
 	end
 	local targetVariance = targetHs * targetHs / 8.0
 	local scaleA = math.sqrt(targetVariance / rawEffectiveVar)
+	-- Partition variance budget: when config.Spectrum.PartitionVarianceShare
+	-- covers every active layer, allocate source variance by partition first,
+	-- then by NominalAmplitude^2 inside each partition.  Missing/incomplete
+	-- tables fall back to the legacy global nominal calibration.
+	local partitionShareCfg = spectrum.PartitionVarianceShare
+	local partitionShares = nil
+	if type(partitionShareCfg) == "table" then
+		local covered, totalShare = true, 0.0
+		for layer, nomSq in pairs(layerNominalSq) do
+			if nomSq > 0 then
+				local share = tonumber(partitionShareCfg[layer])
+				if share == nil or share <= 0 then
+					covered = false
+					break
+				end
+				totalShare += share
+			end
+		end
+		if covered and totalShare > 1.0e-9 then
+			partitionShares = {}
+			for layer in pairs(layerNominalSq) do
+				partitionShares[layer] = (tonumber(partitionShareCfg[layer]) or 0.0) / totalShare
+			end
+		end
+	end
+	local layerAmplitudeScale = {}
+	if partitionShares ~= nil then
+		for layer, nomSq in pairs(layerNominalSq) do
+			if nomSq > 1.0e-12 then
+				layerAmplitudeScale[layer] = math.sqrt(partitionShares[layer] * targetVariance / nomSq)
+			end
+		end
+	end
 
 	-- Class weights + rare long-swell escalation weights (2-3 largest long swells).
 	local classWeights = {}
@@ -519,7 +715,9 @@ local function constructSpectrum(waveSet, config, presetName)
 	local ESC_WEIGHTS = { 1.0, 0.84, 0.68 }
 	local escalationWeights = {}
 	for i = 1, #longKeys do
-		escalationWeights[longKeys[i]] = ESC_WEIGHTS[math.min(i, #ESC_WEIGHTS)]
+		-- Only the first 2-3 long-swell components take part in rare escalation;
+		-- additional long-swell packet trains keep their baseline amplitude.
+		escalationWeights[longKeys[i]] = ESC_WEIGHTS[i] or 0.0
 	end
 
 	local envelopeCfg = spectrum.Envelope or {}
@@ -529,6 +727,11 @@ local function constructSpectrum(waveSet, config, presetName)
 	pcall(function()
 		now = workspace:GetServerTimeNow()
 	end)
+	local packetRefTime = tonumber(opts.referenceTime or opts.epoch)
+	if packetRefTime == nil or packetRefTime ~= packetRefTime
+		or packetRefTime == math.huge or packetRefTime == -math.huge then
+		packetRefTime = now
+	end
 
 	for i = 1, #active do
 		local def = active[i]
@@ -542,13 +745,24 @@ local function constructSpectrum(waveSet, config, presetName)
 		end
 		local angle = baseHeading + offset
 		local dx, dz = math.cos(angle), math.sin(angle)
-		local baseAmp = math.max(tonumber(def.NominalAmplitude) or 1.0, 0.0) * scaleA
+		local nominal = math.max(tonumber(def.NominalAmplitude) or 1.0, 0.0)
+		local layer = def.Layer or "LongSwell"
+		local layerScale = layerAmplitudeScale[layer]
+		local baseAmp
+		if layerScale ~= nil then
+			-- layerScale produces the VeryRough live amplitude; store the
+			-- pre-multiplier base amplitude so applySeaState can scale it.
+			baseAmp = nominal * layerScale / math.max(baselineMul(layer), 1.0e-6)
+		else
+			baseAmp = nominal * scaleA
+		end
 		local cls = def.Class or "medium"
-		local isPacket = def.Envelope == true or type(def.Envelope) == "table"
+		local isPacket = def.Envelope == true or type(def.Envelope) == "table" or type(def.PacketKey) == "string"
+		local groupSpeed = StormWaveSet.packetGroupSpeed(omega, k, 1.0)
 		local w = {
 			index = 0,
 			Key = def.Key,
-			Layer = def.Layer or "LongSwell",
+			Layer = layer,
 			group = if isPacket then "rogue" else cls,
 			groupIndex = CLASS_INDEX[cls] or 2,
 			slot = i,
@@ -569,6 +783,8 @@ local function constructSpectrum(waveSet, config, presetName)
 			phase = tonumber(def.Phase) or (i * 1.37),
 			angularFrequency = omega,
 			period = TWO_PI / omega,
+			effectivePeriod = TWO_PI / (omega * timeScale),
+			groupSpeed = groupSpeed,
 			spectralWeight = 1.0,
 			Q = 0.0,
 			steepness = 0.0,
@@ -576,16 +792,18 @@ local function constructSpectrum(waveSet, config, presetName)
 			Class = cls,
 			classIndex = CLASS_INDEX[cls] or 2,
 			classWeight = classWeights[cls] or 0.0,
-			classAmplitude = tonumber(def.NominalAmplitude) or 1.0,
+			classAmplitude = nominal,
 			escalationWeight = escalationWeights[def.Key] or 0.0,
 		}
 		if isPacket then
-			local env = if type(def.Envelope) == "table" then def.Envelope else envelopeCfg
-			local gs = (omega / (2.0 * k)) * (tonumber(env.groupSpeedScale) or 1.0)
+			local env, packetKey = StormWaveSet.resolvePacketConfig(spectrum, def, envelopeCfg)
+			local gs = StormWaveSet.packetGroupSpeed(omega, k, tonumber(env.groupSpeedScale) or 1.0)
 			local wrapLen = math.max(tonumber(env.wrapLength) or 3200.0, 1.0)
-			local realPeriod = wrapLen / math.max(gs * timeScale, 0.01)
-			local tRef = math.floor(now / realPeriod) * realPeriod
+			local tRef = StormWaveSet.packetReferenceEpoch(packetRefTime, wrapLen, gs, timeScale)
+			local modDepth = clamp(tonumber(env.modDepth) or 0.0, 0.0, 0.5)
+			local modCycles = math.max(tonumber(env.modCycles) or 0.0, 0.0)
 			w.packet = {
+				key = packetKey,
 				s0 = tonumber(env.s0) or 0.0,
 				u0 = tonumber(env.u0) or 0.0,
 				groupSpeed = gs,
@@ -593,6 +811,9 @@ local function constructSpectrum(waveSet, config, presetName)
 				sigmaCross = tonumber(env.sigmaCross) or 150.0,
 				wrapLength = wrapLen,
 				referenceTime = tRef,
+				modDepth = modDepth,
+				modRate = if modCycles > 0 then (TWO_PI * modCycles) / wrapLen else 0.0,
+				modPhase = tonumber(env.modPhase) or 0.0,
 			}
 		end
 		groupCounts[CLASS_INDEX[cls] or 2] = (groupCounts[CLASS_INDEX[cls] or 2] or 0) + 1
@@ -609,12 +830,29 @@ local function constructSpectrum(waveSet, config, presetName)
 	waveSet.layerProfileKeys = layerProfileKeys
 	waveSet.layerSteepnessShare = spectrum.LayerSteepnessShare or {}
 	waveSet.layerSteepnessCap = spectrum.LayerSteepnessCap or {}
+	waveSet.partitionVarianceShare = partitionShares
+	waveSet.packetLibraryKeys = (function()
+		local keysOut = {}
+		for i = 1, #allWaves do
+			local pk = allWaves[i].packet
+			if pk ~= nil then
+				keysOut[#keysOut + 1] = tostring(pk.key or allWaves[i].Key)
+			end
+		end
+		return keysOut
+	end)()
 	waveSet.seaStateBaseline = baselineProfile
 	waveSet.seaStateBaselineName = baselineName
 	waveSet.seaStateProfiles = profiles
 	waveSet.seaStateController = controller
 	waveSet.foamFalloffBase = tonumber(config.FoamSourceFalloff) or 0.28
 	waveSet.config.groupCounts = groupCounts
+	waveSet.seed = tonumber(opts.seed) or tonumber(config.Seed) or 74021
+	waveSet.referenceTime = packetRefTime
+	waveSet.epoch = packetRefTime
+	waveSet.presetName = presetName
+	waveSet.presetRevision = tonumber(opts.presetRevision) or 0
+	waveSet.configVersion = tonumber(opts.configVersion) or 1
 
 	waveSet.stateSync = function(t, force)
 		if waveSet._stateSyncLocked and not force then
@@ -665,7 +903,8 @@ local function constructSpectrum(waveSet, config, presetName)
 	return waveSet
 end
 
-function StormWaveSet.create(OceanWaves, config, presetName)
+function StormWaveSet.create(OceanWaves, config, presetName, opts)
+	opts = if type(opts) == "table" then opts else {}
 	local wavePreset = presetName or config.WavePreset or "stormy"
 	local lookupPreset = WAVE_PRESET_ALIAS[wavePreset] or wavePreset
 	local presetOverrides = (config.PresetOverrides and config.PresetOverrides[lookupPreset]) or {}
@@ -676,10 +915,10 @@ function StormWaveSet.create(OceanWaves, config, presetName)
 	for k, v in pairs(presetOverrides) do
 		overrides[k] = v
 	end
-	overrides.seed = config.Seed
+	overrides.seed = tonumber(opts.seed) or config.Seed
 	overrides.windDirection = config.WindDirection
 	overrides.windSpeed = config.WindSpeed
-	overrides.waveCount = 10
+	overrides.waveCount = 20
 	overrides.seaDepth = config.SeaDepth
 	overrides.foamThreshold = config.FoamSourceThreshold
 	overrides.foamFalloff = config.FoamSourceFalloff
@@ -702,7 +941,7 @@ function StormWaveSet.create(OceanWaves, config, presetName)
 
 	local waves = OceanWaves.createWaveSet(lookupPreset, overrides)
 	if config.Spectrum ~= nil and config.Spectrum.ComponentBank ~= nil then
-		waves = constructSpectrum(waves, config, lookupPreset)
+		waves = constructSpectrum(waves, config, lookupPreset, opts)
 	else
 		-- Legacy fallback: filter unresolved wavelengths and redistribute steepness.
 		local minLen = config.FilterWavelength or 0

@@ -34,6 +34,16 @@ StormFoamVfx - pooled, surface-conforming elongated crest foam patches.
   is created per frame.
 - Rock formation scan consumes StormRockFormationCatalog entries
   (Key, X, Z, Radius, PeakHeight, FoamRadius, SprayCount, WindwardOffset).
+- Typed ocean events: submitOceanEvent(raw) / consumeOceanEvent / queueOceanEvent
+  validate via OceanWaveEvents, queue into a bounded drop-oldest FIFO (<=24
+  desktop, <=14 mobile via eventQueueCap) and drain <=4/frame through a
+  per-kind throttle into pooled crest/rock/impact patches + ripple stamps.
+- Rain-stamped ripples: a second pooled set of <=8 desktop / <=5 mobile
+  SurfaceGui ripple stamps (built once in _build) driven by existing workspace
+  rain attrs (StormWeatherRainIntensity / StormRainFactor) with deterministic
+  jittered annulus placement and a bounded accumulator (no per-frame Instances,
+  no new asset IDs; reuses the foam lace texture). Underwater clears new rain
+  stamps.
 ]]
 
 local RunService = game:GetService("RunService")
@@ -94,6 +104,7 @@ local function clamp(v, lo, hi)
 end
 
 local function clamp01(v)
+	if v ~= v then return 0 end
 	if v < 0 then return 0 elseif v > 1 then return 1 end
 	return v
 end
@@ -195,11 +206,13 @@ local LOOK_STYLES = {
 	NorthAtlanticV6 = { OpacityMultiplier = 1.00, SpawnRateMultiplier = 1.00 },
 	AbyssalGlass = { OpacityMultiplier = 0.78, SpawnRateMultiplier = 0.72 },
 	WindCombedSteel = { OpacityMultiplier = 1.12, SpawnRateMultiplier = 1.18 },
+	Caustic = { OpacityMultiplier = 1.00, SpawnRateMultiplier = 1.00 },
 }
 local LOOK_ALIASES = {
 	northatlanticv6 = "NorthAtlanticV6", v6 = "NorthAtlanticV6",
 	abyssalglass = "AbyssalGlass", abyssal = "AbyssalGlass",
 	windcombedsteel = "WindCombedSteel", steel = "WindCombedSteel",
+	caustic = "Caustic",
 }
 
 local function normalizeLookId(raw)
@@ -319,6 +332,320 @@ function StormFoamVfx.windAdvection(windX, windZ, windSpeed, stageName, isWindro
 	return Vector3.new((vx / norm) * mag, 0, (vz / norm) * mag)
 end
 
+-- ---------------------------------------------------------------------------
+-- Typed event consumption + rain-impact helpers (pure, exported for tests)
+-- ---------------------------------------------------------------------------
+-- Visual response per OceanWaveEvents kind. PatchKind maps to pooled foam
+-- patch families: "crest" (may become a windrow), "rock", "impact".
+local EVENT_RESPONSES = {
+	CrestBreak = { PatchKind = "crest", Length = 14.0, Width = 4.2, Life = 2.2, Opacity = 0.70 },
+	RockImpact = { PatchKind = "rock", Length = 11.0, Width = 3.4, Life = 2.4, Opacity = 0.68 },
+	WaveSlap = { PatchKind = "impact", Length = 7.0, Width = 3.0, Life = 1.3, Opacity = 0.55 },
+	HullImpact = { PatchKind = "impact", Length = 8.0, Width = 3.2, Life = 1.4, Opacity = 0.55 },
+	SideWash = { PatchKind = "impact", Length = 7.0, Width = 3.6, Life = 1.5, Opacity = 0.50 },
+	BowSplash = { PatchKind = "impact", Length = 8.0, Width = 3.2, Life = 1.4, Opacity = 0.58 },
+	CharacterEntry = { PatchKind = "impact", Length = 5.5, Width = 2.6, Life = 1.1, Opacity = 0.62, Ripple = 1.0 },
+	SwimStroke = { Ripple = 0.75 },
+	RainImpact = { Ripple = 0.35 },
+	DebrisSplash = { PatchKind = "impact", Length = 5.0, Width = 2.2, Life = 1.2, Opacity = 0.5, Ripple = 0.6 },
+	WaterfallImpact = { PatchKind = "impact", Length = 9.0, Width = 3.4, Life = 1.8, Opacity = 0.6 },
+}
+
+local VFX_THROTTLE = {
+	cooldown = 0.15,
+	rateWindow = 1.0,
+	maxPerKind = 5,
+	maxActivePerKind = 2,
+	activeWindow = 0.6,
+	maxPerWindowGlobal = 8,
+	kinds = {
+		CrestBreak = { cooldown = 0.20, maxPerWindow = 4, activeWindow = 0.8, maxActivePerKind = 2 },
+		RockImpact = { cooldown = 0.20, maxPerWindow = 4, activeWindow = 0.8, maxActivePerKind = 2 },
+		RainImpact = { cooldown = 0.0, maxPerWindow = 8, activeWindow = 0.2, maxActivePerKind = 2 },
+		SwimStroke = { cooldown = 0.20, maxPerWindow = 3, activeWindow = 0.4, maxActivePerKind = 1 },
+		CharacterEntry = { cooldown = 0.25, maxPerWindow = 3, activeWindow = 0.5, maxActivePerKind = 1 },
+	},
+}
+
+local RAIN_RIPPLE_BASE_RATE = 5.5
+local RAIN_RIPPLE_MAX_RATE = 14.0
+
+local function hashUnit(n)
+	local x = (n * 1103515245 + 12345) % 2147483648
+	x = (x * 1103515245 + 12345) % 2147483648
+	return (x % 100000) / 100000
+end
+
+function StormFoamVfx.getEventResponse(kind)
+	if type(kind) ~= "string" then
+		return nil
+	end
+	local src = EVENT_RESPONSES[kind]
+	if src == nil then
+		return nil
+	end
+	local copy = {}
+	for key, value in pairs(src) do
+		copy[key] = value
+	end
+	return copy
+end
+
+function StormFoamVfx.isVisualEventKind(kind)
+	return type(kind) == "string" and EVENT_RESPONSES[kind] ~= nil
+end
+
+-- Rain-impact spawn rate (impacts/second) from existing env rain attrs.
+-- rainIntensity 0..3 (StormWeatherRainIntensity), rainFactor 0..1 (StormRainFactor)
+function StormFoamVfx.rainRippleRate(rainIntensity, rainFactor, opts)
+	local intensity = tonumber(rainIntensity) or 0
+	if intensity ~= intensity or intensity < 0 then
+		intensity = 0
+	elseif intensity > 3 then
+		intensity = 3
+	end
+	local factor = tonumber(rainFactor) or 0
+	if factor ~= factor or factor < 0 then
+		factor = 0
+	elseif factor > 1 then
+		factor = 1
+	end
+	if intensity <= 0 then
+		return 0
+	end
+	local base = if type(opts) == "table" and tonumber(opts.baseRate) ~= nil then opts.baseRate else RAIN_RIPPLE_BASE_RATE
+	local cap = if type(opts) == "table" and tonumber(opts.maxRate) ~= nil then opts.maxRate else RAIN_RIPPLE_MAX_RATE
+	local rate = (intensity * 0.62 + factor * 0.38) * base
+	if rate < 0 then
+		rate = 0
+	elseif rate > cap then
+		rate = cap
+	end
+	return rate
+end
+
+-- Advance a rain spawn accumulator. Returns newAccumulator, spawnCount where
+-- spawnCount is bounded by maxSpawns and leftover accumulation is capped at 1.
+function StormFoamVfx.advanceRainAccumulator(accum, rate, dt, maxSpawns)
+	local acc = tonumber(accum) or 0
+	if acc ~= acc or acc < 0 then
+		acc = 0
+	end
+	local r = tonumber(rate) or 0
+	if r ~= r or r < 0 then
+		r = 0
+	end
+	local step = tonumber(dt) or 0
+	if step ~= step or step < 0 then
+		step = 0
+	elseif step > 0.25 then
+		step = 0.25
+	end
+	local capSpawns = math.floor(tonumber(maxSpawns) or 0)
+	if capSpawns ~= capSpawns or capSpawns < 0 then
+		capSpawns = 0
+	end
+	acc += r * step
+	local spawnCount = math.floor(acc + 1e-9)
+	if spawnCount > capSpawns then
+		spawnCount = capSpawns
+	end
+	acc -= spawnCount
+	if acc > 1 then
+		acc = 1
+	elseif acc < 0 then
+		acc = 0
+	end
+	return acc, spawnCount
+end
+
+-- Deterministic jittered annulus placement around the camera (XZ).
+function StormFoamVfx.rainRipplePlacement(seed, camX, camZ, minRadius, maxRadius)
+	local s = tonumber(seed) or 0
+	if s ~= s then
+		s = 0
+	end
+	local cx = tonumber(camX) or 0
+	local cz = tonumber(camZ) or 0
+	if cx ~= cx then cx = 0 end
+	if cz ~= cz then cz = 0 end
+	local rMin = math.max(tonumber(minRadius) or 5, 0)
+	local rMax = math.max(tonumber(maxRadius) or 26, rMin + 1)
+	local angle = hashUnit(math.floor(math.abs(s)) + 17) * TWO_PI
+	local radial = 0.25 + 0.75 * hashUnit(math.floor(math.abs(s * 1.37)) + 101)
+	local radius = rMin + (rMax - rMin) * math.sqrt(radial)
+	return cx + math.cos(angle) * radius, cz + math.sin(angle) * radius
+end
+
+function StormFoamVfx.computeRippleAlpha(progress, lookOpacityMultiplier, baseOpacity)
+	local t = clamp01(tonumber(progress) or 0)
+	local look = tonumber(lookOpacityMultiplier) or 1
+	if look ~= look then
+		look = 1
+	end
+	local base = tonumber(baseOpacity) or 0.28
+	if base ~= base then
+		base = 0.28
+	end
+	local fadeIn = smooth01(math.min(t / 0.16, 1.0))
+	local fadeOut = smooth01(math.min((1.0 - t) / 0.55, 1.0))
+	return clamp01(base * look * fadeIn * fadeOut)
+end
+
+-- Cold off-white / grey-white foam tint (never pure 255 white). Windrows stay
+-- slightly cooler/dimmer than crest patches so the ship wake stays dominant.
+function StormFoamVfx.computeFoamTint(seedUnit, lookOpacityMultiplier, isWindrow)
+	local s = tonumber(seedUnit) or 0
+	if s ~= s then
+		s = 0
+	end
+	while s < 0 do
+		s += 1
+	end
+	s = s - math.floor(s)
+	local look = tonumber(lookOpacityMultiplier) or 1
+	if look ~= look then
+		look = 1
+	end
+	local shade = 0.84 + 0.16 * s
+	if isWindrow then
+		shade *= 0.94
+	end
+	local scale = look * shade
+	return Color3.fromRGB(
+		clamp(math.floor(206 * scale + 0.5), 0, 255),
+		clamp(math.floor(218 * scale + 0.5), 0, 255),
+		clamp(math.floor(224 * scale + 0.5), 0, 255)
+	)
+end
+
+local function isFiniteRawNumber(value)
+	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+local function isFiniteRawVector(value)
+	if typeof(value) == "Vector3" then
+		return isFiniteRawNumber(value.X) and isFiniteRawNumber(value.Y) and isFiniteRawNumber(value.Z)
+	end
+	if type(value) == "table" then
+		local x = value.X
+		if x == nil then x = value.x end
+		local y = value.Y
+		if y == nil then y = value.y end
+		local z = value.Z
+		if z == nil then z = value.z end
+		return isFiniteRawNumber(x) and isFiniteRawNumber(y) and isFiniteRawNumber(z)
+	end
+	return false
+end
+
+-- Strict raw-field check (rejects NaN/inf/malformed vectors) before sanitize.
+local function validateRawEventFields(raw)
+	if type(raw) ~= "table" or type(raw.Kind) ~= "string" then
+		return false
+	end
+	for _, key in ipairs({ "Sequence", "Time", "Energy", "Compression", "Breaking", "Seed" }) do
+		local value = raw[key]
+		if value ~= nil and not isFiniteRawNumber(value) then
+			return false
+		end
+	end
+	for _, key in ipairs({ "Position", "Normal", "WaterVelocity", "SourceVelocity" }) do
+		local value = raw[key]
+		if value ~= nil and not isFiniteRawVector(value) then
+			return false
+		end
+	end
+	local sourceId = raw.SourceId
+	if sourceId ~= nil and type(sourceId) ~= "string" and not isFiniteRawNumber(sourceId) then
+		return false
+	end
+	return true
+end
+
+local function newBoundedQueue(capacity)
+	local cap = math.max(math.floor(tonumber(capacity) or 0), 0)
+	local queue = {
+		capacity = cap,
+		count = 0,
+		queued = 0,
+		dropped = 0,
+		invalid = 0,
+		head = 1,
+		buf = table.create(cap),
+	}
+	function queue:push(item)
+		if item == nil then
+			return false
+		end
+		if self.capacity <= 0 then
+			self.dropped += 1
+			return false
+		end
+		if self.count >= self.capacity then
+			self.dropped += 1
+			self.buf[self.head] = nil
+			self.head = (self.head % self.capacity) + 1
+			self.count -= 1
+		end
+		local index = ((self.head - 1 + self.count) % self.capacity) + 1
+		self.buf[index] = item
+		self.count += 1
+		self.queued += 1
+		return true
+	end
+	function queue:pop()
+		if self.count <= 0 then
+			return nil
+		end
+		local item = self.buf[self.head]
+		self.buf[self.head] = nil
+		self.head = (self.head % self.capacity) + 1
+		self.count -= 1
+		return item
+	end
+	function queue:drain(limit, callback)
+		local handled = 0
+		limit = math.max(math.floor(tonumber(limit) or 0), 0)
+		while handled < limit and self.count > 0 do
+			local item = self:pop()
+			handled += 1
+			if type(callback) == "function" then
+				callback(item)
+			end
+		end
+		return handled
+	end
+	function queue:clear()
+		for i = 1, self.capacity do
+			self.buf[i] = nil
+		end
+		self.head = 1
+		self.count = 0
+	end
+	return queue
+end
+
+-- Resolve sibling OceanWaveEvents (shared folder in Studio) or explicit option.
+local function resolveOceanEvents(options, scriptObj)
+	if options ~= nil and options.oceanEvents ~= nil then
+		return options.oceanEvents
+	end
+	if scriptObj ~= nil and scriptObj.Parent ~= nil then
+		local ok, mod = pcall(function()
+			local child = scriptObj.Parent:FindFirstChild("OceanWaveEvents")
+			if child ~= nil then
+				return require(child)
+			end
+			return require(scriptObj.Parent:WaitForChild("OceanWaveEvents", 1))
+		end)
+		if ok and type(mod) == "table" and type(mod.sanitizeEvent) == "function" then
+			return mod
+		end
+	end
+	return nil
+end
+
 local function resolveSampler(options, scriptObj)
 	if options ~= nil and options.waterSampler ~= nil then
 		return options.waterSampler
@@ -351,6 +678,24 @@ function StormFoamVfx.new(OceanWaves, options)
 		elseif self.Config ~= nil and self.Config.RockFormations ~= nil then self.Config.RockFormations
 		else {}
 	self.WaterSampler = resolveSampler(options, if script ~= nil then script else nil)
+	self.OceanEvents = resolveOceanEvents(options, if script ~= nil then script else nil)
+	self.RainEnabled = options.rainRipples ~= false
+	self.RippleTexture = options.rippleTexture or self.Texture
+	self.RainIntensity = 0
+	self.RainFactor = 0
+	self.RainAccum = 0
+	self.RainSpawned = 0
+	self.EventQueueCap = math.clamp(math.floor(tonumber(options.eventQueueCap) or 24), 4, 48)
+	self._eventQueue = newBoundedQueue(self.EventQueueCap)
+	self.EventThrottle = nil
+	if self.OceanEvents ~= nil and type(self.OceanEvents.newThrottle) == "function" then
+		local okT, throttle = pcall(self.OceanEvents.newThrottle, VFX_THROTTLE)
+		if okT and throttle ~= nil then
+			self.EventThrottle = throttle
+		end
+	end
+	self._eventStats = { queued = 0, dropped = 0, invalid = 0, processed = 0, spawned = 0, throttled = 0, skipped = 0 }
+	self.RainSlots = nil
 
 	local windDir = options.windDirection or DEFAULTS.windDirection
 	if windDir == nil and self.Config ~= nil and type(self.Config.WindDirection) == "number" then
@@ -382,6 +727,7 @@ function StormFoamVfx.new(OceanWaves, options)
 	local cap = if isMobile then DEFAULTS.maxPatchesMobile else DEFAULTS.maxPatchesDesktop
 	local requested = tonumber(options.maxPatches)
 	self.MaxPatches = math.clamp(if requested ~= nil then math.floor(requested) else cap, 2, cap)
+	self.RainSlotMax = math.clamp(math.floor(tonumber(options.rainRippleSlots) or (if isMobile then 5 else 8)), 0, 12)
 	self.ScanInterval = DEFAULTS.scanInterval
 	self.RockScanInterval = DEFAULTS.rockScanInterval
 	self.ConformInterval = DEFAULTS.conformInterval
@@ -550,6 +896,73 @@ function StormFoamVfx:_build()
 			isWindrow = false,
 		}
 	end
+
+	-- Pooled near-camera rain ripple / impact stamps (built once; never per-frame).
+	self.RainSlots = {}
+	for i = 1, (self.RainSlotMax or 0) do
+		local part = Instance.new("Part")
+		part.Name = "RainRipple" .. tostring(i)
+		part.Anchored = true
+		part.CanCollide = false
+		part.CanQuery = false
+		part.CanTouch = false
+		part.CastShadow = false
+		part.Transparency = 1
+		part.Size = Vector3.new(2, 0.04, 2)
+		part.CFrame = PARK
+		part.Material = Enum.Material.SmoothPlastic
+		part.TopSurface = Enum.SurfaceType.Smooth
+		part.BottomSurface = Enum.SurfaceType.Smooth
+		part.Parent = rig
+
+		local gui = Instance.new("SurfaceGui")
+		gui.Name = "RippleGui"
+		gui.Face = Enum.NormalId.Top
+		gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		gui.PixelsPerStud = 10
+		gui.LightInfluence = 0
+		gui.Brightness = 0.85
+		gui.Enabled = false
+		gui.Parent = part
+
+		local img = Instance.new("ImageLabel")
+		img.Name = "Ripple"
+		img.BackgroundTransparency = 1
+		img.Size = UDim2.fromScale(1, 1)
+		img.Image = self.RippleTexture
+		img.ImageColor3 = Color3.fromRGB(210, 222, 228)
+		img.ImageTransparency = 1
+		img.ScaleType = Enum.ScaleType.Stretch
+		img.ResampleMode = Enum.ResamplerMode.Default
+		img.Parent = gui
+
+		self.RainSlots[i] = {
+			part = part,
+			gui = gui,
+			img = img,
+			active = false,
+			age = 0,
+			life = 0.5,
+			pos = ZERO,
+			vel = ZERO,
+			normal = Y_AXIS,
+			size = 2,
+			opacity = 0.28,
+			seed = i * 2.17,
+			kind = "rain",
+			stretchX = 0,
+			stretchZ = 1,
+		}
+	end
+end
+
+function StormFoamVfx:_parkRipple(slot)
+	slot.active = false
+	slot.gui.Enabled = false
+	slot.img.ImageTransparency = 1
+	slot.part.CFrame = PARK
+	slot.pos = ZERO
+	slot.vel = ZERO
 end
 
 function StormFoamVfx:_park(slot)
@@ -647,6 +1060,11 @@ function StormFoamVfx:_spawn(x, z, height, normal, velocity, length, width, life
 	local wantWindrow = false
 	if patchKind == "crest" then
 		local chance = tonumber(self.WindrowChance) or 0
+		-- Calm air cannot lift windrows even when the stage chance is high.
+		local windSpeed = tonumber(self.WindSpeed) or 0
+		if windSpeed < 6 then
+			chance *= math.max(windSpeed, 0) / 6
+		end
 		if chance > 0 and self:_nextUnit() < chance and self:_openOceanAt(x, z) then
 			wantWindrow = true
 		end
@@ -690,12 +1108,7 @@ function StormFoamVfx:_spawn(x, z, height, normal, velocity, length, width, life
 	best.kind = patchKind
 	best.hold = true
 	best.seed = self:_nextUnit() * 6.283
-	local shade = 0.86 + 0.14 * self:_nextUnit()
-	best.img.ImageColor3 = Color3.fromRGB(
-		math.floor(198 * shade),
-		math.floor(209 * shade),
-		math.floor(214 * shade)
-	)
+	best.img.ImageColor3 = StormFoamVfx.computeFoamTint(self:_nextUnit(), self.LookOpacityMultiplier, isWindrow)
 	pcall(function()
 		best.img.Rotation = math.floor(self:_nextUnit() * 360)
 	end)
@@ -705,6 +1118,298 @@ function StormFoamVfx:_spawn(x, z, height, normal, velocity, length, width, life
 	self.SpawnBudget -= 1.0
 	self:_applyTransform(best)
 	return true
+end
+
+-- ===========================================================================
+-- Rain-impact ripple pool + typed ocean event consumption
+-- ===========================================================================
+local function rippleBasis(normal, dx, dz)
+	local n = normal
+	if n == nil or n.Magnitude < 1.0e-5 then
+		n = Y_AXIS
+	else
+		n = n.Unit
+	end
+	if n.Y < 0.15 then
+		n = Vector3.new(n.X, 0.15, n.Z)
+		if n.Magnitude < 1.0e-4 then
+			n = Y_AXIS
+		else
+			n = n.Unit
+		end
+	end
+	local tx, tz = tonumber(dx) or 0, tonumber(dz) or 0
+	local mag = math.sqrt(tx * tx + tz * tz)
+	if mag < 1.0e-4 then
+		tx, tz = 0, 1
+	else
+		tx, tz = tx / mag, tz / mag
+	end
+	local dot = n.X * tx + n.Z * tz
+	local along = Vector3.new(tx - n.X * dot, -n.Y * dot, tz - n.Z * dot)
+	if along.Magnitude < 1.0e-4 then
+		along = Vector3.new(0, 0, 1)
+	else
+		along = along.Unit
+	end
+	local side = n:Cross(along)
+	if side.Magnitude < 1.0e-4 then
+		side = Vector3.new(1, 0, 0)
+	else
+		side = side.Unit
+	end
+	return side, n, along
+end
+
+function StormFoamVfx:_applyRippleTransform(slot)
+	local progress = clamp01(slot.age / math.max(slot.life, 0.01))
+	local side, up, along = rippleBasis(slot.normal, slot.stretchX, slot.stretchZ)
+	local scale = slot.size * (0.55 + 0.75 * progress)
+	local pos = slot.pos + up * 0.12
+	slot.part.CFrame = CFrame.fromMatrix(pos, side, up, along)
+	slot.part.Size = Vector3.new(scale * 0.82, 0.04, scale * (1.0 + 0.35 * progress))
+	local alpha = StormFoamVfx.computeRippleAlpha(progress, self.LookOpacityMultiplier, slot.opacity)
+	if alpha > 0.55 then
+		alpha = 0.55
+	end
+	slot.img.ImageTransparency = 1.0 - alpha
+end
+
+function StormFoamVfx:_spawnRipple(x, z, time, size, life, opacity, kind, velOverride, normalOverride, heightOverride)
+	local slots = self.RainSlots
+	if slots == nil or #slots == 0 then
+		return false
+	end
+	local best, bestFrac = nil, -1
+	for i = 1, #slots do
+		local s = slots[i]
+		if not s.active then
+			best = s
+			break
+		end
+		local frac = s.age / math.max(s.life, 0.01)
+		if frac > bestFrac then
+			bestFrac = frac
+			best = s
+		end
+	end
+	if best == nil then
+		return false
+	end
+	local sample = self:_sample(Vector3.new(x, 0, z), time, self.SampleScratch)
+	local h = heightOverride or 0
+	local n = normalOverride or Y_AXIS
+	local vel = velOverride or ZERO
+	if sample ~= nil and sample.Valid ~= false then
+		h = tonumber(sample.Height) or h
+		local sn = sample.Normal
+		if sn ~= nil and sn.Magnitude > 1.0e-5 then
+			n = sn
+		end
+		if velOverride == nil and sample.Velocity ~= nil then
+			vel = sample.Velocity
+		end
+	elseif normalOverride == nil and heightOverride == nil then
+		return false
+	end
+	if n.Magnitude < 1.0e-5 then
+		n = Y_AXIS
+	else
+		n = n.Unit
+	end
+	local dirx, dirz = vel.X, vel.Z
+	if dirx * dirx + dirz * dirz < 1.0e-4 then
+		dirx, dirz = self.WindX or 0, self.WindZ or 1
+	end
+	best.active = true
+	best.age = 0
+	best.life = clamp(life or 0.5, 0.2, 1.4)
+	best.pos = Vector3.new(x, h, z)
+	best.vel = vel
+	best.normal = n
+	best.size = clamp(size or 2, 0.6, 6.0)
+	best.opacity = clamp01(opacity or 0.28)
+	best.kind = kind or "rain"
+	best.seed = self:_nextUnit() * 6.283
+	best.stretchX, best.stretchZ = dirx, dirz
+	best.gui.Enabled = true
+	best.img.ImageColor3 = StormFoamVfx.computeFoamTint(self:_nextUnit(), (self.LookOpacityMultiplier or 1) * 0.9, false)
+	best.img.ImageTransparency = 1
+	self:_applyRippleTransform(best)
+	return true
+end
+
+function StormFoamVfx:_updateRainRipples(step, camPos, time)
+	local slots = self.RainSlots
+	if slots == nil or #slots == 0 then
+		return
+	end
+	if self.Enabled and not self.Underwater and self.RainEnabled then
+		local rate = StormFoamVfx.rainRippleRate(self.RainIntensity, self.RainFactor)
+		if rate > 0 then
+			local spawnCount
+			self.RainAccum, spawnCount = StormFoamVfx.advanceRainAccumulator(self.RainAccum, rate, step, 2)
+			for _ = 1, spawnCount do
+				local seed = self:_nextUnit() * 100000
+				local px, pz = StormFoamVfx.rainRipplePlacement(seed, camPos.X, camPos.Z, 5, 26)
+				local energy = clamp01((self.RainIntensity or 0) / 2.2)
+				local size = 1.0 + 1.7 * (0.45 + 0.55 * self:_nextUnit()) * (0.55 + 0.45 * energy)
+				local life = 0.34 + 0.30 * self:_nextUnit()
+				local opacity = 0.16 + 0.14 * energy
+				if self:_spawnRipple(px, pz, time, size, life, opacity, "rain") then
+					self.RainSpawned += 1
+				end
+			end
+		end
+	else
+		self.RainAccum = math.min(self.RainAccum or 0, 1)
+	end
+	for i = 1, #slots do
+		local s = slots[i]
+		if s.active then
+			s.age += step
+			if s.age >= s.life then
+				self:_parkRipple(s)
+			else
+				local v = s.vel
+				if v ~= nil and (v.X ~= 0 or v.Z ~= 0) then
+					s.pos = Vector3.new(s.pos.X + v.X * step, s.pos.Y, s.pos.Z + v.Z * step)
+				end
+				self:_applyRippleTransform(s)
+			end
+		end
+	end
+end
+
+-- Bounded typed-event sink: validates via OceanWaveEvents.sanitizeEvent and
+-- queues up to EventQueueCap (drop oldest). Drained in update() at <=4/frame.
+function StormFoamVfx:submitOceanEvent(rawEvent)
+	local events = self.OceanEvents
+	if events == nil or type(events.sanitizeEvent) ~= "function" or self._eventQueue == nil then
+		if self._eventStats ~= nil then
+			self._eventStats.invalid += 1
+		end
+		return false
+	end
+	if not validateRawEventFields(rawEvent) then
+		self._eventStats.invalid += 1
+		return false
+	end
+	local event = events.sanitizeEvent(rawEvent)
+	if event == nil or EVENT_RESPONSES[event.Kind] == nil then
+		self._eventStats.invalid += 1
+		return false
+	end
+	local droppedBefore = self._eventQueue.dropped
+	local queued = self._eventQueue:push(event)
+	if self._eventQueue.dropped > droppedBefore then
+		self._eventStats.dropped += self._eventQueue.dropped - droppedBefore
+	end
+	if queued then
+		self._eventStats.queued += 1
+	end
+	return queued
+end
+
+StormFoamVfx.consumeOceanEvent = StormFoamVfx.submitOceanEvent
+StormFoamVfx.queueOceanEvent = StormFoamVfx.submitOceanEvent
+
+function StormFoamVfx:_handleOceanEvent(event, now)
+	if not self.Enabled or self.Underwater then
+		return false
+	end
+	local response = EVENT_RESPONSES[event.Kind]
+	if response == nil then
+		return false
+	end
+	local pos = event.Position
+	local energy = clamp01(event.Energy)
+	local breaking = clamp01(event.Breaking)
+	local compression = clamp01(event.Compression)
+	local strength = clamp01(0.60 * energy + 0.25 * breaking + 0.15 * compression)
+	local waterVel = event.WaterVelocity or ZERO
+	local spawned = false
+	if response.PatchKind ~= nil then
+		local length = response.Length * (0.72 + 0.56 * strength)
+		local width = response.Width * (0.80 + 0.40 * strength)
+		local life = response.Life * (0.75 + 0.50 * strength)
+		local opacity = response.Opacity * (0.72 + 0.38 * strength)
+		spawned = self:_spawn(
+			pos.X,
+			pos.Z,
+			pos.Y,
+			event.Normal,
+			waterVel,
+			length,
+			width,
+			life,
+			opacity,
+			strength,
+			response.PatchKind
+		) or spawned
+	end
+	if response.Ripple ~= nil and response.Ripple > 0 then
+		local size = (1.6 + 2.6 * strength) * (0.7 + 0.5 * response.Ripple)
+		local life = 0.55 + 0.35 * strength
+		local opacity = 0.26 + 0.18 * strength
+		local kind = if event.Kind == "RainImpact" then "rain" else "impact"
+		local okRipple = self:_spawnRipple(
+			pos.X,
+			pos.Z,
+			now,
+			size,
+			life,
+			opacity,
+			kind,
+			waterVel,
+			event.Normal,
+			pos.Y
+		)
+		spawned = okRipple or spawned
+	end
+	return spawned
+end
+
+function StormFoamVfx:_drainOceanEvents(now)
+	local queue = self._eventQueue
+	if queue == nil or queue.count <= 0 then
+		return 0
+	end
+	local stats = self._eventStats
+	return queue:drain(4, function(event)
+		stats.processed += 1
+		if self.EventThrottle ~= nil then
+			local accepted = self.EventThrottle:accept(event, now)
+			if not accepted then
+				stats.throttled += 1
+				return
+			end
+		end
+		if self:_handleOceanEvent(event, now) then
+			stats.spawned += 1
+		else
+			stats.skipped += 1
+		end
+	end)
+end
+
+function StormFoamVfx:getEventStats()
+	local stats = self._eventStats or {}
+	return {
+		queued = stats.queued or 0,
+		dropped = stats.dropped or 0,
+		invalid = stats.invalid or 0,
+		processed = stats.processed or 0,
+		spawned = stats.spawned or 0,
+		throttled = stats.throttled or 0,
+		skipped = stats.skipped or 0,
+		queueSize = if self._eventQueue ~= nil then self._eventQueue.count else 0,
+		queueCapacity = if self._eventQueue ~= nil then self._eventQueue.capacity else 0,
+		rainIntensity = self.RainIntensity or 0,
+		rainFactor = self.RainFactor or 0,
+		rainSpawned = self.RainSpawned or 0,
+		rippleSlots = if self.RainSlots ~= nil then #self.RainSlots else 0,
+	}
 end
 
 -- Insert a birth candidate into the deterministic top-N list (reused tables).
@@ -1037,14 +1742,34 @@ function StormFoamVfx:_refreshEnvironment()
 	local stageRaw = self._stageOverride
 	local speedAttr = nil
 	local gw = nil
+	local rainIntensityAttr = nil
+	local rainFactorAttr = nil
 	pcall(function()
 		if Workspace ~= nil and type(Workspace.GetAttribute) == "function" then
 			if stageRaw == nil then
 				stageRaw = Workspace:GetAttribute("StormWeatherStage")
 			end
 			speedAttr = Workspace:GetAttribute("StormWindSpeed")
+			rainIntensityAttr = Workspace:GetAttribute("StormWeatherRainIntensity")
+			if rainIntensityAttr == nil then
+				rainIntensityAttr = Workspace:GetAttribute("StormRainIntensity")
+			end
+			rainFactorAttr = Workspace:GetAttribute("StormRainFactor")
+			if rainFactorAttr == nil then
+				rainFactorAttr = Workspace:GetAttribute("StormRainCycleFactor")
+			end
 		end
 	end)
+	if type(rainIntensityAttr) == "number" and rainIntensityAttr == rainIntensityAttr then
+		self.RainIntensity = clamp(rainIntensityAttr, 0, 3)
+	else
+		self.RainIntensity = 0
+	end
+	if type(rainFactorAttr) == "number" and rainFactorAttr == rainFactorAttr then
+		self.RainFactor = clamp01(rainFactorAttr)
+	else
+		self.RainFactor = clamp01(self.RainIntensity / 1.7)
+	end
 	pcall(function()
 		local g = Workspace.GlobalWind
 		if typeof(g) == "Vector3" then
@@ -1203,6 +1928,16 @@ function StormFoamVfx:update(dt, waveSet, camera)
 				end
 			end
 		end
+		if self.RainSlots ~= nil then
+			for i = 1, #self.RainSlots do
+				if self.RainSlots[i].active then
+					self:_parkRipple(self.RainSlots[i])
+				end
+			end
+		end
+		if self._eventQueue ~= nil and self._eventQueue.count > 0 then
+			self._eventQueue:clear()
+		end
 		return
 	end
 	local hasSampler = self.WaterSampler ~= nil
@@ -1217,6 +1952,7 @@ function StormFoamVfx:update(dt, waveSet, camera)
 	local camPos = cam.CFrame.Position
 	local time = Workspace:GetServerTimeNow()
 	self.SpawnBudget = math.min(self.SpawnBudget + step * self.SpawnRate, self.SpawnBudgetCap)
+	self:_drainOceanEvents(time)
 
 	self.ScanAccum += step
 	if self.ScanAccum >= self.ScanInterval then
@@ -1268,6 +2004,7 @@ function StormFoamVfx:update(dt, waveSet, camera)
 			end
 		end
 	end
+	self:_updateRainRipples(step, camPos, time)
 end
 
 function StormFoamVfx:getStats()
@@ -1312,6 +2049,14 @@ function StormFoamVfx:getStats()
 		LookSpawnRateMultiplier = self.LookSpawnMultiplier or 1.0,
 		Enabled = self.Enabled,
 		Underwater = self.Underwater,
+		EventQueue = if self._eventQueue ~= nil then self._eventQueue.count else 0,
+		EventsQueued = self._eventStats.queued,
+		EventsDropped = self._eventStats.dropped,
+		EventsSpawned = self._eventStats.spawned,
+		EventsThrottled = self._eventStats.throttled,
+		RainIntensity = self.RainIntensity or 0,
+		RainRipplesSpawned = self.RainSpawned or 0,
+		RainRippleSlots = if self.RainSlots ~= nil then #self.RainSlots else 0,
 	}
 end
 
@@ -1376,6 +2121,7 @@ function StormFoamVfx:destroy()
 		self.Rig = nil
 	end
 	self.Slots = {}
+	self.RainSlots = nil
 	self._cand = {}
 	self._picked = {}
 end

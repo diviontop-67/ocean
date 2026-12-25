@@ -2,124 +2,131 @@
 --[[
 GameplayAnalytics - server-side wrapper for published custom/funnel events
 with Studio QA counters. Studio never claims platform dashboards were updated.
+Event names, counters and numeric bounds live in AnalyticsSchema; only a
+finite numeric value is ever passed to AnalyticsService (no chat, text or
+location payloads). Keeps the existing Log / LogFunnel API.
 ]]
 
-local AnalyticsService = game:GetService("AnalyticsService")
-local RunService = game:GetService("RunService")
+local AnalyticsService: any = nil
+local RunService: any = nil
+pcall(function()
+	AnalyticsService = game:GetService("AnalyticsService")
+end)
+pcall(function()
+	RunService = game:GetService("RunService")
+end)
 
-local ServiceUtil = script.Parent and require(script.Parent:WaitForChild("ServiceUtil")) or nil
+local ServiceUtil: any = nil
+pcall(function()
+	if script ~= nil and script.Parent ~= nil then
+		local mod = script.Parent:FindFirstChild("ServiceUtil")
+		if mod ~= nil then
+			ServiceUtil = require(mod)
+		end
+	end
+end)
+
+local AnalyticsSchema: any = nil
+pcall(function()
+	AnalyticsSchema = require("../gameplay_shared/AnalyticsSchema")
+end)
+if AnalyticsSchema == nil then
+	pcall(function()
+		local rs = game:GetService("ReplicatedStorage")
+		local folder = rs:FindFirstChild("GameplayShared")
+		local mod = folder and folder:FindFirstChild("AnalyticsSchema")
+		if mod ~= nil then
+			AnalyticsSchema = require(mod)
+		end
+	end)
+end
 
 local GameplayAnalytics = {}
+GameplayAnalytics.Schema = AnalyticsSchema
 
-local ALLOWED_EVENTS = {
-	VoyageStarted = true,
-	VoyageReturned = true,
-	VoyageLost = true,
-	MajorMonsterSpawned = true,
-	MajorMonsterResolved = true,
-	POIDiscovered = true,
-	FirstFishCaught = true,
-	FirstFishCooked = true,
-	RefitPurchased = true,
-	RefitShopOpened = true,
-	ShipBoarded = true,
-	FirstHelmControl = true,
-}
+local localCounters: { [string]: number } = {}
+local lastFunnelAt: { [string]: number } = {}
 
-local COUNTER_BY_EVENT = {
-	VoyageStarted = "QA_VoyagesStarted",
-	VoyageReturned = "QA_VoyagesReturned",
-	VoyageLost = "QA_VoyagesLost",
-	MajorMonsterSpawned = "QA_MonstersSpawned",
-	MajorMonsterResolved = "QA_MonstersResolved",
-	POIDiscovered = "QA_POIsDiscovered",
-	FirstFishCaught = "QA_FishCaught",
-	FirstFishCooked = "QA_FishCooked",
-	RefitPurchased = "QA_RefitsPurchased",
-	RefitShopOpened = "QA_RefitShopOpened",
-	ShipBoarded = "QA_ShipBoarded",
-	FirstHelmControl = "QA_FirstHelmControl",
-}
+local function isStudioLike(): boolean
+	if RunService ~= nil then
+		local ok, result = pcall(function()
+			return RunService:IsStudio()
+		end)
+		if ok then
+			return result == true
+		end
+	end
+	-- Outside Roblox (pure/Lune runs) never claim a live platform write.
+	return true
+end
 
-local FUNNEL_STEPS = {
-	TunnelSpawn = 1,
-	BoardedShip = 2,
-	ClearedTunnel = 3,
-	FirstHelmControl = 4,
-	FirstDiscovery = 5,
-	FirstMonsterEncounter = 6,
-	FirstReturn = 7,
-}
-
-local lastFunnelAt = {}
-
-local function increment(name: string): ()
+local function increment(name: string, delta: number?): ()
+	local d = tonumber(delta) or 1
+	if d ~= d or d == math.huge or d == -math.huge then
+		d = 1
+	end
+	localCounters[name] = (localCounters[name] or 0) + d
 	if ServiceUtil ~= nil and type(ServiceUtil.incrementCounter) == "function" then
-		ServiceUtil.incrementCounter(name, 1)
+		pcall(ServiceUtil.incrementCounter, name, d)
 		return
 	end
-	local Workspace = game:GetService("Workspace")
-	local dbg = Workspace:FindFirstChild("PoolDebug")
-	if dbg == nil then
-		dbg = Instance.new("Folder")
-		dbg.Name = "PoolDebug"
-		dbg.Parent = Workspace
-	end
-	dbg:SetAttribute(name, (tonumber(dbg:GetAttribute(name)) or 0) + 1)
+	pcall(function()
+		local Workspace = game:GetService("Workspace")
+		local dbg = Workspace:FindFirstChild("PoolDebug")
+		if dbg == nil then
+			dbg = Instance.new("Folder")
+			dbg.Name = "PoolDebug"
+			dbg.Parent = Workspace
+		end
+		dbg:SetAttribute(name, (tonumber(dbg:GetAttribute(name)) or 0) + d)
+	end)
 end
 
 function GameplayAnalytics.Increment(name: string, delta: number?): boolean
 	if type(name) ~= "string" or #name < 1 or #name > 64 then
 		return false
 	end
-	local d = tonumber(delta) or 1
-	if d ~= d or d == math.huge or d == -math.huge then
-		d = 1
-	end
-	if ServiceUtil ~= nil and type(ServiceUtil.incrementCounter) == "function" then
-		ServiceUtil.incrementCounter(name, d)
-		return true
-	end
-	local Workspace = game:GetService("Workspace")
-	local dbg = Workspace:FindFirstChild("PoolDebug")
-	if dbg == nil then
-		dbg = Instance.new("Folder")
-		dbg.Name = "PoolDebug"
-		dbg.Parent = Workspace
-	end
-	dbg:SetAttribute(name, (tonumber(dbg:GetAttribute(name)) or 0) + d)
+	increment(name, delta)
 	return true
 end
 
+--- Local/QA shadow counter (always updated, including Studio and Lune runs).
+function GameplayAnalytics.GetCounter(name: string): number
+	return tonumber(localCounters[name]) or 0
+end
+
+function GameplayAnalytics.IsAllowedEvent(eventName: string): boolean
+	return AnalyticsSchema ~= nil and AnalyticsSchema.IsAllowedEvent(eventName) == true
+end
+
 function GameplayAnalytics.Init()
-	local dbgName = "QA_AnalyticsStudioOnly"
 	increment("QA_AnalyticsInit")
-	if ServiceUtil ~= nil then
-		ServiceUtil.setDebugAttribute("GameplayAnalyticsReady", true)
+	if ServiceUtil ~= nil and type(ServiceUtil.setDebugAttribute) == "function" then
+		pcall(ServiceUtil.setDebugAttribute, "GameplayAnalyticsReady", true)
 	end
 	return true
 end
 
 function GameplayAnalytics.Log(player: Player?, eventName: string, value: number?): boolean
-	if not ALLOWED_EVENTS[eventName] then
+	if AnalyticsSchema == nil or not AnalyticsSchema.IsAllowedEvent(eventName) then
 		return false
 	end
-	local counter = COUNTER_BY_EVENT[eventName]
+	local counter = AnalyticsSchema.CounterFor(eventName)
 	if counter ~= nil then
 		increment(counter)
 	end
-	if RunService:IsStudio() then
+	if isStudioLike() then
 		return false
 	end
-	if player == nil or player.Parent == nil then
+	if player == nil or player.Parent == nil or AnalyticsService == nil then
 		return false
 	end
-	local safeValue = if type(value) == "number" and value == value then math.clamp(value, 0, 1000000) else nil
+	local safeValue = AnalyticsSchema.SanitizeValue(eventName, value)
 	local ok, err = pcall(function()
 		if safeValue ~= nil then
-			(AnalyticsService :: any):LogCustomEvent(player, eventName, safeValue)
+			AnalyticsService:LogCustomEvent(player, eventName, safeValue)
 		else
-			(AnalyticsService :: any):LogCustomEvent(player, eventName)
+			AnalyticsService:LogCustomEvent(player, eventName)
 		end
 	end)
 	if not ok then
@@ -129,15 +136,18 @@ function GameplayAnalytics.Log(player: Player?, eventName: string, value: number
 end
 
 function GameplayAnalytics.LogFunnel(player: Player?, stepName: string): boolean
-	local step = FUNNEL_STEPS[stepName]
+	if AnalyticsSchema == nil then
+		return false
+	end
+	local step = AnalyticsSchema.FunnelStep(stepName)
 	if step == nil then
 		return false
 	end
 	increment("QA_Funnel_" .. stepName)
-	if RunService:IsStudio() then
+	if isStudioLike() then
 		return false
 	end
-	if player == nil or player.Parent == nil then
+	if player == nil or player.Parent == nil or AnalyticsService == nil then
 		return false
 	end
 	local now = os.time()
@@ -147,7 +157,7 @@ function GameplayAnalytics.LogFunnel(player: Player?, stepName: string): boolean
 	end
 	lastFunnelAt[key] = now
 	local ok, err = pcall(function()
-		(AnalyticsService :: any):LogOnboardingFunnelStepEvent(player, step, stepName)
+		AnalyticsService:LogOnboardingFunnelStepEvent(player, step, stepName)
 	end)
 	if not ok then
 		warn("[GameplayAnalytics] funnel " .. stepName .. " failed: " .. tostring(err))
@@ -156,7 +166,10 @@ function GameplayAnalytics.LogFunnel(player: Player?, stepName: string): boolean
 end
 
 function GameplayAnalytics.RemovePlayer(player: Player)
-	for stepName in pairs(FUNNEL_STEPS) do
+	if player == nil or AnalyticsSchema == nil then
+		return
+	end
+	for _, stepName in ipairs(AnalyticsSchema.FunnelStepNames()) do
 		lastFunnelAt[tostring(player.UserId) .. ":" .. stepName] = nil
 	end
 end

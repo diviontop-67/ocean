@@ -19,6 +19,28 @@ local function currentTopInset(): number
 	return 0
 end
 
+local function requireShared(name: string): any
+	local ok, mod = pcall(function()
+		if script == nil or script.Parent == nil or script.Parent.Parent == nil then
+			return nil
+		end
+		local shared = script.Parent.Parent:FindFirstChild("GameplayShared")
+		if shared == nil then
+			return nil
+		end
+		return shared:FindFirstChild(name)
+	end)
+	if ok and mod ~= nil then
+		local okReq, result = pcall(require, mod)
+		if okReq then
+			return result
+		end
+	end
+	return nil
+end
+
+local TutorialCatalog = requireShared("TutorialCatalog")
+
 local ContextualGuide = {}
 ContextualGuide.__index = ContextualGuide
 
@@ -52,12 +74,13 @@ function ContextualGuide.new(gui: Instance, remotes: any, player: Player)
 	self.ActiveTipId = nil
 	self.ExpiresAt = 0
 	self.LastShownAt = 0
+	self.CurrentHint = ""
 	-- Reserve tutorial area below the toast row; top-center compact card.
 	local frame = Instance.new("Frame")
 	frame.Name = "TutorialCue"
 	frame.AnchorPoint = Vector2.new(0.5, 0)
-	frame.Position = UDim2.new(0.5, 0, 0, 112)
-	frame.Size = UDim2.new(0, 380, 0, 78)
+	frame.Position = UDim2.new(0.5, 0, 0, 112 + currentTopInset())
+	frame.Size = UDim2.new(0, 380, 0, 98)
 	frame.BackgroundColor3 = PALETTE.DarkWood
 	frame.BackgroundTransparency = 0.08
 	frame.BorderSizePixel = 0
@@ -88,7 +111,7 @@ function ContextualGuide.new(gui: Instance, remotes: any, player: Player)
 	body.Name = "Body"
 	body.BackgroundTransparency = 1
 	body.Position = UDim2.new(0, 12, 0, 26)
-	body.Size = UDim2.new(1, -24, 0, 42)
+	body.Size = UDim2.new(1, -24, 0, 38)
 	body.Font = Enum.Font.Garamond
 	body.TextSize = 13
 	body.TextWrapped = true
@@ -99,13 +122,29 @@ function ContextualGuide.new(gui: Instance, remotes: any, player: Player)
 	body.Parent = frame
 	self.BodyLabel = body
 
+	local hint = Instance.new("TextLabel")
+	hint.Name = "Hint"
+	hint.BackgroundTransparency = 1
+	hint.Position = UDim2.new(0, 12, 0, 68)
+	hint.Size = UDim2.new(1, -24, 0, 22)
+	hint.Font = Enum.Font.Garamond
+	hint.TextSize = 10
+	hint.TextWrapped = true
+	hint.TextColor3 = PALETTE.Brass
+	hint.TextXAlignment = Enum.TextXAlignment.Left
+	hint.TextYAlignment = Enum.TextYAlignment.Top
+	hint.Text = ""
+	hint.Parent = frame
+	self.HintLabel = hint
+
 	local dismiss = Instance.new("TextButton")
 	dismiss.Name = "Dismiss"
 	dismiss.Position = UDim2.new(1, -64, 0, 6)
-	dismiss.Size = UDim2.new(0, 52, 0, 22)
+	dismiss.Size = UDim2.new(0, 52, 0, 24)
 	dismiss.BackgroundColor3 = PALETTE.Brass
 	dismiss.BorderSizePixel = 0
 	dismiss.AutoButtonColor = true
+	dismiss.Selectable = true
 	dismiss.Font = Enum.Font.Garamond
 	dismiss.TextSize = 12
 	dismiss.TextColor3 = PALETTE.DarkWood
@@ -146,6 +185,17 @@ function ContextualGuide:Show(payload: any): boolean
 	if self.BodyLabel ~= nil then
 		self.BodyLabel.Text = tostring(payload.Body or "")
 	end
+	local hintText = payload.Hint
+	if type(hintText) ~= "string" or hintText == "" then
+		local tip = TutorialCatalog ~= nil and TutorialCatalog.Get(tipId) or nil
+		if type(tip) == "table" and type(tip.Hint) == "string" then
+			hintText = tip.Hint
+		end
+	end
+	self.CurrentHint = if type(hintText) == "string" then hintText else ""
+	if self.HintLabel ~= nil then
+		self.HintLabel.Text = self.CurrentHint
+	end
 	self.Frame.Visible = true
 	return true
 end
@@ -179,7 +229,7 @@ function ContextualGuide:Update(): ()
 			if fitsSide then
 				self.Frame.AnchorPoint = Vector2.new(0, 0)
 				self.Frame.Position = UDim2.new(0, 10, 0, 54 + currentTopInset())
-				self.Frame.Size = UDim2.new(0, sideWidth, 0, 78)
+				self.Frame.Size = UDim2.new(0, sideWidth, 0, 98)
 			end
 		end
 		if self.Scale ~= nil and fitsSide then
@@ -189,8 +239,8 @@ function ContextualGuide:Update(): ()
 		if self.Frame ~= nil then
 			self.Frame.Visible = self.ActiveTipId ~= nil
 			self.Frame.AnchorPoint = Vector2.new(0.5, 0)
-			self.Frame.Position = UDim2.new(0.5, 0, 0, 112)
-			self.Frame.Size = UDim2.new(0, 380, 0, 78)
+			self.Frame.Position = UDim2.new(0.5, 0, 0, 112 + currentTopInset())
+			self.Frame.Size = UDim2.new(0, 380, 0, 98)
 		end
 		if self.Scale ~= nil then
 			self.Scale.Scale = math.clamp((vp.X - 24) / 380, 0.72, 1)

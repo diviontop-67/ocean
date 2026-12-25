@@ -80,10 +80,12 @@ ShipConfig.Controls = {
 	-- The wooden brigantine is sail-driven: throttle must not add hidden motor force.
 	-- (Hem is exposed for tests/future powered vessels.)
 	AuxMotorEnabled = false,
-	LowSpeedYawAssist = 0.6, -- capped low-speed yaw assist torque/force factor; fades by ~7 studs/s
+	-- Low-speed yaw assist is disabled in production (no propeller wash / no
+	-- pivot-in-place). Kept as a config field only for compatibility helpers.
+	LowSpeedYawAssist = 0.0,
 	BrakeDecel = 3.2, -- studs/s^2 at full brake
 	ThrottleResponse = 2.2,
-	RudderResponse = 3.2,
+	RudderResponse = 1.8,
 	SailTrimResponse = 1.8,
 
 	-- Sail model: F = q * SailArea * Cd * C(angle), q = 0.5 * AirDensity * |Va|^2.
@@ -93,11 +95,11 @@ ShipConfig.Controls = {
 	AirDensity = 1.0, -- RMU/stud^3 (game-scale air density)
 	SailArea = 520, -- effective sail area (studs^2) of the 56x40 placeholder rig
 	SailDragCoefficient = 0.10, -- calibrated drive coefficient (dimensionless)
-	SailLateralCoefficient = 0.10, -- calibrated leeway/heel coefficient
+	SailLateralCoefficient = 0.06, -- calibrated leeway/heel coefficient (restrained heel)
 	SailReferenceMass = 2200, -- fallback hull mass (RMU) when caller omits mass
 	SailMaxWindSpeed = 36.0, -- apparent-wind clamp before squaring (bounds q)
 	SailMaxAccel = 15.0, -- hard cap on sail drive force / AssemblyMass (studs/s^2)
-	SailLateralMaxAccel = 6.0, -- cap on sail lateral (leeway/heel) force / mass
+	SailLateralMaxAccel = 6.0, -- cap on sail lateral (leeway/heel) force / mass (locked cap; coefficient tuned)
 	SailMinTrimScale = 0.22,
 	SailDefaultTrim = 0.35, -- normalized input (-1 fold .. +1 full) when no helm input
 	SailFurledAttribute = "SailFurled", -- boolean root attribute: fully furled sails
@@ -110,29 +112,93 @@ ShipConfig.Controls = {
 	KeelQuadraticAccel = 0.16, -- 1/stud
 	KeelMaxAccel = 7.5, -- cap force / mass
 
-	-- Rudder lateral force at RudderForceReference
-	RudderAccel = 0.55, -- force/mass = coeff * u * |u| (u = water-relative forward speed)
-	RudderMaxAccel = 8.0,
+	-- Rudder lateral force at RudderForceReference (signed u*|u|, zero at zero flow)
+	RudderAccel = 0.0020, -- force/mass = coeff * u * |u| (u = water-relative forward speed)
+	RudderMaxAccel = 1.25, -- saturated only above ~25 studs/s forward flow
+	RudderMaxAngleDeg = 24, -- visual/telemetry command scale
+	RudderDeadzone = 0.06, -- normalized helm input deadzone
+	RudderCurveExponent = 1.25, -- response curve after deadzone renormalization
+
+	-- Yaw hydrodynamic damping about world +Y (dedicated YawHydrodynamicTorque)
+	YawDampingLinear = 0.75, -- 1/s
+	YawDampingQuadratic = 0.12, -- 1/s per rad/s
+	YawSoftLimitStart = 0.16, -- rad/s; soft limiter engages above this yaw rate
+	YawSoftLimitGain = 2.5, -- 1/s
+	MaxNormalYawRate = 0.15, -- rad/s nominal normal steering rate
+
+	-- Turn-induced hull drag opposite water-relative horizontal velocity
+	RudderDragRatio = 0.18, -- drag accel = |rudder side accel| * ratio
 
 	SpeedGovernorMargin = 4.0,
 }
 
+-- Weather-scaled handling: normal/Lull weather is forgiving, while rising storm
+-- stages progressively reduce helm authority and sail power (auto weather
+-- reefing to protect from capsize) and increase righting stability so heavy
+-- weather is challenging to steer without making the ship sink/capsize easily.
+ShipConfig.WeatherHandling = {
+	Difficulty = {
+		Lull = 0.0,
+		EyeRelief = 0.15,
+		StormBuilding = 0.35,
+		FullStorm = 0.65,
+		Squall = 0.85,
+		Extreme = 1.0,
+	},
+	SeaStateDifficulty = {
+		Calm = 0.0,
+		Moderate = 0.20,
+		Rough = 0.40,
+		VeryRough = 0.65,
+		Huge = 0.85,
+		VeryHuge = 0.95,
+		Phenomenal = 1.0,
+	},
+	PresetDifficulty = {
+		calm = 0.05,
+		normal = 0.30,
+		stormy = 0.65,
+	},
+	DefaultDifficulty = 0.35,
+	-- Linear interpolation from difficulty 0 (normal) to 1 (severe storm).
+	RudderAuthorityNormal = 1.16,
+	RudderAuthorityStorm = 0.82,
+	RudderResponseNormal = 1.14,
+	RudderResponseStorm = 0.86,
+	YawDampingNormal = 1.00,
+	YawDampingStorm = 0.92,
+	KeelNormal = 1.00,
+	KeelStorm = 0.86,
+	SailLateralNormal = 1.00,
+	SailLateralStorm = 0.55,
+	SailDriveNormal = 1.00,
+	SailDriveStorm = 0.82,
+	StabilityNormal = 1.00,
+	StabilityStorm = 1.35,
+	TurnDragNormal = 1.00,
+	TurnDragStorm = 1.12,
+}
+
 ShipConfig.Stability = {
-	-- Starting seakeeping tune (master Phase C/P1-A): gentle passive righting so
-	-- buoyancy probes drive visible roll/pitch, with powerful recovery reserved
-	-- for the emergency capsize guard.
-	RightingAccel = 6.0, -- scalar angular accel (rad/s^2) at sin(tilt)=1 (roll+pitch fallback)
-	AngularDampingAccel = 5.0, -- scalar roll/pitch damping (1/s); yaw excluded in computeStabilityTorque
-	-- Optional per-axis gains (nil -> scalar fallback above). Roll rotates about
-	-- ship forward; pitch rotates about ship right/starboard.
-	-- RollRightingAccel = nil,
-	-- PitchRightingAccel = nil,
-	-- RollAngularDamping = nil,
-	-- PitchAngularDamping = nil,
-	MaxTorqueAccel = 40.0, -- angular accel cap (rad/s^2)
+	-- Seakeeping tune: robust passive righting so ordinary storm waves do not
+	-- capsize the brigantine, while roll/pitch remain visible and wave-driven.
+	RightingAccel = 11.0, -- scalar angular accel (rad/s^2) at sin(tilt)=1 (roll+pitch fallback)
+	AngularDampingAccel = 7.5, -- scalar roll/pitch damping (1/s); yaw excluded in computeStabilityTorque
+	-- Per-axis gains: roll rotates about ship forward; pitch about starboard.
+	RollRightingAccel = 12.0,
+	PitchRightingAccel = 10.0,
+	RollAngularDamping = 8.0,
+	PitchAngularDamping = 7.0,
+	MaxTorqueAccel = 80.0, -- angular accel cap (rad/s^2)
+	-- Progressive heel guard: normal wave roll below ~38 deg is untouched; beyond
+	-- that righting ramps up to 3.5x by 80 deg so gusts/cross-seas cannot capsize
+	-- the brigantine or leave it floating upside down.
+	HeelGuardStartDeg = 38,
+	HeelGuardMaxDeg = 80,
+	HeelGuardGain = 2.5,
 	CapsizeThresholdDeg = 105,
-	CapsizeExitDeg = 45,
-	CapsizeRecoveryAccel = 50.0,
+	CapsizeExitDeg = 55,
+	CapsizeRecoveryAccel = 90.0,
 	HeelWarnDeg = 16,
 	HeelDangerDeg = 28,
 	HeelCapsizeRiskDeg = 75,
@@ -361,7 +427,9 @@ end
 
 --- Default helm input payload (used when no helm operator is seated).
 function ShipConfig.defaultInput()
-	return { Throttle = 0, Rudder = 0, SailTrim = ShipConfig.Controls.SailDefaultTrim, Brake = 0 }
+	-- Base sail trim (SailDefaultTrim) is applied inside computeSailTrimScale;
+	-- the helm input itself defaults to neutral so it is not counted twice.
+	return { Throttle = 0, Rudder = 0, SailTrim = 0, Brake = 0 }
 end
 
 --- Expected bow contact travel time (QA helper).

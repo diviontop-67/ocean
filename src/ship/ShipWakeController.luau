@@ -88,11 +88,22 @@ local WAKE_LOOK_BASE = {
 		LifeScale = 0.84,
 		SpawnIntervalScale = 0.92,
 	},
+	Caustic = {
+		-- Title-menu teal-white wake with intact V6 shape/opacity.
+		Tint = { 196, 228, 234 },
+		OpacityMultiplier = 1.00,
+		WidthScale = 1.00,
+		LengthScale = 1.00,
+		Fragment = 1.00,
+		LifeScale = 1.00,
+		SpawnIntervalScale = 1.00,
+	},
 }
 local WAKE_LOOK_ALIASES = {
 	northatlanticv6 = "NorthAtlanticV6", v6 = "NorthAtlanticV6",
 	abyssalglass = "AbyssalGlass", abyssal = "AbyssalGlass",
 	windcombedsteel = "WindCombedSteel", steel = "WindCombedSteel",
+	caustic = "Caustic",
 }
 local ATTACHMENT_NAMES = {
 	bow = "BowVfxAttachment",
@@ -322,6 +333,93 @@ local function makeSplashEmitter(parent)
 	return emitter
 end
 
+local function finiteNum(v, fallback)
+	local n = tonumber(v)
+	if n == nil or n ~= n or n == math.huge or n == -math.huge then
+		return fallback
+	end
+	return n
+end
+
+-- Pure: resolve a wake patch spawn behind the ship's actual prior trajectory.
+-- prevPos/currPos are the stern position on the previous/current frame (equal
+-- when stationary). When the ship moved, the patch anchors at the previous
+-- stern and extends behind along the measured travel heading rather than the
+-- current hull axis, so turns leave the trail in the water instead of rotating
+-- it rigidly with the ship. Returns position, heading (forward), right.
+function ShipWakeController.resolveTrailSpawn(prevPos, currPos, fallbackFwd, sideOffset, backOffset)
+	local pPrev = prevPos or currPos or ZERO
+	local pCurr = currPos or pPrev
+	local dx = finiteNum(pCurr.X, 0) - finiteNum(pPrev.X, 0)
+	local dz = finiteNum(pCurr.Z, 0) - finiteNum(pPrev.Z, 0)
+	local mag = math.sqrt(dx * dx + dz * dz)
+	local heading
+	if mag > 1.0e-4 then
+		heading = Vector3.new(dx / mag, 0, dz / mag)
+	else
+		local fx = if fallbackFwd ~= nil then finiteNum(fallbackFwd.X, 0) else DEFAULT_FORWARD.X
+		local fz = if fallbackFwd ~= nil then finiteNum(fallbackFwd.Z, 0) else DEFAULT_FORWARD.Z
+		local fm = math.sqrt(fx * fx + fz * fz)
+		if fm < 1.0e-4 then
+			heading = DEFAULT_FORWARD
+		else
+			heading = Vector3.new(fx / fm, 0, fz / fm)
+		end
+	end
+	local right = heading:Cross(UP)
+	if right.Magnitude < 1.0e-3 then
+		right = Vector3.new(1, 0, 0)
+	else
+		right = right.Unit
+	end
+	local base = if mag > 1.0e-4 then pPrev else pCurr
+	local side = finiteNum(sideOffset, 0)
+	local back = math.max(0, finiteNum(backOffset, 0))
+	local pos = base + right * side - heading * back
+	return Vector3.new(pos.X, base.Y, pos.Z), heading, right
+end
+
+-- Pure: advect a wake patch with the sampled water surface velocity plus its
+-- decaying lateral drift (dt clamped to >= 0; horizontal components only).
+function ShipWakeController.advectWake(pos, waterVelocity, driftVelocity, dt)
+	local p = pos or ZERO
+	local w = waterVelocity or ZERO
+	local d = driftVelocity or ZERO
+	local step = math.max(0, finiteNum(dt, 0))
+	local vx = finiteNum(w.X, 0) + finiteNum(d.X, 0)
+	local vz = finiteNum(w.Z, 0) + finiteNum(d.Z, 0)
+	return Vector3.new(p.X + vx * step, p.Y, p.Z + vz * step)
+end
+
+-- Pure: per-side wash/spray drive from water-relative lateral slip, hull roll,
+-- local submersion/impact, crest foam, speed and wake intensity.
+-- sideSign: -1 = port, +1 = starboard. lateralRel: water-relative lateral
+-- velocity (+ = toward starboard). roll: rootCF.RightVector.Y (+ = port down).
+function ShipWakeController.evaluateSideWash(sideSign, lateralRel, roll, hullImmersion, crest, intensity, throughSpeed)
+	local sign = if finiteNum(sideSign, 1) < 0 then -1 else 1
+	local lateral = math.max(0, finiteNum(lateralRel, 0) * sign)
+	local rollDown = math.max(0, -finiteNum(roll, 0) * sign)
+	local extra = math.clamp(finiteNum(hullImmersion, 0), 0, 1)
+	local crestC = math.clamp(finiteNum(crest, 0), 0, 1)
+	local inten = math.clamp(finiteNum(intensity, 0), 0, 1)
+	local through = math.max(0, finiteNum(throughSpeed, 0))
+	local immersion = rollDown * 1.5
+		+ lateral * 0.14
+		+ extra
+		+ crestC * 0.30
+		+ math.clamp(through / 24, 0, 1) * 0.25
+	immersion = math.clamp(immersion, 0, 1)
+	local drive = math.clamp(0.2 * inten + immersion * (0.35 + 0.65 * math.max(inten, crestC)), 0, 1)
+	local emit = immersion > 0.22 and (through > 1.2 or crestC > 0.35)
+	return {
+		Immersion = immersion,
+		Drive = drive,
+		Visible = drive > 0.04,
+		Emit = emit,
+		RateScale = immersion,
+	}
+end
+
 function ShipWakeController.new(ship, opts)
 	opts = opts or {}
 	local config = resolveConfig(opts)
@@ -343,6 +441,7 @@ function ShipWakeController.new(ship, opts)
 	self.rng = Random.new(20261223)
 	self.statsAccum = 0
 	self.activeWakeCount = 0
+	self._prevSternPos = nil
 	local wakeCfg = (config and config.Wake) or {}
 	self.wakeSpeedMin = wakeCfg.WakeSpeedMin or 2.0
 	self.wakeSpeedMax = wakeCfg.WakeSpeedMax or 28.0
@@ -806,7 +905,7 @@ function ShipWakeController:start()
 	end)
 end
 
-function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity, drift, crest, time)
+function ShipWakeController:_spawnWake(prevSternPos, sternPos, right, fwd, intensity, drift, crest, time)
 	local target = nil
 	local oldest = nil
 	local oldestT = -1
@@ -831,8 +930,16 @@ function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity, drift, c
 	-- Sideways slip through the water leaves the wake behind on the opposite
 	-- side of the stern; clamp so drift never swims out of the hull beam.
 	local driftShift = math.clamp(-(drift or 0) * 0.22, -self.halfBeam * 0.5, self.halfBeam * 0.5)
-	local back = self.rng:NextNumber() * 4.0
-	local spawnPos = sternPos + right * (lateral + driftShift) - fwd * back
+	local back = 0.6 + self.rng:NextNumber() * 3.4
+	-- Anchor behind the previous stern along the measured travel heading so the
+	-- patch stays on the actual prior trajectory (not the current hull axis).
+	local spawnPos, heading, trailRight = ShipWakeController.resolveTrailSpawn(
+		prevSternPos,
+		sternPos,
+		fwd,
+		lateral + driftShift,
+		back
+	)
 	local sample = self:_sample(spawnPos, time)
 	local h = sample and sample.Height or 0
 	local vel = (sample and sample.Velocity) or ZERO
@@ -858,11 +965,12 @@ function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity, drift, c
 	target.life = WAKE_LIFE * (0.65 + 0.5 * self.rng:NextNumber()) * (self.wakeLifeScale or 1.0)
 	target.pos = pos
 	target.vel = Vector3.new(vel.X, 0, vel.Z)
+	target.fwd = heading
 	-- Water-relative sideways slip leaves a small decaying lateral component so
 	-- turning wakes curve/fragment instead of remaining a straight ribbon.
 	local lateralDrift = math.clamp(-(drift or 0) * 0.12, -2.2, 2.2) * (0.35 + 0.65 * intensity)
 		+ (self.rng:NextNumber() * 2 - 1) * 0.35
-	target.driftVel = right * lateralDrift
+	target.driftVel = trailRight * lateralDrift
 	target.width = width
 	target.length = length
 	target.crest = crestBoost
@@ -871,7 +979,7 @@ function ShipWakeController:_spawnWake(sternPos, right, fwd, intensity, drift, c
 	local normal = (sample and sample.Normal) or UP
 	target.part.Size = Vector3.new(width, 0.08, length)
 	target.part.Transparency = 1
-	target.part.CFrame = self:_conform(pos, fwd, normal)
+	target.part.CFrame = self:_conform(pos, heading, normal)
 	if target.gui ~= nil then
 		target.gui.Enabled = true
 	end
@@ -893,7 +1001,7 @@ function ShipWakeController:_updateWake(dt, fwd, right, intensity, time)
 				self:_setHidden(entry)
 			else
 				local drift = entry.driftVel or ZERO
-				local pos = entry.pos + (entry.vel + drift) * dt
+				local pos = ShipWakeController.advectWake(entry.pos, entry.vel, drift, dt)
 				entry.pos = pos
 				if drift.Magnitude > 0.01 then
 					entry.driftVel = drift * driftDecay
@@ -901,6 +1009,10 @@ function ShipWakeController:_updateWake(dt, fwd, right, intensity, time)
 					entry.driftVel = ZERO
 				end
 				local sample = self:_sample(pos, time)
+				if sample ~= nil and sample.Velocity ~= nil then
+					local wv = sample.Velocity
+					entry.vel = Vector3.new(finiteNum(wv.X, 0), 0, finiteNum(wv.Z, 0))
+				end
 				local h = sample and sample.Height or 0
 				local normal = (sample and sample.Normal) or UP
 				local t = math.clamp(entry.age / math.max(0.01, entry.life), 0, 1)
@@ -911,7 +1023,10 @@ function ShipWakeController:_updateWake(dt, fwd, right, intensity, time)
 				local alpha = fadeIn * fadeOut * (entry.opacity or 0.6) * (self.wakeOpacityMultiplier or 1.0)
 				local part = entry.part
 				if part ~= nil and part.Parent ~= nil then
-					part.CFrame = self:_conform(Vector3.new(pos.X, h + 0.10, pos.Z), fwd, normal)
+					-- Keep each patch on its spawn-time trajectory heading so the
+					-- whole trail never rotates rigidly as the ship turns.
+					local trailFwd = entry.fwd or fwd
+					part.CFrame = self:_conform(Vector3.new(pos.X, h + 0.10, pos.Z), trailFwd, normal)
 					part.Size = Vector3.new(width, 0.08, length)
 					part.Transparency = 1
 					if entry.image ~= nil then
@@ -955,6 +1070,7 @@ function ShipWakeController:_update(dt)
 	end
 	local root = self:_getRoot()
 	if root == nil then
+		self._prevSternPos = nil
 		self:_hideAll()
 		return
 	end
@@ -991,9 +1107,11 @@ function ShipWakeController:_update(dt)
 	local starboardPos = self:_anchorPos("starboard", rootCF, Vector3.new(self.halfBeam * 0.7, 0, -2))
 
 	if self:_regionBlend(bowPos) < 0.2 then
+		self._prevSternPos = nil
 		self:_hideAll()
 		return
 	end
+	local prevSternPos = self._prevSternPos or sternPos
 
 	-- Physics-timestamp water sampling (raw shared clock, same as buoyancy).
 	local now = Workspace:GetServerTimeNow()
@@ -1054,7 +1172,7 @@ function ShipWakeController:_update(dt)
 		while self.spawnTimer >= interval and guard < 3 do
 			self.spawnTimer -= interval
 			guard += 1
-			self:_spawnWake(sternPos, right, fwd, intensity, drift, crestFactor, now)
+			self:_spawnWake(prevSternPos, sternPos, right, fwd, intensity, drift, crestFactor, now)
 		end
 	else
 		self.spawnTimer = 0
@@ -1106,15 +1224,18 @@ function ShipWakeController:_update(dt)
 		local sideThrough = math.sqrt(sideRel.X * sideRel.X + sideRel.Z * sideRel.Z)
 		local sideDrift = sideRel:Dot(right)
 		local sideImpact = math.max(0, -sideRel:Dot(normal))
-		local immersion
-		if sign < 0 then
-			immersion = math.max(0, roll * 1.5) + math.max(0, -sideDrift * 0.14)
-		else
-			immersion = math.max(0, -roll * 1.5) + math.max(0, sideDrift * 0.14)
-		end
-		immersion = math.clamp(immersion + sideImpact * 0.10 + sideCrest * 0.30 + math.clamp(sideThrough / 24, 0, 1) * 0.25, 0, 1)
-		local drive = math.clamp(0.2 * intensity + immersion * (0.35 + 0.65 * math.max(intensity, sideCrest)), 0, 1)
-		local visible = drive > 0.04 or self.splashTimer > 0
+		local wash = ShipWakeController.evaluateSideWash(
+			sign,
+			sideDrift,
+			roll,
+			sideImpact * 0.10,
+			sideCrest,
+			intensity,
+			sideThrough
+		)
+		local immersion = wash.Immersion
+		local drive = wash.Drive
+		local visible = wash.Visible or self.splashTimer > 0
 		local alpha = if visible then math.clamp(0.9 - 0.55 * drive - 0.15 * splash, 0.18, 1) else 1
 		local length = 12 + 9 * intensity + 4 * sideCrest
 		local cf = self:_conform(Vector3.new(sidePos.X, h + 0.16, sidePos.Z), fwd, normal)
@@ -1126,9 +1247,9 @@ function ShipWakeController:_update(dt)
 		end
 		local emitter = entry.emitter
 		if emitter ~= nil then
-			local emitOn = immersion > 0.22 and (sideThrough > 1.2 or sideCrest > 0.35 or self.splashTimer > 0)
+			local emitOn = wash.Emit or self.splashTimer > 0
 			if emitOn then
-				local rate = SIDE_EMITTER_MAX_RATE * immersion * clampNum(self.wakeOpacityMultiplier, 0.4, 1.5, 1.0)
+				local rate = SIDE_EMITTER_MAX_RATE * wash.RateScale * clampNum(self.wakeOpacityMultiplier, 0.4, 1.5, 1.0)
 				emitter.Rate = rate
 				emitter.Speed = NumberRange.new(6 + 6 * immersion, 13 + 8 * immersion)
 				emitter.Enabled = true
@@ -1138,6 +1259,7 @@ function ShipWakeController:_update(dt)
 			end
 		end
 	end
+	self._prevSternPos = sternPos
 end
 
 function ShipWakeController:_reportStats(dt)
@@ -1209,6 +1331,7 @@ function ShipWakeController:stop()
 	self.washTimer = 0
 	self.splashStrength = 0
 	self._impactCooldown = 0
+	self._prevSternPos = nil
 	pcall(function()
 		if Workspace:GetAttribute("ShipWakeOwner") == "ShipWakeController" then
 			Workspace:SetAttribute("ShipWakeOwner", nil)

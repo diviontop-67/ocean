@@ -148,6 +148,23 @@ function ShipBuoyancyController.computeBowScore(vRelY, breaking, foamMask, subme
 	return math.clamp(score, 0, 2)
 end
 
+--- Pure pitch/roll attitude (degrees) from a ship CFrame. Pitch is positive
+--- bow-up; roll is positive when starboard is raised (atan2(right.Y, up.Y)).
+function ShipBuoyancyController.computeAttitude(cf)
+	if cf == nil then
+		return 0, 0
+	end
+	local okF, fwd = pcall(function() return cf.LookVector end)
+	local okR, right = pcall(function() return cf.RightVector end)
+	local okU, up = pcall(function() return cf.UpVector end)
+	if not (okF and okR and okU) then
+		return 0, 0
+	end
+	local pitch = math.deg(math.asin(math.clamp(finiteOr(fwd.Y, 0), -1, 1)))
+	local roll = math.deg(math.atan2(finiteOr(right.Y, 0), math.max(1e-6, finiteOr(up.Y, 1))))
+	return pitch, roll
+end
+
 -- Controller -------------------------------------------------------------------
 function ShipBuoyancyController.new(ship, opts)
 	opts = opts or {}
@@ -160,6 +177,9 @@ function ShipBuoyancyController.new(ship, opts)
 	self.units = opts.units or requireShared("PhysicsUnits")
 	self.onBowImpact = opts.onBowImpact
 	self.enabled = true
+	-- External-step mode: ShipPhysicsCoordinator owns the single PreSimulation
+	-- loop and calls step(dt, context) with the shared per-step sample time.
+	self.externalStep = opts.externalStep == true
 	self._conn = nil
 	self._destroyed = false
 	self._totalPatchArea = nil
@@ -259,13 +279,19 @@ function ShipBuoyancyController:_zeroAll()
 end
 
 function ShipBuoyancyController:start()
-	if self._destroyed or self._conn ~= nil then
+	if self._destroyed or self._conn ~= nil or self.externalStep then
 		return
 	end
 	local RunService = game:GetService("RunService")
 	self._conn = RunService.PreSimulation:Connect(function(dt)
 		self:_step(dt)
 	end)
+end
+
+--- Public coordinator entry point. Uses the shared per-step server timestamp
+--- from `context.Now` when available so every probe samples one sea frame.
+function ShipBuoyancyController:step(dt, context)
+	return self:_step(dt, context)
 end
 
 function ShipBuoyancyController:stop()
@@ -304,7 +330,7 @@ function ShipBuoyancyController:getStats()
 	return self.stats
 end
 
-function ShipBuoyancyController:_step(dt)
+function ShipBuoyancyController:_step(dt, context)
 	local root = self.root
 	if root == nil or root.Parent == nil then
 		return
@@ -365,7 +391,10 @@ function ShipBuoyancyController:_step(dt)
 	end
 
 	local sampler = self.sampler
-	local sampleTime = ws:GetServerTimeNow()
+	local contextNow = if type(context) == "table" then context.Now else nil
+	local sampleTime = if type(contextNow) == "number" and contextNow == contextNow and contextNow ~= math.huge and contextNow ~= -math.huge
+		then contextNow
+		else ws:GetServerTimeNow()
 	self._sampleTime = sampleTime
 	local dampingRatio = buoy.VerticalDampingRatio
 	local linearDrag = buoy.LinearDrag
@@ -373,11 +402,16 @@ function ShipBuoyancyController:_step(dt)
 	local maxBuoyMult = buoy.MaxBuoyancyMultiplier
 	local maxDragMult = buoy.MaxDragMultiplier
 	local gravityForce = assemblyMass * g
-	local dragCapTotal = gravityForce * maxDragMult
+	-- computeDrag returns acceleration-scaled terms; convert with areaWeight
+	-- (per-probe share) and multiply by mass when writing VectorForce.Force.
+	local dragCapAccelTotal = g * maxDragMult
 
 	local totalLift = 0
 	local dragCapUsed = 0
 	local wetCount = 0
+	local portWetCount = 0
+	local starboardWetCount = 0
+	local bowWetCount = 0
 	local submergenceSum = 0
 	local actualDepthSum = 0
 	local rawDepthSum = 0
@@ -396,7 +430,18 @@ function ShipBuoyancyController:_step(dt)
 
 		local water
 		if sampler ~= nil and type(sampler.sample) == "function" then
-			water = sampler.sample(pos, sampleTime, probe.sample)
+			local okSample, result = pcall(sampler.sample, pos, sampleTime, probe.sample)
+			water = if okSample and type(result) == "table" then result else nil
+			if water == nil then
+				local s = probe.sample
+				s.Height = pos.Y
+				s.Velocity = self._zero
+				s.Breaking = 0
+				s.FoamMask = 0
+				s.Normal = nil
+				s.Valid = false
+				water = s
+			end
 		else
 			local s = self._sampleScratch
 			s.Height = 0
@@ -437,26 +482,40 @@ function ShipBuoyancyController:_step(dt)
 				wetFraction = 1
 			end
 			wetCount += 1
+			if probe.isPort then
+				portWetCount += 1
+			else
+				starboardWetCount += 1
+			end
+			if probe.isBow then
+				bowWetCount += 1
+			end
 		end
 
 		local dx, dy, dz = 0, 0, 0
 		if wetFraction > 0 then
-			local dragCap = dragCapTotal * areaWeight
+			local dragCap = dragCapAccelTotal * areaWeight
 			if dragCap < 0 then
 				dragCap = 0
 			end
-			local remaining = dragCapTotal - dragCapUsed
+			local remaining = dragCapAccelTotal - dragCapUsed
 			if remaining < dragCap then
 				dragCap = if remaining > 0 then remaining else 0
 			end
 			dx, dy, dz = ShipBuoyancyController.computeDrag(
-				vRelX, vRelY, vRelZ, probe.dragArea, rho, linearDrag, quadraticDrag, wetFraction, dragCap
+				vRelX, vRelY, vRelZ,
+				probe.dragArea * areaWeight,
+				rho,
+				linearDrag * areaWeight,
+				quadraticDrag,
+				wetFraction,
+				dragCap
 			)
 			local dmag = math.sqrt(dx * dx + dy * dy + dz * dz)
 			dragCapUsed += dmag
 		end
 
-		probe.force.Force = Vector3.new(dx, lift + dy, dz)
+		probe.force.Force = Vector3.new(dx * assemblyMass, lift + dy * assemblyMass, dz * assemblyMass)
 
 		totalLift += lift
 		submergenceSum += rawDepth
@@ -524,6 +583,8 @@ function ShipBuoyancyController:_step(dt)
 	end
 	local deckFreeboard = finiteOr(deckWorldPos.Y - deckWaterHeight, 0)
 	local wetFraction = finiteOr(wetCount * invN, 0)
+	local pitchDeg, rollDeg = ShipBuoyancyController.computeAttitude(root.CFrame)
+	local heaveOffset = finiteOr(rootWorldY - avgWaterHeight, 0)
 	local stats = self.stats
 	stats.probeCount = n
 	stats.baseMass = baseMass
@@ -545,6 +606,12 @@ function ShipBuoyancyController:_step(dt)
 	stats.deckFreeboard = deckFreeboard
 	stats.draft = finiteOr(submergenceSum * invN, 0)
 	stats.wetFraction = wetFraction
+	stats.portWetProbes = portWetCount
+	stats.starboardWetProbes = starboardWetCount
+	stats.bowWetProbes = bowWetCount
+	stats.pitchDeg = pitchDeg
+	stats.rollDeg = rollDeg
+	stats.heaveOffset = heaveOffset
 	stats.buoyancyMs = elapsedMs
 	stats.samples += 1
 
@@ -583,6 +650,13 @@ function ShipBuoyancyController:_step(dt)
 			folder:SetAttribute("ShipProbeWetFraction", wetFraction)
 			folder:SetAttribute("ShipBuoyancyMs", elapsedMs)
 			folder:SetAttribute("ShipFloatError", floatError)
+			-- Seakeeping telemetry (six-DOF response + per-side/bow immersion).
+			folder:SetAttribute("ShipPitchDeg", pitchDeg)
+			folder:SetAttribute("ShipRollDeg", rollDeg)
+			folder:SetAttribute("ShipHeaveOffset", heaveOffset)
+			folder:SetAttribute("ShipPortWetProbes", portWetCount)
+			folder:SetAttribute("ShipStarboardWetProbes", starboardWetCount)
+			folder:SetAttribute("ShipBowWetProbes", bowWetCount)
 		end
 	end
 end

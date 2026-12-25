@@ -116,31 +116,64 @@ local shared = {
 	RefitRules = safeRequire(sharedFolder, "RefitRules"),
 	FishCatalog = safeRequire(fishingFolder or sharedFolder, "FishCatalog"),
 	MonsterCatalog = safeRequire(sharedFolder, "MonsterCatalog"),
+	VoyageObjectiveCatalog = safeRequire(sharedFolder, "VoyageObjectiveCatalog"),
+	VoyagePacingConfig = safeRequire(sharedFolder, "VoyagePacingConfig"),
+	CrewRoleCatalog = safeRequire(sharedFolder, "CrewRoleCatalog"),
+	ShipCosmeticCatalog = safeRequire(sharedFolder, "ShipCosmeticCatalog"),
+	VoyageLogbook = safeRequire(sharedFolder, "VoyageLogbook"),
+	UnderwaterSurveyRules = safeRequire(sharedFolder, "UnderwaterSurveyRules"),
 }
 local CoordinatorModule = safeRequire(clientFolder, "GameplayHudCoordinator")
 local OverlayModule = safeRequire(clientFolder, "GameplayOverlay")
 local NavigationModule = safeRequire(clientFolder, "NavigationHUD")
 local CrewSignalModule = safeRequire(clientFolder, "CrewSignalClient")
 local GuideModule = safeRequire(clientFolder, "ContextualGuide")
+local VoyageDirectorClientModule = safeRequire(clientFolder, "VoyageDirectorClient")
+local CrewCoordinationClientModule = safeRequire(clientFolder, "CrewCoordinationClient")
+local CosmeticControllerModule = safeRequire(clientFolder, "CosmeticController")
+local UnderwaterSurveyClientModule = safeRequire(clientFolder, "UnderwaterSurveyClient")
 if CoordinatorModule == nil or OverlayModule == nil then
 	warn("[GameplayClient] coordinator/overlay unavailable; HUD not started")
 	return
 end
 local coordinator = CoordinatorModule.shared()
 
--- Build keyed remote table from shared names; wait for gameplay remotes.
+-- Build keyed remote table from shared names. Wait once (bounded) for the
+-- server bootstrap readiness signal / primary remote instead of blocking up to
+-- 8 s per missing name; then map everything available and report missing once.
 local remotes: { [string]: RemoteEvent } = {}
 local names = shared.GameplayRemoteNames or {}
+local waitStart = os.clock()
+local remotesReady = false
+while os.clock() - waitStart < 20 do
+	local dbg = Workspace:FindFirstChild("PoolDebug")
+	local bootstrapReady = Workspace:GetAttribute("GameplayBootstrapReady") == true
+		or (dbg ~= nil and dbg:GetAttribute("GameplayBootstrapReady") == true)
+	if bootstrapReady and remotesFolder:FindFirstChild("RequestGameplayState") ~= nil then
+		remotesReady = true
+		break
+	end
+	if remotesFolder:FindFirstChild("RequestGameplayState") ~= nil then
+		-- Give the rest of the bootstrap pass one beat to finish creating remotes.
+		task.wait(0.2)
+		remotesReady = true
+		break
+	end
+	task.wait(0.2)
+end
+local missingRemotes = {}
 for key, remoteName in pairs(names) do
 	if type(remoteName) == "string" and remoteName ~= "" then
 		local remote = remotesFolder:FindFirstChild(remoteName)
-		if remote == nil and remoteName ~= "FishingCastRequest" and remoteName ~= "FishingHookRequest" and remoteName ~= "FishingAction" and remoteName ~= "FishingCancel" and remoteName ~= "FishingState" and remoteName ~= "FishingFightUpdate" and remoteName ~= "FishingCatchResult" then
-			remote = remotesFolder:WaitForChild(remoteName, 8)
-		end
 		if remote ~= nil and remote:IsA("RemoteEvent") then
 			remotes[key] = remote
+		else
+			table.insert(missingRemotes, remoteName)
 		end
 	end
+end
+if not remotesReady and #missingRemotes > 0 then
+	warn("[GameplayClient] gameplay bootstrap/remotes not ready; missing: " .. table.concat(missingRemotes, ", "))
 end
 
 local overlay = OverlayModule.new(player, playerGui, remotes, coordinator, shared)
@@ -161,6 +194,108 @@ local crewSignals = CrewSignalModule ~= nil and CrewSignalModule.new(overlay.Gui
 	overlay:ShowToast(title, body, kind)
 end) or nil
 local guide = GuideModule ~= nil and GuideModule.new(overlay.Gui, remotes, player) or nil
+
+-- Read-only mirrors/controllers for objectives, crew coordination, cosmetics
+-- and underwater survey (no authority; server owns all state/rewards).
+local voyageDirectorClient = nil
+if VoyageDirectorClientModule ~= nil and type(VoyageDirectorClientModule.new) == "function" then
+	local ok, instance = pcall(function()
+		return VoyageDirectorClientModule.new(remotes, shared, { Gui = overlay.Gui, Coordinator = coordinator })
+	end)
+	if ok and instance ~= nil then
+		voyageDirectorClient = instance
+		pcall(function()
+			if type(instance.RequestSnapshot) == "function" then
+				instance:RequestSnapshot()
+			end
+		end)
+	end
+end
+local crewCoordinationClient = nil
+if CrewCoordinationClientModule ~= nil and type(CrewCoordinationClientModule.new) == "function" then
+	local ok, instance = pcall(function()
+		return CrewCoordinationClientModule.new(remotes, shared, { Gui = overlay.Gui, Coordinator = coordinator })
+	end)
+	if ok and instance ~= nil then
+		crewCoordinationClient = instance
+		pcall(function()
+			if type(instance.RequestSnapshot) == "function" then
+				instance:RequestSnapshot()
+			end
+		end)
+	end
+end
+local cosmeticController = nil
+if CosmeticControllerModule ~= nil and type(CosmeticControllerModule.new) == "function" then
+	local ok, instance = pcall(function()
+		return CosmeticControllerModule.new({
+			ShipModel = function()
+				return Workspace:FindFirstChild("ExistingShip") or Workspace:FindFirstChild("ShipVisualModel")
+			end,
+		})
+	end)
+	if ok and instance ~= nil then
+		cosmeticController = instance
+		if remotes.CosmeticState ~= nil then
+			pcall(function()
+				remotes.CosmeticState.OnClientEvent:Connect(function(state)
+					if type(state) == "table" and type(cosmeticController.HandleState) == "function" then
+						pcall(function()
+							cosmeticController:HandleState(state)
+						end)
+					end
+				end)
+			end)
+		end
+		if remotes.ProfileUpdate ~= nil then
+			pcall(function()
+				remotes.ProfileUpdate.OnClientEvent:Connect(function(profile)
+					if type(profile) == "table" and type(profile.EquippedCosmetics) == "table" and type(cosmeticController.ApplyProfile) == "function" then
+						pcall(function()
+							cosmeticController:ApplyProfile(profile)
+						end)
+					end
+				end)
+			end)
+		end
+	end
+end
+local underwaterSurveyClient = nil
+if UnderwaterSurveyClientModule ~= nil and type(UnderwaterSurveyClientModule.new) == "function" then
+	local ok, instance = pcall(function()
+		return UnderwaterSurveyClientModule.new({})
+	end)
+	if ok and instance ~= nil then
+		underwaterSurveyClient = instance
+		if remotes.UnderwaterSurveyState ~= nil then
+			pcall(function()
+				remotes.UnderwaterSurveyState.OnClientEvent:Connect(function(snapshot)
+					if type(underwaterSurveyClient.SetSnapshot) == "function" then
+						pcall(function()
+							underwaterSurveyClient:SetSnapshot(snapshot)
+						end)
+					end
+				end)
+			end)
+		end
+		if remotes.UnderwaterSurveyResult ~= nil then
+			pcall(function()
+				remotes.UnderwaterSurveyResult.OnClientEvent:Connect(function(payload)
+					if type(payload) == "table" and payload.Action == "State" and type(payload.Snapshot) == "table" then
+						pcall(function()
+							underwaterSurveyClient:SetSnapshot(payload.Snapshot)
+						end)
+					end
+				end)
+			end)
+		end
+		if remotes.UnderwaterSurveyRequest ~= nil then
+			pcall(function()
+				remotes.UnderwaterSurveyRequest:FireServer({ Action = "State" })
+			end)
+		end
+	end
+end
 
 -- 3D visual controllers (independent of ScreenGui visibility): static props,
 -- mechanical rigs (wheel/compass/repair box), anchor chain/windlass, monster
@@ -284,6 +419,39 @@ local connection = RunService.Heartbeat:Connect(function(dt)
 	if guide ~= nil then
 		pcall(function()
 			guide:Update()
+		end)
+	end
+	if voyageDirectorClient ~= nil then
+		pcall(function()
+			voyageDirectorClient:Update()
+		end)
+	end
+	if crewCoordinationClient ~= nil then
+		pcall(function()
+			crewCoordinationClient:Update()
+		end)
+	end
+	if underwaterSurveyClient ~= nil then
+		pcall(function()
+			local now = Workspace:GetServerTimeNow()
+			local character = player.Character
+			local hrp = character ~= nil and character:FindFirstChild("HumanoidRootPart") or nil
+			local playerPos = if hrp ~= nil and hrp:IsA("BasePart") then hrp.Position else nil
+			local ship = Workspace:FindFirstChild("ExistingShip") or Workspace:FindFirstChild("ShipVisualModel")
+			local shipRoot = ship ~= nil and ship:FindFirstChild("ShipRoot", true) or nil
+			local shipPos = if shipRoot ~= nil and shipRoot:IsA("BasePart") then shipRoot.Position else nil
+			local tick = underwaterSurveyClient:Tick(
+				now,
+				nil,
+				if playerPos ~= nil then playerPos.X else nil,
+				if playerPos ~= nil then playerPos.Z else nil,
+				playerPos,
+				shipPos
+			)
+			if type(tick) == "table" then
+				playerGui:SetAttribute("UnderwaterSurveySafety", tick.Safety ~= nil and tostring(tick.Safety.Status or tick.Safety.Level or "") or "")
+				playerGui:SetAttribute("UnderwaterSurveyPrompt", tick.InteractionPrompt ~= nil and tostring(tick.InteractionPrompt.Prompt or tick.InteractionPrompt.Text or "") or "")
+			end
 		end)
 	end
 end)

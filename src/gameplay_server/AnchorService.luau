@@ -14,6 +14,19 @@ Published on ShipRoot: TT_AnchorState, TT_AnchorDeployed, TT_AnchorHolding,
 TT_AnchorLoad, TT_AnchorLoadHigh. The existing stable speed-damping hold
 (TT_AnchorHolding) and Raise/Lower validation are unchanged.
 
+Scope / tether: when lowering completes the service freezes a world anchor
+point under the bow and connects a bow Attachment on ShipRoot to an anchored
+world part through a RopeConstraint (finite MaxForce scaled from ship weight).
+The ship swings freely inside the chain scope; taut-chain strain feeds the same
+load estimate and hysteresis threshold (load increases without changing the
+dragging latch). Dragging pays chain out and relaxes MaxForce gradually so the
+ship drifts instead of snapping; raising pays out and decays MaxForce to zero
+before the constraint is released. No CFrame or velocity snap is ever applied.
+Tether QA attributes: TT_AnchorTetherActive, TT_AnchorWorldPoint,
+TT_AnchorBowLocal, TT_AnchorScopeLength, TT_AnchorScopeMaxForce,
+TT_AnchorScopeDistance, TT_AnchorScopeTaut, TT_AnchorScopeStrain,
+TT_AnchorTension.
+
 Pure helpers exported for Lune tests:
   AnchorService.computeAnchorLoad(input, config?)
   AnchorService.updateAnchorLoadState(state, rawLoad, dt, config?)
@@ -22,6 +35,21 @@ Pure helpers exported for Lune tests:
 
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
+
+local AnchorScopeMath: any = nil
+pcall(function()
+	AnchorScopeMath = require("../ship/AnchorScopeMath")
+end)
+if AnchorScopeMath == nil then
+	pcall(function()
+		local rs = game:GetService("ReplicatedStorage")
+		local folder = rs:FindFirstChild("ShipShared")
+		local mod = folder and folder:FindFirstChild("AnchorScopeMath")
+		if mod ~= nil then
+			AnchorScopeMath = require(mod)
+		end
+	end)
+end
 
 local AnchorService = {}
 AnchorService.__index = AnchorService
@@ -66,6 +94,8 @@ local DEFAULT_LOAD_CONFIG = {
 	SpeedScale = 14.0,
 	CurrentWeight = 0.16,
 	CurrentScale = 20.0,
+	TetherWeight = 0.40, -- taut-chain strain term (0 when input lacks TetherStrain)
+	TetherScale = 1.0,
 	HighThreshold = 0.62,
 	LowThreshold = 0.42,
 	HighPersistSeconds = 0.5,
@@ -144,7 +174,10 @@ function AnchorService.computeAnchorLoad(input: any, config: any?): number
 	local seaTerm = math.clamp(hs / safePositive(cfg.SeaScale, DEFAULT_LOAD_CONFIG.SeaScale), 0, 2) * safeNonNeg(cfg.SeaWeight or DEFAULT_LOAD_CONFIG.SeaWeight)
 	local speedTerm = math.clamp(shipSpeed / safePositive(cfg.SpeedScale, DEFAULT_LOAD_CONFIG.SpeedScale), 0, 2) * safeNonNeg(cfg.SpeedWeight or DEFAULT_LOAD_CONFIG.SpeedWeight)
 	local currentTerm = math.clamp(currentSpeed / safePositive(cfg.CurrentScale, DEFAULT_LOAD_CONFIG.CurrentScale), 0, 2) * safeNonNeg(cfg.CurrentWeight or DEFAULT_LOAD_CONFIG.CurrentWeight)
-	return math.clamp(windTerm + seaTerm + speedTerm + currentTerm, 0, 1)
+	local tetherStrain = safeNonNeg(input.TetherStrain or input.tetherStrain or input.TetherLoad or input.tetherLoad)
+	local tetherWeight = if cfg.TetherWeight ~= nil then safeNonNeg(cfg.TetherWeight) else DEFAULT_LOAD_CONFIG.TetherWeight
+	local tetherTerm = math.clamp(tetherStrain / safePositive(cfg.TetherScale, DEFAULT_LOAD_CONFIG.TetherScale), 0, 2) * tetherWeight
+	return math.clamp(windTerm + seaTerm + speedTerm + currentTerm + tetherTerm, 0, 1)
 end
 
 -- Advance the load latch: exponential smoothing of rawLoad plus asymmetric
@@ -220,6 +253,12 @@ local function resetLatch(state: any, keepSmoothed: boolean): any
 end
 
 function AnchorService.new(ctx: any)
+	if AnchorScopeMath == nil and ctx ~= nil and ctx.ServiceUtil ~= nil and type(ctx.ServiceUtil.requireShared) == "function" then
+		local ok, mod = pcall(ctx.ServiceUtil.requireShared, "AnchorScopeMath")
+		if ok and type(mod) == "table" then
+			AnchorScopeMath = mod
+		end
+	end
 	local self = setmetatable({}, AnchorService)
 	self.Ctx = ctx
 	self.Phase = "Raised"
@@ -233,7 +272,38 @@ function AnchorService.new(ctx: any)
 	self.LastPublishedLoad = -1
 	self.LastPublishedHigh = nil
 	self.LastLoadInput = nil
+	self.ScopeConfig = if AnchorScopeMath ~= nil then AnchorScopeMath.resolveConfig(if ctx ~= nil then ctx.AnchorScopeConfig else nil) else {}
+	self.Tether = nil
+	self.AnchorWorldPoint = nil
+	self.AnchorBowLocal = nil
+	self.LastTetherStrain = 0
+	self.TetherPublishAccum = 0
 	return self
+end
+
+local BOW_MOUNT_NAMES = {
+	"Mount_AnchorBow",
+	"AnchorHawse",
+	"Hawse",
+	"BowAnchor",
+	"AnchorBow",
+	"Mount_Anchor",
+	"Mount_Ship_Anchor_A",
+	"BowRef",
+}
+
+local function finiteVector(value: any): Vector3?
+	if typeof(value) ~= "Vector3" then
+		return nil
+	end
+	local x, y, z = value.X, value.Y, value.Z
+	if x ~= x or y ~= y or z ~= z or x == math.huge or y == math.huge or z == math.huge then
+		return nil
+	end
+	if x == -math.huge or y == -math.huge or z == -math.huge then
+		return nil
+	end
+	return value
 end
 
 function AnchorService:_getRoot(): BasePart?
@@ -246,6 +316,457 @@ function AnchorService:_getRoot(): BasePart?
 		end
 	end
 	return nil
+end
+
+function AnchorService:_getShipModel(): any
+	if self.Ctx ~= nil and self.Ctx.ServiceUtil ~= nil and type(self.Ctx.ServiceUtil.getShipModel) == "function" then
+		local ok, model = pcall(self.Ctx.ServiceUtil.getShipModel)
+		if ok and model ~= nil then
+			return model
+		end
+	end
+	local root = self:_getRoot()
+	if root ~= nil then
+		local okParent, parent = pcall(function()
+			return root.Parent
+		end)
+		if okParent and parent ~= nil then
+			return parent
+		end
+	end
+	return nil
+end
+
+function AnchorService:_findBowWorld(root: BasePart): Vector3
+	local model = self:_getShipModel()
+	if model ~= nil then
+		for _, name in ipairs(BOW_MOUNT_NAMES) do
+			local found = nil
+			pcall(function()
+				found = model:FindFirstChild(name, true)
+			end)
+			if found ~= nil then
+				local okAtt, isAtt = pcall(function()
+					return found:IsA("Attachment")
+				end)
+				if okAtt and isAtt then
+					local okW, wcf = pcall(function()
+						return found.WorldCFrame
+					end)
+					if okW and typeof(wcf) == "CFrame" then
+						local pos = finiteVector(wcf.Position)
+						if pos ~= nil then
+							return pos
+						end
+					end
+				end
+				local okPart, isPart = pcall(function()
+					return found:IsA("BasePart")
+				end)
+				if okPart and isPart then
+					local okC, cf = pcall(function()
+						return found.CFrame
+					end)
+					if okC and typeof(cf) == "CFrame" then
+						local pos = finiteVector(cf.Position)
+						if pos ~= nil then
+							return pos
+						end
+					end
+				end
+			end
+		end
+	end
+	local length = if AnchorScopeMath ~= nil then AnchorScopeMath.DEFAULTS.FallbackLength else 56
+	pcall(function()
+		local attr = root:GetAttribute("ShipLength")
+		if type(attr) == "number" and attr == attr and attr > 0 then
+			length = attr
+		end
+	end)
+	local localPoint = if AnchorScopeMath ~= nil then AnchorScopeMath.bowLocalPoint({ Length = length }) else Vector3.new(0, 0.5, -length * 0.42)
+	local okP, point = pcall(function()
+		return root.CFrame * localPoint
+	end)
+	if okP then
+		local pos = finiteVector(point)
+		if pos ~= nil then
+			return pos
+		end
+	end
+	return Vector3.new(0, 0, 0)
+end
+
+function AnchorService:_shipMass(root: BasePart): number
+	local mass = 0
+	pcall(function()
+		local m = (root :: any).AssemblyMass
+		if type(m) == "number" and m == m and m > 0 and m ~= math.huge then
+			mass = m
+		end
+	end)
+	if mass <= 0 then
+		pcall(function()
+			local m = root:GetMass()
+			if type(m) == "number" and m == m and m > 0 and m ~= math.huge then
+				mass = m
+			end
+		end)
+	end
+	return mass
+end
+
+function AnchorService:_gravity(): number
+	local fallback = if AnchorScopeMath ~= nil then AnchorScopeMath.DEFAULTS.GravityFallback else 35.02
+	local g = fallback
+	pcall(function()
+		local wg = Workspace.Gravity
+		if type(wg) == "number" and wg == wg and wg > 0 and wg ~= math.huge then
+			g = wg
+		end
+	end)
+	return g
+end
+
+function AnchorService:_bowAttachmentWorld(root: BasePart, tether: any): Vector3
+	if tether == nil then
+		return Vector3.new(0, 0, 0)
+	end
+	local att = tether.BowAttachment
+	if att ~= nil then
+		local okW, pos = pcall(function()
+			return att.WorldPosition
+		end)
+		if okW then
+			local valid = finiteVector(pos)
+			if valid ~= nil then
+				return valid
+			end
+		end
+		local okPos, localPos = pcall(function()
+			return att.Position
+		end)
+		if okPos then
+			local validLocal = finiteVector(localPos)
+			if validLocal ~= nil then
+				local okWorld, world = pcall(function()
+					return root.CFrame * validLocal
+				end)
+				if okWorld then
+					local valid = finiteVector(world)
+					if valid ~= nil then
+						return valid
+					end
+				end
+			end
+		end
+	end
+	if tether.BowLocal ~= nil then
+		local okWorld, world = pcall(function()
+			return root.CFrame * tether.BowLocal
+		end)
+		if okWorld then
+			local valid = finiteVector(world)
+			if valid ~= nil then
+				return valid
+			end
+		end
+	end
+	if tether.WorldPoint ~= nil then
+		local valid = finiteVector(tether.WorldPoint)
+		if valid ~= nil then
+			return valid
+		end
+	end
+	return Vector3.new(0, 0, 0)
+end
+
+function AnchorService:_currentTetherStrain(): number
+	local tether = self.Tether
+	if tether == nil or AnchorScopeMath == nil then
+		return 0
+	end
+	local root = self:_getRoot()
+	if root == nil then
+		return 0
+	end
+	local state = tether.State
+	local length = if state ~= nil and type(state.Length) == "number" then state.Length else tether.BaseLength or 0
+	local bowWorld = self:_bowAttachmentWorld(root, tether)
+	local dist = AnchorScopeMath.distance(bowWorld, tether.WorldPoint)
+	return AnchorScopeMath.tetherStrain(dist, length, self.ScopeConfig)
+end
+
+function AnchorService:_publishTether(_force: boolean?)
+	local root = self:_getRoot()
+	if root == nil then
+		return
+	end
+	local tether = self.Tether
+	local attrs: { [string]: any }
+	if tether ~= nil then
+		local state = tether.State or {}
+		local geom = tether.Geometry
+		if geom == nil and AnchorScopeMath ~= nil then
+			local bowWorld = self:_bowAttachmentWorld(root, tether)
+			geom = AnchorScopeMath.tetherGeometry(bowWorld, tether.WorldPoint, state.Length or tether.BaseLength or 0)
+		end
+		geom = geom or { Distance = 0, Taut = false }
+		local length = state.Length or tether.BaseLength or 0
+		local strain = if type(tether.Strain) == "number" then tether.Strain else self:_currentTetherStrain()
+		local tension = if type(tether.Tension) == "number" then tether.Tension else (if AnchorScopeMath ~= nil then AnchorScopeMath.tensionEstimate(strain, state.MaxForce or 0) else 0)
+		attrs = {
+			TT_AnchorTetherActive = true,
+			TT_AnchorWorldPoint = tether.WorldPoint,
+			TT_AnchorBowLocal = tether.BowLocal,
+			TT_AnchorScopeLength = length,
+			TT_AnchorScopeMaxForce = state.MaxForce or 0,
+			TT_AnchorScopeDistance = geom.Distance or 0,
+			TT_AnchorScopeTaut = geom.Taut == true,
+			TT_AnchorScopeStrain = strain,
+			TT_AnchorTension = tension,
+		}
+	else
+		attrs = {
+			TT_AnchorTetherActive = false,
+			TT_AnchorWorldPoint = Vector3.new(0, 0, 0),
+			TT_AnchorBowLocal = Vector3.new(0, 0, 0),
+			TT_AnchorScopeLength = 0,
+			TT_AnchorScopeMaxForce = 0,
+			TT_AnchorScopeDistance = 0,
+			TT_AnchorScopeTaut = false,
+			TT_AnchorScopeStrain = 0,
+			TT_AnchorTension = 0,
+		}
+	end
+	for name, value in pairs(attrs) do
+		pcall(function()
+			root:SetAttribute(name, value)
+		end)
+	end
+	if self.Ctx ~= nil and self.Ctx.ServiceUtil ~= nil and type(self.Ctx.ServiceUtil.setDebugAttribute) == "function" then
+		pcall(function()
+			self.Ctx.ServiceUtil.setDebugAttribute("ShipAnchorTetherActive", tether ~= nil)
+			self.Ctx.ServiceUtil.setDebugAttribute("ShipAnchorScopeLength", attrs.TT_AnchorScopeLength)
+			self.Ctx.ServiceUtil.setDebugAttribute("ShipAnchorTension", attrs.TT_AnchorTension)
+		end)
+	end
+end
+
+function AnchorService:_cleanupOrphanTetherObjects(root: BasePart?)
+	if root ~= nil then
+		pcall(function()
+			local existing = root:FindFirstChild("TT_AnchorBowAttachment")
+			if existing ~= nil then
+				existing:Destroy()
+			end
+		end)
+	end
+	pcall(function()
+		local existing = Workspace:FindFirstChild("TT_AnchorHeld")
+		if existing ~= nil then
+			existing:Destroy()
+		end
+	end)
+end
+
+function AnchorService:_deployTether()
+	if self.Tether ~= nil then
+		return
+	end
+	if AnchorScopeMath == nil then
+		return
+	end
+	local root = self:_getRoot()
+	if root == nil then
+		return
+	end
+	local moored = false
+	pcall(function()
+		moored = root:GetAttribute("TT_Moored") == true
+	end)
+	if moored then
+		return
+	end
+	local ok, err = pcall(function()
+		local cfg = self.ScopeConfig
+		self:_cleanupOrphanTetherObjects(root)
+		local rootCF = root.CFrame
+		local bowWorld = self:_findBowWorld(root)
+		local anchorWorld = AnchorScopeMath.anchorPointFromBow(bowWorld, rootCF.LookVector, cfg)
+		local dist = AnchorScopeMath.distance(bowWorld, anchorWorld)
+		local baseLength = AnchorScopeMath.scopeLength(anchorWorld, bowWorld, cfg)
+		local baseTension = AnchorScopeMath.computeBaseTension(self:_shipMass(root), self:_gravity(), cfg)
+		local bowLocal = AnchorScopeMath.bowLocalPoint({ Length = if AnchorScopeMath.DEFAULTS ~= nil then AnchorScopeMath.DEFAULTS.FallbackLength else 56 })
+		local okLocal, resolvedLocal = pcall(function()
+			return rootCF:PointToObjectSpace(bowWorld)
+		end)
+		if okLocal then
+			local valid = finiteVector(resolvedLocal)
+			if valid ~= nil then
+				bowLocal = valid
+			end
+		end
+
+		local bowAtt = Instance.new("Attachment")
+		bowAtt.Name = "TT_AnchorBowAttachment"
+		bowAtt.Position = bowLocal
+		bowAtt.Parent = root
+
+		local anchorPart = Instance.new("Part")
+		anchorPart.Name = "TT_AnchorHeld"
+		anchorPart.Anchored = true
+		anchorPart.CanCollide = false
+		anchorPart.CanTouch = false
+		anchorPart.CanQuery = false
+		anchorPart.CastShadow = false
+		anchorPart.Transparency = 1
+		anchorPart.Size = Vector3.new(1, 1, 1)
+		anchorPart.CFrame = CFrame.new(anchorWorld)
+		anchorPart.Parent = Workspace
+
+		local anchorAtt = Instance.new("Attachment")
+		anchorAtt.Name = "TT_AnchorChainAnchor"
+		anchorAtt.Position = Vector3.new(0, 0, 0)
+		anchorAtt.Parent = anchorPart
+
+		local rope = Instance.new("RopeConstraint")
+		rope.Name = "TT_AnchorScopeRope"
+		rope.Parent = anchorPart
+		rope.Attachment0 = anchorAtt
+		rope.Attachment1 = bowAtt
+		rope.Length = baseLength
+		rope.MaxForce = baseTension
+		rope.Restitution = 0
+		rope.Friction = 0
+		rope.Visible = false
+
+		local geometry = AnchorScopeMath.tetherGeometry(bowWorld, anchorWorld, baseLength)
+		self.Tether = {
+			AnchorPart = anchorPart,
+			AnchorAttachment = anchorAtt,
+			BowAttachment = bowAtt,
+			Rope = rope,
+			WorldPoint = anchorWorld,
+			BowLocal = bowLocal,
+			InitialDistance = dist,
+			BaseLength = baseLength,
+			BaseMaxForce = baseTension,
+			State = {
+				Length = baseLength,
+				MaxForce = baseTension,
+				BaseLength = baseLength,
+				BaseMaxForce = baseTension,
+				DraggingBlend = 0,
+				Released = false,
+			},
+			Geometry = geometry,
+			Strain = AnchorScopeMath.tetherStrain(geometry.Distance, baseLength, cfg),
+		}
+		self.AnchorWorldPoint = anchorWorld
+		self.AnchorBowLocal = bowLocal
+		self.LastTetherStrain = self.Tether.Strain
+		self.Tether.Tension = AnchorScopeMath.tensionEstimate(self.Tether.Strain, baseTension)
+		self.TetherPublishAccum = 0
+	end)
+	if not ok then
+		self.Tether = nil
+		self.AnchorWorldPoint = nil
+		self.AnchorBowLocal = nil
+		self:_cleanupOrphanTetherObjects(root)
+		warn("[AnchorService] tether deploy failed: " .. tostring(err))
+	end
+end
+
+function AnchorService:_releaseTether()
+	local tether = self.Tether
+	self.Tether = nil
+	self.AnchorWorldPoint = nil
+	self.AnchorBowLocal = nil
+	self.LastTetherStrain = 0
+	self.TetherPublishAccum = 0
+	if tether ~= nil then
+		for _, obj in ipairs({ tether.Rope, tether.BowAttachment, tether.AnchorAttachment, tether.AnchorPart }) do
+			if obj ~= nil then
+				pcall(function()
+					obj:Destroy()
+				end)
+			end
+		end
+	end
+	self:_publishTether(true)
+end
+
+function AnchorService:_updateTether(dt: number)
+	local root = self:_getRoot()
+	if root == nil then
+		if self.Tether ~= nil then
+			self:_releaseTether()
+		end
+		return
+	end
+	if self.Phase ~= "Deployed" and self.Phase ~= "Dragging" and self.Phase ~= "Raising" then
+		if self.Tether ~= nil then
+			self:_releaseTether()
+		end
+		return
+	end
+	local moored = false
+	pcall(function()
+		moored = root:GetAttribute("TT_Moored") == true
+	end)
+	if moored then
+		-- Docked/moored states hold the ship without a world tether so later
+		-- docking pivots/teleports never drag an attached chain.
+		if self.Tether ~= nil then
+			self:_releaseTether()
+		end
+		return
+	end
+	if AnchorScopeMath == nil then
+		return
+	end
+	if (self.Phase == "Deployed" or self.Phase == "Dragging") and self.Tether == nil then
+		self:_deployTether()
+	end
+	local tether = self.Tether
+	if tether == nil then
+		return
+	end
+	local state = AnchorScopeMath.stepScope(tether.State, {
+		Phase = self.Phase,
+		Dt = dt,
+		Load = self.LoadState.Smoothed,
+		BaseMaxForce = tether.BaseMaxForce,
+	}, self.ScopeConfig)
+	tether.State = state
+	local rope = tether.Rope
+	if rope ~= nil then
+		pcall(function()
+			local currentLength = rope.Length
+			if type(currentLength) ~= "number" or math.abs(currentLength - state.Length) > 1e-3 then
+				rope.Length = state.Length
+			end
+			local currentForce = rope.MaxForce
+			if type(currentForce) ~= "number" or math.abs(currentForce - state.MaxForce) > 1 then
+				rope.MaxForce = state.MaxForce
+			end
+		end)
+	end
+	local bowWorld = self:_bowAttachmentWorld(root, tether)
+	local geometry = AnchorScopeMath.tetherGeometry(bowWorld, tether.WorldPoint, state.Length)
+	tether.Geometry = geometry
+	tether.Strain = AnchorScopeMath.tetherStrain(geometry.Distance, state.Length, self.ScopeConfig)
+	tether.Tension = AnchorScopeMath.tensionEstimate(tether.Strain, state.MaxForce)
+	self.LastTetherStrain = tether.Strain
+	self.TetherPublishAccum = (self.TetherPublishAccum or 0) + math.max(0, dt)
+	if self.TetherPublishAccum >= 0.1 then
+		self.TetherPublishAccum = 0
+		self:_publishTether(false)
+	end
+	if state.Released then
+		self:_releaseTether()
+	end
 end
 
 function AnchorService:_publish()
@@ -263,6 +784,7 @@ function AnchorService:_publish()
 			root:SetAttribute("TT_AnchorLoadHigh", loadHigh)
 		end)
 	end
+	self:_publishTether(false)
 	self.LastPublishedLoad = load
 	self.LastPublishedHigh = loadHigh
 	local sessionId = self.Ctx ~= nil and self.Ctx.Voyage ~= nil and self.Ctx.Voyage.SessionId or nil
@@ -417,6 +939,7 @@ function AnchorService:_readLoadInput(): any
 		SeaState = self:_seaStateName(),
 		ShipSpeed = shipSpeed,
 		CurrentSpeed = currentSpeed,
+		TetherStrain = self:_currentTetherStrain(),
 	}
 end
 
@@ -459,6 +982,9 @@ function AnchorService:RequestToggle(player: Player?): (boolean, string)
 		self.Phase = "Lowering"
 		self.PhaseEndsAt = os.clock() + AnchorService.LowerDuration
 		self.LoadState = resetLatch(self.LoadState, true)
+		if self.Tether ~= nil then
+			self:_releaseTether()
+		end
 		self:_publish()
 		if self.Ctx ~= nil and self.Ctx.AudioEvent ~= nil then
 			pcall(self.Ctx.AudioEvent, "Ship.Anchor.Lower")
@@ -468,6 +994,7 @@ function AnchorService:RequestToggle(player: Player?): (boolean, string)
 		self.Phase = "Raising"
 		self.PhaseEndsAt = os.clock() + AnchorService.RaiseDuration
 		self.LoadState = resetLatch(self.LoadState, true)
+		self.TetherPublishAccum = 0
 		self:_publish()
 		if self.Ctx ~= nil and self.Ctx.AudioEvent ~= nil then
 			pcall(self.Ctx.AudioEvent, "Ship.Anchor.Raise")
@@ -490,6 +1017,15 @@ function AnchorService:SetState(state: string): boolean
 	else
 		self.LoadState = resetLatch(self.LoadState, true)
 	end
+	if state == "Raised" or state == "Lowering" then
+		if self.Tether ~= nil then
+			self:_releaseTether()
+		end
+	elseif state == "Deployed" or state == "Dragging" then
+		if self.Tether == nil then
+			self:_deployTether()
+		end
+	end
 	self:_publish()
 	return true
 end
@@ -502,10 +1038,17 @@ function AnchorService:Step(dt: number?)
 		if now >= self.PhaseEndsAt then
 			self.Phase = "Deployed"
 			self.LoadState = resetLatch(self.LoadState, true)
+			self:_deployTether()
 			self:_publish()
 		end
 	elseif self.Phase == "Raising" then
-		if now >= self.PhaseEndsAt then
+		-- Keep stepping the compliant tether until tension has decayed/released
+		-- (RaiseDuration is a minimum), with a bounded safety timeout.
+		self:_updateTether(stepDt)
+		if (now >= self.PhaseEndsAt and self.Tether == nil) or now >= self.PhaseEndsAt + 4.0 then
+			if self.Tether ~= nil then
+				self:_releaseTether()
+			end
 			self.Phase = "Raised"
 			self.LoadState = resetLatch(self.LoadState, true)
 			self:_publish()
@@ -517,6 +1060,7 @@ function AnchorService:Step(dt: number?)
 				self.Phase = "Deployed"
 				self:_publish()
 			end
+			self:_updateTether(stepDt)
 			return
 		end
 		if self.LoadState.High and self.Phase ~= "Dragging" then
@@ -526,10 +1070,14 @@ function AnchorService:Step(dt: number?)
 			self.Phase = "Deployed"
 			self:_publish()
 		end
+		self:_updateTether(stepDt)
 	end
 end
 
 function AnchorService:ResetForVoyage()
+	if self.Tether ~= nil then
+		self:_releaseTether()
+	end
 	self.Phase = "Raised"
 	self.PhaseEndsAt = 0
 	self.LoadState = resetLatch(nil, false)
@@ -578,6 +1126,9 @@ function AnchorService:Stop()
 			self.Connection:Disconnect()
 		end)
 		self.Connection = nil
+	end
+	if self.Tether ~= nil then
+		self:_releaseTether()
 	end
 end
 

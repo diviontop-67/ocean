@@ -158,7 +158,7 @@ print(string.format("Hs stats: OK (sine %.3f, irregular %.2f vs %.2f)", hsSeries
 -- 4. WaveMath.Analyze: 38.11 per-layer target periods
 -- ---------------------------------------------------------------------------
 local analysis = WaveMath.Analyze(waveSet)
-assert(analysis.ComponentCount == 10, "stormy must keep 10 components, got " .. tostring(analysis.ComponentCount))
+assert(analysis.ComponentCount == 20, "stormy must keep 20 partitioned components, got " .. tostring(analysis.ComponentCount))
 approx(analysis.Hs, 18.0, 1e-6, "VeryRough Hs")
 assert(analysis.Budget <= 0.68 + 1e-6, "foldover budget above 0.68: " .. tostring(analysis.Budget))
 assert(analysis.DominantPeriod >= 5.5 and analysis.DominantPeriod <= 7.0,
@@ -191,8 +191,8 @@ for i = 1, #analysis.Components do
 	end
 end
 assert(hasSecondary, "no secondary swell component in 4.0-5.5 s")
-assert(layerCounts.LongSwell == 3 and layerCounts.CrossSwell == 2 and layerCounts.WindSea == 2
-	and layerCounts.ShortChop == 2 and layerCounts.MicroDetail == 1, "layer counts changed")
+assert(layerCounts.LongSwell == 5 and layerCounts.CrossSwell == 3 and layerCounts.WindSea == 4
+	and layerCounts.ShortChop == 4 and layerCounts.MicroDetail == 4, "layer counts changed")
 print(string.format("Analyze: OK (dominant %.1f studs / %.2f s, peak %.2f s, Hs %.1f, budget %.2f)",
 	analysis.DominantWavelength, analysis.DominantPeriod, analysis.PeakPeriod, analysis.Hs, analysis.Budget))
 for i = 1, #analysis.Components do
@@ -208,7 +208,7 @@ for _, presetName in ipairs({ "calm", "normal" }) do
 	local a = WaveMath.Analyze(ws)
 	local expectHs = if presetName == "calm" then 7 else 12
 	approx(a.Hs, expectHs, 1e-6, presetName .. " Hs")
-	assert(a.ComponentCount >= 6 and a.ComponentCount <= 10, presetName .. " component count")
+	assert(a.ComponentCount >= 16 and a.ComponentCount <= 20, presetName .. " component count")
 	assert(a.Budget <= 0.68 + 1e-6, presetName .. " budget")
 end
 

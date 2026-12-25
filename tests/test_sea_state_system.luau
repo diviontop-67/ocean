@@ -179,7 +179,7 @@ local function checkPreset(presetName)
 		assert(w.baseAmplitude ~= nil and w.baseAmplitude > 0, "missing baseAmplitude")
 		if w.Layer == "LongSwell" then longKeys[#longKeys + 1] = w.Key end
 	end
-	assert(ws.waveCount >= 6 and ws.waveCount <= 10, presetName .. " component count outside 6-10")
+	assert(ws.waveCount >= 16 and ws.waveCount <= 20, presetName .. " component count outside 16-20")
 	for li = 1, #LAYERS do
 		assert((layerCounts[LAYERS[li]] or 0) >= 1, presetName .. " missing layer " .. LAYERS[li])
 	end
@@ -466,10 +466,15 @@ for i = 1, #stormyWs._waves do
 	local ratio = w.amplitude / baseAmpsEsc[i]
 	-- geometry/steepness sum stays within profile budget
 	if w.Layer == "LongSwell" then
-		local expected = 1.0 + eHold.strength * 0.42 * (w.escalationWeight or 0)
+		local weight = w.escalationWeight or 0
+		local expected = 1.0 + eHold.strength * 0.42 * weight
 		assert(math.abs(ratio - expected) < 1e-6,
 			string.format("escalation boost wrong for %s: %.4f vs %.4f", w.Key, ratio, expected))
-		boostedKeys += 1
+		if weight > 0 then
+			boostedKeys += 1
+		else
+			unchangedKeys += 1
+		end
 	else
 		assert(math.abs(ratio - 1.0) < 1e-6, "non long-swell wave changed during escalation")
 		unchangedKeys += 1
@@ -525,7 +530,9 @@ for _, stateName in ipairs({ "Small", "Moderate", "VeryRough", "Huge", "Phenomen
 	stormyWs.stateSync(CLOCK, true)
 	local fs = foamStats(stormyWs)
 	foamByState[stateName] = fs
-	local thresholdExpected = math.clamp(0.70 - (Profiles[stateName].BreakThreshold - 0.74) * 0.50, 0.50, 0.80)
+	local thresholdBase = Config.Spectrum.FoamThresholdBase or 0.74
+	local thresholdSlope = Config.Spectrum.FoamThresholdBreakSlope or 0.50
+	local thresholdExpected = math.clamp(thresholdBase - (Profiles[stateName].BreakThreshold - 0.74) * thresholdSlope, 0.50, 0.85)
 	assert(math.abs(stormyWs.config.foamThreshold - thresholdExpected) < 1e-9, stateName .. " foam threshold mismatch")
 	assert(math.abs(stormyWs.config.foamMultiplier - Profiles[stateName].Foam) < 1e-9, stateName .. " foam multiplier mismatch")
 end
@@ -562,6 +569,10 @@ local function evaluateClassContributions(ws, baseX, baseZ, t)
 			local a = sRel / math.max(pk.sigmaAlong, 1)
 			local b = (u - pk.u0) / math.max(pk.sigmaCross, 1)
 			env = math.exp(-(a * a + b * b))
+			local md, mr, mp = pk.modDepth or 0, pk.modRate or 0, pk.modPhase or 0
+			if md ~= 0 and mr ~= 0 then
+				env *= 1.0 + md * math.sin(mr * sRel + mp)
+			end
 		end
 		local cls = w.Class or "medium"
 		contrib[cls] = (contrib[cls] or 0) + w.amplitude * env * math.sin(theta)
@@ -668,7 +679,7 @@ local function fastVsReference(ws, time, samples)
 	local waveFilter = cfg.FilterWavelength or 0
 	local kdx, kdz, amp, hdx, hdz, omegaScaled, phase = {}, {}, {}, {}, {}, {}, {}
 	local count = 0
-	local pk = { count = 0, dx = {}, dz = {}, amp = {}, hdx = {}, hdz = {}, kdx = {}, kdz = {}, omegaScaled = {}, phase = {}, s0 = {}, u0 = {}, cg = {}, invSA = {}, invSC = {}, wrap = {}, tRefScaled = {} }
+	local pk = { count = 0, dx = {}, dz = {}, amp = {}, hdx = {}, hdz = {}, kdx = {}, kdz = {}, omegaScaled = {}, phase = {}, s0 = {}, u0 = {}, cg = {}, invSA = {}, invSC = {}, wrap = {}, tRefScaled = {}, md = {}, mr = {}, mp = {} }
 	for i = 1, #list do
 		local w = list[i]
 		local use = w.amplitude > 1e-6 and w.steepness > 0
@@ -692,6 +703,7 @@ local function fastVsReference(ws, time, samples)
 				pk.invSC[n] = 1 / math.max(p.sigmaCross, 1)
 				pk.wrap[n] = math.max(p.wrapLength, 1)
 				pk.tRefScaled[n] = (p.referenceTime or 0) * timeScale
+				pk.md[n], pk.mr[n], pk.mp[n] = p.modDepth or 0, p.modRate or 0, p.modPhase or 0
 			else
 				count += 1
 				kdx[count] = k * w.directionX
@@ -736,9 +748,14 @@ local function fastVsReference(ws, time, samples)
 			local u = -dirZ * lx + dirX * lz + pkConstU[i]
 			local rel = s / pk.wrap[i]
 			rel -= math.floor(rel)
-			local a = ((rel - 0.5) * pk.wrap[i]) * pk.invSA[i]
+			local sRel = (rel - 0.5) * pk.wrap[i]
+			local a = sRel * pk.invSA[i]
 			local b = u * pk.invSC[i]
 			local e = math.exp(-(a * a + b * b))
+			local md, mr, mp = pk.md[i], pk.mr[i], pk.mp[i]
+			if md ~= 0 and mr ~= 0 then
+				e *= 1.0 + md * math.sin(mr * sRel + mp)
+			end
 			local th = pk.kdx[i] * lx + pk.kdz[i] * lz + (pk.phase[i] - pk.omegaScaled[i] * time)
 			dispX += pk.hdx[i] * e * math.cos(th)
 			dispZ += pk.hdz[i] * e * math.cos(th)

@@ -494,6 +494,61 @@ function ShipAudioController.evaluateCreak(state, tuning)
 	return shouldCreak, heeled, intensity
 end
 
+-- Restrained turn / rudder-load feedback tuning. Uses only existing one-shots
+-- (PortWake / StarboardWake wake slosh) plus a small gain on the existing hull
+-- wash loop; never creates sounds or touches the creak path.
+local RUDDER_FEEDBACK_SPEED_MIN = 3.0
+local RUDDER_FEEDBACK_SPEED_MAX = 22.0
+local RUDDER_FEEDBACK_DEADZONE = 0.12
+local RUDDER_FEEDBACK_YAW_REF = 0.12
+local RUDDER_TURN_WASH_ENTER = 0.42
+local RUDDER_TURN_WASH_COOLDOWN = 2.8
+
+-- Pure rudder-load evaluation. Returns smoothed load (0..1), loaded side
+-- (-1 port / +1 starboard / 0), a cooldown/load-gated wash trigger, gentle
+-- one-shot volume/pitch, loop gain and Creak = false. Rudder/yaw alone never
+-- produces a hull creak; creaks stay tied to evaluateCreak's physical inputs.
+function ShipAudioController.evaluateRudderFeedback(state, tuning)
+	state = if type(state) == "table" then state else {}
+	tuning = if type(tuning) == "table" then tuning else {}
+	local rudder = math.clamp(finiteNumber(state.rudder, 0), -1, 1)
+	local yawRate = finiteNumber(state.yawRate, 0)
+	local speed = math.max(0, finiteNumber(state.speed, 0))
+	local dt = math.clamp(finiteNumber(state.dt, 0), 0, 0.25)
+	local prevLoad = math.clamp(finiteNumber(state.load, 0), 0, 1)
+	local cooldown = finiteNumber(state.cooldown, 0)
+	local deadzone = math.clamp(finiteNumber(tuning.deadzone, RUDDER_FEEDBACK_DEADZONE), 0, 0.8)
+	local speedMin = math.max(0, finiteNumber(tuning.speedMin, RUDDER_FEEDBACK_SPEED_MIN))
+	local speedMax = math.max(speedMin + 0.01, finiteNumber(tuning.speedMax, RUDDER_FEEDBACK_SPEED_MAX))
+	local yawRef = math.max(0.01, finiteNumber(tuning.yawRef, RUDDER_FEEDBACK_YAW_REF))
+	local rudderMag = math.max(0, math.abs(rudder) - deadzone) / math.max(1.0e-6, 1 - deadzone)
+	local speedT = math.clamp((speed - speedMin) / (speedMax - speedMin), 0, 1)
+	local yawMag = math.clamp(math.abs(yawRate) / yawRef, 0, 1)
+	local rawLoad = math.clamp(0.55 * rudderMag + 0.25 * yawMag + 0.20 * rudderMag * yawMag, 0, 1) * speedT
+	local alpha = 1 - math.exp(-dt * 4.0)
+	local load = math.clamp(prevLoad + (rawLoad - prevLoad) * alpha, 0, 1)
+	-- Positive rudder steers to starboard (D / right), positive yaw rate turns
+	-- the bow to port, so the loaded wash side is the opposite of bow yaw.
+	local side = 0
+	if math.abs(rudder) > deadzone then
+		side = if rudder > 0 then 1 else -1
+	elseif math.abs(yawRate) > 0.005 then
+		side = if yawRate > 0 then -1 else 1
+	end
+	local enter = math.clamp(finiteNumber(tuning.washEnter, RUDDER_TURN_WASH_ENTER), 0.05, 1)
+	return {
+		Load = load,
+		RawLoad = rawLoad,
+		Side = side,
+		SpeedFactor = speedT,
+		LoopBoost = math.clamp(load * speedT, 0, 1),
+		ShouldWash = load >= enter and cooldown <= 0 and side ~= 0,
+		WashVolume = math.clamp(0.14 + 0.24 * load, 0.12, 0.40),
+		WashPitch = 0.84 + 0.10 * speedT,
+		Creak = false,
+	}
+end
+
 function ShipAudioController.new(opts)
 	opts = opts or {}
 	local config = resolveConfig(opts)
@@ -517,6 +572,11 @@ function ShipAudioController.new(opts)
 	self.volumeCheckAt = 0
 	self.throttle = 0
 	self.speed = 0
+	self.rudder = 0
+	self.yawRate = 0
+	self.sideslipDeg = 0
+	self.rudderLoad = 0
+	self.turnWashCooldown = 0
 	self.creakHeeled = false
 	self.pendingImpact = 0
 	self.model = nil
@@ -697,22 +757,41 @@ function ShipAudioController:_waterfallTargetVolume()
 end
 
 function ShipAudioController:_readPoolDebugAttrs()
+	local throttle = self.throttle or 0
+	local speed = self.speed or 0
+	local rudder = self.rudder or 0
+	local yawRate = self.yawRate or 0
+	local sideslipDeg = self.sideslipDeg or 0
 	local poolDebug = Workspace:FindFirstChild("PoolDebug")
-	if poolDebug == nil then
-		return self.throttle or 0, self.speed or 0
+	if poolDebug ~= nil then
+		local aThrottle = poolDebug:GetAttribute("ShipThrottle")
+		if type(aThrottle) == "number" and aThrottle == aThrottle then
+			throttle = aThrottle
+		end
+		local aSpeed = poolDebug:GetAttribute("ShipSpeedThroughWater")
+		if type(aSpeed) ~= "number" or aSpeed ~= aSpeed then
+			aSpeed = poolDebug:GetAttribute("ShipSpeed")
+		end
+		if type(aSpeed) == "number" and aSpeed == aSpeed then
+			speed = aSpeed
+		end
+		local aRudder = poolDebug:GetAttribute("ShipRudderInput")
+		if type(aRudder) ~= "number" or aRudder ~= aRudder then
+			aRudder = poolDebug:GetAttribute("ShipRudder")
+		end
+		if type(aRudder) == "number" and aRudder == aRudder then
+			rudder = math.clamp(aRudder, -1, 1)
+		end
+		local aYaw = poolDebug:GetAttribute("ShipYawRateRad")
+		if type(aYaw) == "number" and aYaw == aYaw then
+			yawRate = aYaw
+		end
+		local aSlip = poolDebug:GetAttribute("ShipSideslipDeg")
+		if type(aSlip) == "number" and aSlip == aSlip then
+			sideslipDeg = aSlip
+		end
 	end
-	local throttle = poolDebug:GetAttribute("ShipThrottle")
-	if type(throttle) ~= "number" or throttle ~= throttle then
-		throttle = self.throttle or 0
-	end
-	local speed = poolDebug:GetAttribute("ShipSpeedThroughWater")
-	if type(speed) ~= "number" or speed ~= speed then
-		speed = poolDebug:GetAttribute("ShipSpeed")
-	end
-	if type(speed) ~= "number" or speed ~= speed then
-		speed = self.speed or 0
-	end
-	return throttle, speed
+	return throttle, speed, rudder, yawRate, sideslipDeg
 end
 
 function ShipAudioController:_playResolved(name, volume, pitch)
@@ -876,6 +955,8 @@ function ShipAudioController:start()
 	self.engineVolume = 0
 	self.creakHeeled = false
 	self.pendingImpact = 0
+	self.rudderLoad = 0
+	self.turnWashCooldown = 0
 	self.cooldowns = {}
 	self.groupCooldowns = {}
 
@@ -961,19 +1042,47 @@ function ShipAudioController:_update(dt)
 		end
 	end
 
-	-- Engine / movement-assistant loop (throttle + speed reactive).
+	-- Engine / movement-assistant loop (throttle + speed reactive) plus
+	-- restrained rudder/turn load feedback on the same loop and existing
+	-- side-wash one-shots.
+	local throttle, speed, rudder, yawRate, sideslipDeg = self:_readPoolDebugAttrs()
+	self.sideslipDeg = sideslipDeg
+	if self.turnWashCooldown > 0 then
+		self.turnWashCooldown = math.max(0, self.turnWashCooldown - dt)
+	end
+	local feedback
+	if self.state == "NormalSailing" then
+		feedback = ShipAudioController.evaluateRudderFeedback({
+			rudder = rudder,
+			yawRate = yawRate,
+			speed = speed,
+			dt = dt,
+			load = self.rudderLoad,
+			cooldown = self.turnWashCooldown,
+		})
+		self.rudderLoad = feedback.Load
+		if feedback.ShouldWash then
+			local sideName = if feedback.Side > 0 then "StarboardWake" else "PortWake"
+			if self:_playResolved(sideName, feedback.WashVolume, feedback.WashPitch) then
+				self.turnWashCooldown = RUDDER_TURN_WASH_COOLDOWN + 0.6 * (1 - feedback.Load)
+			end
+		end
+	else
+		feedback = { Load = 0, LoopBoost = 0, Side = 0, ShouldWash = false, WashVolume = 0, WashPitch = 1 }
+		self.rudderLoad = 0
+	end
+
 	if engine ~= nil then
-		local throttle, speed = self:_readPoolDebugAttrs()
 		local throttleT = math.clamp(math.abs(throttle or 0), 0, 1)
 		local speedT = math.clamp(((speed or 0) - 1.0) / 18.0, 0, 1)
-		local targetEngine = (ENGINE_BASE_VOLUME + 0.20 * speedT + 0.14 * throttleT) * self.sfxVolume
+		local targetEngine = (ENGINE_BASE_VOLUME + 0.20 * speedT + 0.14 * throttleT + 0.10 * feedback.LoopBoost) * self.sfxVolume
 		if self.fadedOut then
 			targetEngine *= 0.5
 		end
 		targetEngine = math.clamp(targetEngine, 0, ENGINE_MAX_VOLUME)
 		local alpha = 1 - math.exp(-dt * 3.0)
 		self.engineVolume += (targetEngine - self.engineVolume) * alpha
-		local targetPitch = 0.72 + 0.32 * speedT + 0.14 * throttleT
+		local targetPitch = 0.72 + 0.32 * speedT + 0.14 * throttleT + 0.05 * feedback.LoopBoost
 		pcall(function()
 			engine.Volume = self.engineVolume
 			engine.PlaybackSpeed = targetPitch
@@ -1018,6 +1127,11 @@ function ShipAudioController:setIntroState(state)
 		self:_playResolved(self:_randomOf({ "Creak1", "Creak2" }), 0.5)
 	elseif state == "NormalSailing" then
 		self.ambientTimer = 5.0
+		-- Late joiners enter directly at NormalSailing (never seeing
+		-- SternClearsWaterfall); fade out cave/waterfall loops immediately.
+		if not self.fadedOut and self.fade == nil then
+			self:_beginFadeOut(0.5)
+		end
 	end
 	self:_publishDebug()
 end
@@ -1041,6 +1155,15 @@ function ShipAudioController:setMotion(motion)
 	end
 	if type(motion.speed) == "number" and motion.speed == motion.speed then
 		self.speed = motion.speed
+	end
+	if type(motion.rudder) == "number" and motion.rudder == motion.rudder then
+		self.rudder = math.clamp(motion.rudder, -1, 1)
+	end
+	if type(motion.yawRate) == "number" and motion.yawRate == motion.yawRate then
+		self.yawRate = motion.yawRate
+	end
+	if type(motion.sideslipDeg) == "number" and motion.sideslipDeg == motion.sideslipDeg then
+		self.sideslipDeg = motion.sideslipDeg
 	end
 	return self
 end
@@ -1113,6 +1236,8 @@ function ShipAudioController:getDebugState()
 		gateDistance = self.gateDistance,
 		sfxVolume = self.sfxVolume,
 		engineVolume = self.engineVolume,
+		rudderLoad = self.rudderLoad,
+		turnWashCooldown = self.turnWashCooldown,
 		attachmentCount = #ATTACHMENTS,
 		soundCount = #ONE_SHOT_NAMES + #LOOP_NAMES,
 		volumes = volumes,
@@ -1140,6 +1265,8 @@ function ShipAudioController:stop()
 	self.cooldowns = {}
 	self.groupCooldowns = {}
 	self.engineVolume = 0
+	self.rudderLoad = 0
+	self.turnWashCooldown = 0
 	if self._fallbackMount ~= nil then
 		pcall(function()
 			self._fallbackMount:Destroy()

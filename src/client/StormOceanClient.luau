@@ -147,7 +147,7 @@ local overlayTemplate = ReplicatedStorage:FindFirstChild(StormOceanConfig.Causti
 -- templates are reported honestly; V6 remains the fallback appearance.
 local lookAppearanceTemplates = {}
 local lookTemplatesFolder = ReplicatedStorage:FindFirstChild("TT_OceanLooks")
-for _, lookId in ipairs({ "NorthAtlanticV6", "AbyssalGlass", "WindCombedSteel" }) do
+for _, lookId in ipairs({ "NorthAtlanticV6", "AbyssalGlass", "WindCombedSteel", "Caustic" }) do
 	local template = lookTemplatesFolder ~= nil and lookTemplatesFolder:FindFirstChild(lookId) or nil
 	if template ~= nil and template:IsA("SurfaceAppearance") then
 		lookAppearanceTemplates[lookId] = template
@@ -532,6 +532,173 @@ local function startWeatherDirector()
 end
 
 -- ===========================================================================
+-- Canonical world-state mirror (Part XII): single client view of the server's
+-- session/seed/epoch/weather/revision timeline. The mirror connects first,
+-- requests a snapshot, fails closed until the session is confirmed, and drives
+-- local ocean reconstruction from authoritative inputs only (no mesh stream).
+-- ===========================================================================
+local worldStateMirror = nil
+local function startWorldStateMirror()
+	if worldStateMirror ~= nil then
+		return
+	end
+	local okMod, MirrorMod = pcall(function()
+		return require(sharedFolder:WaitForChild("WorldStateMirror", 10))
+	end)
+	if not okMod or type(MirrorMod) ~= "table" or type(MirrorMod.new) ~= "function" then
+		if poolDebug ~= nil then
+			poolDebug:SetAttribute("WorldStateMirrorAvailable", false)
+		end
+		return
+	end
+	local tide = ReplicatedStorage:FindFirstChild("TempestTide")
+	local remotes = tide ~= nil and tide:FindFirstChild("Remotes") or nil
+	if remotes == nil then
+		if poolDebug ~= nil then
+			poolDebug:SetAttribute("WorldStateMirrorAvailable", false)
+		end
+		return
+	end
+	local snapRemote = remotes:FindFirstChild("WorldStateSnapshot")
+	local changedRemote = remotes:FindFirstChild("WorldStateChanged")
+	local requestRemote = remotes:FindFirstChild("WorldStateSnapshotRequest")
+	local eventRemote = remotes:FindFirstChild("WorldEventScheduled")
+	if snapRemote == nil or changedRemote == nil or requestRemote == nil then
+		if poolDebug ~= nil then
+			poolDebug:SetAttribute("WorldStateMirrorAvailable", false)
+		end
+		return
+	end
+	local function applyAuthoritativeOcean(state)
+		local ocean = if type(state) == "table" then state.Ocean else nil
+		if type(ocean) ~= "table" then
+			return
+		end
+		local applied = false
+		if type(renderer.applyOceanIdentity) == "function" then
+			local okApply = pcall(function()
+				renderer:applyOceanIdentity(ocean)
+			end)
+			applied = okApply
+		end
+		local ws = renderer:getWaveSet() or waveSet
+		if ws ~= nil then
+			waveSet = ws
+			pcall(configureWaterSampler)
+			if heroVfx ~= nil and heroVfx.WaveSet ~= nil then
+				heroVfx.WaveSet = waveSet
+			end
+			if shoreVfx ~= nil and type(shoreVfx.setWaveSet) == "function" then
+				pcall(function() shoreVfx:setWaveSet(waveSet) end)
+			end
+			if foamVfx ~= nil and type(foamVfx.setWaveSet) == "function" then
+				pcall(function() foamVfx:setWaveSet(waveSet) end)
+			end
+		end
+		if poolDebug ~= nil then
+			pcall(function()
+				poolDebug:SetAttribute("OceanCanonicalSeed", ocean.Seed)
+				poolDebug:SetAttribute("OceanCanonicalEpoch", ocean.Epoch)
+				poolDebug:SetAttribute("OceanCanonicalPreset", ocean.Preset)
+				poolDebug:SetAttribute("OceanCanonicalPresetRevision", ocean.PresetRevision)
+				poolDebug:SetAttribute("OceanCanonicalConfigVersion", ocean.ConfigVersion)
+				poolDebug:SetAttribute("OceanCanonicalIdentityApplied", applied)
+			end)
+		end
+	end
+	local okNew, mirror = pcall(function()
+		return MirrorMod.new({
+			snapshotRemote = snapRemote,
+			changedRemote = changedRemote,
+			requestRemote = requestRemote,
+			eventRemote = eventRemote,
+			onStateChanged = function(state)
+				if type(state) ~= "table" then
+					return
+				end
+				applyAuthoritativeOcean(state)
+				-- Server authority confirmed: prevent the weather client from
+				-- falling back to an independent random cycle.
+				if weatherDirector ~= nil then
+					if type(weatherDirector._syncFromAttributes) == "function" then
+						pcall(function()
+							weatherDirector:_syncFromAttributes()
+						end)
+					end
+					weatherDirector._serverAuthoritative = true
+				end
+				if poolDebug ~= nil then
+					pcall(function()
+						poolDebug:SetAttribute("WorldStateMirrorReady", true)
+						poolDebug:SetAttribute("WorldStateRevision", worldStateMirror ~= nil and worldStateMirror:getRevision() or nil)
+						poolDebug:SetAttribute("WorldStateSessionId", worldStateMirror ~= nil and worldStateMirror:getSessionId() or nil)
+					end)
+				end
+			end,
+			onScheduledEvent = function(event)
+				if poolDebug ~= nil then
+					pcall(function()
+						poolDebug:SetAttribute("WorldEventScheduledLastId", event.EventId)
+						poolDebug:SetAttribute("WorldEventScheduledLastType", event.Type)
+						poolDebug:SetAttribute("WorldEventScheduledLastStart", event.StartTime)
+					end)
+				end
+			end,
+		})
+	end)
+	if not okNew or mirror == nil then
+		if poolDebug ~= nil then
+			poolDebug:SetAttribute("WorldStateMirrorAvailable", false)
+		end
+		return
+	end
+	worldStateMirror = mirror
+	pcall(function()
+		mirror:start()
+	end)
+	if poolDebug ~= nil then
+		poolDebug:SetAttribute("WorldStateMirrorAvailable", true)
+	end
+end
+
+-- Optional hero reflection prototype (feature-flagged `OceanHeroReflections`,
+-- fail-safe environment/specular fallback only; never creates ViewportFrames
+-- or broken mirror geometry). Disabled by default.
+local oceanReflectionController = nil
+local function startOceanReflectionController()
+	if oceanReflectionController ~= nil then
+		return
+	end
+	local okMod, Mod = pcall(function()
+		return require(sharedFolder:WaitForChild("OceanReflectionController", 8))
+	end)
+	if not okMod or type(Mod) ~= "table" or type(Mod.new) ~= "function" then
+		return
+	end
+	local okNew, instance = pcall(function()
+		return Mod.new({
+			player = player,
+			workspace = Workspace,
+			waveSampler = WaterSurfaceSampler,
+			renderer = renderer,
+		})
+	end)
+	if okNew and instance ~= nil and type(instance.start) == "function" then
+		local okStart, status = pcall(function()
+			return instance:start()
+		end)
+		if okStart then
+			oceanReflectionController = instance
+			if poolDebug ~= nil then
+				pcall(function()
+					poolDebug:SetAttribute("OceanReflectionPrototype", tostring(status))
+				end)
+			end
+		end
+	end
+end
+
+-- ===========================================================================
 -- Visibility optimization (client-local): optional decorative VFX distance
 -- culling with hysteresis (500/620 studs, 0.25 s interval) + SLIM LOD on
 -- distant static decorative rock formation Models (collision proxies live in
@@ -629,6 +796,8 @@ end
 
 if gameplayActive then
 	startWeatherDirector()
+	startWorldStateMirror()
+	startOceanReflectionController()
 	startVisibilityOptimizations()
 end
 
@@ -639,19 +808,10 @@ local function applyOceanPreset(presetName)
 	if type(presetName) ~= "string" or presetName == "" then
 		return
 	end
-	-- One authoritative weather owner: route legacy preset switches through the
-	-- existing StormWeatherDirector stage transitions. Never rebuild the wave
-	-- set (StormWaveSet.create reset phases) just to change weather.
-	if weatherDirector ~= nil then
-		local stage = PRESET_TO_STAGE[presetName] or "FullStorm"
-		pcall(function()
-			weatherDirector:SetStormStage(stage, 8)
-		end)
-		poolDebug:SetAttribute("OceanPreset", presetName)
-		return
-	end
-	-- Local fallback only when no director exists (tests/boot): keep the same
-	-- behavior but never run this path while the director owns weather.
+	-- Legacy server-relayed preset is a Studio debug path. Never bounce a
+	-- received broadcast back into StormWeatherDirector: the director owns the
+	-- shared stage timeline and clients mirror it without mutating authority.
+	-- Apply only local visual ocean presentation for the requested preset.
 	renderer:setPreset(presetName)
 	local ws = renderer:getWaveSet()
 	if ws ~= nil then
@@ -1697,6 +1857,8 @@ local function onVoyageStarted()
 	Workspace:SetAttribute("StormMenuActive", false)
 	startStormWeather()
 	startWeatherDirector()
+	startWorldStateMirror()
+	startOceanReflectionController()
 	startOceanLookLab()
 	startSurfaceLife()
 	startVisibilityOptimizations()
@@ -1997,6 +2159,151 @@ end
 
 RunService:BindToRenderStep("StormOceanCameraWaterGuard", Enum.RenderPriority.Camera.Value + 1, guardGameplayCamera)
 
+-- Typed ocean-event producer (Part IX/XIV): samples a handful of points near
+-- ship/camera and forwards only meaningful breaking/compression events to all
+-- existing consumers (foam/shore/spray/foley). Consumers own their bounded
+-- queues; the throttle caps global bursts so this never becomes a second VFX
+-- or audio scheduler.
+local oceanEventsModule = nil
+do
+	local okEv, mod = pcall(function()
+		return require(sharedFolder:WaitForChild("OceanWaveEvents", 5))
+	end)
+	if okEv and type(mod) == "table" then
+		oceanEventsModule = mod
+	end
+end
+local oceanEventSequence = 0
+local oceanEventAccum = 0
+local oceanEventThrottle = nil
+if oceanEventsModule ~= nil and type(oceanEventsModule.newThrottle) == "function" then
+	local okTh, throttle = pcall(oceanEventsModule.newThrottle, {
+		perKeyCooldown = 0.25,
+		maxPerKindPerSecond = 6,
+		maxActivePerKind = 3,
+		maxActiveWindow = 0.35,
+	})
+	if okTh then
+		oceanEventThrottle = throttle
+	end
+end
+local oceanEventScratch = {}
+
+local function dispatchOceanEvent(event)
+	if type(event) ~= "table" then
+		return
+	end
+	local targets = { foamVfx, shoreVfx, stormSpray, stormFoley }
+	for i = 1, #targets do
+		local target = targets[i]
+		if target ~= nil then
+			if type(target.submitOceanEvent) == "function" then
+				pcall(function()
+					target:submitOceanEvent(event)
+				end)
+			elseif type(target.consumeOceanEvent) == "function" then
+				pcall(function()
+					target:consumeOceanEvent(event)
+				end)
+			end
+		end
+	end
+end
+
+local function produceOceanEvents(now, dt, cam)
+	if oceanEventsModule == nil or not gameplayActive then
+		return
+	end
+	if Workspace:GetAttribute("OceanDebugPauseSpray") == true then
+		return
+	end
+	oceanEventAccum += math.clamp(tonumber(dt) or 0, 0, 0.25)
+	if oceanEventAccum < 0.12 then
+		return
+	end
+	oceanEventAccum %= 0.12
+	local currentWaveSet = renderer:getWaveSet() or waveSet
+	if currentWaveSet == nil then
+		return
+	end
+	local shipRoot = root
+	local basePos = if shipRoot ~= nil and shipRoot.Parent ~= nil
+		then shipRoot.Position
+		elseif cam ~= nil then cam.CFrame.Position - Vector3.new(0, 4, 0)
+		else Vector3.zero
+	local forward = if cam ~= nil then Vector3.new(cam.CFrame.LookVector.X, 0, cam.CFrame.LookVector.Z) else Vector3.new(0, 0, -1)
+	if forward.Magnitude < 1e-3 then forward = Vector3.new(0, 0, -1) else forward = forward.Unit end
+	local right = Vector3.new(-forward.Z, 0, forward.X)
+	local offsets = {
+		Vector3.new(0, 0, 0),
+		forward * 16,
+		-forward * 14,
+		right * 15,
+		-right * 15,
+		forward * 30 + right * 12,
+	}
+	local emitted = 0
+	for i = 1, #offsets do
+		if emitted >= 2 then
+			break
+		end
+		local p = basePos + offsets[i]
+		local sample = WaterSurfaceSampler.sample(Vector3.new(p.X, 0, p.Z), now, oceanEventScratch)
+		if type(sample) == "table" and sample.Valid ~= false then
+			local breaking = math.clamp(tonumber(sample.Breaking) or 0, 0, 1)
+			local compression = math.clamp(tonumber(sample.Compression) or 0, 0, 1)
+			local foamMask = math.clamp(tonumber(sample.FoamMask) or 0, 0, 1)
+			local score = math.max(breaking, compression * 0.85, foamMask * 0.7)
+			if score >= 0.52 then
+				oceanEventSequence += 1
+				local waterVel = sample.Velocity
+				if typeof(waterVel) ~= "Vector3" then
+					waterVel = Vector3.zero
+				end
+				local height = tonumber(sample.Height) or 0
+				local normal = sample.Normal
+				if typeof(normal) ~= "Vector3" then
+					normal = Vector3.yAxis
+				end
+				local pos = Vector3.new(p.X, height, p.Z)
+				local energy = oceanEventsModule.computeEnergy({
+					Normal = normal,
+					WaterVelocity = waterVel,
+					SourceVelocity = Vector3.zero,
+					Compression = compression,
+					Breaking = breaking,
+				})
+				local raw = {
+					Sequence = oceanEventSequence,
+					Time = now,
+					Kind = "CrestBreak",
+					Position = pos,
+					Normal = normal,
+					Energy = energy,
+					Compression = compression,
+					Breaking = breaking,
+					WaterVelocity = waterVel,
+					SourceVelocity = Vector3.zero,
+					SourceId = "ocean-producer-" .. tostring(i),
+					Seed = math.floor((now * 1000 + i * 37) % 2147483647),
+				}
+				local event = oceanEventsModule.sanitizeEvent(raw)
+				if event ~= nil then
+					local accepted = true
+					if oceanEventThrottle ~= nil then
+						local okT, allowed = pcall(oceanEventThrottle.tryAccept, oceanEventThrottle, event, now)
+						accepted = okT and allowed == true
+					end
+					if accepted then
+						dispatchOceanEvent(event)
+						emitted += 1
+					end
+				end
+			end
+		end
+	end
+end
+
 RunService.RenderStepped:Connect(function(dt)
 	local now = Workspace:GetServerTimeNow()
 	local pauseSwim = Workspace:GetAttribute("OceanDebugPauseSwim") == true
@@ -2040,6 +2347,7 @@ RunService.RenderStepped:Connect(function(dt)
 			stormFoley._debugPaused = false
 		end
 	end
+	produceOceanEvents(now, dt, cam)
 	local pauseWeather = Workspace:GetAttribute("OceanDebugPauseWeather") == true
 	if storm ~= nil then
 		if pauseWeather and debugState.weatherPaused ~= true then

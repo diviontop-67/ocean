@@ -18,7 +18,10 @@ Responsibilities:
 No teleporting of the ship after spawn; buoyancy stays enabled throughout.
 ]]
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local ServerScriptService = game:GetService("ServerScriptService")
 local Workspace = game:GetService("Workspace")
 
 local GRAVITY_STUDS = 35.02
@@ -75,6 +78,20 @@ local function ensureRemote(parent, name)
 	return remote
 end
 
+local function ensureRemoteOfClass(parent, className, name)
+	local existing = parent:FindFirstChild(name)
+	if existing ~= nil and existing.ClassName == className then
+		return existing
+	end
+	if existing ~= nil then
+		existing:Destroy()
+	end
+	local remote = Instance.new(className)
+	remote.Name = name
+	remote.Parent = parent
+	return remote
+end
+
 local function getPoolDebug()
 	local folder = Workspace:FindFirstChild("PoolDebug")
 	if folder == nil then
@@ -107,6 +124,8 @@ local ShipOwnershipController = safeRequire(shipShared, "ShipOwnershipController
 local ShipCrewManager = safeRequire(shipShared, "ShipCrewManager", 20)
 local IntroSequenceController = safeRequire(shipShared, "IntroSequenceController", 20)
 local ShipInputValidator = safeRequire(shipShared, "ShipInputValidator", 20)
+local ShipInputLease = safeRequire(shipShared, "ShipInputLease", 20)
+local ShipPhysicsCoordinator = safeRequire(shipShared, "ShipPhysicsCoordinator", 20)
 
 if ShipConfig == nil or WaterSurfaceSampler == nil then
 	warn("[ShipSystemServer] ShipConfig / WaterSurfaceSampler unavailable; ship system not started")
@@ -116,7 +135,11 @@ end
 -- 2. Remotes -------------------------------------------------------------------
 local tempestTide = ensureFolder(ReplicatedStorage, "TempestTide")
 local remotes = ensureFolder(tempestTide, "Remotes")
-local helmInputRemote = ensureRemote(remotes, "HelmInput")
+local helmInputStateRemote = ensureRemoteOfClass(remotes, "UnreliableRemoteEvent", "HelmInputState")
+local helmInputReleaseRemote = ensureRemoteOfClass(remotes, "RemoteEvent", "HelmInputRelease")
+-- Legacy reliable HelmInput is kept for old clients/debug only; the production
+-- path uses HelmInputState + HelmInputRelease with epoch/sequence/lease.
+local legacyHelmInputRemote = ensureRemote(remotes, "HelmInput")
 local introStateRemote = ensureRemote(remotes, "IntroStateChanged")
 local introSternRemote = ensureRemote(remotes, "IntroShipSternCleared")
 local waterfallLensRemote = ensureRemote(remotes, "WaterfallLensEvent")
@@ -166,17 +189,54 @@ if gatePart ~= nil then
 	end
 end
 
-local serverWaveSet = nil
+-- One canonical server wave state: StormOceanServer and ShipSystemServer share
+-- the same OceanStateProvider singleton (seed/epoch/preset revision/bank).
+local oceanStateProvider = nil
+do
+	local okProv, providerModule = pcall(function()
+		return require(ServerScriptService:WaitForChild("OceanStateProvider", 15))
+	end)
+	if okProv and type(providerModule) == "table" and type(providerModule.getDefault) == "function" then
+		local okCreate, provider = pcall(function()
+			return providerModule.getDefault({
+				oceanWaves = OceanWaves,
+				config = StormOceanConfig,
+				stormWaveSet = StormWaveSet,
+				workspace = Workspace,
+				preset = Workspace:GetAttribute("StormOceanPresetName") or (StormOceanConfig and StormOceanConfig.WavePreset) or "stormy",
+			})
+		end)
+		if okCreate and provider ~= nil then
+			oceanStateProvider = provider
+		else
+			warn("[ShipSystemServer] OceanStateProvider init failed: " .. tostring(if okCreate then provider else providerModule))
+		end
+	else
+		warn("[ShipSystemServer] OceanStateProvider unavailable: " .. tostring(providerModule))
+	end
+end
+
+local serverWaveSet = if oceanStateProvider ~= nil then oceanStateProvider:getWaveSet() else nil
 local function rebuildWaveSet()
 	if OceanWaves == nil or StormOceanConfig == nil or StormWaveSet == nil then
 		return
 	end
-	local preset = Workspace:GetAttribute("StormOceanPresetName") or StormOceanConfig.WavePreset or "stormy"
-	local ok, ws = pcall(StormWaveSet.create, OceanWaves, StormOceanConfig, preset)
-	if ok and ws ~= nil then
-		serverWaveSet = ws
+	if oceanStateProvider ~= nil then
+		local preset = Workspace:GetAttribute("StormOceanPresetName")
+		if type(preset) == "string" and preset ~= oceanStateProvider:getPreset() then
+			pcall(function()
+				oceanStateProvider:setPreset(preset)
+			end)
+		end
+		serverWaveSet = oceanStateProvider:getWaveSet()
 	else
-		warn("[ShipSystemServer] StormWaveSet.create failed: " .. tostring(ws))
+		local preset = Workspace:GetAttribute("StormOceanPresetName") or StormOceanConfig.WavePreset or "stormy"
+		local ok, ws = pcall(StormWaveSet.create, OceanWaves, StormOceanConfig, preset)
+		if ok and ws ~= nil then
+			serverWaveSet = ws
+		else
+			warn("[ShipSystemServer] StormWaveSet.create failed: " .. tostring(ws))
+		end
 	end
 	pcall(function()
 		local region = StormOceanConfig.OceanRegion or {}
@@ -196,6 +256,9 @@ end
 
 rebuildWaveSet()
 Workspace:GetAttributeChangedSignal("StormOceanPresetName"):Connect(function()
+	pcall(rebuildWaveSet)
+end)
+Workspace:GetAttributeChangedSignal("OceanPresetRevision"):Connect(function()
 	pcall(rebuildWaveSet)
 end)
 
@@ -305,6 +368,7 @@ if ShipBuoyancyController ~= nil then
 		sampler = WaterSurfaceSampler,
 		units = PhysicsUnits,
 		config = ShipConfig,
+		externalStep = ShipPhysicsCoordinator ~= nil,
 		onBowImpact = function(pos, strength, score)
 			-- One capped physical accent at the bow impact point (never a second
 			-- propulsion system). Buoyancy probes remain the primary wave response.
@@ -359,11 +423,22 @@ if ShipSailingController ~= nil then
 		config = ShipConfig,
 		getWind = getWind,
 		sampler = WaterSurfaceSampler,
+		externalStep = ShipPhysicsCoordinator ~= nil,
 	})
 	if ok then
 		sailing = res
 	else
 		warn("[ShipSystemServer] ShipSailingController.new failed: " .. tostring(res))
+	end
+end
+
+local physicsCoordinator = nil
+if ShipPhysicsCoordinator ~= nil and (buoyancy ~= nil or sailing ~= nil) then
+	local ok, res = pcall(ShipPhysicsCoordinator.new, buoyancy, sailing)
+	if ok and res ~= nil then
+		physicsCoordinator = res
+	else
+		warn("[ShipSystemServer] ShipPhysicsCoordinator.new failed: " .. tostring(res))
 	end
 end
 
@@ -404,15 +479,21 @@ if crew ~= nil then
 		crew:start()
 	end)
 end
-if buoyancy ~= nil then
+if physicsCoordinator ~= nil then
 	pcall(function()
-		buoyancy:start()
+		physicsCoordinator:start()
 	end)
-end
-if sailing ~= nil then
-	pcall(function()
-		sailing:start()
-	end)
+else
+	if buoyancy ~= nil then
+		pcall(function()
+			buoyancy:start()
+		end)
+	end
+	if sailing ~= nil then
+		pcall(function()
+			sailing:start()
+		end)
+	end
 end
 if ownership ~= nil then
 	pcall(function()
@@ -425,51 +506,233 @@ if intro ~= nil then
 	end)
 end
 
--- Keep ownership's helm authority in sync with crew seat changes.
+-- 8. Helm authority: epoch/sequence/lease + shared physics context -------------
+local NEUTRAL_INPUT = if ShipInputLease ~= nil then ShipInputLease.neutral() else {
+	Throttle = 0,
+	Rudder = 0,
+	SailTrim = 0,
+	Brake = 0,
+	Mode = "Assist",
+}
+
+local inputLease = nil
+if ShipInputLease ~= nil then
+	local inputLimit = (ShipConfig.Controls and ShipConfig.Controls.InputRateLimit) or 25
+	inputLease = ShipInputLease.new({
+		maxRate = math.max(inputLimit, 25),
+		leaseSeconds = 0.35,
+		sanitizer = if ShipInputValidator ~= nil then ShipInputValidator.sanitize else nil,
+	})
+end
+
+local function neutraliseHelm()
+	if sailing ~= nil then
+		pcall(function()
+			sailing:applyHelmInput(NEUTRAL_INPUT)
+		end)
+	end
+end
+
+local function issueHelmEpoch(newHelm)
+	if inputLease == nil then
+		return nil
+	end
+	local previous = inputLease:getCurrentHelm()
+	if previous ~= nil and previous ~= newHelm and previous.Parent == Players then
+		pcall(function()
+			previous:SetAttribute("HelmInputEpoch", nil)
+			previous:SetAttribute("HelmInputAck", nil)
+		end)
+	end
+	local epoch
+	if newHelm ~= nil then
+		epoch = inputLease:setHelm(newHelm)
+		if newHelm.Parent == Players then
+			pcall(function()
+				newHelm:SetAttribute("HelmInputEpoch", epoch)
+				newHelm:SetAttribute("HelmInputAck", nil)
+			end)
+		end
+	else
+		epoch = inputLease:clearHelm()
+	end
+	-- Every helm hand-off immediately returns controls to neutral so an old
+	-- operator's in-flight packet cannot keep driving the shared hull.
+	neutraliseHelm()
+	local dbg = getPoolDebug()
+	if dbg ~= nil then
+		pcall(function()
+			dbg:SetAttribute("ShipHelmInputEpoch", epoch)
+			dbg:SetAttribute("ShipHelmInputSeq", inputLease:getSequence())
+		end)
+	end
+	return epoch
+end
+
+local function helmSessionContextValid(player)
+	if player == nil or player.Parent ~= Players then
+		return false
+	end
+	local actualHelm = if crew ~= nil then crew:getHelmPlayer() else nil
+	if actualHelm == nil or actualHelm ~= player then
+		return false
+	end
+	local isStudio = RunService:IsStudio() == true
+	local voyageMode = player:GetAttribute("VoyageMode")
+	if voyageMode ~= "Game" and not isStudio then
+		return false
+	end
+	local canonicalSession = Workspace:GetAttribute("TT_VoyageSessionId")
+	if type(canonicalSession) == "string" and canonicalSession ~= "" then
+		if voyageMode == "Game" then
+			return player:GetAttribute("VoyageSessionId") == canonicalSession
+		end
+		-- Studio direct ship playtest: allow seated helm only when no mismatched
+		-- production session id is attached to the player.
+		local playerSession = player:GetAttribute("VoyageSessionId")
+		return isStudio and (playerSession == nil or playerSession == canonicalSession)
+	end
+	-- Studio boot before VoyageContextService publishes its attribute: accept
+	-- only a real seated helm operator; production sessions always match above.
+	return isStudio
+end
+
+-- Keep ownership + epoch authoritative on every confirmed helm-seat change.
 local lastHelmPlayer = nil
-if crew ~= nil and ownership ~= nil then
+if crew ~= nil then
 	task.spawn(function()
+		local initialHelm = crew:getHelmPlayer()
+		lastHelmPlayer = initialHelm
+		issueHelmEpoch(initialHelm)
+		if ownership ~= nil then
+			pcall(function()
+				ownership:setHelmPlayer(initialHelm)
+			end)
+		end
 		while true do
-			task.wait(1)
+			task.wait(0.1)
 			local ok, helm = pcall(function()
 				return crew:getHelmPlayer()
 			end)
 			if ok and helm ~= lastHelmPlayer then
 				lastHelmPlayer = helm
-				pcall(function()
-					ownership:setHelmPlayer(helm)
-				end)
+				issueHelmEpoch(helm)
+				if ownership ~= nil then
+					pcall(function()
+						ownership:setHelmPlayer(helm)
+					end)
+				end
 			end
 		end
 	end)
 end
 
--- 8. Remotes wiring -------------------------------------------------------------
-if ShipInputValidator ~= nil and sailing ~= nil then
-	local inputLimit = (ShipConfig.Controls and ShipConfig.Controls.InputRateLimit) or 15
-	local limiter = ShipInputValidator.newRateLimiter(inputLimit, 1.0)
-	helmInputRemote.OnServerEvent:Connect(function(player, payload)
-		pcall(function()
-			local helm = nil
-			if crew ~= nil then
-				helm = crew:getHelmPlayer()
-			end
-			if not ShipInputValidator.isHelmOperator(player, helm) then
-				return
-			end
-			if not limiter:allow(player, os.clock()) then
-				return
-			end
-			local clean = ShipInputValidator.sanitize(payload)
-			if clean == nil then
-				return
-			end
-			sailing:applyHelmInput(clean)
-		end)
+if helmInputStateRemote ~= nil and sailing ~= nil then
+	helmInputStateRemote.OnServerEvent:Connect(function(player, payload)
+		if inputLease == nil then
+			return
+		end
+		local now = os.clock()
+		local ok, reason, clean = inputLease:accept(player, payload, helmSessionContextValid(player), now)
+		if not ok or clean == nil then
+			return
+		end
+		sailing:applyHelmInput(clean)
+		if player.Parent == Players then
+			pcall(function()
+				player:SetAttribute("HelmInputAck", payload.Sequence)
+			end)
+		end
+		local dbg = getPoolDebug()
+		if dbg ~= nil then
+			pcall(function()
+				dbg:SetAttribute("ShipHelmInputSeq", payload.Sequence)
+				dbg:SetAttribute("ShipHelmInputAccepted", inputLease.Stats and inputLease.Stats.Accepted or 0)
+			end)
+		end
 	end)
 end
 
+if helmInputReleaseRemote ~= nil and sailing ~= nil then
+	helmInputReleaseRemote.OnServerEvent:Connect(function(player, epoch)
+		if inputLease == nil then
+			return
+		end
+		local ok, _reason, nextEpoch = inputLease:release(player, epoch)
+		if not ok then
+			return
+		end
+		neutraliseHelm()
+		if player.Parent == Players then
+			pcall(function()
+				player:SetAttribute("HelmInputEpoch", nextEpoch)
+				player:SetAttribute("HelmInputAck", nil)
+			end)
+		end
+		local dbg = getPoolDebug()
+		if dbg ~= nil then
+			pcall(function()
+				dbg:SetAttribute("ShipHelmInputEpoch", nextEpoch)
+				dbg:SetAttribute("ShipHelmInputSeq", nil)
+				dbg:SetAttribute("ShipHelmInputReleases", inputLease.Stats and inputLease.Stats.Releases or 0)
+			end)
+		end
+	end)
+end
+
+-- Dead-man lease watchdog: silence beyond 0.35s neutralises controls and bumps
+-- the epoch so late unreliable packets cannot resurrect old throttle/rudder.
+RunService.Heartbeat:Connect(function()
+	if inputLease == nil then
+		return
+	end
+	local expired, expiredPlayer, newEpoch = inputLease:tick(os.clock())
+	if not expired then
+		return
+	end
+	neutraliseHelm()
+	if expiredPlayer ~= nil and expiredPlayer.Parent == Players then
+		pcall(function()
+			expiredPlayer:SetAttribute("HelmInputEpoch", newEpoch)
+			expiredPlayer:SetAttribute("HelmInputAck", nil)
+		end)
+	end
+	local dbg = getPoolDebug()
+	if dbg ~= nil then
+		pcall(function()
+			dbg:SetAttribute("ShipHelmInputEpoch", newEpoch)
+			dbg:SetAttribute("ShipHelmInputSeq", nil)
+			dbg:SetAttribute("ShipHelmInputLeaseExpiries", inputLease.Stats and inputLease.Stats.LeaseExpiries or 0)
+		end)
+	end
+end)
+
+Players.PlayerRemoving:Connect(function(player)
+	if inputLease ~= nil and inputLease:removePlayer(player) then
+		neutraliseHelm()
+	end
+end)
+
+local introReadyAt = setmetatable({}, { __mode = "k" })
 introReadyRemote.OnServerEvent:Connect(function(player)
+	if player == nil or player.Parent ~= Players then
+		return
+	end
+	local nowClock = os.clock()
+	if introReadyAt[player] ~= nil and nowClock - introReadyAt[player] < 1.0 then
+		return
+	end
+	introReadyAt[player] = nowClock
+	-- Only a validated seated/roster crew member of the active voyage may signal
+	-- client readiness; random/observer players cannot bypass the intro gate.
+	local isCrewMember = crew ~= nil and crew.crew ~= nil and crew.crew[player] == true
+	if not isCrewMember then
+		return
+	end
+	local canonical = Workspace:GetAttribute("TT_VoyageSessionId")
+	if type(canonical) == "string" and canonical ~= "" and player:GetAttribute("VoyageSessionId") ~= canonical then
+		return
+	end
 	pcall(function()
 		if intro ~= nil then
 			intro:notifyClientReady(player)
@@ -480,6 +743,11 @@ introReadyRemote.OnServerEvent:Connect(function(player)
 			ownership:setHelmPlayer(crew:getHelmPlayer())
 		end
 	end)
+end)
+Players.PlayerRemoving:Connect(function(player)
+	if intro ~= nil and intro.readyPlayers ~= nil then
+		intro.readyPlayers[player] = nil
+	end
 end)
 
 -- 9. QA attributes --------------------------------------------------------------

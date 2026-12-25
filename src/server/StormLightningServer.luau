@@ -678,15 +678,10 @@ end
 
 -- Wiring ----------------------------------------------------------------------
 do
-	-- Optional: existing preset request remote (client -> server).
-	local presetRemote = ReplicatedStorage:FindFirstChild("StormOceanPreset")
-	if presetRemote ~= nil and presetRemote:IsA("RemoteEvent") then
-		bind(presetRemote.OnServerEvent, function(_player: Player, presetName: any)
-			if type(presetName) == "string" and (presetName == "calm" or presetName == "normal" or presetName == "stormy") then
-				setPreset(presetName, "StormOceanPreset remote")
-			end
-		end)
-	end
+	-- Global lightning preset is server-owned (Workspace attribute / weather
+	-- director). No client remote may change the shared lightning schedule;
+	-- StormOceanServer's legacy preset remote is Studio-debug-only and must not
+	-- be duplicated here.
 
 	bind(viewRemote.OnServerEvent, function(player: Player, dir: any)
 		if typeof(dir) == "Vector3" and dir.X == dir.X and dir.Z == dir.Z then

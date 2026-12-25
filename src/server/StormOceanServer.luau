@@ -22,6 +22,8 @@ StormOceanServer - authoritative storm-sea gameplay server.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local ServerScriptService = game:GetService("ServerScriptService")
 local Workspace = game:GetService("Workspace")
 
 local shared = ReplicatedStorage:WaitForChild("OceanShared", 30)
@@ -36,8 +38,46 @@ local StormRockFormationCatalog = require(shared:WaitForChild("StormRockFormatio
 
 local VALID_PRESETS = { calm = true, normal = true, stormy = true }
 local currentPreset = Config.WavePreset or "stormy"
-local waveSet = StormWaveSet.create(OceanWaves, Config, currentPreset)
-Workspace:SetAttribute("StormOceanPresetName", currentPreset)
+
+-- Canonical wave-state singleton (OceanStateProvider) owns seed/epoch/preset
+-- revision and supplies the same server wave set to ship physics. Fall back to
+-- a visibly diagnosed local build only when the provider module is absent.
+local stateProvider = nil
+do
+	local okProv, providerModule = pcall(function()
+		return require(ServerScriptService:WaitForChild("OceanStateProvider", 15))
+	end)
+	if okProv and type(providerModule) == "table" and type(providerModule.getDefault) == "function" then
+		local okCreate, provider, err = pcall(function()
+			return providerModule.getDefault({
+				oceanWaves = OceanWaves,
+				config = Config,
+				stormWaveSet = StormWaveSet,
+				workspace = Workspace,
+				preset = currentPreset,
+			})
+		end)
+		if okCreate and provider ~= nil then
+			stateProvider = provider
+		else
+			warn("[StormOceanServer] OceanStateProvider init failed: " .. tostring(if okCreate then err else provider))
+		end
+	else
+		warn("[StormOceanServer] OceanStateProvider unavailable: " .. tostring(providerModule))
+	end
+end
+local waveSet = if stateProvider ~= nil then stateProvider:getWaveSet() else StormWaveSet.create(OceanWaves, Config, currentPreset)
+if stateProvider == nil then
+	Workspace:SetAttribute("OceanProviderFallback", true)
+end
+-- Studio-only debug mutation flag. Production clients can never change the
+-- global preset via the legacy remote (the weather director owns stage state).
+if RunService:IsStudio() then
+	Workspace:SetAttribute("OceanPresetDebugAllowed", true)
+end
+if stateProvider == nil then
+	Workspace:SetAttribute("StormOceanPresetName", currentPreset)
+end
 
 -- Remotes ---------------------------------------------------------------------
 local function ensure(parent, className, name)
@@ -59,7 +99,17 @@ local presetChanged = ensure(ReplicatedStorage, "RemoteEvent", "StormOceanPreset
 local verifyFunc = ensure(ReplicatedStorage, "RemoteFunction", "StormOceanVerify")
 local boatImpact = ensure(ReplicatedStorage, "RemoteEvent", "StormBoatImpact") -- legacy compat, unused by the new ship systems
 
-verifyFunc.OnServerInvoke = function(_player, x, z)
+local lastVerifyAt = setmetatable({}, { __mode = "k" })
+verifyFunc.OnServerInvoke = function(player, x, z)
+	if player == nil then
+		return { ok = false }
+	end
+	local nowClock = os.clock()
+	local lastAt = lastVerifyAt[player]
+	if lastAt ~= nil and nowClock - lastAt < 0.05 then
+		return { ok = false, reason = "RateLimited" }
+	end
+	lastVerifyAt[player] = nowClock
 	if type(x) ~= "number" or type(z) ~= "number" then
 		return { ok = false }
 	end
@@ -69,6 +119,7 @@ verifyFunc.OnServerInvoke = function(_player, x, z)
 	local t = Workspace:GetServerTimeNow()
 	local h = OceanWaves.getHeight(waveSet, x, z, t)
 	local n = OceanWaves.getNormal(waveSet, x, z, t)
+	local identity = if stateProvider ~= nil then stateProvider:getIdentity() else nil
 	return {
 		ok = true,
 		t = t,
@@ -78,11 +129,23 @@ verifyFunc.OnServerInvoke = function(_player, x, z)
 		normal = { n.X, n.Y, n.Z },
 		preset = currentPreset,
 		hs = waveSet.spectrumHs or 0,
+		seed = if identity ~= nil then identity.Seed else waveSet.seed,
+		epoch = if identity ~= nil then identity.Epoch else waveSet.referenceTime,
+		configVersion = if identity ~= nil then identity.ConfigVersion else waveSet.configVersion,
+		presetRevision = if identity ~= nil then identity.PresetRevision else waveSet.presetRevision,
+		stateVersion = waveSet._stateVersion or 0,
+		bankHash = if stateProvider ~= nil then stateProvider:getBankHash() else nil,
 	}
 end
 
 local lastRequest = {}
 presetRequest.OnServerEvent:Connect(function(player, presetName)
+	-- Only the explicit server-configured Studio debug route may mutate the
+	-- global preset via this legacy remote. Production weather changes go
+	-- through the authoritative StormWeatherDirector server API only.
+	if not RunService:IsStudio() or Workspace:GetAttribute("OceanPresetDebugAllowed") ~= true then
+		return
+	end
 	if type(presetName) ~= "string" or not VALID_PRESETS[presetName] then
 		return
 	end
@@ -95,9 +158,16 @@ presetRequest.OnServerEvent:Connect(function(player, presetName)
 		presetChanged:FireClient(player, currentPreset)
 		return
 	end
+	if stateProvider ~= nil then
+		if not stateProvider:setPreset(presetName) then
+			return
+		end
+		waveSet = stateProvider:getWaveSet()
+	else
+		waveSet = StormWaveSet.create(OceanWaves, Config, presetName)
+		Workspace:SetAttribute("StormOceanPresetName", presetName)
+	end
 	currentPreset = presetName
-	waveSet = StormWaveSet.create(OceanWaves, Config, presetName)
-	Workspace:SetAttribute("StormOceanPresetName", presetName)
 	local debugFolder = Workspace:FindFirstChild("PoolDebug")
 	if debugFolder ~= nil then
 		debugFolder:SetAttribute("OceanPreset", presetName)

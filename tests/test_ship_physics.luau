@@ -83,7 +83,7 @@ local controlsCfg = ShipConfig.Controls
 check(controlsCfg.AuxMotorEnabled == false, "Controls.AuxMotorEnabled false (sailing brigantine has no hidden motor)")
 check(controlsCfg.MaxAuxMotorAccel == 2.4, "Controls.MaxAuxMotorAccel 2.4")
 check(controlsCfg.MaxForwardSpeed == 32 and controlsCfg.MaxReverseSpeed == 8, "Controls forward/reverse speed caps 32/8")
-check(controlsCfg.LowSpeedYawAssist == 0.6, "Controls.LowSpeedYawAssist 0.6")
+check(controlsCfg.LowSpeedYawAssist == 0.0, "Controls.LowSpeedYawAssist disabled (0.0)")
 
 -- 1c. Physical keel ballast (pure descriptor) --------------------------------
 local ballast = ShipAssemblySetup.computeBallast({ Length = 56, Beam = 18 })

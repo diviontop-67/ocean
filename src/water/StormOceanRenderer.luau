@@ -24,10 +24,25 @@ StormOceanRenderer (v6 adaptive per-frame snapshot renderer)
   shade cadence. Lighting:GetSunDirection() is the cached key light.
   setLook(lookId) applies StormOceanLookProfiles style scalars/multipliers and
   forces a shade refresh; neither path rebuilds the mesh or changes waves.
-- The shared StormWaveSet provides a multi-scale small/medium/big/huge
-  spectrum + localized huge packet. Visual geometry evaluates the full
-  spectrum; shallow-band vertices use OceanWaves.sampleInto for exact
-  shoaling/dispersion.
+- Visual ring policy: the live surface stays one OceanNear EditableMesh.
+  prepareWaveArrays applies the shared OceanVisualSampling 4..6-sample
+  anti-aliasing fade (plus the ring hard wavelength floor) so short chop and
+  micro detail live in the PBR normal map instead of aliasing triangles.
+  Near/mid/far ring descriptors (config.VisualRings) are evaluated against the
+  active wave bank and published as diagnostics (ring counts, effective
+  components, filtered wavelengths, visibility, cadence, spacing).
+- Canonical local identity: getWaveIdentity/applyOceanIdentity/setPreset build
+  wave sets with the replicated OceanWaveSeed/Epoch/PresetRevision/
+  ConfigVersion snapshot (never a client authority); StormWaveSet.debugHash is
+  published as OceanWaveDebugHash for parity checks.
+- Reflections: physical Schlick Fresnel (OceanOpticsMath) + roughness glitter
+  from the active sea state + a bounded local lightning reflection pulse driven
+  by StormLightningFlash/SheetFlash/BoltFlash/BoltDir. Lighting/weather/sky
+  remain owned by their existing owners.
+- The shared StormWaveSet provides a 20-component partitioned spectrum (long
+  swell/cross swell/wind sea/short chop/micro detail) with 3 rare packet
+  trains. Visual geometry evaluates the filtered visual spectrum; shallow-band
+  vertices use OceanWaves.sampleInto for exact shoaling/dispersion.
 - Smoothness / continuity design:
   * Geometry is evaluated wave-outer (only displacement x/z/y per component)
     into a staging snapshot.  Normally ALL chunks are evaluated and committed
@@ -150,6 +165,10 @@ local DEFAULT_DIAG_ATTRS = {
 	"OceanHoleFaces", "OceanFaceCount", "CavePoolFound", "CaveMaskVersion",
 	"GridCells", "GridCellSizeNominal", "GridCenterSpacing",
 	"ActiveStageProfile", "OceanLookActive",
+	"OceanRingCount", "OceanRingPlanCount", "OceanEffectiveWaves",
+	"OceanFilterMinWavelength", "OceanRingVisibility", "OceanRingCadenceHz",
+	"OceanRingSummary", "OceanWaveIdentityHash", "OceanWaveDebugHash",
+	"OceanLightningPulse",
 }
 
 OceanRenderer.TargetUvHz = TARGET_UV_HZ
@@ -157,11 +176,382 @@ OceanRenderer.TargetShadeHz = TARGET_SHADE_HZ
 OceanRenderer.CadenceMaxCatchUp = CADENCE_MAX_CATCH_UP
 OceanRenderer.CAVE_POOL_MARGIN = CAVE_POOL_MARGIN
 
+local function loadSharedModule(name, fallbackPath)
+	if script ~= nil and script.Parent ~= nil then
+		local ok, mod = pcall(function()
+			return require(script.Parent:WaitForChild(name, 2))
+		end)
+		if ok and type(mod) == "table" then
+			return mod
+		end
+	end
+	local ok, mod = pcall(function()
+		return require(fallbackPath)
+	end)
+	if ok and type(mod) == "table" then
+		return mod
+	end
+	return nil
+end
+
+local VisualSampling = loadSharedModule("OceanVisualSampling", "../shared/OceanVisualSampling")
+local OceanOptics = loadSharedModule("OceanOpticsMath", "../shared/OceanOpticsMath")
+
+local FALLBACK_F0 = ((1.333 - 1.0) / (1.333 + 1.0)) ^ 2
+
+local function smooth01Local(x)
+	if type(x) ~= "number" or x ~= x then
+		return 0
+	end
+	if x <= 0 then
+		return 0
+	elseif x >= 1 then
+		return 1
+	end
+	return x * x * (3 - 2 * x)
+end
+
+local function fallbackFresnel(cosTheta)
+	if type(cosTheta) ~= "number" or cosTheta ~= cosTheta then
+		return FALLBACK_F0
+	end
+	local c = math.clamp(cosTheta, 0, 1)
+	local oneMinus = 1 - c
+	return math.clamp(FALLBACK_F0 + (1 - FALLBACK_F0) * oneMinus ^ 5, 0, 1)
+end
+
+local function fallbackGlitterScalar(nx, ny, nz, vx, vy, vz, lx, ly, lz, roughness, intensity)
+	local nx2, ny2, nz2 = nx, ny, nz
+	local nm = math.sqrt(nx2 * nx2 + ny2 * ny2 + nz2 * nz2)
+	local vm = math.sqrt(vx * vx + vy * vy + vz * vz)
+	local lm = math.sqrt(lx * lx + ly * ly + lz * lz)
+	if nm <= 1e-9 or vm <= 1e-9 or lm <= 1e-9 then
+		return 0
+	end
+	nx2, ny2, nz2 = nx2 / nm, ny2 / nm, nz2 / nm
+	local vnx, vny, vnz = vx / vm, vy / vm, vz / vm
+	local lnx, lny, lnz = lx / lm, ly / lm, lz / lm
+	local sx, sy, sz = vnx + lnx, vny + lny, vnz + lnz
+	local sm = math.sqrt(sx * sx + sy * sy + sz * sz)
+	if sm <= 1e-9 then
+		return 0
+	end
+	local ndh = math.clamp((nx2 * sx + ny2 * sy + nz2 * sz) / sm, 0, 1)
+	local ndl = math.clamp(nx2 * lnx + ny2 * lny + nz2 * lnz, 0, 1)
+	local ndv = math.clamp(nx2 * vnx + ny2 * vny + nz2 * vnz, 0, 1)
+	if ndh <= 0 or ndl <= 0 or ndv <= 0 then
+		return 0
+	end
+	local r = math.clamp(if type(roughness) == "number" and roughness == roughness then roughness else 0.5, 0.02, 1)
+	local alpha = r * r
+	local exponent = math.clamp((2.0 / (alpha * alpha)) - 2.0, 1.0, 4096.0)
+	local lobe = ndh ^ exponent
+	local fresnel = fallbackFresnel(ndv)
+	local i = math.clamp(if type(intensity) == "number" and intensity == intensity then intensity else 1, 0, 1e6)
+	return math.clamp(lobe * ndl * (0.35 + 0.65 * fresnel) * i, 0, 1)
+end
+
 local function finiteNumber(value, fallback)
 	if type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge then
 		return value
 	end
 	return fallback
+end
+
+--- Pure visual ring policy descriptors (near/mid/far filter bands).
+function OceanRenderer.visualRingSpecs(config, mobile)
+	local vr = if type(config) == "table" then config.VisualRings else nil
+	local defaultMin = if vr ~= nil then finiteNumber(vr.MinSamples, 4.0) else 4.0
+	local defaultFull = if vr ~= nil then finiteNumber(vr.FullSamples, 6.0) else 6.0
+	local out = {}
+	if vr ~= nil and type(vr.Rings) == "table" then
+		for i = 1, #vr.Rings do
+			local r = vr.Rings[i]
+			local cells = finiteNumber(r.cells, 28)
+			local size = finiteNumber(r.size, 2000)
+			if mobile and r.name == "OceanNear" and type(config.MobileLODs) == "table" and config.MobileLODs[1] ~= nil then
+				cells = finiteNumber(config.MobileLODs[1].cells, cells)
+				size = finiteNumber(config.MobileLODs[1].size, size)
+			end
+			out[#out + 1] = {
+				name = tostring(r.name or ("Ring" .. i)),
+				cells = cells,
+				size = size,
+				spacing = finiteNumber(r.spacing, 0),
+				holeCells = finiteNumber(r.holeCells, 0),
+				filterWavelength = finiteNumber(r.filterWavelength, 0),
+				minSamples = finiteNumber(r.minSamples, defaultMin),
+				fullSamples = finiteNumber(r.fullSamples, defaultFull),
+				cadenceHz = finiteNumber(r.cadenceHz, 60),
+				visible = r.visible == true,
+			}
+		end
+	elseif type(config) == "table" then
+		local lods = if mobile and type(config.MobileLODs) == "table" then config.MobileLODs else config.LODs
+		for i = 1, #(lods or {}) do
+			local spec = lods[i]
+			out[#out + 1] = {
+				name = tostring(spec.name or ("Ring" .. i)),
+				cells = finiteNumber(spec.cells, 28),
+				size = finiteNumber(spec.size, 2000),
+				holeCells = finiteNumber(spec.holeCells, 0),
+				filterWavelength = finiteNumber(spec.filterWavelength, 0),
+				minSamples = defaultMin,
+				fullSamples = defaultFull,
+				cadenceHz = 60,
+				visible = true,
+			}
+		end
+	end
+	return out
+end
+
+--- Geometry anti-aliasing weight for one wave component on a ring/filter band.
+-- Applies the hard minimum wavelength floor first, then the shared
+-- OceanVisualSampling.geometryWeight fade (4..6 samples by default).
+function OceanRenderer.visualFilterWeight(component, ringCfg)
+	if type(component) ~= "table" or type(ringCfg) ~= "table" then
+		return 0
+	end
+	local wavelength = finiteNumber(component.wavelength or component.Wavelength, 0)
+	local amplitude = finiteNumber(component.amplitude or component.BaseAmplitude or 1, 0)
+	if wavelength <= 0 or math.abs(amplitude) <= 1.0e-6 then
+		return 0
+	end
+	local hard = finiteNumber(ringCfg.filterWavelength or ringCfg.hardFilterWavelength, 0)
+	if hard > 0 and wavelength < hard then
+		return 0
+	end
+	if ringCfg.useGeometryWeight == false then
+		return 1
+	end
+	local spacing = finiteNumber(ringCfg.spacing, 0)
+	if spacing <= 0 then
+		local cells = finiteNumber(ringCfg.cells, 0)
+		local size = finiteNumber(ringCfg.size, 0)
+		if cells > 0 and size > 0 then
+			spacing = size / cells
+		end
+	end
+	if spacing <= 0 then
+		return 1
+	end
+	local minS = finiteNumber(ringCfg.minSamples, 4.0)
+	local fullS = finiteNumber(ringCfg.fullSamples, 6.0)
+	if VisualSampling ~= nil and type(VisualSampling.geometryWeight) == "function" then
+		return VisualSampling.geometryWeight(wavelength, spacing, minS, fullS)
+	end
+	local samples = wavelength / math.max(spacing, 1e-3)
+	local span = math.max(fullS - minS, 1e-3)
+	return smooth01Local((samples - minS) / span)
+end
+
+--- Evaluate a visual ring's filtered component diagnostics against a wave list.
+function OceanRenderer.evaluateVisualRing(waves, ringCfg)
+	ringCfg = if type(ringCfg) == "table" then ringCfg else {}
+	local cells = finiteNumber(ringCfg.cells, 0)
+	local size = finiteNumber(ringCfg.size, 0)
+	local spacing = finiteNumber(ringCfg.spacing, if cells > 0 and size > 0 then size / cells else 0)
+	local total, effective, waveCount = 0, 0, 0
+	local weightSum, maxWeight, keptEnergy, totalEnergy = 0.0, 0.0, 0.0, 0.0
+	local filteredWavelength = nil
+	local minIncludedWavelength = nil
+	local list = if type(waves) == "table" then waves else {}
+	for i = 1, #list do
+		local w = list[i]
+		total += 1
+		local amp = finiteNumber(w.amplitude, 0)
+		local weight = OceanRenderer.visualFilterWeight(w, {
+			filterWavelength = ringCfg.filterWavelength,
+			useGeometryWeight = ringCfg.useGeometryWeight,
+			spacing = spacing,
+			minSamples = ringCfg.minSamples,
+			fullSamples = ringCfg.fullSamples,
+		})
+		local energy = amp * amp
+		totalEnergy += energy
+		keptEnergy += energy * weight * weight
+		weightSum += weight
+		if weight > maxWeight then maxWeight = weight end
+		if weight > 0.05 then
+			effective += 1
+			waveCount += 1
+			local wl = finiteNumber(w.wavelength, 0)
+			if wl > 0 and (filteredWavelength == nil or wl < filteredWavelength) then
+				filteredWavelength = wl
+			end
+		end
+		if weight > 0 then
+			local wl = finiteNumber(w.wavelength, 0)
+			if wl > 0 and (minIncludedWavelength == nil or wl < minIncludedWavelength) then
+				minIncludedWavelength = wl
+			end
+		end
+	end
+	return {
+		name = tostring(ringCfg.name or "OceanRing"),
+		cells = cells,
+		size = size,
+		spacing = spacing,
+		minSamples = finiteNumber(ringCfg.minSamples, 4),
+		fullSamples = finiteNumber(ringCfg.fullSamples, 6),
+		filterWavelength = finiteNumber(ringCfg.filterWavelength, 0),
+		filterMinWavelength = filteredWavelength or 0,
+		minIncludedWavelength = minIncludedWavelength or 0,
+		cadenceHz = finiteNumber(ringCfg.cadenceHz, 60),
+		visible = ringCfg.visible == true,
+		totalComponents = total,
+		effectiveComponents = effective,
+		waveCount = waveCount,
+		maxWeight = maxWeight,
+		meanWeight = if total > 0 then weightSum / total else 0,
+		energyFraction = if totalEnergy > 1.0e-12 then keptEnergy / totalEnergy else 0,
+	}
+end
+
+--- Describe the near/mid/far visual ring plan, optionally evaluating active waves.
+function OceanRenderer.describeVisualRings(config, mobile, waves)
+	local specs = OceanRenderer.visualRingSpecs(config, mobile)
+	local out = {}
+	for i = 1, #specs do
+		out[i] = OceanRenderer.evaluateVisualRing(waves, specs[i])
+		out[i].cadenceHz = specs[i].cadenceHz
+		out[i].visible = specs[i].visible
+	end
+	return out
+end
+
+--- Physical Schlick Fresnel with a bounded art-directed strength/height blend.
+-- physicalBlend 0 keeps the legacy cubic grazing highlight, 1 uses Schlick.
+function OceanRenderer.fresnelReflectionScalar(cosTheta, strength, heightNorm, physicalBlend)
+	local c = math.clamp(finiteNumber(cosTheta, 0), 0, 1)
+	local s = math.clamp(finiteNumber(strength, 0.1), 0, 2)
+	local hn = math.clamp(finiteNumber(heightNorm, 0.5), 0, 1)
+	local physical = if OceanOptics ~= nil and type(OceanOptics.fresnelSchlick) == "function"
+		then OceanOptics.fresnelSchlick(c)
+		else fallbackFresnel(c)
+	local legacy = (1 - c) ^ 3
+	local blend = math.clamp(finiteNumber(physicalBlend, 1.0), 0, 1)
+	local curve = legacy + (physical - legacy) * blend
+	return math.clamp(curve * s * (0.45 + 0.55 * hn), 0, 1)
+end
+
+--- Roughness-controlled glitter weight (scalar hot-path form, no allocations).
+function OceanRenderer.glitterWeightScalar(nx, ny, nz, vx, vy, vz, lx, ly, lz, roughness, intensity)
+	return fallbackGlitterScalar(nx, ny, nz, vx, vy, vz, lx, ly, lz, roughness, intensity)
+end
+
+--- Vector wrapper for tests/tools: returns bounded specular glitter [0, cap].
+-- Uses the shared OceanOpticsMath.glitterWeight when available.
+function OceanRenderer.glitterResponse(normal, viewDir, lightDir, roughness, intensity, strength, cap)
+	if typeof(normal) ~= "Vector3" or typeof(viewDir) ~= "Vector3" or typeof(lightDir) ~= "Vector3" then
+		return 0
+	end
+	local w
+	if OceanOptics ~= nil and type(OceanOptics.glitterWeight) == "function" then
+		local ok, value = pcall(OceanOptics.glitterWeight, normal, viewDir, lightDir, roughness, intensity)
+		if ok and type(value) == "number" and value == value then
+			w = math.clamp(value, 0, 1)
+		end
+	end
+	if w == nil then
+		w = OceanRenderer.glitterWeightScalar(
+			normal.X, normal.Y, normal.Z,
+			viewDir.X, viewDir.Y, viewDir.Z,
+			lightDir.X, lightDir.Y, lightDir.Z,
+			roughness, intensity
+		)
+	end
+	local s = math.clamp(finiteNumber(strength, 0.16), 0, 1)
+	local c = math.clamp(finiteNumber(cap, 0.2), 0, 1)
+	return math.clamp(w * s, 0, c)
+end
+
+--- Lightning reflection pulse envelope: immediate attack, exponential tail.
+function OceanRenderer.lightningPulse(previous, flash, dt, decaySeconds)
+	local prev = math.max(finiteNumber(previous, 0), 0)
+	local cur = math.clamp(finiteNumber(flash, 0), 0, 1.25)
+	if cur >= prev then
+		return cur
+	end
+	local step = finiteNumber(dt, 0)
+	if step <= 0 then
+		return prev
+	end
+	local decay = math.max(finiteNumber(decaySeconds, 0.38), 0.01)
+	return prev * math.exp(-step / decay)
+end
+
+--- Bounded local illumination lane around a lightning event direction.
+-- The strike is approximated near cam + dir * range; returns 0..1 falloff.
+function OceanRenderer.lightningLocalGain(wx, wz, camX, camZ, dirX, dirZ, range, sigma)
+	wx = finiteNumber(wx, 0)
+	wz = finiteNumber(wz, 0)
+	camX = finiteNumber(camX, 0)
+	camZ = finiteNumber(camZ, 0)
+	dirX = finiteNumber(dirX, 0)
+	dirZ = finiteNumber(dirZ, 0)
+	local mag = math.sqrt(dirX * dirX + dirZ * dirZ)
+	if mag <= 1e-6 then
+		return 0
+	end
+	local dx, dz = dirX / mag, dirZ / mag
+	local r = math.clamp(finiteNumber(range, 420), 20, 2000)
+	local s = math.clamp(finiteNumber(sigma, r * 0.45), 10, 2000)
+	local cx, cz = camX + dx * r, camZ + dz * r
+	local ox, oz = wx - cx, wz - cz
+	local d2 = ox * ox + oz * oz
+	return math.exp(-d2 / (s * s))
+end
+
+--- Normalize authoritative ocean identity inputs into a canonical local record.
+function OceanRenderer.normalizeWaveIdentity(ocean, defaults)
+	local base = if type(defaults) == "table" then defaults else {}
+	local src = if type(ocean) == "table" then ocean else {}
+	local function num(keys, fallback)
+		for i = 1, #keys do
+			local v = src[keys[i]]
+			if type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge then
+				return v
+			end
+		end
+		return finiteNumber(fallback, 0)
+	end
+	local seed = math.floor(num({ "Seed", "seed" }, base.Seed or base.seed or 74021))
+	local epoch = num({ "Epoch", "epoch", "ReferenceTime", "referenceTime" }, base.Epoch or base.epoch or 0)
+	if epoch < 0 then
+		epoch = 0
+	end
+	local preset = base.Preset or base.preset or "stormy"
+	for _, key in ipairs({ "Preset", "preset", "PresetName", "presetName", "StormOceanPresetName" }) do
+		local v = src[key]
+		if type(v) == "string" and v ~= "" then
+			preset = v
+			break
+		end
+	end
+	local presetRevision = math.max(0, math.floor(num({ "PresetRevision", "presetRevision" }, base.PresetRevision or base.presetRevision or 0)))
+	local configVersion = math.max(1, math.floor(num({ "ConfigVersion", "configVersion" }, base.ConfigVersion or base.configVersion or 1)))
+	local h = 2166136261.0
+	local function mix(v)
+		local n = math.floor(math.abs(finiteNumber(v, 0)) * 10000 + 0.5) % 4294967296.0
+		h = (h * 16777619.0 + n) % 4294967296.0
+	end
+	mix(seed)
+	mix(epoch)
+	mix(presetRevision)
+	mix(configVersion)
+	for i = 1, #preset do
+		h = (h * 16777619.0 + string.byte(preset, i)) % 4294967296.0
+	end
+	return {
+		Seed = seed,
+		Epoch = epoch,
+		Preset = preset,
+		PresetRevision = presetRevision,
+		ConfigVersion = configVersion,
+		IdentityHash = string.format("%08x", math.floor(h) % 4294967296),
+	}
 end
 
 -- Capped time-based cadence accumulator.  `accum` counts fractional intervals
@@ -706,16 +1096,22 @@ local function sliceArray(src, a, b)
 	return out
 end
 
-local function prepareWaveArrays(OceanWaves, lod, waveSet, filterWavelength)
+local function prepareWaveArrays(OceanWaves, lod, waveSet, filterWavelength, filterCfg)
 	local list = OceanWaves.listWaves(waveSet)
 	local kdx, kdz, amp, hdx, hdz = {}, {}, {}, {}, {}
 	local omegaScaled, phase = {}, {}
+	local weights = table.create(#list, 1)
 	local count = 0
 	local totalA = 0
 	local packetTotalA = 0
 	local cfg = waveSet.config
 	local timeScale = cfg.timeScale
 	local waveFilter = if filterWavelength ~= nil then filterWavelength else (cfg.FilterWavelength or 0)
+	local useFilter = filterCfg ~= nil and filterCfg.useGeometryWeight ~= false
+	local ringCfg = if filterCfg ~= nil then filterCfg else {
+		filterWavelength = waveFilter,
+		useGeometryWeight = false,
+	}
 
 	local pk = {
 		count = 0,
@@ -724,18 +1120,24 @@ local function prepareWaveArrays(OceanWaves, lod, waveSet, filterWavelength)
 		kdx = {}, kdz = {}, omegaScaled = {}, phase = {},
 		s0 = {}, u0 = {}, cg = {}, invSA = {}, invSC = {},
 		wrap = {}, tRefScaled = {}, constS = {}, constU = {},
+		md = {}, mr = {}, mp = {},
 	}
 
 	for i = 1, #list do
 		local w = list[i]
-		local use = w.amplitude > 1.0e-6 and w.steepness > 0
-		if waveFilter > 0 then
-			use = use and w.wavelength >= waveFilter
+		local weight = 1.0
+		if waveFilter > 0 and w.wavelength < waveFilter then
+			weight = 0
 		end
+		if weight > 0 and useFilter then
+			weight = OceanRenderer.visualFilterWeight(w, ringCfg)
+		end
+		weights[i] = weight
+		local use = weight > 1.0e-4 and w.amplitude * weight > 1.0e-6 and w.steepness * weight > 0
 		if use then
 			local k = w.wavenumber
 			local dx, dz = w.directionX, w.directionZ
-			local a, st = w.amplitude, w.steepness
+			local a, st = w.amplitude * weight, w.steepness * weight
 			local horiz = st / k
 			if w.packet ~= nil then
 				local n = pk.count + 1
@@ -754,6 +1156,9 @@ local function prepareWaveArrays(OceanWaves, lod, waveSet, filterWavelength)
 				pk.wrap[n] = math.max(p.wrapLength, 1.0)
 				pk.tRefScaled[n] = (p.referenceTime or 0.0) * timeScale
 				pk.constS[n], pk.constU[n] = 0.0, 0.0
+				pk.md[n] = tonumber(p.modDepth) or 0.0
+				pk.mr[n] = tonumber(p.modRate) or 0.0
+				pk.mp[n] = tonumber(p.modPhase) or 0.0
 				packetTotalA += abs(a)
 			else
 				count += 1
@@ -772,6 +1177,7 @@ local function prepareWaveArrays(OceanWaves, lod, waveSet, filterWavelength)
 	lod.waves = waveSet
 	lod.waveCount = count
 	lod.pk = pk
+	lod.componentWeights = weights
 	lod.kdx, lod.kdz, lod.amp, lod.hdx, lod.hdz = kdx, kdz, amp, hdx, hdz
 	lod.omegaScaled, lod.phase = omegaScaled, phase
 	lod.originPhase = table.create(count, 0)
@@ -827,6 +1233,41 @@ function OceanRenderer.new(OceanWaves, config, options)
 	self.Config = config
 	self.StormWaveSet = options.stormWaveSet or require(script.Parent:WaitForChild("StormWaveSet"))
 	self.PresetName = config.WavePreset or "stormy"
+	self.Reflections = if type(config.Reflections) == "table" then config.Reflections else {}
+	self.VisualRingsCfg = if type(config.VisualRings) == "table" then config.VisualRings else {}
+	self.VisualRingPlan = OceanRenderer.visualRingSpecs(config, options.mobile == true)
+	self.RingDiagnostics = {}
+	self._lightningPulse = 0
+	self._lightningBoltDirX = 0
+	self._lightningBoltDirZ = -1
+	self._identityAccum = 0
+	self._applyingIdentity = false
+	-- Canonical local wave identity.  Prefer replicated snapshot attributes from
+	-- the server OceanStateProvider; fall back to config/current preset.
+	local initialIdentity = OceanRenderer.normalizeWaveIdentity(nil, {
+		Seed = config.Seed or 74021,
+		Epoch = Workspace:GetServerTimeNow(),
+		Preset = self.PresetName,
+		PresetRevision = 0,
+		ConfigVersion = 1,
+	})
+	local attrIdentity = {}
+	if Workspace ~= nil and type(Workspace.GetAttribute) == "function" then
+		local okAttrs = pcall(function()
+			attrIdentity = {
+				Seed = Workspace:GetAttribute("OceanWaveSeed"),
+				Epoch = Workspace:GetAttribute("OceanWaveEpoch"),
+				Preset = Workspace:GetAttribute("StormOceanPresetName"),
+				PresetRevision = Workspace:GetAttribute("OceanPresetRevision"),
+				ConfigVersion = Workspace:GetAttribute("OceanConfigVersion"),
+			}
+		end)
+		if okAttrs then
+			initialIdentity = OceanRenderer.normalizeWaveIdentity(attrIdentity, initialIdentity)
+		end
+	end
+	self.WaveIdentity = initialIdentity
+	self.PresetName = initialIdentity.Preset
 	local presetCfg = config.PresetOverrides and config.PresetOverrides[self.PresetName]
 	self.PresetMaxFoam = (presetCfg and presetCfg.maxFoamOpacity) or config.MaxFoamOpacity
 	self.Folder = nil
@@ -887,6 +1328,8 @@ function OceanRenderer.new(OceanWaves, config, options)
 	-- Renderer owns a shallow copy so look profile UV settings never mutate
 	-- the shared StormOceanConfig.CausticOverlay baseline.
 	self.CausticCfg = table.clone(config.CausticOverlay or {})
+	self.CausticLines = table.clone(config.CausticLines or {})
+	self._causticLineUpdateClock = -math.huge
 	self.SeaStateController = resolveSeaStateController(config, options)
 	self.StateFoam = 1.0
 	self.StateBreakThreshold = 0.74
@@ -1640,6 +2083,7 @@ function OceanRenderer:setLook(lookId)
 	end
 	self:_refreshUVBasis()
 	self:_resolveLookTemplate(canonicalId)
+	self:_applyCausticLook()
 	if self._lookTemplateFallback then
 		warn(string.format("[StormOceanRenderer] look template %s missing; keeping %s appearance fallback", tostring(canonicalId), tostring(self._lookTemplateApplied)))
 	end
@@ -1653,6 +2097,240 @@ function OceanRenderer:setLook(lookId)
 	self:_refreshPaletteLUTs()
 	self:_publishVisualState()
 	self:_forceShadeRefresh()
+	return true
+end
+
+function OceanRenderer:_waveCreateOpts()
+	local identity = self.WaveIdentity or {}
+	return {
+		seed = identity.Seed or self.Config.Seed or 74021,
+		referenceTime = identity.Epoch or 0,
+		presetRevision = identity.PresetRevision or 0,
+		configVersion = identity.ConfigVersion or 1,
+	}
+end
+
+function OceanRenderer:getWaveIdentity()
+	local identity = self.WaveIdentity or OceanRenderer.normalizeWaveIdentity(nil, {
+		Seed = self.Config.Seed or 74021,
+		Epoch = 0,
+		Preset = self.PresetName,
+	})
+	return {
+		Seed = identity.Seed,
+		Epoch = identity.Epoch,
+		Preset = identity.Preset or self.PresetName,
+		PresetRevision = identity.PresetRevision,
+		ConfigVersion = identity.ConfigVersion,
+		IdentityHash = identity.IdentityHash,
+	}
+end
+
+function OceanRenderer:_publishWaveIdentity()
+	if self.WaveIdentity == nil then
+		return
+	end
+	local identity = self.WaveIdentity
+	local ws = if self.LODs[1] ~= nil then self.LODs[1].waves else nil
+	local bankHash = if ws ~= nil and type(ws.debugHashString) == "string" then ws.debugHashString else ""
+	local values = {
+		OceanWaveSeed = identity.Seed,
+		OceanWaveEpoch = identity.Epoch,
+		OceanWavePreset = identity.Preset,
+		OceanWavePresetRevision = identity.PresetRevision,
+		OceanWaveConfigVersion = identity.ConfigVersion,
+		OceanWaveIdentityHash = identity.IdentityHash,
+		OceanWaveDebugHash = bankHash,
+	}
+	local targets = { self.Folder, Workspace:FindFirstChild("PoolDebug") }
+	for i = 1, #targets do
+		local inst = targets[i]
+		if inst ~= nil then
+			for key, value in pairs(values) do
+				pcall(function()
+					inst:SetAttribute(key, value)
+				end)
+			end
+		end
+	end
+end
+
+function OceanRenderer:_filterConfigForSpec(spec, spacing)
+	local ring = nil
+	local ringPlan = self.VisualRingPlan or {}
+	for i = 1, #ringPlan do
+		if ringPlan[i].name == spec.name then
+			ring = ringPlan[i]
+			break
+		end
+	end
+	local enabled = self.VisualRingsCfg == nil or self.VisualRingsCfg.Enabled ~= false
+	local hard = if enabled and ring ~= nil and (ring.filterWavelength or 0) > 0
+		then ring.filterWavelength
+		else (spec.filterWavelength or self.Config.FilterWavelength or 0)
+	if not enabled then
+		hard = spec.filterWavelength or self.Config.FilterWavelength or 0
+	end
+	return {
+		name = spec.name,
+		ringName = spec.name,
+		cells = spec.cells,
+		size = spec.size,
+		spacing = spacing,
+		filterWavelength = hard,
+		hardFilterWavelength = hard,
+		minSamples = if ring ~= nil then ring.minSamples else (self.VisualRingsCfg.MinSamples or 4),
+		fullSamples = if ring ~= nil then ring.fullSamples else (self.VisualRingsCfg.FullSamples or 6),
+		useGeometryWeight = enabled,
+	}
+end
+
+function OceanRenderer:_refreshRingDiagnostics(lod)
+	local waves = if lod ~= nil then lod.waves else nil
+	if waves == nil or type(waves._waves) ~= "table" then
+		self.RingDiagnostics = {}
+		return
+	end
+	local mobile = self.Mobile == true
+	local plan = OceanRenderer.visualRingSpecs(self.Config, mobile)
+	local nearLod = lod or self.LODs[1]
+	for i = 1, #plan do
+		local ring = plan[i]
+		if nearLod ~= nil and ring.name == nearLod.spec.name then
+			local fc = nearLod.visualFilterCfg
+			ring.cells = nearLod.cells
+			ring.size = nearLod.spec.size
+			ring.spacing = if fc ~= nil then fc.spacing else (nearLod.gridCenterSpacing or 0)
+			ring.filterWavelength = if fc ~= nil then fc.filterWavelength else (nearLod.filterWavelength or 0)
+			ring.visible = true
+			ring.cadenceHz = if nearLod.snapshotHz and nearLod.snapshotHz > 0 then nearLod.snapshotHz else ring.cadenceHz
+		end
+		plan[i] = OceanRenderer.evaluateVisualRing(waves._waves, ring)
+		plan[i].cadenceHz = ring.cadenceHz
+		plan[i].diagnosticCadenceHz = ring.cadenceHz
+		plan[i].visible = ring.visible
+	end
+	self.RingDiagnostics = plan
+end
+
+function OceanRenderer:_pollOceanIdentity(dt)
+	if self._applyingIdentity then
+		return false
+	end
+	self._identityAccum = (self._identityAccum or 0) + (dt or 0)
+	if self._identityAccum < 0.5 then
+		return false
+	end
+	self._identityAccum = 0
+	if Workspace == nil or type(Workspace.GetAttribute) ~= "function" then
+		return false
+	end
+	local ok, attrs = pcall(function()
+		return {
+			Seed = Workspace:GetAttribute("OceanWaveSeed"),
+			Epoch = Workspace:GetAttribute("OceanWaveEpoch"),
+			Preset = Workspace:GetAttribute("StormOceanPresetName"),
+			PresetRevision = Workspace:GetAttribute("OceanPresetRevision"),
+			ConfigVersion = Workspace:GetAttribute("OceanConfigVersion"),
+		}
+	end)
+	if not ok or type(attrs) ~= "table" then
+		return false
+	end
+	if attrs.Seed == nil and attrs.Epoch == nil and attrs.Preset == nil
+		and attrs.PresetRevision == nil and attrs.ConfigVersion == nil then
+		return false
+	end
+	local nextIdentity = OceanRenderer.normalizeWaveIdentity(attrs, self.WaveIdentity)
+	if nextIdentity.IdentityHash == (self.WaveIdentity and self.WaveIdentity.IdentityHash) then
+		return false
+	end
+	return self:applyOceanIdentity(nextIdentity)
+end
+
+--- Rebuild local wave sets from canonical identity inputs (never a client
+-- authority: only reconstructs deterministically from the replicated snapshot).
+function OceanRenderer:applyOceanIdentity(ocean)
+	if type(ocean) ~= "table" then
+		return false
+	end
+	if self._applyingIdentity then
+		return false
+	end
+	local defaults = self.WaveIdentity or {
+		Seed = self.Config.Seed or 74021,
+		Epoch = 0,
+		Preset = self.PresetName,
+		PresetRevision = 0,
+		ConfigVersion = 1,
+	}
+	local nextIdentity = OceanRenderer.normalizeWaveIdentity(ocean, defaults)
+	-- Keep the current preset when the snapshot omits/uses an unknown preset.
+	if type(ocean.Preset or ocean.preset or ocean.PresetName or ocean.presetName) ~= "string" then
+		nextIdentity.Preset = self.PresetName
+	elseif type(self.Config.PresetOverrides) == "table" and self.Config.PresetOverrides[nextIdentity.Preset] == nil then
+		nextIdentity.Preset = self.PresetName
+	end
+	if self.WaveIdentity ~= nil
+		and nextIdentity.Seed == self.WaveIdentity.Seed
+		and nextIdentity.Epoch == self.WaveIdentity.Epoch
+		and nextIdentity.Preset == self.WaveIdentity.Preset
+		and nextIdentity.PresetRevision == self.WaveIdentity.PresetRevision
+		and nextIdentity.ConfigVersion == self.WaveIdentity.ConfigVersion then
+		return false
+	end
+	self._applyingIdentity = true
+	local ok, err = pcall(function()
+		self.WaveIdentity = nextIdentity
+		self.PresetName = nextIdentity.Preset
+		local presetCfg = self.Config.PresetOverrides and self.Config.PresetOverrides[self.PresetName]
+		self.PresetMaxFoam = (presetCfg and presetCfg.maxFoamOpacity) or self.Config.MaxFoamOpacity
+		self.MaxFoamOpacity = self.PresetMaxFoam
+		if self.LookProfile ~= nil then
+			self:_applyLookScalars(self.LookProfile)
+		end
+		if self.Running then
+			local OceanWaves = self.OceanWaves
+			local now = Workspace:GetServerTimeNow()
+			local cam = Workspace.CurrentCamera
+			local camPos = if cam ~= nil then cam.CFrame.Position else Vector3.zero
+			for i = 1, #self.LODs do
+				local lod = self.LODs[i]
+				local waves = self.StormWaveSet.create(OceanWaves, self.Config, self.PresetName, self:_waveCreateOpts())
+				if waves ~= nil then
+					waves._stateSyncLocked = true
+				end
+				local fc = lod.visualFilterCfg or self:_filterConfigForSpec(lod.spec, lod.gridCenterSpacing or lod.cellSize)
+				prepareWaveArrays(OceanWaves, lod, waves, fc.filterWavelength, fc)
+				lod.stateVersion = -1
+				lod.visualFilterCfg = fc
+				lod.filterWavelength = fc.filterWavelength
+				self:_syncSeaState(lod, now, true)
+				local foam = lod.foam
+				for j = 1, lod.vertCount do
+					foam[j] = 0
+				end
+				self:_refreshStatic(lod)
+				self:_fullSnapshot(lod, now)
+				for si = 1, #lod.shadeSlices do
+					self:_updateShadingSlice(lod, lod.shadeSlices[si], now, camPos)
+				end
+				self:_updateUVAll(lod, now - self.DisplayEpoch)
+				lod.geoFullMs = 0
+				lod.snapshotChunksPerFrame = nil
+				lod.shadeSliceMs = 0
+			end
+			self:_refreshRingDiagnostics(self.LODs[1])
+			self:_publishWaveStats()
+			self:_publishDiagnostics()
+		end
+		self:_publishWaveIdentity()
+	end)
+	self._applyingIdentity = false
+	if not ok then
+		warn(string.format("[StormOceanRenderer] applyOceanIdentity failed: %s", tostring(err)))
+		return false
+	end
 	return true
 end
 
@@ -1947,6 +2625,18 @@ function OceanRenderer:_publishWaveStats()
 			inst:SetAttribute("SeaStateRareStrength", rareStrength)
 			inst:SetAttribute("SeaStateRareBoost", ws.rareBoost or 0)
 			inst:SetAttribute("SeaStateRareNext", rareNext or 0)
+			local identity = self.WaveIdentity or {}
+			inst:SetAttribute("OceanWaveSeed", identity.Seed or 0)
+			inst:SetAttribute("OceanWaveEpoch", identity.Epoch or 0)
+			inst:SetAttribute("OceanWavePreset", identity.Preset or self.PresetName)
+			inst:SetAttribute("OceanWavePresetRevision", identity.PresetRevision or 0)
+			inst:SetAttribute("OceanWaveConfigVersion", identity.ConfigVersion or 1)
+			inst:SetAttribute("OceanWaveIdentityHash", identity.IdentityHash or "")
+			inst:SetAttribute("OceanWaveDebugHash", if ws.debugHashString ~= nil then ws.debugHashString else "")
+			inst:SetAttribute("OceanRingPlanCount", #(self.RingDiagnostics or {}))
+			inst:SetAttribute("OceanRingCount", #self.LODs)
+			inst:SetAttribute("OceanEffectiveWaves", if near ~= nil then (near.waveCount + near.pk.count) else 0)
+			inst:SetAttribute("OceanFilterMinWavelength", if near ~= nil and near.visualFilterCfg ~= nil then near.visualFilterCfg.filterWavelength or 0 else 0)
 		end
 	end
 	-- Lightweight Workspace attributes for weather/audio hooks (optional).
@@ -1995,7 +2685,10 @@ function OceanRenderer:_syncSeaState(lod, time, force)
 	end
 	if ver ~= lod.stateVersion then
 		lod.stateVersion = ver
-		prepareWaveArrays(self.OceanWaves, lod, ws, lod.spec.filterWavelength)
+		local fc = lod.visualFilterCfg or self:_filterConfigForSpec(lod.spec, lod.gridCenterSpacing or lod.cellSize)
+		lod.visualFilterCfg = fc
+		lod.filterWavelength = fc.filterWavelength
+		prepareWaveArrays(self.OceanWaves, lod, ws, fc.filterWavelength, fc)
 		lod.sourceFoamThreshold = ws.config.foamThreshold or 0.64
 		lod.sourceFoamFalloff = math.max(ws.config.foamFalloff or 0.28, 1.0e-4)
 		lod.spectrumHs = ws.spectrumHs or 0
@@ -2003,6 +2696,9 @@ function OceanRenderer:_syncSeaState(lod, time, force)
 		self.StateBreakThreshold = ws.breakThreshold or 0.74
 		self.StateSteepness = ws.steepnessSum or 0
 		self._stateDirty = true
+		if lod == self.LODs[1] then
+			self:_refreshRingDiagnostics(lod)
+		end
 		return true
 	end
 	return false
@@ -2316,6 +3012,16 @@ function OceanRenderer:_publishDiagnostics()
 		CaveMaskVersion = stats.caveMaskVersion,
 		ActiveStageProfile = stats.activeStageProfile,
 		OceanLookActive = stats.activeLookId,
+		OceanRingCount = stats.oceanRingCount,
+		OceanRingPlanCount = stats.oceanRingPlanCount,
+		OceanEffectiveWaves = stats.oceanEffectiveWaves,
+		OceanFilterMinWavelength = stats.oceanFilterMinWavelength,
+		OceanRingVisibility = stats.oceanRingVisibility,
+		OceanRingCadenceHz = stats.oceanRingCadenceHz,
+		OceanRingSummary = stats.oceanRingSummary,
+		OceanWaveIdentityHash = stats.oceanWaveIdentityHash,
+		OceanWaveDebugHash = stats.oceanWaveDebugHash,
+		OceanLightningPulse = stats.oceanLightningPulse,
 	}
 	local targets = { poolDebug, self.Folder }
 	for i = 1, #targets do
@@ -2359,7 +3065,7 @@ function OceanRenderer:_buildLOD(spec, folder)
 	local row = cells + 1
 	local vertCount = row * row
 
-	local waves = self.StormWaveSet.create(OceanWaves, Config, self.PresetName)
+	local waves = self.StormWaveSet.create(OceanWaves, Config, self.PresetName, self:_waveCreateOpts())
 	if waves ~= nil then
 		waves._stateSyncLocked = true
 	end
@@ -2588,7 +3294,11 @@ function OceanRenderer:_buildLOD(spec, folder)
 		frameMs = 0,
 		lastFrameMs = 0,
 	}
-	prepareWaveArrays(OceanWaves, lod, waves, spec.filterWavelength)
+	local filterCfg = self:_filterConfigForSpec(spec, gridCenterSpacing)
+	lod.visualFilterCfg = filterCfg
+	lod.filterWavelength = filterCfg.filterWavelength
+	prepareWaveArrays(OceanWaves, lod, waves, filterCfg.filterWavelength, filterCfg)
+	self:_refreshRingDiagnostics(lod)
 	rebuildWaveArrayLayout(lod)
 	self:_refreshRegionBlend(lod)
 
@@ -2694,6 +3404,56 @@ function OceanRenderer:_buildLOD(spec, folder)
 	lod.meshPart = meshPart
 	if spec.name == "OceanNear" then
 		self:_applyLookTemplateToLOD(lod, self._lookTemplateInstance)
+		-- Caustic look overlay: wave-following title-menu caustic line textures on
+		-- the UV-equipped Near mesh. Hidden (Transparency=1) for all other looks.
+		local causticCfg = self.CausticLines or {}
+		if causticCfg.Enabled ~= false then
+			local layers = {}
+			local function addCausticLayer(name, assetId, color, transparency, speedU, speedV)
+				if type(assetId) ~= "string" or assetId == "" then
+					return
+				end
+				local tex = Instance.new("Texture")
+				tex.Name = name
+				tex.Face = Enum.NormalId.Top
+				tex.Texture = assetId
+				tex.StudsPerTileU = tonumber(causticCfg.TileStuds) or 44
+				tex.StudsPerTileV = tonumber(causticCfg.TileStuds) or 44
+				tex.OffsetStudsU = 0
+				tex.OffsetStudsV = 0
+				tex.Color3 = color or Color3.fromRGB(205, 222, 232)
+				tex.Transparency = 1
+				tex.Parent = meshPart
+				layers[#layers + 1] = {
+					texture = tex,
+					spec = {
+						Color = color,
+						Transparency = transparency,
+						ScrollSpeedU = speedU,
+						ScrollSpeedV = speedV,
+					},
+				}
+			end
+			addCausticLayer(
+				"CausticLines",
+				causticCfg.PrimaryTextureAsset or "rbxassetid://121388592486030",
+				causticCfg.Color,
+				causticCfg.Transparency,
+				causticCfg.ScrollSpeedU,
+				causticCfg.ScrollSpeedV
+			)
+			if causticCfg.SecondaryEnabled ~= false then
+				addCausticLayer(
+					"CausticLinesB",
+					causticCfg.SecondaryTextureAsset or "rbxassetid://100144539724164",
+					causticCfg.SecondaryColor,
+					causticCfg.SecondaryTransparency,
+					causticCfg.SecondaryScrollSpeedU,
+					causticCfg.SecondaryScrollSpeedV
+				)
+			end
+			lod.causticLayers = layers
+		end
 	end
 
 	-- Geometry chunks: contiguous vertex ranges evaluated spread over frames.
@@ -2849,6 +3609,7 @@ function OceanRenderer:_evalGeometryChunk(lod, chunk)
 		local cS, cU = pk.constS[i], pk.constU[i]
 		local kx_i, kz_i, oph = pk.kdx[i], pk.kdz[i], (pk.phase[i] - pk.omegaScaled[i] * lod.snapshotTime + pk.kdx[i] * lod.originX + pk.kdz[i] * lod.originZ)
 		local a_i, hx_i, hz_i = pk.amp[i], pk.hdx[i], pk.hdz[i]
+		local md, mr, mp = pk.md[i] or 0, pk.mr[i] or 0, pk.mp[i] or 0
 		for j = startJ, stopJ do
 			local lx, lz = baseX[j], baseZ[j]
 			local s = dirX * lx + dirZ * lz + cS
@@ -2861,6 +3622,9 @@ function OceanRenderer:_evalGeometryChunk(lod, chunk)
 			local d2 = a * a + b * b
 			if d2 < 8.5 then
 				local e = exp(-d2)
+				if md ~= 0 and mr ~= 0 then
+					e *= 1.0 + md * sin(mr * sRel + mp)
+				end
 				local th = kx_i * lx + kz_i * lz + oph
 				local cs = cos(th)
 				stageDX[j] += hx_i * e * cs
@@ -3016,6 +3780,62 @@ end
 -- ---------------------------------------------------------------------------
 -- Shading slice update (vertex colours) + full-table UV scroll pass
 -- ---------------------------------------------------------------------------
+function OceanRenderer:_applyCausticLook()
+	local active = self.ActiveLookId == "Caustic"
+	local cfg = self.CausticLines or {}
+	for _, lod in ipairs(self.LODs or {}) do
+		local layers = lod.causticLayers
+		if layers ~= nil then
+			for i = 1, #layers do
+				local layer = layers[i]
+				local tex = layer.texture
+				if tex ~= nil and tex.Parent ~= nil then
+					local spec = layer.spec
+					pcall(function()
+						tex.Transparency = if active then (tonumber(spec.Transparency) or 0.26) else 1
+						tex.Color3 = spec.Color or Color3.fromRGB(205, 222, 232)
+						tex.StudsPerTileU = cfg.TileStuds or 44
+						tex.StudsPerTileV = cfg.TileStuds or 44
+					end)
+				end
+			end
+		end
+	end
+end
+
+function OceanRenderer:_updateCausticLines(lod, animT)
+	if self.ActiveLookId ~= "Caustic" then
+		return
+	end
+	local layers = lod.causticLayers
+	if layers == nil then
+		return
+	end
+	local cfg = self.CausticLines or {}
+	local hz = math.max(1, tonumber(cfg.UpdateHz) or 12)
+	local now = os.clock()
+	if now - (self._causticLineUpdateClock or -math.huge) < 1 / hz then
+		return
+	end
+	self._causticLineUpdateClock = now
+	local tile = math.max(1, tonumber(cfg.TileStuds) or 44)
+	for i = 1, #layers do
+		local layer = layers[i]
+		local tex = layer.texture
+		if tex ~= nil and tex.Parent ~= nil then
+			local spec = layer.spec
+			local u = (animT * (tonumber(spec.ScrollSpeedU) or 0.045)) % tile
+			local v = (animT * (tonumber(spec.ScrollSpeedV) or -0.028)) % tile
+			if u < 0 then u += tile end
+			if v < 0 then v += tile end
+			pcall(function()
+				tex.OffsetStudsU = u
+				tex.OffsetStudsV = v
+			end)
+		end
+	end
+end
+
 function OceanRenderer:_updateUVAll(lod, animT)
 	if lod.uvIds == nil or lod.baseU == nil or lod.baseV == nil then
 		return
@@ -3032,6 +3852,7 @@ function OceanRenderer:_updateUVAll(lod, animT)
 		uvs[j] = Vector2.new(baseU[j] + scrollU, baseV[j] + scrollV)
 	end
 	lod.mesh:BatchSetValues(lod.uvIds, uvs)
+	self:_updateCausticLines(lod, animT)
 end
 
 function OceanRenderer:_updateShadingSlice(lod, slice, time, camPos, targetColors, targetOffset)
@@ -3071,14 +3892,31 @@ function OceanRenderer:_updateShadingSlice(lod, slice, time, camPos, targetColor
 	local animT = time - self.DisplayEpoch
 	local debugFoam = self.DebugFoam
 
-	local flash = 0
+	-- Reflection response controls (physical Fresnel + roughness glitter +
+	-- local lightning pulse).  Weather/lighting owners remain the sole source
+	-- of global lighting values; these only modulate water vertex shading.
+	local reflections = self.Reflections or {}
+	local reflectionsEnabled = reflections.Enabled ~= false
+	local fresnelPhysicalBlend = reflections.FresnelPhysicalBlend or 1.0
+	local glitterStrength = math.clamp(tonumber(reflections.GlitterStrength) or 0.16, 0, 1)
+	local glitterBaseRoughness = tonumber(reflections.GlitterBaseRoughness) or 0.42
+	local glitterRoughnessState = tonumber(reflections.GlitterRoughnessState) or 0.18
+	local glitterCap = math.clamp(tonumber(reflections.GlitterCap) or 0.20, 0, 1)
+	local stateFoam = self.StateFoam or 1.0
+	local lightningPulseValue = self._lightningPulse or 0
+	local boltDirX = self._lightningBoltDirX or 0
+	local boltDirZ = self._lightningBoltDirZ or -1
+	local lightningRange = tonumber(reflections.LightningRange) or 420
+	local lightningSigma = tonumber(reflections.LightningSigma) or 190
+	local lightningLocalBoost = tonumber(reflections.LightningLocalBoost) or 0.55
+	local lightningLaneBoost = tonumber(reflections.LightningLaneBoost) or 0.25
+	local cloudBlend = tonumber(reflections.LightningCloudLocalBlend) or 0.10
+
 	local rawBolt = Workspace:GetAttribute("StormLightningFlash")
 	local rawSheet = Workspace:GetAttribute("StormSheetFlash")
-	local rawBeam = Workspace:GetAttribute("StormLightningBoltFlash")
-	if type(rawBolt) == "number" then flash += rawBolt end
-	if type(rawSheet) == "number" then flash += rawSheet * 0.55 end
-	if type(rawBeam) == "number" then flash += rawBeam * 0.35 end
-	flash = math.clamp(flash, 0, 1.25)
+	local cloudFlash = (type(rawBolt) == "number" and rawBolt or 0)
+		+ (type(rawSheet) == "number" and rawSheet or 0) * 0.55
+	cloudFlash = math.clamp(cloudFlash, 0, 1.25)
 	local flashColor = Color3.fromRGB(196, 218, 240)
 	local hazeStart = self.HorizonHazeStart
 	local hazeInvSpan = 1.0 / math.max(1.0, (self.HorizonHazeEnd - hazeStart))
@@ -3121,23 +3959,41 @@ function OceanRenderer:_updateShadingSlice(lod, slice, time, camPos, targetColor
 		if vlen > 1e-4 then
 			vx, vy, vz = vx / vlen, vy / vlen, vz / vlen
 			local ndv = clamp01(nux * vx + nuy * vy + nuz * vz)
-			local fres = ((1 - ndv) ^ 3) * fresnelStrength * (0.45 + 0.55 * hn)
+			local fres = OceanRenderer.fresnelReflectionScalar(ndv, fresnelStrength, hn, fresnelPhysicalBlend)
 			if fres > 0.002 then
 				color = color:Lerp(fresnelColor, clamp01(fres))
 			end
 
 			-- Restrained Blinn-style wet highlight driven by config SpecPower/
-			-- SpecStrength/SpecThreshold. DebugSpecular=false isolates it for A/B.
+			-- SpecStrength/SpecThreshold plus roughness-controlled physical
+			-- glitter. DebugSpecular=false isolates the look highlight for A/B.
 			local hx, hy, hz = vx + kx, vy + ky, vz + kz
 			local hLen = sqrt(hx * hx + hy * hy + hz * hz)
-			if self.DebugSpecular ~= false and hLen > 1e-4 then
+			if hLen > 1e-4 then
 				hx, hy, hz = hx / hLen, hy / hLen, hz / hLen
 				local ndh = nux * hx + nuy * hy + nuz * hz
-				if ndh > specThreshold then
+				if self.DebugSpecular ~= false and ndh > specThreshold then
 					local spec = math.max(0, (ndh - specThreshold) * specDenom)
 					spec = (spec ^ specPower) * specStrength
 					if spec > 0.001 then
 						color = color:Lerp(specularColor, math.min(spec, specCap))
+					end
+				end
+				if reflectionsEnabled and glitterStrength > 0 then
+					local roughness = math.clamp(
+						glitterBaseRoughness + (stateFoam - 1.0) * glitterRoughnessState + (1.0 - hn) * 0.22,
+						0.06,
+						1.0
+					)
+					local g = OceanRenderer.glitterWeightScalar(
+						nux, nuy, nuz,
+						vx, vy, vz,
+						kx, ky, kz,
+						roughness,
+						1.0
+					) * glitterStrength
+					if g > 0.002 then
+						color = color:Lerp(specularColor, math.min(g, glitterCap))
 					end
 				end
 			end
@@ -3157,10 +4013,23 @@ function OceanRenderer:_updateShadingSlice(lod, slice, time, camPos, targetColor
 				end
 			end
 		end
-		if flash > 0.02 then
-			local fl = flash * (0.26 + 0.16 * hn)
-			if fl > 0.6 then fl = 0.6 end
-			color = color:Lerp(flashColor, fl)
+		if cloudFlash > 0.02 or lightningPulseValue > 0.02 then
+			local lift = cloudFlash * cloudBlend * (0.22 + 0.14 * hn)
+			if lightningPulseValue > 0.02 then
+				local gain = OceanRenderer.lightningLocalGain(
+					wx, wz, camX, camZ,
+					boltDirX, boltDirZ,
+					lightningRange, lightningSigma
+				)
+				if gain > 0.001 then
+					local localLift = lightningPulseValue * gain * lightningLocalBoost * (0.30 + 0.22 * hn)
+					local laneLift = lightningPulseValue * gain * lightningLaneBoost * (0.5 + 0.5 * hn) * math.max(0, nuy)
+					lift += localLift + laneLift
+				end
+			end
+			if lift > 0.004 then
+				color = color:Lerp(flashColor, clamp01(lift))
+			end
 		end
 		local hdx, hdz = wx - camX, wz - camZ
 		local hDist = sqrt(hdx * hdx + hdz * hdz)
@@ -3246,6 +4115,11 @@ function OceanRenderer:update(dt)
 		lod.simulationSampleTime = time
 		self:_syncSeaState(lod, time, false)
 	end
+	-- Canonical local reconstruction: pick up replicated OceanWave* snapshot
+	-- attributes at a bounded cadence (never a client authority).
+	if self:_pollOceanIdentity(frameDt) then
+		-- applyOceanIdentity refreshed snapshots and colour slices.
+	end
 	if self._stateDirty and os.clock() - (self._lastStatePublish or 0) > 0.35 then
 		self._stateDirty = false
 		self._lastStatePublish = os.clock()
@@ -3270,8 +4144,27 @@ function OceanRenderer:update(dt)
 
 	local rawBolt = Workspace:GetAttribute("StormLightningFlash")
 	local rawSheet = Workspace:GetAttribute("StormSheetFlash")
-	local flashNow = (type(rawBolt) == "number" and rawBolt or 0) + (type(rawSheet) == "number" and rawSheet or 0) * 0.55
-	local flashing = flashNow > 0.02 or self._lastFlash > 0.02
+	local rawBeam = Workspace:GetAttribute("StormLightningBoltFlash")
+	local cloudFlash = (type(rawBolt) == "number" and rawBolt or 0) + (type(rawSheet) == "number" and rawSheet or 0) * 0.55
+	local boltFlash = if type(rawBeam) == "number" then rawBeam else 0
+	local flashNow = cloudFlash + boltFlash
+	-- Lightning reflection pulse: immediate attack, short exponential tail so
+	-- the water glint lingers briefly after the flash without a global tint.
+	self._lightningPulse = OceanRenderer.lightningPulse(
+		self._lightningPulse or 0,
+		boltFlash + cloudFlash * 0.35,
+		frameDt,
+		self.Reflections.LightningPulseDecaySeconds
+	)
+	local boltDir = Workspace:GetAttribute("StormLightningBoltDir")
+	if typeof(boltDir) == "Vector3" then
+		local dm = math.sqrt(boltDir.X * boltDir.X + boltDir.Z * boltDir.Z)
+		if dm > 1e-4 then
+			self._lightningBoltDirX = boltDir.X / dm
+			self._lightningBoltDirZ = boltDir.Z / dm
+		end
+	end
+	local flashing = flashNow > 0.02 or (self._lastFlash or 0) > 0.02 or (self._lightningPulse or 0) > 0.02
 	self._lastFlash = flashNow
 
 	-- Time-based cadence (TargetUvHz=13 / TargetShadeHz=10) with capped
@@ -3442,6 +4335,7 @@ function OceanRenderer:start()
 	for i = 1, #specs do
 		self.LODs[i] = self:_buildLOD(specs[i], folder)
 	end
+	self:_applyCausticLook()
 	local now = Workspace:GetServerTimeNow()
 	local animStart = now - self.DisplayEpoch
 	for i = 1, #self.LODs do
@@ -3454,6 +4348,8 @@ function OceanRenderer:start()
 		self:_updateUVAll(lod, animStart)
 	end
 	self:_publishWaveStats()
+	self:_refreshRingDiagnostics(self.LODs[1])
+	self:_publishWaveIdentity()
 	self:_publishDiagnostics()
 	self.Connections[#self.Connections + 1] = RunService.RenderStepped:Connect(function(dt)
 		self:update(dt)
@@ -3486,28 +4382,59 @@ function OceanRenderer:getPreset()
 	return self.PresetName
 end
 
-function OceanRenderer:setPreset(presetName)
+function OceanRenderer:setPreset(presetName, opts)
 	presetName = presetName or "stormy"
-	if self.PresetName == presetName then
+	local validPreset = self.Config.PresetOverrides == nil or self.Config.PresetOverrides[presetName] ~= nil
+	if not validPreset then
+		return false
+	end
+	local optsTable = if type(opts) == "table" then opts else {}
+	local identity = self.WaveIdentity or OceanRenderer.normalizeWaveIdentity(nil, {
+		Seed = self.Config.Seed or 74021,
+		Epoch = 0,
+		Preset = presetName,
+	})
+	local mergedIdentity = OceanRenderer.normalizeWaveIdentity(optsTable, {
+		Seed = identity.Seed,
+		Epoch = identity.Epoch,
+		Preset = presetName,
+		PresetRevision = identity.PresetRevision,
+		ConfigVersion = identity.ConfigVersion,
+	})
+	mergedIdentity.Preset = presetName
+	if self.PresetName == presetName
+		and self.WaveIdentity ~= nil
+		and mergedIdentity.Seed == self.WaveIdentity.Seed
+		and mergedIdentity.Epoch == self.WaveIdentity.Epoch
+		and mergedIdentity.PresetRevision == self.WaveIdentity.PresetRevision
+		and mergedIdentity.ConfigVersion == self.WaveIdentity.ConfigVersion then
 		return false
 	end
 	self.PresetName = presetName
+	self.WaveIdentity = mergedIdentity
 	local presetCfg = self.Config.PresetOverrides and self.Config.PresetOverrides[presetName]
 	self.PresetMaxFoam = (presetCfg and presetCfg.maxFoamOpacity) or self.Config.MaxFoamOpacity
 	self.MaxFoamOpacity = self.PresetMaxFoam
 	-- Preserve the active look's foam appearance over the new preset baseline.
 	self:_applyLookScalars(self.LookProfile)
 	if not self.Running then
+		self:_publishWaveIdentity()
 		return true
 	end
 	local OceanWaves = self.OceanWaves
-	local waves = self.StormWaveSet.create(OceanWaves, self.Config, presetName)
 	local cam = Workspace.CurrentCamera
 	local camPos = if cam ~= nil then cam.CFrame.Position else Vector3.zero
 	local now = Workspace:GetServerTimeNow()
 	for i = 1, #self.LODs do
 		local lod = self.LODs[i]
-		prepareWaveArrays(OceanWaves, lod, waves, lod.spec.filterWavelength)
+		local fc = lod.visualFilterCfg or self:_filterConfigForSpec(lod.spec, lod.gridCenterSpacing or lod.cellSize)
+		lod.visualFilterCfg = fc
+		lod.filterWavelength = fc.filterWavelength
+		local waves = self.StormWaveSet.create(OceanWaves, self.Config, presetName, self:_waveCreateOpts())
+		if waves ~= nil then
+			waves._stateSyncLocked = true
+		end
+		prepareWaveArrays(OceanWaves, lod, waves, fc.filterWavelength, fc)
 		lod.stateVersion = -1
 		self:_syncSeaState(lod, now, true)
 		local foam = lod.foam
@@ -3524,18 +4451,24 @@ function OceanRenderer:setPreset(presetName)
 		lod.snapshotChunksPerFrame = nil
 		lod.shadeSliceMs = 0
 	end
+	self:_refreshRingDiagnostics(self.LODs[1])
 	self:_publishWaveStats()
+	self:_publishWaveIdentity()
 	return true
 end
 
 function OceanRenderer:verifySampler(samples)
+	-- Visual-ring contract check: compare the filtered fast arrays against an
+	-- independent direct evaluation of the SAME filtered reference weights.
+	-- Physics sampler parity (unfiltered OceanWaves vs server) is checked
+	-- separately; a filtered visual surface is not expected to equal the full
+	-- physical field.
 	samples = samples or 48
 	local lod = self.LODs[1]
 	if lod == nil then
 		return { ok = false }
 	end
 	local OceanWaves = self.OceanWaves
-	local scratch = OceanWaves.newSampleTable()
 	local time = Workspace:GetServerTimeNow()
 	self:_syncSeaState(lod, time, true)
 	local m = lod.waveCount
@@ -3553,6 +4486,50 @@ function OceanRenderer:verifySampler(samples)
 		pkConstS[i] = pk.dx[i] * ox + pk.dz[i] * oz - pk.s0[i] - pk.cg[i] * (tScaled - pk.tRefScaled[i])
 		pkConstU[i] = -pk.dz[i] * ox + pk.dx[i] * oz - pk.u0[i]
 	end
+
+	-- Independent filtered reference arrays from the physical wave list.
+	local refWaves = OceanWaves.listWaves(lod.waves)
+	local weights = lod.componentWeights or {}
+	local rkdx, rkdz, ramp, rhdx, rhdz, romega, rphase = {}, {}, {}, {}, {}, {}, {}
+	local rpk = { count = 0, dx = {}, dz = {}, amp = {}, hdx = {}, hdz = {}, kdx = {}, kdz = {}, omega = {}, phase = {}, s0 = {}, u0 = {}, cg = {}, invSA = {}, invSC = {}, wrap = {}, tRef = {}, md = {}, mr = {}, mp = {} }
+	local rcount = 0
+	for i = 1, #refWaves do
+		local w = refWaves[i]
+		local weight = weights[i] or 1.0
+		local use = weight > 1.0e-4 and w.amplitude * weight > 1.0e-6 and w.steepness * weight > 0
+		if use then
+			local k = w.wavenumber
+			local a, st = w.amplitude * weight, w.steepness * weight
+			local horiz = st / k
+			if w.packet ~= nil then
+				local n = rpk.count + 1
+				local p = w.packet
+				rpk.count = n
+				rpk.dx[n], rpk.dz[n] = w.directionX, w.directionZ
+				rpk.amp[n] = a
+				rpk.hdx[n], rpk.hdz[n] = horiz * w.directionX, horiz * w.directionZ
+				rpk.kdx[n], rpk.kdz[n] = k * w.directionX, k * w.directionZ
+				rpk.omega[n] = w.angularFrequency * lod.timeScale
+				rpk.phase[n] = w.phase + (w.phaseCorrection or 0)
+				rpk.s0[n], rpk.u0[n] = p.s0, p.u0
+				rpk.cg[n] = p.groupSpeed
+				rpk.invSA[n] = 1.0 / math.max(p.sigmaAlong, 1.0)
+				rpk.invSC[n] = 1.0 / math.max(p.sigmaCross, 1.0)
+				rpk.wrap[n] = math.max(p.wrapLength, 1.0)
+				rpk.tRef[n] = (p.referenceTime or 0.0) * lod.timeScale
+				rpk.md[n], rpk.mr[n], rpk.mp[n] = p.modDepth or 0, p.modRate or 0, p.modPhase or 0
+			else
+				rcount += 1
+				rkdx[rcount], rkdz[rcount] = k * w.directionX, k * w.directionZ
+				ramp[rcount] = a
+				rhdx[rcount], rhdz[rcount] = horiz * w.directionX, horiz * w.directionZ
+				romega[rcount] = w.angularFrequency * lod.timeScale
+				rphase[rcount] = w.phase + (w.phaseCorrection or 0)
+					+ k * (w.directionX * ox + w.directionZ * oz)
+			end
+		end
+	end
+
 	local maxPosErr, maxNormalErr, maxJErr, maxFoamErr = 0, 0, 0, 0
 	local state = 1234567
 	local half = lod.half - 2
@@ -3576,11 +4553,69 @@ function OceanRenderer:verifySampler(samples)
 			continue
 		end
 		checked += 1
-		OceanWaves.sampleInto(scratch, lod.waves, wx, wz, time)
-		local refX, refY, refZ = scratch.x - ox, scratch.y, scratch.z - oz
-		local refNormal = scratch.normal
-		local refJ = scratch.jacobian or 1
-		local refFoam = scratch.foamSource or 0
+
+		-- Direct filtered reference evaluation.
+		local refDispX, refDispZ, refY = 0, 0, 0
+		local refYx, refYz, refDXdx, refDXdz, refDZdx, refDZdz = 0, 0, 0, 0, 0, 0
+		for i = 1, rcount do
+			local th = rkdx[i] * lx + rkdz[i] * lz + rphase[i] - romega[i] * time
+			local cs, sn = cos(th), sin(th)
+			local hx, hz, a = rhdx[i], rhdz[i], ramp[i]
+			refDispX += hx * cs
+			refDispZ += hz * cs
+			refY += a * sn
+			refYx += a * rkdx[i] * cs
+			refYz += a * rkdz[i] * cs
+			refDXdx -= hx * rkdx[i] * sn
+			refDXdz -= hx * rkdz[i] * sn
+			refDZdx -= hz * rkdx[i] * sn
+			refDZdz -= hz * rkdz[i] * sn
+		end
+		for i = 1, rpk.count do
+			local dirX, dirZ = rpk.dx[i], rpk.dz[i]
+			local wrapLen = rpk.wrap[i]
+			local s = dirX * lx + dirZ * lz - rpk.s0[i] - rpk.cg[i] * (tScaled - rpk.tRef[i])
+			local u = -dirZ * lx + dirX * lz - rpk.u0[i]
+			local rel = s / wrapLen
+			rel -= floor(rel)
+			local sRel = (rel - 0.5) * wrapLen
+			local invSA, invSC = rpk.invSA[i], rpk.invSC[i]
+			local a = sRel * invSA
+			local b = u * invSC
+			local baseEnv = exp(-(a * a + b * b))
+			local md, mr, mp = rpk.md[i], rpk.mr[i], rpk.mp[i]
+			local mod, dModDs = 1.0, 0.0
+			if md ~= 0 and mr ~= 0 then
+				local arg = mr * sRel + mp
+				mod = 1.0 + md * sin(arg)
+				dModDs = md * mr * cos(arg)
+			end
+			local e = baseEnv * mod
+			local kx_i, kz_i = rpk.kdx[i], rpk.kdz[i]
+			local pkPhase = rpk.phase[i] - rpk.omega[i] * time + kx_i * ox + kz_i * oz
+			local th = kx_i * lx + kz_i * lz + pkPhase
+			local cs, sn = cos(th), sin(th)
+			local hx, hz, ampPk = rpk.hdx[i], rpk.hdz[i], rpk.amp[i]
+			local da_dx, da_dz = dirX * invSA, dirZ * invSA
+			local db_dx, db_dz = -dirZ * invSC, dirX * invSC
+			local dBase_dx = -2 * baseEnv * (a * da_dx + b * db_dx)
+			local dBase_dz = -2 * baseEnv * (a * da_dz + b * db_dz)
+			local dMod_dx, dMod_dz = dModDs * dirX, dModDs * dirZ
+			local de_dx = dBase_dx * mod + baseEnv * dMod_dx
+			local de_dz = dBase_dz * mod + baseEnv * dMod_dz
+			refDispX += hx * e * cs
+			refDispZ += hz * e * cs
+			refY += ampPk * e * sn
+			local dcos_dx, dcos_dz = -sn * kx_i, -sn * kz_i
+			local dsin_dx, dsin_dz = cs * kx_i, cs * kz_i
+			refDXdx += hx * (de_dx * cs + e * dcos_dx)
+			refDXdz += hx * (de_dz * cs + e * dcos_dz)
+			refDZdx += hz * (de_dx * cs + e * dcos_dx)
+			refDZdz += hz * (de_dz * cs + e * dcos_dz)
+			refYx += ampPk * (de_dx * sn + e * dsin_dx)
+			refYz += ampPk * (de_dz * sn + e * dsin_dz)
+		end
+
 		local dispX, dispZ, y = 0, 0, 0
 		local yx, yz, dXdx, dXdz, dZdx, dZdz = 0, 0, 0, 0, 0, 0
 		for i = 1, m do
@@ -3608,7 +4643,15 @@ function OceanRenderer:verifySampler(samples)
 			local invSA, invSC = pk.invSA[i], pk.invSC[i]
 			local a = sRel * invSA
 			local b = u * invSC
-			local e = exp(-(a * a + b * b))
+			local baseEnv = exp(-(a * a + b * b))
+			local md, mr, mp = pk.md[i] or 0, pk.mr[i] or 0, pk.mp[i] or 0
+			local mod, dModDs = 1.0, 0.0
+			if md ~= 0 and mr ~= 0 then
+				local arg = mr * sRel + mp
+				mod = 1.0 + md * sin(arg)
+				dModDs = md * mr * cos(arg)
+			end
+			local e = baseEnv * mod
 			local kx_i, kz_i = pk.kdx[i], pk.kdz[i]
 			local pkPhase = pk.phase[i] - pk.omegaScaled[i] * time + kx_i * ox + kz_i * oz
 			local th = kx_i * lx + kz_i * lz + pkPhase
@@ -3616,8 +4659,10 @@ function OceanRenderer:verifySampler(samples)
 			local hx, hz, ampPk = pk.hdx[i], pk.hdz[i], pk.amp[i]
 			local da_dx, da_dz = dirX * invSA, dirZ * invSA
 			local db_dx, db_dz = -dirZ * invSC, dirX * invSC
-			local de_dx = -2 * e * (a * da_dx + b * db_dx)
-			local de_dz = -2 * e * (a * da_dz + b * db_dz)
+			local dBase_dx = -2 * baseEnv * (a * da_dx + b * db_dx)
+			local dBase_dz = -2 * baseEnv * (a * da_dz + b * db_dz)
+			local de_dx = dBase_dx * mod + baseEnv * dModDs * dirX
+			local de_dz = dBase_dz * mod + baseEnv * dModDs * dirZ
 			dispX += hx * e * cs
 			dispZ += hz * e * cs
 			y += ampPk * e * sn
@@ -3630,10 +4675,12 @@ function OceanRenderer:verifySampler(samples)
 			yx += ampPk * (de_dx * sn + e * dsin_dx)
 			yz += ampPk * (de_dz * sn + e * dsin_dz)
 		end
-		local pe = sqrt((lx + dispX - refX) ^ 2 + (y - refY) ^ 2 + (lz + dispZ - refZ) ^ 2)
+
+		local pe = sqrt((lx + dispX - (lx + refDispX)) ^ 2 + (y - refY) ^ 2 + (lz + dispZ - (lz + refDispZ)) ^ 2)
 		if pe > maxPosErr then maxPosErr = pe end
+		local rnx, rny, rnz, refJ = OceanRenderer.computeVertexFrame(refDXdx, refYx, refDZdx, refDXdz, refYz, refDZdz)
 		local nx, ny, nz, jac = OceanRenderer.computeVertexFrame(dXdx, yx, dZdx, dXdz, yz, dZdz)
-		local nErr = sqrt((nx - refNormal.X) ^ 2 + (ny - refNormal.Y) ^ 2 + (nz - refNormal.Z) ^ 2)
+		local nErr = sqrt((nx - rnx) ^ 2 + (ny - rny) ^ 2 + (nz - rnz) ^ 2)
 		if nErr > maxNormalErr then maxNormalErr = nErr end
 		local jErr = abs(jac - refJ)
 		if jErr > maxJErr then maxJErr = jErr end
@@ -3642,6 +4689,12 @@ function OceanRenderer:verifySampler(samples)
 			local ft = (srcThreshold - jac) / srcFalloff
 			if ft > 1 then ft = 1 end
 			fastFoam = ft * ft * (3 - 2 * ft)
+		end
+		local refFoam = 0.0
+		if refJ < srcThreshold then
+			local ft = (srcThreshold - refJ) / srcFalloff
+			if ft > 1 then ft = 1 end
+			refFoam = ft * ft * (3 - 2 * ft)
 		end
 		local foamErr = abs(fastFoam - refFoam)
 		if foamErr > maxFoamErr then maxFoamErr = foamErr end
@@ -3655,6 +4708,8 @@ function OceanRenderer:verifySampler(samples)
 		heightOnly = false,
 		samples = checked,
 		waveCount = m + pk.count,
+		referenceComponents = rcount + rpk.count,
+		filtered = lod.visualFilterCfg ~= nil and lod.visualFilterCfg.useGeometryWeight ~= false,
 	}
 end
 
@@ -3676,6 +4731,34 @@ function OceanRenderer:getStats()
 	local shadeHz = if near ~= nil then near.shadeHz or 0 else 0
 	local uvHz = if near ~= nil then near.uvHz or 0 else 0
 	local nearMs = if near ~= nil then (near.frameMs or near.lastFrameMs or 0) else 0
+	local rings = self.RingDiagnostics or {}
+	local ringSummaryParts = {}
+	local effectiveWaves = 0
+	local filterMinWavelength = 0
+	local ringVisibility = ""
+	local ringCadenceHz = 0
+	for i = 1, #rings do
+		local r = rings[i]
+		ringSummaryParts[i] = string.format(
+			"%s:vis=%s,comp=%d/%d,lam=%.0f,cad=%.0f/%.0f,spacing=%.2f",
+			tostring(r.name),
+			tostring(r.visible == true),
+			tonumber(r.effectiveComponents) or 0,
+			tonumber(r.totalComponents) or 0,
+			tonumber(r.filterMinWavelength) or 0,
+			tonumber(r.cadenceHz) or 0,
+			tonumber(r.diagnosticCadenceHz) or 0,
+			tonumber(r.spacing) or 0
+		)
+		if r.visible == true then
+			effectiveWaves = tonumber(r.effectiveComponents) or 0
+			filterMinWavelength = tonumber(r.filterMinWavelength) or 0
+			ringVisibility = if ringVisibility == "" then tostring(r.name) else (ringVisibility .. "," .. tostring(r.name))
+			ringCadenceHz = tonumber(r.cadenceHz) or 0
+		end
+	end
+	local identity = self.WaveIdentity or {}
+	local debugHash = if ws ~= nil and type(ws.debugHashString) == "string" then ws.debugHashString else ""
 	return {
 		updateMs = self.SmoothedUpdateMs,
 		lastMs = self.LastUpdateMs,
@@ -3742,6 +4825,24 @@ function OceanRenderer:getStats()
 		activeLookId = self.ActiveLookId or DEFAULT_LOOK_ID,
 		stageBlend = self.StageBlend or 1,
 		specCap = self.SpecCap or 0.18,
+		-- Visual ring / visual-sampler diagnostics (near/mid/far policy).
+		oceanRingCount = #self.LODs,
+		oceanRingPlanCount = #rings,
+		oceanEffectiveWaves = effectiveWaves,
+		oceanFilterMinWavelength = filterMinWavelength,
+		oceanRingVisibility = ringVisibility,
+		oceanRingCadenceHz = ringCadenceHz,
+		oceanRingSummary = table.concat(ringSummaryParts, "|"),
+		ringDiagnostics = rings,
+		-- Canonical wave identity + bank/state debug hash.
+		oceanWaveSeed = identity.Seed,
+		oceanWaveEpoch = identity.Epoch,
+		oceanWavePreset = identity.Preset or self.PresetName,
+		oceanWavePresetRevision = identity.PresetRevision,
+		oceanWaveConfigVersion = identity.ConfigVersion,
+		oceanWaveIdentityHash = identity.IdentityHash or "",
+		oceanWaveDebugHash = debugHash,
+		oceanLightningPulse = self._lightningPulse or 0,
 	}
 end
 

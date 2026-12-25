@@ -23,6 +23,7 @@ function ProfileAdapter:_mirror(player: Player, profile: any)
 		return
 	end
 	local refits = if type(profile.PurchasedRefits) == "table" then profile.PurchasedRefits else (if type(profile.Refits) == "table" then profile.Refits else {})
+	local equipped = if type(profile.EquippedCosmetics) == "table" then profile.EquippedCosmetics else {}
 	pcall(function()
 		player:SetAttribute("Marks", math.max(0, math.floor(tonumber(profile.Marks) or 0)))
 		player:SetAttribute("CaptainRank", math.max(1, math.floor(tonumber(profile.CaptainRank) or 1)))
@@ -30,6 +31,11 @@ function ProfileAdapter:_mirror(player: Player, profile: any)
 		player:SetAttribute("RefitHullLevel", math.max(0, math.floor(tonumber(refits.HullReinforcement) or 0)))
 		player:SetAttribute("RefitSailLevel", math.max(0, math.floor(tonumber(refits.SailHandling) or 0)))
 		player:SetAttribute("RefitWinchLevel", math.max(0, math.floor(tonumber(refits.HarpoonWinch) or 0)))
+		for _, slot in ipairs({ "SailTrim", "HullStripe", "Pennant", "LanternTint", "ChartStamp", "CaptainTitle" }) do
+			local cosmeticId = equipped[slot]
+			player:SetAttribute("EquippedCosmetic_" .. slot, if type(cosmeticId) == "string" then cosmeticId else nil)
+		end
+		player:SetAttribute("VoyageLogbookCount", if type(profile.VoyageLogbook) == "table" then #profile.VoyageLogbook else 0)
 	end)
 end
 

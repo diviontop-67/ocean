@@ -72,6 +72,11 @@ local DEFAULTS = {
 	PositionSharpness = 2.4,
 	LookSharpness = 4.5,
 	FOVSharpness = 2.2,
+	-- Sailing camera follows the ship heading with a slight first-order lag
+	-- (~1/e response time) so the horizon stays calmer than the hull yaw.
+	YawFollowLag = 0.34,
+	MinYawFollowLag = 0.25,
+	MaxYawFollowLag = 0.45,
 	ShakeAmplitude = 0.55,
 	MaxImpactAmplitude = 0.9,
 	MaxImpactStrength = 1.0,
@@ -178,6 +183,61 @@ function ShipCameraController.evaluateImpact(strength, kind, elapsed, amplitude,
 		Envelope = envelope,
 		Amplitude = amp,
 	}
+end
+
+-- Pure: wrapped yaw angle in (-pi, pi].
+local function wrapAngle(rad)
+	rad = finiteNumber(rad, 0)
+	local twoPi = math.pi * 2
+	rad = rad % twoPi
+	if rad > math.pi then
+		rad -= twoPi
+	end
+	return rad
+end
+
+-- Pure: ship heading yaw from a flattened forward vector (forward = -Z at 0).
+function ShipCameraController.yawFromForward(lookVector)
+	if lookVector == nil then
+		return 0
+	end
+	local x = finiteNumber(lookVector.X, 0)
+	local z = finiteNumber(lookVector.Z, 0)
+	if math.abs(x) < 1.0e-6 and math.abs(z) < 1.0e-6 then
+		return 0
+	end
+	return math.atan2(-x, -z)
+end
+
+-- Pure: flattened forward vector for a heading yaw (inverse of yawFromForward).
+function ShipCameraController.forwardFromYaw(yaw)
+	local y = finiteNumber(yaw, 0)
+	return Vector3.new(-math.sin(y), 0, -math.cos(y))
+end
+
+-- Pure: one exponential follow step toward the ship heading yaw. The heading
+-- target is wrapped to (-pi, pi] and the response time is the first-order lag
+-- in seconds (new() clamps the configurable value to 0.25..0.45 s).
+function ShipCameraController.stepFollowYaw(currentYaw, targetYaw, dt, lagSeconds)
+	local current = finiteNumber(currentYaw, 0)
+	local target = finiteNumber(targetYaw, current)
+	local step = math.max(0, finiteNumber(dt, 0))
+	local lag = math.max(0.05, finiteNumber(lagSeconds, DEFAULTS.YawFollowLag))
+	if step <= 0 then
+		return wrapAngle(current)
+	end
+	local delta = wrapAngle(target - current)
+	local alpha = 1 - math.exp(-step / lag)
+	return wrapAngle(current + delta * alpha)
+end
+
+-- Pure: clamp a configured heading-follow lag into the accepted 0.25..0.45 s band.
+function ShipCameraController.clampFollowYawLag(lagSeconds)
+	return math.clamp(
+		finiteNumber(lagSeconds, DEFAULTS.YawFollowLag),
+		DEFAULTS.MinYawFollowLag,
+		DEFAULTS.MaxYawFollowLag
+	)
 end
 
 -- Pure: minimum orbit pitch (radians) that keeps the eye at or above the sea
@@ -349,6 +409,9 @@ function ShipCameraController.new(ship, opts)
 	self.positionSharpness = camCfg.PositionSharpness or DEFAULTS.PositionSharpness
 	self.lookSharpness = camCfg.LookSharpness or DEFAULTS.LookSharpness
 	self.fovSharpness = camCfg.FOVSharpness or DEFAULTS.FOVSharpness
+	self.yawFollowLag = ShipCameraController.clampFollowYawLag(
+		camCfg.FollowYawLag or camCfg.YawFollowLag or camCfg.CameraYawFollowLag or DEFAULTS.YawFollowLag
+	)
 	self.shakeAmplitude = math.clamp(finiteNumber(camCfg.ShakeAmplitude, DEFAULTS.ShakeAmplitude), 0, DEFAULTS.MaxImpactAmplitude)
 	self.fovNearDistance = DEFAULTS.FovNearDistance
 
@@ -379,6 +442,8 @@ function ShipCameraController.new(ship, opts)
 	self.seaClearance = DEFAULTS.SeaClearance
 	self.shipBlockClearance = DEFAULTS.ShipBlockClearance
 	self.orbitYaw = 0
+	self.followYaw = nil
+	self.followYawTarget = nil
 	self.orbitPitch = math.clamp(math.rad(camCfg.DefaultPitchDeg or DEFAULTS.DefaultPitchDeg), self.minPitch, self.maxPitch)
 	self.orbitSharpness = camCfg.OrbitSharpness or DEFAULTS.OrbitSharpness
 	self.orbitLookSharpness = camCfg.OrbitLookSharpness or DEFAULTS.OrbitLookSharpness
@@ -585,6 +650,8 @@ function ShipCameraController:_releaseShipCamera()
 	local wasCharacter = self.cameraMode == "character"
 	self.shipCameraActive = false
 	self.cameraMode = "character"
+	self.followYaw = nil
+	self.followYawTarget = nil
 	self:_releaseAllInput()
 	self:_setOrbitEnabled(false)
 	self:_applyCharacterCamera()
@@ -605,6 +672,8 @@ function ShipCameraController:_activateShipCamera()
 	self.initialized = false
 	self.currentPos = nil
 	self.currentLook = nil
+	self.followYaw = nil
+	self.followYawTarget = nil
 	local cam = Workspace.CurrentCamera
 	if cam ~= nil then
 		pcall(function()
@@ -1041,6 +1110,8 @@ function ShipCameraController:_publishQa(force)
 	gui:SetAttribute("ShipCameraOrbitEnabled", self.orbitEnabled == true and self.shipCameraActive == true)
 	gui:SetAttribute("ShipCameraState", self.state)
 	gui:SetAttribute("ShipCameraYaw", math.deg(self.orbitYaw))
+	gui:SetAttribute("ShipCameraFollowYaw", math.deg(self.followYaw or 0))
+	gui:SetAttribute("ShipCameraYawFollowLag", self.yawFollowLag)
 	gui:SetAttribute("ShipCameraPitch", math.deg(self.orbitPitch))
 	gui:SetAttribute("ShipCameraDistance", self.orbitDistance)
 	gui:SetAttribute("ShipCameraTargetDistance", self.orbitTargetDistance)
@@ -1058,6 +1129,9 @@ function ShipCameraController:getOrbitState()
 		shipCameraActive = self.shipCameraActive == true,
 		helmSeated = self.helmSeated == true,
 		yaw = self.orbitYaw,
+		followYaw = self.followYaw,
+		followYawTarget = self.followYawTarget,
+		yawFollowLag = self.yawFollowLag,
 		pitch = self.orbitPitch,
 		distance = self.orbitDistance,
 		targetDistance = self.orbitTargetDistance,
@@ -1113,6 +1187,23 @@ function ShipCameraController:_update(dt)
 		flatFwd = DEFAULT_FORWARD
 	else
 		flatFwd = flatFwd.Unit
+	end
+
+	-- Sailing orbit follows the hull heading with a slight lag (0.25..0.45 s).
+	-- The intro cinematic keeps the exact unlagged framing. This only reads
+	-- the ship CFrame; the camera never writes rudder or ship yaw.
+	if self.orbitEnabled then
+		local targetYaw = ShipCameraController.yawFromForward(flatFwd)
+		if self.followYaw == nil or not self.initialized then
+			self.followYaw = targetYaw
+		else
+			self.followYaw = ShipCameraController.stepFollowYaw(self.followYaw, targetYaw, dt, self.yawFollowLag)
+		end
+		self.followYawTarget = targetYaw
+		flatFwd = ShipCameraController.forwardFromYaw(self.followYaw)
+	else
+		self.followYaw = nil
+		self.followYawTarget = nil
 	end
 
 	local lookTarget = rootPos + UP * self.lookUp + flatFwd * self.lookForward
@@ -1364,6 +1455,8 @@ function ShipCameraController:start()
 	end
 	self.started = true
 	self.initialized = false
+	self.followYaw = nil
+	self.followYawTarget = nil
 	self.impactStrength = 0
 	self.cameraMode = "ship"
 	self.shipCameraActive = true

@@ -354,7 +354,7 @@ do
 	check(sawCompression, "baseline sampler captured crest compression (J < 0.99)")
 	check(sawFoam, "baseline sampler captured nonzero foam source/mask")
 	check(sawBreaking, "baseline sampler captured nonzero breaking field")
-	check(waveSet.waveCount == 10, "baseline stormy wave set has 10 components")
+	check(waveSet.waveCount == 20, "baseline stormy wave set has 20 components")
 end
 
 -- ---------------------------------------------------------------------------
@@ -488,6 +488,13 @@ local EXPECTED_RENDERER_SCALARS = {
 		UVAngleOffsetDeg = 0, PatchOpacity = 1.12, PatchSpawn = 1.18,
 		FoamOpacity = 1.12, FoamSpawn = 1.18,
 	},
+	Caustic = {
+		SpecPower = 32, SpecStrength = 0.10, SpecThreshold = 0.74, FresnelStrength = 0.14,
+		FoamRimThreshold = 0.68, FoamRimWidth = 0.40, FoamNoiseAmount = 0.40, FoamDecay = 5.0,
+		MaxFoamOpacity = 0.85, SpecCap = 0.18, TilePeriod = 44, ScrollMult = 1.00,
+		UVAngleOffsetDeg = 0, PatchOpacity = 1.00, PatchSpawn = 1.00,
+		FoamOpacity = 1.00, FoamSpawn = 1.00,
+	},
 }
 
 local EXPECTED_WAKE_SCALARS = {
@@ -502,6 +509,10 @@ local EXPECTED_WAKE_SCALARS = {
 	WindCombedSteel = {
 		OpacityMultiplier = 1.12, WidthScale = 1.04, LengthScale = 1.03,
 		Fragment = 1.35, LifeScale = 0.84, SpawnIntervalScale = 0.92,
+	},
+	Caustic = {
+		OpacityMultiplier = 1.00, WidthScale = 1.00, LengthScale = 1.00,
+		Fragment = 1.00, LifeScale = 1.00, SpawnIntervalScale = 1.00,
 	},
 }
 
@@ -538,9 +549,9 @@ end
 local stageNames = VisualProfiles.StageOrder
 local lookIds = LookProfiles.listLookIds()
 check(#stageNames == 5, "five Revision 3 weather stages present")
-check(#lookIds == 3, "exactly three canonical look ids")
-check(lookIds[1] == "NorthAtlanticV6" and lookIds[2] == "AbyssalGlass" and lookIds[3] == "WindCombedSteel",
-	"look list order is NorthAtlanticV6 -> AbyssalGlass -> WindCombedSteel")
+check(#lookIds == 4, "exactly four canonical look ids")
+check(lookIds[1] == "NorthAtlanticV6" and lookIds[2] == "AbyssalGlass" and lookIds[3] == "WindCombedSteel" and lookIds[4] == "Caustic",
+	"look list order is NorthAtlanticV6 -> AbyssalGlass -> WindCombedSteel -> Caustic")
 check(LookProfiles.DefaultLookId == "NorthAtlanticV6", "default look id remains NorthAtlanticV6")
 
 -- Baseline snapshots of profiles, stage palettes and renderer config.

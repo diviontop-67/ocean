@@ -44,6 +44,7 @@
 ]]
 
 local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -2389,8 +2390,10 @@ function DirectorInstance:_publishServerState(stageName: string, duration: numbe
 		RareSet = self:_rareSetSnapshot(self:_now()),
 	}
 	Workspace:SetAttribute("StormWeatherStage", stageName)
+	Workspace:SetAttribute("StormWeatherTargetStage", stageName)
 	Workspace:SetAttribute("StormWeatherSeaState", seaName)
 	Workspace:SetAttribute("StormWeatherStateStart", startTime)
+	Workspace:SetAttribute("StormWindGustPhase", tonumber(self._windGustPhase) or 0)
 	Workspace:SetAttribute("StormWeatherStateDuration", duration)
 	Workspace:SetAttribute("StormWeatherLightningMultiplier", def.LightningMultiplier)
 	Workspace:SetAttribute("StormWeatherStateVersion", version)
@@ -2800,6 +2803,9 @@ function DirectorInstance:_startServer(now: number): ()
 	local def = STAGES[startStage]
 	self._stateVersion = 0
 	self._serverAuthoritative = true
+	pcall(function()
+		Workspace:SetAttribute("StormWindGustPhase", tonumber(self._windGustPhase) or 0)
+	end)
 	-- Only the Extreme stage may drive rare long-swell sets; keep SeaStateController's
 	-- built-in auto schedule off globally.
 	self:_callSeaMethod("setEscalationConfig", { Enabled = false })
@@ -2811,8 +2817,22 @@ function DirectorInstance:_startServer(now: number): ()
 	self:_startServerAutoEvents(now)
 	self:_publishFrontAttrs(true)
 	self:_publishEyeReliefAttrs(true)
-	if self._remoteRequest ~= nil then
-		table.insert(self._connections, self._remoteRequest.OnServerEvent:Connect(function(_player, payload)
+	-- Client stage requests are a Studio-only debug route. Production weather is
+	-- owned by server-only services (StormWeatherDirector server API / voyage
+	-- director) and replicated outward; clients cannot mutate global weather.
+	local allowDebugRequest = RunService:IsStudio() == true
+		and Workspace:GetAttribute("StormWeatherSetStageDebugAllowed") ~= false
+	if allowDebugRequest and self._remoteRequest ~= nil then
+		local requestTimes = {}
+		table.insert(self._connections, self._remoteRequest.OnServerEvent:Connect(function(player, payload)
+			if RunService:IsStudio() ~= true or Workspace:GetAttribute("StormWeatherSetStageDebugAllowed") == false then
+				return
+			end
+			local now = os.clock()
+			if requestTimes[player] ~= nil and now - requestTimes[player] < 0.25 then
+				return
+			end
+			requestTimes[player] = now
 			if type(payload) ~= "table" then
 				return
 			end
@@ -2840,6 +2860,9 @@ function DirectorInstance:_startServer(now: number): ()
 					Workspace:SetAttribute("StormWeatherSeaState", seaName)
 				end
 			end
+		end))
+		table.insert(self._connections, Players.PlayerRemoving:Connect(function(player)
+			requestTimes[player] = nil
 		end))
 	end
 	local initialWind = self:_outputWind()
@@ -2968,6 +2991,11 @@ function DirectorInstance:_clientRequest(payload: any): boolean
 	if self.Role ~= "client" then
 		return false
 	end
+	-- Only Studio's comparison/debug tooling may send stage requests. A production
+	-- client mirrors authoritative state and never asks to mutate the shared cycle.
+	if RunService:IsStudio() ~= true then
+		return false
+	end
 	if self._remoteRequest == nil or self._remoteRequest.Parent == nil then
 		local existing = ReplicatedStorage:FindFirstChild(REMOTE_REQUEST_NAME)
 		if existing ~= nil and existing:IsA("RemoteEvent") then
@@ -2994,9 +3022,13 @@ function DirectorInstance:SetStormStage(stageName: string, duration: number?): b
 	if self.Role == "server" then
 		return self:_setServerStage(resolved, duration)
 	end
-	-- Client with a live server: ask the server to change the shared state.
+	-- Client with a live server: Studio debug may ask the server; production
+	-- clients are mirrors and must never start a private weather transition.
 	if self:_clientRequest({ Action = "SetStormStage", Stage = resolved, Duration = duration }) then
 		return true
+	end
+	if self._serverAuthoritative then
+		return false
 	end
 	local now = self:_now()
 	if resolved == "Squall" then
@@ -3038,6 +3070,9 @@ function DirectorInstance:SetSeaState(seaName: string, duration: number?): boole
 	if self:_clientRequest({ Action = "SetSeaState", SeaState = resolved, Duration = duration }) then
 		return true
 	end
+	if self._serverAuthoritative then
+		return false
+	end
 	self:_applySeaState(resolved, tonumber(duration) or 0)
 	Workspace:SetAttribute("StormWeatherSeaState", resolved)
 	self:_publishDebug(true)
@@ -3052,6 +3087,9 @@ function DirectorInstance:SetSquall(kind: string?, duration: number?): boolean
 	local squallKind = if type(kind) == "string" and kind ~= "" then kind else "HeavyRain"
 	if self:_clientRequest({ Action = "SetSquall", Kind = squallKind, Duration = hold }) then
 		return true
+	end
+	if self._serverAuthoritative then
+		return false
 	end
 	local now = self:_now()
 	if self._targetStage ~= "Squall" then

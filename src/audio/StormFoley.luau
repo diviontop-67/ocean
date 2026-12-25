@@ -45,7 +45,24 @@ Public API:
   foley:requestDuck(amount0to1, holdSeconds?) -- notify options.onDuck
   foley:trigger(category, position?, { gain?, pitch? }) -- manual one-shot/test
   foley:setAssets(assets)                 -- re-inject semantic key -> asset
+  foley:consumeOceanEvent(event, now?)    -- aliases: submitOceanEvent, queueOceanEvent
+                                          -- validates fields, bounded FIFO (<=32),
+                                          -- drained <=4 per existing 9 Hz tick
+  foley:getEventStats()                   -- queue/throttle/rain/env counters
   foley:getStats()                        -- debug counters snapshot
+
+Typed ocean events (OceanWaveEvents schema) map onto existing categories only
+(no new asset keys, no second mixer/scheduler): CrestBreak/WaveSlap ->
+waveImpact, RockImpact -> rockImpact, HullImpact -> hullCreak, BowSplash/
+SternWake/SideWash -> wake, RainImpact -> deckRain, CharacterEntry/SwimStroke/
+WaterfallImpact -> waveImpact, DebrisSplash -> rockImpact; BubblePlume and
+SurfaceLull are explicit skips owned by bubble/underwater audio and the
+StormAudio bed. Ship-owned kinds hand off via resolveBoatOwner when
+ShipAudioActive is set. Event gain/pitch respect existing environment attrs
+(StormIndoorFactor, OceanCameraUnderwater, StormRainFactor /
+StormWeatherRainIntensity, StormWindGustFactor / StormWindSpeed / SeaState).
+A bounded rain accumulator emits sparse quiet deckRain ticks from rain
+exposure (never one tick per drop).
 
 options:
   assets            semantic key -> assetId | { assetId, gain } (raw
@@ -72,6 +89,23 @@ local Workspace = game:GetService("Workspace")
 
 local moduleParent = script.Parent :: Instance
 local Config = require(moduleParent:WaitForChild("StormFoleyConfig"))
+
+-- Typed water events live beside StormFoley in the shared folder. Resolve
+-- defensively so an older/partial sync degrades to an inert event queue rather
+-- than breaking the existing foley triggers.
+local OceanWaveEvents = nil
+do
+	local ok, mod = pcall(function()
+		local child = moduleParent:FindFirstChild("OceanWaveEvents")
+		if child ~= nil then
+			return require(child)
+		end
+		return moduleParent:WaitForChild("OceanWaveEvents", 1)
+	end)
+	if ok and type(mod) == "table" and type(mod.sanitizeEvent) == "function" then
+		OceanWaveEvents = mod
+	end
+end
 
 local StormFoley = {}
 StormFoley.__index = StormFoley
@@ -252,7 +286,36 @@ function StormFoley.new(options)
 	self._playerSite = nil
 	self._catActive = {}
 	self._catNext = {}
-	self._stats = { played = 0, rejected = 0, missing = 0, byCategory = {} }
+	self._stats = {
+		played = 0,
+		rejected = 0,
+		missing = 0,
+		byCategory = {},
+		events = { queued = 0, dropped = 0, invalid = 0, dispatched = 0, throttled = 0, skipped = 0 },
+	}
+	-- Single bounded typed-event queue drained by the existing ~9 Hz tick.
+	local eventCfg = Config.OceanEvents or {}
+	self.OceanEvents = OceanWaveEvents
+	self._eventQueue = Config.newOceanEventQueue({
+		capacity = eventCfg.QueueCap or 32,
+		dropOldest = eventCfg.DropOldest ~= false,
+	})
+	self._eventThrottle = nil
+	if OceanWaveEvents ~= nil and type(OceanWaveEvents.newThrottle) == "function" then
+		local okThrottle, throttle = pcall(OceanWaveEvents.newThrottle, eventCfg.Throttle or {})
+		if okThrottle and throttle ~= nil then
+			self._eventThrottle = throttle
+		end
+	end
+	self._rainAccumulator = Config.newRainAccumulator(eventCfg.Rain or {})
+	self._lastRainPulseAt = -1e9
+	self.Underwater = false
+	self.UnderwaterMix = 0
+	self.RainExposure = 0
+	self.RainIntensity = 0
+	self.Pressure = 0
+	self.WindSpeed = 0
+	self._lastSkippedEventKind = nil
 	self._activeCount = 0
 	self._acc = 0
 	self._debugAcc = 0
@@ -266,6 +329,7 @@ function StormFoley.new(options)
 	self._lastSlope = 0
 	self._indoorApplied = -1
 	self._indoorRoomApplied = nil
+	self._underwaterApplied = -1
 	self._lastPlayAt = {}
 	self._lastWaterAt = 0
 	self._hasPresetRemote = false
@@ -658,6 +722,12 @@ function StormFoley:stop()
 		end)
 	end
 	self._runtimeConnections = {}
+	if self._eventQueue ~= nil then
+		self._eventQueue:clear()
+	end
+	if self._eventThrottle ~= nil and type(self._eventThrottle.reset) == "function" then
+		self._eventThrottle:reset()
+	end
 	for i = 1, #self._pool do
 		local slot = self._pool[i]
 		if slot.active then
@@ -850,6 +920,67 @@ function StormFoley:trigger(category, position, opts)
 	return self:_play(category, pos.X, pos.Y, pos.Z, tonumber(opts.gain) or 1, tonumber(opts.pitch) or 1)
 end
 
+-- Typed ocean surface event sink (spec Part V section 14). Validates every
+-- field, normalizes through OceanWaveEvents.sanitizeEvent and pushes into the
+-- single bounded queue drained by the existing ~9 Hz tick. Returns true when
+-- the event was queued. Never plays audio directly and has no gameplay effect.
+function StormFoley:consumeOceanEvent(rawEvent, _now)
+	if self.Destroyed or self._eventQueue == nil then
+		return false
+	end
+	if OceanWaveEvents == nil then
+		self._stats.events.invalid += 1
+		return false
+	end
+	local fieldsOk, fieldReason = Config.validateOceanEventFields(rawEvent)
+	if not fieldsOk or not OceanWaveEvents.isValidEventKind(rawEvent.Kind) then
+		self._stats.events.invalid += 1
+		self._lastSkippedEventKind = fieldReason or "invalid Kind"
+		return false
+	end
+	local event = OceanWaveEvents.sanitizeEvent(rawEvent)
+	if event == nil then
+		self._stats.events.invalid += 1
+		self._lastSkippedEventKind = "sanitize rejected"
+		return false
+	end
+	local droppedBefore = self._eventQueue.dropped
+	local queued = self._eventQueue:push(event)
+	if self._eventQueue.dropped > droppedBefore then
+		self._stats.events.dropped += self._eventQueue.dropped - droppedBefore
+	end
+	if queued then
+		self._stats.events.queued += 1
+	end
+	return queued
+end
+
+StormFoley.submitOceanEvent = StormFoley.consumeOceanEvent
+StormFoley.queueOceanEvent = StormFoley.consumeOceanEvent
+
+function StormFoley:getEventStats()
+	local queue = self._eventQueue
+	local stats = self._stats.events
+	return {
+		queued = stats.queued,
+		dropped = stats.dropped,
+		invalid = stats.invalid,
+		dispatched = stats.dispatched,
+		throttled = stats.throttled,
+		skipped = stats.skipped,
+		queueSize = if queue ~= nil then queue.count else 0,
+		queueCapacity = if queue ~= nil then queue.capacity else 0,
+		throttleAccepted = if self._eventThrottle ~= nil then self._eventThrottle.accepted else 0,
+		throttleRejected = if self._eventThrottle ~= nil then self._eventThrottle.rejected else 0,
+		rainPulses = if self._rainAccumulator ~= nil then self._rainAccumulator.TotalPulses else 0,
+		underwater = self.Underwater,
+		indoor = self.IndoorFactor,
+		rain = self.RainExposure,
+		pressure = self.Pressure,
+		lastSkipReason = self._lastSkippedEventKind,
+	}
+end
+
 function StormFoley:getStats()
 	return {
 		supported = self.Supported,
@@ -866,6 +997,13 @@ function StormFoley:getStats()
 		rejected = self._stats.rejected,
 		missing = self._stats.missing,
 		hasAssets = next(self.Assets) ~= nil,
+		eventsQueued = self._stats.events.queued,
+		eventsDispatched = self._stats.events.dispatched,
+		eventsRejected = self._stats.events.throttled + self._stats.events.invalid,
+		eventsDropped = self._stats.events.dropped,
+		underwater = self.Underwater,
+		rain = self.RainExposure,
+		pressure = self.Pressure,
 	}
 end
 
@@ -905,11 +1043,14 @@ function StormFoley:_tick(dt)
 			self:setPreset(attrPreset)
 		end
 	end
+	self:_updateEnvironmentAttrs(dt)
 	self:_updateIndoor(dt)
 	self:_updateWind(now)
 	self:_updateDuck(now, dt)
 	self:_updateBoat(now, dt)
 	self:_updateWaves(now)
+	self:_drainOceanEvents(now)
+	self:_updateRain(now, dt)
 	self:_reapPool(now)
 	self._debugAcc += dt
 	if self._debugAcc >= 0.5 then
@@ -982,6 +1123,58 @@ function StormFoley:_readIndoorAttribute()
 	return nil
 end
 
+-- Existing environment attributes only (no new weather/audio owner):
+--   OceanCameraUnderwater            -> underwater one-shot shaping
+--   StormRainFactor / StormWeatherRainIntensity / StormRainIntensity -> rain
+--   StormWindGustFactor / StormWindSpeed / SeaState -> pressure (sea energy)
+function StormFoley:_updateEnvironmentAttrs(dt)
+	local under = false
+	pcall(function()
+		under = Workspace:GetAttribute("OceanCameraUnderwater") == true
+			or Workspace:GetAttribute("StormAudioEnvironmentUnderwater") == true
+	end)
+	self.Underwater = under
+
+	local rawFactor = Workspace:GetAttribute("StormRainFactor")
+	if type(rawFactor) ~= "number" then
+		rawFactor = Workspace:GetAttribute("StormRainCycleFactor")
+	end
+	local intensity = Workspace:GetAttribute("StormWeatherRainIntensity")
+	if type(intensity) ~= "number" then
+		intensity = Workspace:GetAttribute("StormRainIntensity")
+	end
+	if type(intensity) ~= "number" then
+		intensity = if type(rawFactor) == "number" then 1.0 else 0.0
+	end
+	if type(rawFactor) ~= "number" then
+		rawFactor = math.clamp(intensity / 1.7, 0, 1)
+	end
+	self.RainIntensity = clamp(intensity, 0, 3)
+	self.RainExposure = clamp(rawFactor, 0, 1)
+
+	self.Pressure = Config.computePressureFactor({
+		gustFactor = Workspace:GetAttribute("StormWindGustFactor"),
+		windSpeed = self.WindSpeed,
+		seaState = Workspace:GetAttribute("SeaState") or Workspace:GetAttribute("StormWeatherSeaState"),
+	})
+
+	local fadeRate = Config.Indoor.UnderwaterFadeRate or 3.5
+	local target = if under then 1 else 0
+	local mix = self.UnderwaterMix or 0
+	if target ~= mix then
+		local step = clamp(tonumber(dt) or 0, 0, 0.5) * fadeRate
+		if target > mix then
+			mix = math.min(target, mix + step)
+		else
+			mix = math.max(target, mix - step)
+		end
+		if mix ~= self.UnderwaterMix then
+			self.UnderwaterMix = mix
+			self:_applyIndoor(false)
+		end
+	end
+end
+
 function StormFoley:_updateIndoor(dt)
 	local target = self.ManualIndoor
 	if target == nil then
@@ -1009,17 +1202,25 @@ end
 
 function StormFoley:_applyIndoor(force)
 	local f = clamp(self.IndoorFactor, 0, 1)
-	if not force and math.abs(f - self._indoorApplied) < 0.004 and self._indoorRoomApplied == self.RoomName then
+	local underNow = clamp(self.UnderwaterMix or 0, 0, 1)
+	if
+		not force
+		and math.abs(f - self._indoorApplied) < 0.004
+		and math.abs(underNow - (self._underwaterApplied or 0)) < 0.004
+		and self._indoorRoomApplied == self.RoomName
+	then
 		return
 	end
 	self._indoorApplied = f
 	self._indoorRoomApplied = self.RoomName
+	self._underwaterApplied = underNow
 	local cfg = Config.Indoor
-	local bypass = f < 0.01
-	local faderVol = lerp(1, cfg.VolumeFactor or 0.45, f)
-	local low = (cfg.LowGainDb or 0) * f
-	local mid = (cfg.MidGainDb or -7) * f
-	local high = (cfg.HighGainDb or -24) * f
+	local under = underNow
+	local bypass = f < 0.01 and under < 0.01
+	local faderVol = lerp(1, cfg.VolumeFactor or 0.45, f) * lerp(1, cfg.UnderwaterVolumeFactor or 0.72, under)
+	local low = (cfg.LowGainDb or 0) * f + (cfg.UnderwaterLowGainDb or 0) * under
+	local mid = (cfg.MidGainDb or -7) * f + (cfg.UnderwaterMidGainDb or -4) * under
+	local high = (cfg.HighGainDb or -24) * f + (cfg.UnderwaterHighGainDb or -16) * under
 	local zone = self.Zone or (if self.RoomName ~= nil then string.lower(self.RoomName) else "")
 	if zone ~= "" and f > 0 then
 		if string.find(zone, "cave") ~= nil or string.find(zone, "tunnel") ~= nil then
@@ -1030,6 +1231,10 @@ function StormFoley:_applyIndoor(force)
 			mid -= 3 * f
 			low += 2 * f
 		end
+	end
+	if under > 0.01 then
+		high -= 10 * under
+		mid -= 2 * under
 	end
 	low = clamp(low, -24, 6)
 	mid = clamp(mid, -24, 6)
@@ -1071,7 +1276,10 @@ function StormFoley:_updateWind(now)
 	local amp = Config.Wind.GustAmplitude[self.PresetName] or 0.36
 	local raw = 0.5
 	if type(speed) == "number" and base > 0 and amp > 0 then
+		self.WindSpeed = clamp(speed, 0, 120)
 		raw = clamp(0.5 + ((speed / base) - 1) / (2 * amp), 0, 1)
+	else
+		self.WindSpeed = 0
 	end
 	local dirAttr = Workspace:GetAttribute(Config.Attributes.WindDir)
 	if typeof(dirAttr) == "Vector3" then
@@ -1478,6 +1686,148 @@ function StormFoley:_updateWaves(now)
 end
 
 -- ===========================================================================
+-- Typed ocean surface event dispatch + quiet rain pulses (~9 Hz tick)
+-- ===========================================================================
+
+function StormFoley:_eventEnv()
+	return {
+		indoor = self.IndoorFactor or 0,
+		underwater = self.UnderwaterMix or 0,
+		rain = self.RainExposure or 0,
+		pressure = self.Pressure or 0,
+	}
+end
+
+function StormFoley:_drainOceanEvents(now)
+	local queue = self._eventQueue
+	if queue == nil or queue.count <= 0 then
+		return 0
+	end
+	local limit = (Config.OceanEvents and Config.OceanEvents.MaxDrainPerTick) or 4
+	return queue:drain(limit, function(event)
+		self:_dispatchOceanEvent(event, now)
+	end)
+end
+
+function StormFoley:_dispatchOceanEvent(event, now)
+	local stats = self._stats.events
+	local kind = event.Kind
+	local mapping = Config.resolveOceanEvent(kind)
+	if mapping == nil or mapping.Skip then
+		stats.skipped += 1
+		self._lastSkippedEventKind = if mapping ~= nil then (mapping.Reason or "skip") else "unknown-kind"
+		return false
+	end
+	if mapping.Ownership ~= nil then
+		local shipActive = Workspace:GetAttribute("ShipAudioActive") == true
+		if Config.resolveBoatOwner(mapping.Ownership, shipActive) ~= "stormFoley" then
+			stats.skipped += 1
+			self._lastSkippedEventKind = "ownership:" .. tostring(mapping.Ownership)
+			return false
+		end
+	end
+	if self._eventThrottle ~= nil then
+		local accepted = self._eventThrottle:accept(event, now)
+		if not accepted then
+			stats.throttled += 1
+			self._lastSkippedEventKind = "throttle"
+			return false
+		end
+	end
+	local category = mapping.Category
+	if category == nil or Config.Categories[category] == nil then
+		stats.skipped += 1
+		self._lastSkippedEventKind = "no-category"
+		return false
+	end
+	if not self:_ready(category, now) then
+		stats.throttled += 1
+		self._lastSkippedEventKind = "category-cooldown"
+		return false
+	end
+	self:_armCooldown(category, now)
+	local chance = self:_chance()
+	if chance < 1 and self._rand:NextNumber() > chance then
+		stats.skipped += 1
+		self._lastSkippedEventKind = "chance"
+		return false
+	end
+	local env = self:_eventEnv()
+	local gain = Config.computeEventGain(kind, event, env)
+	local pitch = Config.computeEventPitch(kind, event, env)
+	local pos = event.Position
+	local normal = event.Normal
+	local played = self:_play(
+		category,
+		pos.X + normal.X * 0.35,
+		pos.Y + normal.Y * 0.35,
+		pos.Z + normal.Z * 0.35,
+		gain,
+		pitch
+	)
+	if played then
+		stats.dispatched += 1
+	else
+		stats.skipped += 1
+		self._lastSkippedEventKind = "pool-or-missing"
+	end
+	return played
+end
+
+-- Quiet diffuse rain tick from accumulated rain exposure. Uses the existing
+-- deckRain category/assets; sparse by construction (never one tick per drop).
+function StormFoley:_updateRain(now, dt)
+	local acc = self._rainAccumulator
+	if not self.Supported or acc == nil then
+		return
+	end
+	local cfg = Config.OceanEvents and Config.OceanEvents.Rain or {}
+	local intensity = self.RainIntensity or 0
+	if intensity < (cfg.MinIntensity or 0.15) then
+		return
+	end
+	local pulses = acc:update(dt, intensity)
+	if pulses <= 0 then
+		return
+	end
+	if self.Underwater or (self.IndoorFactor or 0) >= (cfg.InteriorCut or 0.8) then
+		return
+	end
+	if now - (self._lastRainPulseAt or -1e9) < (cfg.MinGap or 0.65) then
+		return
+	end
+	local mapping = Config.resolveOceanEvent("RainImpact")
+	if mapping == nil or mapping.Skip or mapping.Category == nil then
+		return
+	end
+	local category = mapping.Category
+	if Config.Categories[category] == nil then
+		return
+	end
+	local lp = self.ListenerPos
+	if lp == nil then
+		return
+	end
+	local angle = self._rand:NextNumber(0, math.pi * 2)
+	local radius = lerp(cfg.RadiusMin or 5, cfg.RadiusMax or 16, self._rand:NextNumber(0, 1))
+	local x = lp.X + math.cos(angle) * radius
+	local z = lp.Z + math.sin(angle) * radius
+	self._lastRainPulseAt = now
+	local pseudoEvent = {
+		Kind = "RainImpact",
+		Energy = clamp(intensity / 1.7, 0, 1),
+		Breaking = 0,
+		Compression = 0,
+	}
+	local env = self:_eventEnv()
+	local gain = Config.computeEventGain("RainImpact", pseudoEvent, env)
+	local pitch = Config.computeEventPitch("RainImpact", pseudoEvent, env)
+	if self:_play(category, x, lp.Y - 1.0, z, gain, pitch) then
+		self._stats.events.dispatched += 1
+	end
+end
+
+-- ===========================================================================
 -- Pool playback
 -- ===========================================================================
 
@@ -1729,6 +2079,15 @@ function StormFoley:_publishDebug()
 		dbg:SetAttribute("FoleyCrest", math.floor((self._lastCrest or 0) * 10 + 0.5) / 10)
 		dbg:SetAttribute("FoleySlope", round2(self._lastSlope or 0))
 		dbg:SetAttribute("FoleyPool", self.PoolSize)
+		local evStats = self._stats.events
+		dbg:SetAttribute("FoleyEventsQueued", evStats.queued)
+		dbg:SetAttribute("FoleyEventsDispatched", evStats.dispatched)
+		dbg:SetAttribute("FoleyEventsDropped", evStats.dropped)
+		dbg:SetAttribute("FoleyEventsThrottled", evStats.throttled)
+		dbg:SetAttribute("FoleyEventQueue", if self._eventQueue ~= nil then self._eventQueue.count else 0)
+		dbg:SetAttribute("FoleyRainPulses", if self._rainAccumulator ~= nil then self._rainAccumulator.TotalPulses else 0)
+		dbg:SetAttribute("FoleyUnderwater", self.Underwater == true)
+		dbg:SetAttribute("FoleyPressure", round2(self.Pressure or 0))
 	end)
 end
 

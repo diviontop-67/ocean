@@ -126,13 +126,15 @@ if ShipConfig == nil then
 	return
 end
 local ShipCameraController = requireFrom(shipShared, "ShipCameraController", 15)
+local ShipHandlingDebug = requireFrom(shipShared, "ShipHandlingDebug", 15)
 local ShipAudioController = requireFrom(shipShared, "ShipAudioController", 15)
 local ShipWakeController = requireFrom(shipShared, "ShipWakeController", 15)
 local ShipHud = requireFrom(shipShared, "ShipHud", 15)
 local WaterSurfaceSampler = requireFrom(oceanShared, "WaterSurfaceSampler", 15)
 local PhysicsUnits = requireFrom(oceanShared, "PhysicsUnits", 15)
 
-local helmInputRemote = remotes:WaitForChild("HelmInput", 20)
+local helmInputStateRemote = remotes:WaitForChild("HelmInputState", 30)
+local helmInputReleaseRemote = remotes:WaitForChild("HelmInputRelease", 30)
 local introReadyRemote = remotes:WaitForChild("ShipIntroReady", 20)
 local introStateRemote = remotes:WaitForChild("IntroStateChanged", 20)
 local introSternRemote = remotes:WaitForChild("IntroShipSternCleared", 20)
@@ -142,6 +144,15 @@ local sternClearRemote = remotes:WaitForChild("ShipSternClear", 20)
 
 -- Client ship handle ------------------------------------------------------------
 local root = shipModel:WaitForChild("ShipRoot", 20)
+
+-- Studio-only QA visualizer (enabled explicitly by Workspace attribute).
+local handlingDebug = nil
+if ShipHandlingDebug ~= nil and RunService:IsStudio() and root ~= nil then
+	pcall(function()
+		handlingDebug = ShipHandlingDebug.new(shipModel, root, { workspace = Workspace })
+		handlingDebug:start()
+	end)
+end
 local bowRef = root ~= nil and root:WaitForChild("BowRef", 15) or nil
 local sternRef = root ~= nil and root:WaitForChild("SternRef", 15) or nil
 local seatsFolder = shipModel:WaitForChild("Seats", 15)
@@ -253,24 +264,31 @@ local playerGui = player:FindFirstChildOfClass("PlayerGui")
 local inputSetup = nil
 local AuxMotorEnabled = ShipConfig.Controls ~= nil and ShipConfig.Controls.AuxMotorEnabled == true
 do
-	local okFolder, clientFolder = pcall(function()
-		return ReplicatedStorage:WaitForChild("GameplayClient", 8)
-	end)
-	if okFolder and clientFolder ~= nil then
-		local setupModule = clientFolder:FindFirstChild("ShipInputSetup")
-		if setupModule ~= nil then
-			local okReq, mod = pcall(require, setupModule)
-			if okReq and type(mod) == "table" and type(mod.new) == "function" then
-				local okNew, instance = pcall(mod.new, { hud = hud, player = player, auxMotorEnabled = AuxMotorEnabled })
-				if okNew and type(instance) == "table" then
-					inputSetup = instance
-					pcall(function()
-						if playerGui ~= nil then
-							playerGui:SetAttribute("InputActionSystemActive", instance.Available == true)
-							playerGui:SetAttribute("InputActionTouchBindings", instance.TouchBindings or 0)
-						end
-					end)
-				end
+	-- Prefer ShipShared.ShipInputSetup (deadzone 0.06 + exponent 1.25, analog
+	-- gamepad and proportional touch); keep GameplayClient fallback for older
+	-- sync snapshots only.
+	local setupModule = shipShared:FindFirstChild("ShipInputSetup")
+	if setupModule == nil then
+		local clientFolder = ReplicatedStorage:FindFirstChild("GameplayClient")
+		setupModule = clientFolder ~= nil and clientFolder:FindFirstChild("ShipInputSetup") or nil
+	end
+	if setupModule ~= nil then
+		local okReq, mod = pcall(require, setupModule)
+		if okReq and type(mod) == "table" and type(mod.new) == "function" then
+			local okNew, instance = pcall(mod.new, {
+				hud = hud,
+				player = player,
+				auxMotorEnabled = AuxMotorEnabled,
+				config = ShipConfig,
+			})
+			if okNew and type(instance) == "table" then
+				inputSetup = instance
+				pcall(function()
+					if playerGui ~= nil then
+						playerGui:SetAttribute("InputActionSystemActive", instance.Available == true)
+						playerGui:SetAttribute("InputActionTouchBindings", instance.TouchBindings or 0)
+					end
+				end)
 			end
 		end
 	end
@@ -374,17 +392,25 @@ pcall(function()
 end)
 
 -- Helm input + HUD + gate distance loop -----------------------------------------
-local SEND_INTERVAL = 0.1
-local GAMEPAD_DEADZONE = 0.15
+-- Latest-state control stream: fixed 18 Hz while seated helm (server lease is
+-- 0.35 s); every sample carries the server-issued InputEpoch + sequence.
+local SEND_HZ = 18
+local SEND_INTERVAL = 1 / SEND_HZ
+local GAMEPAD_DEADZONE = (ShipConfig.Controls and ShipConfig.Controls.RudderDeadzone) or 0.06
+local GAMEPAD_RUDDER_EXPONENT = (ShipConfig.Controls and ShipConfig.Controls.RudderCurveExponent) or 1.25
 local HudUpdateHz = (ShipConfig.Hud and ShipConfig.Hud.UpdateHz) or 12
 local hudInterval = 1 / math.max(1, HudUpdateHz)
 local hudAccum = 0
 local lastPayload = nil
 local lastSendTime = 0
 local wasHelm = false
+local inputEpoch = -1
+local inputSequence = 0
+local sendAccumulator = 0
 local gatePos = Vector3.new(-420, 0, 270)
 local gateCheckAt = 0
 local ZERO_INPUT = { Throttle = 0, Rudder = 0, SailTrim = 0, Brake = 0 }
+local lastSentSequence = 0
 local inputScratch = { Throttle = 0, Rudder = 0, SailTrim = 0, Brake = 0 }
 local LEAVE_HELM_KEY = Enum.KeyCode.X
 local leaveKeyWasDown = false
@@ -486,10 +512,11 @@ local function readGamepadInput(out, allowThrottle)
 			if stick ~= nil and stick.Position ~= nil then
 				local x, y = deadzoneAxis(stick.Position.X, stick.Position.Y, GAMEPAD_DEADZONE)
 				if x ~= 0 or y ~= 0 then
+					local curvedX = if x == 0 then 0 else (if x < 0 then -1 else 1) * (math.abs(x) ^ GAMEPAD_RUDDER_EXPONENT)
 					if allowThrottle == true then
 						out.Throttle += y
 					end
-					out.Rudder += x
+					out.Rudder += curvedX
 				end
 			end
 			local trimRight = isActionPressed(state, Enum.KeyCode.ButtonR2) or isActionPressed(state, Enum.KeyCode.ButtonR1)
@@ -652,10 +679,55 @@ local function isNonZero(payload)
 	return payload.Throttle ~= 0 or payload.Rudder ~= 0 or payload.SailTrim ~= 0 or payload.Brake ~= 0
 end
 
-local function sendInput(payload)
-	pcall(function()
-		helmInputRemote:FireServer(payload)
+local function refreshInputEpoch()
+	local value = player:GetAttribute("HelmInputEpoch")
+	if type(value) == "number" and value == math.floor(value) and value >= 0 then
+		if value ~= inputEpoch then
+			inputEpoch = value
+			inputSequence = 0
+			sendAccumulator = 0
+		end
+	end
+end
+
+local function sendHelmState(payload)
+	refreshInputEpoch()
+	if inputEpoch < 0 then
+		return false
+	end
+	inputSequence = (inputSequence + 1) % 4294967296
+	local toSend = {
+		InputEpoch = inputEpoch,
+		Sequence = inputSequence,
+		Throttle = if AuxMotorEnabled then payload.Throttle else 0,
+		Rudder = payload.Rudder,
+		SailTrim = payload.SailTrim,
+		Brake = payload.Brake,
+		Mode = "Assist",
+	}
+	if helmInputStateRemote == nil then
+		return false
+	end
+	local okSend = pcall(function()
+		helmInputStateRemote:FireServer(toSend)
 	end)
+	if not okSend then
+		return false
+	end
+	lastSentSequence = inputSequence
+	return true
+end
+
+local function releaseHelmInput()
+	if inputEpoch >= 0 and helmInputReleaseRemote ~= nil then
+		local epochToRelease = inputEpoch
+		pcall(function()
+			helmInputReleaseRemote:FireServer(epochToRelease)
+		end)
+	end
+	inputEpoch = -1
+	inputSequence = 0
+	sendAccumulator = 0
 end
 
 local leaveKeyWasDown = false
@@ -759,7 +831,9 @@ RunService.Heartbeat:Connect(function(dt)
 					hud:clearTouchInput()
 				end)
 			end
-			sendInput(ZERO_INPUT)
+			releaseHelmInput()
+			wasHelm = false
+			publishHelmQa(false, ZERO_INPUT)
 			lastPayload = nil
 			lastSendTime = now
 		elseif now > allowStandUntil then
@@ -770,21 +844,27 @@ RunService.Heartbeat:Connect(function(dt)
 			end)
 		end
 		if not leaveRequested and isHelm and helmSeat.Occupant == humanoid then
+			refreshInputEpoch()
 			local payload = readHelmInput(inputScratch)
 			displayInput = payload
-			local changed = not payloadsEqual(payload, lastPayload)
-			local held = isNonZero(payload) and (now - lastSendTime >= SEND_INTERVAL)
-			if (changed or held) and (now - lastSendTime >= SEND_INTERVAL or lastPayload == nil) then
-				local toSend = {
-					Throttle = payload.Throttle,
-					Rudder = payload.Rudder,
-					SailTrim = payload.SailTrim,
-					Brake = payload.Brake,
-				}
-				sendInput(toSend)
-				lastSendTime = now
-				lastPayload = toSend
-				publishHelmQa(true, toSend)
+			sendAccumulator += math.clamp(tonumber(dt) or 0, 0, 0.1)
+			if sendAccumulator >= SEND_INTERVAL then
+				-- Fixed modest cadence gives the server a freshness heartbeat even
+				-- when controls are held steady; newest complete state only.
+				sendAccumulator %= SEND_INTERVAL
+				if sendHelmState(payload) then
+					local toSend = {
+						Throttle = payload.Throttle,
+						Rudder = payload.Rudder,
+						SailTrim = payload.SailTrim,
+						Brake = payload.Brake,
+					}
+					lastSendTime = now
+					lastPayload = toSend
+					publishHelmQa(true, toSend)
+				end
+			elseif lastPayload == nil then
+				publishHelmQa(true, payload)
 			end
 		end
 	else
@@ -801,7 +881,7 @@ RunService.Heartbeat:Connect(function(dt)
 					hud:clearTouchInput()
 				end)
 			end
-			sendInput(ZERO_INPUT)
+			releaseHelmInput()
 			publishHelmQa(false, ZERO_INPUT)
 			lastPayload = nil
 			lastSendTime = now

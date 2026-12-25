@@ -108,6 +108,71 @@ local function isFiniteNumber(value: any): boolean
 	return type(value) == "number" and value == value and value ~= math.huge and value ~= -math.huge
 end
 
+local MonsterEncounterRules: any = nil
+pcall(function()
+	MonsterEncounterRules = require("../gameplay_shared/MonsterEncounterRules")
+end)
+if MonsterEncounterRules == nil then
+	pcall(function()
+		local rs = game:GetService("ReplicatedStorage")
+		local folder = rs:FindFirstChild("GameplayShared")
+		local mod = folder and folder:FindFirstChild("MonsterEncounterRules")
+		if mod ~= nil then
+			MonsterEncounterRules = require(mod)
+		end
+	end)
+end
+
+local AnalyticsSchema: any = nil
+pcall(function()
+	AnalyticsSchema = require("../gameplay_shared/AnalyticsSchema")
+end)
+if AnalyticsSchema == nil then
+	pcall(function()
+		local rs = game:GetService("ReplicatedStorage")
+		local folder = rs:FindFirstChild("GameplayShared")
+		local mod = folder and folder:FindFirstChild("AnalyticsSchema")
+		if mod ~= nil then
+			AnalyticsSchema = require(mod)
+		end
+	end)
+end
+
+MonsterEncounterService.Rules = MonsterEncounterRules
+MonsterEncounterService.AnalyticsSchema = AnalyticsSchema
+
+-- Phases that clients may schedule presentation around (monster reveal,
+-- attack telegraph, vulnerable window, retreat/outcome). Foreshadowing is a
+-- clue notice and Dormant/Cooldown carry no timed presentation.
+local MAJOR_SCHEDULED_PHASES = {
+	Approaching = true,
+	Attacking = true,
+	VulnerableWindow = true,
+	Resolved = true,
+}
+
+-- Server-only scheduled-event hook owned by WorldNetworkAuthority. Safe when
+-- the authority bindable is absent (Lune tests, isolated boot).
+local function publishScheduledEvent(descriptor: any): ()
+	local okLookup, bindable = pcall(function()
+		local serverStorage = game:GetService("ServerStorage")
+		if serverStorage == nil then
+			return nil
+		end
+		local found = serverStorage:FindFirstChild("WorldNetworkAuthorityPublishEvent")
+		if found ~= nil and found:IsA("BindableEvent") then
+			return found
+		end
+		return nil
+	end)
+	if not okLookup or bindable == nil then
+		return
+	end
+	pcall(function()
+		bindable:Fire(descriptor)
+	end)
+end
+
 function MonsterEncounterService.new(ctx: any)
 	local self = setmetatable({}, MonsterEncounterService)
 	self.Ctx = ctx
@@ -123,6 +188,7 @@ function MonsterEncounterService.new(ctx: any)
 	self.MaxHealth = 0
 	self.SpawnedCount = 0
 	self.ClueSent = false
+	self.ClueAnalyticsLogged = false
 	self.SecondReadyAt = nil
 	self.PhaseEndsAt = 0
 	self.PhaseStartedAt = 0
@@ -284,6 +350,16 @@ function MonsterEncounterService:_statePayload(): any
 		Vulnerable = self.Phase == "VulnerableWindow",
 		Active = self.Active,
 	}
+	if MonsterEncounterRules ~= nil and self.MonsterId ~= nil and self.Spec ~= nil then
+		payload.Objective = MonsterEncounterRules.EncounterObjective(self.MonsterId, self.Spec)
+		payload.CounterplayHint = self.Spec.CounterplayHint
+		payload.RetreatBehavior = self.Spec.RetreatBehavior
+		payload.CounterplaySeconds = MonsterEncounterRules.CounterplaySeconds(self.Spec, self.SoloEncounter)
+		if self.Phase == "Attacking" then
+			payload.WindupSeconds = math.max(0, self.PhaseDuration)
+			payload.WindupRemaining = math.max(0, self.PhaseEndsAt - self:_now())
+		end
+	end
 	if type(self._trapSummary) == "function" then
 		local ok, summary = pcall(self._trapSummary, self)
 		if ok and summary ~= nil then
@@ -328,12 +404,51 @@ function MonsterEncounterService:_publishState(fireRemote: boolean?)
 	end
 end
 
+function MonsterEncounterService:_publishScheduledPhase(phase: string, startTime: number, duration: number)
+	if not MAJOR_SCHEDULED_PHASES[phase] then
+		return
+	end
+	if self.EncounterId == nil or self.SessionId == nil then
+		return
+	end
+	local start = tonumber(startTime) or 0
+	local base = tostring(self.EncounterId)
+	local suffix = string.format(
+		":%s:%d:%d",
+		phase,
+		math.floor(tonumber(self.AttackIndex) or 0),
+		math.floor(start * 1000)
+	)
+	if #suffix >= 64 then
+		-- Extreme fallback; still a bounded valid EventId.
+		suffix = string.sub(suffix, 1, 64)
+		base = ""
+	end
+	if #base + #suffix > 64 then
+		base = string.sub(base, 1, math.max(0, 64 - #suffix))
+	end
+	local eventId = base .. suffix
+	if eventId == "" then
+		return
+	end
+	publishScheduledEvent({
+		EventId = eventId,
+		SessionId = self.SessionId,
+		Type = "MonsterEncounter:" .. phase,
+		Seed = tonumber(self.EncounterSeed) or tonumber(self.Seed) or 1,
+		StartTime = start,
+		Position = self.EncounterOrigin,
+		Duration = math.max(0, tonumber(duration) or 0),
+	})
+end
+
 function MonsterEncounterService:_enterPhase(phase: string, startTime: number, duration: number, fireRemote: boolean?)
 	self.Phase = phase
 	self.PhaseStartedAt = startTime
 	self.PhaseDuration = math.max(0, duration)
 	self.PhaseEndsAt = startTime + self.PhaseDuration
 	self:_publishState(fireRemote == true)
+	self:_publishScheduledPhase(phase, startTime, duration)
 end
 
 function MonsterEncounterService:_recordTelemetry(kind: string, player: any, range: number?, reason: string?)
@@ -2266,6 +2381,7 @@ function MonsterEncounterService:ResetForVoyage(sessionId: string?, seed: number
 	self.MaxHealth = 0
 	self.SpawnedCount = 0
 	self.ClueSent = false
+	self.ClueAnalyticsLogged = false
 	self.SecondReadyAt = nil
 	self.LastOutcome = nil
 	self.AttackCount = 0
@@ -2343,6 +2459,7 @@ function MonsterEncounterService:ResetForVoyage(sessionId: string?, seed: number
 		self.Plan = { GuaranteedCount = 1, PlannedCount = 1, SpawnedCount = 0, FirstClueAt = 180, FirstRevealAt = 300, SecondCooldown = 120 }
 	end
 	self:_setAttr("TT_MonsterId", nil)
+	self:_setAttr("TT_MonsterObjective", nil)
 	self:_publishState(false)
 	if self.TrapState ~= nil then
 		pcall(function()
@@ -2360,16 +2477,26 @@ function MonsterEncounterService:_sendClue()
 	self:_enterPhase("Foreshadowing", now, 7, false)
 	local root = shipRoot(self.Ctx)
 	local pos = if root ~= nil then root.Position else Vector3.zero
+	local variant = if MonsterEncounterRules ~= nil
+		then MonsterEncounterRules.ClueVariant(nil, self.Seed, self.SpawnedCount + 1)
+		else nil
+	local title = if type(variant) == "table" and type(variant.Title) == "string" then variant.Title else "Something stirs beneath the waves"
+	local body = if type(variant) == "table" and type(variant.Body) == "string" then variant.Body else "The water darkens near the hull."
 	self:_notice(self:_augmentNotice({
 		Kind = "Clue",
-		Title = "Something stirs beneath the waves",
-		Body = "The water darkens near the hull.",
+		Title = title,
+		Body = body,
+		Variant = type(variant) == "table" and variant.Id or nil,
 		WorldPosition = pos,
 		ExpiresAt = now + 7,
 	}))
 	self:_audio("Monster.Clue")
 	if self.Ctx.ServiceUtil ~= nil and type(self.Ctx.ServiceUtil.incrementCounter) == "function" then
 		self.Ctx.ServiceUtil.incrementCounter("QA_MonsterClues", 1)
+	end
+	if self.Ctx.Analytics ~= nil and type(self.Ctx.Analytics.Log) == "function" and not self.ClueAnalyticsLogged then
+		self.ClueAnalyticsLogged = true
+		self.Ctx.Analytics.Log(firstCrewPlayer(self.Ctx, self.SessionId), "FirstMonsterClue", self.SpawnedCount + 1)
 	end
 	self:_publishState(true)
 end
@@ -2400,7 +2527,9 @@ function MonsterEncounterService:_reveal(monsterIdOverride: string?)
 	self.AttackCount = 0
 	self.AttackIndex = 0
 	self.SoloEncounter = crew <= 1
-	local maxCycles = if crew <= 1 then 3 else math.min(5, 3 + (crew - 1))
+	local maxCycles = if MonsterEncounterRules ~= nil
+		then MonsterEncounterRules.MaxAttackCycles(crew)
+		else (if crew <= 1 then 3 else math.min(5, 3 + (crew - 1)))
 	self.MaxAttackCycles = maxCycles
 	self.PendingSide = nil
 	local now = self:_now()
@@ -2423,16 +2552,33 @@ function MonsterEncounterService:_reveal(monsterIdOverride: string?)
 	if self.Ctx.Voyage ~= nil then
 		self.Ctx.Voyage:BeginMonsterEncounter()
 	end
-	self:_enterPhase("Approaching", now, 2.5, false)
+	local approachSeconds = if MonsterEncounterRules ~= nil then MonsterEncounterRules.ApproachSeconds else 2.5
+	self:_enterPhase("Approaching", now, approachSeconds, false)
 	self:_setAttr("TT_MonsterId", id)
 	self:_setAttr("TT_MonsterLastOutcome", nil)
+	local variant = if MonsterEncounterRules ~= nil then MonsterEncounterRules.ApproachVariant(id, self.EncounterSeed, nextIndex) else nil
+	local objective = if MonsterEncounterRules ~= nil then MonsterEncounterRules.EncounterObjective(id, monsterSpec) else nil
+	local baseBody = if id == "Kraken" then "It is trying to grapple the ship. Man the harpoons!" else "It circles beneath the hull. Turn the ship and ready the harpoons!"
+	local revealBody = baseBody
+	if type(variant) == "table" and type(variant.RevealText) == "string" then
+		revealBody = variant.RevealText
+		if type(objective) == "string" and objective ~= "" then
+			revealBody ..= " " .. objective
+		end
+	end
+	if type(objective) == "string" and objective ~= "" then
+		self:_setAttr("TT_MonsterObjective", objective)
+	end
 	self:_notice(self:_augmentNotice({
 		Kind = "Reveal",
 		MonsterId = id,
 		DisplayName = monsterSpec.DisplayName,
 		KindText = monsterSpec.Kind,
 		Title = monsterSpec.DisplayName .. " rises!",
-		Body = if id == "Kraken" then "It is trying to grapple the ship. Man the harpoons!" else "It circles beneath the hull. Turn the ship and ready the harpoons!",
+		Body = revealBody,
+		Objective = objective,
+		Variant = type(variant) == "table" and variant.Id or nil,
+		RetreatBehavior = monsterSpec.RetreatBehavior,
 		Health = self.Health,
 		MaxHealth = self.MaxHealth,
 		ExpiresAt = now + 8,
@@ -2442,6 +2588,7 @@ function MonsterEncounterService:_reveal(monsterIdOverride: string?)
 		local primary = firstCrewPlayer(self.Ctx, self.SessionId)
 		if type(self.Ctx.Analytics.Log) == "function" then
 			self.Ctx.Analytics.Log(primary, "MajorMonsterSpawned", self.SpawnedCount)
+			self.Ctx.Analytics.Log(primary, "MajorEncounterStarted", if MonsterEncounterRules ~= nil then MonsterEncounterRules.CrewBand(crew) else math.clamp(crew, 1, 4))
 		end
 		if self.SpawnedCount == 1 and type(self.Ctx.Analytics.LogFunnel) == "function" then
 			for _, p in ipairs(sessionCrew(self.Ctx, self.SessionId)) do
@@ -2467,27 +2614,42 @@ function MonsterEncounterService:_startAttackTelegraph(now: number)
 	if self.Spec == nil then
 		return
 	end
-	local telegraphSeconds = (tonumber(self.Spec.TelegraphSeconds) or 3.0) * (if self.SoloEncounter then 1.25 else 1.0)
-	local side = if self.Rng:NextNumber() < 0.5 then "PORT" else "STARBOARD"
+	local nextAttackIndex = self.AttackCount + 1
+	local telegraphSeconds = if MonsterEncounterRules ~= nil
+		then MonsterEncounterRules.TelegraphDuration(self.Spec, self.SoloEncounter)
+		else (tonumber(self.Spec.TelegraphSeconds) or 3.0) * (if self.SoloEncounter then 1.25 else 1.0)
+	local side = if MonsterEncounterRules ~= nil
+		then MonsterEncounterRules.AttackSide(self.EncounterSeed, nextAttackIndex)
+		else (if self.Rng:NextNumber() < 0.5 then "PORT" else "STARBOARD")
 	self.PendingSide = side
-	self.AttackIndex = self.AttackCount + 1
+	self.AttackIndex = nextAttackIndex
 	self:_enterPhase("Attacking", now, telegraphSeconds, false)
+	local warning = if MonsterEncounterRules ~= nil
+		then MonsterEncounterRules.TelegraphWarning(self.MonsterId, self.Spec, side, self.SoloEncounter)
+		else nil
 	local style = tostring(self.Spec.AttackStyle or "Grapple")
-	local title, body
-	if style == "Pass" then
-		title = "Serpent pass — " .. side
-		body = "Turn the bow into the pass and brace for impact."
-	else
-		title = "Tentacle grab — " .. side
-		body = "It is reaching for the " .. string.lower(side) .. " rail. Brace the hull."
+	local title = if type(warning) == "table" and type(warning.Title) == "string" then warning.Title else nil
+	local body = if type(warning) == "table" and type(warning.Body) == "string" then warning.Body else nil
+	if title == nil or body == nil then
+		if style == "Pass" then
+			title = "Serpent pass — " .. side
+			body = "Turn the bow into the pass and brace for impact."
+		else
+			title = "Tentacle grab — " .. side
+			body = "It is reaching for the " .. string.lower(side) .. " rail. Brace the hull."
+		end
 	end
 	self:_notice(self:_augmentNotice({
 		Kind = "AttackWarning",
 		MonsterId = self.MonsterId,
 		Side = side,
+		AttackIndex = nextAttackIndex,
 		AttackStyle = style,
 		Title = title,
 		Body = body,
+		TelegraphSeconds = telegraphSeconds,
+		Counterplay = type(warning) == "table" and warning.Counterplay or nil,
+		Objective = type(warning) == "table" and warning.Objective or nil,
 		ExpiresAt = now + telegraphSeconds,
 	}))
 	self:_audio(self.Spec.AudioAttack or "Monster.Attack")
@@ -2505,7 +2667,9 @@ function MonsterEncounterService:_applyAttack(now: number)
 	local leakZones = self.Spec.LeakZones
 	local zoneId = (type(leakZones) == "table" and leakZones[sideKey]) or self.Spec.LeakZone
 	if damage ~= nil then
-		local dmg = (tonumber(self.Spec.AttackDamage) or 12) * (if self.SoloEncounter then 0.8 else 1.0)
+		local dmg = if MonsterEncounterRules ~= nil
+			then MonsterEncounterRules.AttackDamage(self.Spec, self.SoloEncounter)
+			else (tonumber(self.Spec.AttackDamage) or 12) * (if self.SoloEncounter then 0.8 else 1.0)
 		damage:TakeDamage(dmg, zoneId, self.Spec.LeakSeverity or 0.4)
 	end
 	local root = shipRoot(self.Ctx)
@@ -2517,16 +2681,22 @@ function MonsterEncounterService:_applyAttack(now: number)
 			end)
 		end
 	end
-	local vulnerableSeconds = (tonumber(self.Spec.VulnerableSeconds) or 4.5) * (if self.SoloEncounter then 1.25 else 1.0)
+	local vulnerableSeconds = if MonsterEncounterRules ~= nil
+		then MonsterEncounterRules.CounterplaySeconds(self.Spec, self.SoloEncounter)
+		else (tonumber(self.Spec.VulnerableSeconds) or 4.5) * (if self.SoloEncounter then 1.25 else 1.0)
 	self:_enterPhase("VulnerableWindow", now, vulnerableSeconds, false)
 	self.VulnerableUntil = self.PhaseEndsAt
+	local vulnNotice = if MonsterEncounterRules ~= nil then MonsterEncounterRules.VulnerableNotice(self.MonsterId, self.Spec, self.SoloEncounter) else nil
 	self:_notice(self:_augmentNotice({
 		Kind = "Vulnerable",
 		MonsterId = self.MonsterId,
-		Title = "Weak point exposed!",
-		Body = if self.MonsterId == "Kraken" and (self.Spec.AttackStyle or "Grapple") == "Grapple"
-			then "The tentacle is braced on the rail — harpoon it now."
-			else "The serpent surfaces — fire the harpoons now.",
+		Title = if type(vulnNotice) == "table" and type(vulnNotice.Title) == "string" then vulnNotice.Title else "Weak point exposed!",
+		Body = if type(vulnNotice) == "table" and type(vulnNotice.Body) == "string" then vulnNotice.Body
+			elseif self.MonsterId == "Kraken" and (self.Spec.AttackStyle or "Grapple") == "Grapple"
+				then "The tentacle is braced on the rail — harpoon it now."
+				else "The serpent surfaces — fire the harpoons now.",
+		Objective = type(vulnNotice) == "table" and vulnNotice.Objective or nil,
+		CounterplaySeconds = vulnerableSeconds,
 		Health = self.Health,
 		MaxHealth = self.MaxHealth,
 		ExpiresAt = now + vulnerableSeconds,
@@ -2847,7 +3017,9 @@ function MonsterEncounterService:_resolve(outcome: string)
 	pcall(function()
 		self:_clearTrapVisuals()
 	end)
-	local retreatSeconds = (self.Spec ~= nil and tonumber(self.Spec.RetreatSeconds)) or 4.0
+	local retreatSeconds = if MonsterEncounterRules ~= nil
+		then MonsterEncounterRules.RetreatDuration(self.Spec)
+		else ((self.Spec ~= nil and tonumber(self.Spec.RetreatSeconds)) or 4.0)
 	self:_enterPhase("Resolved", now, retreatSeconds, false)
 	self:_setAttr("TT_MonsterLastOutcome", outcome)
 	self:_setAttr("TT_MonsterHealth", math.max(0, self.Health))
@@ -2867,12 +3039,19 @@ function MonsterEncounterService:_resolve(outcome: string)
 			end
 		end
 	end
+	local outcomeCopy = if MonsterEncounterRules ~= nil then MonsterEncounterRules.OutcomeCopy(monsterId, spec, outcome) else nil
 	local resolvedNotice = self:_augmentNotice({
 		Kind = "Resolved",
 		MonsterId = monsterId,
 		Outcome = outcome,
-		Title = if outcome == "Defeated" then "Monster defeated!" elseif outcome == "DrivenOff" then "Monster driven off!" else "You escaped the monster",
-		Body = if spec ~= nil then spec.DisplayName .. " — " .. outcome else tostring(outcome),
+		Title = if type(outcomeCopy) == "table" and type(outcomeCopy.Title) == "string" then outcomeCopy.Title
+			elseif outcome == "Defeated" then "Monster defeated!"
+			elseif outcome == "DrivenOff" then "Monster driven off!"
+			else "You escaped the monster",
+		Body = if type(outcomeCopy) == "table" and type(outcomeCopy.Body) == "string" then outcomeCopy.Body
+			elseif spec ~= nil then spec.DisplayName .. " — " .. outcome
+			else tostring(outcome),
+		Objective = if MonsterEncounterRules ~= nil then MonsterEncounterRules.EncounterObjective(monsterId, spec) else nil,
 		ExpiresAt = now + 8,
 	})
 	for _, player in ipairs(sessionCrew(self.Ctx, self.SessionId)) do
@@ -2883,7 +3062,12 @@ function MonsterEncounterService:_resolve(outcome: string)
 		end
 	end
 	if self.Ctx.Analytics ~= nil and type(self.Ctx.Analytics.Log) == "function" then
-		self.Ctx.Analytics.Log(firstCrewPlayer(self.Ctx, self.SessionId), "MajorMonsterResolved", 1)
+		local primary = firstCrewPlayer(self.Ctx, self.SessionId)
+		self.Ctx.Analytics.Log(primary, "MajorMonsterResolved", 1)
+		local code = if AnalyticsSchema ~= nil and type(AnalyticsSchema.OutcomeCode) == "function"
+			then AnalyticsSchema.OutcomeCode(outcome)
+			else (if outcome == "Defeated" then 1 elseif outcome == "DrivenOff" then 2 else 3)
+		self.Ctx.Analytics.Log(primary, "MajorEncounterOutcome", code)
 	end
 	if self.Ctx.ServiceUtil ~= nil then
 		if type(self.Ctx.ServiceUtil.incrementCounter) == "function" then
@@ -3182,7 +3366,9 @@ function MonsterEncounterService:_stepEncounter(now: number)
 					self:_resolve("DrivenOff")
 					return
 				end
-				local approachSeconds = math.max(2.0, (tonumber(spec.AttackInterval) or 8.0) - (tonumber(spec.TelegraphSeconds) or 3.0))
+				local approachSeconds = if MonsterEncounterRules ~= nil
+					then MonsterEncounterRules.ApproachDuration(spec)
+					else math.max(2.0, (tonumber(spec.AttackInterval) or 8.0) - (tonumber(spec.TelegraphSeconds) or 3.0))
 				self:_enterPhase("Approaching", now, approachSeconds, true)
 			end
 		end
@@ -3306,7 +3492,16 @@ function MonsterEncounterService:Start()
 		self:Step(step)
 	end)
 	if self.Ctx.Remotes ~= nil and self.Ctx.Remotes.HarpoonRequest ~= nil then
+		local harpoonRate = setmetatable({}, { __mode = "k" })
 		self.Ctx.Remotes.HarpoonRequest.OnServerEvent:Connect(function(player, stationId, aim)
+			-- Receiver-side sanity rate limit before any station/aim/encounter work,
+			-- including rejected shots while no weak point is exposed.
+			local nowClock = os.clock()
+			local lastAt = harpoonRate[player]
+			if lastAt ~= nil and nowClock - lastAt < 0.08 then
+				return
+			end
+			harpoonRate[player] = nowClock
 			if type(stationId) ~= "string" or #stationId < 1 or #stationId > 48 then
 				return
 			end
@@ -3330,6 +3525,9 @@ function MonsterEncounterService:Start()
 						return
 					end
 					if not isFiniteNumber(aim.X) or not isFiniteNumber(aim.Y) or not isFiniteNumber(aim.Z) then
+						return
+					end
+					if math.sqrt(aim.X * aim.X + aim.Y * aim.Y + aim.Z * aim.Z) > 1e4 then
 						return
 					end
 				else

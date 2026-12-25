@@ -166,7 +166,7 @@ local StormOceanConfig = {
 	WindDirection = WIND_HEADING, -- canonical storm wind heading toward (22, 0, -10): atan2(-10, 22) ~= -0.4266 rad; 0 = +X
 	SwellDirection = SWELL_HEADING, -- legacy +Z swell heading for LongSwell/CrossSwell; 0 = +X, pi/2 = +Z
 	WindSpeed = 58,
-	WaveCount = 10,
+	WaveCount = 20,
 	SeaDepth = 1000,
 	WavePreset = "stormy",
 	SteepnessBudget = 0.68,
@@ -203,11 +203,17 @@ local StormOceanConfig = {
 			timeScale = 1.14,
 			maxFoamOpacity = 0.86,
 			SuggestedState = "VeryRough",
-			ComponentKeys = { "microA", "chopA", "chopB", "windA", "windB", "crossA", "crossB", "longA", "longB", "hugeA" },
+			ComponentKeys = {
+				"microA", "microB", "microC", "microD",
+				"chopA", "chopB", "chopC", "chopD",
+				"windA", "windB", "windC", "windD",
+				"crossA", "crossB", "crossC",
+				"longA", "longB", "hugeA", "packB", "packC",
+			},
 			WaveClasses = {
-				small = { count = 3, weight = 0.38 },
-				medium = { count = 4, weight = 0.30 },
-				big = { count = 2, weight = 0.20 },
+				small = { count = 8, weight = 0.38 },
+				medium = { count = 7, weight = 0.30 },
+				big = { count = 4, weight = 0.20 },
 				huge = { count = 1, weight = 0.12 },
 			},
 		},
@@ -216,11 +222,17 @@ local StormOceanConfig = {
 			timeScale = 1.06,
 			maxFoamOpacity = 0.62,
 			SuggestedState = "Rough",
-			ComponentKeys = { "microA", "chopA", "windA", "windB", "crossA", "crossB", "longA", "longB", "hugeA" },
+			ComponentKeys = {
+				"microA", "microB", "microC", "microD",
+				"chopA", "chopB", "chopC", "chopD",
+				"windA", "windB", "windC", "windD",
+				"crossA", "crossB", "crossC",
+				"longA", "longB", "hugeA", "packB", "packC",
+			},
 			WaveClasses = {
-				small = { count = 2, weight = 0.42 },
-				medium = { count = 4, weight = 0.32 },
-				big = { count = 2, weight = 0.19 },
+				small = { count = 8, weight = 0.42 },
+				medium = { count = 7, weight = 0.32 },
+				big = { count = 4, weight = 0.19 },
 				huge = { count = 1, weight = 0.07 },
 			},
 		},
@@ -229,24 +241,45 @@ local StormOceanConfig = {
 			timeScale = 1.00,
 			maxFoamOpacity = 0.42,
 			SuggestedState = "Moderate",
-			ComponentKeys = { "microA", "chopA", "windA", "windB", "crossA", "crossB", "longA", "longB" },
+			ComponentKeys = {
+				"microA", "microB", "microC", "microD",
+				"chopA", "chopB", "chopC", "chopD",
+				"windA", "windB", "windC", "windD",
+				"crossA", "crossB", "crossC",
+				"longA", "longB", "packB", "packC",
+			},
 			WaveClasses = {
-				small = { count = 2, weight = 0.46 },
-				medium = { count = 4, weight = 0.36 },
-				big = { count = 2, weight = 0.18 },
+				small = { count = 8, weight = 0.46 },
+				medium = { count = 7, weight = 0.36 },
+				big = { count = 4, weight = 0.18 },
 				huge = { count = 0, weight = 0.0 },
 			},
 		},
 	},
-	-- Explicit five-layer wave field: 6-10 deliberate components per preset from
-	-- one stable component bank (fixed wavelength/direction/phase/key; deep-water
-	-- omega = sqrt(g*k) with 1 stud = 0.28 m).  Classes small/medium/big/huge are
-	-- preserved as metadata; layers drive sea-state amplitude/steepness scaling.
+	-- Explicit five-layer partitioned wave field: 20 deliberate components per
+	-- stormy/normal preset (19 calm, no huge packet) from one stable component
+	-- bank (fixed wavelength/direction/phase/key; deep-water omega = sqrt(g*k)
+	-- with 1 stud = 0.28 m).  Each partition owns a variance share and the
+	-- SeaStateProfiles layer multipliers scale amplitudes without resetting
+	-- phase/direction.  Classes small/medium/big/huge remain metadata and drive
+	-- amplitude ordering/budgets.
 	Spectrum = {
 		TargetHs = 18,
 		PeakWavelength = 250,
 		SteepnessBudget = 0.68,
 		ClassWeights = { small = 0.38, medium = 0.30, big = 0.20, huge = 0.12 },
+		-- Partition variance budget at the VeryRough baseline (sum = 1).  Long
+		-- swell carries most energy, cross-swell and wind-sea share the readable
+		-- storm texture, short chop and micro detail are small residual energy
+		-- (mostly PBR normal-map detail).  This table is the single authority
+		-- StormWaveSet uses to allocate component amplitudes per partition.
+		PartitionVarianceShare = {
+			LongSwell = 0.680,
+			CrossSwell = 0.125,
+			WindSea = 0.140,
+			ShortChop = 0.040,
+			MicroDetail = 0.015,
+		},
 		LayerProfileKeys = {
 			LongSwell = "LongSwell",
 			CrossSwell = "CrossSwell",
@@ -268,7 +301,13 @@ local StormOceanConfig = {
 			ShortChop = 0.16,
 			MicroDetail = 0.12,
 		},
-		-- Localized moving Gaussian envelope for the single rare huge long swell.
+		-- Jacobian foam threshold mapping: threshold = base - (BreakThreshold-0.74)*slope.
+		-- With 20 partitioned directional components crest compression is more
+		-- distributed, so the base sits at 0.76 (foam starts at compression 0.24)
+		-- to keep VeryRough breaking readable without tropical whitewash.
+		FoamThresholdBase = 0.76,
+		FoamThresholdBreakSlope = 0.50,
+		-- Default moving Gaussian envelope (legacy Envelope=true components).
 		Envelope = {
 			sigmaAlong = 230,
 			sigmaCross = 150,
@@ -276,15 +315,56 @@ local StormOceanConfig = {
 			groupSpeedScale = 1.0, -- physical deep-water group speed (contract default)
 			s0 = 0,
 			u0 = 0,
+			modDepth = 0,
+			modCycles = 0,
+			modPhase = 0,
+		},
+		-- Rare packet train library (2-3 long-wavelength trains with distinct
+		-- group velocities, independent along/cross sigmas and slow along-wave
+		-- envelope modulation).  Each train keeps phase continuity through the
+		-- quantized reference epoch (packetEnvelopeEpoch).
+		PacketLibrary = {
+			PrimarySwell = {
+				sigmaAlong = 230,
+				sigmaCross = 150,
+				wrapLength = 3200,
+				groupSpeedScale = 1.0,
+				s0 = 0,
+				u0 = 0,
+				modDepth = 0.18,
+				modCycles = 2,
+				modPhase = 0.6,
+			},
+			SecondarySwell = {
+				sigmaAlong = 300,
+				sigmaCross = 185,
+				wrapLength = 3900,
+				groupSpeedScale = 0.95,
+				s0 = 1150,
+				u0 = -240,
+				modDepth = 0.14,
+				modCycles = 3,
+				modPhase = 2.1,
+			},
+			LongShelf = {
+				sigmaAlong = 190,
+				sigmaCross = 120,
+				wrapLength = 2700,
+				groupSpeedScale = 1.06,
+				s0 = -820,
+				u0 = 310,
+				modDepth = 0.12,
+				modCycles = 2,
+				modPhase = 4.4,
+			},
 		},
 		-- Directions: every component angle = its layer base heading +
 		-- DirectionOffsetDeg. WindSea/ShortChop/MicroDetail follow the
 		-- canonical GlobalWind heading (22, 0, -10); LongSwell/CrossSwell keep
-		-- the legacy +Z swell heading. Long swell stays within +5..+13 deg of
-		-- the swell heading; wind sea and short chop stay within +/-14 deg;
-		-- the two cross-swell components are deliberately angled -36/+32 deg
-		-- with smaller effective layer energy so the sea is not a single train
-		-- of parallel ridges while still propagating broadly with the swell.
+		-- the legacy +Z swell heading. Long swell stays within +-13 deg of the
+		-- swell heading; wind sea and short chop spread across +-22 deg; the
+		-- cross-swell components are deliberately angled -36/+32/-19 deg so the
+		-- sea is a partitioned directional spectrum instead of parallel ridges.
 		LayerBaseHeading = {
 			LongSwell = SWELL_HEADING,
 			CrossSwell = SWELL_HEADING,
@@ -293,29 +373,41 @@ local StormOceanConfig = {
 			MicroDetail = WIND_HEADING,
 		},
 		-- spreadS stays 0 because this bank is explicit (no random sampling).
-		-- Stable deliberate component bank.  NominalAmplitude is the reference
-		-- amplitude before the VeryRough layer multipliers; StormWaveSet rescales
-		-- each preset so the calibrated VeryRough spectrum matches targetHs.
-		-- 38.11 liveliness retune (g = 35.0357, T = sqrt(2*pi*lambda/g)):
-		--   LongSwell  hugeA 250 (6.70 s) longB 205 (6.06 s) longA 175 (5.60 s)
-		--   CrossSwell crossA 120 (4.64 s) crossB 100 (4.23 s)
-		--   WindSea    windA 64 (3.39 s) windB 48 (2.93 s)
-		--   ShortChop  chopA 26 (2.16 s) chopB 22 (1.99 s)
-		--   MicroDetail microA 14 (1.59 s) - tiny amplitude, normal map carries detail
-		-- Mid-frequency (cross + wind sea) nominal amplitudes are raised ~10-15%
-		-- vs the previous bank so the same calibrated Hs feels more alive without
-		-- changing the long-swell dominance or the foldover budget.
+		-- Stable deliberate component bank.  NominalAmplitude is the relative
+		-- weight inside each partition; StormWaveSet allocates each partition's
+		-- variance share in proportion to NominalAmplitude^2 and stores the
+		-- calibrated baseAmplitude before layer multipliers.
+		-- Periods T = sqrt(2*pi*lambda/g), g = 35.0357:
+		--   LongSwell  hugeA 250 (6.70 s) packB 226 (6.38 s) longB 205 (6.06 s)
+		--              packC 194 (5.90 s) longA 175 (5.60 s)
+		--   CrossSwell crossC 135 (4.92 s) crossA 120 (4.64 s) crossB 100 (4.23 s)
+		--   WindSea    windA 64 (3.39 s) windC 58 (3.22 s) windB 48 (2.93 s)
+		--              windD 37 (2.58 s)
+		--   ShortChop  chopA 26 (2.16 s) chopC 24.5 (2.10 s) chopB 22 (1.99 s)
+		--              chopD 19 (1.85 s)
+		--   MicroDetail microC 16.8 (1.74 s) microA 14 (1.59 s) microB 12.6 (1.50 s)
+		--              microD 10.8 (1.39 s) - tiny energy, normal map carries detail
 		ComponentBank = {
 			{ Key = "microA", Layer = "MicroDetail", Class = "small", Wavelength = 14.0, DirectionOffsetDeg = 18, Phase = 0.7, NominalAmplitude = 1.00 },
+			{ Key = "microB", Layer = "MicroDetail", Class = "small", Wavelength = 12.6, DirectionOffsetDeg = -29, Phase = 2.3, NominalAmplitude = 0.70 },
+			{ Key = "microC", Layer = "MicroDetail", Class = "small", Wavelength = 16.8, DirectionOffsetDeg = 30, Phase = 4.1, NominalAmplitude = 0.85 },
+			{ Key = "microD", Layer = "MicroDetail", Class = "small", Wavelength = 10.8, DirectionOffsetDeg = -35, Phase = 5.85, NominalAmplitude = 0.55 },
 			{ Key = "chopA", Layer = "ShortChop", Class = "small", Wavelength = 26.0, DirectionOffsetDeg = -14, Phase = 2.1, NominalAmplitude = 3.00 },
 			{ Key = "chopB", Layer = "ShortChop", Class = "small", Wavelength = 22.0, DirectionOffsetDeg = 12, Phase = 4.4, NominalAmplitude = 1.90 },
+			{ Key = "chopC", Layer = "ShortChop", Class = "small", Wavelength = 24.5, DirectionOffsetDeg = 22, Phase = 5.0, NominalAmplitude = 1.60 },
+			{ Key = "chopD", Layer = "ShortChop", Class = "small", Wavelength = 19.0, DirectionOffsetDeg = -24, Phase = 3.1, NominalAmplitude = 1.35 },
 			{ Key = "windA", Layer = "WindSea", Class = "medium", Wavelength = 64.0, DirectionOffsetDeg = -8, Phase = 1.3, NominalAmplitude = 2.00 },
 			{ Key = "windB", Layer = "WindSea", Class = "medium", Wavelength = 48.0, DirectionOffsetDeg = 6, Phase = 3.7, NominalAmplitude = 1.45 },
+			{ Key = "windC", Layer = "WindSea", Class = "medium", Wavelength = 58.0, DirectionOffsetDeg = -16, Phase = 0.9, NominalAmplitude = 1.50 },
+			{ Key = "windD", Layer = "WindSea", Class = "medium", Wavelength = 37.0, DirectionOffsetDeg = 9, Phase = 4.9, NominalAmplitude = 1.35 },
 			{ Key = "crossA", Layer = "CrossSwell", Class = "medium", Wavelength = 120.0, DirectionOffsetDeg = -36, Phase = 5.2, NominalAmplitude = 2.85 },
 			{ Key = "crossB", Layer = "CrossSwell", Class = "medium", Wavelength = 100.0, DirectionOffsetDeg = 32, Phase = 0.4, NominalAmplitude = 2.50 },
-			{ Key = "longA", Layer = "LongSwell", Class = "big", Wavelength = 175.0, DirectionOffsetDeg = 5, Phase = 2.8, NominalAmplitude = 1.75 },
-			{ Key = "longB", Layer = "LongSwell", Class = "big", Wavelength = 205.0, DirectionOffsetDeg = 13, Phase = 5.6, NominalAmplitude = 1.45 },
-			{ Key = "hugeA", Layer = "LongSwell", Class = "huge", Wavelength = 250.0, DirectionOffsetDeg = -7, Phase = 1.1, NominalAmplitude = 4.30, Envelope = true },
+			{ Key = "crossC", Layer = "CrossSwell", Class = "medium", Wavelength = 135.0, DirectionOffsetDeg = -19, Phase = 2.5, NominalAmplitude = 2.20 },
+			{ Key = "longA", Layer = "LongSwell", Class = "big", Wavelength = 175.0, DirectionOffsetDeg = 5, Phase = 2.8, NominalAmplitude = 2.20 },
+			{ Key = "longB", Layer = "LongSwell", Class = "big", Wavelength = 205.0, DirectionOffsetDeg = 13, Phase = 5.6, NominalAmplitude = 2.00 },
+			{ Key = "hugeA", Layer = "LongSwell", Class = "huge", Wavelength = 250.0, DirectionOffsetDeg = -7, Phase = 1.1, NominalAmplitude = 4.30, PacketKey = "PrimarySwell" },
+			{ Key = "packB", Layer = "LongSwell", Class = "big", Wavelength = 226.0, DirectionOffsetDeg = 9, Phase = 3.3, NominalAmplitude = 2.40, PacketKey = "SecondarySwell" },
+			{ Key = "packC", Layer = "LongSwell", Class = "big", Wavelength = 194.0, DirectionOffsetDeg = -12, Phase = 4.7, NominalAmplitude = 2.10, PacketKey = "LongShelf" },
 		},
 	},
 	-- Rocky storm island: shallow bathymetry makes waves shoal/steepen/break and
@@ -355,10 +447,10 @@ local StormOceanConfig = {
 	},
 	-- Small storm curl meshes at the breaker points (lip spray + shore spray).
 	HeroCurlsEnabled = false, -- curl mesh module available; disabled (flat plate look); shore break uses shoaling foam + spray
-	-- Safe minimum wavelength for the sampled wave set.  Must stay at or below
-	-- the shortest bank component (microA = 14 studs; next shortest chopB = 22)
-	-- so the renderer fast path and OceanWaves slow path include the exact
-	-- same components.
+	-- Safe minimum wavelength for physical/fast-path cutoffs.  Must stay at or
+	-- below the shortest bank component (microD = 10.8 studs) so the renderer
+	-- fast path and OceanWaves slow path retain the same component universe;
+	-- VisualRings applies the visual-only geometry anti-alias fade/floor on top.
 	FilterWavelength = 10,
 
 	-- Lighting/specular styling (renderer-side, independent of Lighting service).
@@ -377,6 +469,28 @@ local StormOceanConfig = {
 	FoamNoiseAmount = 0.36,
 	FoamDecaySeconds = 5.0,
 	MaxFoamOpacity = 0.80,
+
+	-- Caustic look overlay ("Caustic" ocean look): title-menu-style wave-following
+	-- caustic line network rendered as Texture children on OceanNear's UV mesh.
+	-- Only visible while the active look is "Caustic"; base V6/Abyssal/Steel
+	-- appearance is untouched. Asset IDs are the approved WaterCausticsA/B maps
+	-- already used by the title menu (MenuSceneBuilder).
+	CausticLines = {
+		Enabled = true,
+		TileStuds = 44,
+		Color = Color3.fromRGB(205, 222, 232),
+		Transparency = 0.24,
+		ScrollSpeedU = 0.045,
+		ScrollSpeedV = -0.028,
+		SecondaryEnabled = true,
+		SecondaryTextureAsset = "rbxassetid://100144539724164", -- WaterCausticsB
+		SecondaryColor = Color3.fromRGB(214, 255, 248),
+		SecondaryTransparency = 0.42,
+		SecondaryScrollSpeedU = -0.024,
+		SecondaryScrollSpeedV = 0.032,
+		UpdateHz = 12,
+		PrimaryTextureAsset = "rbxassetid://121388592486030", -- WaterCausticsA
+	},
 
 	-- PBR surface-detail stack on the dynamic Near mesh (SurfaceAppearance template):
 	--   ColorMap     = StormOcean_DetailV3 (subtle low-contrast wind-ripple streaks, no foam flecks)
@@ -399,6 +513,42 @@ local StormOceanConfig = {
 		ColorMapAsset = "rbxassetid://103460126307086", -- StormOcean_DetailV3 (kept)
 		NormalMapAsset = "rbxassetid://118584742704503", -- StormOcean_NormalV6 (uploaded V6)
 		RoughnessMapAsset = "rbxassetid://99490818682928", -- StormOcean_RoughnessV6 (uploaded V6)
+	},
+
+	-- Visual sampler / wavelength anti-aliasing policy (shared OceanVisualSampling).
+	-- The live surface stays one continuous OceanNear EditableMesh; the
+	-- ring descriptors below describe the near/mid/far filter bands used for
+	-- filtered amplitude diagnostics, cadence priorities and future ring split.
+	VisualRings = {
+		Enabled = true,
+		MinSamples = 4.0,
+		FullSamples = 6.0,
+		HardFilterWavelength = 10,
+		Rings = {
+			-- OceanNear is the single live warped surface (cells 28 / 2000 studs):
+			-- its center spacing is ~8.7 studs (HANDOFF 2026-12-24), so the
+			-- policy descriptor states that effective spacing explicitly.
+			{ name = "OceanNear", size = 2000, cells = 28, spacing = 8.7, holeCells = 0, filterWavelength = 30, minSamples = 4, fullSamples = 6, cadenceHz = 60, visible = true },
+			{ name = "OceanMid", size = 1200, cells = 60, spacing = 20, holeCells = 20, filterWavelength = 120, minSamples = 4, fullSamples = 6, cadenceHz = 30, visible = false },
+			{ name = "OceanFar", size = 2400, cells = 60, spacing = 40, holeCells = 30, filterWavelength = 240, minSamples = 4, fullSamples = 6, cadenceHz = 20, visible = false },
+		},
+	},
+	-- Reflection / glitter / lightning-response tuning (renderer reads only;
+	-- the weather/lighting/sky owners keep sole control of global lighting).
+	Reflections = {
+		Enabled = true,
+		FresnelPhysicalBlend = 1.0, -- 1 = Schlick Fresnel governs grazing falloff
+		GlitterStrength = 0.16,
+		GlitterBaseRoughness = 0.42,
+		GlitterRoughnessState = 0.18,
+		GlitterCap = 0.20,
+		LightningPulseDecaySeconds = 0.38,
+		LightningCloudLocalBlend = 0.10,
+		LightningRange = 420,
+		LightningSigma = 190,
+		LightningLocalBoost = 0.55,
+		LightningLaneBoost = 0.25,
+		HeroReflectionFlag = "OceanHeroReflections",
 	},
 
 	-- Optional defaults for the client lighting tune / debug.

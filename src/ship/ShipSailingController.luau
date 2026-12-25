@@ -8,18 +8,23 @@ Persistent actuators (created once on the ship root):
   SailForce         VectorForce  @ SailForceReference (above CoM -> heel)
   KeelForce         VectorForce  @ KeelForceReference (lateral resistance)
   RudderForce       VectorForce  @ RudderForceReference (aft -> yaw)
-  StabilityTorque   Torque       (righting + angular damping + gentle capsize recovery)
-  YawAssistTorque   Torque       (capped low-speed steering assist, separate from rudder)
+  TurnDragForce     VectorForce  @ YawHydrodynamicAttachment (root centre, turn drag)
+  StabilityTorque   Torque       (roll/pitch righting + damping + capsize recovery)
+  YawHydrodynamicTorque Torque   (world +Y linear+quadratic damping + soft limit)
+  YawAssistTorque   Torque       (compatibility actuator; production contribution zero)
 
 Ship local axes: forward = -Z, starboard = +X, up = +Y.
-One RunService.PreSimulation connection drives all of it; no CFrame or
-velocity teleports.
+One RunService.PreSimulation connection drives all of it unless constructed with
+opts.externalStep / opts.skipAutoStart (then ShipPhysicsCoordinator calls the
+public step(dt, context) once per physics frame); no CFrame or velocity
+teleports.
 
 The aux motor (controls.AuxMotorEnabled) adds a smoothed forward/reverse drive
 on top of the sail polar.  A bidirectional, water-relative speed governor blocks
 positive forward force above MaxForwardSpeed and negative forward force below
--MaxReverseSpeed.  Low-speed yaw assist adds a separate capped torque that
-fades out by ~7 studs/s and reverses when moving astern.
+-MaxReverseSpeed.  Low-speed yaw assist is disabled in production
+(LowSpeedYawAssist = 0); steering authority comes from the empirical signed
+u*|u| rudder force plus world-Y hydrodynamic yaw damping.
 ]]
 
 local ShipSailingController = {}
@@ -33,9 +38,21 @@ ShipSailingController.SailMaxWindSpeed = 36.0
 ShipSailingController.DefaultMaxForwardSpeed = 32.0
 ShipSailingController.DefaultMaxReverseSpeed = 8.0
 ShipSailingController.DefaultMaxAuxMotorAccel = 2.4
-ShipSailingController.DefaultLowSpeedYawAssist = 0.6
+ShipSailingController.DefaultLowSpeedYawAssist = 0.0
 ShipSailingController.DefaultSailMaxAccel = 15.0
 ShipSailingController.DefaultSailLateralMaxAccel = 6.0
+ShipSailingController.DefaultRudderAccel = 0.0020
+ShipSailingController.DefaultRudderMaxAccel = 1.25
+ShipSailingController.DefaultRudderResponse = 1.8
+ShipSailingController.DefaultRudderMaxAngleDeg = 24.0
+ShipSailingController.DefaultRudderDeadzone = 0.06
+ShipSailingController.DefaultRudderCurveExponent = 1.25
+ShipSailingController.DefaultYawDampingLinear = 0.75
+ShipSailingController.DefaultYawDampingQuadratic = 0.12
+ShipSailingController.DefaultYawSoftLimitStart = 0.16
+ShipSailingController.DefaultYawSoftLimitGain = 2.5
+ShipSailingController.DefaultRudderDragRatio = 0.18
+ShipSailingController.TurnRadiusSentinel = 9999
 ShipSailingController.LowSpeedAsternFadeSpeed = 7.0
 ShipSailingController.LowSpeedAuthorityFloor = 0.18
 
@@ -327,28 +344,294 @@ function ShipSailingController.computeKeelAccel(lateralSpeed, controls)
 	return accel
 end
 
+--- Effective helm rudder input after normalized deadzone + response exponent.
+-- |raw| <= RudderDeadzone -> 0; above it the remaining range renormalizes to
+-- 0..1 and is shaped by ^RudderCurveExponent, preserving sign symmetry.
+function ShipSailingController.computeRudderInput(rudderInput, controls)
+	local c = controls or {}
+	local raw = math.clamp(num(rudderInput, 0), -1, 1)
+	local deadzone = math.clamp(num(c.RudderDeadzone, ShipSailingController.DefaultRudderDeadzone), 0, 0.99)
+	local exponent = math.max(num(c.RudderCurveExponent, ShipSailingController.DefaultRudderCurveExponent), 1e-3)
+	local mag = math.abs(raw)
+	if mag <= deadzone then
+		return 0
+	end
+	local norm = math.clamp((mag - deadzone) / (1 - deadzone), 0, 1)
+	if norm <= 0 then
+		return 0
+	end
+	local shaped = norm ^ exponent
+	if shaped ~= shaped or shaped == math.huge then
+		return 0
+	end
+	return if raw < 0 then -shaped else shaped
+end
+
+--- Rudder command angle in degrees for an effective (post-deadzone/exponent)
+-- helm input, scaled by RudderMaxAngleDeg.
+function ShipSailingController.computeRudderCommandDeg(rudderEffective, controls)
+	local c = controls or {}
+	local maxAngle = math.max(num(c.RudderMaxAngleDeg, ShipSailingController.DefaultRudderMaxAngleDeg), 0)
+	return math.clamp(num(rudderEffective, 0), -1, 1) * maxAngle
+end
+
+--- First-order helm smoothing toward `target` at RudderResponse (1/s).
+-- Pure/exponential, no overshoot; zero dt holds the current value.
+function ShipSailingController.computeRudderResponse(current, target, dt, controls)
+	local c = controls or {}
+	return approach(num(current, 0), num(target, 0), num(c.RudderResponse, ShipSailingController.DefaultRudderResponse), num(dt, 0))
+end
+
 --- Rudder lateral accel (signed along `right`) at the stern reference.
--- Positive rudder input (+1 = turn starboard) pushes the stern to port.
-function ShipSailingController.computeRudderAccel(rudderInput, forwardSpeed, controls)
-	local u = forwardSpeed or 0
-	local raw = controls.RudderAccel * (rudderInput or 0) * u * math.abs(u)
-	local clamped = math.clamp(raw, -controls.RudderMaxAccel, controls.RudderMaxAccel)
+-- Empirical signed u*|u| law: zero at zero forward flow, quadratic scaling
+-- below saturation, astern reverses sign. Positive rudder input (+1 = turn
+-- starboard) pushes the stern to port (negative `right` accel).
+function ShipSailingController.computeRudderAccel(rudderInput, forwardSpeed, controls, authorityScale)
+	local c = controls or {}
+	local input = math.clamp(num(rudderInput, 0), -1, 1)
+	local u = num(forwardSpeed, 0)
+	local coeff = math.max(num(c.RudderAccel, ShipSailingController.DefaultRudderAccel), 0)
+	local maxAccel = math.max(num(c.RudderMaxAccel, ShipSailingController.DefaultRudderMaxAccel), 0)
+	local scale = math.clamp(num(authorityScale, 1), 0, 2)
+	local raw = coeff * input * u * math.abs(u) * scale
+	local clamped = math.clamp(raw, -maxAccel * math.max(scale, 1e-6), maxAccel * math.max(scale, 1e-6))
 	local accel = -clamped
-	if accel ~= accel then
+	if accel ~= accel or accel == math.huge or accel == -math.huge then
 		return 0
 	end
 	return accel
 end
 
-local function horizontalUnit(v, fallback)
+--- Yaw hydrodynamic damping angular acceleration about world +Y (rad/s^2).
+-- accel = -(c1*r + c2*r*|r| + soft(r)) where soft(r) is a C1-smooth soft
+-- limiter that activates only above |r| > YawSoftLimitStart:
+--   excess = |r| - start; soft = gain * excess^2 / (excess + start)
+-- Always opposes yaw; zero at zero yaw; finite for any input.
+function ShipSailingController.computeYawDampingAccel(yawRate, controls)
+	local c = controls or {}
+	local r = num(yawRate, 0)
+	if r == 0 then
+		return 0
+	end
+	local mag = math.abs(r)
+	local c1 = math.max(num(c.YawDampingLinear, ShipSailingController.DefaultYawDampingLinear), 0)
+	local c2 = math.max(num(c.YawDampingQuadratic, ShipSailingController.DefaultYawDampingQuadratic), 0)
+	local softStart = math.max(num(c.YawSoftLimitStart, ShipSailingController.DefaultYawSoftLimitStart), 0)
+	local softGain = math.max(num(c.YawSoftLimitGain, ShipSailingController.DefaultYawSoftLimitGain), 0)
+	local accelMag = c1 * mag + c2 * mag * mag
+	local excess = mag - softStart
+	if excess > 0 and softGain > 0 then
+		local denom = excess + softStart
+		if denom > 1e-6 then
+			accelMag += softGain * excess * excess / denom
+		else
+			accelMag += softGain * excess
+		end
+	end
+	if accelMag ~= accelMag or accelMag == math.huge or accelMag == -math.huge then
+		return 0
+	end
+	return if r > 0 then -accelMag else accelMag
+end
+
+--- World-space yaw damping torque vector (about +Y) for yaw rate `yawRate`
+-- (rad/s about world +Y) and yaw inertia `inertia`. Torque = I_y * accel.
+function ShipSailingController.computeYawDampingTorque(yawRate, inertia, controls)
+	local accel = ShipSailingController.computeYawDampingAccel(yawRate, controls)
+	local I = num(inertia, 0)
+	if I <= 0 or accel == 0 then
+		return Vector3.zero
+	end
+	local y = accel * I
+	if y ~= y or y == math.huge or y == -math.huge then
+		return Vector3.zero
+	end
+	return Vector3.new(0, y, 0)
+end
+
+--- Yaw inertia estimate for a box hull: I_y = mass * (sizeX^2 + sizeZ^2) / 12.
+-- Falls back to `mass` when dimensions are missing/invalid.
+function ShipSailingController.computeYawInertia(mass, sizeX, sizeZ)
+	local m = num(mass, 0)
+	if m <= 0 then
+		return 0
+	end
+	local x = num(sizeX, 0)
+	local z = num(sizeZ, 0)
+	if x <= 0 or z <= 0 then
+		return m
+	end
+	local inertia = m * (x * x + z * z) / 12
+	if inertia ~= inertia or inertia <= 0 or inertia == math.huge then
+		return m
+	end
+	return inertia
+end
+
+--- Bounded rudder-induced turn drag acceleration (horizontal Vector3) opposite
+-- the water-relative horizontal velocity (velX, velZ). Magnitude is
+-- min(|rudderSideAccel| * RudderDragRatio, RudderMaxAccel * RudderDragRatio):
+-- zero at neutral rudder or at rest, never along the velocity direction.
+function ShipSailingController.computeTurnDragAccel(rudderSideAccel, velX, velZ, controls)
+	local c = controls or {}
+	local side = num(rudderSideAccel, 0)
+	local vx = num(velX, 0)
+	local vz = num(velZ, 0)
+	local ratio = math.clamp(num(c.RudderDragRatio, ShipSailingController.DefaultRudderDragRatio), 0, 1)
+	if side == 0 or ratio <= 0 then
+		return Vector3.zero
+	end
+	local speed = math.sqrt(vx * vx + vz * vz)
+	if speed < 1e-4 or speed ~= speed or speed == math.huge then
+		return Vector3.zero
+	end
+	local maxSide = math.max(num(c.RudderMaxAccel, ShipSailingController.DefaultRudderMaxAccel), 0)
+	local mag = math.min(math.abs(side), maxSide) * ratio
+	if mag <= 0 or mag ~= mag then
+		return Vector3.zero
+	end
+	local accel = Vector3.new(-(vx / speed) * mag, 0, -(vz / speed) * mag)
+	if accel.X ~= accel.X or accel.Z ~= accel.Z then
+		return Vector3.zero
+	end
+	return accel
+end
+
+local WEATHER_DEFAULTS = {
+	Lull = 0.0, EyeRelief = 0.15, StormBuilding = 0.35, FullStorm = 0.65, Squall = 0.85, Extreme = 1.0,
+	Calm = 0.0, Moderate = 0.20, Rough = 0.40, VeryRough = 0.65, Huge = 0.85, VeryHuge = 0.95, Phenomenal = 1.0,
+	calm = 0.05, normal = 0.30, stormy = 0.65,
+}
+
+--- Resolve 0..1 weather handling difficulty from live replicated attributes
+--- (stage first, then sea state, then legacy preset; optional injection for
+--- tests via a plain environment table with GetAttribute or fields).
+function ShipSailingController.resolveWeatherDifficulty(ws, config)
+	local cfg = config or configCache
+	local wh = if type(cfg) == "table" then cfg.WeatherHandling else nil
+	if type(wh) ~= "table" then
+		wh = {}
+	end
+	local function attr(name)
+		if ws == nil then
+			return nil
+		end
+		local ok, value = pcall(function()
+			if type(ws.GetAttribute) == "function" then
+				return ws:GetAttribute(name)
+			end
+			return ws[name]
+		end)
+		if ok then
+			return value
+		end
+		return nil
+	end
+	local stage = attr("StormWeatherStage")
+	if type(stage) == "string" then
+		local map = wh.Difficulty
+		if type(map) == "table" and type(map[stage]) == "number" then
+			return math.clamp(map[stage], 0, 1)
+		end
+		if type(WEATHER_DEFAULTS[stage]) == "number" then
+			return math.clamp(WEATHER_DEFAULTS[stage], 0, 1)
+		end
+	end
+	local sea = attr("StormWeatherSeaState")
+	if type(sea) == "string" then
+		local map = wh.SeaStateDifficulty
+		if type(map) == "table" and type(map[sea]) == "number" then
+			return math.clamp(map[sea], 0, 1)
+		end
+		if type(WEATHER_DEFAULTS[sea]) == "number" then
+			return math.clamp(WEATHER_DEFAULTS[sea], 0, 1)
+		end
+	end
+	local preset = attr("StormOceanPresetName")
+	if type(preset) == "string" then
+		local map = wh.PresetDifficulty
+		if type(map) == "table" and type(map[preset]) == "number" then
+			return math.clamp(map[preset], 0, 1)
+		end
+		if type(WEATHER_DEFAULTS[preset]) == "number" then
+			return math.clamp(WEATHER_DEFAULTS[preset], 0, 1)
+		end
+	end
+	local wind = attr("GlobalWind")
+	if wind == nil and ws ~= nil then
+		local okW, prop = pcall(function()
+			if type(ws.GetPropertyChangedSignal) == "function" then
+				return ws.GlobalWind
+			end
+			return ws.GlobalWind
+		end)
+		if okW and typeof ~= nil and typeof(prop) == "Vector3" then
+			wind = prop
+		end
+	end
+	if typeof ~= nil and typeof(wind) == "Vector3" then
+		return math.clamp(wind.Magnitude / 60, 0, 1)
+	end
+	return math.clamp(num(wh.DefaultDifficulty, 0.35), 0, 1)
+end
+
+local function lerpFactor(normalValue, stormValue, t)
+	return normalValue + (stormValue - normalValue) * t
+end
+
+--- Weather handling factors: difficulty 0 = forgiving normal weather, 1 =
+--- severe storm. Normal weather gets slightly stronger helm authority; storms
+--- reduce helm/sail/keel authority and auto-reef lateral sail load, while
+--- righting stability is boosted so heavy weather is challenging, not lethal.
+function ShipSailingController.weatherHandlingFactors(difficulty, config)
+	local cfg = config or configCache
+	local wh = if type(cfg) == "table" then cfg.WeatherHandling else nil
+	if type(wh) ~= "table" then
+		wh = {}
+	end
+	local d = math.clamp(num(difficulty, num(wh.DefaultDifficulty, 0.35)), 0, 1)
+	local f = {
+		Difficulty = d,
+		RudderAuthority = lerpFactor(num(wh.RudderAuthorityNormal, 1.16), num(wh.RudderAuthorityStorm, 0.82), d),
+		RudderResponse = lerpFactor(num(wh.RudderResponseNormal, 1.14), num(wh.RudderResponseStorm, 0.86), d),
+		YawDamping = lerpFactor(num(wh.YawDampingNormal, 1.00), num(wh.YawDampingStorm, 0.92), d),
+		Keel = lerpFactor(num(wh.KeelNormal, 1.00), num(wh.KeelStorm, 0.86), d),
+		SailLateral = lerpFactor(num(wh.SailLateralNormal, 1.00), num(wh.SailLateralStorm, 0.55), d),
+		SailDrive = lerpFactor(num(wh.SailDriveNormal, 1.00), num(wh.SailDriveStorm, 0.82), d),
+		Stability = lerpFactor(num(wh.StabilityNormal, 1.00), num(wh.StabilityStorm, 1.35), d),
+		TurnDrag = lerpFactor(num(wh.TurnDragNormal, 1.00), num(wh.TurnDragStorm, 1.12), d),
+	}
+	return f
+end
+
+--- Turn radius estimate R = |V| / |r| for horizontal speed and yaw rate.
+-- Returns TurnRadiusSentinel when yaw rate is ~0 (or non-finite), and clamps
+-- huge values to the sentinel so telemetry stays finite.
+function ShipSailingController.computeTurnRadius(speed, yawRate)
+	local v = if type(speed) == "number" then speed else 0
+	local r = if type(yawRate) == "number" then yawRate else 0
+	if v ~= v or r ~= r or v == math.huge or v == -math.huge or r == math.huge or r == -math.huge then
+		return ShipSailingController.TurnRadiusSentinel
+	end
+	if math.abs(r) < 1e-4 then
+		return ShipSailingController.TurnRadiusSentinel
+	end
+	local radius = math.abs(v) / math.abs(r)
+	if radius ~= radius or radius > ShipSailingController.TurnRadiusSentinel then
+		return ShipSailingController.TurnRadiusSentinel
+	end
+	return radius
+end
+
+local function unitAxis(v, fallback)
 	if v == nil then
 		return fallback
 	end
-	local f = Vector3.new(v.X, 0, v.Z)
-	if f.Magnitude < 1e-4 then
+	local mag = v.Magnitude
+	if mag < 1e-4 or mag ~= mag or mag == math.huge then
 		return fallback
 	end
-	return f.Unit
+	return v / mag
 end
 
 --- Stability torque (world space) for the current up vector + angular velocity.
@@ -364,8 +647,10 @@ function ShipSailingController.computeStabilityTorque(up, angVel, mass, stabilit
 	local thresholdRad = math.rad(stability.CapsizeThresholdDeg or 105)
 	local capCos = math.cos(thresholdRad)
 	local capsized = upY < capCos
-	local fwd = horizontalUnit(forward, nil)
-	local rgt = horizontalUnit(right, nil)
+	-- Keep true 3D ship-local axes so righting/damping always stay perpendicular
+	-- to local up (zero local-Y/yaw leakage when pitched and rolling together).
+	local fwd = unitAxis(forward, nil)
+	local rgt = unitAxis(right, nil)
 	local errAxis = up:Cross(yAxis)
 	local errMag = errAxis.Magnitude
 	local dir
@@ -390,6 +675,20 @@ function ShipSailingController.computeStabilityTorque(up, angVel, mass, stabilit
 		rollRighting = rollRighting + (recoveryAccel - rollRighting) * recovery
 		pitchRighting = pitchRighting + (recoveryAccel - pitchRighting) * recovery
 		capAccel = math.max(stability.MaxTorqueAccel, recoveryAccel)
+	else
+		-- Progressive anti-capsize guard for ordinary storm healing: below the
+		-- knee the ship rolls naturally; approaching dangerous heel the righting
+		-- gain ramps smoothly so the vessel cannot be rolled over and stuck.
+		local tiltDeg = math.deg(math.acos(math.clamp(upY, -1, 1)))
+		local guardStart = num(stability.HeelGuardStartDeg, 38)
+		local guardMax = math.max(guardStart + 1, num(stability.HeelGuardMaxDeg, 80))
+		local guardGain = math.max(0, num(stability.HeelGuardGain, 2.5))
+		if tiltDeg > guardStart then
+			local t = math.clamp((tiltDeg - guardStart) / (guardMax - guardStart), 0, 1)
+			local guard = 1 + guardGain * t * t
+			rollRighting *= guard
+			pitchRighting *= guard
+		end
 	end
 	-- Scale righting with sin(tilt) so small heel gets a gentle correction, but
 	-- never vanish at exact 180 deg (sin=0): past 135 deg ramp toward full torque.
@@ -457,6 +756,9 @@ function ShipSailingController.new(ship, opts)
 	self.stability = self.config.Stability
 	self.getWind = opts.getWind
 	self.sampler = opts.sampler or requireShared("WaterSurfaceSampler")
+	-- External-step mode: ShipPhysicsCoordinator owns the single PreSimulation
+	-- loop and calls step(dt, context) with the shared per-step sample time.
+	self.externalStep = opts.externalStep == true or opts.skipAutoStart == true
 
 	self.enabled = true
 	self.introActive = false
@@ -515,6 +817,15 @@ function ShipSailingController.new(ship, opts)
 	self.sailForce = makeForce("SailForce", self.sailRef)
 	self.keelForce = makeForce("KeelForce", self.keelRef)
 	self.rudderForce = makeForce("RudderForce", self.rudderRef)
+	-- Centre-of-mass hull drag/brake/anchor/moor force (ApplyAtCenterOfMass=true)
+	-- keeps braking and anchor hold from pitching the ship at the mast reference.
+	self.hullDragForce = Instance.new("VectorForce")
+	self.hullDragForce.Name = "HullDragForce"
+	self.hullDragForce.Attachment0 = self.thrustRef or self.keelRef or self.rudderRef
+	self.hullDragForce.ApplyAtCenterOfMass = true
+	self.hullDragForce.RelativeTo = Enum.ActuatorRelativeTo.World
+	self.hullDragForce.Force = Vector3.zero
+	self.hullDragForce.Parent = root
 
 	local torqueAtt = root:FindFirstChild("StabilityAttachment")
 	if torqueAtt == nil then
@@ -530,16 +841,39 @@ function ShipSailingController.new(ship, opts)
 	self.stabilityTorque.Torque = Vector3.zero
 	self.stabilityTorque.Parent = root
 
-	local yawAtt = root:FindFirstChild("YawAssistAttachment")
+	local yawAtt = root:FindFirstChild("YawHydrodynamicAttachment")
 	if yawAtt == nil then
 		yawAtt = Instance.new("Attachment")
-		yawAtt.Name = "YawAssistAttachment"
+		yawAtt.Name = "YawHydrodynamicAttachment"
 		yawAtt.Position = Vector3.zero
 		yawAtt.Parent = root
 	end
+	self.yawHydroAttachment = yawAtt
+	self.yawHydrodynamicTorque = Instance.new("Torque")
+	self.yawHydrodynamicTorque.Name = "YawHydrodynamicTorque"
+	self.yawHydrodynamicTorque.Attachment0 = yawAtt
+	self.yawHydrodynamicTorque.RelativeTo = Enum.ActuatorRelativeTo.World
+	self.yawHydrodynamicTorque.Torque = Vector3.zero
+	self.yawHydrodynamicTorque.Parent = root
+
+	self.turnDragForce = Instance.new("VectorForce")
+	self.turnDragForce.Name = "TurnDragForce"
+	self.turnDragForce.Attachment0 = yawAtt
+	self.turnDragForce.ApplyAtCenterOfMass = false
+	self.turnDragForce.RelativeTo = Enum.ActuatorRelativeTo.World
+	self.turnDragForce.Force = Vector3.zero
+	self.turnDragForce.Parent = root
+
+	local yawAssistAtt = root:FindFirstChild("YawAssistAttachment")
+	if yawAssistAtt == nil then
+		yawAssistAtt = Instance.new("Attachment")
+		yawAssistAtt.Name = "YawAssistAttachment"
+		yawAssistAtt.Position = Vector3.zero
+		yawAssistAtt.Parent = root
+	end
 	self.yawAssistTorque = Instance.new("Torque")
 	self.yawAssistTorque.Name = "YawAssistTorque"
-	self.yawAssistTorque.Attachment0 = yawAtt
+	self.yawAssistTorque.Attachment0 = yawAssistAtt
 	self.yawAssistTorque.RelativeTo = Enum.ActuatorRelativeTo.World
 	self.yawAssistTorque.Torque = Vector3.zero
 	self.yawAssistTorque.Parent = root
@@ -564,7 +898,18 @@ function ShipSailingController.new(ship, opts)
 		curtainDrag = false,
 		wind = Vector3.zero,
 		waterForwardSpeed = 0,
+		waterLateralSpeed = 0,
+		sideslipDeg = 0,
 		yawAssistTorque = Vector3.zero,
+		yawRateRad = 0,
+		yawRateDeg = 0,
+		yawDampingAccel = 0,
+		yawDampingTorque = Vector3.zero,
+		rudderInput = 0,
+		rudderCommandDeg = 0,
+		rudderSideAccel = 0,
+		turnRadiusEstimate = ShipSailingController.TurnRadiusSentinel,
+		turnDragAccel = 0,
 	}
 	return self
 end
@@ -574,7 +919,9 @@ function ShipSailingController:_zeroActuators()
 	if self.sailForce ~= nil then self.sailForce.Force = Vector3.zero end
 	if self.keelForce ~= nil then self.keelForce.Force = Vector3.zero end
 	if self.rudderForce ~= nil then self.rudderForce.Force = Vector3.zero end
+	if self.turnDragForce ~= nil then self.turnDragForce.Force = Vector3.zero end
 	if self.stabilityTorque ~= nil then self.stabilityTorque.Torque = Vector3.zero end
+	if self.yawHydrodynamicTorque ~= nil then self.yawHydrodynamicTorque.Torque = Vector3.zero end
 	if self.yawAssistTorque ~= nil then self.yawAssistTorque.Torque = Vector3.zero end
 end
 
@@ -597,13 +944,19 @@ function ShipSailingController:_getDebugFolder(ws)
 end
 
 function ShipSailingController:start()
-	if self._destroyed or self._conn ~= nil then
+	if self._destroyed or self._conn ~= nil or self.externalStep then
 		return
 	end
 	local RunService = game:GetService("RunService")
 	self._conn = RunService.PreSimulation:Connect(function(dt)
 		self:_step(dt)
 	end)
+end
+
+--- Public coordinator entry point. Uses the shared per-step server timestamp
+--- from `context.Now` when available so sailing and buoyancy sample one sea frame.
+function ShipSailingController:step(dt, context)
+	return self:_step(dt, context)
 end
 
 function ShipSailingController:stop()
@@ -620,7 +973,16 @@ function ShipSailingController:destroy()
 	end
 	self._destroyed = true
 	self:stop()
-	for _, inst in ipairs({ self.introDriveForce, self.sailForce, self.keelForce, self.rudderForce, self.stabilityTorque, self.yawAssistTorque }) do
+	for _, inst in ipairs({
+		self.introDriveForce,
+		self.sailForce,
+		self.keelForce,
+		self.rudderForce,
+		self.turnDragForce,
+		self.stabilityTorque,
+		self.yawHydrodynamicTorque,
+		self.yawAssistTorque,
+	}) do
 		if inst ~= nil then
 			pcall(function()
 				inst:Destroy()
@@ -750,7 +1112,7 @@ function ShipSailingController:_resolveWind(ws)
 	return Vector3.new(d.X or 22, d.Y or 0, d.Z or -10)
 end
 
-function ShipSailingController:_step(dt)
+function ShipSailingController:_step(dt, context)
 	local root = self.root
 	if root == nil or root.Parent == nil then
 		return
@@ -773,6 +1135,8 @@ function ShipSailingController:_step(dt)
 	local mass = if okMass and type(assemblyMass) == "number" and assemblyMass > 0 then assemblyMass else 1
 
 	local controls = self.controls
+	local weatherDifficulty = ShipSailingController.resolveWeatherDifficulty(ws, self.config)
+	local weatherFactors = ShipSailingController.weatherHandlingFactors(weatherDifficulty, self.config)
 	local forward = flatten(cf.LookVector, Vector3.new(0, 0, -1))
 	local right = flatten(cf.RightVector, Vector3.new(1, 0, 0))
 	local up = cf.UpVector
@@ -786,13 +1150,21 @@ function ShipSailingController:_step(dt)
 		end
 	end
 
-	-- Smooth helm inputs.
+	-- Smooth helm inputs. Rudder is additionally shaped by the normalized
+	-- deadzone + response exponent before it drives force/drag/telemetry.
 	local smooth = self.smooth
 	local throttleResponse = num(controls.ThrottleResponse, 2.2)
 	smooth.throttle = approach(smooth.throttle, self.input.Throttle, throttleResponse, dt)
-	smooth.rudder = approach(smooth.rudder, self.input.Rudder, num(controls.RudderResponse, 3.2), dt)
+	smooth.rudder = approach(
+		smooth.rudder,
+		self.input.Rudder,
+		num(controls.RudderResponse, ShipSailingController.DefaultRudderResponse) * weatherFactors.RudderResponse,
+		dt
+	)
 	smooth.sailTrim = approach(smooth.sailTrim, self.input.SailTrim, num(controls.SailTrimResponse, 1.8), dt)
 	smooth.brake = approach(smooth.brake, self.input.Brake, throttleResponse, dt)
+	local rudderEffective = ShipSailingController.computeRudderInput(smooth.rudder, controls)
+	local rudderCommandDeg = ShipSailingController.computeRudderCommandDeg(rudderEffective, controls)
 
 	-- Water-relative forward speed at the root (used by governor + yaw assist).
 	local waterForwardSpeed = ShipSailingController.computeForwardSpeed(
@@ -855,13 +1227,22 @@ function ShipSailingController:_step(dt)
 			vSail.X, vSail.Y, vSail.Z,
 			forward, right, trimScale, controls, forwardSpeed, mass
 		)
-		local accelVec = forward * driveAccel + right * latAccel
+		local accelVec = forward * (driveAccel * weatherFactors.SailDrive) + right * (latAccel * weatherFactors.SailLateral)
 
 		if math.abs(smooth.throttle) > 1e-4 then
 			local motorAccel = ShipSailingController.computeAuxMotorAccel(smooth.throttle, controls)
 			if motorAccel ~= 0 then
 				accelVec += forward * motorAccel
 			end
+		end
+
+		-- Bidirectional water-relative speed governor applies to DRIVE (sail +
+		-- motor) only, before braking, so brake drag can still slow a vessel at
+		-- or above MaxReverseSpeed instead of being stripped by the governor.
+		local fwdAccel = accelVec.X * forward.X + accelVec.Z * forward.Z
+		local governedFwdAccel = ShipSailingController.computeSpeedGovernor(fwdAccel, waterForwardSpeed, controls)
+		if governedFwdAccel ~= fwdAccel then
+			accelVec -= forward * (fwdAccel - governedFwdAccel)
 		end
 
 		if smooth.brake > 1e-4 then
@@ -873,19 +1254,12 @@ function ShipSailingController:_step(dt)
 			end
 		end
 
-		-- Bidirectional water-relative speed governor: block positive forward
-		-- force above MaxForwardSpeed and negative forward force below
-		-- -MaxReverseSpeed (sail, motor and brake combined).
-		local fwdAccel = accelVec.X * forward.X + accelVec.Z * forward.Z
-		local governedFwdAccel = ShipSailingController.computeSpeedGovernor(fwdAccel, waterForwardSpeed, controls)
-		if governedFwdAccel ~= fwdAccel then
-			accelVec -= forward * (fwdAccel - governedFwdAccel)
-		end
-
 		sailForceVec = accelVec * mass
 	end
 
-	-- Curtain drag (short transient after the bow enters the waterfall).
+	-- Hull drag forces (curtain / mooring / anchor hold) act at the centre of
+	-- mass so they do not add a large bow-down pitch torque at SailForceReference.
+	local hullDragAccel = Vector3.zero
 	local curtainActive = os.clock() < self.curtainDragUntil
 	if curtainActive then
 		local vRel = linVel - current
@@ -893,7 +1267,7 @@ function ShipSailingController:_step(dt)
 		local sp = vh.Magnitude
 		if sp > 0.05 then
 			local mag = self.introCfg.CurtainDragAccel or 1.2
-			sailForceVec -= vh / sp * (mag * mass)
+			hullDragAccel -= vh / sp * mag
 		end
 	end
 	if root:GetAttribute("TT_Moored") == true then
@@ -905,7 +1279,7 @@ function ShipSailingController:_step(dt)
 		local sp = vh.Magnitude
 		if sp > 0.05 then
 			local mooredDecel = math.min(sp * 6.0, 14.0)
-			sailForceVec -= vh / sp * (mooredDecel * mass)
+			hullDragAccel -= vh / sp * mooredDecel
 		end
 	elseif root:GetAttribute("TT_AnchorHolding") == true then
 		local vRel = linVel - current
@@ -913,27 +1287,35 @@ function ShipSailingController:_step(dt)
 		local sp = vh.Magnitude
 		if sp > 0.05 then
 			local anchorDecel = math.min(sp * 2.4, 6.0)
-			sailForceVec -= vh / sp * (anchorDecel * mass)
+			hullDragAccel -= vh / sp * anchorDecel
 		end
 	end
 	if self.sailForce ~= nil then
 		self.sailForce.Force = sailForceVec
 	end
+	if self.hullDragForce ~= nil then
+		self.hullDragForce.Force = hullDragAccel * mass
+	end
 
 	-- 3. Keel / rudder / stability ------------------------------------------------
 	local keelForceVec = Vector3.zero
 	local rudderForceVec = Vector3.zero
+	local rudderSideAccel = 0
+	local turnDragAccelVec = Vector3.zero
+	local vRelCoM = linVel - current
 	-- Local water-relative flow at the keel/rudder reference points. Each sample
-	-- uses the same raw shared server clock (never pre-scaled), with current as
-	-- the safe fallback when the sampler/wave set is unavailable.
-	-- Shared sample time note: buoyancy takes its own raw GetServerTimeNow() per
-	-- step; both are identical raw clock domains and timeScale is applied once in
-	-- WaterSurfaceSampler/OceanWaves. A shared per-step timestamp can be passed
-	-- in later without changing the sampler contract.
+	-- uses the coordinator-provided context.Now when present (one shared raw sea
+	-- frame per step), else the raw shared server clock, with current as the
+	-- safe fallback when the sampler/wave set is unavailable.
 	local sharedNow = nil
-	pcall(function()
-		sharedNow = ws:GetServerTimeNow()
-	end)
+	if type(context) == "table" and type(context.Now) == "number" and context.Now == context.Now
+		and context.Now ~= math.huge and context.Now ~= -math.huge then
+		sharedNow = context.Now
+	else
+		pcall(function()
+			sharedNow = ws:GetServerTimeNow()
+		end)
+	end
 	local function localWaterRelative(ref: BasePart, scratch: any): Vector3
 		local worldPos = ref.WorldPosition
 		local hullVel = root:GetVelocityAtPosition(worldPos)
@@ -953,16 +1335,23 @@ function ShipSailingController:_step(dt)
 		if keelRef ~= nil then
 			local vKeel = localWaterRelative(keelRef, self._keelScratch)
 			local lat = vKeel.X * right.X + vKeel.Z * right.Z
-			local keelAccel = ShipSailingController.computeKeelAccel(lat, controls)
+			local keelAccel = ShipSailingController.computeKeelAccel(lat, controls) * weatherFactors.Keel
 			keelForceVec = right * (keelAccel * mass)
 		end
 		local rudderRef = self.rudderRef
 		if rudderRef ~= nil then
 			local vRudder = localWaterRelative(rudderRef, self._rudderScratch)
 			local u = vRudder.X * forward.X + vRudder.Z * forward.Z
-			local rudderAccel = ShipSailingController.computeRudderAccel(smooth.rudder, u, controls)
-			rudderForceVec = right * (rudderAccel * mass)
+			-- Stern force at RudderForceReference (ApplyAtCenterOfMass=false),
+			-- driven by the deadzone/exponent-shaped helm input.
+			rudderSideAccel = ShipSailingController.computeRudderAccel(rudderEffective, u, controls, weatherFactors.RudderAuthority)
+			rudderForceVec = right * (rudderSideAccel * mass)
 		end
+		-- Turn-induced hull drag opposite the water-relative horizontal velocity;
+		-- proportional to |rudder side accel| * RudderDragRatio, zero at neutral.
+		turnDragAccelVec = ShipSailingController.computeTurnDragAccel(
+			rudderSideAccel, vRelCoM.X, vRelCoM.Z, controls
+		) * weatherFactors.TurnDrag
 	end
 	if self.keelForce ~= nil then
 		self.keelForce.Force = keelForceVec
@@ -970,20 +1359,46 @@ function ShipSailingController:_step(dt)
 	if self.rudderForce ~= nil then
 		self.rudderForce.Force = rudderForceVec
 	end
+	if self.turnDragForce ~= nil then
+		self.turnDragForce.Force = turnDragAccelVec * mass
+	end
 
 	-- Stability torque: compute the desired angular acceleration (mass = 1 gives
 	-- rad/s^2 directly with the existing MaxTorqueAccel cap) and convert it to a
 	-- torque with the real rigid-body inertia of the mass-carrying ShipRoot
 	-- (mass is concentrated in the root; welded visuals are Massless). Roll has a
 	-- much smaller inertia than pitch, so a single scalar inertia whipsaws roll.
-	local alpha, capsizedNow = ShipSailingController.computeStabilityTorque(up, angVel, 1, self.stability, nil, forward, right)
-	local torque = Vector3.zero
 	local inertiaX, inertiaY, inertiaZ = mass, mass, mass
 	local rootSize = root.Size
-	if rootSize ~= nil and rootSize.X > 0 and rootSize.Y > 0 and rootSize.Z > 0 then
+	local hasBoxSize = rootSize ~= nil and rootSize.X > 0 and rootSize.Y > 0 and rootSize.Z > 0
+	if hasBoxSize then
 		inertiaX = mass * (rootSize.Y * rootSize.Y + rootSize.Z * rootSize.Z) / 12
-		inertiaY = mass * (rootSize.X * rootSize.X + rootSize.Z * rootSize.Z) / 12
+		-- Yaw inertia uses the shared controller box estimate.
+		inertiaY = ShipSailingController.computeYawInertia(mass, rootSize.X, rootSize.Z)
 		inertiaZ = mass * (rootSize.X * rootSize.X + rootSize.Y * rootSize.Y) / 12
+	end
+	-- Weather righting boost is folded into the stability table BEFORE the
+	-- MaxTorqueAccel cap inside computeStabilityTorque (so the cap still holds).
+	local stab = self._weatherStability
+	if stab == nil then
+		stab = {}
+		self._weatherStability = stab
+	end
+	for k, v in pairs(self.stability) do
+		stab[k] = v
+	end
+	local stabScale = tonumber(weatherFactors.Stability) or 1.0
+	local baseRollR = tonumber(self.stability.RollRightingAccel) or tonumber(self.stability.RightingAccel) or 6.0
+	local basePitchR = tonumber(self.stability.PitchRightingAccel) or tonumber(self.stability.RightingAccel) or 6.0
+	local baseRollD = tonumber(self.stability.RollAngularDamping) or tonumber(self.stability.AngularDampingAccel) or 0.0
+	local basePitchD = tonumber(self.stability.PitchAngularDamping) or tonumber(self.stability.AngularDampingAccel) or 0.0
+	stab.RollRightingAccel = baseRollR * stabScale
+	stab.PitchRightingAccel = basePitchR * stabScale
+	stab.RollAngularDamping = baseRollD * (0.92 + 0.18 * weatherDifficulty)
+	stab.PitchAngularDamping = basePitchD * (0.92 + 0.18 * weatherDifficulty)
+	local alpha, capsizedNow = ShipSailingController.computeStabilityTorque(up, angVel, 1, stab, nil, cf.LookVector, cf.RightVector)
+	local torque = Vector3.zero
+	if hasBoxSize then
 		local localAlpha = cf:VectorToObjectSpace(alpha)
 		torque = cf:VectorToWorldSpace(Vector3.new(localAlpha.X * inertiaX, localAlpha.Y * inertiaY, localAlpha.Z * inertiaZ))
 	else
@@ -998,22 +1413,35 @@ function ShipSailingController:_step(dt)
 		self.stabilityTorque.Torque = torque
 	end
 
-	-- Low-speed yaw assist: separate capped torque (independent of the rudder
-	-- force), authority from water-relative forward speed, reverses astern.
-	local yawAssistTorqueVec = Vector3.zero
-	if mode == "Sailing" then
-		local yawAssistAlpha = ShipSailingController.computeYawAssist(smooth.rudder, waterForwardSpeed, controls)
-		if yawAssistAlpha ~= 0 then
-			yawAssistTorqueVec = cf:VectorToWorldSpace(Vector3.new(0, yawAssistAlpha * inertiaY, 0))
-		end
+	-- Dedicated world-Y hydrodynamic yaw damping at root centre: always opposes
+	-- yaw, zero at zero yaw, smooth soft limiter above YawSoftLimitStart. Kept
+	-- separate from the roll/pitch-only StabilityTorque.
+	local worldY = Vector3.new(0, 1, 0)
+	local yawRate = angVel:Dot(worldY)
+	local yawDampingAccel = ShipSailingController.computeYawDampingAccel(yawRate, controls) * weatherFactors.YawDamping
+	local yawDampingTorqueVec = Vector3.new(0, yawDampingAccel * inertiaY, 0)
+	if yawDampingTorqueVec.Y ~= yawDampingTorqueVec.Y
+		or yawDampingTorqueVec.Y == math.huge or yawDampingTorqueVec.Y == -math.huge then
+		yawDampingTorqueVec = Vector3.zero
+		yawDampingAccel = 0
 	end
+	if self.yawHydrodynamicTorque ~= nil then
+		self.yawHydrodynamicTorque.Torque = yawDampingTorqueVec
+	end
+
+	-- Low-speed yaw assist is disabled in production (no hidden motor / no
+	-- pivot-in-place): the compatibility actuator stays present but always zero.
+	local yawAssistTorqueVec = Vector3.zero
 	if self.yawAssistTorque ~= nil then
-		self.yawAssistTorque.Torque = yawAssistTorqueVec
+		self.yawAssistTorque.Torque = Vector3.zero
 	end
 
 	-- Stats ------------------------------------------------------------------
-	local vRelCoM = linVel - current
 	local speedThroughWater = math.sqrt(vRelCoM.X * vRelCoM.X + vRelCoM.Z * vRelCoM.Z)
+	local waterLateralSpeed = vRelCoM.X * right.X + vRelCoM.Z * right.Z
+	local sideslipDeg = math.deg(math.atan2(waterLateralSpeed, math.abs(waterForwardSpeed)))
+	local turnRadiusEstimate = ShipSailingController.computeTurnRadius(speedThroughWater, yawRate)
+	local turnDragAccel = turnDragAccelVec.Magnitude
 	local heelDeg = math.deg(math.atan2(Vector3.new(0, 1, 0):Dot(cf.RightVector), up.Y))
 	local pitchDeg = math.deg(math.asin(math.clamp(cf.LookVector.Y, -1, 1)))
 	local tiltDeg = math.deg(math.acos(math.clamp(up.Y, -1, 1)))
@@ -1041,7 +1469,20 @@ function ShipSailingController:_step(dt)
 	stats.curtainDrag = curtainActive
 	stats.wind = wind
 	stats.waterForwardSpeed = waterForwardSpeed
+	stats.waterLateralSpeed = waterLateralSpeed
+	stats.sideslipDeg = sideslipDeg
 	stats.yawAssistTorque = yawAssistTorqueVec
+	stats.yawRateRad = yawRate
+	stats.yawRateDeg = math.deg(yawRate)
+	stats.yawDampingAccel = yawDampingAccel
+	stats.yawDampingTorque = yawDampingTorqueVec
+	stats.rudderInput = rudderEffective
+	stats.rudderCommandDeg = rudderCommandDeg
+	stats.rudderSideAccel = rudderSideAccel
+	stats.turnRadiusEstimate = turnRadiusEstimate
+	stats.turnDragAccel = turnDragAccel
+	stats.weatherDifficulty = weatherDifficulty
+	stats.weatherFactors = weatherFactors
 
 	self._publishAccum += dt
 	if self._publishAccum >= (self.config.Buoyancy.StatsPublishInterval or 0.1) then
@@ -1065,6 +1506,21 @@ function ShipSailingController:_step(dt)
 			folder:SetAttribute("ShipBrake", stats.brake)
 			folder:SetAttribute("ShipWaterForwardSpeed", stats.waterForwardSpeed)
 			folder:SetAttribute("ShipYawAssistTorque", stats.yawAssistTorque)
+			folder:SetAttribute("ShipYawRateRad", stats.yawRateRad)
+			folder:SetAttribute("ShipYawRateDeg", stats.yawRateDeg)
+			folder:SetAttribute("ShipYawDampingTorque", stats.yawDampingTorque)
+			folder:SetAttribute("ShipYawDampingAccel", stats.yawDampingAccel)
+			folder:SetAttribute("ShipRudderInput", stats.rudderInput)
+			folder:SetAttribute("ShipRudderCommandDeg", stats.rudderCommandDeg)
+			folder:SetAttribute("ShipRudderSideAccel", stats.rudderSideAccel)
+			folder:SetAttribute("ShipWaterLateralSpeed", stats.waterLateralSpeed)
+			folder:SetAttribute("ShipSideslipDeg", stats.sideslipDeg)
+			folder:SetAttribute("ShipTurnRadiusEstimate", stats.turnRadiusEstimate)
+			folder:SetAttribute("ShipTurnDragAccel", stats.turnDragAccel)
+			folder:SetAttribute("ShipWeatherDifficulty", weatherDifficulty)
+			folder:SetAttribute("ShipRudderAuthorityFactor", weatherFactors.RudderAuthority)
+			folder:SetAttribute("ShipStabilityFactor", weatherFactors.Stability)
+			folder:SetAttribute("ShipSailLateralFactor", weatherFactors.SailLateral)
 		end
 	end
 end

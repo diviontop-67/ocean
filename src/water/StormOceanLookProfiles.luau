@@ -1,7 +1,7 @@
 --!strict
 --[[
 StormOceanLookProfiles - data-only definitions for the three Revision 4 ocean
-surface looks: NorthAtlanticV6 (baseline), AbyssalGlass and WindCombedSteel.
+surface looks: NorthAtlanticV6 (baseline), AbyssalGlass, WindCombedSteel and Caustic.
 
 Pure data + pure functions only. This module never creates Instances, touches
 services, mutates shared tables or starts update loops.
@@ -20,7 +20,7 @@ weather stage remains the primary colour authority and the look only applies
 its fixed multipliers / capped tints. Revision 4 Sections 50-53.
 ]]
 
-export type LookId = "NorthAtlanticV6" | "AbyssalGlass" | "WindCombedSteel"
+export type LookId = "NorthAtlanticV6" | "AbyssalGlass" | "WindCombedSteel" | "Caustic"
 
 export type BandMap = {
 	Band0: number,
@@ -103,6 +103,7 @@ local LOOK_ORDER: { LookId } = {
 	"NorthAtlanticV6",
 	"AbyssalGlass",
 	"WindCombedSteel",
+	"Caustic",
 }
 
 local DEFAULT_LOOK_ID: LookId = "NorthAtlanticV6"
@@ -341,17 +342,18 @@ local LOOKS: { [LookId]: LookProfile } = {
 	}),
 
 	AbyssalGlass = makeProfile("AbyssalGlass", "Abyssal Glass", "Abyssal Glass", {
-		-- Rev4 51.2: deep troughs, calm lower faces, slightly legible shoulders.
-		-- Tint blend stays at/below the 0.04 cap. Band0 keeps the pure 0.92
-		-- multiplier (no tint lift) so near-black troughs stay deep; Band1-3
-		-- use the profile's blue-grey tint up to the 0.04 cap.
-		BandMultipliers = bandMap(0.92, 0.94, 0.98, 1.04),
-		BandBlends = bandMap(0.00, 0.02, 0.04, 0.04),
-		BandTint = rgb(88, 106, 122),
-		SpecularReference = rgb(224, 234, 240),
-		FresnelReference = rgb(103, 130, 150),
-		SpecularReferenceBlend = 0.08,
-		FresnelReferenceBlend = 0.08,
+		-- Navy revision (2026-12-25, luminance-corrected): reuse V6's alpha-fleck
+		-- overlay ColorMap + V6 roughness so the vertex ramp is not covered by an
+		-- opaque grey layer. Multipliers stay at/near 1 so FullStorm keeps V6-like
+		-- visible navy luminance instead of crushing to black; the navy hue comes
+		-- from medium-luminance tint blends and cool Fresnel/Specular references.
+		BandMultipliers = bandMap(0.94, 0.97, 1.00, 1.02),
+		BandBlends = bandMap(0.03, 0.14, 0.20, 0.24),
+		BandTint = rgb(30, 70, 122),
+		SpecularReference = rgb(200, 226, 246),
+		FresnelReference = rgb(66, 112, 160),
+		SpecularReferenceBlend = 0.10,
+		FresnelReferenceBlend = 0.24,
 		SpecularPower = 24,
 		SpecularStrength = 0.12,
 		SpecularThreshold = 0.70,
@@ -368,24 +370,27 @@ local LOOKS: { [LookId]: LookProfile } = {
 		ScrollMultiplier = 0.72,
 		UVAngleOffsetDeg = 4,
 		Material = materialMaps(
-			"assets/textures/ocean/abyssal_glass/StormOcean_AbyssalGlass_Color.png",
+			"assets/textures/Storm_WaterDetail.png",
 			"assets/textures/ocean/abyssal_glass/StormOcean_AbyssalGlass_Normal.png",
-			"assets/textures/ocean/abyssal_glass/StormOcean_AbyssalGlass_Roughness.png",
-			"rbxassetid://138364821820287",
+			"assets/textures/StormOcean_RoughnessV6.png",
+			"rbxassetid://103460126307086",
 			"rbxassetid://75122607752023",
-			"rbxassetid://84200227392951"
+			"rbxassetid://99490818682928"
 		),
 	}),
 
 	WindCombedSteel = makeProfile("WindCombedSteel", "Wind-Combed Steel", "Wind-Combed Steel", {
-		-- Rev4 52.2: raise shoulder contrast, blend toward neutral steel-grey.
-		BandMultipliers = bandMap(0.98, 1.00, 1.04, 1.08),
-		BandBlends = bandMap(0.04, 0.07, 0.10, 0.12),
-		BandTint = rgb(124, 140, 151),
-		SpecularReference = rgb(209, 222, 230),
-		FresnelReference = rgb(112, 130, 143),
+		-- Navy revision (2026-12-25, luminance-corrected): same overlay/roughness
+		-- binding as V6 so the base ramp remains navy; wind-combed identity comes
+		-- from the unique normal map, UV tiling/scroll, foam scalars and a bright
+		-- steel-navy tint blend that keeps V6-like luminance.
+		BandMultipliers = bandMap(0.96, 0.99, 1.02, 1.04),
+		BandBlends = bandMap(0.03, 0.12, 0.18, 0.22),
+		BandTint = rgb(42, 84, 136),
+		SpecularReference = rgb(204, 228, 248),
+		FresnelReference = rgb(80, 124, 170),
 		SpecularReferenceBlend = 0.10,
-		FresnelReferenceBlend = 0.10,
+		FresnelReferenceBlend = 0.22,
 		SpecularPower = 46,
 		SpecularStrength = 0.105,
 		SpecularThreshold = 0.77,
@@ -402,12 +407,50 @@ local LOOKS: { [LookId]: LookProfile } = {
 		ScrollMultiplier = 1.16,
 		UVAngleOffsetDeg = 0,
 		Material = materialMaps(
-			"assets/textures/ocean/wind_combed_steel/StormOcean_WindCombedSteel_Color.png",
+			"assets/textures/Storm_WaterDetail.png",
 			"assets/textures/ocean/wind_combed_steel/StormOcean_WindCombedSteel_Normal.png",
-			"assets/textures/ocean/wind_combed_steel/StormOcean_WindCombedSteel_Roughness.png",
-			"rbxassetid://84414282665911",
+			"assets/textures/StormOcean_RoughnessV6.png",
+			"rbxassetid://103460126307086",
 			"rbxassetid://108774385257248",
-			"rbxassetid://114759324122904"
+			"rbxassetid://99490818682928"
+		),
+	}),
+
+	Caustic = makeProfile("Caustic", "Caustic", "Caustic", {
+		-- Title-menu water look: storm-teal body with a wave-following caustic
+		-- line network (WaterCausticsA/B overlay Texture on OceanNear, rendered
+		-- only for this look). Base palette stays close to V6; tints toward the
+		-- title menu trough/crest colours and tiles at 44 studs so caustic lines
+		-- repeat like the harbor water.
+		BandMultipliers = bandMap(1.00, 1.02, 1.04, 1.06),
+		BandBlends = bandMap(0.06, 0.12, 0.18, 0.22),
+		BandTint = rgb(44, 82, 96),
+		SpecularReference = rgb(205, 222, 232),
+		FresnelReference = rgb(112, 158, 176),
+		SpecularReferenceBlend = 0.12,
+		FresnelReferenceBlend = 0.18,
+		SpecularPower = 32,
+		SpecularStrength = 0.10,
+		SpecularThreshold = 0.74,
+		FresnelStrength = 0.14,
+		SpecularCap = 0.18,
+		FoamRimThreshold = 0.68,
+		FoamRimWidth = 0.40,
+		FoamNoiseAmount = 0.40,
+		FoamDecaySeconds = 5.0,
+		MaxFoamOpacity = 0.85,
+		FoamPatchOpacityMultiplier = 1.00,
+		FoamPatchSpawnRateMultiplier = 1.00,
+		TilePeriod = 44,
+		ScrollMultiplier = 1.00,
+		UVAngleOffsetDeg = 0,
+		Material = materialMaps(
+			"assets/textures/Storm_WaterDetail.png",
+			"assets/textures/StormOcean_NormalV6.png",
+			"assets/textures/StormOcean_RoughnessV6.png",
+			"rbxassetid://103460126307086",
+			"rbxassetid://118584742704503",
+			"rbxassetid://99490818682928"
 		),
 	}),
 }

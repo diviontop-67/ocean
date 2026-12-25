@@ -215,6 +215,10 @@ export type WavePacket = {
 	sigmaCross: number, -- Gaussian envelope sigma across direction (studs)
 	wrapLength: number, -- repeating along-wind period (studs)
 	referenceTime: number?, -- shared epoch at which envelope center is at s0
+	key: string?, -- stable packet train key (PrimarySwell / SecondarySwell / LongShelf)
+	modDepth: number?, -- slow along-wave amplitude modulation depth (0..0.5)
+	modRate: number?, -- modulation spatial rate (rad/stud), integer cycles per wrap
+	modPhase: number?, -- modulation phase offset (radians)
 }
 
 export type WaveComponent = {
@@ -234,6 +238,8 @@ export type WaveComponent = {
 	phase: number, -- 0..2*pi
 	angularFrequency: number, -- deep-water omega, radians/s
 	period: number, -- deep-water period 2*pi/omega, seconds
+	effectivePeriod: number?, -- period on the raw clock with timeScale applied
+	groupSpeed: number?, -- deep-water group velocity 0.5*omega/k, studs/s
 	spectralWeight: number, -- sqrt(JONSWAP shape * omega ratio)
 	Q: number, -- Gerstner horizontal coefficient (H_i = Q_i * A_i)
 	steepness: number, -- Q_i * k_i * A_i (base share of steepness budget)
@@ -1001,11 +1007,21 @@ local function evaluate(
 			local invSC: number = 1.0 / math.max(packet.sigmaCross, 1.0)
 			local a: number = sRel * invSA
 			local b: number = uRel * invSC
-			local e: number = math.exp(-(a * a + b * b))
+			local baseEnv: number = math.exp(-(a * a + b * b))
+			local modDepth: number = packet.modDepth or 0.0
+			local modRate: number = packet.modRate or 0.0
+			local mod: number = 1.0
+			local dModDs: number = 0.0
+			if modDepth ~= 0.0 and modRate ~= 0.0 then
+				local modArg: number = modRate * sRel + (packet.modPhase or 0.0)
+				mod = 1.0 + modDepth * math.sin(modArg)
+				dModDs = modDepth * modRate * math.cos(modArg)
+			end
+			local e: number = baseEnv * mod
 			env = e
 			if wantHorizontal then
-				local dEdS: number = e * (-2.0 * a * invSA)
-				local dEdU: number = e * (-2.0 * b * invSC)
+				local dEdS: number = baseEnv * (-2.0 * a * invSA) * mod + baseEnv * dModDs
+				local dEdU: number = baseEnv * (-2.0 * b * invSC) * mod
 				envDx = dEdS * dirX - dEdU * dirZ
 				envDz = dEdS * dirZ + dEdU * dirX
 			end
@@ -1441,10 +1457,13 @@ local function copyWave(wave: WaveComponent): WaveComponent
 		phaseCorrection = wave.phaseCorrection or 0,
 		angularFrequency = wave.angularFrequency,
 		period = wave.period,
+		effectivePeriod = wave.effectivePeriod,
+		groupSpeed = wave.groupSpeed,
 		spectralWeight = wave.spectralWeight,
 		Q = wave.Q,
 		steepness = wave.steepness,
 		packet = if wave.packet ~= nil then {
+			key = wave.packet.key,
 			s0 = wave.packet.s0,
 			u0 = wave.packet.u0,
 			groupSpeed = wave.packet.groupSpeed,
@@ -1452,6 +1471,9 @@ local function copyWave(wave: WaveComponent): WaveComponent
 			sigmaCross = wave.packet.sigmaCross,
 			wrapLength = wave.packet.wrapLength,
 			referenceTime = wave.packet.referenceTime,
+			modDepth = wave.packet.modDepth,
+			modRate = wave.packet.modRate,
+			modPhase = wave.packet.modPhase,
 		} else nil,
 		Class = wave.Class,
 		classIndex = wave.classIndex,

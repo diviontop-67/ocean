@@ -74,18 +74,24 @@ local function reconcile(data: any): { [string]: any }
 	return out
 end
 
-function PlayerDataService:_setUnavailable(player: Player, reason: string)
-	self.Profiles[player] = {
-		Data = nil,
-		Available = false,
-		Dirty = false,
-		Token = nil,
-		Key = "User_" .. tostring(player.UserId),
-		Reason = reason,
-		Loaded = true,
-		LastLoadAttempt = os.clock(),
-		LastSaveAt = os.clock(),
-	}
+function PlayerDataService:_setUnavailable(player: Player, reason: string, expectedEntry: any?)
+	local existing = self.Profiles[player]
+	if expectedEntry ~= nil and existing ~= nil and existing ~= expectedEntry then
+		-- A newer load/entry owns this player; never poison it from an old attempt.
+		return
+	end
+	local entry = if existing ~= nil then existing else {}
+	entry.Data = nil
+	entry.Available = false
+	entry.Dirty = false
+	entry.Token = nil
+	entry.Key = entry.Key or ("User_" .. tostring(player.UserId))
+	entry.Reason = reason
+	entry.Loaded = true
+	entry.Loading = false
+	entry.LastLoadAttempt = os.clock()
+	entry.LastSaveAt = os.clock()
+	self.Profiles[player] = entry
 	pcall(function()
 		player:SetAttribute("ProfileLoaded", false)
 		player:SetAttribute("ProfileAvailable", false)
@@ -146,6 +152,11 @@ function PlayerDataService:Load(player: Player): boolean
 	end
 	local existing = self.Profiles[player]
 	if existing ~= nil then
+		if existing.Loading == true then
+			-- Single-flight: duplicate PlayerAdded/bootstrap/request loads must
+			-- never race their own DataStore lease token.
+			return false
+		end
 		if existing.Loaded == true and existing.Available == true then
 			return true
 		end
@@ -160,6 +171,7 @@ function PlayerDataService:Load(player: Player): boolean
 		Token = nil,
 		Key = "User_" .. tostring(player.UserId),
 		Loaded = false,
+		Loading = true,
 		LastLoadAttempt = os.clock(),
 		LastSaveAt = os.clock(),
 		LastLeaseAt = os.clock(),
@@ -168,13 +180,19 @@ function PlayerDataService:Load(player: Player): boolean
 	}
 	self.Profiles[player] = entry
 	local ok, envelope = self:_loadEnvelope(player)
+	if self.Profiles[player] ~= entry then
+		-- Player removed or entry replaced while yielding.
+		return false
+	end
 	if not ok or type(envelope) ~= "table" then
-		self:_setUnavailable(player, tostring(envelope or "ProfileLoadFailed"))
+		entry.Loading = false
+		self:_setUnavailable(player, tostring(envelope or "ProfileLoadFailed"), entry)
 		return false
 	end
 	entry.Data = reconcile(envelope.Data)
 	entry.Available = true
 	entry.Loaded = true
+	entry.Loading = false
 	entry.Token = if type(envelope.SessionLock) == "table" then envelope.SessionLock.Token else nil
 	entry.Dirty = false
 	entry.LastSaveAt = os.clock()
@@ -375,25 +393,27 @@ function PlayerDataService:RenewLease(player: Player): boolean
 end
 
 function PlayerDataService:Release(player: Player): boolean
+	-- On save failure keep the dirty entry in self.Profiles so SaveAll/BindToClose
+	-- can retry; only a successful release removes it (Save handles that).
 	local ok = self:Save(player, true)
-	local entry = self.Profiles[player]
-	if entry ~= nil and (entry.Available ~= true or entry.StudioMock) then
-		self.Profiles[player] = nil
+	if ok then
+		local entry = self.Profiles[player]
+		if entry ~= nil and entry.StudioMock == true and entry.Dirty ~= true then
+			self.Profiles[player] = nil
+		end
 	end
 	return ok
 end
 
 function PlayerDataService:SaveAll(release: boolean?): ()
-	for player in pairs(self.Profiles) do
-		if player.Parent == Players then
+	for player, entry in pairs(self.Profiles) do
+		if entry ~= nil and (entry.Dirty == true or release == true or player.Parent == Players) then
 			local ok, err = pcall(function()
 				self:Save(player, release)
 			end)
 			if not ok then
 				warn("[PlayerDataService] SaveAll failed: " .. tostring(err))
 			end
-		else
-			self.Profiles[player] = nil
 		end
 	end
 end
@@ -470,6 +490,9 @@ function PlayerDataService:Start(): ()
 end
 
 function PlayerDataService:Stop(): ()
+	pcall(function()
+		self:SaveAll(true)
+	end)
 	for _, c in ipairs(self.Connections) do
 		pcall(function()
 			c:Disconnect()

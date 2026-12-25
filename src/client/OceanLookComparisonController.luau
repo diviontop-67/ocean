@@ -30,6 +30,7 @@ OceanLookComparisonController.Looks = table.freeze({
 	{ Id = "NorthAtlanticV6", Label = "North Atlantic V6" },
 	{ Id = "AbyssalGlass", Label = "Abyssal Glass" },
 	{ Id = "WindCombedSteel", Label = "Wind-Combed Steel" },
+	{ Id = "Caustic", Label = "Caustic" },
 })
 
 OceanLookComparisonController.Stages = table.freeze({
@@ -204,13 +205,17 @@ function OceanLookComparisonController:_buildUi()
 	gui.Parent = playerGui
 	self.Gui = gui
 
+	local lookCount = #OceanLookComparisonController.Looks
+	local stageLabelY = 48 + lookCount * 31 + 6
+	local stageButtonY = stageLabelY + 19
+	local actionY = stageButtonY + 66
 	local frame = Instance.new("Frame")
 	frame.Name = "Panel"
 	frame.BackgroundColor3 = PAL.DarkWood
 	frame.BackgroundTransparency = 0.08
 	frame.BorderSizePixel = 0
 	frame.Position = UDim2.new(0, 12, 0, 150)
-	frame.Size = UDim2.new(0, 308, 0, 302)
+	frame.Size = UDim2.new(0, 308, 0, 271 + lookCount * 31)
 	frame.Parent = gui
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, 10)
@@ -265,7 +270,7 @@ function OceanLookComparisonController:_buildUi()
 	self.StageLabel = Instance.new("TextLabel")
 	self.StageLabel.Name = "StageLabel"
 	self.StageLabel.BackgroundTransparency = 1
-	self.StageLabel.Position = UDim2.new(0, 12, 0, 146)
+	self.StageLabel.Position = UDim2.new(0, 12, 0, stageLabelY)
 	self.StageLabel.Size = UDim2.new(1, -24, 0, 15)
 	self.StageLabel.Font = Enum.Font.GothamBold
 	self.StageLabel.TextSize = 10
@@ -289,7 +294,7 @@ function OceanLookComparisonController:_buildUi()
 			frame,
 			"Stage_" .. stageId,
 			label,
-			UDim2.new(0, 12 + col * 144, 0, 165 + row * 30),
+			UDim2.new(0, 12 + col * 144, 0, stageButtonY + row * 30),
 			UDim2.new(0, 140, 0, 26),
 			false
 		)
@@ -300,11 +305,11 @@ function OceanLookComparisonController:_buildUi()
 		self.StageButtons[stageId] = btn
 	end
 
-	local capture = makeButton(frame, "CaptureComparison", "CAPTURE COMPARISON", UDim2.new(0, 12, 0, 231), UDim2.new(0, 170, 0, 28), true)
+	local capture = makeButton(frame, "CaptureComparison", "CAPTURE COMPARISON", UDim2.new(0, 12, 0, actionY), UDim2.new(0, 170, 0, 28), true)
 	capture.Activated:Connect(function()
 		self:captureComparison()
 	end)
-	local reset = makeButton(frame, "ResetLab", "RESET V6", UDim2.new(1, -118, 0, 231), UDim2.new(0, 106, 0, 28), false)
+	local reset = makeButton(frame, "ResetLab", "RESET V6", UDim2.new(1, -118, 0, actionY), UDim2.new(0, 106, 0, 28), false)
 	reset.Activated:Connect(function()
 		self:reset()
 	end)
@@ -312,7 +317,7 @@ function OceanLookComparisonController:_buildUi()
 	self.StatusLabel = Instance.new("TextLabel")
 	self.StatusLabel.Name = "Status"
 	self.StatusLabel.BackgroundTransparency = 1
-	self.StatusLabel.Position = UDim2.new(0, 12, 0, 263)
+	self.StatusLabel.Position = UDim2.new(0, 12, 0, actionY + 32)
 	self.StatusLabel.Size = UDim2.new(1, -24, 0, 14)
 	self.StatusLabel.Font = Enum.Font.Gotham
 	self.StatusLabel.TextSize = 10
@@ -324,7 +329,7 @@ function OceanLookComparisonController:_buildUi()
 	self.WarningLabel = Instance.new("TextLabel")
 	self.WarningLabel.Name = "Warning"
 	self.WarningLabel.BackgroundTransparency = 1
-	self.WarningLabel.Position = UDim2.new(0, 12, 0, 279)
+	self.WarningLabel.Position = UDim2.new(0, 12, 0, actionY + 48)
 	self.WarningLabel.Size = UDim2.new(1, -24, 0, 16)
 	self.WarningLabel.Font = Enum.Font.GothamBold
 	self.WarningLabel.TextSize = 10

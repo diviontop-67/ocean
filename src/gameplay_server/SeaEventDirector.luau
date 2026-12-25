@@ -57,6 +57,28 @@ local EXPIRED_BODIES = {
 
 local SEED_MOD = 2147483647
 
+-- Server-only scheduled-event hook owned by WorldNetworkAuthority. Fires only
+-- when the authority bindable exists; existing remotes/presentations unchanged.
+local function publishScheduledEvent(descriptor: any): ()
+	local okLookup, bindable = pcall(function()
+		local serverStorage = game:GetService("ServerStorage")
+		if serverStorage == nil then
+			return nil
+		end
+		local found = serverStorage:FindFirstChild("WorldNetworkAuthorityPublishEvent")
+		if found ~= nil and found:IsA("BindableEvent") then
+			return found
+		end
+		return nil
+	end)
+	if not okLookup or bindable == nil then
+		return
+	end
+	pcall(function()
+		bindable:Fire(descriptor)
+	end)
+end
+
 function SeaEventDirector.new(ctx: any)
 	local self = setmetatable({}, SeaEventDirector)
 	self.Ctx = ctx
@@ -325,11 +347,44 @@ function SeaEventDirector:_spawnEvent(eventType: string, rng: Random): boolean
 	end
 	table.insert(self.ActiveEvents, entry)
 	self:_notice(nil, self:_startedPayload(entry))
+	self:_publishScheduledEvent(entry)
 	if self.Ctx.ServiceUtil ~= nil then
 		self.Ctx.ServiceUtil.incrementCounter("QA_AmbientEventsSpawned", 1)
 		self.Ctx.ServiceUtil.setDebugAttribute("ActiveAmbientEvents", #self.ActiveEvents)
 	end
 	return true
+end
+
+function SeaEventDirector:_publishScheduledEvent(entry: any, durationOverride: number?)
+	if type(entry) ~= "table" then
+		return
+	end
+	local sessionId = self.SessionId
+	if type(sessionId) ~= "string" or #sessionId < 1 or #sessionId > 64 then
+		local ok, ws = pcall(function()
+			return Workspace:GetAttribute("TT_VoyageSessionId")
+		end)
+		if ok and type(ws) == "string" and #ws >= 1 and #ws <= 64 then
+			sessionId = ws
+		end
+	end
+	if type(sessionId) ~= "string" or sessionId == "" then
+		return
+	end
+	local spawnTime = tonumber(entry.SpawnTime) or 0
+	local duration = durationOverride
+	if duration == nil then
+		duration = math.max(0, (tonumber(entry.ExpiresAt) or spawnTime) - spawnTime)
+	end
+	publishScheduledEvent({
+		EventId = entry.EventId,
+		SessionId = sessionId,
+		Type = "SeaEvent:" .. tostring(entry.EventType),
+		Seed = tonumber(entry.Seed) or 1,
+		StartTime = spawnTime,
+		Position = entry.Position,
+		Duration = math.max(0, duration),
+	})
 end
 
 function SeaEventDirector:_removeEvent(index: number, entry: any, reason: string?, now: number?)
@@ -355,6 +410,11 @@ function SeaEventDirector:_removeEvent(index: number, entry: any, reason: string
 	end
 	if reason == "Expired" or reason == "Reset" or reason == "Stop" then
 		self:_notice(nil, self:_expiredPayload(entry, now or Workspace:GetServerTimeNow(), reason))
+	end
+	do
+		local removedAt = now or Workspace:GetServerTimeNow()
+		local elapsed = math.max(0, removedAt - (tonumber(entry.SpawnTime) or removedAt))
+		self:_publishScheduledEvent(entry, elapsed)
 	end
 	if self.Ctx.ServiceUtil ~= nil then
 		self.Ctx.ServiceUtil.setDebugAttribute("ActiveAmbientEvents", #self.ActiveEvents)
@@ -513,7 +573,14 @@ function SeaEventDirector:Start()
 	local remotes = self.Ctx ~= nil and self.Ctx.Remotes or nil
 	local stateRemote = remotes ~= nil and remotes.RequestGameplayState or nil
 	if stateRemote ~= nil and stateRemote:IsA("RemoteEvent") and self.RequestConnection == nil then
+		local lastRequestAt = setmetatable({}, { __mode = "k" })
 		self.RequestConnection = stateRemote.OnServerEvent:Connect(function(player)
+			local nowClock = os.clock()
+			local lastAt = lastRequestAt[player]
+			if lastAt ~= nil and nowClock - lastAt < 0.5 then
+				return
+			end
+			lastRequestAt[player] = nowClock
 			pcall(function()
 				self:SendActiveEventsToPlayer(player)
 			end)

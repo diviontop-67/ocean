@@ -66,6 +66,7 @@ API:
 Pure exports:
   greenWaterScore, computeInflow, accumulateVolume, drainVolume,
   effectiveGravityLocal, computeWeightForce, weightForceVector,
+  sectorWeightPosition, computeSectorWeight,
   applyInternalFlow, buildSectorLayout, computeDeckTotals, resolveHatchSecured,
   computeDownflood, DEFAULTS, SectorOrder, AllSectorOrder, RemoteName
 ]]
@@ -89,9 +90,9 @@ local DEFAULTS = {
 	SectorCapacityMin = 30.0, -- stud^3 launch range 30..55 per sector
 	SectorCapacityMax = 55.0, -- stud^3 (4 sectors default total ~160 <= 220)
 	VisibleDepthCap = 0.16, -- studs; visual sheet depth cap (launch 0.12..0.20)
-	RailHeightHeightFactor = 0.035,
-	RailHeightMin = 0.9,
-	RailHeightMax = 2.0,
+	RailHeightHeightFactor = 0.065,
+	RailHeightMin = 1.0,
+	RailHeightMax = 2.8,
 	UpdateHz = 10,
 	MaxUpdateDt = 0.2,
 	MaxStepMs = 6.0,
@@ -105,23 +106,63 @@ local DEFAULTS = {
 	ScoreSpeedWeight = 0.30,
 	ScoreBreakingWeight = 0.14,
 	ScoreCompressionWeight = 0.06,
-	InflowDepthRate = 0.08, -- studs/s depth gain at score 1, speed cap (~14.5 stud^3/s default)
-	MaxInflowSharePerSecond = 0.5, -- max fraction of capacity per second
-	MaxEventVolume = 15.0, -- stud^3 per-event/sample ingress cap (launch 10..25)
-	DrainRate = 4.0, -- stud^3/s per wet sector at full depth factor (launch 3..6)
-	StormDrainMultiplier = 0.65, -- 0.5..0.8, never zero
+	InflowDepthRate = 0.065, -- studs/s depth gain at score 1; weather-scaled and drained for survivable storms
+	MaxInflowSharePerSecond = 0.28, -- max fraction of capacity per second
+	MaxEventVolume = 10.0, -- stud^3 per-event/sample ingress cap (launch 10..25)
+	DrainRate = 6.0, -- stud^3/s per wet sector at full depth factor (launch 3..6)
+	StormDrainMultiplier = 0.80, -- 0.5..0.8, never zero
 	DrainDepthRef = 0.10, -- studs depth at which scupper drainage reaches full rate
 	InternalFlowRate = 0.35, -- 1/s per stud of normalized-gravity potential
 	MaxInternalFlowShare = 0.25, -- max fraction exchanged per update
-	DownfloodDepth = 0.10, -- studs local sector depth before open hatches leak (launch 0.08..0.12)
+	DownfloodDepth = 0.08, -- studs local sector depth before open hatches leak (launch 0.08..0.12)
 	DownfloodRate = 5.0, -- stud^3/s total at full excess depth
-	OvertoppedScoreThreshold = 0.25,
+	OvertoppedScoreThreshold = 0.35,
 	OvertoppedScoreRelease = 0.15,
 	OvertoppedCooldown = 0.75, -- seconds between one-shot overtopped events
-	OvertoppedDepth = 0.05, -- studs of water above rail required to score
+	OvertoppedDepth = 0.10, -- studs of water above rail required to score
 }
 
 ShipDeckWaterController.DEFAULTS = DEFAULTS
+
+local WEATHER_INFLOW_SCALE = {
+	Lull = 0.05, EyeRelief = 0.08, StormBuilding = 0.28, FullStorm = 0.72, Squall = 0.92, Extreme = 1.05,
+	Calm = 0.05, Moderate = 0.20, Rough = 0.38, VeryRough = 0.65, Huge = 0.82, VeryHuge = 0.92, Phenomenal = 1.05,
+	calm = 0.08, normal = 0.30, stormy = 0.70,
+}
+
+--- Weather-scaled green-water ingress: normal/Lull weather admits almost no
+--- deck water, storm stages progressively increase overtopping while still
+--- draining fast enough to recover. Accepts Workspace or a table with fields.
+function ShipDeckWaterController.weatherInflowScale(ws)
+	if ws == nil then
+		return 1.0
+	end
+	local function attr(name)
+		local ok, value = pcall(function()
+			if type(ws.GetAttribute) == "function" then
+				return ws:GetAttribute(name)
+			end
+			return ws[name]
+		end)
+		if ok then
+			return value
+		end
+		return nil
+	end
+	local stage = attr("StormWeatherStage")
+	if type(stage) == "string" and type(WEATHER_INFLOW_SCALE[stage]) == "number" then
+		return math.clamp(WEATHER_INFLOW_SCALE[stage], 0.05, 1.1)
+	end
+	local sea = attr("StormWeatherSeaState")
+	if type(sea) == "string" and type(WEATHER_INFLOW_SCALE[sea]) == "number" then
+		return math.clamp(WEATHER_INFLOW_SCALE[sea], 0.05, 1.1)
+	end
+	local preset = attr("StormOceanPresetName")
+	if type(preset) == "string" and type(WEATHER_INFLOW_SCALE[preset]) == "number" then
+		return math.clamp(WEATHER_INFLOW_SCALE[preset], 0.05, 1.1)
+	end
+	return 1.0
+end
 
 -- Local helpers ----------------------------------------------------------------
 
@@ -386,6 +427,39 @@ end
 --- World-space weight force vector for a sector: (0, -volume*density*g, 0).
 function ShipDeckWaterController.weightForceVector(volume, density, gravity)
 	return Vector3.new(0, -ShipDeckWaterController.computeWeightForce(volume, density, gravity), 0)
+end
+
+--- ShipRoot-local application point for a sector's water weight.  The offset
+--- is local to the hull (XZ sector centre + deckY + half local water depth), so
+--- the Attachment rotates with the ship: heeled deck water on the low side is
+--- weighted down there, producing a natural roll/small sway moment purely from
+--- the existing world-down VectorForce (no torque impulse, no CFrame change).
+function ShipDeckWaterController.sectorWeightPosition(sector, depth, maxDeckDepth)
+	local sx = finiteNum(sector and sector.x, 0)
+	local sz = finiteNum(sector and sector.z, 0)
+	local deckY = finiteNum(sector and sector.deckY, DEFAULTS.DeckY)
+	local cap = math.max(0.01, finiteNum(maxDeckDepth, DEFAULTS.MaxDeckDepth))
+	local d = clampNum(finiteNum(depth, 0), 0, cap)
+	return Vector3.new(sx, deckY + d * 0.5, sz)
+end
+
+--- Pure description of one sector's deck-water weight application:
+--- { Volume, Magnitude, Force (world-down), LocalPosition }.  Volume/force
+--- grow smoothly with accumulated water (inflow is capped per sample and per
+--- second), so weight is added gradually through the persistent
+--- Attachment+VectorForce path rather than as an impulse or mass/CoM edit.
+function ShipDeckWaterController.computeSectorWeight(volume, density, gravity, sector, maxDeckDepth)
+	local vol = math.max(0, finiteNum(volume, 0))
+	local magnitude = ShipDeckWaterController.computeWeightForce(vol, density, gravity)
+	local cap = math.max(0.01, finiteNum(maxDeckDepth, DEFAULTS.MaxDeckDepth))
+	local area = if sector ~= nil then finiteNum(sector.area, 0) else 0
+	local depth = if area > 0 then clampNum(vol / area, 0, cap) else 0
+	return {
+		Volume = vol,
+		Magnitude = magnitude,
+		Force = Vector3.new(0, -magnitude, 0),
+		LocalPosition = ShipDeckWaterController.sectorWeightPosition(sector, depth, cap),
+	}
 end
 
 --- Pure sector layout from ship dims and optional DeckWater_* attachment
@@ -1128,8 +1202,7 @@ function ShipDeckWaterController:_applySectorForce(index, sector, depth, force)
 		end)
 	end
 	if sector.attachment ~= nil then
-		local y = sector.deckY + math.clamp(depth, 0, self.maxDeckDepth) * 0.5
-		local pos = Vector3.new(sector.x, y, sector.z)
+		local pos = ShipDeckWaterController.sectorWeightPosition(sector, depth, self.maxDeckDepth)
 		pcall(function()
 			sector.attachment.Position = pos
 		end)
@@ -1277,6 +1350,7 @@ function ShipDeckWaterController:_update(dt)
 	local maxScore = 0
 	local overtoppedAny = false
 	local totalInflow = 0
+	local weatherInflowScale = ShipDeckWaterController.weatherInflowScale(ws)
 
 	for i = 1, n do
 		local sector = self.sectors[i]
@@ -1358,7 +1432,7 @@ function ShipDeckWaterController:_update(dt)
 		end
 
 		local vol = self.volumes[i]
-		local inflow = ShipDeckWaterController.computeInflow(sector.area, score, inwardSpeed, dtSafe, self.tuning)
+		local inflow = ShipDeckWaterController.computeInflow(sector.area, score, inwardSpeed, dtSafe, self.tuning) * weatherInflowScale
 		totalInflow += inflow
 		vol = ShipDeckWaterController.accumulateVolume(vol, sector.capacity, inflow)
 		local drainOpts = self._drainOpts

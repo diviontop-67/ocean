@@ -85,7 +85,7 @@ for _,child in ipairs(ws:GetChildren()) do
   if child:IsA("Folder") and string.sub(child.Name,1,13)=="StormWeather_" then child:Destroy() end
 end
 
-for _,n in ipairs({"StormOceanServer","OceanServer","StormLightningServer","VoyageMenuServer","VoyageLobbyServer","VoyageGameValidator","TunnelEnvironmentServer","StormWeatherDirectorServer","ShipSystemServer","UnderwaterServer","FishingService"}) do
+for _,n in ipairs({"StormOceanServer","OceanServer","StormLightningServer","VoyageMenuServer","VoyageLobbyServer","VoyageGameValidator","TunnelEnvironmentServer","StormWeatherDirectorServer","ShipSystemServer","UnderwaterServer","FishingService","OceanStateProvider","WorldNetworkAuthority"}) do
   local s=sss:FindFirstChild(n); if s then s:Destroy() end
 end
 
@@ -160,14 +160,26 @@ setLookTemplate("NorthAtlanticV6",
   "rbxassetid://103460126307086",
   "rbxassetid://118584742704503",
   "rbxassetid://99490818682928")
+-- Navy revision (2026-12-25): the uploaded grey ColorMaps were opaque RGB and
+-- AlphaMode.Overlay washed the vertex navy ramp out to silver. Reuse the V6
+-- approved alpha-fleck overlay ColorMap and roughness map for both new looks;
+-- their unique normal maps, UV/foam profiles and navy palette transforms keep
+-- Abyssal Glass and Wind-Combed Steel distinct.
 setLookTemplate("AbyssalGlass",
-  "rbxassetid://138364821820287",
+  "rbxassetid://103460126307086",
   "rbxassetid://75122607752023",
-  "rbxassetid://84200227392951")
+  "rbxassetid://99490818682928")
 setLookTemplate("WindCombedSteel",
-  "rbxassetid://84414282665911",
+  "rbxassetid://103460126307086",
   "rbxassetid://108774385257248",
-  "rbxassetid://114759324122904")
+  "rbxassetid://99490818682928")
+-- Caustic look: title-menu water look with wave-following caustic line overlay
+-- (renderer adds WaterCausticsA/B Textures only for this look). Base uses the
+-- approved V6 overlay/roughness maps plus V6 normal.
+setLookTemplate("Caustic",
+  "rbxassetid://103460126307086",
+  "rbxassetid://118584742704503",
+  "rbxassetid://99490818682928")
 
 for _,n in ipairs({"OceanOverlayAppearance","StormCloudTemplates","StormLightningView"}) do
   local old=rs:FindFirstChild(n); if old then old:Destroy() end
@@ -200,8 +212,17 @@ import glob, json, os
 SID=os.environ.get("STUDIO_ID","")
 items=[
  ("src/shared/OceanWaves.luau","game.ReplicatedStorage.OceanShared.OceanWaves","ModuleScript"),
+ ("src/shared/WorldNetProtocol.luau","game.ReplicatedStorage.OceanShared.WorldNetProtocol","ModuleScript"),
+ ("src/client/WorldStateMirror.luau","game.ReplicatedStorage.OceanShared.WorldStateMirror","ModuleScript"),
+ ("src/server/OceanStateProvider.luau","game.ServerScriptService.OceanStateProvider","ModuleScript"),
+ ("src/server/WorldNetworkAuthority.server.luau","game.ServerScriptService.WorldNetworkAuthority","Script"),
  ("src/shared/PhysicsUnits.luau","game.ReplicatedStorage.OceanShared.PhysicsUnits","ModuleScript"),
  ("src/shared/WaveMath.luau","game.ReplicatedStorage.OceanShared.WaveMath","ModuleScript"),
+ ("src/shared/OceanVisualSampling.luau","game.ReplicatedStorage.OceanShared.OceanVisualSampling","ModuleScript"),
+ ("src/shared/OceanOpticsMath.luau","game.ReplicatedStorage.OceanShared.OceanOpticsMath","ModuleScript"),
+ ("src/shared/OceanWaveEvents.luau","game.ReplicatedStorage.OceanShared.OceanWaveEvents","ModuleScript"),
+ ("src/shared/OceanWaveTransport.luau","game.ReplicatedStorage.OceanShared.OceanWaveTransport","ModuleScript"),
+ ("src/client/OceanReflectionController.luau","game.ReplicatedStorage.OceanShared.OceanReflectionController","ModuleScript"),
  ("src/shared/WaveSpectrumBuilder.luau","game.ReplicatedStorage.OceanShared.WaveSpectrumBuilder","ModuleScript"),
  ("src/shared/WaterSurfaceSampler.luau","game.ReplicatedStorage.OceanShared.WaterSurfaceSampler","ModuleScript"),
  ("src/shared/WaveDebug.luau","game.ReplicatedStorage.OceanShared.WaveDebug","ModuleScript"),

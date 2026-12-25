@@ -49,7 +49,7 @@ end
 local stageOrder = VisualProfiles.StageOrder
 local lookIds = LookProfiles.listLookIds()
 check(#stageOrder == 5, "five weather stages available")
-check(#lookIds == 3, "three looks available")
+check(#lookIds == 4, "four looks available")
 check(LookProfiles.DefaultLookId == "NorthAtlanticV6", "V6 remains default")
 
 local baselinePalettes = {}

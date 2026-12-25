@@ -17,6 +17,28 @@ pcall(function()
 	TOP_BAR_INSET = math.clamp((inset and inset.Y) or 0, 0, 200)
 end)
 
+local function requireShared(name: string): any
+	local ok, mod = pcall(function()
+		if script == nil or script.Parent == nil or script.Parent.Parent == nil then
+			return nil
+		end
+		local shared = script.Parent.Parent:FindFirstChild("GameplayShared")
+		if shared == nil then
+			return nil
+		end
+		return shared:FindFirstChild(name)
+	end)
+	if ok and mod ~= nil then
+		local okReq, result = pcall(require, mod)
+		if okReq then
+			return result
+		end
+	end
+	return nil
+end
+
+local NavigationChartRules = requireShared("NavigationChartRules")
+
 local NavigationHUD = {}
 NavigationHUD.__index = NavigationHUD
 
@@ -29,6 +51,7 @@ local PALETTE = {
 	Brass = Color3.fromRGB(201, 158, 82),
 	Gold = Color3.fromRGB(214, 179, 108),
 	Teal = Color3.fromRGB(16, 43, 49),
+	Red = Color3.fromRGB(200, 58, 50),
 }
 
 local function corner(parent: Instance, radius: number)
@@ -51,6 +74,8 @@ function NavigationHUD.new(gui: Instance, player: Player, coordinator: any, shar
 	self.coordinator = coordinator
 	self.Math = shared and shared.NavigationMath or nil
 	self.Config = shared and shared.GameConfig or nil
+	self.POICatalog = shared and shared.POICatalog or nil
+	self.ChartRules = NavigationChartRules
 	self.DiscoveryFn = discoveryFn
 	self.Sighted = {}
 	self._waypointSignature = ""
@@ -224,17 +249,17 @@ function NavigationHUD.new(gui: Instance, player: Player, coordinator: any, shar
 	self.WaypointButtons = {}
 	self.WaypointList = Instance.new("Frame")
 	self.WaypointList.Position = UDim2.new(0, 6, 0, 24)
-	self.WaypointList.Size = UDim2.new(1, -12, 0, 120)
+	self.WaypointList.Size = UDim2.new(1, -12, 0, 88)
 	self.WaypointList.BackgroundTransparency = 1
 	self.WaypointList.Parent = waypointFrame
 
 	local readout = Instance.new("TextLabel")
 	readout.Name = "Readout"
 	readout.BackgroundTransparency = 1
-	readout.Position = UDim2.new(0, 6, 0, 148)
-	readout.Size = UDim2.new(1, -12, 0, 82)
+	readout.Position = UDim2.new(0, 6, 0, 114)
+	readout.Size = UDim2.new(1, -12, 0, 88)
 	readout.Font = Enum.Font.Garamond
-	readout.TextSize = 12
+	readout.TextSize = 11
 	readout.TextWrapped = true
 	readout.TextXAlignment = Enum.TextXAlignment.Left
 	readout.TextYAlignment = Enum.TextYAlignment.Top
@@ -245,7 +270,7 @@ function NavigationHUD.new(gui: Instance, player: Player, coordinator: any, shar
 
 	local clear = Instance.new("TextButton")
 	clear.Name = "ClearWaypoint"
-	clear.Position = UDim2.new(0, 6, 1, -34)
+	clear.Position = UDim2.new(0, 6, 1, -30)
 	clear.Size = UDim2.new(1, -12, 0, 26)
 	clear.BackgroundColor3 = PALETTE.Brass
 	clear.BorderSizePixel = 0
@@ -267,7 +292,7 @@ function NavigationHUD.new(gui: Instance, player: Player, coordinator: any, shar
 	note.TextSize = 12
 	note.TextWrapped = true
 	note.TextColor3 = PALETTE.Parchment
-	note.Text = "M · toggle chart   ·   local waypoint only   ·   no contracts or objectives"
+	note.Text = "M · toggle chart  ·  brass = landmark  ·  red ! = hazard  ·  select a landmark for course"
 	note.Parent = frame
 	self.Note = note
 
@@ -346,10 +371,14 @@ function NavigationHUD:ScanMarkers()
 				seen[id] = true
 				self.Markers[id] = {
 					Id = id,
+					PoiId = inst:GetAttribute("POIId"),
 					Name = tostring(inst:GetAttribute("DisplayName") or id),
 					Position = inst.Position,
 					Visibility = tostring(inst:GetAttribute("MapVisibility") or "Always"),
 					DiscoveryRadius = tonumber(inst:GetAttribute("DiscoveryRadius")) or 180,
+					Category = inst:GetAttribute("Category"),
+					Hazard = inst:GetAttribute("Hazard") == true,
+					HazardLevel = inst:GetAttribute("HazardLevel"),
 					Icon = self.MarkerIcons[id],
 				}
 			end
@@ -363,16 +392,28 @@ function NavigationHUD:ScanMarkers()
 	end
 	for id, info in pairs(self.Markers) do
 		if info.Icon == nil or info.Icon.Parent == nil then
+			local isHazard = info.Hazard == true or info.HazardLevel ~= nil
 			local icon = Instance.new("Frame")
 			icon.Name = "Marker_" .. id
 			icon.AnchorPoint = Vector2.new(0.5, 0.5)
-			icon.Size = UDim2.new(0, 10, 0, 10)
-			icon.BackgroundColor3 = PALETTE.Brass
+			icon.Size = if isHazard then UDim2.new(0, 12, 0, 12) else UDim2.new(0, 10, 0, 10)
+			icon.BackgroundColor3 = if isHazard then PALETTE.Red else PALETTE.Brass
 			icon.BorderSizePixel = 0
 			icon.Visible = false
 			icon.Parent = self.Plot
-			corner(icon, 5)
+			corner(icon, if isHazard then 2 else 5)
 			stroke(icon, PALETTE.Ink, 1)
+			if isHazard then
+				local glyph = Instance.new("TextLabel")
+				glyph.Name = "Glyph"
+				glyph.BackgroundTransparency = 1
+				glyph.Size = UDim2.fromScale(1, 1)
+				glyph.Font = Enum.Font.Garamond
+				glyph.TextSize = 10
+				glyph.TextColor3 = PALETTE.Parchment
+				glyph.Text = "!"
+				glyph.Parent = icon
+			end
 			self.MarkerIcons[id] = icon
 			self.Markers[id].Icon = icon
 		end
@@ -423,26 +464,37 @@ function NavigationHUD:_rebuildWaypointButtons(sortedIds: { string }?)
 	for _, id in ipairs(ids) do
 		local info = self.Markers[id]
 		if info ~= nil then
+			local rules = self.ChartRules
+			local label = info.Name
+			if rules ~= nil then
+				label = rules.CategoryFor(info, self.POICatalog)
+				if rules.HazardLevel(info) ~= nil then
+					label = "! " .. info.Name .. " · " .. label
+				else
+					label = info.Name .. " · " .. label
+				end
+			end
 			local btn = Instance.new("TextButton")
 			btn.Name = "Wp_" .. id
 			btn.Position = UDim2.new(0, 0, 0, y)
-			btn.Size = UDim2.new(1, 0, 0, 24)
+			btn.Size = UDim2.new(1, 0, 0, 28)
 			btn.BackgroundColor3 = PALETTE.Parchment
 			btn.BackgroundTransparency = 0.15
 			btn.BorderSizePixel = 0
 			btn.Font = Enum.Font.Garamond
 			btn.TextSize = 11
 			btn.TextColor3 = PALETTE.Ink
-			btn.Text = info.Name
+			btn.Text = label
 			btn.TextTruncate = Enum.TextTruncate.AtEnd
+			btn.Selectable = true
 			btn.Parent = self.WaypointList
 			corner(btn, 4)
 			btn.Activated:Connect(function()
 				self:SetWaypoint(id)
 			end)
 			self.WaypointButtons[id] = btn
-			y += 27
-			if y > 120 then
+			y += 30
+			if y > 118 then
 				break
 			end
 		end
@@ -503,6 +555,11 @@ function NavigationHUD:UpdateReadout()
 	local pos, _, heading = self:_shipInfo()
 	local headingText = string.format("HDG %03d° %s", math.floor(heading + 0.5) % 360, self.Math.cardinal(heading))
 	self.HeadingLabel.Text = headingText
+	local rules = self.ChartRules
+	if rules ~= nil then
+		self.Readout.Text = rules.ReadoutText(self.Markers, pos, heading, self.WaypointId, self.POICatalog)
+		return
+	end
 	local wp = self.WaypointId ~= nil and self.Markers[self.WaypointId] or nil
 	if wp == nil then
 		self.Readout.Text = "Ship position and heading update live.\nSelect a landmark to view bearing and distance."
@@ -549,7 +606,8 @@ function NavigationHUD:Update(force: boolean?)
 				if visible then
 					local p = self.Math.worldToChart(info.Position, self.Bounds)
 					info.Icon.Position = UDim2.new(p.X, 0, p.Y, 0)
-					info.Icon.BackgroundColor3 = if id == self.WaypointId then PALETTE.Teal else PALETTE.Brass
+					local isHazard = info.Hazard == true or info.HazardLevel ~= nil
+					info.Icon.BackgroundColor3 = if id == self.WaypointId then PALETTE.Teal elseif isHazard then PALETTE.Red else PALETTE.Brass
 				end
 			end
 		end

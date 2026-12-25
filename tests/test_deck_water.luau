@@ -332,6 +332,43 @@ check(ShipDeckWaterController.computeWeightForce(1e9, 1, 35) < math.huge, "large
 local wVec = ShipDeckWaterController.weightForceVector(10, 1, 35)
 check(wVec.X == 0 and wVec.Z == 0 and near(wVec.Y, -350, 1e-9), "weight force vector points world-down")
 
+-- 6b. Oriented weight application (gradual mass/offset path, no spin impulse) ----
+local wpUpright = ShipDeckWaterController.sectorWeightPosition(layout[2], 0, D.MaxDeckDepth)
+check(near(wpUpright.X, layout[2].x) and near(wpUpright.Z, layout[2].z), "weight position keeps sector XZ centroid")
+check(near(wpUpright.Y, layout[2].deckY), "dry sector weight sits on deck plane")
+local wpDeep = ShipDeckWaterController.sectorWeightPosition(layout[2], D.MaxDeckDepth, D.MaxDeckDepth)
+check(near(wpDeep.Y, layout[2].deckY + D.MaxDeckDepth * 0.5, 1e-5), "weight position rises by half local water depth")
+local wpClamped = ShipDeckWaterController.sectorWeightPosition(layout[2], 10, D.MaxDeckDepth)
+check(near(wpClamped.Y, wpDeep.Y, 1e-5), "weight position depth clamps to MaxDeckDepth")
+check(ShipDeckWaterController.sectorWeightPosition(nil, 0, D.MaxDeckDepth) == Vector3.new(0, D.DeckY, 0), "nil sector -> default deck centre weight position safely")
+
+local swZero = ShipDeckWaterController.computeSectorWeight(0, 1, 35.02, layout[1], D.MaxDeckDepth)
+check(swZero.Magnitude == 0 and swZero.Force == Vector3.zero, "empty sector applies zero weight")
+local swBad = ShipDeckWaterController.computeSectorWeight(0 / 0, 1, 35.02, layout[1], D.MaxDeckDepth)
+check(swBad.Magnitude == 0 and swBad.Force.Y == 0, "NaN volume applies zero weight")
+local swA = ShipDeckWaterController.computeSectorWeight(10, 1, 35.02, layout[1], D.MaxDeckDepth)
+local swB = ShipDeckWaterController.computeSectorWeight(30, 1, 35.02, layout[2], D.MaxDeckDepth)
+check(near(swA.Magnitude, 10 * 35.02, 1e-9), "computeSectorWeight magnitude = volume*density*g")
+check(swB.Magnitude > swA.Magnitude, "computeSectorWeight grows monotonically with volume")
+check(swA.Force.X == 0 and swA.Force.Z == 0 and near(swA.Force.Y, -swA.Magnitude, 1e-3), "computeSectorWeight force is world-down")
+check(swB.LocalPosition.Y > swA.LocalPosition.Y, "deeper water raises weight application point")
+check(swB.LocalPosition.Y <= layout[2].deckY + D.MaxDeckDepth * 0.5 + 1e-5, "weight application point capped at half MaxDeckDepth")
+-- Oriented offset on a heeled hull: the local weight point rotates with the
+-- root, so world-down weight on the low side yields a roll moment, with no
+-- torque impulse or CFrame write anywhere in the path.
+local heelCF = CFrame.Angles(0, 0, math.rad(-25)) -- starboard (+X) low
+local localWeight = swB.LocalPosition
+local worldWeight = heelCF:PointToWorldSpace(localWeight)
+local rollTorqueZ = -worldWeight.X * swB.Magnitude -- (r x F).Z for F = (0,-W,0)
+check(worldWeight.X > localWeight.X and worldWeight.Y < localWeight.Y, "heeled local weight point rotates below deck on low side")
+check(math.abs(rollTorqueZ) > 1e-3 and rollTorqueZ < 0, "heeled deck weight applies natural roll moment toward low side")
+local fs = require("@lune/fs")
+local deckSrc = fs.readFile("src/ship/ShipDeckWaterController.luau")
+check(string.find(deckSrc, "SimulatedAngularVelocity", 1, true) == nil, "deck water controller never writes angular velocity")
+check(string.find(deckSrc, "root.CFrame =", 1, true) == nil and string.find(deckSrc, "PivotTo(", 1, true) == nil, "deck water controller never CFrames or pivots the ship")
+check(string.find(deckSrc, ":SetNetworkOwner(", 1, true) == nil, "deck water controller never changes ship network ownership")
+
+
 -- 7. Hatch state / downflood -----------------------------------------------------
 check(ShipDeckWaterController.resolveHatchSecured(true) == true, "hatch bool true")
 check(ShipDeckWaterController.resolveHatchSecured(1) == true, "hatch numeric 1")
@@ -549,6 +586,45 @@ end
 check(hd.attrs.TT_DeckWaterVolume > 0, "water still accumulates with hatches secured")
 check(#hd.damageCalls == callsBefore, "secured hatches prevent downflood")
 check(hd.attrs.TT_DeckWaterHatchesSecured == true, "hatches secured attribute reflects state")
+
+-- 8b2. Weight accumulates gradually through persistent forces; root untouched.
+local hGrad = makeHarness({ height = 12, waterVelocity = Vector3.zero, breaking = 0, compression = 0 })
+local gradRootCF = hGrad.root.CFrame
+local gradVolBefore = 0
+local gradForceBefore = 0
+local gradualOk = true
+local maxTotalWeight = 0
+for _ = 1, 40 do
+	hGrad.controller:step(0.1)
+	local totalForce = 0
+	for i, sector in ipairs(hGrad.controller.sectors) do
+		totalForce += -sector.forceValue.Y
+		local expected = hGrad.controller.volumes[i] * hGrad.controller.density * 35.02
+		if not near(-sector.forceValue.Y, expected, 1e-2) then
+			gradualOk = false
+		end
+		if sector.forceValue.X ~= 0 or sector.forceValue.Z ~= 0 then
+			gradualOk = false
+		end
+	end
+	local volumeNow = hGrad.controller.stats.totalVolume
+	if volumeNow + 1e-9 < gradVolBefore or totalForce + 1e-9 < gradForceBefore then
+		gradualOk = false
+	end
+	if volumeNow - gradVolBefore > D.MaxEventVolume * 4 + 1e-6 then
+		gradualOk = false
+	end
+	gradVolBefore = volumeNow
+	gradForceBefore = totalForce
+	if totalForce > maxTotalWeight then
+		maxTotalWeight = totalForce
+	end
+end
+check(gradualOk, "deck weight grows gradually and equals volume*density*g per sector")
+check(hGrad.controller.stats.totalVolume > 0 and maxTotalWeight > 0, "deck water built measurable weight over time")
+check(hGrad.root.CFrame == gradRootCF and hGrad.root.AssemblyLinearVelocity == Vector3.zero, "stepping deck water never moves or CFrames the ship")
+check(hGrad.controller.stats.totalVolume <= hGrad.attrs.TT_DeckWaterCapacityTotal + 1e-9, "gradual weight capped by total deck capacity")
+
 
 -- 8c. Tilted ship: internal flow moves water toward low side (conservative).
 local ht = makeHarness({
@@ -923,6 +999,13 @@ check(damageService:AddBilgeWater(10) == 0 and damageService.State.BilgeWater ==
 check(damageService:AddBilgeWater(-5) == 0 and damageService.State.BilgeWater == 100, "AddBilgeWater negative ignored")
 check(damageService:AddBilgeWater(0 / 0) == 0, "AddBilgeWater NaN ignored")
 check(damageService.State.HullHealth == 100, "hull health unchanged after all AddBilgeWater calls")
+-- Bilge pumps keep working alongside deck downflood (pump bursts remove bilge).
+damageService.State.BilgeWater = 30
+damageService.Dirty = true
+local pumped = damageService:PumpBurst(12)
+check(near(pumped, 12) and near(damageService.State.BilgeWater, 18), "bilge pump burst removes water after downflood")
+local pumpedMax = damageService:PumpBurst(1000)
+check(near(pumpedMax, 18) and damageService.State.BilgeWater == 0, "bilge pump burst clamps at empty bilge")
 
 -- Repair pulse publishes the authoritative ShipPropRigController repair flag.
 do

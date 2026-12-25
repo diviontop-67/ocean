@@ -31,8 +31,13 @@ local function requireSibling(name: string): any
 end
 
 local ProgressionConfig = requireSibling("ProgressionConfig")
+local ShipCosmeticCatalog = requireSibling("ShipCosmeticCatalog")
+local ProgressionUnlockCatalog = requireSibling("ProgressionUnlockCatalog")
+local VoyageLogbook = requireSibling("VoyageLogbook")
 
 local Schema = {}
+
+local SCHEMA_VERSION = 3
 
 local DEFAULT_THRESHOLDS = { 0, 100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700 }
 
@@ -59,7 +64,7 @@ end
 
 function Schema.Default(): { [string]: any }
 	return {
-		SchemaVersion = 2,
+		SchemaVersion = SCHEMA_VERSION,
 		Marks = 0,
 		CaptainXP = 0,
 		RankXP = 0,
@@ -75,11 +80,15 @@ function Schema.Default(): { [string]: any }
 			HarpoonWinch = 0,
 		},
 		UnlockedCosmetics = {},
+		EquippedCosmetics = {},
+		ProgressionUnlocks = {},
+		VoyageLogbook = {},
 		Atlas = {
 			DiscoveredPlaces = { StartingTunnel = true, BrokenFleet = false, LanternHouse = false },
 			DiscoveredFish = {},
 			SeenMonsters = {},
 			EncounterOutcomes = {},
+			SurveyCompletions = {},
 		},
 		Bestiary = {
 			Kraken = { Seen = false, Encounters = 0, Wins = 0, Escaped = 0, DrivenOff = 0, Defeated = 0 },
@@ -102,6 +111,7 @@ function Schema.Default(): { [string]: any }
 			FishCooked = 0,
 			RefitsPurchased = 0,
 			TrapSpecimens = 0,
+			SurveysCompleted = 0,
 		},
 		LifetimeVoyages = 0,
 		LifetimeMonsterEncounters = 0,
@@ -130,6 +140,73 @@ local function copyTable(src: any): { [any]: any }
 				out[k] = v
 			end
 		end
+	end
+	return out
+end
+
+local function normalizeIdSet(raw: any, catalog: any): { [string]: boolean }
+	local out = {}
+	if type(raw) ~= "table" then
+		return out
+	end
+	local function valid(id: any): boolean
+		if type(id) ~= "string" or #id == 0 or #id > 48 then
+			return false
+		end
+		if catalog ~= nil and type(catalog.IsValidId) == "function" then
+			return catalog.IsValidId(id) == true
+		end
+		return true
+	end
+	for key, value in pairs(raw) do
+		-- Legacy list form: { "CosmeticId", ... } -> set form.
+		if type(key) == "number" and valid(value) then
+			out[value] = true
+		elseif type(key) == "string" and valid(key) then
+			if value == true or (type(value) == "number" and value > 0) then
+				out[key] = true
+			end
+		end
+	end
+	return out
+end
+
+local function normalizeEquippedCosmetics(raw: any): { [string]: string }
+	if type(raw) ~= "table" then
+		return {}
+	end
+	if ShipCosmeticCatalog ~= nil and type(ShipCosmeticCatalog.NormalizeEquipped) == "function" then
+		return ShipCosmeticCatalog.NormalizeEquipped(raw)
+	end
+	local out = {}
+	for slot, cosmeticId in pairs(raw) do
+		if type(slot) == "string" and type(cosmeticId) == "string" and #cosmeticId > 0 and #cosmeticId <= 48 then
+			out[slot] = cosmeticId
+		end
+	end
+	return out
+end
+
+local function normalizeSurveyCompletions(raw: any): { [string]: number }
+	local out = {}
+	if type(raw) ~= "table" then
+		return out
+	end
+	local keys = {}
+	for zoneId, count in pairs(raw) do
+		if type(zoneId) == "string" and #zoneId > 0 and #zoneId <= 48 then
+			local n = if count == true then 1 else tonumber(count)
+			if n ~= nil and n == n and n ~= math.huge and n ~= -math.huge then
+				table.insert(keys, zoneId)
+			end
+		end
+	end
+	table.sort(keys)
+	for i = 1, math.min(#keys, 32) do
+		local zoneId = keys[i]
+		local count = raw[zoneId]
+		local n = if count == true then 1 else tonumber(count)
+		out[zoneId] = math.clamp(math.floor(n or 0), 0, 999)
 	end
 	return out
 end
@@ -167,7 +244,7 @@ function Schema.Reconcile(data: any): { [string]: any }
 	out.CaptainXP = xp
 	out.RankXP = xp
 	out.CaptainRank = Schema.GetRank(xp)
-	out.SchemaVersion = 2
+	out.SchemaVersion = SCHEMA_VERSION
 
 	if type(out.Atlas) ~= "table" then
 		out.Atlas = copyTable(defaults.Atlas)
@@ -187,6 +264,7 @@ function Schema.Reconcile(data: any): { [string]: any }
 			out.Atlas[key] = {}
 		end
 	end
+	out.Atlas.SurveyCompletions = normalizeSurveyCompletions(out.Atlas.SurveyCompletions)
 
 	if type(out.Bestiary) ~= "table" then
 		out.Bestiary = copyTable(defaults.Bestiary)
@@ -266,8 +344,13 @@ function Schema.Reconcile(data: any): { [string]: any }
 			entry.LastCollectedAt = finiteInt(entry.LastCollectedAt, 0, 0)
 		end
 	end
-	if type(out.UnlockedCosmetics) ~= "table" then
-		out.UnlockedCosmetics = {}
+	out.UnlockedCosmetics = normalizeIdSet(out.UnlockedCosmetics, ShipCosmeticCatalog)
+	out.EquippedCosmetics = normalizeEquippedCosmetics(out.EquippedCosmetics)
+	out.ProgressionUnlocks = normalizeIdSet(out.ProgressionUnlocks, ProgressionUnlockCatalog)
+	if VoyageLogbook ~= nil and type(VoyageLogbook.Reconcile) == "function" then
+		out.VoyageLogbook = VoyageLogbook.Reconcile(out.VoyageLogbook)
+	else
+		out.VoyageLogbook = if type(out.VoyageLogbook) == "table" then out.VoyageLogbook else {}
 	end
 	return out
 end

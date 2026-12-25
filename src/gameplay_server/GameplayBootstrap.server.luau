@@ -56,6 +56,12 @@ local SeaEventDirectorModule = req("SeaEventDirector")
 local MonsterEncounterServiceModule = req("MonsterEncounterService")
 local VoyageSettlementServiceModule = req("VoyageSettlementService")
 local GreyboxWorld = req("GreyboxWorld")
+local VoyageObjectiveServiceModule = req("VoyageObjectiveService")
+local VoyageDirectorModule = req("VoyageDirector")
+local CrewCoordinationServiceModule = req("CrewCoordinationService")
+local CosmeticServiceModule = req("CosmeticService")
+local VoyageLogbookServiceModule = req("VoyageLogbookService")
+local UnderwaterSurveyServiceModule = req("UnderwaterSurveyService")
 
 -- Ship-shared systems live in ReplicatedStorage.ShipShared.
 local ShipDeckWaterControllerModule = nil
@@ -112,6 +118,9 @@ local MonsterCatalog = shared("MonsterCatalog")
 local BrokenFleetTrapRules = shared("BrokenFleetTrapRules")
 local TutorialCatalog = shared("TutorialCatalog")
 local CrewSignalCatalog = shared("CrewSignalCatalog")
+local VoyageObjectiveCatalog = shared("VoyageObjectiveCatalog")
+local VoyagePacingConfig = shared("VoyagePacingConfig")
+local CrewRoleCatalog = shared("CrewRoleCatalog")
 
 -- Remote + bindable folders ---------------------------------------------------
 local tide = ServiceUtil.ensureFolder(ReplicatedStorage, "TempestTide")
@@ -135,7 +144,6 @@ for _, name in ipairs({
 	"ShipIntroReady",
 	"ShipBowImpact",
 	"ShipHullImpact",
-	"SternSternClear",
 	"ShipSternClear",
 }) do
 	if Remotes:FindFirstChild(name) == nil then
@@ -166,12 +174,88 @@ local ctx: any = {
 	BrokenFleetTrapRules = BrokenFleetTrapRules,
 	TutorialCatalog = TutorialCatalog,
 	CrewSignalCatalog = CrewSignalCatalog,
+	VoyageObjectiveCatalog = VoyageObjectiveCatalog,
+	VoyagePacingConfig = VoyagePacingConfig,
+	CrewRoleCatalog = CrewRoleCatalog,
+	-- Objectives are automatic voyage guidance (not a contract board): offered
+	-- objectives become Active immediately so server/world events can progress.
+	AutoAcceptObjectives = true,
 	Remotes = remotes,
 	Events = GameplayEvents,
 	ServiceUtil = ServiceUtil,
 }
 ctx.RateLimiterNew = function(windowSeconds: number, maxCalls: number)
 	return RateLimiter and RateLimiter.new(windowSeconds, maxCalls) or nil
+end
+
+-- Objective rewards route atomically through ProfileAdapter:Mutate (never
+-- direct DataStore writes). Transaction shape comes from VoyageObjectiveService;
+-- each contributor receives their own copy of the allowlisted Marks/XP rewards.
+ctx.ObjectiveRewardRouter = function(transaction: any): boolean
+	if type(transaction) ~= "table" or type(transaction.Rewards) ~= "table" then
+		return false
+	end
+	local adapter = if type(ctx.ProfileAdapter) == "table" then ctx.ProfileAdapter else nil
+	if adapter == nil or type(adapter.Mutate) ~= "function" then
+		return false
+	end
+	local rewards = transaction.Rewards
+	local marks = math.max(0, math.floor(tonumber(rewards.Marks) or 0))
+	local xp = math.max(0, math.floor(tonumber(rewards.CaptainXP) or 0))
+		+ math.max(0, math.floor(tonumber(rewards.AtlasXP) or 0))
+	local contributors = if type(transaction.Contributors) == "table" then transaction.Contributors else {}
+	local hasContributor = false
+	for _ in pairs(contributors) do
+		hasContributor = true
+		break
+	end
+	if not hasContributor and ctx.ServiceUtil ~= nil and type(ctx.ServiceUtil.getCrewPlayersInSession) == "function" then
+		for _, crewPlayer in ipairs(ctx.ServiceUtil.getCrewPlayersInSession(transaction.SessionId) or {}) do
+			local uid = tonumber(crewPlayer.UserId)
+			if uid ~= nil and uid > 0 then
+				contributors[uid] = {
+					UserId = uid,
+					DisplayName = tostring(crewPlayer.DisplayName or crewPlayer.Name or ("Crew " .. tostring(uid))),
+					Total = 1,
+					Contributions = {},
+				}
+				hasContributor = true
+			end
+		end
+	end
+	local awarded = 0
+	for userId, contributor in pairs(contributors) do
+		local target = nil
+		for _, player in ipairs(Players:GetPlayers()) do
+			if player.UserId == contributor.UserId or player.UserId == tonumber(userId) then
+				target = player
+				break
+			end
+		end
+		if target ~= nil and adapter:Get(target) ~= nil then
+			local ok, result = adapter:Mutate(target, function(profile: any)
+				if type(profile) ~= "table" then
+					return false, "InvalidProfile"
+				end
+				local schema = if type(ctx.ProfileSchema) == "table" then ctx.ProfileSchema else ProfileSchema
+				profile.Marks = math.max(0, math.floor(tonumber(profile.Marks) or 0)) + marks
+				local totalXP = math.max(0, math.floor(tonumber(profile.CaptainXP) or 0)) + xp
+				profile.CaptainXP = totalXP
+				profile.RankXP = totalXP
+				if schema ~= nil and type(schema.GetRank) == "function" then
+					profile.CaptainRank = schema.GetRank(totalXP)
+				end
+				return true, profile
+			end)
+			if ok then
+				awarded += 1
+				if ctx.Cargo ~= nil and type(ctx.Cargo.GetSummary) == "function" then
+					-- Cargo summary is derived from profile on read; no extra write.
+				end
+			end
+		end
+	end
+	return awarded > 0
 end
 
 local cleanupRegistry = SessionCleanupModule and SessionCleanupModule.new() or nil
@@ -187,25 +271,47 @@ ctx.PlayerData = dataService
 local profileAdapter = dataService and ProfileAdapterModule and ProfileAdapterModule.new(dataService) or nil
 ctx.ProfileAdapter = profileAdapter
 
+local function buildProfilePayload(profile: any): any
+	if type(profile) ~= "table" then
+		return nil
+	end
+	if ctx.Progression ~= nil and type(ctx.Progression.PublicProfile) == "function" then
+		local ok, payload = pcall(function()
+			return ctx.Progression:PublicProfile(profile)
+		end)
+		if ok and type(payload) == "table" then
+			return payload
+		end
+	end
+	return {
+		Marks = profile.Marks,
+		CaptainXP = profile.CaptainXP or profile.RankXP,
+		CaptainRank = profile.CaptainRank,
+		Refits = profile.PurchasedRefits or {},
+		Atlas = profile.Atlas,
+		Bestiary = profile.Bestiary,
+		LifetimeStats = profile.LifetimeStats,
+		SpecimensCollected = profile.SpecimensCollected or 0,
+		TrapSpecimen = profile.TrapSpecimen or {},
+		UnlockedCosmetics = profile.UnlockedCosmetics or {},
+		EquippedCosmetics = profile.EquippedCosmetics or {},
+		ProgressionUnlocks = profile.ProgressionUnlocks or {},
+		VoyageLogbook = profile.VoyageLogbook or {},
+	}
+end
+
 local function sendInitialState(player: Player)
 	if player == nil or player.Parent ~= Players then
 		return
 	end
 	local profile = profileAdapter ~= nil and profileAdapter:Get(player) or nil
 	if profile ~= nil and remotes.ProfileUpdate ~= nil then
-		pcall(function()
-			remotes.ProfileUpdate:FireClient(player, {
-				Marks = profile.Marks,
-				CaptainXP = profile.CaptainXP or profile.RankXP,
-				CaptainRank = profile.CaptainRank,
-				Refits = profile.PurchasedRefits or {},
-				Atlas = profile.Atlas,
-				Bestiary = profile.Bestiary,
-				LifetimeStats = profile.LifetimeStats,
-				SpecimensCollected = profile.SpecimensCollected or 0,
-				TrapSpecimen = profile.TrapSpecimen or {},
-			})
-		end)
+		local payload = buildProfilePayload(profile)
+		if payload ~= nil then
+			pcall(function()
+				remotes.ProfileUpdate:FireClient(player, payload)
+			end)
+		end
 	end
 	if ctx.Hunger ~= nil and remotes.HungerUpdate ~= nil then
 		pcall(function()
@@ -224,6 +330,26 @@ local function sendInitialState(player: Player)
 	end
 	if ctx.Refit ~= nil then
 		ctx.Refit:SendState(player)
+	end
+	if ctx.Cosmetics ~= nil and type(ctx.Cosmetics.SendState) == "function" then
+		pcall(function()
+			ctx.Cosmetics:SendState(player)
+		end)
+	end
+	if ctx.VoyageLogbook ~= nil and type(ctx.VoyageLogbook.SendLogbook) == "function" then
+		pcall(function()
+			ctx.VoyageLogbook:SendLogbook(player)
+		end)
+	end
+	if ctx.UnderwaterSurvey ~= nil and type(ctx.UnderwaterSurvey.SendState) == "function" then
+		pcall(function()
+			ctx.UnderwaterSurvey:SendState(player)
+		end)
+	end
+	if ctx.Tutorial ~= nil and type(ctx.Tutorial.ResendActive) == "function" then
+		pcall(function()
+			ctx.Tutorial:ResendActive(player)
+		end)
 	end
 	if ctx.ShipDamage ~= nil then
 		-- ShipDamage publishes global condition on its own cadence.
@@ -307,6 +433,18 @@ local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
 			if ctx.Settlement ~= nil then
 				ctx.Settlement:ResetSession(sessionId)
 			end
+			if ctx.UnderwaterSurvey ~= nil and type(ctx.UnderwaterSurvey.ResetForVoyage) == "function" then
+				pcall(function()
+					ctx.UnderwaterSurvey:ResetForVoyage(sessionId, seed)
+				end)
+			end
+			if ctx.Cosmetics ~= nil and type(ctx.Cosmetics.UnlockEligible) == "function" then
+				for _, crewPlayer in ipairs(ServiceUtil.getCrewPlayersInSession(sessionId)) do
+					pcall(function()
+						ctx.Cosmetics:UnlockEligible(crewPlayer)
+					end)
+				end
+			end
 			if ctx.Refit ~= nil then
 				ctx.Refit:ApplyProfileRefitsToShip(nil)
 			end
@@ -378,6 +516,12 @@ local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
 			if ctx.Events ~= nil then
 				ctx.Events:CleanupAll()
 			end
+			if ctx.UnderwaterSurvey ~= nil and type(ctx.UnderwaterSurvey.ClearSession) == "function" then
+				local activeSession = selfCtx ~= nil and selfCtx.SessionId or nil
+				pcall(function()
+					ctx.UnderwaterSurvey:ClearSession(activeSession)
+				end)
+			end
 		end
 		-- Returning to the tunnel immediately precedes settlement summaries
 		-- (FishCooked), so settle the cooker before they are built.
@@ -388,8 +532,26 @@ local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
 	onPlayerAccepted = function(player: Player, voyageCtx: any)
 		task.spawn(function()
 			if profileAdapter ~= nil then
+				-- Wait for PlayerDataService's single-flight load (started on join)
+				-- instead of racing a second DataStore lease for the same player.
+				for _ = 1, 50 do
+					if profileAdapter:Get(player) ~= nil then
+						break
+					end
+					pcall(function()
+						profileAdapter:Load(player)
+					end)
+					task.wait(0.2)
+				end
+			end
+			if ctx.Cosmetics ~= nil and type(ctx.Cosmetics.UnlockEligible) == "function" then
 				pcall(function()
-					profileAdapter:Load(player)
+					ctx.Cosmetics:UnlockEligible(player)
+				end)
+			end
+			if ctx.CrewCoord ~= nil and type(ctx.CrewCoord.AddPlayer) == "function" then
+				pcall(function()
+					ctx.CrewCoord:AddPlayer(player)
 				end)
 			end
 			if ctx.Hunger ~= nil then
@@ -418,6 +580,26 @@ local voyage = VoyageContextServiceModule and VoyageContextServiceModule.new({
 		end
 		if ctx.Tutorial ~= nil then
 			ctx.Tutorial:RemovePlayer(player)
+		end
+		if ctx.Cosmetics ~= nil and type(ctx.Cosmetics.RemovePlayer) == "function" then
+			pcall(function()
+				ctx.Cosmetics:RemovePlayer(player)
+			end)
+		end
+		if ctx.VoyageLogbook ~= nil and type(ctx.VoyageLogbook.RemovePlayer) == "function" then
+			pcall(function()
+				ctx.VoyageLogbook:RemovePlayer(player)
+			end)
+		end
+		if ctx.UnderwaterSurvey ~= nil and type(ctx.UnderwaterSurvey.RemovePlayer) == "function" then
+			pcall(function()
+				ctx.UnderwaterSurvey:RemovePlayer(player)
+			end)
+		end
+		if ctx.CrewCoord ~= nil and type(ctx.CrewCoord.RemovePlayer) == "function" then
+			pcall(function()
+				ctx.CrewCoord:RemovePlayer(player)
+			end)
 		end
 		if ctx.CrewSignal ~= nil then
 			ctx.CrewSignal:RemovePlayer(player)
@@ -473,6 +655,72 @@ ctx.Salvage = SalvageNodeServiceModule and SalvageNodeServiceModule.new(ctx) or 
 ctx.Events = SeaEventDirectorModule and SeaEventDirectorModule.new(ctx) or nil
 ctx.Monsters = MonsterEncounterServiceModule and MonsterEncounterServiceModule.new(ctx) or nil
 ctx.Settlement = VoyageSettlementServiceModule and VoyageSettlementServiceModule.new(ctx) or nil
+ctx.VoyageLogbook = VoyageLogbookServiceModule and VoyageLogbookServiceModule.new(ctx) or nil
+ctx.Cosmetics = CosmeticServiceModule and CosmeticServiceModule.new(ctx) or nil
+ctx.Objectives = VoyageObjectiveServiceModule and VoyageObjectiveServiceModule.new(ctx) or nil
+ctx.CrewCoord = CrewCoordinationServiceModule and CrewCoordinationServiceModule.new(ctx) or nil
+ctx.VoyageDirector = VoyageDirectorModule and VoyageDirectorModule.new(ctx) or nil
+ctx.UnderwaterSurvey = UnderwaterSurveyServiceModule and UnderwaterSurveyServiceModule.new(ctx) or nil
+
+-- Optional objective request route: RequestSnapshot / AcceptObjective only.
+if remotes.VoyageObjectiveRequest ~= nil and ctx.Objectives ~= nil then
+	local objectiveRequestAt = setmetatable({}, { __mode = "k" })
+	remotes.VoyageObjectiveRequest.OnServerEvent:Connect(function(player: Player, payload: any)
+		if player == nil or player.Parent ~= Players or ctx.Objectives == nil then
+			return
+		end
+		local nowClock = os.clock()
+		local lastAt = objectiveRequestAt[player]
+		if lastAt ~= nil and nowClock - lastAt < 0.35 then
+			return
+		end
+		objectiveRequestAt[player] = nowClock
+		if payload == nil then
+			pcall(function()
+				ctx.Objectives:SendSnapshot(player)
+			end)
+			return
+		end
+		if type(payload) ~= "table" then
+			return
+		end
+		local action = payload.Action
+		if action == "RequestSnapshot" then
+			pcall(function()
+				ctx.Objectives:SendSnapshot(player)
+			end)
+		elseif action == "AcceptObjective" and type(payload.ObjectiveInstanceId) == "string" and #payload.ObjectiveInstanceId <= 64 then
+			local ok, result = pcall(function()
+				return ctx.Objectives:AcceptObjective(player, payload.ObjectiveInstanceId)
+			end)
+			if remotes.VoyageObjectiveResult ~= nil then
+				pcall(function()
+					remotes.VoyageObjectiveResult:FireClient(player, {
+						Accepted = ok == true and result ~= false,
+						ObjectiveInstanceId = payload.ObjectiveInstanceId,
+					})
+				end)
+			end
+		end
+	end)
+end
+if remotes.CosmeticRequest ~= nil and ctx.Cosmetics ~= nil then
+	-- CosmeticService:Start connects its own validated handler.
+end
+
+-- Persistent world-event snapshot sources (Part XII). Services live for the
+-- whole server, so sources stay registered across voyages; a missing provider
+-- must never block boot.
+local VoyageHealthSnapshotModule = req("VoyageHealthSnapshot")
+local WorldEventSnapshotProviderModule = req("WorldEventSnapshotProvider")
+if WorldEventSnapshotProviderModule ~= nil then
+	if ctx.Monsters ~= nil then
+		WorldEventSnapshotProviderModule.registerSource("Monsters", WorldEventSnapshotProviderModule.monsterSource(ctx.Monsters))
+	end
+	if ctx.Events ~= nil then
+		WorldEventSnapshotProviderModule.registerSource("SeaEvents", WorldEventSnapshotProviderModule.seaEventsSource(ctx.Events))
+	end
+end
 
 ctx.onShipLost = function(reason: string?)
 	if ctx.Cooking ~= nil then
@@ -527,19 +775,12 @@ if profileAdapter ~= nil then
 			profileChangedEvent:Fire(player.UserId, profile)
 		end)
 		if player ~= nil and player.Parent == Players and remotes.ProfileUpdate ~= nil then
-			pcall(function()
-				remotes.ProfileUpdate:FireClient(player, {
-					Marks = profile.Marks,
-					CaptainXP = profile.CaptainXP or profile.RankXP,
-					CaptainRank = profile.CaptainRank,
-					Refits = profile.PurchasedRefits or {},
-					Atlas = profile.Atlas,
-					Bestiary = profile.Bestiary,
-					LifetimeStats = profile.LifetimeStats,
-					SpecimensCollected = profile.SpecimensCollected or 0,
-					TrapSpecimen = profile.TrapSpecimen or {},
-				})
-			end)
+			local payload = buildProfilePayload(profile)
+			if payload ~= nil then
+				pcall(function()
+					remotes.ProfileUpdate:FireClient(player, payload)
+				end)
+			end
 		end
 		if ctx.Refit ~= nil then
 			pcall(function()
@@ -660,9 +901,57 @@ if ctx.Settlement ~= nil then
 		ctx.Settlement:Start()
 	end)
 end
+if ctx.Cosmetics ~= nil then
+	pcall(function()
+		ctx.Cosmetics:Start()
+	end)
+end
+if ctx.Objectives ~= nil then
+	pcall(function()
+		ctx.Objectives:Start()
+	end)
+end
+if ctx.CrewCoord ~= nil then
+	pcall(function()
+		ctx.CrewCoord:Start()
+	end)
+end
+if ctx.VoyageDirector ~= nil then
+	pcall(function()
+		ctx.VoyageDirector:Start()
+	end)
+end
+if ctx.UnderwaterSurvey ~= nil then
+	pcall(function()
+		ctx.UnderwaterSurvey:Start()
+	end)
+end
 if voyage ~= nil then
 	pcall(function()
 		voyage:Start()
+	end)
+end
+
+-- Allowlisted multiplayer QA record (Part XIV 14.1): server-only, 2 s cadence.
+if VoyageHealthSnapshotModule ~= nil and type(VoyageHealthSnapshotModule.publish) == "function" then
+	task.spawn(function()
+		while true do
+			local dbg = Workspace:FindFirstChild("PoolDebug")
+			local helmUserId = if dbg ~= nil then tonumber(dbg:GetAttribute("ShipHelmUserId")) else nil
+			pcall(VoyageHealthSnapshotModule.publish, Workspace, {
+				Ctx = ctx,
+				Players = Players,
+				Workspace = Workspace,
+				HelmUserId = helmUserId,
+				ShipAuthority = "server",
+			})
+			if ctx.Objectives ~= nil and type(ctx.Objectives.FlushPendingRewards) == "function" then
+				pcall(function()
+					ctx.Objectives:FlushPendingRewards()
+				end)
+			end
+			task.wait(2)
+		end
 	end)
 end
 
@@ -737,6 +1026,18 @@ if remotes.RequestContinueVoyage ~= nil then
 			end
 			if ServiceUtil.getPlayerSessionId(player) == nil then
 				return
+			end
+			-- In a multi-player crew, only the current helm/captain may dismiss the
+			-- dock/refit window or launch the next voyage for everyone.
+			local crewPlayers = if type(ctx.Voyage.SessionId) == "string"
+				then ServiceUtil.getCrewPlayersInSession(ctx.Voyage.SessionId)
+				else {}
+			if #crewPlayers > 1 then
+				local dbg = Workspace:FindFirstChild("PoolDebug")
+				local helmUserId = if dbg ~= nil then tonumber(dbg:GetAttribute("ShipHelmUserId")) else nil
+				if helmUserId == nil or player.UserId ~= helmUserId then
+					return
+				end
 			end
 			if ctx.Voyage.Phase == "Debrief" then
 				-- First press dismisses debrief and docks the ship in the tunnel:
@@ -813,10 +1114,20 @@ if remotes.RequestGameplayState ~= nil then
 		end
 		lastStateRequestAt[player.UserId] = now
 		pcall(function()
-			if ctx.ProfileAdapter ~= nil then
-				ctx.ProfileAdapter:Load(player)
+			if ctx.ProfileAdapter ~= nil and ctx.ProfileAdapter:Get(player) == nil then
+				-- Never yield a client remote handler on DataStore; queue one
+				-- background load then send state when ready.
+				task.spawn(function()
+					pcall(function()
+						ctx.ProfileAdapter:Load(player)
+					end)
+					if player.Parent == Players then
+						pcall(sendInitialState, player)
+					end
+				end)
+			else
+				sendInitialState(player)
 			end
-			sendInitialState(player)
 			if ctx.Voyage ~= nil and remotes.VoyagePhaseChanged ~= nil then
 				remotes.VoyagePhaseChanged:FireClient(player, { Phase = ctx.Voyage.Phase, Previous = ctx.Voyage.Phase })
 			end
@@ -832,6 +1143,16 @@ if remotes.RequestGameplayState ~= nil then
 			end
 			if ctx.Refit ~= nil then
 				ctx.Refit:SendState(player)
+			end
+			if ctx.Tutorial ~= nil and type(ctx.Tutorial.ResendActive) == "function" then
+				pcall(function()
+					ctx.Tutorial:ResendActive(player)
+				end)
+			end
+			if ctx.Objectives ~= nil and type(ctx.Objectives.FlushPendingRewards) == "function" then
+				pcall(function()
+					ctx.Objectives:FlushPendingRewards()
+				end)
 			end
 		end)
 	end)
