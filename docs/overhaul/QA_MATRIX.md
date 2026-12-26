@@ -1,0 +1,20 @@
+# v1.2 acceptance map — evidence not checkbox theatre
+
+All 42 sections are in the private source GDD; this is a concise mapping of requirement ownership and integration verification. Later §§33–42 and user-confirmed six plots override earlier conflicting descriptions. Do not mark any row passed before exact fixture/evidence exists. Studio/hardware evidence is separate from offline unit tests.
+
+| Sections | Workstream | Integration acceptance (actual work, not paper) |
+|---|---|---|
+| 1–6, 23, 24, 25, 26, 27, 30, 40, 42 | All / integration | Existing title → own plot → board starter → target feedback → capture → dock → receipt → exhibit or sell → income → upgrade → repeat. Tutorial discovers all required steps by real UI; first capture has no luck override. Real elapsed pacing and exact saved state. |
+| 7, 8, 16 | Vehicle/capture/economy | Four distinct models and movement profiles, local 6 axes; finite/swept collision, near-dock input and precise return; valid pods 3/2/7/2+1; no catch beyond player, vehicle, water, depth or capacity. |
+| 9, 10, 11, 13, 34, 35, 37 | Capture / creatures | Six original species plus MIREMAW; visual target matches authoritative coordinates; telegraphs, recoveries, cancellation, server closure volume; real maneuvers can miss; correct size/value; no duplication after disconnect/retry; one school token; boss phase unlock, nonlethal capture, Apex exhibit. |
+| 4, 12, 14, 18, 19 | World / art / audio, economy | One island with six generous plots, real foliage/props/service landmarks; compact freshwater + saltwater gate, exact certification; Stormfront/Whirlpool/Silt Bloom one timed event; optimized authored modular models, visitor path, no water-depth/room conflicts, original cues/loops and reduced motion. |
+| 14, 15, 16, 20, 21, 23 | Aquarium / data | Two starter tanks, compatible fixed expansion sockets, owner-only writes, public visits; ownership independent of plot index, offline income cap, earned coins/XP/research, atomic transactions, reconnect and migration including failure. Six simultaneous owners, seventh joins rejected safely, leave/rejoin frees correct plot. |
+| 17, 22, 29, 31, 32, 36 | UI / UX | Original polished responsive gameplay HUD; separate contexts and readable single primary action, 3D Hangar, progression, quests/event/inventory, tank incompatibility explanation, action/result distinction; mouse/keyboard, touch, gamepad, accessibility/comfort; screenshots moderate/low graphics/phone aspect ratios. |
+| 33, 35, 36, 37 | Fictional arcade gear / UI / presentation | Two visible cosmetic mount locations per frame, abstract energy budget/valid loadouts (no real-world weapons engineering), harmless fictional nonlethal game effects create capture opportunity, not automatic capture, visible cooldown and result; client never authorizes hit/reward. |
+| 38, 39, 40, 41, 42 | Runtime integration / all | Old baseline preserved, exact flag before side effects, same title art/layout and camera/audio, real two hero swaps, one authoritative remote/service per responsibility, deploy manifest and assets imported only once; strong regressions. |
+| 28 | Product guardrail | Explicit future expansions not disguised as v1.2 requirements. |
+
+## Release progression
+1. **Headless/source:** GDD requirement mapping, isolated mode gate, Lune pure and runtime fixtures, independent cross-contract checks, Luau syntax/static diagnostics, asset/manifest audit, deterministic seed tests, Blender geometry reimport and actual image comparisons.
+2. **Studio private development place:** Confirm data and place IDs, exact title/real UI route, actual authored mesh templates, world collisions, server-owned movement, no old duplicate HUD, local camera on native client, six clients in separate simulated players, capture/settlement/return.
+3. **Hardware and controlled multiplayer:** Real mobile readability and performance, repeated real play sessions, actual latency/stale inputs, profile recovery/no duplicate awards, measured memory/FPS/server step budget. Publishing or asset upload requires explicit approval; do not call v1.2 proven before evidence exists.

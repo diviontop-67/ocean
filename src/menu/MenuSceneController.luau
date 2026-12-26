@@ -227,6 +227,34 @@ local function applyShipRide(scene: BuiltScene, t: number)
 	mesh.CFrame = CFrame.new(worldPos) * rot
 end
 
+-- New V1.2 heroes use the existing single scene loop. Art is decorative,
+-- no gameplay controller or motion network, and reduced-motion restores rest.
+local function applyOverhaulHeroes(scene: BuiltScene,t: number,rest: boolean)
+	local records=scene.overhaulHeroMotion
+	if not records then return end
+	for _,item in ipairs(records) do
+		if not item.node.Parent then continue end
+		if rest then item.node:PivotTo(item.rest);continue end
+		local phase=item.index*1.71
+		if item.kind=="Guppy" then
+			local h=math.sin(t*.9)*.18
+			local field=scene.water.wave
+			if field and field.waveCount>0 then
+				local localPos=item.rest.Position-scene.origin-MenuSceneConfig.Layout.Water.WaveCenterLocal
+				local elevation=sampleWaveAt(field,localPos.X,localPos.Z,t)
+				h=elevation*.55
+			end
+			item.node:PivotTo(item.rest*CFrame.new(0,h,0)*CFrame.Angles(math.sin(t*.67)*.021,0,math.sin(t*.8+1)*.025))
+		elseif item.kind=="Fish" then
+			-- Small bounded translation in the tank. Do not rotate separately
+			-- imported material primitives about different local pivots.
+			item.node:PivotTo(CFrame.new(math.sin(t*.75+phase)*.38,math.sin(t*1.13+phase)*.12,math.cos(t*.61+phase)*.18)*item.rest)
+		else
+			item.node:PivotTo(CFrame.new(0,math.sin(t*1.05+phase)*.20,0)*item.rest)
+		end
+	end
+end
+
 -- Animated EditableMesh wave field: sum of sinusoidal Gerstner-like waves with analytic
 -- normals and crest-to-trough vertex tint. Mutates the preallocated position/normal/color
 -- tables in place (no new tables) and pushes them to the live EditableMesh.
@@ -411,6 +439,7 @@ function MenuSceneController._applyRestPose(self: MenuSceneController)
 	resetWaterDrift(scene)
 	applyWaterWaves(scene, 0)
 	applyShipRide(scene, 0)
+	applyOverhaulHeroes(scene,0,true)
 	applyCausticScroll(scene, 0)
 end
 
@@ -487,6 +516,7 @@ function MenuSceneController._step(self: MenuSceneController, dt: number)
 	-- Ship follows the continuous wave sum every frame so its bob/tilt stays
 	-- smooth even when the EditableMesh refresh runs at 45 Hz.
 	applyShipRide(scene, t)
+	applyOverhaulHeroes(scene,t,false)
 	-- Caustic outline lines drift at a slower bucket (12 Hz) for cheap smooth scroll.
 	local cHz = Motion.Water.CausticUpdateHz or 12
 	local cBucket = math.floor(t * cHz)

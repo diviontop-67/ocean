@@ -1,0 +1,715 @@
+--!nonstrict
+-- New v1.2-only shared home island and connected underwater habitat.
+-- This module is invoked by the central overhaul bootstrap (no automatic script).
+-- Runtime imports are optional, exact named templates; until imported the native
+-- stylized geometry is an honest working fallback, not a claimed model asset.
+local Config=require(script.Parent.WorldConfig)
+
+local Builder={}
+local live=setmetatable({}, {__mode="k"})
+local Palette={
+	Pearl=Color3.fromRGB(243,248,230), Cream=Color3.fromRGB(255,233,186),
+	Sand=Color3.fromRGB(224,184,118), SandLight=Color3.fromRGB(249,217,149),
+	Navy=Color3.fromRGB(17,59,83), DeepTeal=Color3.fromRGB(7,88,107),Teal=Color3.fromRGB(17,154,165),
+	Aqua=Color3.fromRGB(72,213,210),Mint=Color3.fromRGB(169,234,200),Moss=Color3.fromRGB(73,126,92),
+	Grass=Color3.fromRGB(130,190,120),GrassDark=Color3.fromRGB(89,154,99),Coral=Color3.fromRGB(242,129,88),
+	Golden=Color3.fromRGB(249,197,83),Violet=Color3.fromRGB(115,106,179),Blue=Color3.fromRGB(57,120,180),
+	Rock=Color3.fromRGB(120,142,130),RockDark=Color3.fromRGB(78,113,107),Stone=Color3.fromRGB(188,210,198),
+	Timber=Color3.fromRGB(185,136,93),WarmLight=Color3.fromRGB(255,208,113),CyanLight=Color3.fromRGB(108,245,225),
+	Glass=Color3.fromRGB(161,232,230),Water=Color3.fromRGB(130,221,216),PinkCoral=Color3.fromRGB(245,161,166),
+	PurpleCoral=Color3.fromRGB(166,151,222),White=Color3.new(1,1,1)
+}
+local function rgb(key) return Palette[key] or Palette.Teal end
+local function v(x,y,z) return Vector3.new(x,y,z) end
+
+local function folder(parent,name)
+	local f=Instance.new("Folder");f.Name=name;f.Parent=parent;return f
+end
+local function model(parent,name,atomic)
+	local m=Instance.new("Model");m.Name=name
+	if atomic then pcall(function() m.ModelStreamingMode=Enum.ModelStreamingMode.Atomic end) end
+	m.Parent=parent;return m
+end
+local function shape(parent,name,cf,size,key,opts)
+	opts=opts or {};local p=Instance.new(opts.ClassName or "Part")
+	p.Name=name;p.Size=size;p.CFrame=cf;p.Anchored=true;p.Color=rgb(key);p.Material=opts.Material or Enum.Material.SmoothPlastic
+	p.CastShadow=opts.Shadow~=false;p.Transparency=opts.Transparency or 0;p.CanCollide=opts.Collide==true;p.CanTouch=false;p.CanQuery=opts.Query==true or p.CanCollide
+	if p:IsA("Part") and opts.Shape then p.Shape=opts.Shape end
+	p.TopSurface=Enum.SurfaceType.Smooth;p.BottomSurface=Enum.SurfaceType.Smooth
+	p.Parent=parent;return p
+end
+local function block(parent,name,base,x,y,z,sx,sy,sz,key,opts)
+	return shape(parent,name,base*CFrame.new(x,y,z),v(sx,sy,sz),key,opts)
+end
+local function proxy(parent,name,cf,size)
+	local p=shape(parent,name,cf,size,"Navy",{Transparency=1,Collide=true,Query=true,Shadow=false})
+	p:SetAttribute("TT_WorldCollisionProxy",true);return p
+end
+local function marker(parent,name,cf,attrs)
+	local p=shape(parent,name,cf,v(.5,.5,.5),"Aqua",{Transparency=1,Shadow=false})
+	for k,x in pairs(attrs or {}) do p:SetAttribute(k,x) end
+	p:SetAttribute("TT_WorldMarker",true)
+	return p
+end
+local function label(part,text,face,scale)
+	local gui=Instance.new("SurfaceGui");gui.Name="TT_Sign";gui.Face=face or Enum.NormalId.Front;gui.LightInfluence=.2
+	gui.SizingMode=Enum.SurfaceGuiSizingMode.PixelsPerStud;gui.PixelsPerStud=scale or 30;gui.MaxDistance=125
+	local t=Instance.new("TextLabel");t.Name="Text";t.BackgroundTransparency=1;t.Size=UDim2.fromScale(.95,.84)
+	t.Position=UDim2.fromScale(.025,.08);t.Text=tostring(text);t.TextScaled=true;t.Font=Enum.Font.GothamBold;t.TextColor3=Palette.Pearl;t.TextWrapped=true
+	t.Parent=gui;gui.Parent=part;return t
+end
+local function sign(parent,name,cf,size,text,accent)
+	local backing=shape(parent,name,cf,size,accent or "DeepTeal",{Shadow=true})
+	label(backing,text);return backing
+end
+local function findRegistry(options)
+	if options and options.templates then return options.templates end
+	local rs=game:GetService("ReplicatedStorage")
+	local tt=rs:FindFirstChild("TempestTide")
+	local v12=tt and tt:FindFirstChild("V12")
+	local templates=v12 and v12:FindFirstChild("Templates")
+	return templates and templates:FindFirstChild("World") or nil
+end
+
+-- Authored model bounds relative to exact floor origin in GLB. Runtime anchors
+-- use an explicit authored-origin marker if importer retained it, or align
+-- imported model bounding-box center to this offset (not arbitrary max-axis scaling).
+local Bounds={
+	StormglassIslandBase={v(-136.924,-4.53,-110.1978),v(137.2299,2.5085,111.5377)},
+	AquariumPlotPad={v(-36,-.21,-41),v(36,3.985,41)},
+	AquaForgeHangar={v(-14,-.56,-12.5),v(14,9.455,12.5)},
+	SaltglassGateArch={v(-17.6,0,-2.994),v(17.6,19.025,2.75)},
+	AquariumTank_SmallFresh={v(-4.31,0,-2.735),v(4.31,5.82,2.776)},
+	AquariumTank_MediumFresh={v(-5.51,0,-3.235),v(5.51,6.92,3.3312)},
+	AquariumTank_SaltReef={v(-5.51,0,-3.235),v(5.51,6.92,3.235)},
+	AquariumTank_RiverLong={v(-7.16,0,-4.485),v(7.16,7.52,4.5155)},
+	AquariumTank_DeepDome={v(-7.36,0,-4.735),v(7.36,9.02,4.735)},
+	AquariumTank_Apex={v(-10.16,-.208,-14.335),v(10.16,11.32,14.335)},
+	AquariumRoom_StarterHall={v(-15.225,-.56,-14.484),v(15.225,8.055,14.225)},
+	AquariumRoom_ReefWing={v(-9.14,-.56,-14.484),v(9.225,8.055,14.225)},
+	AquariumRoom_BrineGallery={v(-9.225,-.56,-14.484),v(9.14,8.055,14.225)},
+	AquariumRoom_RiverGallery={v(-10.64,-.56,-20.484),v(10.64,8.055,20.14)},
+	AquariumRoom_DeepDome={v(-10.64,-.6832,-20.484),v(10.64,9.8271,20.14)},
+	AquariumRoom_ApexHall={v(-12.14,-.868,-20.945),v(12.14,12.755,20.14)},
+	AquariumLocked_ReefWing={v(-8.79,-.02,-13.79),v(8.79,3.01,13.79)},
+	AquariumLocked_BrineGallery={v(-8.79,-.02,-13.79),v(8.79,3.01,13.79)},
+	AquariumLocked_RiverGallery={v(-10.29,-.02,-19.79),v(10.29,3.01,19.79)},
+	AquariumLocked_DeepDome={v(-10.29,-.02,-19.79),v(10.29,3.01,19.79)},
+	AquariumLocked_ApexHall={v(-11.79,-.02,-19.79),v(11.79,3.01,19.79)},
+	IslandPalm_A={v(-3.4162,-.0261,-4.7662),v(5.8162,9.54,4.4662)},
+	IslandShrub_A={v(-1.5882,.0724,-1.6109),v(1.6635,1.99,1.6109)},
+	IslandLamp_A={v(-.57,0,-1.35),v(.57,5.5,.54)},
+	IslandBench_A={v(-2.55,.02,-.8),v(2.55,2.12,.835)},
+	IslandResearchKiosk={v(-8.6,-.28,-6.05),v(8.6,7.45,6.05)},
+	IslandServiceKiosk={v(-8.6,-.28,-6.05),v(8.6,7.45,6.05)},
+	LaunchDockSegment={v(-6,-.8,-8.5),v(6,.8,8.5)},HarborBuoy_A={v(-.8677,-.06,-.89),v(.8677,1.69,.89)},
+	Decor_PottedWaterPlant={v(-1.2397,0,-1.23),v(1.532,3.2363,1.3106)},
+	Habitat_FreshLog_A={v(-6.39,-.224,-2.9812),v(6.18,3.123,2.5942)},
+	Habitat_FreshBoulder_A={v(-4.6231,-.55,-3.5902),v(3.5761,3.32,3.3112)},
+	Habitat_FreshReeds_A={v(-2.883,-.1,-2.3985),v(2.94,3.7648,1.8539)},
+	Habitat_GrottoGlow_A={v(-2.3617,-.0129,-2.18),v(2.4111,3.84,1.08)},
+	Habitat_SeaArch_A={v(-8.1154,-1,-2.1),v(8.1154,9.85,2.1)},
+	Habitat_SeaKelp_A={v(-4.2953,-.2,-4.0399),v(4.795,5.8517,2.7953)},
+	Habitat_ResearchMarker_A={v(-1.85,0,-1.85),v(1.85,4.66,1.85)},
+	Habitat_ReefHead_A={v(-5.3094,-.25,-3.223),v(4.0562,4.0381,2.8155)},
+	Habitat_FreshRootArch_A={v(-7.9796,-.3998,-3.0267),v(7.9796,10.2337,2.9909)},
+	Habitat_GrottoArch_A={v(-11.2336,-1.3,-3.9),v(11.2336,14.35,3.7)}
+}
+Builder.AuthoredBounds=Bounds
+
+local function runtimeTemplateBounds(src)
+	if src:IsA("BasePart") then return src.Size end
+	if src:IsA("Model") and src:FindFirstChildWhichIsA("BasePart",true) then
+		local _,size=src:GetBoundingBox();return size
+	end
+	return nil
+end
+local function validateTemplate(registry,key)
+	local src=registry and registry:FindFirstChild(key)
+	local expected=Bounds[key]
+	if not src or not expected then return false,"Missing:"..key end
+	local ok,size=pcall(runtimeTemplateBounds,src)
+	if not ok or size==nil or size.X<=0 or size.Y<=0 or size.Z<=0 then return false,"InvalidModel:"..key end
+	local req=expected[2]-expected[1]
+	local sx,sy,sz=req.X/size.X,req.Y/size.Y,req.Z/size.Z;local ratio=(sx+sy+sz)/3
+	if math.abs(sx-ratio)>ratio*.12 or math.abs(sy-ratio)>ratio*.12 or math.abs(sz-ratio)>ratio*.12 then return false,"BoundsMismatch:"..key end
+	return true,ratio
+end
+function Builder.ValidateTemplates(registry)
+	local missing={}
+	for key in pairs(Bounds) do
+		local ok,reason=validateTemplate(registry,key)
+		if not ok then table.insert(missing,reason) end
+	end
+	table.sort(missing);return #missing==0,missing
+end
+
+local function safeTemplateClone(registry,key,parent,cf,scale)
+	if not registry then return nil end
+	local src=registry:FindFirstChild(key)
+	local expected=Bounds[key]
+	if not src or not expected or not validateTemplate(registry,key) then return nil end
+	local clone=src:Clone();local art=model(parent,"Visual",true);clone.Parent=art
+	for _,x in ipairs(art:GetDescendants()) do
+		if x:IsA("Script") or x:IsA("LocalScript") or x:IsA("ModuleScript") then x:Destroy()
+		elseif x:IsA("BasePart") then
+			x.Anchored=true;x.CanCollide=false;x.CanTouch=false;x.CanQuery=false
+			if x:IsA("MeshPart") then pcall(function() x.RenderFidelity=Enum.RenderFidelity.Performance end) end
+		end
+	end
+	local success=pcall(function()
+		local box,size=art:GetBoundingBox()
+		local req=expected[2]-expected[1]
+		if size.X<=0 or size.Y<=0 or size.Z<=0 then error("empty imported art") end
+		-- Normalize uniform importer scale only. Reversed axis/shape discrepancies remain a reject.
+		local sx,sy,sz=req.X/size.X,req.Y/size.Y,req.Z/size.Z
+		local ratio=(sx+sy+sz)/3
+		if math.abs(sx-ratio)>ratio*.12 or math.abs(sy-ratio)>ratio*.12 or math.abs(sz-ratio)>ratio*.12 then error("import bounds mismatch") end
+		art:ScaleTo(art:GetScale()*ratio*(scale or 1))
+		local pivot=art:GetPivot();box=art:GetBoundingBox()
+		local center=(expected[1]+expected[2])*.5*(scale or 1)
+		local actualRelative=pivot:ToObjectSpace(box).Position
+		art:PivotTo(cf*CFrame.new(center-actualRelative))
+	end)
+	if not success then art:Destroy();return nil end
+	art:SetAttribute("TT_ArtKey",key);art:SetAttribute("TT_AuthoredArt",true)
+	return art
+end
+
+local function addPlant(parent,cf,sc)
+	block(parent,"PlantPot",cf,0,.25*sc,0,1.5*sc,.5*sc,1.5*sc,"Teal")
+	for j=0,4 do
+		local a=j*math.pi*2/5
+		local lean=CFrame.Angles(0,a,0)*CFrame.Angles(0,0,.34)
+		local lf=cf*CFrame.new(math.cos(a)*.35*sc,.9*sc,math.sin(a)*.35*sc)*lean
+		shape(parent,"BroadLeaf",lf,v(.42*sc,1.75*sc,.44*sc),j%2==0 and "Mint" or "Moss",{Shape=Enum.PartType.Ball})
+	end
+end
+local function palm(parent,cf,s)
+	for i=1,4 do
+		local p=cf*CFrame.new((i-1)*.18*s,(i-.5)*2.10*s,0)*CFrame.Angles(0,0,-.08)
+		shape(parent,"PalmTrunk",p,v(.82*s,2.18*s,.82*s),"Timber")
+	end
+	for j=0,6 do
+		local a=j*math.pi*2/7
+		local frond=cf*CFrame.new(.55*s,8.1*s,0)*CFrame.Angles(0,a,0)*CFrame.new(0,-.30*s,-1.65*s)*CFrame.Angles(-.25,0,0)
+		shape(parent,"PalmFrond",frond,v(1.30*s,.39*s,4.4*s),j%2==0 and "Grass" or "GrassDark",{Shape=Enum.PartType.Ball})
+	end
+end
+local function fallbackRoom(parent,r,cf)
+	local w,d=r.Size.X,r.Size.Z;local height=(r.Label=="Apex Hall" and 12.2 or (r.Label=="Deep Dome" and 9.6 or 7.8));local accent=r.Accent
+	block(parent,"Foundation",cf,0,-.28,0,w,.56,d,"Stone")
+	block(parent,"Floor",cf,0,.04,0,w-.40,.10,d-.40,"Pearl")
+	block(parent,"Aisle",cf,0,.105,0,7.3,.045,d-.5,"Mint")
+	for _,side in ipairs({"Front","Back","Left","Right"}) do
+		local along=(side=="Front" or side=="Back") and w or d
+		local gap=r.Doors[side];local spans=gap~=nil and {{-along/2,gap-2.8},{gap+2.8,along/2}} or {{-along/2,along/2}}
+		local function wallPart(tag,u,h,span,tall,thick,color,transparent)
+			local x,z,sx,sz
+			if side=="Front" then x,z,sx,sz=u,-d/2+.15,span,thick
+			elseif side=="Back" then x,z,sx,sz=u,d/2-.15,span,thick
+			elseif side=="Left" then x,z,sx,sz=-w/2+.15,-u,thick,span
+			else x,z,sx,sz=w/2-.15,-u,thick,span end
+			block(parent,tag,cf,x,h,z,sx,tall,sz,color,{Transparency=transparent or 0,Shadow=(not transparent)})
+		end
+		for _,s in ipairs(spans) do
+			local span=s[2]-s[1];local u=(s[1]+s[2])/2
+			if span>.15 then
+				wallPart("WallBase",u,.95,span,1.9,.42,"Pearl")
+				wallPart("Window",u,height*.49,span-.16,height*.48,.09,"Glass",.77)
+				wallPart("RoofRibbon",u,height-.45,span,.9,.5,accent)
+				for _,at in ipairs({s[1]+.15,s[2]-.15}) do wallPart("Post",at,height*.50,.34,height,.45,"DeepTeal") end
+			end
+		end
+		if gap~=nil then
+			wallPart("DoorJamb",gap-2.8,3.1,.52,6.2,.59,accent)
+			wallPart("DoorJamb",gap+2.8,3.1,.52,6.2,.59,accent)
+			wallPart("DoorLintel",gap,6.55,6.05,.60,.68,accent)
+		end
+	end
+	for _,x in ipairs({-w*.5+.42,w*.5-.42}) do
+		block(parent,"RoofEdge",cf,x,height,0,.90,.39,d+.2,"Navy")
+	end
+	for _,z in ipairs({-d*.5+.42,d*.5-.42}) do
+		block(parent,"RoofEdge",cf,0,height,z,w+.2,.39,.90,"Navy")
+	end
+	sign(parent,"RoomName",cf*CFrame.new(0,height-.42,-d/2-.30),v(math.min(w*.72,15),1.1,.3),string.upper(r.Label),accent)
+	if r.Label=="Starter Hall" then
+		block(parent,"Reception",cf,10.4,.74,-10.1,5.0,1.45,1.60,"Teal")
+		block(parent,"ReceptionTop",cf,10.4,1.5,-10.1,5.25,.24,1.82,"Pearl")
+		block(parent,"Register",cf,10.4,2.1,-10.1,1.18,.83,.28,"Navy")
+		block(parent,"RegisterGlow",cf,10.4,2.1,-10.26,.95,.6,.09,"CyanLight",{Material=Enum.Material.Neon,Shadow=false})
+		sign(parent,"FishIndex",cf*CFrame.new(-10,3.15,-12.12)*CFrame.Angles(0,math.pi,0),v(5.6,2.75,.32),"FISH INDEX","DeepTeal")
+	end
+end
+local function fallbackTank(parent,t,cf)
+	local w,h,d=t.Size.X,t.Size.Y,t.Size.Z;local accent=t.WaterType=="Saltwater" and "Blue" or (t.WaterType=="Boss" and "Violet" or "Teal")
+	block(parent,"TankBase",cf,0,.6,0,w+.35,1.2,d+.30,"Navy")
+	block(parent,"TankTrim",cf,0,1.08,0,w+.52,.27,d+.47,accent)
+	block(parent,"SandBed",cf,0,1.24,0,w-.58,.20,d-.58,"SandLight")
+	block(parent,"TankCrown",cf,0,h-.26,0,w+.45,.55,d+.45,accent)
+	block(parent,"CrownHighlight",cf,0,h+.05,0,w+.24,.13,d+.22,"Pearl")
+	for _,x in ipairs({-w*.5,w*.5}) do
+		block(parent,"GlassSide",cf,x,(h+1.1)*.5,0,.06,h-1.35,d-.25,"Glass",{Transparency=.82,Shadow=false})
+		for _,z in ipairs({-d*.5,d*.5}) do block(parent,"TankPost",cf,x,(h+1.1)*.5,z,.28,h-1.1,.28,accent) end
+	end
+	for _,z in ipairs({-d*.5,d*.5}) do
+		block(parent,"GlassFace",cf,0,(h+1.1)*.5,z,w-.28,h-1.35,.06,"Glass",{Transparency=.87,Shadow=false})
+	end
+	block(parent,"WaterTop",cf,0,h-.64,0,w-.45,.05,d-.45,"Water",{Transparency=.65,Shadow=false})
+	for _,side in ipairs({-1,1}) do
+		addPlant(parent,cf*CFrame.new(side*w*.32,1.30,d*.23),math.min(h,d)*.32)
+		shape(parent,"BedStone",cf*CFrame.new(side*w*.29,1.45,d*.15),v(1.3,.65,1.25),"Stone",{Shape=Enum.PartType.Ball})
+	end
+end
+local function roomCollision(parent,r,cf)
+	local w,d=r.Size.X,r.Size.Z;local height=r.Label=="Apex Hall" and 12.2 or 7.8
+	proxy(parent,"FloorCollision",cf*CFrame.new(0,-.12,0),v(w,.44,d))
+	for _,side in ipairs({"Front","Back","Left","Right"}) do
+		local along=(side=="Front" or side=="Back") and w or d;local gap=r.Doors[side]
+		local spans=gap~=nil and {{-along/2,gap-2.8},{gap+2.8,along/2}} or {{-along/2,along/2}}
+		for _,s in ipairs(spans) do
+			local span=s[2]-s[1];local u=(s[1]+s[2])/2
+			if span>.12 then
+				local x,z,sx,sz
+				if side=="Front" then x,z,sx,sz=u,-d/2+.15,span,.35
+				elseif side=="Back" then x,z,sx,sz=u,d/2-.15,span,.35
+				elseif side=="Left" then x,z,sx,sz=-w/2+.15,-u,.35,span
+				else x,z,sx,sz=w/2-.15,-u,.35,span end
+				proxy(parent,"WallCollision",cf*CFrame.new(x,height*.5,z),v(sx,height,sz))
+			end
+		end
+	end
+	if r.Label=="Starter Hall" then proxy(parent,"ReceptionCollision",cf*CFrame.new(10.4,.75,-10.1),v(5.25,1.5,1.82)) end
+end
+
+local function worldCF(slot)
+	return CFrame.new(slot.Position)*CFrame.Angles(0,math.rad(slot.Yaw),0)
+end
+local function artOrFallback(ctx,parent,key,cf,scale,fn)
+	local imported=safeTemplateClone(ctx.registry,key,parent,cf,scale)
+	if imported then ctx.imported+=1;return imported end
+	if not ctx.allowFallback then error("AuthoredWorldAssetUnavailable:"..key) end
+	local m=model(parent,"Visual",false);m:SetAttribute("TT_ArtKey",key);m:SetAttribute("TT_AuthoredArt",false)
+	ctx.fallback+=1;fn(m)
+	return m
+end
+local function visitorPath(parent,rid,cf)
+	-- Route waypoints are local, deterministic and nonphysical. Short standalone
+	-- room routes connect via aligned door sockets. Start/end nodes use the valid aisle.
+	local paths={
+		StarterHall={{0,-12.2},{0,-8.3},{3.0,-8.3},{3.0,4.0},{4.5,6.2},{0,8.1},{-4.5,6.2},{-3.0,0},{0,-8.3},{0,-12.2}},
+		ReefWing={{7.7,0},{4.8,0},{4.8,7.4},{4.8,0},{4.8,-7.4},{4.8,0},{7.7,0}},
+		BrineGallery={{-7.7,0},{-4.8,0},{-4.8,7.4},{-4.8,0},{-4.8,-7.4},{-4.8,0},{-7.7,0}},
+		RiverGallery={{0,-17},{-4.8,-10},{0,-7.0},{4.8,-10},{0,-17}},
+		DeepDome={{0,-17},{-4.8,-10},{0,-7.0},{4.8,-10},{0,-17}},
+		ApexHall={{0,-17.4},{-6.9,-15.1},{0,-14.9},{6.9,-15.1},{0,-17.4}}
+	}
+	local f=folder(parent,"VisitorPath")
+	for i,point in ipairs(paths[rid] or {}) do
+		local inspect=(rid=="StarterHall" and (i==5 or i==7)) or ((rid=="ReefWing" or rid=="BrineGallery") and (i==3 or i==5)) or (rid=="ApexHall" and (i==2 or i==3 or i==4))
+		marker(f,string.format("Point%02d",i),cf*CFrame.new(point[1],.16,point[2]),{Index=i,Inspect=inspect==true})
+	end
+end
+
+local function spawnRoom(ctx,entry,rid,unlocked)
+	local r=Config.Rooms[rid];local cf=entry.cf*CFrame.new(r.Center)
+	local rm=model(entry.rooms,rid,true);rm:SetAttribute("RoomId",rid);rm:SetAttribute("Unlocked",unlocked)
+	local collision=folder(rm,"Collision")
+	if not unlocked then
+		artOrFallback(ctx,rm,"AquariumLocked_"..rid,cf,1,function(a)
+			block(a,"Foundation",cf,0,.04,0,r.Size.X-.4,.12,r.Size.Z-.4,"Cream")
+			for _,x in ipairs({-r.Size.X*.43,r.Size.X*.43}) do for _,z in ipairs({-r.Size.Z*.43,r.Size.Z*.43}) do
+				block(a,"Socket",cf,x,.25,z,.83,.45,.83,r.Accent)
+			end end
+			sign(a,"ExpansionPreview",cf*CFrame.new(0,2.4,r.Size.Z*.36),v(math.min(r.Size.X*.8,9),1.1,.32),string.upper(r.Label).." • LOCKED","Navy")
+		end)
+		proxy(collision,"LockedFloor",cf*CFrame.new(0,-.04,0),v(r.Size.X,.24,r.Size.Z))
+		return rm
+	end
+	artOrFallback(ctx,rm,"AquariumRoom_"..rid,cf,1,function(a) fallbackRoom(a,r,cf) end)
+	roomCollision(collision,r,cf)
+	local markers=folder(rm,"Markers")
+	for _,socket in ipairs(Config.DecorationSockets(rid)) do
+		marker(markers,socket.Id,cf*CFrame.new(socket.Position),{SocketId=socket.Id,MaxRadius=socket.MaxRadius})
+	end
+	visitorPath(rm,rid,cf)
+	if rid=="StarterHall" then marker(markers,"Register",cf*CFrame.new(10.4,.18,-8.3)) end
+	for _,tid in ipairs(r.Tanks) do
+		local t=Config.Tanks[tid];local tc=cf*CFrame.new(t.Position)*CFrame.Angles(0,math.rad(t.Yaw),0)
+		local tank=model(rm,tid,true);tank:SetAttribute("TankId",tid);tank:SetAttribute("RoomId",rid)
+		tank:SetAttribute("WaterType",t.WaterType);tank:SetAttribute("SizeClass",t.SizeClass);tank:SetAttribute("Capacity",t.Capacity)
+		artOrFallback(ctx,tank,t.Template,tc,1,function(a) fallbackTank(a,t,tc) end)
+		local cfBody=tc*CFrame.new(0,t.Size.Y*.5,0)
+		proxy(tank,"TankCollision",cfBody,v(t.Size.X+.35,t.Size.Y,t.Size.Z+.30))
+		marker(tank,"FishBounds",tc*CFrame.new(0,(t.Size.Y+1.2)*.5,0),{BoundsX=t.Size.X-.9,BoundsY=t.Size.Y-1.7,BoundsZ=t.Size.Z-.8,
+			ExhibitMaxBodyLength=t.ExhibitMaxBodyLength or 0,ExhibitMaxBodyWidth=t.ExhibitMaxBodyWidth or 0,ExhibitMaxBodyHeight=t.ExhibitMaxBodyHeight or 0})
+		marker(tank,"Interact",tc*CFrame.new(0,.18,-(t.Size.Z*.5+2.1)),{TankId=tid})
+	end
+	return rm
+end
+
+local function lockPortal(parent,name,cf,caption)
+	local p=shape(parent,name,cf,v(5.42,5.80,.32),"Navy",{Collide=true,Transparency=.19})
+	label(p,caption);return p
+end
+local function updateLocks(entry,rooms)
+	entry.locks:ClearAllChildren()
+	-- Doors are physically present as short portal panels only until target unlocked.
+	local links={
+		{A="StarterHall",B="ReefWing",P=v(-15,3.1,-19),Yaw=90},
+		{A="StarterHall",B="BrineGallery",P=v(15,3.1,-19),Yaw=-90},
+		{A="StarterHall",B="ApexHall",P=v(0,3.1,-5),Yaw=180},
+		{A="ReefWing",B="RiverGallery",P=v(-24,3.1,-5),Yaw=180},
+		{A="BrineGallery",B="DeepDome",P=v(24,3.1,-5),Yaw=180}
+	}
+	for _,l in ipairs(links) do
+		if rooms[l.A]==true and rooms[l.B]~=true then
+			lockPortal(entry.locks,"Portal_"..l.B,entry.cf*CFrame.new(l.P)*CFrame.Angles(0,math.rad(l.Yaw),0),Config.Rooms[l.B].Label.."\nLOCKED")
+		end
+	end
+end
+
+local function plotBase(ctx,slot,plots)
+	local p=model(plots,slot.Id,false);local cf=worldCF(slot)
+	p:SetAttribute("PlotId",slot.Id);p:SetAttribute("OwnerUserId",0);p:SetAttribute("PlotGeneration",0);p:SetAttribute("PlotRevision",-1);p:SetAttribute("Occupied",false)
+	p:SetAttribute("VisitorTarget",0);p:SetAttribute("VisitorsPerMin",0);p:SetAttribute("Prestige",0)
+	artOrFallback(ctx,p,"AquariumPlotPad",cf,1,function(a)
+		block(a,"Foundation",cf,0,-.07,0,72,.33,82,"Stone")
+		block(a,"PlotSurface",cf,0,.13,0,71.45,.12,81.45,"Pearl")
+		block(a,"EntranceApron",cf,0,.20,-37.25,17.5,.10,6.0,"Cream")
+		for _,x in ipairs({-35.52,35.52}) do block(a,"PlotEdge",cf,x,.22,0,.28,.16,81.6,"Teal") end
+		for _,x in ipairs({-7.6,7.6}) do block(a,"EntryPost",cf,x,1.77,-39.1,.43,3.2,.52,"DeepTeal") end
+		for _,x in ipairs({-24,24}) do addPlant(a,cf*CFrame.new(x,.23,-38.55),1.5) end
+	end)
+	proxy(p,"PlotFloorCollision",cf*CFrame.new(0,-.13,0),v(72,.34,82))
+	-- Independent per-owner plaque to avoid recoloring shared imported asset instances.
+	local badge=block(p,"PlotBadge",cf,0,3.36,-39.56,14.32,1.04,.24,slot.Accent)
+	local namelabel=label(badge,slot.Id.." • AVAILABLE")
+	local markers=folder(p,"Markers")
+	marker(markers,"Entrance",cf*CFrame.new(0,.18,-40.2))
+	marker(markers,"PlotSpawn",cf*CFrame.new(0,3.16,-36.1))
+	marker(markers,"BuildTerminal",cf*CFrame.new(-9.25,.18,-30.75))
+	marker(markers,"Register",cf*CFrame.new(10.4,.18,-19-8.3))
+	marker(markers,"VisitExit",cf*CFrame.new(0,.18,-39.6))
+	-- Optional tastefully placed Build terminal in front apron; visual source native.
+	local terminal=block(p,"BuildCounter",cf,-9.25,1.0,-31.3,2.25,2.0,1.15,"DeepTeal")
+	block(p,"BuildDisplay",cf,-9.25,1.65,-31.94,1.72,.68,.14,"Aqua")
+	label(terminal,"BUILD",Enum.NormalId.Front,24)
+	local entry={model=p,cf=cf,rooms=folder(p,"Rooms"),decor=folder(p,"Decorations"),locks=folder(p,"LockedPortals"),namelabel=namelabel,activeRooms={},roomModels={},decorModels={},generation=0,revision=-1}
+	for _,rid in ipairs(Config.RoomOrder) do
+		local on=rid=="StarterHall";entry.activeRooms[rid]=on
+		entry.roomModels[rid]=spawnRoom(ctx,entry,rid,on)
+	end
+	updateLocks(entry,entry.activeRooms)
+	return entry
+end
+
+local function island(ctx,world)
+	local land=model(world,"HomeIsland",false);local base=CFrame.new(0,Config.GroundY,0)
+	artOrFallback(ctx,land,"StormglassIslandBase",base,1,function(a)
+		block(a,"IslandCore",base,0,-1.22,0,250,2.44,202,"Grass")
+		block(a,"SandShore",base,0,-2.2,0,262,.72,212,"Sand")
+		block(a,"Promenade",base,0,.06,0,244,.15,26.3,"Pearl")
+		for x=-112,112,14 do block(a,"PathInlay",base,x,.15,0,6.2,.05,.33,"Aqua") end
+	end)
+	proxy(land,"IslandCollision",base*CFrame.new(0,-1.4,0),v(250,2.8,202))
+	-- Docks connect from the east promenade (one safe boarded route).
+	local harbor=model(world,"LaunchHarbor",true)
+	block(harbor,"HangarPeninsula",base,149,-.15,0,40,.5,36,"Stone",{Collide=true})
+	block(harbor,"LaunchApproach",base,132,.12,0,26,.26,19,"Pearl",{Collide=true})
+	local hangarCF=CFrame.new(Config.HangarCenter)*CFrame.Angles(0,math.pi/2,0)
+	artOrFallback(ctx,harbor,"AquaForgeHangar",hangarCF,1,function(a)
+		for _,x in ipairs({-11.7,11.7}) do
+			for _,z in ipairs({-5.7,7.4}) do block(a,"GantryPost",hangarCF,x,4.2,z,1.8,8.4,1.8,"DeepTeal") end
+		end
+		block(a,"GantryBeam",hangarCF,0,8.55,-5.7,26.2,1.35,2.2,"Pearl")
+		sign(a,"AquaForge",hangarCF*CFrame.new(0,8.6,-6.92),v(13.1,1.35,.35),"AQUAFORGE","Teal")
+	end)
+	for i=0,3 do
+		local cf=CFrame.new(172+i*12,Config.GroundY,0)*CFrame.Angles(0,math.pi/2,0)
+		local dm=model(harbor,"Pontoon"..i,true)
+		artOrFallback(ctx,dm,"LaunchDockSegment",cf,1,function(a)
+			block(a,"PontoonTop",cf,0,.10,0,11.9,.23,16.9,"Pearl")
+			block(a,"PontoonFloat",cf,0,-.4,0,12,.80,17,"DeepTeal")
+		end)
+		proxy(dm,"WalkableDock",cf*CFrame.new(0,.035,0),v(12,.4,17))
+	end
+	local shared=model(world,"SharedServices",false)
+	for _,item in ipairs({{"IslandResearchKiosk",-120,-9,"RESEARCH"},{"IslandServiceKiosk",-120,9,"SERVICES"}}) do
+		local cf=CFrame.new(item[2],Config.GroundY,item[3])*CFrame.Angles(0,-math.pi/2,0)
+		local station=model(shared,item[1],true)
+		artOrFallback(ctx,station,item[1],cf,1,function(a)
+			block(a,"KioskCounter",cf,0,1.1,-3.38,13.5,2.2,1.7,"Teal")
+			block(a,"KioskRoof",cf,0,6.78,0,16.75,.95,11.75,"Teal")
+			for _,x in ipairs({-7,7}) do block(a,"KioskPillar",cf,x,3.35,-4.7,.65,6.7,.65,"DeepTeal") end
+			sign(a,"KioskSign",cf*CFrame.new(0,6.55,-5.46),v(12,1.2,.32),item[4],"DeepTeal")
+		end)
+		proxy(station,"CounterCollision",cf*CFrame.new(0,1.1,-3.38),v(13.5,2.2,1.7))
+	end
+	local landscape=model(world,"CoastalFoliage",false)
+	for i,x in ipairs({-112,-78,-39,0,39,78,112}) do for _,z in ipairs({-102,102}) do
+		local cf=CFrame.new(x,Config.GroundY,z)*CFrame.Angles(0,i*.65,0)
+		local s=.9+(i%3)*.1
+		local grouping=model(landscape,"Palm_"..i.."_"..tostring(z),true)
+		artOrFallback(ctx,grouping,"IslandPalm_A",cf,s,function(a) palm(a,cf,s) end)
+		local sf=CFrame.new(x+3,Config.GroundY,z+(z>0 and -2 or 2))
+		local shrub=model(landscape,"Shrub_"..i.."_"..tostring(z),true)
+		artOrFallback(ctx,shrub,"IslandShrub_A",sf,1.2,function(a)
+			for j=0,4 do shape(a,"Foliage",sf*CFrame.new(math.cos(j*1.26)*.8,.8,math.sin(j*1.26)*.8),v(1.8,1.5,1.7),"Grass",{Shape=Enum.PartType.Ball}) end
+		end)
+	end end
+	for i,x in ipairs({-102,-64,-25,25,64,102}) do for _,z in ipairs({-11.8,11.8}) do
+		local cf=CFrame.new(x,Config.GroundY,z)*CFrame.Angles(0,z>0 and math.pi or 0,0)
+		local lamp=model(landscape,"Lamp_"..i.."_"..tostring(z),true)
+		artOrFallback(ctx,lamp,"IslandLamp_A",cf,1,function(a)
+			block(a,"LampMast",cf,0,2.45,0,.38,4.9,.38,"DeepTeal")
+			block(a,"LampShade",cf,0,5.30,-.78,1.14,.38,1.14,"Pearl")
+			block(a,"LampLens",cf,0,5.03,-.78,.79,.24,.79,"WarmLight",{Material=Enum.Material.Neon})
+		end)
+	end end
+	-- Shared seating, no collision to obstruct central lane.
+	for _,z in ipairs({-8.4,8.4}) do
+		local cf=CFrame.new(-104,Config.GroundY,z)*CFrame.Angles(0,z>0 and math.pi or 0,0)
+		local bench=model(landscape,"Bench_"..z,true)
+		artOrFallback(ctx,bench,"IslandBench_A",cf,1,function(a)
+			block(a,"Seat",cf,0,.82,0,5.1,.23,1.60,"Timber");block(a,"Back",cf,0,1.57,.72,5.1,1.1,.23,"Pearl")
+			for _,x in ipairs({-1.7,1.7}) do block(a,"Leg",cf,x,.4,0,.61,.8,1.23,"Navy") end
+		end)
+	end
+	local buoys=folder(world,"HarborBuoys")
+	for _,z in ipairs({-12,12}) do for _,x in ipairs({182,202}) do
+		local cf=CFrame.new(x,0,z);local b=model(buoys,string.format("Buoy_%d_%d",x,z),true)
+		artOrFallback(ctx,b,"HarborBuoy_A",cf,1,function(a)
+			shape(a,"BuoyFloat",cf*CFrame.new(0,.18,0),v(1.78,.48,1.78),"Coral",{Shape=Enum.PartType.Ball})
+			block(a,"BuoyPole",cf,0,.85,0,.18,.80,.18,"Navy")
+			shape(a,"BuoyLight",cf*CFrame.new(0,1.48,0),v(.35,.35,.35),"Golden",{Shape=Enum.PartType.Ball,Material=Enum.Material.Neon})
+		end)
+		b:SetAttribute("TT_OriginalCFrame",cf)
+	end end
+end
+
+local function fallbackHabitat(parent,site,cf)
+	local name=site.Template;local s=site.Scale
+	if name=="Habitat_FreshRootArch_A" or name=="Habitat_GrottoArch_A" or name=="Habitat_SeaArch_A" then
+		local wide=name=="Habitat_GrottoArch_A" and 8 or 5.7;local top=name=="Habitat_GrottoArch_A" and 12 or 8
+		for _,dir in ipairs({-1,1}) do
+			for i=1,3 do
+				shape(parent,"ArchStone",cf*CFrame.new(dir*(wide-(i-1)*.6)*s,(i-.35)*(top/3)*s,0),v(3.8*s,top/2.4*s,3.2*s),name=="Habitat_FreshRootArch_A" and "Timber" or "Rock",{Shape=Enum.PartType.Ball})
+			end
+		end
+		shape(parent,"ArchCrown",cf*CFrame.new(0,top*s,0),v(wide*1.6*s,2.7*s,3.4*s),"RockDark",{Shape=Enum.PartType.Ball})
+	elseif name=="Habitat_FreshReeds_A" or name=="Habitat_SeaKelp_A" or name=="Habitat_GrottoGlow_A" then
+		addPlant(parent,cf,s*2.05)
+	elseif name=="Habitat_FreshLog_A" then
+		shape(parent,"FallenLog",cf*CFrame.new(0,1.1*s,0),v(12.4*s,2.0*s,2.0*s),"Timber",{Shape=Enum.PartType.Cylinder})
+	elseif name=="Habitat_ResearchMarker_A" then
+		block(parent,"StudyPole",cf,0,2*s,0,.5*s,4*s,.5*s,"Navy")
+		sign(parent,"Research",cf*CFrame.new(0,3.55*s,0),v(2.4*s,1.5*s,.9*s),"SURVEY","Blue")
+	else
+		for i=1,3 do shape(parent,"Rock",cf*CFrame.new((i-2)*2.5*s,.9*s,0),v(4*s,2.6*s,3.4*s),"Rock",{Shape=Enum.PartType.Ball}) end
+		if name=="Habitat_ReefHead_A" then
+			for i=1,4 do
+				local a=cf*CFrame.new((i-2.5)*1.2*s,2*s,.2*s)*CFrame.Angles(0,0,(i-2.5)*.14)
+				shape(parent,"CoralFan",a,v(.75*s,2.8*s,.62*s),i%2==0 and "Coral" or "PurpleCoral",{Shape=Enum.PartType.Ball})
+			end
+		end
+	end
+end
+local function seabedAndGate(ctx,world)
+	local habitats=model(world,"Habitats",false)
+	-- Low stepped/terraced seabed collision design; zone floors have broad readable travel lanes.
+	for _,zone in ipairs(Config.Zones) do
+		local z=model(habitats,zone.Id,true);z:SetAttribute("ZoneId",zone.Id);z:SetAttribute("WaterType",zone.WaterType)
+		local hue=zone.WaterType=="Saltwater" and "SandLight" or (zone.Id=="DeepGrotto" and "RockDark" or "Sand")
+		block(z,"HabitatFloor",CFrame.new(zone.Center.X,zone.FloorY-1,zone.Center.Z),0,0,0,zone.HalfExtents.X*2,2,zone.HalfExtents.Z*2,hue,{Collide=true})
+	end
+	-- Broad basin bed is below playable zone floors. No land collision sheet near the open dive lanes.
+	block(habitats,"BasinBase",CFrame.new(242.5,-146,127.5),0,0,0,815,2,545,"RockDark",{Collide=true})
+	block(habitats,"SaltBase",CFrame.new(285,-86,-255),0,0,0,260,2,220,"Sand",{Collide=true})
+	for _,site in ipairs(Config.HabitatSites) do
+		local z=habitats:FindFirstChild(site.ZoneId) or habitats
+		local prop=model(z,site.Id,true)
+		local cf=CFrame.new(site.Position)*CFrame.Angles(0,math.rad(site.Yaw),0)
+		artOrFallback(ctx,prop,site.Template,cf,site.Scale,function(a) fallbackHabitat(a,site,cf) end)
+		-- Deliberately simple solid proxies preserve authored open arch lanes.
+		local s=site.Scale
+		if string.find(site.Template,"Arch",1,true) then
+			local wide=site.Template=="Habitat_GrottoArch_A" and 8 or (site.Template=="Habitat_FreshRootArch_A" and 6 or 5.5)
+			local tall=site.Template=="Habitat_GrottoArch_A" and 12 or (site.Template=="Habitat_FreshRootArch_A" and 9 or 8)
+			for _,dir in ipairs({-1,1}) do proxy(prop,"ArchLeg",cf*CFrame.new(dir*wide*s,tall*.46*s,0),v(3.2*s,tall*.92*s,3.7*s)) end
+			proxy(prop,"ArchTop",cf*CFrame.new(0,tall*s,0),v((wide*2+1)*s,2.2*s,3.6*s))
+		elseif site.Template=="Habitat_FreshLog_A" then proxy(prop,"LogCollision",cf*CFrame.new(0,1.1*s,0),v(12*s,2.1*s,2.3*s))
+		elseif site.Template=="Habitat_FreshBoulder_A" or site.Template=="Habitat_ReefHead_A" then proxy(prop,"RockCollision",cf*CFrame.new(0,1.15*s,0),v(7.9*s,2.3*s,5.3*s))
+		end
+	end
+	local gates=model(world,"WaterGate",true)
+	local g=Config.Gate
+	local gateCF=CFrame.new(g.Center.X,g.ArtFloorY,g.Center.Z);local gs=g.ArtScale
+	artOrFallback(ctx,gates,"SaltglassGateArch",gateCF,gs,function(a)
+		for _,x in ipairs({-15,15}) do block(a,"GatePost",gateCF,x*gs,8.6*gs,0,3.9*gs,16.2*gs,4.5*gs,"DeepTeal") end
+		block(a,"GateTop",gateCF,0,17.3*gs,0,33.3*gs,2.05*gs,5.1*gs,"Pearl")
+		sign(a,"SaltglassSign",gateCF*CFrame.new(0,17.43*gs,-2.67*gs),v(15.5*gs,1.32*gs,.3*gs),"SALTGLASS REACH","Blue")
+	end)
+	-- The source art's pillar centers are x±15 and visual gap approx 26.1 studs;
+	-- open gameplay interval remains separately validated by WorldConfig and
+	-- actual sweep collision. No invisible unrelated denial can kill a sub.
+	for _,x in ipairs({-15,15}) do proxy(gates,"GatePillar",gateCF*CFrame.new(x*gs,8.3*gs,0),v(3.9*gs,16.6*gs,4.5*gs)) end
+	proxy(gates,"GateLintel",gateCF*CFrame.new(0,17.3*gs,0),v(33.3*gs,2.0*gs,5.1*gs))
+	-- Natural solid separating rock shelves outside opening; geometry and region test agree.
+	local boundaryZ=g.BoundaryZ
+	for _,side in ipairs({{-165,g.MinX},{g.MaxX,650}}) do
+		local lo,hi=side[1],side[2]
+		proxy(gates,"SalinityBoundaryCollision",CFrame.new((lo+hi)/2,-42,boundaryZ),v(hi-lo,84,9))
+	end
+	-- The gate is set into a visible sculpted rocky channel, not an endless opaque flat wall.
+	for _,x in ipairs({160,174,191,205,265,282,300,320,340,360,380,402,417}) do
+		for _,depth in ipairs({-30,-14}) do
+			local cf=CFrame.new(x,depth,boundaryZ+(depth==-30 and 3 or -2))*CFrame.Angles(0,math.rad(x%90),0)
+			local cliff=model(gates,"ChannelRock_"..x.."_"..depth,true)
+			artOrFallback(ctx,cliff,"Habitat_FreshBoulder_A",cf,3.1,function(a)
+				fallbackHabitat(a,{Template="Habitat_FreshBoulder_A",Scale=3.1},cf)
+			end)
+		end
+	end
+	-- Two distinct broad simple surfaces, underwater are decorative only; movement authority uses region geometry.
+	local surfaces=folder(world,"WaterSurfaces")
+	local fresh=block(surfaces,"FreshwaterSurface",CFrame.new(242.5,0,127.5),0,0,0,815,.05,545,"Aqua",{Transparency=.40,Shadow=false})
+	fresh:SetAttribute("WaterType","Freshwater")
+	local salt=block(surfaces,"SaltwaterSurface",CFrame.new(285,0,-255),0,0,0,260,.05,220,"Blue",{Transparency=.38,Shadow=false})
+	salt:SetAttribute("WaterType","Saltwater")
+end
+
+function Builder.Build(parent,options)
+	assert(parent~=nil,"World parent required")
+	local existing=parent:FindFirstChild(Config.WorldModelName)
+	if existing and live[existing] then return existing end
+	-- Never delete an imported/manual object with the same name; explicit ownership.
+	if existing then return nil,"WorldNameOccupied" end
+	local registry=findRegistry(options);local allowFallback=options and options.allowFallback==true
+	local valid,missing=Builder.ValidateTemplates(registry)
+	if not valid and not allowFallback then return nil,"WorldAssetsMissing:"..table.concat(missing,",") end
+	local world=model(parent,Config.WorldModelName,false)
+	world:SetAttribute("TT_OverhaulWorld",true);world:SetAttribute("WorldVersion",Config.Version)
+	local ctx={registry=registry,allowFallback=allowFallback,imported=0,fallback=0,plots={}}
+	world:SetAttribute("QAVisualFallback",allowFallback==true)
+	local ok,buildError=pcall(function()
+	live[world]=ctx
+	island(ctx,world)
+	local plots=folder(world,"Plots")
+	local launches=folder(world,"Launches");local saltLaunches=folder(world,"SaltLaunches");local spawns=folder(world,"PlotSpawns")
+	for i=1,Config.MaxPlots do
+		local id=string.format("Plot%02d",i);local slot=Config.PlotCenters[id]
+		local entry=plotBase(ctx,slot,plots);ctx.plots[id]=entry
+		local fresh=Config.Launches[id];local salt=Config.SaltLaunches[id]
+		marker(launches,id,CFrame.lookAt(fresh.Position,fresh.Position+fresh.Forward),{PlotId=id,WaterType="Freshwater"})
+		marker(saltLaunches,id,CFrame.lookAt(salt.Position,salt.Position+salt.Forward),{PlotId=id,WaterType="Saltwater"})
+		marker(spawns,id,entry.cf*CFrame.new(0,3.16,-36.1),{PlotId=id})
+	end
+	marker(world,"BoardingPoint",CFrame.new(Config.BoardingPoint));marker(world,"BoardingExit",CFrame.new(Config.BoardingExit))
+	marker(world,"ResearchPoint",CFrame.new(Config.ResearchPoint));marker(world,"ServicesPoint",CFrame.new(Config.ServicesPoint))
+	marker(world,"DeepSurveyPoint",CFrame.new(Config.DeepSurveyPoint));marker(world,"SaltSurveyPoint",CFrame.new(Config.SaltSurveyPoint));marker(world,"MiremawAnchor",CFrame.new(Config.MiremawAnchor))
+	seabedAndGate(ctx,world)
+	end)
+	if not ok then live[world]=nil;world:Destroy();return nil,"WorldBuildFailed:"..tostring(buildError) end
+	world:SetAttribute("AuthoredVisualCount",ctx.imported);world:SetAttribute("NativeFallbackCount",ctx.fallback)
+	return world
+end
+
+function Builder.SetPlotState(world,dto)
+	-- ONLY server-authoritative AquariumService:GetPublicPlot DTO is supplied by central bootstrap.
+	-- No external client handler invokes this method.
+	local ctx=live[world];if not ctx or type(dto)~="table" then return false,"WorldNotReady" end
+	local entry=ctx.plots[dto.PlotId];if not entry then return false,"UnknownPlot" end
+	local generation=tonumber(dto.Generation);local revision=tonumber(dto.Revision) or (dto.Occupied~=true and 0 or nil)
+	if not generation or not revision or generation%1~=0 or revision%1~=0 or generation<0 or revision<0 then return false,"InvalidRevision" end
+	if generation<entry.generation or (generation==entry.generation and revision<entry.revision) then return false,"StalePlotState" end
+	local owner=tonumber(dto.OwnerUserId) or 0
+	local occupied=dto.Occupied==true and owner>0
+	local oldOwner=entry.model:GetAttribute("OwnerUserId")
+	if generation==entry.generation and oldOwner~=0 and oldOwner~=owner then return false,"OwnerGenerationMismatch" end
+	if generation==entry.generation and revision==entry.revision then return true,"Unchanged" end
+	-- First clear expired ownership's old meshes/labels before any replacement.
+	if generation~=entry.generation then
+		entry.decor:ClearAllChildren();entry.decorModels={}
+		for _,rm in pairs(entry.roomModels) do rm:Destroy() end
+		entry.roomModels={};entry.activeRooms={};entry.generation=generation
+	end
+	entry.revision=revision
+	local rooms={StarterHall=true}
+	if occupied and type(dto.Rooms)=="table" then
+		for rid,value in pairs(dto.Rooms) do if value==true and Config.Rooms[rid]~=nil then rooms[rid]=true end end
+	end
+	for _,rid in ipairs(Config.RoomOrder) do
+		local unlocked=rooms[rid]==true
+		if not entry.roomModels[rid] or entry.activeRooms[rid]~=unlocked then
+			if entry.roomModels[rid] then entry.roomModels[rid]:Destroy() end
+			entry.roomModels[rid]=spawnRoom(ctx,entry,rid,unlocked)
+		end
+		entry.activeRooms[rid]=unlocked
+	end
+	updateLocks(entry,entry.activeRooms)
+	for _,rid in ipairs(Config.RoomOrder) do
+		local rm=entry.roomModels[rid]
+		if entry.activeRooms[rid] then
+			for _,tid in ipairs(Config.Rooms[rid].Tanks) do
+				local tank=rm:FindFirstChild(tid);local t=occupied and type(dto.Tanks)=="table" and dto.Tanks[tid] or nil
+				local specimen=type(t)=="table" and t.Specimen or nil
+				if tank then
+					tank:SetAttribute("SpecimenSpeciesId",type(specimen)=="table" and tostring(specimen.SpeciesId) or nil)
+					tank:SetAttribute("SpecimenSizeClass",type(specimen)=="table" and tostring(specimen.SizeClass or "Standard") or nil)
+					tank:SetAttribute("SpecimenCount",type(specimen)=="table" and math.clamp(tonumber(specimen.Count) or 1,1,25) or nil)
+					tank:SetAttribute("SpecimenFeatured",type(specimen)=="table" and specimen.Featured==true or false)
+				end
+			end
+		end
+	end
+	-- Decorative socket visuals only from validated saved placements. Keep unchanged items.
+	local valid={}
+	if occupied and type(dto.Decorations)=="table" then
+		for _,rid in ipairs(Config.RoomOrder) do
+			if entry.activeRooms[rid] then
+				for _,socket in ipairs(Config.DecorationSockets(rid)) do
+					local d=dto.Decorations[socket.Id]
+					if type(d)=="table" and type(d.DecorId)=="string" and (d.Rotation==0 or d.Rotation==90 or d.Rotation==180 or d.Rotation==270) then
+						valid[socket.Id]={Data=d,Socket=socket,Room=Config.Rooms[rid]}
+					end
+				end
+			end
+		end
+	end
+	for id,record in pairs(entry.decorModels) do
+		local want=valid[id]
+		if not want or want.Data.DecorId~=record.Id or want.Data.Rotation~=record.Rotation then record.Model:Destroy();entry.decorModels[id]=nil end
+	end
+	for id,record in pairs(valid) do
+		if not entry.decorModels[id] then
+			local d=record.Data;local m=model(entry.decor,id,true)
+			local cf=entry.cf*CFrame.new(record.Room.Center+record.Socket.Position)*CFrame.Angles(0,math.rad(d.Rotation),0)
+			-- Only exact authored matching known decoration keys; unsupported style remains visual-only procedural plant.
+			local key=d.DecorId=="PottedWaterPlant" and "Decor_PottedWaterPlant" or nil
+			if key then artOrFallback(ctx,m,key,cf,.75,function(a) addPlant(a,cf,.75) end)
+			else addPlant(m,cf,.70) end
+			entry.decorModels[id]={Id=d.DecorId,Rotation=d.Rotation,Model=m}
+		end
+	end
+	entry.model:SetAttribute("OwnerUserId",occupied and owner or 0)
+	entry.model:SetAttribute("PlotGeneration",generation);entry.model:SetAttribute("PlotRevision",revision);entry.model:SetAttribute("Occupied",occupied)
+	entry.model:SetAttribute("VisitorTarget",occupied and math.clamp(math.floor(tonumber(dto.VisibleVisitorTarget) or 0),0,8) or 0)
+	entry.model:SetAttribute("VisitorsPerMin",occupied and math.max(0,tonumber(dto.VisitorsPerMin) or 0) or 0)
+	entry.model:SetAttribute("Prestige",occupied and math.max(0,tonumber(dto.Prestige) or 0) or 0)
+	-- Name is already server-filtered by AquariumService public profile pipeline.
+	local ownerName=occupied and tostring(dto.Name or "My Aquarium") or "AVAILABLE"
+	entry.namelabel.Text=dto.PlotId.." • "..string.sub(ownerName,1,42)
+	world:SetAttribute("AuthoredVisualCount",ctx.imported);world:SetAttribute("NativeFallbackCount",ctx.fallback)
+	return true
+end
+
+function Builder.Destroy(world)
+	local ctx=live[world];if not ctx then return false end
+	live[world]=nil
+	if world.Parent then world:Destroy() end
+	return true
+end
+
+return Builder

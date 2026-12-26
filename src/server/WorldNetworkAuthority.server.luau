@@ -1,4 +1,6 @@
 --!nonstrict
+-- The explicit V1.2 place never starts this legacy gameplay owner.
+if game:GetService("Workspace"):GetAttribute("TT_GameplayExperience") == "SubmarineV12" then return end
 --[[
 WorldNetworkAuthority - server-side adapter for the canonical world snapshot,
 durable state revisions and scheduled world events (Part XII).

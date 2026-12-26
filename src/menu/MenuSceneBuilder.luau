@@ -107,6 +107,7 @@ export type ShipWaveRide = {
 	sampleZ: number,
 }
 
+export type OverhaulHeroMotion = { node: PVInstance, rest: CFrame, kind: string, index: number }
 export type BuiltScene = {
 	folder: Folder,
 	parent: Instance,
@@ -123,6 +124,7 @@ export type BuiltScene = {
 		wave: WaterWaveField?,
 	},
 	shipRide: ShipWaveRide?,
+	overhaulHeroMotion: { OverhaulHeroMotion }?,
 	sway: { SwayItem },
 	usedAssets: { [string]: string? },
 	closeCameraCFrame: CFrame,
@@ -1091,7 +1093,65 @@ local function cloneLayoutMesh(
 	return mesh
 end
 
-local function buildExtraHarborModels(stats: Stats, harbor: Model, nodes: { [string]: Instance })
+-- Whole Model clone; preserve separate aquarium/vehicle parts and authored
+-- SurfaceAppearance rather than the legacy first-mesh-only import helper.
+local function cloneOverhaulHero(stats: Stats, cfg: any, parent: Instance): Model?
+	local root = ReplicatedStorage:FindFirstChild("TempestTide")
+	local namespace = root and root:FindFirstChild("V12")
+	local template = ReplicatedStorage:FindFirstChild(cfg.ModelName) or (namespace and namespace:FindFirstChild(cfg.ModelName,true))
+	if not template or not (template:IsA("Model") or template:IsA("BasePart")) then
+		warn("[MenuSceneBuilder] V1.2 hero template not imported: " .. cfg.ModelName)
+		return nil
+	end
+	local copy = template:Clone()
+	local model: Model
+	if copy:IsA("Model") then model=copy else model=Instance.new("Model");copy.Parent=model end
+	model.Name=cfg.ModelName
+	local parts=0
+	for _,d in ipairs(model:GetDescendants()) do
+		if d:IsA("Script") or d:IsA("LocalScript") or d:IsA("ModuleScript") then d:Destroy()
+		elseif d:IsA("BasePart") then
+			d.Anchored=true;d.CanCollide=false;d.CanTouch=false;d.CanQuery=false;parts+=1
+		end
+	end
+	if parts==0 then model:Destroy();return nil end
+	local _,size=model:GetBoundingBox()
+	if size.X<1e-5 or size.Y<1e-5 or size.Z<1e-5 then model:Destroy();return nil end
+	local target=cfg.TargetSize
+	local yaw=cfg.YawDegrees
+	-- Raw Guppy GLTF is +X forward. A separately normalized runtime/title
+	-- wrapper may explicitly advertise -Z forward instead.
+	if cfg.ModelName=="MenuGuppyModel" and template:GetAttribute("TT_TitleForwardAxis")=="-Z" then
+		target=Vector3.new(target.Z,target.Y,target.X);yaw=-48
+	end
+	model:ScaleTo(model:GetScale()*math.min(target.X/size.X,target.Y/size.Y,target.Z/size.Z))
+	local box,scaled=model:GetBoundingBox()
+	local offset=model:GetPivot():ToObjectSpace(box)
+	local desired=layerCF(CFrame.new(cfg.CenterXZ.X,cfg.BottomY+scaled.Y*.5,cfg.CenterXZ.Z)*CFrame.Angles(0,math.rad(yaw),0))
+	model:PivotTo(desired*offset:Inverse());model.Parent=parent;stats.parts+=parts
+	model:SetAttribute("V12TitleHero",true)
+	return model
+end
+
+local function registerOverhaulMotion(scene: BuiltScene, model: Model, kind: string)
+	local motion=scene.overhaulHeroMotion
+	if not motion then return end
+	if kind=="Guppy" then table.insert(motion,{node=model,rest=model:GetPivot(),kind=kind,index=1});return end
+	for _,node in ipairs(model:GetDescendants()) do
+		if not (node:IsA("Model") or node:IsA("BasePart")) then continue end
+		local fish=string.match(node.Name,"^AquariumFish_(%d+)")
+		local bubble=string.match(node.Name,"^AquariumBubble_(%d+)")
+		if not fish and not bubble then continue end
+		local nested=false;local parent=node.Parent
+		while parent and parent~=model do
+			if string.match(parent.Name,"^AquariumFish_%d+") or string.match(parent.Name,"^AquariumBubble_%d+") then nested=true;break end
+			parent=parent.Parent
+		end
+		if not nested then table.insert(motion,{node=node,rest=node:GetPivot(),kind=if fish then "Fish" else "Bubble",index=tonumber(fish or bubble) or 1}) end
+	end
+end
+
+local function buildExtraHarborModels(stats: Stats, harbor: Model, nodes: { [string]: Instance }, overhaul: boolean, scene: BuiltScene)
 	-- Second Tripo pier, vertical (long axis Z), left of the main pier, with the
 	-- user's hut sitting on its deck.
 	local pier2Cfg = Layout.Pier2
@@ -1121,16 +1181,20 @@ local function buildExtraHarborModels(stats: Stats, harbor: Model, nodes: { [str
 
 	local hutCfg = Layout.Hut
 	if hutCfg ~= nil then
-		local hut = cloneLayoutMesh(stats, hutCfg, "Hut", harbor, true, 105361968336783)
-		if hut ~= nil then
-			nodes.Hut = hut
+		local hut = if overhaul then nil else cloneLayoutMesh(stats, hutCfg, "Hut", harbor, true, 105361968336783)
+		if overhaul then
+			local model=cloneOverhaulHero(stats,Layout.OverhaulHeroes.Aquarium,harbor)
+			if model then nodes.MenuAquarium=model;registerOverhaulMotion(scene,model,"Aquarium") end
+		end
+		if hut ~= nil or overhaul then
+			if hut then nodes.Hut = hut end
 			-- Large rotated timber apron + pilings under the enlarged hut so every
 			-- overhanging corner rests on a deck grounded below the waterline.
 			local yaw = math.rad(hutCfg.YawDegrees or 0)
 			local baseCenter = Vector3.new(hutCfg.CenterLocal.X, -0.45, hutCfg.CenterLocal.Z)
 			local deckCF = layerCF(CFrame.new(baseCenter) * CFrame.Angles(0, yaw, 0))
-			local deckW = math.max(hut.Size.X + 3.0, 20)
-			local deckD = math.max(hut.Size.Z + 3.0, 20)
+			local deckW = math.max((if hut then hut.Size.X else hutCfg.OriginalSize.X*hutCfg.Scale) + 3.0, 20)
+			local deckD = math.max((if hut then hut.Size.Z else hutCfg.OriginalSize.Z*hutCfg.Scale) + 3.0, 20)
 			local deck = makePart(stats, harbor, {
 				Name = "HutDeck",
 				Size = Vector3.new(deckW, 0.9, deckD),
@@ -2348,6 +2412,7 @@ local MenuSceneBuilder = {}
 function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): BuiltScene
 	local targetParent: Instance = parent or workspace
 	local assetTable: { [string]: any } = assets or {}
+	local overhaul = workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12"
 
 	-- Idempotent re-build: drop any stale MenuScene folder first.
 	local existing = targetParent:FindFirstChild(MenuSceneConfig.FolderName)
@@ -2396,6 +2461,7 @@ function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): 
 		end
 		scene.destroyed = true
 		table.clear(scene.sway)
+		if scene.overhaulHeroMotion then table.clear(scene.overhaulHeroMotion) end
 		if folder.Parent ~= nil then
 			folder:Destroy()
 		end
@@ -2410,6 +2476,7 @@ function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): 
 		lights = { warm = {}, cool = nil :: any },
 		water = { part = nil :: any, meshPart = nil :: any, caustics = nil :: any, texture = nil :: any, extra = {}, wave = nil :: any },
 		shipRide = nil,
+		overhaulHeroMotion = if overhaul then {} else nil,
 		sway = {},
 		usedAssets = usedAssets,
 		closeCameraCFrame = CamCfg.CloseCFrame,
@@ -2444,11 +2511,11 @@ function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): 
 	end
 
 	-- Ship -----------------------------------------------------------------------
-	local ship = buildShip(stats, folder, nodes)
+	local ship = if overhaul then nil else buildShip(stats, folder, nodes)
 
 	-- Ship flag sway (pivot at the main mast top) --------------------------------
 	local flag = nodes.Flag
-	if flag:IsA("BasePart") then
+	if flag and flag:IsA("BasePart") and ship then
 		local flagCfg = Motion.Sway.Flag
 		registerSwayGroup(scene, {
 			folder = ship,
@@ -2492,12 +2559,18 @@ function MenuSceneBuilder.build(parent: Instance?, assets: { [string]: any }?): 
 
 	-- Distant land + foreground framing ------------------------------------------
 	buildDistantLand(stats, folder, nodes)
-	buildExtraHarborModels(stats, harbor, nodes)
+	buildExtraHarborModels(stats, harbor, nodes, overhaul, scene)
 	buildForeground(stats, folder, nodes)
 
 	-- Lanterns + water -----------------------------------------------------------
 	buildLanterns(stats, folder, nodes, scene)
-	buildTitleModelShip(stats, folder, nodes)
+	if overhaul then
+		hideBaseParts(nodes.ShipLantern)
+		local light=nodes.ShipLanternLight
+		if light and light:IsA("PointLight") then light.Enabled=false end
+		local model=cloneOverhaulHero(stats,Layout.OverhaulHeroes.Guppy,folder)
+		if model then nodes.MenuGuppy=model;registerOverhaulMotion(scene,model,"Guppy")end
+	else buildTitleModelShip(stats, folder, nodes) end
 	buildWater(stats, folder, assetTable, usedAssets, nodes, scene)
 
 	-- The imported title ship stays anchored at its XZ mooring but heaves/pitches/

@@ -1,4 +1,6 @@
 --!nonstrict
+-- The explicit V1.2 place never starts this legacy gameplay owner.
+if game:GetService("Workspace"):GetAttribute("TT_GameplayExperience") == "SubmarineV12" then return end
 --[[
 TunnelEnvironmentServer - server Script that builds the sea-cave tunnel and the
 layered waterfall VFX rig in Workspace at game start.

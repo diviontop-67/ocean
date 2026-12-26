@@ -1806,6 +1806,41 @@ local function runGameArrivalGate(ctrl: any, deadline: number): (string, boolean
 		noteTimeout("voyage-signal")
 	end
 
+	-- V1.2 keeps this title/loading owner but does not wait for the old
+	-- ship, tunnel, intro or storm renderer. Actual admitted runtime and
+	-- the client HUD must exist; no silent timeout labelled as success.
+	if Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12" then
+		setPhase(ctrl,"world-ready","waiting-submarine-world")
+		setStatus(ctrl,"Preparing your aquarium and submarine…",true)
+		local player=Players.LocalPlayer
+		local world: Instance?=nil
+		while not ctrl._destroyed and remaining()>0 do
+			world=Workspace:FindFirstChild("TempestTideV12World")
+			local pg=player and player:FindFirstChildOfClass("PlayerGui")
+			if world and Workspace:GetAttribute("TT_SubmarineRuntimeReady")==true
+				and player and type(player:GetAttribute("TT_SubmarinePhase"))=="string"
+				and pg and pg:GetAttribute("TT_SubmarineClientReady")==true
+				and Workspace:GetAttribute("StormMenuActive")~=true then break end
+			if Workspace:GetAttribute("TT_SubmarineRuntimeError")~=nil then return "submarine-runtime-unavailable",true end
+			task.wait(.1)
+		end
+		if ctrl._destroyed then return "destroyed",true end
+		if remaining()<=0 then return "submarine-admission-timeout",true end
+		local v12Items: {any}={};local v12Seen: {[string]: boolean}={}
+		if world then MenuBootLoader.collectContent(world,v12Items,v12Seen)end
+		local fleet=Workspace:FindFirstChild("V12Submarines")
+		if fleet then MenuBootLoader.collectContent(fleet,v12Items,v12Seen)end
+		if #v12Items>0 then
+			setPhase(ctrl,"game-content","preloading-submarine-content")
+			setStatus(ctrl,"Loading aquarium textures and models…",true)
+			local _,timedOut=preloadBatch(ctrl,v12Items,math.min(MenuBootLoader.GameContentTimeout,remaining()),"game-content")
+			if timedOut then noteTimeout("submarine-content")end
+		end
+		if not waitQueueSettle(ctrl,math.min(MenuBootLoader.QueueSettleTimeout,remaining()))then noteTimeout("queue-settle")end
+		if ctrl._destroyed then return "destroyed",true end
+		return timedOutStage or "submarine-ready",timedOutStage~=nil
+	end
+
 	-- World roots + Sky/Atmosphere presence.
 	setPhase(ctrl, "world-ready", "waiting-world-roots")
 	setStatus(ctrl, "Lighting the harbor…", true)

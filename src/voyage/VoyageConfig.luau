@@ -27,8 +27,13 @@ VoyageConfig.GamePlaceId = 98704929584390 -- fallback: same place (reserved serv
 
 -- Crew limits ----------------------------------------------------------------
 VoyageConfig.MinCrew = 1
-VoyageConfig.MaxCrew = 4
-VoyageConfig.DefaultCapacity = 4
+local isV12 = false
+if game then
+	local ok, value = pcall(function() return game:GetService("Workspace"):GetAttribute("TT_GameplayExperience") end)
+	isV12 = ok and value == "SubmarineV12"
+end
+VoyageConfig.MaxCrew = if isV12 then 6 else 4
+VoyageConfig.DefaultCapacity = VoyageConfig.MaxCrew
 
 -- Timers ---------------------------------------------------------------------
 VoyageConfig.LaunchCountdownSeconds = 5

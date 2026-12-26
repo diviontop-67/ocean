@@ -359,6 +359,12 @@ local MenuSceneConfig = {
 			ColorMap = "rbxassetid://117194370379758",
 			ClearDetailMaps = true,
 		},
+		-- V1.2 hero art only. Existing board, camera, water, pier transforms,
+		-- palette and old ship/hut remain byte-for-byte unchanged above/below.
+		OverhaulHeroes = {
+			Guppy = { ModelName = "MenuGuppyModel", CenterXZ = Vector3.new(-38,0,23), BottomY = WATER_TOP_Y - 2.0, TargetSize = Vector3.new(27,14,17), YawDegrees = 42 },
+			Aquarium = { ModelName = "MenuAquariumModel", CenterXZ = Vector3.new(HUT_CENTER_LOCAL.X,0,HUT_CENTER_LOCAL.Z), BottomY = 0, TargetSize = Vector3.new(22,14,14), YawDegrees = HUT_YAW_DEGREES },
+		},
 		Pier = {
 			ModelName = PIER_MODEL_NAME,
 			OriginalSize = PIER_ORIGINAL_SIZE,

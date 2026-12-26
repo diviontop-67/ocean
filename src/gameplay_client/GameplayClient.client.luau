@@ -1,4 +1,6 @@
 --!strict
+-- The explicit V1.2 place never starts this legacy gameplay owner.
+if game:GetService("Workspace"):GetAttribute("TT_GameplayExperience") == "SubmarineV12" then return end
 --[[
 GameplayClient - single client bootstrap for the pre-model gameplay HUD and
 additional systems. Waits for the menu handoff, creates the shared HUD

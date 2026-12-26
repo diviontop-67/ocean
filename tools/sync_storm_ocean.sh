@@ -4,7 +4,16 @@
 #
 # Usage: STUDIO_ID=<sid> bash tools/sync_storm_ocean.sh [noplay|play|replay|stop]
 # Env:   SKIP_SKY=1 preserves the sky/weather/lightning modules (fast deploy).
+#        TT_EXPERIENCE=SubmarineV12 selects the isolated six-player V1.2 runtime.
+#        TT_SUBMARINE_QA=1 enables explicit Studio-only in-memory fixtures.
+#        Default retains the existing legacy experience; this script never publishes.
 set -u
+TT_EXPERIENCE="${TT_EXPERIENCE:-Legacy}"
+case "$TT_EXPERIENCE" in Legacy|SubmarineV12) ;; *) echo "Invalid TT_EXPERIENCE";exit 2;; esac
+TT_SUBMARINE_QA="${TT_SUBMARINE_QA:-0}"
+case "$TT_SUBMARINE_QA" in 0|1) ;; *) echo "Invalid TT_SUBMARINE_QA";exit 2;; esac
+if [ "$TT_SUBMARINE_QA" = 1 ] && [ "$TT_EXPERIENCE" != SubmarineV12 ]; then echo "QA requires SubmarineV12";exit 2;fi
+export TT_EXPERIENCE TT_SUBMARINE_QA
 cd "$(dirname "$0")/.."
 SID="${STUDIO_ID:-$(mcp__roblox_studio_list_roblox_studios 2>/dev/null | python -c 'import sys,json
 try:
@@ -53,6 +62,17 @@ local ws=game:GetService("Workspace")
 local sss=game:GetService("ServerScriptService")
 local rf=game:GetService("ReplicatedFirst")
 local keepSky='$KEEP_SKY'
+local selectedExperience="'$TT_EXPERIENCE'"
+local submarineQA="'$TT_SUBMARINE_QA'"=="1"
+local isV12=selectedExperience=="SubmarineV12"
+ws:SetAttribute("TT_GameplayExperience",if isV12 then "SubmarineV12"else nil)
+ws:SetAttribute("TT_SubmarineQA",if isV12 and submarineQA then true else nil)
+for _,n in ipairs({"TT_SubmarineRuntimeReady","TT_SubmarineRuntimeError","TT_V12WorldSessionId"})do ws:SetAttribute(n,nil)end
+-- Runtime-only roots; never delete the imported V12 Templates registry.
+for _,n in ipairs({"TempestTideV12World","V12Submarines"})do local o=ws:FindFirstChild(n);if o and (n=="V12Submarines"or o:GetAttribute("TT_OverhaulWorld")==true)then o:Destroy()end end
+for _,n in ipairs({"SubmarineShared","AquariumShared","SubcaptureShared","OverhaulUI","OverhaulWorldShared"})do local old=rs:FindFirstChild(n);if old then old:Destroy()end;local f=Instance.new("Folder");f.Name=n;f.Parent=rs end
+for _,n in ipairs({"SubmarineServer","AquariumServer","SubcaptureServer","OverhaulWorldServer"})do local old=sss:FindFirstChild(n);if old then old:Destroy()end;local f=Instance.new("Folder");f.Name=n;f.Parent=sss end
+local oldSub=sp:FindFirstChild("SubmarineClient");if oldSub then oldSub:Destroy()end
 
 for _,parent in ipairs({rf,rs}) do local old=parent:FindFirstChild("Menu"); if old then old:Destroy() end end
 for _,n in ipairs({"MenuBoot","HandoffSignals"}) do local old=rf:FindFirstChild(n); if old then old:Destroy() end end
@@ -186,7 +206,7 @@ for _,n in ipairs({"OceanOverlayAppearance","StormCloudTemplates","StormLightnin
 end
 
 -- Path A physically scaled units: 1 stud = 0.28 m -> real gravity ~35.02 studs/s^2.
-ws.Gravity = 35.02
+ws.Gravity = if isV12 then 196.2 else 35.02
 -- Runtime-created world systems (menu scene at y=3000, ocean, tunnel, ship, underwater)
 -- require Instance Streaming OFF; validate separately before ever enabling it.
 pcall(function()
@@ -195,7 +215,7 @@ end)
 if ws:FindFirstChild("SpawnLocation") then
   local sp0=ws:FindFirstChild("SpawnLocation")
   if sp0:IsA("BasePart") then
-    sp0.CFrame=CFrame.new(-420, 7, 400)
+    sp0.CFrame=if isV12 then CFrame.new(0,6.5,0)else CFrame.new(-420, 7, 400)
     sp0.CanCollide=false
     sp0.CanTouch=false
     sp0.CanQuery=false
@@ -331,6 +351,32 @@ for path in sorted(glob.glob("src/gameplay_server/*.luau")):
     else:
         name=os.path.splitext(base)[0]
         items.append((path, "game.ServerScriptService.GameplayServer."+name, "ModuleScript"))
+# V1.2 source map: only the central server Script creates the V12 remotes.
+# All client-safe pure modules are separate from server authority.
+for name in ("SubmarineConfig","SubmarineFlightMath","SubmarineInputProtocol","SubmarineCameraMath",
+             "SubmarineCameraController","SubmarineClientController","SubmarineInteractionContext"):
+    items.append(("src/submarine/"+name+".luau","game.ReplicatedStorage.SubmarineShared."+name,"ModuleScript"))
+for name in ("SubmarineSessionService","SubmarineWorldAdapter","SubmarineRigManifest","SubmarineVisualRig"):
+    path="src/submarine/"+name+".luau"
+    if os.path.exists(path): items.append((path,"game.ServerScriptService.SubmarineServer."+name,"ModuleScript"))
+items.extend([
+ ("src/submarine/SubmarineBootstrap.server.luau","game.ServerScriptService.SubmarineServer.SubmarineBootstrap","Script"),
+ ("src/submarine/SubmarineClient.client.luau","game.StarterPlayer.StarterPlayerScripts.SubmarineClient","LocalScript"),
+ ("src/overhaul_world/WorldConfig.luau","game.ReplicatedStorage.OverhaulWorldShared.WorldConfig","ModuleScript"),
+ ("src/overhaul_world/WorldBuilder.luau","game.ServerScriptService.OverhaulWorldServer.WorldBuilder","ModuleScript"),
+])
+for name in ("AquariumCatalog","AquariumProfile","AquariumRules","PlotRegistry"):
+    items.append(("src/aquarium/"+name+".luau","game.ReplicatedStorage.AquariumShared."+name,"ModuleScript"))
+for name in ("ProfileStore","AquariumService","LegacyMigration","ResearchProgressionService"):
+    path="src/aquarium/"+name+".luau"
+    if os.path.exists(path): items.append((path,"game.ServerScriptService.AquariumServer."+name,"ModuleScript"))
+for name in ("CreatureCatalog","CaptureRules","CreatureRules","MiremawRules","SubCaptureClient"):
+    items.append(("src/subcapture/"+name+".luau","game.ReplicatedStorage.SubcaptureShared."+name,"ModuleScript"))
+for name in ("CreatureEncounterService","SubCaptureService"):
+    items.append(("src/subcapture/"+name+".luau","game.ServerScriptService.SubcaptureServer."+name,"ModuleScript"))
+for path in sorted(glob.glob("src/overhaul_ui/*.luau")):
+    name=os.path.splitext(os.path.basename(path))[0]
+    items.append((path,"game.ReplicatedStorage.OverhaulUI."+name,"ModuleScript"))
 if os.environ.get("SKIP_SKY")=="1":
     items=[it for it in items if not (it[0].startswith("src/storm/") or it[0].startswith("src/audio/") or "StormLightning" in it[0])]
 manifest=[]

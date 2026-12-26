@@ -1,4 +1,6 @@
 --!strict
+-- The explicit V1.2 place never starts this legacy gameplay owner.
+if game:GetService("Workspace"):GetAttribute("TT_GameplayExperience") == "SubmarineV12" then return end
 --[[
 GameplayBootstrap - single server entry point for the pre-model gameplay
 foundation and additional systems. Reuses existing ship / voyage / fishing /

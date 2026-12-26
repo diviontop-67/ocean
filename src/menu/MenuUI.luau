@@ -76,6 +76,10 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
+local function rosterCapacity(): number
+	return if Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12" then 6 else 4
+end
+
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
@@ -2055,7 +2059,7 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 		end
 	end
 	local function cycleCapacity(direction: number)
-		self._createCapacity = ((self._createCapacity - 1 + direction) % 4) + 1
+		self._createCapacity = ((self._createCapacity - 1 + direction) % rosterCapacity()) + 1
 		self:_sound("select")
 		refreshCreateControls()
 	end
@@ -2153,7 +2157,7 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 		Position = UDim2.new(1, 0, 0.5, 0),
 		Size = UDim2.new(0.34, 0, 1, 0),
 		BackgroundTransparency = 1,
-		Text = "CREW SIZE 0/4",
+		Text = "CREW SIZE 0/" .. tostring(rosterCapacity()),
 		TextColor3 = palette.DarkWood,
 		TextXAlignment = Enum.TextXAlignment.Right,
 		TextYAlignment = Enum.TextYAlignment.Center,
@@ -2161,7 +2165,22 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 	}, infoRow)
 	theme.applyFont(voyage.crewSize, 18)
 
-	for i = 1, 4 do
+	-- V1.2 stays within the original title board opening, but six member
+	-- rows can scroll independently rather than shrinking names/kick controls.
+	local rosterParent: Instance = crewFlow
+	if rosterCapacity() == 6 then
+		local roster = create("ScrollingFrame", {
+			Name = "SixPlayerRoster", LayoutOrder = 2,
+			Size = UDim2.new(1, 0, 0, 132), BackgroundTransparency = 1,
+			BorderSizePixel = 0, CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+			ScrollingDirection = Enum.ScrollingDirection.Y, ScrollBarThickness = 4,
+			ScrollBarImageColor3 = palette.AgedGold, ClipsDescendants = true, ZIndex = 20,
+		}, crewFlow)
+		create("UIListLayout", { FillDirection = Enum.FillDirection.Vertical, HorizontalAlignment = Enum.HorizontalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 4) }, roster)
+		voyage.crewRoster = roster
+		rosterParent = roster
+	end
+	for i = 1, rosterCapacity() do
 		local slot = create("Frame", {
 			Name = "Slot" .. tostring(i),
 			LayoutOrder = 1 + i,
@@ -2170,7 +2189,7 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 			BackgroundTransparency = 0.94,
 			BorderSizePixel = 0,
 			ZIndex = 20,
-		}, crewFlow)
+		}, rosterParent)
 		create("UICorner", { CornerRadius = UDim.new(0, 4) }, slot)
 		local indexLabel = create("TextLabel", {
 			Name = "Index",
@@ -3530,12 +3549,20 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 		local avail = math.max((openBottomPx - 4) - flowTop, 110)
 		local fixedH = 18 + inviteH + msgH + waitH + crewActionH
 		local computedSlotH = math.clamp(math.floor((avail - fixedH - gap * 8) / 4), 15, slotH)
+		if voyage.crewRoster ~= nil then
+			-- Leave readable member rows and a separately scrollable viewport.
+			computedSlotH = math.max(34, computedSlotH)
+			local rosterH = math.max(44, math.min(4*computedSlotH+3*gap, avail-fixedH-5*gap))
+			voyage.crewRoster.Size = UDim2.new(1,0,0,rosterH)
+			local rosterLayout=voyage.crewRoster:FindFirstChildOfClass("UIListLayout")
+			if rosterLayout then rosterLayout.Padding=UDim.new(0,gap) end
+		end
 		voyage.crewInfoRow.Size = UDim2.new(1, 0, 0, 18)
 		theme.applyFont(voyage.crewCaptain, infoFont)
 		theme.applyFont(voyage.crewSize, sizeFont)
 		local kickW = if compact then 40 else 48
 		local kickH = math.max(computedSlotH - 6, 14)
-		for i = 1, 4 do
+		for i = 1, rosterCapacity() do
 			local slot = voyage.crewSlots[i]
 			slot.frame.Size = UDim2.new(1, 0, 0, computedSlotH)
 			theme.applyFont(slot.index, math.max(slotFont - 5, 9))
@@ -4868,7 +4895,7 @@ function Controller:_createLobbyRequest(): ()
 		self:_showVoyageError("Voyage service unavailable")
 		return
 	end
-	local capacity = clamp(math.floor(tonumber(self._createCapacity) or 4), 1, 4)
+	local capacity = clamp(math.floor(tonumber(self._createCapacity) or rosterCapacity()), 1, rosterCapacity())
 	local visibility = if self._createVisibility == "InviteOnly" then "InviteOnly" else "Public"
 	self:_setVoyageBusy("CREATING CREW…")
 	self:_showTeleportOverlay("Sailing to your crew…", "OPENING YOUR CREW LOBBY")
@@ -5183,7 +5210,7 @@ function Controller:_showInviteToast(payload: any): ()
 		timeout = 6
 	end
 	timeout = clamp(timeout, 1, 30)
-	local capacity = clamp(math.floor(tonumber(payload.Capacity) or 4), 1, 4)
+	local capacity = clamp(math.floor(tonumber(payload.Capacity) or rosterCapacity()), 1, rosterCapacity())
 	local memberCount = clamp(math.floor(tonumber(payload.MemberCount) or 0), 0, capacity)
 	local fromUserId = tonumber(payload.FromUserId)
 	if type(fromUserId) ~= "number" or fromUserId ~= fromUserId then
@@ -5414,7 +5441,7 @@ function Controller:_renderLobbyList(list: any)
 		}, scroll)
 		create("UICorner", { CornerRadius = UDim.new(0, 4) }, row)
 		local hostName = tostring(entry.HostDisplayName or "Captain")
-		local capacity = clamp(math.floor(tonumber(entry.Capacity) or 4), 1, 4)
+		local capacity = clamp(math.floor(tonumber(entry.Capacity) or rosterCapacity()), 1, rosterCapacity())
 		local memberCount = clamp(math.floor(tonumber(entry.MemberCount) or 0), 0, capacity)
 		local stateText = string.gsub(tostring(entry.State or "Waiting"), "_", " ")
 		local hostLabel = create("TextLabel", {
@@ -5479,7 +5506,7 @@ function Controller:_renderLobbyState(state: any)
 		return
 	end
 	local palette = self.Theme.Palette
-	local capacity = clamp(math.floor(tonumber(state.Capacity) or 4), 1, 4)
+	local capacity = clamp(math.floor(tonumber(state.Capacity) or rosterCapacity()), 1, rosterCapacity())
 	local members = if type(state.Members) == "table" then state.Members else {}
 	local memberCount = clamp(math.floor(tonumber(state.MemberCount) or #members), 0, capacity)
 	local hostUserId = tonumber(state.HostUserId)
@@ -5504,7 +5531,7 @@ function Controller:_renderLobbyState(state: any)
 	if hostEntry ~= nil then
 		table.insert(ordered, 1, hostEntry)
 	end
-	for i = 1, 4 do
+	for i = 1, rosterCapacity() do
 		local slot = elements.crewSlots[i]
 		if slot ~= nil then
 			local entry = if i <= capacity then ordered[i] else nil
@@ -5693,7 +5720,7 @@ function Controller:_handleVoyagePreparing(message: any)
 		if elements.inviteButton ~= nil then
 			elements.inviteButton.shown = false
 		end
-		for i = 1, 4 do
+		for i = 1, rosterCapacity() do
 			local slot = elements.crewSlots[i]
 			if slot ~= nil and slot.kick ~= nil then
 				slot.kick.shown = false
@@ -6147,7 +6174,7 @@ function MenuUI.new(options: any?): any
 	self._voyageLobbyFont = 19
 	self._voyageLobbySmallFont = 16
 	self._voyageLobbyMetricKey = nil
-	self._createCapacity = 4
+	self._createCapacity = rosterCapacity()
 	self._createVisibility = "Public"
 	self._invitePanelOpen = false
 	self._inviteList = nil
