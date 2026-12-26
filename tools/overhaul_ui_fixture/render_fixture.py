@@ -22,7 +22,7 @@ def rect_from(n,r):
  return (x+pos[0]*w+pos[1]-a[0]*nw,y+pos[2]*h+pos[3]-a[1]*nh,nw,nh)
 def intersection(a,b):
  x=max(a[0],b[0]);y=max(a[1],b[1]);r=min(a[0]+a[2],b[0]+b[2]);bot=min(a[1]+a[3],b[1]+b[3]);return (x,y,max(0,r-x),max(0,bot-y))
-def collect(root,size):
+def collect(root,size,device_edges=False):
  nodes=[];counter=0;gui={'Frame','TextLabel','TextButton','TextBox','ScrollingFrame','ViewportFrame','ImageLabel','ImageButton'}
  def walk(n,parent,clip,vis,override=None,inherited_rot=0):
   nonlocal counter
@@ -44,7 +44,7 @@ def collect(root,size):
   else:
    for ch in children(n):
     if ch['ClassName'] in gui:walk(ch,r,nc,True,None,inherited_rot+n.get('Rotation',0))
- walk(root,(4,36,size[0]-8,size[1]-48),(0,0,*size),True)
+ walk(root,(0,0,*size) if device_edges else (4,36,size[0]-8,size[1]-48),(0,0,*size),True)
  return sorted(nodes,key=lambda z:(z[0],z[1]))
 def background(w,h,aquarium=False):
  # Deliberately illustrative backdrop, not in-game screenshot.
@@ -99,7 +99,18 @@ def draw_node(im,n,r,clip,parent_rot):
  if ww>3000 or hh>3000:return
  layer=Image.new('RGBA',(ww,hh));d=ImageDraw.Draw(layer);bg=n.get('BackgroundColor3',[1,1,1]);trans=n.get('BackgroundTransparency',0);corn=prop(n,'UICorner').get('CornerRadius',[0,0]);rad=min(ww/2,hh/2,max(0,round(corn[0]*min(ww,hh)+corn[1])));stroke=prop(n,'UIStroke');grad=prop(n,'UIGradient')
  if trans<1:
-  if grad and len(grad.get('Color',[]))>=2:
+  if grad and isinstance(grad.get('Transparency'),list) and grad['Transparency']:
+   # Exact production gradient rotation and opacity keypoints, used for
+   # the edge-only screen feedback. Corner compositing naturally overlaps.
+   radian=math.radians(grad.get('Rotation',0));dx,dy=math.cos(radian),math.sin(radian)
+   axis=np.linspace(-.5,.5,ww)[None,:]*dx+np.linspace(-.5,.5,hh)[:,None]*dy
+   axis=np.clip(.5+axis/max(1e-6,abs(dx)+abs(dy)),0,1)
+   keys=grad['Transparency'];opacity=(1-trans)*(1-np.interp(axis,[k[0] for k in keys],[k[1] for k in keys]))
+   colors=grad.get('Color') or [[0,1,1,1],[1,1,1,1]]
+   pix=np.empty((hh,ww,4),dtype=np.uint8)
+   for c in range(3):pix[:,:,c]=np.uint8(np.clip(np.interp(axis,[k[0] for k in colors],[k[c+1] for k in colors])*bg[c]*255,0,255))
+   pix[:,:,3]=np.uint8(np.clip(opacity*255,0,255));layer.alpha_composite(Image.fromarray(pix,'RGBA'))
+  elif grad and len(grad.get('Color',[]))>=2:
    a=np.array(grad['Color'][0][1:]);b=np.array(grad['Color'][-1][1:]);t=np.linspace(0,1,hh)[:,None];pix=np.tile(np.uint8(np.clip((a*(1-t)+b*t)*np.array(bg)*255,0,255))[:,None,:],(1,ww,1));g=Image.fromarray(pix).convert('RGBA');mask=Image.new('L',(ww,hh));ImageDraw.Draw(mask).rounded_rectangle((0,0,ww-1,hh-1),rad,fill=round((1-trans)*255));g.putalpha(mask);layer.alpha_composite(g)
   else:d.rounded_rectangle((0,0,ww-1,hh-1),rad,fill=(*rgb(bg),round((1-trans)*255)))
  if stroke:
@@ -130,13 +141,16 @@ def draw_node(im,n,r,clip,parent_rot):
   old=layer.size;layer=layer.rotate(-rot,resample=Image.Resampling.BICUBIC,expand=True);xx-=round((layer.width-old[0])/2);yy-=round((layer.height-old[1])/2)
  c=intersection((xx,yy,layer.width,layer.height),clip);c=intersection(c,(0,0,*im.size));x0,y0,ww2,hh2=map(round,c)
  if ww2>0 and hh2>0:im.alpha_composite(layer.crop((x0-xx,y0-yy,x0-xx+ww2,y0-yy+hh2)),(x0,y0))
-labels={'desktop_exploration':'01  /  Exploration','phone_capture':'02  /  Capture — portrait','landscape_capture':'03  /  Capture — landscape','aquarium_register':'04  /  Owner aquarium & register','phone_aquarium':'05  /  Aquarium — phone','hangar_desktop':'06  /  Garage — one submarine','aquarium_build_phone':'07  /  Real room unlocks — phone','neighbor_visit':'08  /  Read-only neighbor visit','aquarium_animals':'09  /  Actual specimen collection','daily_rewards':'10  /  Daily reward track','quest_log':'11  /  Expedition log','comfort_settings':'12  /  Camera & comfort','garage_manta':'13  /  Garage — MANTA role','garage_phone':'14  /  Garage — phone','crash_sink':'15  /  Actual crash state','crash_recovery':'16  /  Actual escrow decision','expedition_cargo':'16  /  Sealed expedition cargo','expansion_pad':'17  /  Explicit expansion purchase'}
+labels={'desktop_exploration':'01  /  Exploration','phone_capture':'02  /  Capture — portrait','landscape_capture':'03  /  Capture — landscape','aquarium_register':'04  /  Owner aquarium & register','phone_aquarium':'05  /  Aquarium — phone','hangar_desktop':'06  /  Garage — one submarine','aquarium_build_phone':'07  /  Real room unlocks — phone','neighbor_visit':'08  /  Read-only neighbor visit','aquarium_animals':'09  /  Actual specimen collection','daily_rewards':'10  /  Daily reward track','quest_log':'11  /  Expedition log','comfort_settings':'12  /  Camera & comfort','garage_manta':'13  /  Garage — MANTA role','garage_phone':'14  /  Garage — phone','crash_sink':'15  /  Actual crash state','crash_recovery':'16  /  Actual escrow decision','expedition_cargo':'16  /  Sealed expedition cargo','expansion_pad':'17  /  Explicit expansion purchase','reward_coin_confirmed':'18  /  Actual treasury receipt','reward_new_species':'19  /  New species discovery','reward_hull_damage':'20  /  Actual low hull indication','merchant_frame_engineer':'21  /  Frame engineer','merchant_utility_specialist':'22  /  Utility specialist','merchant_gear_specialist':'23  /  Gear specialist','merchant_directory':'24  /  Merchant route directory'}
+labels.update({'impact_normal':'25  /  Normal exploration — no impact','impact_shield':'26  /  Shield absorbs hit — cyan edges','impact_hull':'27  /  Actual hull hit — red edges','impact_reduced':'28  /  Reduced effects — red edges','impact_fatal':'29  /  Fatal hull hit — red edges'})
 for name,entry in D.items():
- w,h=entry['Size'];im=background(w,h,'aquarium' in name or 'neighbor' in name or 'hangar' in name or any(k in name for k in ('exhibit','collect','upgrade','board','complete')))
+ w,h=entry['Size'];im=background(w,h,'aquarium' in name or 'neighbor' in name or 'hangar' in name or name=='reward_coin_confirmed' or any(k in name for k in ('exhibit','collect','upgrade','board','complete')))
  if entry.get('WorldGuide'):
   # The actual UI emitted a concrete tutorial marker; world projection is
   # illustrative here because there is no live Roblox camera in the fixture.
   g=entry['WorldGuide'];cx=w//2;cy=round(h*.39);dd=ImageDraw.Draw(im,'RGBA');dd.rounded_rectangle((cx-88,cy-38,cx+88,cy-7),radius=12,fill=(10,44,54,230),outline=(231,193,111,255),width=2);label=g.get('Text','GO HERE');ff=font(14,True);dd.text((cx-ff.getlength(label)/2,cy-32),label,font=ff,fill=(247,227,169,255));dd.polygon([(cx-16,cy-2),(cx+16,cy-2),(cx,cy+17)],fill=(240,202,116,255),outline=(12,48,60,255))
+ if entry.get('ImpactTree'):
+  for _,__,node,r,clip,rot in collect(entry['ImpactTree'],entry['Size'],device_edges=True):draw_node(im,node,r,clip,rot)
  for _,__,node,r,clip,rot in collect(entry['Tree'],entry['Size']):draw_node(im,node,r,clip,rot)
  framed=Image.new('RGB',(w,h+64),(13,57,68));framed.paste(im.convert('RGB'),(0,37));d=ImageDraw.Draw(framed);title=labels.get(name,'FTUE  /  '+str(entry.get('Title','Tutorial')));f=font(17,True);d.text((12,8),title,font=f,fill=(229,247,237));subtitle=('ACTUAL GUIDE TARGET • WORLD PROJECTION ILLUSTRATIVE' if entry.get('WorldGuide') else 'IMPLEMENTATION FIXTURE • NOT STUDIO') if w<700 else ('TEMPEST TIDE v1.2  /  SOURCE GUIDE TARGET — WORLD PROJECTION ILLUSTRATIVE' if entry.get('WorldGuide') else 'TEMPEST TIDE v1.2  /  HEADLESS SOURCE UI FIXTURE — NOT STUDIO')
  d.text((12,h+43),subtitle,font=font(11),fill=(184,224,218));framed.save(OUT/(name+'.png'),optimize=True)

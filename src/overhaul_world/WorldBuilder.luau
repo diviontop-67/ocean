@@ -16,7 +16,10 @@ local Palette={
 	Golden=Color3.fromRGB(249,197,83),Violet=Color3.fromRGB(115,106,179),Blue=Color3.fromRGB(57,120,180),
 	Rock=Color3.fromRGB(120,142,130),RockDark=Color3.fromRGB(78,113,107),Stone=Color3.fromRGB(188,210,198),
 	Timber=Color3.fromRGB(185,136,93),WarmLight=Color3.fromRGB(255,208,113),CyanLight=Color3.fromRGB(108,245,225),
-	Glass=Color3.fromRGB(161,232,230),Water=Color3.fromRGB(130,221,216),PinkCoral=Color3.fromRGB(245,161,166),
+	Glass=Color3.fromRGB(161,232,230),Water=Color3.fromRGB(130,221,216),-- Bed-only neutral colors; keep vegetation/coral palette and water separate.
+ SeabedShelf=Color3.fromRGB(196,186,162),SeabedRootmaze=Color3.fromRGB(173,166,149),
+ SeabedDeep=Color3.fromRGB(100,113,124),SeabedSalt=Color3.fromRGB(210,199,179),
+ PinkCoral=Color3.fromRGB(245,161,166),
 	PurpleCoral=Color3.fromRGB(166,151,222),White=Color3.new(1,1,1)
 }
 local function rgb(key) return Palette[key] or Palette.Teal end
@@ -441,6 +444,10 @@ local function plotBase(ctx,slot,plots)
 	marker(markers,"BuildTerminal",cf*CFrame.new(-9.25,.18,-30.75))
 	marker(markers,"Register",cf*CFrame.new(10.4,.18,-19-8.3))
 	marker(markers,"VisitExit",cf*CFrame.new(0,.18,-39.6))
+ local contractor=Config.Contractor
+ local cpos=cf:PointToWorldSpace(contractor.Interact);local stand=cf:PointToWorldSpace(contractor.Stand)
+ marker(markers,"AquariumContractor",CFrame.new(cpos),{MerchantId=contractor.Id,PlotId=slot.Id,MerchantLabel=contractor.Label,MerchantOutfit=contractor.Outfit,MerchantStand=stand})
+
 	-- Optional tastefully placed Build terminal in front apron; visual source native.
 	local terminal=block(p,"BuildCounter",cf,-9.25,1.0,-31.3,2.25,2.0,1.15,"DeepTeal")
 	block(p,"BuildDisplay",cf,-9.25,1.65,-31.94,1.72,.68,.14,"Aqua")
@@ -484,7 +491,12 @@ local function island(ctx,world)
 		end)
 		proxy(dm,"WalkableDock",cf*CFrame.new(0,.035,0),v(12,.4,17))
 	end
-	local shared=model(world,"SharedServices",false)
+	local merchants=folder(world,"Merchants")
+ for _,item in ipairs(Config.Merchants)do
+  local m=model(merchants,item.Id,true);m:SetAttribute("MerchantId",item.Id)
+  marker(m,"Interact",CFrame.new(item.Interact),{MerchantId=item.Id,MerchantLabel=item.Label,MerchantOutfit=item.Outfit,MerchantStand=item.Stand})
+ end
+ local shared=model(world,"SharedServices",false)
 	for _,item in ipairs({{"IslandResearchKiosk",-120,-9,"RESEARCH"},{"IslandServiceKiosk",-120,9,"SERVICES"}}) do
 		local cf=CFrame.new(item[2],Config.GroundY,item[3])*CFrame.Angles(0,-math.pi/2,0)
 		local station=model(shared,item[1],true)
@@ -593,7 +605,7 @@ local function seabedAndGate(ctx,world)
 	-- Low stepped/terraced seabed collision design; zone floors have broad readable travel lanes.
 	for _,zone in ipairs(Config.Zones) do
 		local z=model(habitats,zone.Id,true);z:SetAttribute("ZoneId",zone.Id);z:SetAttribute("WaterType",zone.WaterType)
-		local hue=zone.WaterType=="Saltwater" and "SandLight" or (zone.Id=="DeepGrotto" and "RockDark" or "Sand")
+		local hue=if zone.WaterType=="Saltwater" then "SeabedSalt" elseif zone.Id=="DeepGrotto"then "SeabedDeep" elseif zone.Id=="Rootmaze"then "SeabedRootmaze" else "SeabedShelf"
 		local floorCF=CFrame.new(zone.Center.X,zone.FloorY,zone.Center.Z)
 		local floor=model(z,"SeabedArt",true)
 		artOrFallback(ctx,floor,"HabitatFloor_"..zone.Id,floorCF,1,function(a)
@@ -602,7 +614,7 @@ local function seabedAndGate(ctx,world)
 		proxy(z,"HabitatFloorCollision",floorCF*CFrame.new(0,-1,0),v(zone.HalfExtents.X*2,2,zone.HalfExtents.Z*2))
 	end
 	-- Broad basin bed is below playable zone floors. No land collision sheet near the open dive lanes.
-	block(habitats,"BasinBase",CFrame.new(242.5,-146,127.5),0,0,0,815,2,545,"RockDark",{Collide=true})
+	block(habitats,"BasinBase",CFrame.new(242.5,-146,127.5),0,0,0,815,2,545,"SeabedDeep",{Collide=true})
 	block(habitats,"SaltBase",CFrame.new(285,-86,-255),0,0,0,260,2,220,"Sand",{Collide=true})
 	for _,site in ipairs(Config.HabitatSites) do
 		local z=habitats:FindFirstChild(site.ZoneId) or habitats

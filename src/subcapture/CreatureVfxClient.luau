@@ -14,6 +14,23 @@ local Colors={
 	PaddedTether={Main=Color3.fromRGB(255,180,75),Hot=Color3.fromRGB(255,243,180),Dark=Color3.fromRGB(194,83,50)},
 	Arc={Main=Color3.fromRGB(85,193,255),Hot=Color3.fromRGB(228,246,255),Dark=Color3.fromRGB(96,74,201)},
 }
+local VALID_PHASE={Charge=true,Impact=true,Miss=true}
+local MAX_DURATION=2.5
+local MAX_SEEN=128
+local function finite(v)return type(v)=="number" and v==v and math.abs(v)<math.huge end
+local function vec(v)return typeof(v)=="Vector3" and finite(v.X) and finite(v.Y) and finite(v.Z) end
+local function identity(v,max)return type(v)=="string" and #v>0 and #v<=max end
+local function localOwner()
+	local p=Players.LocalPlayer
+	return p and (p:GetAttribute("TT_V12OwnerKey") or p.UserId)
+end
+local function valid(fx,now)
+	if type(fx)~="table" or not identity(fx.Id,192) or not identity(fx.VehicleId,128)
+		or not finite(fx.OwnerUserId) or fx.OwnerUserId~=math.floor(fx.OwnerUserId) or fx.OwnerUserId<=0
+		or (fx.Slot~=1 and fx.Slot~=2) or not Colors[fx.Kind] or not VALID_PHASE[fx.Phase] then return false end
+	return finite(fx.StartsAt) and finite(fx.EndsAt) and fx.StartsAt<=now and now<fx.EndsAt
+		and fx.EndsAt-fx.StartsAt>0 and fx.EndsAt-fx.StartsAt<=MAX_DURATION and vec(fx.Position)
+end
 local function part(parent)
 	local p=Instance.new("Part");p.Name="Effect";p.Anchored=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.CastShadow=false
 	p.Material=Enum.Material.Neon;p.Transparency=1;p.Size=Vector3.one*.05;p.Parent=parent;return p
@@ -29,10 +46,10 @@ local function ball(p,position,radius,color,opacity)
 	if radius<.015 or opacity<=.01 then hide(p);return end
 	p.Shape=Enum.PartType.Ball;p.Size=Vector3.one*radius*2;p.CFrame=CFrame.new(position);p.Color=color;p.Transparency=1-math.clamp(opacity,0,1)
 end
-local function makeSet(folder)
+local function makeSet(folder,segments,glints)
 	local set={Rings={},Glints={},Core=part(folder),Outer=part(folder),Pulse=part(folder)}
-	for i=1,12 do set.Rings[i]=part(folder) end
-	for i=1,5 do set.Glints[i]=part(folder) end
+	for i=1,segments do set.Rings[i]=part(folder) end
+	for i=1,glints do set.Glints[i]=part(folder) end
 	return set
 end
 local function clear(set)
@@ -41,13 +58,15 @@ local function clear(set)
 end
 function VFX.new(parent,opts)
 	local folder=Instance.new("Folder");folder.Name="TT_V12_ControlVFX";folder.Parent=parent
-	return setmetatable({Folder=folder,Active={},Pool={},O=opts or {}},VFX)
+	local mobile=UIS.TouchEnabled and not UIS.KeyboardEnabled
+	return setmetatable({Folder=folder,Active={},Pool={},Seen={},SeenCount=0,O=opts or {},
+		Mobile=mobile,MaxActive=mobile and 4 or 8,Segments=mobile and 6 or 12,Glints=mobile and 2 or 5},VFX)
 end
 function VFX:_retire(id)
 	local set=self.Active[id]
 	if not set then return end
 	clear(set);self.Active[id]=nil
-	if #self.Pool<8 then table.insert(self.Pool,set)
+	if #self.Pool<self.MaxActive then table.insert(self.Pool,set)
 	else
 		for _,p in ipairs(set.Rings)do p:Destroy()end;for _,p in ipairs(set.Glints)do p:Destroy()end
 		set.Core:Destroy();set.Outer:Destroy();set.Pulse:Destroy()
@@ -55,13 +74,13 @@ function VFX:_retire(id)
 end
 function VFX:_origin(fx)
 	if type(fx.VehicleId)~="string" or type(fx.Id)~="string" then return nil end
-	local localId=Players.LocalPlayer and (Players.LocalPlayer:GetAttribute("TT_V12OwnerKey") or Players.LocalPlayer.UserId)
+	local localId=localOwner()
 	if fx.OwnerUserId==localId and self.O.GetControlOrigin then
 		local ok,p=pcall(self.O.GetControlOrigin,fx.Slot,fx.OwnerUserId,fx.VehicleId,fx.Id)
-		if ok and typeof(p)=="Vector3" then return p end
+		if ok and vec(p) then return p end
 	elseif fx.OwnerUserId~=localId and self.O.GetOtherControlOrigin then
 		local ok,p=pcall(self.O.GetOtherControlOrigin,fx.OwnerUserId,fx.Slot,fx.VehicleId,fx.Id)
-		if ok and typeof(p)=="Vector3" then return p end
+		if ok and vec(p) then return p end
 	end
 	-- Missing actual mounted marker: target-only effect, not guessed muzzle.
 	return nil
@@ -80,8 +99,7 @@ function VFX:_draw(set,fx,now,reduced)
 	local normal=direction.Unit
 	local cf=CFrame.lookAt(pos,pos+normal)
 	local right,up=cf.RightVector,cf.UpVector
-	local mobile=UIS.TouchEnabled and not UIS.KeyboardEnabled
-	local segments=(mobile or reduced) and 6 or 12
+	local segments=math.min(#set.Rings,reduced and 6 or 12)
 	-- One expanding/contracting open ring, alternating thin hot rim accents.
 	for i=1,segments do
 		local t=(i-1)*math.pi*2/segments;local t2=i*math.pi*2/segments
@@ -101,7 +119,7 @@ function VFX:_draw(set,fx,now,reduced)
 		-- small target pop; no simulated weapon path or unverified contact.
 		ball(set.Pulse,origin:Lerp(fx.Position,math.min(1,.82+u)),.10,pal.Main,.72*q.Opacity)
 	elseif fx.Phase=="Charge" then ball(set.Pulse,pos,.13+.14*u,pal.Hot,.45*q.Opacity) end
-	local glints=math.min(q.Glints,mobile and 2 or 5)
+	local glints=math.min(q.Glints,#set.Glints)
 	if fx.Phase=="Impact" then
 		for i=1,glints do
 			local angle=(i-1)*math.pi*2/glints+.61
@@ -111,30 +129,55 @@ function VFX:_draw(set,fx,now,reduced)
 	end
 end
 function VFX:Update(effects,now,reduced)
-	local wanted={}
-	local latestArc={}
-	for _,fx in ipairs(effects or {}) do
-		if type(fx.Id)=="string" and type(fx.StartsAt)=="number" and type(fx.EndsAt)=="number" and now<fx.EndsAt and typeof(fx.Position)=="Vector3" then
+	if self.Destroyed or not finite(now) or (self.LastNow and now<self.LastNow) then return end
+	self.LastNow=now
+	for id,ends in pairs(self.Seen)do
+		if now>=ends then self.Seen[id]=nil;self.SeenCount-=1 end
+	end
+	local wanted,latestArc,unique={}, {}, {}
+	if type(effects)~="table" then effects={} end
+	for _,fx in ipairs(effects) do
+		if valid(fx,now) and not unique[fx.Id] then
+			unique[fx.Id]=true
 			if fx.Kind=="Arc" and fx.Phase=="Impact" then
-				local k=tostring(fx.OwnerUserId).."/"..tostring(fx.Slot)
-				local old=latestArc[k];if not old or fx.StartsAt>old.StartsAt then latestArc[k]=fx end
+				-- Key by exact current vehicle, not another generation or
+				-- replacement carrier in the same owner's slot.
+				local k=tostring(fx.OwnerUserId).."/"..fx.VehicleId.."/"..tostring(fx.Slot)
+				local old=latestArc[k]
+				if not old or fx.StartsAt>old.StartsAt or (fx.StartsAt==old.StartsAt and fx.Id>old.Id) then latestArc[k]=fx end
 			else table.insert(wanted,fx) end
 		end
 	end
 	for _,fx in pairs(latestArc)do table.insert(wanted,fx)end
-	table.sort(wanted,function(a,b)return a.StartsAt>b.StartsAt end)
+	local owner=localOwner()
+	table.sort(wanted,function(a,b)
+		local ownA,ownB=a.OwnerUserId==owner,b.OwnerUserId==owner
+		if ownA~=ownB then return ownA end -- own action feedback first
+		if a.StartsAt~=b.StartsAt then return a.StartsAt>b.StartsAt end
+		return a.Id<b.Id
+	end)
 	local seen={}
-	for i=1,math.min(8,#wanted) do
-		local fx=wanted[i];seen[fx.Id]=true;local set=self.Active[fx.Id]
+	for i=1,math.min(self.MaxActive,#wanted) do seen[wanted[i].Id]=true end
+	-- Reconcile removals BEFORE allocating. An 8->8 replacement must reuse the
+	-- same eight sets, never transiently allocate sixteen sets and keep them.
+	for id in pairs(self.Active) do if not seen[id] then self:_retire(id) end end
+	for i=1,math.min(self.MaxActive,#wanted) do
+		local fx=wanted[i];local set=self.Active[fx.Id]
 		if not set then
-			set=table.remove(self.Pool) or makeSet(self.Folder);self.Active[fx.Id]=set
-			if self.O.OnEffect then pcall(self.O.OnEffect,fx) end
+			set=table.remove(self.Pool) or makeSet(self.Folder,self.Segments,self.Glints);self.Active[fx.Id]=set
+			-- Pooled geometry is not event identity. A still-live cue evicted
+			-- for budget reasons must not replay its accepted audio callback.
+			-- Fail closed under impossible >128 simultaneous live IDs.
+			if not self.Seen[fx.Id] and self.SeenCount<MAX_SEEN then
+				self.Seen[fx.Id]=fx.EndsAt;self.SeenCount+=1
+				if self.O.OnEffect then pcall(self.O.OnEffect,fx) end
+			end
 		end
 		self:_draw(set,fx,now,reduced)
 	end
-	for id in pairs(self.Active) do if not seen[id] then self:_retire(id) end end
 end
 function VFX:Destroy()
-	self.Folder:Destroy();table.clear(self.Active);table.clear(self.Pool)
+	if self.Destroyed then return end
+	self.Destroyed=true;self.Folder:Destroy();table.clear(self.Active);table.clear(self.Pool);table.clear(self.Seen);self.SeenCount=0
 end
 return VFX

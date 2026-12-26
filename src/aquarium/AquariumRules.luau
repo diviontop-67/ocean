@@ -453,7 +453,7 @@ function R.TutorialView(p)
   {Id='Return',Title='Return to dock',Hint='Follow Home to the marked dock.',Target='Home',Done=delivered},
   {Id='Choose',Title='Exhibit or sell',Hint='Open Animals in your aquarium.',Target='OwnAquarium',Done=chosen},
   {Id='Income',Title='Collect your coins',Hint='Exhibit a fish, then use your register.',Target='OwnRegister',Done=(c.Collections or 0)>0 or (c.Visitors or 0)>=10},
-  {Id='Upgrade',Title='Buy an upgrade',Hint='Choose a tank, room or utility module.',Target='OwnBuildOrForge',Done=upgraded},
+  {Id='Upgrade',Title='Buy an upgrade',Hint='Talk to a merchant.',Target='OwnAquariumContractor',Done=upgraded},
  }
  local nextIndex=nil;for i,row in ipairs(steps)do if not row.Done then nextIndex=i;break end end
  local row=if nextIndex then steps[nextIndex] else nil
@@ -462,10 +462,36 @@ function R.TutorialView(p)
   local visible=false;local stored=false;for _,s in pairs(p.Specimens)do if s.Location=='Exhibited'then visible=true elseif s.Location=='Stored'then stored=true end end
   if not visible then if stored then row.Title='Exhibit a fish';row.Target='OwnAquarium';row.Hint='Choose a compatible empty tank.' else row.Title='Catch another fish';row.Target='BoardingPoint';row.Hint='Bring one more fish home.' end end
  elseif row and row.Id=='Upgrade' then
-  if p.Aquarium.Level>=2 and not p.Aquarium.Rooms.ReefWing and p.Coins>=C.Rooms.ReefWing.Cost then row.Target='OwnBuildTerminal';row.Title='Open Reef Wing'
-  elseif not p.Aquarium.Tanks.TankStarterC and p.Coins>=C.OptionalTanks.TankStarterC.Cost then row.Target='OwnBuildTerminal';row.Title='Buy a tank'
-  elseif p.Coins>=C.Utility.SonarLens.GradePrices[1] then row.Target='GarageButton';row.Title='Buy an upgrade';row.Hint='Open Garage and choose an upgrade.'
-  else row.Target='BoardingPoint';row.Title='Earn more coins' end
+  -- Only route to a merchant when a genuine upgrade is currently eligible;
+  -- talk to the actual contractor/utility dealer instead of opening a HUD
+  -- purchase menu or buying from a physical expansion price pad.
+  local minimum=math.huge;local chosen=nil
+  local function offer(cost,target,title,hint)
+   if type(cost)~='number' or cost<0 then return end
+   minimum=math.min(minimum,cost)
+   if not chosen and p.Coins>=cost then chosen=true;row.Target=target;row.Title=title;row.Hint=hint end
+  end
+  local a=p.Aquarium;local reef=C.Rooms.ReefWing;local tank=C.OptionalTanks.TankStarterC
+  if a.Level>=reef.Level and not a.Rooms.ReefWing then offer(reef.Cost,'OwnAquariumContractor','Open Reef Wing','Talk to your contractor.')end
+  if a.Level>=tank.Level and a.Rooms[tank.RoomId]and not a.Tanks.TankStarterC then offer(tank.Cost,'OwnAquariumContractor','Buy a tank','Talk to your contractor.')end
+  local frame=p.OwnedFrames[p.ActiveFrame];local def=C.Frames[p.ActiveFrame]
+  if frame and def then
+   for _,id in ipairs({'SonarLens','DriveFin','ShieldCapacitor','PodRack','PressureSeal','HullReinforcement'})do
+    local u=C.Utility[id];local grade=(frame.OwnedModules[id]or 0)+1
+    if u and grade<=math.min(frame.Rank,3)and (not u.Pressure or def.Pressure)and (not u.FrameId or u.FrameId==p.ActiveFrame)then
+     offer(u.GradePrices[grade],'UtilityDealer','Buy a module','Talk to utility dealer.')
+    end
+   end
+   if frame.Level<5 and frame.XP>=C.FrameLevelXP[frame.Level]then
+    offer(C.FrameLevelCost[frame.Level],'FrameEngineer','Upgrade your sub','Talk to frame engineer.')
+   elseif frame.Level==5 and frame.Rank<3 and p.Tier>=def.Tier and p.ResearchStars>=C.TierStars[def.Tier]then
+    offer(C.RankCost[frame.Rank+1],'FrameEngineer','Upgrade your sub','Talk to frame engineer.')
+   end
+  end
+  if not chosen then
+   if (a.UnclaimedCoins or 0)>0 and p.Coins+(a.UnclaimedCoins or 0)>=minimum then row.Target='OwnRegister';row.Title='Collect more coins';row.Hint='Use your register.'
+   else row.Target='BoardingPoint';row.Title='Earn more coins';row.Hint='Catch and sell fish.' end
+  end
  end
  local returning=p.LegacyReturning==true or (p.Migration and (p.Migration.LegacyProfileFound==true or p.Migration.LegacyFishingFound==true))
  return {Step=nextIndex or #steps,Total=#steps,Id=if row then row.Id else 'Complete',Title=if row then row.Title else 'Find new fish',Hint=if row then row.Hint else 'Choose a fish, room or fleet goal.',Target=if row then row.Target else nil,CanSkip=not p.Tutorial.Skipped and nextIndex~=nil and (boarded or scanned or caught or returning)==true,Completed=nextIndex==nil,Skipped=p.Tutorial.Skipped==true}

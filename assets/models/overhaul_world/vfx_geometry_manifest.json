@@ -1,0 +1,333 @@
+{
+  "Version": "1.2",
+  "Authoring": "Procedural Blender 4.3; no external imagery, no unverified upload IDs",
+  "Coordinates": "Blender +Z up, +Y front; glTF +Y up, -Z front; all model origins at local floor.",
+  "Scope": "Exact six previously authored water-effect geometry files only, selected from original 109-asset authorized world manifest. No new modeling, uploads or other art.",
+  "OriginalManifestSHA256": "9f27964d645660ee5827a6f63d16621dce3e9f5c4ecf47b105c3ccbbaf77e40f",
+  "OriginalGenerator": {
+    "Path": "source/build_world_art.py",
+    "SHA256": "e64eadbf86d28462a27a86671593dea4e6805571e1ff89d23f68221db2382446"
+  },
+  "Assets": {
+    "FX_WaterCrest_A": {
+      "Triangles": 216,
+      "Meshes": 3,
+      "MeshDetails": [
+        {
+          "Name": "Mesh_FXWaterDark",
+          "Triangles": 72,
+          "Materials": [
+            "TT_FXWaterDark"
+          ]
+        },
+        {
+          "Name": "Mesh_FXWaterBody",
+          "Triangles": 72,
+          "Materials": [
+            "TT_FXWaterBody"
+          ]
+        },
+        {
+          "Name": "Mesh_FXWaterHighlight",
+          "Triangles": 72,
+          "Materials": [
+            "TT_FXWaterHighlight"
+          ]
+        }
+      ],
+      "BoundsBlender": [
+        [
+          -5.0,
+          -0.7222,
+          0.0043
+        ],
+        [
+          5.0,
+          0.6884,
+          1.5205
+        ]
+      ],
+      "Markers": {},
+      "Description": "Original sculpted three-tone stylized broad water crest, animated locally.",
+      "Class": "model",
+      "Template": "FX_WaterCrest_A",
+      "RobloxAssetId": null,
+      "File": "FX_WaterCrest_A.glb",
+      "Source": "source/build_world_art.py",
+      "LOD": 0,
+      "RequiredWorldTemplate": false,
+      "Bytes": 8400
+    },
+    "FX_WaterCrest_A_LOD1": {
+      "Triangles": 108,
+      "Meshes": 3,
+      "MeshDetails": [
+        {
+          "Name": "Mesh_FXWaterDark",
+          "Triangles": 36,
+          "Materials": [
+            "TT_FXWaterDark"
+          ]
+        },
+        {
+          "Name": "Mesh_FXWaterBody",
+          "Triangles": 36,
+          "Materials": [
+            "TT_FXWaterBody"
+          ]
+        },
+        {
+          "Name": "Mesh_FXWaterHighlight",
+          "Triangles": 36,
+          "Materials": [
+            "TT_FXWaterHighlight"
+          ]
+        }
+      ],
+      "BoundsBlender": [
+        [
+          -5.0,
+          -0.7186,
+          0.0043
+        ],
+        [
+          5.0,
+          0.6851,
+          1.5132
+        ]
+      ],
+      "Markers": {},
+      "Description": "Original sculpted three-tone stylized broad water crest, animated locally. Mobile/distant low-detail geometry variant, same attachment origin.",
+      "Class": "model",
+      "Template": "FX_WaterCrest_A_LOD1",
+      "RobloxAssetId": null,
+      "File": "FX_WaterCrest_A_LOD1.glb",
+      "Source": "source/build_world_art.py",
+      "LOD": 1,
+      "RequiredWorldTemplate": false,
+      "Bytes": 5588
+    },
+    "FX_WaterSplash_A": {
+      "Triangles": 596,
+      "Meshes": 3,
+      "MeshDetails": [
+        {
+          "Name": "Mesh_FXWaterDark",
+          "Triangles": 180,
+          "Materials": [
+            "TT_FXWaterDark"
+          ]
+        },
+        {
+          "Name": "Mesh_FXWaterBody",
+          "Triangles": 180,
+          "Materials": [
+            "TT_FXWaterBody"
+          ]
+        },
+        {
+          "Name": "Mesh_FXWaterHighlight",
+          "Triangles": 236,
+          "Materials": [
+            "TT_FXWaterHighlight"
+          ]
+        }
+      ],
+      "BoundsBlender": [
+        [
+          -1.7453,
+          -1.8203,
+          0.0
+        ],
+        [
+          1.84,
+          1.8188,
+          2.6371
+        ]
+      ],
+      "Markers": {},
+      "Description": "Original tapering curved splash spires for accepted actual surface events.",
+      "Class": "model",
+      "Template": "FX_WaterSplash_A",
+      "RobloxAssetId": null,
+      "File": "FX_WaterSplash_A.glb",
+      "Source": "source/build_world_art.py",
+      "LOD": 0,
+      "RequiredWorldTemplate": false,
+      "Bytes": 23492
+    },
+    "FX_WaterSplash_A_LOD1": {
+      "Triangles": 182,
+      "Meshes": 3,
+      "MeshDetails": [
+        {
+          "Name": "Mesh_FXWaterDark",
+          "Triangles": 50,
+          "Materials": [
+            "TT_FXWaterDark"
+          ]
+        },
+        {
+          "Name": "Mesh_FXWaterBody",
+          "Triangles": 50,
+          "Materials": [
+            "TT_FXWaterBody"
+          ]
+        },
+        {
+          "Name": "Mesh_FXWaterHighlight",
+          "Triangles": 82,
+          "Materials": [
+            "TT_FXWaterHighlight"
+          ]
+        }
+      ],
+      "BoundsBlender": [
+        [
+          -1.73,
+          -1.7646,
+          0.0
+        ],
+        [
+          1.84,
+          1.762,
+          2.5991
+        ]
+      ],
+      "Markers": {},
+      "Description": "Original tapering curved splash spires for accepted actual surface events. Mobile/distant low-detail geometry variant, same attachment origin.",
+      "Class": "model",
+      "Template": "FX_WaterSplash_A_LOD1",
+      "RobloxAssetId": null,
+      "File": "FX_WaterSplash_A_LOD1.glb",
+      "Source": "source/build_world_art.py",
+      "LOD": 1,
+      "RequiredWorldTemplate": false,
+      "Bytes": 9900
+    },
+    "FX_WaterSwirl_A": {
+      "Triangles": 384,
+      "Meshes": 3,
+      "MeshDetails": [
+        {
+          "Name": "Mesh_FXWaterDark",
+          "Triangles": 128,
+          "Materials": [
+            "TT_FXWaterDark"
+          ]
+        },
+        {
+          "Name": "Mesh_FXWaterBody",
+          "Triangles": 128,
+          "Materials": [
+            "TT_FXWaterBody"
+          ]
+        },
+        {
+          "Name": "Mesh_FXWaterHighlight",
+          "Triangles": 128,
+          "Materials": [
+            "TT_FXWaterHighlight"
+          ]
+        }
+      ],
+      "BoundsBlender": [
+        [
+          -2.3029,
+          -1.8771,
+          0.04
+        ],
+        [
+          2.4783,
+          2.5828,
+          0.48
+        ]
+      ],
+      "Markers": {},
+      "Description": "Original tapering three-tone stylized whirlpool arc.",
+      "Class": "model",
+      "Template": "FX_WaterSwirl_A",
+      "RobloxAssetId": null,
+      "File": "FX_WaterSwirl_A.glb",
+      "Source": "source/build_world_art.py",
+      "LOD": 0,
+      "RequiredWorldTemplate": false,
+      "Bytes": 12888
+    },
+    "FX_WaterSwirl_A_LOD1": {
+      "Triangles": 168,
+      "Meshes": 3,
+      "MeshDetails": [
+        {
+          "Name": "Mesh_FXWaterDark",
+          "Triangles": 56,
+          "Materials": [
+            "TT_FXWaterDark"
+          ]
+        },
+        {
+          "Name": "Mesh_FXWaterBody",
+          "Triangles": 56,
+          "Materials": [
+            "TT_FXWaterBody"
+          ]
+        },
+        {
+          "Name": "Mesh_FXWaterHighlight",
+          "Triangles": 56,
+          "Materials": [
+            "TT_FXWaterHighlight"
+          ]
+        }
+      ],
+      "BoundsBlender": [
+        [
+          -2.3003,
+          -1.8694,
+          0.04
+        ],
+        [
+          2.4783,
+          2.5831,
+          0.48
+        ]
+      ],
+      "Markers": {},
+      "Description": "Original tapering three-tone stylized whirlpool arc. Mobile/distant low-detail geometry variant, same attachment origin.",
+      "Class": "model",
+      "Template": "FX_WaterSwirl_A_LOD1",
+      "RobloxAssetId": null,
+      "File": "FX_WaterSwirl_A_LOD1.glb",
+      "Source": "source/build_world_art.py",
+      "LOD": 1,
+      "RequiredWorldTemplate": false,
+      "Bytes": 7256
+    }
+  },
+  "Verification": {
+    "FX_WaterCrest_A": {
+      "SHA256": "f31fa8473d7cf37eea4219c757ee9ff0db2d177c76c97237d2bea36cf25910c9",
+      "Bytes": 8400
+    },
+    "FX_WaterCrest_A_LOD1": {
+      "SHA256": "18168fab6fa40627d8f3d4d61dd3adba7abc00f39ca68958fd0994a1251d8b10",
+      "Bytes": 5588
+    },
+    "FX_WaterSplash_A": {
+      "SHA256": "59698bac527718763a6f51f5b27a757a8f51118b826b5f24145696e8a9d722ed",
+      "Bytes": 23492
+    },
+    "FX_WaterSplash_A_LOD1": {
+      "SHA256": "331be6f3613d3640c4035c7c05681f141d56a81a0432b82503099daeafa487b3",
+      "Bytes": 9900
+    },
+    "FX_WaterSwirl_A": {
+      "SHA256": "3c2a78f963bcf13da0318be03e077ca6244c95d9203a07255ede5fd067422a52",
+      "Bytes": 12888
+    },
+    "FX_WaterSwirl_A_LOD1": {
+      "SHA256": "8521139dec0a40071187be3ac572aacfaeecf346a784fa7ef5d97f0528b08398",
+      "Bytes": 7256
+    }
+  }
+}

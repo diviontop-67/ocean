@@ -107,14 +107,15 @@ function L.tutorialPointer(layout,target,visible)
  return nil
 end
 function L.modal(width,height,insets,kind,opts)
- local s=L.safe(width,height,insets);opts=opts or {};local capW=({Visit=680,Inventory=680,Expansion=440,Purchase=440,More=420,Status=650,Settings=680,Plots=710,Animals=760,Build=760,Manage=690,Supplies=690,Quests=760,Index=730})[kind] or 1000;local capH=({Expansion=405,Purchase=306,More=416,Status=568,Settings=586,Visit=math.clamp(160+(opts.Exhibits or 2)*104,270,590)})[kind] or 648;if opts.CompactTutorial and kind=="Animals" then capW=460;capH=332 end;local w=math.min(capW,s.W-16);local h=math.min(capH,s.H-16);local x=s.X+(s.W-w)/2;local y=s.Y+(s.H-h)/2
+ local s=L.safe(width,height,insets);opts=opts or {};local capW=({Visit=680,Inventory=680,Expansion=440,Purchase=440,More=420,Status=650,Settings=680,Plots=710,Merchants=580,Animals=760,Build=760,Manage=690,Supplies=690,Quests=760,Index=730})[kind] or 1000;local capH=({Expansion=405,Purchase=306,More=416,Status=568,Settings=586,Visit=math.clamp(160+(opts.Exhibits or 2)*104,270,590)})[kind] or 648;if opts.CompactTutorial and kind=="Animals" then capW=460;capH=332 end;local w=math.min(capW,s.W-16);local h=math.min(capH,s.H-16);local x=s.X+(s.W-w)/2;local y=s.Y+(s.H-h)/2
  local header=if h<330 then 50 else 58;local bodyH=h-header-12;local wide=w>=820 and h>=420
  local out={Panel=rect(x,y,w,h),Title=rect(16,6,w-80,44),Close=rect(w-58,6,44,44),Body=rect(14,header,w-28,bodyH),Wide=wide,Compact=not wide,Safe=s}
- if kind=="Hangar" then
+ if kind=="Hangar" or kind=="FrameEngineer" or kind=="Utility" or kind=="Gear" then
   if wide then
    local rightW=math.max(260,math.floor(w*.34));local centerW=w-rightW-44
-   out.Preview=rect(14,header,centerW,if opts.SelectedOwned==false then bodyH else math.max(170,math.floor(bodyH*.66)))
-   if opts.SelectedOwned~=false then out.Equipment=rect(14,out.Preview.Y+out.Preview.H+8,centerW,bodyH-out.Preview.H-8)end
+   local equipment=(kind=='Utility' or kind=='Gear') and opts.SelectedOwned~=false
+   out.Preview=rect(14,header,centerW,if equipment then math.max(170,math.floor(bodyH*.66)) else bodyH)
+   if equipment then out.Equipment=rect(14,out.Preview.Y+out.Preview.H+8,centerW,bodyH-out.Preview.H-8)end
    out.Detail=rect(w-rightW-14,header,rightW,bodyH)
   else
    local previewH=if h<330 then 112 else 180

@@ -446,6 +446,26 @@
       "source": "src/overhaul_ui/OverhaulUIViews.luau",
       "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIViews",
       "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/MerchantCatalog.luau",
+      "destination": "game.ReplicatedStorage.AquariumShared.MerchantCatalog",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/MerchantAccessService.luau",
+      "destination": "game.ServerScriptService.AquariumServer.MerchantAccessService",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CreatureReactionVfxRules.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureReactionVfxRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CreatureReactionVfxClient.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureReactionVfxClient",
+      "class": "ModuleScript"
     }
   ]
 }

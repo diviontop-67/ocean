@@ -1,0 +1,617 @@
+{
+  "Status": "PASS",
+  "Checks": 188,
+  "TextureCount": 19,
+  "RawPNGBytes": 1679790,
+  "DecodedRGBABytes": 8568832,
+  "TextureKeys": {
+    "FX_AquaBubble": {
+      "File": "assets/models/overhaul_world/vfx_textures/FX_AquaBubble.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/vfx_manifest.json",
+      "SHA256": "68049c90c7da920628ef4cc6f931796c3699c4810eeb6d26663f989a1bea8f38",
+      "Size": [
+        128,
+        128
+      ],
+      "RawPNGBytes": 8616,
+      "DecodedRGBABytes": 65536,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_AquaBubble",
+      "MinAlpha": 0,
+      "MaxAlpha": 224
+    },
+    "FX_CaptureSecuredGlint_4x4": {
+      "File": "assets/models/overhaul_world/creature_vfx_textures/FX_CaptureSecuredGlint_4x4.png",
+      "Manifest": "assets/models/overhaul_world/creature_vfx_textures/creature_vfx_manifest.json",
+      "SHA256": "4da413ab103f34c50fa98abb3c67ad047e5c6852a3220a293635e0dd93f65bcf",
+      "Size": [
+        512,
+        512
+      ],
+      "RawPNGBytes": 163010,
+      "DecodedRGBABytes": 1048576,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CaptureSecuredGlint_4x4",
+      "MinAlpha": 0,
+      "MaxAlpha": 242,
+      "Grid": [
+        4,
+        4
+      ]
+    },
+    "FX_CaptureSecuredGlint_Static": {
+      "File": "assets/models/overhaul_world/creature_vfx_textures/FX_CaptureSecuredGlint_Static.png",
+      "Manifest": "assets/models/overhaul_world/creature_vfx_textures/creature_vfx_manifest.json",
+      "SHA256": "c0ab6adbff6e68e2d87fa07c25cfa81827601ac88f29e3cb584687ccbb6d914a",
+      "Size": [
+        128,
+        128
+      ],
+      "RawPNGBytes": 12475,
+      "DecodedRGBABytes": 65536,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CaptureSecuredGlint_Static",
+      "MinAlpha": 0,
+      "MaxAlpha": 242,
+      "Grid": [
+        1,
+        1
+      ]
+    },
+    "FX_CausticFine": {
+      "File": "assets/models/overhaul_world/vfx_textures/FX_CausticFine.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/vfx_manifest.json",
+      "SHA256": "44da66641650206da2953dbeb9aead890a027aaf336f1c15a891458afdfc7386",
+      "Size": [
+        256,
+        256
+      ],
+      "RawPNGBytes": 42009,
+      "DecodedRGBABytes": 262144,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CausticFine",
+      "MinAlpha": 0,
+      "MaxAlpha": 149
+    },
+    "FX_CausticPattern": {
+      "File": "assets/models/overhaul_world/vfx_textures/FX_CausticPattern.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/vfx_manifest.json",
+      "SHA256": "223146c0bed14e2045a93834b8345460f1d89097c36c6ff68f71e9fc92a939f8",
+      "Size": [
+        256,
+        256
+      ],
+      "RawPNGBytes": 39532,
+      "DecodedRGBABytes": 262144,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CausticPattern",
+      "MinAlpha": 0,
+      "MaxAlpha": 229
+    },
+    "FX_CreatureSiltWake_4x4": {
+      "File": "assets/models/overhaul_world/creature_vfx_textures/FX_CreatureSiltWake_4x4.png",
+      "Manifest": "assets/models/overhaul_world/creature_vfx_textures/creature_vfx_manifest.json",
+      "SHA256": "5dad6b3c4a71dda9082a7aaafcd29a1b8d3751fdc4ef8a8dd499c9f84036329f",
+      "Size": [
+        512,
+        512
+      ],
+      "RawPNGBytes": 156310,
+      "DecodedRGBABytes": 1048576,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CreatureSiltWake_4x4",
+      "MinAlpha": 0,
+      "MaxAlpha": 145,
+      "Grid": [
+        4,
+        4
+      ]
+    },
+    "FX_CreatureSiltWake_Static": {
+      "File": "assets/models/overhaul_world/creature_vfx_textures/FX_CreatureSiltWake_Static.png",
+      "Manifest": "assets/models/overhaul_world/creature_vfx_textures/creature_vfx_manifest.json",
+      "SHA256": "9303f69bcf3263e82489a52325f7cd80589f28266c441b276f42c63d25f77eb5",
+      "Size": [
+        128,
+        128
+      ],
+      "RawPNGBytes": 12870,
+      "DecodedRGBABytes": 65536,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CreatureSiltWake_Static",
+      "MinAlpha": 0,
+      "MaxAlpha": 145,
+      "Grid": [
+        1,
+        1
+      ]
+    },
+    "FX_CreatureWarningRipple_4x4": {
+      "File": "assets/models/overhaul_world/creature_vfx_textures/FX_CreatureWarningRipple_4x4.png",
+      "Manifest": "assets/models/overhaul_world/creature_vfx_textures/creature_vfx_manifest.json",
+      "SHA256": "dd8c8e2cd4369150b5830de7d8efcc19e657701c51ca1480246d6658169fbb66",
+      "Size": [
+        512,
+        512
+      ],
+      "RawPNGBytes": 150913,
+      "DecodedRGBABytes": 1048576,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CreatureWarningRipple_4x4",
+      "MinAlpha": 0,
+      "MaxAlpha": 242,
+      "Grid": [
+        4,
+        4
+      ]
+    },
+    "FX_CreatureWarningRipple_Static": {
+      "File": "assets/models/overhaul_world/creature_vfx_textures/FX_CreatureWarningRipple_Static.png",
+      "Manifest": "assets/models/overhaul_world/creature_vfx_textures/creature_vfx_manifest.json",
+      "SHA256": "6ac7c8582365e34276d73ffa878b591fc5e242b96d2c11f5ef63d367b7e470b8",
+      "Size": [
+        128,
+        128
+      ],
+      "RawPNGBytes": 11541,
+      "DecodedRGBABytes": 65536,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CreatureWarningRipple_Static",
+      "MinAlpha": 0,
+      "MaxAlpha": 242,
+      "Grid": [
+        1,
+        1
+      ]
+    },
+    "FX_GodRay_Gradient": {
+      "File": "assets/models/overhaul_world/vfx_textures/FX_GodRay_Gradient.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/vfx_manifest.json",
+      "SHA256": "f49449945f5dfda1f9361978aeac99d5d6cd6efd9259979382feb1bec6b81e00",
+      "Size": [
+        256,
+        128
+      ],
+      "RawPNGBytes": 7202,
+      "DecodedRGBABytes": 131072,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_GodRay_Gradient",
+      "MinAlpha": 0,
+      "MaxAlpha": 239
+    },
+    "FX_RainStreak": {
+      "File": "assets/models/overhaul_world/vfx_textures/FX_RainStreak.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/vfx_manifest.json",
+      "SHA256": "7777ba88f6f7c6259356f8fa482083ebd8a4dc80c53c41d3686c65a322d5fc65",
+      "Size": [
+        64,
+        128
+      ],
+      "RawPNGBytes": 1338,
+      "DecodedRGBABytes": 32768,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_RainStreak",
+      "MinAlpha": 0,
+      "MaxAlpha": 211
+    },
+    "FX_ShoreFoam": {
+      "File": "assets/models/overhaul_world/vfx_textures/FX_ShoreFoam.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/vfx_manifest.json",
+      "SHA256": "067f0fcbf5b6335812dc88f99cd888ab9f2fe863427a7915467f1709f7915b8c",
+      "Size": [
+        512,
+        128
+      ],
+      "RawPNGBytes": 38195,
+      "DecodedRGBABytes": 262144,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_ShoreFoam",
+      "MinAlpha": 0,
+      "MaxAlpha": 199
+    },
+    "FX_StormShelf": {
+      "File": "assets/models/overhaul_world/vfx_textures/FX_StormShelf.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/vfx_manifest.json",
+      "SHA256": "4eaf5df195869895791aa14b14ada27126aa4881f4c13e221ed87e521d9ae60e",
+      "Size": [
+        512,
+        256
+      ],
+      "RawPNGBytes": 89363,
+      "DecodedRGBABytes": 524288,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_StormShelf",
+      "MinAlpha": 0,
+      "MaxAlpha": 232
+    },
+    "FX_SubBubble_Rim": {
+      "File": "assets/models/overhaul_world/vfx_textures/FX_SubBubble_Rim.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/submarine_motion_vfx_manifest.json",
+      "SHA256": "079670dc69ccfd20f27b3312a9f2597fd8e8bddf0db330be0edff730b88dba08",
+      "Size": [
+        256,
+        256
+      ],
+      "RawPNGBytes": 12926,
+      "DecodedRGBABytes": 262144,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_SubBubble_Rim",
+      "MinAlpha": 0,
+      "MaxAlpha": 203
+    },
+    "FX_SubWake_Ripple": {
+      "File": "assets/models/overhaul_world/vfx_textures/FX_SubWake_Ripple.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/submarine_motion_vfx_manifest.json",
+      "SHA256": "1e13d38df7b6ec28113f228bcaced47f215ae79b4dc73f96083e0bb71888e7f4",
+      "Size": [
+        256,
+        256
+      ],
+      "RawPNGBytes": 17314,
+      "DecodedRGBABytes": 262144,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_SubWake_Ripple",
+      "MinAlpha": 0,
+      "MaxAlpha": 206
+    },
+    "FX_WaterMote": {
+      "File": "assets/models/overhaul_world/vfx_textures/FX_WaterMote.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/vfx_manifest.json",
+      "SHA256": "58cf907a32197f1b4db7c4b346c2e6ba285f50ee6401caf5320a536a0ae716d7",
+      "Size": [
+        64,
+        64
+      ],
+      "RawPNGBytes": 1116,
+      "DecodedRGBABytes": 16384,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_WaterMote",
+      "MinAlpha": 0,
+      "MaxAlpha": 179
+    },
+    "WaterSurface_CellOverlay": {
+      "File": "assets/models/overhaul_world/vfx_textures/WaterSurface_CellOverlay.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/vfx_manifest.json",
+      "SHA256": "e254b3e72456ca3d4a8f3ad1399f967a875f8586f3578092541363456f598c57",
+      "Size": [
+        512,
+        512
+      ],
+      "RawPNGBytes": 143576,
+      "DecodedRGBABytes": 1048576,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.WaterSurface_CellOverlay",
+      "MinAlpha": 0,
+      "MaxAlpha": 168
+    },
+    "WaterSurface_Fresh_Color": {
+      "File": "assets/models/overhaul_world/vfx_textures/WaterSurface_Fresh_Color.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/vfx_manifest.json",
+      "SHA256": "eea9e7d31906bc4785b4d004d317f5eddc272faff54b13bd646893db3b68e086",
+      "Size": [
+        512,
+        512
+      ],
+      "RawPNGBytes": 382953,
+      "DecodedRGBABytes": 1048576,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.WaterSurface_Fresh_Color",
+      "MinAlpha": 36,
+      "MaxAlpha": 214
+    },
+    "WaterSurface_Salt_Color": {
+      "File": "assets/models/overhaul_world/vfx_textures/WaterSurface_Salt_Color.png",
+      "Manifest": "assets/models/overhaul_world/vfx_textures/vfx_manifest.json",
+      "SHA256": "d91d9a8c52f7e504bde16def2277f0783f2208a1a3886361f376febb1d71a5be",
+      "Size": [
+        512,
+        512
+      ],
+      "RawPNGBytes": 388531,
+      "DecodedRGBABytes": 1048576,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.WaterSurface_Salt_Color",
+      "MinAlpha": 36,
+      "MaxAlpha": 214
+    }
+  },
+  "RuntimeTextureReferences": [
+    {
+      "Key": "FX_AquaBubble",
+      "Source": [
+        "src/overhaul_world/WorldAmbience.luau"
+      ],
+      "TextureKeys": [
+        "FX_AquaBubble"
+      ]
+    },
+    {
+      "Key": "FX_CaptureSecuredGlint",
+      "Source": [
+        "src/subcapture/CreatureReactionVfxClient.luau"
+      ],
+      "TextureKeys": [
+        "FX_CaptureSecuredGlint_4x4",
+        "FX_CaptureSecuredGlint_Static"
+      ]
+    },
+    {
+      "Key": "FX_CausticFine",
+      "Source": [
+        "src/overhaul_world/WorldAmbience.luau"
+      ],
+      "TextureKeys": [
+        "FX_CausticFine"
+      ]
+    },
+    {
+      "Key": "FX_CausticPattern",
+      "Source": [
+        "src/overhaul_world/WorldAmbience.luau"
+      ],
+      "TextureKeys": [
+        "FX_CausticPattern"
+      ]
+    },
+    {
+      "Key": "FX_CreatureSiltWake",
+      "Source": [
+        "src/subcapture/CreatureReactionVfxClient.luau"
+      ],
+      "TextureKeys": [
+        "FX_CreatureSiltWake_4x4",
+        "FX_CreatureSiltWake_Static"
+      ]
+    },
+    {
+      "Key": "FX_CreatureWarningRipple",
+      "Source": [
+        "src/subcapture/CreatureReactionVfxClient.luau"
+      ],
+      "TextureKeys": [
+        "FX_CreatureWarningRipple_4x4",
+        "FX_CreatureWarningRipple_Static"
+      ]
+    },
+    {
+      "Key": "FX_GodRay_Gradient",
+      "Source": [
+        "src/overhaul_world/WorldAmbience.luau"
+      ],
+      "TextureKeys": [
+        "FX_GodRay_Gradient"
+      ]
+    },
+    {
+      "Key": "FX_RainStreak",
+      "Source": [
+        "src/overhaul_world/WorldAmbience.luau"
+      ],
+      "TextureKeys": [
+        "FX_RainStreak"
+      ]
+    },
+    {
+      "Key": "FX_ShoreFoam",
+      "Source": [
+        "src/overhaul_world/WorldSurfacePresentation.luau"
+      ],
+      "TextureKeys": [
+        "FX_ShoreFoam"
+      ]
+    },
+    {
+      "Key": "FX_StormShelf",
+      "Source": [
+        "src/overhaul_world/WorldSurfacePresentation.luau"
+      ],
+      "TextureKeys": [
+        "FX_StormShelf"
+      ]
+    },
+    {
+      "Key": "FX_SubBubble_Rim",
+      "Source": [
+        "src/overhaul_world/WorldAmbience.luau"
+      ],
+      "TextureKeys": [
+        "FX_SubBubble_Rim"
+      ]
+    },
+    {
+      "Key": "FX_SubWake_Ripple",
+      "Source": [
+        "src/overhaul_world/WorldAmbience.luau"
+      ],
+      "TextureKeys": [
+        "FX_SubWake_Ripple"
+      ]
+    },
+    {
+      "Key": "FX_WaterMote",
+      "Source": [
+        "src/overhaul_world/WorldAmbience.luau"
+      ],
+      "TextureKeys": [
+        "FX_WaterMote"
+      ]
+    },
+    {
+      "Key": "WaterSurface_CellOverlay",
+      "Source": [
+        "src/overhaul_world/WorldSurfacePresentation.luau"
+      ],
+      "TextureKeys": [
+        "WaterSurface_CellOverlay"
+      ]
+    },
+    {
+      "Key": "WaterSurface_Fresh_Color",
+      "Source": [
+        "src/overhaul_world/WorldSurfacePresentation.luau"
+      ],
+      "TextureKeys": [
+        "WaterSurface_Fresh_Color"
+      ]
+    },
+    {
+      "Key": "WaterSurface_Salt_Color",
+      "Source": [
+        "src/overhaul_world/WorldSurfacePresentation.luau"
+      ],
+      "TextureKeys": [
+        "WaterSurface_Salt_Color"
+      ]
+    }
+  ],
+  "ExistingGeometryReferences": [
+    {
+      "Key": "FX_WaterCrest_A",
+      "Source": [
+        "src/overhaul_world/WorldSurfacePresentation.luau"
+      ],
+      "File": "assets/models/overhaul_world/FX_WaterCrest_A.glb",
+      "LocalRawGLBPresent": true
+    },
+    {
+      "Key": "FX_WaterSplash_A",
+      "Source": [
+        "src/overhaul_world/WorldSurfacePresentation.luau"
+      ],
+      "File": "assets/models/overhaul_world/FX_WaterSplash_A.glb",
+      "LocalRawGLBPresent": true
+    },
+    {
+      "Key": "FX_WaterSwirl_A",
+      "Source": [
+        "src/overhaul_world/WorldSurfacePresentation.luau"
+      ],
+      "File": "assets/models/overhaul_world/FX_WaterSwirl_A.glb",
+      "LocalRawGLBPresent": true
+    }
+  ],
+  "ExistingGeometryAssets": {
+    "FX_WaterCrest_A": {
+      "File": "assets/models/overhaul_world/FX_WaterCrest_A.glb",
+      "SHA256": "f31fa8473d7cf37eea4219c757ee9ff0db2d177c76c97237d2bea36cf25910c9",
+      "Triangles": 216,
+      "Meshes": 3,
+      "BoundsGLTF": [
+        [
+          -5.0,
+          0.004255442880094051,
+          -0.6884075403213501
+        ],
+        [
+          5.0,
+          1.5204743146896362,
+          0.7222096920013428
+        ]
+      ],
+      "MaxBoundsErrorStuds": 4.455711990594864e-05,
+      "RobloxAssetId": null
+    },
+    "FX_WaterCrest_A_LOD1": {
+      "File": "assets/models/overhaul_world/FX_WaterCrest_A_LOD1.glb",
+      "SHA256": "18168fab6fa40627d8f3d4d61dd3adba7abc00f39ca68958fd0994a1251d8b10",
+      "Triangles": 108,
+      "Meshes": 3,
+      "BoundsGLTF": [
+        [
+          -5.0,
+          0.004255442880094051,
+          -0.6850954294204712
+        ],
+        [
+          5.0,
+          1.5132126808166504,
+          0.718612015247345
+        ]
+      ],
+      "MaxBoundsErrorStuds": 4.455711990594864e-05,
+      "RobloxAssetId": null
+    },
+    "FX_WaterSplash_A": {
+      "File": "assets/models/overhaul_world/FX_WaterSplash_A.glb",
+      "SHA256": "59698bac527718763a6f51f5b27a757a8f51118b826b5f24145696e8a9d722ed",
+      "Triangles": 596,
+      "Meshes": 3,
+      "BoundsGLTF": [
+        [
+          -1.7452986240386963,
+          0.0,
+          -1.8188174962997437
+        ],
+        [
+          1.840000033378601,
+          2.6371092796325684,
+          1.8203037977218628
+        ]
+      ],
+      "MaxBoundsErrorStuds": 1.7496299743680055e-05,
+      "RobloxAssetId": null
+    },
+    "FX_WaterSplash_A_LOD1": {
+      "File": "assets/models/overhaul_world/FX_WaterSplash_A_LOD1.glb",
+      "SHA256": "331be6f3613d3640c4035c7c05681f141d56a81a0432b82503099daeafa487b3",
+      "Triangles": 182,
+      "Meshes": 3,
+      "BoundsGLTF": [
+        [
+          -1.7300000190734863,
+          0.0,
+          -1.7619937658309937
+        ],
+        [
+          1.840000033378601,
+          2.599100351333618,
+          1.7646387815475464
+        ]
+      ],
+      "MaxBoundsErrorStuds": 3.8781547546440365e-05,
+      "RobloxAssetId": null
+    },
+    "FX_WaterSwirl_A": {
+      "File": "assets/models/overhaul_world/FX_WaterSwirl_A.glb",
+      "SHA256": "3c2a78f963bcf13da0318be03e077ca6244c95d9203a07255ede5fd067422a52",
+      "Triangles": 384,
+      "Meshes": 3,
+      "BoundsGLTF": [
+        [
+          -2.302903652191162,
+          0.03999999910593033,
+          -2.582785129547119
+        ],
+        [
+          2.4782638549804688,
+          0.47999998927116394,
+          1.8771165609359741
+        ]
+      ],
+      "MaxBoundsErrorStuds": 3.614501953119742e-05,
+      "RobloxAssetId": null
+    },
+    "FX_WaterSwirl_A_LOD1": {
+      "File": "assets/models/overhaul_world/FX_WaterSwirl_A_LOD1.glb",
+      "SHA256": "8521139dec0a40071187be3ac572aacfaeecf346a784fa7ef5d97f0528b08398",
+      "Triangles": 168,
+      "Meshes": 3,
+      "BoundsGLTF": [
+        [
+          -2.300319194793701,
+          0.03999999910593033,
+          -2.583127021789551
+        ],
+        [
+          2.4782638549804688,
+          0.47999998927116394,
+          1.8693854808807373
+        ]
+      ],
+      "MaxBoundsErrorStuds": 3.614501953119742e-05,
+      "RobloxAssetId": null
+    }
+  },
+  "NotYetReferenced": [],
+  "Caveat": "Local source PNG and runtime-name verification only, no Roblox upload IDs, moderation, native rendering or GPU residency claim."
+}

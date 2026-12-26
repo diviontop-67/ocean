@@ -175,6 +175,106 @@ function Factory.Start(templates,options)
 	return folder
 end
 
+-- Physical merchants reuse only verified genuine R15 templates. This is
+-- bounded asynchronous native avatar placement, not block placeholders.
+local merchantRuns=setmetatable({}, {__mode="k"})
+local function merchantMarkers(world)
+ local out={};local shared=world:FindFirstChild("Merchants")
+ if shared then for _,m in ipairs(shared:GetChildren())do local mark=m:FindFirstChild("Interact");if mark and mark:IsA("BasePart")then out[#out+1]={Marker=mark,Parent=m}end end end
+ local plots=world:FindFirstChild("Plots")
+ if plots then for _,p in ipairs(plots:GetChildren())do local markers=p:FindFirstChild("Markers");local mark=markers and markers:FindFirstChild("AquariumContractor");if mark and mark:IsA("BasePart")then out[#out+1]={Marker=mark,Parent=p}end end end
+ return out
+end
+function Factory.RefreshMerchants(world,avatarFolder,options)
+ if not world or not world.Parent or not avatarFolder or not avatarFolder.Parent then return 0 end
+ local ready=0
+ for _,e in ipairs(merchantMarkers(world))do
+  local marker=e.Marker;local name="MerchantAvatar_"..tostring(marker:GetAttribute("MerchantId"))
+  local old=e.Parent:FindFirstChild(name)
+  if old and old:GetAttribute("TT_GenuineMerchant")==true and Factory.IsGenuineRig(old)then marker:SetAttribute("MerchantVisualReady",true);ready+=1
+  elseif not old then
+   marker:SetAttribute("MerchantVisualReady",false)
+   local key=marker:GetAttribute("MerchantOutfit");local stand=marker:GetAttribute("MerchantStand");local label=marker:GetAttribute("MerchantLabel")
+   local source=type(key)=="string"and avatarFolder:FindFirstChild(key)
+   if source and source:GetAttribute("TT_GenuineR15Visitor")==true and Factory.IsGenuineRig(source) and typeof(stand)=="Vector3" and type(label)=="string"then
+    -- Native Clone returns nil for a non-Archivable root, and can
+    -- omit non-Archivable descendants. Fail only this merchant rather
+    -- than aborting the complete placement batch.
+    local readable,archivable=pcall(function()return source.Archivable end)
+    if readable and archivable==false then continue end
+    local cloned,clone=pcall(function()return source:Clone()end)
+    if not cloned or not clone then continue end
+    if not Factory.IsGenuineRig(clone)then clone:Destroy();continue end
+    clone.Name=name;clone:SetAttribute("TT_GenuineMerchant",true);clone:SetAttribute("MerchantId",marker:GetAttribute("MerchantId"))
+    local feet=math.clamp(tonumber(source:GetAttribute("TT_VisitorGroundOffset"))or 2.8,1.3,4.5)
+    local position=stand+Vector3.yAxis*feet;local toward=Vector3.new(marker.CFrame.Position.X,position.Y,marker.CFrame.Position.Z)
+    if (toward-position).Magnitude>.1 then
+     local ok=pcall(function()
+      local head=clone:FindFirstChild("Head");local rt=clone:FindFirstChild("HumanoidRootPart");local h=clone:FindFirstChildOfClass("Humanoid")
+      clone.PrimaryPart=rt;h.WalkSpeed=0;h.AutoRotate=false;h.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None
+      for _,p in ipairs(clone:GetDescendants())do if p:IsA("BasePart") then p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.Anchored=p==rt end end
+      local g=Instance.new("BillboardGui");g.Name="MerchantTitle";g.Size=UDim2.fromOffset(185,36);g.StudsOffset=Vector3.new(0,2,0);g.MaxDistance=45;g.AlwaysOnTop=false;g.Parent=head
+      local t=Instance.new("TextLabel");t.Size=UDim2.fromScale(1,1);t.BackgroundTransparency=1;t.Text=label;t.TextScaled=true;t.TextColor3=Color3.fromRGB(237,252,244);t.TextStrokeTransparency=.25;t.Font=Enum.Font.GothamBold;t.Parent=g
+      local pose=CFrame.lookAt(position,toward)
+      if options and options.poseAdapter then options.poseAdapter(clone,pose)else clone:PivotTo(pose)end
+      clone.Parent=e.Parent
+     end)
+     if ok and clone.Parent==e.Parent then marker:SetAttribute("MerchantVisualReady",true);ready+=1 else clone:Destroy()end
+    else clone:Destroy()end
+   end
+  else marker:SetAttribute("MerchantVisualReady",false)
+  end
+ end
+ return ready
+end
+local function closeMerchantRun(world,state)
+ if world and merchantRuns[world]==state then merchantRuns[world]=nil end
+ if state then for _,conn in ipairs(state.Connections)do pcall(function()conn:Disconnect()end)end;state.Connections={}end
+end
+function Factory.MountMerchants(world,avatarFolder,options)
+ if not world or not avatarFolder or merchantRuns[world] then return false end
+ local state={Connections={},Busy=false};merchantRuns[world]=state
+ local function refresh()
+  if merchantRuns[world]~=state or state.Busy then return end
+  if not world.Parent or not avatarFolder.Parent then closeMerchantRun(world,state);return end
+  state.Busy=true
+  local ok,count=pcall(Factory.RefreshMerchants,world,avatarFolder,options)
+  state.Busy=false
+  if ok and count>=10 then closeMerchantRun(world,state)end
+ end
+ local function connect(get)
+  local ok,conn=pcall(function()return get():Connect(refresh)end)
+  if ok and conn then state.Connections[#state.Connections+1]=conn end
+ end
+ -- Creation may take much longer than the initial polling window. Actual
+ -- children and ready count remain event-driven until all ten are mounted
+ -- or the world is shut down. No permanent per-frame task.
+ connect(function()return avatarFolder.ChildAdded end)
+ connect(function()return avatarFolder:GetAttributeChangedSignal("ReadyCount")end)
+ connect(function()return world.AncestryChanged end)
+ connect(function()return avatarFolder.AncestryChanged end)
+ task.spawn(function()
+  for _=1,120 do
+   if merchantRuns[world]~=state then break end
+   refresh();if merchantRuns[world]~=state then break end
+   task.wait(.5)
+  end
+  -- After sixty seconds only actual replication/readiness events remain.
+  -- If strict offline signals are unavailable, no indefinite stale task.
+  if #state.Connections==0 then closeMerchantRun(world,state)end
+ end)
+ return true
+end
+function Factory.StopMerchants(world)
+ closeMerchantRun(world,world and merchantRuns[world]or nil)
+ if not world then return end
+ for _,e in ipairs(merchantMarkers(world))do
+  local name="MerchantAvatar_"..tostring(e.Marker:GetAttribute("MerchantId"))
+  local old=e.Parent:FindFirstChild(name)
+  if old and old:GetAttribute("TT_GenuineMerchant")==true then old:Destroy()end
+  e.Marker:SetAttribute("MerchantVisualReady",false)
+ end
+end
 function Factory.Stop(folder)
 	running[folder]=nil
 	-- Parent owns template lifetime; do not destroy manually imported verified rigs.

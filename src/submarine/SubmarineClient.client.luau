@@ -19,7 +19,7 @@ if type(sid)~="string"then return end
 local namespace=RS:WaitForChild("TempestTide"):WaitForChild("V12")
 local remotes=namespace:WaitForChild("Remotes")
 local R={}
-for _,name in ipairs({"SubInput","SubRelease","SubAction","SubState","SubResult","SubCaptureRequest","SubCaptureState","SubCaptureResult","AquariumAction","AquariumOwnerState","AquariumOwnerResult","AquariumPlotsRequest","AquariumPlotsState","AquariumUnloadResult","ResearchState","WorldEventState"})do
+for _,name in ipairs({"SubInput","SubRelease","SubAction","SubState","SubResult","SubCaptureRequest","SubCaptureState","SubCaptureResult","AquariumAction","AquariumOwnerState","AquariumOwnerResult","AquariumPlotsRequest","AquariumPlotsState","AquariumUnloadResult","ResearchState","WorldEventState","MerchantOpen","MerchantState"})do
 	R[name]=remotes:WaitForChild(name)
 end
 local Templates=namespace:FindFirstChild("Templates")
@@ -43,6 +43,7 @@ local ModuleRig=mod("SubmarineShared","SubmarineModuleRig")
 local Capture=mod("SubcaptureShared","SubCaptureClient")
 local UI=mod("OverhaulUI","OverhaulUIController")
 local Catalog=mod("AquariumShared","AquariumCatalog")
+local MerchantCatalog=mod("AquariumShared","MerchantCatalog")
 local CreatureCatalog=mod("SubcaptureShared","CreatureCatalog")
 local flight,capture,ui
 local plots,profile,researchState={},nil,nil
@@ -52,7 +53,7 @@ local connections={}
 local function connect(signal,fn)connections[#connections+1]=signal:Connect(fn)end
 local settings={Sensitivity=1,RollFollow=false,ReducedMotion=false,ReducedShake=false,AimAssist=true,SfxVolume=.8,MusicVolume=.7,AmbienceVolume=.7}
 local audio,ambience,rig,surface
-local lastSonarSession,lastSonarReady=nil,0
+local lastSonarSession,lastSonarAt=nil,nil
 local mobile=UIS.TouchEnabled and not UIS.KeyboardEnabled
 audio=WorldAudio.new({mobile=mobile,volume=function()return settings.SfxVolume end,ambienceVolume=function()return settings.AmbienceVolume end})
 -- Independent base theme only after accepted owner preferences and actual
@@ -140,12 +141,26 @@ local function visit(id)
 	end
 	return true
 end
+local function merchantMarker(world,id)
+	if not profile or not MerchantCatalog.IsMerchant(id)then return nil end
+	return Context.MerchantMarker(world,id,player:GetAttribute("TT_V12OwnerKey"),profile.PlotId,profile.Generation)
+end
+local function openMerchant(id)
+	local s=flight and flight:getState()
+	if not profile or not s or s.Phase~="Docked"or s.DockBusy or not MerchantCatalog.IsMerchant(id)then return false end
+	R.MerchantOpen:FireServer({MerchantId=id,Generation=profile.Generation});return true
+end
 local function guideStation(kind,id)
 	if not profile then return false end
 	local state=flight and flight:getState();if not state or state.Phase~="Docked"then return false end
 	local world=Workspace:FindFirstChild(WorldConfig.WorldModelName)
 	if not world then return false end
 	if kind=="Board"or kind=="Dock"then local p=world:FindFirstChild("BoardingPoint");return p and setRoute("BOARDING",p.Position)or false end
+	if kind=="Merchant"or kind=="Build"or kind=="BuildTerminal"then
+		local merchantId=if kind=="Merchant"then id else "AquariumContractor"
+		local p=merchantMarker(world,merchantId)
+		return p and setRoute(({FrameDealer="GARAGE DEALER",FrameEngineer="FRAME ENGINEER",UtilityDealer="UTILITY DEALER",GearDealer="GEAR DEALER",AquariumContractor="CONTRACTOR"})[merchantId]or"TALK HERE",p.Position)or false
+	end
 	if kind=="Forge"then local p=world:FindFirstChild("ServicesPoint");return p and setRoute("AQUAFORGE",p.Position)or false end
 	local plotsFolder=world:FindFirstChild("Plots");local plot=plotsFolder and plotsFolder:FindFirstChild(profile.PlotId)
 	if not plot or plot:GetAttribute("PlotGeneration")~=profile.Generation then return false end
@@ -182,6 +197,9 @@ local function guideTutorial(kind,id,_position,label)
 		local view=capture and capture:GetView()
 		if view then for _,e in ipairs(view.Creatures or {})do if e.Id==id and not e.Claimed then pos=e.Position;break end end end
 	elseif kind=="Home"then pos=state.DockPosition
+	elseif kind=="Merchant"or kind=="UtilityDealer"or kind=="OwnAquariumContractor"or kind=="BuildTerminal"then
+		local mid=if kind=="Merchant"then id elseif kind=="UtilityDealer"then "UtilityDealer"else "AquariumContractor"
+		local point=merchantMarker(world,mid);pos=point and point.Position
 	elseif kind=="Forge"then local m=world:FindFirstChild("ServicesPoint");pos=m and m.Position
 	else
 		local pf=world:FindFirstChild("Plots");local plot=profile and pf and pf:FindFirstChild(profile.PlotId)
@@ -224,7 +242,7 @@ local actions={
 	setInputEnabled=function(enabled)if flight then flight:setInputEnabled(enabled)end end,
 	setContext=function(ctx)if ctx~="InteractionModal"then rebindAction=nil end;if flight then flight:setContext(ctx)end end,
 	capture=captureAction,aimDelta=aim,useAbility=function()return flight and flight:invoke("UseAbility")end,owner=function(cmd)R.AquariumAction:FireServer(cmd)end,
-	requestPlots=function()R.AquariumPlotsRequest:FireServer()end,visit=visit,guideStation=guideStation,guideSite=guideSite,guideTutorial=guideTutorial,clearTutorialGuide=clearTutorialGuide,setPreference=setPreference,
+	openMerchant=openMerchant,requestPlots=function()R.AquariumPlotsRequest:FireServer()end,visit=visit,guideStation=guideStation,guideSite=guideSite,guideTutorial=guideTutorial,clearTutorialGuide=clearTutorialGuide,setPreference=setPreference,
 	captureBinding=function(action)
 		if not flight or not flight:isBindingAction(action)or flight.Context~="InteractionModal"then return false end
 		rebindAction=action;rebindToken+=1
@@ -287,11 +305,19 @@ capture=Capture.new({RequestRemote=R.SubCaptureRequest,StateRemote=R.SubCaptureS
         if not state or (state.Phase~="Flight"and state.Phase~="Capture") or view.SessionId~=state.ExpeditionId then return end
         if not ui or not ui:applyCapture(view)then return end
         audio:OnCaptureView(view,state)
-		if view.SessionId~=lastSonarSession then lastSonarSession=view.SessionId;lastSonarReady=0 end
-		if type(view.SonarReadyAt)=="number"and view.SonarReadyAt>lastSonarReady then
-			lastSonarReady=view.SonarReadyAt
-			local elapsed=Workspace:GetServerTimeNow()-(view.SonarReadyAt-5)
-			if state and elapsed>=-.1 and elapsed<=.85 and ambience.SonarPulse then ambience:SonarPulse(state.Position,state.SonarRange or 90,view.SessionId..":"..tostring(view.SonarReadyAt))end
+		-- The capture client owns the sole accepted scan visual. The primary
+		-- ping uses the same canonical origin/time, never current vehicle pose
+		-- or an inferred cooldown. Response echoes retain their own SFX keys.
+		if view.SessionId~=lastSonarSession then lastSonarSession=view.SessionId;lastSonarAt=nil end
+		local scanAt,origin,range=view.SonarAt,view.SonarOrigin,view.SonarRange
+		local scanNow=Workspace:GetServerTimeNow()
+		local function scanFinite(n)return type(n)=="number" and n==n and math.abs(n)<1e12 end
+		if view.ExpeditionId==state.ExpeditionId and scanFinite(scanAt) and scanAt>=0 and scanFinite(view.ServerTime)
+			and scanNow-view.ServerTime>=-.2 and scanNow-view.ServerTime<=.70 and scanNow-scanAt>=-.1 and scanNow-scanAt<=.80
+			and (lastSonarAt==nil or scanAt>lastSonarAt) and typeof(origin)=="Vector3" and scanFinite(origin.X) and scanFinite(origin.Y) and scanFinite(origin.Z)
+			and scanFinite(range) and range>=30 and range<=150 then
+			lastSonarAt=scanAt
+			audio:PlayCue("Sonar.Ping",origin,"SonarPrimary:"..view.SessionId..":"..tostring(scanAt),.88)
 		end
 		local target=view.Target
 		flight:setCaptureTarget(target and (target.AnchorPoint or target.Position));flight:setCapturePresentation(view)
@@ -326,8 +352,11 @@ local unloadSeen={}
 connect(R.AquariumUnloadResult.OnClientEvent,function(receipt)
 	if type(receipt)=="table"and type(receipt.ReceiptId)=="string"and not unloadSeen[receipt.ReceiptId]then
 		unloadSeen[receipt.ReceiptId]=true;audio:OnUnloadReceipt(receipt)
-		if receipt.BossReward==true then ui:notify("MIREMAW SECURED",tostring(receipt.CoinsAwarded or 0).." Coins • "..tostring(receipt.TrophyTitle or "Apex trophy"),"success")end
+		if receipt.BossReward==true then ui:notify("MIREMAW SECURED",tostring(receipt.CoinsAwarded or 0).." Coins • "..tostring(receipt.TrophyTitle or "Apex trophy"),"success",{Icon="Award",Major=true})end
 	end
+end)
+connect(R.MerchantState.OnClientEvent,function(dto)
+	if ui and ui.applyMerchantState then ui:applyMerchantState(dto)end
 end)
 connect(R.AquariumPlotsState.OnClientEvent,function(rows)
 	if ui:applyPublicPlots(rows)then plots=ui.Model.PublicPlots end
@@ -357,13 +386,13 @@ connect(Run.Heartbeat,function(dt)
 	local ctx={}
 	if s and s.Phase=="Docked"and root and profile then
 		local world=Workspace:FindFirstChild(WorldConfig.WorldModelName)
-		ctx=Context.Resolve(world,WorldConfig,root.Position,player:GetAttribute("TT_V12OwnerKey"),profile.PlotId,profile.Generation)
+		ctx=Context.Resolve(world,WorldConfig,root.Position,player:GetAttribute("TT_V12OwnerKey"),profile.PlotId,profile.Generation,not qa)
 		local nearest=nil
 		for _,dto in ipairs(plots)do if dto.PlotId==ctx.ViewedPlotId then nearest=dto;break end end
 		local key=nearest and nearest.PlotId..":"..tostring(nearest.Generation)..":"..tostring(nearest.Revision)..":"..tostring(nearest.Occupied)..":"..tostring(nearest.OwnerUserId)..":"..tostring(nearest.Loading)
 		if key~=viewed then viewed=key;ui:setViewedPlot(nearest)end
 	elseif viewed~=nil then viewed=nil;ui:setViewedPlot(nil)end
-	local key=tostring(ctx.NearDock)..":"..tostring(ctx.NearForge)..":"..tostring(ctx.NearHarbor)..":"..tostring(ctx.NearBuild)..":"..tostring(ctx.NearRegister)..":"..tostring(ctx.NearTankId)..":"..tostring(ctx.NearSocketId)..":"..tostring(ctx.NearExpansionRoomId)..":"..tostring(ctx.NearExpansionTankId)..":"..tostring(ctx.OwnPlot)
+	local key=tostring(ctx.NearDock)..":"..tostring(ctx.NearForge)..":"..tostring(ctx.NearHarbor)..":"..tostring(ctx.NearBuild)..":"..tostring(ctx.NearRegister)..":"..tostring(ctx.NearTankId)..":"..tostring(ctx.NearSocketId)..":"..tostring(ctx.NearExpansionRoomId)..":"..tostring(ctx.NearExpansionTankId)..":"..tostring(ctx.OwnPlot)..":"..tostring(ctx.NearMerchantId)..":"..tostring(ctx.NearMerchantUnavailableId)
 	if key~=lastContext then lastContext=key;ui:setContext(ctx)end
 
 	local route=if tutorialActive then tutorialRoute else manualRoute

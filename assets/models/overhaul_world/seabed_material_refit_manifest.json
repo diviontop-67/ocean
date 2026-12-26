@@ -1,0 +1,264 @@
+{
+  "Version": "V12-Seabed-Material-Refit",
+  "Policy": "Same existing GLB geometry/BIN, only PBR baseColorFactor fields changed. Local candidate; not published.",
+  "Assets": {
+    "HabitatFloor_SunlitShelf": {
+      "File": "models/HabitatFloor_SunlitShelf.glb",
+      "SourceSHA256": "b8d1800c0d741f9bd679a961f1ab658ea7cae4a0a698d954476e0f768f37dc70",
+      "OutputSHA256": "c1ade5b621b225ccc59744497408bc4865fc7c84a334841e93d6d9690d098c02",
+      "IdenticalBinaryChunkSHA256": "70fbf0c9c1f6d969b16bcb6002651011d64eca8f6c33294854dfd91602f6c81e",
+      "GeometryBytesPreserved": true,
+      "ExactAllOtherJSONPreserved": true,
+      "Triangles": 752,
+      "Materials": {
+        "TT_SandLight": {
+          "BeforeSRGB": "#F9D995",
+          "AfterSRGB": "#C4BAA2"
+        },
+        "TT_Mint": {
+          "BeforeSRGB": "#A9EAC8",
+          "AfterSRGB": "#C9BFA8"
+        },
+        "TT_Sand": {
+          "BeforeSRGB": "#E0B876",
+          "AfterSRGB": "#B9AF98"
+        },
+        "TT_Cream": {
+          "BeforeSRGB": "#FFE9BA",
+          "AfterSRGB": "#CDC2A8"
+        }
+      },
+      "UVAccessors": 0,
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_SunlitShelf_LOD1": {
+      "File": "models/HabitatFloor_SunlitShelf_LOD1.glb",
+      "SourceSHA256": "ee89cdec7774b35c158f29cb910d1c5ff96fb49dbd336c77de849ac31b308892",
+      "OutputSHA256": "8f7849833cad28e466840af7bf6d77a44ea8a01f285ae2c38979154e0d887164",
+      "IdenticalBinaryChunkSHA256": "1eca8cde867b7e1aaaeb29d1282cef06d1b142e0af675779cb0656fa38e60140",
+      "GeometryBytesPreserved": true,
+      "ExactAllOtherJSONPreserved": true,
+      "Triangles": 668,
+      "Materials": {
+        "TT_SandLight": {
+          "BeforeSRGB": "#F9D995",
+          "AfterSRGB": "#C4BAA2"
+        },
+        "TT_Mint": {
+          "BeforeSRGB": "#A9EAC8",
+          "AfterSRGB": "#C9BFA8"
+        },
+        "TT_Sand": {
+          "BeforeSRGB": "#E0B876",
+          "AfterSRGB": "#B9AF98"
+        },
+        "TT_Cream": {
+          "BeforeSRGB": "#FFE9BA",
+          "AfterSRGB": "#CDC2A8"
+        }
+      },
+      "UVAccessors": 0,
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_Rootmaze": {
+      "File": "models/HabitatFloor_Rootmaze.glb",
+      "SourceSHA256": "5fb2d893dbe1160584db4e24ee5d8c9ff4528de33fabf027587dd8842174ccf6",
+      "OutputSHA256": "96eed6edf3bea8e19e0c75c0be8175e3eda8dbca43d47520baec7d0dddb05087",
+      "IdenticalBinaryChunkSHA256": "0161b46a613edeb49717391c1bc18819cfdf9a43d6d44125647f787e9023dc7a",
+      "GeometryBytesPreserved": true,
+      "ExactAllOtherJSONPreserved": true,
+      "Triangles": 752,
+      "Materials": {
+        "TT_Sand": {
+          "BeforeSRGB": "#E0B876",
+          "AfterSRGB": "#ADA695"
+        },
+        "TT_Moss": {
+          "BeforeSRGB": "#497E5C",
+          "AfterSRGB": "#A49D8D"
+        },
+        "TT_Stone": {
+          "BeforeSRGB": "#BCD2C6",
+          "AfterSRGB": "#B2AA9A"
+        },
+        "TT_Cream": {
+          "BeforeSRGB": "#FFE9BA",
+          "AfterSRGB": "#B7B0A0"
+        }
+      },
+      "UVAccessors": 0,
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_Rootmaze_LOD1": {
+      "File": "models/HabitatFloor_Rootmaze_LOD1.glb",
+      "SourceSHA256": "b8b285d9dff0c9a34863df54b6b7c773897aa4dd799d48a09edd7b86c643cd38",
+      "OutputSHA256": "49d81268533b8b4968d8efe816ddc8505a606bf8c746e5eb6418ed10bda581d3",
+      "IdenticalBinaryChunkSHA256": "3686f657542784c7e3933f77af550eb0fb3b7914f066908c4f488cff303721e1",
+      "GeometryBytesPreserved": true,
+      "ExactAllOtherJSONPreserved": true,
+      "Triangles": 668,
+      "Materials": {
+        "TT_Sand": {
+          "BeforeSRGB": "#E0B876",
+          "AfterSRGB": "#ADA695"
+        },
+        "TT_Moss": {
+          "BeforeSRGB": "#497E5C",
+          "AfterSRGB": "#A49D8D"
+        },
+        "TT_Stone": {
+          "BeforeSRGB": "#BCD2C6",
+          "AfterSRGB": "#B2AA9A"
+        },
+        "TT_Cream": {
+          "BeforeSRGB": "#FFE9BA",
+          "AfterSRGB": "#B7B0A0"
+        }
+      },
+      "UVAccessors": 0,
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_DeepGrotto": {
+      "File": "models/HabitatFloor_DeepGrotto.glb",
+      "SourceSHA256": "69b0b542b3c84f3807f33d914bf4e91d3c8ba8663550805958643229021abc0c",
+      "OutputSHA256": "2fbc597e1f8d72b5b635a2e638ce8a335a0cfabc17ddb9e954e5581306777d16",
+      "IdenticalBinaryChunkSHA256": "6771a2d45aa8398412d921ec3019c373bf5755230595158b46da5a3a74ae25b5",
+      "GeometryBytesPreserved": true,
+      "ExactAllOtherJSONPreserved": true,
+      "Triangles": 752,
+      "Materials": {
+        "TT_RockDark": {
+          "BeforeSRGB": "#4E716B",
+          "AfterSRGB": "#64717C"
+        },
+        "TT_Stone": {
+          "BeforeSRGB": "#BCD2C6",
+          "AfterSRGB": "#75818A"
+        },
+        "TT_Rock": {
+          "BeforeSRGB": "#788E82",
+          "AfterSRGB": "#6E7B84"
+        },
+        "TT_Violet": {
+          "BeforeSRGB": "#736AB3",
+          "AfterSRGB": "#606E7B"
+        }
+      },
+      "UVAccessors": 0,
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_DeepGrotto_LOD1": {
+      "File": "models/HabitatFloor_DeepGrotto_LOD1.glb",
+      "SourceSHA256": "4980414f398101d4cea35a53b5f9807742391aae74002bcb4bb756618989af17",
+      "OutputSHA256": "60d121a000feb66dbb82312ae847907901553090ace54ed65ade7fedbdcf5a4e",
+      "IdenticalBinaryChunkSHA256": "7cc983361a87de330e2b30fd40e63f3f67860bbc8ab682261f328de1bb6c28f4",
+      "GeometryBytesPreserved": true,
+      "ExactAllOtherJSONPreserved": true,
+      "Triangles": 668,
+      "Materials": {
+        "TT_RockDark": {
+          "BeforeSRGB": "#4E716B",
+          "AfterSRGB": "#64717C"
+        },
+        "TT_Stone": {
+          "BeforeSRGB": "#BCD2C6",
+          "AfterSRGB": "#75818A"
+        },
+        "TT_Rock": {
+          "BeforeSRGB": "#788E82",
+          "AfterSRGB": "#6E7B84"
+        },
+        "TT_Violet": {
+          "BeforeSRGB": "#736AB3",
+          "AfterSRGB": "#606E7B"
+        }
+      },
+      "UVAccessors": 0,
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_SaltglassReach": {
+      "File": "models/HabitatFloor_SaltglassReach.glb",
+      "SourceSHA256": "21097a343a60460796a2ac814006e3b7008d9cc38c6e96804283af0daa278e16",
+      "OutputSHA256": "b304678e95d7a7c5d7513c7e514fba784190a7dc9cdff1ea0df3c0bb4171d500",
+      "IdenticalBinaryChunkSHA256": "ec2e77e9daad854c58ec9226cd6383fcfedbeb9f998c02791ad085722d6f2a40",
+      "GeometryBytesPreserved": true,
+      "ExactAllOtherJSONPreserved": true,
+      "Triangles": 752,
+      "Materials": {
+        "TT_SandLight": {
+          "BeforeSRGB": "#F9D995",
+          "AfterSRGB": "#D2C7B3"
+        },
+        "TT_Stone": {
+          "BeforeSRGB": "#BCD2C6",
+          "AfterSRGB": "#CDC5B6"
+        },
+        "TT_Sand": {
+          "BeforeSRGB": "#E0B876",
+          "AfterSRGB": "#C4BAA8"
+        },
+        "TT_Cream": {
+          "BeforeSRGB": "#FFE9BA",
+          "AfterSRGB": "#D9CEB9"
+        }
+      },
+      "UVAccessors": 0,
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_SaltglassReach_LOD1": {
+      "File": "models/HabitatFloor_SaltglassReach_LOD1.glb",
+      "SourceSHA256": "4b08601a7f7ea173e1eba0bb4603f063a267f16ae4b00077a095b86170eed328",
+      "OutputSHA256": "1f97f9e6654828cd3e9a4a684740c2314b11e275a047d19ebab210caba3ed6c2",
+      "IdenticalBinaryChunkSHA256": "ec642dfdf3bc5bb3917aafa22f9a038d9d8df7e3f873eb39940b7d7599caf4f4",
+      "GeometryBytesPreserved": true,
+      "ExactAllOtherJSONPreserved": true,
+      "Triangles": 668,
+      "Materials": {
+        "TT_SandLight": {
+          "BeforeSRGB": "#F9D995",
+          "AfterSRGB": "#D2C7B3"
+        },
+        "TT_Stone": {
+          "BeforeSRGB": "#BCD2C6",
+          "AfterSRGB": "#CDC5B6"
+        },
+        "TT_Sand": {
+          "BeforeSRGB": "#E0B876",
+          "AfterSRGB": "#C4BAA8"
+        },
+        "TT_Cream": {
+          "BeforeSRGB": "#FFE9BA",
+          "AfterSRGB": "#D9CEB9"
+        }
+      },
+      "UVAccessors": 0,
+      "RobloxAssetId": null
+    }
+  },
+  "PaletteHex": {
+    "SunlitShelf": {
+      "TT_SandLight": "#C4BAA2",
+      "TT_Mint": "#C9BFA8",
+      "TT_Sand": "#B9AF98",
+      "TT_Cream": "#CDC2A8"
+    },
+    "Rootmaze": {
+      "TT_Sand": "#ADA695",
+      "TT_Moss": "#A49D8D",
+      "TT_Stone": "#B2AA9A",
+      "TT_Cream": "#B7B0A0"
+    },
+    "DeepGrotto": {
+      "TT_RockDark": "#64717C",
+      "TT_Rock": "#6E7B84",
+      "TT_Stone": "#75818A",
+      "TT_Violet": "#606E7B"
+    },
+    "SaltglassReach": {
+      "TT_SandLight": "#D2C7B3",
+      "TT_Sand": "#C4BAA8",
+      "TT_Stone": "#CDC5B6",
+      "TT_Cream": "#D9CEB9"
+    }
+  }
+}

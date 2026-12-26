@@ -10,7 +10,7 @@ local function check(v,m)checks+=1;assert(v,m)end
 local folder=Instance.new("Folder");folder.Name="V12Submarines"
 local world={}
 function world:FindFirstChild(name)return if name=="V12Submarines"then folder else nil end
-local reduced=false;local client=Status.new(world,function()return reduced end)
+local reduced=false;local cameraPos=Vector3.new(22,-18,7);local client=Status.new(world,function()return reduced end,{cameraPosition=function()return cameraPos end})
 -- GetServerTimeNow returns Unix-scale seconds in native Roblox.
 local now=1.8e9
 local kits={
@@ -23,6 +23,7 @@ local original=Color3.fromRGB(45,105,110)
 local function fixture(k,i,explicitTrim,missingMarker)
  local id=k[1];local d=Rig.Get(id);local model=Instance.new("Model");model.Name="Sub_"..i
  model:SetAttribute("TT_V12FrameId",id);model:SetAttribute("TT_V12RigReady",true)
+ model:SetAttribute("TT_V12VehicleId","fixture:vehicle:"..i);model:SetAttribute("TT_V12Generation",2)
  model:SetAttribute("TT_V12Hull",100);model:SetAttribute("TT_V12HullMax",100);model:SetAttribute("TT_V12Shield",50);model:SetAttribute("TT_V12ShieldMax",50);model:SetAttribute("TT_V12FrameRank",1)
  model:SetAttribute("TT_V12Phase",if id=="KRAKEN-04"then "Flight"else "Capture")
  local root=Instance.new("Part");root.Name="SubRoot";root.Size=Vector3.new(7,6,13);root.CFrame=CFrame.new(12*i,-18,7)*CFrame.Angles(.1,.3,.04);root.Parent=model;model.PrimaryPart=root
@@ -65,7 +66,7 @@ for _,c in ipairs(contexts)do
  c.Model:SetAttribute("TT_V12Hull",48)
 end
 update(.10)
-for _,c in ipairs(contexts)do check(Status.Sample(c.Model,now).HullClass=="Amber","half hull amber");c.Model:SetAttribute("TT_V12Hull",14)end
+for _,c in ipairs(contexts)do check(Status.Sample(c.Model,now).HullClass=="Amber","half hull amber");local b=client.Models[c.Model];check(visible(b.HullStreaks)==6 and b.HullDamageLight.Enabled,"true active hull loss displays short warm stress cue");c.Model:SetAttribute("TT_V12Hull",14)end
 update(.10)
 for _,c in ipairs(contexts)do
  local b=client.Models[c.Model];check(Status.Sample(c.Model,now).HullClass=="Red"and b.HullLight.Color==c.Lamp.Color,"critical red true visible")
@@ -108,16 +109,31 @@ update(.1)
 for _,c in ipairs(contexts)do
  local b=client.Models[c.Model];check(visible(b.ShieldRing)==0,"shield max change / upgrade no fake absorption")
 end
+-- No synthesized impact from upgrading/repair/replacing an identity,
+-- invalid state, or a dock->active transition. Distance hides transients.
+local c=contexts[1];local b=client.Models[c.Model]
+update(.65);check(visible(b.HullStreaks)==0 and not b.HullDamageLight.Enabled,"hull stress expires")
+c.Model:SetAttribute("TT_V12HullMax",120);c.Model:SetAttribute("TT_V12Hull",80);update(.1)
+check(visible(b.HullStreaks)==0,"hull max change cannot fake impact")
+c.Model:SetAttribute("TT_V12Hull",100);update(.1);check(visible(b.HullStreaks)==0,"repair cannot fake impact")
+c.Model:SetAttribute("TT_V12Generation",3);c.Model:SetAttribute("TT_V12Hull",72);update(.1);check(visible(b.HullStreaks)==0,"replacement generation cannot fake impact")
+c.Model:SetAttribute("TT_V12Phase","Docked");c.Model:SetAttribute("TT_V12Hull",64);update(.1);check(visible(b.HullStreaks)==0,"dock never impact")
+c.Model:SetAttribute("TT_V12Phase","Flight");c.Model:SetAttribute("TT_V12Hull",58);update(.1);check(visible(b.HullStreaks)==0,"first active state no impact")
+check(Status.Sample(c.Model,now).Ability==nil,"capture-only ability cannot display in Flight")
+c.Model:SetAttribute("TT_V12Phase","Capture");c.Model:SetAttribute("TT_V12Hull",51);cameraPos=Vector3.new(1000,-18,7);update(.1)
+check(visible(b.HullStreaks)==0 and not b.HullDamageLight.Enabled,"far actual damage no expensive transient")
+cameraPos=Vector3.new(22,-18,7);update(.60)
+c.Model:SetAttribute("TT_V12HullMax",100);c.Model:SetAttribute("TT_V12Hull",90);update(.1)
 -- Reduced-motion keeps readable actual tool status and light, but not
 -- expanding bright ring or shield motion.
 reduced=true
 for _,c in ipairs(contexts)do
  c.Model:SetAttribute("TT_V12ActiveAbility",c.Kit[3]);c.Model:SetAttribute("TT_V12AbilityEndsAt",now+c.Kit[4])
- c.Model:SetAttribute("TT_V12Shield",29)
+ c.Model:SetAttribute("TT_V12Shield",29);c.Model:SetAttribute("TT_V12Hull",83)
 end
 update(.10)
 for _,c in ipairs(contexts)do
- local b=client.Models[c.Model];check(b.AbilityLight.Enabled and visible(b.AbilityRing)==0 and visible(b.ShieldRing)==0 and b.ShieldLight and b.ShieldLight.Enabled,"reduced motion no expanding effects, readable static shield/ability light retained")
+ local b=client.Models[c.Model];check(b.AbilityLight.Enabled and visible(b.AbilityRing)==0 and visible(b.ShieldRing)==0 and b.ShieldLight and b.ShieldLight.Enabled,"reduced motion no expanding effects, readable static shield/ability light retained");check(visible(b.HullStreaks)==0 and b.HullDamageLight and b.HullDamageLight.Enabled,"reduced motion static warm hull cue")
  c.Model:SetAttribute("TT_V12ActiveAbility","WrongAbility");c.Model:SetAttribute("TT_V12AbilityEndsAt",now+1);c.Model:SetAttribute("TT_V12FrameRank",1)
 end
 update(.1)
@@ -140,4 +156,4 @@ for _,c in ipairs(contexts)do
  check(c.Root.CFrame==c.RootPose,"never moves authoritative root")
 end
 folder:Destroy();removed.Model:Destroy()
-print(string.format("V1.2 ACTUAL SUBMARINE STATUS PRESENTATION %d checks; four distinct accepted ability cues, shield absorption, RankIII and utility installed markers, reduced-motion and six-model lifecycle",checks))
+print(string.format("V1.2 ACTUAL SUBMARINE STATUS PRESENTATION %d checks; four distinct accepted ability cue silhouettes, shield and hull absorption, RankIII and utility installed markers, reduced-motion and six-model lifecycle",checks))

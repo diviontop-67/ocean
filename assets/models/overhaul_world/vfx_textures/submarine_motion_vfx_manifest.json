@@ -1,0 +1,31 @@
+{
+  "Version": "1.2",
+  "Authoring": "Original procedural RGBA; no borrowed images; verified native import required, source-free fallback remains.",
+  "Source": "tools/gen_submarine_motion_vfx_textures.py",
+  "Files": {
+    "FX_SubBubble_Rim": {
+      "File": "FX_SubBubble_Rim.png",
+      "SHA256": "079670dc69ccfd20f27b3312a9f2597fd8e8bddf0db330be0edff730b88dba08",
+      "Size": [
+        256,
+        256
+      ],
+      "Bytes": 12926,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_SubBubble_Rim",
+      "AlphaCoveragePercent": 18.49
+    },
+    "FX_SubWake_Ripple": {
+      "File": "FX_SubWake_Ripple.png",
+      "SHA256": "1e13d38df7b6ec28113f228bcaced47f215ae79b4dc73f96083e0bb71888e7f4",
+      "Size": [
+        256,
+        256
+      ],
+      "Bytes": 17314,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_SubWake_Ripple",
+      "AlphaCoveragePercent": 17.43
+    }
+  }
+}

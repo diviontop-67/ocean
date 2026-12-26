@@ -1,0 +1,150 @@
+{
+  "Version": "1.2",
+  "Publication": "Original procedural source textures; no Roblox upload ID until actual import. No third-party reference pixels.",
+  "Generator": "source/build_environment_vfx_refit.py",
+  "Files": {
+    "WaterSurface_Fresh_Color": {
+      "File": "WaterSurface_Fresh_Color.png",
+      "SHA256": "eea9e7d31906bc4785b4d004d317f5eddc272faff54b13bd646893db3b68e086",
+      "Size": [
+        512,
+        512
+      ],
+      "Mode": "RGBA",
+      "Bytes": 382953,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.WaterSurface_Fresh_Color",
+      "Purpose": "Clear turquoise freshwater cells, translucent windows"
+    },
+    "WaterSurface_Salt_Color": {
+      "File": "WaterSurface_Salt_Color.png",
+      "SHA256": "d91d9a8c52f7e504bde16def2277f0783f2208a1a3886361f376febb1d71a5be",
+      "Size": [
+        512,
+        512
+      ],
+      "Mode": "RGBA",
+      "Bytes": 388531,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.WaterSurface_Salt_Color",
+      "Purpose": "Blue saltwater cells, translucent windows"
+    },
+    "WaterSurface_CellOverlay": {
+      "File": "WaterSurface_CellOverlay.png",
+      "SHA256": "e254b3e72456ca3d4a8f3ad1399f967a875f8586f3578092541363456f598c57",
+      "Size": [
+        512,
+        512
+      ],
+      "Mode": "RGBA",
+      "Bytes": 143576,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.WaterSurface_CellOverlay",
+      "Purpose": "Thin irregular moving bright branch accents"
+    },
+    "FX_CausticPattern": {
+      "File": "FX_CausticPattern.png",
+      "SHA256": "223146c0bed14e2045a93834b8345460f1d89097c36c6ff68f71e9fc92a939f8",
+      "Size": [
+        256,
+        256
+      ],
+      "Mode": "RGBA",
+      "Bytes": 39532,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CausticPattern",
+      "Purpose": "Coarse irregular world-space caustic mask"
+    },
+    "FX_CausticFine": {
+      "File": "FX_CausticFine.png",
+      "SHA256": "44da66641650206da2953dbeb9aead890a027aaf336f1c15a891458afdfc7386",
+      "Size": [
+        256,
+        256
+      ],
+      "Mode": "RGBA",
+      "Bytes": 42009,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CausticFine",
+      "Purpose": "Second finer counterflow caustic mask (desktop)"
+    },
+    "FX_ShoreFoam": {
+      "File": "FX_ShoreFoam.png",
+      "SHA256": "067f0fcbf5b6335812dc88f99cd888ab9f2fe863427a7915467f1709f7915b8c",
+      "Size": [
+        512,
+        128
+      ],
+      "Mode": "RGBA",
+      "Bytes": 38195,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_ShoreFoam",
+      "Purpose": "Soft shore-edge turquoise lace, transparent ends"
+    },
+    "FX_GodRay_Gradient": {
+      "File": "FX_GodRay_Gradient.png",
+      "SHA256": "f49449945f5dfda1f9361978aeac99d5d6cd6efd9259979382feb1bec6b81e00",
+      "Size": [
+        256,
+        128
+      ],
+      "Mode": "RGBA",
+      "Bytes": 7202,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_GodRay_Gradient",
+      "Purpose": "Horizontal U-aligned stretched soft beam"
+    },
+    "FX_StormShelf": {
+      "File": "FX_StormShelf.png",
+      "SHA256": "4eaf5df195869895791aa14b14ada27126aa4881f4c13e221ed87e521d9ae60e",
+      "Size": [
+        512,
+        256
+      ],
+      "Mode": "RGBA",
+      "Bytes": 89363,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_StormShelf",
+      "Purpose": "Distant accepted storm cloud shelf card"
+    },
+    "FX_AquaBubble": {
+      "File": "FX_AquaBubble.png",
+      "SHA256": "68049c90c7da920628ef4cc6f931796c3699c4810eeb6d26663f989a1bea8f38",
+      "Size": [
+        128,
+        128
+      ],
+      "Mode": "RGBA",
+      "Bytes": 8616,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_AquaBubble",
+      "Purpose": "Thin translucent rim bubble"
+    },
+    "FX_WaterMote": {
+      "File": "FX_WaterMote.png",
+      "SHA256": "58cf907a32197f1b4db7c4b346c2e6ba285f50ee6401caf5320a536a0ae716d7",
+      "Size": [
+        64,
+        64
+      ],
+      "Mode": "RGBA",
+      "Bytes": 1116,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_WaterMote",
+      "Purpose": "Soft water particulate sprite"
+    },
+    "FX_RainStreak": {
+      "File": "FX_RainStreak.png",
+      "SHA256": "7777ba88f6f7c6259356f8fa482083ebd8a4dc80c53c41d3686c65a322d5fc65",
+      "Size": [
+        64,
+        128
+      ],
+      "Mode": "RGBA",
+      "Bytes": 1338,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_RainStreak",
+      "Purpose": "Soft tapered precipitation streak"
+    }
+  }
+}

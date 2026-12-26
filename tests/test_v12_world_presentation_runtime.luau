@@ -296,16 +296,18 @@ audio:Stop();eq(#audio.oneshots,0,"all new cues cleaned")
 -- property support and injected strict deterministic surface ray hits.
 local VFX=r.Instance.new("Folder")
 for _,key in ipairs({"FX_CausticPattern","FX_GodRay_Gradient","WaterSurface_Fresh_Color","WaterSurface_Salt_Color","WaterSurface_CellOverlay"})do local t=r.Instance.new("Texture");t.Name=key;t.Texture="fixture://synthetic-native-texture";t:SetAttribute("TT_VerifiedVFX",true);t.Parent=VFX end
-local sub=r.Instance.new("Part");sub.Name="SubRoot";sub.CFrame=r.CFrame.new(240,-10,90);sub.Position=sub.CFrame.Position;sub.Parent=root
-for _,name in ipairs({"Thruster_Main_BubbleExit","Searchlight_L","Searchlight_R"})do local a=r.Instance.new("Attachment");a.Name=name;a.Parent=sub end
+local subModel=r.Instance.new("Model");subModel.Parent=root;subModel:SetAttribute("TT_V12RigReady",true)
+subModel:SetAttribute("TT_V12FrameId","GUPPY-01");subModel:SetAttribute("TT_V12VehicleId","ActualFixtureVehicle");subModel:SetAttribute("TT_V12Generation",1)
+local sub=r.Instance.new("Part");sub.Name="SubRoot";sub.CFrame=r.CFrame.new(240,-10,90);sub.Position=sub.CFrame.Position;sub.Parent=subModel
+for _,name in ipairs({"Thruster_Main_BubbleExit","Searchlight_L","Searchlight_R"})do local a=r.Instance.new("Attachment");a.Name=name;if name:match("_BubbleExit$")then a.CFrame=r.CFrame.Angles(0,math.pi,0)else a.CFrame=r.CFrame.new(if name=="Searchlight_L"then -2.25 else 2.25,.08,-3.59)end;a.Parent=sub end
 cam.CFrame=r.CFrame.new(245,-11,95);now=600
 local A=load("WorldAmbience")
 local floorPart=world.Habitats.SunlitShelf:FindFirstChild("HabitatFloorCollision")
-local state={Phase="Flight",DriveActivity=.8,DriveSurge=.65,SearchLightBright=true,Position=sub.Position}
+local state={VehicleId="ActualFixtureVehicle",Generation=1,Phase="Flight",DriveActivity=.8,DriveSurge=.65,SearchLightBright=true,Position=sub.Position,Velocity=v(0,0,-15)}
 local amb=A.new({mobile=true,cameraProvider=function()return cam end,worldProvider=function()return world end,now=function()return now end,vfxTemplates=function()return VFX end,
 	sunProvider=function()return v(.5,.8,.3)end,modelPivot={Get=function(m)return m:GetAttribute("TT_OriginalCFrame") or r.CFrame.new()end,Set=function(m,cf)m:SetAttribute("FixturePivot",cf)end},markerPosition=function(a)return a.Parent.Position end,vehicleProvider=function()return state,sub end,raycast=function(origin,_,_)return {Position=v(origin.X,-27,origin.Z),Normal=v(0,1,0),Instance=floorPart}end})
 amb.running=true
-for i=1,7 do now+=.12;amb:Update(.12)end
+for i=1,7 do now+=.12;state=table.clone(state);amb:Update(.12)end
 local beams=0;for _,ray in ipairs(amb.rays)do if ray.Beam.Enabled then beams+=1 end end
 eq(beams,4,"mobile refracted sun shafts active real region")
 local projected=0;for _,c0 in ipairs(amb.caustics)do if c0.Valid and c0.Texture.Transparency<1 then projected+=1 end end
@@ -313,9 +315,8 @@ chk(projected>0 and projected<=4,"actual raycast surface caustics mobile cap")
 chk(#amb.searchlights==2 and amb.searchlights[1].Brightness>1,"actual marker lights")
 local bubbles=0;for _,b in ipairs(amb.trails)do if b.Life>0 then bubbles+=1 end end
 chk(bubbles>0 and bubbles<=12,"accepted real propulsion emits bounded bubbles")
-state.SearchLightBright=false;amb:Update(.10);chk(math.abs(amb.searchlights[1].Brightness-.20)<1e-5,"actual dim searchlight state")
-chk(amb:SonarPulse(v(245,-11,95),90,"acceptedSonar"));chk(not amb:SonarPulse(v(245,-11,95),90,"acceptedSonar"))
-now+=.25;amb:Update(.10);chk(amb.sonarParts[1].Transparency<1,"real accepted sonar ring")
+state.SearchLightBright=false;amb:Update(.10);chk(math.abs(amb.searchlights[1].Brightness-.40)<1e-5,"actual dim searchlight state")
+chk(amb.SonarPulse==nil and amb.sonarParts==nil,"WorldAmbience no longer duplicates accepted capture-client scan or allocates obsolete ring")
 amb:Burst("RoomUnlock",v(0,4,0));chk(amb.bursts[1].Life>0 or amb.bursts[2].Life>0,"confirmed upgrade glow pool")
 chk(amb:CrashBurst(v(240,-10,90),"crash-1"),"actual crash displacement");chk(not amb:CrashBurst(v(240,-10,90),"crash-1"),"crash no repeat")
 amb:Stop();eq(lighting.FogEnd,450,"lighting restored on teardown")
@@ -350,8 +351,9 @@ eq(late.rays[1].Beam.Texture,"","withdrawn ray source returns to source-free sof
 ca:SetAttribute("TT_VerifiedVFX",true);ra:SetAttribute("TT_VerifiedVFX",true)
 for i=1,10 do now+=.15;late:Update(.15)end
 chk(late.caustics[1].Texture~=nil and late.caustics[1].Texture~=kept,"verified reappearance rebuilds only missing texture")
-local rp=r.Instance.new("Part");rp.Parent=root
-local function attachment(name)local a=r.Instance.new("Attachment");a.Name=name;a.Parent=rp;return a end
+local rigModel=r.Instance.new("Model");rigModel.Parent=root;rigModel:SetAttribute("TT_V12RigReady",true);rigModel:SetAttribute("TT_V12FrameId","GUPPY-01")
+local rp=r.Instance.new("Part");rp.Name="SubRoot";rp.Parent=rigModel
+local function attachment(name)local a=r.Instance.new("Attachment");a.Name=name;if name:match("^Searchlight_")then a.CFrame=r.CFrame.new(if name=="Searchlight_L"then -2.25 else 2.25,.08,-3.59)end;a.Parent=rp;return a end
 local exit=attachment("Thruster_Main_BubbleExit");local left=attachment("Searchlight_L")
 late:_checkMarkers(rp);eq(#late.markerCache,1);eq(#late.searchlights,1);local originalLight=late.searchlights[1]
 local second=attachment("Searchlight_R");local extraExit=attachment("Thruster_Right_BubbleExit")

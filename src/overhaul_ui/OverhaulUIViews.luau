@@ -160,7 +160,7 @@ local function roomExpansion(s,body,id,withBack)
  else
   row(body,name,U.exactCoins(price)..' Coins · One-time expansion','CONFIRM '..U.exactCoins(price),can,function()if s:owner('BuyRoom',{RoomId=id}) then s:open('Build')end end,'gold')
  end
- if not can then note(body,'Unavailable',if not wallet(s,price) then 'Earn more Coins' else 'Approach your expansion pad or Build station')end
+ if not can then note(body,'Unavailable',if not wallet(s,price) then 'Earn more Coins' else 'Speak to your Aquarium Contractor')end
  if withBack then row(body,'Other upgrades',nil,'BACK',true,function()s:open('Build',true)end)end
 end
 local function expansion(s,body)
@@ -187,14 +187,15 @@ local function purchase(s,body)
  row(body,U.exactCoins(d.Price)..' Coins','Balance '..U.exactCoins(p.Coins),'CONFIRM PURCHASE',valid,function()s:commitPurchase()end,'gold')
  row(body,'Keep your Coins',nil,'BACK',true,function()s.Purchase=nil;s:open(d.Back,true)end)
 end
+local accreditation
 local function build(s,body)
  local p=s.Model.Private;local a=p and p.Aquarium;if not a then return end
- local tutorial=s.Model:tutorial();if tutorial and tutorial.Id=='Upgrade' and tutorial.Target=='OwnBuildTerminal' and s.Model.Context.NearBuild then
+ local tutorial=s.Model:tutorial();if tutorial and tutorial.Id=='Upgrade' and (tutorial.Target=='OwnAquariumContractor' or tutorial.Target=='OwnBuildTerminal') and s.Model:merchantValid('AquariumContractor') then
   local room=p.RoomRequirements and p.RoomRequirements.ReefWing;local tank=a.TankRequirements and a.TankRequirements.TankStarterC;local f
   if room and room.CanBuy then f=row(body,'Open Reef Wing',U.coins(room.Cost)..' Coins','OPEN REEF WING',realOwner(s,'BuyRoom',{RoomId='ReefWing'}),owner(s,'BuyRoom',{RoomId='ReefWing'}),'gold')elseif tank and tank.CanBuy then f=row(body,'Buy a tank',U.coins(tank.Cost)..' Coins','INSTALL TANK',realOwner(s,'BuyTank',{TankId='TankStarterC'}),owner(s,'BuyTank',{TankId='TankStarterC'}),'gold')end
   if f then local b=f:FindFirstChild('Action');if b then b.Name='TutorialUpgrade'end end
  end
- header(body,'Build your aquarium','Unlock room modules, then make the displays your own.')
+ header(body,'Aquarium contractor','Unlock room modules, tanks and decoration sockets.');accreditation(s,body,a,true)
  for _,id in ipairs({'StarterHall','ReefWing','RiverGallery','BrineGallery','DeepDome','ApexHall'})do local r=s.Catalog.Rooms[id];local own=a.Rooms and a.Rooms[id];if r then
   local req=p.RoomRequirements and p.RoomRequirements[id]
   local why=if own then 'Unlocked' elseif r.Preview then 'Future room preview' elseif req and #req.Missing>0 then requirements(req.Missing) elseif not req and a.Level<r.Level then 'Aquarium level '..r.Level..' required' elseif r.Boss then 'Requires the Miremaw milestone' else nil
@@ -221,21 +222,21 @@ local function supplies(s,body)
  local t=s.Catalog.Treat;row(body,'Visitor treat',tostring(a.Treats or 0)..' owned • '..t.Seconds..'s effect • '..U.coins(t.Price)..' Coins','BUY ONE',wallet(s,t.Price) and (a.Treats or 0)<t.MaxOwned and realOwner(s,'BuyTreat'),owner(s,'BuyTreat',{}))
  for _,e in ipairs(U.specimens(p))do if e.Location=='Exhibited' then local expiry=a.TreatUntil and a.TreatUntil[e.Id];local active=type(expiry)=='number' and expiry>s:now();row(body,speciesName(s,e.SpeciesId),if active then 'Attraction boost active' else 'Exhibited specimen',if active then 'ACTIVE' else 'GIVE TREAT',not active and (a.Treats or 0)>0 and realOwner(s,'UseTreat',{SpecimenId=e.Id}),owner(s,'UseTreat',{SpecimenId=e.Id}))end end
 end
-local function accreditation(s,body,a)
+accreditation=function(s,body,a,atContractor)
  local q=a.AccreditationView;if type(q)~='table' or type(q.Tier)~='number' then return end
  header(body,'Aquarium accreditation',q.Name..' · '..tostring(q.Tier)..' / '..tostring(q.MaxTier))
  note(body,U.exactCoins(q.Ticket)..' Coins / visitor','Earn higher admission through a developed aquarium.')
  if not q.NextTier then return end
  local missing={};for _,d in ipairs(q.Missing or {})do table.insert(missing,pretty(d.Kind)..'  '..U.exactCoins(d.Current)..' / '..U.exactCoins(d.Required))end
  local info=U.exactCoins(q.Cost)..' Coins · '..U.exactCoins(q.NextTicket)..' per visitor'
- row(body,q.NextName,info,if q.CanBuy then 'UPGRADE' else 'LOCKED',q.CanBuy==true and wallet(s,q.Cost) and realOwner(s,'BuyAccreditation'),function()s:confirmPurchase('BuyAccreditation',{ExpectedTier=q.NextTier},q.Cost,q.NextName,'Manage')end,'gold')
+ if atContractor then row(body,q.NextName,info,if q.CanBuy then 'UPGRADE' else 'LOCKED',q.CanBuy==true and wallet(s,q.Cost) and realOwner(s,'BuyAccreditation'),function()s:confirmPurchase('BuyAccreditation',{ExpectedTier=q.NextTier},q.Cost,q.NextName,'Build')end,'gold')else row(body,q.NextName,info,'FIND CONTRACTOR',type(s.Actions.guideStation)=='function',function()if s.Actions.guideStation('Merchant','AquariumContractor')~=false then s:open(nil,true)end end,'paper')end
  if #missing>0 then local card=block(body,44+#missing*24,'AccreditationRequirements');title(card,'Next tier requirements',17);for i,line in ipairs(missing)do desc(card,line,34+(i-1)*24,22)end end
 end
 local function manage(s,body)
  local p=s.Model.Private;local a=p and p.Aquarium;if not a then return end
  header(body,a.Name or 'My aquarium','Your harbor attraction · private owner tools.')
  note(body,'Level '..tostring(a.Level or '—')..'  •  '..tostring(a.XP or '—')..' XP',tostring(a.VisitorsToday or '—')..' visitors today • '..tostring(a.VisitorsPerMin or '—')..'/min • '..tostring(a.CoinsPerMin or '—')..' Coins/min')
- row(body,'Collection register',U.coins(a.UnclaimedCoins)..' Coins waiting', 'COLLECT',s.Model.Context.NearRegister==true and (a.UnclaimedCoins or 0)>0 and realOwner(s,'CollectIncome'),owner(s,'CollectIncome',{}),'gold');accreditation(s,body,a)
+ row(body,'Collection register',U.coins(a.UnclaimedCoins)..' Coins waiting', 'COLLECT',s.Model.Context.NearRegister==true and (a.UnclaimedCoins or 0)>0 and realOwner(s,'CollectIncome'),owner(s,'CollectIncome',{}),'gold');accreditation(s,body,a,false)
  local f=block(body,142,'Rename');title(f,'Aquarium name');local field=T.make('TextBox',f,{Name='NameField',Text=a.Name or '',PlaceholderText='Choose a name',TextColor3=P.Ink,PlaceholderColor3=P.Muted,BackgroundColor3=P.White,Font=Enum.Font.BuilderSansMedium,TextSize=16,ClearTextOnFocus=false,Position=UDim2.fromOffset(14,38),Size=UDim2.new(1,-28,0,44),ZIndex=5,TextXAlignment=Enum.TextXAlignment.Left});T.round(field,12);T.edge(field,P.Edge)
  button(f,'Rename','SAVE NAME',realOwner(s,'RenameAquarium'),function()local n=field.Text:sub(1,40);if #n>0 then s:owner('RenameAquarium',{Name=n})end end,'primary',nil,90,nil,44)
 end
@@ -259,7 +260,7 @@ local function viewport(s,p,frameId)
  local cf,size=clone:GetBoundingBox();clone:PivotTo(CFrame.new(-cf.Position)*clone:GetPivot());local cam=T.make('Camera',v,{FieldOfView=38});v.CurrentCamera=cam
  local radius=math.max(size.X,size.Y,size.Z,1);local a,elevation,distance=.65,.28,1.57
  local function angle()cam.CFrame=CFrame.lookAt(Vector3.new(math.sin(a)*math.cos(elevation)*radius*distance,math.sin(elevation)*radius*distance,math.cos(a)*math.cos(elevation)*radius*distance),Vector3.new())end
- angle();local orbit=T.button(p,'RotatePreview','TURN','hud',nil,function()a=(a+math.pi/3)%(2*math.pi);angle();s:uiCue('UI.Select')end);orbit.Object.Position=UDim2.new(1,-54,0,8);orbit.Object.Size=UDim2.fromOffset(44,44);orbit.Object.ZIndex=8;orbit.Text.ZIndex=10;orbit.Text.TextSize=11
+ angle();local orbit=T.button(p,'RotatePreview','','hud','RollRight',function()a=(a+math.pi/3)%(2*math.pi);angle();s:uiCue('UI.Select')end);orbit.Object.Position=UDim2.new(1,-54,0,8);orbit.Object.Size=UDim2.fromOffset(44,44);orbit.Object.ZIndex=8;orbit.Text.Visible=false;orbit.Icon.Position=UDim2.fromScale(.20,.20);orbit.Icon.Size=UDim2.fromScale(.60,.60);orbit.Icon.ZIndex=9;for _,d in ipairs(orbit.Icon:GetDescendants())do if d:IsA('GuiObject') then d.ZIndex+=5 end end
  local function zoom(delta)distance=math.clamp(distance+delta,1.10,3.2);angle()end
  for _,d in ipairs({{'ZoomOut','−',.20,0,8},{'ZoomIn','+',-.20,1,-52}})do local btn=T.button(p,d[1],d[2],'hud',nil,function()local before=distance;zoom(d[3]);if distance~=before then s:uiCue('UI.Select')end end);btn.Object.Position=UDim2.new(d[4],d[5],1,-52);btn.Object.Size=UDim2.fromOffset(44,44);btn.Object.ZIndex=8;btn.Text.ZIndex=10;btn.Text.TextSize=22 end
  -- Drag rotates the actual Viewport camera, never the gameplay camera.
@@ -326,9 +327,11 @@ local function utilities(s,body,frameId,own,def,req)
  end
 end
 local function tutorialUpgrade(s,body,frameId,own)
- local t=s.Model:tutorial();if not t or t.Id~='Upgrade' or (t.Target~='GarageButton' and t.Target~='ServicesPoint') or not own or frameId~=s.Model.Private.ActiveFrame then return end
- local paid=own.OwnedModules or own.Modules or {};local prior=paid.DriveFin or 0;local cost=s.Catalog.Utility.DriveFin.GradePrices[prior+1]
- if type(cost)=='number' and prior<own.Rank and wallet(s,cost) then local f=row(body,'Buy an upgrade','Drive Fin · '..U.coins(cost)..' Coins','BUY DRIVE FIN',realOwner(s,'BuyModule'),owner(s,'BuyModule',{FrameId=frameId,ModuleId='DriveFin'}),'gold');local b=f:FindFirstChild('Action');if b then b.Name='TutorialUpgrade'end end
+ local t=s.Model:tutorial();if not t or t.Id~='Upgrade' or (t.Target~='UtilityDealer' and t.Target~='GarageButton' and t.Target~='ServicesPoint') or not own or frameId~=s.Model.Private.ActiveFrame then return end
+ local paid=own.OwnedModules or own.Modules or {};local def=s.Catalog.Frames[frameId]
+ for _,id in ipairs({'SonarLens','DriveFin','ShieldCapacitor','PodRack','PressureSeal','HullReinforcement'})do local u=s.Catalog.Utility[id];local grade=(paid[id] or 0)+1;local cost=u and u.GradePrices[grade]
+  if u and def and grade<=math.min(own.Rank,3) and (not u.Pressure or def.Pressure) and (not u.FrameId or u.FrameId==frameId) and type(cost)=='number' and wallet(s,cost) then local f=row(body,'Buy an upgrade',(u.Name or pretty(id))..' · '..U.coins(cost)..' Coins','BUY '..string.upper(u.Name or pretty(id)),realOwner(s,'BuyModule'),owner(s,'BuyModule',{FrameId=frameId,ModuleId=id}),'gold');local b=f:FindFirstChild('Action');if b then b.Name='TutorialUpgrade'end;break end
+ end
 end
 local function carousel(s,preview,frameId)
  local order=table.find(U.FrameOrder,frameId) or 1
@@ -403,52 +406,53 @@ function V.garageTheme(root)
   end
  end
 end
+-- Same original 3D showroom and carousel, with category-specific actions.
+-- Dealership never contains an engineer, utility or gear mutation shortcut.
+local showroomName={Hangar='Submarine dealer',FrameEngineer='Frame engineer',Utility='Module specialist',Gear='Gear specialist'}
+local function dealerActions(s,body,kind,frameId,def,own,req,wide)
+ local p=s.Model.Private;local tutorial=s.Model:tutorial();local guideEngineer=tutorial and tutorial.Id=='Upgrade' and tutorial.Target=='FrameEngineer' and frameId==p.ActiveFrame
+ if kind=='Hangar' then
+  if not own then row(body,'Unlock frame',(if req and #req.Missing>0 then requirements(req.Missing) else 'Tier '..def.Tier..' required')..' · '..U.coins(def.Price)..' Coins','UNLOCK FRAME',(if req then req.Unlocked else p.Tier>=def.Tier) and wallet(s,def.Price) and realOwner(s,'BuyFrame'),buyFrame(s,frameId,def),'gold')
+  elseif frameId~=p.ActiveFrame then row(body,'Select frame','Docked, with empty pods only.','EQUIP FRAME',(p.PodCount or 0)+(p.LargePodCount or 0)==0 and realOwner(s,'SelectFrame'),owner(s,'SelectFrame',{FrameId=frameId}))else note(body,'Active frame','Ready at your dock')end
+ elseif not own then note(body,'Frame not owned','Talk to the submarine dealer to unlock this frame first.')
+ elseif kind=='FrameEngineer' then
+  if own.Level<5 then local xp=s.Catalog.FrameLevelXP[own.Level];local cost=s.Catalog.FrameLevelCost[own.Level];local f=block(body,133,'LevelProgress');title(f,'Level '..own.Level..' / 5',18);desc(f,own.XP..' / '..xp..' XP • '..U.coins(cost)..' Coins',33,26);local xpbar=T.bar(f,'XP',P.Teal,9);xpbar.Object.Position=UDim2.fromOffset(14,63);xpbar.Object.Size=UDim2.new(1,-28,0,9);xpbar:set(own.XP/xp);button(f,if guideEngineer then 'TutorialUpgrade' else 'Level','LEVEL UP',own.XP>=xp and wallet(s,cost) and realOwner(s,'LevelFrame'),owner(s,'LevelFrame',{FrameId=frameId}),'gold',nil,81,nil,44)
+  elseif own.Rank<3 then local cost=s.Catalog.RankCost[own.Rank+1];local f=row(body,'Rank promotion','Rank '..(own.Rank+1)..' • '..U.coins(cost)..' Coins','PROMOTE',p.Tier>=def.Tier and p.ResearchStars>=s.Catalog.TierStars[def.Tier] and wallet(s,cost) and realOwner(s,'PromoteFrame'),owner(s,'PromoteFrame',{FrameId=frameId}),'gold');if guideEngineer then local b=f:FindFirstChild('Action');if b then b.Name='TutorialUpgrade'end end else note(body,'Maximum frame rank')end
+ elseif kind=='Utility' then tutorialUpgrade(s,body,frameId,own);if not wide then utilities(s,body,frameId,own,def,req)end
+ elseif kind=='Gear' and not wide then gear(s,body,frameId,own)end
+end
 local function hangar(s,body,l)
- local p=s.Model.Private;if not p then note(body,'Fleet data unavailable');return end
+ local p=s.Model.Private;if not p then note(body,'Fleet data unavailable');return end;local kind=s.Model.Panel
  local frameId=s.Model.SelectedFrame;if not (s.Catalog.Frames and s.Catalog.Frames[frameId]) then frameId=p.ActiveFrame or U.FrameOrder[1] end
- header(body,'Garage','Browse your submarines')
- if p.Miremaw and not p.Miremaw.Completed then note(body,'Deepwater contract',if p.Miremaw.Eligible then 'Miremaw expedition available' else requirements(p.Miremaw.Missing))end
+ header(body,showroomName[kind] or 'Submarine','Browse your fleet')
+ if kind=='Hangar' and p.Miremaw and not p.Miremaw.Completed then note(body,'Deepwater contract',if p.Miremaw.Eligible then 'Miremaw expedition available' else requirements(p.Miremaw.Missing))end
  local def=s.Catalog.Frames[frameId];if not def then return end;local req=p.FrameRequirements and p.FrameRequirements[frameId];local spec=s.Frames and s.Frames[frameId];local own=p.OwnedFrames and p.OwnedFrames[frameId]
  local preview=T.panel(body,'Preview','dark');preview.Size=UDim2.new(1,-2,0,if l and l.Safe.H<380 then 178 else 258);preview.LayoutOrder=#body:GetChildren();preview.BackgroundTransparency=0;showroomHero(preview);viewport(s,preview,frameId);carousel(s,preview,frameId)
- header(body,frameId,U.FrameNames[frameId]..' · '..(if own then ('Rank '..own.Rank..'  /  Lv '..own.Level) else 'Tier '..def.Tier))
- if spec then local waters={};for _,id in ipairs(ordered(def.Waters))do table.insert(waters,id)end;note(body,U.FrameRoles[frameId],string.format('Hull %d · Shield %d · %dm · Speed %g',spec.Hull+(req and req.Tuning and req.Tuning.HullBonus or 0),spec.Shield+(req and req.Tuning and req.Tuning.ShieldBonus or 0),spec.Depth,spec.ForwardSpeed)..'\n'..capacityText(s,frameId,def,own,req)..' · '..pretty(spec.Ability))end
- tutorialUpgrade(s,body,frameId,own)
- if not own then row(body,'Unlock frame',(if req and #req.Missing>0 then requirements(req.Missing) else 'Tier '..def.Tier..' required')..' · '..U.coins(def.Price)..' Coins','UNLOCK FRAME',(if req then req.Unlocked else p.Tier>=def.Tier) and wallet(s,def.Price) and realOwner(s,'BuyFrame'),buyFrame(s,frameId,def),'gold')else
-  row(body,'Active submarine',if frameId==p.ActiveFrame then 'Currently equipped' else 'Select at your dock, with empty pods.',if frameId==p.ActiveFrame then 'ACTIVE' else 'SELECT FRAME',frameId~=p.ActiveFrame and (p.PodCount or 0)+(p.LargePodCount or 0)==0 and realOwner(s,'SelectFrame'),owner(s,'SelectFrame',{FrameId=frameId}))
-  if own.Level<5 then local xp=s.Catalog.FrameLevelXP[own.Level];local cost=s.Catalog.FrameLevelCost[own.Level];row(body,'Frame level',string.format('%d / %d XP • %s Coins',own.XP,xp,U.coins(cost)),'LEVEL UP',own.XP>=xp and wallet(s,cost) and realOwner(s,'LevelFrame'),owner(s,'LevelFrame',{FrameId=frameId}),'gold')elseif own.Rank<3 then local cost=s.Catalog.RankCost[own.Rank+1];row(body,'Rank promotion','Rank '..(own.Rank+1)..' • '..U.coins(cost)..' Coins','PROMOTE',p.Tier>=def.Tier and p.ResearchStars>=s.Catalog.TierStars[def.Tier] and wallet(s,cost) and realOwner(s,'PromoteFrame'),owner(s,'PromoteFrame',{FrameId=frameId}),'gold')else note(body,'Maximum frame rank')end
-  gear(s,body,frameId,own)
-  utilities(s,body,frameId,own,def,req)
- end
- -- No fake weapon slots or energy numbers: second-stage loadout is rendered
- -- exclusively from the actual gear adapter + catalog, once available.
-
+ header(body,frameId,U.FrameNames[frameId]..' · '..(if own then ('Rank '..own.Rank..' / Lv '..own.Level) else 'Tier '..def.Tier))
+ if spec then note(body,U.FrameRoles[frameId],string.format('Hull %d · Shield %d · %dm · Speed %g',spec.Hull+(req and req.Tuning and req.Tuning.HullBonus or 0),spec.Shield+(req and req.Tuning and req.Tuning.ShieldBonus or 0),spec.Depth,spec.ForwardSpeed)..'\n'..capacityText(s,frameId,def,own,req)..' · '..pretty(spec.Ability))end
+ dealerActions(s,body,kind,frameId,def,own,req,false)
 end
--- Desktop hangar mirrors the actual three-column strategy of a high-quality
--- vehicle loadout screen: fleet left, real model and equipment center, exact
--- progression/requirements right. Compact devices keep the same data in scroll.
-function V.renderHangarWide(s,parent,l)
- local p=s.Model.Private;if not p then return nil end
+function V.renderHangarWide(s,parent,l,kind)
+ local p=s.Model.Private;if not p then return nil end;kind=kind or s.Model.Panel
  local frameId=s.Model.SelectedFrame or p.ActiveFrame;local def=s.Catalog.Frames[frameId];if not def then return nil end
  local own=p.OwnedFrames and p.OwnedFrames[frameId];local req=p.FrameRequirements and p.FrameRequirements[frameId];local spec=s.Frames[frameId]
  local preview=T.panel(parent,'HeroViewport','dark');T.place(preview,l.Preview);preview.BackgroundTransparency=0;showroomHero(preview);viewport(s,preview,frameId);carousel(s,preview,frameId)
- if l.Equipment then local equip=T.scroller(parent,'EquipmentColumn',l.Equipment);header(equip,'Equipment & utility',if own then ('Rank '..own.Rank..' • '..tostring(own.Rank+1)..' utility slots') else 'Unlock this frame to refit it');gear(s,equip,frameId,own);utilities(s,equip,frameId,own,def,req)end
+ if l.Equipment and own then local equip=T.scroller(parent,'EquipmentColumn',l.Equipment);if kind=='Utility' then utilities(s,equip,frameId,own,def,req)elseif kind=='Gear' then gear(s,equip,frameId,own)end end
  local detail=T.scroller(parent,'FrameDetails',l.Detail);showroomStats(s,detail,frameId,def,spec,own,req)
- tutorialUpgrade(s,detail,frameId,own)
  if s.Model.Pending then row(detail,'Saving change','The same request may be retried safely.','RETRY',true,function()s:retryOwner()end,'gold')end
- if not own then row(detail,'Unlock frame',(if req and #req.Missing>0 then requirements(req.Missing) else 'Tier '..def.Tier)..' · '..U.coins(def.Price)..' Coins','UNLOCK',(if req then req.Unlocked else p.Tier>=def.Tier) and wallet(s,def.Price) and realOwner(s,'BuyFrame'),buyFrame(s,frameId,def),'gold')
- else
-  if frameId~=p.ActiveFrame then row(detail,'Select frame','Docked, with empty pods only.','EQUIP FRAME',(p.PodCount or 0)+(p.LargePodCount or 0)==0 and realOwner(s,'SelectFrame'),owner(s,'SelectFrame',{FrameId=frameId}))else note(detail,'Active frame','Ready at your dock')end
-  if own.Level<5 then
-   local xp=s.Catalog.FrameLevelXP[own.Level];local cost=s.Catalog.FrameLevelCost[own.Level];local f=block(detail,133,'LevelProgress');title(f,'Level '..own.Level..' / 5',18);desc(f,own.XP..' / '..xp..' XP • '..U.coins(cost)..' Coins',33,26)
-   local xpbar=T.bar(f,'XP',P.Teal,9);xpbar.Object.Position=UDim2.fromOffset(14,63);xpbar.Object.Size=UDim2.new(1,-28,0,9);xpbar:set(own.XP/xp)
-   button(f,'Level','LEVEL UP',own.XP>=xp and wallet(s,cost) and realOwner(s,'LevelFrame'),owner(s,'LevelFrame',{FrameId=frameId}),'gold',nil,81,nil,44)
-  elseif own.Rank<3 then local cost=s.Catalog.RankCost[own.Rank+1];row(detail,'Rank promotion','Rank '..(own.Rank+1)..' • '..U.coins(cost)..' Coins','PROMOTE',p.Tier>=def.Tier and p.ResearchStars>=s.Catalog.TierStars[def.Tier] and wallet(s,cost) and realOwner(s,'PromoteFrame'),owner(s,'PromoteFrame',{FrameId=frameId}),'gold')else note(detail,'Maximum frame rank')end
- end
- if p.Miremaw and not p.Miremaw.Completed then note(detail,'Deepwater contract',if p.Miremaw.Eligible then 'Expedition available' else requirements(p.Miremaw.Missing))end
+ dealerActions(s,detail,kind,frameId,def,own,req,true)
+ if kind=='Hangar' and p.Miremaw and not p.Miremaw.Completed then note(detail,'Deepwater contract',if p.Miremaw.Eligible then 'Expedition available' else requirements(p.Miremaw.Missing))end
  return preview
 end
+local function merchants(s,body)
+ header(body,'Harbor merchants','Speak to the right person to open their shop.')
+ for _,id in ipairs({'FrameDealer','FrameEngineer','UtilityDealer','GearDealer','AquariumContractor'})do
+  local desc=({FrameDealer='Purchase or select submarines',FrameEngineer='Frame level and rank',UtilityDealer='Utility modules and upgrades',GearDealer='Control gear and loadout',AquariumContractor='Your rooms, tanks, decor and accreditation'})[id]
+  row(body,U.MerchantNames[id],desc,'FIND',type(s.Actions.guideStation)=='function',function()if s.Actions.guideStation('Merchant',id)~=false then s:open(nil,true)end end,'paper')
+ end
+end
 local function status(s,body)
- local v=s.Model.Vehicle;header(body,'Submarine status','Actual flight and capture state. Refits happen at the dock.')
+ local v=s.Model.Vehicle;header(body,'Submarine status','Actual flight and capture state. Refits require the appropriate harbor specialist.')
  if not v then note(body,'No active submarine');return end
  note(body,v.FrameId or 'Submarine',tostring(v.RegionId or 'Region unknown')..' • '..tostring(v.WaterType or 'Water unknown'))
  note(body,'Hull '..tostring(math.floor(v.Hull or 0))..' / '..tostring(v.HullMax or '—')..'   •   Shield '..tostring(math.floor(v.Shield or 0))..' / '..tostring(v.ShieldMax or '—'),string.format('Depth %dm  •  %s',math.floor(v.DepthMeters or 0),if v.AutoStabilise then 'Auto-level enabled' else 'Free 360° attitude'))
@@ -525,7 +529,7 @@ local function settings(s,body)
  else note(body,'Preferences loading','Wait for your private player settings.')end
 end
 function V.render(s,body,kind,l)
- local f=({Quests=allQuests,Index=index,Plots=plots,Animals=animals,Build=build,Inventory=inventory,Expansion=expansion,Purchase=purchase,Supplies=supplies,Manage=manage,Hangar=hangar,Status=status,Settings=settings,Visit=visit,Research=research,Events=events,DailyRewards=dailyRewards})[kind]
+ local f=({Quests=allQuests,Index=index,Plots=plots,Animals=animals,Build=build,Inventory=inventory,Expansion=expansion,Purchase=purchase,Supplies=supplies,Manage=manage,Hangar=hangar,FrameEngineer=hangar,Utility=hangar,Gear=hangar,Merchants=merchants,Status=status,Settings=settings,Visit=visit,Research=research,Events=events,DailyRewards=dailyRewards})[kind]
  if f then f(s,body,l)else header(body,kind,'This feature is not available in the current session.')end
 end
 return V

@@ -1,0 +1,104 @@
+{
+  "BaseAudioCommit": "7c36ae9e06ae345fadc749ebdefb26f68e17dc7d",
+  "OriginalSelectionManifestSHA256": "5cf0eb72394ef836d370fc6d1d038622d3d84942c730222c64a5ea020de1e72e",
+  "Scope": "Explicit reviewed successor source deltas only. The original audio milestone and every selected WAV, theme/preview, NOAA provenance/media, audio generator and native template identity remain byte-identical. No raw asset exceptions.",
+  "UnchangedHistoricalRows": 109,
+  "AuthorizedSourceDeltas": [
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "OriginalBytes": 80114,
+      "OriginalSHA256": "19f5742065decee42abd9a5de08d7b34e5e91fa886e754e2b0c0adb350ebdd18",
+      "CurrentBytes": 93745,
+      "CurrentSHA256": "9f36d8d7be4875539bfc2bd4688856c48817c7719822912f795ece9b996fa568",
+      "Reason": "Approved first-pass visual receipt feedback, subtle accepted damage edge feedback and explicit category merchant interaction; loss/unknown ack retry reconciles immutable pending receipt after departure or crash. Explicit accepted SFX callback unchanged."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIViews.luau",
+      "OriginalBytes": 62187,
+      "OriginalSHA256": "d2333a05ac4d5d2c51fe7c9537b04dc220098bbf4e37c5383fe5ae25e6d93612",
+      "CurrentBytes": 62999,
+      "CurrentSHA256": "f2275707969e66ab3c0fa8bebf4a3759d08c5cdaa64d2734b9abe2f946355e21",
+      "Reason": "Approved category-specific UI, icon and preview controls; existing user-initiated SFX callback contract preserved."
+    },
+    {
+      "Path": "src/overhaul_world/WorldAmbience.luau",
+      "OriginalBytes": 35303,
+      "OriginalSHA256": "6cfba1511d868c7cd4d8761ac775d245c19cfcc43ab40be69c1ce5a0b90f1d7a",
+      "CurrentBytes": 58722,
+      "CurrentSHA256": "fab7aeb134e11a330ce587c460b1c3788424e59163b8e260e47f50d8a1dd657f",
+      "Reason": "Approved environment optics, refined propulsion/wake bubbles, exact marker headlights and one authoritative sonar owner. Verified region/current stress sound behaviors remain, no engine noise restored."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "OriginalBytes": 27773,
+      "OriginalSHA256": "137abe727513866d88e8999066145b9ade1487af6f144a67b5898682a1eb3550",
+      "CurrentBytes": 29950,
+      "CurrentSHA256": "70ce16cd3e21e315efd878b95af39bcdb980f50a6a67c76461fb6667e18e6220",
+      "Reason": "Approved exact merchant interaction, tutorial marker route, confirmed boss accent and single canonical accepted sonar ping; approved music/audio startup retained."
+    },
+    {
+      "Path": "tests/test_v12_world_presentation_runtime.luau",
+      "OriginalBytes": 48087,
+      "OriginalSHA256": "7012c9f6b5cf8454f84b6b57dba1356c45b845269a4b9691c019175af17f6dbf",
+      "CurrentBytes": 48835,
+      "CurrentSHA256": "9f0acbe322883f2cd01c8f37258f408a5125b5ef232bce1c56727635ce0d866d",
+      "Reason": "World presentation fixture extended for current exact approved environment visuals with unchanged audio behavior."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "OriginalBytes": 38121,
+      "OriginalSHA256": "3778a7e4a15e7ece9a44efad03e5f1e493b221754da87669c1b29cf4622f61d1",
+      "CurrentBytes": 64844,
+      "CurrentSHA256": "e041e6440628f2ff7c39922604223dae1b1fcbcfd0500bc770578700d1f2ff15",
+      "Reason": "Actual UI and audio callbacks tested after explicit NPC interaction, visual feedback, and committed/uncommitted lost-ack crash recovery."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "OriginalBytes": 16009,
+      "OriginalSHA256": "1a091f1454ff714886fb4af6848b14d0122f46ea6a8495ef0990391b0cb4316e",
+      "CurrentBytes": 16765,
+      "CurrentSHA256": "cdca6a47cdb9f052f6cebaacb1c9825973308839d87ebff484313746a3aa530f",
+      "Reason": "Four explicitly authorized V1.2-only visual and merchant ModuleScripts; no legacy mapping revived."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "OriginalBytes": 3081,
+      "OriginalSHA256": "8b4a70c07a5317060795e43c59673b5a08c08fbf7422dc5c45f569a218c48fe2",
+      "CurrentBytes": 6740,
+      "CurrentSHA256": "c07fa00e2e1063b48fbfe07cf1a74fd01b783774ab11240fbe34dd4f35eb0c85",
+      "Reason": "Strict successor provenance audit: original manifest and exact immutable selected assets unchanged; only listed source paths may differ and actual added visual source files are verified."
+    }
+  ],
+  "AddedVisualGenerators": [
+    {
+      "Path": "assets/models/overhaul_world/source/build_creature_vfx_atlas.py",
+      "Bytes": 9925,
+      "SHA256": "53410057b4fea99eb4a599156ce2049352d754134bf80defb4be17c3341a42dd",
+      "Reason": "Approved original V1.2 visual source/provenance, not an audio replacement."
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_environment_vfx_refit.py",
+      "Bytes": 15295,
+      "SHA256": "820b7fd75699d3f6460e6f34208bb36575b2d5e0316b6cb71eff9655f20cec6c",
+      "Reason": "Approved original V1.2 visual source/provenance, not an audio replacement."
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/preview_environment_optics.py",
+      "Bytes": 7379,
+      "SHA256": "ee6bb0140b23f681ee7f1607e99367db2daf1b95c8ce5f226ca31e6a6abfbeb0",
+      "Reason": "Approved original V1.2 visual source/provenance, not an audio replacement."
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_world_art.py",
+      "Bytes": 70845,
+      "SHA256": "e64eadbf86d28462a27a86671593dea4e6805571e1ff89d23f68221db2382446",
+      "Reason": "Approved original V1.2 visual source/provenance, not an audio replacement."
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/recolor_seabed_materials.py",
+      "Bytes": 6682,
+      "SHA256": "92a39233926a66a4c0bcd1bee0d97bc88792bee39f2f2c7b018e993e64617549",
+      "Reason": "Approved original V1.2 visual source/provenance, not an audio replacement."
+    }
+  ]
+}

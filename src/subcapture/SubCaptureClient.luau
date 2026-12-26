@@ -13,6 +13,8 @@ local Capture=require(shared:WaitForChild("CaptureRules"))
 local Catalog=require(shared:WaitForChild("CreatureCatalog"))
 local Motion=require(shared:WaitForChild("CreatureMotion"))
 local ControlVfx=require(shared:WaitForChild("CreatureVfxClient"))
+local EncounterVfx=require(shared:WaitForChild("CreatureReactionVfxClient"))
+local EncounterVisualRules=require(shared:WaitForChild("CreatureReactionVfxRules"))
 local Timing=require(shared:WaitForChild("CreatureVfxTiming"))
 local ArcadeRules=require(shared:WaitForChild("ArcadeControlRules"))
 local Pods=require(RS:WaitForChild("SubmarineShared"):WaitForChild("SubmarinePodPresentation"))
@@ -122,12 +124,12 @@ local function makeVisual(folder,e,library,lod,allowFallback)
 	for i=1,#e.Id do seed=(seed*31+string.byte(e.Id,i))%997 end
 	local hi=Instance.new("Highlight");hi.Name="SelectedFish";hi.FillTransparency=.85;hi.OutlineColor=Color3.fromRGB(255,222,104)
 	hi.OutlineTransparency=.15;hi.DepthMode=Enum.HighlightDepthMode.Occluded;hi.Adornee=model;hi.Enabled=false;hi.Parent=model
-	local telegraph=makePart(folder,"AttackTell",Vector3.one,CFrame.new(),Color3.fromRGB(255,153,67))
-	telegraph.Material=Enum.Material.Neon;telegraph.Transparency=1
-	return {Model=model,Tail=tail,Rig=rig,Parts=parts,TelegraphRing=(e.SpeciesId=="MIREMAW" or e.SpeciesId=="BRISTLEBACK") and makeSegments(folder,10,"FishDangerArc") or nil,MotionPhase=seed/997*math.pi*2,Highlight=hi,Telegraph=telegraph,Snapshot=e,LastSeen=0,Template=template~=nil,LOD=lod}
+	-- Attack cues share one bounded local pool rather than one permanent
+	-- translucent volume (and arc segments) per visible creature.
+	return {Model=model,Tail=tail,Rig=rig,Parts=parts,MotionPhase=seed/997*math.pi*2,Highlight=hi,Snapshot=e,LastSeen=0,Template=template~=nil,LOD=lod}
 end
 local function destroyVisual(x)
-	if x.Model then x.Model:Destroy() end;if x.Telegraph then x.Telegraph:Destroy() end;for _,p in ipairs(x.TelegraphRing or {}) do p:Destroy() end
+	if x.Model then x.Model:Destroy() end
 end
 local function chooseLod(e,previous,selected)
 	local cam=Workspace.CurrentCamera
@@ -189,6 +191,7 @@ function Client.new(opts)
 	local self=setmetatable({},Client)
 	self.O=opts;self.Links={};self.Visuals={};self.PodVisuals={};self.RemoteRoots={};self.SonarBlips={};self.Sequence=0;self.Selected=nil;self.State={Phase="IDLE",ServerTime=0}
 	self.LocalAim=nil;self.LastAimSend=0;self.LastAim=nil
+	self.LastClaimMarker=nil;self.PendingCaptureCue=nil;self.ReceiptCue=nil;self.SeenCaptureReceipts={}
 	self.Folder=Instance.new("Folder");self.Folder.Name="TT_V12_CreaturePresentation";self.Folder.Parent=opts.Parent or Workspace
 	self.Volume=makePart(self.Folder,"ExactCaptureVolume",Vector3.one,CFrame.new(),Color3.fromRGB(70,218,206),Enum.PartType.Ball)
 	self.Volume.Material=Enum.Material.ForceField;self.Volume.Transparency=1
@@ -198,6 +201,7 @@ function Client.new(opts)
 	self.GuideRing=makeSegments(self.Folder,10,"OptionalGuideOnly")
 	self.SonarRing=makeSegments(self.Folder,12,"SonarPulse")
 	self.ControlVfx=ControlVfx.new(self.Folder,{GetControlOrigin=opts.GetControlOrigin,GetOtherControlOrigin=opts.GetOtherControlOrigin or (opts.GetControlOrigin and function(uid,slot,vehicleId,cueId)return opts.GetControlOrigin(slot,uid,vehicleId,cueId)end),OnEffect=opts.OnControlEffect})
+	self.EncounterVfx=EncounterVfx.new(self.Folder,{Mobile=UIS.TouchEnabled and not UIS.KeyboardEnabled})
 	local link=opts.StateRemote.OnClientEvent:Connect(function(snapshot) self:_accept(snapshot) end);table.insert(self.Links,link)
 	if opts.ResultRemote then table.insert(self.Links,opts.ResultRemote.OnClientEvent:Connect(function(ack)
 		self:_acceptAck(ack)
@@ -225,6 +229,8 @@ function Client:_clearSession()
 	self.State={Phase="IDLE",ServerTime=0,CaptureEnabled=false}
 	self.Sequence=0;self.Selected=nil;self.LocalAim=nil;self.LastAim=nil;self.LastAimSend=0;self.LastError=nil
 	self.LastBossMode=nil;self.LastAckSequence=0;self.LastSonarAt=nil
+	self.LastClaimMarker=nil;self.PendingCaptureCue=nil;self.ReceiptCue=nil;self.SeenCaptureReceipts={}
+	if self.EncounterVfx then self.EncounterVfx:Clear() end
 	for id,x in pairs(self.Visuals) do destroyVisual(x);self.Visuals[id]=nil end
 	for _,x in ipairs(self.SonarBlips) do x.Part:Destroy() end;table.clear(self.SonarBlips)
 	clearSegments(self.SonarRing);clearSegments(self.SnapRing);clearSegments(self.GuideRing)
@@ -274,7 +280,21 @@ function Client:_accept(s)
 	end
 	for id,x in pairs(self.Visuals) do if not observed[id] then destroyVisual(x);self.Visuals[id]=nil end end
 	if self.Selected and not observed[self.Selected] and not s.Target then self.Selected=nil end
-	self.LastError=nil;self:_syncPods();self:_syncSonar(s);self:_publish();return true
+	self.LastError=nil;self:_syncPods();self:_syncSonar(s)
+	-- A visible pod celebration is strictly downstream of a confirmed durable
+	-- receipt and the exact chamber used by an actual local retrieval. No
+	-- visual success from the provisional closure, saving state or old trip.
+	local result=s.Result
+	if type(result)=="table" and result.Outcome=="Secured" and type(result.ReceiptId)=="string" and #result.ReceiptId>0 then
+		self.SeenCaptureReceipts=self.SeenCaptureReceipts or {}
+		if not self.SeenCaptureReceipts[result.ReceiptId] then
+			self.SeenCaptureReceipts[result.ReceiptId]=true
+			local m=self.LastClaimMarker
+			if m and m.SessionId==s.SessionId and m.SpeciesId==result.SpeciesId then self.PendingCaptureCue={Result=result,Marker=m,Expires=s.ServerTime+.65}end
+			self.LastClaimMarker=nil
+		end
+	elseif s.Phase=="IDLE" or s.Phase=="MISSED" then self.LastClaimMarker=nil end
+	self:_publish();return true
 end
 function Client:_syncSonar(s)
 	if self.LastSonarAt==s.SonarAt then return end
@@ -467,6 +487,20 @@ function Client:AimDelta(x,y,depth)
 	if self.State.FrameId=="GUPPY-01" then gain/=math.clamp(self.State.RoleScale or 1,1,1.26) end
 	return self:SetAim(a+gain*Vector3.new(math.clamp(x,-1,1),math.clamp(y,-1,1),-math.clamp(depth,-1,1)))
 end
+local function directMarker(root,name)
+ if not root or not root.Parent then return nil end
+ local found=nil
+ for _,a in ipairs(root:GetChildren())do if a.Name==name and a:IsA("Attachment")then if found then return nil end;found=a end end
+ return found
+end
+local function clearVisualLine(a,b)
+ if not Capture.FiniteVector(a)or not Capture.FiniteVector(b)then return false end
+ local d=b-a;if d.Magnitude<.05 then return false end
+ local world=Workspace:FindFirstChild("TempestTideV12World");if not world then return false end
+ local include={world};local terrain=Workspace:FindFirstChildOfClass("Terrain");if terrain then table.insert(include,terrain)end
+ local params=RaycastParams.new();params.FilterType=Enum.RaycastFilterType.Include;params.FilterDescendantsInstances=include;params.IgnoreWater=true;params.RespectCanCollide=true
+ local hit=Workspace:Raycast(a,d,params);return not hit or hit.Distance>=d.Magnitude-.12
+end
 function Client:_draw()
 	-- Defensive same-frame cleanup if the physical carrier disappears
 	-- before the next replicated vehicle event.
@@ -475,6 +509,9 @@ function Client:_draw()
 	local lag=math.clamp(now-(self.State.ServerTime or now),0,.15)
 	local player=Players.LocalPlayer;local osOk,osReduced=pcall(function()return Gui.ReducedMotionEnabled end)
 	local reduced=(osOk and osReduced==true) or player:GetAttribute("TT_ReducedMotion")==true
+	local reactionRows={};local owner=ownerKey();local cam=Workspace.CurrentCamera
+	local eye=cam and cam.CFrame.Position or nil
+	local freshEncounter=type(self.State.ServerTime)=="number" and now-self.State.ServerTime<=.55 and now-self.State.ServerTime>=-.20
 	for id,x in pairs(self.Visuals) do
 		local e=x.Snapshot;local sp=Catalog.Get(e.SpeciesId)
 		local p=e.Position+(e.Velocity or Vector3.zero)*lag
@@ -490,8 +527,11 @@ function Client:_draw()
    if root then
     -- A school token converges on one free authorized artist chamber.
     -- No fake destination if the installed optional marker is absent.
-    local slot=Pods.NextEmpty(root,e.SpeciesId=="MIREMAW")
-    local pose=slot and Pods.MarkerPose(root,slot)
+     local prior=x.ClaimMarker
+    if e.ClaimOwner==owner and self.LastClaimMarker and self.LastClaimMarker.ClaimAt==e.ClaimAt then prior=self.LastClaimMarker end
+    local marker,pose=EncounterVisualRules.PinClaimMarker(prior,root,e.ClaimAt,e.ClaimOwner,e.SpeciesId,self.State.SessionId,Pods.MarkerPose,Pods.NextEmpty)
+    x.ClaimMarker=marker
+    if marker and e.ClaimOwner==owner then self.LastClaimMarker=marker end
     if typeof(pose)=="CFrame" then dest=pose.Position end
    end
 			if dest then
@@ -510,29 +550,39 @@ function Client:_draw()
 		x.Highlight.FillTransparency=.94
 		local ratio=(e.Velocity and e.Velocity.Magnitude or 0)/math.max(.1,sp.Speed)
 		Motion.Apply(x.Rig,e.SpeciesId,now,x.MotionPhase,e.Claimed and "CAPTURE" or (e.FleeUntil or 0)>now and "ESCAPE" or e.State,ratio,reduced,reacted,x.LOD==0 and 30 or x.LOD==1 and 18 or 12)
-		local tel=e.Telegraph
-		local t=x.Telegraph;t.Color=Color3.fromRGB(255,153,67);clearSegments(x.TelegraphRing)
-		if tel and now<tel.EndsAt and Capture.FiniteVector(tel.Origin) and Capture.FiniteVector(tel.TargetPoint) then
-			if tel.Kind=="Sweep" then
-				t.Transparency=1
-				local front=Vector3.new(tel.Direction.X,0,tel.Direction.Z)
-				if front.Magnitude<.05 then front=Vector3.new(0,0,-1) end
-				front=front.Unit;local side=front:Cross(Vector3.yAxis).Unit
-				drawArc(x.TelegraphRing,tel.Origin,front,side,tel.Radius,math.pi*.5,.17,Color3.fromRGB(255,164,70),.65)
-			elseif tel.Kind=="Burst" or tel.Kind=="MudBurst" then
-				t.Shape=Enum.PartType.Ball;t.Size=Vector3.one*math.max(2,tel.Radius*2);t.CFrame=CFrame.new(tel.Origin);t.Transparency=tel.Kind=="MudBurst" and now>=tel.ActiveAt and .86 or .92;t.Color=tel.Kind=="MudBurst" and now>=tel.ActiveAt and Color3.fromRGB(130,113,70) or Color3.fromRGB(255,153,67)
-				drawArc(x.TelegraphRing,tel.Origin,Vector3.xAxis,Vector3.zAxis,tel.Radius,math.pi,.11,Color3.fromRGB(255,190,70),.57)
-			elseif tel.Kind=="Ranged" and now>=tel.ActiveAt then
-				local f=math.clamp((now-tel.ActiveAt)/math.max(.01,tel.EndsAt-tel.ActiveAt),0,1)
-				t.Shape=Enum.PartType.Ball;t.Size=Vector3.one*.56;t.CFrame=CFrame.new(tel.Origin:Lerp(tel.TargetPoint,f));t.Transparency=.17
-			elseif tel.Kind=="Escape" then
-				t.Shape=Enum.PartType.Ball;t.Size=Vector3.one*.35;t.CFrame=CFrame.new(e.Position);t.Transparency=.3
-			else
-				local dest=tel.TargetPoint;local len=(dest-tel.Origin).Magnitude
-				t.Shape=Enum.PartType.Block;t.Size=Vector3.new(.17,.17,math.max(.1,len));t.CFrame=CFrame.lookAt((dest+tel.Origin)*.5,dest);t.Transparency=.38
+		if freshEncounter and not hidden then
+			local row=EncounterVisualRules.Describe(e,now,owner,eye,displayed)
+			if row then
+				if row.Mode=="HOLDING" then
+					local root=if row.HoldOwner==owner and self.O.GetVehicleRoot then self.O.GetVehicleRoot()else self.RemoteRoots[row.HoldOwner]
+					if root and root.Parent and root:IsA("BasePart")then row.Latch=EncounterVisualRules.RootSurface(root.CFrame,root.Size,row.Origin)end
+					if not row.Latch or not clearVisualLine(row.Origin,row.Latch)then row.Latch=nil end
+				end
+				table.insert(reactionRows,row)
 			end
-		else t.Transparency=1 end
+		end
 	end
+	local pending=self.PendingCaptureCue
+	if pending then
+		local marker=pending.Marker;local root=self.O.GetVehicleRoot and self.O.GetVehicleRoot()
+		if now>=pending.Expires or root~=marker.Root or not root or not root.Parent then self.PendingCaptureCue=nil
+		else
+			local pose,attachment=Pods.MarkerPose(root,marker.Slot)
+			-- Public pod presence is only authored from durable server profile.
+			if typeof(pose)=="CFrame" and attachment==marker.Attachment and root:GetAttribute("TT_PodSpecies_"..marker.Slot)==pending.Result.SpeciesId then
+				self.ReceiptCue={Result=pending.Result,Marker=marker,Started=now};self.PendingCaptureCue=nil
+			end
+		end
+	end
+	local cue=self.ReceiptCue
+	if cue then
+		local marker=cue.Marker;local root=self.O.GetVehicleRoot and self.O.GetVehicleRoot()
+		local pose,attachment
+		if root==marker.Root then pose,attachment=Pods.MarkerPose(root,marker.Slot)end
+		local row=if attachment==marker.Attachment then EncounterVisualRules.Receipt(cue.Result,pose,cue.Started,now)else nil
+		if row then table.insert(reactionRows,row)else self.ReceiptCue=nil end
+	end
+	self.EncounterVfx:Update(reactionRows,now,reduced)
 	clearSegments(self.SonarRing)
 	if type(self.State.SonarAt)=="number" and Capture.FiniteVector(self.State.SonarOrigin) then
 		local pulse=(now-self.State.SonarAt)/.95
@@ -595,8 +645,12 @@ function Client:_draw()
 	else self.Anchor.Transparency=1 end
 	local actor=self.O.VehicleState and self.O.VehicleState()
 	if self.State.Phase=="TETHER" and plate and actor and actor.Pose then
-		local p=actor.Pose.Position;local delta=plate-p
-		if delta.Magnitude>.05 then
+		local root=self.O.GetVehicleRoot and self.O.GetVehicleRoot()
+		local anchor=directMarker(root,"TetherVisualAnchor")
+		-- Actual imported rig publishes this direct-root marker. No guessed
+		-- line from the middle of the hull if the marker is missing/blocked.
+		local p=anchor and anchor.WorldPosition;local delta=p and (plate-p)
+		if delta and delta.Magnitude>.05 and clearVisualLine(p,plate) then
 			self.Tether.Size=Vector3.new(.11,.11,delta.Magnitude);self.Tether.CFrame=CFrame.lookAt((p+plate)*.5,plate)
 			local t=self.State.Tether
 			self.Tether.Color=t and t.State=="DANGER" and Color3.fromRGB(248,104,74) or t and t.State=="WARNING" and Color3.fromRGB(251,195,66) or Color3.fromRGB(81,224,191)
@@ -608,6 +662,6 @@ function Client:Destroy()
 	for _,c in ipairs(self.Links) do c:Disconnect() end
 	table.clear(self.Links);for _,x in pairs(self.Visuals) do destroyVisual(x) end;table.clear(self.Visuals)
 	for _,x in pairs(self.PodVisuals) do Motion.Reset(x.Rig);x.Model:Destroy() end;table.clear(self.PodVisuals)
-	self.ControlVfx:Destroy();self.Folder:Destroy()
+	self.ControlVfx:Destroy();self.EncounterVfx:Destroy();self.Folder:Destroy()
 end
 return Client

@@ -31,4 +31,27 @@ function O.CausticTransmission(depth,sunElevation,eventKind,intensity)
 	if not finite(depth) or depth>=55 then return 0 end
 	return O.LightTransmission(depth,sunElevation,eventKind,intensity)*math.clamp(1-depth/55,0,1)^.78
 end
+-- Approximate water/air Schlick Fresnel. No shader or mirror pass:
+-- drive only local visual alpha; shared collision and water stay untouched.
+function O.SurfaceProfile(viewY,storm,underwater)
+ local mu=math.clamp(finite(viewY) and math.abs(viewY)or 0,0,1)
+ local severity=math.clamp(finite(storm) and storm or 0,0,1)
+ local fresnel=.0204+.9796*(1-mu)^5
+ local modifier=math.clamp(.82-.49*fresnel-.19*severity,.16,.86)
+ if underwater then modifier=math.clamp(.64-.31*fresnel-.15*severity,.18,.76)end
+ return {Fresnel=fresnel,Modifier=modifier,ColorTransparency=math.clamp(.30+.19*mu-.21*severity,.07,.55),HighlightTransparency=math.clamp(.53+.14*mu-.18*severity,.30,.72)}
+end
+-- Waterline intersection with the actual authored 64-sided irregular island
+-- mesh (StormglassIslandBase source ring 0->1; Blender XY becomes Roblox X,-Z).
+-- These are visual-only foam positions, never gameplay boundary data.
+function O.ShorePoint(i,groundY)
+ if not finite(i)or not finite(groundY) then return nil end
+ local a=i%64*math.pi*2/64
+ local c,s=math.cos(a),math.sin(a)
+ local function signed(q)return (q<0 and -1 or 1)*math.abs(q)^.48 end
+ local jitter=1+.012*math.sin(a*7)+.008*math.cos(a*11)
+ local dz=.03*math.sin(a*9)
+ local f=.92+.07*math.clamp((-groundY+4.5-dz)/2.9,0,1)
+ return v(136*signed(c)*f*jitter,.047,-110*signed(s)*f*jitter)
+end
 return O

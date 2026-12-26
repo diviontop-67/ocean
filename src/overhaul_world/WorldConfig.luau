@@ -73,6 +73,16 @@ WorldConfig.BoardingExit=v(130,6.5,0)
 WorldConfig.ResearchPoint=v(-119,6.5,-9)
 WorldConfig.ServicesPoint=v(-119,6.5,9)
 WorldConfig.HangarCenter=v(146,3,0)
+-- Physical merchant talk locations; all markers are elevated to standing
+-- avatar center, all NPC feet on the real promenade/plot walking plane.
+WorldConfig.Merchants={
+ {Id="FrameDealer",Label="FRAME DEALER",Interact=v(-88,6.3,-6),Stand=v(-88,3.15,-10),Outfit="Visitor_Collector_A"},
+ {Id="FrameEngineer",Label="FRAME ENGINEER",Interact=v(-29,6.3,6),Stand=v(-29,3.15,10),Outfit="Visitor_Explorer_B"},
+ {Id="UtilityDealer",Label="UTILITIES",Interact=v(29,6.3,-6),Stand=v(29,3.15,-10),Outfit="Visitor_Casual_A"},
+ {Id="GearDealer",Label="EXPLORER GEAR",Interact=v(88,6.3,6),Stand=v(88,3.15,10),Outfit="Visitor_Explorer_A"},
+}
+WorldConfig.Contractor={Id="AquariumContractor",Label="AQUARIUM CONTRACTOR",Interact=v(10,3.0,-36),Stand=v(10,.16,-38),Outfit="Visitor_Collector_B"}
+
 WorldConfig.Launches={}
 WorldConfig.SaltLaunches={}
 for i=1,6 do

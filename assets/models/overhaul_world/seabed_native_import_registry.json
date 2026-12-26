@@ -1,0 +1,1064 @@
+{
+  "Version": "1.2",
+  "SourceProofSHA256": "1110c365dccbb9838895ac4effa23ac8e8ae36c132e5888c90617fd9b40303db",
+  "SourceGeneratorSHA256": "92a39233926a66a4c0bcd1bee0d97bc88792bee39f2f2c7b018e993e64617549",
+  "Scope": "Existing floor GLB derivatives: only their four PBR base-color factors changed. Original geometry/BIN and every non-color JSON property exact; no new modeling. Actual candidate template path mapping, native Roblox unregistered.",
+  "Assets": {
+    "HabitatFloor_SunlitShelf": {
+      "TemplatePath": "TempestTide.V12.Templates.World.HabitatFloor_SunlitShelf",
+      "File": "assets/models/overhaul_world/HabitatFloor_SunlitShelf.glb",
+      "SourceSHA256": "b8d1800c0d741f9bd679a961f1ab658ea7cae4a0a698d954476e0f768f37dc70",
+      "OutputSHA256": "c1ade5b621b225ccc59744497408bc4865fc7c84a334841e93d6d9690d098c02",
+      "Bytes": 54512,
+      "IdenticalBinaryChunkSHA256": "70fbf0c9c1f6d969b16bcb6002651011d64eca8f6c33294854dfd91602f6c81e",
+      "NonColorGLBJSONSHA256": "258a6882116edb4a524f7722fbf78216ae69806433048e5ed32ff4603a0c8b07",
+      "OriginalArtMetadata": {
+        "Triangles": 752,
+        "Meshes": 4,
+        "MeshDetails": [
+          {
+            "Name": "Mesh_SandLight",
+            "Triangles": 386,
+            "Materials": [
+              "TT_SandLight"
+            ]
+          },
+          {
+            "Name": "Mesh_Mint",
+            "Triangles": 32,
+            "Materials": [
+              "TT_Mint"
+            ]
+          },
+          {
+            "Name": "Mesh_Sand",
+            "Triangles": 166,
+            "Materials": [
+              "TT_Sand"
+            ]
+          },
+          {
+            "Name": "Mesh_Cream",
+            "Triangles": 168,
+            "Materials": [
+              "TT_Cream"
+            ]
+          }
+        ],
+        "BoundsBlender": [
+          [
+            -83.0,
+            -69.0,
+            -5.0
+          ],
+          [
+            83.0,
+            69.0,
+            0.24
+          ]
+        ],
+        "Markers": {},
+        "Description": "Broad fresh sunlit sand/grass ground and stylized dune ribbons.",
+        "Class": "model",
+        "Template": "HabitatFloor_SunlitShelf",
+        "RobloxAssetId": null,
+        "File": "HabitatFloor_SunlitShelf.glb",
+        "Source": "source/build_world_art.py",
+        "LOD": 0,
+        "RequiredWorldTemplate": true,
+        "Bytes": 54492
+      },
+      "Materials": {
+        "TT_SandLight": {
+          "BeforeFactor": [
+            0.9473065137863159,
+            0.6938717365264893,
+            0.30054378509521484,
+            1
+          ],
+          "AfterFactor": [
+            0.5520114015120001,
+            0.4910208498478356,
+            0.3613067797835095,
+            1
+          ],
+          "BeforeSRGB": "#F9D995",
+          "AfterSRGB": "#C4BAA2"
+        },
+        "TT_Mint": {
+          "BeforeFactor": [
+            0.3967552185058594,
+            0.8227857351303101,
+            0.577580451965332,
+            1
+          ],
+          "AfterFactor": [
+            0.5840784178911641,
+            0.5209955732043543,
+            0.39157247774972326,
+            1
+          ],
+          "BeforeSRGB": "#A9EAC8",
+          "AfterSRGB": "#C9BFA8"
+        },
+        "TT_Sand": {
+          "BeforeFactor": [
+            0.7454041838645935,
+            0.4793201684951782,
+            0.18116424977779388,
+            1
+          ],
+          "AfterFactor": [
+            0.4851499400560704,
+            0.4286904966139066,
+            0.31398871337571754,
+            1
+          ],
+          "BeforeSRGB": "#E0B876",
+          "AfterSRGB": "#B9AF98"
+        },
+        "TT_Cream": {
+          "BeforeFactor": [
+            1,
+            0.8148465752601624,
+            0.4910208582878113,
+            1
+          ],
+          "AfterFactor": [
+            0.6104955708078648,
+            0.5394794890121072,
+            0.39157247774972326,
+            1
+          ],
+          "BeforeSRGB": "#FFE9BA",
+          "AfterSRGB": "#CDC2A8"
+        }
+      },
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_SunlitShelf_LOD1": {
+      "TemplatePath": "TempestTide.V12.Templates.World.HabitatFloor_SunlitShelf_LOD1",
+      "File": "assets/models/overhaul_world/HabitatFloor_SunlitShelf_LOD1.glb",
+      "SourceSHA256": "ee89cdec7774b35c158f29cb910d1c5ff96fb49dbd336c77de849ac31b308892",
+      "OutputSHA256": "8f7849833cad28e466840af7bf6d77a44ea8a01f285ae2c38979154e0d887164",
+      "Bytes": 51640,
+      "IdenticalBinaryChunkSHA256": "1eca8cde867b7e1aaaeb29d1282cef06d1b142e0af675779cb0656fa38e60140",
+      "NonColorGLBJSONSHA256": "ded1ff7d655d49aa9f33abba9c1624adfbfeaee63b23fef6b7f7a9944ece25b0",
+      "OriginalArtMetadata": {
+        "Triangles": 668,
+        "Meshes": 4,
+        "MeshDetails": [
+          {
+            "Name": "Mesh_SandLight",
+            "Triangles": 386,
+            "Materials": [
+              "TT_SandLight"
+            ]
+          },
+          {
+            "Name": "Mesh_Mint",
+            "Triangles": 32,
+            "Materials": [
+              "TT_Mint"
+            ]
+          },
+          {
+            "Name": "Mesh_Sand",
+            "Triangles": 166,
+            "Materials": [
+              "TT_Sand"
+            ]
+          },
+          {
+            "Name": "Mesh_Cream",
+            "Triangles": 84,
+            "Materials": [
+              "TT_Cream"
+            ]
+          }
+        ],
+        "BoundsBlender": [
+          [
+            -83.0,
+            -69.0,
+            -5.0
+          ],
+          [
+            83.0,
+            69.0,
+            0.24
+          ]
+        ],
+        "Markers": {},
+        "Description": "Broad fresh sunlit sand/grass ground and stylized dune ribbons. Mobile/distant low-detail geometry variant, same attachment origin.",
+        "Class": "model",
+        "Template": "HabitatFloor_SunlitShelf_LOD1",
+        "RobloxAssetId": null,
+        "File": "HabitatFloor_SunlitShelf_LOD1.glb",
+        "Source": "source/build_world_art.py",
+        "LOD": 1,
+        "RequiredWorldTemplate": false,
+        "Bytes": 51620
+      },
+      "Materials": {
+        "TT_SandLight": {
+          "BeforeFactor": [
+            0.9473065137863159,
+            0.6938717365264893,
+            0.30054378509521484,
+            1
+          ],
+          "AfterFactor": [
+            0.5520114015120001,
+            0.4910208498478356,
+            0.3613067797835095,
+            1
+          ],
+          "BeforeSRGB": "#F9D995",
+          "AfterSRGB": "#C4BAA2"
+        },
+        "TT_Mint": {
+          "BeforeFactor": [
+            0.3967552185058594,
+            0.8227857351303101,
+            0.577580451965332,
+            1
+          ],
+          "AfterFactor": [
+            0.5840784178911641,
+            0.5209955732043543,
+            0.39157247774972326,
+            1
+          ],
+          "BeforeSRGB": "#A9EAC8",
+          "AfterSRGB": "#C9BFA8"
+        },
+        "TT_Sand": {
+          "BeforeFactor": [
+            0.7454041838645935,
+            0.4793201684951782,
+            0.18116424977779388,
+            1
+          ],
+          "AfterFactor": [
+            0.4851499400560704,
+            0.4286904966139066,
+            0.31398871337571754,
+            1
+          ],
+          "BeforeSRGB": "#E0B876",
+          "AfterSRGB": "#B9AF98"
+        },
+        "TT_Cream": {
+          "BeforeFactor": [
+            1,
+            0.8148465752601624,
+            0.4910208582878113,
+            1
+          ],
+          "AfterFactor": [
+            0.6104955708078648,
+            0.5394794890121072,
+            0.39157247774972326,
+            1
+          ],
+          "BeforeSRGB": "#FFE9BA",
+          "AfterSRGB": "#CDC2A8"
+        }
+      },
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_Rootmaze": {
+      "TemplatePath": "TempestTide.V12.Templates.World.HabitatFloor_Rootmaze",
+      "File": "assets/models/overhaul_world/HabitatFloor_Rootmaze.glb",
+      "SourceSHA256": "5fb2d893dbe1160584db4e24ee5d8c9ff4528de33fabf027587dd8842174ccf6",
+      "OutputSHA256": "96eed6edf3bea8e19e0c75c0be8175e3eda8dbca43d47520baec7d0dddb05087",
+      "Bytes": 54596,
+      "IdenticalBinaryChunkSHA256": "0161b46a613edeb49717391c1bc18819cfdf9a43d6d44125647f787e9023dc7a",
+      "NonColorGLBJSONSHA256": "fced262d78f75847265910026786d634063922766e9a10d3f6361e584ebe9313",
+      "OriginalArtMetadata": {
+        "Triangles": 752,
+        "Meshes": 4,
+        "MeshDetails": [
+          {
+            "Name": "Mesh_Sand",
+            "Triangles": 386,
+            "Materials": [
+              "TT_Sand"
+            ]
+          },
+          {
+            "Name": "Mesh_Moss",
+            "Triangles": 32,
+            "Materials": [
+              "TT_Moss"
+            ]
+          },
+          {
+            "Name": "Mesh_Stone",
+            "Triangles": 166,
+            "Materials": [
+              "TT_Stone"
+            ]
+          },
+          {
+            "Name": "Mesh_Cream",
+            "Triangles": 168,
+            "Materials": [
+              "TT_Cream"
+            ]
+          }
+        ],
+        "BoundsBlender": [
+          [
+            -77.0,
+            -77.0,
+            -5.0
+          ],
+          [
+            77.0,
+            77.0,
+            0.24
+          ]
+        ],
+        "Markers": {},
+        "Description": "Moss/teal freshwater floor with faceted path patches.",
+        "Class": "model",
+        "Template": "HabitatFloor_Rootmaze",
+        "RobloxAssetId": null,
+        "File": "HabitatFloor_Rootmaze.glb",
+        "Source": "source/build_world_art.py",
+        "LOD": 0,
+        "RequiredWorldTemplate": true,
+        "Bytes": 54576
+      },
+      "Materials": {
+        "TT_Sand": {
+          "BeforeFactor": [
+            0.7454041838645935,
+            0.4793201684951782,
+            0.18116424977779388,
+            1
+          ],
+          "AfterFactor": [
+            0.4178850708481375,
+            0.38132601143253014,
+            0.3005437944157765,
+            1
+          ],
+          "BeforeSRGB": "#E0B876",
+          "AfterSRGB": "#ADA695"
+        },
+        "TT_Moss": {
+          "BeforeFactor": [
+            0.0666259378194809,
+            0.20863686501979828,
+            0.10702310502529144,
+            1
+          ],
+          "AfterFactor": [
+            0.3712376804741491,
+            0.33716361504833037,
+            0.26635560480286247,
+            1
+          ],
+          "BeforeSRGB": "#497E5C",
+          "AfterSRGB": "#A49D8D"
+        },
+        "TT_Stone": {
+          "BeforeFactor": [
+            0.5028864741325378,
+            0.6444796919822693,
+            0.5647115111351013,
+            1
+          ],
+          "AfterFactor": [
+            0.44520119451622786,
+            0.4019777798321958,
+            0.32314320911295075,
+            1
+          ],
+          "BeforeSRGB": "#BCD2C6",
+          "AfterSRGB": "#B2AA9A"
+        },
+        "TT_Cream": {
+          "BeforeFactor": [
+            1,
+            0.8148465752601624,
+            0.4910208582878113,
+            1
+          ],
+          "AfterFactor": [
+            0.47353149614800955,
+            0.43415363617474895,
+            0.35153259950043936,
+            1
+          ],
+          "BeforeSRGB": "#FFE9BA",
+          "AfterSRGB": "#B7B0A0"
+        }
+      },
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_Rootmaze_LOD1": {
+      "TemplatePath": "TempestTide.V12.Templates.World.HabitatFloor_Rootmaze_LOD1",
+      "File": "assets/models/overhaul_world/HabitatFloor_Rootmaze_LOD1.glb",
+      "SourceSHA256": "b8b285d9dff0c9a34863df54b6b7c773897aa4dd799d48a09edd7b86c643cd38",
+      "OutputSHA256": "49d81268533b8b4968d8efe816ddc8505a606bf8c746e5eb6418ed10bda581d3",
+      "Bytes": 51728,
+      "IdenticalBinaryChunkSHA256": "3686f657542784c7e3933f77af550eb0fb3b7914f066908c4f488cff303721e1",
+      "NonColorGLBJSONSHA256": "4b9e66b92067a6048a76e47f69d272da43c1f0ae2c2a6ac55ff35f2a45074c88",
+      "OriginalArtMetadata": {
+        "Triangles": 668,
+        "Meshes": 4,
+        "MeshDetails": [
+          {
+            "Name": "Mesh_Sand",
+            "Triangles": 386,
+            "Materials": [
+              "TT_Sand"
+            ]
+          },
+          {
+            "Name": "Mesh_Moss",
+            "Triangles": 32,
+            "Materials": [
+              "TT_Moss"
+            ]
+          },
+          {
+            "Name": "Mesh_Stone",
+            "Triangles": 166,
+            "Materials": [
+              "TT_Stone"
+            ]
+          },
+          {
+            "Name": "Mesh_Cream",
+            "Triangles": 84,
+            "Materials": [
+              "TT_Cream"
+            ]
+          }
+        ],
+        "BoundsBlender": [
+          [
+            -77.0,
+            -77.0,
+            -5.0
+          ],
+          [
+            77.0,
+            77.0,
+            0.24
+          ]
+        ],
+        "Markers": {},
+        "Description": "Moss/teal freshwater floor with faceted path patches. Mobile/distant low-detail geometry variant, same attachment origin.",
+        "Class": "model",
+        "Template": "HabitatFloor_Rootmaze_LOD1",
+        "RobloxAssetId": null,
+        "File": "HabitatFloor_Rootmaze_LOD1.glb",
+        "Source": "source/build_world_art.py",
+        "LOD": 1,
+        "RequiredWorldTemplate": false,
+        "Bytes": 51708
+      },
+      "Materials": {
+        "TT_Sand": {
+          "BeforeFactor": [
+            0.7454041838645935,
+            0.4793201684951782,
+            0.18116424977779388,
+            1
+          ],
+          "AfterFactor": [
+            0.4178850708481375,
+            0.38132601143253014,
+            0.3005437944157765,
+            1
+          ],
+          "BeforeSRGB": "#E0B876",
+          "AfterSRGB": "#ADA695"
+        },
+        "TT_Moss": {
+          "BeforeFactor": [
+            0.0666259378194809,
+            0.20863686501979828,
+            0.10702310502529144,
+            1
+          ],
+          "AfterFactor": [
+            0.3712376804741491,
+            0.33716361504833037,
+            0.26635560480286247,
+            1
+          ],
+          "BeforeSRGB": "#497E5C",
+          "AfterSRGB": "#A49D8D"
+        },
+        "TT_Stone": {
+          "BeforeFactor": [
+            0.5028864741325378,
+            0.6444796919822693,
+            0.5647115111351013,
+            1
+          ],
+          "AfterFactor": [
+            0.44520119451622786,
+            0.4019777798321958,
+            0.32314320911295075,
+            1
+          ],
+          "BeforeSRGB": "#BCD2C6",
+          "AfterSRGB": "#B2AA9A"
+        },
+        "TT_Cream": {
+          "BeforeFactor": [
+            1,
+            0.8148465752601624,
+            0.4910208582878113,
+            1
+          ],
+          "AfterFactor": [
+            0.47353149614800955,
+            0.43415363617474895,
+            0.35153259950043936,
+            1
+          ],
+          "BeforeSRGB": "#FFE9BA",
+          "AfterSRGB": "#B7B0A0"
+        }
+      },
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_DeepGrotto": {
+      "TemplatePath": "TempestTide.V12.Templates.World.HabitatFloor_DeepGrotto",
+      "File": "assets/models/overhaul_world/HabitatFloor_DeepGrotto.glb",
+      "SourceSHA256": "69b0b542b3c84f3807f33d914bf4e91d3c8ba8663550805958643229021abc0c",
+      "OutputSHA256": "2fbc597e1f8d72b5b635a2e638ce8a335a0cfabc17ddb9e954e5581306777d16",
+      "Bytes": 54468,
+      "IdenticalBinaryChunkSHA256": "6771a2d45aa8398412d921ec3019c373bf5755230595158b46da5a3a74ae25b5",
+      "NonColorGLBJSONSHA256": "3e1e7ba4783b28b4eeb955159bb404a64daa8259e75219652e069878ea48810a",
+      "OriginalArtMetadata": {
+        "Triangles": 752,
+        "Meshes": 4,
+        "MeshDetails": [
+          {
+            "Name": "Mesh_RockDark",
+            "Triangles": 544,
+            "Materials": [
+              "TT_RockDark"
+            ]
+          },
+          {
+            "Name": "Mesh_Stone",
+            "Triangles": 8,
+            "Materials": [
+              "TT_Stone"
+            ]
+          },
+          {
+            "Name": "Mesh_Rock",
+            "Triangles": 166,
+            "Materials": [
+              "TT_Rock"
+            ]
+          },
+          {
+            "Name": "Mesh_Violet",
+            "Triangles": 34,
+            "Materials": [
+              "TT_Violet"
+            ]
+          }
+        ],
+        "BoundsBlender": [
+          [
+            -74.0,
+            -73.0,
+            -5.0
+          ],
+          [
+            74.0,
+            73.0,
+            0.24
+          ]
+        ],
+        "Markers": {},
+        "Description": "Luminous deep bowl ground with restrained blue/green stone.",
+        "Class": "model",
+        "Template": "HabitatFloor_DeepGrotto",
+        "RobloxAssetId": null,
+        "File": "HabitatFloor_DeepGrotto.glb",
+        "Source": "source/build_world_art.py",
+        "LOD": 0,
+        "RequiredWorldTemplate": true,
+        "Bytes": 54468
+      },
+      "Materials": {
+        "TT_RockDark": {
+          "BeforeFactor": [
+            0.07618538290262222,
+            0.16513219475746155,
+            0.14702726900577545,
+            1
+          ],
+          "AfterFactor": [
+            0.12743768043564743,
+            0.1651321945016676,
+            0.20155625379439707,
+            1
+          ],
+          "BeforeSRGB": "#4E716B",
+          "AfterSRGB": "#64717C"
+        },
+        "TT_Stone": {
+          "BeforeFactor": [
+            0.5028864741325378,
+            0.6444796919822693,
+            0.5647115111351013,
+            1
+          ],
+          "AfterFactor": [
+            0.17788841598362912,
+            0.2195261997292692,
+            0.25415209433082675,
+            1
+          ],
+          "BeforeSRGB": "#BCD2C6",
+          "AfterSRGB": "#75818A"
+        },
+        "TT_Rock": {
+          "BeforeFactor": [
+            0.18782077729701996,
+            0.27049779891967773,
+            0.22322796285152435,
+            1
+          ],
+          "AfterFactor": [
+            0.1559264637078274,
+            0.19806931955994886,
+            0.23074004852434915,
+            1
+          ],
+          "BeforeSRGB": "#788E82",
+          "AfterSRGB": "#6E7B84"
+        },
+        "TT_Violet": {
+          "BeforeFactor": [
+            0.17144110798835754,
+            0.1441284716129303,
+            0.4507857859134674,
+            1
+          ],
+          "AfterFactor": [
+            0.11697066775851084,
+            0.1559264637078274,
+            0.19806931955994886,
+            1
+          ],
+          "BeforeSRGB": "#736AB3",
+          "AfterSRGB": "#606E7B"
+        }
+      },
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_DeepGrotto_LOD1": {
+      "TemplatePath": "TempestTide.V12.Templates.World.HabitatFloor_DeepGrotto_LOD1",
+      "File": "assets/models/overhaul_world/HabitatFloor_DeepGrotto_LOD1.glb",
+      "SourceSHA256": "4980414f398101d4cea35a53b5f9807742391aae74002bcb4bb756618989af17",
+      "OutputSHA256": "60d121a000feb66dbb82312ae847907901553090ace54ed65ade7fedbdcf5a4e",
+      "Bytes": 51604,
+      "IdenticalBinaryChunkSHA256": "7cc983361a87de330e2b30fd40e63f3f67860bbc8ab682261f328de1bb6c28f4",
+      "NonColorGLBJSONSHA256": "123f9fc36be84be5ef3a631a21a3c6d58de21765b45a3d43407a408818c01818",
+      "OriginalArtMetadata": {
+        "Triangles": 668,
+        "Meshes": 4,
+        "MeshDetails": [
+          {
+            "Name": "Mesh_RockDark",
+            "Triangles": 460,
+            "Materials": [
+              "TT_RockDark"
+            ]
+          },
+          {
+            "Name": "Mesh_Stone",
+            "Triangles": 8,
+            "Materials": [
+              "TT_Stone"
+            ]
+          },
+          {
+            "Name": "Mesh_Rock",
+            "Triangles": 166,
+            "Materials": [
+              "TT_Rock"
+            ]
+          },
+          {
+            "Name": "Mesh_Violet",
+            "Triangles": 34,
+            "Materials": [
+              "TT_Violet"
+            ]
+          }
+        ],
+        "BoundsBlender": [
+          [
+            -74.0,
+            -73.0,
+            -5.0
+          ],
+          [
+            74.0,
+            73.0,
+            0.24
+          ]
+        ],
+        "Markers": {},
+        "Description": "Luminous deep bowl ground with restrained blue/green stone. Mobile/distant low-detail geometry variant, same attachment origin.",
+        "Class": "model",
+        "Template": "HabitatFloor_DeepGrotto_LOD1",
+        "RobloxAssetId": null,
+        "File": "HabitatFloor_DeepGrotto_LOD1.glb",
+        "Source": "source/build_world_art.py",
+        "LOD": 1,
+        "RequiredWorldTemplate": false,
+        "Bytes": 51604
+      },
+      "Materials": {
+        "TT_RockDark": {
+          "BeforeFactor": [
+            0.07618538290262222,
+            0.16513219475746155,
+            0.14702726900577545,
+            1
+          ],
+          "AfterFactor": [
+            0.12743768043564743,
+            0.1651321945016676,
+            0.20155625379439707,
+            1
+          ],
+          "BeforeSRGB": "#4E716B",
+          "AfterSRGB": "#64717C"
+        },
+        "TT_Stone": {
+          "BeforeFactor": [
+            0.5028864741325378,
+            0.6444796919822693,
+            0.5647115111351013,
+            1
+          ],
+          "AfterFactor": [
+            0.17788841598362912,
+            0.2195261997292692,
+            0.25415209433082675,
+            1
+          ],
+          "BeforeSRGB": "#BCD2C6",
+          "AfterSRGB": "#75818A"
+        },
+        "TT_Rock": {
+          "BeforeFactor": [
+            0.18782077729701996,
+            0.27049779891967773,
+            0.22322796285152435,
+            1
+          ],
+          "AfterFactor": [
+            0.1559264637078274,
+            0.19806931955994886,
+            0.23074004852434915,
+            1
+          ],
+          "BeforeSRGB": "#788E82",
+          "AfterSRGB": "#6E7B84"
+        },
+        "TT_Violet": {
+          "BeforeFactor": [
+            0.17144110798835754,
+            0.1441284716129303,
+            0.4507857859134674,
+            1
+          ],
+          "AfterFactor": [
+            0.11697066775851084,
+            0.1559264637078274,
+            0.19806931955994886,
+            1
+          ],
+          "BeforeSRGB": "#736AB3",
+          "AfterSRGB": "#606E7B"
+        }
+      },
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_SaltglassReach": {
+      "TemplatePath": "TempestTide.V12.Templates.World.HabitatFloor_SaltglassReach",
+      "File": "assets/models/overhaul_world/HabitatFloor_SaltglassReach.glb",
+      "SourceSHA256": "21097a343a60460796a2ac814006e3b7008d9cc38c6e96804283af0daa278e16",
+      "OutputSHA256": "b304678e95d7a7c5d7513c7e514fba784190a7dc9cdff1ea0df3c0bb4171d500",
+      "Bytes": 54520,
+      "IdenticalBinaryChunkSHA256": "ec2e77e9daad854c58ec9226cd6383fcfedbeb9f998c02791ad085722d6f2a40",
+      "NonColorGLBJSONSHA256": "21b71060c876fbd2f238cf0a54d89a531fa2e9fcae4aca0695fd8ed617126899",
+      "OriginalArtMetadata": {
+        "Triangles": 752,
+        "Meshes": 4,
+        "MeshDetails": [
+          {
+            "Name": "Mesh_SandLight",
+            "Triangles": 386,
+            "Materials": [
+              "TT_SandLight"
+            ]
+          },
+          {
+            "Name": "Mesh_Stone",
+            "Triangles": 32,
+            "Materials": [
+              "TT_Stone"
+            ]
+          },
+          {
+            "Name": "Mesh_Sand",
+            "Triangles": 166,
+            "Materials": [
+              "TT_Sand"
+            ]
+          },
+          {
+            "Name": "Mesh_Cream",
+            "Triangles": 168,
+            "Materials": [
+              "TT_Cream"
+            ]
+          }
+        ],
+        "BoundsBlender": [
+          [
+            -108.0,
+            -90.0,
+            -5.0
+          ],
+          [
+            108.0,
+            90.0,
+            0.24
+          ]
+        ],
+        "Markers": {},
+        "Description": "Bright reef sand and restrained broad color patches.",
+        "Class": "model",
+        "Template": "HabitatFloor_SaltglassReach",
+        "RobloxAssetId": null,
+        "File": "HabitatFloor_SaltglassReach.glb",
+        "Source": "source/build_world_art.py",
+        "LOD": 0,
+        "RequiredWorldTemplate": true,
+        "Bytes": 54504
+      },
+      "Materials": {
+        "TT_SandLight": {
+          "BeforeFactor": [
+            0.9473065137863159,
+            0.6938717365264893,
+            0.30054378509521484,
+            1
+          ],
+          "AfterFactor": [
+            0.6444796819705821,
+            0.5711248294648731,
+            0.45078578283822346,
+            1
+          ],
+          "BeforeSRGB": "#F9D995",
+          "AfterSRGB": "#D2C7B3"
+        },
+        "TT_Stone": {
+          "BeforeFactor": [
+            0.5028864741325378,
+            0.6444796919822693,
+            0.5647115111351013,
+            1
+          ],
+          "AfterFactor": [
+            0.6104955708078648,
+            0.5583403896342679,
+            0.467783796112159,
+            1
+          ],
+          "BeforeSRGB": "#BCD2C6",
+          "AfterSRGB": "#CDC5B6"
+        },
+        "TT_Sand": {
+          "BeforeFactor": [
+            0.7454041838645935,
+            0.4793201684951782,
+            0.18116424977779388,
+            1
+          ],
+          "AfterFactor": [
+            0.5520114015120001,
+            0.4910208498478356,
+            0.39157247774972326,
+            1
+          ],
+          "BeforeSRGB": "#E0B876",
+          "AfterSRGB": "#C4BAA8"
+        },
+        "TT_Cream": {
+          "BeforeFactor": [
+            1,
+            0.8148465752601624,
+            0.4910208582878113,
+            1
+          ],
+          "AfterFactor": [
+            0.6938717612919899,
+            0.6172065624196511,
+            0.4851499400560704,
+            1
+          ],
+          "BeforeSRGB": "#FFE9BA",
+          "AfterSRGB": "#D9CEB9"
+        }
+      },
+      "RobloxAssetId": null
+    },
+    "HabitatFloor_SaltglassReach_LOD1": {
+      "TemplatePath": "TempestTide.V12.Templates.World.HabitatFloor_SaltglassReach_LOD1",
+      "File": "assets/models/overhaul_world/HabitatFloor_SaltglassReach_LOD1.glb",
+      "SourceSHA256": "4b08601a7f7ea173e1eba0bb4603f063a267f16ae4b00077a095b86170eed328",
+      "OutputSHA256": "1f97f9e6654828cd3e9a4a684740c2314b11e275a047d19ebab210caba3ed6c2",
+      "Bytes": 51660,
+      "IdenticalBinaryChunkSHA256": "ec642dfdf3bc5bb3917aafa22f9a038d9d8df7e3f873eb39940b7d7599caf4f4",
+      "NonColorGLBJSONSHA256": "ca3209a42e6b27954977d08aff837c560a6c19b5b3a021bd91428fa6cf9373a1",
+      "OriginalArtMetadata": {
+        "Triangles": 668,
+        "Meshes": 4,
+        "MeshDetails": [
+          {
+            "Name": "Mesh_SandLight",
+            "Triangles": 386,
+            "Materials": [
+              "TT_SandLight"
+            ]
+          },
+          {
+            "Name": "Mesh_Stone",
+            "Triangles": 32,
+            "Materials": [
+              "TT_Stone"
+            ]
+          },
+          {
+            "Name": "Mesh_Sand",
+            "Triangles": 166,
+            "Materials": [
+              "TT_Sand"
+            ]
+          },
+          {
+            "Name": "Mesh_Cream",
+            "Triangles": 84,
+            "Materials": [
+              "TT_Cream"
+            ]
+          }
+        ],
+        "BoundsBlender": [
+          [
+            -108.0,
+            -90.0,
+            -5.0
+          ],
+          [
+            108.0,
+            90.0,
+            0.24
+          ]
+        ],
+        "Markers": {},
+        "Description": "Bright reef sand and restrained broad color patches. Mobile/distant low-detail geometry variant, same attachment origin.",
+        "Class": "model",
+        "Template": "HabitatFloor_SaltglassReach_LOD1",
+        "RobloxAssetId": null,
+        "File": "HabitatFloor_SaltglassReach_LOD1.glb",
+        "Source": "source/build_world_art.py",
+        "LOD": 1,
+        "RequiredWorldTemplate": false,
+        "Bytes": 51644
+      },
+      "Materials": {
+        "TT_SandLight": {
+          "BeforeFactor": [
+            0.9473065137863159,
+            0.6938717365264893,
+            0.30054378509521484,
+            1
+          ],
+          "AfterFactor": [
+            0.6444796819705821,
+            0.5711248294648731,
+            0.45078578283822346,
+            1
+          ],
+          "BeforeSRGB": "#F9D995",
+          "AfterSRGB": "#D2C7B3"
+        },
+        "TT_Stone": {
+          "BeforeFactor": [
+            0.5028864741325378,
+            0.6444796919822693,
+            0.5647115111351013,
+            1
+          ],
+          "AfterFactor": [
+            0.6104955708078648,
+            0.5583403896342679,
+            0.467783796112159,
+            1
+          ],
+          "BeforeSRGB": "#BCD2C6",
+          "AfterSRGB": "#CDC5B6"
+        },
+        "TT_Sand": {
+          "BeforeFactor": [
+            0.7454041838645935,
+            0.4793201684951782,
+            0.18116424977779388,
+            1
+          ],
+          "AfterFactor": [
+            0.5520114015120001,
+            0.4910208498478356,
+            0.39157247774972326,
+            1
+          ],
+          "BeforeSRGB": "#E0B876",
+          "AfterSRGB": "#C4BAA8"
+        },
+        "TT_Cream": {
+          "BeforeFactor": [
+            1,
+            0.8148465752601624,
+            0.4910208582878113,
+            1
+          ],
+          "AfterFactor": [
+            0.6938717612919899,
+            0.6172065624196511,
+            0.4851499400560704,
+            1
+          ],
+          "BeforeSRGB": "#FFE9BA",
+          "AfterSRGB": "#D9CEB9"
+        }
+      },
+      "RobloxAssetId": null
+    }
+  }
+}

@@ -31,7 +31,7 @@ function A.new(opts)
 	opts=opts or {};return setmetatable({mobile=opts.mobile==true,reducedMotion=opts.reducedMotion or function()return false end,
 		eventProvider=opts.eventProvider or function()return nil end,hullEventProvider=opts.hullEventProvider or function()return nil end,vehicleProvider=opts.vehicleProvider or function()return nil,nil end,
 		cameraProvider=opts.cameraProvider or function()return workspace.CurrentCamera end,worldProvider=opts.worldProvider or function()return workspace:FindFirstChild(Config.WorldModelName)end,now=opts.now or function()return workspace:GetServerTimeNow()end,
-		audio=opts.audio,vfxTemplates=opts.vfxTemplates or vfxTemplates,sunProvider=opts.sunProvider,raycast=opts.raycast,modelPivot=opts.modelPivot,markerPosition=opts.markerPosition,acc=.05,slow=1.5,spawnRate=0,trailCursor=0,burstCursor=0,bubbles={},trails={},bursts={},rays={},caustics={},plants={},buoys={},lastRoot=nil,markerCache={},searchlights={},sonarParts={},rain={},drive=0,causticScan=1,running=false},A)
+		audio=opts.audio,vfxTemplates=opts.vfxTemplates or vfxTemplates,sunProvider=opts.sunProvider,raycast=opts.raycast,modelPivot=opts.modelPivot,markerPosition=opts.markerPosition,acc=.05,slow=1.5,spawnRate=0,trailCursor=0,remoteTrailCursor=0,surfaceCursor=0,burstCursor=0,observerSamples={},observerActive={},observerAt=0,observerCarry=0,crashCarry=0,bubbles={},trails={},surfaceWakes={},bursts={},rays={},caustics={},plants={},buoys={},lastRoot=nil,markerCache={},searchlights={},rain={},drive=0,causticScan=1,running=false},A)
 end
 function A:_init()
 	if self.root and self.root.Parent then return end
@@ -48,7 +48,7 @@ function A:_init()
 		beam.Width0=.45;beam.Width1=5.2;beam.Segments=2;beam.Color=ColorSequence.new(rgb(178,235,233),rgb(126,200,215))
 		beam.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,.98),NumberSequenceKeypoint.new(.22,.87),NumberSequenceKeypoint.new(.68,.95),NumberSequenceKeypoint.new(1,1)})
 		beam.LightEmission=.23;beam.LightInfluence=0;beam.Brightness=.70;beam.Parent=a
-		beam.Texture=rayTexture or "";if rayTexture then beam.TextureSpeed=.08;beam.TextureLength=14 end
+		beam.Texture=rayTexture or "";beam.TextureMode=Enum.TextureMode.Stretch;beam.TextureSpeed=0;beam.TextureLength=1
 		self.rays[i]={A=a,B=b,Beam=beam}
 	end
 	for i=1,(self.mobile and 4 or 9) do
@@ -61,8 +61,8 @@ function A:_init()
 	end
 	for i=1,(self.mobile and 10 or 24) do self.bubbles[i]=part(self.root,"WaterMote_"..i,Enum.PartType.Ball) end
 	for i=1,(self.mobile and 12 or 26) do self.trails[i]={Part=part(self.root,"ThrusterBubble_"..i,Enum.PartType.Ball),Life=0} end
+	for i=1,(self.mobile and 4 or 8) do self.surfaceWakes[i]={Part=part(self.root,"SurfaceBubbleWake_"..i),Life=0} end
 	for i=1,(self.mobile and 9 or 16) do self.bursts[i]={Part=part(self.root,"ConfirmedRewardGlow_"..i,Enum.PartType.Ball),Life=0} end
-	for i=1,(self.mobile and 14 or 30) do self.sonarParts[i]=part(self.root,"AcceptedSonarWave_"..i,nil) end
 end
 local function styleAt(pos)
 	if pos.Y>1 then
@@ -164,7 +164,12 @@ function A:_grade(key,impact,dt,surfaceStorm,cp,now)
 	-- Exterior storm grade is separate from the underwater current/optics
 	-- intensity, so an above-water camera can see an actual approaching storm.
 	local skyStorm=math.clamp(tonumber(surfaceStorm)or 0,0,1)
-	if skyStorm>0 then
+	if cp.Y<-.15 and Config.RegionAt(cp) and key~="DeepGrotto" then
+  local clarity=math.clamp(1+cp.Y/45,0,1)
+  fog=fog:Lerp(rgb(105,194,190),clarity*.20);tint=tint:Lerp(rgb(224,252,236),clarity*.26)
+  fogEnd+=clarity*37;brightness+=clarity*.026
+ end
+ if skyStorm>0 then
 		fog=fog:Lerp(rgb(78,101,118),skyStorm*.72);tint=tint:Lerp(rgb(168,193,207),skyStorm*.68)
 		brightness-=skyStorm*.19;fogEnd*=1-skyStorm*.42;density+=skyStorm*.095;haze+=skyStorm*.44
 	end
@@ -235,7 +240,46 @@ function A:_surfaceSky(level)
 end
 -- Native geometry streaks are original, light and pooled. They never emit
 -- under water or inside the aquarium, have no collisions or external IDs.
+-- Verified textures are optional; no fabricated asset IDs. Emitters replace
+-- geometric fallback, never add a second layer. Rate × max Lifetime bounds
+-- desktop and handheld live particles near the player.
+function A:_emitterOff(e)
+ if not e then return end
+ if e.Enabled then e.Enabled=false;pcall(function()e:Clear()end)end
+end
+function A:_opticEmitter(parent,name,texture,kind)
+ local e=Instance.new("ParticleEmitter")
+ local ok=pcall(function()
+  e.Name=name;e.Texture=texture;e.Enabled=false;e.LightEmission=.16;e.LightInfluence=.25;e.Rate=0;e.LockedToPart=false
+  e.Shape=Enum.ParticleEmitterShape.Box;e.ShapeStyle=Enum.ParticleEmitterShapeStyle.Volume
+  e.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(.2,.45),NumberSequenceKeypoint.new(.72,.68),NumberSequenceKeypoint.new(1,1)})
+  if kind=="rain"then
+   e.Lifetime=NumberRange.new(.45,.64);e.Speed=NumberRange.new(22,30);e.EmissionDirection=Enum.NormalId.Bottom
+   e.Size=NumberSequence.new(1.2);e.Orientation=Enum.ParticleOrientation.VelocityParallel;e.Squash=NumberSequence.new(-.7);e.SpreadAngle=Vector2.new(6,6)
+  else
+   local bubble=kind=="bubble";e.EmissionDirection=Enum.NormalId.Top;e.Speed=NumberRange.new(.18,.48);e.Lifetime=NumberRange.new(1.9,2.8)
+   e.Size=NumberSequence.new(bubble and .18 or .095);e.SpreadAngle=Vector2.new(32,32)
+   e.Color=ColorSequence.new(bubble and rgb(193,236,234)or rgb(173,218,206))
+  end
+  e.Parent=parent
+ end)
+ if not ok then e:Destroy();return nil end
+ return e
+end
 function A:_stormRain(cp,level,impact,now)
+ if self.rainId and level>.16 and cp.Y>.25 then
+  if not self.rainEmitterRoot then self.rainEmitterRoot=part(self.root,"LocalSoftRainVolume");self.rainEmitterRoot.Size=Vector3.new(42,.1,42)end
+  if not self.rainEmitter then self.rainEmitter=self:_opticEmitter(self.rainEmitterRoot,"AirborneRain",self.rainId,"rain")end
+  local e=self.rainEmitter
+  if e then
+   self.rainEmitterRoot.Position=cp+Vector3.new(0,13,0);e.Texture=self.rainId
+   local d=impact and impact.SurfaceDirection;local wind=typeof(d)=="Vector3"and Vector3.new(d.X,0,d.Z)or Vector3.new(.7,0,.3)
+   e.Acceleration=wind*8-Vector3.yAxis*15
+   e.Rate=(self.mobile and 25 or 54)*level*(self.reducedMotion()==true and .5 or 1);e.Enabled=true
+   for _,p in ipairs(self.rain)do p.Transparency=1 end;return
+  end
+ end
+ self:_emitterOff(self.rainEmitter)
 	local reduced=self.reducedMotion()==true
 	local limit=self.mobile and 18 or 36;if reduced then limit=math.floor(limit*.5)end
 	local visible=if level>.16 then math.min(limit,math.max(1,math.floor(limit*level+.5)))else 0
@@ -263,6 +307,15 @@ function A:_stormRain(cp,level,impact,now)
 			p.CFrame=CFrame.lookAt(pos,pos+velocity);p.Transparency=math.clamp(.76-level*.20+(i%4)*.036,.40,.89)
 		end
 	end
+end
+function A:_opticalCast(origin,displacement,habitats)
+ if not habitats then return nil end
+ if self.raycast then return self.raycast(origin,displacement,habitats)end
+ if self.opticalHabitat~=habitats then
+  local q=RaycastParams.new();q.FilterType=Enum.RaycastFilterType.Include;q.FilterDescendantsInstances={habitats};q.IgnoreWater=true
+  self.opticalRayParams=q;self.opticalHabitat=habitats
+ end
+ return workspace:Raycast(origin,displacement,self.opticalRayParams)
 end
 function A:_projectCaustics(cp,zone)
 	local world=self.worldProvider();local habitats=world and world:FindFirstChild("Habitats")
@@ -300,7 +353,7 @@ function A:_projectCaustics(cp,zone)
 					if right.Magnitude>.01 then
 						right=right.Unit;local back=right:Cross(normal).Unit
 						c.Part.CFrame=CFrame.fromMatrix(hit.Position+normal*.095,right,normal,back)
-						c.Part.Size=Vector3.new(size,.035,size);c.Depth=math.max(0,-hit.Position.Y);c.Valid=true
+						c.Part.Size=Vector3.new(size,.035,size);c.Depth=math.max(0,-hit.Position.Y);c.Valid=true;c.WorldX=hit.Position.X;c.WorldZ=hit.Position.Z
 					end
 				end
 			end
@@ -318,32 +371,53 @@ function A:_rays(cp,zone,region,impact,now)
 	-- actual refracted sun direction. Endpoints respect real local floor.
 	local endY=zone and math.max(zone.FloorY+.3,-54) or -44
 	if ray then ray=Vector3.new(ray.X,ray.Y,ray.Z) end
-	for i,r in ipairs(self.rays) do
-		if visible then
-			local a=i*2.399;local rad=8+(i%3)*8
-			local bottom=Vector3.new(gx+math.cos(a)*rad,endY,gz+math.sin(a)*rad)
-			local distance=(endY-.25)/ray.Y
-			local top=bottom-ray*distance
-			local sway=reduced and 0 or math.sin(now*.27+i)*.54
-			r.A.Position=top+Vector3.new(sway,.02,0);r.B.Position=bottom+Vector3.new(sway*.5,0,.2*sway)
-			r.Beam.Width0=.50+(i%3)*.24;r.Beam.Width1=4.5+(i%3)*1.2;r.Beam.Brightness=.90*transmit+.15
-			local body=math.clamp(.97-.27*transmit,.70,.98)
-			r.Beam.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,.99),NumberSequenceKeypoint.new(.20,body),NumberSequenceKeypoint.new(.66,math.min(.98,body+.14)),NumberSequenceKeypoint.new(1,1)})
-			r.Beam.Enabled=true
-		else r.Beam.Enabled=false end
-	end
+ local habitatWorld=self.worldProvider();local habitats=habitatWorld and habitatWorld:FindFirstChild("Habitats")
+ local grid=tostring(gx)..":"..tostring(gz)..":"..tostring(zone and zone.Id)..":"..tostring(region and region.Id)
+ local refresh=visible and (self.rayGrid~=grid or self.rayHabitat~=habitats or now>=(self.rayNext or 0))
+ if refresh then self.rayGrid=grid;self.rayHabitat=habitats;self.rayNext=now+(self.mobile and .65 or .50)end
+ for i,r in ipairs(self.rays) do
+  if refresh then
+   r.Path=nil
+   local a=i*2.399;local rad=8+(i%3)*8
+   local bottom=Vector3.new(gx+math.cos(a)*rad,endY,gz+math.sin(a)*rad)
+   local distance=(endY-.25)/ray.Y;local top=bottom-ray*distance
+   local topRegion=Config.RegionAt(Vector3.new(top.X,0,top.Z));local endRegion=Config.RegionAt(bottom)
+   if topRegion and endRegion and topRegion.Id==region.Id and endRegion.Id==region.Id then
+    local hit=self:_opticalCast(top,bottom-top,habitats)
+    if hit and typeof(hit.Position)=="Vector3"then
+     distance=math.clamp((hit.Position-top):Dot(ray)-.13,0,distance);bottom=top+ray*distance
+    end
+    if distance>2 then r.Path={Top=top,Bottom=bottom}end
+   end
+  end
+  if visible and r.Path then
+   r.A.Position=r.Path.Top;r.B.Position=r.Path.Bottom
+   local shimmer=reduced and 0 or math.sin(now*.37+i*.67)*.08
+   r.Beam.Width0=.85+(i%3)*.29+shimmer;r.Beam.Width1=5.7+(i%3)*1.3+shimmer
+   r.Beam.Brightness=.80*transmit+.15;r.Beam.LightEmission=.17
+   local body=math.clamp(.985-.37*transmit,.64,.98)
+   r.Beam.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,.99),NumberSequenceKeypoint.new(.20,body),NumberSequenceKeypoint.new(.70,math.min(.985,body+.12)),NumberSequenceKeypoint.new(1,1)})
+   r.Beam.Enabled=true
+  else r.Beam.Enabled=false;if not visible then r.Path=nil end end
+ end
+ if not visible then self.rayGrid=nil end
 	-- Sparse projected caustics, real surface sampled at low rate and flowing
 	-- texture offsets at visual rate. No screen-space overlay.
-	if visible and zone and cp.Y-zone.FloorY<42 and self.causticScan>=.45 then
-		self.causticScan=0;self:_projectCaustics(cp,zone)
-	elseif not visible or not zone then for _,c in ipairs(self.caustics) do c.Valid=false end end
+	if visible and zone and cp.Y-zone.FloorY<42 and (self.causticScan>=.45 or self.causticGrid~=grid) then
+  self.causticScan=0;self.causticGrid=grid;self:_projectCaustics(cp,zone)
+ elseif not visible or not zone or cp.Y-zone.FloorY>=42 then self.causticGrid=nil;for _,c in ipairs(self.caustics)do c.Valid=false end end
 	for _,c in ipairs(self.caustics) do
 		if c.Texture and c.Valid and visible then
 			local transmission=Optics.CausticTransmission(c.Depth,sunElevation or 0,k,intensity)
 			c.Part.Transparency=transmission>.018 and .995 or 1
-			c.Texture.Transparency=math.clamp(.98-transmission*.43,.57,1)
-			c.Texture.OffsetStudsU=now*.24%15;c.Texture.OffsetStudsV=now*.16%15
-			if c.Texture2 then c.Texture2.Transparency=math.clamp(.99-transmission*.24,.72,1);c.Texture2.OffsetStudsU=(-now*.13)%21;c.Texture2.OffsetStudsV=(now*.09)%21 end
+			c.Texture.Color3=rgb(198,244,238)
+   c.Texture.Transparency=math.clamp(.99-.67*transmission^.60,.34,1)
+   local speed=reduced and .06 or .32
+   c.Texture.OffsetStudsU=((c.WorldX or 0)+now*speed)%15;c.Texture.OffsetStudsV=((c.WorldZ or 0)+now*speed*.63)%15
+   if c.Texture2 then
+    c.Texture2.Color3=rgb(177,226,237);c.Texture2.Transparency=math.clamp(.99-.37*transmission^.72,.60,1)
+    c.Texture2.OffsetStudsU=((c.WorldX or 0)-now*speed*.47)%21;c.Texture2.OffsetStudsV=((c.WorldZ or 0)+now*speed*.30)%21
+   end
 		else
 			c.Part.Transparency=1;if c.Texture then c.Texture.Transparency=1 end;if c.Texture2 then c.Texture2.Transparency=1 end
 		end
@@ -352,7 +426,21 @@ end
 
 function A:_waterMotes(cp,region,impact,now)
 	local underwater=region~=nil and cp.Y<0 and cp.Y>=-145
-	local reduced=self.reducedMotion()==true
+ local reduced=self.reducedMotion()==true
+ if underwater and cp.Y< -3 and (self.moteId or self.bubbleId)then
+  if not self.ambientEmitterRoot then self.ambientEmitterRoot=part(self.root,"LocalMicroParticleVolume");self.ambientEmitterRoot.Size=Vector3.new(24,4,24)end
+  self.ambientEmitterRoot.Position=cp-Vector3.yAxis*2
+  if self.moteId and not self.moteEmitter then self.moteEmitter=self:_opticEmitter(self.ambientEmitterRoot,"WaterMicroParticles",self.moteId,"mote")end
+  if self.bubbleId and not self.bubbleEmitter then self.bubbleEmitter=self:_opticEmitter(self.ambientEmitterRoot,"SmallRisingBubbles",self.bubbleId,"bubble")end
+  local used=false;local quiet=reduced and .5 or 1
+  if self.moteId and self.moteEmitter then
+   local e=self.moteEmitter;e.Texture=self.moteId;e.Rate=(self.mobile and 2.1 or 4.4)*quiet;e.Enabled=true;used=true
+  else self:_emitterOff(self.moteEmitter)end
+  if self.bubbleId and self.bubbleEmitter then
+   local e=self.bubbleEmitter;e.Texture=self.bubbleId;e.Rate=(self.mobile and 1.1 or 2.7)*quiet;e.Enabled=true;used=true
+  else self:_emitterOff(self.bubbleEmitter)end
+  if used then for _,p in ipairs(self.bubbles)do p.Transparency=1 end;return end
+ else self:_emitterOff(self.moteEmitter);self:_emitterOff(self.bubbleEmitter)end
 	for i,p in ipairs(self.bubbles) do
 		if underwater then
 			local a=i*2.399;local rr=6+(i%7)*2.3
@@ -366,97 +454,344 @@ function A:_waterMotes(cp,region,impact,now)
 		else p.Transparency=1 end
 	end
 end
-function A:SonarPulse(origin,range,eventId)
-	if typeof(origin)~="Vector3" or not finite(range) or range<10 or range>200 then return false end
-	if eventId and eventId==self.lastSonarId then return false end
-	self:_init();self.lastSonarId=eventId;self.sonar={Origin=origin,Range=range,Born=self.now(),Duration=.83}
-	if self.audio then self.audio:PlayCue("Sonar.Ping",origin,eventId and "Sonar:"..tostring(eventId) or nil,.88) end
-	return true
+local function motionVec(x)
+ return typeof(x)=="Vector3"and finite(x.X)and finite(x.Y)and finite(x.Z)
 end
-function A:_sonarStep(now)
-	local son=self.sonar
-	if not son then for _,p in ipairs(self.sonarParts) do p.Transparency=1 end;return end
-	local t=(now-son.Born)/son.Duration
-	if t>=1 then self.sonar=nil;for _,p in ipairs(self.sonarParts) do p.Transparency=1 end;return end
-	local r=2+(son.Range-2)*t^.84;local n=self.mobile and #self.sonarParts or 20
-	local alpha=.28 + .69*t
-	for i,p in ipairs(self.sonarParts) do
-		local plane=i<=n and 0 or 1;local k=plane==0 and i or i-n;local segments=plane==0 and n or (#self.sonarParts-n)
-		local a=(k-1)*math.pi*2/segments;local b=(k-.16)*math.pi*2/segments
-		local c=son.Origin
-		local A0=plane==0 and c+Vector3.new(math.cos(a)*r,0,math.sin(a)*r) or c+Vector3.new(math.cos(a)*r,math.sin(a)*r,0)
-		local B0=plane==0 and c+Vector3.new(math.cos(b)*r,0,math.sin(b)*r) or c+Vector3.new(math.cos(b)*r,math.sin(b)*r,0)
-		p.CFrame=CFrame.lookAt((A0+B0)*.5,B0);p.Size=Vector3.new(plane==0 and .19 or .12,.045,(B0-A0).Magnitude)
-		p.Color=plane==0 and rgb(127,240,231) or rgb(63,165,190);p.Material=Enum.Material.Neon;p.Transparency=math.clamp(alpha+(plane==1 and .16 or 0),0,1)
-	end
+local function activeMotion(phase)return phase=="Flight"or phase=="Capture"end
+-- Artist-defined Searchlight markers are housing centers. The visible lens
+-- protrusion along the actual forward -Z axis is .3725 GUPPY/.400 KRAKEN and
+-- .2225 MANTA/TORTOISE studs in build_fleet.py. Start just past that lens, not
+-- inside its opaque shell: shadowed headlights otherwise illuminate nothing.
+local LAMP_OFFSETS={["GUPPY-01"]=.40,["MANTA-02"]=.25,["TORTOISE-03"]=.25,["KRAKEN-04"]=.43}
+local function lampModel(root)
+ local m=root and root.Parent
+ if m and m.Parent and root:IsA("BasePart")and root.Name=="SubRoot"and m:IsA("Model")and m:FindFirstChild("SubRoot")==root and m:GetAttribute("TT_V12RigReady")==true then
+  local offset=LAMP_OFFSETS[m:GetAttribute("TT_V12FrameId")]
+  if offset then return m,offset end
+ end
+ return nil,nil
+end
+local function validLampMarker(root,a)
+ return a and a.Parent==root and a:IsA("Attachment")and(a.Name=="Searchlight_L"or a.Name=="Searchlight_R")
+  and motionVec(a.CFrame.Position)and a.CFrame.Position.Z<-.05 and a.CFrame.LookVector:Dot(-Vector3.zAxis)>.85
+end
+local function dropLamp(l)
+ -- A streamed-out author socket can destroy the light before this
+ -- client reconcile. Destruction is idempotent even on that edge.
+ pcall(function()
+  local emitter=l.Parent
+  if emitter and emitter:IsA("Attachment")and emitter.Name=="ClientV12LampEmission"then emitter:Destroy()else l:Destroy()end
+ end)
+end
+local function clearLampMap(list)
+ for _,l in pairs(list or {})do dropLamp(l)end
+end
+function A:_reconcileLampMap(root,prior,remote)
+ prior=prior or {};local nextLights={};local ordered={};local named={}
+ local _,offset=lampModel(root)
+ if offset then
+  -- Two known direct child sockets; no descendant search or fake lamp when
+  -- the real visual has not streamed / passed the import gate.
+  for _,a in ipairs(root:GetChildren())do
+   if validLampMarker(root,a)and not named[a.Name]then
+    named[a.Name]=true
+    local l=prior[a];local emitter=l and l.Parent
+    if not emitter or emitter.Parent~=a then
+     if l then dropLamp(l)end
+     emitter=Instance.new("Attachment");emitter.Name="ClientV12LampEmission";emitter.CFrame=CFrame.new(0,0,-offset);emitter.Parent=a
+     l=Instance.new("SpotLight");l.Name="ClientV12Searchlight";l.Face=Enum.NormalId.Front
+     l.Angle=58;l.Range=0;l.Brightness=0;l.Enabled=false;l.Color=rgb(221,243,238)
+     -- Only the local desktop pair may cast shadows. No dynamic shadow
+     -- cost for observer lamps or low-end mobile.
+     l.Shadows=not(self.mobile or remote);l.Parent=emitter
+    end
+    nextLights[a]=l;ordered[#ordered+1]=l
+   end
+  end
+ end
+ for a,l in pairs(prior)do if nextLights[a]~=l then dropLamp(l)end end
+ return nextLights,ordered
 end
 function A:_checkMarkers(root)
-	local now=self.now()
-	if root==self.lastRoot and now<(self.markerRetryAt or 0) then return end
-	self.markerRetryAt=now+1.1
-	self.lastRoot=root;self.markerCache={}
-	-- Late rig attachments may appear one socket at a time on the same root.
-	-- Reconcile every bounded interval instead of permanently accepting a
-	-- partial rig or destroying stable lights on every scan.
-	local prior=self.searchlightByAttachment or {};local nextLights={};local list={};local named={}
-	if root and root.Parent then
-		for _,x in ipairs(root:GetDescendants()) do
-			if x:IsA("Attachment") and x.Name:match("_BubbleExit$") and #self.markerCache<4 then
-				self.markerCache[#self.markerCache+1]=x
-			elseif x:IsA("Attachment") and (x.Name=="Searchlight_L" or x.Name=="Searchlight_R") and not named[x.Name] then
-				named[x.Name]=true
-				local l=prior[x]
-				if not l or l.Parent~=x then
-					if l then l:Destroy() end
-					l=Instance.new("SpotLight");l.Name="ClientV12Searchlight";l.Angle=48;l.Range=self.mobile and 37 or 52;l.Brightness=0
-					l.Color=rgb(208,240,244);l.Shadows=false;l.Parent=x
-				end
-				nextLights[x]=l;list[#list+1]=l
-			end
-		end
-	end
-	for x,l in pairs(prior)do if nextLights[x]~=l then l:Destroy() end end
-	self.searchlightByAttachment=nextLights;self.searchlights=list
+ local now=self.now()
+ if root==self.lastRoot and now<(self.markerRetryAt or 0)then return end
+ self.markerRetryAt=now+1.1;self.lastRoot=root;self.markerCache={}
+ if root and root.Parent then
+  for _,a in ipairs(root:GetChildren())do
+   if a:IsA("Attachment")and a.Name:match("_BubbleExit$")and #self.markerCache<4 then self.markerCache[#self.markerCache+1]=a end
+  end
+ end
+ self.searchlightByAttachment,self.searchlights=self:_reconcileLampMap(root,self.searchlightByAttachment,false)
 end
-
-function A:_thrusters(dt,now)
-	local state,root=self.vehicleProvider();local drive,surge=0,0
-	if state and root and root.Parent and (state.Phase=="Flight" or state.Phase=="Capture") and root.Position.Y<-.5 then
-		if finite(state.DriveActivity) then drive=math.clamp(state.DriveActivity,0,1) end
-		if finite(state.DriveSurge) then surge=math.clamp(state.DriveSurge,0,1) end
-	end
-	self:_checkMarkers(root)
-	local search=state and root and (state.Phase=="Flight" or state.Phase=="Capture")
-	for _,light in ipairs(self.searchlights) do light.Enabled=search==true;light.Brightness=search and (state.SearchLightBright~=false and 1.30 or .20) or 0 end
-	if self.audio then
-  -- Normal motion stays silent. A single current-stress cue may be presented
-  -- at a genuine accepted strong current; cadence bounds descriptor copies.
-  local active=state and root and root.Parent and (state.Phase=="Flight"or state.Phase=="Capture")
-  if not active then self.lastHullSample=nil
+local function lampAvailable(root,cp,distance)
+ local m=lampModel(root);local p=m and root.CFrame.Position
+ if not p or not motionVec(p)or p.Y>=Config.WaterlineY-.08 or not Config.RegionAt(p)or (p-cp).Magnitude>distance then return nil end
+ return m
+end
+function A:_setLampMap(root,map,on,bright,remote)
+ for a,l in pairs(map or {})do
+  local emit=l.Parent
+  if not emit or emit.Parent~=a then
+   dropLamp(l);map[a]=nil;continue
+  end
+  local enable=false
+  if on and validLampMarker(root,a)and emit and emit.Parent==a then
+   local origin=(root.CFrame*a.CFrame*emit.CFrame).Position
+   enable=origin.Y<Config.WaterlineY-.08 and Config.RegionAt(origin)~=nil
+  end
+  -- A proper directional cone for normal navigation, still a soft low
+  -- beam when the player dims their lamps. These don't query or reveal
+  -- hidden fish, loot, or map data.
+  local b=if not enable then 0 elseif bright then (if remote then 1.50 elseif self.mobile then 2.65 else 3.0)else (if remote then .27 else .40)
+  local range=if bright then (if remote then 42 elseif self.mobile then 52 else 64)else (if remote then 18 elseif self.mobile then 22 else 26)
+  if l.Enabled~=enable then l.Enabled=enable end
+  if l.Brightness~=b then l.Brightness=b end
+  if l.Range~=range then l.Range=range end
+ end
+end
+function A:_clearObserverLamps()
+ local prior=self.observerLamp
+ if prior then clearLampMap(prior.Lights);self.observerLamp=nil end
+end
+function A:_setObserverLampTarget(row)
+ local prior=self.observerLamp
+ if not row or not prior or prior.Root~=row.Root or prior.Id~=row.Id or prior.Generation~=row.Generation then
+  self:_clearObserverLamps()
+  if not row then return end
+  prior={Root=row.Root,Id=row.Id,Generation=row.Generation,Lights={}}
+  self.observerLamp=prior
+ end
+ prior.Lights=self:_reconcileLampMap(prior.Root,prior.Lights,true)
+end
+function A:_headlights(state,root,cp,fresh)
+ local m=lampAvailable(root,cp,self.mobile and 65 or 88)
+ local active=fresh and state and m and activeMotion(state.Phase)
+  and type(state.VehicleId)=="string"and #state.VehicleId>0 and #state.VehicleId<=128
+  and finite(state.Generation)and state.Generation>=1 and state.Generation==math.floor(state.Generation)
+  and state.VehicleId==m:GetAttribute("TT_V12VehicleId")and state.Generation==m:GetAttribute("TT_V12Generation")
+  and type(state.SearchLightBright)=="boolean"
+ self:_setLampMap(root,self.searchlightByAttachment,active,state and state.SearchLightBright==true)
+ local observer=self.observerLamp
+ if observer then
+  local other=lampAvailable(observer.Root,cp,42)
+  local bright=other and other:GetAttribute("TT_V12SearchLightBright")
+  if self.mobile or not other or observer.Root==root or not activeMotion(other:GetAttribute("TT_V12Phase"))
+   or other:GetAttribute("TT_V12VehicleId")~=observer.Id or other:GetAttribute("TT_V12Generation")~=observer.Generation or type(bright)~="boolean"then
+   self:_clearObserverLamps()
+  else self:_setLampMap(observer.Root,observer.Lights,true,bright,true)end
+ end
+end
+local function motionMarker(root,a)
+ -- Native imported marker is rooted at the exact authored exit. Never
+ -- invent a rear socket on missing/streaming geometry.
+ if not root or not a or not a:IsA("Attachment")or a.Parent~=root then return nil end
+ local cf=root.CFrame*a.CFrame
+ if cf.LookVector:Dot(-root.CFrame.LookVector)<.45 then return nil end
+ return cf
+end
+local function hideMotion(e)
+ e.Life=0;e.SourceRoot=nil;e.Part.Transparency=1
+ if e.Billboard then e.Billboard.Enabled=false end
+ if e.Texture then e.Texture.Transparency=1 end
+end
+function A:_syncMotionTextures(now)
+ if now<(self.motionTextureAt or 0)then return end
+ self.motionTextureAt=now+1.3
+ local reg=self.vfxTemplates()
+ self.motionBubbleTexture=actualTexture(reg,"FX_SubBubble_Rim")or actualTexture(reg,"FX_AquaBubble")
+ self.motionWakeTexture=actualTexture(reg,"FX_SubWake_Ripple")
+end
+function A:_drawBubble(e,size,opacity)
+ local p=e.Part;local tex=self.motionBubbleTexture
+ p.Size=Vector3.one*size
+ if tex then
+  if not e.Billboard then
+   local gui=Instance.new("BillboardGui");gui.Name="VerifiedBubbleRim";gui.Adornee=p;gui.AlwaysOnTop=false;gui.MaxDistance=90;gui.Parent=p
+   local img=Instance.new("ImageLabel");img.Name="Rim";img.BackgroundTransparency=1;img.Size=UDim2.fromScale(1,1);img.Parent=gui
+   e.Billboard=gui;e.Image=img
+  end
+  p.Transparency=1;e.Billboard.Enabled=true;e.Billboard.Size=UDim2.fromScale(size*1.45,size*1.45)
+  e.Image.Image=tex;e.Image.ImageColor3=p.Color;e.Image.ImageTransparency=1-math.clamp(opacity,0,1)
+ else
+  if e.Billboard then e.Billboard.Enabled=false end
+  -- Source-free soft, small physical sphere until real atlas is imported.
+  p.Transparency=1-math.clamp(opacity*.68,0,1)
+ end
+end
+function A:_surfacePop(position,direction,now)
+ if not motionVec(position)or not motionVec(direction) or not Config.RegionAt(Vector3.new(position.X,Config.WaterlineY-.09,position.Z)) then return end
+ if #self.surfaceWakes==0 then return end
+ self.surfaceCursor=self.surfaceCursor%#self.surfaceWakes+1
+ local e=self.surfaceWakes[self.surfaceCursor]
+ e.Life=.55;e.Max=e.Life;e.Position=Vector3.new(position.X,Config.WaterlineY+.025,position.Z)
+ local flat=Vector3.new(direction.X,0,direction.Z)
+ e.Direction=if flat.Magnitude>.01 then flat.Unit else Vector3.zAxis
+ e.Part.Color=rgb(202,241,231);e.Part.Material=Enum.Material.SmoothPlastic
+end
+function A:_spawnMotionBubble(root,markers,strength,drive,remote,crash)
+ if not root or not root.Parent or #markers==0 or not finite(strength)or strength<=0 then return false end
+ local total=#self.trails;local localCount=if self.mobile then 8 else 18
+ if total<=localCount then return false end
+ local idx
+ if remote then self.remoteTrailCursor=self.remoteTrailCursor%(total-localCount)+1;idx=localCount+self.remoteTrailCursor
+ else self.trailCursor=self.trailCursor%localCount+1;idx=self.trailCursor end
+ local a=markers[(idx-1)%#markers+1];local cf=motionMarker(root,a)
+ if not cf then return false end
+ local pos=if self.markerPosition then self.markerPosition(a)else cf.Position
+ if not motionVec(pos)or pos.Y>=Config.WaterlineY-.035 or not Config.RegionAt(pos) then return false end
+ local e=self.trails[idx];local reduced=self.reducedMotion()==true
+ local seed=(idx*2.399+math.floor((self.now()%1000)*11)*.71)
+ local side=math.sin(seed)*(.22+.23*strength)
+ local fwd=if crash then .65 else 1.20+3.8*strength+math.clamp(drive,0,1)*.70
+ e.Position=pos+cf.LookVector*.10
+ e.Velocity=cf.LookVector*fwd+cf.RightVector*side+Vector3.new(0,if crash then 1.8 else .55+.65*strength,0)
+ e.Life=if reduced then .60 else .70+.11*(idx%4)+(if crash then .26 else 0)
+ e.Max=e.Life;e.SourceRoot=root;e.Remote=remote==true;e.Crash=crash==true
+ e.BaseSize=(if crash then .205 else .150)+.055*(idx%4)+.088*strength
+ e.Part.Shape=Enum.PartType.Ball;e.Part.Material=Enum.Material.SmoothPlastic
+ e.Part.Color=if crash then rgb(181,230,230)elseif remote then rgb(172,217,214)else rgb(190,237,231)
+ return true
+end
+function A:_sampleObserverMotion(cp,ownRoot,now)
+ -- Carriers are anchored kinematic proxies, so AssemblyLinearVelocity is
+ -- not a truthful observer speed. Measure their public world displacement
+ -- at a bounded cadence, never publish or infer raw steering/throttle.
+ if now<self.observerAt then return end
+ self.observerAt=now+.22
+ local folder=workspace:FindFirstChild("V12Submarines")
+ local prev=self.observerSamples;local nextSamples={};local candidates={};local lamps={};local scanned=0
+ if folder then for _,model in ipairs(folder:GetChildren())do
+  if scanned>=6 then break end
+  if model:IsA("Model")and model:GetAttribute("TT_V12RigReady")==true then
+   scanned+=1
+   local root=model:FindFirstChild("SubRoot");local vid=model:GetAttribute("TT_V12VehicleId");local gen=model:GetAttribute("TT_V12Generation")
+   local phase=model:GetAttribute("TT_V12Phase")
+   if root and root~=ownRoot and root:IsA("BasePart")and root.Parent==model and type(vid)=="string"and #vid>0 and finite(gen)
+    and #vid<=128 and gen>=1 and gen==math.floor(gen) and (activeMotion(phase)or phase=="Crash")then
+    local cf=root.CFrame;local p=cf.Position;local distance=(p-cp).Magnitude
+    if not self.mobile and distance<=42 and activeMotion(phase)and type(model:GetAttribute("TT_V12SearchLightBright"))=="boolean"
+     and lampAvailable(root,cp,42)then
+     lamps[#lamps+1]={Root=root,Id=vid,Generation=gen,Distance=distance}
+    end
+    if p.Y<-.35 and distance<=(if self.mobile then 36 else 62)then
+     local oldSample=prev[model];local row={Root=root,Pos=p,At=now,Id=vid,Generation=gen,Phase=phase,Distance=distance}
+     nextSamples[model]=row
+     if oldSample and oldSample.Root==root and oldSample.Id==vid and oldSample.Generation==gen then
+      local delta=now-oldSample.At
+      if delta>.10 and delta<.65 then
+       local vel=(p-oldSample.Pos)/delta
+       if motionVec(vel)and vel.Magnitude<=58 then
+        local forward=math.max(0,vel:Dot(cf.LookVector))
+        row.Crash=phase=="Crash"and model:GetAttribute("TT_V12Hull")==0 and (activeMotion(oldSample.Phase)or oldSample.Crash==true)
+        row.Strength=if row.Crash and vel.Y<-.8 then .42 elseif activeMotion(phase)and activeMotion(oldSample.Phase)then math.clamp((forward-2.0)/22,0,.60)else 0
+        if row.Strength>.05 then
+         row.Markers={}
+         for _,a in ipairs(root:GetChildren())do if a:IsA("Attachment")and a.Name:match("_BubbleExit$")and #row.Markers<4 and motionMarker(root,a)then row.Markers[#row.Markers+1]=a end end
+         table.sort(row.Markers,function(a,b)return a.Name<b.Name end)
+         if #row.Markers>0 then candidates[#candidates+1]=row end
+        end
+       end
+      end
+     end
+    end
+   end
+  end
+ end end
+ table.sort(candidates,function(a,b)return a.Distance<b.Distance end)
+ self.observerSamples=nextSamples;self.observerActive={}
+ for i=1,math.min(self.mobile and 1 or 2,#candidates)do self.observerActive[i]=candidates[i]end
+ table.sort(lamps,function(a,b)return a.Distance<b.Distance end)
+ self:_setObserverLampTarget(lamps[1])
+end
+function A:_motionStep(dt,cp,now)
+ for _,e in ipairs(self.trails)do
+  if e.Life>0 and e.SourceRoot and e.SourceRoot.Parent then
+   local previous=e.Position
+   e.Life=math.max(0,e.Life-dt)
+   e.Velocity=e.Velocity*math.exp(-dt*1.6)+Vector3.new(0,(if e.Crash then 1.65 else .85)*dt,0)
+   e.Position+=e.Velocity*dt
+   local ratio=math.clamp(1-e.Life/e.Max,0,1)
+   if previous.Y<Config.WaterlineY-.03 and e.Position.Y>=Config.WaterlineY-.03 then
+    self:_surfacePop(e.Position,e.Velocity,now);hideMotion(e)
+   elseif e.Life<=0 or e.Position.Y>=Config.WaterlineY-.03 or (e.Position-cp).Magnitude>(if self.mobile then 53 else 85)then hideMotion(e)
+   else
+    e.Part.Position=e.Position
+    local fade=math.min(1,ratio/.12)*math.max(0,1-ratio)^.67
+    self:_drawBubble(e,e.BaseSize*(.82+.53*ratio),fade*(if e.Remote then .80 else .96))
+   end
+  else hideMotion(e) end
+ end
+ for _,e in ipairs(self.surfaceWakes)do
+  if e.Life>0 then
+   e.Life=math.max(0,e.Life-dt);local u=math.clamp(1-e.Life/e.Max,0,1)
+   if e.Life<=0 or (e.Position-cp).Magnitude>72 then hideMotion(e)else
+    local p=e.Part;local length=.28+1.18*u;local width=.20+.48*u
+    p.Size=Vector3.new(width,.025,length);p.CFrame=CFrame.lookAt(e.Position,e.Position+e.Direction)
+    if self.motionWakeTexture then
+     if not e.Texture then local t=Instance.new("Texture");t.Name="VerifiedSurfaceRipple";t.Face=Enum.NormalId.Top;t.Parent=p;e.Texture=t end
+     p.Transparency=1;e.Texture.Texture=self.motionWakeTexture;e.Texture.StudsPerTileU=width;e.Texture.StudsPerTileV=length;e.Texture.Transparency=.44+.56*u
+    else
+     if e.Texture then e.Texture.Transparency=1 end
+     p.Transparency=.71+.29*u
+    end
+   end
+  else hideMotion(e)end
+ end
+end
+function A:_clearMotionEffects()
+ self:_setLampMap(nil,self.searchlightByAttachment,false,false);self:_clearObserverLamps()
+ for _,pool in ipairs({self.trails,self.surfaceWakes,self.bursts})do for _,e in ipairs(pool)do hideMotion(e)end end
+ self.observerActive={};self.observerSamples={};self.observerAt=0;self.spawnRate=0;self.observerCarry=0;self.crashCarry=0;self.crash=nil;self.localMotionState=nil;self.localMotionAt=nil
+end
+function A:_thrusters(dt,now,cp)
+ local state,root=self.vehicleProvider();local drive,surge,forward=0,0,0
+ if state~=self.localMotionState then self.localMotionState=state;self.localMotionAt=now end
+ local fresh=self.localMotionAt~=nil and now-self.localMotionAt<=.62
+ local active=fresh and state and root and root.Parent and activeMotion(state.Phase)and root.CFrame.Position.Y<-.35
+ if active and motionVec(state.Velocity)then
+  if finite(state.DriveActivity)then drive=math.clamp(state.DriveActivity,0,1)end
+  if finite(state.DriveSurge)then surge=math.clamp(state.DriveSurge,0,1)end
+  forward=math.max(0,state.Velocity:Dot(root.CFrame.LookVector))
+ end
+ self:_checkMarkers(root)
+ if self.audio then
+  -- Normal motion stays silent. Preserve genuine accepted current cue.
+  local acousticActive=state and root and root.Parent and activeMotion(state.Phase)
+  if not acousticActive then self.lastHullSample=nil
   elseif not self.lastHullSample or now-self.lastHullSample>=.1 then
    self.lastHullSample=now;self.audio:OnCurrentStress(state,self.hullEventProvider())
   end
  end
-	if root and #self.markerCache>0 and surge>.10 then
-		self.spawnRate+=dt*(self.mobile and 6 or 13)*surge
-		while self.spawnRate>=1 do
-			self.spawnRate-=1;self.trailCursor=(self.trailCursor%#self.trails)+1
-			local e=self.trails[self.trailCursor];local marker=self.markerCache[(self.trailCursor-1)%#self.markerCache+1]
-			if marker.Parent then
-				e.Life=.78+.14*(self.trailCursor%4);e.Max=e.Life;e.Position=self.markerPosition and self.markerPosition(marker) or marker.WorldPosition
-				e.Velocity=-root.CFrame.LookVector*(2.1+drive*3.3)+Vector3.new(0,.45+.11*(self.trailCursor%3),0)
-				e.Part.Color=rgb(170,234,232);e.Part.Size=Vector3.one*.19
-			end
-		end
-	end
-	self.drive=drive
-	for _,e in ipairs(self.trails) do
-		if e.Life>0 then
-			e.Life=math.max(0,e.Life-dt);e.Position+=e.Velocity*dt;e.Part.Position=e.Position
-			local ratio=1-e.Life/e.Max;e.Part.Size=Vector3.one*(.12+ratio*.18)
-			e.Part.Transparency=.43+ratio*.53
-		else e.Part.Transparency=1 end
-	end
+ self:_syncMotionTextures(now)
+ local reduced=self.reducedMotion()==true
+ local strength=math.clamp((forward-1.0)/12,0,1)*surge
+ if active and surge>.09 and strength>.035 and #self.markerCache>0 and (root.CFrame.Position-cp).Magnitude<=65 then
+  self.spawnRate=math.min(2,self.spawnRate+dt*(self.mobile and 10.5 or 19.5)*(if reduced then .50 else 1)*strength)
+  while self.spawnRate>=1 do self.spawnRate-=1;self:_spawnMotionBubble(root,self.markerCache,strength,drive,false,false)end
+ else self.spawnRate=0 end
+ -- A fresh actual crash uses existing root/marker coordinates as it sinks.
+ local cr=self.crash
+ if cr and state and root==cr.Root and state.Phase=="Crash"and state.Hull==0 and finite(state.CrashEndsAt)and now<state.CrashEndsAt and now<cr.Until and root.Parent then
+  self.crashCarry=math.min(2,self.crashCarry+dt*(self.mobile and 5 or 9)*(if reduced then .45 else 1))
+  while self.crashCarry>=1 do self.crashCarry-=1;self:_spawnMotionBubble(root,self.markerCache,.72,0,false,true)end
+ else self.crash=nil;self.crashCarry=0 end
+ self:_sampleObserverMotion(cp,root,now)
+ self:_headlights(state,root,cp,fresh)
+ local remote=self.observerActive
+ if #remote>0 then
+  local r=remote[(self.remoteTrailCursor%#remote)+1]
+  self.observerCarry=math.min(1.5,self.observerCarry+dt*(self.mobile and 3.6 or 6.7)*(if reduced then .45 else 1)*math.max(.25,r.Strength))
+  if self.observerCarry>=1 then
+   self.observerCarry-=1
+   local m=r.Root.Parent
+   if m and m:GetAttribute("TT_V12VehicleId")==r.Id and m:GetAttribute("TT_V12Generation")==r.Generation and m:GetAttribute("TT_V12Phase")==r.Phase
+    and (r.Root.CFrame.Position-r.Pos).Magnitude<=2+58*math.max(0,now-r.At) then
+    self:_spawnMotionBubble(r.Root,r.Markers,r.Strength,0,true,r.Crash)
+   end
+  end
+ else self.observerCarry=0 end
+ self.drive=drive
+ self:_motionStep(dt,cp,now)
 end
 function A:_getPivot(m) if self.modelPivot then return self.modelPivot.Get(m) end;return m:GetPivot() end
 function A:_setPivot(m,cf) if self.modelPivot then self.modelPivot.Set(m,cf) else m:PivotTo(cf) end end
@@ -496,42 +831,95 @@ function A:_ambientMotion(now)
 		self:_setPivot(m,cf*CFrame.new(0,bob,0)*CFrame.Angles(reduced and 0 or .024*math.sin(now*1.2+phase),0,0))
 	else self.buoys[m]=nil end end
 end
-function A:Burst(kind,position)
-	if typeof(position)~="Vector3" then return end
-	self:_init()
-	local count=kind=="Crash" and (self.mobile and 9 or 16) or (kind=="RoomUnlock" and (self.mobile and 7 or 13) or (self.mobile and 4 or 7))
-	local color=kind=="RoomUnlock" and rgb(250,213,129) or (kind=="Crash" and rgb(116,207,222) or rgb(147,235,224))
-	for i=1,count do
-		self.burstCursor=(self.burstCursor%#self.bursts)+1
-		local e=self.bursts[self.burstCursor];local a=i*math.pi*2/count
-		local spread=kind=="Crash" and 5.4 or (kind=="RoomUnlock" and 3.4 or 1.2)
-		e.Position=position+Vector3.new(math.cos(a)*(kind=="Crash" and 1.2 or .5),kind=="Crash" and -.25 or 1.0,math.sin(a)*(kind=="Crash" and 1.2 or .5));e.Velocity=Vector3.new(math.cos(a)*spread,1.1+math.sin(a*2)*.4,math.sin(a)*spread)
-		e.Life=(kind=="Crash" and 1.12 or .55)+(i%3)*.12;e.Max=e.Life;e.Part.Color=color;e.Part.Material=Enum.Material.Neon;e.Part.Size=Vector3.one*.13
-	end
+function A:Burst(kind,position,crashRoot)
+ if not motionVec(position)then return end
+ self:_init()
+ local exits={};local statusMarker=nil
+ if kind=="Crash"and crashRoot and crashRoot.Parent then
+  for _,a in ipairs(crashRoot:GetChildren())do
+   if a:IsA("Attachment")and a.Name:match("_BubbleExit$")and motionMarker(crashRoot,a)and #exits<4 then exits[#exits+1]=a
+   elseif a:IsA("Attachment")and a.Name=="HullStatus"then statusMarker=crashRoot.CFrame*a.CFrame end
+  end
+  table.sort(exits,function(a,b)return a.Name<b.Name end)
+ end
+ local reduced=self.reducedMotion()==true
+ local count=kind=="Crash"and (if reduced then (self.mobile and 4 or 6)else (self.mobile and 9 or 16))or (kind=="RoomUnlock"and (self.mobile and 7 or 13)or (self.mobile and 4 or 7))
+ local color=kind=="RoomUnlock"and rgb(250,213,129)or (kind=="Crash"and rgb(174,231,230)or rgb(147,235,224))
+ for i=1,count do
+  self.burstCursor=self.burstCursor%#self.bursts+1
+  local e=self.bursts[self.burstCursor];local a=i*2.399;local crash=kind=="Crash"
+  if e.Billboard then e.Billboard.Enabled=false end
+  e.Kind=if crash then (if not reduced and i%4==0 then "CrashSpark"else "CrashBubble")else kind
+  local spark=e.Kind=="CrashSpark";local spread=if crash then .65+(i%4)*.32 else (if kind=="RoomUnlock"then 3.4 else 1.2)
+  local at=nil
+  if crash then
+   if spark and statusMarker then at=statusMarker
+   elseif #exits>0 then at=motionMarker(crashRoot,exits[(i-1)%#exits+1])
+   elseif statusMarker then at=statusMarker end
+  end
+  if at then
+   -- System-stress flecks near the real status light; displaced bubbles
+   -- at actual thruster vents. This is not a directional collision cue.
+   e.Position=at.Position+Vector3.new(math.cos(a)*.16,.12+(i%3)*.07,math.sin(a)*.16)
+   e.Velocity=Vector3.new(math.cos(a)*spread,if spark then .75 else 1.4+(i%4)*.42,math.sin(a)*spread)
+   if not spark then e.Position+=at.LookVector*.10;e.Velocity+=at.LookVector*.45 end
+  else
+   -- Accepted server origin still makes a modest displacement if the
+   -- model has not streamed yet; no fictitious attachment location.
+   e.Position=position+Vector3.new(math.cos(a)*(if crash then .65 else .5),if crash then -.20+(i%3)*.15 else 1.0,math.sin(a)*(if crash then .65 else .5))
+   e.Velocity=Vector3.new(math.cos(a)*spread,if crash then (if spark then .65 else 1.4+(i%4)*.42)else 1.1+math.sin(a*2)*.4,math.sin(a)*spread)
+  end
+  e.Life=if crash then (if spark then .30+.06*(i%3)else .88+(i%5)*.13)else .55+(i%3)*.12
+  e.Max=e.Life;e.BaseSize=(if crash then .16 else .09)+(i%4)*.055;e.Part.Shape=if spark then Enum.PartType.Block else Enum.PartType.Ball
+  e.Part.Color=if spark then rgb(248,186,92)else color;e.Part.Material=if crash and not spark then Enum.Material.SmoothPlastic else Enum.Material.Neon
+ end
 end
 function A:CrashBurst(position,id)
-	if typeof(position)~="Vector3" or type(id)~="string" or id==self.lastCrashId then return false end
-	self.lastCrashId=id
-	-- Non-lethal visual displacement from a real server crash only; no
-	-- invented collision, full-screen flash, fake damage or extra control.
-	self:Burst("Crash",position)
-	return true
+ if not motionVec(position)or type(id)~="string"or #id<1 or #id>160 or id==self.lastCrashId then return false end
+ self.lastCrashId=id
+ -- Called only by the fresh accepted server crash receipt. Audio plays
+ -- independently; no invented collision or additional camera shake.
+ local state,root=self.vehicleProvider();local now=self.now();local actualRoot=nil
+ if state and root and root.Parent and state.Phase=="Crash"and state.Hull==0 and finite(state.CrashEndsAt)and now<state.CrashEndsAt and (root.CFrame.Position-position).Magnitude<5.5 then
+  self.crash={Root=root,Until=math.min(state.CrashEndsAt,now+1.7)};actualRoot=root
+ end
+ self:Burst("Crash",position,actualRoot)
+ return true
 end
-
 function A:_burstStep(dt)
-	for _,e in ipairs(self.bursts) do
-		if e.Life>0 then
-			e.Life=math.max(0,e.Life-dt);e.Position+=e.Velocity*dt;e.Part.Position=e.Position
-			local f=1-e.Life/e.Max;e.Part.Size=Vector3.one*(.10+.10*math.sin(f*math.pi));e.Part.Transparency=.30+.68*f
-		else e.Part.Transparency=1 end
-	end
+ for _,e in ipairs(self.bursts)do
+  if e.Life>0 then
+   e.Life=math.max(0,e.Life-dt);local f=math.clamp(1-e.Life/e.Max,0,1)
+   if e.Kind=="CrashBubble"then
+    e.Velocity=e.Velocity*math.exp(-dt*1.10)+Vector3.new(0,1.3*dt,0);e.Position+=e.Velocity*dt
+    if e.Position.Y>=Config.WaterlineY-.035 then self:_surfacePop(e.Position,e.Velocity,self.now());hideMotion(e)
+    else e.Part.Position=e.Position;self:_drawBubble(e,e.BaseSize*(1+.7*f),math.max(0,1-f)^.70*.90)end
+   elseif e.Kind=="CrashSpark"then
+    e.Position+=e.Velocity*dt
+    if e.Velocity.Magnitude>.01 then e.Part.CFrame=CFrame.lookAt(e.Position,e.Position+e.Velocity)end
+    e.Part.Size=Vector3.new(.045,.045,.18+.32*(1-f));e.Part.Transparency=.31+.69*f
+   else
+    e.Position+=e.Velocity*dt;e.Part.Position=e.Position;e.Part.Size=Vector3.one*(.10+.10*math.sin(f*math.pi));e.Part.Transparency=.30+.68*f
+   end
+  else hideMotion(e)end
+ end
+end
+function A:_hideOptics()
+ for _,r in ipairs(self.rays)do r.Beam.Enabled=false;r.Path=nil end;self.rayGrid=nil
+ for _,c in ipairs(self.caustics)do c.Valid=false;c.Part.Transparency=1;if c.Texture then c.Texture.Transparency=1 end;if c.Texture2 then c.Texture2.Transparency=1 end end;self.causticGrid=nil
+ for _,p in ipairs(self.bubbles)do p.Transparency=1 end
+ if self.moteEmitter then self:_emitterOff(self.moteEmitter)end
+ if self.bubbleEmitter then self:_emitterOff(self.bubbleEmitter)end
+ if self.rainEmitter then self:_emitterOff(self.rainEmitter)end
 end
 function A:_syncOpticsTextures()
 	local reg=self.vfxTemplates();local rayId=actualTexture(reg,"FX_GodRay_Gradient");local causticId=actualTexture(reg,"FX_CausticPattern")
+ local fineId=actualTexture(reg,"FX_CausticFine")or causticId
+ self.moteId=actualTexture(reg,"FX_WaterMote");self.bubbleId=actualTexture(reg,"FX_AquaBubble");self.rainId=actualTexture(reg,"FX_RainStreak")
 	for _,r in ipairs(self.rays)do
 		if r.Beam.Texture~=(rayId or "")then
 			r.Beam.Texture=rayId or ""
-			if rayId then r.Beam.TextureLength=14;r.Beam.TextureSpeed=.08 end
+			if rayId then r.Beam.TextureMode=Enum.TextureMode.Stretch;r.Beam.TextureLength=1;r.Beam.TextureSpeed=0 end
 		end
 	end
 	for _,c in ipairs(self.caustics)do
@@ -551,7 +939,7 @@ function A:_syncOpticsTextures()
 				if not c.Texture2 then
 					c.Texture2=c.Texture:Clone();c.Texture2.Name="CausticCounterflow";c.Texture2.StudsPerTileU=21;c.Texture2.StudsPerTileV=21;c.Texture2.Parent=c.Part
 				end
-				if c.Texture2.Texture~=causticId then c.Texture2.Texture=causticId end
+				if c.Texture2.Texture~=fineId then c.Texture2.Texture=fineId end
 			end
 		end
 	end
@@ -559,12 +947,12 @@ end
 function A:Update(dt)
 	if not self.running then return end
 	dt=math.clamp(tonumber(dt) or 0,0,.15);self.acc+=dt;self.slow+=dt;self.causticScan+=dt
-	local camera=self.cameraProvider();if not camera then self:_restoreStormSky();for _,p in ipairs(self.rain)do p.Transparency=1 end;if self.audio then self:_resetRegionCue();self.audio:SetEvent(nil,0) end;self.lastHullSample=nil;return end
+	local camera=self.cameraProvider();if not camera then self:_hideOptics();self:_clearMotionEffects();self:_restoreStormSky();for _,p in ipairs(self.rain)do p.Transparency=1 end;if self.audio then self:_resetRegionCue();self.audio:SetEvent(nil,0) end;self.lastHullSample=nil;return end
 	self:_init();local cp=camera.CFrame.Position;local key,zone,region=styleAt(cp);local impact=self.eventProvider();local now=self.now()
 	local surfaceStorm=if cp.Y>.25 and key~="Aquarium"then math.clamp(tonumber(impact and impact.SurfaceStorm)or 0,0,1)else 0
 	self:_grade(key,impact,dt,surfaceStorm,cp,now);self:_surfaceSky(surfaceStorm)
-	if surfaceStorm<=.16 then for _,p in ipairs(self.rain)do p.Transparency=1 end end
-	self:_thrusters(dt,now);self:_burstStep(dt);self:_sonarStep(now)
+	if surfaceStorm<=.16 then self:_emitterOff(self.rainEmitter);for _,p in ipairs(self.rain)do p.Transparency=1 end end
+	self:_thrusters(dt,now,cp);self:_burstStep(dt)
 	if self.slow>=1.3 then
 		self.slow=0;self:_refreshPlants(cp)
 		self:_syncOpticsTextures()
@@ -579,7 +967,7 @@ function A:Stop()
 	self.running=false;if self.connection then self.connection:Disconnect();self.connection=nil end
 	for art,e in pairs(self.plants) do if art.Parent then self:_setPivot(art,e.Rest) end end;self.plants={}
 	for m,cf in pairs(self.buoys) do if m.Parent then self:_setPivot(m,cf) end end;self.buoys={}
-	for _,l in ipairs(self.searchlights) do l:Destroy() end;self.searchlights={};self.searchlightByAttachment={};self.markerCache={};self.lastRoot=nil;self.markerRetryAt=0
+	clearLampMap(self.searchlightByAttachment);self:_clearObserverLamps();self.searchlights={};self.searchlightByAttachment={};self.markerCache={};self.lastRoot=nil;self.markerRetryAt=0
 	self:_restoreStormSky()
 	if self.grade then self.grade:Destroy();self.grade=nil end
 	if self.lighting and self.saved then
@@ -588,8 +976,9 @@ function A:Stop()
 	end
 	if self.audio then self:_resetRegionCue();self.audio:SetEvent(nil,0) end;self.lastHullSample=nil
 	if self.root then self.root:Destroy();self.root=nil end
-	self.rays={};self.caustics={};self.bubbles={};self.trails={};self.bursts={};self.sonarParts={};self.rain={};self.sonar=nil
-	self.motionWorld=nil;self.causticHabitat=nil;self.causticRayParams=nil;self.lastSonarId=nil;self.lastCrashId=nil
-	self.slow=1.5;self.causticScan=1;self.acc=.05;self.spawnRate=0;self.drive=0
+	self.rays={};self.caustics={};self.bubbles={};self.trails={};self.surfaceWakes={};self.bursts={};self.rain={}
+	self.opticalHabitat=nil;self.opticalRayParams=nil;self.rayGrid=nil;self.rayHabitat=nil;self.causticGrid=nil;self.ambientEmitterRoot=nil;self.moteEmitter=nil;self.bubbleEmitter=nil;self.rainEmitter=nil;self.rainEmitterRoot=nil;self.moteId=nil;self.bubbleId=nil;self.rainId=nil
+	self.motionWorld=nil;self.causticHabitat=nil;self.causticRayParams=nil;self.lastCrashId=nil
+	self.slow=1.5;self.causticScan=1;self.acc=.05;self.spawnRate=0;self.drive=0;self.observerSamples={};self.observerActive={};self.observerAt=0;self.observerCarry=0;self.crashCarry=0;self.crash=nil;self.motionTextureAt=0;self.motionBubbleTexture=nil;self.motionWakeTexture=nil;self.localMotionState=nil;self.localMotionAt=nil
 end
 return A

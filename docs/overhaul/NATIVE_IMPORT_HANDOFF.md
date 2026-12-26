@@ -5,6 +5,15 @@ branch's provisional art contracts and the user's approved title sources are
 separate from the full local authoring workspace. No new Roblox asset ID is
 invented and no upload/publish is implied.
 
+The selected source branch now carries the actual approved local 78 cue
+audio bank and one exploration theme, 19 original VFX PNGs, six previously
+authored water-effect geometry files (including LOD1), and eight
+material-only revised seabed GLBs. All remain unregistered source files.
+Remaining complete fleet, world, title hero and creature art belongs to the
+separate authorized full-art workspace; source and raw-file checks do not
+prove actual Studio import, runtime permissions or native rendering.
+
+
 ## Safe private setup
 - A new **private experience/universe** (not another place of the original
   Ocean universe), local backup, exact Studio ID and verified Edit PlaceId
@@ -37,7 +46,7 @@ ReplicatedStorage
     Creatures/ (seven species × near/LOD1/LOD2 = 21)
     World/ (54 required models + authored LOD1 and optional props)
     Audio/ (verified actual Sound objects)
-    VFX/ (verified actual textures)
+    VFX/ (19 selected local PNG sources; actual verified runtime texture templates)
     VisitorOutfits/ (optional verified garments)
     VisitorAvatars/ (native runtime R15 templates)
 ```
@@ -95,3 +104,22 @@ Official references: [Importer](https://create.roblox.com/docs/studio/importer),
 [Data stores](https://create.roblox.com/docs/cloud-services/data-stores),
 [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler),
 [Test hardware](https://create.roblox.com/docs/performance-optimization/test-on-hardware).
+
+## Selected visual media and NPC readiness
+
+- [Combined VFX registry](VFX_IMPORT_REGISTRY.json) defines exact case-sensitive
+  texture template keys and original raw hashes. The six `FX_WaterCrest_A`,
+  `FX_WaterSwirl_A`, `FX_WaterSplash_A` and LOD1 geometry files belong in
+  `Templates.World`, not `Templates.VFX`.
+- [Seabed material refit](SEABED_MATERIAL_REFIT.md) specifies the eight
+  current floor import paths, unchanged geometric contracts and exact raw
+  derivative hashes. Do not reimport the old green/violet source floors.
+- [Merchant runtime](MERCHANT_RUNTIME_HANDOFF.md) requires five exact
+  merchant categories and all ten actual genuine R15 avatars before
+  strict purchases. QA marker-only is not native model readiness.
+- Verify every craft's actual `Searchlight_L`/`Searchlight_R` direct root
+  marker and useful forward cone in native low-light gameplay. The actual
+  accepted lamp mode alone is public; no new input or physics authority.
+- The existing private guard still refuses the original Ocean identity.
+  Actual asset registration/permissions, GPU/mobile profile and native
+  six-player end-to-end interaction remain later private Studio checks.

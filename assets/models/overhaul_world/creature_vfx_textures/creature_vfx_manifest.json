@@ -1,0 +1,157 @@
+{
+  "Version": "1.2",
+  "Authoring": "Original deterministic analytic shapes and turbulence; no third-party images, model assets or copied effects.",
+  "Publication": "Local source PNG only; no Roblox IDs assigned; verified approved templates required before native use.",
+  "Rights": "Original project-authored asset source, not a declaration that the project is public domain.",
+  "Files": {
+    "FX_CreatureWarningRipple_4x4": {
+      "File": "FX_CreatureWarningRipple_4x4.png",
+      "SHA256": "dd8c8e2cd4369150b5830de7d8efcc19e657701c51ca1480246d6658169fbb66",
+      "Size": [
+        512,
+        512
+      ],
+      "Mode": "RGBA",
+      "Bytes": 150913,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CreatureWarningRipple_4x4",
+      "Role": "Decorative water shock-ring inside/around existing trusted telegraph; never replace exact danger boundary.",
+      "Grid": [
+        4,
+        4
+      ],
+      "FrameCount": 16,
+      "CellPx": 128,
+      "GutterPx": 7,
+      "ColorSpace": "Straight alpha RGBA / neutral RGB mask",
+      "DecodedRGBABytes": 1048576
+    },
+    "FX_CreatureWarningRipple_Static": {
+      "File": "FX_CreatureWarningRipple_Static.png",
+      "SHA256": "6ac7c8582365e34276d73ffa878b591fc5e242b96d2c11f5ef63d367b7e470b8",
+      "Size": [
+        128,
+        128
+      ],
+      "Mode": "RGBA",
+      "Bytes": 11541,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CreatureWarningRipple_Static",
+      "Role": "Decorative water shock-ring inside/around existing trusted telegraph; never replace exact danger boundary.",
+      "Grid": [
+        1,
+        1
+      ],
+      "FrameCount": 1,
+      "CellPx": 128,
+      "GutterPx": 7,
+      "ColorSpace": "Straight alpha RGBA / neutral RGB mask",
+      "DecodedRGBABytes": 65536,
+      "StaticFrom": {
+        "Atlas": "FX_CreatureWarningRipple_4x4",
+        "Frame": 7
+      }
+    },
+    "FX_CreatureSiltWake_4x4": {
+      "File": "FX_CreatureSiltWake_4x4.png",
+      "SHA256": "5dad6b3c4a71dda9082a7aaafcd29a1b8d3751fdc4ef8a8dd499c9f84036329f",
+      "Size": [
+        512,
+        512
+      ],
+      "Mode": "RGBA",
+      "Bytes": 156310,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CreatureSiltWake_4x4",
+      "Role": "Translucent underwater silt for accepted MudBurst/escape reaction; not a new attack, damage or visibility authority.",
+      "Grid": [
+        4,
+        4
+      ],
+      "FrameCount": 16,
+      "CellPx": 128,
+      "GutterPx": 7,
+      "ColorSpace": "Straight alpha RGBA / neutral RGB mask",
+      "DecodedRGBABytes": 1048576
+    },
+    "FX_CreatureSiltWake_Static": {
+      "File": "FX_CreatureSiltWake_Static.png",
+      "SHA256": "9303f69bcf3263e82489a52325f7cd80589f28266c441b276f42c63d25f77eb5",
+      "Size": [
+        128,
+        128
+      ],
+      "Mode": "RGBA",
+      "Bytes": 12870,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CreatureSiltWake_Static",
+      "Role": "Translucent underwater silt for accepted MudBurst/escape reaction; not a new attack, damage or visibility authority.",
+      "Grid": [
+        1,
+        1
+      ],
+      "FrameCount": 1,
+      "CellPx": 128,
+      "GutterPx": 7,
+      "ColorSpace": "Straight alpha RGBA / neutral RGB mask",
+      "DecodedRGBABytes": 65536,
+      "StaticFrom": {
+        "Atlas": "FX_CreatureSiltWake_4x4",
+        "Frame": 7
+      }
+    },
+    "FX_CaptureSecuredGlint_4x4": {
+      "File": "FX_CaptureSecuredGlint_4x4.png",
+      "SHA256": "4da413ab103f34c50fa98abb3c67ad047e5c6852a3220a293635e0dd93f65bcf",
+      "Size": [
+        512,
+        512
+      ],
+      "Mode": "RGBA",
+      "Bytes": 163010,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CaptureSecuredGlint_4x4",
+      "Role": "Brief pearl sparkle only after actually persisted owner specimen receipt; no claimed-phase reward confetti.",
+      "Grid": [
+        4,
+        4
+      ],
+      "FrameCount": 16,
+      "CellPx": 128,
+      "GutterPx": 7,
+      "ColorSpace": "Straight alpha RGBA / neutral RGB mask",
+      "DecodedRGBABytes": 1048576
+    },
+    "FX_CaptureSecuredGlint_Static": {
+      "File": "FX_CaptureSecuredGlint_Static.png",
+      "SHA256": "c0ab6adbff6e68e2d87fa07c25cfa81827601ac88f29e3cb584687ccbb6d914a",
+      "Size": [
+        128,
+        128
+      ],
+      "Mode": "RGBA",
+      "Bytes": 12475,
+      "RobloxAssetId": null,
+      "TemplatePath": "TempestTide.V12.Templates.VFX.FX_CaptureSecuredGlint_Static",
+      "Role": "Brief pearl sparkle only after actually persisted owner specimen receipt; no claimed-phase reward confetti.",
+      "Grid": [
+        1,
+        1
+      ],
+      "FrameCount": 1,
+      "CellPx": 128,
+      "GutterPx": 7,
+      "ColorSpace": "Straight alpha RGBA / neutral RGB mask",
+      "DecodedRGBABytes": 65536,
+      "StaticFrom": {
+        "Atlas": "FX_CaptureSecuredGlint_4x4",
+        "Frame": 6
+      }
+    }
+  },
+  "Preview": {
+    "File": "CreatureVFX_Contact.png",
+    "SHA256": "c1680735cef0bc2310c9099f5171ccefa5e09cee31e1ac07a9e2310afb4a895b"
+  },
+  "TotalDecodedRGBABytes": 3342336
+}

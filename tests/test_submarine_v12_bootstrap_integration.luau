@@ -15,6 +15,8 @@ local Rig=require("../src/submarine/SubmarineVisualRig")
 local Cosmetic=require("../src/submarine/SubmarineCosmeticGear")
 local Store=require("../src/aquarium/ProfileStore")
 local Aquarium=require("../src/aquarium/AquariumService")
+local MerchantCatalog=require("../src/aquarium/MerchantCatalog")
+local MerchantAccess=require("../src/aquarium/MerchantAccessService")
 local Migration=require("../src/aquarium/LegacyMigration")
 local Research=require("../src/aquarium/ResearchProgressionService")
 local Environment=require("../src/aquarium/EnvironmentalEventService")
@@ -74,7 +76,8 @@ local function fixture(qa,acceptedCount,withTemplates)
  local workspace=tree("Workspace");workspace:SetAttribute("TT_GameplayExperience","SubmarineV12")
  workspace:SetAttribute("TT_SubmarineQA",qa==true);workspace:SetAttribute("VoyageRuntimeMode",if acceptedCount>0 then "Game"else "Menu")
  function workspace:GetServerTimeNow()return t end
- function workspace:Raycast()return nil end
+ local merchantObstructed=false
+ function workspace:Raycast()return if merchantObstructed then {Distance=1,Instance=actualWorld}else nil end
  function workspace:Blockcast()return nil end
  function workspace:GetPartBoundsInBox()return {}end
  local rs,sss=tree("ReplicatedStorage"),tree("ServerScriptService")
@@ -161,12 +164,12 @@ local function fixture(qa,acceptedCount,withTemplates)
   function a:PlaceAvatar(uid,plotId)local p=opts.PlayerForUid(uid);if not p then return false end;p.AvatarRoot.Position=actualWorld.PlotSpawns:FindFirstChild(plotId).Position;return true end
   return a
  end}
- add(rs,"AquariumShared",{AquariumCatalog=AqCatalog})
+ add(rs,"AquariumShared",{AquariumCatalog=AqCatalog,MerchantCatalog=MerchantCatalog})
  add(rs,"SubmarineShared",{SubmarineConfig=Config,SubmarineInteractionContext=Context,SubmarineVisualRig=Rig})
  add(rs,"OverhaulWorldShared",{WorldConfig=W,WorldBuilder=Builder})
  add(sss,"OverhaulWorldServer",{VisitorAvatarFactory={Start=function()return nil end,Stop=function()end}})
  add(sss,"SubmarineServer",{SubmarineSessionService=Motion,SubmarineWorldAdapter=Adapter,SubmarineCosmeticGear=Cosmetic})
- add(sss,"AquariumServer",{ProfileStore=StoreFixture,AquariumService=Aquarium,LegacyMigration=Migration,ResearchProgressionService=Research,EnvironmentalEventService=Environment,GameplayMetrics=Metrics})
+ add(sss,"AquariumServer",{ProfileStore=StoreFixture,AquariumService=Aquarium,LegacyMigration=Migration,ResearchProgressionService=Research,EnvironmentalEventService=Environment,GameplayMetrics=Metrics,MerchantAccessService=MerchantAccess})
  add(sss,"SubcaptureServer",{CreatureEncounterService={new=function(opts)damageHook=opts.Damage;return Encounter.new(opts)end},SubCaptureService=Capture})
  add(rs,"SubcaptureShared",{SubCaptureClient={ValidateTemplates=function(folder)return false,CreatureCatalog.TemplateKeys()end}})
  local services={Workspace=workspace,Players=players,ReplicatedStorage=rs,ServerScriptService=sss,RunService=run,
@@ -189,12 +192,13 @@ local function fixture(qa,acceptedCount,withTemplates)
  end
  local chunk=luau.load(fs.readFile("src/submarine/SubmarineBootstrap.server.luau"),{environment={
   game=g,require=function(token)return assert(map[token],"Missing deployed module "..tostring(token))end,
-  Instance={new=function(class)return tree(class)end},Vector3=Vector3,CFrame=CFrame,task=tasks,Enum=rb.Enum,
+  Instance={new=function(class)return tree(class)end},Vector3=Vector3,CFrame=CFrame,task=tasks,Enum=rb.Enum,RaycastParams={new=function()return {}end},
   os={time=function()return math.floor(t)end,clock=os.clock},warn=function()end,
  }})
  local success,err=pcall(chunk)
  return {Ok=success,Error=err,Workspace=workspace,RS=rs,Players=players,Run=run,Services=services,Builds=buildCalls,DataCalls=dataCalls,
   Step=step,Now=function()return t end,Damage=function(...)return damageHook(...)end,
+  SetMerchantObstruction=function(blocked)merchantObstructed=blocked==true end,
   LoseCaptureResponse=function(uid)failAfter["User_"..uid]=true end,
   SetOutage=function(uid,on)outage["User_"..uid]=if on then true else nil end,
   IsOutage=function(uid)return outage["User_"..uid]==true end,
@@ -220,6 +224,32 @@ for i=1,6 do
  check(profile.Gear and profile.Gear.Loadouts["GUPPY-01"],"actual persisted starter gear")
 end
 check(latest(R.SubState,player(7))==nil and player(7):GetAttribute("TT_SubmarinePhase")==nil,"seventh player cannot obtain vehicle or own plot")
+-- Actual Builder markers for all categories and all six owner plots. No
+-- imported avatar is claimed in QA. Strict mode fails even if a stale
+-- marker readiness bit is set with no actual genuine mounted NPC.
+local a1=latest(R.AquariumOwnerState,player(1));local uid1=latest(R.SubState,player(1)).OwnerUserId
+for _,id in ipairs(MerchantCatalog.Ids)do
+ if id~="AquariumContractor"then
+  local marker=Context.MerchantMarker(actualWorld,id,uid1,a1.PlotId,a1.Generation)
+  check(marker~=nil and marker.Anchored and not marker.CanCollide,"actual shared vendor talk marker "..id)
+  check(Context.Resolve(actualWorld,W,marker.Position,uid1,a1.PlotId,a1.Generation).NearMerchantId==id,"exact nearest vendor "..id)
+  check(Context.Resolve(actualWorld,W,marker.Position+Vector3.new(12.05,0,0),uid1,a1.PlotId,a1.Generation).NearMerchantId~=id,"12-stud bound "..id)
+  check(Context.Resolve(actualWorld,W,marker.Position,uid1,a1.PlotId,a1.Generation,true).NearMerchantUnavailableId==id,"strict unmounted R15 vendor unavailable "..id)
+  marker:SetAttribute("MerchantVisualReady",true)
+  check(Context.Resolve(actualWorld,W,marker.Position,uid1,a1.PlotId,a1.Generation,true).NearMerchantId==nil,"stale readiness bit alone cannot open no-avatar vendor "..id)
+  marker:SetAttribute("MerchantVisualReady",nil)
+ end
+end
+for i=1,6 do
+ local playerI=player(i);local profile=latest(R.AquariumOwnerState,playerI);local state=latest(R.SubState,playerI)
+ local m=Context.MerchantMarker(actualWorld,"AquariumContractor",state.OwnerUserId,profile.PlotId,profile.Generation)
+ check(m~=nil and m.Anchored and not m.CanCollide,"actual own contractor "..profile.PlotId)
+ local c=Context.Resolve(actualWorld,W,m.Position,state.OwnerUserId,profile.PlotId,profile.Generation)
+ check(c.NearMerchantId=="AquariumContractor"and c.OwnPlot,"exact own plot contractor "..profile.PlotId)
+ check(Context.MerchantMarker(actualWorld,"AquariumContractor",state.OwnerUserId+100,profile.PlotId,profile.Generation)==nil,"other owner cannot use contractor")
+ check(Context.MerchantMarker(actualWorld,"AquariumContractor",state.OwnerUserId,profile.PlotId,profile.Generation+1)==nil,"other epoch cannot use contractor")
+end
+
 local p=player(1);local q=player(2);local s=latest(R.SubState,p)
 local req=0
 local function action(a,value)
@@ -233,6 +263,11 @@ p.AvatarRoot.Position=actualWorld.BoardingPoint.Position
 boot.Step(.1)
 check(action("Board").Ok and p.Boarded==true,"actual remote enters own authoritative vehicle only")
 s=latest(R.SubState,p)
+local activeModel=spatialAdapter.Models[s.OwnerUserId].Model
+check(activeModel:GetAttribute("TT_V12SearchLightBright")==true,"actual accepted default bright lamp has public cosmetic state")
+check(action("SearchLight",false).Ok and activeModel:GetAttribute("TT_V12SearchLightBright")==false,"actual authorized dim mode replicates only visible boolean")
+check(action("SearchLight",true).Ok and activeModel:GetAttribute("TT_V12SearchLightBright")==true,"actual bright mode restored")
+
 local otherStart=latest(R.SubState,q).Position
 R.SubInput.OnServerEvent:Fire(q,{Generation=s.Generation,InputEpoch=s.InputEpoch,Sequence=1,Surge=1,OwnerUserId=s.OwnerUserId})
 R.SubAction.OnServerEvent:Fire(p,{Generation=s.Generation,RequestId=99,Action="CaptureMode",Value=true})
@@ -384,14 +419,55 @@ for _,quest in ipairs(latest(R.AquariumOwnerState,p).Quests.Achievements)do
 		check(ownerAction("ClaimQuest",{Kind="Achievements",QuestId=quest.Id,PeriodKey=quest.PeriodKey}).Ok,"actual earned achievement claim "..quest.Id)
 	end
 end
-p.AvatarRoot.Position=plot.Markers.Entrance.Position -- Garage UI requires safe dock, not physical Forge.
-local upgraded=ownerAction("BuyModule",{FrameId="GUPPY-01",ModuleId="DriveFin"})
-check(upgraded.Ok,"actual earned-coins utility purchase through the own docked Garage UI "..tostring(upgraded.Reason))
+-- Exact NPC interactions and merchant category authority. This tests the
+-- actual Bootstrap remote, not a local owner UI or fabricated profile flag.
+local modulePayload={FrameId="GUPPY-01",ModuleId="DriveFin"}
+local currentGeneration=latest(R.AquariumOwnerState,p).Generation
+local utility=actualWorld.Merchants.UtilityDealer.Interact
+local function openMerchant(id)
+ R.MerchantOpen.OnServerEvent:Fire(p,{MerchantId=id,Generation=currentGeneration})
+ local ack=latest(R.MerchantState,p);boot.Step(1);return ack
+end
+p.AvatarRoot.Position=plot.Markers.Entrance.Position
+check(not ownerAction("BuyModule",modulePayload).Ok,"old harbor/garage shortcut cannot buy")
+local deniedOpen=openMerchant("UtilityDealer")
+check(deniedOpen and deniedOpen.Accepted==false,"remote merchant open fails physical proximity")
+p.AvatarRoot.Position=utility.Position+Vector3.new(2,0,0)
+local initialMessages=#(R.MerchantState.Messages[p]or {})
+local peerMessages=#(R.MerchantState.Messages[q]or {})
+R.MerchantOpen.OnServerEvent:Fire(p,{MerchantId="UtilityDealer",Generation=currentGeneration+1})
+R.MerchantOpen.OnServerEvent:Fire(p,{MerchantId="FakeNPC",Generation=currentGeneration})
+R.MerchantOpen.OnServerEvent:Fire(p,{MerchantId="UtilityDealer",Generation=currentGeneration,OwnerUserId=latest(R.SubState,q).OwnerUserId})
+check(#(R.MerchantState.Messages[p]or {})==initialMessages,"invalid generation/id/extra identity payload cannot acquire merchant or emit fake result")
+check(#(R.MerchantState.Messages[q]or {})==peerMessages,"owner request cannot send private merchant state to peer")
+check(not ownerAction("BuyModule",modulePayload).Ok,"mere proximity is not explicit vendor open")
+boot.SetMerchantObstruction(true)
+local blockedOpen=openMerchant("UtilityDealer")
+check(blockedOpen and blockedOpen.Accepted==false,"actual server world collision blocks merchant interaction")
+boot.SetMerchantObstruction(false)
+local wrongCategory=openMerchant("GearDealer")
+check(wrongCategory and wrongCategory.Accepted==false,"near utility NPC cannot open gear merchant")
+local opened=openMerchant("UtilityDealer")
+check(opened and opened.Accepted==true and opened.ActiveMerchantId=="UtilityDealer"and opened.OwnerUserId==firstUid
+ and opened.Generation==currentGeneration and opened.PlotId==latest(R.AquariumOwnerState,p).PlotId,
+ "actual explicit UtilityDealer interaction grants exact admitted owner plot lease")
+check(not ownerAction("BuyWeapon",{WeaponId="BubbleRepeater"}).Ok,"utility lease cannot purchase another category")
+local upgraded=ownerAction("BuyModule",modulePayload)
+check(upgraded.Ok,"actual earned-coins utility purchase through explicit nearby NPC "..tostring(upgraded.Reason))
+p.AvatarRoot.Position=plot.Markers.Entrance.Position
+check(not ownerAction("RemoveModule",modulePayload).Ok,"leaving vendor revokes transaction immediately")
+check(latest(R.MerchantState,p).ActiveMerchantId==nil,"actual private merchant state revokes on departure")
+p.AvatarRoot.Position=utility.Position
+check(not ownerAction("RemoveModule",modulePayload).Ok,"returning near vendor does not reopen interaction")
 check(latest(R.AquariumOwnerState,p).OwnedFrames["GUPPY-01"].Modules.DriveFin==1,"actual persisted utility install")
 check(spatialAdapter.Models[latest(R.SubState,p).OwnerUserId].Model:GetAttribute("TT_V12UtilityDriveFin")==1,"actual durable upgrade reflected in authoritative model attr")
 p.AvatarRoot.Position=actualWorld.BoardingPoint.Position
 boot.Step(.10)
 check(action("Board").Ok and latest(R.SubState,p).Phase=="Flight","actual upgraded player starts second launch")
+local afloat=openMerchant("UtilityDealer")
+check(afloat and afloat.Accepted==false and afloat.ActiveMerchantId==nil,"merchant interaction unavailable during actual flight")
+check(not ownerAction("RemoveModule",modulePayload).Ok,"merchant mutation cannot bypass dock after actual launch")
+
 print("Actual first loop: captured",specimen.SpeciesId,"-> returned/unloaded -> tank",tankId,"-> earned coins -> DriveFin -> second launch at",boot.Now())
 -- New explicit user hull-death cargo escrow: acquire another genuine
 -- specimen in a distinct expedition, crash through actual trusted NPC

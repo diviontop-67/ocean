@@ -22,6 +22,8 @@ local Service=mod(ServerScriptService,"SubmarineServer","SubmarineSessionService
 local Adapter=mod(ServerScriptService,"SubmarineServer","SubmarineWorldAdapter")
 local CosmeticGear=mod(ServerScriptService,"SubmarineServer","SubmarineCosmeticGear")
 local AquariumCatalog=mod(ReplicatedStorage,"AquariumShared","AquariumCatalog")
+local MerchantCatalog=mod(ReplicatedStorage,"AquariumShared","MerchantCatalog")
+local MerchantAccessService=mod(ServerScriptService,"AquariumServer","MerchantAccessService")
 local Store=mod(ServerScriptService,"AquariumServer","ProfileStore")
 local Aquarium=mod(ServerScriptService,"AquariumServer","AquariumService")
 local Migration=mod(ServerScriptService,"AquariumServer","LegacyMigration")
@@ -79,12 +81,13 @@ end
 local world,why=WorldBuilder.Build(Workspace,{templates=templates and templates:FindFirstChild("World"),allowFallback=QA,catalog=AquariumCatalog})
 if not world then fail(why or "WorldBuildFailed");return end
 local visitorTemplates=if templates then VisitorFactory.Start(templates)else nil
+if visitorTemplates then VisitorFactory.MountMerchants(world,visitorTemplates)end
 local sid=Http:GenerateGUID(false)
 Workspace:SetAttribute("TT_V12WorldSessionId",sid)
 Workspace:SetAttribute("TT_SubmarineRuntimeReady",false)
 local remotes=folder(namespace,"Remotes")
 local R={}
-for _,name in ipairs({"SubInput","SubRelease","SubAction","SubState","SubResult","SubCaptureRequest","SubCaptureState","SubCaptureResult","AquariumAction","AquariumOwnerState","AquariumOwnerResult","AquariumPlotsRequest","AquariumPlotsState","AquariumUnloadResult","ResearchState","WorldEventState"})do
+for _,name in ipairs({"SubInput","SubRelease","SubAction","SubState","SubResult","SubCaptureRequest","SubCaptureState","SubCaptureResult","AquariumAction","AquariumOwnerState","AquariumOwnerResult","AquariumPlotsRequest","AquariumPlotsState","AquariumUnloadResult","ResearchState","WorldEventState","MerchantOpen","MerchantState"})do
 	local class=if name=="SubInput"then "UnreliableRemoteEvent"else "RemoteEvent"
 	local existing=remotes:FindFirstChild(name)
 	if existing and not existing:IsA(class)then fail("Incorrect remote type "..name);return end
@@ -92,6 +95,8 @@ for _,name in ipairs({"SubInput","SubRelease","SubAction","SubState","SubResult"
 end
 local function now()return Workspace:GetServerTimeNow()end
 local metrics=Metrics.new({Now=now})
+local merchantAccess=MerchantAccessService.new({Now=now,Duration=90})
+local merchantPublished={}
 local people,arrivalIds,admitting,nextAdmission,releasing,budgets={},{},{},{},{},{}
 local function uidOf(p)
 	return if QA and p.UserId<0 then 1000000-p.UserId else p.UserId
@@ -150,6 +155,43 @@ local function verifyExpedition(uid,gen,expeditionId)
 end
 
 local aquarium
+local function merchantContext(uid,admission)
+	local ctx={Generation=admission and admission.Generation,PlotId=admission and admission.PlotId,OwnerUserId=uid,Docked=false,Living=false}
+	local pos=actorPosition(uid)
+	if not admission or not pos or not store:HasActiveLease(uid) or not isDocked(uid,admission.Generation)then return ctx end
+	local state=vehicle:GetState(uid)
+	if not state or state.DockBusy then return ctx end
+	ctx=Context.Resolve(world,WorldConfig,pos,uid,admission.PlotId,admission.Generation,not QA)
+	ctx.Generation=admission.Generation;ctx.PlotId=admission.PlotId;ctx.OwnerUserId=uid;ctx.Docked=true;ctx.Living=true
+	-- The nearest marker must be genuinely reachable, not through a wall.
+	-- Filter only actual authoritative world collision (not cosmetic avatars).
+	local id=ctx.NearMerchantId
+	if id then
+		local marker=Context.MerchantMarker(world,id,uid,admission.PlotId,admission.Generation)
+		if not marker then ctx.NearMerchantId=nil;return ctx end
+		local delta=marker.Position-pos
+		if delta.Magnitude>.1 then
+			local ok,hit=pcall(function()
+				local params=RaycastParams.new();params.FilterType=Enum.RaycastFilterType.Include
+				params.FilterDescendantsInstances={world};params.RespectCanCollide=true;params.IgnoreWater=true
+				return Workspace:Raycast(pos,delta,params)
+			end)
+			if not ok or hit then ctx.NearMerchantId=nil end
+		end
+	end
+	return ctx
+end
+local function sendMerchant(uid,admission,ctx,acceptedOpen,reason)
+	if not admission then return end
+	local dto=merchantAccess:Snapshot(uid,admission.Generation,ctx)
+	if type(dto)~="table"then return end
+	dto.WorldSessionId=sid;dto.OwnerUserId=uid
+	if acceptedOpen~=nil then dto.Accepted=acceptedOpen;dto.Reason=reason end
+	local key=tostring(dto.PlotId)..":"..tostring(dto.Generation)..":"..tostring(dto.Revision)..":"..tostring(dto.NearMerchantId)..":"..tostring(dto.ActiveMerchantId)..":"..tostring(dto.MerchantExpiresAt)
+	if acceptedOpen~=nil or merchantPublished[uid]~=key then
+		merchantPublished[uid]=key;send(R.MerchantState,uid,dto)
+	end
+end
 local function authorize(uid,action,payload,admission)
 	if action=="ResolveCrash"then
 		local state=vehicle and vehicle:GetState(uid)
@@ -157,11 +199,13 @@ local function authorize(uid,action,payload,admission)
 			and vehicle:GetPlotGeneration(uid,state.Generation)==admission.Generation and currentPlayer(uid)~=nil
 	end
 	if action=="SkipTutorial"or action=="ClaimQuest"or action=="ClaimDailyReward"or action=="UpdatePreferences"or action=="RemapControl"or action=="ResetControls"then return currentPlayer(uid)~=nil and store:HasActiveLease(uid)end
-	local pos=actorPosition(uid)
-	if not pos or not isDocked(uid,admission.Generation)then return false end
-	local state=vehicle:GetState(uid)
-	if state and state.DockBusy then return false end
-	local ctx=Context.Resolve(world,WorldConfig,pos,uid,admission.PlotId,admission.Generation)
+	local ctx=merchantContext(uid,admission)
+	if not ctx.Docked or not ctx.Living then return false end
+	if MerchantCatalog.RequiredMerchant(action)then
+		if not merchantAccess:Authorize(uid,admission.Generation,action,ctx)then return false end
+		local merchant=merchantAccess:Snapshot(uid,admission.Generation,ctx)
+		ctx.ActiveMerchantId=merchant and merchant.ActiveMerchantId
+	end
 	return Context.Authorize(ctx,action,payload,aquarium:GetOwnerState(uid))
 end
 aquarium=Aquarium.new({Store=store,Clock=os.time,Capacity=6,AuthorizeOwner=authorize,IsDocked=isDocked,CanCapture=canCapture,
@@ -379,7 +423,13 @@ vehicle=Service.new({Now=now,WorldSessionId=sid,DockPose=bound("DockPose"),Regio
 	OwnsFrame=function(uid,gen,id)local p=aquarium:GetOwnerState(uid);return p~=nil and p.Generation==gen and p.OwnedFrames[id]~=nil end,
 	FrameTuning=function(uid,gen,id)return aquarium:GetFrameTuning(uid,gen,id)end,
 	AutoStabilisePreference=function(uid,gen)local p=aquarium:GetOwnerState(uid);return p and p.Generation==gen and p.Preferences and p.Preferences.AutoStabilise end,
-	OnPhaseChanged=function(uid,gen,phase)metrics:Phase(uid,gen,phase)end,
+	OnPhaseChanged=function(uid,gen,phase)
+		metrics:Phase(uid,gen,phase)
+		if phase~="Docked"then
+			local plotGen=vehicle and vehicle:GetPlotGeneration(uid,gen)
+			if plotGen then merchantAccess:Close(uid,plotGen)end
+		end
+	end,
 	OnDamageApplied=function(uid,shield,hull)metrics:Damage(uid,shield,hull)end,
 	OnDocked=onDock,OnCrashStarted=onCrashStarted,PendingCrashRecovery=function(uid,gen)local owner=aquarium:GetOwnerState(uid);local r=owner and owner.Generation==gen and owner.CrashRecovery;return r and r.EscrowId end,OnEmergency=function(uid,gen)if environment then environment:InvalidateParticipant(uid,gen)end end,ExternalCurrent=function(...)return if environment then environment:ExternalCurrent(...)else Vector3.zero end,
 	PublishState=function(uid,state)
@@ -395,11 +445,14 @@ vehicle=Service.new({Now=now,WorldSessionId=sid,DockPose=bound("DockPose"),Regio
 			model:SetAttribute("TT_V12ShieldFraction",state.Shield/math.max(1,state.ShieldMax))
 			model:SetAttribute("TT_V12ActiveAbility",state.ActiveAbility);model:SetAttribute("TT_V12AbilityEndsAt",state.AbilityEndsAt)
 			model:SetAttribute("TT_V12Phase",state.Phase)
+			-- Visible, already-accepted lamp mode only; no raw steering or private state.
+			model:SetAttribute("TT_V12SearchLightBright",state.SearchLightBright==true)
 		end
 		R.SubState:FireClient(p,state)
 	end,
 	PublishResult=function(uid,result)send(R.SubResult,uid,result)end,
 	OnRemoved=function(uid,gen,_,reason)
+        merchantAccess:Remove(uid);merchantPublished[uid]=nil
         if reason~="AdmissionLost"then return end
         local a=aquarium:GetAdmission(uid);local p=getPlayer(uid)
         if p then p:SetAttribute("TT_SubmarinePhase",nil);p:SetAttribute("TT_V12AdmissionError","ProfileUnavailable")end
@@ -484,6 +537,20 @@ local function budget(uid,key,rate,burst)
 	b.Tokens=math.min(burst,b.Tokens+math.max(0,t-b.At)*rate);b.At=t;budgets[k]=b
 	if b.Tokens<1 then return false end;b.Tokens-=1;return true
 end
+-- Explicit user interaction is the only way to open a commerce category.
+-- Client does not provide position, user identity, lease, active category or
+-- price. All purchase mutations still use the existing AquariumAction route.
+R.MerchantOpen.OnServerEvent:Connect(function(p,payload)
+	local uid=authenticated(p);if not uid or type(payload)~="table"then return end
+	local fields=0;for key in pairs(payload)do fields+=1;if fields>2 or (key~="MerchantId"and key~="Generation")then return end end
+	if fields~=2 then return end
+	local admission=aquarium:GetAdmission(uid)
+	if not admission or payload.Generation~=admission.Generation or not MerchantCatalog.IsMerchant(payload.MerchantId)then return end
+	if not budget(uid,"MerchantOpen",1.5,3)then return end
+	local ctx=merchantContext(uid,admission)
+	local ok,reason=merchantAccess:Open(uid,admission.Generation,payload.MerchantId,ctx)
+	sendMerchant(uid,admission,ctx,ok==true,reason)
+end)
 R.SubInput.OnServerEvent:Connect(function(p,payload)local uid=authenticated(p);if uid then vehicle:HandleInput(uid,payload)end end)
 R.SubRelease.OnServerEvent:Connect(function(p,gen,epoch)local uid=authenticated(p);if uid then vehicle:HandleRelease(uid,gen,epoch)end end)
 R.SubAction.OnServerEvent:Connect(function(p,payload)local uid=authenticated(p);if uid then vehicle:HandleAction(uid,payload)end end)
@@ -612,6 +679,7 @@ Players.PlayerRemoving:Connect(function(p)
 	local uid=uidOf(p);if people[uid]~=p then return end
 	local s=vehicle:GetState(uid);local a=aquarium:GetAdmission(uid)
 	metrics:Remove(uid,aquarium:GetOwnerState(uid))
+	merchantAccess:Remove(uid);merchantPublished[uid]=nil
 	-- Explicit owner departure: scoped model/avatar cleanup before profile release.
 	if s then vehicle:Remove(uid,s.Generation,"Leave")else local live=vehicle.Owners[uid];if live then vehicle:Remove(uid,live.Generation,"Leave")end end
 	pcall(function()capture:RemovePlayer(uid)end);pcall(function()research:Remove(uid)end);people[uid]=nil;arrivalIds[uid]=nil;releasing[uid]=true
@@ -645,7 +713,11 @@ Run.Heartbeat:Connect(function(dt)
 		local ids={};for _,s in ipairs(vehicle:GetAllStates())do ids[#ids+1]=s.OwnerUserId end
 		environment:Step();research:Step(ids)
 		local event=environment:Snapshot()
-		for _,uid in ipairs(ids)do send(R.WorldEventState,uid,event);local doc=research:Snapshot(uid);if doc then send(R.ResearchState,uid,doc)end end
+		for _,uid in ipairs(ids)do
+			send(R.WorldEventState,uid,event);local doc=research:Snapshot(uid);if doc then send(R.ResearchState,uid,doc)end
+			local admission=aquarium:GetAdmission(uid)
+			if admission then sendMerchant(uid,admission,merchantContext(uid,admission))end
+		end
 	end
 	if poll>=1 then
 		poll=0
@@ -685,7 +757,7 @@ game:BindToClose(function()
         if not pendingCrash then break end
         capture:Step({});task.wait(.1)
 	end
-	research:Destroy();environment:Destroy();metrics:Destroy();if visitorTemplates then VisitorFactory.Stop(visitorTemplates)end;vehicle:Destroy()
+	research:Destroy();environment:Destroy();metrics:Destroy();if visitorTemplates then VisitorFactory.StopMerchants(world);VisitorFactory.Stop(visitorTemplates)end;vehicle:Destroy()
 	local pending=0
 	for uid in pairs(people)do
 		local record=crashRecords[uid]

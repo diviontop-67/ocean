@@ -1,6 +1,7 @@
 --!nonstrict
 -- Pure presentation policy. Server DTOs are immutable source snapshots;
 -- clients never award specimens, currency, gear, claims or plot ownership.
+local Merchant=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('MerchantCatalog')) else require('../aquarium/MerchantCatalog')
 local U={};U.__index=U
 local function finite(v)return type(v)=="number" and v==v and math.abs(v)<=1e12 end
 local function number(v,d,l,h)return if finite(v) then math.clamp(v,l,h) else d end
@@ -12,6 +13,8 @@ U.MaxPlots=plots
 U.FrameOrder={"GUPPY-01","MANTA-02","TORTOISE-03","KRAKEN-04"}
 U.FrameNames={ ["GUPPY-01"]="All-round scout",["MANTA-02"]="Fast interceptor",["TORTOISE-03"]="Armored collector",["KRAKEN-04"]="Deepwater specialist" }
 U.FrameRoles={["GUPPY-01"]="Balanced • Freshwater expeditions",["MANTA-02"]="Fastest • Agile saltwater runs",["TORTOISE-03"]="Heavy hull • Larger catches • Slow",["KRAKEN-04"]="Deep pressure • Giant containment"}
+U.MerchantPanels={FrameDealer='Hangar',FrameEngineer='FrameEngineer',UtilityDealer='Utility',GearDealer='Gear',AquariumContractor='Build'}
+U.MerchantNames={};for _,id in ipairs(Merchant.Ids)do U.MerchantNames[id]=Merchant.Definitions[id].Name end
 U.WeaponOrder={"BubbleRepeater","SonicDisruptor","TetherHarpoon","ArcLance"}
 local terminal={Docked=true,Docking=true,Recall=true,Crash=true};local phases={Docked=true,Docking=true,Recall=true,Crash=true,Flight=true,Capture=true}
 local activeCapture={AIM=true,DEPLOY=true,RETRIEVING=true,TETHER=true}
@@ -21,14 +24,14 @@ end
 function U:setSession(sid)
  if not nonempty(sid) then sid=nil end;if sid==self.SessionId then return false end
  self.SessionId=sid;self.Vehicle=nil;self.Capture=nil;self.Private=nil;self.PublicPlots=nil;self.ViewedPlot=nil;self.Weapon=nil;self.Pending=nil;self.LastReceipt=nil;self.Panel=nil
- self.SelectedFrame="GUPPY-01";self.SelectedSlot=1;self.SelectedSpecimen=nil;self.Selection=nil;self.Context={};self.Research=nil;self.WorldEvent=nil;self.SelectedWeaponSlot=1;return true
+ self.SelectedFrame="GUPPY-01";self.SelectedSlot=1;self.SelectedSpecimen=nil;self.Selection=nil;self.Context={};self.Research=nil;self.WorldEvent=nil;self.SelectedWeaponSlot=1;self.Merchant=nil;self.MerchantRevision=nil;self.MerchantClock=nil;return true
 end
 function U:vehicle(s)
  if type(s)~="table" or s.OwnerUserId~=self.UserId or s.WorldSessionId~=self.SessionId or not nonempty(self.SessionId) or not finite(s.Generation) or not finite(s.Revision) or not phases[s.Phase] then return false end
  local old=self.Vehicle
  if old and (s.Generation<old.Generation or (s.Generation==old.Generation and s.Revision<old.Revision)) then return false end
  if old and (s.Generation~=old.Generation or s.ExpeditionId~=old.ExpeditionId) then self.Capture=nil;self.Weapon=nil;self.Selection=nil;self.Research=nil;self.SelectedWeaponSlot=1 end
- self.Vehicle=s
+ if s.Phase~='Docked' or s.DockBusy==true or old and old.Generation~=s.Generation then self.Merchant=nil end;self.Vehicle=s
  if terminal[s.Phase] then self.Capture=nil;self.Selection=nil;self.Weapon=nil;self.Research=nil end
  return true
 end
@@ -49,7 +52,7 @@ function U:profile(s)
  if s.SessionId~=nil and s.SessionId~=self.SessionId then return false end
  local old=self.Private
  if old and (s.Generation<old.Generation or (s.Generation==old.Generation and s.Revision<old.Revision)) then return false end
- if old and s.Generation~=old.Generation then self.Pending=nil;self.LastReceipt=nil;self.ViewedPlot=nil;self.Research=nil end
+ if old and (s.Generation~=old.Generation or s.PlotId~=old.PlotId) then self.Pending=nil;self.LastReceipt=nil;self.ViewedPlot=nil;self.Research=nil;self.Merchant=nil;self.MerchantRevision=nil end
  self.Private=s;return true
 end
 function U:research(s)
@@ -153,8 +156,31 @@ function U:crashOffer()
  if not (v and v.Phase=="Docked" and v.CrashRecoveryPending==true and type(offer)=="table" and nonempty(offer.EscrowId) and offer.EscrowId==v.CrashRecoveryId and finite(offer.Count) and offer.Count>0 and offer.Count%1==0 and finite(offer.Cost) and offer.Cost>=0 and offer.Cost%1==0 and type(offer.CanAfford)=="boolean") then return nil end
  return offer
 end
-local aquariumActions={BuyAccreditation=true,Exhibit=true,Store=true,Sell=true,CollectIncome=true,BuyRoom=true,BuyTank=true,RemoveTank=true,BuyDecoration=true,RotateDecoration=true,RemoveDecoration=true,Feature=true,BuyTreat=true,UseTreat=true,RenameAquarium=true,FavouriteSpecimen=true}
-local dockActions={BuyFrame=true,SelectFrame=true,LevelFrame=true,PromoteFrame=true,BuyModule=true,EquipModule=true,RemoveModule=true,BuyWeapon=true,EquipWeapon=true,RemoveWeapon=true,UpgradeWeapon=true}
+local aquariumActions={Exhibit=true,Store=true,Sell=true,CollectIncome=true,Feature=true,BuyTreat=true,UseTreat=true,RenameAquarium=true,FavouriteSpecimen=true}
+function U:merchantForAction(action)return Merchant.RequiredMerchant(action)end
+function U:setMerchantClock(now)if finite(now) then self.MerchantClock=now end end
+function U:nearMerchant(id)
+ local v=self.Vehicle;local near=self.Context.NearMerchantId;return Merchant.IsMerchant(id) and U.MerchantPanels[id]~=nil and near==id and self.Context.NearMerchantUnavailableId~=id and self.Private~=nil and v~=nil and v.Phase=='Docked' and v.DockBusy~=true and self:mode()~='Visit' and (not Merchant.RequiresOwnPlot(id) or self:mode()=='Aquarium' and self.Context.OwnPlot==true)
+end
+function U:merchantState(s,now)
+ self:setMerchantClock(now);local p=self.Private
+ if not p or type(s)~='table' or s.WorldSessionId~=self.SessionId or s.OwnerUserId~=self.UserId or s.Generation~=p.Generation or not nonempty(p.PlotId) or s.PlotId~=p.PlotId or not finite(s.Revision) or s.Revision%1~=0 or s.Revision<0 then return false end
+ local id=s.ActiveMerchantId;if id~=nil and (not U.MerchantPanels[id] or s.NearMerchantId~=id or not finite(s.MerchantExpiresAt)) then return false end
+ if self.MerchantRevision~=nil and s.Revision<=self.MerchantRevision then
+  local old=self.Merchant;if s.Revision~=self.MerchantRevision or not old or old.ActiveMerchantId~=id or old.NearMerchantId~=s.NearMerchantId or old.MerchantExpiresAt~=s.MerchantExpiresAt then return false end;if s.Accepted==true and old.Accepted==nil then self.Merchant=s;return true end;return old.Accepted==s.Accepted
+ end
+ self.MerchantRevision=s.Revision;self.Merchant=s;return true
+end
+function U:merchantValid(id)
+ local m=self.Merchant;local p=self.Private;return self:nearMerchant(id) and m~=nil and p~=nil and m.Generation==p.Generation and m.PlotId==p.PlotId and m.WorldSessionId==self.SessionId and m.ActiveMerchantId==id and m.NearMerchantId==id and finite(m.MerchantExpiresAt) and finite(self.MerchantClock) and self.MerchantClock<m.MerchantExpiresAt
+end
+function U:merchantPanel(panel)
+ for id,k in pairs(U.MerchantPanels)do if panel==k then return id end end
+ if panel=='Expansion' then return 'AquariumContractor'end
+ if panel=='Purchase' then local d=self.Merchant;return if d and (d.ActiveMerchantId=='FrameDealer' or d.ActiveMerchantId=='AquariumContractor') then d.ActiveMerchantId else false end
+ return nil
+end
+function U:merchantPanelValid(panel)local id=self:merchantPanel(panel);return id==nil or id~=false and self:merchantValid(id)end
 function U:canOwnerAction(action,payload)
  if self.Private==nil or self.Private.OwnerUserId~=self.UserId or self.SessionId==nil then return false end
  local mode=self:mode()
@@ -163,27 +189,22 @@ function U:canOwnerAction(action,payload)
   return payload.Choice=="Leave" or (payload.Choice=="Recover" and offer.CanAfford==true and finite(self.Private.Coins) and self.Private.Coins>=offer.Cost)
  end
  if mode=="Crash" or mode=="Recovery" then return false end
+ local merchant=Merchant.RequiredMerchant(action);if merchant then return self:merchantValid(merchant)end
  if aquariumActions[action] then
   if mode~="Aquarium" or self.Context.OwnPlot~=true then return false end
   if action=="CollectIncome" then return self.Context.NearRegister==true end
-  if action=="BuyAccreditation" then return self.Context.NearRegister==true or self.Context.NearBuild==true end
-  if action=="BuyRoom" then return self.Context.NearBuild==true or (type(payload)=="table" and self.Context.NearExpansionRoomId~=nil and payload.RoomId==self.Context.NearExpansionRoomId) end
-  if action=="BuyTank" then return self.Context.NearBuild==true or (type(payload)=="table" and self.Context.NearExpansionTankId~=nil and payload.TankId==self.Context.NearExpansionTankId) end
-  if action=="RemoveTank" then return self.Context.NearBuild==true end
   if action=="Exhibit" then return type(payload)=="table" and self.Context.NearTankId~=nil and payload.TankId==self.Context.NearTankId end
   if action=="Store" or action=="Feature" or action=="UseTreat" then local specimen=type(payload)=="table" and self.Private.Specimens and self.Private.Specimens[payload.SpecimenId];return specimen~=nil and self.Context.NearTankId~=nil and specimen.TankId==self.Context.NearTankId end
-  if action=="BuyDecoration" or action=="RotateDecoration" or action=="RemoveDecoration" then return self.Context.NearBuild==true or (type(payload)=="table" and self.Context.NearSocketId~=nil and payload.SocketId==self.Context.NearSocketId) end
   return true
  end
- if dockActions[action] then return self.Vehicle~=nil and self.Vehicle.Phase=="Docked" and self.Vehicle.DockBusy~=true and (self.Context.NearHarbor==true or self.Context.NearDock==true) end
  if action=="ClaimQuest" or action=="ClaimDailyReward" or action=="SkipTutorial" or action=="UpdatePreferences" or action=="RemapControl" or action=="ResetControls" then return true end
  return false
 end
 function U:open(panel)
  if panel==nil then self.Panel=nil;return true end
- local modes=self:mode();if modes=="Crash" or modes=="Recovery" then return false end;local allow={Index=true,Quests=true,Events=true,Rewards=true,Settings=true,Plots=true,Status=true,Shop=true,Research=true,DailyRewards=true,Inventory=true,Hangar=true,Expansion=true,Purchase=true,Build=true,Animals=true,Supplies=true,Manage=true}
+ local modes=self:mode();if modes=="Crash" or modes=="Recovery" then return false end;local allow={Index=true,Quests=true,Events=true,Rewards=true,Settings=true,Plots=true,Status=true,Shop=true,Research=true,DailyRewards=true,Inventory=true,Hangar=true,FrameEngineer=true,Utility=true,Gear=true,Merchants=true,Expansion=true,Purchase=true,Build=true,Animals=true,Supplies=true,Manage=true}
  if not allow[panel] then return false end
- if panel=="Hangar" and (modes=="Flight" or modes=="Combat" or modes=="Capture" or modes=="Boss") then panel="Status" end
+ if not self:merchantPanelValid(panel) then return false end
  if (panel=="Expansion" or panel=="Build" or panel=="Animals" or panel=="Supplies" or panel=="Manage") and modes~="Aquarium" then return false end
  self.Panel=panel;return true
 end
@@ -256,12 +277,12 @@ function U:guidance(input,now,catalog)
   if tankId and ctx.NearTankId==tankId then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end
   if tankId then return worldGuide("Tank","GO TO TANK",tankId)end
   return uiGuide("Animals","OPEN ANIMALS")
- elseif step=="Income" and v.Phase=="Docked" then
+ elseif (step=="Income" or step=="Upgrade" and t.Target=="OwnRegister") and v.Phase=="Docked" then
   local waiting=p and p.Aquarium and p.Aquarium.UnclaimedCoins
   if finite(waiting) and waiting>0 then if mode=="Aquarium" and ctx.NearRegister then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end;return worldGuide("Register","COLLECT COINS")end
  elseif step=="Upgrade" and v.Phase=="Docked" and p then
-  if t.Target=="OwnBuildTerminal" then if mode=="Aquarium" and ctx.NearBuild then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end;return worldGuide("BuildTerminal","GO TO BUILD")end
-  if t.Target=="GarageButton" or t.Target=="ServicesPoint" then return uiGuide("Quickbar","OPEN GARAGE")end
+  local merchant=if t.Target=='OwnAquariumContractor' or t.Target=='OwnBuildTerminal' then 'AquariumContractor' elseif t.Target=='UtilityDealer' or t.Target=='GarageButton' or t.Target=='ServicesPoint' then 'UtilityDealer' elseif t.Target=='FrameEngineer' then 'FrameEngineer' else nil
+  if merchant then if self:nearMerchant(merchant) then return uiGuide('Primary',if input=='Keyboard' then press('Ability','F') else key)end;return worldGuide('Merchant',if merchant=='AquariumContractor' then 'FIND CONTRACTOR' elseif merchant=='FrameEngineer' then 'FIND ENGINEER' else 'FIND MODULE DEALER',merchant)end
 
  end
  return nil
@@ -270,6 +291,12 @@ function U:primary(now)
  local mode=self:mode();local v=self.Vehicle;local c=self.Capture;local p=self.Private;local tutorial=self:tutorial();local step=tutorial and tutorial.Id;local targetHint=tutorial and tutorial.Target;local earnAgain=(step=="Income" or step=="Upgrade") and targetHint=="BoardingPoint";local exhibitAgain=step=="Income" and targetHint=="OwnAquarium"
  if self.Panel or mode=="Crash" or mode=="Recovery" then return {Label="",Enabled=false} end
  if mode=="Visit" then return {Label="MY AQUARIUM",Action="VisitHome",Enabled=p~=nil} end
+ local ctx=self.Context;local near=ctx.NearMerchantId
+ local upgradeMerchant=if targetHint=='OwnAquariumContractor' or targetHint=='OwnBuildTerminal' then 'AquariumContractor' elseif targetHint=='UtilityDealer' or targetHint=='GarageButton' or targetHint=='ServicesPoint' then 'UtilityDealer' elseif targetHint=='FrameEngineer' then 'FrameEngineer' else nil
+ local unavailable=ctx.NearMerchantUnavailableId;local focusTutorial=(step=='Board' and v and v.CanBoard==true) or ((step=='Choose' or exhibitAgain) and ctx.NearTankId~=nil) or ((step=='Income' or step=='Upgrade' and targetHint=='OwnRegister') and ctx.NearRegister==true)
+ if near and self:nearMerchant(near) and not focusTutorial then return {Label='TALK · '..string.upper(U.MerchantNames[near]),Action='Merchant:Open',MerchantId=near,Enabled=true}end
+ if unavailable and U.MerchantPanels[unavailable] and v and v.Phase=='Docked' and not focusTutorial then return {Label='MERCHANT LOADING',Enabled=false,Reason='MerchantUnavailable'}end
+ if step=='Upgrade' and upgradeMerchant and v and v.Phase=='Docked' then return {Label=if upgradeMerchant=='AquariumContractor' then 'FIND CONTRACTOR' elseif upgradeMerchant=='FrameEngineer' then 'FIND ENGINEER' else 'FIND MODULE DEALER',Action='Guide:Merchant',TargetId=upgradeMerchant,Enabled=true}end
  if mode=="Aquarium" then
   local aquarium=p and p.Aquarium or nil;local coins=aquarium and aquarium.UnclaimedCoins;local ctx=self.Context
   local function collect()return {Label=if finite(coins) and coins>0 then "COLLECT "..U.coins(coins) else "NO INCOME YET",Action="Owner:CollectIncome",Enabled=finite(coins) and coins>0 and self.Pending==nil}end
@@ -280,25 +307,19 @@ function U:primary(now)
    if tankId then return {Label="FIND A TANK",Action="Guide:Tank",TargetId=tankId,Enabled=true}end
    return {Label="OPEN ANIMALS",Action="Panel:Animals",Enabled=p~=nil}
   end
-  if step=="Income" and targetHint=="OwnRegister" then if ctx.NearRegister then return collect()end;return {Label="FIND REGISTER",Action="Guide:Register",Enabled=true}end
-  if step=="Upgrade" and (targetHint=="GarageButton" or targetHint=="ServicesPoint") then return {Label="GARAGE",Action="Panel:Hangar",Enabled=v~=nil and v.Phase=="Docked" and v.DockBusy~=true}end
-  if type(ctx.NearExpansionTankId)=="string" and p and p.Aquarium and p.Aquarium.TankRequirements then local tank=p.Aquarium.TankRequirements[ctx.NearExpansionTankId];if tank and not tank.Owned then return {Label="TANK · "..U.coins(tank.Cost),Action="Panel:Expansion",Enabled=true,TankId=ctx.NearExpansionTankId}end end
-  if type(ctx.NearExpansionRoomId)=="string" and p and p.RoomRequirements then local room=p.RoomRequirements[ctx.NearExpansionRoomId];if room and not room.Owned then return {Label="BUILD · "..U.coins(room.Cost),Action="Panel:Expansion",Enabled=true,RoomId=ctx.NearExpansionRoomId}end end
-  if step=="Upgrade" and targetHint=="OwnBuildTerminal" then return {Label=if ctx.NearBuild then "BUILD & EXPAND" else "FIND BUILD",Action=if ctx.NearBuild then "Panel:Build" else "Guide:BuildTerminal",Enabled=true}end
+  if (step=="Income" or step=="Upgrade") and targetHint=="OwnRegister" then if ctx.NearRegister then return collect()end;return {Label="FIND REGISTER",Action="Guide:Register",Enabled=true}end
+  if type(ctx.NearExpansionTankId)=="string" and p and p.Aquarium and p.Aquarium.TankRequirements then local tank=p.Aquarium.TankRequirements[ctx.NearExpansionTankId];if tank and not tank.Owned then return {Label="FIND BUILDER",Sub="Tank · "..U.coins(tank.Cost),Action="Guide:Merchant",TargetId="AquariumContractor",Enabled=true}end end
+  if type(ctx.NearExpansionRoomId)=="string" and p and p.RoomRequirements then local room=p.RoomRequirements[ctx.NearExpansionRoomId];if room and not room.Owned then return {Label="FIND BUILDER",Sub="Room · "..U.coins(room.Cost),Action="Guide:Merchant",TargetId="AquariumContractor",Enabled=true}end end
   if ctx.NearRegister and finite(coins) and coins>0 then return collect()end
   if ctx.NearTankId~=nil then return {Label="MANAGE TANK",Action="Panel:Animals",Enabled=p~=nil}end
-  if ctx.NearBuild or ctx.NearSocketId~=nil then return {Label="BUILD & EXPAND",Action="Panel:Build",Enabled=p~=nil}end
   if ctx.NearRegister then return collect()end
   return {Label="MY AQUARIUM",Action="Panel:Manage",Enabled=p~=nil}
  end
  if mode=="Dock" and v and v.Phase=="Recall" then return {Label="EMERGENCY RETURN…",Enabled=false,Reason="Vehicle recall in progress"}end
  if mode=="Dock" and v and v.Phase=="Docking" then return {Label="DOCKING…",Enabled=false,Reason="Docking in progress"}end
+ if mode=="Dock" and step=="Upgrade" and targetHint=="OwnRegister" then return {Label="FIND REGISTER",Action="Guide:Register",Enabled=true}end
  if mode=="Dock" and (step=="Choose" or (step=="Income" and not earnAgain)) then return {Label="FIND AQUARIUM",Action="VisitHome",Enabled=p~=nil}end
  if mode=="Dock" and (step=="Board" or earnAgain) and v and v.Phase=="Docked" and v.CanBoard~=true then return {Label="FIND DOCK",Action="Guide:Board",Enabled=true}end
- if mode=="Dock" and step=="Upgrade" and v and v.Phase=="Docked" then
-  if targetHint=="OwnBuildTerminal" then return {Label="FIND BUILD",Action="Guide:BuildTerminal",Enabled=true}end
-  if targetHint=="GarageButton" or targetHint=="ServicesPoint" then return {Label="GARAGE",Action="Panel:Hangar",Enabled=v.DockBusy~=true}end
- end
  if mode=="Dock" then return {Label="BOARD "..(v and tostring(v.FrameId):gsub("%-%d+$","") or "SUBMARINE"),Action="Board",Enabled=v~=nil and (v.CanBoard==true or self.Context.CanBoard==true) and v.Phase=="Docked" and v.DockBusy~=true,Sub=if v then "Launch from the dock" else "Connecting to your submarine…"} end
  if not v then return {Label="CONNECTING…",Enabled=false} end
  if c and (c.Phase=="DEPLOY" or c.Phase=="RETRIEVING") then return {Label=if c.Phase=="DEPLOY" then "DEPLOYING…" else "SECURING…",Enabled=false} end

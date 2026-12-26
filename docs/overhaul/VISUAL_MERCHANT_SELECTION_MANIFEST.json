@@ -1,0 +1,673 @@
+{
+  "BaseAudioCommit": "7c36ae9e06ae345fadc749ebdefb26f68e17dc7d",
+  "Scope": "Reviewed V1.2-only merchant economy integration, first-pass accepted UI/visual feedback, VFX textures/motion/headlights, and material-only existing floor refinement. No new modeling, native asset upload, Studio/publish, old gameplay restoration, or later queued feature coding.",
+  "SelectionNote": "Exact altered/new paths from verified audio baseline; this self-describing ledger is excluded from its own hash list. Historical audio selection manifest remains unchanged; explicit reviewed successor source delta file locks current source paths.",
+  "Files": [
+    {
+      "Path": "assets/models/overhaul_world/FX_WaterCrest_A.glb",
+      "Bytes": 8400,
+      "SHA256": "f31fa8473d7cf37eea4219c757ee9ff0db2d177c76c97237d2bea36cf25910c9",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/FX_WaterCrest_A_LOD1.glb",
+      "Bytes": 5588,
+      "SHA256": "18168fab6fa40627d8f3d4d61dd3adba7abc00f39ca68958fd0994a1251d8b10",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/FX_WaterSplash_A.glb",
+      "Bytes": 23492,
+      "SHA256": "59698bac527718763a6f51f5b27a757a8f51118b826b5f24145696e8a9d722ed",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/FX_WaterSplash_A_LOD1.glb",
+      "Bytes": 9900,
+      "SHA256": "331be6f3613d3640c4035c7c05681f141d56a81a0432b82503099daeafa487b3",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/FX_WaterSwirl_A.glb",
+      "Bytes": 12888,
+      "SHA256": "3c2a78f963bcf13da0318be03e077ca6244c95d9203a07255ede5fd067422a52",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/FX_WaterSwirl_A_LOD1.glb",
+      "Bytes": 7256,
+      "SHA256": "8521139dec0a40071187be3ac572aacfaeecf346a784fa7ef5d97f0528b08398",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/HabitatFloor_DeepGrotto.glb",
+      "Bytes": 54468,
+      "SHA256": "2fbc597e1f8d72b5b635a2e638ce8a335a0cfabc17ddb9e954e5581306777d16",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/HabitatFloor_DeepGrotto_LOD1.glb",
+      "Bytes": 51604,
+      "SHA256": "60d121a000feb66dbb82312ae847907901553090ace54ed65ade7fedbdcf5a4e",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/HabitatFloor_Rootmaze.glb",
+      "Bytes": 54596,
+      "SHA256": "96eed6edf3bea8e19e0c75c0be8175e3eda8dbca43d47520baec7d0dddb05087",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/HabitatFloor_Rootmaze_LOD1.glb",
+      "Bytes": 51728,
+      "SHA256": "49d81268533b8b4968d8efe816ddc8505a606bf8c746e5eb6418ed10bda581d3",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/HabitatFloor_SaltglassReach.glb",
+      "Bytes": 54520,
+      "SHA256": "b304678e95d7a7c5d7513c7e514fba784190a7dc9cdff1ea0df3c0bb4171d500",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/HabitatFloor_SaltglassReach_LOD1.glb",
+      "Bytes": 51660,
+      "SHA256": "1f97f9e6654828cd3e9a4a684740c2314b11e275a047d19ebab210caba3ed6c2",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/HabitatFloor_SunlitShelf.glb",
+      "Bytes": 54512,
+      "SHA256": "c1ade5b621b225ccc59744497408bc4865fc7c84a334841e93d6d9690d098c02",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/HabitatFloor_SunlitShelf_LOD1.glb",
+      "Bytes": 51640,
+      "SHA256": "8f7849833cad28e466840af7bf6d77a44ea8a01f285ae2c38979154e0d887164",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/creature_vfx_textures/CreatureVFX_Contact.png",
+      "Bytes": 137538,
+      "SHA256": "c1680735cef0bc2310c9099f5171ccefa5e09cee31e1ac07a9e2310afb4a895b",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/creature_vfx_textures/FX_CaptureSecuredGlint_4x4.png",
+      "Bytes": 163010,
+      "SHA256": "4da413ab103f34c50fa98abb3c67ad047e5c6852a3220a293635e0dd93f65bcf",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/creature_vfx_textures/FX_CaptureSecuredGlint_Static.png",
+      "Bytes": 12475,
+      "SHA256": "c0ab6adbff6e68e2d87fa07c25cfa81827601ac88f29e3cb584687ccbb6d914a",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/creature_vfx_textures/FX_CreatureSiltWake_4x4.png",
+      "Bytes": 156310,
+      "SHA256": "5dad6b3c4a71dda9082a7aaafcd29a1b8d3751fdc4ef8a8dd499c9f84036329f",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/creature_vfx_textures/FX_CreatureSiltWake_Static.png",
+      "Bytes": 12870,
+      "SHA256": "9303f69bcf3263e82489a52325f7cd80589f28266c441b276f42c63d25f77eb5",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/creature_vfx_textures/FX_CreatureWarningRipple_4x4.png",
+      "Bytes": 150913,
+      "SHA256": "dd8c8e2cd4369150b5830de7d8efcc19e657701c51ca1480246d6658169fbb66",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/creature_vfx_textures/FX_CreatureWarningRipple_Static.png",
+      "Bytes": 11541,
+      "SHA256": "6ac7c8582365e34276d73ffa878b591fc5e242b96d2c11f5ef63d367b7e470b8",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/creature_vfx_textures/creature_vfx_manifest.json",
+      "Bytes": 5174,
+      "SHA256": "15129937afbad7039bfd942ed2dd0caaed090422503632721235de4bff815517",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/seabed_material_refit_manifest.json",
+      "Bytes": 8566,
+      "SHA256": "1110c365dccbb9838895ac4effa23ac8e8ae36c132e5888c90617fd9b40303db",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/seabed_native_import_registry.json",
+      "Bytes": 29558,
+      "SHA256": "7929e1a2bd0d1060ef952fcf5cad129b93b7500984ea32125291291c42fd9c3b",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_creature_vfx_atlas.py",
+      "Bytes": 9925,
+      "SHA256": "53410057b4fea99eb4a599156ce2049352d754134bf80defb4be17c3341a42dd",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_environment_vfx_refit.py",
+      "Bytes": 15295,
+      "SHA256": "820b7fd75699d3f6460e6f34208bb36575b2d5e0316b6cb71eff9655f20cec6c",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_world_art.py",
+      "Bytes": 70845,
+      "SHA256": "e64eadbf86d28462a27a86671593dea4e6805571e1ff89d23f68221db2382446",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/preview_environment_optics.py",
+      "Bytes": 7379,
+      "SHA256": "ee6bb0140b23f681ee7f1607e99367db2daf1b95c8ce5f226ca31e6a6abfbeb0",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/recolor_seabed_materials.py",
+      "Bytes": 6682,
+      "SHA256": "92a39233926a66a4c0bcd1bee0d97bc88792bee39f2f2c7b018e993e64617549",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_geometry_manifest.json",
+      "Bytes": 8426,
+      "SHA256": "19c7d525875d44207f046dacc47623bb8d24cb2079fb2382a7fdbf7a0e290c72",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/FX_AquaBubble.png",
+      "Bytes": 8616,
+      "SHA256": "68049c90c7da920628ef4cc6f931796c3699c4810eeb6d26663f989a1bea8f38",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/FX_CausticFine.png",
+      "Bytes": 42009,
+      "SHA256": "44da66641650206da2953dbeb9aead890a027aaf336f1c15a891458afdfc7386",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/FX_CausticPattern.png",
+      "Bytes": 39532,
+      "SHA256": "223146c0bed14e2045a93834b8345460f1d89097c36c6ff68f71e9fc92a939f8",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/FX_GodRay_Gradient.png",
+      "Bytes": 7202,
+      "SHA256": "f49449945f5dfda1f9361978aeac99d5d6cd6efd9259979382feb1bec6b81e00",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/FX_RainStreak.png",
+      "Bytes": 1338,
+      "SHA256": "7777ba88f6f7c6259356f8fa482083ebd8a4dc80c53c41d3686c65a322d5fc65",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/FX_ShoreFoam.png",
+      "Bytes": 38195,
+      "SHA256": "067f0fcbf5b6335812dc88f99cd888ab9f2fe863427a7915467f1709f7915b8c",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/FX_StormShelf.png",
+      "Bytes": 89363,
+      "SHA256": "4eaf5df195869895791aa14b14ada27126aa4881f4c13e221ed87e521d9ae60e",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/FX_SubBubble_Rim.png",
+      "Bytes": 12926,
+      "SHA256": "079670dc69ccfd20f27b3312a9f2597fd8e8bddf0db330be0edff730b88dba08",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/FX_SubWake_Ripple.png",
+      "Bytes": 17314,
+      "SHA256": "1e13d38df7b6ec28113f228bcaced47f215ae79b4dc73f96083e0bb71888e7f4",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/FX_WaterMote.png",
+      "Bytes": 1116,
+      "SHA256": "58cf907a32197f1b4db7c4b346c2e6ba285f50ee6401caf5320a536a0ae716d7",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/WaterSurface_CellOverlay.png",
+      "Bytes": 143576,
+      "SHA256": "e254b3e72456ca3d4a8f3ad1399f967a875f8586f3578092541363456f598c57",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/WaterSurface_Fresh_Color.png",
+      "Bytes": 382953,
+      "SHA256": "eea9e7d31906bc4785b4d004d317f5eddc272faff54b13bd646893db3b68e086",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/WaterSurface_Salt_Color.png",
+      "Bytes": 388531,
+      "SHA256": "d91d9a8c52f7e504bde16def2277f0783f2208a1a3886361f376febb1d71a5be",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/submarine_motion_vfx_manifest.json",
+      "Bytes": 956,
+      "SHA256": "dba575d915372cd986cbf4da17380611023580d146879ab0ef80f96418603cbb",
+      "New": true
+    },
+    {
+      "Path": "assets/models/overhaul_world/vfx_textures/vfx_manifest.json",
+      "Bytes": 4755,
+      "SHA256": "c73b0979eee6c8457af942b8fe46f64a9a69e88c3807c37ee785991fbc26b5e3",
+      "New": true
+    },
+    {
+      "Path": "docs/V12_ENVIRONMENT_VFX_REFIT.md",
+      "Bytes": 7733,
+      "SHA256": "0c1b8a29620c3acf90bbe4c005bc9a0d6a7a08abfd0c991cc5f5ca7b47a28bf3",
+      "New": true
+    },
+    {
+      "Path": "docs/overhaul/AUDIO_VISUAL_SUCCESSOR_MANIFEST.json",
+      "Bytes": 5888,
+      "SHA256": "abcfc2f887159fc2842ee9b98a85ccaed6fbd58cbd969ba106eb745d225f5683",
+      "New": true
+    },
+    {
+      "Path": "docs/overhaul/CREATURE_REACTION_VFX.md",
+      "Bytes": 4495,
+      "SHA256": "d36b4afdbdad67f5b1751b3624da75c565aa69b4debb6541c0856e2a0d97d6c3",
+      "New": true
+    },
+    {
+      "Path": "docs/overhaul/CREATURE_VFX_ATLAS_HANDOFF.md",
+      "Bytes": 4004,
+      "SHA256": "aca67c62b9fb1febf258096cb71b23e434e0685d659de3987363c243f661bc34",
+      "New": true
+    },
+    {
+      "Path": "docs/overhaul/MERCHANT_AUTHORITY.md",
+      "Bytes": 6946,
+      "SHA256": "1d06fa6b1a8cb79e270b3d80cd0ca83fb4ba9132eb1f83d6f918ccb8a9f65d8a",
+      "New": true
+    },
+    {
+      "Path": "docs/overhaul/MERCHANT_RUNTIME_HANDOFF.md",
+      "Bytes": 4520,
+      "SHA256": "391ca8f3c2936abd691da0e78e57968104ee637165857f17023b7a9d72d4253e",
+      "New": true
+    },
+    {
+      "Path": "docs/overhaul/NATIVE_IMPORT_HANDOFF.md",
+      "Bytes": 7626,
+      "SHA256": "e9b0d7b1c5910517275609e468ca5fada09a1fe0eb86ff00535f962e7465e180",
+      "New": false
+    },
+    {
+      "Path": "docs/overhaul/SEABED_MATERIAL_REFIT.md",
+      "Bytes": 1970,
+      "SHA256": "e284d09ea166b347cae03ae2c0e9140e2f2222ea65cfa72f9e5a585388e19996",
+      "New": true
+    },
+    {
+      "Path": "docs/overhaul/UI_EFFECTS_MERCHANT_QA.md",
+      "Bytes": 6848,
+      "SHA256": "f32cf9f95c36d1fce787f992472f2190c7f19bbe068637a673cd1b87ec5d46ce",
+      "New": true
+    },
+    {
+      "Path": "docs/overhaul/VFX_IMPORT_REGISTRY.json",
+      "Bytes": 18370,
+      "SHA256": "939a9deeec559f45c7a213580ecf019eaa06643e23fce6f90a711fe67def529f",
+      "New": true
+    },
+    {
+      "Path": "src/aquarium/AquariumRules.luau",
+      "Bytes": 41895,
+      "SHA256": "1494e92d3d6a62e1812b2d2485c47a1cbed071b62c1daf1b0b29e29be0103f2b",
+      "New": false
+    },
+    {
+      "Path": "src/aquarium/MerchantAccessService.luau",
+      "Bytes": 4536,
+      "SHA256": "47b06dcd06e5e6290dd8c98f07e3d6f4cd547b58d4a0aa8c8f5a84672031b773",
+      "New": true
+    },
+    {
+      "Path": "src/aquarium/MerchantCatalog.luau",
+      "Bytes": 2108,
+      "SHA256": "c03fe513fa5ed3af8511cb2f85ae5f6ab88dddc98e23a8270d35ee8fc7235b78",
+      "New": true
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "Bytes": 93745,
+      "SHA256": "9f36d8d7be4875539bfc2bd4688856c48817c7719822912f795ece9b996fa568",
+      "New": false
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUILayout.luau",
+      "Bytes": 10528,
+      "SHA256": "4a3d6c0ef38577f541e1caee1e1c8bff420326be514b724e6add8efc116c4ed7",
+      "New": false
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIModel.luau",
+      "Bytes": 39936,
+      "SHA256": "96b9d3a8772ea7aff10040b7491cf0a11c075d79899767d8643d05d3b905c1ad",
+      "New": false
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUITheme.luau",
+      "Bytes": 16354,
+      "SHA256": "6cb5198bdd1b8bc57dd59929f5357934631c086c7b86e1f826d811c9d73e821a",
+      "New": false
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIViews.luau",
+      "Bytes": 62999,
+      "SHA256": "f2275707969e66ab3c0fa8bebf4a3759d08c5cdaa64d2734b9abe2f946355e21",
+      "New": false
+    },
+    {
+      "Path": "src/overhaul_world/VisitorAvatarFactory.luau",
+      "Bytes": 16768,
+      "SHA256": "04c7fbedaf6c7c5ba14ac2a82275306c72788da23ac0a2c3e56b0e553b4aabad",
+      "New": false
+    },
+    {
+      "Path": "src/overhaul_world/WorldAmbience.luau",
+      "Bytes": 58722,
+      "SHA256": "fab7aeb134e11a330ce587c460b1c3788424e59163b8e260e47f50d8a1dd657f",
+      "New": false
+    },
+    {
+      "Path": "src/overhaul_world/WorldArtBounds.luau",
+      "Bytes": 21966,
+      "SHA256": "8486d5baacb5ff583c8c67ba8ffe4d35d60deca03115ac0c29570b3c64cecb30",
+      "New": false
+    },
+    {
+      "Path": "src/overhaul_world/WorldBuilder.luau",
+      "Bytes": 47909,
+      "SHA256": "b078c8f5844622b46e7dfd859a75e9815018d82f3aceb7fc81f142490357b046",
+      "New": false
+    },
+    {
+      "Path": "src/overhaul_world/WorldConfig.luau",
+      "Bytes": 26434,
+      "SHA256": "41ce29dcafe74782173684afa1a5e220d43e3dc670c62afd94776b153f35c4ba",
+      "New": false
+    },
+    {
+      "Path": "src/overhaul_world/WorldOpticsRules.luau",
+      "Bytes": 3028,
+      "SHA256": "78ba0865c04a585cb0e0ef3b8a4eae8f27da6d1731c13af8e118852195fcee34",
+      "New": false
+    },
+    {
+      "Path": "src/overhaul_world/WorldSurfacePresentation.luau",
+      "Bytes": 18529,
+      "SHA256": "36bb72052b0f7bf66cc8215ca87cb0cba060e4bb88e6e1c1b76962c9b25ab979",
+      "New": false
+    },
+    {
+      "Path": "src/subcapture/CreatureReactionVfxClient.luau",
+      "Bytes": 14604,
+      "SHA256": "3ee086b873f5f4a71dfc1d6a57eb624482f6e1e049cd7b66fc2d5b5914111859",
+      "New": true
+    },
+    {
+      "Path": "src/subcapture/CreatureReactionVfxRules.luau",
+      "Bytes": 7380,
+      "SHA256": "d8b3e95341830ab45ddfd5db6b3523a2d2032a6ec9adcf5365489c2e43b82607",
+      "New": true
+    },
+    {
+      "Path": "src/subcapture/CreatureVfxClient.luau",
+      "Bytes": 9162,
+      "SHA256": "0127ca4cff026fdd9c204e9e0f97dd6329d383f169257e26c599faed46ce1560",
+      "New": false
+    },
+    {
+      "Path": "src/subcapture/SubCaptureClient.luau",
+      "Bytes": 39865,
+      "SHA256": "a010202760e14b87034e88bcad7ed1fda110d859a5ca13fa5451be7e5f5ff13f",
+      "New": false
+    },
+    {
+      "Path": "src/submarine/SubmarineBootstrap.server.luau",
+      "Bytes": 45485,
+      "SHA256": "37d1530187cd698bc0ce06a00bdd18cb572ebbc687d579f0990df6142cbce5e7",
+      "New": false
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "Bytes": 29950,
+      "SHA256": "70ce16cd3e21e315efd878b95af39bcdb980f50a6a67c76461fb6667e18e6220",
+      "New": false
+    },
+    {
+      "Path": "src/submarine/SubmarineInteractionContext.luau",
+      "Bytes": 8223,
+      "SHA256": "d5c424c8fa8a118c138861b8921eb099ec487ca5c4789fddf0f37a1e5134ec63",
+      "New": false
+    },
+    {
+      "Path": "src/submarine/SubmarineStatusPresentation.luau",
+      "Bytes": 18897,
+      "SHA256": "6b082f2306f4c9b6c60d721a14a1944736ae7360a14bfb296603f207514df095",
+      "New": false
+    },
+    {
+      "Path": "tests/test_aquarium_v12_world_ui_integration.luau",
+      "Bytes": 23581,
+      "SHA256": "01ac1af87759189223a7bc7340ae414bd78db31309d916aad04f07cf459ddb9d",
+      "New": false
+    },
+    {
+      "Path": "tests/test_overhaul_v12_ui.luau",
+      "Bytes": 28674,
+      "SHA256": "cb45eb6049ed5bcdd9a69640e23df9e263f38500b9c13fd9f6cc681b325334b1",
+      "New": false
+    },
+    {
+      "Path": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "Bytes": 44075,
+      "SHA256": "747b783804f749f4fcbdb1796b2f830c8c21790ea4e2cea7c637b804a66d1279",
+      "New": false
+    },
+    {
+      "Path": "tests/test_submarine_v12_status_presentation.luau",
+      "Bytes": 11305,
+      "SHA256": "82b83bcd16469a140695fdd596df9d393ac8a28721ca69aac695f23932fedb5d",
+      "New": false
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "Bytes": 6740,
+      "SHA256": "c07fa00e2e1063b48fbfe07cf1a74fd01b783774ab11240fbe34dd4f35eb0c85",
+      "New": false
+    },
+    {
+      "Path": "tests/test_v12_capture_client_boundaries.luau",
+      "Bytes": 9195,
+      "SHA256": "8d2a4673fabba0c63c9f340fb5f324893802560042f934036a42b4417a8b4e72",
+      "New": false
+    },
+    {
+      "Path": "tests/test_v12_creature_control_vfx_pool.luau",
+      "Bytes": 4561,
+      "SHA256": "8d55c081e64fa63c23586a915738fa4f729c221d43f982e2b58b00d9b3a0c2b9",
+      "New": true
+    },
+    {
+      "Path": "tests/test_v12_creature_reaction_vfx.luau",
+      "Bytes": 17354,
+      "SHA256": "81ccae339d85484c08ee925526f4dd7c3a15649ab52034ecd88fe81a88dd4d05",
+      "New": true
+    },
+    {
+      "Path": "tests/test_v12_creature_vfx_assets.py",
+      "Bytes": 2859,
+      "SHA256": "0e8f35796de9903d18ef7b96ca3c56c67c903a7de3f03dc8844b6fbda999e9e3",
+      "New": true
+    },
+    {
+      "Path": "tests/test_v12_environment_optics_refit.luau",
+      "Bytes": 7630,
+      "SHA256": "7e904f9cf53f547acf3b0617cff23774f94868f9b431b8af3d27d575a0ab29ee",
+      "New": true
+    },
+    {
+      "Path": "tests/test_v12_merchant_access.luau",
+      "Bytes": 12949,
+      "SHA256": "b4ad9b6b33a33af78e0e583f84b80c329e336a19b21bdec2f42d365255701057",
+      "New": true
+    },
+    {
+      "Path": "tests/test_v12_merchant_world.luau",
+      "Bytes": 6994,
+      "SHA256": "730fbc0ae47099709773a04de82c143912970f30f01780bc362d516f8eeae277",
+      "New": true
+    },
+    {
+      "Path": "tests/test_v12_primary_sonar_cue.luau",
+      "Bytes": 3127,
+      "SHA256": "fa6082d97ab36ed6e0258660479bb143957bbb3f3eea0a81b181e260731deb96",
+      "New": true
+    },
+    {
+      "Path": "tests/test_v12_seabed_material_assets.py",
+      "Bytes": 4050,
+      "SHA256": "addc4200ff72d06e8ef7c490634530bcd0cb079f6b325149b1b76dbc6ef45d08",
+      "New": true
+    },
+    {
+      "Path": "tests/test_v12_seabed_palette.luau",
+      "Bytes": 2532,
+      "SHA256": "f3025d6434ca6742cc1da5dfb7c5678b28bcd4bb95eb39c26775c49ac4255eb3",
+      "New": true
+    },
+    {
+      "Path": "tests/test_v12_submarine_motion_vfx.luau",
+      "Bytes": 21404,
+      "SHA256": "38028a126b64ff6e5627e6dcd609f7b494a1f735f89e022f8da024c9e8b04a18",
+      "New": true
+    },
+    {
+      "Path": "tests/test_v12_vfx_import_registry.py",
+      "Bytes": 1315,
+      "SHA256": "036672e1dfbc7055f7b53ede646159131ddbcb3ea389a87ffa1209312ef2a5fe",
+      "New": true
+    },
+    {
+      "Path": "tests/test_v12_world_presentation_runtime.luau",
+      "Bytes": 48835,
+      "SHA256": "9f0acbe322883f2cd01c8f37258f408a5125b5ef232bce1c56727635ce0d866d",
+      "New": false
+    },
+    {
+      "Path": "tools/audit_v12_vfx_textures.py",
+      "Bytes": 7803,
+      "SHA256": "2ef5e4184dee2c3a2fa06a6edccd7ae32c4ae10d5cebe58f3d037231862d6f39",
+      "New": true
+    },
+    {
+      "Path": "tools/check_v12_deployment.py",
+      "Bytes": 10441,
+      "SHA256": "fb542b15ee68d20a44ca1804c7cb40e98fee3e3c4487ddcebaa8cb3c36452778",
+      "New": false
+    },
+    {
+      "Path": "tools/gen_submarine_motion_vfx_textures.py",
+      "Bytes": 3748,
+      "SHA256": "41979e6027f7c1606e7887879b52e2d03dc772c2e6e2238653a96216ecdea306",
+      "New": true
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "Bytes": 64844,
+      "SHA256": "e041e6440628f2ff7c39922604223dae1b1fcbcfd0500bc770578700d1f2ff15",
+      "New": false
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.py",
+      "Bytes": 15008,
+      "SHA256": "19525c2e0238076424101c92341f7cd4ce5e302ad2284b63dde3329ff3e40394",
+      "New": false
+    },
+    {
+      "Path": "tools/render_creature_reaction_preview.py",
+      "Bytes": 8098,
+      "SHA256": "c3d2a9d21674214709b687759ca74d34f76dd924ad3effa153aa93a33b5ce476",
+      "New": true
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "Bytes": 16765,
+      "SHA256": "cdca6a47cdb9f052f6cebaacb1c9825973308839d87ebff484313746a3aa530f",
+      "New": false
+    }
+  ],
+  "ChangedPathsExcludingLedger": 103,
+  "NewPaths": 72,
+  "Audio": {
+    "SelectedNativeSourceTemplates": 79,
+    "OriginalSelectionManifestSHA256": "5cf0eb72394ef836d370fc6d1d038622d3d84942c730222c64a5ea020de1e72e",
+    "ImmutableHistoricalRows": 109,
+    "AuthorizedSourceDeltas": 8,
+    "NoAudioMediaChanges": true
+  },
+  "Visual": {
+    "PNGTextures": 19,
+    "PNGBytes": 1679790,
+    "DecodedRGBABytes": 8568832,
+    "ExistingWaterGeometryWithLOD": 6,
+    "ExistingSeabedMaterialOnlyWithLOD": 8,
+    "RobloxAssetRegistration": "None; private native import pending"
+  },
+  "Validation": {
+    "Lune": [
+      66,
+      66
+    ],
+    "Python": [
+      12,
+      12
+    ],
+    "SyntaxFiles": 158,
+    "DeploymentDestinations": 93,
+    "Entrypoints": 7,
+    "NativeStudio": "not performed",
+    "RobloxDeclarationLSP": {
+      "SyntaxErrors": 0,
+      "TypeDiagnostics": 200,
+      "LintDiagnostics": 17
+    },
+    "ActualWidgetCallbackChecks": 247,
+    "ActualMerchantAccessChecks": 219,
+    "ActualWorldUIIntegrationChecks": 621,
+    "MerchantNativeGeometryChecks": 248,
+    "CombinedVFXSourceChecks": 188,
+    "RawSeabedChecks": 195,
+    "FallbackSeabedChecks": 184,
+    "AcceptedCreatureReactionChecks": 4368,
+    "ControlVFXPoolChecks": 215,
+    "SubmarineMotionChecks": 561,
+    "NativeWorldPresentationChecks": 408,
+    "CanonicalSonarChecks": 14
+  }
+}
