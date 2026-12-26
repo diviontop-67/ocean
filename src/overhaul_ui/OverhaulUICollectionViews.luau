@@ -1,0 +1,558 @@
+--!nonstrict
+-- Original, compact collection/manifest panels. Only accepted private DTOs
+-- determine ownership, discovery, values, tank fit and current voyage cargo.
+-- Views never grant or speculate about inventory. Native glyphs are symbolic,
+-- not rendered draft fish. At most one approved hero ViewportFrame per panel.
+local T=if script then require(script.Parent.OverhaulUITheme) else nil
+local U=if script then require(script.Parent.OverhaulUIModel) else require('./OverhaulUIModel')
+local Creatures=if script then require(game:GetService('ReplicatedStorage'):WaitForChild('SubcaptureShared'):WaitForChild('CreatureCatalog')) else require('../subcapture/CreatureCatalog')
+local V={}
+local P=T and T.Colors or nil
+local ORDER=table.clone(Creatures.Order);table.insert(ORDER,'MIREMAW')
+V.SpeciesOrder=table.freeze(ORDER);V.PageSize=12
+local rank={};for i,id in ipairs(ORDER)do rank[id]=i end
+local LOC={Stored='Stored',Exhibited='On display',Pod='In pod',CrashEscrow='Recovering'}
+local function finite(n)return type(n)=='number' and n==n and math.abs(n)<=1e12 end
+local function int(n,lo,hi)return finite(n) and n%1==0 and n>=lo and n<=hi end
+local function named(id)return type(id)=='string' and #id>0 and #id<=128 end
+local function species(cat,id)return type(cat)=='table' and type(cat.Species)=='table' and cat.Species[id] or nil end
+local function dict(v)return if type(v)=='table' then v else {} end
+local function pretty(id)return if named(id) then (id:gsub('(%l)(%u)','%1 %2'):gsub('_',' ')) else '—' end
+local function exact(n)return if finite(n) then U.exactCoins(n) else '—' end
+function V.formatKg(n)
+ if not finite(n) or n<0 then return '—' end
+ local clean=string.format('%.3f',n):gsub('0+$',''):gsub('%.$','')
+ return clean..' kg'
+end
+function V.date(n)
+ -- Actual Workspace:GetServerTimeNow is Unix seconds. Old test/legacy
+ -- relative clock values do not become misleading dates in Jan 1970.
+ if not int(n,946684800,4102444800) then return 'Date unavailable' end
+ local ok,date=pcall(os.date,'!*t',n)
+ local months={'Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'}
+ if ok and type(date)=='table' and int(date.month,1,12) and int(date.day,1,31) and int(date.year,2000,2100)then return string.format('%02d %s %04d UTC',date.day,months[date.month],date.year)end
+ return 'Date unavailable'
+end
+function V.indexRows(profile,cat)
+ local p=dict(profile);local index=dict(p.FishIndex);local held,displayed={},{}
+ local tanks=dict(dict(p.Aquarium).Tanks)
+ for id,s in pairs(dict(p.Specimens))do
+  if type(s)=='table' and species(cat,s.SpeciesId) and int(s.Count,1,7) then
+   held[s.SpeciesId]=(held[s.SpeciesId]or 0)+s.Count
+   local tank=s.TankId and tanks[s.TankId]
+   if s.Location=='Exhibited' and type(tank)=='table' and tank.SpecimenId==id then displayed[s.SpeciesId]=(displayed[s.SpeciesId]or 0)+s.Count end
+  end
+ end
+ local rows,discovered,apex={},0,false
+ for i,id in ipairs(ORDER)do
+  local d=species(cat,id);local e=index[id]
+  if d then
+   local found=type(e)=='table' and int(e.Count,1,1e12) and cat.SizeOrder[e.BestSize]~=nil
+   local r={SpeciesId=id,Ordinal=i,Discovered=found,Apex=id=='MIREMAW'}
+   if found then
+    r.Name=d.Name;r.Rarity=d.Rarity;r.WaterType=d.Water;r.FirstAt=e.FirstAt;r.BestSize=e.BestSize;r.Lifetime=e.Count
+    r.Owned=held[id] or 0;r.Displayed=displayed[id] or 0
+    if r.Apex then apex=true;r.Banked=dict(p.Miremaw).RewardBanked==true or dict(p.Trophies).MiremawKeeper==true else discovered+=1 end
+    local creature=Creatures.Species[id];r.Zones=creature and table.clone(creature.Zones) or {}
+   end
+   table.insert(rows,r)
+  end
+ end
+ return {Rows=rows,Count=discovered,Total=#Creatures.Order,ApexDiscovered=apex,Known=type(p.FishIndex)=='table'}
+end
+local function rowOf(id,s,cat)
+ if not named(id) or type(s)~='table' or not LOC[s.Location] then return nil end
+ local d=species(cat,s.SpeciesId);if not d or not int(s.Count,1,7) or not cat.SizeOrder[s.SizeClass] then return nil end
+ local best=cat.SchoolBestSize(s.SizeClass,s.Count,s.SchoolSizes);local hist=cat.SchoolHistogram(s.SizeClass,s.Count,s.SchoolSizes)
+ if not best or not hist then return nil end
+ local mass=if finite(s.MassGrams) and s.MassGrams>=0 then s.MassGrams/1000 elseif finite(s.MassKg) and s.MassKg>=0 then s.MassKg else nil
+ return {Id=id,SpeciesId=s.SpeciesId,Name=d.Name,Rarity=d.Rarity,WaterType=d.Water,SizeClass=s.SizeClass,BestSize=best,Count=s.Count,Histogram=hist,SchoolSizes=s.SchoolSizes,MassKg=mass,Quality=if s.Quality=='Perfect' then 'Perfect' elseif s.Quality=='Secure' then 'Secure' else 'Not recorded',Location=s.Location,TankId=s.TankId,ExpeditionId=s.ExpeditionId,CapturedAt=s.CapturedAt,SaleCoins=if finite(s.SaleCoins) and s.SaleCoins>=0 then s.SaleCoins else nil,Sellable=s.Sellable==true and not d.Apex,Favourite=s.Favourite==true,AttractionPoints=if finite(s.AttractionPoints) then s.AttractionPoints else nil,Apex=d.Apex==true}
+end
+local function matches(value,filter)return not named(filter) or filter=='All' or value==filter end
+function V.specimenRows(profile,cat,filters)
+ local rows={};local f=dict(filters)
+ for id,s in pairs(dict(dict(profile).Specimens)) do
+  local e=rowOf(id,s,cat)
+  if e and matches(e.Location,f.Location) and matches(e.WaterType,f.Water) and matches(e.Rarity,f.Rarity) and matches(e.SpeciesId,f.Species) then table.insert(rows,e)end
+ end
+ table.sort(rows,function(a,b)
+  if a.Location~=b.Location then return a.Location<b.Location end
+  if a.SpeciesId~=b.SpeciesId then return (rank[a.SpeciesId]or 99)<(rank[b.SpeciesId]or 99) end
+  if a.CapturedAt~=b.CapturedAt and finite(a.CapturedAt) and finite(b.CapturedAt) then return a.CapturedAt>b.CapturedAt end
+  return a.Id<b.Id
+ end)
+ return rows
+end
+function V.page(rows,page,selected)
+ local pages=math.max(1,math.ceil(#rows/V.PageSize));page=if finite(page) then math.clamp(math.floor(page),1,pages) else 1
+ local found=nil;for i,e in ipairs(rows)do if e.Id==selected then found=e;page=math.floor((i-1)/V.PageSize)+1;break end end
+ local out={};for i=(page-1)*V.PageSize+1,math.min(page*V.PageSize,#rows)do table.insert(out,rows[i])end
+ return {Items=out,Page=page,Pages=pages,Total=#rows,Selected=found and found.Id,Hero=found}
+end
+function V.compatible(cat,item,tankId,water)
+ if type(item)~='table' or not cat then return false,'UnknownSpecimenOrTank' end
+ local best=cat.SchoolBestSize(item.SizeClass,item.Count,item.SchoolSizes)
+ if not best then return false,'InvalidSchool' end
+ return cat.Compatible(item.SpeciesId,best,tankId,water)
+end
+-- Exact expedition identity is required for real deployed trips. Legacy
+-- headless fixtures had no expedition id; only their all-nil records match.
+function V.cargo(profile,vehicle,capture,cat)
+ local p,v,c=dict(profile),dict(vehicle),dict(capture)
+ if v.Phase~='Flight' and v.Phase~='Capture' then return {Active=false,Rows={}} end
+ local key=if named(v.ExpeditionId) then v.ExpeditionId else tostring(v.WorldSessionId)..':'..tostring(v.Generation)..':'..tostring(v.VehicleId)
+ local trip=if named(v.ExpeditionId) then v.ExpeditionId else nil
+ if p.ActiveFrame~=v.FrameId or p.OwnerUserId~=v.OwnerUserId or type(p.Specimens)~='table' then return {Active=true,Ready=false,Rows={}} end
+ local rows,foreign={},false;local regular,fish,mass,large,giantFish,giantMass=0,0,0,0,0,0;local missingMass=false
+ for _,e in ipairs(V.specimenRows(p,cat,{Location='Pod'}))do
+  if e.ExpeditionId==trip then
+   table.insert(rows,e);if e.MassKg==nil then missingMass=true end
+   if e.Apex then large+=1;giantFish+=e.Count;giantMass+=e.MassKg or 0 else regular+=1;fish+=e.Count;mass+=e.MassKg or 0 end
+  else foreign=true end
+ end
+ local current=c.SessionId==key and (c.ExpeditionId==nil or c.ExpeditionId==trip) and finite(c.ServerTime)
+ -- Never display another trip's aggregate when known foreign sealed rows
+ -- exist, even if a prior private snapshot has not yet caught up.
+ local source=if foreign then {} elseif current then c else p
+ local function value(k)
+  local x=source[k];if not foreign and x==nil and current then x=p[k] end
+  return if finite(x) and x>=0 then x else nil
+ end
+ local cap,capMass,bossCap,bossCapMass=value('PodCapacity'),value('PodMassCapacityKg'),value('LargePodCapacity'),value('LargePodMassCapacityKg')
+ local used,usedMass,num,boss,bossMass,bossNum=value('PodCount'),value('PodMassKg'),value('PodFishCount'),value('LargePodCount'),value('LargePodMassKg'),value('LargePodFishCount')
+ local function neq(a,b)return a~=nil and math.abs(a-b)>.0006 end
+ local syncing=foreign or missingMass or not used or not usedMass or not num or neq(used,regular) or neq(usedMass,mass) or neq(num,fish) or neq(boss,large) or neq(bossMass,giantMass) or neq(bossNum,giantFish)
+ return {Active=true,Ready=true,Rows=rows,Syncing=syncing,PodCount=used,PodCapacity=cap,MassKg=usedMass,CapacityKg=capMass,FishCount=num,LargeCount=boss,LargeCapacity=bossCap,LargeMassKg=bossMass,LargeCapacityKg=bossCapMass,LargeFishCount=bossNum,OverLimit=source.CargoOverLimit==true}
+end
+-- Income is an aggregate aquarium forecast (floor(total appeal/3), room
+-- visitor cap, shared ticket). There is deliberately NO invented per-fish
+-- revenue allocation or multiplication by school Count. A stored specimen
+-- generates zero while not assigned to a real tank.
+function V.income(profile,item)
+ local a=dict(dict(profile).Aquarium);local tank=item and item.TankId and dict(a.Tanks)[item.TankId]
+ local displayed=item~=nil and item.Location=='Exhibited' and type(tank)=='table' and tank.SpecimenId==item.Id
+ local rate=if finite(a.CoinsPerMin) and a.CoinsPerMin>=0 then a.CoinsPerMin else nil
+ return {Displayed=displayed,PoolCoinsPerMin=rate,SpecimenCoinsPerSecond=if not displayed then 0 else nil,BaseAppeal=item and item.AttractionPoints or nil}
+end
+function V.poolRateText(perMinute)
+ if not int(perMinute,0,1e12) then return 'Aquarium income updating' end
+ if perMinute%60==0 then return 'Aquarium avg: '..exact(perMinute/60)..' Coins/s' end
+ local seconds=string.format('%.2f',perMinute/60):gsub('0$',''):gsub('%.$','')
+ return 'Aquarium avg: '..(if perMinute%3==0 then ''else '~')..seconds..' Coins/s ('..exact(perMinute)..'/min)'
+end
+-- Native layout. Use semantic dark UI palette so every label stays legible
+-- when the broader interface's palette is refined. No asset IDs.
+local function rgb(r,g,b)return Color3.fromRGB(r,g,b)end
+local function hue(r)
+ return if r=='Apex' then rgb(255,209,75) elseif r=='Rare' then rgb(222,151,255) elseif r=='Uncommon' then rgb(79,224,255) elseif r=='Common' then rgb(100,240,139) else rgb(158,190,209)
+end
+local function trim(o,accent,rounding,selected)
+ local edge=o:FindFirstChildOfClass('UIStroke');if edge then edge.Color=rgb(3,9,17);edge.Thickness=3;edge.Transparency=0 end
+ local corner=o:FindFirstChildOfClass('UICorner');if corner then corner.CornerRadius=UDim.new(0,rounding)end
+ local rim=T.make('Frame',o,{Name='EnamelRim',Active=false,BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(3,3),Size=UDim2.new(1,-6,1,-6),ZIndex=o.ZIndex+1})
+ T.round(rim,math.max(4,rounding-3));T.edge(rim,accent,if selected then 2.35 else 1.75,if selected then .02 else .16)
+ return rim
+end
+local function card(parent,name,h,selected,accent)
+ local o=T.panel(parent,name,'dark');o.Size=UDim2.new(1,-2,0,h);o.LayoutOrder=#parent:GetChildren();o.BackgroundTransparency=0;o:SetAttribute('HUDTransparency',0)
+ local header=name=='IndexSummary' or name=='CollectionSummary' or name=='CargoCounters' or name=='GiantCapsule'
+ local edgeTone=accent or (if name=='GiantCapsule' then hue('Apex') elseif header or selected then rgb(61,216,247) else rgb(73,147,185))
+ local g=o:FindFirstChildOfClass('UIGradient')
+ if g then g.Color=ColorSequence.new(if header then edgeTone:Lerp(rgb(6,20,45),.69) elseif selected then edgeTone:Lerp(rgb(8,18,38),.80) else rgb(28,57,91),rgb(8,25,46))end
+ trim(o,edgeTone,13,selected or header)
+ return o
+end
+local function label(p,name,text,size,x,y,w,h,opt)
+ opt=opt or {};opt.Name=name;local o=T.label(p,text,size,opt);o.Position=UDim2.new(x or 0,opt.Offset or 12,0,y);o.Size=UDim2.new(w or 1,opt.Width or -24,0,h)
+ o.TextStrokeColor3=rgb(2,8,18);o.TextStrokeTransparency=if opt.Bold then .30 else .76
+ return o
+end
+local function simple(p,name,text,size,y,h,bold,color,wrap)
+ return label(p,name,text,size,0,y,1,h,{Bold=bold,Color=color or P.White,Wrap=wrap})
+end
+local function button(p,name,text,on,fn,style,x,y,w,h,offset,shrink)
+ local kind=style or 'dark';local b=T.button(p,name,text,kind,nil,fn);b.Object.Position=UDim2.new(x or 0,offset or 12,0,y);b.Object.Size=UDim2.new(w or 1,shrink or -24,0,h or 44);b:set(text,on,kind)
+ local tone=if not on then rgb(87,119,143)elseif kind=='gold'then hue('Apex')elseif kind=='danger'then rgb(255,100,111)elseif kind=='primary'then rgb(74,243,255)else rgb(105,172,215)
+ trim(b.Object,tone,11,false)
+ return b.Object
+end
+local function note(parent,name,a,b)
+ local extra=T.textExtra();local caution=name=='NoCompatibleTank' or name=='CargoLimit' or name=='EscrowReadOnly' or name=='SyncingCargo'
+ local o=card(parent,name,if b then 82+extra*2 else 48+extra,false,if caution then rgb(255,173,62)else nil)
+ simple(o,'Title',a,17,5,28+extra,true,if caution then P.Gold else P.White,true);if b then simple(o,'Body',b,14,30+extra,45+extra,false,P.HudMuted,true)end;return o
+end
+local function shell(p,name,x,y,w,h,quality,unknown,rarity)
+ local f=T.make('Frame',p,{Name=name,Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),BackgroundColor3=P.White,BorderSizePixel=0,ZIndex=p.ZIndex+1});T.round(f,12);T.edge(f,rgb(3,9,17),3,0)
+ local tone=hue(rarity);local top=if unknown then rgb(67,92,119)else tone:Lerp(rgb(17,36,70),.43)
+ local low=if unknown then rgb(19,34,58)else tone:Lerp(rgb(10,21,57),.78)
+ T.gradient(f,top,low,38);trim(f,if quality=='Perfect' then hue('Apex') else tone,12,quality=='Perfect')
+ return f
+end
+local function pictogram(p,key,x,y,w,h,color)
+ if key=='Mass' then
+  local f=T.make('Frame',p,{Name='MassPictogram',Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(w,h),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=p.ZIndex+2})
+  local handle=T.make('Frame',f,{Position=UDim2.fromScale(.34,.07),Size=UDim2.fromScale(.32,.36),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=f.ZIndex+1});T.round(handle,7);T.edge(handle,rgb(3,9,17),3,0);local inner=T.make('Frame',handle,{Position=UDim2.fromScale(.15,.15),Size=UDim2.fromScale(.70,.70),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=handle.ZIndex+1});T.round(inner,6);T.edge(inner,color or P.Mint,1.5,0)
+  local weight=T.make('Frame',f,{Position=UDim2.fromScale(.14,.36),Size=UDim2.fromScale(.72,.54),BackgroundColor3=P.White,BorderSizePixel=0,ZIndex=f.ZIndex+2});T.round(weight,5);T.edge(weight,rgb(3,9,17),2.3,0);T.gradient(weight,color or P.Mint,rgb(22,109,119));return f
+ end
+ local f=T.icon(p,key,color or P.White);f.Position=UDim2.fromOffset(x,y);f.Size=UDim2.fromOffset(w,h);return f
+end
+-- Seven original symbolic silhouettes, not thumbnails or 3D asset art.
+-- These shapes are only used for known specimens; unknown slots always use a
+-- generic question mark icon, preserving discovery reveal. Bounded native GUI
+-- primitives, no asset IDs, color plus recognizable body/fin morphology.
+local SymbolKinds={PEBBLEFIN='Round',DARTFIN='Forktail',BRISTLEBACK='Spiny',NEEDLEFIN='Needle',ANCHORJAW='Broadjaw',GLOWGILL='Lobed',MIREMAW='Leviathan'}
+function V.symbolKind(id,discovered)return if discovered==true then SymbolKinds[id] or 'Unknown' else 'Unknown' end
+local function speciesSymbol(f,id)
+ local kind=V.symbolKind(id,true);if kind=='Unknown' then return nil end
+ local root=T.make('Frame',f,{Name='FishSymbol_'..id,Active=false,Position=UDim2.fromScale(.08,.10),Size=UDim2.fromScale(.84,.76),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=f.ZIndex+3});root:SetAttribute('SymbolKind',kind)
+ local function shape(name,x,y,w,h,c,r,rad,outline)
+  local q=T.make('Frame',root,{Name=name,Active=false,Position=UDim2.fromScale(x,y),Size=UDim2.fromScale(w,h),Rotation=r or 0,BackgroundColor3=c,BorderSizePixel=0,ZIndex=root.ZIndex+1});T.make('UICorner',q,{CornerRadius=UDim.new(rad or .5,0)})
+  if outline~=false then T.edge(q,rgb(3,9,17),1.35,0)end;return q
+ end
+ local black=rgb(9,15,29);local shine=rgb(255,248,218);local teal=rgb(37,207,214)
+ local function eye(x,y,size,gold)
+  shape('EyeRim',x,y,size,size,if gold then rgb(255,198,67)else shine,0,.5,false)
+  shape('Pupil',x+size*.36,y+size*.22,size*.50,size*.67,black,0,.5,false)
+ end
+ if id=='PEBBLEFIN' then
+  shape('FanTail',.08,.33,.30,.34,teal,45,.23);shape('DorsalFin',.40,.18,.21,.23,teal,-24,.2)
+  shape('RoundBody',.25,.23,.60,.58,rgb(249,124,42),0,.49)
+  shape('CreamCheek',.53,.49,.25,.22,shine,-9,.48,false);shape('Belly',.34,.60,.36,.14,shine,0,.5,false)
+  eye(.69,.35,.13)
+ elseif id=='DARTFIN' then
+  shape('ForkUpper',.06,.33,.27,.13,teal,-29,.19);shape('ForkLower',.06,.54,.27,.13,teal,29,.19)
+  shape('DorsalFin',.43,.27,.24,.18,rgb(54,159,204),-21,.18)
+  shape('SwiftBody',.24,.39,.64,.27,rgb(177,225,240),0,.49);shape('SwiftStripe',.30,.49,.41,.055,rgb(0,143,200),0,.5,false)
+  shape('GoldTailTip',.045,.36,.10,.08,rgb(255,220,64),-29,.25,false);eye(.73,.43,.10)
+ elseif id=='BRISTLEBACK' then
+  shape('SmallTail',.08,.38,.26,.27,teal,45,.22)
+  for i=1,5 do shape('DorsalSpine'..i,.32+(i-1)*.097,.13+math.abs(i-3)*.032,.10,.22,teal,(i-3)*13,.12)end
+  shape('RoundSpinyBody',.26,.27,.58,.55,rgb(249,95,67),0,.47)
+  shape('YellowGill',.45,.51,.17,.16,rgb(255,219,68),-13,.48,false);eye(.67,.38,.13)
+ elseif id=='NEEDLEFIN' then
+  shape('ForkUpper',.06,.34,.24,.11,rgb(99,98,233),-28,.20);shape('ForkLower',.06,.53,.24,.11,rgb(99,98,233),28,.20)
+  shape('VioletDorsal',.36,.30,.27,.17,rgb(143,96,245),-12,.15)
+  shape('LongBody',.23,.40,.56,.23,rgb(60,137,223),0,.49)
+  shape('NeedleSnout',.73,.46,.22,.075,rgb(254,144,82),-4,.2);shape('VioletStripe',.28,.42,.42,.055,rgb(164,115,252),0,.5,false);eye(.67,.43,.10)
+ elseif id=='ANCHORJAW' then
+  shape('StoutTail',.08,.38,.27,.29,rgb(84,162,122),45,.24);shape('ArmoredBody',.25,.34,.56,.37,rgb(84,154,106),0,.45)
+  shape('BroadHead',.47,.25,.40,.50,rgb(130,183,117),0,.24);shape('StoneJaw',.48,.54,.41,.22,rgb(185,185,164),-5,.24)
+  shape('RockGill',.41,.28,.14,.16,rgb(154,172,141),20,.18);eye(.70,.34,.11)
+ elseif id=='GLOWGILL' then
+  shape('LobeTailTop',.09,.23,.26,.26,rgb(69,229,183),-20,.37);shape('LobeTailLow',.09,.55,.26,.26,rgb(69,229,183),20,.37)
+  shape('LobeDorsal',.39,.17,.29,.26,rgb(115,226,196),-24,.40);shape('LobedBody',.26,.29,.60,.45,rgb(105,82,207),0,.44)
+  shape('GlowBelly',.37,.56,.34,.14,rgb(203,255,225),0,.5,false)
+  for i=1,3 do shape('GlowGill'..i,.45+i*.065,.46,.045,.055,rgb(96,255,206),0,.5,false)end;eye(.72,.38,.11)
+ elseif id=='MIREMAW' then
+  shape('FanTail',.06,.25,.30,.31,rgb(40,145,134),30,.30);shape('BendA',.21,.41,.32,.34,rgb(57,117,113),14,.43);shape('BendB',.37,.36,.32,.32,rgb(46,125,105),-14,.43)
+  for i=1,3 do shape('StonePlate'..i,.36+i*.09,.24,.12,.19,rgb(145,160,154),-8,.16)end
+  shape('LeviathanHead',.56,.29,.32,.46,rgb(56,124,110),0,.36)
+  shape('WhiskerTop',.78,.27,.16,.045,rgb(190,177,116),25,.3,false);shape('WhiskerLow',.77,.69,.16,.045,rgb(190,177,116),-25,.3,false);eye(.74,.39,.105,true)
+ end
+ return root
+end
+local function glyph(f,unknown,rarity,quality,speciesId)
+ local icon=not unknown and speciesSymbol(f,speciesId) or nil
+ if not icon then
+  icon=T.icon(f,'Fish',if unknown then rgb(185,209,224) else P.White);icon.Position=UDim2.fromScale(.13,.10);icon.Size=UDim2.fromScale(.74,.74)
+  for _,part in ipairs(icon:GetDescendants())do
+   if part:IsA('Frame')and part:GetAttribute('TintRole')=='Primary'and (part.Size.X.Scale>=.13 or part.Size.Y.Scale>=.18)then
+    local rim=part:FindFirstChildOfClass('UIStroke');if not rim then rim=T.edge(part,rgb(3,9,17),1.6,0)else rim.Color=rgb(3,9,17);rim.Thickness=1.65;rim.Transparency=.01 end
+   end
+  end
+ end
+ if unknown then local q=T.label(f,'?',17,{Color=P.White,Bold=true,X=Enum.TextXAlignment.Center});q.Position=UDim2.fromScale(.15,.63);q.Size=UDim2.fromScale(.7,.31);q.TextStrokeColor3=rgb(3,9,17);q.TextStrokeTransparency=.15
+ elseif quality=='Perfect' then
+  local badge=T.make('Frame',f,{Name='PerfectQualitySeal',Active=false,Position=UDim2.fromScale(.64,.63),Size=UDim2.fromScale(.33,.33),BackgroundColor3=rgb(124,66,10),BorderSizePixel=0,ZIndex=f.ZIndex+4});T.round(badge,8);T.edge(badge,rgb(5,12,19),2,0);T.gradient(badge,hue('Apex'),rgb(165,83,9));local a=T.icon(badge,'Award',P.Gold);a.Position=UDim2.fromScale(.05,.05);a.Size=UDim2.fromScale(.90,.90)
+ end
+end
+-- Exact artist-approved canonical mesh root only. The current rejected
+-- drafts and ordinary field QA placeholders don't carry this approval.
+function V.approvedTemplate(s,id)
+ local d=Creatures.Get(id);if not d then return nil end
+ local actions=dict(s.Actions);local get=actions.getApprovedCreatureTemplate or actions.getCreatureTemplate
+ if type(get)~='function' then return nil end
+ local ok,template=pcall(get,id)
+ if not ok or not template then return nil end
+ local good,result=pcall(function()
+  if template.Name~=d.Model or template:GetAttribute('TT_CollectionArtApproved')~=true or template.Archivable==false or not (template:IsA('Model') or template:IsA('MeshPart'))then return nil end
+  local mesh=template:IsA('MeshPart')and template or template:FindFirstChildWhichIsA('MeshPart',true)
+  local bone=template:FindFirstChildWhichIsA('Bone',true)
+  if not mesh or not bone then return nil end
+  -- Approved import must have a real nonzero mesh reference, never a QA proxy.
+  local ref=mesh.MeshId
+  if type(ref)~='string' or not ref:match('^rbxassetid://[1-9]%d*$') then return nil end
+  return template
+ end)
+ return if good then result else nil
+end
+local function heroArt(s,p,item,x,y,w,h)
+ local f=shell(p,'SelectedSpecimenHero',x,y,w,h,item.Quality,false,item.Rarity)
+ local template=V.approvedTemplate(s,item.SpeciesId)
+ if template then
+  local viewport=T.make('ViewportFrame',f,{Name='ApprovedSpecimenPreview',BackgroundTransparency=1,Size=UDim2.fromScale(1,1),Ambient=Color3.fromRGB(130,173,190),LightColor=P.HudText,LightDirection=Vector3.new(-.5,-.9,-.65),ZIndex=f.ZIndex+1})
+  local ok=pcall(function()
+   local world=T.make('WorldModel',viewport,{Name='SpecimenWorld'});local clone=assert(template:Clone())
+   if clone:IsA('MeshPart')then local container=T.make('Model',nil,{Name='SpecimenPreview'});clone.Parent=container;clone=container end
+   local parts=0
+   for _,obj in ipairs(clone:GetDescendants())do
+    if obj:IsA('Script')or obj:IsA('LocalScript')or obj:IsA('ModuleScript')or obj:IsA('Sound')or obj:IsA('ParticleEmitter')or obj:IsA('Trail')or obj:IsA('Beam')then obj:Destroy()
+    elseif obj:IsA('BasePart')then parts+=1;obj.Anchored=true;obj.CanCollide=false;obj.CanTouch=false;obj.CanQuery=false;obj.CastShadow=false end
+   end
+   assert(parts>0 and parts<=24,'Preview geometry outside budget')
+   local cf,bounds=clone:GetBoundingBox();local radius=math.max(bounds.X,bounds.Y,bounds.Z);assert(finite(radius)and radius>0 and radius<=128,'Invalid preview bounds')
+   clone:PivotTo(CFrame.new(-cf.Position)*clone:GetPivot());clone.Parent=world;local cam=T.make('Camera',viewport,{FieldOfView=34});cam.CFrame=CFrame.lookAt(Vector3.new(radius*.10,radius*.17,radius*2.03),Vector3.zero);viewport.CurrentCamera=cam
+  end)
+  if ok then return f end;viewport:Destroy()
+ end
+ glyph(f,false,item.Rarity,item.Quality,item.SpeciesId);return f
+end
+local function flags(s)
+ return table.concat({tostring(s.IndexSelectedSpecies),tostring(s.AnimalFilter),tostring(s.AnimalWater),tostring(s.AnimalRarity),tostring(s.AnimalSpecies),tostring(s.AnimalFilterMenu),tostring(s.AnimalPage),tostring(s.Model.SelectedSpecimen),tostring(s.SaleConfirm),tostring(s.ShowFullAnimals)},'|')
+end
+local function redraw(s,fn,toTop)
+ return function()local old=flags(s);fn();if old~=flags(s)then s:uiCue('UI.Select');s:refreshModal();if toTop and s.Body then s.Body.CanvasPosition=Vector2.zero end end end
+end
+local function realOwner(s,action,payload)
+ return s.Model.Pending==nil and type(s.Actions.owner)=='function' and s.Model:canOwnerAction(action,payload)
+end
+local function permitted(s,item,action,payload)
+ local current=rowOf(item.Id,dict(dict(s.Model.Private).Specimens)[item.Id],s.Catalog)
+ if not current or current.SpeciesId~=item.SpeciesId or current.Location=='Pod' or current.Location=='CrashEscrow' or not realOwner(s,action,payload)then return false end
+ if action=='Exhibit' then
+  local tank=dict(dict(s.Model.Private.Aquarium).Tanks)[payload.TankId]
+  return tank~=nil and current.Location~='Pod'and (not tank.SpecimenId or tank.SpecimenId==current.Id)and V.compatible(s.Catalog,current,payload.TankId,tank.WaterType)==true
+ elseif action=='Store' or action=='Feature'then return current.Location=='Exhibited'
+ elseif action=='Sell'then return current.Sellable and current.SaleCoins==item.SaleCoins and payload.Confirm==true
+ elseif action=='FavouriteSpecimen'then return type(payload.Favourite)=='boolean' and current.Favourite~=payload.Favourite end
+ return false
+end
+local function action(s,item,kind,extra)
+ local p={SpecimenId=item.Id};for k,v in pairs(extra or {})do p[k]=v end
+ local session=s.Model.SessionId;local private=s.Model.Private;local generation=private and private.Generation;local plot=private and private.PlotId
+ return permitted(s,item,kind,p),function()local current=s.Model.Private;if current and s.Model.SessionId==session and current.Generation==generation and current.PlotId==plot and permitted(s,item,kind,p)then s:owner(kind,p)end end
+end
+local function ensureScope(s)
+ local p=s.Model.Private;local scope=tostring(s.Model.SessionId)..'/'..tostring(p and p.Generation)..'/'..tostring(p and p.PlotId)
+ if s.CollectionScope and s.CollectionScope~=scope then
+  s.IndexSelectedSpecies=nil;s.AnimalFilter='All';s.AnimalWater='All';s.AnimalRarity='All';s.AnimalSpecies='All';s.AnimalFilterMenu=nil;s.AnimalPage=1;s.ShowFullAnimals=false;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil
+ end
+ s.CollectionScope=scope
+end
+local function speciesSummary(row)
+ return tostring(row.Rarity)..'  ·  '..tostring(row.WaterType)
+end
+local function habitat(row)
+ local names={};for _,id in ipairs(row.Zones or {})do table.insert(names,pretty(id))end;return table.concat(names,' / ')
+end
+function V.index(s,body)
+ ensureScope(s)
+ local model=V.indexRows(s.Model.Private,s.Catalog);local extra=T.textExtra()
+ if not model.Known then note(body,'IndexLoading','Discovery log loading','Your permanent records will appear here.');return end
+ local top=card(body,'IndexSummary',112+extra*2);pictogram(top,'Index',12,5,25,25,P.Cyan);label(top,'Kicker','DISCOVERY LOG',14,0,4,1,23+extra,{Bold=true,Color=P.White,Offset=43,Width=-55})
+ simple(top,'Completion',tostring(model.Count)..' / '..tostring(model.Total)..' species',25,25+extra,34+extra,true,P.HudText)
+ local b=T.bar(top,'DiscoveryProgress',P.Cyan,7);b.Object.Position=UDim2.fromOffset(12,66+2*extra);b.Object.Size=UDim2.new(1,-24,0,7);b:set(model.Total>0 and model.Count/model.Total or 0);T.edge(b.Object,rgb(2,11,26),2,0)
+ simple(top,'Apex','Apex record: '..(if model.ApexDiscovered then 'discovered' else 'undiscovered'),13,80+2*extra,26,false,P.HudMuted)
+ local selected=nil;for _,r in ipairs(model.Rows)do if r.Discovered and r.SpeciesId==s.IndexSelectedSpecies then selected=r;break end end
+ if not selected then s.IndexSelectedSpecies=nil end
+ if selected then
+  local item=selected;local detail=card(body,'DiscoveryDetail',287+extra*5,true,hue(item.Rarity));heroArt(s,detail,item,12,12,80,80)
+  label(detail,'Name',item.Name,21,0,7,1,34+extra,{Bold=true,Color=P.HudText,Offset=104,Width=-116,Wrap=true})
+  label(detail,'Rank',speciesSummary(item),14,0,41+extra,1,44+extra,{Color=hue(item.Rarity),Offset=104,Width=-116,Wrap=true})
+  simple(detail,'Discovery','First recorded: '..V.date(item.FirstAt),14,94+extra*2,29+extra,false,P.HudMuted,true)
+  simple(detail,'Best','Best size: '..item.BestSize,15,123+extra*3,25+extra,true,P.HudText,true)
+  simple(detail,'Lifetime','Lifetime: '..exact(item.Lifetime)..' caught',15,148+extra*4,26,true,P.HudText,true)
+  simple(detail,'OwnerCounts',exact(item.Owned)..' owned  ·  '..exact(item.Displayed)..' displayed',14,176+extra*4,26,false,P.Mint,true)
+  simple(detail,'Habitat',if item.Apex and item.Banked then 'Miremaw Keeper · trophy banked' else habitat(item),13,203+extra*4,29+extra,false,P.HudMuted,true)
+  button(detail,'CloseDiscovery','BACK TO INDEX',true,redraw(s,function()s.IndexSelectedSpecies=nil end,true),'dark',nil,237+extra*5,nil,44)
+ end
+ local compact=body.Size.X.Offset<=330
+ for _,r in ipairs(model.Rows)do
+  local row=card(body,if r.Discovered then 'Discovery_'..r.SpeciesId else 'Undiscovered_'..r.Ordinal,(if compact and r.Discovered then 121 else 90)+extra*2,r==selected,if r.Discovered then hue(r.Rarity)else rgb(105,139,171))
+  local f=shell(row,'DiscoveryGlyph',10,11,52,52,nil,not r.Discovered,r.Rarity);glyph(f,not r.Discovered,r.Rarity,nil,if r.Discovered then r.SpeciesId else nil)
+  local name=if r.Discovered then r.Name elseif r.Apex then 'Apex record' else string.format('Undiscovered %02d',r.Ordinal)
+  label(row,'Name',name,17,0,7,1,26+extra,{Bold=true,Color=P.HudText,Offset=72,Width=if r.Discovered and not compact then -154 else -84})
+  local summary=if r.Discovered then r.Rarity..' · '..r.BestSize..' · '..(if r.Displayed>0 then 'On display' else 'Recorded') else 'Find a new species to reveal'
+  label(row,'Status',summary,13,0,33+extra,1,39+extra,{Color=if r.Discovered then hue(r.Rarity)else P.HudMuted,Offset=72,Width=if r.Discovered and not compact then -154 else -84,Wrap=true})
+  if r.Discovered then
+   local cb=redraw(s,function()s.IndexSelectedSpecies=if r==selected then nil else r.SpeciesId end,true)
+   if compact then button(row,'InspectDiscovery',if r==selected then 'BACK'else 'INSPECT',true,cb,'dark',0,73+extra*2,1,44)
+   else button(row,'InspectDiscovery',if r==selected then 'BACK'else 'VIEW',true,cb,'dark',1,19,0,44,-76,66)end
+  end
+ end
+end
+local function locName(e)return LOC[e.Location] or 'Unknown' end
+local function titleName(e)return e.Name..(if e.Count>1 then ' ×'..e.Count else '') end
+local function sizeText(e)return if e.Count>1 then 'Best '..e.BestSize else e.SizeClass end
+local function sizeBreakdown(e)
+ local h=e.Histogram;return if e.Count>1 and h then string.format('%d small · %d standard · %d large',h[1],h[2],h[3]) else e.SizeClass..' specimen'
+end
+local function priceText(e)return if e.Sellable and e.SaleCoins then 'Sale: '..exact(e.SaleCoins)..' Coins' elseif e.Apex then 'Not for sale' else 'Not for sale' end
+local function summaryCard(s,parent,item,actions)
+ local extra=T.textExtra();local o=card(parent,item.Id,if actions then 154+extra*3 else 93+extra*2,s.Model.SelectedSpecimen==item.Id,hue(item.Rarity))
+ local f=shell(o,'SpecimenGlyph',10,10,56,56,item.Quality,false,item.Rarity);glyph(f,false,item.Rarity,item.Quality,item.SpeciesId)
+ label(o,'Name',titleName(item)..(item.Favourite and ' ★' or ''),18,0,3,1,29+extra,{Bold=true,Color=P.HudText,Offset=78,Width=-90})
+ label(o,'Identity',item.Rarity..' · '..item.WaterType..' · '..sizeText(item),13,0,29+extra,1,28+extra,{Bold=true,Color=hue(item.Rarity),Offset=78,Width=-90,Wrap=true})
+ local inc=V.income(s.Model.Private,item)
+ local status=if inc.Displayed then 'Display · shared income' elseif item.Location=='Exhibited' then 'Display updating' else locName(item)..' · no income'
+ label(o,'Status',status..'\n'..V.formatKg(item.MassKg)..' · '..item.Quality,13,0,54+extra*2,1,34,{Color=P.HudMuted,Offset=78,Width=-90,Wrap=true})
+ if actions then
+  if item.Sellable and item.SaleCoins then pictogram(o,'Coin',78,84+extra*2,20,20,P.Gold)end
+  label(o,'Value',priceText(item),14,0,83+extra*2,1,24+extra,{Bold=true,Color=P.Gold,Offset=if item.Sellable and item.SaleCoins then 101 else 78,Width=if item.Sellable and item.SaleCoins then -113 else -90,Wrap=true})
+  local selected=s.Model.SelectedSpecimen==item.Id
+  button(o,'Details',if selected then 'CLOSE DETAILS' else 'INSPECT',true,redraw(s,function()s.Model.SelectedSpecimen=if selected then nil else item.Id;s.SaleConfirm=nil end,true),if selected then 'dark'else 'primary',0,109+extra*3,1,44)
+ end
+ return o
+end
+local function filterModel(s)return {Location=s.AnimalFilter,Water=s.AnimalWater,Rarity=s.AnimalRarity,Species=s.AnimalSpecies}end
+local function resetPage(s)s.AnimalPage=1;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end
+local function choiceRow(s,parent,key,labelText,values)
+ local extra=T.textExtra();local n=#values;local rows=math.ceil(n/2);local f=card(parent,'Filter_'..key,34+extra+rows*(48+extra))
+ simple(f,'FilterTitle',labelText,14,2,28+extra,true,P.HudText)
+ for i,v in ipairs(values)do local col=(i-1)%2;local ri=math.floor((i-1)/2);local sel=(s[key]or 'All')==v.Value
+  button(f,'Option_'..i,v.Label,true,redraw(s,function()s[key]=v.Value;s.AnimalFilterMenu=nil;resetPage(s)end,true),if sel then 'primary'else 'dark',col*.5,32+extra+ri*(48+extra),.5,44+extra,if col==0 then 10 else 3,-13)
+ end
+end
+local function renderFilters(s,body,allRows)
+ local extra=T.textExtra();local p=card(body,'CollectionFilters',110+extra*2);local compact=body.Size.X.Offset<=300
+ local function narrowText(b,size)local l=b:FindFirstChild('ButtonText');if l then l.TextSize=size;l.Position=UDim2.fromOffset(2,3);l.Size=UDim2.new(1,-4,1,-6)end end
+ local locations={{'All','ALL'},{'Stored','STORE'},{'Exhibited','TANKS'},{'Pod','PODS'}}
+ local current=s.AnimalFilter or 'All'
+ for i,o in ipairs(locations)do local id,text=table.unpack(o);local b=button(p,'Location_'..id,text,true,redraw(s,function()s.AnimalFilter=id;resetPage(s)end,true),if current==id then 'primary'else 'dark',(i-1)/4,7,.25,44+extra,if i==1 then 9 else 3,-10);narrowText(b,if compact then 11 else 12) end
+ local function field(key,caption)
+  local v=s[key];if not named(v)or v=='All'then return caption end
+  local d=key=='AnimalSpecies' and species(s.Catalog,v);return if d then d.Name else v
+ end
+ for i,c in ipairs({{'AnimalWater','Water'},{'AnimalRarity','Rarity'},{'AnimalSpecies','Species'}})do
+  local key,caption=table.unpack(c);local b=button(p,'FilterMenu_'..key,field(key,caption)..(if compact then ''else ' ▾'),true,redraw(s,function()s.AnimalFilterMenu=if s.AnimalFilterMenu==key then nil else key end,false),if s.AnimalFilterMenu==key then 'primary'else 'dark',(i-1)/3,56+extra,1/3,44+extra,if i==1 then 9 else 3,-10);if compact then narrowText(b,12)end
+ end
+ local values={{Value='All',Label='All'}}
+ local fieldKey=s.AnimalFilterMenu
+ if fieldKey=='AnimalWater'then
+  for _,v in ipairs({'Freshwater','Saltwater'})do table.insert(values,{Value=v,Label=v})end
+  choiceRow(s,body,fieldKey,'WATER TYPE',values)
+ elseif fieldKey=='AnimalRarity'then
+  for _,v in ipairs({'Common','Uncommon','Rare','Apex'})do table.insert(values,{Value=v,Label=v})end
+  choiceRow(s,body,fieldKey,'RARITY',values)
+ elseif fieldKey=='AnimalSpecies'then
+  local owned={};for _,e in ipairs(allRows)do owned[e.SpeciesId]=true end
+  for _,id in ipairs(ORDER)do if owned[id] then table.insert(values,{Value=id,Label=species(s.Catalog,id).Name})end end
+  choiceRow(s,body,fieldKey,'OWNED SPECIES',values)
+ end
+end
+local function resetIfStale(s,allRows)
+ if s.AnimalSpecies and s.AnimalSpecies~='All' then
+  local found=false;for _,e in ipairs(allRows)do if e.SpeciesId==s.AnimalSpecies then found=true;break end end
+  if not found then s.AnimalSpecies='All';resetPage(s)end
+ end
+end
+local function inspect(s,body,e)
+ local extra=T.textExtra();local compact=body.Size.X.Offset<=300;local valuePad=if compact and e.AttractionPoints~=nil then 30 else 0;local d=card(body,'SpecimenDetail_'..e.Id,335+extra*5+valuePad,true,hue(e.Rarity));heroArt(s,d,e,12,12,80,80)
+ label(d,'Name',titleName(e),22,0,5,1,38+extra,{Bold=true,Color=P.HudText,Offset=104,Width=-116,Wrap=true})
+ label(d,'Quality',e.Rarity..' · '..e.Quality,14,0,44+extra,1,35+extra,{Color=hue(e.Rarity),Offset=104,Width=-116,Wrap=true})
+ simple(d,'Mass',V.formatKg(e.MassKg)..'  ·  '..e.Count..' fish',18,95+extra*2,29,true,P.HudText,true)
+ simple(d,'Size',sizeBreakdown(e),14,124+extra*2,28+extra,false,P.HudMuted,true)
+ simple(d,'Water',e.WaterType..'  ·  '..locName(e),15,152+extra*3,27,true,P.HudText,true)
+ local valueWidth=if e.AttractionPoints~=nil and not compact then .54 else 1
+ if e.Sellable and e.SaleCoins then pictogram(d,'Coin',12,181+extra*3,23,23,P.Gold)end
+ label(d,'Value',priceText(e),14,0,180+extra*3,valueWidth,29+extra,{Bold=true,Color=P.Gold,Offset=if e.Sellable and e.SaleCoins then 38 else 12,Width=if e.Sellable and e.SaleCoins then -40 else -15,Wrap=true})
+ if e.AttractionPoints~=nil then
+  local box=T.make('Frame',d,{Name='AppealMark',BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.new(if compact then 0 else .54,if compact then 12 else 0,0,180+extra*3+valuePad),Size=UDim2.fromOffset(23,23),ZIndex=d.ZIndex+2});local badge=T.icon(box,'Award',P.Gold);badge.Size=UDim2.fromScale(1,1)
+  label(d,'Appeal','Base appeal: '..exact(e.AttractionPoints),13,if compact then 0 else .54,180+extra*3+valuePad,if compact then 1 else .46,29+extra,{Bold=true,Color=P.Gold,Offset=if compact then 38 else 27,Width=if compact then -50 else -36,Wrap=true})
+ end
+ local inc=V.income(s.Model.Private,e)
+ simple(d,'IncomeStatus',if inc.Displayed then 'Income: shared aquarium pool'..(if e.Count>1 then ' · one school entry'else '') elseif e.Location=='Exhibited' then 'Display status updating' else 'Income: 0 Coins/s'..(if e.Count>1 then ' · one school entry'else ''),14,213+extra*4+valuePad,36+extra,true,if inc.Displayed then P.Mint else P.HudMuted,true)
+ simple(d,'Date','Captured: '..V.date(e.CapturedAt),13,252+extra*5+valuePad,26,false,P.HudMuted,true)
+ button(d,'CloseSpecimen','BACK TO COLLECTION',true,redraw(s,function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end,true),'dark',nil,282+extra*5+valuePad,nil,44)
+ if e.Location=='Pod' then note(body,'PodReadOnly','In a sealed pod','Return and unload at your dock before managing this specimen.');return end
+ if e.Location=='CrashEscrow'then note(body,'EscrowReadOnly','Awaiting recovery','Resolve the actual crash recovery offer first.');return end
+ local a=dict(s.Model.Private.Aquarium);local tanks=dict(a.Tanks);local nearby=s.Model.Context.NearTankId
+ local fit={};for id,tank in pairs(tanks)do if type(tank)=='table'and (not tank.SpecimenId or tank.SpecimenId==e.Id)and V.compatible(s.Catalog,e,id,tank.WaterType)then table.insert(fit,id)end end;table.sort(fit)
+ local exOn,exFn=false,nil
+ if nearby and table.find(fit,nearby)and e.TankId~=nearby then exOn,exFn=action(s,e,'Exhibit',{TankId=nearby})end
+ if exOn then
+  local box=card(body,'ExhibitOptions',111+extra*2);simple(box,'Title','Exhibit',17,4,27+extra,true,P.HudText)
+  simple(box,'Hint','Compatible tank nearby',14,31+extra,33+extra,false,P.HudMuted,true)
+  button(box,'ExhibitHere','EXHIBIT HERE',true,exFn,'gold',nil,63+extra*2,nil,44)
+ elseif #fit>0 and e.Location=='Stored' then note(body,'ApproachTank','Compatible tank available','Approach a compatible empty tank to exhibit.');
+ elseif #fit==0 then note(body,'NoCompatibleTank','No compatible empty tank','Keep it stored, or expand your aquarium for its water and largest size.')end
+ if e.Location=='Exhibited' then
+  local f=card(body,'ExhibitActions',84+extra);simple(f,'Title',if e.TankId then 'On display · '..pretty(e.TankId)else 'On display',17,4,29+extra,true,P.HudText,true)
+  local canStore,storeFn=action(s,e,'Store');local canFeature,featureFn=action(s,e,'Feature');local featured=a.FeaturedSpecimenId==e.Id
+  button(f,'StoreSpecimen','STORE',canStore,storeFn,'dark',0,35+extra,.5,44,10,-14);button(f,'FeatureSpecimen',if featured then 'FEATURED' else 'FEATURE',canFeature and not featured,featureFn,'gold',.5,35+extra,.5,44,4,-14)
+ end
+ local f=card(body,'CollectionActions',65+extra)
+ local canFav,favFn=action(s,e,'FavouriteSpecimen',{Favourite=not e.Favourite});local canSell,sellFn=action(s,e,'Sell',{Confirm=true})
+ local hasSale=e.Sellable and e.SaleCoins~=nil
+ button(f,'FavouriteSpecimen',if e.Favourite then '★ FAVOURITE'else '☆ FAVOURITE',canFav,favFn,'dark',0,8,if hasSale then .5 else 1,44+extra,10,if hasSale then -14 else -20)
+ if hasSale then
+  button(f,'SellSpecimen','SELL…',canSell,redraw(s,function()s.SaleConfirm=e.Id end,false),'danger',.5,8,.5,44+extra,4,-14)
+  if s.SaleConfirm==e.Id then
+   local b=card(body,'ConfirmSale',135+extra*2);simple(b,'Title','Permanently sell?',18,4,29+extra,true,P.HudText)
+   simple(b,'ConfirmValue',priceText(e)..' · Fish leaves your collection. Discovery stays.',14,34+extra,49+extra,false,P.HudMuted,true)
+   button(b,'CancelSale','KEEP',true,redraw(s,function()s.SaleConfirm=nil end,false),'dark',0,85+extra*2,.5,44,10,-14)
+   button(b,'ConfirmPermanentSale','CONFIRM',canSell,sellFn,'danger',.5,85+extra*2,.5,44,4,-14)
+  end
+ end
+end
+function V.animals(s,body)
+ ensureScope(s)
+ local p=s.Model.Private;local a=p and p.Aquarium;local extra=T.textExtra()
+ if not a then note(body,'CollectionLoading','Collection loading','Wait for your private owner profile.');return end
+ local allRows=V.specimenRows(p,s.Catalog)
+ local tutorial=s.Model:tutorial();local near=s.Model.Context.NearTankId
+ if tutorial and (tutorial.Id=='Choose'or (tutorial.Id=='Income'and tutorial.Target=='OwnAquarium'))and near and not s.ShowFullAnimals then
+  local tank=dict(a.Tanks)[near];local selected=nil
+  if tank and not tank.SpecimenId then for _,e in ipairs(allRows)do if e.Location=='Stored' and V.compatible(s.Catalog,e,near,tank.WaterType)then selected=e;break end end end
+  if selected then
+   local f=card(body,'TutorialSpecimen',154+extra*2,true);heroArt(s,f,selected,12,12,68,68)
+   label(f,'Title','Exhibit your '..selected.Name,19,0,6,1,42+extra,{Bold=true,Color=P.HudText,Offset=91,Width=-103,Wrap=true})
+   label(f,'Detail',selected.SizeClass..' · '..V.formatKg(selected.MassKg),14,0,47+extra,1,35+extra,{Color=P.HudMuted,Offset=91,Width=-103,Wrap=true})
+   local on,fn=action(s,selected,'Exhibit',{TankId=near});button(f,'TutorialExhibit','EXHIBIT FISH',on,fn,'gold',nil,97+extra*2,nil,46)
+   local b=card(body,'FullCollection',62);button(b,'AllFish','VIEW COLLECTION',true,redraw(s,function()s.ShowFullAnimals=true end,true),'dark',nil,8,nil,44);return
+  end
+ end
+ resetIfStale(s,allRows)
+ local top=card(body,'CollectionSummary',119+extra*3);pictogram(top,'Fish',12,5,25,25,P.Cyan);label(top,'Kicker','YOUR AQUARIUM',14,0,4,1,22+extra,{Bold=true,Color=P.White,Offset=43,Width=-55})
+ local fish=0;for _,entry in ipairs(allRows)do fish+=entry.Count end
+ simple(top,'CollectionCount',exact(#allRows)..' entries · '..exact(fish)..' fish',21,26+extra,42+extra,true,P.HudText,true)
+ simple(top,'AquariumIncome',V.poolRateText(V.income(p,nil).PoolCoinsPerMin),13,67+extra*2,44+extra,true,P.Mint,true)
+ renderFilters(s,body,allRows)
+ local rows=V.specimenRows(p,s.Catalog,filterModel(s));local result=V.page(rows,s.AnimalPage,s.Model.SelectedSpecimen)
+ s.AnimalPage=result.Page;s.Model.SelectedSpecimen=result.Selected
+ if not result.Selected then s.SaleConfirm=nil end
+ if result.Hero then inspect(s,body,result.Hero)end
+ if result.Pages>1 then
+  local f=card(body,'CollectionPagination',57+extra);button(f,'PreviousPage','‹ PREV',result.Page>1,redraw(s,function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil;s.AnimalPage=result.Page-1 end,true),'dark',0,6,.28,44+extra,9,-12)
+  label(f,'PageLabel',result.Page..' / '..result.Pages..' · '..result.Total,13,.28,5,.44,46+extra,{Bold=true,Color=P.HudText,X=Enum.TextXAlignment.Center,Offset=2,Width=-4,Wrap=true})
+  button(f,'NextPage','NEXT ›',result.Page<result.Pages,redraw(s,function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil;s.AnimalPage=result.Page+1 end,true),'dark',.72,6,.28,44+extra,3,-12)
+ end
+ for _,e in ipairs(result.Items)do summaryCard(s,body,e,true)end
+ if result.Total==0 then note(body,'EmptyCollection','No matching specimens','Try another filter, or secure fish and return to your dock.')end
+end
+local function ratio(a,b)return if finite(a)and finite(b)and b>0 then math.clamp(a/b,0,1) else 0 end
+local function pair(a,b,unit)return if finite(a)and finite(b)then (if unit=='kg' then V.formatKg(a):gsub(' kg$','')..' / '..V.formatKg(b)else exact(a)..' / '..exact(b)..' '..unit)else 'Awaiting manifest' end
+local function meter(parent,name,value,limit,text,y,extra,color)
+ pictogram(parent,if name=='PodCount'then 'Cargo'else 'Mass',12,y,23,23,color);label(parent,name..'Value',text,17,0,y,1,24+extra,{Bold=true,Color=P.White,Offset=40,Width=-52,Wrap=true});local b=T.bar(parent,name,color,8);b.Object.Position=UDim2.fromOffset(12,y+27+extra);b.Object.Size=UDim2.new(1,-24,0,8);b:set(ratio(value,limit));T.edge(b.Object,rgb(2,9,22),2,0);return b
+end
+function V.inventory(s,body)
+ ensureScope(s)
+ local c=V.cargo(s.Model.Private,s.Model.Vehicle,s.Model.Capture,s.Catalog);local extra=T.textExtra()
+ if not c.Active then note(body,'NoActiveCargo','No active expedition','Board your submarine to view its sealed cargo.');return end
+ if not c.Ready then note(body,'CargoLoading','Cargo loading','Waiting for your current expedition manifest.');return end
+ local f=card(body,'CargoCounters',153+extra*3);pictogram(f,'Cargo',12,3,23,23,P.Cyan);label(f,'Kicker','EXPEDITION CARGO · READ ONLY',13,0,3,1,25+extra,{Bold=true,Color=P.White,Offset=40,Width=-52,Wrap=true})
+ meter(f,'PodCount',c.PodCount,c.PodCapacity,pair(c.PodCount,c.PodCapacity,'pods'),31+extra,extra,P.Cyan)
+ meter(f,'Mass',c.MassKg,c.CapacityKg,pair(c.MassKg,c.CapacityKg,'kg'),77+extra*2,extra,if c.OverLimit then P.Coral else P.Mint)
+ simple(f,'FishCount',if finite(c.FishCount)then exact(c.FishCount)..' fish in ordinary pods'else 'Fish count awaiting manifest',13,120+extra*3,27,false,P.HudMuted,true)
+ if finite(c.LargeCapacity)and c.LargeCapacity>0 then
+  local b=card(body,'GiantCapsule',112+extra*2);simple(b,'Title','GIANT CAPSULE',14,3,26+extra,true,P.Gold)
+  meter(b,'GiantMass',c.LargeMassKg,c.LargeCapacityKg,pair(c.LargeMassKg,c.LargeCapacityKg,'kg'),31+extra,extra,P.Gold)
+  simple(b,'GiantCount',pair(c.LargeCount,c.LargeCapacity,'capsules'),14,76+extra*2,30,false,P.HudMuted,true)
+ end
+ if c.OverLimit then note(body,'CargoLimit','Cargo at capacity','Return to your dock before securing more specimens.')end
+ if c.Syncing then note(body,'SyncingCargo','Updating manifest','Confirmed totals and specimen records are synchronising.')end
+ for _,e in ipairs(c.Rows)do summaryCard(s,body,e,false)end
+ if #c.Rows==0 and not c.Syncing then note(body,'EmptyCargo','No sealed fish yet','Secure a fish to fill your capture pods.')end
+ note(body,'ReturnCargo','Return to your dock','Unload before exhibiting, storing or selling. Counts and mass are separate limits.')
+end
+return V

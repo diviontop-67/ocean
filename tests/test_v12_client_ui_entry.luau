@@ -1,0 +1,503 @@
+-- Execute the actual deployed LocalScript, accepted input controller, shared
+-- world/catalog/context and actual UI controller/reducer/views. Engine and
+-- long-running art/audio components are explicit doubles; this is not Studio.
+-- Exact deployment manifest is used for module resolution, so an absent or
+-- mis-mapped dependency fails instead of falling back to a relative require.
+local fs=require('@lune/fs');local serde=require('@lune/serde');local rb=require('@lune/roblox')
+local NativeRequire=require
+local Vector2,Vector3,CFrame,UDim,UDim2,Color3=rb.Vector2,rb.Vector3,rb.CFrame,rb.UDim,rb.UDim2,rb.Color3
+local Enum=rb.Enum
+local checks=0
+local function check(value,why)checks+=1;assert(value,why or 'check '..checks)end
+local function signal()
+ local s={Handlers={}}
+ function s:Connect(fn)local entry={Fn=fn,Live=true};table.insert(self.Handlers,entry);return {Disconnect=function()entry.Live=false end}end
+ function s:Once(fn)local c;c=self:Connect(function(...)c:Disconnect();fn(...)end);return c end
+ function s:Fire(...)for _,entry in ipairs(table.clone(self.Handlers))do if entry.Live then entry.Fn(...)end end end
+ function s:Count()local n=0;for _,e in ipairs(self.Handlers)do if e.Live then n+=1 end end;return n end
+ return s
+end
+local classes={Frame={GuiObject=true},ImageLabel={GuiObject=true},TextLabel={GuiObject=true},TextButton={GuiObject=true,GuiButton=true},TextBox={GuiObject=true},ScrollingFrame={GuiObject=true},ViewportFrame={GuiObject=true},CanvasGroup={GuiObject=true},Model={PVInstance=true},Part={PVInstance=true,BasePart=true},MeshPart={PVInstance=true,BasePart=true}}
+local signals={InputBegan=true,InputEnded=true,InputChanged=true,Activated=true,SelectionGained=true,SelectionLost=true,MouseEnter=true,MouseLeave=true,Changed=true,Destroying=true,ChildAdded=true,ChildRemoved=true,AncestryChanged=true}
+local function fixture(mode,allowed,place,universe,dimensions)
+ local size=dimensions or (if mode=='Touch' then Vector2.new(390,844)else Vector2.new(1366,768))
+ local methods={};local mt={}
+ function methods:IsA(c)return self.ClassName==c or (classes[self.ClassName] and classes[self.ClassName][c])==true end
+ function methods:GetChildren()return table.clone(self._children)end
+ function methods:GetDescendants()local a={};local function rec(n)for _,c in ipairs(n._children)do table.insert(a,c);rec(c)end end;rec(self);return a end
+ function methods:FindFirstChild(n,recursive)for _,x in ipairs(if recursive then self:GetDescendants()else self._children)do if x.Name==n then return x end end end
+ function methods:FindFirstChildOfClass(c)for _,x in ipairs(self._children)do if x.ClassName==c then return x end end end
+ function methods:IsDescendantOf(o)local p=self.Parent;while p do if p==o then return true end;p=p.Parent end;return false end
+ function methods:GetPropertyChangedSignal(k)local name='prop:'..k;if not self._signals[name]then self._signals[name]=signal()end;return self._signals[name]end
+ function methods:GetAttribute(k)return self._attributes[k]end
+ function methods:SetAttribute(k,v)self._attributes[k]=v end
+ function methods:GetAttributeChangedSignal(k)return self:GetPropertyChangedSignal('attr:'..k)end
+ function methods:WaitForChild(n)return assert(self:FindFirstChild(n),'deployed missing '..self.Name..'.'..n)end
+ function methods:Destroy()self.Destroying:Fire();for _,x in ipairs(table.clone(self._children))do x:Destroy()end;self.Parent=nil end
+ function methods:Clone()local c=setmetatable({_children={},_attributes=table.clone(self._attributes),_props=table.clone(self._props),_signals={}},mt);c._props.Parent=nil;for _,d in ipairs(self._children)do d:Clone().Parent=c end;return c end
+ function methods:GetBoundingBox()return CFrame.new(),Vector3.new(6.5,6,12)end
+ function methods:GetPivot()return CFrame.new()end
+ function methods:PivotTo()end
+ mt.__index=function(self,key)
+  if methods[key]then return methods[key]end
+  if key=='AbsoluteSize'then return self._props._AbsoluteSize or size-Vector2.new(8,48)end
+  if key=='AbsolutePosition'then return self._props._AbsolutePosition or Vector2.zero end
+  if signals[key]then self._signals[key]=self._signals[key]or signal();return self._signals[key]end
+  if self._props[key]~=nil then return self._props[key]end
+  return self:FindFirstChild(key)
+ end
+ mt.__newindex=function(self,key,value)
+  if key=='Parent'then local old=self._props.Parent;if old then local i=table.find(old._children,self);if i then table.remove(old._children,i)end end;if value then table.insert(value._children,self)end end
+  self._props[key]=value
+  -- Native BasePart CFrame and Position are coupled; GUI Position remains UDim2.
+  if self:IsA('BasePart')and key=='Position'and typeof(value)=='Vector3' then local old=self._props.CFrame;self._props.CFrame=if typeof(old)=='CFrame'then CFrame.new(value)*(old-old.Position)else CFrame.new(value)
+  elseif self:IsA('BasePart')and key=='CFrame'and typeof(value)=='CFrame'then self._props.Position=value.Position end
+ end
+ local function instance(c)
+  return setmetatable({_children={},_attributes={},_signals={},_props={ClassName=c,Name=c,Visible=true,Enabled=true,Size=UDim2.fromOffset(100,100),Position=UDim2.new(),AnchorPoint=Vector2.zero,Rotation=0,BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=0,ZIndex=1,LayoutOrder=0,CanvasPosition=Vector2.zero}},mt)
+ end
+ local function add(parent,class,name)local o=instance(class);o.Name=name;o.Parent=parent;return o end
+ local world=instance('Workspace');world:SetAttribute('TT_GameplayExperience',if allowed then 'SubmarineV12'else 'Legacy');world:SetAttribute('TT_SubmarineRuntimeReady',true);world:SetAttribute('TT_SubmarineQA',true);world:SetAttribute('TT_V12WorldSessionId','ui-entry-world')
+ local now=1000;function world:GetServerTimeNow()return now end
+ local cam={ViewportSize=size,CFrame=CFrame.new(10,10,200)};function cam:WorldToViewportPoint(pos)return Vector3.new(size.X/2,size.Y/2,10),true end
+ world.CurrentCamera=cam
+ local players=instance('Players');local player=add(players,'Player','TestPlayer');players.LocalPlayer=player;player.UserId=7;player:SetAttribute('TT_V12OwnerKey',7);player:SetAttribute('VoyageMode','Game');player.CharacterRemoving=signal()
+ local pg=add(player,'PlayerGui','PlayerGui');pg.ScreenOrientation=Enum.ScreenOrientation.Sensor;pg.CurrentScreenOrientation=if mode=='Touch' then Enum.ScreenOrientation.Portrait else Enum.ScreenOrientation.LandscapeLeft;local char=add(world,'Model','Character');player.Character=char
+ local hrp=add(char,'Part','HumanoidRootPart');hrp.Position=Vector3.new(0,6.5,0);hrp.CFrame=CFrame.new(hrp.Position)
+ local input={InputEnded=signal(),InputChanged=signal(),InputBegan=signal(),LastInputTypeChanged=signal(),WindowFocusReleased=signal(),WindowFocused=signal(),TextBoxFocused=signal(),TouchEnabled=mode=='Touch',KeyboardEnabled=mode=='Keyboard',GamepadEnabled=mode=='Gamepad'}
+ function input:GetFocusedTextBox()return nil end;function input:GetLastInputType()return if mode=='Touch' then Enum.UserInputType.Touch elseif mode=='Gamepad' then Enum.UserInputType.Gamepad1 else Enum.UserInputType.Keyboard end
+ function input:GetPropertyChangedSignal(k)return signal()end;function input:GetMouseLocation()return size*.5 end;function input:GetGamepadState()return {}end;function input:IsKeyDown()return false end
+ local gui={SelectedObject=nil};function gui:GetGuiInset()return Vector2.new(4,36),Vector2.new(4,12)end;function gui:GetPropertyChangedSignal()return signal()end
+ local run={Heartbeat=signal(),RenderStepped=signal(),RenderBindings={}};function run:IsStudio()return true end;function run:BindToRenderStep(k,p,f)self.RenderBindings[k]=f end;function run:UnbindFromRenderStep(k)self.RenderBindings[k]=nil end
+ local rs=instance('ReplicatedStorage');local tt=add(rs,'Folder','TempestTide');local v12=add(tt,'Folder','V12');local remotes=add(v12,'Folder','Remotes');add(v12,'Folder','Templates')
+ local remote={};for _,name in ipairs({'SubInput','SubRelease','SubAction','SubState','SubResult','SubCaptureRequest','SubCaptureState','SubCaptureResult','AquariumAction','AquariumOwnerState','AquariumOwnerResult','AquariumPlotsRequest','AquariumPlotsState','AquariumUnloadResult','ResearchState','WorldEventState','MerchantOpen','MerchantState'})do
+  local r=add(remotes,'RemoteEvent',name);r.Messages={};r.OnClientEvent=signal();function r:FireServer(...)table.insert(self.Messages,table.pack(...))end;remote[name]=r
+ end
+ local nonce=0;local services={Workspace=world,Players=players,ReplicatedStorage=rs,UserInputService=input,RunService=run,GuiService=gui,HttpService={GenerateGUID=function()nonce+=1;return 'client-entry-'..nonce end},TweenService={Create=function()return {Play=function()end,Cancel=function()end,Completed=signal()}end}}
+ local game={PlaceId=place or 12345,GameId=universe or 56789};function game:GetService(k)return assert(services[k],'unexpected service '..k)end
+ local deployment=serde.decode('json',fs.readFile('tools/v12_deployment_manifest.json'))
+ local paths={};local nameToInstance={};for _,r in ipairs(deployment.sources)do
+  local group,name=r.destination:match('^game%.ReplicatedStorage%.([^%.]+)%.([^%.]+)$')
+  if group and name then local folder=rs:FindFirstChild(group)or add(rs,'Folder',group);local n=add(folder,'ModuleScript',name);paths[n]=r.source;nameToInstance[name]=n end
+ end
+ local loaded,started,stopped={}, {}, {};local handles={};local cues={}
+ local function visual(name)
+  local V={};function V.new(opts)
+   local o={Options=opts};handles[name]=o
+   function o:Start()started[name]=(started[name]or 0)+1 end
+   function o:Stop()stopped[name]=(stopped[name]or 0)+1 end
+   function o:SetSession(s)self.Session=s end;function o:Impact()return 0 end;function o:CurrentDescriptor()return nil end
+   function o:ApplySnapshot(doc,sid)self.Event=doc;return true end
+   function o:OnEventCue(...)end;function o:OnControlEffect(...)end;function o:OnVehicleState(state,callback)self.LastVehicle=state end
+   function o:OnCaptureView(view,state)self.LastCapture=view end;function o:OnOwnerReceipt(ack)self.LastOwnerAck=ack end;function o:OnUnloadReceipt(receipt)self.LastUnload=receipt end
+   function o:CrashBurst(...)end;function o:Burst(...)end
+   function o:PlayCue(key,...)table.insert(cues,key);return true end
+   return o
+  end;return V
+ end
+ local overrides={};for _,n in ipairs({'VisitorPresentation','WorldVisualLOD','AquariumExhibitPresentation','WorldEventPresentation','AmbientSchoolPresentation','WorldAudio','WorldMusic','WorldAmbience','WorldSurfacePresentation'})do overrides[n]=visual(n)end
+ overrides.SubmarineCameraController={new=function()return {release=function()end,destroy=function()end,update=function()end,orbitBy=function()end,zoomBy=function()end}end}
+ overrides.SubmarineRigClient={new=function()local o={};handles.Rig=o;function o:Destroy()o.Dead=true end;return o end}
+ overrides.SubmarineHangarPreview={Attach=function()return false end};overrides.SubmarinePodPresentation={MarkerPose=function()return nil end};overrides.SubmarineModuleRig={FindOrigin=function()return nil end}
+ -- Actual capture authority/reducer have dedicated tests. Here this strict
+ -- bridge emits only deliberate capture callbacks and records their payload.
+ overrides.SubCaptureClient={new=function(opts)
+  local o={Options=opts,View={Phase='IDLE',Creatures={}},Requests={}};handles.Capture=o
+  function o:GetView()return self.View end;function o:ObserveVehicle(s)self.Observed=s end
+  function o:Emit(v)self.View=v;self.Options.OnState(v)end
+  function o:Send(action,extra)table.insert(self.Requests,{Action=action,Extra=extra});return true end
+  function o:AimDelta(...)self.LastAim=table.pack(...);return true end;function o:SelectAtScreenPoint(p,space)self.LastSelect=p;self.LastSelectSpace=space;return false end
+  function o:Destroy()self.Dead=true end;return o
+ end}
+ local function localRequire(node)
+  if loaded[node]then return loaded[node]end
+  local path=assert(paths[node],'unexpected require '..tostring(node))
+  if overrides[node.Name]then loaded[node]=overrides[node.Name];return loaded[node]end
+  local chunk=assert(loadstring(fs.readFile(path),path));local env={game=game,workspace=world,script=node,require=localRequire,Instance={new=instance},Enum=Enum,Vector2=Vector2,Vector3=Vector3,CFrame=CFrame,UDim=UDim,UDim2=UDim2,Color3=Color3,ColorSequence=rb.ColorSequence,NumberSequence=rb.NumberSequence,NumberSequenceKeypoint=rb.NumberSequenceKeypoint,TweenInfo=rb.TweenInfo or {new=function(...)return {...}end},task={wait=function()error('unexpected blocking wait')end,delay=function()end,defer=function(f,...)f(...)end,spawn=function(f,...)f(...)end}}
+  setmetatable(env,{__index=getfenv()});setfenv(chunk,env);local value=chunk()
+  if node.Name=='OverhaulUIController'or node.Name=='SubmarineClientController'then local new=value.new;value.new=function(opts)local result=new(opts);handles[node.Name]=result;return result end end
+  loaded[node]=value;return value
+ end
+ local W=localRequire(nameToInstance.WorldConfig);local model=add(world,'Model',W.WorldModelName);local f=add(model,'Folder','Plots')
+ local own=add(f,'Model','Plot01');own:SetAttribute('PlotId','Plot01');own:SetAttribute('OwnerUserId',7);own:SetAttribute('PlotGeneration',1)
+ local others=add(f,'Model','Plot02');others:SetAttribute('PlotId','Plot02');others:SetAttribute('OwnerUserId',8);others:SetAttribute('PlotGeneration',2)
+ local function marker(p,n,pos)local x=add(p,'Part',n);x.Position=pos;return x end
+ for _,plot in ipairs({own,others})do local marks=add(plot,'Folder','Markers');local pos=W.GetPlot(plot.Name).Position;marker(marks,'Entrance',pos+Vector3.new(0,3,0));marker(marks,'Register',pos+Vector3.new(0,3,4));local c=marker(marks,'AquariumContractor',pos+Vector3.new(10,3,-36));c:SetAttribute('MerchantId','AquariumContractor')end
+ marker(model,'BoardingPoint',W.BoardingPoint);marker(model,'ServicesPoint',W.ServicesPoint);marker(model,'ResearchPoint',W.ResearchPoint)
+ local merchants=add(model,'Folder','Merchants');for _,row in ipairs(W.Merchants)do local m=add(merchants,'Model',row.Id);m:SetAttribute('MerchantId',row.Id);local point=marker(m,'Interact',row.Interact);point:SetAttribute('MerchantId',row.Id)end
+ local carrierFolder=add(world,'Folder','V12Submarines');local carrier=add(carrierFolder,'Model','FixtureSub');carrier:SetAttribute('TT_V12VehicleId','sub-entry');carrier:SetAttribute('TT_V12OwnerUserId',7);local carrierRoot=add(carrier,'Part','SubRoot');carrierRoot.CFrame=CFrame.new(185,-10,-48);carrierRoot.Position=carrierRoot.CFrame.Position
+ local scriptNode=instance('LocalScript');scriptNode.Name='SubmarineClient';local scriptChunk=assert(loadstring(fs.readFile('src/submarine/SubmarineClient.client.luau'),'actual entry'))
+ local env={game=game,workspace=world,script=scriptNode,require=localRequire,Instance={new=instance},Vector2=Vector2,Vector3=Vector3,CFrame=CFrame,UDim=UDim,UDim2=UDim2,Color3=Color3,ColorSequence=rb.ColorSequence,NumberSequence=rb.NumberSequence,NumberSequenceKeypoint=rb.NumberSequenceKeypoint,Enum=Enum,task={wait=function()error('unexpected blocking wait')end,delay=function()end,defer=function(f,...)f(...)end,spawn=function(f,...)f(...)end}}
+ setmetatable(env,{__index=getfenv()});setfenv(scriptChunk,env);scriptChunk()
+ return {World=world,WorldConfig=W,Player=player,Gui=pg,GuiService=gui,Root=hrp,CarrierRoot=carrierRoot,Input=input,Run=run,Remotes=remote,Handle=handles,Started=started,Stopped=stopped,Cues=cues,Script=scriptNode,WorldModel=model,Tick=function(dt)now+=dt;run.Heartbeat:Fire(dt);run.RenderStepped:Fire(dt)end,Now=function()return now end,Require=function(n)return localRequire(assert(nameToInstance[n],n))end}
+end
+-- Exact private disabled/original-place/universe guards before runtime
+-- resources, listeners or remote writes; not a real deployed place.
+for _,row in ipairs({{false,123,456},{true,98704929584390,456},{true,123,10791409101}})do
+ local f=fixture('Touch',row[1],row[2],row[3]);check(next(f.Started)==nil and f.Handle.OverhaulUIController==nil,'protected place/mode starts no runtime');check(f.Gui.ScreenOrientation==Enum.ScreenOrientation.Sensor,'protected legacy/original place never changes orientation');check(#f.Remotes.AquariumPlotsRequest.Messages==0,'guard sends no remote')
+end
+local function state(revision,phase,expedition)
+ local position=Vector3.new(185,-10,-48)
+ return {WorldSessionId='ui-entry-world',OwnerUserId=7,Generation=2,VehicleId='sub-entry',InputEpoch=3,Revision=revision,ExpeditionId=expedition,Phase=phase,FrameId='GUPPY-01',Pose=CFrame.new(position),Position=position,DockPosition=position,DockId='Plot01',CanBoard=phase=='Docked',CanDock=false,Hull=100,HullMax=100,Shield=50,ShieldMax=50,RegionId='StormglassBasin',WaterType='Freshwater',DepthMeters=10,AutoStabilise=true}
+end
+local function key(k)return {UserInputType=Enum.UserInputType.Keyboard,KeyCode=Enum.KeyCode[k],Position=Vector3.zero}end
+for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do
+ local f=fixture(mode,true);local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local flight=f.Handle.SubmarineClientController;local capture=f.Handle.Capture
+ check(ui and ui.Live and flight and flight.Started and capture,'actual entry started real UI/input '..mode)
+ check(ui.Abilities==f.Require('SubmarineConfig').Abilities,'actual UI receives canonical frame ability timing catalog, not a duplicate table')
+ check(f.Gui:GetAttribute('TT_SubmarineClientReady')==true and #R.AquariumPlotsRequest.Messages==1,'actual startup ready/list request')
+ check(f.Gui.ScreenOrientation==(if mode=='Touch'then Enum.ScreenOrientation.LandscapeSensor else Enum.ScreenOrientation.Sensor),'actual accepted gameplay requests landscape only on touch-capable devices')
+ if mode=='Touch'then check(f.Gui.CurrentScreenOrientation==Enum.ScreenOrientation.Portrait,'orientation preference does not pretend actual device rotation or overwrite readonly reported state')end
+ for _,k in ipairs({'WorldAudio','WorldMusic','WorldAmbience','WorldSurfacePresentation','VisitorPresentation','WorldVisualLOD','AquariumExhibitPresentation','AmbientSchoolPresentation','WorldEventPresentation'})do check(f.Started[k]==1,'one presentation start '..k)end
+ local raw=NativeRequire('../src/aquarium/AquariumProfile').New(7,500);raw.Generation=1;raw.PlotId='Plot01';raw.Preferences.ReducedMotion=true
+ local p=NativeRequire('../src/aquarium/AquariumRules').View(raw,1000);p.Generation=1;p.PlotId='Plot01';p.Revision=10
+ R.SubState.OnClientEvent:Fire(state(1,'Docked'))
+ R.AquariumOwnerState.OnClientEvent:Fire(p)
+ check(flight:getState() and ui.Model.Vehicle and ui.Model.Vehicle.Revision==1,'actual vehicle callback reaches UI')
+ check(ui.Model.Private and ui.Model.Private.Revision==10,'actual owner callback reaches UI')
+ local stale=table.clone(p);stale.Revision=9;stale.ControlBindings=table.clone(p.ControlBindings);stale.ControlBindings.Forward='U'
+ R.AquariumOwnerState.OnClientEvent:Fire(stale);check(ui.Model.Private==p and flight.Bindings.Forward==p.ControlBindings.Forward,'stale profile cannot change physical input bindings')
+ local wrong=state(2,'Flight','foreign');wrong.OwnerUserId=999;R.SubState.OnClientEvent:Fire(wrong);check(flight:getState().Phase=='Docked'and ui.Model.Vehicle.Phase=='Docked','foreign vehicle ignored')
+ local world=f.WorldModel;local point=world.Merchants.FrameDealer.Interact;f.Root.Position=point.Position;f.Tick(.26)
+ check(ui.Model.Context.NearMerchantId=='FrameDealer','actual context from physical marker')
+ check(not ui:open('Hangar'),'direct dealer panel denied before real talk')
+ check(ui:requestMerchant('FrameDealer'),'real UI talk routes exact adapter')
+ local sent=R.MerchantOpen.Messages[#R.MerchantOpen.Messages][1]
+ check(sent.MerchantId=='FrameDealer'and sent.Generation==1 and sent.OwnerUserId==nil and sent.Position==nil,'only exact merchant request identity')
+ local mb={WorldSessionId='ui-entry-world',OwnerUserId=7,PlotId='Plot01',Generation=1,Revision=1,Accepted=true,ActiveMerchantId='FrameDealer',NearMerchantId='FrameDealer',MerchantExpiresAt=f.Now()+90}
+ R.MerchantState.OnClientEvent:Fire(mb);check(ui.Model.Panel=='Hangar','actual ack opens exactly one dealer')
+ local body=ui.Wide or ui.Body;local abilityInfo=body:FindFirstChild('AbilityInfo',true);local tip=body:FindFirstChild('AbilityTooltip',true)
+ check(abilityInfo and tip and not tip.Visible and abilityInfo.Size.Y.Offset>=44,'actual garage ability info is compact accessible and initially hidden')
+ local remoteBefore=#R.SubAction.Messages;local ownerBefore=#R.AquariumAction.Messages
+ if mode=='Keyboard'then abilityInfo.Parent.MouseEnter:Fire();check(tip.Visible,'actual keyboard hover reveals effect');abilityInfo.Parent.MouseLeave:Fire();check(not tip.Visible,'hover departure hides tooltip')
+ elseif mode=='Gamepad'then abilityInfo.SelectionGained:Fire();check(tip.Visible,'actual console focus reveals effect');abilityInfo.SelectionLost:Fire();check(not tip.Visible,'console focus loss hides tooltip')end
+ abilityInfo.Activated:Fire();check(tip.Visible,'actual pointer/tap/console ability info opens')
+ local timing=tip:FindFirstChild('ActualAbilityTiming',true);local effect=tip:FindFirstChild('ActualAbilityEffect',true)
+ check(timing and timing.Text:find('3s active',1,true)and timing.Text:find('25s cooldown',1,true)and timing.Text:find('Capture mode',1,true)and effect and effect.Text=='Steadier claw aiming during capture.','actual GUPPY effect and exact canonical duration/cooldown')
+ abilityInfo.Activated:Fire();check(not tip.Visible and #R.SubAction.Messages==remoteBefore and #R.AquariumAction.Messages==ownerBefore,'ability info closes without gameplay or purchase request')
+ check(not ui:open('Gear'),'cannot switch category from dealer')
+ f.Root.Position=world.BoardingPoint.Position;f.Tick(.26);check(ui.Model.Panel==nil,'actual departure closes dealer')
+ -- No position/owner mutation or transmission by guide actions.
+ local before=f.Root.Position;local actionsBefore=#R.SubAction.Messages
+ check(ui.Actions.guideStation('Board'),'real Board waypoint adapter');f.Tick(.26)
+ local route=f.World:FindFirstChild('TT_V12LocalRoute');check(route~=nil,'one local route object');check(f.Root.Position==before and #R.SubAction.Messages==actionsBefore,'route never teleports or sends action')
+ check(ui.Actions.visit('Plot02'),'map visitor adapter actual entrance');check(not ui.Actions.visit('Plot99'),'invalid plot not routed')
+ local nav=ui.Actions.getNavigationState();check(nav and nav.Position==f.Root.Position and nav.OwnPlotId=='Plot01','docked chart shows actual admitted standing avatar and own plot, not launch point')
+ local target=Vector3.new(300,-12,100);local beforeAction=#R.SubAction.Messages;local beforeMerchant=#R.MerchantOpen.Messages;local beforeOwner=#R.AquariumAction.Messages
+ check(ui.Actions.setWaypoint(target,'SHELF'),'docked chart accepts actual reachable fresh-water waypoint')
+ local pending=ui.Actions.getWaypoint();check(pending and pending.Position==target and pending.Pending==true,'pending chart route only for next launch')
+ check(not ui.Actions.setWaypoint(Vector3.new(0,-10,0),'LAND')and ui.Actions.getWaypoint().Position==target,'land rejected without clearing valid route')
+ check(not ui.Actions.setWaypoint(Vector3.new(265,-15,-222),'SALT')and ui.Actions.getWaypoint().Position==target,'uncertified salt destination rejected')
+ check(not ui.Actions.setWaypoint(Vector3.new(300,-.01,100),'SURFACE')and ui.Actions.getWaypoint().Position==target,'surface clearance rejects impossible near-air point')
+ check(not ui.Actions.setWaypoint(Vector3.new(0/0,-10,0),'INVALID')and ui.Actions.getWaypoint().Position==target,'nonfinite point rejected')
+ check(#R.SubAction.Messages==beforeAction and #R.MerchantOpen.Messages==beforeMerchant and #R.AquariumAction.Messages==beforeOwner and f.Root.Position==before,'chart actions are local only')
+ local exp='sub-entry:trip:1';R.SubState.OnClientEvent:Fire(state(2,'Flight',exp));check(ui.Model.Vehicle.Phase=='Flight'and capture.Observed.ExpeditionId==exp,'actual accepted trip reaches both UI and capture bridge')
+ local view={SessionId=exp,ExpeditionId=exp,ServerTime=f.Now(),Phase='IDLE',Creatures={},SonarAt=f.Now(),SonarOrigin=Vector3.new(185,-10,-48),SonarRange=90,SonarReadyAt=f.Now()+8}
+ capture:Emit(view);check(ui.Model.Capture==view and flight.CapturePresentation==view and f.Handle.WorldAudio.LastCapture==view,'accepted same-trip presentation routes to UI, input and audio')
+ local scan=0;for _,k in ipairs(f.Cues)do if k=='Sonar.Ping'then scan+=1 end end;capture:Emit(view);local repeated=0;for _,k in ipairs(f.Cues)do if k=='Sonar.Ping'then repeated+=1 end end;check(scan==1 and repeated==1,'only one accepted scan cue')
+ local staleView=table.clone(view);staleView.SessionId='sub-entry:trip:old';staleView.ExpeditionId=staleView.SessionId;capture:Emit(staleView);check(ui.Model.Capture==view and flight.CapturePresentation==view and f.Handle.WorldAudio.LastCapture==view,'stale trip cannot resurrect presentation')
+ check(ui.Actions.capture('Sonar',{}) and capture.Requests[#capture.Requests].Action=='Sonar','actual UI action routes deliberate capture request')
+ ui.Actions.capture('SelectCenter');check(capture.LastSelect==f.World.CurrentCamera.ViewportSize*.5 and capture.LastSelectSpace=='Viewport','gamepad center uses viewport coordinate')
+ ui.Actions.capture('SelectPointer');check(capture.LastSelect==f.Input:GetMouseLocation() and capture.LastSelectSpace=='Viewport','desktop raw cursor uses viewport coordinate')
+ local touchPoint=Vector2.new(122,178);ui.Actions.capture('SelectTouch',touchPoint);check(capture.LastSelect==touchPoint and capture.LastSelectSpace=='CoreUI','touch uses same core-safe InputObject coordinates without double subtract')
+ local survey={WorldSessionId='ui-entry-world',OwnerUserId=7,PlotGeneration=1,VehicleGeneration=2,Revision=5,Sites={{Id='DeepGrottoSurvey',Position=f.WorldConfig.DeepSurveyPoint,Available=true,Completed=false}}}
+ R.ResearchState.OnClientEvent:Fire(survey);local oldSurvey=table.clone(survey);oldSurvey.Revision=4;oldSurvey.Sites={{Id='PrivateMonster',Position=f.WorldConfig.MiremawAnchor,Available=true}};R.ResearchState.OnClientEvent:Fire(oldSurvey)
+ local event={WorldSessionId='ui-entry-world',Revision=5,EventId='world-event-1',Kind='SiltBloom',Phase='Active',Center=Vector3.new(300,-15,100),Radius=35,RegionId='StormglassBasin',StartsAt=f.Now()-1,EndsAt=f.Now()+20}
+ R.WorldEventState.OnClientEvent:Fire(event);local oldEvent=table.clone(event);oldEvent.Revision=4;oldEvent.Center=f.WorldConfig.MiremawAnchor;R.WorldEventState.OnClientEvent:Fire(oldEvent)
+ local navFlight=ui.Actions.getNavigationState();check(navFlight.Position==flight:getState().Position and navFlight.WorldSessionId=='ui-entry-world' and navFlight.ExpeditionId==exp,'chart uses actual accepted own vehicle in flight')
+ check(navFlight.SurveySites==survey.Sites and navFlight.WorldEvent==event and navFlight.Creatures==nil and navFlight.OtherPlayers==nil,'chart exposes only accepted own survey/public event, not stale/private targets')
+ local launched=ui.Actions.getWaypoint();check(launched and launched.Pending==false and launched.Position==target,'only next launch inherits explicit docked waypoint')
+ check(ui.Actions.clearWaypoint()and ui.Actions.getWaypoint()==nil,'clear deletes only local chart destination')
+ check(ui.Actions.setWaypoint(target,'SHELF'),'active chart route re-established')
+
+ -- Opening/closing a modal must neutralize accepted local input rather
+ -- than continue thrust behind a UI screen. Dedicated map path added later.
+ ui:open('More',true);check(flight.Context=='InteractionModal'and not flight.Enabled,'actual menu disables thrust');ui:open(nil,true);check(flight.Context~='InteractionModal'and flight.Enabled,'closing menu restores controls')
+ -- Actual M/input/button→minimap→expanded chart path, not direct calls to
+ -- mocked UI. The exact local nav callback is exercised by the chart button.
+ if mode=='Keyboard'then
+  local m=key(p.ControlBindings.Map);f.Input.InputBegan:Fire(m,false);check(ui:isMapOpen(),'physical configured M opens chart/minimap')
+  local panel,mini=ui.Model.Panel,ui.MapMiniOpen;f.Input.InputBegan:Fire(m,false);check(ui.Model.Panel==panel and ui.MapMiniOpen==mini,'held/repeated key does not toggle twice');f.Input.InputEnded:Fire(m)
+ else
+  local b=ui.Buttons.Map
+  if b and b.Object.Visible then b.Object.Activated:Fire()
+  else ui.Buttons.More.Object.Activated:Fire();local map=ui.Body and ui.Body:FindFirstChild('Map',true);check(map and map:IsA('GuiButton'),'narrow phone chart accessible in real More navigation');map.Activated:Fire()end
+  check(ui:isMapOpen(),'actual touch/pad chart affordance opens')
+ end
+ if ui.Model.Panel~='Map'then check(ui.MapMiniOpen and ui.MapMiniView and ui.MapMiniView.Visible and flight.Enabled,'minimap does not mask flight');ui.MapMiniView.Hit.Activated:Fire()end
+ check(ui.Model.Panel=='Map'and ui.MapChart and flight.Context=='InteractionModal'and not flight.Enabled,'expanded native chart releases input')
+ f.Tick(.26);check(not route.RouteMarker.Enabled,'physical waypoint marker hidden while chart expanded')
+ local chart=ui.MapChart;local Rules=f.Require('OverhaulUIMapRules');local target2=Vector3.new(330,-10,160);local u,v=Rules.Project(chart.Bounds,target2)
+ check(u and v,'actual chart contains authored destination')
+ local beforeSelect=#R.SubAction.Messages;local beforeSelectOwner=#R.AquariumAction.Messages;local beforeSelectRoot=f.CarrierRoot.CFrame
+ if mode=='Gamepad'then
+  chart.Cursor={U=u,V=v};chart.Hit.Activated:Fire({UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonA,Position=Vector3.zero})
+ else
+  -- Native InputObject.Position and GuiBase2d.AbsolutePosition share the
+  -- same CoreUISafeInsets origin despite a nonzero GetGuiInset(4,36).
+  local topLeft=Vector2.new(44,87);local dimensions=Vector2.new(260,248);chart.Canvas._AbsolutePosition=topLeft;chart.Canvas._AbsoluteSize=dimensions
+  local point=topLeft+Vector2.new(u*dimensions.X,v*dimensions.Y)
+  local event={UserInputType=if mode=='Touch'then Enum.UserInputType.Touch else Enum.UserInputType.MouseButton1,KeyCode={Name='Unknown'},Position=Vector3.new(point.X,point.Y,0)}
+  chart.Hit.InputBegan:Fire(event);chart.Hit.Activated:Fire(event)
+ end
+ local chartPin=ui.Actions.getWaypoint();check(chartPin and math.abs(chartPin.Position.X-target2.X)<.05 and math.abs(chartPin.Position.Z-target2.Z)<.05,'native chart pointer/pad picks exact world XZ (no double inset)')
+ check(#R.SubAction.Messages==beforeSelect and #R.AquariumAction.Messages==beforeSelectOwner and f.CarrierRoot.CFrame==beforeSelectRoot,'actual chart interaction is local-only')
+ if mode=='Keyboard'then
+  local rectP,rectS=chart.Canvas.AbsolutePosition,chart.Canvas.AbsoluteSize;local pt=rectP+Vector2.new(u*rectS.X,v*rectS.Y)
+  local function click()local event={UserInputType=Enum.UserInputType.MouseButton1,KeyCode={Name='Unknown'},Position=Vector3.new(pt.X,pt.Y,0)};chart.Hit.InputBegan:Fire(event);chart.Hit.Activated:Fire(event)end
+  click();check(ui.Actions.getWaypoint()==nil,'actual mouse double-click same accepted pin clears')
+  click();check(ui.Actions.getWaypoint()~=nil,'third mouse click makes a fresh waypoint')
+  f.Input.InputBegan:Fire(key('Delete'),false);check(ui.Actions.getWaypoint()==nil,'keyboard Delete clears local chart pin');click();check(ui.Actions.getWaypoint()~=nil,'new explicit click after Delete works')
+ end
+ if mode=='Keyboard'then local m=key(p.ControlBindings.Map);f.Input.InputBegan:Fire(m,false);f.Input.InputEnded:Fire(m)
+ elseif mode=='Gamepad'then f.Input.InputBegan:Fire({UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonB,Position=Vector3.zero},false)
+ else ui.Close.Object.Activated:Fire()end
+ check(not ui:isMapOpen()and ui.Model.Panel==nil and flight.Enabled,'actual control closes chart and restores input')
+ check(ui.Actions.getWaypoint()~=nil,'closing chart preserves local chosen pin')
+ if mode=='Touch'then
+  local stick=ui.Joysticks.LeftStick;check(stick and stick.Object.Visible,'real movement joystick visible')
+  stick.Object._AbsolutePosition=Vector2.new(40,590);stick.Object._AbsoluteSize=Vector2.new(100,100)
+  local center=Vector2.new(90,640);local touch={UserInputType=Enum.UserInputType.Touch,KeyCode={Name='Unknown'},Position=Vector3.new(center.X,center.Y,0)}
+  stick.Object.InputBegan:Fire(touch);check(stick.X==0 and stick.Y==0,'centered touch is exactly neutral despite nonzero safe inset')
+  touch.Position=Vector3.new(center.X+19,center.Y-19,0);f.Input.InputChanged:Fire(touch,false);f.Tick(.06)
+  local q=R.SubInput.Messages[#R.SubInput.Messages][1];check(math.abs(q.Surge-.5)<.02 and math.abs(q.Strafe-.5)<.02,'actual touch diagonal sends correct positive normalized axes')
+  f.Input.InputEnded:Fire(touch);f.Tick(.06);local q2=R.SubInput.Messages[#R.SubInput.Messages][1];check(q2.Surge==0 and q2.Strafe==0,'touch release clears actual motion axes')
+ end
+ if mode=='Keyboard'then
+  f.Input.InputBegan:Fire(key(p.ControlBindings.Forward),false);f.Tick(.06);local sentInput=R.SubInput.Messages[#R.SubInput.Messages];check(sentInput and sentInput[1].Surge==1,'physical key reaches actual bounded flight input');f.Input.InputEnded:Fire(key(p.ControlBindings.Forward));f.Tick(.06)
+  check(R.SubInput.Messages[#R.SubInput.Messages][1].Surge==0,'key release clears axis')
+ end
+ -- Accepted crash/new expedition clears local chart state even if the
+ -- same carrier generation is reused. No movement/action request follows.
+ local crash=state(3,'Crash',exp);crash.Hull=0;crash.CrashSequence=1;crash.CrashEndsAt=f.Now()+2.4
+ R.SubState.OnClientEvent:Fire(crash);check(ui.Actions.getWaypoint()==nil and ui.Actions.getNavigationState()==nil and not ui:isMapOpen() and not ui:open('Map',true),'crash clears waypoint/overlay and denies any chart re-open')
+ R.SubState.OnClientEvent:Fire(state(4,'Docked',exp));R.SubState.OnClientEvent:Fire(state(5,'Flight','sub-entry:trip:2'));check(ui.Actions.getWaypoint()==nil,'same vehicle new trip no stale waypoint')
+ f.Script.Destroying:Fire();check(not ui.Live and not flight.Started and capture.Dead and f.Handle.Rig.Dead,'entry teardown recovers all owners');check(f.Gui:GetAttribute('TT_SubmarineClientReady')==nil,'ready flag cleared');check(f.Gui.ScreenOrientation==Enum.ScreenOrientation.Sensor,'local teardown restores original orientation preference');check(f.Run.Heartbeat:Count()==0 and f.Run.RenderStepped:Count()==0 and next(f.Run.RenderBindings)==nil,'no retained frame listeners')
+ for k in pairs(f.Started)do check(f.Stopped[k]==1,'exactly one presentation stop '..k)end
+ check(f.World:FindFirstChild('TT_V12LocalRoute')==nil,'local marker teardown')
+end
+do
+-- Appended independent actual accepted profile/remap scenario, using the real
+-- LocalScript native-shaped fixture above and real ProfileStore/AquariumService.
+local P=NativeRequire('../src/aquarium/AquariumProfile')
+local C=NativeRequire('../src/aquarium/AquariumCatalog')
+local A=NativeRequire('../src/aquarium/AquariumService')
+local S=NativeRequire('../src/aquarium/ProfileStore')
+local now=1000;local db={Rows={},Writes=0};local serial=0
+function db:GetAsync(k)return P.Copy(self.Rows[k])end
+function db:UpdateAsync(k,fn)local r=fn(P.Copy(self.Rows[k]));if not r then return nil end;self.Rows[k]=P.Copy(r);self.Writes+=1;if self.After then self.After=false;error('simulated after-write lost owner acknowledgment')end;return P.Copy(r)end
+local raw=P.New(7,now,{Version=1,Status='Complete'});raw.ControlBindings={Forward='M',Reverse='S',StrafeLeft='A',StrafeRight='D',Rise='Space',Dive='LeftControl',RollLeft='Q',RollRight='E',ReLevel='X',SearchLight='L',CaptureToggle='LeftShift',Sonar='I',Ability='F',Menu='K'};raw.Preferences.GamepadPreset='Southpaw';raw.Preferences.ReducedMotion=true;raw.Preferences.HighContrast=true;raw.Preferences.HudScale=1.15;db.Rows.User_7={Data=P.Copy(raw)}
+local store=S.new({StoreName=S.StoreName,Backend=db,Clock=function()return now end,Token=function()serial+=1;return 'real-entry-review-'..serial end,JobId='real-entry-review',LegacyReader=function()error('existing source must not re-read old archive')end})
+local service=A.new({Store=store,Clock=function()return now end,AuthorizeOwner=function(uid,action)return uid==7 and (action=='RemapControl'or action=='ResetControls'or action=='UpdatePreferences')end,IsDocked=function()return true end,CanCapture=function()return false end})
+local admitted,ad=service:Admit(7);check(admitted,tostring(ad));local private=service:GetOwnerState(7);check(private.ControlBindings.Forward=='M'and private.ControlBindings.Menu=='K'and private.ControlBindings.Map~='M'and C.ValidBindings(private.ControlBindings),'real durable migrated DTO custom M survives');local oldMap=private.ControlBindings.Map
+local f=fixture('Keyboard',true);local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local flight=f.Handle.SubmarineClientController
+R.SubState.OnClientEvent:Fire(state(1,'Docked'));R.AquariumOwnerState.OnClientEvent:Fire(private);check(flight.Bindings.Forward=='M'and flight.Bindings.Menu=='K'and flight.Bindings.Map==oldMap,'real accepted profile applies exact remapped keyboard map');check(flight.GamepadPreset=='Southpaw'and ui.Settings.HighContrast==true and ui.Settings.HudScale==1.15,'actual persisted accessibility preferences applied')
+check(ui:open('Settings',true),'actual Settings modal opens');check(flight.Context=='InteractionModal' and not flight.Enabled,'settings neutralizes input')
+local function rowButton(name,label)
+ local found=ui.Body and ui.Body:FindFirstChild(name,true);check(found~=nil,'real SETTINGS row '..name)
+ local b=found:FindFirstChild('Action',true);check(b and b:IsA('GuiButton'),'actual Settings action '..name);check(b.Size.Y.Offset>=44,'touch target at least 44px '..name)
+ local has=false;for _,e in ipairs(found:GetDescendants())do if e:IsA('TextLabel')and e.Text==label then has=true end end;check(has,'actual key text '..label..' visible in '..name);return b
+end
+local change=rowButton('Map',oldMap);rowButton('Menu','K');rowButton('Forward','M')
+local requests=#R.AquariumAction.Messages;local subActions=#R.SubAction.Messages;local captures=#f.Handle.Capture.Requests
+change.Activated:Fire();f.Input.InputBegan:Fire(key('M'),false);f.Input.InputEnded:Fire(key('M'))
+check(#R.AquariumAction.Messages==requests+1,'exact real keyboard remap request from widget');local command=R.AquariumAction.Messages[#R.AquariumAction.Messages][1];check(command.Action=='RemapControl'and command.Payload.Action=='Map'and command.Payload.Key=='M'and command.Generation==ad.Generation and command.Sequence==private.NextSequence,'real central request exact action/generation/sequence');check(#R.SubAction.Messages==subActions and #f.Handle.Capture.Requests==captures and ui.Model.Panel=='Settings','rebind key never activates flight/map/capture')
+check(flight.Bindings.Map==oldMap and flight.Bindings.Forward=='M','no optimistic physical input remap')
+db.After=true;local pending=service:ApplyOwner(7,command);check(not pending.Ok and pending.Reason=='SavePending','actual durable write with lost ack');R.AquariumOwnerResult.OnClientEvent:Fire(pending);check(ui.Model.Pending and flight.Bindings.Map==oldMap,'pending confirmation retains actual old physical binding');rowButton('Map',oldMap)
+f.Tick(2);ui:retryOwner();local retry=R.AquariumAction.Messages[#R.AquariumAction.Messages][1];check(retry.RequestId==command.RequestId and retry.Sequence==command.Sequence and retry.Payload.Key=='M','actual same request retry')
+local confirmed=service:ApplyOwner(7,retry);check(confirmed.Ok and confirmed.Result.SwappedAction=='Forward'and confirmed.Result.SwappedKey==oldMap,'actual committed exact atomic swap');R.AquariumOwnerResult.OnClientEvent:Fire(confirmed);check(ui.Model.Pending==nil and flight.Bindings.Map=='M'and flight.Bindings.Forward==oldMap and flight.Bindings.Menu=='K','confirmed owner receipt updates physical input once');rowButton('Map','M');rowButton('Forward',oldMap);rowButton('Menu','K')
+-- Delayed old accepted state or duplicate receipt cannot restore old controls.
+local stale=P.Copy(private);R.AquariumOwnerState.OnClientEvent:Fire(stale);check(flight.Bindings.Map=='M'and flight.Bindings.Forward==oldMap,'stale profile cannot restore prior controls');R.AquariumOwnerResult.OnClientEvent:Fire(confirmed);check(flight.Bindings.Map=='M','duplicate confirmed receipt not replayed as new mapping')
+ui:open(nil,true);local exp='sub-entry:trip:1';R.SubState.OnClientEvent:Fire(state(2,'Flight',exp));check(flight.Context~='InteractionModal'and flight.Enabled,'actual settings close restores accepted input')
+-- Old Map fallback now controls the mapped movement action, not the chart.
+f.Input.InputBegan:Fire(key(oldMap),false);f.Tick(.06);check(flight.Sources.Surge and flight.Sources.Surge['Key_'..oldMap]==1,'previous Map key now real Forward source after swap');f.Input.InputEnded:Fire(key(oldMap));check(not flight.Sources.Surge['Key_'..oldMap],'actual movement release neutral')
+local beforeMap=#R.SubAction.Messages;local beforeCapture=#f.Handle.Capture.Requests;local beforeOwner=#R.AquariumAction.Messages
+f.Input.InputBegan:Fire(key('M'),false);f.Input.InputEnded:Fire(key('M'))
+check(not flight.Sources.Surge or not flight.Sources.Surge.Key_M,'confirmed Map key no longer generates Forward movement');check(#R.SubAction.Messages==beforeMap and #f.Handle.Capture.Requests==beforeCapture and #R.AquariumAction.Messages==beforeOwner,'map opening is local only, no gameplay or owner request')
+-- Ensure the actual Map controller shows either the explicitly requested
+-- compact map or the chart fallback, rather than accepting a silent dead key.
+local mapShown=ui:isMapOpen()
+check(mapShown,'confirmed physical key actually opens map or chart');f.Input.InputBegan:Fire(key('M'),false);f.Input.InputEnded:Fire(key('M'))
+ui:open(nil,true);check(ui:open('Settings',true),'reopen settings with exact new map');local resetRow=ui.Body:FindFirstChild('Restore original keys',true);check(resetRow~=nil,'actual reset controls row');resetRow:FindFirstChild('Action',true).Activated:Fire();local reset=R.AquariumAction.Messages[#R.AquariumAction.Messages][1];check(reset.Action=='ResetControls','actual reset controls owner command');local ack=service:ApplyOwner(7,reset);check(ack.Ok);R.AquariumOwnerResult.OnClientEvent:Fire(ack);check(flight.Bindings.Map=='M'and flight.Bindings.Menu=='T'and flight.Bindings.Forward=='W','actual confirmed reset control map restored');rowButton('Map','M');rowButton('Menu','T');rowButton('Forward','W')
+f.Script.Destroying:Fire();check(not ui.Live and not flight.Started,'actual teardown')
+end
+do
+-- Actual compact touch/gamepad controls through current production LocalScript.
+local P=NativeRequire('../src/aquarium/AquariumProfile')
+local RDomain=NativeRequire('../src/aquarium/AquariumRules')
+local MapRules=NativeRequire('../src/overhaul_ui/OverhaulUIMapRules')
+local function namedCount(root,name)local n=0;for _,e in ipairs(root:GetDescendants())do if e.Name==name then n+=1 end end;return n end
+local function gamepad(k)return {UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode[k],Position=Vector3.zero}end
+for _,trial in ipairs({{Mode='Touch',W=320,H=590},{Mode='Touch',W=900,H=400},{Mode='Gamepad',W=320,H=590}})do
+ local f=fixture(trial.Mode,true,nil,nil,Vector2.new(trial.W,trial.H));local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local flight=f.Handle.SubmarineClientController;local capture=f.Handle.Capture
+ local raw=P.New(7,1000);raw.Preferences.HighContrast=true;raw.Preferences.HudScale=1.15;raw.Preferences.ReducedMotion=true
+ local exp='sub-entry:trip:1';local got,fish=RDomain.SecureSpecimen(raw,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',1000,nil,'ui-entry-world:7:2:trip:1');check(got,'actual unpaid starter profile catches')
+ local p=RDomain.View(raw,1000);p.Generation=1;p.PlotId='Plot01';local v=state(1,'Flight',exp);v.DockId='Plot01'
+ R.SubState.OnClientEvent:Fire(v);R.AquariumOwnerState.OnClientEvent:Fire(p)
+ check(ui.Model.Private and ui.Model.Vehicle and ui.Model.Vehicle.Phase=='Flight','accepted actual starter owner state');check(not ui:isMapOpen() and ui.MapChart==nil,'chart initially hidden')
+ local initialActions=#R.SubAction.Messages;local initialOwner=#R.AquariumAction.Messages;local initialCapture=#capture.Requests;local ownRoot=f.CarrierRoot.Position;local char=f.Root.Position
+ if trial.Mode=='Touch'and trial.W==320 then
+  check(ui.Layout.Map==nil and ui.Layout.MapMini==nil,'narrow touch has no unsafe mini lane/direct clutter');check(ui.Buttons.More.Object.Size.Y.Offset>=44,'More remains clear thumb target');ui.Buttons.More.Object.Activated:Fire()
+ elseif trial.Mode=='Touch'then
+  check(ui.Layout.Map~=nil and ui.Layout.MapMini==nil,'compact landscape direct map but no unsafe mini lane');check(ui.Buttons.Map.Object.Size.X.Offset>=44 and ui.Buttons.Map.Object.Size.Y.Offset>=44,'direct map icon safe thumb target');ui.Buttons.Map.Object.Activated:Fire()
+ else
+  f.Input.InputBegan:Fire(gamepad('ButtonSelect'),false);f.Input.InputEnded:Fire(gamepad('ButtonSelect'))
+ end
+ if ui.Model.Panel=='More'then local button=ui.Body:FindFirstChild('Map',true);check(button and button:IsA('GuiButton')and button.Selectable,'Map in actual More route');check(button.Size.Y.Offset>=44,'More Map target thumb sized');button.Activated:Fire()end
+ check(ui.Model.Panel=='Map'and ui.MapChart and ui.MapChart.Visible,'actual full chart reached '..trial.Mode);check(flight.Context=='InteractionModal'and not flight.Enabled,'chart suppresses actual flight control');local chart=ui.MapChart
+ check(namedCount(ui.Screen,'NavigationChart')==1 and namedCount(ui.Screen,'WaypointCanvas')==1 and namedCount(ui.Screen,'ClearWaypoint')==0,'one chart, one input; no redundant Clear panel')
+ if trial.Mode=='Gamepad'then
+  check(f.GuiService.SelectedObject==chart.Hit,'actual chart focus lands on usable canvas');chart.Hit.SelectionGained:Fire();local u=chart.Cursor.U;f.Input.InputBegan:Fire(gamepad('DPadRight'),true);check(chart.Cursor.U>u,'actual dpad moves focus cursor without vehicle input');chart.Hit.Activated:Fire()
+ else
+  local desired=Vector3.new(245,-12,95);local u,v0=MapRules.Project(chart.Bounds,desired);local a=chart.Canvas.AbsolutePosition;local s=chart.Canvas.AbsoluteSize
+  local input={UserInputType=Enum.UserInputType.Touch,KeyCode=Enum.KeyCode.ButtonA,Position=Vector3.new(a.X+u*s.X,a.Y+v0*s.Y,0)}
+  chart.Hit.InputBegan:Fire(input);chart.Hit.Activated:Fire(input)
+ end
+ local mark=ui.Actions.getWaypoint();check(mark and typeof(mark.Position)=='Vector3','actual touch/gamepad waypoint stored locally '..trial.Mode)
+ check(#R.SubAction.Messages==initialActions and #R.AquariumAction.Messages==initialOwner and #capture.Requests==initialCapture and f.CarrierRoot.Position==ownRoot and f.Root.Position==char,'waypoint path has no remote mutation or teleport')
+ local chosen=mark.Position;local chartRef=ui.MapChart;for _=1,3 do ui:refreshModal();f.Tick(.18)end;check(ui.MapChart==chartRef and namedCount(ui.Screen,'NavigationChart')==1,'live chart updates preserve same canvas, no duplicate')
+ if trial.Mode=='Touch'then
+  -- Invalid land tap cannot clear or replace valid water waypoint. Drag on
+  -- the chart is deliberately not interpreted as an accidental waypoint.
+  local u,v0=MapRules.Project(chart.Bounds,f.WorldConfig.Island.Center);local a=chart.Canvas.AbsolutePosition;local s=chart.Canvas.AbsoluteSize
+  local input={UserInputType=Enum.UserInputType.Touch,KeyCode=Enum.KeyCode.ButtonA,Position=Vector3.new(a.X+u*s.X,a.Y+v0*s.Y,0)};chart.Hit.InputBegan:Fire(input);chart.Hit.Activated:Fire(input);check(ui.Actions.getWaypoint().Position==chosen,'invalid land tap retains exact previous mark')
+  local start={UserInputType=Enum.UserInputType.Touch,KeyCode=Enum.KeyCode.ButtonA,Position=Vector3.new(10,12,0)};local finish={UserInputType=Enum.UserInputType.Touch,KeyCode=Enum.KeyCode.ButtonA,Position=Vector3.new(80,90,0)};chart.Hit.InputBegan:Fire(start);chart.Hit.Activated:Fire(finish);check(ui.Actions.getWaypoint().Position==chosen,'drag ignored')
+  local wu,wv=MapRules.Project(chart.Bounds,chosen);local point=Vector3.new(a.X+wu*s.X,a.Y+wv*s.Y,0)
+  local first={UserInputType=Enum.UserInputType.Touch,KeyCode=Enum.KeyCode.ButtonA,Position=point}
+  chart.Hit.InputBegan:Fire(first);chart.Hit.Activated:Fire(first);check(ui.Actions.getWaypoint()and ui.Actions.getWaypoint().Position==chosen,'first same-pin tap after invalid/drag reset keeps marker')
+  local second={UserInputType=Enum.UserInputType.Touch,KeyCode=Enum.KeyCode.ButtonA,Position=point}
+  chart.Hit.InputBegan:Fire(second);chart.Hit.Activated:Fire(second);check(ui.Actions.getWaypoint()==nil,'actual double-tap same accepted pin clears locally');ui.Close.Object.Activated:Fire()
+ else
+  f.Input.InputBegan:Fire(gamepad('ButtonX'),true);check(ui.Actions.getWaypoint()==nil,'actual gamepad X clears local mark');f.Input.InputBegan:Fire(gamepad('ButtonB'),false)
+ end
+ check(ui.Model.Panel==nil and ui.MapChart==nil and chart.Destroyed and namedCount(ui.Screen,'NavigationChart')==0,'actual close destroys chart and restores UI');check(flight.Context~='InteractionModal'and flight.Enabled,'controls restore after chart close')
+ -- Actual read-only specimen/cargo screens open and release their bounded
+ -- previews with no new paid assets, purchase or mutation. Glyph fallback is
+ -- intentional in this fixture (no approved native specimen imports).
+ check(ui:open('Index',true),'actual index screen opened');local function viewportCount()local n=0;for _,x in ipairs(ui.Screen:GetDescendants())do if x:IsA('ViewportFrame')then n+=1 end end;return n end
+ check(viewportCount()<=1,'index never duplicates viewport preview');ui:refreshModal();ui:refreshModal();check(viewportCount()<=1,'index refresh no duplicate preview');ui:open(nil,true)
+ check(ui:open('Inventory',true),'actual sealed-cargo panel opened at sea');check(not ui.Model:canOwnerAction('Sell',{SpecimenId=fish.SpecimenId,Confirm=true})and viewportCount()<=1,'cargo read-only with bounded preview');ui:open(nil,true)
+ -- During actual retriever busy state map must automatically close or stay
+ -- unavailable. Existing map controls never interrupt active capture.
+ if trial.Mode=='Touch'and ui.Layout.Map then ui.Buttons.Map.Object.Activated:Fire()else ui:open('Map',true)end;check(ui:isMapOpen(),'map can reopen once')
+ local cap=state(2,'Capture',exp);cap.DockId='Plot01';R.SubState.OnClientEvent:Fire(cap);capture:Emit({SessionId=exp,ExpeditionId=exp,ServerTime=f.Now(),Phase='RETRIEVING',Creatures={},Saving=true});check(not ui:isMapOpen()and not ui:open('Map',true),'retrieving blocks chart and clears local overlay')
+ if trial.Mode=='Touch'and trial.H>trial.W then f.Gui.ScreenOrientation=Enum.ScreenOrientation.Portrait end -- another owner now has a newer preference
+ f.Script.Destroying:Fire();check(not ui.Live and not flight.Started and f.Run.Heartbeat:Count()==0 and f.Run.RenderStepped:Count()==0,'real teardown releases all connections')
+ if trial.Mode=='Touch'and trial.H>trial.W then check(f.Gui.ScreenOrientation==Enum.ScreenOrientation.Portrait,'teardown does not overwrite another owner newer orientation')end
+ print('Actual compact '..trial.Mode..' '..trial.W..'x'..trial.H..(if trial.H>trial.W and trial.Mode=='Touch'then ' transient rotation fallback'else '')..': map route, real selection/clear/close, input safety, bounded collection PASS')
+end
+
+end
+do
+ -- Real post-tutorial aquarium objective callbacks use existing physical
+ -- contractor/register markers and original owner/merchant authority. No
+ -- direct panel purchase, invented position, auto collection from distance.
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ local f=fixture('Keyboard',true);local R=f.Remotes;local ui=f.Handle.OverhaulUIController
+ local raw=P.New(7,1000);local exp='ui-entry-world:7:2:trip:31'
+ local ok,fish=Rules.SecureSpecimen(raw,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',1000,nil,exp);check(ok,'actual found specimen')
+ check(Rules.Unload(raw,1000,exp),'actual normal unload');check(Rules.ApplyOwner(raw,'Exhibit',{SpecimenId=fish.SpecimenId,TankId='TankStarterA'},1000),'actual exhibited specimen')
+ check(Rules.ApplyOwner(raw,'SkipTutorial',{},1000),'actual allowed post-catch tutorial skip')
+ local function acceptedProfile(rev,time)local dto=Rules.View(raw,time);dto.Generation=1;dto.PlotId='Plot01';dto.Revision=rev;return dto end
+ R.SubState.OnClientEvent:Fire(state(1,'Docked'));R.AquariumOwnerState.OnClientEvent:Fire(acceptedProfile(10,1000))
+ R.AquariumPlotsState.OnClientEvent:Fire({{PlotId='Plot01',OwnerUserId=7,Generation=1,Revision=10,Occupied=true,Name='My aquarium'}})
+ local plot=f.WorldModel.Plots.Plot01;local marker=plot.Markers.AquariumContractor;local register=plot.Markers.Register
+ local center=f.WorldConfig.GetPlot('Plot01').Position;f.Root.Position=center+Vector3.new(20,3,0);f.Tick(.26)
+ check(ui.Model:mode()=='Aquarium'and ui.Model.Context.OwnPlot and not ui.Model.Context.NearMerchantId,'actual same-owner aquarium context away from merchant/register')
+ check(ui:_objective()=='UNLOCK REEF WING'and ui.Buttons.Objective.Object.Visible,'real aquarium build objective shown after tutorial')
+ local ownerBefore=#R.AquariumAction.Messages;local merchantBefore=#R.MerchantOpen.Messages
+ ui.Buttons.Objective.Object.Activated:Fire();f.Tick(.26)
+ local route=f.World:FindFirstChild('TT_V12LocalRoute');check(route and (route.Position-marker.Position-Vector3.new(0,3,0)).Magnitude<.01,'actual unlock objective marks own contractor')
+ check(ui.Model.Panel==nil and #R.MerchantOpen.Messages==merchantBefore and #R.AquariumAction.Messages==ownerBefore,'no distant merchant or purchase bypass')
+ f.Root.Position=marker.Position;f.Tick(.26);check(ui.Model.Context.NearMerchantId=='AquariumContractor','actual physical own contractor reached')
+ ui.Buttons.Objective.Object.Activated:Fire();local talk=R.MerchantOpen.Messages[#R.MerchantOpen.Messages][1]
+ check(#R.MerchantOpen.Messages==merchantBefore+1 and talk.MerchantId=='AquariumContractor' and talk.Generation==1 and ui.Model.Panel==nil,'near explicit objective uses existing strict merchant request then waits')
+ R.MerchantState.OnClientEvent:Fire({WorldSessionId='ui-entry-world',OwnerUserId=7,PlotId='Plot01',Generation=1,Revision=1,Accepted=true,ActiveMerchantId='AquariumContractor',NearMerchantId='AquariumContractor',MerchantExpiresAt=f.Now()+90})
+ check(ui.Model.Panel=='Build'and #R.AquariumAction.Messages==ownerBefore,'only accepted real contractor response opens build, no spend')
+ ui:open(nil,true);f.Root.Position=center+Vector3.new(20,3,0);f.Tick(180)
+ local collected=acceptedProfile(11,f.Now());check(collected.Aquarium.UnclaimedCoins>0,'actual exhibit income accrued through real profile rules')
+ R.AquariumOwnerState.OnClientEvent:Fire(collected);check(ui:_objective()=='COLLECT INCOME'and not ui.Model.Context.NearRegister,'actual earned income objective away from register')
+ ui.Buttons.Objective.Object.Activated:Fire();f.Tick(.26)
+ check((route.Position-register.Position-Vector3.new(0,3,0)).Magnitude<.01 and #R.AquariumAction.Messages==ownerBefore,'actual income objective routes register, no distant collect')
+ f.Root.Position=register.Position;f.Tick(.26);check(ui.Model.Context.NearRegister,'actual exact register range reached')
+ ui.Buttons.Objective.Object.Activated:Fire();local collect=R.AquariumAction.Messages[#R.AquariumAction.Messages][1]
+ check(#R.AquariumAction.Messages==ownerBefore+1 and collect.Action=='CollectIncome'and collect.Generation==1 and next(collect.Payload)==nil,'explicit actual objective uses existing exact CollectIncome request when near')
+ check(ui.Model.Private.Coins==collected.Coins,'no optimistic coin credit')
+ f.Script.Destroying:Fire()
+end
+
+do
+ -- The ordinary at-sea objective is deliberately not a permanent HUD; its
+ -- route handler still resolves the actual home berth if explicitly invoked.
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ local f=fixture('Keyboard',true);local R=f.Remotes;local ui=f.Handle.OverhaulUIController
+ local raw=P.New(7,1000);local exp='ui-entry-world:7:2:trip:32'
+ check(Rules.SecureSpecimen(raw,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',1000,nil,exp),'actual sealed current cargo')
+ check(Rules.ApplyOwner(raw,'SkipTutorial',{},1000),'actual tutorial skipped after first catch')
+ local dto=Rules.View(raw,1000);dto.Generation=1;dto.PlotId='Plot01';dto.Revision=10
+ local flight=state(1,'Flight',exp);flight.Position=Vector3.new(300,-12,100);flight.Pose=CFrame.new(flight.Position)
+ f.CarrierRoot.CFrame=flight.Pose;R.SubState.OnClientEvent:Fire(flight);R.AquariumOwnerState.OnClientEvent:Fire(dto)
+ check(ui:_objective()=='BRING IT HOME','actual partial cargo return context')
+ local subBefore=#R.SubAction.Messages;local ownerBefore=#R.AquariumAction.Messages
+ check(ui:_openObjective(),'existing explicit return callback')
+ local waypoint=ui.Actions.getWaypoint();check(waypoint and waypoint.Position==flight.DockPosition and #R.SubAction.Messages==subBefore and #R.AquariumAction.Messages==ownerBefore,'actual home berth route only, not teleport or purchase')
+ check(not ui.Widgets.Objective.Visible and not ui.Root:FindFirstChild('HomeDock',true),'ordinary objective hidden; no additional permanent Home button')
+ ui.Actions.clearWaypoint();ui.Buttons.More.Object.Activated:Fire();local home=ui.Body:FindFirstChild('HomeDock',true)
+ check(ui.Model.Panel=='More'and home and home:IsA('GuiButton')and home.Size.Y.Offset>=44,'one existing menu direct Home dock action for partial cargo')
+ home.Activated:Fire();local direct=ui.Actions.getWaypoint();check(ui.Model.Panel==nil and direct and direct.Position==flight.DockPosition and #R.SubAction.Messages==subBefore and #R.AquariumAction.Messages==ownerBefore,'one actual More action closes menu and plots correct berth locally')
+ f.Script.Destroying:Fire()
+end
+
+do
+ -- Low-health return must also be discoverable even with empty cargo, while
+ -- the same menu has no redundant Home action when physically docked.
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ local f=fixture('Touch',true,nil,nil,Vector2.new(844,390));local R=f.Remotes;local ui=f.Handle.OverhaulUIController
+ local raw=P.New(7,1000);check(Rules.Milestone(raw,'Boarded',true,1000),'actual starting board evidence');check(Rules.ApplyOwner(raw,'SkipTutorial',{},1000),'real allowed tutorial skip')
+ local dto=Rules.View(raw,1000);dto.Generation=1;dto.PlotId='Plot01';dto.Revision=10
+ R.SubState.OnClientEvent:Fire(state(1,'Docked'));R.AquariumOwnerState.OnClientEvent:Fire(dto);ui.Buttons.More.Object.Activated:Fire()
+ check(ui.Model.Panel=='More'and not ui.Body:FindFirstChild('HomeDock',true),'docked menu has no redundant Home action');ui:open(nil,true)
+ local v=state(2,'Flight','ui-entry-world:7:2:trip:42');v.Hull=15;v.Position=Vector3.new(300,-12,100);v.Pose=CFrame.new(v.Position);f.CarrierRoot.CFrame=v.Pose;R.SubState.OnClientEvent:Fire(v)
+ local n=#R.SubAction.Messages;local own=#R.AquariumAction.Messages
+ ui.Buttons.More.Object.Activated:Fire();local home=ui.Body:FindFirstChild('HomeDock',true);check(home and ui.Model.Panel=='More'and dto.PodCount==0,'low health / empty cargo same existing menu Home route')
+ home.Activated:Fire();local route=ui.Actions.getWaypoint();check(route and route.Position==v.DockPosition and ui.Model.Panel==nil and #R.SubAction.Messages==n and #R.AquariumAction.Messages==own,'actual landscape touch Home action uses accepted dock without authority mutation')
+ f.Script.Destroying:Fire()
+end
+
+do
+ -- Latest HUD removes ordinary at-sea objective and fish identity/timer
+ -- panels, not the real accepted manual capture controls or server window.
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do
+  local f=fixture(mode,true,nil,nil,if mode=='Touch'then Vector2.new(844,390)else nil);local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local capture=f.Handle.Capture
+  local raw=P.New(7,1000);check(Rules.Milestone(raw,'Boarded',true,1000),'actual first boarding proof');check(Rules.ApplyOwner(raw,'SkipTutorial',{},1000),'actual allowed skip for ordinary HUD')
+  local dto=Rules.View(raw,1000);dto.Generation=1;dto.PlotId='Plot01';dto.Revision=10
+  local exp='ui-entry-world:7:2:trip:41';R.SubState.OnClientEvent:Fire(state(1,'Flight',exp));R.AquariumOwnerState.OnClientEvent:Fire(dto)
+  local selected={Id='local-fish',SpeciesId='PEBBLEFIN',Name='Pebblefin',Rarity='Common',State='CRUISE',Guard=0,GuardMax=0,Stagger=0,StaggerThreshold=1,Length=2,CanCatchNow=true,Position=Vector3.new(190,-10,-48)}
+  local view={SessionId=exp,ExpeditionId=exp,ServerTime=f.Now(),Phase='IDLE',Creatures={selected},SelectedTarget=selected,CanEnter=true,CanCatchNow=true,SonarReadyAt=f.Now()+10}
+  capture:Emit(view);local b=ui.Buttons.Primary
+  check(not ui.Widgets.Objective.Visible and not ui.Widgets.Target.Visible,'ordinary at-sea objective and target identity are not displayed')
+  check(b.Object.Visible and b.Enabled and not b.Text.Visible and b.Object.Size.X.Offset>=44 and b.Object.Size.Y.Offset>=44,'actual valid Deploy action is compact icon-only with usable area')
+  local before=#capture.Requests
+  if mode=='Keyboard'then local k=key(dto.ControlBindings.CaptureToggle);f.Input.InputBegan:Fire(k,false);f.Input.InputEnded:Fire(k)
+  elseif mode=='Gamepad'then local k={UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonY,Position=Vector3.zero};f.Input.InputBegan:Fire(k,false);f.Input.InputEnded:Fire(k)
+  else b.Object.Activated:Fire()end
+  local entered=capture.Requests[#capture.Requests];check(#capture.Requests==before+1 and entered.Action=='Enter'and entered.Extra.TargetId=='local-fish','actual mapped/manual Deploy accepted request')
+  R.SubState.OnClientEvent:Fire(state(2,'Capture',exp));local aim={SessionId=exp,ExpeditionId=exp,ServerTime=f.Now(),Phase='AIM',Creatures={selected},SelectedTarget=selected,Target=selected,CanEnter=true,CaptureEnabled=true,WindowActive=true,WindowDuration=6,CaptureDeadline=f.Now()+6,SonarReadyAt=f.Now()+10}
+  capture:Emit(aim);local timer=f.Require('OverhaulUIModel').captureTimer(ui.Model.Capture,f.Now())
+  check(timer and timer.Remaining==6 and not ui.Widgets.Target.Visible and not ui.Widgets.Objective.Visible,'real accepted capture timer remains while normal fish identity/countdown HUD stays hidden')
+  check(b.Object.Visible and not b.Text.Visible,'actual valid Grab remains icon-only')
+  local count=#capture.Requests
+  if mode=='Keyboard'then local pointer={UserInputType=Enum.UserInputType.MouseButton1,KeyCode={Name='Unknown'},Position=Vector3.zero};f.Input.InputBegan:Fire(pointer,false);f.Input.InputEnded:Fire(pointer)
+  elseif mode=='Gamepad'then local k={UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonA,Position=Vector3.zero};f.Input.InputBegan:Fire(k,false);f.Input.InputEnded:Fire(k)
+  else b.Object.Activated:Fire()end
+  local grab=capture.Requests[#capture.Requests];check(#capture.Requests==count+1 and grab.Action=='Grab'and grab.Extra.TargetId==nil,'manual Grab exact request without new target authority')
+  capture:Emit({SessionId=exp,ExpeditionId=exp,ServerTime=f.Now()+.1,Phase='MISSED',Creatures={},Reason='CaptureWindowExpired',WindowActive=false,CaptureEnabled=false})
+  check(not b.Object.Visible,'accepted expiry hides inactive capture action')
+  local expired=#capture.Requests;b.Object.Activated:Fire();check(#capture.Requests==expired,'hidden/disabled expired action cannot emit new request')
+  check(ui.Model.Capture.Phase=='MISSED','actual expiry accepted, no fake success')
+  f.Script.Destroying:Fire()
+ end
+end
+
+print('PASS actual V1.2 LocalScript, real controller/UI and exact manifest bindings',checks)

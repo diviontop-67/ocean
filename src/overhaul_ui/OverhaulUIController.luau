@@ -2,7 +2,7 @@
 -- Actual V1.2 presentation/input adapter. Bootstrap supplies admitted-session,
 -- world-context and remote/controller actions. Never duplicated network listeners.
 local Players=game:GetService('Players');local UIS=game:GetService('UserInputService');local Run=game:GetService('RunService');local Gui=game:GetService('GuiService');local Http=game:GetService('HttpService')
-local L=require(script.Parent.OverhaulUILayout);local U=require(script.Parent.OverhaulUIModel);local T=require(script.Parent.OverhaulUITheme);local Views=require(script.Parent.OverhaulUIViews);local P=T.Colors
+local L=require(script.Parent.OverhaulUILayout);local U=require(script.Parent.OverhaulUIModel);local T=require(script.Parent.OverhaulUITheme);local Views=require(script.Parent.OverhaulUIViews);local MapView=require(script.Parent.OverhaulUIMapView);local MapRules=require(script.Parent.OverhaulUIMapRules);local P=T.Colors
 local C={};C.__index=C
 local function inputMode()local ok,pref=pcall(function()return UIS.PreferredInput end);if ok and pref then local name=tostring(pref);if name:find('Touch') then return 'Touch' elseif name:find('Gamepad') then return 'Gamepad' elseif name:find('Keyboard') then return 'Keyboard' end end;local input=UIS:GetLastInputType();if input==Enum.UserInputType.Touch then return 'Touch' elseif tostring(input):find('Gamepad') then return 'Gamepad' elseif UIS.TouchEnabled and not UIS.KeyboardEnabled and not UIS.GamepadEnabled then return 'Touch' end;return 'Keyboard'end
 local function finite(v)return type(v)=='number' and v==v and math.abs(v)<=1e12 end
@@ -13,7 +13,7 @@ local function show(o,v)if o then o.Visible=v==true end end
 local function rectText(parent,text,size,x,y,w,h,opts)local l=T.label(parent,text,size,opts);l.Position=UDim2.fromOffset(x,y);l.Size=UDim2.new(1,-x-w,0,h);return l end
 function C.new(o)
  assert(type(o)=='table' and type(o.Actions)=='table' and type(o.Catalog)=='table','V12 UI requires injected actions and shared AquariumCatalog')
- local self=setmetatable({},C);self.Player=o.Player or Players.LocalPlayer;self.World=o.World or workspace;self.UserId=if type(o.OwnerUserId)=="number" then o.OwnerUserId else self.Player.UserId;self.Actions=o.Actions;self.Catalog=o.Catalog;self.Frames=o.Frames or {};self.Settings=o.Settings or {};self.Model=U.new(self.UserId);self.Model.Catalog=self.Catalog;self.Widgets={};self.Buttons={};self.Connections={};self.Held={};self.Joysticks={};self.TetherHolds={};self.LastReelAt=0;self.ControlHolds={};self.LastControlAt=0;self.SeenResults={};self.Input=inputMode();self.Live=false;return self
+ local self=setmetatable({},C);self.Player=o.Player or Players.LocalPlayer;self.World=o.World or workspace;self.WorldConfig=o.WorldConfig;local bounds=self.WorldConfig and MapRules.Bounds(self.WorldConfig);self.MapAspect=bounds and bounds.W/bounds.H or nil;self.UserId=if type(o.OwnerUserId)=="number" then o.OwnerUserId else self.Player.UserId;self.Actions=o.Actions;self.Catalog=o.Catalog;self.Frames=o.Frames or {};self.Abilities=o.Abilities or {};self.Settings=o.Settings or {};self.Model=U.new(self.UserId);self.Model.Catalog=self.Catalog;self.Widgets={};self.Buttons={};self.Connections={};self.Held={};self.Joysticks={};self.TetherHolds={};self.LastReelAt=0;self.ControlHolds={};self.LastControlAt=0;self.SeenResults={};self.Input=inputMode();self.Live=false;return self
 end
 function C:now()return self.World:GetServerTimeNow()end
 function C:_connect(sig,fn)local c=sig:Connect(fn);table.insert(self.Connections,c);return c end
@@ -109,8 +109,8 @@ function C:_startImpact(kind,ratio)
 end
 function C:_clearDamageFeedback()
  self.Impact=nil;self.DamageUntil=nil;self.DamageKind=nil
- if self.HullRim then self.HullRim.Color=P.HudEdge;self.HullRim.Thickness=1.2 end
- if self.ShieldRim then self.ShieldRim.Color=P.HudEdge;self.ShieldRim.Thickness=1 end
+ if self.HullRim then self.HullRim.Color=P.Gold;self.HullRim.Thickness=2.1;self.HullRim.Transparency=.04 end
+ if self.ShieldRim then self.ShieldRim.Color=P.Cyan;self.ShieldRim.Thickness=2.1;self.ShieldRim.Transparency=.04 end
  self:_updateImpact(self:now())
 end
 function C:_visualStep()
@@ -121,13 +121,13 @@ function C:_visualStep()
  local notice=self.Notice;if notice and notice.Icon and now<notice.Until then local seal=if self.Model.Panel then self.ModalSeal else self.NoticeSeal;if seal and seal.Object.Visible then if reduced then T.pop(seal.Object,'receipt',true)end;seal:animate(now-notice.At,reduced,notice.Major)end end
  if self.DamageUntil and self.HullRim and self.ShieldRim then
   local active=now<self.DamageUntil;local pulse=if active and not reduced then math.clamp((self.DamageUntil-now)/1.25,0,1)else 0
-  self.HullRim.Color=if active and self.DamageKind=='Hull' then P.Coral else P.HudEdge;self.HullRim.Thickness=1.2+(if self.DamageKind=='Hull' then pulse*1.3 else 0);self.HullRim.Transparency=.20
-  self.ShieldRim.Color=if active and self.DamageKind=='Shield' then P.Cyan else P.HudEdge;self.ShieldRim.Thickness=1+(if self.DamageKind=='Shield' then pulse*1.3 else 0);self.ShieldRim.Transparency=.42
+  self.HullRim.Color=if active and self.DamageKind=='Hull' then P.Coral else P.Gold;self.HullRim.Thickness=2.1+(if self.DamageKind=='Hull' then pulse*1.4 else 0);self.HullRim.Transparency=.20
+  self.ShieldRim.Color=P.Cyan;self.ShieldRim.Thickness=2.1+(if self.DamageKind=='Shield' then pulse*1.4 else 0);self.ShieldRim.Transparency=.20
   if not active then self.DamageUntil=nil;self.DamageKind=nil end
  end
 end
 function C:setSession(id)
- if self.Model:setSession(id) then self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.AnimalPage=1;self.LastCapturePhase=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.Purchase=nil;self.ExpansionRoom=nil;self:open(nil);self:_render()end
+ if self.Model:setSession(id) then self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.Purchase=nil;self.ExpansionRoom=nil;self:open(nil);self:_render()end
 end
 function C:applyVehicle(v)
  local prior=self.Model.Vehicle
@@ -135,7 +135,7 @@ function C:applyVehicle(v)
  if not impactSame(prior,v) or (not impactActive(v) and v.Phase~='Crash') then self:_clearDamageFeedback()end
  local kind,ratio=impactLoss(prior,v)
  if kind then self.DamageUntil=self:now()+1.25;self.DamageKind=kind;self:_startImpact(kind,ratio)end
- if prior and (prior.Generation~=v.Generation or prior.ExpeditionId~=v.ExpeditionId) then self:_releaseAll();self.SeenResults={};self.LastCapturePhase=nil;self.CrashSeen=nil end
+ if prior and (prior.Generation~=v.Generation or prior.ExpeditionId~=v.ExpeditionId) then self:_releaseAll();self.SeenResults={};self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil end
  if U.isCrash(v) then
   local key=tostring(v.Generation)..":"..tostring(v.VehicleId)..":"..tostring(v.CrashSequence)
   if self.CrashSeen~=key then
@@ -149,13 +149,20 @@ function C:applyVehicle(v)
  self:_render();return true
 end
 function C:applyCapture(v)
+ local old=self.Model.Capture
  if not self.Model:capture(v) then return false end
  if v.Phase~="TETHER" then table.clear(self.TetherHolds);self.TetherLastIntent=nil end
  local result=v.Result
  if v.Phase=='RESULT' and type(result)=='table' and result.Outcome=='Secured' and type(result.ReceiptId)=='string' and not self.SeenResults[result.ReceiptId] then
   self.SeenResults[result.ReceiptId]=true;local d=self.Catalog.Species[result.SpeciesId];local rare=d and (d.Rarity=='Rare' or d.Rarity=='Apex');local major=rare==true or result.FirstDiscovery==true or result.Quality=='Perfect';self:notify(if rare then string.upper(d.Rarity)..' SPECIMEN SECURED!' elseif result.FirstDiscovery==true then 'NEW SPECIES SECURED!' elseif result.Quality=='Perfect' then 'PERFECT CAPTURE!' else 'SPECIMEN SECURED', (d and d.Name or 'Specimen')..' · '..tostring(result.SizeClass)..(result.Count and result.Count>1 and ' ×'..result.Count or '')..' · In your pod','success',{Icon=if rare or result.FirstDiscovery==true then 'Rare' else 'Fish',Major=major})
- elseif v.Phase=='MISSED' and self.LastCapturePhase~='MISSED' then if v.Reason=='CaptureWindowExpired' then self:notify('GOT AWAY','Find another fish','info')else self:notify('Try again',reason(v.Reason),'info')end end
- self.LastCapturePhase=v.Phase;self:_render();return true
+ elseif v.Phase=='MISSED' and (self.LastCapturePhase~='MISSED' or v.Reason=='CaptureWindowExpired' and self.LastCaptureReason~='CaptureWindowExpired') then if v.Reason=='CaptureWindowExpired' then self:notify('GOT AWAY','Find another fish','info')else self:notify('Try again',reason(v.Reason),'info')end end
+ self.LastCapturePhase=v.Phase;self.LastCaptureReason=v.Reason;self:_render()
+ if self.Model.Panel=='Inventory' then
+  local changed=not old
+  if old then for _,key in ipairs({'PodCount','PodCapacity','PodFishCount','PodMassKg','PodMassCapacityKg','LargePodCount','LargePodCapacity','LargePodFishCount','LargePodMassKg','LargePodMassCapacityKg','CargoOverLimit'})do if old[key]~=v[key] then changed=true;break end end end
+  if changed then self:refreshModal()end
+ end
+ return true
 end
 function C:_walletTransition(before,after)
  if finite(before) and finite(after) and before~=after and not T.reduced(self.Player,self.Settings) then self.WalletMotion={From=before,To=after,At=self:now()}else self.WalletMotion=nil end
@@ -184,7 +191,7 @@ end
 function C:_completeMerchantOpen()
  local id=self.PendingMerchant;local state=self.Model.Merchant
  if not id or not self.MerchantRequestedAt or self:now()-self.MerchantRequestedAt>4 or not state or state.Accepted~=true or state.ActiveMerchantId~=id or not self.Model:merchantValid(id) then return false end
- self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.Model.SelectedFrame=self.Model.Private.ActiveFrame or self.Model.SelectedFrame;self.Model.SelectedSlot=1
+ self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.Model.SelectedFrame=self.Model.Private.ActiveFrame or self.Model.SelectedFrame;self.Model.SelectedSlot=1;self.ShowroomTab=nil
  return self:open(U.MerchantPanels[id],true)
 end
 function C:applyMerchantState(dto)
@@ -313,12 +320,52 @@ function C:_joystick(name,right)
  local knob=T.make('Frame',b,{Name='Thumb',AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.5,.5),Size=UDim2.fromScale(.48,.48),BackgroundColor3=P.Foam,BackgroundTransparency=.18,BorderSizePixel=0,ZIndex=6});T.round(knob,99);T.edge(knob,P.White,1.5)
  local j:any={Object=b,Knob=knob,Right=right,Axes=if right then {'Yaw','Pitch'} else {'Strafe','Surge'},X=0,Y=0};self.Joysticks[name]=j;self.Widgets[name]=b
  local function update(i)
-  local topInset=Gui:GetGuiInset();local center=b.AbsolutePosition+b.AbsoluteSize*.5;local d=(Vector2.new(i.Position.X,i.Position.Y)-topInset-center)/math.max(1,b.AbsoluteSize.X*.38);if d.Magnitude>1 then d=d.Unit end
+  local center=b.AbsolutePosition+b.AbsoluteSize*.5;local d=(Vector2.new(i.Position.X,i.Position.Y)-center)/math.max(1,b.AbsoluteSize.X*.38);if d.Magnitude>1 then d=d.Unit end
   j.X=if math.abs(d.X)<.10 then 0 else d.X;j.Y=if math.abs(d.Y)<.10 then 0 else -d.Y;knob.Position=UDim2.fromScale(.5+d.X*.32,.5+d.Y*.32)
   local capture=j.Right and self.LastContext=='Capture' and not self.TouchSteer;if not capture then self:_setAxis(j.Axes[1],j.X,'Touch:'..name);self:_setAxis(j.Axes[2],j.Y,'Touch:'..name)end
  end
  self:_connect(b.InputBegan,function(i)if i.UserInputType==Enum.UserInputType.Touch and not j.Input and b.Visible and not self.Model.Panel then j.Input=i;update(i)end end)
  self:_connect(UIS.InputChanged,function(i)if j.Input==i then update(i)end end)
+end
+function C:_mapSnapshot()
+ if not self.Live or not self.Model:mapAvailable() or type(self.Actions.getNavigationState)~='function' then return nil end
+ local v=self.Model.Vehicle;local d=self.Actions.getNavigationState()
+ if type(d)~='table' or d.WorldSessionId~=self.Model.SessionId or d.VehicleId~=v.VehicleId or d.Generation~=v.Generation or d.FrameId~=v.FrameId or d.ExpeditionId~=v.ExpeditionId or d.Phase~=v.Phase then return nil end
+ return d
+end
+function C:_mapReady()return self:_mapSnapshot()~=nil end
+function C:isMapOpen()return self.MapMiniOpen==true or self.Model.Panel=='Map'end
+function C:_destroyMapChart()
+ if self.MapChart then self.MapChart:Destroy();self.MapChart=nil end
+end
+function C:_hideMini()
+ self.MapMiniOpen=false;if self.MapMiniView then self.MapMiniView:SetVisible(false)end
+end
+function C:toggleMap()
+ if self.Model.Panel=='Map' then self:_hideMini();return self:open(nil,true)end
+ if self.Model.Panel~=nil or not self:_mapReady() then return false end
+ if self.MapMiniOpen then self:_hideMini();self:uiCue('UI.PanelClose');return true end
+ if not self.Layout or not self.Layout.MapMini then return self:open('Map',true)end
+ self.MapMiniView=self.MapMiniView or MapView.new(self.Root,{Mode='Mini',Compact=true,Input=self.Input,WorldConfig=self.WorldConfig,ZIndex=5,OnExpand=function()self:open('Map',true)end})
+ self.MapMiniOpen=true;self.MapMiniView:SetRect(self.Layout.MapMini);self.LastMiniRect=table.clone(self.Layout.MapMini);self.MapMiniView:SetVisible(true);self:_updateMaps();self:uiCue('UI.PanelOpen');return true
+end
+function C:_updateMaps()
+ if not self:_mapReady() then
+  self:_hideMini()
+  if self.Model.Panel=='Map' then
+   -- A collision/restraint or crash can make the chart inappropriate.
+   -- Closing is automatic and silent, releasing the modal input mask.
+   self:open(nil)
+  end
+  return
+ end
+ if self.Model.Panel then
+  if self.MapMiniView then self.MapMiniView:SetVisible(false)end
+ elseif self.MapMiniOpen and self.MapMiniView then
+  if not self.Layout.MapMini then self:_hideMini()
+  else local r=self.Layout.MapMini;local old=self.LastMiniRect;if not old or r.X~=old.X or r.Y~=old.Y or r.W~=old.W or r.H~=old.H then self.MapMiniView:SetRect(r);self.LastMiniRect=table.clone(r)end;self.MapMiniView:SetVisible(true);self.MapMiniView:Update(self:_mapSnapshot())end
+ end
+ if self.Model.Panel=='Map' and self.MapChart then self.MapChart:Update(self:_mapSnapshot())end
 end
 function C:_create()
  local pg=self.Player:WaitForChild('PlayerGui');local old=pg:FindFirstChild('TempestTideV12UI');if old then old:Destroy()end
@@ -336,25 +383,56 @@ function C:_create()
  self.Screen=T.make('ScreenGui',pg,{Name='TempestTideV12UI',ScreenInsets=Enum.ScreenInsets.CoreUISafeInsets,SafeAreaCompatibility=Enum.SafeAreaCompatibility.None,ClipToDeviceSafeArea=true,DisplayOrder=28,ResetOnSpawn=false,ZIndexBehavior=Enum.ZIndexBehavior.Global})
  self.Root=T.make('Frame',self.Screen,{Name='HUD',BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),Active=false})
  local objective=self:_button('Objective','OBJECTIVES','hud','Quest',function()self:_openObjective()end);objective.Text.TextSize=12
- local w=self:_panel('Wallet','hud');self.WalletEdge=w:FindFirstChildOfClass('UIStroke');local ic=T.icon(w,'Coin',P.Gold);self.WalletCoin=ic;ic.Position=UDim2.fromOffset(6,8);ic.Size=UDim2.fromOffset(28,28);self.WalletText=T.label(w,'—',17,{Bold=true,Color=P.HudText});self.WalletText.Position=UDim2.fromOffset(36,3);self.WalletText.Size=UDim2.new(1,-40,1,-6);self.WalletRate=T.label(w,'',11,{Bold=true,Color=P.Mint});self.WalletRate.Position=UDim2.fromOffset(36,25);self.WalletRate.Size=UDim2.new(1,-40,0,15);self.WalletRate.Visible=false
- self:_button('Index','INDEX','hud','Index',function()local v=self.Model.Vehicle;self:open(if v and (v.Phase=='Flight' or v.Phase=='Capture') then 'Inventory' else 'Index',true)end);self:_button('More','','hud','More',function()self:open('More',true)end)
- local region=self:_panel('Region','dark');self.RegionText=T.label(region,'THE HARBOR',16,{Bold=true,Color=P.White,X=Enum.TextXAlignment.Center});self.RegionText.Size=UDim2.new(1,-12,1,-4);self.RegionText.Position=UDim2.fromOffset(6,2)
- local target=self:_panel('Target','hud');self.TargetName=rectText(target,'',17,12,3,12,24,{Bold=true,Color=P.HudText});self.TargetNote=rectText(target,'',12,12,26,12,26,{Color=P.HudMuted})
+ local w=self:_panel('Wallet','hud');T.instrumentLabel(w);self.WalletEdge=w:FindFirstChildOfClass('UIStroke');local ic=T.icon(w,'Coin',P.Gold);self.WalletCoin=ic;ic.Position=UDim2.fromOffset(6,8);ic.Size=UDim2.fromOffset(28,28);self.WalletText=T.label(w,'—',19,{Bold=true,Color=P.HudText});self.WalletText.TextStrokeColor3=P.Outline;self.WalletText.Font=Enum.Font.GothamBlack;self.WalletText.TextStrokeTransparency=.08;self.WalletText.Position=UDim2.fromOffset(36,3);self.WalletText.Size=UDim2.new(1,-40,1,-6);self.WalletRate=T.label(w,'',12,{Bold=true,Color=P.Mint});self.WalletRate.TextStrokeColor3=P.Outline;self.WalletRate.TextStrokeTransparency=.06;self.WalletRate.Position=UDim2.fromOffset(36,25);self.WalletRate.Size=UDim2.new(1,-40,0,15);self.WalletRate.Visible=false
+ self:_button('Index','INDEX','hud','Index',function()local v=self.Model.Vehicle;self:open(if v and (v.Phase=='Flight' or v.Phase=='Capture') then 'Inventory' else 'Index',true)end);self:_button('More','','hud','More',function()self:open('More',true)end);self:_button('Map','','hud','Map',function()self:toggleMap()end)
+ local region=self:_panel('Region','dark');T.instrumentLabel(region);self.RegionText=T.label(region,'THE HARBOR',16,{Bold=true,Color=P.White,X=Enum.TextXAlignment.Center});self.RegionText.TextStrokeColor3=P.Outline;self.RegionText.TextStrokeTransparency=.13;self.RegionText.Size=UDim2.new(1,-12,1,-4);self.RegionText.Position=UDim2.fromOffset(6,2)
+ local target=self:_panel('Target','hud');self.TargetEdge=target:FindFirstChildOfClass('UIStroke');self.TargetInset=target:FindFirstChild('InsetRim');self.TargetName=rectText(target,'',17,12,3,12,24,{Bold=true,Color=P.HudText});self.TargetNote=rectText(target,'',13,12,26,12,26,{Color=P.HudMuted});self.TargetName.TextStrokeColor3=P.Outline;self.TargetName.TextStrokeTransparency=.15;self.TargetNote.TextStrokeColor3=P.Outline;self.TargetNote.TextStrokeTransparency=.25
  self.CaptureCountdown=T.label(target,'',19,{Bold=true,Color=P.Gold,X=Enum.TextXAlignment.Right});self.CaptureCountdown.Position=UDim2.new(1,-72,0,3);self.CaptureCountdown.Size=UDim2.fromOffset(60,27);self.CaptureCountdown.Visible=false
  self.CaptureTime=T.bar(target,'CaptureTime',P.Gold,4);self.CaptureTime.Object.Position=UDim2.new(0,12,1,-6);self.CaptureTime.Object.Size=UDim2.new(1,-24,0,4);self.CaptureTime.Object.Visible=false
  self.Guard=T.bar(target,'Guard',P.Teal,7);self.Guard.Object.Position=UDim2.new(0,12,1,-14);self.Guard.Object.Size=UDim2.new(.63,-14,0,7);self.Stagger=T.bar(target,'Stagger',P.Gold,7);self.Stagger.Object.Position=UDim2.new(.63,3,1,-14);self.Stagger.Object.Size=UDim2.new(.37,-15,0,7)
  local n=self:_panel('Notice','hud');self.NoticeTitle=rectText(n,'',16,12,5,12,22,{Bold=true,Color=P.HudText});self.NoticeBody=rectText(n,'',13,12,26,12,28,{Color=P.HudMuted,Wrap=true});self.NoticeSeal=T.receiptSeal(n,'RewardSeal');self.NoticeSeal.Object.Position=UDim2.fromOffset(8,12);self.NoticeSeal.Object.Size=UDim2.fromOffset(32,32)
- -- An original round hull instrument with numeric state and a small shield
- -- beside it. Position stays left while respecting the touch joystick lane.
+ -- Two thick, distinct bounded survival meters. Green/red hull, blue
+ -- shield, and white outlined numeric readings keep the action legible even
+ -- over bright caustics. Separate icon medallions and dark track borders.
  local p=T.make('Frame',self.Root,{Name='Status',BackgroundTransparency=1,BorderSizePixel=0,ZIndex=2});self.Widgets.Status=p
- local ring=T.make('Frame',p,{Name='HullInstrument',Size=UDim2.fromOffset(62,62),BackgroundColor3=P.Deep,BackgroundTransparency=.15,BorderSizePixel=0,ZIndex=3});T.round(ring,31);self.HullRim=T.edge(ring,P.HudEdge,1.2,.20);ring:SetAttribute('HUDTransparency',.15)
- local ticks={};for i=1,24 do local a=(i-1)*math.pi*2/24-math.pi/2;local t=T.make('Frame',ring,{Name='HullTick'..i,AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromOffset(math.floor(31+math.cos(a)*25+.5),math.floor(31+math.sin(a)*25+.5)),Size=UDim2.fromOffset(3,7),Rotation=math.deg(a)+90,BackgroundColor3=P.Mint,BorderSizePixel=0,ZIndex=4});T.round(t,2);ticks[i]=t end
- self.HullLabel=T.label(ring,'HULL',10,{Bold=true,Color=P.HudText,X=Enum.TextXAlignment.Center,Z=5});self.HullLabel.Position=UDim2.fromOffset(10,13);self.HullLabel.Size=UDim2.fromOffset(42,13)
- self.HullNumber=T.label(ring,'100%',17,{Bold=true,Color=P.White,X=Enum.TextXAlignment.Center,Z=5});self.HullNumber.Position=UDim2.fromOffset(6,26);self.HullNumber.Size=UDim2.fromOffset(50,24)
- self.Hull={set=function(_,ratio,clr)for i,t in ipairs(ticks)do local fraction=ratio*24-(i-1);t.BackgroundColor3=if fraction>0 then clr else P.HudEdge;t.BackgroundTransparency=if fraction>=1 then .02 elseif fraction>0 then .40 else .72 end end}
- local shield=T.panel(p,'ShieldInstrument','hud');self.ShieldRim=shield:FindFirstChildOfClass('UIStroke');shield.Position=UDim2.fromOffset(68,13);shield.Size=UDim2.new(1,-68,0,36);self.ShieldLabel=rectText(shield,'Shield',12,6,2,6,16,{Bold=true,Color=P.White});self.Shield=T.bar(shield,'ShieldBar',P.Cyan,6);self.Shield.Object.Position=UDim2.fromOffset(6,23);self.Shield.Object.Size=UDim2.new(1,-12,0,6)
- local pod=self:_panel('Pods','hud');self.PodText=T.label(pod,'',12,{Bold=true,Color=P.HudText,X=Enum.TextXAlignment.Center});self.PodText.Position=UDim2.fromOffset(4,0);self.PodText.Size=UDim2.new(1,-8,1,0)
- self:_button('Primary','SCAN','primary',nil,function()if self:now()>(self.SuppressPrimaryUntil or -1) then self:_primary()end end);self:_button('Secondary','EXIT','hud','Close',function()if self:now()<=(self.SuppressSecondaryUntil or -1) or self:_tetherActive() then return elseif self.LastContext=='Capture' then self:_capture('Cancel',{})else self:invoke('ReLevel')end end)
+ local function instrument(name,y,baseColor,iconKey)
+  local root=T.make('Frame',p,{Name=name,Position=UDim2.fromOffset(0,y),Size=UDim2.new(1,0,0,29),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=3})
+  local goldRim=if name=='HullInstrument' then P.Gold else P.Cyan
+  -- Native masked gradient plaques have genuinely slanted parallel ends,
+  -- layered dark ink / pale metal / interior enamel. All coordinates stay
+  -- inside the allocated HUD lane, with no external artwork or fake value.
+  local function slant(parent,nodeName,pos,size,a,z,zindex)
+   local f=T.make('Frame',parent,{Name=nodeName,Position=pos,Size=size,BackgroundColor3=P.White,BorderSizePixel=0,ZIndex=zindex})
+   local g=T.gradient(f,a,z,6)
+   g.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(.080,1),NumberSequenceKeypoint.new(.082,0),NumberSequenceKeypoint.new(.918,0),NumberSequenceKeypoint.new(.920,1),NumberSequenceKeypoint.new(1,1)})
+   return f,g
+  end
+  local emblem=T.make('Frame',root,{Name='IconSeal',Position=UDim2.fromOffset(0,0),Size=UDim2.fromOffset(28,28),BackgroundColor3=P.White,BorderSizePixel=0,ZIndex=7});T.round(emblem,16);T.edge(emblem,P.Outline,2.8,0);T.gradient(emblem,baseColor:Lerp(P.White,.22),baseColor:Lerp(P.Deep,.52))
+  local iconRim=T.make('Frame',emblem,{Name='MedallionRim',Position=UDim2.fromOffset(2,2),Size=UDim2.new(1,-4,1,-4),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=8});T.round(iconRim,16);local rim=T.edge(iconRim,goldRim,2.1,.04)
+  local icon=T.icon(emblem,iconKey,P.White);icon.Position=UDim2.fromOffset(3,3);icon.Size=UDim2.fromOffset(22,22)
+  local track=T.make('Frame',root,{Name='Track',Position=UDim2.fromOffset(29,0),Size=UDim2.new(1,-29,1,0),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=3})
+  slant(track,'InkSilhouette',UDim2.new(),UDim2.fromScale(1,1),P.Outline,P.Outline,3)
+  slant(track,'MetalBezel',UDim2.fromOffset(2,2),UDim2.new(1,-4,1,-4),goldRim:Lerp(P.White,.52),goldRim:Lerp(P.Deep,.10),4)
+  local inset=slant(track,'DarkInterior',UDim2.fromOffset(4,4),UDim2.new(1,-8,1,-8),P.HudBottom,P.Outline,5)
+  local fill,g=slant(inset,'ActualFill',UDim2.new(),UDim2.fromScale(0,1),baseColor:Lerp(P.White,.26),baseColor:Lerp(P.Deep,.16),6);fill.ClipsDescendants=true
+  -- Original sea-glass faceting inside conservative inner margins. Pattern
+  -- never spans the unfilled region or the slanted outline.
+  local pattern=T.make('Frame',fill,{Name='EnamelPattern',Position=UDim2.fromScale(.10,.08),Size=UDim2.fromScale(.80,.84),BackgroundTransparency=1,BorderSizePixel=0,ClipsDescendants=true,ZIndex=7})
+  for i=0,6 do
+   local facet=T.make('Frame',pattern,{Name='SeaGlassFacet_'..i,AnchorPoint=Vector2.new(.5,.5),Position=UDim2.new(i/6,0,.5,0),Size=UDim2.new(.16,0,1,8),Rotation=-25,BackgroundColor3=P.White,BackgroundTransparency=.77,BorderSizePixel=0,ZIndex=7});T.round(facet,1)
+  end
+  local gloss=T.make('Frame',pattern,{Name='Gloss',Position=UDim2.new(.05,0,0,1),Size=UDim2.new(.90,0,0,2),BackgroundColor3=P.White,BackgroundTransparency=.25,BorderSizePixel=0,ZIndex=7})
+  T.round(gloss,1)
+  return {Object=track,Fill=fill,Icon=emblem,Gradient=g,Rim=rim,set=function(self,ratio,clr)ratio=math.clamp(ratio or 0,0,1);fill.Size=UDim2.fromScale(ratio,1);local tone=clr or baseColor;g.Color=ColorSequence.new(tone:Lerp(P.White,.22),tone:Lerp(P.Deep,.16));emblem.BackgroundColor3=P.White;local eg=emblem:FindFirstChildOfClass('UIGradient');if eg then eg.Color=ColorSequence.new(tone:Lerp(P.White,.22),tone:Lerp(P.Deep,.52))end end}
+ end
+ self.Hull=instrument('HullInstrument',0,P.Mint,'Hull');self.HullRim=self.Hull.Rim
+ self.HullLabel=T.label(self.Hull.Object,'HEALTH',12,{Bold=true,Color=P.White,Z=8});self.HullLabel.TextStrokeTransparency=.03;self.HullLabel.Font=Enum.Font.GothamBlack;self.HullLabel.Position=UDim2.fromOffset(13,2);self.HullLabel.Size=UDim2.new(.57,-13,1,-4)
+ self.HullNumber=T.label(self.Hull.Object,'100%',15,{Bold=true,Color=P.White,X=Enum.TextXAlignment.Right,Z=8});self.HullNumber.Font=Enum.Font.GothamBlack;self.HullNumber.Position=UDim2.new(.5,0,0,2);self.HullNumber.Size=UDim2.new(.5,-12,1,-4);self.HullNumber.TextStrokeTransparency=.05
+ self.Shield=instrument('ShieldInstrument',33,P.Cyan,'Shield');self.ShieldRim=self.Shield.Rim
+ self.ShieldLabel=T.label(self.Shield.Object,'SHIELD',12,{Bold=true,Color=P.White,X=Enum.TextXAlignment.Center,Z=8});self.ShieldLabel.Position=UDim2.fromOffset(5,2);self.ShieldLabel.Size=UDim2.new(1,-10,1,-4);self.ShieldLabel.Font=Enum.Font.GothamBlack;self.ShieldLabel.TextStrokeTransparency=.06
+ local pod=self:_panel('Pods','hud');local podIcon=T.icon(pod,'Cargo',P.Gold);podIcon.Position=UDim2.fromOffset(4,2);podIcon.Size=UDim2.fromOffset(20,20)
+ self.PodText=T.label(pod,'',12,{Bold=true,Color=P.HudText,X=Enum.TextXAlignment.Center});self.PodText.Position=UDim2.fromOffset(26,0);self.PodText.Size=UDim2.new(1,-30,1,0);self.PodText.TextStrokeTransparency=.09
+ self:_button('Primary','SCAN','primary','Sonar',function()if self:now()>(self.SuppressPrimaryUntil or -1) then self:_primary()end end);self:_button('Secondary','EXIT','hud','Close',function()if self:now()<=(self.SuppressSecondaryUntil or -1) or self:_tetherActive() then return elseif self.LastContext=='Capture' then self:_capture('Cancel',{})else self:invoke('ReLevel')end end)
  self.TetherPointer={};self.ControlPointer={}
  for _,pair in ipairs({{'Primary','Pull'},{'Secondary','Ease'}})do local button=self.Buttons[pair[1]].Object;local intent=pair[2]
   self:_connect(button.InputBegan,function(i)if i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseButton1 then if self:_tetherActive() then local source='Pointer:'..intent;self.TetherPointer[i]=source;if intent=='Pull' then self.SuppressPrimaryUntil=self:now()+.20 else self.SuppressSecondaryUntil=self:now()+.20 end;self:tetherIntent(intent,true,source)elseif intent=='Pull' and self:controlIntent(true,'Pointer:Control') then self.ControlPointer[i]='Pointer:Control';self.SuppressPrimaryUntil=self:now()+.20 end end end)
@@ -367,7 +445,7 @@ function C:_create()
  local hint=self:_panel('LeftHint','dark');self.HintText=T.label(hint,'',12,{Wrap=true,Color=P.White,X=Enum.TextXAlignment.Center});self.HintText.Size=UDim2.new(1,-14,1,-6);self.HintText.Position=UDim2.fromOffset(7,3)
  for _,pair in ipairs({{'Build','BUILDER','Build'},{'Animals','ANIMALS','Fish'},{'Supplies','SUPPLIES','Supplies'},{'Manage','MANAGE','Manage'}})do local name=pair[1];self:_button(name,pair[2],'hud',pair[3],function()if name=='Build' then if type(self.Actions.guideStation)=='function' then self.Actions.guideStation('Merchant','AquariumContractor')end else self:open(name,true)end end)end
  self:_button('PlotDirectory','HARBOR','hud','Home',function()self:open('Plots',true)end);self:_button('Quickbar','MERCHANTS','hud','Hangar',function()self:open('Merchants',true)end)
- local visitor=self:_panel('Visitor','hud');self.VisitorText=T.label(visitor,'',15,{Bold=true,Wrap=true,Color=P.HudText});self.VisitorText.Position=UDim2.fromOffset(12,4);self.VisitorText.Size=UDim2.new(1,-24,1,-8)
+ local visitor=self:_panel('Visitor','hud');T.instrumentLabel(visitor);self.VisitorText=T.label(visitor,'',15,{Bold=true,Wrap=true,Color=P.HudText});self.VisitorText.TextStrokeColor3=P.Outline;self.VisitorText.TextStrokeTransparency=.13;self.VisitorText.Position=UDim2.fromOffset(12,4);self.VisitorText.Size=UDim2.new(1,-24,1,-8)
  self:_button('VisitBack','VIEW EXHIBITS','hud','Fish',function()self:open('Visit',true)end)
  -- A center aim mark indicates capture context only. Exact 3D aim volume
  -- and target ray are drawn by the real capture controller.
@@ -394,23 +472,60 @@ function C:_create()
  self.LeaveButton=T.button(self.RecoveryPanel,'LeaveCargo','LEAVE CARGO','paper',nil,function()self:resolveCrashRecovery(false)end);self.LeaveButton.Object.ZIndex=24;self.LeaveButton.Text.ZIndex=25
  self.RecoveryRetry=T.button(self.RecoveryPanel,'RetryRecovery','RETRY SAME REQUEST','paper',nil,function()self:retryOwner()end);self.RecoveryRetry.Object.ZIndex=24;self.RecoveryRetry.Text.ZIndex=25
  self.ModalLayer=T.make('Frame',self.Screen,{Name='InteractionModal',Visible=false,Active=true,BackgroundColor3=P.Shadow,BackgroundTransparency=.38,Size=UDim2.fromScale(1,1),BorderSizePixel=0,ZIndex=10});self.Modal=T.panel(self.ModalLayer,'Dialog','solid');self.Modal.ZIndex=11
- self.ModalHeader=T.panel(self.Modal,'Header','dark');self.ModalHeader.ZIndex=12;self.ModalHeader.BackgroundTransparency=0;self.ModalHeader.Size=UDim2.new(1,0,0,54);self.ModalTitle=T.label(self.Modal,'',23,{Bold=true,Z=13,Color=P.White});self.ModalFeedback=T.panel(self.Modal,'ActualReceipt');self.ModalFeedback.ZIndex=14;self.ModalFeedback.Visible=false;self.ModalFeedbackTitle=rectText(self.ModalFeedback,'',15,12,3,12,22,{Bold=true,Z=16});self.ModalFeedbackBody=rectText(self.ModalFeedback,'',12,12,24,12,24,{Color=P.Muted,Wrap=true,Z=16});self.ModalSeal=T.receiptSeal(self.ModalFeedback,'ModalRewardSeal');self.ModalSeal.Object.Position=UDim2.fromOffset(8,9);self.ModalSeal.Object.Size=UDim2.fromOffset(32,32);self.Close=T.button(self.Modal,'Back','×','hud',nil,function()self:open(nil,true)end);self.Close.Object.ZIndex=14;self.Close.Text.ZIndex=15;self.Close.Text.TextSize=28
+ self.ModalHeader=T.panel(self.Modal,'Header','dark');self.ModalHeader.ZIndex=12;self.ModalHeader.BackgroundTransparency=0;self.ModalHeader.Size=UDim2.new(1,0,0,54);self.ModalHeadingIcon=T.icon(self.ModalHeader,'Quest',P.Gold);self.ModalHeadingIcon.Position=UDim2.fromOffset(13,11);self.ModalHeadingIcon.Size=UDim2.fromOffset(31,31);self.ModalTitle=T.label(self.Modal,'',24,{Bold=true,Z=17,Color=P.White});self.ModalTitle.Font=Enum.Font.GothamBlack;self.ModalTitle.TextStrokeTransparency=.05;self.ModalFeedback=T.panel(self.Modal,'ActualReceipt');self.ModalFeedback.ZIndex=14;self.ModalFeedback.Visible=false;self.ModalFeedbackTitle=rectText(self.ModalFeedback,'',15,12,3,12,22,{Bold=true,Z=16});self.ModalFeedbackBody=rectText(self.ModalFeedback,'',12,12,24,12,24,{Color=P.Muted,Wrap=true,Z=16});self.ModalSeal=T.receiptSeal(self.ModalFeedback,'ModalRewardSeal');self.ModalSeal.Object.Position=UDim2.fromOffset(8,9);self.ModalSeal.Object.Size=UDim2.fromOffset(32,32);self.Close=T.button(self.Modal,'Back','','danger','Close',function()self:open(nil,true)end);local closeShift=14-self.Close.Object.ZIndex;self.Close.Object.ZIndex=14;for _,d in ipairs(self.Close.Object:GetDescendants())do if d:IsA('GuiObject') then d.ZIndex+=closeShift end end;self.Close.Text.Visible=false;self.Close.Icon.AnchorPoint=Vector2.new(.5,.5);self.Close.Icon.Position=UDim2.fromScale(.5,.5);self.Close.Icon.Size=UDim2.fromOffset(28,28)
 end
 function C:_layout()
  if not self.Root then return end;local camera=self.World.CurrentCamera;local size=self.Root.AbsoluteSize;local inset={}
  if size.X<=0 or size.Y<=0 then local full=camera and camera.ViewportSize or Vector2.new(1280,720);local a,b=Gui:GetGuiInset();size=full-a-b end;local mode=self.Model:mode();local m=L.layout(size.X,size.Y,inset,self.Input,mode)
- self.Layout=m;if m.Recovery then T.place(self.RecoveryPanel,m.Recovery);local h=m.Recovery.H;self.RecoverButton.Object.Position=UDim2.new(.5,-math.floor(m.Recovery.W*.45),1,-104);self.RecoverButton.Object.Size=UDim2.new(.90,0,0,46);self.LeaveButton.Object.Position=UDim2.new(.5,-math.floor(m.Recovery.W*.45),1,-52);self.LeaveButton.Object.Size=UDim2.new(.90,0,0,44);self.RecoveryRetry.Object.Position=self.LeaveButton.Object.Position;self.RecoveryRetry.Object.Size=self.LeaveButton.Object.Size;self.RecoveryText.Size=UDim2.new(1,-24,0,math.max(24,h-163))end;if m.Crash then T.place(self.CrashCaption,m.Crash);self.CrashTitle.TextSize=if m.Crash.W<340 then 21 else 26 end;local exhibitCount=0;for _ in pairs(self.Model.ViewedPlot and self.Model.ViewedPlot.Tanks or {})do exhibitCount+=1 end;local tutorial=self.Model:tutorial();local shortTutorial=self.Model.Panel=="Animals" and tutorial and (tutorial.Id=="Choose" or (tutorial.Id=="Income" and tutorial.Target=="OwnAquarium")) and self.Model.Context.NearTankId and not self.ShowFullAnimals;self.ModalLayout=L.modal(size.X,size.Y,inset,self.Model.Panel,{Exhibits=exhibitCount,CompactTutorial=shortTutorial,SelectedOwned=self.Model.Private~=nil and self.Model.Private.OwnedFrames~=nil and self.Model.Private.OwnedFrames[self.Model.SelectedFrame]~=nil});for key,w in pairs(self.Widgets)do local r=m[key] or (m.Tabs and m.Tabs[key]);if r then T.place(w,r)end end
+ self.Layout=m;if m.Recovery then T.place(self.RecoveryPanel,m.Recovery);local h=m.Recovery.H;self.RecoverButton.Object.Position=UDim2.new(.5,-math.floor(m.Recovery.W*.45),1,-104);self.RecoverButton.Object.Size=UDim2.new(.90,0,0,46);self.LeaveButton.Object.Position=UDim2.new(.5,-math.floor(m.Recovery.W*.45),1,-52);self.LeaveButton.Object.Size=UDim2.new(.90,0,0,44);self.RecoveryRetry.Object.Position=self.LeaveButton.Object.Position;self.RecoveryRetry.Object.Size=self.LeaveButton.Object.Size;self.RecoveryText.Size=UDim2.new(1,-24,0,math.max(24,h-163))end;if m.Crash then T.place(self.CrashCaption,m.Crash);self.CrashTitle.TextSize=if m.Crash.W<340 then 21 else 26 end;local exhibitCount=0;for _ in pairs(self.Model.ViewedPlot and self.Model.ViewedPlot.Tanks or {})do exhibitCount+=1 end;local tutorial=self.Model:tutorial();local shortTutorial=self.Model.Panel=="Animals" and tutorial and (tutorial.Id=="Choose" or (tutorial.Id=="Income" and tutorial.Target=="OwnAquarium")) and self.Model.Context.NearTankId and not self.ShowFullAnimals;self.ModalLayout=L.modal(size.X,size.Y,inset,self.Model.Panel,{Touch=self.Input=='Touch',MapAspect=self.MapAspect,Exhibits=exhibitCount,CompactTutorial=shortTutorial,SelectedOwned=self.Model.Private~=nil and self.Model.Private.OwnedFrames~=nil and self.Model.Private.OwnedFrames[self.Model.SelectedFrame]~=nil});for key,w in pairs(self.Widgets)do local r=m[key] or (m.Tabs and m.Tabs[key]);if r then T.place(w,r)end end
  -- Wider buttons have horizontal pictograms and typography; compact controls
  -- retain a stacked, thumb-size icon/short-label arrangement.
  for key,b in pairs(self.Buttons)do local r=m[key] or (m.Tabs and m.Tabs[key]);if r and b.Icon then
-  if key=='More' then b.Icon.Position=UDim2.new(.5,-12,.5,-12);b.Text.Visible=false
-  elseif r.W>=106 and r.H<=52 then b.Icon.Position=UDim2.new(0,12,.5,-12);b.Text.Position=UDim2.fromOffset(42,2);b.Text.Size=UDim2.new(1,-48,1,-4);b.Text.TextSize=13;b.Text.TextXAlignment=Enum.TextXAlignment.Left
-  else b.Icon.Position=UDim2.new(.5,-12,0,5);b.Text.Position=UDim2.new(0,4,0,24);b.Text.Size=UDim2.new(1,-8,1,-26);b.Text.TextSize=12;b.Text.TextXAlignment=Enum.TextXAlignment.Center end
+  if key=='More' or key=='Map' then b.Icon.Position=UDim2.new(.5,-14,.5,-14);b.Icon.Size=UDim2.fromOffset(28,28);b.Text.Visible=false
+  elseif key=='Primary' and r.W>=122 then
+   b.Icon.Position=UDim2.new(0,9,.5,-16);b.Icon.Size=UDim2.fromOffset(32,32)
+   b.Text.Position=UDim2.fromOffset(46,2);b.Text.Size=UDim2.new(1,-52,1,-4);b.Text.TextSize=if r.W>=165 then 19 else 16;b.Text.TextXAlignment=Enum.TextXAlignment.Center
+  elseif r.W>=106 and r.H<=52 then b.Icon.Position=UDim2.new(0,10,.5,-13);b.Icon.Size=UDim2.fromOffset(26,26);b.Text.Position=UDim2.fromOffset(41,2);b.Text.Size=UDim2.new(1,-48,1,-4);b.Text.TextSize=14;b.Text.TextXAlignment=Enum.TextXAlignment.Left
+  else
+   b.Icon.Position=UDim2.new(.5,-13,0,4);b.Icon.Size=UDim2.fromOffset(26,26);b.Text.Position=UDim2.new(0,3,0,27);b.Text.Size=UDim2.new(1,-6,1,-29);b.Text.TextSize=if key=='Primary' then 15 else 12;b.Text.TextXAlignment=Enum.TextXAlignment.Center
+  end
  end end
  T.place(self.Modal,self.ModalLayout.Panel);T.place(self.ModalTitle,self.ModalLayout.Title);T.place(self.Close.Object,self.ModalLayout.Close)
 end
 function C:_openObjective()
- local tutorial=self.Model:tutorial();if tutorial then local guide=self.Model:guidance(self.Input,self:now(),self.Catalog);if guide and guide.Widget=='Objective' and guide.Text=='CLAIM REWARD' then return self:open('Quests',true)end;local id=tutorial.Id;if id=='Board' or id=='Return' or id=='Choose' or id=='Income' or id=='Upgrade' then local a=self.Model:primary(self:now());if a.Enabled and a.Action and (a.Action:sub(1,6)=='Guide:' or a.Action=='Merchant:Open' or a.Action=='VisitHome' or a.Action=='PlotHome' or a.Action:sub(1,6)=='Panel:') then return self:_primary()end end end;local obj=self:_objective();if obj=='SURVEY' then return self:open('Research',true)end;if self.Model:mode()=='Aquarium' then if obj=='DISPLAY A FISH' then return self:open('Animals',true)elseif obj=='UNLOCK REEF WING' then return self:open('Build',true)elseif obj=='COLLECT INCOME' then return self:open('Manage',true)end end;return self:open('Quests',true)
+ local tutorial=self.Model:tutorial()
+ if tutorial then
+  local guide=self.Model:guidance(self.Input,self:now(),self.Catalog)
+  if guide and guide.Widget=='Objective' and guide.Text=='CLAIM REWARD' then return self:open('Quests',true)end
+  local id=tutorial.Id
+  if id=='Board' or id=='Return' or id=='Choose' or id=='Income' or id=='Upgrade' then
+   local a=self.Model:primary(self:now())
+   if a.Enabled and a.Action and (a.Action:sub(1,6)=='Guide:' or a.Action=='Merchant:Open' or a.Action=='VisitHome' or a.Action=='PlotHome' or a.Action:sub(1,6)=='Panel:' or (a.Action=='Owner:CollectIncome' and self.Model.Context.NearRegister==true)) then return self:_primary()end
+  end
+ end
+ local function go(kind,id)
+  if type(self.Actions.guideStation)=='function' and self.Actions.guideStation(kind,id)==true then return true end
+  self:notify('Marker unavailable','Wait for your harbor to finish loading.','info');return false
+ end
+ local obj=self:_objective();local mode=self.Model:mode();local p=self.Model.Private
+ if obj=='SURVEY' then return self:open('Research',true)end
+ -- Read-only route guidance, never movement or an unvalidated purchase.
+ -- The ordinary at-sea objective may be hidden; its explicit callback still
+ -- routes cargo home correctly if reached through an existing context.
+ if obj=='BRING IT HOME' and p then return self:visit(p.PlotId)end
+ if mode=='Aquarium' then
+  if obj=='DISPLAY A FISH' then return self:open('Animals',true)end
+  if obj=='UNLOCK REEF WING' then
+   if self.Model:nearMerchant('AquariumContractor') then return self:requestMerchant('AquariumContractor')end
+   return go('Merchant','AquariumContractor')
+  end
+  if obj=='COLLECT INCOME' then
+   local primary=self.Model:primary(self:now())
+   if self.Model.Context.NearRegister==true and primary.Action=='Owner:CollectIncome' and primary.Enabled then return self:_primary()end
+   return go('Register')
+  end
+ end
+ return self:open('Quests',true)
 end
 function C:_objective()
  local p=self.Model.Private;local v=self.Model.Vehicle;local c=self.Model.Capture;local mode=self.Model:mode()
@@ -433,7 +548,7 @@ function C:_clearTutorialUI()
  if self.TutorialPointer then self.TutorialPointer.Visible=false end
 end
 function C:_updateTutorial()
- local guide=self.Model:guidance(self.Input,self:now(),self.Catalog)
+ local guide=self.Model:guidance(self.Input,self:now(),self.Catalog,self.TouchSteer)
  if not guide then self:_clearTutorialWorld(self.Model.Panel~=nil and self.Model:tutorial()~=nil);self:_clearTutorialUI();return end
  if guide.Kind=='World' then
   self:_clearTutorialUI()
@@ -448,10 +563,14 @@ function C:_updateTutorial()
  if self.TutorialOutlined~=w then self:_clearTutorialUI();self.TutorialOutlined=w;self.TutorialOutline=T.edge(w,P.Gold,3,0)end
  if self.TutorialOutline then self.TutorialOutline.Transparency=if T.reduced(self.Player,self.Settings) then 0 else .15+.13*math.sin(self:now()*5)end
  local visible={};for k,widget in pairs(self.Widgets)do visible[k]=widget.Visible end
- local r=L.tutorialPointer(self.Layout,guide.Widget,visible);self.TutorialPointer.Visible=true;self.TutorialArrowText.Visible=r~=nil;self.ArrowMark.Visible=r~=nil;self.TutorialFallback.Visible=r==nil
+ -- The valid capture action is circular and occupies less than the
+ -- reserved Primary lane. Point to the actual displayed touch target.
+ local targetRect=nil
+ if guide.Widget=='Primary' and self.Buttons.Primary and not self.Buttons.Primary.Text.Visible then targetRect={X=w.Position.X.Offset,Y=w.Position.Y.Offset,W=w.Size.X.Offset,H=w.Size.Y.Offset}end
+ local r=L.tutorialPointer(self.Layout,guide.Widget,visible,targetRect);self.TutorialPointer.Visible=true;self.TutorialArrowText.Visible=r~=nil;self.ArrowMark.Visible=r~=nil;self.TutorialFallback.Visible=r==nil
  if r then T.place(self.TutorialPointer,r);self.TutorialArrowText.Text=guide.Text;self.ArrowMark.Rotation=({Down=0,Up=180,Left=90,Right=-90})[r.Direction] or 0
   self.ArrowMark.Position=if r.Direction=='Up' then UDim2.new(.5,-12,0,0) else UDim2.new(.5,-12,0,17);self.TutorialArrowText.Position=if r.Direction=='Up' then UDim2.fromOffset(0,17) else UDim2.fromOffset(0,0)
- else local target=self.Layout[guide.Widget] or (self.Layout.Tabs and self.Layout.Tabs[guide.Widget]);if target then T.place(self.TutorialPointer,{X=target.X,Y=target.Y-2,W=26,H=24});self.ArrowMark.Rotation=-90;self.ArrowMark.Position=UDim2.fromOffset(1,4)else self.TutorialPointer.Visible=false end end
+ else local target=targetRect or self.Layout[guide.Widget] or (self.Layout.Tabs and self.Layout.Tabs[guide.Widget]);if target then T.place(self.TutorialPointer,{X=target.X,Y=target.Y-2,W=26,H=24});self.ArrowMark.Rotation=-90;self.ArrowMark.Position=UDim2.fromOffset(1,4)else self.TutorialPointer.Visible=false end end
 end
 function C:_tutorialModalFocus(container)
  if not self.Model:tutorial() or not container then return end
@@ -494,7 +613,21 @@ end
 function C:_applyComfort()
  if not self.Root then return end;local opaque=self.Settings.HighContrast==true;local alpha=if opaque then 0 else T.transparency()
  for _,d in ipairs(self.Root:GetDescendants())do if d:IsA('GuiObject') then local base=d:GetAttribute('HUDTransparency');if type(base)=='number' then d.BackgroundTransparency=base*alpha end end end
- local scale=math.clamp(self.Settings.HudScale or 1,1,1.15);for _,pair in ipairs({{self.WalletText,17},{self.RegionText,16},{self.TargetName,17},{self.TargetNote,12},{self.NoticeTitle,16},{self.NoticeBody,13},{self.HullLabel,10},{self.HullNumber,17},{self.ShieldLabel,12},{self.PodText,12}})do if pair[1] then pair[1].TextSize=math.floor(pair[2]*scale+.5)end end
+ local scale=math.clamp(self.Settings.HudScale or 1,1,1.15);for _,pair in ipairs({{self.WalletText,19},{self.RegionText,16},{self.TargetName,18},{self.TargetNote,13},{self.NoticeTitle,17},{self.NoticeBody,13},{self.HullLabel,12},{self.HullNumber,15},{self.ShieldLabel,12},{self.PodText,12}})do if pair[1] then pair[1].TextSize=math.floor(pair[2]*scale+.5)end end
+ -- Keep exact cargo count and kg visible at the largest supported HUD size,
+ -- without a wider permanent panel. Only compact labels need fitting.
+ local cargo=self.PodText;local r=self.Layout and self.Layout.Pods
+ if cargo and r and r.W<180 then
+  local desired=cargo.TextSize;local width=math.max(10,r.W-32);local key=cargo.Text..':'..width..':'..desired
+  if self.PodFitKey~=key then
+   local units=0;for _,cp in utf8.codes(cargo.Text)do units+=if cp>=48 and cp<=57 then .72 elseif cp==47 then .46 elseif cp==46 then .36 elseif cp==32 or cp==183 then .4 else .68 end
+   local size=desired
+   local ok,bounds=pcall(function()return game:GetService('TextService'):GetTextSize(cargo.Text,desired,Enum.Font.GothamBold,Vector2.new(10000,1000))end)
+   if ok and typeof(bounds)=='Vector2' and bounds.X>0 then units=bounds.X/desired end
+   if units>0 then size=math.clamp(math.floor(width/units),10,desired)end;self.PodFitKey=key;self.PodFitSize=size
+  end
+  cargo.TextSize=self.PodFitSize
+ end
 end
 function C:_renderCrashRecovery()
  local offer=self.Model:crashOffer();local pending=self.Model.Pending
@@ -514,6 +647,26 @@ function C:resolveCrashRecovery(recover)
  local offer=self.Model:crashOffer();if not offer or self.Model:mode()~='Recovery' then return false end
  local sent=self:owner('ResolveCrash',{EscrowId=offer.EscrowId,Choice=if recover then 'Recover' else 'Leave'});if sent then self.RecoveryFailure=nil end;return sent
 end
+-- The accepted contextual action stays accessible on touch/keyboard/pad
+-- without a persistent labeled capture button. Use the actual icon and exact
+-- existing callback only while the authoritative action is available.
+function C:_primaryAppearance(iconOnly,enabled)
+ local b=self.Buttons.Primary;local r=self.Layout.Primary
+ if not b or not r then return end
+ local inner=b.Object:FindFirstChild('ButtonInset');local innerRound=inner and inner:FindFirstChildOfClass('UICorner')
+ if iconOnly then
+  local diameter=math.min(60,r.W,r.H)
+  T.place(b.Object,{X=math.floor(r.X+(r.W-diameter)/2+.5),Y=math.floor(r.Y+(r.H-diameter)/2+.5),W=diameter,H=diameter})
+  b.Text.Visible=false;b.Icon.AnchorPoint=Vector2.new(.5,.5);b.Icon.Position=UDim2.fromScale(.5,.5);b.Icon.Size=UDim2.fromOffset(math.floor(diameter*.72),math.floor(diameter*.72));b.Round.CornerRadius=UDim.new(0,math.floor(diameter/2))
+  if innerRound then innerRound.CornerRadius=UDim.new(0,math.floor(diameter/2)-3)end
+  b.Object.Visible=enabled==true
+ else
+  T.place(b.Object,r);b.Text.Visible=true;b.Icon.AnchorPoint=Vector2.zero;b.Round.CornerRadius=UDim.new(0,13);if innerRound then innerRound.CornerRadius=UDim.new(0,10)end
+  if r.W>=122 then b.Icon.Position=UDim2.new(0,9,.5,-16);b.Icon.Size=UDim2.fromOffset(32,32);b.Text.Position=UDim2.fromOffset(46,2);b.Text.Size=UDim2.new(1,-52,1,-4);b.Text.TextSize=if r.W>=165 then 19 else 16
+  else b.Icon.Position=UDim2.new(.5,-13,0,4);b.Icon.Size=UDim2.fromOffset(26,26);b.Text.Position=UDim2.new(0,3,0,27);b.Text.Size=UDim2.new(1,-6,1,-29);b.Text.TextSize=15 end
+  b.Text.TextXAlignment=Enum.TextXAlignment.Center
+ end
+end
 function C:_render()
  if not self.Live or not self.Root then return end
  self.Model:setMerchantClock(self:now());if self.Model.Panel and not self.Model:merchantPanelValid(self.Model.Panel) then self.Model.Panel=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil;if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer) then Gui.SelectedObject=nil end end;if self.PendingMerchant and self.MerchantRequestedAt and self:now()-self.MerchantRequestedAt>4 then self.PendingMerchant=nil;self.MerchantRequestedAt=nil end;local mode=self.Model:mode();local was=self.LastMode;self:_context();if self.Layout==nil or was~=mode then self:_layout()end
@@ -523,49 +676,77 @@ function C:_render()
  self.Root.Visible=not modal and not crashing and not recovery;self.ModalLayer.Visible=modal and not crashing and not recovery
  self.CrashCaption.Visible=crashing;self.RecoveryPanel.Visible=recovery;self.CrashLayer.BackgroundTransparency=if recovery then .23 else .80
  if crashing or recovery then
-  self.Model.Panel=nil;self:_clearTutorialWorld(true);self:_clearTutorialUI()
+  self.Model.Panel=nil;self:_hideMini();self:_destroyMapChart();self:_clearTutorialWorld(true);self:_clearTutorialUI()
   if recovery then self:_renderCrashRecovery()end;return
  end
- for _,key in ipairs({'Objective','Wallet','Index','More','Region','Primary'})do show(self.Widgets[key],true)end
- local obj=self:_objective();local onboarding=self.Model:tutorial();if m.Compact and m.Objective.W<132 and onboarding then obj=({Board="BOARD SUB",Move="MOVE",Sonar="SCAN",Capture="CATCH FISH",Return="RETURN",Choose="EXHIBIT",Income=if onboarding.Target=="BoardingPoint" then "CATCH FISH" elseif onboarding.Target=="OwnAquarium" then "EXHIBIT" else "COLLECT",Upgrade=if onboarding.Target=="BoardingPoint" then "EARN COINS" elseif onboarding.Target=="OwnBuildTerminal" or onboarding.Target=="OwnAquariumContractor" then "BUILD" elseif onboarding.Target=="OwnRegister" then "COLLECT" else "UPGRADE"})[onboarding.Id] or obj end;if m.Compact and m.Objective.W<132 then obj=({["BRING IT HOME"]="RETURN",["DISPLAY A FISH"]="EXHIBIT",["COLLECT INCOME"]="COLLECT",["UNLOCK REEF WING"]="UPGRADE",["LINE UP CAPTURE"]="CAPTURE",["BOARD YOUR SUB"]="BOARD",["FIND A FISH"]="EXPLORE",["LEARN PILOTING"]="PILOT",["SCAN FISH"]="SCAN",["SECURE A FISH"]="CAPTURE",["RETURN HOME"]="RETURN",["EXHIBIT OR SELL"]="EXHIBIT",["FIRST UPGRADE"]="UPGRADE"})[obj] or obj end;self:_setButton('Objective',obj,p~=nil);self:_updateWalletVisual();local idx=U.indexCount(p);self:_setButton('Index',if flight then 'CARGO' elseif idx then tostring(idx)..' INDEX' else 'INDEX',p~=nil)
+ for _,key in ipairs({'Objective','Wallet','Index','More','Region','Primary'})do show(self.Widgets[key],true)end;show(self.Widgets.Map,m.Map~=nil and self:_mapReady())
+ local obj=self:_objective();local onboarding=self.Model:tutorial();if m.Compact and m.Objective.W<132 and onboarding then obj=({Board="BOARD SUB",Move="MOVE",Sonar="SCAN",Capture="CATCH FISH",Return="RETURN",Choose="EXHIBIT",Income=if onboarding.Target=="BoardingPoint" then "CATCH FISH" elseif onboarding.Target=="OwnAquarium" then "EXHIBIT" else "COLLECT",Upgrade=if onboarding.Target=="BoardingPoint" then "EARN COINS" elseif onboarding.Target=="OwnBuildTerminal" or onboarding.Target=="OwnAquariumContractor" then "BUILD" elseif onboarding.Target=="OwnRegister" then "COLLECT" else "UPGRADE"})[onboarding.Id] or obj end;if m.Compact and m.Objective.W<132 then obj=({["BRING IT HOME"]="RETURN",["DISPLAY A FISH"]="EXHIBIT",["COLLECT INCOME"]="COLLECT",["UNLOCK REEF WING"]="UPGRADE",["LINE UP CAPTURE"]="CAPTURE",["BOARD YOUR SUB"]="BOARD",["FIND A FISH"]="EXPLORE",["LEARN PILOTING"]="PILOT",["SCAN FISH"]="SCAN",["SECURE A FISH"]="CAPTURE",["RETURN HOME"]="RETURN",["EXHIBIT OR SELL"]="EXHIBIT",["FIRST UPGRADE"]="UPGRADE"})[obj] or obj end;self:_setButton('Objective',obj,p~=nil);if flight then show(self.Widgets.Objective,false)end;self:_updateWalletVisual();local idx=U.indexCount(p);self.Buttons.Index:setIcon(if flight then 'Cargo' else 'Index');local total=0;for _ in pairs(self.Catalog.Species or {})do total+=1 end;self:_setButton('Index',if flight then 'CARGO' elseif idx and total>0 then tostring(idx)..'/'..total else 'INDEX',p~=nil)
  self.RegionText.TextColor3=P.HudText;local regionName=v and pretty(v.RegionId) or '—';local water=v and tostring(v.WaterType or 'Unknown') or '—';if m.Region.W<310 then regionName=regionName:match('^[^ ]+') or regionName;water=({Freshwater='Fresh',Saltwater='Salt',Brackish='Brackish'})[water] or water end;self.RegionText.Text=if flight and v then (regionName..'  •  '..water..(finite(v.DepthMeters) and ('  •  '..math.floor(v.DepthMeters+.5)..'m') or '')) elseif mode=='Aquarium' then 'MY AQUARIUM' elseif mode=='Visit' then 'VISITOR MODE' else 'THE HARBOR'
  local event=self.Model.WorldEvent;local sameEvent=flight and v and event and event.RegionId==v.RegionId and (event.Phase=='Warning' or event.Phase=='Active') and self:now()<event.EndsAt
  if sameEvent then self.RegionText.Text=pretty(event.Kind)..'  ·  '..(if event.Phase=='Warning' then 'APPROACHING' else 'ACTIVE')..'  ·  '..tostring(math.ceil(math.max(0,(if event.Phase=='Warning' then event.StartsAt else event.EndsAt)-self:now())))..'s';self.RegionText.TextColor3=P.Gold end
- local canPrimary=a.Enabled and (not a.Action or a.Action:sub(1,6)~='Guide:' or type(self.Actions.guideStation)=='function') and (a.Action~='Merchant:Open' or type(self.Actions.openMerchant)=='function') and ((a.Action~='Capture:Sonar' and not (a.Action and a.Action:sub(1,8)=='Capture:')) or type(self.Actions.capture)=='function');self:_setButton('Primary',a.Label,canPrimary,if a.Action=='Owner:CollectIncome' or a.Action=='Panel:Expansion' then 'gold' else 'primary');if a.Action=='Merchant:Open' and self.PendingMerchant==a.MerchantId then self:_setButton('Primary','TALKING…',false,'primary')end
+ local primaryIcon=({Board='Sub',Dock='Home',PlotHome='Home',VisitHome='Home',SearchLight='Sonar',['Merchant:Open']='Merchant',['Owner:CollectIncome']='Coin',['Capture:Enter']='Grab',['Capture:Grab']='Grab',['Capture:Sonar']='Sonar',['Capture:Reel']='Cargo',['Capture:Control']='Ability',['Panel:Animals']='Fish',['Panel:Visit']='Fish',['Panel:Expansion']='Build'})[a.Action] or (a.Action and a.Action:sub(1,6)=='Guide:' and 'Map') or 'Quest'
+ local captureAction=a.Action=='Capture:Enter' or a.Action=='Capture:Grab' or a.Action=='Capture:Control'
+ if a.Action=='Capture:Enter' or a.Action=='Capture:Grab' then primaryIcon=if v and v.FrameId=='TORTOISE-03' then 'Net' elseif v and v.FrameId=='KRAKEN-04' then 'TetherHarpoon' else 'Grab'
+ elseif a.Action=='Capture:Control' then primaryIcon=a.WeaponId or 'Ability' end
+ self.Buttons.Primary:setIcon(primaryIcon)
+ local canPrimary=a.Enabled and (not a.Action or a.Action:sub(1,6)~='Guide:' or type(self.Actions.guideStation)=='function') and (a.Action~='Merchant:Open' or type(self.Actions.openMerchant)=='function') and ((a.Action~='Capture:Sonar' and not (a.Action and a.Action:sub(1,8)=='Capture:')) or type(self.Actions.capture)=='function');local waitingCapture=flight and c and (c.Phase=='DEPLOY' or c.Phase=='RETRIEVING' or c.Phase=='MISSED' or c.Saving==true)
+ local quietCapture=captureAction or waitingCapture==true
+ if captureAction and c and c.WindowActive==true and finite(c.CaptureDeadline) and self:now()>=c.CaptureDeadline then canPrimary=false end
+ self:_setButton('Primary',if quietCapture then '' else a.Label,canPrimary,if a.Action=='Owner:CollectIncome' or a.Action=='Panel:Expansion' then 'gold' else 'primary')
+ self:_primaryAppearance(quietCapture,canPrimary)
+ if waitingCapture then show(self.Widgets.Primary,false)end
+ if a.Action=='Merchant:Open' and self.PendingMerchant==a.MerchantId then self:_setButton('Primary','TALKING…',false,'primary')end
  local timer=U.captureTimer(c,self:now());local notice=if timer then nil else self.Notice and self.Notice.Until>self:now() and self.Notice or nil;local hold=c and c.Hold;local tether=self:_tetherActive() and c.Tether or nil
  if type(hold)=='table' then notice=nil;show(self.Widgets.Target,true);self.TargetName.Text='CLAMPED!';self.TargetName.TextColor3=P.Coral;local side=hold.ExpectedSide;self.TargetNote.Text=if side==-1 or side=='Left' or side=='L' then 'ROLL LEFT + THRUST' elseif side==1 or side=='Right' or side=='R' then 'ROLL RIGHT + THRUST' else 'ROLL + THRUST';show(self.Guard.Object,true);show(self.Stagger.Object,false);self.Guard:set(U.safeNumber(hold.Progress,0,0,1),P.Gold)
- elseif tether then notice=nil;show(self.Widgets.Notice,false);show(self.Widgets.Target,true);self.TargetName.Text='MIREMAW · Plate '..tostring(tether.Stage)..'/2';self.TargetName.TextColor3=P.Gold;self.TargetNote.Text=string.format('TENSION %d%% · %s · HOLD %d%%',math.floor(100*(tether.Tension or 0)),tostring(tether.State),math.floor(100*(tether.Progress or 0)));show(self.Guard.Object,true);show(self.Stagger.Object,true);self.Guard:set(tether.Tension,if tether.State=='DANGER' then P.Coral elseif tether.State=='WARNING' then P.Gold else P.Mint);self.Stagger:set(tether.Progress,P.Cyan)end
+ elseif tether then notice=nil;show(self.Widgets.Notice,false);show(self.Widgets.Target,true);self.TargetName.Text='TETHER · Plate '..tostring(tether.Stage)..'/2';self.TargetName.TextColor3=P.Gold;self.TargetNote.Text=string.format('TENSION %d%% · %s · HOLD %d%%',math.floor(100*(tether.Tension or 0)),tostring(tether.State),math.floor(100*(tether.Progress or 0)));show(self.Guard.Object,true);show(self.Stagger.Object,true);self.Guard:set(tether.Tension,if tether.State=='DANGER' then P.Coral elseif tether.State=='WARNING' then P.Gold else P.Mint);self.Stagger:set(tether.Progress,P.Cyan)end
  if type(hold)=='table' or tether then -- Actual restraint/tether meters own the combat cue.
- elseif notice then self.NoticeTitle.Text=notice.Title;self.NoticeTitle.TextColor3=if notice.Icon then notice.Tone else P.HudText;self.NoticeBody.Text=notice.Body;show(self.Widgets.Notice,true)elseif target and flight then show(self.Widgets.Target,true);self.TargetName.Text=target.Name..' · '..target.Rarity;self.TargetName.TextColor3=if target.Rarity=='Rare' or target.Rarity=='Legendary' or target.Rarity=='Apex' then P.Gold else P.HudText;self.TargetNote.Text=if target.Exposed then string.format('EXPOSED  %.1fs',target.StunSeconds) elseif finite(target.CaptureCooldownUntil) and target.CaptureCooldownUntil>self:now() then 'FLED · CHOOSE ANOTHER' elseif c and c.Reason=='CargoWeightFull' then 'WEIGHT FULL · RETURN HOME' elseif target.Telegraph and (target.State=='TELL' or target.State=='ACTIVE') then 'INCOMING · MOVE CLEAR' elseif cap then (if self.Input=='Touch' then (if self.TouchSteer then 'Right stick turns vehicle' else 'Right stick aims capture') else 'Align the capture volume') elseif target.GuardMax>0 and (target.SpeciesId~='PEBBLEFIN' and target.SpeciesId~='GLOWGILL') then string.format('Guard %d · Stagger %d%%',math.floor(target.Guard),math.floor(target.StaggerRatio*100)) else 'Selected specimen';local showCombat=target.GuardMax>0 and ((target.SpeciesId~='PEBBLEFIN' and target.SpeciesId~='GLOWGILL') or target.Exposed);show(self.Guard.Object,showCombat);show(self.Stagger.Object,showCombat and target.StaggerThreshold>0);self.Guard:set(target.GuardRatio,P.Mint);self.Stagger:set(target.StaggerRatio,P.Gold)end
- if timer and not tether and type(hold)~='table' and flight then
-  show(self.Widgets.Target,true);self.CaptureCountdown.Visible=true;self.CaptureTime.Object.Visible=true;self.TargetName.Size=UDim2.new(1,-88,0,24);self.CaptureCountdown.Text=timer.Label;self.CaptureCountdown.TextColor3=if timer.Remaining<2 then P.Coral else P.Gold;self.CaptureTime:set(timer.Ratio,if timer.Remaining<2 then P.Coral else P.Gold)
-  if not target then self.TargetName.Text='CAPTURE';self.TargetName.TextColor3=P.HudText;self.TargetNote.Text='TIME LEFT';show(self.Guard.Object,false);show(self.Stagger.Object,false)end
- else self.CaptureCountdown.Visible=false;self.CaptureTime.Object.Visible=false;self.TargetName.Size=UDim2.new(1,-24,0,24)end
+ elseif notice then
+  self.NoticeTitle.Text=notice.Title;self.NoticeTitle.TextColor3=if notice.Icon then notice.Tone else P.HudText;self.NoticeBody.Text=notice.Body;show(self.Widgets.Notice,true)
+ elseif target and flight then
+  local enemy=target.GuardMax>0 and (target.SpeciesId~='PEBBLEFIN' and target.SpeciesId~='GLOWGILL' or target.Exposed)
+  local flee=finite(target.CaptureCooldownUntil) and target.CaptureCooldownUntil>self:now()
+  local threat=target.Telegraph and (target.State=='TELL' or target.State=='ACTIVE')
+  local full=c and c.Reason=='CargoWeightFull'
+  if threat or flee or full or target.Exposed or enemy then
+   show(self.Widgets.Target,true)
+   self.TargetName.Text=if threat then 'MOVE CLEAR' elseif flee then 'FLED' elseif full then 'WEIGHT FULL' elseif target.Exposed then 'EXPOSED' else 'GUARD'
+   self.TargetName.TextColor3=if threat or full then P.Coral elseif target.Exposed then P.Gold else P.HudText
+   self.TargetNote.Text=if threat then 'Incoming attack' elseif flee then 'Choose another' elseif full then 'Return home' elseif enemy and not target.Exposed then string.format('Guard %d · Stagger %d%%',math.floor(target.Guard),math.floor(target.StaggerRatio*100)) else ''
+   show(self.Guard.Object,enemy);show(self.Stagger.Object,enemy and target.StaggerThreshold>0);self.Guard:set(target.GuardRatio,P.Mint);self.Stagger:set(target.StaggerRatio,P.Gold)
+  else
+   self.TargetName.Text='';self.TargetNote.Text='';show(self.Guard.Object,false);show(self.Stagger.Object,false)
+  end
+ end
+ -- Server deadline and miss/recovery still apply, but no on-screen time
+ -- number, progress countdown, or ordinary targeted fish identity.
+ self.CaptureCountdown.Visible=false;self.CaptureCountdown.Text='';self.CaptureTime.Object.Visible=false;self.TargetName.Size=UDim2.new(1,-24,0,24)
+ self.Widgets.Target:SetAttribute('HUDTransparency',.20);self.TargetEdge.Transparency=.03;if self.TargetInset then self.TargetInset.Visible=true end;self.TargetName.TextXAlignment=Enum.TextXAlignment.Left;self.TargetNote.Visible=true;self.TargetName.Position=UDim2.fromOffset(12,3);T.place(self.Widgets.Target,m.Target)
+
  if flight and v then
   show(self.Widgets.Status,true);show(self.Widgets.Pods,true);local hull=U.safeNumber(v.Hull,0,0,100000);local hmax=U.safeNumber(v.HullMax,0,0,100000);local shield=U.safeNumber(v.Shield,0,0,100000);local smax=U.safeNumber(v.ShieldMax,0,0,100000);local ratio=if hmax>0 then hull/hmax else 0
-  self.HullLabel.Text=if ratio<.3 then 'LOW' elseif self.DamageKind=='Hull' and self.DamageUntil and self:now()<self.DamageUntil then 'HIT' else 'HULL';self.HullLabel.TextColor3=if ratio<.3 then P.Coral else P.HudText;self.HullNumber.Text=if hmax>0 then tostring(math.floor(ratio*100+.5))..'%' else '—';self.HullNumber.TextColor3=if ratio<.3 then P.Coral else P.White;self.Hull:set(ratio,if ratio<.3 then P.Coral else P.Mint);self.ShieldLabel.Text=if smax>0 then (if m.Status.W<174 then 'S '..math.floor(shield)..'/'..math.floor(smax) else 'SHIELD '..math.floor(shield)..'/'..math.floor(smax)) else 'SHIELD —';self.Shield:set(if smax>0 then shield/smax else 0,P.Cyan);self.ShieldLabel.TextColor3=if self.DamageKind=='Shield' and self.DamageUntil and self:now()<self.DamageUntil then P.Cyan else P.White
-  local podCount=c and c.PodCount or p and p.PodCount;local podMax=c and c.PodCapacity or p and p.PodCapacity;local mass=c and c.PodMassKg or p and p.PodMassKg;local massCapacity=c and c.PodMassCapacityKg or p and p.PodMassCapacityKg;self.PodText.Text=if finite(podCount) and finite(podMax) then (tostring(podCount)..'/'..tostring(podMax)..' PODS') else 'PODS —';if finite(mass) and finite(massCapacity) then self.PodText.Text..=' · '..string.format('%.1f/%gkg',mass,massCapacity)end;local largeCount=c and c.LargePodCount or p and p.LargePodCount;local largeCap=c and c.LargePodCapacity or p and p.LargePodCapacity;if finite(largeCount) and finite(largeCap) and largeCap>0 and m.Pods.W>=216 and not finite(mass) then self.PodText.Text..=' · BIG '..largeCount..'/'..largeCap end;self.PodText.TextColor3=if (c and c.CargoOverLimit==true) or (p and p.CargoOverLimit==true) or (finite(mass) and finite(massCapacity) and mass>=massCapacity) or finite(podCount) and finite(podMax) and podCount>=podMax then P.Coral else P.HudText
-  if cap then show(self.Widgets.Secondary,true);self:_setButton('Secondary',if tether then 'EASE' else 'EXIT',true);if m.Touch then show(self.Widgets.AimToggle,true);self:_setButton('AimToggle',if self.TouchSteer then 'STEER' else 'AIM',true,if self.TouchSteer then 'gold' else 'hud')end;if c and typeof(c.ReticleScreenPosition)=='Vector2' then show(self.Widgets.Reticle,true);local topInset=Gui:GetGuiInset();self.Widgets.Reticle.Position=UDim2.fromOffset(math.floor(c.ReticleScreenPosition.X-topInset.X-44),math.floor(c.ReticleScreenPosition.Y-topInset.Y-44))end
-  else show(self.Widgets.Secondary,true);self:_setButton('Secondary','FLAT',true)end
+  self.HullLabel.Text=if ratio<.3 then 'LOW' elseif self.DamageKind=='Hull' and self.DamageUntil and self:now()<self.DamageUntil then 'HIT' else 'HEALTH';self.HullLabel.TextColor3=P.White;self.HullNumber.Text=if hmax>0 then tostring(math.floor(ratio*100+.5))..'%' else '—';self.HullNumber.TextColor3=P.White;self.Hull:set(ratio,if ratio<.3 then P.Coral else P.Mint);self.ShieldLabel.Text=if smax>0 then (if m.Status.W<150 then 'SH '..math.floor(shield)..'/'..math.floor(smax) else 'SHIELD '..math.floor(shield)..'/'..math.floor(smax)) else 'SHIELD —';self.Shield:set(if smax>0 then shield/smax else 0,P.Cyan);self.ShieldLabel.TextColor3=if self.DamageKind=='Shield' and self.DamageUntil and self:now()<self.DamageUntil then P.Cyan else P.White
+  local podCount=c and c.PodCount or p and p.PodCount;local podMax=c and c.PodCapacity or p and p.PodCapacity;local mass=c and c.PodMassKg or p and p.PodMassKg;local massCapacity=c and c.PodMassCapacityKg or p and p.PodMassCapacityKg;local hasMass=finite(mass) and finite(massCapacity);local compactCargo=m.Pods.W<180;self.PodText.Text=if finite(podCount) and finite(podMax) then (tostring(podCount)..'/'..tostring(podMax)..(if compactCargo and hasMass then '' else ' PODS')) else 'PODS —';if hasMass then self.PodText.Text..=' · '..string.format('%.1f/%gkg',mass,massCapacity)end;local largeCount=c and c.LargePodCount or p and p.LargePodCount;local largeCap=c and c.LargePodCapacity or p and p.LargePodCapacity;if finite(largeCount) and finite(largeCap) and largeCap>0 and m.Pods.W>=216 and not finite(mass) then self.PodText.Text..=' · BIG '..largeCount..'/'..largeCap end;self.PodText.TextColor3=if (c and c.CargoOverLimit==true) or (p and p.CargoOverLimit==true) or (finite(mass) and finite(massCapacity) and mass>=massCapacity) or finite(podCount) and finite(podMax) and podCount>=podMax then P.Coral else P.HudText
+  if cap then show(self.Widgets.Secondary,true);self.Buttons.Secondary:setIcon(if tether then 'Down' else 'Close');self:_setButton('Secondary',if tether then 'EASE' else 'EXIT',true);if m.Touch then show(self.Widgets.AimToggle,true);self:_setButton('AimToggle',if self.TouchSteer then 'STEER' else 'AIM',true,if self.TouchSteer then 'gold' else 'hud')end;if c and typeof(c.ReticleScreenPosition)=='Vector2' then show(self.Widgets.Reticle,true);local topInset=Gui:GetGuiInset();self.Widgets.Reticle.Position=UDim2.fromOffset(math.floor(c.ReticleScreenPosition.X-topInset.X-44),math.floor(c.ReticleScreenPosition.Y-topInset.Y-44))end
+  else show(self.Widgets.Secondary,true);self.Buttons.Secondary:setIcon('ReLevel');self:_setButton('Secondary','LEVEL',true)end
   if type(self.Actions.capture)=='function' and not cap and a.Action~='Capture:Sonar' then show(self.Widgets.Sonar,true);self:_setButton('Sonar','SCAN',c and finite(c.SonarReadyAt) and self:now()>=c.SonarReadyAt)end
   local weapon=self.Model.Weapon;if weapon and c and (c.Phase=='IDLE' or c.Phase=='AIM') then
    for i=1,2 do local slot=self.Model:controlSlot(i);if slot then local cd=finite(slot.ReadyAt) and math.max(0,slot.ReadyAt-self:now()) or 0;local selected=self.Model.SelectedWeaponSlot==i;show(self.Widgets['Weapon'..i],true);local icon=({BubbleRepeater='BubbleRepeater',SonicDisruptor='SonicDisruptor',TetherHarpoon='TetherHarpoon',ArcLance='ArcLance'})[slot.WeaponId] or 'Weapon'..i;self.Buttons['Weapon'..i]:setIcon(icon);self:_setButton('Weapon'..i,if slot.Phase=='Overheat' then 'HOT' elseif slot.Phase=='Charge' then 'CHG' elseif slot.Phase=='Channel' then 'HOLD' elseif cd>0 then tostring(i)..' · '..math.ceil(cd)..'s' else (({BubbleRepeater='BUB',SonicDisruptor='SON',TetherHarpoon='TETH',ArcLance='ARC'})[slot.WeaponId] or 'TOOL'),true,if selected then 'primary' else 'hud')end end
   end
   if type(self.Actions.useAbility)=='function' and type(v.Ability)=='string' and (cap or v.FrameId=='KRAKEN-04') then local cd=finite(v.AbilityReadyAt) and math.max(0,v.AbilityReadyAt-self:now()) or 0;show(self.Widgets.Ability,true);self:_setButton('Ability',if v.ActiveAbility then (if finite(v.AbilityEndsAt) then 'ON '..math.ceil(math.max(0,v.AbilityEndsAt-self:now()))..'s' else 'ACTIVE') elseif cd>0 then tostring(math.ceil(cd))..'s' else 'SKILL',v.AbilityReady==true,'hud')end
   if m.Touch then for _,k in ipairs({'LeftStick','RightStick','Rise','Dive','RollLeft','RollRight'})do show(self.Widgets[k],true)end;local aimDepth=cap and c and c.Phase=='AIM' and not self.TouchSteer;self:_setButton('Rise',if aimDepth then 'FAR' else 'RISE',true);self:_setButton('Dive',if aimDepth then 'NEAR' else 'DIVE',true)
-  else show(self.Widgets.LeftHint,m.LeftHint~=nil and self.Model:tutorial()==nil);self.HintText.Text=if cap then 'AIM • GRAB • CANCEL' elseif self.Input=='Gamepad' then 'Sticks move/look · triggers depth · shoulders roll' else (if p and p.ControlBindings then string.format('%s%s%s%s MOVE · %s/%s DEPTH',p.ControlBindings.Forward,p.ControlBindings.StrafeLeft,p.ControlBindings.Reverse,p.ControlBindings.StrafeRight,p.ControlBindings.Rise:gsub('LeftControl','Ctrl'):gsub('RightControl','Ctrl'),p.ControlBindings.Dive:gsub('LeftControl','Ctrl'):gsub('RightControl','Ctrl')) else 'WASD MOVE • SPACE/CTRL DEPTH')end
+  else show(self.Widgets.LeftHint,false);self.HintText.Text=if cap then 'AIM • GRAB • CANCEL' elseif self.Input=='Gamepad' then 'Sticks move/look · triggers depth · shoulders roll' else (if p and p.ControlBindings then string.format('%s%s%s%s MOVE · %s/%s DEPTH',p.ControlBindings.Forward,p.ControlBindings.StrafeLeft,p.ControlBindings.Reverse,p.ControlBindings.StrafeRight,p.ControlBindings.Rise:gsub('LeftControl','Ctrl'):gsub('RightControl','Ctrl'),p.ControlBindings.Dive:gsub('LeftControl','Ctrl'):gsub('RightControl','Ctrl')) else 'WASD MOVE • SPACE/CTRL DEPTH')end
   local site=self.Model:nearResearch();local research=self.Model.Research
   if not cap and site and not notice and not target and research then show(self.Widgets.Notice,true);self.NoticeTitle.Text=string.upper(site.Name or pretty(site.Id));self.NoticeTitle.TextColor3=P.HudText;self.NoticeBody.Text=if research.SavePending then 'Recording your survey…' elseif research.NeedsSonar then 'Use Sonar at this research marker' else string.format('Hold position · %.1f / %.1fs',research.ProgressSeconds or 0,research.RequiredSeconds or 3)
   elseif not notice and not target and type(v.BlockReason)=='string' and v.BlockReason~='' then self.NoticeTitle.Text='NAVIGATION LIMIT';self.NoticeTitle.TextColor3=P.Gold;self.NoticeBody.Text=reason(v.BlockReason);show(self.Widgets.Notice,true)
   elseif a.Reason and not notice and not target and a.Action~='Capture:Sonar' and self.Model:tutorial()==nil then self.NoticeTitle.Text=a.Label;self.NoticeTitle.TextColor3=P.HudText;self.NoticeBody.Text=reason(a.Reason);show(self.Widgets.Notice,true)end
  else
-  if mode=='Aquarium' then for _,k in ipairs({'Build','Animals','Supplies','Manage'})do show(self.Widgets[k],true)end;show(self.Widgets.Quickbar,v~=nil and v.Phase=='Docked');show(self.Widgets.PlotDirectory,not m.Compact);local aq=p and p.Aquarium;self.VisitorText.Text=aq and (tostring(aq.Name or 'My aquarium')..'\nLevel '..tostring(aq.Level or '—')..' · '..tostring(aq.VisitorsPerMin or '—')..' visitors/min') or 'MY AQUARIUM';show(self.Widgets.Visitor,not notice)
-  elseif mode=='Visit' then show(self.Widgets.Quickbar,v~=nil and v.Phase=='Docked');local d=self.Model.ViewedPlot;self.VisitorText.Text=(d and d.Name or 'Aquarium')..'\nRead-only visit';show(self.Widgets.Visitor,not notice);show(self.Widgets.VisitBack,true);show(self.Widgets.PlotDirectory,not m.Compact)
-  else show(self.Widgets.Quickbar,v~=nil and v.Phase=='Docked');show(self.Widgets.PlotDirectory,not m.Compact)end
+  if mode=='Aquarium' then for _,k in ipairs({'Build','Animals','Supplies','Manage'})do show(self.Widgets[k],true)end;show(self.Widgets.Quickbar,false);show(self.Widgets.PlotDirectory,false);local aq=p and p.Aquarium;self.VisitorText.Text=aq and (tostring(aq.Name or 'My aquarium')..'\nLevel '..tostring(aq.Level or '—')..' · '..tostring(aq.VisitorsPerMin or '—')..' visitors/min') or 'MY AQUARIUM';show(self.Widgets.Visitor,not notice)
+  elseif mode=='Visit' then show(self.Widgets.Quickbar,false);local d=self.Model.ViewedPlot;self.VisitorText.Text=(d and d.Name or 'Aquarium')..'\nRead-only visit';show(self.Widgets.Visitor,not notice);show(self.Widgets.VisitBack,true);show(self.Widgets.PlotDirectory,false)
+  else show(self.Widgets.Quickbar,false);show(self.Widgets.PlotDirectory,false)end
  end
  local earned=notice and notice.Icon and self.Widgets.Notice.Visible;self.NoticeSeal.Object.Visible=earned~=nil and earned~=false;if earned then self.NoticeSeal:set(notice.Icon,notice.Tone);self.NoticeSeal:animate(self:now()-notice.At,T.reduced(self.Player,self.Settings),notice.Major)end;self.NoticeTitle.Position=UDim2.fromOffset(if earned then 48 else 12,5);self.NoticeTitle.Size=UDim2.new(1,if earned then -60 else -24,0,22);self.NoticeBody.Position=UDim2.fromOffset(if earned then 48 else 12,26);self.NoticeBody.Size=UDim2.new(1,if earned then -60 else -24,0,28)
  self:_updateTutorial()
- self:_applyComfort()
+ self:_applyComfort();self:_updateMaps()
 end
 function C:confirmPurchase(action,payload,price,title,back)
  if (action~="BuyFrame" and action~="BuyAccreditation") or not finite(price) or not self.Model:canOwnerAction(action,payload) then return false end
@@ -586,7 +767,7 @@ function C:commitPurchase()
 end
 function C:open(kind,userInitiated)
  self.Model:setMerchantClock(self:now());if kind and (self.Model:mode()=="Crash" or self.Model:mode()=="Recovery") then return false end
- local before=self.Model.Panel;if kind==nil then self.ShowFullAnimals=false;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil end;if kind=='More' or kind=='Visit' then self.Model.Panel=kind elseif not self.Model:open(kind) then return false end
+ local before=self.Model.Panel;if kind=='Map' and not self:_mapReady() then return false end;if kind and kind~='Map' then self:_hideMini()end;if before=='Map' and kind~='Map' then self:_destroyMapChart();self:_hideMini()end;if kind=='Map' then self:_hideMini()end;if kind==nil then self.ShowFullAnimals=false;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil end;if kind=='More' or kind=='Visit' then self.Model.Panel=kind elseif not self.Model:open(kind) then return false end
  if kind=='Visit' and self.Model:mode()~='Visit' then self.Model.Panel=nil end
  if kind=='Plots' and type(self.Actions.requestPlots)=='function' then self.Actions.requestPlots()end
  self:_context();self:_render();self:refreshModal();if kind and kind~=before then T.pop(self.Modal,'open',T.reduced(self.Player,self.Settings))end;if userInitiated==true and before~=self.Model.Panel then self:uiCue(if self.Model.Panel then 'UI.PanelOpen' else 'UI.PanelClose')end;return true
@@ -612,26 +793,54 @@ local function focusAt(root,path)
 end
 function C:refreshModal()
  if not self.Live or not self.Modal then return end
+ self.AbilityTooltipDismiss=nil
  if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end
- local kind=self.Model.Panel;if not kind then self.RenderedPanelKind=nil;self.ModalLayer.Visible=false;self.ModalFeedback.Visible=false;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer) then Gui.SelectedObject=nil end;return end
- self:_layout();self.ModalLayer.Visible=true;local garage=kind=='Hangar' or kind=='FrameEngineer' or kind=='Utility' or kind=='Gear';local modalGradient=self.Modal:FindFirstChildOfClass('UIGradient');local modalStroke=self.Modal:FindFirstChildOfClass('UIStroke');if modalGradient then modalGradient.Color=if garage then ColorSequence.new(Color3.fromRGB(18,39,53),Color3.fromRGB(6,18,28)) else ColorSequence.new(P.White,P.Paper)end;if modalStroke then modalStroke.Color=if garage then P.HudEdge else P.Edge;modalStroke.Transparency=if garage then .22 else .08 end;local title=({Research='Research sites',Events='Ocean events',DailyRewards='Daily rewards',Index='Discovery index',Quests='Expedition log',Plots='Harbor directory',Build='Build aquarium',Animals='Specimen collection',Supplies='Supplies',Manage='Aquarium management',Inventory='Expedition cargo',Hangar='Submarine dealer',FrameEngineer='Frame engineer',Utility='Module specialist',Gear='Gear specialist',Merchants='Harbor merchants',Expansion='Expand aquarium',Purchase='Confirm purchase',Status='Submarine status',Settings='Controls & comfort',Visit='Aquarium visit',More='Quick access'})[kind] or kind
- self.ModalTitle.Text=title;local same=self.RenderedPanelKind==kind;local prior=if same and self.Body then self.Body.CanvasPosition else Vector2.new();local gamepad=self.Input=='Gamepad';local oldContent=self.Wide or self.Body;local selected=Gui.SelectedObject;local selectedPath=if same then focusPath(oldContent,selected) else nil;self.RenderedPanelKind=kind
+ local kind=self.Model.Panel;if not kind then self:_destroyMapChart();self.RenderedPanelKind=nil;self.ModalLayer.Visible=false;self.ModalFeedback.Visible=false;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer) then Gui.SelectedObject=nil end;return end
+ self:_layout()
+ if kind=='Map' and self.MapChart and self.Body then
+  self.ModalFeedback.Visible=false;self.HadModalNotice=false
+  local r=self.ModalLayout.Body;T.place(self.Body,r);self.MapChart:SetRect({X=0,Y=0,W=r.W,H=r.H});self.MapChart:Update(self:_mapSnapshot());return
+ end
+ self:_destroyMapChart();self.ModalLayer.Visible=true;local garage=kind=='Hangar' or kind=='FrameEngineer' or kind=='Utility' or kind=='Gear';local modalGradient=self.Modal:FindFirstChildOfClass('UIGradient');local modalStroke=self.Modal:FindFirstChildOfClass('UIStroke');if modalGradient then modalGradient.Color=if garage then ColorSequence.new(Color3.fromRGB(18,39,53),Color3.fromRGB(6,18,28)) else ColorSequence.new(P.PanelTop,P.PanelBottom)end;if modalStroke then modalStroke.Color=if garage then P.HudEdge else P.Edge;modalStroke.Transparency=if garage then .22 else .08 end;local title=({Research='Research sites',Events='Ocean events',DailyRewards='Daily rewards',Index='Discovery index',Quests='Expedition log',Plots='Harbor directory',Build='Build aquarium',Animals='Specimen collection',Supplies='Supplies',Manage='Aquarium management',Inventory='Expedition cargo',Hangar='Submarine dealer',FrameEngineer='Frame engineer',Utility='Module specialist',Gear='Gear specialist',Merchants='Harbor merchants',Expansion='Expand aquarium',Purchase='Confirm purchase',Status='Submarine status',Settings='Controls & comfort',Visit='Aquarium visit',More='Quick access',Map='Ocean chart'})[kind] or kind
+ local heading=({Map='Map',Index='Index',Animals='Fish',Inventory='Cargo',Quests='Quest',DailyRewards='Calendar',Research='Sonar',Events='Award',Hangar='Sub',FrameEngineer='Sub',Utility='Supplies',Gear='Ability',Merchants='Merchant',Build='Build',Expansion='Build',Purchase='Coin',Supplies='Supplies',Manage='Manage',Visit='Fish',Plots='Home',Settings='Settings',Status='Sub',More='More'})[kind] or 'Quest'
+ if self.ModalHeadingKey~=heading then self.ModalHeadingIcon:Destroy();self.ModalHeadingIcon=T.icon(self.ModalHeader,heading,P.Gold);self.ModalHeadingIcon.Position=UDim2.fromOffset(13,11);self.ModalHeadingIcon.Size=UDim2.fromOffset(31,31);self.ModalHeadingKey=heading end
+ local accents=T.Category[heading] or T.Category.More
+ local hg=self.ModalHeader:FindFirstChildOfClass('UIGradient');if hg then hg.Color=ColorSequence.new(accents[1],accents[2])end
+ local rim=self.ModalHeader:FindFirstChildOfClass('UIStroke');if rim then rim.Color=P.Outline;rim.Thickness=3.3;rim.Transparency=0 end
+ self.ModalTitle.TextSize=if self.ModalLayout.Title.W<250 then 20 else 25
+ self.ModalTitle.Text=title;local same=self.RenderedPanelKind==kind;local prior=if same and self.Body and self.Body:IsA('ScrollingFrame') then self.Body.CanvasPosition else Vector2.new();local gamepad=self.Input=='Gamepad';local oldContent=self.Wide or self.Body;local selected=Gui.SelectedObject;local selectedPath=if same then focusPath(oldContent,selected) else nil;self.RenderedPanelKind=kind
  if self.Body then self.Body:Destroy();self.Body=nil end
  if self.Wide then self.Wide:Destroy();self.Wide=nil end
- local bodyRect=self.ModalLayout.Body;local notice=self.Notice and self.Notice.Until>self:now() and self.Notice or nil
+ local bodyRect=self.ModalLayout.Body;local notice=if kind=='Map' then nil else self.Notice and self.Notice.Until>self:now() and self.Notice or nil
  self.ModalFeedback.Visible=notice~=nil;self.HadModalNotice=notice~=nil
  if notice then
   T.place(self.ModalFeedback,{X=bodyRect.X,Y=bodyRect.Y,W=bodyRect.W,H=50});self.ModalFeedbackTitle.Text=notice.Title;self.ModalFeedbackTitle.TextColor3=if notice.Icon=='Rare' then T.Rarity.Rare elseif notice.Major or notice.Icon=='Coin' then P.GoldDark elseif notice.Icon then P.Green else P.Ink;self.ModalFeedbackBody.Text=notice.Body;self.ModalSeal.Object.Visible=notice.Icon~=nil;if notice.Icon then self.ModalSeal:set(notice.Icon,notice.Tone);self.ModalSeal:animate(self:now()-notice.At,T.reduced(self.Player,self.Settings),notice.Major)end;self.ModalFeedbackTitle.Position=UDim2.fromOffset(if notice.Icon then 48 else 12,3);self.ModalFeedbackTitle.Size=UDim2.new(1,if notice.Icon then -60 else -24,0,22);self.ModalFeedbackBody.Position=UDim2.fromOffset(if notice.Icon then 48 else 12,24);self.ModalFeedbackBody.Size=UDim2.new(1,if notice.Icon then -60 else -24,0,24)
   bodyRect={X=bodyRect.X,Y=bodyRect.Y+56,W=bodyRect.W,H=math.max(64,bodyRect.H-56)}
  end
+ if kind=='Map' then
+  self.Body=T.make('Frame',self.Modal,{Name='ChartBody',BackgroundTransparency=1,BorderSizePixel=0,ZIndex=13});T.place(self.Body,bodyRect)
+  self.MapChart=MapView.new(self.Body,{Mode='Chart',Compact=false,Input=self.Input,WorldConfig=self.WorldConfig,ZIndex=14,OnWaypoint=function(position,name)
+   if not self:_mapReady() or type(self.Actions.setWaypoint)~='function' then return false,'NavigationUnavailable'end
+   local ok,why=self.Actions.setWaypoint(position,name);if ok==true then self:uiCue('UI.Select');self:_updateMaps()end;return ok,why
+  end,OnClear=function()
+   if not self:_mapReady() or type(self.Actions.clearWaypoint)~='function' then return false end
+   local ok=self.Actions.clearWaypoint();if ok~=false then self:uiCue('UI.Select');self:_updateMaps()end;return ok
+  end})
+  self.MapChart:SetRect({X=0,Y=0,W=bodyRect.W,H=bodyRect.H});self.MapChart:Update(self:_mapSnapshot())
+  if gamepad then Gui.SelectedObject=self.MapChart.Hit or self.Close.Object end;return
+ end
  if garage and self.ModalLayout.Wide then
   local layout=table.clone(self.ModalLayout)
   if notice then
-   for _,key in ipairs({'Detail'})do local r=layout[key];layout[key]={X=r.X,Y=r.Y+56,W=r.W,H=r.H-56}end
-   local r=layout.Preview;layout.Preview={X=r.X,Y=r.Y+56,W=r.W,H=r.H-(if layout.Equipment then 28 else 56)};r=layout.Equipment;if r then layout.Equipment={X=r.X,Y=r.Y+28,W=r.W,H=r.H-28}end
+   if layout.CompactLandscape then
+    local r=layout.Detail;T.place(self.ModalFeedback,{X=r.X,Y=r.Y,W=r.W,H=50});layout.Detail={X=r.X,Y=r.Y+56,W=r.W,H=r.H-56}
+   else
+    for _,key in ipairs({'Detail','Rail'})do local r=layout[key];layout[key]={X=r.X,Y=r.Y+56,W=r.W,H=r.H-56}end
+    local r=layout.Preview;layout.Preview={X=r.X,Y=r.Y+56,W=r.W,H=r.H-56}
+   end
   end
   self.Wide=T.make('Frame',self.Modal,{Name='WideHangar',BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),ZIndex=12})
-  Views.renderHangarWide(self,self.Wide,layout,kind);Views.garageTheme(self.Wide)
+  Views.renderHangarWide(self,self.Wide,layout,kind)
   for _,d in ipairs(self.Wide:GetDescendants())do if d:IsA('GuiObject') then d.ZIndex+=12 end end
   if gamepad then local nextSel=focusAt(self.Wide,selectedPath);Gui.SelectedObject=nextSel or self.Close.Object end;self:_tutorialModalFocus(self.Wide)
   return
@@ -639,8 +848,23 @@ function C:refreshModal()
  self.Body=T.scroller(self.Modal,'Content',bodyRect);self.Body.ZIndex=12
  if self.Model.Pending then local box=T.panel(self.Body,'PendingTransaction');box.Size=UDim2.new(1,-2,0,98);box.LayoutOrder=-100;local l=T.label(box,'Waiting for confirmation',18,{Bold=true});l.Position=UDim2.fromOffset(12,4);l.Size=UDim2.new(1,-24,0,34);local b=T.button(box,'Retry','RETRY SAME REQUEST','gold',nil,function()self:retryOwner()end);b.Object.Position=UDim2.fromOffset(12,44);b.Object.Size=UDim2.new(1,-24,0,44)end
  if kind=='More' then
-  local pages={'Status','Merchants','Plots','Index','Quests','Settings'};local v=self.Model.Vehicle;if v and (v.Phase=='Flight' or v.Phase=='Capture') then table.insert(pages,2,'Inventory')end;if self.Model.Private and self.Model.Private.DailyRewards then table.insert(pages,'DailyRewards')end;if self.Model.Research then table.insert(pages,4,'Research')end;if self.Model.WorldEvent and self.Model.WorldEvent.Phase~='Idle' then table.insert(pages,4,'Events')end;for _,k in ipairs(pages)do local o=T.button(self.Body,k,pretty(k),'paper',nil,function()self:open(k,true)end);o.Object.Size=UDim2.new(1,-2,0,52);o.Object.LayoutOrder=#self.Body:GetChildren()end
- else Views.render(self,self.Body,kind,self.ModalLayout)end;if garage then Views.garageTheme(self.Body)end
+  local pages={'Status','Merchants','Plots','Index','Quests','Settings'};if self:_mapReady() then table.insert(pages,2,'Map')end;local v=self.Model.Vehicle;if v and (v.Phase=='Flight' or v.Phase=='Capture') then table.insert(pages,2,'Inventory')end;if v and v.Phase=='Flight' and self.Model.Private and type(self.Actions.visit)=='function' then table.insert(pages,1,'HomeDock')end;if self.Model.Private and self.Model.Private.DailyRewards then table.insert(pages,'DailyRewards')end;if self.Model.Research then table.insert(pages,4,'Research')end;if self.Model.WorldEvent and self.Model.WorldEvent.Phase~='Idle' then table.insert(pages,4,'Events')end;local names={HomeDock={'Home dock','Home'},Status={'Sub status','Sub'},Merchants={'Merchants','Merchant'},Plots={'Harbor','Home'},Index={'Fish index','Index'},Quests={'Quests','Quest'},Settings={'Settings','Settings'},Inventory={'Cargo','Cargo'},DailyRewards={'Daily reward','Calendar'},Research={'Research','Sonar'},Events={'Ocean events','Award'},Map={'Chart','Map'}}
+  local cols=if bodyRect.W>=352 then 3 else 2
+  local row
+  for i,k in ipairs(pages)do
+   local col=(i-1)%cols;if col==0 then row=T.make('Frame',self.Body,{Name='MenuRow_'..tostring(i),Size=UDim2.new(1,-2,0,77),BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=#self.Body:GetChildren(),ZIndex=5})end
+   local d=names[k] or {pretty(k),'Quest'};local o=T.button(row,k,d[1],'paper',d[2],function()
+    if k=='HomeDock' then
+     local own=self.Model.Private;local current=self.Model.Vehicle
+     if own and current and current.Phase=='Flight' then return self:visit(own.PlotId)end
+     return false
+    end
+    return self:open(k,true)
+   end)
+   o.Object.Position=UDim2.new(col/cols,3,0,3);o.Object.Size=UDim2.new(1/cols,-6,0,71)
+   o.Icon.Position=UDim2.new(.5,-17,0,6);o.Icon.Size=UDim2.fromOffset(34,34);o.Text.Position=UDim2.new(0,3,0,44);o.Text.Size=UDim2.new(1,-6,0,23);o.Text.TextSize=14
+  end
+ else Views.render(self,self.Body,kind,self.ModalLayout)end
  -- Render native GUI descendants above the modal backplate, preserving relative layers.
  for _,d in ipairs(self.Body:GetDescendants())do if d:IsA('GuiObject') then d.ZIndex+=12 end end
  self.Body.CanvasPosition=prior
@@ -653,7 +877,15 @@ function C:start()
  for _,key in ipairs({'PreferredTransparency','PreferredTextSize','ReducedMotionEnabled'})do local yes,ev=pcall(function()return Gui:GetPropertyChangedSignal(key)end);if yes then self:_connect(ev,function()self:_applyComfort();self:_layout();self:_render();if self.Model.Panel then self:refreshModal()end end)end end
  self:_connect(UIS.InputEnded,function(i)local source=self.TetherPointer and self.TetherPointer[i];if source then self.TetherPointer[i]=nil;self.TetherHolds[source]=nil;if source=='Pointer:Pull' then self.SuppressPrimaryUntil=self:now()+.20 else self.SuppressSecondaryUntil=self:now()+.20 end;self:_reel(true)end;local control=self.ControlPointer and self.ControlPointer[i];if control then self.ControlPointer[i]=nil;self.SuppressPrimaryUntil=self:now()+.20;self:controlIntent(false,control)end;for name,j in pairs(self.Joysticks)do if j.Input==i then j.Input=nil;j.X=0;j.Y=0;j.Knob.Position=UDim2.fromScale(.5,.5);for _,axis in ipairs(j.Axes)do self:_setAxis(axis,0,'Touch:'..name)end end end;for name,h in pairs(self.Held)do if h.Input==i then h.Input=nil;h.AimDepth=nil;self:_setAxis(h.Axis,0,'Touch:'..name)end end end)
  self:_connect(UIS.WindowFocusReleased,function()self:_releaseAll()end)
- self:_connect(UIS.InputBegan,function(i,handled)if handled then return end;if self.Model.Panel and (i.KeyCode==Enum.KeyCode.Escape or i.KeyCode==Enum.KeyCode.ButtonB) then self:open(nil,true)end end)
+ self:_connect(UIS.InputBegan,function(i,handled)
+  if self.Model.Panel=='Map' and self.MapChart and (i.KeyCode==Enum.KeyCode.Delete or i.KeyCode==Enum.KeyCode.Backspace) and not UIS:GetFocusedTextBox() then self.MapChart:ClearWaypoint();return end
+  if self.Model.Panel=='Map' and self.MapChart and i.UserInputType==Enum.UserInputType.Gamepad1 then
+   local v=({[Enum.KeyCode.DPadUp]={0,-1},[Enum.KeyCode.DPadDown]={0,1},[Enum.KeyCode.DPadLeft]={-1,0},[Enum.KeyCode.DPadRight]={1,0}})[i.KeyCode]
+   if v and Gui.SelectedObject==self.MapChart.Hit then self.MapChart:MoveCursor(v[1],v[2]);return
+   elseif i.KeyCode==Enum.KeyCode.ButtonX then self.MapChart:ClearWaypoint();return end
+  end
+  if handled then return end;if self.Model.Panel and (i.KeyCode==Enum.KeyCode.Escape or i.KeyCode==Enum.KeyCode.ButtonB) then if self.AbilityTooltipDismiss and self.AbilityTooltipDismiss()then return end;self:open(nil,true)end
+ end)
  self:_connect(self.Root:GetPropertyChangedSignal('AbsoluteSize'),function()self:_releaseAll();self:_layout();self:_render();if self.Model.Panel then self:refreshModal()end end)
  local elapsed=0;self:_connect(Run.RenderStepped,function(dt)
   if not self.Live then return end;self:_visualStep()
@@ -663,7 +895,7 @@ function C:start()
  end)
 end
 function C:destroy()
- if not self.Live then return end;self.Live=false;if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end;self:_clearTutorialWorld(false);self:_clearTutorialUI();self:_releaseAll();if type(self.Actions.setContext)=='function' then self.Actions.setContext('Flight')end;if type(self.Actions.setInputEnabled)=='function' then self.Actions.setInputEnabled(true)end
+ if not self.Live then return end;self.Live=false;self:_destroyMapChart();if self.MapMiniView then self.MapMiniView:Destroy();self.MapMiniView=nil end;self.MapMiniOpen=false;if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end;self:_clearTutorialWorld(false);self:_clearTutorialUI();self:_releaseAll();if type(self.Actions.setContext)=='function' then self.Actions.setContext('Flight')end;if type(self.Actions.setInputEnabled)=='function' then self.Actions.setInputEnabled(true)end
  for _,c in ipairs(self.Connections)do c:Disconnect()end;table.clear(self.Connections);if self.Screen then self.Screen:Destroy();self.Screen=nil end;self:_clearDamageFeedback();if self.ImpactScreen then self.ImpactScreen:Destroy();self.ImpactScreen=nil end;self.ImpactEdges={};self.Root=nil
 end
 return C

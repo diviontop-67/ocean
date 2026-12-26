@@ -3,14 +3,19 @@
 -- actual instantiated widget tree/styles. Not a Roblox Studio renderer.
 local fs=require('@lune/fs');local serde=require('@lune/serde');local rb=require('@lune/roblox')
 local NativeRequire=require
+local CreatureCatalog=require('../../src/subcapture/CreatureCatalog')
+local WorldConfig=require('../../src/overhaul_world/WorldConfig');local MapRules=require('../../src/overhaul_ui/OverhaulUIMapRules')
 local Layout=require('../../src/overhaul_ui/OverhaulUILayout');local Model=require('../../src/overhaul_ui/OverhaulUIModel')
 local Catalog=require('../../src/aquarium/AquariumCatalog');local Profile=require('../../src/aquarium/AquariumProfile');local Rules=require('../../src/aquarium/AquariumRules')
 local Vector2,Vector3,UDim,UDim2,Color3,ColorSequence,CFrame=rb.Vector2,rb.Vector3,rb.UDim,rb.UDim2,rb.Color3,rb.ColorSequence,rb.CFrame
 local NumberSequence,NumberSequenceKeypoint=rb.NumberSequence,rb.NumberSequenceKeypoint
 local cf=assert(loadstring(fs.readFile("src/submarine/SubmarineConfig.luau")));setfenv(cf,setmetatable({Vector3=Vector3},{__index=getfenv()}));local Config=cf()
+local navCode=assert(loadstring(fs.readFile("src/submarine/SubmarineMapNavigation.luau")))
+setfenv(navCode,setmetatable({Vector3=Vector3,require=function(path)if path=='./SubmarineConfig' then return Config elseif path=='../overhaul_world/WorldConfig' then return WorldConfig elseif path=='../overhaul_ui/OverhaulUIMapRules' then return MapRules else return NativeRequire(path)end end},{__index=getfenv()}));local Navigation=navCode()
+
 local function signal()local s={Functions={}};function s:Connect(fn)table.insert(self.Functions,fn);return {Disconnect=function()for i,c in ipairs(self.Functions)do if c==fn then table.remove(self.Functions,i);break end end end}end;function s:Fire(...)for _,fn in ipairs(table.clone(self.Functions))do fn(...)end end;return s end
 local classes={Frame={GuiObject=true},ImageLabel={GuiObject=true},TextLabel={GuiObject=true},TextButton={GuiObject=true,GuiButton=true},TextBox={GuiObject=true},ScrollingFrame={GuiObject=true},ViewportFrame={GuiObject=true},Model={PVInstance=true},Part={PVInstance=true,BasePart=true},MeshPart={PVInstance=true,BasePart=true}}
-local signals={InputBegan=true,InputEnded=true,InputChanged=true,Activated=true,SelectionGained=true,SelectionLost=true,Changed=true}
+local signals={InputBegan=true,InputEnded=true,InputChanged=true,Activated=true,SelectionGained=true,SelectionLost=true,MouseEnter=true,MouseLeave=true,Changed=true}
 local random=0;local fixtureSize=Vector2.new(1366,768)
 local methods={};local mt={}
 function methods:IsA(c)return self.ClassName==c or (classes[self.ClassName] and classes[self.ClassName][c])==true end
@@ -49,10 +54,11 @@ local supportInput={LastInputTypeChanged=signal(),InputEnded=signal(),InputChang
 local mode='Keyboard';function supportInput:GetFocusedTextBox()return nil end;function supportInput:GetLastInputType()return if mode=='Touch' then Enum.UserInputType.Touch elseif mode=='Gamepad' then Enum.UserInputType.Gamepad1 else Enum.UserInputType.Keyboard end
 local gui={SelectedObject=nil};function gui:GetGuiInset()return Vector2.new(4,36),Vector2.new(4,12)end
 local time=1000;local world={CurrentCamera={ViewportSize=fixtureSize}};function world:GetServerTimeNow()return time end
-local services={Players={LocalPlayer=player},UserInputService=supportInput,RunService={RenderStepped=signal()},GuiService=gui,HttpService={GenerateGUID=function()random+=1;return 'fixture-'..random end},TweenService={Create=function()return {Play=function()end}end}}
+local function serviceNode(name)local a={};function a:WaitForChild(k)if k=='CreatureCatalog' then return k end;return serviceNode(k)end;return a end
+local services={ReplicatedStorage=serviceNode('ReplicatedStorage'),Players={LocalPlayer=player},UserInputService=supportInput,RunService={RenderStepped=signal()},GuiService=gui,HttpService={GenerateGUID=function()random+=1;return 'fixture-'..random end},TweenService={Create=function()return {Play=function()end}end}}
 local game={};function game:GetService(k)return assert(services[k],k)end
-local mods={OverhaulUILayout=Layout,OverhaulUIModel=Model}
-local parent={};for _,key in ipairs({'OverhaulUILayout','OverhaulUIModel','OverhaulUITheme','OverhaulUIViews','OverhaulUIController'})do parent[key]=key end
+local mods={OverhaulUILayout=Layout,OverhaulUIModel=Model,CreatureCatalog=CreatureCatalog,WorldConfig=WorldConfig}
+local parent={};for _,key in ipairs({'OverhaulUILayout','OverhaulUIModel','OverhaulUITheme','OverhaulUIIconArt','OverhaulUIViews','OverhaulUICollectionViews','OverhaulUIMapRules','OverhaulUIMapView','OverhaulUIController'})do parent[key]=key end
 local function localRequire(key)
  if mods[key] then return mods[key]end
  local code=fs.readFile('src/overhaul_ui/'..key..'.luau');local chunk=assert(loadstring(code,key));local env={game=game,workspace=world,script={Parent=parent},require=localRequire,Instance=Instance,Enum=Enum,Vector2=Vector2,Vector3=Vector3,UDim=UDim,UDim2=UDim2,Color3=Color3,ColorSequence=ColorSequence,NumberSequence=NumberSequence,NumberSequenceKeypoint=NumberSequenceKeypoint,CFrame=CFrame,TweenInfo=rb.TweenInfo or {new=function(...)return {...}end}}
@@ -62,7 +68,7 @@ local Controller=localRequire('OverhaulUIController')
 local function convert(v)
  local ty=typeof(v);if ty=='UDim2' then return {v.X.Scale,v.X.Offset,v.Y.Scale,v.Y.Offset} elseif ty=='UDim' then return {v.Scale,v.Offset} elseif ty=='Vector2' then return {v.X,v.Y} elseif ty=='Color3' then return {v.R,v.G,v.B} elseif ty=='ColorSequence' then local arr={};for _,k in ipairs(v.Keypoints)do table.insert(arr,{k.Time,k.Value.R,k.Value.G,k.Value.B})end;return arr elseif ty=='NumberSequence' then local arr={};for _,k in ipairs(v.Keypoints)do table.insert(arr,{k.Time,k.Value,k.Envelope})end;return arr elseif ty=='EnumItem' then return tostring(v):match('([^%.]+)$') elseif type(v)=='string' or type(v)=='number' or type(v)=='boolean' then return v end;return nil
 end
-local keys={'ClassName','Name','Visible','Enabled','Size','Position','AnchorPoint','Rotation','BackgroundColor3','BackgroundTransparency','ZIndex','LayoutOrder','CornerRadius','Thickness','Color','Transparency','Text','Font','TextSize','TextColor3','TextWrapped','TextTruncate','TextXAlignment','TextYAlignment','Padding','PaddingLeft','PaddingRight','PaddingTop','PaddingBottom','CanvasPosition','ClipsDescendants','Selectable','Active','Scale'}
+local keys={'ClassName','Name','Visible','Enabled','Size','Position','AnchorPoint','Rotation','BackgroundColor3','BackgroundTransparency','ZIndex','LayoutOrder','CornerRadius','Thickness','Color','Transparency','Text','Font','TextSize','TextColor3','TextStrokeColor3','TextStrokeTransparency','TextWrapped','TextScaled','MinTextSize','MaxTextSize','AspectRatio','AspectType','DominantAxis','TextTruncate','TextXAlignment','TextYAlignment','Padding','PaddingLeft','PaddingRight','PaddingTop','PaddingBottom','CanvasPosition','ClipsDescendants','Selectable','Active','Scale'}
 local function serialize(o)
  local props={};for _,k in ipairs(keys)do local value=convert(o[k]);if value~=nil then props[k]=value end end
  local children={};for _,c in ipairs(o:GetChildren())do table.insert(children,serialize(c))end;props.Children=children;return props
@@ -74,7 +80,12 @@ local function flightState(phase)
  return {OwnerUserId=7,WorldSessionId='fixtureWorld',Generation=2,VehicleId='fixtureSub',Revision=2,Phase=phase,CrashSequence=if phase=='Crash' then 1 else 0,CrashEndsAt=if phase=='Crash' then 1002.4 else 0,LastRecovery=if phase=='Crash' then 'Crash' else nil,FrameId='GUPPY-01',RegionId='StormglassBasin',WaterType='Freshwater',DepthMeters=18,Hull=if phase=='Crash' then 0 else 92,HullMax=100,Shield=34,ShieldMax=50,CanBoard=phase=='Docked',CanDock=false,AutoStabilise=false}
 end
 local target={Id='fishA',CanCatchNow=true,SpeciesId='PEBBLEFIN',Name='Pebblefin',Rarity='Common',State='CRUISE',Guard=0,GuardMax=0,Stagger=0,StaggerThreshold=1}
-local specs={{Name='desktop_exploration',Size={1366,768},Mode='Keyboard',Phase='Flight'}, {Name='phone_capture',Size={390,844},Mode='Touch',Phase='Capture'}, {Name='landscape_capture',Size={844,390},Mode='Touch',Phase='Capture'}, {Name='aquarium_register',Size={1280,720},Mode='Keyboard',Phase='Docked',Plot=true},{Name='phone_aquarium',Size={390,844},Mode='Touch',Phase='Docked',Plot=true},{Name='hangar_desktop',Size={1366,768},Mode='Keyboard',Phase='Docked',Panel='Hangar'},{Name='aquarium_build_phone',Size={390,844},Mode='Touch',Phase='Docked',Plot=true,Panel='Build'},{Name='neighbor_visit',Size={1280,720},Mode='Keyboard',Phase='Docked',Visit=true,Panel='Visit'},{Name='aquarium_animals',Size={1280,720},Mode='Keyboard',Phase='Docked',Plot=true,Panel='Animals'},{Name='daily_rewards',Size={390,844},Mode='Touch',Phase='Docked',Plot=true,Panel='DailyRewards'},{Name='quest_log',Size={1280,720},Mode='Keyboard',Phase='Docked',Plot=true,Panel='Quests'},{Name='garage_manta',Size={1366,768},Mode='Keyboard',Phase='Docked',Panel='Hangar',Frame='MANTA-02'}, {Name='garage_phone',Size={390,844},Mode='Touch',Phase='Docked',Panel='Hangar',Frame='TORTOISE-03'}, {Name='crash_sink',Size={1366,768},Mode='Keyboard',Phase='Crash'}, {Name='crash_recovery',Size={390,844},Mode='Touch',Phase='Docked',Recovery=true}, {Name='expedition_cargo',Size={1366,768},Mode='Keyboard',Phase='Flight',Panel='Inventory',Cargo=true}, {Name='expansion_pad',Size={390,844},Mode='Touch',Phase='Docked',Panel='Expansion',Expansion='ReefWing',Plot=true}, {Name='comfort_settings',Size={1280,720},Mode='Keyboard',Phase='Docked',Plot=true,Panel='Settings'},{Name='merchant_frame_engineer',Size={1366,768},Mode='Keyboard',Phase='Docked',Panel='FrameEngineer'},{Name='merchant_utility_specialist',Size={1366,768},Mode='Keyboard',Phase='Docked',Panel='Utility'},{Name='merchant_gear_specialist',Size={390,844},Mode='Touch',Phase='Docked',Panel='Gear'},{Name='merchant_directory',Size={390,844},Mode='Touch',Phase='Docked',Panel='Merchants'}}
+local specs={{Name='desktop_exploration',Size={1366,768},Mode='Keyboard',Phase='Flight'}, {Name='phone_capture',Size={844,390},Mode='Touch',Phase='Capture'}, {Name='landscape_capture',Size={720,320},Mode='Touch',Phase='Capture'}, {Name='aquarium_register',Size={1280,720},Mode='Keyboard',Phase='Docked',Plot=true},{Name='phone_aquarium',Size={844,390},Mode='Touch',Phase='Docked',Plot=true},{Name='hangar_desktop',Size={1366,768},Mode='Keyboard',Phase='Docked',Panel='Hangar'},{Name='aquarium_build_phone',Size={844,390},Mode='Touch',Phase='Docked',Plot=true,Panel='Build'},{Name='neighbor_visit',Size={1280,720},Mode='Keyboard',Phase='Docked',Visit=true,Panel='Visit'},{Name='aquarium_animals',Size={1280,720},Mode='Keyboard',Phase='Docked',Plot=true,Panel='Animals'},{Name='fish_index',Size={1280,720},Mode='Keyboard',Phase='Docked',Plot=true,Panel='Index'},{Name='quick_access_mobile',Size={844,390},Mode='Touch',Phase='Docked',Plot=true,Panel='More'},{Name='daily_rewards',Size={844,390},Mode='Touch',Phase='Docked',Plot=true,Panel='DailyRewards'},{Name='quest_log',Size={1280,720},Mode='Keyboard',Phase='Docked',Plot=true,Panel='Quests'},{Name='garage_manta',Size={1366,768},Mode='Keyboard',Phase='Docked',Panel='Hangar',Frame='MANTA-02'}, {Name='garage_ability_tip',Size={1366,768},Mode='Keyboard',Phase='Docked',Panel='Hangar',Tooltip=true}, {Name='garage_phone',Size={844,390},Mode='Touch',Phase='Docked',Panel='Hangar',Frame='TORTOISE-03'},{Name='garage_short_landscape',Size={720,320},Mode='Touch',Phase='Docked',Panel='Hangar',Frame='MANTA-02'},{Name='garage_kraken_landscape',Size={844,390},Mode='Touch',Phase='Docked',Panel='Hangar',Frame='KRAKEN-04'},{Name='garage_kraken_short',Size={720,320},Mode='Touch',Phase='Docked',Panel='Hangar',Frame='KRAKEN-04'},{Name='transient_garage_portrait',Size={390,844},Mode='Touch',Phase='Docked',Panel='Hangar',Frame='TORTOISE-03'},{Name='transient_capture_portrait',Size={390,844},Mode='Touch',Phase='Capture'}, {Name='crash_sink',Size={1366,768},Mode='Keyboard',Phase='Crash'}, {Name='crash_recovery',Size={844,390},Mode='Touch',Phase='Docked',Recovery=true}, {Name='expedition_cargo',Size={1366,768},Mode='Keyboard',Phase='Flight',Panel='Inventory',Cargo=true}, {Name='expansion_pad',Size={844,390},Mode='Touch',Phase='Docked',Panel='Expansion',Expansion='ReefWing',Plot=true}, {Name='comfort_settings',Size={1280,720},Mode='Keyboard',Phase='Docked',Plot=true,Panel='Settings'},{Name='merchant_frame_engineer',Size={1366,768},Mode='Keyboard',Phase='Docked',Panel='FrameEngineer'},{Name='merchant_utility_specialist',Size={1366,768},Mode='Keyboard',Phase='Docked',Panel='Utility'},{Name='merchant_gear_specialist',Size={844,390},Mode='Touch',Phase='Docked',Panel='Gear'},{Name='merchant_directory',Size={844,390},Mode='Touch',Phase='Docked',Panel='Merchants'}}
+-- Promoted collection screenshots are actual landscape phone views; the
+-- portrait variants elsewhere remain transient-layout safety fixtures only.
+table.insert(specs,{Name='fish_index_mobile',Size={844,390},Mode='Touch',Phase='Docked',Plot=true,Panel='Index'})
+table.insert(specs,{Name='aquarium_animals_mobile',Size={844,390},Mode='Touch',Phase='Docked',Plot=true,Panel='Animals'})
+table.insert(specs,{Name='expedition_cargo_mobile',Size={844,390},Mode='Touch',Phase='Flight',Panel='Inventory',Cargo=true})
 local function fixtureModel(name)
  local m=instance('Model');m.Name=name;local part=instance('MeshPart');part.Name='AuthoredPreviewMesh';part.Parent=m;return m
 end
@@ -85,14 +96,70 @@ local function talk(ui,id,revision)
 end
 for _,f in ipairs(specs)do
  fixtureSize=Vector2.new(f.Size[1],f.Size[2]);world.CurrentCamera.ViewportSize=fixtureSize;mode=f.Mode;supportInput.TouchEnabled=mode=='Touch';supportInput.KeyboardEnabled=mode=='Keyboard';supportInput.GamepadEnabled=mode=='Gamepad'
- local ui=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Settings={ReducedMotion=true},Actions={invoke=function()end,setInputEnabled=function()end,setHeldAxis=function()end,setContext=function()end,capture=function()end,aimDelta=function()end,owner=function()end,openMerchant=function()return true end,visit=function()end,requestPlots=function()end,getFrameTemplate=function(id)if Config.Frames[id] then return fixtureModel(id)end end,getCreatureTemplate=function(id)if id=="PEBBLEFIN" then return fixtureModel(id)end end}})
+ local ui;ui=Controller.new({Player=player,World=world,WorldConfig=WorldConfig,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true},Actions={invoke=function()end,setInputEnabled=function()end,setHeldAxis=function()end,setContext=function()end,capture=function()end,aimDelta=function()end,owner=function()end,openMerchant=function()return true end,visit=function()end,requestPlots=function()end,getNavigationState=function()local v=ui and ui.Model.Vehicle;if not v then return nil end;local d=table.clone(v);d.Position=Vector3.new(270,-18,80);d.DockPosition=Vector3.new(185,-10,-48);d.Pose=CFrame.new(d.Position);d.ExpeditionId=if d.Phase=='Flight' or d.Phase=='Capture' then v.ExpeditionId or 'fixture-nav' else nil;local state=Navigation.NavigationState(d,nil);if state then state.ExpeditionId=v.ExpeditionId;state.Now=time;state.OwnPlotId='Plot01'end;return state end,getFrameTemplate=function(id)if Config.Frames[id] then return fixtureModel(id)end end,getCreatureTemplate=function(id)if id=="PEBBLEFIN" then return fixtureModel(id)end end}})
  ui:start();ui:setSession('fixtureWorld');local vs=flightState(f.Phase);if f.Recovery then vs.CrashRecoveryId='Escrow_fixture';vs.CrashRecoveryPending=true;vs.DockBusy=true;vs.CanBoard=false;vs.LastRecovery='Crash'end;assert(ui:applyVehicle(vs));local os=ownerState(f.Phase~="Docked");if f.Cargo then local pp=Profile.New(7,500);pp.Generation=1;pp.PlotId='Plot01';assert(Rules.SecureSpecimen(pp,'PEBBLEFIN','Standard','GUPPY-01',1,'Perfect',550));os=Rules.View(pp,1000);os.Generation=1;os.PlotId='Plot01' end;if f.Recovery then local pp=Profile.New(7,500);pp.Generation=1;pp.PlotId='Plot01';pp.Coins=153;local exp='fixtureWorld:7:2:trip:1';assert(Rules.SecureSpecimen(pp,'PEBBLEFIN','Standard','GUPPY-01',1,'Perfect',550,nil,exp));assert(Rules.PrepareCrashCargo(pp,'Escrow_fixture',exp,551));os=Rules.View(pp,1000);os.Generation=1;os.PlotId='Plot01'end;assert(ui:applyProfile(os));if f.Phase=='Docked' then ui:setContext({NearHarbor=true,NearDock=true})end
  if f.Phase=='Flight' or f.Phase=='Capture' then assert(ui:applyCapture({SessionId='fixtureWorld:2:fixtureSub',ServerTime=1000,Phase=if f.Phase=='Capture' then 'AIM' else 'IDLE',Target=if f.Phase=='Capture' then target else nil,SelectedTarget=target,CanEnter=true,Creatures={target},PodCount=0,PodCapacity=3,SonarReadyAt=990,CaptureEnabled=f.Phase=='Capture',WindowActive=f.Phase=='Capture',CaptureDeadline=1006,WindowDuration=8,Control={Slots={{Slot=1,ItemId='Gear_7_1',WeaponId='BubbleRepeater',Name='Bubble Repeater',Phase='Ready',ReadyAt=990}}}}))end
  if f.Plot then ui:setViewedPlot({PlotId='Plot01',OwnerUserId=7,Generation=1,Occupied=true,Name='My aquarium'});ui:setContext({OwnPlot=true,NearRegister=true,NearBuild=true,NearForge=true,NearDock=true,NearTankId="TankStarterA"})end
  if f.Visit then ui:setViewedPlot({PlotId='Plot02',OwnerUserId=8,Generation=3,Occupied=true,Name='Coral Garden',Tanks={TankStarterA={RoomId='StarterHall',WaterType='Freshwater',SizeClass='Small',Specimen={SpeciesId='PEBBLEFIN',SizeClass='Standard',Featured=true,Count=1}}}})end
- if f.Panel=='Hangar' or f.Panel=='FrameEngineer' or f.Panel=='Utility' or f.Panel=='Gear' then local merchant=({Hangar='FrameDealer',FrameEngineer='FrameEngineer',Utility='UtilityDealer',Gear='GearDealer'})[f.Panel];ui:setContext({NearHarbor=true,NearMerchantId=merchant});talk(ui,merchant);if f.Frame then ui.Model.SelectedFrame=f.Frame;ui:refreshModal()end
+ if f.Panel=='Hangar' or f.Panel=='FrameEngineer' or f.Panel=='Utility' or f.Panel=='Gear' then local merchant=({Hangar='FrameDealer',FrameEngineer='FrameEngineer',Utility='UtilityDealer',Gear='GearDealer'})[f.Panel];ui:setContext({NearHarbor=true,NearMerchantId=merchant});talk(ui,merchant);if f.Frame then ui.Model.SelectedFrame=f.Frame;ui:refreshModal()end;if f.Tooltip then local body=ui.Wide or ui.Body;local info=body:FindFirstChild('AbilityInfo',true);assert(info,'actual tooltip affordance');info.Activated:Fire()end
  elseif f.Panel=='Build' or f.Panel=='Expansion' then ui:setContext({OwnPlot=true,NearMerchantId='AquariumContractor'});talk(ui,'AquariumContractor');if f.Expansion then ui.ExpansionRoom=f.Expansion;ui:open('Expansion')end
  elseif f.Panel then ui:open(f.Panel)end
+ if f.Panel=='Hangar' then
+  local frame=assert(ui.Wide or ui.Body);local vertical=ui.Wide~=nil;local landscape=ui.ModalLayout.CompactLandscape==true
+  if f.Mode=='Touch' and f.Size[1]>f.Size[2] then assert(vertical and landscape and ui.ModalLayout.Preview and ui.ModalLayout.Detail,'actual phone landscape dealer has model/sidebar/details')end
+  if f.Mode=='Touch' then assert(not frame:FindFirstChild('ZoomOut',true) and not frame:FindFirstChild('ZoomIn',true),'only mobile model zoom buttons removed')
+  else assert(frame:FindFirstChild('ZoomOut',true) and frame:FindFirstChild('ZoomIn',true),'desktop zoom retained')end
+  for _,d in ipairs({{'Overview','Sub'},{'Gear','Weapon1'},{'Modules','Supplies'},{'Ability','Ability'}})do
+   local button=assert(frame:FindFirstChild(d[1]..'Tab',true));local icon=assert(button:FindFirstChild('Icon_'..d[2],true));local label=assert(button:FindFirstChild('ButtonText'))
+   assert(icon.Size.X.Offset>= (if landscape then 26 elseif vertical then 44 else 36) and icon.Size.X.Offset==icon.Size.Y.Offset,'actual enlarged Garage '..d[1]..' icon')
+   assert(icon.AnchorPoint==Vector2.new(.5,0) and icon.Position.X.Scale==.5 and icon.Position.X.Offset==0,'actual Garage icon centered')
+   assert(icon.Position.Y.Offset+icon.Size.Y.Offset<=label.Position.Y.Offset and button.Size.Y.Offset>=44 and label.Font==Enum.Font.GothamBlack,'enlarged icon/label nonoverlap and bold accessible target')
+   if vertical then assert(button.Position.Y.Offset+button.Size.Y.Offset<=ui.ModalLayout.Rail.H,'actual compact rail stays inside allocation')end
+  end
+  local stats=frame:FindFirstChild('InstrumentStats',true)
+  if stats then for _,name in ipairs({'HULL','SHIELD','SPEED','DEPTH'})do
+   local seal=assert(stats:FindFirstChild('StatSeal_'..name));local label=nil;for _,child in ipairs(stats:GetChildren())do if child:IsA('TextLabel') and child.Text==(if name=='HULL' then 'HEALTH' else name) then label=child;break end end
+   assert(label and math.abs(seal.Position.Y.Offset+seal.Size.Y.Offset/2-label.Position.Y.Offset-label.Size.Y.Offset/2)<.001,'actual stat label aligned to icon center')
+   local track=assert(stats:FindFirstChild('StatTrack_'..name));assert(track.Position.Y.Offset>=label.Position.Y.Offset+label.Size.Y.Offset,'thick stat bar below aligned label')
+  end end
+  local trait=frame:FindFirstChild('SignatureAbility',true)
+  if trait then
+   local ability=assert(trait:FindFirstChild('SignatureName'));local waters=assert(trait:FindFirstChild('WaterCertification'));local tool=Config.Frames[ui.Model.SelectedFrame].Tool
+   assert(ability.Text:find(tool:gsub('(%l)(%u)','%1 %2'),1,true),'actual capture tool retained in signature, even narrow dealer')
+   assert(ability.Position.Y.Offset+ability.Size.Y.Offset<=waters.Position.Y.Offset and waters.Position.Y.Offset+waters.Size.Y.Offset<trait.Size.Y.Offset,'signature ability and water certification fully allocated')
+   local tip=trait:FindFirstChild('AbilityTooltip');if tip and tip.Visible then local effect=assert(tip:FindFirstChild('ActualAbilityEffect'));local timing=assert(tip:FindFirstChild('ActualAbilityTiming'));assert(effect.Position.Y.Offset+effect.Size.Y.Offset<=timing.Position.Y.Offset and timing.Position.Y.Offset+timing.Size.Y.Offset<tip.Size.Y.Offset,'actual effect and cooldown have separate full label heights')end
+  end
+  local price=frame:FindFirstChild('UnlockFrame',true)
+  if price then local coin=assert(price:FindFirstChild('Icon_Coin',true));local cost=nil;for _,child in ipairs(price:GetChildren())do if child:IsA('TextLabel') and child.Text:find(' Coins',1,true)then cost=child;break end end
+   assert(cost and math.abs(coin.Position.Y.Offset+coin.Size.Y.Offset/2-cost.Position.Y.Offset-cost.Size.Y.Offset/2)<=2 and cost.Position.X.Offset-(coin.Position.X.Offset+coin.Size.X.Offset)<=3,'actual price coin and bold value tightly aligned')
+   local need=assert(price:FindFirstChild('UnlockRequirements'));local action=assert(price:FindFirstChild('Action'));local detail=price.Parent
+   assert(need.TextWrapped and need.Position.Y.Offset+need.Size.Y.Offset<action.Position.Y.Offset and action.Size.Y.Offset>=44 and action.Position.Y.Offset+action.Size.Y.Offset<price.Size.Y.Offset,'all prerequisite text has its own room before the full touch CTA')
+   if landscape and (f.Frame=='TORTOISE-03' or f.Frame=='KRAKEN-04') then
+    assert(need.Text:find('Reef Wing',1,true) and need.Text:find('Event Required',1,true),'actual Tortoise late prerequisites preserved')
+    if f.Frame=='KRAKEN-04' then
+     assert(need.Text:find('Deep Grotto Survey',1,true) and need.Text:find('Rank II + Shield Capacitor',1,true) and need.Size.Y.Offset>=75,'actual Kraken all long requirements and extra lines')
+     local role=assert(frame:FindFirstChild('FrameRole',true));local ownership=assert(frame:FindFirstChild('FrameOwnership',true));assert(role.Text=='Deepwater specialist' and role.Size.Y.Offset>=48 and role.Position.Y.Offset+role.Size.Y.Offset<ownership.Position.Y.Offset,'long actual role fits before locked state')
+     local mission=nil;for _,node in ipairs(frame:GetDescendants())do if node.Name=='NoteDetail' and node.Text:find('Deep Grotto Survey',1,true)then mission=node;break end end
+     assert(mission and mission.Size.Y.Offset>=75 and mission.Position.Y.Offset+mission.Size.Y.Offset<mission.Parent.Size.Y.Offset,'full real Miremaw expedition prerequisites visible when scrolled')
+    else assert(need.Size.Y.Offset>=60,'actual Tortoise third line not clipped')end
+    assert(detail:IsA('ScrollingFrame') and detail.AutomaticCanvasSize==Enum.AutomaticSize.Y,'long detail can scroll to action without hiding lines')
+   end
+  end
+ elseif f.Panel=='Gear' then
+  local frame=assert(ui.Wide or ui.Body);local budget=assert(frame:FindFirstChild('EnergyBudget',true));local slot1=assert(budget:FindFirstChild('Slot_1'));local slot2=assert(budget:FindFirstChild('Slot_2'));local label=assert(slot1:FindFirstChild('ButtonText'))
+  assert(label.Text:find('Bubble Repeater',1,true) and label.Text:find('2E',1,true) and slot1.Size.Y.Offset>=44 and slot1.Position.Y.Offset+slot1.Size.Y.Offset<slot2.Position.Y.Offset,'actual compact gear slot name and energy in full-width accessible rows')
+  local sonic=assert(frame:FindFirstChild('Sonic Disruptor',true));local detail=assert(sonic:FindFirstChild('RowDetail'));local action=assert(sonic:FindFirstChild('Action'))
+  assert(detail.Text:find('First Dartfin/Bristleback discovery or Interceptor tier',1,true) and detail.Size.Y.Offset>=60 and detail.Position.Y.Offset+detail.Size.Y.Offset<action.Position.Y.Offset,'actual full gear unlock prerequisite above action')
+ elseif f.Phase=='Capture' and not f.Panel then
+  assert(not ui.Widgets.Objective.Visible and not ui.Widgets.Target.Visible and not ui.CaptureCountdown.Visible and not ui.CaptureTime.Object.Visible,'ordinary target identity and timer absent')
+  assert(ui.Widgets.Primary.Visible and not ui.Buttons.Primary.Text.Visible and ui.Buttons.Primary.Object.Size.X.Offset>=44,'valid contextual capture icon only')
+  if f.Mode=='Touch' and ui.Layout.Pods.W<180 then
+   assert(ui.PodText.Text=='0/3 · 0.0/18kg','compact cargo retains actual count and kg without clipping PODS word')
+   local big=table.clone(ui.Model.Capture);big.ServerTime+=.01;big.PodCount=10;big.PodCapacity=10;big.PodMassKg=52.5;big.PodMassCapacityKg=52.5;ui.Settings.HudScale=1.15;assert(ui:applyCapture(big),'authoritative maximum compact cargo')
+   assert(ui.PodText.Text=='10/10 · 52.5/52.5kg' and ui.PodText.TextSize>=10 and ui.PodText.TextSize<=12,'worst-case actual mass label fit with accessibility scale')
+   local restored=table.clone(big);restored.ServerTime+=.01;restored.PodCount=0;restored.PodCapacity=3;restored.PodMassKg=0;restored.PodMassCapacityKg=18;ui.Settings.HudScale=1;assert(ui:applyCapture(restored),'restore ordinary source preview')
+  end
+ end
  out[f.Name]={Size=f.Size,Tree=serialize(ui.Screen)};ui:destroy()
 end
 -- First-join source fixtures: use durable server progression mutations, then
@@ -110,12 +177,21 @@ local function tutorialProfile(stage)
  if stage>=9 then assert(Rules.ApplyOwner(p,'BuyModule',{FrameId='GUPPY-01',ModuleId='DriveFin'},982))end
  local dto=Rules.View(p,1000);dto.Generation=1;dto.PlotId='Plot01';return dto
 end
-local walkthrough={{'tutorial_01_board',1,'Keyboard','Docked',1366,768},{'tutorial_02_move',2,'Touch','Flight',844,390},{'tutorial_03_sonar',3,'Touch','Flight',390,844},{'tutorial_04_capture',4,'Gamepad','Flight',1280,720},{'tutorial_05_return',5,'Keyboard','Flight',1280,720},{'tutorial_06_exhibit',6,'Touch','Docked',390,844},{'tutorial_07_collect',7,'Gamepad','Docked',1280,720},{'tutorial_08_upgrade',8,'Keyboard','Docked',1366,768},{'tutorial_09_complete',9,'Keyboard','Docked',1280,720}}
+local walkthrough={{'tutorial_01_board',1,'Keyboard','Docked',1366,768},{'tutorial_02_move',2,'Touch','Flight',844,390},{'tutorial_03_sonar',3,'Touch','Flight',844,390},{'tutorial_04_capture',4,'Gamepad','Flight',1280,720},{'tutorial_04_aim_touch',4,'Touch','Capture',844,390},{'tutorial_04_aim_keyboard',4,'Keyboard','Capture',1280,720},{'tutorial_04_aim_gamepad',4,'Gamepad','Capture',1280,720},{'tutorial_05_return',5,'Keyboard','Flight',1280,720},{'tutorial_06_exhibit',6,'Touch','Docked',844,390},{'tutorial_07_collect',7,'Gamepad','Docked',1280,720},{'tutorial_08_upgrade',8,'Keyboard','Docked',1366,768},{'tutorial_09_complete',9,'Keyboard','Docked',1280,720}}
 for _,f in ipairs(walkthrough)do
  local name,stage,device,phase,w,h=table.unpack(f);fixtureSize=Vector2.new(w,h);world.CurrentCamera.ViewportSize=fixtureSize;mode=device;supportInput.TouchEnabled=mode=='Touch';supportInput.KeyboardEnabled=mode=='Keyboard';supportInput.GamepadEnabled=mode=='Gamepad';local route=nil
- local ui=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Settings={ReducedMotion=true},Actions={invoke=function()end,setInputEnabled=function()end,setHeldAxis=function()end,setContext=function()end,capture=function()end,aimDelta=function()end,owner=function()end,openMerchant=function()return true end,visit=function()return true end,guideStation=function()return true end,guideTutorial=function(kind,id,position,label)route={Kind=kind,Id=id,Text=label};return true end,clearTutorialGuide=function()route=nil end,getCreatureTemplate=function(id)if id=='PEBBLEFIN' then return fixtureModel(id)end end,getFrameTemplate=function(id)if id=='GUPPY-01' then return fixtureModel(id)end end}})
+ local ui=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true},Actions={invoke=function()end,setInputEnabled=function()end,setHeldAxis=function()end,setContext=function()end,capture=function()end,aimDelta=function()end,owner=function()end,openMerchant=function()return true end,visit=function()return true end,guideStation=function()return true end,guideTutorial=function(kind,id,position,label)route={Kind=kind,Id=id,Text=label};return true end,clearTutorialGuide=function()route=nil end,getCreatureTemplate=function(id)if id=='PEBBLEFIN' then return fixtureModel(id)end end,getFrameTemplate=function(id)if id=='GUPPY-01' then return fixtureModel(id)end end}})
  ui:setSession('fixtureWorld');ui:start();local state=flightState(phase);state.CanBoard=stage==1;ui:applyVehicle(state);local profile=tutorialProfile(stage);ui:applyProfile(profile)
  if phase=='Flight' then local chosen=stage==4;ui:applyCapture({SessionId='fixtureWorld:2:fixtureSub',ServerTime=1000,Phase='IDLE',SelectedTarget=chosen and target or nil,CanEnter=chosen,Creatures={target},PodCount=stage==5 and 1 or 0,PodCapacity=3,SonarReadyAt=990})end
+ if phase=='Capture' then
+  local actualTarget=table.clone(target);actualTarget.Position=Vector3.new(0,-18,-24)
+  local aim={SessionId='fixtureWorld:2:fixtureSub',ServerTime=1000,Phase='AIM',SelectedTarget=actualTarget,Target=actualTarget,Creatures={actualTarget},CaptureEnabled=false,WindowActive=true,CaptureDeadline=time+5,PodCount=0,PodCapacity=3}
+  assert(ui:applyCapture(aim),'actual first aim snapshot');assert(not ui.Widgets.Primary.Visible and not ui.Widgets.Target.Visible and not ui.CaptureCountdown.Visible and not ui.Widgets.Objective.Visible,'no ordinary prompt, target identity or deadline')
+  if device=='Touch' then
+   assert(ui.TutorialPointer.Visible and ui.TutorialOutlined==ui.Widgets.RightStick and ui.TutorialArrowText.Text=='LINE UP NET','one actual aim-stick guide')
+   ui.Buttons.AimToggle.Object.Activated:Fire();assert(ui.TouchSteer and ui.TutorialOutlined==ui.Widgets.AimToggle,'guide switches from steer to aim toggle');ui.Buttons.AimToggle.Object.Activated:Fire();assert(not ui.TouchSteer and ui.TutorialOutlined==ui.Widgets.RightStick,'returns to actual aim stick')
+  else assert(route and route.Kind=='Creature' and route.Id==actualTarget.Id and route.Text=='LINE UP NET' and not ui.TutorialPointer.Visible,'one actual current-target world cue')end
+ end
  if stage==6 or stage==7 then ui:setViewedPlot({PlotId='Plot01',OwnerUserId=7,Generation=1,Occupied=true});ui:setContext({OwnPlot=true,NearTankId='TankStarterA',NearRegister=stage==7});if stage==6 then ui:open('Animals')end end
  if stage==8 then local dealer=if profile.Tutorial.Target=='OwnAquariumContractor' or profile.Tutorial.Target=='OwnBuildTerminal' then 'AquariumContractor' elseif profile.Tutorial.Target=='FrameEngineer' then 'FrameEngineer' else 'UtilityDealer';if dealer=='AquariumContractor' then ui:setViewedPlot({PlotId='Plot01',OwnerUserId=7,Generation=1,Occupied=true});ui:setContext({OwnPlot=true})end;ui:_render();out.tutorial_08_merchant_approach={Size={w,h},Tree=serialize(ui.Screen),WorldGuide=route,Stage=profile.Tutorial.Id,Title='Find your upgrade specialist'};ui:setContext({OwnPlot=dealer=='AquariumContractor',NearMerchantId=dealer});talk(ui,dealer)end
  out[name]={Size={w,h},Tree=serialize(ui.Screen),WorldGuide=route,Stage=profile.Tutorial.Id,Title=profile.Tutorial.Title};ui:destroy()
@@ -125,7 +201,7 @@ end
 local routed={};local function log(kind,a,b)table.insert(routed,{Kind=kind,Action=a,Payload=b});return true end
 local function last(kind,action)local a=routed[#routed];assert(a and a.Kind==kind and a.Action==action,'Unexpected routed action '..tostring(a and a.Action));return a.Payload end
 local count=0;local function check(x,msg)count+=1;assert(x,msg)end
-local tested=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Settings={ReducedMotion=true},Actions={invoke=function(a,b)return log('vehicle',a,b)end,setInputEnabled=function(value)log('input','Enabled',value)end,setHeldAxis=function(a,b)return log('axis',a,b)end,setContext=function(a)return log('context',a)end,capture=function(a,b)return log('capture',a,b)end,aimDelta=function()end,owner=function(cmd)return log('owner',cmd.Action,cmd)end,openMerchant=function(id)return log('merchant',id,{})end,visit=function(id)return log('route','Visit',id)end,guideStation=function(k,id)return log('route',k,id)end,requestPlots=function()end}})
+local tested=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true},Actions={invoke=function(a,b)return log('vehicle',a,b)end,setInputEnabled=function(value)log('input','Enabled',value)end,setHeldAxis=function(a,b)return log('axis',a,b)end,setContext=function(a)return log('context',a)end,capture=function(a,b)return log('capture',a,b)end,aimDelta=function()end,owner=function(cmd)return log('owner',cmd.Action,cmd)end,openMerchant=function(id)return log('merchant',id,{})end,visit=function(id)return log('route','Visit',id)end,guideStation=function(k,id)return log('route',k,id)end,requestPlots=function()end}})
 tested:setSession('fixtureWorld');tested:start();local v=flightState('Docked');check(tested:applyVehicle(v),'vehicle admitted')
 local initial=Profile.New(7,500);initial.Generation=1;initial.PlotId='Plot01';local a=Rules.View(initial,1000);a.Generation=1;a.PlotId='Plot01';check(tested:applyProfile(a),'initial owner')
 tested.Buttons.Primary.Object.Activated:Fire();last('vehicle','Board');check(true,'actual Board button')
@@ -133,6 +209,13 @@ v=flightState('Flight');v.Revision=3;check(tested:applyVehicle(v),'flight state'
 local snap={SessionId='fixtureWorld:2:fixtureSub',ServerTime=1001,Phase='IDLE',Creatures={target},SelectedTarget=target,CanEnter=true,PodCount=0,PodCapacity=3,SonarReadyAt=990}
 check(tested:applyCapture(snap),'idle state');tested.Buttons.Primary.Object.Activated:Fire();check(last('capture','Enter').TargetId==target.Id,'selected target Enter exact')
 v=flightState('Capture');v.Revision=4;tested:applyVehicle(v);local cap=table.clone(snap);cap.ServerTime=1002;cap.Phase='AIM';cap.Target=target;cap.CaptureEnabled=true;tested:applyCapture(cap);tested.Buttons.Primary.Object.Activated:Fire();check(next(last('capture','Grab'))==nil,'Grab has no forbidden TargetId')
+check(tested.Widgets.Primary.Visible and not tested.Buttons.Primary.Text.Visible and not tested.Widgets.Target.Visible and not tested.CaptureCountdown.Visible and not tested.Widgets.Objective.Visible,'accepted grab uses valid icon, no fish identity or visible countdown')
+local expiredCap=table.clone(cap);expiredCap.ServerTime=1002.1;expiredCap.WindowActive=true;expiredCap.WindowDuration=6;expiredCap.CaptureDeadline=time-.01
+tested:applyCapture(expiredCap);check(not tested.Widgets.Primary.Visible and not tested.CaptureCountdown.Visible,'actual timed window expiry hides touch affordance without visible timer')
+local invalidCap=table.clone(cap);invalidCap.ServerTime=1002.2;invalidCap.CaptureEnabled=false;tested:applyCapture(invalidCap);check(not tested.Widgets.Primary.Visible,'invalid aim hides capture icon')
+local missedCap=table.clone(cap);missedCap.ServerTime=1002.3;missedCap.Phase='MISSED';missedCap.Reason='MissedVolume';tested:applyCapture(missedCap);check(tested.Notice and tested.Notice.Title=='Try again','ordinary miss feedback')
+local fledCap=table.clone(missedCap);fledCap.ServerTime=1002.4;fledCap.Reason='CaptureWindowExpired';time+=.2;tested:applyCapture(fledCap);check(tested.Notice.Title=='GOT AWAY' and not tested.Widgets.Primary.Visible,'actual same-phase expired deadline gives got-away once without timer')
+local noticeAt=tested.Notice.At;time+=.1;tested:applyCapture(fledCap);check(tested.Notice.At==noticeAt,'duplicate expiry notice does not replay')
 local hostile={Id='fishB',SpeciesId='BRISTLEBACK',CanCatchNow=false,Name='Bristleback',State='CRUISE',Guard=92,GuardMax=92,Stagger=0,StaggerThreshold=65,Rarity='Rare'}
 v=flightState('Flight');v.Revision=5;tested:applyVehicle(v);snap=table.clone(snap);snap.ServerTime=1003;snap.SelectedTarget=hostile;snap.Creatures={hostile};snap.Control={Slots={{Slot=1,ItemId='Gear_7_1',WeaponId='BubbleRepeater',Phase='Ready',ReadyAt=990}}};tested:applyCapture(snap);tested.Buttons.Primary.Object.Activated:Fire();local sent=last('capture','Control');check(sent.TargetId==hostile.Id and sent.Intent=='Tap' and sent.Slot==1,'control Tap exact')
 snap=table.clone(snap);snap.ServerTime=1004;snap.Control={Slots={{Slot=2,ItemId='Gear_7_2',WeaponId='ArcLance',Phase='Ready',ReadyAt=990}}};tested:applyCapture(snap);check(tested:selectControlSlot(2),'real slot2');local pointer={UserInputType=Enum.UserInputType.Touch};tested.Buttons.Primary.Object.InputBegan:Fire(pointer);check(last('capture','Control').Intent=='Hold','Arc contact begins');time+=.2;tested:_stepControl();check(last('capture','Control').Intent=='Hold','held Arc refresh');supportInput.InputEnded:Fire(pointer);check(last('capture','Control').Intent=='Release','Arc release');local n=#routed;tested.Buttons.Primary.Object.Activated:Fire();check(#routed==n,'release not accidental second action');time+=.4
@@ -147,11 +230,34 @@ tested:owner('ClaimDailyReward',{DayKey=own.DailyRewards.DayKey,TrackIndex=own.D
 -- Crash screen: authoritative zero HP suppresses all input and controls.
 local crashState=flightState('Crash');crashState.Revision=8;check(tested:applyVehicle(crashState),'server crash snapshot');check(tested.CrashLayer.Visible and not tested.Root.Visible,'only crash caption visible');check(not tested:open('More') and not tested:primaryAction(),'crash blocks menus/primary');check(not tested:applyCapture(snap),'late capture rejected');check(last('input','Enabled')==false,'actual control disabled')
 v=flightState('Docked');v.Revision=9;v.LastRecovery='Crash';v.CrashSequence=1;tested:applyVehicle(v);check(not tested.CrashLayer.Visible and tested.Root.Visible,'actual dock restored');check(last('input','Enabled')==true,'actual controls restored')
-tested:setViewedPlot(nil);tested:setContext({NearHarbor=true});check(not tested:open('Hangar'),'no direct docked garage');tested:setContext({NearHarbor=true,NearMerchantId='FrameDealer'});check(not tested:open('Hangar'),'near alone does not open garage');talk(tested,'FrameDealer',2);local arrow=tested.Wide and tested.Wide:FindFirstChild('NextFrame',true) or tested.Body and tested.Body:FindFirstChild('NextFrame',true);check(arrow~=nil,'real carousel next button');local selected=tested.Model.SelectedFrame;arrow.Activated:Fire();check(tested.Model.SelectedFrame~=selected,'actual carousel page switches');local content=tested.Wide or tested.Body;check(not content:FindFirstChild('EnergyBudget',true) and not content:FindFirstChild('LevelProgress',true),'frame dealer no gear or engineer actions');check(not tested:open('Utility'),'cross category modal denied');tested:setContext({NearHarbor=true});check(tested.Model.Panel==nil and not tested.ModalLayer.Visible,'walking away closes actual garage')
+tested:setViewedPlot(nil);tested:setContext({NearHarbor=true});check(not tested:open('Hangar'),'no direct docked garage');tested:setContext({NearHarbor=true,NearMerchantId='FrameDealer'});check(not tested:open('Hangar'),'near alone does not open garage');talk(tested,'FrameDealer',2);local arrow=tested.Wide and tested.Wide:FindFirstChild('NextFrame',true) or tested.Body and tested.Body:FindFirstChild('NextFrame',true);check(arrow~=nil,'real carousel next button');local selected=tested.Model.SelectedFrame;arrow.Activated:Fire();check(tested.Model.SelectedFrame~=selected,'actual carousel page switches');local content=tested.Wide or tested.Body;check(not content:FindFirstChild('EnergyBudget',true) and not content:FindFirstChild('LevelProgress',true),'frame dealer no gear or engineer actions')
+local priceCard=content:FindFirstChild('UnlockFrame',true);local actualPrice=false
+for _,node in ipairs(priceCard and priceCard:GetDescendants()or {})do if node:IsA('TextLabel') and node.Text==Model.exactCoins(Catalog.Frames[tested.Model.SelectedFrame].Price)..' Coins' then actualPrice=true end end
+check(actualPrice and priceCard:FindFirstChild('Icon_Coin',true)~=nil,'locked actual frame has explicit bold authoritative price and coin')
+check(tested.Close.Icon.ZIndex>tested.ModalHeader.ZIndex and tested.Close.Icon.AnchorPoint==Vector2.new(.5,.5) and tested.Close.Icon.Position.X.Scale==.5 and tested.Close.Icon.Position.Y.Scale==.5,'close pictogram centered above visible header')
+for _,key in ipairs({'PreviousFrame','NextFrame'})do local b=content:FindFirstChild(key,true);local chevron=b:FindFirstChild('CenteredChevron');check(chevron and chevron.Position.X.Scale==.5 and chevron.Position.Y.Scale==.5 and chevron.AnchorPoint==Vector2.new(.5,.5) and b.Size.X.Offset>=44,'actual carousel chevrons centered in accessible target')end
+local previous=content:FindFirstChild('PreviousFrame',true);previous.Activated:Fire();check(tested.Model.SelectedFrame==selected,'actual previous arrow restores owned model');content=tested.Wide or tested.Body
+-- The tooltip is a local readable catalog detail, not an equip/purchase
+-- or use-ability command. Hover, focus, tap and explicit dismiss all work.
+local abilityCard=content:FindFirstChild('SignatureAbility',true);local info=abilityCard:FindFirstChild('AbilityInfo',true);local tip=abilityCard:FindFirstChild('AbilityTooltip',true)
+check(info and tip and not tip.Visible and info.Size.X.Offset>=44 and info.Size.Y.Offset>=44,'ability info default hidden, tap target actual')
+local actionCount=#routed;tested.Input='Keyboard';abilityCard.MouseEnter:Fire();local effect=tip:FindFirstChild('ActualAbilityEffect');local timing=tip:FindFirstChild('ActualAbilityTiming')
+check(tip.Visible and effect.Text:find('Steadier') and timing.Text:find('3s active') and timing.Text:find('25s cooldown') and #routed==actionCount,'actual hover renders source-confirmed ability effect and timing only')
+abilityCard.MouseLeave:Fire();check(not tip.Visible,'ability hover exit hides')
+info.SelectionGained:Fire();check(tip.Visible,'keyboard/gamepad focus shows actual tooltip')
+supportInput.InputBegan:Fire({KeyCode=Enum.KeyCode.Escape,UserInputType=Enum.UserInputType.Keyboard},false);check(not tip.Visible and tested.Model.Panel=='Hangar','Escape dismisses tooltip without leaving actual showroom')
+tested.Input='Touch';info.Activated:Fire();check(tip.Visible and #routed==actionCount,'actual tap pins read-only info');info.Activated:Fire();check(not tip.Visible,'repeat touch tap dismisses info');tested.Input='Keyboard'
+local gearTab=content:FindFirstChild('GearTab',true);check(gearTab and gearTab.Selectable,'actual showroom category tab reachable');gearTab.Activated:Fire();content=tested.Wide or tested.Body
+check(tested.ShowroomTab=='Gear' and tested.Model.Panel=='Hangar' and content:FindFirstChild('LoadoutEnergy',true) and not content:FindFirstChild('EnergyBudget',true),'dealer tab views actual equipped gear read-only')
+check(not tested.Model:canOwnerAction('EquipWeapon',{}) and not tested.Model:canOwnerAction('BuyModule',{}),'showroom tabs cannot bypass specialist lease')
+local moduleTab=content:FindFirstChild('ModulesTab',true);moduleTab.Activated:Fire();check(tested.ShowroomTab=='Modules' and tested.Model.Panel=='Hangar','module inspection stays same dealer')
+content=tested.Wide or tested.Body;content:FindFirstChild('AbilityTab',true).Activated:Fire();content=tested.Wide or tested.Body;check(content:FindFirstChild('ActualSignatureAbility',true)~=nil,'actual selected signature ability card')
+content:FindFirstChild('OverviewTab',true).Activated:Fire();check(tested.ShowroomTab=='Overview','overview returns to actual stat and purchase controls')
+check(not tested:open('Utility'),'cross category modal denied');tested:setContext({NearHarbor=true});check(tested.Model.Panel==nil and not tested.ModalLayer.Visible,'walking away closes actual garage')
 tested:setContext({NearHarbor=true,NearMerchantId='UtilityDealer'});talk(tested,'UtilityDealer',3);check(tested.Model:canOwnerAction('BuyModule',{}) and not tested.Model:canOwnerAction('BuyWeapon',{}),'only module category mutation');tested:applyMerchantState({WorldSessionId='fixtureWorld',OwnerUserId=7,Generation=1,PlotId='Plot01',Revision=4,Accepted=false,Reason='LeaseExpired'});check(tested.Model.Panel==nil and not tested.Model:canOwnerAction('BuyModule',{}),'lease revoke closes actual module panel');check(not tested:applyMerchantState(merchantState('UtilityDealer',3)),'old duplicate merchant cannot reopen');tested:open(nil)
 v=flightState('Flight');v.Revision=10;tested:applyVehicle(v);tested.Buttons.Index.Object.Activated:Fire();check(tested.Model.Panel=='Inventory','actual CARGO button opens sealed inventory');check(not tested.Model:canOwnerAction('Sell',{}),'inventory read-only mid-dive');tested:open(nil)
 -- Canonical cargo escrow fixture, matching actual current carrier.
-local recovery=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Settings={ReducedMotion=true},Actions={invoke=function(a,b)return log('vehicle',a,b)end,setInputEnabled=function(value)log('input','Enabled',value)end,setContext=function(a)return log('context',a)end,owner=function(d)return log('owner',d.Action,d)end}})
+local recovery=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true},Actions={invoke=function(a,b)return log('vehicle',a,b)end,setInputEnabled=function(value)log('input','Enabled',value)end,setContext=function(a)return log('context',a)end,owner=function(d)return log('owner',d.Action,d)end}})
 recovery:setSession('fixtureWorld');recovery:start();local rp=Profile.New(7,500);rp.Coins=153;local exp='fixtureWorld:7:2:trip:1';check(Rules.SecureSpecimen(rp,'PEBBLEFIN','Standard','GUPPY-01',1,'Perfect',550,nil,exp),'actual recovery fish');check(Rules.PrepareCrashCargo(rp,'Escrow_widget',exp,551),'actual durable escrow');local rs=Rules.View(rp,1000);rs.Generation=1;rs.PlotId='Plot01';local rv=flightState('Docked');rv.DockBusy=true;rv.CrashRecoveryId='Escrow_widget';rv.CrashRecoveryPending=true;rv.LastRecovery='Crash';recovery:applyVehicle(rv);recovery:applyProfile(rs)
 check(recovery.RecoveryPanel.Visible and recovery.RecoverButton.Enabled and recovery.LeaveButton.Enabled,'two actual explicit choices')
 check(string.find(recovery.RecoverButton.Text.Text,'16 COINS')~=nil,'actual authoritative fee')
@@ -184,7 +290,7 @@ for _,committed in ipairs({true,false})do
   local seed=service:GetOwnerState(7);local sale=service:ApplyOwner(7,{Generation=ad.Generation,Sequence=seed.NextSequence,RequestId='merchant-sale-'..j,Action='Sell',Payload={SpecimenId=fish.SpecimenId,Confirm=true}});check(sale.Ok,'actual earnings sale')
  end
  local before=service:GetOwnerState(7);local cost=Catalog.Utility.DriveFin.GradePrices[1];check(before.Coins>=cost,'actual earned module funds');local sent={}
- local delayed=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Settings={ReducedMotion=true},Actions={setInputEnabled=function()end,setContext=function()end,owner=function(cmd)table.insert(sent,cmd)end,openMerchant=function(id)return id=='UtilityDealer'end}})
+ local delayed=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true},Actions={setInputEnabled=function()end,setContext=function()end,owner=function(cmd)table.insert(sent,cmd)end,openMerchant=function(id)return id=='UtilityDealer'end}})
  delayed:setSession('fixtureWorld');delayed:start();delayed:applyVehicle(flightState('Docked'));delayed:applyProfile(before);near='UtilityDealer';delayed:setContext({NearHarbor=true,NearMerchantId=near});check(delayed:requestMerchant(near),'explicit module dealer talk');check(leases:Open(7,ad.Generation,near,ctx(ad)),'actual accepted server merchant lease');local m=leases:Snapshot(7,ad.Generation,ctx(ad));m.WorldSessionId='fixtureWorld';m.OwnerUserId=7;m.Accepted=true;check(delayed:applyMerchantState(m) and delayed.Model.Panel=='Utility','accepted module panel')
  check(delayed:owner('BuyModule',{FrameId='GUPPY-01',ModuleId='DriveFin'}),'actual merchant mutation request');local original=sent[#sent];check(original.Sequence==before.NextSequence and delayed.Model.Pending==original,'immutable pending original')
  if committed then local ack=service:ApplyOwner(7,original);check(ack.Ok and ack.Result.CoinsSpent==cost and service:GetOwnerState(7).Coins==before.Coins-cost,'actual durable purchase committed; ack dropped')end
@@ -201,7 +307,7 @@ end
 -- Touch reach is real reticle depth only in AIM, and switches back to
 -- movement while STEER is selected. Focus release invalidates held reach.
 mode='Touch';supportInput.TouchEnabled=true;supportInput.KeyboardEnabled=false;supportInput.GamepadEnabled=false
-local axes,aims={},{};local tr=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Settings={ReducedMotion=true},Actions={setInputEnabled=function()end,setContext=function()end,setHeldAxis=function(a,v,src)table.insert(axes,{Axis=a,Value=v,Source=src})end,aimDelta=function(x,y,z)table.insert(aims,z)end,capture=function()end}})
+local axes,aims={},{};local tr=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true},Actions={setInputEnabled=function()end,setContext=function()end,setHeldAxis=function(a,v,src)table.insert(axes,{Axis=a,Value=v,Source=src})end,aimDelta=function(x,y,z)table.insert(aims,z)end,capture=function()end}})
 tr:setSession('fixtureWorld');tr:start();local cv=flightState('Capture');tr:applyVehicle(cv);local captureAim=table.clone(cap);captureAim.ServerTime=1010;captureAim.Phase='AIM';tr:applyCapture(captureAim)
 check(tr.Buttons.Rise.Text.Text=='FAR' and tr.Buttons.Dive.Text.Text=='NEAR','AIM depth button labels')
 local finger={UserInputType=Enum.UserInputType.Touch};local axisN=#axes;tr.Buttons.Rise.Object.InputBegan:Fire(finger);services.RunService.RenderStepped:Fire(.05);check(#axes==axisN and #aims>0 and aims[#aims]>0,'FAR updates aim depth, not vehicle heave')
@@ -218,12 +324,13 @@ for i=1,Catalog.SpecimenCap do local id='Specimen_7_'..i;big.Specimens[id]={Id=i
 big.FishIndex.PEBBLEFIN={FirstAt=500,BestSize='Standard',Count=Catalog.SpecimenCap}
 local bigState=Rules.View(big,1000);bigState.Generation=1;bigState.PlotId='Plot01'
 local function countViews(body)local n=0;for _,d in ipairs(body:GetDescendants())do if d:IsA('ViewportFrame') then n+=1 end end;return n end
+local function countSpecimenRows(body)local n=0;for _,d in ipairs(body:GetDescendants())do if d.Name=='Details' and d:IsA('GuiButton') and d.Parent.Name:match('^Specimen_') then n+=1 end end;return n end
 for _,device in ipairs({'Keyboard','Touch','Gamepad'})do
  mode=device;supportInput.TouchEnabled=mode=='Touch';supportInput.KeyboardEnabled=mode=='Keyboard';supportInput.GamepadEnabled=mode=='Gamepad';fixtureSize=if device=='Touch' then Vector2.new(390,844)else Vector2.new(1366,768);world.CurrentCamera.ViewportSize=fixtureSize
- local pager=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Settings={ReducedMotion=true},Actions={setInputEnabled=function()end,setContext=function()end,getCreatureTemplate=function(id)return fixtureModel(id)end,owner=function(cmd)return log('owner',cmd.Action,cmd)end}})
+ local pager=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true},Actions={setInputEnabled=function()end,setContext=function()end,getCreatureTemplate=function(id)return fixtureModel(id)end,owner=function(cmd)return log('owner',cmd.Action,cmd)end}})
  pager:setSession('fixtureWorld');pager:start();pager:applyVehicle(flightState('Docked'));pager:applyProfile(bigState);pager:setViewedPlot({PlotId='Plot01',OwnerUserId=7,Generation=1,Occupied=true});pager:setContext({OwnPlot=true,NearHarbor=true});pager:open('Animals')
- check(countViews(pager.Body)==12 and pager.AnimalPage==1,'native bounded preview page '..device)
- local nextPage=pager.Body:FindFirstChild('NextPage',true);check(nextPage and nextPage.Selectable,'next page accessible '..device);nextPage.Activated:Fire();check(pager.AnimalPage==2 and countViews(pager.Body)==12,'actual next page bounded '..device)
+ check(countSpecimenRows(pager.Body)==12 and countViews(pager.Body)==0 and pager.AnimalPage==1,'native bounded preview page '..device)
+ local nextPage=pager.Body:FindFirstChild('NextPage',true);check(nextPage and nextPage.Selectable,'next page accessible '..device);nextPage.Activated:Fire();check(pager.AnimalPage==2 and countSpecimenRows(pager.Body)==12 and countViews(pager.Body)==0,'actual next page bounded '..device)
  if device=='Gamepad' then
   local details={};for _,d in ipairs(pager.Body:GetDescendants())do if d.Name=='Details' and d:IsA('GuiButton') then table.insert(details,d)end end
   check(#details==12,'repeated semantic control names actual');local original=details[2];local itemName=original.Parent.Name;gui.SelectedObject=original;pager:refreshModal()
@@ -231,14 +338,14 @@ for _,device in ipairs({'Keyboard','Touch','Gamepad'})do
   pager.AnimalFilter='Pod';pager.Model.SelectedSpecimen=nil;pager.AnimalPage=1;pager:refreshModal();check(gui.SelectedObject==pager.Close.Object,'missing exact focused record falls back safe Close')
   pager.AnimalFilter='All';pager:refreshModal()
  end
- local prev=pager.Body:FindFirstChild('PreviousPage',true);if pager.AnimalPage>1 then prev.Activated:Fire();check(pager.AnimalPage==1 and countViews(pager.Body)==12,'actual previous page bounded '..device)end
- pager.AnimalPage=84;pager.Model.SelectedSpecimen=nil;pager:refreshModal();check(countViews(pager.Body)==4,'last real page accessible '..device);check(not pager.Body:FindFirstChild('NextPage',true).Selectable,'last page disabled '..device);pager:destroy()
+ local prev=pager.Body:FindFirstChild('PreviousPage',true);if pager.AnimalPage>1 then prev.Activated:Fire();check(pager.AnimalPage==1 and countSpecimenRows(pager.Body)==12 and countViews(pager.Body)==0,'actual previous page bounded '..device)end
+ pager.AnimalPage=84;pager.Model.SelectedSpecimen=nil;pager:refreshModal();check(countSpecimenRows(pager.Body)==4 and countViews(pager.Body)==0,'last real page accessible '..device);check(not pager.Body:FindFirstChild('NextPage',true).Selectable,'last page disabled '..device);pager:destroy()
 end
 -- Real UI audio callback wiring. The local UI may only emit explicit
 -- panel/select cues; durable success/error/capture remains WorldAudio.
 mode='Keyboard';supportInput.TouchEnabled=false;supportInput.KeyboardEnabled=true;supportInput.GamepadEnabled=false
 local cues,requests,merchantRequests={},{},{}
-local soundUI=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Settings={ReducedMotion=true},Actions={setInputEnabled=function()end,setContext=function()end,uiCue=function(key,gain)table.insert(cues,{Key=key,Gain=gain});return true end,owner=function(d)table.insert(requests,d)end,openMerchant=function(id)table.insert(merchantRequests,id);return true end,requestPlots=function()end,getFrameTemplate=function(id)return fixtureModel(id)end}})
+local soundUI=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true},Actions={setInputEnabled=function()end,setContext=function()end,uiCue=function(key,gain)table.insert(cues,{Key=key,Gain=gain});return true end,owner=function(d)table.insert(requests,d)end,openMerchant=function(id)table.insert(merchantRequests,id);return true end,requestPlots=function()end,getFrameTemplate=function(id)return fixtureModel(id)end}})
 soundUI:setSession('fixtureWorld');soundUI:start();soundUI:applyVehicle(flightState('Docked'));soundUI:applyProfile(ownerState(false));soundUI:setContext({NearHarbor=true})
 check(#cues==0,'no UI audio during boot/snapshot/context')
 soundUI.Buttons.More.Object.Activated:Fire();check(#cues==1 and cues[1].Key=='UI.PanelOpen' and cues[1].Gain<1,'explicit More open once')
@@ -255,7 +362,7 @@ soundUI:destroy()
 -- Accepted reward presentation: use actual durable rules result, not a fake
 -- animation-only sample. The GUI's one notice/wallet lane stays in place.
 mode='Keyboard';supportInput.TouchEnabled=false;supportInput.KeyboardEnabled=true;supportInput.GamepadEnabled=false;fixtureSize=Vector2.new(1366,768);world.CurrentCamera.ViewportSize=fixtureSize
-local rewardRequests={};local rewardUI=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Settings={ReducedMotion=true},Actions={setInputEnabled=function()end,setContext=function()end,owner=function(d)table.insert(rewardRequests,d)end,capture=function()end}})
+local rewardRequests={};local rewardUI=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true},Actions={setInputEnabled=function()end,setContext=function()end,owner=function(d)table.insert(rewardRequests,d)end,capture=function()end}})
 rewardUI:setSession('fixtureWorld');rewardUI:start();rewardUI:applyVehicle(flightState('Docked'))
 local banked=Profile.New(7,500);banked.Generation=1;banked.PlotId='Plot01';banked.Preferences.ReducedMotion=true
 local ok,fish=Rules.SecureSpecimen(banked,'PEBBLEFIN','Standard','GUPPY-01',1,'Perfect',525);check(ok,'real specimen secured');check(Rules.Unload(banked,530),'real specimen unloaded');check(Rules.ApplyOwner(banked,'Exhibit',{SpecimenId=fish.SpecimenId,TankId='TankStarterA'},535),'actual exhibit')
@@ -264,7 +371,7 @@ check(rewardUI:owner('CollectIncome',{}),'actual collect command');check(rewardU
 local receipt=rewardRequests[1];local yes,r=Rules.ApplyOwner(banked,'CollectIncome',{},1500);check(yes and r.CoinsAwarded>0,'actual positive treasury receipt');local after=Rules.View(banked,1500);after.Generation=1;after.PlotId='Plot01'
 check(rewardUI:applyOwnerReceipt({Ok=true,RequestId=receipt.RequestId,Sequence=receipt.Sequence,Generation=1,Result=r,State=after}),'real ack accepted');check(rewardUI.Notice.Icon=='Coin' and rewardUI.WalletReward.Amount==r.CoinsAwarded,'semantic coin feedback exact earned amount');check(rewardUI.NoticeSeal.Object.Visible and rewardUI.WalletRate.Text=='+'..Model.coins(r.CoinsAwarded),'wallet award uses existing line');check(rewardUI.WalletMotion==nil,'reduced motion disables interpolation');check(not rewardUI:applyOwnerReceipt({Ok=true,RequestId=receipt.RequestId,Sequence=receipt.Sequence,Generation=1,Result=r,State=after}),'duplicate accepted receipt ignored');out.reward_coin_confirmed={Size={1366,768},Tree=serialize(rewardUI.Screen)}
 time+=2;rewardUI:_visualStep();check(rewardUI.WalletReward==nil and rewardUI.WalletRate.Text~='+'..Model.coins(r.CoinsAwarded),'award expires restores income line');time+=3;rewardUI:_render();check(not rewardUI.NoticeSeal.Object.Visible,'expired reward seal hidden')
-local vs=flightState('Flight');vs.Revision=3;rewardUI:applyVehicle(vs);vs=table.clone(vs);vs.Revision=4;vs.Shield=20;rewardUI:applyVehicle(vs);check(rewardUI.DamageKind=='Shield' and rewardUI.HullLabel.Text=='HULL','shield-only hit never falsely labels hull damage');rewardUI:_visualStep();check(rewardUI.ShieldRim.Color==localRequire('OverhaulUITheme').Colors.Cyan,'shield active rim')
+local vs=flightState('Flight');vs.Revision=3;rewardUI:applyVehicle(vs);vs=table.clone(vs);vs.Revision=4;vs.Shield=20;rewardUI:applyVehicle(vs);check(rewardUI.DamageKind=='Shield' and rewardUI.HullLabel.Text=='HEALTH','shield-only hit never falsely labels hull damage');rewardUI:_visualStep();check(rewardUI.ShieldRim.Color==localRequire('OverhaulUITheme').Colors.Cyan,'shield active rim')
 vs=table.clone(vs);vs.Revision=5;vs.Hull=20;rewardUI:applyVehicle(vs);rewardUI:_visualStep();check(rewardUI.HullLabel.Text=='LOW' and rewardUI.DamageKind=='Hull','low hull clear textual danger');check(rewardUI.HullRim.Color==localRequire('OverhaulUITheme').Colors.Coral,'hull warning red actual');out.reward_hull_damage={Size={1366,768},Tree=serialize(rewardUI.Screen)}
 time+=2;rewardUI:_visualStep();check(rewardUI.DamageKind==nil,'bounded damage effect resets')
 -- New discovery from actual SecureSpecimen receipt, existing capture protocol.
@@ -284,7 +391,7 @@ local function requireService(path)
 end
 local Service=requireService('SubmarineSessionService')
 time=1800000000;fixtureSize=Vector2.new(1366,768);world.CurrentCamera.ViewportSize=fixtureSize
-local impactUI=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Settings={},Actions={setInputEnabled=function()end,setContext=function()end,capture=function()end}})
+local impactUI=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={},Actions={setInputEnabled=function()end,setContext=function()end,capture=function()end}})
 player:SetAttribute('TT_ReducedMotion',false);player:SetAttribute('TT_SubReducedShake',false)
 impactUI:setSession('impact-fixture');impactUI:start()
 local seen={};local service=Service.new({
@@ -314,6 +421,7 @@ for _,edge in ipairs(impactUI.ImpactEdges)do local g=edge:FindFirstChildOfClass(
 previewImpact('impact_normal')
 local v=beginHit(math.min(10,flight.Shield*.4))
 check(v.Hull==flight.Hull and v.Shield<flight.Shield and impactUI.Impact.Kind=='Shield','actual shield absorbs hit, cyan not red')
+check(math.abs(impactUI.Hull.Fill.Size.X.Scale-v.Hull/v.HullMax)<1e-6 and math.abs(impactUI.Shield.Fill.Size.X.Scale-v.Shield/v.ShieldMax)<1e-6,'thick layered health/shield fill exact actual ratios');check(impactUI.Hull.Object:FindFirstChild('MetalBezel') and impactUI.Shield.Object:FindFirstChild('MetalBezel'),'separate bounded angular meter tracks')
 advance(.065);local cyan=impactUI.ImpactEdges[1].BackgroundColor3;local level=1-impactUI.ImpactEdges[1].BackgroundTransparency
 check(cyan.B>cyan.R and level>.08 and level<.18,'cyan limited peak opacity');previewImpact('impact_shield')
 local stamp=impactUI.Impact.At
@@ -325,6 +433,7 @@ v=beginHit(v.Shield+12,'Creature:Sweep')
 check(impactUI.Impact.Kind=='Hull' and v.Hull<flight.Hull and v.Shield==0 and math.abs(1-impactUI.ImpactEdges[1].BackgroundTransparency-previousLevel)<.00001,'actual hull loss renews fade continuously')
 advance(.065);local red=impactUI.ImpactEdges[1].BackgroundColor3
 check(red.R>red.B and red.R>red.G and 1-impactUI.ImpactEdges[1].BackgroundTransparency>.14,'actual hull impact red')
+check(math.abs(impactUI.Hull.Fill.Size.X.Scale-v.Hull/v.HullMax)<1e-6 and impactUI.Shield.Fill.Size.X.Scale==0,'actual hull damage fill and shield zero')
 previewImpact('impact_hull')
 advance(.13);previousLevel=1-impactUI.ImpactEdges[1].BackgroundTransparency;stamp=impactUI.Impact.At
 v=beginHit(8,'Creature:Dash');check(impactUI.Impact.At>stamp and math.abs(1-impactUI.ImpactEdges[1].BackgroundTransparency-previousLevel)<.00001,'repeated actual hits refresh without dark-red flicker')
@@ -333,7 +442,7 @@ advance(.28);check(not impactUI.ImpactScreen.Enabled and impactUI.Impact==nil,'b
 -- Real capture context also shows damage, including the reduced-flash setting.
 check(service:SetCaptureMode(7,v.Generation,true),'actual capture phase')
 check(not impactUI.ImpactScreen.Enabled,'capture epoch change alone no hit')
-fixtureSize=Vector2.new(390,844);world.CurrentCamera.ViewportSize=fixtureSize;mode='Touch';supportInput.TouchEnabled=true;supportInput.KeyboardEnabled=false;impactUI.Input='Touch';impactUI:_layout();impactUI:_render()
+fixtureSize=Vector2.new(844,390);world.CurrentCamera.ViewportSize=fixtureSize;mode='Touch';supportInput.TouchEnabled=true;supportInput.KeyboardEnabled=false;impactUI.Input='Touch';impactUI:_layout();impactUI:_render()
 player:SetAttribute('TT_SubReducedShake',true);v=beginHit(5,'Creature:Dash');advance(.065)
 check(impactUI.Impact.Kind=='Hull' and 1-impactUI.ImpactEdges[1].BackgroundTransparency<=.050001,'reduced shake caps screen-edge opacity');previewImpact('impact_reduced')
 player:SetAttribute('TT_SubReducedShake',false);advance(.7)
@@ -361,6 +470,69 @@ local epoch=table.clone(changed);epoch.Revision+=1;epoch.InputEpoch+=1;epoch.Hul
 check(impactUI:applyVehicle(epoch) and not impactUI.ImpactScreen.Enabled,'new ordinary input epoch no false hit')
 impactUI:setSession('other-impact-world');check(not impactUI.ImpactScreen.Enabled,'session change clears edge only')
 local destroyed=impactUI.ImpactScreen;impactUI:destroy();service:Destroy();check(destroyed.Parent==nil and not page:FindFirstChild('TempestTideV12Impact'),'impact layer actually destroyed')
+-- Real native-shaped UI map/joystick adapter. Exact accepted state and
+-- actual local route contract, no unvalidated DTO or simulated remote grant.
+time=1800000200;mode='Keyboard';supportInput.TouchEnabled=false;supportInput.KeyboardEnabled=true;supportInput.GamepadEnabled=false;fixtureSize=Vector2.new(1366,768);world.CurrentCamera.ViewportSize=fixtureSize
+local mapUI;local route=nil;local mapEvents={};local navAvailable=true;local axisEvents={}
+mapUI=Controller.new({Player=player,World=world,WorldConfig=WorldConfig,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true},Actions={
+ setInputEnabled=function(enabled)table.insert(mapEvents,{InputEnabled=enabled})end,setContext=function(ctx)table.insert(mapEvents,{Context=ctx})end,
+ setHeldAxis=function(axis,value,source)table.insert(axisEvents,{Axis=axis,Value=value,Source=source})end,
+ getNavigationState=function()
+  if not navAvailable then return nil end
+  local v=mapUI.Model.Vehicle;local m=Navigation.NavigationState(v,route and Navigation.Resolve(route,v)or nil)
+  if m then m.Now=time;m.OwnPlotId='Plot01'end;return m
+ end,
+ setWaypoint=function(p,n)local v=mapUI.Model.Vehicle;local r,why=Navigation.New(v,p,n);if not r then return false,why end;route=r;table.insert(mapEvents,{Waypoint=p});return true end,
+ clearWaypoint=function()route=nil;table.insert(mapEvents,{Clear=true});return true end
+}})
+mapUI:setSession('fixtureWorld');mapUI:start();local mv=flightState('Flight');mv.ExpeditionId='actual-map-trip';mv.Position=Vector3.new(270,-18,80);mv.DockPosition=Vector3.new(185,-10,-48);mv.Pose=CFrame.lookAt(mv.Position,mv.Position+Vector3.new(1,0,0))
+mapUI:applyVehicle(mv);mapUI:applyProfile(ownerState(false))
+check(mapUI.Buttons.Map.Object.Visible and not mapUI:isMapOpen() and mapUI.MapMiniView==nil,'map control exists but hidden by default, no chart allocation')
+mapUI.Buttons.Map.Object.Activated:Fire();check(mapUI.MapMiniOpen==true and mapUI.MapMiniView and mapUI.MapMiniView.Visible and mapUI.Model.Panel==nil,'actual map icon toggles nonmodal minimap')
+out.map_mini={Size={1366,768},Tree=serialize(mapUI.Screen)}
+local mini=mapUI.MapMiniView;mini.Hit.Activated:Fire();check(mapUI.Model.Panel=='Map' and mapUI.MapChart and not mini.Visible,'actual minimap click opens one full chart')
+local chart=mapUI.MapChart;local rulesMap=localRequire('OverhaulUIMapRules');local u,v=rulesMap.Project(chart.Bounds,Vector3.new(350,-15,140))
+-- Real View cursor/selection callback uses canonical world transform and
+-- validates open water; native pointer location path covered by module tests.
+check(chart:SelectUV(u,v) and route~=nil and mapEvents[#mapEvents].Waypoint~=nil,'valid chart selection routes exact local waypoint')
+mapUI:_render();mapUI:refreshModal();check(mapUI.MapChart==chart,'position/profile redraw preserves actual map instance and cursor')
+out.map_full={Size={1366,768},Tree=serialize(mapUI.Screen)}
+check(not chart:SelectUV(0,0) and route~=nil,'invalid unmapped position does not clear existing waypoint')
+supportInput.InputBegan:Fire({KeyCode=Enum.KeyCode.Delete,UserInputType=Enum.UserInputType.Keyboard},false);check(route==nil,'actual keyboard Delete clears selected local waypoint')
+check(chart:SelectUV(u,v) and route~=nil,'actual waypoint explicitly reselected after keyboard clear')
+mapUI:toggleMap();check(mapUI.Model.Panel==nil and not mapUI:isMapOpen() and route~=nil,'M closes chart, local waypoint retained')
+-- Reopen chart then revoke actual central navigation state. Stale model
+-- snapshot cannot retain blank map or control-masked modal.
+mapUI:open('Map',true);check(mapUI.MapChart~=nil,'direct chart through explicit menu')
+navAvailable=false;mapUI:_render();check(not mapUI:isMapOpen() and mapUI.MapChart==nil and not mapUI.ModalLayer.Visible,'lost accepted navigation closes old chart')
+check(not mapUI:toggleMap(),'no stale local map open');navAvailable=true
+-- No miniature space on a compact landscape; accessible More chart route
+-- remains real, not clipped or blocked/smuggled via purchase.
+mode='Touch';supportInput.TouchEnabled=true;supportInput.KeyboardEnabled=false;fixtureSize=Vector2.new(640,360);world.CurrentCamera.ViewportSize=fixtureSize;mapUI.Input='Touch';mapUI:_layout();mapUI:_render()
+check(not mapUI.Layout.MapMini,'no mini lane in short touch landscape')
+mapUI.Buttons.More.Object.Activated:Fire();local menuMap=mapUI.Body:FindFirstChild('Map',true);check(menuMap and menuMap.Selectable,'touch More has actual chart route')
+menuMap.Activated:Fire();check(mapUI.Model.Panel=='Map' and mapUI.MapChart~=nil,'actual compact More chart opens');mapUI.MapChart:ClearWaypoint();check(route==nil,'local clear removes waypoint');out.map_landscape={Size={640,360},Tree=serialize(mapUI.Screen)}
+mapUI:open(nil,true)
+-- Native InputObject Position equals GuiObject.AbsolutePosition coordinate
+-- space; a nonzero CoreGui inset must not bias centered thumb input.
+local joystick=mapUI.Joysticks.LeftStick;local center=joystick.Object.AbsolutePosition+joystick.Object.AbsoluteSize*.5
+local touch={UserInputType=Enum.UserInputType.Touch,Position=Vector3.new(center.X,center.Y,0)}
+joystick.Object.InputBegan:Fire(touch)
+check(#axisEvents>=2 and axisEvents[#axisEvents-1].Value==0 and axisEvents[#axisEvents].Value==0,'touch exactly centered remains neutral with nonzero native inset')
+touch.Position=touch.Position+Vector3.new(joystick.Object.AbsoluteSize.X*.38,joystick.Object.AbsoluteSize.X*.38,0);supportInput.InputChanged:Fire(touch)
+check(math.abs(joystick.X^2+joystick.Y^2-1)<.00001 and joystick.X>0 and joystick.Y<0,'diagonal joystick normalized exactly')
+supportInput.InputEnded:Fire(touch);check(axisEvents[#axisEvents-1].Value==0 and axisEvents[#axisEvents].Value==0,'actual joystick release neutral')
+mode='Gamepad';supportInput.TouchEnabled=false;supportInput.GamepadEnabled=true;fixtureSize=Vector2.new(1280,720);world.CurrentCamera.ViewportSize=fixtureSize;mapUI.Input='Gamepad';mapUI:_layout();mapUI:_render();check(mapUI:open('Map',true) and gui.SelectedObject==mapUI.MapChart.Hit,'actual gamepad chart canvas focused')
+chart=mapUI.MapChart;chart:MoveCursor(0,0);local startU=chart.Cursor.U
+supportInput.InputBegan:Fire({KeyCode=Enum.KeyCode.DPadRight,UserInputType=Enum.UserInputType.Gamepad1},true);check(chart.Cursor.U>startU,'map gamepad D-pad moves actual cursor')
+supportInput.InputBegan:Fire({KeyCode=Enum.KeyCode.ButtonB,UserInputType=Enum.UserInputType.Gamepad1},false);check(not mapUI:isMapOpen(),'gamepad B closes map')
+mapUI:destroy();check(not page:FindFirstChild('TempestTideV12UI'),'map/joystick lifecycle teardown')
 print('Actual GUI callback protocol checks: '..count);tested:destroy()
-fs.writeFile('assets/previews/overhaul_ui/widget_fixture.json',serde.encode('json',out))
+-- The source-only candidate never generates preview media under assets/.
+-- Run from the repository root; optional directory is explicit caller scratch.
+local process=require('@lune/process')
+local outputDir=process.env.TT_UI_FIXTURE_DIR
+if type(outputDir)~='string'or outputDir==''then outputDir='_tmp_ui_preview'end
+if not fs.isDir(outputDir)then fs.writeDir(outputDir)end
+fs.writeFile(outputDir..'/widget_fixture.json',serde.encode('json',out))
 print('Production GUI modules instantiated and serialized: '..tostring((function()local n=0;for _ in pairs(out)do n+=1 end;return n end)())..' headless view fixtures')

@@ -14,7 +14,8 @@ Use Python 3.12+, Lune 0.11 and Bash:
 bash tools/validate.sh
 ```
 
-Set `LUNE_BIN` if Lune is not on PATH. The gate checks the declarative V1.2
+Set `LUNE_BIN` if Lune is not on PATH. Use an exact-byte Git checkout
+(`core.autocrlf=false`) for the raw asset and source provenance checks. The gate checks the declarative V1.2
 deployment manifest, the exact generated artist rig interfaces, protected
 title assets, syntax, Python tests and all applicable Lune tests. The
 optional Luau LSP stage reports diagnostics separately from syntax. To audit
@@ -46,6 +47,8 @@ actual DataStore or reserved-server round trips. Use strict actual assets
 and a separate private test experience for those later tests.
 
 - [Runtime and source validation](docs/overhaul/RUNTIME_CONTRACT.md)
+- [Current UI, controls and offline integration QA](docs/overhaul/UI_RUNTIME_INTEGRATION_QA.md)
+- [Navigation chart and waypoint controls](docs/V12_NAVIGATION_CHART.md)
 - [Native test plan](docs/overhaul/SCRIPTING_VALIDATION.md)
 - [Legacy cleanup decision ledger](docs/overhaul/LEGACY_CLEANUP_MANIFEST.json)
 - [Native asset handoff](docs/overhaul/NATIVE_IMPORT_HANDOFF.md)

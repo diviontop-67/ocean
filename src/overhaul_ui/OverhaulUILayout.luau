@@ -26,10 +26,14 @@ function L.layout(width,height,insets,input,mode,opts)
  if mode=="Recovery" then local cw=math.min(440,w-2*p);local ch=math.min(230,h-2*p);m.Recovery=rect(x+(w-cw)/2,y+(h-ch)/2,cw,ch);return m end
  local topY=y+p;local available=w-2*p;local oneRow=w>=570
  if oneRow then
-  local ow=math.clamp(math.floor(available*.20),100,232);local ww=math.clamp(math.floor(available*.16),92,128);local iw=76;local more=44
-  local rw=available-ow-ww-iw-more-4*gap
-  if rw<88 then ow-=88-rw;rw=88 end
-  m.Objective=rect(x+p,topY,ow,44);m.Wallet=rect(right-p-more-gap-iw-gap-ww,topY,ww,44);m.Index=rect(right-p-more-gap-iw,topY,iw,44);m.More=rect(right-p-more,topY,more,44)
+  -- One small top rail. Map has its own icon at desktop/tablet widths;
+  -- on compact phones it remains available from the More sheet.
+  local ow=math.clamp(math.floor(available*.19),94,206);local ww=math.clamp(math.floor(available*.13),92,126);local iw=70;local more=44;local mapW=if w>=690 then 44 else 0
+  local trailing=more+gap+iw+gap+ww+(if mapW>0 then mapW+gap else 0)
+  local rw=available-ow-trailing-2*gap;if rw<82 then ow=math.max(44,ow-(82-rw));rw=82 end
+  m.Objective=rect(x+p,topY,ow,44);m.More=rect(right-p-more,topY,more,44)
+  local cursor=m.More.X-gap;if mapW>0 then m.Map=rect(cursor-mapW,topY,mapW,44);cursor=m.Map.X-gap end
+  m.Index=rect(cursor-iw,topY,iw,44);cursor=m.Index.X-gap;m.Wallet=rect(cursor-ww,topY,ww,44)
   local availRegion=m.Wallet.X-gap-(m.Objective.X+m.Objective.W+gap);local rw2=math.min(availRegion,330)
   m.Region=rect(m.Objective.X+m.Objective.W+gap+(availRegion-rw2)/2,topY,rw2,44)
  else
@@ -92,12 +96,25 @@ function L.layout(width,height,insets,input,mode,opts)
   m.Quickbar=rect(x+(w-math.min(212,w-2*p))/2,m.Management.Y-110,math.min(212,w-2*p),44)
   m.Visitor=rect(x+p,targetY,math.min(224,w-2*p),53)
  end
+ -- Optional mini-map lane: never reserved by default or overlap normal
+ -- primary controls. Chart remains available when no lane fits.
+ local mapW=math.clamp(math.floor(w*.19),160,220);local mapH=math.floor(mapW*.70)
+ if w>=880 then m.MapMini=rect(right-p-mapW,topY+52,mapW,mapH)
+ elseif portrait and h>=530 then m.MapMini=rect(right-p-mapW,targetY+70,mapW,mapH)end
+ if m.MapMini then
+  if not L.inside(m.MapMini,s) then m.MapMini=nil
+  else
+   for _,key in ipairs({'Primary','Secondary','Status','Pods','LeftStick','RightStick','Rise','Dive','RollLeft','RollRight','Ability','Sonar','Weapon1','Weapon2','Target','Objective','Wallet','Index','More','Map','Region','Quickbar','PlotDirectory','Visitor','Management','VisitBack'})do
+    if L.overlap(m.MapMini,m[key]) then m.MapMini=nil;break end
+   end
+  end
+ end
  return m
 end
 -- One small arrow adjacent to an actual actionable UI widget. Prefer the
 -- empty lane above/below; do not hide any other visible control.
-function L.tutorialPointer(layout,target,visible)
- local r=layout[target] or (layout.Tabs and layout.Tabs[target]);local safe=layout.Safe;if not r or not safe then return nil end
+function L.tutorialPointer(layout,target,visible,targetRect)
+ local r=targetRect or layout[target] or (layout.Tabs and layout.Tabs[target]);local safe=layout.Safe;if not r or not safe then return nil end
  local aw,ah=82,34;local cx=r.X+r.W*.5;local cy=r.Y+r.H*.5
  local candidates={{X=cx-aw*.5,Y=r.Y-ah-6,W=aw,H=ah,Direction="Down"},{X=cx-aw*.5,Y=r.Y+r.H+6,W=aw,H=ah,Direction="Up"},{X=r.X-aw-6,Y=cy-ah*.5,W=aw,H=ah,Direction="Right"},{X=r.X+r.W+6,Y=cy-ah*.5,W=aw,H=ah,Direction="Left"}}
  for _,candidate in ipairs(candidates)do candidate.X=math.floor(candidate.X+.5);candidate.Y=math.floor(candidate.Y+.5);local fits=L.inside(candidate,safe)
@@ -107,15 +124,25 @@ function L.tutorialPointer(layout,target,visible)
  return nil
 end
 function L.modal(width,height,insets,kind,opts)
- local s=L.safe(width,height,insets);opts=opts or {};local capW=({Visit=680,Inventory=680,Expansion=440,Purchase=440,More=420,Status=650,Settings=680,Plots=710,Merchants=580,Animals=760,Build=760,Manage=690,Supplies=690,Quests=760,Index=730})[kind] or 1000;local capH=({Expansion=405,Purchase=306,More=416,Status=568,Settings=586,Visit=math.clamp(160+(opts.Exhibits or 2)*104,270,590)})[kind] or 648;if opts.CompactTutorial and kind=="Animals" then capW=460;capH=332 end;local w=math.min(capW,s.W-16);local h=math.min(capH,s.H-16);local x=s.X+(s.W-w)/2;local y=s.Y+(s.H-h)/2
- local header=if h<330 then 50 else 58;local bodyH=h-header-12;local wide=w>=820 and h>=420
- local out={Panel=rect(x,y,w,h),Title=rect(16,6,w-80,44),Close=rect(w-58,6,44,44),Body=rect(14,header,w-28,bodyH),Wide=wide,Compact=not wide,Safe=s}
+ local s=L.safe(width,height,insets);opts=opts or {};local capW=({Hangar=1180,FrameEngineer=1180,Utility=1180,Gear=1180,Map=920,Visit=680,Inventory=680,Expansion=440,Purchase=440,More=420,Status=650,Settings=680,Plots=710,Merchants=580,Animals=760,Build=760,Manage=690,Supplies=690,Quests=760,Index=730})[kind] or 1000;local capH=({Hangar=710,FrameEngineer=710,Utility=710,Gear=710,Expansion=405,Purchase=306,More=416,Status=568,Settings=586,Visit=math.clamp(160+(opts.Exhibits or 2)*104,270,590)})[kind] or 648;if opts.CompactTutorial and kind=="Animals" then capW=460;capH=332 end;local w=math.min(capW,s.W-16);local h=math.min(capH,s.H-16)
+ if kind=='Map' then
+  -- The map is the entire body. Fit a near-square chart to the actual
+  -- public world aspect (provided by controller), with one slim status line.
+  -- No giant empty sidebar or stretched geography.
+  local ratio=math.clamp(finite(opts.MapAspect,1.065),.5,2.5)
+  local canvasH=math.max(1,math.min(h-104,(w-44)/ratio))
+  w=math.min(w,math.max(196,math.floor(canvasH*ratio+44+.5)))
+  h=math.min(h,math.max(180,math.floor(canvasH+104+.5)))
+ end
+ local x=s.X+(s.W-w)/2;local y=s.Y+(s.H-h)/2
+ local header=if h<330 then 50 else 58;local bodyH=h-header-12;local dealer=kind=='Hangar' or kind=='FrameEngineer' or kind=='Utility' or kind=='Gear'
+ local compactLandscape=dealer and opts.Touch==true and s.W>s.H*1.1 and w>=580 and h>=254 and h<420
+ local wide=w>=820 and h>=420 or compactLandscape
+ local out={Panel=rect(x,y,w,h),Title=rect(54,6,w-118,44),Close=rect(w-58,6,44,44),Body=rect(14,header,w-28,bodyH),Wide=wide,Compact=not wide,CompactLandscape=compactLandscape,Safe=s}
  if kind=="Hangar" or kind=="FrameEngineer" or kind=="Utility" or kind=="Gear" then
   if wide then
-   local rightW=math.max(260,math.floor(w*.34));local centerW=w-rightW-44
-   local equipment=(kind=='Utility' or kind=='Gear') and opts.SelectedOwned~=false
-   out.Preview=rect(14,header,centerW,if equipment then math.max(170,math.floor(bodyH*.66)) else bodyH)
-   if equipment then out.Equipment=rect(14,out.Preview.Y+out.Preview.H+8,centerW,bodyH-out.Preview.H-8)end
+   local railW=if compactLandscape then math.clamp(math.floor(w*.10),60,76) elseif w>=1000 then 98 else 74;local rightW=if compactLandscape then math.clamp(math.floor(w*.32),198,270) else math.max(270,math.floor(w*.30));local previewX=14+railW+10
+   out.Rail=rect(14,header,railW,bodyH);out.Preview=rect(previewX,header,w-rightW-previewX-26,bodyH)
    out.Detail=rect(w-rightW-14,header,rightW,bodyH)
   else
    local previewH=if h<330 then 112 else 180

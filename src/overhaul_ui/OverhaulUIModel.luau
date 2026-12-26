@@ -12,7 +12,7 @@ local plots=6
 U.MaxPlots=plots
 U.FrameOrder={"GUPPY-01","MANTA-02","TORTOISE-03","KRAKEN-04"}
 U.FrameNames={ ["GUPPY-01"]="All-round scout",["MANTA-02"]="Fast interceptor",["TORTOISE-03"]="Armored collector",["KRAKEN-04"]="Deepwater specialist" }
-U.FrameRoles={["GUPPY-01"]="Balanced • Freshwater expeditions",["MANTA-02"]="Fastest • Agile saltwater runs",["TORTOISE-03"]="Heavy hull • Larger catches • Slow",["KRAKEN-04"]="Deep pressure • Giant containment"}
+U.FrameRoles={["GUPPY-01"]="Balanced • Freshwater expeditions",["MANTA-02"]="Fastest • Agile saltwater runs",["TORTOISE-03"]="Armored • Larger catches • Slow",["KRAKEN-04"]="Deep pressure • Giant containment"}
 U.MerchantPanels={FrameDealer='Hangar',FrameEngineer='FrameEngineer',UtilityDealer='Utility',GearDealer='Gear',AquariumContractor='Build'}
 U.MerchantNames={};for _,id in ipairs(Merchant.Ids)do U.MerchantNames[id]=Merchant.Definitions[id].Name end
 U.WeaponOrder={"BubbleRepeater","SonicDisruptor","TetherHarpoon","ArcLance"}
@@ -200,10 +200,15 @@ function U:canOwnerAction(action,payload)
  if action=="ClaimQuest" or action=="ClaimDailyReward" or action=="SkipTutorial" or action=="UpdatePreferences" or action=="RemapControl" or action=="ResetControls" then return true end
  return false
 end
+function U:mapAvailable()
+ local v=self.Vehicle;local c=self.Capture
+ return v~=nil and (v.Phase=='Docked' or v.Phase=='Flight' or v.Phase=='Capture') and self:mode()~='Recovery'
+  and not (c and (c.Phase=='TETHER' or c.Phase=='AIM' and c.WindowActive==true or c.Phase=='DEPLOY' or c.Phase=='RETRIEVING' or type(c.Hold)=='table'))
+end
 function U:open(panel)
  if panel==nil then self.Panel=nil;return true end
- local modes=self:mode();if modes=="Crash" or modes=="Recovery" then return false end;local allow={Index=true,Quests=true,Events=true,Rewards=true,Settings=true,Plots=true,Status=true,Shop=true,Research=true,DailyRewards=true,Inventory=true,Hangar=true,FrameEngineer=true,Utility=true,Gear=true,Merchants=true,Expansion=true,Purchase=true,Build=true,Animals=true,Supplies=true,Manage=true}
- if not allow[panel] then return false end
+ local modes=self:mode();if modes=="Crash" or modes=="Recovery" then return false end;local allow={Map=true,Index=true,Quests=true,Events=true,Rewards=true,Settings=true,Plots=true,Status=true,Shop=true,Research=true,DailyRewards=true,Inventory=true,Hangar=true,FrameEngineer=true,Utility=true,Gear=true,Merchants=true,Expansion=true,Purchase=true,Build=true,Animals=true,Supplies=true,Manage=true}
+ if not allow[panel] or panel=="Map" and not self:mapAvailable() then return false end
  if not self:merchantPanelValid(panel) then return false end
  if (panel=="Expansion" or panel=="Build" or panel=="Animals" or panel=="Supplies" or panel=="Manage") and modes~="Aquarium" then return false end
  self.Panel=panel;return true
@@ -237,7 +242,7 @@ function U:firstCompatibleTank(catalog)
  local ids={};for id in pairs(a.Tanks or {})do table.insert(ids,id)end;table.sort(ids)
  local specimens=U.specimens(p)
  for _,id in ipairs(ids)do local tank=a.Tanks[id]
-  if not tank.SpecimenId then for _,item in ipairs(specimens)do if item.Location=="Stored" and catalog.Compatible(item.SpeciesId,item.SizeClass,id,tank.WaterType) then return id,item.Id end end end
+  if not tank.SpecimenId then for _,item in ipairs(specimens)do if item.Location=="Stored" and catalog.Compatible(item.SpeciesId,if type(catalog.SchoolBestSize)=="function" then catalog.SchoolBestSize(item.SizeClass,item.Count,item.SchoolSizes) else item.SizeClass,id,tank.WaterType) then return id,item.Id end end end
  end
  return nil
 end
@@ -245,7 +250,7 @@ local function uiGuide(widget,text)return {Kind="UI",Widget=widget,Text=text}end
 local function worldGuide(target,text,id,position)return {Kind="World",Target=target,Text=text,TargetId=id,Position=position}end
 -- Exactly one FTUE cue, selected exclusively from authoritative profile and
 -- vehicle/capture/physical context. A guide never selects/captures or awards.
-function U:guidance(input,now,catalog)
+function U:guidance(input,now,catalog,touchSteer)
  local t=self:tutorial();local v=self.Vehicle;local p=self.Private;local c=self.Capture;local mode=self:mode();local ctx=self.Context
  if not t or not v or self.Panel or mode=="Visit" or mode=="Crash" or mode=="Recovery" or v.Phase=="Recall" or v.Phase=="Docking" then return nil end
  local step=t.Id;local earnAgain=(step=="Income" or step=="Upgrade") and t.Target=="BoardingPoint";local exhibitAgain=step=="Income" and t.Target=="OwnAquarium";if c and type(c.Hold)=="table" then return nil end;local a=self:primary(now);local key=if input=="Touch" then "TAP" elseif input=="Gamepad" then "PRESS A" else "CLICK";local bindings=p and p.ControlBindings or {};local function press(action,fallback)return "PRESS "..string.upper(bindings[action] or fallback)end;local southpaw=p and p.Preferences and p.Preferences.GamepadPreset=="Southpaw"
@@ -259,10 +264,21 @@ function U:guidance(input,now,catalog)
   if c and finite(c.SonarReadyAt) and now>=c.SonarReadyAt then return uiGuide(if a.Action=="Capture:Sonar" then "Primary" else "Sonar",if input=="Keyboard" then press("Sonar","R") elseif input=="Gamepad" then "D-PAD UP" else "TAP SCAN")end
  elseif (step=="Capture" or earnAgain) and (v.Phase=="Flight" or v.Phase=="Capture") and c then
   if earnAgain and v.Phase=="Flight" and ((c.PodCount or 0)>0 or (p.PodCount or 0)>0) then if v.CanDock then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end;return worldGuide("Home","GO TO DOCK")end
-  if c.Phase=="AIM" then if a.Enabled then return uiGuide("Primary",if a.Action=="Capture:Control" then "USE CONTROL" elseif input=="Keyboard" then "CLICK GRAB" elseif input=="Gamepad" then "PRESS A" else "TAP GRAB")end;return nil end
+  if c.Phase=="AIM" then
+   -- Tutorial only: demonstrate the actual tool controls when lining up,
+   -- without exposing the fish identity, rarity or capture deadline.
+   if c.Reason=="WindowClosing" or (finite(c.CaptureDeadline) and now>=c.CaptureDeadline) then return nil end
+   if a.Enabled then return uiGuide("Primary",if a.Action=="Capture:Control" then "USE CONTROL" elseif input=="Keyboard" then "CLICK" elseif input=="Gamepad" then "PRESS A" else "TAP")end
+   local target=c.Target
+   if a.Action=="Capture:Grab" and type(target)=="table" and nonempty(target.Id) and target.Claimed~=true and typeof(target.Position)=="Vector3" and c.Reason~="CargoWeightFull" and c.Reason~="CargoFull" and c.Reason~="PodsFull" and c.Reason~="ContainmentFull" then
+    if input=="Touch" then return uiGuide(if touchSteer then "AimToggle" else "RightStick",if touchSteer then "SWITCH TO AIM" else "LINE UP NET")end
+    return worldGuide("Creature","LINE UP NET",target.Id,target.Position)
+   end
+   return nil
+  end
   if c.Phase~="IDLE" then return nil end
   local selected=self.Selection
-  if selected and selected.CanEnter then return uiGuide("Primary",if a.Action=="Capture:Control" then "USE CONTROL" elseif a.Action=="SearchLight" then "DIM LIGHT" elseif input=="Keyboard" then press("CaptureToggle","Shift") elseif input=="Gamepad" then "PRESS Y" else "TAP DEPLOY")end
+  if selected and selected.CanEnter then return uiGuide("Primary",if a.Action=="Capture:Control" then "USE CONTROL" elseif a.Action=="SearchLight" then "DIM LIGHT" elseif input=="Keyboard" then press("CaptureToggle","Shift") elseif input=="Gamepad" then "PRESS Y" else "TAP")end
   local candidate=selected and selected.Target or nil
   if not candidate then for _,creature in ipairs(c.Creatures or {})do if creature.SpeciesId=="PEBBLEFIN" and creature.Claimed~=true then candidate=creature;break end end end
   if not candidate and earnAgain then for _,creature in ipairs(c.Creatures or {})do if creature.CanCatchNow==true and creature.Claimed~=true then candidate=creature;break end end end
@@ -298,7 +314,7 @@ function U:primary(now)
  if unavailable and U.MerchantPanels[unavailable] and v and v.Phase=='Docked' and not focusTutorial then return {Label='MERCHANT LOADING',Enabled=false,Reason='MerchantUnavailable'}end
  if step=='Upgrade' and upgradeMerchant and v and v.Phase=='Docked' then return {Label=if upgradeMerchant=='AquariumContractor' then 'FIND CONTRACTOR' elseif upgradeMerchant=='FrameEngineer' then 'FIND ENGINEER' else 'FIND MODULE DEALER',Action='Guide:Merchant',TargetId=upgradeMerchant,Enabled=true}end
  if mode=="Aquarium" then
-  local aquarium=p and p.Aquarium or nil;local coins=aquarium and aquarium.UnclaimedCoins;local ctx=self.Context
+  local aquarium=p and p.Aquarium or nil;local coins=aquarium and aquarium.UnclaimedCoins
   local function collect()return {Label=if finite(coins) and coins>0 then "COLLECT "..U.coins(coins) else "NO INCOME YET",Action="Owner:CollectIncome",Enabled=finite(coins) and coins>0 and self.Pending==nil}end
   if earnAgain then return {Label="FIND DOCK",Action="Guide:Board",Enabled=true}end
   if step=="Choose" or exhibitAgain then

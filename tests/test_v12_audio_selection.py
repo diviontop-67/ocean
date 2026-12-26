@@ -11,7 +11,21 @@ P=ROOT/'docs/overhaul/AUDIO_SELECTION_MANIFEST.json'
 assert hashlib.sha256(P.read_bytes()).hexdigest()=='5cf0eb72394ef836d370fc6d1d038622d3d84942c730222c64a5ea020de1e72e'
 m=json.loads(P.read_text());assert m['Status']=='Selected78CueEffects_LocalSourceOnly'
 S=ROOT/'docs/overhaul/AUDIO_VISUAL_SUCCESSOR_MANIFEST.json'
+assert hashlib.sha256(S.read_bytes()).hexdigest()=='abcfc2f887159fc2842ee9b98a85ccaed6fbd58cbd969ba106eb745d225f5683'
 successor=json.loads(S.read_text())
+# The dedicated UI milestone changes six of the previously selected
+# source/test paths. Keep both historical manifests byte-identical; the
+# exact reviewed UI delta lists their visual-base and new hashes.
+UI=ROOT/'docs/overhaul/UI_SELECTION_MANIFEST.json'
+ui_successor=json.loads(UI.read_text())
+EXPECTED_UI_AUDIO_DELTAS={
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUIViews.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tools/v12_deployment_manifest.json',
+    'tests/test_v12_audio_selection.py',
+}
 EXPECTED_DELTAS={
     'src/overhaul_ui/OverhaulUIController.luau',
     'src/overhaul_ui/OverhaulUIViews.luau',
@@ -28,11 +42,17 @@ EXPECTED_VISUAL_GENERATORS={
  ]
 }
 def digest(data):return hashlib.sha256(data).hexdigest()
-def selection_integrity(historical,current,override=None):
+def selection_integrity(historical,current,override=None,ui=ui_successor):
     assert current['BaseAudioCommit']=='7c36ae9e06ae345fadc749ebdefb26f68e17dc7d'
     assert current['OriginalSelectionManifestSHA256']==digest(P.read_bytes())
     selected={row['Path']:row for row in historical['SelectedPaths']}
     assert len(selected)==117
+    assert ui['BaseVisualCommit']=='809d2b7d06f25eeac3fa764c3cd1ed408aa94b7a'
+    assert ui['HistoricalAudioSuccessorSHA256']==digest(S.read_bytes())
+    ui_files={row['Path']:row for row in ui['Files']}
+    assert len(ui_files)==len(ui['Files'])
+    ui_audio={p:r for p,r in ui_files.items() if p in selected}
+    assert set(ui_audio)==EXPECTED_UI_AUDIO_DELTAS
     deltas={row['Path']:row for row in current['AuthorizedSourceDeltas']}
     assert set(deltas)==EXPECTED_DELTAS and len(current['AuthorizedSourceDeltas'])==len(deltas)
     assert set(deltas)<=set(selected)
@@ -47,12 +67,19 @@ def selection_integrity(historical,current,override=None):
         if path in deltas:
             d=deltas[path]
             assert d['OriginalSHA256']==old['SHA256'] and d['OriginalBytes']==old['Bytes']
-            assert d['CurrentSHA256']!=d['OriginalSHA256'] and d['Reason'] and digest(data)==d['CurrentSHA256'] and len(data)==d['CurrentBytes'],path
+            assert d['CurrentSHA256']!=d['OriginalSHA256'] and d['Reason'],path
+            if path in ui_audio:
+                u=ui_audio[path]
+                assert u['BaseSHA256']==d['CurrentSHA256'] and u['BaseBytes']==d['CurrentBytes'] and u['Reason'],path
+                assert digest(data)==u['SHA256'] and len(data)==u['Bytes'],path
+                assert u['BaseSHA256']!=u['SHA256'],path
+            else:
+                assert digest(data)==d['CurrentSHA256'] and len(data)==d['CurrentBytes'],path
             assert not path.startswith('assets/') # no audio/raw-source exceptions
             changed.add(path)
         else:
             assert digest(data)==old['SHA256'] and len(data)==old['Bytes'],path
-    assert changed==EXPECTED_DELTAS
+    assert changed==EXPECTED_DELTAS and set(ui_audio)<=changed
     for path,row in added.items():
         data=read(path);assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
     return selected
@@ -70,6 +97,8 @@ path=next(iter(EXPECTED_DELTAS))
 must_fail(lambda:selection_integrity(m,successor,{path:(ROOT/path).read_bytes()+b'\n'}))
 wrong=copy.deepcopy(successor);wrong['AuthorizedSourceDeltas'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,wrong))
+wrong_ui=copy.deepcopy(ui_successor);wrong_ui['Files'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,ui=wrong_ui))
 
 assert len(m['NativeTemplates'])==79 and len({r['TemplateName']for r in m['NativeTemplates']})==79
 assert all(r['RobloxSoundId']is None and r['NativeStatus']=='NotUploaded'for r in m['NativeTemplates'])
@@ -93,4 +122,4 @@ def validate_generators(names):
 validate_generators({p.name for p in source.glob('*.py')})
 must_fail(lambda:validate_generators(audio_generators|{Path(p).name for p in EXPECTED_VISUAL_GENERATORS}|{'build_unknown_rejected_vocal.py'}))
 creature=(source/'build_creature_vocals.py').read_text();assert 'def boss_roar('not in creature and 'def distant_call('not in creature and "add('Miremaw.TellWarning'"not in creature and "add('Miremaw.DeepSignal'"not in creature
-print(f'PASS exact final source selection {len(m["SelectedPaths"])} historical rows / 8 exact authorized successor source deltas; 79 unchanged native source templates, selected authentic whale and pop bank; no retired engine or rejected vocal assets')
+print(f'PASS exact final source selection {len(m["SelectedPaths"])} historical rows / 8 visual / 6 UI successor source deltas; 79 unchanged native source templates, selected authentic whale and pop bank; no retired engine or rejected vocal assets')

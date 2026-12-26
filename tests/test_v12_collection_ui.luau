@@ -1,0 +1,134 @@
+-- Actual canonical profile rules + headless production collection view.
+-- GUI-service doubles expose real widget construction/callbacks, not Studio.
+local rb=require('@lune/roblox');local fs=require('@lune/fs');local serde=require('@lune/serde');local process=require('@lune/process')
+local Cat=require('../src/aquarium/AquariumCatalog');local Rules=require('../src/aquarium/AquariumRules');local Profile=require('../src/aquarium/AquariumProfile')
+local Creature=require('../src/subcapture/CreatureCatalog');local UI=require('../src/overhaul_ui/OverhaulUIModel');local V=require('../src/overhaul_ui/OverhaulUICollectionViews')
+local n=0;local function check(x,l)n+=1;assert(x,l)end
+local now=1798317600;local trip='fixture:7:2:trip:1';local nextTrip='fixture:7:2:trip:2';local p=Profile.New(7,now);p.Generation=1;p.PlotId='Plot01';p.Tutorial.Skipped=true
+local function view(raw)return Rules.View(raw,now+100)end
+local function catch(sp,size,count,quality,frame,hist,exp)
+ if frame then p.OwnedFrames[frame]=p.OwnedFrames[frame] or Profile.Copy(p.OwnedFrames['GUPPY-01']);p.ActiveFrame=frame end
+ local ok,r=Rules.SecureSpecimen(p,sp,size,p.ActiveFrame,count,quality,now+2,hist,exp);check(ok,'real secure '..tostring(r));return r.SpecimenId
+end
+local first=catch('PEBBLEFIN','Small',1,'Secure',nil,nil,trip);local second=catch('PEBBLEFIN','Standard',1,'Perfect',nil,nil,trip)
+check(Rules.Unload(p,now+4,trip),'real unload');check(Rules.ApplyOwner(p,'Sell',{SpecimenId=first,Confirm=true},now+5),'actual sale');check(Rules.ApplyOwner(p,'Exhibit',{SpecimenId=second,TankId='TankStarterA'},now+6),'actual exhibit')
+local idx=V.indexRows(view(p),Cat);check(idx.Total==6 and idx.Count==1 and not idx.ApexDiscovered and #idx.Rows==7,'six regular and one undiscovered apex')
+local row=idx.Rows[1];check(row.Name=='Pebblefin'and row.Lifetime==2 and row.Owned==1 and row.Displayed==1 and row.BestSize=='Standard' and row.FirstAt==now+2,'lifetime != owned or exhibited, sold discovery persists')
+check(idx.Rows[2].Name==nil and idx.Rows[2].Rarity==nil and idx.Rows[2].Zones==nil and idx.Rows[7].Name==nil,'no undiscovered detail leak')
+check(V.date(now+2):find('UTC')~=nil and V.date(100)=='Date unavailable','truthful first date real vs relative time')
+local currentExhibit=V.specimenRows(view(p),Cat)[1];local exhibitIncome=V.income(view(p),currentExhibit);local actualForecast=Rules.Forecast(p,now+100)
+check(exhibitIncome.Displayed and exhibitIncome.SpecimenCoinsPerSecond==nil and exhibitIncome.PoolCoinsPerMin==actualForecast.CoinsPerMin,'authoritative pooled forecast, NOT an invented per-fish income')
+check(V.poolRateText(3)=='Aquarium avg: 0.05 Coins/s (3/min)' and V.poolRateText(2)=='Aquarium avg: ~0.03 Coins/s (2/min)' and V.poolRateText(60)=='Aquarium avg: 1 Coins/s' and V.poolRateText(nil)=='Aquarium income updating','average rate exact when terminating, otherwise labeled approx and true per-minute')
+local kinds={};for _,id in ipairs(V.SpeciesOrder)do local k=V.symbolKind(id,true);check(k~='Unknown'and not kinds[k],'all seven known silhouettes distinct');kinds[k]=true;check(V.symbolKind(id,false)=='Unknown','undiscovered always hides silhouette')end
+local mixed=catch('BRISTLEBACK','Small',2,'Perfect','TORTOISE-03','1/0/1',nextTrip)
+local dto=view(p);local rows=V.specimenRows(dto,Cat,{Species='BRISTLEBACK'})
+check(#rows==1 and rows[1].Id==mixed and rows[1].Count==2 and rows[1].BestSize=='Large'and rows[1].Histogram[1]==1 and rows[1].Histogram[3]==1 and rows[1].Quality=='Perfect','real mixed school identity')
+check(rows[1].MassKg==Cat.SpecimenMassGrams('BRISTLEBACK','Small',2,'1/0/1')/1000,'exact authoritative mixed mass')
+local schoolIncome=V.income(dto,rows[1]);check(not schoolIncome.Displayed and schoolIncome.SpecimenCoinsPerSecond==0 and schoolIncome.BaseAppeal==14,'one school token base appeal, zero income while sealed')
+check(V.formatKg(rows[1].MassKg)=='9.225 kg'and V.formatKg(1.5)=='1.5 kg'and V.formatKg(nil)=='—'and V.formatKg(0)=='0 kg','grams preserved, no spurious precision')
+check(Cat.Compatible('BRISTLEBACK','Small','TankStarterB','Freshwater') and not V.compatible(Cat,rows[1],'TankStarterB','Freshwater') and V.compatible(Cat,rows[1],'TankReefA','Freshwater'),'largest real school member governs tank fit')
+check(Rules.Unload(p,now+7,nextTrip),'real second unload');check(not Rules.ApplyOwner(p,'Exhibit',{SpecimenId=mixed,TankId='TankStarterB'},now+8),'server agrees too-small tank')
+check(#V.specimenRows(view(p),Cat,{Water='Freshwater',Rarity='Rare',Species='BRISTLEBACK',Location='Stored'})==1,'combined filters')
+check(#V.specimenRows(view(p),Cat,{Water='Saltwater',Rarity='Rare',Species='BRISTLEBACK'})==0,'mutually exclusive filters exclude')
+local needle=catch('NEEDLEFIN','Large',1,'Secure','MANTA-02',nil,'fixture:7:2:trip:3');check(Rules.Unload(p,now+9,'fixture:7:2:trip:3'),'salt catch banked')
+check(#V.specimenRows(view(p),Cat,{Water='Saltwater'})==1 and V.specimenRows(view(p),Cat,{Water='Saltwater'})[1].Id==needle,'salt filter real')
+-- Full storage bounded native list page, not load-all 1000 model clones.
+local many={Specimens={}};for i=1,Cat.SpecimenCap do local id='fish_'..i;many.Specimens[id]={SpeciesId='PEBBLEFIN',Location='Stored',SizeClass='Standard',Count=1,CapturedAt=now+i,Quality='Secure',MassGrams=2000}end
+local all=V.specimenRows(many,Cat);local visited={};local firstPage=V.page(all,1)
+check(#all==1000 and #firstPage.Items==12 and firstPage.Pages==84,'configured page bound')
+for i=1,firstPage.Pages do local q=V.page(all,i);check(#q.Items<=12,'bounded page');for _,e in ipairs(q.Items)do check(not visited[e.Id],'no duplicate pages');visited[e.Id]=true end end
+local chosen=V.page(all,1,'fish_1');check(chosen.Hero.Id=='fish_1' and chosen.Page==84,'selection stable exact record')
+check(V.page({},999,'fish_1').Selected==nil,'missing selection clears')
+local pflight=Profile.New(7,now);pflight.Generation=1;pflight.PlotId='Plot01';pflight.Tutorial.Skipped=true
+local ok,r=Rules.SecureSpecimen(pflight,'PEBBLEFIN','Standard','GUPPY-01',1,'Perfect',now+2,nil,trip);check(ok,'native sealed cargo fixture')
+local capView=Rules.CaptureView(pflight);capView.SessionId=trip;capView.ExpeditionId=trip;capView.ServerTime=now+2
+local vehicle={OwnerUserId=7,WorldSessionId='fixture',VehicleId='sub',Generation=2,Revision=1,ExpeditionId=trip,Phase='Flight',FrameId='GUPPY-01'}
+local cargo=V.cargo(view(pflight),vehicle,capView,Cat)
+check(cargo.Active and cargo.Ready and not cargo.Syncing and cargo.PodCount==1 and cargo.PodCapacity==3 and cargo.MassKg==2 and cargo.CapacityKg==18 and cargo.FishCount==1 and #cargo.Rows==1 and cargo.Rows[1].Id==r.SpecimenId,'actual pod vs mass vs fish count from one trip')
+local stale=table.clone(vehicle);stale.ExpeditionId=nextTrip
+local foreign=V.cargo(view(pflight),stale,capView,Cat);check(foreign.Syncing and foreign.PodCount==nil and #foreign.Rows==0,'never show previous trip manifest')
+local bogus=table.clone(vehicle);bogus.OwnerUserId=8;check(not V.cargo(view(pflight),bogus,capView,Cat).Ready,'wrong owner fails closed')
+local empty=Profile.New(7,now);local newer=V.cargo(view(empty),vehicle,capView,Cat);check(newer.Syncing and #newer.Rows==0 and newer.PodCount==1,'no fake row before durable manifest replication')
+local dock=table.clone(vehicle);dock.Phase='Docked';check(not V.cargo(view(pflight),dock,capView,Cat).Active,'not in active vessel')
+check(Rules.PrepareCrashCargo(pflight,'escrow_fixture',trip,now+10),'actual crash escrow');local after=V.cargo(view(pflight),vehicle,nil,Cat);check(#after.Rows==0 and after.PodCount==0,'no crashed fish still in active manifest')
+local recovery=V.specimenRows(view(pflight),Cat,{Location='CrashEscrow'});check(#recovery==1 and not recovery[1].Sellable,'escrow cannot sell')
+-- Execute actual native theme and collection view source with a small instance
+-- double. Captures real layout, buttons, clone gate, and real mutation callbacks.
+local Vec2,Vec3,UDim,UDim2,Color3,ColorSequence,CF=rb.Vector2,rb.Vector3,rb.UDim,rb.UDim2,rb.Color3,rb.ColorSequence,rb.CFrame
+local Enum=rb.Enum;local function signal()local s={Fns={}};function s:Connect(fn)table.insert(self.Fns,fn);return {Disconnect=function()end}end;function s:Fire(...)for _,fn in ipairs(table.clone(self.Fns))do fn(...)end end;return s end
+local guiClasses={Frame=true,TextLabel=true,TextButton=true,ViewportFrame=true,ScrollingFrame=true,ImageLabel=true}
+local signals={Activated=true,SelectionGained=true,SelectionLost=true};local methods,mt={},{}
+function methods:IsA(c)return self.ClassName==c or c=='GuiObject'and guiClasses[self.ClassName]==true or c=='GuiButton'and self.ClassName=='TextButton'or c=='BasePart'and(self.ClassName=='Part'or self.ClassName=='MeshPart')end
+function methods:GetChildren()return table.clone(self.Children)end
+function methods:GetDescendants()local a={};local function rec(o)for _,x in ipairs(o.Children)do table.insert(a,x);rec(x)end end;rec(self);return a end
+function methods:FindFirstChild(name,deep)for _,x in ipairs(if deep then self:GetDescendants()else self.Children)do if x.Name==name then return x end end;return nil end
+function methods:FindFirstChildOfClass(name)for _,x in ipairs(self.Children)do if x:IsA(name)then return x end end;return nil end
+function methods:FindFirstChildWhichIsA(name,deep)for _,x in ipairs(if deep then self:GetDescendants()else self.Children)do if x:IsA(name)then return x end end;return nil end
+function methods:GetAttribute(key)return self.Attrs[key]end;function methods:SetAttribute(key,value)self.Attrs[key]=value end
+function methods:Destroy()for _,x in ipairs(table.clone(self.Children))do x:Destroy()end;self.Parent=nil end
+function methods:Clone()local q=setmetatable({Children={},Attrs=table.clone(self.Attrs),Props=table.clone(self.Props),Signals={}},mt);q.Props.Parent=nil;for _,x in ipairs(self.Children)do x:Clone().Parent=q end;return q end
+function methods:GetBoundingBox()return CF.new(),Vec3.new(4,2,1.5)end;function methods:GetPivot()return CF.new()end;function methods:PivotTo()end
+mt.__index=function(o,k)if methods[k]then return methods[k]end;if signals[k]then o.Signals[k]=o.Signals[k]or signal();return o.Signals[k]end;return o.Props[k]end
+mt.__newindex=function(o,k,v)if k=='Parent'then local old=o.Props.Parent;if old then for i,x in ipairs(old.Children)do if x==o then table.remove(old.Children,i);break end end end;if v then table.insert(v.Children,o)end end;o.Props[k]=v end
+local function inst(c)return setmetatable({Attrs={},Children={},Signals={},Props={ClassName=c,Name=c,Visible=true,Enabled=true,Archivable=true,Size=UDim2.fromOffset(100,100),Position=UDim2.new(),AnchorPoint=Vec2.zero,BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=0,Rotation=0,ZIndex=1,LayoutOrder=0,CanvasPosition=Vec2.zero}},mt)end
+local player=inst('Player');player:SetAttribute('TT_ReducedMotion',true)
+local gui={PreferredTransparency=1,ReducedMotionEnabled=true,PreferredTextSize='Normal'};local rs={WaitForChild=function(_,name)return if name=='SubcaptureShared'then {WaitForChild=function(_,n2)return n2 end}else nil end}
+local services={Players={LocalPlayer=player},GuiService=gui,ReplicatedStorage=rs,TweenService={Create=function()return {Play=function()end}end}}
+local game={GetService=function(_,key)return assert(services[key],key)end}
+local cache={CreatureCatalog=Creature,OverhaulUIModel=UI};local parent={OverhaulUITheme='OverhaulUITheme',OverhaulUIModel='OverhaulUIModel',OverhaulUIIconArt='OverhaulUIIconArt'}
+local function load(key)
+ if cache[key]then return cache[key]end
+ local code=assert(loadstring(fs.readFile('src/overhaul_ui/'..key..'.luau')));local env={script={Parent=parent},game=game,Instance={new=inst},require=load,Enum=Enum,Vector2=Vec2,Vector3=Vec3,CFrame=CF,UDim=UDim,UDim2=UDim2,Color3=Color3,ColorSequence=ColorSequence,TweenInfo=rb.TweenInfo}
+ setfenv(code,setmetatable(env,{__index=getfenv()}));local result=code();cache[key]=result;return result
+end
+local Native=load('OverhaulUICollectionViews');local Theme=load('OverhaulUITheme');local screen=inst('ScreenGui');local model=UI.new(7);model:setSession('fixture');vehicle.Phase='Docked';model:vehicle(vehicle);model:profile(view(p));model:viewPlot({PlotId='Plot01',OwnerUserId=7,Generation=1,Occupied=true});model:setContext({OwnPlot=true,NearTankId='TankStarterB'})
+local s={Model=model,Catalog=Cat,Actions={owner=function()end},Panel='Animals',Commands={},Cue=0,Width=366,Height=790,ShowFullAnimals=true}
+local approved=inst('Model');approved.Name=Creature.Get('PEBBLEFIN').Model;local mesh=inst('MeshPart');mesh.MeshId='rbxassetid://1';mesh.Parent=approved;inst('Bone').Parent=mesh
+s.Actions.getCreatureTemplate=function(id)if id=='PEBBLEFIN'then return approved end end
+function s:uiCue()self.Cue+=1 end
+function s:owner(action,data)table.insert(self.Commands,{Action=action,Data=data});return true end
+function s:refreshModal()if self.Body then self.Body:Destroy()end;self.Body=Theme.scroller(screen,'Content',{X=12,Y=12,W=self.Width-24,H=self.Height-24});Native[string.lower(self.Panel)](self,self.Body)end
+local function widgets(name)local a={};for _,o in ipairs(s.Body:GetDescendants())do if o.Name==name then table.insert(a,o)end end;return a end
+local function button(name,parentName)for _,o in ipairs(widgets(name))do if not parentName or o.Parent.Name==parentName then return o end end;return nil end
+local function click(name,parentName)local b=assert(button(name,parentName),name);b.Activated:Fire();return b end
+local function textContains(needle)for _,o in ipairs(s.Body:GetDescendants())do if type(o.Text)=='string'and o.Text:find(needle,1,true)then return true end end;return false end
+local function viewports()local q=0;for _,o in ipairs(s.Body:GetDescendants())do if o:IsA('ViewportFrame')then q+=1 end end;return q end
+local function checkBounds(root,w,h)
+ for _,o in ipairs(root:GetChildren())do if o:IsA('GuiObject')then
+  local ow=o.Size.X.Scale*w+o.Size.X.Offset;local oh=o.Size.Y.Scale*h+o.Size.Y.Offset;local x=o.Position.X.Scale*w+o.Position.X.Offset-o.AnchorPoint.X*ow;local y=o.Position.Y.Scale*h+o.Position.Y.Offset-o.AnchorPoint.Y*oh
+  if o:IsA('GuiButton')and o.Active==true then check(ow>=44 and oh>=44,'touch bounds: '..o.Name)end
+  if not root:IsA('ScrollingFrame') and o.Name~='Fill' then check(x>=-.1 and y>=-.1 and x+ow<=w+.1 and y+oh<=h+.1 and ow>=0 and oh>=0,'relative card bounds '..o.Name..' in '..root.Name..' '..tostring(ow)..' '..tostring(oh))end
+  checkBounds(o,ow,oh)
+ end end
+end
+s:refreshModal();check(viewports()==0,'no unapproved row clones');check(textContains('9.225 kg') and textContains('Perfect'),'native actual school mass and quality');check(textContains('Sale: 364 Coins') and textContains('Stored · no income') and textContains('Display · shared income') and textContains('Coins/s'),'explicit sale vs pool vs stored labels');check(#widgets('FishSymbol_PEBBLEFIN')==1 and #widgets('RoundBody')==1 and #widgets('FishSymbol_BRISTLEBACK')==1 and #widgets('DorsalSpine1')==1 and #widgets('NeedleSnout')==1,'distinct native known silhouettes actually rendered');checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
+click('Details',mixed);check(textContains('1 small · 0 standard · 1 large') and textContains('Income: 0 Coins/s') and textContains('Base appeal: 14'),'actual mixed histogram, zero stored income, once-counted appeal');check(not button('ExhibitHere') or button('ExhibitHere').Active==false,'no impossible tank action');check(viewports()==0,'unapproved detail still glyph')
+click('CloseSpecimen');check(model.SelectedSpecimen==nil,'detail closes')
+click('FilterMenu_AnimalWater');click('Option_3');check(s.AnimalWater=='Saltwater'and textContains('Needlefin')and not textContains('Bristleback'),'actual water filter callback')
+click('FilterMenu_AnimalWater');click('Option_1');click('FilterMenu_AnimalRarity');click('Option_4');check(s.AnimalRarity=='Rare'and textContains('Bristleback')and textContains('Needlefin')and not textContains('Pebblefin'),'actual rarity callback')
+click('FilterMenu_AnimalRarity');click('Option_1');click('FilterMenu_AnimalSpecies');click('Option_3');check(s.AnimalSpecies=='BRISTLEBACK' and textContains('Bristleback'),'actual species filter callback')
+click('FilterMenu_AnimalSpecies');click('Option_1');click('Details',second);check(viewports()==0,'selected draft still rejected');approved:SetAttribute('TT_CollectionArtApproved',true);s:refreshModal();check(viewports()==1,'one exact approved hero viewport, not list clones');mesh.MeshId='';s:refreshModal();check(viewports()==0,'tagged empty mesh rejected');mesh.MeshId='rbxassetid://1';approved.Name='WrongTemplate';s:refreshModal();check(viewports()==0,'wrong species template rejected even tagged');approved.Name=Creature.Get('PEBBLEFIN').Model;approved:SetAttribute('TT_CollectionArtApproved',false)
+local cmds=#s.Commands;s:refreshModal();click('FavouriteSpecimen');check(#s.Commands==cmds+1 and s.Commands[#s.Commands].Action=='FavouriteSpecimen'and s.Commands[#s.Commands].Data.SpecimenId==second,'exact owner favourite callback')
+check(button('StoreSpecimen').Active==false,'cannot store through distant tank');model:setContext({OwnPlot=true,NearTankId='TankStarterA'});s:refreshModal();click('StoreSpecimen');check(s.Commands[#s.Commands].Action=='Store'and s.Commands[#s.Commands].Data.SpecimenId==second,'exact nearby store')
+cmds=#s.Commands;click('SellSpecimen');check(#s.Commands==cmds and button('ConfirmPermanentSale'),'sale requires explicit confirmation');local confirm=button('ConfirmPermanentSale');model:setContext({OwnPlot=false});confirm.Activated:Fire();check(#s.Commands==cmds,'stale sale callback revalidates real owner context');model:setContext({OwnPlot=true,NearTankId='TankStarterA'});local oldPrivate=model.Private;local fakeGeneration=Profile.Copy(oldPrivate);fakeGeneration.Generation=oldPrivate.Generation+1;model.Private=fakeGeneration;confirm.Activated:Fire();check(#s.Commands==cmds,'stale sale callback rejects newly admitted generation');model.Private=oldPrivate;model:setContext({OwnPlot=true,NearTankId='TankStarterA'});s:refreshModal();click('ConfirmPermanentSale');check(#s.Commands==cmds+1 and s.Commands[#s.Commands].Action=='Sell'and s.Commands[#s.Commands].Data.Confirm==true and s.Commands[#s.Commands].Data.SpecimenId==second,'exact approved confirm payload')
+local fields={'ClassName','Name','Visible','Enabled','Size','Position','AnchorPoint','Rotation','BackgroundColor3','BackgroundTransparency','ZIndex','LayoutOrder','CornerRadius','Thickness','Color','Transparency','Text','Font','TextSize','TextColor3','TextStrokeColor3','TextStrokeTransparency','TextWrapped','TextTruncate','TextXAlignment','TextYAlignment','Padding','PaddingLeft','PaddingRight','PaddingTop','PaddingBottom','CanvasPosition','ClipsDescendants','Selectable','Active','Scale'}
+local function convert(v)
+ local ty=typeof(v);if ty=='UDim2' then return {v.X.Scale,v.X.Offset,v.Y.Scale,v.Y.Offset}elseif ty=='UDim'then return {v.Scale,v.Offset}elseif ty=='Vector2' then return {v.X,v.Y}elseif ty=='Color3' then return {v.R,v.G,v.B}elseif ty=='ColorSequence'then local a={};for _,k in ipairs(v.Keypoints)do table.insert(a,{k.Time,k.Value.R,k.Value.G,k.Value.B})end;return a elseif ty=='EnumItem'then return tostring(v):match('([^%.]+)$')elseif type(v)=='string' or type(v)=='number'or type(v)=='boolean'then return v end
+end
+local function serial(o)local t={};for _,k in ipairs(fields)do local val=convert(o[k]);if val~=nil then t[k]=val end end;t.Children={};for _,x in ipairs(o:GetChildren())do table.insert(t.Children,serial(x))end;return t end
+local shots={};local function shot(name,w,h)
+ s.Width=w;s.Height=h;s:refreshModal();checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset);shots[name]={Size={w,h},Tree=serial(screen)}
+end
+s.SaleConfirm=nil;s.Model.SelectedSpecimen=nil;s.Panel='Index';s:refreshModal();check(textContains('3 / 6 species') and not textContains('Dartfin')and textContains('Undiscovered')and #widgets('FishSymbol_DARTFIN')==0 and #widgets('FishSymbol_MIREMAW')==0,'actual discovery summary and hidden entries without species symbol')
+shot('collection_index_phone',390,844);click('InspectDiscovery','Discovery_PEBBLEFIN');check(textContains('Lifetime: 2') and textContains('1 owned') and textContains('1 displayed')and textContains('UTC'),'index actual record fields');shot('collection_index_detail_phone',390,844)
+shot('collection_index_detail_small',280,653);s.IndexSelectedSpecies=nil;s.Panel='Animals';s.Model.SelectedSpecimen=nil;shot('collection_animals_phone',390,844);shot('collection_animals_small',280,653)
+s.Model.SelectedSpecimen=second;shot('collection_display_income_phone',390,844);check(textContains('Income: shared aquarium pool'),'displayed specimen detail explicitly pooled');s.Model.SelectedSpecimen=mixed;shot('collection_animals_detail_phone',390,844);shot('collection_animals_detail_small',280,653);shot('collection_animals_detail_desktop',480,720);gui.PreferredTextSize='Largest';shot('collection_animals_detail_large_text',390,844);gui.PreferredTextSize='Normal'
+s.Model.SelectedSpecimen=nil;s.AnimalFilterMenu='AnimalSpecies';shot('collection_species_filter_phone',390,844);s.AnimalFilterMenu=nil
+-- Native cargo buttons cannot mutate owner data even with a forged action call.
+local full=Profile.New(7,now);full.Generation=1;full.PlotId='Plot01';full.Tutorial.Skipped=true;local ok2,r2=Rules.SecureSpecimen(full,'PEBBLEFIN','Standard','GUPPY-01',1,'Perfect',now+2,nil,trip);check(ok2,'new real cargo render')
+vehicle.Phase='Flight';vehicle.Revision=2;model:vehicle(vehicle);model:profile(view(full));local cv=Rules.CaptureView(full);cv.SessionId=trip;cv.ExpeditionId=trip;cv.Phase='IDLE';cv.ServerTime=now+2;model:capture(cv);s.Panel='Inventory';s:refreshModal()
+check(textContains('1 / 3 pods') and textContains('2 / 18 kg') and textContains('1 fish in ordinary pods')and textContains('READ ONLY'),'native separate live cargo limits')
+for _,o in ipairs(s.Body:GetDescendants())do check(not o:IsA('GuiButton'),'cargo no mutating or fake controls')end
+shot('collection_cargo_phone',390,844);shot('collection_cargo_landscape',640,360)
+if process.args[1]then fs.writeFile(process.args[1],serde.encode('json',shots))end
+print('V12 collection UI authoritative rows, callbacks and geometry checks:',n,'fixtures:',(function()local total=0;for _ in pairs(shots)do total+=1 end;return total end)())

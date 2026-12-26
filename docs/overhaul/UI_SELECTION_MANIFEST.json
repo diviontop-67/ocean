@@ -1,0 +1,323 @@
+{
+  "BaseVisualCommit": "809d2b7d06f25eeac3fa764c3cd1ed408aa94b7a",
+  "HistoricalVisualManifestSHA256": "14a924a17f506c5eb96c98735e91fbb32a2df55ab75cc5ac29c1c06ea2f75e75",
+  "HistoricalAudioManifestSHA256": "5cf0eb72394ef836d370fc6d1d038622d3d84942c730222c64a5ea020de1e72e",
+  "HistoricalAudioSuccessorSHA256": "abcfc2f887159fc2842ee9b98a85ccaed6fbd58cbd969ba106eb745d225f5683",
+  "Scope": "Exact reviewed local UI, chart, collection, binding migration, native pointer/joystick coordinate correction, source-only fixture and documentation. No raw/media/art change, server authority or gameplay balancing, native Studio/import/push, monetization or future combat implementation. Self-describing ledger excludes itself.",
+  "ImmutableAssetTree": {
+    "Files": 432,
+    "Bytes": 286769926,
+    "SHA256": "008534303275c029fff53cbde21485bd901108896eea3a6b6393ea4e27a55174"
+  },
+  "ProtectedSourceTree": {
+    "Files": 82,
+    "Bytes": 1836462,
+    "SHA256": "2d33b7adbb66bdfb54f3c0c10d1ecd3214dc7753369633e0f2617f13f8f84488"
+  },
+  "Files": [
+    {
+      "Path": "README.md",
+      "BaseBytes": 2778,
+      "BaseSHA256": "9f2ee892648d11c866da649950da755ade983a339ceb1182a8d40d9af8f5c706",
+      "Bytes": 3050,
+      "SHA256": "984d5400730cb8e71a4d1f0cd75b768e9666b013aa0443ab91c8b2081f5fbbee",
+      "Reason": "Current source-first UI/native QA and navigation handoff links, exact-byte checkout guidance."
+    },
+    {
+      "Path": "docs/V12_NAVIGATION_CHART.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6913,
+      "SHA256": "be4f263f6bebc30f679fe654b4f6ec8bd3f76328f91d36492ef52d0430a08a63",
+      "Reason": "Exact chart geography, coordinate contract and runtime/native handoff."
+    },
+    {
+      "Path": "docs/overhaul/COLLECTION_UI_HANDOFF.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5179,
+      "SHA256": "2e39caeba8439b43f9c63670b3207b7efd12aa907af5f1b405cefddde9c01ae0",
+      "Reason": "Approved source-driven specimen collection and cargo/index UI handoff."
+    },
+    {
+      "Path": "docs/overhaul/MAP_BINDING_MIGRATION.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3653,
+      "SHA256": "5801393ab87f638067e97aa992a1af79a0a67342bf1ac193bc4ada791550c1c6",
+      "Reason": "Exact persistent control migration/remap and recovery protocol."
+    },
+    {
+      "Path": "docs/overhaul/UI_RUNTIME_INTEGRATION_QA.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 9613,
+      "SHA256": "2bf25bc008aeb6ed0a9da40b05d8fbb22d7790ed06a181eec954b3f1f276bf14",
+      "Reason": "Actual integrated client/UI/device and immutable-source validation, deferred native checks."
+    },
+    {
+      "Path": "docs/overhaul/UI_VISUAL_REFINEMENT.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5867,
+      "SHA256": "e3a7e16d073f6bcb4aaeebf1138cd16bcee19e8808e44b44202e94536344cb68",
+      "Reason": "Final approved UI composition, real tooltip, typography, styling and source fixture validation handoff."
+    },
+    {
+      "Path": "src/aquarium/AquariumCatalog.luau",
+      "BaseBytes": 15342,
+      "BaseSHA256": "64e2f4d12b06f8f6d16d9b25aa9d7c848c9e0a231b447654082ee960ebd772d5",
+      "Bytes": 17207,
+      "SHA256": "3472e01dc3d3f9e72c16167755dc79d71c06867a888cdb9bf76c065f1d7922e0",
+      "Reason": "Exact M Map / T Menu default and safe symbolic binding migration; no progression/economy change."
+    },
+    {
+      "Path": "src/aquarium/AquariumProfile.luau",
+      "BaseBytes": 15914,
+      "BaseSHA256": "ccb7f8f1730dad8553fc97a1424f453673c1e19062758715ed538db2a629383c",
+      "Bytes": 16215,
+      "SHA256": "15c375e64ca48f6bb3c653014d18114d6f66aa8336553f3b2e9df75ad1578644",
+      "Reason": "Additive strict old 14\u219215 key migration preserving durable profile and explicit user remaps."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 46702,
+      "SHA256": "9aad07879628947ebcde5031fcb6bbc476c50855ff54226c8ac375db7813cbdb",
+      "Reason": "Source-driven index/specimen/cargo UI, authoritative values, bounded actual art or honest glyph fallback."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 93745,
+      "BaseSHA256": "9f36d8d7be4875539bfc2bd4688856c48817c7719822912f795ece9b996fa568",
+      "Bytes": 112424,
+      "SHA256": "a1d8f9be06fe95d19fcbcb1b56d4e7ca5e66086b42706ca75a913e6a76b28fd4",
+      "Reason": "Approved current compact UI redesign, actual map/merchant/collection routing and nonzero-inset touch neutral correction."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIIconArt.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 17740,
+      "SHA256": "2e522e9e6c86f72b03aeff34705feab3c8bf05cb647278ada23a8b04a8ea2f04",
+      "Reason": "Approved original code-native nautical semantic icon illustrations; no image IDs or uploaded models."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUILayout.luau",
+      "BaseBytes": 10528,
+      "BaseSHA256": "4a3d6c0ef38577f541e1caee1e1c8bff420326be514b724e6add8efc116c4ed7",
+      "Bytes": 12522,
+      "SHA256": "f599e089ed240e9544b41e2215376d6ca1772f1a3f013d1d9eb473e713a4461f",
+      "Reason": "Responsive touch-safe uncluttered HUD, map and modal placement and accessibility."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMapRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 13707,
+      "SHA256": "0baee8cffd5b6cea11aacd07ef7fb5c38d9d9acca411050f3516ec43ba789748",
+      "Reason": "Read-only exact actual authored geography, public chart data and certified local waypoint validation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMapView.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 36989,
+      "SHA256": "ccf9db835f9cd8e653cc718477e082eae248d767aedf6aa95f561b3ebda9fcfa",
+      "Reason": "Original code-native map/chart presentation, actual safe pointer/gamepad geometry and bounded lifecycle."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIModel.luau",
+      "BaseBytes": 39936,
+      "BaseSHA256": "96b9d3a8772ea7aff10040b7491cf0a11c075d79899767d8643d05d3b905c1ad",
+      "Bytes": 41195,
+      "SHA256": "f4b4a11bc179d86bab6eb2b0276588cc0280b85f20049da92a474a69741796ec",
+      "Reason": "Read-only accepted map/collection context; preserve existing merchant and durable receipt gates."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUITheme.luau",
+      "BaseBytes": 16354,
+      "BaseSHA256": "6cb5198bdd1b8bc57dd59929f5357934631c086c7b86e1f826d811c9d73e821a",
+      "Bytes": 21182,
+      "SHA256": "3b97fbcfb6aea540a0e3c78cd078ea98e40166b30261d95916eef253b4da1207",
+      "Reason": "Approved original code-native illustrated colorful theme and actual HUD/menu presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIViews.luau",
+      "BaseBytes": 62999,
+      "BaseSHA256": "f2275707969e66ab3c0fa8bebf4a3759d08c5cdaa64d2734b9abe2f946355e21",
+      "Bytes": 72554,
+      "SHA256": "748d3e594d68d1263d370746d97cad47620660bbbd6780b02b9fd3e11751a8f6",
+      "Reason": "Approved native source modal and dealer/collection/settings views and truthful actions."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureClient.luau",
+      "BaseBytes": 39865,
+      "BaseSHA256": "a010202760e14b87034e88bcad7ed1fda110d859a5ca13fa5451be7e5f5ff13f",
+      "Bytes": 40351,
+      "SHA256": "b32a6e3edcfccc1bfeceec22a27b53af6963fcbfdfdaeba4986db9a750188157",
+      "Reason": "Narrow native CoreUISafeInsets versus viewport coordinate selection fix; unchanged LOS and server authority."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 29950,
+      "BaseSHA256": "70ce16cd3e21e315efd878b95af39bcdb980f50a6a67c76461fb6667e18e6220",
+      "Bytes": 35345,
+      "SHA256": "ef8e3060971f8e38c90a0e11af0729e8815354e3886c6bce37af73a9dda19ca5",
+      "Reason": "Actual accepted map/waypoint local adapters and explicit touch/viewport capture projection routing; no authority changes."
+    },
+    {
+      "Path": "src/submarine/SubmarineClientController.luau",
+      "BaseBytes": 20124,
+      "BaseSHA256": "be24148a22d764dc29e0402c30d4cac3750e0f1fb7f07a6fc6025f1dd92a0f6f",
+      "Bytes": 21843,
+      "SHA256": "c8bc1855c241a6bdfed502b01ae695952e7d3c1fc3742a00cce8b9c29eb81bdf",
+      "Reason": "Actual persisted M Map key, one press latch, valid local modal input and existing lease release."
+    },
+    {
+      "Path": "src/submarine/SubmarineMapNavigation.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8342,
+      "SHA256": "4e6cb12f81ba0208c08a361f0aa142a6e681d84fcb314cfe629025060d1bd84f",
+      "Reason": "Pure local waypoint lifetime, actual certifiable gate guidance and expedition proof; no autopilot/transport."
+    },
+    {
+      "Path": "tests/test_aquarium_v12_map_binding_migration.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 16021,
+      "SHA256": "d6e857fb92cb4349817e5d675c745b4cb6e4e7a211fcb57dd4a0b159740559aa",
+      "Reason": "Exact old custom key/profile durable migration and lost-ack rollback/retry tests."
+    },
+    {
+      "Path": "tests/test_overhaul_v12_ui.luau",
+      "BaseBytes": 28674,
+      "BaseSHA256": "cb45eb6049ed5bcdd9a69640e23df9e263f38500b9c13fd9f6cc681b325334b1",
+      "Bytes": 31817,
+      "SHA256": "1eeeb71fdc9f6521e1aeb4eb9a015e2eac85a2667093905ef3642346c7592d15",
+      "Reason": "Current UI reducer/layout acceptance, all device and safe geometry/interaction guards."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 6740,
+      "BaseSHA256": "c07fa00e2e1063b48fbfe07cf1a74fd01b783774ab11240fbe34dd4f35eb0c85",
+      "Bytes": 8366,
+      "SHA256": "7660faa2c11f8849d2a5c1473f5da7810bd79c066f6c270a24085ffc1409de9e",
+      "Reason": "Historical immutable original audio+visual ledgers unchanged; exact limited current UI source successor audit."
+    },
+    {
+      "Path": "tests/test_v12_capture_client_boundaries.luau",
+      "BaseBytes": 9195,
+      "BaseSHA256": "8d2a4673fabba0c63c9f340fb5f324893802560042f934036a42b4417a8b4e72",
+      "Bytes": 10611,
+      "SHA256": "51c57ecc62a3218d1b624d521ca2dc30b446a73e75e64e4a6a93f0cc7603c0c6",
+      "Reason": "Actual native-shaped nonzero-inset touch/mouse projection regression and unchanged LOS/trip guard."
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 63918,
+      "SHA256": "152b4048b39265d94b53c46e0bcf9e3c393978c012c47b11caa76417859232b1",
+      "Reason": "Actual deployed central client+real UI/input/map fixture, six compact/other device cases and durable Settings/remap."
+    },
+    {
+      "Path": "tests/test_v12_collection_ui.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 22346,
+      "SHA256": "19c26a80b04a6b532c26e22cd8c7de4af99dba4027dd6537fbd5fc681970f39e",
+      "Reason": "Actual source widget/source DTO, visibility, collection/cargo authorization and layout regression."
+    },
+    {
+      "Path": "tests/test_v12_illustrated_icon_art.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8348,
+      "SHA256": "0666424412a15a8c1889df902cf9f548c0e3768f866553306d52f726c8bbff9e",
+      "Reason": "Verified original native icon vocabulary, finite geometry, state and bounded GUI resources."
+    },
+    {
+      "Path": "tests/test_v12_map_navigation_input.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12515,
+      "SHA256": "1f0a595f872759975ae9697d0a20d9fa17a6950dcd858daaca44925ac44f795d",
+      "Reason": "Exact local chart route, gate/certification/trip lifetime, real held key and input lease tests."
+    },
+    {
+      "Path": "tests/test_v12_ui_map_rules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6704,
+      "SHA256": "2fc52867d3c52b826fcbec27a72c1b03905ac9dd57d711dab6abbaa471c91cc8",
+      "Reason": "Actual source map projection and real geometry/certification/click math."
+    },
+    {
+      "Path": "tests/test_v12_ui_map_view.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 15092,
+      "SHA256": "cbb888b052b6f77a4ea15808b2e42c860e32b246bae39bee0fec7f8528fff4e8",
+      "Reason": "Actual source GUI map canvas/events, correct native coordinates and bounded responsive structure."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6711,
+      "SHA256": "ef4e7c24d2adeb07b757b42a51c3ab791be6c2c9d3a908867afbbaa11c1ad04f",
+      "Reason": "Exact UI scope successor ledger, immutable asset and protected runtime tree verification."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_collection_fixture.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2781,
+      "SHA256": "2bd0d68efec4a9f9d4b29785bbcc12ea7b7c58c65f8622f41b53166f90560f7c",
+      "Reason": "Source-driven offline collection fixture renderer, no asset imports or preview media committed."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "BaseBytes": 64844,
+      "BaseSHA256": "e041e6440628f2ff7c39922604223dae1b1fcbcfd0500bc770578700d1f2ff15",
+      "Bytes": 90768,
+      "SHA256": "aba01ec3c8c0022fbb60d241e5fc6bafc3c2c26559de76e57ab7499590354f80",
+      "Reason": "Actual current source UI widget regression and source-tree preview fixture; scratch-only output."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.py",
+      "BaseBytes": 15008,
+      "BaseSHA256": "19525c2e0238076424101c92341f7cd4ce5e302ad2284b63dde3329ff3e40394",
+      "Bytes": 18450,
+      "SHA256": "bbeacbaa151e2fb28b98aba62f9cfaf4d504d826bce14ba661cfa650306e608c",
+      "Reason": "Source-derived offline illustrative renderer, scratch-only output."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_icon_contact.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5056,
+      "SHA256": "32ab6bd7424e811811f458f4d8f9206292eb14a09c746d5feb2281ebcad6ef69",
+      "Reason": "Source-only original native icon contact renderer; optional scratch output, no image media committed."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_map_view_fixture.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8323,
+      "SHA256": "b04b41af44db2592f1cb8d58feb382503372eb5e8be0019a3c528036e63e53ef",
+      "Reason": "Source-driven offline chart fixture renderer, no external art or native claims."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 16765,
+      "BaseSHA256": "cdca6a47cdb9f052f6cebaacb1c9825973308839d87ebff484313746a3aa530f",
+      "Bytes": 17681,
+      "SHA256": "527c94a66d09239056910c19689af409e2dfc0888017e99a8a13c428a13cc50e",
+      "Reason": "Exactly five additional client-safe UI/navigation ModuleScripts; original server boundaries and V1.2-only map intact."
+    }
+  ]
+}

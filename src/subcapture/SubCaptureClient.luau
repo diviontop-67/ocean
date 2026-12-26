@@ -428,8 +428,13 @@ function Client:SelectTarget(id)
 	if not x or x.Snapshot.Claimed then return false end
 	self.Selected=id;self:_publish();return true
 end
-function Client:SelectAtScreenPoint(screen)
+function Client:SelectAtScreenPoint(screen,coordinateSpace)
 	if typeof(screen)~="Vector2" or not self:_matches(self.State) or self.State.Phase~="IDLE" then return false end
+	if coordinateSpace~=nil and coordinateSpace~="Viewport" and coordinateSpace~="CoreUI" then return false end
+	-- Touch InputObject.Position includes the Roblox GUI inset (CoreUI).
+	-- Mouse GetMouseLocation and the gamepad camera centre use viewport pixels.
+	-- Project in the caller's exact space; never offset the actual world ray.
+	local coreUI=coordinateSpace=="CoreUI"
 	local camera=Workspace.CurrentCamera;if not camera then return false end
 	-- Same physical solid inclusion as authoritative ClearPath. Invisible
 	-- carrier roots, fish cosmetics and noncollidable decor never obstruct
@@ -441,7 +446,9 @@ function Client:SelectAtScreenPoint(screen)
 	params.FilterDescendantsInstances=include;params.IgnoreWater=true;params.RespectCanCollide=true
 	local best,bestDistance=nil,math.huge
 	for id,x in pairs(self.Visuals) do
-		local p,onScreen=camera:WorldToViewportPoint(x.Snapshot.Position)
+		local p,onScreen
+		if coreUI then p,onScreen=camera:WorldToScreenPoint(x.Snapshot.Position)
+		else p,onScreen=camera:WorldToViewportPoint(x.Snapshot.Position)end
 		if onScreen and p.Z>0 and not x.Snapshot.Claimed then
 			local dist=(Vector2.new(p.X,p.Y)-screen).Magnitude
 			local radius=math.clamp(x.Snapshot.Length/p.Z*camera.ViewportSize.Y*.44,28,78)

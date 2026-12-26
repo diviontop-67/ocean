@@ -16,6 +16,15 @@ while player.Parent==Players and (Workspace:GetAttribute("TT_SubmarineRuntimeRea
 if player.Parent~=Players then return end
 local sid=Workspace:GetAttribute("TT_V12WorldSessionId")
 if type(sid)~="string"then return end
+-- Gameplay is landscape-only on mobile. This is the native preference,
+-- not a claim that a physical device has already rotated. Keep safe layout
+-- during the brief transition; do not modify the original title experience.
+local pg=player:WaitForChild("PlayerGui")
+local previousOrientation=nil
+if UIS.TouchEnabled then
+	previousOrientation=pg.ScreenOrientation
+	pg.ScreenOrientation=Enum.ScreenOrientation.LandscapeSensor
+end
 local namespace=RS:WaitForChild("TempestTide"):WaitForChild("V12")
 local remotes=namespace:WaitForChild("Remotes")
 local R={}
@@ -36,6 +45,7 @@ local WorldSurface=mod("OverhaulWorldShared","WorldSurfacePresentation")
 local Config=mod("SubmarineShared","SubmarineConfig")
 local Context=mod("SubmarineShared","SubmarineInteractionContext")
 local Controller=mod("SubmarineShared","SubmarineClientController")
+local Navigation=mod("SubmarineShared","SubmarineMapNavigation")
 local RigController=mod("SubmarineShared","SubmarineRigClient")
 local HangarPreview=mod("SubmarineShared","SubmarineHangarPreview")
 local Pods=mod("SubmarineShared","SubmarinePodPresentation")
@@ -46,7 +56,7 @@ local Catalog=mod("AquariumShared","AquariumCatalog")
 local MerchantCatalog=mod("AquariumShared","MerchantCatalog")
 local CreatureCatalog=mod("SubcaptureShared","CreatureCatalog")
 local flight,capture,ui
-local plots,profile,researchState={},nil,nil
+local plots,profile={},nil
 local manualRoute,tutorialRoute,tutorialActive=nil,nil,false
 local rebindAction,rebindToken=nil,0
 local connections={}
@@ -104,7 +114,7 @@ local function captureAction(action,extra)
 		local camera=Workspace.CurrentCamera;if not camera then return false end
 		local p=if action=="SelectCenter"then camera.ViewportSize*.5 elseif action=="SelectTouch"and typeof(extra)=="Vector2"then extra else UIS:GetMouseLocation()
 		local old=view.SelectedTarget
-		local ok=capture:SelectAtScreenPoint(p)
+		local ok=capture:SelectAtScreenPoint(p,if action=="SelectTouch"then "CoreUI"else "Viewport")
 		if ok and action=="SelectPointer"and old then
 			local selected=capture:GetView().SelectedTarget
 			if selected and selected.Id==old.Id then return captureAction("PrimaryBegin",source)end
@@ -119,9 +129,58 @@ local function aim(x,y,depth)
 end
 -- Selecting a destination is local navigation guidance only. It never
 -- writes avatar or vehicle pose and never implies a server teleport.
+local function navigationState()
+	if Workspace:GetAttribute("TT_V12WorldSessionId")~=sid or Workspace:GetAttribute("TT_SubmarineRuntimeReady")~=true or Workspace:GetAttribute("StormMenuActive")==true then return nil end
+	return flight and flight:getState()
+end
+local function resolveWaypoint(state)
+	if not manualRoute or not manualRoute.Navigation then return nil end
+	if not Navigation.Observe(manualRoute.Navigation,state)then manualRoute=nil;return nil end
+	local view=Navigation.Resolve(manualRoute.Navigation,state)
+	if not view then manualRoute=nil;return nil end
+	view.Suspended=tutorialActive
+	return view
+end
+local function setWaypoint(position,name)
+	local state=navigationState()
+	local nav,why=Navigation.New(state,position,name)
+	if not nav then return false,why end
+	local view,reason=Navigation.Resolve(nav,state)
+	if not view then return false,reason end
+	-- One local destination shared with manual Research/home navigation.
+	-- An invalid tap never clears the previous valid destination.
+	manualRoute={Name=nav.Name,Position=position,Navigation=nav};return true,nil
+end
+local function clearWaypoint()
+	if manualRoute and manualRoute.Navigation then manualRoute=nil end
+	return true
+end
+local function getWaypoint()return resolveWaypoint(navigationState())end
+local function getNavigationState()
+	local state=navigationState();local nav=Navigation.NavigationState(state,resolveWaypoint(state))
+	if not nav then return nil end
+	nav.Now=Workspace:GetServerTimeNow()
+	local research=ui and ui.Model.Research
+	nav.SurveySites=research and research.Sites or nil
+	nav.WorldEvent=ui and ui.Model.WorldEvent or nil
+	nav.OwnPlotId=profile and profile.PlotId==state.DockId and profile.PlotId or state.DockId
+	if state.Phase=="Docked"then
+		-- Chart icon is the actual standing avatar, not the submarine's
+		-- offshore parking marker. DockPosition remains the accepted berth
+		-- used when choosing a pending underwater destination.
+		local char=player.Character;local actor=char and char:FindFirstChild("HumanoidRootPart")
+		local pose=actor and actor:IsA("BasePart")and actor.CFrame or nil
+		nav.Position=pose and pose.Position or nil;nav.LookVector=pose and pose.LookVector or nil
+		nav.Forward=nav.LookVector;nav.Heading=nil
+		local f=nav.LookVector
+		if f and f.X*f.X+f.Z*f.Z>1e-8 then nav.Heading=(math.deg(math.atan2(f.X,-f.Z))+360)%360 end
+	end
+	return nav
+end
 local function setRoute(name,position)
-	if typeof(position)~="Vector3"then return false end
-	manualRoute={Name=name,Position=position};return true
+	local state=navigationState()
+	if not state or state.Phase~="Docked"or typeof(position)~="Vector3"then return false end
+	manualRoute={Name=name,Position=position,Ground=true,Generation=state.Generation,VehicleId=state.VehicleId,WorldSessionId=state.WorldSessionId};return true
 end
 local function visit(id)
 	if not WorldConfig.GetPlot(id)then return false end
@@ -129,7 +188,7 @@ local function visit(id)
 	if s and s.Phase~="Docked"then
 		local position=s.DockPosition
 		if typeof(position)~="Vector3"then return false end
-		setRoute("HOME DOCK",position)
+		if not setWaypoint(position,"HOME DOCK")then return false end
 		if ui then ui:notify("Return to your dock","Steer toward the marked home berth. Slow down before docking.","info")end
 	else
 		local world=Workspace:FindFirstChild(WorldConfig.WorldModelName)
@@ -172,9 +231,10 @@ local function guideStation(kind,id)
 	return point and setRoute(string.upper(kind),point.Position)or false
 end
 local function guideSite(id)
-	if not researchState then return false end
-	for _,site in ipairs(researchState.Sites or {})do
-		if site.Id==id and typeof(site.Position)=="Vector3"then return setRoute(site.Name or id,site.Position)end
+	local research=ui and ui.Model.Research
+	if not research then return false end
+	for _,site in ipairs(research.Sites or {})do
+		if site.Id==id and typeof(site.Position)=="Vector3"then return setWaypoint(site.Position,site.Name or id)end
 	end
 	return false
 end
@@ -213,7 +273,11 @@ local function guideTutorial(kind,id,_position,label)
 	end
 	if typeof(pos)~="Vector3"then return false end
 	local short=if type(label)=="string"then label:sub(1,32)else "GO HERE"
-	tutorialRoute={Name=short,Position=pos,Kind=kind,Id=id};return true
+	tutorialRoute={Name=short,Position=pos,Kind=kind,Id=id}
+	-- The trusted home destination also uses the real water gate if the
+	-- tutorial asks a dual-certified frame to return across the boundary.
+	if kind=="Home"then tutorialRoute.Navigation=Navigation.New(state,pos,short)end
+	return true
 end
 -- One local accessibility/audio preview; durable owner mutation is made
 -- once by UI, and confirmed profile snapshots reconcile local preferences.
@@ -243,6 +307,7 @@ local actions={
 	setContext=function(ctx)if ctx~="InteractionModal"then rebindAction=nil end;if flight then flight:setContext(ctx)end end,
 	capture=captureAction,aimDelta=aim,useAbility=function()return flight and flight:invoke("UseAbility")end,owner=function(cmd)R.AquariumAction:FireServer(cmd)end,
 	openMerchant=openMerchant,requestPlots=function()R.AquariumPlotsRequest:FireServer()end,visit=visit,guideStation=guideStation,guideSite=guideSite,guideTutorial=guideTutorial,clearTutorialGuide=clearTutorialGuide,setPreference=setPreference,
+	setWaypoint=setWaypoint,clearWaypoint=clearWaypoint,getWaypoint=getWaypoint,getNavigationState=getNavigationState,
 	captureBinding=function(action)
 		if not flight or not flight:isBindingAction(action)or flight.Context~="InteractionModal"then return false end
 		rebindAction=action;rebindToken+=1
@@ -256,7 +321,11 @@ local actions={
 }
 flight=Controller.new({Player=player,World=Workspace,Remotes=R,Settings=settings,
 	CaptureAction=captureAction,AimDelta=aim,ReleaseAction=function()if ui then ui:_releaseAll()end end,PrimaryAction=function()if ui then return ui:contextAction()end;return false end,
+	MapAction=function()if ui then return ui:toggleMap()end;return false end,
+	MapModalOpen=function()return ui~=nil and ui.Model.Panel=="Map"end,
 	StateChanged=function(state)
+        if manualRoute and manualRoute.Navigation and not Navigation.Observe(manualRoute.Navigation,state)then manualRoute=nil
+        elseif manualRoute and manualRoute.Ground and (state.Phase~="Docked"or manualRoute.Generation~=state.Generation or manualRoute.VehicleId~=state.VehicleId or manualRoute.WorldSessionId~=state.WorldSessionId)then manualRoute=nil end
         local view=flight.CapturePresentation
         if state.Phase~="Flight"and state.Phase~="Capture" or view and view.SessionId~=state.ExpeditionId then
             flight:setCapturePresentation(nil);flight:setCaptureTarget(nil)
@@ -322,7 +391,7 @@ capture=Capture.new({RequestRemote=R.SubCaptureRequest,StateRemote=R.SubCaptureS
 		local target=view.Target
 		flight:setCaptureTarget(target and (target.AnchorPoint or target.Position));flight:setCapturePresentation(view)
 	end})
-ui=UI.new({Player=player,OwnerUserId=player:GetAttribute("TT_V12OwnerKey"),World=Workspace,Actions=actions,Catalog=Catalog,Frames=Config.Frames,Templates=Templates,Settings=settings})
+ui=UI.new({Player=player,OwnerUserId=player:GetAttribute("TT_V12OwnerKey"),World=Workspace,WorldConfig=WorldConfig,Actions=actions,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Templates=Templates,Settings=settings})
 ui:setSession(sid);ui:start()
 local function syncAcceptedProfile()
     local state=ui.Model.Private
@@ -361,7 +430,7 @@ end)
 connect(R.AquariumPlotsState.OnClientEvent,function(rows)
 	if ui:applyPublicPlots(rows)then plots=ui.Model.PublicPlots end
 end)
-connect(R.ResearchState.OnClientEvent,function(doc)if ui.applyResearch and ui:applyResearch(doc)then researchState=doc end end)
+connect(R.ResearchState.OnClientEvent,function(doc)if ui.applyResearch then ui:applyResearch(doc)end end)
 connect(R.WorldEventState.OnClientEvent,function(doc)eventVisual:ApplySnapshot(doc,sid);if ui.applyWorldEvent then ui:applyWorldEvent(doc)end end)
 rig=RigController.new(Workspace,Run);rig.ReducedMotion=settings.ReducedMotion==true
 flight:start()
@@ -374,10 +443,10 @@ routePart.Transparency=1;routePart.Parent=Workspace
 local bb=Instance.new("BillboardGui");bb.Name="RouteMarker";bb.Size=UDim2.fromOffset(156,68);bb.AlwaysOnTop=true;bb.Enabled=false;bb.Parent=routePart
 local arrow=Instance.new("TextLabel");arrow.Size=UDim2.fromScale(1,.60);arrow.BackgroundTransparency=1;arrow.Text="▼";arrow.TextColor3=Color3.fromRGB(255,220,86);arrow.TextStrokeTransparency=.2;arrow.TextScaled=true;arrow.Font=Enum.Font.GothamBlack;arrow.Parent=bb
 local label=Instance.new("TextLabel");label.Position=UDim2.fromScale(0,.60);label.Size=UDim2.fromScale(1,.40);label.BackgroundColor3=Color3.fromRGB(12,50,65);label.BackgroundTransparency=.12
-label.TextColor3=Color3.fromRGB(245,252,237);label.Font=Enum.Font.GothamBold;label.TextSize=15;label.Parent=bb
+label.TextColor3=Color3.fromRGB(245,252,237);label.Font=Enum.Font.GothamBold;label.TextSize=15;label.TextScaled=true;label.Parent=bb
 local guideGui=Instance.new("ScreenGui");guideGui.Name="TT_V12RouteEdge";guideGui.IgnoreGuiInset=true;guideGui.ResetOnSpawn=false;guideGui.DisplayOrder=27;guideGui.Parent=player:WaitForChild("PlayerGui")
 local edge=Instance.new("TextLabel");edge.AnchorPoint=Vector2.new(.5,.5);edge.Size=UDim2.fromOffset(48,48);edge.BackgroundTransparency=1;edge.Text="▶";edge.TextScaled=true;edge.TextColor3=Color3.fromRGB(255,220,86);edge.TextStrokeTransparency=.15;edge.Font=Enum.Font.GothamBlack;edge.Visible=false;edge.Parent=guideGui
-local edgeText=Instance.new("TextLabel");edgeText.AnchorPoint=Vector2.new(.5,.5);edgeText.Size=UDim2.fromOffset(128,24);edgeText.BackgroundColor3=Color3.fromRGB(12,50,65);edgeText.BackgroundTransparency=.1;edgeText.TextColor3=Color3.fromRGB(245,252,237);edgeText.Font=Enum.Font.GothamBold;edgeText.TextSize=15;edgeText.Visible=false;edgeText.Parent=guideGui
+local edgeText=Instance.new("TextLabel");edgeText.AnchorPoint=Vector2.new(.5,.5);edgeText.Size=UDim2.fromOffset(148,24);edgeText.BackgroundColor3=Color3.fromRGB(12,50,65);edgeText.BackgroundTransparency=.1;edgeText.TextColor3=Color3.fromRGB(245,252,237);edgeText.Font=Enum.Font.GothamBold;edgeText.TextSize=15;edgeText.TextScaled=true;edgeText.Visible=false;edgeText.Parent=guideGui
 local timer=0;local viewed,lastContext=nil,nil
 connect(Run.Heartbeat,function(dt)
 	timer+=dt;if timer<.25 then return end;timer=0
@@ -395,14 +464,22 @@ connect(Run.Heartbeat,function(dt)
 	local key=tostring(ctx.NearDock)..":"..tostring(ctx.NearForge)..":"..tostring(ctx.NearHarbor)..":"..tostring(ctx.NearBuild)..":"..tostring(ctx.NearRegister)..":"..tostring(ctx.NearTankId)..":"..tostring(ctx.NearSocketId)..":"..tostring(ctx.NearExpansionRoomId)..":"..tostring(ctx.NearExpansionTankId)..":"..tostring(ctx.OwnPlot)..":"..tostring(ctx.NearMerchantId)..":"..tostring(ctx.NearMerchantUnavailableId)
 	if key~=lastContext then lastContext=key;ui:setContext(ctx)end
 
+	-- Suppress the manual route during tutorial; preserve its chosen pin.
+	-- A chart/modal owns the screen until closed, with no duplicate marker
+	-- over a purchase, map, or tutorial control panel.
+	local mapView=resolveWaypoint(navigationState())
 	local route=if tutorialActive then tutorialRoute else manualRoute
+	local routeView=if tutorialActive and route and route.Navigation then Navigation.Resolve(route.Navigation,s)elseif not tutorialActive then mapView else nil
+	if route and route.Navigation and (not routeView or routeView.Pending)then route=nil end
+	if ui and ui.Model.Panel then route=nil end
+	if not s or (s.Phase~="Flight"and s.Phase~="Capture"and s.Phase~="Docked")or s.CrashRecoveryPending==true or Workspace:GetAttribute("TT_V12WorldSessionId")~=sid or Workspace:GetAttribute("TT_SubmarineRuntimeReady")~=true then route=nil end
 	local camera=Workspace.CurrentCamera
 	if route and route.Kind=="Creature"then
 		local found=false;local view=capture:GetView()
 		for _,e in ipairs(view.Creatures or {})do if e.Id==route.Id and not e.Claimed then route.Position=e.Position;found=true;break end end
 		if not found then route=nil end
 	end
-	local target=route and route.Position
+	local target=route and (routeView and routeView.Next or route.Position)
 	local pos=if s and s.Phase~="Docked"then s.Position else root and root.Position
 	if typeof(target)=="Vector3"and typeof(pos)=="Vector3"and camera then
 		local dist=(target-pos).Magnitude
@@ -410,23 +487,31 @@ connect(Run.Heartbeat,function(dt)
 		local v,onScreen=camera:WorldToViewportPoint(routePart.Position)
 		local visible=dist>3 and Workspace:GetAttribute("StormMenuActive")~=true
 		bb.Enabled=visible and onScreen and v.Z>0
-		label.Text=route.Name
-		edge.Visible=visible and not bb.Enabled;edgeText.Visible=edge.Visible;edgeText.Text=route.Name
+		local title=if routeView then string.format("%s · %dm",routeView.NextName:sub(1,18),math.floor(dist+.5))else route.Name
+		label.Text=title
+		edge.Visible=visible and not bb.Enabled;edgeText.Visible=edge.Visible;edgeText.Text=title
 		if edge.Visible then
 			local size=camera.ViewportSize;local center=size*.5
+			if size.X<180 or size.Y<140 then edge.Visible=false;edgeText.Visible=false;return end
 			local d=Vector2.new(v.X-center.X,v.Y-center.Y);if v.Z<0 then d=-d end
 			if d.Magnitude<.1 then d=Vector2.new(0,-1)end
-			local unit=d.Unit;local limit=math.min((center.X-52)/math.max(math.abs(unit.X),.001),(center.Y-74)/math.max(math.abs(unit.Y),.001))
+			local unit=d.Unit;local mx,my=math.min(76,center.X*.75),math.min(80,center.Y*.75)
+			local limit=math.min((center.X-mx)/math.max(math.abs(unit.X),.001),(center.Y-my)/math.max(math.abs(unit.Y),.001))
 			local p=center+unit*math.max(1,limit)
 			edge.Position=UDim2.fromOffset(p.X,p.Y);edge.Rotation=math.deg(math.atan2(unit.Y,unit.X))
-			edgeText.Position=UDim2.fromOffset(math.clamp(p.X,70,size.X-70),math.clamp(p.Y+34,20,size.Y-20))
+			edgeText.Position=UDim2.fromOffset(math.clamp(p.X,mx,size.X-mx),math.clamp(p.Y+34,20,size.Y-20))
 		end
 	else bb.Enabled=false;edge.Visible=false;edgeText.Visible=false end
 end)
-local pg=player:WaitForChild("PlayerGui");pg:SetAttribute("TT_SubmarineClientReady",true)
+pg:SetAttribute("TT_SubmarineClientReady",true)
 script.Destroying:Connect(function()
 	for _,c in ipairs(connections)do c:Disconnect()end
 	for _,visual in ipairs(visuals)do visual:Stop()end
 	rig:Destroy();flight:destroy();capture:Destroy();ui:destroy();routePart:Destroy();guideGui:Destroy()
 	pg:SetAttribute("TT_SubmarineClientReady",nil)
+	-- Only restore the preference this gameplay client acquired. Another
+	-- owner may already have intentionally selected a different mode.
+	if previousOrientation~=nil and pg.ScreenOrientation==Enum.ScreenOrientation.LandscapeSensor then
+		pg.ScreenOrientation=previousOrientation
+	end
 end)

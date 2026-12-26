@@ -7,8 +7,8 @@ local Profile=require('../src/aquarium/AquariumProfile')
 local n=0
 local function check(x,msg)n+=1;assert(x,msg)end
 local sizes={{320,568},{360,640},{390,844},{844,390},{640,360},{720,320},{800,480},{1024,600},{1366,768},{1920,1080},{280,653}}
-local visibleFlight={'Objective','Wallet','Index','More','Region','Target','Status','Pods','Primary','Secondary','Weapon1','Weapon2','Sonar','Ability'}
-local visibleDock={'Objective','Wallet','Index','More','Region','Primary','Quickbar','PlotDirectory','Visitor'}
+local visibleFlight={'Objective','Wallet','Index','More','Map','Region','Target','Status','Pods','Primary','Secondary','Weapon1','Weapon2','Sonar','Ability'}
+local visibleDock={'Objective','Wallet','Index','More','Map','Region','Primary','Quickbar','PlotDirectory','Visitor'}
 for _,size in ipairs(sizes)do for _,input in ipairs({'Keyboard','Gamepad','Touch'})do for _,mode in ipairs({'Flight','Combat','Capture','Boss','Dock','Aquarium','Visit'})do
  local m=L.layout(size[1],size[2],{Left=4,Right=4,Top=36,Bottom=12},input,mode)
  local list=if mode=='Flight' or mode=='Combat' or mode=='Capture' or mode=='Boss' then table.clone(visibleFlight) else table.clone(visibleDock)
@@ -18,11 +18,26 @@ for _,size in ipairs(sizes)do for _,input in ipairs({'Keyboard','Gamepad','Touch
  for _,id in ipairs(list)do if not (m.Compact and id=='PlotDirectory') then table.insert(filtered,id)end end;list=filtered
  for i,id in ipairs(list)do local a=m[id] or (m.Tabs and m.Tabs[id]);if a then
    check(L.inside(a,m.Safe),string.format('%s outside %sx%s %s %s',id,size[1],size[2],input,mode))
-   if id=='Primary' or id=='Secondary' or id=='More' or id=='Objective' or id=='Index' or id=='Build' or id=='Animals' or id=='Supplies' or id=='Manage' then check(a.W>=44 and a.H>=44,id..' tap')end
+   if id=='Primary' or id=='Secondary' or id=='More' or id=='Objective' or id=='Map' or id=='Index' or id=='Build' or id=='Animals' or id=='Supplies' or id=='Manage' then check(a.W>=44 and a.H>=44,id..' tap')end
    for j=i+1,#list do local other=list[j];local b=m[other] or(m.Tabs and m.Tabs[other]);if b then check(not L.overlap(a,b),string.format('%s overlaps %s on %sx%s %s %s',id,other,size[1],size[2],input,mode)) end end
   end end
+ if m.MapMini then
+  check(L.inside(m.MapMini,m.Safe),'optional mini safe')
+  for _,id in ipairs(list)do local other=m[id] or (m.Tabs and m.Tabs[id]);if other then check(not L.overlap(m.MapMini,other),'mini safe: '..id)end end
+ end
+ local chart=L.modal(size[1],size[2],{Left=4,Right=4,Top=36,Bottom=12},'Map');check(L.inside(chart.Panel,m.Safe) and chart.Close.W>=44 and chart.Close.H>=44,'full chart safe')
  local dialog=L.modal(size[1],size[2],{Left=4,Right=4,Top=36,Bottom=12},'Hangar');check(L.inside(dialog.Panel,m.Safe),'modal safe');check(dialog.Close.W>=44 and dialog.Close.H>=44,'close tap')
+ if dialog.Wide then local localPanel={X=0,Y=0,W=dialog.Panel.W,H=dialog.Panel.H};for _,k in ipairs({'Rail','Preview','Detail'})do check(dialog[k] and L.inside(dialog[k],localPanel),'actual showroom '..k..' within modal')end;check(not L.overlap(dialog.Rail,dialog.Preview) and not L.overlap(dialog.Rail,dialog.Detail) and not L.overlap(dialog.Preview,dialog.Detail),'three independent showroom lanes');check(dialog.Rail.W>=44 and dialog.Rail.H>=330 and dialog.Preview.W>0,'large hero and accessible category rail')end
 end end end
+for _,size in ipairs({{844,390},{720,320},{640,360},{932,430}})do
+ local l=L.modal(size[1],size[2],{Left=4,Right=4,Top=36,Bottom=12},'Hangar',{Touch=true})
+ check(l.CompactLandscape and l.Wide,'mobile landscape-first showroom')
+ local b={X=0,Y=0,W=l.Panel.W,H=l.Panel.H}
+ for _,key in ipairs({'Rail','Preview','Detail'})do check(L.inside(l[key],b),'compact landscape '..key..' inside panel')end
+ check(not L.overlap(l.Rail,l.Preview) and not L.overlap(l.Rail,l.Detail) and not L.overlap(l.Preview,l.Detail),'compact landscape lanes separate')
+ check(l.Rail.H>=192 and l.Rail.W>=44 and l.Preview.W>0,'four actual 44px tab slots fit landscape')
+end
+local portrait=L.modal(390,844,{},'Hangar',{Touch=true});check(not portrait.Wide and not portrait.CompactLandscape,'temporary portrait still safe compact fallback')
 print('layout bounds',n)
 local m=U.new(7);check(m:setSession('session'),'session');local function vehicle(rev,phase,gen)
  return {OwnerUserId=7,WorldSessionId='session',Generation=gen or 2,VehicleId='sub-7',Revision=rev,Phase=phase,FrameId='GUPPY-01',CanBoard=phase=='Docked',CanDock=false,Hull=100,HullMax=100,Shield=50,ShieldMax=50}
@@ -61,7 +76,10 @@ check(R.Milestone(tutorialProfile,'Moved',true,now),'move proof');profileView();
 local function cs(phase,chosen,pods,enabled)
  now+=1;local s={SessionId='guideWorld:1:guideSub',ServerTime=now,Phase=phase,Creatures={selected},SelectedTarget=chosen and selected or nil,CanEnter=chosen,Target=phase=='AIM' and selected or nil,PodCount=pods or 0,PodCapacity=3,SonarReadyAt=500,CaptureEnabled=enabled==true};check(guideModel:capture(s),'tutorial capture snapshot')
 end
-cs('IDLE',false);step('Sonar','UI','Primary');check(R.Milestone(tutorialProfile,'Sonar','PEBBLEFIN',now),'sonar proof');profileView();step('Capture','World','Creature');cs('IDLE',true);step('Capture','UI','Primary');vstate('Capture');cs('AIM',true,0,true);step('Capture','UI','Primary')
+cs('IDLE',false);step('Sonar','UI','Primary');check(R.Milestone(tutorialProfile,'Sonar','PEBBLEFIN',now),'sonar proof');profileView();step('Capture','World','Creature');cs('IDLE',true);step('Capture','UI','Primary');vstate('Capture');cs('AIM',true,0,false);step('Capture',{Keyboard='World',Gamepad='World',Touch='UI'},{Keyboard='Creature',Gamepad='Creature',Touch='RightStick'})
+check(guideModel:guidance('Touch',now,C,true).Widget=='AimToggle','switch steer to aim first');check(guideModel:guidance('Keyboard',now,C).Text=='LINE UP NET','one exact concise aim instruction')
+local invalidDeadline=table.clone(guideModel.Capture);invalidDeadline.ServerTime=now+.1;invalidDeadline.CaptureDeadline=now-.1;check(guideModel:capture(invalidDeadline),'expired aim snapshot');check(guideModel:guidance('Keyboard',now,C)==nil and guideModel:guidance('Touch',now,C)==nil,'expired aim instructions suppressed')
+cs('AIM',true,0,true);step('Capture','UI','Primary')
 local okCatch,receipt=R.SecureSpecimen(tutorialProfile,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',now);check(okCatch,'capture proof');profileView();vstate('Flight');cs('IDLE',false,1);step('Return','World','Home');check(guideModel:primary(now).Action=='PlotHome','first single specimen return primary');vstate('Flight',false,true);step('Return','UI','Primary')
 check(R.Unload(tutorialProfile,now),'unloaded proof');profileView();vstate('Docked');step('Choose','World','OwnAquarium');guideModel:viewPlot({PlotId='Plot01',Generation=1,OwnerUserId=13,Occupied=true});guideModel:setContext({OwnPlot=true});step('Choose','World','Tank');guideModel:setContext({OwnPlot=true,NearTankId='TankStarterA',NearRegister=true,NearBuild=true});step('Choose','UI','Primary');check(guideModel:primary(now).Action=='Panel:Animals','near tank wins tutorial over overlapping register/build')
 check(R.ApplyOwner(tutorialProfile,'Exhibit',{SpecimenId=receipt.SpecimenId,TankId='TankStarterA'},now),'exhibit proof');now+=300;profileView();step('Income','UI','Primary');check(guideModel:primary(now).Action=='Owner:CollectIncome','register action exact')
@@ -153,4 +171,9 @@ local ok2,res2=reg:Reserve(12);check(ok2 and reg:Activate(12,res2.Generation),'s
 local wrong=table.clone(pub.PublicPlots[1]);wrong.OwnerUserId=11;wrong.Revision=999;check(not pub:plotList({wrong}) and pub.PublicPlots[1].OwnerUserId==12,'same generation impossible owner change rejected')
 local wrongSession=sv:GetPublicPlotList();wrongSession.SessionId='other-world';check(not pub:plotList(wrongSession),'wrong public list session rejected')
 pub:setSession('new-world');check(pub:plotList(reserveList) and not pub.PublicPlots[1].Occupied,'new world resets monotonic plot state')
+local nav=U.new(7);nav:setSession('session');check(not nav:mapAvailable() and not nav:open('Map'),'no Map before actual carrier')
+nav:vehicle(vehicle(100,'Docked'));check(nav:mapAvailable() and nav:open('Map'),'home map permitted');nav:open(nil)
+nav:vehicle(vehicle(101,'Flight'));check(nav:mapAvailable(),'flight map available')
+local captureMap=table.clone(aim);captureMap.ServerTime=108;captureMap.WindowActive=true;captureMap.CaptureDeadline=116;check(nav:capture(captureMap) and not nav:mapAvailable() and not nav:open('Map'),'timed capture cannot accidentally open map')
+local terminalMap=vehicle(102,'Crash');terminalMap.Hull=0;check(nav:vehicle(terminalMap) and not nav:mapAvailable(),'crash map blocked')
 print('overhaul UI checks',n)

@@ -29,6 +29,7 @@ function Client.new(opts)
 	self.Run=opts.RunService or game:GetService("RunService")
 	self.StateChanged=opts.StateChanged;self.ResultChanged=opts.ResultChanged
 	self.PrimaryAction=opts.PrimaryAction;self.CaptureAction=opts.CaptureAction;self.ReleaseAction=opts.ReleaseAction;self.AimDelta=opts.AimDelta;self.Settings=opts.Settings or {}
+	self.MapAction=opts.MapAction;self.MapModalOpen=opts.MapModalOpen;self.MapHeld={}
 	self.Camera=Camera.new({World=self.World,Player=self.Player,Settings=self.Settings})
 	self.Connection={};self.Sources={};self.State=nil;self.Sequence=0;self.RequestId=0
 	self.Enabled=true;self.Focused=true;self.Context="Flight";self.Started=false
@@ -147,7 +148,14 @@ function Client:setControlBindings(map,preset)
 	for action,key in pairs(clean)do if self.Bindings[action]~=key then changed=true end end
 	if not changed then return true end
 	self.Bindings=clean;self.KeyActions=keys;self.GamepadPreset=preset
+	-- A saved remap may arrive while its new key is physically held for
+	-- the binding dialog. Wait for release before the first map toggle.
+	self:_latchMappedKey()
 	self:_clear(true);return true
+end
+function Client:_latchMappedKey()
+	local name=self.Bindings.Map
+	if name then local ok,down=pcall(function()return self.Input:IsKeyDown(Enum.KeyCode[name])end);if ok and down then self.MapHeld[name]=true end end
 end
 function Client:isBindingAction(action)return DEFAULT_KEYS[action]~=nil end
 function Client:isBindingKey(key)return VALID_KEY[key]==true end
@@ -164,9 +172,23 @@ function Client:_mouseStart(mode)
 	pcall(function()self.Input.MouseBehavior=Enum.MouseBehavior.LockCurrentPosition end)
 end
 function Client:_began(input,processed)
-	if processed or not self.Enabled or not self.Focused or self.Context=="InteractionModal"or self.World:GetAttribute("StormMenuActive")==true or self.Input:GetFocusedTextBox()then return end
 	local kind=input.UserInputType;local k=input.KeyCode
+	if not k then return end
 	local axis,value,logical=self:_motionKey(k)
+	-- The sole keyboard map route uses the confirmed symbolic binding.
+	-- Latch across UI open/close callbacks: _clear() neutralizes flight, but
+	-- must not turn a held key into a second open/close until InputEnded.
+	if kind==Enum.UserInputType.Keyboard and(logical=="Map"or self.MapHeld[k.Name])then
+		if self.MapHeld[k.Name]then return end
+		self.MapHeld[k.Name]=true
+		if processed or not self.Started or not self.Focused or self.World:GetAttribute("StormMenuActive")==true or self.Input:GetFocusedTextBox()then return end
+		local s=self.State
+		if not s or s.CrashRecoveryPending==true or not(ACTIVE[s.Phase]or s.Phase=="Docked")then return end
+		local ownModal=self.Context=="InteractionModal"and self.MapModalOpen and self.MapModalOpen()==true
+		if (self.Enabled and self.Context~="InteractionModal"or ownModal)and self.MapAction then self.MapAction()end
+		return
+	end
+	if processed or not self.Enabled or not self.Focused or self.Context=="InteractionModal"or self.World:GetAttribute("StormMenuActive")==true or self.Input:GetFocusedTextBox()then return end
 	if kind==Enum.UserInputType.Touch then
 		if not self:_active()then return end
 		local count=0;for _ in pairs(self.Touches)do count+=1 end
@@ -213,6 +235,7 @@ function Client:_began(input,processed)
 	end
 end
 function Client:_ended(input)
+	if input.UserInputType==Enum.UserInputType.Keyboard and self.MapHeld[input.KeyCode.Name]then self.MapHeld[input.KeyCode.Name]=nil;return end
 	local touch=self.Touches[input]
 	if touch then
 		self.Touches[input]=nil;self.PinchDistance=nil
@@ -324,8 +347,13 @@ function Client:start()
 	add(self.Input.InputBegan,function(i,p)self:_began(i,p)end)
 	add(self.Input.InputEnded,function(i)self:_ended(i)end)
 	add(self.Input.InputChanged,function(i,p)self:_changed(i,p)end)
-	add(self.Input.WindowFocusReleased,function()self.Focused=false;self:_clear(true)end)
-	add(self.Input.WindowFocused,function()self.Focused=true;self:_clear(false)end)
+	add(self.Input.WindowFocusReleased,function()self.Focused=false;self.MapHeld={};self:_clear(true)end)
+	add(self.Input.WindowFocused,function()
+		self.Focused=true;self.MapHeld={};self:_clear(false)
+		-- Focus loss can swallow InputEnded. Suppress an already-held map
+		-- key on re-entry, without blocking the next deliberate press.
+		self:_latchMappedKey()
+	end)
 	add(self.Input.TextBoxFocused,function()self:_clear(true)end)
 	add(self.Player.CharacterRemoving,function()self:_clear(true);self.Camera:release()end)
 	add(self.Run.Heartbeat,function(dt)self:_send(dt)end)
@@ -339,7 +367,7 @@ function Client:start()
 end
 function Client:destroy()
 	if not self.Started then return end
-	self:_clear(true);self.Started=false
+	self:_clear(true);self.MapHeld={};self.Started=false
 	for _,c in ipairs(self.Connection)do c:Disconnect()end;self.Connection={}
 	if self.RenderName then self.Run:UnbindFromRenderStep(self.RenderName)end
 	self.Camera:destroy()

@@ -466,6 +466,31 @@
       "source": "src/subcapture/CreatureReactionVfxClient.luau",
       "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureReactionVfxClient",
       "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUIMapRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIMapRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUICollectionViews",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineMapNavigation.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineMapNavigation",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUIMapView.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIMapView",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUIIconArt.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIIconArt",
+      "class": "ModuleScript"
     }
   ]
 }

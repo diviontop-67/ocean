@@ -158,7 +158,12 @@ function P.Reconcile(raw:any,uid:number,now:number): (any,string?)
   if v.Tutorial==nil then v.Tutorial={Skipped=false}end
   if v.DailyRewards==nil then v.DailyRewards={Claims=0,LastClaimDay=-1}end
   if v.Preferences==nil then v.Preferences=C.NewPreferences(v.Migration and v.Migration.CompatibleSettings)elseif type(v.Preferences)=='table' and v.Preferences.GamepadPreset==nil then v.Preferences.GamepadPreset='Standard' end
-  if v.ControlBindings==nil then v.ControlBindings=C.NewBindings()end
+  -- Reconcile only an absent, exact legacy 14-action or exact current
+  -- 15-action control map. Reject corrupt controls instead of silently
+  -- discarding remaps; all economy data, receipts and other fields survive.
+  local bindings,bindingReason=C.ReconcileBindings(v.ControlBindings)
+  if not bindings then return nil,bindingReason end
+  v.ControlBindings=bindings
   if v.Analytics==nil then v.Analytics={FirstPlayDay=P.Day(now),LastVisitDay=-1,Visits=0,Day1Returned=false,HistoricalUnknown=true}end
   if type(v.OwnedFrames)=='table'then for _,f in pairs(v.OwnedFrames)do if type(f)=='table' and f.OwnedModules==nil and type(f.Modules)=='table'then f.OwnedModules=P.Copy(f.Modules)end end end
  end

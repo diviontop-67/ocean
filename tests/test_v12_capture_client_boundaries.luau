@@ -69,6 +69,19 @@ check(paramsObserved.FilterType=="Include" and paramsObserved.IgnoreWater==true 
 hit="Rock";c.Selected=nil
 check(not c:SelectAtScreenPoint(V2.new(500,350)) and c.Selected==nil,"actual world solid still occludes selection")
 hit=nil
+-- Real touch coordinates are CoreUISafeInsets, not device viewport space.
+-- A nonzero 11x47 inset deliberately places a different neighboring fish at
+-- the same raw viewport pixel. Only the correct projection picks the touch.
+local camera=ws.CurrentCamera;local screenCalls,viewportCalls=0,0
+camera.WorldToViewportPoint=function(_,point)viewportCalls+=1;return V.new(500+point.X*10,350+point.Y*10,20),true end
+camera.WorldToScreenPoint=function(_,point)screenCalls+=1;return V.new(489+point.X*10,303+point.Y*10,20),true end
+c.Visuals.neighbor={Id="neighbor",Snapshot={Id="neighbor",Position=V.new(-1.1,-4.7,-20),Length=3,Claimed=false}}
+check(c:SelectAtScreenPoint(V2.new(489,303),"CoreUI")and c.Selected=="fish"and screenCalls==2 and viewportCalls==0,"touch with inset selects actual tapped fish, not neighbor")
+check(c:SelectAtScreenPoint(V2.new(489,303),"Viewport")and c.Selected=="neighbor"and viewportCalls==2,"mouse/controller viewport uses native raw coordinate")
+check(c:SelectAtScreenPoint(V2.new(500,350))and c.Selected=="fish","legacy default is same viewport basis")
+local selected=c.Selected;check(not c:SelectAtScreenPoint(V2.new(489,303),"Unknown")and c.Selected==selected,"unknown coordinate space fails closed")
+hit="Rock";c.Selected=nil;check(not c:SelectAtScreenPoint(V2.new(489,303),"CoreUI")and c.Selected==nil,"touch projection never bypasses real world LOS")
+hit=nil;c.Visuals.neighbor=nil
 local aiming=dto(tripB,"MANTA-02",13,1,"AIM");aiming.LocalAim=Rules.DefaultAim("MANTA-02")
 check(c:_accept(aiming),"matched aim state")
 c.LastAimSend=-10
