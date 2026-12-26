@@ -18,7 +18,7 @@ local Service={}
 Service.__index=Service
 local MOD=4294967296
 local ACTIVE={Flight=true,Capture=true}
-local ACTIONS={Board=true,Dock=true,AutoStabilise=true,ReLevel=true}
+local ACTIONS={Board=true,Dock=true,AutoStabilise=true,ReLevel=true,UseAbility=true,SearchLight=true}
 local function finite(x)return type(x)=="number"and x==x and math.abs(x)<math.huge end
 local function uint(x)return finite(x)and x>=0 and x<MOD and x==math.floor(x)end
 local function uidValid(uid)return finite(uid)and uid==math.floor(uid)and uid~=0 end -- Studio may have negative synthetic UserIds
@@ -69,7 +69,8 @@ end
 function Service:_phase(s,phase,now)
 	if s.Phase==phase then return end
 	s.Phase=phase;self:_neutral(s,now);s.Motion.RelevelTarget=nil;s.BlockReason=nil
-	if not ACTIVE[phase] then s.Modifiers={} end
+	if not ACTIVE[phase] then s.Modifiers={};s.ImpactVelocity=nil;s.ImpactUntil=0;s.ActiveAbility=nil;s.AbilityEndsAt=0
+	elseif phase~="Capture"and s.ActiveAbility and C.Abilities[s.ActiveAbility].CaptureOnly then s.ActiveAbility=nil;s.AbilityEndsAt=0 end
 	safe(self.Deps.OnPhaseChanged,s.Uid,s.Generation,phase)
 end
 function Service:_region(position)
@@ -91,16 +92,24 @@ function Service:_canBoard(s)
 end
 function Service:_snapshot(s)
 	local region=self:_region(s.Motion.Pose.Position)
+	local leaseActive=ACTIVE[s.Phase]==true and s.Lease.ReceivedAt~=nil and self:_now()-s.Lease.ReceivedAt<=s.Lease.Seconds
+	local drive=if leaseActive then math.clamp(Vector3.new(s.Lease.Input.Strafe,s.Lease.Input.Heave,s.Lease.Input.Surge).Magnitude,0,1)else 0
 	return table.freeze({
 		OwnerUserId=s.Uid,WorldSessionId=self.WorldSessionId,VehicleId=s.VehicleId,
 		Generation=s.Generation,InputEpoch=s.Lease.Epoch,Revision=s.Revision,
 		FrameId=s.Frame.Id,Phase=s.Phase,Pose=s.Motion.Pose,Position=s.Motion.Pose.Position,
-		Velocity=s.Motion.Velocity,RegionId=if region then region.Id else "Unknown",
+		Velocity=s.Motion.Velocity,DriveActivity=drive,DriveSurge=if leaseActive then s.Lease.Input.Surge else 0,RegionId=if region then region.Id else "Unknown",
 		WaterType=if region then region.WaterType else "Unknown",DepthMeters=self:_depth(s.Motion.Pose.Position),
 		Hull=s.Hull,Shield=s.Shield,HullMax=s.Frame.Hull,ShieldMax=s.Frame.Shield,
-		AutoStabilise=s.AutoStabilise,DockId=s.PlotId,CanBoard=self:_canBoard(s),CanDock=self:_canDock(s),
-		DockDistance=(s.Motion.Pose.Position-s.DockPose.Position).Magnitude,DockBusy=s.DockBusy==true,
+		SonarRange=s.Frame.SonarRange or 90,RoleScale=s.Frame.RoleScale or 1,OrdinaryCapacity=s.Frame.OrdinaryCapacity,LargeCapacity=s.Frame.LargeCapacity,PressureResistance=s.Frame.PressureResistance or 0,
+		AutoStabilise=s.AutoStabilise,SearchLightBright=s.SearchLightBright,DockId=s.PlotId,CanBoard=self:_canBoard(s),CanDock=self:_canDock(s),
+		DockDistance=(s.Motion.Pose.Position-s.DockPose.Position).Magnitude,DockPosition=s.DockPose.Position,DockBusy=s.DockBusy==true,
 		LastAckSequence=s.Lease.Sequence,BlockReason=s.BlockReason,
+		CrashSequence=s.CrashSequence,CrashEndsAt=s.CrashEndsAt,LastRecovery=s.LastRecovery,
+		ExpeditionId=s.ExpeditionId,CrashRecoveryId=s.CrashRecoveryId,CrashRecoveryPending=s.CrashRecoveryId~=nil,
+		Ability=s.Frame.Ability,ActiveAbility=if s.ActiveAbility and self:_now()<s.AbilityEndsAt then s.ActiveAbility else nil,
+		AbilityEndsAt=s.AbilityEndsAt,AbilityReadyAt=s.AbilityReadyAt,
+		AbilityReady=ACTIVE[s.Phase]==true and (s.Phase=="Capture"or not C.Abilities[s.Frame.Ability].CaptureOnly) and self:_now()>=s.AbilityReadyAt,
 	})
 end
 function Service:GetState(uid)
@@ -144,9 +153,42 @@ function Service:_nextGeneration(uid)
 	if nextValue==0 then nextValue=1 end
 	return nextValue
 end
+-- Actual leased, owned profile modifiers (the base catalog is immutable).
+-- Never let malformed tuning expand the conservative flight bounds.
+function Service:_tunedFrame(uid,plotGen,id)
+	local base=C.getFrame(id);if not base then return nil end
+	if type(self.Deps.FrameTuning)~="function"then return base end
+	local ok,t=safe(self.Deps.FrameTuning,uid,plotGen,id)
+	if not ok or type(t)~="table"then return nil end
+	local function ranged(name,lo,hi)local x=t[name];if not finite(x)or x<lo or x>hi then return nil end;return x end
+	local accel=ranged("AccelerationScale",1,1.20);local turn=ranged("TurnScale",.90,1)
+	local role=ranged("RoleScale",1,1.26);local shield=ranged("ShieldBonus",0,20)
+	local hull=ranged("HullBonus",0,26);local sonar=ranged("SonarRange",90,116)
+	local pod=ranged("OrdinaryPodBonus",0,3);local pressure=ranged("PressureResistance",0,.35)
+	if not accel or not turn or not role or not shield or not hull or not sonar or not pod or pod%1~=0 or not pressure then return nil end
+	if id~="KRAKEN-04"and (hull~=0 or pressure~=0)then return nil end
+	local frame=table.clone(base)
+	-- Frame rank/level's one capture-role modifier is consumed only by
+	-- CaptureService. It must not secretly buff every movement axis.
+	frame.RoleScale=role
+	frame.Accel=base.Accel*accel
+	frame.TurnAccel=base.TurnAccel*turn
+	frame.YawRate=base.YawRate*turn;frame.PitchRate=base.PitchRate*turn;frame.RollRate=base.RollRate*turn
+	frame.Hull=base.Hull+hull;frame.Shield=base.Shield+shield
+	frame.SonarRange=sonar;frame.OrdinaryCapacity=base.OrdinaryCapacity+pod;frame.PressureResistance=pressure
+	return table.freeze(frame)
+end
+function Service:RefreshFrameTuning(uid,generation)
+	local s=self:_current(uid,generation)
+	if not s or s.Phase~="Docked"or s.DockBusy or not self:IsDocked(uid,generation)then return false,"DockRequired"end
+	local frame=self:_tunedFrame(uid,s.PlotGeneration,s.Frame.Id)
+	if not frame then return false,"FrameTuningUnavailable"end
+	s.Frame=frame;s.Hull=frame.Hull;s.Shield=frame.Shield;self:_bump(s);self:_publish(s)
+	return true,"Applied"
+end
 function Service:_prepare(uid,admission,frameId,preference)
-	local frame=C.getFrame(frameId)
-	if not frame then return nil,"UnknownFrame" end
+	local frame=self:_tunedFrame(uid,admission.Generation,frameId)
+	if not frame then return nil,"FrameTuningUnavailable" end
 	-- The actual selected, owned frame comes from the trusted profile.
 	local ok,owned=safe(self.Deps.OwnsFrame,uid,admission.Generation,frameId)
 	if not ok or owned~=true then return nil,"FrameNotOwned" end
@@ -161,14 +203,19 @@ function Service:_prepare(uid,admission,frameId,preference)
 	local made,handle=safe(self.Deps.CreateVehicle,uid,frame,dockPose,id,generation)
 	if not made or type(handle)~="table"or handle.Root==nil then return nil,"VehicleUnavailable" end
 	local now=self:_now()
+	local prefOk,stabilise=safe(self.Deps.AutoStabilisePreference,uid,admission.Generation)
+	local pendingOk,recovery=safe(self.Deps.PendingCrashRecovery,uid,admission.Generation)
+	local recoveryId=if pendingOk and type(recovery)=="string"and #recovery<=128 then recovery else nil
 	return {
 		Uid=uid,PlotId=admission.PlotId,PlotGeneration=admission.Generation,
 		Generation=generation,VehicleId=id,Handle=handle,Frame=frame,DockPose=dockPose,
 		Motion=F.new(dockPose),Lease=P.new(generation,now,C.MaxReceiveRate,C.InputLeaseSeconds),
 		Phase="Docked",Revision=1,Hull=frame.Hull,Shield=frame.Shield,
-		LastDamageAt=-math.huge,AutoStabilise=true,Modifiers={},
+		LastDamageAt=-math.huge,AutoStabilise=if prefOk and type(stabilise)=="boolean"then stabilise else true,SearchLightBright=true,Modifiers={},
+		ActiveAbility=nil,AbilityEndsAt=0,AbilityReadyAt=0,ImpactVelocity=nil,ImpactUntil=0,
 		ActionLast=nil,ActionReceipt=nil,ActionWindowAt=now,ActionCount=0,
-		DockBusy=false,DockSerial=0,DockReceipt=nil,BlockReason=nil,
+		DockBusy=recoveryId~=nil,DockSerial=0,DockReceipt=nil,BlockReason=nil,CrashSequence=0,CrashEndsAt=0,LastRecovery=if recoveryId then "Crash"else nil,
+		ExpeditionSerial=0,ExpeditionId=nil,CrashRecoveryId=recoveryId,
 	},nil
 end
 function Service:Admit(uid,admission,frameId,preference)
@@ -203,7 +250,7 @@ function Service:SetFrame(uid,generation,frameId,preference)
 	local s,why=self:_prepare(uid,{PlotId=old.PlotId,Generation=old.PlotGeneration},frameId,preference)
 	if not s then return false,why end
 	if self:_current(uid,generation)~=old then safe(self.Deps.DestroyVehicle,s.Handle);return false,"AdmissionChanged" end
-	s.AutoStabilise=old.AutoStabilise
+	s.AutoStabilise=old.AutoStabilise;s.SearchLightBright=old.SearchLightBright;s.AbilityReadyAt=old.AbilityReadyAt
 	self.Owners[uid]=s;self.Generations[uid]=s.Generation
 	safe(self.Deps.DestroyVehicle,old.Handle);self:_publish(s)
 	return true,"Selected",self:_snapshot(s)
@@ -238,22 +285,37 @@ function Service:_startDockTransaction(s,reason)
 	-- OnDocked and later acknowledge completion with exact receipt.
 	s.DockBusy=type(self.Deps.OnDocked)=="function"
 	if s.DockBusy then
-		local ok,accepted=safe(self.Deps.OnDocked,s.Uid,s.Generation,s.PlotGeneration,s.DockReceipt,reason)
+		local ok,accepted=safe(self.Deps.OnDocked,s.Uid,s.Generation,s.PlotGeneration,s.DockReceipt,reason,s.ExpeditionId,s.CrashSequence)
 		if not ok or accepted==false then s.DockBusy=true end
 	end
 	self:_bump(s)
 end
 function Service:RecoverDockPods(uid,generation)
 	local s=self:_current(uid,generation)
-	if not s or not self:IsDocked(uid,generation)or s.DockBusy then return false,"DockRequired"end
+	if not s or not self:IsDocked(uid,generation)or s.DockBusy or s.LastRecovery=="Crash"then return false,"DockRequired"end
 	self:_startDockTransaction(s,"RecoveredPods");self:_publish(s);return true,"Pending"
 end
 function Service:CompleteDockTransaction(uid,generation,receipt,ok)
 	local s=self:_current(uid,generation)
 	if not s or s.Phase~="Docked"or receipt~=s.DockReceipt or type(ok)~="boolean"then return false,"StaleDock" end
+	if ok and s.CrashRecoveryId~=nil then return false,"CrashRecoveryPending"end
 	-- Failed durable delivery stays visibly pending; sealed pods remain safe
 	-- in the owner profile, no invented unload success or double credit.
 	s.DockBusy=not ok;self:_bump(s);self:_publish(s);return true,"Ok"
+end
+-- The durable crash decision may outlive the crashed vehicle and
+-- reconnect. Only a server-confirmed matching choice unlocks boarding.
+function Service:MarkCrashRecovery(uid,generation,dockReceipt,recoveryId)
+	local s=self:_current(uid,generation)
+	if not s or s.Phase~="Docked"or s.DockReceipt~=dockReceipt or type(recoveryId)~="string"or #recoveryId<1 or #recoveryId>128 then return false,"StaleCrashRecovery"end
+	s.DockBusy=true;s.CrashRecoveryId=recoveryId;self:_bump(s);self:_publish(s)
+	return true,"RecoveryPending"
+end
+function Service:ResolveCrashRecovery(uid,generation,recoveryId)
+	local s=self:_current(uid,generation)
+	if not s or s.Phase~="Docked"or s.CrashRecoveryId~=recoveryId or type(recoveryId)~="string"then return false,"StaleCrashRecovery"end
+	s.CrashRecoveryId=nil;s.DockBusy=false;s.DockReceipt=nil;self:_bump(s);self:_publish(s)
+	return true,"RecoveryResolved"
 end
 function Service:_atDock(s,reason)
 	local moved,accepted=safe(self.Deps.MoveVehicle,s.Handle,s.DockPose)
@@ -261,7 +323,20 @@ function Service:_atDock(s,reason)
 	s.Motion=F.new(s.DockPose);s.Hull=s.Frame.Hull;s.Shield=s.Frame.Shield;s.LastDamageAt=-math.huge
 	self:_phase(s,"Docked",self:_now())
 	safe(self.Deps.OnExit,s.Uid,s.Handle,self:_snapshot(s),reason)
-	self:_startDockTransaction(s,reason);self:_publish(s);return true
+	self:_startDockTransaction(s,if s.LastRecovery=="Crash"then "Crash"else reason);self:_publish(s);return true
+end
+-- Genuine zero-hull incident: input dies immediately; the actual
+-- authoritative carrier follows a short bounded sink before the same
+-- idempotent safe dock transaction. No preview teleport or extra damage.
+function Service:StartCrash(uid,generation,reason)
+	local s=self:_current(uid,generation)
+	if not s or not ACTIVE[s.Phase]or s.Hull>0 then return false,"CrashNotRequired"end
+	s.CrashSequence+=1;s.CrashEndsAt=self:_now()+C.CrashSeconds;s.LastRecovery="Crash"
+	s.Motion.Velocity=Vector3.zero;s.Motion.Angular=Vector3.zero
+	self:_phase(s,"Crash",self:_now())
+	safe(self.Deps.OnEmergency,s.Uid,s.Generation,reason)
+	safe(self.Deps.OnCrashStarted,s.Uid,s.Generation,s.PlotGeneration,s.ExpeditionId,s.CrashSequence)
+	self:_publish(s);return true,"CrashStarted"
 end
 function Service:EmergencyRecall(uid,generation,reason)
 	local s=self:_current(uid,generation)
@@ -276,10 +351,40 @@ function Service:ApplyDamage(uid,generation,amount,reason)
 	local s=self:_current(uid,generation)
 	if not s or not ACTIVE[s.Phase]or not finite(amount)or amount<=0 or amount>100
 		or type(reason)~="string"or #reason>64 or #reason==0 then return false,"InvalidDamage" end
-	local absorbed=math.min(s.Shield,amount);s.Shield-=absorbed
+	-- Limited certified environmental hazard resistance, not creature combat immunity.
+	if reason=="Whirlpool"or reason=="DeepPressure"then amount*=1-(s.Frame.PressureResistance or 0)end
+	local beforeHull=s.Hull;local absorbed=math.min(s.Shield,amount);s.Shield-=absorbed
 	s.Hull=math.max(0,s.Hull-(amount-absorbed));s.LastDamageAt=self:_now();self:_bump(s)
-	if s.Hull<=0 then self:EmergencyRecall(uid,generation,reason)else self:_publish(s)end
+	safe(self.Deps.OnDamageApplied,s.Uid,absorbed,beforeHull-s.Hull,reason)
+	if s.Hull<=0 then self:StartCrash(uid,generation,reason)else self:_publish(s)end
 	return true,"Applied"
+end
+function Service:SetAutoStabilisePreference(uid,generation,value)
+	local s=self:_current(uid,generation)
+	if not s or type(value)~="boolean"then return false end
+	s.AutoStabilise=value;self:_bump(s);self:_publish(s);return true
+end
+function Service:GetControlIntent(uid,generation)
+	local s=self:_current(uid,generation)
+	if not s or not ACTIVE[s.Phase]or not s.Lease.ReceivedAt or self:_now()-s.Lease.ReceivedAt>s.Lease.Seconds then return nil end
+	return table.freeze(table.clone(s.Lease.Input))
+end
+-- Trusted actual creature-hit motion feedback, a small fictional game
+-- drift through the same movement sweep, never a position override.
+function Service:ApplyImpactDrift(uid,generation,sourcePosition,kind)
+	local s=self:_current(uid,generation)
+	local allowed={["Creature:Dash"]=true,["Creature:Sweep"]=true}
+	if not s or not ACTIVE[s.Phase]or not allowed[kind]or not F.finiteVector(sourcePosition)then return false end
+	local d=s.Motion.Pose.Position-sourcePosition
+	local horizontal=Vector3.new(d.X,0,d.Z)
+	if horizontal.Magnitude<.01 then return false end
+	s.ImpactVelocity=horizontal.Unit*2.1+Vector3.new(0,.18,0);s.ImpactUntil=self:_now()+.55
+	return true
+end
+function Service:ClearMovementModifier(uid,generation,key)
+	local s=self:_current(uid,generation)
+	if not s or not ACTIVE[s.Phase]or type(key)~="string"then return false end
+	s.Modifiers[key]=nil;return true
 end
 function Service:ApplyMovementModifier(uid,generation,key,scale,expiresAt)
 	local s=self:_current(uid,generation);local now=self:_now()
@@ -290,12 +395,22 @@ function Service:ApplyMovementModifier(uid,generation,key,scale,expiresAt)
 	if count>=8 and s.Modifiers[key]==nil then return false,"ModifierCapacity" end
 	s.Modifiers[key]={Scale=scale,Expires=expiresAt};return true,"Applied"
 end
+-- Trusted capture closure/deployment consumes one-use effects once. The
+-- service never accepts a client declaration that an ability succeeded.
+function Service:ConsumeAbility(uid,generation,name)
+	local s=self:_current(uid,generation);local a=C.Abilities[name]
+	if not s or not a or not a.SingleUse or s.Phase~="Capture"or s.ActiveAbility~=name or self:_now()>=s.AbilityEndsAt then
+		return false,"AbilityUnavailable"
+	end
+	s.ActiveAbility=nil;s.AbilityEndsAt=0;self:_bump(s);self:_publish(s);return true,"Consumed"
+end
 function Service:_action(s,action,value,now)
 	if action=="Board"then
 		if value~=nil then return false,"UnexpectedValue" end
 		if not self:_canBoard(s)then return false,"OwnDockBoardingRequired" end
 		local ok,accepted=safe(self.Deps.OnBoard,s.Uid,s.Handle,self:_snapshot(s))
 		if not ok or accepted~=true then return false,"BoardingUnavailable" end
+		s.CrashEndsAt=0;s.LastRecovery=nil;s.ExpeditionSerial+=1;s.ExpeditionId=s.VehicleId..":trip:"..tostring(s.ExpeditionSerial)
 		self:_phase(s,"Flight",now);return true,"Boarded"
 	elseif action=="Dock"then
 		if value~=nil then return false,"UnexpectedValue" end
@@ -304,6 +419,16 @@ function Service:_action(s,action,value,now)
 		elseif action=="AutoStabilise"then
 		if type(value)~="boolean"or not ACTIVE[s.Phase]then return false,"FlightRequired" end
 		s.AutoStabilise=value;self:_bump(s);return true,"Ok"
+	elseif action=="SearchLight"then
+		if not ACTIVE[s.Phase]or type(value)~="boolean"then return false,"FlightRequired"end
+		s.SearchLightBright=value;self:_bump(s);return true,"Ok"
+	elseif action=="UseAbility"then
+		if value~=nil or not ACTIVE[s.Phase]then return false,"FlightRequired"end
+		local id=s.Frame.Ability;local a=C.Abilities[id]
+		if not a or (a.CaptureOnly and s.Phase~="Capture")then return false,"CaptureRequired"end
+		if now<s.AbilityReadyAt then return false,"AbilityCooling"end
+		s.ActiveAbility=id;s.AbilityEndsAt=now+a.Duration;s.AbilityReadyAt=now+a.Cooldown
+		self:_bump(s);return true,"Activated"
 	elseif action=="ReLevel"then
 		if value~=nil or not ACTIVE[s.Phase]then return false,"FlightRequired" end
 		s.Motion=F.requestRelevel(s.Motion);self:_bump(s);return true,"Releveling"
@@ -375,6 +500,7 @@ function Service:_stepOwner(s,dt,now)
 		local ok,living=safe(self.Deps.IsLiving,s.Uid)
 		if not ok or living~=true then self:EmergencyRecall(s.Uid,s.Generation,"AvatarUnavailable");return true end
 	end
+	if s.ActiveAbility and now>=s.AbilityEndsAt then s.ActiveAbility=nil;s.AbilityEndsAt=0;self:_bump(s);self:_publish(s)end
 	if P.tick(s.Lease,now)then self.Stats.ExpiredInput+=1;self:_bump(s);self:_publish(s)end
 	if ACTIVE[s.Phase]then
 		local scale=1
@@ -382,6 +508,12 @@ function Service:_stepOwner(s,dt,now)
 			if now>=m.Expires then s.Modifiers[key]=nil else scale=math.min(scale,m.Scale)end
 		end
 		local ok,current=safe(self.Deps.ExternalCurrent,s.Uid,s.Generation,s.Motion.Pose.Position)
+		current=if ok and F.finiteVector(current)then current else Vector3.zero
+		if s.ImpactVelocity and now<s.ImpactUntil then current+=s.ImpactVelocity*math.clamp((s.ImpactUntil-now)/.55,0,1)
+		else s.ImpactVelocity=nil end
+		if s.Modifiers.CreatureHold then current+=Vector3.new(0,-1.0,0)end
+		if s.ActiveAbility=="AnchorLock"then current*=.55 end
+		ok=true
 		local candidate=F.step(s.Motion,s.Lease.Input,s.Frame,{
 			AutoStabilise=s.AutoStabilise,Capture=s.Phase=="Capture",SpeedScale=scale,
 			Current=if ok and F.finiteVector(current)then current else Vector3.zero,
@@ -389,6 +521,21 @@ function Service:_stepOwner(s,dt,now)
 		self:_move(s,candidate,dt)
 		if now-s.LastDamageAt>=C.ShieldRechargeDelay and s.Shield<s.Frame.Shield then
 			s.Shield=math.min(s.Frame.Shield,s.Shield+C.ShieldRechargePerSecond*dt);self:_bump(s)
+		end
+	elseif s.Phase=="Crash"then
+		if now>=s.CrashEndsAt then
+			self:_phase(s,"Recall",now)
+			self:_atDock(s,"EmergencyRecall")
+		else
+			-- This is an actual bounded cosmetic recovery motion through the
+			-- same solid/certification sampler as ordinary flight. If a floor
+			-- or rating stops descent, remain there before safe recall.
+			local candidate=table.clone(s.Motion)
+			candidate.Velocity=Vector3.new(0,-C.CrashSinkSpeed,0)
+			candidate.Angular=Vector3.new(-.22,0,.10)
+			local rotation=CFrame.Angles(-.22*dt,0,.10*dt)
+			candidate.Pose=(s.Motion.Pose+candidate.Velocity*dt)*rotation
+			self:_move(s,candidate,dt)
 		end
 	elseif s.Phase=="Recall"then
 		self:_atDock(s,"EmergencyRecall")

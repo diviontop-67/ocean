@@ -5,12 +5,12 @@ local function sibling(name)
 end
 local Math=sibling("SubmarineCameraMath")
 local Camera={};Camera.__index=Camera
-local ACTIVE={Flight=true,Capture=true,Docking=true}
+local ACTIVE={Flight=true,Capture=true,Docking=true,Crash=true}
 function Camera.new(opts)
 	local self=setmetatable({},Camera)
 	self.World=assert(opts.World);self.Player=assert(opts.Player);self.Settings=opts.Settings or {}
 	self.Heading=nil;self.OrbitYaw=0;self.OrbitPitch=math.rad(16);self.Zoom=24
-	self.Position=nil;self.Focus=nil;self.Owned=nil;self.Rays=nil
+	self.Position=nil;self.Focus=nil;self.Owned=nil;self.Rays=nil;self.ImpactAge=math.huge;self.Health=nil
 	return self
 end
 function Camera:orbitBy(yaw,pitch)
@@ -26,10 +26,10 @@ function Camera:_acquire(cam)
 	self:release()
 	self.Owned={Camera=cam,Type=cam.CameraType,Subject=cam.CameraSubject,Fov=cam.FieldOfView,Focus=cam.Focus,CFrame=cam.CFrame}
 	cam.CameraType=Enum.CameraType.Scriptable
-	self.Position=nil;self.Focus=nil;self.Heading=nil
+	self.Position=nil;self.Focus=nil;self.Heading=nil;self.ImpactAge=math.huge;self.Health=nil
 end
 function Camera:release()
-	local old=self.Owned;self.Owned=nil;self.Position=nil;self.Focus=nil;self.Heading=nil
+	local old=self.Owned;self.Owned=nil;self.Position=nil;self.Focus=nil;self.Heading=nil;self.ImpactAge=math.huge;self.Health=nil
 	if old==nil then return end
 	-- Only restore the camera we actually acquired. Don't overwrite a new
 	-- title/character camera if another owner already took over.
@@ -64,7 +64,7 @@ function Camera:_clearance(goal,focus,pose,size)
 	if (candidate-pose.Position).Magnitude<Math.minimumDistance(size)then return goal,false end
 	return candidate,true
 end
-function Camera:update(dt,state,root,frame,targetPosition)
+function Camera:update(dt,state,root,frame,targetPosition,presentation)
 	local cam=self.World.CurrentCamera
 	if cam==nil or not state or not ACTIVE[state.Phase]or not root or root.Parent==nil
 		or self.World:GetAttribute("StormMenuActive")==true then self:release();return end
@@ -72,14 +72,22 @@ function Camera:update(dt,state,root,frame,targetPosition)
 	local pose=root.CFrame;local size=frame.BodySize
 	self.Heading=Math.updateHeading(self.Heading,pose.LookVector,dt)
 	local capturing=state.Phase=="Capture"
+	local phase=presentation and presentation.Phase
+	local result=presentation and presentation.Result
+	local emphasizing=self.Settings.ReducedMotion~=true and self.Player:GetAttribute("TT_ReducedMotion")~=true
+		and ((capturing and (phase=="DEPLOY"or phase=="RETRIEVING"))
+			or(phase=="RESULT"and result and result.Outcome=="Secured"and type(presentation.PhaseEndsAt)=="number"
+			and self.World:GetServerTimeNow()<presentation.PhaseEndsAt and state.Phase=="Flight"))
+	-- Brief actual closure/retrieval framing only. Continues all allowed
+	-- input and orbit; no cinematic ownership or fake target receipt.
 	-- Actual server-approved capture target focus is optional; bounded so
 	-- a remote/UI cannot move the camera far away from its own sub.
-	local focusOffset=pose.LookVector*(if capturing then 3.5 else 1.1)
-	if capturing and typeof(targetPosition)=="Vector3"then
+	local focusOffset=pose.LookVector*(if emphasizing then 3.8 elseif capturing then 3.5 else 1.1)
+	if (capturing or emphasizing)and typeof(targetPosition)=="Vector3"then
 		local v=targetPosition-pose.Position
 		if v.Magnitude<=20 then focusOffset+=v*.32 end
 	end
-	local targetZoom=math.max(Math.minimumDistance(size)+1,self.Zoom*(if capturing then .80 else 1))
+	local targetZoom=math.max(Math.minimumDistance(size)+1,self.Zoom*(if emphasizing then .74 elseif capturing then .80 else 1))
 	local goal,focus=Math.goal(pose,size,self.Heading,self.OrbitYaw,self.OrbitPitch,targetZoom,focusOffset)
 	local clear,good=self:_clearance(goal,focus,pose,size)
 	if not good then
@@ -92,6 +100,23 @@ function Camera:update(dt,state,root,frame,targetPosition)
 			if ok then clear=corrected;good=true;break end
 		end
 	end
+	if not good then
+		-- Try vertical external views before accepting an obstructed chase
+		-- direction; especially important in the certified narrow cove gate.
+		for _,vertical in ipairs({math.rad(45),math.rad(-40),math.rad(65),math.rad(-62)})do
+			for _,yaw in ipairs({0,math.pi*.5,-math.pi*.5,math.pi})do
+				local alt=Math.goal(pose,size,self.Heading,self.OrbitYaw+yaw,vertical,Math.minimumDistance(size)+1,focusOffset)
+				local corrected,ok=self:_clearance(alt,focus,pose,size)
+				if ok then clear=corrected;good=true;break end
+			end
+			if good then break end
+		end
+		if not good and self.Position then
+			local old=Math.safeExternal(self.Position,pose.Position,size,-pose.LookVector)
+			local corrected,ok=self:_clearance(old,focus,pose,size)
+			if ok then clear=corrected;good=true end
+		end
+	end
 	local alpha=1-math.exp(-math.clamp(dt,0,.1)*8)
 	local lookAlpha=1-math.exp(-math.clamp(dt,0,.1)*10)
 	self.Position=if self.Position then self.Position:Lerp(clear,alpha)else clear
@@ -100,9 +125,21 @@ function Camera:update(dt,state,root,frame,targetPosition)
 	-- the body; reassert true conservative outside envelope every frame.
 	self.Position=Math.safeExternal(self.Position,pose.Position,size,-pose.LookVector)
 	local canFollow=self.Settings.RollFollow==true or self.Player:GetAttribute("TT_SubCameraRollFollow")==true
-	cam.CFrame=Math.look(self.Position,self.Focus,pose.UpVector,canFollow)
+	local view=Math.look(self.Position,self.Focus,pose.UpVector,canFollow)
+	local health=if type(state.Hull)=="number"and type(state.Shield)=="number"then state.Hull+state.Shield else nil
+	if self.HealthGeneration==state.Generation and self.Health and health and health<self.Health then
+		self.ImpactAge=0;self.ImpactDamage=self.Health-health
+	end
+	self.HealthGeneration=state.Generation;self.Health=health
+	self.ImpactAge+=math.clamp(dt,0,.1)
+	local reduced=self.Settings.ReducedMotion==true or self.Settings.ReducedShake==true
+		or self.Player:GetAttribute("TT_ReducedMotion")==true or self.Player:GetAttribute("TT_SubReducedShake")==true
+	if reduced then self.ImpactAge=math.huge end
+	local offset=Math.damageOffset(self.ImpactAge,self.ImpactDamage or 0,reduced)
+	local renderPosition=Math.safeExternal(self.Position+view:VectorToWorldSpace(offset),pose.Position,size,-pose.LookVector)
+	cam.CFrame=Math.look(renderPosition,self.Focus,pose.UpVector,canFollow)
 	cam.Focus=CFrame.new(self.Focus)
-	local desiredFov=if capturing then 61 else 67
+	local desiredFov=if emphasizing then 57 elseif capturing then 61 else 67
 	cam.FieldOfView+=(desiredFov-cam.FieldOfView)*alpha
 end
 function Camera:destroy()self:release()end

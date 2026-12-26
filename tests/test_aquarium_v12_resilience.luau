@@ -53,6 +53,10 @@ local old,stale=second:Unload(uid,oldGen,'unload/stale');check(not old);eq(stale
 -- no optimistic mutation; exact immutable authorized original remains retryable.
 backend.FailBefore=true;local fail,fr=second:SecureSpecimen(uid,ad2.Generation,'capture/world/nocommit','PEBBLEFIN','Standard','GUPPY-01');check(not fail);eq(fr,'SavePending');check(second:Checkpoint(uid));eq(second:GetCaptureReceipt(uid,'capture/world/nocommit'),nil)
 local retry,rr=second:SecureSpecimen(uid,ad2.Generation,'capture/world/nocommit','PEBBLEFIN','Standard','GUPPY-01');check(retry);eq(second:GetOwnerState(uid).PodCount,1);check(rr.SpecimenId~=receipt.SpecimenId)
+-- Empty return must succeed and never strand DockBusy or award progress.
+check(second:Unload(uid,ad2.Generation,'unload/retry-captured'))
+local beforeEmpty=second:GetOwnerState(uid);local empty,emptyReceipt=second:Unload(uid,ad2.Generation,'unload/empty-dock');check(empty);eq(emptyReceipt.Count,0);eq(emptyReceipt.CoinsAwarded,0);check(emptyReceipt.Empty);eq(second:GetOwnerState(uid).Coins,beforeEmpty.Coins)
+local emptyAgain,er=second:Unload(uid,ad2.Generation,'unload/empty-dock');check(emptyAgain);eq(er.Revision,emptyReceipt.Revision);eq(second:GetOwnerState(uid).Coins,beforeEmpty.Coins)
 -- After-commit ambiguity can resolve by authoritative checkpoint without
 -- re-executing purchase. Read-only state now reflects exactly durable purchase.
 local prior=second:GetOwnerState(uid);local seq=prior.NextSequence

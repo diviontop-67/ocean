@@ -71,50 +71,24 @@ local function findRegistry(options)
 	return templates and templates:FindFirstChild("World") or nil
 end
 
+local function findCatalog(options)
+	if options and options.catalog then return options.catalog end
+	local rs=game:GetService("ReplicatedStorage");local shared=rs:FindFirstChild("AquariumShared");local m=shared and shared:FindFirstChild("AquariumCatalog")
+	if m then local ok,c=pcall(require,m);if ok then return c end end
+	return nil
+end
+local function priceText(cost)
+	if type(cost)~="number" or cost<0 or cost%1~=0 then return "LOCKED" end
+	if cost==0 then return "FREE" end
+	local text=tostring(cost);local formatted=text:reverse():gsub("(%d%d%d)","%1,"):reverse():gsub("^,","")
+	return formatted.." COINS"
+end
+
 -- Authored model bounds relative to exact floor origin in GLB. Runtime anchors
 -- use an explicit authored-origin marker if importer retained it, or align
 -- imported model bounding-box center to this offset (not arbitrary max-axis scaling).
-local Bounds={
-	StormglassIslandBase={v(-136.924,-4.53,-110.1978),v(137.2299,2.5085,111.5377)},
-	AquariumPlotPad={v(-36,-.21,-41),v(36,3.985,41)},
-	AquaForgeHangar={v(-14,-.56,-12.5),v(14,9.455,12.5)},
-	SaltglassGateArch={v(-17.6,0,-2.994),v(17.6,19.025,2.75)},
-	AquariumTank_SmallFresh={v(-4.31,0,-2.735),v(4.31,5.82,2.776)},
-	AquariumTank_MediumFresh={v(-5.51,0,-3.235),v(5.51,6.92,3.3312)},
-	AquariumTank_SaltReef={v(-5.51,0,-3.235),v(5.51,6.92,3.235)},
-	AquariumTank_RiverLong={v(-7.16,0,-4.485),v(7.16,7.52,4.5155)},
-	AquariumTank_DeepDome={v(-7.36,0,-4.735),v(7.36,9.02,4.735)},
-	AquariumTank_Apex={v(-10.16,-.208,-14.335),v(10.16,11.32,14.335)},
-	AquariumRoom_StarterHall={v(-15.225,-.56,-14.484),v(15.225,8.055,14.225)},
-	AquariumRoom_ReefWing={v(-9.14,-.56,-14.484),v(9.225,8.055,14.225)},
-	AquariumRoom_BrineGallery={v(-9.225,-.56,-14.484),v(9.14,8.055,14.225)},
-	AquariumRoom_RiverGallery={v(-10.64,-.56,-20.484),v(10.64,8.055,20.14)},
-	AquariumRoom_DeepDome={v(-10.64,-.6832,-20.484),v(10.64,9.8271,20.14)},
-	AquariumRoom_ApexHall={v(-12.14,-.868,-20.945),v(12.14,12.755,20.14)},
-	AquariumLocked_ReefWing={v(-8.79,-.02,-13.79),v(8.79,3.01,13.79)},
-	AquariumLocked_BrineGallery={v(-8.79,-.02,-13.79),v(8.79,3.01,13.79)},
-	AquariumLocked_RiverGallery={v(-10.29,-.02,-19.79),v(10.29,3.01,19.79)},
-	AquariumLocked_DeepDome={v(-10.29,-.02,-19.79),v(10.29,3.01,19.79)},
-	AquariumLocked_ApexHall={v(-11.79,-.02,-19.79),v(11.79,3.01,19.79)},
-	IslandPalm_A={v(-3.4162,-.0261,-4.7662),v(5.8162,9.54,4.4662)},
-	IslandShrub_A={v(-1.5882,.0724,-1.6109),v(1.6635,1.99,1.6109)},
-	IslandLamp_A={v(-.57,0,-1.35),v(.57,5.5,.54)},
-	IslandBench_A={v(-2.55,.02,-.8),v(2.55,2.12,.835)},
-	IslandResearchKiosk={v(-8.6,-.28,-6.05),v(8.6,7.45,6.05)},
-	IslandServiceKiosk={v(-8.6,-.28,-6.05),v(8.6,7.45,6.05)},
-	LaunchDockSegment={v(-6,-.8,-8.5),v(6,.8,8.5)},HarborBuoy_A={v(-.8677,-.06,-.89),v(.8677,1.69,.89)},
-	Decor_PottedWaterPlant={v(-1.2397,0,-1.23),v(1.532,3.2363,1.3106)},
-	Habitat_FreshLog_A={v(-6.39,-.224,-2.9812),v(6.18,3.123,2.5942)},
-	Habitat_FreshBoulder_A={v(-4.6231,-.55,-3.5902),v(3.5761,3.32,3.3112)},
-	Habitat_FreshReeds_A={v(-2.883,-.1,-2.3985),v(2.94,3.7648,1.8539)},
-	Habitat_GrottoGlow_A={v(-2.3617,-.0129,-2.18),v(2.4111,3.84,1.08)},
-	Habitat_SeaArch_A={v(-8.1154,-1,-2.1),v(8.1154,9.85,2.1)},
-	Habitat_SeaKelp_A={v(-4.2953,-.2,-4.0399),v(4.795,5.8517,2.7953)},
-	Habitat_ResearchMarker_A={v(-1.85,0,-1.85),v(1.85,4.66,1.85)},
-	Habitat_ReefHead_A={v(-5.3094,-.25,-3.223),v(4.0562,4.0381,2.8155)},
-	Habitat_FreshRootArch_A={v(-7.9796,-.3998,-3.0267),v(7.9796,10.2337,2.9909)},
-	Habitat_GrottoArch_A={v(-11.2336,-1.3,-3.9),v(11.2336,14.35,3.7)}
-}
+local ArtMetadata=require(script.Parent.WorldArtBounds)
+local Bounds=ArtMetadata.Bounds
 Builder.AuthoredBounds=Bounds
 
 local function runtimeTemplateBounds(src)
@@ -124,10 +98,32 @@ local function runtimeTemplateBounds(src)
 	end
 	return nil
 end
+local function cloneable(x)
+	local ok,value=pcall(function()return x.Archivable end)
+	return not ok or value~=false
+end
+local function meshEvidence(x)
+	if not cloneable(x)then return false end
+	if x:IsA("MeshPart")then return true end
+	if x:IsA("SpecialMesh")then
+		local ok,result=pcall(function()return x.MeshType==Enum.MeshType.FileMesh and type(x.MeshId)=="string"and x.MeshId~=""end)
+		return ok and result==true
+	end
+	return false
+end
+local function authoredTemplate(src)
+	if not cloneable(src) or not (src:IsA("Model")or src:IsA("BasePart"))then return false end
+	if meshEvidence(src)then return true end
+	for _,d in ipairs(src:GetDescendants())do if meshEvidence(d)then return true end end
+	-- Dimensions alone cannot authenticate a registry of placeholder blocks.
+	-- Actual Studio import/content permission verification remains separate.
+	return false
+end
 local function validateTemplate(registry,key)
 	local src=registry and registry:FindFirstChild(key)
 	local expected=Bounds[key]
 	if not src or not expected then return false,"Missing:"..key end
+	if not authoredTemplate(src)then return false,"MissingAuthoredMesh:"..key end
 	local ok,size=pcall(runtimeTemplateBounds,src)
 	if not ok or size==nil or size.X<=0 or size.Y<=0 or size.Z<=0 then return false,"InvalidModel:"..key end
 	local req=expected[2]-expected[1]
@@ -137,7 +133,7 @@ local function validateTemplate(registry,key)
 end
 function Builder.ValidateTemplates(registry)
 	local missing={}
-	for key in pairs(Bounds) do
+	for key in pairs(ArtMetadata.Required) do
 		local ok,reason=validateTemplate(registry,key)
 		if not ok then table.insert(missing,reason) end
 	end
@@ -149,7 +145,9 @@ local function safeTemplateClone(registry,key,parent,cf,scale)
 	local src=registry:FindFirstChild(key)
 	local expected=Bounds[key]
 	if not src or not expected or not validateTemplate(registry,key) then return nil end
-	local clone=src:Clone();local art=model(parent,"Visual",true);clone.Parent=art
+	local cloned,clone=pcall(function()return src:Clone()end)
+	if not cloned or not clone or not authoredTemplate(clone)then if cloned and clone then clone:Destroy() end;return nil end
+	local art=model(parent,"Visual",true);clone.Parent=art
 	for _,x in ipairs(art:GetDescendants()) do
 		if x:IsA("Script") or x:IsA("LocalScript") or x:IsA("ModuleScript") then x:Destroy()
 		elseif x:IsA("BasePart") then
@@ -173,8 +171,13 @@ local function safeTemplateClone(registry,key,parent,cf,scale)
 	end)
 	if not success then art:Destroy();return nil end
 	art:SetAttribute("TT_ArtKey",key);art:SetAttribute("TT_AuthoredArt",true)
+	art:SetAttribute("TT_AssetOrigin",cf);art:SetAttribute("TT_AssetScale",scale or 1)
+	pcall(function() game:GetService("CollectionService"):AddTag(art,"TT_V12WorldArt") end)
 	return art
 end
+
+Builder.CloneVisualTemplate=safeTemplateClone
+Builder.ArtStatistics=ArtMetadata.Stats
 
 local function addPlant(parent,cf,sc)
 	block(parent,"PlantPot",cf,0,.25*sc,0,1.5*sc,.5*sc,1.5*sc,"Teal")
@@ -243,7 +246,7 @@ local function fallbackRoom(parent,r,cf)
 	end
 end
 local function fallbackTank(parent,t,cf)
-	local w,h,d=t.Size.X,t.Size.Y,t.Size.Z;local accent=t.WaterType=="Saltwater" and "Blue" or (t.WaterType=="Boss" and "Violet" or "Teal")
+	local w,h,d=t.Size.X,t.Size.Y,t.Size.Z;local accent=t.WaterType=="Saltwater" and "Blue" or (t.ApexOnly==true and "Violet" or "Teal")
 	block(parent,"TankBase",cf,0,.6,0,w+.35,1.2,d+.30,"Navy")
 	block(parent,"TankTrim",cf,0,1.08,0,w+.52,.27,d+.47,accent)
 	block(parent,"SandBed",cf,0,1.24,0,w-.58,.20,d-.58,"SandLight")
@@ -291,6 +294,9 @@ local function artOrFallback(ctx,parent,key,cf,scale,fn)
 	if imported then ctx.imported+=1;return imported end
 	if not ctx.allowFallback then error("AuthoredWorldAssetUnavailable:"..key) end
 	local m=model(parent,"Visual",false);m:SetAttribute("TT_ArtKey",key);m:SetAttribute("TT_AuthoredArt",false)
+	-- Keep actual planned placement metadata even in explicit native QA mode;
+	-- it is never marked imported or registered with the runtime LOD pool.
+	m:SetAttribute("TT_AssetOrigin",cf);m:SetAttribute("TT_AssetScale",scale or 1)
 	ctx.fallback+=1;fn(m)
 	return m
 end
@@ -299,8 +305,8 @@ local function visitorPath(parent,rid,cf)
 	-- room routes connect via aligned door sockets. Start/end nodes use the valid aisle.
 	local paths={
 		StarterHall={{0,-12.2},{0,-8.3},{3.0,-8.3},{3.0,4.0},{4.5,6.2},{0,8.1},{-4.5,6.2},{-3.0,0},{0,-8.3},{0,-12.2}},
-		ReefWing={{7.7,0},{4.8,0},{4.8,7.4},{4.8,0},{4.8,-7.4},{4.8,0},{7.7,0}},
-		BrineGallery={{-7.7,0},{-4.8,0},{-4.8,7.4},{-4.8,0},{-4.8,-7.4},{-4.8,0},{-7.7,0}},
+		ReefWing={{7.7,0},{0,0},{0,2.4},{0,0},{0,-2.4},{0,0},{7.7,0}},
+		BrineGallery={{-7.7,0},{0,0},{0,2.4},{0,0},{0,-2.4},{0,0},{-7.7,0}},
 		RiverGallery={{0,-17},{-4.8,-10},{0,-7.0},{4.8,-10},{0,-17}},
 		DeepDome={{0,-17},{-4.8,-10},{0,-7.0},{4.8,-10},{0,-17}},
 		ApexHall={{0,-17.4},{-6.9,-15.1},{0,-14.9},{6.9,-15.1},{0,-17.4}}
@@ -310,6 +316,36 @@ local function visitorPath(parent,rid,cf)
 		local inspect=(rid=="StarterHall" and (i==5 or i==7)) or ((rid=="ReefWing" or rid=="BrineGallery") and (i==3 or i==5)) or (rid=="ApexHall" and (i==2 or i==3 or i==4))
 		marker(f,string.format("Point%02d",i),cf*CFrame.new(point[1],.16,point[2]),{Index=i,Inspect=inspect==true})
 	end
+end
+
+local function buildTank(ctx,rm,tid,cf)
+
+	local t=Config.Tanks[tid];local tc=cf*CFrame.new(t.Position)*CFrame.Angles(0,math.rad(t.Yaw),0)
+	local tank=model(rm,tid,true);tank:SetAttribute("TankId",tid);tank:SetAttribute("RoomId",t.RoomId)
+	tank:SetAttribute("WaterType",t.WaterType);tank:SetAttribute("SizeClass",t.SizeClass);tank:SetAttribute("Capacity",t.Capacity);tank:SetAttribute("ApexOnly",t.ApexOnly==true);tank:SetAttribute("DeepOnly",t.DeepOnly==true);tank:SetAttribute("SelectableWater",t.SelectableWater==true)
+	artOrFallback(ctx,tank,t.Template,tc,1,function(a) fallbackTank(a,t,tc) end)
+	local cfBody=tc*CFrame.new(0,t.Size.Y*.5,0)
+	proxy(tank,"TankCollision",cfBody,v(t.Size.X+.35,t.Size.Y,t.Size.Z+.30))
+	marker(tank,"FishBounds",tc*CFrame.new(0,(t.Size.Y+1.2)*.5,0),{BoundsX=t.Size.X-.9,BoundsY=t.Size.Y-1.7,BoundsZ=t.Size.Z-.8,
+		ExhibitMaxBodyLength=t.ExhibitMaxBodyLength or 0,ExhibitMaxBodyWidth=t.ExhibitMaxBodyWidth or 0,ExhibitMaxBodyHeight=t.ExhibitMaxBodyHeight or 0})
+	marker(tank,"Interact",tc*CFrame.new(0,.18,-(t.Size.Z*.5+2.1)),{TankId=tid})
+	if t.SelectableWater then
+		sign(tank,"WaterTypePlaque",tc*CFrame.new(0,.62,-t.Size.Z*.5-.19),v(math.min(5.4,t.Size.X*.56),.54,.16),"DEEP FRESHWATER","DeepTeal")
+	end
+	return tank
+end
+local function optionalPad(ctx,room,tid,cf)
+	local t=Config.Tanks[tid]
+	local pp=model(room,"OptionalTankPad_"..tid,true)
+	local tc=cf*CFrame.new(t.Position)*CFrame.Angles(0,math.rad(t.Yaw),0)
+	local pad=shape(pp,"SnapPad",tc*CFrame.new(0,.025,0),v(t.Size.X+.2,.055,t.Size.Z+.2),"SandLight",{Transparency=.3,Shadow=false})
+	pad:SetAttribute("TankId",tid);pad:SetAttribute("OptionalTankPad",true);pad:SetAttribute("IsExpansionPad",true)
+	local option=ctx.catalog and ctx.catalog.OptionalTanks and ctx.catalog.OptionalTanks[tid]
+	if option then pad:SetAttribute("Cost",option.Cost);pad:SetAttribute("RequiredLevel",option.Level) end
+	label(pad,"NEW TANK\n"..priceText(option and option.Cost),Enum.NormalId.Top,28)
+	for _,x in ipairs({-(t.Size.X*.5),t.Size.X*.5}) do block(pp,"PadInlay",tc,x,.065,0,.12,.035,t.Size.Z+.18,"Teal",{Shadow=false}) end
+	marker(pp,"Interact",tc*CFrame.new(0,.18,-(t.Size.Z*.5+2.1)),{TankId=tid,OptionalTankPad=true})
+	return pp
 end
 
 local function spawnRoom(ctx,entry,rid,unlocked)
@@ -336,15 +372,8 @@ local function spawnRoom(ctx,entry,rid,unlocked)
 	visitorPath(rm,rid,cf)
 	if rid=="StarterHall" then marker(markers,"Register",cf*CFrame.new(10.4,.18,-8.3)) end
 	for _,tid in ipairs(r.Tanks) do
-		local t=Config.Tanks[tid];local tc=cf*CFrame.new(t.Position)*CFrame.Angles(0,math.rad(t.Yaw),0)
-		local tank=model(rm,tid,true);tank:SetAttribute("TankId",tid);tank:SetAttribute("RoomId",rid)
-		tank:SetAttribute("WaterType",t.WaterType);tank:SetAttribute("SizeClass",t.SizeClass);tank:SetAttribute("Capacity",t.Capacity)
-		artOrFallback(ctx,tank,t.Template,tc,1,function(a) fallbackTank(a,t,tc) end)
-		local cfBody=tc*CFrame.new(0,t.Size.Y*.5,0)
-		proxy(tank,"TankCollision",cfBody,v(t.Size.X+.35,t.Size.Y,t.Size.Z+.30))
-		marker(tank,"FishBounds",tc*CFrame.new(0,(t.Size.Y+1.2)*.5,0),{BoundsX=t.Size.X-.9,BoundsY=t.Size.Y-1.7,BoundsZ=t.Size.Z-.8,
-			ExhibitMaxBodyLength=t.ExhibitMaxBodyLength or 0,ExhibitMaxBodyWidth=t.ExhibitMaxBodyWidth or 0,ExhibitMaxBodyHeight=t.ExhibitMaxBodyHeight or 0})
-		marker(tank,"Interact",tc*CFrame.new(0,.18,-(t.Size.Z*.5+2.1)),{TankId=tid})
+		if Config.Tanks[tid].Optional==true then optionalPad(ctx,rm,tid,cf)
+		else buildTank(ctx,rm,tid,cf) end
 	end
 	return rm
 end
@@ -353,19 +382,39 @@ local function lockPortal(parent,name,cf,caption)
 	local p=shape(parent,name,cf,v(5.42,5.80,.32),"Navy",{Collide=true,Transparency=.19})
 	label(p,caption);return p
 end
-local function updateLocks(entry,rooms)
+local function updateLocks(ctx,entry,rooms)
 	entry.locks:ClearAllChildren()
 	-- Doors are physically present as short portal panels only until target unlocked.
+	for _,rm in pairs(entry.roomModels) do
+		local old=rm:FindFirstChild("ExpansionPad");if old then old:Destroy() end
+	end
 	local links={
-		{A="StarterHall",B="ReefWing",P=v(-15,3.1,-19),Yaw=90},
-		{A="StarterHall",B="BrineGallery",P=v(15,3.1,-19),Yaw=-90},
-		{A="StarterHall",B="ApexHall",P=v(0,3.1,-5),Yaw=180},
-		{A="ReefWing",B="RiverGallery",P=v(-24,3.1,-5),Yaw=180},
-		{A="BrineGallery",B="DeepDome",P=v(24,3.1,-5),Yaw=180}
+		{A="StarterHall",B="ReefWing",P=v(-15,3.1,-19),Yaw=90,Pad=v(-11.6,.205,-19),PadYaw=90},
+		{A="StarterHall",B="BrineGallery",P=v(15,3.1,-19),Yaw=-90,Pad=v(11.6,.205,-19),PadYaw=-90},
+		{A="StarterHall",B="ApexHall",P=v(0,3.1,-5),Yaw=180,Pad=v(0,.205,-8.4),PadYaw=180},
+		{A="ReefWing",B="RiverGallery",P=v(-24,3.1,-5),Yaw=180,Pad=v(-24,.205,-6.45),PadYaw=180},
+		{A="BrineGallery",B="DeepDome",P=v(24,3.1,-5),Yaw=180,Pad=v(24,.205,-6.45),PadYaw=180}
 	}
 	for _,l in ipairs(links) do
 		if rooms[l.A]==true and rooms[l.B]~=true then
-			lockPortal(entry.locks,"Portal_"..l.B,entry.cf*CFrame.new(l.P)*CFrame.Angles(0,math.rad(l.Yaw),0),Config.Rooms[l.B].Label.."\nLOCKED")
+			local definition=ctx.catalog and ctx.catalog.Rooms and ctx.catalog.Rooms[l.B]
+			local caption=priceText(definition and definition.Cost)
+			lockPortal(entry.locks,"Portal_"..l.B,entry.cf*CFrame.new(l.P)*CFrame.Angles(0,math.rad(l.Yaw),0),Config.Rooms[l.B].Label.."\n"..caption)
+			local locked=entry.roomModels[l.B]
+			if locked then
+				local pc=entry.cf*CFrame.new(l.Pad)*CFrame.Angles(0,math.rad(l.PadYaw),0)
+				-- Visible price pad near the actual predecessor entrance. A marker
+				-- and confirmation only; no Touched economy transaction.
+				local pad=shape(locked,"ExpansionPad",pc,v(4.5,.085,2.35),"DeepTeal",{Query=true,Shadow=false})
+				pad:SetAttribute("RoomId",l.B);pad:SetAttribute("RequiresRoom",l.A);pad:SetAttribute("IsExpansionPad",true);pad:SetAttribute("Locked",true)
+				if definition then
+					pad:SetAttribute("Cost",definition.Cost);pad:SetAttribute("RequiredLevel",definition.Level)
+					if definition.Survey then pad:SetAttribute("RequiredSurvey",definition.Survey) end
+					if definition.Boss then pad:SetAttribute("BossRequired",true) end
+				end
+				local costLine=definition and definition.Boss and "FREE • BOSS REWARD" or caption
+				label(pad,string.upper(Config.Rooms[l.B].Label).."\n"..costLine,Enum.NormalId.Top,34)
+			end
 		end
 	end
 end
@@ -401,7 +450,7 @@ local function plotBase(ctx,slot,plots)
 		local on=rid=="StarterHall";entry.activeRooms[rid]=on
 		entry.roomModels[rid]=spawnRoom(ctx,entry,rid,on)
 	end
-	updateLocks(entry,entry.activeRooms)
+	updateLocks(ctx,entry,entry.activeRooms)
 	return entry
 end
 
@@ -499,7 +548,7 @@ local function fallbackHabitat(parent,site,cf)
 			end
 		end
 		shape(parent,"ArchCrown",cf*CFrame.new(0,top*s,0),v(wide*1.6*s,2.7*s,3.4*s),"RockDark",{Shape=Enum.PartType.Ball})
-	elseif name=="Habitat_FreshReeds_A" or name=="Habitat_SeaKelp_A" or name=="Habitat_GrottoGlow_A" then
+	elseif name=="Habitat_FreshReeds_A" or name=="Habitat_SeaKelp_A" or name=="Habitat_GrottoGlow_A" or string.find(name,"Garden",1,true) or name=="Habitat_RootBed_A" then
 		addPlant(parent,cf,s*2.05)
 	elseif name=="Habitat_FreshLog_A" then
 		shape(parent,"FallenLog",cf*CFrame.new(0,1.1*s,0),v(12.4*s,2.0*s,2.0*s),"Timber",{Shape=Enum.PartType.Cylinder})
@@ -516,13 +565,41 @@ local function fallbackHabitat(parent,site,cf)
 		end
 	end
 end
+-- A visible, compact runway of light marks the actual aligned underwater
+-- dock. It is navigation VFX, never a new collider or return authority.
+-- The widest frame is 12 studs and 20 long; guides sit beneath/beside it.
+local function dockingGuide(parent,id,water,cf)
+	local bay=model(parent,id.."_"..water,true)
+	bay:SetAttribute("PlotId",id);bay:SetAttribute("WaterType",water)
+	bay:SetAttribute("DockPose",cf);bay:SetAttribute("TT_DockingGuide",true)
+	local color=water=="Freshwater" and "Mint" or "CyanLight"
+	local options={Material=Enum.Material.Neon,Transparency=.28,Shadow=false}
+	for _,x in ipairs({-7.35,7.35}) do
+		block(bay,"ApproachRail",cf,x,-4.85,0,.17,.11,20.6,color,options)
+	end
+	block(bay,"StopLine",cf,0,-4.85,9.8,14.8,.11,.17,color,options)
+	for _,side in ipairs({-1,1}) do
+		shape(bay,"EntryChevron",cf*CFrame.new(side*1.26,-4.85,-11.05)*CFrame.Angles(0,math.rad(side*52),0),
+			v(.16,.11,3.15),color,options)
+	end
+	local plate=shape(bay,"DockNumber",cf*CFrame.new(8.25,-2.7,7),v(3.2,1.25,.13),
+		water=="Freshwater" and "DeepTeal" or "Blue",{Shadow=false,Transparency=.15})
+	label(plate,"PLOT "..string.sub(id,5).."\n"..(water=="Freshwater" and "FRESH DOCK" or "SALT DOCK"),Enum.NormalId.Front,28)
+	return bay
+end
+
 local function seabedAndGate(ctx,world)
 	local habitats=model(world,"Habitats",false)
 	-- Low stepped/terraced seabed collision design; zone floors have broad readable travel lanes.
 	for _,zone in ipairs(Config.Zones) do
 		local z=model(habitats,zone.Id,true);z:SetAttribute("ZoneId",zone.Id);z:SetAttribute("WaterType",zone.WaterType)
 		local hue=zone.WaterType=="Saltwater" and "SandLight" or (zone.Id=="DeepGrotto" and "RockDark" or "Sand")
-		block(z,"HabitatFloor",CFrame.new(zone.Center.X,zone.FloorY-1,zone.Center.Z),0,0,0,zone.HalfExtents.X*2,2,zone.HalfExtents.Z*2,hue,{Collide=true})
+		local floorCF=CFrame.new(zone.Center.X,zone.FloorY,zone.Center.Z)
+		local floor=model(z,"SeabedArt",true)
+		artOrFallback(ctx,floor,"HabitatFloor_"..zone.Id,floorCF,1,function(a)
+			block(a,"HabitatFloor",floorCF,0,-1,0,zone.HalfExtents.X*2,2,zone.HalfExtents.Z*2,hue)
+		end)
+		proxy(z,"HabitatFloorCollision",floorCF*CFrame.new(0,-1,0),v(zone.HalfExtents.X*2,2,zone.HalfExtents.Z*2))
 	end
 	-- Broad basin bed is below playable zone floors. No land collision sheet near the open dive lanes.
 	block(habitats,"BasinBase",CFrame.new(242.5,-146,127.5),0,0,0,815,2,545,"RockDark",{Collide=true})
@@ -533,10 +610,10 @@ local function seabedAndGate(ctx,world)
 		local cf=CFrame.new(site.Position)*CFrame.Angles(0,math.rad(site.Yaw),0)
 		artOrFallback(ctx,prop,site.Template,cf,site.Scale,function(a) fallbackHabitat(a,site,cf) end)
 		-- Deliberately simple solid proxies preserve authored open arch lanes.
-		local s=site.Scale
-		if string.find(site.Template,"Arch",1,true) then
-			local wide=site.Template=="Habitat_GrottoArch_A" and 8 or (site.Template=="Habitat_FreshRootArch_A" and 6 or 5.5)
-			local tall=site.Template=="Habitat_GrottoArch_A" and 12 or (site.Template=="Habitat_FreshRootArch_A" and 9 or 8)
+		local s=site.Scale;local templateName=tostring(site.Template)
+		if site.Decorative~=true and (templateName:find("Arch",1,true)~=nil or templateName=="Habitat_RootOverhang_A") then
+			local wide=templateName=="Habitat_GrottoArch_A" and 8 or ((templateName=="Habitat_FreshRootArch_A" or templateName=="Habitat_RootOverhang_A") and 6 or 5.5)
+			local tall=templateName=="Habitat_GrottoArch_A" and 12 or (templateName=="Habitat_FreshRootArch_A" and 9 or 8)
 			for _,dir in ipairs({-1,1}) do proxy(prop,"ArchLeg",cf*CFrame.new(dir*wide*s,tall*.46*s,0),v(3.2*s,tall*.92*s,3.7*s)) end
 			proxy(prop,"ArchTop",cf*CFrame.new(0,tall*s,0),v((wide*2+1)*s,2.2*s,3.6*s))
 		elseif site.Template=="Habitat_FreshLog_A" then proxy(prop,"LogCollision",cf*CFrame.new(0,1.1*s,0),v(12*s,2.1*s,2.3*s))
@@ -587,23 +664,29 @@ function Builder.Build(parent,options)
 	-- Never delete an imported/manual object with the same name; explicit ownership.
 	if existing then return nil,"WorldNameOccupied" end
 	local registry=findRegistry(options);local allowFallback=options and options.allowFallback==true
+	local catalog=findCatalog(options)
 	local valid,missing=Builder.ValidateTemplates(registry)
 	if not valid and not allowFallback then return nil,"WorldAssetsMissing:"..table.concat(missing,",") end
+	if not catalog and not allowFallback then return nil,"AquariumCatalogMissing" end
 	local world=model(parent,Config.WorldModelName,false)
 	world:SetAttribute("TT_OverhaulWorld",true);world:SetAttribute("WorldVersion",Config.Version)
-	local ctx={registry=registry,allowFallback=allowFallback,imported=0,fallback=0,plots={}}
+	local ctx={registry=registry,catalog=catalog,allowFallback=allowFallback,imported=0,fallback=0,plots={}}
 	world:SetAttribute("QAVisualFallback",allowFallback==true)
 	local ok,buildError=pcall(function()
 	live[world]=ctx
 	island(ctx,world)
 	local plots=folder(world,"Plots")
 	local launches=folder(world,"Launches");local saltLaunches=folder(world,"SaltLaunches");local spawns=folder(world,"PlotSpawns")
+	local dockGuides=folder(world,"DockingGuides")
 	for i=1,Config.MaxPlots do
 		local id=string.format("Plot%02d",i);local slot=Config.PlotCenters[id]
 		local entry=plotBase(ctx,slot,plots);ctx.plots[id]=entry
 		local fresh=Config.Launches[id];local salt=Config.SaltLaunches[id]
-		marker(launches,id,CFrame.lookAt(fresh.Position,fresh.Position+fresh.Forward),{PlotId=id,WaterType="Freshwater"})
-		marker(saltLaunches,id,CFrame.lookAt(salt.Position,salt.Position+salt.Forward),{PlotId=id,WaterType="Saltwater"})
+		local freshPose=CFrame.lookAt(fresh.Position,fresh.Position+fresh.Forward)
+		local saltPose=CFrame.lookAt(salt.Position,salt.Position+salt.Forward)
+		marker(launches,id,freshPose,{PlotId=id,WaterType="Freshwater"})
+		marker(saltLaunches,id,saltPose,{PlotId=id,WaterType="Saltwater"})
+		dockingGuide(dockGuides,id,"Freshwater",freshPose);dockingGuide(dockGuides,id,"Saltwater",saltPose)
 		marker(spawns,id,entry.cf*CFrame.new(0,3.16,-36.1),{PlotId=id})
 	end
 	marker(world,"BoardingPoint",CFrame.new(Config.BoardingPoint));marker(world,"BoardingExit",CFrame.new(Config.BoardingExit))
@@ -637,29 +720,48 @@ function Builder.SetPlotState(world,dto)
 	end
 	entry.revision=revision
 	local rooms={StarterHall=true}
+	local topologyChanged=false
 	if occupied and type(dto.Rooms)=="table" then
 		for rid,value in pairs(dto.Rooms) do if value==true and Config.Rooms[rid]~=nil then rooms[rid]=true end end
 	end
 	for _,rid in ipairs(Config.RoomOrder) do
 		local unlocked=rooms[rid]==true
 		if not entry.roomModels[rid] or entry.activeRooms[rid]~=unlocked then
+			topologyChanged=true
 			if entry.roomModels[rid] then entry.roomModels[rid]:Destroy() end
 			entry.roomModels[rid]=spawnRoom(ctx,entry,rid,unlocked)
 		end
 		entry.activeRooms[rid]=unlocked
 	end
-	updateLocks(entry,entry.activeRooms)
+	if topologyChanged then updateLocks(ctx,entry,entry.activeRooms) end
 	for _,rid in ipairs(Config.RoomOrder) do
 		local rm=entry.roomModels[rid]
 		if entry.activeRooms[rid] then
 			for _,tid in ipairs(Config.Rooms[rid].Tanks) do
 				local tank=rm:FindFirstChild(tid);local t=occupied and type(dto.Tanks)=="table" and dto.Tanks[tid] or nil
+				if Config.Tanks[tid].Optional==true then
+					local pad=rm:FindFirstChild("OptionalTankPad_"..tid)
+					local roomCF=entry.cf*CFrame.new(Config.Rooms[rid].Center)
+					if type(t)=="table" and not tank then
+						if pad then pad:Destroy() end;tank=buildTank(ctx,rm,tid,roomCF)
+					elseif type(t)~="table" and tank then
+						tank:Destroy();tank=nil;if not pad then optionalPad(ctx,rm,tid,roomCF) end
+					end
+				end
 				local specimen=type(t)=="table" and t.Specimen or nil
 				if tank then
+					if Config.Tanks[tid].SelectableWater==true and type(t)=="table" and (t.WaterType=="Freshwater" or t.WaterType=="Saltwater") then
+						tank:SetAttribute("WaterType",t.WaterType)
+						local plaque=tank:FindFirstChild("WaterTypePlaque");local g=plaque and plaque:FindFirstChild("TT_Sign");local txt=g and g:FindFirstChild("Text")
+						if plaque then plaque.Color=rgb(t.WaterType=="Saltwater" and "Blue" or "DeepTeal") end
+						if txt and txt:IsA("TextLabel") then txt.Text="DEEP "..string.upper(t.WaterType) end
+					end
 					tank:SetAttribute("SpecimenSpeciesId",type(specimen)=="table" and tostring(specimen.SpeciesId) or nil)
 					tank:SetAttribute("SpecimenSizeClass",type(specimen)=="table" and tostring(specimen.SizeClass or "Standard") or nil)
 					tank:SetAttribute("SpecimenCount",type(specimen)=="table" and math.clamp(tonumber(specimen.Count) or 1,1,25) or nil)
 					tank:SetAttribute("SpecimenFeatured",type(specimen)=="table" and specimen.Featured==true or false)
+					tank:SetAttribute("TreatActive",type(specimen)=="table" and specimen.TreatActive==true or false)
+					tank:SetAttribute("TreatEndsAt",type(specimen)=="table" and tonumber(specimen.TreatEndsAt) or nil)
 				end
 			end
 		end
@@ -687,9 +789,21 @@ function Builder.SetPlotState(world,dto)
 			local d=record.Data;local m=model(entry.decor,id,true)
 			local cf=entry.cf*CFrame.new(record.Room.Center+record.Socket.Position)*CFrame.Angles(0,math.rad(d.Rotation),0)
 			-- Only exact authored matching known decoration keys; unsupported style remains visual-only procedural plant.
-			local key=d.DecorId=="PottedWaterPlant" and "Decor_PottedWaterPlant" or nil
-			if key then artOrFallback(ctx,m,key,cf,.75,function(a) addPlant(a,cf,.75) end)
-			else addPlant(m,cf,.70) end
+			local keys={RiverPlant="Decor_RiverPlant",ReefCoral="Decor_ReefCoral",ViewingBench="Decor_ViewingBench",GlowLamp="Decor_GlowLamp"}
+			local key=keys[d.DecorId]
+			if key then artOrFallback(ctx,m,key,cf,1,function(a)
+				if d.DecorId=="RiverPlant" then addPlant(a,cf,.75)
+				elseif d.DecorId=="ReefCoral" then
+					block(a,"CoralStand",cf,0,.16,0,1.55,.32,1.55,"Navy")
+					for i=1,4 do shape(a,"CoralStem",cf*CFrame.new((i-2.5)*.30,.78,0)*CFrame.Angles(0,0,(i-2.5)*.25),v(.3,1.05,.32),"Coral",{Shape=Enum.PartType.Ball}) end
+				elseif d.DecorId=="ViewingBench" then
+					block(a,"ViewingSeat",cf,0,.64,0,1.96,.16,.80,"Timber");block(a,"ViewingBack",cf,0,.98,.39,1.94,.60,.16,"Pearl")
+					for _,x in ipairs({-.62,.62}) do block(a,"ViewingLeg",cf,x,.30,0,.24,.6,.55,"DeepTeal") end
+				elseif d.DecorId=="GlowLamp" then
+					block(a,"LampPedestal",cf,0,.38,0,1.18,.76,1.18,"Navy")
+					shape(a,"GlowGlobe",cf*CFrame.new(0,1.50,0),v(1.14,1.08,1.14),"CyanLight",{Shape=Enum.PartType.Ball,Material=Enum.Material.Neon})
+				end
+			end) end
 			entry.decorModels[id]={Id=d.DecorId,Rotation=d.Rotation,Model=m}
 		end
 	end

@@ -103,7 +103,8 @@ local function fixture()
 	local clear=true
 	local enc=Encounter.new({Now=function() return now end,ClearPath=function() return clear end,WorldId="test"})
 	enc:AddZone({Id="SunlitShelf",WaterType="Freshwater",Center=v(0,-10,0),HalfExtents=v(60,8,60)})
-	local s=Service.new({Now=function() return now end,ClearPath=function() return clear end,
+	local outcomes={}
+	local s=Service.new({Now=function() return now end,OnCaptureOutcome=function(_,r)table.insert(outcomes,r)end,ClearPath=function() return clear end,
 		Vehicle=vehicle,Aquarium=aquarium,Encounter=enc,Spawn=function(f) f() end})
 	local target=enc:Spawn({SpeciesId="PEBBLEFIN",ZoneId="SunlitShelf",Position=v(0,-11.25,-10.75),SizeClass="Standard",Seed=10})
 	local seq={0,0}
@@ -117,7 +118,7 @@ local function fixture()
 		now+=dt;s:Step({1,2})
 	end
 	return {service=s,enc=enc,target=target,aquarium=aquarium,owners=owners,actors=snapshots,request=request,advance=advance,
-		setClear=function(x) clear=x end}
+		setClear=function(x) clear=x end,outcomes=outcomes}
 end
 do
 	local f=fixture()
@@ -129,12 +130,14 @@ do
 	check(not f.request(1,"Aim",{Aim=v(0,0,-50)}),"reject spoofed reach")
 	check(f.request(1,"Grab"),"manual deploy")
 	check(#f.aquarium.calls==0,"no award at press")
+	check(#f.outcomes==1 and f.outcomes[1].Outcome=="Attempt","aggregate actual accepted attempt only")
 	f.advance(.49)
 	check(f.service:Snapshot(1).Phase=="RETRIEVING" and f.target.Claim,"actual closure claim")
 	check(#f.aquarium.calls==0,"no sealed pod until retrieval")
 	f.advance(.66)
 	check(f.service:Snapshot(1).Result.Outcome=="Secured" and f.owners[1].PodCount==1,"committed actual pod")
 	check(f.target.State=="CAPTURED" and #f.aquarium.calls==1,"target cannot be reused")
+	check(#f.outcomes==2 and f.outcomes[2].Outcome=="Success" and f.outcomes[2].AttemptId==f.outcomes[1].AttemptId,"aggregate actual durable success and immutable dedupe")
 end
 do
 	local f=fixture()
@@ -142,6 +145,7 @@ do
 	f.target.Position=v(5,-10,-10.75)
 	f.advance(.5)
 	check(f.service:Snapshot(1).Reason=="MissedVolume" and #f.aquarium.calls==0 and not f.target.Claim,"closure moving target miss")
+	check(#f.outcomes==2 and f.outcomes[2].Outcome=="Miss","aggregate real miss only")
 end
 do
 	local f=fixture()

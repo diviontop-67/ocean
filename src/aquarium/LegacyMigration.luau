@@ -21,11 +21,11 @@ local function cloneLegacy(value)
 	end
 	return walk(value,0)
 end
-function M.new(profileReadStore,fishingReadStore,clock)
+function M.new(profileReadStore,fishingReadStore,clock,readOptions)
 	assert(profileReadStore and fishingReadStore and type(clock)=='function','Read-only legacy readers required')
 	return function(uid)
-		local profileOK,raw=pcall(function() return profileReadStore:GetAsync('User_'..uid) end)
-		local fishOK,fish=pcall(function() return fishingReadStore:GetAsync('Player_'..uid) end)
+		local profileOK,raw=pcall(function() return profileReadStore:GetAsync('User_'..uid,readOptions) end)
+		local fishOK,fish=pcall(function() return fishingReadStore:GetAsync('Player_'..uid,readOptions) end)
 		if not profileOK or not fishOK then return false,'LegacyReadUnavailable' end
 		if raw~=nil and (type(raw)~='table' or type(raw.Data)~='table') then return false,'LegacyMalformedProfile' end
 		if fish~=nil and type(fish)~='table' then return false,'LegacyMalformedFishing' end

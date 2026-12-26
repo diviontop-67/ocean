@@ -44,7 +44,7 @@ def collect(root,size):
   else:
    for ch in children(n):
     if ch['ClassName'] in gui:walk(ch,r,nc,True,None,inherited_rot+n.get('Rotation',0))
- walk(root,(0,0,*size),(0,0,*size),True)
+ walk(root,(4,36,size[0]-8,size[1]-48),(0,0,*size),True)
  return sorted(nodes,key=lambda z:(z[0],z[1]))
 def background(w,h,aquarium=False):
  # Deliberately illustrative backdrop, not in-game screenshot.
@@ -104,6 +104,22 @@ def draw_node(im,n,r,clip,parent_rot):
   else:d.rounded_rectangle((0,0,ww-1,hh-1),rad,fill=(*rgb(bg),round((1-trans)*255)))
  if stroke:
   d.rounded_rectangle((0,0,ww-1,hh-1),rad,outline=(*rgb(stroke.get('Color',[0,0,0])),round((1-stroke.get('Transparency',0))*255)),width=max(1,round(stroke.get('Thickness',1))))
+ if n['ClassName']=='ViewportFrame':
+  source=None
+  if n.get('Name','').startswith('FramePreview_'):
+   model=n['Name'].split('_')[-1].split('-')[0]
+   isolated=OUT/f'{model}_garage_isolated.png'
+   source=isolated if isolated.exists() else ROOT/f'assets/models/submarine/previews/{model}_industrial_hero.png'
+  elif n.get('Name','').startswith('SpeciesPreview_PEBBLEFIN'):
+   source=ROOT/'assets/models/overhaul_creatures/Fish_Pebblefin_A/Fish_Pebblefin_A_Beauty.png'
+  if source and source.exists():
+   original=Image.open(source).convert('RGBA')
+   if source.name.endswith('_garage_isolated.png'):
+    original=original.crop(original.getchannel('A').getbbox());original.thumbnail((max(1,ww-78),max(1,hh-68)),Image.Resampling.LANCZOS);layer.alpha_composite(original,((ww-original.width)//2,(hh-original.height)//2))
+   else:
+    original.thumbnail((ww,hh),Image.Resampling.LANCZOS);layer.alpha_composite(original,((ww-original.width)//2,(hh-original.height)//2))
+   d=ImageDraw.Draw(layer)
+   if ww>180:d.text((8,hh-22),'ACTUAL BLENDER GAME ASSET',font=font(10,True),fill=(242,245,232))
  if n['ClassName'] in ('TextLabel','TextButton','TextBox') and n.get('Text'):
   f=font(n.get('TextSize',14),'Bold' in n.get('Font',''));lines=text_lines(n['Text'],f,max(1,ww-2),n.get('TextWrapped',False));lineh=round(f.size*1.10);maxlines=max(1,hh//lineh);lines=lines[:maxlines];total=len(lines)*lineh;ay=(hh-total)/2 if n.get('TextYAlignment','Center')=='Center' else 0
   for l in lines:
@@ -114,11 +130,15 @@ def draw_node(im,n,r,clip,parent_rot):
   old=layer.size;layer=layer.rotate(-rot,resample=Image.Resampling.BICUBIC,expand=True);xx-=round((layer.width-old[0])/2);yy-=round((layer.height-old[1])/2)
  c=intersection((xx,yy,layer.width,layer.height),clip);c=intersection(c,(0,0,*im.size));x0,y0,ww2,hh2=map(round,c)
  if ww2>0 and hh2>0:im.alpha_composite(layer.crop((x0-xx,y0-yy,x0-xx+ww2,y0-yy+hh2)),(x0,y0))
-labels={'desktop_exploration':'01  /  Exploration','phone_capture':'02  /  Capture — portrait','landscape_capture':'03  /  Capture — landscape','aquarium_register':'04  /  Owner aquarium & register','phone_aquarium':'05  /  Aquarium — phone','hangar_desktop':'06  /  Hangar — fleet progression','aquarium_build_phone':'07  /  Real room unlocks — phone','neighbor_visit':'08  /  Read-only neighbor visit'}
+labels={'desktop_exploration':'01  /  Exploration','phone_capture':'02  /  Capture — portrait','landscape_capture':'03  /  Capture — landscape','aquarium_register':'04  /  Owner aquarium & register','phone_aquarium':'05  /  Aquarium — phone','hangar_desktop':'06  /  Garage — one submarine','aquarium_build_phone':'07  /  Real room unlocks — phone','neighbor_visit':'08  /  Read-only neighbor visit','aquarium_animals':'09  /  Actual specimen collection','daily_rewards':'10  /  Daily reward track','quest_log':'11  /  Expedition log','comfort_settings':'12  /  Camera & comfort','garage_manta':'13  /  Garage — MANTA role','garage_phone':'14  /  Garage — phone','crash_sink':'15  /  Actual crash state','crash_recovery':'16  /  Actual escrow decision','expedition_cargo':'16  /  Sealed expedition cargo','expansion_pad':'17  /  Explicit expansion purchase'}
 for name,entry in D.items():
- w,h=entry['Size'];im=background(w,h,'aquarium' in name or 'neighbor' in name or 'hangar' in name)
+ w,h=entry['Size'];im=background(w,h,'aquarium' in name or 'neighbor' in name or 'hangar' in name or any(k in name for k in ('exhibit','collect','upgrade','board','complete')))
+ if entry.get('WorldGuide'):
+  # The actual UI emitted a concrete tutorial marker; world projection is
+  # illustrative here because there is no live Roblox camera in the fixture.
+  g=entry['WorldGuide'];cx=w//2;cy=round(h*.39);dd=ImageDraw.Draw(im,'RGBA');dd.rounded_rectangle((cx-88,cy-38,cx+88,cy-7),radius=12,fill=(10,44,54,230),outline=(231,193,111,255),width=2);label=g.get('Text','GO HERE');ff=font(14,True);dd.text((cx-ff.getlength(label)/2,cy-32),label,font=ff,fill=(247,227,169,255));dd.polygon([(cx-16,cy-2),(cx+16,cy-2),(cx,cy+17)],fill=(240,202,116,255),outline=(12,48,60,255))
  for _,__,node,r,clip,rot in collect(entry['Tree'],entry['Size']):draw_node(im,node,r,clip,rot)
- framed=Image.new('RGB',(w,h+64),(13,57,68));framed.paste(im.convert('RGB'),(0,37));d=ImageDraw.Draw(framed);title=labels[name];f=font(17,True);d.text((12,8),title,font=f,fill=(229,247,237));subtitle='IMPLEMENTATION FIXTURE • NOT STUDIO' if w<700 else 'TEMPEST TIDE v1.2  /  HEADLESS SOURCE UI FIXTURE — NOT STUDIO'
+ framed=Image.new('RGB',(w,h+64),(13,57,68));framed.paste(im.convert('RGB'),(0,37));d=ImageDraw.Draw(framed);title=labels.get(name,'FTUE  /  '+str(entry.get('Title','Tutorial')));f=font(17,True);d.text((12,8),title,font=f,fill=(229,247,237));subtitle=('ACTUAL GUIDE TARGET • WORLD PROJECTION ILLUSTRATIVE' if entry.get('WorldGuide') else 'IMPLEMENTATION FIXTURE • NOT STUDIO') if w<700 else ('TEMPEST TIDE v1.2  /  SOURCE GUIDE TARGET — WORLD PROJECTION ILLUSTRATIVE' if entry.get('WorldGuide') else 'TEMPEST TIDE v1.2  /  HEADLESS SOURCE UI FIXTURE — NOT STUDIO')
  d.text((12,h+43),subtitle,font=font(11),fill=(184,224,218));framed.save(OUT/(name+'.png'),optimize=True)
 # Two clear mobile/desktop pairs for sharing, not a tiny all-state montage.
 for out,keys in [('exploration_and_capture',['desktop_exploration','phone_capture','landscape_capture']),('aquarium_and_hangar',['aquarium_register','phone_aquarium','hangar_desktop','aquarium_build_phone','neighbor_visit'])]:
@@ -133,3 +153,12 @@ for out,keys in [('exploration_and_capture',['desktop_exploration','phone_captur
   canvas.paste(b,(W+14,7));canvas.paste(d,(W+14,b.height+14))
  canvas.save(OUT/(out+'.jpg'),quality=92,subsampling=0)
 print(f'Rendered {len(D)} source-driven GUI fixtures to {OUT}')
+
+# FTUE storyboard, actual state/cue per frame, separate from gameplay preview.
+thumbs=[]
+for key in sorted(k for k in D if k.startswith('tutorial_')):
+ im=Image.open(OUT/(key+'.png')).convert('RGB');im.thumbnail((504,475),Image.Resampling.LANCZOS);thumbs.append(im)
+if thumbs:
+ cellw,cellh=530,505;sheet=Image.new('RGB',(cellw*3,cellh*3),(8,43,53))
+ for i,im in enumerate(thumbs):sheet.paste(im,((i%3)*cellw+(cellw-im.width)//2,(i//3)*cellh+8))
+ sheet.save(OUT/'tutorial_single_arrow_storyboard.jpg',quality=94,subsampling=0)

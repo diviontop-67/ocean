@@ -46,7 +46,7 @@ Launches/Plot01..Plot06 and PlotSpawns/Plot01..Plot06 anchored BasePart CFrame
 markers. Launch root underwater and oriented outward; avatar marker safely
 above island ground. Plot assignments ephemeral, not saved coordinates.
 Workspace.V12Submarines: actual active per-owner models. Actual imported
-templates folder ReplicatedStorage.TempestTide.V12.SubmarineTemplates with
+templates folder ReplicatedStorage.TempestTide.V12.Templates.Submarines with
 exact frame IDs, SubRoot marker/PrimaryPart; fallback explicitly labelled
 greybox, no invented asset ID.
 

@@ -1,0 +1,498 @@
+--!nonstrict
+-- Execute the real v1.2 world presentation module sources against native Lune
+-- Roblox Instances plus narrowly injected engine-only operations (model pivot,
+-- bounds, playback and raycast). This is a strict offline fixture, NOT an
+-- assertion of Roblox Studio import, visual quality, or published assets.
+local fs=require("@lune/fs")
+local luau=require("@lune/luau")
+local r=require("@lune/roblox")
+local n=0
+local function chk(x,msg)n+=1;assert(x,msg or ("check "..n))end
+local function eq(a,b,m)chk(a==b,(m or "").." got "..tostring(a).." expected "..tostring(b))end
+local function v(x,y,z)return r.Vector3.new(x,y,z)end
+local root=r.Instance.new("Workspace");root.Name="Workspace"
+local rs=r.Instance.new("Folder");rs.Name="ReplicatedStorage"
+local lighting=r.Instance.new("Lighting");lighting.FogColor=r.Color3.fromRGB(180,200,210);lighting.FogStart=18;lighting.FogEnd=450
+local soundRoot=r.Instance.new("SoundService")
+local function signal()return {Connect=function(_,fn)return {Disconnect=function()end,Fire=fn} end}end
+local tagged={};local tags={GetTagged=function()return tagged end,AddTag=function()end,GetInstanceAddedSignal=function()return signal()end,GetInstanceRemovedSignal=function()return signal()end}
+local run={Heartbeat=signal(),PreSimulation=signal()}
+local services={ReplicatedStorage=rs,Lighting=lighting,SoundService=soundRoot,CollectionService=tags,RunService=run,Players={LocalPlayer=nil}}
+local cache={}
+local names={}
+for _,file in ipairs(fs.readDir("src/overhaul_world"))do if file:match("%.luau$")then names[file:gsub("%.luau$","")]=file:gsub("%.luau$","")end end
+local function load(name)
+	if cache[name] then return cache[name] end
+	local data=fs.readFile("src/overhaul_world/"..name..".luau")
+	local env={script={Parent=names},require=function(key)return load(key)end,game={GetService=function(_,s)return services[s]end},workspace=root,
+		Instance=r.Instance,Enum=r.Enum,Vector3=r.Vector3,Vector2=r.Vector2,CFrame=r.CFrame,Color3=r.Color3,NumberSequence=r.NumberSequence,NumberSequenceKeypoint=r.NumberSequenceKeypoint,ColorSequence=r.ColorSequence,UDim2=r.UDim2,UDim=r.UDim,task={spawn=function()end,wait=function()end}}
+	local v0=luau.load(data,{environment=env})();cache[name]=v0;return v0
+end
+-- Compile all actual source files.
+for name in pairs(names)do chk(pcall(luau.compile,fs.readFile("src/overhaul_world/"..name..".luau")),"compiled "..name)end
+local W=load("WorldConfig");local B=load("WorldBuilder");local Meta=load("WorldArtBounds");local Catalog=require("../src/aquarium/AquariumCatalog")
+local empty=r.Instance.new("Folder");local ok,missing=B.ValidateTemplates(empty);chk(not ok and #missing>10,"production missing actual templates rejected")
+local prod,reason=B.Build(root,{templates=empty})
+chk(not prod and reason:find("WorldAssetsMissing",1,true)~=nil,"no fake production fallback")
+-- Native MeshPart fixtures exercise exact bounds gate only; not real mesh imports.
+local fixture=r.Instance.new("Folder")
+for name in pairs(Meta.Required)do local m=r.Instance.new("MeshPart");m.Name=name;m.Size=Meta.Bounds[name][2]-Meta.Bounds[name][1];m.Parent=fixture end
+local good,clean=B.ValidateTemplates(fixture);chk(good and #clean==0,"dimensionally correct native template fixtures pass")
+fixture.AquariumRoom_StarterHall.Size=v(1,1,1);chk(not B.ValidateTemplates(fixture),"axis/size mismatch rejected")
+fixture.AquariumRoom_StarterHall.Size=Meta.Bounds.AquariumRoom_StarterHall[2]-Meta.Bounds.AquariumRoom_StarterHall[1]
+fixture.AquariumRoom_StarterHall.Archivable=false;chk(not B.ValidateTemplates(fixture),"non-cloneable mesh template rejected")
+fixture.AquariumRoom_StarterHall.Archivable=true
+local fakeBlocks=r.Instance.new("Folder")
+for name in pairs(Meta.Required)do local p=r.Instance.new("Part");p.Name=name;p.Size=Meta.Bounds[name][2]-Meta.Bounds[name][1];p.Parent=fakeBlocks end
+local blockReady,blockReasons=B.ValidateTemplates(fakeBlocks);chk(not blockReady and #blockReasons==#fakeBlocks:GetChildren(),"all dimensionally matching rectangular block placeholders rejected")
+for _,failure in ipairs(blockReasons)do chk(failure:find("MissingAuthoredMesh:",1,true)==1,"explicit mesh reason")end
+fakeBlocks:Destroy()
+local world,why=B.Build(root,{templates=empty,allowFallback=true,catalog=Catalog});chk(world~=nil,tostring(why))
+local function positions(parent)for _,p in ipairs(parent:GetDescendants())do if p:IsA("BasePart")then p.Position=p.CFrame.Position end end end
+positions(world)
+local d1={PlotId="Plot01",Generation=1,Revision=1,Occupied=true,OwnerUserId=1001,Name="First Aquarium",Rooms={StarterHall=true},Tanks={TankStarterA={Specimen={SpeciesId="PEBBLEFIN",SizeClass="Standard",Count=1}}},VisibleVisitorTarget=8,VisitorsPerMin=16,Decorations={}}
+local d2={PlotId="Plot02",Generation=1,Revision=1,Occupied=true,OwnerUserId=1002,Name="Second Aquarium",Rooms={StarterHall=true},Tanks={TankStarterB={Specimen={SpeciesId="DARTFIN",SizeClass="Standard",Count=1}}},VisibleVisitorTarget=8,VisitorsPerMin=16,Decorations={}}
+chk(B.SetPlotState(world,d1));chk(B.SetPlotState(world,d2));positions(world)
+local expansion=world.Plots.Plot01.Rooms.ReefWing:FindFirstChild("ExpansionPad")
+chk(expansion and expansion:IsA("BasePart") and expansion.CanCollide==false,"visible nonblocking expansion price pad")
+eq(expansion:GetAttribute("RoomId"),"ReefWing");eq(expansion:GetAttribute("Cost"),Catalog.Rooms.ReefWing.Cost)
+eq(expansion:GetAttribute("RequiredLevel"),Catalog.Rooms.ReefWing.Level);eq(expansion:GetAttribute("IsExpansionPad"),true)
+local optional=world.Plots.Plot01.Rooms.StarterHall.OptionalTankPad_TankStarterC.SnapPad
+eq(optional:GetAttribute("Cost"),Catalog.OptionalTanks.TankStarterC.Cost)
+chk(world.Plots.Plot01.Rooms.RiverGallery:FindFirstChild("ExpansionPad")==nil,"locked prerequisite has no inaccessible fake purchase pad")
+
+-- Actual tagged model may replicate before its metadata and mesh nodes.
+local LOD=load("WorldVisualLOD");local lodCam={CFrame=r.CFrame.new(0,4,0)}
+local lod=LOD.new({mobile=true,worldProvider=function()return world end,registryProvider=function()return empty end,cameraProvider=function()return lodCam end})
+lod:Start();lod:Update(.1)
+local art=r.Instance.new("Model");art.Name="LateDecor";art.Parent=world.Plots.Plot01;tagged[1]=art
+lod:_register(art);eq(lod.entries[art],nil,"partial tagged model not claimed ready")
+art:SetAttribute("TT_AuthoredArt",true);art:SetAttribute("TT_ArtKey","Decor_ReefCoral");art:SetAttribute("TT_AssetOrigin",r.CFrame.new(150,3,0));art:SetAttribute("TT_AssetScale",1)
+local part0=r.Instance.new("MeshPart");part0.LocalTransparencyModifier=.2;part0.Parent=art
+for _=1,12 do lod:Update(.2)end
+chk(lod.entries[art]~=nil,"same-world late tag metadata eventually registered")
+eq(lod.entries[art].State,"Hidden");eq(part0.LocalTransparencyModifier,1,"registered distant decor hidden")
+local part1=r.Instance.new("MeshPart");part1.LocalTransparencyModifier=.3;part1.Parent=art
+for _=1,12 do lod:Update(.2)end
+eq(part1.LocalTransparencyModifier,1,"late original mesh inherits current hidden policy")
+lodCam.CFrame=r.CFrame.new(150,3,0);for _=1,5 do lod:Update(.2)end
+chk(math.abs(part0.LocalTransparencyModifier-.2)<1e-5 and math.abs(part1.LocalTransparencyModifier-.3)<1e-5,"near restoration preserves original per-part modifiers")
+lodCam.CFrame=r.CFrame.new(0,4,0);for _=1,5 do lod:Update(.2)end
+tagged[1]=nil;for _=1,12 do lod:Update(.2)end
+eq(lod.entries[art],nil,"removed tag catches owned entry even without signal")
+chk(math.abs(part0.LocalTransparencyModifier-.2)<1e-5 and math.abs(part1.LocalTransparencyModifier-.3)<1e-5,"untag restores native source visibility")
+lod:Stop();art:Destroy()
+-- Optional source exists but is dimensionally invalid: no repeated headless
+-- model clone attempts and no stale source identity after replacement.
+local src=r.Instance.new("MeshPart");src.Name="AquariumRoom_ApexHall_LOD1";src.Size=v(1,1,1);src.Parent=empty
+local probeArt=r.Instance.new("Model");probeArt.Parent=world
+local p0=r.Instance.new("MeshPart");p0.Parent=probeArt
+local probe=LOD.new({mobile=true});probe.clock=0
+local entry={Art=probeArt,Key="AquariumRoom_ApexHall",Origin=r.CFrame.new(),Scale=1,Parts={p0},Saved={},State="Detailed"}
+local actualClone=B.CloneVisualTemplate;local attempts=0
+B.CloneVisualTemplate=function(...)attempts+=1;return actualClone(...)end
+probe:_set(entry,"LOD1",empty);eq(attempts,1);eq(entry.State,"Detailed","invalid optional LOD visible fallback")
+for i=1,10 do probe.clock=i*.2;probe:_set(entry,"LOD1",empty)end
+eq(attempts,1,"optional clone failure retries bounded")
+probe.clock=3.1;probe:_set(entry,"LOD1",empty);eq(attempts,2)
+src:Destroy();local replacementSrc=r.Instance.new("MeshPart");replacementSrc.Name="AquariumRoom_ApexHall_LOD1";replacementSrc.Size=v(1,1,1);replacementSrc.Parent=empty
+probe.clock=3.2;probe:_set(entry,"LOD1",empty);eq(attempts,3,"new variant identity can retry immediately")
+B.CloneVisualTemplate=actualClone;replacementSrc:Destroy();probeArt:Destroy();probe:Stop()
+
+local VFactory=load("VisitorAvatarFactory")
+local bodyNames={"HumanoidRootPart","Head","UpperTorso","LowerTorso","LeftUpperArm","LeftLowerArm","LeftHand","RightUpperArm","RightLowerArm","RightHand","LeftUpperLeg","LeftLowerLeg","LeftFoot","RightUpperLeg","RightLowerLeg","RightFoot"}
+local joints={"Root","Neck","Waist","LeftShoulder","LeftElbow","LeftWrist","RightShoulder","RightElbow","RightWrist","LeftHip","LeftKnee","LeftAnkle","RightHip","RightKnee","RightAnkle"}
+local function visitorRig(mesh)
+	local m=r.Instance.new("Model");m.Name="Visitor_Casual_A"
+	local h=r.Instance.new("Humanoid");h.RigType=r.Enum.HumanoidRigType.R15;h.Parent=m
+	for _,name in ipairs(bodyNames)do local p=r.Instance.new(mesh and name~="HumanoidRootPart" and "MeshPart" or "Part");p.Name=name;p.Size=v(1,1,1);p.Parent=m end
+	for i,name in ipairs(joints)do local motor=r.Instance.new("Motor6D");motor.Name=name;motor.Part0=m.HumanoidRootPart;motor.Part1=m:FindFirstChild(bodyNames[i+1]);motor.Parent=m.HumanoidRootPart end
+	m.PrimaryPart=m.HumanoidRootPart;m:SetAttribute("TT_GenuineR15Visitor",true);m:SetAttribute("TT_VisitorGroundOffset",2.8);m:SetAttribute("DisplayName","Fixture Visitor");m:SetAttribute("VisitorType","Collector")
+	return m
+end
+chk(not VFactory.IsGenuineRig(visitorRig(false)),"fake block body rejected")
+local rig=visitorRig(true);chk(VFactory.IsGenuineRig(rig),"genuine R15 mesh-and-joint structural fixture")
+local visitorTemplates=r.Instance.new("Folder");rig.Parent=visitorTemplates
+local cam={CFrame=r.CFrame.new(W.PlotCenters.Plot01.Position+v(0,4,0))}
+local Visitor=load("VisitorPresentation")
+local poses=0
+local visitors=Visitor.new({mobile=false,worldProvider=function()return world end,templatesProvider=function()return visitorTemplates end,cameraProvider=function()return cam end,poseAdapter=function(m,cf)poses+=1;m.PrimaryPart.CFrame=cf end})
+visitors:Update(.11);eq(visitors.visibleCount,8,"one nearby aquarium cap, not six doubled")
+for i=1,20 do visitors:Update(.08);visitors:ApplyPoses()end
+chk(poses>0,"actual route drives cloned R15 model pivot adapter")
+cam.CFrame=r.CFrame.new(1000,4,1000);for i=1,8 do visitors:Update(.10)end;eq(visitors.visibleCount,0,"distant pool asleep")
+cam.CFrame=r.CFrame.new(W.PlotCenters.Plot02.Position+v(0,4,0));for i=1,8 do visitors:Update(.10)end;eq(visitors.visibleCount,8,"visit second owner without exceeding global cap")
+visitors:Stop();eq(#visitors.pool,0,"visitor teardown")
+local noVisitors=Visitor.new({mobile=true,worldProvider=function()return world end,templatesProvider=function()return empty end,cameraProvider=function()return cam end})
+for i=1,8 do noVisitors:Update(.10)end;eq(noVisitors.visibleCount,0,"no template means no fake block NPC");noVisitors:Stop()
+
+-- Same public revision with late/missing actual predecessor and tank path
+-- nodes; route pool must not keep stale destinations through streamed walls.
+d1.Revision=2;d1.Rooms={StarterHall=true,ReefWing=true};d1.VisibleVisitorTarget=2
+d1.Tanks.TankReefA={Specimen={SpeciesId="DARTFIN",SizeClass="Standard",Count=1}}
+chk(B.SetPlotState(world,d1));positions(world)
+local roomParent=world.Plots.Plot01.Rooms;local wing=roomParent.ReefWing;wing.Parent=nil
+cam.CFrame=r.CFrame.new(W.PlotCenters.Plot01.Position+v(0,4,0))
+local lateVisitors=Visitor.new({mobile=false,worldProvider=function()return world end,templatesProvider=function()return visitorTemplates end,cameraProvider=function()return cam end,poseAdapter=function()end})
+local function destination(i)
+	local route=lateVisitors.routes[i]
+	for _,seg in ipairs(route and route.Segments or {})do if seg.Inspect then return seg.InspectKey end end;return nil
+end
+lateVisitors:_refresh(cam.CFrame.Position);eq(destination(1),"TankStarterA");eq(destination(2),"TankStarterA","streamed-out tank not used")
+wing.Parent=roomParent;lateVisitors:_refresh(cam.CFrame.Position)
+eq(destination(1),"TankStarterA");eq(destination(2),"TankReefA","same-revision arriving exhibit participates")
+local firstRoute=lateVisitors.routes[1];local secondRoute=lateVisitors.routes[2]
+lateVisitors:_refresh(cam.CFrame.Position);eq(lateVisitors.routes[1],firstRoute,"stable route does not rebuild");eq(lateVisitors.routes[2],secondRoute)
+local path=wing.VisitorPath;local waypoint=path.Point01;waypoint.Parent=nil
+lateVisitors:_refresh(cam.CFrame.Position);eq(destination(2),"TankStarterA","missing required predecessor marker invalidates route")
+waypoint.Parent=path;lateVisitors:_refresh(cam.CFrame.Position);eq(destination(2),"TankReefA","late predecessor restores complete route")
+local interact=wing.TankReefA.Interact;interact.Parent=nil;lateVisitors:_refresh(cam.CFrame.Position)
+eq(destination(2),"TankStarterA","missing target marker cannot leave stale exhibit path")
+interact.Parent=wing.TankReefA;lateVisitors:_refresh(cam.CFrame.Position);eq(destination(2),"TankReefA")
+wing.Parent=nil;lateVisitors:_refresh(cam.CFrame.Position);eq(destination(2),"TankStarterA","stream-out same revision removes old route")
+wing.Parent=roomParent;lateVisitors:Stop();eq(#lateVisitors.pool,0)
+
+-- Actual fish source selection and motion using native MeshPart fixture; model
+-- transform adapter records poses because Lune lacks Model:GetPivot/ScaleTo.
+local creatureFolder=r.Instance.new("Folder")
+for _,key in ipairs({"Fish_Pebblefin_A","Fish_Dartfin_A"})do local m=r.Instance.new("MeshPart");m.Name=key;m.Size=v(5,2,1.5);m.Parent=creatureFolder end
+local Exhibit=load("AquariumExhibitPresentation")
+local motionCalls=0;local pivotCalls=0
+local moves={Bounds=function(m)
+	local p=m:FindFirstChildWhichIsA("BasePart",true);return p and p.CFrame or r.CFrame.new(),p and p.Size or v(1,1,1)
+end,Scale=function(m,s)for _,p in ipairs(m:GetDescendants())do if p:IsA("BasePart")then p.Size*=s end end end,
+	GetPivot=function(m)return r.CFrame.new()end,Pivot=function(m,cf)pivotCalls+=1;m:SetAttribute("FixturePose",cf)end}
+cam.CFrame=r.CFrame.new(W.PlotCenters.Plot01.Position+v(0,4,0))
+local now=500
+local exhibit=Exhibit.new({mobile=false,now=function()return now end,worldProvider=function()return world end,templatesProvider=function()return creatureFolder end,cameraProvider=function()return cam end,modelOps=moves,motion={Bind=function(m)return {m=m}end,Apply=function()motionCalls+=1 end,Reset=function()end}})
+exhibit.running=true
+for i=1,14 do now+=.055;exhibit:Update(.055)end
+chk(pivotCalls>0 and motionCalls>0,"actual existing specimen reaches motion adapter")
+local count=0;for _ in pairs(exhibit.entries)do count+=1 end;chk(count>=1 and count<=12,"bounded actual nearby exhibit clones")
+d1.Revision=3;d1.Tanks={};chk(B.SetPlotState(world,d1));positions(world)
+for i=1,13 do now+=.055;exhibit:Update(.055)end
+local tank=world.Plots.Plot01.Rooms.StarterHall.TankStarterA;eq(exhibit.entries[tank],nil,"actual specimen storage removes local fish")
+exhibit:Stop();eq(next(exhibit.entries),nil,"specimen teardown")
+
+-- Authoritative event snapshot presentation executes actual native Parts.
+local Event=load("WorldEventPresentation")
+local cues=0;cam.CFrame=r.CFrame.new(346,-27,226);now=15
+local e=Event.new({mobile=true,now=function()return now end,cameraProvider=function()return cam end,onCue=function()cues+=1 end})
+local dto={WorldSessionId="World",EventId="Whirl",Kind="Whirlpool",RegionId="StormglassBasin",WaterType="Freshwater",Phase="Warning",Center=v(346,-27,226),Radius=56,DepthMin=-62,DepthMax=-3,WarningAt=13,StartsAt=28,EndsAt=88,Direction=v(1,0,0),Revision=1}
+chk(e:ApplySnapshot(dto,"World"));e:Update(.11);eq(e:Impact().Phase,"Warning");chk(cues==1,"fresh actual warning cue")
+local visible=0;for _,p in ipairs(e.root:GetChildren())do if p:IsA("BasePart") and p.Transparency<1 then visible+=1 end end
+eq(visible,14,"mobile warning ring only")
+dto.Phase="Active";dto.Revision=2;now=28
+chk(e:ApplySnapshot(dto,"World"));e:Update(.11);chk(e:Impact().Intensity>0);eq(cues,2);e:Update(.11);eq(cues,2,"no duplicate event cue")
+local stale=table.clone(dto);stale.Revision=1;chk(not e:ApplySnapshot(stale,"World"),"stale event revision rejected")
+e:SetSession("FutureWorld");eq(e:Impact().Phase,"Hidden","rollover resets visible optical impact immediately")
+chk(not e:ApplySnapshot(dto,"FutureWorld"),"prior-session event cannot revive in new session")
+chk(e:ApplySnapshot(dto,"World"));e:Update(.11);chk(e:Impact().Intensity>0,"new explicitly selected original session active again")
+now=100;e:Update(.11);eq(e:Impact().Phase,"Hidden")
+for _,p in ipairs(e.root:GetChildren())do chk(p.Transparency==1,"expired world VFX hidden")end;e:Stop()
+
+-- Actual verified-template routing, independent ambience volume. Native Sound
+-- fixture uses explicit non-publishable string and injected play adapter.
+local Audio=load("WorldAudio");local audioFolder=r.Instance.new("Folder")
+for _,key in ipairs({"Sonar_Ping","Ambience_Freshwater","Sub_EngineLoop","Vehicle_ShieldHit","Vehicle_HullHit","Vehicle_ShieldRecharge","Vehicle_Crash","Capture_Servo","Capture_Grab","Capture_Secure","Capture_Perfect","Reward_Discovery","Aquarium_CoinCollect","Aquarium_RoomUnlock","Fish_DartWhoosh","Fish_BubbleChirp","Fish_GlowSignal","Sonar_HeavySignal","Miremaw_DeepSignal","Miremaw_TailSweep"})do local s=r.Instance.new("Sound");s.Name=key;s.SoundId="fixture://synthetic-native-sound";s:SetAttribute("TT_VerifiedCue",true);s.Parent=audioFolder end
+local played=0;now=200
+local Species=require("../src/subcapture/CreatureCatalog")
+local audio=Audio.new({registry=function()return audioFolder end,now=function()return now end,volume=function()return .25 end,ambienceVolume=function()return .75 end,
+	speciesRarity=function(id)local e=Species.Get(id);return e and e.Rarity or nil end,
+	playSound=function(s)played+=1;s:SetAttribute("FixturePlayed",true)end})
+chk(audio:PlayCue("Sonar.Ping",v(0,-5,0),"accepted01"));eq(played,1);chk(not audio:PlayCue("Sonar.Ping",v(0,-5,0),"accepted01"))
+chk(not audio:PlayCue("NoInventedSound",nil,"missing"),"missing source never fakes SoundId")
+audio:SetRegion("Freshwater",1);audio:SetEngine(.5);eq(played,3)
+audio:Update(.1);chk(audio.loops.Region.Sound.Volume>0 and audio.oneshots[1].Sound.Volume<=.34*.25+.001,"separate verified loop/oneshot gain")
+audio:Stop();eq(#audio.oneshots,0,"cue cleanup")
+-- Actual accepted state transitions, durable receipts and stale duplicates.
+local before=played
+local state0={VehicleId="Boat1",Generation=1,Revision=1,Phase="Flight",Hull=100,Shield=50,ShieldMax=50,Position=v(240,-11,95),WaterType="Freshwater"}
+audio:OnVehicleState(state0);eq(played,before,"initial snapshot is not damage")
+now+=.2;state0.Revision=2;state0.Shield=37;audio:OnVehicleState(state0);eq(played,before+1,"actual shield reduction cue")
+audio:OnVehicleState(state0);eq(played,before+1,"same revision no duplicate hit")
+now+=.2;state0.Revision=3;state0.Hull=87;audio:OnVehicleState(state0);eq(played,before+2,"actual hull damage cue")
+now+=.2;state0.Revision=4;state0.Shield=50;audio:OnVehicleState(state0);eq(played,before+3,"actual full recharge cue")
+local crashes=0;now+=.2;state0.Revision=5;state0.Phase="Crash";state0.Hull=0;state0.CrashSequence=1;state0.CrashEndsAt=now+2.4
+audio:OnVehicleState(state0,function()crashes+=1 end);eq(crashes,1);eq(played,before+4)
+audio:OnVehicleState(state0,function()crashes+=1 end);eq(crashes,1,"accepted crash one-shot")
+audio:Stop()
+-- Fresh capture transitions and final receipt (not client prediction).
+before=played;now+=.2
+local view={SessionId="CaptureFixture",ServerTime=now,Phase="DEPLOY",PhaseStartedAt=now,Creatures={}}
+audio:OnCaptureView(view,state0);eq(played,before+1,"accepted capture servo")
+now+=.2;view.ServerTime=now;view.Phase="RETRIEVING";view.PhaseStartedAt=now;audio:OnCaptureView(view,state0);eq(played,before+2,"accepted mechanical close")
+now+=.2;view.ServerTime=now;view.Phase="RESULT";view.Result={Outcome="Secured",ReceiptId="durable-1",Quality="Perfect",FirstDiscovery=true};audio:OnCaptureView(view,state0);eq(played,before+4,"durable capture and actual first discovery")
+audio:OnCaptureView(view,state0);eq(played,before+4,"durable receipt duplicate suppressed")
+now+=.2;audio:OnOwnerReceipt({Ok=true,Generation=1,RequestId="owner-1",Result={CoinsAwarded=120,Action="CollectIncome"}});eq(played,before+5)
+audio:OnOwnerReceipt({Ok=true,Replayed=true,Generation=1,RequestId="owner-1",Result={CoinsAwarded=120,Action="CollectIncome"}});eq(played,before+5,"replayed owner receipt silent")
+now+=.2;audio:OnOwnerReceipt({Ok=true,Generation=1,RequestId="owner-2",Result={Action="BuyTank"}});eq(played,before+6,"actual optional tank purchase cue")
+audio:Stop()
+
+-- Fine-grain GDD SFX are real accepted events and reuse only the verified
+-- original sound templates. Native adapter records actual semantic clone names.
+local function lastAudio(name)
+	local shot=audio.oneshots[#audio.oneshots]
+	chk(shot and shot.Sound.Name==name,"expected sound "..name)
+	return shot
+end
+local function sonic()
+	return {SessionId="SoundDetail",ServerTime=now,Phase="IDLE",Creatures={}}
+end
+state0.Phase="Flight";state0.Hull=100;state0.WaterType="Freshwater";now+=1
+local sv=sonic();before=played
+sv.SonarAt=now;sv.SonarOrigin=state0.Position;sv.Sonar={{Threat="Giant",SizeHint="Giant signal",Distance=64}}
+audio:OnCaptureView(sv,state0);eq(played,before+1,"actual Giant accepted sonar return");lastAudio("Miremaw.DeepSignal")
+audio:OnCaptureView(sv,state0);eq(played,before+1,"same accepted scan never repeats")
+now+=1;sv.ServerTime=now;sv.SonarAt=now-3
+audio:OnCaptureView(sv,state0);eq(played,before+1,"late sonar return silent")
+now+=1;sv.ServerTime=now;sv.SonarAt=now;sv.Sonar={{Threat="Defensive",SizeHint="Large signal"}}
+audio:OnCaptureView(sv,state0);eq(played,before+2,"actual heavy nongiant scan return");lastAudio("Sonar.HeavySignal")
+now+=1;sv.ServerTime=now;sv.SonarAt=nil;sv.Sonar=nil;sv.Phase="AIM";sv.Target={Id="MiremawA",SpeciesId="MIREMAW",Position=state0.Position+v(0,0,8)}
+audio:OnCaptureView(sv,state0);eq(played,before+3,"actual target accepted confirmation, no duplicate boss sonar");lastAudio("Capture.TargetConfirm")
+audio:OnCaptureView(sv,state0);eq(played,before+3,"no repeated aim cue")
+now+=1;sv.ServerTime=now;sv.Phase="TETHER";sv.Tether={Stage=1,StartedAt=now,State="SAFE"}
+audio:OnCaptureView(sv,state0);eq(played,before+3,"initial stable tether no fabricated strain")
+now+=.2;sv.ServerTime=now;sv.Tether.State="WARNING";audio:OnCaptureView(sv,state0);eq(played,before+4);local tw=lastAudio("Miremaw.TetherStrain")
+chk(math.abs(tw.Sound.PlaybackSpeed-.75)<1e-5,"strain pitch uses verified servo")
+audio:OnCaptureView(sv,state0);eq(played,before+4,"no tether warning spam")
+now+=.2;sv.ServerTime=now;sv.Tether.State="DANGER";audio:OnCaptureView(sv,state0);eq(played,before+5);lastAudio("Miremaw.TetherStrain")
+now+=.2;sv.ServerTime=now;sv.Tether.State="WARNING";audio:OnCaptureView(sv,state0);eq(played,before+5,"one cue per actual tether tier")
+audio:Stop();before=played;sv=sonic();state0.WaterType="Saltwater"
+local fish={Id="Needle1",SpeciesId="NEEDLEFIN",WaterType="Saltwater",Position=state0.Position+v(0,0,8),State="ACTIVE",StateSince=now,Telegraph={Kind="Ranged",StartsAt=now-1.45}}
+sv.Creatures={fish};audio:OnCaptureView(sv,state0);eq(played,before+1,"actual Needlefin ranged phase");local nf=lastAudio("Fish.NeedleFlick")
+chk(math.abs(nf.Sound.PlaybackSpeed-1.28)<1e-5,"distinct sharper original water-flick pitch")
+audio:OnCaptureView(sv,state0);eq(played,before+1,"no repeated ranged cue")
+now+=.2;sv.ServerTime=now;fish.State="CRUISE";fish.SpeciesId="GLOWGILL";fish.Telegraph=nil
+audio:OnCaptureView(sv,state0);eq(played,before+2,"actual nearby calm luminous fish");lastAudio("Fish.GlowSignal")
+audio:OnCaptureView(sv,state0);eq(played,before+2,"calm species cooldown")
+now+=8;sv.ServerTime=now;fish.Position=state0.Position+v(0,0,25)
+audio:OnCaptureView(sv,state0);eq(played,before+2,"distant fish silent")
+now+=.2;sv.ServerTime=now;state0.WaterType="Freshwater";fish.WaterType="Freshwater";fish.SpeciesId="PEBBLEFIN";fish.Position=state0.Position+v(0,0,8);fish.Claimed=true
+audio:OnCaptureView(sv,state0);eq(played,before+2,"claimed fish not calm cue")
+now+=.2;sv.ServerTime=now;fish.Claimed=false;state0.Phase="Docked"
+audio:OnCaptureView(sv,state0);eq(played,before+2,"docked calm fish silent")
+now+=.2;sv.ServerTime=now;state0.Phase="Flight"
+audio:OnCaptureView(sv,state0);eq(played,before+3,"actual nearby Pebblefin chirp");lastAudio("Fish.BubbleChirp")
+now+=.2;sv.ServerTime=now;fish.SpeciesId="MIREMAW";fish.Id="MiremawTell";fish.State="TELL";fish.Telegraph={Kind="Sweep",StartsAt=now};fish.StateSince=now
+audio:OnCaptureView(sv,state0);eq(played,before+4,"actual boss telegraph warning");lastAudio("Miremaw.TellWarning")
+audio:OnCaptureView(sv,state0);eq(played,before+4,"boss tell deduplicated")
+now+=2;sv.ServerTime=now;fish.State="ACTIVE";fish.StateSince=now
+audio:OnCaptureView(sv,state0);eq(played,before+5,"actual boss phase distinct sweep");lastAudio("Miremaw.TailSweep")
+audio:Stop();before=played
+local rareAck={Ok=true,Generation=2,RequestId="ex1",Result={Action="Exhibit",SpecimenId="Spec1",SpeciesId="BRISTLEBACK"}}
+audio:OnOwnerReceipt(rareAck);eq(played,before+1,"actual confirmed rare exhibit");lastAudio("Aquarium.RareExhibit")
+audio:OnOwnerReceipt(rareAck);eq(played,before+1,"same receipt dedup")
+now+=.2;audio:OnOwnerReceipt({Ok=true,Generation=2,RequestId="ex2",Result={Action="Exhibit"}});eq(played,before+1,"idempotent same tank not a mutation")
+now+=.2;audio:OnOwnerReceipt({Ok=true,Generation=2,RequestId="ex3",Result={Action="Exhibit",SpecimenId="Spec3",SpeciesId="PEBBLEFIN"}});eq(played,before+1,"ordinary specimen no rare chime")
+now+=.2;audio:OnOwnerReceipt({Ok=false,Generation=2,RequestId="ex4",Result={Action="Exhibit",SpecimenId="Spec4",SpeciesId="MIREMAW"}});eq(played,before+1,"denied exhibit no reward cue")
+now+=.2;audio:OnOwnerReceipt({Ok=true,Replayed=true,Generation=2,RequestId="ex5",Result={Action="Exhibit",SpecimenId="Spec5",SpeciesId="MIREMAW"}});eq(played,before+1,"replayed exhibit no cue")
+now+=.2;audio:OnOwnerReceipt({Ok=true,Generation=2,RequestId="ex6",Result={Action="Exhibit",SpecimenId="Spec6",SpeciesId="MIREMAW"}});eq(played,before+2,"actual apex exhibit");lastAudio("Aquarium.RareExhibit")
+audio:Stop();eq(#audio.oneshots,0,"all new cues cleaned")
+
+-- Actual ambient grade, ray/caustic/sonar/thruster primitive code with native
+-- property support and injected strict deterministic surface ray hits.
+local VFX=r.Instance.new("Folder")
+for _,key in ipairs({"FX_CausticPattern","FX_GodRay_Gradient","WaterSurface_Fresh_Color","WaterSurface_Salt_Color","WaterSurface_CellOverlay"})do local t=r.Instance.new("Texture");t.Name=key;t.Texture="fixture://synthetic-native-texture";t:SetAttribute("TT_VerifiedVFX",true);t.Parent=VFX end
+local sub=r.Instance.new("Part");sub.Name="SubRoot";sub.CFrame=r.CFrame.new(240,-10,90);sub.Position=sub.CFrame.Position;sub.Parent=root
+for _,name in ipairs({"Thruster_Main_BubbleExit","Searchlight_L","Searchlight_R"})do local a=r.Instance.new("Attachment");a.Name=name;a.Parent=sub end
+cam.CFrame=r.CFrame.new(245,-11,95);now=600
+local A=load("WorldAmbience")
+local floorPart=world.Habitats.SunlitShelf:FindFirstChild("HabitatFloorCollision")
+local state={Phase="Flight",DriveActivity=.8,DriveSurge=.65,SearchLightBright=true,Position=sub.Position}
+local amb=A.new({mobile=true,cameraProvider=function()return cam end,worldProvider=function()return world end,now=function()return now end,vfxTemplates=function()return VFX end,
+	sunProvider=function()return v(.5,.8,.3)end,modelPivot={Get=function(m)return m:GetAttribute("TT_OriginalCFrame") or r.CFrame.new()end,Set=function(m,cf)m:SetAttribute("FixturePivot",cf)end},markerPosition=function(a)return a.Parent.Position end,vehicleProvider=function()return state,sub end,raycast=function(origin,_,_)return {Position=v(origin.X,-27,origin.Z),Normal=v(0,1,0),Instance=floorPart}end})
+amb.running=true
+for i=1,7 do now+=.12;amb:Update(.12)end
+local beams=0;for _,ray in ipairs(amb.rays)do if ray.Beam.Enabled then beams+=1 end end
+eq(beams,4,"mobile refracted sun shafts active real region")
+local projected=0;for _,c0 in ipairs(amb.caustics)do if c0.Valid and c0.Texture.Transparency<1 then projected+=1 end end
+chk(projected>0 and projected<=4,"actual raycast surface caustics mobile cap")
+chk(#amb.searchlights==2 and amb.searchlights[1].Brightness>1,"actual marker lights")
+local bubbles=0;for _,b in ipairs(amb.trails)do if b.Life>0 then bubbles+=1 end end
+chk(bubbles>0 and bubbles<=12,"accepted real propulsion emits bounded bubbles")
+state.SearchLightBright=false;amb:Update(.10);chk(math.abs(amb.searchlights[1].Brightness-.20)<1e-5,"actual dim searchlight state")
+chk(amb:SonarPulse(v(245,-11,95),90,"acceptedSonar"));chk(not amb:SonarPulse(v(245,-11,95),90,"acceptedSonar"))
+now+=.25;amb:Update(.10);chk(amb.sonarParts[1].Transparency<1,"real accepted sonar ring")
+amb:Burst("RoomUnlock",v(0,4,0));chk(amb.bursts[1].Life>0 or amb.bursts[2].Life>0,"confirmed upgrade glow pool")
+chk(amb:CrashBurst(v(240,-10,90),"crash-1"),"actual crash displacement");chk(not amb:CrashBurst(v(240,-10,90),"crash-1"),"crash no repeat")
+amb:Stop();eq(lighting.FogEnd,450,"lighting restored on teardown")
+-- Real production no-adapter pivot branch (native Lune does not implement
+-- Model:PivotTo, so a minimal engine-shaped proxy proves exact dispatch).
+local direct=A.new({});local pivotCalls=0;local requested=r.CFrame.new(1,2,3)
+local proxy={PivotTo=function(self,cf)pivotCalls+=1;eq(cf,requested,"actual non-adapter pivot receives intended CFrame")end}
+direct:_setPivot(proxy,requested);eq(pivotCalls,1,"production pivot path invokes engine method exactly once, no recursion")
+
+-- Initially missing/withdrawn/replaced verified optical IDs and incrementally
+-- replicated rig sockets are handled without fake assets or clone churn.
+local lateVfx=r.Instance.new("Folder")
+local late=A.new({mobile=true,now=function()return now end,cameraProvider=function()return cam end,worldProvider=function()return world end,vfxTemplates=function()return lateVfx end,
+	sunProvider=function()return v(.5,.8,.3)end,modelPivot={Get=function()return r.CFrame.new()end,Set=function()end},
+	raycast=function(origin,_,_)return {Position=v(origin.X,-27,origin.Z),Normal=v(0,1,0),Instance=floorPart}end})
+local function verifiedTexture(parent,name,id)local t=r.Instance.new("Texture");t.Name=name;t.Texture=id;t:SetAttribute("TT_VerifiedVFX",true);t.Parent=parent;return t end
+late.running=true;late:Update(.15)
+eq(late.caustics[1].Texture,nil,"no fabricated caustic on cold start");eq(late.rays[1].Beam.Texture,"")
+local ca=verifiedTexture(lateVfx,"FX_CausticPattern","fixture://late-caustic")
+local ra=verifiedTexture(lateVfx,"FX_GodRay_Gradient","fixture://late-ray")
+for i=1,10 do now+=.15;late:Update(.15)end
+local kept=late.caustics[1].Texture;chk(kept~=nil and kept.Texture=="fixture://late-caustic","late authentic source fills real caustic after bounded scan")
+eq(late.rays[1].Beam.Texture,"fixture://late-ray")
+ca.Texture="fixture://replacement-caustic";ra.Texture="fixture://replacement-ray"
+for i=1,10 do now+=.15;late:Update(.15)end
+eq(late.caustics[1].Texture,kept,"existing projection reused for verified source rebound");eq(kept.Texture,"fixture://replacement-caustic")
+eq(late.rays[1].Beam.Texture,"fixture://replacement-ray")
+ca:SetAttribute("TT_VerifiedVFX",false);ra:SetAttribute("TT_VerifiedVFX",false)
+for i=1,10 do now+=.15;late:Update(.15)end
+eq(late.caustics[1].Texture,nil,"withdrawn verified caustic removed");eq(kept.Parent,nil)
+eq(late.rays[1].Beam.Texture,"","withdrawn ray source returns to source-free soft ray")
+ca:SetAttribute("TT_VerifiedVFX",true);ra:SetAttribute("TT_VerifiedVFX",true)
+for i=1,10 do now+=.15;late:Update(.15)end
+chk(late.caustics[1].Texture~=nil and late.caustics[1].Texture~=kept,"verified reappearance rebuilds only missing texture")
+local rp=r.Instance.new("Part");rp.Parent=root
+local function attachment(name)local a=r.Instance.new("Attachment");a.Name=name;a.Parent=rp;return a end
+local exit=attachment("Thruster_Main_BubbleExit");local left=attachment("Searchlight_L")
+late:_checkMarkers(rp);eq(#late.markerCache,1);eq(#late.searchlights,1);local originalLight=late.searchlights[1]
+local second=attachment("Searchlight_R");local extraExit=attachment("Thruster_Right_BubbleExit")
+now+=.20;late:_checkMarkers(rp);eq(#late.searchlights,1,"bounded retry rather than scan every frame")
+now+=1.1;late:_checkMarkers(rp);eq(#late.markerCache,2);eq(#late.searchlights,2,"late same-root sockets rebound")
+eq(late.searchlightByAttachment[left],originalLight,"existing stable native spotlight not recreated")
+left:Destroy();local replacement=attachment("Searchlight_L");now+=1.2;late:_checkMarkers(rp)
+eq(#late.searchlights,2);eq(late.searchlightByAttachment[left],nil,"removed same-root light cleared")
+chk(late.searchlightByAttachment[replacement]~=nil,"new same-root socket rebound")
+late:Stop();eq(#late.searchlights,0);eq(#late.markerCache,0);eq(late.lastRoot,nil)
+eq(#late.caustics,0);eq(late.root,nil,"late/rebound optics fully torn down");rp:Destroy()
+
+-- Actual accepted Stormfront above the water darkens local sky and creates
+-- bounded source-free rain; restore exact prior native Clouds and exposure.
+local terrain=r.Instance.new("Terrain");terrain.Parent=root
+local clouds=r.Instance.new("Clouds");clouds.Name="PriorClouds";clouds.Cover=.22;clouds.Density=.41;clouds.Color=r.Color3.fromRGB(222,231,239);clouds.Enabled=false;clouds.Parent=terrain
+lighting.ExposureCompensation=.25;local savedCloudColor=clouds.Color
+local weatherVisual=Event.new({mobile=true,now=function()return now end,cameraProvider=function()return cam end})
+now=1800000000;cam.CFrame=r.CFrame.new(314,6,116)
+local stormDto={WorldSessionId="World",EventId="Storm",Kind="Stormfront",RegionId="StormglassBasin",WaterType="Freshwater",Phase="Active",Center=v(314,-16,116),Radius=88,DepthMin=-52,DepthMax=-3,
+ WarningAt=now-25,StartsAt=now-10,EndsAt=now+65,Direction=v(1,0,0),Revision=1}
+chk(weatherVisual:ApplySnapshot(stormDto,"World"));weatherVisual:Update(.11)
+eq(weatherVisual:Impact().Intensity,0,"above-water no physical event strength")
+chk(weatherVisual:Impact().SurfaceStorm>.99,"accepted descriptor forwards actual surface weather")
+local reducedWeather=false;local weatherCamera=cam
+local stormAmb=A.new({mobile=true,now=function()return now end,reducedMotion=function()return reducedWeather end,
+ cameraProvider=function()return weatherCamera end,worldProvider=function()return world end,eventProvider=function()return weatherVisual:Impact()end,vfxTemplates=function()return VFX end,
+ sunProvider=function()return v(.5,.8,.3)end,modelPivot={Get=function()return r.CFrame.new()end,Set=function()end},
+ raycast=function(origin,_,_)return {Position=v(origin.X,-27,origin.Z),Normal=v(0,1,0),Instance=floorPart}end})
+stormAmb.running=true;stormAmb:Update(.11)
+chk(lighting.ExposureCompensation<.0 and clouds.Cover>.8 and clouds.Density>.8 and clouds.Enabled,"native local actual storm darkens sky")
+chk(clouds.Color.R<savedCloudColor.R,"actual cloud darkening")
+local function visibleRain()
+ local n=0;for _,p in ipairs(stormAmb.rain)do if p.Transparency<1 then
+  n+=1;chk(p.CFrame.Position.Y>.1 and not p.CanCollide and not p.CanTouch and not p.CanQuery,"actual bounded visual rain not gameplay")
+ end end;return n
+end
+eq(visibleRain(),18,"mobile storm rain budget")
+reducedWeather=true;now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
+eq(visibleRain(),9,"ReducedMotion halves visible rain density")
+cam.CFrame=r.CFrame.new(314,-16,116);now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
+eq(visibleRain(),0,"underwater never gets rain");chk(weatherVisual:Impact().Intensity>.9,"underwater current/grade retains true event")
+chk(math.abs(lighting.ExposureCompensation-.25)<1e-5 and math.abs(clouds.Cover-.22)<1e-5 and math.abs(clouds.Density-.41)<1e-5 and clouds.Color==savedCloudColor and not clouds.Enabled,"exact prior native sky restored when submerged")
+cam.CFrame=r.CFrame.new(285,6,-260);now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
+eq(visibleRain(),0,"other water region never gets storm")
+chk(math.abs(lighting.ExposureCompensation-.25)<1e-5,"other region original sky")
+cam.CFrame=r.CFrame.new(314,6,116);now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
+chk(clouds.Cover>.8,"returning to actual exterior storm reapplies")
+weatherCamera=nil;stormAmb:Update(.15);eq(visibleRain(),0);chk(math.abs(clouds.Cover-.22)<1e-5,"camera loss restores previous native sky")
+-- No prior Clouds: the controller creates one native local object and
+-- destroys just its own object on actual event expiry/stop.
+clouds:Destroy();weatherCamera=cam;now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
+local ownCloud=terrain:FindFirstChild("ClientV12StormfrontClouds");chk(ownCloud and ownCloud.Cover>.8,"source-free local native cloud if none existed")
+stormAmb:Stop();eq(ownCloud.Parent,nil,"local storm cloud destroyed on teardown");eq(#stormAmb.rain,0);chk(math.abs(lighting.ExposureCompensation-.25)<1e-5)
+weatherVisual:Stop()
+
+-- Actual surface Texture objects animate only verified local sources.
+local templates=r.Instance.new("Folder");VFX.Name="VFX";VFX.Parent=templates
+local Surface=load("WorldSurfacePresentation")
+local surface=Surface.new({mobile=true,cameraProvider=function()return cam end,worldProvider=function()return world end,now=function()return now end,templatesProvider=function()return templates end})
+cam.CFrame=r.CFrame.new(245,4,95);surface:Update(.16)
+local fresh=world.WaterSurfaces.FreshwaterSurface;local rec=surface.textures[fresh]
+chk(rec and #rec==3,"actual fresh top/bottom/overlay texture layers mobile")
+local before=rec[1].OffsetStudsU;now+=1;surface:Update(.16);chk(rec[1].OffsetStudsU~=before,"animated water lines actual Texture offset")
+surface:Stop();eq(next(surface.textures),nil,"texture lifecycle")
+-- A late highlight layer must augment, not duplicate, the real water color
+-- instances. Sources that become unverified or replaced cannot remain stale.
+local lateTemplates=r.Instance.new("Folder");local lateSurfaceVfx=r.Instance.new("Folder");lateSurfaceVfx.Name="VFX";lateSurfaceVfx.Parent=lateTemplates
+local color=verifiedTexture(lateSurfaceVfx,"WaterSurface_Fresh_Color","fixture://late-surface")
+local currentWorld=world
+local lsurf=Surface.new({mobile=true,now=function()return now end,cameraProvider=function()return cam end,
+	worldProvider=function()return currentWorld end,templatesProvider=function()return lateTemplates end})
+lsurf:_scanSurfaces();eq(#lsurf.textures[fresh],2,"base color exists before overlay replication")
+local baseTex=lsurf.textures[fresh][1]
+local overlay=verifiedTexture(lateSurfaceVfx,"WaterSurface_CellOverlay","fixture://late-overlay")
+lsurf:_scanSurfaces();eq(#lsurf.textures[fresh],3,"late overlay inserted")
+eq(lsurf.textures[fresh][1],baseTex,"already verified base texture retained")
+lsurf:_scanSurfaces();eq(#lsurf.textures[fresh],3,"repeated scan no duplicate texture")
+color.Texture="fixture://new-surface";lsurf:_scanSurfaces();eq(#lsurf.textures[fresh],3);eq(baseTex.Parent,nil,"stale replaced base layer destroyed")
+overlay:SetAttribute("TT_VerifiedVFX",false);lsurf:_scanSurfaces();eq(#lsurf.textures[fresh],2,"withdrawn overlay removed")
+currentWorld=nil;lsurf:_scanSurfaces();eq(next(lsurf.textures),nil,"removed world tears down owned textures")
+currentWorld=world;overlay:SetAttribute("TT_VerifiedVFX",true);lsurf:_scanSurfaces();eq(#lsurf.textures[fresh],3,"returning world rebinds actual layers")
+local tries,poses,destroyed=0,0,0;local available=false
+local mockPart=r.Instance.new("Part")
+lsurf._art=function(_,key,scale)
+	tries+=1
+	if not available then return nil end
+	return {Rest=r.CFrame.new(),Model={GetDescendants=function()return {mockPart}end,Destroy=function()destroyed+=1 end,PivotTo=function()poses+=1 end}}
+end
+local t0=now
+local whirl={EventId="LateWhirl",Kind="Whirlpool",WarningAt=t0-15,StartsAt=t0-1,EndsAt=t0+60,Phase="Active",Center=v(245,-11,95),Radius=52}
+for i=0,25 do lsurf:_eventSwirl(whirl,t0+i*.10,v(245,-8,95))end
+eq(tries,1,"missing optional swirl art only tried once inside 3 seconds")
+available=true;lsurf:_eventSwirl(whirl,t0+3.1,v(245,-8,95))
+eq(tries,2);chk(poses>0 and lsurf.swirl,"verified late optional swirl instantiated once")
+lsurf:_eventSwirl(whirl,t0+3.25,v(245,-8,95));eq(tries,2,"no per-frame repeated swirl clone")
+lsurf:_eventSwirl(nil,t0+4,v(245,-8,95));eq(destroyed,1);eq(lsurf.swirl,nil,"expired swirl art destroyed")
+lsurf:Stop();eq(next(lsurf.textures),nil,"late surface lifecycle complete");mockPart:Destroy()
+
+-- Existing verified crest template placement/scale adapter checks actual
+-- Stormfront visual change, stable epoch-clock scrolling and exact restoration.
+local weatherTemplates=r.Instance.new("Folder");VFX.Parent=weatherTemplates
+local reducedSurface=false
+local surfaceWeather=Surface.new({mobile=true,reducedMotion=function()return reducedSurface end,now=function()return now end,
+ cameraProvider=function()return cam end,worldProvider=function()return world end,templatesProvider=function()return weatherTemplates end,eventProvider=function()return stormDto end})
+local crestCreated,crestPoses,crestDestroyed=0,0,0
+surfaceWeather._art=function(_,key,scale)
+ chk(key=="FX_WaterCrest_A","reuse original existing crest template key");crestCreated+=1
+ local p=r.Instance.new("Part");p.LocalTransparencyModifier=1
+ local obj={GetDescendants=function()return {p}end,ScaleTo=function(self,v)self.appliedScale=v end,Destroy=function()crestDestroyed+=1;p:Destroy()end, PivotTo=function(_,cf)crestPoses+=1 end}
+ return {Rest=r.CFrame.new(),Scale=scale,Model=obj,TestPart=p}
+end
+cam.CFrame=r.CFrame.new(314,6,116);now+=.2;surfaceWeather:Update(.11)
+eq(crestCreated,7,"bounded mobile existing crest pool increases only for storm");chk(crestPoses>0)
+local larger=0;for _,e in pairs(surfaceWeather.crests)do if (e.LastStormScale or 1)>1.15 then larger+=1;chk(math.abs(e.Model.appliedScale-e.Scale*e.LastStormScale)<1e-5,"actual model scale call uses weather scale")end end
+chk(larger>0,"actual verified crest scaling increases in footprint")
+local freshSurface=world.WaterSurfaces.FreshwaterSurface;local saltSurface=world.WaterSurfaces.SaltwaterSurface
+local rawColor=freshSurface.Color
+local baseFresh=nil;local baseSalt=nil
+for _,t in ipairs(surfaceWeather.textures[freshSurface])do if t.Name=="TT_V12SurfaceColor"and t.Face==r.Enum.NormalId.Top then baseFresh=t end end
+for _,t in ipairs(surfaceWeather.textures[saltSurface])do if t.Name=="TT_V12SurfaceColor"and t.Face==r.Enum.NormalId.Top then baseSalt=t end end
+chk(baseFresh.Color3.R<.80 and baseSalt.Color3==r.Color3.new(1,1,1),"only actual affected region local texture darkens")
+eq(freshSurface.Color,rawColor,"source region material untouched")
+local prevOffset=baseFresh.OffsetStudsU
+cam.CFrame=r.CFrame.new(180,6,-48);now+=.11;surfaceWeather:Update(.11)
+eq(baseFresh.Color3,r.Color3.new(1,1,1),"same-region outside footprint restores exact local texture")
+local delta=(baseFresh.OffsetStudsU-prevOffset)%baseFresh.StudsPerTileU
+chk(delta>0 and delta<.12,"variable storm speed continuous under actual epoch time")
+eq(surfaceWeather.crests[7].TestPart.LocalTransparencyModifier,1,"extra storm crest hidden outside real footprint")
+cam.CFrame=r.CFrame.new(314,6,116);reducedSurface=true;now+=.11;surfaceWeather:Update(.11)
+eq(surfaceWeather.crests[7].TestPart.LocalTransparencyModifier,1,"ReducedMotion avoids extra crest count")
+for i=1,5 do chk((surfaceWeather.crests[i].LastStormScale or 1)<=1.17,"reduced wave amplitude capped")end
+stormDto.Phase="Ended";stormDto.FadeEndsAt=stormDto.EndsAt+6
+now=stormDto.FadeEndsAt+1;surfaceWeather:Update(.11)
+eq(baseFresh.Color3,r.Color3.new(1,1,1),"event expiry restores local surface color")
+local mockCrests={};for _,e in pairs(surfaceWeather.crests)do mockCrests[#mockCrests+1]=e end
+surfaceWeather:Stop();eq(next(surfaceWeather.textures),nil,"weather surface cleanup")
+for _,e in ipairs(mockCrests)do e.Model:Destroy()end;eq(crestDestroyed,7,"fixture mock geometry cleanup")
+
+-- Actor-position culling means a camera offset never exposes uncatchable decoys
+-- within real target/control reach.
+local School=load("AmbientSchoolPresentation")
+chk(not School.CanShow(v(35,0,0),v(-20,0,0),v(0,0,0),false),"actor near phantom school hidden despite camera distance")
+chk(School.CanShow(v(90,0,0),v(0,0,0),v(0,0,0),true),"distant ambient school allowed")
+chk(not School.CanShow(v(200,0,0),v(0,0,0),v(0,0,0),true),"mobile far school asleep")
+world:Destroy();print("Actual v1.2 presentation native instances + strict engine-only adapters: "..n.." checks passed")

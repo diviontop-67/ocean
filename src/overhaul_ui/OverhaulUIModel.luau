@@ -2,7 +2,7 @@
 -- Pure presentation policy. Server DTOs are immutable source snapshots;
 -- clients never award specimens, currency, gear, claims or plot ownership.
 local U={};U.__index=U
-local function finite(v)return type(v)=="number" and v==v and math.abs(v)<1e12 end
+local function finite(v)return type(v)=="number" and v==v and math.abs(v)<=1e12 end
 local function number(v,d,l,h)return if finite(v) then math.clamp(v,l,h) else d end
 local function count(t)local n=0;if type(t)=="table" then for _ in pairs(t)do n+=1 end end;return n end
 local function nonempty(v)return type(v)=="string" and v~="" and #v<=128 end
@@ -10,34 +10,37 @@ local function safeString(v,d,max)return if type(v)=="string" and v~="" then str
 local plots=6
 U.MaxPlots=plots
 U.FrameOrder={"GUPPY-01","MANTA-02","TORTOISE-03","KRAKEN-04"}
-U.FrameNames={ ["GUPPY-01"]="Freshwater scout",["MANTA-02"]="Saltwater interceptor",["TORTOISE-03"]="School collector",["KRAKEN-04"]="Deep hunter" }
+U.FrameNames={ ["GUPPY-01"]="All-round scout",["MANTA-02"]="Fast interceptor",["TORTOISE-03"]="Armored collector",["KRAKEN-04"]="Deepwater specialist" }
+U.FrameRoles={["GUPPY-01"]="Balanced • Freshwater expeditions",["MANTA-02"]="Fastest • Agile saltwater runs",["TORTOISE-03"]="Heavy hull • Larger catches • Slow",["KRAKEN-04"]="Deep pressure • Giant containment"}
 U.WeaponOrder={"BubbleRepeater","SonicDisruptor","TetherHarpoon","ArcLance"}
-local terminal={Docked=true,Docking=true,Recall=true}
+local terminal={Docked=true,Docking=true,Recall=true,Crash=true};local phases={Docked=true,Docking=true,Recall=true,Crash=true,Flight=true,Capture=true}
 local activeCapture={AIM=true,DEPLOY=true,RETRIEVING=true,TETHER=true}
 function U.new(userId)
- return setmetatable({UserId=userId,SessionId=nil,Vehicle=nil,Capture=nil,Private=nil,PublicPlots=nil,ViewedPlot=nil,Weapon=nil,Panel=nil,Pending=nil,LastReceipt=nil,SelectedFrame="GUPPY-01",SelectedSlot=1,SelectedSpecimen=nil,Selection=nil,Context={}},U)
+ return setmetatable({UserId=userId,SessionId=nil,Vehicle=nil,Capture=nil,Private=nil,PublicPlots=nil,ViewedPlot=nil,Weapon=nil,Panel=nil,Pending=nil,LastReceipt=nil,SelectedFrame="GUPPY-01",SelectedSlot=1,SelectedSpecimen=nil,Selection=nil,Context={},Research=nil,WorldEvent=nil,SelectedWeaponSlot=1},U)
 end
 function U:setSession(sid)
  if not nonempty(sid) then sid=nil end;if sid==self.SessionId then return false end
  self.SessionId=sid;self.Vehicle=nil;self.Capture=nil;self.Private=nil;self.PublicPlots=nil;self.ViewedPlot=nil;self.Weapon=nil;self.Pending=nil;self.LastReceipt=nil;self.Panel=nil
- self.SelectedFrame="GUPPY-01";self.SelectedSlot=1;self.SelectedSpecimen=nil;self.Selection=nil;self.Context={};return true
+ self.SelectedFrame="GUPPY-01";self.SelectedSlot=1;self.SelectedSpecimen=nil;self.Selection=nil;self.Context={};self.Research=nil;self.WorldEvent=nil;self.SelectedWeaponSlot=1;return true
 end
 function U:vehicle(s)
- if type(s)~="table" or s.OwnerUserId~=self.UserId or s.WorldSessionId~=self.SessionId or not nonempty(self.SessionId) or not finite(s.Generation) or not finite(s.Revision) then return false end
+ if type(s)~="table" or s.OwnerUserId~=self.UserId or s.WorldSessionId~=self.SessionId or not nonempty(self.SessionId) or not finite(s.Generation) or not finite(s.Revision) or not phases[s.Phase] then return false end
  local old=self.Vehicle
  if old and (s.Generation<old.Generation or (s.Generation==old.Generation and s.Revision<old.Revision)) then return false end
- if old and s.Generation~=old.Generation then self.Capture=nil;self.Weapon=nil;self.Selection=nil end
+ if old and (s.Generation~=old.Generation or s.ExpeditionId~=old.ExpeditionId) then self.Capture=nil;self.Weapon=nil;self.Selection=nil;self.Research=nil;self.SelectedWeaponSlot=1 end
  self.Vehicle=s
- if terminal[s.Phase] then self.Capture=nil;self.Selection=nil;self.Weapon=nil end
+ if terminal[s.Phase] then self.Capture=nil;self.Selection=nil;self.Weapon=nil;self.Research=nil end
  return true
 end
 function U:capture(s)
  local v=self.Vehicle
- if type(s)~="table" or not nonempty(self.SessionId) or not v or terminal[v.Phase] or s.SessionId~=tostring(v.WorldSessionId)..":"..tostring(v.Generation)..":"..tostring(v.VehicleId) or not finite(s.ServerTime) or type(s.Phase)~="string" then return false end
+ if type(s)~="table" or not nonempty(self.SessionId) or not v or terminal[v.Phase] or s.SessionId~=(if nonempty(v.ExpeditionId) then v.ExpeditionId else tostring(v.WorldSessionId)..":"..tostring(v.Generation)..":"..tostring(v.VehicleId)) or not finite(s.ServerTime) or type(s.Phase)~="string" then return false end
+ if s.ExpeditionId and s.ExpeditionId~=v.ExpeditionId then return false end
  if self.Capture and s.ServerTime<self.Capture.ServerTime then return false end
- self.Capture=s;self.Selection=nil
+ self.Capture=s;self.Selection=nil;self.Weapon=if type(s.Control)=="table" then s.Control else nil
+ if self.Weapon and not self:controlSlot(self.SelectedWeaponSlot) then self.SelectedWeaponSlot=if self:controlSlot(1) then 1 elseif self:controlSlot(2) then 2 else 1 end
  if type(s.SelectedTarget)=="table" and type(s.Creatures)=="table" then
-  for _,t in ipairs(s.Creatures)do if t.Id==s.SelectedTarget.Id then self.Selection={Target=t,CanEnter=s.CanEnter==true};break end end
+  for _,t in ipairs(s.Creatures)do if t.Id==s.SelectedTarget.Id then self.Selection={Target=t,CanEnter=s.CanEnter==true and not (finite(t.CaptureCooldownUntil) and t.CaptureCooldownUntil>s.ServerTime),CanCatchNow=if type(t.CanCatchNow)=="boolean" then t.CanCatchNow elseif type(s.CanCatchNow)=="boolean" then s.CanCatchNow else nil};break end end
  end
  return true
 end
@@ -46,34 +49,79 @@ function U:profile(s)
  if s.SessionId~=nil and s.SessionId~=self.SessionId then return false end
  local old=self.Private
  if old and (s.Generation<old.Generation or (s.Generation==old.Generation and s.Revision<old.Revision)) then return false end
- if old and s.Generation~=old.Generation then self.Pending=nil;self.LastReceipt=nil;self.ViewedPlot=nil end
+ if old and s.Generation~=old.Generation then self.Pending=nil;self.LastReceipt=nil;self.ViewedPlot=nil;self.Research=nil end
  self.Private=s;return true
+end
+function U:research(s)
+ local v,p=self.Vehicle,self.Private
+ if not v or not p or terminal[v.Phase] or type(s)~="table" or s.WorldSessionId~=self.SessionId or s.OwnerUserId~=self.UserId or s.PlotGeneration~=p.Generation or s.VehicleGeneration~=v.Generation or not finite(s.Revision) or type(s.Sites)~="table" then return false end
+ if self.Research and s.Revision<self.Research.Revision then return false end
+ self.Research=s;return true
+end
+function U:worldEvent(s)
+ if type(s)~="table" or s.WorldSessionId~=self.SessionId or not finite(s.Revision) or not ({Idle=true,Warning=true,Active=true,Ended=true})[s.Phase] then return false end
+ if self.WorldEvent and s.Revision<self.WorldEvent.Revision then return false end
+ if s.Phase~="Idle" and (not nonempty(s.EventId) or not nonempty(s.Kind) or not finite(s.StartsAt) or not finite(s.EndsAt)) then return false end
+ self.WorldEvent=s;return true
+end
+function U:nearResearch()
+ local r=self.Research;if not r or not r.NearSiteId then return nil end
+ for _,d in ipairs(r.Sites)do if d.Id==r.NearSiteId and d.Available==true and d.Completed~=true and d.Near==true then return d end end
+ return nil
 end
 -- Public DTOs are copied/allowlisted; never retain private economy/storage on a visit.
 function U.publicPlot(s)
  if type(s)~="table" or not (type(s.PlotId)=="string" or finite(s.PlotId)) then return nil end
- local row={PlotId=s.PlotId,OwnerUserId=if finite(s.OwnerUserId) then s.OwnerUserId else nil,Generation=if finite(s.Generation) then s.Generation else nil,Revision=if finite(s.Revision) then s.Revision else nil,Prestige=if finite(s.Prestige) then s.Prestige else nil,VisibleVisitorTarget=if finite(s.VisibleVisitorTarget) then s.VisibleVisitorTarget else nil,Occupied=s.Occupied==true,Loading=s.Loading==true,VisitorsPerMin=if finite(s.VisitorsPerMin) then s.VisitorsPerMin else nil,Name=safeString(s.Name or s.AquariumName,"Available plot",48),OwnerName=safeString(s.OwnerName or s.DisplayName,"Collector",32),Level=if finite(s.Level) then s.Level else nil,Position=s.Position}
+ local row={PlotId=s.PlotId,OwnerUserId=if s.Occupied==true and finite(s.OwnerUserId) then s.OwnerUserId else nil,Generation=if finite(s.Generation) then s.Generation else nil,Revision=if finite(s.Revision) then s.Revision else nil,Prestige=if finite(s.Prestige) then s.Prestige else nil,VisibleVisitorTarget=if finite(s.VisibleVisitorTarget) then s.VisibleVisitorTarget else nil,Accreditation=if finite(s.Accreditation) then s.Accreditation else nil,AccreditationName=if type(s.AccreditationName)=="string" then safeString(s.AccreditationName,"",64) else nil,TrophyTitle=if type(s.TrophyTitle)=="string" then safeString(s.TrophyTitle,"",40) else nil,Occupied=s.Occupied==true,Loading=s.Loading==true,VisitorsPerMin=if finite(s.VisitorsPerMin) then s.VisitorsPerMin else nil,Name=safeString(s.Name or s.AquariumName,"Available plot",48),OwnerName=safeString(s.OwnerName or s.DisplayName,"Collector",32),Level=if finite(s.Level) then s.Level else nil,Position=s.Position}
  if type(s.Rooms)=="table" then row.Rooms={};for id,yes in pairs(s.Rooms)do if nonempty(id) and yes==true then row.Rooms[id]=true end end end
  if type(s.Tanks)=="table" then row.Tanks={};for id,v in pairs(s.Tanks)do if nonempty(id) and type(v)=="table" then row.Tanks[id]={RoomId=v.RoomId,WaterType=v.WaterType,SizeClass=v.SizeClass,Specimen=if type(v.Specimen)=="table" then {SpeciesId=v.Specimen.SpeciesId,SizeClass=v.Specimen.SizeClass,Count=v.Specimen.Count,Quality=v.Specimen.Quality,Featured=v.Specimen.Featured==true} else nil} end end end
  if type(s.Featured)=="table" then row.Featured={SpeciesId=s.Featured.SpeciesId,SizeClass=s.Featured.SizeClass,Rarity=s.Featured.Rarity,Name=s.Featured.Name} end
  return row
 end
+-- PlotRegistry increments Generation on release and reserve; activation
+-- within the same generation may have profile Revision 0. A late empty
+-- reservation or loading DTO cannot erase that already occupied slot.
+local function publicAtLeast(row,prior)
+ if not prior then return true end
+ if finite(prior.Generation) then
+  if not finite(row.Generation) or row.Generation<prior.Generation then return false end
+  if row.Generation>prior.Generation then return true end
+  if prior.Occupied and not row.Occupied then return false end
+  if prior.OwnerUserId and (not row.OwnerUserId or row.OwnerUserId~=prior.OwnerUserId) then return false end
+  if finite(prior.Revision) and (not finite(row.Revision) or row.Revision<prior.Revision) then return false end
+ end
+ return true
+end
 function U:plotList(list)
- if type(list)~="table" then return false end
- local rows,seen={},{}
- for _,entry in ipairs(list)do local row=U.publicPlot(entry);if row and not seen[row.PlotId] and #rows<plots then seen[row.PlotId]=true;table.insert(rows,row)end end
+ if type(list)~="table" or not self.SessionId or (list.SessionId~=nil and list.SessionId~=self.SessionId) then return false end
+ local byId,order={},{}
+ for _,prior in ipairs(self.PublicPlots or {})do byId[prior.PlotId]=prior;table.insert(order,prior.PlotId)end
+ local accepted=0
+ for _,entry in ipairs(list)do
+  local row=U.publicPlot(entry)
+  if row and finite(row.Generation) and row.Generation>=0 and row.Generation%1==0 and finite(row.Revision) and row.Revision>=0 and row.Revision%1==0 and type(row.PlotId)=="string" and row.PlotId:match("^Plot0[1-6]$") then
+   local prior=byId[row.PlotId]
+   if publicAtLeast(row,prior) then if not prior then table.insert(order,row.PlotId)end;byId[row.PlotId]=row;accepted+=1 end
+  end
+ end
+ if accepted==0 then return false end
+ -- Canonical slot order is stable even if a partial packet arrives.
+ table.sort(order);local rows={};for _,id in ipairs(order)do if #rows<plots then table.insert(rows,byId[id])end end
  self.PublicPlots=rows;return true
 end
 function U:viewPlot(dto)
  if dto==nil then self.ViewedPlot=nil;return true end
- local row=U.publicPlot(dto);if row==nil then return false end;self.ViewedPlot=row;return true
+ local row=U.publicPlot(dto);if row==nil then return false end
+ local prior=self.ViewedPlot;if prior and prior.PlotId==row.PlotId and not publicAtLeast(row,prior) then return false end
+ for _,canonical in ipairs(self.PublicPlots or {})do if canonical.PlotId==row.PlotId and not publicAtLeast(row,canonical) then return false end end
+ self.ViewedPlot=row;return true
 end
 function U:receipt(ack)
  if type(ack)~="table" or not self.Pending or ack.RequestId~=self.Pending.RequestId or ack.Sequence~=self.Pending.Sequence then return false end
  if ack.Generation~=nil and ack.Generation~=self.Pending.Generation then return false end
  if type(ack.State)=="table" then self:profile(ack.State) end
  self.LastReceipt={Ok=ack.Ok==true,Reason=safeString(ack.Reason,if ack.Ok then "Confirmed" else "Unavailable",100),Result=ack.Result,Revision=ack.Revision,RequestId=ack.RequestId}
- if ack.Reason~="SavePending" and ack.Reason~="ProfileBusy" then self.Pending=nil end;return true
+ if not ({SavePending=true,ProfileBusy=true,SaveUnavailable=true,Retry=true,LeaseLost=true,LeaseExpired=true})[ack.Reason] then self.Pending=nil end;return true
 end
 function U:beginOwner(action,payload,requestId)
  local p=self.Private
@@ -82,68 +130,202 @@ function U:beginOwner(action,payload,requestId)
  self.Pending=cmd;return cmd
 end
 function U:retryOwner()return self.Pending end
+function U.isCrash(v)
+ return type(v)=="table" and (v.Phase=="Crash" or (v.Phase=="Recall" and v.LastRecovery=="Crash"))
+end
 function U:mode()
  local v=self.Vehicle;local c=self.Capture
+ if U.isCrash(v) then return "Crash" end
+ if v and v.Phase=="Docked" and (v.CrashRecoveryPending==true or (v.LastRecovery=="Crash" and v.DockBusy==true) or (self.Private and type(self.Private.CrashRecovery)=="table")) then return "Recovery" end
  if v and not terminal[v.Phase] then
   if (v.Phase=="Capture") or (c and activeCapture[c.Phase]) then return if c and c.Target and c.Target.SpeciesId=="MIREMAW" then "Boss" else "Capture" end
   local t=c and c.Target or (self.Selection and self.Selection.Target)
   if t and (t.State=="TELL" or t.State=="ACTIVE" or t.State=="RECOVERY" or t.Telegraph~=nil or (finite(t.Guard) and finite(t.GuardMax) and t.Guard<t.GuardMax)) then return "Combat" end
   return "Flight"
  end
- if self.ViewedPlot then return if self.Private and self.ViewedPlot.PlotId==self.Private.PlotId and self.ViewedPlot.OwnerUserId==self.UserId and self.ViewedPlot.Generation==self.Private.Generation then "Aquarium" else "Visit" end
+ if self.ViewedPlot then return if self.Private and self.ViewedPlot.PlotId==self.Private.PlotId and self.ViewedPlot.Occupied==true and self.ViewedPlot.OwnerUserId==self.UserId and self.ViewedPlot.Generation==self.Private.Generation then "Aquarium" else "Visit" end
  return "Dock"
 end
-local aquariumActions={Exhibit=true,Store=true,Sell=true,CollectIncome=true,BuyRoom=true,BuyDecoration=true,RotateDecoration=true,RemoveDecoration=true,Feature=true,BuyTreat=true,UseTreat=true,RenameAquarium=true,FavouriteSpecimen=true}
-local dockActions={BuyFrame=true,SelectFrame=true,LevelFrame=true,PromoteFrame=true,BuyModule=true,BuyWeapon=true,EquipWeapon=true,RemoveWeapon=true,UpgradeWeapon=true}
+-- Never infer loss or price from the pre-crash HUD. The durable offer is
+-- usable only when its escrow identity matches the current recovered carrier.
+function U:crashOffer()
+ local p,v=self.Private,self.Vehicle;local offer=p and p.CrashRecovery
+ if not (v and v.Phase=="Docked" and v.CrashRecoveryPending==true and type(offer)=="table" and nonempty(offer.EscrowId) and offer.EscrowId==v.CrashRecoveryId and finite(offer.Count) and offer.Count>0 and offer.Count%1==0 and finite(offer.Cost) and offer.Cost>=0 and offer.Cost%1==0 and type(offer.CanAfford)=="boolean") then return nil end
+ return offer
+end
+local aquariumActions={BuyAccreditation=true,Exhibit=true,Store=true,Sell=true,CollectIncome=true,BuyRoom=true,BuyTank=true,RemoveTank=true,BuyDecoration=true,RotateDecoration=true,RemoveDecoration=true,Feature=true,BuyTreat=true,UseTreat=true,RenameAquarium=true,FavouriteSpecimen=true}
+local dockActions={BuyFrame=true,SelectFrame=true,LevelFrame=true,PromoteFrame=true,BuyModule=true,EquipModule=true,RemoveModule=true,BuyWeapon=true,EquipWeapon=true,RemoveWeapon=true,UpgradeWeapon=true}
 function U:canOwnerAction(action,payload)
  if self.Private==nil or self.Private.OwnerUserId~=self.UserId or self.SessionId==nil then return false end
  local mode=self:mode()
+ if action=="ResolveCrash" then
+  local offer=self:crashOffer();if mode~="Recovery" or not offer or type(payload)~="table" or payload.EscrowId~=offer.EscrowId then return false end
+  return payload.Choice=="Leave" or (payload.Choice=="Recover" and offer.CanAfford==true and finite(self.Private.Coins) and self.Private.Coins>=offer.Cost)
+ end
+ if mode=="Crash" or mode=="Recovery" then return false end
  if aquariumActions[action] then
-  if mode~="Aquarium" then return false end
+  if mode~="Aquarium" or self.Context.OwnPlot~=true then return false end
   if action=="CollectIncome" then return self.Context.NearRegister==true end
-  if action=="BuyRoom" then return self.Context.NearBuild==true end
+  if action=="BuyAccreditation" then return self.Context.NearRegister==true or self.Context.NearBuild==true end
+  if action=="BuyRoom" then return self.Context.NearBuild==true or (type(payload)=="table" and self.Context.NearExpansionRoomId~=nil and payload.RoomId==self.Context.NearExpansionRoomId) end
+  if action=="BuyTank" then return self.Context.NearBuild==true or (type(payload)=="table" and self.Context.NearExpansionTankId~=nil and payload.TankId==self.Context.NearExpansionTankId) end
+  if action=="RemoveTank" then return self.Context.NearBuild==true end
+  if action=="Exhibit" then return type(payload)=="table" and self.Context.NearTankId~=nil and payload.TankId==self.Context.NearTankId end
+  if action=="Store" or action=="Feature" or action=="UseTreat" then local specimen=type(payload)=="table" and self.Private.Specimens and self.Private.Specimens[payload.SpecimenId];return specimen~=nil and self.Context.NearTankId~=nil and specimen.TankId==self.Context.NearTankId end
   if action=="BuyDecoration" or action=="RotateDecoration" or action=="RemoveDecoration" then return self.Context.NearBuild==true or (type(payload)=="table" and self.Context.NearSocketId~=nil and payload.SocketId==self.Context.NearSocketId) end
   return true
  end
- if dockActions[action] then return (mode=="Dock" or mode=="Aquarium") and self.Vehicle~=nil and self.Vehicle.Phase=="Docked" and (self.Context.NearForge==true or self.Context.NearDock==true or self.Vehicle.CanBoard==true) end
- if action=="ClaimQuest" then return mode~="Visit" end
+ if dockActions[action] then return self.Vehicle~=nil and self.Vehicle.Phase=="Docked" and self.Vehicle.DockBusy~=true and (self.Context.NearHarbor==true or self.Context.NearDock==true) end
+ if action=="ClaimQuest" or action=="ClaimDailyReward" or action=="SkipTutorial" or action=="UpdatePreferences" or action=="RemapControl" or action=="ResetControls" then return true end
  return false
 end
 function U:open(panel)
  if panel==nil then self.Panel=nil;return true end
- local modes=self:mode();local allow={Index=true,Quests=true,Events=true,Rewards=true,Settings=true,Plots=true,Status=true,Shop=true,Hangar=true,Build=true,Animals=true,Supplies=true,Manage=true}
+ local modes=self:mode();if modes=="Crash" or modes=="Recovery" then return false end;local allow={Index=true,Quests=true,Events=true,Rewards=true,Settings=true,Plots=true,Status=true,Shop=true,Research=true,DailyRewards=true,Inventory=true,Hangar=true,Expansion=true,Purchase=true,Build=true,Animals=true,Supplies=true,Manage=true}
  if not allow[panel] then return false end
  if panel=="Hangar" and (modes=="Flight" or modes=="Combat" or modes=="Capture" or modes=="Boss") then panel="Status" end
- if (panel=="Build" or panel=="Animals" or panel=="Supplies" or panel=="Manage") and modes~="Aquarium" then return false end
+ if (panel=="Expansion" or panel=="Build" or panel=="Animals" or panel=="Supplies" or panel=="Manage") and modes~="Aquarium" then return false end
  self.Panel=panel;return true
 end
-function U:primary(now)
- local mode=self:mode();local v=self.Vehicle;local c=self.Capture;local p=self.Private
- if self.Panel then return {Label="",Enabled=false} end
- if mode=="Visit" then return {Label="MY AQUARIUM",Action="VisitHome",Enabled=p~=nil} end
- if mode=="Aquarium" then
-  local aquarium=p and p.Aquarium or nil;local coins=aquarium and aquarium.UnclaimedCoins
-  if self.Context.NearRegister==true then return {Label=if finite(coins) and coins>0 then "COLLECT "..U.coins(coins) else "NO INCOME YET",Action="Owner:CollectIncome",Enabled=finite(coins) and coins>0 and self.Pending==nil,Sub="At your collection register"} end
-  if self.Context.NearBuild==true or self.Context.NearSocketId~=nil then return {Label="BUILD & EXPAND",Action="Panel:Build",Enabled=p~=nil} end
-  if self.Context.NearTankId~=nil then return {Label="MANAGE TANK",Action="Panel:Animals",Enabled=p~=nil}end
-  return {Label="MY AQUARIUM",Action="Panel:Manage",Enabled=p~=nil}
+function U:cycleFrame(delta)
+ local index=table.find(U.FrameOrder,self.SelectedFrame) or 1
+ self.SelectedFrame=U.FrameOrder[((index-1+(if delta<0 then -1 else 1))%#U.FrameOrder)+1];self.SelectedSlot=1;return self.SelectedFrame
+end
+function U:controlSlot(slot)
+ local w=self.Weapon;if not w or type(w.Slots)~="table" then return nil end
+ for k,entry in pairs(w.Slots)do if type(entry)=="table" and (entry.Slot==slot or (entry.Slot==nil and k==slot)) and nonempty(entry.ItemId) and nonempty(entry.WeaponId) then return entry end end
+ return nil
+end
+function U:controlAction(target,now)
+ if not target or not nonempty(target.Id) or not finite(now) then return nil end
+ local slot=self:controlSlot(self.SelectedWeaponSlot);if not slot then slot=self:controlSlot(1) or self:controlSlot(2)end
+ if not slot then return nil end
+ local v=self.Vehicle;local inRange=true
+ if type(slot.CanUseSelected)=="boolean" then inRange=slot.CanUseSelected elseif finite(slot.Range) and v and typeof(v.Position)=="Vector3" and typeof(target.Position)=="Vector3" then local pos=target.AnchorPoint or target.Position;inRange=(v.Position-pos).Magnitude<=slot.Range end
+ local active=slot.Phase=="Channel"
+ local ready=slot.Phase=="Ready" and finite(slot.ReadyAt) and now>=slot.ReadyAt
+ return {Label=if slot.WeaponId=="ArcLance" then "HOLD ARC" else "DISRUPT",Action="Capture:Control",TargetId=target.Id,Slot=slot.Slot or self.SelectedWeaponSlot,WeaponId=slot.WeaponId,Enabled=inRange and (ready or (active and slot.WeaponId=="ArcLance")),Reason=if not inRange then (slot.ContextReason or "OutsideReach") elseif ready or active then "Control gear ready" else "Gear cooling"}
+end
+function U:tutorial()
+ local p=self.Private;local t=p and p.Tutorial
+ return if type(t)=="table" and t.Completed~=true and t.Skipped~=true and nonempty(t.Id) then t else nil
+end
+function U:firstCompatibleTank(catalog)
+ local p=self.Private;local a=p and p.Aquarium
+ if not a or not catalog or type(catalog.Compatible)~="function" then return nil end
+ local ids={};for id in pairs(a.Tanks or {})do table.insert(ids,id)end;table.sort(ids)
+ local specimens=U.specimens(p)
+ for _,id in ipairs(ids)do local tank=a.Tanks[id]
+  if not tank.SpecimenId then for _,item in ipairs(specimens)do if item.Location=="Stored" and catalog.Compatible(item.SpeciesId,item.SizeClass,id,tank.WaterType) then return id,item.Id end end end
+ end
+ return nil
+end
+local function uiGuide(widget,text)return {Kind="UI",Widget=widget,Text=text}end
+local function worldGuide(target,text,id,position)return {Kind="World",Target=target,Text=text,TargetId=id,Position=position}end
+-- Exactly one FTUE cue, selected exclusively from authoritative profile and
+-- vehicle/capture/physical context. A guide never selects/captures or awards.
+function U:guidance(input,now,catalog)
+ local t=self:tutorial();local v=self.Vehicle;local p=self.Private;local c=self.Capture;local mode=self:mode();local ctx=self.Context
+ if not t or not v or self.Panel or mode=="Visit" or mode=="Crash" or mode=="Recovery" or v.Phase=="Recall" or v.Phase=="Docking" then return nil end
+ local step=t.Id;local earnAgain=(step=="Income" or step=="Upgrade") and t.Target=="BoardingPoint";local exhibitAgain=step=="Income" and t.Target=="OwnAquarium";if c and type(c.Hold)=="table" then return nil end;local a=self:primary(now);local key=if input=="Touch" then "TAP" elseif input=="Gamepad" then "PRESS A" else "CLICK";local bindings=p and p.ControlBindings or {};local function press(action,fallback)return "PRESS "..string.upper(bindings[action] or fallback)end;local southpaw=p and p.Preferences and p.Preferences.GamepadPreset=="Southpaw"
+ if (step=="Board" or earnAgain) and v.Phase=="Docked" then
+  if v.CanBoard then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key) end
+  return worldGuide("Board","GO TO DOCK")
+ elseif step=="Move" and v.Phase=="Flight" then
+  if input=="Touch" then return uiGuide("LeftStick","MOVE") end
+  return worldGuide("Move",if input=="Gamepad" then (if southpaw then "RIGHT STICK" else "LEFT STICK") else press("Forward","W"))
+ elseif step=="Sonar" and v.Phase=="Flight" then
+  if c and finite(c.SonarReadyAt) and now>=c.SonarReadyAt then return uiGuide(if a.Action=="Capture:Sonar" then "Primary" else "Sonar",if input=="Keyboard" then press("Sonar","R") elseif input=="Gamepad" then "D-PAD UP" else "TAP SCAN")end
+ elseif (step=="Capture" or earnAgain) and (v.Phase=="Flight" or v.Phase=="Capture") and c then
+  if earnAgain and v.Phase=="Flight" and ((c.PodCount or 0)>0 or (p.PodCount or 0)>0) then if v.CanDock then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end;return worldGuide("Home","GO TO DOCK")end
+  if c.Phase=="AIM" then if a.Enabled then return uiGuide("Primary",if a.Action=="Capture:Control" then "USE CONTROL" elseif input=="Keyboard" then "CLICK GRAB" elseif input=="Gamepad" then "PRESS A" else "TAP GRAB")end;return nil end
+  if c.Phase~="IDLE" then return nil end
+  local selected=self.Selection
+  if selected and selected.CanEnter then return uiGuide("Primary",if a.Action=="Capture:Control" then "USE CONTROL" elseif a.Action=="SearchLight" then "DIM LIGHT" elseif input=="Keyboard" then press("CaptureToggle","Shift") elseif input=="Gamepad" then "PRESS Y" else "TAP DEPLOY")end
+  local candidate=selected and selected.Target or nil
+  if not candidate then for _,creature in ipairs(c.Creatures or {})do if creature.SpeciesId=="PEBBLEFIN" and creature.Claimed~=true then candidate=creature;break end end end
+  if not candidate and earnAgain then for _,creature in ipairs(c.Creatures or {})do if creature.CanCatchNow==true and creature.Claimed~=true then candidate=creature;break end end end
+  if candidate and nonempty(candidate.Id) and typeof(candidate.Position)=="Vector3" then return worldGuide("Creature",if selected then "SWIM CLOSER" elseif input=="Gamepad" then "AIM + X" else "SELECT FISH",candidate.Id,candidate.Position)end
+  if c and finite(c.SonarReadyAt) and now>=c.SonarReadyAt then return uiGuide(if a.Action=="Capture:Sonar" then "Primary" else "Sonar",if input=="Keyboard" then press("Sonar","R") elseif input=="Gamepad" then "D-PAD UP" else "TAP SCAN")end
+ elseif step=="Return" and v.Phase=="Flight" then
+  if v.CanDock then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end
+  return worldGuide("Home","GO TO DOCK")
+ elseif (step=="Choose" or exhibitAgain) and v.Phase=="Docked" then
+  if mode~="Aquarium" then return worldGuide("OwnAquarium","YOUR AQUARIUM")end
+  local tankId=self:firstCompatibleTank(catalog)
+  if tankId and ctx.NearTankId==tankId then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end
+  if tankId then return worldGuide("Tank","GO TO TANK",tankId)end
+  return uiGuide("Animals","OPEN ANIMALS")
+ elseif step=="Income" and v.Phase=="Docked" then
+  local waiting=p and p.Aquarium and p.Aquarium.UnclaimedCoins
+  if finite(waiting) and waiting>0 then if mode=="Aquarium" and ctx.NearRegister then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end;return worldGuide("Register","COLLECT COINS")end
+ elseif step=="Upgrade" and v.Phase=="Docked" and p then
+  if t.Target=="OwnBuildTerminal" then if mode=="Aquarium" and ctx.NearBuild then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end;return worldGuide("BuildTerminal","GO TO BUILD")end
+  if t.Target=="GarageButton" or t.Target=="ServicesPoint" then return uiGuide("Quickbar","OPEN GARAGE")end
 
  end
- if mode=="Dock" then return {Label="BOARD "..(v and tostring(v.FrameId):gsub("%-%d+$","") or "SUBMARINE"),Action="Board",Enabled=v~=nil and (v.CanBoard==true or self.Context.CanBoard==true) and v.Phase=="Docked",Sub=if v then "Launch from the dock" else "Connecting to your submarine…"} end
+ return nil
+end
+function U:primary(now)
+ local mode=self:mode();local v=self.Vehicle;local c=self.Capture;local p=self.Private;local tutorial=self:tutorial();local step=tutorial and tutorial.Id;local targetHint=tutorial and tutorial.Target;local earnAgain=(step=="Income" or step=="Upgrade") and targetHint=="BoardingPoint";local exhibitAgain=step=="Income" and targetHint=="OwnAquarium"
+ if self.Panel or mode=="Crash" or mode=="Recovery" then return {Label="",Enabled=false} end
+ if mode=="Visit" then return {Label="MY AQUARIUM",Action="VisitHome",Enabled=p~=nil} end
+ if mode=="Aquarium" then
+  local aquarium=p and p.Aquarium or nil;local coins=aquarium and aquarium.UnclaimedCoins;local ctx=self.Context
+  local function collect()return {Label=if finite(coins) and coins>0 then "COLLECT "..U.coins(coins) else "NO INCOME YET",Action="Owner:CollectIncome",Enabled=finite(coins) and coins>0 and self.Pending==nil}end
+  if earnAgain then return {Label="FIND DOCK",Action="Guide:Board",Enabled=true}end
+  if step=="Choose" or exhibitAgain then
+   local tankId=self:firstCompatibleTank(self.Catalog)
+   if ctx.NearTankId and (not tankId or ctx.NearTankId==tankId) then return {Label="MANAGE TANK",Action="Panel:Animals",Enabled=p~=nil}end
+   if tankId then return {Label="FIND A TANK",Action="Guide:Tank",TargetId=tankId,Enabled=true}end
+   return {Label="OPEN ANIMALS",Action="Panel:Animals",Enabled=p~=nil}
+  end
+  if step=="Income" and targetHint=="OwnRegister" then if ctx.NearRegister then return collect()end;return {Label="FIND REGISTER",Action="Guide:Register",Enabled=true}end
+  if step=="Upgrade" and (targetHint=="GarageButton" or targetHint=="ServicesPoint") then return {Label="GARAGE",Action="Panel:Hangar",Enabled=v~=nil and v.Phase=="Docked" and v.DockBusy~=true}end
+  if type(ctx.NearExpansionTankId)=="string" and p and p.Aquarium and p.Aquarium.TankRequirements then local tank=p.Aquarium.TankRequirements[ctx.NearExpansionTankId];if tank and not tank.Owned then return {Label="TANK · "..U.coins(tank.Cost),Action="Panel:Expansion",Enabled=true,TankId=ctx.NearExpansionTankId}end end
+  if type(ctx.NearExpansionRoomId)=="string" and p and p.RoomRequirements then local room=p.RoomRequirements[ctx.NearExpansionRoomId];if room and not room.Owned then return {Label="BUILD · "..U.coins(room.Cost),Action="Panel:Expansion",Enabled=true,RoomId=ctx.NearExpansionRoomId}end end
+  if step=="Upgrade" and targetHint=="OwnBuildTerminal" then return {Label=if ctx.NearBuild then "BUILD & EXPAND" else "FIND BUILD",Action=if ctx.NearBuild then "Panel:Build" else "Guide:BuildTerminal",Enabled=true}end
+  if ctx.NearRegister and finite(coins) and coins>0 then return collect()end
+  if ctx.NearTankId~=nil then return {Label="MANAGE TANK",Action="Panel:Animals",Enabled=p~=nil}end
+  if ctx.NearBuild or ctx.NearSocketId~=nil then return {Label="BUILD & EXPAND",Action="Panel:Build",Enabled=p~=nil}end
+  if ctx.NearRegister then return collect()end
+  return {Label="MY AQUARIUM",Action="Panel:Manage",Enabled=p~=nil}
+ end
+ if mode=="Dock" and v and v.Phase=="Recall" then return {Label="EMERGENCY RETURN…",Enabled=false,Reason="Vehicle recall in progress"}end
+ if mode=="Dock" and v and v.Phase=="Docking" then return {Label="DOCKING…",Enabled=false,Reason="Docking in progress"}end
+ if mode=="Dock" and (step=="Choose" or (step=="Income" and not earnAgain)) then return {Label="FIND AQUARIUM",Action="VisitHome",Enabled=p~=nil}end
+ if mode=="Dock" and (step=="Board" or earnAgain) and v and v.Phase=="Docked" and v.CanBoard~=true then return {Label="FIND DOCK",Action="Guide:Board",Enabled=true}end
+ if mode=="Dock" and step=="Upgrade" and v and v.Phase=="Docked" then
+  if targetHint=="OwnBuildTerminal" then return {Label="FIND BUILD",Action="Guide:BuildTerminal",Enabled=true}end
+  if targetHint=="GarageButton" or targetHint=="ServicesPoint" then return {Label="GARAGE",Action="Panel:Hangar",Enabled=v.DockBusy~=true}end
+ end
+ if mode=="Dock" then return {Label="BOARD "..(v and tostring(v.FrameId):gsub("%-%d+$","") or "SUBMARINE"),Action="Board",Enabled=v~=nil and (v.CanBoard==true or self.Context.CanBoard==true) and v.Phase=="Docked" and v.DockBusy~=true,Sub=if v then "Launch from the dock" else "Connecting to your submarine…"} end
  if not v then return {Label="CONNECTING…",Enabled=false} end
  if c and (c.Phase=="DEPLOY" or c.Phase=="RETRIEVING") then return {Label=if c.Phase=="DEPLOY" then "DEPLOYING…" else "SECURING…",Enabled=false} end
  if c and c.Saving then return {Label="SECURING POD…",Enabled=false} end
- if c and c.Phase=="AIM" then return {Label=if v.FrameId=="KRAKEN-04" then "FIRE TETHER" elseif v.FrameId=="TORTOISE-03" then "DEPLOY NET" else "GRAB",Action="Capture:Grab",Enabled=c.CaptureEnabled==true,Reason=c.Reason,TargetId=c.Target and c.Target.Id} end
+ if c and c.Phase=="MISSED" then return {Label=if c.Reason=="CaptureWindowExpired" then "GOT AWAY" else "TRY AGAIN…",Enabled=false,Reason=c.Reason}end
+ if c and c.Phase=="TETHER" and type(c.Tether)=="table" then return {Label="HOLD PULL",Action="Capture:Reel",Enabled=true}end
+ if c and c.Phase=="AIM" then
+  if c.Target and c.Target.SpeciesId=="GLOWGILL" and v.SearchLightBright==true then return {Label="DIM LIGHT",Action="SearchLight",Value=false,Enabled=true}end
+  if c.CaptureEnabled~=true then local control=self:controlAction(c.Target,now);if control and control.Enabled then return control end end
+  return {Label=if c.BossMode=="Containment" then "DEPLOY CONTAINMENT" elseif v.FrameId=="KRAKEN-04" then "FIRE TETHER" elseif v.FrameId=="TORTOISE-03" then "DEPLOY NET" else "GRAB",Action="Capture:Grab",Enabled=c.CaptureEnabled==true,Reason=c.Reason,TargetId=c.Target and c.Target.Id}
+ end
  local pods=if c and finite(c.PodCount) then c.PodCount elseif p and finite(p.PodCount) then p.PodCount else nil
  local capacity=if c and finite(c.PodCapacity) then c.PodCapacity elseif p and finite(p.PodCapacity) then p.PodCapacity else nil
+ if (step=="Return" or earnAgain) and pods and pods>0 then return {Label=if v.CanDock then "DOCK" else "RETURN HOME",Action=if v.CanDock then "Dock" else "PlotHome",Enabled=true,Reason="First specimen secured · Return to your dock"}end
+ local mass=c and c.PodMassKg or p and p.PodMassKg;local maxMass=c and c.PodMassCapacityKg or p and p.PodMassCapacityKg
+ if (c and (c.CargoOverLimit==true or c.Reason=="CargoWeightFull")) or (p and p.CargoOverLimit==true) or (finite(mass) and finite(maxMass) and maxMass>0 and mass>=maxMass) then return {Label=if v.CanDock then "DOCK" else "RETURN HOME",Action=if v.CanDock then "Dock" else "PlotHome",Enabled=true,Reason="Cargo weight full"}end
  if pods and capacity and capacity>0 and pods>=capacity then return {Label=if v.CanDock==true then "DOCK" else "RETURN HOME",Action=if v.CanDock==true then "Dock" else "PlotHome",Enabled=true,Reason="Specimen pods full · Return to dock"} end
  if v.CanDock==true or self.Context.CanDock==true then return {Label="DOCK",Action="Dock",Enabled=true} end
  local selected=self.Selection
  local t=c and c.Target or (selected and selected.Target)
+ if t and t.SpeciesId=="GLOWGILL" and v.SearchLightBright==true then return {Label="DIM LIGHT",Action="SearchLight",Value=false,Enabled=true,Reason="Glowgill avoids bright light"}end
  local exposed=t and finite(t.StunnedUntil) and finite(now) and t.StunnedUntil>now
+ if t and selected and selected.CanCatchNow==false then local control=self:controlAction(t,now);if control and control.Enabled then return control end end
  if t and selected and selected.CanEnter then return {Label="DEPLOY ARM",Action="Capture:Enter",Enabled=true,TargetId=t.Id,Reason=if exposed then "Exposed · Capture now" else c.Reason} end
- if mode=="Combat" and t and self.Weapon and self.Weapon.SelectedReady==true then return {Label="FIRE",Action="Weapon:Fire",Enabled=true,TargetId=t.Id} end
- return {Label="SCAN",Action="Capture:Sonar",Enabled=c~=nil and finite(c.SonarReadyAt) and finite(now) and now>=c.SonarReadyAt,Reason=if t then "Select a compatible target in view" else "Reveal nearby creatures"}
+ if mode=="Combat" and t then local control=self:controlAction(t,now);if control then return control end end
+ local site=self:nearResearch()
+ return {Label=if site and self.Research.NeedsSonar then "SURVEY SCAN" else "SCAN",Action="Capture:Sonar",Enabled=c~=nil and finite(c.SonarReadyAt) and finite(now) and now>=c.SonarReadyAt,Reason=if t then "Select a compatible target in view" else "Reveal nearby creatures"}
 end
 function U.energy(capacity,slots,selectedSlot,proposedCost)
  if not finite(capacity) or capacity<0 or type(slots)~="table" or (proposedCost~=nil and (not finite(proposedCost) or proposedCost<0 or proposedCost>100 or (selectedSlot~=1 and selectedSlot~=2))) then return {Ready=false,Label="Energy unavailable",Enabled=false} end
@@ -154,21 +336,41 @@ function U.energy(capacity,slots,selectedSlot,proposedCost)
  local valid=sum<=capacity
  return {Ready=true,Used=sum,Current=current,Capacity=capacity,Valid=valid,Enabled=valid,Ratio=if capacity>0 then math.clamp(sum/capacity,0,1) else 0,Label=string.format("%s%d / %d",if valid then "ENERGY " else "OVER CAPACITY: ",sum,capacity)}
 end
+function U.captureTimer(s,now)
+ if type(s)~="table" or s.WindowActive~=true or (s.Phase~="AIM" and s.Phase~="DEPLOY") or not finite(s.CaptureDeadline) or not finite(s.WindowDuration) or s.WindowDuration<=0 or not finite(now) then return nil end
+ local remaining=math.clamp(s.CaptureDeadline-now,0,s.WindowDuration)
+ return {Remaining=remaining,Duration=s.WindowDuration,Ratio=remaining/s.WindowDuration,Label=if remaining<3 then string.format('%.1fs',remaining) else tostring(math.ceil(remaining))..'s'}
+end
 function U.coins(v)
  if not finite(v) then return "—" end;v=math.max(0,math.floor(v+.5))
- if v>=1e9 then return string.format("%.1fB",v/1e9) elseif v>=1e6 then return string.format("%.1fM",v/1e6) elseif v>=10000 then return string.format("%.1fK",v/1000) end
+ if v>=1e12 then return string.format("%.1fT",v/1e12) elseif v>=1e9 then return string.format("%.1fB",v/1e9) elseif v>=1e6 then return string.format("%.1fM",v/1e6) elseif v>=10000 then return string.format("%.1fK",v/1000) end
  return tostring(v)
+end
+function U.exactCoins(v)
+ if not finite(v) then return "—" end
+ local digits=string.format("%.0f",math.max(0,math.floor(v+.5)));local out=digits:reverse():gsub("(%d%d%d)","%1,"):reverse():gsub("^,","");return out
 end
 function U.target(s,now,selected)
  local t=if type(s)=="table" then s.Target or selected else nil;if type(t)~="table" or not nonempty(t.Id) then return nil end
  local max=number(t.GuardMax,0,0,1e6);local guard=number(t.Guard,0,0,max);local threshold=number(t.StaggerThreshold,0,0,1e6);local stagger=number(t.Stagger,0,0,threshold)
  local stun=if finite(t.StunnedUntil) and finite(now) then math.max(0,t.StunnedUntil-now) else 0
- return {Id=t.Id,Name=safeString(t.Name or t.SpeciesId,"Creature",48),Rarity=safeString(t.Rarity,"Undiscovered",20),Guard=guard,GuardMax=max,GuardRatio=if max>0 then guard/max else 0,StaggerRatio=if threshold>0 then stagger/threshold else 0,Exposed=stun>0,StunSeconds=stun,State=safeString(t.State,"In view",24),Telegraph=t.Telegraph,Reason=s.Reason}
+ return {Id=t.Id,SpeciesId=t.SpeciesId,CaptureCooldownUntil=t.CaptureCooldownUntil,CanCatchNow=t.CanCatchNow,Name=safeString(t.Name or t.SpeciesId,"Creature",48),Rarity=safeString(t.Rarity,"Undiscovered",20),Guard=guard,GuardMax=max,GuardRatio=if max>0 then guard/max else 0,StaggerThreshold=threshold,StaggerRatio=if threshold>0 then stagger/threshold else 0,Exposed=stun>0,StunSeconds=stun,State=safeString(t.State,"In view",24),Telegraph=t.Telegraph,Reason=s.Reason}
 end
 function U.specimens(profile)
  local out={};if type(profile)~="table" or type(profile.Specimens)~="table" then return out end
- for id,e in pairs(profile.Specimens)do if nonempty(id) and type(e)=="table" then table.insert(out,{Id=id,Name=safeString(e.DisplayName or e.SpeciesId,"Specimen",40),SpeciesId=e.SpeciesId,SizeClass=safeString(e.SizeClass,"Unknown",18),Rarity=safeString(e.Rarity,"Unknown",18),WaterType=safeString(e.WaterType,"Unknown",20),Location=e.Location,TankId=e.TankId,SaleCoins=e.SaleCoins,Count=e.Count or 1,Favourite=e.Favourite==true,AttractionPoints=e.AttractionPoints}) end end
+ for id,e in pairs(profile.Specimens)do if nonempty(id) and type(e)=="table" then table.insert(out,{Id=id,Name=safeString(e.DisplayName or e.SpeciesId,"Specimen",40),SpeciesId=e.SpeciesId,SizeClass=safeString(e.SizeClass,"Unknown",18),Rarity=safeString(e.Rarity,"Unknown",18),WaterType=safeString(e.WaterType,"Unknown",20),Location=e.Location,TankId=e.TankId,SaleCoins=e.SaleCoins,Quality=e.Quality,SchoolSizes=e.SchoolSizes,Count=e.Count or 1,MassKg=if finite(e.MassKg) then e.MassKg else nil,UnitMassKg=if finite(e.UnitMassKg) then e.UnitMassKg else nil,Favourite=e.Favourite==true,AttractionPoints=e.AttractionPoints}) end end
  table.sort(out,function(a,b)if a.Location~=b.Location then return tostring(a.Location)<tostring(b.Location) end;if a.Name~=b.Name then return a.Name<b.Name end;return a.Id<b.Id end);return out
+end
+-- Keep at most twelve actual model previews alive in collection UI.
+-- This only pages a read-only owner DTO; every stored/exhibited item stays
+-- accessible and the real selected specimen's stable ID determines its page.
+U.AnimalPageSize=12
+function U.animalPage(profile,filter,page,selected)
+ local rows={};for _,e in ipairs(U.specimens(profile))do if filter=="All" or filter==nil or filter==e.Location then table.insert(rows,e)end end
+ local pages=math.max(1,math.ceil(#rows/U.AnimalPageSize));page=if finite(page) then math.clamp(math.floor(page),1,pages)else 1
+ local found=false;if selected then for i,e in ipairs(rows)do if e.Id==selected then page=math.floor((i-1)/U.AnimalPageSize)+1;found=true;break end end end
+ local items={};for i=(page-1)*U.AnimalPageSize+1,math.min(page*U.AnimalPageSize,#rows)do table.insert(items,rows[i])end
+ return {Items=items,Page=page,Pages=pages,Total=#rows,Selected=if found then selected else nil}
 end
 function U.indexCount(profile)return if profile and type(profile.FishIndex)=="table" then count(profile.FishIndex) else nil end
 function U:setContext(context)self.Context=if type(context)=="table" then context else {};return true end

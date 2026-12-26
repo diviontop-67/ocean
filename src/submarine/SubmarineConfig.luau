@@ -20,8 +20,20 @@ C.DockAlignSpeed = 5
 C.DockAlignAngular = 1.6
 C.DockTimeout = 6
 C.ActionRate = 8
+C.CrashSeconds = 2.4
+C.CrashSinkSpeed = 5.5
 C.ShieldRechargeDelay = 6
 C.ShieldRechargePerSecond = 8
+-- The GDD specifies qualitative short windows and cooldown indicators,
+-- but no numeric active durations. §15.5 sets initial cooldown to 25s.
+-- These explicit arcade window values are tunable;
+-- none grants an automatic catch, invulnerability or free progression.
+C.Abilities=table.freeze({
+	SteadyGrip=table.freeze({Duration=3,Cooldown=25,CaptureOnly=true,SingleUse=false}),
+	FlashSnap=table.freeze({Duration=3.5,Cooldown=25,CaptureOnly=true,SingleUse=true}),
+	WideSweep=table.freeze({Duration=4,Cooldown=25,CaptureOnly=true,SingleUse=true}),
+	AnchorLock=table.freeze({Duration=4,Cooldown=25,CaptureOnly=false,SingleUse=false}),
+})
 C.PlotIds = table.freeze({"Plot01","Plot02","Plot03","Plot04","Plot05","Plot06"})
 
 export type Frame = {

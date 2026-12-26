@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "frame": "TORTOISE-03",
+  "triangles": 17748,
+  "meshObjects": 60,
+  "maxMeshTriangles": 2802,
+  "gltfAnimations": [
+    [
+      "Scene",
+      4
+    ]
+  ],
+  "markerErrorsStuds": {
+    "1": 4.76837158203125e-07,
+    "45": 4.76837158203125e-07,
+    "54": 4.76837158203125e-07
+  },
+  "poseContact": {
+    "1": {
+      "importFrame": 0,
+      "contact": [
+        10.425046920776367,
+        0.0,
+        -1.5525493621826172
+      ]
+    },
+    "45": {
+      "importFrame": 43,
+      "contact": [
+        12.992000579833984,
+        0.0,
+        -0.44999998807907104
+      ]
+    },
+    "54": {
+      "importFrame": 52,
+      "contact": [
+        12.992000579833984,
+        0.0,
+        -0.44999998807907104
+      ]
+    }
+  },
+  "neutralBoundsSource": [
+    [
+      -7.884952068328857,
+      -5.419480323791504,
+      -4.167623043060303
+    ],
+    [
+      11.732320785522461,
+      5.420348167419434,
+      4.735800266265869
+    ]
+  ],
+  "neutralSizeSource": [
+    19.61727285385132,
+    10.839828491210938,
+    8.903423309326172
+  ],
+  "note": "Headless Blender clean reimport, not Roblox Studio import or upload. Visual-only game asset."
+}

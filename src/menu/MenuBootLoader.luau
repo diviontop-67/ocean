@@ -1736,6 +1736,16 @@ local function checkGameplayTelemetry(): (boolean, boolean, boolean, boolean)
 	return gameplay, weather, ocean, menuInactive
 end
 
+local function v12ArrivalMessage(runtimeError: any, admissionError: any): string
+	if runtimeError~=nil then return "Required submarine assets are unavailable. Try again after the game is updated." end
+	if admissionError=="IslandFull" then return "All six aquarium plots are occupied. Wait for a free plot or rejoin another server." end
+	if admissionError=="CrashSettlementPending" then return "Recovering your expedition safely. Please wait." end
+	if admissionError=="ProfileUnavailable" or admissionError=="LeaseExpired" or admissionError=="LeaseLost" then
+		return "Your aquarium save is still connecting. Please wait."
+	end
+	return "Your aquarium is still connecting. Waiting for a safe admission…"
+end
+
 local function completeGateAndFade(ctrl: any, gateReason: string?, timedOut: boolean?)
 	if ctrl == nil or ctrl._destroyed then
 		return
@@ -1750,6 +1760,44 @@ local function completeGateAndFade(ctrl: any, gateReason: string?, timedOut: boo
 		ctrl._finishReason = "skipped"
 	else
 		ctrl._finishReason = "completed"
+	end
+	-- An explicit V1.2 runtime error or uncompleted profile admission must
+	-- not look like the old generic timeout -> Ready fade. Leave an honest
+	-- error and recover naturally if a slow lease/assets later become ready.
+	if didTimeout and ctrl._arrivalMode=="Game"and Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12"then
+		local function actualReady(): boolean
+			local p=Players.LocalPlayer;local pg=p and p:FindFirstChildOfClass("PlayerGui")
+			return Workspace:GetAttribute("TT_SubmarineRuntimeReady")==true
+				and Workspace:FindFirstChild("TempestTideV12World")~=nil
+				and p~=nil and type(p:GetAttribute("TT_SubmarinePhase"))=="string"
+				and pg~=nil and pg:GetAttribute("TT_SubmarineClientReady")==true
+				and Workspace:GetAttribute("StormMenuActive")~=true
+		end
+		if not actualReady()then
+			ctrl._allowComplete=false;ctrl._contentGateReady=false;ctrl._statusLocked=false
+			setTelemetry(ctrl,"LoadingGateTimedOut",true);setTelemetry(ctrl,"LoadingGateReason",ctrl._gateReason)
+			setPhase(ctrl,"error","submarine-runtime-unavailable")
+			local function message(): string
+				local localPlayer=Players.LocalPlayer
+				return v12ArrivalMessage(Workspace:GetAttribute("TT_SubmarineRuntimeError"),localPlayer and localPlayer:GetAttribute("TT_V12AdmissionError"))
+			end
+			local lastMessage=message()
+			setStatus(ctrl,lastMessage,true)
+			if ctrl.elements then ctrl.elements.skip.Visible=false end
+			if not ctrl._v12RecoveryPending then
+				ctrl._v12RecoveryPending=true
+				task.spawn(function()
+					while not ctrl._destroyed and not actualReady()do
+						local nextMessage=message()
+						if nextMessage~=lastMessage then lastMessage=nextMessage;setStatus(ctrl,lastMessage,true)end
+						task.wait(.5)
+					end
+					ctrl._v12RecoveryPending=false
+					if not ctrl._destroyed and actualReady()then completeGateAndFade(ctrl,"submarine-ready-late",false)end
+				end)
+			end
+			return
+		end
 	end
 	ctrl._allowComplete = true
 	ctrl._contentGateReady = true

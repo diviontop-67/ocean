@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "itemId": "BubbleRepeater",
+  "triangles": 2548,
+  "meshes": 13,
+  "maxSingleMeshTriangles": 624,
+  "actualImportedEffectOriginErrorStuds": 0.0,
+  "verifiedCosmeticMotionSpanStuds": {
+    "VisualPulsePivot": 0.15999999797903
+  },
+  "note": "Actual clean Blender import and scene animation; Studio import remains unverified."
+}

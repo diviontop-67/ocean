@@ -39,8 +39,109 @@ check(m:vehicle(vehicle(3,'Docked')),'dock');check(m.Capture==nil,'dock clears c
 local profile=Profile.New(7,100);profile.PlotId='Plot01';profile.Generation=1
 local state=R.View(profile,100);state.PlotId='Plot01';state.Generation=1
 check(m:profile(state),'actual private DTO');check(m:viewPlot({PlotId='Plot02',OwnerUserId=8,Generation=1,Occupied=true,Name='Neighbor',Coins=900,Tanks={Tank={Specimen={SpeciesId='PEBBLEFIN',Count=1,Featured=true,Id='PRIVATE'}}}}),'public');check(m:mode()=='Visit','visit mode');check(not m:canOwnerAction('Sell'),'visitor cannot sell');check(m.ViewedPlot.Coins==nil and m.ViewedPlot.Tanks.Tank.Specimen.Id==nil,'public fields allowlisted')
-check(m:viewPlot({PlotId='Plot01',OwnerUserId=7,Generation=1,Occupied=true,Name='Mine'}),'own plot');check(m:mode()=='Aquarium','own mode');check(m:canOwnerAction('Sell'),'owner access')
-m:setContext({NearRegister=true});local cmd=m:beginOwner('CollectIncome',{},'id');check(cmd~=nil,'owner request');check(m:receipt({RequestId='id',Sequence=cmd.Sequence,Ok=false,Reason='SavePending'}),'pending ack');check(m:retryOwner()==cmd,'retry same exact request');check(m:beginOwner('Sell',{},'other')==nil,'one in flight');check(m:receipt({RequestId='id',Sequence=cmd.Sequence,Ok=true,State=state}),'confirmed');check(m.Pending==nil,'release transaction')
+check(m:viewPlot({PlotId='Plot01',OwnerUserId=7,Generation=1,Occupied=true,Name='Mine'}),'own plot');check(m:mode()=='Aquarium','own mode');m:setContext({OwnPlot=true});check(m:canOwnerAction('Sell'),'owner access')
+m:setContext({OwnPlot=true,NearRegister=true});local cmd=m:beginOwner('CollectIncome',{},'id');check(cmd~=nil,'owner request');check(m:receipt({RequestId='id',Sequence=cmd.Sequence,Ok=false,Reason='SavePending'}),'pending ack');check(m:retryOwner()==cmd,'retry same exact request');check(m:beginOwner('Sell',{},'other')==nil,'one in flight');check(m:receipt({RequestId='id',Sequence=cmd.Sequence,Ok=true,State=state}),'confirmed');check(m.Pending==nil,'release transaction')
 check(not U.energy(4,{{EnergyCost=2},{EnergyCost=3}},1).Valid,'over budget');check(U.energy(4,{{EnergyCost=2}},2,2).Valid,'valid equip');check(not U.energy(4,{},2,0/0).Ready,'NaN blocked')
 check(m:setSession('next'),'rollover');check(m.Vehicle==nil and m.Private==nil and m.ViewedPlot==nil,'clear stale')
+-- Canonical FTUE progression: same durable rules used by server, no manual
+-- step advancement. Every device receives exactly one real world/UI guide.
+local rb=require('@lune/roblox');local V3=rb.Vector3
+local tutorialProfile=Profile.New(13,500);local guideModel=U.new(13);guideModel.Catalog=C;guideModel:setSession('guideWorld');local revision=0;local now=550
+local function profileView()local view=R.View(tutorialProfile,now);view.Generation=1;view.PlotId='Plot01';check(guideModel:profile(view),'tutorial profile');return view end
+local function vstate(phase,canBoard,canDock)
+ revision+=1;local v={OwnerUserId=13,WorldSessionId='guideWorld',VehicleId='guideSub',Generation=1,Revision=revision,FrameId='GUPPY-01',Phase=phase,CanBoard=canBoard==true,CanDock=canDock==true,Position=V3.new(10,-10,10)};check(guideModel:vehicle(v),'tutorial vehicle');return v
+end
+local function step(id,expectedKind,expectedTarget)
+ local t=guideModel:tutorial();check(t and t.Id==id,'Expected tutorial '..id)
+ for _,input in ipairs({'Keyboard','Gamepad','Touch'})do local g=guideModel:guidance(input,now,C);local kind=type(expectedKind)=='table' and expectedKind[input] or expectedKind;local target=type(expectedTarget)=='table' and expectedTarget[input] or expectedTarget;check(g~=nil and g.Kind==kind,id..' '..input..' cue kind');check((g.Target or g.Widget)==target,id..' '..input..' exact target');local words=0;for _ in string.gmatch(g.Text,'%S+')do words+=1 end;check(words<=5,id..' simple text')end
+end
+profileView();vstate('Docked',false);step('Board','World','Board');vstate('Docked',true);step('Board','UI','Primary')
+check(R.Milestone(tutorialProfile,'Boarded',true,now),'board proof');profileView();vstate('Flight');step('Move',{Keyboard='World',Gamepad='World',Touch='UI'},{Keyboard='Move',Gamepad='Move',Touch='LeftStick'})
+check(R.Milestone(tutorialProfile,'Moved',true,now),'move proof');profileView();local selected={Id='pebble',SpeciesId='PEBBLEFIN',Claimed=false,CanCatchNow=true,Position=V3.new(20,-10,10),Name='Pebblefin'}
+local function cs(phase,chosen,pods,enabled)
+ now+=1;local s={SessionId='guideWorld:1:guideSub',ServerTime=now,Phase=phase,Creatures={selected},SelectedTarget=chosen and selected or nil,CanEnter=chosen,Target=phase=='AIM' and selected or nil,PodCount=pods or 0,PodCapacity=3,SonarReadyAt=500,CaptureEnabled=enabled==true};check(guideModel:capture(s),'tutorial capture snapshot')
+end
+cs('IDLE',false);step('Sonar','UI','Primary');check(R.Milestone(tutorialProfile,'Sonar','PEBBLEFIN',now),'sonar proof');profileView();step('Capture','World','Creature');cs('IDLE',true);step('Capture','UI','Primary');vstate('Capture');cs('AIM',true,0,true);step('Capture','UI','Primary')
+local okCatch,receipt=R.SecureSpecimen(tutorialProfile,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',now);check(okCatch,'capture proof');profileView();vstate('Flight');cs('IDLE',false,1);step('Return','World','Home');check(guideModel:primary(now).Action=='PlotHome','first single specimen return primary');vstate('Flight',false,true);step('Return','UI','Primary')
+check(R.Unload(tutorialProfile,now),'unloaded proof');profileView();vstate('Docked');step('Choose','World','OwnAquarium');guideModel:viewPlot({PlotId='Plot01',Generation=1,OwnerUserId=13,Occupied=true});guideModel:setContext({OwnPlot=true});step('Choose','World','Tank');guideModel:setContext({OwnPlot=true,NearTankId='TankStarterA',NearRegister=true,NearBuild=true});step('Choose','UI','Primary');check(guideModel:primary(now).Action=='Panel:Animals','near tank wins tutorial over overlapping register/build')
+check(R.ApplyOwner(tutorialProfile,'Exhibit',{SpecimenId=receipt.SpecimenId,TankId='TankStarterA'},now),'exhibit proof');now+=300;profileView();step('Income','UI','Primary');check(guideModel:primary(now).Action=='Owner:CollectIncome','register action exact')
+check(R.ApplyOwner(tutorialProfile,'CollectIncome',{},now),'income proof');for _,quest in ipairs({'FirstContact','FirstCapture','BringItHome','YourFirstExhibit'})do R.ApplyOwner(tutorialProfile,'ClaimQuest',{Kind='Achievements',QuestId=quest},now)end;profileView()
+local t=guideModel:tutorial();check(t and t.Id=='Upgrade','upgrade actual');guideModel:setContext({OwnPlot=true,NearBuild=true,NearForge=true,NearDock=true});local upgradeGuide=guideModel:guidance('Touch',now,C);check(upgradeGuide and upgradeGuide.Widget==(if t.Target=='GarageButton' or t.Target=='ServicesPoint' then 'Quickbar' else 'Primary'),'upgrade guide');check(R.ApplyOwner(tutorialProfile,'BuyModule',{FrameId='GUPPY-01',ModuleId='DriveFin'},now),'actual module purchase');profileView();check(guideModel:tutorial()==nil and guideModel:guidance('Touch',now,C)==nil,'complete clears all tutorial arrows')
+-- Actual research/event session fields, global own reward/settings and exact physical permissions.
+local badResearch={WorldSessionId='wrong',OwnerUserId=13,PlotGeneration=1,VehicleGeneration=1,Revision=1,Sites={}};check(not guideModel:research(badResearch),'stale research rejected')
+vstate('Flight');local good={WorldSessionId='guideWorld',OwnerUserId=13,PlotGeneration=1,VehicleGeneration=1,Revision=3,Sites={{Id='SaltwaterSurvey',Available=true,Completed=false,Near=true}},NearSiteId='SaltwaterSurvey',NeedsSonar=true};check(guideModel:research(good),'real research');check(guideModel:nearResearch().Id=='SaltwaterSurvey','research near');local stale=table.clone(good);stale.Revision=2;check(not guideModel:research(stale),'old research rev');check(guideModel:worldEvent({WorldSessionId='guideWorld',Phase='Idle',Revision=1}),'world event idle');check(not guideModel:worldEvent({WorldSessionId='old',Phase='Idle',Revision=99}),'wrong world event')
+check(guideModel:canOwnerAction('ClaimDailyReward'),'global private daily reward');check(guideModel:canOwnerAction('UpdatePreferences'),'global private preference');check(not guideModel:canOwnerAction('Sell'),'no field sell');vstate('Docked');guideModel:setContext({OwnPlot=true,NearTankId='TankStarterA'});check(not guideModel:canOwnerAction('Exhibit',{SpecimenId=receipt.SpecimenId,TankId='TankStarterB'}),'wrong physical tank denied');check(guideModel:canOwnerAction('Exhibit',{SpecimenId=receipt.SpecimenId,TankId='TankStarterA'}),'exact physical tank allowed')
+for _,size in ipairs(sizes)do for _,input in ipairs({'Keyboard','Gamepad','Touch'})do local layout=L.layout(size[1],size[2],{Left=4,Right=4,Top=36,Bottom=12},input,'Flight');local cue=L.tutorialPointer(layout,'Primary',{Objective=true,Wallet=true,Index=true,More=true,Region=true,Primary=true,Status=true,Pods=true,LeftStick=layout.Touch,RightStick=layout.Touch});if cue then check(L.inside(cue,layout.Safe),'pointer safe');check(not L.overlap(cue,layout.Primary),'pointer does not cover action')end end end
+local timed={Phase='AIM',WindowActive=true,CaptureDeadline=108,WindowDuration=8};local meter=U.captureTimer(timed,104);check(meter and meter.Remaining==4 and meter.Ratio==.5 and meter.Label=='4s','actual timer half');check(U.captureTimer(timed,110).Remaining==0,'timer clamps zero, does not invent success');check(U.captureTimer({Phase='AIM',WindowActive=false,CaptureDeadline=108,WindowDuration=8},104)==nil,'no inactive window');check(U.captureTimer({Phase='TETHER',WindowActive=true,CaptureDeadline=108,WindowDuration=8},104)==nil,'boss independent tether timer');check(U.captureTimer({Phase='AIM',WindowActive=true,CaptureDeadline=0/0,WindowDuration=8},104)==nil,'invalid timer rejected')
+-- Crash and Garage share no client-granted movement/local rewards.
+local crash=U.new(7);crash:setSession('session');crash:vehicle(vehicle(10,'Flight'));check(crash:capture(cap),'precrash target')
+local crashed=vehicle(11,'Crash');crashed.Hull=0;crashed.CrashSequence=1;crashed.LastRecovery='Crash';crashed.CrashEndsAt=24
+check(crash:vehicle(crashed) and crash:mode()=='Crash','real crash accepted');check(crash.Capture==nil and not crash:capture(cap),'crash clears capture and rejects late packets');check(not crash:primary(22).Enabled and not crash:open('Settings'),'crash blocks controls/modal');check(not crash:vehicle(vehicle(10,'Flight')),'old vehicle cannot revive crash')
+local safeDock=vehicle(12,'Docked');safeDock.LastRecovery='Crash';safeDock.CrashSequence=1;check(crash:vehicle(safeDock) and crash:primary(25).Action=='Board','normal board after actual dock')
+local garage=U.new(7);garage:setSession('session');garage:vehicle(vehicle(1,'Docked'));garage:profile(state);garage:setContext({NearHarbor=true})
+check(garage:canOwnerAction('BuyFrame',{FrameId='MANTA-02'}),'Garage accessible from safe harbor without Forge');check(garage:cycleFrame(1)=='MANTA-02' and garage:cycleFrame(-1)=='GUPPY-01' and garage:cycleFrame(-1)=='KRAKEN-04','wrap arrow carousel')
+garage:vehicle(vehicle(2,'Flight'));check(not garage:canOwnerAction('BuyFrame',{}),'no flight garage purchase')
+garage:vehicle(vehicle(3,'Docked'));garage:viewPlot({PlotId='Plot01',OwnerUserId=7,Generation=1,Occupied=true});garage:setContext({OwnPlot=true,NearExpansionRoomId='ReefWing',NearExpansionTankId='TankStarterC'})
+check(garage:canOwnerAction('BuyRoom',{RoomId='ReefWing'}) and not garage:canOwnerAction('BuyRoom',{RoomId='DeepDome'}),'exact expansion pad only');check(garage:canOwnerAction('BuyTank',{TankId='TankStarterC'}) and not garage:canOwnerAction('BuyTank',{TankId='TankStarterA'}),'exact optional tank pad only')
+for _,size in ipairs({{390,844},{844,390},{1366,768}})do local l=L.layout(size[1],size[2],{},'Touch','Crash');check(L.inside(l.Crash,l.Safe) and l.Primary==nil,'crash caption safe alone')end
+local trip=U.new(7);trip:setSession('session');local actualTrip=vehicle(21,'Flight');actualTrip.ExpeditionId='actual-trip-A';trip:vehicle(actualTrip);local present=table.clone(cap);present.SessionId='actual-trip-A';present.ExpeditionId='actual-trip-A';check(trip:capture(present),'canonical accepted expedition ID');local nextTrip=vehicle(22,'Flight');nextTrip.ExpeditionId='actual-trip-B';check(trip:vehicle(nextTrip) and not trip:capture(present) and trip.Capture==nil,'new trip clears old capture even on same vehicle generation')
+check(U.exactCoins(1234567890)=='1,234,567,890' and U.coins(1234567890)=='1.2B','exact confirmation vs compact wallet');-- Real durable crash escrow, exact quoted 10% and no optimistic mutation.
+local cp=Profile.New(7,100);cp.Coins=153;local exp='session:7:2:trip:1'
+check(R.SecureSpecimen(cp,'PEBBLEFIN','Standard','GUPPY-01',1,'Perfect',101,nil,exp),'actual sealed expedition fish')
+local before=R.View(cp,102);check(before.PodFishCount==1 and before.PodMassKg>0,'actual individual fish and mass')
+local okEsc,row=R.PrepareCrashCargo(cp,'Escrow_7_1',exp,103);check(okEsc and row.Count==1 and row.Cost==16,'real fixed crash quote')
+local offered=R.View(cp,104);offered.Generation=1;offered.PlotId='Plot01';local rr=U.new(7);rr:setSession('session')
+local post=vehicle(23,'Docked');post.DockBusy=true;post.CrashRecoveryPending=true;post.CrashRecoveryId='Escrow_7_1';post.LastRecovery='Crash';post.CanBoard=false;rr:vehicle(post);rr:profile(offered)
+check(rr:mode()=='Recovery' and rr:crashOffer().Cost==16,'exact recovered carrier + escrow')
+check(not rr:primary(104).Enabled and not rr:open('Hangar'),'no launch or other modal during recovery')
+check(not rr:canOwnerAction('ResolveCrash',{EscrowId='stale',Choice='Recover'}),'wrong escrow rejected')
+check(rr:canOwnerAction('ResolveCrash',{EscrowId='Escrow_7_1',Choice='Recover'}),'real recover choice')
+local request=rr:beginOwner('ResolveCrash',{EscrowId='Escrow_7_1',Choice='Recover'},'recoverReq')
+check(request and rr.Private.Coins==153 and rr.Private.CrashRecovery.Count==1,'no optimistic debit/restore')
+check(rr:receipt({Ok=false,Reason='SavePending',RequestId='recoverReq',Sequence=request.Sequence}) and rr:retryOwner()==request,'same recovery retry only')
+local recovered,result=R.ResolveCrash(cp,'Escrow_7_1','Recover',105);check(recovered and result.Count==1 and result.CoinsSpent==16,'actual confirmed recovery and 10% fee')
+local after=R.View(cp,106);after.Generation=1;after.PlotId='Plot01';check(rr:receipt({Ok=true,RequestId='recoverReq',Sequence=request.Sequence,Result=result,State=after}) and rr.Private.Coins==137 and rr.Private.CrashRecovery==nil,'authoritative receipt state')
+check(rr:mode()=='Recovery','wait for recovered carrier clearance')
+post=vehicle(24,'Docked');post.CanBoard=true;rr:vehicle(post);check(rr:mode()=='Dock' and rr:primary(106).Enabled,'after confirmed durable recovery board available')
+local poor=Profile.New(7,100);poor.Coins=0;local exp2='session:7:2:trip:2';check(R.SecureSpecimen(poor,'PEBBLEFIN','Small','GUPPY-01',1,'Perfect',101,nil,exp2),'poor actual catch');check(R.PrepareCrashCargo(poor,'Escrow_poor',exp2,102),'poor escrow')
+local poorView=R.View(poor,103);poorView.Generation=1;rr=U.new(7);rr:setSession('session');rr:profile(poorView);post=vehicle(25,'Docked');post.CrashRecoveryPending=true;post.DockBusy=true;post.CrashRecoveryId='Escrow_poor';rr:vehicle(post)
+check(not rr:canOwnerAction('ResolveCrash',{EscrowId='Escrow_poor',Choice='Recover'}) and rr:canOwnerAction('ResolveCrash',{EscrowId='Escrow_poor',Choice='Leave'}),'unaffordable recover, free leave remains')
+local lost,lostReceipt=R.ResolveCrash(poor,'Escrow_poor','Leave',104);check(lost and lostReceipt.Count==1 and lostReceipt.CoinsSpent==0 and poor.Coins==0,'only current escrow lost, free')
+for _,size in ipairs(sizes)do for _,device in ipairs({'Keyboard','Touch','Gamepad'})do local l=L.layout(size[1],size[2],{},device,'Recovery');check(L.inside(l.Recovery,l.Safe) and l.Objective==nil,'decision isolated and safe')end end
+-- Actual expanded aquarium quote remains optional and physically owned.
+local ap=Profile.New(7,100);ap.Coins=18000;ap.Aquarium.LifetimeVisitors=1800;ap.Aquarium.Level=5;ap.Aquarium.XP=2200
+for _,room in ipairs({'StarterHall','ReefWing','RiverGallery','BrineGallery','DeepDome'})do ap.Aquarium.Rooms[room]=true;for _,tank in ipairs(C.Rooms[room].Tanks)do ap.Aquarium.Tanks[tank]=Profile.Copy(C.Tanks[tank])end end
+for i,row in ipairs({{'PEBBLEFIN','TankStarterA'},{'DARTFIN','TankStarterB'},{'BRISTLEBACK','TankReefA'},{'NEEDLEFIN','TankBrineA'}})do local id='Specimen_7_'..i;local sp,tankId=row[1],row[2];ap.Specimens[id]={Id=id,SpeciesId=sp,SizeClass='Standard',Count=1,Quality='Secure',Location='Exhibited',TankId=tankId,CapturedAt=100,MassGrams=C.SpecimenMassGrams(sp,'Standard',1)};ap.Aquarium.Tanks[tankId].SpecimenId=id;ap.FishIndex[sp]={FirstAt=100,BestSize='Standard',Count=1};ap.FirstExhibits[sp]=true end;ap.NextSpecimen=5
+local av=R.View(ap,100);av.Generation=1;av.PlotId='Plot01';check(av.Aquarium.AccreditationView.CanBuy and av.Aquarium.AccreditationView.Cost==18000,'actual earned accreditation exact price')
+local am=U.new(7);am:setSession('session');am:vehicle(vehicle(1,'Docked'));am:profile(av);am:viewPlot({PlotId='Plot01',Generation=1,OwnerUserId=7,Occupied=true});am:setContext({OwnPlot=true});check(not am:canOwnerAction('BuyAccreditation',{ExpectedTier=1}),'must approach own station')
+am:setContext({OwnPlot=true,NearRegister=true});local acr=am:beginOwner('BuyAccreditation',{ExpectedTier=1},'accr');check(acr and am.Private.Coins==18000,'exact owner quote, no optimistic debit')
+local okGrowth,res=R.ApplyOwner(ap,'BuyAccreditation',{ExpectedTier=1},101);check(okGrowth and res.CoinsSpent==18000 and ap.Aquarium.Accreditation==1,'actual accreditation mutation confirmed')
+check(U.exactCoins(1e12)=='1,000,000,000,000' and U.coins(1e12)=='1.0T','full configured currency cap display')
+-- Every actual stored specimen stays accessible with at most 12 native
+-- previews per page (including the 1000-record safety cap).
+local many={Specimens={}}
+for i=1,C.SpecimenCap do local id='Specimen_7_'..i;many.Specimens[id]={Id=id,SpeciesId='PEBBLEFIN',SizeClass='Standard',Location=if i%2==0 then 'Stored' else 'Exhibited',Count=1}end
+local visited={};local first=U.animalPage(many,'All',1)
+check(first.Total==1000 and first.Pages==84 and #first.Items==12,'1000-record collection bounded first page')
+for i=1,first.Pages do local page=U.animalPage(many,'All',i);check(#page.Items<=U.AnimalPageSize and page.Page==i,'finite preview page');for _,e in ipairs(page.Items)do check(not visited[e.Id],'no duplicate specimen across pages');visited[e.Id]=true end end
+local total=0;for _ in pairs(visited)do total+=1 end;check(total==1000,'all real specimens accessible')
+local selected=U.animalPage(many,'Stored',1,'Specimen_7_998');local saw=false;for _,e in ipairs(selected.Items)do if e.Id=='Specimen_7_998' then saw=true end end;check(saw and selected.Selected=='Specimen_7_998' and selected.Total==500,'stable selected specimen and filter')
+check(U.animalPage(many,'Pod',99,'Specimen_7_1').Selected==nil and #U.animalPage(many,'Pod',99).Items==0,'removed/mismatched filter selection clears')
+-- Per-slot monotonic public DTOs use real registry reserve/activation/release
+-- and service public projection; vacancy is a positive new generation.
+local Registry=require('../src/aquarium/PlotRegistry');local Service=require('../src/aquarium/AquariumService')
+local reg=Registry.new(6);local sv=setmetatable({Plots=reg,Clock=function()return 100 end},{__index=Service});local owners={}
+function sv:GetOwnerState(uid)return owners[uid]end
+for _,uid in ipairs({11,12})do local pp=Profile.New(uid,90);pp.Aquarium.Name='Owner '..uid;owners[uid]=R.View(pp,100)end
+local pub=U.new(7);pub:setSession('session');check(pub:plotList(sv:GetPublicPlotList()) and #pub.PublicPlots==6,'actual six empty slots')
+local ok,reserve=reg:Reserve(11);check(ok,'reserve actual slot');local reserveList=sv:GetPublicPlotList();check(pub:plotList(reserveList) and not pub.PublicPlots[1].Occupied,'actual reserved vacancy')
+check(reg:Activate(11,reserve.Generation),'activate same gen');local readyList=sv:GetPublicPlotList();check(pub:plotList(readyList) and pub.PublicPlots[1].OwnerUserId==11,'same-generation ready row accepted')
+pub:plotList(reserveList);check(pub.PublicPlots[1].OwnerUserId==11 and pub.PublicPlots[1].Occupied,'stale same-gen reserved row cannot erase active owner')
+owners[11].Revision=2;owners[11].Aquarium.Name='Renamed';check(pub:plotList(sv:GetPublicPlotList()),'new actual public revision');pub:plotList(readyList);check(pub.PublicPlots[1].Name=='Renamed','older same-generation revision cannot regress public name')
+check(pub:viewPlot(pub.PublicPlots[1]),'actual viewed current row');check(not pub:viewPlot(readyList[1]),'old direct visit revision rejected')
+check(reg:Release(11,reserve.Generation),'actual released generation');local emptyList=sv:GetPublicPlotList();check(pub:plotList(emptyList) and not pub.PublicPlots[1].Occupied and not pub.PublicPlots[1].OwnerUserId,'real newer vacancy accepted');pub:plotList(readyList);check(not pub.PublicPlots[1].Occupied,'late released owner cannot return')
+local ok2,res2=reg:Reserve(12);check(ok2 and reg:Activate(12,res2.Generation),'second actual owner');check(pub:plotList(sv:GetPublicPlotList()) and pub.PublicPlots[1].OwnerUserId==12,'new actual owner accepted')
+local wrong=table.clone(pub.PublicPlots[1]);wrong.OwnerUserId=11;wrong.Revision=999;check(not pub:plotList({wrong}) and pub.PublicPlots[1].OwnerUserId==12,'same generation impossible owner change rejected')
+local wrongSession=sv:GetPublicPlotList();wrongSession.SessionId='other-world';check(not pub:plotList(wrongSession),'wrong public list session rejected')
+pub:setSession('new-world');check(pub:plotList(reserveList) and not pub.PublicPlots[1].Occupied,'new world resets monotonic plot state')
 print('overhaul UI checks',n)

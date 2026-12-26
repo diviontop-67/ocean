@@ -39,7 +39,7 @@ function Rules.New(spec,now)
 		Center=center,HalfExtents=spec.HalfExtents,HabitatCenter=spec.HabitatCenter or center,HabitatHalfExtents=spec.HabitatHalfExtents or spec.HalfExtents,Position=position,Velocity=ZERO,
 		Heading=vec(0,0,-1),State="CRUISE",StateSince=now,StateEndsAt=0,LastAt=now,
 		Guard=species.Guard,GuardMax=species.Guard,Stagger=0,ResistanceUntil=0,NextAttackAt=now+2.5+bounded(seed,5)*2,
-		Phase=spec.Phase or bounded(seed,6)*math.pi*2,AttackCount=0,BossProgress=0}
+		Phase=spec.Phase or bounded(seed,6)*math.pi*2,AttackCount=0,BossProgress=0,CaptureWindows={},WindowSerial=0}
 end
 function Rules.Snapshot(e)
 	local s=Catalog.Get(e.SpeciesId)
@@ -49,24 +49,28 @@ function Rules.Snapshot(e)
 		StaggerThreshold=s.StaggerThreshold,State=e.State,StateSince=e.StateSince,StateEndsAt=e.StateEndsAt,
 		StunnedUntil=e.State=="STUNNED" and e.StateEndsAt or 0,RecoverUntil=e.State=="RECOVERY" and e.StateEndsAt or 0,
 		ResistanceUntil=e.ResistanceUntil,Telegraph=e.Telegraph and table.clone(e.Telegraph) or nil,
-		SchoolId=e.SchoolId,Claimed=e.Claim~=nil,BossProgress=e.BossProgress}
+		SchoolId=e.SchoolId,Claimed=e.Claim~=nil,ClaimOwner=e.ClaimOwner,ClaimAt=e.ClaimAt,ClaimEndsAt=e.ClaimEndsAt,BossProgress=e.BossProgress,EventCue=e.EventCue,ReactionKind=e.ReactionKind,ReactionUntil=e.ReactionUntil,SlowUntil=e.SlowUntil,FleeUntil=e.TimeoutFleeUntil,Hold=e.HoldOwner and {Owner=e.HoldOwner,EndsAt=e.HoldEndsAt,Progress=e.HoldProgress or 0,ExpectedSide=e.HoldExpectedSide} or nil}
 end
-function Rules.ApplyControl(e, now, guardReduction, staggerGain)
+function Rules.ApplyControl(e, now, guardReduction, staggerGain, kind, slow)
 	-- Only trusted, validated server effect callers reach this method. A control
 	-- effect changes defensive state; it cannot grant a specimen.
 	if not finite(now) or not finite(guardReduction) or not finite(staggerGain) or guardReduction<0 or staggerGain<0 then return false,"InvalidEffect" end
-	if e.Claim or e.State=="CAPTURED" or (e.State=="STUNNED" or e.State=="RESTRAINED") then return false,"Unavailable" end
+	if e.Claim or e.State=="CAPTURED" or e.State=="QUARANTINED" or (e.State=="STUNNED" or e.State=="RESTRAINED") then return false,"Unavailable" end
 	if now<e.ResistanceUntil then return false,"Resistant" end
 	local s=Catalog.Get(e.SpeciesId)
+	e.ReactionKind=kind or "Guard";e.ReactionUntil=now+.24
+	if finite(slow) and slow>0 then e.SlowUntil=now+math.min(2,slow) end
 	e.Guard=math.max(0,e.Guard-math.min(s.Guard,guardReduction))
 	e.Stagger=math.min(s.StaggerThreshold,e.Stagger+math.min(s.StaggerThreshold,staggerGain))
 	if e.Guard<=0 then
+		if e.HoldOwner then e.HoldBreakRequested=true end
 		state(e,"STUNNED",now,s.StunDuration);clearAttack(e);e.Stagger=0
 		return true,"Exposed"
 	end
 	if e.Stagger>=s.StaggerThreshold then
-		e.Stagger=0;e.ResistanceUntil=now+.8
-		if e.State=="TELL" or (s.Behavior=="Hold" and e.State=="ACTIVE") then
+		e.Stagger=0;e.ResistanceUntil=now+.8;e.ReactionKind="Stagger";e.ReactionUntil=now+.35
+		if e.State=="TELL" or e.State=="HOLDING" or (e.Telegraph and e.Telegraph.Kind=="Hold" and e.State=="ACTIVE") then
+			if e.HoldOwner then e.HoldBreakRequested=true end
 			state(e,"RECOVERY",now,1.3);clearAttack(e)
 			return true,"Interrupted"
 		end
@@ -74,15 +78,15 @@ function Rules.ApplyControl(e, now, guardReduction, staggerGain)
 	end
 	return true,"Guard"
 end
-function Rules.Claim(e, token)
+function Rules.Claim(e, token,owner,now,endsAt)
 	if e.Claim or e.State=="CAPTURED" or type(token)~="string" then return false end
-	e.Claim=token;e.PreClaimState=e.State;e.PreClaimEnds=e.StateEndsAt
+	e.Claim=token;e.PreClaimState=e.State;e.PreClaimEnds=e.StateEndsAt;e.ClaimOwner=owner;e.ClaimAt=now;e.ClaimEndsAt=endsAt
 	e.Velocity=ZERO;clearAttack(e)
 	return true
 end
 function Rules.Release(e, token, now)
 	if e.Claim~=token then return false end
-	e.Claim=nil;e.PreClaimState=nil
+	e.Claim=nil;e.PreClaimState=nil;e.ClaimOwner=nil;e.ClaimAt=nil;e.ClaimEndsAt=nil
 	-- Release after failed award grants a non-attacking recovery; no instant
 	-- punitive hit on a player who correctly grabbed a fish.
 	state(e,"RECOVERY",now,2.0);e.NextAttackAt=now+3.0;clearAttack(e)
@@ -90,8 +94,15 @@ function Rules.Release(e, token, now)
 end
 function Rules.Secure(e, token, now)
 	if e.Claim~=token then return false end
-	e.Claim=nil;state(e,"CAPTURED",now,0);e.Velocity=ZERO;clearAttack(e)
+	e.Claim=nil;e.ClaimOwner=nil;state(e,"CAPTURED",now,0);e.Velocity=ZERO;clearAttack(e)
 	return true
+end
+function Rules.OnMiss(e,actorPosition,now)
+	if not e or e.Claim or e.State=="CAPTURED" or e.State=="STUNNED" then return end
+	e.ReactionKind="MissEscape";e.ReactionUntil=now+.45
+	if e.State=="CRUISE" and Capture.FiniteVector(actorPosition) then
+		e.MissDirection=unit(e.Position-actorPosition);e.MissUntil=now+.65
+	end
 end
 local function inBounds(e,p)
 	local x,y,z=e.HabitatCenter.X,e.HabitatCenter.Y,e.HabitatCenter.Z
@@ -104,13 +115,13 @@ local function distanceToSegment(p,a,b)
 	return (p-(a+d*math.clamp((p-a):Dot(d)/den,0,1))).Magnitude
 end
 local function validVictim(e,t)
-	return t and t.Position and t.WaterType==e.WaterType and t.ZoneId==e.ZoneId and
+	return t and t.Position and t.WaterType==e.WaterType and
 		(not e.PrivateOwner or t.UserId==e.PrivateOwner)
 end
 local function startTell(e,s,t,now)
 	e.AttackCount+=1
 	local behavior=s.Behavior
-	if s.Boss then behavior=({"Sweep","Burst","Hold"})[(e.AttackCount-1)%3+1] end
+	if s.Boss then behavior=({"Sweep","MudBurst","Hold"})[(e.AttackCount-1)%3+1] end
 	local dir=unit(t.Position-e.Position)
 	e.TargetUserId=t.UserId
 	e.Telegraph={Kind=behavior,Origin=e.Position,Direction=dir,TargetPoint=t.Position,
@@ -123,11 +134,37 @@ end
 -- are server-owned line/sweep clearance and shield-first nonlethal damage.
 function Rules.Step(e,now,nearest,victim,callbacks)
 	if not finite(now) or now<e.LastAt then return end
-	local dt=math.clamp(now-e.LastAt,0,.2);e.LastAt=now
+	local rawDt=now-e.LastAt;local dt=math.clamp(rawDt,0,.2);e.LastAt=now
 	if e.Claim or e.State=="CAPTURED" then return end
 	local s=Catalog.Get(e.SpeciesId)
 	if e.State~="STUNNED" then e.Stagger=math.max(0,e.Stagger-5*dt) end
 	local function clear(a,b) return not callbacks.Clear or callbacks.Clear(a,b) end
+	if e.HoldOwner then
+		local held=victim and victim(e.HoldOwner)
+		local intent=callbacks.ResolveHold and callbacks.ResolveHold(e.HoldOwner) or nil
+		local broken=e.HoldBreakRequested or not validVictim(e,held) or now>=e.HoldEndsAt
+		if not broken and ((held.Position-e.Position).Magnitude>10 or not clear(e.Position,held.Position)) then broken=true end
+		if not broken and intent then
+			-- Readable virtual hold escape: sustained alternating roll+thrust,
+			-- not rapid button mashing. Anchor Lock is a genuine defensive aid.
+			local correct=type(intent.Roll)=="number" and intent.Roll*e.HoldExpectedSide>=.42 and type(intent.Surge)=="number" and math.abs(intent.Surge)>=.30
+			if correct then
+				e.HoldProgress=math.min(1,e.HoldProgress+dt/1.25)
+				if e.HoldProgress>=.5 and not e.HoldSwitched then e.HoldExpectedSide=-e.HoldExpectedSide;e.HoldSwitched=true end
+			end
+			if intent.ActiveAbility=="AnchorLock" then e.HoldProgress=math.min(1,e.HoldProgress+dt/.9) end
+			if e.HoldProgress>=1 then broken=true end
+		end
+		if broken then
+			local owner=e.HoldOwner;e.HoldOwner=nil;e.HoldBreakRequested=nil;e.HoldProgress=nil;e.HoldExpectedSide=nil;e.HoldSwitched=nil
+			if e.State=="HOLDING" then state(e,"RECOVERY",now,s.Recovery);clearAttack(e);e.NextAttackAt=now+s.Recovery+1 end
+			if callbacks.ReleaseHold then callbacks.ReleaseHold(owner) end
+		elseif e.Telegraph then e.Telegraph.TargetPoint=held.Position;e.Telegraph.Origin=e.Position end
+	end
+	if rawDt>.45 and e.State=="ACTIVE" and now>=e.StateEndsAt then
+		-- No invisible late attack on an entire skipped active window.
+		state(e,"RECOVERY",now,s.Recovery);clearAttack(e)
+	end
 	if e.State=="STUNNED" and now>=e.StateEndsAt then
 		e.Guard=math.max(1,math.ceil(s.Guard*.52));e.ResistanceUntil=now+2.1
 		state(e,"RECOVERY",now,1.45);e.NextAttackAt=now+2.2
@@ -156,7 +193,8 @@ function Rules.Step(e,now,nearest,victim,callbacks)
 		local a=now*(s.Speed*.095)+e.Phase
 		local ext=e.HalfExtents
 		local goal=e.Center+vec(math.cos(a)*ext.X*.67,math.sin(a*.73+e.Phase)*ext.Y*.44,math.sin(a)*ext.Z*.67)
-		desired=unit(goal-p)*math.min(s.Speed,(goal-p).Magnitude)
+		desired=unit(goal-p)*math.min(s.Speed*math.clamp(callbacks.Pace or 1,1,1.22)*(now<(e.SlowUntil or 0) and .62 or 1),(goal-p).Magnitude)
+		if e.MissDirection and now<(e.MissUntil or 0) then desired=e.MissDirection*s.Speed*1.1 end
 		if validVictim(e,nearest) then
 			local delta=p-nearest.Position
 			local dist=delta.Magnitude
@@ -171,8 +209,14 @@ function Rules.Step(e,now,nearest,victim,callbacks)
 		desired=(goal-p)/math.max(dt,.05)
 	elseif e.State=="ESCAPE" and e.Telegraph then
 		desired=-e.Telegraph.Direction*s.Speed*1.8
+	elseif e.State=="HOLDING" and e.HoldOwner then
+		local held=victim and victim(e.HoldOwner)
+		if held then desired=unit(held.Position-p)*s.Speed*.40 end
 	elseif e.State=="RECOVERY" then desired=e.Heading*s.Speed*.24
 	elseif e.State=="TELL" then desired=ZERO
+	end
+	if e.TimeoutFleeDirection and now<(e.TimeoutFleeUntil or 0) and (e.State=="CRUISE" or e.State=="RECOVERY" or e.State=="ESCAPE") then
+		desired=e.TimeoutFleeDirection*s.Speed*2.20
 	end
 	local k=math.min(1,dt*5)
 	e.Velocity=e.Velocity:Lerp(desired,k)
@@ -181,7 +225,7 @@ function Rules.Step(e,now,nearest,victim,callbacks)
 		nextp=inBounds(e,activeTell.Origin:Lerp(activeTell.TargetPoint,activeAlpha))
 		e.Velocity=(nextp-p)/math.max(.05,dt)
 	end
-	if not clear(p,nextp) or (callbacks.ValidPosition and not callbacks.ValidPosition(nextp)) then
+	if (nextp-p).Magnitude>.015 and (not clear(p,nextp) or (callbacks.ValidPosition and not callbacks.ValidPosition(nextp))) then
 		nextp=p;e.Velocity=ZERO
 		-- Offset the analytic route phase to find another way around the root.
 		e.Phase=(e.Phase+.28)%(math.pi*2)
@@ -206,11 +250,15 @@ function Rules.Step(e,now,nearest,victim,callbacks)
 			if hit then
 				e.HitConsumed=true
 				if callbacks.Damage then callbacks.Damage(target.UserId,s.Damage,kind,e.Id) end
-				if kind=="Hold" and callbacks.Hold then callbacks.Hold(target.UserId,now+2.5,e.Id) end
+				if kind=="Hold" then
+					e.HoldOwner=target.UserId;e.HoldEndsAt=now+2.5;e.HoldProgress=0;e.HoldExpectedSide=e.AttackCount%2==0 and 1 or -1;e.HoldSwitched=false
+					state(e,"HOLDING",now,2.5);activeTell.EndsAt=e.HoldEndsAt
+					if callbacks.Hold then callbacks.Hold(target.UserId,e.HoldEndsAt,e.Id) end
+				end
 			end
 		end
 		e.LastAttackAlpha=activeAlpha
-		if now>=e.StateEndsAt then state(e,"RECOVERY",now,s.Recovery);clearAttack(e) end
+		if e.State=="ACTIVE" and now>=e.StateEndsAt then state(e,"RECOVERY",now,s.Recovery);clearAttack(e) end
 	end
 	if e.Velocity.Magnitude>.08 then e.Heading=unit(s.Boss and vec(e.Velocity.X,0,e.Velocity.Z) or e.Velocity)
 	elseif e.Telegraph and e.State=="TELL" then e.Heading=unit(s.Boss and vec(e.Telegraph.Direction.X,0,e.Telegraph.Direction.Z) or e.Telegraph.Direction) end

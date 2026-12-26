@@ -1,8 +1,10 @@
 --!strict
 -- Tempest Tide v1.2: shared, data-only aquarium and non-combat fleet economy.
 local C = {}
-C.SchemaVersion = 1
+C.SchemaVersion = 2
 C.StartCoins = 150
+C.MiremawReturnReward=600 -- provisional, banked once only on real unload
+C.MiremawTrophyTitle='Miremaw Keeper'
 C.MaxPlots = 6
 C.OfflineCapSeconds = 6 * 3600
 C.VisibleVisitorCap = 8
@@ -13,35 +15,38 @@ C.SizeValue = {}
 C.SizeAppeal = {}
 for size, v in pairs(Creature.Size) do C.SizeValue[size]=v.ValueScale; C.SizeAppeal[size]=v.AppealBonus end
 local tankMetadata = {
- PEBBLEFIN={BodySize=1}, DARTFIN={BodySize=1}, BRISTLEBACK={BodySize=2}, NEEDLEFIN={BodySize=2},
- ANCHORJAW={BodySize=2,Deep=true}, GLOWGILL={BodySize=2,Deep=true}, MIREMAW={BodySize=4,Apex=true},
+ PEBBLEFIN={BodySize=1,MassGrams=2000}, DARTFIN={BodySize=1,MassGrams=3000}, BRISTLEBACK={BodySize=2,MassGrams=4500}, NEEDLEFIN={BodySize=2,MassGrams=4000},
+ ANCHORJAW={BodySize=2,Deep=true,MassGrams=6000}, GLOWGILL={BodySize=2,Deep=true,MassGrams=3500}, MIREMAW={BodySize=4,Apex=true,MassGrams=240000},
 }
 C.Species = {}
 -- Exactly one canonical source for fish economy. This projection adds only
 -- aquarium compatibility and intentionally excludes encounter implementation.
 for id, meta in pairs(tankMetadata) do
  local v=assert(Creature.Species[id], 'Creature catalog mismatch: '..id)
- C.Species[id]={Name=v.Name,Water=v.WaterType,Rarity=v.Rarity,Coins=v.Sell,Attraction=v.Attraction,BodySize=meta.BodySize,Deep=meta.Deep,Apex=meta.Apex}
+ C.Species[id]={Name=v.Name,Water=v.WaterType,Rarity=v.Rarity,Coins=v.Sell,Attraction=v.Attraction,BodySize=meta.BodySize,Deep=meta.Deep,Apex=meta.Apex,MassGrams=meta.MassGrams}
 end
 C.Rooms = {
 	StarterHall = { Level = 1, Cost = 0, Flow = 12, Tanks = {'TankStarterA','TankStarterB'} },
 	ReefWing = { Level = 2, Cost = 1200, Flow = 8, Tanks = {'TankReefA','TankReefB'} },
-	RiverGallery = { Level = 3, Cost = 3000, Flow = 8, Tanks = {'TankRiverA'}, Requires = 'ReefWing', Preview = true },
+	RiverGallery = { Level = 3, Cost = 3000, Flow = 8, Tanks = {'TankRiverA'}, Requires = 'ReefWing' },
 	BrineGallery = { Level = 4, Cost = 5000, Flow = 8, Tanks = {'TankBrineA','TankBrineB'}, Requires = 'ReefWing', Survey = 'SaltwaterSurvey' },
-	DeepDome = { Level = 5, Cost = 8500, Flow = 12, Tanks = {'TankDeepA'}, Requires = 'BrineGallery', Survey = 'DeepGrottoSurvey', Preview = true },
+	DeepDome = { Level = 5, Cost = 8500, Flow = 12, Tanks = {'TankDeepA'}, Requires = 'BrineGallery', Survey = 'DeepGrottoSurvey', WaterChoice=true },
 	ApexHall = { Level = 6, Cost = 0, Flow = 12, Tanks = {'TankApexA'}, Boss = true },
 }
 C.Tanks = {
 	TankStarterA = { RoomId = 'StarterHall', WaterType = 'Freshwater', SizeClass = 'Small', MaxSize = 2 },
 	TankStarterB = { RoomId = 'StarterHall', WaterType = 'Freshwater', SizeClass = 'Small', MaxSize = 2 },
+ TankStarterC = { RoomId='StarterHall',WaterType='Freshwater',SizeClass='Small',MaxSize=2,Optional=true },
 	TankReefA = { RoomId = 'ReefWing', WaterType = 'Freshwater', SizeClass = 'Medium', MaxSize = 3 },
 	TankReefB = { RoomId = 'ReefWing', WaterType = 'Freshwater', SizeClass = 'Medium', MaxSize = 3 },
 	TankRiverA = { RoomId = 'RiverGallery', WaterType = 'Freshwater', SizeClass = 'Large', MaxSize = 3 },
 	TankBrineA = { RoomId = 'BrineGallery', WaterType = 'Saltwater', SizeClass = 'Medium', MaxSize = 3 },
 	TankBrineB = { RoomId = 'BrineGallery', WaterType = 'Saltwater', SizeClass = 'Medium', MaxSize = 3 },
-	TankDeepA = { RoomId = 'DeepDome', WaterType = 'Freshwater', SizeClass = 'Deep', MaxSize = 3, DeepOnly = true },
+	TankDeepA = { RoomId = 'DeepDome', WaterType = 'Freshwater', SizeClass = 'Deep', MaxSize = 3, DeepOnly = true, SelectableWater=true },
 	TankApexA = { RoomId = 'ApexHall', WaterType = 'Freshwater', SizeClass = 'Apex', MaxSize = 4, ApexOnly = true },
 }
+C.OptionalTanks={TankStarterC={RoomId='StarterHall',Cost=350,Level=1}}
+C.DailyRewards={25,40,60,75,100,125,150}
 C.Decorations = {
 	RiverPlant = { Name = 'River plant', Price = 80, Theme = 'Freshwater' },
 	ReefCoral = { Name = 'Coral sculpture', Price = 120, Theme = 'Saltwater' },
@@ -60,10 +65,10 @@ C.SupplyContract = {Id='StockAquarium',Name='Deliver 3 newly secured specimens',
 C.VisitorMilestones = {{10,25},{50,40},{100,60},{250,100},{500,125},{1000,150}}
 
 C.Frames = {
-	['GUPPY-01'] = { Tier = 1, Pods = 3, LargePods = 0, Waters = { Freshwater = true }, Price = 0 },
-	['MANTA-02'] = { Tier = 2, Pods = 2, LargePods = 0, Waters = { Saltwater = true }, Price = 900 },
-	['TORTOISE-03'] = { Tier = 3, Pods = 7, LargePods = 0, Waters = { Freshwater = true, Brackish = true }, Price = 2000, School = true },
-	['KRAKEN-04'] = { Tier = 4, Pods = 2, LargePods = 1, Waters = { Freshwater = true, Saltwater = true }, Pressure = true, Price = 4500 },
+	['GUPPY-01'] = { Tier = 1, Pods = 3, LargePods = 0, PodMassGrams=18000, PodRackMassGrams=6000, LargePodMassGrams=0, Waters = { Freshwater = true }, Price = 0 },
+	['MANTA-02'] = { Tier = 2, Pods = 2, LargePods = 0, PodMassGrams=10000, PodRackMassGrams=5000, LargePodMassGrams=0, Waters = { Saltwater = true }, Price = 900 },
+	['TORTOISE-03'] = { Tier = 3, Pods = 7, LargePods = 0, PodMassGrams=36000, PodRackMassGrams=5500, LargePodMassGrams=0, Waters = { Freshwater = true, Brackish = true }, Price = 2000, School = true },
+	['KRAKEN-04'] = { Tier = 4, Pods = 2, LargePods = 1, PodMassGrams=14000, PodRackMassGrams=7000, LargePodMassGrams=320000, Waters = { Freshwater = true, Saltwater = true }, Pressure = true, Price = 4500 },
 }
 -- Frame/utility/decor prices and size multipliers not specified in GDD are
 -- clearly provisional tuning, not final economy. Rank/level thresholds exact.
@@ -79,6 +84,84 @@ C.Utility = {
 	PressureSeal = { GradePrices = {500,1000,1800}, Pressure = true, Name='Deep Pressure Seal' },
  HullReinforcement = { GradePrices = {500,1000,1800}, FrameId='KRAKEN-04', Name='Hull Reinforcement' },
 }
+-- Noncombat progression modifiers; GDD leaves exact magnitudes for tuning.
+-- One explicit primary benefit/tradeoff per utility, no change to Energy.
+local drive={1,1.08,1.14,1.20};local turns={1,.96,.93,.90}
+local shield={0,8,14,20};local hull={0,10,18,26};local sonar={0,10,18,26};local pressure={0,.15,.25,.35}
+-- Fictional game mass, deterministic integer grams, not real-world animal masses.
+-- SchoolSizes is canonical Small/Standard/Large integer histogram (e.g. 1/2/0).
+local massScales={Small=75,Standard=100,Large=130}
+local sizeNames={'Small','Standard','Large'}
+function C.SchoolHistogram(sizeClass,count,schoolSizes)
+ if not C.SizeOrder[sizeClass] or type(count)~='number' or count~=math.floor(count) or count<1 or count>7 then return nil end
+ local counts={0,0,0}
+ if schoolSizes==nil then counts[C.SizeOrder[sizeClass]]=count;return counts end
+ if type(schoolSizes)~='string' or #schoolSizes~=5 then return nil end
+ local a,b,c=string.match(schoolSizes,'^([0-7])/([0-7])/([0-7])$')
+ if not a then return nil end
+ counts={tonumber(a),tonumber(b),tonumber(c)}
+ if counts[1]+counts[2]+counts[3]~=count or counts[C.SizeOrder[sizeClass]]<1 then return nil end
+ return counts
+end
+function C.SpecimenMassGrams(speciesId,sizeClass,count,schoolSizes)
+ local species=C.Species[speciesId];local hist=C.SchoolHistogram(sizeClass,count or 1,schoolSizes)
+ if not species or not hist or (species.Apex and (count or 1)~=1) then return nil end
+ local mass=0;for i,size in ipairs(sizeNames)do mass+=hist[i]*math.floor(species.MassGrams*massScales[size]/100+.5)end
+ return mass
+end
+function C.SchoolBestSize(sizeClass,count,schoolSizes)
+ local hist=C.SchoolHistogram(sizeClass,count,schoolSizes);if not hist then return nil end
+ for i=3,1,-1 do if hist[i]>0 then return sizeNames[i]end end;return nil
+end
+function C.SchoolSaleCoins(speciesId,sizeClass,count,schoolSizes)
+ local species=C.Species[speciesId];local hist=C.SchoolHistogram(sizeClass,count,schoolSizes)
+ if not species or species.Apex or not hist or species.Coins<=0 then return nil end
+ local total=0;for i,size in ipairs(sizeNames)do total+=hist[i]*math.floor(species.Coins*C.SizeValue[size]+.5)end;return total
+end
+function C.GetPodMassCapacity(frameId,owned)
+ local f=C.Frames[frameId];if not f or not owned then return 0,0 end
+ local grade=math.clamp(math.floor((owned.Modules and owned.Modules.PodRack)or 0),0,3)
+ return f.PodMassGrams+grade*f.PodRackMassGrams,f.LargePodMassGrams
+end
+function C.GetUtilityModifiers(frameId,owned)
+ if not C.Frames[frameId] or type(owned)~='table' or type(owned.Modules)~='table' then return nil end
+ local function grade(id)return math.clamp(math.floor(owned.Modules[id] or 0),0,3)end
+ local pod=grade('PodRack');local rank=math.clamp(owned.Rank or 1,1,3);local level=math.clamp(owned.Level or 1,1,5)
+ local kraken=frameId=='KRAKEN-04'
+ return {AccelerationScale=drive[grade('DriveFin')+1],TurnScale=turns[pod+1],ShieldBonus=shield[grade('ShieldCapacitor')+1],HullBonus=if kraken then hull[grade('HullReinforcement')+1] else 0,SonarRange=90+sonar[grade('SonarLens')+1],OrdinaryPodBonus=pod,PressureResistance=if kraken then pressure[grade('PressureSeal')+1] else 0,RoleScale=1+.015*((rank-1)*4+level-1)+.04*(rank-1)}
+end
+C.Utility.DriveFin.Name='Drive Fin · acceleration'
+C.Utility.ShieldCapacitor.Name='Shield Capacitor · maximum shield'
+C.Utility.SonarLens.Name='Sonar Lens · scan range'
+C.Utility.PodRack.Name='Pod Rack · capacity / turning tradeoff'
+C.PreferenceSpec={
+ CameraSensitivity={Default=1,Min=.25,Max=2},GamepadPreset={Default='Standard',Allowed={Standard=true,Southpaw=true}},RollFollow={Default=false},ReducedMotion={Default=false},ReducedShake={Default=false},AimAssist={Default=true},HighContrast={Default=false},HudScale={Default=1,Min=1,Max=1.15},AutoStabilise={Default=true},MusicVolume={Default=.7,Min=0,Max=1},SfxVolume={Default=.8,Min=0,Max=1},AmbienceVolume={Default=.7,Min=0,Max=1},Subtitles={Default=true},
+}
+function C.ValidPreference(key, value)
+ local d=C.PreferenceSpec[key];if not d then return false end
+ if type(d.Default)=='boolean'then return type(value)=='boolean'end
+ if type(d.Default)=='string'then return type(value)=='string' and d.Allowed[value]==true end
+ return type(value)=='number' and value==value and value>=d.Min and value<=d.Max
+end
+function C.NewPreferences(legacy)
+ local out={};for key,d in pairs(C.PreferenceSpec)do out[key]=d.Default end
+ if type(legacy)=='table'then
+  for _,key in ipairs({'MusicVolume','SfxVolume','AmbienceVolume','ReducedMotion','Subtitles'})do if C.ValidPreference(key,legacy[key])then out[key]=legacy[key]end end
+  if type(legacy.CameraSensitivity)=='number'and legacy.CameraSensitivity>=0 and legacy.CameraSensitivity<=1 then out.CameraSensitivity=math.clamp(legacy.CameraSensitivity*2,.25,2)end
+ end
+ return out
+end
+-- Shared symbolic PC action map; touch/gamepad defaults use the same game
+-- actions through their existing controller. No client authority added.
+C.BindingDefaults={Forward='W',Reverse='S',StrafeLeft='A',StrafeRight='D',Rise='Space',Dive='LeftControl',RollLeft='Q',RollRight='E',ReLevel='X',SearchLight='L',CaptureToggle='LeftShift',Sonar='R',Ability='F',Menu='M'}
+C.AllowedBindingKeys={Space=true,LeftControl=true,RightControl=true,LeftShift=true,RightShift=true,Up=true,Down=true,Left=true,Right=true}
+for i=65,90 do C.AllowedBindingKeys[string.char(i)]=true end
+function C.NewBindings()local b={};for action,key in pairs(C.BindingDefaults)do b[action]=key end;return b end
+function C.ValidBindings(bindings)
+ if type(bindings)~='table'then return false end
+ local seen={};for action in pairs(C.BindingDefaults)do local key=bindings[action];if type(key)~='string'or not C.AllowedBindingKeys[key]or seen[key]then return false end;seen[key]=true end
+ for action in pairs(bindings)do if not C.BindingDefaults[action]then return false end end;return true
+end
 C.EventIds = { Stormfront=true, Whirlpool=true, SiltBloom=true }
 C.SurveyIds = { SaltwaterSurvey = true, DeepGrottoSurvey = true }
 C.Daily = {
@@ -106,6 +189,11 @@ C.Achievements = {
 	{ Id='CollectorRun', Name="Collector's Run", Counter='SchoolCaptures', Goal=1, Coins=100 },
 	{ Id='DeepSignal', Name='Deep Signal', Counter='DeepGrottoSurvey', Goal=1, Coins=100 },
 	{ Id='MiremawContract', Name='The Miremaw Contract', Counter='Miremaw', Goal=1, Coins=150 },
+ { Id='CollectTickets',Name='Collect aquarium earnings',Counter='Collections',Goal=1,XP=25 },
+ { Id='EnrichExhibit',Name='Use an enrichment treat',Counter='TreatsUsed',Goal=1,XP=25 },
+ { Id='OpenReefWing',Name='Open Reef Wing',Counter='OpenReef',Goal=1,Coins=25 },
+ { Id='OpenBrineGallery',Name='Open Brine Gallery',Counter='OpenBrine',Goal=1,Coins=50 },
+ { Id='FeatureRare',Name='Feature a rare specimen',Counter='FeaturedRare',Goal=1,XP=50 },
 }
 function C.GetLevel(xp: number): number
 	local level=1
@@ -117,12 +205,14 @@ function C.SpecimenSize(speciesId: string, sizeClass: string): number?
 	if s.Apex then return 4 end
 	return math.clamp(s.BodySize+(if sizeClass=='Large' then 1 elseif sizeClass=='Small' then -1 else 0),1,3)
 end
-function C.Compatible(speciesId: string, sizeClass: string, tankId: string): (boolean,string?)
+function C.Compatible(speciesId: string,sizeClass: string,tankId: string,actualWater: string?): (boolean,string?)
 	local s,t=C.Species[speciesId],C.Tanks[tankId]
 	if not s or not t or not C.SizeOrder[sizeClass] then return false,'UnknownSpecimenOrTank' end
 	if s.Apex~=true and t.ApexOnly then return false,'ApexOnly' end
 	if s.Apex and not t.ApexOnly then return false,'ApexTankRequired' end
-	if t.WaterType~=s.Water then return false,'IncompatibleWater' end
+	local water=t.WaterType
+ if t.SelectableWater and actualWater~=nil then if actualWater~='Freshwater' and actualWater~='Saltwater'then return false,'InvalidWaterChoice'end;water=actualWater end
+ if water~=s.Water then return false,'IncompatibleWater' end
 	if t.DeepOnly and not s.Deep then return false,'DeepSpeciesRequired' end
 	if (C.SpecimenSize(speciesId,sizeClass) or 999)>t.MaxSize then return false,'LargerTankRequired' end
 	return true,nil

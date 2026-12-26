@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "itemId": "TetherHarpoon",
+  "triangles": 2332,
+  "meshes": 12,
+  "maxSingleMeshTriangles": 320,
+  "actualImportedEffectOriginErrorStuds": 0.0,
+  "verifiedCosmeticMotionSpanStuds": {
+    "VisualPulsePivot": 0.11999999896933634
+  },
+  "note": "Actual clean Blender import and scene animation; Studio import remains unverified."
+}

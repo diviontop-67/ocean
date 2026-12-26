@@ -34,24 +34,25 @@ WorldConfig.PlotCenters={}
 WorldConfig.RoomOrder={"StarterHall","ReefWing","RiverGallery","BrineGallery","DeepDome","ApexHall"}
 -- Room coordinates relative to plot floor; front faces local -Z. Rear gallery footprints remain reserved.
 WorldConfig.Rooms={
-	StarterHall={Center=v(0,0,-19),Size=v(30,8,28),Doors={Front=0,Left=0,Right=0,Back=0},Label="Starter Hall",Accent="Teal",Tanks={"TankStarterA","TankStarterB"}},
+	StarterHall={Center=v(0,0,-19),Size=v(30,8,28),Doors={Front=0,Left=0,Right=0,Back=0},Label="Starter Hall",Accent="Teal",Tanks={"TankStarterA","TankStarterB","TankStarterC"}},
 	ReefWing={Center=v(-24,0,-19),Size=v(18,8,28),Doors={Right=0,Back=0},Label="Reef Wing",Accent="Mint",Tanks={"TankReefA","TankReefB"}},
 	BrineGallery={Center=v(24,0,-19),Size=v(18,8,28),Doors={Left=0,Back=0},Label="Brine Gallery",Accent="Blue",Tanks={"TankBrineA","TankBrineB"}},
-	RiverGallery={Center=v(-22.5,0,15),Size=v(21,8,40),Doors={Front=-1.5},Label="River Gallery",Accent="Moss",Tanks={"TankRiverA"},PreviewOnly=true},
-	DeepDome={Center=v(22.5,0,15),Size=v(21,8,40),Doors={Front=1.5},Label="Deep Dome",Accent="Violet",Tanks={"TankDeepA"},PreviewOnly=true},
+	RiverGallery={Center=v(-22.5,0,15),Size=v(21,8,40),Doors={Front=-1.5},Label="River Gallery",Accent="Moss",Tanks={"TankRiverA"}},
+	DeepDome={Center=v(22.5,0,15),Size=v(21,8,40),Doors={Front=1.5},Label="Deep Dome",Accent="Violet",Tanks={"TankDeepA"}},
 	ApexHall={Center=v(0,0,15),Size=v(24,12,40),Doors={Front=0},Label="Apex Hall",Accent="Coral",Tanks={"TankApexA"}},
 }
 -- Room-local transform for each exhibit. Tank front faces into the viewing aisle rather than a wall.
 WorldConfig.Tanks={
 	TankStarterA={RoomId="StarterHall",Template="AquariumTank_SmallFresh",Position=v(-8.8,.12,6.2),Yaw=-90,Size=v(8.1,5.7,5.0),WaterType="Freshwater",SizeClass="Small",Capacity=1},
 	TankStarterB={RoomId="StarterHall",Template="AquariumTank_SmallFresh",Position=v(8.8,.12,6.2),Yaw=90,Size=v(8.1,5.7,5.0),WaterType="Freshwater",SizeClass="Small",Capacity=1},
-	TankReefA={RoomId="ReefWing",Template="AquariumTank_MediumFresh",Position=v(0,.12,7.5),Yaw=-90,Size=v(10.5,6.8,6),WaterType="Freshwater",SizeClass="Medium",Capacity=1},
-	TankReefB={RoomId="ReefWing",Template="AquariumTank_MediumFresh",Position=v(0,.12,-7.5),Yaw=-90,Size=v(10.5,6.8,6),WaterType="Freshwater",SizeClass="Medium",Capacity=1},
-	TankBrineA={RoomId="BrineGallery",Template="AquariumTank_SaltReef",Position=v(0,.12,7.5),Yaw=90,Size=v(10.5,6.8,6),WaterType="Saltwater",SizeClass="Medium",Capacity=1},
-	TankBrineB={RoomId="BrineGallery",Template="AquariumTank_SaltReef",Position=v(0,.12,-7.5),Yaw=90,Size=v(10.5,6.8,6),WaterType="Saltwater",SizeClass="Medium",Capacity=1},
+	TankStarterC={RoomId="StarterHall",Template="AquariumTank_SmallFresh",Position=v(-8.8,.12,-6.6),Yaw=-90,Size=v(8.1,5.7,5.0),WaterType="Freshwater",SizeClass="Small",Capacity=1,Optional=true},
+	TankReefA={RoomId="ReefWing",Template="AquariumTank_MediumFresh",Position=v(0,.12,7.5),Yaw=0,Size=v(10.5,6.8,6),WaterType="Freshwater",SizeClass="Medium",Capacity=1},
+	TankReefB={RoomId="ReefWing",Template="AquariumTank_MediumFresh",Position=v(0,.12,-7.5),Yaw=180,Size=v(10.5,6.8,6),WaterType="Freshwater",SizeClass="Medium",Capacity=1},
+	TankBrineA={RoomId="BrineGallery",Template="AquariumTank_SaltReef",Position=v(0,.12,7.5),Yaw=0,Size=v(10.5,6.8,6),WaterType="Saltwater",SizeClass="Medium",Capacity=1},
+	TankBrineB={RoomId="BrineGallery",Template="AquariumTank_SaltReef",Position=v(0,.12,-7.5),Yaw=180,Size=v(10.5,6.8,6),WaterType="Saltwater",SizeClass="Medium",Capacity=1},
 	TankRiverA={RoomId="RiverGallery",Template="AquariumTank_RiverLong",Position=v(0,.12,3.2),Yaw=0,Size=v(13.8,7.4,8.5),WaterType="Freshwater",SizeClass="Large",Capacity=1},
-	TankDeepA={RoomId="DeepDome",Template="AquariumTank_DeepDome",Position=v(0,.12,3.2),Yaw=0,Size=v(14.2,8.9,9.0),WaterType="Freshwater",SizeClass="Large",Capacity=1},
-	TankApexA={RoomId="ApexHall",Template="AquariumTank_Apex",Position=v(0,.12,3.2),Yaw=0,Size=v(19.8,11.2,28.2),WaterType="Boss",SizeClass="Apex",Capacity=1,
+	TankDeepA={RoomId="DeepDome",Template="AquariumTank_DeepDome",Position=v(0,.12,3.2),Yaw=0,Size=v(14.2,8.9,9.0),WaterType="Freshwater",SizeClass="Deep",Capacity=1,DeepOnly=true,SelectableWater=true},
+	TankApexA={RoomId="ApexHall",Template="AquariumTank_Apex",Position=v(0,.12,3.2),Yaw=0,Size=v(19.8,11.2,28.2),WaterType="Freshwater",SizeClass="Apex",Capacity=1,ApexOnly=true,
 		-- Exhibit scale is intentionally smaller than open-water encounter scale.
 		-- Large body traces a continuous gentle coil; runtime must fit real model bounds.
 		ExhibitMaxBodyLength=27, ExhibitMaxBodyWidth=5.5, ExhibitMaxBodyHeight=5.8,
@@ -118,6 +119,50 @@ WorldConfig.HabitatSites={
 	{Id="ReefClusterB",ZoneId="SaltglassReach",Template="Habitat_ReefHead_A",Position=v(356,-48,-284),Yaw=65,Scale=1.8,AvoidRadius=12},
 	{Id="ReefKelp",ZoneId="SaltglassReach",Template="Habitat_SeaKelp_A",Position=v(234,-48,-320),Yaw=20,Scale=1.3,AvoidRadius=7},
 	{Id="ResearchMarker",ZoneId="SaltglassReach",Template="Habitat_ResearchMarker_A",Position=v(325,-48,-207),Yaw=30,Scale=1.0,AvoidRadius=7},
+	{Id="SunlitShelf_ShelfGarden_A_01",ZoneId="SunlitShelf",Template="Habitat_ShelfGarden_A",Position=v(177,-27,74),Yaw=8,Scale=1.0,AvoidRadius=5.10,VisualHeight=4.00,Decorative=true},
+	{Id="SunlitShelf_ShelfGarden_A_02",ZoneId="SunlitShelf",Template="Habitat_ShelfGarden_A",Position=v(192,-27,145),Yaw=21,Scale=1.15,AvoidRadius=5.86,VisualHeight=4.60,Decorative=true},
+	{Id="SunlitShelf_ShelfGarden_A_03",ZoneId="SunlitShelf",Template="Habitat_ShelfGarden_A",Position=v(223,-27,43),Yaw=45,Scale=0.82,AvoidRadius=4.18,VisualHeight=3.28,Decorative=true},
+	{Id="SunlitShelf_ShelfGarden_A_04",ZoneId="SunlitShelf",Template="Habitat_ShelfGarden_A",Position=v(264,-27,137),Yaw=66,Scale=1.25,AvoidRadius=6.38,VisualHeight=5.00,Decorative=true},
+	{Id="SunlitShelf_ShelfGarden_A_05",ZoneId="SunlitShelf",Template="Habitat_ShelfGarden_A",Position=v(297,-27,151),Yaw=12,Scale=0.95,AvoidRadius=4.84,VisualHeight=3.80,Decorative=true},
+	{Id="SunlitShelf_ShelfGarden_A_06",ZoneId="SunlitShelf",Template="Habitat_ShelfGarden_A",Position=v(311,-27,62),Yaw=80,Scale=0.9,AvoidRadius=4.59,VisualHeight=3.60,Decorative=true},
+	{Id="SunlitShelf_ShelfGarden_A_07",ZoneId="SunlitShelf",Template="Habitat_ShelfGarden_A",Position=v(244,-27,58),Yaw=122,Scale=0.83,AvoidRadius=4.23,VisualHeight=3.32,Decorative=true},
+	{Id="SunlitShelf_ShelfGarden_B_01",ZoneId="SunlitShelf",Template="Habitat_ShelfGarden_B",Position=v(181,-27,147),Yaw=90,Scale=1.1,AvoidRadius=5.61,VisualHeight=4.40,Decorative=true},
+	{Id="SunlitShelf_ShelfGarden_B_02",ZoneId="SunlitShelf",Template="Habitat_ShelfGarden_B",Position=v(282,-27,119),Yaw=33,Scale=1.0,AvoidRadius=5.10,VisualHeight=4.00,Decorative=true},
+	{Id="SunlitShelf_ShelfGarden_B_03",ZoneId="SunlitShelf",Template="Habitat_ShelfGarden_B",Position=v(306,-27,96),Yaw=45,Scale=0.9,AvoidRadius=4.59,VisualHeight=3.60,Decorative=true},
+	{Id="SunlitShelf_ShelfGarden_B_04",ZoneId="SunlitShelf",Template="Habitat_ShelfGarden_B",Position=v(237,-27,153),Yaw=8,Scale=0.88,AvoidRadius=4.49,VisualHeight=3.52,Decorative=true},
+	{Id="Rootmaze_RootBed_A_01",ZoneId="Rootmaze",Template="Habitat_RootBed_A",Position=v(378,-55,70),Yaw=12,Scale=1.05,AvoidRadius=5.46,VisualHeight=3.99,Decorative=true},
+	{Id="Rootmaze_RootBed_A_02",ZoneId="Rootmaze",Template="Habitat_RootBed_A",Position=v(406,-55,66),Yaw=40,Scale=1.2,AvoidRadius=6.24,VisualHeight=4.56,Decorative=true},
+	{Id="Rootmaze_RootBed_A_03",ZoneId="Rootmaze",Template="Habitat_RootBed_A",Position=v(433,-55,85),Yaw=52,Scale=1.0,AvoidRadius=5.20,VisualHeight=3.80,Decorative=true},
+	{Id="Rootmaze_RootBed_A_04",ZoneId="Rootmaze",Template="Habitat_RootBed_A",Position=v(413,-55,155),Yaw=85,Scale=1.1,AvoidRadius=5.72,VisualHeight=4.18,Decorative=true},
+	{Id="Rootmaze_RootBed_A_05",ZoneId="Rootmaze",Template="Habitat_RootBed_A",Position=v(451,-55,193),Yaw=6,Scale=1.15,AvoidRadius=5.98,VisualHeight=4.37,Decorative=true},
+	{Id="Rootmaze_RootBed_A_06",ZoneId="Rootmaze",Template="Habitat_RootBed_A",Position=v(489,-55,111),Yaw=120,Scale=1.3,AvoidRadius=6.76,VisualHeight=4.94,Decorative=true},
+	{Id="Rootmaze_RootBed_A_07",ZoneId="Rootmaze",Template="Habitat_RootBed_A",Position=v(500,-55,178),Yaw=55,Scale=1.1,AvoidRadius=5.72,VisualHeight=4.18,Decorative=true},
+	{Id="Rootmaze_RootBed_A_08",ZoneId="Rootmaze",Template="Habitat_RootBed_A",Position=v(370,-55,185),Yaw=130,Scale=0.9,AvoidRadius=4.68,VisualHeight=3.42,Decorative=true},
+	{Id="Rootmaze_RootOverhang_A_01",ZoneId="Rootmaze",Template="Habitat_RootOverhang_A",Position=v(382,-55,72),Yaw=28,Scale=0.9,AvoidRadius=9.45,VisualHeight=7.65,Decorative=false},
+	{Id="Rootmaze_RootOverhang_A_02",ZoneId="Rootmaze",Template="Habitat_RootOverhang_A",Position=v(481,-55,196),Yaw=100,Scale=0.89,AvoidRadius=9.35,VisualHeight=7.57,Decorative=false},
+	{Id="DeepGrotto_GrottoGarden_A_01",ZoneId="DeepGrotto",Template="Habitat_GrottoGarden_A",Position=v(504,-125,188),Yaw=10,Scale=1.4,AvoidRadius=5.60,VisualHeight=5.46,Decorative=true},
+	{Id="DeepGrotto_GrottoGarden_A_02",ZoneId="DeepGrotto",Template="Habitat_GrottoGarden_A",Position=v(531,-125,189),Yaw=54,Scale=1.5,AvoidRadius=6.00,VisualHeight=5.85,Decorative=true},
+	{Id="DeepGrotto_GrottoGarden_A_03",ZoneId="DeepGrotto",Template="Habitat_GrottoGarden_A",Position=v(627,-125,185),Yaw=120,Scale=1.7,AvoidRadius=6.80,VisualHeight=6.63,Decorative=true},
+	{Id="DeepGrotto_GrottoGarden_A_04",ZoneId="DeepGrotto",Template="Habitat_GrottoGarden_A",Position=v(615,-125,302),Yaw=30,Scale=2.0,AvoidRadius=8.00,VisualHeight=7.80,Decorative=true},
+	{Id="DeepGrotto_GrottoGarden_A_05",ZoneId="DeepGrotto",Template="Habitat_GrottoGarden_A",Position=v(579,-125,305),Yaw=82,Scale=1.8,AvoidRadius=7.20,VisualHeight=7.02,Decorative=true},
+	{Id="DeepGrotto_GrottoGarden_A_06",ZoneId="DeepGrotto",Template="Habitat_GrottoGarden_A",Position=v(501,-125,293),Yaw=42,Scale=1.6,AvoidRadius=6.40,VisualHeight=6.24,Decorative=true},
+	{Id="DeepGrotto_GrottoGarden_A_07",ZoneId="DeepGrotto",Template="Habitat_GrottoGarden_A",Position=v(545,-125,309),Yaw=28,Scale=1.65,AvoidRadius=6.60,VisualHeight=6.43,Decorative=true},
+	{Id="DeepGrotto_GrottoGarden_A_08",ZoneId="DeepGrotto",Template="Habitat_GrottoGarden_A",Position=v(608,-125,253),Yaw=80,Scale=1.4,AvoidRadius=5.60,VisualHeight=5.46,Decorative=true},
+	{Id="DeepGrotto_GrottoGarden_A_09",ZoneId="DeepGrotto",Template="Habitat_GrottoGarden_A",Position=v(520,-125,242),Yaw=33,Scale=1.9,AvoidRadius=7.60,VisualHeight=7.41,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_A_01",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_A",Position=v(197,-48,-185),Yaw=35,Scale=1.25,AvoidRadius=6.50,VisualHeight=7.38,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_A_02",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_A",Position=v(218,-48,-278),Yaw=50,Scale=1.4,AvoidRadius=7.28,VisualHeight=8.26,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_A_03",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_A",Position=v(239,-48,-338),Yaw=60,Scale=1.2,AvoidRadius=6.24,VisualHeight=7.08,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_A_04",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_A",Position=v(274,-48,-331),Yaw=81,Scale=1.0,AvoidRadius=5.20,VisualHeight=5.90,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_A_05",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_A",Position=v(323,-48,-340),Yaw=112,Scale=1.4,AvoidRadius=7.28,VisualHeight=8.26,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_A_06",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_A",Position=v(381,-48,-287),Yaw=10,Scale=1.35,AvoidRadius=7.02,VisualHeight=7.97,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_A_07",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_A",Position=v(372,-48,-190),Yaw=45,Scale=1.15,AvoidRadius=5.98,VisualHeight=6.79,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_B_01",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_B",Position=v(197,-48,-236),Yaw=32,Scale=1.1,AvoidRadius=5.72,VisualHeight=6.49,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_B_02",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_B",Position=v(225,-48,-190),Yaw=58,Scale=1.1,AvoidRadius=5.72,VisualHeight=6.49,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_B_03",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_B",Position=v(260,-48,-304),Yaw=25,Scale=1.45,AvoidRadius=7.54,VisualHeight=8.55,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_B_04",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_B",Position=v(314,-48,-307),Yaw=80,Scale=1.13,AvoidRadius=5.88,VisualHeight=6.67,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_B_05",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_B",Position=v(361,-48,-251),Yaw=43,Scale=1.15,AvoidRadius=5.98,VisualHeight=6.79,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_B_06",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_B",Position=v(383,-48,-340),Yaw=100,Scale=1.1,AvoidRadius=5.72,VisualHeight=6.49,Decorative=true},
+	{Id="SaltglassReach_ReefGarden_B_07",ZoneId="SaltglassReach",Template="Habitat_ReefGarden_B",Position=v(304,-48,-183),Yaw=90,Scale=1.14,AvoidRadius=5.93,VisualHeight=6.73,Decorative=true},
 }
 
 local function site(id,zone,species,x,y,z,school)
@@ -219,7 +264,7 @@ local function hasCert(cert,water)
 	return false
 end
 function WorldConfig.CanOccupy(frame,position)
-	local x,y,z=xyz(position);if not x then return false,"InvalidPosition" end
+	local x,y,_z=xyz(position);if not x then return false,"InvalidPosition" end
 	local info=frameInfo(frame);if not info then return false,"InvalidFrame" end
 	local region=WorldConfig.RegionAt(position);if not region then return false,"OutsideRegion" end
 	if not hasCert(info.Certifications,region.WaterType) then return false,region.WaterType.."CertificationRequired" end
@@ -260,7 +305,7 @@ function WorldConfig.IsSpawnSiteSafe(siteRecord,extraRadius)
 	local region=WorldConfig.RegionAt(siteRecord.Position)
 	if not region or region.WaterType~=zone.WaterType then return false,"WaterTypeMismatch" end
 	for _,prop in ipairs(WorldConfig.HabitatSites) do
-		if prop.ZoneId==zone.Id then
+		if prop.ZoneId==zone.Id and not (prop.Decorative==true and prop.VisualHeight and y-radius>=prop.Position.Y+prop.VisualHeight) then
 			local dx,dz=x-prop.Position.X,z-prop.Position.Z
 			-- conservative horizontal exclusion only for currently authored large props
 			if dx*dx+dz*dz<(prop.AvoidRadius+radius)^2 then return false,"LandmarkClearance:"..prop.Id end

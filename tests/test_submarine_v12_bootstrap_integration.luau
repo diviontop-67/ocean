@@ -1,0 +1,564 @@
+-- Actual server boot Script, actual world Builder/Config, vehicle service,
+-- lease/profile/economy, capture/encounter, research/events and remote routing.
+-- Lune mocks network, scheduling, player avatars and spatial engine contact;
+-- no Studio, live DataStore, publication or imported art claim.
+local fs=require("@lune/fs")
+local luau=require("@lune/luau")
+local serde=require("@lune/serde")
+local rb=require("@lune/roblox")
+Vector3,CFrame,Instance=rb.Vector3,rb.CFrame,rb.Instance
+local Config=require("../src/submarine/SubmarineConfig")
+local Context=require("../src/submarine/SubmarineInteractionContext")
+local Motion=require("../src/submarine/SubmarineSessionService")
+local NativeAdapter=require("../src/submarine/SubmarineWorldAdapter")
+local Rig=require("../src/submarine/SubmarineVisualRig")
+local Cosmetic=require("../src/submarine/SubmarineCosmeticGear")
+local Store=require("../src/aquarium/ProfileStore")
+local Aquarium=require("../src/aquarium/AquariumService")
+local Migration=require("../src/aquarium/LegacyMigration")
+local Research=require("../src/aquarium/ResearchProgressionService")
+local Environment=require("../src/aquarium/EnvironmentalEventService")
+local Metrics=require("../src/aquarium/GameplayMetrics")
+local Encounter=require("../src/subcapture/CreatureEncounterService")
+local Capture=require("../src/subcapture/SubCaptureService")
+local CreatureCatalog=require("../src/subcapture/CreatureCatalog")
+local AqCatalog=require("../src/aquarium/AquariumCatalog")
+local CaptureRules=require("../src/subcapture/CaptureRules")
+local checks=0
+local function check(v,m)checks+=1;assert(v,m or tostring(checks))end
+local function signal()
+ local s={Handlers={}}
+ function s:Connect(f)table.insert(self.Handlers,f);return {Disconnect=function()end}end
+ function s:Fire(...)for _,fn in ipairs(self.Handlers)do fn(...)end end
+ return s
+end
+local function tree(class,name)
+ local o={ClassName=class,Name=name or class,Children={},Attrs={}}
+ local mt={__index=function(self,k)
+  if k=="Parent"then return rawget(self,"_parent")end
+  for _,n in ipairs(self.Children)do if n.Name==k then return n end end
+ end,__newindex=function(self,k,v)
+  if k~="Parent"then rawset(self,k,v);return end
+  local old=rawget(self,"_parent");if old then local i=table.find(old.Children,self);if i then table.remove(old.Children,i)end end
+  rawset(self,"_parent",v);if v then table.insert(v.Children,self)end
+ end}
+ setmetatable(o,mt)
+ function o:FindFirstChild(n,deep)
+  for _,x in ipairs(self.Children)do if x.Name==n then return x end;if deep then local d=x:FindFirstChild(n,true);if d then return d end end end
+ end
+ function o:WaitForChild(n)local x=self:FindFirstChild(n);assert(x,"Missing mocked deployed child "..n);return x end
+ function o:IsA(n)return self.ClassName==n end
+ function o:GetChildren()return table.clone(self.Children)end
+ function o:GetAttribute(n)return self.Attrs[n]end
+ function o:SetAttribute(n,v)self.Attrs[n]=v end
+ if class=="RemoteEvent"or class=="UnreliableRemoteEvent"then
+  o.OnServerEvent=signal();o.Messages={}
+  function o:FireClient(player,v)local list=self.Messages[player]or{};self.Messages[player]=list;table.insert(list,v)end
+ end
+ return o
+end
+local W=luau.load(fs.readFile("src/overhaul_world/WorldConfig.luau"),{environment={Vector3=Vector3}})()
+local Art=luau.load(fs.readFile("src/overhaul_world/WorldArtBounds.luau"),{environment={Vector3=Vector3}})()
+local registry=rb.Instance.new("Folder")
+local nativeWorldRoot=rb.Instance.new("Folder")
+local actualWorld
+local builder=luau.load(fs.readFile("src/overhaul_world/WorldBuilder.luau"),{environment={
+ script={Parent={WorldConfig="WorldConfig",WorldArtBounds="WorldArtBounds"}},
+ require=function(n)return if n=="WorldConfig"then W elseif n=="WorldArtBounds"then Art else error("unexpected module")end,
+ Vector3=Vector3,CFrame=CFrame,Color3=rb.Color3,UDim2=rb.UDim2,UDim=rb.UDim,Enum=rb.Enum,Instance=Instance,
+ game={GetService=function()return registry end},
+}})()
+local spatialAdapter
+local function fixture(qa,acceptedCount,withTemplates)
+ local t=1700700000;local nonce=0
+ local workspace=tree("Workspace");workspace:SetAttribute("TT_GameplayExperience","SubmarineV12")
+ workspace:SetAttribute("TT_SubmarineQA",qa==true);workspace:SetAttribute("VoyageRuntimeMode",if acceptedCount>0 then "Game"else "Menu")
+ function workspace:GetServerTimeNow()return t end
+ function workspace:Raycast()return nil end
+ function workspace:Blockcast()return nil end
+ function workspace:GetPartBoundsInBox()return {}end
+ local rs,sss=tree("ReplicatedStorage"),tree("ServerScriptService")
+ local run={Heartbeat=signal(),IsStudio=function()return qa==true end}
+ local players={Players={},PlayerRemoving=signal(),ClassName="Players"}
+ function players:GetPlayers()return table.clone(self.Players)end
+ for i=1,7 do
+  local p=tree("Player","Player"..i);p.UserId=-i;p.Parent=nil;rawset(p,"_parent",players)
+  -- Only QA accepts synthetic negative IDs; non-QA fixture uses positive.
+  if not qa then p.UserId=900+i end
+  p:SetAttribute("VoyageMode",if i<=acceptedCount then "Game"else "Menu")
+  p:SetAttribute("VoyageSessionId",if i<=acceptedCount then "AcceptedFixture"else nil)
+  local char={}
+  local hum={Health=100,SeatPart=nil}
+  local root={Position=Vector3.new(0,6.5,0),IsA=function(_,n)return n=="BasePart"end,IsDescendantOf=function(_,x)return x==char end}
+  root.AssemblyRootPart=root
+  function char:FindFirstChildOfClass(n)return if n=="Humanoid"then hum else nil end
+  function char:FindFirstChild(n)return if n=="HumanoidRootPart"then root else nil end
+  p.Character=char;p.CharacterAdded=signal();p.AvatarRoot=root
+  table.insert(players.Players,p)
+ end
+ local function folder(parent,n)local f=tree("Folder",n);f.Parent=parent;return f end
+ if withTemplates then local tt=folder(rs,"TempestTide");local v12=folder(tt,"V12");folder(v12,"Templates")end
+ local map={}
+ local function add(parent,group,items)
+  local f=folder(parent,group)
+  for n,v in pairs(items)do local m=tree("ModuleScript",n);m.Parent=f;map[m]=v end
+ end
+ local buildCalls,dataCalls=0,0
+ local damageHook
+ local backend, failAfter, outage = nil, {}, {}
+ local StoreFixture={StoreName=Store.StoreName,new=function(opts)
+  backend=opts.Backend;local update=backend.UpdateAsync
+  backend.UpdateAsync=function(self,key,fn)
+   if outage[key]then error("fixture persistence temporarily unavailable")end
+   local wroteCapture=false
+   local result=update(self,key,function(old)
+    local next=fn(old)
+    if failAfter[key]and old and next and old.Data and next.Data and next.Data.NextSpecimen>old.Data.NextSpecimen then wroteCapture=true end
+    return next
+   end)
+   if wroteCapture then failAfter[key]=nil;outage[key]=true;error("fixture capture committed but response lost")end
+   return result
+  end
+  return Store.new(opts)
+ end}
+ local Builder={Build=function(_,opts)
+  buildCalls+=1
+  actualWorld=builder.Build(nativeWorldRoot,{templates=registry,allowFallback=opts.allowFallback,catalog=AqCatalog})
+  check(actualWorld~=nil and #actualWorld.Plots:GetChildren()==6,"actual native six-plot world in boot")
+  -- Lune Instances do not derive Position from CFrame like Studio.
+  for _,node in ipairs(actualWorld:GetDescendants())do if node:IsA("BasePart")then
+   local ok=pcall(function()return node.Position end);if not ok then node.Position=node.CFrame.Position end
+  end end
+  return actualWorld
+ end,SetPlotState=function(world,dto)
+  local ok,why=builder.SetPlotState(world,dto)
+  if not ok then print("SetPlotState failed",dto.PlotId,dto.Generation,dto.Revision,why)end
+  for _,node in ipairs(world:GetDescendants())do if node:IsA("BasePart")then
+   local got=pcall(function()return node.Position end);if not got then node.Position=node.CFrame.Position end
+  end end
+  return ok,why
+ end}
+ local Adapter={new=function(opts)
+  local f=Instance.new("Folder");f.Name="QAActualSubRootModels";f.Parent=nativeWorldRoot
+  local a=setmetatable({World=opts.World,Workspace=workspace,WorldConfig=W,Raycast={},Overlap={},Stats={Sweeps=0,OverlapChecks=0,Blocked=0},Models={}},NativeAdapter)
+  spatialAdapter=a
+  function a:DockPose(_,plotId,frame)
+   local markers=if frame.Water.Saltwater and not frame.Water.Freshwater then actualWorld.SaltLaunches else actualWorld.Launches
+   return markers:FindFirstChild(plotId).CFrame
+  end
+  function a:CreateVehicle(uid,frame,pose,id,gen)
+   local model=Instance.new("Model");model.Name=id;model.Parent=f
+   local root=Instance.new("Part");root.Name="SubRoot";root.CFrame=pose;root.Anchored=true;root.Parent=model
+   model:SetAttribute("TT_V12OwnerUserId",uid);model:SetAttribute("TT_V12Generation",gen)
+   local handle={Root=root,Model=model};self.Models[uid]=handle;return handle
+  end
+  function a:CanBoard(uid)
+   local p=opts.PlayerForUid(uid);return p~=nil and (p.AvatarRoot.Position-actualWorld.BoardingPoint.Position).Magnitude<=18
+  end
+  function a:OnBoard(uid)local p=opts.PlayerForUid(uid);p.Boarded=true;return true end
+  function a:OnExit(uid)local p=opts.PlayerForUid(uid);if p then p.Boarded=false;p.AvatarRoot.Position=actualWorld.BoardingExit.Position end;return true end
+  function a:IsLiving(uid)return opts.PlayerForUid(uid)~=nil end
+  function a:PlaceAvatar(uid,plotId)local p=opts.PlayerForUid(uid);if not p then return false end;p.AvatarRoot.Position=actualWorld.PlotSpawns:FindFirstChild(plotId).Position;return true end
+  return a
+ end}
+ add(rs,"AquariumShared",{AquariumCatalog=AqCatalog})
+ add(rs,"SubmarineShared",{SubmarineConfig=Config,SubmarineInteractionContext=Context,SubmarineVisualRig=Rig})
+ add(rs,"OverhaulWorldShared",{WorldConfig=W,WorldBuilder=Builder})
+ add(sss,"OverhaulWorldServer",{VisitorAvatarFactory={Start=function()return nil end,Stop=function()end}})
+ add(sss,"SubmarineServer",{SubmarineSessionService=Motion,SubmarineWorldAdapter=Adapter,SubmarineCosmeticGear=Cosmetic})
+ add(sss,"AquariumServer",{ProfileStore=StoreFixture,AquariumService=Aquarium,LegacyMigration=Migration,ResearchProgressionService=Research,EnvironmentalEventService=Environment,GameplayMetrics=Metrics})
+ add(sss,"SubcaptureServer",{CreatureEncounterService={new=function(opts)damageHook=opts.Damage;return Encounter.new(opts)end},SubCaptureService=Capture})
+ add(rs,"SubcaptureShared",{SubCaptureClient={ValidateTemplates=function(folder)return false,CreatureCatalog.TemplateKeys()end}})
+ local services={Workspace=workspace,Players=players,ReplicatedStorage=rs,ServerScriptService=sss,RunService=run,
+  HttpService={GenerateGUID=function()nonce+=1;return "boot-fixture-"..nonce end,JSONEncode=function(_,v)return serde.encode("json",v)end},
+  DataStoreService={GetDataStore=function()dataCalls+=1;error("Never call live DataStore in this fixture")end},
+  TextService={},}
+ local g={JobId="test",GetService=function(_,n)return assert(services[n],"Unexpected "..n)end,BindToClose=function(_,fn)services.Close=fn end}
+ local waiting, managed={},{}
+ local function resumeThread(thread)
+  local ok,delay=coroutine.resume(thread);assert(ok,tostring(delay))
+  if coroutine.status(thread)~="dead"then table.insert(waiting,{Thread=thread,At=t+math.max(.01,tonumber(delay)or .01)})
+  else managed[thread]=nil end
+ end
+ local tasks={spawn=function(fn)local thread=coroutine.create(fn);managed[thread]=true;resumeThread(thread)end,
+  wait=function(delay)local thread=coroutine.running();if managed[thread]then return coroutine.yield(delay)end;error("FIXTURE_WAIT")end}
+ local function step(dt)
+  t+=dt;run.Heartbeat:Fire(dt)
+  local pending=waiting;waiting={}
+  for _,row in ipairs(pending)do if row.At<=t then resumeThread(row.Thread)else table.insert(waiting,row)end end
+ end
+ local chunk=luau.load(fs.readFile("src/submarine/SubmarineBootstrap.server.luau"),{environment={
+  game=g,require=function(token)return assert(map[token],"Missing deployed module "..tostring(token))end,
+  Instance={new=function(class)return tree(class)end},Vector3=Vector3,CFrame=CFrame,task=tasks,Enum=rb.Enum,
+  os={time=function()return math.floor(t)end,clock=os.clock},warn=function()end,
+ }})
+ local success,err=pcall(chunk)
+ return {Ok=success,Error=err,Workspace=workspace,RS=rs,Players=players,Run=run,Services=services,Builds=buildCalls,DataCalls=dataCalls,
+  Step=step,Now=function()return t end,Damage=function(...)return damageHook(...)end,
+  LoseCaptureResponse=function(uid)failAfter["User_"..uid]=true end,
+  SetOutage=function(uid,on)outage["User_"..uid]=if on then true else nil end,
+  IsOutage=function(uid)return outage["User_"..uid]==true end,
+  Durable=function(uid)return backend:GetAsync("User_"..uid)end}
+end
+-- Actual bootstrap must wait before building in unauthenticated menu, and
+-- production missing required template artifacts must abort pre-DataStore.
+local menu=fixture(false,0,false)
+check(not menu.Ok and tostring(menu.Error):find("FIXTURE_WAIT")and menu.Builds==0 and menu.DataCalls==0,"menu does not construct V12 world or acquire a profile")
+local missing=fixture(false,1,false)
+check(missing.Ok and missing.Builds==0 and missing.DataCalls==0 and missing.Workspace:GetAttribute("TT_SubmarineRuntimeReady")~=true and type(missing.Workspace:GetAttribute("TT_SubmarineRuntimeError"))=="string","production missing art fails closed before profile acquisition")
+local boot=fixture(true,6,false)
+check(boot.Ok,tostring(boot.Error));check(boot.Builds==1 and boot.DataCalls==0 and boot.Workspace:GetAttribute("TT_SubmarineRuntimeReady")==true,"explicit Studio-only isolated memory boot")
+local R=boot.RS.TempestTide.V12.Remotes
+check(R.SubInput:IsA("UnreliableRemoteEvent")and R.SubRelease:IsA("RemoteEvent"),"actual deployed separate input/release remotes")
+local function player(i)return boot.Players.Players[i]end
+local function latest(remote,p)local messages=remote.Messages[p]or{};return messages[#messages]end
+for i=1,6 do
+ local p=player(i);local s=latest(R.SubState,p);local profile=latest(R.AquariumOwnerState,p)
+ check(s and profile and s.OwnerUserId==1000000+i and s.Phase=="Docked","actual unique owner profile/vehicle targeted")
+ check(profile.PlotId==Config.PlotIds[i]and actualWorld.Plots:FindFirstChild(profile.PlotId):GetAttribute("OwnerUserId")==s.OwnerUserId,"actual durable plot DTO applied ("..profile.PlotId.."/"..tostring(actualWorld.Plots:FindFirstChild(profile.PlotId):GetAttribute("OwnerUserId")).."/"..tostring(s.OwnerUserId)..") to native authored fallback model")
+ check(s.HullMax==100 and s.ShieldMax==50 and s.SonarRange==90 and s.OrdinaryCapacity==3,"owned default tuning actual vehicle")
+ check(profile.Gear and profile.Gear.Loadouts["GUPPY-01"],"actual persisted starter gear")
+end
+check(latest(R.SubState,player(7))==nil and player(7):GetAttribute("TT_SubmarinePhase")==nil,"seventh player cannot obtain vehicle or own plot")
+local p=player(1);local q=player(2);local s=latest(R.SubState,p)
+local req=0
+local function action(a,value)
+ req+=1;local state=latest(R.SubState,p)
+ R.SubAction.OnServerEvent:Fire(p,{Generation=state.Generation,RequestId=req,Action=a,Value=value})
+ return latest(R.SubResult,p)
+end
+check(not action("Board").Ok,"actual server rejects boarding away from marker")
+-- Simulation of the user's normal walk to actual shared boarding marker.
+p.AvatarRoot.Position=actualWorld.BoardingPoint.Position
+boot.Step(.1)
+check(action("Board").Ok and p.Boarded==true,"actual remote enters own authoritative vehicle only")
+s=latest(R.SubState,p)
+local otherStart=latest(R.SubState,q).Position
+R.SubInput.OnServerEvent:Fire(q,{Generation=s.Generation,InputEpoch=s.InputEpoch,Sequence=1,Surge=1,OwnerUserId=s.OwnerUserId})
+R.SubAction.OnServerEvent:Fire(p,{Generation=s.Generation,RequestId=99,Action="CaptureMode",Value=true})
+check(latest(R.SubState,p).Phase=="Flight","raw capture client cannot force mode")
+for i=1,45 do
+ s=latest(R.SubState,p)
+ R.SubInput.OnServerEvent:Fire(p,{Generation=s.Generation,InputEpoch=s.InputEpoch,Sequence=i,Surge=.65})
+ boot.Step(.05)
+end
+check((latest(R.SubState,p).Position-s.DockPosition).Magnitude>10,"actual coupled flight remote moves own root")
+check((latest(R.SubState,q).Position-otherStart).Magnitude<.001,"other player's docked root unchanged")
+local final=latest(R.SubState,p)
+check(final.DriveActivity>.6 and final.DriveSurge>.6,"actual accepted translation lease drives visual telemetry")
+R.SubRelease.OnServerEvent:Fire(p,final.Generation,final.InputEpoch)
+boot.Step(.2);check(latest(R.SubState,p).DriveActivity==0,"release neutral telemetry through actual remote")
+local cap=latest(R.SubCaptureState,p)
+check(cap and cap.SessionId and cap.FrameId=="GUPPY-01","actual targeted creature/capture session connected")
+R.SubCaptureRequest.OnServerEvent:Fire(q,{SessionId=cap.SessionId,Sequence=1,Action="Sonar"})
+check(not latest(R.SubCaptureResult,q).Accepted,"other owner cannot reuse active capture session")
+R.SubCaptureRequest.OnServerEvent:Fire(p,{SessionId=cap.SessionId,Sequence=1,Action="Sonar"})
+check(latest(R.SubCaptureResult,p).Accepted,"accepted actual sonar request invokes trusted service")
+boot.Step(.5)
+check(latest(R.ResearchState,p)~=nil and latest(R.WorldEventState,q)~=nil,"canonical research/event streams from actual central tick")
+-- Repeated bounded manual-axis command packets are diagnostic input only;
+-- no pose writes or seeded fish/rewards.
+local testSequence,testEpoch=0,nil
+local function drive(axes,dt)
+ local state=latest(R.SubState,p)
+ if state.InputEpoch~=testEpoch then testEpoch=state.InputEpoch;testSequence=0 end
+ testSequence+=1
+ local packet={Generation=state.Generation,InputEpoch=state.InputEpoch,Sequence=testSequence}
+ for k,v in pairs(axes or {})do packet[k]=v end
+ R.SubInput.OnServerEvent:Fire(p,packet);boot.Step(dt or .10)
+end
+local function toward(goal,scale)
+ local state=latest(R.SubState,p);local localError=state.Pose:VectorToObjectSpace(goal-state.Position)
+ local localVelocity=state.Pose:VectorToObjectSpace(state.Velocity)
+ local correction=localError*.11-localVelocity*.035
+ local max=scale or 1
+ drive({Surge=math.clamp(-correction.Z,-max,max),Strafe=math.clamp(correction.X,-max,max),Heave=math.clamp(correction.Y,-max,max)},.10)
+end
+local targetId,target
+local function selected()
+ local view=latest(R.SubCaptureState,p)
+ for _,e in ipairs(view.Creatures or {})do if e.Id==targetId then return e end end
+end
+local function closestFish(state)
+ local view=latest(R.SubCaptureState,p);local best,bestDistance=nil,math.huge
+ for _,e in ipairs(view.Creatures or {})do
+  if e.SpeciesId=="PEBBLEFIN"and not e.Claimed then
+   local compatible=false
+   for tankId in pairs(latest(R.AquariumOwnerState,p).Aquarium.Tanks)do if AqCatalog.Compatible(e.SpeciesId,e.SizeClass,tankId)then compatible=true end end
+   local distance=(e.Position-state.Position).Magnitude
+   if compatible and distance<bestDistance then best,bestDistance=e,distance end
+  end
+ end
+ return best
+end
+local capSeq=1
+local function captureRequest(name,extra)
+ local view=latest(R.SubCaptureState,p);capSeq+=1
+ local q={SessionId=view.SessionId,Sequence=capSeq,Action=name}
+ for k,v in pairs(extra or {})do q[k]=v end
+ R.SubCaptureRequest.OnServerEvent:Fire(p,q);return latest(R.SubCaptureResult,p)
+end
+local readyFish=false
+for i=1,450 do
+ local state=latest(R.SubState,p)
+ target=targetId and selected()or closestFish(state)
+ if target then
+  targetId=target.Id
+  local localAim=state.Pose:PointToObjectSpace(target.Position)
+  if CaptureRules.ValidateAim("GUPPY-01",localAim)and state.Velocity.Magnitude<3 then readyFish=true;break end
+  toward(target.Position-state.Pose.LookVector*10.75+Vector3.new(0,1.25,0),.75)
+ else toward(W.GetZone("SunlitShelf").Center,.75)end
+end
+check(readyFish and targetId~=nil,"actual registry passive fish reached with only bounded flight controls")
+check(captureRequest("Enter",{TargetId=targetId}).Accepted,"actual server capture enter in range")
+boot.Step(.1)
+local secured=false
+local firstUid=latest(R.SubState,p).OwnerUserId
+boot.LoseCaptureResponse(firstUid)
+for attempt=1,5 do
+ local aimed=false
+ for i=1,100 do
+  local state=latest(R.SubState,p);local e=selected()
+  if e then
+   local localAim=state.Pose:PointToObjectSpace(e.Position)
+   if CaptureRules.ValidateAim("GUPPY-01",localAim)and state.Velocity.Magnitude<3 then
+    local ack=captureRequest("Aim",{Aim=localAim})
+    if ack.Accepted then
+     check(captureRequest("Grab",{Aim=localAim}).Accepted,"actual accepted precise capture attempt")
+     aimed=true;break
+    end
+   end
+   toward(e.Position-state.Pose.LookVector*10.75+Vector3.new(0,1.25,0),.30)
+  else drive({},.10)end
+ end
+ check(aimed,"actual precise aim and grab request")
+ for _=1,24 do drive({},.10)end
+ local owner=latest(R.AquariumOwnerState,p)
+ if boot.IsOutage(firstUid)then secured=true;break end
+end
+check(secured,"actual closure-time capture committed but reply deliberately lost")
+check(latest(R.AquariumOwnerState,p).PodCount==0,"unconfirmed local owner does not invent durable catch")
+local captured=boot.Durable(firstUid).Data
+local specimenId,specimen
+for id,v in pairs(captured.Specimens)do if v.Location=="Pod"then specimenId=id;specimen=v;break end end
+check(specimen and specimen.SpeciesId=="PEBBLEFIN","durable actual registry specimen in sealed pod")
+local arrived=false
+for i=1,600 do
+ local state=latest(R.SubState,p)
+ if state.CanDock then arrived=true;break end
+ toward(state.DockPosition,.70)
+end
+check(arrived,"actual own berth position + slow speed attained via continuous manual axes")
+check(action("Dock").Ok,"accepted real dock request")
+for i=1,100 do boot.Step(.10);if latest(R.SubState,p).Phase=="Docked"then break end end
+check(latest(R.SubState,p).Phase=="Docked"and latest(R.SubState,p).DockBusy,"real aligned ordinary dock awaits ambiguous retrieved receipt")
+check(boot.Durable(firstUid).Data.Specimens[specimenId].Location=="Pod","normal dock cannot finalize voyage while accepted immutable capture receipt pending")
+p.AvatarRoot.Position=actualWorld.BoardingPoint.Position
+check(not action("Board").Ok,"normal pending capture/dock blocks next Board")
+boot.SetOutage(firstUid,false)
+for i=1,100 do boot.Step(.10);if latest(R.SubState,p).Phase=="Docked"and not latest(R.SubState,p).DockBusy then break end end
+check(latest(R.SubState,p).Phase=="Docked"and not latest(R.SubState,p).DockBusy and latest(R.AquariumOwnerState,p).PodCount==0,"exact receipt reconciles then one normal durable unload")
+local owner=latest(R.AquariumOwnerState,p)
+check(owner.Specimens[specimenId].Location=="Stored","same durable specimen ID survives return")
+local plot=actualWorld.Plots:FindFirstChild(owner.PlotId)
+local tankId=nil;for id in pairs(owner.Aquarium.Tanks)do if AqCatalog.Compatible(specimen.SpeciesId,specimen.SizeClass,id)then tankId=id;break end end
+check(tankId~=nil,"actual compatible own tank available")
+local function ownerAction(name,payload)
+ local prof=latest(R.AquariumOwnerState,p);local seq=prof.NextSequence
+ R.AquariumAction.OnServerEvent:Fire(p,{Generation=prof.Generation,Sequence=seq,RequestId="boot-owner-"..seq,Action=name,Payload=payload or {}})
+ local ack=latest(R.AquariumOwnerResult,p);boot.Step(1)
+ return ack
+end
+check(not ownerAction("Exhibit",{SpecimenId=specimenId,TankId=tankId}).Ok,"cannot exhibit remotely from boarding point")
+p.AvatarRoot.Position=plot:FindFirstChild(tankId,true).Interact.Position
+check(ownerAction("Exhibit",{SpecimenId=specimenId,TankId=tankId}).Ok,"actual owner physical tank exhibit")
+check(plot:FindFirstChild(tankId,true):GetAttribute("SpecimenSpeciesId")=="PEBBLEFIN","actual durable specimen DTO updates actual tank model")
+for _=1,180 do boot.Step(1)end
+p.AvatarRoot.Position=plot.Markers.Register.Position
+local beforeCoins=latest(R.AquariumOwnerState,p).Coins
+check(ownerAction("CollectIncome").Ok,"actual own register collection")
+check(latest(R.AquariumOwnerState,p).Coins>beforeCoins,"actual forecast-driven earned coins")
+-- Claim only actual earned first-catch/exhibit/return achievements.
+for _,quest in ipairs(latest(R.AquariumOwnerState,p).Quests.Achievements)do
+	if not quest.Claimed and quest.Progress>=quest.Goal and quest.Coins>0 then
+		check(ownerAction("ClaimQuest",{Kind="Achievements",QuestId=quest.Id,PeriodKey=quest.PeriodKey}).Ok,"actual earned achievement claim "..quest.Id)
+	end
+end
+p.AvatarRoot.Position=plot.Markers.Entrance.Position -- Garage UI requires safe dock, not physical Forge.
+local upgraded=ownerAction("BuyModule",{FrameId="GUPPY-01",ModuleId="DriveFin"})
+check(upgraded.Ok,"actual earned-coins utility purchase through the own docked Garage UI "..tostring(upgraded.Reason))
+check(latest(R.AquariumOwnerState,p).OwnedFrames["GUPPY-01"].Modules.DriveFin==1,"actual persisted utility install")
+check(spatialAdapter.Models[latest(R.SubState,p).OwnerUserId].Model:GetAttribute("TT_V12UtilityDriveFin")==1,"actual durable upgrade reflected in authoritative model attr")
+p.AvatarRoot.Position=actualWorld.BoardingPoint.Position
+boot.Step(.10)
+check(action("Board").Ok and latest(R.SubState,p).Phase=="Flight","actual upgraded player starts second launch")
+print("Actual first loop: captured",specimen.SpeciesId,"-> returned/unloaded -> tank",tankId,"-> earned coins -> DriveFin -> second launch at",boot.Now())
+-- New explicit user hull-death cargo escrow: acquire another genuine
+-- specimen in a distinct expedition, crash through actual trusted NPC
+-- damage callback (never a client test remote), wait exact safe dock,
+-- reconnect with pending choice, then explicitly recover at quoted Coins.
+local bankedId=specimenId
+local banked=latest(R.AquariumOwnerState,p)
+local oldTrip=latest(R.SubState,p).ExpeditionId
+targetId=nil;capSeq=0;testEpoch=nil
+local function nextRealCatch()
+ targetId=nil;capSeq=0;testEpoch=nil
+ local found=false
+ for _=1,500 do
+  local state=latest(R.SubState,p);target=targetId and selected()or closestFish(state)
+  if target then
+   targetId=target.Id
+   local localAim=state.Pose:PointToObjectSpace(target.Position)
+   if CaptureRules.ValidateAim("GUPPY-01",localAim)and state.Velocity.Magnitude<3 then found=true;break end
+   toward(target.Position-state.Pose.LookVector*10.75+Vector3.new(0,1.25,0),.75)
+  else toward(W.GetZone("SunlitShelf").Center,.75)end
+ end
+ check(found,"next real registry fish reached")
+ check(captureRequest("Enter",{TargetId=targetId}).Accepted,"next exact voyage enter capture")
+ boot.Step(.1)
+ for _=1,100 do
+  local state=latest(R.SubState,p);local e=selected()
+  if e then
+   local aim=state.Pose:PointToObjectSpace(e.Position)
+   if CaptureRules.ValidateAim("GUPPY-01",aim)and state.Velocity.Magnitude<3 and captureRequest("Aim",{Aim=aim}).Accepted then
+    check(captureRequest("Grab",{Aim=aim}).Accepted,"next exact voluntary grab")
+    for _=1,30 do drive({},.10)end
+    if latest(R.AquariumOwnerState,p).PodCount>=1 then
+     for id,v in pairs(latest(R.AquariumOwnerState,p).Specimens)do if v.Location=="Pod"then return id,v end end
+    end
+   end
+   toward(e.Position-state.Pose.LookVector*10.75+Vector3.new(0,1.25,0),.30)
+  else drive({},.10)end
+ end
+ error("Next actual catch did not close in bounded test")
+end
+local crashSpec,crashFish=nextRealCatch()
+check(crashFish.ExpeditionId==oldTrip and crashSpec~=bankedId,"current voyage receipt tagged exact and prior banked independent")
+local current=latest(R.SubState,p)
+local coinBefore=latest(R.AquariumOwnerState,p).Coins
+boot.Damage(current.OwnerUserId,current.Generation,100,"Creature:TailSweep")
+boot.Damage(current.OwnerUserId,current.Generation,100,"Creature:MudBurst")
+local crashing=latest(R.SubState,p)
+check(crashing.Phase=="Crash"and crashing.Hull==0 and crashing.CrashEndsAt>boot.Now(),"actual accepted hull death initiates timed visibly sinking state")
+R.SubInput.OnServerEvent:Fire(p,{Generation=crashing.Generation,InputEpoch=crashing.InputEpoch,Sequence=100,Surge=1})
+for _=1,5 do boot.Step(.10)end
+local recovery=latest(R.AquariumOwnerState,p).CrashRecovery
+check(recovery and recovery.ExpeditionId==oldTrip and recovery.Count==crashFish.Count and recovery.Cost==math.max(1,math.ceil(coinBefore/10)),"same durable exact current-voyage escrow and 10% server quote")
+check(latest(R.SubState,p).Phase=="Crash"and latest(R.SubState,p).DriveActivity==0,"actual controls stay disabled while sink is visible")
+local beforeChoice=latest(R.AquariumOwnerState,p)
+check(beforeChoice.Coins==coinBefore and beforeChoice.Specimens[bankedId].Location=="Exhibited"and beforeChoice.Specimens[crashSpec].Location=="CrashEscrow","no automatic spend or earlier banked fish loss")
+-- A real owner action cannot debit/earn during the staged death or
+-- resolve before actual dock; quote remains the server's confirmed price.
+local daily=beforeChoice.DailyRewards
+local function crashOwnerAttempt(name,payload,id)
+ local prof=latest(R.AquariumOwnerState,p)
+ R.AquariumAction.OnServerEvent:Fire(p,{Generation=prof.Generation,Sequence=prof.NextSequence,RequestId=id,Action=name,Payload=payload})
+ return latest(R.AquariumOwnerResult,p)
+end
+if daily and daily.CanClaim then check(not crashOwnerAttempt("ClaimDailyReward",{DayKey=daily.DayKey,TrackIndex=daily.NextIndex},"death-daily").Ok,"postdeath daily/reward mutation cannot alter crash quote")end
+check(not crashOwnerAttempt("ResolveCrash",{EscrowId=recovery.EscrowId,Choice="Recover"},"death-early-recover").Ok,"cannot buy back mid-sink; actual dock required")
+check(latest(R.AquariumOwnerState,p).Coins==coinBefore,"postdeath blocked commands leave exact wallet unchanged")
+-- Disconnect DURING staged actual sink, before ordinary docking can occur.
+local previousP=p;local previousGen=latest(R.SubState,p).Generation
+boot.Players.PlayerRemoving:Fire(p);rawset(p,"_parent",nil)
+local newP=tree("Player","CrashRejoin");newP.UserId=previousP.UserId;rawset(newP,"_parent",boot.Players)
+newP.Character=previousP.Character;newP.AvatarRoot=previousP.AvatarRoot;newP.CharacterAdded=signal()
+boot.Players.Players[1]=newP;p=newP
+boot.Step(1.2)
+local restoredProfile=latest(R.AquariumOwnerState,p);local restoredState=latest(R.SubState,p)
+check(restoredState.Generation~=previousGen and restoredState.DockBusy and restoredState.CrashRecoveryId==recovery.EscrowId,"rejoin reconstructs exact pending recovery gate")
+check(restoredProfile.CrashRecovery.Cost==recovery.Cost and restoredProfile.Coins==coinBefore,"same persistent quote, no hidden recovery spend")
+p.AvatarRoot.Position=actualWorld.BoardingPoint.Position;boot.Step(.10)
+check(not action("Board").Ok,"unresolved crash recovery actually blocks next launch")
+check(ownerAction("ResolveCrash",{EscrowId=recovery.EscrowId,Choice="Recover"}).Ok,"explicit matching in-game recover decision succeeds")
+local recovered=latest(R.AquariumOwnerState,p)
+check(recovered.CrashRecovery==nil and recovered.Coins==coinBefore-recovery.Cost and recovered.Specimens[crashSpec].Location=="Stored"and recovered.Specimens[bankedId].Location=="Exhibited","exact purchased recovery restores cargo once, prior aquarium remains")
+check(not latest(R.SubState,p).DockBusy,"confirmed choice unlocks next expedition")
+p.AvatarRoot.Position=actualWorld.BoardingPoint.Position;boot.Step(.10)
+check(action("Board").Ok and latest(R.SubState,p).ExpeditionId~=oldTrip,"fresh new expedition after confirmed recovery, no stale session")
+print("Actual crash loop: exact escrow",recovery.Count,"fish, quote",recovery.Cost,"Coins, reconnect pending -> explicit Recover")
+-- A subsequent genuine voyage crash reaches complete timed sink/dock;
+-- Choose Leave, lose only its cargo, no debit and earlier two banked fish safe.
+local thirdId,thirdFish=nextRealCatch();local v=latest(R.SubState,p);local thirdTrip=v.ExpeditionId
+local leaveCoins=latest(R.AquariumOwnerState,p).Coins
+local crashToken=boot.Durable(v.OwnerUserId).SessionLock.Token
+local crashCarrier=spatialAdapter.Models[v.OwnerUserId].Model
+boot.SetOutage(v.OwnerUserId,true)
+boot.Damage(v.OwnerUserId,v.Generation,100,"Creature:TailSweep")
+boot.Damage(v.OwnerUserId,v.Generation,100,"Creature:MudBurst")
+for _=1,35 do boot.Step(.1)end
+check(latest(R.SubState,p).Phase=="Docked"and latest(R.SubState,p).DockBusy,"actual full staged crash waits unavailable durable escrow")
+check(latest(R.AquariumOwnerState,p).CrashRecovery==nil and boot.Durable(v.OwnerUserId).Data.Specimens[thirdId].Location=="Pod","no fake crash confirmation during unavailable persistence")
+boot.Step(126)
+check(crashCarrier.Parent==nil and boot.Durable(v.OwnerUserId).SessionLock.Token==crashToken,"expired known-death lease stops carrier but retains exact proof/token")
+boot.SetOutage(v.OwnerUserId,false)
+for _=1,16 do
+ boot.Step(1)
+ local state,doc=latest(R.SubState,p),latest(R.AquariumOwnerState,p)
+ if state.Generation~=v.Generation and state.CrashRecoveryPending and doc.CrashRecovery then break end
+end
+local loss=latest(R.AquariumOwnerState,p).CrashRecovery;local lossState=latest(R.SubState,p)
+check(loss and loss.ExpeditionId==thirdTrip and loss.Count==thirdFish.Count and lossState.Phase=="Docked"and lossState.DockBusy and lossState.Generation~=v.Generation,"same-token renewal restores actual exact death escrow before new carrier")
+check(boot.Durable(v.OwnerUserId).SessionLock.Token==crashToken,"crash outage renewal never reacquires another token or treats pods as voluntary return")
+check(ownerAction("ResolveCrash",{EscrowId=loss.EscrowId,Choice="Leave"}).Ok,"explicit leave decision")
+local left=latest(R.AquariumOwnerState,p)
+check(left.CrashRecovery==nil and left.Coins==leaveCoins and left.Specimens[thirdId]==nil and left.Specimens[bankedId].Location=="Exhibited"and left.Specimens[crashSpec].Location=="Stored","Leave removes only crashed current cargo, no debit or earlier loss")
+p.AvatarRoot.Position=actualWorld.BoardingPoint.Position;boot.Step(.10)
+check(action("Board").Ok,"resume next voyage after explicit Leave")
+-- Public rows contain only plot DTO (no coins, specimens ledger or loadout).
+local rows=latest(R.AquariumPlotsState,q);check(#rows==6 and rows[1].Coins==nil and rows[1].Specimens==nil and rows[1].Gear==nil,"no private profile in public plot replication")
+local gen=latest(R.AquariumOwnerState,q).Generation
+R.AquariumAction.OnServerEvent:Fire(q,{Generation=gen,Sequence=1,RequestId="ownership-spoof",Action="CollectIncome",Payload={PlotId="Plot01"}})
+check(latest(R.AquariumOwnerResult,q).Ok==false,"cross-plot owner action rejected")
+-- Simultaneous six-owner central remote flight, distinct current leases.
+for i=2,6 do
+	local other=player(i);other.AvatarRoot.Position=actualWorld.BoardingPoint.Position
+	boot.Step(.10)
+	local v=latest(R.SubState,other)
+	R.SubAction.OnServerEvent:Fire(other,{Generation=v.Generation,RequestId=1,Action="Board"})
+	check(latest(R.SubResult,other).Ok,"actual concurrent admitted owner board")
+end
+local seqs={}
+for _=1,24 do
+	for i=1,6 do
+		local other=player(i);local v=latest(R.SubState,other)
+		local n=seqs[i]or{Epoch=v.InputEpoch,N=0};if n.Epoch~=v.InputEpoch then n={Epoch=v.InputEpoch,N=0}end
+		n.N+=1;seqs[i]=n
+		R.SubInput.OnServerEvent:Fire(other,{Generation=v.Generation,InputEpoch=v.InputEpoch,Sequence=n.N,Surge=.35,Roll=(i%2==0 and .4 or -.4)})
+	end
+	boot.Step(.10)
+end
+for i=1,6 do local v=latest(R.SubState,player(i));check(v.Phase=="Flight"and v.DriveActivity>.3,"six actual independent concurrent accepted flight inputs")end
+-- No owner may leave a live vehicle or plot when actual departure occurs.
+-- Remove waiting seventh before freeing slot, then test same account
+-- returning in a fresh Player connection and old input generation.
+local waiting=player(7);boot.Players.PlayerRemoving:Fire(waiting);rawset(waiting,"_parent",nil);table.remove(boot.Players.Players,7)
+local priorQ=latest(R.SubState,q)
+boot.Players.PlayerRemoving:Fire(q);rawset(q,"_parent",nil);table.remove(boot.Players.Players,2)
+check(actualWorld.Plots.Plot02:GetAttribute("OwnerUserId")==0,"actual live native plot clears on leave")
+local remaining=latest(R.AquariumPlotsState,p);check(remaining[2].Occupied==false,"actual public release snapshot")
+local rejoin=tree("Player","Rejoined");rejoin.UserId=q.UserId;rawset(rejoin,"_parent",boot.Players)
+rejoin.Character=q.Character;rejoin.AvatarRoot=q.AvatarRoot;rejoin.CharacterAdded=signal()
+table.insert(boot.Players.Players,rejoin);boot.Step(1.2)
+local returned=latest(R.SubState,rejoin);check(returned and returned.Generation~=priorQ.Generation and returned.Phase=="Docked","same account reconnect safe fresh vehicle generation")
+local returnedProfile=latest(R.AquariumOwnerState,rejoin);check(returnedProfile and returnedProfile.OwnerUserId==priorQ.OwnerUserId,"actual durable profile survives depart/rejoin")
+R.SubInput.OnServerEvent:Fire(rejoin,{Generation=priorQ.Generation,InputEpoch=priorQ.InputEpoch,Sequence=100,Surge=1})
+boot.Step(.2);check(latest(R.SubState,rejoin).DriveActivity==0,"stale old connection generation cannot move new vehicle")
+-- Real known-token lease outage: current accepted carrier must stop and
+-- disappear after expiry; same stored token renewal reconstructs docked
+-- carrier, preserving durable identity. No new grants or other-user writes.
+local leaseUid=returned.OwnerUserId
+local savedToken=boot.Durable(leaseUid).SessionLock.Token
+local oldCarrier=spatialAdapter.Models[leaseUid].Model
+local oldGeneration=latest(R.SubState,rejoin).Generation
+boot.SetOutage(leaseUid,true)
+boot.Step(126)
+check(oldCarrier.Parent==nil,"expired profile outage removes stale carrier")
+check(boot.Durable(leaseUid).SessionLock.Token==savedToken,"outage never claims another token")
+boot.SetOutage(leaseUid,false)
+for _=1,10 do boot.Step(1);if latest(R.SubState,rejoin).Generation~=oldGeneration then break end end
+local renewed=latest(R.SubState,rejoin)
+check(renewed.Generation~=oldGeneration and renewed.Phase=="Docked"and renewed.OwnerUserId==leaseUid,"exact same-token renewal re-admits actual safe own carrier after outage")
+check(boot.Durable(leaseUid).SessionLock.Token==savedToken,"same durable lease identity renewed, not new acquisition")
+boot.Services.Close()
+print(string.format("V1.2 ACTUAL BOOTSTRAP: %d checks; exact guards, QA native world, genuine first loop, crash/escrow/rejoin/Recover, six concurrent owners + stale rejection",checks))

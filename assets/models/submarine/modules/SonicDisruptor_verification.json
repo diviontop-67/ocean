@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "itemId": "SonicDisruptor",
+  "triangles": 2412,
+  "meshes": 14,
+  "maxSingleMeshTriangles": 280,
+  "actualImportedEffectOriginErrorStuds": 0.0,
+  "verifiedCosmeticMotionSpanStuds": {
+    "VisualPulsePivot": 0.079999998989515,
+    "SonicDisc_R": 0.12000000284984705,
+    "SonicDisc_L": 0.12000000284984705
+  },
+  "note": "Actual clean Blender import and scene animation; Studio import remains unverified."
+}

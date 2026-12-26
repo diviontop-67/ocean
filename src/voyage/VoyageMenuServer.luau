@@ -1276,6 +1276,18 @@ local function handleRequestSoloVoyage(player: any): ()
 		return
 	end
 
+	-- Explicit offline QA uses an isolated in-place handoff and never needs
+	-- to read/write a published experience's MemoryStore for a Solo test.
+	if Config.IsV12 and RunService:IsStudio() and Workspace:GetAttribute("TT_SubmarineQA")==true then
+		guard.pendingTeleport=nil
+		guard.busy=false
+		sendPreparing(player,"Preparing your aquarium…")
+		player:SetAttribute("VoyageSessionId",sessionId)
+		Workspace:SetAttribute("VoyageRuntimeMode","Game")
+		player:SetAttribute("VoyageMode","Game")
+		return
+	end
+
 	local now = Workspace:GetServerTimeNow()
 	local record = VoyageData.newSessionRecord({
 		SessionId = sessionId,
@@ -1434,7 +1446,7 @@ local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: a
 
 	local capacity = VoyageData.normalizeCapacity(rawCapacity)
 	if capacity == nil then
-		sendError(player, "Choose a crew size of 1 to 4.")
+		sendError(player, "Choose a crew size of 1 to " .. tostring(Config.MaxCrew) .. ".")
 		return
 	end
 	local visibility = VoyageData.validateVisibility(rawVisibility)

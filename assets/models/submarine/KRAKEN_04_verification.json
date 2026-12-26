@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "frame": "KRAKEN-04",
+  "triangles": 17172,
+  "meshObjects": 63,
+  "maxMeshTriangles": 2414,
+  "gltfAnimations": [
+    [
+      "Scene",
+      6
+    ]
+  ],
+  "markerErrorsStuds": {
+    "1": 4.76837158203125e-07,
+    "45": 9.629425061585611e-07,
+    "54": 9.629425061585611e-07
+  },
+  "poseContact": {
+    "1": {
+      "importFrame": 0,
+      "contact": [
+        10.373000144958496,
+        0.0,
+        -0.800000011920929
+      ]
+    },
+    "45": {
+      "importFrame": 43,
+      "contact": [
+        11.972999572753906,
+        0.0,
+        -0.800000011920929
+      ]
+    },
+    "54": {
+      "importFrame": 52,
+      "contact": [
+        11.972999572753906,
+        0.0,
+        -0.800000011920929
+      ]
+    }
+  },
+  "neutralBoundsSource": [
+    [
+      -9.139999389648438,
+      -5.756338119506836,
+      -3.589062213897705
+    ],
+    [
+      12.012811660766602,
+      5.760821342468262,
+      6.370200157165527
+    ]
+  ],
+  "neutralSizeSource": [
+    21.15281105041504,
+    11.517159461975098,
+    9.959262371063232
+  ],
+  "note": "Headless Blender clean reimport, not Roblox Studio import or upload. Visual-only game asset."
+}

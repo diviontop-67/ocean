@@ -6,7 +6,7 @@ local V=if script then Vector3 else require("@lune/roblox").Vector3
 local CF=if script then CFrame else require("@lune/roblox").CFrame
 local Boss={}
 Boss.Intent={Ease=true,Steady=true,Pull=true}
-Boss.PlateOffsets={V.new(11.7,8.8,0),V.new(-8.9,6.3,0)}
+Boss.PlateOffsets={V.new(11.3672727273,8.13,0),V.new(-9.2509090909,5.6130629371,0)}
 function Boss.AnchorPoint(entity)
 	local h=entity.Heading
 	if not h or h.Magnitude<.001 then h=V.new(0,0,-1) end
@@ -28,7 +28,7 @@ function Boss.SetIntent(t,intent,now)
 	if not Boss.Intent[intent] then return false end
 	t.Intent=intent;t.IntentAt=now;return true
 end
-function Boss.Step(t,now,anchorLock)
+function Boss.Step(t,now,anchorLock,roleScale)
 	local dt=math.clamp(now-t.LastAt,0,.2);t.LastAt=now
 	if now-t.StartedAt>28 then return "TimedOut" end
 	-- Predictable, visible creature rhythm independent of client timestamps.
@@ -37,6 +37,8 @@ function Boss.Step(t,now,anchorLock)
 	t.Pulling=rhythm>.20
 	local intent=(now-t.IntentAt<=.7) and t.Intent or "Steady"
 	local drift=t.Pulling and .16 or -.07
+	local scale=type(roleScale)=="number" and roleScale==roleScale and math.clamp(roleScale,1,1.26) or 1
+	drift/=scale
 	if anchorLock then drift*=.62 end
 	if intent=="Ease" then drift-=.23
 	elseif intent=="Pull" then drift+=.15

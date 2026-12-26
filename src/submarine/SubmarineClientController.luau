@@ -10,6 +10,10 @@ local Client={};Client.__index=Client
 local ACTIVE={Flight=true,Capture=true}
 local AXES={"Surge","Strafe","Heave","Yaw","Pitch","Roll","Brake"}
 local AXIS={};for _,a in ipairs(AXES)do AXIS[a]=true end
+local BindingCatalog=if script and script.Parent then require(game:GetService("ReplicatedStorage"):WaitForChild("AquariumShared"):WaitForChild("AquariumCatalog"))else require("../aquarium/AquariumCatalog")
+local DEFAULT_KEYS=BindingCatalog.BindingDefaults
+local VALID_KEY=BindingCatalog.AllowedBindingKeys
+local MOTION_ACTION={Forward={"Surge",1},Reverse={"Surge",-1},StrafeLeft={"Strafe",-1},StrafeRight={"Strafe",1},Rise={"Heave",1},Dive={"Heave",-1},RollLeft={"Roll",-1},RollRight={"Roll",1}}
 local MOD=4294967296
 local function finite(x)return type(x)=="number"and x==x and math.abs(x)<math.huge end
 local function uint(x)return finite(x)and x>=0 and x<MOD and x==math.floor(x)end
@@ -24,12 +28,14 @@ function Client.new(opts)
 	self.Input=opts.UserInputService or game:GetService("UserInputService")
 	self.Run=opts.RunService or game:GetService("RunService")
 	self.StateChanged=opts.StateChanged;self.ResultChanged=opts.ResultChanged
-	self.PrimaryAction=opts.PrimaryAction;self.CaptureAction=opts.CaptureAction;self.AimDelta=opts.AimDelta;self.Settings=opts.Settings or {}
+	self.PrimaryAction=opts.PrimaryAction;self.CaptureAction=opts.CaptureAction;self.ReleaseAction=opts.ReleaseAction;self.AimDelta=opts.AimDelta;self.Settings=opts.Settings or {}
 	self.Camera=Camera.new({World=self.World,Player=self.Player,Settings=self.Settings})
 	self.Connection={};self.Sources={};self.State=nil;self.Sequence=0;self.RequestId=0
 	self.Enabled=true;self.Focused=true;self.Context="Flight";self.Started=false
 	self.Accumulator=0;self.ReleaseLatch=false;self.LastReleased=nil;self.Model=nil;self.Root=nil
 	self.MouseMode=nil;self.MousePrevious=nil;self.MouseDelta=Vector2.zero;self.CaptureTarget=nil
+	self.Bindings={};self.KeyActions={};self.GamepadPreset="Standard";self.Touches={};self.PinchDistance=nil
+	self:setControlBindings(DEFAULT_KEYS,"Standard")
 	return self
 end
 function Client:getState()return self.State end
@@ -57,6 +63,7 @@ function Client:setHeldAxis(axis,value,source)
 	source=source or "Touch"
 	local by=self.Sources[axis]or {};self.Sources[axis]=by
 	if not self:_active()or not finite(value)or math.abs(value)<.001 then by[source]=nil;return true end
+	if source:sub(1,6)=="Touch:"and(axis=="Yaw"or axis=="Pitch")then value*=self:_sensitivity()end
 	by[source]=math.clamp(value,if axis=="Brake"then 0 else -1,1);return true
 end
 function Client:_restoreMouse()
@@ -66,9 +73,10 @@ function Client:_restoreMouse()
 	self.MouseMode=nil;self.MousePrevious=nil;self.MouseDelta=Vector2.zero
 end
 function Client:_clear(release)
-	self.Sources={};self.MouseDelta=Vector2.zero;self:_restoreMouse()
+	self.Sources={};self.MouseDelta=Vector2.zero;self.Touches={};self.PinchDistance=nil;self:_restoreMouse()
 	local s=self.State
 	if release and s and ACTIVE[s.Phase]and not self.ReleaseLatch then
+		if self.ReleaseAction then pcall(self.ReleaseAction)end
 		self.ReleaseLatch=true;self.LastReleased=s.InputEpoch
 		self.Remotes.SubRelease:FireServer(s.Generation,s.InputEpoch)
 	end
@@ -85,7 +93,14 @@ function Client:setContext(context)
 	return true
 end
 function Client:setCaptureTarget(targetPosition)self.CaptureTarget=targetPosition end
-function Client:orbitBy(yaw,pitch)if finite(yaw)and finite(pitch)then self.Camera:orbitBy(yaw,pitch)end end
+function Client:setCapturePresentation(view)self.CapturePresentation=view end
+function Client:_holdActive()
+ local state,view=self.State,self.CapturePresentation
+ local hold=view and view.Hold
+ if not state or state.Phase~="Capture" or not view or view.SessionId~=state.ExpeditionId or type(hold)~="table"or not finite(hold.EndsAt)or not(hold.ExpectedSide==-1 or hold.ExpectedSide==1)then return false end
+ return hold.EndsAt>self.World:GetServerTimeNow()
+end
+function Client:orbitBy(yaw,pitch)if finite(yaw)and finite(pitch)then self.Camera:orbitBy(yaw*self:_sensitivity(),pitch*self:_sensitivity())end end
 function Client:zoomBy(delta)if finite(delta)then self.Camera:zoomBy(delta)end end
 function Client:invoke(action,value)
 	local s=self.State
@@ -114,15 +129,31 @@ function Client:_acceptState(state)
 		if old==nil or state.Generation~=old.Generation then self.RequestId=0;self.Model=nil;self.Root=nil end
 		if self.Context~="InteractionModal"then self.Context=if state.Phase=="Capture"then "Capture"else "Flight"end
 	end
-	if not ACTIVE[state.Phase]and state.Phase~="Docking"then self.Camera:release()end
+	if not ACTIVE[state.Phase]and state.Phase~="Docking"and state.Phase~="Crash"then self.Camera:release()end
 	if self.StateChanged then pcall(self.StateChanged,state)end
 end
-local function keys(k)
-	if k==Enum.KeyCode.W then return "Surge",1 elseif k==Enum.KeyCode.S then return "Surge",-1
-	elseif k==Enum.KeyCode.A then return "Strafe",-1 elseif k==Enum.KeyCode.D then return "Strafe",1
-	elseif k==Enum.KeyCode.Space then return "Heave",1 elseif k==Enum.KeyCode.LeftControl then return "Heave",-1
-	elseif k==Enum.KeyCode.Q then return "Roll",-1 elseif k==Enum.KeyCode.E then return "Roll",1 end
-	return nil,nil
+-- Explicit local PC remapping uses only the validated confirmed owner
+-- profile map. Network payload still contains normalized axes, never keys.
+function Client:setControlBindings(map,preset)
+	if type(map)~="table"or(preset~="Standard"and preset~="Southpaw")then return false end
+	local keys,clean={},{}
+	for action in pairs(DEFAULT_KEYS)do
+		local key=map[action]
+		if type(key)~="string"or not VALID_KEY[key]or keys[key]then return false end
+		keys[key]=action;clean[action]=key
+	end
+	for k in pairs(map)do if DEFAULT_KEYS[k]==nil then return false end end
+	local changed=self.GamepadPreset~=preset
+	for action,key in pairs(clean)do if self.Bindings[action]~=key then changed=true end end
+	if not changed then return true end
+	self.Bindings=clean;self.KeyActions=keys;self.GamepadPreset=preset
+	self:_clear(true);return true
+end
+function Client:isBindingAction(action)return DEFAULT_KEYS[action]~=nil end
+function Client:isBindingKey(key)return VALID_KEY[key]==true end
+function Client:_motionKey(k)
+	local logical=self.KeyActions[k.Name];local spec=MOTION_ACTION[logical]
+	return if spec then spec[1]else nil,if spec then spec[2]else nil,logical
 end
 function Client:_sensitivity()
 	return math.clamp(if finite(self.Settings.Sensitivity)then self.Settings.Sensitivity else 1,.25,2)
@@ -135,36 +166,89 @@ end
 function Client:_began(input,processed)
 	if processed or not self.Enabled or not self.Focused or self.Context=="InteractionModal"or self.World:GetAttribute("StormMenuActive")==true or self.Input:GetFocusedTextBox()then return end
 	local kind=input.UserInputType;local k=input.KeyCode
-	if not self:_active()then
-		if self.State and self.State.Phase=="Docked"and (k==Enum.KeyCode.F or k==Enum.KeyCode.ButtonA)and self.PrimaryAction then self.PrimaryAction()end
+	local axis,value,logical=self:_motionKey(k)
+	if kind==Enum.UserInputType.Touch then
+		if not self:_active()then return end
+		local count=0;for _ in pairs(self.Touches)do count+=1 end
+		if count>=2 then return end
+		local p=Vector2.new(input.Position.X,input.Position.Y)
+		self.Touches[input]={Start=p,Last=p,Moved=false,At=os.clock()}
+		if count==1 then
+			for touch,row in pairs(self.Touches)do if touch~=input then self.PinchDistance=(p-row.Last).Magnitude;row.Moved=true end end
+			self.Touches[input].Moved=true
+		end
 		return
 	end
-	local axis,value=keys(k)
+	if (logical=="Menu"or k==Enum.KeyCode.ButtonSelect)and self.CaptureAction then self.CaptureAction("Menu");return end
+	if not self:_active()then
+		if self.State and self.State.Phase=="Docked"and (logical=="Ability"or k==Enum.KeyCode.ButtonA)and self.PrimaryAction then self.PrimaryAction()end
+		return
+	end
 	if axis then self:setHeldAxis(axis,value,"Key_"..k.Name);return end
-	if k==Enum.KeyCode.X then self:invoke("ReLevel");return end
-	if k==Enum.KeyCode.LeftShift then if self.CaptureAction then self.CaptureAction("Toggle")end;return end
-	if k==Enum.KeyCode.R then if self.CaptureAction then self.CaptureAction("Sonar")end;return end
-	if k==Enum.KeyCode.F then if self.State.CanDock and self.Context~="Capture"and self.PrimaryAction and self.PrimaryAction()then return end;if self.CaptureAction then self.CaptureAction("Ability")end;return end
+	if logical=="ReLevel"then self:invoke("ReLevel");return end
+	if logical=="SearchLight"then self:invoke("SearchLight",self.State.SearchLightBright~=true);return end
+	if logical=="CaptureToggle"or k==Enum.KeyCode.ButtonY then if self.CaptureAction then self.CaptureAction("Toggle")end;return end
+	if logical=="Sonar"or k==Enum.KeyCode.DPadUp then if self.CaptureAction then self.CaptureAction("Sonar")end;return end
+	if logical=="Ability"or k==Enum.KeyCode.DPadDown then
+		if self.State.CanDock and self.Context~="Capture"and self.PrimaryAction and self.PrimaryAction()then return end
+		if self.CaptureAction then self.CaptureAction("Ability")end;return
+	end
+	if k==Enum.KeyCode.One or k==Enum.KeyCode.Two or k==Enum.KeyCode.DPadLeft or k==Enum.KeyCode.DPadRight
+		or(self.Context=="Capture"and not self:_holdActive()and(k==Enum.KeyCode.ButtonL1 or k==Enum.KeyCode.ButtonR1))then
+		if self.CaptureAction then self.CaptureAction(if k==Enum.KeyCode.One or k==Enum.KeyCode.DPadLeft or k==Enum.KeyCode.ButtonL1 then "Slot1"else "Slot2")end
+		return
+	end
 	if k==Enum.KeyCode.ButtonX then if self.CaptureAction then self.CaptureAction("SelectCenter")end;return end
 	if kind==Enum.UserInputType.MouseButton3 then self:_mouseStart("Orbit");return end
 	if kind==Enum.UserInputType.MouseButton2 then
-		if self.Input:IsKeyDown(Enum.KeyCode.LeftAlt)then self:_mouseStart("Orbit")
-		else self:_mouseStart("Steer")end
+		if self.CaptureAction and self.CaptureAction("EaseBegin","Mouse2")then return end
+		if self.Input:IsKeyDown(Enum.KeyCode.LeftAlt)then self:_mouseStart("Orbit")else self:_mouseStart("Steer")end
 		return
 	end
-	-- Tool controls are delegated, not another flight-heave binding.
 	if self.CaptureAction then
-		if kind==Enum.UserInputType.MouseButton1 then self.CaptureAction(if self.Context=="Capture"then "Primary"else "SelectPointer")
-		elseif k==Enum.KeyCode.ButtonA or (self.Context=="Capture"and k==Enum.KeyCode.ButtonR2) then self.CaptureAction("Primary")end
+		if kind==Enum.UserInputType.MouseButton1 then self.CaptureAction(if self.Context=="Capture"then "PrimaryBegin"else "SelectPointer","Mouse1")
+		elseif k==Enum.KeyCode.ButtonA then self.CaptureAction("PrimaryBegin","PadA")
+		elseif self.Context=="Capture"and k==Enum.KeyCode.ButtonR2 then self.CaptureAction("PrimaryBegin","PadR2")
+		elseif self.Context=="Capture"and k==Enum.KeyCode.ButtonL2 then self.CaptureAction("EaseBegin","PadL2")end
 	end
 end
 function Client:_ended(input)
-	local axis=keys(input.KeyCode)
+	local touch=self.Touches[input]
+	if touch then
+		self.Touches[input]=nil;self.PinchDistance=nil
+		if not touch.Moved and os.clock()-touch.At<.5 and self:_active()and self.Context=="Flight"and self.CaptureAction then
+			self.CaptureAction("SelectTouch",Vector2.new(input.Position.X,input.Position.Y))
+		end
+		return
+	end
+	if input.UserInputType==Enum.UserInputType.Touch then return end
+	local axis=self:_motionKey(input.KeyCode)
 	if axis then self:setHeldAxis(axis,0,"Key_"..input.KeyCode.Name)end
-	if input.UserInputType==Enum.UserInputType.MouseButton2 or input.UserInputType==Enum.UserInputType.MouseButton3 then self:_restoreMouse()end
+	local kind=input.UserInputType;local k=input.KeyCode
+	if self.CaptureAction then
+		if kind==Enum.UserInputType.MouseButton1 then self.CaptureAction("PrimaryEnd","Mouse1")
+		elseif kind==Enum.UserInputType.MouseButton2 then self.CaptureAction("EaseEnd","Mouse2")
+		elseif k==Enum.KeyCode.ButtonA then self.CaptureAction("PrimaryEnd","PadA")
+		elseif k==Enum.KeyCode.ButtonR2 then self.CaptureAction("PrimaryEnd","PadR2")
+		elseif k==Enum.KeyCode.ButtonL2 then self.CaptureAction("EaseEnd","PadL2")end
+	end
+	if kind==Enum.UserInputType.MouseButton2 or kind==Enum.UserInputType.MouseButton3 then self:_restoreMouse()end
 end
 function Client:_changed(input,processed)
 	if not self:_active()then return end
+	local touch=self.Touches[input]
+	if touch then
+		local p=Vector2.new(input.Position.X,input.Position.Y)
+		local d=p-touch.Last;touch.Last=p
+		if (p-touch.Start).Magnitude>8 then touch.Moved=true end
+		local other=nil;for i,row in pairs(self.Touches)do if i~=input then other=row;break end end
+		if other then
+			local span=(p-other.Last).Magnitude
+			if self.PinchDistance and span>5 then self:zoomBy((self.PinchDistance-span)*.045)end
+			self.PinchDistance=span;touch.Moved=true;other.Moved=true
+		elseif touch.Moved then self:orbitBy(-d.X*.006,-d.Y*.006)end
+		return
+	end
 	if input.UserInputType==Enum.UserInputType.MouseMovement then
 		local d=Vector2.new(input.Delta.X,input.Delta.Y)
 		local sensitivity=self:_sensitivity()
@@ -172,7 +256,10 @@ function Client:_changed(input,processed)
 		elseif self.MouseMode=="Orbit"then self.Camera:orbitBy(-d.X*.006*sensitivity,-d.Y*.006*sensitivity)
 		elseif not processed and self.Context=="Capture"and self.AimDelta then self.AimDelta(d.X*.004*sensitivity,-d.Y*.004*sensitivity,0)end
 	elseif input.UserInputType==Enum.UserInputType.MouseWheel and not processed then
-		self.Camera:zoomBy(-input.Position.Z*2.2)
+		if self.Context=="Capture"and self.CapturePresentation and self.CapturePresentation.Phase=="AIM"
+			and (self.Input:IsKeyDown(Enum.KeyCode.LeftAlt)or self.Input:IsKeyDown(Enum.KeyCode.RightAlt))and self.AimDelta then
+			self.AimDelta(0,0,math.clamp(input.Position.Z*.65,-1,1))
+		else self.Camera:zoomBy(-input.Position.Z*2.2)end
 	end
 end
 function Client:_gamepad(dt)
@@ -182,17 +269,21 @@ function Client:_gamepad(dt)
 	local function pos(k)local q=pad[k];return if q then q.Position else Vector3.zero end
 	local function down(k)local q=pad[k];return q~=nil and(q.UserInputState==Enum.UserInputState.Begin or q.UserInputState==Enum.UserInputState.Change)end
 	local l,r=pos(Enum.KeyCode.Thumbstick1),pos(Enum.KeyCode.Thumbstick2)
+	local southpaw=self.GamepadPreset=="Southpaw";if southpaw then l,r=r,l end
 	self:setHeldAxis("Strafe",shape(l.X),"Pad");self:setHeldAxis("Surge",shape(l.Y),"Pad")
-	local orbit=down(Enum.KeyCode.ButtonL3)
+	local orbit=down(if southpaw then Enum.KeyCode.ButtonR3 else Enum.KeyCode.ButtonL3)
 	if orbit then
-		self.Camera:orbitBy(-shape(r.X)*dt*1.8,shape(r.Y)*dt*1.6)
+		self.Camera:orbitBy(-shape(r.X)*dt*1.8*self:_sensitivity(),shape(r.Y)*dt*1.6*self:_sensitivity())
 		self:setHeldAxis("Yaw",0,"Pad");self:setHeldAxis("Pitch",0,"Pad")
-	elseif self.Context=="Capture"and not down(Enum.KeyCode.ButtonR3)then
+	elseif self.Context=="Capture"and not down(if southpaw then Enum.KeyCode.ButtonL3 else Enum.KeyCode.ButtonR3)then
 		self:setHeldAxis("Yaw",0,"Pad");self:setHeldAxis("Pitch",0,"Pad")
-		if self.AimDelta then self.AimDelta(shape(r.X)*dt*1.5,shape(r.Y)*dt*1.5,0)end
-	else self:setHeldAxis("Yaw",shape(r.X),"Pad");self:setHeldAxis("Pitch",shape(r.Y),"Pad")end
+		if self.AimDelta then
+			local reach=self.CapturePresentation and self.CapturePresentation.Phase=="AIM"and pos(Enum.KeyCode.ButtonL2).Z>.5
+			self.AimDelta(shape(r.X)*dt*1.5,if reach then 0 else shape(r.Y)*dt*1.5,if reach then shape(r.Y)*dt*2.4 else 0)
+		end
+	else self:setHeldAxis("Yaw",shape(r.X)*self:_sensitivity(),"Pad");self:setHeldAxis("Pitch",shape(r.Y)*self:_sensitivity(),"Pad")end
 	if self.Context=="Capture"then
-		self:setHeldAxis("Heave",0,"Pad");self:setHeldAxis("Roll",0,"Pad")
+		self:setHeldAxis("Heave",0,"Pad");self:setHeldAxis("Roll",if self:_holdActive()then (if down(Enum.KeyCode.ButtonR1)then 1 else 0)-(if down(Enum.KeyCode.ButtonL1)then 1 else 0)else 0,"Pad")
 	else
 		self:setHeldAxis("Heave",math.clamp(pos(Enum.KeyCode.ButtonR2).Z-pos(Enum.KeyCode.ButtonL2).Z,-1,1),"Pad")
 		self:setHeldAxis("Roll",(if down(Enum.KeyCode.ButtonR1)then 1 else 0)-(if down(Enum.KeyCode.ButtonL1)then 1 else 0),"Pad")
@@ -203,7 +294,7 @@ function Client:_send(dt)
 	local _,root=self:getModel()
 	if not root then self:_clear(true);return end
 	self.ReleaseLatch=false
-	self:_gamepad(dt)
+	if self.Input.GamepadEnabled then self:_gamepad(dt)else for _,axis in ipairs(AXES)do self:setHeldAxis(axis,0,"Pad")end end
 	self.Accumulator+=math.min(dt,.1)
 	if self.Accumulator+1e-6<1/Config.InputHz then return end
 	local interval=math.max(self.Accumulator,1/Config.InputHz);self.Accumulator=0
@@ -242,7 +333,7 @@ function Client:start()
 	self.Run:BindToRenderStep(self.RenderName,Enum.RenderPriority.Camera.Value+1,function(dt)
 		local s=self.State;local _,root=self:getModel()
 		local frame=s and Config.getFrame(s.FrameId)
-		if frame then self.Camera:update(dt,s,root,frame,self.CaptureTarget)else self.Camera:release()end
+		if frame then self.Camera:update(dt,s,root,frame,self.CaptureTarget,self.CapturePresentation)else self.Camera:release()end
 	end)
 	local pg=self.Player:FindFirstChildOfClass("PlayerGui");if pg then pg:SetAttribute("TT_SubmarineClientReady",true)end
 end

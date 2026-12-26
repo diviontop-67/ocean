@@ -57,7 +57,7 @@ local function advance(seconds)
 end
 local function launch(uid) docked[uid]=false;eligible[uid]=true end
 local function dock(uid,id)
- eligible[uid]=false;docked[uid]=true;local ok,r=a:Unload(uid,gen[uid],id);check(ok,tostring(r));check(r.Count>0)
+ eligible[uid]=false;docked[uid]=true;local ok,r=a:Unload(uid,gen[uid],id);check(ok,tostring(r));check(r.Count>0);return r
 end
 local function firstExhibits(uid)
  local p=state(uid)
@@ -190,12 +190,31 @@ end
 check(route<12,'KRAKEN savings should be reachable through active earned loop')
 check(buy(u,'BuyFrame',{FrameId='KRAKEN-04'}));must(u,'SelectFrame',{FrameId='KRAKEN-04'})
 check(not a:CanStartMiremaw(u,gen[u]));must(u,'BuyModule',{FrameId='KRAKEN-04',ModuleId='HullReinforcement'});check(not a:CanStartMiremaw(u,gen[u]));must(u,'BuyModule',{FrameId='KRAKEN-04',ModuleId='PressureSeal'});check(a:CanStartMiremaw(u,gen[u]));check(state(u).Miremaw.Eligible)
-launch(u);advance(120);local apexId=capture(u,'capture/miremaw/'..u,'MIREMAW');eq(state(u).LargePodCount,1);eq(state(u).PodCount,0);check(state(u).Aquarium.Rooms.ApexHall);check(not state(u).Miremaw.Eligible)
+launch(u);advance(120);local apexId=capture(u,'capture/miremaw/'..u,'MIREMAW');eq(state(u).LargePodCount,1);eq(state(u).PodCount,0);check(not state(u).Aquarium.Rooms.ApexHall);check(not state(u).Miremaw.Eligible);check(not state(u).Miremaw.Completed)
 local duplicateOK,dupe=a:SecureSpecimen(u,gen[u],'capture/miremaw/'..u,'MIREMAW','Standard','KRAKEN-04',1,'Secure');check(duplicateOK);eq(dupe.SpecimenId,apexId)
 local secondApex,reason=a:SecureSpecimen(u,gen[u],'capture/miremaw/again/'..u,'MIREMAW','Standard','KRAKEN-04',1,'Secure');check(not secondApex);check(reason=='ContainmentUnavailable' or reason=='AlreadyCapturedMiremaw')
-advance(180);dock(u,'unload/apex/'..u);must(u,'Exhibit',{SpecimenId=apexId,TankId='TankApexA'});must(u,'Feature',{SpecimenId=apexId});eq(op(u,'Sell',{SpecimenId=apexId,Confirm=true}).Reason,'SignatureExhibitCannotSell')
+local beforeBossCoins=state(u).Coins;check(not state(u).Trophies.MiremawKeeper);advance(180);local bossReturn=dock(u,'unload/apex/'..u);eq(bossReturn.CoinsAwarded,600);eq(state(u).Coins,beforeBossCoins+600);check(state(u).Trophies.MiremawKeeper);eq(state(u).Miremaw.TrophyTitle,'Miremaw Keeper');local duplicateReturn,dr=a:Unload(u,gen[u],'unload/apex/'..u);check(duplicateReturn);eq(dr.CoinsAwarded,600);eq(state(u).Coins,beforeBossCoins+600);must(u,'Exhibit',{SpecimenId=apexId,TankId='TankApexA'});must(u,'Feature',{SpecimenId=apexId});eq(op(u,'Sell',{SpecimenId=apexId,Confirm=true}).Reason,'SignatureExhibitCannotSell')
 local apex=a:GetPublicPlot(state(u).PlotId);eq(apex.Tanks.TankApexA.Specimen.SpeciesId,'MIREMAW');check(apex.Tanks.TankApexA.Specimen.Featured);check(state(u).Miremaw.Completed);check(P.Validate(s.Entries[u].Data,u));check(P.Day(now)==P.Day(base),'No calendar progression wall')
 local endData={Minute=(now-base)/60,Coins=state(u).Coins,Tier=state(u).Tier,Stars=state(u).ResearchStars,Rooms=state(u).Aquarium.Rooms,Frames=state(u).OwnedFrames,MiremawCompleted=state(u).Miremaw.Completed,VisibleFeatured=apex.Tanks.TankApexA.Specimen.SpeciesId}
-local total={Checks=checks,BackendWrites=backend.Writes,TimingAssumption='Successful capture/event proof fixture, 5-minute trips; transport mock; not a Studio playtest',Snapshots=history,CompleteFleetAndApex=endData}
+-- Other account takes the aquarium investment branch to complete both later
+-- GDD wings through actual earned income and sales, no profile injection.
+local gallery=202;collect(gallery);check(state(gallery).Aquarium.Level>=5);check(state(gallery).Aquarium.Rooms.BrineGallery)
+check(buy(gallery,'BuyRoom',{RoomId='RiverGallery'}));check(state(gallery).Aquarium.Tanks.TankRiverA~=nil)
+local gframe=state(gallery).ActiveFrame;if gframe~='GUPPY-01'then must(gallery,'SelectFrame',{FrameId='GUPPY-01'})end
+launch(gallery);gain(gallery,'survey/deep/gallery/'..gallery,'Survey','DeepGrottoSurvey');advance(120);local anchor=capture(gallery,'capture/gallery/anchorjaw','ANCHORJAW');advance(180);dock(gallery,'unload/gallery/anchorjaw');collect(gallery);claimAvailable(gallery)
+local route2=0
+while state(gallery).Coins<C.Rooms.DeepDome.Cost and route2<12 do route2+=1;must(gallery,'SelectFrame',{FrameId='MANTA-02'});launch(gallery);advance(120);capture(gallery,'capture/gallery/'..route2..'/needle','NEEDLEFIN');capture(gallery,'capture/gallery/'..route2..'/glow','GLOWGILL');advance(180);dock(gallery,'unload/gallery/'..route2);collect(gallery);claimAvailable(gallery);sellExtra(gallery)end
+check(route2<12);local absent=op(gallery,'BuyRoom',{RoomId='DeepDome'});check(not absent.Ok);eq(absent.Reason,'WaterChoiceRequired')
+check(buy(gallery,'BuyRoom',{RoomId='DeepDome',WaterType='Saltwater'}));eq(state(gallery).Aquarium.Tanks.TankDeepA.WaterType,'Saltwater');check(state(gallery).Aquarium.Rooms.RiverGallery and state(gallery).Aquarium.Rooms.DeepDome)
+-- An actual saltwater Glowgill may occupy Deep Dome; freshwater Anchorjaw
+-- cannot be assigned to that selected water. Catch a new Glowgill if none
+-- retained in storage, and explicitly move any exhibit already assigned.
+if state(gallery).ActiveFrame~='MANTA-02'then must(gallery,'SelectFrame',{FrameId='MANTA-02'})end
+launch(gallery);advance(120);local deepFish=capture(gallery,'capture/gallery/deep-exhibit','GLOWGILL');advance(180);dock(gallery,'unload/gallery/deep-exhibit')
+must(gallery,'Exhibit',{SpecimenId=deepFish,TankId='TankDeepA'});local deepPublic=a:GetPublicPlot(state(gallery).PlotId);eq(deepPublic.Tanks.TankDeepA.WaterType,'Saltwater');eq(deepPublic.Tanks.TankDeepA.Specimen.SpeciesId,'GLOWGILL')
+check(not C.Compatible('ANCHORJAW','Standard','TankDeepA','Saltwater'));check(C.Compatible('ANCHORJAW','Standard','TankDeepA','Freshwater'));check(not C.Compatible('GLOWGILL','Standard','TankDeepA','Freshwater'));check(C.Compatible('GLOWGILL','Standard','TankDeepA','Saltwater'))
+local repeatBuy=op(gallery,'BuyRoom',{RoomId='DeepDome',WaterType='Freshwater'});check(not repeatBuy.Ok);eq(repeatBuy.Reason,'RoomOwned');eq(state(gallery).Aquarium.Tanks.TankDeepA.WaterType,'Saltwater')
+local allWings={Minute=(now-base)/60,Rooms=state(gallery).Aquarium.Rooms,DeepWater=deepPublic.Tanks.TankDeepA.WaterType,DeepSpecies=deepPublic.Tanks.TankDeepA.Specimen.SpeciesId,Coins=state(gallery).Coins}
+local total={Checks=checks,BackendWrites=backend.Writes,TimingAssumption='Successful capture/event proof fixture, 5-minute trips; transport mock; not a Studio playtest',Snapshots=history,CompleteFleetAndApex=endData,LaterWings=allWings}
 print('Aquarium timed playthrough: '..checks..' assertions, '..backend.Writes..' confirmed atomic writes')
 print(serde.encode('json',total))

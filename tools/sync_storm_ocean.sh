@@ -6,6 +6,7 @@
 # Env:   SKIP_SKY=1 preserves the sky/weather/lightning modules (fast deploy).
 #        TT_EXPERIENCE=SubmarineV12 selects the isolated six-player V1.2 runtime.
 #        TT_SUBMARINE_QA=1 enables explicit Studio-only in-memory fixtures.
+#        V1.2 requires explicit STUDIO_ID and TT_EXPECT_PLACE_ID (0 for an unsaved baseplate).
 #        Default retains the existing legacy experience; this script never publishes.
 set -u
 TT_EXPERIENCE="${TT_EXPERIENCE:-Legacy}"
@@ -15,6 +16,24 @@ case "$TT_SUBMARINE_QA" in 0|1) ;; *) echo "Invalid TT_SUBMARINE_QA";exit 2;; es
 if [ "$TT_SUBMARINE_QA" = 1 ] && [ "$TT_EXPERIENCE" != SubmarineV12 ]; then echo "QA requires SubmarineV12";exit 2;fi
 export TT_EXPERIENCE TT_SUBMARINE_QA
 cd "$(dirname "$0")/.."
+# Never auto-select the first open Studio for the overhaul. The original
+# Ocean production place is deliberately protected during V12 development.
+if [ "$TT_EXPERIENCE" = SubmarineV12 ]; then
+  if [ -z "${STUDIO_ID:-}" ]; then echo "V1.2 requires an explicit private STUDIO_ID"; exit 2; fi
+  if ! [[ "${TT_EXPECT_PLACE_ID:-}" =~ ^(0|[1-9][0-9]{0,15})$ ]]; then echo "V1.2 requires an explicit TT_EXPECT_PLACE_ID"; exit 2; fi
+  if [ "$TT_EXPECT_PLACE_ID" = 98704929584390 ]; then echo "Refusing V1.2 deployment into the original Ocean place"; exit 2; fi
+  if [ "${SKIP_SKY:-0}" = 1 ]; then echo "V1.2 requires full deployment, not SKIP_SKY"; exit 2; fi
+  if ! identity=$(mcp__roblox_studio_execute_luau --studio-id "$STUDIO_ID" --datamodel-type Edit --code 'return "TT_PLACE_ID:"..string.format("%.0f",game.PlaceId)' 2>&1); then
+    echo "V1.2 Studio place identity could not be verified; no edits applied"; exit 2
+  fi
+  if ! printf '%s\n' "$identity" | grep -Eq "TT_PLACE_ID:$TT_EXPECT_PLACE_ID([^0-9]|$)"; then
+    echo "V1.2 Studio place identity could not be verified; no edits applied"; exit 2
+  fi
+  # Verify every deployed source before touching a private place. Never start
+  # a Play test after a failed or partially applied V1.2 deployment.
+  python tools/check_v12_deployment.py || exit 2
+  set -e
+fi
 SID="${STUDIO_ID:-$(mcp__roblox_studio_list_roblox_studios 2>/dev/null | python -c 'import sys,json
 try:
  d=json.load(sys.stdin); print(d["studios"][0]["id"])
@@ -30,7 +49,9 @@ MODE="${1:-noplay}"
 lua_edit() {
   local code="$1"
   for t in 1 2 3 4 5; do
-    r=$(mcp__roblox_studio_execute_luau --studio-id "$SID" --datamodel-type Edit --code "$code" 2>&1)
+    if ! r=$(mcp__roblox_studio_execute_luau --studio-id "$SID" --datamodel-type Edit --code "$code" 2>&1); then
+      sleep 2; continue
+    fi
     if echo "$r" | grep -qE 'No Roblox Studio instances|Target is not reachable'; then sleep 2; continue; fi
     echo "$r" | head -6
     if echo "$r" | grep -q '^Error'; then sleep 2; continue; fi
@@ -354,25 +375,31 @@ for path in sorted(glob.glob("src/gameplay_server/*.luau")):
 # V1.2 source map: only the central server Script creates the V12 remotes.
 # All client-safe pure modules are separate from server authority.
 for name in ("SubmarineConfig","SubmarineFlightMath","SubmarineInputProtocol","SubmarineCameraMath",
-             "SubmarineCameraController","SubmarineClientController","SubmarineInteractionContext"):
+             "SubmarineCameraController","SubmarineClientController","SubmarineInteractionContext",
+             "SubmarineRigManifest","SubmarineVisualRig","SubmarineRigClient","SubmarineAimPresentation","SubmarineModuleRigManifest","SubmarineModuleRig","SubmarineStatusPresentation","SubmarineHangarPreview","SubmarinePodPresentation"):
     items.append(("src/submarine/"+name+".luau","game.ReplicatedStorage.SubmarineShared."+name,"ModuleScript"))
-for name in ("SubmarineSessionService","SubmarineWorldAdapter","SubmarineRigManifest","SubmarineVisualRig"):
+for name in ("SubmarineSessionService","SubmarineWorldAdapter","SubmarineCosmeticGear"):
     path="src/submarine/"+name+".luau"
     if os.path.exists(path): items.append((path,"game.ServerScriptService.SubmarineServer."+name,"ModuleScript"))
 items.extend([
  ("src/submarine/SubmarineBootstrap.server.luau","game.ServerScriptService.SubmarineServer.SubmarineBootstrap","Script"),
  ("src/submarine/SubmarineClient.client.luau","game.StarterPlayer.StarterPlayerScripts.SubmarineClient","LocalScript"),
  ("src/overhaul_world/WorldConfig.luau","game.ReplicatedStorage.OverhaulWorldShared.WorldConfig","ModuleScript"),
- ("src/overhaul_world/WorldBuilder.luau","game.ServerScriptService.OverhaulWorldServer.WorldBuilder","ModuleScript"),
+ ("src/overhaul_world/WorldBuilder.luau","game.ReplicatedStorage.OverhaulWorldShared.WorldBuilder","ModuleScript"),
+ ("src/overhaul_world/VisitorAvatarFactory.luau","game.ServerScriptService.OverhaulWorldServer.VisitorAvatarFactory","ModuleScript"),
 ])
-for name in ("AquariumCatalog","AquariumProfile","AquariumRules","PlotRegistry"):
+for name in ("WorldArtBounds","WorldVisualBudgetRules","WorldVisualLOD","VisitorRouteRules","VisitorPresentation","AquariumExhibitRules","AquariumExhibitPresentation","AquariumPresentation","WorldEventPresentation","WorldEventVisualRules","WorldSurfacePresentation","AmbientSchoolPresentation","WorldAmbience","WorldAudio","WorldOpticsRules"):
+    path="src/overhaul_world/"+name+".luau"
+    if os.path.exists(path): items.append((path,"game.ReplicatedStorage.OverhaulWorldShared."+name,"ModuleScript"))
+for name in ("AquariumCatalog","AquariumProfile","AquariumRules","PlotRegistry","GearCatalog","LateAquariumGrowth"):
     items.append(("src/aquarium/"+name+".luau","game.ReplicatedStorage.AquariumShared."+name,"ModuleScript"))
-for name in ("ProfileStore","AquariumService","LegacyMigration","ResearchProgressionService"):
+for name in ("ProfileStore","AquariumService","LegacyMigration","ResearchProgressionService","EnvironmentalEventService","GameplayMetrics"):
     path="src/aquarium/"+name+".luau"
     if os.path.exists(path): items.append((path,"game.ServerScriptService.AquariumServer."+name,"ModuleScript"))
-for name in ("CreatureCatalog","CaptureRules","CreatureRules","MiremawRules","SubCaptureClient"):
-    items.append(("src/subcapture/"+name+".luau","game.ReplicatedStorage.SubcaptureShared."+name,"ModuleScript"))
-for name in ("CreatureEncounterService","SubCaptureService"):
+for name in ("CreatureCatalog","CaptureRules","CreatureRules","MiremawRules","ArcadeControlRules","SubCaptureClient","CreatureMotion","CreatureVfxTiming","CreatureVfxClient"):
+    path="src/subcapture/"+name+".luau"
+    if os.path.exists(path): items.append((path,"game.ReplicatedStorage.SubcaptureShared."+name,"ModuleScript"))
+for name in ("CreatureEncounterService","SubCaptureService","ArcadeControlService"):
     items.append(("src/subcapture/"+name+".luau","game.ServerScriptService.SubcaptureServer."+name,"ModuleScript"))
 for path in sorted(glob.glob("src/overhaul_ui/*.luau")):
     name=os.path.splitext(os.path.basename(path))[0]
@@ -392,20 +419,27 @@ open("_tmp_push_list.txt","w").write("\n".join(manifest)+"\n")
 print("prepared",len(manifest),"pushes")
 PY
 
+deployment_failed=0
 while IFS= read -r f; do
   f="${f%$'\r'}"
-  [ -f "$f" ] || continue
+  if [ ! -f "$f" ]; then deployment_failed=1; continue; fi
   ok=0
   for t in 1 2 3 4; do
-    r=$(mcp__roblox_studio_multi_edit "@$f" 2>&1)
+    if ! r=$(mcp__roblox_studio_multi_edit "@$f" 2>&1); then
+      line="Studio bridge rejected edit"; sleep 1; continue
+    fi
     line=$(echo "$r" | head -1)
     if echo "$line" | grep -qE 'Created|Modified'; then echo "$f: $line"; ok=1; break; fi
     sleep 1
   done
-  [ "$ok" = "1" ] || echo "$f: FAILED ($line)"
+  if [ "$ok" != 1 ]; then echo "$f: FAILED ($line)"; deployment_failed=1; fi
 done < _tmp_push_list.txt
 while IFS= read -r f; do rm -f "$f"; done < _tmp_push_list.txt
 rm -f _tmp_push_list.txt
+if [ "$TT_EXPERIENCE" = SubmarineV12 ] && [ "$deployment_failed" != 0 ]; then
+  echo "V1.2 deployment incomplete; Play will not start. Retry the private place sync."
+  exit 1
+fi
 
 # 2b. Force Realistic LightingStyle / prioritised lighting in Edit datamodel.
 lua_edit '

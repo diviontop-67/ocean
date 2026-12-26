@@ -22,6 +22,8 @@ function L.layout(width,height,insets,input,mode,opts)
  local p=if w<500 then 8 else 12;local gap=if w<500 then 4 else 8
  local compact=w<760;local portrait=h>w*1.1;local touch=input=="Touch";opts=opts or {}
  local m={Safe=s,Compact=compact,Portrait=portrait,Touch=touch,Mode=mode}
+ if mode=="Crash" then local cw=math.min(540,w-2*p);m.Crash=rect(x+(w-cw)/2,y+h*.24,cw,92);return m end
+ if mode=="Recovery" then local cw=math.min(440,w-2*p);local ch=math.min(230,h-2*p);m.Recovery=rect(x+(w-cw)/2,y+(h-ch)/2,cw,ch);return m end
  local topY=y+p;local available=w-2*p;local oneRow=w>=570
  if oneRow then
   local ow=math.clamp(math.floor(available*.20),100,232);local ww=math.clamp(math.floor(available*.16),92,128);local iw=76;local more=44
@@ -76,10 +78,11 @@ function L.layout(width,height,insets,input,mode,opts)
   else
    local pw=math.min(180,math.max(132,w*.16));local py=bottom-p-60;m.Primary=rect(right-p-pw,py,pw,60);m.Secondary=rect(m.Primary.X-52,py+8,44,44)
    for i,id in ipairs({"Sonar","Ability","Weapon1","Weapon2"})do m[id]=rect(right-p-218+(i-1)*56,py-58,50,50)end
-   local sw=math.min(248,math.floor(w*.25));local sx=math.min(x+(w-sw)/2,right-p-pw-60-sw);m.Status=rect(sx,bottom-p-62,sw,62);m.Pods=rect(sx,m.Status.Y-26,sw,24)
-   if w>1060 then m.LeftHint=rect(x+p,bottom-p-44,math.min(310,math.floor(w*.29)),44)end
+   local sw=math.min(216,math.floor(w*.25));local sx=x+p;m.Status=rect(sx,bottom-p-62,sw,62);m.Pods=rect(sx,m.Status.Y-26,sw,24)
+   if w>1060 then m.LeftHint=rect(sx+sw+gap,bottom-p-44,math.min(310,math.floor(w*.29)),44)end
   end
   m.Reticle=rect(x+w*.5-44,y+h*.43-44,88,88)
+  if touch and (mode=="Capture" or mode=="Boss") then m.AimToggle=m.Sonar end
  else
   local dockW=math.min(516,w-2*p);local dockY=bottom-p-(if touch and portrait then 172 else 68)
   m.Management=rect(x+(w-dockW)/2,dockY,dockW,68);local cellW=math.floor((dockW-12-3*4)/4)
@@ -91,15 +94,27 @@ function L.layout(width,height,insets,input,mode,opts)
  end
  return m
 end
-function L.modal(width,height,insets,kind)
- local s=L.safe(width,height,insets);local w=math.min(1000,s.W-16);local h=math.min(648,s.H-16);local x=s.X+(s.W-w)/2;local y=s.Y+(s.H-h)/2
+-- One small arrow adjacent to an actual actionable UI widget. Prefer the
+-- empty lane above/below; do not hide any other visible control.
+function L.tutorialPointer(layout,target,visible)
+ local r=layout[target] or (layout.Tabs and layout.Tabs[target]);local safe=layout.Safe;if not r or not safe then return nil end
+ local aw,ah=82,34;local cx=r.X+r.W*.5;local cy=r.Y+r.H*.5
+ local candidates={{X=cx-aw*.5,Y=r.Y-ah-6,W=aw,H=ah,Direction="Down"},{X=cx-aw*.5,Y=r.Y+r.H+6,W=aw,H=ah,Direction="Up"},{X=r.X-aw-6,Y=cy-ah*.5,W=aw,H=ah,Direction="Right"},{X=r.X+r.W+6,Y=cy-ah*.5,W=aw,H=ah,Direction="Left"}}
+ for _,candidate in ipairs(candidates)do candidate.X=math.floor(candidate.X+.5);candidate.Y=math.floor(candidate.Y+.5);local fits=L.inside(candidate,safe)
+  if fits then for key,yes in pairs(visible or {})do if yes and key~=target then local other=layout[key] or (layout.Tabs and layout.Tabs[key]);if other and L.overlap(candidate,other) then fits=false;break end end end end
+  if fits then return candidate end
+ end
+ return nil
+end
+function L.modal(width,height,insets,kind,opts)
+ local s=L.safe(width,height,insets);opts=opts or {};local capW=({Visit=680,Inventory=680,Expansion=440,Purchase=440,More=420,Status=650,Settings=680,Plots=710,Animals=760,Build=760,Manage=690,Supplies=690,Quests=760,Index=730})[kind] or 1000;local capH=({Expansion=405,Purchase=306,More=416,Status=568,Settings=586,Visit=math.clamp(160+(opts.Exhibits or 2)*104,270,590)})[kind] or 648;if opts.CompactTutorial and kind=="Animals" then capW=460;capH=332 end;local w=math.min(capW,s.W-16);local h=math.min(capH,s.H-16);local x=s.X+(s.W-w)/2;local y=s.Y+(s.H-h)/2
  local header=if h<330 then 50 else 58;local bodyH=h-header-12;local wide=w>=820 and h>=420
  local out={Panel=rect(x,y,w,h),Title=rect(16,6,w-80,44),Close=rect(w-58,6,44,44),Body=rect(14,header,w-28,bodyH),Wide=wide,Compact=not wide,Safe=s}
  if kind=="Hangar" then
   if wide then
-   local leftW=math.min(184,math.floor(w*.21));local rightW=math.min(248,math.floor(w*.26));local centerW=w-leftW-rightW-44
-   out.Fleet=rect(14,header,leftW,bodyH);out.Preview=rect(22+leftW,header,centerW,math.max(170,math.floor(bodyH*.56)))
-   out.Equipment=rect(22+leftW,out.Preview.Y+out.Preview.H+8,centerW,bodyH-out.Preview.H-8)
+   local rightW=math.max(260,math.floor(w*.34));local centerW=w-rightW-44
+   out.Preview=rect(14,header,centerW,if opts.SelectedOwned==false then bodyH else math.max(170,math.floor(bodyH*.66)))
+   if opts.SelectedOwned~=false then out.Equipment=rect(14,out.Preview.Y+out.Preview.H+8,centerW,bodyH-out.Preview.H-8)end
    out.Detail=rect(w-rightW-14,header,rightW,bodyH)
   else
    local previewH=if h<330 then 112 else 180

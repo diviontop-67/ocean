@@ -8,9 +8,9 @@ local defs={Stormfront={Warning=15,Duration=75,Required=20},Whirlpool={Warning=1
 -- Open water pockets within the actual WorldConfig freshwater/saltwater bounds.
 -- Event cylinders are deliberately separate from dock, gate and boss arena.
 local sites={
- Stormfront={{C=V.new(314,-16,116),R=88,W='Freshwater'},{C=V.new(420,-25,227),R=84,W='Freshwater'},{C=V.new(290,-17,-265),R=66,W='Saltwater'}},
+ Stormfront={{C=V.new(314,-16,116),R=88,W='Freshwater'},{C=V.new(420,-25,227),R=84,W='Freshwater'},{C=V.new(315,-17,-287),R=60,W='Saltwater'}},
  Whirlpool={{C=V.new(346,-27,226),R=56,W='Freshwater'},{C=V.new(466,-25,290),R=52,W='Freshwater'},{C=V.new(325,-18,-261),R=46,W='Saltwater'}},
- SiltBloom={{C=V.new(409,-31,115),R=66,W='Freshwater'},{C=V.new(336,-28,172),R=58,W='Freshwater'}},
+ SiltBloom={{C=V.new(409,-31,115),R=66,W='Freshwater'},{C=V.new(336,-28,172),R=58,W='Freshwater'},{C=V.new(315,-23,-287),R=45,W='Saltwater'}},
 }
 local function finite(n)return type(n)=='number' and n==n and math.abs(n)<1e12 end
 local function validVec(v)return typeof(v)=='Vector3' and finite(v.X) and finite(v.Y) and finite(v.Z) end
@@ -87,18 +87,19 @@ function E:RecordSonar(uid,generation)
  local e=self.Event;local a=self.Actors[uid];if not e or e.Phase~='Active' or self.O.Now()>=e.EndsAt or not active(a) or a.Generation~=generation or not self:_inside(e,a.Position)then return false end
  local p=self.Participants[uid];if not p or p.Generation~=generation then return false end;p.Scanned=true;return true
 end
-function E:_qualified(p,e)return p.Seconds>=defs[e.Kind].Required and (p.Travel>=24 or p.Scanned) end
+function E:_qualified(p,e)return not p.Failed and p.Seconds>=defs[e.Kind].Required and (p.Travel>=24 or p.Scanned) end
 function E:_complete(uid,a,p,result,at)
  local e=self.Event;if self.Completed[uid] or not p or not a or a.Generation~=p.Generation or a.Hull<=0 or not self:_qualified(p,e)then return end
- self.Completed[uid]=true
- local proof={WorldSessionId=self.O.WorldId,EventId=e.EventId,Kind=e.Kind,RegionId=e.RegionId,OwnerUserId=uid,VehicleGeneration=p.Generation,ParticipatedSeconds=p.Seconds,CompletedAt=at,Result=result}
- self.Proofs[uid]=proof;if self.O.OnCompleted then pcall(self.O.OnCompleted,uid,proof)end
+ local proof=self.Proofs[uid]
+ if not proof then proof={WorldSessionId=self.O.WorldId,EventId=e.EventId,Kind=e.Kind,RegionId=e.RegionId,OwnerUserId=uid,VehicleGeneration=p.Generation,ParticipatedSeconds=p.Seconds,CompletedAt=at,Result=result};self.Proofs[uid]=proof end
+ if self.O.OnCompleted then local called,accepted=pcall(self.O.OnCompleted,uid,proof);if called and accepted==true then self.Completed[uid]=true end end
 end
 function E:VerifyCompletion(uid,proof)return self.Proofs[uid]==proof end
 function E:_participate(now,dt)
  local e=self.Event
  for uid,a in pairs(self.Actors)do
   local p=self.Participants[uid]
+  if p and (a.Phase=='Recall' or a.Hull<=0) then p.Failed=true end
   if active(a) and self:_inside(e,a.Position) then
    if not p or p.Generation~=a.Generation then p={Generation=a.Generation,Seconds=0,Travel=0,Scanned=false};self.Participants[uid]=p end
    p.OutsideAt=nil
@@ -132,7 +133,13 @@ function E:Step()
    for uid,p in pairs(self.Participants)do local a=self.Actors[uid];if a then self:_complete(uid,a,p,'Survived',now)end end
    self:_phase('Ended');e.FadeEndsAt=now+6
   else self:_participate(now,dt) end
- elseif e.Phase=='Ended' and now>=(e.FadeEndsAt or now)then self.Event=nil;self.Revision+=1 end
+ elseif e.Phase=='Ended' then
+  for uid,p in pairs(self.Participants)do local a=self.Actors[uid];if a then self:_complete(uid,a,p,'Survived',now)end end
+  if now>=(e.FadeEndsAt or now)then self.Event=nil;self.Revision+=1 end
+ end
+end
+function E:InvalidateParticipant(uid,generation)
+ local p=self.Participants and self.Participants[uid];if p and p.Generation==generation and not self.Completed[uid] then p.Failed=true; return true end;return false
 end
 function E:Destroy()self.Live=false;self.Event=nil;table.clear(self.Actors);table.clear(self.Proofs)end
 return E

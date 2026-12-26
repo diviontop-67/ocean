@@ -2,6 +2,8 @@
 -- Pure server-side aquarium and progression mutations, no Roblox transport.
 local C=if script and script.Parent then require(script.Parent:WaitForChild('AquariumCatalog')) else require('./AquariumCatalog')
 local P=if script and script.Parent then require(script.Parent:WaitForChild('AquariumProfile')) else require('./AquariumProfile')
+local Gear=if script and script.Parent then require(script.Parent:WaitForChild('GearCatalog')) else require('./GearCatalog')
+local Growth=if script and script.Parent then require(script.Parent:WaitForChild('LateAquariumGrowth')) else require('./LateAquariumGrowth')
 local R={}
 local function count(t) local n=0; for _ in pairs(t) do n+=1 end; return n end
 local function addXP(p,xp) p.Aquarium.XP+=xp; p.Aquarium.Level=C.GetLevel(p.Aquarium.XP) end
@@ -58,7 +60,7 @@ function R.Forecast(p,at)
 		end
 	end
 	local visitors=math.min(cap,math.floor(points/3))
-	return {AttractionPoints=points,RoomFlowCap=cap,VisitorsPerMin=visitors,CoinsPerMin=visitors*3}
+	return {AttractionPoints=points,RoomFlowCap=cap,VisitorsPerMin=visitors,CoinsPerMin=visitors*Growth.Ticket(p),Ticket=Growth.Ticket(p)}
 end
 function R.Accrue(p,now)
 	local a=p.Aquarium; now=math.max(a.LastIncomeAt,math.floor(now)); local start=a.LastIncomeAt
@@ -73,21 +75,21 @@ function R.Accrue(p,now)
 		local units=a.VisitorSeconds+rate*(finish-start)
 		local visits=math.floor(units/60); a.VisitorSeconds=units%60
 		if visits>0 then
-			a.LifetimeVisitors+=visits; totalVisitors+=visits; earned+=visits*3
+			a.LifetimeVisitors=math.min(1e12,a.LifetimeVisitors+visits);totalVisitors+=visits;earned+=visits*Growth.Ticket(p)
 			if a.VisitorDay==P.Day(start) then a.VisitorsToday+=visits end
 			counter(p,'Visitors',visits,start)
 		end
 		start=finish
 	end
-	a.UnclaimedCoins+=earned; a.LastIncomeAt=now
+	earned=math.min(earned,math.max(0,Growth.MaxCoins-p.Coins-a.UnclaimedCoins));a.UnclaimedCoins+=earned;a.LastIncomeAt=now
 	for id,expires in pairs(a.TreatUntil) do if expires<=now then a.TreatUntil[id]=nil end end
 	periods(p,now)
 	for _,m in ipairs(C.VisitorMilestones) do if a.LifetimeVisitors>=m[1] then once(p,if m[1]==10 then 'FirstVisitorMilestone' else 'Visitors:'..m[1],0,m[2]) end end
 	return earned,totalVisitors
 end
-local function unlockRoom(p,id)
+local function unlockRoom(p,id,waterChoice)
 	local r=C.Rooms[id]; p.Aquarium.Rooms[id]=true
-	for _,tankId in ipairs(r.Tanks) do p.Aquarium.Tanks[tankId]=P.Copy(C.Tanks[tankId]) end
+	for _,tankId in ipairs(r.Tanks)do local t=P.Copy(C.Tanks[tankId]);if t.SelectableWater and waterChoice then t.WaterType=waterChoice end;p.Aquarium.Tanks[tankId]=t end
 end
 local function clearTank(p,s)
 	if s.TankId then p.Aquarium.Tanks[s.TankId].SpecimenId=nil end
@@ -95,8 +97,7 @@ local function clearTank(p,s)
 	p.Aquarium.TreatUntil[s.Id]=nil; s.TankId=nil
 end
 function R.SpecimenPrice(s)
-	local c=C.Species[s.SpeciesId]; if c.Apex or c.Coins<=0 then return nil end
-	return math.floor(c.Coins*C.SizeValue[s.SizeClass]+.5)*s.Count
+	return C.SchoolSaleCoins(s.SpeciesId,s.SizeClass,s.Count,s.SchoolSizes)
 end
 local function spend(p,cost) if p.Coins<cost then return false end; p.Coins-=cost; return true end
 local function dailyTemplates(p)
@@ -130,7 +131,8 @@ function R.UnlockView(p)
   end
   local owned=p.OwnedFrames[id]
   local info={Tier=tier,Price=c.Price,ResearchStarsRequired=C.TierStars[tier],Owned=owned~=nil,Unlocked=p.Tier>=tier,Missing=missing}
-  if owned then info.NextLevelXP=C.FrameLevelXP[owned.Level];info.NextLevelCost=C.FrameLevelCost[owned.Level];info.NextRankCost=C.RankCost[owned.Rank+1];info.UtilitySlots=owned.Rank+1 end
+  local mg,lmg=C.GetPodMassCapacity(id,owned or {Modules={}});info.PodMassCapacityKg=mg/1000;info.LargePodMassCapacityKg=lmg/1000;info.PodCapacity=c.Pods+(if owned then C.GetUtilityModifiers(id,owned).OrdinaryPodBonus else 0);info.LargePodCapacity=c.LargePods
+  if owned then info.Tuning=C.GetUtilityModifiers(id,owned);info.NextLevelXP=C.FrameLevelXP[owned.Level];info.NextLevelCost=C.FrameLevelCost[owned.Level];info.NextRankCost=C.RankCost[owned.Rank+1];info.UtilitySlots=owned.Rank+1 end
   frames[id]=info
  end
  for id,r in pairs(C.Rooms) do
@@ -138,12 +140,13 @@ function R.UnlockView(p)
   if r.Requires and not p.Aquarium.Rooms[r.Requires] then table.insert(missing,{Kind='Room',Id=r.Requires}) end
   if r.Survey and not p.Milestones[r.Survey] then table.insert(missing,{Kind='Survey',Id=r.Survey}) end
   if r.Boss and not p.Milestones.Miremaw then table.insert(missing,{Kind='MiremawCapture'}) end
-  rooms[id]={Cost=r.Cost,Level=r.Level,Owned=p.Aquarium.Rooms[id]==true,Preview=r.Preview==true,Missing=missing,CanBuy=not p.Aquarium.Rooms[id] and not r.Preview and not r.Boss and #missing==0 and p.Coins>=r.Cost}
+  rooms[id]={Cost=r.Cost,Level=r.Level,Owned=p.Aquarium.Rooms[id]==true,Preview=r.Preview==true,WaterChoice=r.WaterChoice==true,WaterTypes=if r.WaterChoice then {'Freshwater','Saltwater'}else nil,Missing=missing,CanBuy=not p.Aquarium.Rooms[id] and not r.Preview and not r.Boss and #missing==0 and p.Coins>=r.Cost}
  end
  return frames,rooms
 end
 function R.ApplyOwner(p,action,d,now)
 	local a=p.Aquarium
+	if p.CrashRecovery and action~='ResolveCrash' then return false,'CrashRecoveryRequired' end
 	if type(d)~='table' then return false,'BadPayload' end
 	R.Accrue(p,now)
 	local result={Action=action}
@@ -151,10 +154,11 @@ function R.ApplyOwner(p,action,d,now)
 		if not P.Id(d.SpecimenId) then return false,'InvalidSpecimen' end
 		local s=p.Specimens[d.SpecimenId]; if not s then return false,'UnknownSpecimen' end
 		if s.Location=='Pod' then return false,'UnloadFirst' end
+        if s.Location=='CrashEscrow' then return false,'CrashRecoveryRequired' end
 		if action=='Exhibit' then
 			local t=a.Tanks[d.TankId]; if not t then return false,'TankLocked' end
 			if t.SpecimenId and t.SpecimenId~=s.Id then return false,'TankOccupied' end
-			local compatible,why=C.Compatible(s.SpeciesId,s.SizeClass,d.TankId); if not compatible then return false,why end
+			local compatible,why=C.Compatible(s.SpeciesId,C.SchoolBestSize(s.SizeClass,s.Count,s.SchoolSizes)or s.SizeClass,d.TankId,t.WaterType); if not compatible then return false,why end
 			if s.TankId==d.TankId then return true,result end
 			if s.TankId then clearTank(p,s) end
 			s.Location='Exhibited'; s.TankId=d.TankId; t.SpecimenId=s.Id
@@ -163,13 +167,19 @@ function R.ApplyOwner(p,action,d,now)
 		elseif action=='Sell' then
 			local price=R.SpecimenPrice(s); if not price then return false,'SignatureExhibitCannotSell' end
 			if (C.Species[s.SpeciesId].Rarity=='Rare' or a.FeaturedSpecimenId==s.Id or s.Favourite) and d.Confirm~=true then return false,'ConfirmRareSale' end
-			clearTank(p,s); p.Specimens[s.Id]=nil; p.Coins+=price; result.CoinsAwarded=price
-		elseif action=='Feature' then if s.Location~='Exhibited' then return false,'ExhibitFirst' end; a.FeaturedSpecimenId=s.Id
+			if p.Coins>Growth.MaxCoins-price then return false,'WalletFull'end
+            clearTank(p,s); p.Specimens[s.Id]=nil;p.Coins=Growth.AddCoins(p.Coins,price);result.CoinsAwarded=price;counter(p,'FirstSale',1,now)
+		elseif action=='Feature' then if s.Location~='Exhibited' then return false,'ExhibitFirst' end; a.FeaturedSpecimenId=s.Id;if C.Species[s.SpeciesId].Rarity=='Rare'or C.Species[s.SpeciesId].Apex then counter(p,'FeaturedRare',1,now)end
 		else if type(d.Favourite)~='boolean' then return false,'BadFavourite' end; s.Favourite=d.Favourite end
-		result.SpecimenId=s.Id
+		result.SpecimenId=s.Id;result.SpeciesId=s.SpeciesId
+	elseif action=='ResolveCrash' then
+        return R.ResolveCrash(p,d.EscrowId,d.Choice,now)
 	elseif action=='CollectIncome' then
 		if a.UnclaimedCoins<=0 then return false,'NoIncome' end
-		result.CoinsAwarded=a.UnclaimedCoins; p.Coins+=a.UnclaimedCoins; a.UnclaimedCoins=0; counter(p,'Collections',1,now)
+		local updated,actual=Growth.AddCoins(p.Coins,a.UnclaimedCoins);if actual<=0 then return false,'WalletFull'end
+        p.Coins=updated;a.UnclaimedCoins-=actual;result.CoinsAwarded=actual;counter(p,'Collections',1,now)
+	elseif action=='BuyAccreditation' then
+        local ok,bought=Growth.Purchase(p,d.ExpectedTier);if not ok then return false,bought end;result=bought;result.Action=action;counter(p,'Upgrades',1,now)
 	elseif action=='BuyRoom' then
 		local room=C.Rooms[d.RoomId]; if not room then return false,'UnknownRoom' end
 		if a.Rooms[d.RoomId] then return false,'RoomOwned' end
@@ -177,11 +187,27 @@ function R.ApplyOwner(p,action,d,now)
 		if room.Preview then return false,'PreviewOnly' end
 		if a.Level<room.Level then return false,'AquariumLevelRequired' end
 		if room.Requires and not a.Rooms[room.Requires] then return false,'PreviousWingRequired' end
-		if room.Survey and not p.Milestones[room.Survey] then return false,'SurveyRequired' end
+		if room.Survey and not p.Milestones[room.Survey]then return false,'SurveyRequired' end
+  if room.WaterChoice then if d.WaterType~='Freshwater'and d.WaterType~='Saltwater'then return false,'WaterChoiceRequired'end elseif d.WaterType~=nil then return false,'InvalidWaterChoice' end
 		if not spend(p,room.Cost) then return false,'InsufficientCoins' end
-		unlockRoom(p,d.RoomId); once(p,'Room:'..d.RoomId,1,75); counter(p,'Upgrades',1,now)
-		result.RoomId=d.RoomId; result.CoinsSpent=room.Cost
-	elseif action=='BuyDecoration' or action=='RotateDecoration' or action=='RemoveDecoration' then
+		unlockRoom(p,d.RoomId,d.WaterType); once(p,'Room:'..d.RoomId,1,75); counter(p,'Upgrades',1,now);if d.RoomId=='ReefWing'then counter(p,'OpenReef',1,now)elseif d.RoomId=='BrineGallery'then counter(p,'OpenBrine',1,now)end
+		result.RoomId=d.RoomId; result.CoinsSpent=room.Cost;result.WaterType=d.WaterType
+	elseif action=='BuyTank' or action=='RemoveTank' then
+  local tank=C.OptionalTanks[d.TankId]; if not tank then return false,'TankNotOptional' end
+  local prior=a.Tanks[d.TankId]
+  if action=='BuyTank' then
+   if prior then return false,'TankOwned' end
+   if not a.Rooms[tank.RoomId] then return false,'RoomLocked' end
+   if a.Level<tank.Level then return false,'AquariumLevelRequired' end
+   if not spend(p,tank.Cost)then return false,'InsufficientCoins' end
+   a.Tanks[d.TankId]=P.Copy(C.Tanks[d.TankId]);result.CoinsSpent=tank.Cost;counter(p,'Upgrades',1,now)
+  else
+   if not prior then return false,'TankNotOwned' end
+   if prior.SpecimenId then return false,'StoreSpecimenFirst' end
+   a.Tanks[d.TankId]=nil
+  end
+  result.TankId=d.TankId
+ elseif action=='BuyDecoration' or action=='RotateDecoration' or action=='RemoveDecoration' then
 		local room=C.DecorationSockets[d.SocketId]; if not room or not a.Rooms[room] then return false,'InvalidSocket' end
 		local old=a.Decorations[d.SocketId]
 		if action=='RemoveDecoration' then if not old then return false,'EmptySocket' end; a.Decorations[d.SocketId]=nil
@@ -202,19 +228,19 @@ function R.ApplyOwner(p,action,d,now)
 		local s=p.Specimens[d.SpecimenId]; if not s or s.Location~='Exhibited' then return false,'ExhibitRequired' end
 		if a.Treats<=0 then return false,'NoTreat' end
 		if (a.TreatUntil[s.Id] or 0)>now then return false,'TreatAlreadyActive' end
-		a.Treats-=1; a.TreatUntil[s.Id]=now+C.Treat.Seconds
+		a.Treats-=1; a.TreatUntil[s.Id]=now+C.Treat.Seconds;counter(p,'TreatsUsed',1,now)
 	elseif action=='RenameAquarium' then
 		-- Caller must replace d.FilteredName from server text filter, never client.
 		if type(d.FilteredName)~='string' or #d.FilteredName<1 or #d.FilteredName>40 then return false,'InvalidFilteredName' end
 		a.Name=d.FilteredName
-	elseif action=='BuyFrame' or action=='SelectFrame' or action=='LevelFrame' or action=='PromoteFrame' or action=='BuyModule' then
+	elseif action=='BuyFrame' or action=='SelectFrame' or action=='LevelFrame' or action=='PromoteFrame' or action=='BuyModule' or action=='EquipModule' or action=='RemoveModule' then
 		local frameId=d.FrameId; local def=C.Frames[frameId]; if not def then return false,'UnknownFrame' end
 		local owned=p.OwnedFrames[frameId]
 		if action=='BuyFrame' then
 			if owned then return false,'FrameOwned' end
 			if p.Tier<def.Tier then return false,'ResearchTierRequired' end
 			if not spend(p,def.Price) then return false,'InsufficientCoins' end
-			p.OwnedFrames[frameId]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={}}; result.CoinsSpent=def.Price; counter(p,'Upgrades',1,now)
+			p.OwnedFrames[frameId]={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}}; p.Gear.Loadouts[frameId]={}; result.CoinsSpent=def.Price; counter(p,'Upgrades',1,now)
 		elseif not owned then return false,'FrameNotOwned'
 		elseif action=='SelectFrame' then
 			local pods,boss=P.PodCounts(p); if pods+boss>0 then return false,'UnloadFirst' end; p.ActiveFrame=frameId
@@ -230,15 +256,51 @@ function R.ApplyOwner(p,action,d,now)
 			local nextRank=owned.Rank+1; local cost=C.RankCost[nextRank]; if not spend(p,cost) then return false,'InsufficientCoins' end
 			owned.Rank=nextRank; owned.Level=1; once(p,'Rank:'..frameId..':'..nextRank,1,0); result.CoinsSpent=cost; counter(p,'Upgrades',1,now)
 		else
-			local u=C.Utility[d.ModuleId]; if not u or (u.Pressure and not def.Pressure) or (u.FrameId and u.FrameId~=frameId) then return false,'IncompatibleModule' end
-			local prior=owned.Modules[d.ModuleId] or 0; local grade=prior+1
-			if grade>owned.Rank or grade>3 then return false,'RankRequired' end
-			if prior==0 and count(owned.Modules)>=owned.Rank+1 then return false,'ModuleSlotsFull' end
-			local cost=u.GradePrices[grade]; if not spend(p,cost) then return false,'InsufficientCoins' end
-			owned.Modules[d.ModuleId]=grade; result.CoinsSpent=cost; result.ModuleId=d.ModuleId; result.Grade=grade; counter(p,'Upgrades',1,now)
+			local u=C.Utility[d.ModuleId];if not u or (u.Pressure and not def.Pressure) or (u.FrameId and u.FrameId~=frameId) then return false,'IncompatibleModule' end
+   local installed=owned.Modules[d.ModuleId];local prior=owned.OwnedModules[d.ModuleId] or 0
+   if action=='RemoveModule' then
+    if not installed then return false,'ModuleNotInstalled' end
+    if frameId==p.ActiveFrame and d.ModuleId=='PodRack' then local pods=P.PodCounts(p);local grams=P.PodMassCounts(p);if pods>def.Pods or grams>def.PodMassGrams then return false,'UnloadFirst' end end
+    owned.Modules[d.ModuleId]=nil
+   elseif action=='EquipModule' then
+    if prior<=0 then return false,'ModuleNotOwned' end
+    if installed then return false,'ModuleAlreadyInstalled' end
+    if count(owned.Modules)>=owned.Rank+1 then return false,'ModuleSlotsFull' end
+    owned.Modules[d.ModuleId]=prior;result.Grade=prior
+   else
+    local grade=prior+1;if grade>owned.Rank or grade>3 then return false,'RankRequired' end
+    local cost=u.GradePrices[grade];if not spend(p,cost)then return false,'InsufficientCoins' end
+    owned.OwnedModules[d.ModuleId]=grade
+    -- Preserve all purchased grades; install only if existing assignment or
+    -- an unoccupied utility slot. Never silently evict another installed one.
+    if installed or count(owned.Modules)<owned.Rank+1 then owned.Modules[d.ModuleId]=grade end
+    result.CoinsSpent=cost;result.Grade=grade;counter(p,'Upgrades',1,now)
+   end
+   result.ModuleId=d.ModuleId;result.Installed=owned.Modules[d.ModuleId]~=nil
 		end
 		result.FrameId=frameId
-	elseif action=='ClaimQuest' then
+	elseif action=='BuyWeapon' or action=='EquipWeapon' or action=='RemoveWeapon' or action=='UpgradeWeapon' then
+  local ok,r=Gear.Apply(p,action,d);if not ok then return false,r end;result=r;if action=='BuyWeapon' or action=='UpgradeWeapon' then counter(p,'Upgrades',1,now)end
+ elseif action=='UpdatePreferences' then
+  if type(d.Key)~='string' or not C.ValidPreference(d.Key,d.Value)then return false,'InvalidPreference' end
+  if p.Preferences[d.Key]==d.Value then return false,'PreferenceUnchanged' end
+  p.Preferences[d.Key]=d.Value;result.Key=d.Key;result.Value=d.Value
+ elseif action=='RemapControl' then
+  if type(d.Action)~='string'or not C.BindingDefaults[d.Action]or type(d.Key)~='string'or not C.AllowedBindingKeys[d.Key]then return false,'InvalidBinding'end
+  local old=p.ControlBindings[d.Action];if old==d.Key then return false,'BindingUnchanged'end
+  for other,key in pairs(p.ControlBindings)do if other~=d.Action and key==d.Key then p.ControlBindings[other]=old;result.SwappedAction=other;result.SwappedKey=old;break end end
+  p.ControlBindings[d.Action]=d.Key;result.BindingAction=d.Action;result.Key=d.Key
+ elseif action=='ResetControls' then
+  p.ControlBindings=C.NewBindings()
+ elseif action=='SkipTutorial' then
+  local tutorial=R.TutorialView(p);if p.Tutorial.Skipped then return false,'AlreadySkipped' end;if not tutorial.CanSkip then return false,'FirstActionRequired' end;p.Tutorial.Skipped=true
+ elseif action=='ClaimDailyReward' then
+  local day=P.Day(now);local claim=p.DailyRewards;local index=claim.Claims%#C.DailyRewards+1
+  if d.DayKey~=day or d.TrackIndex~=index then return false,'DailyRewardExpired' end
+  if claim.LastClaimDay>=day then return false,'DailyRewardAlreadyClaimed' end
+  local amount=C.DailyRewards[index];if p.Coins>Growth.MaxCoins-amount then return false,'WalletFull'end
+  claim.LastClaimDay=day;claim.Claims+=1;p.Coins=Growth.AddCoins(p.Coins,amount);result.CoinsAwarded=amount;result.TrackIndex=index;result.DayKey=day
+ elseif action=='ClaimQuest' then
 		if d.Kind~='Daily' and d.Kind~='Weekly' and d.Kind~='Achievements' then return false,'UnknownQuestKind' end
 		local period=p.Quests[d.Kind]
   if d.Kind=='Achievements' and d.QuestId==C.SupplyContract.Id then
@@ -253,7 +315,8 @@ function R.ApplyOwner(p,action,d,now)
 		if not q then return false,'UnknownQuest' end
 		if period.Claims[q.Id] then return false,'AlreadyClaimed' end
 		if (period.Counters[q.Counter] or 0)<q.Goal then return false,'QuestIncomplete' end
-		period.Claims[q.Id]=true; p.Coins+=q.Coins or 0; addXP(p,q.XP or 0); result.CoinsAwarded=q.Coins or 0; result.XPAwarded=q.XP or 0; result.QuestId=q.Id
+		local amount=q.Coins or 0;if p.Coins>Growth.MaxCoins-amount then return false,'WalletFull'end
+        period.Claims[q.Id]=true;p.Coins=Growth.AddCoins(p.Coins,amount);addXP(p,q.XP or 0);result.CoinsAwarded=amount; result.XPAwarded=q.XP or 0; result.QuestId=q.Id
 	else return false,'UnknownAction' end
 	R.UpdateTier(p,now)
 	return true,result
@@ -269,68 +332,180 @@ function R.CanStartMiremaw(p)
  if not kraken or (kraken.Modules.PressureSeal or 0)<1 then table.insert(missing,{Kind='Utility',Id='PressureSeal'}) end
  if not p.Milestones.DeepGrottoSurvey then table.insert(missing,{Kind='Survey',Id='DeepGrottoSurvey'}) end
  if p.Milestones.Miremaw then table.insert(missing,{Kind='MiremawAlreadyCaptured'}) end
+ for _,s in pairs(p.Specimens)do if s.SpeciesId=='MIREMAW' and (s.Location=='Pod' or s.Location=='CrashEscrow')then table.insert(missing,{Kind='MiremawAwaitingReturn'});break end end
  return #missing==0,missing
 end
-function R.SecureSpecimen(p,speciesId,sizeClass,frameId,schoolCount,quality,now)
-	local species=C.Species[speciesId]; local frame=C.Frames[frameId]
-	if not species or not frame or not C.SizeOrder[sizeClass] or frameId~=p.ActiveFrame or not p.OwnedFrames[frameId] then return false,'InvalidCapture' end
-	if not frame.Waters[species.Water] then return false,'WaterCertificationRequired' end
-	if quality~='Secure' and quality~='Perfect' then return false,'InvalidQuality' end
-	if not P.Int(schoolCount,1,7) or (schoolCount>1 and not frame.School) then return false,'InvalidSchoolCount' end
-	if count(p.Specimens)>=C.SpecimenCap then return false,'CollectionFull' end
-	local pods,boss=P.PodCounts(p); local maxPods,maxBoss=P.PodCapacity(p)
-	if species.Apex then
-		if frameId~='KRAKEN-04' or schoolCount~=1 or boss>=maxBoss then return false,'ContainmentUnavailable' end
-		if p.Milestones.Miremaw then return false,'AlreadyCapturedMiremaw' end
-        if not R.CanStartMiremaw(p) then return false,'MiremawRequirements' end
-	elseif pods>=maxPods then return false,'SpecimenPodsFull' end
-	R.Accrue(p,now)
-	local id='Specimen_'..p.OwnerUserId..'_'..p.NextSpecimen; p.NextSpecimen+=1
-	local s={Id=id,SpeciesId=speciesId,SizeClass=sizeClass,Count=schoolCount,Quality=quality,Location='Pod',CapturedAt=now}
-	p.Specimens[id]=s
-	local old=p.FishIndex[speciesId]; local first=old==nil
-	if first then old={FirstAt=now,BestSize=sizeClass,Count=0}; p.FishIndex[speciesId]=old; if not species.Apex then p.ResearchStars+=1 end end
-	old.Count+=schoolCount; if C.SizeOrder[sizeClass]>C.SizeOrder[old.BestSize] then old.BestSize=sizeClass end
-	counter(p,'Captures',schoolCount,now); if schoolCount>1 then counter(p,'SchoolCaptures',1,now) end
-	frameXP(p,if species.Rarity=='Common' then 35 elseif species.Rarity=='Uncommon' then 50 else 75)
-	if species.Apex then
-		once(p,'Miremaw',3,75); unlockRoom(p,'ApexHall'); counter(p,'Miremaw',1,now)
-	end
-	R.UpdateTier(p,now)
-	return true,{SpecimenId=id,SpeciesId=speciesId,FirstDiscovery=first,Count=schoolCount,Quality=quality,Location='Pod'}
+function R.CanSecureSpecimen(p,speciesId,sizeClass,frameId,schoolCount,schoolSizes,expeditionId)
+ local species,frame=C.Species[speciesId],C.Frames[frameId]
+ if not species or not frame or not C.SizeOrder[sizeClass] or frameId~=p.ActiveFrame or not p.OwnedFrames[frameId] then return false,'InvalidCapture' end
+ if p.CrashRecovery then return false,'CrashRecoveryRequired' end
+ if expeditionId~=nil and (not P.ExpeditionParts(expeditionId,p.OwnerUserId) or P.IsFinalized(p,expeditionId)) then return false,'ExpeditionFinalized' end
+ if not frame.Waters[species.Water] then return false,'WaterCertificationRequired' end
+ if not P.Int(schoolCount,1,7) or (schoolCount>1 and not frame.School) then return false,'InvalidSchoolCount' end
+ local mass=C.SpecimenMassGrams(speciesId,sizeClass,schoolCount,schoolSizes)
+ if not mass then return false,'InvalidSchoolSizes' end
+ if count(p.Specimens)>=C.SpecimenCap then return false,'CollectionFull' end
+ local pods,boss=P.PodCounts(p);local maxPods,maxBoss=P.PodCapacity(p)
+ local grams,large=P.PodMassCounts(p);local maxGrams,maxLarge=P.PodMassCapacity(p)
+ if species.Apex then
+  if frameId~='KRAKEN-04' or schoolCount~=1 or boss>=maxBoss then return false,'ContainmentUnavailable' end
+  if p.Milestones.Miremaw then return false,'AlreadyCapturedMiremaw' end
+  if not R.CanStartMiremaw(p)then return false,'MiremawRequirements' end
+  if large+mass>maxLarge then return false,{Reason='CargoWeightFull',UsedKg=large/1000,CapacityKg=maxLarge/1000,AttemptKg=mass/1000}end
+ else
+  if pods>=maxPods then return false,'SpecimenPodsFull' end
+  if grams+mass>maxGrams then return false,{Reason='CargoWeightFull',UsedKg=grams/1000,CapacityKg=maxGrams/1000,AttemptKg=mass/1000}end
+ end
+ return true,mass
 end
-function R.Unload(p,now)
-	R.Accrue(p,now); local ids={}
-	for id,s in pairs(p.Specimens) do if s.Location=='Pod' then s.Location='Stored'; table.insert(ids,id) end end
-	table.sort(ids); if #ids==0 then return false,'NoPods' end
-	counter(p,'Unloaded',#ids,now); return true,{UnloadedIds=ids,Count=#ids}
+function R.SecureSpecimen(p,speciesId,sizeClass,frameId,schoolCount,quality,now,schoolSizes,expeditionId)
+ if quality~='Secure' and quality~='Perfect' then return false,'InvalidQuality'end
+ local ok,mass=R.CanSecureSpecimen(p,speciesId,sizeClass,frameId,schoolCount,schoolSizes,expeditionId);if not ok then return false,mass end
+ local species=C.Species[speciesId];R.Accrue(p,now)
+ local id='Specimen_'..p.OwnerUserId..'_'..p.NextSpecimen;p.NextSpecimen+=1
+ local s={Id=id,SpeciesId=speciesId,SizeClass=sizeClass,Count=schoolCount,Quality=quality,Location='Pod',CapturedAt=now,MassGrams=mass,SchoolSizes=schoolSizes,ExpeditionId=expeditionId};p.Specimens[id]=s
+ local old=p.FishIndex[speciesId];local first=old==nil;local best=C.SchoolBestSize(sizeClass,schoolCount,schoolSizes)
+ if first then old={FirstAt=now,BestSize=best,Count=0};p.FishIndex[speciesId]=old;if not species.Apex then p.ResearchStars+=1 end end
+ old.Count+=schoolCount;if C.SizeOrder[best]>C.SizeOrder[old.BestSize]then old.BestSize=best end
+ counter(p,'Captures',schoolCount,now);if schoolCount>1 then counter(p,'SchoolCaptures',1,now)end
+ frameXP(p,if species.Rarity=='Common'then 35 elseif species.Rarity=='Uncommon'then 50 else 75)
+ -- The giant's permanent completion/title/trophy is banked only when it
+ -- physically returns, or a crash escrow is explicitly recovered and paid.
+ R.UpdateTier(p,now)
+ return true,{SpecimenId=id,SpeciesId=speciesId,FirstDiscovery=first,Count=schoolCount,Quality=quality,Location='Pod',MassGrams=mass,MassKg=mass/1000,SchoolSizes=schoolSizes,ExpeditionId=expeditionId}
+end
+local function bankSpecimens(p,ids,now)
+ local apex=false;local totalFish,totalGrams=0,0
+ for _,id in ipairs(ids)do local s=p.Specimens[id];s.Location='Stored';totalFish+=s.Count;totalGrams+=s.MassGrams;if s.SpeciesId=='MIREMAW'then apex=true end end
+ counter(p,'Unloaded',#ids,now)
+ local result={UnloadedIds=ids,Count=#ids,FishCount=totalFish,MassKg=totalGrams/1000,CoinsAwarded=0,Empty=#ids==0}
+ if apex then
+  if once(p,'Miremaw',3,75) then unlockRoom(p,'ApexHall');counter(p,'Miremaw',1,now)end
+  if once(p,'MiremawRewardBanked',0,0)then local wallet,award=Growth.AddCoins(p.Coins,C.MiremawReturnReward);p.Coins=wallet;p.Trophies.MiremawKeeper=true;result.CoinsAwarded=award;result.TrophyId='MiremawKeeper';result.TrophyTitle=C.MiremawTrophyTitle;result.BossReward=true end
+ end
+ R.UpdateTier(p,now);return result
+end
+function R.Unload(p,now,expeditionId)
+ if p.CrashRecovery then return false,'CrashRecoveryRequired' end
+ if expeditionId~=nil then
+  if not P.ExpeditionParts(expeditionId,p.OwnerUserId) or P.IsFinalized(p,expeditionId)then return false,'ExpeditionFinalized' end
+ end
+ R.Accrue(p,now);local ids={}
+ -- Nil is trusted first-admission recovery of pre-existing durable pods only;
+ -- actual ordinary dock calls use their exact accepted expedition ID.
+ for id,s in pairs(p.Specimens)do if s.Location=='Pod' and (expeditionId==nil or s.ExpeditionId==expeditionId)then table.insert(ids,id)end end
+ table.sort(ids)
+ if expeditionId~=nil then P.FinalizeExpedition(p,expeditionId,'Returned',now)else
+  -- Seal old-world recovery IDs too, so late receipts can't resurrect banked pods.
+  for _,id in ipairs(ids)do local exp=p.Specimens[id].ExpeditionId;if exp and not P.IsFinalized(p,exp)then P.FinalizeExpedition(p,exp,'Returned',now)end end
+ end
+ local result=bankSpecimens(p,ids,now);result.ExpeditionId=expeditionId;return true,result
+end
+function R.PrepareCrashCargo(p,escrowId,expeditionId,now)
+ if not P.Id(escrowId) or not P.ExpeditionParts(expeditionId,p.OwnerUserId)then return false,'InvalidCrashProof'end
+ if p.CrashRecovery then return false,'CrashRecoveryRequired'end
+ if P.IsFinalized(p,expeditionId)then return false,'ExpeditionFinalized'end
+ R.Accrue(p,now)
+ local ids={};local fish,mass=0,0
+ for id,s in pairs(p.Specimens)do if s.Location=='Pod' and s.ExpeditionId==expeditionId then
+  s.Location='CrashEscrow';table.insert(ids,id);fish+=s.Count;mass+=s.MassGrams
+ end end
+ table.sort(ids);P.FinalizeExpedition(p,expeditionId,'Crash',now)
+ local cost=if fish>0 then math.max(1,math.ceil(p.Coins/10))else 0
+ if fish>0 then p.CrashRecovery={EscrowId=escrowId,ExpeditionId=expeditionId,Count=fish,SpecimenCount=#ids,MassGrams=mass,Cost=cost,At=now}end
+ return true,{EscrowId=escrowId,ExpeditionId=expeditionId,EscrowedIds=ids,Count=fish,SpecimenCount=#ids,MassKg=mass/1000,Cost=cost,Empty=fish==0,Resolved=fish==0,CoinsAwarded=0}
+end
+function R.ResolveCrash(p,escrowId,choice,now)
+ local escrow=p.CrashRecovery
+ if not escrow or escrow.EscrowId~=escrowId then return false,'NoCrashRecovery'end
+ if choice~='Recover'and choice~='Leave'then return false,'InvalidRecoveryChoice'end
+ if choice=='Recover'and p.Coins<escrow.Cost then return false,'InsufficientCoins'end
+ local ids={};for id,s in pairs(p.Specimens)do if s.Location=='CrashEscrow'and s.ExpeditionId==escrow.ExpeditionId then table.insert(ids,id)end end;table.sort(ids)
+ if #ids~=escrow.SpecimenCount then return false,'InvalidCrashEscrow'end
+ local result={Action='ResolveCrash',EscrowId=escrowId,ExpeditionId=escrow.ExpeditionId,Choice=choice,Count=escrow.Count,SpecimenCount=escrow.SpecimenCount,MassKg=escrow.MassGrams/1000,CoinsSpent=0,CoinsAwarded=0,Resolved=true}
+ if choice=='Recover'then
+  p.Coins-=escrow.Cost;result.CoinsSpent=escrow.Cost
+  local banked=bankSpecimens(p,ids,now);result.RecoveredIds=banked.UnloadedIds;result.CoinsAwarded=banked.CoinsAwarded;result.TrophyId=banked.TrophyId;result.TrophyTitle=banked.TrophyTitle;result.BossReward=banked.BossReward
+ else
+  for _,id in ipairs(ids)do p.Specimens[id]=nil end;result.LostIds=ids
+ end
+ p.CrashRecovery=nil;return true,result
 end
 function R.Milestone(p,kind,value,now)
 	R.Accrue(p,now)
 	if kind=='Sonar' then counter(p,'Sonar',1,now); if value=='PEBBLEFIN' then counter(p,'FirstContact',1,now) end
 	elseif kind=='Event' and C.EventIds[value] then once(p,'Event:'..value,1,40); counter(p,'Events',1,now); frameXP(p,50)
 	elseif kind=='Survey' and C.SurveyIds[value] then if once(p,value,2,0) then frameXP(p,80); counter(p,value,1,now) end
-	elseif kind=='PressurePrepared' and value==true then if not R.PressurePrepared(p) then return false,'PreparationRequired' end; once(p,'PressurePrepared',0,0)
+	elseif kind=='Boarded' and value==true then once(p,'Boarded',0,0)
+ elseif kind=='Moved' and value==true then once(p,'Moved',0,0)
+ elseif kind=='PressurePrepared' and value==true then if not R.PressurePrepared(p) then return false,'PreparationRequired' end; once(p,'PressurePrepared',0,0)
 	else return false,'InvalidMilestone' end
 	R.UpdateTier(p,now); return true,{Kind=kind,Value=value}
 end
+function R.TutorialView(p)
+ local c=p.Quests.Achievements.Counters;local caught=(c.Captures or 0)>0;local delivered=(c.Unloaded or 0)>0;local chosen=(c.NewExhibits or 0)>0 or (c.FirstSale or 0)>0;local upgraded=(c.Upgrades or 0)>0
+ local boarded=p.Milestones.Boarded or caught;local moved=p.Milestones.Moved or caught;local scanned=(c.FirstContact or 0)>0 or caught
+ local steps={
+  {Id='Board',Title='Board your sub',Hint='Follow the dock marker to GUPPY-01.',Target='BoardingPoint',Done=boarded},
+  {Id='Move',Title='Move into water',Hint='Move forward and change depth.',Done=moved},
+  {Id='Sonar',Title='Scan for fish',Hint='Use Sonar to reveal a Pebblefin.',Done=scanned},
+  {Id='Capture',Title='Catch a fish',Hint='Approach a Pebblefin and use capture mode.',Done=caught},
+  {Id='Return',Title='Return to dock',Hint='Follow Home to the marked dock.',Target='Home',Done=delivered},
+  {Id='Choose',Title='Exhibit or sell',Hint='Open Animals in your aquarium.',Target='OwnAquarium',Done=chosen},
+  {Id='Income',Title='Collect your coins',Hint='Exhibit a fish, then use your register.',Target='OwnRegister',Done=(c.Collections or 0)>0 or (c.Visitors or 0)>=10},
+  {Id='Upgrade',Title='Buy an upgrade',Hint='Choose a tank, room or utility module.',Target='OwnBuildOrForge',Done=upgraded},
+ }
+ local nextIndex=nil;for i,row in ipairs(steps)do if not row.Done then nextIndex=i;break end end
+ local row=if nextIndex then steps[nextIndex] else nil
+ if row and row.Id=='Return' then local pods,boss=P.PodCounts(p);if pods+boss==0 and not p.CrashRecovery then row.Id='Capture';row.Title='Catch a fish';row.Target='BoardingPoint';row.Hint='Bring a fish home.'end end
+ if row and row.Id=='Income' then
+  local visible=false;local stored=false;for _,s in pairs(p.Specimens)do if s.Location=='Exhibited'then visible=true elseif s.Location=='Stored'then stored=true end end
+  if not visible then if stored then row.Title='Exhibit a fish';row.Target='OwnAquarium';row.Hint='Choose a compatible empty tank.' else row.Title='Catch another fish';row.Target='BoardingPoint';row.Hint='Bring one more fish home.' end end
+ elseif row and row.Id=='Upgrade' then
+  if p.Aquarium.Level>=2 and not p.Aquarium.Rooms.ReefWing and p.Coins>=C.Rooms.ReefWing.Cost then row.Target='OwnBuildTerminal';row.Title='Open Reef Wing'
+  elseif not p.Aquarium.Tanks.TankStarterC and p.Coins>=C.OptionalTanks.TankStarterC.Cost then row.Target='OwnBuildTerminal';row.Title='Buy a tank'
+  elseif p.Coins>=C.Utility.SonarLens.GradePrices[1] then row.Target='GarageButton';row.Title='Buy an upgrade';row.Hint='Open Garage and choose an upgrade.'
+  else row.Target='BoardingPoint';row.Title='Earn more coins' end
+ end
+ local returning=p.LegacyReturning==true or (p.Migration and (p.Migration.LegacyProfileFound==true or p.Migration.LegacyFishingFound==true))
+ return {Step=nextIndex or #steps,Total=#steps,Id=if row then row.Id else 'Complete',Title=if row then row.Title else 'Find new fish',Hint=if row then row.Hint else 'Choose a fish, room or fleet goal.',Target=if row then row.Target else nil,CanSkip=not p.Tutorial.Skipped and nextIndex~=nil and (boarded or scanned or caught or returning)==true,Completed=nextIndex==nil,Skipped=p.Tutorial.Skipped==true}
+end
+function R.DailyRewardView(p,now)
+ local day=P.Day(now);local q=p.DailyRewards;local index=q.Claims%#C.DailyRewards+1;local claimed=q.LastClaimDay==day;local done=q.Claims%#C.DailyRewards
+ if done==0 and q.Claims>0 and claimed then done=#C.DailyRewards end
+ local rows={};for i,coins in ipairs(C.DailyRewards)do table.insert(rows,{TrackIndex=i,Coins=coins,Claimed=i<=done,Current=i==index and not claimed})end
+ return {DayKey=day,NextIndex=index,CanClaim=q.LastClaimDay<day,ClaimedToday=claimed,NextCoins=C.DailyRewards[index],Rows=rows}
+end
+-- Small read-only server DTO: capture snapshots run at 10 Hz, so never
+-- clone a large stored collection, forecast income, or build quests here.
+-- Shared with the full owner view to keep all mass/count and gear fields exact.
+function R.CaptureView(p)
+ local pods,boss=P.PodCounts(p);local podCap,bossCap=P.PodCapacity(p)
+ local mass,large,fish,giant=P.PodMassCounts(p);local cap,largeCap=P.PodMassCapacity(p)
+ return {OwnerUserId=p.OwnerUserId,Revision=p.Revision,ActiveFrame=p.ActiveFrame,PodCount=pods,LargePodCount=boss,PodCapacity=podCap,LargePodCapacity=bossCap,
+  PodMassKg=mass/1000,LargePodMassKg=large/1000,PodMassCapacityKg=cap/1000,LargePodMassCapacityKg=largeCap/1000,
+  PodMassRemainingKg=math.max(0,cap-mass)/1000,LargePodMassRemainingKg=math.max(0,largeCap-large)/1000,PodFishCount=fish,LargePodFishCount=giant,CargoOverLimit=mass>cap or large>largeCap,Gear=Gear.View(p)}
+end
 function R.View(p,now)
 	local copy={}; for k,v in pairs(p) do if k~='Receipts' and k~='ReceiptOrder' and k~='Migration' then copy[k]=P.Copy(v) end end; R.Accrue(copy,now); local forecast=R.Forecast(copy,now)
-	copy.Aquarium.VisitorsPerMin=forecast.VisitorsPerMin; copy.Aquarium.CoinsPerMin=forecast.CoinsPerMin; copy.Aquarium.AttractionPoints=forecast.AttractionPoints; copy.Aquarium.RoomFlowCap=forecast.RoomFlowCap
+	copy.Aquarium.VisitorsPerMin=forecast.VisitorsPerMin; copy.Aquarium.CoinsPerMin=forecast.CoinsPerMin; copy.Aquarium.AttractionPoints=forecast.AttractionPoints; copy.Aquarium.RoomFlowCap=forecast.RoomFlowCap;copy.Aquarium.AccreditationView=Growth.View(copy);copy.Aquarium.Ticket=forecast.Ticket
  copy.Aquarium.VisibleVisitorTarget=if forecast.VisitorsPerMin>0 then math.min(C.VisibleVisitorCap,math.max(1,math.ceil(forecast.VisitorsPerMin/2))) else 0
  local variety,rare={},0; for _,t in pairs(copy.Aquarium.Tanks) do if t.SpecimenId then local s=copy.Specimens[t.SpecimenId];variety[s.SpeciesId]=true;if C.Species[s.SpeciesId].Rarity=='Rare' or C.Species[s.SpeciesId].Apex then rare+=1 end end end
  copy.Aquarium.Prestige=count(copy.Aquarium.Rooms)*10+count(variety)*3+rare*5+count(copy.Aquarium.Decorations)
  copy.FrameRequirements,copy.RoomRequirements=R.UnlockView(copy)
-	copy.Quests=R.QuestView(copy); copy.PodCount,copy.LargePodCount=P.PodCounts(copy); copy.PodCapacity,copy.LargePodCapacity=P.PodCapacity(copy)
-	for _,s in pairs(copy.Specimens) do local c=C.Species[s.SpeciesId]; s.SaleCoins=R.SpecimenPrice(s); s.Sellable=s.SaleCoins~=nil; s.Rarity=c.Rarity; s.WaterType=c.Water; s.AttractionPoints=c.Attraction end
+ local tankReq={};for id,t in pairs(C.OptionalTanks)do local owned=copy.Aquarium.Tanks[id];tankReq[id]={TankId=id,RoomId=t.RoomId,Cost=t.Cost,Level=t.Level,Owned=owned~=nil,CanBuy=not owned and copy.Aquarium.Rooms[t.RoomId]==true and copy.Aquarium.Level>=t.Level and copy.Coins>=t.Cost,CanRemove=owned~=nil and owned.SpecimenId==nil}end
+ copy.Aquarium.TankRequirements=tankReq;copy.DailyRewards=R.DailyRewardView(copy,now);copy.LegacyReturning=p.Migration and (p.Migration.LegacyProfileFound==true or p.Migration.LegacyFishingFound==true)or false;copy.Tutorial=R.TutorialView(copy)
+	copy.Quests=R.QuestView(copy);for key,value in pairs(R.CaptureView(copy))do copy[key]=value end
+	for _,s in pairs(copy.Specimens) do local c=C.Species[s.SpeciesId]; s.MassKg=s.MassGrams/1000;s.SaleCoins=R.SpecimenPrice(s); s.Sellable=s.SaleCoins~=nil and s.Location~='CrashEscrow'; s.Rarity=c.Rarity; s.WaterType=c.Water; s.AttractionPoints=c.Attraction end
 	copy.Surveys={SaltwaterSurvey=copy.Milestones.SaltwaterSurvey==true,DeepGrottoSurvey=copy.Milestones.DeepGrottoSurvey==true};copy.EventsCompleted={};for eventId in pairs(C.EventIds)do copy.EventsCompleted[eventId]=copy.Milestones['Event:'..eventId]==true end
- local eligible,missing=R.CanStartMiremaw(copy);copy.Miremaw={Eligible=eligible,Completed=copy.Milestones.Miremaw==true,Missing=missing}
+ local eligible,missing=R.CanStartMiremaw(copy);copy.Miremaw={Eligible=eligible,Completed=copy.Milestones.Miremaw==true,Missing=missing,RewardBanked=copy.Milestones.MiremawRewardBanked==true,TrophyTitle=if copy.Trophies.MiremawKeeper then C.MiremawTrophyTitle else nil}
  local migration=p.Migration
  if migration and migration.Status=='Complete' then
   local legacy=migration.LegacyProfile
   copy.LegacyAccount={Found=migration.LegacyProfileFound or migration.LegacyFishingFound,Archived=true,CompatibleSettings=P.Copy(migration.CompatibleSettings),UnlockedCosmetics=if legacy then P.Copy(legacy.UnlockedCosmetics) else nil,EquippedCosmetics=if legacy then P.Copy(legacy.EquippedCosmetics) else nil}
  end
- copy.Receipts=nil; copy.ReceiptOrder=nil; copy.Migration=nil; copy.NextSpecimen=nil; copy.Milestones=nil; copy.FirstExhibits=nil
+ if copy.CrashRecovery then local e=copy.CrashRecovery;e.MassKg=e.MassGrams/1000;e.CanAfford=copy.Coins>=e.Cost;e.Specimens={};for _,s in pairs(copy.Specimens)do if s.Location=='CrashEscrow'then table.insert(e.Specimens,P.Copy(s))end end;table.sort(e.Specimens,function(a,b)return a.Id<b.Id end)end
+ copy.FinalizedExpeditions=nil;copy.Receipts=nil; copy.ReceiptOrder=nil;copy.Analytics=nil; copy.Migration=nil; copy.NextSpecimen=nil; copy.Milestones=nil; copy.FirstExhibits=nil
 	return copy
 end
 return R

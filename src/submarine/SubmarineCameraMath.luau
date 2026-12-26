@@ -3,7 +3,6 @@
 -- unrestricted physical submarine orientation. No vehicle pose writes.
 local M={}
 local PI=math.pi
-local function finite(x:any):boolean return type(x)=="number"and x==x and math.abs(x)<math.huge end
 local function wrap(x:number):number return (x+PI)%(2*PI)-PI end
 local function safeUnit(v:Vector3,fallback:Vector3):Vector3 return if v.Magnitude>.0001 then v.Unit else fallback end
 function M.updateHeading(previous:number?,look:Vector3,dt:number):number
@@ -13,8 +12,11 @@ function M.updateHeading(previous:number?,look:Vector3,dt:number):number
 	if h.Magnitude<.16 then return previous or 0 end
 	local target=math.atan2(h.X,-h.Z)
 	if previous==nil then return target end
-	local a=1-math.exp(-math.clamp(dt,0,.1)*4.5)
-	return previous+wrap(target-previous)*a
+	local elapsed=math.clamp(dt,0,.1)
+	local a=1-math.exp(-elapsed*4.5)
+	-- A zenith crossing may reverse the projected heading by π.
+	-- Cap camera pursuit angular speed as well as exponential damping.
+	return previous+math.clamp(wrap(target-previous)*a,-2.2*elapsed,2.2*elapsed)
 end
 function M.minimumDistance(size:Vector3):number
 	-- Outside the actual conservative oriented hull at every angle.
@@ -46,5 +48,12 @@ function M.look(position:Vector3,focus:Vector3,bodyUp:Vector3,rollFollow:boolean
 		projected=if y.Magnitude>.08 then y else Vector3.xAxis-forward*forward.X
 	end
 	return CFrame.lookAt(position,focus,safeUnit(projected,Vector3.yAxis))
+end
+-- Bounded local camera response to an actual replicated damage delta.
+-- No perpetual shake, no effect on flight pose, exact zero for comfort.
+function M.damageOffset(age:number,damage:number,reduced:boolean):Vector3
+	if reduced or age<0 or age>=.28 or damage<=0 then return Vector3.zero end
+	local envelope=(1-age/.28)^2*math.min(.30,.055+damage*.003)
+	return Vector3.new(math.sin(age*39)*envelope,math.sin(age*31)*envelope*.45,0)
 end
 return M

@@ -170,11 +170,23 @@ check(svc:ApplyDamage(1,new.Generation,30,"Fixture"),"trusted fictional damage")
 new=svc:GetState(1);check(new.Shield==20 and new.Hull==100,"shield first")
 check(svc:ApplyDamage(1,new.Generation,100,"Fixture"),"bounded game hit")
 check(svc:ApplyDamage(1,new.Generation,50,"Fixture"),"bounded game hit causes recall")
-new=svc:GetState(1);check(new.Phase=="Docked"and new.Hull==100 and new.DockBusy and dockReceipts[1].Reason=="EmergencyRecall","emergency recalls safe dock, transaction pending")
+new=svc:GetState(1);local crashedY=new.Position.Y
+check(new.Phase=="Crash"and new.Hull==0 and new.CrashEndsAt>now,"actual zero hull begins noncontrollable sink")
+check(not svc:HandleInput(1,{Generation=new.Generation,InputEpoch=new.InputEpoch,Sequence=1,Surge=1}),"crash neutral lease denies all pilot input")
+check(not svc:ApplyDamage(1,new.Generation,10,"Fixture"),"no extra damage or duplicate crash")
+for _=1,30 do now+=dt;svc:Step(dt)end
+check(svc:GetState(1).Phase=="Crash"and svc:GetState(1).Position.Y<crashedY-1,"actual bounded sink before return")
+for _=1,60 do now+=dt;svc:Step(dt)end
+new=svc:GetState(1);check(new.Phase=="Docked"and new.Hull==100 and new.DockBusy and new.LastRecovery=="Crash"and dockReceipts[1].Reason=="Crash","actual crash then safe dock, transaction pending")
 check(not action(1,12,"Board"),"can't board while durable unload unresolved")
 check(not svc:CompleteDockTransaction(1,new.Generation,"bad",true),"stale receipt rejected")
-check(svc:CompleteDockTransaction(1,new.Generation,dockReceipts[1].R,true),"exact durable completion")
-check(action(1,13,"Board"),"player can board again after successful durable unload")
+check(svc:MarkCrashRecovery(1,new.Generation,dockReceipts[1].R,"escrow-fixture"),"actual matching authoritative crash choice gate")
+check(not svc:ResolveCrashRecovery(1,new.Generation,"wrong-escrow"),"unrelated recovery cannot unlock boarding")
+check(svc:GetState(1).DockBusy and svc:GetState(1).CrashRecoveryPending,"persistent exact recovery decision blocks next voyage")
+check(svc:ResolveCrashRecovery(1,new.Generation,"escrow-fixture"),"exact confirmed durable Recover/Leave clears gate only")
+local oldExpedition=new.ExpeditionId
+check(action(1,13,"Board"),"player can board again after successful durable recovery choice")
+check(svc:GetState(1).ExpeditionId~=oldExpedition,"unique new trip invalidates old capture session")
 check(action(1,14,"Dock"),"actual near and slow dock accepted")
 for _=1,30 do now+=dt;svc:Step(dt) end
 check(svc:GetState(1).Phase=="Docked","continuous docking phase actually completes")

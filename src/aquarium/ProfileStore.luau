@@ -3,10 +3,23 @@
 -- with a separate schema/store and commit-before-publish for aquarium assets.
 local P=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('AquariumProfile')) else require('./AquariumProfile')
 local R=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('AquariumRules')) else require('./AquariumRules')
+local Gear=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('GearCatalog')) else require('./GearCatalog')
+local C=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('AquariumCatalog')) else require('./AquariumCatalog')
 local S={}; S.__index=S
 S.StoreName=P.StoreName
 S.LeaseSeconds=120
-local function safeCall(backend,key,fn) return pcall(function() return backend:UpdateAsync(key,fn) end) end
+S.MaxProfileBytes=1000000
+S.MaxNonUrgentBytesPerMinute=1800000
+local function safeCall(backend,key,fn)
+ return pcall(function()return backend:UpdateAsync(key,function(old,keyInfo)
+  local value=fn(old)
+  if value==nil then return nil end
+  -- Preserve existing DataStore key user association and metadata. New
+  -- legitimate profile keys are associated with their owning UserId.
+  if keyInfo then return value,keyInfo:GetUserIds(),keyInfo:GetMetadata()end
+  local uid=tonumber(string.match(key,'^User_(%d+)$'));return value,if uid then {uid}else nil
+ end)end)
+end
 local function owns(envelope,uid,token,now)
 	return type(envelope)=='table' and type(envelope.Data)=='table' and envelope.Data.OwnerUserId==uid and type(envelope.SessionLock)=='table' and envelope.SessionLock.Token==token and type(envelope.SessionLock.ExpiresAt)=='number' and envelope.SessionLock.ExpiresAt>now
 end
@@ -14,22 +27,93 @@ local function envelope(p,token,job,now) return {Data=p,SessionLock={Token=token
 function S.new(opts)
 	assert(type(opts)=='table' and opts.Backend and type(opts.Clock)=='function' and type(opts.Token)=='function' and type(opts.LegacyReader)=='function','Injected new namespace, server clock, unique token and read-only migration are mandatory')
 	assert(opts.StoreName==S.StoreName,'Unsafe store namespace')
-	return setmetatable({Backend=opts.Backend,Clock=opts.Clock,Token=opts.Token,JobId=opts.JobId or 'test',LegacyReader=opts.LegacyReader,Entries={}},S)
+	return setmetatable({Backend=opts.Backend,Clock=opts.Clock,Token=opts.Token,JobId=opts.JobId or 'test',LegacyReader=opts.LegacyReader,GetOptions=opts.GetOptions,CanWrite=opts.CanWrite,MeasureSize=opts.MeasureSize,Entries={}},S)
 end
 function S:_now() local n=self.Clock(); assert(P.Int(n,0,1e12),'Invalid server clock'); return n end
+function S:_budgetAvailable() if type(self.CanWrite)~='function'then return true end;local ok,allowed=pcall(self.CanWrite);return ok and allowed==true end
+function S:_allowWrite(e,urgent)
+ if not urgent and not self:_budgetAvailable()then return false end
+ if type(self.MeasureSize)=='function' then
+  local now=self:_now();if not e.WindowAt or now-e.WindowAt>=60 then e.WindowAt=now;e.WindowBytes=0 end
+  local estimated=e.Bytes or 4096
+  if not urgent and (e.WindowBytes or 0)+estimated>S.MaxNonUrgentBytesPerMinute then return false end
+  e.WindowBytes=(e.WindowBytes or 0)+estimated
+ end
+ return true
+end
+function S:_measured(value)
+ if type(self.MeasureSize)~='function'then return true,nil end
+ local ok,n=pcall(self.MeasureSize,value);if not ok or not P.Int(n,1,S.MaxProfileBytes)then return false,nil end;return true,n
+end
 function S:_key(uid) return 'User_'..tostring(uid) end
 function S:HasActiveLease(uid) local e=self.Entries[uid]; return e~=nil and e.Ready==true and e.LeaseUntil>self:_now() end
+function S:ReadFrameTuning(uid,frameId)local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end;return C.GetUtilityModifiers(frameId,e.Data.OwnedFrames[frameId])end
+function S:ReadEquippedGear(uid,frameId,slot) local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end;return Gear.GetEquipped(e.Data,frameId,slot)end
+function S:CaptureView(uid)
+ local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end
+ return R.CaptureView(e.Data)
+end
+function S:ReadCanSecureSpecimen(uid,speciesId,sizeClass,frameId,count,schoolSizes,expeditionId)
+ local e=self.Entries[uid];if not self:HasActiveLease(uid)then return false,'ProfileUnavailable'end
+ return R.CanSecureSpecimen(e.Data,speciesId,sizeClass,frameId,count,schoolSizes,expeditionId)
+end
+function S:ReadCanStartMiremaw(uid)
+ local e=self.Entries[uid];if not self:HasActiveLease(uid)then return false,{{Kind='ProfileUnavailable'}}end
+ return R.CanStartMiremaw(e.Data)
+end
 function S:Get(uid) local e=self.Entries[uid]; return if e and e.Ready and e.LeaseUntil>self:_now() then P.Copy(e.Data) else nil end
 function S:View(uid) local e=self.Entries[uid]; return if e and e.Ready and e.LeaseUntil>self:_now() then R.View(e.Data,self:_now()) else nil end
+-- A known admitted account whose lease expired during an outage can recover
+-- ONLY its exact still-stored token/envelope. This is lease renewal, not a
+-- fresh acquisition: never seize another token, absent/malformed data, or a
+-- regressed durable revision. Keep ambiguous mutation identity until a
+-- successful compare-and-swap rereads the true authoritative receipt.
+function S:RenewOwnLease(uid)
+ local e=self.Entries[uid]
+ if not e or type(e.Data)~='table' or not P.Id(e.Token) then return false,'ProfileUnavailable'end
+ if e.RecoveryDenied then return false,'LeaseLost'end
+ if e.Busy then return false,'ProfileBusy'end
+ if e.Ready and e.LeaseUntil>self:_now() then return true,{Recovered=false,Pending=e.PendingKey~=nil}end
+ local now=self:_now();if now<(e.NextRecoveryAt or 0)then return false,'SavePending'end
+ e.NextRecoveryAt=now+3
+ if not self:_allowWrite(e,false)then return false,'SavePending'end
+ local token=e.Token;local key,fp=e.PendingKey,e.PendingFingerprint;local revision=e.Data.Revision
+ e.Busy=true;local rejection=nil;local measured=nil
+ local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
+  local at=self:_now();rejection=nil
+  if type(old)~='table' or type(old.Data)~='table' or old.Data.OwnerUserId~=uid or type(old.SessionLock)~='table' or old.SessionLock.Token~=token then rejection='LeaseLost';return nil end
+  local p,why=P.Reconcile(old.Data,uid,at);if not p then rejection=why;return nil end
+  if p.Revision<revision then rejection='RevisionRegression';return nil end
+  local r=key and p.Receipts[key];if r and r.Fingerprint~=fp then rejection='TransactionConflict';return nil end
+  -- Pure lease-only renewal; do not mint another visit or change income,
+  -- receipts or revision. The next actual checkpoint handles accrual.
+  local out=envelope(p,token,self.JobId,at);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
+ end)
+ e.Busy=false
+ if ok and owns(result,uid,token,self:_now())then
+  local receipt=key and result.Data.Receipts[key]
+  e.Data=P.Copy(result.Data);e.Ready=true;e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes;e.PendingKey=nil;e.PendingFingerprint=nil;e.NextRecoveryAt=nil
+  return true,{Recovered=true,Pending=false,Committed=receipt~=nil,Receipt=if receipt then P.Copy(receipt.Result)else nil}
+ end
+ if ok and rejection then
+  if rejection=='LeaseLost'or rejection=='RevisionRegression'or rejection=='TransactionConflict'then e.Ready=false;e.RecoveryDenied=true;return false,'LeaseLost'end
+  return false,rejection
+ end
+ return false,'SavePending'
+end
 function S:Acquire(uid)
 	if not P.Int(uid,1,9007199254740991) then return false,'InvalidUser' end
-	local current=self.Entries[uid]; if current and current.Ready then if current.LeaseUntil>self:_now() then return true,P.Copy(current.Data),0 else return false,'LeaseExpired' end end
+	local current=self.Entries[uid];if current and current.Data then
+  if current.Ready and current.LeaseUntil>self:_now()then return true,P.Copy(current.Data),0 end
+  local renewed,why=self:RenewOwnLease(uid);if not renewed then return false,why end;return true,P.Copy(current.Data),0
+ end
 	if current and current.Busy then return false,'ProfileBusy' end
 	local token=if current then current.Token else self.Token()
 	if not P.Id(token) then return false,'InvalidLeaseToken' end
 	local e=current or {Token=token,Ready=false}; self.Entries[uid]=e; e.Busy=true
 	-- Initial migration preflight outside the yielding-forbidden UpdateAsync transform.
- local readOK, preflight=pcall(function() return self.Backend:GetAsync(self:_key(uid)) end)
+ if not self:_budgetAvailable()then e.Busy=false;return false,'LoadPending' end
+ local readOK, preflight=pcall(function() return self.Backend:GetAsync(self:_key(uid),self.GetOptions) end)
  if not readOK then e.Busy=false; return false,'LoadPending' end
  local migration=nil
  if preflight==nil then
@@ -37,44 +121,57 @@ function S:Acquire(uid)
   if not called or not migrated or type(value)~='table' or value.Status~='Complete' or value.Version~=1 then e.Busy=false; self.Entries[uid]=nil; return false,if called and type(value)=='string' then value else 'LegacyReadUnavailable' end
   migration=value
  end
- local now=self:_now(); local rejection=nil
-	local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
-		rejection=nil
+ local rejection=nil
+ if not self:_allowWrite(e,false) then e.Busy=false;return false,'LoadPending' end
+ local measured=nil
+ local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
+  local now=self:_now();rejection=nil
 		if old~=nil and (type(old)~='table' or type(old.Data)~='table') then rejection='MalformedEnvelope'; return nil end
 		local lock=old and old.SessionLock
 		if type(lock)=='table' and (lock.ExpiresAt or 0)>now and lock.Token~=token then rejection='ProfileLocked'; return nil end
 		local p,reason=P.Reconcile(old and old.Data,uid,now); if not p then rejection=reason; return nil end
-        if old==nil then if not migration then rejection='MigrationReadRequired'; return nil end; p.Migration=P.Copy(migration) end
+        if old==nil then if not migration then rejection='MigrationReadRequired'; return nil end; p.Migration=P.Copy(migration);p.Preferences=C.NewPreferences(migration.CompatibleSettings) end
         if type(p.Migration)~='table' or p.Migration.Status~='Complete' or p.Migration.Version~=1 then rejection='MigrationRequired'; return nil end
 		-- Persist cap-limited accrual before announcing new owner. If prior
 		-- Acquire wrote but its response was lost, same token is idempotent.
 		local earned=R.Accrue(p,now)
-		if old and type(lock)=='table' and lock.Token==token and P.Int(old.AcquireEarned,0,1e12) then earned=old.AcquireEarned end
-		local out=envelope(p,token,self.JobId,now); out.AcquireEarned=earned; return out
+  local sameToken=old and type(lock)=='table' and lock.Token==token
+  local firstVisit=false;local day1Return=false
+  if sameToken then
+   if P.Int(old.AcquireEarned,0,1e12)then earned=old.AcquireEarned end
+   firstVisit=old.AcquireFirstVisit==true;day1Return=old.AcquireDay1Return==true
+  else
+   local day=P.Day(now);local stats=p.Analytics
+   firstVisit=stats.Visits==0 and not stats.HistoricalUnknown
+   if not stats.HistoricalUnknown and not stats.Day1Returned and day==stats.FirstPlayDay+1 and stats.Visits>=1 then stats.Day1Returned=true;day1Return=true end
+   stats.Visits+=1;stats.LastVisitDay=math.max(stats.LastVisitDay,day)
+  end
+  local out=envelope(p,token,self.JobId,now);out.AcquireEarned=earned;out.AcquireFirstVisit=firstVisit;out.AcquireDay1Return=day1Return;local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
 	end)
 	e.Busy=false
-	if ok and owns(result,uid,token,now) then e.Data=P.Copy(result.Data); e.Ready=true; e.LeaseUntil=result.SessionLock.ExpiresAt; return true,P.Copy(e.Data),result.AcquireEarned or 0 end
+	if ok and owns(result,uid,token,self:_now()) then e.Data=P.Copy(result.Data); e.Ready=true; e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes; if measured then e.WindowBytes=math.max(e.WindowBytes or 0,measured)end;return true,P.Copy(e.Data),result.AcquireEarned or 0,result.AcquireFirstVisit==true,result.AcquireDay1Return==true end
 	if ok and rejection then self.Entries[uid]=nil; return false,rejection end
 	-- Keep same lease token for ambiguous commit; never grant plot/profile.
 	return false,'LoadPending'
 end
 function S:Transact(uid,key,fingerprint,mutation)
 	local e=self.Entries[uid]
-	if not e or not e.Ready then return false,'ProfileUnavailable' end
+	if not e or not e.Data then return false,'ProfileUnavailable' end
 	if e.Busy then return false,'ProfileBusy' end
-	if e.LeaseUntil<=self:_now() then return false,'LeaseExpired' end
+	if not e.Ready or e.LeaseUntil<=self:_now() then local renewed,why=self:RenewOwnLease(uid);if not renewed then return false,why end end
 	if e.PendingKey and (e.PendingKey~=key or e.PendingFingerprint~=fingerprint) then return false,'SavePending' end
 	if not P.Id(key) or type(fingerprint)~='string' or #fingerprint>1200 then return false,'InvalidTransaction' end
-	e.Busy=true; e.PendingKey=key; e.PendingFingerprint=fingerprint
-	local now=self:_now(); local rejection=nil; local token=e.Token
+ if not self:_allowWrite(e,false)then return false,'SavePending' end
+ e.Busy=true; e.PendingKey=key; e.PendingFingerprint=fingerprint
+	local rejection=nil; local token=e.Token;local measured=nil
 	local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
-		rejection=nil
+  local now=self:_now();rejection=nil
 		if not owns(old,uid,token,now) then rejection='LeaseLost'; return nil end
 		local p,reason=P.Reconcile(old.Data,uid,now); if not p then rejection=reason; return nil end
 		local prior=p.Receipts[key]
 		if prior then
 			if prior.Fingerprint~=fingerprint then rejection='TransactionConflict'; return nil end
-			return envelope(p,token,self.JobId,now)
+			local out=envelope(p,token,self.JobId,now);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
 		end
 		local worked,accepted,receipt=pcall(mutation,p,now)
 		if not worked then rejection='MutationFailed'; return nil end
@@ -83,13 +180,13 @@ function S:Transact(uid,key,fingerprint,mutation)
 		p.Revision+=1; receipt.Revision=p.Revision
 		P.Remember(p,key,fingerprint,receipt)
 		local valid,why=P.Validate(p,uid); if not valid then rejection=why or 'InvariantFailed'; return nil end
-		return envelope(p,token,self.JobId,now)
+  local out=envelope(p,token,self.JobId,now);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
 	end)
 	e.Busy=false
-	if ok and owns(result,uid,token,now) then
+	if ok and owns(result,uid,token,self:_now()) then
 		local saved=result.Data.Receipts[key]
 		if saved and saved.Fingerprint==fingerprint then
-			e.Data=P.Copy(result.Data); e.LeaseUntil=result.SessionLock.ExpiresAt; e.PendingKey=nil; e.PendingFingerprint=nil
+			e.Data=P.Copy(result.Data); e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes; e.PendingKey=nil; e.PendingFingerprint=nil
 			return true,P.Copy(saved.Result),P.Copy(e.Data)
 		end
 	end
@@ -97,21 +194,23 @@ function S:Transact(uid,key,fingerprint,mutation)
 	return false,'SavePending'
 end
 function S:ResolvePending(uid)
- local e=self.Entries[uid]; if not e or not e.Ready then return false,'ProfileUnavailable' end
- if e.Busy then return false,'ProfileBusy' end
- if not e.PendingKey then return true,{Pending=false} end
+ local e=self.Entries[uid];if not e or not e.Data then return false,'ProfileUnavailable'end
+ if e.Busy then return false,'ProfileBusy'end
+ if not e.Ready or e.LeaseUntil<=self:_now()then return self:RenewOwnLease(uid)end
+ if not e.PendingKey then return true,{Pending=false}end
  local token,key,fp=e.Token,e.PendingKey,e.PendingFingerprint
  local now=self:_now(); if e.LeaseUntil<=now then return false,'LeaseExpired' end
- e.Busy=true; local rejection=nil
+ if not self:_allowWrite(e,e.LeaseUntil-now<=40)then return false,'SavePending' end
+ e.Busy=true; local rejection=nil;local measured=nil
  local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
   local at=self:_now(); if not owns(old,uid,token,at) then rejection='LeaseLost';return nil end
   local p,why=P.Reconcile(old.Data,uid,at); if not p then rejection=why; return nil end
   local r=p.Receipts[key]; if r and r.Fingerprint~=fp then rejection='TransactionConflict'; return nil end
-  return envelope(p,token,self.JobId,at)
+  local out=envelope(p,token,self.JobId,at);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
  end)
  e.Busy=false
  if ok and owns(result,uid,token,self:_now()) then
-  e.Data=P.Copy(result.Data);e.LeaseUntil=result.SessionLock.ExpiresAt
+  e.Data=P.Copy(result.Data);e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes
   local r=e.Data.Receipts[key];e.PendingKey=nil;e.PendingFingerprint=nil
   return true,{Pending=false,Committed=r~=nil,Receipt=if r then P.Copy(r.Result) else nil}
  end
@@ -119,31 +218,33 @@ function S:ResolvePending(uid)
  return false,rejection or 'SavePending'
 end
 function S:Checkpoint(uid)
-	local e=self.Entries[uid]; if not e or not e.Ready then return false,'ProfileUnavailable' end
-	if e.Busy then return false,'ProfileBusy' end
-	if e.PendingKey then local resolved,reason=self:ResolvePending(uid); if not resolved then return false,reason end end
+	local e=self.Entries[uid];if not e or not e.Data then return false,'ProfileUnavailable'end
+	if e.Busy then return false,'ProfileBusy'end
+	if not e.Ready or e.LeaseUntil<=self:_now()then local renewed,why=self:RenewOwnLease(uid);if not renewed then return false,why end end
+	if e.PendingKey then local resolved,reason=self:ResolvePending(uid);if not resolved then return false,reason end end
 	local now=self:_now(); if e.LeaseUntil<=now then return false,'LeaseExpired' end
-	e.Busy=true; local token=e.Token; local rejection=nil
+ if not self:_allowWrite(e,e.LeaseUntil-now<=40)then return false,'BudgetLow' end
+ e.Busy=true; local token=e.Token; local rejection=nil;local measured=nil
 	local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
-		if not owns(old,uid,token,now) then rejection='LeaseLost'; return nil end
+  local now=self:_now();if not owns(old,uid,token,now) then rejection='LeaseLost'; return nil end
 		local p,reason=P.Reconcile(old.Data,uid,now); if not p then rejection=reason; return nil end
-		R.Accrue(p,now); p.Revision+=1; return envelope(p,token,self.JobId,now)
+		R.Accrue(p,now);p.Revision+=1;local out=envelope(p,token,self.JobId,now);local fits,size=self:_measured(out);if not fits then rejection='ProfileTooLarge';return nil end;measured=size;return out
 	end)
 	e.Busy=false
-	if ok and owns(result,uid,token,now) then e.Data=P.Copy(result.Data); e.LeaseUntil=result.SessionLock.ExpiresAt; return true,P.Copy(e.Data) end
+	if ok and owns(result,uid,token,self:_now()) then e.Data=P.Copy(result.Data); e.LeaseUntil=result.SessionLock.ExpiresAt;e.Bytes=measured or e.Bytes;return true,P.Copy(e.Data) end
 	if ok and rejection=='LeaseLost' then e.Ready=false end
 	return false,rejection or 'SavePending'
 end
 function S:Release(uid)
 	local e=self.Entries[uid]; if not e then return true end
 	if e.Busy then return false,'ProfileBusy' end
-	local now=self:_now(); local token=e.Token; e.Busy=true
+	local token=e.Token; e.Busy=true
 	-- Resolve durable state from storage itself, not a stale local copy. If a
 	-- prior transaction response was ambiguous, whichever result actually
 	-- committed remains authoritative and is preserved on release/rejoin.
 	local rejection=nil
 	local ok,result=safeCall(self.Backend,self:_key(uid),function(old)
-		if type(old)~='table' or type(old.SessionLock)~='table' or old.SessionLock.Token~=token then rejection='AlreadyReleased'; return nil end
+  local now=self:_now();if type(old)~='table' or type(old.SessionLock)~='table' or old.SessionLock.Token~=token then rejection='AlreadyReleased'; return nil end
 		local p,why=P.Reconcile(old.Data,uid,now); if not p then rejection=why; return nil end
 		R.Accrue(p,now); p.Revision+=1; return {Data=p}
 	end)

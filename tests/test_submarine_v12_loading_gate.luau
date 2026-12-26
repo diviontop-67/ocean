@@ -1,0 +1,54 @@
+-- Executes the actual mode-specific MenuBootLoader functions with strict
+-- fake UI/clock/native readiness. No Studio or network publication.
+local fs=require("@lune/fs")
+local luau=require("@lune/luau")
+local source=fs.readFile("src/menu/MenuBootLoader.luau")
+local start=assert(source:find("local function v12ArrivalMessage",1,true))
+local ending=assert(source:find("-- Title / lobby gate:",start,true))
+local actual=source:sub(start,ending-1)
+local checks=0
+local function check(v,m)checks+=1;assert(v,m)end
+local mode="SubmarineV12"
+local attrs={TT_GameplayExperience=mode,TT_SubmarineRuntimeReady=false,TT_SubmarineRuntimeError="Missing verified art",StormMenuActive=false}
+local playerAttrs={}
+local guiAttrs={}
+local world={GetAttribute=function(_,k)return attrs[k]end,FindFirstChild=function(_,k)return if k=="TempestTideV12World"and attrs.TT_SubmarineRuntimeReady then {Name=k}else nil end}
+local pg={GetAttribute=function(_,k)return guiAttrs[k]end}
+local player={GetAttribute=function(_,k)return playerAttrs[k]end,FindFirstChildOfClass=function()return pg end}
+local now,spawned,fade,status=0,{},0,nil
+local telemetry={}
+local functions=luau.load(actual.."\nreturn {Complete=completeGateAndFade,Run=runGameArrivalGate}",{environment={
+ Workspace=world,Players={LocalPlayer=player},Lighting={},
+ MenuBootLoader={LaunchSignalTimeout=10,WorldReadyTimeout=6,GameContentTimeout=5,QueueSettleTimeout=2,FadeDuration=.2,collectContent=function(_,list)list[#list+1]=true end},
+ task={wait=function(d)now+=d or .01 end,spawn=function(fn)spawned[#spawned+1]=fn end},
+ os={clock=function()return now end},setPhase=function(ctrl,p)ctrl.Phase=p end,setStatus=function(ctrl,s)status=s end,
+ setTelemetry=function(_,k,v)telemetry[k]=v end,setProgress=function(ctrl,p)ctrl.Progress=p end,fadeController=function()fade+=1;return true end,
+ destroyController=function(ctrl)ctrl._destroyed=true end,enterArrivalMode=function(ctrl,v)ctrl._arrivalMode=v end,waitForVoyageStarted=function()return true end,
+ waitQueueSettle=function()return true end,preloadBatch=function()return true,false end,
+ -- V12 not permitted to touch legacy ship/tunnel telemetry.
+ checkWorldRoots=function()error("legacy world roots must not be consulted")end,checkGameplayTelemetry=function()error("old storm telemetry must not be consulted")end,
+ appendTemplateContent=function()end,warn=function()end,
+}})()
+local function ctrl()return {_arrivalMode="Game",elements={skip={Visible=true},status={Text="Loading"}}}end
+local c=ctrl();local reason,timed=functions.Run(c,10)
+check(reason=="submarine-runtime-unavailable"and timed,"actual V12 runtime error returned, no title fake readiness")
+functions.Complete(c,reason,timed)
+check(c._contentGateReady==false and c._allowComplete==false and fade==0 and c.Phase=="error","missing art cannot show Ready or fade")
+check(status:find("assets")~=nil and telemetry.LoadingGateTimedOut==true and #spawned==1,"explicit failure status and single conditional late retry")
+attrs.TT_SubmarineRuntimeError=nil;attrs.TT_SubmarineRuntimeReady=true
+playerAttrs.TT_SubmarinePhase="Docked";guiAttrs.TT_SubmarineClientReady=true
+spawned[1]()
+check(c._contentGateReady==true and c._allowComplete==true and fade==1 and c.Phase=="ready","actual later verified owner/client readiness permits fade")
+c=ctrl();reason,timed=functions.Run(c,now+10)
+check(reason=="submarine-ready"and not timed,"actual V12 arrival uses admitted world/client path, no old waves")
+guiAttrs.TT_SubmarineClientReady=nil
+c=ctrl();reason,timed=functions.Run(c,now+.5)
+check(reason=="submarine-admission-timeout"and timed,"server-only readiness is insufficient without client HUD")
+playerAttrs.TT_V12AdmissionError="IslandFull"
+functions.Complete(c,reason,timed)
+check(c._contentGateReady==false and fade==1,"client absent prevents fake completion")
+check(status:find("six aquarium plots")~=nil,"actual full-island admission reason visible")
+attrs.TT_GameplayExperience=nil
+c=ctrl();functions.Complete(c,"legacy-timeout",true)
+check(c._contentGateReady==true and fade==2,"legacy timeout behavior retained unchanged")
+print("V1.2 ACTUAL LOADING GATE",checks,"checks")

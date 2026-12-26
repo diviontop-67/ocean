@@ -8,7 +8,7 @@ local knownEvents={Stormfront=true,Whirlpool=true,SiltBloom=true}
 local function finite(n)return type(n)=='number' and n==n and math.abs(n)<1e12 end
 local function vec(p) if typeof(p)=='Vector3' then return p end; if type(p)=='table' and finite(p.X) and finite(p.Y) and finite(p.Z) then return V.new(p.X,p.Y,p.Z) end;return nil end
 local function active(s)return s and (s.Phase=='Flight' or s.Phase=='Capture') and s.Hull>0 end
-local function session(s)return tostring(s.WorldSessionId)..':'..s.Generation..':'..s.VehicleId end
+local function session(s)return s.ExpeditionId or (tostring(s.WorldSessionId)..':'..s.Generation..':'..s.VehicleId)end
 local function quest(snapshot,kind,id)
  local q=snapshot and snapshot.Quests and snapshot.Quests[kind];if not q then return nil end
  for _,row in ipairs(q)do if row.Id==id then return row end end;return nil
@@ -31,7 +31,7 @@ end
 function R:_owner(uid,s,a)
  local st=self.O.Aquarium:GetOwnerState(uid);if not st or st.Generation~=a.Generation or st.ActiveFrame~=s.FrameId then return nil end
  local row=self.Owners[uid]
- if not row or row.VehicleGeneration~=s.Generation or row.PlotGeneration~=a.Generation then row={VehicleGeneration=s.Generation,PlotGeneration=a.Generation,Revision=0};self.Owners[uid]=row end
+ if not row or row.VehicleGeneration~=s.Generation or row.PlotGeneration~=a.Generation then row={VehicleGeneration=s.Generation,PlotGeneration=a.Generation,Revision=0,ExpeditionId=s.ExpeditionId};self.Owners[uid]=row elseif row.ExpeditionId~=s.ExpeditionId then row.ExpeditionId=s.ExpeditionId;row.SonarSequence=nil;row.ScanSite=nil;row.ScanAt=nil;row.StartedAt=nil;row.LastAt=nil;row.FirstActivePosition=nil;row.Signature=nil end
  return row,st
 end
 function R:_siteAllowed(site,s,p)
@@ -80,15 +80,15 @@ function R:OnSonar(uid,proof)
  local daily=quest(p,'Daily','Sonar5');local first=quest(p,'Achievements','FirstContact')
  local pending=0;local q=self.Queues[uid];if q then for _,item in ipairs(q.Items)do if item.Kind=='Sonar' then pending+=1 end end end
  if (proof.HasPebblefin and first and first.Progress<first.Goal and pending==0) or (daily and daily.Progress+pending<daily.Goal) then
-  local key='research/sonar/'..self.O.WorldId..'/'..s.Generation..'/'..proof.Sequence
+  local key=if s.ExpeditionId then 'rs/'..s.ExpeditionId..'/'..proof.Sequence else 'research/sonar/'..self.O.WorldId..'/'..s.Generation..'/'..proof.Sequence
   self:_queue(uid,key,'Sonar',if proof.HasPebblefin then 'PEBBLEFIN' else 'Scan')
  end
  return true
 end
 function R:OnEventCompleted(uid,proof)
- if not self.Live or type(proof)~='table' or proof.OwnerUserId~=uid or proof.WorldSessionId~=self.O.WorldId or not knownEvents[proof.Kind] or not P.Id(proof.EventId) or not finite(proof.ParticipatedSeconds) or proof.ParticipatedSeconds<15 or proof.CompletedAt>self.O.Now()+1 then return false,'InvalidEventProof' end
+ if not self.Live or type(proof)~='table' or proof.OwnerUserId~=uid or proof.WorldSessionId~=self.O.WorldId or not knownEvents[proof.Kind] or not P.Id(proof.EventId) or not finite(proof.ParticipatedSeconds) or proof.ParticipatedSeconds<15 or not finite(proof.CompletedAt) or proof.CompletedAt>self.O.Now()+1 then return false,'InvalidEventProof' end
  if type(self.O.VerifyEventProof)~='function' or self.O.VerifyEventProof(uid,proof)~=true then return false,'UnverifiedEventProof' end
- local s,a=self:_actor(uid);if not s or proof.VehicleGeneration~=s.Generation then return false,'StaleEventProof' end
+ local s=self:_actor(uid);if not s or proof.VehicleGeneration~=s.Generation then return false,'StaleEventProof' end
  local key='research/event/'..self.O.WorldId..'/'..proof.EventId
  return self:_queue(uid,key,'Event',proof.Kind)
 end
@@ -96,6 +96,10 @@ function R:_update(uid)
  local s,a=self:_actor(uid);if not s then self.Owners[uid]=nil;return end
  local row,p=self:_owner(uid,s,a);if not row then return end
  local site=self:_near(uid,s,p);local now=self.O.Now();local progress=0;local needs=true
+ if active(s) and self.O.Vehicle:IsActive(uid,s.Generation) then
+  if p.Tutorial and not p.Tutorial.Skipped and p.Tutorial.Id=='Board' then self:_queue(uid,'research/board/'..self.O.WorldId,'Boarded',true)end
+  local pos=vec(s.Position);if pos then row.FirstActivePosition=row.FirstActivePosition or pos;if p.Tutorial and not p.Tutorial.Skipped and p.Tutorial.Id=='Move' and (pos-row.FirstActivePosition).Magnitude>=12 then self:_queue(uid,'research/move/'..self.O.WorldId,'Moved',true)end end
+ end
  local nearId=site and site.Id or nil
  if not site or row.ScanSite~=nearId or not row.ScanAt or now-row.ScanAt>scanWindow then row.StartedAt=nil;row.LastAt=nil;row.ScanSite=nil;row.ScanAt=nil
  else

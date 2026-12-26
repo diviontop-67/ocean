@@ -2,6 +2,7 @@
 -- Native Roblox server adapter. Anchored kinematic arcade hull; one
 -- invisible oriented box is the actual movement sweep, art is decorative.
 -- No client ownership or writes to other player's assembly.
+local Rig=if script and script.Parent then require(game:GetService("ReplicatedStorage"):WaitForChild("SubmarineShared"):WaitForChild("SubmarineVisualRig"))else require("./SubmarineVisualRig")
 local Adapter={}
 Adapter.__index=Adapter
 local function finite(x)return type(x)=="number"and x==x and math.abs(x)<math.huge end
@@ -49,9 +50,9 @@ end
 -- Preserve authored rigid/articulated joint components. Only one new
 -- root weld per disconnected BasePart graph, never weld a child across an
 -- existing Motor6D hinge and stop its intended animation.
-local function weldComponents(root,parts,visual)
+local function weldComponents(root,parts,visual,moving)
 	local parent={}
-	for _,p in ipairs(parts)do parent[p]=p end
+	for _,p in ipairs(parts)do if not moving[p]then parent[p]=p end end
 	local function find(x)
 		local p=parent[x];if p==nil then return nil end
 		while p~=parent[p]do p=parent[p]end
@@ -70,6 +71,7 @@ local function weldComponents(root,parts,visual)
 	local selected={}
 	for _,p in ipairs(parts)do
 		local component=find(p)
+		if component==nil then continue end
 		local previous=selected[component]
 		-- Prefer a non-moving base of the authored Motor6D tree. The
 		-- component remains articulated rather than anchoring a moving leaf.
@@ -229,7 +231,10 @@ function Adapter:_authored(root,model,frame,pose)
 	local success=pcall(function()clone:PivotTo(delta*clone:GetPivot())end)
 	if not success then clone:Destroy();return nil end
 	for _,p in ipairs(parts)do decorate(p);if p==marker then p.Transparency=1 end end
-	clone.Parent=model;weldComponents(root,parts,clone)
+	clone.Parent=model
+	local valid,moving=Rig.Bind(root,clone,frame.Id)
+	if not valid then clone:Destroy();return nil end
+	weldComponents(root,parts,clone,moving)
 	return clone
 end
 function Adapter:CreateVehicle(uid,frame,pose,id,generation)
@@ -250,11 +255,14 @@ function Adapter:CreateVehicle(uid,frame,pose,id,generation)
 	else model:Destroy();return nil end
 	model:SetAttribute("TT_V12TemplateStatus",sourceKind)
 	local marker=visual:FindFirstChild("CaptureMount",true)or visual:FindFirstChild("CaptureBase",true)
-	local att=Instance.new("Attachment");att.Name="CaptureMount"
-	local markerPose=markerCFrame(marker)
-	att.CFrame=if finitePose(markerPose)then pose:ToObjectSpace(markerPose)
-		else CFrame.new(0,-1.25,if frame.Id=="GUPPY-01"then -4.20 else -frame.BodySize.Z*.37)
-	att.Parent=root
+	local att=root:FindFirstChild("CaptureMount")
+	if not att then
+		att=Instance.new("Attachment");att.Name="CaptureMount"
+		local markerPose=markerCFrame(marker)
+		att.CFrame=if finitePose(markerPose)then pose:ToObjectSpace(markerPose)
+			else CFrame.new(0,-1.25,if frame.Id=="GUPPY-01"then -4.20 else -frame.BodySize.Z*.37)
+		att.Parent=root
+	end
 	model.Parent=self.Folder
 	return {Root=root,Model=model,Id=id,TemplateStatus=sourceKind}
 end
@@ -296,6 +304,7 @@ function Adapter:PlaceAvatar(uid,plotId)
 	return true
 end
 function Adapter:OnBoard(uid,handle)
+	if not self.AllowFallback and handle.Model:GetAttribute("TT_V12EquippedVisualReady")~=true then return false end
 	if self.Avatars[uid]then return false end
 	local player=self.PlayerForUid(uid)
 	local char,hrp,hum=avatarParts(player)

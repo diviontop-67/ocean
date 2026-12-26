@@ -72,11 +72,31 @@ function Encounter:ConfigureWorld(world)
 	self.World=world
 	self:Populate()
 end
+local function bossTrip(actor)
+	if not actor then return nil end
+	if type(actor.ExpeditionId)=="string" and #actor.ExpeditionId>0 then return actor.ExpeditionId end
+	return tostring(actor.WorldSessionId)..":"..tostring(actor.Generation)..":"..tostring(actor.VehicleId)
+end
+function Encounter:RetirePrivateBoss(uid)
+	local id=self.PrivateBoss[uid];local old=id and self.Entities[id]
+	if not old then self.PrivateBoss[uid]=nil;return true end
+	if old.Claim then
+		-- Actual accepted exclusive receipt may still be settling; never
+		-- free or recycle that identity for a new trip or another owner.
+		old.RetireAfterClaim=true;return false
+	end
+	if old.State~="CAPTURED" and old.State~="QUARANTINED" then
+		old.State="QUARANTINED";old.StateSince=self.Options.Now();old.Velocity=V.zero
+	end
+	self.Entities[id]=nil;self.PrivateBoss[uid]=nil
+	return true
+end
 function Encounter:EnsureBoss(uid,actor,allowed)
 	local old=self.PrivateBoss[uid] and self.Entities[self.PrivateBoss[uid]]
-	if old and (not allowed or not active(actor)) and not old.Claim then
-		old.State="CAPTURED";old.StateSince=self.Options.Now();self.PrivateBoss[uid]=nil
-		return nil
+	local trip=bossTrip(actor)
+	if old and (not allowed or not active(actor) or old.PrivateExpedition~=trip or old.RetireAfterClaim) then
+		if not self:RetirePrivateBoss(uid) then return nil end
+		old=nil
 	end
 	if old then return old end
 	if not allowed or not self.World or not active(actor) or actor.FrameId~="KRAKEN-04" or actor.WaterType~="Freshwater" then return nil end
@@ -87,7 +107,7 @@ function Encounter:EnsureBoss(uid,actor,allowed)
 	local arena=self.World.MiremawArena
 	local ext=arena and arena.MaxCenterOffset and toVector(arena.MaxCenterOffset) or V.new(6,2.5,6)
 	local e=self:Spawn({SpeciesId="MIREMAW",ZoneId="DeepGrotto",Position=p,Center=p,HalfExtents=ext,PrivateOwner=uid,SizeClass="Standard",Seed=uid%104729+1})
-	if e then self.PrivateBoss[uid]=e.Id end
+	if e then e.PrivateExpedition=trip;self.PrivateBoss[uid]=e.Id end
 	return e
 end
 function Encounter:ResolveZone(position,water)
@@ -114,7 +134,7 @@ function Encounter:Spawn(spec)
 	local seeded=spec.Seed or self.Sequence+1981
 	local now=self.Options.Now()
 	local entity=Rules.New({Id=unique,SpeciesId=spec.SpeciesId,ZoneId=zone.Id,
-		Center=spec.Center or zone.Center,HalfExtents=spec.HalfExtents or zone.HalfExtents,HabitatCenter=zone.Center,HabitatHalfExtents=zone.HalfExtents,
+		Center=spec.Center or zone.Center,HalfExtents=spec.HalfExtents or zone.HalfExtents,HabitatCenter=species.Boss and (spec.Center or zone.Center) or zone.Center,HabitatHalfExtents=species.Boss and (spec.HalfExtents or zone.HalfExtents) or zone.HalfExtents,
 		Position=spec.Position,SizeClass=spec.SizeClass, SchoolId=spec.SchoolId,
 		Seed=seeded,Phase=spec.Phase,PrivateOwner=spec.PrivateOwner},now)
 	-- Spawn only in actual water. If first point is blocked, check bounded
@@ -167,6 +187,26 @@ function Encounter:SetActors(actors)
 		end
 	end
 end
+function Encounter:SetEnvironmentProvider(provider)
+	assert(type(provider)=="function","Expected authoritative event provider");self.Options.Environment=provider
+end
+function Encounter:EventAt(position,water,regionId)
+	local event=self.Options.Environment and self.Options.Environment()
+	local now=self.Options.Now()
+	if type(event)~="table" or event.Phase~="Active" or type(event.StartsAt)~="number" or type(event.EndsAt)~="number" or
+		now<event.StartsAt or now>=event.EndsAt or event.WaterType~=water or not Capture.FiniteVector(event.Center) or
+		type(event.Radius)~="number" or event.Radius<=0 or not Capture.FiniteVector(position) then return nil end
+	local region=regionId or (self.World and self.World.RegionAt(position) and self.World.RegionAt(position).Id)
+	if event.RegionId~=region then return nil end
+	-- Canonical EnvironmentalEventService uses signed world Y below sea level,
+	-- not positive depth meters. Match the same authoritative cylinder.
+	local depth=position.Y
+	if type(event.DepthMin)=="number" and depth<event.DepthMin then return nil end
+	if type(event.DepthMax)=="number" and depth>event.DepthMax then return nil end
+	local delta=position-event.Center
+	if delta.X^2+delta.Z^2>event.Radius^2 then return nil end
+	return event.Kind
+end
 function Encounter:Step()
 	local now=self.Options.Now()
 	self.LastStep=now
@@ -179,12 +219,22 @@ function Encounter:Step()
 		else
 			local nearest,dist=nil,math.huge
 			for uid,a in pairs(self.Actors) do
-				if a.ZoneId==e.ZoneId and a.WaterType==e.WaterType and (not e.PrivateOwner or uid==e.PrivateOwner) then
+				if a.WaterType==e.WaterType and (not e.PrivateOwner or uid==e.PrivateOwner) then
 					local d=(a.Position-e.Position).Magnitude
+					if a.ZoneId~=e.ZoneId and d>((Catalog.Get(e.SpeciesId).ThreatRange or 3)+3) then continue end
 					if d<dist or (d==dist and nearest and uid<nearest.UserId) then nearest,dist=a,d end
 				end
 			end
+			local event=self:EventAt(e.Position,e.WaterType)
+			e.EventCue=event=="SiltBloom" and e.SpeciesId=="GLOWGILL" and "GlowMarkings" or nil
+			local pace=event=="Stormfront" and 1.20 or event=="Whirlpool" and 1.08 or 1
+			local aggro=e.ProvokedBy and self.Actors[e.ProvokedBy]
+			if aggro and now<(e.ProvokedUntil or 0) and aggro.WaterType==e.WaterType and
+				(not e.PrivateOwner or e.PrivateOwner==aggro.UserId) and (aggro.Position-e.Position).Magnitude<=(Catalog.Get(e.SpeciesId).ThreatRange or 0) then
+				nearest=aggro
+			end
 			Rules.Step(e,now,nearest,function(uid) return self.Actors[uid] end,{
+				Pace=pace,
 				Clear=function(a,b) return self.Options.ClearPath(a,b,e) end,
 				ValidPosition=function(b)
 					return not self.Options.ValidPosition or self.Options.ValidPosition(b,Catalog.Get(e.SpeciesId).Radius*Catalog.Scale(e.SizeClass),self.Zones[e.ZoneId])
@@ -197,6 +247,14 @@ function Encounter:Step()
 					local a=self.Actors[uid]
 					if a and self.Options.Hold then self.Options.Hold(uid,a.Generation,untilTime,targetId) end
 				end,
+				ResolveHold=function(uid)
+					local a=self.Actors[uid]
+					return a and self.Options.ResolveHold and self.Options.ResolveHold(uid,a.Generation) or nil
+				end,
+				ReleaseHold=function(uid)
+					local a=self.Actors[uid]
+					if a and self.Options.ReleaseHold then self.Options.ReleaseHold(uid,a.Generation) end
+				end,
 			})
 		end
 	end
@@ -206,14 +264,26 @@ function Encounter:Step()
 			local slot=self.SpawnSlots[e.SpawnSlot]
 			slot.EntityId=nil;slot.NextAt=now+12
 		end
+		if e and e.PrivateOwner and self.PrivateBoss[e.PrivateOwner]==id then self.PrivateBoss[e.PrivateOwner]=nil end
 		self.Entities[id]=nil
 	end
 	if now>=self.LastRespawn+1 then self.LastRespawn=now;self:Populate() end
 end
-function Encounter:ApplyControlForActor(uid,targetId,guardReduction,staggerGain)
+function Encounter:ApplyControlForActor(uid,targetId,guardReduction,staggerGain,kind,slow)
 	local a=self.Actors[uid];local e=self:Get(targetId)
 	if not a or not self:CanSee(uid,e) or a.WaterType~=e.WaterType then return false,"InvalidTarget" end
-	return Rules.ApplyControl(e,self.Options.Now(),guardReduction,staggerGain)
+	local now=self.Options.Now()
+	local ok,result=Rules.ApplyControl(e,now,guardReduction,staggerGain,kind,slow)
+	if ok then
+		local species=Catalog.Get(e.SpeciesId)
+		if not species.Passive then
+			e.ProvokedBy=uid;e.ProvokedUntil=now+4
+			if e.State=="CRUISE" then e.NextAttackAt=math.min(e.NextAttackAt,now+1.0) end
+		elseif e.SpeciesId=="PEBBLEFIN" and e.State=="CRUISE" then
+			Rules.OnMiss(e,a.Position,now)
+		end
+	end
+	return ok,result
 end
 function Encounter:ApplyControl(targetId,guardReduction,staggerGain)
 	local e=self:Get(targetId);if not e then return false,"UnknownTarget" end
@@ -235,15 +305,91 @@ function Encounter:Search(uid, position, water, range, maxCount, includeClaimed)
 end
 function Encounter:Visible(uid,position,water)
 	local out={}
-	for _,e in ipairs(self:Search(uid,position,water,115,36,true)) do table.insert(out,Rules.Snapshot(e)) end
+	for _,e in ipairs(self:Search(uid,position,water,115,36,true)) do
+		local snapshot=Rules.Snapshot(e);local w=self:WindowStatus(uid,e)
+		snapshot.CaptureCooldownUntil=w and w.CooldownUntil or 0
+		table.insert(out,snapshot)
+	end
 	return out
 end
-function Encounter:Claim(e,token) return self:Get(e.Id)==e and Rules.Claim(e,token) end
-function Encounter:Release(e,token) return self:Get(e.Id)==e and Rules.Release(e,token,self.Options.Now()) end
-function Encounter:Secure(e,token) return self:Get(e.Id)==e and Rules.Secure(e,token,self.Options.Now()) end
+-- Per-owner timed capture window on immutable registry ID. A Cancel/rejoin
+-- cannot silently restart the same fish's timer; other owners keep their
+-- independent windows and never lose a claimed/secured specimen.
+local ESCAPE_COOLDOWN=8
+function Encounter:WindowStatus(uid,e)
+	local w=e and e.CaptureWindows and e.CaptureWindows[uid]
+	if not w then return nil end
+	local now=self.Options.Now()
+	local cooldown=now>=w.Deadline and math.max(w.Deadline+ESCAPE_COOLDOWN,w.CooldownUntil or 0) or 0
+	return {Id=w.Id,StartedAt=w.StartedAt,Deadline=w.Deadline,CooldownUntil=cooldown}
+end
+function Encounter:ExpireCaptureWindow(uid,e,actorPosition)
+	if not e or self:Get(e.Id)~=e or not e.CaptureWindows then return false end
+	local w=e.CaptureWindows[uid];local now=self.Options.Now()
+	if not w or now+1e-5<w.Deadline then return false end
+	w.CooldownUntil=w.Deadline+ESCAPE_COOLDOWN
+	if not w.Fled and now<w.CooldownUntil then
+		w.Fled=true
+		if not e.Claim and e.State~="CAPTURED" and e.State~="QUARANTINED" and now>=(e.TimeoutFleeUntil or 0) then
+			local direction=Capture.FiniteVector(actorPosition) and e.Position-actorPosition or e.Heading
+			if direction.Magnitude<.001 then direction=e.Heading end
+			if direction.Magnitude>.001 then e.TimeoutFleeDirection=direction.Unit;e.TimeoutFleeUntil=now+2.4 end
+		end
+	end
+	return true
+end
+function Encounter:CanOpenCaptureWindow(uid,e,actorPosition)
+	local now=self.Options.Now();local old=e and e.CaptureWindows and e.CaptureWindows[uid]
+	if old and now>=old.Deadline and now<old.Deadline+ESCAPE_COOLDOWN then
+		self:ExpireCaptureWindow(uid,e,actorPosition)
+		return false,"FishFled"
+	end
+	return true
+end
+function Encounter:OpenCaptureWindow(uid,e,duration,actorPosition)
+	if not self:CanSee(uid,e) or e.Claim or type(duration)~="number" or duration<=0 then return false,nil,"TargetUnavailable" end
+	local now=self.Options.Now();local windows=e.CaptureWindows
+	local old=windows[uid]
+	if old and now<old.Deadline then return true,old end
+	if old and now<old.Deadline+ESCAPE_COOLDOWN then
+		self:ExpireCaptureWindow(uid,e,actorPosition);return false,nil,"FishFled"
+	end
+	local count=0
+	for k,w in pairs(windows) do
+		if now>w.Deadline+ESCAPE_COOLDOWN+60 then windows[k]=nil else count+=1 end
+	end
+	if not old and count>=32 then return false,nil,"TargetBusy" end
+	e.WindowSerial+=1
+	local w={Id=e.Id.."/window/"..e.WindowSerial,StartedAt=now,Deadline=now+duration,CooldownUntil=0,Fled=false}
+	windows[uid]=w;return true,w
+end
+function Encounter:OnMiss(e,actorPosition,uid)
+	if e and self:Get(e.Id)==e then
+		local now=self.Options.Now();Rules.OnMiss(e,actorPosition,now)
+		if not Catalog.Get(e.SpeciesId).Passive and e.State=="CRUISE" then
+			e.ProvokedBy=uid;e.ProvokedUntil=now+4;e.NextAttackAt=math.min(e.NextAttackAt,now+1.1)
+		end
+	end
+end
+function Encounter:HoldFor(uid)
+	for _,e in pairs(self.Entities) do if e.HoldOwner==uid then return {TargetId=e.Id,EndsAt=e.HoldEndsAt,Progress=e.HoldProgress or 0,ExpectedSide=e.HoldExpectedSide} end end
+	return nil
+end
+function Encounter:Claim(e,token,owner,now,endsAt) return self:Get(e.Id)==e and Rules.Claim(e,token,owner,now,endsAt) end
+function Encounter:_finishPrivateClaim(e)
+	if e.PrivateOwner and e.RetireAfterClaim and self.PrivateBoss[e.PrivateOwner]==e.Id then self:RetirePrivateBoss(e.PrivateOwner) end
+end
+function Encounter:Release(e,token)
+	if self:Get(e.Id)~=e or not Rules.Release(e,token,self.Options.Now()) then return false end
+	self:_finishPrivateClaim(e);return true
+end
+function Encounter:Secure(e,token)
+	if self:Get(e.Id)~=e or not Rules.Secure(e,token,self.Options.Now()) then return false end
+	self:_finishPrivateClaim(e);return true
+end
 function Encounter:Quarantine(e,token)
 	if self:Get(e.Id)~=e or e.Claim~=token then return false end
 	e.Claim=nil;e.State="QUARANTINED";e.StateSince=self.Options.Now();e.Velocity=V.zero
-	return true
+	self:_finishPrivateClaim(e);return true
 end
 return Encounter

@@ -1,0 +1,152 @@
+-- Native-shaped import fixture: every actual named GLB leaf, authored
+-- rest center/orientation, two import axes, real Motor6D and Attachment
+-- instances. Executes actual server Rig + local RigClient + Aim modules.
+-- No claim this substitutes for Roblox Studio importing or streaming.
+local rb=require("@lune/roblox")
+CFrame,Vector3,Instance=rb.CFrame,rb.Vector3,rb.Instance
+local Rig=require("../src/submarine/SubmarineVisualRig")
+local Aim=require("../src/submarine/SubmarineAimPresentation")
+local Adapter=require("../src/submarine/SubmarineWorldAdapter")
+local Client=require("../src/submarine/SubmarineRigClient")
+local Rules=require("../src/subcapture/CaptureRules")
+local checkCount=0
+local function check(v,m)checkCount+=1;assert(v,m)end
+local folder=Instance.new("Folder");folder.Name="V12Submarines"
+local now=6000
+local world={}
+function world:FindFirstChild(name)return if name=="V12Submarines"then folder else nil end
+function world:GetServerTimeNow()return now end
+local disconnected=false
+local run={PreSimulation={Connect=function(_,f)return{Disconnect=function()disconnected=true end}end}}
+local client=Client.new(world,run)
+local frames={"GUPPY-01","MANTA-02","TORTOISE-03","KRAKEN-04"}
+local contexts={}
+local function v(a)return Vector3.new(table.unpack(a))end
+local function fixture(id,index,rawAxis)
+ local d=Rig.Get(id);check(d and next(d.Meshes),"actual frozen named GLB mesh map")
+ local carrier=Instance.new("Model");carrier.Name="Fixture"..index;carrier:SetAttribute("TT_V12FrameId",id)
+ local root=Instance.new("Part");root.Name="SubRoot";root.CFrame=CFrame.new(17*index,-20,index*5)*CFrame.Angles(.16,-.2*index,.12);root.Parent=carrier;carrier.PrimaryPart=root
+ local visual=Instance.new("Model");visual.Name="AuthoredVisual";visual:SetAttribute("TT_SubAxis",rawAxis)
+ local sourceMarker=Instance.new("Part");sourceMarker.Name="SubRoot";sourceMarker.CFrame=CFrame.new(11,-4,8)*CFrame.Angles(.14,.38,-.07);sourceMarker.Parent=visual
+ local raw=if rawAxis=="AuthorPosX"then CFrame.Angles(0,-math.pi*.5,0)else CFrame.new()
+ local parts={sourceMarker}
+ -- Every mesh (static + moving), independent of GLTF empty node survival.
+ for name,n in pairs(d.Meshes)do
+  local p=Instance.new("MeshPart");p.Name=name;p.Size=v(n.Bounds.size)
+  p.CFrame=sourceMarker.CFrame*raw*n.IdleRoot*CFrame.new(v(n.Bounds.center));p.Parent=visual;parts[#parts+1]=p
+ end
+ local ok=Rig.ValidateTemplate(visual,id);check(ok,"actual complete source fixture validates: "..id)
+ local delta=Adapter.authorTransform(root.CFrame,sourceMarker.CFrame,rawAxis);check(delta~=nil,"one exact basis conversion")
+ for _,p in ipairs(parts)do p.CFrame=delta*p.CFrame end -- same rigid transform as Studio Model:PivotTo
+ visual.Parent=carrier;carrier.Parent=folder
+ local bound,moving=Rig.Bind(root,visual,id);check(bound,"actual native named motor bind")
+ local markers=0
+ for name,node in pairs(d.Nodes)do
+  if name=="CaptureMount"or name:match("^Hardpoint_[LR]$")or name:match("_SpecimenCenter$")or name:match("_BubbleExit$")or name:match("^Searchlight_")or name=="SonarPivot"or name=="HullStatus"or name=="TetherVisualAnchor"or name=="BossContainmentSocket"then
+   local a=root:FindFirstChild(name)
+   local e=if a and a:IsA("Attachment")then(a.CFrame.Position-node.IdleRoot.Position).Magnitude else math.huge
+   check(e<.00015,"exact regenerated actual art marker "..name.." err="..tostring(e));markers+=1
+  end
+ end
+ local ctx={Model=carrier,Root=root,RootStart=root.CFrame,Data=d,Id=id,MarkerCount=markers}
+ return ctx
+end
+for i,id in ipairs(frames)do contexts[i]=fixture(id,i,if i%2==1 then "AuthorPosX"else "RuntimeNegZ")end
+local function step(dt,n)
+ for _=1,n do now+=dt;client:Update(dt)end
+end
+local function state(c,phase,p,ending)
+ Rig.SetServerState(c.Model,{Phase=phase,PhaseEndsAt=ending or (now+.4),LocalAim=p},now)
+end
+for _,c in ipairs(contexts)do state(c,"IDLE",nil)end
+step(.21,1)
+local maxError,maxStep=0,0
+local stepDetail=""
+local function record(c,p)
+ local diff=(p-c.Last).Magnitude
+ if diff>maxStep then maxStep=diff;stepDetail=c.Id.." phase="..tostring(c.Model:GetAttribute("TT_V12VisualPhase")).." now="..tostring(now) end
+ c.Last=p
+end
+local function motorProof(c)
+ local x=client.Models[c.Model];check(x~=nil,"client bound actual model")
+ local loc=x.Locals
+ if x.Aim and (x.AimWeight or 0)>.001 then loc=Aim.Apply(x.Data,loc,x.Aim,x.AimWeight)end
+ if loc.SonarPivot then
+  if loc==x.Locals then loc=table.clone(loc)end
+  loc.SonarPivot=x.Data.Nodes.SonarPivot.Poses.Idle*CFrame.Angles(0,(now*.42)%(2*math.pi),0)
+ end
+ local composed=Rig.Compose(x.Data,loc)
+ for name,e in pairs(x.Entries)do
+  local actual=e.Rest*e.Motor.Transform
+  local expected=composed[name]*e.Offset
+  local err=(actual.Position-expected.Position).Magnitude;maxError=math.max(maxError,err)
+  check(err<.00015 and (actual.LookVector-expected.LookVector).Magnitude<.0001,"actual native motor follows verified composed artist pose")
+ end
+ check((c.Root.CFrame.Position-c.RootStart.Position).Magnitude<1e-6 and (c.Root.CFrame.LookVector-c.RootStart.LookVector).Magnitude<1e-6,"client presentation never moves authoritative carrier")
+ return composed.CaptureContact.Position
+end
+for _,c in ipairs(contexts)do
+ local d=Rules.Device(c.Id);c.Aim=Vector3.new(2.0,d.NeutralY,-(d.MinForward+d.Reach)*.5)
+ check(Rules.ValidateAim(c.Id,c.Aim),"server-approved fixture aim")
+ state(c,"AIM",c.Aim,now+.40);c.Last=motorProof(c)
+end
+for i=1,30 do
+ step(1/30,1)
+ for _,c in ipairs(contexts)do
+  local p=motorProof(c);record(c,p)
+ end
+end
+for _,c in ipairs(contexts)do
+ local x=client.Models[c.Model]
+ check(x.AimWeight>.99,"actual client aim easing converges")
+ local target=c.Aim+Vector3.new(-3,0,0);check(Rules.ValidateAim(c.Id,target),"second real allowed aim")
+ local rev=c.Model:GetAttribute("TT_V12VisualRevision")
+ state(c,"AIM",target,now+.4);check(c.Model:GetAttribute("TT_V12VisualRevision")==rev,"aim adjustment does not restart phase")
+ c.Aim=target
+end
+for i=1,25 do step(1/30,1);for _,c in ipairs(contexts)do local p=motorProof(c);record(c,p) end end
+for _,c in ipairs(contexts)do state(c,"DEPLOY",c.Aim,now+.50)end
+for i=1,22 do step(1/30,1);for _,c in ipairs(contexts)do local p=motorProof(c);record(c,p) end end
+for _,c in ipairs(contexts)do
+ local x=client.Models[c.Model];check(x.Phase=="DEPLOY","actual server phase accepted")
+ state(c,"RETRIEVING",nil,now+.65)
+end
+for i=1,35 do step(1/30,1);for _,c in ipairs(contexts)do local p=motorProof(c);record(c,p) end end
+for _,c in ipairs(contexts)do
+ check(client.Models[c.Model].AimWeight<.001,"retrieval decays cosmetic aim")
+ state(c,"IDLE",nil,now+.15)
+end
+step(1/30,8);for _,c in ipairs(contexts)do motorProof(c)end
+print("CONTINUITY MAX",maxStep,stepDetail);check(maxStep<1.35,"visible marker continuity across actual client phases "..tostring(maxStep).." "..stepDetail)
+-- Decorative sonar is static when reduced-motion is enabled and resumes
+-- without jumping to an unrelated absolute-clock angle.
+local sonars={};for _,c in ipairs(contexts)do
+ local x=client.Models[c.Model];if x.SonarAngle then sonars[#sonars+1]=x end
+end
+check(#sonars>0,"actual authored sonar pivots observed")
+local last={};for _,x in ipairs(sonars)do last[x]=x.SonarAngle end
+client.ReducedMotion=true;step(1/30,30)
+for _,x in ipairs(sonars)do check(x.SonarAngle==last[x],"reduced motion freezes actual displayed sonar angle")end
+client.ReducedMotion=false;step(1/30,1)
+for _,x in ipairs(sonars)do check(math.abs((x.SonarAngle-last[x]+math.pi)%(2*math.pi)-math.pi)<.00001,"resume preserves prior displayed angle")end
+step(1/30,15)
+for _,x in ipairs(sonars)do check(math.abs((x.SonarAngle-last[x]+math.pi)%(2*math.pi)-math.pi)>.10,"normal sonar spin resumes after preference change")end
+-- Fresh client late join to an already completed deployment reconstructs
+-- canonical closed pose, without replaying from folded idle.
+local late=fixture("GUPPY-01",9,"AuthorPosX")
+Rig.SetServerState(late.Model,{Phase="DEPLOY",PhaseEndsAt=now-1,LocalAim=Vector3.new(1,-1.25,-10.5)},now-2)
+step(.21,1)
+local lx=client.Models[late.Model];check(lx and lx.Phase=="DEPLOY","late join actual bind")
+local closed=Rig.Preset(lx.Data,"Closed")
+for name,p in pairs(closed)do check((lx.Locals[name].Position-p.Position).Magnitude<.0001,"late-join canonical phase pose")end
+motorProof(late)
+-- Subtree lifecycle: when model leaves streamed/live set, no cached
+-- entries remain. The real Roblox streaming scenario is Studio-side.
+late.Model.Parent=nil;step(.21,1);check(client.Models[late.Model]==nil,"removed model evicted")
+client:Destroy();check(disconnected,"client simulation connection cleaned")
+for _,c in ipairs(contexts)do
+ for _,m in ipairs(c.Root:GetChildren())do if m:IsA("Motor6D")then check(m.Transform==CFrame.new(),"cleanup resets only cosmetic transform")end end
+ c.Model:Destroy()
+end
+late.Model:Destroy();folder:Destroy()
+print(string.format("V1.2 NATIVE RIG CLIENT %d checks across four exact art fixtures + late join, max motor error %.8f studs, max animated marker step %.3f studs",checkCount,maxError,maxStep))

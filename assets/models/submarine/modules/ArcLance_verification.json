@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "itemId": "ArcLance",
+  "triangles": 3352,
+  "meshes": 13,
+  "maxSingleMeshTriangles": 684,
+  "actualImportedEffectOriginErrorStuds": 0.0,
+  "verifiedCosmeticMotionSpanStuds": {
+    "VisualPulsePivot": 0.05999999948466817
+  },
+  "note": "Actual clean Blender import and scene animation; Studio import remains unverified."
+}
