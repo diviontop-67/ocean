@@ -110,7 +110,7 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
   for n,v in pairs(items)do local m=tree("ModuleScript",n);m.Parent=f;map[m]=v end
  end
  local buildCalls,dataCalls=0,0
- local damageHook,metricsInstance,passInstance
+ local damageHook,encounterInstance,encounterOptions,motionInstance,metricsInstance,passInstance
  -- Explicit test-only positive account IDs and in-memory platform responses
  -- exercise private settled-status publication; the actual QA bootstrap's
  -- platform guard still prevents any real lookup or accepted native prompt.
@@ -181,9 +181,9 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
  add(rs,"SubmarineShared",{SubmarineConfig=Config,SubmarineInteractionContext=Context,SubmarineVisualRig=Rig})
  add(rs,"OverhaulWorldShared",{WorldConfig=W,WorldBuilder=Builder})
  add(sss,"OverhaulWorldServer",{VisitorAvatarFactory={Start=function()return nil end,Stop=function()end}})
- add(sss,"SubmarineServer",{SubmarineSessionService=Motion,SubmarineWorldAdapter=Adapter,SubmarineCosmeticGear=Cosmetic})
+ add(sss,"SubmarineServer",{SubmarineSessionService={new=function(opts)motionInstance=Motion.new(opts);return motionInstance end},SubmarineWorldAdapter=Adapter,SubmarineCosmeticGear=Cosmetic})
  add(sss,"AquariumServer",{ProfileStore=StoreFixture,AquariumService=Aquarium,LegacyMigration=Migration,ResearchProgressionService=Research,EnvironmentalEventService=Environment,GameplayMetrics={new=function(opts)metricsInstance=Metrics.new(opts);return metricsInstance end},MerchantAccessService=MerchantAccess,PassEntitlementService=PassFixture})
- add(sss,"SubcaptureServer",{CreatureEncounterService={new=function(opts)damageHook=opts.Damage;return Encounter.new(opts)end},SubCaptureService=Capture})
+ add(sss,"SubcaptureServer",{CreatureEncounterService={new=function(opts)damageHook=opts.Damage;encounterOptions=opts;encounterInstance=Encounter.new(opts);return encounterInstance end},SubCaptureService=Capture})
  add(rs,"SubcaptureShared",{SubCaptureClient={ValidateTemplates=function(folder)return false,CreatureCatalog.TemplateKeys()end}})
  local services={Workspace=workspace,Players=players,ReplicatedStorage=rs,ServerScriptService=sss,RunService=run,
   HttpService={GenerateGUID=function()nonce+=1;return "boot-fixture-"..nonce end,JSONEncode=function(_,v)return serde.encode("json",v)end},
@@ -210,7 +210,7 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
  }})
  local success,err=pcall(chunk)
  return {Ok=success,Error=err,Workspace=workspace,RS=rs,Players=players,Run=run,Services=services,Builds=buildCalls,DataCalls=dataCalls,Metrics=metricsInstance,PassService=passInstance,PurchaseMock=purchaseMock,
-  Step=step,Now=function()return t end,Damage=function(...)return damageHook(...)end,
+  Step=step,Now=function()return t end,Damage=function(...)return damageHook(...)end,Encounter=encounterInstance,EncounterOptions=encounterOptions,Motion=motionInstance,
   SetMerchantObstruction=function(blocked)merchantObstructed=blocked==true end,
   LoseCaptureResponse=function(uid)failAfter["User_"..uid]=true end,
   SetOutage=function(uid,on)outage["User_"..uid]=if on then true else nil end,
@@ -327,6 +327,12 @@ R.SubCaptureRequest.OnServerEvent:Fire(p,{SessionId=cap.SessionId,Sequence=1,Act
 check(latest(R.SubCaptureResult,p).Accepted,"accepted actual sonar request invokes trusted service")
 boot.Step(.5)
 check(latest(R.ResearchState,p)~=nil and latest(R.WorldEventState,q)~=nil,"canonical research/event streams from actual central tick")
+local scanView=latest(R.SubCaptureState,p)
+check(scanView.SonarAt and math.abs(scanView.SonarReadyAt-scanView.SonarAt-5)<1e-5 and #scanView.Sonar<=8,"actual accepted scan has five-second cooldown and bounded contacts")
+for _,echo in ipairs(scanView.Sonar)do
+ check(echo.ReturnAt>=scanView.SonarAt and echo.ReturnAt<=scanView.SonarAt+.95001 and math.abs(echo.ExpiresAt-scanView.SonarAt-6)<1e-5
+  and echo.Position==nil and echo.TargetId==nil and echo.SpeciesId==nil,"actual coarse timed sonar DTO, no exact hidden entity position")
+end
 -- Repeated bounded manual-axis command packets are diagnostic input only;
 -- no pose writes or seeded fish/rewards.
 local testSequence,testEpoch=0,nil
@@ -412,8 +418,27 @@ for i=1,450 do
  else toward(W.GetZone("SunlitShelf").Center,.75)end
 end
 check(readyFish and targetId~=nil,"actual registry passive fish reached with only bounded flight controls")
+-- Real starter recipe at the actual submerged shelf, no client location,
+-- spawn/grant/spend or peer ownership. Exact true actor position at request.
+local lureOwner=latest(R.AquariumOwnerState,p)
+local lureState=latest(R.SubState,p);local recipeView=latest(R.SubCaptureState,p)
+check(recipeView.LureRecipes and recipeView.LureRecipes.PEBBLEFIN==true and not recipeView.LureRecipes.DARTFIN and not recipeView.LureRecipes.MIREMAW,"actual durable starter-only ordinary recipe projection")
+check(not captureRequest("DeployLure",{SpeciesId="DARTFIN"}).Accepted,"actual undiscovered/banked species recipe locked")
+check(not captureRequest("DeployLure",{SpeciesId="PEBBLEFIN",Position=Vector3.new(0,-1,0)}).Accepted,"actual no client lure placement")
+local placement=spatialAdapter.Models[lureState.OwnerUserId].Root.CFrame.Position
+check(captureRequest("DeployLure",{SpeciesId="PEBBLEFIN"}).Accepted,"actual explicit starter bait placed at genuine submerged shelf")
+boot.Step(.10)
+local lureView=latest(R.SubCaptureState,p);local lure=assert(lureView.Lure)
+check(lure.SpeciesId=="PEBBLEFIN"and (lure.Position-placement).Magnitude<.0001 and lure.OwnerUserId==lureState.OwnerUserId and lure.VehicleId==lureState.VehicleId
+ and lure.ExpeditionId==lureState.ExpeditionId and lure.Generation==lureState.Generation and math.abs(lure.EndsAt-lure.StartedAt-12)<1e-5
+ and math.abs(lureView.LureReadyAt-lure.StartedAt-45)<1e-5,"actual own-lure exact fixed position, twelve-second duration and forty-five cooldown")
+check(not captureRequest("DeployLure",{SpeciesId="PEBBLEFIN"}).Accepted,"actual repeated placement cooldown bound")
+R.SubCaptureRequest.OnServerEvent:Fire(q,{Action="DeployLure",SessionId=lureState.ExpeditionId,Sequence=54,SpeciesId="PEBBLEFIN"})
+check(not latest(R.SubCaptureResult,q).Accepted and latest(R.AquariumOwnerState,q).PodCount==0,"other owner cannot use lure session")
+local lureAfter=latest(R.AquariumOwnerState,p);check(lureAfter.Coins==lureOwner.Coins and lureAfter.PodCount==lureOwner.PodCount,"actual bait placement no economy write/virtual specimen")
 check(captureRequest("Enter",{TargetId=targetId}).Accepted,"actual server capture enter in range")
 boot.Step(.1)
+check(latest(R.SubCaptureState,p).Lure==nil,"actual capture phase removes ordinary attraction point, cooldown retained")
 local secured=false
 local firstUid=latest(R.SubState,p).OwnerUserId
 boot.LoseCaptureResponse(firstUid)
@@ -590,8 +615,19 @@ local crashSpec,crashFish=nextRealCatch()
 check(crashFish.ExpeditionId==oldTrip and crashSpec~=bankedId,"current voyage receipt tagged exact and prior banked independent")
 local current=latest(R.SubState,p)
 local coinBefore=latest(R.AquariumOwnerState,p).Coins
-boot.Damage(current.OwnerUserId,current.Generation,100,"Creature:TailSweep")
-boot.Damage(current.OwnerUserId,current.Generation,100,"Creature:MudBurst")
+local function damageTarget(state)
+ local choices=boot.Encounter:Search(state.OwnerUserId,state.Position,state.WaterType,200,64,false)
+ for _,e in ipairs(choices)do if not CreatureCatalog.Get(e.SpeciesId).Passive and not e.PrivateOwner then return e end end
+ return assert(choices[1],"actual registered same-water fixture damage source")
+end
+local source=damageTarget(current)
+check(not boot.Damage(current.OwnerUserId,current.Generation,1,"Creature:Sweep",source.Id,"foreign-trip")and boot.Motion:GetState(current.OwnerUserId).Hull==current.Hull,"trusted damage hook rejects stale trip")
+check(not boot.EncounterOptions.Hold(current.OwnerUserId,current.Generation,boot.Now()+4,"missing-target",current.ExpeditionId,"fake-hold","Clamp"),"no hold for absent private boss")
+-- Fault-injection of trusted creature damage via actual admitted vehicle
+-- and registry source. Full real warning/contact/hold path has separate
+-- CreatureRules+Encounter+Vehicle integration fixture.
+check(boot.Damage(current.OwnerUserId,current.Generation,100,"Creature:TailSweep",source.Id,current.ExpeditionId)==true,"accepted genuine damage hook leaves living vehicle eligible")
+check(boot.Damage(current.OwnerUserId,current.Generation,100,"Creature:MudBurst",source.Id,current.ExpeditionId)==false,"accepted fatal damage cannot latch a crashed vehicle")
 local crashing=latest(R.SubState,p)
 check(crashing.Phase=="Crash"and crashing.Hull==0 and crashing.CrashEndsAt>boot.Now(),"actual accepted hull death initiates timed visibly sinking state")
 R.SubInput.OnServerEvent:Fire(p,{Generation=crashing.Generation,InputEpoch=crashing.InputEpoch,Sequence=100,Surge=1})
@@ -638,8 +674,9 @@ local leaveCoins=latest(R.AquariumOwnerState,p).Coins
 local crashToken=boot.Durable(v.OwnerUserId).SessionLock.Token
 local crashCarrier=spatialAdapter.Models[v.OwnerUserId].Model
 boot.SetOutage(v.OwnerUserId,true)
-boot.Damage(v.OwnerUserId,v.Generation,100,"Creature:TailSweep")
-boot.Damage(v.OwnerUserId,v.Generation,100,"Creature:MudBurst")
+local source3=damageTarget(v)
+check(boot.Damage(v.OwnerUserId,v.Generation,100,"Creature:TailSweep",source3.Id,v.ExpeditionId)==true,"actual surviving first trusted damage in next trip")
+check(boot.Damage(v.OwnerUserId,v.Generation,100,"Creature:MudBurst",source3.Id,v.ExpeditionId)==false,"fatal hit accepted but nonliving result prevents hold")
 for _=1,35 do boot.Step(.1)end
 check(latest(R.SubState,p).Phase=="Docked"and latest(R.SubState,p).DockBusy,"actual full staged crash waits unavailable durable escrow")
 check(latest(R.AquariumOwnerState,p).CrashRecovery==nil and boot.Durable(v.OwnerUserId).Data.Specimens[thirdId].Location=="Pod","no fake crash confirmation during unavailable persistence")

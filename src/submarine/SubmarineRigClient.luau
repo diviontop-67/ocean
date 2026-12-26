@@ -122,15 +122,20 @@ function Client:_update(model,x,now,dt)
  if x.Aim and x.AimWeight>.001 then localVisual=Aim.Apply(x.Data,x.Locals,x.Aim,x.AimWeight)end
  x.VisualLocals=localVisual
 	if localVisual.SonarPivot then
-		-- Slow decorative native rotation, independent of capture state.
-		-- Reduced motion freezes the displayed angle; resuming begins at that
-		-- angle rather than snapping to a distant absolute-time rotation.
+		-- Real accepted scan only, never a perpetual idle spinner. Preserve
+		-- the physical artist hinge and existing Motor6D offsets. A reduced
+		-- motion toggle stops the actual displayed angle without restarting.
 		local cycle=2*math.pi
-		if self.ReducedMotion then
-			x.SonarAngle=x.SonarAngle or 0;x.SonarFrozen=true
-		else
-			if x.SonarFrozen then x.SonarOffset=(x.SonarAngle-now*.42)%cycle;x.SonarFrozen=false end
-			x.SonarAngle=(now*.42+(x.SonarOffset or 0))%cycle
+		x.SonarAngle=x.SonarAngle or 0
+		local scan=x.SonarScan
+		if scan and (self.ReducedMotion or model:GetAttribute("TT_V12VisualExpeditionId")~=scan.Trip
+			or model:GetAttribute("TT_V12Generation")~=scan.Generation or model:GetAttribute("TT_V12VehicleId")~=scan.VehicleId) then
+			x.SonarScan=nil;scan=nil
+		end
+		if scan then
+			local q=math.clamp((now-scan.Start)/math.max(.01,scan.End-scan.Start),0,1)
+			x.SonarAngle=(scan.From+cycle*Rig.Smooth(q))%cycle
+			if q>=1 then x.SonarAngle=scan.From;x.SonarScan=nil end
 		end
 		if localVisual==x.Locals then localVisual=table.clone(localVisual)end
 		localVisual.SonarPivot=x.Data.Nodes.SonarPivot.Poses.Idle*CFrame.Angles(0,x.SonarAngle,0)
@@ -149,6 +154,50 @@ function Client:_update(model,x,now,dt)
 		if entry.Motor.Parent then entry.Motor.Transform=entry.Rest:Inverse()*roots[name]*entry.Offset end
 	end
 	self:_updateModules(model,x,now)
+end
+-- Accepted owner-only scanner choreography. This method has no authority,
+-- no independent scan clock and no fallback geometry or gameplay effects.
+function Client:AcceptSonar(root,actor,scanAt)
+ if not root or not root.Parent or not root:IsA("BasePart")or type(actor)~="table"
+  or type(scanAt)~="number"or scanAt~=scanAt or scanAt<0 or scanAt>1e12
+  or type(actor.ExpeditionId)~="string"or #actor.ExpeditionId<1
+  or type(actor.VehicleId)~="string"or #actor.VehicleId<1
+  or type(actor.Generation)~="number"or actor.Generation%1~=0 or actor.Generation<1
+  or type(actor.OwnerUserId)~="number"or (actor.Phase~="Flight"and actor.Phase~="Capture") then return false end
+ local now=self.World:GetServerTimeNow()
+ if now-scanAt<-.10 or now-scanAt>.95 then return false end
+ local model=root.Parent;local x=self.Models[model]
+ if not x or x.Root~=root or model.Parent~=self.World:FindFirstChild("V12Submarines")
+  or model:FindFirstChild("SubRoot")~=root or model:GetAttribute("TT_V12RigReady")~=true
+  or model:GetAttribute("TT_V12VehicleId")~=actor.VehicleId or model:GetAttribute("TT_V12OwnerUserId")~=actor.OwnerUserId
+  or model:GetAttribute("TT_V12Generation")~=actor.Generation or model:GetAttribute("TT_V12FrameId")~=actor.FrameId
+  or model:GetAttribute("TT_V12VisualExpeditionId")~=actor.ExpeditionId then return false end
+ local pivot=x.Data.Nodes.SonarPivot;local marker=root:FindFirstChild("SonarPivot")
+ if not pivot or not marker or not marker:IsA("Attachment")or marker.Parent~=root
+  or (marker.CFrame.Position-pivot.IdleRoot.Position).Magnitude>.001 then return false end
+ local leaves=0
+ for name,entry in pairs(x.Entries)do
+  local node=x.Data.Nodes[name]
+  for _=1,#x.Data.Order do
+   if not node or not node.Parent then break end
+   if node.Parent=="SonarPivot"then
+    if entry.Motor.Parent~=root or not entry.Motor.Part1 or not entry.Motor.Part1:IsDescendantOf(model)then return false end
+    leaves+=1;break
+   end
+   node=x.Data.Nodes[node.Parent]
+  end
+ end
+ if leaves==0 then return false end
+ if x.SonarTrip==actor.ExpeditionId and x.LastSonarAt and scanAt<=x.LastSonarAt then return scanAt==x.LastSonarAt end
+ x.SonarTrip=actor.ExpeditionId;x.LastSonarAt=scanAt
+ -- Too-late delivery still permits the one accepted ring/echo from the
+ -- actual server clock, but must not violently replay a physical scan.
+ x.SonarScan=nil
+ if not self.ReducedMotion and now-scanAt<=.40 then
+  x.SonarScan={Trip=actor.ExpeditionId,Generation=actor.Generation,VehicleId=actor.VehicleId,
+   Start=math.max(now,scanAt),End=scanAt+.95,From=x.SonarAngle or 0}
+ end
+ return true
 end
 function Client:GetCaptureMarkers(root,vehicleId,ownerUid)
  if not root or not root.Parent or not root:IsA("BasePart")or type(vehicleId)~="string"or #vehicleId==0

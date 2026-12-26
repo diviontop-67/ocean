@@ -113,6 +113,16 @@ local function captureAction(action,extra)
 		elseif action=="ChallengeHold"or action=="Cancel"then return capture:Send(action,extra)
 		else return false end
 	elseif action=="ChallengeHold"then return false
+	elseif action=="DeployLure"then
+		local state=flight and flight:getState()
+		local t=Workspace:GetServerTimeNow()
+		if not state or state.Phase~="Flight"or view.Phase~="IDLE"or view.SessionId~=state.ExpeditionId or view.ExpeditionId~=state.ExpeditionId
+			or view.Saving==true or type(view.Hold)=="table"or type(extra)~="table"or type(extra.SpeciesId)~="string"
+			or type(view.LureRecipes)~="table"or view.LureRecipes[extra.SpeciesId]~=true or extra.SpeciesId=="MIREMAW"
+			or type(view.LureReadyAt)~="number"or view.LureReadyAt~=view.LureReadyAt or view.LureReadyAt<0 or view.LureReadyAt>t
+			or(type(view.Lure)=="table"and (type(view.Lure.EndsAt)~="number"or view.Lure.EndsAt>t))then return false end
+		for k in pairs(extra)do if k~="SpeciesId"then return false end end
+		return capture:Send("DeployLure",{SpeciesId=extra.SpeciesId})
 	elseif action=="Toggle"then return ui and ui:captureToggle()or false
 	elseif action=="PrimaryBegin"then
 		if ui and ui:tetherIntent("Pull",true,source)then return true end
@@ -541,6 +551,7 @@ capture=Capture.new({RequestRemote=R.SubCaptureRequest,StateRemote=R.SubCaptureS
 	Templates=Templates and Templates:FindFirstChild("Creatures"),AllowFallback=qa,VehicleState=function()return flight:getState()end,
 	GetVehicleRoot=function()local _,root=flight:getModel();return root end,
 	GetCaptureMarkers=function(root,vehicleId,ownerUid)return rig and rig:GetCaptureMarkers(root,vehicleId,ownerUid)end,
+	OnAcceptedSonar=function(root,actor,scanAt)return rig and rig:AcceptSonar(root,actor,scanAt)end,
 	OnControlEffect=function(fx)audio:OnControlEffect(fx)end,
 	GetPodPose=function(slot)local _,root=flight:getModel();return Pods.MarkerPose(root,slot)end,
 

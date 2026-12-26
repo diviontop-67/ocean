@@ -1,0 +1,425 @@
+{
+  "BaseCaptureCommit": "48ab8a7637200a45a3261157544fcbd95effa499",
+  "HistoricalCaptureManifestSHA256": "f08f7ac65c52dd9ae69b7a3e306acb5b87e5f0b7d98f78e0a1a73480eed09df2",
+  "Scope": "Ecology only, authoritative distinct organic attack/hold, exact timed privacy-preserving sonar and free reusable bank-evidence bait, accepted cosmetic presentation and optional Bait UI; preserves all 442 prior assets, skill/capture/receipts, other UI, disabled pass; no Studio/real purchase/modeling.",
+  "BaseAssetTree": {
+    "Files": 442,
+    "Bytes": 288250723,
+    "SHA256": "596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070"
+  },
+  "BaseSourceTree": {
+    "Files": 102,
+    "Bytes": 2540376,
+    "SHA256": "533f961a8c4b0b83ee23f4ab3ba08fbf0d3bab88850270765e3e466406f16664"
+  },
+  "Files": [
+    {
+      "Path": "docs/overhaul/BAIT_PROFILE_EVIDENCE.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2607,
+      "SHA256": "29de47a23a152abb6d8bc7fee665f19306da53e0bdaeb6710321bc15ad778f4e",
+      "Reason": "Source-only contracts and actual integration, explicit native/art limitations."
+    },
+    {
+      "Path": "docs/overhaul/CREATURE_ECOLOGY_HANDOFF.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5920,
+      "SHA256": "2fa7f6ce5969728a3637a73e5eac00cc80fda9795a5854c35942b1ae21de245b",
+      "Reason": "Source-only contracts and actual integration, explicit native/art limitations."
+    },
+    {
+      "Path": "docs/overhaul/ECOLOGY_PRESENTATION_CONTRACT.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 7215,
+      "SHA256": "d47d4c2f391db34aeb72f4f7aa7d1a3dee1162060a669c67490ebb37df957c7a",
+      "Reason": "Source-only contracts and actual integration, explicit native/art limitations."
+    },
+    {
+      "Path": "docs/overhaul/ECOLOGY_RUNTIME_QA.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5576,
+      "SHA256": "0a0ae3f941b41bbaa687db3ab0481b46dda3245b23f8fd6e0e1ff5e221cf8d07",
+      "Reason": "Source-only contracts and actual integration, explicit native/art limitations."
+    },
+    {
+      "Path": "docs/overhaul/SONAR_LURE_AUTHORITY.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6115,
+      "SHA256": "59dbbc76cf10986fe7adc45d344d957e1b860d678edb3224456c181d89da4bc6",
+      "Reason": "Source-only contracts and actual integration, explicit native/art limitations."
+    },
+    {
+      "Path": "src/aquarium/AquariumRules.luau",
+      "BaseBytes": 46672,
+      "BaseSHA256": "8a157b6f1aaf604a5034bce569cf5f4e005a97a9ec376118f98ec8543f65f63b",
+      "Bytes": 48327,
+      "SHA256": "1336c9e49f4dcf232d8e5ecd65fde7b454344b5deb6da49b8e95a822ea32d2d7",
+      "Reason": "Reusable bait recipes from genuine durable bank evidence, preserve historic proof, no new spending/reward/deploy write."
+    },
+    {
+      "Path": "src/aquarium/AquariumService.luau",
+      "BaseBytes": 28034,
+      "BaseSHA256": "e210bf63d4946646ba09ff2d2d517d4b21282ff9d6fe3d102abf6af055481536",
+      "Bytes": 28386,
+      "SHA256": "613e6dbaae2721f12f724dbc53de1b102216efa86a0075ca5471d2e6ce05e570",
+      "Reason": "Reusable bait recipes from genuine durable bank evidence, preserve historic proof, no new spending/reward/deploy write."
+    },
+    {
+      "Path": "src/aquarium/ProfileStore.luau",
+      "BaseBytes": 18584,
+      "BaseSHA256": "23e4a528ed4803f78bdd6c33e8c0f023f169018e737f7954070c719a1bf3831c",
+      "Bytes": 19120,
+      "SHA256": "41c0a079a508eebe1a4a64ac2e7216b5f96001c72188c5f31a0e98b7c6b5c1e5",
+      "Reason": "Reusable bait recipes from genuine durable bank evidence, preserve historic proof, no new spending/reward/deploy write."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 129306,
+      "BaseSHA256": "d85ff4072144a63ff8d7cd8b491db5bc0c84a66249e6ad9009590a2718a9914c",
+      "Bytes": 134322,
+      "SHA256": "21ed8897e72e7eab20242df4ffb2404a77ffa2281a167bc677239bea07aa38d8",
+      "Reason": "Optional accepted Bait panel, actual recipe/cooldown/no optimism, exact unchanged prior 94 visible views."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUILayout.luau",
+      "BaseBytes": 16204,
+      "BaseSHA256": "1e3936a8b834d1056d49b7a84ea7f81fca41ed32c9e239a31679bce155175726",
+      "Bytes": 16487,
+      "SHA256": "b8bc75f2ec2f91b5cbd83bd1dabec267a05a0ba809b3fbc651d810c2173641e4",
+      "Reason": "Optional accepted Bait panel, actual recipe/cooldown/no optimism, exact unchanged prior 94 visible views."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIModel.luau",
+      "BaseBytes": 48762,
+      "BaseSHA256": "f67d35f9035c3e17cc1279b8990f7532b11b39f53f30a8c294696759d00c431e",
+      "Bytes": 51176,
+      "SHA256": "6c908e43ff387954483bce7551b3202fcc6686167640fdc8f28494f44248c9a7",
+      "Reason": "Optional accepted Bait panel, actual recipe/cooldown/no optimism, exact unchanged prior 94 visible views."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIViews.luau",
+      "BaseBytes": 90074,
+      "BaseSHA256": "c3397d2be6a2cc483d573705c10709bef2271ac5a5a0612c425f3ed70b73369f",
+      "Bytes": 94406,
+      "SHA256": "00b4baf3ef236c22a42603a411697d16ee6175db96f68294d3ac7a10a3455e00",
+      "Reason": "Optional accepted Bait panel, actual recipe/cooldown/no optimism, exact unchanged prior 94 visible views."
+    },
+    {
+      "Path": "src/subcapture/CreatureAttackRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3267,
+      "SHA256": "a40c1422cb1bc4682d21c3864e473df999aafb6dee3c35959445cb284a0686c7",
+      "Reason": "Actual distinct ecology, true warning/contact/skip and owner-private boss beat/escape, compatible lure bounds and existing movement."
+    },
+    {
+      "Path": "src/subcapture/CreatureEncounterService.luau",
+      "BaseBytes": 20632,
+      "BaseSHA256": "bf7f7ee2d2b31e34b5a81991c069fe18faa3b3ee5f6170f99a9444914ebb5390",
+      "Bytes": 25979,
+      "SHA256": "0a1fc604679b9080db46938ed2d5cec6a58fc486632dda7e3e1e714926de5659",
+      "Reason": "Actual distinct ecology, true warning/contact/skip and owner-private boss beat/escape, compatible lure bounds and existing movement."
+    },
+    {
+      "Path": "src/subcapture/CreatureLureRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5494,
+      "SHA256": "c3fa16cc0a29fa9bf3cf48e0f48a341058433964d87ef33a41f089b22ee5d476",
+      "Reason": "Actual distinct ecology, true warning/contact/skip and owner-private boss beat/escape, compatible lure bounds and existing movement."
+    },
+    {
+      "Path": "src/subcapture/CreatureReactionVfxClient.luau",
+      "BaseBytes": 14604,
+      "BaseSHA256": "3ee086b873f5f4a71dfc1d6a57eb624482f6e1e049cd7b66fc2d5b5914111859",
+      "Bytes": 18516,
+      "SHA256": "97fd7531c75142edd852b6024cba141104fb74d48d0ebd537e7678d218fdc80d",
+      "Reason": "Actual accepted ecology/sonar/lure/attack feedback, current private scope, geometry/pool lifecycle; existing assets only."
+    },
+    {
+      "Path": "src/subcapture/CreatureReactionVfxRules.luau",
+      "BaseBytes": 11435,
+      "BaseSHA256": "70b35e5c1afc07bf6a1fce39e171600b4915794e08f5dd4875929ea5f7629632",
+      "Bytes": 17321,
+      "SHA256": "3626e5feca8cdc11160dd317cf7d3afbec01a8475ce23037c152546e7f6590b9",
+      "Reason": "Actual accepted ecology/sonar/lure/attack feedback, current private scope, geometry/pool lifecycle; existing assets only."
+    },
+    {
+      "Path": "src/subcapture/CreatureRules.luau",
+      "BaseBytes": 16660,
+      "BaseSHA256": "c9f844c484e1970a44bfb116d8d4684db35b9c9db0c520cdd0ae983352ce8025",
+      "Bytes": 22800,
+      "SHA256": "d85f086632aa5f8cc9c3d024a28494e1d9ee5a25c21eb811f1ca69215b614f29",
+      "Reason": "Actual distinct ecology, true warning/contact/skip and owner-private boss beat/escape, compatible lure bounds and existing movement."
+    },
+    {
+      "Path": "src/subcapture/SonarCueRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2239,
+      "SHA256": "484d35992c7493629e77bbe7457e24bf9c0c13f3dd42b1c5df7c79560ac262f8",
+      "Reason": "Actual timed bounded coarse sonar and exact authenticated optional lure route; prior skill/receipt preserved."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureClient.luau",
+      "BaseBytes": 47880,
+      "BaseSHA256": "91620fc6e79dc72dd374c6d669b544efc1dbad363d0984c1d9609597b76d7839",
+      "Bytes": 51006,
+      "SHA256": "36cd17c1fc17e9e240fdde45fec0f35a665817222385df33fb02eca2f4ce2d16",
+      "Reason": "Actual accepted ecology/sonar/lure/attack feedback, current private scope, geometry/pool lifecycle; existing assets only."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureService.luau",
+      "BaseBytes": 45121,
+      "BaseSHA256": "be5ecd93c6abeab0ed3864aabebb8a42db16259b1980a776f3ae8490bd04f7b8",
+      "Bytes": 50833,
+      "SHA256": "41c430b92d55e960ceb416c6809edd93e49580da9542105cda9818c9171b3868",
+      "Reason": "Actual timed bounded coarse sonar and exact authenticated optional lure route; prior skill/receipt preserved."
+    },
+    {
+      "Path": "src/submarine/SubmarineBootstrap.server.luau",
+      "BaseBytes": 53918,
+      "BaseSHA256": "53788995ca41f7b288d1dd4493d9871e2cd1bd4e27d08e82de6f507da1a68045",
+      "Bytes": 55685,
+      "SHA256": "f6afa7f6dd0b813e22276c004ad42073aeb806267882e7f0c196f318e62cf1f4",
+      "Reason": "Live accepted damage/current unique hold token; bounded real virtual current/roll through existing swept certified motion, default and controls unchanged."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 49633,
+      "BaseSHA256": "895ee427eedca7c7b074ab955f7f1e00451f673c792e729e27b88ff2bf0aa347",
+      "Bytes": 50569,
+      "SHA256": "ea982b09761683f93ff7509d70fc42c54891ca30b1250aa36ad03ba40561ca10",
+      "Reason": "Existing deliberate capture action exact lure and accepted sonar cue provider, no new remote/authority."
+    },
+    {
+      "Path": "src/submarine/SubmarineFlightMath.luau",
+      "BaseBytes": 8171,
+      "BaseSHA256": "f8a893e53950fc5c53a96490b658af7ed0c2b6902ba9fea1c2adf0c5747d983f",
+      "Bytes": 8487,
+      "SHA256": "8690e2448555a988543ccb8ae83232e1fa6ff35db24477f519454f62a4bf8da3",
+      "Reason": "Live accepted damage/current unique hold token; bounded real virtual current/roll through existing swept certified motion, default and controls unchanged."
+    },
+    {
+      "Path": "src/submarine/SubmarineRigClient.luau",
+      "BaseBytes": 10821,
+      "BaseSHA256": "5713d729d69be9bd737957cbc0f29b88bb8872d5c39b83a6fe2b15398b61ff78",
+      "Bytes": 13697,
+      "SHA256": "29ccafbf14083037b235cde67309525c6d79cf6778c5de8e3721815c62cd2a2a",
+      "Reason": "Existing authored SonarPivot one accepted local turn, exact ready identity/marker and reduced motion."
+    },
+    {
+      "Path": "src/submarine/SubmarineSessionService.luau",
+      "BaseBytes": 32394,
+      "BaseSHA256": "3359967251ea68e72c05fc2ef2a8d49a3acd0d0b821f1dea1cc9d3eb21e09b9f",
+      "Bytes": 36597,
+      "SHA256": "45b879f693af866e5d5a0bf52f2969f5bd6e224ba05545f43dd314ff31f6c2d6",
+      "Reason": "Live accepted damage/current unique hold token; bounded real virtual current/roll through existing swept certified motion, default and controls unchanged."
+    },
+    {
+      "Path": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "BaseBytes": 54819,
+      "BaseSHA256": "4b27ccde32b2f8441b03f8b970c751b8876bc70fb32314c1248fb779f8610a10",
+      "Bytes": 59209,
+      "SHA256": "d3fff951464ad5ec61e776ad62946a193dfef6d026188e1ea4d14546fd312093",
+      "Reason": "Actual deployed central callback, six-owner world, bait/sonar and receipt/crash; paired genuine boss tell/latch/beats/escape and existing world swept motion."
+    },
+    {
+      "Path": "tests/test_submarine_v12_rig_client_integration.luau",
+      "BaseBytes": 11682,
+      "BaseSHA256": "cfb6bf50d0e03f1f859444a9f8269c89b8220be85460fe0f094507b6e762b5a9",
+      "Bytes": 12992,
+      "SHA256": "dea874a7afa05f5f1eb01ab6121032482a2b7b04cd667ea2a3764f3641b3e5c7",
+      "Reason": "Exact actual existing visual rig/sonar/attack/lure and bounded pool native-shaped proof, real stepped warning fixture."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 13594,
+      "BaseSHA256": "74a3f215491b6c55398f2c010ab62e699bfea6526e19c70204756cc6733c1eb4",
+      "Bytes": 15070,
+      "SHA256": "6098cc1ce3c56a022c90887ba373f41bbbcbb86a2aba97ff3dc21e2bd463c67b",
+      "Reason": "Strict historical successor chain, 442 unchanged assets/102 exact prior source paths and exact deploy."
+    },
+    {
+      "Path": "tests/test_v12_bait_ui.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4096,
+      "SHA256": "8be0debcdd73e9d1ecebbc0633eb67fbe660d053bff86e775e6855048e9ded44",
+      "Reason": "Actual optional bait UI protocol, responsive layout, CTA and source native widget tests."
+    },
+    {
+      "Path": "tests/test_v12_bait_unlocks.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 13992,
+      "SHA256": "9c8155be85b5879a2b2631c2ca935bf8a13a337e2ffdd37f8fadc5360d80d3dc",
+      "Reason": "Actual durable recipe evidence, readonly proof cache and six-owner lure/sonar/persistence boundaries."
+    },
+    {
+      "Path": "tests/test_v12_bounded_sonar.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 9837,
+      "SHA256": "99293b49c3be0f41f1b51b2ba8467749ba88af1cddd3877c24c7ebb959d5081b",
+      "Reason": "Actual coarse sonar/lure authority, preserved capture/quest/timing proof with strict current identity."
+    },
+    {
+      "Path": "tests/test_v12_capture_devices.luau",
+      "BaseBytes": 9987,
+      "BaseSHA256": "4e21139035d71cabdb5de23fcbd8d6565872d39e701454e44c755e99ef49e247",
+      "Bytes": 10028,
+      "SHA256": "7b793da4b38260c7165a2b977e7f366c3ce159d986974738f2b7c8c13c00d65b",
+      "Reason": "Actual ecology and attacks/escape/timing/capture fixture regression."
+    },
+    {
+      "Path": "tests/test_v12_capture_flight_endtoend.luau",
+      "BaseBytes": 24142,
+      "BaseSHA256": "9a977a6a4e94a749dd88d32228c2476d0de4c9a44a58778d3ba2332d9d64a6d6",
+      "Bytes": 24140,
+      "SHA256": "8868b0b11d9c9fe7a13fd6abf2da0116a38d5952810de9d70d119d4dd954eae7",
+      "Reason": "Actual coarse sonar/lure authority, preserved capture/quest/timing proof with strict current identity."
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": 89793,
+      "BaseSHA256": "b4e1cc4afc4061c3ce58e1e3d1abe471598d0771049cfeb4b885b32edb6113c5",
+      "Bytes": 94347,
+      "SHA256": "1824d9f3dbfc84f0a38e636e3643bdf825bea230401cc060039f7d6b75f88d83",
+      "Reason": "Actual deployed central callback, six-owner world, bait/sonar and receipt/crash; paired genuine boss tell/latch/beats/escape and existing world swept motion."
+    },
+    {
+      "Path": "tests/test_v12_creature_attack_ecology.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 14179,
+      "SHA256": "c6d1056330b3cd8d4368affcf92f3522f233d81c9be4c1c5fcd62f0f4246c12d",
+      "Reason": "Actual ecology and attacks/escape/timing/capture fixture regression."
+    },
+    {
+      "Path": "tests/test_v12_creature_choreography.luau",
+      "BaseBytes": 7036,
+      "BaseSHA256": "3c746df2d86f045526b9b9a141e32880f874176dfc8c5266fde308897b4e2698",
+      "Bytes": 7060,
+      "SHA256": "6a5bcead545c4ff5cda993c89275b83c60916c6ffd476d5b6e3b9e0de43eb2ab",
+      "Reason": "Actual ecology and attacks/escape/timing/capture fixture regression."
+    },
+    {
+      "Path": "tests/test_v12_creature_ecology.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 9203,
+      "SHA256": "1e21dd279c16e52b6b631c3e774141f2e11c437bf437cbf640ce1429e74cb8fc",
+      "Reason": "Actual ecology and attacks/escape/timing/capture fixture regression."
+    },
+    {
+      "Path": "tests/test_v12_creature_hold_motion.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 18259,
+      "SHA256": "e11226b64e174c8e3518af78205c1b28f88f4f41e87d49e2c80d030426698255",
+      "Reason": "Actual deployed central callback, six-owner world, bait/sonar and receipt/crash; paired genuine boss tell/latch/beats/escape and existing world swept motion."
+    },
+    {
+      "Path": "tests/test_v12_creature_reaction_vfx.luau",
+      "BaseBytes": 17354,
+      "BaseSHA256": "81ccae339d85484c08ee925526f4dd7c3a15649ab52034ecd88fe81a88dd4d05",
+      "Bytes": 18083,
+      "SHA256": "fa2080ed172d1d2bce2403c563ff94cebb268f0868a7a4b95640aebca2d8953e",
+      "Reason": "Exact actual existing visual rig/sonar/attack/lure and bounded pool native-shaped proof, real stepped warning fixture."
+    },
+    {
+      "Path": "tests/test_v12_deployment.py",
+      "BaseBytes": 8260,
+      "BaseSHA256": "be48a0f5cb57c67ec9df3d1712a0e5c32e8115105c95f0edb9d3f5395b630b1f",
+      "Bytes": 8420,
+      "SHA256": "a8cff7900cd723218d66860364c76616c2a7e746e832f7d88eb2973b24e63caf",
+      "Reason": "Strict historical successor chain, 442 unchanged assets/102 exact prior source paths and exact deploy."
+    },
+    {
+      "Path": "tests/test_v12_ecology_client_presentation.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 15356,
+      "SHA256": "a4b795d7cd9cde7d4afa6bddd47daca48612077907c7c419ebf56f4db8d14181",
+      "Reason": "Exact actual existing visual rig/sonar/attack/lure and bounded pool native-shaped proof, real stepped warning fixture."
+    },
+    {
+      "Path": "tests/test_v12_lure_authority_integration.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 13300,
+      "SHA256": "a1600b54f003a5a62fc2013615f8f46c13d8692d86b2e364b4c9e922317481a5",
+      "Reason": "Actual durable recipe evidence, readonly proof cache and six-owner lure/sonar/persistence boundaries."
+    },
+    {
+      "Path": "tests/test_v12_lure_service_route.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8815,
+      "SHA256": "cbff7b4a5d6918c278150b10ebe4ff32e268a5c5fb03248a7e21dfd67b205f88",
+      "Reason": "Actual coarse sonar/lure authority, preserved capture/quest/timing proof with strict current identity."
+    },
+    {
+      "Path": "tests/test_v12_retention_quest_proofs.luau",
+      "BaseBytes": 14744,
+      "BaseSHA256": "1714fc9f85910568501a7fa903e77e38b3591b2af860fa3a3c7ed886384320fd",
+      "Bytes": 14801,
+      "SHA256": "ab0f28d67c2d2c15076568bf87107fccf3ac5bd8d0393057892580bff4e3fa02",
+      "Reason": "Actual coarse sonar/lure authority, preserved capture/quest/timing proof with strict current identity."
+    },
+    {
+      "Path": "tests/test_v12_sonar_specials.luau",
+      "BaseBytes": 6362,
+      "BaseSHA256": "943fb1c10aa6f26ff0f9e914e09927adf3d1527a959cd6f0a1bcd386a2d6ae53",
+      "Bytes": 7153,
+      "SHA256": "7a5c4f6c5e678ff19772581b9276d8a7f9c7e2b5e154100dcbacb68aceea7520",
+      "Reason": "Actual coarse sonar/lure authority, preserved capture/quest/timing proof with strict current identity."
+    },
+    {
+      "Path": "tests/test_v12_subcapture.luau",
+      "BaseBytes": 14857,
+      "BaseSHA256": "153822b5d3e3afc0b3ed8dde9ee90178288772e1c4ea855efe4967ce3f9be1a4",
+      "Bytes": 15018,
+      "SHA256": "6ffc299fd9fbc90f02ccf9e54ce795fdb55948f7956d2c51fea30ab4e0aec935",
+      "Reason": "Actual coarse sonar/lure authority, preserved capture/quest/timing proof with strict current identity."
+    },
+    {
+      "Path": "tests/test_v12_timed_capture_windows.luau",
+      "BaseBytes": 8492,
+      "BaseSHA256": "f8cfd6a8168a0797bdcffd7f93b4b7e186c68e205ec47178206a18ca5ce91344",
+      "Bytes": 8590,
+      "SHA256": "1f01f92b96d28bfcb29f0a2c051bbaba4e7c88f33b436f80d36e682e11d7092f",
+      "Reason": "Actual coarse sonar/lure authority, preserved capture/quest/timing proof with strict current identity."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 27422,
+      "BaseSHA256": "04d28958023807adb5eedaa7134eee59938be287a5de4cf6f9b8367f8f0eb080",
+      "Bytes": 33718,
+      "SHA256": "8e09fb47cc2340d1eeac216b9cc2e1edfb65f04db77c021f8e616bfc44a53d73",
+      "Reason": "Strict historical successor chain, 442 unchanged assets/102 exact prior source paths and exact deploy."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "BaseBytes": 121094,
+      "BaseSHA256": "75c5953a7be546b5e9d5672ff97acb91bb6097d359d3960aa52a36245eb70722",
+      "Bytes": 131996,
+      "SHA256": "78a01851cc687c0b325fa2020dfbfe3f94533f5ba80f33ddcdd8c0a8315965bd",
+      "Reason": "Actual optional bait UI protocol, responsive layout, CTA and source native widget tests."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 18609,
+      "BaseSHA256": "cb91a32779a0380723ea0743b845509c8d19a53d6c7e87ecb9f3f6e21fc13969",
+      "Bytes": 19151,
+      "SHA256": "d5ab7ea751b3d801031d83344d28223b6b37819a74fe54f32e0738f2ab825234",
+      "Reason": "Exactly three new shared pure modules, no new remote or entrypoint."
+    }
+  ]
+}

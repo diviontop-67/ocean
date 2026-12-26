@@ -98,7 +98,7 @@ local uid=104
 local s=vehicle:GetState(uid)
 check(s.DockId=="Plot04","actual deterministic world plot4")
 check(vehicle:HandleAction(uid,{Generation=s.Generation,RequestId=1,Action="Board"}),"actual board action")
-local enc=Encounter.new({Now=function()return now end,WorldId="actual-loop-world",ClearPath=function()return true end})
+local enc=Encounter.new({Now=function()return now end,WorldId="actual-v12-loop",ClearPath=function()return true end})
 enc:ConfigureWorld(World)
 local sonarProof=nil
 capture=Capture.new({Now=function()return now end,Vehicle=vehicle,Aquarium=aquarium,Encounter=enc,ClearPath=function()return true end,Spawn=function(f)f()end,OnSonar=function(_,p)sonarProof=p end,OnSecured=function()securedNotices+=1 end,OnCrashCaptureSettled=function(u)settleDeath(u)end})

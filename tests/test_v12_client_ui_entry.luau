@@ -106,7 +106,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture)
  end
  local overrides={};for _,n in ipairs({'VisitorPresentation','WorldVisualLOD','AquariumExhibitPresentation','WorldEventPresentation','AmbientSchoolPresentation','WorldAudio','WorldMusic','WorldAmbience','WorldSurfacePresentation'})do overrides[n]=visual(n)end
  overrides.SubmarineCameraController={new=function(opts)local c={Options=opts,Suppressions=0,release=function()end,destroy=function()end,update=function()end,orbitBy=function()end,zoomBy=function()end};function c:SuppressSoftFocus()self.Suppressions+=1 end;handles.Camera=c;return c end}
- overrides.SubmarineRigClient={new=function()local o={};handles.Rig=o;function o:GetCaptureMarkers(root,id,uid)self.MarkerRequest={Root=root,VehicleId=id,OwnerUserId=uid};return nil end;function o:Destroy()o.Dead=true end;return o end}
+ overrides.SubmarineRigClient={new=function()local o={};handles.Rig=o;function o:GetCaptureMarkers(root,id,uid)self.MarkerRequest={Root=root,VehicleId=id,OwnerUserId=uid};return nil end;function o:AcceptSonar(root,actor,at)self.SonarRequest={Root=root,Actor=actor,At=at};return true end;function o:Destroy()o.Dead=true end;return o end}
  overrides.SubmarineHangarPreview={Attach=function()return false end};overrides.SubmarinePodPresentation={MarkerPose=function()return nil end};overrides.SubmarineModuleRig={FindOrigin=function()return nil end}
  -- Actual capture authority/reducer have dedicated tests. Here this strict
  -- bridge emits only deliberate capture callbacks and records their payload.
@@ -114,7 +114,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture)
   local o={Options=opts,View={Phase='IDLE',Creatures={}},Requests={}};handles.Capture=o
   function o:GetView()return self.View end;function o:ObserveVehicle(s)self.Observed=s end
   function o:Emit(v)self.View=v;self.Options.OnState(v)end
-  function o:Send(action,extra)table.insert(self.Requests,{Action=action,Extra=extra});return true end
+  function o:Send(action,extra)table.insert(self.Requests,{Action=action,Extra=extra});return true,#self.Requests end
   function o:GetVisibleFocus(allowed)self.LastFocusAllowed=allowed;return nil end
   function o:AimDelta(...)self.LastAim=table.pack(...);return true end;function o:SelectAtScreenPoint(p,space)self.LastSelect=p;self.LastSelectSpace=space;return false end
   function o:Destroy()self.Dead=true end;return o
@@ -707,6 +707,42 @@ do
   check(holds(false)==2 and cap.Requests[#cap.Requests].Action=='Cancel'and ui.ChallengeHold==nil,'actual 44px Cancel releases then sends original cancel')
   cap:Emit({SessionId=exp,ExpeditionId=exp,ServerTime=f.Now()+.05,Phase='MISSED',Creatures={},Reason='SkillFailed',CaptureEnabled=false})
   f.Input.InputEnded:Fire(fresh);primary.Activated:Fire();check(holds(false)==2 and holds(true)==3 and not ui.Widgets.Challenge.Visible,'skill exits and stale touch cannot affect another phase')
+  f.Script.Destroying:Fire()
+ end
+end
+
+do
+ -- Actual accepted ecology DTO → existing optional More/Bait UI → one
+ -- exact capture action. The actual server and client authority have their
+ -- separate full fixtures; this bridge records only local intent.
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ for _,size in ipairs({Vector2.new(844,390),Vector2.new(720,320),Vector2.new(640,360)})do
+  local f=fixture('Touch',true,nil,nil,size);local ui=f.Handle.OverhaulUIController;local cap=f.Handle.Capture;local R=f.Remotes
+  local raw=P.New(7,1000);Rules.ApplyOwner(raw,'SkipTutorial',{},1000);local dto=Rules.View(raw,1000);dto.Generation=1;dto.PlotId='Plot01';dto.Revision=10
+  local trip='sub-entry:trip:bait';local v=state(1,'Flight',trip);R.AquariumOwnerState.OnClientEvent:Fire(dto);R.SubState.OnClientEvent:Fire(v)
+  local base={SessionId=trip,ExpeditionId=trip,ServerTime=f.Now(),Phase='IDLE',Creatures={},CaptureEnabled=true,SonarReadyAt=f.Now()+5,SonarAt=f.Now(),SonarOrigin=v.Position,SonarRange=90,
+   LureRecipes={PEBBLEFIN=true,DARTFIN=false,MIREMAW=true},LureReadyAt=0} -- intentionally invalid boss key never actionable
+  cap:Emit(base);check(ui:open('More',true),'actual optional menu opens')
+  local route=ui.Body:FindFirstChild('Bait',true);check(route~=nil,'actual accepted own recipe exposes optional bait route');route.Activated:Fire();check(ui.Model.Panel=='Bait','one explicit tap enters bait panel')
+  check(ui.Body:FindFirstChild('BaitRecipe_PEBBLEFIN',true)~=nil and ui.Body:FindFirstChild('BaitRecipe_DARTFIN',true)==nil and ui.Body:FindFirstChild('BaitRecipe_MIREMAW',true)==nil,'actual starter only, locked and boss recipes not shown')
+  local before=#cap.Requests;local ownerBefore=#R.AquariumAction.Messages;local subBefore=#R.SubAction.Messages
+  check(not ui.Actions.capture('DeployLure',{SpeciesId='MIREMAW'})and not ui.Actions.capture('DeployLure',{SpeciesId='DARTFIN'})and not ui.Actions.capture('DeployLure',{SpeciesId='PEBBLEFIN',Position=Vector3.zero}),'direct local boss/locked/fabricated placement rejected')
+  local button=assert(ui.Body:FindFirstChild('DeployLure',true));button.Activated:Fire()
+  local req=cap.Requests[#cap.Requests];check(#cap.Requests==before+1 and req.Action=='DeployLure'and req.Extra.SpeciesId=='PEBBLEFIN' and req.Extra.Position==nil and ui.LurePending~=nil,'actual CTA sends exactly one lawful optional lure intent, pending not active')
+  button.Activated:Fire();check(#cap.Requests==before+1,'pending CTA cannot duplicate request')
+  check(ui.Model.Panel=='Bait' and ui.Model:lureState(f.Now()).Active==nil,'no optimistic lure or fake attraction before accepted descriptor')
+  local fake=table.clone(base);fake.SessionId='old-trip';fake.ExpeditionId='old-trip';fake.ServerTime=f.Now()+.02
+  cap:Emit(fake);check(ui.LurePending~=nil and not ui.Actions.capture('DeployLure',{SpeciesId='PEBBLEFIN'}),'old-trip capture projection cannot clear pending or send')
+  f.Tick(.1)
+  local confirmed=table.clone(base);confirmed.ServerTime=f.Now();confirmed.LureReadyAt=f.Now()+45
+  confirmed.Lure={Id='lure/test-1',SpeciesId='PEBBLEFIN',OwnerUserId=7,WorldSessionId='ui-entry-world',Generation=v.Generation,VehicleId=v.VehicleId,ExpeditionId=trip,Position=v.Position,StartedAt=f.Now(),EndsAt=f.Now()+12}
+  cap:Emit(confirmed)
+  check(ui.Model.Panel==nil and ui.LurePending==nil and ui.Model:lureState(f.Now()).Active.Id=='lure/test-1','accepted exact current server descriptor closes bait panel; no fake reward')
+  check(not ui.Actions.capture('DeployLure',{SpeciesId='PEBBLEFIN'})and #cap.Requests==before+1 and #R.AquariumAction.Messages==ownerBefore and #R.SubAction.Messages==subBefore,'actual active cooldown; no owner wallet/vehicle mutation')
+  local co=cap.Options.OnAcceptedSonar
+  check(type(co)=='function' and co(f.CarrierRoot,v,base.SonarAt) and f.Handle.Rig.SonarRequest.Root==f.CarrierRoot and f.Handle.Rig.SonarRequest.Actor==v and f.Handle.Rig.SonarRequest.At==base.SonarAt,'exact accepted visual sonar callback passes real root/current actor/time, no gameplay input')
+  R.SubState.OnClientEvent:Fire(state(2,'Capture',trip));local challenge=table.clone(confirmed);challenge.Phase='AIM';challenge.ServerTime=f.Now()+.01;cap:Emit(challenge)
+  check(not ui.Actions.capture('DeployLure',{SpeciesId='PEBBLEFIN'})and not ui:open('Bait',true),'capture phase cannot enter bait route or request')
   f.Script.Destroying:Fire()
  end
 end

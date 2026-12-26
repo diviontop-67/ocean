@@ -105,6 +105,13 @@ function A:GetCaptureState(uid)
  local v=self.Store:CaptureView(uid);if not v then return nil end
  v.PlotId=admission.PlotId;v.Generation=admission.Generation;return v
 end
+-- Server-only detached evidence for reusable lure recipes. Exact admitted
+-- generation and live profile lease are required, even for the free recipe.
+function A:GetBaitUnlocks(uid,generation)
+ local admission=self:GetAdmission(uid)
+ if not admission or admission.Generation~=generation then return nil end
+ return self.Store:ReadBaitUnlocks(uid)
+end
 function A:GetPublicPlot(plotId)
 	local slot=self.Plots:GetPlot(plotId); if not slot then return nil end
 	local uid=slot.UserId

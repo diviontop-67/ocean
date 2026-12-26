@@ -42,13 +42,19 @@ local function scan()
  research:Step({who});encounter:SetActors({actor})
  check(capture:Handle(who,{Action="Sonar",SessionId=actor.ExpeditionId,Sequence=sequence}),"accepted manual sonar")
  local view=capture:Snapshot(who)
- local real=encounter:Search(who,actor.Pose.Position,actor.WaterType,actor.SonarRange,16,false)
- check(proof.Count==#real,"special echoes never count as actual fish proof")
- local has=false;for _,e in ipairs(real)do if e.SpeciesId=="PEBBLEFIN"then has=true end end
- check(proof.HasPebblefin==has,"no false discovery")
- check(#view.Sonar<=18,"bounded total sonar signals")
+ local specialCount=0;local emittedCreatures=0
+ for _,row in ipairs(view.Sonar)do if row.SignalKind=="Creature"then emittedCreatures+=1 else specialCount+=1 end end
+ local real=encounter:Search(who,actor.Pose.Position,actor.WaterType,actor.SonarRange,128,false)
+ local acceptedOrdinary=math.min(#real,8-specialCount)
+ check(proof.Count==acceptedOrdinary and proof.Count==emittedCreatures,"only actual displayed creature echoes count; special echoes never count")
+ local has=false;for i=1,acceptedOrdinary do if real[i].SpeciesId=="PEBBLEFIN"then has=true end end
+ check(proof.HasPebblefin==has,"no false or over-cap discovery")
+ check(#view.Sonar<=8 and specialCount<=2,"same bounded accepted contacts on every platform")
  for _,row in ipairs(view.Sonar)do
   check(row.Id==nil and row.TargetId==nil and row.Position==nil and row.ExpiresAt==now+6,"anonymous approximate DTO, no selectable point")
+  local reach=if row.SignalKind=="Creature"then actor.SonarRange else math.min(65,actor.SonarRange)
+  check(row.Distance<=reach and math.abs(row.Bearing.Magnitude-row.Distance)<.0001 and row.ReturnAt>=now and row.ReturnAt<=now+.95,
+   "range-bounded approximate return at the accepted pulse without extending TTL")
  end
  return view.Sonar
 end
@@ -88,7 +94,7 @@ check(encounter:EventAt(active.Center+V.new(active.Radius+1,0,0),actor.WaterType
 rows=scan();local ev=find(rows,"Event")
 check(ev and ev.Threat=="Event" and ev.SizeHint=="Stormfront" and ev.Distance%16==0,"actual event clue and storm coarse echo")
 check((actor.Position+ev.Bearing-active.Center).Magnitude>.2,"not exact event center")
-for _,x in ipairs(rows)do check(x.Distance%16==0,"actual active storm coarsens all sonar signals") end
+for _,x in ipairs(rows)do local reach=if x.SignalKind=="Creature"then actor.SonarRange else math.min(65,actor.SonarRange);check(x.Distance%16==0 or x.Distance==reach,"actual storm coarse bins clamped to exact scan boundary") end
 now+=6.1
 check(#capture:Snapshot(who).Sonar==0,"all clues expire")
 put(active.Center+V.new(100,0,0))

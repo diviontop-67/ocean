@@ -388,6 +388,21 @@
       "class": "ModuleScript"
     },
     {
+      "source": "src/subcapture/CreatureAttackRules.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureAttackRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CreatureLureRules.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureLureRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/SonarCueRules.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.SonarCueRules",
+      "class": "ModuleScript"
+    },
+    {
       "source": "src/subcapture/CaptureSkillRules.luau",
       "destination": "game.ReplicatedStorage.SubcaptureShared.CaptureSkillRules",
       "class": "ModuleScript"

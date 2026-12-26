@@ -26,7 +26,7 @@ local function fixture(id,index,rawAxis)
  local d=Rig.Get(id);check(d and next(d.Meshes),"actual frozen named GLB mesh map")
  local carrier=Instance.new("Model");carrier.Name="Fixture"..index;carrier:SetAttribute("TT_V12FrameId",id)
  local uid=100+index;local vid="actual-native-fixture-"..index;local trip="world/fixture/"..index
- carrier:SetAttribute("TT_V12OwnerUserId",uid);carrier:SetAttribute("TT_V12VehicleId",vid)
+ carrier:SetAttribute("TT_V12OwnerUserId",uid);carrier:SetAttribute("TT_V12VehicleId",vid);carrier:SetAttribute("TT_V12Generation",1)
  local root=Instance.new("Part");root.Name="SubRoot";root.CFrame=CFrame.new(17*index,-20,index*5)*CFrame.Angles(.16,-.2*index,.12);root.Parent=carrier;carrier.PrimaryPart=root
  local visual=Instance.new("Model");visual.Name="AuthoredVisual";visual:SetAttribute("TT_SubAxis",rawAxis)
  local sourceMarker=Instance.new("Part");sourceMarker.Name="SubRoot";sourceMarker.CFrame=CFrame.new(11,-4,8)*CFrame.Angles(.14,.38,-.07);sourceMarker.Parent=visual
@@ -75,7 +75,7 @@ local function motorProof(c)
  if x.Aim and (x.AimWeight or 0)>.001 then loc=Aim.Apply(x.Data,loc,x.Aim,x.AimWeight)end
  if loc.SonarPivot then
   if loc==x.Locals then loc=table.clone(loc)end
-  loc.SonarPivot=x.Data.Nodes.SonarPivot.Poses.Idle*CFrame.Angles(0,(now*.42)%(2*math.pi),0)
+  loc.SonarPivot=x.Data.Nodes.SonarPivot.Poses.Idle*CFrame.Angles(0,x.SonarAngle or 0,0)
  end
  local composed=Rig.Compose(x.Data,loc)
  for name,e in pairs(x.Entries)do
@@ -156,19 +156,34 @@ for _,c in ipairs(contexts)do
 end
 step(1/30,8);for _,c in ipairs(contexts)do motorProof(c)end
 print("CONTINUITY MAX",maxStep,stepDetail);check(maxStep<1.35,"visible marker continuity across actual client phases "..tostring(maxStep).." "..stepDetail)
--- Decorative sonar is static when reduced-motion is enabled and resumes
--- without jumping to an unrelated absolute-clock angle.
-local sonars={};for _,c in ipairs(contexts)do
- local x=client.Models[c.Model];if x.SonarAngle then sonars[#sonars+1]=x end
+-- Every real imported sonar hinge is quiet until one accepted owner scan.
+-- The single turn starts/ends on the authored local pivot; reduced motion
+-- stops the displayed angle without replay or a fake spinner.
+local function scanActor(c)return {OwnerUserId=c.Owner,VehicleId=c.Vehicle,ExpeditionId=c.Trip,Generation=1,FrameId=c.Id,Phase="Flight"}end
+local scanAt=now
+for _,c in ipairs(contexts)do local x=client.Models[c.Model];check(x.SonarAngle==0 and not x.SonarScan,"idle sonar does not spin")
+ local wrong=scanActor(c);wrong.VehicleId="replaced"
+ check(not client:AcceptSonar(c.Root,wrong,scanAt),"stale vehicle cannot spin scanner")
+ check(client:AcceptSonar(c.Root,scanActor(c),scanAt),"all four actual mesh-backed sonar rigs accepted")
+ check(client:AcceptSonar(c.Root,scanActor(c),scanAt),"same accepted scan idempotent")
 end
-check(#sonars>0,"actual authored sonar pivots observed")
-local last={};for _,x in ipairs(sonars)do last[x]=x.SonarAngle end
-client.ReducedMotion=true;step(1/30,30)
-for _,x in ipairs(sonars)do check(x.SonarAngle==last[x],"reduced motion freezes actual displayed sonar angle")end
-client.ReducedMotion=false;step(1/30,1)
-for _,x in ipairs(sonars)do check(math.abs((x.SonarAngle-last[x]+math.pi)%(2*math.pi)-math.pi)<.00001,"resume preserves prior displayed angle")end
-step(1/30,15)
-for _,x in ipairs(sonars)do check(math.abs((x.SonarAngle-last[x]+math.pi)%(2*math.pi)-math.pi)>.10,"normal sonar spin resumes after preference change")end
+step(1/30,10)
+for _,c in ipairs(contexts)do local x=client.Models[c.Model];check(x.SonarAngle>.30 and x.SonarAngle<math.pi,"actual accepted scanner turn in progress");motorProof(c)end
+step(1/30,24)
+for _,c in ipairs(contexts)do local x=client.Models[c.Model];check(x.SonarAngle==0 and not x.SonarScan,"one completed actual turn returns to rest");motorProof(c)end
+step(1/30,35)
+for _,c in ipairs(contexts)do check(client.Models[c.Model].SonarAngle==0,"no continuing idle scanner rotation")end
+scanAt=now
+for _,c in ipairs(contexts)do check(client:AcceptSonar(c.Root,scanActor(c),scanAt),"next accepted scan")end
+step(1/30,7);local last={}
+for _,c in ipairs(contexts)do last[c]=client.Models[c.Model].SonarAngle end
+client.ReducedMotion=true;step(1/30,12)
+for _,c in ipairs(contexts)do local x=client.Models[c.Model];check(x.SonarAngle==last[c]and not x.SonarScan,"reduced motion stops at displayed angle")end
+client.ReducedMotion=false;step(1/30,20)
+for _,c in ipairs(contexts)do check(client.Models[c.Model].SonarAngle==last[c],"resume does not replay old scan")end
+client.ReducedMotion=true;scanAt=now
+for _,c in ipairs(contexts)do check(client:AcceptSonar(c.Root,scanActor(c),scanAt),"reduced accepted scan no physical retarget");check(not client.Models[c.Model].SonarScan,"no reduced turn")end
+client.ReducedMotion=false
 -- Fresh client late join to completed pre-skill stabilization reconstructs
 -- canonical open hold pose, without replaying a completed grab.
 local late=fixture("GUPPY-01",9,"AuthorPosX")

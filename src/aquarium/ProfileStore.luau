@@ -49,6 +49,15 @@ function S:_key(uid) return 'User_'..tostring(uid) end
 function S:HasActiveLease(uid) local e=self.Entries[uid]; return e~=nil and e.Ready==true and e.LeaseUntil>self:_now() end
 function S:ReadFrameTuning(uid,frameId)local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end;return C.GetUtilityModifiers(frameId,e.Data.OwnedFrames[frameId])end
 function S:ReadEquippedGear(uid,frameId,slot) local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end;return Gear.GetEquipped(e.Data,frameId,slot)end
+function S:ReadBaitUnlocks(uid)
+ local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end
+ -- Per lease and *confirmed durable* revision. In particular a lost
+ -- acknowledgement cannot optimistically unlock a newly banked recipe.
+ -- No whole-profile clone, accrual, checkpoint or DataStore call here.
+ local cached=e.BaitUnlocks
+ if not cached or cached.Revision~=e.Data.Revision then cached=R.BaitUnlocks(e.Data);e.BaitUnlocks=cached end
+ return {Recipes=table.clone(cached.Recipes),Revision=cached.Revision}
+end
 function S:CaptureView(uid)
  local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end
  return R.CaptureView(e.Data)

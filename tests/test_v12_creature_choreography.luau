@@ -9,7 +9,7 @@ local function holdFixture()
 	local e=Rules.New({Id="anchor-test",SpeciesId="ANCHORJAW",ZoneId="Rootmaze",Center=V.new(0,-20,-8),HalfExtents=V.new(20,8,20),Position=V.new(0,-20,-8),Seed=3},0)
 	local victim={UserId=3,Position=V.new(0,-20,-4),WaterType="Freshwater",ZoneId="Rootmaze",Speed=0}
 	local hits,releases,comes=0,0,0;local intent=nil
-	local cb={Clear=function()return true end,Damage=function()hits+=1 end,Hold=function()comes+=1 end,ReleaseHold=function()releases+=1 end,ResolveHold=function()return intent end}
+	local cb={Clear=function()return true end,Damage=function()hits+=1;return true end,Hold=function()comes+=1;return true end,ReleaseHold=function()releases+=1 end,ResolveHold=function()return intent end}
 	local t=8
 	local function step()t+=.05;Rules.Step(e,t,victim,function()return victim end,cb)end
 	step();check(e.State=="TELL","actual visible grapple telegraph first")

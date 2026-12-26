@@ -754,6 +754,35 @@ local function moneyChoice(s,body)
  button(f,'RetryBonus','RETRY CHECK',true,function()s:resolveMoneyChoice(false)end,'primary',0,94+T.textExtra()*3,.5,44)
  button(f,'BaseIfUnavailable','BASE IF UNAVAILABLE',true,function()s:resolveMoneyChoice(true)end,'paper',.5,94+T.textExtra()*3,.5,44)
 end
+-- Selection is optional and entirely local; the only gameplay action is
+-- the explicit deploy of an actually unlocked, reusable recipe.
+local function bait(s,body)
+ local view=s.Model:lureState(s:now());if not view then note(body,'Bait unavailable','Return to free exploration.');return end
+ local width=body:GetAttribute('ContentWidth') or 320;local wide=width>=470;local extra=math.min(T.textExtra(),6)
+ local selected=s.LureSelected;if not view.Unlocked[selected] then selected=view.Active and view.Active.SpeciesId or view.Recipes[1];s.LureSelected=selected end
+ local left=if wide then math.floor(width*.52) else width-20;local cols=if left>=360 then 3 else 2;local rows=math.ceil(#view.Recipes/cols);local gap=6;local rowH=44;local gridH=rows*(rowH+gap)-gap
+ local titleH=26;local selectorH=titleH+gridH+8;local detailH=154+extra*2;local total=if wide then math.max(selectorH,detailH)+4 else selectorH+detailH+10
+ local f=block(body,total,'BaitChooser');local leftW=left-14;local cardW=math.floor((leftW-(cols-1)*gap)/cols)
+ local heading=T.label(f,'RECIPES '..#view.Recipes..'/'..view.Total..' · FREE',15,{Name='BaitUnlockCount',Bold=true,Color=P.Gold});heading.Font=Enum.Font.GothamBlack;heading.TextStrokeTransparency=.06;heading.Position=UDim2.fromOffset(9,1);heading.Size=UDim2.fromOffset(leftW,23)
+ for i,id in ipairs(view.Recipes)do
+  local on=selected==id;local chosen=button(f,'BaitRecipe_'..id,speciesName(s,id),not s.LurePending,function()s:selectLure(id)end,if on then 'gold' else 'paper',nil,0,nil,44)
+  chosen.Position=UDim2.fromOffset(9+(i-1)%cols*(cardW+gap),titleH+math.floor((i-1)/cols)*(rowH+gap));chosen.Size=UDim2.fromOffset(cardW,rowH);local text=chosen:FindFirstChild('ButtonText');if text then text.TextSize=if cardW<116 then 13 else 15 end
+ end
+ local detailX=if wide then left+1 else 7;local detailY=if wide then 2 else selectorH+3;local detailW=if wide then width-left-18 else width-22
+ local detail=T.make('Frame',f,{Name='BaitDetail',BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(detailX,detailY),Size=UDim2.fromOffset(detailW,detailH),ZIndex=5})
+ local match=s.Model:lureWaterMatches(selected);local water=species(s,selected) and species(s,selected).Water;local status=if s.LurePending then 'DEPLOYING…' elseif view.Active then 'ACTIVE · '..math.ceil(view.Active.Remaining)..'s' elseif not view.CanDeploy then 'READY IN '..math.ceil(view.Remaining)..'s' elseif not match then 'WRONG WATER' else 'READY · REUSABLE'
+ local name=T.label(detail,speciesName(s,selected),20,{Name='BaitSelectedName',Bold=true,Color=P.White,Wrap=true});name.Font=Enum.Font.GothamBlack;name.TextStrokeTransparency=.06;name.Position=UDim2.fromOffset(5,0);name.Size=UDim2.new(1,-10,0,26+extra)
+ local state=T.label(detail,status,14,{Name='BaitStatus',Bold=true,Color=if view.CanDeploy and match and not s.LurePending then P.Mint else P.Gold,Wrap=true});state.Position=UDim2.fromOffset(5,27+extra);state.Size=UDim2.new(1,-10,0,24)
+ local text=if s.LureError then s.LureError elseif view.Active then speciesName(s,view.Active.SpeciesId)..' bait is deployed.' elseif not match then (water or 'Matching')..' recipe. Travel to matching water.' else 'Draws nearby matching fish. No guaranteed catch.'
+ local descText=T.label(detail,text,13,{Name='BaitEffect',Bold=true,Wrap=true,Color=P.HudText});descText.Position=UDim2.fromOffset(5,52+extra);descText.Size=UDim2.new(1,-10,0,35+extra)
+ local label=if s.LurePending then 'DEPLOYING…' elseif view.Active then 'ACTIVE' elseif not view.CanDeploy then 'COOLING DOWN' elseif not match then 'WRONG WATER' else 'DEPLOY BAIT'
+ local deploy=button(detail,'DeployLure',label,s.Model:canDeployLure(selected,s:now()) and not s.LurePending and type(s.Actions.capture)=='function',function()s:deployLure(selected)end,'primary',nil,detailH-48,nil,44)
+ deploy.Position=UDim2.fromOffset(2,detailH-48);deploy.Size=UDim2.new(1,-4,0,44)
+ if not wide then note(body,'Reusable · No cost','Bank new fish species to earn more recipes.')else
+  local tip=T.label(f,'Reusable • No cost. Bank new fish species to unlock recipes.',12,{Name='BaitUnlockHint',Bold=true,Wrap=true,Color=P.HudMuted});tip.Position=UDim2.fromOffset(9,selectorH-4);tip.Size=UDim2.fromOffset(leftW,math.max(18,total-selectorH))
+  if selectorH+18>total then tip.Visible=false end
+ end
+end
 local function settings(s,body)
  header(body,'Controls & comfort','Free six-axis flight. Capture aim and vehicle motion are separate contexts.')
  local binds=s.Model.Private and s.Model.Private.ControlBindings or s.Catalog.BindingDefaults or {};local function key(action)return binds[action] or '—'end
@@ -785,7 +814,7 @@ local function settings(s,body)
  else note(body,'Preferences loading','Wait for your private player settings.')end
 end
 function V.render(s,body,kind,l)
- local f=({Quests=allQuests,Index=Collection.index,Plots=plots,Animals=Collection.animals,Build=build,Inventory=Collection.inventory,Expansion=expansion,Purchase=purchase,Supplies=supplies,Manage=manage,Hangar=hangar,FrameEngineer=hangar,Utility=hangar,Gear=hangar,Merchants=merchants,Status=status,Settings=settings,Visit=visit,Research=research,Events=events,DailyRewards=dailyRewards,Passes=passes,MoneyChoice=moneyChoice})[kind]
+ local f=({Quests=allQuests,Index=Collection.index,Plots=plots,Animals=Collection.animals,Build=build,Inventory=Collection.inventory,Expansion=expansion,Purchase=purchase,Supplies=supplies,Manage=manage,Hangar=hangar,FrameEngineer=hangar,Utility=hangar,Gear=hangar,Merchants=merchants,Status=status,Settings=settings,Visit=visit,Research=research,Events=events,DailyRewards=dailyRewards,Passes=passes,MoneyChoice=moneyChoice,Bait=bait})[kind]
  if f then f(s,body,l)else header(body,kind,'This feature is not available in the current session.')end
 end
 return V

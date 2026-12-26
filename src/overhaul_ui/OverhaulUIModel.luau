@@ -272,6 +272,24 @@ function U:canOwnerAction(action,payload)
  if action=="ClaimQuest" or action=="ClaimDailyReward" or action=="SkipTutorial" or action=="UpdatePreferences" or action=="RemapControl" or action=="ResetControls" then return true end
  return false
 end
+-- Only the current accepted expedition's reusable, earned ordinary recipes
+-- can populate a bait selector. No client inference from fish identity,
+-- inventory, payment, luck, or a hidden target is permitted.
+U.LureSpeciesOrder={'PEBBLEFIN','DARTFIN','BRISTLEBACK','NEEDLEFIN','ANCHORJAW','GLOWGILL'}
+function U:lureState(now)
+ local v,c=self.Vehicle,self.Capture
+ if not v or not c or v.Phase~='Flight' or c.Phase~='IDLE' or c.Saving==true or type(c.Hold)=='table' or not nonempty(v.ExpeditionId) or c.SessionId~=v.ExpeditionId or c.ExpeditionId~=v.ExpeditionId or type(c.LureRecipes)~='table' or not finite(c.LureReadyAt) or c.LureReadyAt<0 or not finite(c.ServerTime) then return nil end
+ local recipes={};local unlocked={};for _,id in ipairs(U.LureSpeciesOrder)do if c.LureRecipes[id]==true then unlocked[id]=true;table.insert(recipes,id)end end
+ if #recipes==0 then return nil end
+ local at=if finite(now) then math.max(now,c.ServerTime) else c.ServerTime;local active=nil;local d=c.Lure
+ if d~=nil then
+  if type(d)~='table' or not nonempty(d.Id) or not unlocked[d.SpeciesId] or d.OwnerUserId~=self.UserId or d.WorldSessionId~=self.SessionId or d.Generation~=v.Generation or d.VehicleId~=v.VehicleId or d.ExpeditionId~=v.ExpeditionId or typeof(d.Position)~='Vector3' or not finite(d.Position.X) or not finite(d.Position.Y) or not finite(d.Position.Z) or not finite(d.StartedAt) or not finite(d.EndsAt) or d.StartedAt>c.ServerTime or d.EndsAt<=d.StartedAt or d.EndsAt-d.StartedAt>120 or c.LureReadyAt<d.EndsAt then return nil end
+  if d.EndsAt>at then active={Id=d.Id,SpeciesId=d.SpeciesId,StartedAt=d.StartedAt,EndsAt=d.EndsAt,Remaining=math.max(0,d.EndsAt-at)}end
+ end
+ return {Recipes=recipes,Unlocked=unlocked,Total=#U.LureSpeciesOrder,ReadyAt=c.LureReadyAt,Remaining=math.max(0,c.LureReadyAt-at),Active=active,LastLureId=if d then d.Id else nil,CanDeploy=active==nil and at>=c.LureReadyAt,SessionId=v.ExpeditionId,Generation=v.Generation,VehicleId=v.VehicleId}
+end
+function U:lureWaterMatches(id)local def=self.Catalog and self.Catalog.Species and self.Catalog.Species[id];local water=def and def.Water;local v=self.Vehicle;return not water or v and v.WaterType==water end
+function U:canDeployLure(id,now)local state=self:lureState(now);return state~=nil and state.Unlocked[id]==true and state.CanDeploy==true and self:lureWaterMatches(id)==true end
 function U:mapAvailable()
  local v=self.Vehicle;local c=self.Capture
  return v~=nil and (v.Phase=='Docked' or v.Phase=='Flight' or v.Phase=='Capture') and self:mode()~='Recovery'
@@ -279,8 +297,8 @@ function U:mapAvailable()
 end
 function U:open(panel)
  if panel==nil then self.Panel=nil;return true end
- local modes=self:mode();if modes=="Crash" or modes=="Recovery" then return false end;local allow={Map=true,Index=true,Quests=true,Events=true,Rewards=true,Settings=true,Plots=true,Status=true,Passes=true,MoneyChoice=true,Research=true,DailyRewards=true,Inventory=true,Hangar=true,FrameEngineer=true,Utility=true,Gear=true,Merchants=true,Expansion=true,Purchase=true,Build=true,Animals=true,Supplies=true,Manage=true}
- if not allow[panel] or panel=="Map" and not self:mapAvailable() or panel=="Passes" and not self:hasPasses() or panel=="MoneyChoice" and not self:moneyChoiceValid() then return false end
+ local modes=self:mode();if modes=="Crash" or modes=="Recovery" then return false end;local allow={Map=true,Index=true,Quests=true,Events=true,Rewards=true,Settings=true,Plots=true,Status=true,Passes=true,MoneyChoice=true,Bait=true,Research=true,DailyRewards=true,Inventory=true,Hangar=true,FrameEngineer=true,Utility=true,Gear=true,Merchants=true,Expansion=true,Purchase=true,Build=true,Animals=true,Supplies=true,Manage=true}
+ if not allow[panel] or panel=="Map" and not self:mapAvailable() or panel=="Passes" and not self:hasPasses() or panel=="MoneyChoice" and not self:moneyChoiceValid() or panel=="Bait" and not self:lureState() then return false end
  if not self:merchantPanelValid(panel) then return false end
  if (panel=="Expansion" or panel=="Build" or panel=="Animals" or panel=="Supplies" or panel=="Manage") and modes~="Aquarium" then return false end
  self.Panel=panel;return true

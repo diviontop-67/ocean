@@ -69,7 +69,7 @@ end
 function Service:_phase(s,phase,now)
 	if s.Phase==phase then return end
 	s.Phase=phase;self:_neutral(s,now);s.Motion.RelevelTarget=nil;s.BlockReason=nil
-	if not ACTIVE[phase] then s.Modifiers={};s.ImpactVelocity=nil;s.ImpactUntil=0;s.ActiveAbility=nil;s.AbilityEndsAt=0
+	if not ACTIVE[phase] then s.Modifiers={};s.CreatureHold=nil;s.ImpactVelocity=nil;s.ImpactUntil=0;s.ActiveAbility=nil;s.AbilityEndsAt=0
 	elseif phase~="Capture"and s.ActiveAbility and C.Abilities[s.ActiveAbility].CaptureOnly then s.ActiveAbility=nil;s.AbilityEndsAt=0 end
 	safe(self.Deps.OnPhaseChanged,s.Uid,s.Generation,phase)
 end
@@ -381,9 +381,66 @@ function Service:ApplyImpactDrift(uid,generation,sourcePosition,kind)
 	s.ImpactVelocity=horizontal.Unit*2.1+Vector3.new(0,.18,0);s.ImpactUntil=self:_now()+.55
 	return true
 end
+-- Server-only short exclusive fictional encounter hold token. No remote
+-- accepts these fields, no arbitrary position, force or rotation request.
+local HOLD_BEATS={Hold=0,Clamp=1,Lift=2,Roll=3,Dive=4}
+local function holdKey(x,max)
+	return type(x)=="string"and #x>=1 and #x<=(max or 128)and string.match(x,"^[%w_./:%-]+$")~=nil
+end
+local function clearHold(s)
+	s.CreatureHold=nil;s.Modifiers.CreatureHold=nil
+end
+local function liveHold(s,now)
+	local h=s.CreatureHold
+	if h and (not ACTIVE[s.Phase]or s.Hull<=0 or h.ExpeditionId~=s.ExpeditionId or now>=h.EndsAt)then clearHold(s);return nil end
+	return h
+end
+local function matchingHold(h,exp,target,id)
+	return h~=nil and h.ExpeditionId==exp and h.TargetId==target and h.Id==id
+end
+function Service:BeginCreatureHold(uid,generation,expeditionId,targetId,holdId,endsAt,beat)
+	local s=self:_current(uid,generation);local now=self:_now();beat=beat or "Hold"
+	if not s or not ACTIVE[s.Phase]or s.Hull<=0 or not holdKey(expeditionId)or expeditionId~=s.ExpeditionId
+		or not holdKey(targetId)or not holdKey(holdId)or not finite(endsAt)or endsAt<=now or endsAt-now>5.001
+		or(beat~="Hold"and beat~="Clamp")then return false,"InvalidHold"end
+	local h=liveHold(s,now)
+	if h then
+		if matchingHold(h,expeditionId,targetId,holdId)and math.abs(h.EndsAt-endsAt)<1e-5 and h.Boss==(beat=="Clamp")then return true,"AlreadyHeld"end
+		return false,"AlreadyHeld"
+	end
+	-- Same original balanced movement modifier, now tied to exact
+	-- expedition and unique attack instead of a replaceable generic alias.
+	local applied=self:ApplyMovementModifier(uid,generation,"CreatureHold",.55,endsAt)
+	if not applied then return false,"HoldUnavailable"end
+	s.CreatureHold={Id=holdId,TargetId=targetId,ExpeditionId=expeditionId,EndsAt=endsAt,Beat=beat,Boss=beat=="Clamp",
+		MotionUntil=if beat=="Clamp"then math.min(endsAt,now+.45)else endsAt}
+	return true,"Held"
+end
+function Service:IsCreatureHoldCurrent(uid,generation,expeditionId,targetId,holdId)
+	local s=self:_current(uid,generation)
+	return s~=nil and matchingHold(liveHold(s,self:_now()),expeditionId,targetId,holdId)
+end
+function Service:SetCreatureHoldMotion(uid,generation,expeditionId,targetId,holdId,beat,beatEndsAt)
+	local s=self:_current(uid,generation);local now=self:_now()
+	local h=s and liveHold(s,now);local order=HOLD_BEATS[beat]
+	if not s or not matchingHold(h,expeditionId,targetId,holdId)or not h.Boss or not order or order<1
+		or not finite(beatEndsAt)or beatEndsAt<=now or beatEndsAt>h.EndsAt+1e-5 or beatEndsAt-now>1.801 then return false,"StaleHoldBeat"end
+	local old=HOLD_BEATS[h.Beat]
+	if order<old or (order==old and beatEndsAt>h.MotionUntil+1e-5)then return false,"StaleHoldBeat"end
+	-- Correct current phase can skip a missed old beat on a server hitch;
+	-- never replay a stale/reversed beat or extend the fixed hold expiry.
+	h.Beat=beat;h.MotionUntil=math.min(beatEndsAt,h.EndsAt)
+	return true,"BeatAccepted"
+end
+function Service:ReleaseCreatureHold(uid,generation,expeditionId,targetId,holdId)
+	local s=self:_current(uid,generation)
+	if not s or not matchingHold(liveHold(s,self:_now()),expeditionId,targetId,holdId)then return false,"StaleHold"end
+	clearHold(s);return true,"Released"
+end
 function Service:ClearMovementModifier(uid,generation,key)
 	local s=self:_current(uid,generation)
 	if not s or not ACTIVE[s.Phase]or type(key)~="string"then return false end
+	if key=="CreatureHold"and liveHold(s,self:_now())then return false,"ExactHoldRequired"end
 	s.Modifiers[key]=nil;return true
 end
 function Service:ApplyMovementModifier(uid,generation,key,scale,expiresAt)
@@ -391,6 +448,7 @@ function Service:ApplyMovementModifier(uid,generation,key,scale,expiresAt)
 	if not s or not ACTIVE[s.Phase]or type(key)~="string"or #key<1 or #key>64
 		or not finite(scale)or scale<.25 or scale>1 or not finite(expiresAt)
 		or expiresAt<=now or expiresAt-now>15 then return false,"InvalidModifier" end
+	if key=="CreatureHold"and liveHold(s,now)then return false,"ExactHoldRequired"end
 	local count=0;for _ in pairs(s.Modifiers)do count+=1 end
 	if count>=8 and s.Modifiers[key]==nil then return false,"ModifierCapacity" end
 	s.Modifiers[key]={Scale=scale,Expires=expiresAt};return true,"Applied"
@@ -509,6 +567,7 @@ function Service:_stepOwner(s,dt,now)
 	if s.ActiveAbility and now>=s.AbilityEndsAt then s.ActiveAbility=nil;s.AbilityEndsAt=0;self:_bump(s);self:_publish(s)end
 	if P.tick(s.Lease,now)then self.Stats.ExpiredInput+=1;self:_bump(s);self:_publish(s)end
 	if ACTIVE[s.Phase]then
+		local h=liveHold(s,now)
 		local scale=1
 		for key,m in pairs(s.Modifiers)do
 			if now>=m.Expires then s.Modifiers[key]=nil else scale=math.min(scale,m.Scale)end
@@ -517,12 +576,28 @@ function Service:_stepOwner(s,dt,now)
 		current=if ok and F.finiteVector(current)then current else Vector3.zero
 		if s.ImpactVelocity and now<s.ImpactUntil then current+=s.ImpactVelocity*math.clamp((s.ImpactUntil-now)/.55,0,1)
 		else s.ImpactVelocity=nil end
-		if s.Modifiers.CreatureHold then current+=Vector3.new(0,-1.0,0)end
-		if s.ActiveAbility=="AnchorLock"then current*=.55 end
+		local rollBias=0
+		if h and now<h.MotionUntil then
+			-- Small authored virtual current beats. Vertical displacement
+			-- always goes through the existing swept world motion, and
+			-- pilot input/actual escape remains live through every beat.
+			if h.Beat=="Hold"then current+=Vector3.new(0,-1,0)
+			elseif h.Beat=="Clamp"then current+=Vector3.new(0,-.7,0)
+			elseif h.Beat=="Lift"then current+=Vector3.new(0,2.0,0)
+			elseif h.Beat=="Roll"then
+				local side=if #h.Id%2==0 then 1 else -1
+				local right=s.Motion.Pose.RightVector
+				current+=Vector3.new(right.X,0,right.Z)*(.65*side);rollBias=.30*side
+			elseif h.Beat=="Dive"then current+=Vector3.new(0,-2.2,0)end
+		elseif not h and s.Modifiers.CreatureHold then
+			-- Retained server-only ordinary modifier compatibility.
+			current+=Vector3.new(0,-1.0,0)
+		end
+		if s.ActiveAbility=="AnchorLock"then current*=.55;rollBias*=.55 end
 		ok=true
 		local candidate=F.step(s.Motion,s.Lease.Input,s.Frame,{
 			AutoStabilise=s.AutoStabilise,Capture=s.Phase=="Capture",SpeedScale=scale,
-			Current=if ok and F.finiteVector(current)then current else Vector3.zero,
+			Current=if ok and F.finiteVector(current)then current else Vector3.zero,ExternalRoll=rollBias,
 		},dt)
 		self:_move(s,candidate,dt)
 		if now-s.LastDamageAt>=C.ShieldRechargeDelay and s.Shield<s.Frame.Shield then

@@ -7,13 +7,13 @@ local Rules=if script then require(game:GetService("ReplicatedStorage"):WaitForC
 local Capture=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("CaptureRules")) else require("./CaptureRules")
 local Skill=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("CaptureSkillRules")) else require("./CaptureSkillRules")
 local Boss=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("MiremawRules")) else require("./MiremawRules")
-local V=if script then Vector3 else require("@lune/roblox").Vector3
+local SonarCue=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("SonarCueRules")) else require("./SonarCueRules")
 local ArcadeControl=if script then require(script.Parent:WaitForChild("ArcadeControlService")) else require("./ArcadeControlService")
 local Service={}
 Service.__index=Service
 local function validId(id) return type(id)=="string" and #id>0 and #id<=128 end
 local function seqValid(n) return type(n)=="number" and n==n and n>=1 and n<=2147483647 and n%1==0 end
-local actionKeys={Sonar={},Enter={TargetId=true},Aim={Aim=true},Grab={Aim=true},Cancel={},ChallengeHold={ChallengeId=true,Held=true},Reel={Intent=true},Control={TargetId=true,Slot=true,Intent=true}}
+local actionKeys={Sonar={},DeployLure={SpeciesId=true},Enter={TargetId=true},Aim={Aim=true},Grab={Aim=true},Cancel={},ChallengeHold={ChallengeId=true,Held=true},Reel={Intent=true},Control={TargetId=true,Slot=true,Intent=true}}
 local function validPayload(p)
 	if type(p)~="table" or not validId(p.SessionId) or not seqValid(p.Sequence) or type(p.Action)~="string" then return false end
 	local keys=actionKeys[p.Action];if not keys then return false end
@@ -23,6 +23,7 @@ local function validPayload(p)
 		if count>7 or (k~="Action" and k~="SessionId" and k~="Sequence" and not keys[k]) then return false end
 	end
 	if p.Action=="Enter" then return validId(p.TargetId) end
+	if p.Action=="DeployLure" then local species=Catalog.Get(p.SpeciesId);return species~=nil and species.Boss~=true end
 	if p.Action=="Aim" then return Capture.FiniteVector(p.Aim) end
 	if p.Action=="Grab" then return p.Aim==nil or Capture.FiniteVector(p.Aim) end
 	if p.Action=="ChallengeHold" then return validId(p.ChallengeId) and type(p.Held)=="boolean" end
@@ -42,22 +43,28 @@ local function isActive(a) return a and (a.Phase=="Flight" or a.Phase=="Capture"
 local function device(s) return Capture.Device(s.FrameId,s.BossMode) end
 local function reasonOf(r) return type(r)=="table" and r.Reason or (type(r)=="string" and r or "SaveUnavailable") end
 local eventNames={Stormfront="Stormfront",Whirlpool="Whirlpool",SiltBloom="Silt bloom"}
-local function sonarSignal(origin,position,distanceBin,angleBin,now,kind,hint,threat,size)
-	local v=position-origin
-	local bin=math.max(distanceBin,math.floor(v.Magnitude/distanceBin+.5)*distanceBin)
-	-- Quantised direction and distance only; no raw position, identity or
-	-- selection key. Vertical echoes share the same coarse depth bins.
-	local yaw=math.atan2(v.X,v.Z);yaw=math.floor(yaw/angleBin+.5)*angleBin
-	local y=math.clamp(math.floor(v.Y/12+.5)*12,-bin,bin)
-	local h=math.sqrt(math.max(0,bin*bin-y*y))
-	return {SignalKind=kind,Hint=hint,Threat=threat,SizeHint=size,Distance=bin,
-		Bearing=V.new(math.sin(yaw)*h,y,math.cos(yaw)*h),ExpiresAt=now+6}
+local function finite(n)return type(n)=="number" and n==n and math.abs(n)<1e12 end
+local function positiveId(n)return finite(n) and n>=1 and n%1==0 end
+local function currentTrip(a)
+	if not validId(a.ExpeditionId) or not validId(a.VehicleId) then return false end
+	local prefix=a.VehicleId..":trip:"
+	if a.ExpeditionId:sub(1,#prefix)~=prefix then return false end
+	local trip=a.ExpeditionId:sub(#prefix+1)
+	return trip:match("^%d+$")~=nil and positiveId(tonumber(trip))
 end
-function Service:_sonarSpecials(uid,a,s,range,distanceBin,angleBin,now)
+local function challengeActionAllowed(phase,action)
+	return phase~="CHALLENGE" or action=="ChallengeHold" or action=="Cancel"
+end
+function Service:_visibleEcho(origin,position,entity,actor)
+	if not Capture.FiniteVector(position) then return false end
+	local ok,clear=pcall(self.O.ClearPath,origin,position,entity,actor)
+	return ok and clear==true
+end
+function Service:_sonarSpecials(uid,a,s,range,storm,now)
 	-- At most two actionable environmental clues. Only the existing server
 	-- research/event owners can supply them. They are never capture targets,
 	-- never counted in FirstContact proof, and cannot grant a reward.
-	local origin=a.Pose.Position;local reach=math.min(range,65)
+	local origin=a.Pose.Position;local reach=math.min(range,SonarCue.MaxSpecialReach)
 	local found={}
 	if self.O.SonarSites then
 		local ok,view=pcall(self.O.SonarSites,uid)
@@ -67,7 +74,7 @@ function Service:_sonarSpecials(uid,a,s,range,distanceBin,angleBin,now)
 				if site.Available==true and site.Completed~=true and site.WaterType==a.WaterType
 					and Capture.FiniteVector(site.Position) then
 					local dist=(site.Position-origin).Magnitude
-					if dist<=reach then table.insert(found,{Position=site.Position,Distance=dist,Kind="Research",Name="Research echo"}) end
+					if dist<=reach and self:_visibleEcho(origin,site.Position,nil,a) then table.insert(found,{Position=site.Position,Distance=dist,Kind="Research",Name="Research echo"}) end
 				end
 			end
 		end
@@ -79,13 +86,20 @@ function Service:_sonarSpecials(uid,a,s,range,distanceBin,angleBin,now)
 			and event.RegionId==a.RegionId and event.WaterType==a.WaterType and eventNames[event.Kind]
 			and Capture.FiniteVector(event.Center) then
 			local dist=(event.Center-origin).Magnitude
-			if dist<=reach then table.insert(found,{Position=event.Center,Distance=dist,Kind="Event",Name=eventNames[event.Kind]}) end
+			if dist<=reach and self:_visibleEcho(origin,event.Center,nil,a) then table.insert(found,{Position=event.Center,Distance=dist,Kind="Event",Name=eventNames[event.Kind]}) end
 		end
 	end
-	table.sort(found,function(x,y)return x.Distance<y.Distance or x.Distance==y.Distance and x.Kind<y.Kind end)
-	for i=1,math.min(#found,2) do
+	table.sort(found,function(x,y)
+		if x.Distance~=y.Distance then return x.Distance<y.Distance end
+		if x.Kind~=y.Kind then return x.Kind<y.Kind end
+		if x.Position.X~=y.Position.X then return x.Position.X<y.Position.X end
+		if x.Position.Y~=y.Position.Y then return x.Position.Y<y.Position.Y end
+		return x.Position.Z<y.Position.Z
+	end)
+	for i=1,math.min(#found,SonarCue.MaxSpecials) do
 		local row=found[i]
-		table.insert(s.Sonar,sonarSignal(origin,row.Position,distanceBin,angleBin,now,row.Kind,"Special",row.Kind,row.Name))
+		local echo=SonarCue.Echo(origin,row.Position,range,reach,storm,now,row.Kind,"Special",row.Kind,row.Name)
+		if echo then table.insert(s.Sonar,echo) end
 	end
 end
 function Service.new(o)
@@ -101,8 +115,8 @@ function Service:_mode(uid,s,value)
 	if self.O.Vehicle.SetCaptureMode then return self.O.Vehicle:SetCaptureMode(uid,s.Generation,value) end
 	return false
 end
-function Service:_owner(uid,s)
-	local owner=if type(self.O.Aquarium.GetCaptureState)=="function" then self.O.Aquarium:GetCaptureState(uid) else self.O.Aquarium:GetOwnerState(uid)
+function Service:_owner(uid,s,owner)
+	owner=owner or (if type(self.O.Aquarium.GetCaptureState)=="function" then self.O.Aquarium:GetCaptureState(uid) else self.O.Aquarium:GetOwnerState(uid))
 	if not owner or owner.ActiveFrame~=s.FrameId then return nil,"OwnerNotReady" end
 	local admission=self.O.Aquarium:GetAdmission(uid)
 	if not admission or owner.Generation~=admission.Generation then return nil,"OwnerNotReady" end
@@ -110,8 +124,52 @@ function Service:_owner(uid,s)
 	if s.PlotGeneration and s.PlotGeneration~=admission.Generation then return nil,"StaleAdmission" end
 	return owner,admission.Generation
 end
+-- Sensor and lure requests bind the actual current owner, admitted lease
+-- and immutable vehicle/trip, not just a client-supplied session string.
+function Service:_sensorOwner(uid,a,s,owner)
+	if not a or not s or a.OwnerUserId~=uid or not isActive(a) or a.CrashRecoveryPending==true
+		or not finite(a.Hull) or a.Hull<=0 or not validId(a.WorldSessionId)
+		or not currentTrip(a) or not positiveId(a.Generation)
+		or not self.O.Encounter.Options or self.O.Encounter.Options.WorldId~=a.WorldSessionId
+		or a.WorldSessionId~=s.WorldSessionId or a.ExpeditionId~=s.ExpeditionId or a.VehicleId~=s.VehicleId
+		or a.Generation~=s.Generation or a.FrameId~=s.FrameId or sessionKey(a)~=s.SessionId
+		or not positiveId(s.PlotGeneration) or not a.Pose or not Capture.FiniteVector(a.Pose.Position) or a.Pose.Position.Y>=0
+		or (a.WaterType~="Freshwater" and a.WaterType~="Saltwater") then return nil,"StaleVehicle" end
+	local current,why=self:_owner(uid,s,owner)
+	if not current then return nil,why end
+	if current.OwnerUserId~=nil and current.OwnerUserId~=uid then return nil,"OwnerNotReady" end
+	return current
+end
+function Service:_baitRecipes(uid,s)
+	if not self.O.Aquarium.GetBaitUnlocks then return nil end
+	local proof=self.O.Aquarium:GetBaitUnlocks(uid,s.PlotGeneration)
+	if type(proof)~="table" or type(proof.Recipes)~="table" then return nil end
+	local recipes={}
+	for _,id in ipairs(Catalog.Order) do if proof.Recipes[id]==true then recipes[id]=true end end
+	return recipes
+end
+function Service:_lureView(uid,a,s,now)
+	if not self.O.Encounter.LureFor or not self.O.Encounter.LureReadyAt then return nil,nil,nil end
+	local recipes=self:_baitRecipes(uid,s)
+	if not recipes then return nil,nil,nil end
+	local ready=self.O.Encounter:LureReadyAt(uid)
+	if not finite(ready) or ready<now then ready=0 end
+	local row=self.O.Encounter:LureFor(uid,a)
+	local lure=nil
+	if type(row)=="table" and validId(row.Id) and recipes[row.SpeciesId]==true and row.OwnerUserId==uid
+		and row.VehicleId==a.VehicleId and row.ExpeditionId==a.ExpeditionId and row.Generation==a.Generation
+		and row.WorldSessionId==a.WorldSessionId and Capture.FiniteVector(row.Position)
+		and finite(row.StartedAt) and finite(row.EndsAt) and row.StartedAt<=now and row.EndsAt>now
+		and row.EndsAt-row.StartedAt<=12.001 then
+		-- Explicit projection, no fish IDs, hidden positions, mutable registry
+		-- or recipe evidence shared with another owner.
+		lure={Id=row.Id,SpeciesId=row.SpeciesId,Position=row.Position,StartedAt=row.StartedAt,EndsAt=row.EndsAt,
+			OwnerUserId=uid,VehicleId=a.VehicleId,ExpeditionId=a.ExpeditionId,Generation=a.Generation,WorldSessionId=a.WorldSessionId}
+	end
+	return recipes,ready,lure
+end
 function Service:_new(uid,a)
-	local s={SessionId=sessionKey(a),ExpeditionId=a.ExpeditionId,FrameId=a.FrameId,Generation=a.Generation,VehicleId=a.VehicleId,Phase="IDLE",SkillSerial=0,
+	local s={SessionId=sessionKey(a),ExpeditionId=a.ExpeditionId,WorldSessionId=a.WorldSessionId,FrameId=a.FrameId,Generation=a.Generation,VehicleId=a.VehicleId,Phase="IDLE",SkillSerial=0,
 		PhaseEndsAt=0,Sequence=0,Aim=Capture.DefaultAim(a.FrameId),NextSonarAt=0,Sonar={},Reason=nil}
 	local adm=self.O.Aquarium:GetAdmission(uid)
 	s.PlotGeneration=adm and adm.Generation
@@ -461,7 +519,7 @@ function Service:Handle(uid,payload)
 	if not actionKeys[action] then return false,"InvalidAction" end
 	s.Sequence=payload.Sequence
 	local d=device(s)
-	if s.Phase=="CHALLENGE" and action~="ChallengeHold" and action~="Cancel" then return false,"CaptureBusy" end
+	if not challengeActionAllowed(s.Phase,action) then return false,"CaptureBusy" end
 	if action=="ChallengeHold" then
 		if s.Phase~="CHALLENGE" or not s.Challenge or payload.ChallengeId~=s.Challenge.Id then return false,"StaleChallenge" end
 		local ok,reason=self:_stepChallenge(uid,a,s,now)
@@ -476,29 +534,54 @@ function Service:Handle(uid,payload)
 	elseif action=="Reel" then
 		if s.Phase~="TETHER" or not s.Tether or not Boss.SetIntent(s.Tether,payload.Intent,now) then return false,"InvalidTetherInput" end
 		return true
+	elseif action=="DeployLure" then
+		if s.Phase~="IDLE" or a.Phase~="Flight" or (self.O.Encounter.HoldFor and self.O.Encounter:HoldFor(uid)) then return false,"CaptureBusy" end
+		local owner,why=self:_sensorOwner(uid,a,s)
+		if not owner then return false,why end
+		local recipes=self:_baitRecipes(uid,s)
+		if not recipes or recipes[payload.SpeciesId]~=true then return false,"RecipeLocked" end
+		if not self.O.Encounter.DeployLure then return false,"LureUnavailable" end
+		local ok,result=self.O.Encounter:DeployLure(uid,a,payload.SpeciesId)
+		return ok==true,if ok then nil else result
 	elseif action=="Sonar" then
+		local owner,why=self:_sensorOwner(uid,a,s)
+		if not owner then return false,why end
 		if now<s.NextSonarAt then return false,"SonarCooling" end
-		s.NextSonarAt=now+5
-		local range=a.SonarRange or 90
-		range=math.clamp(range,30,150);s.SonarAt=now;s.SonarOrigin=a.Pose.Position;s.SonarRangeEffective=range
-		s.Sonar={}
-		local hasPebblefin=false
-		local storm=self.O.Encounter.EventAt and self.O.Encounter:EventAt(a.Pose.Position,a.WaterType,a.RegionId)=="Stormfront"
-		local distanceBin=storm and 16 or 8;local angleBin=storm and math.pi/4 or math.pi/6
-		-- Render a nearby meaningful clue before the fish list, so the
-		-- mobile marker cap does not obscure it. All actual fish still scan.
-		self:_sonarSpecials(uid,a,s,range,distanceBin,angleBin,now)
-		local count=0;local observedZones={}
-		for _,e in ipairs(self.O.Encounter:Search(uid,a.Pose.Position,a.WaterType,range,16,false)) do
-			count+=1
-			if e.SpeciesId=="PEBBLEFIN" then hasPebblefin=true end
+		local range=SonarCue.Range(a.SonarRange)
+		if not range or not finite(now) then return false,"SonarUnavailable" end
+		s.NextSonarAt=now+SonarCue.Cooldown
+		s.SonarAt=now;s.SonarOrigin=a.Pose.Position;s.SonarRangeEffective=range;s.Sonar={}
+		local origin=s.SonarOrigin
+		local storm=self.O.Encounter.EventAt and self.O.Encounter:EventAt(origin,a.WaterType,a.RegionId)=="Stormfront"
+		-- Closest genuine special clues reserve <=2 slots. Every platform
+		-- displays the same final eight accepted contacts. Build research
+		-- proof only from the exact emitted creature rows, never from hidden,
+		-- out-of-range, over-cap or obstructed preliminary candidates.
+		self:_sonarSpecials(uid,a,s,range,storm,now)
+		local count,hasPebblefin=0,false;local observedZones={}
+		local seen={}
+		-- The actual registry hard-caps 128 entities and Search sorts by
+		-- distance/immutable ID. Scan once per accepted five-second pulse;
+		-- blocked near candidates cannot hide a legitimate farther echo.
+		for _,e in ipairs(self.O.Encounter:Search(uid,origin,a.WaterType,range,128,false)) do
+			if #s.Sonar>=SonarCue.MaxContacts then break end
 			local definition=Catalog.Get(e.SpeciesId)
-			-- Server-only proof: exact included ordinary entity habitat, never
-			-- client aim, map marker, or a hidden position. Not in the DTO.
-			if not definition.Boss and Catalog.InZone(e.SpeciesId,e.ZoneId,a.WaterType) then observedZones[e.ZoneId]=true end
+			if not definition or not validId(e.Id) or seen[e.Id] or self.O.Encounter:Get(e.Id)~=e
+				or not self.O.Encounter:CanSee(uid,e) or e.Claim or e.WaterType~=a.WaterType
+				or not Catalog.InZone(e.SpeciesId,e.ZoneId,a.WaterType) or not Catalog.ValidSize(e.SizeClass)
+				or not Capture.FiniteVector(e.Position) or (e.Position-origin).Magnitude>range then continue end
+			if definition.Boss and (e.PrivateOwner~=uid or e.PrivateExpedition~=a.ExpeditionId or a.FrameId~="KRAKEN-04"
+				or not self.O.Aquarium.CanStartMiremaw or self.O.Aquarium:CanStartMiremaw(uid,s.PlotGeneration)~=true) then continue end
+			if type(self.O.CanTarget)=="function" and not self.O.CanTarget(uid,a,e) then continue end
+			if not self:_visibleEcho(origin,e.Position,e,a) then continue end
 			local threat=definition.Boss and "Giant" or definition.Behavior=="Escape" and "Elusive" or definition.Passive and "Calm" or "Defensive"
 			local size=definition.Boss and "Giant signal" or e.SizeClass=="Large" and "Large signal" or e.SizeClass=="Small" and "Small signal" or "Medium signal"
-			table.insert(s.Sonar,sonarSignal(a.Pose.Position,e.Position,distanceBin,angleBin,now,"Creature",definition.Rarity,threat,size))
+			local echo=SonarCue.Echo(origin,e.Position,range,range,storm,now,"Creature",definition.Rarity,threat,size)
+			if echo then
+				seen[e.Id]=true;table.insert(s.Sonar,echo);count+=1
+				if e.SpeciesId=="PEBBLEFIN" then hasPebblefin=true end
+				if not definition.Boss then observedZones[e.ZoneId]=true end
+			end
 		end
 		if self.O.OnSonar then pcall(self.O.OnSonar,uid,{SessionId=s.SessionId,Sequence=s.Sequence,HasPebblefin=hasPebblefin,Count=count,ObservedZones=observedZones}) end
 		return true
@@ -686,16 +769,23 @@ function Service:Snapshot(uid)
 		mantaTiming={PredictedAt=now+close,WindowLikely=inside,Score=score}
 	end
 	local sonar={}
-	for _,b in ipairs(s.Sonar) do if now<b.ExpiresAt then table.insert(sonar,b) end end
+	local sensorOwner=self:_sensorOwner(uid,a,s,owner)
+	if sensorOwner then
+		for _,b in ipairs(s.Sonar) do if now<b.ExpiresAt then table.insert(sonar,table.clone(b)) end end
+	end
+	local lureRecipes,lureReadyAt,lure=nil,nil,nil
+	if sensorOwner then lureRecipes,lureReadyAt,lure=self:_lureView(uid,a,s,now) end
 	return {SessionId=s.SessionId,ExpeditionId=s.ExpeditionId,ServerTime=now,Phase=s.Phase,FrameId=s.FrameId,Target=target,Volume=volume,
 		Creatures=creatures,CaptureEnabled=enabled,Reason=reason,
-		PhaseStartedAt=s.PhaseStartedAt,PhaseEndsAt=s.PhaseEndsAt,Challenge=Skill.Snapshot(s.Challenge,now),Result=s.Result,Sonar=sonar,SonarReadyAt=s.NextSonarAt,SonarAt=s.SonarAt,SonarOrigin=s.SonarOrigin,SonarRange=s.SonarRangeEffective,
+		PhaseStartedAt=s.PhaseStartedAt,PhaseEndsAt=s.PhaseEndsAt,Challenge=Skill.Snapshot(s.Challenge,now),Result=s.Result,Sonar=sonar,SonarReadyAt=if sensorOwner then s.NextSonarAt else 0,SonarAt=if sensorOwner then s.SonarAt else nil,SonarOrigin=if sensorOwner then s.SonarOrigin else nil,SonarRange=if sensorOwner then s.SonarRangeEffective else nil,
+		LureRecipes=lureRecipes,LureReadyAt=lureReadyAt,Lure=lure,
 		PodCount=owner and owner.PodCount or 0,PodCapacity=owner and owner.PodCapacity or d.Capacity,LargePodCount=owner and owner.LargePodCount or 0,LargePodCapacity=owner and owner.LargePodCapacity or d.LargeCapacity or 0,PodMassKg=owner and owner.PodMassKg,PodMassCapacityKg=owner and owner.PodMassCapacityKg,LargePodMassKg=owner and owner.LargePodMassKg,LargePodMassCapacityKg=owner and owner.LargePodMassCapacityKg,PodFishCount=owner and owner.PodFishCount,LargePodFishCount=owner and owner.LargePodFishCount,CargoOverLimit=owner and owner.CargoOverLimit==true,CapacityDetail=s.CapacityDetail,
 		Saving=s.Saving==true,Sequence=s.Sequence,LocalAim=s.Aim,BossMode=s.BossMode,Tether=Boss.Snapshot(s.Tether),ActiveAbility=activeAbility,RoleScale=s.RoleScale,AbilityEndsAt=a.AbilityEndsAt,AbilityReadyAt=a.AbilityReadyAt,Control=self.Control:Snapshot(uid,a,s.SessionId,owner,s.PlotGeneration),NearbyControlEffects=self.Control:NearbyEffects(uid,a.Pose.Position,a.WaterType),Hold=self.O.Encounter.HoldFor and self.O.Encounter:HoldFor(uid) or nil,MantaTiming=mantaTiming,CaptureDeadline=s.CaptureDeadline,CaptureRemaining=s.CaptureDeadline and math.max(0,s.CaptureDeadline-now) or nil,WindowStartedAt=s.WindowStartedAt,WindowDuration=s.CaptureDeadline and s.WindowStartedAt and s.CaptureDeadline-s.WindowStartedAt or nil,WindowActive=s.CaptureDeadline~=nil and now<s.CaptureDeadline and (s.Phase=="AIM" or s.Phase=="DEPLOY" or s.Phase=="MISSED")}
 end
 function Service:OnCrash(uid,generation,expeditionId)
 	local s=self.Sessions[uid]
 	if not s or s.Generation~=generation or (expeditionId and s.ExpeditionId~=expeditionId) then return false end
+	if self.O.Encounter.RemoveLure then self.O.Encounter:RemoveLure(uid) end
 	local p=self.Pending[uid]
 	if p then
 		p.CrashPending=true
@@ -743,6 +833,7 @@ function Service:RemovePlayer(uid)
 	local s=self.Sessions[uid]
 	if s and not self.Pending[uid] then self:_reset(uid,s,"Disconnected");self.Sessions[uid]=nil end
 	if self.O.Encounter.RetirePrivateBoss then self.O.Encounter:RetirePrivateBoss(uid) end
+	if self.O.Encounter.RemoveLure then self.O.Encounter:RemoveLure(uid) end
 	self.RequestBudget[uid]=nil;self.Control:FlushUser(uid);self.Control:Remove(uid)
 end
 return Service

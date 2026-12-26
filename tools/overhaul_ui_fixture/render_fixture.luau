@@ -694,6 +694,58 @@ end)()
   c:destroy()
  end
 end)()
+-- Actual earned bait proof + production Capture/Encounter deployment, not
+-- invented client unlocks, coordinates, cost, cooldown or success receipts.
+;(function()
+ local Encounter=require('../../src/subcapture/CreatureEncounterService');local CaptureService=require('../../src/subcapture/SubCaptureService')
+ local function setup(seedAll)
+  local db={Data={},Writes=0};local serial=0
+  function db:GetAsync(key)return Profile.Copy(self.Data[key])end
+  function db:UpdateAsync(key,fn)local next=fn(Profile.Copy(self.Data[key]));if next then self.Data[key]=Profile.Copy(next);self.Writes+=1;return Profile.Copy(next)end end
+  if seedAll then
+   -- Explicit fixture pre-owned frames; every specimen still passes the
+   -- real capture/unload rules to earn recipe proof, no forged unlock booleans.
+   local p=Profile.New(7,math.floor(time)-60,{Version=1,Status='Complete'});p.Tier=3;p.ResearchStars=18
+   p.OwnedFrames['MANTA-02']={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}};p.Gear.Loadouts['MANTA-02']={}
+   p.OwnedFrames['TORTOISE-03']={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}};p.Gear.Loadouts['TORTOISE-03']={}
+   for i,id in ipairs(CreatureCatalog.Order)do local f=if Catalog.Species[id].Water=='Saltwater' then 'MANTA-02' else 'TORTOISE-03';check(Rules.ApplyOwner(p,'SelectFrame',{FrameId=f},math.floor(time)-55+i*2),'fixture owned compatible frame');local trip='bait-seed:7:2:trip:'..i;check(Rules.SecureSpecimen(p,id,'Small',f,1,'Secure',math.floor(time)-54+i*2,nil,trip),'actual seed capture');check(Rules.Unload(p,math.floor(time)-53+i*2,trip),'actual seed banked species')end
+   check(Rules.ApplyOwner(p,'SelectFrame',{FrameId='GUPPY-01'},math.floor(time)-20) and Profile.Validate(p,7),'valid all-earned seed profile');db.Data['User_7']={Data=p}
+  end
+  local store=FixtureStore.new({Backend=db,StoreName=FixtureStore.StoreName,Clock=function()return math.floor(time)end,Token=function()serial+=1;return 'bait-ui-fixture-'..serial end,JobId='fixture-bait',LegacyReader=function()return true,{Version=1,Status='Complete'}end})
+  local actor=flightState('Docked');actor.VehicleId='fixtureWorld:7:2';actor.ExpeditionId='fixtureWorld:7:2:trip:1';actor.Revision=10;local zone=WorldConfig.Zones[1];local z=zone.Center;actor.Pose=CFrame.new(Vector3.new(z.X,z.Y,z.Z));actor.Position=actor.Pose.Position;actor.RegionId=zone.Id;actor.WaterType=zone.WaterType;actor.Velocity=Vector3.zero;actor.SearchLightBright=false
+  local aquarium=FixtureService.new({Store=store,Clock=function()return math.floor(time)end,AuthorizeOwner=function()return actor.Phase=='Docked'end,IsDocked=function()return actor.Phase=='Docked'end,CanCapture=function()return actor.Phase=='Capture'end,VerifyExpedition=function(_,_,exp)return exp==actor.ExpeditionId end})
+  local ok,ad=aquarium:Admit(7);check(ok,'actual accepted owner for bait');local enc=Encounter.new({Now=function()return time end,WorldId='fixtureWorld',ClearPath=function()return true end})
+  for _,q in ipairs(WorldConfig.Zones)do local p=q.Center;local h=q.HalfExtents;enc:AddZone({Id=q.Id,WaterType=q.WaterType,Center=Vector3.new(p.X,p.Y,p.Z),HalfExtents=Vector3.new(h.X,h.Y,h.Z)})end
+  local server=CaptureService.new({Now=function()return time end,Vehicle={GetState=function(_,uid)return uid==7 and actor or nil end,GetPlotGeneration=function()return ad.Generation end},Aquarium=aquarium,Encounter=enc,ClearPath=function()return true end});local commands={};local seq=0
+  local function accepted()enc:SetActors({actor});return server:Snapshot(7)end
+  local function phase(next,trip)
+   actor=table.clone(actor);actor.Phase=next;actor.Revision+=1;if trip then actor.ExpeditionId='fixtureWorld:7:2:trip:'..trip end;enc:SetActors({actor});return actor
+  end
+  local function location(p)actor=table.clone(actor);actor.Pose=CFrame.new(p);actor.Position=p;actor.Revision+=1;enc:SetActors({actor});return actor end
+  local reducer=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true},Actions={setInputEnabled=function()end,setContext=function()end,capture=function(action,extra)seq+=1;local req={Action=action,SessionId=actor.ExpeditionId,Sequence=seq};for k,val in pairs(extra)do req[k]=val end;local granted,why=server:Handle(7,req);table.insert(commands,{Request=req,Ok=granted,Reason=why});return true,seq end}})
+  reducer:setSession('fixtureWorld');reducer:start();reducer:applyVehicle(phase('Flight'));reducer:applyProfile(aquarium:GetOwnerState(7));reducer:applyCapture(accepted())
+  return reducer,aquarium,ad,commands,accepted,phase,location,db,zone,enc
+ end
+ local function openBait(c)c:open('More',true);local tile=c.Body:FindFirstChild('Bait',true);check(tile and tile.Selectable,'actual optional More bait tile');tile.Activated:Fire();check(c.Model.Panel=='Bait','explicit opens exact chooser')end
+ mode='Touch';supportInput.TouchEnabled=true;supportInput.KeyboardEnabled=false;supportInput.GamepadEnabled=false;fixtureSize=Vector2.new(844,390);world.CurrentCamera.ViewportSize=fixtureSize;time=1800002000
+ local c,a,ad,cmds,snap,phase,loc,db,zone=setup(false);local before=a:GetOwnerState(7);local writes=db.Writes;openBait(c);check(c.Body:FindFirstChild('BaitRecipe_PEBBLEFIN',true) and not c.Body:FindFirstChild('BaitRecipe_DARTFIN',true)and not c.Body:FindFirstChild('BaitRecipe_MIREMAW',true),'actual new owner only unlocked starter recipe')
+ local deploy=c.Body:FindFirstChild('DeployLure',true);check(deploy.Selectable and deploy.Size.Y.Offset>=44,'safe actual deploy action');out.bait_starter_phone={Size={844,390},Tree=serialize(c.Screen)};local center=Vector3.new(zone.Center.X,zone.Center.Y,zone.Center.Z)
+ -- Actual wrong-habitat server rejection from a current carrier beyond the zone.
+ c:applyVehicle(loc(Vector3.new(0,-4,0)));c:applyCapture(snap());deploy=c.Body:FindFirstChild('DeployLure',true);deploy.Activated:Fire();check(#cmds==1 and cmds[1].Request.Action=='DeployLure' and cmds[1].Request.SpeciesId=='PEBBLEFIN' and cmds[1].Reason=='LureHabitat' and c.LurePending,'actual wrong habitat request, no local success');check(not c.Body:FindFirstChild('DeployLure',true).Selectable and not c:deployLure('PEBBLEFIN'),'one outstanding request only')
+ local err=snap();err.LastRequestError=cmds[1].Reason;err.LastRequestErrorSequence=cmds[1].Request.Sequence+1;check(c:applyCapture(err) and c.LurePending~=nil,'unrelated rejected sequence cannot clear pending');err.LastRequestErrorSequence=cmds[1].Request.Sequence;check(c:applyCapture(err) and not c.LurePending and c.Model.Panel=='Bait' and c.Body:FindFirstChild('BaitEffect',true).Text=='Move to the matching fish habitat.','actual correlated denial and truthful retry text');check(db.Writes==writes,'rejection no persistence')
+ c:applyVehicle(loc(center));c:applyCapture(snap());c.Body:FindFirstChild('DeployLure',true).Activated:Fire();check(#cmds==2 and cmds[2].Ok and c.LurePending and c.Model.Panel=='Bait' and not c.Model:lureState(time).Active,'dispatch not active before accepted state');local actual=snap();check(actual.Lure and actual.Lure.SpeciesId=='PEBBLEFIN' and actual.LureReadyAt>actual.Lure.EndsAt,'actual server active descriptor and cooldown');check(c:applyCapture(actual) and c.Model.Panel==nil and not c.LurePending and c.Notice.Title=='BAIT DEPLOYED' and c.Notice.Kind=='info','only accepted deployment yields ordinary cue');check(a:GetOwnerState(7).Coins==before.Coins and a:GetOwnerState(7).PodCount==before.PodCount and db.Writes==writes,'no spend/reward/pod mutation');out.bait_deployed_phone={Size={844,390},Tree=serialize(c.Screen)}
+ -- Reopen shows actual active/cooling states, no repeat purchase/refill.
+ time+=1;openBait(c);check(c.Body:FindFirstChild('BaitStatus',true).Text:find('ACTIVE') and not c.Body:FindFirstChild('DeployLure',true).Selectable,'active display only accepted');out.bait_active_phone={Size={844,390},Tree=serialize(c.Screen)};time=actual.Lure.EndsAt+.05;c:applyCapture(snap());check(c.Body:FindFirstChild('BaitStatus',true).Text:find('READY IN') and not c.Body:FindFirstChild('DeployLure',true).Selectable,'actual expiry not ready until full cooldown');out.bait_cooling_phone={Size={844,390},Tree=serialize(c.Screen)}
+ time=actual.LureReadyAt+.05;c:applyCapture(snap());check(c.Body:FindFirstChild('DeployLure',true).Selectable,'actual cooldown complete');c:open(nil);c:applyVehicle(phase('Capture'));check(not c:open('Bait') and not c.Model:lureState(time),'actual capture phase no bait')
+ local caught,fish=a:SecureSpecimen(7,ad.Generation,'ui-bait-captured','DARTFIN','Small','GUPPY-01',1,'Secure',nil,'fixtureWorld:7:2:trip:1');check(caught and not a:GetBaitUnlocks(7,ad.Generation).Recipes.DARTFIN,'actual sealed pod cannot unlock recipe');c:applyVehicle(phase('Docked'));check(a:Unload(7,ad.Generation,'ui-bait-banked','fixtureWorld:7:2:trip:1'),'actual normal return banked fish');c:applyVehicle(phase('Flight',2));c:applyProfile(a:GetOwnerState(7));c:applyCapture(snap());openBait(c);check(c.Body:FindFirstChild('BaitRecipe_DARTFIN',true) and a:GetBaitUnlocks(7,ad.Generation).Recipes.DARTFIN,'actual banked proof unlock adds real recipe');c.Body:FindFirstChild('BaitRecipe_DARTFIN',true).Activated:Fire();check(c.LureSelected=='DARTFIN' and #cmds==2,'selection alone no deploy');out.bait_two_recipes_phone={Size={844,390},Tree=serialize(c.Screen)}
+ c:applyVehicle(phase('Capture'));check(c.Model.Panel==nil and not c:deployLure('DARTFIN'),'capture closes current chooser');c:destroy()
+ -- All six genuinely banked via rules, three actual landscape/UI input sizes.
+ for i,d in ipairs({{'Touch',720,320},{'Touch',640,360},{'Gamepad',1280,720},{'Keyboard',1366,768}})do
+  mode=d[1];supportInput.TouchEnabled=mode=='Touch';supportInput.GamepadEnabled=mode=='Gamepad';supportInput.KeyboardEnabled=mode=='Keyboard';fixtureSize=Vector2.new(d[2],d[3]);world.CurrentCamera.ViewportSize=fixtureSize;time+=100
+  local cc,aa,admission,requests=setup(true);openBait(cc);for _,speciesId in ipairs(CreatureCatalog.Order)do local b=cc.Body:FindFirstChild('BaitRecipe_'..speciesId,true);check(b and b.Selectable and b.Size.Y.Offset>=44,'all real earned recipe touch target '..speciesId)end
+  check(cc.Body:FindFirstChild('BaitUnlockCount',true).Text:find('6/6')and not cc.Body:FindFirstChild('BaitRecipe_MIREMAW',true),'only six ordinary recipes');cc.Body:FindFirstChild('BaitRecipe_GLOWGILL',true).Activated:Fire();check(not cc.Body:FindFirstChild('DeployLure',true).Selectable and cc.Body:FindFirstChild('BaitStatus',true).Text=='WRONG WATER' and #requests==0,'actual water mismatch disabled, no rejected mutation needed');cc.Body:FindFirstChild('BaitRecipe_DARTFIN',true).Activated:Fire();check(cc.Body:FindFirstChild('DeployLure',true).Selectable and #requests==0,'actual compatible selected recipe');out['bait_all_'..mode:lower()..'_'..d[2]]={Size={d[2],d[3]},Tree=serialize(cc.Screen)};cc:destroy()
+ end
+end)()
 print('Actual GUI callback protocol checks: '..count);tested:destroy()
 -- The source-only candidate never generates preview media under assets/.
 -- Run from the repository root; optional directory is explicit caller scratch.

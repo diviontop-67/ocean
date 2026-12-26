@@ -4,6 +4,7 @@
 local Rules=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("CreatureRules")) else require("./CreatureRules")
 local Catalog=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("CreatureCatalog")) else require("./CreatureCatalog")
 local Capture=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("CaptureRules")) else require("./CaptureRules")
+local Lure=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("CreatureLureRules")) else require("./CreatureLureRules")
 local V=if script then Vector3 else require("@lune/roblox").Vector3
 local Encounter={}
 Encounter.__index=Encounter
@@ -16,7 +17,8 @@ local function inBox(p,zone)
 end
 local function cloneActor(actor,zone)
 	return {UserId=uidOf(actor),Position=actor.Pose.Position,WaterType=actor.WaterType,
-		ZoneId=zone and zone.Id or actor.ZoneId,Generation=actor.Generation,
+		ZoneId=zone and zone.Id or actor.ZoneId,Generation=actor.Generation,Phase=actor.Phase,
+		VehicleId=actor.VehicleId,ExpeditionId=actor.ExpeditionId,WorldSessionId=actor.WorldSessionId,
 		Speed=actor.Velocity and actor.Velocity.Magnitude or 0,BrightLight=actor.SearchLightBright==true}
 end
 function Encounter.new(options)
@@ -24,7 +26,7 @@ function Encounter.new(options)
 	local self=setmetatable({},Encounter)
 	self.Options=options;self.Zones={};self.Entities={};self.SpawnSlots={}
 	self.Sequence=0;self.MaxEntities=math.clamp(options.MaxEntities or 80,1,128)
-	self.Actors={};self.LastStep=0;self.LastRespawn=0;self.PrivateBoss={}
+	self.Actors={};self.LastStep=0;self.LastRespawn=0;self.PrivateBoss={};self.Lures={};self.LureCooldowns={};self.LureSerial=0
 	return self
 end
 function Encounter:AddZone(zone)
@@ -85,6 +87,10 @@ function Encounter:RetirePrivateBoss(uid)
 		-- free or recycle that identity for a new trip or another owner.
 		old.RetireAfterClaim=true;return false
 	end
+	if old.HoldOwner then
+		if self.Options.ReleaseHold then self.Options.ReleaseHold(old.HoldOwner,old.HoldGeneration,old.HoldExpeditionId,old.Id,old.HoldId) end
+		Rules.ClearHold(old)
+	end
 	if old.State~="CAPTURED" and old.State~="QUARANTINED" then
 		old.State="QUARANTINED";old.StateSince=self.Options.Now();old.Velocity=V.zero
 	end
@@ -107,7 +113,10 @@ function Encounter:EnsureBoss(uid,actor,allowed)
 	local arena=self.World.MiremawArena
 	local ext=arena and arena.MaxCenterOffset and toVector(arena.MaxCenterOffset) or V.new(6,2.5,6)
 	local e=self:Spawn({SpeciesId="MIREMAW",ZoneId="DeepGrotto",Position=p,Center=p,HalfExtents=ext,PrivateOwner=uid,SizeClass="Standard",Seed=uid%104729+1})
-	if e then e.PrivateExpedition=trip;self.PrivateBoss[uid]=e.Id end
+	if e then
+		e.PrivateExpedition=trip;self.PrivateBoss[uid]=e.Id
+		Rules.BeginBossOrbit(e,cloneActor(actor,z),self.Options.Now())
+	end
 	return e
 end
 function Encounter:ResolveZone(position,water)
@@ -120,6 +129,16 @@ function Encounter:ResolveZone(position,water)
 		end
 	end
 	return best
+end
+-- Full certified giant envelope, not a generic sphere fallback. Center
+-- paths remain horizontal-heading within the audited DeepGrotto safe arena.
+function Encounter:_bossPositionSafe(p)
+	local arena=self.World and self.World.MiremawArena
+	if not arena then return self.World==nil end
+	local center,offset,ext=toVector(arena.Center),toVector(arena.MaxCenterOffset),toVector(arena.HalfExtents)
+	local d=p-center;local halfLength=arena.MaxEncounterLength*.5;local halfHeight=arena.MaxEncounterHalfHeight
+	return math.abs(d.X)<=offset.X+1e-5 and math.abs(d.Y)<=offset.Y+1e-5 and math.abs(d.Z)<=offset.Z+1e-5 and
+		math.abs(d.X)+halfLength<=ext.X and math.abs(d.Z)+halfLength<=ext.Z and math.abs(d.Y)+halfHeight<=ext.Y and p.Y-halfHeight>=arena.MinBodyClearY
 end
 function Encounter:_count()
 	local n=0;for _ in pairs(self.Entities) do n+=1 end;return n
@@ -140,9 +159,12 @@ function Encounter:Spawn(spec)
 	-- Spawn only in actual water. If first point is blocked, check bounded
 	-- deterministic offsets around the supplied habitat marker, never roam map.
 	local allowed=function(p)
-		return inBox(p,zone) and (not self.Options.ValidPosition or self.Options.ValidPosition(p,species.Radius*Catalog.Scale(entity.SizeClass),zone))
+		return inBox(p,zone) and (not species.Boss or self:_bossPositionSafe(p)) and (not self.Options.ValidPosition or self.Options.ValidPosition(p,species.Radius*Catalog.Scale(entity.SizeClass),zone))
 	end
 	if not allowed(entity.Position) then
+		-- A blocked giant arena must fail closed; never relocate a 60-stud
+		-- body into an arbitrary cave corridor through the small-fish fallback.
+		if species.Boss then return nil,"NoSafeArena" end
 		local found=false
 		for i=1,12 do
 			local a=i*2.399963;local r=math.min(zone.HalfExtents.X,zone.HalfExtents.Z)*(.18+.04*i)
@@ -186,6 +208,57 @@ function Encounter:SetActors(actors)
 			self.Actors[uidOf(a)]=cloneActor(a,zone)
 		end
 	end
+	self:_pruneLures()
+end
+function Encounter:_pruneLures()
+	local now=self.Options.Now()
+	for uid,l in pairs(self.Lures)do if not Lure.ActorMatches(l,self.Actors[uid],now) then self.Lures[uid]=nil end end
+	for uid,ready in pairs(self.LureCooldowns)do if now>=ready then self.LureCooldowns[uid]=nil end end
+end
+function Encounter:LureReadyAt(uid)
+	local t=self.LureCooldowns[uid];return t and t>self.Options.Now() and t or 0
+end
+function Encounter:RemoveLure(uid)
+	-- A trip change/departure removes the real marker, not the same-world
+	-- cooldown. A reconnect cannot renew the tool immediately.
+	self.Lures[uid]=nil
+end
+function Encounter:LureFor(uid,a)
+	local l=self.Lures[uid]
+	if not l or not a or not a.Pose or not Capture.FiniteVector(a.Pose.Position) then return nil end
+	local z=self:ResolveZone(a.Pose.Position,a.WaterType)
+	if not z or not Lure.ActorMatches(l,cloneActor(a,z),self.Options.Now()) then self:RemoveLure(uid);return nil end
+	return Lure.View(l)
+end
+function Encounter:DeployLure(uid,a,speciesId)
+	local p=Lure.Profile(speciesId);local now=self.Options.Now()
+	if not p or not a or uidOf(a)~=uid or a.Phase~="Flight" or not a.Pose or not Capture.FiniteVector(a.Pose.Position) or a.WorldSessionId~=self.Options.WorldId then return false,"LureUnavailable" end
+	if self:LureReadyAt(uid)>now then return false,"LureCooling" end
+	if self:LureFor(uid,a) then return false,"LureActive" end
+	local position=a.Pose.Position;local zone=self:ResolveZone(position,a.WaterType)
+	if not zone or position.Y>=0 or not Catalog.InZone(speciesId,zone.Id,a.WaterType) then return false,"LureHabitat" end
+	if self.World then
+		local region=self.World.RegionAt(position)
+		if not region or region.WaterType~=zone.WaterType then return false,"LureHabitat" end
+	end
+	local actor=cloneActor(a,zone)
+	if p.Dim and (actor.BrightLight or actor.Speed>4) then return false,"DimLightRequired" end
+	if self.Options.ValidPosition and not self.Options.ValidPosition(position,.6,zone) then return false,"LureObstructed" end
+	if not self.Options.ClearPath(a.Pose.Position,position,nil,a) then return false,"LureObstructed" end
+	local count=0;for _ in pairs(self.Lures)do count+=1 end
+	if count>=Lure.MaxActive then return false,"LureBusy" end
+	local cooling=0
+	for former,ready in pairs(self.LureCooldowns)do
+		if now>=ready then self.LureCooldowns[former]=nil else cooling+=1 end
+	end
+	-- Bounded fail-closed same-world churn ledger: never evict a live cooldown
+	-- just to let a freshly rejoined player bypass it.
+	if cooling>=Lure.MaxCooldowns then return false,"LureBusy" end
+	self.LureSerial+=1
+	local lure=Lure.New(uid,actor,speciesId,"lure/"..self.LureSerial,position,now)
+	if not lure then return false,"LureUnavailable" end
+	self.Lures[uid]=lure;self.LureCooldowns[uid]=now+Lure.Cooldown
+	return true,Lure.View(lure)
 end
 function Encounter:SetEnvironmentProvider(provider)
 	assert(type(provider)=="function","Expected authoritative event provider");self.Options.Environment=provider
@@ -210,6 +283,8 @@ end
 function Encounter:Step()
 	local now=self.Options.Now()
 	self.LastStep=now
+	self:_pruneLures()
+	local interests=if next(self.Lures) then Lure.Assign(self.Lures,self.Entities,now,self.Options.ClearPath) else {}
 	local retire={}
 	for id,e in pairs(self.Entities) do
 		if e.State=="CAPTURED" or e.State=="QUARANTINED" then
@@ -234,26 +309,33 @@ function Encounter:Step()
 				nearest=aggro
 			end
 			Rules.Step(e,now,nearest,function(uid) return self.Actors[uid] end,{
-				Pace=pace,
+				Pace=pace,Lure=interests[e.Id],
 				Clear=function(a,b) return self.Options.ClearPath(a,b,e) end,
 				ValidPosition=function(b)
-					return not self.Options.ValidPosition or self.Options.ValidPosition(b,Catalog.Get(e.SpeciesId).Radius*Catalog.Scale(e.SizeClass),self.Zones[e.ZoneId])
+					return (e.SpeciesId~="MIREMAW" or self:_bossPositionSafe(b)) and (not self.Options.ValidPosition or self.Options.ValidPosition(b,Catalog.Get(e.SpeciesId).Radius*Catalog.Scale(e.SizeClass),self.Zones[e.ZoneId]))
 				end,
-				Damage=function(uid,amount,kind,targetId)
+				Damage=function(uid,amount,kind,targetId,gen,trip)
 					local a=self.Actors[uid]
-					if a and self.Options.Damage then self.Options.Damage(uid,a.Generation,amount,"Creature:"..kind,targetId) end
+					return a and a.Generation==gen and a.ExpeditionId==trip and self.Options.Damage and self.Options.Damage(uid,gen,amount,"Creature:"..kind,targetId,trip)==true or false
 				end,
-				Hold=function(uid,untilTime,targetId)
+				Hold=function(uid,untilTime,targetId,holdId,kind,gen,trip)
 					local a=self.Actors[uid]
-					if a and self.Options.Hold then self.Options.Hold(uid,a.Generation,untilTime,targetId) end
+					return a and a.Generation==gen and a.ExpeditionId==trip and self.Options.Hold and self.Options.Hold(uid,gen,untilTime,targetId,trip,holdId,kind)==true or false
 				end,
-				ResolveHold=function(uid)
+				ResolveHold=function(uid,targetId,holdId,gen,trip)
 					local a=self.Actors[uid]
-					return a and self.Options.ResolveHold and self.Options.ResolveHold(uid,a.Generation) or nil
+					return a and a.Generation==gen and a.ExpeditionId==trip and self.Options.ResolveHold and self.Options.ResolveHold(uid,gen,trip,targetId,holdId) or nil
 				end,
-				ReleaseHold=function(uid)
+				IsHoldCurrent=if self.Options.IsHoldCurrent then function(uid,targetId,holdId,gen,trip)
 					local a=self.Actors[uid]
-					if a and self.Options.ReleaseHold then self.Options.ReleaseHold(uid,a.Generation) end
+					return a and a.Generation==gen and a.ExpeditionId==trip and self.Options.IsHoldCurrent(uid,gen,trip,targetId,holdId)==true or false
+				end else nil,
+				HoldMotion=function(uid,targetId,holdId,kind,untilTime,gen,trip)
+					local a=self.Actors[uid]
+					return a and a.Generation==gen and a.ExpeditionId==trip and self.Options.SetCreatureHoldMotion and self.Options.SetCreatureHoldMotion(uid,gen,trip,targetId,holdId,kind,untilTime)==true or false
+				end,
+				ReleaseHold=function(uid,targetId,holdId,gen,trip)
+					if self.Options.ReleaseHold then self.Options.ReleaseHold(uid,gen,trip,targetId,holdId) end
 				end,
 			})
 		end
@@ -389,9 +471,8 @@ function Encounter:Claim(e,token,owner,now,endsAt,stage,vehicleId,expeditionId,f
 	-- A previously broken hold cannot remain attached indefinitely while the
 	-- claimed creature's normal movement is suspended for the challenge.
 	if e.HoldOwner then
-		local held=e.HoldOwner;local a=self.Actors[held]
-		e.HoldOwner=nil;e.HoldBreakRequested=nil;e.HoldProgress=nil;e.HoldExpectedSide=nil;e.HoldSwitched=nil;e.HoldEndsAt=nil
-		if a and self.Options.ReleaseHold then self.Options.ReleaseHold(held,a.Generation) end
+		if self.Options.ReleaseHold then self.Options.ReleaseHold(e.HoldOwner,e.HoldGeneration,e.HoldExpeditionId,e.Id,e.HoldId) end
+		Rules.ClearHold(e)
 	end
 	return true
 end

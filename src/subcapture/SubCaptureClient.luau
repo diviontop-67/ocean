@@ -229,7 +229,7 @@ end
 function Client:_clearSession()
 	self.State={Phase="IDLE",ServerTime=0,CaptureEnabled=false}
 	self.Sequence=0;self.Selected=nil;self.ExplicitSelection=nil;self.LocalAim=nil;self.LastAim=nil;self.LastAimSend=0;self.LastError=nil
-	self.LastBossMode=nil;self.LastAckSequence=0;self.LastSonarAt=nil
+	self.LastBossMode=nil;self.LastAckSequence=0;self.LastSonarAt=nil;self.SonarScan=nil;self.LastSonarRigAt=nil;self.NextSonarRigTry=nil;self.LastRequestErrorSequence=nil
 	self.LastClaimMarker=nil;self.PendingCaptureCue=nil;self.ReceiptCue=nil;self.SeenCaptureReceipts={}
 	if self.EncounterVfx then self.EncounterVfx:Clear() end
 	for id,x in pairs(self.Visuals) do destroyVisual(x);self.Visuals[id]=nil end
@@ -251,7 +251,7 @@ function Client:_acceptAck(ack)
 		or type(ack.Sequence)~="number" or ack.Sequence%1~=0 or ack.Sequence<1 or ack.Sequence>self.Sequence
 		or ack.Sequence<=(self.LastAckSequence or 0) then return false end
 	self.LastAckSequence=ack.Sequence
-	if ack.Accepted==false then self.LastError=ack.Reason;self:_publish() end
+	if ack.Accepted==false then self.LastError=ack.Reason;self.LastRequestErrorSequence=ack.Sequence;self:_publish() end
 	return true
 end
 function Client:_accept(s)
@@ -288,7 +288,7 @@ function Client:_accept(s)
 		local selected=self.Visuals[self.ExplicitSelection.Id]
 		if self.Selected~=self.ExplicitSelection.Id or not selected or selected.Snapshot.Claimed==true then self.ExplicitSelection=nil end
 	end
-	self.LastError=nil;self:_syncPods();self:_syncSonar(s)
+	self.LastError=nil;self.LastRequestErrorSequence=nil;self:_syncPods();self:_syncSonar(s)
 	-- A visible pod celebration is strictly downstream of a confirmed durable
 	-- receipt and the exact chamber used by an actual local retrieval. No
 	-- visual success from the provisional closure, saving state or old trip.
@@ -305,35 +305,43 @@ function Client:_accept(s)
 	self:_publish();return true
 end
 function Client:_syncSonar(s)
-	if self.LastSonarAt==s.SonarAt then return end
-	self.LastSonarAt=s.SonarAt
-	for _,x in ipairs(self.SonarBlips) do x.Part:Destroy() end
-	table.clear(self.SonarBlips)
-	if not s.SonarAt or not Capture.FiniteVector(s.SonarOrigin) then return end
-	local mobile=UIS.TouchEnabled and not UIS.KeyboardEnabled
-	local cap=mobile and 8 or 12
-	for i,signal in ipairs(s.Sonar or {}) do
-		if i>cap then break end
-		if Capture.FiniteVector(signal.Bearing) and type(signal.ExpiresAt)=="number" then
-			local p=s.SonarOrigin+signal.Bearing
-			-- Different geometry + text as well as hue differentiates actual
-			-- research/event clues from anonymous fish; none are selectable.
-			local special=signal.SignalKind=="Research" or signal.SignalKind=="Event"
-			local color=signal.SignalKind=="Research" and Color3.fromRGB(239,219,144) or signal.SignalKind=="Event" and Color3.fromRGB(159,171,244)
-				or signal.Threat=="Giant" and Color3.fromRGB(235,180,244) or signal.Threat=="Defensive" and Color3.fromRGB(255,190,92) or Color3.fromRGB(100,226,218)
-			local pose=CFrame.new(p)*(special and CFrame.Angles(0,0,math.pi/4) or CFrame.new())
-			local part=makePart(self.Folder,"ApproximateSonarSignal",Vector3.one*(special and .48 or .32),pose,color,special and Enum.PartType.Block or Enum.PartType.Ball)
-			part.Material=Enum.Material.Neon;part.Transparency=.15
-			local label
-			if i<=(mobile and 2 or 4) then
-				local gui=Instance.new("BillboardGui");gui.Name="SonarClue";gui.Adornee=part;gui.Size=UDim2.fromOffset(114,37);gui.StudsOffset=Vector3.new(0,.85,0);gui.AlwaysOnTop=true;gui.MaxDistance=135;gui.Parent=part
-				label=Instance.new("TextLabel");label.Size=UDim2.fromScale(1,1);label.BackgroundColor3=Color3.fromRGB(17,43,58);label.BackgroundTransparency=.22;label.TextColor3=Color3.fromRGB(238,251,250);label.Font=Enum.Font.GothamMedium;label.TextSize=11
-				label.Text=tostring(signal.Threat or "Signal").." · ~"..tostring(math.floor(signal.Distance or 0)).."m\n"..tostring(signal.SizeHint or "Unknown")
-				label.Parent=gui;local round=Instance.new("UICorner");round.CornerRadius=UDim.new(0,7);round.Parent=label
-			end
-			table.insert(self.SonarBlips,{Part=part,Label=label,ExpiresAt=signal.ExpiresAt})
-		end
-	end
+ local now=Workspace:GetServerTimeNow()
+ local actor=self:_activeActor();local scan=EncounterVisualRules.SonarWindow(s,now)
+ if not self:_matches(s,actor)or now-s.ServerTime<-.20 or now-s.ServerTime>.70 then return end
+ if not scan or scan.At>s.ServerTime+.10 then
+  self.SonarScan=nil;for _,x in ipairs(self.SonarBlips)do x.Part:Destroy()end;table.clear(self.SonarBlips)
+  return
+ end
+ if self.LastSonarAt and scan.At<=self.LastSonarAt then return end
+ scan.Trip=actor.ExpeditionId;scan.VehicleId=actor.VehicleId;scan.Generation=actor.Generation;scan.Owner=actor.OwnerUserId
+ self.LastSonarAt=scan.At;self.SonarScan=scan;self.NextSonarRigTry=nil
+ for _,x in ipairs(self.SonarBlips) do x.Part:Destroy() end
+ table.clear(self.SonarBlips)
+ local mobile=UIS.TouchEnabled and not UIS.KeyboardEnabled
+ -- Server final accepted response cap eight, desktop/mobile share identities.
+ -- No independent re-query or exact fish position: these are anonymous bins.
+ local specials=0
+ local signals=type(s.Sonar)=="table"and s.Sonar or {}
+ for i=1,math.min(8,#signals)do
+  local echo=EncounterVisualRules.SonarEcho(signals[i],scan)
+  if echo and now<echo.ExpiresAt then
+   local special=echo.SignalKind=="Research"or echo.SignalKind=="Event"
+   if special then if specials>=2 then continue end;specials+=1 end
+   local color=echo.SignalKind=="Research"and Color3.fromRGB(239,219,144)or echo.SignalKind=="Event"and Color3.fromRGB(159,171,244)
+    or echo.Threat=="Giant"and Color3.fromRGB(235,180,244)or echo.Threat=="Defensive"and Color3.fromRGB(255,190,92)or Color3.fromRGB(100,226,218)
+   local pose=CFrame.new(echo.Position)*(special and CFrame.Angles(0,0,math.pi/4)or CFrame.new())
+   local part=makePart(self.Folder,"ApproximateSonarSignal",Vector3.one*(special and .48 or .32),pose,color,special and Enum.PartType.Block or Enum.PartType.Ball)
+   part.Material=Enum.Material.Neon;part.Transparency=1
+   local label,gui
+   if #self.SonarBlips<(mobile and 2 or 4)then
+    gui=Instance.new("BillboardGui");gui.Name="SonarClue";gui.Adornee=part;gui.Size=UDim2.fromOffset(114,37);gui.StudsOffset=Vector3.new(0,.85,0);gui.AlwaysOnTop=false;gui.MaxDistance=135;gui.Enabled=false;gui.Parent=part
+    label=Instance.new("TextLabel");label.Size=UDim2.fromScale(1,1);label.BackgroundColor3=Color3.fromRGB(17,43,58);label.BackgroundTransparency=.22;label.TextColor3=Color3.fromRGB(238,251,250);label.Font=Enum.Font.GothamMedium;label.TextSize=11
+    label.Text=tostring(echo.Threat or "Signal").." · ~"..tostring(math.floor(echo.Distance)).."m\n"..tostring(echo.SizeHint or "Unknown")
+    label.Parent=gui;local round=Instance.new("UICorner");round.CornerRadius=UDim.new(0,7);round.Parent=label
+   end
+   table.insert(self.SonarBlips,{Part=part,Label=label,Gui=gui,ReturnAt=echo.ReturnAt,ExpiresAt=echo.ExpiresAt})
+  end
+ end
 end
 local function appendPodRows(rows,root,uid)
  if not root then return end
@@ -430,6 +438,7 @@ function Client:GetView()
 	end
 	view.LocalAim=self.LocalAim or self.State.LocalAim
 	view.LastRequestError=self.LastError
+	view.LastRequestErrorSequence=self.LastRequestErrorSequence
 	return view
 end
 function Client:_publish() if self.O.OnState then self.O.OnState(self:GetView()) end end
@@ -495,6 +504,15 @@ function Client:Send(action,extra)
 		elseif action~="Cancel"then return false
 		else if type(extra)=="table"and next(extra)~=nil then return false end end
 	elseif action=="ChallengeHold"then return false
+	elseif action=="DeployLure"then
+		local actor=self:_activeActor();local id=type(extra)=="table"and extra.SpeciesId
+		local sp=type(id)=="string"and Catalog.Get(id)
+		local ready=self.State.LureReadyAt
+		if not actor or actor.Phase~="Flight"or self.State.Phase~="IDLE"or not sp or sp.Boss
+		 or type(self.State.LureRecipes)~="table"or self.State.LureRecipes[id]~=true
+		 or type(ready)~="number"or ready~=ready or ready<0 or ready>Workspace:GetServerTimeNow()then return false end
+		for k in pairs(extra)do if k~="SpeciesId"then return false end end
+		p.SpeciesId=id
 	else
 		for k,v in pairs(extra or {}) do if k=="TargetId" or k=="Aim" or k=="Intent" or k=="Slot" then p[k]=v end end
 	end
@@ -504,7 +522,7 @@ function Client:Send(action,extra)
 	elseif action=="Grab" then p.Aim=self.LocalAim or self.State.LocalAim
 	elseif action=="Control" and p.Intent~="Release" then p.TargetId=self.State.Target and self.State.Target.Id or self.Selected;if not p.TargetId then return false end end
 	self.Sequence+=1;p.Sequence=self.Sequence
-	self.O.RequestRemote:FireServer(p);return true
+	self.O.RequestRemote:FireServer(p);return true,p.Sequence
 end
 function Client:SetAim(wanted)
 	if not self:_matches(self.State) or self.State.Phase~="AIM" then return false end
@@ -670,11 +688,20 @@ function Client:_draw()
 		local ratio=(e.Velocity and e.Velocity.Magnitude or 0)/math.max(.1,sp.Speed)
 		Motion.Apply(x.Rig,e.SpeciesId,now,x.MotionPhase,acceptedTransfer and "CAPTURE" or (e.FleeUntil or 0)>now and "ESCAPE" or e.State,ratio,reduced,reacted,x.LOD==0 and 30 or x.LOD==1 and 18 or 12)
 		if freshEncounter and not hidden then
-			local row=EncounterVisualRules.Describe(e,now,owner,eye,displayed)
+			local row=EncounterVisualRules.Describe(e,now,owner,eye,displayed,actor)
 			if row then
 				if row.Mode=="HOLDING" then
 					local root=if row.HoldOwner==owner and self.O.GetVehicleRoot then self.O.GetVehicleRoot()else self.RemoteRoots[row.HoldOwner]
-					if root and root.Parent and root:IsA("BasePart")then row.Latch=EncounterVisualRules.RootSurface(root.CFrame,root.Size,row.Origin)end
+					-- A held owner key alone is not enough: an old attack must
+					-- never latch to a replacement vehicle or a new expedition.
+					local model=root and root.Parent
+					if root and root:IsA("BasePart")and model and row.HoldId and row.HoldVehicleId and row.HoldExpeditionId
+					 and model:FindFirstChild("SubRoot")==root and model:GetAttribute("TT_V12OwnerUserId")==row.HoldOwner
+					 and model:GetAttribute("TT_V12VehicleId")==row.HoldVehicleId and model:GetAttribute("TT_V12VisualExpeditionId")==row.HoldExpeditionId then
+						if row.HoldOwner~=owner or (actor and actor.VehicleId==row.HoldVehicleId and actor.ExpeditionId==row.HoldExpeditionId)then
+							row.Latch=EncounterVisualRules.RootSurface(root.CFrame,root.Size,row.Origin)
+						end
+					end
 					if not row.Latch or not clearVisualLine(row.Origin,row.Latch)then row.Latch=nil end
 				end
 				table.insert(reactionRows,row)
@@ -701,19 +728,41 @@ function Client:_draw()
 		local row=if attachment==marker.Attachment then EncounterVisualRules.Receipt(cue.Result,pose,cue.Started,now)else nil
 		if row then table.insert(reactionRows,row)else self.ReceiptCue=nil end
 	end
+	if freshEncounter and actor and self:_matches(self.State,actor) then
+		local lure=EncounterVisualRules.LureRow(self.State.Lure,actor,now,eye)
+		if lure then table.insert(reactionRows,lure)end
+	end
 	self.EncounterVfx:Update(reactionRows,now,reduced)
 	clearSegments(self.SonarRing)
-	if type(self.State.SonarAt)=="number" and Capture.FiniteVector(self.State.SonarOrigin) then
-		local pulse=(now-self.State.SonarAt)/.95
+	local scan=self.SonarScan
+	if scan and (not actor or not self:_matches(self.State,actor)or scan.Trip~=actor.ExpeditionId or scan.VehicleId~=actor.VehicleId
+		or scan.Generation~=actor.Generation or scan.Owner~=actor.OwnerUserId)then
+		self.SonarScan=nil;scan=nil;for _,x in ipairs(self.SonarBlips)do x.Part:Destroy()end;table.clear(self.SonarBlips)
+	end
+	if scan and now<scan.At+.95 then
+		local pulse=(now-scan.At)/.95
 		if pulse>=0 and pulse<1 then
-			drawArc(self.SonarRing,self.State.SonarOrigin,Vector3.xAxis,Vector3.zAxis,math.max(.45,(self.State.SonarRange or 90)*pulse),math.pi,.055,Color3.fromRGB(99,225,236),.30*(1-pulse))
+			drawArc(self.SonarRing,scan.Origin,Vector3.xAxis,Vector3.zAxis,math.max(.45,scan.Range*pulse),math.pi,.055,Color3.fromRGB(99,225,236),.30*(1-pulse))
+			-- Retry only for the same still-fresh accepted scan while an actual
+			-- native rig streams in. A missing marker never creates a tool.
+			if self.O.OnAcceptedSonar and self.LastSonarRigAt~=scan.At and now>=(self.NextSonarRigTry or 0)then
+				self.NextSonarRigTry=now+.10
+				local root=self.O.GetVehicleRoot and self.O.GetVehicleRoot()
+				if root and self.O.OnAcceptedSonar(root,actor,scan.At)==true then self.LastSonarRigAt=scan.At end
+			end
 		end
 	end
 	for i=#self.SonarBlips,1,-1 do
 		local x=self.SonarBlips[i];local left=x.ExpiresAt-now
 		if left<=0 then x.Part:Destroy();table.remove(self.SonarBlips,i)
-		else x.Part.Transparency=.15+.80*math.clamp(1-left,0,1);if x.Label then x.Label.TextTransparency=math.clamp(1-left,0,1);x.Label.BackgroundTransparency=.22+.78*math.clamp(1-left,0,1) end end
+		elseif now<x.ReturnAt then x.Part.Transparency=1;if x.Gui then x.Gui.Enabled=false end
+		else
+			local fade=math.clamp(1-left,0,1);x.Part.Transparency=.15+.80*fade
+			if x.Gui then x.Gui.Enabled=true end
+			if x.Label then x.Label.TextTransparency=fade;x.Label.BackgroundTransparency=.22+.78*fade end
+		end
 	end
+	if scan and now>=scan.EndsAt then self.SonarScan=nil end
 	local v=self.State.Volume
 	clearSegments(self.SnapRing);clearSegments(self.GuideRing)
 	if self.State.Phase=="AIM" and self.LocalAim and self.O.VehicleState then

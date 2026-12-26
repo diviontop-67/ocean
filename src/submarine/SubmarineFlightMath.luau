@@ -13,7 +13,7 @@ export type Profile={
 	PitchRate:number,RollRate:number,CaptureScale:number,
 }
 export type Options={
-	AutoStabilise:boolean?,Capture:boolean?,SpeedScale:number?,Current:Vector3?,
+	AutoStabilise:boolean?,Capture:boolean?,SpeedScale:number?,Current:Vector3?,ExternalRoll:number?,
 }
 
 local ZERO=Vector3.zero
@@ -131,6 +131,10 @@ function F.step(state:State,input:Input,profile:Profile,opts:Options?,rawDt:numb
 		s.RollSign=sign
 		angularTarget+=Vector3.new(0,0,-math.clamp(correction*2.7,-profile.RollRate*.75,profile.RollRate*.75))
 	end
+	-- A trusted short creature-gameplay effect may contribute to the
+	-- existing local roll target, never to client input or root position.
+	-- Before inertia, so a persistent beat cannot accumulate every tick.
+	angularTarget+=Vector3.new(0,0,math.clamp(number(options.ExternalRoll,0),-.30,.30))
 	-- Inertia is finite. Explicit roll correction is about local forward;
 	-- actual manual yaw/pitch remain independent at all orientations.
 	local maxAngular=profile.TurnAccel*dt*(if capture then 1.25 else 1)

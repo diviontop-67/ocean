@@ -9,6 +9,68 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = '809d2b7d06f25eeac3fa764c3cd1ed408aa94b7a'
 REFINEMENT_BASE = '17fd268c8f5875a83cefbb0bf0027ce6f891c40f'
 RETENTION_BASE = '2d9f2b63c8d88c6d502c4b6ece66321b9444c6c9'
+ECOLOGY_BASE = '48ab8a7637200a45a3261157544fcbd95effa499'
+HISTORICAL_COMBAT_SHA = 'f08f7ac65c52dd9ae69b7a3e306acb5b87e5f0b7d98f78e0a1a73480eed09df2'
+ECOLOGY_BASE_ASSETS = {'Files':442,'Bytes':288250723,'SHA256':'596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070'}
+ECOLOGY_BASE_SOURCE = {'Files':102,'Bytes':2540376,'SHA256':'533f961a8c4b0b83ee23f4ab3ba08fbf0d3bab88850270765e3e466406f16664'}
+EXPECTED_ECOLOGY_PATHS = {
+    'docs/overhaul/BAIT_PROFILE_EVIDENCE.md',
+    'docs/overhaul/CREATURE_ECOLOGY_HANDOFF.md',
+    'docs/overhaul/ECOLOGY_PRESENTATION_CONTRACT.md',
+    'docs/overhaul/ECOLOGY_RUNTIME_QA.md',
+    'docs/overhaul/SONAR_LURE_AUTHORITY.md',
+    'src/aquarium/AquariumRules.luau',
+    'src/aquarium/AquariumService.luau',
+    'src/aquarium/ProfileStore.luau',
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUILayout.luau',
+    'src/overhaul_ui/OverhaulUIModel.luau',
+    'src/overhaul_ui/OverhaulUIViews.luau',
+    'src/subcapture/CreatureAttackRules.luau',
+    'src/subcapture/CreatureEncounterService.luau',
+    'src/subcapture/CreatureLureRules.luau',
+    'src/subcapture/CreatureReactionVfxClient.luau',
+    'src/subcapture/CreatureReactionVfxRules.luau',
+    'src/subcapture/CreatureRules.luau',
+    'src/subcapture/SonarCueRules.luau',
+    'src/subcapture/SubCaptureClient.luau',
+    'src/subcapture/SubCaptureService.luau',
+    'src/submarine/SubmarineBootstrap.server.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'src/submarine/SubmarineFlightMath.luau',
+    'src/submarine/SubmarineRigClient.luau',
+    'src/submarine/SubmarineSessionService.luau',
+    'tests/test_submarine_v12_bootstrap_integration.luau',
+    'tests/test_submarine_v12_rig_client_integration.luau',
+    'tests/test_v12_audio_selection.py',
+    'tests/test_v12_bait_ui.luau',
+    'tests/test_v12_bait_unlocks.luau',
+    'tests/test_v12_bounded_sonar.luau',
+    'tests/test_v12_capture_devices.luau',
+    'tests/test_v12_capture_flight_endtoend.luau',
+    'tests/test_v12_client_ui_entry.luau',
+    'tests/test_v12_creature_attack_ecology.luau',
+    'tests/test_v12_creature_choreography.luau',
+    'tests/test_v12_creature_ecology.luau',
+    'tests/test_v12_creature_hold_motion.luau',
+    'tests/test_v12_creature_reaction_vfx.luau',
+    'tests/test_v12_deployment.py',
+    'tests/test_v12_ecology_client_presentation.luau',
+    'tests/test_v12_lure_authority_integration.luau',
+    'tests/test_v12_lure_service_route.luau',
+    'tests/test_v12_retention_quest_proofs.luau',
+    'tests/test_v12_sonar_specials.luau',
+    'tests/test_v12_subcapture.luau',
+    'tests/test_v12_timed_capture_windows.luau',
+    'tests/test_v12_ui_selection.py',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tools/v12_deployment_manifest.json',
+}  # FINAL_ECOLOGY_PATHS
+EXPECTED_NEW_ECOLOGY_SOURCE = {
+    'src/subcapture/CreatureAttackRules.luau',
+    'src/subcapture/CreatureLureRules.luau',
+    'src/subcapture/SonarCueRules.luau',
+}
 COMBAT_BASE = '0b0bae61c930961fc3f698eaa66e0c8d89f90ca9'
 HISTORICAL_RETENTION_SHA = '34b0b6c26af4aae3709a0798b4cf54ec3a598184458f286262053d44d1111361'
 COMBAT_BASE_ASSETS = {'Files':442,'Bytes':288250723,'SHA256':'596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070'}
@@ -251,7 +313,43 @@ load_exact('AUDIO_VISUAL_SUCCESSOR_MANIFEST.json', AUDIO_VISUAL_SHA)
 ui = load_exact('UI_SELECTION_MANIFEST.json', HISTORICAL_UI_SHA)
 refinement = load_exact('UI_REFINEMENT_SUCCESSOR_MANIFEST.json', HISTORICAL_REFINEMENT_SHA)
 retention = load_exact('RETENTION_SUCCESSOR_MANIFEST.json', HISTORICAL_RETENTION_SHA)
-combat = json.loads(read_path('docs/overhaul/CAPTURE_SUCCESSOR_MANIFEST.json'))
+combat = load_exact('CAPTURE_SUCCESSOR_MANIFEST.json', HISTORICAL_COMBAT_SHA)
+ecology = json.loads(read_path('docs/overhaul/ECOLOGY_SUCCESSOR_MANIFEST.json'))
+def exact_ecology(doc, override=None):
+    assert set(doc)=={'BaseCaptureCommit','HistoricalCaptureManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
+    assert doc['BaseCaptureCommit']==ECOLOGY_BASE and doc['HistoricalCaptureManifestSHA256']==HISTORICAL_COMBAT_SHA
+    assert doc['BaseAssetTree']==ECOLOGY_BASE_ASSETS and doc['BaseSourceTree']==ECOLOGY_BASE_SOURCE and doc['Scope']
+    changes={r['Path']:r for r in doc['Files']}
+    assert set(changes)==EXPECTED_ECOLOGY_PATHS and len(changes)==len(doc['Files'])
+    assert {p for p,r in changes.items() if p.startswith('src/') and r.get('BaseSHA256') is None}==EXPECTED_NEW_ECOLOGY_SOURCE
+    for path,r in changes.items():
+        assert not path.startswith('assets/') and set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
+        assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None) and r['BaseSHA256']!=r['SHA256']
+        data=override[path] if override and path in override else read_path(path)
+        assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+    return changes
+ecology_changes=exact_ecology(ecology)
+def ecology_current(path,old):
+    if path not in ecology_changes:return old
+    new=ecology_changes[path]
+    assert new['BaseSHA256']==old['SHA256'] and new['BaseBytes']==old['Bytes'],path
+    return new
+def ecology_predecessor_tree(paths):
+    h=hashlib.sha256();count=total=0
+    for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
+        path=p.relative_to(ROOT).as_posix()
+        if path in ecology_changes:
+            row=ecology_changes[path]
+            if row['BaseSHA256'] is None:
+                assert path in EXPECTED_NEW_ECOLOGY_SOURCE;continue
+            sha,n=row['BaseSHA256'],row['BaseBytes']
+        else:
+            data=read_path(path);sha,n=digest(data),len(data)
+        h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
+    return count,total,h.hexdigest()
+assert ecology_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(
+    ECOLOGY_BASE_SOURCE['Files'],ECOLOGY_BASE_SOURCE['Bytes'],ECOLOGY_BASE_SOURCE['SHA256'])
+
 def exact_combat(doc, override=None):
     assert set(doc)=={'BaseRetentionCommit','HistoricalRetentionManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
     assert doc['BaseRetentionCommit']==COMBAT_BASE and doc['HistoricalRetentionManifestSHA256']==HISTORICAL_RETENTION_SHA
@@ -264,15 +362,15 @@ def exact_combat(doc, override=None):
         assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None)
         assert r['BaseSHA256']!=r['SHA256']
         data=override[path] if override and path in override else read_path(path)
-        assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+        expected=ecology_current(path,r);assert digest(data)==expected['SHA256'] and len(data)==expected['Bytes'],path
     return changes
 combat_changes=exact_combat(combat)
 def combat_current(path,old):
-    if path not in combat_changes:
-        return old
-    new=combat_changes[path]
-    assert new['BaseSHA256']==old['SHA256'] and new['BaseBytes']==old['Bytes'],path
-    return new
+    if path in combat_changes:
+        new=combat_changes[path]
+        assert new['BaseSHA256']==old['SHA256'] and new['BaseBytes']==old['Bytes'],path
+        old=new
+    return ecology_current(path,old)
 def combat_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
@@ -281,6 +379,11 @@ def combat_predecessor_tree(paths):
             row=combat_changes[path]
             if row['BaseSHA256'] is None:
                 assert path in EXPECTED_NEW_COMBAT_SOURCE;continue
+            sha,n=row['BaseSHA256'],row['BaseBytes']
+        elif path in ecology_changes:
+            row=ecology_changes[path]
+            if row['BaseSHA256'] is None:
+                assert path in EXPECTED_NEW_ECOLOGY_SOURCE;continue
             sha,n=row['BaseSHA256'],row['BaseBytes']
         else:
             data=read_path(path);sha,n=digest(data),len(data)
@@ -334,6 +437,11 @@ def reconstructed_source_tree(paths):
             row=combat_changes[path]
             if row['BaseSHA256'] is None:
                 assert path in EXPECTED_NEW_COMBAT_SOURCE;continue
+            sha,n=row['BaseSHA256'],row['BaseBytes']
+        elif path in ecology_changes:
+            row=ecology_changes[path]
+            if row['BaseSHA256'] is None:
+                assert path in EXPECTED_NEW_ECOLOGY_SOURCE;continue
             sha,n=row['BaseSHA256'],row['BaseBytes']
         else:
             data=read_path(path);sha,n=digest(data),len(data)
@@ -449,6 +557,12 @@ wrong=copy.deepcopy(refinement);wrong['Files'].append({'Path':'src/submarine/Sub
 must_fail(lambda:exact_refinement(wrong))
 wrong=copy.deepcopy(refinement);wrong['AddedCollectionArt'].append({'Path':next(p.relative_to(ROOT).as_posix() for p in original_assets if p.suffix=='.wav')})
 must_fail(lambda:exact_refinement(wrong))
+eco_path=next(iter(ecology_changes))
+must_fail(lambda:exact_ecology(ecology,{eco_path:read_path(eco_path)+b'\n'}))
+wrong=copy.deepcopy(ecology);wrong['Files'].append({'Path':pass_path})
+must_fail(lambda:exact_ecology(wrong))
+wrong=copy.deepcopy(ecology);wrong['Files'].append({'Path':'src/aquarium/PassEntitlementService.luau'})
+must_fail(lambda:exact_ecology(wrong))
 combat_path=next(iter(combat_changes))
 must_fail(lambda:exact_combat(combat,{combat_path:read_path(combat_path)+b'\n'}))
 wrong=copy.deepcopy(combat);wrong['Files'].append({'Path':pass_path})
@@ -480,6 +594,7 @@ for path, row in previous.items():
     else:
         data = read_path(path);expected=current_row(path,row)
         assert digest(data) == expected['SHA256'] and len(data) == expected['Bytes'], path
+print(f'PASS exact ecology successor: {len(ecology_changes)} approved code/test/doc paths; all 442 predecessor assets and 102 exact predecessor runtime sources preserved')
 print(f'PASS exact capture successor: {len(combat_changes)} approved code/test/doc paths; all 442 predecessor assets and 100 exact predecessor runtime sources preserved')
 print(f'PASS exact retention successor: {len(ret_changes)} approved code/test/doc paths, {len(pass_art)} add-only pass-art files; 440 immutable predecessor assets, 97 exact predecessor runtime sources')
 print(f'PASS full UI refinement: {len(refined)} exact checkpoint source/test deltas, {len(added_art)} add-only collection art files; 432 immutable predecessor assets, 82 protected runtime files; historical UI/visual/audio manifests byte-identical')

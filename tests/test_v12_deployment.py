@@ -25,7 +25,7 @@ pass_authority = next(r for r in rows if r[0] == "src/aquarium/PassEntitlementSe
 assert pass_authority == ("src/aquarium/PassEntitlementService.luau","game.ServerScriptService.AquariumServer.PassEntitlementService","ModuleScript")
 errors,_=audit.audit(ROOT,[r for r in rows if r!=pass_authority]+[(pass_authority[0],"game.ReplicatedStorage.AquariumShared.PassEntitlementService","ModuleScript")])
 assert any("Server authority module exposed" in e for e in errors),errors
-for source,group,name in (("subcapture","SubcaptureShared","CaptureSkillRules"),("submarine","SubmarineShared","SubmarineSoftFocusRules")):
+for source,group,name in (("subcapture","SubcaptureShared","CaptureSkillRules"),("submarine","SubmarineShared","SubmarineSoftFocusRules"),("subcapture","SubcaptureShared","CreatureAttackRules"),("subcapture","SubcaptureShared","CreatureLureRules"),("subcapture","SubcaptureShared","SonarCueRules")):
     assert (f"src/{source}/{name}.luau",f"game.ReplicatedStorage.{group}.{name}","ModuleScript") in rows
 for name in ("RetentionQuestRules","MonetizationCatalog"):
     assert (f"src/aquarium/{name}.luau",f"game.ReplicatedStorage.AquariumShared.{name}","ModuleScript") in rows

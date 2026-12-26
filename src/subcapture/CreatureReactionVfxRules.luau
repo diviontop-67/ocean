@@ -118,7 +118,57 @@ function R.TransferPose(e,window,markers,reduced)
  alpha=R.Smooth(math.clamp((f-.76)/.20,0,1))
  return {Position=source,Heading=h,Alpha=alpha,Mode="NoMarker"}
 end
-function R.Describe(e,now,viewerUid,eye,displayed)
+-- Accepted scan clock is immutable. Echo displacement is only the server's
+-- anonymous coarse bearing/range vector; never an exact fish coordinate/ID.
+function R.SonarWindow(s,now)
+ if type(s)~="table"or not finite(now)or not finite(s.SonarAt)or s.SonarAt<0 or s.SonarAt>1e12
+  or not vec(s.SonarOrigin)or math.max(math.abs(s.SonarOrigin.X),math.abs(s.SonarOrigin.Y),math.abs(s.SonarOrigin.Z))>=1e5
+  or not finite(s.SonarRange)or s.SonarRange<30 or s.SonarRange>150
+  or now-s.SonarAt<-.10 or now-s.SonarAt>=6 then return nil end
+ return {At=s.SonarAt,Origin=s.SonarOrigin,Range=s.SonarRange,EndsAt=s.SonarAt+6,
+  Progress=math.clamp((now-s.SonarAt)/.95,0,1)}
+end
+function R.SonarEcho(signal,scan)
+ if type(signal)~="table"or not scan or not vec(signal.Bearing)or not finite(signal.Distance)
+  or signal.Distance<=0 or signal.Distance>scan.Range+.001
+  or math.abs(signal.Bearing.Magnitude-signal.Distance)>.025
+  or not finite(signal.ReturnAt)or math.abs(signal.ReturnAt-(scan.At+.95*signal.Distance/scan.Range))>.015
+  or not finite(signal.ExpiresAt)or math.abs(signal.ExpiresAt-scan.EndsAt)>.025
+  or (signal.SignalKind~="Creature"and signal.SignalKind~="Research"and signal.SignalKind~="Event")then return nil end
+ -- Reject malformed identity/position rather than accidentally exposing it.
+ if signal.Id~=nil or signal.TargetId~=nil or signal.Position~=nil or signal.SpeciesId~=nil
+  or type(signal.Threat)~="string"or #signal.Threat>40 or type(signal.SizeHint)~="string"or #signal.SizeHint>40 then return nil end
+ return {Position=scan.Origin+signal.Bearing,Distance=signal.Distance,ReturnAt=signal.ReturnAt,ExpiresAt=signal.ExpiresAt,
+  SignalKind=signal.SignalKind,Threat=signal.Threat,SizeHint=signal.SizeHint}
+end
+-- A single owner-only accepted lure plume. No species model, target marker,
+-- attractiveness inference, client-spawned fish or gameplay influence.
+function R.LureRow(lure,actor,now,eye)
+ if type(lure)~="table"or type(actor)~="table"or not finite(now)or not identity(lure.Id,128)
+  or not species[lure.SpeciesId]or lure.SpeciesId=="MIREMAW"or not vec(lure.Position)or lure.Position.Y>=0
+  or lure.OwnerUserId~=actor.OwnerUserId or lure.VehicleId~=actor.VehicleId or lure.ExpeditionId~=actor.ExpeditionId
+  or lure.Generation~=actor.Generation or lure.WorldSessionId~=actor.WorldSessionId
+  or not finite(lure.OwnerUserId)or lure.OwnerUserId<=0 or not identity(lure.VehicleId,128)
+  or not identity(lure.ExpeditionId,128)or not identity(lure.WorldSessionId,128)or not finite(lure.Generation)or lure.Generation<1
+  or actor.Phase~="Flight"or not finite(lure.StartedAt)or not finite(lure.EndsAt)
+  or lure.StartedAt<0 or lure.EndsAt-lure.StartedAt<=0 or lure.EndsAt-lure.StartedAt>12.001
+  or now<lure.StartedAt-.10 or now>=lure.EndsAt then return nil end
+ local dist=vec(eye)and (eye-lure.Position).Magnitude or 0;if dist>65 then return nil end
+ return {Id="lure/"..lure.Id,Kind="Lure",Mode="LURE",Position=lure.Position,Origin=lure.Position,
+  Distance=dist,Priority=1.5,Progress=math.clamp((now-lure.StartedAt)/(lure.EndsAt-lure.StartedAt),0,1),
+  Elapsed=math.max(0,now-lure.StartedAt)}
+end
+local bossBeats={AmbushOrbit=true,RushTell=true,Clamp=true,Lift=true,Roll=true,Dive=true,Release=true}
+function R.BossBeat(e,actor,now,viewerUid)
+ local b=type(e)=="table"and e.BossBeat
+ if type(e)~="table"or e.SpeciesId~="MIREMAW"or type(b)~="table"or type(actor)~="table"or not bossBeats[b.Kind]
+  or b.OwnerUserId~=viewerUid or b.OwnerUserId~=actor.OwnerUserId or b.VehicleId~=actor.VehicleId
+  or b.ExpeditionId~=actor.ExpeditionId or not identity(b.VehicleId,128)or not identity(b.ExpeditionId,128)
+  or (actor.Phase~="Flight"and actor.Phase~="Capture")or not finite(now)or not finite(b.StartedAt)or not finite(b.EndsAt)
+  or b.EndsAt-b.StartedAt<=0 or b.EndsAt-b.StartedAt>20 or now<b.StartedAt-.10 or now>=b.EndsAt then return nil end
+ return {Kind=b.Kind,Owner=b.OwnerUserId,Progress=math.clamp((now-b.StartedAt)/(b.EndsAt-b.StartedAt),0,1)}
+end
+function R.Describe(e,now,viewerUid,eye,displayed,actor)
  if type(e)~="table" or not finite(now) or type(e.Id)~="string" or #e.Id<1 or #e.Id>160 or not species[e.SpeciesId] or not vec(e.Position) or e.Claimed==true then return nil end
  if not vec(displayed) then displayed=e.Position end
  local dist=if vec(eye) then (e.Position-eye).Magnitude else 0
@@ -136,12 +186,37 @@ function R.Describe(e,now,viewerUid,eye,displayed)
   if mode=="ACTIVE" or mode=="ESCAPE" then if now<tel.ActiveAt-.10 then return nil end end
   row.Kind=tel.Kind;row.Mode=mode;row.Origin=tel.Origin;row.Target=tel.TargetPoint;row.Direction=R.Unit(tel.Direction)
   row.Radius=tel.Radius -- exact server-approved visual boundary, never enlarged.
+  row.AttackId=if identity(tel.AttackId,160)then tel.AttackId else nil
+  row.Beat=R.BossBeat(e,actor,now,viewerUid)
+  if tel.Kind=="Sweep"then
+   if not finite(tel.VerticalHalf)or tel.VerticalHalf<=0 or tel.VerticalHalf>12 then return nil end
+   local horizontal=V.new(row.Direction.X,0,row.Direction.Z)
+   -- Match server HorizontalDirection, including directly above/below.
+   row.Direction=if horizontal.Magnitude>.001 then horizontal.Unit else V.new(0,0,-1)
+   row.VerticalHalf=tel.VerticalHalf
+  elseif tel.Kind=="MudBurst"and mode=="ACTIVE"then
+   if not finite(tel.FrontRadius)or tel.FrontRadius<0 or tel.FrontRadius>tel.Radius+.001
+    or not finite(tel.PriorRadius)or tel.PriorRadius<0 or tel.PriorRadius>tel.FrontRadius+.001 then return nil end
+   row.FrontRadius=math.min(tel.Radius,tel.FrontRadius);row.PriorRadius=math.min(row.FrontRadius,tel.PriorRadius)
+  end
+  if finite(tel.PulseIndex)and finite(tel.PulseCount)and tel.PulseCount%1==0 and tel.PulseCount>=1 and tel.PulseCount<=3
+   and tel.PulseIndex%1==0 and tel.PulseIndex>=1 and tel.PulseIndex<=tel.PulseCount then row.PulseIndex=tel.PulseIndex;row.PulseCount=tel.PulseCount end
   row.Targeted=finite(viewerUid) and tel.TargetUserId==viewerUid
   row.Progress=if mode=="TELL" then math.clamp((now-tel.StartsAt)/math.max(.01,tel.ActiveAt-tel.StartsAt),0,1)else math.clamp((now-tel.ActiveAt)/math.max(.01,tel.EndsAt-tel.ActiveAt),0,1)
   row.Priority=(row.Targeted and 8 or 0)+(giant and 4 or 0)+(mode=="HOLDING" and 5 or mode=="ACTIVE" and 3 or 2)
   row.HoldOwner=mode=="HOLDING" and e.Hold.Owner or nil;row.HoldProgress=mode=="HOLDING" and math.clamp(finite(e.Hold.Progress)and e.Hold.Progress or 0,0,1)or nil
+  if mode=="HOLDING"then
+   row.HoldId=if identity(e.Hold.Id,160)then e.Hold.Id else nil
+   row.HoldVehicleId=if identity(e.Hold.VehicleId,128)then e.Hold.VehicleId else nil
+   row.HoldExpeditionId=if identity(e.Hold.ExpeditionId,128)then e.Hold.ExpeditionId else nil
+   if row.Beat and (row.HoldOwner~=viewerUid or row.HoldVehicleId~=actor.VehicleId or row.HoldExpeditionId~=actor.ExpeditionId)then row.Beat=nil end
+  end
   return row
  end
+ -- Private genuine boss movement/release beats can outlive the attack
+ -- telegraph. No fictitious mouth joint, forced root motion or breach.
+ local beat=R.BossBeat(e,actor,now,viewerUid)
+ if beat and giant and dist<=115 then row.Kind="BossBeat";row.Mode="BEAT";row.Beat=beat;row.Progress=beat.Progress;row.Priority=7;return row end
  -- A real failed capture sets a short reaction, and timed expiry gives an
  -- actual 2.4-second fleeing motion. Show the initial wake only, not a
  -- persistent effect for the entire personal recapture cooldown.

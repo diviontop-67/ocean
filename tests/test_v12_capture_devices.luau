@@ -10,7 +10,7 @@ local n=0;local function check(x,l)assert(x,l);n+=1 end
 check(#Catalog.TemplateKeys()==21,"exact six plus boss three LOD keys")
 local function fixture(frame,water,zone,ability)
 	local now=100;local d=Rules.Device(frame)
-	local actor={OwnerUserId=1,WorldSessionId="world",VehicleId="sub",Generation=1,FrameId=frame,Phase="Flight",Pose=C.new(0,-10,0),WaterType=water,RegionId=water=="Freshwater" and "StormglassBasin" or "SaltglassReach",Velocity=V.zero,ActiveAbility=ability,AbilityEndsAt=200}
+	local actor={OwnerUserId=1,WorldSessionId="device-test",VehicleId="sub",ExpeditionId="sub:trip:1",Generation=1,Hull=100,FrameId=frame,Phase="Flight",Pose=C.new(0,-10,0),WaterType=water,RegionId=water=="Freshwater" and "StormglassBasin" or "SaltglassReach",Velocity=V.zero,ActiveAbility=ability,AbilityEndsAt=200}
 	local v={Consumed=0};function v:GetState()return actor end
 	function v:SetCaptureMode(_,_,on)actor.Phase=on and "Capture" or "Flight";return true end
 	function v:GetPlotGeneration()return 5 end

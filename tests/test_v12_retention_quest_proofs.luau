@@ -70,7 +70,7 @@ eq(Q.ProgressDetail(aq,{Visitors=125,ExhibitedSpecies_PEBBLEFIN=10}),'Simulated 
 -- world / credentialed habitat, not a client-provided target or position.
 local day=20000;local now=day*86400+100
 local uid,worldId=777,'retention-proof-world'
-local a={OwnerUserId=uid,WorldSessionId=worldId,Generation=1,VehicleId='vehicle',PlotGeneration=1,FrameId='GUPPY-01',Phase='Flight',WaterType='Freshwater',RegionId='StormglassBasin',Hull=100,Velocity=V.zero}
+local a={OwnerUserId=uid,WorldSessionId=worldId,Generation=1,VehicleId='vehicle',ExpeditionId='vehicle:trip:1',PlotGeneration=1,FrameId='GUPPY-01',Phase='Flight',WaterType='Freshwater',RegionId='StormglassBasin',Hull=100,Velocity=V.zero}
 local shelf=vector(World.GetSpawnSites('SunlitShelf')[1].Position);local roots=vector(World.GetSpawnSites('Rootmaze')[1].Position)
 local function move(pos)
  a.Position=pos;a.Pose=CF.new(pos)
@@ -155,7 +155,7 @@ local function fieldRow()
  for _,q in ipairs(view().Quests.Daily)do if q.Id=='FieldJournal'then return q end end
 end
 local initial=assert(fieldRow());eq(initial.ZoneId,'SunlitShelf');eq(initial.Progress,0)
-local actual={OwnerUserId=realId,WorldSessionId=worldId,Generation=1,VehicleId='real',PlotGeneration=admission.Generation,FrameId='GUPPY-01',Phase='Flight',WaterType='Freshwater',RegionId='StormglassBasin',Hull=100,Velocity=V.zero,Position=shelf,Pose=CF.new(shelf)}
+local actual={OwnerUserId=realId,WorldSessionId=worldId,Generation=1,VehicleId='real',ExpeditionId='real:trip:1',PlotGeneration=admission.Generation,FrameId='GUPPY-01',Phase='Flight',WaterType='Freshwater',RegionId='StormglassBasin',Hull=100,Velocity=V.zero,Position=shelf,Pose=CF.new(shelf)}
 local rv={}
 function rv:GetState(u)return if u==realId then actual else nil end
 function rv:GetPlotGeneration(u,g)return if u==realId and g==actual.Generation then actual.PlotGeneration else nil end

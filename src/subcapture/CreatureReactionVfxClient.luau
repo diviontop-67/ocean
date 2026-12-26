@@ -81,7 +81,26 @@ end
 local function radial(s,r,mobile,reduced)
  local g=r.Progress;local active=r.Mode=="ACTIVE"
  local radius=r.Radius;local w=math.clamp(.10+radius*.021,.14,.41)
- if active then
+ if active and r.Kind=="MudBurst"and r.FrontRadius~=nil then
+  -- Actual accepted expanding front and prior sample only. Never use
+  -- local elapsed fraction to depict a damage wave beyond server geometry.
+  arc(s,r.Origin,Vector3.xAxis,Vector3.zAxis,radius,-math.pi,math.pi,8,w*.52,C.Amber,.30,C.Hot,true)
+  local front=r.FrontRadius;local prior=r.PriorRadius
+  if front>.05 then
+   arc(s,r.Origin,Vector3.xAxis,Vector3.zAxis,front,-math.pi,math.pi,8,w,C.Gold,.82,C.Hot,false)
+   arc(s,r.Origin,Vector3.xAxis,Vector3.yAxis,front,-math.pi,math.pi,4,w*.66,C.Silt,.50,nil,true)
+  end
+  -- The prior-to-current slab is deliberately not an opaque volume. No
+  -- cloud beyond the true accepted front or full-screen murk.
+  if not reduced and prior and front>.35 and front-prior>.04 and s.Used<Rules.Budget.PartsPerSet then
+   local rr=(front+prior)*.5;local scale=math.min(.65,math.max(.10,radius*.04),front*.12)
+   for _,sign in ipairs({-1,1})do
+    local p0=r.Origin+Vector3.new(rr*.94*sign,math.min(.18,front*.10),rr*.10)
+    local p=sphere(s,p0,Vector3.one*scale,C.Silt,.32,false)
+    sprite(s,p,"Silt",g,scale*1.55,C.Silt,.48)
+   end
+  end
+ elseif active then
   -- Outer fixed warning boundary remains legible, and the travelling water
   -- ring expands INSIDE it. Separate moving wave instead of an opaque ball.
   arc(s,r.Origin,Vector3.xAxis,Vector3.zAxis,radius,-math.pi,math.pi,mobile and 8 or 10,w*.67,C.Amber,.61*(1-.35*g),C.Hot,true)
@@ -120,7 +139,21 @@ end
 local function sweep(s,r,mobile,reduced)
  local f,side,up=Rules.Basis(r.Direction);local g=r.Progress;local active=r.Mode=="ACTIVE"
  local n=(mobile or reduced)and 10 or 14;local w=math.clamp(r.Radius*.025,.13,.43)
- -- True frontal hemisphere around exact 3D direction, never 360 spin.
+ if r.VerticalHalf then
+  -- Exact horizontal frontal half-disc extruded across its server slab;
+  -- no spherical visual pretending to be a vertical sweep. The two thin
+  -- contour arcs, diameters and uprights communicate the actual extent.
+  f=Vector3.new(f.X,0,f.Z).Unit;side=f:Cross(Vector3.yAxis).Unit
+  local y=Vector3.yAxis*r.VerticalHalf;local upper=r.Origin+y;local lower=r.Origin-y
+  local segments=(mobile or reduced)and 6 or 8;local op=active and .78*(1-.28*g)or .79
+  for _,center in ipairs({upper,lower})do
+   arc(s,center,f,side,r.Radius,-math.pi*.5,math.pi*.5,segments,w,C.Amber,op,C.Hot,not active)
+   line(s,center-side*r.Radius,center+side*r.Radius,w*.56,C.Amber,op*.60)
+  end
+  for _,dir in ipairs({side,-side,f})do line(s,lower+dir*r.Radius,upper+dir*r.Radius,w*.63,C.Hot,op*.68)end
+  return
+ end
+ -- Legacy spherical field requires the old actual spherical geometry.
  arc(s,r.Origin,f,side,r.Radius,-math.pi*.5,math.pi*.5,n,w,C.Amber,active and .76*(1-.39*g)or .82,C.Hot,not active)
  arc(s,r.Origin,f,up,r.Radius,-math.pi*.5,math.pi*.5,mobile and 4 or 6,w*.67,C.Amber,active and .55*(1-.5*g)or .59,nil,true)
  if not reduced and active then
@@ -162,6 +195,40 @@ local function held(s,r,now,reduced)
    line(s,p-d.Unit*half,p+d.Unit*half,w*.80,C.Hot,.60)
   end
  end
+ if r.Giant and r.Beat then
+  -- Native model lacks a certified moving mouth joint. Mark the actual
+  -- accepted hold contact, not a guessed bite point or fictional hull roll.
+  local beat=r.Beat;local rr=.44+.18*beat.Progress
+  local tint=if beat.Kind=="Clamp"then C.Gold elseif beat.Kind=="Roll"then C.Amber elseif beat.Kind=="Dive"then C.Cyan else C.Hot
+  local f,side,up=Rules.Basis(d)
+  arc(s,b,side,up,rr,-math.pi,math.pi,6,w*.36,tint,.58,nil,true)
+ end
+end
+local function bossBeat(s,r,mobile,reduced)
+ local beat=r.Beat;if not beat then return end
+ -- The actor's real accepted body movement is the only movement source.
+ -- A release, orbit or dive may trail water, but no mouth/breach animation
+ -- without the final verified creature/world rig and server geometry.
+ if beat.Kind=="Release"or beat.Kind=="Dive"or beat.Kind=="AmbushOrbit" then
+  wake(s,r,beat.Progress,reduced,mobile,beat.Kind=="Release"and C.Mint or C.Cyan)
+ elseif beat.Kind=="Clamp"or beat.Kind=="Lift"or beat.Kind=="Roll"then
+  wake(s,r,beat.Progress,reduced,mobile,C.Gold)
+ end
+end
+local function lure(s,r,mobile,reduced)
+ -- Small local plume at the actual deployed bait point. Never a fish
+ -- silhouette, target arrow, success signal, or radius of attraction.
+ local age=r.Elapsed;local fade=math.min(1,age*3+.20)*math.clamp((1-r.Progress)*6,0,1)
+ local count=mobile and 5 or 8
+ for i=1,count do
+  local angle=i*2.39996323;local q=if reduced then i/(count+1)else (age*.47+i*.191)%1
+  local offset=Vector3.new(math.cos(angle)*(.22+.73*q),.10+q*1.7,math.sin(angle)*(.22+.73*q))
+  local size=.16+.12*(i%3)/2
+  local color=if i%3==0 then C.Gold else C.Mint
+  local opacity=fade*(.34-.20*q)
+  sphere(s,r.Position+offset,Vector3.one*size,color,opacity,false)
+ end
+ sphere(s,r.Position+Vector3.new(0,.05,0),Vector3.one*.32,C.Gold,.36*fade,false)
 end
 local function escape(s,r,mobile,reduced)
  local op=.55*(1-.64*r.Progress);local f,side,up=Rules.Basis(r.Velocity.Magnitude>.2 and r.Velocity or r.Heading)
@@ -211,6 +278,8 @@ function FX:Update(rows,now,reduced)
   if not s then s=table.remove(self.Pool);if not s then s=create(self.Folder);self.Allocated+=1 end;self.Active[r.Id]=s end
   s.Used=0;s.Textures=self.Textures;s.StaticTexture=self.Mobile or reduced;s.Giant=r.Giant==true
   if r.Kind=="Receipt"then receipt(s,r,self.Mobile,reduced)
+  elseif r.Kind=="Lure"then lure(s,r,self.Mobile,reduced)
+  elseif r.Kind=="BossBeat"then bossBeat(s,r,self.Mobile,reduced)
   elseif r.Kind=="Sweep"then sweep(s,r,self.Mobile,reduced)
   elseif r.Kind=="Burst"or r.Kind=="MudBurst"then radial(s,r,self.Mobile,reduced)
   elseif r.Kind=="Escape"then escape(s,r,self.Mobile,reduced)

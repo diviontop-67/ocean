@@ -215,6 +215,15 @@ function R.ApplyOwner(p,action,d,now,authority)
 			local price=R.SpecimenPrice(s); if not price then return false,'SignatureExhibitCannotSell' end
 			if (C.Species[s.SpeciesId].Rarity=='Rare' or a.FeaturedSpecimenId==s.Id or s.Favourite) and d.Confirm~=true then return false,'ConfirmRareSale' end
 			if p.Coins>Growth.MaxCoins-price*moneyMultiplier then return false,'WalletFull'end
+   -- A pre-retention bank can be proven by its actual stored/exhibited
+   -- specimen even without lifetime counters. Preserve that proof before
+   -- the existing authenticated sale removes the last old row. This is
+   -- not a new bank event: do not touch recurring quest progress, XP,
+   -- rewards or currency, and never add a separate storage write.
+   if not C.Species[s.SpeciesId].Apex and (s.Location=='Stored'or s.Location=='Exhibited')then
+    local counters=p.Quests.Achievements.Counters;local key='BankedSpecies_'..s.SpeciesId
+    if not P.Int(counters[key],1,1e12)then counters[key]=s.Count end
+   end
             clearTank(p,s); p.Specimens[s.Id]=nil;coinAward(price);p.Coins=Growth.AddCoins(p.Coins,result.CoinsAwarded);counter(p,'FirstSale',1,now)
 		elseif action=='Feature' then if s.Location~='Exhibited' then return false,'ExhibitFirst' end; a.FeaturedSpecimenId=s.Id;if C.Species[s.SpeciesId].Rarity=='Rare'or C.Species[s.SpeciesId].Apex then counter(p,'FeaturedRare',1,now)end
 		else if type(d.Favourite)~='boolean' then return false,'BadFavourite' end; s.Favourite=d.Favourite end
@@ -567,6 +576,30 @@ function R.DailyRewardView(p,now)
  if done==0 and q.Claims>0 and claimed then done=#C.DailyRewards end
  local rows={};for i,coins in ipairs(C.DailyRewards)do table.insert(rows,{TrackIndex=i,Coins=coins,Claimed=i<=done,Current=i==index and not claimed})end
  return {DayKey=day,NextIndex=index,CanClaim=q.LastClaimDay<day,ClaimedToday=claimed,NextCoins=C.DailyRewards[index],Rows=rows}
+end
+-- Reusable field recipes are earned by confirmed banking, not discovery
+-- or carrying a pod. Lifetime bank counters survive sale and UTC rollover.
+-- A genuine older stored/exhibited specimen or first exhibit is evidence
+-- from before the bank counters were introduced. Never infer from Index,
+-- capture count, a sealed pod, or unresolved/declined crash cargo.
+function R.BaitUnlocks(p)
+ local recipes={PEBBLEFIN=true};local missing=0
+ local counters=p.Quests.Achievements.Counters
+ for id,def in pairs(C.Species)do
+  if id~='PEBBLEFIN' and not def.Apex then
+   if P.Int(counters['BankedSpecies_'..id],1,1e12)or p.FirstExhibits[id]==true then recipes[id]=true
+   else missing+=1 end
+  end
+ end
+ if missing>0 then
+  for _,s in pairs(p.Specimens)do
+   local def=C.Species[s.SpeciesId]
+   if def and not def.Apex and not recipes[s.SpeciesId] and (s.Location=='Stored'or s.Location=='Exhibited')then
+    recipes[s.SpeciesId]=true;missing-=1;if missing==0 then break end
+   end
+  end
+ end
+ return {Recipes=recipes,Revision=p.Revision}
 end
 -- Small read-only server DTO: capture snapshots run at 10 Hz, so never
 -- clone a large stored collection, forecast income, or build quests here.

@@ -544,21 +544,42 @@ encounter=Encounter.new({Now=now,WorldId=sid,ClearPath=clearPath,
 		local diameter=math.max(.2,math.min(24,r*2))
 		return not adapter:_solidOverlap(CFrame.new(p),Vector3.one*diameter)
 	end,
-	Damage=function(uid,gen,amount,reason,targetId)
+	Damage=function(uid,gen,amount,reason,targetId,expeditionId)
+		local state=vehicle:GetState(uid);local e=encounter and targetId and encounter:Get(targetId)
+		if not state or state.Generation~=gen or type(expeditionId)~="string"or state.ExpeditionId~=expeditionId
+			or(state.Phase~="Flight"and state.Phase~="Capture")or not e or e.WaterType~=state.WaterType or(e.PrivateOwner and e.PrivateOwner~=uid)then return false end
 		local ok=vehicle:ApplyDamage(uid,gen,amount,reason)
-		local e=encounter and targetId and encounter:Get(targetId)
-		if ok and e then vehicle:ApplyImpactDrift(uid,gen,e.Position,reason)end
+		if ok then vehicle:ApplyImpactDrift(uid,gen,e.Position,reason)end
 		if ok and capture then capture:OnCreatureHit(uid,gen,string.gsub(reason,"^Creature:",""))end
+		-- A lethal accepted hit still causes damage/recovery, but may not
+		-- latch a dead carrier or a newly boarded expedition.
+		local after=vehicle:GetState(uid)
+		return ok==true and after~=nil and after.Generation==gen and after.ExpeditionId==expeditionId
+			and(after.Phase=="Flight"or after.Phase=="Capture")and after.Hull>0
 	end,
-	ResolveHold=function(uid,gen)
+	ResolveHold=function(uid,gen,expeditionId,targetId,holdId)
+		if not vehicle:IsCreatureHoldCurrent(uid,gen,expeditionId,targetId,holdId)then return nil end
 		local input=vehicle:GetControlIntent(uid,gen);local state=vehicle:GetState(uid)
-		if not state or state.Generation~=gen then return nil end
+		if not state or state.Generation~=gen or state.ExpeditionId~=expeditionId then return nil end
 		if not input and state.ActiveAbility~="AnchorLock"then return nil end
 		local out=if input then table.clone(input)else {Roll=0,Surge=0}
 		out.ActiveAbility=state.ActiveAbility;return out
 	end,
-	ReleaseHold=function(uid,gen)vehicle:ClearMovementModifier(uid,gen,"CreatureHold")end,
-	Hold=function(uid,gen,untilTime)vehicle:ApplyMovementModifier(uid,gen,"CreatureHold",.55,math.min(untilTime,now()+10))end})
+	IsHoldCurrent=function(uid,gen,expeditionId,targetId,holdId)return vehicle:IsCreatureHoldCurrent(uid,gen,expeditionId,targetId,holdId)end,
+	ReleaseHold=function(uid,gen,expeditionId,targetId,holdId)return vehicle:ReleaseCreatureHold(uid,gen,expeditionId,targetId,holdId)end,
+	Hold=function(uid,gen,untilTime,targetId,expeditionId,holdId,beat)
+		local e=encounter and encounter:Get(targetId);local state=vehicle:GetState(uid)
+		if not e or e.Claim or not state or state.Generation~=gen or state.ExpeditionId~=expeditionId or e.WaterType~=state.WaterType
+			or(e.PrivateOwner and e.PrivateOwner~=uid)then return false end
+		if beat=="Clamp"then if e.SpeciesId~="MIREMAW"or e.PrivateOwner~=uid then return false end
+		elseif beat~="Hold"or e.SpeciesId=="MIREMAW"then return false end
+		return vehicle:BeginCreatureHold(uid,gen,expeditionId,targetId,holdId,untilTime,beat)
+	end,
+	SetCreatureHoldMotion=function(uid,gen,expeditionId,targetId,holdId,beat,endsAt)
+		local e=encounter and encounter:Get(targetId)
+		if not e or e.SpeciesId~="MIREMAW"or e.PrivateOwner~=uid then return false end
+		return vehicle:SetCreatureHoldMotion(uid,gen,expeditionId,targetId,holdId,beat,endsAt)
+	end})
 encounter:ConfigureWorld(WorldConfig)
 research=Research.new({Aquarium=aquarium,Vehicle=vehicle,World=WorldConfig,WorldId=sid,Now=now,Spawn=task.spawn,OnChanged=function(uid,result)metrics:Milestone(uid,result,aquarium:GetOwnerState(uid));profileChanged(uid)end,
 	VerifyEventProof=function(uid,proof)return environment and environment:VerifyCompletion(uid,proof)or false end})

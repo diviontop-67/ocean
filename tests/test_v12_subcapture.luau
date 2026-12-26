@@ -85,7 +85,7 @@ local function fixture()
 	local snapshots,owners={},{}
 	for i=1,2 do
 		snapshots[i]={OwnerUserId=i,WorldSessionId="server",Generation=1,VehicleId="sub"..i,
-			FrameId="GUPPY-01",Phase="Flight",Pose=C.new(0,-10,0),WaterType="Freshwater",Velocity=v(0,0,0)}
+			FrameId="GUPPY-01",ExpeditionId="sub"..i..":trip:1",Hull=100,Phase="Flight",Pose=C.new(0,-10,0),WaterType="Freshwater",Velocity=v(0,0,0)}
 		owners[i]={ActiveFrame="GUPPY-01",Generation=i+12,PodCount=0,PodCapacity=3}
 	end
 	local vehicle={}
@@ -106,7 +106,7 @@ local function fixture()
 		return true,record
 	end
 	local clear=true
-	local enc=Encounter.new({Now=function() return now end,ClearPath=function() return clear end,WorldId="test"})
+	local enc=Encounter.new({Now=function() return now end,ClearPath=function() return clear end,WorldId="server"})
 	enc:AddZone({Id="SunlitShelf",WaterType="Freshwater",Center=v(0,-10,0),HalfExtents=v(60,8,60)})
 	local outcomes={}
 	local s=Service.new({Now=function() return now end,OnCaptureOutcome=function(_,r)table.insert(outcomes,r)end,ClearPath=function() return clear end,
@@ -199,7 +199,7 @@ do
  local f=fixture();check(f.request(1,"Enter",{TargetId=f.target.Id}) and f.request(1,"Grab"),"skill schema fixture");f.advance(.5)
  local view=f.service:Snapshot(1);local id=view.Challenge.Id
  check(view.Target.ClaimStage=="Stabilizing" and view.Target.ClaimVehicleId==f.actors[1].VehicleId and view.Target.ClaimAt==nil and view.Target.ClaimEndsAt==nil,"observer provisional claim exact identity and no fake transfer")
- check(f.service:IsChallengeActive(1,1,nil) and not f.service:IsChallengeActive(1,2,nil),"trusted ability lock uses exact generation")
+ check(f.service:IsChallengeActive(1,1,f.actors[1].ExpeditionId) and not f.service:IsChallengeActive(1,2,f.actors[1].ExpeditionId) and not f.service:IsChallengeActive(1,1,"wrong-trip"),"trusted ability lock uses exact generation")
  check(not Rules.Secure(f.target,f.target.Claim,view.ServerTime),"provisional claim cannot be directly secured")
  check(not f.request(1,"ChallengeHold",{ChallengeId=id,Held=true,Progress01=1}),"no client score")
  check(not f.request(1,"ChallengeHold",{ChallengeId=id,Held=1}),"strict boolean hold")
@@ -210,7 +210,7 @@ do
  check(f.request(1,"ChallengeHold",{ChallengeId=id,Held=true}),"actual hold accepted")
  f.advance(.5);check(not f.service:Snapshot(1).Challenge.Held,"missed heartbeat expires")
  for _=1,80 do f.advance(.125) end
- check(#f.aquarium.calls==0 and not f.target.Claim and f.actors[1].Phase=="Flight" and not f.service:IsChallengeActive(1,1,nil),"idle/held lease timeout never awards, mode cleared")
+ check(#f.aquarium.calls==0 and not f.target.Claim and f.actors[1].Phase=="Flight" and not f.service:IsChallengeActive(1,1,f.actors[1].ExpeditionId),"idle/held lease timeout never awards, mode cleared")
  local w=f.enc:WindowStatus(1,f.target);check(w.CooldownUntil>f.service:Snapshot(1).ServerTime and f.target.TimeoutFleeUntil~=nil,"actual skill failure natural flee and cooldown")
  check(not f.request(1,"Enter",{TargetId=f.target.Id}),"same owner cannot immediately restart skill")
  check(f.request(2,"Enter",{TargetId=f.target.Id}),"other owner has independent window")

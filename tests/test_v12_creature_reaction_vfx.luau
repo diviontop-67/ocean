@@ -5,6 +5,7 @@ local V,CF=rb.Vector3,rb.CFrame
 local Cook=require("../src/subcapture/CreatureRules")
 local Catalog=require("../src/subcapture/CreatureCatalog")
 local R=require("../src/subcapture/CreatureReactionVfxRules")
+local Attack=require("../src/subcapture/CreatureAttackRules")
 local ns={WaitForChild=function(_,x)return x end};local rs={WaitForChild=function()return ns end}
 local fxModule=luau.load(fs.readFile("src/subcapture/CreatureReactionVfxClient.luau"),{environment={game={GetService=function(_,name)assert(name=="ReplicatedStorage");return rs end},require=function()return R end,Instance=rb.Instance,Vector3=V,Vector2=rb.Vector2,UDim2=rb.UDim2,CFrame=CF,Color3=rb.Color3,Enum=rb.Enum}})()
 local n=0;local function check(x,m)n+=1;assert(x,m or tostring(n))end
@@ -23,10 +24,14 @@ local function frame(label,row,now,reduced)
   check(p.Anchored and not p.CanCollide and not p.CanQuery and not p.CanTouch and not p.CastShadow,label.." cosmetic instance only")
   check(R.Vector(p.CFrame.Position)and R.Vector(p.Size)and p.Size.Magnitude>0,label.." finite geometry");for _,component in ipairs({p.CFrame:GetComponents()})do check(R.Finite(component),label.." finite frame basis")end
   if row.Kind=="Burst"or row.Kind=="MudBurst"or row.Kind=="Sweep"then
-   check((p.CFrame.Position-row.Origin).Magnitude<=row.Radius+.08,label.." centre in exact server radius")
+   local function inside(q)
+    if row.VerticalHalf then return Attack.SweepContains(row.Origin,row.Direction,q,row.Radius+.08,row.VerticalHalf+.08)or (function()local d=q-row.Origin;return math.abs(d.Y)<=row.VerticalHalf+.08 and V.new(d.X,0,d.Z).Magnitude<=row.Radius+.08 and V.new(d.X,0,d.Z):Dot(row.Direction)>=-.06 end)() end
+    return (q-row.Origin).Magnitude<=row.Radius+.08
+   end
+   check(inside(p.CFrame.Position),label.." centre in exact server shape")
    if p.Shape==rb.Enum.PartType.Block then
     local a=p.CFrame.Position+p.CFrame.LookVector*p.Size.Z*.5;local b=p.CFrame.Position-p.CFrame.LookVector*p.Size.Z*.5
-    check((a-row.Origin).Magnitude<=row.Radius+.08 and (b-row.Origin).Magnitude<=row.Radius+.08,label.." true boundary endpoints")
+    check(inside(a)and inside(b),label.." true boundary endpoints")
     if row.Kind=="Sweep"then check((a-row.Origin):Dot(row.Direction)>=-.06 and (b-row.Origin):Dot(row.Direction)>=-.06,"Sweep never behind actual direction")end
    else check(p.Size.Magnitude<row.Radius*.65,label.." no giant solid sphere")end
   end
@@ -38,11 +43,17 @@ local function make(kind,counter)
  local sp=Catalog.Get(kind);local at=V.new(0,-24,0)
  local e=Cook.New({Id=kind..tostring(counter or 0),SpeciesId=kind,ZoneId=sp.Zones[1],Position=at,Center=at,HalfExtents=V.new(80,28,80),SizeClass="Standard",Seed=7},9.9)
  e.NextAttackAt=10;e.AttackCount=counter or 0
- local actor={UserId=7,Position=at+V.new(5,1,-8),WaterType=sp.WaterType,BrightLight=true,Speed=5}
- local callbacks={Clear=function()return true end,ValidPosition=function()return true end,Damage=function()end,Hold=function()end}
+ local actor={UserId=7,Position=at+V.new(5,1,-8),WaterType=sp.WaterType,BrightLight=true,Speed=5,VehicleId="vehicle-seven",ExpeditionId="trip-seven",Generation=1}
+ local callbacks={Clear=function()return true end,ValidPosition=function()return true end,Damage=function()return true end,Hold=function()return true end,HoldMotion=function()return true end}
  Cook.Step(e,10,actor,function()return actor end,callbacks)
  check(e.State=="TELL",kind.." real server TELL")
  return e,actor,callbacks
+end
+-- Advance through actual tell ticks. A server hitch over .45s crossing
+-- TELL→ACTIVE intentionally cancels the dangerous action now.
+local function advance(e,actor,cb,to)
+ while e.LastAt<to-.1000001 do Cook.Step(e,e.LastAt+.1,actor,function()return actor end,cb)end
+ Cook.Step(e,to,actor,function()return actor end,cb)
 end
 local all={}
 for _,kind in ipairs({"DARTFIN","BRISTLEBACK","NEEDLEFIN","ANCHORJAW","GLOWGILL","MIREMAW"})do
@@ -55,7 +66,7 @@ for _,kind in ipairs({"DARTFIN","BRISTLEBACK","NEEDLEFIN","ANCHORJAW","GLOWGILL"
   -- Even after cosmetic clock reaches scheduled activation, accepted TELL
   -- must not fabricate an ACTIVE attack without server state transition.
   local delayed=R.Describe(s,t.ActiveAt+.02,7,actor.Position,e.Position);check(delayed and delayed.Mode=="TELL","no prediction of ACTIVE")
-  local now=t.ActiveAt;Cook.Step(e,now,actor,function()return actor end,cb)
+  local now=t.ActiveAt;advance(e,actor,cb,now)
   if e.State=="ACTIVE"or e.State=="ESCAPE"then
    now+=.12;Cook.Step(e,now,actor,function()return actor end,cb)
    local active=R.Describe(Cook.Snapshot(e),now,7,actor.Position,e.Position)
@@ -71,7 +82,7 @@ end
 -- Actual successful Anchorjaw HOLDING, not just the lunge warning. Contact
 -- follows only real server victim, visual root OBB exact non-centre endpoint.
 do
- local e,a,cb=make("ANCHORJAW",0);local t=e.Telegraph.ActiveAt;Cook.Step(e,t,a,function()return a end,cb)
+ local e,a,cb=make("ANCHORJAW",0);local t=e.Telegraph.ActiveAt;advance(e,a,cb,t)
  for i=1,8 do if e.State=="HOLDING"then break end;t+=.065;Cook.Step(e,t,a,function()return a end,cb)end
  check(e.State=="HOLDING"and e.HoldOwner==a.UserId,"actual server hold occurred")
  local row=R.Describe(Cook.Snapshot(e),t,7,a.Position,e.Position);check(row and row.HoldOwner==7 and row.Mode=="HOLDING","exact accepted hold")
@@ -147,7 +158,7 @@ do
  touch:Update({row},10.85,false);local c=guiList(touch.Active[row.Id])[1]:FindFirstChild("Frame");check(c.Image==static.Texture and c.ImageRectSize==rb.Vector2.zero,"mobile uses verified static texture")
  static:SetAttribute("TT_VerifiedVFX",false);touch:Update({row},11.90,false);c=guiList(touch.Active[row.Id])[1]:FindFirstChild("Frame");check(c.Image==atlas.Texture and c.ImageRectOffset==rb.Vector2.new(384,128),"missing static only uses fixed verified atlas frame7")
  atlas:SetAttribute("TT_VerifiedVFX",false);desk:Update({row},11.90,false);check(#guiList(desk.Active[row.Id])==0 and #visible(desk.Active[row.Id])>=20,"unverified asset cannot show and native fallback remains")
- local se,sa,sc=make("MIREMAW",1);local now=se.Telegraph.ActiveAt;Cook.Step(se,now,sa,function()return sa end,sc);now+=.15;Cook.Step(se,now,sa,function()return sa end,sc)
+ local se,sa,sc=make("MIREMAW",1);local now=se.Telegraph.ActiveAt;advance(se,sa,sc,now);now+=.15;Cook.Step(se,now,sa,function()return sa end,sc)
  local burst=R.Describe(Cook.Snapshot(se),now,7,sa.Position,se.Position);check(burst and burst.Kind=="MudBurst"and burst.Mode=="ACTIVE","actual active MudBurst atlas fixture")
  desk:Update({burst},13.2,false);local gs=guiList(desk.Active[burst.Id]);check(#gs==2 and gs[1]:FindFirstChild("Frame").Image==mud.Texture,"only two verified short silt sprite puffs")
  local r=R.Receipt({Outcome="Secured",ReceiptId="fixture2",SpeciesId="MIREMAW",Quality="Perfect"},CF.new(1,1,1),14,14.22);touch:Update({r},14.22,true)

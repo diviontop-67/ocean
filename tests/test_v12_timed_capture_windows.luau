@@ -17,7 +17,7 @@ check(Rules.WindowSeconds(Catalog.Get("MIREMAW"),"KRAKEN-04")==nil,"boss separat
 local function fixture()
 	local now=100
 	local actors,owners={},{}
-	for uid=1,2 do actors[uid]={OwnerUserId=uid,WorldSessionId="world",VehicleId="sub"..uid,Generation=1,FrameId="GUPPY-01",Phase="Flight",Pose=C.new(0,-10,0),WaterType="Freshwater",Velocity=V.zero};owners[uid]={Generation=uid,ActiveFrame="GUPPY-01",PodCount=0,PodCapacity=3} end
+	for uid=1,2 do actors[uid]={OwnerUserId=uid,WorldSessionId="world",VehicleId="sub"..uid,Generation=1,FrameId="GUPPY-01",ExpeditionId="sub"..uid..":trip:1",Hull=100,Phase="Flight",Pose=C.new(0,-10,0),WaterType="Freshwater",Velocity=V.zero};owners[uid]={Generation=uid,ActiveFrame="GUPPY-01",PodCount=0,PodCapacity=3} end
 	local vehicle={ModeChanges=0};function vehicle:GetState(uid)return actors[uid]end
 	function vehicle:SetCaptureMode(uid,gen,on) if gen~=actors[uid].Generation then return false end;self.ModeChanges+=1;actors[uid].Phase=on and "Capture" or "Flight";return true end
 	local aq={Calls={},Seen={},Fail=false};function aq:GetOwnerState(uid)return owners[uid]end;function aq:GetAdmission(uid)return {Generation=owners[uid].Generation}end
@@ -27,7 +27,7 @@ local function fixture()
 		if self.Seen[receipt] then return true,self.Seen[receipt] end
 		local result={SpecimenId="s/"..receipt,ReceiptId=receipt};self.Seen[receipt]=result;owners[uid].PodCount+=1;return true,result
 	end
-	local enc=Encounter.new({Now=function()return now end,WorldId="test-time",ClearPath=function()return true end})
+	local enc=Encounter.new({Now=function()return now end,WorldId="world",ClearPath=function()return true end})
 	enc:AddZone({Id="SunlitShelf",WaterType="Freshwater",Center=V.new(0,-10,0),HalfExtents=V.new(60,8,60)})
 	local e=enc:Spawn({SpeciesId="PEBBLEFIN",ZoneId="SunlitShelf",Position=V.new(0,-11.25,-10.75),SizeClass="Standard",Seed=1})
 	local other=enc:Spawn({SpeciesId="PEBBLEFIN",ZoneId="SunlitShelf",Position=V.new(3,-11.25,-10.75),SizeClass="Standard",Seed=2})
@@ -46,7 +46,7 @@ local function fixture()
 		now+=dt;enc:SetActors({actors[1],actors[2]});if motion then enc:Step() end;svc:Step({1,2})
 	end
 	local function reconnect(uid)
-		svc:RemovePlayer(uid);actors[uid].Generation+=1;actors[uid].VehicleId=actors[uid].VehicleId.."r";actors[uid].Phase="Flight";seq[uid]=0
+		svc:RemovePlayer(uid);actors[uid].Generation+=1;actors[uid].VehicleId=actors[uid].VehicleId.."r";actors[uid].ExpeditionId=actors[uid].VehicleId..":trip:1";actors[uid].Phase="Flight";seq[uid]=0
 	end
 	local function win(uid) return CompleteChallenge(function()return svc:Snapshot(uid)end,function(action,extra)return req(uid,action,extra)end,advance) end
 	return {Win=win,Svc=svc,Aq=aq,Vehicle=vehicle,Actors=actors,Owners=owners,E=e,Other=other,Enc=enc,Req=req,Advance=advance,Reconnect=reconnect,Now=function()return now end,Metrics=metrics,Aggregate=aggregate}
