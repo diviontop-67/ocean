@@ -17,7 +17,18 @@ successor=json.loads(S.read_text())
 # source/test paths. Keep both historical manifests byte-identical; the
 # exact reviewed UI delta lists their visual-base and new hashes.
 UI=ROOT/'docs/overhaul/UI_SELECTION_MANIFEST.json'
+HISTORICAL_UI_SHA='7e6b10e40ed53f5355c3c21b52d5a659c6290d0dc8b7cfd868182c8cc68cb01e'
+assert hashlib.sha256(UI.read_bytes()).hexdigest()==HISTORICAL_UI_SHA
 ui_successor=json.loads(UI.read_text())
+REFINEMENT=ROOT/'docs/overhaul/UI_REFINEMENT_SUCCESSOR_MANIFEST.json'
+ui_refinement=json.loads(REFINEMENT.read_text())
+EXPECTED_REFINEMENT_AUDIO_DELTAS = {
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUIViews.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'tests/test_v12_audio_selection.py',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+}  # FINAL_REFINEMENT_PATHS
 EXPECTED_UI_AUDIO_DELTAS={
     'src/overhaul_ui/OverhaulUIController.luau',
     'src/overhaul_ui/OverhaulUIViews.luau',
@@ -42,7 +53,7 @@ EXPECTED_VISUAL_GENERATORS={
  ]
 }
 def digest(data):return hashlib.sha256(data).hexdigest()
-def selection_integrity(historical,current,override=None,ui=ui_successor):
+def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement):
     assert current['BaseAudioCommit']=='7c36ae9e06ae345fadc749ebdefb26f68e17dc7d'
     assert current['OriginalSelectionManifestSHA256']==digest(P.read_bytes())
     selected={row['Path']:row for row in historical['SelectedPaths']}
@@ -53,6 +64,14 @@ def selection_integrity(historical,current,override=None,ui=ui_successor):
     assert len(ui_files)==len(ui['Files'])
     ui_audio={p:r for p,r in ui_files.items() if p in selected}
     assert set(ui_audio)==EXPECTED_UI_AUDIO_DELTAS
+    assert refinement['BaseUICommit']=='17fd268c8f5875a83cefbb0bf0027ce6f891c40f'
+    assert refinement['HistoricalUISelectionManifestSHA256']==HISTORICAL_UI_SHA
+    ref={row['Path']:row for row in refinement['Files']};assert len(ref)==len(refinement['Files'])
+    ref_audio={p:r for p,r in ref.items() if p in selected}
+    assert set(ref_audio)==EXPECTED_REFINEMENT_AUDIO_DELTAS and set(ref_audio)<=set(ui_audio)
+    # The add-only collection-card ledger can never supersede original audio
+    # or other historical selected bytes, even if its JSON is tampered.
+    art={r['Path'] for r in refinement['AddedCollectionArt']};assert not art.intersection(selected) and not art.intersection(ref)
     deltas={row['Path']:row for row in current['AuthorizedSourceDeltas']}
     assert set(deltas)==EXPECTED_DELTAS and len(current['AuthorizedSourceDeltas'])==len(deltas)
     assert set(deltas)<=set(selected)
@@ -71,7 +90,11 @@ def selection_integrity(historical,current,override=None,ui=ui_successor):
             if path in ui_audio:
                 u=ui_audio[path]
                 assert u['BaseSHA256']==d['CurrentSHA256'] and u['BaseBytes']==d['CurrentBytes'] and u['Reason'],path
-                assert digest(data)==u['SHA256'] and len(data)==u['Bytes'],path
+                if path in ref_audio:
+                    r=ref_audio[path];assert r['BaseSHA256']==u['SHA256'] and r['BaseBytes']==u['Bytes'] and r['Reason'] and r['SHA256']!=r['BaseSHA256'],path
+                    assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+                else:
+                    assert digest(data)==u['SHA256'] and len(data)==u['Bytes'],path
                 assert u['BaseSHA256']!=u['SHA256'],path
             else:
                 assert digest(data)==d['CurrentSHA256'] and len(data)==d['CurrentBytes'],path
@@ -99,6 +122,10 @@ wrong=copy.deepcopy(successor);wrong['AuthorizedSourceDeltas'].append({'Path':wa
 must_fail(lambda:selection_integrity(m,wrong))
 wrong_ui=copy.deepcopy(ui_successor);wrong_ui['Files'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,ui=wrong_ui))
+wrong_ref=copy.deepcopy(ui_refinement);wrong_ref['AddedCollectionArt'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,refinement=wrong_ref))
+wrong_ref=copy.deepcopy(ui_refinement);wrong_ref['Files'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,refinement=wrong_ref))
 
 assert len(m['NativeTemplates'])==79 and len({r['TemplateName']for r in m['NativeTemplates']})==79
 assert all(r['RobloxSoundId']is None and r['NativeStatus']=='NotUploaded'for r in m['NativeTemplates'])

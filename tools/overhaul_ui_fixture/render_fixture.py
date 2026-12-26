@@ -138,7 +138,7 @@ def draw_node(im,n,r,clip,parent_rot):
   if source and source.exists():
    original=Image.open(source).convert('RGBA')
    if source.name.endswith('_garage_isolated.png'):
-    original=original.crop(original.getchannel('A').getbbox());original.thumbnail((max(1,ww-78),max(1,hh-68)),Image.Resampling.LANCZOS);layer.alpha_composite(original,((ww-original.width)//2,(hh-original.height)//2))
+    original=original.crop(original.getchannel('A').getbbox());mx,my=(46,32) if n.get('MobileFraming') is True else (78,68);original.thumbnail((max(1,ww-mx),max(1,hh-my)),Image.Resampling.LANCZOS);layer.alpha_composite(original,((ww-original.width)//2,(hh-original.height)//2))
    else:
     original.thumbnail((ww,hh),Image.Resampling.LANCZOS);layer.alpha_composite(original,((ww-original.width)//2,(hh-original.height)//2))
    d=ImageDraw.Draw(layer)
@@ -166,6 +166,9 @@ def draw_node(im,n,r,clip,parent_rot):
 labels={'desktop_exploration':'01  /  Exploration','phone_capture':'02  /  Capture — mobile landscape','landscape_capture':'03  /  Capture — compact landscape','aquarium_register':'04  /  Owner aquarium & register','phone_aquarium':'05  /  Aquarium — mobile landscape','hangar_desktop':'06  /  Garage — one submarine','aquarium_build_phone':'07  /  Real room unlocks — landscape','neighbor_visit':'08  /  Read-only neighbor visit','aquarium_animals':'09  /  Actual specimen collection','daily_rewards':'10  /  Daily reward track','quest_log':'11  /  Expedition log','comfort_settings':'12  /  Camera & comfort','garage_manta':'13  /  Garage — MANTA role','garage_phone':'14  /  Garage — mobile landscape','crash_sink':'15  /  Actual crash state','crash_recovery':'16  /  Actual escrow decision','expedition_cargo':'16  /  Sealed expedition cargo','expansion_pad':'17  /  Explicit expansion purchase','reward_coin_confirmed':'18  /  Actual treasury receipt','reward_new_species':'19  /  New species discovery','reward_hull_damage':'20  /  Actual low health indication','merchant_frame_engineer':'21  /  Frame engineer','merchant_utility_specialist':'22  /  Utility specialist','merchant_gear_specialist':'23  /  Gear specialist','merchant_directory':'24  /  Merchant route directory'}
 labels.update({'fish_index':'Discovery index','quick_access_mobile':'Quick access — landscape','map_full':'Ocean chart — actual world','map_mini':'Optional mini-map','map_landscape':'Ocean chart — compact landscape','garage_ability_tip':'Garage — actual signature ability','impact_normal':'25  /  Normal exploration — no impact','impact_shield':'26  /  Shield absorbs hit — cyan edges','impact_hull':'27  /  Actual health hit — red edges','impact_reduced':'28  /  Reduced effects — red edges','impact_fatal':'29  /  Fatal health hit — red edges'})
 labels.update({'transient_garage_portrait':'Transient portrait safety check — not gameplay orientation','transient_capture_portrait':'Transient portrait safety check — not gameplay orientation','garage_short_landscape':'Garage — compact landscape','fish_index_mobile':'Discovery index — mobile landscape','aquarium_animals_mobile':'Specimen collection — mobile landscape','expedition_cargo_mobile':'Sealed cargo — mobile landscape'})
+labels.update({'garage_640_landscape':'Garage — compact 640px landscape','garage_gup_mobile':'Garage — GUPPY mobile overview'})
+for name in tuple(D):
+ if name.endswith('_requirements'):labels[name]='Garage — actual unlock requirements'
 for name,entry in D.items():
  w,h=entry['Size'];im=background(w,h,'aquarium' in name or 'neighbor' in name or 'hangar' in name or name=='reward_coin_confirmed' or name=='tutorial_01_board' or any(k in name for k in ('exhibit','collect','upgrade','complete')))
  if entry.get('WorldGuide'):

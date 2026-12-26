@@ -68,10 +68,17 @@ local View=load("OverhaulUIMapView");local M=load("OverhaulUIMapRules");local co
 local opts={WorldConfig=W,Clock=function()return clock end,OnWaypoint=function(p)count+=1;selected=p;return true end,OnClear=function()clear+=1;return true end,OnExpand=function()expanded+=1 end}
 local chart=View.new(viewport,opts)
 local initialNodes=#chart.Object:GetDescendants()
+chk(initialNodes<=1120,"full chart static bounded UI budget")
 local state={Position=V3.new(245,-11,95),LookVector=V3.new(1,0,-1),Frame=Sub.getFrame("KRAKEN-04"),FrameId="KRAKEN-04",Phase="Flight",WorldSessionId="real-session",Now=100,OwnPlotId="Plot02",SurveySites={{Id="SaltwaterSurvey",Position=W.SaltSurveyPoint,Available=true}}}
 chart:Update(state)
 chk(chart.OwnArrow.Visible and chart.ArrowDirection.Rotation==45,"actual local heading arrow")
 chk(chart.SurveyGui.SaltwaterSurvey.Object.Visible and not chart.SurveyGui.DeepGrottoSurvey.Object.Visible,"available survey only")
+chk(not chart.AccessCaptions.StormglassBasin.Label.Visible and not chart.AccessCaptions.SaltglassReach.Label.Visible,"dual-certified frame no invented access denial")
+local lockState=table.clone(state);lockState.Frame=Sub.getFrame("GUPPY-01");lockState.FrameId="GUPPY-01";chart:Update(lockState)
+chk(chart.AccessCaptions.SaltglassReach.Label.Visible and not chart.AccessCaptions.StormglassBasin.Label.Visible,"actual salt certificate label only")
+lockState.Frame=Sub.getFrame("MANTA-02");lockState.FrameId="MANTA-02";chart:Update(lockState)
+chk(chart.AccessCaptions.StormglassBasin.Label.Visible and not chart.AccessCaptions.SaltglassReach.Label.Visible,"actual fresh certificate label only")
+chart:Update(state)
 local a=rect(chart.Canvas);chk(math.abs(a.W/a.H-chart.Bounds.W/chart.Bounds.H)<1e-4,"actual aspect constraint and letterbox")
 local target=V3.new(280,-10,100);local u,v=M.Project(chart.Bounds,target)
 local event={UserInputType=rb.Enum.UserInputType.MouseButton1,Position=V3.new(a.X+a.W*u,a.Y+a.H*v,0)}
@@ -149,6 +156,7 @@ local function serial(o)
  for _,c in ipairs(o:GetChildren())do out.Children[#out.Children+1]=serial(c)end;return out
 end
 local preview={Desktop=serial(chart.Object)}
+local cleanState=table.clone(state);cleanState.WorldEvent=nil;cleanState.Waypoint=nil;chart:Update(cleanState);preview.Clean=serial(chart.Object);chart:Update(state)
 viewport._fixed=actualBody(390,844);chart:Update(state)
 chk(chart.Control.AbsoluteSize.Y<=28 and chart.Host.AbsoluteSize.Y>=viewport._fixed.H-45,"mobile full map body no sidebar")
 local ca=rect(chart.Canvas);chk(math.abs(ca.W/ca.H-chart.Bounds.W/chart.Bounds.H)<1e-5,"small chart aspect no stretch")
@@ -159,9 +167,19 @@ preview.Mobile=serial(chart.Object)
 chart:SetRect({X=0,Y=0,W=632,H=312});chart:Update(state);chk(chart.LayoutRect.W==632 and chart.Control.AbsoluteSize.Y<=28,"actual short-landscape632×312 integer native offsets")
 chart:SetRect({X=0,Y=0,W=640,H=360});chart:Update(state);chk(chart.Host.AbsoluteSize.Y>300,"640×360 full map area")
 chart:SetRect(actualBody(844,390));chart:Update(state);preview.Landscape=serial(chart.Object)
+chk(chart.TinyChart and not chart.TinyDetail[1].Visible,"844 landscape hides only fine decorative glyphs")
+chart:SetRect(actualBody(720,320));chart:Update(state)
+chk(chart.TinyChart and chart.Host.AbsoluteSize.Y>150 and chart.WaypointMark.Visible and chart.OwnArrow.Visible and chart.Status.Text:find("430 studs") and not chart.Status.Text:find("357"),"720x320 compact chart remains navigable and exact")
+preview.TinyLandscape=serial(chart.Object)
+local minRect=rect(chart.Canvas);local tinyTarget=V3.new(280,-11,100);local tu,tv=M.Project(chart.Bounds,tinyTarget)
+local beforeTiny=count
+clock=clock+2;local tinyTouch={UserInputType=rb.Enum.UserInputType.Touch,Position=V3.new(minRect.X+minRect.W*tu,minRect.Y+minRect.H*tv,0)}
+chart.Hit.InputBegan:Fire(tinyTouch);chart.Hit.Activated:Fire(tinyTouch)
+chk(count==beforeTiny+1 and math.abs(selected.X-280)<.01 and math.abs(selected.Z-100)<.01,"720x320 touch exact inverse projection")
+
 local miniParent=instance("Frame");miniParent._fixed={X=0,Y=0,W=196,H=186}
 local mini=View.new(miniParent,{Mode="Mini",WorldConfig=W,OnExpand=opts.OnExpand});mini:Update(state)
-chk(mini.Compact and #mini.Object:GetDescendants()<initialNodes and mini.Control==nil,"compact chart lower draw instance budget")
+chk(mini.Compact and #mini.Object:GetDescendants()<=310 and #mini.Object:GetDescendants()<initialNodes and mini.Control==nil,"compact chart lower draw instance budget")
 mini.Hit.Activated:Fire(event);chk(expanded==1,"compact expansion not a waypoint")
 preview.Mini=serial(mini.Object)
 state.Now=166;state.WorldSessionId="new";state.Waypoint=nil;state.SurveySites={};chart:Update(state)

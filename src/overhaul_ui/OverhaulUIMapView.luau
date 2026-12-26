@@ -5,10 +5,18 @@ local Rules=require(script.Parent.OverhaulUIMapRules)
 local T=require(script.Parent.OverhaulUITheme)
 local P=T.Colors;local C=Color3.fromRGB
 local View={};View.__index=View
-local zoneArt={SunlitShelf={Fill=C(24,196,190),Rim=C(107,250,221)},Rootmaze={Fill=C(44,172,103),Rim=C(145,240,145)},DeepGrotto={Fill=C(99,81,198),Rim=C(186,165,255)},SaltglassReach={Fill=C(37,123,235),Rim=C(145,211,255)}}
+-- Contour bands distinguish authored scenery density, actual floor depth
+-- tints distinguish habitats. Layer tones intentionally stay subordinate
+-- to bright white/amber navigation markers.
+local zoneArt={
+ SunlitShelf={Fill=C(24,125,132),Bands={C(29,145,149),C(45,170,161),C(80,198,177)},Rim=C(145,240,217)},
+ Rootmaze={Fill=C(22,91,94),Bands={C(31,109,104),C(48,139,120),C(81,170,137)},Rim=C(164,225,157)},
+ DeepGrotto={Fill=C(31,45,83),Bands={C(48,61,111),C(62,76,139),C(83,101,163)},Rim=C(186,190,250)},
+ SaltglassReach={Fill=C(28,92,146),Bands={C(36,119,175),C(53,151,197),C(78,179,215)},Rim=C(168,223,248)}
+}
 local color={
- Background=C(8,22,35),Fresh=C(20,99,119),Salt=C(33,72,149),Grid=C(117,205,216),
- Zone=C(49,146,161),Land=C(230,197,137),LandCore=C(175,196,132),Shore=C(21,80,88),Plot=C(89,130,112),
+ Background=C(7,25,42),Fresh=C(16,79,104),Salt=C(24,70,127),Grid=C(133,207,220),
+ Zone=C(49,146,161),Land=C(212,183,124),LandCore=C(115,170,133),Shore=C(11,62,75),Plot=C(99,138,118),
  Promenade=C(245,223,171),Harbor=C(200,173,120),Pontoon=C(143,169,174),
  Text=C(255,255,255),Mute=C(191,229,232),Pin=C(255,212,76),Own=C(255,230,126),
  EventStorm=C(117,200,255),EventWhirl=C(255,183,70),EventSilt=C(138,241,117),Outline=C(5,14,24)
@@ -145,15 +153,15 @@ function View.new(parent,opts)
 end
 function View:_buildStatic()
  local root=self.Canvas;local z=self.BaseZ+2
- self.RegionGui={};self.EventGui={};self.ZoneLabels={};self.LandmarkLabels={}
+ self.RegionGui={};self.EventGui={};self.ZoneLabels={};self.LandmarkLabels={};self.AccessCaptions={};self.TinyDetail={}
  for _,r in ipairs(self.Geo.Regions)do
   local f=frame(root,r.Id,r.WaterType=="Saltwater"and color.Salt or color.Fresh,z+1,0)
-  place(f,r.X,r.Y,r.W,r.H);f.ClipsDescendants=true;T.edge(f,color.Outline,self.Compact and 1 or 2,.14)
+  place(f,r.X,r.Y,r.W,r.H);f.ClipsDescendants=true
   f.BackgroundColor3=P.White
-  if r.WaterType=="Saltwater"then T.gradient(f,C(56,142,221),C(22,63,131),95)
-  else T.gradient(f,C(39,148,159),C(9,56,85),105)end
+  if r.WaterType=="Saltwater"then T.gradient(f,C(27,94,154),C(16,61,114),90)
+  else T.gradient(f,C(24,106,125),C(9,45,72),90)end
   self.RegionGui[r.Id]={Object=f,Data=r}
-  local ring=frame(f,"EventCoverage",color.EventStorm,z+5,.88);ring.AnchorPoint=Vector2.new(.5,.5);T.round(ring,99)
+  local ring=frame(f,"EventCoverage",color.EventStorm,z+7,.91);ring.AnchorPoint=Vector2.new(.5,.5);T.round(ring,99)
   -- scale corner radius, not fixed 99 px: remains a circle at all chart sizes.
   local corner=ring:FindFirstChildOfClass("UICorner");corner.CornerRadius=UDim.new(.5,0)
   local stroke=T.edge(ring,color.EventStorm,2,.28);ring.Visible=false
@@ -180,46 +188,140 @@ function View:_buildStatic()
    end
   end
  end
+ -- Exact authored stepped floor footprints receive a low-key tint only.
+ -- Organic, layered generalized scenery contours are separate. Their
+ -- shapes follow actual habitat sites, never hidden capture targets.
+ local atlas={}
+ for _,row in ipairs(self.Geo.Atlas or {})do atlas[row.Id]=row end
  for _,zone in ipairs(self.Geo.Zones)do
-  local art=zoneArt[zone.Id]or {Fill=color.Zone,Rim=color.Grid}
-  local f=frame(root,"Habitat_"..zone.Id,P.White,z+3,self.Compact and .46 or .49)
-  place(f,zone.X,zone.Y,zone.W,zone.H)
-  local soft=T.round(f,1);soft.CornerRadius=UDim.new(.30,0)
-  T.gradient(f,art.Rim,art.Fill,125)
-  T.edge(f,art.Rim,self.Compact and 1 or 2,.60)
-  if not self.Compact then
-   -- Decorative contour strokes follow the known habitat footprint; they
-   -- do not claim extra terrain elevations or hide exact clickable water.
-   for k=1,2 do
-    local contour=frame(f,"FootprintContour",art.Rim,z+4,1)
-    contour.AnchorPoint=Vector2.new(.5,.5);contour.Position=UDim2.fromScale(.5,.54);contour.Size=UDim2.fromScale(1-k*.17,1-k*.20)
-    local corner=T.round(contour,1);corner.CornerRadius=UDim.new(.32,0);T.edge(contour,art.Rim,1,.71+k*.08)
+  local art=zoneArt[zone.Id]or {Fill=color.Zone,Bands={color.Zone},Rim=color.Grid}
+  local data=atlas[zone.Id]
+  if data then
+   -- Layered round footprints centered on actual scenery locations:
+   -- smooth top-down relief rather than blocky rectangular region fills.
+   for _,site in ipairs(data.Sites)do
+    local u,v=Rules.Project(self.Bounds,site.Position)
+    local baseRadius=site.Radius+8
+    local wide=if site.Kind=="Arch"or site.Kind=="Log" then 1.25 else 1
+    local aspect=if site.Kind=="Arch"or site.Kind=="Log"or site.Kind=="Root" then .65 else .88
+    local shade=frame(root,"ReliefFootprint_"..site.Id,art.Bands[1],z+4,.04)
+    shade.AnchorPoint=Vector2.new(.5,.5);shade.Position=UDim2.fromScale(u,v)
+    shade.Size=UDim2.fromScale(baseRadius*2*wide/self.Bounds.W,baseRadius*2*aspect/self.Bounds.H);shade.Rotation=-site.Yaw
+    local corner=T.round(shade,1);corner.CornerRadius=UDim.new(.5,0)
+    if not self.Compact then
+     local relief=frame(shade,"ReliefHighlight",art.Bands[2],z+5,.20);place(relief,.12,.12,.76,.76)
+     local rc=T.round(relief,1);rc.CornerRadius=UDim.new(.5,0)
+
+    end
+   end
+   for layer,row in ipairs(data.Layers)do
+    for i,line in ipairs(row.Lines or {})do
+     local f=frame(root,"TerrainContour_"..zone.Id.."_"..layer.."_"..i,art.Rim,z+5,.44)
+     pathLine(self,f,line.A,line.B,1)
+    end
+   end
+   -- Real terrain-site symbols, generalized to small marks at recorded
+   -- centers. Visual orientation is illustrative, not collision extent.
+   if not self.Compact then
+    for _,site in ipairs(data.Sites)do
+     local u,v=Rules.Project(self.Bounds,site.Position)
+     local size=math.clamp(math.floor(site.Radius*.30+.5),3,8)
+     local symbol=frame(root,"TerrainGlyph_"..site.Id,art.Rim,z+6,1);self.TinyDetail[#self.TinyDetail+1]=symbol
+     symbol.AnchorPoint=Vector2.new(.5,.5);symbol.Position=UDim2.fromScale(u,v);symbol.Size=UDim2.fromOffset(size*2,size*2)
+     symbol.Rotation=site.Yaw
+     local fill=frame(symbol,"Relief",art.Rim,z+6,.28)
+     if site.Kind=="Rock"or site.Kind=="Glow"then
+      place(fill,.12,.25,.76,.5);fill.Rotation=25;
+     elseif site.Kind=="Log"or site.Kind=="Arch"then
+      place(fill,.05,.36,.9,.23);
+     else
+      -- Forked frond silhouette from the real terrain category.
+      place(fill,.14,.13,.18,.71);fill.Rotation=-26
+      local d=frame(symbol,"Frond",art.Rim,z+6,.27);place(d,.53,.13,.18,.71);d.Rotation=26
+     end
+    end
    end
   end
   if not self.Compact then
-   local name=label(f,"ZoneName",string.upper(zone.Name),11,color.Text,z+4,true)
-   name.Size=UDim2.new(1,10,0,15);name.Position=UDim2.fromOffset(-5,3);name.TextScaled=true
-   T.make("UITextSizeConstraint",name,{MinTextSize=8,MaxTextSize=12})
-   self.ZoneLabels[zone.Id]={Label=name,Full=if zone.Id=="SaltglassReach"then"SALTGLASS"else string.upper(zone.Name),Short=({SunlitShelf="SHELF",Rootmaze="ROOT",DeepGrotto="GROTTO",SaltglassReach="SALTGLASS"})[zone.Id]or zone.Name}
+   -- Names sit above the scenery, not inside a box. Use real floor
+   -- depth, short fallback on a narrow phone, and no pseudo soundings.
+   local name=label(root,"ZoneName_"..zone.Id,string.upper(zone.Name),11,color.Text,z+7,true)
+   name.AnchorPoint=Vector2.new(.5,.5);name.Size=UDim2.new(math.min(zone.W+0.025,.30),0,0,16)
+   name.Position=UDim2.fromScale(zone.X+zone.W*.5,zone.Y+.014)
+   name.TextScaled=true;T.make("UITextSizeConstraint",name,{MinTextSize=8,MaxTextSize=13})
+   local depth=label(root,"FloorDepth_"..zone.Id,tostring(-zone.FloorY).." studs",9,art.Rim,z+7,true)
+   depth.AnchorPoint=Vector2.new(.5,.5);depth.Size=UDim2.fromOffset(85,12);depth.Position=if zone.Id=="SaltglassReach" then UDim2.fromScale(zone.X+zone.W*.74,zone.Y+zone.H*.24) else UDim2.new(zone.X+zone.W*.5,0,zone.Y+.014,14)
+   self.ZoneLabels[zone.Id]={Label=name,Depth=depth,Data=zone,Full=if zone.Id=="SaltglassReach"then"SALTGLASS REACH"else string.upper(zone.Name),Short=({SunlitShelf="SHELF",Rootmaze="ROOTMAZE",DeepGrotto="GROTTO",SaltglassReach="SALTGLASS"})[zone.Id]or zone.Name}
+  end
+ end
+ -- Salinity division is a real blocked wall except the authored opening.
+ -- Restrained dashed edges distinguish it from the incidental terrain art.
+ local gate=self.Geo.Gate
+ if gate and finite(gate.MinX)and finite(gate.MaxX)then
+  for _,span in ipairs({{self.Bounds.MinX,gate.MinX},{gate.MaxX,self.Bounds.MaxX}})do
+   local length=span[2]-span[1];local count=math.max(1,math.ceil(length/(self.Compact and 45 or 24)))
+   for i=0,count-1 do
+    local a=Vector3.new(span[1]+length*i/count,0,gate.BoundaryZ)
+    local b=Vector3.new(span[1]+length*(i+.72)/count,0,gate.BoundaryZ)
+    local f=frame(root,"SalinityBoundaryWall",C(150,191,208),z+6,.33);pathLine(self,f,a,b,self.Compact and 1 or 2)
+   end
+  end
+ end
+ if not self.Compact then
+  for _,region in ipairs(self.Geo.Regions)do
+   local f=label(root,"Access_"..region.Id,"",11,P.Gold,z+8,true)
+   local u=region.X+region.W*.50;local v=region.Y+(region.WaterType=="Saltwater"and region.H*.18 or region.H*.90)
+   f.AnchorPoint=Vector2.new(.5,.5);f.Position=UDim2.fromScale(u,v);f.Size=UDim2.new(math.min(region.W*.90,.50),0,0,16);f.Visible=false
+   f.TextScaled=true;T.make("UITextSizeConstraint",f,{MinTextSize=8,MaxTextSize=11});self.AccessCaptions[region.Id]={Label=f,Region=region}
+  end
+ end
+ -- The real superellipse shoreline is surrounded by clearly decorative
+ -- drafting offsets. These are coast-relative chart ornament (not extra
+ -- land or fabricated measured depth contours); native land validation
+ -- remains identical. Render only in real charted water.
+ for _,factor in ipairs(self.Compact and {1.07}or{1.075,1.17})do
+  local shore=Rules.Shore(self.Config,self.Compact and 16 or 32,factor)
+  for i,a in ipairs(shore)do
+   local b=shore[i%#shore+1]
+   if self.Config.RegionAt(a)and self.Config.RegionAt(b)then
+    local edge=frame(root,"CoastalDraftingContour",C(102,198,186),z+3,factor>1.1 and .74 or .42);pathLine(self,edge,a,b,1)
+   end
+  end
+ end
+ -- Low-frequency cartographic water hachures, not extra landmarks.
+ -- Draw a small number only in actual open water, outside island.
+ if not self.Compact then
+  for row=0,3 do
+   for col=0,6 do
+    local x=-117+col*106+(row%2)*45;local zz=-68+row*126
+    local p=Vector3.new(x,0,zz)
+    local noHabitat=true
+    for _,q in ipairs(self.Geo.Zones)do local u,v=Rules.Project(self.Bounds,p);if u>=q.X-.02 and u<=q.X+q.W+.02 and v>=q.Y-.02 and v<=q.Y+q.H+.02 then noHabitat=false;break end end
+    if noHabitat and self.Config.RegionAt(p)and not Rules.IsLand(self.Config,p)then
+     local u,v=Rules.Project(self.Bounds,p)
+     local f=frame(root,"WaterHachure",C(110,191,204),z+3,.69);self.TinyDetail[#self.TinyDetail+1]=f;f.AnchorPoint=Vector2.new(.5,.5);f.Position=UDim2.fromScale(u,v);f.Size=UDim2.fromOffset(12,1);f.Rotation=-16
+     local g=frame(root,"WaterHachure",C(110,191,204),z+3,.83);self.TinyDetail[#self.TinyDetail+1]=g;g.AnchorPoint=Vector2.new(.5,.5);g.Position=UDim2.new(u,4,v,5);g.Size=UDim2.fromOffset(8,1);g.Rotation=-16
+    end
+   end
   end
  end
  -- Build the actual original irregular island with narrow horizontal bands,
  -- preserving coastline. Filled bands overlap by 1 px only to seal raster seams.
  for i,b in ipairs(self.Geo.Land)do
-  local p=frame(root,"IslandBand_"..i,color.Land,z+4,0)
+  local p=frame(root,"IslandBand_"..i,color.Land,z+7,0)
   p.Position=UDim2.fromScale(b.X,b.Y);p.Size=UDim2.new(b.W,0,b.H,1)
  end
  for i,b in ipairs(self.Geo.LandCore or {})do
-  local p=frame(root,"IslandTopBand_"..i,color.LandCore,z+5,0)
+  local p=frame(root,"IslandTopBand_"..i,color.LandCore,z+7,0)
   p.Position=UDim2.fromScale(b.X,b.Y);p.Size=UDim2.new(b.W,0,b.H,1)
  end
  for i,a in ipairs(self.Geo.Shore)do
-  local b=self.Geo.Shore[i%#self.Geo.Shore+1];local f=frame(root,"ShoreEdge_"..i,color.Shore,z+6,.08);pathLine(self,f,a,b,self.Compact and 1 or 2)
+  local b=self.Geo.Shore[i%#self.Geo.Shore+1];local f=frame(root,"ShoreEdge_"..i,color.Shore,z+8,.08);pathLine(self,f,a,b,self.Compact and 1 or 2)
  end
  for _,structure in ipairs(self.Geo.Infrastructure or {})do
   local isProm=structure.Id=="Promenade"
   local clr=if isProm then color.Promenade elseif structure.Id:find("Pontoon",1,true)then color.Pontoon else color.Harbor
-  local f=frame(root,"Actual_"..structure.Id,clr,z+6,0);place(f,structure.X,structure.Y,structure.W,structure.H)
+  local f=frame(root,"Actual_"..structure.Id,clr,z+8,0);place(f,structure.X,structure.Y,structure.W,structure.H)
   if not self.Compact then T.round(f,2);T.edge(f,color.Shore,1,.25)end
  end
  self.PlotMarks={}
@@ -227,25 +329,48 @@ function View:_buildStatic()
   local psize=self.Config.PlotSize
   for _,p in ipairs(self.Geo.Plots)do
    local u,v=Rules.Project(self.Bounds,p.Position)
-   local f=frame(root,"Plot_"..p.Id,color.Plot,z+6,.45);f.AnchorPoint=Vector2.new(.5,.5);f.Position=UDim2.fromScale(u,v)
+   local f=frame(root,"Plot_"..p.Id,color.Plot,z+8,.45);f.AnchorPoint=Vector2.new(.5,.5);f.Position=UDim2.fromScale(u,v)
    f.Size=UDim2.fromScale(psize.X/self.Bounds.W,psize.Z/self.Bounds.H);T.round(f,2)
    self.PlotMarks[p.Id]={Part=f,Stroke=T.edge(f,color.Outline,1,.30)}
+  end
+ end
+ -- Exact permanent StarterHall footprints. Roof/ridge symbols indicate
+ -- buildings, not guessed owner-specific purchases or future expansion.
+ for _,building in ipairs(self.Geo.Buildings or {})do
+  local u,v=Rules.Project(self.Bounds,building.Position)
+  local roof=frame(root,"StarterHall_"..building.Id,C(224,229,193),z+9,.03)
+  roof.AnchorPoint=Vector2.new(.5,.5);roof.Position=UDim2.fromScale(u,v);roof.Size=UDim2.fromScale(building.Size.X/self.Bounds.W,building.Size.Z/self.Bounds.H);roof.Rotation=building.Yaw
+  T.edge(roof,C(45,93,92),1,.1)
+  if not self.Compact then
+   local slope=frame(roof,"RoofSlope",C(115,160,150),z+9,0);place(slope,.06,.07,.88,.42)
+   local ridge=frame(roof,"Ridge",C(44,95,95),z+10,.1);place(ridge,.06,.47,.88,.06)
+  end
+ end
+ if not self.Compact then
+  for _,service in ipairs(self.Geo.Services or {})do
+   local f=marker(root,"Service_"..service.Id,service.Id=="Research"and P.Cyan or color.Pin,11,z+10,"Cross")
+   local u,v=Rules.Project(self.Bounds,service.Position);setPosition(f,u,v)
   end
  end
  for _,m in ipairs(self.Geo.Landmarks)do
   local clr=if m.Kind=="Gate"then color.Pin elseif m.Kind=="Home"then color.Outline elseif m.Kind=="Dock"then P.Mint else P.Cyan
   local symbol=if self.Compact then (if m.Kind=="Gate"then"Diamond"elseif m.Kind=="Home"then"Home"else"Dot")elseif m.Kind=="Gate"then "Gate"elseif m.Kind=="Home"then"Home"elseif m.Kind=="Dock"then"Dock"else"Arch"
-  local n=marker(root,"Mark_"..m.Id,clr,self.Compact and 13 or 20,z+8,symbol)
+  local n=marker(root,"Mark_"..m.Id,clr,self.Compact and 13 or 20,z+10,symbol)
   local u,v=Rules.Project(self.Bounds,m.Position);setPosition(n,u,v)
   if not self.Compact then
    -- Public labels are deliberately sparse; home/dock share one geographical
    -- cluster so the home label is enough, gate remains explicit.
    if m.Id~="Harbor"then
-    local l=mapText(n,m.Name,m.Kind=="Home"and color.Background or color.Text,10,z+8,-2,1,110)
-    if m.Kind=="Home"then l.TextStrokeTransparency=1 end
+    local l=mapText(n,m.Name,color.Text,10,z+11,-2,1,110)
+    if m.Kind=="Home"then l.TextStrokeTransparency=.15 end
     self.LandmarkLabels[m.Id]={Text=l,Full=m.Name,Marker=n,Kind=m.Kind}
    end
   end
+ end
+ if not self.Compact then
+  local basin=label(root,"BasinTitle","S T O R M G L A S S   B A S I N",12,C(144,212,216),z+4,true)
+  basin.AnchorPoint=Vector2.new(.5,.5);basin.Position=UDim2.fromScale(.54,.79);basin.Size=UDim2.new(.60,0,0,20);basin.TextStrokeTransparency=.72;basin.TextScaled=true
+  T.make("UITextSizeConstraint",basin,{MinTextSize=8,MaxTextSize=13});self.BasinTitle=basin
  end
  local gate=self.Geo.Gate
  if gate and finite(gate.MinX)and finite(gate.MaxX)then
@@ -261,10 +386,11 @@ function View:_buildStatic()
   local scale=frame(root,"HundredStudScale",color.Mute,z+9,0);scale.AnchorPoint=Vector2.new(1,1);scale.Position=UDim2.new(1,-9,1,-11);scale.Size=UDim2.new(100/self.Bounds.W,0,0,2)
   for _,u in ipairs({0,.5,1})do local tick=frame(scale,"ScaleTick",color.Mute,z+9,0);tick.AnchorPoint=Vector2.new(.5,1);tick.Position=UDim2.fromScale(u,1);tick.Size=UDim2.fromOffset(1,5)end
   local t=label(root,"ScaleLabel","100 studs",11,color.Text,z+9,false);t.AnchorPoint=Vector2.new(1,1);t.Position=UDim2.new(1,-9,1,-14);t.Size=UDim2.fromOffset(72,14);t.TextXAlignment=Enum.TextXAlignment.Right
-  local legend=label(root,"MapCaption","STORMGLASS BASIN  /  SALTGLASS REACH",10,color.Mute,z+9,true)
+  local legend=label(root,"MapCaption","RELIEF SYMBOLS  /  DEPTHS IN STUDS",10,color.Mute,z+9,true)
   legend.AnchorPoint=Vector2.new(0,1);legend.Position=UDim2.new(0,9,1,-7);legend.Size=UDim2.new(.65,0,0,13);legend.TextXAlignment=Enum.TextXAlignment.Left;self.MapCaption=legend
   self.EventBadge=frame(root,"LiveEventBadge",color.Background,z+10,.12);self.EventBadge.Position=UDim2.fromOffset(7,55);self.EventBadge.Size=UDim2.fromOffset(112,28);T.round(self.EventBadge,5);T.edge(self.EventBadge,color.Grid,1,.5);self.EventBadge.Visible=false
-  self.EventBadgeText=label(self.EventBadge,"CurrentEvent","",9,color.Text,z+11,true);self.EventBadgeText.Size=UDim2.new(1,-6,1,-4);self.EventBadgeText.Position=UDim2.fromOffset(3,2);self.EventBadgeText.TextWrapped=true
+  self.EventBadgeText=label(self.EventBadge,"CurrentEvent","",9,color.Text,z+11,true);self.EventBadgeText.Size=UDim2.new(1,-6,1,-4);self.EventBadgeText.Position=UDim2.fromOffset(3,2);self.EventBadgeText.TextWrapped=true;self.EventBadgeText.TextScaled=true
+  T.make("UITextSizeConstraint",self.EventBadgeText,{MinTextSize=7,MaxTextSize=10})
  end
 end
 function View:_buildDynamic()
@@ -280,11 +406,11 @@ function View:_buildDynamic()
  end
  self.Paths={};self.PathBack={}
  for i=1,3 do
-  local back=frame(root,"RouteOutline_"..i,color.Outline,z+7,0);back.Visible=false;self.PathBack[i]=back
-  local f=frame(root,"RouteLeg_"..i,color.Pin,z+8,0);f.Visible=false;self.Paths[i]=f
+  local back=frame(root,"RouteOutline_"..i,color.Outline,z+12,0);back.Visible=false;self.PathBack[i]=back
+  local f=frame(root,"RouteLeg_"..i,color.Pin,z+13,0);f.Visible=false;self.Paths[i]=f
  end
- self.WaypointMark=marker(root,"Waypoint",color.Pin,self.Compact and 18 or 25,z+11,"Pin");self.WaypointMark.Visible=false
- self.OwnArrow,self.ArrowDirection=ownArrow(root,self.Compact and 19 or 28,z+12);self.OwnArrow.Visible=false
+ self.WaypointMark=marker(root,"Waypoint",color.Pin,self.Compact and 18 or 25,z+14,"Pin");self.WaypointMark.Visible=false
+ self.OwnArrow,self.ArrowDirection=ownArrow(root,self.Compact and 19 or 28,z+15);self.OwnArrow.Visible=false
  if not self.Compact then
   self.CursorMark=frame(root,"GamepadCursor",P.Cyan,z+13,1);self.CursorMark.AnchorPoint=Vector2.new(.5,.5);self.CursorMark.Size=UDim2.fromOffset(24,24);T.edge(self.CursorMark,P.Cyan,1.5,.15);T.round(self.CursorMark,99);self.CursorMark.Visible=false
   local h=frame(self.CursorMark,"Horizontal",P.Cyan,z+14,0);h.Position=UDim2.fromScale(.31,.47);h.Size=UDim2.fromScale(.38,.06)
@@ -297,10 +423,11 @@ function View:_buildControls()
  T.round(self.Control,8);T.edge(self.Control,color.Outline,2,.05)
  self.Status=label(self.Control,"Status","Click water  •  Double-click pin to clear",12,color.Text,z+1,true)
  self.Status.Size=UDim2.new(1,-14,1,0);self.Status.Position=UDim2.fromOffset(7,0);self.Status.TextWrapped=false
- self.Status.TextTruncate=Enum.TextTruncate.AtEnd;self.Status.TextXAlignment=Enum.TextXAlignment.Center
+ self.Status.TextTruncate=Enum.TextTruncate.AtEnd;self.Status.TextXAlignment=Enum.TextXAlignment.Center;self.Status.TextScaled=true
+ T.make("UITextSizeConstraint",self.Status,{MinTextSize=9,MaxTextSize=13})
 end
 function View:_buildInput()
- local z=self.BaseZ+18
+ local z=self.BaseZ+23
  self.Hit=T.make("TextButton",self.Canvas,{Name=self.Compact and "ExpandMap"or "WaypointCanvas",Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(1,1),BackgroundTransparency=1,BorderSizePixel=0,Text="",AutoButtonColor=false,ZIndex=z,Selectable=true,Active=true})
  if self.Compact then
   connect(self,self.Hit.Activated,function() if self.Visible and type(self.Opts.OnExpand)=="function"then self.Opts.OnExpand()end end)
@@ -338,22 +465,38 @@ function View:_layout(force)
  local fit=Rules.Fit(self.Bounds,math.max(1,w-10),math.max(1,h-strip-15))
  local chartW=fit and fit.W or w-10
  self.NarrowMap=chartW<430;self.TinyChart=chartW<280
- if self.Compass then self.Compass.Size=UDim2.fromOffset(self.TinyChart and 32 or 46,self.TinyChart and 32 or 46)end
+ if self.Compass then self.Compass.Size=UDim2.fromOffset(self.TinyChart and 27 or 46,self.TinyChart and 27 or 46)end
  if self.EventBadge then
-  self.EventBadge.Position=UDim2.fromOffset(7,self.TinyChart and 41 or 55)
-  self.EventBadge.Size=UDim2.fromOffset(self.TinyChart and 84 or 112,self.TinyChart and 22 or 28)
-  self.EventBadgeText.TextSize=self.TinyChart and 8 or 9
+  self.EventBadge.Position=UDim2.fromOffset(7,self.TinyChart and 35 or 55)
+  self.EventBadge.Size=UDim2.fromOffset(self.TinyChart and 74 or 112,self.TinyChart and 15 or 28)
+  self.EventBadgeText.TextSize=self.TinyChart and 8 or 9;self.EventBadgeText.TextWrapped=not self.TinyChart
  end
  for id,row in pairs(self.ZoneLabels)do
-  row.Label.Text=self.NarrowMap and row.Short or row.Full
-  row.Label.Position=UDim2.fromOffset(-5,(not self.NarrowMap and id=="SaltglassReach")and -11 or 3)
+  row.Label.Text=if self.TinyChart and id=="Rootmaze"then "ROOT"else self.NarrowMap and row.Short or row.Full
+  -- TextScaled must fit the actual short landscape width at its minimum
+  -- readable size. Labels may generalize/shift slightly; markers stay exact.
+  local minWidth=if self.TinyChart then ({SunlitShelf=39,Rootmaze=34,DeepGrotto=43,SaltglassReach=55})[id]or 40
+   elseif self.NarrowMap then ({SunlitShelf=42,Rootmaze=56,DeepGrotto=43,SaltglassReach=58})[id]or 50 else 62
+  local width=math.floor(math.max(minWidth,math.min(row.Data.W+.025,.30)*chartW)+.5)
+  local half=(width*.5+2)/chartW
+  row.Label.Size=UDim2.fromOffset(width,16)
+  row.Label.Position=UDim2.fromScale(math.clamp(row.Data.X+row.Data.W*.5,half,math.max(half,1-half)),row.Data.Y+.014)
+  if row.Depth then row.Depth.Visible=not self.NarrowMap end
  end
+ if self.OwnArrow then self.OwnArrow.Size=UDim2.fromOffset(self.TinyChart and 20 or 28,self.TinyChart and 20 or 28)end
+ if self.WaypointMark then self.WaypointMark.Size=UDim2.fromOffset(self.TinyChart and 18 or 25,self.TinyChart and 18 or 25)end
+ if self.CursorMark then self.CursorMark.Size=UDim2.fromOffset(self.TinyChart and 19 or 24,self.TinyChart and 19 or 24)end
+ for _,m in pairs(self.SurveyGui or {})do m.Object.Size=UDim2.fromOffset(self.TinyChart and 11 or 17,self.TinyChart and 11 or 17)end
  for id,row in pairs(self.LandmarkLabels)do
   row.Marker.Visible=not self.NarrowMap or row.Kind~="Landmark"
+  row.Marker.Size=UDim2.fromOffset(self.TinyChart and 14 or 20,self.TinyChart and 14 or 20)
   row.Text.Visible=not self.NarrowMap or id=="Home"or id=="Gate"
-  row.Text.Text=if self.NarrowMap and id=="Home"then "STORMGLASS"elseif self.NarrowMap and id=="Gate"then "GATE"else row.Full
+  row.Text.Text=if self.TinyChart and id=="Home"then "ISLAND" elseif self.NarrowMap and id=="Home"then "STORMGLASS"elseif self.NarrowMap and id=="Gate"then "GATE"else row.Full
+  row.Text.Size=UDim2.fromOffset(self.TinyChart and id=="Home"and 52 or 110,14)
  end
  if self.MapCaption then self.MapCaption.Visible=not self.NarrowMap end
+ if self.BasinTitle then self.BasinTitle.Visible=not self.TinyChart end
+ for _,detail in ipairs(self.TinyDetail or {})do detail.Visible=not self.TinyChart end
  if self.GateCaption then self.GateCaption.Visible=not self.NarrowMap end
 end
 function View:SetRect(rect)
@@ -481,11 +624,23 @@ function View:Update(state)
  end
  if not self.Bounds or not self.Visible then return end
  self:_layout(false)
+ for _,row in pairs(self.AccessCaptions or {})do
+  local allowed=Rules.RegionAccess(self.Config,state,row.Region)
+  row.Label.Visible=allowed==false
+  row.Label.Text=if row.Region.WaterType=="Saltwater" then "SALT CERT REQUIRED" else "FRESH CERT REQUIRED"
+ end
+ local deep=self.ZoneLabels and self.ZoneLabels.DeepGrotto
+ if deep and deep.Depth and finite(deep.Data.DeepPressureBelowY) then
+  local frame=state.Frame
+  local full=if type(frame)=="table"then frame.DeepPressure==true else type(state.FrameId)=="string"and state.FrameId:match("^KRAKEN")~=nil
+  deep.Depth.Text=if full or not state.FrameId then tostring(-deep.Data.FloorY).." studs" else "DEEP CERT BELOW "..tostring(-deep.Data.DeepPressureBelowY)
+  deep.Depth.Size=UDim2.fromOffset(full and 85 or 104,12)
+ end
  local actor=state.Position;local au,av=Rules.Project(self.Bounds,actor)
  local heading=finite(state.Heading)and state.Heading%360 or Rules.Heading(state.LookVector or state.Forward)
  if setPosition(self.OwnArrow,au,av)then self.ArrowDirection.Visible=heading~=nil;if heading then self.ArrowDirection.Rotation=heading end end
  for id,mark in pairs(self.PlotMarks)do
-  local own=state.OwnPlotId==id;mark.Part.BackgroundTransparency=own and .38 or .75;mark.Stroke.Color=own and color.Pin or color.Outline;mark.Stroke.Transparency=own and .02 or .36
+  local own=state.OwnPlotId==id;mark.Part.BackgroundTransparency=own and .67 or .90;mark.Stroke.Color=own and color.Pin or color.Outline;mark.Stroke.Transparency=own and .02 or .36
  end
  for _,mark in pairs(self.SurveyGui)do mark.Object.Visible=false end
  for _,site in ipairs(Rules.Surveys(self.Config,state.SurveySites))do
@@ -497,7 +652,7 @@ function View:Update(state)
  if self.EventBadge then
   self.EventBadge.Visible=current~=nil
   if current then local names=if self.TinyChart then {Stormfront="STORM",Whirlpool="WHIRL",SiltBloom="SILT"}else {Stormfront="STORMFRONT",Whirlpool="WHIRLPOOL",SiltBloom="SILT BLOOM"}
-   self.EventBadgeText.Text=names[current.Kind].."  /  "..string.upper(current.Phase)end
+   self.EventBadgeText.Text=names[current.Kind]..(self.TinyChart and " "or "  /  ")..(self.TinyChart and current.Phase=="Warning"and "WARN"or string.upper(current.Phase))end
  end
  if current then
   local r=self.Config.RegionAt(current.Center);local entry=r and self.RegionGui[r.Id];local e=r and self.EventGui[r.Id]
@@ -528,15 +683,19 @@ function View:Update(state)
  end
  if self.Status then
   if self.Feedback then self.Status.Text=self.Feedback
-  elseif wp and pending then self.Status.Text="Waypoint marked  •  Ready for next launch"
-  elseif wp and suspended then self.Status.Text="Waypoint marked  •  Tutorial guidance active"
+  elseif wp and pending then self.Status.Text=if self.TinyChart then "Ready for next launch" else "Waypoint marked  •  Ready for next launch"
+  elseif wp and suspended then self.Status.Text=if self.TinyChart then "Tutorial guidance active" else "Waypoint marked  •  Tutorial guidance active"
   elseif wp and pos(actor)then
    local distance=type(waypointData)=="table"and waypointData.RouteDistance or Rules.Distance(actor,wp)
    local bearing=type(waypointData)=="table"and waypointData.Bearing or Rules.Bearing(actor,wp)
    local gate=type(waypointData)=="table"and waypointData.ViaGate==true
-   self.Status.Text=string.format("%s  •  %s  •  %s",finite(distance)and string.format("%.0f studs",distance)or "—",finite(bearing)and string.format("%03d°",math.floor(bearing+.5)%360)or "—",gate and "Via gate"or "Waypoint")
+   local dist=finite(distance)and string.format("%.0f studs",distance)or "—"
+   if self.TinyChart then self.Status.Text=dist.."  •  "..(gate and "Via gate"or "Waypoint")
+   else self.Status.Text=string.format("%s  •  %s  •  %s",dist,finite(bearing)and string.format("%03d°",math.floor(bearing+.5)%360)or "—",gate and "Via gate"or "Waypoint")end
   else
-   self.Status.Text=if self.Opts.Input=="Gamepad"then "A: Mark water  •  X: Clear"elseif self.Opts.Input=="Touch"then "Tap water  •  Double-tap pin to clear"else "Click water  •  Double-click pin to clear"
+   self.Status.Text=if self.Opts.Input=="Gamepad"then "A: Mark water  •  X: Clear"
+    elseif self.TinyChart then (if self.Opts.Input=="Touch"then "Tap · Double-tap to clear" else "Mark · Double-click clear")
+    elseif self.Opts.Input=="Touch"then "Tap water  •  Double-tap pin to clear"else "Click water  •  Double-click pin to clear"
   end
  end
  if self.CursorMark and self.CursorMark.Visible and self.Cursor then self:_drawCursor()end

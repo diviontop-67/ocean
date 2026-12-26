@@ -318,6 +318,22 @@ local actions={
 	getFrameTemplate=function(id)local folder=Templates and Templates:FindFirstChild("Submarines");return folder and folder:FindFirstChild(id)end,
 	attachHangarPreview=function(frameClone,frameId,ownerGear,slot)local folder=Templates and Templates:FindFirstChild("Modules");return HangarPreview.Attach(frameClone,frameId,ownerGear,function(id)return folder and folder:FindFirstChild(id)end,slot)end,
 	getCreatureTemplate=function(id)local creature=CreatureCatalog.Get(id);local folder=Templates and Templates:FindFirstChild("Creatures");return folder and creature and folder:FindFirstChild(creature.Model or "")end,
+	-- Optional imported collection card pictures. The exact canonical species,
+	-- unique holder and explicit private import verification all have to match.
+	-- No asset ID is manufactured and missing art remains a visible fallback.
+	getCreatureImage=function(id)
+		if not CreatureCatalog.Get(id)then return nil end
+		local folder=Templates and Templates:FindFirstChild("CollectionPreviews")
+		if not folder or not folder:IsA("Folder")then return nil end
+		local holder=nil
+		for _,child in ipairs(folder:GetChildren())do
+			if child.Name==id then if holder then return nil end;holder=child end
+		end
+		if not holder or holder:GetAttribute("TT_VerifiedCollectionPreview")~=true then return nil end
+		local image=if holder:IsA("ImageLabel")or holder:IsA("ImageButton")then holder.Image elseif holder:IsA("Decal")then holder.Texture else nil
+		if type(image)~="string"or #image>36 or not string.match(image,"^rbxassetid://[1-9]%d*$")then return nil end
+		return holder
+	end,
 }
 flight=Controller.new({Player=player,World=Workspace,Remotes=R,Settings=settings,
 	CaptureAction=captureAction,AimDelta=aim,ReleaseAction=function()if ui then ui:_releaseAll()end end,PrimaryAction=function()if ui then return ui:contextAction()end;return false end,

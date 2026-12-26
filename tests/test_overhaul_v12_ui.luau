@@ -36,6 +36,9 @@ for _,size in ipairs({{844,390},{720,320},{640,360},{932,430}})do
  for _,key in ipairs({'Rail','Preview','Detail'})do check(L.inside(l[key],b),'compact landscape '..key..' inside panel')end
  check(not L.overlap(l.Rail,l.Preview) and not L.overlap(l.Rail,l.Detail) and not L.overlap(l.Preview,l.Detail),'compact landscape lanes separate')
  check(l.Rail.H>=192 and l.Rail.W>=44 and l.Preview.W>0,'four actual 44px tab slots fit landscape')
+ check(l.ShowroomAction and l.ShowroomAction.H==44 and L.inside(l.ShowroomAction,l.Preview),'one fixed hero action in mobile');local core=l.MobileCore;local panel={X=0,Y=0,W=l.Detail.W,H=l.Detail.H};local rows={core.Role,core.State,core.Cargo,core.Ability}
+ for _,name in ipairs({'HEALTH','SHIELD','SPEED','DEPTH'})do local r=core.Stats[name];check(r.H>=24,'full-width core stat readable row');table.insert(rows,r)end
+ for i,a in ipairs(rows)do check(L.inside(a,panel),'mobile essential info inside non-scrolling panel');for j=i+1,#rows do check(not L.overlap(a,rows[j]),'no core stat/metadata overlap')end end
 end
 local portrait=L.modal(390,844,{},'Hangar',{Touch=true});check(not portrait.Wide and not portrait.CompactLandscape,'temporary portrait still safe compact fallback')
 print('layout bounds',n)

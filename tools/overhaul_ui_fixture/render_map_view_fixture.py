@@ -115,7 +115,7 @@ def main():
     width=max(980,desktop.width+mobile.width+84)
     top=107
     bottom=top+max(desktop.height,mobile.height)+42
-    height=bottom+max(landscape.height,mini.height)+68
+    tiny=imgs.get('TinyLandscape');height=bottom+max(landscape.height,mini.height,tiny.height if tiny else 0)+68
     sheet=Image.new('RGB',(width,height),(10,23,34));d=ImageDraw.Draw(sheet)
     title=ImageFont.truetype(BOLD,26);sub=ImageFont.truetype(FONT,15)
     d.text((18,15),'TEMPEST TIDE  /  NAVIGATION CHART',font=title,fill=(222,245,239))
@@ -123,8 +123,11 @@ def main():
     d.text((20,83),'FULL CHART  /  DESKTOP',font=sub,fill=(222,245,239));sheet.paste(desktop,(18,top))
     mobile_x=desktop.width+48
     d.text((mobile_x,83),'FULL CHART  /  MOBILE',font=sub,fill=(222,245,239));sheet.paste(mobile,(mobile_x,top))
-    d.text((18,bottom-25),'LANDSCAPE / ACTUAL SAFE CHART BODY',font=sub,fill=(222,245,239));sheet.paste(landscape,(18,bottom))
-    mini_x=max(landscape.width+56,desktop.width+48)
+    d.text((18,bottom-25),'844 × 390 / LANDSCAPE',font=sub,fill=(222,245,239));sheet.paste(landscape,(18,bottom))
+    tiny_x=landscape.width+46
+    if tiny:
+        d.text((tiny_x,bottom-25),'720 × 320 / COMPACT',font=sub,fill=(222,245,239));sheet.paste(tiny,(tiny_x,bottom))
+    mini_x=max((tiny_x+tiny.width+36)if tiny else (landscape.width+56),desktop.width+48)
     d.text((mini_x,bottom-25),'OPTIONAL MINI CHART',font=sub,fill=(222,245,239));sheet.paste(mini,(mini_x,bottom))
     d.text((18,height-39),'Hidden by default. Click/tap open water to mark; double-click/tap near the yellow pin to clear.',font=sub,fill=(176,212,210))
     sheet.save(a.out/'Navigation_Chart_Actual_Source_Contact.png')

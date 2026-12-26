@@ -123,8 +123,18 @@ function L.tutorialPointer(layout,target,visible,targetRect)
  end
  return nil
 end
+-- Fixed mobile overview: four full-width instrument rows and two short
+-- metadata lines. The purchase/detail action is in the central hero lane,
+-- not competing with these permanently visible stats.
+function L.mobileShowroomCore(width,height)
+ local w,h=math.floor(width),math.floor(height);local p=5;local tall=h>=242;local roleH=if tall then 25 else 20;local stateH=if tall then 18 else 14;local metaH=if tall then 24 else 18;local gap=2
+ local statsY=p+roleH+stateH+3;local metaY=h-p-metaH*2-3;local rowH=math.floor((metaY-statsY-gap*3-3)/4)
+ local r={Role=rect(p,p,w-p*2,roleH),State=rect(p,p+roleH,w-p*2,stateH),Cargo=rect(p,metaY,w-p*2,metaH),Ability=rect(p,metaY+metaH+3,w-p*2,metaH),Stats={}}
+ for i,name in ipairs({'HEALTH','SHIELD','SPEED','DEPTH'})do r.Stats[name]=rect(p,statsY+(i-1)*(rowH+gap),w-p*2,rowH)end
+ return r
+end
 function L.modal(width,height,insets,kind,opts)
- local s=L.safe(width,height,insets);opts=opts or {};local capW=({Hangar=1180,FrameEngineer=1180,Utility=1180,Gear=1180,Map=920,Visit=680,Inventory=680,Expansion=440,Purchase=440,More=420,Status=650,Settings=680,Plots=710,Merchants=580,Animals=760,Build=760,Manage=690,Supplies=690,Quests=760,Index=730})[kind] or 1000;local capH=({Hangar=710,FrameEngineer=710,Utility=710,Gear=710,Expansion=405,Purchase=306,More=416,Status=568,Settings=586,Visit=math.clamp(160+(opts.Exhibits or 2)*104,270,590)})[kind] or 648;if opts.CompactTutorial and kind=="Animals" then capW=460;capH=332 end;local w=math.min(capW,s.W-16);local h=math.min(capH,s.H-16)
+ local s=L.safe(width,height,insets);opts=opts or {};local capW=({Hangar=1180,FrameEngineer=1180,Utility=1180,Gear=1180,Map=920,Visit=680,Inventory=680,Expansion=440,Purchase=440,More=420,Status=650,Settings=680,Plots=710,Merchants=580,Animals=1000,Build=760,Manage=690,Supplies=690,Quests=760,Index=1000})[kind] or 1000;local capH=({Hangar=710,FrameEngineer=710,Utility=710,Gear=710,Expansion=405,Purchase=306,More=416,Status=568,Settings=586,Visit=math.clamp(160+(opts.Exhibits or 2)*104,270,590)})[kind] or 648;if opts.CompactTutorial and kind=="Animals" then capW=460;capH=332 end;local w=math.min(capW,s.W-16);local h=math.min(capH,s.H-16)
  if kind=='Map' then
   -- The map is the entire body. Fit a near-square chart to the actual
   -- public world aspect (provided by controller), with one slim status line.
@@ -134,16 +144,22 @@ function L.modal(width,height,insets,kind,opts)
   w=math.min(w,math.max(196,math.floor(canvasH*ratio+44+.5)))
   h=math.min(h,math.max(180,math.floor(canvasH+104+.5)))
  end
+ local dealer=kind=='Hangar' or kind=='FrameEngineer' or kind=='Utility' or kind=='Gear'
+ local compactLandscape=dealer and opts.Touch==true and s.W>s.H*1.1 and w>=580 and h>=254
+ -- Phone/tablet landscape uses the safe screen, not a desktop card scaled
+ -- down and scrolled. The desktop/portrait fallbacks are unchanged.
+ if compactLandscape then w=math.min(capW,s.W-8);h=math.min(capH,s.H-8)end
  local x=s.X+(s.W-w)/2;local y=s.Y+(s.H-h)/2
- local header=if h<330 then 50 else 58;local bodyH=h-header-12;local dealer=kind=='Hangar' or kind=='FrameEngineer' or kind=='Utility' or kind=='Gear'
- local compactLandscape=dealer and opts.Touch==true and s.W>s.H*1.1 and w>=580 and h>=254 and h<420
+ local header=if compactLandscape then 54 elseif h<330 then 50 else 58;local bodyH=h-header-(if compactLandscape then 6 else 12)
  local wide=w>=820 and h>=420 or compactLandscape
- local out={Panel=rect(x,y,w,h),Title=rect(54,6,w-118,44),Close=rect(w-58,6,44,44),Body=rect(14,header,w-28,bodyH),Wide=wide,Compact=not wide,CompactLandscape=compactLandscape,Safe=s}
+ local out={Panel=rect(x,y,w,h),Title=rect(54,6,w-118,44),Close=rect(w-58,6,44,44),Body=rect(if compactLandscape then 8 else 14,header,w-(if compactLandscape then 16 else 28),bodyH),Wide=wide,Compact=not wide,CompactLandscape=compactLandscape,Safe=s}
  if kind=="Hangar" or kind=="FrameEngineer" or kind=="Utility" or kind=="Gear" then
   if wide then
-   local railW=if compactLandscape then math.clamp(math.floor(w*.10),60,76) elseif w>=1000 then 98 else 74;local rightW=if compactLandscape then math.clamp(math.floor(w*.32),198,270) else math.max(270,math.floor(w*.30));local previewX=14+railW+10
-   out.Rail=rect(14,header,railW,bodyH);out.Preview=rect(previewX,header,w-rightW-previewX-26,bodyH)
-   out.Detail=rect(w-rightW-14,header,rightW,bodyH)
+   local railW=if compactLandscape then math.clamp(math.floor(w*.10),60,88) elseif w>=1000 then 98 else 74;local rightW=if compactLandscape then math.clamp(math.floor(w*.32),198,320) else math.max(270,math.floor(w*.30));local margin=if compactLandscape then 8 else 14;local laneGap=if compactLandscape then 8 else 10;local previewX=margin+railW+laneGap
+   local previewW=w-rightW-previewX-margin-(if compactLandscape then laneGap else 12)
+   out.Rail=rect(margin,header,railW,bodyH);out.Preview=rect(previewX,header,previewW,bodyH)
+   out.Detail=rect(w-rightW-margin,header,rightW,bodyH)
+   if compactLandscape then out.ShowroomAction=rect(previewX,header+bodyH-44,previewW,44);out.MobileCore=L.mobileShowroomCore(rightW,bodyH)end
   else
    local previewH=if h<330 then 112 else 180
    out.Scroll=out.Body;out.Content={W=w-42,H=previewH+620};out.Preview=rect(0,0,w-42,previewH)

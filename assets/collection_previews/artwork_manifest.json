@@ -1,0 +1,291 @@
+{
+  "SchemaVersion": 1,
+  "SourceOnly": true,
+  "NativePublished": false,
+  "AuthoringMethod": "Original OpenAI built-in image generation (transparent-background raster artwork). One image per canonical species; source refs restricted to own project draft morphology/color and generated style reference. No external artwork, no real brands or copied icons. GDD 10-11 establishes identity. These are collection illustrations, not 3D model renders or Roblox Studio screenshots.",
+  "Normalization": "Original RGBA, threshold alpha>16 bounding crop plus 6 original pixels, aspect-preserving LANCZOS fit to at most 476x276, centered on 512x320 transparent RGBA. Alpha channel preserved; no padding backdrop or labels; no color/tint/repainting. Exact final image SHA and original source SHA recorded. Original full-size generated sources retained in scratch audit only.",
+  "RuntimeContract": "Optional Templates.CollectionPreviews/<CANONICAL_ID> approved ImageLabel holder after authorized native Roblox import; no pre-published asset IDs. Hidden undiscovered Index entries must not show actual portrait. UI owns live text, rarity, background and interaction.",
+  "Cards": {
+    "PEBBLEFIN": {
+      "File": "PEBBLEFIN.png",
+      "SHA256": "c5562085a6f53507af72ea7cc384c5a181dc167b51f8d305c6a17fa35072b9c6",
+      "Bytes": 173177,
+      "Width": 512,
+      "Height": 320,
+      "RobloxImageId": null,
+      "SourceSHA256": "83c6044652c9687568a704bd60a39a3cf68cfeae89406b5bf3f675af81b95fad",
+      "SourceWidth": 1254,
+      "SourceHeight": 1254,
+      "SourceOpaqueEdgeMax": 1,
+      "SourceCrop": [
+        72,
+        302,
+        1182,
+        906
+      ],
+      "SourceAlphaBounds": [
+        78,
+        308,
+        1176,
+        900
+      ],
+      "AlphaBounds": [
+        20,
+        32,
+        492,
+        286
+      ],
+      "AlphaMin": 0,
+      "AlphaMax": 255,
+      "AlphaFullyTransparentPixels": 86083,
+      "AlphaFullyOpaquePixels": 867,
+      "AlphaNearOpaquePixels": 71729,
+      "SpeciesName": "Pebblefin",
+      "Rarity": "Common",
+      "WaterType": "Freshwater",
+      "Description": "Orange/cream oval introductory fish; oversized teal fins and three cream flank marks.",
+      "Reference": "Existing Pebblefin draft morphology and color placement"
+    },
+    "DARTFIN": {
+      "File": "DARTFIN.png",
+      "SHA256": "4aca366eab6076fa83e2215705c3a6992d5bf849466b6865fff1d80dcbe86f02",
+      "Bytes": 118378,
+      "Width": 512,
+      "Height": 320,
+      "RobloxImageId": null,
+      "SourceSHA256": "eafa1b18db0aac7717e168b664bc261b5662bbd0c44cc7db6a36acb021e4184c",
+      "SourceWidth": 1586,
+      "SourceHeight": 992,
+      "SourceOpaqueEdgeMax": 1,
+      "SourceCrop": [
+        59,
+        108,
+        1498,
+        863
+      ],
+      "SourceAlphaBounds": [
+        65,
+        114,
+        1492,
+        857
+      ],
+      "AlphaBounds": [
+        20,
+        37,
+        492,
+        283
+      ],
+      "AlphaMin": 0,
+      "AlphaMax": 255,
+      "AlphaFullyTransparentPixels": 120562,
+      "AlphaFullyOpaquePixels": 916,
+      "AlphaNearOpaquePixels": 38103,
+      "SpeciesName": "Dartfin",
+      "Rarity": "Uncommon",
+      "WaterType": "Freshwater",
+      "Description": "Slim silver-blue sprinting fish, cyan stripe, sharply forked yellow-tipped tail and broad swept side fins.",
+      "Reference": "Existing Dartfin draft morphology and color placement; generated Pebblefin paint/render look only"
+    },
+    "BRISTLEBACK": {
+      "File": "BRISTLEBACK.png",
+      "SHA256": "f455dd39a4901599f6ceed151bd13e10041e679631510934c91fe2d878a558cb",
+      "Bytes": 188979,
+      "Width": 512,
+      "Height": 320,
+      "RobloxImageId": null,
+      "SourceSHA256": "b8b27c2f8c1de05ad13d0505e46b2a60461b7c5968fd85d2648f45b7335a2dad",
+      "SourceWidth": 1586,
+      "SourceHeight": 992,
+      "SourceOpaqueEdgeMax": 1,
+      "SourceCrop": [
+        63,
+        50,
+        1491,
+        886
+      ],
+      "SourceAlphaBounds": [
+        69,
+        56,
+        1485,
+        880
+      ],
+      "AlphaBounds": [
+        22,
+        24,
+        489,
+        296
+      ],
+      "AlphaMin": 0,
+      "AlphaMax": 255,
+      "AlphaFullyTransparentPixels": 92061,
+      "AlphaFullyOpaquePixels": 1004,
+      "AlphaNearOpaquePixels": 66919,
+      "SpeciesName": "Bristleback",
+      "Rarity": "Rare",
+      "WaterType": "Freshwater",
+      "Description": "Coral red puffer-like body, large dark teal dorsal spines, gold warning markings, distinct short fan tail.",
+      "Reference": "GDD §10.3; generated Pebblefin paint/render look only"
+    },
+    "NEEDLEFIN": {
+      "File": "NEEDLEFIN.png",
+      "SHA256": "f6cc329f6f4294fb4a8ba935f9971b0b6f2a464be3c5ab57983027c6f084eb0e",
+      "Bytes": 52246,
+      "Width": 512,
+      "Height": 320,
+      "RobloxImageId": null,
+      "SourceSHA256": "bc934f0165701b4c732ab0b2e6e90cc7b838026f24e256dbd944d60ba5b9649f",
+      "SourceWidth": 1586,
+      "SourceHeight": 992,
+      "SourceOpaqueEdgeMax": 0,
+      "SourceCrop": [
+        30,
+        269,
+        1556,
+        649
+      ],
+      "SourceAlphaBounds": [
+        36,
+        275,
+        1550,
+        643
+      ],
+      "AlphaBounds": [
+        20,
+        102,
+        492,
+        217
+      ],
+      "AlphaMin": 0,
+      "AlphaMax": 255,
+      "AlphaFullyTransparentPixels": 146706,
+      "AlphaFullyOpaquePixels": 737,
+      "AlphaNearOpaquePixels": 12942,
+      "SpeciesName": "Needlefin",
+      "Rarity": "Rare",
+      "WaterType": "Saltwater",
+      "Description": "Slender elongated deep blue and violet needlefish, integrated coral-tipped long snout, vivid dorsal and forked tail.",
+      "Reference": "GDD §10.4; generated Pebblefin paint/render look only"
+    },
+    "ANCHORJAW": {
+      "File": "ANCHORJAW.png",
+      "SHA256": "4a2c5fb19a931dc7b5366694fe7d43d2ca2531862f38ec446c40e57f8ea78dd7",
+      "Bytes": 196906,
+      "Width": 512,
+      "Height": 320,
+      "RobloxImageId": null,
+      "SourceSHA256": "01da99646ce4b6f18c8335640d5543d5d362ef90da83be422658b9f3886180d3",
+      "SourceWidth": 1586,
+      "SourceHeight": 992,
+      "SourceOpaqueEdgeMax": 1,
+      "SourceCrop": [
+        42,
+        80,
+        1553,
+        841
+      ],
+      "SourceAlphaBounds": [
+        48,
+        86,
+        1547,
+        835
+      ],
+      "AlphaBounds": [
+        20,
+        42,
+        493,
+        278
+      ],
+      "AlphaMin": 0,
+      "AlphaMax": 255,
+      "AlphaFullyTransparentPixels": 91148,
+      "AlphaFullyOpaquePixels": 932,
+      "AlphaNearOpaquePixels": 67666,
+      "SpeciesName": "Anchorjaw",
+      "Rarity": "Rare",
+      "WaterType": "Freshwater",
+      "Description": "Rugged compact moss green fish, broad head and stone-grey layered plates, thick jaw, short feelers and cyan eye.",
+      "Reference": "GDD §10.5; generated Pebblefin paint/render look only"
+    },
+    "GLOWGILL": {
+      "File": "GLOWGILL.png",
+      "SHA256": "0e83d5b782bd053a17cb0712841cdcfdf4d5763ccccace563ececcd837d316af",
+      "Bytes": 201133,
+      "Width": 512,
+      "Height": 320,
+      "RobloxImageId": null,
+      "SourceSHA256": "a9f9e7769f3a11f34465000dcaa63979a2d8ffb8ba5c46d852abc40be4bd8b01",
+      "SourceWidth": 1586,
+      "SourceHeight": 992,
+      "SourceOpaqueEdgeMax": 1,
+      "SourceCrop": [
+        46,
+        59,
+        1540,
+        915
+      ],
+      "SourceAlphaBounds": [
+        52,
+        65,
+        1534,
+        909
+      ],
+      "AlphaBounds": [
+        20,
+        25,
+        492,
+        294
+      ],
+      "AlphaMin": 0,
+      "AlphaMax": 255,
+      "AlphaFullyTransparentPixels": 78310,
+      "AlphaFullyOpaquePixels": 927,
+      "AlphaNearOpaquePixels": 69597,
+      "SpeciesName": "Glowgill",
+      "Rarity": "Rare",
+      "WaterType": "Saltwater",
+      "Description": "Deep indigo/violet shy fish, luminous mint cyan gill and fin markings, broad sweeping lobed fin and tail silhouette.",
+      "Reference": "GDD §10.6; generated Pebblefin paint/render look only"
+    },
+    "MIREMAW": {
+      "File": "MIREMAW.png",
+      "SHA256": "d5081fbecfc47369d707ddd18b5cccf8754140a0717319777153bbe2bcfff5d3",
+      "Bytes": 197542,
+      "Width": 512,
+      "Height": 320,
+      "RobloxImageId": null,
+      "SourceSHA256": "2b0712c778754f6bb0a24a29de42aff05da7e31954d7ea927ce634b880311b55",
+      "SourceWidth": 1586,
+      "SourceHeight": 992,
+      "SourceOpaqueEdgeMax": 3,
+      "SourceCrop": [
+        3,
+        73,
+        1575,
+        905
+      ],
+      "SourceAlphaBounds": [
+        9,
+        79,
+        1569,
+        899
+      ],
+      "AlphaBounds": [
+        20,
+        35,
+        492,
+        285
+      ],
+      "AlphaMin": 0,
+      "AlphaMax": 255,
+      "AlphaFullyTransparentPixels": 94168,
+      "AlphaFullyOpaquePixels": 1178,
+      "AlphaNearOpaquePixels": 63122,
+      "SpeciesName": "Miremaw",
+      "Rarity": "Apex",
+      "WaterType": "Freshwater",
+      "Description": "Ancient thick eel-catfish leviathan, broad heavy head, moss and teal skin, layered stone dorsal armor, amber eyes, whiskers, fan-tail.",
+      "Reference": "GDD §11.2; generated Pebblefin paint/render look only"
+    }
+  },
+  "TotalBytes": 1128361
+}

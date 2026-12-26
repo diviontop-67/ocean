@@ -231,18 +231,18 @@ local function visit(s,body)
   local text=T.label(f,(d and d.Featured and 'FEATURED  •  ' or '')..tostring(t.WaterType)..'  •  '..(d and (d.SizeClass..' specimen') or 'No exhibit'),14,{Wrap=true,Color=if d and d.Featured then P.GoldDark else P.Muted});text.Position=UDim2.fromOffset(94,39);text.Size=UDim2.new(1,-106,0,46)
  end
 end
-local function viewport(s,p,frameId)
- local v=T.make('ViewportFrame',p,{Name='FramePreview_'..frameId,BackgroundTransparency=1,Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(1,1),Ambient=Color3.fromRGB(145,196,205),LightColor=Color3.fromRGB(255,245,215),LightDirection=Vector3.new(-.7,-1,-.6),ZIndex=5});T.round(v,16)
+local function viewport(s,p,frameId,mobile)
+ local v=T.make('ViewportFrame',p,{Name='FramePreview_'..frameId,BackgroundTransparency=1,Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(1,1),Ambient=Color3.fromRGB(145,196,205),LightColor=Color3.fromRGB(255,245,215),LightDirection=Vector3.new(-.7,-1,-.6),ZIndex=5});T.round(v,16);if mobile then v:SetAttribute('MobileFraming',true)end
  local template=type(s.Actions.getFrameTemplate)=='function' and s.Actions.getFrameTemplate(frameId) or nil
  if not template or not (template:IsA('Model') or template:IsA('BasePart')) then v:Destroy();local ico=T.icon(p,'Sub',P.Teal);ico.Position=UDim2.new(.5,-40,.5,-48);ico.Size=UDim2.fromOffset(80,70);local msg=T.label(p,'Preview loading',14,{Color=P.Muted,X=Enum.TextXAlignment.Center});msg.Position=UDim2.new(0,0,1,-32);msg.Size=UDim2.new(1,0,0,28);return end
  local world=T.make('WorldModel',v,{Name='PreviewWorld'});local clone=artClone(template,world);if not clone then v:Destroy();return end
  local mounted=nil;if s.Model.Private and type(s.Actions.attachHangarPreview)=='function' then mounted=s.Actions.attachHangarPreview(clone,frameId,s.Model.Private.Gear,s.Model.SelectedSlot or 1)end
- local cf,size=clone:GetBoundingBox();clone:PivotTo(CFrame.new(-cf.Position)*clone:GetPivot());local cam=T.make('Camera',v,{FieldOfView=38});v.CurrentCamera=cam
- local radius=math.max(size.X,size.Y,size.Z,1);local a,elevation,distance=.65,.28,1.57
+ local cf,size=clone:GetBoundingBox();clone:PivotTo(CFrame.new(-cf.Position)*clone:GetPivot());local cam=T.make('Camera',v,{FieldOfView=if mobile then 35 else 38});v.CurrentCamera=cam
+ local radius=math.max(size.X,size.Y,size.Z,1);local a,elevation,distance=.65,.28,(if mobile then 1.36 else 1.57)
  local function angle()cam.CFrame=CFrame.lookAt(Vector3.new(math.sin(a)*math.cos(elevation)*radius*distance,math.sin(elevation)*radius*distance,math.cos(a)*math.cos(elevation)*radius*distance),Vector3.new())end
  angle();local orbit=T.button(p,'RotatePreview','','hud','RollRight',function()a=(a+math.pi/3)%(2*math.pi);angle();s:uiCue('UI.Select')end);orbit.Object.Position=UDim2.new(1,-54,0,8);orbit.Object.Size=UDim2.fromOffset(44,44);orbit.Object.ZIndex=8;orbit.Text.Visible=false;orbit.Icon.Position=UDim2.fromScale(.20,.20);orbit.Icon.Size=UDim2.fromScale(.60,.60);orbit.Icon.ZIndex=9;for _,d in ipairs(orbit.Icon:GetDescendants())do if d:IsA('GuiObject') then d.ZIndex+=5 end end
  local function zoom(delta)distance=math.clamp(distance+delta,1.10,3.2);angle()end
- if s.Input~='Touch' then for _,d in ipairs({{'ZoomOut','−',.20,0,8},{'ZoomIn','+',-.20,1,-52}})do local btn=T.button(p,d[1],d[2],'hud',nil,function()local before=distance;zoom(d[3]);if distance~=before then s:uiCue('UI.Select')end end);btn.Object.Position=UDim2.new(d[4],d[5],1,-52);btn.Object.Size=UDim2.fromOffset(44,44);btn.Object.ZIndex=8;btn.Text.ZIndex=10;btn.Text.TextSize=22 end end
+ if not mobile and s.Input~='Touch' then for _,d in ipairs({{'ZoomOut','−',.20,0,8},{'ZoomIn','+',-.20,1,-52}})do local btn=T.button(p,d[1],d[2],'hud',nil,function()local before=distance;zoom(d[3]);if distance~=before then s:uiCue('UI.Select')end end);btn.Object.Position=UDim2.new(d[4],d[5],1,-52);btn.Object.Size=UDim2.fromOffset(44,44);btn.Object.ZIndex=8;btn.Text.ZIndex=10;btn.Text.TextSize=22 end end
  -- Drag rotates the actual Viewport camera, never the gameplay camera.
  -- Own these two temporary input connections and tear them down whenever
  -- the modal is rebuilt/closed, including device changes and crash.
@@ -314,11 +314,11 @@ local function tutorialUpgrade(s,body,frameId,own)
   if u and def and grade<=math.min(own.Rank,3) and (not u.Pressure or def.Pressure) and (not u.FrameId or u.FrameId==frameId) and type(cost)=='number' and wallet(s,cost) then local f=row(body,'Buy an upgrade',(u.Name or pretty(id))..' · '..U.coins(cost)..' Coins','BUY '..string.upper(u.Name or pretty(id)),realOwner(s,'BuyModule'),owner(s,'BuyModule',{FrameId=frameId,ModuleId=id}),'gold');local b=f:FindFirstChild('Action');if b then b.Name='TutorialUpgrade'end;break end
  end
 end
-local function carousel(s,preview,frameId)
+local function carousel(s,preview,frameId,mobile)
  local order=table.find(U.FrameOrder,frameId) or 1
  local plate=T.label(preview,frameId,24,{Bold=true,Color=P.HudText,Z=8});plate.Position=UDim2.fromOffset(12,7);plate.Size=UDim2.new(1,-74,0,34)
  for _,d in ipairs({{-1,'PreviousFrame','‹'},{1,'NextFrame','›'}})do
-  local b=T.button(preview,d[2],'','hud',nil,function()s.Model:cycleFrame(d[1]);s:uiCue('UI.Select');s:refreshModal()end)
+  local b=T.button(preview,d[2],'','hud',nil,function()s.Model:cycleFrame(d[1]);if mobile and s.ShowroomTab=='Requirements' then s.ShowroomTab='Overview'end;s:uiCue('UI.Select');s:refreshModal()end)
   b.Object.Position=if d[1]<0 then UDim2.new(0,8,.5,-28) else UDim2.new(1,-64,.5,-28);b.Object.Size=UDim2.fromOffset(56,56);b.Object.ZIndex=8;b.Text.Visible=false
   local chevron=T.make('Frame',b.Object,{Name='CenteredChevron',AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.5,.5),Size=UDim2.fromOffset(25,30),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=10})
   for i=1,2 do local arm=T.make('Frame',chevron,{Name='ChevronArm_'..i,AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.5,if i==1 then .31 else .69),Size=UDim2.fromOffset(19,5),Rotation=(if i==1 then 45 else -45)*d[1],BackgroundColor3=P.White,BorderSizePixel=0,ZIndex=11});T.round(arm,2);T.edge(arm,P.Outline,1.4,0)end
@@ -473,9 +473,9 @@ end
 local function showroomTabs(s,parent,kind,vertical,railRect,landscape)
  local ids={{'Overview','Overview','Sub'},{'Gear','Gear','Weapon1'},{'Modules','Modules','Supplies'},{'Ability','Ability','Ability'}}
  local rail=if vertical then T.make('Frame',parent,{Name='CategoryRail',BackgroundTransparency=1,BorderSizePixel=0,ZIndex=4}) else showroomFrame(parent,66,'CategoryRail')
- local current=selectedTab(s,kind)
+ local current=selectedTab(s,kind);local shown=if landscape and current=='Requirements' then 'Overview' else current
  for i,d in ipairs(ids)do
-  local btn=T.button(rail,d[1]..'Tab',d[2],if current==d[1] then 'primary' else 'hud',d[3],function()
+  local btn=T.button(rail,d[1]..'Tab',d[2],if shown==d[1] then 'primary' else 'hud',d[3],function()
    if selectedTab(s,kind)~=d[1] then s.ShowroomTab=d[1];s:uiCue('UI.Select');s:refreshModal()end
   end)
   local rowH=if vertical and landscape then math.clamp(math.floor((railRect.H-16)/4),44,76) elseif vertical then 76 else 61
@@ -489,7 +489,7 @@ local function showroomTabs(s,parent,kind,vertical,railRect,landscape)
   local labelTop=if landscape then iconTop+iconSize+1 elseif vertical then 50 else 42
   btn.Icon.AnchorPoint=Vector2.new(.5,0);btn.Icon.Position=UDim2.new(.5,0,0,iconTop);btn.Icon.Size=UDim2.fromOffset(iconSize,iconSize)
   btn.Text.Position=UDim2.new(0,2,0,labelTop);btn.Text.Size=UDim2.new(1,-4,1,-labelTop-2);btn.Text.Font=Enum.Font.GothamBlack;btn.Text.TextSize=if landscape then (if rowH<52 then 11 else 12) elseif vertical then 15 elseif narrow then 12 else 13
-  if current==d[1] then btn.Edge.Color=P.Gold;btn.Edge.Thickness=3.4 end
+  if shown==d[1] then btn.Edge.Color=P.Gold;btn.Edge.Thickness=3.4 end
  end
  return rail
 end
@@ -549,19 +549,101 @@ local function showSelectedDetails(s,body,kind,frameId,def,spec,own,req,compact,
  if not own and kind~='Hangar' and tab~='Overview' then note(body,'Frame not owned','Unlock it with the submarine dealer first.')end
 end
 local function hangar(s,body,l)
+ if s.ShowroomTab=='Requirements' then s.ShowroomTab='Overview'end
  local p=s.Model.Private;if not p then note(body,'Fleet data unavailable');return end;local kind=s.Model.Panel
  local frameId=s.Model.SelectedFrame;if not (s.Catalog.Frames and s.Catalog.Frames[frameId]) then frameId=p.ActiveFrame or U.FrameOrder[1] end
  local def=s.Catalog.Frames[frameId];if not def then return end;local req=p.FrameRequirements and p.FrameRequirements[frameId];local spec=s.Frames and s.Frames[frameId];local own=p.OwnedFrames and p.OwnedFrames[frameId]
  local preview=T.panel(body,'Preview','dark');preview.Size=UDim2.new(1,-2,0,if l and l.Safe.H<380 then 166 else 238);preview.LayoutOrder=#body:GetChildren();preview.BackgroundTransparency=0;showroomHero(preview);viewport(s,preview,frameId);carousel(s,preview,frameId)
  showroomTabs(s,body,kind,false);body:SetAttribute('GarageDetail',true);showSelectedDetails(s,body,kind,frameId,def,spec,own,req,true)
 end
+-- Mobile-only label with an explicit pixel budget. Actual Roblox font
+-- measurement is preferred; a conservative fallback preserves the headless
+-- source fixture. The approved desktop card implementation remains untouched.
+local function mobileLine(parent,name,text,r,size,color,minimum,align,black)
+ local face=if black then Enum.Font.GothamBlack else Enum.Font.GothamBold
+ local label=T.label(parent,text,size,{Name=name,Bold=true,Color=color or P.White,X=align or Enum.TextXAlignment.Left});label.Font=face;label.TextStrokeTransparency=.08;label.TextTruncate=Enum.TextTruncate.None;T.place(label,r)
+ local units=0;for _,cp in utf8.codes(text)do units+=if cp==32 or cp==183 then .35 elseif cp==47 or cp==46 then .40 elseif cp>=48 and cp<=57 then .68 elseif cp==105 or cp==108 or cp==73 or cp==116 then .37 elseif cp==109 or cp==119 or cp==77 or cp==87 then .85 else .60 end
+ local ok,bounds=pcall(function()return game:GetService('TextService'):GetTextSize(text,size,face,Vector2.new(10000,1000))end)
+ if ok and typeof(bounds)=='Vector2' and bounds.X>0 then units=bounds.X/size end
+ if units>0 then label.TextSize=math.clamp(math.floor(math.max(1,r.W-1)/units),minimum or 10,size)end
+ return label
+end
+local function mobileHeroFacts(s,parent,l,frameId,def,spec,own)
+ if not spec then return end
+ local load=s.Model.Private.Gear and s.Model.Private.Gear.Loadouts and s.Model.Private.Gear.Loadouts[frameId]
+ local energy=if own and load then tostring(load.EnergyUsed)..'/'..tostring(load.EnergyCapacity) else tostring(spec.Energy)
+ local waters={};for _,id in ipairs(ordered(def.Waters))do table.insert(waters,id)end
+ local text='Energy '..energy..' · '..table.concat(waters,' / ')
+ local start=math.max(280,math.floor(l.Panel.W*.47));mobileLine(parent,'MobileEnergyWater',text,{X=start,Y=9,W=math.max(80,l.Panel.W-start-66),H=38},14,P.HudText,11,Enum.TextXAlignment.Right,true)
+end
+local function mobileOverview(s,parent,l,frameId,def,spec,own,req)
+ local panel=T.panel(parent,'MobileCoreStats','solid');T.place(panel,l.Detail);local q=l.MobileCore
+ mobileLine(panel,'FrameRole',U.FrameNames[frameId],q.Role,if q.Role.H>=24 then 21 else 17,P.White,13,nil,true)
+ mobileLine(panel,'FrameOwnership',if own then (if s.Model.Private.ActiveFrame==frameId then 'ACTIVE · ' else 'OWNED · ')..'RANK '..own.Rank..' / LV '..own.Level else 'LOCKED · TIER '..def.Tier,q.State,if q.State.H>=18 then 14 else 12,if own then P.Mint else P.Gold,11,nil,true)
+ if not spec then return panel end
+ local tuning=req and req.Tuning;local caps={{'HEALTH',spec.Hull+(tuning and tuning.HullBonus or 0),180,P.Mint,'Hull'},{'SHIELD',spec.Shield+(tuning and tuning.ShieldBonus or 0),100,P.Cyan,'Shield'},{'SPEED',spec.ForwardSpeed,42,P.Gold,'Sonar'},{'DEPTH',spec.Depth,160,P.Cyan,'Down','m'}}
+ for _,d in ipairs(caps)do
+  local r=q.Stats[d[1]];local row=T.make('Frame',panel,{Name='MobileStat_'..d[1],BackgroundColor3=P.HudBottom,BackgroundTransparency=.12,BorderSizePixel=0,ZIndex=5});T.place(row,r);T.round(row,6);T.edge(row,P.Outline,1.55,.07)
+  local diameter=math.clamp(r.H-3,21,32);local seal=T.make('Frame',row,{Name='StatSeal_'..d[1],Position=UDim2.fromOffset(4,math.floor((r.H-diameter)/2)),Size=UDim2.fromOffset(diameter,diameter),BackgroundColor3=P.Deep,BorderSizePixel=0,ZIndex=6});T.round(seal,30);T.edge(seal,d[4],1.7,0)
+  local ico=T.icon(seal,d[5],d[4]);ico.Position=UDim2.fromOffset(1,1);ico.Size=UDim2.fromOffset(diameter-2,diameter-2)
+  local left=diameter+9;local barH=if r.H>=35 then 10 else 7;local labelH=r.H-barH-3;local valueW=if r.H>=35 then 60 else 48
+  mobileLine(row,'StatLabel',d[1],{X=left,Y=1,W=r.W-left-valueW-6,H=labelH},if r.H>=35 then 15 else 12,P.White,10,nil,true)
+  mobileLine(row,'StatValue',string.format('%g%s',d[2],d[6] or ''),{X=r.W-valueW-5,Y=0,W=valueW,H=labelH+1},if r.H>=35 then 20 else 16,P.White,13,Enum.TextXAlignment.Right,true)
+  local track=T.make('Frame',row,{Name='StatTrack_'..d[1],Position=UDim2.fromOffset(left,labelH+1),Size=UDim2.fromOffset(r.W-left-6,barH),BackgroundColor3=P.Outline,BorderSizePixel=0,ZIndex=5});T.round(track,4);T.edge(track,P.Outline,1.5,0)
+  local gauge=T.bar(track,'Stat_'..d[1],d[4],math.max(4,barH-2));gauge.Object.Position=UDim2.fromOffset(1,1);gauge.Object.Size=UDim2.new(1,-2,1,-2);gauge:set(d[2]/d[3],d[4]);local rim=gauge.Object:FindFirstChildOfClass('UIStroke');if rim then rim.Color=d[4];rim.Thickness=1;rim.Transparency=.04 end
+ end
+ local function meta(r,icon,text,name,color)
+  local d=r.H-3;local art=T.icon(panel,icon,color);art.Position=UDim2.fromOffset(r.X+2,r.Y+1);art.Size=UDim2.fromOffset(d,d)
+  mobileLine(panel,name,text,{X=r.X+d+8,Y=r.Y,W=r.W-d-10,H=r.H},if r.H>=24 then 14 else 12,color,10,nil,true)
+ end
+ meta(q.Cargo,'Cargo',capacityText(s,frameId,def,own,req):gsub(' kg','kg'),'MobileCapacity',P.HudText)
+ local ability=if spec.Ability and spec.Tool then pretty(spec.Ability)..' · '..pretty(spec.Tool) else pretty(spec.Ability or spec.Tool)
+ meta(q.Ability,'Ability',ability,'MobileAbility',P.Gold)
+ return panel
+end
+local function mobileShowroomAction(s,parent,l,kind,frameId,def,own,req,tab)
+ local p=s.Model.Private;local text,enabled,fn,style,icon='ACTIVE FRAME',false,function()end,'hud',nil
+ local function details(name)return function()s.ShowroomTab=name;s:uiCue('UI.Select');s:refreshModal()end end
+ if s.Model.Pending then text,enabled,fn,style='RETRY SAME REQUEST',true,function()s:retryOwner()end,'gold'
+ elseif tab=='Requirements' then text,enabled,fn,style='BACK TO OVERVIEW',true,details('Overview'),'hud'
+ elseif kind=='Hangar' then
+  if not own then
+   local allowed=if req then req.Unlocked else p.Tier>=def.Tier;local eligible=allowed and wallet(s,def.Price) and realOwner(s,'BuyFrame')
+   text=(if eligible then 'BUY · ' else 'DETAILS · ')..U.exactCoins(def.Price)..' Coins';enabled=true;fn=if eligible then buyFrame(s,frameId,def) else details('Requirements');style='gold';icon='Coin'
+  elseif frameId~=p.ActiveFrame then text,enabled,fn,style='EQUIP FRAME',(p.PodCount or 0)+(p.LargePodCount or 0)==0 and realOwner(s,'SelectFrame'),owner(s,'SelectFrame',{FrameId=frameId}),'primary'end
+ elseif kind=='FrameEngineer' then text,enabled,fn,style='UPGRADE DETAILS',true,details('Requirements'),'primary'
+ elseif kind=='Utility' then text,enabled,fn,style='UTILITY MODULES',true,details('Modules'),'primary'
+ elseif kind=='Gear' then text,enabled,fn,style='EQUIPMENT',true,details('Gear'),'primary'end
+ local b=T.button(parent,'MobileShowroomAction',text,style,icon,fn);T.place(b.Object,l.ShowroomAction);b.Text.Font=Enum.Font.GothamBlack;b.Text.TextSize=if l.ShowroomAction.W<290 then 15 else 18
+ if icon then
+  -- Center the price as one pictogram+label group, rather than pinning the
+  -- coin at the far left of a wide touch button.
+  local width=l.ShowroomAction.W;local textW=math.ceil((utf8.len(text) or #text)*b.Text.TextSize*.57+8)
+  local ok,bounds=pcall(function()return game:GetService('TextService'):GetTextSize(text,b.Text.TextSize,Enum.Font.GothamBlack,Vector2.new(10000,1000))end)
+  if ok and typeof(bounds)=='Vector2' then textW=math.ceil(bounds.X+6)end
+  textW=math.min(textW,width-54);local left=math.max(8,math.floor((width-38-textW)/2))
+  b.Icon.Position=UDim2.fromOffset(left,6);b.Icon.Size=UDim2.fromOffset(32,32);b.Text.Position=UDim2.fromOffset(left+38,3);b.Text.Size=UDim2.fromOffset(textW,38);b.Text.TextXAlignment=Enum.TextXAlignment.Left
+ end
+ b:set(text,enabled,style);return b.Object
+end
 function V.renderHangarWide(s,parent,l,kind)
  local p=s.Model.Private;if not p then return nil end;kind=kind or s.Model.Panel
  local frameId=s.Model.SelectedFrame or p.ActiveFrame;local def=s.Catalog.Frames[frameId];if not def then return nil end
  local own=p.OwnedFrames and p.OwnedFrames[frameId];local req=p.FrameRequirements and p.FrameRequirements[frameId];local spec=s.Frames[frameId]
+ if not l.CompactLandscape and s.ShowroomTab=='Requirements' then s.ShowroomTab='Overview'end
+ local tab=selectedTab(s,kind);local mobile=l.CompactLandscape==true;local fixed=mobile and (tab=='Overview' or tab=='Requirements')
  local rail=showroomTabs(s,parent,kind,true,l.Rail,l.CompactLandscape);T.place(rail,l.Rail)
- local preview=T.panel(parent,'HeroViewport','dark');T.place(preview,l.Preview);preview.BackgroundTransparency=0;showroomHero(preview);viewport(s,preview,frameId);carousel(s,preview,frameId)
- local detail=T.scroller(parent,'FrameDetails',l.Detail);detail:SetAttribute('GarageDetail',true);showSelectedDetails(s,detail,kind,frameId,def,spec,own,req,false,l.CompactLandscape)
+ local hero=l.Preview;if fixed then hero={X=hero.X,Y=hero.Y,W=hero.W,H=math.max(78,l.ShowroomAction.Y-hero.Y-6)}end
+ local preview=T.panel(parent,'HeroViewport','dark');T.place(preview,hero);preview.BackgroundTransparency=0;showroomHero(preview);viewport(s,preview,frameId,mobile);carousel(s,preview,frameId,mobile)
+ if mobile then mobileHeroFacts(s,parent,l,frameId,def,spec,own)end
+ if mobile and tab=='Overview' then mobileOverview(s,parent,l,frameId,def,spec,own,req);mobileShowroomAction(s,parent,l,kind,frameId,def,own,req,tab)
+ else
+  local detail=T.scroller(parent,'FrameDetails',l.Detail);detail:SetAttribute('GarageDetail',true)
+  if mobile and tab=='Requirements' then
+   dealerActions(s,detail,kind,frameId,def,own,req,true);if kind=='Hangar' and frameId=='KRAKEN-04' and p.Miremaw and not p.Miremaw.Completed then note(detail,'Miremaw expedition',if p.Miremaw.Eligible then 'Ready' else requirements(p.Miremaw.Missing))end
+   mobileShowroomAction(s,parent,l,kind,frameId,def,own,req,tab)
+  else showSelectedDetails(s,detail,kind,frameId,def,spec,own,req,false,l.CompactLandscape)end
+ end
  return preview
 end
 local function merchants(s,body)

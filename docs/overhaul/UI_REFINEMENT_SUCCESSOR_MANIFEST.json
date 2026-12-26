@@ -1,0 +1,233 @@
+{
+  "BaseUICommit": "17fd268c8f5875a83cefbb0bf0027ce6f891c40f",
+  "HistoricalUISelectionManifestSHA256": "7e6b10e40ed53f5355c3c21b52d5a659c6290d0dc8b7cfd868182c8cc68cb01e",
+  "Scope": "Exact approved picture-grid Index/Animals gallery, richer chart presentation and mobile-only all-core-stat Garage landscape refinements, plus original add-only collection card source PNGs and provenance. No existing raw asset replacement, other icon/HUD or desktop Garage redesign, server authority/gameplay change, native Studio/import/upload/push, monetization or future combat implementation. Historical milestone unchanged; this ledger excludes its own bytes.",
+  "Files": [
+    {
+      "Path": "docs/V12_NAVIGATION_CHART.md",
+      "BaseBytes": 6913,
+      "BaseSHA256": "be4f263f6bebc30f679fe654b4f6ec8bd3f76328f91d36492ef52d0430a08a63",
+      "Bytes": 10542,
+      "SHA256": "59a1dc44643de989f545a32a0e6365b9a9b168b26fdbe8ce58edfc97f59b3794",
+      "Reason": "Actual revised map source/runtime and native limitations."
+    },
+    {
+      "Path": "docs/overhaul/COLLECTION_UI_HANDOFF.md",
+      "BaseBytes": 5179,
+      "BaseSHA256": "2e39caeba8439b43f9c63670b3207b7efd12aa907af5f1b405cefddde9c01ae0",
+      "Bytes": 6756,
+      "SHA256": "c505b017895749f3d78c0354341588426048087b9d1d8c05fedb3f406570d770",
+      "Reason": "Actual gallery responsive layout, picture art/approval boundaries, source fixture proof."
+    },
+    {
+      "Path": "docs/overhaul/UI_RUNTIME_INTEGRATION_QA.md",
+      "BaseBytes": 9613,
+      "BaseSHA256": "2bf25bc008aeb6ed0a9da40b05d8fbb22d7790ed06a181eec954b3f1f276bf14",
+      "Bytes": 13408,
+      "SHA256": "ebbde44ba5ab5399cf95e3b04df474d881fd58257c40cdc8953e85b120f62187",
+      "Reason": "Exact successor UI quality/interaction/provenance and deferred native handoff."
+    },
+    {
+      "Path": "docs/overhaul/UI_VISUAL_REFINEMENT.md",
+      "BaseBytes": 5867,
+      "BaseSHA256": "e3a7e16d073f6bcb4aaeebf1138cd16bcee19e8808e44b44202e94536344cb68",
+      "Bytes": 7126,
+      "SHA256": "4e206b12295c3459e6b7954441e81ed74d6090d323c7ce9a37338f3f62f5a226",
+      "Reason": "User-approved picture gallery/map/mobile Garage revised presentation evidence."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "BaseBytes": 46702,
+      "BaseSHA256": "9aad07879628947ebcde5031fcb6bbc476c50855ff54226c8ac375db7813cbdb",
+      "Bytes": 56216,
+      "SHA256": "2c26c33e7b1ac964dcc4cfa2abc1f9cdbbc09ee48b83975fbba79266ce0db365",
+      "Reason": "User-requested picture-dominant responsive Index/Animals gallery, authoritative existing actions and bounded art."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 112424,
+      "BaseSHA256": "a1d8f9be06fe95d19fcbcb1b56d4e7ca5e66086b42706ca75a913e6a76b28fd4",
+      "Bytes": 112637,
+      "SHA256": "972d9b723fb49659fcf66e053229222bac38cd6caa98b7bc1b1b9533527abb19",
+      "Reason": "Exact mobile-specific Garage and collection layout/presentation integration, preserve accepted route/owner and input authority."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUILayout.luau",
+      "BaseBytes": 12522,
+      "BaseSHA256": "f599e089ed240e9544b41e2215376d6ca1772f1a3f013d1d9eb473e713a4461f",
+      "Bytes": 14037,
+      "SHA256": "747949681f279bc479eac5bd19bea55434652a47fff3d637c28215a23a9ab74a",
+      "Reason": "Actual compact landscape mobile Garage and collection modal geometry, unchanged approved desktop."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMapRules.luau",
+      "BaseBytes": 13707,
+      "BaseSHA256": "0baee8cffd5b6cea11aacd07ef7fb5c38d9d9acca411050f3516ec43ba789748",
+      "Bytes": 22084,
+      "SHA256": "a879a53d1b7612fc8b291ae82c43fc4e8ca726988546945b37af5bcd2d91b4ee",
+      "Reason": "Read-only public map geometry presentation refinement if needed, no actual authored/certification/waypoint authority change."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMapView.luau",
+      "BaseBytes": 36989,
+      "BaseSHA256": "ccf9db835f9cd8e653cc718477e082eae248d767aedf6aa95f561b3ebda9fcfa",
+      "Bytes": 47291,
+      "SHA256": "897821d4f767a14fe2fb445b68c9509dcfd9bb606787c2ffb397dcc7c804789a",
+      "Reason": "User-requested visually rich chart of actual authored geography; preserve real local waypoint, gesture and privacy."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIViews.luau",
+      "BaseBytes": 72554,
+      "BaseSHA256": "748d3e594d68d1263d370746d97cad47620660bbbd6780b02b9fd3e11751a8f6",
+      "Bytes": 81290,
+      "SHA256": "27251fa827309b5b36f5838c5450c6352d39930b361acfc86b6e1d978e6467ec",
+      "Reason": "Actual mobile-specific all-core-stats showroom, collection renderer integration only; preserve desktop/merchant authority."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 35345,
+      "BaseSHA256": "ef8e3060971f8e38c90a0e11af0729e8815354e3886c6bce37af73a9dda19ca5",
+      "Bytes": 36316,
+      "SHA256": "02fc987445ea54897c1ca3d31656e72777aa1792ca869845ac00298ce705c393",
+      "Reason": "Narrow verified optional canonical CollectionPreviews image-holder resolver only; no authority or new remote."
+    },
+    {
+      "Path": "tests/test_overhaul_v12_ui.luau",
+      "BaseBytes": 31817,
+      "BaseSHA256": "1eeeb71fdc9f6521e1aeb4eb9a015e2eac85a2667093905ef3642346c7592d15",
+      "Bytes": 32428,
+      "SHA256": "6447aabdd56af3f5cce917fe98ab039e6c70bec8df5b3d6a392fde4faf3ea960",
+      "Reason": "New responsive compact sizing and unchanged policy/desktop regressions."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 8366,
+      "BaseSHA256": "7660faa2c11f8849d2a5c1473f5da7810bd79c066f6c270a24085ffc1409de9e",
+      "Bytes": 10282,
+      "SHA256": "bf12ef181f0fc3b3da74d35fa2edd460637f699d6f6a43cb7a7b0f379cf39a7b",
+      "Reason": "Strict historical audio/visual/UI chain with exact successor source/test hash deltas; no media exceptions."
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": 63918,
+      "BaseSHA256": "152b4048b39265d94b53c46e0bcf9e3c393978c012c47b11caa76417859232b1",
+      "Bytes": 69678,
+      "SHA256": "ac0a6b1623438089cd7f87bd4ab3b928ed4e9c1661c8659414570846c2f2ac7b",
+      "Reason": "Actual LocalScript client+gallery callback, no new server route/authority."
+    },
+    {
+      "Path": "tests/test_v12_collection_ui.luau",
+      "BaseBytes": 22346,
+      "BaseSHA256": "19c26a80b04a6b532c26e22cd8c7de4af99dba4027dd6537fbd5fc681970f39e",
+      "Bytes": 28134,
+      "SHA256": "c20b5bd9233efe7872191dd4a6a1e4575a6a080a363be38a8c7e866b60d0939f",
+      "Reason": "Actual native-shaped gallery cells, image visibility, scroll/card layout, retained owner actions and exact durable rows."
+    },
+    {
+      "Path": "tests/test_v12_ui_map_rules.luau",
+      "BaseBytes": 6704,
+      "BaseSHA256": "2fc52867d3c52b826fcbec27a72c1b03905ac9dd57d711dab6abbaa471c91cc8",
+      "Bytes": 9492,
+      "SHA256": "35431831ef1e26e379cf01cc068d4093d32d74185c8b463a561b2b5c52fa1f30",
+      "Reason": "Exact chart geography/certification/path and presentation invariants."
+    },
+    {
+      "Path": "tests/test_v12_ui_map_view.luau",
+      "BaseBytes": 15092,
+      "BaseSHA256": "cbb888b052b6f77a4ea15808b2e42c860e32b246bae39bee0fec7f8528fff4e8",
+      "Bytes": 17005,
+      "SHA256": "8da4b1620393f2e53513f4cc8ddf7991192b83bebaf90d76bc2a48b0a67a8677",
+      "Reason": "Actual chart widget lifecycle, visual geometry/readability and existing input gestures."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 6711,
+      "BaseSHA256": "ef4e7c24d2adeb07b757b42a51c3ab791be6c2c9d3a908867afbbaa11c1ad04f",
+      "Bytes": 13741,
+      "SHA256": "9f514b2db5f029fa8b06bbb950a6c3fad0fe3a57cf06ec512d7bf06806817ed4",
+      "Reason": "Strict exact previous UI and reviewed successor chain; immutable assets and protected runtime verification."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_collection_fixture.py",
+      "BaseBytes": 2781,
+      "BaseSHA256": "2bd0d68efec4a9f9d4b29785bbcc12ea7b7c58c65f8622f41b53166f90560f7c",
+      "Bytes": 5764,
+      "SHA256": "e4aeb918c8e31cc0cd23911f19058ca3721a4d5ec88048e603bc6882a176bdcb",
+      "Reason": "Source-driven offline gallery proof; not native imported image art."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "BaseBytes": 90768,
+      "BaseSHA256": "aba01ec3c8c0022fbb60d241e5fc6bafc3c2c26559de76e57ab7499590354f80",
+      "Bytes": 101732,
+      "SHA256": "88d20ae32fe97c645d221bde8829c018dab69ca6287c460ef71f1dabd08f4b94",
+      "Reason": "Actual main source widget/landscape Garage/gallery/Map interactions and exact fixture snapshots; no production media."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.py",
+      "BaseBytes": 18450,
+      "BaseSHA256": "bbeacbaa151e2fb28b98aba62f9cfaf4d504d826bce14ba661cfa650306e608c",
+      "Bytes": 18753,
+      "SHA256": "7ee9e84cb83f15bef097986144959f02836fd5fedd65f7dc8d08fbe01d5eee7c",
+      "Reason": "Offline actual source tree raster adaptation and clear labels; no runtime modifications."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_map_view_fixture.py",
+      "BaseBytes": 8323,
+      "BaseSHA256": "b04b41af44db2592f1cb8d58feb382503372eb5e8be0019a3c528036e63e53ef",
+      "Bytes": 8569,
+      "SHA256": "44a7a4d5b89fc79a6c99c212c3711259b568acc2ad09d072330825e183382f57",
+      "Reason": "Source-driven offline richer actual chart proof; not native Studio rendering."
+    }
+  ],
+  "AddedCollectionArt": [
+    {
+      "Path": "assets/collection_previews/ANCHORJAW.png",
+      "Bytes": 196906,
+      "SHA256": "4a2c5fb19a931dc7b5366694fe7d43d2ca2531862f38ec446c40e57f8ea78dd7",
+      "Reason": "Original generated transparent 512\u00d7320 canonical ANCHORJAW collection source illustration, reviewed cohesive visual, import-ready only with no Roblox ID."
+    },
+    {
+      "Path": "assets/collection_previews/BRISTLEBACK.png",
+      "Bytes": 188979,
+      "SHA256": "f455dd39a4901599f6ceed151bd13e10041e679631510934c91fe2d878a558cb",
+      "Reason": "Original generated transparent 512\u00d7320 canonical BRISTLEBACK collection source illustration, reviewed cohesive visual, import-ready only with no Roblox ID."
+    },
+    {
+      "Path": "assets/collection_previews/DARTFIN.png",
+      "Bytes": 118378,
+      "SHA256": "4aca366eab6076fa83e2215705c3a6992d5bf849466b6865fff1d80dcbe86f02",
+      "Reason": "Original generated transparent 512\u00d7320 canonical DARTFIN collection source illustration, reviewed cohesive visual, import-ready only with no Roblox ID."
+    },
+    {
+      "Path": "assets/collection_previews/GLOWGILL.png",
+      "Bytes": 201133,
+      "SHA256": "0e83d5b782bd053a17cb0712841cdcfdf4d5763ccccace563ececcd837d316af",
+      "Reason": "Original generated transparent 512\u00d7320 canonical GLOWGILL collection source illustration, reviewed cohesive visual, import-ready only with no Roblox ID."
+    },
+    {
+      "Path": "assets/collection_previews/MIREMAW.png",
+      "Bytes": 197542,
+      "SHA256": "d5081fbecfc47369d707ddd18b5cccf8754140a0717319777153bbe2bcfff5d3",
+      "Reason": "Original generated transparent 512\u00d7320 canonical MIREMAW collection source illustration, reviewed cohesive visual, import-ready only with no Roblox ID."
+    },
+    {
+      "Path": "assets/collection_previews/NEEDLEFIN.png",
+      "Bytes": 52246,
+      "SHA256": "f6cc329f6f4294fb4a8ba935f9971b0b6f2a464be3c5ab57983027c6f084eb0e",
+      "Reason": "Original generated transparent 512\u00d7320 canonical NEEDLEFIN collection source illustration, reviewed cohesive visual, import-ready only with no Roblox ID."
+    },
+    {
+      "Path": "assets/collection_previews/PEBBLEFIN.png",
+      "Bytes": 173177,
+      "SHA256": "c5562085a6f53507af72ea7cc384c5a181dc167b51f8d305c6a17fa35072b9c6",
+      "Reason": "Original generated transparent 512\u00d7320 canonical PEBBLEFIN collection source illustration, reviewed cohesive visual, import-ready only with no Roblox ID."
+    },
+    {
+      "Path": "assets/collection_previews/artwork_manifest.json",
+      "Bytes": 9129,
+      "SHA256": "de0dd422a98738c22368a1373a79112a66625060788b79c4643da32e749bb74d",
+      "Reason": "Original seven-species authoring provenance, canonical key/file and final/source SHA, alpha/crop audit and null native image IDs; not publication."
+    }
+  ]
+}

@@ -69,7 +69,7 @@ local function fixture(mode,allowed,place,universe,dimensions)
  function input:GetPropertyChangedSignal(k)return signal()end;function input:GetMouseLocation()return size*.5 end;function input:GetGamepadState()return {}end;function input:IsKeyDown()return false end
  local gui={SelectedObject=nil};function gui:GetGuiInset()return Vector2.new(4,36),Vector2.new(4,12)end;function gui:GetPropertyChangedSignal()return signal()end
  local run={Heartbeat=signal(),RenderStepped=signal(),RenderBindings={}};function run:IsStudio()return true end;function run:BindToRenderStep(k,p,f)self.RenderBindings[k]=f end;function run:UnbindFromRenderStep(k)self.RenderBindings[k]=nil end
- local rs=instance('ReplicatedStorage');local tt=add(rs,'Folder','TempestTide');local v12=add(tt,'Folder','V12');local remotes=add(v12,'Folder','Remotes');add(v12,'Folder','Templates')
+ local rs=instance('ReplicatedStorage');local tt=add(rs,'Folder','TempestTide');local v12=add(tt,'Folder','V12');local remotes=add(v12,'Folder','Remotes');local templates=add(v12,'Folder','Templates')
  local remote={};for _,name in ipairs({'SubInput','SubRelease','SubAction','SubState','SubResult','SubCaptureRequest','SubCaptureState','SubCaptureResult','AquariumAction','AquariumOwnerState','AquariumOwnerResult','AquariumPlotsRequest','AquariumPlotsState','AquariumUnloadResult','ResearchState','WorldEventState','MerchantOpen','MerchantState'})do
   local r=add(remotes,'RemoteEvent',name);r.Messages={};r.OnClientEvent=signal();function r:FireServer(...)table.insert(self.Messages,table.pack(...))end;remote[name]=r
  end
@@ -129,7 +129,7 @@ local function fixture(mode,allowed,place,universe,dimensions)
  local scriptNode=instance('LocalScript');scriptNode.Name='SubmarineClient';local scriptChunk=assert(loadstring(fs.readFile('src/submarine/SubmarineClient.client.luau'),'actual entry'))
  local env={game=game,workspace=world,script=scriptNode,require=localRequire,Instance={new=instance},Vector2=Vector2,Vector3=Vector3,CFrame=CFrame,UDim=UDim,UDim2=UDim2,Color3=Color3,ColorSequence=rb.ColorSequence,NumberSequence=rb.NumberSequence,NumberSequenceKeypoint=rb.NumberSequenceKeypoint,Enum=Enum,task={wait=function()error('unexpected blocking wait')end,delay=function()end,defer=function(f,...)f(...)end,spawn=function(f,...)f(...)end}}
  setmetatable(env,{__index=getfenv()});setfenv(scriptChunk,env);scriptChunk()
- return {World=world,WorldConfig=W,Player=player,Gui=pg,GuiService=gui,Root=hrp,CarrierRoot=carrierRoot,Input=input,Run=run,Remotes=remote,Handle=handles,Started=started,Stopped=stopped,Cues=cues,Script=scriptNode,WorldModel=model,Tick=function(dt)now+=dt;run.Heartbeat:Fire(dt);run.RenderStepped:Fire(dt)end,Now=function()return now end,Require=function(n)return localRequire(assert(nameToInstance[n],n))end}
+ return {World=world,WorldConfig=W,Player=player,Gui=pg,GuiService=gui,Root=hrp,CarrierRoot=carrierRoot,Input=input,Run=run,Remotes=remote,Handle=handles,Started=started,Stopped=stopped,Cues=cues,Script=scriptNode,WorldModel=model,Templates=templates,AddFixture=add,Tick=function(dt)now+=dt;run.Heartbeat:Fire(dt);run.RenderStepped:Fire(dt)end,Now=function()return now end,Require=function(n)return localRequire(assert(nameToInstance[n],n))end}
 end
 -- Exact private disabled/original-place/universe guards before runtime
 -- resources, listeners or remote writes; not a real deployed place.
@@ -141,6 +141,28 @@ local function state(revision,phase,expedition)
  return {WorldSessionId='ui-entry-world',OwnerUserId=7,Generation=2,VehicleId='sub-entry',InputEpoch=3,Revision=revision,ExpeditionId=expedition,Phase=phase,FrameId='GUPPY-01',Pose=CFrame.new(position),Position=position,DockPosition=position,DockId='Plot01',CanBoard=phase=='Docked',CanDock=false,Hull=100,HullMax=100,Shield=50,ShieldMax=50,RegionId='StormglassBasin',WaterType='Freshwater',DepthMeters=10,AutoStabilise=true}
 end
 local function key(k)return {UserInputType=Enum.UserInputType.Keyboard,KeyCode=Enum.KeyCode[k],Position=Vector3.zero}end
+do
+ -- Exact optional verified source-image holder, no real uploaded ID implied.
+ -- This is a test-only private instance URI and visual adapter, never native
+ -- import approval or a request sent to any server.
+ local f=fixture('Touch',true,nil,nil,Vector2.new(844,390));local ui=f.Handle.OverhaulUIController
+ local resolve=ui.Actions.getCreatureImage;local a=f.AddFixture;local initial=#f.Remotes.AquariumAction.Messages
+ check(type(resolve)=='function' and resolve('PEBBLEFIN')==nil,'missing collection preview folder uses honest fallback')
+ local bad=a(f.Templates,'Model','CollectionPreviews');local invalid=a(bad,'ImageLabel','PEBBLEFIN');invalid:SetAttribute('TT_VerifiedCollectionPreview',true);invalid.Image='rbxassetid://123'
+ check(resolve('PEBBLEFIN')==nil,'wrong preview folder class rejected');bad:Destroy()
+ local folder=a(f.Templates,'Folder','CollectionPreviews');local image=a(folder,'ImageLabel','PEBBLEFIN');image.Image='rbxassetid://123'
+ check(resolve('PEBBLEFIN')==nil,'unverified picture rejected');image:SetAttribute('TT_VerifiedCollectionPreview',true)
+ for _,uri in ipairs({'','rbxassetid://0','https://example.invalid/p.png','rbxassetid://+123','rbxassetid://123/456'})do image.Image=uri;check(resolve('PEBBLEFIN')==nil,'noncanonical picture URI rejected')end
+ image.Image='rbxassetid://123';check(resolve('PEBBLEFIN')==image and resolve('pebblefin')==nil and resolve('DARTFIN')==nil,'exact verified canonical holder only')
+ local dupe=a(folder,'ImageLabel','PEBBLEFIN');dupe.Image='rbxassetid://456';dupe:SetAttribute('TT_VerifiedCollectionPreview',true);check(resolve('PEBBLEFIN')==nil,'ambiguous holder names fail closed');dupe:Destroy()
+ local nested=a(folder,'Folder','Nested');local nonlocalImage=a(nested,'ImageLabel','DARTFIN');nonlocalImage.Image='rbxassetid://123';nonlocalImage:SetAttribute('TT_VerifiedCollectionPreview',true);check(resolve('DARTFIN')==nil,'nested/unrelated preview rejected')
+ local wrong=a(folder,'Folder','DARTFIN');wrong:SetAttribute('TT_VerifiedCollectionPreview',true);check(resolve('DARTFIN')==nil,'wrong holder class rejected');wrong:Destroy()
+ local decal=a(folder,'Decal','DARTFIN');decal.Texture='rbxassetid://123';decal:SetAttribute('TT_VerifiedCollectionPreview',true);check(resolve('DARTFIN')==decal,'verified decal holder accepted')
+ local button=a(folder,'ImageButton','BRISTLEBACK');button.Image='rbxassetid://123';button:SetAttribute('TT_VerifiedCollectionPreview',true);check(resolve('BRISTLEBACK')==button,'verified image button holder accepted')
+ local fake=a(folder,'ImageLabel','PRIVATE_UNKNOWN');fake.Image='rbxassetid://123';fake:SetAttribute('TT_VerifiedCollectionPreview',true);check(resolve('PRIVATE_UNKNOWN')==nil,'unknown species cannot expose a private image')
+ check(#f.Remotes.AquariumAction.Messages==initial and #f.Remotes.SubAction.Messages==0 and #f.Handle.Capture.Requests==0,'picture resolver never mutates or requests gameplay')
+ f.Script.Destroying:Fire()
+end
 for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do
  local f=fixture(mode,true);local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local flight=f.Handle.SubmarineClientController;local capture=f.Handle.Capture
  check(ui and ui.Live and flight and flight.Started and capture,'actual entry started real UI/input '..mode)
@@ -375,7 +397,16 @@ for _,trial in ipairs({{Mode='Touch',W=320,H=590},{Mode='Touch',W=900,H=400},{Mo
  -- previews with no new paid assets, purchase or mutation. Glyph fallback is
  -- intentional in this fixture (no approved native specimen imports).
  check(ui:open('Index',true),'actual index screen opened');local function viewportCount()local n=0;for _,x in ipairs(ui.Screen:GetDescendants())do if x:IsA('ViewportFrame')then n+=1 end end;return n end
- check(viewportCount()<=1,'index never duplicates viewport preview');ui:refreshModal();ui:refreshModal();check(viewportCount()<=1,'index refresh no duplicate preview');ui:open(nil,true)
+ local function discoveredTile()return assert(ui.Body:FindFirstChild('Discovery_PEBBLEFIN',true),'actual accepted discovered gallery card')end
+ local tile=discoveredTile();local hit=assert(tile:FindFirstChild('InspectDiscovery'));check(hit:IsA('TextButton')and hit.Active and hit.Size==UDim2.fromScale(1,1),'entire actual discovered picture tile is accessible')
+ check(tile:FindFirstChild('CollectionArtwork_PEBBLEFIN',true)~=nil and tile:FindFirstChild('CollectionImage_PEBBLEFIN',true)==nil,'missing imported artwork stays explicit native fallback')
+ local unknown=assert(ui.Body:FindFirstChild('Undiscovered_2',true));check(unknown:FindFirstChild('UnknownArtwork')~=nil and unknown:FindFirstChild('InspectDiscovery')==nil,'unknown card cannot activate or reveal species')
+ local previews=f.AddFixture(f.Templates,'Folder','CollectionPreviews');local picture=f.AddFixture(previews,'ImageLabel','PEBBLEFIN');picture.Image='rbxassetid://123';picture:SetAttribute('TT_VerifiedCollectionPreview',true)
+ ui:refreshModal();tile=discoveredTile();check(tile:FindFirstChild('CollectionImage_PEBBLEFIN',true)~=nil,'verified exact holder renders actual picture node')
+ hit=tile:FindFirstChild('InspectDiscovery');hit.Activated:Fire();check(ui.IndexSelectedSpecies=='PEBBLEFIN'and ui.Body:FindFirstChild('DiscoveryDetail',true)~=nil,'actual gallery whole-card activation opens exact discovered detail')
+ check(viewportCount()<=1,'index selected detail bounded native preview');ui:refreshModal();ui:refreshModal();check(viewportCount()<=1,'index refresh no duplicate preview')
+ local back=assert(ui.Body:FindFirstChild('CloseDiscovery',true));back.Activated:Fire();check(ui.IndexSelectedSpecies==nil and discoveredTile()~=nil,'actual Back restores picture grid')
+ check(#R.SubAction.Messages==initialActions and #R.AquariumAction.Messages==initialOwner and #capture.Requests==initialCapture,'gallery browse and inspection do not mutate gameplay');ui:open(nil,true)
  check(ui:open('Inventory',true),'actual sealed-cargo panel opened at sea');check(not ui.Model:canOwnerAction('Sell',{SpecimenId=fish.SpecimenId,Confirm=true})and viewportCount()<=1,'cargo read-only with bounded preview');ui:open(nil,true)
  -- During actual retriever busy state map must automatically close or stay
  -- unavailable. Existing map controls never interrupt active capture.
@@ -404,6 +435,11 @@ do
  local plot=f.WorldModel.Plots.Plot01;local marker=plot.Markers.AquariumContractor;local register=plot.Markers.Register
  local center=f.WorldConfig.GetPlot('Plot01').Position;f.Root.Position=center+Vector3.new(20,3,0);f.Tick(.26)
  check(ui.Model:mode()=='Aquarium'and ui.Model.Context.OwnPlot and not ui.Model.Context.NearMerchantId,'actual same-owner aquarium context away from merchant/register')
+ local galleryBefore=#R.AquariumAction.Messages
+ check(ui:open('Animals',true),'actual owner aquarium collection opens');local specimenTile=assert(ui.Body:FindFirstChild(fish.SpecimenId,true));local specimenHit=assert(specimenTile:FindFirstChild('Details'));check(specimenHit:IsA('TextButton')and specimenHit.Active and specimenHit.Size==UDim2.fromScale(1,1),'actual whole aquarium specimen card activates')
+ specimenHit.Activated:Fire();check(ui.Model.SelectedSpecimen==fish.SpecimenId and ui.Body:FindFirstChild('SpecimenDetail_'..fish.SpecimenId,true)~=nil,'actual exact owned specimen detail selected')
+ local closeSpecimen=assert(ui.Body:FindFirstChild('CloseSpecimen',true));closeSpecimen.Activated:Fire();check(ui.Model.SelectedSpecimen==nil and ui.Body:FindFirstChild(fish.SpecimenId,true)~=nil,'actual Back restores owned collection cards')
+ check(#R.AquariumAction.Messages==galleryBefore,'owner gallery inspection cannot automatically sell or exhibit');ui:open(nil,true)
  check(ui:_objective()=='UNLOCK REEF WING'and ui.Buttons.Objective.Object.Visible,'real aquarium build objective shown after tutorial')
  local ownerBefore=#R.AquariumAction.Messages;local merchantBefore=#R.MerchantOpen.Messages
  ui.Buttons.Objective.Object.Activated:Fire();f.Tick(.26)

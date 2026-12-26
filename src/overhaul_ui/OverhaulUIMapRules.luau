@@ -118,16 +118,174 @@ end
 local publicLandmarkIds={
  ShelfRockArch={Name="Shelf arch",Kind="Landmark"},RootArchMain={Name="Old root arch",Kind="Landmark"},GrottoDoor={Name="Grotto arch",Kind="Landmark"},ReefArch={Name="Reef arch",Kind="Landmark"}
 }
+-- Generalized, original cartographic terrain texture derived solely from
+-- publicly visible habitat scenery. These density contours are NOT depth
+-- soundings, extra terrain collision, or zone/waypoint boundaries. Real
+-- depth categories come from FloorY and region MinY; fish and boss data
+-- never enter this function. Continuous simplified linework, bounded
+-- per zone, independent of camera/player/device/input.
+local function habitatKind(template)
+ if type(template)~="string" then return nil end
+ if template:find("Research",1,true) then return nil end
+ if template:find("Arch",1,true) or template:find("Overhang",1,true) then return "Arch" end
+ if template:find("Log",1,true) then return "Log" end
+ if template:find("Boulder",1,true) then return "Rock" end
+ if template:find("Reef",1,true) or template:find("Kelp",1,true) then return "Reef" end
+ if template:find("Glow",1,true) or template:find("Grotto",1,true) then return "Glow" end
+ if template:find("Root",1,true) then return "Root" end
+ if template:find("Garden",1,true) or template:find("Reed",1,true) then return "Plant" end
+ return nil
+end
+function M.HabitatAtlas(config,compact)
+ local bounds=M.Bounds(config);local atlas={};if not bounds then return atlas end
+ for _,zone in ipairs(config.Zones or {}) do
+  local cx,_,cz=pos(zone.Center);local hx,_,hz=pos(zone.HalfExtents)
+  if cx and hx and hx>0 and hz>0 then
+   local loX,hiX,loZ,hiZ=cx-hx,cx+hx,cz-hz,cz+hz
+   local sites={}
+   for _,site in ipairs(config.HabitatSites or {}) do
+    local kind=habitatKind(site.Template);local x,_,z=pos(site.Position)
+    if kind and x and site.ZoneId==zone.Id and x>=loX and x<=hiX and z>=loZ and z<=hiZ then
+     local radius=math.clamp(tonumber(site.AvoidRadius) or 5,3,24)
+     sites[#sites+1]={Position=site.Position,Id=site.Id,Kind=kind,X=x,Z=z,Radius=radius,Yaw=finite(site.Yaw)and site.Yaw or 0}
+    end
+   end
+   -- A deliberately generalized terrain-density field, not measured
+   -- bathymetry: broad low frequency shapes merge nearby authored sites.
+   -- Anisotropy is based on the real instanced prop orientation.
+   local function density(x,z)
+    local strongest,extra=0,0
+    for _,site in ipairs(sites)do
+     local a=math.rad(site.Yaw);local dx,dz=x-site.X,z-site.Z
+     local rx,rz=dx*math.cos(a)+dz*math.sin(a),-dx*math.sin(a)+dz*math.cos(a)
+     local reach=site.Radius+11
+     local elongated=site.Kind=="Log" or site.Kind=="Root" or site.Kind=="Arch"
+     local d=(rx/(reach*(elongated and 1.15 or 1)))^2+(rz/(reach*(elongated and .78 or .94)))^2
+     local value=math.max(0,1-d*.70)
+     strongest=math.max(strongest,value);extra+=value*.15
+    end
+    local rim=math.min(x-loX,hiX-x,z-loZ,hiZ-z)
+    local taper=math.clamp(rim/7,0,1)
+    return (strongest+math.min(.32,extra))*taper
+   end
+   local layers={}
+   -- A continuous contour atlas (marching squares edge crossings). Each
+   -- contour is a local density isopleth, interpolated in true world XZ.
+   -- Retain only bounded segments at chart scale; no image/terrain asset.
+   if not compact then
+    local nx,nz=14,14;local grid={}
+    for j=0,nz do
+     grid[j]={}
+     for i=0,nx do grid[j][i]=density(loX+(hiX-loX)*i/nx,loZ+(hiZ-loZ)*j/nz)end
+    end
+    for _,threshold in ipairs({.22})do
+     local segments={}
+     for j=0,nz-1 do for i=0,nx-1 do
+      local x0,x1=loX+(hiX-loX)*i/nx,loX+(hiX-loX)*(i+1)/nx
+      local z0,z1=loZ+(hiZ-loZ)*j/nz,loZ+(hiZ-loZ)*(j+1)/nz
+      local points={{X=x0,Z=z0,V=grid[j][i]},{X=x1,Z=z0,V=grid[j][i+1]},{X=x1,Z=z1,V=grid[j+1][i+1]},{X=x0,Z=z1,V=grid[j+1][i]}}
+      local crossings={}
+      for k,a in ipairs(points)do
+       local b=points[k%4+1]
+       if (a.V>=threshold)~=(b.V>=threshold)then
+        local t=math.clamp((threshold-a.V)/(b.V-a.V),0,1)
+        crossings[#crossings+1]=vector(a.X+(b.X-a.X)*t,0,a.Z+(b.Z-a.Z)*t)
+       end
+      end
+      if #crossings==2 then segments[#segments+1]={A=crossings[1],B=crossings[2]}
+      elseif #crossings==4 then
+       local middle=density((x0+x1)*.5,(z0+z1)*.5)>=threshold
+       if middle==(points[1].V>=threshold) then
+        segments[#segments+1]={A=crossings[1],B=crossings[4]};segments[#segments+1]={A=crossings[2],B=crossings[3]}
+       else
+        segments[#segments+1]={A=crossings[1],B=crossings[2]};segments[#segments+1]={A=crossings[3],B=crossings[4]}
+       end
+      end
+     end end
+     -- Combine connected segments then simplify tiny bends. The renderer
+     -- never creates multiple tiny line instances for a straight edge.
+     local chains={}
+     local function same(a,b)return math.abs(a.X-b.X)<1e-4 and math.abs(a.Z-b.Z)<1e-4 end
+     for _,seg in ipairs(segments)do
+      local matched=nil
+      for i,c in ipairs(chains)do
+       if same(c[#c],seg.A)then c[#c+1]=seg.B;matched=i;break
+       elseif same(c[#c],seg.B)then c[#c+1]=seg.A;matched=i;break
+       elseif same(c[1],seg.B)then table.insert(c,1,seg.A);matched=i;break
+       elseif same(c[1],seg.A)then table.insert(c,1,seg.B);matched=i;break end
+      end
+      if not matched then chains[#chains+1]={seg.A,seg.B}
+      else
+       local c=chains[matched]
+       -- Stitch another chain at either endpoint where possible.
+       for i=#chains,1,-1 do if i~=matched then
+        local other=chains[i]
+        local merge=nil
+        if same(c[#c],other[1])then merge=other
+        elseif same(c[#c],other[#other])then merge={};for j=#other,1,-1 do merge[#merge+1]=other[j]end end
+        if merge then for j=2,#merge do c[#c+1]=merge[j]end;table.remove(chains,i);if i<matched then matched-=1 end end
+       end end
+      end
+     end
+     local lines={}
+     for _,c in ipairs(chains)do
+      local a=c[1]
+      for i=2,#c do
+       local nextPoint=c[i]
+       local keep=i==#c or M.Distance(a,nextPoint)>=19
+       if keep and M.Distance(a,nextPoint)>.05 then lines[#lines+1]={A=a,B=nextPoint};a=nextPoint end
+      end
+     end
+     -- The four current zones remain under a fixed 56 segments
+     -- each. A future larger catalogue cannot explode GUI construction.
+     if #lines>56 then
+      table.sort(lines,function(a,b)
+       local al,bl=M.Distance(a.A,a.B),M.Distance(b.A,b.B)
+       if math.abs(al-bl)>1e-6 then return al>bl end
+       return a.A.X<b.A.X or a.A.X==b.A.X and a.A.Z<b.A.Z
+      end)
+      while #lines>56 do table.remove(lines)end
+     end
+     layers[#layers+1]={Threshold=threshold,Lines=lines}
+    end
+   end
+   local selected=sites
+   if compact then
+    selected={}
+    local occupied={}
+    for _,site in ipairs(sites)do
+     local key=math.floor((site.X-loX)/28)..":"..math.floor((site.Z-loZ)/28)
+     if not occupied[key] then
+      occupied[key]=true;selected[#selected+1]=site
+     end
+    end
+   end
+   atlas[#atlas+1]={Id=zone.Id,Layers=layers,Sites=selected,FloorY=zone.FloorY}
+  end
+ end
+ return atlas
+end
+-- Cosmetic access key only. Uses the same accepted certification predicate
+-- as actual waypoint selection; shallow salinity is separate from deep rating.
+function M.RegionAccess(config,state,region)
+ if type(state)~="table" or type(region)~="table"then return nil end
+ local frame=state.Frame or state.FrameId
+ if not frame then return nil end
+ local ok,reason=config.CanOccupy(frame,vector((region.MinX+region.MaxX)*.5,-10,(region.MinZ+region.MaxZ)*.5))
+ if ok then return true end
+ if reason=="FreshwaterCertificationRequired" or reason=="SaltwaterCertificationRequired"then return false,reason end
+ return nil
+end
 function M.Geography(config,compact)
  local bounds=M.Bounds(config);if not bounds then return nil end
  local regions,zones,landmarks,plots={},{},{},{}
  for _,r in pairs(config.Regions)do
-  regions[#regions+1]={Id=r.Id,WaterType=r.WaterType,X=(r.MinX-bounds.MinX)/bounds.W,Y=(r.MinZ-bounds.MinZ)/bounds.H,W=(r.MaxX-r.MinX)/bounds.W,H=(r.MaxZ-r.MinZ)/bounds.H}
+  regions[#regions+1]={Id=r.Id,WaterType=r.WaterType,MinX=r.MinX,MaxX=r.MaxX,MinZ=r.MinZ,MaxZ=r.MaxZ,X=(r.MinX-bounds.MinX)/bounds.W,Y=(r.MinZ-bounds.MinZ)/bounds.H,W=(r.MaxX-r.MinX)/bounds.W,H=(r.MaxZ-r.MinZ)/bounds.H}
  end
  table.sort(regions,function(a,b)return a.Id<b.Id end)
  for _,z in ipairs(config.Zones or{})do
   local x,_,zz=pos(z.Center);local hx,_,hz=pos(z.HalfExtents)
-  if x and hx then zones[#zones+1]={Id=z.Id,Name=z.Name,WaterType=z.WaterType,Center=z.Center,FloorY=z.FloorY,X=(x-hx-bounds.MinX)/bounds.W,Y=(zz-hz-bounds.MinZ)/bounds.H,W=hx*2/bounds.W,H=hz*2/bounds.H}end
+  if x and hx then zones[#zones+1]={Id=z.Id,Name=z.Name,WaterType=z.WaterType,Center=z.Center,FloorY=z.FloorY,DeepPressureBelowY=z.DeepPressureBelowY,X=(x-hx-bounds.MinX)/bounds.W,Y=(zz-hz-bounds.MinZ)/bounds.H,W=hx*2/bounds.W,H=hz*2/bounds.H}end
  end
  local home=config.Island and config.Island.Center;local dock=config.BoardingPoint
  if home then landmarks[#landmarks+1]={Id="Home",Name="Stormglass Island",Kind="Home",Position=home}end
@@ -150,7 +308,22 @@ function M.Geography(config,compact)
   addRect("HarborPeninsula",hangar.X+3,hangar.Z,40,36)
   for i=0,3 do addRect("Pontoon"..i,hangar.X+26+i*12,hangar.Z,17,12)end
  end
- return {Bounds=bounds,Regions=regions,Zones=zones,Landmarks=landmarks,Land=M.LandBands(config,compact and 10 or 24),LandCore=M.LandBands(config,compact and 8 or 24,.94),Shore=M.Shore(config,compact and 16 or 64),Plots=plots,Gate=config.Gate,Infrastructure=infrastructure}
+ -- Starter halls are the only permanently installed room. Future
+ -- expansions and locked footprints are not depicted as completed buildings.
+ local buildings={}
+ local services={}
+ if pos(config.ResearchPoint)then services[#services+1]={Id="Research",Position=config.ResearchPoint}end
+ if pos(config.ServicesPoint)then services[#services+1]={Id="Services",Position=config.ServicesPoint}end
+ local room=config.Rooms and config.Rooms.StarterHall
+ if room and pos(room.Center)and pos(room.Size)then
+  for _,slot in ipairs(plots)do
+   local a=math.rad(slot.Yaw or 0);local co,si=math.cos(a),math.sin(a)
+   local x=slot.Position.X+room.Center.X*co+room.Center.Z*si
+   local z=slot.Position.Z-room.Center.X*si+room.Center.Z*co
+   buildings[#buildings+1]={Id=slot.Id,Position=vector(x,0,z),Size=room.Size,Yaw=slot.Yaw}
+  end
+ end
+ return {Atlas=M.HabitatAtlas(config,compact),Buildings=buildings,Services=services,Bounds=bounds,Regions=regions,Zones=zones,Landmarks=landmarks,Land=M.LandBands(config,compact and 10 or 24),LandCore=M.LandBands(config,compact and 8 or 24,.94),Shore=M.Shore(config,compact and 16 or 64),Plots=plots,Gate=config.Gate,Infrastructure=infrastructure}
 end
 function M.Surveys(config,sites)
  local expected={SaltwaterSurvey={Name="Saltglass survey",Position=config.SaltSurveyPoint},DeepGrottoSurvey={Name="Deep Grotto survey",Position=config.DeepSurveyPoint}}

@@ -1,8 +1,9 @@
 --!nonstrict
--- Original, compact collection/manifest panels. Only accepted private DTOs
+-- Original picture-first fish gallery and manifest. Only accepted private DTOs
 -- determine ownership, discovery, values, tank fit and current voyage cargo.
--- Views never grant or speculate about inventory. Native glyphs are symbolic,
--- not rendered draft fish. At most one approved hero ViewportFrame per panel.
+-- Views never grant or speculate about inventory. Gallery cards use verified
+-- static original illustrations, not per-cell model clones. Missing media is
+-- explicit; undiscovered cards reveal no species-specific art or identity.
 local T=if script then require(script.Parent.OverhaulUITheme) else nil
 local U=if script then require(script.Parent.OverhaulUIModel) else require('./OverhaulUIModel')
 local Creatures=if script then require(game:GetService('ReplicatedStorage'):WaitForChild('SubcaptureShared'):WaitForChild('CreatureCatalog')) else require('../subcapture/CreatureCatalog')
@@ -252,6 +253,18 @@ local function speciesSymbol(f,id)
  return root
 end
 local function glyph(f,unknown,rarity,quality,speciesId)
+ if unknown then
+  local shadow=rgb(9,19,34)
+  local root=T.make('Frame',f,{Name='UnknownSilhouette',BackgroundTransparency=1,Active=false,Selectable=false,Interactable=false,BorderSizePixel=0,Position=UDim2.fromScale(.14,.13),Size=UDim2.fromScale(.72,.72),ZIndex=f.ZIndex+2})
+  local function silhouette(name,x,y,w,h,r)
+   local o=T.make('Frame',root,{Name=name,BackgroundColor3=shadow,BorderSizePixel=0,Position=UDim2.fromScale(x,y),Size=UDim2.fromScale(w,h),Rotation=r or 0,ZIndex=root.ZIndex+1})
+   T.make('UICorner',o,{CornerRadius=UDim.new(.42,0)});return o
+  end
+  silhouette('TailUpper',.07,.25,.30,.20,-27);silhouette('TailLower',.07,.52,.30,.20,27);silhouette('Body',.27,.27,.62,.46,0);silhouette('Fin',.47,.15,.20,.24,-20)
+  local q=T.label(root,'?',math.clamp(math.floor(f.Size.Y.Offset*.34),19,34),{Bold=true,Color=P.White,X=Enum.TextXAlignment.Center,Name='Question',Z=root.ZIndex+3})
+  q.Position=UDim2.fromScale(.14,.08);q.Size=UDim2.fromScale(.72,.84);q.TextStrokeColor3=rgb(3,9,17);q.TextStrokeTransparency=.1
+  return
+ end
  local icon=not unknown and speciesSymbol(f,speciesId) or nil
  if not icon then
   icon=T.icon(f,'Fish',if unknown then rgb(185,209,224) else P.White);icon.Position=UDim2.fromScale(.13,.10);icon.Size=UDim2.fromScale(.74,.74)
@@ -261,8 +274,7 @@ local function glyph(f,unknown,rarity,quality,speciesId)
    end
   end
  end
- if unknown then local q=T.label(f,'?',17,{Color=P.White,Bold=true,X=Enum.TextXAlignment.Center});q.Position=UDim2.fromScale(.15,.63);q.Size=UDim2.fromScale(.7,.31);q.TextStrokeColor3=rgb(3,9,17);q.TextStrokeTransparency=.15
- elseif quality=='Perfect' then
+ if quality=='Perfect' then
   local badge=T.make('Frame',f,{Name='PerfectQualitySeal',Active=false,Position=UDim2.fromScale(.64,.63),Size=UDim2.fromScale(.33,.33),BackgroundColor3=rgb(124,66,10),BorderSizePixel=0,ZIndex=f.ZIndex+4});T.round(badge,8);T.edge(badge,rgb(5,12,19),2,0);T.gradient(badge,hue('Apex'),rgb(165,83,9));local a=T.icon(badge,'Award',P.Gold);a.Position=UDim2.fromScale(.05,.05);a.Size=UDim2.fromScale(.90,.90)
  end
 end
@@ -286,6 +298,31 @@ function V.approvedTemplate(s,id)
  end)
  return if good then result else nil
 end
+-- Only the exact canonical species illustration, verified at the import
+-- boundary, can populate a card. No hardcoded IDs or fallback asset guesses.
+function V.imageRef(s,id)
+ if not Creatures.Get(id)then return nil end
+ local get=dict(s.Actions).getCreatureImage
+ if type(get)~='function'then return nil end
+ local ok,result=pcall(function()
+  local o=get(id)
+  if not o or o.Name~=id or o:GetAttribute('TT_VerifiedCollectionPreview')~=true then return nil end
+  local ref=if o:IsA('ImageLabel')or o:IsA('ImageButton')then o.Image elseif o:IsA('Decal')then o.Texture else nil
+  return if type(ref)=='string'and ref:match('^rbxassetid://[1-9]%d*$')then ref else nil
+ end)
+ return if ok then result else nil
+end
+local function imageArt(s,f,item)
+ local id=item.SpeciesId;local ref=V.imageRef(s,id)
+ if not ref then return false end
+ local art=T.make('ImageLabel',f,{Name='CollectionImage_'..id,Image=ref,Active=false,Selectable=false,Interactable=false,BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.fromOffset(3,3),Size=UDim2.new(1,-6,1,-6),ScaleType=Enum.ScaleType.Fit,ZIndex=f.ZIndex+2})
+ T.round(art,7)
+ return true
+end
+local function pendingArt(f)
+ local mark=T.label(f,'ART PENDING',10,{Bold=true,Color=rgb(208,231,240),X=Enum.TextXAlignment.Center,Name='ArtPending',Z=f.ZIndex+5})
+ mark.Position=UDim2.new(0,4,1,-17);mark.Size=UDim2.new(1,-8,0,14)
+end
 local function heroArt(s,p,item,x,y,w,h)
  local f=shell(p,'SelectedSpecimenHero',x,y,w,h,item.Quality,false,item.Rarity)
  local template=V.approvedTemplate(s,item.SpeciesId)
@@ -305,10 +342,10 @@ local function heroArt(s,p,item,x,y,w,h)
   end)
   if ok then return f end;viewport:Destroy()
  end
- glyph(f,false,item.Rarity,item.Quality,item.SpeciesId);return f
+ if not imageArt(s,f,item) then glyph(f,false,item.Rarity,item.Quality,item.SpeciesId);pendingArt(f)end;return f
 end
 local function flags(s)
- return table.concat({tostring(s.IndexSelectedSpecies),tostring(s.AnimalFilter),tostring(s.AnimalWater),tostring(s.AnimalRarity),tostring(s.AnimalSpecies),tostring(s.AnimalFilterMenu),tostring(s.AnimalPage),tostring(s.Model.SelectedSpecimen),tostring(s.SaleConfirm),tostring(s.ShowFullAnimals)},'|')
+ return table.concat({tostring(s.IndexSelectedSpecies),tostring(s.IndexFilter),tostring(s.AnimalFilter),tostring(s.AnimalWater),tostring(s.AnimalRarity),tostring(s.AnimalSpecies),tostring(s.AnimalFilterMenu),tostring(s.AnimalPage),tostring(s.Model.SelectedSpecimen),tostring(s.SaleConfirm),tostring(s.ShowFullAnimals)},'|')
 end
 local function redraw(s,fn,toTop)
  return function()local old=flags(s);fn();if old~=flags(s)then s:uiCue('UI.Select');s:refreshModal();if toTop and s.Body then s.Body.CanvasPosition=Vector2.zero end end end
@@ -335,7 +372,7 @@ end
 local function ensureScope(s)
  local p=s.Model.Private;local scope=tostring(s.Model.SessionId)..'/'..tostring(p and p.Generation)..'/'..tostring(p and p.PlotId)
  if s.CollectionScope and s.CollectionScope~=scope then
-  s.IndexSelectedSpecies=nil;s.AnimalFilter='All';s.AnimalWater='All';s.AnimalRarity='All';s.AnimalSpecies='All';s.AnimalFilterMenu=nil;s.AnimalPage=1;s.ShowFullAnimals=false;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil
+  s.IndexSelectedSpecies=nil;s.IndexFilter='All';s.IndexGalleryScroll=nil;s.AnimalGalleryScroll=nil;s.AnimalFilter='All';s.AnimalWater='All';s.AnimalRarity='All';s.AnimalSpecies='All';s.AnimalFilterMenu=nil;s.AnimalPage=1;s.ShowFullAnimals=false;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil
  end
  s.CollectionScope=scope
 end
@@ -345,41 +382,115 @@ end
 local function habitat(row)
  local names={};for _,id in ipairs(row.Zones or {})do table.insert(names,pretty(id))end;return table.concat(names,' / ')
 end
+-- Pixel-aware, vertically scrolling visual rows. The shared Body supplies
+-- safe width, UIPadding and keyboard/gamepad selection; each complete tile
+-- is one >=44px touch target. No dynamic model clones in these galleries.
+function V.galleryLayout(width,height,extra,maxColumns)
+ local usable=math.max(104,math.floor(width)-16);local gap=8
+ local columns=math.clamp(math.floor((usable+gap)/142),2,maxColumns or 5)
+ local cell=math.floor((usable-gap*(columns-1))/columns)
+ local art=math.clamp(math.floor(cell*.62),68,134)
+ if height<=245 then art=math.min(art,78)end
+ return {Columns=columns,CellWidth=cell,ArtHeight=art,CellHeight=art+48+(extra or 0)*2,Gap=gap}
+end
+local function galleryRows(body,items,prefix,draw)
+ local layout=V.galleryLayout(body.Size.X.Offset,body.Size.Y.Offset,T.textExtra(),if prefix=='IndexGallery'then 4 else 5)
+ local row=nil
+ for i,item in ipairs(items)do
+  local col=(i-1)%layout.Columns
+  if col==0 then
+   row=T.make('Frame',body,{Name=prefix..'Row_'..i,Size=UDim2.new(1,-2,0,layout.CellHeight),BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=#body:GetChildren(),ZIndex=2})
+  end
+  draw(row,item,layout,col)
+ end
+ return layout
+end
+local function openGallery(s,field,fn)
+ return function()
+  if s.Body then s[field]=s.Body.CanvasPosition end
+  redraw(s,fn,true)()
+ end
+end
+local function closeGallery(s,field,fn)
+ return function()
+  local pos=s[field];s[field]=nil;redraw(s,fn,true)()
+  if pos and s.Body then s.Body.CanvasPosition=pos end
+ end
+end
+local function galleryTile(s,row,name,item,layout,col,actionName,callback,caught)
+ local known=item.Discovered~=false
+ local tone=if known then hue(item.Rarity)else rgb(106,139,171)
+ local tile=T.panel(row,name,'dark');tile.Position=UDim2.fromOffset(col*(layout.CellWidth+layout.Gap),0);tile.Size=UDim2.fromOffset(layout.CellWidth,layout.CellHeight);tile.ZIndex=3;tile.BackgroundTransparency=0;tile:SetAttribute('HUDTransparency',0)
+ local g=tile:FindFirstChildOfClass('UIGradient');if g then g.Color=ColorSequence.new(tone:Lerp(rgb(15,43,74),.70),rgb(9,24,43))end
+ trim(tile,tone,11,false)
+ local frame=shell(tile,if known then 'CollectionArtwork_'..item.SpeciesId else 'UnknownArtwork',5,5,layout.CellWidth-10,layout.ArtHeight,item.Quality,not known,item.Rarity)
+ if not known then glyph(frame,true,nil,nil,nil)
+ elseif not imageArt(s,frame,item)then glyph(frame,false,item.Rarity,item.Quality,item.SpeciesId);pendingArt(frame)end
+ local count=if caught then item.Owned else item.Count
+ if known and finite(count)and count>1 then
+  local qty=T.make('Frame',frame,{Name='QuantityBadge',Position=UDim2.fromOffset(5,5),Size=UDim2.fromOffset(44,21),BackgroundColor3=rgb(8,28,44),BorderSizePixel=0,ZIndex=frame.ZIndex+7});T.round(qty,6);T.edge(qty,tone,1.8,0)
+  local text=T.label(qty,'×'..exact(count),12,{Bold=true,X=Enum.TextXAlignment.Center,Color=P.White});text.Size=UDim2.fromScale(1,1)
+ end
+ local status=if not known then 'Undiscovered' elseif caught then (if item.Displayed>0 then 'On display'elseif item.Owned>0 then 'Owned'else 'Recorded') else LOC[item.Location]or 'Unknown'
+ local title=if known then item.Name..(if item.Favourite then ' ★' else '') else '???'
+ local extra=T.textExtra()
+ label(tile,'Name',title,if layout.CellWidth<126 then 14 else 16,0,layout.ArtHeight+6,1,21+extra,{Bold=true,Color=P.HudText,Offset=5,Width=-10,X=Enum.TextXAlignment.Center})
+ local meta=if known then item.Rarity..' · '..status else status
+ label(tile,'Status',meta,if layout.CellWidth<126 then 11 else 12,0,layout.ArtHeight+27+extra,1,17+extra,{Color=tone,Offset=4,Width=-8,X=Enum.TextXAlignment.Center})
+ if callback then
+  -- Transparent full-tile activation; pictures, labels and decorative strokes
+  -- remain visual-only. A keyboard/gamepad focus gains a visible gold border.
+  local hit=T.make('TextButton',tile,{Name=actionName,Text='',AutoButtonColor=false,Active=true,Selectable=true,Interactable=true,BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),ZIndex=tile.ZIndex+20})
+  T.round(hit,11);local focus=T.edge(hit,P.Gold,3,1)
+  hit.SelectionGained:Connect(function()focus.Transparency=0 end);hit.SelectionLost:Connect(function()focus.Transparency=1 end)
+  hit.Activated:Connect(callback)
+ end
+ return tile
+end
 function V.index(s,body)
  ensureScope(s)
  local model=V.indexRows(s.Model.Private,s.Catalog);local extra=T.textExtra()
  if not model.Known then note(body,'IndexLoading','Discovery log loading','Your permanent records will appear here.');return end
- local top=card(body,'IndexSummary',112+extra*2);pictogram(top,'Index',12,5,25,25,P.Cyan);label(top,'Kicker','DISCOVERY LOG',14,0,4,1,23+extra,{Bold=true,Color=P.White,Offset=43,Width=-55})
- simple(top,'Completion',tostring(model.Count)..' / '..tostring(model.Total)..' species',25,25+extra,34+extra,true,P.HudText)
- local b=T.bar(top,'DiscoveryProgress',P.Cyan,7);b.Object.Position=UDim2.fromOffset(12,66+2*extra);b.Object.Size=UDim2.new(1,-24,0,7);b:set(model.Total>0 and model.Count/model.Total or 0);T.edge(b.Object,rgb(2,11,26),2,0)
- simple(top,'Apex','Apex record: '..(if model.ApexDiscovered then 'discovered' else 'undiscovered'),13,80+2*extra,26,false,P.HudMuted)
  local selected=nil;for _,r in ipairs(model.Rows)do if r.Discovered and r.SpeciesId==s.IndexSelectedSpecies then selected=r;break end end
  if not selected then s.IndexSelectedSpecies=nil end
  if selected then
-  local item=selected;local detail=card(body,'DiscoveryDetail',287+extra*5,true,hue(item.Rarity));heroArt(s,detail,item,12,12,80,80)
-  label(detail,'Name',item.Name,21,0,7,1,34+extra,{Bold=true,Color=P.HudText,Offset=104,Width=-116,Wrap=true})
-  label(detail,'Rank',speciesSummary(item),14,0,41+extra,1,44+extra,{Color=hue(item.Rarity),Offset=104,Width=-116,Wrap=true})
-  simple(detail,'Discovery','First recorded: '..V.date(item.FirstAt),14,94+extra*2,29+extra,false,P.HudMuted,true)
-  simple(detail,'Best','Best size: '..item.BestSize,15,123+extra*3,25+extra,true,P.HudText,true)
-  simple(detail,'Lifetime','Lifetime: '..exact(item.Lifetime)..' caught',15,148+extra*4,26,true,P.HudText,true)
-  simple(detail,'OwnerCounts',exact(item.Owned)..' owned  ·  '..exact(item.Displayed)..' displayed',14,176+extra*4,26,false,P.Mint,true)
-  simple(detail,'Habitat',if item.Apex and item.Banked then 'Miremaw Keeper · trophy banked' else habitat(item),13,203+extra*4,29+extra,false,P.HudMuted,true)
-  button(detail,'CloseDiscovery','BACK TO INDEX',true,redraw(s,function()s.IndexSelectedSpecies=nil end,true),'dark',nil,237+extra*5,nil,44)
- end
- local compact=body.Size.X.Offset<=330
- for _,r in ipairs(model.Rows)do
-  local row=card(body,if r.Discovered then 'Discovery_'..r.SpeciesId else 'Undiscovered_'..r.Ordinal,(if compact and r.Discovered then 121 else 90)+extra*2,r==selected,if r.Discovered then hue(r.Rarity)else rgb(105,139,171))
-  local f=shell(row,'DiscoveryGlyph',10,11,52,52,nil,not r.Discovered,r.Rarity);glyph(f,not r.Discovered,r.Rarity,nil,if r.Discovered then r.SpeciesId else nil)
-  local name=if r.Discovered then r.Name elseif r.Apex then 'Apex record' else string.format('Undiscovered %02d',r.Ordinal)
-  label(row,'Name',name,17,0,7,1,26+extra,{Bold=true,Color=P.HudText,Offset=72,Width=if r.Discovered and not compact then -154 else -84})
-  local summary=if r.Discovered then r.Rarity..' · '..r.BestSize..' · '..(if r.Displayed>0 then 'On display' else 'Recorded') else 'Find a new species to reveal'
-  label(row,'Status',summary,13,0,33+extra,1,39+extra,{Color=if r.Discovered then hue(r.Rarity)else P.HudMuted,Offset=72,Width=if r.Discovered and not compact then -154 else -84,Wrap=true})
-  if r.Discovered then
-   local cb=redraw(s,function()s.IndexSelectedSpecies=if r==selected then nil else r.SpeciesId end,true)
-   if compact then button(row,'InspectDiscovery',if r==selected then 'BACK'else 'INSPECT',true,cb,'dark',0,73+extra*2,1,44)
-   else button(row,'InspectDiscovery',if r==selected then 'BACK'else 'VIEW',true,cb,'dark',1,19,0,44,-76,66)end
+  local item=selected;local wide=body.Size.X.Offset>=520
+  local detail=card(body,'DiscoveryDetail',if wide then 250+extra*5 else 287+extra*5,true,hue(item.Rarity))
+  if wide then
+   local artW=math.floor((body.Size.X.Offset-30)*.36);local artH=math.min(174,math.floor(artW*.7));heroArt(s,detail,item,12,12,artW,artH)
+   local x=artW+25;local function right(name,txt,size,y,h,bold,color)label(detail,name,txt,size,0,y,1,h,{Bold=bold,Color=color,Offset=x,Width=-x-12,Wrap=true})end
+   right('Name',item.Name,24,6,32+extra,true,P.HudText);right('Rank',speciesSummary(item),15,38+extra,26+extra,true,hue(item.Rarity))
+   right('Discovery','First recorded: '..V.date(item.FirstAt),14,65+extra*2,28+extra,false,P.HudMuted)
+   right('Best','Best size: '..item.BestSize,15,94+extra*3,25+extra,true,P.HudText)
+   right('Lifetime','Lifetime: '..exact(item.Lifetime)..' caught',15,120+extra*4,25,true,P.HudText)
+   right('OwnerCounts',exact(item.Owned)..' owned  ·  '..exact(item.Displayed)..' displayed',14,145+extra*4,24,false,P.Mint)
+   right('Habitat',if item.Apex and item.Banked then 'Miremaw Keeper · trophy banked' else habitat(item),13,169+extra*4,27+extra,false,P.HudMuted)
+   button(detail,'CloseDiscovery','BACK TO INDEX',true,closeGallery(s,'IndexGalleryScroll',function()s.IndexSelectedSpecies=nil end),'dark',0,201+extra*5,nil,44)
+  else
+   heroArt(s,detail,item,12,12,80,80)
+   label(detail,'Name',item.Name,21,0,7,1,34+extra,{Bold=true,Color=P.HudText,Offset=104,Width=-116,Wrap=true})
+   label(detail,'Rank',speciesSummary(item),14,0,41+extra,1,44+extra,{Color=hue(item.Rarity),Offset=104,Width=-116,Wrap=true})
+   simple(detail,'Discovery','First recorded: '..V.date(item.FirstAt),14,94+extra*2,29+extra,false,P.HudMuted,true)
+   simple(detail,'Best','Best size: '..item.BestSize,15,123+extra*3,25+extra,true,P.HudText,true)
+   simple(detail,'Lifetime','Lifetime: '..exact(item.Lifetime)..' caught',15,148+extra*4,26,true,P.HudText,true)
+   simple(detail,'OwnerCounts',exact(item.Owned)..' owned  ·  '..exact(item.Displayed)..' displayed',14,176+extra*4,26,false,P.Mint,true)
+   simple(detail,'Habitat',if item.Apex and item.Banked then 'Miremaw Keeper · trophy banked' else habitat(item),13,203+extra*4,29+extra,false,P.HudMuted,true)
+   button(detail,'CloseDiscovery','BACK TO INDEX',true,closeGallery(s,'IndexGalleryScroll',function()s.IndexSelectedSpecies=nil end),'dark',nil,237+extra*5,nil,44)
   end
+  return
  end
+ local wide=body.Size.X.Offset>=520;local top=card(body,'IndexSummary',if wide then 60+extra else 108+extra*2)
+ label(top,'Completion',model.Count..' / '..model.Total..' species',21,0,3,if wide then .48 else 1,27+extra,{Bold=true,Color=P.HudText})
+ local b=T.bar(top,'DiscoveryProgress',P.Cyan,7);b.Object.Position=UDim2.fromOffset(12,33+extra);b.Object.Size=UDim2.new(if wide then .45 else 1,-24,0,7);b:set(model.Total>0 and model.Count/model.Total or 0)
+ label(top,'Apex','Apex: '..(if model.ApexDiscovered then 'recorded' else 'undiscovered'),12,0,41+extra,if wide then .48 else 1,18,{Color=P.HudMuted})
+ local menu=s.IndexFilter or 'All';local pos=if wide then .49 else 0;local w=if wide then .25 else .5;local y=if wide then 8 else 61+extra
+ for i,key in ipairs({'All','Found'})do button(top,'IndexFilter_'..key,if key=='All'then 'ALL FISH'else 'DISCOVERED',true,redraw(s,function()s.IndexFilter=key end,true),if menu==key then 'primary'else 'dark',pos+(i-1)*w,y,w,44,if i==1 then 8 else 3,-12)end
+ local shown={};for _,r in ipairs(model.Rows)do if menu~='Found'or r.Discovered then table.insert(shown,r)end end
+ galleryRows(body,shown,'IndexGallery',function(row,r,layout,col)
+  local cb=if r.Discovered then openGallery(s,'IndexGalleryScroll',function()s.IndexSelectedSpecies=r.SpeciesId end)else nil
+  galleryTile(s,row,if r.Discovered then 'Discovery_'..r.SpeciesId else 'Undiscovered_'..r.Ordinal,r,layout,col,'InspectDiscovery',cb,true)
+ end)
+ if #shown==0 then note(body,'NoDiscoveries','No fish discovered yet','Secure your first fish to reveal its record.')end
 end
 local function locName(e)return LOC[e.Location] or 'Unknown' end
 local function titleName(e)return e.Name..(if e.Count>1 then ' ×'..e.Count else '') end
@@ -414,17 +525,17 @@ local function choiceRow(s,parent,key,labelText,values)
  end
 end
 local function renderFilters(s,body,allRows)
- local extra=T.textExtra();local p=card(body,'CollectionFilters',110+extra*2);local compact=body.Size.X.Offset<=300
+ local extra=T.textExtra();local wide=body.Size.X.Offset>=520;local p=card(body,'CollectionFilters',if wide then 55+extra else 110+extra*2);local compact=body.Size.X.Offset<=300
  local function narrowText(b,size)local l=b:FindFirstChild('ButtonText');if l then l.TextSize=size;l.Position=UDim2.fromOffset(2,3);l.Size=UDim2.new(1,-4,1,-6)end end
  local locations={{'All','ALL'},{'Stored','STORE'},{'Exhibited','TANKS'},{'Pod','PODS'}}
- local current=s.AnimalFilter or 'All'
- for i,o in ipairs(locations)do local id,text=table.unpack(o);local b=button(p,'Location_'..id,text,true,redraw(s,function()s.AnimalFilter=id;resetPage(s)end,true),if current==id then 'primary'else 'dark',(i-1)/4,7,.25,44+extra,if i==1 then 9 else 3,-10);narrowText(b,if compact then 11 else 12) end
+ local current=s.AnimalFilter or 'All';local step=if wide then 1/7 else .25
+ for i,o in ipairs(locations)do local id,text=table.unpack(o);local b=button(p,'Location_'..id,text,true,redraw(s,function()s.AnimalFilter=id;resetPage(s)end,true),if current==id then 'primary'else 'dark',(i-1)*step,7,step,44+extra,if i==1 then 9 else 3,-10);narrowText(b,if compact then 11 else 12) end
  local function field(key,caption)
   local v=s[key];if not named(v)or v=='All'then return caption end
   local d=key=='AnimalSpecies' and species(s.Catalog,v);return if d then d.Name else v
  end
  for i,c in ipairs({{'AnimalWater','Water'},{'AnimalRarity','Rarity'},{'AnimalSpecies','Species'}})do
-  local key,caption=table.unpack(c);local b=button(p,'FilterMenu_'..key,field(key,caption)..(if compact then ''else ' ▾'),true,redraw(s,function()s.AnimalFilterMenu=if s.AnimalFilterMenu==key then nil else key end,false),if s.AnimalFilterMenu==key then 'primary'else 'dark',(i-1)/3,56+extra,1/3,44+extra,if i==1 then 9 else 3,-10);if compact then narrowText(b,12)end
+  local key,caption=table.unpack(c);local b=button(p,'FilterMenu_'..key,field(key,caption)..(if compact then ''else ' ▾'),true,redraw(s,function()s.AnimalFilterMenu=if s.AnimalFilterMenu==key then nil else key end,false),if s.AnimalFilterMenu==key then 'primary'else 'dark',if wide then (i+3)/7 else (i-1)/3,if wide then 7 else 56+extra,if wide then 1/7 else 1/3,44+extra,if not wide and i==1 then 9 else 3,-10);if compact or wide then narrowText(b,12)end
  end
  local values={{Value='All',Label='All'}}
  local fieldKey=s.AnimalFilterMenu
@@ -447,7 +558,25 @@ local function resetIfStale(s,allRows)
  end
 end
 local function inspect(s,body,e)
- local extra=T.textExtra();local compact=body.Size.X.Offset<=300;local valuePad=if compact and e.AttractionPoints~=nil then 30 else 0;local d=card(body,'SpecimenDetail_'..e.Id,335+extra*5+valuePad,true,hue(e.Rarity));heroArt(s,d,e,12,12,80,80)
+ local extra=T.textExtra();local compact=body.Size.X.Offset<=300;local wide=body.Size.X.Offset>=520
+ local valuePad=if compact and e.AttractionPoints~=nil then 30 else 0;local d
+ if wide then
+  d=card(body,'SpecimenDetail_'..e.Id,279+extra*6,true,hue(e.Rarity))
+  local artW=math.floor((body.Size.X.Offset-30)*.36);local artH=math.min(191,math.floor(artW*.74));heroArt(s,d,e,12,12,artW,artH)
+  local x=artW+25
+  local function right(name,txt,size,y,h,bold,color)label(d,name,txt,size,0,y,1,h,{Bold=bold,Color=color,Offset=x,Width=-x-12,Wrap=true})end
+  right('Name',titleName(e),24,6,33+extra,true,P.HudText)
+  right('Quality',e.Rarity..' · '..e.Quality,14,39+extra,25+extra,true,hue(e.Rarity))
+  right('Mass',V.formatKg(e.MassKg)..' · '..e.Count..' fish',17,65+extra*2,24+extra,true,P.HudText)
+  right('Size',sizeBreakdown(e),14,90+extra*3,25+extra,false,P.HudMuted)
+  right('Water',e.WaterType..' · '..locName(e),15,115+extra*4,22,true,P.HudText)
+  right('Value',priceText(e)..(if e.AttractionPoints~=nil then ' · Base appeal: '..exact(e.AttractionPoints)else ''),14,137+extra*4,33+extra,true,P.Gold)
+  local inc=V.income(s.Model.Private,e)
+  right('IncomeStatus',if inc.Displayed then 'Income: shared aquarium pool'..(if e.Count>1 then ' · one school entry'else '') elseif e.Location=='Exhibited' then 'Display status updating' else 'Income: 0 Coins/s'..(if e.Count>1 then ' · one school entry'else ''),14,171+extra*5,33+extra,true,if inc.Displayed then P.Mint else P.HudMuted)
+  right('Date','Captured: '..V.date(e.CapturedAt),13,205+extra*6,23,false,P.HudMuted)
+  button(d,'CloseSpecimen','BACK TO COLLECTION',true,closeGallery(s,'AnimalGalleryScroll',function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end),'dark',nil,230+extra*6,nil,44)
+ else
+  d=card(body,'SpecimenDetail_'..e.Id,335+extra*5+valuePad,true,hue(e.Rarity));heroArt(s,d,e,12,12,80,80)
  label(d,'Name',titleName(e),22,0,5,1,38+extra,{Bold=true,Color=P.HudText,Offset=104,Width=-116,Wrap=true})
  label(d,'Quality',e.Rarity..' · '..e.Quality,14,0,44+extra,1,35+extra,{Color=hue(e.Rarity),Offset=104,Width=-116,Wrap=true})
  simple(d,'Mass',V.formatKg(e.MassKg)..'  ·  '..e.Count..' fish',18,95+extra*2,29,true,P.HudText,true)
@@ -463,7 +592,8 @@ local function inspect(s,body,e)
  local inc=V.income(s.Model.Private,e)
  simple(d,'IncomeStatus',if inc.Displayed then 'Income: shared aquarium pool'..(if e.Count>1 then ' · one school entry'else '') elseif e.Location=='Exhibited' then 'Display status updating' else 'Income: 0 Coins/s'..(if e.Count>1 then ' · one school entry'else ''),14,213+extra*4+valuePad,36+extra,true,if inc.Displayed then P.Mint else P.HudMuted,true)
  simple(d,'Date','Captured: '..V.date(e.CapturedAt),13,252+extra*5+valuePad,26,false,P.HudMuted,true)
- button(d,'CloseSpecimen','BACK TO COLLECTION',true,redraw(s,function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end,true),'dark',nil,282+extra*5+valuePad,nil,44)
+ button(d,'CloseSpecimen','BACK TO COLLECTION',true,closeGallery(s,'AnimalGalleryScroll',function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end),'dark',nil,282+extra*5+valuePad,nil,44)
+ end
  if e.Location=='Pod' then note(body,'PodReadOnly','In a sealed pod','Return and unload at your dock before managing this specimen.');return end
  if e.Location=='CrashEscrow'then note(body,'EscrowReadOnly','Awaiting recovery','Resolve the actual crash recovery offer first.');return end
  local a=dict(s.Model.Private.Aquarium);local tanks=dict(a.Tanks);local nearby=s.Model.Context.NearTankId
@@ -513,21 +643,23 @@ function V.animals(s,body)
   end
  end
  resetIfStale(s,allRows)
- local top=card(body,'CollectionSummary',119+extra*3);pictogram(top,'Fish',12,5,25,25,P.Cyan);label(top,'Kicker','YOUR AQUARIUM',14,0,4,1,22+extra,{Bold=true,Color=P.White,Offset=43,Width=-55})
- local fish=0;for _,entry in ipairs(allRows)do fish+=entry.Count end
- simple(top,'CollectionCount',exact(#allRows)..' entries · '..exact(fish)..' fish',21,26+extra,42+extra,true,P.HudText,true)
- simple(top,'AquariumIncome',V.poolRateText(V.income(p,nil).PoolCoinsPerMin),13,67+extra*2,44+extra,true,P.Mint,true)
- renderFilters(s,body,allRows)
  local rows=V.specimenRows(p,s.Catalog,filterModel(s));local result=V.page(rows,s.AnimalPage,s.Model.SelectedSpecimen)
  s.AnimalPage=result.Page;s.Model.SelectedSpecimen=result.Selected
  if not result.Selected then s.SaleConfirm=nil end
- if result.Hero then inspect(s,body,result.Hero)end
+ if result.Hero then inspect(s,body,result.Hero);return end
+ local wide=body.Size.X.Offset>=520;local top=card(body,'CollectionSummary',if wide then 37+extra else 72+extra*2)
+ local fish=0;for _,entry in ipairs(allRows)do fish+=entry.Count end
+ label(top,'CollectionCount',exact(#allRows)..' entries · '..exact(fish)..' fish',19,0,4,if wide then .48 else 1,31+extra,{Bold=true,Color=P.HudText,Wrap=true})
+ label(top,'AquariumIncome',V.poolRateText(V.income(p,nil).PoolCoinsPerMin),13,if wide then .48 else 0,if wide then 4 else 34+extra,if wide then .52 else 1,31+extra,{Bold=true,Color=P.Mint,Offset=if wide then 2 else 12,Width=if wide then -10 else -24,Wrap=true})
+ renderFilters(s,body,allRows)
+ galleryRows(body,result.Items,'SpecimenGallery',function(row,e,layout,col)
+  galleryTile(s,row,e.Id,e,layout,col,'Details',openGallery(s,'AnimalGalleryScroll',function()s.Model.SelectedSpecimen=e.Id;s.SaleConfirm=nil end),false)
+ end)
  if result.Pages>1 then
   local f=card(body,'CollectionPagination',57+extra);button(f,'PreviousPage','‹ PREV',result.Page>1,redraw(s,function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil;s.AnimalPage=result.Page-1 end,true),'dark',0,6,.28,44+extra,9,-12)
   label(f,'PageLabel',result.Page..' / '..result.Pages..' · '..result.Total,13,.28,5,.44,46+extra,{Bold=true,Color=P.HudText,X=Enum.TextXAlignment.Center,Offset=2,Width=-4,Wrap=true})
   button(f,'NextPage','NEXT ›',result.Page<result.Pages,redraw(s,function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil;s.AnimalPage=result.Page+1 end,true),'dark',.72,6,.28,44+extra,3,-12)
  end
- for _,e in ipairs(result.Items)do summaryCard(s,body,e,true)end
  if result.Total==0 then note(body,'EmptyCollection','No matching specimens','Try another filter, or secure fish and return to your dock.')end
 end
 local function ratio(a,b)return if finite(a)and finite(b)and b>0 then math.clamp(a/b,0,1) else 0 end

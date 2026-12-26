@@ -29,6 +29,48 @@ local geo=M.Geography(C,false);local mini=M.Geography(C,true)
 chk(#geo.Regions==2 and #geo.Zones==4 and #geo.Plots==6 and #geo.Landmarks==7 and #mini.Landmarks==3,"exact actual sparse public geometry")
 chk(#geo.Land==24 and #geo.LandCore==24 and #geo.Shore==64 and #mini.Shore==16,"bounded authored shoreline and actual top-ring primitives")
 chk(#geo.Infrastructure==7,"exact actual promenade+approach+peninsula+four pontoon footprints")
+-- Original contour art uses only known public terrain and actual authored
+-- coordinates. No private boss, fish spawn, survey marker or extra zone.
+local zones={}
+for _,z in ipairs(C.Zones)do zones[z.Id]=z end
+local publicSites={}
+for _,site in ipairs(C.HabitatSites)do if site.Id~="ResearchMarker" then publicSites[site.Id]=site end end
+local atlasCount=0;local contourCount=0
+for _,row in ipairs(geo.Atlas)do
+ local zone=zones[row.Id];chk(zone and row.FloorY==zone.FloorY,"real authored depth datum")
+ for _,site in ipairs(row.Sites)do
+  local original=publicSites[site.Id]
+  chk(original and original.Position==site.Position and original.ZoneId==row.Id,"atlas site exact authoritative public scene location")
+  atlasCount+=1
+ end
+ for _,layer in ipairs(row.Layers)do
+  chk(#layer.Lines<=56,"bounded contour primitive count")
+  contourCount+=#layer.Lines
+  for _,line in ipairs(layer.Lines)do
+   for _,p in ipairs({line.A,line.B})do
+    chk(math.abs(p.X-zone.Center.X)<=zone.HalfExtents.X+.001 and math.abs(p.Z-zone.Center.Z)<=zone.HalfExtents.Z+.001,"terrain contour remains within real habitat extent")
+   end
+  end
+ end
+end
+chk(#geo.Atlas==4 and atlasCount==59 and contourCount>50 and contourCount<=224,"four real terrain fields; stable bounded detail")
+local compactSites=0
+for _,row in ipairs(mini.Atlas)do
+ chk(#row.Layers==0,"no tiny-map contour geometry")
+ for _,site in ipairs(row.Sites)do chk(publicSites[site.Id] and publicSites[site.Id].Position==site.Position,"mini uses exact same real site");compactSites+=1 end
+end
+chk(compactSites<=atlasCount and compactSites>=30,"mini bounded representative authored terrain")
+chk(#geo.Buildings==6 and #geo.Services==2,"exact permanent hall and service footprints")
+for _,h in ipairs(geo.Buildings)do
+ local p=C.PlotCenters[h.Id];local room=C.Rooms.StarterHall
+ chk(h.Size==room.Size and math.abs(h.Position.X-p.Position.X)<.001 and math.abs(h.Position.Z-(p.Position.Z+(p.Yaw==0 and -19 or 19)))<.001,"real permanent StarterHall rotated footprint")
+end
+chk(geo.Services[1].Position==C.ResearchPoint and geo.Services[2].Position==C.ServicesPoint,"only real island service marker centers")
+local fresh=C.Regions.Freshwater;local salt=C.Regions.Saltwater
+chk(M.RegionAccess(C,{Frame=Sub.getFrame("GUPPY-01")},fresh)==true and M.RegionAccess(C,{Frame=Sub.getFrame("GUPPY-01")},salt)==false,"actual Guppy salinity certificate only")
+chk(M.RegionAccess(C,{Frame=Sub.getFrame("MANTA-02")},fresh)==false and M.RegionAccess(C,{Frame=Sub.getFrame("MANTA-02")},salt)==true,"actual Manta certificate only")
+chk(M.RegionAccess(C,{Frame=Sub.getFrame("KRAKEN-04")},fresh)==true and M.RegionAccess(C,{Frame=Sub.getFrame("KRAKEN-04")},salt)==true,"actual Kraken dual salinity")
+chk(M.RegionAccess(C,{},fresh)==nil,"no fictional unknown-frame lock")
 for _,inner in ipairs(geo.LandCore)do chk(inner.W>0 and inner.H>0,"actual source land core bands")end
 for _,p in ipairs(geo.Plots)do chk(M.IsLand(C,p.Position),"all six aquariums on actual island")end
 for _,m in ipairs(geo.Landmarks)do

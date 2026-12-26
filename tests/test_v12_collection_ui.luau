@@ -101,8 +101,8 @@ local function checkBounds(root,w,h)
   checkBounds(o,ow,oh)
  end end
 end
-s:refreshModal();check(viewports()==0,'no unapproved row clones');check(textContains('9.225 kg') and textContains('Perfect'),'native actual school mass and quality');check(textContains('Sale: 364 Coins') and textContains('Stored · no income') and textContains('Display · shared income') and textContains('Coins/s'),'explicit sale vs pool vs stored labels');check(#widgets('FishSymbol_PEBBLEFIN')==1 and #widgets('RoundBody')==1 and #widgets('FishSymbol_BRISTLEBACK')==1 and #widgets('DorsalSpine1')==1 and #widgets('NeedleSnout')==1,'distinct native known silhouettes actually rendered');checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
-click('Details',mixed);check(textContains('1 small · 0 standard · 1 large') and textContains('Income: 0 Coins/s') and textContains('Base appeal: 14'),'actual mixed histogram, zero stored income, once-counted appeal');check(not button('ExhibitHere') or button('ExhibitHere').Active==false,'no impossible tank action');check(viewports()==0,'unapproved detail still glyph')
+s:refreshModal();check(viewports()==0,'no unapproved row clones');check(not textContains('9.225 kg') and not textContains('Sale:') and textContains('On display')and textContains('Stored') and textContains('Coins/s'),'gallery concise only, economics details separate');check(#widgets('FishSymbol_PEBBLEFIN')==1 and #widgets('RoundBody')==1 and #widgets('FishSymbol_BRISTLEBACK')==1 and #widgets('DorsalSpine1')==1 and #widgets('NeedleSnout')==1,'distinct native known silhouettes actually rendered');checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
+click('Details',mixed);check(textContains('1 small · 0 standard · 1 large') and textContains('9.225 kg') and textContains('Perfect') and textContains('Sale: 364 Coins') and textContains('Income: 0 Coins/s') and textContains('Base appeal: 14')and not button('Details'),'contextual exact detail without gallery, mixed histogram, mass, price, zero stored income and once-counted appeal');check(not button('ExhibitHere') or button('ExhibitHere').Active==false,'no impossible tank action');check(viewports()==0,'unapproved detail still glyph')
 click('CloseSpecimen');check(model.SelectedSpecimen==nil,'detail closes')
 click('FilterMenu_AnimalWater');click('Option_3');check(s.AnimalWater=='Saltwater'and textContains('Needlefin')and not textContains('Bristleback'),'actual water filter callback')
 click('FilterMenu_AnimalWater');click('Option_1');click('FilterMenu_AnimalRarity');click('Option_4');check(s.AnimalRarity=='Rare'and textContains('Bristleback')and textContains('Needlefin')and not textContains('Pebblefin'),'actual rarity callback')
@@ -111,7 +111,7 @@ click('FilterMenu_AnimalSpecies');click('Option_1');click('Details',second);chec
 local cmds=#s.Commands;s:refreshModal();click('FavouriteSpecimen');check(#s.Commands==cmds+1 and s.Commands[#s.Commands].Action=='FavouriteSpecimen'and s.Commands[#s.Commands].Data.SpecimenId==second,'exact owner favourite callback')
 check(button('StoreSpecimen').Active==false,'cannot store through distant tank');model:setContext({OwnPlot=true,NearTankId='TankStarterA'});s:refreshModal();click('StoreSpecimen');check(s.Commands[#s.Commands].Action=='Store'and s.Commands[#s.Commands].Data.SpecimenId==second,'exact nearby store')
 cmds=#s.Commands;click('SellSpecimen');check(#s.Commands==cmds and button('ConfirmPermanentSale'),'sale requires explicit confirmation');local confirm=button('ConfirmPermanentSale');model:setContext({OwnPlot=false});confirm.Activated:Fire();check(#s.Commands==cmds,'stale sale callback revalidates real owner context');model:setContext({OwnPlot=true,NearTankId='TankStarterA'});local oldPrivate=model.Private;local fakeGeneration=Profile.Copy(oldPrivate);fakeGeneration.Generation=oldPrivate.Generation+1;model.Private=fakeGeneration;confirm.Activated:Fire();check(#s.Commands==cmds,'stale sale callback rejects newly admitted generation');model.Private=oldPrivate;model:setContext({OwnPlot=true,NearTankId='TankStarterA'});s:refreshModal();click('ConfirmPermanentSale');check(#s.Commands==cmds+1 and s.Commands[#s.Commands].Action=='Sell'and s.Commands[#s.Commands].Data.Confirm==true and s.Commands[#s.Commands].Data.SpecimenId==second,'exact approved confirm payload')
-local fields={'ClassName','Name','Visible','Enabled','Size','Position','AnchorPoint','Rotation','BackgroundColor3','BackgroundTransparency','ZIndex','LayoutOrder','CornerRadius','Thickness','Color','Transparency','Text','Font','TextSize','TextColor3','TextStrokeColor3','TextStrokeTransparency','TextWrapped','TextTruncate','TextXAlignment','TextYAlignment','Padding','PaddingLeft','PaddingRight','PaddingTop','PaddingBottom','CanvasPosition','ClipsDescendants','Selectable','Active','Scale'}
+local fields={'ClassName','Name','Visible','Enabled','Size','Position','AnchorPoint','Rotation','BackgroundColor3','BackgroundTransparency','ZIndex','LayoutOrder','CornerRadius','Thickness','Color','Transparency','Text','Font','TextSize','TextColor3','TextStrokeColor3','TextStrokeTransparency','TextWrapped','TextTruncate','TextXAlignment','TextYAlignment','Padding','PaddingLeft','PaddingRight','PaddingTop','PaddingBottom','CanvasPosition','ClipsDescendants','Selectable','Active','Scale','Image','ScaleType'}
 local function convert(v)
  local ty=typeof(v);if ty=='UDim2' then return {v.X.Scale,v.X.Offset,v.Y.Scale,v.Y.Offset}elseif ty=='UDim'then return {v.Scale,v.Offset}elseif ty=='Vector2' then return {v.X,v.Y}elseif ty=='Color3' then return {v.R,v.G,v.B}elseif ty=='ColorSequence'then local a={};for _,k in ipairs(v.Keypoints)do table.insert(a,{k.Time,k.Value.R,k.Value.G,k.Value.B})end;return a elseif ty=='EnumItem'then return tostring(v):match('([^%.]+)$')elseif type(v)=='string' or type(v)=='number'or type(v)=='boolean'then return v end
 end
@@ -119,11 +119,58 @@ local function serial(o)local t={};for _,k in ipairs(fields)do local val=convert
 local shots={};local function shot(name,w,h)
  s.Width=w;s.Height=h;s:refreshModal();checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset);shots[name]={Size={w,h},Tree=serial(screen)}
 end
-s.SaleConfirm=nil;s.Model.SelectedSpecimen=nil;s.Panel='Index';s:refreshModal();check(textContains('3 / 6 species') and not textContains('Dartfin')and textContains('Undiscovered')and #widgets('FishSymbol_DARTFIN')==0 and #widgets('FishSymbol_MIREMAW')==0,'actual discovery summary and hidden entries without species symbol')
-shot('collection_index_phone',390,844);click('InspectDiscovery','Discovery_PEBBLEFIN');check(textContains('Lifetime: 2') and textContains('1 owned') and textContains('1 displayed')and textContains('UTC'),'index actual record fields');shot('collection_index_detail_phone',390,844)
-shot('collection_index_detail_small',280,653);s.IndexSelectedSpecies=nil;s.Panel='Animals';s.Model.SelectedSpecimen=nil;shot('collection_animals_phone',390,844);shot('collection_animals_small',280,653)
-s.Model.SelectedSpecimen=second;shot('collection_display_income_phone',390,844);check(textContains('Income: shared aquarium pool'),'displayed specimen detail explicitly pooled');s.Model.SelectedSpecimen=mixed;shot('collection_animals_detail_phone',390,844);shot('collection_animals_detail_small',280,653);shot('collection_animals_detail_desktop',480,720);gui.PreferredTextSize='Largest';shot('collection_animals_detail_large_text',390,844);gui.PreferredTextSize='Normal'
+s.SaleConfirm=nil;s.Model.SelectedSpecimen=nil;s.Panel='Index';s:refreshModal()
+check(textContains('3 / 6 species') and not textContains('Dartfin')and textContains('Undiscovered')and #widgets('FishSymbol_DARTFIN')==0 and #widgets('FishSymbol_MIREMAW')==0,'actual discovery summary and hidden entries without species symbol')
+check(#widgets('UnknownArtwork')==4 and #widgets('CollectionArtwork_PEBBLEFIN')==1 and #widgets('ArtPending')==3,'known fallback art region and undiscovered generic tiles')
+check(viewports()==0,'no per-cell 3D clone')
+local firstGrid=Native.galleryLayout(960,550,0);check(firstGrid.Columns==5 and Native.galleryLayout(620,220,0).Columns==4 and Native.galleryLayout(344,800,0).Columns==2,'actual responsive desktop/landscape/portrait columns')
+shot('collection_index_native_fallback_landscape',844,390)
+-- Explicitly simulated import, using a private fixture-only URI with no
+-- production ID. Runtime code never supplies invented IDs. The PNG renderer
+-- reads independent original card artwork by the actual discovered node key.
+local holders={}
+for _,id in ipairs(Native.SpeciesOrder)do local o=inst('ImageLabel');o.Name=id;o.Image='rbxassetid://1';o:SetAttribute('TT_VerifiedCollectionPreview',true);holders[id]=o end
+s.Actions.getCreatureImage=function(id)return holders[id]end
+s:refreshModal();check(#widgets('CollectionImage_PEBBLEFIN')==1 and #widgets('CollectionImage_BRISTLEBACK')==1 and #widgets('CollectionImage_NEEDLEFIN')==1 and #widgets('CollectionImage_DARTFIN')==0 and #widgets('CollectionImage_MIREMAW')==0 and #widgets('UnknownArtwork')==4 and #widgets('ArtPending')==0,'exact image references only on discovered tiles')
+local peb=holders.PEBBLEFIN
+peb:SetAttribute('TT_VerifiedCollectionPreview',false);s:refreshModal();check(#widgets('CollectionImage_PEBBLEFIN')==0 and #widgets('ArtPending')==1,'unverified holder rejected')
+peb:SetAttribute('TT_VerifiedCollectionPreview',true);peb.Image='rbxassetid://0';s:refreshModal();check(#widgets('CollectionImage_PEBBLEFIN')==0,'zero ID rejected');peb.Image='rbxassetid://1';peb.Name='Wrong';s:refreshModal();check(#widgets('CollectionImage_PEBBLEFIN')==0,'wrong named holder rejected');peb.Name='PEBBLEFIN'
+shot('collection_index_phone',390,844);shot('collection_index_landscape',844,390);shot('collection_index_landscape_small',720,320);shot('collection_index_landscape_640',640,360);shot('collection_index_desktop',1024,650)
+click('IndexFilter_Found');check(#widgets('UnknownArtwork')==0 and #widgets('CollectionImage_PEBBLEFIN')==1,'found filter only reveals records');click('IndexFilter_All')
+s.Body.CanvasPosition=Vec2.new(0,72);click('InspectDiscovery','Discovery_PEBBLEFIN');check(textContains('Lifetime: 2') and textContains('1 owned') and textContains('1 displayed')and textContains('UTC')and #widgets('InspectDiscovery')==0,'actual contextual index record only')
+click('CloseDiscovery');check(s.Body.CanvasPosition.Y==72 and #widgets('InspectDiscovery')==3,'back restores actual gallery scroll')
+click('InspectDiscovery','Discovery_PEBBLEFIN');shot('collection_index_detail_phone',390,844);shot('collection_index_detail_small',280,653);shot('collection_index_detail_landscape',844,390);s.IndexSelectedSpecies=nil
+s.Panel='Animals';s.Model.SelectedSpecimen=nil;shot('collection_animals_phone',390,844);shot('collection_animals_small',280,653)
+s.Model.SelectedSpecimen=second;shot('collection_display_income_phone',390,844);check(textContains('Income: shared aquarium pool'),'displayed specimen detail explicitly pooled');s.Model.SelectedSpecimen=mixed
+shot('collection_animals_detail_phone',390,844);shot('collection_animals_detail_small',280,653);shot('collection_animals_detail_desktop',900,650);shot('collection_animals_detail_landscape',844,390);gui.PreferredTextSize='Largest';shot('collection_animals_detail_large_text',390,844);shot('collection_animals_detail_landscape_large_text',844,390);gui.PreferredTextSize='Normal'
 s.Model.SelectedSpecimen=nil;s.AnimalFilterMenu='AnimalSpecies';shot('collection_species_filter_phone',390,844);s.AnimalFilterMenu=nil
+-- Build a genuinely varied, full 12-item gallery through canonical capture
+-- and bank rules; no hand-constructed DTOs or imaginary ownership.
+for i=1,11 do
+ local id=Creature.Order[(i-1)%#Creature.Order+1];local d=Creature.Get(id);local frame=if id=='NEEDLEFIN'or id=='GLOWGILL'then 'MANTA-02'else 'TORTOISE-03'
+ local key='fixture:7:2:trip:'..(i+3);catch(id,if i%3==0 then 'Small' elseif i%3==1 then 'Standard' else 'Large',1,if i%3==0 then 'Perfect'else 'Secure',frame,nil,key);check(Rules.Unload(p,now+20+i,key),'actual diverse gallery bank')
+end
+check(model:profile(view(p)),'accepted new real profile')
+s.AnimalFilter='All';s.AnimalSpecies='All';s.AnimalRarity='All';s.AnimalWater='All';s.AnimalPage=1
+s:refreshModal();check(#widgets('Details')==12 and viewports()==0,'full page of 12 real image tiles, zero viewports')
+shot('collection_animals_landscape',844,390);shot('collection_animals_landscape_small',720,320);shot('collection_animals_landscape_640',640,360);shot('collection_animals_desktop',1024,650)
+s.Width=844;s.Height=390;s:refreshModal();s.Body.CanvasPosition=Vec2.new(0,170);shots.collection_animals_landscape_scrolled={Size={s.Width,s.Height},Tree=serial(screen)}
+click('NextPage');check(s.AnimalPage==2 and #widgets('Details')==2,'native pagination beyond complete 12-image page');click('PreviousPage');check(s.AnimalPage==1 and #widgets('Details')==12,'previous page restored')
+s.Panel='Index';s.IndexSelectedSpecies=nil;shot('collection_index_full_desktop',1024,650);shot('collection_index_full_landscape',844,390)
+check(#widgets('UnknownArtwork')==1 and #widgets('CollectionImage_MIREMAW')==0,'six actual ordinary species discovered, giant hidden')
+-- Endgame-only visual fixture: satisfy actual eligibility, execute real
+-- secure/unload, then show that the Apex artwork/trophy is genuinely unlocked.
+local apex=Profile.Copy(p);apex.Tier=4;apex.ActiveFrame='KRAKEN-04';apex.OwnedFrames['KRAKEN-04']=Profile.Copy(apex.OwnedFrames['GUPPY-01'])
+apex.OwnedFrames['KRAKEN-04'].Modules.HullReinforcement=1;apex.OwnedFrames['KRAKEN-04'].Modules.PressureSeal=1;apex.Milestones.DeepGrottoSurvey=true
+check(Rules.CanStartMiremaw(apex),'actual complete endgame fixture eligibility');local apTrip='fixture:7:2:trip:50'
+local bossOK,bossReceipt=Rules.SecureSpecimen(apex,'MIREMAW','Standard','KRAKEN-04',1,'Perfect',now+80,nil,apTrip)
+check(bossOK and bossReceipt.SpeciesId=='MIREMAW','actual Apex secure')
+check(Rules.Unload(apex,now+85,apTrip),'actual Apex bank')
+check(model:profile(view(apex)),'accepted banked Apex profile')
+shot('collection_index_completed_desktop',1024,650);shot('collection_index_completed_landscape',844,390)
+check(#widgets('CollectionImage_MIREMAW')==1 and #widgets('UnknownArtwork')==0 and textContains('Apex: recorded'),'the seventh picture only reveals after actual Apex secure')
+click('InspectDiscovery','Discovery_MIREMAW');check(textContains('Miremaw Keeper · trophy banked'),'banked trophy proof, not guessed');shot('collection_index_apex_detail_desktop',1024,650);s.IndexSelectedSpecies=nil
+
 -- Native cargo buttons cannot mutate owner data even with a forged action call.
 local full=Profile.New(7,now);full.Generation=1;full.PlotId='Plot01';full.Tutorial.Skipped=true;local ok2,r2=Rules.SecureSpecimen(full,'PEBBLEFIN','Standard','GUPPY-01',1,'Perfect',now+2,nil,trip);check(ok2,'new real cargo render')
 vehicle.Phase='Flight';vehicle.Revision=2;model:vehicle(vehicle);model:profile(view(full));local cv=Rules.CaptureView(full);cv.SessionId=trip;cv.ExpeditionId=trip;cv.Phase='IDLE';cv.ServerTime=now+2;model:capture(cv);s.Panel='Inventory';s:refreshModal()
