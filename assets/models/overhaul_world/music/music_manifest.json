@@ -1,0 +1,81 @@
+{
+  "Schema": 1,
+  "Revision": 2,
+  "TransposeSemitones": -2,
+  "TempoBPM": 60,
+  "Title": "Where Quiet Waters Meet",
+  "Key": "Music.ExplorationLoop",
+  "TemplateName": "Music_ExplorationLoop",
+  "RobloxSoundId": null,
+  "Category": "Music",
+  "Looped": true,
+  "DurationSeconds": 96,
+  "SampleRate": 48000,
+  "Channels": 2,
+  "WAV": {
+    "File": "Music_ExplorationLoop.wav",
+    "Bytes": 18432044,
+    "SHA256": "c8073565b3d86658f2e70b4b507ffa1bac34f54be4c3980ba4e7981d56550fcf"
+  },
+  "AuditionMP3": {
+    "File": "Music_ExplorationLoop_Preview.mp3",
+    "Bytes": 1921164,
+    "SHA256": "9461fd6e119efcf739f0d71457489fc81ed7353e7fdfba5555942d5a1ddce16f"
+  },
+  "Authoring": "Entirely original score and procedural instrument synthesis. No external musical works, protected melodies, samples, or recordings used.",
+  "Source": "tools/gen_overhaul_theme_music.py",
+  "MusicalDirection": "Calm peaceful open-ocean wonder; soft struck-string piano, warm ambient strings, sparse quiet wooden mallet and nylon notes, no vocals or drums. Constant base theme, not combat music.",
+  "ImportNotes": "Import WAV only (PCM16); a verified Sound named Music_ExplorationLoop under V12 Templates Audio; set TT_VerifiedCue=true only after actual authorized upload/import, Looped=true under separate music bus. Preview MP3 is for audition, not the seamless master.",
+  "MixValidation": {
+    "IntegratedLUFS": -21.5,
+    "LoudnessRangeLU": 2.3,
+    "TruePeakDBTP": -9.8,
+    "RMSDBFS": -23.26742935180664,
+    "SamplePeakDBFS": -9.810813903808594,
+    "ClippedSamples": 0,
+    "DCOffset": [
+      -4.504394635063136e-09,
+      5.803932001668954e-09
+    ],
+    "StereoCorrelation": 0.8267412015708925,
+    "BoundaryStep": [
+      0.0023194067180156708,
+      0.00021363049745559692
+    ],
+    "OrdinaryStepP99": [
+      0.009216591715812683,
+      0.01031525433063507
+    ],
+    "BarRMSDBFS": [
+      -24.15,
+      -23.33,
+      -22.99,
+      -23.96,
+      -22.0,
+      -22.61,
+      -22.78,
+      -23.07,
+      -22.23,
+      -22.87,
+      -22.77,
+      -22.29,
+      -22.88,
+      -22.69,
+      -23.37,
+      -23.74,
+      -23.39,
+      -23.78,
+      -23.79,
+      -23.5,
+      -24.5,
+      -24.13,
+      -25.25,
+      -23.93
+    ],
+    "PreviewMeasured": {
+      "IntegratedLUFS": -21.9,
+      "LoudnessRangeLU": 2.3,
+      "TruePeakDBTP": -10.3
+    }
+  }
+}

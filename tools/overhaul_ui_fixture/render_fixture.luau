@@ -191,6 +191,27 @@ for _,device in ipairs({'Keyboard','Touch','Gamepad'})do
  local prev=pager.Body:FindFirstChild('PreviousPage',true);if pager.AnimalPage>1 then prev.Activated:Fire();check(pager.AnimalPage==1 and countViews(pager.Body)==12,'actual previous page bounded '..device)end
  pager.AnimalPage=84;pager.Model.SelectedSpecimen=nil;pager:refreshModal();check(countViews(pager.Body)==4,'last real page accessible '..device);check(not pager.Body:FindFirstChild('NextPage',true).Selectable,'last page disabled '..device);pager:destroy()
 end
+-- Real UI audio callback wiring. The local UI may only emit explicit
+-- panel/select cues; durable success/error/capture remains WorldAudio.
+mode='Keyboard';supportInput.TouchEnabled=false;supportInput.KeyboardEnabled=true;supportInput.GamepadEnabled=false
+local cues,requests={},{}
+local soundUI=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Settings={ReducedMotion=true},Actions={setInputEnabled=function()end,setContext=function()end,uiCue=function(key,gain)table.insert(cues,{Key=key,Gain=gain});return true end,owner=function(d)table.insert(requests,d)end,requestPlots=function()end,getFrameTemplate=function(id)return fixtureModel(id)end}})
+soundUI:setSession('fixtureWorld');soundUI:start();soundUI:applyVehicle(flightState('Docked'));soundUI:applyProfile(ownerState(false));soundUI:setContext({NearHarbor=true})
+check(#cues==0,'no UI audio during boot/snapshot/context')
+soundUI.Buttons.More.Object.Activated:Fire();check(#cues==1 and cues[1].Key=='UI.PanelOpen' and cues[1].Gain<1,'explicit More open once')
+soundUI:refreshModal();soundUI:_render();soundUI:open('More',true);check(#cues==1,'rebuild/unchanged open never sounds')
+local garageButton=soundUI.Body:FindFirstChild('Hangar',true);garageButton.Activated:Fire();check(#cues==2 and cues[2].Key=='UI.PanelOpen','explicit Garage navigation once')
+local container=soundUI.Wide or soundUI.Body;local nextFrame=container:FindFirstChild('NextFrame',true);nextFrame.Activated:Fire();check(#cues==3 and cues[3].Key=='UI.Select','actual frame selection click once')
+soundUI:refreshModal();check(#cues==3,'Garage rebuild no cue')
+soundUI.Close.Object.Activated:Fire();check(#cues==4 and cues[4].Key=='UI.PanelClose','explicit close once')
+soundUI:open('Quests');check(#cues==4,'automatic/programmatic opening silent')
+local weekly=soundUI.Body:FindFirstChild('Weekly',true);weekly.Activated:Fire();check(#cues==5 and cues[5].Key=='UI.Select','actual changed quest tab sound')
+soundUI.Body:FindFirstChild('Weekly',true).Activated:Fire();check(#cues==5,'unchanged tab silent')
+local d=soundUI.Model.Private.DailyRewards;soundUI:owner('ClaimDailyReward',{DayKey=d.DayKey,TrackIndex=d.NextIndex});check(#requests==1 and #cues==5,'no local confirm on owner request')
+local req=requests[1];soundUI:applyOwnerReceipt({Ok=false,Reason='RateLimited',RequestId=req.RequestId,Sequence=req.Sequence});check(#cues==5,'terminal owner error stays central')
+check(not soundUI:uiCue('UI.Confirm') and #cues==5,'UI cannot synthesize confirmed receipt sound')
+soundUI:setSession('differentWorld');check(#cues==5,'automatic session close silent')
+soundUI:destroy()
 print('Actual GUI callback protocol checks: '..count);tested:destroy()
 fs.writeFile('assets/previews/overhaul_ui/widget_fixture.json',serde.encode('json',out))
 print('Production GUI modules instantiated and serialized: '..tostring(#specs+#walkthrough)..' headless view fixtures')

@@ -29,7 +29,7 @@ local function actualTexture(reg,key)
 end
 function A.new(opts)
 	opts=opts or {};return setmetatable({mobile=opts.mobile==true,reducedMotion=opts.reducedMotion or function()return false end,
-		eventProvider=opts.eventProvider or function()return nil end,vehicleProvider=opts.vehicleProvider or function()return nil,nil end,
+		eventProvider=opts.eventProvider or function()return nil end,hullEventProvider=opts.hullEventProvider or function()return nil end,vehicleProvider=opts.vehicleProvider or function()return nil,nil end,
 		cameraProvider=opts.cameraProvider or function()return workspace.CurrentCamera end,worldProvider=opts.worldProvider or function()return workspace:FindFirstChild(Config.WorldModelName)end,now=opts.now or function()return workspace:GetServerTimeNow()end,
 		audio=opts.audio,vfxTemplates=opts.vfxTemplates or vfxTemplates,sunProvider=opts.sunProvider,raycast=opts.raycast,modelPivot=opts.modelPivot,markerPosition=opts.markerPosition,acc=.05,slow=1.5,spawnRate=0,trailCursor=0,burstCursor=0,bubbles={},trails={},bursts={},rays={},caustics={},plants={},buoys={},lastRoot=nil,markerCache={},searchlights={},sonarParts={},rain={},drive=0,causticScan=1,running=false},A)
 end
@@ -79,7 +79,83 @@ local function styleAt(pos)
 	-- retain old storm/grotto darkness.
 	return "Sunlit",zone,region
 end
-function A:_grade(key,impact,dt,surfaceStorm)
+-- The visual weather grade can be wider than a physical acoustic space.
+-- Region sound keys derive from actual world/room data, not the visual tint.
+-- A reserved expansion pad is not an indoor tank. The old whole-plot/above-
+-- water fallback also mislabeled distant open water as the dock.
+local function audioRegionAt(pos,world)
+	if not world or not world.Parent or typeof(pos)~="Vector3" or not(finite(pos.X) and finite(pos.Y) and finite(pos.Z)) then return nil end
+	if pos.Y<=Config.WaterlineY then
+		local reg=Config.RegionAt(pos);if not reg then return nil end
+		local zone=Config.ZoneAt(pos)
+		if reg.WaterType=="Saltwater" then return "Saltwater" end
+		if zone and zone.Id=="DeepGrotto" or pos.Y< -62 then return "DeepGrotto" end
+		if zone and zone.Id=="Rootmaze" then return "Rootmaze" end
+		return "Freshwater"
+	end
+	local plots=world:FindFirstChild("Plots")
+	if plots and pos.Y>Config.PlotFloorY+.15 and pos.Y<Config.PlotFloorY+14 then
+		for id,slot in pairs(Config.PlotCenters)do
+			-- These are the canonical two exact plot orientations (0 / 180).
+			local flip=slot.Yaw==180 and -1 or 1
+			local x,z=(pos.X-slot.Position.X)*flip,(pos.Z-slot.Position.Z)*flip
+			local y=pos.Y-slot.Position.Y
+			if math.abs(x)<=Config.PlotSize.X*.5 and math.abs(z)<=Config.PlotSize.Z*.5 then
+				local plot=plots:FindFirstChild(id);local actualRooms=plot and plot:FindFirstChild("Rooms")
+				if actualRooms then
+					for _,rid in ipairs(Config.RoomOrder)do
+						local r=Config.Rooms[rid]
+						if math.abs(x-r.Center.X)<r.Size.X*.5-.18 and math.abs(z-r.Center.Z)<r.Size.Z*.5-.18 and y<r.Size.Y-.1 then
+							local room=actualRooms:FindFirstChild(rid)
+							if room and room:GetAttribute("Unlocked")==true and room:GetAttribute("RoomId")==rid then
+								for _,tid in ipairs(r.Tanks)do
+									local tank=room:FindFirstChild(tid)
+									if tank and tank:IsA("Model") and tank:GetAttribute("TankId")==tid and tank:GetAttribute("RoomId")==rid and tank:FindFirstChild("FishBounds") then return "Aquarium" end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	-- Near-island shoreline margins and actual east-launch dock extension.
+	-- The final pontoon extends to X216.5; keep the nearby open-air harbor bed
+	-- only within an intentional acoustic margin of those built walkways.
+	local island=Config.Island
+	local nearIsland=math.abs(pos.X-island.Center.X)<=island.HalfExtents.X+14 and math.abs(pos.Z-island.Center.Z)<=island.HalfExtents.Z+14
+	local nearPier=pos.X>=119 and pos.X<=232 and math.abs(pos.Z)<=29
+	if nearIsland or nearPier then return "Dock" end
+	-- Outside the authored water plane, there is no fictitious ocean bed.
+	local water=Config.RegionAt(Vector3.new(pos.X,Config.WaterlineY,pos.Z))
+	if water then return "OpenWater" end
+	return nil
+end
+A.AudioRegionAt=audioRegionAt
+function A:_resetRegionCue()
+	if self.audio and (self.audioRegion~=nil or self.audioWorld~=nil) then self.audio:SetRegion(nil,0) end
+	self.audioRegion=nil;self.audioWorld=nil;self.audioCandidate=nil;self.audioCandidateAt=nil;self.audioRegionNext=nil
+end
+function A:_regionCue(pos,now)
+	if not self.audio then return end
+	local world=self.worldProvider()
+	if world~=self.audioWorld then
+		self:_resetRegionCue()
+		self.audioWorld=world;self.audioRegion=audioRegionAt(pos,world)
+		self.audioCandidate=self.audioRegion;self.audioCandidateAt=now;self.audioRegionNext=now+.22
+		self.audio:SetRegion(self.audioRegion,self.audioRegion and 1 or 0);return
+	end
+	if not world or not world.Parent then self:_resetRegionCue();return end
+	if now<(self.audioRegionNext or -math.huge) then return end
+	self.audioRegionNext=now+.22
+	local candidate=audioRegionAt(pos,world)
+	if candidate~=self.audioCandidate then self.audioCandidate=candidate;self.audioCandidateAt=now end
+	-- Approximately 0.44s of stable context before crossfading. Suppress rapid
+	-- camera near-doorway/surface jitter and let verified assets retry in place.
+	if candidate~=self.audioRegion and now-(self.audioCandidateAt or now)>=.30 then self.audioRegion=candidate end
+	self.audio:SetRegion(self.audioRegion,self.audioRegion and 1 or 0)
+end
+function A:_grade(key,impact,dt,surfaceStorm,cp,now)
 	local p=BLENDS[key];local intensity=impact and math.clamp(tonumber(impact.Intensity) or 0,0,1) or 0
 	local fog,tint,brightness,fogEnd,density,haze=p.Fog,p.Tint,p.Bright,p.FogEnd,p.Density,p.Haze
 	if impact and impact.Kind=="Stormfront" then fog=fog:Lerp(rgb(65,121,148),intensity*.48);tint=tint:Lerp(rgb(169,204,220),intensity*.42);brightness-=intensity*.045;fogEnd*=1-intensity*.24;density+=intensity*.06
@@ -105,8 +181,7 @@ function A:_grade(key,impact,dt,surfaceStorm)
 		at.Density+=(math.clamp(density,0,.35)-at.Density)*alpha;at.Haze+=(haze-at.Haze)*alpha
 		at.Glare+=(0.05-at.Glare)*alpha;at.Offset+=(.08-at.Offset)*alpha
 	end
-	local regionAudio=key=="Saltglass" and "Saltwater" or key=="DeepGrotto" and "DeepGrotto" or key=="Aquarium" and "Aquarium" or key=="Dock" and "Dock" or "Freshwater"
-	if self.audio then self.audio:SetRegion(regionAudio,1);self.audio:SetEvent(impact and impact.Kind or nil,math.max(intensity,skyStorm)) end
+	if self.audio then self:_regionCue(cp,now);self.audio:SetEvent(impact and impact.Kind or nil,math.max(intensity,skyStorm),skyStorm>0) end
 end
 -- Local-only native sky changes. Never replace any authored Sky, lighting
 -- clock or global weather object. Keep original values and restore exactly.
@@ -353,7 +428,15 @@ function A:_thrusters(dt,now)
 	self:_checkMarkers(root)
 	local search=state and root and (state.Phase=="Flight" or state.Phase=="Capture")
 	for _,light in ipairs(self.searchlights) do light.Enabled=search==true;light.Brightness=search and (state.SearchLightBright~=false and 1.30 or .20) or 0 end
-	if self.audio then self.audio:SetEngine(drive) end
+	if self.audio then
+  -- Normal motion stays silent. A single current-stress cue may be presented
+  -- at a genuine accepted strong current; cadence bounds descriptor copies.
+  local active=state and root and root.Parent and (state.Phase=="Flight"or state.Phase=="Capture")
+  if not active then self.lastHullSample=nil
+  elseif not self.lastHullSample or now-self.lastHullSample>=.1 then
+   self.lastHullSample=now;self.audio:OnCurrentStress(state,self.hullEventProvider())
+  end
+ end
 	if root and #self.markerCache>0 and surge>.10 then
 		self.spawnRate+=dt*(self.mobile and 6 or 13)*surge
 		while self.spawnRate>=1 do
@@ -365,9 +448,6 @@ function A:_thrusters(dt,now)
 				e.Part.Color=rgb(170,234,232);e.Part.Size=Vector3.one*.19
 			end
 		end
-	end
-	if drive>.48 and self.drive<=.20 and now-(self.lastThrustCue or -100)>1.2 and self.audio and root then
-		self.lastThrustCue=now;self.audio:PlayCue("Sub.Thruster",root.Position,nil,.70)
 	end
 	self.drive=drive
 	for _,e in ipairs(self.trails) do
@@ -479,10 +559,10 @@ end
 function A:Update(dt)
 	if not self.running then return end
 	dt=math.clamp(tonumber(dt) or 0,0,.15);self.acc+=dt;self.slow+=dt;self.causticScan+=dt
-	local camera=self.cameraProvider();if not camera then self:_restoreStormSky();for _,p in ipairs(self.rain)do p.Transparency=1 end;return end
+	local camera=self.cameraProvider();if not camera then self:_restoreStormSky();for _,p in ipairs(self.rain)do p.Transparency=1 end;if self.audio then self:_resetRegionCue();self.audio:SetEvent(nil,0) end;self.lastHullSample=nil;return end
 	self:_init();local cp=camera.CFrame.Position;local key,zone,region=styleAt(cp);local impact=self.eventProvider();local now=self.now()
 	local surfaceStorm=if cp.Y>.25 and key~="Aquarium"then math.clamp(tonumber(impact and impact.SurfaceStorm)or 0,0,1)else 0
-	self:_grade(key,impact,dt,surfaceStorm);self:_surfaceSky(surfaceStorm)
+	self:_grade(key,impact,dt,surfaceStorm,cp,now);self:_surfaceSky(surfaceStorm)
 	if surfaceStorm<=.16 then for _,p in ipairs(self.rain)do p.Transparency=1 end end
 	self:_thrusters(dt,now);self:_burstStep(dt);self:_sonarStep(now)
 	if self.slow>=1.3 then
@@ -506,7 +586,7 @@ function A:Stop()
 		self.lighting.FogColor=self.saved.FogColor;self.lighting.FogStart=self.saved.FogStart;self.lighting.FogEnd=self.saved.FogEnd
 		if self.atmosphere and self.atmosphere.Parent==self.lighting and self.saved.Atmosphere then for k,value in pairs(self.saved.Atmosphere) do self.atmosphere[k]=value end end
 	end
-	if self.audio then self.audio:SetRegion(nil,0);self.audio:SetEvent(nil,0);self.audio:SetEngine(0) end
+	if self.audio then self:_resetRegionCue();self.audio:SetEvent(nil,0) end;self.lastHullSample=nil
 	if self.root then self.root:Destroy();self.root=nil end
 	self.rays={};self.caustics={};self.bubbles={};self.trails={};self.bursts={};self.sonarParts={};self.rain={};self.sonar=nil
 	self.motionWorld=nil;self.causticHabitat=nil;self.causticRayParams=nil;self.lastSonarId=nil;self.lastCrashId=nil

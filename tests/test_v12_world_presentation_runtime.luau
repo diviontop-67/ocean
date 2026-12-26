@@ -194,15 +194,15 @@ for _,p in ipairs(e.root:GetChildren())do chk(p.Transparency==1,"expired world V
 -- Actual verified-template routing, independent ambience volume. Native Sound
 -- fixture uses explicit non-publishable string and injected play adapter.
 local Audio=load("WorldAudio");local audioFolder=r.Instance.new("Folder")
-for _,key in ipairs({"Sonar_Ping","Ambience_Freshwater","Sub_EngineLoop","Vehicle_ShieldHit","Vehicle_HullHit","Vehicle_ShieldRecharge","Vehicle_Crash","Capture_Servo","Capture_Grab","Capture_Secure","Capture_Perfect","Reward_Discovery","Aquarium_CoinCollect","Aquarium_RoomUnlock","Fish_DartWhoosh","Fish_BubbleChirp","Fish_GlowSignal","Sonar_HeavySignal","Miremaw_DeepSignal","Miremaw_TailSweep"})do local s=r.Instance.new("Sound");s.Name=key;s.SoundId="fixture://synthetic-native-sound";s:SetAttribute("TT_VerifiedCue",true);s.Parent=audioFolder end
+for _,key in ipairs({"Sonar_Ping","Ambience_Freshwater","Sub_EngineLoop","Vehicle_ShieldHit","Vehicle_HullHit","Vehicle_ShieldRecharge","Vehicle_Crash","Capture_Servo","Capture_Grab","Capture_Secure","Capture_Perfect","Reward_Discovery","Aquarium_CoinCollect","Aquarium_RoomUnlock","Fish_DartWhoosh","Fish_BubbleChirp","Fish_GlowSignal","Sonar_HeavySignal","Miremaw_DeepSignal","Miremaw_TailSweep","Miremaw_TellWarning","Miremaw_TetherStrain","Fish_NeedleFlick","Capture_TargetConfirm","Aquarium_RareExhibit","UI_Confirm"})do local s=r.Instance.new("Sound");s.Name=key;s.SoundId="fixture://"..key;s:SetAttribute("TT_VerifiedCue",true);s.Parent=audioFolder end
 local played=0;now=200
 local Species=require("../src/subcapture/CreatureCatalog")
 local audio=Audio.new({registry=function()return audioFolder end,now=function()return now end,volume=function()return .25 end,ambienceVolume=function()return .75 end,
 	speciesRarity=function(id)local e=Species.Get(id);return e and e.Rarity or nil end,
-	playSound=function(s)played+=1;s:SetAttribute("FixturePlayed",true)end})
+	soundFinished=function()return false end,verifiedSoundId=function(id)return type(id)=="string"and id:match("^fixture://")~=nil end,playSound=function(s)played+=1;s:SetAttribute("FixturePlayed",true)end})
 chk(audio:PlayCue("Sonar.Ping",v(0,-5,0),"accepted01"));eq(played,1);chk(not audio:PlayCue("Sonar.Ping",v(0,-5,0),"accepted01"))
 chk(not audio:PlayCue("NoInventedSound",nil,"missing"),"missing source never fakes SoundId")
-audio:SetRegion("Freshwater",1);audio:SetEngine(.5);eq(played,3)
+audio:SetRegion("Freshwater",1);eq(played,2);chk(audio.SetEngine==nil,"peaceful movement has no engine API");chk(not audio:PlayCue("Sub.EngineLoop",nil,"retired"),"obsolete verified engine never plays")
 audio:Update(.1);chk(audio.loops.Region.Sound.Volume>0 and audio.oneshots[1].Sound.Volume<=.34*.25+.001,"separate verified loop/oneshot gain")
 audio:Stop();eq(#audio.oneshots,0,"cue cleanup")
 -- Actual accepted state transitions, durable receipts and stale duplicates.
@@ -254,21 +254,21 @@ audio:OnCaptureView(sv,state0);eq(played,before+3,"no repeated aim cue")
 now+=1;sv.ServerTime=now;sv.Phase="TETHER";sv.Tether={Stage=1,StartedAt=now,State="SAFE"}
 audio:OnCaptureView(sv,state0);eq(played,before+3,"initial stable tether no fabricated strain")
 now+=.2;sv.ServerTime=now;sv.Tether.State="WARNING";audio:OnCaptureView(sv,state0);eq(played,before+4);local tw=lastAudio("Miremaw.TetherStrain")
-chk(math.abs(tw.Sound.PlaybackSpeed-.75)<1e-5,"strain pitch uses verified servo")
+chk(math.abs(tw.Sound.PlaybackSpeed-1)<1e-5,"distinct verified strain at authored pitch")
 audio:OnCaptureView(sv,state0);eq(played,before+4,"no tether warning spam")
 now+=.2;sv.ServerTime=now;sv.Tether.State="DANGER";audio:OnCaptureView(sv,state0);eq(played,before+5);lastAudio("Miremaw.TetherStrain")
 now+=.2;sv.ServerTime=now;sv.Tether.State="WARNING";audio:OnCaptureView(sv,state0);eq(played,before+5,"one cue per actual tether tier")
 audio:Stop();before=played;sv=sonic();state0.WaterType="Saltwater"
 local fish={Id="Needle1",SpeciesId="NEEDLEFIN",WaterType="Saltwater",Position=state0.Position+v(0,0,8),State="ACTIVE",StateSince=now,Telegraph={Kind="Ranged",StartsAt=now-1.45}}
 sv.Creatures={fish};audio:OnCaptureView(sv,state0);eq(played,before+1,"actual Needlefin ranged phase");local nf=lastAudio("Fish.NeedleFlick")
-chk(math.abs(nf.Sound.PlaybackSpeed-1.28)<1e-5,"distinct sharper original water-flick pitch")
+chk(math.abs(nf.Sound.PlaybackSpeed-1)<1e-5,"distinct exact verified water flick at authored pitch")
 audio:OnCaptureView(sv,state0);eq(played,before+1,"no repeated ranged cue")
 now+=.2;sv.ServerTime=now;fish.State="CRUISE";fish.SpeciesId="GLOWGILL";fish.Telegraph=nil
 audio:OnCaptureView(sv,state0);eq(played,before+2,"actual nearby calm luminous fish");lastAudio("Fish.GlowSignal")
 audio:OnCaptureView(sv,state0);eq(played,before+2,"calm species cooldown")
-now+=8;sv.ServerTime=now;fish.Position=state0.Position+v(0,0,25)
+now+=20;sv.ServerTime=now;fish.Position=state0.Position+v(0,0,25)
 audio:OnCaptureView(sv,state0);eq(played,before+2,"distant fish silent")
-now+=.2;sv.ServerTime=now;state0.WaterType="Freshwater";fish.WaterType="Freshwater";fish.SpeciesId="PEBBLEFIN";fish.Position=state0.Position+v(0,0,8);fish.Claimed=true
+now+=.2;sv.ServerTime=now;state0.WaterType="Freshwater";fish.WaterType="Freshwater";fish.SpeciesId="PEBBLEFIN";fish.Id="PebblefinEncounter2";fish.Position=state0.Position+v(0,0,8);fish.Claimed=true
 audio:OnCaptureView(sv,state0);eq(played,before+2,"claimed fish not calm cue")
 now+=.2;sv.ServerTime=now;fish.Claimed=false;state0.Phase="Docked"
 audio:OnCaptureView(sv,state0);eq(played,before+2,"docked calm fish silent")
@@ -284,10 +284,12 @@ local rareAck={Ok=true,Generation=2,RequestId="ex1",Result={Action="Exhibit",Spe
 audio:OnOwnerReceipt(rareAck);eq(played,before+1,"actual confirmed rare exhibit");lastAudio("Aquarium.RareExhibit")
 audio:OnOwnerReceipt(rareAck);eq(played,before+1,"same receipt dedup")
 now+=.2;audio:OnOwnerReceipt({Ok=true,Generation=2,RequestId="ex2",Result={Action="Exhibit"}});eq(played,before+1,"idempotent same tank not a mutation")
-now+=.2;audio:OnOwnerReceipt({Ok=true,Generation=2,RequestId="ex3",Result={Action="Exhibit",SpecimenId="Spec3",SpeciesId="PEBBLEFIN"}});eq(played,before+1,"ordinary specimen no rare chime")
-now+=.2;audio:OnOwnerReceipt({Ok=false,Generation=2,RequestId="ex4",Result={Action="Exhibit",SpecimenId="Spec4",SpeciesId="MIREMAW"}});eq(played,before+1,"denied exhibit no reward cue")
-now+=.2;audio:OnOwnerReceipt({Ok=true,Replayed=true,Generation=2,RequestId="ex5",Result={Action="Exhibit",SpecimenId="Spec5",SpeciesId="MIREMAW"}});eq(played,before+1,"replayed exhibit no cue")
-now+=.2;audio:OnOwnerReceipt({Ok=true,Generation=2,RequestId="ex6",Result={Action="Exhibit",SpecimenId="Spec6",SpeciesId="MIREMAW"}});eq(played,before+2,"actual apex exhibit");lastAudio("Aquarium.RareExhibit")
+now+=.2;audio:OnOwnerReceipt({Ok=true,Generation=2,RequestId="ex3",Result={Action="Exhibit",SpecimenId="Spec3",SpeciesId="PEBBLEFIN"}});eq(played,before+2,"ordinary confirmed specimen uses its own neutral confirmation");lastAudio("UI.Confirm")
+now+=.2;audio:OnOwnerReceipt({Ok=false,Generation=2,RequestId="ex4",Result={Action="Exhibit",SpecimenId="Spec4",SpeciesId="MIREMAW"}});eq(played,before+2,"denied exhibit no reward cue")
+local firstConfirmedRetry={Ok=true,Replayed=true,Generation=2,RequestId="ex5",Result={Action="Exhibit",SpecimenId="Spec5",SpeciesId="MIREMAW"}}
+now+=.2;audio:OnOwnerReceipt(firstConfirmedRetry);eq(played,before+3,"first durable retry confirmation plays once");lastAudio("Aquarium.RareExhibit")
+now+=.2;audio:OnOwnerReceipt(firstConfirmedRetry);eq(played,before+3,"repeat same confirmed receipt silent")
+now+=.2;audio:OnOwnerReceipt({Ok=true,Generation=2,RequestId="ex6",Result={Action="Exhibit",SpecimenId="Spec6",SpeciesId="MIREMAW"}});eq(played,before+4,"actual apex exhibit");lastAudio("Aquarium.RareExhibit")
 audio:Stop();eq(#audio.oneshots,0,"all new cues cleaned")
 
 -- Actual ambient grade, ray/caustic/sonar/thruster primitive code with native
@@ -375,11 +377,22 @@ chk(weatherVisual:ApplySnapshot(stormDto,"World"));weatherVisual:Update(.11)
 eq(weatherVisual:Impact().Intensity,0,"above-water no physical event strength")
 chk(weatherVisual:Impact().SurfaceStorm>.99,"accepted descriptor forwards actual surface weather")
 local reducedWeather=false;local weatherCamera=cam
-local stormAmb=A.new({mobile=true,now=function()return now end,reducedMotion=function()return reducedWeather end,
+local hullCue=r.Instance.new("Sound");hullCue.Name="Vehicle_CurrentStress";hullCue.SoundId="fixture://original-current-stress";hullCue:SetAttribute("TT_VerifiedCue",true);hullCue.Parent=audioFolder
+local actualHull={Phase="Flight",WorldSessionId="World",ExpeditionId="World:71:1:trip:1",RegionId="StormglassBasin",WaterType="Freshwater",Position=v(314,-16,116),Hull=100}
+sub.Position=actualHull.Position
+local hullDescriptorCalls=0;local currentCarrier=sub
+local stormAmb=A.new({mobile=true,now=function()return now end,reducedMotion=function()return reducedWeather end,audio=audio,
  cameraProvider=function()return weatherCamera end,worldProvider=function()return world end,eventProvider=function()return weatherVisual:Impact()end,vfxTemplates=function()return VFX end,
+ hullEventProvider=function()hullDescriptorCalls+=1;return weatherVisual:CurrentDescriptor()end,vehicleProvider=function()return actualHull,currentCarrier end,
  sunProvider=function()return v(.5,.8,.3)end,modelPivot={Get=function()return r.CFrame.new()end,Set=function()end},
  raycast=function(origin,_,_)return {Position=v(origin.X,-27,origin.Z),Normal=v(0,1,0),Instance=floorPart}end})
 stormAmb.running=true;stormAmb:Update(.11)
+local function currentStressCount()local n=0;for _,shot in ipairs(audio.oneshots)do if shot.Sound.Name=="Vehicle.CurrentStress"then n+=1 end end;return n end
+eq(currentStressCount(),1,"actual own submerged current emits one stress cue despite above-water camera");eq(audio.loops.HullCurrent,nil)
+local calls=hullDescriptorCalls;stormAmb:Update(.01);eq(hullDescriptorCalls,calls,"bounded accepted descriptor copies")
+local priorStress=audio.lastCurrentStress;actualHull.Position=v(500,-16,116);sub.Position=actualHull.Position;now+=.11;stormAmb:Update(.11);eq(audio.lastCurrentStress,priorStress,"camera storm cannot trigger another cue outside actual own hull radius")
+actualHull.Position=v(314,-16,116);sub.Position=actualHull.Position;now+=.11;stormAmb:Update(.11);eq(currentStressCount(),1,"same event reentry is silent")
+currentCarrier=nil;stormAmb:Update(.02);eq(stormAmb.lastHullSample,nil,"carrier streaming loss clears sampling immediately");currentCarrier=sub;stormAmb:Update(.02);eq(currentStressCount(),1,"returning carrier does not repeat cue")
 chk(lighting.ExposureCompensation<.0 and clouds.Cover>.8 and clouds.Density>.8 and clouds.Enabled,"native local actual storm darkens sky")
 chk(clouds.Color.R<savedCloudColor.R,"actual cloud darkening")
 local function visibleRain()
@@ -398,12 +411,12 @@ eq(visibleRain(),0,"other water region never gets storm")
 chk(math.abs(lighting.ExposureCompensation-.25)<1e-5,"other region original sky")
 cam.CFrame=r.CFrame.new(314,6,116);now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
 chk(clouds.Cover>.8,"returning to actual exterior storm reapplies")
-weatherCamera=nil;stormAmb:Update(.15);eq(visibleRain(),0);chk(math.abs(clouds.Cover-.22)<1e-5,"camera loss restores previous native sky")
+weatherCamera=nil;stormAmb:Update(.15);eq(visibleRain(),0);eq(audio.loops.HullCurrent,nil,"camera loss never leaves a hull loop");chk(math.abs(clouds.Cover-.22)<1e-5,"camera loss restores previous native sky")
 -- No prior Clouds: the controller creates one native local object and
 -- destroys just its own object on actual event expiry/stop.
 clouds:Destroy();weatherCamera=cam;now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
 local ownCloud=terrain:FindFirstChild("ClientV12StormfrontClouds");chk(ownCloud and ownCloud.Cover>.8,"source-free local native cloud if none existed")
-stormAmb:Stop();eq(ownCloud.Parent,nil,"local storm cloud destroyed on teardown");eq(#stormAmb.rain,0);chk(math.abs(lighting.ExposureCompensation-.25)<1e-5)
+stormAmb:Stop();eq(audio.loops.HullCurrent,nil,"presentation teardown has no hull loop");audio:Stop();eq(ownCloud.Parent,nil,"local storm cloud destroyed on teardown");eq(#stormAmb.rain,0);chk(math.abs(lighting.ExposureCompensation-.25)<1e-5)
 weatherVisual:Stop()
 
 -- Actual surface Texture objects animate only verified local sources.

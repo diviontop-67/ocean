@@ -28,7 +28,10 @@ local function row(parent,name,detail,action,enabled,fn,style)
  if action then button(f,'Action',action,enabled,fn,style,nil,79+extra*2,nil,44)end;return f
 end
 local function owner(s,action,data)return function()s:owner(action,data)end end
-local function redraw(s,fn)return function()fn();s:refreshModal()end end
+local function selectionKey(s)
+ return table.concat({tostring(s.QuestKind),tostring(s.AnimalFilter),tostring(s.AnimalPage),tostring(s.Model.SelectedSpecimen),tostring(s.Model.SelectedSlot),tostring(s.SaleConfirm),tostring(s.SkipConfirm),tostring(s.DecorSocket),tostring(s.ShowFullAnimals)},'|')
+end
+local function redraw(s,fn)return function()local before=selectionKey(s);fn();if before~=selectionKey(s) then s:uiCue('UI.Select')end;s:refreshModal()end end
 local function realOwner(s,action,payload)return s.Model:canOwnerAction(action,payload) and s.Model.Pending==nil and type(s.Actions.owner)=='function' end
 local function species(s,id)return s.Catalog and s.Catalog.Species and s.Catalog.Species[id] end
 local function speciesName(s,id)local d=species(s,id);return d and d.Name or pretty(id)end
@@ -158,7 +161,7 @@ local function roomExpansion(s,body,id,withBack)
   row(body,name,U.exactCoins(price)..' Coins · One-time expansion','CONFIRM '..U.exactCoins(price),can,function()if s:owner('BuyRoom',{RoomId=id}) then s:open('Build')end end,'gold')
  end
  if not can then note(body,'Unavailable',if not wallet(s,price) then 'Earn more Coins' else 'Approach your expansion pad or Build station')end
- if withBack then row(body,'Other upgrades',nil,'BACK',true,function()s:open('Build')end)end
+ if withBack then row(body,'Other upgrades',nil,'BACK',true,function()s:open('Build',true)end)end
 end
 local function expansion(s,body)
  if s.ExpansionTank then
@@ -182,7 +185,7 @@ local function purchase(s,body)
  end
  header(body,d.Title or d.Payload.FrameId,if d.Action=='BuyFrame' then 'One submarine · Permanent ownership' else 'Permanent aquarium accreditation')
  row(body,U.exactCoins(d.Price)..' Coins','Balance '..U.exactCoins(p.Coins),'CONFIRM PURCHASE',valid,function()s:commitPurchase()end,'gold')
- row(body,'Keep your Coins',nil,'BACK',true,function()s.Purchase=nil;s:open(d.Back)end)
+ row(body,'Keep your Coins',nil,'BACK',true,function()s.Purchase=nil;s:open(d.Back,true)end)
 end
 local function build(s,body)
  local p=s.Model.Private;local a=p and p.Aquarium;if not a then return end
@@ -195,7 +198,7 @@ local function build(s,body)
  for _,id in ipairs({'StarterHall','ReefWing','RiverGallery','BrineGallery','DeepDome','ApexHall'})do local r=s.Catalog.Rooms[id];local own=a.Rooms and a.Rooms[id];if r then
   local req=p.RoomRequirements and p.RoomRequirements[id]
   local why=if own then 'Unlocked' elseif r.Preview then 'Future room preview' elseif req and #req.Missing>0 then requirements(req.Missing) elseif not req and a.Level<r.Level then 'Aquarium level '..r.Level..' required' elseif r.Boss then 'Requires the Miremaw milestone' else nil
-  row(body,pretty(id),#r.Tanks..' tank sockets • '..(why or U.coins(r.Cost)..' Coins'),if own then 'OPEN' elseif why then 'LOCKED' else 'BUILD · '..U.coins(r.Cost),not why and (not req or req.CanBuy==true) and wallet(s,r.Cost) and realOwner(s,'BuyRoom',{RoomId=id}),function()s.ExpansionRoom=id;s.ExpansionTank=nil;s:open('Expansion')end)
+  row(body,pretty(id),#r.Tanks..' tank sockets • '..(why or U.coins(r.Cost)..' Coins'),if own then 'OPEN' elseif why then 'LOCKED' else 'BUILD · '..U.coins(r.Cost),not why and (not req or req.CanBuy==true) and wallet(s,r.Cost) and realOwner(s,'BuyRoom',{RoomId=id}),function()s.ExpansionRoom=id;s.ExpansionTank=nil;s:open('Expansion',true)end)
  end end
  local tankReq=a.TankRequirements
  if type(tankReq)=='table' and next(tankReq) then
@@ -256,9 +259,9 @@ local function viewport(s,p,frameId)
  local cf,size=clone:GetBoundingBox();clone:PivotTo(CFrame.new(-cf.Position)*clone:GetPivot());local cam=T.make('Camera',v,{FieldOfView=38});v.CurrentCamera=cam
  local radius=math.max(size.X,size.Y,size.Z,1);local a,elevation,distance=.65,.28,1.57
  local function angle()cam.CFrame=CFrame.lookAt(Vector3.new(math.sin(a)*math.cos(elevation)*radius*distance,math.sin(elevation)*radius*distance,math.cos(a)*math.cos(elevation)*radius*distance),Vector3.new())end
- angle();local orbit=T.button(p,'RotatePreview','TURN','hud',nil,function()a=(a+math.pi/3)%(2*math.pi);angle()end);orbit.Object.Position=UDim2.new(1,-54,0,8);orbit.Object.Size=UDim2.fromOffset(44,44);orbit.Object.ZIndex=8;orbit.Text.ZIndex=10;orbit.Text.TextSize=11
+ angle();local orbit=T.button(p,'RotatePreview','TURN','hud',nil,function()a=(a+math.pi/3)%(2*math.pi);angle();s:uiCue('UI.Select')end);orbit.Object.Position=UDim2.new(1,-54,0,8);orbit.Object.Size=UDim2.fromOffset(44,44);orbit.Object.ZIndex=8;orbit.Text.ZIndex=10;orbit.Text.TextSize=11
  local function zoom(delta)distance=math.clamp(distance+delta,1.10,3.2);angle()end
- for _,d in ipairs({{'ZoomOut','−',.20,0,8},{'ZoomIn','+',-.20,1,-52}})do local btn=T.button(p,d[1],d[2],'hud',nil,function()zoom(d[3])end);btn.Object.Position=UDim2.new(d[4],d[5],1,-52);btn.Object.Size=UDim2.fromOffset(44,44);btn.Object.ZIndex=8;btn.Text.ZIndex=10;btn.Text.TextSize=22 end
+ for _,d in ipairs({{'ZoomOut','−',.20,0,8},{'ZoomIn','+',-.20,1,-52}})do local btn=T.button(p,d[1],d[2],'hud',nil,function()local before=distance;zoom(d[3]);if distance~=before then s:uiCue('UI.Select')end end);btn.Object.Position=UDim2.new(d[4],d[5],1,-52);btn.Object.Size=UDim2.fromOffset(44,44);btn.Object.ZIndex=8;btn.Text.ZIndex=10;btn.Text.TextSize=22 end
  -- Drag rotates the actual Viewport camera, never the gameplay camera.
  -- Own these two temporary input connections and tear them down whenever
  -- the modal is rebuilt/closed, including device changes and crash.
@@ -331,7 +334,7 @@ local function carousel(s,preview,frameId)
  local order=table.find(U.FrameOrder,frameId) or 1
  local plate=T.label(preview,frameId,20,{Bold=true,Color=P.HudText,Z=8});plate.Position=UDim2.fromOffset(12,7);plate.Size=UDim2.new(1,-74,0,30)
  for _,d in ipairs({{-1,'PreviousFrame','‹'},{1,'NextFrame','›'}})do
-  local b=T.button(preview,d[2],d[3],'hud',nil,function()s.Model:cycleFrame(d[1]);s:refreshModal()end);b.Object.Position=if d[1]<0 then UDim2.new(0,8,.5,-24) else UDim2.new(1,-56,.5,-24);b.Object.Size=UDim2.fromOffset(48,48);b.Object.ZIndex=8;b.Text.ZIndex=10;b.Text.TextSize=32
+  local b=T.button(preview,d[2],d[3],'hud',nil,function()s.Model:cycleFrame(d[1]);s:uiCue('UI.Select');s:refreshModal()end);b.Object.Position=if d[1]<0 then UDim2.new(0,8,.5,-24) else UDim2.new(1,-56,.5,-24);b.Object.Size=UDim2.fromOffset(48,48);b.Object.ZIndex=8;b.Text.ZIndex=10;b.Text.TextSize=32
  end
  local status=T.label(preview,string.format('%d / %d',order,#U.FrameOrder),13,{Bold=true,Color=P.HudText,X=Enum.TextXAlignment.Center,Z=9});status.Position=UDim2.new(.5,-42,1,-31);status.Size=UDim2.fromOffset(84,20)
  for j=1,#U.FrameOrder do local dot=T.make('Frame',preview,{BackgroundColor3=if j==order then P.Gold else P.HudEdge,BackgroundTransparency=if j==order then 0 else .43,BorderSizePixel=0,Position=UDim2.new(.5,-25+(j-1)*14,1,-12),Size=UDim2.fromOffset(7,7),ZIndex=9});T.round(dot,8)end
@@ -460,7 +463,7 @@ local function research(s,body)
   if v and typeof(v.Position)=='Vector3' and typeof(d.Position)=='Vector3' then dist=(v.Position-d.Position).Magnitude end
   local detail=(d.Hint or tostring(d.WaterType))..(dist and (' · '..math.floor(dist+.5)..' studs away') or '')
   if d.Completed then row(body,d.Name or pretty(d.Id),detail..' · Recorded')elseif not d.Available then row(body,d.Name or pretty(d.Id),detail..' · Locked')
-  else row(body,d.Name or pretty(d.Id),detail,if d.Near then 'AT SITE' else 'FIND MARKER',not d.Near and type(s.Actions.guideSite)=='function',function()s.Actions.guideSite(d.Id);s:open(nil)end)end
+  else row(body,d.Name or pretty(d.Id),detail,if d.Near then 'AT SITE' else 'FIND MARKER',not d.Near and type(s.Actions.guideSite)=='function',function()s.Actions.guideSite(d.Id);s:open(nil,true)end)end
  end
 end
 local function inventory(s,body)

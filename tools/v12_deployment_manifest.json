@@ -293,6 +293,11 @@
       "class": "ModuleScript"
     },
     {
+      "source": "src/overhaul_world/WorldMusic.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldMusic",
+      "class": "ModuleScript"
+    },
+    {
       "source": "src/overhaul_world/WorldOpticsRules.luau",
       "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldOpticsRules",
       "class": "ModuleScript"

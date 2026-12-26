@@ -1,0 +1,94 @@
+{
+  "Cues": {
+    "Miremaw.TellWarning": {
+      "Duration": 2.1,
+      "PeakDbFS": -4.0,
+      "RmsDbFS": -12.77,
+      "CentroidHz": 253.1,
+      "MobileBandPct": 88.95,
+      "Sub80Pct": 0.73,
+      "EndpointSamples": [
+        0,
+        0
+      ],
+      "DC": -5.758376348586309e-07,
+      "Samples": 100800,
+      "File": "Miremaw_Whale_Assertive_Bellow.wav",
+      "SHA256": "c70a51f9872a41c50d2974697744663bfc5422cfd3350755031629e55eaa0db2",
+      "Purpose": "User-liked real NOAA whale A bellow, refined assertive earlier attack body, deeper natural lower layer, slightly louder",
+      "EnergyAfterCutoffPct": 0.0,
+      "CutoffSeconds": 1.76,
+      "EarlyRmsDbFS": -11.93
+    },
+    "Miremaw.DeepSignal": {
+      "Duration": 2.65,
+      "PeakDbFS": -7.0,
+      "RmsDbFS": -16.85,
+      "CentroidHz": 117.4,
+      "MobileBandPct": 3.73,
+      "Sub80Pct": 0.53,
+      "EndpointSamples": [
+        0,
+        0
+      ],
+      "DC": -2.3991806702044026e-08,
+      "Samples": 127200,
+      "File": "Miremaw_Whale_Distant_Presence.wav",
+      "SHA256": "636a8db14239c5f45807453245294421b4d30d2b0d72f975c59543a7b9ff1a4e",
+      "Purpose": "Same user-auditioned natural low whale distant presence",
+      "EnergyAfterCutoffPct": 0.001,
+      "CutoffSeconds": 2.35,
+      "EarlyRmsDbFS": -20.02
+    }
+  },
+  "RawRecordings": {
+    "Humpback": {
+      "File": "Meno-song-NOAA-PAGroup-13-humpback-clip.mp3",
+      "SHA256": "054cae822fbd96792aecf9cf1f198748c4bad3b7292290ac96b53bfdba5c6693",
+      "Title": "Humpback Whale (Megaptera novaeangliae)",
+      "CreditPDFPage": 4,
+      "URL": "https://www.fisheries.noaa.gov/s3/2023-04/Meno-song-NOAA-PAGroup-13-humpback-clip.mp3",
+      "Credit": "Courtesy: National Oceanic and Atmospheric Administration. NOAA Fisheries, Northeast Fisheries Science Center, Passive Acoustics Branch. 2023. Humpback Whale (Megaptera novaeangliae).",
+      "Rights": "US federal government work, exact NOAA-only recording credit; no nonfederal recording co-credit."
+    },
+    "RightWhaleMoans": {
+      "File": "Eugl-multisound-NOAA-PAGroup-01-right-whale-clip.mp3",
+      "SHA256": "df810729632f7e99ed69dab10370586e0af424f4424283de7a4a7d0d93d4f42c",
+      "Title": "North Atlantic Right Whale 2 (Eubalaena glacialis)",
+      "CreditPDFPage": 7,
+      "URL": "https://www.fisheries.noaa.gov/s3/2023-04/Eugl-multisound-NOAA-PAGroup-01-right-whale-clip.mp3",
+      "Credit": "Courtesy: National Oceanic and Atmospheric Administration. NOAA Fisheries, Northeast Fisheries Science Center, Passive Acoustics Branch. 2023. North Atlantic Right Whale 2 (Eubalaena glacialis).",
+      "Rights": "US federal government work, exact NOAA-only recording credit; no nonfederal recording co-credit."
+    }
+  },
+  "WarningExcerpts": [
+    {
+      "Source": "Humpback",
+      "Start": 38.94,
+      "End": 40.015,
+      "Speed": 0.79,
+      "At": 0.012,
+      "Role": "same A real individual humpback call, already-assertive sustained body arrives earlier; slight natural pitch reduction"
+    },
+    {
+      "Source": "RightWhaleMoans",
+      "Start": 2.66,
+      "End": 3.99,
+      "Speed": 0.95,
+      "At": 0.028,
+      "Role": "same A real low right whale moan strengthened slightly, no impulsive sounds"
+    }
+  ],
+  "DistantExcerpts": [
+    {
+      "Source": "Humpback",
+      "Start": 43.81,
+      "End": 45.2,
+      "Speed": 0.78,
+      "At": 0.06,
+      "Role": "natural deep whale moan, dark distant environment"
+    }
+  ],
+  "ApprovedDirection": "Real A whale bellow retained; no source substitution",
+  "Rights": "NOAA-only US public-domain federal natural animal recordings, exact credit and source URLs; fictional transformed game SFX, no NOAA endorsement, no human music. Original procedural water pressure."
+}

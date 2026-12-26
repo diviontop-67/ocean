@@ -1,0 +1,1525 @@
+{
+  "Status": "Selected78CueEffects_LocalSourceOnly",
+  "BaseCommit": "17e9cdbd8a316f6c1e06643a4e33a39d156a01bf",
+  "CandidateBranch": "dot/v12-effects-candidate",
+  "Scope": "Complete selected sound sources, not native import, publish or new model/GFX/VFX; manifest self excluded from hash list",
+  "SelectedPaths": [
+    {
+      "Path": "assets/models/overhaul_world/audio/Ability_AnchorLock.wav",
+      "Bytes": 87404,
+      "SHA256": "0b411e8167bc962db702b1b02543bf136473397952d1fcdcc8901360d3f98a45",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Ability_FlashSnap.wav",
+      "Bytes": 36524,
+      "SHA256": "86f49919e6bac5aab5f79b43ba5cf9fb76edefbf2b35da0bce5c6cb596006110",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Ability_SteadyGrip.wav",
+      "Bytes": 63404,
+      "SHA256": "8d6870e9ee0c871db7803f6c63001fd4a531c2ae58d3c465f3167c96b768a9dd",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Ability_WideSweep.wav",
+      "Bytes": 90284,
+      "SHA256": "7c7f9aaa1e6461e606b5651a858e31836619cf309b6cc56e04923d5ccb7208fd",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Ambience_Aquarium.wav",
+      "Bytes": 2976044,
+      "SHA256": "84c12c9514c78c6c450ac653c91c3dbca04b65f0ffef39a6839e4df5b04bc487",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Ambience_DeepGrotto.wav",
+      "Bytes": 3936044,
+      "SHA256": "c44f4ed92c4a73359a5e0201b314afb62866c844f96e9b7e50c9806a333aa92d",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Ambience_Dock.wav",
+      "Bytes": 3264044,
+      "SHA256": "f579d0ffc8671aad20c73ab8109a28b8cfd27ba391b6460d1ac7b9970a56cfa3",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Ambience_Freshwater.wav",
+      "Bytes": 3456044,
+      "SHA256": "0f566f0c2db93d9197fe5711770962f086ab998f474a067273f9c16909a701ac",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Ambience_OpenWater.wav",
+      "Bytes": 3744044,
+      "SHA256": "6a98639ce0e220bbc4e4df3518b20325191f9cbe233ffa274dc087cc5d9ea47a",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Ambience_Rootmaze.wav",
+      "Bytes": 3168044,
+      "SHA256": "b7ac611a547e716229762ba6e704036caaab0a298504089b955d6eda2da77eb8",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Ambience_Saltwater.wav",
+      "Bytes": 3648044,
+      "SHA256": "8e4831976cb0b1c03e731d140fb0419d3b4e5cb8ae49072056e47271f0039010",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Aquarium_Accreditation.wav",
+      "Bytes": 113324,
+      "SHA256": "8766d6521ce37aed631311ec6561cc5292e8f33af0741bc4e021b99a94bc85a7",
+      "Role": "selected tasteful pop refinement, original distinct effect unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Aquarium_CoinCollect.wav",
+      "Bytes": 56684,
+      "SHA256": "d3868d367098cc77b212afc1a242e7ede6c44280c4749ff37a19ff20d89a7f3f",
+      "Role": "selected tasteful pop refinement, original distinct effect unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Aquarium_RareExhibit.wav",
+      "Bytes": 78764,
+      "SHA256": "4350872d9c0bb24f401c5396caa665b0a218b4b97f0f38bfa8cfd1d4016fd98b",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Aquarium_RoomUnlock.wav",
+      "Bytes": 105644,
+      "SHA256": "4b6ccd251180b6d91db1549f77f83451d0cb918b2c705740bb08e6bc551034e9",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Aquarium_Treat.wav",
+      "Bytes": 38444,
+      "SHA256": "ff8bb1526e2849ebd28d3c9888d4f268c6e60111d14f40680f9248097de1405b",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Aquarium_VisitorReact.wav",
+      "Bytes": 31724,
+      "SHA256": "d48c789a05282574c829bcd1949d25c406c37603c24cd85ce42475262e5efad1",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Capture_Grab.wav",
+      "Bytes": 59564,
+      "SHA256": "23a051e993139202914528fb1c3db819e67c096a79c2bcc314070f54cb052e93",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Capture_Miss.wav",
+      "Bytes": 46124,
+      "SHA256": "566cec121a16533903e00fe4ac0c41176bd1befd919a1e80316a21e6d7ee6ce5",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Capture_Perfect.wav",
+      "Bytes": 88364,
+      "SHA256": "154548548149749e3d7d6a10df093b0c2bf9deaaa149754dcbc98396eb3b765c",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Capture_Secure.wav",
+      "Bytes": 86444,
+      "SHA256": "02019c15e4209d1e2f18ca53e3b88e8947c10f25cf9551717ef55fbb8608ef89",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Capture_Servo.wav",
+      "Bytes": 65324,
+      "SHA256": "33ae96e182661332c7b2d72571cb3b599f4d569015c7c9f17971a8c462650521",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Capture_TargetConfirm.wav",
+      "Bytes": 23084,
+      "SHA256": "70ccdb72e0aa7b9a0945a8b2b2495584a2aab54c1dac7b83b35b56a03577852b",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Capture_WindowExpired.wav",
+      "Bytes": 67244,
+      "SHA256": "459136ce58d2966a2721538db75938fedcafaec82797774bcb66f3436249a731",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Cargo_DockUnload.wav",
+      "Bytes": 112364,
+      "SHA256": "404958335ce6052d83c9ac98b44f139706bbe1633a57639b613b5a82c8a46c8b",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Cargo_Left.wav",
+      "Bytes": 73004,
+      "SHA256": "ca6b4b70243d0ce524394318bc8e5ee906e91240b112b025ce61c05d7893fab6",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Cargo_Recovered.wav",
+      "Bytes": 99884,
+      "SHA256": "1e8ed5b75b59d51ed801612d78f6025f0580e2a4a3553e83ebb777fb33bd927b",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Control_Arc.wav",
+      "Bytes": 43244,
+      "SHA256": "b4318f64bbb21d92f771c7faace6afad04efbfecddf4ebbff0e8e1d5b17af555",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Control_Bubble.wav",
+      "Bytes": 46124,
+      "SHA256": "d274b289570c0e1e31cb5d33523d82e9b994614a36f91171c607969f9172426c",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Control_PaddedTether.wav",
+      "Bytes": 49004,
+      "SHA256": "24e830c6b7ff685558792a7ea40c298329e85b1ba39476ecbf1cbbf58618f15e",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Control_Sonic.wav",
+      "Bytes": 55724,
+      "SHA256": "d8cbc774b35b427b3f14c6c62b9c32bca07c6a223768c94149d57dafd62e9985",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Event_SiltBloomLoop.wav",
+      "Bytes": 3168044,
+      "SHA256": "9a0c64834c29c3e19955b3d4ba2f96066c31ff182562cf71ff2be7c4b8b40ca3",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Event_SiltBloomStart.wav",
+      "Bytes": 97964,
+      "SHA256": "3003289223834cb03481dbcbdc3f8557c6c8cc0aef19fe4816d12aad1de6c46b",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Event_SiltBloomWarning.wav",
+      "Bytes": 76844,
+      "SHA256": "8047de79aafb332ce1396f9ad8ac17671dd398b0dec22580d4f0a9e93be3669c",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Event_StormfrontLoop.wav",
+      "Bytes": 3264044,
+      "SHA256": "b474164bf426aacd9294de6956513e74559af97341509f9fd5b2aa6ab7cc5808",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Event_StormfrontRainLoop.wav",
+      "Bytes": 3552044,
+      "SHA256": "f1b0d7f45fa57c21cbc6762d5015dc0cc121835a26ca6fcd7e8027fa5310afaf",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Event_StormfrontStart.wav",
+      "Bytes": 121004,
+      "SHA256": "186ec83004516751d5e237b99c406c2512d79b1e9b24e97c2e0de590a45e38ec",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Event_StormfrontWarning.wav",
+      "Bytes": 93164,
+      "SHA256": "1bd22d91d585992f0e05877bea54ef1490fcd8c05d1c8f86a3fd7445a0c68630",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Event_WhirlpoolLoop.wav",
+      "Bytes": 3072044,
+      "SHA256": "b0658249aa6fab955a145c8cf80a5379c845d4f2cb970a63684e8787515ed249",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Event_WhirlpoolStart.wav",
+      "Bytes": 112364,
+      "SHA256": "bbb9942d1643ca35896b4a542dba73ffe75fc04910c3cef12c1ed5eb5278fb56",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Event_WhirlpoolWarning.wav",
+      "Bytes": 87404,
+      "SHA256": "a33e72e9dd0184a3237cc20dc993d544056555c52bc074a587dd2bb41b8d0fa7",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_AnchorLatch.wav",
+      "Bytes": 48044,
+      "SHA256": "cef9d993c30920ffe8e1f277a5108a518f8eae77983be1d1596355122b36e9cc",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_AnchorLunge.wav",
+      "Bytes": 59564,
+      "SHA256": "730d3d8803868c4cb0da84e028e720c7c4391ead30110fca0f398ec4fc035c7d",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_AnchorTell.wav",
+      "Bytes": 117164,
+      "SHA256": "31ac42caabd7f53e20198a769d40012b725703695a7bb14c43734e93bab9affe",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_BristlePuff.wav",
+      "Bytes": 53804,
+      "SHA256": "be39a074f07d0d231f1cbf327968c11a1136165b25f77502eebdeb7393f37b18",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_BristleTell.wav",
+      "Bytes": 119084,
+      "SHA256": "7d12ec044d4c7653763ad4d26ea7f6a708d33ab4f82a9859fccf3f6164780666",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_BubbleChirp.wav",
+      "Bytes": 38444,
+      "SHA256": "da9cebb84872fc79af3b11e1de0a86883b0ebdab0eb99b6200f34778d91bb444",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_DartTell.wav",
+      "Bytes": 78764,
+      "SHA256": "6558fe272e28cabd001489ea517994e3f2f012261772c4874ab9e7398365a40e",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_DartWhoosh.wav",
+      "Bytes": 45164,
+      "SHA256": "09ed1149715c1b3c59f986f282f2aff27f993565d9a8497ecaeb3139d775465c",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_GlowSignal.wav",
+      "Bytes": 78764,
+      "SHA256": "fe30304031aff99ec498c6227d0f874e0caabb5841ed201d836e27c7b80e23f3",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_GlowTell.wav",
+      "Bytes": 64364,
+      "SHA256": "f7826b51c285c48e6cd71a64c7a141c9088516c0315dd24f6f87191d5c441d16",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_HoldRelease.wav",
+      "Bytes": 52844,
+      "SHA256": "cf4ec261e3a46cfc632b48c2bef5f63535f681945e77f6763eb52b4339909c22",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_NeedleFlick.wav",
+      "Bytes": 56684,
+      "SHA256": "6be776d9faedff7bb32f5b9343ee595fab35f9fde24607a1617f219a42003f8c",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Fish_NeedleTell.wav",
+      "Bytes": 103724,
+      "SHA256": "f018ed89b75461748dd31f21ef4a76e4c4c92c605481724cc114e76f3572aa9c",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Miremaw_CoilClamp.wav",
+      "Bytes": 56684,
+      "SHA256": "760d827c24d1e918e21f0440b3704811e8ea33bcc2faece6bcc3a3a025e50f7f",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Miremaw_CoilSweep.wav",
+      "Bytes": 80684,
+      "SHA256": "55b1f43887edf421950646e7509b96a8933a323957e1598db1cb93d0aa301f48",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Miremaw_Containment.wav",
+      "Bytes": 107564,
+      "SHA256": "c84c3e93eab026fb034b5ad76b0c1c2633be7e31cde7b26ff11a53e73ab30a91",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Miremaw_DeepSignal.wav",
+      "Bytes": 254444,
+      "SHA256": "636a8db14239c5f45807453245294421b4d30d2b0d72f975c59543a7b9ff1a4e",
+      "Role": "selected authentic NOAA public-domain natural whale-derived local SFX; exact source attribution, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Miremaw_MudBurst.wav",
+      "Bytes": 100844,
+      "SHA256": "fba030ce65ac8a3f9c792eb48d72e2e2850a4326f4d3e509f878b7a187a25816",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Miremaw_TailSweep.wav",
+      "Bytes": 88364,
+      "SHA256": "92a248f96bfabcce7c41bdfb8b29d3d13873879c13cdbf53b9b11a4feca0ae52",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Miremaw_TellWarning.wav",
+      "Bytes": 201644,
+      "SHA256": "c70a51f9872a41c50d2974697744663bfc5422cfd3350755031629e55eaa0db2",
+      "Role": "selected authentic NOAA public-domain natural whale-derived local SFX; exact source attribution, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Miremaw_TetherSnap.wav",
+      "Bytes": 77804,
+      "SHA256": "8604559d8fafe60dda95d002e25ddb5820acff77d634580cdd35ab16adcba63d",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Miremaw_TetherStrain.wav",
+      "Bytes": 87404,
+      "SHA256": "34c649643f6b2eac1438de2bb41d3d8b9a3083064562b5530668845e084a92d7",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Reward_Discovery.wav",
+      "Bytes": 106604,
+      "SHA256": "a9db98c876d12bbfe904b9e3c480b3df77626a939e122c3d797142e19f9a4f47",
+      "Role": "selected tasteful pop refinement, original distinct effect unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Sonar_HeavySignal.wav",
+      "Bytes": 132524,
+      "SHA256": "7e6165dfdda94c86a6a6e24febaa98f2d929ede7c800d0579ae283b494708bd3",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Sonar_Ping.wav",
+      "Bytes": 75884,
+      "SHA256": "195412293333c6c7ad25556984914ef5dea4e30d6f119da364b3b85a80cfdc2b",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Sonar_SpecialEcho.wav",
+      "Bytes": 80684,
+      "SHA256": "56266f5f4a33e0e6f1ab3218f2561de07ec5e303ba9515b5a83d6298d631c5f6",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/UI_Confirm.wav",
+      "Bytes": 27788,
+      "SHA256": "f4864a101cb680d52d8bc0e7c1ee7569f670ef3bc7ba5d096f837c7aec46190e",
+      "Role": "selected tasteful pop refinement, original distinct effect unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/UI_Error.wav",
+      "Bytes": 26828,
+      "SHA256": "3c7bee8793ae1bb40a8b7ba7b5f37dc1f76d4b807775d1eb46c6367f7a995c78",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/UI_PanelClose.wav",
+      "Bytes": 13388,
+      "SHA256": "e44e69fd174139d4b488761704784b0ba49eaa3c779b84fc9eacfa79c40d669c",
+      "Role": "selected tasteful pop refinement, original distinct effect unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/UI_PanelOpen.wav",
+      "Bytes": 17420,
+      "SHA256": "70f8312d4a1eb0f7992a7455fa6222ced729dfd3c9db4b2895ffe0dca2c068dc",
+      "Role": "selected tasteful pop refinement, original distinct effect unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/UI_Select.wav",
+      "Bytes": 5900,
+      "SHA256": "6e04ce3407a280a8f4a62a5ef8a0d5c4f76a6209b4c3d1fa91aa29c27162f340",
+      "Role": "selected tasteful pop refinement, original distinct effect unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Vehicle_Crash.wav",
+      "Bytes": 270764,
+      "SHA256": "a3f4a55e425512bff7c48643793c11fac2c24126d4faad5be58f952f4e730698",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Vehicle_CurrentStress.wav",
+      "Bytes": 77804,
+      "SHA256": "963d5b21c3b40c9bb6ae8c40ce1bed3688ddd4672fc048e46a46333db4d65577",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Vehicle_DockLatch.wav",
+      "Bytes": 78764,
+      "SHA256": "1d851fe496881146e890aa0d9a02a83ebb73341d4d3435dfc1ed0821386eb2c1",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Vehicle_HullHit.wav",
+      "Bytes": 90284,
+      "SHA256": "b3ed619ce99c76b8d2e2c6952857604342c9edfe4ffbee31964fe75f8a5ed041",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Vehicle_ShieldHit.wav",
+      "Bytes": 55724,
+      "SHA256": "5f096319827e3d0be21ab3d5d0a76f592dd75a7ce628e27f11d339403d1b7bfa",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/Vehicle_ShieldRecharge.wav",
+      "Bytes": 115244,
+      "SHA256": "63a067327f4e363a514f75f2b47bc153b4f967b067b91b0b96c44c4cd414b025",
+      "Role": "selection checkpoint; exact original SFX source only, unpublished"
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio/audio_manifest.json",
+      "Bytes": 42999,
+      "SHA256": "4adfc6abe3db51eaff2f288d45ed4235d7f5709b7b224bfa762db630707f4fdc",
+      "Role": "complete selected exact 78 cue manifest; no pending boss or engine sources"
+    },
+    {
+      "Path": "assets/models/overhaul_world/music/Music_ExplorationLoop.wav",
+      "Bytes": 18432044,
+      "SHA256": "c8073565b3d86658f2e70b4b507ffa1bac34f54be4c3980ba4e7981d56550fcf",
+      "Role": "explicit user-approved lower-pitched theme; original local source"
+    },
+    {
+      "Path": "assets/models/overhaul_world/music/Music_ExplorationLoop_Preview.mp3",
+      "Bytes": 1921164,
+      "SHA256": "9461fd6e119efcf739f0d71457489fc81ed7353e7fdfba5555942d5a1ddce16f",
+      "Role": "explicit user-approved lower-pitched theme; original local source"
+    },
+    {
+      "Path": "assets/models/overhaul_world/music/music_manifest.json",
+      "Bytes": 2345,
+      "SHA256": "1e7a137478a5c36cb53cc591fe0e9c44a9bcd0c6d8f6c1f329a8c158d08f583a",
+      "Role": "explicit user-approved lower-pitched theme; original local source"
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/noaa_whale/Eugl-multisound-NOAA-PAGroup-01-right-whale-clip.mp3",
+      "Bytes": 149733,
+      "SHA256": "df810729632f7e99ed69dab10370586e0af424f4424283de7a4a7d0d93d4f42c",
+      "Role": "selected NOAA-only US federal public-domain source/provenance, nonmusical natural field recordings"
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/noaa_whale/Meno-song-NOAA-PAGroup-13-humpback-clip.mp3",
+      "Bytes": 279981,
+      "SHA256": "054cae822fbd96792aecf9cf1f198748c4bad3b7292290ac96b53bfdba5c6693",
+      "Role": "selected NOAA-only US federal public-domain source/provenance, nonmusical natural field recordings"
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/audio_sources/noaa_whale/PROVENANCE.json",
+      "Bytes": 3740,
+      "SHA256": "c7e66b99046230ba983e2350c0ab71702d5811771d6debf336d9226e8a30497d",
+      "Role": "selected NOAA-only US federal public-domain source/provenance, nonmusical natural field recordings"
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_creature_vocals.py",
+      "Bytes": 19899,
+      "SHA256": "7e9e06517451eb0bc5bbcf425b0f61782f48e994ee9bf3359cd2ec7c3d3957ae",
+      "Role": "selected reproducible source"
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_environment_sfx_refit.py",
+      "Bytes": 17900,
+      "SHA256": "e122103c202f44783d50900f15caede7f25b8fa90a2440308c386880440c2910",
+      "Role": "selected reproducible source"
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_mechanics_sfx_refit.py",
+      "Bytes": 20608,
+      "SHA256": "ebdf3d5ff3ad443cf55a1364afffb8214a340e557b2bc946222b4735c77b5528",
+      "Role": "selected reproducible source"
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_miremaw_approved.py",
+      "Bytes": 6546,
+      "SHA256": "b6c30cea08dd82cee124444fdca9dfbaeef9d14d6c76e5f44a65895584ce09e3",
+      "Role": "exact selected reproducible final source, no rejected variants"
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_miremaw_pressure_layers.py",
+      "Bytes": 9184,
+      "SHA256": "b1f9c090498922d1b7544cf735ce5662be12da1ab4e0de581ff4e4f6c92796b4",
+      "Role": "exact selected reproducible final source, no rejected variants"
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_reward_sfx_pop.py",
+      "Bytes": 4052,
+      "SHA256": "5f3f86d57809560f87e02818606451543a630dc85a58c795566a16ec6124d2b5",
+      "Role": "exact selected reproducible final source, no rejected variants"
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_reward_sfx_refit.py",
+      "Bytes": 17546,
+      "SHA256": "cabd327d4970177d71df6a28729259cb0cdcea0bfd23cf8d6b9b7a31531450d1",
+      "Role": "selected reproducible source"
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/build_sfx_refit.py",
+      "Bytes": 9561,
+      "SHA256": "6698f739f3db2b03be256f59096f02a562d5b14a91b08b6f57aa9877d8e0e685",
+      "Role": "selected reproducible source"
+    },
+    {
+      "Path": "assets/models/overhaul_world/source/reward_sfx_materials.py",
+      "Bytes": 4630,
+      "SHA256": "1884284763e8a8f9e9b7f238aa13a75c98eaff54af90a6e8cbacfafd798122da",
+      "Role": "exact selected reproducible final source, no rejected variants"
+    },
+    {
+      "Path": "docs/overhaul/NATIVE_AUDIO_IMPORT_CHECKLIST.md",
+      "Bytes": 4817,
+      "SHA256": "4d6898ca69efe891615afed309804476f42a90486bdadd3b0843d6f104b29054",
+      "Role": "private native Sound import readiness/checklist; not upload authorization"
+    },
+    {
+      "Path": "docs/overhaul/SFX_AUTHORING_VALIDATION.md",
+      "Bytes": 17308,
+      "SHA256": "1c7a0a53b072d2356da61f00ac610e251959ef4dd9dc220e4b129c61e94aec91",
+      "Role": "selected offline validation/documentation"
+    },
+    {
+      "Path": "src/menu/MenuExperience.client.luau",
+      "Bytes": 28847,
+      "SHA256": "77f7b60e60a621bcf6aab4dc6525239182dea16dedc69cc9c247bab45e39d166",
+      "Role": "selected audio runtime"
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "Bytes": 80114,
+      "SHA256": "19f5742065decee42abd9a5de08d7b34e5e91fa886e754e2b0c0adb350ebdd18",
+      "Role": "selected audio runtime"
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIViews.luau",
+      "Bytes": 62187,
+      "SHA256": "d2333a05ac4d5d2c51fe7c9537b04dc220098bbf4e37c5383fe5ae25e6d93612",
+      "Role": "selected audio runtime"
+    },
+    {
+      "Path": "src/overhaul_world/WorldAmbience.luau",
+      "Bytes": 35303,
+      "SHA256": "6cfba1511d868c7cd4d8761ac775d245c19cfcc43ab40be69c1ce5a0b90f1d7a",
+      "Role": "selected audio runtime"
+    },
+    {
+      "Path": "src/overhaul_world/WorldAudio.luau",
+      "Bytes": 30236,
+      "SHA256": "01045b78a5e30b4b3539a664476391564e09612c7b203cb98fb364c3413e68e6",
+      "Role": "selected audio runtime"
+    },
+    {
+      "Path": "src/overhaul_world/WorldMusic.luau",
+      "Bytes": 6272,
+      "SHA256": "24954ad06e0ac13109307dd8fbaa1c0f5017ce19f31585d53c7ff4954817a419",
+      "Role": "selected audio runtime"
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "Bytes": 27773,
+      "SHA256": "137abe727513866d88e8999066145b9ade1487af6f144a67b5898682a1eb3550",
+      "Role": "selected audio runtime; private original-place/universe guards preserved"
+    },
+    {
+      "Path": "tests/test_v12_audio_regions.luau",
+      "Bytes": 6361,
+      "SHA256": "941041698c53969c25e520e2be9167f3bd442e77b5857088806a70f3f086c1ce",
+      "Role": "selected offline validation/documentation"
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "Bytes": 3081,
+      "SHA256": "8b4a70c07a5317060795e43c59673b5a08c08fbf7422dc5c45f569a218c48fe2",
+      "Role": "exact final source selection path/native template checks"
+    },
+    {
+      "Path": "tests/test_v12_mechanics_sfx_refit.py",
+      "Bytes": 3827,
+      "SHA256": "a7ecf25b7798487416fde9f3c2dc369dd2a79ef2bf1c8008cc99eb0f1b5787da",
+      "Role": "selected offline validation/documentation"
+    },
+    {
+      "Path": "tests/test_v12_miremaw_selected_audio.py",
+      "Bytes": 2274,
+      "SHA256": "d87152a71af59a2dfeff4a169b0c5dcfbd53180d9caca0850ef74fee9237444b",
+      "Role": "exact selected wave and source hash/timing/provenance validation"
+    },
+    {
+      "Path": "tests/test_v12_music_assets.py",
+      "Bytes": 2297,
+      "SHA256": "7ef07af2631e37c306645aa9f24673c512a8e79bf548f6a4989d2ede884b5af9",
+      "Role": "selected offline validation/documentation"
+    },
+    {
+      "Path": "tests/test_v12_reward_sfx_pop.py",
+      "Bytes": 3457,
+      "SHA256": "58a3fe00f90b8ace43e1c68fa1abf07c1cea11c63eb15fd4ad5297904865d71b",
+      "Role": "exact selected wave and source hash/timing/provenance validation"
+    },
+    {
+      "Path": "tests/test_v12_reward_sfx_refit.py",
+      "Bytes": 4539,
+      "SHA256": "e9618039c9e9620bb880104e4301660644091dc4629470ec3e5e5ad22be787c8",
+      "Role": "selected offline validation/documentation"
+    },
+    {
+      "Path": "tests/test_v12_sfx_enhanced_runtime.luau",
+      "Bytes": 18283,
+      "SHA256": "329cf07a6489ef8ed6bb1e697fdde2918d84ff35bc64b0a8dd40c1d0711b2e33",
+      "Role": "selected offline validation/documentation"
+    },
+    {
+      "Path": "tests/test_v12_sfx_manifest.py",
+      "Bytes": 7300,
+      "SHA256": "874a897066ca80910fc05ec0e85b041acba202ee51977c62ac26fb348dd7341b",
+      "Role": "selected offline validation/documentation"
+    },
+    {
+      "Path": "tests/test_v12_world_music_lifecycle.luau",
+      "Bytes": 8498,
+      "SHA256": "042d5b7f8a408cc99931d488beb323b51bf8cef55e05a36025c82c6c09469536",
+      "Role": "selected offline validation/documentation"
+    },
+    {
+      "Path": "tests/test_v12_world_presentation_runtime.luau",
+      "Bytes": 48087,
+      "SHA256": "7012c9f6b5cf8454f84b6b57dba1356c45b845269a4b9691c019175af17f6dbf",
+      "Role": "selected offline validation/documentation"
+    },
+    {
+      "Path": "tools/gen_overhaul_theme_music.py",
+      "Bytes": 15344,
+      "SHA256": "3ad7fdd148932cb49ae4383c150dd6c10509021c3532c5ac67550df925d74091",
+      "Role": "approved music original regeneration source"
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "Bytes": 38121,
+      "SHA256": "3778a7e4a15e7ece9a44efad03e5f1e493b221754da87669c1b29cf4622f61d1",
+      "Role": "selected offline validation/documentation"
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "Bytes": 16009,
+      "SHA256": "1a091f1454ff714886fb4af6848b14d0122f46ea6a8495ef0990391b0cb4316e",
+      "Role": "one new exact WorldMusic deployment slot; clean deployment harness preserved"
+    }
+  ],
+  "NativeRegistry": "ReplicatedStorage.TempestTide.V12.Templates.Audio",
+  "NativeTemplates": [
+    {
+      "Cue": "Ability.AnchorLock",
+      "TemplateName": "Ability_AnchorLock",
+      "File": "assets/models/overhaul_world/audio/Ability_AnchorLock.wav",
+      "SHA256": "0b411e8167bc962db702b1b02543bf136473397952d1fcdcc8901360d3f98a45",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "KRAKEN steady anchor lock: massive low bracket clamp with structural damping, distinct from collision or failure"
+    },
+    {
+      "Cue": "Ability.FlashSnap",
+      "TemplateName": "Ability_FlashSnap",
+      "File": "assets/models/overhaul_world/audio/Ability_FlashSnap.wav",
+      "SHA256": "86f49919e6bac5aab5f79b43ba5cf9fb76edefbf2b35da0bce5c6cb596006110",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "MANTA precision speed: fast airy intake and crisp double mechanical engagement, brief unmistakable readiness"
+    },
+    {
+      "Cue": "Ability.SteadyGrip",
+      "TemplateName": "Ability_SteadyGrip",
+      "File": "assets/models/overhaul_world/audio/Ability_SteadyGrip.wav",
+      "SHA256": "8d6870e9ee0c871db7803f6c63001fd4a531c2ae58d3c465f3167c96b768a9dd",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "GUPPY grip stabilises: restrained brace snaps into place and a low settling cushion, precision not power"
+    },
+    {
+      "Cue": "Ability.WideSweep",
+      "TemplateName": "Ability_WideSweep",
+      "File": "assets/models/overhaul_world/audio/Ability_WideSweep.wav",
+      "SHA256": "7c7f9aaa1e6461e606b5651a858e31836619cf309b6cc56e04923d5ccb7208fd",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "TORTOISE scoop unfolds wide: broad canvas/net brush, water displaced over a longer arc and frame catch"
+    },
+    {
+      "Cue": "Ambience.Aquarium",
+      "TemplateName": "Ambience_Aquarium",
+      "File": "assets/models/overhaul_world/audio/Ambience_Aquarium.wav",
+      "SHA256": "84c12c9514c78c6c450ac653c91c3dbca04b65f0ffef39a6839e4df5b04bc487",
+      "Looped": true,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Quiet living exhibit water return/trickle; no motor hum or crowds."
+    },
+    {
+      "Cue": "Ambience.DeepGrotto",
+      "TemplateName": "Ambience_DeepGrotto",
+      "File": "assets/models/overhaul_world/audio/Ambience_DeepGrotto.wav",
+      "SHA256": "c44f4ed92c4a73359a5e0201b314afb62866c844f96e9b7e50c9806a333aa92d",
+      "Looped": true,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Deep protected water, subdued broad movement; no fake monster warning."
+    },
+    {
+      "Cue": "Ambience.Dock",
+      "TemplateName": "Ambience_Dock",
+      "File": "assets/models/overhaul_world/audio/Ambience_Dock.wav",
+      "SHA256": "f579d0ffc8671aad20c73ab8109a28b8cfd27ba391b6460d1ac7b9970a56cfa3",
+      "Looped": true,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Quiet nearby lapping water around the actual open dock/promenade."
+    },
+    {
+      "Cue": "Ambience.Freshwater",
+      "TemplateName": "Ambience_Freshwater",
+      "File": "assets/models/overhaul_world/audio/Ambience_Freshwater.wav",
+      "SHA256": "0f566f0c2db93d9197fe5711770962f086ab998f474a067273f9c16909a701ac",
+      "Looped": true,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Soft shallow freshwater flow for the SunlitShelf."
+    },
+    {
+      "Cue": "Ambience.OpenWater",
+      "TemplateName": "Ambience_OpenWater",
+      "File": "assets/models/overhaul_world/audio/Ambience_OpenWater.wav",
+      "SHA256": "6a98639ce0e220bbc4e4df3518b20325191f9cbe233ffa274dc087cc5d9ea47a",
+      "Looped": true,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Open-water air and wave wash, away from island/tank, only when actual surface position qualifies."
+    },
+    {
+      "Cue": "Ambience.Rootmaze",
+      "TemplateName": "Ambience_Rootmaze",
+      "File": "assets/models/overhaul_world/audio/Ambience_Rootmaze.wav",
+      "SHA256": "b7ac611a547e716229762ba6e704036caaab0a298504089b955d6eda2da77eb8",
+      "Looped": true,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Sheltered root gallery flow, subtly enclosed, only if runtime supports this actual region."
+    },
+    {
+      "Cue": "Ambience.Saltwater",
+      "TemplateName": "Ambience_Saltwater",
+      "File": "assets/models/overhaul_world/audio/Ambience_Saltwater.wav",
+      "SHA256": "8e4831976cb0b1c03e731d140fb0419d3b4e5cb8ae49072056e47271f0039010",
+      "Looped": true,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Shallow reef acoustic texture: soft break-wash and tiny stochastic wildlife-like pressure snaps; not capture targets."
+    },
+    {
+      "Cue": "Aquarium.Accreditation",
+      "TemplateName": "Aquarium_Accreditation",
+      "File": "assets/models/overhaul_world/audio/Aquarium_Accreditation.wav",
+      "SHA256": "8766d6521ce37aed631311ec6561cc5292e8f33af0741bc4e021b99a94bc85a7",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "MedallionPressPop: official embossed stamp, clear latch, lush warm medallion tail; real prestige upgrade only."
+    },
+    {
+      "Cue": "Aquarium.CoinCollect",
+      "TemplateName": "Aquarium_CoinCollect",
+      "File": "assets/models/overhaul_world/audio/Aquarium_CoinCollect.wav",
+      "SHA256": "d3868d367098cc77b212afc1a242e7ede6c44280c4749ff37a19ff20d89a7f3f",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "TreasureCascadePop: immediate thick clink, compact metallic scatter, clear last coin ring."
+    },
+    {
+      "Cue": "Aquarium.RareExhibit",
+      "TemplateName": "Aquarium_RareExhibit",
+      "File": "assets/models/overhaul_world/audio/Aquarium_RareExhibit.wav",
+      "SHA256": "4350872d9c0bb24f401c5396caa665b0a218b4b97f0f38bfa8cfd1d4016fd98b",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Submerged placement splash opens a bright glass tank resonance, shorter and lighter than first discovery."
+    },
+    {
+      "Cue": "Aquarium.RoomUnlock",
+      "TemplateName": "Aquarium_RoomUnlock",
+      "File": "assets/models/overhaul_world/audio/Aquarium_RoomUnlock.wav",
+      "SHA256": "4b6ccd251180b6d91db1549f77f83451d0cb918b2c705740bb08e6bc551034e9",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Rising construction mechanism, asymmetric wood assembly, heavy structural latch, brief completion resonance."
+    },
+    {
+      "Cue": "Aquarium.Treat",
+      "TemplateName": "Aquarium_Treat",
+      "File": "assets/models/overhaul_world/audio/Aquarium_Treat.wav",
+      "SHA256": "ff8bb1526e2849ebd28d3c9888d4f268c6e60111d14f40680f9248097de1405b",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Small pellet-water contacts and three unsynchronized air bubbles; actual local feeding interaction."
+    },
+    {
+      "Cue": "Aquarium.VisitorReact",
+      "TemplateName": "Aquarium_VisitorReact",
+      "File": "assets/models/overhaul_world/audio/Aquarium_VisitorReact.wav",
+      "SHA256": "d48c789a05282574c829bcd1949d25c406c37603c24cd85ce42475262e5efad1",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Tiny quiet fabric/footstep/gentle turn accent from visible visitor, non-vocal and never a reward."
+    },
+    {
+      "Cue": "Capture.Grab",
+      "TemplateName": "Capture_Grab",
+      "File": "assets/models/overhaul_world/audio/Capture_Grab.wav",
+      "SHA256": "23a051e993139202914528fb1c3db819e67c096a79c2bcc314070f54cb052e93",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Three different finger contacts left/middle/final with a heavier last compression; readable real closing animation"
+    },
+    {
+      "Cue": "Capture.Miss",
+      "TemplateName": "Capture_Miss",
+      "File": "assets/models/overhaul_world/audio/Capture_Miss.wav",
+      "SHA256": "566cec121a16533903e00fe4ac0c41176bd1befd919a1e80316a21e6d7ee6ce5",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "A soft empty compression and escaping air when the grab misses; gentle failure, not a buzzer"
+    },
+    {
+      "Cue": "Capture.Perfect",
+      "TemplateName": "Capture_Perfect",
+      "File": "assets/models/overhaul_world/audio/Capture_Perfect.wav",
+      "SHA256": "154548548149749e3d7d6a10df093b0c2bf9deaaa149754dcbc98396eb3b765c",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "A one-strike polished-metal/glass resonance layered on a latch for a real perfect grab, not repeated musical notes"
+    },
+    {
+      "Cue": "Capture.Secure",
+      "TemplateName": "Capture_Secure",
+      "File": "assets/models/overhaul_world/audio/Capture_Secure.wav",
+      "SHA256": "02019c15e4209d1e2f18ca53e3b88e8947c10f25cf9551717ef55fbb8608ef89",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Suction into capsule and large damped locking clasp only on durable catch; satisfying physical weight"
+    },
+    {
+      "Cue": "Capture.Servo",
+      "TemplateName": "Capture_Servo",
+      "File": "assets/models/overhaul_world/audio/Capture_Servo.wav",
+      "SHA256": "33ae96e182661332c7b2d72571cb3b599f4d569015c7c9f17971a8c462650521",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Starting actuator, textured travelling teeth, then end-stop: the claw visibly extends"
+    },
+    {
+      "Cue": "Capture.TargetConfirm",
+      "TemplateName": "Capture_TargetConfirm",
+      "File": "assets/models/overhaul_world/audio/Capture_TargetConfirm.wav",
+      "SHA256": "70ccdb72e0aa7b9a0945a8b2b2495584a2aab54c1dac7b83b35b56a03577852b",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Short tactile magnetic switch closes when the server accepts a new target; no reward implied"
+    },
+    {
+      "Cue": "Capture.WindowExpired",
+      "TemplateName": "Capture_WindowExpired",
+      "File": "assets/models/overhaul_world/audio/Capture_WindowExpired.wav",
+      "SHA256": "459136ce58d2966a2721538db75938fedcafaec82797774bcb66f3436249a731",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Distinct short pressure vent and retract end-stop: time ran out versus ordinary failed contact"
+    },
+    {
+      "Cue": "Cargo.DockUnload",
+      "TemplateName": "Cargo_DockUnload",
+      "File": "assets/models/overhaul_world/audio/Cargo_DockUnload.wav",
+      "SHA256": "404958335ce6052d83c9ac98b44f139706bbe1633a57639b613b5a82c8a46c8b",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Actual nonempty durable unload: several rolling capsule contacts, hydraulic release and gentle tray settling; unlike ship coupler"
+    },
+    {
+      "Cue": "Cargo.Left",
+      "TemplateName": "Cargo_Left",
+      "File": "assets/models/overhaul_world/audio/Cargo_Left.wav",
+      "SHA256": "ca6b4b70243d0ce524394318bc8e5ee906e91240b112b025ce61c05d7893fab6",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Explicit accepted cargo release: muted unlocked lid and dissipating pressure; not a success or punishment jingle"
+    },
+    {
+      "Cue": "Cargo.Recovered",
+      "TemplateName": "Cargo_Recovered",
+      "File": "assets/models/overhaul_world/audio/Cargo_Recovered.wav",
+      "SHA256": "1e8ed5b75b59d51ed801612d78f6025f0580e2a4a3553e83ebb777fb33bd927b",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Actual paid retrieval of escrow: rising water, closing capsule and warm single medallion-like resonance; success rather than dock unload"
+    },
+    {
+      "Cue": "Control.Arc",
+      "TemplateName": "Control_Arc",
+      "File": "assets/models/overhaul_world/audio/Control_Arc.wav",
+      "SHA256": "b4318f64bbb21d92f771c7faace6afad04efbfecddf4ebbff0e8e1d5b17af555",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Accepted fictional electrical control charge: contained fizz and glassy electrical accent, not collision"
+    },
+    {
+      "Cue": "Control.Bubble",
+      "TemplateName": "Control_Bubble",
+      "File": "assets/models/overhaul_world/audio/Control_Bubble.wav",
+      "SHA256": "d274b289570c0e1e31cb5d33523d82e9b994614a36f91171c607969f9172426c",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Stylized accepted bubble control contact: soft air envelope and underwater pop"
+    },
+    {
+      "Cue": "Control.PaddedTether",
+      "TemplateName": "Control_PaddedTether",
+      "File": "assets/models/overhaul_world/audio/Control_PaddedTether.wav",
+      "SHA256": "24e830c6b7ff685558792a7ea40c298329e85b1ba39476ecbf1cbbf58618f15e",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Accepted padded capture contact: broad soft material brush/stop, not metallic damage"
+    },
+    {
+      "Cue": "Control.Sonic",
+      "TemplateName": "Control_Sonic",
+      "File": "assets/models/overhaul_world/audio/Control_Sonic.wav",
+      "SHA256": "d8cbc774b35b427b3f14c6c62b9c32bca07c6a223768c94149d57dafd62e9985",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Fictional accepted acoustic control charge: short rounded pressure pulse, no implied hit"
+    },
+    {
+      "Cue": "Event.SiltBloomLoop",
+      "TemplateName": "Event_SiltBloomLoop",
+      "File": "assets/models/overhaul_world/audio/Event_SiltBloomLoop.wav",
+      "SHA256": "9a0c64834c29c3e19955b3d4ba2f96066c31ff182562cf71ff2be7c4b8b40ca3",
+      "Looped": true,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Accepted occluded current and subtle sediment scuffs, not a fake loud event."
+    },
+    {
+      "Cue": "Event.SiltBloomStart",
+      "TemplateName": "Event_SiltBloomStart",
+      "File": "assets/models/overhaul_world/audio/Event_SiltBloomStart.wav",
+      "SHA256": "3003289223834cb03481dbcbdc3f8557c6c8cc0aef19fe4816d12aad1de6c46b",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "One actual plume activation: soft occluded sediment-water swish."
+    },
+    {
+      "Cue": "Event.SiltBloomWarning",
+      "TemplateName": "Event_SiltBloomWarning",
+      "File": "assets/models/overhaul_world/audio/Event_SiltBloomWarning.wav",
+      "SHA256": "8047de79aafb332ce1396f9ad8ac17671dd398b0dec22580d4f0a9e93be3669c",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "One accepted silt warning: restrained granular scuff of moving sediment."
+    },
+    {
+      "Cue": "Event.StormfrontLoop",
+      "TemplateName": "Event_StormfrontLoop",
+      "File": "assets/models/overhaul_world/audio/Event_StormfrontLoop.wav",
+      "SHA256": "b474164bf426aacd9294de6956513e74559af97341509f9fd5b2aa6ab7cc5808",
+      "Looped": true,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Accepted actual underwater Stormfront: intermittent distant breaking-wave pressure."
+    },
+    {
+      "Cue": "Event.StormfrontRainLoop",
+      "TemplateName": "Event_StormfrontRainLoop",
+      "File": "assets/models/overhaul_world/audio/Event_StormfrontRainLoop.wav",
+      "SHA256": "f1b0d7f45fa57c21cbc6762d5015dc0cc121835a26ca6fcd7e8027fa5310afaf",
+      "Looped": true,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Actual above-water Stormfront rainfall; distinctly airy raindrop/splash layer."
+    },
+    {
+      "Cue": "Event.StormfrontStart",
+      "TemplateName": "Event_StormfrontStart",
+      "File": "assets/models/overhaul_world/audio/Event_StormfrontStart.wav",
+      "SHA256": "186ec83004516751d5e237b99c406c2512d79b1e9b24e97c2e0de590a45e38ec",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "One actual storm activation: stronger wet wave/spray swell, not thunder."
+    },
+    {
+      "Cue": "Event.StormfrontWarning",
+      "TemplateName": "Event_StormfrontWarning",
+      "File": "assets/models/overhaul_world/audio/Event_StormfrontWarning.wav",
+      "SHA256": "1bd22d91d585992f0e05877bea54ef1490fcd8c05d1c8f86a3fd7445a0c68630",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "One accepted storm warning: a brief distant rising wet-air wash."
+    },
+    {
+      "Cue": "Event.WhirlpoolLoop",
+      "TemplateName": "Event_WhirlpoolLoop",
+      "File": "assets/models/overhaul_world/audio/Event_WhirlpoolLoop.wav",
+      "SHA256": "b0658249aa6fab955a145c8cf80a5379c845d4f2cb970a63684e8787515ed249",
+      "Looped": true,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Actual active vortex current; turbulent water and irregular bubble swirls."
+    },
+    {
+      "Cue": "Event.WhirlpoolStart",
+      "TemplateName": "Event_WhirlpoolStart",
+      "File": "assets/models/overhaul_world/audio/Event_WhirlpoolStart.wav",
+      "SHA256": "bbb9942d1643ca35896b4a542dba73ffe75fc04910c3cef12c1ed5eb5278fb56",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "One active vortex transition: fluid turn with entrained cavity-bubble wash."
+    },
+    {
+      "Cue": "Event.WhirlpoolWarning",
+      "TemplateName": "Event_WhirlpoolWarning",
+      "File": "assets/models/overhaul_world/audio/Event_WhirlpoolWarning.wav",
+      "SHA256": "a33e72e9dd0184a3237cc20dc993d544056555c52bc074a587dd2bb41b8d0fa7",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "One accepted vortex warning: short approaching turbulent draw."
+    },
+    {
+      "Cue": "Fish.AnchorLatch",
+      "TemplateName": "Fish_AnchorLatch",
+      "File": "assets/models/overhaul_world/audio/Fish_AnchorLatch.wav",
+      "SHA256": "cef9d993c30920ffe8e1f277a5108a518f8eae77983be1d1596355122b36e9cc",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Anchorjaw actual body clamp with wet pressure and resonant grunt"
+    },
+    {
+      "Cue": "Fish.AnchorLunge",
+      "TemplateName": "Fish_AnchorLunge",
+      "File": "assets/models/overhaul_world/audio/Fish_AnchorLunge.wav",
+      "SHA256": "730d3d8803868c4cb0da84e028e720c7c4391ead30110fca0f398ec4fc035c7d",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Anchorjaw heavy wet lunge, no false latch sound"
+    },
+    {
+      "Cue": "Fish.AnchorTell",
+      "TemplateName": "Fish_AnchorTell",
+      "File": "assets/models/overhaul_world/audio/Fish_AnchorTell.wav",
+      "SHA256": "31ac42caabd7f53e20198a769d40012b725703695a7bb14c43734e93bab9affe",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Anchorjaw low double-throat territorial gurgle, actual pre-hold warning"
+    },
+    {
+      "Cue": "Fish.BristlePuff",
+      "TemplateName": "Fish_BristlePuff",
+      "File": "assets/models/overhaul_world/audio/Fish_BristlePuff.wav",
+      "SHA256": "be39a074f07d0d231f1cbf327968c11a1136165b25f77502eebdeb7393f37b18",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Bristleback abrupt organic water puff and short bristle chatter"
+    },
+    {
+      "Cue": "Fish.BristleTell",
+      "TemplateName": "Fish_BristleTell",
+      "File": "assets/models/overhaul_world/audio/Fish_BristleTell.wav",
+      "SHA256": "7d12ec044d4c7653763ad4d26ea7f6a708d33ab4f82a9859fccf3f6164780666",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Bristleback rough hiss-inflate and accelerating spine rattle"
+    },
+    {
+      "Cue": "Fish.BubbleChirp",
+      "TemplateName": "Fish_BubbleChirp",
+      "File": "assets/models/overhaul_world/audio/Fish_BubbleChirp.wav",
+      "SHA256": "da9cebb84872fc79af3b11e1de0a86883b0ebdab0eb99b6200f34778d91bb444",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Pebblefin gentle wet bubble chatter; quiet nearby calm school"
+    },
+    {
+      "Cue": "Fish.DartTell",
+      "TemplateName": "Fish_DartTell",
+      "File": "assets/models/overhaul_world/audio/Fish_DartTell.wav",
+      "SHA256": "6558fe272e28cabd001489ea517994e3f2f012261772c4874ab9e7398365a40e",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Dartfin fast escalating tail beats, recognizable wind-up before lunge"
+    },
+    {
+      "Cue": "Fish.DartWhoosh",
+      "TemplateName": "Fish_DartWhoosh",
+      "File": "assets/models/overhaul_world/audio/Fish_DartWhoosh.wav",
+      "SHA256": "09ed1149715c1b3c59f986f282f2aff27f993565d9a8497ecaeb3139d775465c",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Dartfin sudden directional tail thrust, high sharp water turbulence"
+    },
+    {
+      "Cue": "Fish.GlowSignal",
+      "TemplateName": "Fish_GlowSignal",
+      "File": "assets/models/overhaul_world/audio/Fish_GlowSignal.wav",
+      "SHA256": "fe30304031aff99ec498c6227d0f874e0caabb5841ed201d836e27c7b80e23f3",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Glowgill soft hollow living-fish resonance and tiny water bubbles, calm or escape"
+    },
+    {
+      "Cue": "Fish.GlowTell",
+      "TemplateName": "Fish_GlowTell",
+      "File": "assets/models/overhaul_world/audio/Fish_GlowTell.wav",
+      "SHA256": "f7826b51c285c48e6cd71a64c7a141c9088516c0315dd24f6f87191d5c441d16",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Glowgill airy, uneasy liquid resonance before luminous retreat"
+    },
+    {
+      "Cue": "Fish.HoldRelease",
+      "TemplateName": "Fish_HoldRelease",
+      "File": "assets/models/overhaul_world/audio/Fish_HoldRelease.wav",
+      "SHA256": "cf4ec261e3a46cfc632b48c2bef5f63535f681945e77f6763eb52b4339909c22",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Actual hold releases: wet suction relaxation and collapsing bubbles"
+    },
+    {
+      "Cue": "Fish.NeedleFlick",
+      "TemplateName": "Fish_NeedleFlick",
+      "File": "assets/models/overhaul_world/audio/Fish_NeedleFlick.wav",
+      "SHA256": "6be776d9faedff7bb32f5b9343ee595fab35f9fde24607a1617f219a42003f8c",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Needlefin rapid thin water-slice release and trailing bubbles"
+    },
+    {
+      "Cue": "Fish.NeedleTell",
+      "TemplateName": "Fish_NeedleTell",
+      "File": "assets/models/overhaul_world/audio/Fish_NeedleTell.wav",
+      "SHA256": "f018ed89b75461748dd31f21ef4a76e4c4c92c605481724cc114e76f3572aa9c",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Needlefin taut thin-gill hiss and serrated warning rasp"
+    },
+    {
+      "Cue": "Miremaw.CoilClamp",
+      "TemplateName": "Miremaw_CoilClamp",
+      "File": "assets/models/overhaul_world/audio/Miremaw_CoilClamp.wav",
+      "SHA256": "760d827c24d1e918e21f0440b3704811e8ea33bcc2faece6bcc3a3a025e50f7f",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Actual Miremaw successful hold: enormous wet clamp, body croak and compressed bubbles"
+    },
+    {
+      "Cue": "Miremaw.CoilSweep",
+      "TemplateName": "Miremaw_CoilSweep",
+      "File": "assets/models/overhaul_world/audio/Miremaw_CoilSweep.wav",
+      "SHA256": "55b1f43887edf421950646e7509b96a8933a323957e1598db1cb93d0aa301f48",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Massive living body coils with sustained fluid growl, before any confirmed hold"
+    },
+    {
+      "Cue": "Miremaw.Containment",
+      "TemplateName": "Miremaw_Containment",
+      "File": "assets/models/overhaul_world/audio/Miremaw_Containment.wav",
+      "SHA256": "c84c3e93eab026fb034b5ad76b0c1c2633be7e31cde7b26ff11a53e73ab30a91",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Durable giant capsule seal: tactile locks and subdued living exhale"
+    },
+    {
+      "Cue": "Miremaw.DeepSignal",
+      "TemplateName": "Miremaw_DeepSignal",
+      "File": "assets/models/overhaul_world/audio/Miremaw_DeepSignal.wav",
+      "SHA256": "636a8db14239c5f45807453245294421b4d30d2b0d72f975c59543a7b9ff1a4e",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Same user-auditioned natural low whale distant presence",
+      "SourceProvenance": "assets/models/overhaul_world/source/audio_sources/noaa_whale/PROVENANCE.json"
+    },
+    {
+      "Cue": "Miremaw.MudBurst",
+      "TemplateName": "Miremaw_MudBurst",
+      "File": "assets/models/overhaul_world/audio/Miremaw_MudBurst.wav",
+      "SHA256": "fba030ce65ac8a3f9c792eb48d72e2e2850a4326f4d3e509f878b7a187a25816",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Dense giant mud eruption: broad pressure, silt grains and trapped gas"
+    },
+    {
+      "Cue": "Miremaw.TailSweep",
+      "TemplateName": "Miremaw_TailSweep",
+      "File": "assets/models/overhaul_world/audio/Miremaw_TailSweep.wav",
+      "SHA256": "92a248f96bfabcce7c41bdfb8b29d3d13873879c13cdbf53b9b11a4feca0ae52",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Huge body and tail force a rolling wall of rushing water"
+    },
+    {
+      "Cue": "Miremaw.TellWarning",
+      "TemplateName": "Miremaw_TellWarning",
+      "File": "assets/models/overhaul_world/audio/Miremaw_TellWarning.wav",
+      "SHA256": "c70a51f9872a41c50d2974697744663bfc5422cfd3350755031629e55eaa0db2",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "User-liked real NOAA whale A bellow, refined assertive earlier attack body, deeper natural lower layer, slightly louder",
+      "SourceProvenance": "assets/models/overhaul_world/source/audio_sources/noaa_whale/PROVENANCE.json"
+    },
+    {
+      "Cue": "Miremaw.TetherSnap",
+      "TemplateName": "Miremaw_TetherSnap",
+      "File": "assets/models/overhaul_world/audio/Miremaw_TetherSnap.wav",
+      "SHA256": "8604559d8fafe60dda95d002e25ddb5820acff77d634580cdd35ab16adcba63d",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Actual failed/released restraint: abrupt material snap and wet recoil, not an attack hit"
+    },
+    {
+      "Cue": "Miremaw.TetherStrain",
+      "TemplateName": "Miremaw_TetherStrain",
+      "File": "assets/models/overhaul_world/audio/Miremaw_TetherStrain.wav",
+      "SHA256": "34c649643f6b2eac1438de2bb41d3d8b9a3083064562b5530668845e084a92d7",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Actual warning/danger stage of capture restraint: irregular rubbing tension and low structural flex"
+    },
+    {
+      "Cue": "Reward.Discovery",
+      "TemplateName": "Reward_Discovery",
+      "File": "assets/models/overhaul_world/audio/Reward_Discovery.wav",
+      "SHA256": "a9db98c876d12bbfe904b9e3c480b3df77626a939e122c3d797142e19f9a4f47",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "PearlUnwrapPop: short tactile water-pressure reveal, glowing shell resonance and fine shimmer; factual first discovery."
+    },
+    {
+      "Cue": "Sonar.HeavySignal",
+      "TemplateName": "Sonar_HeavySignal",
+      "File": "assets/models/overhaul_world/audio/Sonar_HeavySignal.wav",
+      "SHA256": "7e6165dfdda94c86a6a6e24febaa98f2d929ede7c800d0579ae283b494708bd3",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "A heavier, longer low pressure return: larger approximate signal, not a boss reveal"
+    },
+    {
+      "Cue": "Sonar.Ping",
+      "TemplateName": "Sonar_Ping",
+      "File": "assets/models/overhaul_world/audio/Sonar_Ping.wav",
+      "SHA256": "195412293333c6c7ad25556984914ef5dea4e30d6f119da364b3b85a80cfdc2b",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "An actual transmitted sensor pulse plus separated water reflections: player knows sonar fired"
+    },
+    {
+      "Cue": "Sonar.SpecialEcho",
+      "TemplateName": "Sonar_SpecialEcho",
+      "File": "assets/models/overhaul_world/audio/Sonar_SpecialEcho.wav",
+      "SHA256": "56266f5f4a33e0e6f1ab3218f2561de07ec5e303ba9515b5a83d6298d631c5f6",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "An unusual glassy wet reflection from the actual anonymous research/event echo"
+    },
+    {
+      "Cue": "UI.Confirm",
+      "TemplateName": "UI_Confirm",
+      "File": "assets/models/overhaul_world/audio/UI_Confirm.wav",
+      "SHA256": "f4864a101cb680d52d8bc0e7c1ee7569f670ef3bc7ba5d096f837c7aec46190e",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "InstrumentPop: restrained snap and warm confirmation seal for actual durable non-coin success."
+    },
+    {
+      "Cue": "UI.Error",
+      "TemplateName": "UI_Error",
+      "File": "assets/models/overhaul_world/audio/UI_Error.wav",
+      "SHA256": "3c7bee8793ae1bb40a8b7ba7b5f37dc1f76d4b807775d1eb46c6367f7a995c78",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Two uneven muted blocked-latch impacts and a brief dry drag, terminal validated rejection only."
+    },
+    {
+      "Cue": "UI.PanelClose",
+      "TemplateName": "UI_PanelClose",
+      "File": "assets/models/overhaul_world/audio/UI_PanelClose.wav",
+      "SHA256": "e44e69fd174139d4b488761704784b0ba49eaa3c779b84fc9eacfa79c40d669c",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "InstrumentPop: dark soft closing stop; differentiates from the open slide."
+    },
+    {
+      "Cue": "UI.PanelOpen",
+      "TemplateName": "UI_PanelOpen",
+      "File": "assets/models/overhaul_world/audio/UI_PanelOpen.wav",
+      "SHA256": "70f8312d4a1eb0f7992a7455fa6222ced729dfd3c9db4b2895ffe0dca2c068dc",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "InstrumentPop: quiet short guided slide and crisp definite end stop."
+    },
+    {
+      "Cue": "UI.Select",
+      "TemplateName": "UI_Select",
+      "File": "assets/models/overhaul_world/audio/UI_Select.wav",
+      "SHA256": "6e04ce3407a280a8f4a62a5ef8a0d5c4f76a6209b4c3d1fa91aa29c27162f340",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "InstrumentPop: very short dry ceramic detent with satisfying edge, not a pitched chirp."
+    },
+    {
+      "Cue": "Vehicle.Crash",
+      "TemplateName": "Vehicle_Crash",
+      "File": "assets/models/overhaul_world/audio/Vehicle_Crash.wav",
+      "SHA256": "a3f4a55e425512bff7c48643793c11fac2c24126d4faad5be58f952f4e730698",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Actual zero-hull crash: progressive metal collapse, pressure displacement, secondary compartment clunks and long bubble escape"
+    },
+    {
+      "Cue": "Vehicle.CurrentStress",
+      "TemplateName": "Vehicle_CurrentStress",
+      "File": "assets/models/overhaul_world/audio/Vehicle_CurrentStress.wav",
+      "SHA256": "963d5b21c3b40c9bb6ae8c40ce1bed3688ddd4672fc048e46a46333db4d65577",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "A gentle hull flex only upon first verified strong current exposure this voyage; not ambient rumble"
+    },
+    {
+      "Cue": "Vehicle.DockLatch",
+      "TemplateName": "Vehicle_DockLatch",
+      "File": "assets/models/overhaul_world/audio/Vehicle_DockLatch.wav",
+      "SHA256": "1d851fe496881146e890aa0d9a02a83ebb73341d4d3435dfc1ed0821386eb2c1",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Actual Docked transition: coupler rolls home, substantial metal catch, cushioning final seat"
+    },
+    {
+      "Cue": "Vehicle.HullHit",
+      "TemplateName": "Vehicle_HullHit",
+      "File": "assets/models/overhaul_world/audio/Vehicle_HullHit.wav",
+      "SHA256": "b3ed619ce99c76b8d2e2c6952857604342c9edfe4ffbee31964fe75f8a5ed041",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Actual steel body contact, weighty dull impact and short structural flex: clearly more serious than shield ripple"
+    },
+    {
+      "Cue": "Vehicle.ShieldHit",
+      "TemplateName": "Vehicle_ShieldHit",
+      "File": "assets/models/overhaul_world/audio/Vehicle_ShieldHit.wav",
+      "SHA256": "5f096319827e3d0be21ab3d5d0a76f592dd75a7ce628e27f11d339403d1b7bfa",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Brief crackling protective layer ripple and glassy resonance: shield absorbed damage, not hull metal"
+    },
+    {
+      "Cue": "Vehicle.ShieldRecharge",
+      "TemplateName": "Vehicle_ShieldRecharge",
+      "File": "assets/models/overhaul_world/audio/Vehicle_ShieldRecharge.wav",
+      "SHA256": "63a067327f4e363a514f75f2b47bc153b4f967b067b91b0b96c44c4cd414b025",
+      "Looped": false,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "A smooth filling electrical/water swell culminates in a single glass seal only when shield fully replenishes"
+    },
+    {
+      "Cue": "Music.ExplorationLoop",
+      "TemplateName": "Music_ExplorationLoop",
+      "File": "assets/models/overhaul_world/music/Music_ExplorationLoop.wav",
+      "SHA256": "c8073565b3d86658f2e70b4b507ffa1bac34f54be4c3980ba4e7981d56550fcf",
+      "Looped": true,
+      "RobloxSoundId": null,
+      "NativeStatus": "NotUploaded",
+      "Purpose": "Explicitly user-approved lower-pitched original looping exploration theme (separate MusicVolume)"
+    }
+  ],
+  "PendingCues": [],
+  "RetiredCues": [
+    "Sub.EngineGuppyLoop",
+    "Sub.EngineKrakenLoop",
+    "Sub.EngineLoop",
+    "Sub.EngineMantaLoop",
+    "Sub.EngineTortoiseLoop",
+    "Sub.HullCurrentLoop",
+    "Sub.Thruster"
+  ],
+  "SelectedRewardVariants": {
+    "Aquarium.CoinCollect": "TreasureCascadePop",
+    "Reward.Discovery": "PearlUnwrapPop",
+    "Aquarium.Accreditation": "MedallionPressPop",
+    "UI.PanelOpen": "InstrumentPop",
+    "UI.PanelClose": "InstrumentPop",
+    "UI.Select": "InstrumentPop",
+    "UI.Confirm": "InstrumentPop"
+  },
+  "Excluded": "rejected earlier boss candidates and unselected reward drafts, old SFX draft and generators, unused engine/thrust/hull sources, duplicate SFX audition WAVs and temporary files; no new GFX/VFX/models; approved music preview retained as audition only"
+}

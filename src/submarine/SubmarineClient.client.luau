@@ -30,6 +30,7 @@ local ExhibitPresentation=mod("OverhaulWorldShared","AquariumExhibitPresentation
 local EventPresentation=mod("OverhaulWorldShared","WorldEventPresentation")
 local AmbientSchool=mod("OverhaulWorldShared","AmbientSchoolPresentation")
 local WorldAudio=mod("OverhaulWorldShared","WorldAudio")
+local WorldMusic=mod("OverhaulWorldShared","WorldMusic")
 local WorldAmbience=mod("OverhaulWorldShared","WorldAmbience")
 local WorldSurface=mod("OverhaulWorldShared","WorldSurfacePresentation")
 local Config=mod("SubmarineShared","SubmarineConfig")
@@ -53,15 +54,27 @@ local settings={Sensitivity=1,RollFollow=false,ReducedMotion=false,ReducedShake=
 local audio,ambience,rig,surface
 local lastSonarSession,lastSonarReady=nil,0
 local mobile=UIS.TouchEnabled and not UIS.KeyboardEnabled
-audio=WorldAudio.new({mobile=mobile,volume=function()return settings.SfxVolume end,ambienceVolume=function()return settings.AmbienceVolume end,musicVolume=function()return settings.MusicVolume end})
+audio=WorldAudio.new({mobile=mobile,volume=function()return settings.SfxVolume end,ambienceVolume=function()return settings.AmbienceVolume end})
+-- Independent base theme only after accepted owner preferences and actual
+-- title audio handoff. Never restarted by vehicle, weather, or UI phase.
+local music=WorldMusic.new({
+ volume=function()return profile and settings.MusicVolume end,
+ authorized=function()
+  return profile~=nil and player.Parent==Players and Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12"
+   and Workspace:GetAttribute("TT_SubmarineRuntimeReady")==true and Workspace:GetAttribute("TT_V12WorldSessionId")==sid
+   and player:GetAttribute("TT_V12OwnerKey")~=nil and (qa or player:GetAttribute("VoyageMode")=="Game")
+ end,
+ menuInactive=function()return Workspace:GetAttribute("StormMenuActive")~=true and Workspace:GetAttribute("MenuAudioActive")~=true end,
+})
 local eventVisual=EventPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
 	onCue=function(kind,phase,pos,id)audio:OnEventCue(kind,phase,pos,id);if surface then surface:OnEventCue(kind,phase,pos,id)end end})
 eventVisual:SetSession(sid)
 surface=WorldSurface.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,eventProvider=function()return eventVisual:CurrentDescriptor()end})
 ambience=WorldAmbience.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,audio=audio,
 	eventProvider=function()return eventVisual:Impact()end,
+	hullEventProvider=function()return eventVisual:CurrentDescriptor()end,
 	vehicleProvider=function()if not flight then return nil,nil end;local _,root=flight:getModel();return flight:getState(),root end})
-local visuals={audio,eventVisual,ambience,surface,
+local visuals={audio,music,eventVisual,ambience,surface,
 	VisitorPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
 		onReaction=function(position)audio:PlayCue("Aquarium.VisitorReact",position,nil,.5)end}),
 	WorldVisualLOD.new({mobile=mobile}),
@@ -75,7 +88,7 @@ local function captureAction(action,extra)
 	if not capture then return false end
 	local view=capture:GetView()
 	local source=if type(extra)=="string"then extra else "PrimaryInput"
-	if action=="Menu"then if ui then return ui:open("More")end;return false
+	if action=="Menu"then if ui then return ui:open("More",true)end;return false
 	elseif action=="Toggle"then return ui and ui:captureToggle()or false
 	elseif action=="PrimaryBegin"then
 		if ui and ui:tetherIntent("Pull",true,source)then return true end
@@ -202,6 +215,10 @@ local function setPreference(key,value)
 	return true
 end
 local actions={
+	uiCue=function(key,gain)
+		if key~="UI.PanelOpen" and key~="UI.PanelClose" and key~="UI.Select" then return false end
+		return audio:PlayCue(key,nil,nil,math.clamp(tonumber(gain) or .55,0,1))
+	end,
 	invoke=function(action,value)return flight and flight:invoke(action,value)end,
 	setHeldAxis=function(axis,value,source)return flight and flight:setHeldAxis(axis,value,source)end,
 	setInputEnabled=function(enabled)if flight then flight:setInputEnabled(enabled)end end,

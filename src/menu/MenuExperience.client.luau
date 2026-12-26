@@ -502,7 +502,13 @@ local function fireVoyage()
 	local reduced = menu ~= nil and menu:isReducedMotion() or false
 
 	if menu == nil then
-		-- Fallback if UI failed: hand straight over to gameplay.
+		-- Fallback if UI failed: hand straight over to gameplay. The normal
+		-- title fade callback never runs on this branch; explicitly release the
+		-- old audio owner before un-gating the gameplay theme.
+		if audio ~= nil then
+			pcall(function() audio:destroy() end)
+			audio = nil
+		end
 		pcall(function()
 			if sceneController ~= nil then
 				sceneController:restoreLighting()

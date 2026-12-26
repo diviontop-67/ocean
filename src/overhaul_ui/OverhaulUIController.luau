@@ -24,9 +24,16 @@ function C:_panel(name,style)
  local f=T.panel(self.Root,name,style);self.Widgets[name]=f;return f
 end
 function C:_setButton(name,text,enabled,kind)local b=self.Buttons[name];if b then b:set(text,enabled,kind)end end
+-- Local, explicit interaction feedback only. WorldAudio owns accepted
+-- gameplay/receipt sounds; never emit from a redraw, replicated snapshot,
+-- automatic tutorial/plot/session change, or an unconfirmed purchase.
+function C:uiCue(key)
+ if not self.Live or (key~='UI.PanelOpen' and key~='UI.PanelClose' and key~='UI.Select') or type(self.Actions.uiCue)~='function' then return false end
+ return self.Actions.uiCue(key,if key=='UI.Select' then .48 else .55)
+end
 function C:invoke(action,value)if self.Model:mode()=='Crash' or self.Model:mode()=='Recovery' then return false end;if type(self.Actions.invoke)=='function' then return self.Actions.invoke(action,value)end;return false end
 function C:_capture(action,extra)if (self.Model:mode()=='Crash' or self.Model:mode()=='Recovery') and not (action=='Control' and extra and extra.Intent=='Release') then return false end;if type(self.Actions.capture)=='function' then return self.Actions.capture(action,extra or {})end;return false end
-function C:visit(id)if id~=nil and type(self.Actions.visit)=='function' then local ok=self.Actions.visit(id);if ok~=false then self:open(nil);return true end;self:notify('Route unavailable','Wait for the harbor marker to load.','info')end;return false end
+function C:visit(id)if id~=nil and type(self.Actions.visit)=='function' then local ok=self.Actions.visit(id);if ok~=false then self:open(nil,true);return true end;self:notify('Route unavailable','Wait for the harbor marker to load.','info')end;return false end
 function C:notify(title,body,kind)
  if not self.Live then return end;self.Notice={Title=title,Body=body or '',Kind=kind,Until=self:now()+4.5};self:_render()
  local node=if self.Model.Panel then self.ModalFeedback else self.Widgets.Notice;T.pop(node,'receipt',T.reduced(self.Player,self.Settings))
@@ -120,7 +127,7 @@ function C:applyWeapons(dto)
 end
 function C:_primary()
  local a=self.Model:primary(self:now());if not a.Enabled then return false end
- if a.Action and a.Action:sub(1,6)=='Panel:' then local panel=a.Action:sub(7);if panel=='Expansion' then self.ExpansionRoom=a.RoomId;self.ExpansionTank=a.TankId end;if panel=='Animals' and self.Model.Context.NearTankId then local tank=self.Model.Private and self.Model.Private.Aquarium.Tanks[self.Model.Context.NearTankId];self.Model.SelectedSpecimen=tank and tank.SpecimenId;self.AnimalFilter=if self.Model.SelectedSpecimen then 'Exhibited' else 'Stored';if not self.Model.SelectedSpecimen and self.Model:tutorial() then local _,id=self.Model:firstCompatibleTank(self.Catalog);self.Model.SelectedSpecimen=id end elseif panel=='Build' then self.DecorSocket=self.Model.Context.NearSocketId end;self:open(panel)
+ if a.Action and a.Action:sub(1,6)=='Panel:' then local panel=a.Action:sub(7);if panel=='Expansion' then self.ExpansionRoom=a.RoomId;self.ExpansionTank=a.TankId end;if panel=='Animals' and self.Model.Context.NearTankId then local tank=self.Model.Private and self.Model.Private.Aquarium.Tanks[self.Model.Context.NearTankId];self.Model.SelectedSpecimen=tank and tank.SpecimenId;self.AnimalFilter=if self.Model.SelectedSpecimen then 'Exhibited' else 'Stored';if not self.Model.SelectedSpecimen and self.Model:tutorial() then local _,id=self.Model:firstCompatibleTank(self.Catalog);self.Model.SelectedSpecimen=id end elseif panel=='Build' then self.DecorSocket=self.Model.Context.NearSocketId end;self:open(panel,true)
  elseif a.Action and a.Action:sub(1,6)=='Guide:' then local kind=a.Action:sub(7);if type(self.Actions.guideStation)=='function' then if self.Actions.guideStation(kind,if kind=='Tank' then a.TargetId or 'TankStarterA' else nil)==false then self:notify('Marker unavailable','Wait for your harbor to finish loading.','info')end end
  elseif a.Action=='VisitHome' or a.Action=='PlotHome' then local p=self.Model.Private;if p then self:visit(p.PlotId)end
  elseif a.Action and a.Action:sub(1,6)=='Owner:' then self:owner(a.Action:sub(7),{})
@@ -155,7 +162,7 @@ function C:tetherIntent(intent,active,source)
 end
 function C:selectControlSlot(i)
  if (i~=1 and i~=2) or not self.Model:controlSlot(i) then return false end
- self:_releaseControl();self.Model.SelectedWeaponSlot=i;self:_render();return true
+ local changed=self.Model.SelectedWeaponSlot~=i;self:_releaseControl();self.Model.SelectedWeaponSlot=i;self:_render();if changed then self:uiCue('UI.Select')end;return true
 end
 function C:_releaseControl()
  local held=self.ControlHolds;self.ControlHolds={};for _,h in pairs(held)do self:_capture('Control',{TargetId=h.TargetId,Slot=h.Slot,Intent='Release'})end
@@ -208,7 +215,7 @@ function C:_create()
  self.Root=T.make('Frame',self.Screen,{Name='HUD',BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),Active=false})
  local objective=self:_button('Objective','OBJECTIVES','hud','Quest',function()self:_openObjective()end);objective.Text.TextSize=12
  local w=self:_panel('Wallet','hud');local ic=T.icon(w,'Coin',P.Gold);ic.Position=UDim2.fromOffset(6,8);ic.Size=UDim2.fromOffset(28,28);self.WalletText=T.label(w,'—',17,{Bold=true,Color=P.HudText});self.WalletText.Position=UDim2.fromOffset(36,3);self.WalletText.Size=UDim2.new(1,-40,1,-6);self.WalletRate=T.label(w,'',11,{Bold=true,Color=P.Mint});self.WalletRate.Position=UDim2.fromOffset(36,25);self.WalletRate.Size=UDim2.new(1,-40,0,15);self.WalletRate.Visible=false
- self:_button('Index','INDEX','hud','Index',function()local v=self.Model.Vehicle;self:open(if v and (v.Phase=='Flight' or v.Phase=='Capture') then 'Inventory' else 'Index')end);self:_button('More','','hud','More',function()self:open('More')end)
+ self:_button('Index','INDEX','hud','Index',function()local v=self.Model.Vehicle;self:open(if v and (v.Phase=='Flight' or v.Phase=='Capture') then 'Inventory' else 'Index',true)end);self:_button('More','','hud','More',function()self:open('More',true)end)
  local region=self:_panel('Region','dark');self.RegionText=T.label(region,'THE HARBOR',16,{Bold=true,Color=P.White,X=Enum.TextXAlignment.Center});self.RegionText.Size=UDim2.new(1,-12,1,-4);self.RegionText.Position=UDim2.fromOffset(6,2)
  local target=self:_panel('Target','hud');self.TargetName=rectText(target,'',17,12,3,12,24,{Bold=true,Color=P.HudText});self.TargetNote=rectText(target,'',12,12,26,12,26,{Color=P.HudMuted})
  self.CaptureCountdown=T.label(target,'',19,{Bold=true,Color=P.Gold,X=Enum.TextXAlignment.Right});self.CaptureCountdown.Position=UDim2.new(1,-72,0,3);self.CaptureCountdown.Size=UDim2.fromOffset(60,27);self.CaptureCountdown.Visible=false
@@ -233,13 +240,13 @@ function C:_create()
  self:_button('Sonar','SCAN','hud','Sonar',function()self:_capture('Sonar',{})end);self:_button('Ability','ABILITY','hud','Ability',function()if type(self.Actions.useAbility)=='function' then self.Actions.useAbility()end end)
  for i=1,2 do self:_button('Weapon'..i,'SLOT '..i,'hud','Weapon'..i,function()self:selectControlSlot(i) end)end
  self:_button('Rise','RISE','dark','Up');self:_button('Dive','DIVE','dark','Down');self:_button('RollLeft','ROLL','dark','RollLeft');self:_button('RollRight','ROLL','dark','RollRight')
- self:_button('AimToggle','AIM','hud','Sonar',function()self:_releaseAll();self.TouchSteer=not self.TouchSteer;self:_render()end)
+ self:_button('AimToggle','AIM','hud','Sonar',function()self:_releaseAll();self.TouchSteer=not self.TouchSteer;self:_render();self:uiCue('UI.Select')end)
  self:_heldButton('Rise','Heave',1);self:_heldButton('Dive','Heave',-1);self:_heldButton('RollLeft','Roll',-1);self:_heldButton('RollRight','Roll',1);self:_joystick('LeftStick',false);self:_joystick('RightStick',true)
  local hint=self:_panel('LeftHint','dark');self.HintText=T.label(hint,'',12,{Wrap=true,Color=P.White,X=Enum.TextXAlignment.Center});self.HintText.Size=UDim2.new(1,-14,1,-6);self.HintText.Position=UDim2.fromOffset(7,3)
- for _,pair in ipairs({{'Build','BUILD','Build'},{'Animals','ANIMALS','Fish'},{'Supplies','SUPPLIES','Supplies'},{'Manage','MANAGE','Manage'}})do local name=pair[1];self:_button(name,pair[2],'hud',pair[3],function()self:open(name)end)end
- self:_button('PlotDirectory','HARBOR','hud','Home',function()self:open('Plots')end);self:_button('Quickbar','GARAGE','hud','Hangar',function()self:open('Hangar')end)
+ for _,pair in ipairs({{'Build','BUILD','Build'},{'Animals','ANIMALS','Fish'},{'Supplies','SUPPLIES','Supplies'},{'Manage','MANAGE','Manage'}})do local name=pair[1];self:_button(name,pair[2],'hud',pair[3],function()self:open(name,true)end)end
+ self:_button('PlotDirectory','HARBOR','hud','Home',function()self:open('Plots',true)end);self:_button('Quickbar','GARAGE','hud','Hangar',function()self:open('Hangar',true)end)
  local visitor=self:_panel('Visitor','hud');self.VisitorText=T.label(visitor,'',15,{Bold=true,Wrap=true,Color=P.HudText});self.VisitorText.Position=UDim2.fromOffset(12,4);self.VisitorText.Size=UDim2.new(1,-24,1,-8)
- self:_button('VisitBack','VIEW EXHIBITS','hud','Fish',function()self:open('Visit')end)
+ self:_button('VisitBack','VIEW EXHIBITS','hud','Fish',function()self:open('Visit',true)end)
  -- A center aim mark indicates capture context only. Exact 3D aim volume
  -- and target ray are drawn by the real capture controller.
  local aim=T.make('Frame',self.Root,{Name='Reticle',BackgroundTransparency=1,BorderSizePixel=0,ZIndex=3});self.Widgets.Reticle=aim
@@ -265,7 +272,7 @@ function C:_create()
  self.LeaveButton=T.button(self.RecoveryPanel,'LeaveCargo','LEAVE CARGO','paper',nil,function()self:resolveCrashRecovery(false)end);self.LeaveButton.Object.ZIndex=24;self.LeaveButton.Text.ZIndex=25
  self.RecoveryRetry=T.button(self.RecoveryPanel,'RetryRecovery','RETRY SAME REQUEST','paper',nil,function()self:retryOwner()end);self.RecoveryRetry.Object.ZIndex=24;self.RecoveryRetry.Text.ZIndex=25
  self.ModalLayer=T.make('Frame',self.Screen,{Name='InteractionModal',Visible=false,Active=true,BackgroundColor3=P.Shadow,BackgroundTransparency=.38,Size=UDim2.fromScale(1,1),BorderSizePixel=0,ZIndex=10});self.Modal=T.panel(self.ModalLayer,'Dialog','solid');self.Modal.ZIndex=11
- self.ModalHeader=T.panel(self.Modal,'Header','dark');self.ModalHeader.ZIndex=12;self.ModalHeader.BackgroundTransparency=0;self.ModalHeader.Size=UDim2.new(1,0,0,54);self.ModalTitle=T.label(self.Modal,'',23,{Bold=true,Z=13,Color=P.White});self.ModalFeedback=T.panel(self.Modal,'ActualReceipt');self.ModalFeedback.ZIndex=14;self.ModalFeedback.Visible=false;self.ModalFeedbackTitle=rectText(self.ModalFeedback,'',15,12,3,12,22,{Bold=true,Z=16});self.ModalFeedbackBody=rectText(self.ModalFeedback,'',12,12,24,12,24,{Color=P.Muted,Wrap=true,Z=16});self.Close=T.button(self.Modal,'Back','×','hud',nil,function()self:open(nil)end);self.Close.Object.ZIndex=14;self.Close.Text.ZIndex=15;self.Close.Text.TextSize=28
+ self.ModalHeader=T.panel(self.Modal,'Header','dark');self.ModalHeader.ZIndex=12;self.ModalHeader.BackgroundTransparency=0;self.ModalHeader.Size=UDim2.new(1,0,0,54);self.ModalTitle=T.label(self.Modal,'',23,{Bold=true,Z=13,Color=P.White});self.ModalFeedback=T.panel(self.Modal,'ActualReceipt');self.ModalFeedback.ZIndex=14;self.ModalFeedback.Visible=false;self.ModalFeedbackTitle=rectText(self.ModalFeedback,'',15,12,3,12,22,{Bold=true,Z=16});self.ModalFeedbackBody=rectText(self.ModalFeedback,'',12,12,24,12,24,{Color=P.Muted,Wrap=true,Z=16});self.Close=T.button(self.Modal,'Back','×','hud',nil,function()self:open(nil,true)end);self.Close.Object.ZIndex=14;self.Close.Text.ZIndex=15;self.Close.Text.TextSize=28
 end
 function C:_layout()
  if not self.Root then return end;local camera=self.World.CurrentCamera;local size=self.Root.AbsoluteSize;local inset={}
@@ -281,7 +288,7 @@ function C:_layout()
  T.place(self.Modal,self.ModalLayout.Panel);T.place(self.ModalTitle,self.ModalLayout.Title);T.place(self.Close.Object,self.ModalLayout.Close)
 end
 function C:_openObjective()
- local tutorial=self.Model:tutorial();if tutorial then local guide=self.Model:guidance(self.Input,self:now(),self.Catalog);if guide and guide.Widget=='Objective' and guide.Text=='CLAIM REWARD' then return self:open('Quests')end;local id=tutorial.Id;if id=='Board' or id=='Return' or id=='Choose' or id=='Income' or id=='Upgrade' then local a=self.Model:primary(self:now());if a.Enabled and a.Action and (a.Action:sub(1,6)=='Guide:' or a.Action=='VisitHome' or a.Action=='PlotHome' or a.Action:sub(1,6)=='Panel:') then return self:_primary()end end end;local obj=self:_objective();if obj=='SURVEY' then return self:open('Research')end;if self.Model:mode()=='Aquarium' then if obj=='DISPLAY A FISH' then return self:open('Animals')elseif obj=='UNLOCK REEF WING' then return self:open('Build')elseif obj=='COLLECT INCOME' then return self:open('Manage')end end;return self:open('Quests')
+ local tutorial=self.Model:tutorial();if tutorial then local guide=self.Model:guidance(self.Input,self:now(),self.Catalog);if guide and guide.Widget=='Objective' and guide.Text=='CLAIM REWARD' then return self:open('Quests',true)end;local id=tutorial.Id;if id=='Board' or id=='Return' or id=='Choose' or id=='Income' or id=='Upgrade' then local a=self.Model:primary(self:now());if a.Enabled and a.Action and (a.Action:sub(1,6)=='Guide:' or a.Action=='VisitHome' or a.Action=='PlotHome' or a.Action:sub(1,6)=='Panel:') then return self:_primary()end end end;local obj=self:_objective();if obj=='SURVEY' then return self:open('Research',true)end;if self.Model:mode()=='Aquarium' then if obj=='DISPLAY A FISH' then return self:open('Animals',true)elseif obj=='UNLOCK REEF WING' then return self:open('Build',true)elseif obj=='COLLECT INCOME' then return self:open('Manage',true)end end;return self:open('Quests',true)
 end
 function C:_objective()
  local p=self.Model.Private;local v=self.Model.Vehicle;local c=self.Model.Capture;local mode=self.Model:mode()
@@ -441,7 +448,7 @@ end
 function C:confirmPurchase(action,payload,price,title,back)
  if (action~="BuyFrame" and action~="BuyAccreditation") or not finite(price) or not self.Model:canOwnerAction(action,payload) then return false end
  self.Purchase={Action=action,Payload=table.clone(payload),Price=price,Title=title,Back=back or 'Hangar'}
- return self:open('Purchase')
+ return self:open('Purchase',true)
 end
 function C:commitPurchase()
  local d=self.Purchase;local p=self.Model.Private
@@ -455,12 +462,12 @@ function C:commitPurchase()
  else return false end
  if self:owner(d.Action,d.Payload) then local back=d.Back;self.Purchase=nil;self:open(back);return true end;return false
 end
-function C:open(kind)
+function C:open(kind,userInitiated)
  if kind and (self.Model:mode()=="Crash" or self.Model:mode()=="Recovery") then return false end
  local before=self.Model.Panel;if kind==nil then self.ShowFullAnimals=false;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil end;if kind=='More' or kind=='Visit' then self.Model.Panel=kind elseif not self.Model:open(kind) then return false end
  if kind=='Visit' and self.Model:mode()~='Visit' then self.Model.Panel=nil end
  if kind=='Plots' and type(self.Actions.requestPlots)=='function' then self.Actions.requestPlots()end
- self:_context();self:_render();self:refreshModal();if kind and kind~=before then T.pop(self.Modal,'open',T.reduced(self.Player,self.Settings))end;return true
+ self:_context();self:_render();self:refreshModal();if kind and kind~=before then T.pop(self.Modal,'open',T.reduced(self.Player,self.Settings))end;if userInitiated==true and before~=self.Model.Panel then self:uiCue(if self.Model.Panel then 'UI.PanelOpen' else 'UI.PanelClose')end;return true
 end
 -- Restore focus by an exact, unique ancestor path only. Many independent
 -- purchase/claim rows legitimately use the same generic Action child name.
@@ -510,7 +517,7 @@ function C:refreshModal()
  self.Body=T.scroller(self.Modal,'Content',bodyRect);self.Body.ZIndex=12
  if self.Model.Pending then local box=T.panel(self.Body,'PendingTransaction');box.Size=UDim2.new(1,-2,0,98);box.LayoutOrder=-100;local l=T.label(box,'Waiting for confirmation',18,{Bold=true});l.Position=UDim2.fromOffset(12,4);l.Size=UDim2.new(1,-24,0,34);local b=T.button(box,'Retry','RETRY SAME REQUEST','gold',nil,function()self:retryOwner()end);b.Object.Position=UDim2.fromOffset(12,44);b.Object.Size=UDim2.new(1,-24,0,44)end
  if kind=='More' then
-  local pages={'Status','Hangar','Plots','Index','Quests','Settings'};local v=self.Model.Vehicle;if v and (v.Phase=='Flight' or v.Phase=='Capture') then table.insert(pages,2,'Inventory')end;if self.Model.Private and self.Model.Private.DailyRewards then table.insert(pages,'DailyRewards')end;if self.Model.Research then table.insert(pages,4,'Research')end;if self.Model.WorldEvent and self.Model.WorldEvent.Phase~='Idle' then table.insert(pages,4,'Events')end;for _,k in ipairs(pages)do local o=T.button(self.Body,k,pretty(k),'paper',nil,function()self:open(k)end);o.Object.Size=UDim2.new(1,-2,0,52);o.Object.LayoutOrder=#self.Body:GetChildren()end
+  local pages={'Status','Hangar','Plots','Index','Quests','Settings'};local v=self.Model.Vehicle;if v and (v.Phase=='Flight' or v.Phase=='Capture') then table.insert(pages,2,'Inventory')end;if self.Model.Private and self.Model.Private.DailyRewards then table.insert(pages,'DailyRewards')end;if self.Model.Research then table.insert(pages,4,'Research')end;if self.Model.WorldEvent and self.Model.WorldEvent.Phase~='Idle' then table.insert(pages,4,'Events')end;for _,k in ipairs(pages)do local o=T.button(self.Body,k,pretty(k),'paper',nil,function()self:open(k,true)end);o.Object.Size=UDim2.new(1,-2,0,52);o.Object.LayoutOrder=#self.Body:GetChildren()end
  else Views.render(self,self.Body,kind,self.ModalLayout)end;if kind=='Hangar' then Views.garageTheme(self.Body)end
  -- Render native GUI descendants above the modal backplate, preserving relative layers.
  for _,d in ipairs(self.Body:GetDescendants())do if d:IsA('GuiObject') then d.ZIndex+=12 end end
@@ -524,7 +531,7 @@ function C:start()
  for _,key in ipairs({'PreferredTransparency','PreferredTextSize','ReducedMotionEnabled'})do local yes,ev=pcall(function()return Gui:GetPropertyChangedSignal(key)end);if yes then self:_connect(ev,function()self:_applyComfort();self:_layout();self:_render();if self.Model.Panel then self:refreshModal()end end)end end
  self:_connect(UIS.InputEnded,function(i)local source=self.TetherPointer and self.TetherPointer[i];if source then self.TetherPointer[i]=nil;self.TetherHolds[source]=nil;if source=='Pointer:Pull' then self.SuppressPrimaryUntil=self:now()+.20 else self.SuppressSecondaryUntil=self:now()+.20 end;self:_reel(true)end;local control=self.ControlPointer and self.ControlPointer[i];if control then self.ControlPointer[i]=nil;self.SuppressPrimaryUntil=self:now()+.20;self:controlIntent(false,control)end;for name,j in pairs(self.Joysticks)do if j.Input==i then j.Input=nil;j.X=0;j.Y=0;j.Knob.Position=UDim2.fromScale(.5,.5);for _,axis in ipairs(j.Axes)do self:_setAxis(axis,0,'Touch:'..name)end end end;for name,h in pairs(self.Held)do if h.Input==i then h.Input=nil;h.AimDepth=nil;self:_setAxis(h.Axis,0,'Touch:'..name)end end end)
  self:_connect(UIS.WindowFocusReleased,function()self:_releaseAll()end)
- self:_connect(UIS.InputBegan,function(i,handled)if handled then return end;if self.Model.Panel and (i.KeyCode==Enum.KeyCode.Escape or i.KeyCode==Enum.KeyCode.ButtonB) then self:open(nil)end end)
+ self:_connect(UIS.InputBegan,function(i,handled)if handled then return end;if self.Model.Panel and (i.KeyCode==Enum.KeyCode.Escape or i.KeyCode==Enum.KeyCode.ButtonB) then self:open(nil,true)end end)
  self:_connect(self.Root:GetPropertyChangedSignal('AbsoluteSize'),function()self:_releaseAll();self:_layout();self:_render();if self.Model.Panel then self:refreshModal()end end)
  local elapsed=0;self:_connect(Run.RenderStepped,function(dt)
   if not self.Live then return end
