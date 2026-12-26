@@ -9,6 +9,7 @@ local Aquarium=require("../src/aquarium/AquariumService")
 local ProfileStore=require("../src/aquarium/ProfileStore")
 local Profile=require("../src/aquarium/AquariumProfile")
 local AquaCatalog=require("../src/aquarium/AquariumCatalog")
+local CompleteChallenge=require('./helpers/CompleteCaptureChallenge')
 local now=10000
 local token=0
 local function clock() return math.floor(now) end
@@ -77,6 +78,11 @@ for _,uid in ipairs(userIds) do
 end
 advance(.5)
 check(fish.Claim~=nil,"exactly one exclusive claim")
+local skilled=assert(fish.ClaimOwner)
+check(fish.ClaimStage=='Stabilizing' and capture:Snapshot(skilled).Phase=='CHALLENGE' and #secured==0,'physical contact reserves, not a secured reward')
+for _,uid in ipairs(userIds)do check(aquarium:GetOwnerState(uid).PodCount==0,'no durable pod before timing challenge')end
+local skillOk,skillWhy=CompleteChallenge(function()return capture:Snapshot(skilled)end,function(action,params)return req(skilled,action,params)end,advance)
+check(skillOk,tostring(skillWhy));check(fish.ClaimStage=='Retrieving'and not capture.Pending[skilled]and #secured==0,'legal skill victory starts actual retrieval without receipt')
 db.FailAfter=true
 advance(.7)
 local waiting=nil
@@ -127,7 +133,7 @@ check(state.Aquarium.VisitorsPerMin>=1,"living exhibit contributes actual foreca
 actors[winner].ExpeditionId="world:"..winner..":1:trip:2";actors[winner].Phase="Flight"
 local nextFish=enc:Spawn({SpeciesId="PEBBLEFIN",ZoneId="SunlitShelf",Position=V.new(0,-11.25,-10.75),SizeClass="Standard",Seed=100})
 check(req(winner,"Enter",{TargetId=nextFish.Id})and req(winner,"Grab"),"new accepted expedition")
-advance(.5);advance(.7)
+advance(.5);skillOk,skillWhy=CompleteChallenge(function()return capture:Snapshot(winner)end,function(action,params)return req(winner,action,params)end,advance);check(skillOk,tostring(skillWhy));advance(.7)
 check(#secured==2 and secured[2].Uid==winner,"one fresh confirmed observer callback")
 local fresh=secured[2]
 check(fresh.Durable.Location=="Pod" and fresh.Durable.ExpeditionId==actors[winner].ExpeditionId and fresh.Durable.ReceiptId=="capture/"..nextFish.Id,"fresh exact durable provenance")

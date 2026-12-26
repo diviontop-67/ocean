@@ -9,6 +9,63 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = '809d2b7d06f25eeac3fa764c3cd1ed408aa94b7a'
 REFINEMENT_BASE = '17fd268c8f5875a83cefbb0bf0027ce6f891c40f'
 RETENTION_BASE = '2d9f2b63c8d88c6d502c4b6ece66321b9444c6c9'
+COMBAT_BASE = '0b0bae61c930961fc3f698eaa66e0c8d89f90ca9'
+HISTORICAL_RETENTION_SHA = '34b0b6c26af4aae3709a0798b4cf54ec3a598184458f286262053d44d1111361'
+COMBAT_BASE_ASSETS = {'Files':442,'Bytes':288250723,'SHA256':'596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070'}
+COMBAT_BASE_SOURCE = {'Files':100,'Bytes':2478683,'SHA256':'f1cfd6b5b8740e36cb32afe4ba7462679033b7b1d2784c5fa335aa8cac11795f'}
+EXPECTED_COMBAT_PATHS = {
+    'docs/overhaul/CAPTURE_PRESENTATION_CONTRACT.md',
+    'docs/overhaul/CAPTURE_RUNTIME_QA.md',
+    'docs/overhaul/CAPTURE_SKILL_HANDOFF.md',
+    'docs/overhaul/SUBMARINE_SOFT_FOCUS.md',
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUILayout.luau',
+    'src/overhaul_ui/OverhaulUIModel.luau',
+    'src/subcapture/ArcadeControlService.luau',
+    'src/subcapture/CaptureSkillRules.luau',
+    'src/subcapture/CreatureEncounterService.luau',
+    'src/subcapture/CreatureReactionVfxRules.luau',
+    'src/subcapture/CreatureRules.luau',
+    'src/subcapture/CreatureVfxClient.luau',
+    'src/subcapture/CreatureVfxTiming.luau',
+    'src/subcapture/SubCaptureClient.luau',
+    'src/subcapture/SubCaptureService.luau',
+    'src/submarine/SubmarineBootstrap.server.luau',
+    'src/submarine/SubmarineCameraController.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'src/submarine/SubmarineClientController.luau',
+    'src/submarine/SubmarineRigClient.luau',
+    'src/submarine/SubmarineSessionService.luau',
+    'src/submarine/SubmarineSoftFocusRules.luau',
+    'src/submarine/SubmarineVisualRig.luau',
+    'tests/helpers/CompleteCaptureChallenge.luau',
+    'tests/test_submarine_v12_bootstrap_integration.luau',
+    'tests/test_submarine_v12_rig_client_integration.luau',
+    'tests/test_v12_arcade_control.luau',
+    'tests/test_v12_audio_selection.py',
+    'tests/test_v12_bubble_bead_presentation.luau',
+    'tests/test_v12_capture_aquarium_integration.luau',
+    'tests/test_v12_capture_challenge_durable.luau',
+    'tests/test_v12_capture_devices.luau',
+    'tests/test_v12_capture_flight_endtoend.luau',
+    'tests/test_v12_capture_mass_escrow_contract.luau',
+    'tests/test_v12_capture_skill_rules.luau',
+    'tests/test_v12_capture_skill_ui.luau',
+    'tests/test_v12_client_ui_entry.luau',
+    'tests/test_v12_creature_choreography.luau',
+    'tests/test_v12_deployment.py',
+    'tests/test_v12_subcapture.luau',
+    'tests/test_v12_submarine_soft_focus.luau',
+    'tests/test_v12_timed_capture_windows.luau',
+    'tests/test_v12_ui_selection.py',
+    'tests/test_v12_winning_transfer_focus.luau',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tools/v12_deployment_manifest.json',
+}  # FINAL_COMBAT_PATHS
+EXPECTED_NEW_COMBAT_SOURCE = {
+    'src/subcapture/CaptureSkillRules.luau',
+    'src/submarine/SubmarineSoftFocusRules.luau',
+}
 HISTORICAL_REFINEMENT_SHA = '1212e75d08544ca28d4db7c96c1f129d065d588172880ce06eca4a69c0afaaf1'
 RETENTION_OLD_ASSET_TREE = {'Files':440,'Bytes':287907416,'SHA256':'36154073f0b45d5d81e7dbd219e004ad57969bf3fe1b096dbebc000f8b170ab0'}
 RETENTION_OLD_SOURCE_TREE = {'Files':97,'Bytes':2390408,'SHA256':'43e5b8cdc542d75848d7f50fa715738bb19fb0b648a5737d47fd1c256b587653'}
@@ -193,7 +250,45 @@ load_exact('AUDIO_SELECTION_MANIFEST.json', AUDIO_SHA)
 load_exact('AUDIO_VISUAL_SUCCESSOR_MANIFEST.json', AUDIO_VISUAL_SHA)
 ui = load_exact('UI_SELECTION_MANIFEST.json', HISTORICAL_UI_SHA)
 refinement = load_exact('UI_REFINEMENT_SUCCESSOR_MANIFEST.json', HISTORICAL_REFINEMENT_SHA)
-retention = json.loads(read_path('docs/overhaul/RETENTION_SUCCESSOR_MANIFEST.json'))
+retention = load_exact('RETENTION_SUCCESSOR_MANIFEST.json', HISTORICAL_RETENTION_SHA)
+combat = json.loads(read_path('docs/overhaul/CAPTURE_SUCCESSOR_MANIFEST.json'))
+def exact_combat(doc, override=None):
+    assert set(doc)=={'BaseRetentionCommit','HistoricalRetentionManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
+    assert doc['BaseRetentionCommit']==COMBAT_BASE and doc['HistoricalRetentionManifestSHA256']==HISTORICAL_RETENTION_SHA
+    assert doc['BaseAssetTree']==COMBAT_BASE_ASSETS and doc['BaseSourceTree']==COMBAT_BASE_SOURCE and doc['Scope']
+    changes={r['Path']:r for r in doc['Files']}
+    assert set(changes)==EXPECTED_COMBAT_PATHS and len(changes)==len(doc['Files'])
+    assert {p for p,r in changes.items() if p.startswith('src/') and r.get('BaseSHA256') is None}==EXPECTED_NEW_COMBAT_SOURCE
+    for path,r in changes.items():
+        assert not path.startswith('assets/') and set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
+        assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None)
+        assert r['BaseSHA256']!=r['SHA256']
+        data=override[path] if override and path in override else read_path(path)
+        assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+    return changes
+combat_changes=exact_combat(combat)
+def combat_current(path,old):
+    if path not in combat_changes:
+        return old
+    new=combat_changes[path]
+    assert new['BaseSHA256']==old['SHA256'] and new['BaseBytes']==old['Bytes'],path
+    return new
+def combat_predecessor_tree(paths):
+    h=hashlib.sha256();count=total=0
+    for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
+        path=p.relative_to(ROOT).as_posix()
+        if path in combat_changes:
+            row=combat_changes[path]
+            if row['BaseSHA256'] is None:
+                assert path in EXPECTED_NEW_COMBAT_SOURCE;continue
+            sha,n=row['BaseSHA256'],row['BaseBytes']
+        else:
+            data=read_path(path);sha,n=digest(data),len(data)
+        h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
+    return count,total,h.hexdigest()
+assert combat_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(
+    COMBAT_BASE_SOURCE['Files'],COMBAT_BASE_SOURCE['Bytes'],COMBAT_BASE_SOURCE['SHA256'])
+
 def exact_retention(doc, override=None):
     assert set(doc)=={'BaseUIRefinementCommit','HistoricalUIRefinementManifestSHA256','HistoricalUISelectionManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files','AddedPassArt'}
     assert doc['BaseUIRefinementCommit']==RETENTION_BASE
@@ -213,18 +308,18 @@ def exact_retention(doc, override=None):
         assert not path.startswith('assets/') and set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
         assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None)
         assert r['BaseSHA256']!=r['SHA256']
-        data=read(path);assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+        expected=combat_current(path,r);data=read(path);assert digest(data)==expected['SHA256'] and len(data)==expected['Bytes'],path
     for path,r in art.items():
         assert set(r)=={'Path','Bytes','SHA256','Reason'} and r['Reason']
         data=read(path);assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
     return changes,art
 ret_changes,pass_art=exact_retention(retention)
 def current_row(path,old):
-    if path not in ret_changes:
-        return old
-    new=ret_changes[path]
-    assert new['BaseSHA256']==old['SHA256'] and new['BaseBytes']==old['Bytes'],path
-    return new
+    if path in ret_changes:
+        new=ret_changes[path]
+        assert new['BaseSHA256']==old['SHA256'] and new['BaseBytes']==old['Bytes'],path
+        old=new
+    return combat_current(path,old)
 def reconstructed_source_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
@@ -234,6 +329,11 @@ def reconstructed_source_tree(paths):
             if row['BaseSHA256'] is None:
                 assert path in EXPECTED_NEW_RETENTION_SOURCE
                 continue
+            sha,n=row['BaseSHA256'],row['BaseBytes']
+        elif path in combat_changes:
+            row=combat_changes[path]
+            if row['BaseSHA256'] is None:
+                assert path in EXPECTED_NEW_COMBAT_SOURCE;continue
             sha,n=row['BaseSHA256'],row['BaseBytes']
         else:
             data=read_path(path);sha,n=digest(data),len(data)
@@ -257,6 +357,7 @@ assert ui['ProtectedSourceTree'] == {'Files':82, 'Bytes':1836462, 'SHA256':PROTE
 # generic media/source exception is granted.
 assets = [p for p in (ROOT / 'assets').rglob('*') if p.is_file()
           and not ('__pycache__' in p.parts and p.suffix == '.pyc')]
+assert tree_digest(assets)==(442,288250723,COMBAT_BASE_ASSETS['SHA256']),'All 442 predecessor source assets are immutable in gameplay stage'
 prior_assets = [p for p in assets if p.relative_to(ROOT).as_posix() not in EXPECTED_PASS_ASSETS]
 assert tree_digest(prior_assets)==(440,287907416,RETENTION_OLD_ASSET_TREE['SHA256'])
 original_assets = [p for p in prior_assets if p.relative_to(ROOT).as_posix() not in EXPECTED_REFINEMENT_ASSET_ADDITIONS]
@@ -348,6 +449,12 @@ wrong=copy.deepcopy(refinement);wrong['Files'].append({'Path':'src/submarine/Sub
 must_fail(lambda:exact_refinement(wrong))
 wrong=copy.deepcopy(refinement);wrong['AddedCollectionArt'].append({'Path':next(p.relative_to(ROOT).as_posix() for p in original_assets if p.suffix=='.wav')})
 must_fail(lambda:exact_refinement(wrong))
+combat_path=next(iter(combat_changes))
+must_fail(lambda:exact_combat(combat,{combat_path:read_path(combat_path)+b'\n'}))
+wrong=copy.deepcopy(combat);wrong['Files'].append({'Path':pass_path})
+must_fail(lambda:exact_combat(wrong))
+wrong=copy.deepcopy(combat);wrong['Files'].append({'Path':'src/aquarium/PassEntitlementService.luau'})
+must_fail(lambda:exact_combat(wrong))
 must_fail(lambda:exact_retention(retention,{pass_path:read_path(pass_path)+b'\n'}))
 test_changed=next(iter(ret_changes))
 must_fail(lambda:exact_retention(retention,{test_changed:read_path(test_changed)+b'\n'}))
@@ -373,5 +480,6 @@ for path, row in previous.items():
     else:
         data = read_path(path);expected=current_row(path,row)
         assert digest(data) == expected['SHA256'] and len(data) == expected['Bytes'], path
+print(f'PASS exact capture successor: {len(combat_changes)} approved code/test/doc paths; all 442 predecessor assets and 100 exact predecessor runtime sources preserved')
 print(f'PASS exact retention successor: {len(ret_changes)} approved code/test/doc paths, {len(pass_art)} add-only pass-art files; 440 immutable predecessor assets, 97 exact predecessor runtime sources')
 print(f'PASS full UI refinement: {len(refined)} exact checkpoint source/test deltas, {len(added_art)} add-only collection art files; 432 immutable predecessor assets, 82 protected runtime files; historical UI/visual/audio manifests byte-identical')

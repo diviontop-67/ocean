@@ -16,6 +16,38 @@ function Vfx.Sample(kind,phase,u,reduced)
 	end
 	return {Radius=(.3+.75*u)*scale,Opacity=.55*fade,Width=.06,Glints=2,Travel=u}
 end
+-- Pure original bubble-bead presentation contract. A complete, already
+-- authorized three-pulse fictional action gets 3..7 visible beads total,
+-- determined once by actual accepted movement speed. These are not additional
+-- hits, pulses, targets, progression or gameplay timing.
+function Vfx.BubbleBurstTotal(speed)
+ if type(speed)~="number" or speed~=speed or speed<0 or speed==math.huge then speed=0 end
+ return 3+math.floor(math.clamp(speed/24,0,1)*4+.5)
+end
+function Vfx.BubbleBeadsForPulse(total,index)
+ if type(total)~="number" or total%1~=0 or total<3 or total>7
+  or type(index)~="number" or index%1~=0 or index<1 or index>3 then return nil end
+ return math.floor(total*index/3)-math.floor(total*(index-1)/3)
+end
+function Vfx.BubbleCueBeads(cue)
+ if type(cue)~="table"then return 1 end
+ local expected=Vfx.BubbleBeadsForPulse(cue.BubbleBurstTotal,cue.BubblePulseIndex)
+ return if expected and cue.BubblePulseCount==expected then expected else 1
+end
+function Vfx.BubbleBeadSample(index,count,u,reduced)
+ if type(count)~="number"or count%1~=0 or count<1 or count>3
+  or type(index)~="number"or index%1~=0 or index<1 or index>count then return nil end
+ u=math.clamp(type(u)=="number"and u==u and u or 0,0,1)
+ local lead=.28+.72*u
+ local travel=math.clamp(lead-(index-1)*.12,0,1)
+ local wave=if reduced then 0 else math.sin(u*math.pi*2+index*1.8)*.045
+ -- Pure decorative spacing/wobble on the accepted cue's existing endpoints;
+ -- no modeled projectile, simulated contact, or authority.
+ local lateral=(index-(count+1)*.5)*.105
+ return {Travel=travel,Radius=.115+.018*(index%2)+.026*u,
+  Side=lateral+wave,Up=.055*math.sin(index*2.1)+(if reduced then 0 else .05*math.sin(u*math.pi)),
+  Opacity=(if reduced then .68 else .82)*math.max(0,1-u)^.65}
+end
 function Vfx.GuidanceScale(enabled)
 	-- Cosmetic only. Never consumed by CaptureRules.InVolume or any server
 	-- authority. The dashed outer guide is deliberately distinct from hit area.

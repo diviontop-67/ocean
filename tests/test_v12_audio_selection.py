@@ -24,7 +24,17 @@ REFINEMENT=ROOT/'docs/overhaul/UI_REFINEMENT_SUCCESSOR_MANIFEST.json'
 assert hashlib.sha256(REFINEMENT.read_bytes()).hexdigest()=='1212e75d08544ca28d4db7c96c1f129d065d588172880ce06eca4a69c0afaaf1'
 ui_refinement=json.loads(REFINEMENT.read_text())
 RETENTION=ROOT/'docs/overhaul/RETENTION_SUCCESSOR_MANIFEST.json'
+assert hashlib.sha256(RETENTION.read_bytes()).hexdigest()=='34b0b6c26af4aae3709a0798b4cf54ec3a598184458f286262053d44d1111361'
 retention_successor=json.loads(RETENTION.read_text())
+COMBAT=ROOT/'docs/overhaul/CAPTURE_SUCCESSOR_MANIFEST.json'
+combat_successor=json.loads(COMBAT.read_text())
+EXPECTED_COMBAT_AUDIO_DELTAS={
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'tests/test_v12_audio_selection.py',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tools/v12_deployment_manifest.json',
+}  # FINAL_COMBAT_AUDIO_PATHS
 EXPECTED_RETENTION_AUDIO_DELTAS={
     'src/overhaul_ui/OverhaulUIController.luau',
     'src/overhaul_ui/OverhaulUIViews.luau',
@@ -64,7 +74,7 @@ EXPECTED_VISUAL_GENERATORS={
  ]
 }
 def digest(data):return hashlib.sha256(data).hexdigest()
-def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor):
+def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor):
     assert current['BaseAudioCommit']=='7c36ae9e06ae345fadc749ebdefb26f68e17dc7d'
     assert current['OriginalSelectionManifestSHA256']==digest(P.read_bytes())
     selected={row['Path']:row for row in historical['SelectedPaths']}
@@ -91,11 +101,21 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
     pass_art={r['Path'] for r in retention['AddedPassArt']}
     assert pass_art=={'assets/ui/pass_icons/PassDoubleMoney.png','assets/ui/pass_icons/manifest.json'}
     assert not pass_art.intersection(selected) and not pass_art.intersection(ret)
+    assert combat['BaseRetentionCommit']=='0b0bae61c930961fc3f698eaa66e0c8d89f90ca9'
+    assert combat['HistoricalRetentionManifestSHA256']==digest(RETENTION.read_bytes())
+    co={row['Path']:row for row in combat['Files']};assert len(co)==len(combat['Files'])
+    co_audio={p:r for p,r in co.items() if p in selected}
+    assert set(co_audio)==EXPECTED_COMBAT_AUDIO_DELTAS and set(co_audio)<=set(ret_audio)
+    assert all(not p.startswith('assets/') for p in co)
     def exact_current(path,data,sha,n):
         if path in ret_audio:
             r=ret_audio[path]
             assert r['BaseSHA256']==sha and r['BaseBytes']==n and r['Reason'] and r['SHA256']!=sha
             assert not path.startswith('assets/')
+            sha,n=r['SHA256'],r['Bytes']
+        if path in co_audio:
+            r=co_audio[path]
+            assert r['BaseSHA256']==sha and r['BaseBytes']==n and r['Reason'] and r['SHA256']!=sha,path
             sha,n=r['SHA256'],r['Bytes']
         assert digest(data)==sha and len(data)==n,path
     deltas={row['Path']:row for row in current['AuthorizedSourceDeltas']}
@@ -157,6 +177,8 @@ wrong_ret=copy.deepcopy(retention_successor);wrong_ret['Files'].append({'Path':w
 must_fail(lambda:selection_integrity(m,successor,retention=wrong_ret))
 wrong_ret=copy.deepcopy(retention_successor);wrong_ret['AddedPassArt'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,retention=wrong_ret))
+wrong_co=copy.deepcopy(combat_successor);wrong_co['Files'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,combat=wrong_co))
 assert len(m['NativeTemplates'])==79 and len({r['TemplateName']for r in m['NativeTemplates']})==79
 assert all(r['RobloxSoundId']is None and r['NativeStatus']=='NotUploaded'for r in m['NativeTemplates'])
 assert sum(r['Looped']for r in m['NativeTemplates'])==12
@@ -179,4 +201,4 @@ def validate_generators(names):
 validate_generators({p.name for p in source.glob('*.py')})
 must_fail(lambda:validate_generators(audio_generators|{Path(p).name for p in EXPECTED_VISUAL_GENERATORS}|{'build_unknown_rejected_vocal.py'}))
 creature=(source/'build_creature_vocals.py').read_text();assert 'def boss_roar('not in creature and 'def distant_call('not in creature and "add('Miremaw.TellWarning'"not in creature and "add('Miremaw.DeepSignal'"not in creature
-print(f'PASS exact final source selection {len(m["SelectedPaths"])} historical rows / 8 visual / 6 UI / 5 refinement / 6 retention successor source deltas; 79 unchanged native source templates, selected authentic whale and pop bank; no retired engine or rejected vocal assets')
+print(f'PASS exact final source selection {len(m["SelectedPaths"])} historical rows / 8 visual / 6 UI / 5 refinement / 6 retention / {len(EXPECTED_COMBAT_AUDIO_DELTAS)} capture successor source deltas; 79 unchanged native source templates, selected authentic whale and pop bank; no retired engine or rejected vocal assets')

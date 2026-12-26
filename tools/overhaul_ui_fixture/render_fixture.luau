@@ -639,6 +639,61 @@ mapUI:destroy();check(not page:FindFirstChild('TempestTideV12UI'),'map/joystick 
  local q={Key='DoubleMoney',WorldSessionId='fixtureWorld',OwnerUserId=7,PlotId=ad.PlotId,Generation=ad.Generation,PassId=123456,PriceInRobux=125,IsForSale=true,CheckedAt=serverNow};local bad=table.clone(q);bad.PlotId='Plot99';check(not c:applyPassQuote(bad) and not c.Body:FindFirstChild('BuyPass',true),'wrong-plot price ignored');check(c:applyPassQuote(q),'same scoped mock regional quote accepted');local b=c.Body:FindFirstChild('BuyPass',true);check(b and b.Selectable and b.Size.Y.Offset>=44 and c.Body:FindFirstChild('PassPrice',true).Text=='125 Robux','actual quote explicitly separate Robux');out.retention_pass_mock={Size={844,390},Tree=serialize(c.Screen)};b.Activated:Fire();check(#buy==1 and buy[1]=='DoubleMoney' and not c.Body:FindFirstChild('BuyPass',true).Selectable,'explicit purchase activation only once while pending');check(not c:requestPass('DoubleMoney') and #buy==1,'pending cannot double-prompt');c:setPassPending('DoubleMoney',false);check(c:applyPassState(pass(3,'Owned',123456,false,2)) and not c.Body:FindFirstChild('BuyPass',true).Selectable,'owned pass no prompt');out.retention_pass_owned_mock={Size={844,390},Tree=serialize(c.Screen)}
  c:setContext({OwnPlot=true,NearHarbor=false,NearRegister=true});check(c.Model.Panel==nil and not c.Model:hasPasses(),'away from actual harbor closes paid UI');c:destroy()
 end)()
+-- Actual native widgets drive the same deterministic server Skill state,
+-- never a fabricated completion percentage. Server durable capture receipt
+-- integration is separately exercised by test_v12_capture_challenge_durable.
+;(function()
+ local Skill=require('../../src/subcapture/CaptureSkillRules')
+ local function closeEnough(a,b)return math.abs(a-b)<.00001 end
+ for i,deviceCase in ipairs({{'Keyboard',1366,768},{'Touch',844,390},{'Touch',720,320},{'Touch',640,360},{'Gamepad',1280,720},{'Touch',390,844}})do
+  local device,w,h=table.unpack(deviceCase);mode=device;supportInput.TouchEnabled=device=='Touch';supportInput.KeyboardEnabled=device=='Keyboard';supportInput.GamepadEnabled=device=='Gamepad';fixtureSize=Vector2.new(w,h);world.CurrentCamera.ViewportSize=fixtureSize;time=1800000000+i*100
+  local vehicle=flightState('Capture');vehicle.ExpeditionId='skill-trip-'..i;vehicle.Revision=10;local id='attempt-'..i;local server=Skill.Begin('PEBBLEFIN',id,i*731,time);local sent,axis={},{}
+  local function current(phase,reason)
+   local p=table.clone(cap);p.SessionId=vehicle.ExpeditionId;p.ExpeditionId=vehicle.ExpeditionId;p.ServerTime=time;p.Phase=phase or 'CHALLENGE';p.Reason=reason;p.Challenge=if p.Phase=='CHALLENGE' then Skill.Snapshot(server,time) else nil;p.PodCount=0;p.PodCapacity=3;p.PodMassKg=0;p.PodMassCapacityKg=18;p.Result=nil;p.Saving=false;return p
+  end
+  local c=Controller.new({Player=player,World=world,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true,HudScale=1.15},Actions={setInputEnabled=function()end,setContext=function()end,setHeldAxis=function(a,v,source)table.insert(axis,{Axis=a,V=v,Source=source})end,capture=function(action,payload)table.insert(sent,{Action=action,Payload=table.clone(payload)});if action=='ChallengeHold' then return payload.ChallengeId==server.Id and Skill.SetHeld(server,payload.Held,time)end;return true end}})
+  c:setSession('fixtureWorld');c:start();c:applyVehicle(vehicle);local prof=ownerState(true);prof.Preferences.HudScale=1.15;prof.Preferences.ReducedMotion=true;c:applyProfile(prof)
+  check(c:applyCapture(current('AIM')) and not c.Widgets.Challenge.Visible,'ordinary AIM no skill widget');check(c:applyCapture(current()) and c.Widgets.Challenge.Visible,'actual accepted skill widget '..device..w);check(c.Widgets.Status.Visible and c.Widgets.Pods.Visible and c.Widgets.Region.Visible and not c.Widgets.Target.Visible and not c.CaptureCountdown.Visible and not c.Widgets.AimToggle.Visible and not c.Widgets.Weapon1.Visible and not c.Widgets.Ability.Visible and not c.Widgets.Reticle.Visible,'skill preserves survival and hides conflicting controls');check(c.ChallengeHint.Text=='KEEP MARK IN BAND' and c.ChallengeProgressLabel.Text=='PROGRESS' and c.ChallengeTimeLabel.Text=='TIME','no identity or numeric timer');check(c.Buttons.Primary.Object.Size.Y.Offset>=44 and c.Buttons.Secondary.Object.Size.Y.Offset>=44 and c.Buttons.Secondary.Text.Text=='CANCEL','actual 44px hold/cancel');check(not c.Model:mapAvailable(),'no map challenge conflict')
+  local n=#sent;c.Buttons.Primary.Object.Activated:Fire();check(#sent==n,'Activated alone is not a physical hold')
+  local pointer={UserInputType=Enum.UserInputType.Touch};local other={UserInputType=Enum.UserInputType.Touch}
+  local source=if device=='Gamepad' then 'PadR2' else 'Mouse1'
+  if device=='Touch' then
+   c.Buttons.Primary.Object.InputBegan:Fire(pointer);check(#sent==n+1 and sent[#sent].Payload.Held==true,'actual touch first hold');c.Buttons.Primary.Object.InputBegan:Fire(other);check(#sent==n+1,'second touch cannot repeat hold');supportInput.InputEnded:Fire(other);check(#sent==n+1 and c.ChallengeHold~=nil,'second touch cannot release first')
+  else check(c:challengeIntent(true,source) and #sent==n+1,'actual physical input first hold');check(c:challengeIntent(true,source) and #sent==n+1,'repeat physical begin deduped')end
+  check(sent[#sent].Payload.ChallengeId==id and sent[#sent].Action=='ChallengeHold' and c.Buttons.Primary.Text.Text=='RELEASE','exact token and hold presentation')
+  local priorProgress=c.ChallengeProgress.Fill.Size.X.Scale;time+=.10;services.RunService.RenderStepped:Fire(.10);check(#sent==n+1 and closeEnough(c.ChallengeProgress.Fill.Size.X.Scale,priorProgress),'rate limit and no locally invented progress')
+  time+=.04;services.RunService.RenderStepped:Fire(.04);check(#sent==n+2 and sent[#sent].Payload.Held==true,'bounded real hold refresh');check(closeEnough(c.ChallengeProgress.Fill.Size.X.Scale,priorProgress),'heartbeat itself cannot grant progress')
+  Skill.Advance(server,time);local accepted=current();check(c:applyCapture(accepted) and closeEnough(c.ChallengeProgress.Fill.Size.X.Scale,accepted.Challenge.Progress01) and closeEnough(c.ChallengeMarker.Position.X.Scale,accepted.Challenge.Target01),'actual accepted server sample paints exact position/progress')
+  if device=='Touch' then supportInput.InputEnded:Fire(pointer);check(#sent==n+3 and sent[#sent].Payload.Held==false and not c.ChallengeHold,'exact touch release');c.Buttons.Primary.Object.Activated:Fire();check(#sent==n+3,'release Activated cannot fire grab')
+  else check(c:challengeIntent(false,source) and #sent==n+3 and sent[#sent].Payload.Held==false,'exact physical release')end
+  -- Real accepted snapshots over two seconds give the offline preview
+  -- actual moving marker/band and nonzero progress, rather than a staged
+  -- filled bar. The same adapter sends the player's explicit hold intent.
+  local practice='FixturePractice';for frame=1,20 do
+   local sample=Skill.Snapshot(server,time);local want=sample.Target01>sample.BandCenter01+.035
+   if want and not c.ChallengeHold then c:challengeIntent(true,practice)elseif not want and c.ChallengeHold then c:challengeIntent(false,practice)end
+   time+=.10;services.RunService.RenderStepped:Fire(.10);Skill.Advance(server,time);check(c:applyCapture(current()),'actual feedback sample')
+   if i==2 and frame%2==0 then out[string.format('skill_motion_%02d',frame/2)]={Size={w,h},Tree=serialize(c.Screen)}end
+  end
+  check(server.Progress>0 and closeEnough(c.ChallengeProgress.Fill.Size.X.Scale,server.Progress),'actual nonzero progress from trusted simulation')
+  out['skill_challenge_'..device:lower()..'_'..w]={Size={w,h},Tree=serialize(c.Screen)}
+  c:challengeIntent(false,practice)
+  if device=='Touch' then local stick=c.Joysticks.RightStick.Object;local center=stick.AbsolutePosition+stick.AbsoluteSize*.5;local finger={UserInputType=Enum.UserInputType.Touch,Position=Vector3.new(center.X+stick.AbsoluteSize.X*.25,center.Y,0)};stick.InputBegan:Fire(finger);check(axis[#axis-1] and axis[#axis-1].Axis=='Yaw' and axis[#axis-1].V>0,'challenge right stick actual steering, not aim');supportInput.InputEnded:Fire(finger)end
+  check(c:challengeIntent(true,'FocusTest'),'fresh hold for release');local before=#sent;supportInput.WindowFocusReleased:Fire();check(#sent==before+1 and sent[#sent].Payload.Held==false and not c.ChallengeHold,'focus loss releases exact attempt once');time+=.2;services.RunService.RenderStepped:Fire(.2);check(#sent==before+1,'no heartbeat after focus loss')
+  check(c:challengeIntent(true,'ModalTest'),'fresh hold after focus reacquire');before=#sent;c:open('More',true);check(not c.ChallengeHold and #sent==before+1 and sent[#sent].Payload.Held==false and not c.Widgets.Challenge.Visible,'modal releases and masks skill');c:open(nil,true);check(c.Widgets.Challenge.Visible and not c.ChallengeHold,'closing menu does not resume held')
+  before=#sent;c.Buttons.Secondary.Object.Activated:Fire();check(#sent==before+1 and sent[#sent].Action=='Cancel' and next(sent[#sent].Payload)==nil,'actual deliberate cancel exact request')
+  -- Timeout from actual trusted skill clock. Old sample cannot resurrect.
+  local late=time+server.Profile.Duration+1;time=late;check(Skill.Advance(server,time)=='SkillFailed','unplayed actual skill deadline fails');local expired=current('MISSED','SkillFailed');check(c:applyCapture(expired) and c.Notice.Title=='GOT AWAY' and not c.Widgets.Challenge.Visible and not c.ChallengeHold,'terminal server miss clears and reports');local stale=current();stale.ServerTime+=.1;stale.Challenge.ServerTime=stale.ServerTime;check(not c:applyCapture(stale),'retired challenge cannot reopen')
+  if i==1 then
+   -- Actual Skill success is only stabilization, never a reward. Trusted
+   -- test feedback alternates hold based on actual marker and band.
+   time+=.2;server=Skill.Begin('PEBBLEFIN','next-attempt',19,time);vehicle.Revision+=1;c:applyVehicle(vehicle);check(c:applyCapture(current()),'new distinct attempt');local outcome=nil
+   while not outcome and time<server.EndsAt do local q=Skill.Snapshot(server,time);local wanted=q.Target01>q.BandCenter01;Skill.SetHeld(server,wanted,time);time+=.05;outcome=Skill.Advance(server,time)end
+   check(outcome=='Complete','actual server skill can stabilize');check(c:applyCapture(current('RETRIEVING')) and c.Notice.Title=='STABILIZED' and c.Notice.Kind=='info' and c.Notice.Icon==nil and next(c.SeenResults)==nil and not c.Widgets.Challenge.Visible,'accepted winning skill only retract cue, no durable result');out.skill_stabilized={Size={w,h},Tree=serialize(c.Screen)}
+  end
+  c:destroy()
+ end
+end)()
 print('Actual GUI callback protocol checks: '..count);tested:destroy()
 -- The source-only candidate never generates preview media under assets/.
 -- Run from the repository root; optional directory is explicit caller scratch.

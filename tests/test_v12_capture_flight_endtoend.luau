@@ -9,6 +9,7 @@ local Catalog=require("../src/subcapture/CreatureCatalog")
 local Encounter=require("../src/subcapture/CreatureEncounterService")
 local Capture=require("../src/subcapture/SubCaptureService")
 local CaptureRules=require("../src/subcapture/CaptureRules")
+local CompleteChallenge=require("./helpers/CompleteCaptureChallenge")
 local Aquarium=require("../src/aquarium/AquariumService")
 local ProfileStore=require("../src/aquarium/ProfileStore")
 local Profile=require("../src/aquarium/AquariumProfile")
@@ -58,7 +59,7 @@ local function settleDeath(uid)
 		d.GateAttached=true
 	end
 end
-vehicle=Vehicle.new({Now=function()return now end,WorldSessionId="actual-v12-loop",
+vehicle=Vehicle.new({Now=function()return now end,WorldSessionId="actual-v12-loop",CanUseAbility=function(u,g,exp)return capture~=nil and not capture:IsChallengeActive(u,g,exp)end,
 	CurrentAdmission=function(uid,g,plot)local a=aquarium:GetAdmission(uid);return a and a.Generation==g and a.PlotId==plot end,
 	OwnsFrame=function(uid,g,id)local p=aquarium:GetOwnerState(uid);return p and p.Generation==g and p.OwnedFrames[id]~=nil end,
 	FrameTuning=function(uid,g,id)return aquarium:GetFrameTuning(uid,g,id)end,
@@ -120,6 +121,19 @@ local function tick(input)
 	vehicle:Step(dt)
 	if stepIndex%3==0 then enc:SetActors(vehicle:GetAllStates());enc:Step();capture:Step(allIds);settleDeath(uid) end
 end
+local function completeSkill()
+ for i=1,45 do
+  local view=capture:Snapshot(uid)
+  if view.Phase=="CHALLENGE"then break end
+  if view.Phase~="DEPLOY"then return false,view.Reason or view.Phase end
+  tick({Brake=1})
+ end
+ local view=capture:Snapshot(uid);if view.Phase~="CHALLENGE"then return false,view.Reason or view.Phase end
+ check(view.Challenge and view.Challenge.Progress01<1 and not view.Saving,"real exclusive stabilization before any pending receipt")
+ local ok,why=CompleteChallenge(function()return capture:Snapshot(uid)end,request,function(seconds)for _=1,math.ceil(seconds/dt)do tick({Brake=1})end end)
+ if ok then check(capture:Snapshot(uid).Phase=="RETRIEVING","confirmed genuine timing win begins separate retrieval")end
+ return ok,why
+end
 for i=1,4 do tick({})end
 check(request("Sonar"),"actual sonar in flight")
 check(sonarProof and sonarProof.HasPebblefin,"actual first species proof from world school")
@@ -161,7 +175,8 @@ for attempt=1,6 do
 	if CaptureRules.ValidateAim(a.FrameId,aim) then
 		check(request("Aim",{Aim=aim}),"actual manual aim accepted")
 		check(request("Grab",{Aim=aim}),"actual manual closure command")
-		for i=1,42 do tick({Brake=1})end
+		local won=completeSkill()
+		if won then for i=1,42 do tick({Brake=1})end end
 		if aquarium:GetOwnerState(uid).PodCount>0 then successful=true;break end
 	else
 		local desired=target.Position-a.Pose:VectorToWorldSpace(CaptureRules.DefaultAim(a.FrameId))
@@ -211,7 +226,7 @@ for i=1,4 do tick({Brake=1})end
 a=vehicle:GetState(uid)
 local nextFish=enc:Spawn({SpeciesId="PEBBLEFIN",ZoneId="SunlitShelf",Position=a.Pose:PointToWorldSpace(CaptureRules.DefaultAim("GUPPY-01")),SizeClass="Standard",Seed=991})
 check(nextFish and request("Enter",{TargetId=nextFish.Id}) and request("Grab"),"actual second manual closure")
-for i=1,17 do tick({Brake=1})end
+local skill2,reason2=completeSkill();check(skill2,"actual second skill completion: "..tostring(reason2))
 check(nextFish.Claim and capture:Snapshot(uid).Phase=="RETRIEVING","actual second fish exclusively claimed")
 db.FailAfter=true
 for i=1,22 do tick({Brake=1})end
@@ -271,6 +286,7 @@ local thirdTrip=a.ExpeditionId
 check(thirdTrip~=crashTrip,"new unique trip after crash choice")
 local third=enc:Spawn({SpeciesId="PEBBLEFIN",ZoneId="SunlitShelf",Position=a.Pose:PointToWorldSpace(CaptureRules.DefaultAim("GUPPY-01")),SizeClass="Small",Seed=992})
 check(third and request("Enter",{TargetId=third.Id}) and request("Grab"),"third manual capture")
+local skill3,reason3=completeSkill();check(skill3,"actual third skill completion: "..tostring(reason3))
 for i=1,50 do tick({Brake=1})end
 final=aquarium:GetOwnerState(uid)
 check(final.PodCount==1 and final.PodFishCount==1 and final.PodMassKg==1.5,"actual third durable pod and exact small mass")
@@ -303,7 +319,7 @@ a=vehicle:GetState(uid)
 local fourthTrip=a.ExpeditionId
 local fourth=enc:Spawn({SpeciesId="PEBBLEFIN",ZoneId="SunlitShelf",Position=a.Pose:PointToWorldSpace(CaptureRules.DefaultAim("GUPPY-01")),SizeClass="Standard",Seed=993})
 check(fourth and request("Enter",{TargetId=fourth.Id}) and request("Grab"),"actual fourth manual capture")
-for i=1,17 do tick({Brake=1})end
+local skill4,reason4=completeSkill();check(skill4,"actual fourth skill completion: "..tostring(reason4))
 db.FailAfter=true
 for i=1,22 do tick({Brake=1})end
 local latePending=assert(capture.Pending[uid])

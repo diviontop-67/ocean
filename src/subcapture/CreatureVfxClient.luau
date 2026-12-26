@@ -114,12 +114,31 @@ function VFX:_draw(set,fx,now,reduced)
 		line(set.Outer,origin,endp,q.Width*2.1,pal.Dark,.63*q.Opacity)
 		line(set.Core,origin,endp,q.Width,pal.Main,.92*q.Opacity)
 		ball(set.Pulse,origin:Lerp(endp,q.Travel),q.Width*1.7,pal.Hot,.85*q.Opacity)
-	elseif fx.Phase=="Impact" and fx.Kind=="Bubble" and origin then
-		-- Brief bright bubbles already leaving accepted origin, then a
-		-- small target pop; no simulated weapon path or unverified contact.
-		ball(set.Pulse,origin:Lerp(fx.Position,math.min(1,.82+u)),.10,pal.Main,.72*q.Opacity)
+	elseif (fx.Phase=="Impact"or fx.Phase=="Miss") and fx.Kind=="Bubble" and origin then
+		-- One accepted pulse owns 1..3 decorative beads from its actual
+		-- server-selected 3..7-per-burst distribution. Reuse the same three
+		-- existing effect parts on desktop/mobile; never emit extra hits,
+		-- events, audio cues or guessed origins.
+		local beads={set.Pulse,set.Core,set.Outer}
+		local count=Timing.BubbleCueBeads(fx)
+		for i=1,count do
+			local b=Timing.BubbleBeadSample(i,count,u,reduced)
+			if b then
+				local p
+				if fx.Phase=="Impact"then p=origin:Lerp(fx.Position,b.Travel)+right*b.Side+up*b.Up
+				else
+					-- A lost/blocked accepted pulse can only leave a small
+					-- source bubble; never point it toward a guessed target or
+					-- the actor position used by a fallback miss record.
+					p=origin+right*b.Side*1.5+up*b.Up+Vector3.yAxis*(.12+.40*u+i*.06)
+				end
+				ball(beads[i],p,b.Radius,i==1 and pal.Hot or pal.Main,b.Opacity)
+			end
+		end
 	elseif fx.Phase=="Charge" then ball(set.Pulse,pos,.13+.14*u,pal.Hot,.45*q.Opacity) end
-	local glints=math.min(q.Glints,#set.Glints)
+	-- The Bubble ring is already the accepted target pop. Do not spawn
+	-- additional spherical glints that could be mistaken for extra beads.
+	local glints=if fx.Kind=="Bubble"then 0 else math.min(q.Glints,#set.Glints)
 	if fx.Phase=="Impact" then
 		for i=1,glints do
 			local angle=(i-1)*math.pi*2/glints+.61

@@ -4,6 +4,7 @@ local function sibling(name)
 	return require("./"..name)
 end
 local Math=sibling("SubmarineCameraMath")
+local Soft=sibling("SubmarineSoftFocusRules")
 local Camera={};Camera.__index=Camera
 local ACTIVE={Flight=true,Capture=true,Docking=true,Crash=true}
 function Camera.new(opts)
@@ -11,14 +12,22 @@ function Camera.new(opts)
 	self.World=assert(opts.World);self.Player=assert(opts.Player);self.Settings=opts.Settings or {}
 	self.Heading=nil;self.OrbitYaw=0;self.OrbitPitch=math.rad(16);self.Zoom=24
 	self.Position=nil;self.Focus=nil;self.Owned=nil;self.Rays=nil;self.ImpactAge=math.huge;self.Health=nil
+	self.Soft=Soft.new();self.SoftProvider=opts.SoftFocusProvider;self.SoftEnabled=opts.SoftFocusEnabledProvider
+	self.NativeReducedMotion=opts.ReducedMotionProvider
 	return self
 end
+function Camera:SuppressSoftFocus()Soft.Manual(self.Soft)end
 function Camera:orbitBy(yaw,pitch)
+	if math.abs(yaw)>1e-4 or math.abs(pitch)>1e-4 then self:SuppressSoftFocus()end
 	self.OrbitYaw=(self.OrbitYaw+yaw+math.pi)%(2*math.pi)-math.pi
 	self.OrbitPitch=math.clamp(self.OrbitPitch+pitch,math.rad(-67),math.rad(72))
 end
-function Camera:zoomBy(delta)self.Zoom=math.clamp(self.Zoom+delta,12,54)end
+function Camera:zoomBy(delta)
+	if math.abs(delta)>1e-4 then self:SuppressSoftFocus()end
+	self.Zoom=math.clamp(self.Zoom+delta,12,54)
+end
 function Camera:resetOrbit()
+	self:SuppressSoftFocus()
 	self.OrbitYaw=0;self.OrbitPitch=math.rad(16);self.Zoom=24
 end
 function Camera:_acquire(cam)
@@ -29,6 +38,7 @@ function Camera:_acquire(cam)
 	self.Position=nil;self.Focus=nil;self.Heading=nil;self.ImpactAge=math.huge;self.Health=nil
 end
 function Camera:release()
+	Soft.Stop(self.Soft)
 	local old=self.Owned;self.Owned=nil;self.Position=nil;self.Focus=nil;self.Heading=nil;self.ImpactAge=math.huge;self.Health=nil
 	if old==nil then return end
 	-- Only restore the camera we actually acquired. Don't overwrite a new
@@ -64,7 +74,30 @@ function Camera:_clearance(goal,focus,pose,size)
 	if (candidate-pose.Position).Magnitude<Math.minimumDistance(size)then return goal,false end
 	return candidate,true
 end
-function Camera:update(dt,state,root,frame,targetPosition,presentation)
+-- The provider knows the exact explicitly picked visual fish and current
+-- client LOS/eligibility. It can retire the token cheaply when allowed=false.
+-- Never substitute the old server target position or look behind cover.
+function Camera:_nativeReduced()
+	local ok,value=pcall(function()
+		if type(self.NativeReducedMotion)=="function"then return self.NativeReducedMotion()end
+		if not self.NativeGui then self.NativeGui=game:GetService("GuiService")end
+		return self.NativeGui.ReducedMotionEnabled
+	end)
+	return ok and value==true
+end
+function Camera:_softOffset(dt,state,rootPosition,baseFocus,cameraPosition,reducedMotion)
+ if type(self.SoftProvider)~="function"then Soft.Stop(self.Soft);return Vector3.zero end
+ local reduced=reducedMotion==true
+ local contextAllowed=false
+ if type(self.SoftEnabled)=="function"then local ok,value=pcall(self.SoftEnabled);contextAllowed=ok and value==true end
+ local enabled=self.Settings.AimAssist==true and self.Player:GetAttribute("TT_SubAimAssist")~=false and not reduced and contextAllowed
+  and (state.Phase=="Flight"or state.Phase=="Capture")and state.CrashRecoveryPending~=true
+ local allowed=Soft.Offer(self.Soft,dt,enabled)
+ local ok,row=pcall(self.SoftProvider,allowed)
+ if not ok then row=nil end
+ return Soft.Step(self.Soft,dt,state,row,self.World:GetServerTimeNow(),allowed,baseFocus,cameraPosition,rootPosition)
+end
+function Camera:update(dt,state,root,frame,_targetPosition,presentation)
 	local cam=self.World.CurrentCamera
 	if cam==nil or not state or not ACTIVE[state.Phase]or not root or root.Parent==nil
 		or self.World:GetAttribute("StormMenuActive")==true then self:release();return end
@@ -74,19 +107,16 @@ function Camera:update(dt,state,root,frame,targetPosition,presentation)
 	local capturing=state.Phase=="Capture"
 	local phase=presentation and presentation.Phase
 	local result=presentation and presentation.Result
-	local emphasizing=self.Settings.ReducedMotion~=true and self.Player:GetAttribute("TT_ReducedMotion")~=true
+	local reducedMotion=self.Settings.ReducedMotion==true or self.Player:GetAttribute("TT_ReducedMotion")==true or self:_nativeReduced()
+	local emphasizing=not reducedMotion
 		and ((capturing and (phase=="DEPLOY"or phase=="RETRIEVING"))
 			or(phase=="RESULT"and result and result.Outcome=="Secured"and type(presentation.PhaseEndsAt)=="number"
 			and self.World:GetServerTimeNow()<presentation.PhaseEndsAt and state.Phase=="Flight"))
-	-- Brief actual closure/retrieval framing only. Continues all allowed
-	-- input and orbit; no cinematic ownership or fake target receipt.
-	-- Actual server-approved capture target focus is optional; bounded so
-	-- a remote/UI cannot move the camera far away from its own sub.
+	-- Actual capture phase still controls the existing external shot and
+	-- modest FOV/zoom. The raw targetPosition is legacy presentation input,
+	-- not a visibility/selection proof; never use it to track an entity.
+	-- Optional verified manual focus is a separate final look-only bias.
 	local focusOffset=pose.LookVector*(if emphasizing then 3.8 elseif capturing then 3.5 else 1.1)
-	if (capturing or emphasizing)and typeof(targetPosition)=="Vector3"then
-		local v=targetPosition-pose.Position
-		if v.Magnitude<=20 then focusOffset+=v*.32 end
-	end
 	local targetZoom=math.max(Math.minimumDistance(size)+1,self.Zoom*(if emphasizing then .74 elseif capturing then .80 else 1))
 	local goal,focus=Math.goal(pose,size,self.Heading,self.OrbitYaw,self.OrbitPitch,targetZoom,focusOffset)
 	local clear,good=self:_clearance(goal,focus,pose,size)
@@ -132,13 +162,16 @@ function Camera:update(dt,state,root,frame,targetPosition,presentation)
 	end
 	self.HealthGeneration=state.Generation;self.Health=health
 	self.ImpactAge+=math.clamp(dt,0,.1)
-	local reduced=self.Settings.ReducedMotion==true or self.Settings.ReducedShake==true
-		or self.Player:GetAttribute("TT_ReducedMotion")==true or self.Player:GetAttribute("TT_SubReducedShake")==true
+	local reduced=reducedMotion or self.Settings.ReducedShake==true or self.Player:GetAttribute("TT_SubReducedShake")==true
 	if reduced then self.ImpactAge=math.huge end
 	local offset=Math.damageOffset(self.ImpactAge,self.ImpactDamage or 0,reduced)
 	local renderPosition=Math.safeExternal(self.Position+view:VectorToWorldSpace(offset),pose.Position,size,-pose.LookVector)
-	cam.CFrame=Math.look(renderPosition,self.Focus,pose.UpVector,canFollow)
-	cam.Focus=CFrame.new(self.Focus)
+	-- Keep the base camera/clearance, orbit, FOV and damage translation
+	-- identical. Only the final look point can receive the small verified
+	-- optional bias; no input/aim/root state is ever modified.
+	local renderFocus=self.Focus+self:_softOffset(dt,state,pose.Position,self.Focus,renderPosition,reducedMotion)
+	cam.CFrame=Math.look(renderPosition,renderFocus,pose.UpVector,canFollow)
+	cam.Focus=CFrame.new(renderFocus)
 	local desiredFov=if emphasizing then 57 elseif capturing then 61 else 67
 	cam.FieldOfView+=(desiredFov-cam.FieldOfView)*alpha
 end

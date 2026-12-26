@@ -5,6 +5,7 @@ local Encounter=require("../src/subcapture/CreatureEncounterService")
 local Service=require("../src/subcapture/SubCaptureService")
 local Motion=require("../src/subcapture/CreatureMotion")
 local FX=require("../src/subcapture/CreatureVfxTiming")
+local CompleteChallenge=require("./helpers/CompleteCaptureChallenge")
 local n=0;local function check(x,l)assert(x,l);n+=1 end
 check(#Catalog.TemplateKeys()==21,"exact six plus boss three LOD keys")
 local function fixture(frame,water,zone,ability)
@@ -36,7 +37,8 @@ local function fixture(frame,water,zone,ability)
 	local function spawn(species,offset,school)
 		return enc:Spawn({SpeciesId=species,ZoneId=zone,Position=actor.Pose:PointToWorldSpace(Rules.DefaultAim(frame)+offset),SizeClass="Standard",SchoolId=school,Seed=32})
 	end
-	return {Actor=actor,Vehicle=v,Aq=aq,Enc=enc,Service=service,Req=req,Step=step,Spawn=spawn,Now=function()return now end,Event=function(e)event=e end}
+	local function win() return CompleteChallenge(function()return service:Snapshot(1)end,req,step) end
+	return {Win=win,Actor=actor,Vehicle=v,Aq=aq,Enc=enc,Service=service,Req=req,Step=step,Spawn=spawn,Now=function()return now end,Event=function(e)event=e end}
 end
 do
 	local f=fixture("MANTA-02","Saltwater","SaltglassReach","FlashSnap")
@@ -48,7 +50,8 @@ do
 	check(f.Vehicle.Consumed==1,"only valid deploy consumes")
 	local view=f.Service:Snapshot(1)
 	check(view.Phase=="DEPLOY" and view.PhaseEndsAt-f.Now()<.16,"Manta role+flash actual shorter closure")
-	f.Step(.18);check(f.Service:Snapshot(1).Phase=="RETRIEVING","actual snap closure")
+	f.Step(.18);check(f.Service:Snapshot(1).Phase=="CHALLENGE","actual snap contact reserves")
+	check(f.Win(),"Manta ordinary fish skill required")
 	f.Step(.7);check(#f.Aq.Awards==1 and e.State=="CAPTURED","one living specimen")
 end
 do
@@ -65,7 +68,8 @@ do
 	local active=f.Service:Snapshot(1).Volume
 	check(math.abs(before.Radius.X-active.Radius.X)<1e-5,"visible volume equals frozen closure volume")
 	f.Step(.75);check(main.Claim and n1.Claim and n2.Claim and not outside.Claim and not different.Claim,"only actual same-school members inside closure")
-	f.Step(1.0)
+	check(main.ClaimStage=="Stabilizing" and n1.ClaimStage=="Stabilizing" and n2.ClaimStage=="Stabilizing","one real school challenge for exact members")
+	check(f.Win(),"Tortoise school skill required");f.Step(1.0)
 	check(#f.Aq.Awards==1 and f.Aq.Awards[1].Count==3,"school counted as one immutable pod token")
 	check(outside.State~="CAPTURED" and different.State~="CAPTURED","no phantom group award")
 end
@@ -73,8 +77,29 @@ do
 	local f=fixture("KRAKEN-04","Freshwater","SunlitShelf")
 	local e=f.Spawn("PEBBLEFIN",V.zero)
 	check(f.Req("Enter",{TargetId=e.Id}) and f.Req("Grab"),"ordinary Kraken containment")
-	f.Step(.6);f.Step(1.2)
+	f.Step(.6);check(f.Win(),"ordinary Kraken skill required");f.Step(1.2)
 	check(#f.Aq.Awards==1 and f.Aq.Awards[1].Species=="PEBBLEFIN","ordinary Kraken pod independent boss")
+end
+-- Mandatory skill on the exact ordinary roster, including a passive school
+-- fish, the elusive Glowgill, and every defensive species after real exposure.
+for _,id in ipairs(Catalog.Order) do
+	local def=Catalog.Get(id);local frame=def.WaterType=="Saltwater" and "MANTA-02" or "GUPPY-01"
+	if not def.Passive then
+		local f=fixture(frame,def.WaterType,def.Zones[1]);local e=f.Spawn(id,V.zero)
+		check(f.Req("Enter",{TargetId=e.Id}) and not f.Service:Snapshot(1).CaptureEnabled,"hostile must expose or recover before eligible")
+		check(f.Req("Grab"),"deliberate early attempt possible")
+		f.Step(.8);check(f.Service:Snapshot(1).Phase=="MISSED" and #f.Aq.Awards==0 and not e.Claim,"unexposed hostile cannot skip skill prerequisite")
+	end
+	local f=fixture(frame,def.WaterType,def.Zones[1]);local e=f.Spawn(id,V.zero)
+	if not def.Passive then check(f.Enc:ApplyControl(e.Id,def.Guard,def.StaggerThreshold) and e.State=="STUNNED","real defensive state exposed") end
+	check(f.Req("Enter",{TargetId=e.Id}) and f.Req("Grab"),"actual six-species contact "..id)
+	f.Step(.8)
+	local snap=f.Service:Snapshot(1)
+	check(snap.Phase=="CHALLENGE" and snap.Challenge and e.ClaimStage=="Stabilizing" and #f.Aq.Awards==0,"every ordinary fish requires actual skill "..id)
+	check(f.Win(),"actual skill solved "..id)
+	check(e.ClaimStage=="Retrieving" and #f.Aq.Awards==0,"accepted skill still not durable "..id)
+	f.Step(1.3)
+	check(#f.Aq.Awards==1 and f.Aq.Awards[1].Species==id and e.State=="CAPTURED","actual authoritative reward "..id)
 end
 do
 	local f=fixture("GUPPY-01","Freshwater","SunlitShelf")

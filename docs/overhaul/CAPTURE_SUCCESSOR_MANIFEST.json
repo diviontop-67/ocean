@@ -1,0 +1,393 @@
+{
+  "BaseRetentionCommit": "0b0bae61c930961fc3f698eaa66e0c8d89f90ca9",
+  "HistoricalRetentionManifestSHA256": "34b0b6c26af4aae3709a0798b4cf54ec3a598184458f286262053d44d1111361",
+  "Scope": "Capture-only ordinary skill, accepted role/exposure/cargo/retrieval/receipt gates, explicit actual input and verified visual-only focus/beads; preserves all 442 assets, prior retention, pass disabled, no commerce/Studio/modeling/other domain changes.",
+  "BaseAssetTree": {
+    "Files": 442,
+    "Bytes": 288250723,
+    "SHA256": "596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070"
+  },
+  "BaseSourceTree": {
+    "Files": 100,
+    "Bytes": 2478683,
+    "SHA256": "f1cfd6b5b8740e36cb32afe4ba7462679033b7b1d2784c5fa335aa8cac11795f"
+  },
+  "Files": [
+    {
+      "Path": "docs/overhaul/CAPTURE_PRESENTATION_CONTRACT.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8400,
+      "SHA256": "9242b3a8411f5f75852fb82ae75d78a88e4d33992be7b6c779935dfe0e4c1b30",
+      "Reason": "Exact existing rig and claimed-stage visible-only cosmetic transfer and bounded presentation contract; no new geometry."
+    },
+    {
+      "Path": "docs/overhaul/CAPTURE_RUNTIME_QA.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5063,
+      "SHA256": "91fe36c7ec8a3fc6f26397941ebf2e04aa37a6f1b1dd7471c9b9395c2f44a3af",
+      "Reason": "Source-only actual contracts and QA, native art/import limits."
+    },
+    {
+      "Path": "docs/overhaul/CAPTURE_SKILL_HANDOFF.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4353,
+      "SHA256": "396bb7dde5b4fee495de37cf5547d1f00f1ef3247dc37b32fa70eeb7e35cf433",
+      "Reason": "Source-only actual contracts and QA, native art/import limits."
+    },
+    {
+      "Path": "docs/overhaul/SUBMARINE_SOFT_FOCUS.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6824,
+      "SHA256": "5107ef82c2367123f480d1f9fabec5ef7a1a9f4ba5a780fce3fe08758df0fece",
+      "Reason": "Source-only actual contracts and QA, native art/import limits."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 119357,
+      "BaseSHA256": "570d6214c44b8494fb8e086551b2b6a08f2e5f4f04b77224a98bcad117f4b4da",
+      "Bytes": 129306,
+      "SHA256": "d85ff4072144a63ff8d7cd8b491db5bc0c84a66249e6ad9009590a2718a9914c",
+      "Reason": "Actual skill-specific normalized bar/time/progress and 44-pixel Hold/Cancel on existing responsive UI, no other visible screen changes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUILayout.luau",
+      "BaseBytes": 14091,
+      "BaseSHA256": "9fd05e5eb34fc61c5947ba4d3751cbbb34deb1a86b4114fde6da0ff9c32603f2",
+      "Bytes": 16204,
+      "SHA256": "1e3936a8b834d1056d49b7a84ea7f81fca41ed32c9e239a31679bce155175726",
+      "Reason": "Actual skill-specific normalized bar/time/progress and 44-pixel Hold/Cancel on existing responsive UI, no other visible screen changes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIModel.luau",
+      "BaseBytes": 46494,
+      "BaseSHA256": "78e90449371339fe2e741623d1f14fcdbccf5aff3edce15299a30028fb82b2bb",
+      "Bytes": 48762,
+      "SHA256": "f67d35f9035c3e17cc1279b8990f7532b11b39f53f30a8c294696759d00c431e",
+      "Reason": "Actual skill-specific normalized bar/time/progress and 44-pixel Hold/Cancel on existing responsive UI, no other visible screen changes."
+    },
+    {
+      "Path": "src/subcapture/ArcadeControlService.luau",
+      "BaseBytes": 12780,
+      "BaseSHA256": "d7188d5af47b59207a185d4f85eef4fbd7e33c4f58ce8e48211fa734e7007c5e",
+      "Bytes": 13841,
+      "SHA256": "4b634380d0121b2624c73a94d4fdfc04e166752d7dfaf04f65804e85ecb06753",
+      "Reason": "Actual accepted movement-speed bead total metadata on existing manual three-pulse fictional control; no balance/schedule or progression change."
+    },
+    {
+      "Path": "src/subcapture/CaptureSkillRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4376,
+      "SHA256": "7d5102d794a198117eb20f38a35a3a28f3dd2c055a8c77f74ac5d29747b2a7bb",
+      "Reason": "Genuine ordinary hold/release skill using server clock, exact claim stage/identity, preserved exposure and durable boundaries."
+    },
+    {
+      "Path": "src/subcapture/CreatureEncounterService.luau",
+      "BaseBytes": 19293,
+      "BaseSHA256": "31665c5b25f915380e4d0c7dbe5faabb93c41aad18c9d3cffb47cc0858e2169f",
+      "Bytes": 20632,
+      "SHA256": "bf7f7ee2d2b31e34b5a81991c069fe18faa3b3ee5f6170f99a9444914ebb5390",
+      "Reason": "Genuine ordinary hold/release skill using server clock, exact claim stage/identity, preserved exposure and durable boundaries."
+    },
+    {
+      "Path": "src/subcapture/CreatureReactionVfxRules.luau",
+      "BaseBytes": 7380,
+      "BaseSHA256": "d8b3e95341830ab45ddfd5db6b3523a2d2032a6ec9adcf5365489c2e43b82607",
+      "Bytes": 11435,
+      "SHA256": "70b35e5c1afc07bf6a1fce39e171600b4915794e08f5dd4875929ea5f7629632",
+      "Reason": "Current accepted claim-stage transfer/focus/cue projection and bounded decorative bubble presentation; exact visual markers only."
+    },
+    {
+      "Path": "src/subcapture/CreatureRules.luau",
+      "BaseBytes": 15114,
+      "BaseSHA256": "141d4c2863107ddabea4bf55b96b987bbd6808465cfe792edebbcd774090fa00",
+      "Bytes": 16660,
+      "SHA256": "c9f844c484e1970a44bfb116d8d4684db35b9c9db0c520cdd0ae983352ce8025",
+      "Reason": "Genuine ordinary hold/release skill using server clock, exact claim stage/identity, preserved exposure and durable boundaries."
+    },
+    {
+      "Path": "src/subcapture/CreatureVfxClient.luau",
+      "BaseBytes": 9162,
+      "BaseSHA256": "0127ca4cff026fdd9c204e9e0f97dd6329d383f169257e26c599faed46ce1560",
+      "Bytes": 10007,
+      "SHA256": "24dc62675b490d183c7944222b48895384975ea01702e69c4fa359ab1fc3f65d",
+      "Reason": "Current accepted claim-stage transfer/focus/cue projection and bounded decorative bubble presentation; exact visual markers only."
+    },
+    {
+      "Path": "src/subcapture/CreatureVfxTiming.luau",
+      "BaseBytes": 1372,
+      "BaseSHA256": "3df978064da517a03cb28369fe96913d2f29860b15786a4a5b3956906f9c3e2a",
+      "Bytes": 3132,
+      "SHA256": "c1131cb88abace52e501c2eb01662f038d29baca17bed4f95593fb083b7bec8f",
+      "Reason": "Current accepted claim-stage transfer/focus/cue projection and bounded decorative bubble presentation; exact visual markers only."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureClient.luau",
+      "BaseBytes": 40351,
+      "BaseSHA256": "b32a6e3edcfccc1bfeceec22a27b53af6963fcbfdfdaeba4986db9a750188157",
+      "Bytes": 47880,
+      "SHA256": "91620fc6e79dc72dd374c6d669b544efc1dbad363d0984c1d9609597b76d7839",
+      "Reason": "Current accepted claim-stage transfer/focus/cue projection and bounded decorative bubble presentation; exact visual markers only."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureService.luau",
+      "BaseBytes": 38459,
+      "BaseSHA256": "9ba3a74c4a37e9608e4113b375dd63f05cd006535dd29edf9ccb54c42fde0f6d",
+      "Bytes": 45121,
+      "SHA256": "be5ecd93c6abeab0ed3864aabebb8a42db16259b1980a776f3ae8490bd04f7b8",
+      "Reason": "Genuine ordinary hold/release skill using server clock, exact claim stage/identity, preserved exposure and durable boundaries."
+    },
+    {
+      "Path": "src/submarine/SubmarineBootstrap.server.luau",
+      "BaseBytes": 53774,
+      "BaseSHA256": "c535b6e985c470f2fda3e9f3ecc07ac14aeccc64d109a59940c4f4ed207b6995",
+      "Bytes": 53918,
+      "SHA256": "53788995ca41f7b288d1dd4493d9871e2cd1bd4e27d08e82de6f507da1a68045",
+      "Reason": "Actual trusted current skill denies independent UseAbility action within canonical validated sequence/receipt; existing movement/commerce retained."
+    },
+    {
+      "Path": "src/submarine/SubmarineCameraController.luau",
+      "BaseBytes": 8090,
+      "BaseSHA256": "04ca9c7d624ab133c62f6bb4e5c8b3a2e075358ff22883bc69028a93c98c2728",
+      "Bytes": 10071,
+      "SHA256": "05cde3936d80b4cca8a7f57173e751277f7f7fa9e7872fae43020b3f91f170d8",
+      "Reason": "Bounded optional same-session visible selected focus, manual/reduced comfort preference, no camera input or vehicle authority."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 48453,
+      "BaseSHA256": "d69d8db41fd961944036fad5f75cc45b041fc70f8e2971cf2c85bf72e2784c89",
+      "Bytes": 49633,
+      "SHA256": "895ee427eedca7c7b074ab955f7f1e00451f673c792e729e27b88ff2bf0aa347",
+      "Reason": "Exact deliberate input edge arbitration and visual-only provider glue; stale held grabs never cross into new scope."
+    },
+    {
+      "Path": "src/submarine/SubmarineClientController.luau",
+      "BaseBytes": 21843,
+      "BaseSHA256": "c8bc1855c241a6bdfed502b01ae695952e7d3c1fc3742a00cce8b9c29eb81bdf",
+      "Bytes": 24549,
+      "SHA256": "52b571b79d1bce8816ae952b1c0e484d8762cbb37016f60785cfa591eff14ddf",
+      "Reason": "Exact deliberate input edge arbitration and visual-only provider glue; stale held grabs never cross into new scope."
+    },
+    {
+      "Path": "src/submarine/SubmarineRigClient.luau",
+      "BaseBytes": 7082,
+      "BaseSHA256": "362a40f9cead251cda5f9beaa9d7fa44140222c8bdb5d2d12681cb1e7f261c6b",
+      "Bytes": 10821,
+      "SHA256": "5713d729d69be9bd737957cbc0f29b88bb8872d5c39b83a6fe2b15398b61ff78",
+      "Reason": "Existing verified actual imported rig open skill/accepted close→retract and composed marker exposure; no new mesh or fabricated dual net."
+    },
+    {
+      "Path": "src/submarine/SubmarineSessionService.luau",
+      "BaseBytes": 32036,
+      "BaseSHA256": "6ec32379b55dd4d207b8bcb20d10ac3c28641a739e1851bb169dca710e47980c",
+      "Bytes": 32394,
+      "SHA256": "3359967251ea68e72c05fc2ef2a8d49a3acd0d0b821f1dea1cc9d3eb21e09b9f",
+      "Reason": "Actual trusted current skill denies independent UseAbility action within canonical validated sequence/receipt; existing movement/commerce retained."
+    },
+    {
+      "Path": "src/submarine/SubmarineSoftFocusRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5282,
+      "SHA256": "82d23247e68b6423b4f8f14456a316d9c9911c9bbdd9b7d23457b8d5ddd30369",
+      "Reason": "Bounded optional same-session visible selected focus, manual/reduced comfort preference, no camera input or vehicle authority."
+    },
+    {
+      "Path": "src/submarine/SubmarineVisualRig.luau",
+      "BaseBytes": 7602,
+      "BaseSHA256": "a5ddc33da5d83bf4c1e7d8ad4d9664f4a0f1d6f88d07604671bfd856b28f0233",
+      "Bytes": 10402,
+      "SHA256": "6a881f3780ef4094aed7a5553876dd6119a3ab7e75f9d9f4ec0e970fdf2a7aea",
+      "Reason": "Existing verified actual imported rig open skill/accepted close→retract and composed marker exposure; no new mesh or fabricated dual net."
+    },
+    {
+      "Path": "tests/helpers/CompleteCaptureChallenge.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 1109,
+      "SHA256": "23a7ce3963415469d6c5fe50a28da6370328a21441962f8215017369cc066801",
+      "Reason": "Integration fixture helper uses actual accepted gauge and legal hold requests/fixture clock only."
+    },
+    {
+      "Path": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "BaseBytes": 51966,
+      "BaseSHA256": "a78efa703902c04a43e245415cfe40bdb77f290701323789d95939b3a86a1211",
+      "Bytes": 54819,
+      "SHA256": "4b27ccde32b2f8441b03f8b970c751b8876bc70fb32314c1248fb779f8610a10",
+      "Reason": "Actual central Bootstrap/client/world/four-voyage and control proof, legal skill only, exact input/claim/crash and bead metadata."
+    },
+    {
+      "Path": "tests/test_submarine_v12_rig_client_integration.luau",
+      "BaseBytes": 9030,
+      "BaseSHA256": "94adf9c77a3c889c026abee75331bb867a6470b1f75179dd4a4a864df5275494",
+      "Bytes": 11682,
+      "SHA256": "cfb6bf50d0e03f1f859444a9f8269c89b8220be85460fe0f094507b6e762b5a9",
+      "Reason": "Actual rig phase/marker/visible focus/cue pool proof with existing authored geometry, no native ID."
+    },
+    {
+      "Path": "tests/test_v12_arcade_control.luau",
+      "BaseBytes": 7910,
+      "BaseSHA256": "b2372c71078ac616d1b3872b67876e0189e1a10ff29b0bafe784ad79d6b59c32",
+      "Bytes": 9992,
+      "SHA256": "3813424c8950a5b90894ae8bfbbc2b48b502a5fb797abec172ebb8877d5f7f9e",
+      "Reason": "Actual central Bootstrap/client/world/four-voyage and control proof, legal skill only, exact input/claim/crash and bead metadata."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 12181,
+      "BaseSHA256": "1c2892cd02b435a88aacdf4c0946162b09aae706f328c9d6f56c8d4948c742f4",
+      "Bytes": 13594,
+      "SHA256": "74a3f215491b6c55398f2c010ab62e699bfea6526e19c70204756cc6733c1eb4",
+      "Reason": "Strict historical successor chain and complete 442 immutable asset/100 predecessor source tree; exact deploy map and fail-closed guards."
+    },
+    {
+      "Path": "tests/test_v12_bubble_bead_presentation.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5874,
+      "SHA256": "e97e7824b347147cbd8e4ec06fc9b6294e218fad0c9fcf2d60fa6d117538c399",
+      "Reason": "Actual rig phase/marker/visible focus/cue pool proof with existing authored geometry, no native ID."
+    },
+    {
+      "Path": "tests/test_v12_capture_aquarium_integration.luau",
+      "BaseBytes": 8667,
+      "BaseSHA256": "19c2a907495fab29b40f9303a72015a4b18ede0ddbcc01048f6fbc427f6a8fbf",
+      "Bytes": 9568,
+      "SHA256": "f948e16497cd38e0c33838cab395e8341e50c649beb7d054a1d6765445e4626e",
+      "Reason": "Actual durable six-owner challenge/retrieval/banking/late-receipt/crash/quarantine and cargo mass barriers."
+    },
+    {
+      "Path": "tests/test_v12_capture_challenge_durable.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 35881,
+      "SHA256": "eb7205be2a194ca937e93a74aba6a5fe60da4368d1d5e365d5f7dce0b8d7bf80",
+      "Reason": "Actual durable six-owner challenge/retrieval/banking/late-receipt/crash/quarantine and cargo mass barriers."
+    },
+    {
+      "Path": "tests/test_v12_capture_devices.luau",
+      "BaseBytes": 7983,
+      "BaseSHA256": "395937cc86819335b2736d410cf1684ccdf29cb1121454f5c4b768016e66ab75",
+      "Bytes": 9987,
+      "SHA256": "4e21139035d71cabdb5de23fcbd8d6565872d39e701454e44c755e99ef49e247",
+      "Reason": "Actual authoritative ordinary six-species phase and rule/defensive exposure/timing/lifecycle regression; no direct win grant."
+    },
+    {
+      "Path": "tests/test_v12_capture_flight_endtoend.luau",
+      "BaseBytes": 22927,
+      "BaseSHA256": "f5649d39a5a6fa7dc51ceb2b62d6b7d35d9822e604965fe89a479ab0157a1e48",
+      "Bytes": 24142,
+      "SHA256": "9a977a6a4e94a749dd88d32228c2476d0de4c9a44a58778d3ba2332d9d64a6d6",
+      "Reason": "Actual central Bootstrap/client/world/four-voyage and control proof, legal skill only, exact input/claim/crash and bead metadata."
+    },
+    {
+      "Path": "tests/test_v12_capture_mass_escrow_contract.luau",
+      "BaseBytes": 6650,
+      "BaseSHA256": "bb8d6cb36c921c64c0db7ce902a98a1dde1ed42979b9b62d529e6bfaaf2d418e",
+      "Bytes": 7264,
+      "SHA256": "30daa084c2d888dc56568c4cf6f0af5c29c9dc9ae3abd998eb46e6ab7a1c19a9",
+      "Reason": "Actual durable six-owner challenge/retrieval/banking/late-receipt/crash/quarantine and cargo mass barriers."
+    },
+    {
+      "Path": "tests/test_v12_capture_skill_rules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2853,
+      "SHA256": "08589b561ada94575df48112c8e4a6d9a139a8473ced2ef942c041b32fb419d2",
+      "Reason": "Actual authoritative ordinary six-species phase and rule/defensive exposure/timing/lifecycle regression; no direct win grant."
+    },
+    {
+      "Path": "tests/test_v12_capture_skill_ui.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3741,
+      "SHA256": "cc4699ccb464ce654ef527bdc47b8f0a7a2e9f4a371641ec1cbcc7252ff29370",
+      "Reason": "Skill UI protocol/responsive layout and native widget callback/source preview tests."
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": 78640,
+      "BaseSHA256": "a5b0e24f21996adb639559f0149ced9ea28ff8c2a70561d15f64cb9b4df8dc72",
+      "Bytes": 89793,
+      "SHA256": "b4e1cc4afc4061c3ce58e1e3d1abe471598d0771049cfeb4b885b32edb6113c5",
+      "Reason": "Actual central Bootstrap/client/world/four-voyage and control proof, legal skill only, exact input/claim/crash and bead metadata."
+    },
+    {
+      "Path": "tests/test_v12_creature_choreography.luau",
+      "BaseBytes": 6379,
+      "BaseSHA256": "f019e6401fccb7deec2b3ff6016b1614827ec50327eb5af839ec8d07dca37f28",
+      "Bytes": 7036,
+      "SHA256": "3c746df2d86f045526b9b9a141e32880f874176dfc8c5266fde308897b4e2698",
+      "Reason": "Actual authoritative ordinary six-species phase and rule/defensive exposure/timing/lifecycle regression; no direct win grant."
+    },
+    {
+      "Path": "tests/test_v12_deployment.py",
+      "BaseBytes": 8015,
+      "BaseSHA256": "55fefade5790bc35441b8a5ca6f54ec0cd3777b68bfc29f52ae3b95c33505299",
+      "Bytes": 8260,
+      "SHA256": "be48a0f5cb57c67ec9df3d1712a0e5c32e8115105c95f0edb9d3f5395b630b1f",
+      "Reason": "Strict historical successor chain and complete 442 immutable asset/100 predecessor source tree; exact deploy map and fail-closed guards."
+    },
+    {
+      "Path": "tests/test_v12_subcapture.luau",
+      "BaseBytes": 9909,
+      "BaseSHA256": "e63427dbfb1a10c846758c37b9d765f7bdf56eb536d381c3c869e2925d55b10b",
+      "Bytes": 14857,
+      "SHA256": "153822b5d3e3afc0b3ed8dde9ee90178288772e1c4ea855efe4967ce3f9be1a4",
+      "Reason": "Actual authoritative ordinary six-species phase and rule/defensive exposure/timing/lifecycle regression; no direct win grant."
+    },
+    {
+      "Path": "tests/test_v12_submarine_soft_focus.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12010,
+      "SHA256": "a205489c7f7d31f1ff95ed3b352f4d6de0ffed73996ca3793fe7773ed041dd03",
+      "Reason": "Native-shaped camera and pure visual-only identity, range, comfort and manual override checks."
+    },
+    {
+      "Path": "tests/test_v12_timed_capture_windows.luau",
+      "BaseBytes": 8047,
+      "BaseSHA256": "b7e99db270ceb0fe3f122759d6a38fedaf1f29fda9e15fd14f4682df84ac0f7c",
+      "Bytes": 8492,
+      "SHA256": "f8cfd6a8168a0797bdcffd7f93b4b7e186c68e205ec47178206a18ca5ce91344",
+      "Reason": "Actual authoritative ordinary six-species phase and rule/defensive exposure/timing/lifecycle regression; no direct win grant."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 21373,
+      "BaseSHA256": "afe154f38a94720a514b7b96b02390279ece3aa4e69b70aa732a717eaf306d87",
+      "Bytes": 27422,
+      "SHA256": "04d28958023807adb5eedaa7134eee59938be287a5de4cf6f9b8367f8f0eb080",
+      "Reason": "Strict historical successor chain and complete 442 immutable asset/100 predecessor source tree; exact deploy map and fail-closed guards."
+    },
+    {
+      "Path": "tests/test_v12_winning_transfer_focus.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 14566,
+      "SHA256": "77ffde6ef35b9536acfe4f8f35bc8ea0c0d4552e741c3144b999f59a2a7ce639",
+      "Reason": "Actual rig phase/marker/visible focus/cue pool proof with existing authored geometry, no native ID."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "BaseBytes": 111861,
+      "BaseSHA256": "207b6b6b8f40e77b202729b6dbf0d2a9e91db3d5058cb28472b4ced1b00558a6",
+      "Bytes": 121094,
+      "SHA256": "75c5953a7be546b5e9d5672ff97acb91bb6097d359d3960aa52a36245eb70722",
+      "Reason": "Skill UI protocol/responsive layout and native widget callback/source preview tests."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 18235,
+      "BaseSHA256": "adfef775a8b15602b9736f903c614b7ccec41ffecb8981fb11b6ec662c8a25dd",
+      "Bytes": 18609,
+      "SHA256": "cb91a32779a0380723ea0743b845509c8d19a53d6c7e87ecb9f3f6e21fc13969",
+      "Reason": "Exactly two additional shared modules, no new entrypoint or server authority exposure."
+    }
+  ]
+}

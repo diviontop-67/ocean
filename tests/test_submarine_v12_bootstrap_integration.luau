@@ -28,6 +28,7 @@ local Capture=require("../src/subcapture/SubCaptureService")
 local CreatureCatalog=require("../src/subcapture/CreatureCatalog")
 local AqCatalog=require("../src/aquarium/AquariumCatalog")
 local CaptureRules=require("../src/subcapture/CaptureRules")
+local CompleteChallenge=require("./helpers/CompleteCaptureChallenge")
 local checks=0
 local function check(v,m)checks+=1;assert(v,m or tostring(checks))end
 local function signal()
@@ -368,6 +369,37 @@ local function captureRequest(name,extra)
  for k,v in pairs(extra or {})do q[k]=v end
  R.SubCaptureRequest.OnServerEvent:Fire(p,q);return latest(R.SubCaptureResult,p)
 end
+local verifiedSkillBoundary=false
+local function finishRealChallenge()
+ -- Existing precise deployment alone reserves a living specimen. Advance
+ -- only normal bounded manual controls until the server starts the skill.
+ for i=1,22 do
+  local v=latest(R.SubCaptureState,p)
+  if v.Phase=="CHALLENGE"then break end
+  -- Grab ack and the 10Hz capture projection arrive on different
+  -- remotes. A pre-ack AIM projection is not a failed accepted deployment.
+  if v.Phase~="DEPLOY"and not (i<=2 and v.Phase=="AIM")then return false,v.Reason or v.Phase end
+  drive({Brake=1},.10)
+ end
+ local v=latest(R.SubCaptureState,p)
+ if v.Phase~="CHALLENGE"then return false,v.Reason or v.Phase end
+ if not verifiedSkillBoundary then
+  local prior=latest(R.AquariumOwnerState,p)
+  local c=assert(v.Challenge)
+  check(prior.PodCount==0 and c.Progress01<1 and not v.Saving,"actual deploy reserves only; no specimen or receipt before skill")
+  check(not captureRequest("ChallengeHold",{ChallengeId=c.Id.."wrong",Held=true}).Accepted,"actual stale challenge id denied")
+  check(not captureRequest("ChallengeHold",{ChallengeId=c.Id,Held=true,Progress01=1}).Accepted,"actual forged client progress denied")
+  check(not captureRequest("Sonar",{}).Accepted,"actual capture phase cannot issue new sonar")
+  local ability=action("UseAbility");check(ability and not ability.Ok and ability.Reason=="CaptureChallengeActive","actual separate vehicle remote cannot bypass authoritative skill")
+  check(latest(R.SubState,p).ActiveAbility==nil and latest(R.SubState,p).Phase=="Capture","no ability/phase mutation on denial")
+  R.SubCaptureRequest.OnServerEvent:Fire(q,{SessionId=v.SessionId,Sequence=55,Action="ChallengeHold",ChallengeId=c.Id,Held=true})
+  check(not latest(R.SubCaptureResult,q).Accepted and latest(R.AquariumOwnerState,q).PodCount==0,"other admitted owner cannot drive or earn from skill")
+  verifiedSkillBoundary=true
+ end
+ local ok,why=CompleteChallenge(function()return latest(R.SubCaptureState,p)end,function(name,extra)local ack=captureRequest(name,extra);return ack and ack.Accepted,ack and ack.Reason end,function(dt)drive({Brake=1},dt)end)
+ if ok then check(latest(R.SubCaptureState,p).Phase=="RETRIEVING"and not latest(R.SubCaptureState,p).Challenge,"actual accepted skill win begins separate physical retrieval, no gauge during retrieval")end
+ return ok,why
+end
 local readyFish=false
 for i=1,450 do
  local state=latest(R.SubState,p)
@@ -402,11 +434,18 @@ for attempt=1,5 do
   else drive({},.10)end
  end
  check(aimed,"actual precise aim and grab request")
- for _=1,24 do drive({},.10)end
+ local won,why=finishRealChallenge()
+ if won then for _=1,24 do drive({Brake=1},.10)end else
+  for _=1,20 do drive({Brake=1},.10)end
+  local view=latest(R.SubCaptureState,p)
+  if view.Phase=="IDLE" then
+   local fish=closestFish(latest(R.SubState,p));if fish then targetId=fish.Id;captureRequest("Enter",{TargetId=targetId});boot.Step(.10)end
+  end
+ end
  local owner=latest(R.AquariumOwnerState,p)
  if boot.IsOutage(firstUid)then secured=true;break end
 end
-check(secured,"actual closure-time capture committed but reply deliberately lost")
+check(verifiedSkillBoundary and secured,"actual server skill win and separate retrieval committed but reply deliberately lost")
 check(latest(R.AquariumOwnerState,p).PodCount==0,"unconfirmed local owner does not invent durable catch")
 local captured=boot.Durable(firstUid).Data
 local specimenId,specimen
@@ -536,7 +575,8 @@ local function nextRealCatch()
    local aim=state.Pose:PointToObjectSpace(e.Position)
    if CaptureRules.ValidateAim("GUPPY-01",aim)and state.Velocity.Magnitude<3 and captureRequest("Aim",{Aim=aim}).Accepted then
     check(captureRequest("Grab",{Aim=aim}).Accepted,"next exact voluntary grab")
-    for _=1,30 do drive({},.10)end
+    local won=finishRealChallenge()
+    if won then for _=1,30 do drive({Brake=1},.10)end end
     if latest(R.AquariumOwnerState,p).PodCount>=1 then
      for id,v in pairs(latest(R.AquariumOwnerState,p).Specimens)do if v.Location=="Pod"then return id,v end end
     end

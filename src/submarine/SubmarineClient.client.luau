@@ -101,13 +101,23 @@ local function captureAction(action,extra)
 	local view=capture:GetView()
 	local source=if type(extra)=="string"then extra else "PrimaryInput"
 	if action=="Menu"then if ui then return ui:open("More",true)end;return false
+	elseif action=="PrimaryEnd"then
+		-- Always clear the original physical input identity, even if an
+		-- accepted phase update, modal or death has already changed lanes.
+		if ui then ui:challengeIntent(false,source);ui:tetherIntent("Pull",false,source);ui:controlIntent(false,source)end;return true
+	elseif view.Phase=="CHALLENGE"then
+		-- No target/aim/gear/tether/sonar action may fall through into this
+		-- accepted phase. A fresh hold uses the current exact challenge ID.
+		if action=="PrimaryBegin"then return ui and ui:challengeIntent(true,source)or false
+		elseif action=="Toggle"then return ui and ui:captureToggle()or false
+		elseif action=="ChallengeHold"or action=="Cancel"then return capture:Send(action,extra)
+		else return false end
+	elseif action=="ChallengeHold"then return false
 	elseif action=="Toggle"then return ui and ui:captureToggle()or false
 	elseif action=="PrimaryBegin"then
 		if ui and ui:tetherIntent("Pull",true,source)then return true end
 		if ui and ui:controlIntent(true,source)then return true end
 		return ui and ui:primaryAction()or false
-	elseif action=="PrimaryEnd"then
-		if ui then ui:tetherIntent("Pull",false,source);ui:controlIntent(false,source)end;return true
 	elseif action=="EaseBegin"or action=="EaseEnd"then
 		return ui and ui:tetherIntent("Ease",action=="EaseBegin",source)or false
 	elseif action=="Slot1"or action=="Slot2"then return ui and ui:selectControlSlot(if action=="Slot1"then 1 else 2)or false
@@ -126,6 +136,9 @@ local function captureAction(action,extra)
 	return capture:Send(action,extra)
 end
 local function aim(x,y,depth)
+	-- Nonzero actual manual reticle input takes visual focus away, just
+	-- like orbit/zoom/yaw. Idle sticks do not retire explicit selection.
+	if flight and type(x)=="number"and type(y)=="number"and type(depth)=="number"and math.abs(x)+math.abs(y)+math.abs(depth)>.003 then flight:_suppressSoftFocus()end
 	return capture and capture:AimDelta(x,y,depth)
 end
 -- Selecting a destination is local navigation guidance only. It never
@@ -507,7 +520,7 @@ local actions={
 	end,
 }
 flight=Controller.new({Player=player,World=Workspace,Remotes=R,Settings=settings,
-	CaptureAction=captureAction,AimDelta=aim,ReleaseAction=function()if ui then ui:_releaseAll()end end,PrimaryAction=function()if ui then return ui:contextAction()end;return false end,
+	CaptureAction=captureAction,AimDelta=aim,SoftFocusProvider=function(allowed)return capture and capture:GetVisibleFocus(allowed)end,ReleaseAction=function()if ui then ui:_releaseAll()end end,PrimaryAction=function()if ui then return ui:contextAction()end;return false end,
 	MapAction=function()if ui then return ui:toggleMap()end;return false end,
 	MapModalOpen=function()return ui~=nil and ui.Model.Panel=="Map"end,
 	StateChanged=function(state)
@@ -527,6 +540,7 @@ flight=Controller.new({Player=player,World=Workspace,Remotes=R,Settings=settings
 capture=Capture.new({RequestRemote=R.SubCaptureRequest,StateRemote=R.SubCaptureState,ResultRemote=R.SubCaptureResult,
 	Templates=Templates and Templates:FindFirstChild("Creatures"),AllowFallback=qa,VehicleState=function()return flight:getState()end,
 	GetVehicleRoot=function()local _,root=flight:getModel();return root end,
+	GetCaptureMarkers=function(root,vehicleId,ownerUid)return rig and rig:GetCaptureMarkers(root,vehicleId,ownerUid)end,
 	OnControlEffect=function(fx)audio:OnControlEffect(fx)end,
 	GetPodPose=function(slot)local _,root=flight:getModel();return Pods.MarkerPose(root,slot)end,
 

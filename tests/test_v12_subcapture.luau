@@ -7,6 +7,7 @@ local Capture=require("../src/subcapture/CaptureRules")
 local Rules=require("../src/subcapture/CreatureRules")
 local Encounter=require("../src/subcapture/CreatureEncounterService")
 local Service=require("../src/subcapture/SubCaptureService")
+local CompleteChallenge=require("./helpers/CompleteCaptureChallenge")
 local n=0
 local function check(v,label)
 	assert(v,label);n+=1
@@ -61,6 +62,10 @@ do
 	check(not Rules.Release(e,"two",6) and Rules.Release(e,"one",6),"foreign release fails")
 	check(Rules.Claim(e,"three") and Rules.Secure(e,"three",7),"actual secure")
 	check(not Rules.ApplyControl(e,8,9,9),"captured cannot reengage")
+	local failed=enemy("DARTFIN")
+	check(Rules.ApplyControl(failed,1,100,100) and failed.Guard==0,"genuine exposed hostile")
+	check(Rules.Claim(failed,"skill",1,1,nil,"Stabilizing","ship","trip","GUPPY-01") and Rules.Release(failed,"skill",7),"failed hostile stabilization released")
+	check(failed.Guard==math.ceil(Catalog.Get("DARTFIN").Guard*.52) and failed.ResistanceUntil>=9.1 and failed.State=="RECOVERY","release restores normal defensive recovery rather than permanent zero Guard")
 end
 do
 	for _,name in ipairs({"DARTFIN","BRISTLEBACK","NEEDLEFIN","ANCHORJAW","GLOWGILL"}) do
@@ -117,7 +122,8 @@ local function fixture()
 	local function advance(dt)
 		now+=dt;s:Step({1,2})
 	end
-	return {service=s,enc=enc,target=target,aquarium=aquarium,owners=owners,actors=snapshots,request=request,advance=advance,
+	local function win(uid) return CompleteChallenge(function()return s:Snapshot(uid)end,function(action,extra)return request(uid,action,extra)end,advance) end
+	return {win=win,service=s,enc=enc,target=target,aquarium=aquarium,owners=owners,actors=snapshots,request=request,advance=advance,
 		setClear=function(x) clear=x end,outcomes=outcomes}
 end
 do
@@ -132,8 +138,12 @@ do
 	check(#f.aquarium.calls==0,"no award at press")
 	check(#f.outcomes==1 and f.outcomes[1].Outcome=="Attempt","aggregate actual accepted attempt only")
 	f.advance(.49)
-	check(f.service:Snapshot(1).Phase=="RETRIEVING" and f.target.Claim,"actual closure claim")
-	check(#f.aquarium.calls==0,"no sealed pod until retrieval")
+	check(f.service:Snapshot(1).Phase=="CHALLENGE" and f.target.Claim and f.target.ClaimStage=="Stabilizing" and not f.target.ClaimAt and not f.target.ClaimEndsAt,"actual contact only reserves")
+	check(#f.aquarium.calls==0 and not f.service:Snapshot(1).Result,"no sealed pod before skill/retrieval")
+	check(f.win(1),"actual skill success via normalized hold/release inputs")
+	check(f.service:Snapshot(1).Phase=="RETRIEVING" and f.target.ClaimStage=="Retrieving" and f.target.ClaimAt and f.target.ClaimEndsAt,"only real skill win starts transfer")
+	f.service:_commit(1,f.service.Sessions[1])
+	check(#f.aquarium.calls==0 and not f.service.Pending[1],"even server commit cannot bypass actual retrieval deadline")
 	f.advance(.66)
 	check(f.service:Snapshot(1).Result.Outcome=="Secured" and f.owners[1].PodCount==1,"committed actual pod")
 	check(f.target.State=="CAPTURED" and #f.aquarium.calls==1,"target cannot be reused")
@@ -157,14 +167,14 @@ do
 	local f=fixture()
 	check(f.request(1,"Enter",{TargetId=f.target.Id}) and f.request(1,"Grab"),"first deploy")
 	check(f.request(2,"Enter",{TargetId=f.target.Id}) and f.request(2,"Grab"),"second deploy")
-	f.advance(.5);f.advance(.7)
+	f.advance(.5);check(f.win(f.target.ClaimOwner),"exclusive owner must win skill");f.advance(.7)
 	check(f.owners[1].PodCount+f.owners[2].PodCount==1 and #f.aquarium.calls==1,"one immutable target, one owner")
 end
 do
 	local f=fixture()
 	f.aquarium.Fail="SavePending"
 	check(f.request(1,"Enter",{TargetId=f.target.Id}) and f.request(1,"Grab"),"enter for pending save")
-	f.advance(.5);f.advance(.7)
+	f.advance(.5);check(f.win(1),"actual pending fixture requires skill");f.advance(.7)
 	check(f.service:Snapshot(1).Saving and f.target.Claim and not f.service:Snapshot(1).Result,"pending not falsely successful")
 	check(not f.request(2,"Enter",{TargetId=f.target.Id}),"exclusive pending save claim")
 	f.aquarium.Fail=nil;f.advance(2.01)
@@ -184,5 +194,45 @@ do
 	check(f.target.Claim and f.request(1,"Cancel") and not f.target.Claim,"cancel before sealed releases")
 	f.advance(1)
 	check(#f.aquarium.calls==0,"no cancelled award")
+end
+do
+ local f=fixture();check(f.request(1,"Enter",{TargetId=f.target.Id}) and f.request(1,"Grab"),"skill schema fixture");f.advance(.5)
+ local view=f.service:Snapshot(1);local id=view.Challenge.Id
+ check(view.Target.ClaimStage=="Stabilizing" and view.Target.ClaimVehicleId==f.actors[1].VehicleId and view.Target.ClaimAt==nil and view.Target.ClaimEndsAt==nil,"observer provisional claim exact identity and no fake transfer")
+ check(f.service:IsChallengeActive(1,1,nil) and not f.service:IsChallengeActive(1,2,nil),"trusted ability lock uses exact generation")
+ check(not Rules.Secure(f.target,f.target.Claim,view.ServerTime),"provisional claim cannot be directly secured")
+ check(not f.request(1,"ChallengeHold",{ChallengeId=id,Held=true,Progress01=1}),"no client score")
+ check(not f.request(1,"ChallengeHold",{ChallengeId=id,Held=1}),"strict boolean hold")
+ check(not f.request(1,"ChallengeHold",{ChallengeId="old",Held=true}),"wrong challenge rejected")
+ check(not f.request(1,"Sonar") and not f.request(1,"Grab") and not f.request(1,"Aim",{Aim=v(0,0,-10)}) and not f.request(1,"Control",{TargetId=f.target.Id,Slot=1,Intent="Tap"}),"active challenge cannot be bypassed by other actions")
+ check(not f.request(2,"Enter",{TargetId=f.target.Id}),"exclusive provisional claim")
+ f.service:_commit(1,f.service.Sessions[1]);check(#f.aquarium.calls==0 and not f.service.Pending[1],"even trusted premature commit guard")
+ check(f.request(1,"ChallengeHold",{ChallengeId=id,Held=true}),"actual hold accepted")
+ f.advance(.5);check(not f.service:Snapshot(1).Challenge.Held,"missed heartbeat expires")
+ for _=1,80 do f.advance(.125) end
+ check(#f.aquarium.calls==0 and not f.target.Claim and f.actors[1].Phase=="Flight" and not f.service:IsChallengeActive(1,1,nil),"idle/held lease timeout never awards, mode cleared")
+ local w=f.enc:WindowStatus(1,f.target);check(w.CooldownUntil>f.service:Snapshot(1).ServerTime and f.target.TimeoutFleeUntil~=nil,"actual skill failure natural flee and cooldown")
+ check(not f.request(1,"Enter",{TargetId=f.target.Id}),"same owner cannot immediately restart skill")
+ check(f.request(2,"Enter",{TargetId=f.target.Id}),"other owner has independent window")
+end
+do
+ local f=fixture();check(f.request(1,"Enter",{TargetId=f.target.Id}) and f.request(1,"Grab"),"skill obstruction fixture");f.advance(.5)
+ f.setClear(false);f.advance(.1)
+ check(f.service:Snapshot(1).Reason=="Obstructed" and not f.target.Claim and #f.aquarium.calls==0,"actual cover interrupts reservation")
+end
+do
+ local f=fixture();check(f.request(1,"Enter",{TargetId=f.target.Id}) and f.request(1,"Grab"),"final geometry fixture");f.advance(.5)
+ f.actors[1].Pose=f.actors[1].Pose*C.new(3,0,0)
+ local ok,why=f.win(1);check(not ok and why=="MissedVolume" and not f.target.Claim and #f.aquarium.calls==0,"real skill alone cannot capture outside true final volume")
+end
+do
+ local f=fixture();check(f.request(1,"Enter",{TargetId=f.target.Id}) and f.request(1,"Grab"),"capacity revalidation fixture");f.advance(.5)
+ f.owners[1].PodCount=3
+ local ok,why=f.win(1);check(not ok and why=="PodsFull" and not f.target.Claim and #f.aquarium.calls==0,"capacity revalidated after skill, no phantom pod")
+end
+do
+ local f=fixture();check(f.request(1,"Enter",{TargetId=f.target.Id}) and f.request(1,"Grab"),"exit after skill fixture");f.advance(.5);check(f.win(1),"real win before retrieve")
+ f.actors[1].Phase="Flight";f.advance(2)
+ check(not f.target.Claim and #f.aquarium.calls==0 and not f.service.Pending[1],"phase exit before actual retrieval invalidates unsealed claim")
 end
 print("SubCapture checks passed: "..n)

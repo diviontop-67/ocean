@@ -34,16 +34,89 @@ end
 -- Pin the exact first authorized marker for a specific accepted retrieval.
 -- Pod attrs may replicate before the durable result; never silently switch
 -- to the next empty chamber on that final stale claimed frame.
-function R.PinClaimMarker(prior,root,claimAt,owner,speciesId,sessionId,resolve,nextEmpty)
- if not root or not finite(claimAt)or type(resolve)~="function"or type(nextEmpty)~="function"then return nil,nil end
- if prior and prior.Root==root and prior.ClaimAt==claimAt and prior.Owner==owner and prior.SpeciesId==speciesId and prior.SessionId==sessionId then
+function R.PinClaimMarker(prior,root,claimAt,owner,speciesId,sessionId,resolve,nextEmpty,vehicleId)
+ if not finite(claimAt)or type(resolve)~="function"or type(nextEmpty)~="function"then return nil,nil end
+ if prior and prior.ClaimAt==claimAt and prior.Owner==owner and prior.SpeciesId==speciesId and prior.SessionId==sessionId then
+  if prior.Root~=root or prior.VehicleId~=vehicleId then return prior,nil end
   local pose,attachment=resolve(root,prior.Slot)
   if attachment==prior.Attachment and typeof(pose)=="CFrame"then return prior,pose end
   return prior,nil -- lost exact marker: never substitute another during this claim.
  end
+ if not root then return nil,nil end
  local slot=nextEmpty(root,speciesId=="MIREMAW");if not slot then return nil,nil end
  local pose,attachment=resolve(root,slot);if typeof(pose)~="CFrame"or not attachment then return nil,nil end
- return {Root=root,ClaimAt=claimAt,Owner=owner,SpeciesId=speciesId,SessionId=sessionId,Slot=slot,Attachment=attachment},pose
+ return {Root=root,ClaimAt=claimAt,Owner=owner,SpeciesId=speciesId,SessionId=sessionId,VehicleId=vehicleId,Slot=slot,Attachment=attachment},pose
+end
+local frames={["GUPPY-01"]=true,["MANTA-02"]=true,["TORTOISE-03"]=true,["KRAKEN-04"]=true}
+local function identity(v,limit)return type(v)=="string"and #v>=1 and #v<=limit end
+-- ClaimStage is the decisive server presentation boundary. A pre-skill
+-- exclusive stabilization has NO retrieval clock and must never move,
+-- hide, pin a pod, or appear secured. Missing stage is not a legacy grant.
+function R.TransferWindow(e,now)
+ if type(e)~="table"or e.Claimed~=true or e.ClaimStage~="Retrieving"or not finite(now)
+  or not species[e.SpeciesId]or not frames[e.ClaimFrameId]or not vec(e.Position)
+  or not finite(e.ClaimOwner)or e.ClaimOwner<=0 or e.ClaimOwner%1~=0
+  or not identity(e.ClaimVehicleId,128)or not identity(e.ClaimExpeditionId,128)
+  or not finite(e.ClaimAt)or not finite(e.ClaimEndsAt)or e.ClaimAt<0
+  or e.ClaimEndsAt-e.ClaimAt<.045 or e.ClaimEndsAt-e.ClaimAt>2.5
+  or now<e.ClaimAt-.20 then return nil end
+ return {Owner=e.ClaimOwner,VehicleId=e.ClaimVehicleId,SessionId=e.ClaimExpeditionId,FrameId=e.ClaimFrameId,
+  ClaimAt=e.ClaimAt,ClaimEndsAt=e.ClaimEndsAt,Fraction=math.clamp((now-e.ClaimAt)/(e.ClaimEndsAt-e.ClaimAt),0,1),
+  SpeciesId=e.SpeciesId}
+end
+local function marker(value)
+ if typeof(value)=="CFrame"and vec(value.Position)then return value.Position end
+ return nil
+end
+-- Pure cosmetic path from the accepted fish position to genuine composed
+-- capture-device contacts only. A pod's durable socket is not a travel
+-- waypoint; dragging fish visibly across solid hulls is never necessary.
+function R.TransferPose(e,window,markers,reduced)
+ if not window or not vec(e.Position)then return nil end
+ local source=e.Position
+ local h=R.Unit(e.Heading);local f=window.Fraction;local pos=source;local target=nil
+ local alpha=0
+ if e.SpeciesId=="MIREMAW"then
+  -- A real 60-stud leviathan cannot travel through a little submarine's
+  -- rear chamber. Only final accepted containment fades its body in place.
+  -- Actual capsule contents still wait for the successful durable receipt.
+  alpha=R.Smooth(math.clamp((f-.30)/.62,0,1))
+  return {Position=source,Heading=h,Alpha=alpha,Mode="BossContainment"}
+ end
+ local t=f;local contact=nil
+ if type(markers)=="table"and markers.Phase=="RETRIEVING"and finite(markers.At)and finite(markers.EndsAt)
+  and math.abs(markers.At-window.ClaimAt)<=.20 and math.abs(markers.EndsAt-window.ClaimEndsAt)<=.20
+  and finite(markers.Progress)then
+  t=math.clamp(markers.Progress,0,1)
+  contact=marker(markers.CaptureContact)
+ end
+ local claw=contact
+ if contact and markers.DualNet==true and window.FrameId=="GUPPY-01"then
+  local c,n,s=marker(markers.ClawContact),marker(markers.NetContact),marker(markers.NetStow)
+  if c and n and s then
+   if t<=.20 then target=c;pos=source:Lerp(c,R.Smooth(t/.20))
+   elseif t<=.52 then target=n;pos=c:Lerp(n,R.Smooth((t-.20)/.32))
+   elseif t<=.86 then target=s;pos=n:Lerp(s,R.Smooth((t-.52)/.34))
+   else pos=s;target=s end
+   alpha=R.Smooth(math.clamp((math.max(f,t)-.79)/.17,0,1))
+   if target and (target-pos).Magnitude>.04 then h=R.Unit(target-pos,h)end
+   return {Position=pos,Heading=h,Alpha=alpha,Mode="DualNet"}
+  end
+ end
+ if claw then
+  -- Only after the actual winning rig begins closing do we move into the
+  -- instrument; the rest tracks its same real folding contact, not a
+  -- guessed destination. Fading into containment is purely provisional.
+  target=claw;pos=source:Lerp(claw,R.Smooth(math.clamp(t/.25,0,1)))
+  alpha=R.Smooth(math.clamp((math.max(f,t)-.70)/.25,0,1))
+  if (claw-pos).Magnitude>.04 then h=R.Unit(claw-pos,h)end
+  return {Position=pos,Heading=h,Alpha=alpha,Mode="AuthoredContact"}
+ end
+ -- Real accepted transfer, but native marker isn't available/streamed.
+ -- Preserve the true creature position and fade there; no false net,
+ -- claw, pod path or guessed marker. Stabilizing never reaches this path.
+ alpha=R.Smooth(math.clamp((f-.76)/.20,0,1))
+ return {Position=source,Heading=h,Alpha=alpha,Mode="NoMarker"}
 end
 function R.Describe(e,now,viewerUid,eye,displayed)
  if type(e)~="table" or not finite(now) or type(e.Id)~="string" or #e.Id<1 or #e.Id>160 or not species[e.SpeciesId] or not vec(e.Position) or e.Claimed==true then return nil end

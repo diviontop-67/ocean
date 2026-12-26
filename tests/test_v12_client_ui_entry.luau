@@ -66,7 +66,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture)
  local hrp=add(char,'Part','HumanoidRootPart');hrp.Position=Vector3.new(0,6.5,0);hrp.CFrame=CFrame.new(hrp.Position)
  local input={InputEnded=signal(),InputChanged=signal(),InputBegan=signal(),LastInputTypeChanged=signal(),WindowFocusReleased=signal(),WindowFocused=signal(),TextBoxFocused=signal(),TouchEnabled=mode=='Touch',KeyboardEnabled=mode=='Keyboard',GamepadEnabled=mode=='Gamepad'}
  function input:GetFocusedTextBox()return nil end;function input:GetLastInputType()return if mode=='Touch' then Enum.UserInputType.Touch elseif mode=='Gamepad' then Enum.UserInputType.Gamepad1 else Enum.UserInputType.Keyboard end
- function input:GetPropertyChangedSignal(k)return signal()end;function input:GetMouseLocation()return size*.5 end;function input:GetGamepadState()return {}end;function input:IsKeyDown()return false end
+ function input:GetPropertyChangedSignal(k)return signal()end;function input:GetMouseLocation()return size*.5 end;function input:GetGamepadState()return self.PadState or {}end;function input:IsMouseButtonPressed()return self.MouseHeld==true end;function input:IsKeyDown()return false end
  local gui={SelectedObject=nil};function gui:GetGuiInset()return Vector2.new(4,36),Vector2.new(4,12)end;function gui:GetPropertyChangedSignal()return signal()end
  local run={Heartbeat=signal(),RenderStepped=signal(),RenderBindings={}};function run:IsStudio()return true end;function run:BindToRenderStep(k,p,f)self.RenderBindings[k]=f end;function run:UnbindFromRenderStep(k)self.RenderBindings[k]=nil end
  local rs=instance('ReplicatedStorage');local tt=add(rs,'Folder','TempestTide');local v12=add(tt,'Folder','V12');local remotes=add(v12,'Folder','Remotes');local templates=add(v12,'Folder','Templates')
@@ -105,8 +105,8 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture)
   end;return V
  end
  local overrides={};for _,n in ipairs({'VisitorPresentation','WorldVisualLOD','AquariumExhibitPresentation','WorldEventPresentation','AmbientSchoolPresentation','WorldAudio','WorldMusic','WorldAmbience','WorldSurfacePresentation'})do overrides[n]=visual(n)end
- overrides.SubmarineCameraController={new=function()return {release=function()end,destroy=function()end,update=function()end,orbitBy=function()end,zoomBy=function()end}end}
- overrides.SubmarineRigClient={new=function()local o={};handles.Rig=o;function o:Destroy()o.Dead=true end;return o end}
+ overrides.SubmarineCameraController={new=function(opts)local c={Options=opts,Suppressions=0,release=function()end,destroy=function()end,update=function()end,orbitBy=function()end,zoomBy=function()end};function c:SuppressSoftFocus()self.Suppressions+=1 end;handles.Camera=c;return c end}
+ overrides.SubmarineRigClient={new=function()local o={};handles.Rig=o;function o:GetCaptureMarkers(root,id,uid)self.MarkerRequest={Root=root,VehicleId=id,OwnerUserId=uid};return nil end;function o:Destroy()o.Dead=true end;return o end}
  overrides.SubmarineHangarPreview={Attach=function()return false end};overrides.SubmarinePodPresentation={MarkerPose=function()return nil end};overrides.SubmarineModuleRig={FindOrigin=function()return nil end}
  -- Actual capture authority/reducer have dedicated tests. Here this strict
  -- bridge emits only deliberate capture callbacks and records their payload.
@@ -115,6 +115,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture)
   function o:GetView()return self.View end;function o:ObserveVehicle(s)self.Observed=s end
   function o:Emit(v)self.View=v;self.Options.OnState(v)end
   function o:Send(action,extra)table.insert(self.Requests,{Action=action,Extra=extra});return true end
+  function o:GetVisibleFocus(allowed)self.LastFocusAllowed=allowed;return nil end
   function o:AimDelta(...)self.LastAim=table.pack(...);return true end;function o:SelectAtScreenPoint(p,space)self.LastSelect=p;self.LastSelectSpace=space;return false end
   function o:Destroy()self.Dead=true end;return o
  end}
@@ -595,6 +596,117 @@ do
   check(not b.Object.Visible,'accepted expiry hides inactive capture action')
   local expired=#capture.Requests;b.Object.Activated:Fire();check(#capture.Requests==expired,'hidden/disabled expired action cannot emit new request')
   check(ui.Model.Capture.Phase=='MISSED','actual expiry accepted, no fake success')
+  f.Script.Destroying:Fire()
+ end
+end
+
+do
+ -- Actual real keyboard/mouse and gamepad entry routing. The capture
+ -- projection is a test double here; server proof is exercised separately
+ -- through the exact deployed Bootstrap/real capture service.
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ for _,mode in ipairs({'Keyboard','Gamepad'})do
+  local f=fixture(mode,true);local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local flight=f.Handle.SubmarineClientController;local cap=f.Handle.Capture
+  local raw=P.New(7,1000);Rules.ApplyOwner(raw,'SkipTutorial',{},1000)
+  local dto=Rules.View(raw,1000);dto.Generation=1;dto.PlotId='Plot01';dto.Revision=10
+  local exp='sub-entry:trip:challenge';R.AquariumOwnerState.OnClientEvent:Fire(dto);R.SubState.OnClientEvent:Fire(state(1,'Capture',exp))
+  local fish={Id='timing-fish',SpeciesId='PEBBLEFIN',State='CRUISE',Guard=0,GuardMax=0,CanCatchNow=true,Position=Vector3.new(185,-10,-57),Length=2}
+  local aim={SessionId=exp,ExpeditionId=exp,ServerTime=f.Now(),Phase='AIM',Creatures={fish},Target=fish,SelectedTarget=fish,CaptureEnabled=true,CanCatchNow=true,WindowActive=true,CaptureDeadline=f.Now()+9,WindowDuration=9,SonarReadyAt=f.Now()+10}
+  cap:Emit(aim)
+  local primary=if mode=='Keyboard'then {UserInputType=Enum.UserInputType.MouseButton1,KeyCode={Name='Unknown'},Position=Vector3.zero} else {UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonA,Position=Vector3.zero,UserInputState=Enum.UserInputState.Begin}
+  local function count(action,held)
+   local n=0;for _,v in ipairs(cap.Requests)do if v.Action==action and (held==nil or v.Extra.Held==held)then n+=1 end end;return n
+  end
+  f.Input.InputBegan:Fire(primary,false)
+  check(count('Grab')==1,'physical Aim grab action enters exact existing request')
+  local v=table.clone(aim);v.Phase='CHALLENGE';v.PhaseStartedAt=f.Now();v.PhaseEndsAt=f.Now()+7
+  v.Challenge={Id='exact-challenge-1',Target01=.54,BandCenter01=.5,BandWidth01=.43,Progress01=.02,TimeLeft01=1,Held=false,StartedAt=f.Now(),EndsAt=f.Now()+7,ServerTime=f.Now()}
+  cap:Emit(v)
+  check(ui.Model.Capture.Phase=='CHALLENGE'and flight:_challengeActive(),'actual accepted skill snapshot reaches both UI and input arbitration')
+  f.Input.InputBegan:Fire(primary,false) -- duplicate platform begin while original Grab is held
+  f.Tick(.18)
+  check(count('ChallengeHold')==0 and count('Grab')==1,'held pre-skill grab never starts challenge, no auto-progress request')
+  f.Input.InputEnded:Fire(primary)
+  check(count('ChallengeHold')==0,'old grab release does not synthesize new skill input')
+  f.Input.InputBegan:Fire(primary,false)
+  check(count('ChallengeHold',true)==1,'fresh physical press starts exact accepted challenge')
+  local first=cap.Requests[#cap.Requests]
+  check(first.Extra.ChallengeId=='exact-challenge-1'and first.Extra.Held==true and first.Extra.Progress01==nil and first.Extra.TargetId==nil,'exact immutable ID+bool request, no client progress or fish selection')
+  f.Input.InputBegan:Fire(primary,false)
+  check(count('ChallengeHold',true)==1,'same physical press cannot restart or duplicate hold')
+  f.Tick(.20)
+  check(count('ChallengeHold',true)==2,'bounded held heartbeat from real UI frame, not one per render')
+  local subCount=#R.SubAction.Messages;local reqCount=#cap.Requests
+  check(not ui.Actions.useAbility() and #R.SubAction.Messages==subCount,'direct local ability route blocked without vehicle request')
+  for _,a in ipairs({'Sonar','Slot1','SelectCenter','EaseBegin','Ability','Grab','Enter','Control'})do check(not ui.Actions.capture(a,{}),'challenge blocks non-skill action '..a)end
+  check(#cap.Requests==reqCount,'no old capture/control request leaks across lane')
+  -- Actual manual right-stick steering is available, and it does not drive
+  -- reticle/network skill. Mouse right-button steering also suppresses focus.
+  local suppress=f.Handle.Camera.Suppressions
+  if mode=='Gamepad'then
+   f.Input.PadState={{UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.Thumbstick2,Position=Vector3.new(.8,-.6,0),UserInputState=Enum.UserInputState.Change}}
+   f.Tick(.06);check(flight.Sources.Yaw and (flight.Sources.Yaw.Pad or 0)>.1 and f.Handle.Camera.Suppressions>suppress,'actual right stick steers vehicle, not aim during challenge')
+   f.Input.PadState={}
+  else
+   local alt={UserInputType=Enum.UserInputType.MouseButton2,KeyCode={Name='Unknown'},Position=Vector3.zero}
+   f.Input.InputBegan:Fire(alt,false);check(flight.MouseMode=='Steer' and f.Handle.Camera.Suppressions>suppress,'manual mouse steering overrides soft focus');f.Input.InputEnded:Fire(alt)
+  end
+  f.Input.InputEnded:Fire(primary);check(count('ChallengeHold',false)==1,'same physical source releases challenge once')
+  f.Input.InputEnded:Fire(primary);check(count('ChallengeHold',false)==1,'duplicate release does not send another')
+  -- R2 on gamepad uses the same deliberate edge lane but not heave/gear.
+  local hold=if mode=='Gamepad'then {UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonR2,Position=Vector3.new(0,0,1),UserInputState=Enum.UserInputState.Begin}else primary
+  f.Input.InputBegan:Fire(hold,false);local heldCount=count('ChallengeHold',true)
+  check(heldCount>=3,'second deliberate press owns challenge')
+  -- UI focus loss releases held state. Actual re-entry polls the still-held
+  -- physical device; it cannot create a new press until a real release.
+  if mode=='Keyboard'then f.Input.MouseHeld=true else f.Input.PadState={hold}end
+  f.Tick(.06);f.Input.WindowFocusReleased:Fire();check(count('ChallengeHold',false)==2,'focus release sends one exact false intent')
+  f.Input.WindowFocused:Fire();f.Input.InputBegan:Fire(hold,false);check(count('ChallengeHold',true)==heldCount,'held input after focus reacquire cannot restart')
+  if mode=='Keyboard'then f.Input.MouseHeld=false else f.Input.PadState={}end
+  f.Input.InputEnded:Fire(hold);f.Input.InputBegan:Fire(hold,false);check(count('ChallengeHold',true)==heldCount+1,'new real press after focus release works')
+  f.Input.InputEnded:Fire(hold)
+  local beforeCancel=count('Cancel')
+  local cancel=if mode=='Keyboard'then key(dto.ControlBindings.CaptureToggle)else {UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonY,Position=Vector3.zero}
+  f.Input.InputBegan:Fire(cancel,false);f.Input.InputEnded:Fire(cancel);check(count('Cancel')==beforeCancel+1,'actual mapped challenge cancel routes existing action')
+  -- Exact visual-only providers are wired, even with these mock clients.
+  local co=f.Handle.Camera.Options;check(co.SoftFocusEnabledProvider()==true and co.SoftFocusProvider(false)==nil and cap.LastFocusAllowed==false,'central exact focus allow flag forwarded')
+  check(cap.Options.GetCaptureMarkers(f.CarrierRoot,'sub-entry',7)==nil and f.Handle.Rig.MarkerRequest.Root==f.CarrierRoot and f.Handle.Rig.MarkerRequest.VehicleId=='sub-entry','central exact rig marker query only, missing marker gives nil')
+  f.Script.Destroying:Fire()
+ end
+end
+
+do
+ -- Actual touch InputObject identity, independent of the new accepted
+ -- challenge phase and unrelated simultaneous movement touches.
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ for _,size in ipairs({Vector2.new(844,390),Vector2.new(720,320),Vector2.new(640,360)})do
+  local f=fixture('Touch',true,nil,nil,size);local ui=f.Handle.OverhaulUIController;local cap=f.Handle.Capture
+  local raw=P.New(7,1000);Rules.ApplyOwner(raw,'SkipTutorial',{},1000);local dto=Rules.View(raw,1000);dto.Generation=1;dto.PlotId='Plot01';dto.Revision=10
+  local exp='sub-entry:trip:touch-challenge';f.Remotes.AquariumOwnerState.OnClientEvent:Fire(dto);f.Remotes.SubState.OnClientEvent:Fire(state(1,'Capture',exp))
+  local fish={Id='touch-fish',SpeciesId='DARTFIN',State='CRUISE',CanCatchNow=true,Guard=0,GuardMax=0,Position=Vector3.new(185,-10,-57),Length=2}
+  local aim={SessionId=exp,ExpeditionId=exp,ServerTime=f.Now(),Phase='AIM',Creatures={fish},Target=fish,SelectedTarget=fish,CaptureEnabled=true,CanCatchNow=true,WindowActive=true,CaptureDeadline=f.Now()+9,WindowDuration=9,SonarReadyAt=f.Now()+10}
+  cap:Emit(aim)
+  local primary=ui.Buttons.Primary.Object;local cancel=ui.Buttons.Secondary.Object
+  local function touch(x,y)return {UserInputType=Enum.UserInputType.Touch,KeyCode={Name='Unknown'},Position=Vector3.new(x,y,0)}end
+  local old=touch(32,32);local another=touch(48,48)
+  primary.InputBegan:Fire(old)
+  local v=table.clone(aim);v.Phase='CHALLENGE';v.PhaseStartedAt=f.Now();v.PhaseEndsAt=f.Now()+8
+  v.Challenge={Id='touch-challenge-1',Target01=.56,BandCenter01=.5,BandWidth01=.38,Progress01=.03,TimeLeft01=1,Held=false,StartedAt=f.Now(),EndsAt=f.Now()+8,ServerTime=f.Now()}
+  cap:Emit(v);check(ui.Widgets.Challenge.Visible,'actual compact landscape skill lane visible')
+  local function holds(held)local n=0;for _,r in ipairs(cap.Requests)do if r.Action=='ChallengeHold'and r.Extra.Held==held then n+=1 end end;return n end
+  local baseline=#cap.Requests
+  primary.InputBegan:Fire(old);f.Input.InputEnded:Fire(another);check(#cap.Requests==baseline,'same pre-challenge pointer and unrelated touch do not start skill')
+  f.Input.InputEnded:Fire(old);primary.Activated:Fire();check(#cap.Requests==baseline,'release/Activated before new deliberate press cannot become skill action')
+  local live=touch(64,64);primary.InputBegan:Fire(live);check(holds(true)==1 and ui.ChallengeHold~=nil,'actual fresh touch hold begins accepted current skill')
+  primary.InputBegan:Fire(live);f.Input.InputEnded:Fire(another);check(holds(true)==1 and holds(false)==0,'duplicate begin and other finger release do not affect owned hold')
+  f.Tick(.18);check(holds(true)==2,'actual UI heartbeat while holding touch')
+  f.Input.InputEnded:Fire(live);primary.Activated:Fire();check(holds(false)==1 and holds(true)==2 and ui.ChallengeHold==nil,'actual matching touch release sends false exactly once, Activated suppressed')
+  f.Input.InputEnded:Fire(live);check(holds(false)==1,'duplicate release has no nonce or extra false')
+  local fresh=touch(72,72);primary.InputBegan:Fire(fresh);check(holds(true)==3,'new independent touch can hold again')
+  cancel.Activated:Fire()
+  check(holds(false)==2 and cap.Requests[#cap.Requests].Action=='Cancel'and ui.ChallengeHold==nil,'actual 44px Cancel releases then sends original cancel')
+  cap:Emit({SessionId=exp,ExpeditionId=exp,ServerTime=f.Now()+.05,Phase='MISSED',Creatures={},Reason='SkillFailed',CaptureEnabled=false})
+  f.Input.InputEnded:Fire(fresh);primary.Activated:Fire();check(holds(false)==2 and holds(true)==3 and not ui.Widgets.Challenge.Visible,'skill exits and stale touch cannot affect another phase')
   f.Script.Destroying:Fire()
  end
 end

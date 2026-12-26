@@ -4,6 +4,7 @@ local Rules=require("../src/subcapture/CaptureRules")
 local Encounter=require("../src/subcapture/CreatureEncounterService")
 local Capture=require("../src/subcapture/SubCaptureService")
 local Metrics=require("../src/aquarium/GameplayMetrics")
+local CompleteChallenge=require("./helpers/CompleteCaptureChallenge")
 local n=0;local function check(x,l)assert(x,l);n+=1 end
 for _,id in ipairs(Catalog.Order) do
 	local s=Catalog.Get(id)
@@ -47,7 +48,8 @@ local function fixture()
 	local function reconnect(uid)
 		svc:RemovePlayer(uid);actors[uid].Generation+=1;actors[uid].VehicleId=actors[uid].VehicleId.."r";actors[uid].Phase="Flight";seq[uid]=0
 	end
-	return {Svc=svc,Aq=aq,Vehicle=vehicle,Actors=actors,Owners=owners,E=e,Other=other,Enc=enc,Req=req,Advance=advance,Reconnect=reconnect,Now=function()return now end,Metrics=metrics,Aggregate=aggregate}
+	local function win(uid) return CompleteChallenge(function()return svc:Snapshot(uid)end,function(action,extra)return req(uid,action,extra)end,advance) end
+	return {Win=win,Svc=svc,Aq=aq,Vehicle=vehicle,Actors=actors,Owners=owners,E=e,Other=other,Enc=enc,Req=req,Advance=advance,Reconnect=reconnect,Now=function()return now end,Metrics=metrics,Aggregate=aggregate}
 end
 do
 	local f=fixture();check(f.Req(1,"Sonar"),"real sonar does not start timer");f.Advance(2)
@@ -91,7 +93,8 @@ do
 	f.Advance(8-Rules.Device("GUPPY-01").Deploy)
 	check(f.Req(1,"Grab"),"exact last valid closing timestamp")
 	f.Advance(Rules.Device("GUPPY-01").Deploy+.06)
-	check(f.E.Claim and f.Svc:Snapshot(1).Phase=="RETRIEVING","scheduled valid close at boundary retained on bounded server tick")
+	check(f.E.Claim and f.Svc:Snapshot(1).Phase=="CHALLENGE" and f.Svc:Snapshot(1).CaptureDeadline==nil,"valid scheduled contact gets independent skill deadline")
+	check(f.Win(1),"skill remains playable after original aim boundary")
 	f.Advance(.7)
 	check(f.Owners[1].PodCount==1 and f.E.State=="CAPTURED","sealed award may complete after window")
 end
@@ -101,12 +104,12 @@ do
 	f.Advance(1.6);check(f.Req(2,"Grab"),"other actual closure")
 	f.Advance(.5)
 	check(f.Svc:Snapshot(1).Reason=="CaptureWindowExpired" and f.E.Claim and f.E.ClaimOwner==2,"one owner expiry never invalidates another's claim")
-	f.Advance(.8);check(f.Owners[1].PodCount==0 and f.Owners[2].PodCount==1,"one actual durable owner unaffected")
+	check(f.Win(2),"independent other owner must win actual skill");f.Advance(.8);check(f.Owners[1].PodCount==0 and f.Owners[2].PodCount==1,"one actual durable owner unaffected")
 end
 do
 	local f=fixture();f.Aq.Fail=true
 	check(f.Req(1,"Enter",{TargetId=f.E.Id}) and f.Req(1,"Grab"),"pending secure fixture")
-	f.Advance(.5);f.Advance(.7)
+	f.Advance(.5);check(f.Win(1),"actual skill before pending");f.Advance(.7)
 	check(f.E.Claim and f.Svc:Snapshot(1).Saving,"pending save holds claim")
 	f.Actors[1].Phase="Crash";f.Advance(8)
 	check(f.E.Claim and not f.E.TimeoutFleeUntil and f.Owners[1].PodCount==0,"crash/expiry cannot erase or reassign pending durable claim")

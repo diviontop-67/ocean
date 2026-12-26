@@ -5,6 +5,7 @@
 local Rules=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("ArcadeControlRules")) else require("./ArcadeControlRules")
 local Capture=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("CaptureRules")) else require("./CaptureRules")
 local Boss=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("MiremawRules")) else require("./MiremawRules")
+local Vfx=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("CreatureVfxTiming")) else require("./CreatureVfxTiming")
 local Control={}
 Control.__index=Control
 local function slotValid(slot) return slot==1 or slot==2 end
@@ -49,11 +50,18 @@ function Control:_target(uid,a,targetId,d)
 	if not self.O.ClearPath(a.Pose.Position,p,e,a) then return nil,"Obstructed" end
 	return e,nil,p
 end
-function Control:_effect(entry,slot,d,a,targetId,point,phase,outcome,duration)
+function Control:_effect(entry,slot,d,a,targetId,point,phase,outcome,duration,bubble)
 	local now=self.O.Now()
 	entry.NextId+=1
 	local effect={Id=entry.Session.."/control/"..entry.NextId,Slot=slot,Kind=d.Kind,Phase=phase,
 		OwnerUserId=a.OwnerUserId,VehicleId=a.VehicleId,WaterType=a.WaterType,TargetId=targetId,Position=point,Origin=a.Pose.Position,StartsAt=now,EndsAt=now+duration,Outcome=outcome}
+	-- Cosmetic only: exactly one existing accepted cue gets its existing
+	-- pulse's share of the fixed 3–7 beads. Never feed back into Guard,
+	-- timing, progression, target, range, or accepted request count.
+	if d.Kind=="Bubble"and type(bubble)=="table"then
+		local count=Vfx.BubbleBeadsForPulse(bubble.Total,bubble.Index)
+		if count then effect.BubbleBurstTotal=bubble.Total;effect.BubblePulseIndex=bubble.Index;effect.BubblePulseCount=count end
+	end
 	table.insert(entry.Effects,effect)
 	while #entry.Effects>8 do table.remove(entry.Effects,1) end
 	return effect
@@ -123,11 +131,11 @@ function Control:FlushUser(uid)
 	local list=self.UseBatches[uid];if not list or #list==0 then return true end
 	list[1].NextAt=self.O.Now();self:_flush(uid,list[1]);return false
 end
-function Control:_apply(uid,a,entry,slot,gear,targetId,countUse)
+function Control:_apply(uid,a,entry,slot,gear,targetId,countUse,bubble)
 	local d=Rules.Get(gear.WeaponId)
 	local e,reason,p=self:_target(uid,a,targetId,d)
 	if not e then
-		self:_effect(entry,slot,d,a,targetId,a.Pose.Position,"Miss",reason,.28)
+		self:_effect(entry,slot,d,a,targetId,a.Pose.Position,"Miss",reason,.28,bubble)
 		return false,reason
 	end
 	local values=Rules.Effect(gear)
@@ -135,7 +143,7 @@ function Control:_apply(uid,a,entry,slot,gear,targetId,countUse)
 	if self.O.Encounter.ApplyControlForActor then
 		ok,outcome=self.O.Encounter:ApplyControlForActor(uid,e.Id,values.Guard,values.Stagger,d.Kind,values.Slow)
 	else return false,"ControlUnavailable" end
-	local fx=self:_effect(entry,slot,d,a,targetId,p,ok and "Impact" or "Miss",outcome,d.Kind=="PaddedTether" and 1.15 or .36)
+	local fx=self:_effect(entry,slot,d,a,targetId,p,ok and "Impact" or "Miss",outcome,d.Kind=="PaddedTether" and 1.15 or .36,bubble)
 	if ok and countUse~=false then
 		self:_recordUse(uid,a,gear,fx)
 		if self.O.OnUse then pcall(self.O.OnUse,uid,gear.ItemId,fx.Id,{SessionId=entry.Session,TargetId=e.Id,WeaponId=gear.WeaponId,Slot=slot,Outcome=outcome}) end
@@ -164,10 +172,18 @@ function Control:Handle(uid,a,session,generation,slot,targetId,intent)
 	if e.State=="STUNNED" or e.State=="RESTRAINED" then return false,"AlreadyExposed" end
 	local values=Rules.Effect(gear)
 	if d.Kind=="Bubble" then
-		s.BurstRemaining=(s.BurstRemaining or d.Burst)-1
-		if s.BurstRemaining<=0 then s.BurstRemaining=d.Burst;s.ReadyAt=now+values.Cooldown else s.ReadyAt=now+d.Interval end
+		local remaining=s.BurstRemaining or d.Burst
+		local index=d.Burst-remaining+1
+		if index==1 or s.BurstVisualTotal==nil then
+			-- Actual server-owned velocity, not drive input or client metadata.
+			local speed=if Capture.FiniteVector(a.Velocity)then a.Velocity.Magnitude else 0
+			s.BurstVisualTotal=Vfx.BubbleBurstTotal(speed)
+		end
+		local bubble={Total=s.BurstVisualTotal,Index=index}
+		s.BurstRemaining=remaining-1
+		if s.BurstRemaining<=0 then s.BurstRemaining=d.Burst;s.ReadyAt=now+values.Cooldown;s.BurstVisualTotal=nil else s.ReadyAt=now+d.Interval end
 		s.Phase="Cooling"
-		self:_apply(uid,a,entry,slot,gear,e.Id)
+		self:_apply(uid,a,entry,slot,gear,e.Id,nil,bubble)
 		return true
 	elseif d.Kind=="Arc" then
 		if s.Heat>.68 then return false,"TooHot" end

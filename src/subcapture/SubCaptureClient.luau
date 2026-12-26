@@ -191,6 +191,7 @@ function Client.new(opts)
 	local self=setmetatable({},Client)
 	self.O=opts;self.Links={};self.Visuals={};self.PodVisuals={};self.RemoteRoots={};self.SonarBlips={};self.Sequence=0;self.Selected=nil;self.State={Phase="IDLE",ServerTime=0}
 	self.LocalAim=nil;self.LastAimSend=0;self.LastAim=nil
+	self.SelectionSerial=0;self.ExplicitSelection=nil
 	self.LastClaimMarker=nil;self.PendingCaptureCue=nil;self.ReceiptCue=nil;self.SeenCaptureReceipts={}
 	self.Folder=Instance.new("Folder");self.Folder.Name="TT_V12_CreaturePresentation";self.Folder.Parent=opts.Parent or Workspace
 	self.Volume=makePart(self.Folder,"ExactCaptureVolume",Vector3.one,CFrame.new(),Color3.fromRGB(70,218,206),Enum.PartType.Ball)
@@ -227,7 +228,7 @@ function Client:_matches(s,a)
 end
 function Client:_clearSession()
 	self.State={Phase="IDLE",ServerTime=0,CaptureEnabled=false}
-	self.Sequence=0;self.Selected=nil;self.LocalAim=nil;self.LastAim=nil;self.LastAimSend=0;self.LastError=nil
+	self.Sequence=0;self.Selected=nil;self.ExplicitSelection=nil;self.LocalAim=nil;self.LastAim=nil;self.LastAimSend=0;self.LastError=nil
 	self.LastBossMode=nil;self.LastAckSequence=0;self.LastSonarAt=nil
 	self.LastClaimMarker=nil;self.PendingCaptureCue=nil;self.ReceiptCue=nil;self.SeenCaptureReceipts={}
 	if self.EncounterVfx then self.EncounterVfx:Clear() end
@@ -265,7 +266,10 @@ function Client:_accept(s)
 	self.State=s;self.Sequence=math.max(self.Sequence,s.Sequence)
 	if s.Phase~="AIM" or self.LastBossMode~=s.BossMode then self.LocalAim=s.LocalAim;self.LastAim=nil elseif not self.LocalAim then self.LocalAim=s.LocalAim end
 	self.LastBossMode=s.BossMode
-	if s.Target then self.Selected=s.Target.Id end
+	if s.Target then
+		if self.ExplicitSelection and self.ExplicitSelection.Id~=s.Target.Id then self.ExplicitSelection=nil end
+		self.Selected=s.Target.Id
+	end
 	local observed={}
 	for _,e in ipairs(s.Creatures or {}) do
 		if type(e.Id)=="string" and Catalog.Get(e.SpeciesId) and Capture.FiniteVector(e.Position) and e.State~="CAPTURED" then
@@ -280,6 +284,10 @@ function Client:_accept(s)
 	end
 	for id,x in pairs(self.Visuals) do if not observed[id] then destroyVisual(x);self.Visuals[id]=nil end end
 	if self.Selected and not observed[self.Selected] and not s.Target then self.Selected=nil end
+	if self.ExplicitSelection then
+		local selected=self.Visuals[self.ExplicitSelection.Id]
+		if self.Selected~=self.ExplicitSelection.Id or not selected or selected.Snapshot.Claimed==true then self.ExplicitSelection=nil end
+	end
 	self.LastError=nil;self:_syncPods();self:_syncSonar(s)
 	-- A visible pod celebration is strictly downstream of a confirmed durable
 	-- receipt and the exact chamber used by an actual local retrieval. No
@@ -293,7 +301,7 @@ function Client:_accept(s)
 			if m and m.SessionId==s.SessionId and m.SpeciesId==result.SpeciesId then self.PendingCaptureCue={Result=result,Marker=m,Expires=s.ServerTime+.65}end
 			self.LastClaimMarker=nil
 		end
-	elseif s.Phase=="IDLE" or s.Phase=="MISSED" then self.LastClaimMarker=nil end
+	elseif s.Phase=="IDLE" or s.Phase=="MISSED" or s.Phase=="CHALLENGE" then self.LastClaimMarker=nil end
 	self:_publish();return true
 end
 function Client:_syncSonar(s)
@@ -386,19 +394,22 @@ function Client:_syncPods()
  end
 	for key,x in pairs(self.PodVisuals) do if not seen[key] then Motion.Reset(x.Rig);x.Model:Destroy();self.PodVisuals[key]=nil end end
 end
+local function canEnterTarget(view,target,actor)
+ if view.Phase~="IDLE"or not target or target.Claimed or (target.CaptureCooldownUntil or 0)>(view.ServerTime or 0)
+  or not ((target.SpeciesId=="MIREMAW"and (view.LargePodCount or 0)<(view.LargePodCapacity or 0))
+   or (target.SpeciesId~="MIREMAW"and (view.PodCount or 0)<(view.PodCapacity or 0)))then return false,nil end
+ local mode=target.SpeciesId=="MIREMAW"and "Tether"or nil
+ local d=actor and Capture.Device(actor.FrameId,mode)
+ local point=target.AnchorPoint or target.Position
+ if not d or not actor.Pose or not Capture.FiniteVector(point)then return false,nil end
+ local limit=d.Reach+d.Radius.Magnitude+4
+ return (point-actor.Pose.Position).Magnitude<=limit,limit
+end
 function Client:GetView()
 	local view=table.clone(self.State)
 	local x=self.Selected and self.Visuals[self.Selected]
 	view.SelectedTarget=x and x.Snapshot or nil
-	view.CanEnter=false
-	if view.Phase=="IDLE" and view.SelectedTarget and not view.SelectedTarget.Claimed and (view.SelectedTarget.CaptureCooldownUntil or 0)<=self.State.ServerTime and ((view.SelectedTarget.SpeciesId=="MIREMAW" and (view.LargePodCount or 0)<(view.LargePodCapacity or 0)) or (view.SelectedTarget.SpeciesId~="MIREMAW" and (view.PodCount or 0)<(view.PodCapacity or 0))) then
-		local state=self.O.VehicleState and self.O.VehicleState()
-		local mode=view.SelectedTarget.SpeciesId=="MIREMAW" and "Tether" or nil
-		local d=state and Capture.Device(state.FrameId,mode) or nil
-		if d and state.Pose then
-			view.CanEnter=((view.SelectedTarget.AnchorPoint or view.SelectedTarget.Position)-state.Pose.Position).Magnitude<=d.Reach+d.Radius.Magnitude+4
-		end
-	end
+	view.CanEnter=canEnterTarget(view,view.SelectedTarget,self.O.VehicleState and self.O.VehicleState())
 	if view.Control and view.Control.Slots then
 		view.Control=table.clone(view.Control);view.Control.Slots={}
 		local target=view.Target or view.SelectedTarget
@@ -422,11 +433,21 @@ function Client:GetView()
 	return view
 end
 function Client:_publish() if self.O.OnState then self.O.OnState(self:GetView()) end end
-function Client:SelectTarget(id)
-	if not self:_matches(self.State) or self.State.Phase~="IDLE" then return false end
+function Client:SelectTarget(id,explicit)
+	local actor=self:_activeActor()
+	if not self:_matches(self.State,actor) or self.State.Phase~="IDLE" then return false end
 	local x=self.Visuals[id]
 	if not x or x.Snapshot.Claimed then return false end
-	self.Selected=id;self:_publish();return true
+	self.Selected=id;self.ExplicitSelection=nil
+	-- Only the explicit successful screen/controller pick can stamp this
+	-- provenance. An automatically replicated Target must never soft-focus.
+	if explicit==true and actor and type(actor.VehicleId)=="string"and #actor.VehicleId>0
+		and type(actor.Generation)=="number"and actor.Generation>=1 and actor.Generation%1==0 then
+		self.SelectionSerial=(self.SelectionSerial or 0)+1
+		self.ExplicitSelection={Id=id,Serial=self.SelectionSerial,VehicleId=actor.VehicleId,Generation=actor.Generation,
+			ExpeditionId=actor.ExpeditionId,WorldSessionId=actor.WorldSessionId,FrameId=actor.FrameId}
+	end
+	self:_publish();return true
 end
 function Client:SelectAtScreenPoint(screen,coordinateSpace)
 	if typeof(screen)~="Vector2" or not self:_matches(self.State) or self.State.Phase~="IDLE" then return false end
@@ -459,12 +480,24 @@ function Client:SelectAtScreenPoint(screen,coordinateSpace)
 			end
 		end
 	end
-	return best and self:SelectTarget(best) or false
+	return best and self:SelectTarget(best,true) or false
 end
 function Client:Send(action,extra)
 	if not self:_matches(self.State) then return false end
 	local p={Action=action,SessionId=self.State.SessionId}
-	for k,v in pairs(extra or {}) do if k=="TargetId" or k=="Aim" or k=="Intent" or k=="Slot" then p[k]=v end end
+	if self.State.Phase=="CHALLENGE"then
+		if action=="ChallengeHold"then
+			local c=self.State.Challenge
+			if type(c)~="table"or type(extra)~="table"or type(c.Id)~="string"or #c.Id<1 or #c.Id>128
+				or extra.ChallengeId~=c.Id or type(extra.Held)~="boolean"then return false end
+			for k in pairs(extra)do if k~="ChallengeId"and k~="Held"then return false end end
+			p.ChallengeId=c.Id;p.Held=extra.Held
+		elseif action~="Cancel"then return false
+		else if type(extra)=="table"and next(extra)~=nil then return false end end
+	elseif action=="ChallengeHold"then return false
+	else
+		for k,v in pairs(extra or {}) do if k=="TargetId" or k=="Aim" or k=="Intent" or k=="Slot" then p[k]=v end end
+	end
 	if action=="Enter" then
 		if not self.Selected or not self:GetView().CanEnter then return false end
 		p.TargetId=self.Selected
@@ -508,6 +541,60 @@ local function clearVisualLine(a,b)
  local params=RaycastParams.new();params.FilterType=Enum.RaycastFilterType.Include;params.FilterDescendantsInstances=include;params.IgnoreWater=true;params.RespectCanCollide=true
  local hit=Workspace:Raycast(a,d,params);return not hit or hit.Distance>=d.Magnitude-.12
 end
+-- Explicitly selected, presently visible, same-trip focus candidate only.
+-- The camera can disable this provider without spending a single raycast.
+-- This does not pick a target, aim, move, steer, grant or send input.
+function Client:GetVisibleFocus(allowed)
+ local token=self.ExplicitSelection
+ local function retire()self.ExplicitSelection=nil;return nil end
+ if not token then return nil end
+ if allowed==false then return retire()end
+ local actor=self:_activeActor();local s=self.State
+ if not self:_matches(s,actor)or s.Phase~="IDLE"or actor.Phase~="Flight"
+  or self.Selected~=token.Id or actor.VehicleId~=token.VehicleId or actor.Generation~=token.Generation
+  or actor.ExpeditionId~=token.ExpeditionId or actor.WorldSessionId~=token.WorldSessionId or actor.FrameId~=token.FrameId then return retire()end
+ local x=self.Visuals[token.Id];local e=x and x.Snapshot
+ if not x or not e or e.Id~=token.Id or e.Claimed or e.State=="CAPTURED"or e.State=="QUARANTINED"
+  or not x.Model or x.Model.Parent~=self.Folder or (not x.Template and not self.O.AllowFallback) then return retire()end
+ local now=Workspace:GetServerTimeNow()
+ if type(x.LastSeen)~="number"or x.LastSeen~=x.LastSeen or type(s.ServerTime)~="number"or s.ServerTime~=s.ServerTime
+  or type(now)~="number"or now~=now or math.abs(now)>1e12
+  or now-x.LastSeen>.45 or now-x.LastSeen<-.20 or now-s.ServerTime>.45 or now-s.ServerTime<-.20 then return retire()end
+ local eligible,limit=canEnterTarget(s,e,actor)
+ if not eligible or not limit then return retire()end
+ local cam=Workspace.CurrentCamera;local root=self.O.GetVehicleRoot and self.O.GetVehicleRoot()
+ if not cam or not root or not root.Parent or not root:IsA("BasePart")or root.Name~="SubRoot"
+  or root.Parent:GetAttribute("TT_V12VehicleId")~=actor.VehicleId
+  or root.Parent:GetAttribute("TT_V12OwnerUserId")~=actor.OwnerUserId then return retire()end
+ local realVisible=false
+ for _,p in ipairs(x.Parts or {})do
+  if p.Parent and p.Transparency<.98 and p.LocalTransparencyModifier<.98 then realVisible=true;break end
+ end
+ if not realVisible then return retire()end
+ local ok,pivot=pcall(function()return x.Model:GetPivot()end)
+ local pos=ok and typeof(pivot)=="CFrame"and pivot.Position or nil
+ if not Capture.FiniteVector(pos)or (pos-actor.Pose.Position).Magnitude>limit then return retire()end
+ local p,onScreen=cam:WorldToViewportPoint(pos)
+ if not onScreen or not Capture.FiniteVector(p)or p.Z<=0 then return retire()end
+ -- Both actual view and vehicle must have a clear line to the actual
+ -- displayed fish; no focus on hidden, through-cover or stale positions.
+ if not clearVisualLine(cam.CFrame.Position,pos)or not clearVisualLine(root.CFrame.Position,pos)then return retire()end
+ return {Id=token.Id,SelectionSerial=token.Serial,WorldSessionId=token.WorldSessionId,ExpeditionId=token.ExpeditionId,
+  VehicleId=token.VehicleId,Generation=token.Generation,FrameId=token.FrameId,Position=pos,ServerTime=x.LastSeen,
+  RangeLimit=limit,Eligible=true,Visible=true}
+end
+local function claimRootMatches(root,window,actor,localOwnerId)
+ if not root or not root.Parent or not root:IsA("BasePart")or root.Name~="SubRoot"then return false end
+ local model=root.Parent
+ if model:FindFirstChild("SubRoot")~=root or model:GetAttribute("TT_V12OwnerUserId")~=window.Owner
+  or model:GetAttribute("TT_V12VehicleId")~=window.VehicleId or model:GetAttribute("TT_V12FrameId")~=window.FrameId then return false end
+ local expedition=model:GetAttribute("TT_V12VisualExpeditionId")
+ if window.Owner==localOwnerId then
+  return actor~=nil and actor.Phase=="Capture"and actor.OwnerUserId==window.Owner and actor.VehicleId==window.VehicleId
+   and actor.ExpeditionId==window.SessionId and actor.FrameId==window.FrameId and (expedition==nil or expedition==window.SessionId)
+ end
+ return model:GetAttribute("TT_V12Phase")=="Capture"and expedition==window.SessionId
+end
 function Client:_draw()
 	-- Defensive same-frame cleanup if the physical carrier disappears
 	-- before the next replicated vehicle event.
@@ -519,44 +606,69 @@ function Client:_draw()
 	local reactionRows={};local owner=ownerKey();local cam=Workspace.CurrentCamera
 	local eye=cam and cam.CFrame.Position or nil
 	local freshEncounter=type(self.State.ServerTime)=="number" and now-self.State.ServerTime<=.55 and now-self.State.ServerTime>=-.20
+	local actor=self.O.VehicleState and self.O.VehicleState()
+	local bossContainmentCue=nil
 	for id,x in pairs(self.Visuals) do
 		local e=x.Snapshot;local sp=Catalog.Get(e.SpeciesId)
 		local p=e.Position+(e.Velocity or Vector3.zero)*lag
 		local h=e.Heading or Vector3.new(0,0,-1)
 		if h.Magnitude<.001 then h=Vector3.new(0,0,-1) end
 		local displayed=p
-		local hidden=false
-		if e.Claimed and type(e.ClaimAt)=="number" and type(e.ClaimEndsAt)=="number" then
-			local fraction=math.clamp((now-e.ClaimAt)/math.max(.05,e.ClaimEndsAt-e.ClaimAt),0,1)
-			local owner=ownerKey()
-   local dest=nil
-   local root=if e.ClaimOwner==owner and self.O.GetVehicleRoot then self.O.GetVehicleRoot() else self.RemoteRoots[e.ClaimOwner]
-   if root then
-    -- A school token converges on one free authorized artist chamber.
-    -- No fake destination if the installed optional marker is absent.
-     local prior=x.ClaimMarker
-    if e.ClaimOwner==owner and self.LastClaimMarker and self.LastClaimMarker.ClaimAt==e.ClaimAt then prior=self.LastClaimMarker end
-    local marker,pose=EncounterVisualRules.PinClaimMarker(prior,root,e.ClaimAt,e.ClaimOwner,e.SpeciesId,self.State.SessionId,Pods.MarkerPose,Pods.NextEmpty)
-    x.ClaimMarker=marker
-    if marker and e.ClaimOwner==owner then self.LastClaimMarker=marker end
-    if typeof(pose)=="CFrame" then dest=pose.Position end
-   end
-			if dest then
-				displayed=p:Lerp(dest,fraction*(2-fraction))+Vector3.new(0,math.sin(fraction*math.pi)*.40,0)
-				if (dest-displayed).Magnitude>.04 then h=(dest-displayed).Unit end
+		local alpha=0;local acceptedTransfer=false
+		local window=if freshEncounter then EncounterVisualRules.TransferWindow(e,now)else nil
+		if window then
+			acceptedTransfer=true
+			local root=if window.Owner==owner and self.O.GetVehicleRoot then self.O.GetVehicleRoot() else self.RemoteRoots[window.Owner]
+			local validRoot=claimRootMatches(root,window,actor,owner)
+			local markers=nil
+			if validRoot then
+				-- Optional actual native moving contact. No inferred net,
+				-- end effector, or geometry from a missing artist marker.
+				if type(self.O.GetCaptureMarkers)=="function"then
+					local ok,m=pcall(self.O.GetCaptureMarkers,root,window.VehicleId,window.Owner)
+					if ok and type(m)=="table"then markers=m end
+				end
+				-- Only the real winning retrieval pins a future durable
+				-- pod receipt cue. Its socket is not a visible travel path.
+				local prior=x.ClaimMarker
+				if window.Owner==owner and self.LastClaimMarker and self.LastClaimMarker.ClaimAt==window.ClaimAt
+					and self.LastClaimMarker.SessionId==window.SessionId and self.LastClaimMarker.VehicleId==window.VehicleId then prior=self.LastClaimMarker end
+				local marker=EncounterVisualRules.PinClaimMarker(prior,root,window.ClaimAt,window.Owner,e.SpeciesId,window.SessionId,Pods.MarkerPose,Pods.NextEmpty,window.VehicleId)
+				x.ClaimMarker=marker
+				if marker and window.Owner==owner then self.LastClaimMarker=marker end
 			end
-			-- Provisional transfer never displays an acknowledged durable pod.
-			hidden=fraction>.94
+			local pose=EncounterVisualRules.TransferPose(e,window,markers,reduced)
+			if pose then
+				displayed=pose.Position;h=pose.Heading;alpha=pose.Alpha
+				x.LastTransfer={ClaimAt=window.ClaimAt,Owner=window.Owner,VehicleId=window.VehicleId,SessionId=window.SessionId,
+					Position=displayed,Heading=h,Alpha=alpha}
+			end
+			if window.Owner==owner and e.SpeciesId=="MIREMAW"and validRoot and Capture.FiniteVector(e.AnchorPoint)then
+				bossContainmentCue={Position=e.AnchorPoint,Progress=window.Fraction}
+			end
+		elseif not freshEncounter and e.Claimed==true and e.ClaimStage=="Retrieving" then
+			-- Never advance a stale transfer on the client clock, and never
+			-- repin it to an old/replaced carrier. Hold only its last exact
+			-- accepted cosmetic state until authoritative visibility returns.
+			local last=x.LastTransfer
+			if last and last.ClaimAt==e.ClaimAt and last.Owner==e.ClaimOwner and last.VehicleId==e.ClaimVehicleId and last.SessionId==e.ClaimExpeditionId then
+				displayed=last.Position;h=last.Heading;alpha=last.Alpha;acceptedTransfer=true
+			end
+		else
+			-- Exclusive pre-skill stabilization and errors/releases are
+			-- deliberately still-visible real fish, not provisional captures.
+			x.LastTransfer=nil;x.ClaimMarker=nil
 		end
+		local hidden=alpha>=.99
 		local basis=CFrame.lookAt(displayed,displayed+h)*CFrame.Angles(0,math.pi*.5,0)
-		x.Model:PivotTo(basis)
-		for _,part in ipairs(x.Parts) do part.LocalTransparencyModifier=hidden and 1 or 0 end
+		x.Model:PivotTo(basis);x.DisplayedPosition=displayed
+		for _,part in ipairs(x.Parts) do part.LocalTransparencyModifier=alpha end
 		local reacted=type(e.ReactionUntil)=="number" and now<e.ReactionUntil
 		x.Highlight.Enabled=not hidden and (self.Selected==id or e.EventCue=="GlowMarkings" or e.State=="TELL" or e.State=="STUNNED" or reacted)
 		x.Highlight.OutlineColor=e.State=="TELL" and Color3.fromRGB(255,165,67) or e.State=="STUNNED" and Color3.fromRGB(99,237,213) or self.Selected==id and Color3.fromRGB(255,222,104) or Color3.fromRGB(124,247,210)
 		x.Highlight.FillTransparency=.94
 		local ratio=(e.Velocity and e.Velocity.Magnitude or 0)/math.max(.1,sp.Speed)
-		Motion.Apply(x.Rig,e.SpeciesId,now,x.MotionPhase,e.Claimed and "CAPTURE" or (e.FleeUntil or 0)>now and "ESCAPE" or e.State,ratio,reduced,reacted,x.LOD==0 and 30 or x.LOD==1 and 18 or 12)
+		Motion.Apply(x.Rig,e.SpeciesId,now,x.MotionPhase,acceptedTransfer and "CAPTURE" or (e.FleeUntil or 0)>now and "ESCAPE" or e.State,ratio,reduced,reacted,x.LOD==0 and 30 or x.LOD==1 and 18 or 12)
 		if freshEncounter and not hidden then
 			local row=EncounterVisualRules.Describe(e,now,owner,eye,displayed)
 			if row then
@@ -647,10 +759,15 @@ function Client:_draw()
 	self.ControlVfx:Update(effects,now,reduced)
 	local target=self.State.Target
 	local plate=target and target.AnchorPoint
-	if plate and (target.State=="RECOVERY" or target.State=="STUNNED" or self.State.Phase=="TETHER") then
+	if bossContainmentCue and bossContainmentCue.Progress<.93 and self.State.Phase=="RETRIEVING"then
+		-- Local accepted final containment cue at the true plate; no new
+		-- collision volume or success flash. Reuse the existing ring set.
+		local q=bossContainmentCue.Progress
+		drawArc(self.SnapRing,bossContainmentCue.Position,Vector3.xAxis,Vector3.zAxis,1.7+1.4*q,math.pi,.08,Color3.fromRGB(100,210,231),.56*(1-q))
+	end
+	if plate and target.Claimed~=true and (target.State=="RECOVERY" or target.State=="STUNNED" or self.State.Phase=="TETHER") then
 		self.Anchor.Size=Vector3.one*1.3;self.Anchor.CFrame=CFrame.new(plate);self.Anchor.Transparency=.25
 	else self.Anchor.Transparency=1 end
-	local actor=self.O.VehicleState and self.O.VehicleState()
 	if self.State.Phase=="TETHER" and plate and actor and actor.Pose then
 		local root=self.O.GetVehicleRoot and self.O.GetVehicleRoot()
 		local anchor=directMarker(root,"TetherVisualAnchor")

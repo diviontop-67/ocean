@@ -7,13 +7,13 @@ local C={};C.__index=C
 local function inputMode()local ok,pref=pcall(function()return UIS.PreferredInput end);if ok and pref then local name=tostring(pref);if name:find('Touch') then return 'Touch' elseif name:find('Gamepad') then return 'Gamepad' elseif name:find('Keyboard') then return 'Keyboard' end end;local input=UIS:GetLastInputType();if input==Enum.UserInputType.Touch then return 'Touch' elseif tostring(input):find('Gamepad') then return 'Gamepad' elseif UIS.TouchEnabled and not UIS.KeyboardEnabled and not UIS.GamepadEnabled then return 'Touch' end;return 'Keyboard'end
 local function finite(v)return type(v)=='number' and v==v and math.abs(v)<=1e12 end
 local function pretty(s)return type(s)=='string' and (s:gsub('(%l)(%u)','%1 %2'):gsub('_',' ')) or '—'end
-local reasons={MoneyBenefitUnavailable='Coin bonus verification is unavailable',MerchantUnavailable="Merchant is not ready yet",RateLimited="Please try again",CrashSettlementPending="Waiting for the cargo record",CrashRecoveryRequired="Resolve your cargo first",NoCrashRecovery="Waiting for the recovery record",StaleCrashRecovery="Refreshing your cargo decision",SequenceMismatch="Refreshing your collection",StaleSequence="Refreshing your collection",CaptureWindowExpired="The fish got away",CargoWeightFull="Cargo weight full · Return home",CargoOverLimit="Unload your cargo",CaptureCooldown="Choose another fish",FishFled="Choose another fish",WindowClosing="Time is nearly up",MissedVolume="Line up the capture volume",InterruptedByAttack="Move clear of the attack",ReadAttackOrExpose="Dodge, then capture during recovery",OutsideReach="Approach the target",Obstructed="Move around the obstacle",EnergyOverCapacity="That loadout exceeds Energy capacity",GearProficiencyRequired="Earn more gear mastery",GearAlreadyEquipped="Remove the item from its other slot first",DepthRatingExceeded="Depth rating reached",SavePending='Saving your progress…',ProfileBusy='Previous request still settling',OwnerInteractionRequired='Move to the correct station in your aquarium',DockRequired='Return to your dock',PodsFull='Pods full · Return home',ContainmentFull='Containment full',CertificationRequired='Different water certification required',NotInRange='Move nearer to the creature',TargetLocked='Select a visible creature',Guarded='Lower the creature’s guard first',NotStunned='Wait for the exposed window',Miss='Line up your capture and try again',UnloadFirst='Dock and unload your pods',InsufficientCoins='Not enough Coins',ConfirmRareSale='Confirm the specimen sale',PreviewOnly='This room opens in a later expansion',TankOccupied='That tank is occupied',TankLocked='Unlock this tank’s room',IncompatibleWater='This specimen needs different water',ProfileUnavailable='Collection currently unavailable',StalePlot='Your plot changed. Reopen the panel.'}
+local reasons={MoneyBenefitUnavailable='Coin bonus verification is unavailable',MerchantUnavailable="Merchant is not ready yet",RateLimited="Please try again",CrashSettlementPending="Waiting for the cargo record",CrashRecoveryRequired="Resolve your cargo first",NoCrashRecovery="Waiting for the recovery record",StaleCrashRecovery="Refreshing your cargo decision",SequenceMismatch="Refreshing your collection",StaleSequence="Refreshing your collection",CaptureWindowExpired="The fish got away",SkillFailed='The fish got away',TimeExpired='The fish got away',CargoWeightFull="Cargo weight full · Return home",CargoOverLimit="Unload your cargo",CaptureCooldown="Choose another fish",FishFled="Choose another fish",WindowClosing="Time is nearly up",MissedVolume="Line up the capture volume",InterruptedByAttack="Move clear of the attack",ReadAttackOrExpose="Dodge, then capture during recovery",OutsideReach="Approach the target",Obstructed="Move around the obstacle",EnergyOverCapacity="That loadout exceeds Energy capacity",GearProficiencyRequired="Earn more gear mastery",GearAlreadyEquipped="Remove the item from its other slot first",DepthRatingExceeded="Depth rating reached",SavePending='Saving your progress…',ProfileBusy='Previous request still settling',OwnerInteractionRequired='Move to the correct station in your aquarium',DockRequired='Return to your dock',PodsFull='Pods full · Return home',ContainmentFull='Containment full',CertificationRequired='Different water certification required',NotInRange='Move nearer to the creature',TargetLocked='Select a visible creature',Guarded='Lower the creature’s guard first',NotStunned='Wait for the exposed window',Miss='Line up your capture and try again',UnloadFirst='Dock and unload your pods',InsufficientCoins='Not enough Coins',ConfirmRareSale='Confirm the specimen sale',PreviewOnly='This room opens in a later expansion',TankOccupied='That tank is occupied',TankLocked='Unlock this tank’s room',IncompatibleWater='This specimen needs different water',ProfileUnavailable='Collection currently unavailable',StalePlot='Your plot changed. Reopen the panel.'}
 local function reason(x)return reasons[x] or pretty(x)end
 local function show(o,v)if o then o.Visible=v==true end end
 local function rectText(parent,text,size,x,y,w,h,opts)local l=T.label(parent,text,size,opts);l.Position=UDim2.fromOffset(x,y);l.Size=UDim2.new(1,-x-w,0,h);return l end
 function C.new(o)
  assert(type(o)=='table' and type(o.Actions)=='table' and type(o.Catalog)=='table','V12 UI requires injected actions and shared AquariumCatalog')
- local self=setmetatable({},C);self.Player=o.Player or Players.LocalPlayer;self.World=o.World or workspace;self.WorldConfig=o.WorldConfig;local bounds=self.WorldConfig and MapRules.Bounds(self.WorldConfig);self.MapAspect=bounds and bounds.W/bounds.H or nil;self.UserId=if type(o.OwnerUserId)=="number" then o.OwnerUserId else self.Player.UserId;self.Actions=o.Actions;self.Catalog=o.Catalog;self.Frames=o.Frames or {};self.Abilities=o.Abilities or {};self.Settings=o.Settings or {};self.Model=U.new(self.UserId);self.Model.Catalog=self.Catalog;self.Widgets={};self.Buttons={};self.Connections={};self.Held={};self.Joysticks={};self.TetherHolds={};self.LastReelAt=0;self.ControlHolds={};self.LastControlAt=0;self.SeenResults={};self.Input=inputMode();self.Live=false;return self
+ local self=setmetatable({},C);self.Player=o.Player or Players.LocalPlayer;self.World=o.World or workspace;self.WorldConfig=o.WorldConfig;local bounds=self.WorldConfig and MapRules.Bounds(self.WorldConfig);self.MapAspect=bounds and bounds.W/bounds.H or nil;self.UserId=if type(o.OwnerUserId)=="number" then o.OwnerUserId else self.Player.UserId;self.Actions=o.Actions;self.Catalog=o.Catalog;self.Frames=o.Frames or {};self.Abilities=o.Abilities or {};self.Settings=o.Settings or {};self.Model=U.new(self.UserId);self.Model.Catalog=self.Catalog;self.Widgets={};self.Buttons={};self.Connections={};self.Held={};self.Joysticks={};self.TetherHolds={};self.LastReelAt=0;self.ControlHolds={};self.LastControlAt=0;self.ChallengePointer=setmetatable({},{__mode='k'});self.PrimaryPointerHeld=setmetatable({},{__mode='k'});self.SeenResults={};self.Input=inputMode();self.Live=false;return self
 end
 function C:now()return self.World:GetServerTimeNow()end
 function C:_connect(sig,fn)local c=sig:Connect(fn);table.insert(self.Connections,c);return c end
@@ -32,7 +32,7 @@ function C:uiCue(key)
  return self.Actions.uiCue(key,if key=='UI.Select' then .48 else .55)
 end
 function C:invoke(action,value)if self.Model:mode()=='Crash' or self.Model:mode()=='Recovery' then return false end;if type(self.Actions.invoke)=='function' then return self.Actions.invoke(action,value)end;return false end
-function C:_capture(action,extra)if (self.Model:mode()=='Crash' or self.Model:mode()=='Recovery') and not (action=='Control' and extra and extra.Intent=='Release') then return false end;if type(self.Actions.capture)=='function' then return self.Actions.capture(action,extra or {})end;return false end
+function C:_capture(action,extra)if (self.Model:mode()=='Crash' or self.Model:mode()=='Recovery') and not (extra and (action=='Control' and extra.Intent=='Release' or action=='ChallengeHold' and extra.Held==false)) then return false end;if type(self.Actions.capture)=='function' then return self.Actions.capture(action,extra or {})end;return false end
 function C:visit(id)if id~=nil and type(self.Actions.visit)=='function' then local ok=self.Actions.visit(id);if ok~=false then self:open(nil,true);return true end;self:notify('Route unavailable','Wait for the harbor marker to load.','info')end;return false end
 local receiptIcons={CollectIncome='Coin',BuyAccreditation='Award',BuyRoom='Build',BuyTank='Build',BuyDecoration='Build',Exhibit='Fish',Sell='Coin',BuyFrame='Sub',LevelFrame='Sub',PromoteFrame='Award',ClaimQuest='Award',ClaimDailyReward='Award',BuyModule='Supplies',EquipModule='Supplies',UpgradeWeapon='Ability',BuyWeapon='Ability',EquipWeapon='Ability'}
 local rareTone=Color3.fromRGB(197,170,248)
@@ -149,6 +149,7 @@ function C:_visualStep()
  if not self.Live or not self.Layout then return end
  local now=self:now();local reduced=T.reduced(self.Player,self.Settings)
  if self.Impact then self:_updateImpact(now)end
+ if self.Widgets.Challenge and self.Widgets.Challenge.Visible then self:_paintChallenge(now,reduced)end
  if self.WalletMotion or self.WalletReward then self:_updateWalletVisual()end;if reduced and self.WalletCoin then T.pop(self.WalletCoin,'receipt',true)end
  local notice=self.Notice;if notice and notice.Icon and now<notice.Until then local seal=if self.Model.Panel then self.ModalSeal else self.NoticeSeal;if seal and seal.Object.Visible then if reduced then T.pop(seal.Object,'receipt',true)end;seal:animate(now-notice.At,reduced,notice.Major)end end
  if self.DamageUntil and self.HullRim and self.ShieldRim then
@@ -183,11 +184,15 @@ end
 function C:applyCapture(v)
  local old=self.Model.Capture
  if not self.Model:capture(v) then return false end
+ local prior=old and U.challengeView(old,old.ServerTime);local nextChallenge=U.challengeView(v,v.ServerTime)
+ if (prior~=nil)~=(nextChallenge~=nil) or prior and nextChallenge and prior.Id~=nextChallenge.Id then self:_releaseAll();self.ChallengeVisual=nil end
+ if nextChallenge then self:_sampleChallenge(nextChallenge) else self.ChallengeVisual=nil end
  if v.Phase~="TETHER" then table.clear(self.TetherHolds);self.TetherLastIntent=nil end
  local result=v.Result
  if v.Phase=='RESULT' and type(result)=='table' and result.Outcome=='Secured' and type(result.ReceiptId)=='string' and not self.SeenResults[result.ReceiptId] then
   self.SeenResults[result.ReceiptId]=true;local d=self.Catalog.Species[result.SpeciesId];local rare=d and (d.Rarity=='Rare' or d.Rarity=='Apex');local major=rare==true or result.FirstDiscovery==true or result.Quality=='Perfect';self:notify(if rare then string.upper(d.Rarity)..' SPECIMEN SECURED!' elseif result.FirstDiscovery==true then 'NEW SPECIES SECURED!' elseif result.Quality=='Perfect' then 'PERFECT CAPTURE!' else 'SPECIMEN SECURED', (d and d.Name or 'Specimen')..' · '..tostring(result.SizeClass)..(result.Count and result.Count>1 and ' ×'..result.Count or '')..' · In your pod','success',{Icon=if rare or result.FirstDiscovery==true then 'Rare' else 'Fish',Major=major})
- elseif v.Phase=='MISSED' and (self.LastCapturePhase~='MISSED' or v.Reason=='CaptureWindowExpired' and self.LastCaptureReason~='CaptureWindowExpired') then if v.Reason=='CaptureWindowExpired' then self:notify('GOT AWAY','Find another fish','info')else self:notify('Try again',reason(v.Reason),'info')end end
+ elseif prior and v.Phase=='RETRIEVING' then self:notify('STABILIZED','Retracting capture tool','info')
+ elseif v.Phase=='MISSED' and (self.LastCapturePhase~='MISSED' or v.Reason~=self.LastCaptureReason and (v.Reason=='CaptureWindowExpired' or v.Reason=='SkillFailed' or v.Reason=='TimeExpired')) then if v.Reason=='CaptureWindowExpired' or v.Reason=='SkillFailed' or v.Reason=='TimeExpired' then self:notify('GOT AWAY','Find another fish','info')else self:notify('Try again',reason(v.Reason),'info')end end
  self.LastCapturePhase=v.Phase;self.LastCaptureReason=v.Reason;self:_render()
  if self.Model.Panel=='Inventory' then
   local changed=not old
@@ -287,7 +292,7 @@ function C:_primary()
  elseif a.Action and a.Action:sub(1,6)=='Guide:' then local kind=a.Action:sub(7);if type(self.Actions.guideStation)=='function' then if self.Actions.guideStation(kind,if kind=='Tank' then a.TargetId or 'TankStarterA' elseif kind=='Merchant' then a.TargetId else nil)==false then self:notify('Marker unavailable','Wait for your harbor to finish loading.','info')end end
  elseif a.Action=='VisitHome' or a.Action=='PlotHome' then local p=self.Model.Private;if p then self:visit(p.PlotId)end
  elseif a.Action and a.Action:sub(1,6)=='Owner:' then self:owner(a.Action:sub(7),{})
- elseif a.Action=='Capture:Reel' then return false -- Hold/release owns the real tether input.
+ elseif a.Action=='Capture:Reel' or a.Action=='Capture:ChallengeHold' then return false -- Actual press/release owns these controls.
  elseif a.Action=='Capture:Control' then if a.WeaponId=='ArcLance' then return false else self:_capture('Control',{TargetId=a.TargetId,Slot=a.Slot,Intent='Tap'})end
  elseif a.Action and a.Action:sub(1,8)=='Capture:' then local command=a.Action:sub(9);self:_capture(command,if command=='Enter' then {TargetId=a.TargetId} else {})
  elseif a.Action=='Weapon:Fire' and type(self.Actions.weapon)=='function' then self.Actions.weapon('Fire',{TargetId=a.TargetId})
@@ -296,7 +301,7 @@ function C:_primary()
 end
 function C:primaryAction()return self:_primary()end
 function C:contextAction()local a=self.Model:primary(self:now());local mode=self.Model:mode();local ctx=self.Model.Context;if a.Enabled and (a.Action=='Board' or a.Action=='Dock' or a.Action=='Merchant:Open' or (a.Action and a.Action:sub(1,6)=='Guide:') or a.Action=='VisitHome' or (mode=='Aquarium' and (ctx.NearRegister or ctx.NearBuild or ctx.NearTankId or ctx.NearSocketId or ctx.NearExpansionRoomId or ctx.NearExpansionTankId))) then return self:_primary()end;return false end
-function C:captureToggle()local c=self.Model.Capture;if self.Model.Panel or not c then return false end;if c.Phase=='AIM' then return self:_capture('Cancel',{}) end;if c.Phase=='IDLE' and self.Model.Selection and self.Model.Selection.CanEnter then return self:_capture('Enter',{TargetId=self.Model.Selection.Target.Id})end;return false end
+function C:captureToggle()local c=self.Model.Capture;if self.Model.Panel or not c then return false end;if c.Phase=='CHALLENGE' then return self:cancelChallenge() elseif c.Phase=='AIM' then return self:_capture('Cancel',{}) end;if c.Phase=='IDLE' and self.Model.Selection and self.Model.Selection.CanEnter then return self:_capture('Enter',{TargetId=self.Model.Selection.Target.Id})end;return false end
 function C:applyResearch(snapshot)
  local old=self.Model.Research;if not self.Model:research(snapshot) then return false end
  if old then local completed={};for _,d in ipairs(old.Sites)do completed[d.Id]=d.Completed end;for _,d in ipairs(snapshot.Sites)do if d.Completed==true and completed[d.Id]==false then self:notify('SURVEY RECORDED',d.Name or pretty(d.Id),'success',{Icon='Award',Major=true})end end end
@@ -305,6 +310,50 @@ end
 function C:applyResearchState(snapshot)return self:applyResearch(snapshot)end
 function C:applyWorldEvent(snapshot)
  local old=self.Model.WorldEvent;if not self.Model:worldEvent(snapshot) then return false end;self:_render();if self.Model.Panel=='Events' and (not old or old.Revision~=snapshot.Revision) then self:refreshModal()end;return true
+end
+-- One deliberate physical source may hold an exact current attempt. A
+-- duplicate source is consumed but cannot start a second hold or release
+-- the first one. No progress, delta, or outcome ever goes to the server.
+function C:_challengeView()return U.challengeView(self.Model.Capture,self:now())end
+function C:_challengeActive()local c=self.Model.Capture;return c and c.Phase=='CHALLENGE' end
+function C:_releaseChallenge()
+ local hold=self.ChallengeHold;if not hold then return false end;self.ChallengeHold=nil;self.SuppressPrimaryUntil=self:now()+.20
+ self:_capture('ChallengeHold',{ChallengeId=hold.Id,Held=false});return true
+end
+function C:challengeIntent(active,source)
+ if type(source)~='string' or source=='' then return false end
+ local hold=self.ChallengeHold
+ if active~=true then if hold and hold.Source==source then self:_releaseChallenge();if self.Live then self:_render()end;return true end;return false end
+ local d=self:_challengeView();if not d or not d.CanHold or self.Model.Panel or not self.Live then return false end
+ if hold then return true end
+ local c=self.Model.Capture;self.ChallengeHold={Id=d.Id,SessionId=c.SessionId,Source=source,LastAt=self:now()}
+ if self:_capture('ChallengeHold',{ChallengeId=d.Id,Held=true})==false then self.ChallengeHold=nil;return false end
+ self:_render();return true
+end
+function C:_stepChallenge()
+ local hold=self.ChallengeHold;if not hold then return end
+ local d=self:_challengeView();local c=self.Model.Capture;local now=self:now()
+ if not d or not d.CanHold or self.Model.Panel or hold.Id~=d.Id or not c or hold.SessionId~=c.SessionId then self:_releaseChallenge();return end
+ if now-hold.LastAt>=.125 then hold.LastAt=now;self:_capture('ChallengeHold',{ChallengeId=hold.Id,Held=true})end
+end
+function C:cancelChallenge()
+ if not self:_challengeActive() or self.Model.Panel then return false end;self:_releaseChallenge();return self:_capture('Cancel',{})
+end
+function C:_sampleChallenge(d)
+ local v=self.ChallengeVisual;local now=self:now()
+ if v and v.Id==d.Id and d.ServerTime==v.ServerTime then return end
+ local target,center=d.Target01,d.BandCenter01
+ if v and v.Id==d.Id then local t=math.clamp((now-v.At)/.06,0,1);target=v.FromTarget+(v.Target-v.FromTarget)*t;center=v.FromCenter+(v.Center-v.FromCenter)*t end
+ self.ChallengeVisual={Id=d.Id,ServerTime=d.ServerTime,FromTarget=target,FromCenter=center,Target=d.Target01,Center=d.BandCenter01,At=now}
+end
+function C:_paintChallenge(now,reduced)
+ local d=self:_challengeView();if not d or not self.ChallengeTrack then return end;local v=self.ChallengeVisual;local target,center=d.Target01,d.BandCenter01
+ if v and v.Id==d.Id and not reduced then local t=math.clamp((now-v.At)/.06,0,1);target=v.FromTarget+(v.Target-v.FromTarget)*t;center=v.FromCenter+(v.Center-v.FromCenter)*t end
+ local lo=math.clamp(center-d.BandWidth01*.5,0,1);local hi=math.clamp(center+d.BandWidth01*.5,0,1);self.ChallengeBand.Position=UDim2.fromScale(lo,0);self.ChallengeBand.Size=UDim2.fromScale(hi-lo,1);self.ChallengeMarker.Position=UDim2.fromScale(target,.5)
+ self.ChallengeProgress:set(d.Progress01);self.ChallengeTime:set(d.TimeLeft01)
+ local exactInside=d.Target01>=d.BandCenter01-d.BandWidth01*.5 and d.Target01<=d.BandCenter01+d.BandWidth01*.5
+ self.ChallengeBandRim.Color=if exactInside then P.White else P.Cyan
+ if self.ChallengeDirection then local held=self.ChallengeHold~=nil;self.ChallengeDirection.Text=if held then '›' else '‹';self.ChallengeDirection.Position=if held then UDim2.new(1,-20,0,0) else UDim2.fromOffset(2,0)end
 end
 function C:_tetherActive()local c=self.Model.Capture;return c and c.Phase=='TETHER' and type(c.Tether)=='table' end
 function C:_reel(force)
@@ -337,6 +386,7 @@ function C:_stepControl()
 end
 function C:_setAxis(axis,value,source)if type(self.Actions.setHeldAxis)=='function' then self.Actions.setHeldAxis(axis,value,source)end end
 function C:_releaseAll()
+ self:_releaseChallenge()
  if next(self.TetherHolds) then table.clear(self.TetherHolds);if self:_tetherActive() then self:_capture("Reel",{Intent="Steady"})end end
  self.TetherPointer={};self.ControlPointer={};self:_releaseControl()
  for name,j in pairs(self.Joysticks)do if j.Input then j.Input=nil;j.X=0;j.Y=0;j.Knob.Position=UDim2.fromScale(.5,.5);for _,axis in ipairs(j.Axes)do self:_setAxis(axis,0,'Touch:'..name)end end end
@@ -360,7 +410,7 @@ function C:_joystick(name,right)
  local function update(i)
   local center=b.AbsolutePosition+b.AbsoluteSize*.5;local d=(Vector2.new(i.Position.X,i.Position.Y)-center)/math.max(1,b.AbsoluteSize.X*.38);if d.Magnitude>1 then d=d.Unit end
   j.X=if math.abs(d.X)<.10 then 0 else d.X;j.Y=if math.abs(d.Y)<.10 then 0 else -d.Y;knob.Position=UDim2.fromScale(.5+d.X*.32,.5+d.Y*.32)
-  local capture=j.Right and self.LastContext=='Capture' and not self.TouchSteer;if not capture then self:_setAxis(j.Axes[1],j.X,'Touch:'..name);self:_setAxis(j.Axes[2],j.Y,'Touch:'..name)end
+  local capture=j.Right and self.LastContext=='Capture' and not self.TouchSteer and not self:_challengeActive();if not capture then self:_setAxis(j.Axes[1],j.X,'Touch:'..name);self:_setAxis(j.Axes[2],j.Y,'Touch:'..name)end
  end
  self:_connect(b.InputBegan,function(i)if i.UserInputType==Enum.UserInputType.Touch and not j.Input and b.Visible and not self.Model.Panel then j.Input=i;update(i)end end)
  self:_connect(UIS.InputChanged,function(i)if j.Input==i then update(i)end end)
@@ -428,6 +478,18 @@ function C:_create()
  self.CaptureCountdown=T.label(target,'',19,{Bold=true,Color=P.Gold,X=Enum.TextXAlignment.Right});self.CaptureCountdown.Position=UDim2.new(1,-72,0,3);self.CaptureCountdown.Size=UDim2.fromOffset(60,27);self.CaptureCountdown.Visible=false
  self.CaptureTime=T.bar(target,'CaptureTime',P.Gold,4);self.CaptureTime.Object.Position=UDim2.new(0,12,1,-6);self.CaptureTime.Object.Size=UDim2.new(1,-24,0,4);self.CaptureTime.Object.Visible=false
  self.Guard=T.bar(target,'Guard',P.Teal,7);self.Guard.Object.Position=UDim2.new(0,12,1,-14);self.Guard.Object.Size=UDim2.new(.63,-14,0,7);self.Stagger=T.bar(target,'Stagger',P.Gold,7);self.Stagger.Object.Position=UDim2.new(.63,3,1,-14);self.Stagger.Object.Size=UDim2.new(.37,-15,0,7)
+ -- Compact, conditional skill instrument. Neutral marker and independent
+ -- progress/time strips use shape and labels as well as color.
+ local challenge=self:_panel('Challenge','hud');challenge.ZIndex=5;challenge.Visible=false;challenge.Active=false
+ local chEdge=challenge:FindFirstChildOfClass('UIStroke');if chEdge then chEdge.Color=P.Outline;chEdge.Thickness=3 end
+ self.ChallengeHint=T.label(challenge,'KEEP MARK IN BAND',14,{Name='ChallengeHint',Bold=true,Color=P.White,Z=7,X=Enum.TextXAlignment.Center});self.ChallengeHint.Font=Enum.Font.GothamBlack;self.ChallengeHint.TextStrokeTransparency=.06;self.ChallengeHint.Position=UDim2.new(0,6,0,2);self.ChallengeHint.Size=UDim2.new(1,-12,0,18)
+ local track=T.make('Frame',challenge,{Name='SkillTrack',BackgroundColor3=P.HudBottom,BorderSizePixel=0,ZIndex=7,Position=UDim2.new(0,14,0,23),Size=UDim2.new(1,-28,0,24)});T.round(track,6);T.edge(track,P.Outline,2.5,.02);self.ChallengeTrack=track
+ local band=T.make('Frame',track,{Name='ControlBand',BackgroundColor3=P.Cyan,BorderSizePixel=0,ZIndex=8,Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(.4,1)});T.round(band,5);T.gradient(band,P.Foam,P.Teal);T.edge(band,P.Outline,2.4,.01);local bandInset=T.make('Frame',band,{Name='BandInset',BackgroundTransparency=1,BorderSizePixel=0,ZIndex=9,Position=UDim2.fromOffset(3,3),Size=UDim2.new(1,-6,1,-6)});T.round(bandInset,4);self.ChallengeBandRim=T.edge(bandInset,P.Cyan,1.5,.04);self.ChallengeBand=band;self.ChallengeDirection=T.label(band,'‹',20,{Name='BandDirection',Bold=true,Color=P.White,Z=10,X=Enum.TextXAlignment.Center});self.ChallengeDirection.TextStrokeTransparency=.06;self.ChallengeDirection.Position=UDim2.fromOffset(2,0);self.ChallengeDirection.Size=UDim2.fromOffset(18,24)
+ local marker=T.make('Frame',track,{Name='MovingMarker',BackgroundColor3=P.White,BorderSizePixel=0,AnchorPoint=Vector2.new(.5,.5),Size=UDim2.fromOffset(13,13),Rotation=45,ZIndex=11});T.round(marker,3);T.edge(marker,P.Outline,2.4,.01);self.ChallengeMarker=marker
+ self.ChallengeProgress=T.bar(challenge,'ChallengeProgress',P.Mint,9);self.ChallengeProgress.Object.Position=UDim2.new(0,91,0,53);self.ChallengeProgress.Object.Size=UDim2.new(1,-105,0,9);self.ChallengeProgress.Object.ZIndex=7;self.ChallengeProgress.Fill.ZIndex=8
+ self.ChallengeTime=T.bar(challenge,'ChallengeTime',P.Gold,8);self.ChallengeTime.Object.Position=UDim2.new(0,91,0,68);self.ChallengeTime.Object.Size=UDim2.new(1,-105,0,8);self.ChallengeTime.Object.ZIndex=7;self.ChallengeTime.Fill.ZIndex=8
+ self.ChallengeProgressLabel=T.label(challenge,'PROGRESS',11,{Name='SkillProgressLabel',Bold=true,Color=P.White,Z=7});self.ChallengeProgressLabel.Position=UDim2.fromOffset(10,49);self.ChallengeProgressLabel.Size=UDim2.fromOffset(79,15)
+ self.ChallengeTimeLabel=T.label(challenge,'TIME',11,{Name='SkillTimeLabel',Bold=true,Color=P.Gold,Z=7});self.ChallengeTimeLabel.Position=UDim2.fromOffset(10,64);self.ChallengeTimeLabel.Size=UDim2.fromOffset(79,15)
  local n=self:_panel('Notice','hud');self.NoticeTitle=rectText(n,'',16,12,5,12,22,{Bold=true,Color=P.HudText});self.NoticeBody=rectText(n,'',13,12,26,12,28,{Color=P.HudMuted,Wrap=true});self.NoticeSeal=T.receiptSeal(n,'RewardSeal');self.NoticeSeal.Object.Position=UDim2.fromOffset(8,12);self.NoticeSeal.Object.Size=UDim2.fromOffset(32,32);self.OfflineRegister=T.button(n,'OfflineRegister','REGISTER','gold',nil,function()self:_offlineRegister()end);self.OfflineRegister.Object.Position=UDim2.new(1,-112,0,6);self.OfflineRegister.Object.Size=UDim2.fromOffset(104,44);self.OfflineRegister.Object.Visible=false;self.OfflineRegister.Text.TextSize=14
  -- Two thick, distinct bounded survival meters. Green/red hull, blue
  -- shield, and white outlined numeric readings keep the action legible even
@@ -470,10 +532,10 @@ function C:_create()
  self.ShieldLabel=T.label(self.Shield.Object,'SHIELD',12,{Bold=true,Color=P.White,X=Enum.TextXAlignment.Center,Z=8});self.ShieldLabel.Position=UDim2.fromOffset(5,2);self.ShieldLabel.Size=UDim2.new(1,-10,1,-4);self.ShieldLabel.Font=Enum.Font.GothamBlack;self.ShieldLabel.TextStrokeTransparency=.06
  local pod=self:_panel('Pods','hud');local podIcon=T.icon(pod,'Cargo',P.Gold);podIcon.Position=UDim2.fromOffset(4,2);podIcon.Size=UDim2.fromOffset(20,20)
  self.PodText=T.label(pod,'',12,{Bold=true,Color=P.HudText,X=Enum.TextXAlignment.Center});self.PodText.Position=UDim2.fromOffset(26,0);self.PodText.Size=UDim2.new(1,-30,1,0);self.PodText.TextStrokeTransparency=.09
- self:_button('Primary','SCAN','primary','Sonar',function()if self:now()>(self.SuppressPrimaryUntil or -1) then self:_primary()end end);self:_button('Secondary','EXIT','hud','Close',function()if self:now()<=(self.SuppressSecondaryUntil or -1) or self:_tetherActive() then return elseif self.LastContext=='Capture' then self:_capture('Cancel',{})else self:invoke('ReLevel')end end)
+ self:_button('Primary','SCAN','primary','Sonar',function()if self:now()>(self.SuppressPrimaryUntil or -1) then self:_primary()end end);self:_button('Secondary','EXIT','hud','Close',function()if self:now()<=(self.SuppressSecondaryUntil or -1) or self:_tetherActive() then return elseif self:_challengeActive() then self:cancelChallenge() elseif self.LastContext=='Capture' then self:_capture('Cancel',{})else self:invoke('ReLevel')end end)
  self.TetherPointer={};self.ControlPointer={}
  for _,pair in ipairs({{'Primary','Pull'},{'Secondary','Ease'}})do local button=self.Buttons[pair[1]].Object;local intent=pair[2]
-  self:_connect(button.InputBegan,function(i)if i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseButton1 then if self:_tetherActive() then local source='Pointer:'..intent;self.TetherPointer[i]=source;if intent=='Pull' then self.SuppressPrimaryUntil=self:now()+.20 else self.SuppressSecondaryUntil=self:now()+.20 end;self:tetherIntent(intent,true,source)elseif intent=='Pull' and self:controlIntent(true,'Pointer:Control') then self.ControlPointer[i]='Pointer:Control';self.SuppressPrimaryUntil=self:now()+.20 end end end)
+  self:_connect(button.InputBegan,function(i)if i.UserInputType==Enum.UserInputType.Touch or i.UserInputType==Enum.UserInputType.MouseButton1 then if intent=='Pull' then if self.PrimaryPointerHeld[i] then return end;self.PrimaryPointerHeld[i]={Phase=self.Model.Capture and self.Model.Capture.Phase,Session=self.Model.SessionId}end;if intent=='Pull' and self:_challengeActive() then if not self.ChallengePointer[i] then self.ChallengePointerSerial=(self.ChallengePointerSerial or 0)+1;local source='Pointer:Challenge:'..self.ChallengePointerSerial;if self:challengeIntent(true,source) then self.ChallengePointer[i]=source;self.SuppressPrimaryUntil=self:now()+.20 end end;return elseif self:_tetherActive() then local source='Pointer:'..intent;self.TetherPointer[i]=source;if intent=='Pull' then self.SuppressPrimaryUntil=self:now()+.20 else self.SuppressSecondaryUntil=self:now()+.20 end;self:tetherIntent(intent,true,source)elseif intent=='Pull' and self:controlIntent(true,'Pointer:Control') then self.ControlPointer[i]='Pointer:Control';self.SuppressPrimaryUntil=self:now()+.20 end end end)
  end
  self:_button('Sonar','SCAN','hud','Sonar',function()self:_capture('Sonar',{})end);self:_button('Ability','ABILITY','hud','Ability',function()if type(self.Actions.useAbility)=='function' then self.Actions.useAbility()end end)
  for i=1,2 do self:_button('Weapon'..i,'SLOT '..i,'hud','Weapon'..i,function()self:selectControlSlot(i) end)end
@@ -514,7 +576,7 @@ function C:_create()
 end
 function C:_layout()
  if not self.Root then return end;local camera=self.World.CurrentCamera;local size=self.Root.AbsoluteSize;local inset={}
- if size.X<=0 or size.Y<=0 then local full=camera and camera.ViewportSize or Vector2.new(1280,720);local a,b=Gui:GetGuiInset();size=full-a-b end;local mode=self.Model:mode();local m=L.layout(size.X,size.Y,inset,self.Input,mode)
+ if size.X<=0 or size.Y<=0 then local full=camera and camera.ViewportSize or Vector2.new(1280,720);local a,b=Gui:GetGuiInset();size=full-a-b end;local mode=self.Model:mode();local m=L.layout(size.X,size.Y,inset,self.Input,mode,{Challenge=self:_challengeActive()==true})
  self.Layout=m;if m.Recovery then T.place(self.RecoveryPanel,m.Recovery);local h=m.Recovery.H;self.RecoverButton.Object.Position=UDim2.new(.5,-math.floor(m.Recovery.W*.45),1,-104);self.RecoverButton.Object.Size=UDim2.new(.90,0,0,46);self.LeaveButton.Object.Position=UDim2.new(.5,-math.floor(m.Recovery.W*.45),1,-52);self.LeaveButton.Object.Size=UDim2.new(.90,0,0,44);self.RecoveryRetry.Object.Position=self.LeaveButton.Object.Position;self.RecoveryRetry.Object.Size=self.LeaveButton.Object.Size;self.RecoveryText.Size=UDim2.new(1,-24,0,math.max(24,h-163))end;if m.Crash then T.place(self.CrashCaption,m.Crash);self.CrashTitle.TextSize=if m.Crash.W<340 then 21 else 26 end;local exhibitCount=0;for _ in pairs(self.Model.ViewedPlot and self.Model.ViewedPlot.Tanks or {})do exhibitCount+=1 end;local tutorial=self.Model:tutorial();local shortTutorial=self.Model.Panel=="Animals" and tutorial and (tutorial.Id=="Choose" or (tutorial.Id=="Income" and tutorial.Target=="OwnAquarium")) and self.Model.Context.NearTankId and not self.ShowFullAnimals;self.ModalLayout=L.modal(size.X,size.Y,inset,self.Model.Panel,{Touch=self.Input=='Touch' or (UIS.TouchEnabled==true and size.X>size.Y*1.1 and size.Y<520),MapAspect=self.MapAspect,Exhibits=exhibitCount,CompactTutorial=shortTutorial,SelectedOwned=self.Model.Private~=nil and self.Model.Private.OwnedFrames~=nil and self.Model.Private.OwnedFrames[self.Model.SelectedFrame]~=nil});for key,w in pairs(self.Widgets)do local r=m[key] or (m.Tabs and m.Tabs[key]);if r then T.place(w,r)end end
  -- Wider buttons have horizontal pictograms and typography; compact controls
  -- retain a stacked, thumb-size icon/short-label arrangement.
@@ -587,6 +649,7 @@ function C:_clearTutorialUI()
 end
 function C:_updateTutorial()
  local guide=self.Model:guidance(self.Input,self:now(),self.Catalog,self.TouchSteer)
+ if guide and self:_challengeActive() and self.ChallengeHold then guide.Text='RELEASE' end
  if not guide then self:_clearTutorialWorld(self.Model.Panel~=nil and self.Model:tutorial()~=nil);self:_clearTutorialUI();return end
  if guide.Kind=='World' then
   self:_clearTutorialUI()
@@ -651,9 +714,10 @@ end
 function C:_applyComfort()
  if not self.Root then return end;local opaque=self.Settings.HighContrast==true;local alpha=if opaque then 0 else T.transparency()
  for _,d in ipairs(self.Root:GetDescendants())do if d:IsA('GuiObject') then local base=d:GetAttribute('HUDTransparency');if type(base)=='number' then d.BackgroundTransparency=base*alpha end end end
- local scale=math.clamp(self.Settings.HudScale or 1,1,1.15);for _,pair in ipairs({{self.WalletText,19},{self.RegionText,16},{self.TargetName,18},{self.TargetNote,13},{self.NoticeTitle,17},{self.NoticeBody,13},{self.HullLabel,12},{self.HullNumber,15},{self.ShieldLabel,12},{self.PodText,12}})do if pair[1] then pair[1].TextSize=math.floor(pair[2]*scale+.5)end end
+ local scale=math.clamp(self.Settings.HudScale or 1,1,1.15);for _,pair in ipairs({{self.WalletText,19},{self.RegionText,16},{self.TargetName,18},{self.TargetNote,13},{self.NoticeTitle,17},{self.NoticeBody,13},{self.HullLabel,12},{self.HullNumber,15},{self.ShieldLabel,12},{self.PodText,12},{self.ChallengeHint,14},{self.ChallengeProgressLabel,11},{self.ChallengeTimeLabel,11}})do if pair[1] then pair[1].TextSize=math.floor(pair[2]*scale+.5)end end
  -- Keep exact cargo count and kg visible at the largest supported HUD size,
  -- without a wider permanent panel. Only compact labels need fitting.
+ if self.Layout and self.Layout.Challenge then if self.Layout.Status.W<150 then self.HullLabel.TextSize=math.min(self.HullLabel.TextSize,12)end;if self.Layout.Region.W<360 then self.RegionText.TextSize=math.min(self.RegionText.TextSize,16)end end
  local cargo=self.PodText;local r=self.Layout and self.Layout.Pods
  if cargo and r and r.W<180 then
   local desired=cargo.TextSize;local width=math.max(10,r.W-32);local key=cargo.Text..':'..width..':'..desired
@@ -709,8 +773,8 @@ function C:_render()
  if not self.Live or not self.Root then return end
  if self.Model.Panel=='Passes' and not self.Model:passHarbor() then self.Model.Panel=nil;self.PassPending=nil elseif self.Model.Panel=='MoneyChoice' and not self.Model:moneyChoiceValid() then self.Model.Panel=nil;self.Model.MoneyChoice=nil end
  if self.OfflineRegister then self.OfflineRegister.Object.Visible=false end
- self.Model:setMerchantClock(self:now());if self.Model.Panel and not self.Model:merchantPanelValid(self.Model.Panel) then self.Model.Panel=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil;if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer) then Gui.SelectedObject=nil end end;if self.PendingMerchant and self.MerchantRequestedAt and self:now()-self.MerchantRequestedAt>4 then self.PendingMerchant=nil;self.MerchantRequestedAt=nil end;local mode=self.Model:mode();local was=self.LastMode;self:_context();if self.Layout==nil or was~=mode then self:_layout()end
- local m=self.Layout;local v=self.Model.Vehicle;local c=self.Model.Capture;local p=self.Model.Private;local target=U.target(c,self:now(),self.Model.Selection and self.Model.Selection.Target);local a=self.Model:primary(self:now());local flight=mode=='Flight' or mode=='Combat' or mode=='Capture' or mode=='Boss';local cap=mode=='Capture' or mode=='Boss';local modal=self.Model.Panel~=nil
+ self.Model:setMerchantClock(self:now());if self.Model.Panel and not self.Model:merchantPanelValid(self.Model.Panel) then self.Model.Panel=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil;if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer) then Gui.SelectedObject=nil end end;if self.PendingMerchant and self.MerchantRequestedAt and self:now()-self.MerchantRequestedAt>4 then self.PendingMerchant=nil;self.MerchantRequestedAt=nil end;local mode=self.Model:mode();local was=self.LastMode;self:_context();if self.Layout==nil or was~=mode or (self.Layout.Challenge~=nil)~=(self:_challengeActive()==true) then self:_layout()end
+ local m=self.Layout;local v=self.Model.Vehicle;local c=self.Model.Capture;local p=self.Model.Private;local skill=self:_challengeView();local target=if skill then nil else U.target(c,self:now(),self.Model.Selection and self.Model.Selection.Target);local a=self.Model:primary(self:now());local flight=mode=='Flight' or mode=='Combat' or mode=='Capture' or mode=='Boss';local cap=mode=='Capture' or mode=='Boss';local modal=self.Model.Panel~=nil
  for key,w in pairs(self.Widgets)do show(w,false)end
  local recovery=mode=='Recovery';local crashing=mode=='Crash';self.CrashLayer.Visible=crashing or recovery
  self.Root.Visible=not modal and not crashing and not recovery;self.ModalLayer.Visible=modal and not crashing and not recovery
@@ -724,7 +788,7 @@ function C:_render()
  self.RegionText.TextColor3=P.HudText;local regionName=v and pretty(v.RegionId) or '—';local water=v and tostring(v.WaterType or 'Unknown') or '—';if m.Region.W<310 then regionName=regionName:match('^[^ ]+') or regionName;water=({Freshwater='Fresh',Saltwater='Salt',Brackish='Brackish'})[water] or water end;self.RegionText.Text=if flight and v then (regionName..'  •  '..water..(finite(v.DepthMeters) and ('  •  '..math.floor(v.DepthMeters+.5)..'m') or '')) elseif mode=='Aquarium' then 'MY AQUARIUM' elseif mode=='Visit' then 'VISITOR MODE' else 'THE HARBOR'
  local event=self.Model.WorldEvent;local sameEvent=flight and v and event and event.RegionId==v.RegionId and (event.Phase=='Warning' or event.Phase=='Active') and self:now()<event.EndsAt
  if sameEvent then self.RegionText.Text=pretty(event.Kind)..'  ·  '..(if event.Phase=='Warning' then 'APPROACHING' else 'ACTIVE')..'  ·  '..tostring(math.ceil(math.max(0,(if event.Phase=='Warning' then event.StartsAt else event.EndsAt)-self:now())))..'s';self.RegionText.TextColor3=P.Gold end
- local primaryIcon=({Board='Sub',Dock='Home',PlotHome='Home',VisitHome='Home',SearchLight='Sonar',['Merchant:Open']='Merchant',['Owner:CollectIncome']='Coin',['Capture:Enter']='Grab',['Capture:Grab']='Grab',['Capture:Sonar']='Sonar',['Capture:Reel']='Cargo',['Capture:Control']='Ability',['Panel:Animals']='Fish',['Panel:Visit']='Fish',['Panel:Expansion']='Build'})[a.Action] or (a.Action and a.Action:sub(1,6)=='Guide:' and 'Map') or 'Quest'
+ local primaryIcon=({Board='Sub',Dock='Home',PlotHome='Home',VisitHome='Home',SearchLight='Sonar',['Merchant:Open']='Merchant',['Owner:CollectIncome']='Coin',['Capture:Enter']='Grab',['Capture:Grab']='Grab',['Capture:Sonar']='Sonar',['Capture:Reel']='Cargo',['Capture:ChallengeHold']='Grab',['Capture:Control']='Ability',['Panel:Animals']='Fish',['Panel:Visit']='Fish',['Panel:Expansion']='Build'})[a.Action] or (a.Action and a.Action:sub(1,6)=='Guide:' and 'Map') or 'Quest'
  local captureAction=a.Action=='Capture:Enter' or a.Action=='Capture:Grab' or a.Action=='Capture:Control'
  if a.Action=='Capture:Enter' or a.Action=='Capture:Grab' then primaryIcon=if v and v.FrameId=='TORTOISE-03' then 'Net' elseif v and v.FrameId=='KRAKEN-04' then 'TetherHarpoon' else 'Grab'
  elseif a.Action=='Capture:Control' then primaryIcon=a.WeaponId or 'Ability' end
@@ -734,6 +798,11 @@ function C:_render()
  if captureAction and c and c.WindowActive==true and finite(c.CaptureDeadline) and self:now()>=c.CaptureDeadline then canPrimary=false end
  self:_setButton('Primary',if quietCapture then '' else a.Label,canPrimary,if a.Action=='Owner:CollectIncome' or a.Action=='Panel:Expansion' then 'gold' else 'primary')
  self:_primaryAppearance(quietCapture,canPrimary)
+ if skill and not modal then
+  show(self.Widgets.Challenge,true);self:_paintChallenge(self:now(),T.reduced(self.Player,self.Settings))
+  local held=self.ChallengeHold~=nil;local prompt=if not skill.CanHold then 'WAIT…' elseif held then 'RELEASE' elseif self.Input=='Keyboard' then 'HOLD LMB' elseif self.Input=='Gamepad' then 'HOLD R2' else 'HOLD'
+  self:_setButton('Primary',prompt,skill.CanHold and type(self.Actions.capture)=='function',if held then 'gold' else 'primary')
+ end
  if waitingCapture then show(self.Widgets.Primary,false)end
  if a.Action=='Merchant:Open' and self.PendingMerchant==a.MerchantId then self:_setButton('Primary','TALKING…',false,'primary')end
  -- Welcome back only once for a real acquired offline base amount. Wait
@@ -774,15 +843,15 @@ function C:_render()
   show(self.Widgets.Status,true);show(self.Widgets.Pods,true);local hull=U.safeNumber(v.Hull,0,0,100000);local hmax=U.safeNumber(v.HullMax,0,0,100000);local shield=U.safeNumber(v.Shield,0,0,100000);local smax=U.safeNumber(v.ShieldMax,0,0,100000);local ratio=if hmax>0 then hull/hmax else 0
   self.HullLabel.Text=if ratio<.3 then 'LOW' elseif self.DamageKind=='Hull' and self.DamageUntil and self:now()<self.DamageUntil then 'HIT' else 'HEALTH';self.HullLabel.TextColor3=P.White;self.HullNumber.Text=if hmax>0 then tostring(math.floor(ratio*100+.5))..'%' else '—';self.HullNumber.TextColor3=P.White;self.Hull:set(ratio,if ratio<.3 then P.Coral else P.Mint);self.ShieldLabel.Text=if smax>0 then (if m.Status.W<150 then 'SH '..math.floor(shield)..'/'..math.floor(smax) else 'SHIELD '..math.floor(shield)..'/'..math.floor(smax)) else 'SHIELD —';self.Shield:set(if smax>0 then shield/smax else 0,P.Cyan);self.ShieldLabel.TextColor3=if self.DamageKind=='Shield' and self.DamageUntil and self:now()<self.DamageUntil then P.Cyan else P.White
   local podCount=c and c.PodCount or p and p.PodCount;local podMax=c and c.PodCapacity or p and p.PodCapacity;local mass=c and c.PodMassKg or p and p.PodMassKg;local massCapacity=c and c.PodMassCapacityKg or p and p.PodMassCapacityKg;local hasMass=finite(mass) and finite(massCapacity);local compactCargo=m.Pods.W<180;self.PodText.Text=if finite(podCount) and finite(podMax) then (tostring(podCount)..'/'..tostring(podMax)..(if compactCargo and hasMass then '' else ' PODS')) else 'PODS —';if hasMass then self.PodText.Text..=' · '..string.format('%.1f/%gkg',mass,massCapacity)end;local largeCount=c and c.LargePodCount or p and p.LargePodCount;local largeCap=c and c.LargePodCapacity or p and p.LargePodCapacity;if finite(largeCount) and finite(largeCap) and largeCap>0 and m.Pods.W>=216 and not finite(mass) then self.PodText.Text..=' · BIG '..largeCount..'/'..largeCap end;self.PodText.TextColor3=if (c and c.CargoOverLimit==true) or (p and p.CargoOverLimit==true) or (finite(mass) and finite(massCapacity) and mass>=massCapacity) or finite(podCount) and finite(podMax) and podCount>=podMax then P.Coral else P.HudText
-  if cap then show(self.Widgets.Secondary,true);self.Buttons.Secondary:setIcon(if tether then 'Down' else 'Close');self:_setButton('Secondary',if tether then 'EASE' else 'EXIT',true);if m.Touch then show(self.Widgets.AimToggle,true);self:_setButton('AimToggle',if self.TouchSteer then 'STEER' else 'AIM',true,if self.TouchSteer then 'gold' else 'hud')end;if c and typeof(c.ReticleScreenPosition)=='Vector2' then show(self.Widgets.Reticle,true);local topInset=Gui:GetGuiInset();self.Widgets.Reticle.Position=UDim2.fromOffset(math.floor(c.ReticleScreenPosition.X-topInset.X-44),math.floor(c.ReticleScreenPosition.Y-topInset.Y-44))end
+  if cap then show(self.Widgets.Secondary,true);self.Buttons.Secondary:setIcon(if tether then 'Down' else 'Close');self:_setButton('Secondary',if tether then 'EASE' elseif skill then 'CANCEL' else 'EXIT',true);if skill and m.Secondary.W<58 then self.Buttons.Secondary.Text.TextSize=10 end;if m.Touch and not skill then show(self.Widgets.AimToggle,true);self:_setButton('AimToggle',if self.TouchSteer then 'STEER' else 'AIM',true,if self.TouchSteer then 'gold' else 'hud')end;if not skill and c and typeof(c.ReticleScreenPosition)=='Vector2' then show(self.Widgets.Reticle,true);local topInset=Gui:GetGuiInset();self.Widgets.Reticle.Position=UDim2.fromOffset(math.floor(c.ReticleScreenPosition.X-topInset.X-44),math.floor(c.ReticleScreenPosition.Y-topInset.Y-44))end
   else show(self.Widgets.Secondary,true);self.Buttons.Secondary:setIcon('ReLevel');self:_setButton('Secondary','LEVEL',true)end
   if type(self.Actions.capture)=='function' and not cap and a.Action~='Capture:Sonar' then show(self.Widgets.Sonar,true);self:_setButton('Sonar','SCAN',c and finite(c.SonarReadyAt) and self:now()>=c.SonarReadyAt)end
   local weapon=self.Model.Weapon;if weapon and c and (c.Phase=='IDLE' or c.Phase=='AIM') then
    for i=1,2 do local slot=self.Model:controlSlot(i);if slot then local cd=finite(slot.ReadyAt) and math.max(0,slot.ReadyAt-self:now()) or 0;local selected=self.Model.SelectedWeaponSlot==i;show(self.Widgets['Weapon'..i],true);local icon=({BubbleRepeater='BubbleRepeater',SonicDisruptor='SonicDisruptor',TetherHarpoon='TetherHarpoon',ArcLance='ArcLance'})[slot.WeaponId] or 'Weapon'..i;self.Buttons['Weapon'..i]:setIcon(icon);self:_setButton('Weapon'..i,if slot.Phase=='Overheat' then 'HOT' elseif slot.Phase=='Charge' then 'CHG' elseif slot.Phase=='Channel' then 'HOLD' elseif cd>0 then tostring(i)..' · '..math.ceil(cd)..'s' else (({BubbleRepeater='BUB',SonicDisruptor='SON',TetherHarpoon='TETH',ArcLance='ARC'})[slot.WeaponId] or 'TOOL'),true,if selected then 'primary' else 'hud')end end
   end
-  if type(self.Actions.useAbility)=='function' and type(v.Ability)=='string' and (cap or v.FrameId=='KRAKEN-04') then local cd=finite(v.AbilityReadyAt) and math.max(0,v.AbilityReadyAt-self:now()) or 0;show(self.Widgets.Ability,true);self:_setButton('Ability',if v.ActiveAbility then (if finite(v.AbilityEndsAt) then 'ON '..math.ceil(math.max(0,v.AbilityEndsAt-self:now()))..'s' else 'ACTIVE') elseif cd>0 then tostring(math.ceil(cd))..'s' else 'SKILL',v.AbilityReady==true,'hud')end
+  if not skill and type(self.Actions.useAbility)=='function' and type(v.Ability)=='string' and (cap or v.FrameId=='KRAKEN-04') then local cd=finite(v.AbilityReadyAt) and math.max(0,v.AbilityReadyAt-self:now()) or 0;show(self.Widgets.Ability,true);self:_setButton('Ability',if v.ActiveAbility then (if finite(v.AbilityEndsAt) then 'ON '..math.ceil(math.max(0,v.AbilityEndsAt-self:now()))..'s' else 'ACTIVE') elseif cd>0 then tostring(math.ceil(cd))..'s' else 'SKILL',v.AbilityReady==true,'hud')end
   if m.Touch then for _,k in ipairs({'LeftStick','RightStick','Rise','Dive','RollLeft','RollRight'})do show(self.Widgets[k],true)end;local aimDepth=cap and c and c.Phase=='AIM' and not self.TouchSteer;self:_setButton('Rise',if aimDepth then 'FAR' else 'RISE',true);self:_setButton('Dive',if aimDepth then 'NEAR' else 'DIVE',true)
-  else show(self.Widgets.LeftHint,false);self.HintText.Text=if cap then 'AIM • GRAB • CANCEL' elseif self.Input=='Gamepad' then 'Sticks move/look · triggers depth · shoulders roll' else (if p and p.ControlBindings then string.format('%s%s%s%s MOVE · %s/%s DEPTH',p.ControlBindings.Forward,p.ControlBindings.StrafeLeft,p.ControlBindings.Reverse,p.ControlBindings.StrafeRight,p.ControlBindings.Rise:gsub('LeftControl','Ctrl'):gsub('RightControl','Ctrl'),p.ControlBindings.Dive:gsub('LeftControl','Ctrl'):gsub('RightControl','Ctrl')) else 'WASD MOVE • SPACE/CTRL DEPTH')end
+  else show(self.Widgets.LeftHint,false);self.HintText.Text=if skill then 'HOLD • RELEASE' elseif cap then 'AIM • GRAB • CANCEL' elseif self.Input=='Gamepad' then 'Sticks move/look · triggers depth · shoulders roll' else (if p and p.ControlBindings then string.format('%s%s%s%s MOVE · %s/%s DEPTH',p.ControlBindings.Forward,p.ControlBindings.StrafeLeft,p.ControlBindings.Reverse,p.ControlBindings.StrafeRight,p.ControlBindings.Rise:gsub('LeftControl','Ctrl'):gsub('RightControl','Ctrl'),p.ControlBindings.Dive:gsub('LeftControl','Ctrl'):gsub('RightControl','Ctrl')) else 'WASD MOVE • SPACE/CTRL DEPTH')end
   local site=self.Model:nearResearch();local research=self.Model.Research
   if not cap and site and not notice and not target and research then show(self.Widgets.Notice,true);self.NoticeTitle.Text=string.upper(site.Name or pretty(site.Id));self.NoticeTitle.TextColor3=P.HudText;self.NoticeBody.Text=if research.SavePending then 'Recording your survey…' elseif research.NeedsSonar then 'Use Sonar at this research marker' else string.format('Hold position · %.1f / %.1fs',research.ProgressSeconds or 0,research.RequiredSeconds or 3)
   elseif not notice and not target and type(v.BlockReason)=='string' and v.BlockReason~='' then self.NoticeTitle.Text='NAVIGATION LIMIT';self.NoticeTitle.TextColor3=P.Gold;self.NoticeBody.Text=reason(v.BlockReason);show(self.Widgets.Notice,true)
@@ -929,7 +998,7 @@ function C:start()
  local function inputChanged()local n=inputMode();if n~=self.Input then self:_releaseAll();self.Input=n;self:_layout();self:_render();if self.Model.Panel then self:refreshModal()end end end;self:_connect(UIS.LastInputTypeChanged,inputChanged)
  local ok,signal=pcall(function()return UIS:GetPropertyChangedSignal('PreferredInput')end);if ok then self:_connect(signal,inputChanged)end
  for _,key in ipairs({'PreferredTransparency','PreferredTextSize','ReducedMotionEnabled'})do local yes,ev=pcall(function()return Gui:GetPropertyChangedSignal(key)end);if yes then self:_connect(ev,function()self:_applyComfort();self:_layout();self:_render();if self.Model.Panel then self:refreshModal()end end)end end
- self:_connect(UIS.InputEnded,function(i)local source=self.TetherPointer and self.TetherPointer[i];if source then self.TetherPointer[i]=nil;self.TetherHolds[source]=nil;if source=='Pointer:Pull' then self.SuppressPrimaryUntil=self:now()+.20 else self.SuppressSecondaryUntil=self:now()+.20 end;self:_reel(true)end;local control=self.ControlPointer and self.ControlPointer[i];if control then self.ControlPointer[i]=nil;self.SuppressPrimaryUntil=self:now()+.20;self:controlIntent(false,control)end;for name,j in pairs(self.Joysticks)do if j.Input==i then j.Input=nil;j.X=0;j.Y=0;j.Knob.Position=UDim2.fromScale(.5,.5);for _,axis in ipairs(j.Axes)do self:_setAxis(axis,0,'Touch:'..name)end end end;for name,h in pairs(self.Held)do if h.Input==i then h.Input=nil;h.AimDepth=nil;self:_setAxis(h.Axis,0,'Touch:'..name)end end end)
+ self:_connect(UIS.InputEnded,function(i)local heldPointer=self.PrimaryPointerHeld[i];if heldPointer then self.PrimaryPointerHeld[i]=nil;local phase=self.Model.Capture and self.Model.Capture.Phase;if heldPointer.Session~=self.Model.SessionId or heldPointer.Phase~=phase or phase=='CHALLENGE' then self.SuppressPrimaryUntil=self:now()+.20 end end;local skillSource=self.ChallengePointer[i];if skillSource then self.ChallengePointer[i]=nil;self.SuppressPrimaryUntil=self:now()+.20;self:challengeIntent(false,skillSource)end;local source=self.TetherPointer and self.TetherPointer[i];if source then self.TetherPointer[i]=nil;self.TetherHolds[source]=nil;if source=='Pointer:Pull' then self.SuppressPrimaryUntil=self:now()+.20 else self.SuppressSecondaryUntil=self:now()+.20 end;self:_reel(true)end;local control=self.ControlPointer and self.ControlPointer[i];if control then self.ControlPointer[i]=nil;self.SuppressPrimaryUntil=self:now()+.20;self:controlIntent(false,control)end;for name,j in pairs(self.Joysticks)do if j.Input==i then j.Input=nil;j.X=0;j.Y=0;j.Knob.Position=UDim2.fromScale(.5,.5);for _,axis in ipairs(j.Axes)do self:_setAxis(axis,0,'Touch:'..name)end end end;for name,h in pairs(self.Held)do if h.Input==i then h.Input=nil;h.AimDepth=nil;self:_setAxis(h.Axis,0,'Touch:'..name)end end end)
  self:_connect(UIS.WindowFocusReleased,function()self:_releaseAll()end)
  self:_connect(UIS.InputBegan,function(i,handled)
   if self.Model.Panel=='Map' and self.MapChart and (i.KeyCode==Enum.KeyCode.Delete or i.KeyCode==Enum.KeyCode.Backspace) and not UIS:GetFocusedTextBox() then self.MapChart:ClearWaypoint();return end
@@ -944,7 +1013,7 @@ function C:start()
  local elapsed=0;self:_connect(Run.RenderStepped,function(dt)
   if not self.Live then return end;self:_visualStep()
   if self.LastContext=='Capture' and self.Input=='Touch' and not self.TouchSteer and not self.Model.Panel and type(self.Actions.aimDelta)=='function' and self.Model.Capture and self.Model.Capture.Phase=='AIM' then local j=self.Joysticks.RightStick;local depth=0;for _,h in pairs(self.Held)do if h.Input and h.AimDepth then depth+=h.Value end end;if (j and j.Input) or depth~=0 then local d=math.min(dt,.05)*3;self.Actions.aimDelta(if j and j.Input then j.X*d else 0,if j and j.Input then j.Y*d else 0,math.clamp(depth,-1,1)*d)end end
-  if self:_tetherActive() and next(self.TetherHolds) then self:_reel(false)end;if next(self.ControlHolds) then self:_stepControl()end
+  if self.ChallengeHold then self:_stepChallenge()end;if self:_tetherActive() and next(self.TetherHolds) then self:_reel(false)end;if next(self.ControlHolds) then self:_stepControl()end
   elapsed+=dt;if elapsed>=.18 then elapsed=0;self:_render();if self.Model.Panel and self.HadModalNotice and (not self.Notice or self.Notice.Until<=self:now()) then self:refreshModal()end end
  end)
 end

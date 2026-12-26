@@ -5,6 +5,7 @@
 local Catalog=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("CreatureCatalog")) else require("./CreatureCatalog")
 local Rules=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("CreatureRules")) else require("./CreatureRules")
 local Capture=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("CaptureRules")) else require("./CaptureRules")
+local Skill=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("CaptureSkillRules")) else require("./CaptureSkillRules")
 local Boss=if script then require(game:GetService("ReplicatedStorage"):WaitForChild("SubcaptureShared"):WaitForChild("MiremawRules")) else require("./MiremawRules")
 local V=if script then Vector3 else require("@lune/roblox").Vector3
 local ArcadeControl=if script then require(script.Parent:WaitForChild("ArcadeControlService")) else require("./ArcadeControlService")
@@ -12,7 +13,7 @@ local Service={}
 Service.__index=Service
 local function validId(id) return type(id)=="string" and #id>0 and #id<=128 end
 local function seqValid(n) return type(n)=="number" and n==n and n>=1 and n<=2147483647 and n%1==0 end
-local actionKeys={Sonar={},Enter={TargetId=true},Aim={Aim=true},Grab={Aim=true},Cancel={},Reel={Intent=true},Control={TargetId=true,Slot=true,Intent=true}}
+local actionKeys={Sonar={},Enter={TargetId=true},Aim={Aim=true},Grab={Aim=true},Cancel={},ChallengeHold={ChallengeId=true,Held=true},Reel={Intent=true},Control={TargetId=true,Slot=true,Intent=true}}
 local function validPayload(p)
 	if type(p)~="table" or not validId(p.SessionId) or not seqValid(p.Sequence) or type(p.Action)~="string" then return false end
 	local keys=actionKeys[p.Action];if not keys then return false end
@@ -24,6 +25,7 @@ local function validPayload(p)
 	if p.Action=="Enter" then return validId(p.TargetId) end
 	if p.Action=="Aim" then return Capture.FiniteVector(p.Aim) end
 	if p.Action=="Grab" then return p.Aim==nil or Capture.FiniteVector(p.Aim) end
+	if p.Action=="ChallengeHold" then return validId(p.ChallengeId) and type(p.Held)=="boolean" end
 	if p.Action=="Reel" then return type(p.Intent)=="string" and (p.Intent=="Ease" or p.Intent=="Steady" or p.Intent=="Pull") end
 	if p.Action=="Control" then
 		return (p.Slot==1 or p.Slot==2) and (p.Intent=="Tap" or p.Intent=="Hold" or p.Intent=="Release") and
@@ -109,7 +111,7 @@ function Service:_owner(uid,s)
 	return owner,admission.Generation
 end
 function Service:_new(uid,a)
-	local s={SessionId=sessionKey(a),ExpeditionId=a.ExpeditionId,FrameId=a.FrameId,Generation=a.Generation,Phase="IDLE",
+	local s={SessionId=sessionKey(a),ExpeditionId=a.ExpeditionId,FrameId=a.FrameId,Generation=a.Generation,VehicleId=a.VehicleId,Phase="IDLE",SkillSerial=0,
 		PhaseEndsAt=0,Sequence=0,Aim=Capture.DefaultAim(a.FrameId),NextSonarAt=0,Sonar={},Reason=nil}
 	local adm=self.O.Aquarium:GetAdmission(uid)
 	s.PlotGeneration=adm and adm.Generation
@@ -125,7 +127,17 @@ function Service:_release(s)
 	if s.Claimed then
 		for _,e in ipairs(s.Claimed) do self.O.Encounter:Release(e,s.ReceiptId) end
 	end
-	s.Claimed=nil;s.ReceiptId=nil;s.Quality=nil;s.Count=nil;s.SchoolSizes=nil
+	s.Claimed=nil;s.ReceiptId=nil;s.Quality=nil;s.Count=nil;s.SchoolSizes=nil;s.Challenge=nil;s.SkillWon=nil
+end
+function Service:_abandon(uid,s)
+	local skill=s.Challenge~=nil or s.SkillWon==true
+	local target=skill and self.O.Encounter:Get(s.TargetId)
+	local a=skill and self.O.Vehicle:GetState(uid)
+	self:_release(s)
+	if target and self.O.Encounter.FailCaptureChallenge then
+		self.O.Encounter:FailCaptureChallenge(uid,target,a and a.Pose and a.Pose.Position)
+	end
+	return skill
 end
 function Service:_reset(uid,s,reason)
  if s.Tether then
@@ -133,7 +145,8 @@ function Service:_reset(uid,s,reason)
   if e and e.State=="RESTRAINED" then e.State="RECOVERY";e.StateSince=self.O.Now();e.StateEndsAt=e.StateSince+2 end
  end
 	if self.Pending[uid] then return false end
-	self:_release(s)
+	local wasSkill=self:_abandon(uid,s)
+	if wasSkill and s.AttemptId and not s.AttemptOutcome then s.AttemptOutcome="Miss";self:_outcome(uid,s,"Miss",reason or "Cancelled") end
 	s.Phase="IDLE";s.PhaseEndsAt=0;s.TargetId=nil;s.Result=nil;s.Reason=reason;s.BossMode=nil;s.Tether=nil;s.ActiveAbility=nil;s.AttemptId=nil;s.AttemptOutcome=nil;s.CaptureDeadline=nil;s.WindowStartedAt=nil;s.WindowId=nil;s.Aim=Capture.DefaultAim(s.FrameId)
 	self:_mode(uid,s,false)
 	return true
@@ -205,10 +218,11 @@ function Service:_outcome(uid,s,outcome,extra)
 	pcall(self.O.OnCaptureOutcome,uid,record)
 end
 function Service:_miss(uid,s,reason,now)
-	self:_release(s)
+	local wasSkill=self:_abandon(uid,s)
 	s.ActiveAbility=nil
 	if s.AttemptId and not s.AttemptOutcome then s.AttemptOutcome="Miss";self:_outcome(uid,s,"Miss",reason) end
 	self:_setResult(uid,s,nil,reason,now)
+	if wasSkill then self:_mode(uid,s,false) end
 	return false,reason
 end
 function Service:_expireWindow(uid,a,s,now)
@@ -228,7 +242,12 @@ function Service:_expireWindow(uid,a,s,now)
 	return true
 end
 function Service:_commit(uid,s)
-	if self.Pending[uid] or not s.Claimed or #s.Claimed<1 then return end
+	local now=self.O.Now()
+	if self.Pending[uid] or s.Phase~="RETRIEVING" or not s.Claimed or #s.Claimed<1 or now<s.PhaseEndsAt then return end
+	local a=self.O.Vehicle:GetState(uid)
+	local valid,why=self:_validateClaim(uid,a,s,"Retrieving",false)
+	if not valid then return self:_miss(uid,s,why,self.O.Now()) end
+	if not Catalog.Get(s.Claimed[1].SpeciesId).Boss and s.SkillWon~=true then return self:_miss(uid,s,"SkillRequired",self.O.Now()) end
 	local p={Uid=uid, Session=s,InitialAt=self.O.Now(), ExpeditionId=s.ExpeditionId, ReceiptId=s.ReceiptId, SpeciesId=s.Claimed[1].SpeciesId,
 		SizeClass=s.Claimed[1].SizeClass,Count=s.Count,Quality=s.Quality,SchoolSizes=s.SchoolSizes,NextAt=self.O.Now(),InFlight=false}
 	self.Pending[uid]=p;s.Saving=true;s.Reason="SecuringPod"
@@ -263,7 +282,7 @@ function Service:_trySave(p)
 		local now=self.O.Now()
 		if callOk and ok and type(receipt)=="table" and validId(receipt.SpecimenId) then
 			for _,e in ipairs(s.Claimed or {}) do self.O.Encounter:Secure(e,s.ReceiptId) end
-			s.Claimed=nil;s.Saving=false;self.Pending[p.Uid]=nil
+			s.Claimed=nil;s.Saving=false;s.SkillWon=nil;s.Challenge=nil;self.Pending[p.Uid]=nil
 			if p.CrashPending then
 				-- This exact pre-crash retrieved receipt is now durable; the
 				-- crash-escrow barrier may proceed. No stale successful-catch
@@ -306,7 +325,7 @@ function Service:_trySave(p)
 end
 function Service:_close(uid,a,s,now)
 	local d=device(s)
-	if a.Phase~="Capture" or sessionKey(a)~=s.SessionId then return self:_miss(uid,s,"SessionChanged",now) end
+	if a.Phase~="Capture" or a.Generation~=s.Generation or a.VehicleId~=s.VehicleId or a.FrameId~=s.FrameId or a.ExpeditionId~=s.ExpeditionId or sessionKey(a)~=s.SessionId then return self:_miss(uid,s,"SessionChanged",now) end
 	local e,why=self:_target(uid,a,s.TargetId)
 	if not e then return self:_miss(uid,s,why,now) end
 	local species=Catalog.Get(e.SpeciesId)
@@ -333,7 +352,9 @@ function Service:_close(uid,a,s,now)
 	local receiptId="capture/"..e.Id
 	-- IDs originate exclusively in the server encounter registry. All sweep
 	-- members are claimed synchronously before persistence can yield.
-	if not self.O.Encounter:Claim(e,receiptId,uid,now,now+d.Retrieve) then return self:_miss(uid,s,"Unavailable",now) end
+	local stage=species.Boss and "Retrieving" or "Stabilizing"
+	local claimEnd=species.Boss and now+d.Retrieve or nil
+	if not self.O.Encounter:Claim(e,receiptId,uid,now,claimEnd,stage,a.VehicleId,s.ExpeditionId,s.FrameId) then return self:_miss(uid,s,"Unavailable",now) end
 	s.Claimed={e};s.ReceiptId=receiptId;s.Quality=Capture.Quality(q)
 	if d.Kind=="Scoop" and e.SchoolId then
 		local histogram={Small=0,Standard=0,Large=0};histogram[e.SizeClass]+=1
@@ -346,15 +367,78 @@ function Service:_close(uid,a,s,now)
 			then
 				histogram[other.SizeClass]+=1
 				local fits=self:_capacity(uid,s,species,e.SpeciesId,e.SizeClass,#s.Claimed+1,code())
-				if fits and self.O.Encounter:Claim(other,receiptId,uid,now,now+d.Retrieve) then table.insert(s.Claimed,other)
+				if fits and self.O.Encounter:Claim(other,receiptId,uid,now,claimEnd,stage,a.VehicleId,s.ExpeditionId,s.FrameId) then table.insert(s.Claimed,other)
 				else histogram[other.SizeClass]-=1 end
 			end
 		end
 		if #s.Claimed>1 then s.Count=#s.Claimed;s.SchoolSizes=code() end
 	end
 	s.CapacityDetail=nil
-	s.Phase="RETRIEVING";s.PhaseStartedAt=now;s.PhaseEndsAt=now+d.Retrieve;s.Reason=nil
+	if species.Boss then
+		s.Phase="RETRIEVING";s.PhaseStartedAt=now;s.PhaseEndsAt=now+d.Retrieve;s.Reason=nil
+	else
+		-- Actual guard/recovery, true volume, capacity and LOS already passed.
+		-- Ordinary fish MUST now win their separate, reversible skill window.
+		-- The original aim timer is consumed, not silently restarted.
+		s.SkillSerial=(s.SkillSerial or 0)+1
+		local challengeId="skill/"..tostring(s.SkillSerial)
+		local seed=e.Seed+(e.WindowSerial or 0)*113+s.SkillSerial*37
+		s.Challenge=Skill.Begin(e.SpeciesId,challengeId,seed,now)
+		if not s.Challenge then return self:_miss(uid,s,"SkillUnavailable",now) end
+		s.CaptureDeadline=nil;s.WindowStartedAt=nil;s.WindowId=nil
+		s.Phase="CHALLENGE";s.PhaseStartedAt=now;s.PhaseEndsAt=s.Challenge.EndsAt;s.Reason=nil
+	end
 	return true
+end
+function Service:_validateClaim(uid,a,s,stage,geometry)
+	if not a or a.Phase~="Capture" or a.Generation~=s.Generation or a.VehicleId~=s.VehicleId or a.FrameId~=s.FrameId or a.ExpeditionId~=s.ExpeditionId or sessionKey(a)~=s.SessionId then return false,"SessionChanged" end
+	if not s.Claimed or #s.Claimed<1 or #s.Claimed>7 then return false,"Unavailable" end
+	local primary=s.Claimed[1];local species=Catalog.Get(primary.SpeciesId)
+	if not species or (s.Count or 1)~=#s.Claimed then return false,"Unavailable" end
+	local histogram={Small=0,Standard=0,Large=0}
+	local volume=geometry and Capture.ToWorld(a.Pose,s.Aim,device(s),s.ActiveAbility,s.RoleScale) or nil
+	local reach=device(s).Reach+device(s).Radius.Magnitude+4
+	for _,e in ipairs(s.Claimed) do
+		if self.O.Encounter:Get(e.Id)~=e or not self.O.Encounter:CanSee(uid,e) or e.WaterType~=a.WaterType or e.SpeciesId~=primary.SpeciesId or e.Claim~=s.ReceiptId or e.ClaimOwner~=uid or e.ClaimStage~=stage or e.ClaimVehicleId~=a.VehicleId or e.ClaimExpeditionId~=s.ExpeditionId or e.ClaimFrameId~=s.FrameId then return false,"Unavailable" end
+		if not Catalog.ValidSize(e.SizeClass) or (#s.Claimed>1 and (not primary.SchoolId or e.SchoolId~=primary.SchoolId)) then return false,"Unavailable" end
+		histogram[e.SizeClass]+=1
+		-- While stabilizing, a real departure/cover breaks the attempt. At
+		-- successful closure recheck every exact contact volume, including every
+		-- reserved school member. Already-retrieving specimens are within the
+		-- accepted device and need no new world contact after the close.
+		if stage=="Stabilizing" then
+			if (e.Position-a.Pose.Position).Magnitude>reach then return false,"OutsideReach" end
+			if not self.O.ClearPath(a.Pose.Position,e.Position,e,a) then return false,"Obstructed" end
+			if geometry and not Capture.InVolume(volume,e.Position) then return false,"MissedVolume" end
+		end
+	end
+	if #s.Claimed>1 and s.SchoolSizes~=string.format("%d/%d/%d",histogram.Small,histogram.Standard,histogram.Large) then return false,"Unavailable" end
+	-- Validate the exact authoritative capacity at both transition boundaries;
+	-- don't repeatedly clone the economy DTO on every hold heartbeat.
+	if geometry or stage=="Retrieving" then return self:_capacity(uid,s,species,primary.SpeciesId,primary.SizeClass,s.Count or 1,s.SchoolSizes) end
+	return true
+end
+function Service:_stepChallenge(uid,a,s,now)
+	if not s.Challenge then return self:_miss(uid,s,"SkillUnavailable",now) end
+	local can,why=self:_validateClaim(uid,a,s,"Stabilizing",false)
+	if not can then return self:_miss(uid,s,why,now) end
+	local result=Skill.Advance(s.Challenge,now)
+	if not result then return true end
+	if result~="Complete" then return self:_miss(uid,s,result,now) end
+	can,why=self:_validateClaim(uid,a,s,"Stabilizing",true)
+	if not can then return self:_miss(uid,s,why,now) end
+	local d=device(s)
+	-- Synchronous exact registry transition, no yield or reward. Only after
+	-- the genuine server skill win can any observer animate final transfer.
+	for _,e in ipairs(s.Claimed) do
+		if not self.O.Encounter:BeginRetrieve(e,s.ReceiptId,uid,now,now+d.Retrieve,a.VehicleId,s.ExpeditionId,s.FrameId) then return self:_miss(uid,s,"Unavailable",now) end
+	end
+	s.SkillWon=true;s.Challenge=nil;s.Phase="RETRIEVING";s.PhaseStartedAt=now;s.PhaseEndsAt=now+d.Retrieve;s.Reason=nil
+	return true
+end
+function Service:IsChallengeActive(uid,generation,expeditionId)
+	local s=self.Sessions[uid];local a=self.O.Vehicle:GetState(uid)
+	return s~=nil and s.Phase=="CHALLENGE" and s.Challenge~=nil and s.Generation==generation and s.ExpeditionId==expeditionId and a~=nil and a.Generation==generation and a.VehicleId==s.VehicleId and a.FrameId==s.FrameId and a.ExpeditionId==expeditionId and a.Phase=="Capture" and sessionKey(a)==s.SessionId
 end
 function Service:Handle(uid,payload)
 	if not self.Live or type(uid)~="number" or uid~=uid or uid<=0 or uid%1~=0 or uid==math.huge or type(payload)~="table" then return false,"InvalidRequest" end
@@ -374,10 +458,17 @@ function Service:Handle(uid,payload)
 		end
 	end
 	local action=payload.Action
-	if action~="Sonar" and action~="Enter" and action~="Aim" and action~="Grab" and action~="Cancel" and action~="Reel" and action~="Control" then return false,"InvalidAction" end
+	if not actionKeys[action] then return false,"InvalidAction" end
 	s.Sequence=payload.Sequence
 	local d=device(s)
-	if action=="Control" then
+	if s.Phase=="CHALLENGE" and action~="ChallengeHold" and action~="Cancel" then return false,"CaptureBusy" end
+	if action=="ChallengeHold" then
+		if s.Phase~="CHALLENGE" or not s.Challenge or payload.ChallengeId~=s.Challenge.Id then return false,"StaleChallenge" end
+		local ok,reason=self:_stepChallenge(uid,a,s,now)
+		if not ok then return false,reason end
+		if s.Phase=="RETRIEVING" then return true end
+		return Skill.SetHeld(s.Challenge,payload.Held,now)
+	elseif action=="Control" then
 		if s.Phase~="IDLE" and s.Phase~="AIM" and payload.Intent~="Release" then return false,"CaptureBusy" end
 		local targetId=payload.TargetId
 		if s.Phase=="AIM" and targetId~=s.TargetId and payload.Intent~="Release" then return false,"SelectTargetFirst" end
@@ -541,7 +632,9 @@ function Service:Step(uidList)
 		end
 		if s then self.Control:Step(uid,a,s.SessionId,s.PlotGeneration,not self.Pending[uid] and (s.Phase=="IDLE" or s.Phase=="AIM")) else self.Control:Remove(uid) end
 		if s and not self.Pending[uid] then
-			if s.Phase=="TETHER" then self:_stepTether(uid,a,s,now)
+			if (s.Phase=="AIM" or s.Phase=="DEPLOY" or s.Phase=="CHALLENGE" or s.Phase=="RETRIEVING") and a.Phase~="Capture" then self:_reset(uid,s,"CaptureExited")
+			elseif s.Phase=="TETHER" then self:_stepTether(uid,a,s,now)
+			elseif s.Phase=="CHALLENGE" then self:_stepChallenge(uid,a,s,now)
 			elseif s.Phase=="DEPLOY" and now>=s.PhaseEndsAt and (not s.CaptureDeadline or s.PhaseEndsAt<=s.CaptureDeadline+1e-6 and now-s.CaptureDeadline<=.15) then self:_close(uid,a,s,now)
 			elseif s.CaptureDeadline and now>=s.CaptureDeadline and (s.Phase=="AIM" or s.Phase=="DEPLOY" or s.Phase=="MISSED" and s.Reason~="CaptureWindowExpired") then self:_expireWindow(uid,a,s,now)
 			elseif s.Phase=="RETRIEVING" and now>=s.PhaseEndsAt then self:_commit(uid,s)
@@ -550,8 +643,6 @@ function Service:Step(uidList)
 					s.Phase="AIM";s.Reason=nil
 				else self:_reset(uid,s,nil) end
 			elseif s.Phase=="RESULT" and now>=s.PhaseEndsAt then self:_reset(uid,s,nil)
-			elseif (s.Phase=="AIM" or s.Phase=="DEPLOY" or s.Phase=="RETRIEVING") and a.Phase~="Capture" then
-				self:_reset(uid,s,"CaptureExited")
 			end
 		end
 	end
@@ -598,7 +689,7 @@ function Service:Snapshot(uid)
 	for _,b in ipairs(s.Sonar) do if now<b.ExpiresAt then table.insert(sonar,b) end end
 	return {SessionId=s.SessionId,ExpeditionId=s.ExpeditionId,ServerTime=now,Phase=s.Phase,FrameId=s.FrameId,Target=target,Volume=volume,
 		Creatures=creatures,CaptureEnabled=enabled,Reason=reason,
-		PhaseStartedAt=s.PhaseStartedAt,PhaseEndsAt=s.PhaseEndsAt,Result=s.Result,Sonar=sonar,SonarReadyAt=s.NextSonarAt,SonarAt=s.SonarAt,SonarOrigin=s.SonarOrigin,SonarRange=s.SonarRangeEffective,
+		PhaseStartedAt=s.PhaseStartedAt,PhaseEndsAt=s.PhaseEndsAt,Challenge=Skill.Snapshot(s.Challenge,now),Result=s.Result,Sonar=sonar,SonarReadyAt=s.NextSonarAt,SonarAt=s.SonarAt,SonarOrigin=s.SonarOrigin,SonarRange=s.SonarRangeEffective,
 		PodCount=owner and owner.PodCount or 0,PodCapacity=owner and owner.PodCapacity or d.Capacity,LargePodCount=owner and owner.LargePodCount or 0,LargePodCapacity=owner and owner.LargePodCapacity or d.LargeCapacity or 0,PodMassKg=owner and owner.PodMassKg,PodMassCapacityKg=owner and owner.PodMassCapacityKg,LargePodMassKg=owner and owner.LargePodMassKg,LargePodMassCapacityKg=owner and owner.LargePodMassCapacityKg,PodFishCount=owner and owner.PodFishCount,LargePodFishCount=owner and owner.LargePodFishCount,CargoOverLimit=owner and owner.CargoOverLimit==true,CapacityDetail=s.CapacityDetail,
 		Saving=s.Saving==true,Sequence=s.Sequence,LocalAim=s.Aim,BossMode=s.BossMode,Tether=Boss.Snapshot(s.Tether),ActiveAbility=activeAbility,RoleScale=s.RoleScale,AbilityEndsAt=a.AbilityEndsAt,AbilityReadyAt=a.AbilityReadyAt,Control=self.Control:Snapshot(uid,a,s.SessionId,owner,s.PlotGeneration),NearbyControlEffects=self.Control:NearbyEffects(uid,a.Pose.Position,a.WaterType),Hold=self.O.Encounter.HoldFor and self.O.Encounter:HoldFor(uid) or nil,MantaTiming=mantaTiming,CaptureDeadline=s.CaptureDeadline,CaptureRemaining=s.CaptureDeadline and math.max(0,s.CaptureDeadline-now) or nil,WindowStartedAt=s.WindowStartedAt,WindowDuration=s.CaptureDeadline and s.WindowStartedAt and s.CaptureDeadline-s.WindowStartedAt or nil,WindowActive=s.CaptureDeadline~=nil and now<s.CaptureDeadline and (s.Phase=="AIM" or s.Phase=="DEPLOY" or s.Phase=="MISSED")}
 end
@@ -640,7 +731,7 @@ function Service:MarkCrashResolved(uid,expeditionId)
 end
 function Service:OnCreatureHit(uid,generation,kind)
 	local s=self.Sessions[uid]
-	if not s or s.Generation~=generation or s.Phase~="DEPLOY" or self.Pending[uid] then return false end
+	if not s or s.Generation~=generation or (s.Phase~="DEPLOY" and s.Phase~="CHALLENGE") or self.Pending[uid] then return false end
 	if kind=="Burst" or kind=="MudBurst" or kind=="Hold" then self:_miss(uid,s,"InterruptedByAttack",self.O.Now());return true end
 	return false
 end

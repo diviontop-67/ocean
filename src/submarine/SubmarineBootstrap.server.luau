@@ -468,7 +468,10 @@ local function onDock(uid,gen,plotGen,receipt,reason,expeditionId,crashSeq)
 end
 
 local function bound(method)return function(...)return adapter[method](adapter,...)end end
-vehicle=Service.new({Now=now,WorldSessionId=sid,DockPose=bound("DockPose"),RegionAt=bound("RegionAt"),FilterMotion=bound("FilterMotion"),
+vehicle=Service.new({
+	CanUseAbility=function(uid,generation,expeditionId)
+		return capture~=nil and not capture:IsChallengeActive(uid,generation,expeditionId)
+	end,Now=now,WorldSessionId=sid,DockPose=bound("DockPose"),RegionAt=bound("RegionAt"),FilterMotion=bound("FilterMotion"),
 	CreateVehicle=bound("CreateVehicle"),MoveVehicle=bound("MoveVehicle"),DestroyVehicle=bound("DestroyVehicle"),
 	CanBoard=function(uid,plotId,pose,id)local owner=aquarium:GetOwnerState(uid);return owner~=nil and owner.ActiveFrame==id and adapter:CanBoard(uid,plotId,pose,id)end,OnBoard=bound("OnBoard"),OnExit=bound("OnExit"),IsLiving=bound("IsLiving"),
 	CurrentAdmission=function(uid,gen,plotId)

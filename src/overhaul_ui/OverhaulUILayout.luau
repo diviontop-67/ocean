@@ -96,10 +96,38 @@ function L.layout(width,height,insets,input,mode,opts)
   m.Quickbar=rect(x+(w-math.min(212,w-2*p))/2,m.Management.Y-110,math.min(212,w-2*p),44)
   m.Visitor=rect(x+p,targetY,math.min(224,w-2*p),53)
  end
+ -- During an accepted skill stage the ordinary weapon/aim row is not
+ -- actionable. Use the free center-bottom lane, above one Hold and Cancel
+ -- pair, without moving the ship status or native thumb controls.
+ if opts.Challenge==true and flight(mode) then
+  local laneL,laneR=x+p,right-p;local py=bottom-p-54;local gaugeY=py-90;local separateGauge=false
+  if touch then
+   laneL=math.max(laneL,m.LeftStick.X+m.LeftStick.W+gap);laneR=math.min(laneR,m.RightStick.X-gap,m.Rise.X-gap,m.RollLeft.X-gap)
+   if not portrait then laneL=math.max(laneL,m.Status.X+m.Status.W+gap)
+   elseif laneR-laneL<148 then
+    -- Very narrow transient portrait leaves the full-width instrument
+    -- above the lowest movement/status rail while the touch pair stays low.
+    separateGauge=true;gaugeY=math.min(m.Pods.Y,m.RollRight.Y,m.RollLeft.Y)-90
+   end
+  elseif m.Status then
+   if portrait and m.Status.X>x+p+8 then separateGauge=true;gaugeY=m.Pods.Y-90
+   else laneL=math.max(laneL,m.Status.X+m.Status.W+gap)end
+  end
+  local available=math.max(1,laneR-laneL);local actionCenter=(laneL+laneR)*.5
+  local gaugeL,gaugeR=if separateGauge then x+p else laneL,if separateGauge then right-p else laneR
+  local gaugeW=math.floor(math.min(480,gaugeR-gaugeL));local center=math.clamp(x+w*.5,gaugeL+gaugeW*.5,gaugeR-gaugeW*.5);local gaugeX=math.floor(center-gaugeW*.5+.5)
+  local cancelW=if available>=246 then 74 else 44;local holdW=math.floor(math.min(176,math.max(44,available-cancelW-gap)))
+  local actionsW=holdW+cancelW+gap;if actionsW<=available then actionCenter=math.clamp(center,laneL+actionsW*.5,laneR-actionsW*.5)end;local actionX=math.floor(actionCenter-actionsW*.5+.5)
+  -- Transient narrow portrait leaves Cancel in its original separate
+  -- touch lane if two true hit targets cannot fit between the sticks.
+  if actionsW>available and touch and portrait then m.Primary=rect(laneL,py,math.max(44,math.floor(available)),54)
+  else m.Primary=rect(actionX+cancelW+gap,py,holdW,54);m.Secondary=rect(actionX,py+5,cancelW,44) end
+  m.Challenge=rect(gaugeX,gaugeY,gaugeW,84)
+ end
  -- Optional mini-map lane: never reserved by default or overlap normal
  -- primary controls. Chart remains available when no lane fits.
  local mapW=math.clamp(math.floor(w*.19),160,220);local mapH=math.floor(mapW*.70)
- if w>=880 then m.MapMini=rect(right-p-mapW,topY+52,mapW,mapH)
+ if opts.Challenge==true then m.MapMini=nil elseif w>=880 then m.MapMini=rect(right-p-mapW,topY+52,mapW,mapH)
  elseif portrait and h>=530 then m.MapMini=rect(right-p-mapW,targetY+70,mapW,mapH)end
  if m.MapMini then
   if not L.inside(m.MapMini,s) then m.MapMini=nil

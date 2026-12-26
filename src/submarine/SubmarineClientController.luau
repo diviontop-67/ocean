@@ -14,6 +14,17 @@ local BindingCatalog=if script and script.Parent then require(game:GetService("R
 local DEFAULT_KEYS=BindingCatalog.BindingDefaults
 local VALID_KEY=BindingCatalog.AllowedBindingKeys
 local MOTION_ACTION={Forward={"Surge",1},Reverse={"Surge",-1},StrafeLeft={"Strafe",-1},StrafeRight={"Strafe",1},Rise={"Heave",1},Dive={"Heave",-1},RollLeft={"Roll",-1},RollRight={"Roll",1}}
+-- Real physical edge identity, deliberately independent of capture phase.
+-- A grab button held across the authoritative skill transition is not a
+-- fresh skill press, even if Roblox reports a duplicate InputBegan.
+local function primarySource(input)
+	if input.UserInputType==Enum.UserInputType.MouseButton1 then return "Mouse1"end
+	if tostring(input.UserInputType):match("Gamepad%d+$")then
+		if input.KeyCode==Enum.KeyCode.ButtonA then return "PadA"end
+		if input.KeyCode==Enum.KeyCode.ButtonR2 then return "PadR2"end
+	end
+	return nil
+end
 local MOD=4294967296
 local function finite(x)return type(x)=="number"and x==x and math.abs(x)<math.huge end
 local function uint(x)return finite(x)and x>=0 and x<MOD and x==math.floor(x)end
@@ -30,7 +41,9 @@ function Client.new(opts)
 	self.StateChanged=opts.StateChanged;self.ResultChanged=opts.ResultChanged
 	self.PrimaryAction=opts.PrimaryAction;self.CaptureAction=opts.CaptureAction;self.ReleaseAction=opts.ReleaseAction;self.AimDelta=opts.AimDelta;self.Settings=opts.Settings or {}
 	self.MapAction=opts.MapAction;self.MapModalOpen=opts.MapModalOpen;self.MapHeld={}
-	self.Camera=Camera.new({World=self.World,Player=self.Player,Settings=self.Settings})
+	self.PrimaryHeld={}
+	self.Camera=Camera.new({World=self.World,Player=self.Player,Settings=self.Settings,
+		SoftFocusProvider=opts.SoftFocusProvider,SoftFocusEnabledProvider=function()return self:_active()==true end})
 	self.Connection={};self.Sources={};self.State=nil;self.Sequence=0;self.RequestId=0
 	self.Enabled=true;self.Focused=true;self.Context="Flight";self.Started=false
 	self.Accumulator=0;self.ReleaseLatch=false;self.LastReleased=nil;self.Model=nil;self.Root=nil
@@ -59,11 +72,33 @@ function Client:_active()
 		and self.Context~="InteractionModal"and self.World:GetAttribute("StormMenuActive")~=true
 		and self.Input:GetFocusedTextBox()==nil
 end
+function Client:_suppressSoftFocus()
+	if type(self.Camera.SuppressSoftFocus)=="function"then self.Camera:SuppressSoftFocus()end
+end
+function Client:_challengeActive()
+	local state,view=self.State,self.CapturePresentation
+	return state~=nil and state.Phase=="Capture" and view~=nil and view.SessionId==state.ExpeditionId and view.Phase=="CHALLENGE"
+end
+function Client:_latchPrimaryKeys()
+	-- InputEnded can be swallowed by OS focus loss. Poll only the actual
+	-- current devices on re-entry so a held grab cannot become a skill hold.
+	local ok,down=pcall(function()return self.Input:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)end)
+	if ok then self.PrimaryHeld.Mouse1=if down then true else nil end
+	local okPad,items=pcall(function()return self.Input:GetGamepadState(Enum.UserInputType.Gamepad1)end)
+	if okPad and type(items)=="table"then
+		self.PrimaryHeld.PadA=nil;self.PrimaryHeld.PadR2=nil
+		for _,item in ipairs(items)do
+			local source=primarySource(item)
+			if source and source~="Mouse1" and (item.UserInputState==Enum.UserInputState.Begin or item.UserInputState==Enum.UserInputState.Change and (typeof(item.Position)=="Vector3" and item.Position.Z>.12 or item.KeyCode==Enum.KeyCode.ButtonA))then self.PrimaryHeld[source]=true end
+		end
+	end
+end
 function Client:setHeldAxis(axis,value,source)
 	if not AXIS[axis]or type(source or "Touch")~="string"or # (source or "Touch")>32 then return false end
 	source=source or "Touch"
 	local by=self.Sources[axis]or {};self.Sources[axis]=by
 	if not self:_active()or not finite(value)or math.abs(value)<.001 then by[source]=nil;return true end
+	if (axis=="Yaw"or axis=="Pitch")and math.abs(value)>.12 then self:_suppressSoftFocus()end
 	if source:sub(1,6)=="Touch:"and(axis=="Yaw"or axis=="Pitch")then value*=self:_sensitivity()end
 	by[source]=math.clamp(value,if axis=="Brake"then 0 else -1,1);return true
 end
@@ -86,11 +121,11 @@ function Client:setInputEnabled(enabled)
 	enabled=enabled==true
 	if self.Enabled==enabled then return end
 	self.Enabled=enabled
-	if not enabled then self:_clear(true)end
+	if not enabled then self:_suppressSoftFocus();self:_clear(true)end
 end
 function Client:setContext(context)
 	if context~="Flight"and context~="Capture"and context~="InteractionModal"then return false end
-	if context~=self.Context then self.Context=context;self:_clear(true)end
+	if context~=self.Context then self.Context=context;if context=="InteractionModal"then self:_suppressSoftFocus()end;self:_clear(true)end
 	return true
 end
 function Client:setCaptureTarget(targetPosition)self.CaptureTarget=targetPosition end
@@ -108,6 +143,7 @@ function Client:invoke(action,value)
 	if not s or type(action)~="string"then return false end
 	if action=="Board"and s.CanBoard~=true then return false end
 	if action=="Dock"and s.CanDock~=true then return false end
+	if action=="UseAbility"and self:_challengeActive()then return false end
 	self.RequestId=(self.RequestId+1)%MOD
 	self.Remotes.SubAction:FireServer({Generation=s.Generation,RequestId=self.RequestId,Action=action,Value=value})
 	return true
@@ -168,12 +204,17 @@ function Client:_sensitivity()
 end
 function Client:_mouseStart(mode)
 	if self.MouseMode~=nil then return end
-	self.MousePrevious=self.Input.MouseBehavior;self.MouseMode=mode
+	self.MousePrevious=self.Input.MouseBehavior;self.MouseMode=mode;self:_suppressSoftFocus()
 	pcall(function()self.Input.MouseBehavior=Enum.MouseBehavior.LockCurrentPosition end)
 end
 function Client:_began(input,processed)
 	local kind=input.UserInputType;local k=input.KeyCode
 	if not k then return end
+	local primary=primarySource(input)
+	if primary then
+		if self.PrimaryHeld[primary]then return end
+		self.PrimaryHeld[primary]=true -- even a GUI-processed press must release
+	end
 	local axis,value,logical=self:_motionKey(k)
 	-- The sole keyboard map route uses the confirmed symbolic binding.
 	-- Latch across UI open/close callbacks: _clear() neutralizes flight, but
@@ -216,7 +257,7 @@ function Client:_began(input,processed)
 		if self.CaptureAction then self.CaptureAction("Ability")end;return
 	end
 	if k==Enum.KeyCode.One or k==Enum.KeyCode.Two or k==Enum.KeyCode.DPadLeft or k==Enum.KeyCode.DPadRight
-		or(self.Context=="Capture"and not self:_holdActive()and(k==Enum.KeyCode.ButtonL1 or k==Enum.KeyCode.ButtonR1))then
+		or(self.Context=="Capture"and not self:_challengeActive()and not self:_holdActive()and(k==Enum.KeyCode.ButtonL1 or k==Enum.KeyCode.ButtonR1))then
 		if self.CaptureAction then self.CaptureAction(if k==Enum.KeyCode.One or k==Enum.KeyCode.DPadLeft or k==Enum.KeyCode.ButtonL1 then "Slot1"else "Slot2")end
 		return
 	end
@@ -235,6 +276,8 @@ function Client:_began(input,processed)
 	end
 end
 function Client:_ended(input)
+	local primary=primarySource(input)
+	if primary then self.PrimaryHeld[primary]=nil end
 	if input.UserInputType==Enum.UserInputType.Keyboard and self.MapHeld[input.KeyCode.Name]then self.MapHeld[input.KeyCode.Name]=nil;return end
 	local touch=self.Touches[input]
 	if touch then
@@ -277,7 +320,7 @@ function Client:_changed(input,processed)
 		local sensitivity=self:_sensitivity()
 		if self.MouseMode=="Steer"then self.MouseDelta+=d*sensitivity
 		elseif self.MouseMode=="Orbit"then self.Camera:orbitBy(-d.X*.006*sensitivity,-d.Y*.006*sensitivity)
-		elseif not processed and self.Context=="Capture"and self.AimDelta then self.AimDelta(d.X*.004*sensitivity,-d.Y*.004*sensitivity,0)end
+		elseif not processed and self.Context=="Capture"and not self:_challengeActive()and self.AimDelta then self.AimDelta(d.X*.004*sensitivity,-d.Y*.004*sensitivity,0)end
 	elseif input.UserInputType==Enum.UserInputType.MouseWheel and not processed then
 		if self.Context=="Capture"and self.CapturePresentation and self.CapturePresentation.Phase=="AIM"
 			and (self.Input:IsKeyDown(Enum.KeyCode.LeftAlt)or self.Input:IsKeyDown(Enum.KeyCode.RightAlt))and self.AimDelta then
@@ -298,7 +341,7 @@ function Client:_gamepad(dt)
 	if orbit then
 		self.Camera:orbitBy(-shape(r.X)*dt*1.8*self:_sensitivity(),shape(r.Y)*dt*1.6*self:_sensitivity())
 		self:setHeldAxis("Yaw",0,"Pad");self:setHeldAxis("Pitch",0,"Pad")
-	elseif self.Context=="Capture"and not down(if southpaw then Enum.KeyCode.ButtonL3 else Enum.KeyCode.ButtonR3)then
+	elseif self.Context=="Capture"and not self:_challengeActive()and not down(if southpaw then Enum.KeyCode.ButtonL3 else Enum.KeyCode.ButtonR3)then
 		self:setHeldAxis("Yaw",0,"Pad");self:setHeldAxis("Pitch",0,"Pad")
 		if self.AimDelta then
 			local reach=self.CapturePresentation and self.CapturePresentation.Phase=="AIM"and pos(Enum.KeyCode.ButtonL2).Z>.5
@@ -306,7 +349,7 @@ function Client:_gamepad(dt)
 		end
 	else self:setHeldAxis("Yaw",shape(r.X)*self:_sensitivity(),"Pad");self:setHeldAxis("Pitch",shape(r.Y)*self:_sensitivity(),"Pad")end
 	if self.Context=="Capture"then
-		self:setHeldAxis("Heave",0,"Pad");self:setHeldAxis("Roll",if self:_holdActive()then (if down(Enum.KeyCode.ButtonR1)then 1 else 0)-(if down(Enum.KeyCode.ButtonL1)then 1 else 0)else 0,"Pad")
+		self:setHeldAxis("Heave",0,"Pad");self:setHeldAxis("Roll",if self:_holdActive()or self:_challengeActive()then (if down(Enum.KeyCode.ButtonR1)then 1 else 0)-(if down(Enum.KeyCode.ButtonL1)then 1 else 0)else 0,"Pad")
 	else
 		self:setHeldAxis("Heave",math.clamp(pos(Enum.KeyCode.ButtonR2).Z-pos(Enum.KeyCode.ButtonL2).Z,-1,1),"Pad")
 		self:setHeldAxis("Roll",(if down(Enum.KeyCode.ButtonR1)then 1 else 0)-(if down(Enum.KeyCode.ButtonL1)then 1 else 0),"Pad")
@@ -337,7 +380,7 @@ function Client:_send(dt)
 	self.Remotes.SubInput:FireServer(q)
 end
 function Client:start()
-	if self.Started then return end;self.Started=true
+	if self.Started then return end;self.Started=true;self:_latchPrimaryKeys()
 	local function add(signal,fn)self.Connection[#self.Connection+1]=signal:Connect(fn)end
 	add(self.Remotes.SubState.OnClientEvent,function(state)self:_acceptState(state)end)
 	add(self.Remotes.SubResult.OnClientEvent,function(r)
@@ -347,14 +390,14 @@ function Client:start()
 	add(self.Input.InputBegan,function(i,p)self:_began(i,p)end)
 	add(self.Input.InputEnded,function(i)self:_ended(i)end)
 	add(self.Input.InputChanged,function(i,p)self:_changed(i,p)end)
-	add(self.Input.WindowFocusReleased,function()self.Focused=false;self.MapHeld={};self:_clear(true)end)
+	add(self.Input.WindowFocusReleased,function()self.Focused=false;self.MapHeld={};self:_suppressSoftFocus();self:_clear(true)end)
 	add(self.Input.WindowFocused,function()
 		self.Focused=true;self.MapHeld={};self:_clear(false)
 		-- Focus loss can swallow InputEnded. Suppress an already-held map
 		-- key on re-entry, without blocking the next deliberate press.
-		self:_latchMappedKey()
+		self:_latchMappedKey();self:_latchPrimaryKeys()
 	end)
-	add(self.Input.TextBoxFocused,function()self:_clear(true)end)
+	add(self.Input.TextBoxFocused,function()self:_suppressSoftFocus();self:_clear(true)end)
 	add(self.Player.CharacterRemoving,function()self:_clear(true);self.Camera:release()end)
 	add(self.Run.Heartbeat,function(dt)self:_send(dt)end)
 	self.RenderName="TT_V12SubmarineCamera_"..tostring(self.Player.UserId)

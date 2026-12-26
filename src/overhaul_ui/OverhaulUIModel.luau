@@ -17,29 +17,45 @@ U.MerchantPanels={FrameDealer='Hangar',FrameEngineer='FrameEngineer',UtilityDeal
 U.MerchantNames={};for _,id in ipairs(Merchant.Ids)do U.MerchantNames[id]=Merchant.Definitions[id].Name end
 U.WeaponOrder={"BubbleRepeater","SonicDisruptor","TetherHarpoon","ArcLance"}
 local terminal={Docked=true,Docking=true,Recall=true,Crash=true};local phases={Docked=true,Docking=true,Recall=true,Crash=true,Flight=true,Capture=true}
-local activeCapture={AIM=true,DEPLOY=true,RETRIEVING=true,TETHER=true}
+local activeCapture={AIM=true,DEPLOY=true,CHALLENGE=true,RETRIEVING=true,TETHER=true}
 function U.new(userId)
  return setmetatable({UserId=userId,SessionId=nil,Vehicle=nil,Capture=nil,Private=nil,PublicPlots=nil,ViewedPlot=nil,Weapon=nil,Panel=nil,Pending=nil,LastReceipt=nil,SelectedFrame="GUPPY-01",SelectedSlot=1,SelectedSpecimen=nil,Selection=nil,Context={},Research=nil,WorldEvent=nil,SelectedWeaponSlot=1},U)
 end
 function U:setSession(sid)
  if not nonempty(sid) then sid=nil end;if sid==self.SessionId then return false end
- self.SessionId=sid;self.Vehicle=nil;self.Capture=nil;self.Private=nil;self.PublicPlots=nil;self.ViewedPlot=nil;self.Weapon=nil;self.Pending=nil;self.LastReceipt=nil;self.Panel=nil
+ self.SessionId=sid;self.Vehicle=nil;self.Capture=nil;self.LastRetiredChallengeId=nil;self.Private=nil;self.PublicPlots=nil;self.ViewedPlot=nil;self.Weapon=nil;self.Pending=nil;self.LastReceipt=nil;self.Panel=nil
  self.SelectedFrame="GUPPY-01";self.SelectedSlot=1;self.SelectedSpecimen=nil;self.Selection=nil;self.Context={};self.Research=nil;self.WorldEvent=nil;self.SelectedWeaponSlot=1;self.Merchant=nil;self.MerchantRevision=nil;self.MerchantClock=nil;self.PassState=nil;self.PassQuote=nil;self.MoneyChoice=nil;return true
 end
 function U:vehicle(s)
  if type(s)~="table" or s.OwnerUserId~=self.UserId or s.WorldSessionId~=self.SessionId or not nonempty(self.SessionId) or not finite(s.Generation) or not finite(s.Revision) or not phases[s.Phase] then return false end
  local old=self.Vehicle
  if old and (s.Generation<old.Generation or (s.Generation==old.Generation and s.Revision<old.Revision)) then return false end
- if old and (s.Generation~=old.Generation or s.ExpeditionId~=old.ExpeditionId) then self.Capture=nil;self.Weapon=nil;self.Selection=nil;self.Research=nil;self.SelectedWeaponSlot=1 end
+ if old and (s.Generation~=old.Generation or s.ExpeditionId~=old.ExpeditionId) then self.Capture=nil;self.LastRetiredChallengeId=nil;self.Weapon=nil;self.Selection=nil;self.Research=nil;self.SelectedWeaponSlot=1 end
  if s.Phase~='Docked' or s.DockBusy==true or old and old.Generation~=s.Generation then self.Merchant=nil end;self.Vehicle=s
  if terminal[s.Phase] then self.Capture=nil;self.Selection=nil;self.Weapon=nil;self.Research=nil end
  return true
+end
+-- Authoritative, current-attempt skill data. The client only presents
+-- accepted normalized samples; no success or progress is inferred locally.
+function U.challengeView(s,now)
+ if type(s)~='table' or s.Phase~='CHALLENGE' or not finite(s.ServerTime) then return nil end
+ local d=s.Challenge;if type(d)~='table' or not nonempty(d.Id) or type(d.Held)~='boolean' then return nil end
+ for _,key in ipairs({'Target01','BandCenter01','BandWidth01','Progress01','TimeLeft01'})do local n=d[key];if not finite(n) or n<0 or n>1 then return nil end end
+ if d.BandWidth01<=0 or not finite(d.StartedAt) or not finite(d.EndsAt) or not finite(d.ServerTime) or d.StartedAt>=d.EndsAt or d.ServerTime<d.StartedAt or d.ServerTime>s.ServerTime or d.EndsAt-d.StartedAt>120 then return nil end
+ local at=if finite(now) then math.max(now,d.ServerTime) else d.ServerTime;local left=math.min(d.TimeLeft01,math.clamp((d.EndsAt-at)/(d.EndsAt-d.StartedAt),0,1))
+ return {Id=d.Id,Target01=d.Target01,BandCenter01=d.BandCenter01,BandWidth01=d.BandWidth01,Progress01=d.Progress01,TimeLeft01=left,Held=d.Held,StartedAt=d.StartedAt,EndsAt=d.EndsAt,ServerTime=d.ServerTime,CanHold=at<d.EndsAt and left>0}
 end
 function U:capture(s)
  local v=self.Vehicle
  if type(s)~="table" or not nonempty(self.SessionId) or not v or terminal[v.Phase] or s.SessionId~=(if nonempty(v.ExpeditionId) then v.ExpeditionId else tostring(v.WorldSessionId)..":"..tostring(v.Generation)..":"..tostring(v.VehicleId)) or not finite(s.ServerTime) or type(s.Phase)~="string" then return false end
  if s.ExpeditionId and s.ExpeditionId~=v.ExpeditionId then return false end
  if self.Capture and s.ServerTime<self.Capture.ServerTime then return false end
+ local oldChallenge=self.Capture and U.challengeView(self.Capture,self.Capture.ServerTime)
+ if s.Phase=='CHALLENGE' then
+  local view=U.challengeView(s,s.ServerTime);if not view or view.Id==self.LastRetiredChallengeId then return false end
+  if oldChallenge and view.Id==oldChallenge.Id and (view.ServerTime<oldChallenge.ServerTime or view.StartedAt~=oldChallenge.StartedAt or view.EndsAt~=oldChallenge.EndsAt) then return false end
+  if oldChallenge and view.Id~=oldChallenge.Id then self.LastRetiredChallengeId=oldChallenge.Id end
+ elseif oldChallenge then self.LastRetiredChallengeId=oldChallenge.Id end
  self.Capture=s;self.Selection=nil;self.Weapon=if type(s.Control)=="table" then s.Control else nil
  if self.Weapon and not self:controlSlot(self.SelectedWeaponSlot) then self.SelectedWeaponSlot=if self:controlSlot(1) then 1 elseif self:controlSlot(2) then 2 else 1 end
  if type(s.SelectedTarget)=="table" and type(s.Creatures)=="table" then
@@ -259,7 +275,7 @@ end
 function U:mapAvailable()
  local v=self.Vehicle;local c=self.Capture
  return v~=nil and (v.Phase=='Docked' or v.Phase=='Flight' or v.Phase=='Capture') and self:mode()~='Recovery'
-  and not (c and (c.Phase=='TETHER' or c.Phase=='AIM' and c.WindowActive==true or c.Phase=='DEPLOY' or c.Phase=='RETRIEVING' or type(c.Hold)=='table'))
+  and not (c and (c.Phase=='TETHER' or c.Phase=='CHALLENGE' or c.Phase=='AIM' and c.WindowActive==true or c.Phase=='DEPLOY' or c.Phase=='RETRIEVING' or type(c.Hold)=='table'))
 end
 function U:open(panel)
  if panel==nil then self.Panel=nil;return true end
@@ -320,6 +336,9 @@ function U:guidance(input,now,catalog,touchSteer)
   if c and finite(c.SonarReadyAt) and now>=c.SonarReadyAt then return uiGuide(if a.Action=="Capture:Sonar" then "Primary" else "Sonar",if input=="Keyboard" then press("Sonar","R") elseif input=="Gamepad" then "D-PAD UP" else "TAP SCAN")end
  elseif (step=="Capture" or earnAgain) and (v.Phase=="Flight" or v.Phase=="Capture") and c then
   if earnAgain and v.Phase=="Flight" and ((c.PodCount or 0)>0 or (p.PodCount or 0)>0) then if v.CanDock then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end;return worldGuide("Home","GO TO DOCK")end
+  if c.Phase=='CHALLENGE' then
+   local d=U.challengeView(c,now);if d and d.CanHold then return uiGuide('Primary',if input=='Gamepad' then 'HOLD R2' elseif input=='Keyboard' then 'HOLD LMB' else 'HOLD')end;return nil
+  end
   if c.Phase=="AIM" then
    -- Tutorial only: demonstrate the actual tool controls when lining up,
    -- without exposing the fish identity, rarity or capture deadline.
@@ -399,6 +418,7 @@ function U:primary(now)
  if mode=="Dock" and (step=="Board" or earnAgain) and v and v.Phase=="Docked" and v.CanBoard~=true then return {Label="FIND DOCK",Action="Guide:Board",Enabled=true}end
  if mode=="Dock" then return {Label="BOARD "..(v and tostring(v.FrameId):gsub("%-%d+$","") or "SUBMARINE"),Action="Board",Enabled=v~=nil and (v.CanBoard==true or self.Context.CanBoard==true) and v.Phase=="Docked" and v.DockBusy~=true,Sub=if v then "Launch from the dock" else "Connecting to your submarine…"} end
  if not v then return {Label="CONNECTING…",Enabled=false} end
+ if c and c.Phase=='CHALLENGE' then local d=U.challengeView(c,now);return {Label='HOLD',Action='Capture:ChallengeHold',Enabled=d~=nil and d.CanHold==true}end
  if c and (c.Phase=="DEPLOY" or c.Phase=="RETRIEVING") then return {Label=if c.Phase=="DEPLOY" then "DEPLOYING…" else "SECURING…",Enabled=false} end
  if c and c.Saving then return {Label="SECURING POD…",Enabled=false} end
  if c and c.Phase=="MISSED" then return {Label=if c.Reason=="CaptureWindowExpired" then "GOT AWAY" else "TRY AGAIN…",Enabled=false,Reason=c.Reason}end

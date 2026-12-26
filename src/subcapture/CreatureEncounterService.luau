@@ -375,7 +375,29 @@ function Encounter:HoldFor(uid)
 	for _,e in pairs(self.Entities) do if e.HoldOwner==uid then return {TargetId=e.Id,EndsAt=e.HoldEndsAt,Progress=e.HoldProgress or 0,ExpectedSide=e.HoldExpectedSide} end end
 	return nil
 end
-function Encounter:Claim(e,token,owner,now,endsAt) return self:Get(e.Id)==e and Rules.Claim(e,token,owner,now,endsAt) end
+-- A failed or voluntarily abandoned stabilization ends that owner's actual
+-- window and releases a natural flee/cooldown. Other owners retain their
+-- own independent windows. Cannot extend or renew a claim by re-entering.
+function Encounter:FailCaptureChallenge(uid,e,actorPosition)
+	if not e or self:Get(e.Id)~=e or e.Claim or not e.CaptureWindows then return false end
+	local w=e.CaptureWindows[uid];if not w then return false end
+	local now=self.Options.Now();w.Deadline=now;w.CooldownUntil=now+ESCAPE_COOLDOWN;w.Fled=false
+	return self:ExpireCaptureWindow(uid,e,actorPosition)
+end
+function Encounter:Claim(e,token,owner,now,endsAt,stage,vehicleId,expeditionId,frameId)
+	if self:Get(e.Id)~=e or not Rules.Claim(e,token,owner,now,endsAt,stage,vehicleId,expeditionId,frameId) then return false end
+	-- A previously broken hold cannot remain attached indefinitely while the
+	-- claimed creature's normal movement is suspended for the challenge.
+	if e.HoldOwner then
+		local held=e.HoldOwner;local a=self.Actors[held]
+		e.HoldOwner=nil;e.HoldBreakRequested=nil;e.HoldProgress=nil;e.HoldExpectedSide=nil;e.HoldSwitched=nil;e.HoldEndsAt=nil
+		if a and self.Options.ReleaseHold then self.Options.ReleaseHold(held,a.Generation) end
+	end
+	return true
+end
+function Encounter:BeginRetrieve(e,token,owner,now,endsAt,vehicleId,expeditionId,frameId)
+	return self:Get(e.Id)==e and Rules.BeginRetrieve(e,token,owner,now,endsAt,vehicleId,expeditionId,frameId)
+end
 function Encounter:_finishPrivateClaim(e)
 	if e.PrivateOwner and e.RetireAfterClaim and self.PrivateBoss[e.PrivateOwner]==e.Id then self:RetirePrivateBoss(e.PrivateOwner) end
 end
@@ -389,7 +411,7 @@ function Encounter:Secure(e,token)
 end
 function Encounter:Quarantine(e,token)
 	if self:Get(e.Id)~=e or e.Claim~=token then return false end
-	e.Claim=nil;e.State="QUARANTINED";e.StateSince=self.Options.Now();e.Velocity=V.zero
+	Rules.ClearClaim(e);e.State="QUARANTINED";e.StateSince=self.Options.Now();e.Velocity=V.zero
 	self:_finishPrivateClaim(e);return true
 end
 return Encounter

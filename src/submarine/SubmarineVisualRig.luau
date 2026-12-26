@@ -20,7 +20,7 @@ end
 function Rig.Get(id)
 	if cache[id]then return cache[id]end
 	local src=manifest[id];if not src then return nil end
-	local data={Nodes={},Order={},Leaves={},Meshes={},LeafCount=src.LeafCount,Source=src.Source}
+	local data={FrameId=id,Nodes={},Order={},Leaves={},Meshes={},LeafCount=src.LeafCount,Source=src.Source}
 	for name,node in pairs(src.Meshes or {})do data.Meshes[name]={IdleRoot=cf(node.IdleRoot),Bounds=node.Bounds}end
 	for name,node in pairs(src.Nodes)do
 		local converted={Parent=node.Parent,Leaf=node.Leaf==true,Animated=node.Animated==true,Poses={},IdleRoot=cf(node.IdleRoot),Bounds=node.Bounds}
@@ -41,7 +41,37 @@ function Rig.Get(id)
 	local names={};for n in pairs(data.Nodes)do names[#names+1]=n end;table.sort(names)
 	for _,n in ipairs(names)do if not add(n)then return nil end end
 	if #data.Leaves~=src.LeafCount then return nil end
-	cache[id]=data;return data
+	data.DualNet=Rig.HasDualNet(data);cache[id]=data;return data
+end
+-- Optional future dual-arm presentation capability. The currently verified
+-- GUPPY has only one central claw; no actual net exists in its manifest.
+-- Enable handoff only when the independently authored final GLB has BOTH
+-- moving hierarchies, exact contact/stow markers and complete additional
+-- pose sets for every native-bound node. Never construct a placeholder net.
+function Rig.HasDualNet(data)
+ if not data or data.FrameId~="GUPPY-01"then return false end
+ local n=data.Nodes
+ if not n.CaptureYaw or not n.CaptureNetPivot_L or not n.CaptureClawContact
+  or not n.CaptureNetContact or not n.CaptureNetStow then return false end
+ local function below(name,ancestor)
+  local node=n[name]
+  for _=1,#data.Order do
+   if not node or not node.Parent then return false end
+   if node.Parent==ancestor then return true end
+   node=n[node.Parent]
+  end
+  return false
+ end
+ if not below("CaptureClawContact","CaptureYaw")or not below("CaptureNetContact","CaptureNetPivot_L")
+  or not below("CaptureNetStow","CaptureNetPivot_L")then return false end
+ local claw,net=false,false
+ for _,leaf in ipairs(data.Leaves)do
+  if below(leaf,"CaptureYaw")then claw=true end
+  if below(leaf,"CaptureNetPivot_L")then net=true end
+ end
+ if not claw or not net then return false end
+ for _,name in ipairs(data.Order)do local poses=n[name].Poses;if not poses.Handoff or not poses.NetRetract then return false end end
+ return true
 end
 function Rig.Preset(data,pose)
 	local out={}
@@ -124,27 +154,43 @@ function Rig.Bind(root,visual,id)
 	root.Parent:SetAttribute("TT_V12RigLeafCount",data.LeafCount)
 	return true,moving
 end
-function Rig.PhaseTarget(phase)
-	if phase=="AIM"then return "AimOpen"
-	elseif phase=="DEPLOY"or phase=="TETHER"then return "Closed"
-	elseif phase=="RETRIEVING"then return "Retrieve"end
-	return "Idle"
+function Rig.PhaseTarget(phase,bossMode)
+ -- Stabilization/CHALLENGE is not a successful physical grab. Remain open
+ -- and aligned. Only an accepted RETRIEVING phase closes then retracts.
+ -- The giant's long fictional tether is separate from its short petals.
+ if bossMode=="Tether"or phase=="TETHER"then return "Idle"end
+ if phase=="AIM"or phase=="DEPLOY"or phase=="CHALLENGE"then return "AimOpen"
+ elseif phase=="RETRIEVING"then return "Retrieve"end
+ return "Idle"
 end
-function Rig.PhaseStart(phase)
-	if phase=="DEPLOY"then return "AimOpen"
-	elseif phase=="RETRIEVING"or phase=="MISSED"or phase=="TETHER"then return "Closed"end
-	return "Idle"
+function Rig.PhaseStart(phase,bossMode)
+ if bossMode=="Tether"or phase=="TETHER"then return "Idle"end
+ if phase=="DEPLOY"or phase=="CHALLENGE"or phase=="RETRIEVING"or phase=="MISSED"then return "AimOpen"end
+ return "Idle"
 end
+local function timeNumber(t)return type(t)=="number"and t==t and t>=0 and t<1e12 end
 function Rig.SetServerState(model,snapshot,now)
-	if not model or model:GetAttribute("TT_V12RigReady")~=true then return end
-	local phase=snapshot and snapshot.Phase or "IDLE"
-	if model:GetAttribute("TT_V12VisualPhase")~=phase then
-		model:SetAttribute("TT_V12VisualPhase",phase);model:SetAttribute("TT_V12VisualPhaseAt",now)
-		local ending=snapshot and snapshot.PhaseEndsAt or 0
-		if type(ending)~="number"or ending<=now then ending=now+(if phase=="AIM"then .4 else .35)end
-		model:SetAttribute("TT_V12VisualPhaseEndsAt",ending)
-		model:SetAttribute("TT_V12VisualRevision",(model:GetAttribute("TT_V12VisualRevision")or 0)+1)
-	end
+ if not model or model:GetAttribute("TT_V12RigReady")~=true then return end
+ local phase=snapshot and snapshot.Phase or "IDLE"
+ local mode=snapshot and snapshot.BossMode
+ if mode~="Tether"and mode~="Containment"then mode=nil end
+ local expedition=snapshot and snapshot.ExpeditionId
+ if type(expedition)~="string"or #expedition==0 or #expedition>128 then expedition=nil end
+ -- Public visible carrier identity only, not a receipt or a hidden target.
+ -- An observer must never attach an old trip's claimed fish to the current
+ -- carrier simply because the same owner/vehicle is still present.
+ if model:GetAttribute("TT_V12VisualExpeditionId")~=expedition then model:SetAttribute("TT_V12VisualExpeditionId",expedition)end
+ if model:GetAttribute("TT_V12VisualPhase")~=phase or model:GetAttribute("TT_V12VisualBossMode")~=mode then
+  local at=snapshot and snapshot.PhaseStartedAt
+  if not timeNumber(at)or at>now+.20 then at=now end
+  local ending=snapshot and snapshot.PhaseEndsAt
+  if not timeNumber(ending)or ending<=at then ending=now+(if phase=="AIM"then .4 else .35)end
+  -- Actual accepted server timestamps; late observers can immediately
+  -- choose the correct elapsed closure/retrieval pose, never start over.
+  model:SetAttribute("TT_V12VisualPhase",phase);model:SetAttribute("TT_V12VisualBossMode",mode)
+  model:SetAttribute("TT_V12VisualPhaseAt",at);model:SetAttribute("TT_V12VisualPhaseEndsAt",ending)
+  model:SetAttribute("TT_V12VisualRevision",(model:GetAttribute("TT_V12VisualRevision")or 0)+1)
+ end
 	-- Exact capture sphere remains owned by CaptureService; this is
 	-- presentation state only, never another hit/reach calculation.
 	if snapshot and typeof(snapshot.LocalAim)=="Vector3"then model:SetAttribute("TT_V12VisualAim",snapshot.LocalAim)

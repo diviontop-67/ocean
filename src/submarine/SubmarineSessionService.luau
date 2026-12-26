@@ -424,6 +424,12 @@ function Service:_action(s,action,value,now)
 		s.SearchLightBright=value;self:_bump(s);return true,"Ok"
 	elseif action=="UseAbility"then
 		if value~=nil or not ACTIVE[s.Phase]then return false,"FlightRequired"end
+		-- The authoritative capture phase can reserve an exclusive skill
+		-- window. Do not let the separate SubAction remote bypass it.
+		if type(self.Deps.CanUseAbility)=="function"then
+			local called,allowed=safe(self.Deps.CanUseAbility,s.Uid,s.Generation,s.ExpeditionId)
+			if not called or allowed~=true then return false,"CaptureChallengeActive"end
+		end
 		local id=s.Frame.Ability;local a=C.Abilities[id]
 		if not a or (a.CaptureOnly and s.Phase~="Capture")then return false,"CaptureRequired"end
 		if now<s.AbilityReadyAt then return false,"AbilityCooling"end

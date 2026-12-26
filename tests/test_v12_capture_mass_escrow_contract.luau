@@ -5,6 +5,7 @@ local R=require("@lune/roblox");local V,C=R.Vector3,R.CFrame
 local CaptureRules=require("../src/subcapture/CaptureRules")
 local Encounter=require("../src/subcapture/CreatureEncounterService")
 local Service=require("../src/subcapture/SubCaptureService")
+local CompleteChallenge=require('./helpers/CompleteCaptureChallenge')
 local n=0;local function check(x,l)assert(x,l);n+=1 end
 local function fixture(frame)
 	local now=100;local actor={OwnerUserId=1,WorldSessionId="world",VehicleId="sub",ExpeditionId="sub:trip:1",Generation=1,FrameId=frame,Phase="Flight",Pose=C.new(0,-10,0),WaterType="Freshwater",Velocity=V.zero}
@@ -55,6 +56,8 @@ do
 	check(f.Req("Enter",{TargetId=primary.Id}) and f.Req("Grab"),"actual weighted sweep")
 	f.Step(.75)
 	check(primary.Claim and small.Claim and not nearHeavy.Claim and not other.Claim,"greedy exact same-school actual sizes skip overweight and keep smaller")
+	check(primary.ClaimStage=='Stabilizing'and small.ClaimStage=='Stabilizing'and #f.A.Calls==0,'mixed-size pre-skill reservation is not a seal')
+	local won,why=CompleteChallenge(function()return f.Svc:Snapshot(1)end,f.Req,f.Step);check(won,tostring(why));check(#f.A.Calls==0 and primary.ClaimStage=='Retrieving'and small.ClaimStage=='Retrieving','genuine skill begins exact group retrieval')
 	f.Step(1.0)
 	check(#f.A.Calls==1 and f.A.Calls[1].Histogram=="1/1/0" and f.A.Calls[1].Count==2,"actual histogram preserved in single seal")
 	check(f.Owner.PodCount==7 and f.Owner.PodMassKg==35.5,"separate number and kg")
@@ -73,7 +76,7 @@ do
 	local f=fixture("GUPPY-01");local fish=f.Spawn("Standard",V.zero)
 	check(f.Svc:Snapshot(1).SessionId=="sub:trip:1","compact exact voyage session")
 	check(f.Req("Enter",{TargetId=fish.Id}) and f.Req("Grab"),"accepted valid voyage catch")
-	f.Step(.5);f.A.Fail=true;f.Step(.7)
+	f.Step(.5);local won,why=CompleteChallenge(function()return f.Svc:Snapshot(1)end,f.Req,f.Step);check(won,tostring(why));check(#f.A.Calls==0,'no pre-retrieval save');f.A.Fail=true;f.Step(.7)
 	check(f.Svc:HasPendingCapture(1,"sub:trip:1") and not f.Svc:CrashCargoReady(1,"sub:trip:1"),"quote blocked by unresolved exact sealed receipt")
 	f.Actor.Phase="Crash";check(f.Svc:OnCrash(1,1,"sub:trip:1"),"authoritative crash marks pending same voyage")
 	check(not f.Svc:MarkCrashResolved(1,"sub:trip:1"),"cannot resolve quote prematurely")

@@ -25,6 +25,8 @@ local function v(a)return Vector3.new(table.unpack(a))end
 local function fixture(id,index,rawAxis)
  local d=Rig.Get(id);check(d and next(d.Meshes),"actual frozen named GLB mesh map")
  local carrier=Instance.new("Model");carrier.Name="Fixture"..index;carrier:SetAttribute("TT_V12FrameId",id)
+ local uid=100+index;local vid="actual-native-fixture-"..index;local trip="world/fixture/"..index
+ carrier:SetAttribute("TT_V12OwnerUserId",uid);carrier:SetAttribute("TT_V12VehicleId",vid)
  local root=Instance.new("Part");root.Name="SubRoot";root.CFrame=CFrame.new(17*index,-20,index*5)*CFrame.Angles(.16,-.2*index,.12);root.Parent=carrier;carrier.PrimaryPart=root
  local visual=Instance.new("Model");visual.Name="AuthoredVisual";visual:SetAttribute("TT_SubAxis",rawAxis)
  local sourceMarker=Instance.new("Part");sourceMarker.Name="SubRoot";sourceMarker.CFrame=CFrame.new(11,-4,8)*CFrame.Angles(.14,.38,-.07);sourceMarker.Parent=visual
@@ -48,15 +50,15 @@ local function fixture(id,index,rawAxis)
    check(e<.00015,"exact regenerated actual art marker "..name.." err="..tostring(e));markers+=1
   end
  end
- local ctx={Model=carrier,Root=root,RootStart=root.CFrame,Data=d,Id=id,MarkerCount=markers}
+ local ctx={Model=carrier,Root=root,RootStart=root.CFrame,Data=d,Id=id,MarkerCount=markers,Owner=uid,Vehicle=vid,Trip=trip}
  return ctx
 end
 for i,id in ipairs(frames)do contexts[i]=fixture(id,i,if i%2==1 then "AuthorPosX"else "RuntimeNegZ")end
 local function step(dt,n)
  for _=1,n do now+=dt;client:Update(dt)end
 end
-local function state(c,phase,p,ending)
- Rig.SetServerState(c.Model,{Phase=phase,PhaseEndsAt=ending or (now+.4),LocalAim=p},now)
+local function state(c,phase,p,ending,mode)
+ Rig.SetServerState(c.Model,{Phase=phase,PhaseStartedAt=now,PhaseEndsAt=ending or (now+.4),LocalAim=p,ExpeditionId=c.Trip,BossMode=mode},now)
 end
 for _,c in ipairs(contexts)do state(c,"IDLE",nil)end
 step(.21,1)
@@ -83,6 +85,12 @@ local function motorProof(c)
   check(err<.00015 and (actual.LookVector-expected.LookVector).Magnitude<.0001,"actual native motor follows verified composed artist pose")
  end
  check((c.Root.CFrame.Position-c.RootStart.Position).Magnitude<1e-6 and (c.Root.CFrame.LookVector-c.RootStart.LookVector).Magnitude<1e-6,"client presentation never moves authoritative carrier")
+ local markers=client:GetCaptureMarkers(c.Root,c.Vehicle,c.Owner)
+ if x.Revision==c.Model:GetAttribute("TT_V12VisualRevision") then
+  check(markers and (markers.CaptureContact.Position-(c.Root.CFrame*composed.CaptureContact).Position).Magnitude<.0002,
+   "exact actual world composed device contact provider")
+  check(markers.DualNet==false and not markers.NetContact and not markers.NetStow,"current actual rigs cannot claim an unbuilt dual net")
+ else check(markers==nil,"new replicated phase before native pose update must not expose stale contact")end
  return composed.CaptureContact.Position
 end
 for _,c in ipairs(contexts)do
@@ -109,9 +117,39 @@ for _,c in ipairs(contexts)do state(c,"DEPLOY",c.Aim,now+.50)end
 for i=1,22 do step(1/30,1);for _,c in ipairs(contexts)do local p=motorProof(c);record(c,p) end end
 for _,c in ipairs(contexts)do
  local x=client.Models[c.Model];check(x.Phase=="DEPLOY","actual server phase accepted")
- state(c,"RETRIEVING",nil,now+.65)
+ state(c,"CHALLENGE",c.Aim,now+3)
 end
-for i=1,35 do step(1/30,1);for _,c in ipairs(contexts)do local p=motorProof(c);record(c,p) end end
+local function poseDistance(a,b)
+ local d=0
+ for name,cf in pairs(a)do local other=b[name];d+=(cf.Position-other.Position).Magnitude+(cf.LookVector-other.LookVector).Magnitude+(cf.UpVector-other.UpVector).Magnitude end
+ return d
+end
+for i=1,31 do step(1/30,1);for _,c in ipairs(contexts)do local p=motorProof(c);record(c,p)end end
+for _,c in ipairs(contexts)do
+ local x=client.Models[c.Model]
+ check(x.Phase=="CHALLENGE"and x.Grasp==nil,"pre-skill reservation cannot start closing/retrieval")
+ check(poseDistance(x.Locals,Rig.Preset(c.Data,"AimOpen"))<.001,"pre-skill retains exact open artist pose")
+ check(c.Model:GetAttribute("TT_V12VisualExpeditionId")==c.Trip,"exact current visual expedition identity")
+ check(client:GetCaptureMarkers(c.Root,"wrong-vehicle",c.Owner)==nil and client:GetCaptureMarkers(c.Root,c.Vehicle,c.Owner+99)==nil,"foreign vehicle or owner no moving marker")
+ state(c,"RETRIEVING",c.Aim,now+Rules.Device(c.Id).Retrieve)
+end
+local seenGrasp={}
+for i=1,70 do
+ step(1/60,1)
+ for _,c in ipairs(contexts)do
+  local p=motorProof(c);record(c,p)
+  local x=client.Models[c.Model]
+  if x.Progress>=.19 and x.Progress<=.32 and x.Grasp then
+   local startDistance=poseDistance(x.From,x.Grasp)
+   if startDistance>.001 and poseDistance(x.Locals,x.Grasp)<startDistance*.27 then seenGrasp[c.Id]=true end
+  end
+ end
+end
+for _,c in ipairs(contexts)do
+ local x=client.Models[c.Model]
+ check(seenGrasp[c.Id],"actual capture closure visibly reached only after win: "..c.Id)
+ check(poseDistance(x.Locals,Rig.Preset(c.Data,"Retrieve"))<.001,"actual frame-specific retrieve end")
+end
 for _,c in ipairs(contexts)do
  check(client.Models[c.Model].AimWeight<.001,"retrieval decays cosmetic aim")
  state(c,"IDLE",nil,now+.15)
@@ -131,15 +169,21 @@ client.ReducedMotion=false;step(1/30,1)
 for _,x in ipairs(sonars)do check(math.abs((x.SonarAngle-last[x]+math.pi)%(2*math.pi)-math.pi)<.00001,"resume preserves prior displayed angle")end
 step(1/30,15)
 for _,x in ipairs(sonars)do check(math.abs((x.SonarAngle-last[x]+math.pi)%(2*math.pi)-math.pi)>.10,"normal sonar spin resumes after preference change")end
--- Fresh client late join to an already completed deployment reconstructs
--- canonical closed pose, without replaying from folded idle.
+-- Fresh client late join to completed pre-skill stabilization reconstructs
+-- canonical open hold pose, without replaying a completed grab.
 local late=fixture("GUPPY-01",9,"AuthorPosX")
 Rig.SetServerState(late.Model,{Phase="DEPLOY",PhaseEndsAt=now-1,LocalAim=Vector3.new(1,-1.25,-10.5)},now-2)
 step(.21,1)
 local lx=client.Models[late.Model];check(lx and lx.Phase=="DEPLOY","late join actual bind")
-local closed=Rig.Preset(lx.Data,"Closed")
-for name,p in pairs(closed)do check((lx.Locals[name].Position-p.Position).Magnitude<.0001,"late-join canonical phase pose")end
+local open=Rig.Preset(lx.Data,"AimOpen")
+check(poseDistance(lx.Locals,open)<.001,"late-join completed stabilization exact open pose")
 motorProof(late)
+-- KRAKEN's earlier long tether never deploys the short containment petals.
+local kraken=contexts[4]
+state(kraken,"TETHER",Vector3.new(0,-.18,-20),now+.35,"Tether")
+step(1/30,16)
+local kx=client.Models[kraken.Model]
+check(poseDistance(kx.Locals,Rig.Preset(kraken.Data,"Idle"))<.001 and kx.Grasp==nil,"actual long tether leaves short containment unstretched")
 -- Subtree lifecycle: when model leaves streamed/live set, no cached
 -- entries remain. The real Roblox streaming scenario is Studio-side.
 late.Model.Parent=nil;step(.21,1);check(client.Models[late.Model]==nil,"removed model evicted")

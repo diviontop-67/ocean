@@ -123,6 +123,11 @@
       "class": "ModuleScript"
     },
     {
+      "source": "src/submarine/SubmarineSoftFocusRules.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineSoftFocusRules",
+      "class": "ModuleScript"
+    },
+    {
       "source": "src/submarine/SubmarineCameraMath.luau",
       "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineCameraMath",
       "class": "ModuleScript"
@@ -380,6 +385,11 @@
     {
       "source": "src/subcapture/CreatureCatalog.luau",
       "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureCatalog",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CaptureSkillRules.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CaptureSkillRules",
       "class": "ModuleScript"
     },
     {

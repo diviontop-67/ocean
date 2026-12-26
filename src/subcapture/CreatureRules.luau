@@ -49,7 +49,7 @@ function Rules.Snapshot(e)
 		StaggerThreshold=s.StaggerThreshold,State=e.State,StateSince=e.StateSince,StateEndsAt=e.StateEndsAt,
 		StunnedUntil=e.State=="STUNNED" and e.StateEndsAt or 0,RecoverUntil=e.State=="RECOVERY" and e.StateEndsAt or 0,
 		ResistanceUntil=e.ResistanceUntil,Telegraph=e.Telegraph and table.clone(e.Telegraph) or nil,
-		SchoolId=e.SchoolId,Claimed=e.Claim~=nil,ClaimOwner=e.ClaimOwner,ClaimAt=e.ClaimAt,ClaimEndsAt=e.ClaimEndsAt,BossProgress=e.BossProgress,EventCue=e.EventCue,ReactionKind=e.ReactionKind,ReactionUntil=e.ReactionUntil,SlowUntil=e.SlowUntil,FleeUntil=e.TimeoutFleeUntil,Hold=e.HoldOwner and {Owner=e.HoldOwner,EndsAt=e.HoldEndsAt,Progress=e.HoldProgress or 0,ExpectedSide=e.HoldExpectedSide} or nil}
+		SchoolId=e.SchoolId,Claimed=e.Claim~=nil,ClaimOwner=e.ClaimOwner,ClaimStage=e.ClaimStage,ClaimVehicleId=e.ClaimVehicleId,ClaimExpeditionId=e.ClaimExpeditionId,ClaimFrameId=e.ClaimFrameId,ClaimAt=e.ClaimAt,ClaimEndsAt=e.ClaimEndsAt,BossProgress=e.BossProgress,EventCue=e.EventCue,ReactionKind=e.ReactionKind,ReactionUntil=e.ReactionUntil,SlowUntil=e.SlowUntil,FleeUntil=e.TimeoutFleeUntil,Hold=e.HoldOwner and {Owner=e.HoldOwner,EndsAt=e.HoldEndsAt,Progress=e.HoldProgress or 0,ExpectedSide=e.HoldExpectedSide} or nil}
 end
 function Rules.ApplyControl(e, now, guardReduction, staggerGain, kind, slow)
 	-- Only trusted, validated server effect callers reach this method. A control
@@ -78,23 +78,42 @@ function Rules.ApplyControl(e, now, guardReduction, staggerGain, kind, slow)
 	end
 	return true,"Guard"
 end
-function Rules.Claim(e, token,owner,now,endsAt)
-	if e.Claim or e.State=="CAPTURED" or type(token)~="string" then return false end
-	e.Claim=token;e.PreClaimState=e.State;e.PreClaimEnds=e.StateEndsAt;e.ClaimOwner=owner;e.ClaimAt=now;e.ClaimEndsAt=endsAt
+function Rules.Claim(e,token,owner,now,endsAt,stage,vehicleId,expeditionId,frameId)
+	stage=stage or "Retrieving"
+	if e.Claim or e.State=="CAPTURED" or e.State=="QUARANTINED" or type(token)~="string" or (stage~="Stabilizing" and stage~="Retrieving") then return false end
+	e.Claim=token;e.PreClaimState=e.State;e.PreClaimEnds=e.StateEndsAt;e.ClaimOwner=owner;e.ClaimStage=stage
+	e.ClaimVehicleId=vehicleId;e.ClaimExpeditionId=expeditionId;e.ClaimFrameId=frameId
+	-- Provisional stabilization is exclusive but never authorizes any visual
+	-- transfer or secured receipt. Transfer timestamps only exist after win.
+	e.ClaimAt=stage=="Retrieving" and now or nil;e.ClaimEndsAt=stage=="Retrieving" and endsAt or nil
 	e.Velocity=ZERO;clearAttack(e)
 	return true
 end
-function Rules.Release(e, token, now)
+function Rules.BeginRetrieve(e,token,owner,now,endsAt,vehicleId,expeditionId,frameId)
+	if e.Claim~=token or e.ClaimStage~="Stabilizing" or e.ClaimOwner~=owner or e.ClaimVehicleId~=vehicleId or e.ClaimExpeditionId~=expeditionId or e.ClaimFrameId~=frameId or not finite(now) or not finite(endsAt) or endsAt<=now then return false end
+	e.ClaimStage="Retrieving";e.ClaimAt=now;e.ClaimEndsAt=endsAt
+	return true
+end
+function Rules.ClearClaim(e)
+	e.Claim=nil;e.PreClaimState=nil;e.PreClaimEnds=nil;e.ClaimOwner=nil;e.ClaimAt=nil;e.ClaimEndsAt=nil;e.ClaimStage=nil;e.ClaimVehicleId=nil;e.ClaimExpeditionId=nil;e.ClaimFrameId=nil
+end
+function Rules.Release(e,token,now)
 	if e.Claim~=token then return false end
-	e.Claim=nil;e.PreClaimState=nil;e.ClaimOwner=nil;e.ClaimAt=nil;e.ClaimEndsAt=nil
-	-- Release after failed award grants a non-attacking recovery; no instant
-	-- punitive hit on a player who correctly grabbed a fish.
+	Rules.ClearClaim(e)
+	-- Match ordinary stun expiry when released from a fully exposed state.
+	-- A failed skill cannot leave a hostile with permanent zero Guard.
+	local species=Catalog.Get(e.SpeciesId)
+	if species and not species.Passive and not species.Boss and e.Guard<=0 then
+		e.Guard=math.max(1,math.ceil(species.Guard*.52));e.ResistanceUntil=math.max(e.ResistanceUntil or 0,now+2.1)
+	end
+	-- Release after failed stabilization or award grants a short non-attacking
+	-- recovery; no instant punitive counter-hit on a released target.
 	state(e,"RECOVERY",now,2.0);e.NextAttackAt=now+3.0;clearAttack(e)
 	return true
 end
-function Rules.Secure(e, token, now)
-	if e.Claim~=token then return false end
-	e.Claim=nil;e.ClaimOwner=nil;state(e,"CAPTURED",now,0);e.Velocity=ZERO;clearAttack(e)
+function Rules.Secure(e,token,now)
+	if e.Claim~=token or e.ClaimStage~="Retrieving" then return false end
+	Rules.ClearClaim(e);state(e,"CAPTURED",now,0);e.Velocity=ZERO;clearAttack(e)
 	return true
 end
 function Rules.OnMiss(e,actorPosition,now)
