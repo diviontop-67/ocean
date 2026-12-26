@@ -1,0 +1,446 @@
+{
+  "version": 1,
+  "experience": "SubmarineV12",
+  "sources": [
+    {
+      "source": "src/storm/StormCloudDeck.luau",
+      "destination": "game.ReplicatedStorage.OceanShared.StormCloudDeck",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/storm/StormSkyConfig.luau",
+      "destination": "game.ReplicatedStorage.OceanShared.StormSkyConfig",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/voyage/VoyageConfig.luau",
+      "destination": "game.ReplicatedStorage.VoyageShared.VoyageConfig",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/voyage/VoyageData.luau",
+      "destination": "game.ReplicatedStorage.VoyageShared.VoyageData",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/voyage/VoyageMenuServer.luau",
+      "destination": "game.ServerScriptService.VoyageMenuServer",
+      "class": "Script"
+    },
+    {
+      "source": "src/voyage/VoyageLobbyServer.luau",
+      "destination": "game.ServerScriptService.VoyageLobbyServer",
+      "class": "Script"
+    },
+    {
+      "source": "src/voyage/VoyageGameValidator.luau",
+      "destination": "game.ServerScriptService.VoyageGameValidator",
+      "class": "Script"
+    },
+    {
+      "source": "src/menu/MenuTheme.luau",
+      "destination": "game.ReplicatedFirst.Menu.MenuTheme",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/menu/MenuBootLoader.luau",
+      "destination": "game.ReplicatedFirst.Menu.MenuBootLoader",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/menu/MenuAssets.luau",
+      "destination": "game.ReplicatedFirst.Menu.MenuAssets",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/boot/MenuBoot.client.luau",
+      "destination": "game.ReplicatedFirst.MenuBoot",
+      "class": "LocalScript"
+    },
+    {
+      "source": "src/menu/MenuTheme.luau",
+      "destination": "game.ReplicatedStorage.Menu.MenuTheme",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/menu/MenuUI.luau",
+      "destination": "game.ReplicatedStorage.Menu.MenuUI",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/menu/MenuAudio.luau",
+      "destination": "game.ReplicatedStorage.Menu.MenuAudio",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/menu/MenuSceneConfig.luau",
+      "destination": "game.ReplicatedStorage.Menu.MenuSceneConfig",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/menu/MenuSceneBuilder.luau",
+      "destination": "game.ReplicatedStorage.Menu.MenuSceneBuilder",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/menu/MenuSceneController.luau",
+      "destination": "game.ReplicatedStorage.Menu.MenuSceneController",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/menu/MenuStormVfx.luau",
+      "destination": "game.ReplicatedStorage.Menu.MenuStormVfx",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/menu/MenuExperience.client.luau",
+      "destination": "game.StarterPlayer.StarterPlayerScripts.MenuExperience",
+      "class": "LocalScript"
+    },
+    {
+      "source": "src/underwater/UnderwaterAssetManifest.luau",
+      "destination": "game.ReplicatedStorage.UnderwaterShared.UnderwaterAssetManifest",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/underwater/UnderwaterFishSchool.luau",
+      "destination": "game.ReplicatedStorage.UnderwaterShared.UnderwaterFishSchool",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineConfig.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineConfig",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineFlightMath.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineFlightMath",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineInputProtocol.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineInputProtocol",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineCameraMath.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineCameraMath",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineCameraController.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineCameraController",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineClientController.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineClientController",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineInteractionContext.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineInteractionContext",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineRigManifest.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineRigManifest",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineVisualRig.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineVisualRig",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineRigClient.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineRigClient",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineAimPresentation.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineAimPresentation",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineModuleRigManifest.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineModuleRigManifest",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineModuleRig.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineModuleRig",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineStatusPresentation.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineStatusPresentation",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineHangarPreview.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineHangarPreview",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarinePodPresentation.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarinePodPresentation",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineSessionService.luau",
+      "destination": "game.ServerScriptService.SubmarineServer.SubmarineSessionService",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineWorldAdapter.luau",
+      "destination": "game.ServerScriptService.SubmarineServer.SubmarineWorldAdapter",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineCosmeticGear.luau",
+      "destination": "game.ServerScriptService.SubmarineServer.SubmarineCosmeticGear",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineBootstrap.server.luau",
+      "destination": "game.ServerScriptService.SubmarineServer.SubmarineBootstrap",
+      "class": "Script"
+    },
+    {
+      "source": "src/submarine/SubmarineClient.client.luau",
+      "destination": "game.StarterPlayer.StarterPlayerScripts.SubmarineClient",
+      "class": "LocalScript"
+    },
+    {
+      "source": "src/overhaul_world/WorldConfig.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldConfig",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/WorldBuilder.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldBuilder",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/VisitorAvatarFactory.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.VisitorAvatarFactory",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/WorldArtBounds.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldArtBounds",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/WorldVisualBudgetRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldVisualBudgetRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/WorldVisualLOD.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldVisualLOD",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/VisitorRouteRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.VisitorRouteRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/VisitorPresentation.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.VisitorPresentation",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/AquariumExhibitRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.AquariumExhibitRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/AquariumExhibitPresentation.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.AquariumExhibitPresentation",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/WorldEventPresentation.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldEventPresentation",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/WorldEventVisualRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldEventVisualRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/WorldSurfacePresentation.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldSurfacePresentation",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/AmbientSchoolPresentation.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.AmbientSchoolPresentation",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/WorldAmbience.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldAmbience",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/WorldAudio.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldAudio",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/WorldOpticsRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldOpticsRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/AquariumCatalog.luau",
+      "destination": "game.ReplicatedStorage.AquariumShared.AquariumCatalog",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/AquariumProfile.luau",
+      "destination": "game.ReplicatedStorage.AquariumShared.AquariumProfile",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/AquariumRules.luau",
+      "destination": "game.ReplicatedStorage.AquariumShared.AquariumRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/PlotRegistry.luau",
+      "destination": "game.ReplicatedStorage.AquariumShared.PlotRegistry",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/GearCatalog.luau",
+      "destination": "game.ReplicatedStorage.AquariumShared.GearCatalog",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/LateAquariumGrowth.luau",
+      "destination": "game.ReplicatedStorage.AquariumShared.LateAquariumGrowth",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/ProfileStore.luau",
+      "destination": "game.ServerScriptService.AquariumServer.ProfileStore",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/AquariumService.luau",
+      "destination": "game.ServerScriptService.AquariumServer.AquariumService",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/LegacyMigration.luau",
+      "destination": "game.ServerScriptService.AquariumServer.LegacyMigration",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/ResearchProgressionService.luau",
+      "destination": "game.ServerScriptService.AquariumServer.ResearchProgressionService",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/EnvironmentalEventService.luau",
+      "destination": "game.ServerScriptService.AquariumServer.EnvironmentalEventService",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/GameplayMetrics.luau",
+      "destination": "game.ServerScriptService.AquariumServer.GameplayMetrics",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CreatureCatalog.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureCatalog",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CaptureRules.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CaptureRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CreatureRules.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/MiremawRules.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.MiremawRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/ArcadeControlRules.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.ArcadeControlRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/SubCaptureClient.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.SubCaptureClient",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CreatureMotion.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureMotion",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CreatureVfxTiming.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureVfxTiming",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CreatureVfxClient.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureVfxClient",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CreatureEncounterService.luau",
+      "destination": "game.ServerScriptService.SubcaptureServer.CreatureEncounterService",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/SubCaptureService.luau",
+      "destination": "game.ServerScriptService.SubcaptureServer.SubCaptureService",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/ArcadeControlService.luau",
+      "destination": "game.ServerScriptService.SubcaptureServer.ArcadeControlService",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUIController.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIController",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUILayout.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUILayout",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUIModel.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIModel",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUITheme.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUITheme",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUIViews.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIViews",
+      "class": "ModuleScript"
+    }
+  ]
+}

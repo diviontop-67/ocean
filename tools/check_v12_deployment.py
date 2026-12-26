@@ -1,20 +1,15 @@
 #!/usr/bin/env python3
-"""Offline audit of the exact source enumeration used by sync_storm_ocean.sh.
+"""Offline audit of the V1.2-only declarative deployment map.
 
-Never invokes the Studio bridge, edits a place, starts Play, or uploads assets.
-The local sync script is the single source of truth for paths; only a tiny,
-read-only declarative Python subset is evaluated, not the shell or push loop.
+No Studio bridge, scripts, network or assets are invoked. The exact JSON map
+is shared by deployment, source-map generation and tests.
 """
 from __future__ import annotations
 
 import argparse
-import ast
 import collections
-import glob
 import json
-import os
 from pathlib import Path, PurePosixPath
-from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 V12_FOLDERS = ("aquarium", "submarine", "subcapture", "overhaul_ui", "overhaul_world")
@@ -27,65 +22,81 @@ SERVER_AUTHORITY = {
     "overhaul_world": {"VisitorAvatarFactory"},
 }
 SERVICES = {"ReplicatedStorage", "ReplicatedFirst", "StarterPlayer", "ServerScriptService"}
-NODES = {
-    "Add", "Assign", "Attribute", "BinOp", "BoolOp", "Call", "Compare",
-    "Constant", "Eq", "Expr", "For", "If", "In", "List", "ListComp", "Load",
-    "Module", "Name", "Not", "Or", "Slice", "Store", "Subscript", "Tuple",
-    "USub", "UnaryOp", "comprehension",
+PROTECTED_SHARED = {
+    "src/storm/StormCloudDeck.luau": "game.ReplicatedStorage.OceanShared.StormCloudDeck",
+    "src/storm/StormSkyConfig.luau": "game.ReplicatedStorage.OceanShared.StormSkyConfig",
+    "src/underwater/UnderwaterFishSchool.luau": "game.ReplicatedStorage.UnderwaterShared.UnderwaterFishSchool",
+    "src/underwater/UnderwaterAssetManifest.luau": "game.ReplicatedStorage.UnderwaterShared.UnderwaterAssetManifest",
 }
-NAMES = {"base", "glob", "it", "items", "len", "name", "os", "path", "sorted"}
-ATTRS = {"append", "basename", "endswith", "environ", "exists", "extend", "get",
-         "glob", "path", "splitext", "startswith"}
-
+ACTIVE_FOLDERS = set(V12_FOLDERS) | {"boot", "menu", "voyage"}
+DUAL_MENU_THEME = {"game.ReplicatedStorage.Menu.MenuTheme", "game.ReplicatedFirst.Menu.MenuTheme"}
+ENTRYPOINTS = {
+    "game.ServerScriptService.VoyageMenuServer",
+    "game.ServerScriptService.VoyageLobbyServer",
+    "game.ServerScriptService.VoyageGameValidator",
+    "game.ReplicatedFirst.MenuBoot",
+    "game.StarterPlayer.StarterPlayerScripts.MenuExperience",
+    "game.ServerScriptService.SubmarineServer.SubmarineBootstrap",
+    "game.StarterPlayer.StarterPlayerScripts.SubmarineClient",
+}
+SHARED_NAMES = {
+    "aquarium": "AquariumShared", "submarine": "SubmarineShared",
+    "subcapture": "SubcaptureShared", "overhaul_world": "OverhaulWorldShared",
+    "overhaul_ui": "OverhaulUI",
+}
+SERVER_NAMES = {
+    "aquarium": "AquariumServer", "submarine": "SubmarineServer",
+    "subcapture": "SubcaptureServer", "overhaul_world": "OverhaulWorldServer",
+}
+def expected_slots(source: str) -> set[tuple[str,str]]:
+    if source in PROTECTED_SHARED:
+        return {(PROTECTED_SHARED[source],"ModuleScript")}
+    rel=PurePosixPath(source)
+    if len(rel.parts)!=3:
+        return set()
+    folder,stem=rel.parts[1],rel.stem
+    if source=="src/menu/MenuTheme.luau":
+        return {(path,"ModuleScript") for path in DUAL_MENU_THEME}
+    if folder=="boot" and stem=="MenuBoot.client":
+        return {("game.ReplicatedFirst.MenuBoot","LocalScript")}
+    if folder=="menu":
+        if stem=="MenuExperience.client":
+            return {("game.StarterPlayer.StarterPlayerScripts.MenuExperience","LocalScript")}
+        service="ReplicatedFirst" if stem in {"MenuBootLoader","MenuAssets"} else "ReplicatedStorage"
+        return {(f"game.{service}.Menu.{stem}","ModuleScript")}
+    if folder=="voyage":
+        if stem in {"VoyageConfig","VoyageData"}:
+            return {(f"game.ReplicatedStorage.VoyageShared.{stem}","ModuleScript")}
+        return {(f"game.ServerScriptService.{stem}","Script")}
+    if folder in SHARED_NAMES:
+        if folder=="submarine" and stem=="SubmarineBootstrap.server":
+            return {("game.ServerScriptService.SubmarineServer.SubmarineBootstrap","Script")}
+        if folder=="submarine" and stem=="SubmarineClient.client":
+            return {("game.StarterPlayer.StarterPlayerScripts.SubmarineClient","LocalScript")}
+        if stem in SERVER_AUTHORITY.get(folder,()):
+            return {(f"game.ServerScriptService.{SERVER_NAMES[folder]}.{stem}","ModuleScript")}
+        return {(f"game.ReplicatedStorage.{SHARED_NAMES[folder]}.{stem}","ModuleScript")}
+    return set()
 
 def enumeration(root: Path) -> list[tuple[str, str, str]]:
-    script = (root / "tools/sync_storm_ocean.sh").read_text(encoding="utf-8")
-    # Bound the parse to the manifest data builder, before any payload writes.
-    before, start, rest = script.partition("\nitems=[")
-    src, end, _ = rest.partition("\nmanifest=[]")
-    if not before or not start or not end:
-        raise ValueError("Sync enumeration boundaries changed: audit must be updated")
-    tree = ast.parse("items=[" + src, mode="exec")
-    for node in ast.walk(tree):
-        if type(node).__name__ not in NODES:
-            raise ValueError(f"Unexpected enumeration construct: {type(node).__name__}")
-        if isinstance(node, ast.Name) and node.id not in NAMES:
-            raise ValueError(f"Unexpected enumeration name: {node.id}")
-        if isinstance(node, ast.Attribute) and node.attr not in ATTRS:
-            raise ValueError(f"Unexpected enumeration attribute: {node.attr}")
-
-    def safe_source(rel: str) -> Path:
-        p = PurePosixPath(rel)
-        if not p.parts or p.parts[0] != "src" or ".." in p.parts or p.is_absolute():
-            raise ValueError(f"Non-source manifest path: {rel}")
-        absolute = root.joinpath(*p.parts)
-        if not absolute.resolve().is_relative_to(root / "src"):
-            raise ValueError(f"Manifest path resolves outside source: {rel}")
-        return absolute
-
-    def source_glob(pattern: str) -> list[str]:
-        p = safe_source(pattern)
-        return [Path(x).relative_to(root).as_posix() for x in glob.glob(str(p))]
-
-    safe_os = SimpleNamespace(
-        path=SimpleNamespace(
-            basename=os.path.basename,
-            splitext=os.path.splitext,
-            exists=lambda p: safe_source(p).is_file(),
-        ),
-        # Always audit the full deployment, even if caller selected SKIP_SKY.
-        environ={},
-    )
-    env = {"__builtins__": {}, "os": safe_os, "glob": SimpleNamespace(glob=source_glob),
-           "sorted": sorted, "len": len}
-    exec(compile(tree, "<sync enumeration only>", "exec"), env, env)
-    return env["items"]
+    path = root / "tools/v12_deployment_manifest.json"
+    decoded = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(decoded, dict) or set(decoded) != {"version", "experience", "sources"} or decoded["version"] != 1 or decoded["experience"] != "SubmarineV12" or not isinstance(decoded["sources"], list):
+        raise ValueError("Invalid V1.2 deployment manifest schema")
+    rows=[]
+    for r in decoded["sources"]:
+        if not isinstance(r,dict) or set(r)!={"source","destination","class"} or not all(isinstance(v,str) for v in r.values()):
+            raise ValueError("Invalid deployment row")
+        rows.append((r["source"],r["destination"],r["class"]))
+    return rows
 
 
 def audit(root: Path, rows: list[tuple[str, str, str]]) -> tuple[list[str], dict]:
     errors: list[str] = []
     destinations = set()
     source_counts: collections.Counter[str] = collections.Counter()
+    source_destinations: dict[str, set[str]] = collections.defaultdict(set)
+    entrypoints=set()
     nodes = {"name": "Game", "className": "DataModel", "filePaths": [], "children": []}
     tree = {"game": nodes}
     for source, destination, cls in rows:
@@ -107,6 +118,12 @@ def audit(root: Path, rows: list[tuple[str, str, str]]) -> tuple[list[str], dict
             continue
         destinations.add(destination)
         source_counts[source] += 1
+        source_destinations[source].add(destination)
+        if cls != "ModuleScript": entrypoints.add(destination)
+        if source not in PROTECTED_SHARED and (len(rel.parts)<3 or rel.parts[1] not in ACTIVE_FOLDERS):
+            errors.append(f"Legacy source cannot deploy in V1.2: {source}")
+        if source in PROTECTED_SHARED and (destination != PROTECTED_SHARED[source] or cls!="ModuleScript"):
+            errors.append(f"Protected shared dependency mapped incorrectly: {source}")
         if len(rel.parts) >= 3 and rel.stem in SERVER_AUTHORITY.get(rel.parts[1], ()):
             if parts[1] != "ServerScriptService" or cls != "ModuleScript":
                 errors.append(f"Server authority module exposed or wrong class: {source} -> {destination}")
@@ -119,6 +136,8 @@ def audit(root: Path, rows: list[tuple[str, str, str]]) -> tuple[list[str], dict
                 errors.append(f"V12 server entrypoint exposed or wrong class: {destination}")
             if source.endswith(".client.luau") and cls != "LocalScript":
                 errors.append(f"V12 client entrypoint wrong class: {destination}")
+        if (destination,cls) not in expected_slots(source):
+            errors.append(f"Source has incorrect exact destination or class: {source} -> {destination} ({cls})")
         parent = nodes
         for i in range(1, len(parts)):
             key = ".".join(parts[: i + 1])
@@ -138,11 +157,18 @@ def audit(root: Path, rows: list[tuple[str, str, str]]) -> tuple[list[str], dict
             elif child["filePaths"]:
                 errors.append(f"Script used as deployment folder: {key}")
             parent = child
-    for folder in V12_FOLDERS:
-        for p in sorted((root / "src" / folder).glob("*.luau")):
-            rel = p.relative_to(root).as_posix()
-            if source_counts[rel] != 1:
-                errors.append(f"V12 source has {source_counts[rel]} destinations (expected exactly 1): {rel}")
+    for p in sorted((root / "src").rglob("*.luau")):
+        rel = p.relative_to(root).as_posix()
+        expected = 2 if rel == "src/menu/MenuTheme.luau" else 1
+        if source_counts[rel] != expected:
+            errors.append(f"Source has {source_counts[rel]} destinations (expected exactly {expected}): {rel}")
+        if expected == 2 and source_destinations[rel] != DUAL_MENU_THEME:
+            errors.append("MenuTheme must have both approved menu destinations")
+    for source,destination in PROTECTED_SHARED.items():
+        if not (root/source).is_file() or source_destinations[source]!={destination}:
+            errors.append(f"Missing retained title/school dependency: {source}")
+    if entrypoints != ENTRYPOINTS:
+        errors.append(f"V1.2 entrypoint mismatch: missing={sorted(ENTRYPOINTS-entrypoints)} extra={sorted(entrypoints-ENTRYPOINTS)}")
     return errors, nodes
 
 
@@ -150,14 +176,18 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sourcemap", type=Path, help="Optional output for luau-lsp analyze")
     args = parser.parse_args()
-    rows = enumeration(ROOT)
+    try:
+        rows = enumeration(ROOT)
+    except (ValueError, OSError) as exc:
+        print(f"FAIL deployment manifest: {exc}")
+        return 1
     errors, tree = audit(ROOT, rows)
     if errors:
         print("\n".join(f"FAIL {e}" for e in errors))
         return 1
     if args.sourcemap:
         args.sourcemap.write_text(json.dumps(tree, indent=2) + "\n", encoding="utf-8")
-    print(f"PASS deployment: {len(rows)} unique destinations; every v1.2 source mapped once. No Studio actions.")
+    print(f"PASS deployment: {len(rows)} unique destinations; all active sources mapped exactly (MenuTheme dual); 7 V1.2 entrypoints, no legacy runtime. No Studio actions.")
     return 0
 
 

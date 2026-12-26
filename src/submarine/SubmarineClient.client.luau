@@ -1,7 +1,7 @@
 --!nonstrict
 -- One V1.2 presentation owner; no legacy sailing updates, no local physics.
 local Workspace=game:GetService("Workspace")
-if Workspace:GetAttribute("TT_GameplayExperience")~="SubmarineV12"then return end
+if Workspace:GetAttribute("TT_GameplayExperience")~="SubmarineV12"or game.PlaceId==98704929584390 or game.GameId==10791409101 then return end
 local Players=game:GetService("Players")
 local RS=game:GetService("ReplicatedStorage")
 local UIS=game:GetService("UserInputService")

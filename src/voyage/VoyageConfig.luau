@@ -1,45 +1,29 @@
 --!nonstrict
 --[[
-	VoyageConfig - TEMPEST TIDE multiplayer / solo voyage configuration.
-
-	Place IDs:
-	  * Legacy defaults below are the production-safe single-place fallback: Menu, Lobby and
-	    Game all use the current place so reserved-server routing still works end to end
-	    through unique TeleportOptions.ReservedServerId GUIDs. Replicate `VoyageMenuServer`,
-	    `VoyageLobbyServer`, `VoyageGameValidator` and `ReplicatedStorage.VoyageShared` to
-	    the dedicated places before switching the IDs.
-	  * Explicit SubmarineV12 uses its current place for menu/lobby/game and
-    its own per-place MemoryStore namespace, never the legacy IDs.
-  * Legacy dedicated-place production setup: create two places in universe 10791409101
-	    ("Tempest Tide - Voyage Lobby", "Tempest Tide - Voyage Game"), publish them with
-	    the same server scripts + VoyageShared modules, then replace LobbyPlaceId and
-	    GamePlaceId below. MenuPlaceId stays the title/menu place (98704929584390).
-
-	Do not edit MenuUI/MenuTheme for this: the voyage UI reads remote names and
-	Workspace/Player attributes defined in docs/VOYAGE_UPGRADE_CONTRACT.md.
+    Tempest Tide V1.2 private current-place routing. This branch no longer
+    deploys the old sailing game. Never inherit its destination or store
+    directory, even when the mode flag is missing or malformed.
 ]]
-
 local VoyageConfig = {}
-
--- Authored legacy IDs remain unchanged. For explicit V1.2, the private
--- development experience is a same-place runtime; never inherit Ocean's
--- production teleport destination or legacy cross-server directory.
-local LEGACY_PLACE = 98704929584390
-local LEGACY_UNIVERSE = 10791409101
+local PROTECTED_PLACE = 98704929584390
+local PROTECTED_UNIVERSE = 10791409101
 local function safeId(value)
-	return if type(value)=="number" and value==math.floor(value) and value>=0 and value<=9007199254740991 then value else 0
+    return if type(value)=="number" and value==math.floor(value) and value>=0 and value<=9007199254740991 then value else nil
 end
-function VoyageConfig.ResolveRouting(experience, currentPlaceId, currentUniverseId)
-	local v12 = experience=="SubmarineV12"
-	local place = if v12 then safeId(currentPlaceId) else LEGACY_PLACE
-	local universe = if v12 then safeId(currentUniverseId) else LEGACY_UNIVERSE
-	local suffix = if v12 then "_v12_"..string.format("%.0f",place) else "_v1"
-	return {
-		IsV12=v12, UniverseId=universe, MenuPlaceId=place, LobbyPlaceId=place, GamePlaceId=place,
-		MaxCrew=if v12 then 6 else 4,
-		LobbyDirectoryStoreName="TempestTide_LobbyDirectory"..suffix,
-		VoyageSessionsStoreName="TempestTide_VoyageSessions"..suffix,
-	}
+function VoyageConfig.ResolveRouting(experience,currentPlaceId,currentUniverseId)
+    local requested=experience=="SubmarineV12"
+    local p,u=safeId(currentPlaceId),safeId(currentUniverseId)
+    local allowed=requested and p~=nil and u~=nil and ((p==0 and u==0)or(p>0 and u>0))
+        and p~=PROTECTED_PLACE and u~=PROTECTED_UNIVERSE
+    local place=if allowed then p else 0
+    local universe=if allowed then u else 0
+    local suffix=if allowed then "_v12_"..string.format("%.0f",place) else "_v12_disabled"
+    return {
+        IsV12=requested,RoutingAllowed=allowed,UniverseId=universe,
+        MenuPlaceId=place,LobbyPlaceId=place,GamePlaceId=place,MaxCrew=6,
+        LobbyDirectoryStoreName="TempestTide_LobbyDirectory"..suffix,
+        VoyageSessionsStoreName="TempestTide_VoyageSessions"..suffix,
+    }
 end
 local mode, placeId, universeId
 if game then

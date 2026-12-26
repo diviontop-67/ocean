@@ -1,5 +1,8 @@
 # Storm Sky Composition — Implementation & Handoff Notes
 
+> Historical original Ocean reference (pre-cleanup). Later V1.2-only setup is [README](../README.md); any listed legacy asset paths and deployment commands belong to the preserved previous commit, not the active game. Title media provenance remains relevant only where used.
+
+
 > **Historical design notes (superseded for counts/asset wiring).** The delivered, verified
 > build (V2 soft-art layers, UV-dense 3D hero cloud meshes, single authoritative lightning
 > scheduler, low/high tiers, MicroProfiler evidence, place v132) is documented in

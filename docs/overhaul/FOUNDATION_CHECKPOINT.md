@@ -1,5 +1,8 @@
 # Tempest Tide v1.2 — development foundation checkpoint
 
+> Historical review before the V1.2-only branch cleanup. The old mixed-deployment source, tests and asset paths are preserved at commit fe0872b; current setup is in [README](../../README.md) and [native handoff](NATIVE_IMPORT_HANDOFF.md). Do not use historical legacy deployment instructions.
+
+
 Feature branch from `775b668a676547d565a650189e96033709c9849c`. Legacy is the default experience; the separate V1.2 test path is feature-flagged. This checkpoint contains the first audited gameplay and data foundations, not a release or complete playable place. It deliberately excludes draft art, private design references and local development tooling.
 
 - New server-owned, six-axis submarine motion, input leases, safety and lifecycle; six independent player plots.

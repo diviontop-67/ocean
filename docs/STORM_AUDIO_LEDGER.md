@@ -1,5 +1,8 @@
 # Storm Audio Licence Ledger
 
+> Historical original Ocean reference (pre-cleanup). Later V1.2-only setup is [README](../README.md); any listed legacy asset paths and deployment commands belong to the preserved previous commit, not the active game. Title media provenance remains relevant only where used.
+
+
 Generated: 2026-12-22 (sources downloaded 2026-12-21) by `tools/storm_audio_prepare.py`. Every shipped sound is derived from the sources below; raw downloads are kept out of the shipped asset registry and are not redistributed.
 
 ## Licence summary

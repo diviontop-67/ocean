@@ -1,5 +1,8 @@
 # TEMPEST TIDE — Multiplayer Release Matrix (Part XIV 14.1)
 
+> Historical original Ocean reference (pre-cleanup). Later V1.2-only setup is [README](../README.md); any listed legacy asset paths and deployment commands belong to the preserved previous commit, not the active game. Title media provenance remains relevant only where used.
+
+
 Date: 2026-12-25. One shared server world, local smoothed presentation. Fill evidence links only from actual runs; never fabricate row results.
 
 ## Environment contract

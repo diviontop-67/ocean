@@ -1,5 +1,8 @@
 # StormWeather — Grey Storm Sky, Canopy, Lightning & Heavy Rain Design
 
+> Historical original Ocean reference (pre-cleanup). Later V1.2-only setup is [README](../README.md); any listed legacy asset paths and deployment commands belong to the preserved previous commit, not the active game. Title media provenance remains relevant only where used.
+
+
 Client-side cosmetic weather slice for the stormy ocean. It owns the sky mood, grey cumulonimbus canopy cards, lightning, heavy layered rain, sea splashes, low mist, distant rain-curtain cards, optional delayed local thunder, `Workspace.GlobalWind`, and the Lighting/Atmosphere/post response. It does **not** own the ocean mesh, wave simulation, foam shading, or gameplay; it only publishes wind/storm hints.
 
 | Deliverable | Path |

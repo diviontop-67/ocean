@@ -1,5 +1,8 @@
 # Reference decisions and engineering evidence
 
+> Historical review before the V1.2-only branch cleanup. The old mixed-deployment source, tests and asset paths are preserved at commit fe0872b; current setup is in [README](../../README.md) and [native handoff](NATIVE_IMPORT_HANDOFF.md). Do not use historical legacy deployment instructions.
+
+
 Reference transfer, not cloning (verified official sources 2026-12-26):
 - [Mech Arena: General info about Mechs](https://mecharena-support.plarium.com/hc/en-us/articles/12538459799196-General-info-about-Mechs): frame identity, unique active ability, two equipment slots, legible capacity budget. Transfer simple role clarity and progression, not their art, values, brands or extra complexity.
 - [Mech Arena: Gear Hub FAQ](https://mecharena-support.plarium.com/hc/en-us/articles/12640339449372-Gear-Hub-FAQ): separate frame and gear inventory views; progression expands options, not merely stat inflation. Apply to AquaForge with exact GDD progression, detailed vehicle preview and clear requirements.

@@ -156,15 +156,14 @@ for _,path in ipairs({"src/submarine/SubmarineBootstrap.server.luau","src/submar
  luau.load(fs.readFile(path),{environment={game=game}})()
 end
 check(loaded==2,"both actual entries inert in legacy mode")
--- Actual legacy gameplay entries must be similarly inert in explicit V12.
+-- The branch now omits the obsolete gameplay entries entirely.
 local legacy={"src/server/ShipSystemServer.luau","src/server/StormOceanServer.luau","src/server/StormWeatherDirectorServer.luau","src/server/StormLightningServer.luau","src/server/TunnelEnvironmentServer.luau","src/server/UnderwaterServer.luau","src/server/FishingService.server.luau","src/server/WorldNetworkAuthority.server.luau","src/gameplay_server/GameplayBootstrap.server.luau","src/client/ShipClient.luau","src/client/StormOceanClient.luau","src/client/StormLightningClient.luau","src/client/TunnelClientBoot.luau","src/client/WorldRevealClient.luau","src/client/UnderwaterClient.luau","src/client/FishingClient.client.luau","src/gameplay_client/GameplayClient.client.luau"}
 for _,path in ipairs(legacy)do
- local game={GetService=function(_,name)check(name=="Workspace","V12 legacy entry side-effect guard "..path);return{GetAttribute=function()return "SubmarineV12" end}end}
- luau.load(fs.readFile(path),{environment={game=game}})()
+ check(not fs.isFile(path),"V12-only branch excludes obsolete gameplay entry "..path)
 end
 for _,v in ipairs({"Legacy","SubmarineV12"})do
  local game={GetService=function()return{GetAttribute=function()return v end}end}
  local cfg=luau.load(fs.readFile("src/voyage/VoyageConfig.luau"),{environment={game=game}})()
- check(cfg.MaxCrew==(if v=="SubmarineV12"then 6 else 4)and cfg.DefaultCapacity==cfg.MaxCrew,"actual mode-specific crew cap")
+ check(cfg.MaxCrew==6 and cfg.DefaultCapacity==6 and cfg.RoutingAllowed~=true,"V1.2-only cap and absent invalid identity cannot route")
 end
 print(string.format("V1.2 CAMERA/TRANSPORT: %d checks, heading max %.3f rad/frame, raw marker error %.8f stud, fixed-step 60s pose delta %.8f (%d/%d steps)",checks,maxHeadingStep,maxFallbackError,stepDiff,n1,n2))

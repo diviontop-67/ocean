@@ -28,10 +28,14 @@
 	TeleportAsync back to the menu place with error metadata when possible.
 ]]
 
+-- Clean V1.2 branch: check the authored private target before obtaining
+-- network/store/services or creating remotes; no legacy teleport fallback.
+local Workspace = game:GetService("Workspace")
+if Workspace:GetAttribute("TT_GameplayExperience")~="SubmarineV12"
+    or game.PlaceId==98704929584390 or game.GameId==10791409101 then return end
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TeleportService = game:GetService("TeleportService")
-local Workspace = game:GetService("Workspace")
 
 local function loadModule(name: string): any
 	local parent = script.Parent
@@ -54,6 +58,7 @@ local function loadModule(name: string): any
 end
 
 local VoyageConfig = loadModule("VoyageConfig")
+if VoyageConfig.RoutingAllowed~=true then return end
 local VoyageData = loadModule("VoyageData")
 VoyageData.configure(VoyageConfig)
 

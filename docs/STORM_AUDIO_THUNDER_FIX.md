@@ -1,5 +1,8 @@
 # Storm thunder audibility fix
 
+> Historical original Ocean reference (pre-cleanup). Later V1.2-only setup is [README](../README.md); any listed legacy asset paths and deployment commands belong to the preserved previous commit, not the active game. Title media provenance remains relevant only where used.
+
+
 Scope: `src/storm/StormAudio.luau` (plus asset verification). `StormLightningClient.luau`,
 `StormLightningData.luau`, `StormWeather.luau` were not modified.
 

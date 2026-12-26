@@ -1,5 +1,8 @@
 # Storm Lightning + Storm Audio (implementation notes)
 
+> Historical original Ocean reference (pre-cleanup). Later V1.2-only setup is [README](../README.md); any listed legacy asset paths and deployment commands belong to the preserved previous commit, not the active game. Title media provenance remains relevant only where used.
+
+
 Owned by the lightning/audio slice:
 `src/shared/StormLightningData.luau`, `src/server/StormLightningServer.luau`,
 `src/client/StormLightningClient.luau`, `src/storm/StormAudio.luau`,

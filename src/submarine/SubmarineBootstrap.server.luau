@@ -2,7 +2,7 @@
 -- One ownership root for the V1.2 experience. The old experience remains
 -- the default; no V1.2 data acquisition occurs in menu/lobby servers.
 local Workspace=game:GetService("Workspace")
-if Workspace:GetAttribute("TT_GameplayExperience")~="SubmarineV12"then return end
+if Workspace:GetAttribute("TT_GameplayExperience")~="SubmarineV12"or game.PlaceId==98704929584390 or game.GameId==10791409101 then return end
 local Players=game:GetService("Players")
 local ReplicatedStorage=game:GetService("ReplicatedStorage")
 local ServerScriptService=game:GetService("ServerScriptService")

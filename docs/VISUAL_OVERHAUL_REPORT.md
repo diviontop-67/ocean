@@ -1,5 +1,8 @@
 # TEMPEST TIDE — Visual Overhaul Verification Report (2026-12-24)
 
+> Historical original Ocean reference (pre-cleanup). Later V1.2-only setup is [README](../README.md); any listed legacy asset paths and deployment commands belong to the preserved previous commit, not the active game. Title media provenance remains relevant only where used.
+
+
 Source spec: `C:/Users/divya/downloads/visuals.txt` (Version 2, audited commit `245c30f`).
 Baseline edited: repo commit `cfb21f1` plus the visual/gameplay pass committed as **`c0bb128`** (parent `cfb21f1`).
 Studio place: `98704929584390` ("Ocean in progress"), saved version **235**.

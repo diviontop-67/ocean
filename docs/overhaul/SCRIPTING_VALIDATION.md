@@ -28,7 +28,7 @@ payloads or transferring scripts. It checks unique destination paths, source
 existence, exactly one destination for every new experience source module, and
 server-only authority paths. The test deliberately drops a mapping, duplicates
 one, moves an authority module to replicated storage, and supplies an
-unexpected executable construct; all must fail closed.
+malformed executable/non-JSON payload; all must fail closed.
 
 Compile and test failures are blocking. Static diagnostics require triage;
 the LSP's dynamic engine/standalone loader branches and the legacy code can
@@ -51,7 +51,7 @@ and explicit memory DataStore/world adapters for unavailable engine behavior.
 | Aquarium economy, upgrades, persistence, preferences, controls and private plots | `tests/test_aquarium_v12_foundation.luau`, `tests/test_aquarium_v12_playthrough.luau`, `tests/test_aquarium_v12_resilience.luau`, `tests/test_aquarium_v12_gear_inventory.luau`, `tests/test_aquarium_v12_tutorial_utilities.luau`, `tests/test_aquarium_v12_runtime_tuning.luau`, `tests/test_aquarium_v12_datastore_budget.luau`, `tests/test_aquarium_v12_preferences_metrics.luau`, `tests/test_aquarium_v12_late_growth.luau` |
 | Water compatibility, environmental events, navigation, fauna, visitors and optical budgets | `tests/test_aquarium_v12_research_events.luau`, `tests/test_aquarium_v12_world_ui_integration.luau`, `tests/test_v12_world_config.luau`, `tests/test_v12_visitor_routes.luau`, `tests/test_v12_aquarium_exhibit_fit.luau`, `tests/test_v12_world_optics.luau`, `tests/test_v12_event_visual_rules.luau`, `tests/test_v12_world_presentation_runtime.luau`, `tests/test_v12_world_visual_budget.luau`, `tests/test_v12_world_physical_routes.luau` |
 | Actual UI state and callbacks, keyboard/touch/gamepad, local comfort settings | `tests/test_overhaul_v12_ui.luau` |
-| Exact deployment and rollback compatibility | `tests/test_v12_deployment.py`, full original regression gate |
+| Exact deployment and rollback compatibility | `tests/test_v12_deployment.py`, full retained applicable V1.2 regression gate (historical old suites preserved separately) |
 
 ## Production asset prerequisites
 
@@ -71,7 +71,7 @@ fixture in the live experience.
 
 1. Preserve the original title/layout, set up an isolated development place,
    and confirm its identity before enabling `TT_GameplayExperience=SubmarineV12`.
-2. V1.2 sync requires explicit private STUDIO_ID and TT_EXPECT_PLACE_ID (0 for an unsaved baseplate), refuses the original Ocean place, and will not start Play on partial failure. Verify the existing title/loader/audio/camera, hero model replacements, real
+2. V1.2 sync requires explicit private STUDIO_ID and TT_EXPECT_PLACE_ID and TT_EXPECT_GAME_ID (both 0 for an unsaved separate baseplate), refuses the original Ocean place and universe, and will not start Play on partial failure. Verify the existing title/loader/audio/camera, hero model replacements, real
    imports, exact pivots, texture materials, rig articulation and correct
    visibility at all native quality levels. Do not use rejected draft art as a
    visual acceptance target.

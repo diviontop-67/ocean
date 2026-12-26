@@ -1,5 +1,8 @@
 # Independent post-feature code review — v1.2 scripting
 
+> Historical review before the V1.2-only branch cleanup. The old mixed-deployment source, tests and asset paths are preserved at commit fe0872b; current setup is in [README](../../README.md) and [native handoff](NATIVE_IMPORT_HANDOFF.md). Do not use historical legacy deployment instructions.
+
+
 This is a source review of the new v1.2 experience and changed legacy/title/deployment boundary, not native Studio validation. The feature implementation was frozen before cross-domain analysis, and reproduced findings were routed to the actual source owner. A separate regression runs on the source-only publication snapshot.
 
 ## Scope and evidence

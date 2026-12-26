@@ -1,4 +1,4 @@
-name: Validate
+name: Validate Tempest Tide V1.2
 
 on:
   push:
@@ -14,11 +14,11 @@ concurrency:
 
 jobs:
   validate:
-    name: Validate (Python + Lune + syntax)
+    name: Validate V1.2 source (Python + Lune + syntax)
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      # Known pre-existing luau-lsp diagnostic backlog; informational unless
+      # Known inherited luau-lsp diagnostic baseline; informational unless
       # QUALITY_STRICT_DIAGNOSTICS=1. Syntax errors always fail.
       LUAU_DIAGNOSTIC_BASELINE: "1796"
       QUALITY_STRICT_DIAGNOSTICS: "0"
@@ -83,8 +83,8 @@ jobs:
             echo "::warning::luau-lsp binary not found in archive; analyze step will be skipped"
           fi
 
-      # One-command gate: repo hygiene, manifest deployment checks, asset
-      # readiness audit, markdown fences, Luau syntax/analyze, Python tests,
+      # One-command gate: repo hygiene, V1.2-only deployment map, source asset-interface
+      # verification (full authored art remains a separate native gate), markdown fences, Luau syntax/analyze, Python tests,
       # Lune tests. See docs/QUALITY_GATES.md for rules and baseline policy.
       - name: Run validation gate
         run: bash tools/validate.sh

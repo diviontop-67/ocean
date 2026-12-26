@@ -10,7 +10,7 @@ on ONE shared harbor island**. Earlier 2–4 test language and proposed
 ## Mode and single owners
 
 - Immutable, place-authored Workspace attribute TT_GameplayExperience =
-  "SubmarineV12" enables V1.2; nil or other value preserves old sailing.
+  "SubmarineV12" enables V1.2; nil or other value fails closed in this V1.2-only branch. The original sailing branch is retained separately.
   Set in Edit DataModel before boot. Never toggle live or by a remote.
 - Preserve MenuBoot, MenuExperience, existing approved title
   HeroBoard/parchment composition, settings, camera/audio,
@@ -21,7 +21,7 @@ on ONE shared harbor island**. Earlier 2–4 test language and proposed
   standalone fixture, never a production fallback.
 - TT_V12WorldSessionId is server world identity; each accepted player owns
   one plot and one active submarine; no shared ship helm/hull. Existing
-  VoyageConfig capacity mode-specific (legacy4, V1.2 six).
+  VoyageConfig cap is six in this branch, with private current-place and universe validation only.
 - Workspace.TT_SubmarineRuntimeReady only after world/service/remotes
   initialized. Per-player phase/vehicle/admission/generation published
   after real durable profile admission (or explicit Studio fixture).
@@ -31,9 +31,10 @@ on ONE shared harbor island**. Earlier 2–4 test language and proposed
   ReplicatedStorage.SubmarineShared; server modules in
   ServerScriptService.SubmarineServer. Exactly one new SubmarineBootstrap
   Script and one SubmarineClient LocalScript. Central deployment manifest
-  registers actual classes. Old modules installed; V1.2 entry guards before
-  side effects disable incompatible sailing, rod fishing, old voyage
-  gameplay/HUD, free-swim, realistic storm renderer, tunnel departure.
+  registers actual classes. This cleanup branch excludes obsolete sailing and
+  rod-fishing runtime, HUD, free-swim, storm renderer and tunnel departure.
+  Retained title cloud and background school dependencies are intentional.
+  V1.2 entry guards fail closed before side effects on incorrect routing.
   Reuse adapted ambient fauna separately, never two movement/visual owners.
 - ReplicatedStorage.TempestTide.V12.Remotes created by central Bootstrap.
   Domain modules declare name/class and attach, no duplicate owners,

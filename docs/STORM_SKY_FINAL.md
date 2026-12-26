@@ -1,5 +1,8 @@
 # Storm Sky Final Delivery — Terrifying Storm Pass
 
+> Historical original Ocean reference (pre-cleanup). Later V1.2-only setup is [README](../README.md); any listed legacy asset paths and deployment commands belong to the preserved previous commit, not the active game. Title media provenance remains relevant only where used.
+
+
 Date: 2026-12-22. Roblox Studio place "Ocean in progress" (placeId 98704929584390),
 saved **version 132** after final verification. Companion audit (pre-change):
 `docs/STORM_SKY_AUDIT.md`. V2 art manifest: `assets/sky_v2/README.md`.

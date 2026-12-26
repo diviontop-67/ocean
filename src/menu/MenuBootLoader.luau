@@ -300,11 +300,10 @@ MenuBootLoader.LaunchSignalTimeout = 30 -- emergency cap (s) waiting for VoyageS
 MenuBootLoader.GameContentTimeout = 60 -- emergency cap (s) preloading gameplay world content
 MenuBootLoader.MenuVisibleTimeout = 30 -- emergency cap (s) waiting for MainMenuVisible after MenuSceneReady
 MenuBootLoader.TemplateNames = {
-	"MenuPierModel",
-	"MenuHutModel",
-	"MenuShipModel",
-	"MenuLighthouseModel",
-	"MenuFrameModel",
+    "MenuPierModel",
+    "MenuFrameModel",
+    "MenuGuppyModel",
+    "MenuAquariumModel",
 }
 
 local BlueStatusLines = {
@@ -412,15 +411,21 @@ function MenuBootLoader.collectContent(root: Instance?, list: { any }?, seen: { 
 end
 
 local function appendTemplateContent(out: { any }, seenMap: { [string]: boolean })
-	for _, templateName in ipairs(MenuBootLoader.TemplateNames) do
-		local template = ReplicatedStorage:FindFirstChild(templateName)
-		if template ~= nil then
-			MenuBootLoader.collectContent(template, out, seenMap)
-		end
-	end
+    local tide = ReplicatedStorage:FindFirstChild("TempestTide")
+    local v12 = tide and tide:FindFirstChild("V12")
+    local registry = v12 and v12:FindFirstChild("Templates")
+    for _, templateName in ipairs(MenuBootLoader.TemplateNames) do
+        local template = ReplicatedStorage:FindFirstChild(templateName)
+        if not template and registry and (templateName == "MenuGuppyModel" or templateName == "MenuAquariumModel") then
+            template = registry:FindFirstChild(templateName)
+        end
+        if template ~= nil then
+            MenuBootLoader.collectContent(template, out, seenMap)
+        end
+    end
 end
 
--- Collects MeshParts + SurfaceAppearance maps from the 5 menu template models.
+-- Collects MeshParts + SurfaceAppearance maps from the four active V1.2 title templates.
 function MenuBootLoader.collectTemplateContent(list: { any }?): { any }
 	local out = if type(list) == "table" then list else {}
 	local seenMap: { [string]: boolean } = {}

@@ -11,7 +11,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCES = {
     "lighthouse": {"glb": "lighthouse.glb", "slots": {"basecolor": ("jpg", 1024, 512), "rm": ("jpg", 1024, 512), "normal": ("jpg", 1024, 512)}},
     "hut": {"glb": "hut.glb", "slots": {"basecolor": ("jpg", 1024, 512), "normal": ("jpg", 1024, 512)}},
-    "ship": {"glb": "shipreplacement.glb", "slots": {"basecolor": ("jpg", 1024, 512), "normal": ("jpg", 1024, 512)}},
     "frame": {"glb": "frame.glb", "slots": {"basecolor": ("png", 1024, 512), "normal": ("png", 1024, 512), "metallic_roughness": ("png", 1024, 512)}},
 }
 

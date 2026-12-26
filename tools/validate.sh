@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# TEMPEST TIDE local one-command quality gate.
+# TEMPEST TIDE V1.2-only local one-command source gate.
 #
 # Usage:
 #   bash tools/validate.sh
 #
 # Env overrides (all optional):
+#   V12_ASSET_ROOT            optional full-authoring checkout for actual raw asset audit
 #   LUNE_BIN                 path to lune 0.11+
 #   PYTHON_BIN               path to Python 3.12+
 #   LUAU_LSP_BIN             path to luau-lsp (optional; analyze step)
@@ -186,121 +187,30 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# 2. Manifest deployment checks + asset readiness audit
+# 2. V1.2-only manifest and source asset-interface checks
 # ---------------------------------------------------------------------------
-echo "[2/7] Manifest deployment checks"
+echo "[2/7] V1.2 deployment and source asset interfaces"
 if [ -z "$PY" ]; then
   record_fail "Manifest deployment checks" "Python not found (set PYTHON_BIN)"
 else
-  "$PY" - "$ROOT" >"$LOG_DIR/manifests.txt" 2>&1 <<'PY'
-import glob
-import json
-import os
-import sys
-
-root = sys.argv[1]
-errors = []
-
-
-def load(rel):
-    path = os.path.join(root, rel)
-    try:
-        with open(path, encoding="utf-8") as handle:
-            return json.load(handle)
-    except Exception as exc:  # noqa: BLE001 - report any parse failure
-        errors.append(f"{rel}: {exc}")
-        return None
-
-
-um = load("assets/models/underwater/asset_manifest.json")
-if um is not None:
-    assets = um.get("assets", {})
-    logical = [k for k, v in assets.items() if v.get("lod") == 0 and v.get("baseKey") is None]
-    uploaded = sum(1 for v in assets.values() if v.get("assetId") is not None)
-    if um.get("logicalKeyCount") != len(logical):
-        errors.append(f"underwater logicalKeyCount {um.get('logicalKeyCount')} != {len(logical)}")
-    if um.get("fileCount") != len(assets):
-        errors.append(f"underwater fileCount {um.get('fileCount')} != {len(assets)}")
-    if um.get("uploadedAssetIdCount") != uploaded:
-        errors.append(f"underwater uploadedAssetIdCount {um.get('uploadedAssetIdCount')} != {uploaded}")
-    for key, entry in sorted(assets.items()):
-        rel = entry.get("file")
-        if not rel or not os.path.isfile(os.path.join(root, "assets/models/underwater", rel)):
-            errors.append(f"underwater GLB missing for {key}: {rel}")
-        for lod_file in (entry.get("lods") or {}).values():
-            if not os.path.isfile(os.path.join(root, "assets/models/underwater", lod_file)):
-                errors.append(f"underwater LOD missing for {key}: {lod_file}")
-
-cm = load("assets/models/underwater/custom_marine_upload_manifest.json")
-if cm is not None:
-    items = cm.get("items", [])
-    pending = sum(1 for item in items if item.get("assetId") is None)
-    uploaded = len(items) - pending
-    if cm.get("count") != len(items):
-        errors.append(f"custom marine count {cm.get('count')} != {len(items)}")
-    if cm.get("pendingCount") != pending:
-        errors.append(f"custom marine pendingCount {cm.get('pendingCount')} != {pending}")
-    if cm.get("uploadedCount") != uploaded:
-        errors.append(f"custom marine uploadedCount {cm.get('uploadedCount')} != {uploaded}")
-    for item in items:
-        key = item.get("logicalKey", "?")
-        rel = item.get("file")
-        if not rel or not os.path.isfile(os.path.join(root, "assets/models/underwater", rel)):
-            errors.append(f"custom marine GLB missing for {key}: {rel}")
-        for rel_tex in (item.get("textures") or {}).values():
-            if not os.path.isfile(os.path.join(root, "assets/models/underwater", rel_tex)):
-                errors.append(f"custom marine texture missing for {key}: {rel_tex}")
-
-sp = load("assets/models/shipprops/manifest.json")
-if sp is not None:
-    models = sp.get("models", {})
-    if not models:
-        errors.append("shipprops manifest has no models")
-    for key, model in sorted(models.items()):
-        for field in ("outputGlb", "preview"):
-            rel = model.get(field)
-            if rel and not os.path.isfile(os.path.join(root, rel)):
-                errors.append(f"shipprops {key} {field} missing: {rel}")
-        template = model.get("templatePath", "")
-        if not template.startswith("ReplicatedStorage.TempestTideAssets."):
-            errors.append(f"shipprops {key} templatePath unexpected: {template!r}")
-        if model.get("uploadStatus") != "published":
-            errors.append(f"shipprops {key} uploadStatus not published: {model.get('uploadStatus')!r}")
-
-ledger_files = sorted(glob.glob(os.path.join(root, "records/asset_ids/*.json")))
-for ledger in ledger_files:
-    try:
-        with open(ledger, encoding="utf-8") as handle:
-            json.load(handle)
-    except Exception as exc:  # noqa: BLE001
-        errors.append(f"{os.path.relpath(ledger, root)}: {exc}")
-
-if errors:
-    print("FAIL: " + "; ".join(errors[:12]))
-    if len(errors) > 12:
-        print(f"... and {len(errors) - 12} more")
-    raise SystemExit(1)
-
-print(
-    f"underwater={len(um.get('assets', {}))} custom_marine_items={len(cm.get('items', []))} "
-    f"shipprops={len(sp.get('models', {}))} ledgers={len(ledger_files)}"
-)
-PY
-  MANIFEST_EXIT=$?
-  if [ "$MANIFEST_EXIT" -eq 0 ]; then
+  if run_with_timeout "$PY_TEST_TIMEOUT" "$PY" tools/check_v12_deployment.py >"$LOG_DIR/manifests.txt" 2>&1; then
     record_pass "Manifest deployment checks" "$(tail -1 "$LOG_DIR/manifests.txt")"
   else
-    echo "  manifest check output:"
-    sed 's/^/    /' "$LOG_DIR/manifests.txt" | head -16
-    record_fail "Manifest deployment checks" "$(head -1 "$LOG_DIR/manifests.txt")"
+    cat "$LOG_DIR/manifests.txt";record_fail "Manifest deployment checks" "V1.2 manifest mismatch"
   fi
-
-  if run_with_timeout "$PY_TEST_TIMEOUT" "$PY" tools/audit_assets.py --check >"$LOG_DIR/audit.txt" 2>&1; then
-    record_pass "Asset readiness report" "$(grep -E 'PASS audit_assets' "$LOG_DIR/audit.txt" | tail -1 | sed 's/^PASS audit_assets: //')"
+  if run_with_timeout "$PY_TEST_TIMEOUT" "$PY" tools/check_v12_source_assets.py >"$LOG_DIR/source_assets.txt" 2>&1; then
+    record_pass "Source asset interface" "$(tail -1 "$LOG_DIR/source_assets.txt")"
   else
-    echo "  audit output:"
-    sed 's/^/    /' "$LOG_DIR/audit.txt" | head -12
-    record_fail "Asset readiness report" "stale report or unexpected collision/missing file/warning (run python tools/audit_assets.py)"
+    tail -10 "$LOG_DIR/source_assets.txt";record_fail "Source asset interface" "invalid rig/authoring/title source"
+  fi
+  if [ -n "${V12_ASSET_ROOT:-}" ];then
+    if run_with_timeout "$PY_TEST_TIMEOUT" "$PY" tools/audit_v12_native_assets.py --root "$V12_ASSET_ROOT" >"$LOG_DIR/native_assets.txt" 2>&1;then
+      record_pass "Local authored media integrity" "$(head -1 "$LOG_DIR/native_assets.txt"); no Studio claim"
+    else
+      cat "$LOG_DIR/native_assets.txt";record_fail "Local authored media integrity" "actual authored bytes mismatch"
+    fi
+  else
+    record_skip "Local authored media integrity" "source-only checkout; optional V12_ASSET_ROOT path for raw GLB/WAV/PNG audit"
   fi
 fi
 

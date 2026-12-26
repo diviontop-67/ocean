@@ -21,22 +21,29 @@ assert any("expected exactly 1" in e and "ProfileStore" in e for e in errors), e
 errors, _ = audit.audit(ROOT, [r for r in rows if r != source] +
                         [(source[0], "game.ReplicatedStorage.AquariumShared.ProfileStore", "ModuleScript")])
 assert any("Server authority module exposed" in e for e in errors), errors
+shared = next(r for r in rows if r[0] == "src/submarine/SubmarineFlightMath.luau")
+errors, _ = audit.audit(ROOT, [r for r in rows if r != shared] +
+                        [(shared[0], "game.ReplicatedStorage.SubmarineShared.FlightWrongName", "ModuleScript")])
+assert any("incorrect exact destination" in e for e in errors), errors
+
 errors, _ = audit.audit(ROOT, rows + [("src/missing.luau", "game.ServerScriptService.Missing", "Script")])
 assert any("Missing or invalid Luau source" in e for e in errors), errors
 with tempfile.TemporaryDirectory() as d:
     root = Path(d)
     (root / "tools").mkdir()
     (root / "src").mkdir()
-    (root / "tools/sync_storm_ocean.sh").write_text(
-        'header\nitems=[]\nimport subprocess\nmanifest=[]\n', encoding="utf-8"
-    )
+    # The map is inert data, never executable Python/shell.
+    (root / "tools/v12_deployment_manifest.json").write_text("import subprocess")
     try:
         audit.enumeration(root)
-    except ValueError as e:
-        assert "Import" in str(e)
+    except ValueError:
+        pass
     else:
-        raise AssertionError("Unexpected executable imports must fail closed")
-print(f"PASS actual deployment map {len(rows)} paths; duplicate, missing, server visibility and executable-code guards")
+        raise AssertionError("Non-JSON manifest must fail closed")
+for protected in audit.PROTECTED_SHARED:
+    errors,_=audit.audit(ROOT, [row for row in rows if row[0]!=protected])
+    assert any("Missing retained title/school dependency" in e for e in errors), errors
+print(f"PASS V1.2-only deployment map {len(rows)} paths; duplicate, missing, visibility, inert-data and retained title/school guards")
 
 # Run the guard with an isolated fake Studio bridge, never the actual tool.
 # Even a broken guard cannot touch a real Studio during this test.
@@ -53,14 +60,17 @@ with tempfile.TemporaryDirectory() as d:
         entry.chmod(0o755)
     env = dict(os.environ, PATH=str(fake)+os.pathsep+"/usr/bin:/bin", TT_BRIDGE_TEST_LOG=str(log),
                TT_EXPERIENCE="SubmarineV12", TT_SUBMARINE_QA="0")
-    def guard(studio_id, place_id):
+    def guard(studio_id, place_id, game_id="44", experience="SubmarineV12"):
         return subprocess.run(["bash", str(ROOT/"tools/sync_storm_ocean.sh")],
-                              env=dict(env, STUDIO_ID=studio_id, TT_EXPECT_PLACE_ID=place_id),
+                              env=dict(env, STUDIO_ID=studio_id, TT_EXPECT_PLACE_ID=place_id, TT_EXPECT_GAME_ID=game_id, TT_EXPERIENCE=experience),
                               capture_output=True, text=True, timeout=5)
-    assert guard("", "0").returncode == 2
+    assert guard("", "0", "0").returncode == 2
     assert not log.exists(), "Unselected Studio must not call any bridge"
     assert guard("test-only", "98704929584390").returncode == 2
     assert not log.exists(), "Original Ocean must not call any bridge"
+    assert guard("test-only", "123", "10791409101").returncode == 2
+    assert guard("test-only", "123", "44", "Legacy").returncode == 2
+    assert not log.exists(), "Original universe and Legacy profile rejected before bridge"
     result = guard("test-only", "123")
     assert result.returncode == 2, result.stdout
     invocations = log.read_text().splitlines()
@@ -78,7 +88,7 @@ with tempfile.TemporaryDirectory() as d:
     repo.mkdir()
     shutil.copytree(ROOT/"src", repo/"src")
     (repo/"tools").mkdir()
-    for name in ("sync_storm_ocean.sh", "check_v12_deployment.py"):
+    for name in ("sync_storm_ocean.sh", "check_v12_deployment.py","v12_deployment_manifest.json"):
         shutil.copy2(ROOT/"tools"/name, repo/"tools"/name)
     fake = temp/"bin"
     fake.mkdir()
@@ -90,7 +100,7 @@ with tempfile.TemporaryDirectory() as d:
     executable("sleep", "exit 0")
     executable("mcp__roblox_studio_execute_luau",
                'printf "%s\\n" "READ_OR_EDIT" >> "$TT_BRIDGE_TEST_LOG"\n'
-               'case "$*" in *TT_PLACE_ID:*) echo TT_PLACE_ID:123;; *) echo cleanup_done;; esac')
+               'case "$*" in *TT_PLACE_ID:*) echo "TT_PLACE_ID:123 TT_GAME_ID:44";; *) echo cleanup_done;; esac')
     executable("mcp__roblox_studio_start_stop_play",
                'printf "%s\\n" "PLAY $*" >> "$TT_BRIDGE_TEST_LOG"\nexit 0')
     executable("mcp__roblox_studio_get_studio_state", 'echo "Current Studio Mode: Edit"')
@@ -101,7 +111,7 @@ with tempfile.TemporaryDirectory() as d:
     log = temp/"bridge.log"
     env=dict(os.environ, PATH=str(fake)+os.pathsep+"/usr/bin:/bin",
              TT_BRIDGE_TEST_LOG=str(log),TT_EXPERIENCE="SubmarineV12",TT_SUBMARINE_QA="1",
-             TT_EXPECT_PLACE_ID="123",STUDIO_ID="mock-test-only",SKIP_SKY="0")
+             TT_EXPECT_PLACE_ID="123",TT_EXPECT_GAME_ID="44",STUDIO_ID="mock-test-only",SKIP_SKY="0")
     result=subprocess.run(["bash",str(repo/"tools/sync_storm_ocean.sh"),"play"],
                           env=env,capture_output=True,text=True,timeout=60)
     assert result.returncode==1, (result.returncode,result.stdout[-400:],result.stderr[-400:])
@@ -109,6 +119,9 @@ with tempfile.TemporaryDirectory() as d:
     logtext=log.read_text()
     assert "PLAY --studio-id mock-test-only --no-is-start" in logtext
     assert "PLAY --studio-id mock-test-only --is-start" not in logtext
-    assert logtext.count("SCRIPT @_push_000.json")==4
+    assert sum(line.endswith("/_push_000.json") for line in logtext.splitlines() if line.startswith("SCRIPT @"))==4
     assert not list(repo.glob("_push_*.json")) and not (repo/"_tmp_push_list.txt").exists()
+    for line in logtext.splitlines():
+        if line.startswith("SCRIPT @"):
+            assert not Path(line.removeprefix("SCRIPT @")).exists(), "temporary payload must be removed"
 print("PASS partial deployment blocks Play, cleans temporary payloads (all simulated)")

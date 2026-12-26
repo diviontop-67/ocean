@@ -1,4 +1,6 @@
-# Credits & Licenses — Stylized Roblox Ocean
+# Credits & Licenses — Tempest Tide title and historical provenance
+
+Historical original project credits are preserved for attribution, including assets no longer deployed in the V1.2-only branch. They do not authorize reuse/upload or identify a deployment target. Existing title source media remains subject to its actual license and permissions.
 
 **Last verified:** 2026-12-20. Primary license sources were read from each project's `LICENSE` file (raw GitHub / local clone) and Roblox Creator docs. If any MIT-licensed code, text, or whole files are redistributed, keep its copyright and permission notice with it.
 
