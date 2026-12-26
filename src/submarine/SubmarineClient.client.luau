@@ -28,7 +28,7 @@ end
 local namespace=RS:WaitForChild("TempestTide"):WaitForChild("V12")
 local remotes=namespace:WaitForChild("Remotes")
 local R={}
-for _,name in ipairs({"SubInput","SubRelease","SubAction","SubState","SubResult","SubCaptureRequest","SubCaptureState","SubCaptureResult","AquariumAction","AquariumOwnerState","AquariumOwnerResult","AquariumPlotsRequest","AquariumPlotsState","AquariumUnloadResult","ResearchState","WorldEventState","MerchantOpen","MerchantState"})do
+for _,name in ipairs({"SubInput","SubRelease","SubAction","SubState","SubResult","SubCaptureRequest","SubCaptureState","SubCaptureResult","AquariumAction","AquariumOwnerState","AquariumOwnerResult","AquariumPlotsRequest","AquariumPlotsState","AquariumUnloadResult","ResearchState","WorldEventState","MerchantOpen","MerchantState","PassState","PassPromptRequest","PassPromptResult"})do
 	R[name]=remotes:WaitForChild(name)
 end
 local Templates=namespace:FindFirstChild("Templates")
@@ -54,6 +54,7 @@ local Capture=mod("SubcaptureShared","SubCaptureClient")
 local UI=mod("OverhaulUI","OverhaulUIController")
 local Catalog=mod("AquariumShared","AquariumCatalog")
 local MerchantCatalog=mod("AquariumShared","MerchantCatalog")
+local Monetization=mod("AquariumShared","MonetizationCatalog")
 local CreatureCatalog=mod("SubcaptureShared","CreatureCatalog")
 local flight,capture,ui
 local plots,profile={},nil
@@ -296,6 +297,167 @@ local function setPreference(key,value)
 	else return false end
 	return true
 end
+-- Optional paid pass UI path. All price facts come from the local real
+-- platform query, never client/server constants. No configured ID, no shop
+-- quote or prompt, and Studio QA can never invoke the real native purchase.
+local acceptedPass,earlyPass,passQuotes,quoteBusy,pendingPass=nil,nil,{},{},nil
+local passSerial,lastNativePrompt=0,-math.huge
+local validPassIds=Monetization.ValidateConfiguredIds(Monetization.ConfiguredIds)
+local moneyPassId=Monetization.GetConfiguredId("DoubleMoney",validPassIds)
+local localMarketplace=nil
+local function passNow()return Workspace:GetServerTimeNow()end
+local function passIdentity(dto)
+ return type(dto)=="table"and player.Parent==Players and Workspace:GetAttribute("TT_SubmarineRuntimeReady")==true
+  and Workspace:GetAttribute("TT_V12WorldSessionId")==sid and dto.WorldSessionId==sid and dto.OwnerUserId==player:GetAttribute("TT_V12OwnerKey")
+  and profile~=nil and dto.Generation==profile.Generation and dto.PlotId==profile.PlotId
+end
+local function passPanelUsable()
+ local v=flight and flight:getState();local ctx=ui and ui.Model.Context
+ return not qa and moneyPassId~=nil and ui~=nil and ui.Live and ui.Model.Panel=="Passes"and v~=nil and v.Phase=="Docked"
+  and not v.DockBusy and not v.CrashRecoveryId and ctx~=nil and ctx.NearHarbor==true
+end
+local function currentOffer(key)
+ if key~="DoubleMoney"or not passIdentity(acceptedPass)or not moneyPassId then return nil end
+ local offer=acceptedPass.Offers and acceptedPass.Offers[key]
+ if type(offer)~="table"or offer.Key~=key or offer.PassId~=moneyPassId or not Monetization.ValidPassId(offer.PassId)then return nil end
+ return offer
+end
+local function eligibleOffer(key)
+ local offer=currentOffer(key)
+ if not offer or offer.Status~="NotOwned"or offer.CanPrompt~=true or offer.Checking==true or offer.TrialActive==true then return nil end
+ return offer
+end
+local function clearPassPending(token)
+ if token and pendingPass~=token then return false end
+ local previous=pendingPass;pendingPass=nil
+ if previous and ui and ui.setPassPending then ui:setPassPending(previous.Key,false)end
+ return true
+end
+local function quoteIdentity(key,passId,quote)
+ local d=acceptedPass
+ return {WorldSessionId=sid,OwnerUserId=d.OwnerUserId,PlotId=d.PlotId,Generation=d.Generation,Key=key,PassId=passId,
+  IsForSale=quote~=nil and quote.IsForSale==true,PriceInRobux=quote and quote.PriceInRobux or nil,CheckedAt=passNow()}
+end
+local function recordQuote(key,passId,quote)
+ if not passIdentity(acceptedPass)then return end
+ local dto=quoteIdentity(key,passId,quote);passQuotes[key]=dto
+ if ui and ui.applyPassQuote then ui:applyPassQuote(dto)end
+end
+local function platformQuote(key,offer)
+ if qa or not moneyPassId or not offer or offer.PassId~=moneyPassId then return nil end
+ if not localMarketplace then local ok,value=pcall(function()return game:GetService("MarketplaceService")end);if not ok then return nil end;localMarketplace=value end
+ local ok,info=pcall(function()return localMarketplace:GetProductInfoAsync(offer.PassId,Enum.InfoType.GamePass)end)
+ if not ok then return nil end
+ return Monetization.QuoteFromProductInfo(offer,info)
+end
+local function validQuote(key,offer)
+ local q=passQuotes[key];local t=passNow()
+ return q and passIdentity(q)and q.PassId==offer.PassId and q.IsForSale==true and type(q.PriceInRobux)=="number"and q.PriceInRobux>=1 and q.PriceInRobux%1==0
+  and type(q.CheckedAt)=="number"and q.CheckedAt<=t and t-q.CheckedAt<=30 and q or nil
+end
+local function refreshPassQuote(key)
+ if not passPanelUsable()then return false end
+ local offer=eligibleOffer(key);if not offer then return false end
+ if validQuote(key,offer)then return true end
+ -- Keep a short failed-quote cooldown too; modal refresh/state snapshots
+ -- cannot hammer Marketplace while a product is unavailable.
+ local last=passQuotes[key];local t=passNow()
+ if last and passIdentity(last)and last.PassId==offer.PassId and type(last.CheckedAt)=="number"and last.CheckedAt<=t and t-last.CheckedAt<=10 then return false end
+ if quoteBusy[key]then return true end
+ local token={PlotId=acceptedPass.PlotId,Generation=acceptedPass.Generation,PassId=offer.PassId};quoteBusy[key]=token
+ task.spawn(function()
+  local quote=platformQuote(key,offer)
+  if quoteBusy[key]~=token then return end;quoteBusy[key]=nil
+  local current=eligibleOffer(key)
+  if not passPanelUsable()or not current or current.PassId~=token.PassId or acceptedPass.Generation~=token.Generation or acceptedPass.PlotId~=token.PlotId then return end
+  recordQuote(key,current.PassId,quote)
+ end)
+ return true
+end
+local function requestPass(key)
+ if not passPanelUsable()or pendingPass or passNow()-lastNativePrompt<8 then return false end
+ local offer=eligibleOffer(key);if not offer then return false end
+ local quote=validQuote(key,offer);if not quote then refreshPassQuote(key);return false end
+ if passSerial>=2147483647 then return false end;passSerial+=1
+ local token={WorldSessionId=sid,OwnerUserId=acceptedPass.OwnerUserId,PlotId=acceptedPass.PlotId,Generation=acceptedPass.Generation,
+  Key=key,PassId=offer.PassId,Serial=passSerial,Price=quote.PriceInRobux,Until=passNow()+20}
+ pendingPass=token;if ui.setPassPending then ui:setPassPending(key,true)end
+ R.PassPromptRequest:FireServer({Generation=token.Generation,PlotId=token.PlotId,Key=key,Serial=token.Serial})
+ task.delay(20,function()if pendingPass==token then clearPassPending(token)end end)
+ return true
+end
+local resumePassPermit
+local function applyPassState(dto)
+ if type(dto)~="table"or dto.SchemaVersion~=1 or type(dto.Offers)~="table"or type(dto.Revision)~="number"or dto.Revision<0 or dto.Revision%1~=0 then return false end
+ local count=0;for key in pairs(dto.Offers)do count+=1;if key~="DoubleMoney"or count>1 then return false end end
+ local raw=dto.Offers.DoubleMoney
+ if type(raw)~="table"or raw.Key~="DoubleMoney"then return false end
+ -- A mismatched, unconfigured or QA product must not manufacture even a
+ -- display offer. An explicit disabled state is always safe to clear UI.
+ if raw.Status=="Disabled"then if raw.PassId~=nil or raw.CanPrompt==true then return false end
+ elseif qa or not moneyPassId or raw.PassId~=moneyPassId or not Monetization.ValidPassId(raw.PassId)then return false end
+ -- The owner profile can arrive first or second across different remotes.
+ -- Hold at most one early, exact owner/world candidate until the accepted
+ -- private plot identity is available; never treat it as entitlement.
+ if not passIdentity(dto)then
+  if profile==nil and type(dto)=="table"and dto.WorldSessionId==sid and dto.OwnerUserId==player:GetAttribute("TT_V12OwnerKey")and type(dto.Revision)=="number"then
+   if not earlyPass or dto.Revision>earlyPass.Revision then earlyPass=dto end
+  end
+  return false
+ end
+ if not ui or not ui.applyPassState or not ui:applyPassState(dto)then return false end
+ acceptedPass=dto
+ local current=currentOffer("DoubleMoney")
+ -- Live ownership changes revoke an outstanding click; ordinary Checking
+ -- updates keep it pending while the exact server permit is being prepared.
+ if pendingPass and (not passIdentity(pendingPass)or not current or current.PassId~=pendingPass.PassId or current.TrialActive==true
+  or current.Status=="Owned"or current.Status=="Disabled"or current.Status=="Unavailable")then clearPassPending()end
+ if not current or current.Status=="Owned"or current.Status=="Disabled"or current.Status=="Unavailable"or current.TrialActive==true then passQuotes.DoubleMoney=nil end
+ if pendingPass and pendingPass.Permit and resumePassPermit then resumePassPermit(pendingPass)end
+ if not pendingPass and passPanelUsable()and eligibleOffer("DoubleMoney")then refreshPassQuote("DoubleMoney")end
+ return true
+end
+local function applyPassPromptResult(dto)
+ local token=pendingPass
+ if not token or token.Permit or token.Authorizing or not passIdentity(dto)or not passIdentity(token)or dto.Serial~=token.Serial or dto.Key~=token.Key then return end
+ if dto.Accepted~=true then clearPassPending(token);if passPanelUsable()then ui:notify("Pass unavailable","No purchase was opened.","info")end;return end
+ local t=passNow();local expires=dto.ExpiresAt;local revision=dto.PassRevision
+ if dto.PassId~=token.PassId or type(expires)~="number"or expires<=t or expires>t+8 or type(revision)~="number"or revision<1 or revision%1~=0 or t>token.Until or not passPanelUsable()then clearPassPending(token);return end
+ token.Permit={ExpiresAt=expires,Revision=revision}
+ task.delay(math.max(.01,expires-t),function()if pendingPass==token and passNow()>=expires then clearPassPending(token)end end)
+ resumePassPermit(token)
+end
+resumePassPermit=function(token)
+ if pendingPass~=token or not token.Permit or token.Authorizing then return end
+ local expires=token.Permit.ExpiresAt
+ if not passIdentity(token)or not passPanelUsable()or passNow()>=expires or passNow()>token.Until then clearPassPending(token);return end
+ -- Different RemoteEvents may arrive in either order. Wait for the exact
+ -- final server pass-state revision (one bounded permit, no new click or
+ -- authority). A newer ineligible state invalidates it instead of prompting.
+ if not acceptedPass or not passIdentity(acceptedPass)or acceptedPass.Revision<token.Permit.Revision then return end
+ local offer=eligibleOffer(token.Key);if not offer or offer.PassId~=token.PassId then clearPassPending(token);return end
+ token.Authorizing=true
+ -- Re-read the actual regional price after the server permit. If it has
+ -- changed, display it and require another deliberate click; never open a
+ -- surprise-priced native prompt from an old CTA or a closed shop panel.
+ task.spawn(function()
+  local quote=platformQuote(token.Key,offer)
+  if pendingPass~=token then return end
+  local current=eligibleOffer(token.Key)
+  if not passIdentity(token)or not passPanelUsable()or not current or current.PassId~=token.PassId or passNow()>=expires or passNow()>token.Until then clearPassPending(token);return end
+  if not quote or quote.PriceInRobux~=token.Price then
+   recordQuote(token.Key,token.PassId,quote);clearPassPending(token)
+   ui:notify(if quote then "Price updated"else "Pass unavailable",if quote then "Review the new price and choose again."else "No purchase was opened.","info");return
+  end
+  recordQuote(token.Key,token.PassId,quote);clearPassPending(token)
+  if not passIdentity(token)or not passPanelUsable()or passNow()>=expires or not eligibleOffer(token.Key)then return end
+  lastNativePrompt=passNow()
+  -- This is the only native prompt call, from a still-current explicit user
+  -- click and permit. Platform confirmation remains entirely with the user.
+  local ok=pcall(function()localMarketplace:PromptGamePassPurchase(player,token.PassId)end)
+  if not ok and passPanelUsable()then ui:notify("Pass unavailable","No purchase was opened.","info")end
+ end)
+end
 local actions={
 	uiCue=function(key,gain)
 		if key~="UI.PanelOpen" and key~="UI.PanelClose" and key~="UI.Select" then return false end
@@ -304,9 +466,9 @@ local actions={
 	invoke=function(action,value)return flight and flight:invoke(action,value)end,
 	setHeldAxis=function(axis,value,source)return flight and flight:setHeldAxis(axis,value,source)end,
 	setInputEnabled=function(enabled)if flight then flight:setInputEnabled(enabled)end end,
-	setContext=function(ctx)if ctx~="InteractionModal"then rebindAction=nil end;if flight then flight:setContext(ctx)end end,
+	setContext=function(ctx)if ctx~="InteractionModal"then rebindAction=nil;clearPassPending()end;if flight then flight:setContext(ctx)end end,
 	capture=captureAction,aimDelta=aim,useAbility=function()return flight and flight:invoke("UseAbility")end,owner=function(cmd)R.AquariumAction:FireServer(cmd)end,
-	openMerchant=openMerchant,requestPlots=function()R.AquariumPlotsRequest:FireServer()end,visit=visit,guideStation=guideStation,guideSite=guideSite,guideTutorial=guideTutorial,clearTutorialGuide=clearTutorialGuide,setPreference=setPreference,
+	openMerchant=openMerchant,refreshPassQuote=refreshPassQuote,requestPass=requestPass,requestPlots=function()R.AquariumPlotsRequest:FireServer()end,visit=visit,guideStation=guideStation,guideSite=guideSite,guideTutorial=guideTutorial,clearTutorialGuide=clearTutorialGuide,setPreference=setPreference,
 	setWaypoint=setWaypoint,clearWaypoint=clearWaypoint,getWaypoint=getWaypoint,getNavigationState=getNavigationState,
 	captureBinding=function(action)
 		if not flight or not flight:isBindingAction(action)or flight.Context~="InteractionModal"then return false end
@@ -318,6 +480,15 @@ local actions={
 	getFrameTemplate=function(id)local folder=Templates and Templates:FindFirstChild("Submarines");return folder and folder:FindFirstChild(id)end,
 	attachHangarPreview=function(frameClone,frameId,ownerGear,slot)local folder=Templates and Templates:FindFirstChild("Modules");return HangarPreview.Attach(frameClone,frameId,ownerGear,function(id)return folder and folder:FindFirstChild(id)end,slot)end,
 	getCreatureTemplate=function(id)local creature=CreatureCatalog.Get(id);local folder=Templates and Templates:FindFirstChild("Creatures");return folder and creature and folder:FindFirstChild(creature.Model or "")end,
+	getPassIcon=function(key)
+		if key~="PassDoubleMoney"then return nil end
+		local folder=Templates and Templates:FindFirstChild("PassIcons")
+		if not folder or not folder:IsA("Folder")then return nil end
+		local holder=nil;for _,child in ipairs(folder:GetChildren())do if child.Name==key then if holder then return nil end;holder=child end end
+		if not holder or not holder:IsA("ImageLabel")or holder:GetAttribute("TT_VerifiedPassIcon")~=true then return nil end
+		local ref=holder.Image;if type(ref)~="string"or #ref>36 or not string.match(ref,"^rbxassetid://[1-9]%d*$")then return nil end
+		return holder
+	end,
 	-- Optional imported collection card pictures. The exact canonical species,
 	-- unique holder and explicit private import verification all have to match.
 	-- No asset ID is manufactured and missing art remains a visible fallback.
@@ -412,7 +583,11 @@ ui:setSession(sid);ui:start()
 local function syncAcceptedProfile()
     local state=ui.Model.Private
     if not state then return end
-    profile=state
+    local prior=profile;profile=state
+    if prior and (prior.Generation~=state.Generation or prior.PlotId~=state.PlotId)then
+        acceptedPass=nil;passQuotes={};quoteBusy={};clearPassPending();if ui.Model.Panel=="Passes"then ui:open(nil,false)end
+    end
+    if earlyPass then local dto=earlyPass;earlyPass=nil;if passIdentity(dto)then applyPassState(dto)end end
     if state.ControlBindings then flight:setControlBindings(state.ControlBindings,(state.Preferences and state.Preferences.GamepadPreset)or "Standard")end
     for key,value in pairs(state.Preferences or {})do
         if key=="SfxVolume"or key=="MusicVolume"or key=="AmbienceVolume"or key=="Subtitles"or key=="AutoStabilise"or key=="GamepadPreset"then setPreference(key,value)end
@@ -440,6 +615,8 @@ connect(R.AquariumUnloadResult.OnClientEvent,function(receipt)
 		if receipt.BossReward==true then ui:notify("MIREMAW SECURED",tostring(receipt.CoinsAwarded or 0).." Coins • "..tostring(receipt.TrophyTitle or "Apex trophy"),"success",{Icon="Award",Major=true})end
 	end
 end)
+connect(R.PassState.OnClientEvent,applyPassState)
+connect(R.PassPromptResult.OnClientEvent,applyPassPromptResult)
 connect(R.MerchantState.OnClientEvent,function(dto)
 	if ui and ui.applyMerchantState then ui:applyMerchantState(dto)end
 end)
@@ -521,6 +698,7 @@ connect(Run.Heartbeat,function(dt)
 end)
 pg:SetAttribute("TT_SubmarineClientReady",true)
 script.Destroying:Connect(function()
+	clearPassPending();acceptedPass=nil;earlyPass=nil;passQuotes={};quoteBusy={}
 	for _,c in ipairs(connections)do c:Disconnect()end
 	for _,visual in ipairs(visuals)do visual:Stop()end
 	rig:Destroy();flight:destroy();capture:Destroy();ui:destroy();routePart:Destroy();guideGui:Destroy()

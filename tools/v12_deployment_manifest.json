@@ -333,6 +333,21 @@
       "class": "ModuleScript"
     },
     {
+      "source": "src/aquarium/RetentionQuestRules.luau",
+      "destination": "game.ReplicatedStorage.AquariumShared.RetentionQuestRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/MonetizationCatalog.luau",
+      "destination": "game.ReplicatedStorage.AquariumShared.MonetizationCatalog",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/aquarium/PassEntitlementService.luau",
+      "destination": "game.ServerScriptService.AquariumServer.PassEntitlementService",
+      "class": "ModuleScript"
+    },
+    {
       "source": "src/aquarium/ProfileStore.luau",
       "destination": "game.ServerScriptService.AquariumServer.ProfileStore",
       "class": "ModuleScript"

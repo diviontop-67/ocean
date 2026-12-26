@@ -21,7 +21,18 @@ HISTORICAL_UI_SHA='7e6b10e40ed53f5355c3c21b52d5a659c6290d0dc8b7cfd868182c8cc68cb
 assert hashlib.sha256(UI.read_bytes()).hexdigest()==HISTORICAL_UI_SHA
 ui_successor=json.loads(UI.read_text())
 REFINEMENT=ROOT/'docs/overhaul/UI_REFINEMENT_SUCCESSOR_MANIFEST.json'
+assert hashlib.sha256(REFINEMENT.read_bytes()).hexdigest()=='1212e75d08544ca28d4db7c96c1f129d065d588172880ce06eca4a69c0afaaf1'
 ui_refinement=json.loads(REFINEMENT.read_text())
+RETENTION=ROOT/'docs/overhaul/RETENTION_SUCCESSOR_MANIFEST.json'
+retention_successor=json.loads(RETENTION.read_text())
+EXPECTED_RETENTION_AUDIO_DELTAS={
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUIViews.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'tests/test_v12_audio_selection.py',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tools/v12_deployment_manifest.json',
+}
 EXPECTED_REFINEMENT_AUDIO_DELTAS = {
     'src/overhaul_ui/OverhaulUIController.luau',
     'src/overhaul_ui/OverhaulUIViews.luau',
@@ -53,7 +64,7 @@ EXPECTED_VISUAL_GENERATORS={
  ]
 }
 def digest(data):return hashlib.sha256(data).hexdigest()
-def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement):
+def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor):
     assert current['BaseAudioCommit']=='7c36ae9e06ae345fadc749ebdefb26f68e17dc7d'
     assert current['OriginalSelectionManifestSHA256']==digest(P.read_bytes())
     selected={row['Path']:row for row in historical['SelectedPaths']}
@@ -72,6 +83,21 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
     # The add-only collection-card ledger can never supersede original audio
     # or other historical selected bytes, even if its JSON is tampered.
     art={r['Path'] for r in refinement['AddedCollectionArt']};assert not art.intersection(selected) and not art.intersection(ref)
+    assert retention['BaseUIRefinementCommit']=='2d9f2b63c8d88c6d502c4b6ece66321b9444c6c9'
+    assert retention['HistoricalUIRefinementManifestSHA256']==digest(REFINEMENT.read_bytes())
+    ret={row['Path']:row for row in retention['Files']};assert len(ret)==len(retention['Files'])
+    ret_audio={p:r for p,r in ret.items() if p in selected}
+    assert set(ret_audio)==EXPECTED_RETENTION_AUDIO_DELTAS and set(ret_audio)<=set(ui_audio)
+    pass_art={r['Path'] for r in retention['AddedPassArt']}
+    assert pass_art=={'assets/ui/pass_icons/PassDoubleMoney.png','assets/ui/pass_icons/manifest.json'}
+    assert not pass_art.intersection(selected) and not pass_art.intersection(ret)
+    def exact_current(path,data,sha,n):
+        if path in ret_audio:
+            r=ret_audio[path]
+            assert r['BaseSHA256']==sha and r['BaseBytes']==n and r['Reason'] and r['SHA256']!=sha
+            assert not path.startswith('assets/')
+            sha,n=r['SHA256'],r['Bytes']
+        assert digest(data)==sha and len(data)==n,path
     deltas={row['Path']:row for row in current['AuthorizedSourceDeltas']}
     assert set(deltas)==EXPECTED_DELTAS and len(current['AuthorizedSourceDeltas'])==len(deltas)
     assert set(deltas)<=set(selected)
@@ -92,16 +118,16 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
                 assert u['BaseSHA256']==d['CurrentSHA256'] and u['BaseBytes']==d['CurrentBytes'] and u['Reason'],path
                 if path in ref_audio:
                     r=ref_audio[path];assert r['BaseSHA256']==u['SHA256'] and r['BaseBytes']==u['Bytes'] and r['Reason'] and r['SHA256']!=r['BaseSHA256'],path
-                    assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+                    exact_current(path,data,r['SHA256'],r['Bytes'])
                 else:
-                    assert digest(data)==u['SHA256'] and len(data)==u['Bytes'],path
+                    exact_current(path,data,u['SHA256'],u['Bytes'])
                 assert u['BaseSHA256']!=u['SHA256'],path
             else:
-                assert digest(data)==d['CurrentSHA256'] and len(data)==d['CurrentBytes'],path
+                exact_current(path,data,d['CurrentSHA256'],d['CurrentBytes'])
             assert not path.startswith('assets/') # no audio/raw-source exceptions
             changed.add(path)
         else:
-            assert digest(data)==old['SHA256'] and len(data)==old['Bytes'],path
+            exact_current(path,data,old['SHA256'],old['Bytes'])
     assert changed==EXPECTED_DELTAS and set(ui_audio)<=changed
     for path,row in added.items():
         data=read(path);assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
@@ -127,6 +153,10 @@ must_fail(lambda:selection_integrity(m,successor,refinement=wrong_ref))
 wrong_ref=copy.deepcopy(ui_refinement);wrong_ref['Files'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,refinement=wrong_ref))
 
+wrong_ret=copy.deepcopy(retention_successor);wrong_ret['Files'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,retention=wrong_ret))
+wrong_ret=copy.deepcopy(retention_successor);wrong_ret['AddedPassArt'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,retention=wrong_ret))
 assert len(m['NativeTemplates'])==79 and len({r['TemplateName']for r in m['NativeTemplates']})==79
 assert all(r['RobloxSoundId']is None and r['NativeStatus']=='NotUploaded'for r in m['NativeTemplates'])
 assert sum(r['Looped']for r in m['NativeTemplates'])==12
@@ -149,4 +179,4 @@ def validate_generators(names):
 validate_generators({p.name for p in source.glob('*.py')})
 must_fail(lambda:validate_generators(audio_generators|{Path(p).name for p in EXPECTED_VISUAL_GENERATORS}|{'build_unknown_rejected_vocal.py'}))
 creature=(source/'build_creature_vocals.py').read_text();assert 'def boss_roar('not in creature and 'def distant_call('not in creature and "add('Miremaw.TellWarning'"not in creature and "add('Miremaw.DeepSignal'"not in creature
-print(f'PASS exact final source selection {len(m["SelectedPaths"])} historical rows / 8 visual / 6 UI successor source deltas; 79 unchanged native source templates, selected authentic whale and pop bank; no retired engine or rejected vocal assets')
+print(f'PASS exact final source selection {len(m["SelectedPaths"])} historical rows / 8 visual / 6 UI / 5 refinement / 6 retention successor source deltas; 79 unchanged native source templates, selected authentic whale and pop bank; no retired engine or rejected vocal assets')

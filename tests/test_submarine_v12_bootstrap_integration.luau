@@ -17,6 +17,8 @@ local Store=require("../src/aquarium/ProfileStore")
 local Aquarium=require("../src/aquarium/AquariumService")
 local MerchantCatalog=require("../src/aquarium/MerchantCatalog")
 local MerchantAccess=require("../src/aquarium/MerchantAccessService")
+local Monetization=require("../src/aquarium/MonetizationCatalog")
+local PassEntitlement=require("../src/aquarium/PassEntitlementService")
 local Migration=require("../src/aquarium/LegacyMigration")
 local Research=require("../src/aquarium/ResearchProgressionService")
 local Environment=require("../src/aquarium/EnvironmentalEventService")
@@ -71,7 +73,7 @@ local builder=luau.load(fs.readFile("src/overhaul_world/WorldBuilder.luau"),{env
  game={GetService=function()return registry end},
 }})()
 local spatialAdapter
-local function fixture(qa,acceptedCount,withTemplates)
+local function fixture(qa,acceptedCount,withTemplates,passFixture)
  local t=1700700000;local nonce=0
  local workspace=tree("Workspace");workspace:SetAttribute("TT_GameplayExperience","SubmarineV12")
  workspace:SetAttribute("TT_SubmarineQA",qa==true);workspace:SetAttribute("VoyageRuntimeMode",if acceptedCount>0 then "Game"else "Menu")
@@ -87,7 +89,7 @@ local function fixture(qa,acceptedCount,withTemplates)
  for i=1,7 do
   local p=tree("Player","Player"..i);p.UserId=-i;p.Parent=nil;rawset(p,"_parent",players)
   -- Only QA accepts synthetic negative IDs; non-QA fixture uses positive.
-  if not qa then p.UserId=900+i end
+  if not qa or passFixture then p.UserId=900+i end
   p:SetAttribute("VoyageMode",if i<=acceptedCount then "Game"else "Menu")
   p:SetAttribute("VoyageSessionId",if i<=acceptedCount then "AcceptedFixture"else nil)
   local char={}
@@ -107,7 +109,17 @@ local function fixture(qa,acceptedCount,withTemplates)
   for n,v in pairs(items)do local m=tree("ModuleScript",n);m.Parent=f;map[m]=v end
  end
  local buildCalls,dataCalls=0,0
- local damageHook
+ local damageHook,metricsInstance,passInstance
+ -- Explicit test-only positive account IDs and in-memory platform responses
+ -- exercise private settled-status publication; the actual QA bootstrap's
+ -- platform guard still prevents any real lookup or accepted native prompt.
+ local purchaseMock={Proof={Owned=false,Active=false},Calls=0}
+ function purchaseMock:GetPassOwnershipAsync(_,id)assert(id==123456);self.Calls+=1;if self.Fail then error("simulated unavailable platform")end;return table.clone(self.Proof)end
+ function purchaseMock:GetProductInfoAsync(id,kind)assert(id==123456 and kind==rb.Enum.InfoType.GamePass);return {TargetId=id,IsForSale=true,PriceInRobux=100}end
+ local PassFixture={new=function(opts)
+  if passFixture then opts.MarketplaceService=purchaseMock;opts.ConfiguredIds={DoubleMoney=123456};opts.PlatformDisabled=false end
+  passInstance=PassEntitlement.new(opts);return passInstance
+ end}
  local backend, failAfter, outage = nil, {}, {}
  local StoreFixture={StoreName=Store.StoreName,new=function(opts)
   backend=opts.Backend;local update=backend.UpdateAsync
@@ -164,12 +176,12 @@ local function fixture(qa,acceptedCount,withTemplates)
   function a:PlaceAvatar(uid,plotId)local p=opts.PlayerForUid(uid);if not p then return false end;p.AvatarRoot.Position=actualWorld.PlotSpawns:FindFirstChild(plotId).Position;return true end
   return a
  end}
- add(rs,"AquariumShared",{AquariumCatalog=AqCatalog,MerchantCatalog=MerchantCatalog})
+ add(rs,"AquariumShared",{AquariumCatalog=AqCatalog,MerchantCatalog=MerchantCatalog,MonetizationCatalog=Monetization})
  add(rs,"SubmarineShared",{SubmarineConfig=Config,SubmarineInteractionContext=Context,SubmarineVisualRig=Rig})
  add(rs,"OverhaulWorldShared",{WorldConfig=W,WorldBuilder=Builder})
  add(sss,"OverhaulWorldServer",{VisitorAvatarFactory={Start=function()return nil end,Stop=function()end}})
  add(sss,"SubmarineServer",{SubmarineSessionService=Motion,SubmarineWorldAdapter=Adapter,SubmarineCosmeticGear=Cosmetic})
- add(sss,"AquariumServer",{ProfileStore=StoreFixture,AquariumService=Aquarium,LegacyMigration=Migration,ResearchProgressionService=Research,EnvironmentalEventService=Environment,GameplayMetrics=Metrics,MerchantAccessService=MerchantAccess})
+ add(sss,"AquariumServer",{ProfileStore=StoreFixture,AquariumService=Aquarium,LegacyMigration=Migration,ResearchProgressionService=Research,EnvironmentalEventService=Environment,GameplayMetrics={new=function(opts)metricsInstance=Metrics.new(opts);return metricsInstance end},MerchantAccessService=MerchantAccess,PassEntitlementService=PassFixture})
  add(sss,"SubcaptureServer",{CreatureEncounterService={new=function(opts)damageHook=opts.Damage;return Encounter.new(opts)end},SubCaptureService=Capture})
  add(rs,"SubcaptureShared",{SubCaptureClient={ValidateTemplates=function(folder)return false,CreatureCatalog.TemplateKeys()end}})
  local services={Workspace=workspace,Players=players,ReplicatedStorage=rs,ServerScriptService=sss,RunService=run,
@@ -196,7 +208,7 @@ local function fixture(qa,acceptedCount,withTemplates)
   os={time=function()return math.floor(t)end,clock=os.clock},warn=function()end,
  }})
  local success,err=pcall(chunk)
- return {Ok=success,Error=err,Workspace=workspace,RS=rs,Players=players,Run=run,Services=services,Builds=buildCalls,DataCalls=dataCalls,
+ return {Ok=success,Error=err,Workspace=workspace,RS=rs,Players=players,Run=run,Services=services,Builds=buildCalls,DataCalls=dataCalls,Metrics=metricsInstance,PassService=passInstance,PurchaseMock=purchaseMock,
   Step=step,Now=function()return t end,Damage=function(...)return damageHook(...)end,
   SetMerchantObstruction=function(blocked)merchantObstructed=blocked==true end,
   LoseCaptureResponse=function(uid)failAfter["User_"..uid]=true end,
@@ -222,8 +234,30 @@ for i=1,6 do
  check(profile.PlotId==Config.PlotIds[i]and actualWorld.Plots:FindFirstChild(profile.PlotId):GetAttribute("OwnerUserId")==s.OwnerUserId,"actual durable plot DTO applied ("..profile.PlotId.."/"..tostring(actualWorld.Plots:FindFirstChild(profile.PlotId):GetAttribute("OwnerUserId")).."/"..tostring(s.OwnerUserId)..") to native authored fallback model")
  check(s.HullMax==100 and s.ShieldMax==50 and s.SonarRange==90 and s.OrdinaryCapacity==3,"owned default tuning actual vehicle")
  check(profile.Gear and profile.Gear.Loadouts["GUPPY-01"],"actual persisted starter gear")
+ local passes=latest(R.PassState,p);check(passes and passes.OwnerUserId==s.OwnerUserId and passes.Generation==profile.Generation and passes.PlotId==profile.PlotId and passes.WorldSessionId==s.WorldSessionId,"private exact admission pass DTO")
+ local offer=passes.Offers.DoubleMoney;check(offer.Status=="Disabled"and offer.PassId==nil and offer.CanPrompt==false and offer.Multiplier==1 and passes.Offers.MutationChance2x==nil,"actual shipped nil config and Studio QA cannot expose a paid offer")
+ check(profile.MoneyBenefit and profile.MoneyBenefit.Status=="Disabled"and profile.MoneyBenefit.Multiplier==1,"actual disabled economy benefit remains ordinary base")
 end
 check(latest(R.SubState,player(7))==nil and player(7):GetAttribute("TT_SubmarinePhase")==nil,"seventh player cannot obtain vehicle or own plot")
+check(latest(R.PassState,player(7))==nil,"seventh unauthenticated owner never receives pass DTO")
+-- MarketplaceService is deliberately not present in this bootstrap fixture:
+-- default nil/QA can never make a native lookup/prompt, but all actual
+-- request/remotes and same-admission server checks are exercised.
+local function passRequest(p,serial,extra)
+ local a=latest(R.AquariumOwnerState,p);local req={Key="DoubleMoney",Generation=a.Generation,PlotId=a.PlotId,Serial=serial}
+ for k,v in pairs(extra or {})do req[k]=v end
+ R.PassPromptRequest.OnServerEvent:Fire(p,req)
+end
+local firstP=player(1);local peer=player(2);local firstProfile=latest(R.AquariumOwnerState,firstP)
+local beforePass=#(R.PassPromptResult.Messages[firstP]or{})
+passRequest(firstP,1,{Price=1});check(#(R.PassPromptResult.Messages[firstP]or{})==beforePass,"client may not send a price or arbitrary pass ID")
+passRequest(firstP,1,{PlotId=latest(R.AquariumOwnerState,peer).PlotId});check(#(R.PassPromptResult.Messages[firstP]or{})==beforePass,"wrong plot admission rejected")
+passRequest(firstP,1,{Key="MutationChance2x"});check(#(R.PassPromptResult.Messages[firstP]or{})==beforePass,"dormant paid random chance never enters prompt path")
+passRequest(firstP,1);local denied=latest(R.PassPromptResult,firstP);check(denied and denied.Accepted==false and denied.PassId==nil and denied.Serial==1 and denied.WorldSessionId==latest(R.PassState,firstP).WorldSessionId,"actual exact optional pass request denied under disabled config")
+local replied=#R.PassPromptResult.Messages[firstP];passRequest(firstP,1);check(#R.PassPromptResult.Messages[firstP]==replied,"same serial cannot replay prompt authorization")
+R.PassPromptRequest.OnServerEvent:Fire(player(7),{Key="DoubleMoney",Generation=firstProfile.Generation,PlotId=firstProfile.PlotId,Serial=1});check(latest(R.PassPromptResult,player(7))==nil,"unauthenticated claimant never receives permit")
+R.AquariumPlotsRequest.OnServerEvent:Fire(firstP);check(latest(R.PassState,firstP).Offers.DoubleMoney.Status=="Disabled","explicit existing private read resends pass state without real platform")
+
 -- Actual Builder markers for all categories and all six owner plots. No
 -- imported avatar is claimed in QA. Strict mode fails even if a stale
 -- marker readiness bit is set with no actual genuine mounted NPC.
@@ -262,6 +296,7 @@ check(not action("Board").Ok,"actual server rejects boarding away from marker")
 p.AvatarRoot.Position=actualWorld.BoardingPoint.Position
 boot.Step(.1)
 check(action("Board").Ok and p.Boarded==true,"actual remote enters own authoritative vehicle only")
+passRequest(p,2);local atSea=latest(R.PassPromptResult,p);check(atSea and atSea.Accepted==false and atSea.Serial==2 and atSea.Reason=="HarborRequired","actual flight cannot request native paid prompt")
 s=latest(R.SubState,p)
 local activeModel=spatialAdapter.Models[s.OwnerUserId].Model
 check(activeModel:GetAttribute("TT_V12SearchLightBright")==true,"actual accepted default bright lamp has public cosmetic state")
@@ -408,10 +443,13 @@ check(not ownerAction("Exhibit",{SpecimenId=specimenId,TankId=tankId}).Ok,"canno
 p.AvatarRoot.Position=plot:FindFirstChild(tankId,true).Interact.Position
 check(ownerAction("Exhibit",{SpecimenId=specimenId,TankId=tankId}).Ok,"actual owner physical tank exhibit")
 check(plot:FindFirstChild(tankId,true):GetAttribute("SpecimenSpeciesId")=="PEBBLEFIN","actual durable specimen DTO updates actual tank model")
+local firstLoop=boot.Metrics:Snapshot().FirstLoop.Reached
+check(firstLoop[1]==6 and firstLoop[2]==1 and firstLoop[3]==1 and firstLoop[4]==1 and firstLoop[5]==1,"one genuine completed first-loop receipt chain out of six actual admitted owners, no inferred peer stages: "..table.concat(firstLoop,","))
 for _=1,180 do boot.Step(1)end
 p.AvatarRoot.Position=plot.Markers.Register.Position
 local beforeCoins=latest(R.AquariumOwnerState,p).Coins
-check(ownerAction("CollectIncome").Ok,"actual own register collection")
+local collectedAck=ownerAction("CollectIncome");check(collectedAck.Ok,"actual own register collection")
+check(collectedAck.Result.MoneyMultiplier==1 and collectedAck.Result.CoinsAwarded==collectedAck.Result.BaseCoinsAwarded,"actual disabled pass applies no bonus to normal register cashout")
 check(latest(R.AquariumOwnerState,p).Coins>beforeCoins,"actual forecast-driven earned coins")
 -- Claim only actual earned first-catch/exhibit/return achievements.
 for _,quest in ipairs(latest(R.AquariumOwnerState,p).Quests.Achievements)do
@@ -637,4 +675,26 @@ local renewed=latest(R.SubState,rejoin)
 check(renewed.Generation~=oldGeneration and renewed.Phase=="Docked"and renewed.OwnerUserId==leaseUid,"exact same-token renewal re-admits actual safe own carrier after outage")
 check(boot.Durable(leaseUid).SessionLock.Token==savedToken,"same durable lease identity renewed, not new acquisition")
 boot.Services.Close()
+-- A separate simulated server cannot inherit the first test server's native world instances or plot generation revisions.
+for _,child in ipairs(nativeWorldRoot:GetChildren())do child:Destroy()end
+do
+ -- Actual central publish path with deliberately injected in-memory platform
+ -- responses. No genuine native MarketplaceService is available, no actual
+ -- IDs are shipped, and QA always denies an accepted prompt permit.
+ local f=fixture(true,2,false,true);check(f.Ok,"actual central configured service double in QA fixture")
+ local a,b=f.Players.Players[1],f.Players.Players[2];local r=f.RS.TempestTide.V12.Remotes;local a0=latest(r.AquariumOwnerState,a);local b0=#r.AquariumOwnerState.Messages[b]
+ local uid=a.UserId;local gen=a0.Generation;local published=#r.AquariumOwnerState.Messages[a];local m=f.PurchaseMock;local svc=f.PassService
+ check(svc:CheckOwned(uid,gen,"DoubleMoney")=="NotOwned"and #r.AquariumOwnerState.Messages[a]==published+1,"changed settled nonowner status publishes one refreshed private owner DTO")
+ local view=latest(r.AquariumOwnerState,a);check(view.MoneyBenefit.Status=="NotOwned"and view.MoneyBenefit.Multiplier==1 and view.PlotId==a0.PlotId,"exact base preview for same private plot")
+ published=#r.AquariumOwnerState.Messages[a];check(svc:CheckOwned(uid,gen,"DoubleMoney")=="NotOwned"and #r.AquariumOwnerState.Messages[a]==published,"same settled status and transient Checking do not republish large profile")
+ m.Proof={Owned=true,Active=true};check(svc:OnPurchaseFinished(a,123456,true)and #r.AquariumOwnerState.Messages[a]==published+1,"real service rechecks purchase signal and changed settled owned advisory only")
+ view=latest(r.AquariumOwnerState,a);check(view.MoneyBenefit.Status=="Owned"and view.MoneyBenefit.Multiplier==2 and view.Coins==a0.Coins,"verified status publishes preview without any permanent wallet grant")
+ published=#r.AquariumOwnerState.Messages[a];m.Proof={Owned=false,Active=false};check(svc:CheckOwned(uid,gen,"DoubleMoney")=="NotOwned"and #r.AquariumOwnerState.Messages[a]==published+1,"ownership refund revokes preview exactly once")
+ check(latest(r.AquariumOwnerState,a).MoneyBenefit.Multiplier==1,"refund status returns base preview")
+ m.Fail=true;published=#r.AquariumOwnerState.Messages[a];check(svc:CheckOwned(uid,gen,"DoubleMoney")=="Unavailable"and #r.AquariumOwnerState.Messages[a]==published+1,"failed live check publishes one unavailable private preview")
+ check(latest(r.AquariumOwnerState,a).MoneyBenefit.Multiplier==nil and #r.AquariumOwnerState.Messages[b]==b0,"unavailable/advisory updates do not leak to another owner")
+ local snap=latest(r.PassState,a);check(snap.Offers.DoubleMoney.Status=="Unavailable"and snap.OwnerUserId==uid and snap.PlotId==a0.PlotId,"private settled pass state exact admission")
+ m.Fail=false;r.PassPromptRequest.OnServerEvent:Fire(a,{Generation=gen,PlotId=a0.PlotId,Key="DoubleMoney",Serial=1});local denied=latest(r.PassPromptResult,a);check(denied and denied.Accepted==false and denied.PassId==nil,"actual QA bootstrap cannot authorize native prompt even with configured mock service")
+ f.Services.Close()
+end
 print(string.format("V1.2 ACTUAL BOOTSTRAP: %d checks; exact guards, QA native world, genuine first loop, crash/escrow/rejoin/Recover, six concurrent owners + stale rejection",checks))

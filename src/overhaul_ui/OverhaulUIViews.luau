@@ -95,25 +95,45 @@ local function thumbnail(s,parent,id,x,y,size,discovered)
 end
 local function allQuests(s,body)
  local p=s.Model.Private;if not p or type(p.Quests)~='table' then note(body,'Quest log unavailable','Wait for your private collection profile.');return end
- local kind=s.QuestKind or 'Daily';local complete,ready,total=0,0,0
- for _,q in ipairs(p.Quests[kind] or {})do total+=1;if (q.Progress or 0)>=(q.Goal or 1) then complete+=1;if not q.Claimed then ready+=1 end end end
- local tabs=block(body,56,'QuestTabs')
- for i,k in ipairs({'Daily','Weekly','Achievements'})do button(tabs,k,k,true,redraw(s,function()s.QuestKind=k end),if kind==k then 'primary' else 'paper',(i-1)/3,6,1/3,44)end
- header(body,tostring(complete)..' / '..tostring(total)..' completed',if ready>0 then tostring(ready)..' rewards ready' else 'Complete a task to earn its reward')
- local guide=s.Model:tutorial();if guide then row(body,'First expedition · '..guide.Step..' / '..guide.Total,guide.Title,if guide.CanSkip then (if s.SkipConfirm then 'CONFIRM SKIP' else 'SKIP TUTORIAL…') else nil,guide.CanSkip and realOwner(s,'SkipTutorial'),if s.SkipConfirm then owner(s,'SkipTutorial',{})else redraw(s,function()s.SkipConfirm=true end),'paper')end
- local wide=(body:GetAttribute('ContentWidth') or 0)>=490 and T.textExtra()<=4
- for _,q in ipairs(p.Quests[kind] or {})do
-  local extra=T.textExtra();local progress=math.max(0,math.min(q.Progress or 0,q.Goal or 0));local earned=progress>=(q.Goal or 1);local f=block(body,(if wide then 96 else 134)+extra*2,q.Id)
-  local ico=T.icon(f,if (q.Coins or 0)>0 then 'Coin' else 'Award',P.Gold);ico.Position=UDim2.fromOffset(10,13);ico.Size=UDim2.fromOffset(36,36)
-  local cardTitle=T.label(f,q.Name,18,{Bold=true,Wrap=true});cardTitle.Position=UDim2.fromOffset(52,7);cardTitle.Size=UDim2.new(1,if wide then -220 else -64,0,30+extra)
-  local reward=if (q.Coins or 0)>0 then '+'..U.coins(q.Coins)..' Coins' else '+'..tostring(q.XP or 0)..' XP'
-  local amount=T.label(f,reward,15,{Bold=true,Color=P.Gold});amount.Position=UDim2.fromOffset(52,38+extra);amount.Size=UDim2.new(1,if wide then -230 else -64,0,20)
-  local step=T.label(f,string.format('%d / %d',progress,q.Goal or 0),13,{Bold=true,Color=P.HudMuted,X=Enum.TextXAlignment.Right});step.Position=UDim2.new(1,if wide then -260 else -100,0,38+extra);step.Size=UDim2.fromOffset(86,20)
-  local b=T.bar(f,'Progress',if earned then P.Gold else P.Mint,7);b.Object.Position=UDim2.fromOffset(52,64+extra*2);b.Object.Size=UDim2.new(1,if wide then -230 else -64,0,7);b:set(if (q.Goal or 0)>0 then progress/q.Goal else 0)
-  local action=if q.Claimed then 'CLAIMED' elseif earned then 'CLAIM' else 'IN PROGRESS';local enabled=not q.Claimed and earned and realOwner(s,'ClaimQuest');local fn=owner(s,'ClaimQuest',{Kind=kind,PeriodKey=q.PeriodKey,QuestId=q.Id})
-  if wide then local actionButton=T.button(f,'Claim',action,'gold',nil,fn);actionButton.Object.Position=UDim2.new(1,-160,.5,-22);actionButton.Object.Size=UDim2.fromOffset(148,44);actionButton:set(action,enabled,'gold')
-  else button(f,'Claim',action,enabled,fn,'gold',nil,82+extra*2,nil,44)end
+ local kinds={'Daily','Weekly','Monthly','Achievements'};if U.questSummary(p,'Archived').Total>0 then table.insert(kinds,'Archived')end
+ local names={Daily='Daily',Weekly='Weekly',Monthly='Monthly',Achievements='Milestones',Archived='Unclaimed'};local kind=s.QuestKind or 'Daily';if not table.find(kinds,kind) then kind='Daily';s.QuestKind=kind end
+ local summary=U.questSummary(p,kind);local extra=T.textExtra();local width=body:GetAttribute('ContentWidth') or 320;local short=s.Input=='Touch' and body.Size.Y.Offset<315
+ -- Ready count belongs to the selected optional tab, not the persistent HUD.
+ local tabCols=if width<380 and #kinds==5 then 3 else #kinds;local tabRows=math.ceil(#kinds/tabCols)
+ local tabs=block(body,tabRows*48+4,'QuestTabs')
+ for i,k in ipairs(kinds)do local q=U.questSummary(p,k);local col=(i-1)%tabCols;local ri=math.floor((i-1)/tabCols);local txt=names[k]..(if q.Ready>0 then ' · '..tostring(q.Ready)..' ready' else '')
+  local b=button(tabs,k,txt,true,function()if s.QuestKind~=k then s.QuestKind=k;s:uiCue('UI.Select');s:refreshModal()end end,if kind==k then 'primary' elseif q.Ready>0 then 'gold' else 'paper',col/tabCols,2+ri*48,1/tabCols,44)
+  local l=b:FindFirstChild('ButtonText');if l then l.TextSize=if width/tabCols<105 then 12 else 15 end
  end
+ if not short then header(body,tostring(summary.Completed)..' / '..tostring(summary.Total)..' completed',if summary.Ready>0 then tostring(summary.Ready)..' rewards ready' elseif kind=='Archived' then 'Completed rewards are kept' else 'Optional tasks · Earn rewards as you play')end
+ local cols=if width>=550 then 3 elseif width>=350 then 2 else 1;local gap=9;local cellW=math.floor((width-17-(cols-1)*gap)/cols);local rowFrame=nil
+ local function rewardText(q)
+  local values={};if type(q.Coins)=='number' and q.Coins>0 then table.insert(values,'+'..U.exactCoins(q.Coins)..' Coins')end;if type(q.XP)=='number' and q.XP>0 then table.insert(values,'+'..U.exactCoins(q.XP)..' XP')end
+  return table.concat(values,' · ')
+ end
+ for i,q in ipairs(summary.Rows)do
+  local col=(i-1)%cols
+  if col==0 then
+   local height=0
+   for j=i,math.min(i+cols-1,#summary.Rows)do local t=summary.Rows[j];local ht=wrappedHeight(t.Name or t.Id,(if short then 15 else 17)+extra,cellW-44,Enum.Font.GothamBlack,29+extra);local detail=if type(t.Detail)=='string' and t.Detail~='' then wrappedHeight(t.Detail,13+extra,cellW-16,Enum.Font.GothamBold,21+extra) else 0;local reward=wrappedHeight(rewardText(t),14+extra,cellW-18,Enum.Font.GothamBold,21+extra);height=math.max(height,9+ht+detail+18+9+reward+44+8)end
+   rowFrame=T.make('Frame',body,{Name='QuestCardRow_'..tostring(i),BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(1,-2,0,height),LayoutOrder=#body:GetChildren(),ZIndex=4})
+  end
+  local progress=math.clamp(q.Progress,0,q.Goal);local earned=progress>=q.Goal;local claimed=q.Claimed==true;local ready=earned and not claimed
+  local tile=T.panel(rowFrame,q.Id,'solid');tile.Position=UDim2.fromOffset(col*(cellW+gap),0);tile.Size=UDim2.new(0,cellW,1,0)
+  local edge=tile:FindFirstChildOfClass('UIStroke');if edge and ready then edge.Color=P.Gold;edge.Thickness=3 elseif edge and claimed then edge.Color=P.Mint end
+  local icon=T.icon(tile,if claimed then 'Award' elseif (q.Coins or 0)>0 then 'Coin' else 'Quest',if claimed then P.Mint elseif ready then P.Gold else P.Cyan);icon.Position=UDim2.fromOffset(7,6);icon.Size=UDim2.fromOffset(30,30)
+  local titleSize=if short then 15 else 17;local titleH=wrappedHeight(q.Name or q.Id,titleSize+extra,cellW-44,Enum.Font.GothamBlack,29+extra)
+  local titleLabel=T.label(tile,q.Name or q.Id,titleSize,{Name='QuestTitle',Bold=true,Color=P.White,Wrap=true});titleLabel.Font=Enum.Font.GothamBlack;titleLabel.TextStrokeTransparency=.06;titleLabel.Position=UDim2.fromOffset(40,4);titleLabel.Size=UDim2.new(1,-46,0,titleH)
+  local y=5+titleH
+  if type(q.Detail)=='string' and q.Detail~='' then local dh=wrappedHeight(q.Detail,13+extra,cellW-16,Enum.Font.GothamBold,21+extra);local d=T.label(tile,q.Detail,13,{Name='QuestActualProgress',Bold=true,Color=P.HudMuted,Wrap=true});d.Position=UDim2.fromOffset(8,y);d.Size=UDim2.new(1,-16,0,dh);y+=dh end
+  local progressText=if q.ProgressUnit=='Percent' then tostring(math.floor(progress))..'%' elseif kind=='Archived' then tostring(q.Count or q.Goal)..(if (q.Count or q.Goal)==1 then ' task reward' else ' task rewards') else tostring(math.floor(progress))..' / '..tostring(q.Goal)
+  local stat=T.label(tile,progressText,13,{Name='QuestProgress',Bold=true,Color=if ready then P.Gold elseif claimed then P.Mint else P.HudText,X=Enum.TextXAlignment.Center});stat.Position=UDim2.fromOffset(6,y);stat.Size=UDim2.new(1,-12,0,18);y+=18
+  local bar=T.bar(tile,'Progress',if earned then P.Gold else P.Cyan,7);bar.Object.Position=UDim2.fromOffset(9,y);bar.Object.Size=UDim2.new(1,-18,0,7);bar:set(progress/q.Goal);y+=9
+  local reward=rewardText(q);local rh=wrappedHeight(reward,14+extra,cellW-18,Enum.Font.GothamBold,21+extra);local amount=T.label(tile,reward,14,{Name='QuestReward',Bold=true,Color=P.Gold,Wrap=true,X=Enum.TextXAlignment.Center});amount.Position=UDim2.fromOffset(8,y);amount.Size=UDim2.new(1,-16,0,rh)
+  local action=if claimed then 'CLAIMED' elseif ready then 'CLAIM' else 'IN PROGRESS';local enabled=ready and realOwner(s,'ClaimQuest');local btn=T.button(tile,'Claim',action,if ready then 'gold' else 'hud',nil,owner(s,'ClaimQuest',{Kind=kind,PeriodKey=q.PeriodKey,QuestId=q.Id}));btn.Object.Position=UDim2.new(0,8,1,-49);btn.Object.Size=UDim2.new(1,-16,0,44);btn:set(action,enabled,if ready then 'gold' else 'hud')
+ end
+ if summary.Total==0 then note(body,'No tasks in this tab','Optional tasks appear when ready.')end
+ local guide=s.Model:tutorial();if guide then row(body,'First expedition · '..guide.Step..' / '..guide.Total,guide.Title,if guide.CanSkip then (if s.SkipConfirm then 'CONFIRM SKIP' else 'SKIP TUTORIAL…') else nil,guide.CanSkip and realOwner(s,'SkipTutorial'),if s.SkipConfirm then owner(s,'SkipTutorial',{})else redraw(s,function()s.SkipConfirm=true end),'paper')end
 end
 local function plots(s,body)
  header(body,'The harbor','Six shared-island plots. Other aquariums are visit-only.')
@@ -216,7 +236,9 @@ local function manage(s,body)
  local p=s.Model.Private;local a=p and p.Aquarium;if not a then return end
  header(body,a.Name or 'My aquarium','Your harbor attraction · private owner tools.')
  note(body,'Level '..tostring(a.Level or '—')..'  •  '..tostring(a.XP or '—')..' XP',tostring(a.VisitorsToday or '—')..' visitors today • '..tostring(a.VisitorsPerMin or '—')..'/min • '..tostring(a.CoinsPerMin or '—')..' Coins/min')
- row(body,'Collection register',U.coins(a.UnclaimedCoins)..' Coins waiting', 'COLLECT',s.Model.Context.NearRegister==true and (a.UnclaimedCoins or 0)>0 and realOwner(s,'CollectIncome'),owner(s,'CollectIncome',{}),'gold');accreditation(s,body,a,false)
+ local base=U.exactCoins(a.UnclaimedCoins)..' base Coins waiting';local preview=a.CollectPreviewCoins;local money=p.MoneyBenefit
+ if type(preview)=='number' and money and money.Status=='Owned' then base..=' · Collect '..U.exactCoins(preview)..' Coins (2×)' elseif money and (money.Status=='Unverified' or money.Status=='Unavailable') then base..=' · Bonus check pending' end
+ row(body,'Collection register',base,'COLLECT',s.Model.Context.NearRegister==true and (a.UnclaimedCoins or 0)>0 and (preview==nil or preview>0) and realOwner(s,'CollectIncome'),owner(s,'CollectIncome',{}),'gold');accreditation(s,body,a,false)
  local f=block(body,142,'Rename');title(f,'Aquarium name');local field=T.make('TextBox',f,{Name='NameField',Text=a.Name or '',PlaceholderText='Choose a name',TextColor3=P.Ink,PlaceholderColor3=P.Muted,BackgroundColor3=P.HudBottom,Font=Enum.Font.BuilderSansMedium,TextSize=16,ClearTextOnFocus=false,Position=UDim2.fromOffset(14,38),Size=UDim2.new(1,-28,0,44),ZIndex=5,TextXAlignment=Enum.TextXAlignment.Left});T.round(field,12);T.edge(field,P.Edge)
  button(f,'Rename','SAVE NAME',realOwner(s,'RenameAquarium'),function()local n=field.Text:sub(1,40);if #n>0 then s:owner('RenameAquarium',{Name=n})end end,'primary',nil,90,nil,44)
 end
@@ -693,6 +715,45 @@ local function dailyRewards(s,body)
  if d.ClaimedToday then note(body,'Today’s reward confirmed','Visit again on the next server day.')
  elseif d.NextIndex then row(body,'Day '..tostring(d.NextIndex),U.exactCoins(d.NextCoins)..' Coins','CLAIM REWARD',d.CanClaim==true and realOwner(s,'ClaimDailyReward'),owner(s,'ClaimDailyReward',{DayKey=d.DayKey,TrackIndex=d.NextIndex}),'gold')end
 end
+local function passArt(s,parent)
+ local shell=T.make('Frame',parent,{Name='PassDoubleMoneyArt',Position=UDim2.fromOffset(12,10),Size=UDim2.fromOffset(60,60),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=5})
+ local holder=type(s.Actions.getPassIcon)=='function' and s.Actions.getPassIcon('PassDoubleMoney') or nil
+ if typeof(holder)=='Instance' and holder:IsA('ImageLabel') and holder.Name=='PassDoubleMoney' and holder:GetAttribute('TT_VerifiedPassIcon')==true and type(holder.Image)=='string' and (tonumber(holder.Image:match('^rbxassetid://(%d+)$') or '') or 0)>0 then
+  T.make('ImageLabel',shell,{Name='VerifiedPassImage',Image=holder.Image,ScaleType=Enum.ScaleType.Fit,BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),ZIndex=6});return
+ end
+ -- Original code-native fallback. The authored PNG is source art pending
+ -- a verified import; never invent a published asset id.
+ local coin=T.icon(shell,'Coin',P.Gold);coin.Position=UDim2.fromOffset(2,2);coin.Size=UDim2.fromOffset(50,50)
+ local badge=T.make('Frame',shell,{Name='DoubleMoneyBadge',Position=UDim2.fromOffset(27,36),Size=UDim2.fromOffset(32,22),BackgroundColor3=P.Deep,BorderSizePixel=0,ZIndex=7});T.round(badge,7);T.edge(badge,P.Gold,2,0)
+ local text=T.label(badge,'×2',18,{Bold=true,Color=P.Gold,X=Enum.TextXAlignment.Center,Z=8});text.Font=Enum.Font.GothamBlack;text.Size=UDim2.fromScale(1,1)
+end
+local function passes(s,body)
+ local offer=s.Model:passOffer()
+ if not offer then note(body,'Passes unavailable','No paid offers are currently available.');return end
+ local width=body:GetAttribute('ContentWidth') or 300;local extra=T.textExtra();local owned=offer.Status=='Owned' and offer.Multiplier==2
+ local status=if owned then 'OWNED · 2× eligible Coins' elseif offer.Checking then 'Checking ownership…' elseif offer.TrialActive then 'Trial does not grant permanent Coins' elseif offer.Status=='NotOwned' then 'One-time pass' else 'Ownership unavailable'
+ local effect='2× Coins from fish sales and aquarium collections, including saved base offline earnings. Existing wallet, other rewards, XP and Stars stay unchanged.'
+ local statusH=wrappedHeight(status,15+extra,width-112,Enum.Font.GothamBold,24+extra);local effectY=math.max(70,42+statusH+3);local effectH=wrappedHeight(effect,15+extra,width-40,Enum.Font.GothamBold,38+extra);local priceY=effectY+effectH+6;local horiz=width>=300;local captionW=if horiz then math.min(168,math.floor(width*.36)) else width-26;local actionY=if horiz then priceY else priceY+34+extra
+ local f=block(body,actionY+52,'DoubleMoneyPass');passArt(s,f)
+ local titleLabel=T.label(f,'2× Money',24,{Name='PassName',Bold=true,Color=P.Gold});titleLabel.Font=Enum.Font.GothamBlack;titleLabel.TextStrokeTransparency=.06;titleLabel.Position=UDim2.fromOffset(83,6);titleLabel.Size=UDim2.new(1,-96,0,34)
+ local badge=T.label(f,status,15,{Name='PassStatus',Bold=true,Color=if owned then P.Mint else P.HudText,Wrap=true});badge.Position=UDim2.fromOffset(83,42);badge.Size=UDim2.new(1,-96,0,statusH)
+ local effects=T.label(f,effect,15,{Name='PassEffect',Bold=true,Color=P.HudText,Wrap=true});effects.Position=UDim2.fromOffset(13,effectY);effects.Size=UDim2.new(1,-26,0,effectH)
+ local price=T.label(f,if owned then 'Already owned' elseif offer.PriceInRobux then U.exactCoins(offer.PriceInRobux)..' Robux' elseif offer.QuoteReceived then 'Unavailable' else 'Checking price…',19,{Name='PassPrice',Bold=true,Color=if owned then P.Mint else P.White,Wrap=true});price.Font=Enum.Font.GothamBlack;price.Position=UDim2.fromOffset(13,priceY);price.Size=UDim2.fromOffset(captionW,if horiz then 44 else 30+extra)
+ local pending=s.PassPending=='DoubleMoney';local action,enabled,style,callback,name
+ if owned then action,enabled,style,callback,name='OWNED',false,'hud',function()end,'BuyPass'
+ elseif offer.CanPrompt and not pending then action,enabled,style,callback,name='BUY PASS',type(s.Actions.requestPass)=='function','gold',function()s:requestPass('DoubleMoney')end,'BuyPass'
+ elseif pending or offer.Checking then action,enabled,style,callback,name='CHECKING…',false,'hud',function()end,'BuyPass'
+ else action,enabled,style,callback,name='CHECK AVAILABILITY',type(s.Actions.refreshPassQuote)=='function','paper',function()s.Actions.refreshPassQuote('DoubleMoney')end,'RefreshPrice'end
+ local b=button(f,name,action,enabled,callback,style,nil,actionY,nil,44)
+ if horiz then b.Position=UDim2.fromOffset(23+captionW,actionY);b.Size=UDim2.new(1,-36-captionW,0,44)end
+end
+local function moneyChoice(s,body)
+ local c=s.Model.MoneyChoice;if not c or not s.Model:moneyChoiceValid() then note(body,'Reward unavailable','Return to the correct station.');return end
+ local f=block(body,148+T.textExtra()*3,'MoneyBenefitChoice');title(f,'Bonus check unavailable',20,5)
+ desc(f,'Nothing was sold or collected. Retry verification, or continue at base if the bonus is still unavailable.',34,54+T.textExtra()*2)
+ button(f,'RetryBonus','RETRY CHECK',true,function()s:resolveMoneyChoice(false)end,'primary',0,94+T.textExtra()*3,.5,44)
+ button(f,'BaseIfUnavailable','BASE IF UNAVAILABLE',true,function()s:resolveMoneyChoice(true)end,'paper',.5,94+T.textExtra()*3,.5,44)
+end
 local function settings(s,body)
  header(body,'Controls & comfort','Free six-axis flight. Capture aim and vehicle motion are separate contexts.')
  local binds=s.Model.Private and s.Model.Private.ControlBindings or s.Catalog.BindingDefaults or {};local function key(action)return binds[action] or '—'end
@@ -724,7 +785,7 @@ local function settings(s,body)
  else note(body,'Preferences loading','Wait for your private player settings.')end
 end
 function V.render(s,body,kind,l)
- local f=({Quests=allQuests,Index=Collection.index,Plots=plots,Animals=Collection.animals,Build=build,Inventory=Collection.inventory,Expansion=expansion,Purchase=purchase,Supplies=supplies,Manage=manage,Hangar=hangar,FrameEngineer=hangar,Utility=hangar,Gear=hangar,Merchants=merchants,Status=status,Settings=settings,Visit=visit,Research=research,Events=events,DailyRewards=dailyRewards})[kind]
+ local f=({Quests=allQuests,Index=Collection.index,Plots=plots,Animals=Collection.animals,Build=build,Inventory=Collection.inventory,Expansion=expansion,Purchase=purchase,Supplies=supplies,Manage=manage,Hangar=hangar,FrameEngineer=hangar,Utility=hangar,Gear=hangar,Merchants=merchants,Status=status,Settings=settings,Visit=visit,Research=research,Events=events,DailyRewards=dailyRewards,Passes=passes,MoneyChoice=moneyChoice})[kind]
  if f then f(s,body,l)else header(body,kind,'This feature is not available in the current session.')end
 end
 return V

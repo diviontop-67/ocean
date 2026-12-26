@@ -6,11 +6,14 @@ local P=if script and script.Parent then require(game:GetService('ReplicatedStor
 local R=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('AquariumRules')) else require('./AquariumRules')
 local Slots=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('PlotRegistry')) else require('./PlotRegistry')
 local Gear=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('GearCatalog')) else require('./GearCatalog')
+local Growth=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('LateAquariumGrowth')) else require('./LateAquariumGrowth')
 local A={}; A.__index=A
 local ownerActions={Exhibit=true,Store=true,Sell=true,Feature=true,FavouriteSpecimen=true,CollectIncome=true,BuyRoom=true,BuyTank=true,RemoveTank=true,BuyDecoration=true,RotateDecoration=true,RemoveDecoration=true,BuyTreat=true,UseTreat=true,RenameAquarium=true,BuyFrame=true,SelectFrame=true,LevelFrame=true,PromoteFrame=true,BuyModule=true,EquipModule=true,RemoveModule=true,BuyWeapon=true,EquipWeapon=true,RemoveWeapon=true,UpgradeWeapon=true,ClaimQuest=true,SkipTutorial=true,ClaimDailyReward=true,UpdatePreferences=true,RemapControl=true,ResetControls=true,ResolveCrash=true,BuyAccreditation=true}
 local fleetActions={BuyFrame=true,SelectFrame=true,LevelFrame=true,PromoteFrame=true,BuyModule=true,EquipModule=true,RemoveModule=true,BuyWeapon=true,EquipWeapon=true,RemoveWeapon=true,UpgradeWeapon=true}
+local moneyActions={Sell=true,CollectIncome=true}
 local fields={Exhibit={SpecimenId=true,TankId=true},Store={SpecimenId=true},Sell={SpecimenId=true,Confirm=true},Feature={SpecimenId=true},FavouriteSpecimen={SpecimenId=true,Favourite=true},CollectIncome={},BuyRoom={RoomId=true,WaterType=true},BuyTank={TankId=true},RemoveTank={TankId=true},BuyDecoration={SocketId=true,DecorId=true,Rotation=true},RotateDecoration={SocketId=true,Rotation=true},RemoveDecoration={SocketId=true},BuyTreat={},UseTreat={SpecimenId=true},RenameAquarium={Name=true},BuyFrame={FrameId=true},SelectFrame={FrameId=true},LevelFrame={FrameId=true},PromoteFrame={FrameId=true},BuyModule={FrameId=true,ModuleId=true},EquipModule={FrameId=true,ModuleId=true},RemoveModule={FrameId=true,ModuleId=true},BuyWeapon={WeaponId=true},EquipWeapon={FrameId=true,Slot=true,ItemId=true},RemoveWeapon={FrameId=true,Slot=true},UpgradeWeapon={ItemId=true},ClaimQuest={Kind=true,QuestId=true,PeriodKey=true},SkipTutorial={},ClaimDailyReward={DayKey=true,TrackIndex=true},UpdatePreferences={Key=true,Value=true},RemapControl={Action=true,Key=true},ResetControls={},ResolveCrash={EscrowId=true,Choice=true},BuyAccreditation={ExpectedTier=true}}
 local commandFields={Generation=true,Sequence=true,RequestId=true,Action=true,Payload=true}
+fields.Sell.BaseOnly=true;fields.CollectIncome.BaseOnly=true
 
 local function safeFlag(fn,...) local ok,v=pcall(fn,...); return ok and v==true end
 local function nameDigest(s)
@@ -34,7 +37,7 @@ end
 local function failure(reason,seq,id,generation) return {Ok=false,Reason=if type(reason)=='table' then reason.Reason else reason,Result=if type(reason)=='table' then reason else nil,Sequence=seq,RequestId=id,Generation=generation} end
 function A.new(opts)
 	assert(opts and opts.Store and type(opts.Clock)=='function' and type(opts.AuthorizeOwner)=='function' and type(opts.IsDocked)=='function' and type(opts.CanCapture)=='function','Require real server admission/context validators')
-	return setmetatable({Store=opts.Store,Clock=opts.Clock,Plots=Slots.new(opts.Capacity or C.MaxPlots),AuthorizeOwner=opts.AuthorizeOwner,IsDocked=opts.IsDocked,CanCapture=opts.CanCapture,FilterName=opts.FilterName,VerifyGearUse=opts.VerifyGearUse,VerifyExpedition=opts.VerifyExpedition,CanSettleRetrievedReceipt=opts.CanSettleRetrievedReceipt,CanSettleCrashReceipt=opts.CanSettleCrashReceipt,VerifyCrash=opts.VerifyCrash,CrashPending={},CrashIntent={},Admissions={},Leaving={},Claims={},ClaimCount=0,ServerReceipts={},ServerReceiptCount=0,InFlight={}},A)
+	return setmetatable({Store=opts.Store,Clock=opts.Clock,Plots=Slots.new(opts.Capacity or C.MaxPlots),AuthorizeOwner=opts.AuthorizeOwner,IsDocked=opts.IsDocked,CanCapture=opts.CanCapture,FilterName=opts.FilterName,GetMoneyEntitlement=opts.GetMoneyEntitlement,GetMoneyStatus=opts.GetMoneyStatus,VerifyGearUse=opts.VerifyGearUse,VerifyExpedition=opts.VerifyExpedition,CanSettleRetrievedReceipt=opts.CanSettleRetrievedReceipt,CanSettleCrashReceipt=opts.CanSettleCrashReceipt,VerifyCrash=opts.VerifyCrash,CrashPending={},CrashIntent={},Admissions={},OfflineReturns={},Leaving={},Claims={},ClaimCount=0,ServerReceipts={},ServerReceiptCount=0,InFlight={}},A)
 end
 function A:GetAdmission(uid) return self.Plots:GetAdmission(uid) end
 function A:Admit(uid)
@@ -54,13 +57,14 @@ function A:Admit(uid)
 	local activated,admission=self.Plots:Activate(uid,reserved.Generation)
 	if not activated then self.Store:Release(uid); return false,admission end
 	admission.OfflineEarned=earned or 0;admission.FirstVisit=firstVisit==true;admission.Day1Return=day1Return==true
+	self.OfflineReturns[uid]={BaseCoinsEarned=admission.OfflineEarned,Generation=admission.Generation,PlotId=admission.PlotId}
 	return true,admission
 end
 function A:Release(uid,generation)
  if self.CrashIntent[uid]or self.CrashPending[uid]then return false,'CrashSettlementPending'end
 	local reserved=self.Admissions[uid]
 	if not reserved or reserved.Generation~=generation then return false,'StalePlot' end
-	self.Admissions[uid]=nil; self.Plots:Release(uid,generation); self.Leaving[uid]=true
+	self.Admissions[uid]=nil;self.OfflineReturns[uid]=nil; self.Plots:Release(uid,generation); self.Leaving[uid]=true
 	if self.InFlight[uid] then return false,'ReleasePending' end
 	local ok,reason=self.Store:Release(uid); if ok then self.Leaving[uid]=nil end; return ok,reason
 end
@@ -79,7 +83,22 @@ function A:_finish(uid)
 end
 function A:GetOwnerState(uid)
 	local admission=self:GetAdmission(uid); if not admission then return nil end
-	local v=self.Store:View(uid); if not v then return nil end; v.PlotId=admission.PlotId; v.Generation=admission.Generation; return v
+	local v=self.Store:View(uid); if not v then return nil end; v.PlotId=admission.PlotId; v.Generation=admission.Generation
+ local returned=self.OfflineReturns[uid];if returned and returned.Generation==admission.Generation and returned.PlotId==admission.PlotId then v.OfflineReturn=P.Copy(returned)end
+ -- Previous verification is display-only. Never use this advisory status
+ -- to authorize an award. Nil integration means commerce is disabled.
+ local status=if type(self.GetMoneyEntitlement)=='function'then 'Unverified'else 'Disabled';local checkedAt=nil;local checking=false
+ if type(self.GetMoneyEntitlement)=='function'and type(self.GetMoneyStatus)=='function'then
+  local ok,b=pcall(self.GetMoneyStatus,uid,admission);local s=ok and type(b)=='table'and b.Status
+  if s=='Owned'or s=='NotOwned'or s=='Disabled'or s=='Unavailable'or s=='Unverified'then status=s;checking=b.Checking==true;checkedAt=if P.Int(b.CheckedAt,0,1e12)then b.CheckedAt else nil;if checking and status~='Disabled'then status='Unverified'end end
+ end
+ local multiplier=if status=='Owned'then 2 elseif status=='NotOwned'or status=='Disabled'then 1 else nil
+ v.MoneyBenefit={Status=status,Multiplier=multiplier,CheckedAt=checkedAt,Checking=checking}
+ if multiplier then
+  local room=math.max(0,Growth.MaxCoins-v.Coins);v.Aquarium.CollectPreviewCoins=math.min(v.Aquarium.UnclaimedCoins,math.floor(room/multiplier))*multiplier
+  for _,specimen in pairs(v.Specimens)do if specimen.SaleCoins and specimen.Sellable and (specimen.Location=='Exhibited'or specimen.Location=='Stored')and specimen.SaleCoins*multiplier<=room then specimen.SalePreviewCoins=specimen.SaleCoins*multiplier end end
+ end
+ return v
 end
 function A:GetCaptureState(uid)
  local admission=self:GetAdmission(uid);if not admission then return nil end
@@ -113,11 +132,21 @@ function A:ApplyOwner(uid,command)
 	if self.InFlight[uid] then return fail('ProfileBusy') end
 	local raw=if command.Payload==nil then {}else command.Payload;local fp=fingerprint(action,raw);if not fp then return fail('BadPayload')end
  for k in pairs(raw)do if not fields[action][k]then return fail('BadPayload')end end
+ if moneyActions[action]and raw.BaseOnly~=nil and type(raw.BaseOnly)~='boolean'then return fail('BadPayload')end
 	-- Client cannot assert owner, destination plot, namespace, or filtered text.
 	if raw.OwnerUserId~=nil or raw.UserId~=nil or raw.PlotId~=nil or raw.FilteredName~=nil then return fail('BadPayload') end
 	local data=self.Store:Get(uid); if not data then return fail('ProfileUnavailable') end
 	local key='owner:'..seq; local composite=id..'|'..fp
 	local prior=data.Receipts[key]
+ -- For an ambiguous write, reconcile the exact request before lookup or
+ -- proximity checks. A recorded payout is immutable; it is not an occasion
+ -- to rerun entitlement verification or recompute the amount.
+ if moneyActions[action]and not prior then
+  self.InFlight[uid]=true;local resolved,why=self.Store:ResolveMatchingPending(uid,key,composite);self:_finish(uid)
+  if not resolved then return fail(why)end
+  if not self.Plots:Owns(uid,admission.PlotId,admission.Generation)then return fail('StalePlot')end
+  data=self.Store:Get(uid);if not data then return fail('ProfileUnavailable')end;prior=data.Receipts[key]
+ end
 	if prior then
 		if prior.Fingerprint~=composite then return fail('TransactionConflict') end
 		return {Ok=true,Generation=admission.Generation,Sequence=seq,RequestId=id,Revision=prior.Revision,Result=P.Copy(prior.Result),State=self:GetOwnerState(uid),Replayed=true}
@@ -130,6 +159,26 @@ function A:ApplyOwner(uid,command)
 	if (fleetActions[action] or action=='ResolveCrash') and not safeFlag(self.IsDocked,uid,admission.Generation) then return fail('DockRequired') end
 	self.InFlight[uid]=true
 	local payload=P.Copy(raw)
+ local authority=nil
+ if moneyActions[action]then
+  local status='Disabled'
+  if type(self.GetMoneyEntitlement)=='function'then
+   local checked,value=pcall(self.GetMoneyEntitlement,uid,admission)
+   status=if checked and (value=='Owned'or value=='NotOwned'or value=='Disabled'or value=='Unavailable')then value else 'Unavailable'
+  end
+  -- The genuine platform check can yield. Recheck *all* mutation gates
+  -- against present authority, not the before-yield snapshot.
+  if not self.Plots:Owns(uid,admission.PlotId,admission.Generation)then self:_finish(uid);return fail('StalePlot')end
+  if not self.Store:HasActiveLease(uid)then self:_finish(uid);return fail('ProfileUnavailable')end
+  if self.CrashPending[uid]or self.CrashIntent[uid]then self:_finish(uid);return fail('CrashSettlementPending')end
+  local fresh=self.Store:Get(uid)
+  if not fresh then self:_finish(uid);return fail('ProfileUnavailable')end
+  if fresh.CrashRecovery then self:_finish(uid);return fail('CrashRecoveryRequired')end
+  if fresh.NextSequence~=seq then self:_finish(uid);return fail('SequenceMismatch')end
+  if not safeFlag(self.AuthorizeOwner,uid,action,raw,admission)then self:_finish(uid);return fail('OwnerInteractionRequired')end
+  if status=='Unavailable'and raw.BaseOnly~=true then self:_finish(uid);return fail('MoneyBenefitUnavailable')end
+  authority={MoneyMultiplier=if status=='Owned'then 2 else 1,MoneyBenefitStatus=status,BaseOnlyConfirmed=status=='Unavailable'and raw.BaseOnly==true}
+ end
 	if action=='RenameAquarium' then
 		if type(self.FilterName)~='function' or type(payload.Name)~='string' or #payload.Name>40 then self:_finish(uid); return fail('NameFilterUnavailable') end
 		local ok,v=pcall(self.FilterName,uid,payload.Name); if not ok or type(v)~='string' or #v<1 or #v>40 then self:_finish(uid); return fail('NameFilterUnavailable') end
@@ -139,7 +188,7 @@ function A:ApplyOwner(uid,command)
 	if not self.Plots:Owns(uid,admission.PlotId,admission.Generation) then self:_finish(uid); return fail('StalePlot') end
 	local ok,result=self.Store:Transact(uid,key,composite,function(p,now)
 		if p.NextSequence~=seq then return false,'SequenceMismatch' end
-		local success,value=R.ApplyOwner(p,action,payload,now); if not success then return false,value end
+		local success,value=R.ApplyOwner(p,action,payload,now,authority); if not success then return false,value end
 		p.NextSequence+=1; value.Sequence=seq; value.RequestId=id; return true,value
 	end)
 	self:_finish(uid)
@@ -270,7 +319,13 @@ function A:PrepareCrashCargo(uid,generation,receiptId,expeditionId)
 end
 function A:AwardMilestone(uid,generation,receiptId,kind,value)
 	-- No client remote; caller must have validated the matching real action.
-	return self:_serverTransaction(uid,generation,receiptId,'Milestone',{Kind=kind,Value=value},function(p,now) return R.Milestone(p,kind,value,now) end,nil)
+	local args={Kind=kind,Value=value}
+ if kind=='HabitatScan'then
+  if type(value)~='table'or not C.ValidQuestFocusZone(value.ZoneId)or not P.Int(value.DayKey,0,1e9)then return false,'InvalidMilestone'end
+  for key in pairs(value)do if key~='ZoneId'and key~='DayKey'then return false,'InvalidMilestone'end end
+  value=P.Copy(value);args={Kind=kind,ZoneId=value.ZoneId,DayKey=value.DayKey}
+ end
+	return self:_serverTransaction(uid,generation,receiptId,'Milestone',args,function(p,now) return R.Milestone(p,kind,value,now) end,nil)
 end
 function A:Checkpoint(uid)
 	if not self:GetAdmission(uid) then return false,'StalePlot' end

@@ -30,6 +30,7 @@ function vehicle:SetCaptureMode(uid,generation,on)
 	actors[uid].Phase=on and "Capture" or "Flight";return true
 end
 local aquarium=Aquarium.new({Store=store,Clock=clock,Capacity=6,AuthorizeOwner=function() return true end,
+	VerifyExpedition=function(uid,generation,id)local a=actors[uid];return a and a.PlotGeneration==generation and a.ExpeditionId==id end,
 	IsDocked=function(uid) return actors[uid] and actors[uid].Phase=="Docked" end,
 	CanCapture=function(uid,gen,frame)
 		local a=actors[uid];return a and a.Phase=="Capture" and a.FrameId==frame and aquarium:GetAdmission(uid).Generation==gen
@@ -47,15 +48,19 @@ for _,id in ipairs(Catalog.Order) do
 end
 local enc=Encounter.new({Now=function() return now end,WorldId="test-world-unique-1",ClearPath=function() return true end})
 enc:AddZone({Id="SunlitShelf",WaterType="Freshwater",Center=V.new(0,-10,0),HalfExtents=V.new(80,8,80)})
+local secured={}
 local capture=Capture.new({Now=function() return now end,Vehicle=vehicle,Aquarium=aquarium,Encounter=enc,
-	ClearPath=function() return true end,Spawn=function(f) f() end})
+	ClearPath=function() return true end,Spawn=function(f) f() end,OnSecured=function(uid,public,durable)
+		table.insert(secured,{Uid=uid,Public=Profile.Copy(public),Durable=Profile.Copy(durable)})
+	end})
 local userIds={101,102,103,104,105,106}
 local sequences={}
 for _,uid in ipairs(userIds) do
 	local ok,admission=aquarium:Admit(uid)
 	check(ok and admission.Generation>0,"actual admitted plot")
 	actors[uid]={OwnerUserId=uid,WorldSessionId="world",VehicleId="vehicle-"..uid,Generation=1,
-		FrameId="GUPPY-01",Phase="Flight",Pose=C.new(0,-10,0),WaterType="Freshwater",Velocity=V.zero}
+		FrameId="GUPPY-01",Phase="Flight",Pose=C.new(0,-10,0),WaterType="Freshwater",Velocity=V.zero,
+		PlotGeneration=admission.Generation,ExpeditionId="world:"..uid..":1:trip:1"}
 	sequences[uid]=0
 end
 local function req(uid,action,p)
@@ -88,18 +93,24 @@ for _,uid in ipairs(userIds) do
 	if p.PodCount==1 then winner=uid end
 end
 check(sum==1 and winner==waiting,"one actual durable award after ambiguous retry")
+check(#secured==1 and secured[1].Uid==winner,"one server observer callback after confirmed receipt only")
+local proof=secured[1];local exp=actors[winner].ExpeditionId
+check(proof.Durable and proof.Durable.Location=="Pod" and proof.Durable.ExpeditionId==exp and proof.Durable.ReceiptId==receipt,"exact durable provenance survives ambiguous reconciliation")
+check(proof.Public.Outcome=="Secured" and proof.Public.ReceiptId==receipt and proof.Public.Location==nil and proof.Public.ExpeditionId==nil,"public projection remains separate")
+local visible=capture:Snapshot(winner).Result
+check(visible and visible.ReceiptId==receipt and visible.ExpeditionId==nil and visible.Location==nil,"private receipt absent from actual client snapshot")
 check(fish.State=="CAPTURED","secured authoritative registry state")
 local state=aquarium:GetOwnerState(winner)
 local specimenId
 for id,s in pairs(state.Specimens) do specimenId=id;check(s.Location=="Pod" and s.Quality=="Perfect" and s.SpeciesId=="PEBBLEFIN","actual pod ledger") end
 check(state.FishIndex.PEBBLEFIN~=nil and state.ResearchStars==1,"actual discovery and stars once")
 local gen=aquarium:GetAdmission(winner).Generation
-local replay,r=aquarium:SecureSpecimen(winner,gen,receipt,"PEBBLEFIN","Standard","GUPPY-01",1,"Perfect")
+local replay,r=aquarium:SecureSpecimen(winner,gen,receipt,"PEBBLEFIN","Standard","GUPPY-01",1,"Perfect",nil,exp)
 check(replay and r.SpecimenId==specimenId and aquarium:GetOwnerState(winner).PodCount==1,"actual durable receipt replay")
 local loser=userIds[1]==winner and userIds[2] or userIds[1]
-check(not aquarium:SecureSpecimen(loser,aquarium:GetAdmission(loser).Generation,receipt,"PEBBLEFIN","Standard","GUPPY-01",1,"Perfect"),"foreign immutable receipt rejected")
+check(not aquarium:SecureSpecimen(loser,aquarium:GetAdmission(loser).Generation,receipt,"PEBBLEFIN","Standard","GUPPY-01",1,"Perfect",nil,actors[loser].ExpeditionId),"foreign immutable receipt rejected")
 actors[winner].Phase="Docked"
-local ok,unload=aquarium:Unload(winner,gen,"dock/world/"..winner.."/return")
+local ok,unload=aquarium:Unload(winner,gen,"dock/world/"..winner.."/return",exp)
 check(ok,"actual dock unload")
 state=aquarium:GetOwnerState(winner)
 check(state.PodCount==0 and state.Specimens[specimenId].Location=="Stored","unloaded to unique storage")
@@ -110,6 +121,18 @@ check(result.Ok,"actual compatible exhibit")
 state=aquarium:GetOwnerState(winner)
 check(state.Specimens[specimenId].Location=="Exhibited" and state.Aquarium.Tanks[tankId].SpecimenId==specimenId,"unique exhibit placement")
 check(state.Aquarium.VisitorsPerMin>=1,"living exhibit contributes actual forecast")
+-- Also verify the ordinary immediate-confirmation path, not just a repaired
+-- lost response. The old public result remains untouched and a true new trip
+-- has its own exact immutable durable Location/Expedition identity.
+actors[winner].ExpeditionId="world:"..winner..":1:trip:2";actors[winner].Phase="Flight"
+local nextFish=enc:Spawn({SpeciesId="PEBBLEFIN",ZoneId="SunlitShelf",Position=V.new(0,-11.25,-10.75),SizeClass="Standard",Seed=100})
+check(req(winner,"Enter",{TargetId=nextFish.Id})and req(winner,"Grab"),"new accepted expedition")
+advance(.5);advance(.7)
+check(#secured==2 and secured[2].Uid==winner,"one fresh confirmed observer callback")
+local fresh=secured[2]
+check(fresh.Durable.Location=="Pod" and fresh.Durable.ExpeditionId==actors[winner].ExpeditionId and fresh.Durable.ReceiptId=="capture/"..nextFish.Id,"fresh exact durable provenance")
+check(fresh.Public.ReceiptId==fresh.Durable.ReceiptId and fresh.Public.ExpeditionId==nil and fresh.Public.Location==nil,"fresh public result unchanged")
+
 for _,uid in ipairs(userIds) do
 	local p=aquarium:GetOwnerState(uid)
 	check(Profile.Validate(store:Get(uid),uid),"six owner ledger valid")

@@ -24,7 +24,7 @@ end
 function U:setSession(sid)
  if not nonempty(sid) then sid=nil end;if sid==self.SessionId then return false end
  self.SessionId=sid;self.Vehicle=nil;self.Capture=nil;self.Private=nil;self.PublicPlots=nil;self.ViewedPlot=nil;self.Weapon=nil;self.Pending=nil;self.LastReceipt=nil;self.Panel=nil
- self.SelectedFrame="GUPPY-01";self.SelectedSlot=1;self.SelectedSpecimen=nil;self.Selection=nil;self.Context={};self.Research=nil;self.WorldEvent=nil;self.SelectedWeaponSlot=1;self.Merchant=nil;self.MerchantRevision=nil;self.MerchantClock=nil;return true
+ self.SelectedFrame="GUPPY-01";self.SelectedSlot=1;self.SelectedSpecimen=nil;self.Selection=nil;self.Context={};self.Research=nil;self.WorldEvent=nil;self.SelectedWeaponSlot=1;self.Merchant=nil;self.MerchantRevision=nil;self.MerchantClock=nil;self.PassState=nil;self.PassQuote=nil;self.MoneyChoice=nil;return true
 end
 function U:vehicle(s)
  if type(s)~="table" or s.OwnerUserId~=self.UserId or s.WorldSessionId~=self.SessionId or not nonempty(self.SessionId) or not finite(s.Generation) or not finite(s.Revision) or not phases[s.Phase] then return false end
@@ -52,8 +52,64 @@ function U:profile(s)
  if s.SessionId~=nil and s.SessionId~=self.SessionId then return false end
  local old=self.Private
  if old and (s.Generation<old.Generation or (s.Generation==old.Generation and s.Revision<old.Revision)) then return false end
- if old and (s.Generation~=old.Generation or s.PlotId~=old.PlotId) then self.Pending=nil;self.LastReceipt=nil;self.ViewedPlot=nil;self.Research=nil;self.Merchant=nil;self.MerchantRevision=nil end
+ if old and (s.Generation~=old.Generation or s.PlotId~=old.PlotId) then self.Pending=nil;self.LastReceipt=nil;self.ViewedPlot=nil;self.Research=nil;self.Merchant=nil;self.MerchantRevision=nil;self.PassState=nil;self.PassQuote=nil;self.MoneyChoice=nil end
  self.Private=s;return true
+end
+-- Retention surfaces only consume accepted private snapshots. The client
+-- cannot select reward quantities, claim currency, or determine ownership.
+function U.questSummary(profile,kind)
+ local q=type(profile)=='table' and profile.Quests;local rows=type(q)=='table' and q[kind];local out={Rows={},Total=0,Ready=0,Completed=0,Claimed=0}
+ if type(rows)~='table' then return out end
+ for _,r in ipairs(rows)do if type(r)=='table' and nonempty(r.Id) and finite(r.Goal) and r.Goal>0 and finite(r.Progress) and r.Progress>=0 then
+  table.insert(out.Rows,r);out.Total+=1;local complete=r.Progress>=r.Goal
+  if complete then out.Completed+=1 end;if r.Claimed==true then out.Claimed+=1 elseif complete then out.Ready+=1 end
+ end end
+ return out
+end
+function U.questReady(profile)
+ local n=0;for _,k in ipairs({'Daily','Weekly','Monthly','Achievements','Archived'})do n+=U.questSummary(profile,k).Ready end;return n
+end
+function U:offlineReturn()
+ local p=self.Private;local r=p and p.OfflineReturn
+ if type(r)~='table' or r.Generation~=p.Generation or r.PlotId~=p.PlotId or not finite(r.BaseCoinsEarned) or r.BaseCoinsEarned<=0 or r.BaseCoinsEarned%1~=0 or not nonempty(p.PlotId) then return nil end
+ return {BaseCoinsEarned=r.BaseCoinsEarned,Generation=p.Generation,PlotId=p.PlotId}
+end
+local passStatus={Disabled=true,Unverified=true,Owned=true,NotOwned=true,Unavailable=true}
+local function passId(id)return type(id)=='number' and id==id and id%1==0 and id>0 and id<=9007199254740991 end
+function U:_passScope(s)
+ local p=self.Private;return p~=nil and type(s)=='table' and s.OwnerUserId==self.UserId and s.WorldSessionId==self.SessionId and s.PlotId==p.PlotId and s.Generation==p.Generation and nonempty(p.PlotId)
+end
+function U:passState(s)
+ if not self:_passScope(s) or s.SchemaVersion~=1 or not finite(s.Revision) or s.Revision<0 or s.Revision%1~=0 or type(s.Offers)~='table' then return false end
+ if self.PassState and s.Revision<=self.PassState.Revision then return false end
+ local offer=s.Offers.DoubleMoney;local row=nil
+ if type(offer)=='table' and offer.Key=='DoubleMoney' and passStatus[offer.Status] then
+  row={Key='DoubleMoney',Status=offer.Status,PassId=if passId(offer.PassId) then offer.PassId else nil,Multiplier=if offer.Status=='Owned' and offer.Multiplier==2 then 2 elseif (offer.Status=='NotOwned' or offer.Status=='Disabled') and offer.Multiplier==1 then 1 else nil,Checking=offer.Checking==true,CanPrompt=offer.CanPrompt==true and offer.Status=='NotOwned',TrialActive=offer.TrialActive==true}
+ end
+ if self.PassQuote and (not row or self.PassQuote.PassId~=row.PassId) then self.PassQuote=nil end
+ self.PassState={Revision=s.Revision,Offer=row,OwnerUserId=s.OwnerUserId,WorldSessionId=s.WorldSessionId,PlotId=s.PlotId,Generation=s.Generation};return true
+end
+function U:passQuote(s)
+ local offer=self.PassState and self.PassState.Offer
+ if not self:_passScope(s) or s.Key~='DoubleMoney' or not offer or not passId(s.PassId) or s.PassId~=offer.PassId or not finite(s.CheckedAt) then return false end
+ if self.PassQuote and s.CheckedAt<self.PassQuote.CheckedAt then return false end
+ if s.IsForSale==true and (not finite(s.PriceInRobux) or s.PriceInRobux<=0 or s.PriceInRobux%1~=0) then return false end
+ self.PassQuote={PassId=s.PassId,CheckedAt=s.CheckedAt,IsForSale=s.IsForSale==true,PriceInRobux=if s.IsForSale==true then s.PriceInRobux else nil};return true
+end
+function U:passHarbor()
+ local v=self.Vehicle;local m=self:mode();return self.Private~=nil and v~=nil and v.Phase=='Docked' and v.DockBusy~=true and (m=='Dock' or m=='Aquarium') and self.Context.NearHarbor==true
+end
+function U:passOffer()
+ local s=self.PassState;local o=s and s.Offer;if not o or not o.PassId or o.Status=='Disabled' or not self:_passScope(s) then return nil end
+ local q=self.PassQuote;local view=table.clone(o);view.PriceInRobux=if q and q.PassId==o.PassId and q.IsForSale then q.PriceInRobux else nil;view.QuoteReceived=q~=nil and q.PassId==o.PassId
+ view.ServerCanPrompt=o.CanPrompt;view.CanPrompt=self:passHarbor() and o.CanPrompt and not o.Checking and not o.TrialActive and view.PriceInRobux~=nil;return view
+end
+function U:hasPasses()
+ local o=self:passOffer();return self:passHarbor() and o~=nil and (o.Status=='Owned' or o.Status=='NotOwned' and o.ServerCanPrompt and (o.CanPrompt or not o.QuoteReceived))
+end
+function U:moneyChoiceValid()
+ local c=self.MoneyChoice;local p=self.Private
+ return p~=nil and type(c)=='table' and c.Generation==p.Generation and c.PlotId==p.PlotId and (c.Action=='Sell' or c.Action=='CollectIncome') and not self.Pending and self:canOwnerAction(c.Action,c.Payload)
 end
 function U:research(s)
  local v,p=self.Vehicle,self.Private
@@ -207,8 +263,8 @@ function U:mapAvailable()
 end
 function U:open(panel)
  if panel==nil then self.Panel=nil;return true end
- local modes=self:mode();if modes=="Crash" or modes=="Recovery" then return false end;local allow={Map=true,Index=true,Quests=true,Events=true,Rewards=true,Settings=true,Plots=true,Status=true,Shop=true,Research=true,DailyRewards=true,Inventory=true,Hangar=true,FrameEngineer=true,Utility=true,Gear=true,Merchants=true,Expansion=true,Purchase=true,Build=true,Animals=true,Supplies=true,Manage=true}
- if not allow[panel] or panel=="Map" and not self:mapAvailable() then return false end
+ local modes=self:mode();if modes=="Crash" or modes=="Recovery" then return false end;local allow={Map=true,Index=true,Quests=true,Events=true,Rewards=true,Settings=true,Plots=true,Status=true,Passes=true,MoneyChoice=true,Research=true,DailyRewards=true,Inventory=true,Hangar=true,FrameEngineer=true,Utility=true,Gear=true,Merchants=true,Expansion=true,Purchase=true,Build=true,Animals=true,Supplies=true,Manage=true}
+ if not allow[panel] or panel=="Map" and not self:mapAvailable() or panel=="Passes" and not self:hasPasses() or panel=="MoneyChoice" and not self:moneyChoiceValid() then return false end
  if not self:merchantPanelValid(panel) then return false end
  if (panel=="Expansion" or panel=="Build" or panel=="Animals" or panel=="Supplies" or panel=="Manage") and modes~="Aquarium" then return false end
  self.Panel=panel;return true
@@ -315,7 +371,12 @@ function U:primary(now)
  if step=='Upgrade' and upgradeMerchant and v and v.Phase=='Docked' then return {Label=if upgradeMerchant=='AquariumContractor' then 'FIND CONTRACTOR' elseif upgradeMerchant=='FrameEngineer' then 'FIND ENGINEER' else 'FIND MODULE DEALER',Action='Guide:Merchant',TargetId=upgradeMerchant,Enabled=true}end
  if mode=="Aquarium" then
   local aquarium=p and p.Aquarium or nil;local coins=aquarium and aquarium.UnclaimedCoins
-  local function collect()return {Label=if finite(coins) and coins>0 then "COLLECT "..U.coins(coins) else "NO INCOME YET",Action="Owner:CollectIncome",Enabled=finite(coins) and coins>0 and self.Pending==nil}end
+  local function collect()
+   local quote=aquarium and aquarium.CollectPreviewCoins;local benefit=p and p.MoneyBenefit
+   local known=not benefit or benefit.Status=="Owned" or benefit.Status=="NotOwned" or benefit.Status=="Disabled"
+   local displayed=if finite(quote) then quote elseif not benefit then coins else nil
+   return {Label=if not finite(coins) or coins<=0 then "NO INCOME YET" elseif finite(displayed) and displayed>0 then "COLLECT "..U.coins(displayed) elseif known and displayed==0 then "WALLET FULL" else "COLLECT INCOME",Action="Owner:CollectIncome",Enabled=finite(coins) and coins>0 and self.Pending==nil and not (known and displayed==0)}
+  end
   if earnAgain then return {Label="FIND DOCK",Action="Guide:Board",Enabled=true}end
   if step=="Choose" or exhibitAgain then
    local tankId=self:firstCompatibleTank(self.Catalog)

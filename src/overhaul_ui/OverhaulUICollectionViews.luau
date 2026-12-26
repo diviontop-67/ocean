@@ -67,13 +67,13 @@ local function rowOf(id,s,cat)
  local best=cat.SchoolBestSize(s.SizeClass,s.Count,s.SchoolSizes);local hist=cat.SchoolHistogram(s.SizeClass,s.Count,s.SchoolSizes)
  if not best or not hist then return nil end
  local mass=if finite(s.MassGrams) and s.MassGrams>=0 then s.MassGrams/1000 elseif finite(s.MassKg) and s.MassKg>=0 then s.MassKg else nil
- return {Id=id,SpeciesId=s.SpeciesId,Name=d.Name,Rarity=d.Rarity,WaterType=d.Water,SizeClass=s.SizeClass,BestSize=best,Count=s.Count,Histogram=hist,SchoolSizes=s.SchoolSizes,MassKg=mass,Quality=if s.Quality=='Perfect' then 'Perfect' elseif s.Quality=='Secure' then 'Secure' else 'Not recorded',Location=s.Location,TankId=s.TankId,ExpeditionId=s.ExpeditionId,CapturedAt=s.CapturedAt,SaleCoins=if finite(s.SaleCoins) and s.SaleCoins>=0 then s.SaleCoins else nil,Sellable=s.Sellable==true and not d.Apex,Favourite=s.Favourite==true,AttractionPoints=if finite(s.AttractionPoints) then s.AttractionPoints else nil,Apex=d.Apex==true}
+ return {Id=id,SpeciesId=s.SpeciesId,Name=d.Name,Rarity=d.Rarity,WaterType=d.Water,SizeClass=s.SizeClass,BestSize=best,Count=s.Count,Histogram=hist,SchoolSizes=s.SchoolSizes,MassKg=mass,Quality=if s.Quality=='Perfect' then 'Perfect' elseif s.Quality=='Secure' then 'Secure' else 'Not recorded',Location=s.Location,TankId=s.TankId,ExpeditionId=s.ExpeditionId,CapturedAt=s.CapturedAt,SaleCoins=if finite(s.SaleCoins) and s.SaleCoins>=0 then s.SaleCoins else nil,SalePreviewCoins=if int(s.SalePreviewCoins,0,1e12) then s.SalePreviewCoins else nil,EstimatedCoinsPerMin=if int(s.EstimatedCoinsPerMin,0,1e12) then s.EstimatedCoinsPerMin else nil,Sellable=s.Sellable==true and not d.Apex,Favourite=s.Favourite==true,AttractionPoints=if finite(s.AttractionPoints) then s.AttractionPoints else nil,Apex=d.Apex==true}
 end
 local function matches(value,filter)return not named(filter) or filter=='All' or value==filter end
 function V.specimenRows(profile,cat,filters)
  local rows={};local f=dict(filters)
  for id,s in pairs(dict(dict(profile).Specimens)) do
-  local e=rowOf(id,s,cat)
+  local e=rowOf(id,s,cat);local benefit=type(profile)=='table' and profile.MoneyBenefit;if e and benefit and benefit.Status~='Disabled' and e.SalePreviewCoins==nil then e.SaleBaseOnly=true end
   if e and matches(e.Location,f.Location) and matches(e.WaterType,f.Water) and matches(e.Rarity,f.Rarity) and matches(e.SpeciesId,f.Species) then table.insert(rows,e)end
  end
  table.sort(rows,function(a,b)
@@ -125,15 +125,21 @@ function V.cargo(profile,vehicle,capture,cat)
  local syncing=foreign or missingMass or not used or not usedMass or not num or neq(used,regular) or neq(usedMass,mass) or neq(num,fish) or neq(boss,large) or neq(bossMass,giantMass) or neq(bossNum,giantFish)
  return {Active=true,Ready=true,Rows=rows,Syncing=syncing,PodCount=used,PodCapacity=cap,MassKg=usedMass,CapacityKg=capMass,FishCount=num,LargeCount=boss,LargeCapacity=bossCap,LargeMassKg=bossMass,LargeCapacityKg=bossCapMass,LargeFishCount=bossNum,OverLimit=source.CargoOverLimit==true}
 end
--- Income is an aggregate aquarium forecast (floor(total appeal/3), room
--- visitor cap, shared ticket). There is deliberately NO invented per-fish
--- revenue allocation or multiplication by school Count. A stored specimen
--- generates zero while not assigned to a real tank.
+-- The server apportions its canonical capped base pool across actual
+-- exhibited entries. UI reads that estimate only for the exact assigned
+-- tank; it never multiplies a school or invents per-fish revenue.
 function V.income(profile,item)
  local a=dict(dict(profile).Aquarium);local tank=item and item.TankId and dict(a.Tanks)[item.TankId]
  local displayed=item~=nil and item.Location=='Exhibited' and type(tank)=='table' and tank.SpecimenId==item.Id
  local rate=if finite(a.CoinsPerMin) and a.CoinsPerMin>=0 then a.CoinsPerMin else nil
- return {Displayed=displayed,PoolCoinsPerMin=rate,SpecimenCoinsPerSecond=if not displayed then 0 else nil,BaseAppeal=item and item.AttractionPoints or nil}
+ local share=if not displayed then 0 elseif rate and int(item.EstimatedCoinsPerMin,0,rate) then item.EstimatedCoinsPerMin else nil
+ return {Displayed=displayed,PoolCoinsPerMin=rate,EstimatedCoinsPerMin=share,SpecimenCoinsPerSecond=if share~=nil then share/60 else nil,BaseAppeal=item and item.AttractionPoints or nil}
+end
+function V.incomeShareText(inc,item)
+ if inc.Displayed and inc.EstimatedCoinsPerMin~=nil then return 'Est. base income: '..exact(inc.EstimatedCoinsPerMin)..' Coins/min'..(if item.Count>1 then ' · school total' else '') end
+ if inc.Displayed then return 'Income: shared aquarium pool'..(if item.Count>1 then ' · one school entry' else '') end
+ if item.Location=='Exhibited' then return 'Display status updating' end
+ return 'Income: 0 Coins/s'..(if item.Count>1 then ' · one school entry' else '')
 end
 function V.poolRateText(perMinute)
  if not int(perMinute,0,1e12) then return 'Aquarium income updating' end
@@ -436,6 +442,15 @@ local function galleryTile(s,row,name,item,layout,col,actionName,callback,caught
  local extra=T.textExtra()
  label(tile,'Name',title,if layout.CellWidth<126 then 14 else 16,0,layout.ArtHeight+6,1,21+extra,{Bold=true,Color=P.HudText,Offset=5,Width=-10,X=Enum.TextXAlignment.Center})
  local meta=if known then item.Rarity..' · '..status else status
+ if known and not caught and item.Location=='Exhibited' then
+  local inc=V.income(s.Model.Private,item)
+  if inc.Displayed and inc.EstimatedCoinsPerMin~=nil then
+   -- Preserve the approved rarity/location label and actual picture grid.
+   -- Only a real displayed entry earns this small estimated base badge.
+   local badge=T.make('Frame',frame,{Name='IncomeEstimateBadge',Position=UDim2.new(1,-77,1,-25),Size=UDim2.fromOffset(72,20),BackgroundColor3=rgb(8,28,44),BorderSizePixel=0,ZIndex=frame.ZIndex+7});T.round(badge,6);T.edge(badge,P.Mint,1.5,.05)
+   local txt=T.label(badge,'~'..U.coins(inc.EstimatedCoinsPerMin)..'/min',11,{Name='IncomeEstimate',Bold=true,X=Enum.TextXAlignment.Center,Color=P.Mint});txt.Size=UDim2.fromScale(1,1)
+  end
+ end
  label(tile,'Status',meta,if layout.CellWidth<126 then 11 else 12,0,layout.ArtHeight+27+extra,1,17+extra,{Color=tone,Offset=4,Width=-8,X=Enum.TextXAlignment.Center})
  if callback then
   -- Transparent full-tile activation; pictures, labels and decorative strokes
@@ -498,14 +513,18 @@ local function sizeText(e)return if e.Count>1 then 'Best '..e.BestSize else e.Si
 local function sizeBreakdown(e)
  local h=e.Histogram;return if e.Count>1 and h then string.format('%d small · %d standard · %d large',h[1],h[2],h[3]) else e.SizeClass..' specimen'
 end
-local function priceText(e)return if e.Sellable and e.SaleCoins then 'Sale: '..exact(e.SaleCoins)..' Coins' elseif e.Apex then 'Not for sale' else 'Not for sale' end
+local function priceText(e)
+ if not e.Sellable or e.SaleCoins==nil then return 'Not for sale'end
+ if e.SalePreviewCoins~=nil then return 'Sale: '..exact(e.SalePreviewCoins)..' Coins'..(if e.SalePreviewCoins>e.SaleCoins then ' (2×)'else '')end
+ return (if e.SaleBaseOnly then 'Base sale: 'else 'Sale: ')..exact(e.SaleCoins)..' Coins'
+end
 local function summaryCard(s,parent,item,actions)
  local extra=T.textExtra();local o=card(parent,item.Id,if actions then 154+extra*3 else 93+extra*2,s.Model.SelectedSpecimen==item.Id,hue(item.Rarity))
  local f=shell(o,'SpecimenGlyph',10,10,56,56,item.Quality,false,item.Rarity);glyph(f,false,item.Rarity,item.Quality,item.SpeciesId)
  label(o,'Name',titleName(item)..(item.Favourite and ' ★' or ''),18,0,3,1,29+extra,{Bold=true,Color=P.HudText,Offset=78,Width=-90})
  label(o,'Identity',item.Rarity..' · '..item.WaterType..' · '..sizeText(item),13,0,29+extra,1,28+extra,{Bold=true,Color=hue(item.Rarity),Offset=78,Width=-90,Wrap=true})
  local inc=V.income(s.Model.Private,item)
- local status=if inc.Displayed then 'Display · shared income' elseif item.Location=='Exhibited' then 'Display updating' else locName(item)..' · no income'
+ local status=if inc.Displayed and inc.EstimatedCoinsPerMin~=nil then 'Est. base: '..exact(inc.EstimatedCoinsPerMin)..' Coins/min' elseif inc.Displayed then 'Display · shared income' elseif item.Location=='Exhibited' then 'Display updating' else locName(item)..' · no income'
  label(o,'Status',status..'\n'..V.formatKg(item.MassKg)..' · '..item.Quality,13,0,54+extra*2,1,34,{Color=P.HudMuted,Offset=78,Width=-90,Wrap=true})
  if actions then
   if item.Sellable and item.SaleCoins then pictogram(o,'Coin',78,84+extra*2,20,20,P.Gold)end
@@ -572,7 +591,7 @@ local function inspect(s,body,e)
   right('Water',e.WaterType..' · '..locName(e),15,115+extra*4,22,true,P.HudText)
   right('Value',priceText(e)..(if e.AttractionPoints~=nil then ' · Base appeal: '..exact(e.AttractionPoints)else ''),14,137+extra*4,33+extra,true,P.Gold)
   local inc=V.income(s.Model.Private,e)
-  right('IncomeStatus',if inc.Displayed then 'Income: shared aquarium pool'..(if e.Count>1 then ' · one school entry'else '') elseif e.Location=='Exhibited' then 'Display status updating' else 'Income: 0 Coins/s'..(if e.Count>1 then ' · one school entry'else ''),14,171+extra*5,33+extra,true,if inc.Displayed then P.Mint else P.HudMuted)
+  right('IncomeStatus',V.incomeShareText(inc,e),14,171+extra*5,33+extra,true,if inc.Displayed then P.Mint else P.HudMuted)
   right('Date','Captured: '..V.date(e.CapturedAt),13,205+extra*6,23,false,P.HudMuted)
   button(d,'CloseSpecimen','BACK TO COLLECTION',true,closeGallery(s,'AnimalGalleryScroll',function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end),'dark',nil,230+extra*6,nil,44)
  else
@@ -590,7 +609,7 @@ local function inspect(s,body,e)
   label(d,'Appeal','Base appeal: '..exact(e.AttractionPoints),13,if compact then 0 else .54,180+extra*3+valuePad,if compact then 1 else .46,29+extra,{Bold=true,Color=P.Gold,Offset=if compact then 38 else 27,Width=if compact then -50 else -36,Wrap=true})
  end
  local inc=V.income(s.Model.Private,e)
- simple(d,'IncomeStatus',if inc.Displayed then 'Income: shared aquarium pool'..(if e.Count>1 then ' · one school entry'else '') elseif e.Location=='Exhibited' then 'Display status updating' else 'Income: 0 Coins/s'..(if e.Count>1 then ' · one school entry'else ''),14,213+extra*4+valuePad,36+extra,true,if inc.Displayed then P.Mint else P.HudMuted,true)
+ simple(d,'IncomeStatus',V.incomeShareText(inc,e),14,213+extra*4+valuePad,36+extra,true,if inc.Displayed then P.Mint else P.HudMuted,true)
  simple(d,'Date','Captured: '..V.date(e.CapturedAt),13,252+extra*5+valuePad,26,false,P.HudMuted,true)
  button(d,'CloseSpecimen','BACK TO COLLECTION',true,closeGallery(s,'AnimalGalleryScroll',function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end),'dark',nil,282+extra*5+valuePad,nil,44)
  end

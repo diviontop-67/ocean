@@ -8,6 +8,58 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 BASE = '809d2b7d06f25eeac3fa764c3cd1ed408aa94b7a'
 REFINEMENT_BASE = '17fd268c8f5875a83cefbb0bf0027ce6f891c40f'
+RETENTION_BASE = '2d9f2b63c8d88c6d502c4b6ece66321b9444c6c9'
+HISTORICAL_REFINEMENT_SHA = '1212e75d08544ca28d4db7c96c1f129d065d588172880ce06eca4a69c0afaaf1'
+RETENTION_OLD_ASSET_TREE = {'Files':440,'Bytes':287907416,'SHA256':'36154073f0b45d5d81e7dbd219e004ad57969bf3fe1b096dbebc000f8b170ab0'}
+RETENTION_OLD_SOURCE_TREE = {'Files':97,'Bytes':2390408,'SHA256':'43e5b8cdc542d75848d7f50fa715738bb19fb0b648a5737d47fd1c256b587653'}
+EXPECTED_RETENTION_PATHS = {
+    'docs/overhaul/MONETIZATION_PASS_CONTRACT.md',
+    'docs/overhaul/RETENTION_ECONOMY.md',
+    'docs/overhaul/RETENTION_MEASUREMENT.md',
+    'docs/overhaul/RETENTION_RUNTIME_QA.md',
+    'src/aquarium/AquariumCatalog.luau',
+    'src/aquarium/AquariumProfile.luau',
+    'src/aquarium/AquariumRules.luau',
+    'src/aquarium/AquariumService.luau',
+    'src/aquarium/GameplayMetrics.luau',
+    'src/aquarium/MonetizationCatalog.luau',
+    'src/aquarium/PassEntitlementService.luau',
+    'src/aquarium/ProfileStore.luau',
+    'src/aquarium/ResearchProgressionService.luau',
+    'src/aquarium/RetentionQuestRules.luau',
+    'src/overhaul_ui/OverhaulUICollectionViews.luau',
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUILayout.luau',
+    'src/overhaul_ui/OverhaulUIModel.luau',
+    'src/overhaul_ui/OverhaulUIViews.luau',
+    'src/subcapture/SubCaptureService.luau',
+    'src/submarine/SubmarineBootstrap.server.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'tests/test_aquarium_v12_retention_economy.luau',
+    'tests/test_submarine_v12_bootstrap_integration.luau',
+    'tests/test_v12_audio_selection.py',
+    'tests/test_v12_capture_aquarium_integration.luau',
+    'tests/test_v12_client_ui_entry.luau',
+    'tests/test_v12_collection_ui.luau',
+    'tests/test_v12_deployment.py',
+    'tests/test_v12_pass_entitlements.luau',
+    'tests/test_v12_retention_metrics.luau',
+    'tests/test_v12_retention_quest_proofs.luau',
+    'tests/test_v12_retention_ui.luau',
+    'tests/test_v12_ui_selection.py',
+    'tools/check_v12_deployment.py',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tools/v12_deployment_manifest.json',
+}  # FINAL_RETENTION_PATHS
+EXPECTED_PASS_ASSETS = {
+    'assets/ui/pass_icons/PassDoubleMoney.png',
+    'assets/ui/pass_icons/manifest.json',
+}
+EXPECTED_NEW_RETENTION_SOURCE = {
+    'src/aquarium/MonetizationCatalog.luau',
+    'src/aquarium/PassEntitlementService.luau',
+    'src/aquarium/RetentionQuestRules.luau',
+}
 HISTORICAL_UI_SHA = '7e6b10e40ed53f5355c3c21b52d5a659c6290d0dc8b7cfd868182c8cc68cb01e'
 EXPECTED_REFINEMENT_PATHS = {
     'docs/V12_NAVIGATION_CHART.md',
@@ -140,7 +192,59 @@ visual = load_exact('VISUAL_MERCHANT_SELECTION_MANIFEST.json', VISUAL_SHA)
 load_exact('AUDIO_SELECTION_MANIFEST.json', AUDIO_SHA)
 load_exact('AUDIO_VISUAL_SUCCESSOR_MANIFEST.json', AUDIO_VISUAL_SHA)
 ui = load_exact('UI_SELECTION_MANIFEST.json', HISTORICAL_UI_SHA)
-refinement = json.loads((ROOT / 'docs/overhaul/UI_REFINEMENT_SUCCESSOR_MANIFEST.json').read_text())
+refinement = load_exact('UI_REFINEMENT_SUCCESSOR_MANIFEST.json', HISTORICAL_REFINEMENT_SHA)
+retention = json.loads(read_path('docs/overhaul/RETENTION_SUCCESSOR_MANIFEST.json'))
+def exact_retention(doc, override=None):
+    assert set(doc)=={'BaseUIRefinementCommit','HistoricalUIRefinementManifestSHA256','HistoricalUISelectionManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files','AddedPassArt'}
+    assert doc['BaseUIRefinementCommit']==RETENTION_BASE
+    assert doc['HistoricalUIRefinementManifestSHA256']==HISTORICAL_REFINEMENT_SHA
+    assert doc['HistoricalUISelectionManifestSHA256']==HISTORICAL_UI_SHA
+    assert doc['BaseAssetTree']==RETENTION_OLD_ASSET_TREE and doc['BaseSourceTree']==RETENTION_OLD_SOURCE_TREE
+    assert doc['Scope']
+    changes={r['Path']:r for r in doc['Files']}
+    art={r['Path']:r for r in doc['AddedPassArt']}
+    assert set(changes)==EXPECTED_RETENTION_PATHS and len(changes)==len(doc['Files'])
+    assert set(art)==EXPECTED_PASS_ASSETS and len(art)==len(doc['AddedPassArt'])
+    assert not set(changes).intersection(art)
+    assert {p for p,r in changes.items() if p.startswith('src/') and r.get('BaseSHA256') is None}==EXPECTED_NEW_RETENTION_SOURCE
+    def read(path):
+        return override[path] if override and path in override else read_path(path)
+    for path,r in changes.items():
+        assert not path.startswith('assets/') and set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
+        assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None)
+        assert r['BaseSHA256']!=r['SHA256']
+        data=read(path);assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+    for path,r in art.items():
+        assert set(r)=={'Path','Bytes','SHA256','Reason'} and r['Reason']
+        data=read(path);assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+    return changes,art
+ret_changes,pass_art=exact_retention(retention)
+def current_row(path,old):
+    if path not in ret_changes:
+        return old
+    new=ret_changes[path]
+    assert new['BaseSHA256']==old['SHA256'] and new['BaseBytes']==old['Bytes'],path
+    return new
+def reconstructed_source_tree(paths):
+    h=hashlib.sha256();count=total=0
+    for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
+        path=p.relative_to(ROOT).as_posix()
+        if path in ret_changes:
+            row=ret_changes[path]
+            if row['BaseSHA256'] is None:
+                assert path in EXPECTED_NEW_RETENTION_SOURCE
+                continue
+            sha,n=row['BaseSHA256'],row['BaseBytes']
+        else:
+            data=read_path(path);sha,n=digest(data),len(data)
+        h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
+    return count,total,h.hexdigest()
+
+# The exact predecessor source tree is reconstructed with the reviewed old
+# hashes, not with a directory-wide exception. Any unmapped source is fatal.
+assert reconstructed_source_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(
+    RETENTION_OLD_SOURCE_TREE['Files'],RETENTION_OLD_SOURCE_TREE['Bytes'],RETENTION_OLD_SOURCE_TREE['SHA256'])
+
 assert ui['BaseVisualCommit'] == BASE
 assert ui['HistoricalVisualManifestSHA256'] == VISUAL_SHA
 assert ui['HistoricalAudioManifestSHA256'] == AUDIO_SHA
@@ -153,12 +257,14 @@ assert ui['ProtectedSourceTree'] == {'Files':82, 'Bytes':1836462, 'SHA256':PROTE
 # generic media/source exception is granted.
 assets = [p for p in (ROOT / 'assets').rglob('*') if p.is_file()
           and not ('__pycache__' in p.parts and p.suffix == '.pyc')]
-original_assets = [p for p in assets if p.relative_to(ROOT).as_posix() not in EXPECTED_REFINEMENT_ASSET_ADDITIONS]
+prior_assets = [p for p in assets if p.relative_to(ROOT).as_posix() not in EXPECTED_PASS_ASSETS]
+assert tree_digest(prior_assets)==(440,287907416,RETENTION_OLD_ASSET_TREE['SHA256'])
+original_assets = [p for p in prior_assets if p.relative_to(ROOT).as_posix() not in EXPECTED_REFINEMENT_ASSET_ADDITIONS]
 assert tree_digest(original_assets) == (432, 286769926, ASSET_SHA), 'Original raw asset tree changed'
-assert len(assets) == 432 + len(EXPECTED_REFINEMENT_ASSET_ADDITIONS), 'Unexpected asset addition/removal'
+assert len(assets) == 432 + len(EXPECTED_REFINEMENT_ASSET_ADDITIONS) + len(EXPECTED_PASS_ASSETS), 'Unexpected asset addition/removal'
 protected = [p for p in (ROOT / 'src').rglob('*.luau')
              if p.relative_to(ROOT).as_posix() not in SOURCE_CHANGES]
-assert tree_digest(protected) == (82, 1836462, PROTECTED_SOURCE_SHA), 'Unreviewed runtime/server authority change'
+assert reconstructed_source_tree(protected) == (82, 1836462, PROTECTED_SOURCE_SHA), 'Unreviewed runtime/server authority change'
 
 rows = {r['Path']:r for r in ui['Files']}
 assert len(rows) == len(ui['Files'])
@@ -178,7 +284,7 @@ def exact_refinement(doc, override=None):
     for path, r in changes.items():
         assert set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
         assert not path.startswith('assets/') and r['BaseSHA256']==rows[path]['SHA256'] and r['BaseBytes']==rows[path]['Bytes']
-        data=read(path);assert digest(data)==r['SHA256'] and len(data)==r['Bytes'] and r['SHA256']!=r['BaseSHA256'],path
+        expected=current_row(path,r);data=read(path);assert digest(data)==expected['SHA256'] and len(data)==expected['Bytes'] and r['SHA256']!=r['BaseSHA256'],path
     for path, r in art.items():
         assert set(r)=={'Path','Bytes','SHA256','Reason'} and r['Reason'] and path.startswith('assets/')
         data=read(path);assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
@@ -214,6 +320,22 @@ for species,info in card_info['Cards'].items():
         assert list(alpha.point(lambda v:255 if v>16 else 0).getbbox())==info['AlphaBounds'],path
         assert all(alpha.crop(box).getextrema()==(0,0) for box in ((0,0,512,1),(0,319,512,320),(0,0,1,320),(511,0,512,320))),path
         im.load()
+# The only new pass art is a single original source badge; no Roblox ID or
+# real item listing exists. The dormant mutation offer has no image or quote.
+pass_path='assets/ui/pass_icons/PassDoubleMoney.png'
+info=json.loads(read_path('assets/ui/pass_icons/manifest.json'))
+assert info['SchemaVersion']==1 and info['SourceOnly'] is True and info['NativePublished'] is False
+assert set(info['Artworks'])=={'PassDoubleMoney'}
+badge=info['Artworks']['PassDoubleMoney']
+assert badge['PassKey']=='DoubleMoney' and badge['File']=='PassDoubleMoney.png'
+assert badge['RobloxImageId'] is None and badge['RobloxPassId'] is None
+assert badge['Width']==badge['Height']==512 and badge['ColorMode']=='RGB'
+assert badge['Bytes']==pass_art[pass_path]['Bytes']==342063
+assert badge['SHA256']==pass_art[pass_path]['SHA256']=='990df3b6e48d2a6495d3d2d7ae364fde3122d77a88f9959c50db5ea5a46ca104'
+assert badge['AuthoringMethod'] and badge['Normalization'] and badge['RuntimeContract']
+with Image.open(ROOT/pass_path) as im:
+    assert im.format=='PNG' and im.mode=='RGB' and im.size==(512,512)
+    im.load()
 # Exercise precise refusal of unknown or tampered media / successor paths.
 def must_fail(fn):
     try:fn()
@@ -226,10 +348,17 @@ wrong=copy.deepcopy(refinement);wrong['Files'].append({'Path':'src/submarine/Sub
 must_fail(lambda:exact_refinement(wrong))
 wrong=copy.deepcopy(refinement);wrong['AddedCollectionArt'].append({'Path':next(p.relative_to(ROOT).as_posix() for p in original_assets if p.suffix=='.wav')})
 must_fail(lambda:exact_refinement(wrong))
+must_fail(lambda:exact_retention(retention,{pass_path:read_path(pass_path)+b'\n'}))
+test_changed=next(iter(ret_changes))
+must_fail(lambda:exact_retention(retention,{test_changed:read_path(test_changed)+b'\n'}))
+wrong=copy.deepcopy(retention);wrong['Files'].append({'Path':'src/overhaul_world/WorldAmbience.luau'})
+must_fail(lambda:exact_retention(wrong))
+wrong=copy.deepcopy(retention);wrong['AddedPassArt'].append({'Path':next(p.relative_to(ROOT).as_posix() for p in original_assets if p.suffix=='.wav')})
+must_fail(lambda:exact_retention(wrong))
 for path, row in rows.items():
     assert not path.startswith('assets/') and row['Reason'], path
     assert set(row) == {'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'}, path
-    current = refined.get(path, row)
+    current = current_row(path,refined.get(path, row))
     data = read_path(path)
     assert digest(data) == current['SHA256'] and len(data) == current['Bytes'], path
     assert row['BaseSHA256'] != row['SHA256']
@@ -242,6 +371,7 @@ for path, row in previous.items():
     if path in rows:
         assert rows[path]['BaseSHA256'] == row['SHA256'] and rows[path]['BaseBytes'] == row['Bytes'], path
     else:
-        data = read_path(path)
-        assert digest(data) == row['SHA256'] and len(data) == row['Bytes'], path
+        data = read_path(path);expected=current_row(path,row)
+        assert digest(data) == expected['SHA256'] and len(data) == expected['Bytes'], path
+print(f'PASS exact retention successor: {len(ret_changes)} approved code/test/doc paths, {len(pass_art)} add-only pass-art files; 440 immutable predecessor assets, 97 exact predecessor runtime sources')
 print(f'PASS full UI refinement: {len(refined)} exact checkpoint source/test deltas, {len(added_art)} add-only collection art files; 432 immutable predecessor assets, 82 protected runtime files; historical UI/visual/audio manifests byte-identical')

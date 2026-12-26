@@ -134,7 +134,7 @@ function L.mobileShowroomCore(width,height)
  return r
 end
 function L.modal(width,height,insets,kind,opts)
- local s=L.safe(width,height,insets);opts=opts or {};local capW=({Hangar=1180,FrameEngineer=1180,Utility=1180,Gear=1180,Map=920,Visit=680,Inventory=680,Expansion=440,Purchase=440,More=420,Status=650,Settings=680,Plots=710,Merchants=580,Animals=1000,Build=760,Manage=690,Supplies=690,Quests=760,Index=1000})[kind] or 1000;local capH=({Hangar=710,FrameEngineer=710,Utility=710,Gear=710,Expansion=405,Purchase=306,More=416,Status=568,Settings=586,Visit=math.clamp(160+(opts.Exhibits or 2)*104,270,590)})[kind] or 648;if opts.CompactTutorial and kind=="Animals" then capW=460;capH=332 end;local w=math.min(capW,s.W-16);local h=math.min(capH,s.H-16)
+ local s=L.safe(width,height,insets);opts=opts or {};local capW=({Hangar=1180,FrameEngineer=1180,Utility=1180,Gear=1180,Map=920,Visit=680,Inventory=680,Expansion=440,Purchase=440,More=420,Status=650,Settings=680,Plots=710,Merchants=580,Animals=1000,Build=760,Manage=690,Supplies=690,Quests=880,Index=1000,Passes=560,MoneyChoice=460})[kind] or 1000;local capH=({Hangar=710,FrameEngineer=710,Utility=710,Gear=710,Expansion=405,Purchase=306,More=416,Status=568,Settings=586,Passes=340,MoneyChoice=260,Visit=math.clamp(160+(opts.Exhibits or 2)*104,270,590)})[kind] or 648;if opts.CompactTutorial and kind=="Animals" then capW=460;capH=332 end;local w=math.min(capW,s.W-16);local h=math.min(capH,s.H-16)
  if kind=='Map' then
   -- The map is the entire body. Fit a near-square chart to the actual
   -- public world aspect (provided by controller), with one slim status line.

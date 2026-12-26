@@ -1,6 +1,7 @@
 --!nonstrict
 -- Only server-owned vehicle/sonar/event proof reaches durable research awards.
 local P=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('AquariumProfile')) else require('./AquariumProfile')
+local Q=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('RetentionQuestRules')) else require('./RetentionQuestRules')
 local V=Vector3 or require('@lune/roblox').Vector3
 local R={};R.__index=R
 local radius,dwell,scanWindow=18,3,12
@@ -67,6 +68,29 @@ function R:_drain(uid)
   else q.RetryAt=self.O.Now()+2 end
  end)
 end
+-- A field journal is completed by one existing accepted sonar action
+-- inside the pinned accessible habitat, with at least one actual included
+-- ordinary fish from that habitat. No client position or target ID is proof.
+function R:_habitatScan(uid,s,p,proof)
+ local daily=quest(p,'Daily','FieldJournal')
+ if not daily or daily.Claimed==true or not P.Int(daily.Goal,1,100) or not P.Int(daily.Progress,0,daily.Goal) or daily.Progress>=daily.Goal or not Q.ValidFocusZone(daily.ZoneId)then return false end
+ local day=P.Day(self.O.Now())
+ if daily.PeriodKey~=day or not P.Int(proof.Count,1,16)or type(proof.ObservedZones)~='table' then return false end
+ local zones=0
+ for id,seen in pairs(proof.ObservedZones)do
+  zones+=1;if zones>4 or seen~=true or not Q.ValidFocusZone(id)then return false end
+ end
+ local position=vec(s.Position)
+ local world=self.O.World
+ if not position or type(world.ZoneAt)~='function'or world.CanOccupy(s.FrameId,position)~=true then return false end
+ local zone=world.ZoneAt(position)
+ if not zone or zone.Id~=daily.ZoneId or zone.WaterType~=s.WaterType or proof.ObservedZones[zone.Id]~=true then return false end
+ -- One immutable server receipt per owner UTC day / pinned habitat. A same-
+ -- day reconnect or another scan cannot advance it or bill twice. The rules
+ -- revalidate the day/quest when the transactional milestone commits.
+ local key='rf/'..day..'/'..zone.Id
+ return self:_queue(uid,key,'HabitatScan',{ZoneId=zone.Id,DayKey=day})
+end
 function R:OnSonar(uid,proof)
  if not self.Live or type(proof)~='table' or not P.Int(proof.Sequence,1,1e12) or type(proof.HasPebblefin)~='boolean' then return false,'InvalidProof' end
  local s,a=self:_actor(uid);if not s or not active(s) or not self.O.Vehicle:IsActive(uid,s.Generation) or proof.SessionId~=session(s) then return false,'StaleSonar' end
@@ -83,6 +107,7 @@ function R:OnSonar(uid,proof)
   local key=if s.ExpeditionId then 'rs/'..s.ExpeditionId..'/'..proof.Sequence else 'research/sonar/'..self.O.WorldId..'/'..s.Generation..'/'..proof.Sequence
   self:_queue(uid,key,'Sonar',if proof.HasPebblefin then 'PEBBLEFIN' else 'Scan')
  end
+ self:_habitatScan(uid,s,p,proof)
  return true
 end
 function R:OnEventCompleted(uid,proof)

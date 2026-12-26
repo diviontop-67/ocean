@@ -24,6 +24,8 @@ local CosmeticGear=mod(ServerScriptService,"SubmarineServer","SubmarineCosmeticG
 local AquariumCatalog=mod(ReplicatedStorage,"AquariumShared","AquariumCatalog")
 local MerchantCatalog=mod(ReplicatedStorage,"AquariumShared","MerchantCatalog")
 local MerchantAccessService=mod(ServerScriptService,"AquariumServer","MerchantAccessService")
+local Monetization=mod(ReplicatedStorage,"AquariumShared","MonetizationCatalog")
+local PassEntitlement=mod(ServerScriptService,"AquariumServer","PassEntitlementService")
 local Store=mod(ServerScriptService,"AquariumServer","ProfileStore")
 local Aquarium=mod(ServerScriptService,"AquariumServer","AquariumService")
 local Migration=mod(ServerScriptService,"AquariumServer","LegacyMigration")
@@ -87,7 +89,7 @@ Workspace:SetAttribute("TT_V12WorldSessionId",sid)
 Workspace:SetAttribute("TT_SubmarineRuntimeReady",false)
 local remotes=folder(namespace,"Remotes")
 local R={}
-for _,name in ipairs({"SubInput","SubRelease","SubAction","SubState","SubResult","SubCaptureRequest","SubCaptureState","SubCaptureResult","AquariumAction","AquariumOwnerState","AquariumOwnerResult","AquariumPlotsRequest","AquariumPlotsState","AquariumUnloadResult","ResearchState","WorldEventState","MerchantOpen","MerchantState"})do
+for _,name in ipairs({"SubInput","SubRelease","SubAction","SubState","SubResult","SubCaptureRequest","SubCaptureState","SubCaptureResult","AquariumAction","AquariumOwnerState","AquariumOwnerResult","AquariumPlotsRequest","AquariumPlotsState","AquariumUnloadResult","ResearchState","WorldEventState","MerchantOpen","MerchantState","PassState","PassPromptRequest","PassPromptResult"})do
 	local class=if name=="SubInput"then "UnreliableRemoteEvent"else "RemoteEvent"
 	local existing=remotes:FindFirstChild(name)
 	if existing and not existing:IsA(class)then fail("Incorrect remote type "..name);return end
@@ -155,6 +157,52 @@ local function verifyExpedition(uid,gen,expeditionId)
 end
 
 local aquarium
+-- Permanent paid benefits derive only from a live verified ownership check
+-- on an accepted current server admission. A shipped nil ID and explicit
+-- Studio QA never even acquire MarketplaceService. No ownership is saved.
+local validPassIds=Monetization.ValidateConfiguredIds(Monetization.ConfiguredIds)
+local moneyPassId=Monetization.GetConfiguredId("DoubleMoney",validPassIds)
+local passConfigured=not QA and moneyPassId~=nil
+local marketplace=if passConfigured then game:GetService("MarketplaceService")else nil
+local passAdmissions,passPublished,passEffective,passPromptSerial,passPromptBusy={},{},{},{},{}
+local function passAdmissionCurrent(uid,gen,worldId,p,plotId)
+	local a=aquarium and aquarium:GetAdmission(uid)
+	return worldId==sid and p~=nil and currentPlayer(uid)==p and a~=nil and a.Generation==gen and a.PlotId==plotId and store:HasActiveLease(uid)
+end
+local passService
+local function publishPass(uid,force,snapshot)
+	local record=passAdmissions[uid]
+	if not record or not passAdmissionCurrent(uid,record.Generation,sid,record.Player,record.PlotId)then return end
+	local dto=snapshot or passService:Snapshot(uid,record.Generation)
+	if type(dto)~="table"or dto.OwnerUserId~=uid or dto.Generation~=record.Generation or dto.PlotId~=record.PlotId or dto.WorldSessionId~=sid then return end
+	local key=tostring(dto.PlotId)..":"..tostring(dto.Generation)..":"..tostring(dto.Revision)
+	if force or passPublished[uid]~=key then passPublished[uid]=key;send(R.PassState,uid,dto)end
+	-- A changed settled ownership state affects advisory base/2× previews.
+	-- Publish the same durable revision with refreshed *private* presentation
+	-- only once on actual status change, not on each transient Checking tick.
+	local offer=dto.Offers and dto.Offers.DoubleMoney
+	if offer and offer.Checking~=true and offer.Status~="Disabled"and offer.Status~="Unverified"and passEffective[uid]~=offer.Status then
+		passEffective[uid]=offer.Status;local owner=aquarium:GetOwnerState(uid)
+		if owner and owner.Generation==record.Generation and owner.PlotId==record.PlotId then send(R.AquariumOwnerState,uid,owner)end
+	end
+end
+passService=PassEntitlement.new({MarketplaceService=marketplace,Clock=now,GetCurrentPlayer=currentPlayer,IsAdmissionCurrent=passAdmissionCurrent,
+	ConfiguredIds=Monetization.ConfiguredIds,GamePassInfoType=Enum.InfoType.GamePass,PlatformDisabled=QA,
+	OnChanged=function(uid,gen,worldId,dto)if worldId==sid then local a=passAdmissions[uid];if a and a.Generation==gen then publishPass(uid,false,dto)end end end})
+local function removePass(uid,gen)
+	local record=passAdmissions[uid]
+	if not record or record.Generation~=gen then return end
+	passAdmissions[uid]=nil;passPublished[uid]=nil;passEffective[uid]=nil;passPromptSerial[uid]=nil;passPromptBusy[uid]=nil
+	passService:Remove(uid,record.Generation,sid,record.PlotId)
+end
+local purchaseFinishedConnection
+if marketplace then
+	-- This notification can also mean a free trial. It only triggers a
+	-- server-side ownership recheck; it is never a currency or item grant.
+	purchaseFinishedConnection=marketplace.PromptGamePassPurchaseFinished:Connect(function(p,id,purchased)
+		task.spawn(function()passService:OnPurchaseFinished(p,id,purchased)end)
+	end)
+end
 local function merchantContext(uid,admission)
 	local ctx={Generation=admission and admission.Generation,PlotId=admission and admission.PlotId,OwnerUserId=uid,Docked=false,Living=false}
 	local pos=actorPosition(uid)
@@ -209,6 +257,12 @@ local function authorize(uid,action,payload,admission)
 	return Context.Authorize(ctx,action,payload,aquarium:GetOwnerState(uid))
 end
 aquarium=Aquarium.new({Store=store,Clock=os.time,Capacity=6,AuthorizeOwner=authorize,IsDocked=isDocked,CanCapture=canCapture,
+	GetMoneyEntitlement=function(uid,admission)return passService:GetMoneyEntitlement(uid,admission)end,
+	GetMoneyStatus=function(uid,admission)
+		local dto=admission and passService:Snapshot(uid,admission.Generation)
+		if dto and dto.PlotId==admission.PlotId and dto.WorldSessionId==sid then return dto.Offers.DoubleMoney end
+		return {Status=if passConfigured then "Unavailable"else "Disabled"}
+	end,
 	VerifyGearUse=function(uid,gen,itemId,amount,proof)return capture and capture:VerifyAcceptedGearUse(uid,gen,itemId,amount,proof)or false end,
 	VerifyExpedition=verifyExpedition,
 	VerifyCrash=function(uid,gen,expeditionId,receiptId)
@@ -277,9 +331,10 @@ local function profileChanged(uid)
 		local player=getPlayer(uid);if player then player:SetAttribute("TT_V12CosmeticError","ImportedCosmeticUnavailable")end
 		warn("[SubmarineV12] Cosmetic refresh failed: "..tostring(err))
 	end
-	send(R.AquariumOwnerState,uid,p);updatePlot(p.PlotId);publishPlots()
+	send(R.AquariumOwnerState,uid,p);publishPass(uid,false);updatePlot(p.PlotId);publishPlots()
 end
 local function releaseAdmission(uid,a)
+	if a then removePass(uid,a.Generation)end
 	task.spawn(function()
 		if a then aquarium:Release(uid,a.Generation);updatePlot(a.PlotId);publishPlots()else aquarium:CancelAdmission(uid)end
 		for _=1,8 do if aquarium:RetryRelease(uid)then break end;task.wait(2)end
@@ -452,7 +507,7 @@ vehicle=Service.new({Now=now,WorldSessionId=sid,DockPose=bound("DockPose"),Regio
 	end,
 	PublishResult=function(uid,result)send(R.SubResult,uid,result)end,
 	OnRemoved=function(uid,gen,_,reason)
-        merchantAccess:Remove(uid);merchantPublished[uid]=nil
+        removePass(uid,gen);merchantAccess:Remove(uid);merchantPublished[uid]=nil
         if reason~="AdmissionLost"then return end
         local a=aquarium:GetAdmission(uid);local p=getPlayer(uid)
         if p then p:SetAttribute("TT_SubmarinePhase",nil);p:SetAttribute("TT_V12AdmissionError","ProfileUnavailable")end
@@ -509,9 +564,11 @@ environment=Environment.new({World=WorldConfig,WorldId=sid,Now=now,Seed=math.max
 	OnCompleted=function(uid,proof)local ok,reason=research:OnEventCompleted(uid,proof);if ok then metrics:EventOutcome(uid,proof)end;return ok,reason end,
 	OnDamage=function(uid,gen,amount,reason)vehicle:ApplyDamage(uid,gen,amount,reason)end})
 capture=Capture.new({Now=now,Spawn=task.spawn,ClearPath=clearPath,Vehicle=vehicle,Encounter=encounter,Aquarium=aquarium,
-	OnSecured=function(uid,receipt)
+	OnSecured=function(uid,_publicResult,durableReceipt)
 		local owner=aquarium:GetOwnerState(uid)
-		metrics:Secured(uid,receipt,owner);profileChanged(uid)
+		-- Only the exact confirmed durable receipt proves expedition and Pod
+		-- provenance; the public capture toast is intentionally not evidence.
+		metrics:Secured(uid,durableReceipt,owner);profileChanged(uid)
 		local state=vehicle:GetState(uid)
 		-- A previously accepted durable capture may finish after a safe
 		-- crash return's empty unload. Queue the same newly sealed pod
@@ -550,6 +607,49 @@ R.MerchantOpen.OnServerEvent:Connect(function(p,payload)
 	local ctx=merchantContext(uid,admission)
 	local ok,reason=merchantAccess:Open(uid,admission.Generation,payload.MerchantId,ctx)
 	sendMerchant(uid,admission,ctx,ok==true,reason)
+end)
+-- A short one-use authorization response follows only an explicit user
+-- request. The server does not prompt or charge Robux; the current local
+-- client must still hold the same deliberate click and current local quote.
+local function promptHarbor(uid,p,record)
+	if not record or not passAdmissionCurrent(uid,record.Generation,sid,p,record.PlotId)then return false end
+	local a=aquarium:GetAdmission(uid);local state=vehicle:GetState(uid)
+	if not state or state.CrashRecoveryId then return false end
+	local ctx=merchantContext(uid,a)
+	return ctx.Docked==true and ctx.Living==true and ctx.NearHarbor==true
+end
+local function promptResult(uid,record,key,serial,ok,passId,reason)
+	if not record or passAdmissions[uid]~=record or not passAdmissionCurrent(uid,record.Generation,sid,record.Player,record.PlotId)then return end
+	local revision=nil
+	if ok then
+		local dto=passService:Snapshot(uid,record.Generation);local offer=dto and dto.Offers and dto.Offers[key]
+		if not dto or dto.PlotId~=record.PlotId or dto.WorldSessionId~=sid or type(dto.Revision)~="number"or not offer or offer.PassId~=passId or offer.CanPrompt~=true or offer.Checking==true or offer.TrialActive==true or offer.Status~="NotOwned"then ok=false;reason="StaleOffer"
+		else revision=dto.Revision end
+	end
+	send(R.PassPromptResult,uid,{WorldSessionId=sid,OwnerUserId=uid,PlotId=record.PlotId,Generation=record.Generation,Key=key,Serial=serial,
+		Accepted=ok==true,PassId=if ok then passId else nil,PassRevision=if ok then revision else nil,Reason=if type(reason)=="string"and #reason<=80 then reason else "Unavailable",ExpiresAt=if ok then now()+6 else nil})
+end
+R.PassPromptRequest.OnServerEvent:Connect(function(p,req)
+	local uid=authenticated(p);if not uid or type(req)~="table"then return end
+	local fields=0;for k in pairs(req)do fields+=1;if fields>4 or (k~="Generation"and k~="PlotId"and k~="Key"and k~="Serial")then return end end
+	if fields~=4 or req.Key~="DoubleMoney"or type(req.Serial)~="number"or req.Serial<1 or req.Serial>2147483647 or req.Serial%1~=0 then return end
+	local record=passAdmissions[uid]
+	if not record or record.Player~=p or record.Generation~=req.Generation or record.PlotId~=req.PlotId or not passAdmissionCurrent(uid,record.Generation,sid,p,record.PlotId)then return end
+	if req.Serial<=(passPromptSerial[uid]or 0)then return end
+	if not budget(uid,"PassPrompt",.5,2)then if budget(uid,"PassReject",.5,1)then promptResult(uid,record,req.Key,req.Serial,false,nil,"RateLimited")end;return end
+	passPromptSerial[uid]=req.Serial
+	if passPromptBusy[uid]then promptResult(uid,record,req.Key,req.Serial,false,nil,"Checking");return end
+	if not promptHarbor(uid,p,record)then promptResult(uid,record,req.Key,req.Serial,false,nil,"HarborRequired");return end
+	local token={Serial=req.Serial,Record=record};passPromptBusy[uid]=token
+	local called,ok,passId,reason=pcall(passService.AuthorizePrompt,passService,uid,record.Generation,sid,req.Key,p)
+	if passPromptBusy[uid]~=token then return end
+	passPromptBusy[uid]=nil
+	if passPromptSerial[uid]~=req.Serial or passAdmissions[uid]~=record then return end
+	if not promptHarbor(uid,p,record)then promptResult(uid,record,req.Key,req.Serial,false,nil,"HarborRequired");return end
+	if not called or ok~=true or not passConfigured or passId~=moneyPassId or not Monetization.ValidPassId(passId)then
+		promptResult(uid,record,req.Key,req.Serial,false,nil,if called then reason else "Unavailable");return
+	end
+	promptResult(uid,record,req.Key,req.Serial,true,passId,"Ok")
 end)
 R.SubInput.OnServerEvent:Connect(function(p,payload)local uid=authenticated(p);if uid then vehicle:HandleInput(uid,payload)end end)
 R.SubRelease.OnServerEvent:Connect(function(p,gen,epoch)local uid=authenticated(p);if uid then vehicle:HandleRelease(uid,gen,epoch)end end)
@@ -601,7 +701,7 @@ R.AquariumAction.OnServerEvent:Connect(function(p,command)
 end)
 R.AquariumPlotsRequest.OnServerEvent:Connect(function(p)
 	local uid=authenticated(p);if uid and budget(uid,"Read",1,3)then
-		send(R.AquariumPlotsState,uid,aquarium:GetPublicPlotList());local state=aquarium:GetOwnerState(uid);if state then send(R.AquariumOwnerState,uid,state)end
+		send(R.AquariumPlotsState,uid,aquarium:GetPublicPlotList());local state=aquarium:GetOwnerState(uid);if state then send(R.AquariumOwnerState,uid,state)end;publishPass(uid,true)
 	end
 end)
 local function placeAvatar(p,uid,plot)
@@ -661,7 +761,10 @@ local function admit(p)
                 if crash and crash.Settled then crashRecords[uid]=nil end
 				metrics:Admit(uid,owner,a);local state=vehicle:GetState(uid);if state then metrics:Phase(uid,state.Generation,state.Phase)end
 				p:SetAttribute("TT_V12AdmissionError",nil);p:SetAttribute("TT_V12PlotId",a.PlotId)
-				profileChanged(uid);placeAvatar(p,uid,a.PlotId)
+				passAdmissions[uid]={Player=p,Generation=a.Generation,PlotId=a.PlotId};passPublished[uid]=nil;passEffective[uid]=nil;passPromptSerial[uid]=nil;passPromptBusy[uid]=nil
+				passService:Admit(p,uid,a.Generation,sid,a.PlotId)
+				profileChanged(uid);publishPass(uid,true);placeAvatar(p,uid,a.PlotId)
+				if passConfigured then task.spawn(function()passService:CheckOwned(uid,a.Generation,"DoubleMoney")end)end
 				if owner and not owner.CrashRecovery and (owner.PodCount+owner.LargePodCount)>0 then local s=vehicle:GetState(uid);vehicle:RecoverDockPods(uid,s.Generation)end
 				if not p:GetAttribute("TT_V12CharacterHook")then
 					p:SetAttribute("TT_V12CharacterHook",true)
@@ -678,6 +781,7 @@ end
 Players.PlayerRemoving:Connect(function(p)
 	local uid=uidOf(p);if people[uid]~=p then return end
 	local s=vehicle:GetState(uid);local a=aquarium:GetAdmission(uid)
+	if a then removePass(uid,a.Generation)elseif passAdmissions[uid]then removePass(uid,passAdmissions[uid].Generation)end
 	metrics:Remove(uid,aquarium:GetOwnerState(uid))
 	merchantAccess:Remove(uid);merchantPublished[uid]=nil
 	-- Explicit owner departure: scoped model/avatar cleanup before profile release.
@@ -757,6 +861,8 @@ game:BindToClose(function()
         if not pendingCrash then break end
         capture:Step({});task.wait(.1)
 	end
+	if purchaseFinishedConnection then purchaseFinishedConnection:Disconnect()end
+	for uid,record in pairs(passAdmissions)do removePass(uid,record.Generation)end;passService:Destroy()
 	research:Destroy();environment:Destroy();metrics:Destroy();if visitorTemplates then VisitorFactory.StopMerchants(world);VisitorFactory.Stop(visitorTemplates)end;vehicle:Destroy()
 	local pending=0
 	for uid in pairs(people)do

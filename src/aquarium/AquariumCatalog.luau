@@ -223,6 +223,19 @@ C.Achievements = {
  { Id='OpenBrineGallery',Name='Open Brine Gallery',Counter='OpenBrine',Goal=1,Coins=50 },
  { Id='FeatureRare',Name='Feature a rare specimen',Counter='FeaturedRare',Goal=1,XP=50 },
 }
+-- Versioned recurring schedules. Legacy active periods keep their original
+-- tasks and reward amounts; new periods use the updated eligible schedule.
+local Retention = if script and script.Parent then require(script.Parent:WaitForChild('RetentionQuestRules')) else require('./RetentionQuestRules')
+C.QuestVersion=2
+function C.QuestTemplates(kind, key, version, focusZone)
+ if kind=='Achievements' then return C.Achievements end
+ return Retention.Templates(kind,key,version,focusZone,C)
+end
+function C.QuestDefinition(kind,id) return Retention.Definition(kind,id,C) end
+function C.QuestProgress(q,counters) return Retention.Progress(q,counters) end
+function C.QuestProgressDetail(q,counters) return Retention.ProgressDetail(q,counters) end
+function C.QuestFocusZone(profile,key) return Retention.FocusZone(profile,key) end
+function C.ValidQuestFocusZone(zone) return Retention.ValidFocusZone(zone) end
 function C.GetLevel(xp: number): number
 	local level=1
 	for i, threshold in ipairs(C.AquariumXP) do if xp>=threshold then level=i end end

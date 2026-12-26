@@ -217,6 +217,17 @@ function S:ResolvePending(uid)
  if ok and rejection=='LeaseLost' then e.Ready=false end
  return false,rejection or 'SavePending'
 end
+-- Resolve only the exact ambiguous owner request before doing a fresh
+-- external benefit lookup. If it already committed, its durable receipt
+-- must be returned even during an entitlement outage or after walking away.
+function S:ResolveMatchingPending(uid,key,fingerprint)
+ local e=self.Entries[uid];if not e or not e.Data then return false,'ProfileUnavailable'end
+ if e.Busy then return false,'ProfileBusy'end
+ if not e.PendingKey then return true end
+ if e.PendingKey~=key then return false,'SavePending'end
+ if e.PendingFingerprint~=fingerprint then return false,'SavePending'end
+ return self:ResolvePending(uid)
+end
 function S:Checkpoint(uid)
 	local e=self.Entries[uid];if not e or not e.Data then return false,'ProfileUnavailable'end
 	if e.Busy then return false,'ProfileBusy'end

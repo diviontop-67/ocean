@@ -275,7 +275,9 @@ function Service:_trySave(p)
 			self:_setResult(p.Uid,s,{Outcome="Secured",SpecimenId=receipt.SpecimenId,ReceiptId=receipt.ReceiptId or p.ReceiptId,
 				SpeciesId=p.SpeciesId,SizeClass=p.SizeClass,Quality=p.Quality,Count=p.Count or 1,SchoolSizes=p.SchoolSizes,MassGrams=receipt.MassGrams,MassKg=receipt.MassKg,FirstDiscovery=receipt.FirstDiscovery==true},nil,now)
 			if s.AttemptId and not s.AttemptOutcome then s.AttemptOutcome="Success";self:_outcome(p.Uid,s,"Success") end
-			if self.O.OnSecured then pcall(self.O.OnSecured,p.Uid,s.Result) end
+			-- Server observers receive exact durable provenance separately; the
+			-- public result is unchanged and never carries this private receipt.
+			if self.O.OnSecured then pcall(self.O.OnSecured,p.Uid,s.Result,receipt) end
 		else
 			local why=callOk and reasonOf(receipt) or "SavePending"
 			if why=="ExpeditionFinalized" or (p.Uncertain and why=="CrashRecoveryRequired") then
@@ -395,16 +397,19 @@ function Service:Handle(uid,payload)
 		-- Render a nearby meaningful clue before the fish list, so the
 		-- mobile marker cap does not obscure it. All actual fish still scan.
 		self:_sonarSpecials(uid,a,s,range,distanceBin,angleBin,now)
-		local count=0
+		local count=0;local observedZones={}
 		for _,e in ipairs(self.O.Encounter:Search(uid,a.Pose.Position,a.WaterType,range,16,false)) do
 			count+=1
 			if e.SpeciesId=="PEBBLEFIN" then hasPebblefin=true end
 			local definition=Catalog.Get(e.SpeciesId)
+			-- Server-only proof: exact included ordinary entity habitat, never
+			-- client aim, map marker, or a hidden position. Not in the DTO.
+			if not definition.Boss and Catalog.InZone(e.SpeciesId,e.ZoneId,a.WaterType) then observedZones[e.ZoneId]=true end
 			local threat=definition.Boss and "Giant" or definition.Behavior=="Escape" and "Elusive" or definition.Passive and "Calm" or "Defensive"
 			local size=definition.Boss and "Giant signal" or e.SizeClass=="Large" and "Large signal" or e.SizeClass=="Small" and "Small signal" or "Medium signal"
 			table.insert(s.Sonar,sonarSignal(a.Pose.Position,e.Position,distanceBin,angleBin,now,"Creature",definition.Rarity,threat,size))
 		end
-		if self.O.OnSonar then pcall(self.O.OnSonar,uid,{SessionId=s.SessionId,Sequence=s.Sequence,HasPebblefin=hasPebblefin,Count=count}) end
+		if self.O.OnSonar then pcall(self.O.OnSonar,uid,{SessionId=s.SessionId,Sequence=s.Sequence,HasPebblefin=hasPebblefin,Count=count,ObservedZones=observedZones}) end
 		return true
 	elseif action=="Cancel" then
 		if s.Phase=="IDLE" then return true end

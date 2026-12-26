@@ -7,7 +7,7 @@ local C={};C.__index=C
 local function inputMode()local ok,pref=pcall(function()return UIS.PreferredInput end);if ok and pref then local name=tostring(pref);if name:find('Touch') then return 'Touch' elseif name:find('Gamepad') then return 'Gamepad' elseif name:find('Keyboard') then return 'Keyboard' end end;local input=UIS:GetLastInputType();if input==Enum.UserInputType.Touch then return 'Touch' elseif tostring(input):find('Gamepad') then return 'Gamepad' elseif UIS.TouchEnabled and not UIS.KeyboardEnabled and not UIS.GamepadEnabled then return 'Touch' end;return 'Keyboard'end
 local function finite(v)return type(v)=='number' and v==v and math.abs(v)<=1e12 end
 local function pretty(s)return type(s)=='string' and (s:gsub('(%l)(%u)','%1 %2'):gsub('_',' ')) or '—'end
-local reasons={MerchantUnavailable="Merchant is not ready yet",RateLimited="Please try again",CrashSettlementPending="Waiting for the cargo record",CrashRecoveryRequired="Resolve your cargo first",NoCrashRecovery="Waiting for the recovery record",StaleCrashRecovery="Refreshing your cargo decision",SequenceMismatch="Refreshing your collection",StaleSequence="Refreshing your collection",CaptureWindowExpired="The fish got away",CargoWeightFull="Cargo weight full · Return home",CargoOverLimit="Unload your cargo",CaptureCooldown="Choose another fish",FishFled="Choose another fish",WindowClosing="Time is nearly up",MissedVolume="Line up the capture volume",InterruptedByAttack="Move clear of the attack",ReadAttackOrExpose="Dodge, then capture during recovery",OutsideReach="Approach the target",Obstructed="Move around the obstacle",EnergyOverCapacity="That loadout exceeds Energy capacity",GearProficiencyRequired="Earn more gear mastery",GearAlreadyEquipped="Remove the item from its other slot first",DepthRatingExceeded="Depth rating reached",SavePending='Saving your progress…',ProfileBusy='Previous request still settling',OwnerInteractionRequired='Move to the correct station in your aquarium',DockRequired='Return to your dock',PodsFull='Pods full · Return home',ContainmentFull='Containment full',CertificationRequired='Different water certification required',NotInRange='Move nearer to the creature',TargetLocked='Select a visible creature',Guarded='Lower the creature’s guard first',NotStunned='Wait for the exposed window',Miss='Line up your capture and try again',UnloadFirst='Dock and unload your pods',InsufficientCoins='Not enough Coins',ConfirmRareSale='Confirm the specimen sale',PreviewOnly='This room opens in a later expansion',TankOccupied='That tank is occupied',TankLocked='Unlock this tank’s room',IncompatibleWater='This specimen needs different water',ProfileUnavailable='Collection currently unavailable',StalePlot='Your plot changed. Reopen the panel.'}
+local reasons={MoneyBenefitUnavailable='Coin bonus verification is unavailable',MerchantUnavailable="Merchant is not ready yet",RateLimited="Please try again",CrashSettlementPending="Waiting for the cargo record",CrashRecoveryRequired="Resolve your cargo first",NoCrashRecovery="Waiting for the recovery record",StaleCrashRecovery="Refreshing your cargo decision",SequenceMismatch="Refreshing your collection",StaleSequence="Refreshing your collection",CaptureWindowExpired="The fish got away",CargoWeightFull="Cargo weight full · Return home",CargoOverLimit="Unload your cargo",CaptureCooldown="Choose another fish",FishFled="Choose another fish",WindowClosing="Time is nearly up",MissedVolume="Line up the capture volume",InterruptedByAttack="Move clear of the attack",ReadAttackOrExpose="Dodge, then capture during recovery",OutsideReach="Approach the target",Obstructed="Move around the obstacle",EnergyOverCapacity="That loadout exceeds Energy capacity",GearProficiencyRequired="Earn more gear mastery",GearAlreadyEquipped="Remove the item from its other slot first",DepthRatingExceeded="Depth rating reached",SavePending='Saving your progress…',ProfileBusy='Previous request still settling',OwnerInteractionRequired='Move to the correct station in your aquarium',DockRequired='Return to your dock',PodsFull='Pods full · Return home',ContainmentFull='Containment full',CertificationRequired='Different water certification required',NotInRange='Move nearer to the creature',TargetLocked='Select a visible creature',Guarded='Lower the creature’s guard first',NotStunned='Wait for the exposed window',Miss='Line up your capture and try again',UnloadFirst='Dock and unload your pods',InsufficientCoins='Not enough Coins',ConfirmRareSale='Confirm the specimen sale',PreviewOnly='This room opens in a later expansion',TankOccupied='That tank is occupied',TankLocked='Unlock this tank’s room',IncompatibleWater='This specimen needs different water',ProfileUnavailable='Collection currently unavailable',StalePlot='Your plot changed. Reopen the panel.'}
 local function reason(x)return reasons[x] or pretty(x)end
 local function show(o,v)if o then o.Visible=v==true end end
 local function rectText(parent,text,size,x,y,w,h,opts)local l=T.label(parent,text,size,opts);l.Position=UDim2.fromOffset(x,y);l.Size=UDim2.new(1,-x-w,0,h);return l end
@@ -40,6 +40,38 @@ function C:notify(title,body,kind,visual)
  if not self.Live then return end;visual=visual or {};local now=self:now();local icon=if kind=='success' then visual.Icon or 'Award' else nil;local tone=if icon=='Rare' then rareTone elseif icon=='Coin' or visual.Major then P.Gold else P.Mint
  self.Notice={Title=title,Body=body or '',Kind=kind,Icon=icon,Tone=tone,Major=visual.Major==true,At=now,Until=now+4.5};self:_render()
  if icon then local seal=if self.Model.Panel then self.ModalSeal else self.NoticeSeal;T.pop(seal and seal.Object,'receipt',T.reduced(self.Player,self.Settings))end
+end
+-- Only actual server-admitted per-plot pass state, and a local platform
+-- price quote with matching identity, can create a voluntary paid action.
+function C:applyPassState(dto)
+ if not self.Model:passState(dto) then return false end
+ self:_render();if self.Model.Panel=='Passes' or self.Model.Panel=='More' then self:refreshModal()end;return true
+end
+function C:applyPassQuote(dto)
+ if not self.Model:passQuote(dto) then return false end
+ if self.Model.Panel=='Passes' then self:refreshModal()end;return true
+end
+function C:setPassPending(key,pending)
+ if key~='DoubleMoney' then return false end;self.PassPending=if pending==true then key else nil
+ if self.Model.Panel=='Passes' then self:refreshModal()end;return true
+end
+function C:requestPass(key)
+ local offer=self.Model:passOffer();if key~='DoubleMoney' or self.Model.Panel~='Passes' or self.PassPending or not offer or not offer.CanPrompt or type(self.Actions.requestPass)~='function' then return false end
+ self:setPassPending(key,true);if self.Actions.requestPass(key)~=true then self:setPassPending(key,false);return false end;return true
+end
+function C:resolveMoneyChoice(baseIfUnavailable)
+ local c=self.Model.MoneyChoice;if self.Model.Panel~='MoneyChoice' or not self.Model:moneyChoiceValid() or type(baseIfUnavailable)~='boolean' then return false end
+ local d=table.clone(c.Payload);d.BaseOnly=if baseIfUnavailable then true else nil
+ if not self:owner(c.Action,d) then return false end
+ local back=c.Back;self.Model.MoneyChoice=nil;if not self:open(back) then self:open(nil)end;return true
+end
+function C:_offlineRegister()
+ local n=self.Notice;local m=self.Model:mode();local v=self.Model.Vehicle
+ if not n or not n.Offline or self:now()>=n.Until or self.Model.Panel or not v or v.Phase~='Docked' or (m~='Dock' and m~='Aquarium') then return false end
+ -- This is just an explicit route. The server still requires actual
+ -- register proximity and a separate CollectIncome action.
+ if type(self.Actions.guideStation)=='function' and self.Actions.guideStation('Register')~=false then self.Notice=nil;self:_render();self:uiCue('UI.Select');return true end
+ return false
 end
 -- Presentation-only feedback follows accepted receipts, never pending requests.
 -- The wallet keeps its exact existing rectangle; temporary award amount replaces
@@ -127,7 +159,7 @@ function C:_visualStep()
  end
 end
 function C:setSession(id)
- if self.Model:setSession(id) then self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.Purchase=nil;self.ExpansionRoom=nil;self:open(nil);self:_render()end
+ if self.Model:setSession(id) then self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.OfflineSeenKey=nil;self.OfflinePending=nil;self.PassPending=nil;self:open(nil);self:_render()end
 end
 function C:applyVehicle(v)
  local prior=self.Model.Vehicle
@@ -170,12 +202,13 @@ end
 function C:applyProfile(p)
  local priorState=self.Model.Private;local prior=priorState and priorState.Coins
  if not self.Model:profile(p) then return false end
- if priorState and (priorState.Generation~=p.Generation or priorState.PlotId~=p.PlotId) then self.PendingMerchant=nil;self.MerchantRequestedAt=nil end
+ if priorState and (priorState.Generation~=p.Generation or priorState.PlotId~=p.PlotId) then self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.PassPending=nil;self.OfflinePending=nil;self.OfflineSeenKey=nil end
+ local away=self.Model:offlineReturn();if away then local key=tostring(self.Model.SessionId)..':'..away.PlotId..':'..tostring(away.Generation);if self.OfflineSeenKey~=key then self.OfflineSeenKey=key;self.OfflinePending=away end end
  self:_syncPreferences(p.Preferences)
  if prior~=p.Coins then self:_walletTransition(prior,p.Coins)end
  if priorState and p.Trophies and p.Trophies.MiremawKeeper==true and not (priorState.Trophies and priorState.Trophies.MiremawKeeper==true) then self:notify("MIREMAW KEEPER","Trophy banked at the dock", "success",{Icon='Award',Major=true})end
  if not self.FrameChosen then self.Model.SelectedFrame=p.ActiveFrame or U.FrameOrder[1];self.FrameChosen=true end
- self:_render();local changed=not priorState or priorState.Generation~=p.Generation or priorState.Revision~=p.Revision or (self.Model.Panel=="Manage" and priorState.Aquarium and p.Aquarium and priorState.Aquarium.UnclaimedCoins~=p.Aquarium.UnclaimedCoins);if changed and self.Model.Panel and not UIS:GetFocusedTextBox() then self:refreshModal()end;return true
+ self:_render();local changed=not priorState or priorState.Generation~=p.Generation or priorState.Revision~=p.Revision or (self.Model.Panel=="Manage" and priorState.Aquarium and p.Aquarium and (priorState.Aquarium.UnclaimedCoins~=p.Aquarium.UnclaimedCoins or priorState.Aquarium.CollectPreviewCoins~=p.Aquarium.CollectPreviewCoins)) or (priorState and (self.Model.Panel=='Animals' or self.Model.Panel=='Manage') and tostring(priorState.MoneyBenefit and priorState.MoneyBenefit.Status)~=tostring(p.MoneyBenefit and p.MoneyBenefit.Status));if changed and self.Model.Panel and not UIS:GetFocusedTextBox() then self:refreshModal()end;return true
 end
 function C:applyPublicPlots(rows)
  local prior=self.Model.PublicPlots;local ok=self.Model:plotList(rows);if not ok then return false end
@@ -218,12 +251,17 @@ function C:applyOwnerReceipt(ack)
    if (ack.Reason=='NoCrashRecovery' or ack.Reason=='StaleCrashRecovery' or ack.Reason=='StaleSequence' or ack.Reason=='SequenceMismatch' or ack.Reason=='InsufficientCoins') and type(self.Actions.requestPlots)=='function' then self.Actions.requestPlots()end
   end
  end
+ if ack.Ok~=true and pending and not self.Model.Pending and ack.Reason=='MoneyBenefitUnavailable' and (pending.Action=='Sell' or pending.Action=='CollectIncome') then
+  local p=self.Model.Private;if p then self.Model.MoneyChoice={Action=pending.Action,Payload=table.clone(pending.Payload or {}),Back=if self.Model.Panel=='MoneyChoice' then nil else self.Model.Panel,Generation=p.Generation,PlotId=p.PlotId}
+   if self.Model:moneyChoiceValid() then self.Notice=nil;self:open('MoneyChoice');return true end;self.Model.MoneyChoice=nil end
+ end
  if ack.Ok==true and pending.Action=='ResolveCrash' then
   self.CrashSeen=nil;local d=type(result)=='table' and result or {};local recovered=pending.Payload.Choice=='Recover'
   self:notify(if recovered then 'CARGO RECOVERED' else 'CARGO LEFT BEHIND',if finite(d.Count) then tostring(d.Count)..' fish '..(if recovered then 'returned to your collection' else 'lost on this expedition') else (if recovered then 'Returned to your collection' else 'Cargo lost on this expedition'),'info')
  elseif ack.Ok==true then
   local action=pending.Action;local label=({CollectIncome='TREASURY COLLECTED',BuyAccreditation='ACCREDITATION EARNED!',BuyRoom='NEW AQUARIUM WING!',Exhibit='EXHIBIT OPEN!',Sell='SPECIMEN SOLD',BuyFrame='FRAME UNLOCKED!',LevelFrame='FRAME LEVEL UP!',PromoteFrame='RANK PROMOTED!',ClaimQuest='REWARD CLAIMED!',BuyDecoration='DECORATION PLACED',Feature='FEATURED SPECIMEN UPDATED',BuyTank='NEW TANK INSTALLED',RemoveTank='TANK REMOVED',BuyModule='MODULE UPGRADED',EquipModule='MODULE INSTALLED',RemoveModule='MODULE STORED',BuyWeapon='GEAR ACQUIRED',EquipWeapon='LOADOUT UPDATED',RemoveWeapon='GEAR REMOVED',UpgradeWeapon='GEAR UPGRADED',ClaimDailyReward='DAILY REWARD COLLECTED',SkipTutorial='TUTORIAL SKIPPED',UpdatePreferences='PREFERENCE SAVED'})[action] or 'CHANGE CONFIRMED'
-  local text=if type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0 then '+'..U.coins(result.CoinsAwarded)..' Coins' elseif type(result)=='table' and finite(result.CoinsSpent) and result.CoinsSpent>0 then U.coins(result.CoinsSpent)..' Coins spent' else 'Saved to your collection'
+  local text=if type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0 then '+'..U.coins(result.CoinsAwarded)..' Coins'..(if result.MoneyMultiplier==2 then ' · 2× Money' else '') elseif type(result)=='table' and finite(result.CoinsSpent) and result.CoinsSpent>0 then U.coins(result.CoinsSpent)..' Coins spent' else 'Saved to your collection'
+  if type(result)=='table' and finite(result.XPAwarded) and result.XPAwarded>0 then text=if finite(result.CoinsAwarded) and result.CoinsAwarded>0 then text..' · +'..U.exactCoins(result.XPAwarded)..' XP' else '+'..U.exactCoins(result.XPAwarded)..' XP' end
   local awarded=type(result)=='table' and finite(result.CoinsAwarded) and result.CoinsAwarded>0;if awarded then local now=self:now();self.WalletReward={Amount=result.CoinsAwarded,At=now,Until=now+1.8};T.pop(self.WalletCoin,'receipt',T.reduced(self.Player,self.Settings))end;local major=action=='BuyAccreditation' or action=='BuyRoom' or action=='BuyFrame' or action=='PromoteFrame';self:notify(label,text,'success',{Icon=if awarded then 'Coin' else receiptIcons[action] or 'Award',Major=major})
  else self:notify(if self.Model.Pending then 'SAVING IN PROGRESS' else 'Could not complete that',reason(ack.Reason),'info')end
  self:_render();self:refreshModal();return true
@@ -390,7 +428,7 @@ function C:_create()
  self.CaptureCountdown=T.label(target,'',19,{Bold=true,Color=P.Gold,X=Enum.TextXAlignment.Right});self.CaptureCountdown.Position=UDim2.new(1,-72,0,3);self.CaptureCountdown.Size=UDim2.fromOffset(60,27);self.CaptureCountdown.Visible=false
  self.CaptureTime=T.bar(target,'CaptureTime',P.Gold,4);self.CaptureTime.Object.Position=UDim2.new(0,12,1,-6);self.CaptureTime.Object.Size=UDim2.new(1,-24,0,4);self.CaptureTime.Object.Visible=false
  self.Guard=T.bar(target,'Guard',P.Teal,7);self.Guard.Object.Position=UDim2.new(0,12,1,-14);self.Guard.Object.Size=UDim2.new(.63,-14,0,7);self.Stagger=T.bar(target,'Stagger',P.Gold,7);self.Stagger.Object.Position=UDim2.new(.63,3,1,-14);self.Stagger.Object.Size=UDim2.new(.37,-15,0,7)
- local n=self:_panel('Notice','hud');self.NoticeTitle=rectText(n,'',16,12,5,12,22,{Bold=true,Color=P.HudText});self.NoticeBody=rectText(n,'',13,12,26,12,28,{Color=P.HudMuted,Wrap=true});self.NoticeSeal=T.receiptSeal(n,'RewardSeal');self.NoticeSeal.Object.Position=UDim2.fromOffset(8,12);self.NoticeSeal.Object.Size=UDim2.fromOffset(32,32)
+ local n=self:_panel('Notice','hud');self.NoticeTitle=rectText(n,'',16,12,5,12,22,{Bold=true,Color=P.HudText});self.NoticeBody=rectText(n,'',13,12,26,12,28,{Color=P.HudMuted,Wrap=true});self.NoticeSeal=T.receiptSeal(n,'RewardSeal');self.NoticeSeal.Object.Position=UDim2.fromOffset(8,12);self.NoticeSeal.Object.Size=UDim2.fromOffset(32,32);self.OfflineRegister=T.button(n,'OfflineRegister','REGISTER','gold',nil,function()self:_offlineRegister()end);self.OfflineRegister.Object.Position=UDim2.new(1,-112,0,6);self.OfflineRegister.Object.Size=UDim2.fromOffset(104,44);self.OfflineRegister.Object.Visible=false;self.OfflineRegister.Text.TextSize=14
  -- Two thick, distinct bounded survival meters. Green/red hull, blue
  -- shield, and white outlined numeric readings keep the action legible even
  -- over bright caustics. Separate icon medallions and dark track borders.
@@ -669,6 +707,8 @@ function C:_primaryAppearance(iconOnly,enabled)
 end
 function C:_render()
  if not self.Live or not self.Root then return end
+ if self.Model.Panel=='Passes' and not self.Model:passHarbor() then self.Model.Panel=nil;self.PassPending=nil elseif self.Model.Panel=='MoneyChoice' and not self.Model:moneyChoiceValid() then self.Model.Panel=nil;self.Model.MoneyChoice=nil end
+ if self.OfflineRegister then self.OfflineRegister.Object.Visible=false end
  self.Model:setMerchantClock(self:now());if self.Model.Panel and not self.Model:merchantPanelValid(self.Model.Panel) then self.Model.Panel=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil;if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer) then Gui.SelectedObject=nil end end;if self.PendingMerchant and self.MerchantRequestedAt and self:now()-self.MerchantRequestedAt>4 then self.PendingMerchant=nil;self.MerchantRequestedAt=nil end;local mode=self.Model:mode();local was=self.LastMode;self:_context();if self.Layout==nil or was~=mode then self:_layout()end
  local m=self.Layout;local v=self.Model.Vehicle;local c=self.Model.Capture;local p=self.Model.Private;local target=U.target(c,self:now(),self.Model.Selection and self.Model.Selection.Target);local a=self.Model:primary(self:now());local flight=mode=='Flight' or mode=='Combat' or mode=='Capture' or mode=='Boss';local cap=mode=='Capture' or mode=='Boss';local modal=self.Model.Panel~=nil
  for key,w in pairs(self.Widgets)do show(w,false)end
@@ -696,6 +736,14 @@ function C:_render()
  self:_primaryAppearance(quietCapture,canPrimary)
  if waitingCapture then show(self.Widgets.Primary,false)end
  if a.Action=='Merchant:Open' and self.PendingMerchant==a.MerchantId then self:_setButton('Primary','TALKING…',false,'primary')end
+ -- Welcome back only once for a real acquired offline base amount. Wait
+ -- for the actual dock and no competing modal/receipt, never auto-collect.
+ if self.Notice and self.Notice.Offline and (not v or v.Phase~='Docked' or (mode~='Dock' and mode~='Aquarium')) then self.Notice=nil end
+ local welcomeTutorial=self.Model:tutorial();local welcomeAllowed=not welcomeTutorial or welcomeTutorial.Id=='Choose' or welcomeTutorial.Id=='Income' or welcomeTutorial.Id=='Upgrade'
+ if self.OfflinePending and welcomeAllowed and not modal and (mode=='Dock' or mode=='Aquarium') and v and v.Phase=='Docked' and not v.DockBusy and (self.Model.Context.NearHarbor==true or self.Model.Context.OwnPlot==true) and (not self.Notice or self.Notice.Until<=self:now()) then
+  local d=self.OfflinePending;self.OfflinePending=nil
+  if p and d.Generation==p.Generation and d.PlotId==p.PlotId and p.Aquarium and finite(p.Aquarium.UnclaimedCoins) and p.Aquarium.UnclaimedCoins>0 then local at=self:now();self.Notice={Title='Welcome back',Body=U.exactCoins(d.BaseCoinsEarned)..' base Coins while away',Kind='info',Offline=true,At=at,Until=at+8}end
+ end
  local timer=U.captureTimer(c,self:now());local notice=if timer then nil else self.Notice and self.Notice.Until>self:now() and self.Notice or nil;local hold=c and c.Hold;local tether=self:_tetherActive() and c.Tether or nil
  if type(hold)=='table' then notice=nil;show(self.Widgets.Target,true);self.TargetName.Text='CLAMPED!';self.TargetName.TextColor3=P.Coral;local side=hold.ExpectedSide;self.TargetNote.Text=if side==-1 or side=='Left' or side=='L' then 'ROLL LEFT + THRUST' elseif side==1 or side=='Right' or side=='R' then 'ROLL RIGHT + THRUST' else 'ROLL + THRUST';show(self.Guard.Object,true);show(self.Stagger.Object,false);self.Guard:set(U.safeNumber(hold.Progress,0,0,1),P.Gold)
  elseif tether then notice=nil;show(self.Widgets.Notice,false);show(self.Widgets.Target,true);self.TargetName.Text='TETHER · Plate '..tostring(tether.Stage)..'/2';self.TargetName.TextColor3=P.Gold;self.TargetNote.Text=string.format('TENSION %d%% · %s · HOLD %d%%',math.floor(100*(tether.Tension or 0)),tostring(tether.State),math.floor(100*(tether.Progress or 0)));show(self.Guard.Object,true);show(self.Stagger.Object,true);self.Guard:set(tether.Tension,if tether.State=='DANGER' then P.Coral elseif tether.State=='WARNING' then P.Gold else P.Mint);self.Stagger:set(tether.Progress,P.Cyan)end
@@ -744,7 +792,9 @@ function C:_render()
   elseif mode=='Visit' then show(self.Widgets.Quickbar,false);local d=self.Model.ViewedPlot;self.VisitorText.Text=(d and d.Name or 'Aquarium')..'\nRead-only visit';show(self.Widgets.Visitor,not notice);show(self.Widgets.VisitBack,true);show(self.Widgets.PlotDirectory,false)
   else show(self.Widgets.Quickbar,false);show(self.Widgets.PlotDirectory,false)end
  end
- local earned=notice and notice.Icon and self.Widgets.Notice.Visible;self.NoticeSeal.Object.Visible=earned~=nil and earned~=false;if earned then self.NoticeSeal:set(notice.Icon,notice.Tone);self.NoticeSeal:animate(self:now()-notice.At,T.reduced(self.Player,self.Settings),notice.Major)end;self.NoticeTitle.Position=UDim2.fromOffset(if earned then 48 else 12,5);self.NoticeTitle.Size=UDim2.new(1,if earned then -60 else -24,0,22);self.NoticeBody.Position=UDim2.fromOffset(if earned then 48 else 12,26);self.NoticeBody.Size=UDim2.new(1,if earned then -60 else -24,0,28)
+ local offlineRoute=notice and notice.Offline and self.Widgets.Notice.Visible and not modal and (mode=='Dock' or mode=='Aquarium') and type(self.Actions.guideStation)=='function'
+ if self.OfflineRegister then self.OfflineRegister.Object.Visible=offlineRoute==true end
+ local earned=notice and notice.Icon and self.Widgets.Notice.Visible;self.NoticeSeal.Object.Visible=earned~=nil and earned~=false;if earned then self.NoticeSeal:set(notice.Icon,notice.Tone);self.NoticeSeal:animate(self:now()-notice.At,T.reduced(self.Player,self.Settings),notice.Major)end;self.NoticeTitle.Position=UDim2.fromOffset(if earned then 48 else 12,5);self.NoticeTitle.Size=UDim2.new(1,if earned then -60 else -24,0,22);self.NoticeBody.Position=UDim2.fromOffset(if earned then 48 else 12,26);self.NoticeBody.Size=UDim2.new(1,if earned then -60 else -24,0,28);if offlineRoute then self.NoticeTitle.Size=UDim2.new(1,-124,0,22);self.NoticeBody.Size=UDim2.new(1,-124,0,28)end
  self:_updateTutorial()
  self:_applyComfort();self:_updateMaps()
 end
@@ -767,10 +817,10 @@ function C:commitPurchase()
 end
 function C:open(kind,userInitiated)
  self.Model:setMerchantClock(self:now());if kind and (self.Model:mode()=="Crash" or self.Model:mode()=="Recovery") then return false end
- local before=self.Model.Panel;if kind=='Map' and not self:_mapReady() then return false end;if kind and kind~='Map' then self:_hideMini()end;if before=='Map' and kind~='Map' then self:_destroyMapChart();self:_hideMini()end;if kind=='Map' then self:_hideMini()end;if kind==nil then self.ShowFullAnimals=false;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil end;if kind=='More' or kind=='Visit' then self.Model.Panel=kind elseif not self.Model:open(kind) then return false end
+ local before=self.Model.Panel;if kind=='Map' and not self:_mapReady() then return false end;if kind and kind~='Map' then self:_hideMini()end;if before=='Map' and kind~='Map' then self:_destroyMapChart();self:_hideMini()end;if kind=='Map' then self:_hideMini()end;if kind==nil then self.ShowFullAnimals=false;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil;self.Model.MoneyChoice=nil end;if kind=='More' or kind=='Visit' then self.Model.Panel=kind elseif not self.Model:open(kind) then return false end
  if kind=='Visit' and self.Model:mode()~='Visit' then self.Model.Panel=nil end
  if kind=='Plots' and type(self.Actions.requestPlots)=='function' then self.Actions.requestPlots()end
- self:_context();self:_render();self:refreshModal();if kind and kind~=before then T.pop(self.Modal,'open',T.reduced(self.Player,self.Settings))end;if userInitiated==true and before~=self.Model.Panel then self:uiCue(if self.Model.Panel then 'UI.PanelOpen' else 'UI.PanelClose')end;return true
+ self:_context();self:_render();self:refreshModal();if kind=='Passes' and before~='Passes' and type(self.Actions.refreshPassQuote)=='function' then local offer=self.Model:passOffer();if offer and offer.Status~='Owned' then self.Actions.refreshPassQuote('DoubleMoney')end end;if kind and kind~=before then T.pop(self.Modal,'open',T.reduced(self.Player,self.Settings))end;if userInitiated==true and before~=self.Model.Panel then self:uiCue(if self.Model.Panel then 'UI.PanelOpen' else 'UI.PanelClose')end;return true
 end
 -- Restore focus by an exact, unique ancestor path only. Many independent
 -- purchase/claim rows legitimately use the same generic Action child name.
@@ -801,8 +851,8 @@ function C:refreshModal()
   self.ModalFeedback.Visible=false;self.HadModalNotice=false
   local r=self.ModalLayout.Body;T.place(self.Body,r);self.MapChart:SetRect({X=0,Y=0,W=r.W,H=r.H});self.MapChart:Update(self:_mapSnapshot());return
  end
- self:_destroyMapChart();self.ModalLayer.Visible=true;local garage=kind=='Hangar' or kind=='FrameEngineer' or kind=='Utility' or kind=='Gear';local modalGradient=self.Modal:FindFirstChildOfClass('UIGradient');local modalStroke=self.Modal:FindFirstChildOfClass('UIStroke');if modalGradient then modalGradient.Color=if garage then ColorSequence.new(Color3.fromRGB(18,39,53),Color3.fromRGB(6,18,28)) else ColorSequence.new(P.PanelTop,P.PanelBottom)end;if modalStroke then modalStroke.Color=if garage then P.HudEdge else P.Edge;modalStroke.Transparency=if garage then .22 else .08 end;local title=({Research='Research sites',Events='Ocean events',DailyRewards='Daily rewards',Index='Discovery index',Quests='Expedition log',Plots='Harbor directory',Build='Build aquarium',Animals='Specimen collection',Supplies='Supplies',Manage='Aquarium management',Inventory='Expedition cargo',Hangar='Submarine dealer',FrameEngineer='Frame engineer',Utility='Module specialist',Gear='Gear specialist',Merchants='Harbor merchants',Expansion='Expand aquarium',Purchase='Confirm purchase',Status='Submarine status',Settings='Controls & comfort',Visit='Aquarium visit',More='Quick access',Map='Ocean chart'})[kind] or kind
- local heading=({Map='Map',Index='Index',Animals='Fish',Inventory='Cargo',Quests='Quest',DailyRewards='Calendar',Research='Sonar',Events='Award',Hangar='Sub',FrameEngineer='Sub',Utility='Supplies',Gear='Ability',Merchants='Merchant',Build='Build',Expansion='Build',Purchase='Coin',Supplies='Supplies',Manage='Manage',Visit='Fish',Plots='Home',Settings='Settings',Status='Sub',More='More'})[kind] or 'Quest'
+ self:_destroyMapChart();self.ModalLayer.Visible=true;local garage=kind=='Hangar' or kind=='FrameEngineer' or kind=='Utility' or kind=='Gear';local modalGradient=self.Modal:FindFirstChildOfClass('UIGradient');local modalStroke=self.Modal:FindFirstChildOfClass('UIStroke');if modalGradient then modalGradient.Color=if garage then ColorSequence.new(Color3.fromRGB(18,39,53),Color3.fromRGB(6,18,28)) else ColorSequence.new(P.PanelTop,P.PanelBottom)end;if modalStroke then modalStroke.Color=if garage then P.HudEdge else P.Edge;modalStroke.Transparency=if garage then .22 else .08 end;local title=({Research='Research sites',Events='Ocean events',DailyRewards='Daily rewards',Index='Discovery index',Quests='Expedition log',Plots='Harbor directory',Build='Build aquarium',Animals='Specimen collection',Supplies='Supplies',Manage='Aquarium management',Inventory='Expedition cargo',Hangar='Submarine dealer',FrameEngineer='Frame engineer',Utility='Module specialist',Gear='Gear specialist',Merchants='Harbor merchants',Expansion='Expand aquarium',Purchase='Confirm purchase',Status='Submarine status',Passes='Passes',MoneyChoice='Coin reward verification',Settings='Controls & comfort',Visit='Aquarium visit',More='Quick access',Map='Ocean chart'})[kind] or kind
+ local heading=({Map='Map',Index='Index',Animals='Fish',Inventory='Cargo',Quests='Quest',DailyRewards='Calendar',Research='Sonar',Events='Award',Hangar='Sub',FrameEngineer='Sub',Utility='Supplies',Gear='Ability',Merchants='Merchant',Build='Build',Expansion='Build',Purchase='Coin',Supplies='Supplies',Manage='Manage',Visit='Fish',Plots='Home',Settings='Settings',Status='Sub',Passes='Coin',MoneyChoice='Coin',More='More'})[kind] or 'Quest'
  if self.ModalHeadingKey~=heading then self.ModalHeadingIcon:Destroy();self.ModalHeadingIcon=T.icon(self.ModalHeader,heading,P.Gold);self.ModalHeadingIcon.Position=UDim2.fromOffset(13,11);self.ModalHeadingIcon.Size=UDim2.fromOffset(31,31);self.ModalHeadingKey=heading end
  local accents=T.Category[heading] or T.Category.More
  local hg=self.ModalHeader:FindFirstChildOfClass('UIGradient');if hg then hg.Color=ColorSequence.new(accents[1],accents[2])end
@@ -811,7 +861,7 @@ function C:refreshModal()
  self.ModalTitle.Text=title;local same=self.RenderedPanelKind==kind;local prior=if same and self.Body and self.Body:IsA('ScrollingFrame') then self.Body.CanvasPosition else Vector2.new();local gamepad=self.Input=='Gamepad';local oldContent=self.Wide or self.Body;local selected=Gui.SelectedObject;local selectedPath=if same then focusPath(oldContent,selected) else nil;self.RenderedPanelKind=kind
  if self.Body then self.Body:Destroy();self.Body=nil end
  if self.Wide then self.Wide:Destroy();self.Wide=nil end
- local bodyRect=self.ModalLayout.Body;local notice=if kind=='Map' then nil else self.Notice and self.Notice.Until>self:now() and self.Notice or nil
+ local bodyRect=self.ModalLayout.Body;local notice=if kind=='Map' or (kind=='Passes' and self.Notice and self.Notice.Kind=='success') then nil else self.Notice and not self.Notice.Offline and self.Notice.Until>self:now() and self.Notice or nil
  self.ModalFeedback.Visible=notice~=nil;self.HadModalNotice=notice~=nil
  if notice then
   T.place(self.ModalFeedback,{X=bodyRect.X,Y=bodyRect.Y,W=bodyRect.W,H=50});self.ModalFeedbackTitle.Text=notice.Title;self.ModalFeedbackTitle.TextColor3=if notice.Icon=='Rare' then T.Rarity.Rare elseif notice.Major or notice.Icon=='Coin' then P.GoldDark elseif notice.Icon then P.Green else P.Ink;self.ModalFeedbackBody.Text=notice.Body;self.ModalSeal.Object.Visible=notice.Icon~=nil;if notice.Icon then self.ModalSeal:set(notice.Icon,notice.Tone);self.ModalSeal:animate(self:now()-notice.At,T.reduced(self.Player,self.Settings),notice.Major)end;self.ModalFeedbackTitle.Position=UDim2.fromOffset(if notice.Icon then 48 else 12,3);self.ModalFeedbackTitle.Size=UDim2.new(1,if notice.Icon then -60 else -24,0,22);self.ModalFeedbackBody.Position=UDim2.fromOffset(if notice.Icon then 48 else 12,24);self.ModalFeedbackBody.Size=UDim2.new(1,if notice.Icon then -60 else -24,0,24)
@@ -850,12 +900,14 @@ function C:refreshModal()
  self.Body=T.scroller(self.Modal,'Content',bodyRect);self.Body.ZIndex=12
  if self.Model.Pending then local box=T.panel(self.Body,'PendingTransaction');box.Size=UDim2.new(1,-2,0,98);box.LayoutOrder=-100;local l=T.label(box,'Waiting for confirmation',18,{Bold=true});l.Position=UDim2.fromOffset(12,4);l.Size=UDim2.new(1,-24,0,34);local b=T.button(box,'Retry','RETRY SAME REQUEST','gold',nil,function()self:retryOwner()end);b.Object.Position=UDim2.fromOffset(12,44);b.Object.Size=UDim2.new(1,-24,0,44)end
  if kind=='More' then
-  local pages={'Status','Merchants','Plots','Index','Quests','Settings'};if self:_mapReady() then table.insert(pages,2,'Map')end;local v=self.Model.Vehicle;if v and (v.Phase=='Flight' or v.Phase=='Capture') then table.insert(pages,2,'Inventory')end;if v and v.Phase=='Flight' and self.Model.Private and type(self.Actions.visit)=='function' then table.insert(pages,1,'HomeDock')end;if self.Model.Private and self.Model.Private.DailyRewards then table.insert(pages,'DailyRewards')end;if self.Model.Research then table.insert(pages,4,'Research')end;if self.Model.WorldEvent and self.Model.WorldEvent.Phase~='Idle' then table.insert(pages,4,'Events')end;local names={HomeDock={'Home dock','Home'},Status={'Sub status','Sub'},Merchants={'Merchants','Merchant'},Plots={'Harbor','Home'},Index={'Fish index','Index'},Quests={'Quests','Quest'},Settings={'Settings','Settings'},Inventory={'Cargo','Cargo'},DailyRewards={'Daily reward','Calendar'},Research={'Research','Sonar'},Events={'Ocean events','Award'},Map={'Chart','Map'}}
+  local pages={'Status','Merchants','Plots','Index','Quests','Settings'};if self:_mapReady() then table.insert(pages,2,'Map')end;local v=self.Model.Vehicle;if v and (v.Phase=='Flight' or v.Phase=='Capture') then table.insert(pages,2,'Inventory')end;if v and v.Phase=='Flight' and self.Model.Private and type(self.Actions.visit)=='function' then table.insert(pages,1,'HomeDock')end;if self.Model.Private and self.Model.Private.DailyRewards then table.insert(pages,'DailyRewards')end;if self.Model:hasPasses() and type(self.Actions.refreshPassQuote)=='function' then table.insert(pages,'Passes')end;if self.Model.Research then table.insert(pages,4,'Research')end;if self.Model.WorldEvent and self.Model.WorldEvent.Phase~='Idle' then table.insert(pages,4,'Events')end;local names={HomeDock={'Home dock','Home'},Status={'Sub status','Sub'},Merchants={'Merchants','Merchant'},Plots={'Harbor','Home'},Index={'Fish index','Index'},Quests={'Quests','Quest'},Settings={'Settings','Settings'},Inventory={'Cargo','Cargo'},DailyRewards={'Daily reward','Calendar'},Passes={'Passes','Coin'},Research={'Research','Sonar'},Events={'Ocean events','Award'},Map={'Chart','Map'}}
   local cols=if bodyRect.W>=352 then 3 else 2
   local row
   for i,k in ipairs(pages)do
    local col=(i-1)%cols;if col==0 then row=T.make('Frame',self.Body,{Name='MenuRow_'..tostring(i),Size=UDim2.new(1,-2,0,77),BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=#self.Body:GetChildren(),ZIndex=5})end
-   local d=names[k] or {pretty(k),'Quest'};local o=T.button(row,k,d[1],'paper',d[2],function()
+   local d=names[k] or {pretty(k),'Quest'};local txt=d[1]
+   if k=='Quests' then local ready=U.questReady(self.Model.Private);if ready>0 then txt..=' · '..tostring(ready)end elseif k=='DailyRewards' and self.Model.Private and self.Model.Private.DailyRewards and self.Model.Private.DailyRewards.CanClaim==true then txt='Daily · ready'end
+   local o=T.button(row,k,txt,'paper',d[2],function()
     if k=='HomeDock' then
      local own=self.Model.Private;local current=self.Model.Vehicle
      if own and current and current.Phase=='Flight' then return self:visit(own.PlotId)end

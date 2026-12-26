@@ -8,18 +8,36 @@ local R={}
 local function count(t) local n=0; for _ in pairs(t) do n+=1 end; return n end
 local function addXP(p,xp) p.Aquarium.XP+=xp; p.Aquarium.Level=C.GetLevel(p.Aquarium.XP) end
 local function frameXP(p,xp) local f=p.OwnedFrames[p.ActiveFrame]; f.XP+=xp; f.LifetimeXP+=xp end
+local recurring={'Daily','Weekly','Monthly'}
+local function periodKey(kind,now)
+ return if kind=='Daily'then P.Day(now)elseif kind=='Weekly'then P.Week(now)else P.Month(now)
+end
+local function archiveCompleted(p,kind,period)
+ -- Fixed canonical buckets, not a growing per-date history. Rewards are
+ -- snapshotted at rollover; completed unclaimed work never expires. Each
+ -- new bucket revision is global and monotonic, even after deleting a claim.
+ for _,q in ipairs(C.QuestTemplates(kind,period.Key,period.Version,period.FocusZone))do
+  if not period.Claims[q.Id]and C.QuestProgress(q,period.Counters)>=q.Goal then
+   local bucket=kind..':'..q.Id;local archive=p.Quests.Archived
+   local row=archive[bucket]or {Count=0,Coins=0,XP=0}
+   p.Quests.ArchiveSerial+=1;row.Revision=p.Quests.ArchiveSerial;row.Count+=1;row.Coins+=q.Coins or 0;row.XP+=q.XP or 0;archive[bucket]=row
+  end
+ end
+end
 local function periods(p,now)
-	local day,week=P.Day(now),P.Week(now)
-	if day>p.Quests.Daily.Key then p.Quests.Daily={Key=day,Counters={},Claims={}} end
-	if week>p.Quests.Weekly.Key then p.Quests.Weekly={Key=week,Counters={},Claims={}} end
+	local day=P.Day(now)
+ for _,kind in ipairs(recurring)do
+  local q=p.Quests[kind];local key=periodKey(kind,now)
+  if key>q.Key then archiveCompleted(p,kind,q);p.Quests[kind]=P.NewQuestPeriod(p,kind,key)end
+ end
 	if day>p.Aquarium.VisitorDay then p.Aquarium.VisitorDay=day; p.Aquarium.VisitorsToday=0 end
 end
 local function counter(p,key,amount,now)
 	if amount<=0 then return end
 	periods(p,now)
-	for _,period in ipairs({'Daily','Weekly','Achievements'}) do
+	for _,period in ipairs({'Daily','Weekly','Monthly','Achievements'}) do
 		local q=p.Quests[period]
-		if period=='Achievements' or (period=='Daily' and q.Key==P.Day(now)) or (period=='Weekly' and q.Key==P.Week(now)) then
+		if period=='Achievements' or q.Key==periodKey(period,now) then
 			q.Counters[key]=math.min(1e12,(q.Counters[key] or 0)+amount)
 		end
 	end
@@ -40,8 +58,8 @@ function R.UpdateTier(p,now)
 	if p.Tier==2 and p.ResearchStars>=10 and hasEvent(p) and p.Aquarium.Rooms.ReefWing then p.Tier=3 end
 	if p.Tier==3 and p.ResearchStars>=16 and p.Milestones.DeepGrottoSurvey and p.Milestones.PressurePrepared then p.Tier=4 end
 end
-function R.Forecast(p,at)
-	local a=p.Aquarium; local points,cap=0,0
+function R.Forecast(p,at,includeShares)
+	local a=p.Aquarium; local points,cap=0,0;local shares=if includeShares then {}else nil
 	for roomId in pairs(a.Rooms) do cap+=C.Rooms[roomId].Flow end
 	for id,t in pairs(a.Tanks) do
 		local s=t.SpecimenId and p.Specimens[t.SpecimenId]
@@ -55,12 +73,29 @@ function R.Forecast(p,at)
 			local fit=if size==C.Tanks[id].MaxSize or (size and size+1==C.Tanks[id].MaxSize) then 1 else 0
 			-- School token occupies one slot and has one attraction contribution;
 			-- count metadata never multiplies persistent attraction indefinitely.
-			points+=species.Attraction+C.SizeAppeal[s.SizeClass]+fit+math.min(2,theme)
-			if (a.TreatUntil[s.Id] or 0)>at then points+=C.Treat.Bonus end
+			local contribution=species.Attraction+C.SizeAppeal[s.SizeClass]+fit+math.min(2,theme)
+			if (a.TreatUntil[s.Id] or 0)>at then contribution+=C.Treat.Bonus end
+			points+=contribution
+			if shares then table.insert(shares,{Id=s.Id,Points=contribution})end
 		end
 	end
 	local visitors=math.min(cap,math.floor(points/3))
-	return {AttractionPoints=points,RoomFlowCap=cap,VisitorsPerMin=visitors,CoinsPerMin=visitors*Growth.Ticket(p),Ticket=Growth.Ticket(p)}
+	local ticket=Growth.Ticket(p);local rate=visitors*ticket;local allocations=nil
+ -- A display-only allocation of the same capped base pool. Integer largest
+ -- remainder, with deterministic specimen-id tie breaks; a school counts
+ -- once just as it does in the existing visitor forecast. No extra wallet.
+ if shares then
+  allocations={};local distributed=0
+  if points>0 then
+   for _,row in ipairs(shares)do
+    local numerator=rate*row.Points;local amount=math.floor(numerator/points)
+    row.Remainder=numerator%points;allocations[row.Id]=amount;distributed+=amount
+   end
+   table.sort(shares,function(x,y)return if x.Remainder==y.Remainder then x.Id<y.Id else x.Remainder>y.Remainder end)
+   for i=1,rate-distributed do local row=shares[i];allocations[row.Id]+=1 end
+  end
+ end
+	return {AttractionPoints=points,RoomFlowCap=cap,VisitorsPerMin=visitors,CoinsPerMin=rate,Ticket=ticket,EstimatedCoinsPerMin=allocations}
 end
 function R.Accrue(p,now)
 	local a=p.Aquarium; now=math.max(a.LastIncomeAt,math.floor(now)); local start=a.LastIncomeAt
@@ -100,21 +135,20 @@ function R.SpecimenPrice(s)
 	return C.SchoolSaleCoins(s.SpeciesId,s.SizeClass,s.Count,s.SchoolSizes)
 end
 local function spend(p,cost) if p.Coins<cost then return false end; p.Coins-=cost; return true end
-local function dailyTemplates(p)
- -- Reusable daily objectives must remain achievable after the Index is full.
- -- The rotating accessible task is deterministic per day. New-species
- -- exhibit is an achievement and first-discovery XP, never a forced daily.
- local rotating={C.Daily[3],C.Daily[5]}
- return {C.Daily[1],C.Daily[2],rotating[p.Quests.Daily.Key%#rotating+1]}
-end
 function R.QuestView(p)
-	local out={Daily={},Weekly={},Achievements={},DailyKey=p.Quests.Daily.Key,WeeklyKey=p.Quests.Weekly.Key}
-	for kind,list in pairs({Daily=dailyTemplates(p),Weekly=C.Weekly,Achievements=C.Achievements}) do
+	local out={Daily={},Weekly={},Monthly={},Achievements={},Archived={},DailyKey=p.Quests.Daily.Key,WeeklyKey=p.Quests.Weekly.Key,MonthlyKey=p.Quests.Monthly.Key}
+	for _,kind in ipairs({'Daily','Weekly','Monthly','Achievements'})do
+  local source=p.Quests[kind];local list=C.QuestTemplates(kind,source.Key,source.Version,source.FocusZone)
 		for _,q in ipairs(list) do
-			local source=p.Quests[kind]; local progress=math.min(q.Goal,source.Counters[q.Counter] or 0)
-			table.insert(out[kind],{Id=q.Id,Name=q.Name,Goal=q.Goal,Progress=progress,Claimed=source.Claims[q.Id]==true,Coins=q.Coins or 0,XP=q.XP or 0,PeriodKey=source.Key})
+			local progress=C.QuestProgress(q,source.Counters)
+			table.insert(out[kind],{Id=q.Id,Name=q.Name,Goal=q.Goal,Progress=progress,Claimed=source.Claims[q.Id]==true,Coins=q.Coins or 0,XP=q.XP or 0,PeriodKey=source.Key,ZoneId=q.ZoneId,Detail=C.QuestProgressDetail(q,source.Counters),ProgressUnit=q.ProgressUnit})
 		end
 	end
+ for bucket,row in pairs(p.Quests.Archived)do
+  local kind,id=string.match(bucket,'^(%a+):([%w_]+)$');local q=C.QuestDefinition(kind,id)
+  if q then table.insert(out.Archived,{Kind='Archived',Id=bucket,Name=q.Name,Goal=row.Count,Progress=row.Count,Count=row.Count,Claimed=false,Coins=row.Coins,XP=row.XP,PeriodKey=row.Revision,ArchiveSourceKind=kind,Archived=true})end
+ end
+ table.sort(out.Archived,function(x,y)return x.PeriodKey<y.PeriodKey end)
  local q=C.SupplyContract; local ach=p.Quests.Achievements; local claimed=ach.SupplyClaims or 0
  table.insert(out.Achievements,{Id=q.Id,Name=q.Name,Goal=q.Goal,Progress=math.min(q.Goal,math.max(0,(ach.Counters.Unloaded or 0)-claimed*q.Goal)),Claimed=false,Coins=0,XP=q.XP,PeriodKey=claimed+1,Repeatable=true})
  return out
@@ -144,12 +178,24 @@ function R.UnlockView(p)
  end
  return frames,rooms
 end
-function R.ApplyOwner(p,action,d,now)
+function R.ApplyOwner(p,action,d,now,authority)
 	local a=p.Aquarium
 	if p.CrashRecovery and action~='ResolveCrash' then return false,'CrashRecoveryRequired' end
 	if type(d)~='table' then return false,'BadPayload' end
 	R.Accrue(p,now)
 	local result={Action=action}
+ -- Only this server-side argument can affect eligible payout. The public
+ -- payload is never a multiplier or entitlement proof.
+ local moneyStatus=if type(authority)=='table'then authority.MoneyBenefitStatus else nil
+ if moneyStatus~='Owned'and moneyStatus~='NotOwned'and moneyStatus~='Disabled'and moneyStatus~='Unavailable'then moneyStatus='Disabled'end
+ local moneyMultiplier=if moneyStatus=='Owned'and authority.MoneyMultiplier==2 then 2 else 1
+ if moneyMultiplier==1 and moneyStatus=='Owned'then moneyStatus='Disabled'end
+ local function coinAward(base)
+  result.BaseCoinsAwarded=base;result.CoinsAwarded=base*moneyMultiplier
+  result.MoneyMultiplier=moneyMultiplier
+  result.MoneyBenefitStatus=moneyStatus
+  result.BaseOnlyConfirmed=moneyStatus=='Unavailable'and authority.BaseOnlyConfirmed==true or false
+ end
 	if action=='Exhibit' or action=='Store' or action=='Sell' or action=='Feature' or action=='FavouriteSpecimen' then
 		if not P.Id(d.SpecimenId) then return false,'InvalidSpecimen' end
 		local s=p.Specimens[d.SpecimenId]; if not s then return false,'UnknownSpecimen' end
@@ -162,13 +208,14 @@ function R.ApplyOwner(p,action,d,now)
 			if s.TankId==d.TankId then return true,result end
 			if s.TankId then clearTank(p,s) end
 			s.Location='Exhibited'; s.TankId=d.TankId; t.SpecimenId=s.Id
+			if not C.Species[s.SpeciesId].Apex then counter(p,'ExhibitedSpecies_'..s.SpeciesId,1,now)end
 			if not p.FirstExhibits[s.SpeciesId] then p.FirstExhibits[s.SpeciesId]=true; addXP(p,50); counter(p,'NewExhibits',1,now) end
 		elseif action=='Store' then clearTank(p,s); s.Location='Stored'
 		elseif action=='Sell' then
 			local price=R.SpecimenPrice(s); if not price then return false,'SignatureExhibitCannotSell' end
 			if (C.Species[s.SpeciesId].Rarity=='Rare' or a.FeaturedSpecimenId==s.Id or s.Favourite) and d.Confirm~=true then return false,'ConfirmRareSale' end
-			if p.Coins>Growth.MaxCoins-price then return false,'WalletFull'end
-            clearTank(p,s); p.Specimens[s.Id]=nil;p.Coins=Growth.AddCoins(p.Coins,price);result.CoinsAwarded=price;counter(p,'FirstSale',1,now)
+			if p.Coins>Growth.MaxCoins-price*moneyMultiplier then return false,'WalletFull'end
+            clearTank(p,s); p.Specimens[s.Id]=nil;coinAward(price);p.Coins=Growth.AddCoins(p.Coins,result.CoinsAwarded);counter(p,'FirstSale',1,now)
 		elseif action=='Feature' then if s.Location~='Exhibited' then return false,'ExhibitFirst' end; a.FeaturedSpecimenId=s.Id;if C.Species[s.SpeciesId].Rarity=='Rare'or C.Species[s.SpeciesId].Apex then counter(p,'FeaturedRare',1,now)end
 		else if type(d.Favourite)~='boolean' then return false,'BadFavourite' end; s.Favourite=d.Favourite end
 		result.SpecimenId=s.Id;result.SpeciesId=s.SpeciesId
@@ -176,8 +223,10 @@ function R.ApplyOwner(p,action,d,now)
         return R.ResolveCrash(p,d.EscrowId,d.Choice,now)
 	elseif action=='CollectIncome' then
 		if a.UnclaimedCoins<=0 then return false,'NoIncome' end
-		local updated,actual=Growth.AddCoins(p.Coins,a.UnclaimedCoins);if actual<=0 then return false,'WalletFull'end
-        p.Coins=updated;a.UnclaimedCoins-=actual;result.CoinsAwarded=actual;counter(p,'Collections',1,now)
+        -- Quote 2x at actual award-time, including existing offline base.
+        -- Consume only the base amount whose full award fits the wallet.
+        local base=math.min(a.UnclaimedCoins,math.floor((Growth.MaxCoins-p.Coins)/moneyMultiplier));if base<=0 then return false,'WalletFull'end
+        coinAward(base);p.Coins=Growth.AddCoins(p.Coins,result.CoinsAwarded);a.UnclaimedCoins-=base;counter(p,'Collections',1,now)
 	elseif action=='BuyAccreditation' then
         local ok,bought=Growth.Purchase(p,d.ExpectedTier);if not ok then return false,bought end;result=bought;result.Action=action;counter(p,'Upgrades',1,now)
 	elseif action=='BuyRoom' then
@@ -301,7 +350,16 @@ function R.ApplyOwner(p,action,d,now)
   local amount=C.DailyRewards[index];if p.Coins>Growth.MaxCoins-amount then return false,'WalletFull'end
   claim.LastClaimDay=day;claim.Claims+=1;p.Coins=Growth.AddCoins(p.Coins,amount);result.CoinsAwarded=amount;result.TrackIndex=index;result.DayKey=day
  elseif action=='ClaimQuest' then
-		if d.Kind~='Daily' and d.Kind~='Weekly' and d.Kind~='Achievements' then return false,'UnknownQuestKind' end
+		if d.Kind~='Daily' and d.Kind~='Weekly' and d.Kind~='Monthly' and d.Kind~='Achievements' and d.Kind~='Archived' then return false,'UnknownQuestKind' end
+  result.QuestKind=d.Kind
+  if d.Kind=='Archived'then
+   local row=p.Quests.Archived[d.QuestId]
+   if not row or d.PeriodKey~=row.Revision then return false,'QuestPeriodExpired'end
+   if p.Coins>Growth.MaxCoins-row.Coins then return false,'WalletFull'end
+   if a.XP>1e12-row.XP then return false,'AquariumXPFull'end
+   p.Quests.Archived[d.QuestId]=nil;p.Coins=Growth.AddCoins(p.Coins,row.Coins);addXP(p,row.XP)
+   result.QuestId=d.QuestId;result.ArchiveSourceKind=string.match(d.QuestId,'^(%a+):');result.ClaimCount=row.Count;result.CoinsAwarded=row.Coins;result.XPAwarded=row.XP;R.UpdateTier(p,now);return true,result
+  end
 		local period=p.Quests[d.Kind]
   if d.Kind=='Achievements' and d.QuestId==C.SupplyContract.Id then
    local claimed=period.SupplyClaims or 0; local nextIndex=claimed+1
@@ -310,12 +368,13 @@ function R.ApplyOwner(p,action,d,now)
    period.SupplyClaims=nextIndex; addXP(p,C.SupplyContract.XP); result.XPAwarded=C.SupplyContract.XP; result.QuestId=C.SupplyContract.Id; R.UpdateTier(p,now);return true,result
   end
   if d.Kind~='Achievements' and d.PeriodKey~=period.Key then return false,'QuestPeriodExpired' end
-		local selection=if d.Kind=='Daily' then dailyTemplates(p) elseif d.Kind=='Weekly' then C.Weekly else C.Achievements
+		local selection=C.QuestTemplates(d.Kind,period.Key,period.Version,period.FocusZone)
 		local q=nil; for _,v in ipairs(selection) do if v.Id==d.QuestId then q=v; break end end
 		if not q then return false,'UnknownQuest' end
 		if period.Claims[q.Id] then return false,'AlreadyClaimed' end
-		if (period.Counters[q.Counter] or 0)<q.Goal then return false,'QuestIncomplete' end
+		if C.QuestProgress(q,period.Counters)<q.Goal then return false,'QuestIncomplete' end
 		local amount=q.Coins or 0;if p.Coins>Growth.MaxCoins-amount then return false,'WalletFull'end
+        if a.XP>1e12-(q.XP or 0)then return false,'AquariumXPFull'end
         period.Claims[q.Id]=true;p.Coins=Growth.AddCoins(p.Coins,amount);addXP(p,q.XP or 0);result.CoinsAwarded=amount; result.XPAwarded=q.XP or 0; result.QuestId=q.Id
 	else return false,'UnknownAction' end
 	R.UpdateTier(p,now)
@@ -376,7 +435,7 @@ function R.SecureSpecimen(p,speciesId,sizeClass,frameId,schoolCount,quality,now,
 end
 local function bankSpecimens(p,ids,now)
  local apex=false;local totalFish,totalGrams=0,0
- for _,id in ipairs(ids)do local s=p.Specimens[id];s.Location='Stored';totalFish+=s.Count;totalGrams+=s.MassGrams;if s.SpeciesId=='MIREMAW'then apex=true end end
+ for _,id in ipairs(ids)do local s=p.Specimens[id];s.Location='Stored';totalFish+=s.Count;totalGrams+=s.MassGrams;if s.SpeciesId=='MIREMAW'then apex=true else counter(p,'BankedFish',s.Count,now);counter(p,'BankedSpecies_'..s.SpeciesId,s.Count,now)end end
  counter(p,'Unloaded',#ids,now)
  local result={UnloadedIds=ids,Count=#ids,FishCount=totalFish,MassKg=totalGrams/1000,CoinsAwarded=0,Empty=#ids==0}
  if apex then
@@ -434,6 +493,13 @@ end
 function R.Milestone(p,kind,value,now)
 	R.Accrue(p,now)
 	if kind=='Sonar' then counter(p,'Sonar',1,now); if value=='PEBBLEFIN' then counter(p,'FirstContact',1,now) end
+	elseif kind=='HabitatScan' then
+  if type(value)~='table'or not C.ValidQuestFocusZone(value.ZoneId)or value.DayKey~=P.Day(now)then return false,'QuestPeriodExpired'end
+  local daily=p.Quests.Daily;local selected=nil
+  if daily.Version==C.QuestVersion and daily.Key==value.DayKey then for _,q in ipairs(C.QuestTemplates('Daily',daily.Key,daily.Version,daily.FocusZone))do if q.Id=='FieldJournal'and q.ZoneId==value.ZoneId then selected=q;break end end end
+  if not selected then return false,'QuestProofUnavailable'end
+  if daily.Claims[selected.Id]or C.QuestProgress(selected,daily.Counters)>=selected.Goal then return false,'QuestProofAlreadyRecorded'end
+  counter(p,selected.Counter,1,now)
 	elseif kind=='Event' and C.EventIds[value] then once(p,'Event:'..value,1,40); counter(p,'Events',1,now); frameXP(p,50)
 	elseif kind=='Survey' and C.SurveyIds[value] then if once(p,value,2,0) then frameXP(p,80); counter(p,value,1,now) end
 	elseif kind=='Boarded' and value==true then once(p,'Boarded',0,0)
@@ -513,7 +579,7 @@ function R.CaptureView(p)
   PodMassRemainingKg=math.max(0,cap-mass)/1000,LargePodMassRemainingKg=math.max(0,largeCap-large)/1000,PodFishCount=fish,LargePodFishCount=giant,CargoOverLimit=mass>cap or large>largeCap,Gear=Gear.View(p)}
 end
 function R.View(p,now)
-	local copy={}; for k,v in pairs(p) do if k~='Receipts' and k~='ReceiptOrder' and k~='Migration' then copy[k]=P.Copy(v) end end; R.Accrue(copy,now); local forecast=R.Forecast(copy,now)
+	local copy={}; for k,v in pairs(p) do if k~='Receipts' and k~='ReceiptOrder' and k~='Migration' then copy[k]=P.Copy(v) end end; R.Accrue(copy,now); local forecast=R.Forecast(copy,now,true)
 	copy.Aquarium.VisitorsPerMin=forecast.VisitorsPerMin; copy.Aquarium.CoinsPerMin=forecast.CoinsPerMin; copy.Aquarium.AttractionPoints=forecast.AttractionPoints; copy.Aquarium.RoomFlowCap=forecast.RoomFlowCap;copy.Aquarium.AccreditationView=Growth.View(copy);copy.Aquarium.Ticket=forecast.Ticket
  copy.Aquarium.VisibleVisitorTarget=if forecast.VisitorsPerMin>0 then math.min(C.VisibleVisitorCap,math.max(1,math.ceil(forecast.VisitorsPerMin/2))) else 0
  local variety,rare={},0; for _,t in pairs(copy.Aquarium.Tanks) do if t.SpecimenId then local s=copy.Specimens[t.SpecimenId];variety[s.SpeciesId]=true;if C.Species[s.SpeciesId].Rarity=='Rare' or C.Species[s.SpeciesId].Apex then rare+=1 end end end
@@ -522,7 +588,7 @@ function R.View(p,now)
  local tankReq={};for id,t in pairs(C.OptionalTanks)do local owned=copy.Aquarium.Tanks[id];tankReq[id]={TankId=id,RoomId=t.RoomId,Cost=t.Cost,Level=t.Level,Owned=owned~=nil,CanBuy=not owned and copy.Aquarium.Rooms[t.RoomId]==true and copy.Aquarium.Level>=t.Level and copy.Coins>=t.Cost,CanRemove=owned~=nil and owned.SpecimenId==nil}end
  copy.Aquarium.TankRequirements=tankReq;copy.DailyRewards=R.DailyRewardView(copy,now);copy.LegacyReturning=p.Migration and (p.Migration.LegacyProfileFound==true or p.Migration.LegacyFishingFound==true)or false;copy.Tutorial=R.TutorialView(copy)
 	copy.Quests=R.QuestView(copy);for key,value in pairs(R.CaptureView(copy))do copy[key]=value end
-	for _,s in pairs(copy.Specimens) do local c=C.Species[s.SpeciesId]; s.MassKg=s.MassGrams/1000;s.SaleCoins=R.SpecimenPrice(s); s.Sellable=s.SaleCoins~=nil and s.Location~='CrashEscrow'; s.Rarity=c.Rarity; s.WaterType=c.Water; s.AttractionPoints=c.Attraction end
+	for _,s in pairs(copy.Specimens) do local c=C.Species[s.SpeciesId]; s.MassKg=s.MassGrams/1000;s.SaleCoins=R.SpecimenPrice(s); s.Sellable=s.SaleCoins~=nil and s.Location~='CrashEscrow'; s.Rarity=c.Rarity; s.WaterType=c.Water; s.AttractionPoints=c.Attraction;s.EstimatedCoinsPerMin=forecast.EstimatedCoinsPerMin[s.Id]or 0 end
 	copy.Surveys={SaltwaterSurvey=copy.Milestones.SaltwaterSurvey==true,DeepGrottoSurvey=copy.Milestones.DeepGrottoSurvey==true};copy.EventsCompleted={};for eventId in pairs(C.EventIds)do copy.EventsCompleted[eventId]=copy.Milestones['Event:'..eventId]==true end
  local eligible,missing=R.CanStartMiremaw(copy);copy.Miremaw={Eligible=eligible,Completed=copy.Milestones.Miremaw==true,Missing=missing,RewardBanked=copy.Milestones.MiremawRewardBanked==true,TrophyTitle=if copy.Trophies.MiremawKeeper then C.MiremawTrophyTitle else nil}
  local migration=p.Migration

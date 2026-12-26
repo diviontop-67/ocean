@@ -1,0 +1,48 @@
+# Tempest Tide v1.2: optional permanent pass contract
+Status: source-only; no live Roblox pass or image ID configured. No platform purchase, publication or native Studio acceptance implied.
+
+## Scope and player-facing promise
+
+The first supported pass is **2× Money**, a permanent game pass (one purchase, recurring scope), not a repeat-purchased developer product. The only eligible awards are an ordinary owned specimen sale and an aquarium register cashout made while the server verifies permanent ownership. Visitor income continues accruing at the ordinary rate, including offline; the multiplier is applied to the accepted cashout, not to income simulation or a separate account balance. There is no upfront coin grant. The transaction reports the actual base and total award after the wallet cap. Starting money, refunds, crash recovery charges, daily/quest/achievement rewards, one-time apex awards, Research Stars, XP, certification and other progress do not receive a multiplier. Exclusions and normal free progression remain explicit.
+
+If configured platform lookup is temporarily unavailable, the default is retry without selling/consuming anything. The owner may explicitly confirm the base-only action; if an actual fresh verification succeeds as owned before the retry, the normal 2× payout still applies. Receipt replay uses the original committed result regardless of later ownership. No entitlement flag is saved in the profile.
+
+The Shop is a voluntary player action. Do not prompt on admission, capture failure, death, tutorial progression or automatic UI open. No scarcity timer, claimed discount, hardcoded regional price, misleading perk or default-purchased selection. A purchase signal is **not** a currency award.
+
+## Service boundaries
+
+- `MonetizationCatalog.luau`: one implemented offer; intentionally empty immutable `ConfiguredIds`. Planned cosmetic and mutation rows are not offers, cannot be configured, and do not become CTA cards. `QuoteFromProductInfo` is presentation only.
+- `PassEntitlementService.luau`: server-only, exact actual admitted player, user, plot, plot generation and world session. Server/QA disabled configuration makes zero platform calls. Check current `GetCurrentPlayer` and `IsAdmissionCurrent` before and after asynchronous API operations. Exact `Owned==true and Active==true` from `MarketplaceService:GetPassOwnershipAsync` is the only accepted durable earning proof. No legacy `UserOwnsGamePassAsync` fallback; new ownership API distinguishes trials and true permanent ownership. Recheck each money action outside the yielding-forbidden DataStore transaction. A stale response, malformed flags, platform failure, clock error or identity loss is not an entitlement.
+- `Snapshot` is a revisioned last-observed display DTO only. Its status and multiplier cannot authorize a grant. Purchase-finished true invalidates state and asks the server to verify again; an active trial is not an owned durable grant. Old async responses cannot restore previous ownership or cross admission generations.
+- Optional deliberate prompt preflight validates current exact eligible nonowner, no active trial and real configured pass metadata on sale; returns only that pass ID. It does not prompt or expose server/global price. Client obtains the actual buyer-specific `MarketplaceService:GetProductInfoAsync(id, Enum.InfoType.GamePass)` result; show validated `PriceInRobux` and disallow a prompt if the price or exact request/admission/menu is stale. Platform purchase dialog, not an invented price, is final. Do not issue or consume a permission from an unsolicited client request.
+- Focused service tests use an isolated test-only sentinel numeric ID and fake marketplace callbacks. These are not real pass IDs or live purchase demonstrations.
+
+## Launch checklist (required before enabling a real product)
+
+1. Verify project experience ownership and intentional published pass in Creator Hub; use its actual game-pass ID, not an asset ID. Verify sale status and approved copy, set an owner-approved real price in Creator Hub (do not put a price constant in scripts).
+2. Keep free trials explicitly **disabled** on the currency pass. Roblox's December 2026 trial feature makes `UserOwnsGamePassAsync` and a true purchase-finished event ambiguous. Some source/API reference versions do not yet list the new ownership method: verify target native server really supports `GetPassOwnershipAsync(player, passID)` and returns boolean Owned/Active. Do not turn on config unless that verification works. Do not enable economy trials, because a trial must honestly deliver declared benefits and cannot be treated as permanent ownership.
+3. Native server test nonbuyer, purchased owner, trial activation/expiry if available on an isolated test pass, revoked/refunded/delete state, API failure and rejoin. Confirm no upfront coins, no persisted pass flag, no phantom entitlement from the purchase callback. Verify money balance and base/total receipts for ordinary sale and register collection, wallet cap and retries, no value lost on unavailable retry, explicit base-only confirmation and no duplicate commit. Do not use real customer accounts or purchases for source-level QA.
+4. Native client test dynamic regional/personalized price via local product info, off-sale item, failed metadata, menu dismiss while lookup pending, stale admission or old prompt result, gamepad/touch intentional action, no prompt when no ID. Run Creator Hub Dynamic Price Check using authorized test accounts and compare UI price to platform prompt. Keep QA direct-entry platform disabled.
+5. Use the source-only original `assets/ui/pass_icons/PassDoubleMoney.png` if approved. It meets the 512×512 circular crop guidance and has only a 2× and original golden game-coin/wave motif, not a real currency logo or price. Provenance and dimensions/hash are in `manifest.json` beside it; no verified Roblox image exists yet.
+6. Ensure the content-maturity/compliance questionnaire reflects actual purchased benefits and experience audience. Evaluate genuine telemetry (first-loop completion, D1+ return, optional shop conversion) before further offers. Preserve free mechanics, ordinary earning curve and unlock gates regardless of spending.
+
+## Deferred proposals (none listed or enabled)
+
+- **2× Mutation Chance: dormant.** The current creature/profile system has no mutation variant receipt ledger and size/quality are not mutation. Paid probability modifiers and drop rate/luck boosts are covered by Roblox paid-random-items rules. First design a free deterministic server-rolled/persisted outcome per actual successful specimen token; define school token vs individual semantics, no retry/disconnect/crash rerolls, and actual weights that total 100%. A future paid variant modifier would require actual per-species/condition final numeric odds disclosure before purchase and while boost applies, `PolicyService:GetPolicyInfoForPlayerAsync` server enforcement of `ArePaidRandomItemsRestricted` with fail-closed policy failures, and no trading paid outcomes unless eligibility is confirmed (prefer no paid outcome trading). Update compliance questionnaire. No paid mutation CTA until this exists and is approved. A guaranteed selected cosmetic purchase is simpler and preferable for a young audience.
+- **Hull livery / Research Edition:** own a cosmetic appearance only after the corresponding free frame unlock. GUPPY, MANTA, TORTOISE and KRAKEN retain their exact role, rig, hull, pressure/salinity certifications, capture reach, cooldown and cargo limits. Optional mechanical alternative abilities must be real measured trade-offs with a free equivalent unlock, never strictly superior paid capture/loot/route/survival. No paid-only boss access or extra Research Stars. No new model is supplied by this pass contract.
+- **Aquarium décor:** visual skin/appearance only; existing free decoration theme bonuses remain as designed, paid art cannot add a visitor earning/appeal advantage.
+- **Collector Archive:** extra organization/preset slots rather than shrinking the existing free collection cap, extra cargo or forced paid storage. Actual larger banks require capacity/serialization/lease/network/UI benchmarks and a preserved server hard cap that can read legitimate stored rows after refund/revocation. Never delete owned catches due to entitlement changes.
+
+## Current official references
+
+- [Roblox Creator Hub: Passes and free trials](https://create.roblox.com/docs/production/monetization/passes)
+- [Roblox Creator Hub: Regional pricing and dynamic prices](https://create.roblox.com/docs/production/monetization/regional-pricing)
+- [Roblox Creator Hub: MarketplaceService engine API](https://create.roblox.com/docs/reference/engine/classes/MarketplaceService)
+- [Roblox Creator Hub: Paid random items](https://create.roblox.com/docs/production/monetization/paid-random-items)
+- [Roblox Creator Hub: PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService)
+- [Roblox Creator Hub: Content maturity and compliance](https://create.roblox.com/docs/production/promotion/content-ratings)
+- [Roblox Creator Hub: Retention analytics](https://create.roblox.com/docs/production/analytics/retention)
+- [Roblox Creator Hub: Monetization analytics](https://create.roblox.com/docs/production/analytics/monetization)
+- [Roblox Creator Hub: Price optimization](https://create.roblox.com/docs/production/monetization/price-optimization)
+
+The pass guide and current platform documentation were reviewed for the December 2026 free-trial behavior. No platform-native acceptance has been completed; source tests are not a replacement for that acceptance.

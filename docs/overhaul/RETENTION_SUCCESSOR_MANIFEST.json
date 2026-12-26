@@ -1,0 +1,328 @@
+{
+  "BaseUIRefinementCommit": "2d9f2b63c8d88c6d502c4b6ece66321b9444c6c9",
+  "HistoricalUIRefinementManifestSHA256": "1212e75d08544ca28d4db7c96c1f129d065d588172880ce06eca4a69c0afaaf1",
+  "HistoricalUISelectionManifestSHA256": "7e6b10e40ed53f5355c3c21b52d5a659c6290d0dc8b7cfd868182c8cc68cb01e",
+  "Scope": "Retention only: earned durable quests, actual habitat proofs, base offline earnings and per-specimen income, local first-loop aggregates, optional verified paid-active 2x Money disabled by default; no mutation offer, purchase, native IDs, Studio, model/world art, audio or unrelated UI changes.",
+  "BaseAssetTree": {
+    "Files": 440,
+    "Bytes": 287907416,
+    "SHA256": "36154073f0b45d5d81e7dbd219e004ad57969bf3fe1b096dbebc000f8b170ab0"
+  },
+  "BaseSourceTree": {
+    "Files": 97,
+    "Bytes": 2390408,
+    "SHA256": "43e5b8cdc542d75848d7f50fa715738bb19fb0b648a5737d47fd1c256b587653"
+  },
+  "Files": [
+    {
+      "Path": "docs/overhaul/MONETIZATION_PASS_CONTRACT.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 9688,
+      "SHA256": "7b66bc08ef021c22a126f2ef22aba1f9fd40274da1779f8cef83d500ca8e99e3",
+      "Reason": "Source-only contract, earned retention/provenance, real verified receipt/entrypoint evidence and native limits."
+    },
+    {
+      "Path": "docs/overhaul/RETENTION_ECONOMY.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8467,
+      "SHA256": "530096b1ca503af7480589656689ab16d441015dc0536176f7571ea636d23a2a",
+      "Reason": "Source-only contract, earned retention/provenance, real verified receipt/entrypoint evidence and native limits."
+    },
+    {
+      "Path": "docs/overhaul/RETENTION_MEASUREMENT.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 14697,
+      "SHA256": "f227ee574396039e07fb024121bd872bafd701311fbe316578203e78bff810b7",
+      "Reason": "Source-only contract, earned retention/provenance, real verified receipt/entrypoint evidence and native limits."
+    },
+    {
+      "Path": "docs/overhaul/RETENTION_RUNTIME_QA.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3131,
+      "SHA256": "a17d4c0572cd8e47691a672ed4cec8fb05fb02a9f755da3b1f8f9cef397130fb",
+      "Reason": "Source-only contract, earned retention/provenance, real verified receipt/entrypoint evidence and native limits."
+    },
+    {
+      "Path": "src/aquarium/AquariumCatalog.luau",
+      "BaseBytes": 17207,
+      "BaseSHA256": "3472e01dc3d3f9e72c16167755dc79d71c06867a888cdb9bf76c065f1d7922e0",
+      "Bytes": 18110,
+      "SHA256": "877a4b44dcc19d3586cba12baaa24f948a8fab3327e4e808bf6f669e2c490f00",
+      "Reason": "Durable retention economy, earned archival/monthly/actual income+offline and exact verified paid-rate transaction semantics."
+    },
+    {
+      "Path": "src/aquarium/AquariumProfile.luau",
+      "BaseBytes": 16215,
+      "BaseSHA256": "15c375e64ca48f6bb3c653014d18114d6f66aa8336553f3b2e9df75ad1578644",
+      "Bytes": 19179,
+      "SHA256": "7ea8792c7186cb872c25b0a6e46ef77b56ce0e18c89e158e7baa1c1a6cfcae7c",
+      "Reason": "Durable retention economy, earned archival/monthly/actual income+offline and exact verified paid-rate transaction semantics."
+    },
+    {
+      "Path": "src/aquarium/AquariumRules.luau",
+      "BaseBytes": 41895,
+      "BaseSHA256": "1494e92d3d6a62e1812b2d2485c47a1cbed071b62c1daf1b0b29e29be0103f2b",
+      "Bytes": 46672,
+      "SHA256": "8a157b6f1aaf604a5034bce569cf5f4e005a97a9ec376118f98ec8543f65f63b",
+      "Reason": "Durable retention economy, earned archival/monthly/actual income+offline and exact verified paid-rate transaction semantics."
+    },
+    {
+      "Path": "src/aquarium/AquariumService.luau",
+      "BaseBytes": 23328,
+      "BaseSHA256": "97d7e8afcd5e255adeadb23fd192f4b270b96966662f6abecebb9d1548c8b030",
+      "Bytes": 28034,
+      "SHA256": "e210bf63d4946646ba09ff2d2d517d4b21282ff9d6fe3d102abf6af055481536",
+      "Reason": "Durable retention economy, earned archival/monthly/actual income+offline and exact verified paid-rate transaction semantics."
+    },
+    {
+      "Path": "src/aquarium/GameplayMetrics.luau",
+      "BaseBytes": 9392,
+      "BaseSHA256": "57591083a38c391384e40ceef7e5598e2583e07314064f86aca012f7164f0f9f",
+      "Bytes": 17680,
+      "SHA256": "04547679e3cbb76813ffae11c8a2ad8e09eb6018555f00968d6f5adb872ebca6",
+      "Reason": "Local aggregate exact first-visit durable proof chain and source-only retention metrics."
+    },
+    {
+      "Path": "src/aquarium/MonetizationCatalog.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3833,
+      "SHA256": "377b6dc621b9c891232c35b1df1246faff66ef0823fe9ebba9ae255284fea5dc",
+      "Reason": "Dormant-by-default catalog and server-only live paid-active entitlement/revision/permit checks."
+    },
+    {
+      "Path": "src/aquarium/PassEntitlementService.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 10478,
+      "SHA256": "e407bb39439d3e360ecfc3b4e3c78619bfcf95a067ec241cc537e663dfb72114",
+      "Reason": "Dormant-by-default catalog and server-only live paid-active entitlement/revision/permit checks."
+    },
+    {
+      "Path": "src/aquarium/ProfileStore.luau",
+      "BaseBytes": 17961,
+      "BaseSHA256": "95cbb3e6077dbcaf6083fc40076dc8dee90dfa7e8797bfed7d43c97bfa86a6e2",
+      "Bytes": 18584,
+      "SHA256": "23e4a528ed4803f78bdd6c33e8c0f023f169018e737f7954070c719a1bf3831c",
+      "Reason": "Durable retention economy, earned archival/monthly/actual income+offline and exact verified paid-rate transaction semantics."
+    },
+    {
+      "Path": "src/aquarium/ResearchProgressionService.luau",
+      "BaseBytes": 10061,
+      "BaseSHA256": "f4ac9372c00339efab6b5eafeb45dbea40798f118422c6085a533164a1127bb9",
+      "Bytes": 11764,
+      "SHA256": "abc00e2b2b81cf702f87d28981d24e494ea1425d0a7f36bb5d0316ff3fa3948f",
+      "Reason": "Actual server-observed habitat/day proof and canonical bounded retention quest catalog."
+    },
+    {
+      "Path": "src/aquarium/RetentionQuestRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6703,
+      "SHA256": "d8a4b2d974ee4a1e513738f9f295a09273eaa7752c707d03f67c1a0069a39e50",
+      "Reason": "Actual server-observed habitat/day proof and canonical bounded retention quest catalog."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "BaseBytes": 56216,
+      "BaseSHA256": "2c26c33e7b1ac964dcc4cfa2abc1f9cdbbc09ee48b83975fbba79266ce0db365",
+      "Bytes": 57770,
+      "SHA256": "88e32fd2461329d015715778ef68a822dd79f4bb88e907a0dc1d044690ff4675",
+      "Reason": "Existing UI adds actual earned quest/income/offline/archives and explicit verified optional pass/base-only fallback."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 112637,
+      "BaseSHA256": "972d9b723fb49659fcf66e053229222bac38cd6caa98b7bc1b1b9533527abb19",
+      "Bytes": 119357,
+      "SHA256": "570d6214c44b8494fb8e086551b2b6a08f2e5f4f04b77224a98bcad117f4b4da",
+      "Reason": "Existing UI adds actual earned quest/income/offline/archives and explicit verified optional pass/base-only fallback."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUILayout.luau",
+      "BaseBytes": 14037,
+      "BaseSHA256": "747949681f279bc479eac5bd19bea55434652a47fff3d637c28215a23a9ab74a",
+      "Bytes": 14091,
+      "SHA256": "9fd05e5eb34fc61c5947ba4d3751cbbb34deb1a86b4114fde6da0ff9c32603f2",
+      "Reason": "Existing UI adds actual earned quest/income/offline/archives and explicit verified optional pass/base-only fallback."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIModel.luau",
+      "BaseBytes": 41195,
+      "BaseSHA256": "f4b4a11bc179d86bab6eb2b0276588cc0280b85f20049da92a474a69741796ec",
+      "Bytes": 46494,
+      "SHA256": "78e90449371339fe2e741623d1f14fcdbccf5aff3edce15299a30028fb82b2bb",
+      "Reason": "Existing UI adds actual earned quest/income/offline/archives and explicit verified optional pass/base-only fallback."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIViews.luau",
+      "BaseBytes": 81290,
+      "BaseSHA256": "27251fa827309b5b36f5838c5450c6352d39930b361acfc86b6e1d978e6467ec",
+      "Bytes": 90074,
+      "SHA256": "c3397d2be6a2cc483d573705c10709bef2271ac5a5a0612c425f3ed70b73369f",
+      "Reason": "Existing UI adds actual earned quest/income/offline/archives and explicit verified optional pass/base-only fallback."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureService.luau",
+      "BaseBytes": 37999,
+      "BaseSHA256": "bf4aa33604502be0fc4a37866bd25f28a19ca03b8074dc99a1f23ee50ff3943c",
+      "Bytes": 38459,
+      "SHA256": "9ba3a74c4a37e9608e4113b375dd63f05cd006535dd29edf9ccb54c42fde0f6d",
+      "Reason": "Server-only actual accepted sonar habitat proof and durable capture receipt callback; public capture projection unchanged."
+    },
+    {
+      "Path": "src/submarine/SubmarineBootstrap.server.luau",
+      "BaseBytes": 45485,
+      "BaseSHA256": "37d1530187cd698bc0ce06a00bdd18cb572ebbc687d579f0990df6142cbce5e7",
+      "Bytes": 53774,
+      "SHA256": "c535b6e985c470f2fda3e9f3ecc07ac14aeccc64d109a59940c4f4ed207b6995",
+      "Reason": "Current admission-bound pass service, private state/permit authorization, exact durable metrics receipt and status refresh."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 36316,
+      "BaseSHA256": "02fc987445ea54897c1ca3d31656e72777aa1792ca869845ac00298ce705c393",
+      "Bytes": 48453,
+      "SHA256": "d69d8db41fd961944036fad5f75cc45b041fc70f8e2971cf2c85bf72e2784c89",
+      "Reason": "Explicit docked voluntary pass panel/actual local price/one expiring scoped permit and optional exact verified source icon resolver."
+    },
+    {
+      "Path": "tests/test_aquarium_v12_retention_economy.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 19897,
+      "SHA256": "bbae57e454b08949a945b8b836fb048be4012a1ad37c4d81c7a08075d97ce29d",
+      "Reason": "New focused exact earned retention, entitlement, metrics, quest proof and UI regressions."
+    },
+    {
+      "Path": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "BaseBytes": 44075,
+      "BaseSHA256": "747b783804f749f4fcbdb1796b2f830c8c21790ea4e2cea7c637b804a66d1279",
+      "Bytes": 51966,
+      "SHA256": "a78efa703902c04a43e245415cfe40bdb77f290701323789d95939b3a86a1211",
+      "Reason": "Actual production server and client entry fixtures for private entitlement, two arrival orders, no QA commerce and durable first-loop proof."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 10282,
+      "BaseSHA256": "bf12ef181f0fc3b3da74d35fa2edd460637f699d6f6a43cb7a7b0f379cf39a7b",
+      "Bytes": 12181,
+      "SHA256": "1c2892cd02b435a88aacdf4c0946162b09aae706f328c9d6f56c8d4948c742f4",
+      "Reason": "Strict additive reviewed successor chain, immutable raw predecessor bytes, exact server/shared deployment scope."
+    },
+    {
+      "Path": "tests/test_v12_capture_aquarium_integration.luau",
+      "BaseBytes": 6509,
+      "BaseSHA256": "f28eab2dec63bdfa6ea5015e0f6a36e1ce98ae3da25e45c2497dbe70b5d41ff8",
+      "Bytes": 8667,
+      "SHA256": "19c2a907495fab29b40f9303a72015a4b18ede0ddbcc01048f6fbc427f6a8fbf",
+      "Reason": "Durable exact private capture provenance and actual accepted income presentation regression."
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": 69678,
+      "BaseSHA256": "ac0a6b1623438089cd7f87bd4ab3b928ed4e9c1661c8659414570846c2f2ac7b",
+      "Bytes": 78640,
+      "SHA256": "a5b0e24f21996adb639559f0149ced9ea28ff8c2a70561d15f64cb9b4df8dc72",
+      "Reason": "Actual production server and client entry fixtures for private entitlement, two arrival orders, no QA commerce and durable first-loop proof."
+    },
+    {
+      "Path": "tests/test_v12_collection_ui.luau",
+      "BaseBytes": 28134,
+      "BaseSHA256": "c20b5bd9233efe7872191dd4a6a1e4575a6a080a363be38a8c7e866b60d0939f",
+      "Bytes": 28985,
+      "SHA256": "f7650a59961f262cf487b0ef7df999df606204e8880354d617b650c05737bc56",
+      "Reason": "Durable exact private capture provenance and actual accepted income presentation regression."
+    },
+    {
+      "Path": "tests/test_v12_deployment.py",
+      "BaseBytes": 7361,
+      "BaseSHA256": "9caeb0a43d40d5f4c69d806c683ab80f8c2519de0fb9acce45ee0de1e4f93adf",
+      "Bytes": 8015,
+      "SHA256": "55fefade5790bc35441b8a5ca6f54ec0cd3777b68bfc29f52ae3b95c33505299",
+      "Reason": "Strict additive reviewed successor chain, immutable raw predecessor bytes, exact server/shared deployment scope."
+    },
+    {
+      "Path": "tests/test_v12_pass_entitlements.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 16160,
+      "SHA256": "0d15cd1b3d7e0f8edd069395f30b991234f48fc29e419f7ad6353a1a572acf63",
+      "Reason": "New focused exact earned retention, entitlement, metrics, quest proof and UI regressions."
+    },
+    {
+      "Path": "tests/test_v12_retention_metrics.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12167,
+      "SHA256": "f8bee6eb83668ec51fbeb950f613cf4208f7783ddd93fdd12e8cd6ef62ebe813",
+      "Reason": "New focused exact earned retention, entitlement, metrics, quest proof and UI regressions."
+    },
+    {
+      "Path": "tests/test_v12_retention_quest_proofs.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 14744,
+      "SHA256": "1714fc9f85910568501a7fa903e77e38b3591b2af860fa3a3c7ed886384320fd",
+      "Reason": "New focused exact earned retention, entitlement, metrics, quest proof and UI regressions."
+    },
+    {
+      "Path": "tests/test_v12_retention_ui.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4566,
+      "SHA256": "9736392005bb851cd12ff494333ed23a00629929ce3fe600555075bc30594776",
+      "Reason": "New focused exact earned retention, entitlement, metrics, quest proof and UI regressions."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 13741,
+      "BaseSHA256": "9f514b2db5f029fa8b06bbb950a6c3fad0fe3a57cf06ec512d7bf06806817ed4",
+      "Bytes": 21373,
+      "SHA256": "afe154f38a94720a514b7b96b02390279ece3aa4e69b70aa732a717eaf306d87",
+      "Reason": "Strict additive reviewed successor chain, immutable raw predecessor bytes, exact server/shared deployment scope."
+    },
+    {
+      "Path": "tools/check_v12_deployment.py",
+      "BaseBytes": 10441,
+      "BaseSHA256": "fb542b15ee68d20a44ca1804c7cb40e98fee3e3c4487ddcebaa8cb3c36452778",
+      "Bytes": 10467,
+      "SHA256": "19a463c5250ff926bf7225ba473904b6cc0f4e74abd4706e8a9f0a9d8c592c21",
+      "Reason": "Exact new three ModuleScript paths and server-only entitlement visibility guard."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "BaseBytes": 101732,
+      "BaseSHA256": "88d20ae32fe97c645d221bde8829c018dab69ca6287c460ef71f1dabd08f4b94",
+      "Bytes": 111861,
+      "SHA256": "207b6b6b8f40e77b202729b6dbf0d2a9e91db3d5058cb28472b4ced1b00558a6",
+      "Reason": "Actual native-shaped existing and retention GUI tests; test-only IDs/quotes, no real marketplace."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 17681,
+      "BaseSHA256": "527c94a66d09239056910c19689af409e2dfc0888017e99a8a13c428a13cc50e",
+      "Bytes": 18235,
+      "SHA256": "adfef775a8b15602b9736f903c614b7ccec41ffecb8981fb11b6ec662c8a25dd",
+      "Reason": "Exact new three ModuleScript paths and server-only entitlement visibility guard."
+    }
+  ],
+  "AddedPassArt": [
+    {
+      "Path": "assets/ui/pass_icons/PassDoubleMoney.png",
+      "Bytes": 342063,
+      "SHA256": "990df3b6e48d2a6495d3d2d7ae364fde3122d77a88f9959c50db5ea5a46ca104",
+      "Reason": "Original source-only 512px 2x Money icon, reviewed circular crop; no native ID/listing."
+    },
+    {
+      "Path": "assets/ui/pass_icons/manifest.json",
+      "Bytes": 1244,
+      "SHA256": "d47a3bfaadc28db60b3ed68148ff6e0220bf0c2c83e3c5a7d58183a99cace640",
+      "Reason": "Exact original source media and normalization provenance, disabled NativePublished and null product/image IDs."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "SchemaVersion": 1,
+  "SourceOnly": true,
+  "NativePublished": false,
+  "Artworks": {
+    "PassDoubleMoney": {
+      "File": "PassDoubleMoney.png",
+      "PassKey": "DoubleMoney",
+      "Width": 512,
+      "Height": 512,
+      "ColorMode": "RGB",
+      "Bytes": 342063,
+      "SHA256": "990df3b6e48d2a6495d3d2d7ae364fde3122d77a88f9959c50db5ea5a46ca104",
+      "SourceSHA256": "245aadf5535a5be5e2d2d5a8ddc4feb4c0a92ebe7a86af5ff4c32679666d4620",
+      "SourceWidth": 1254,
+      "SourceHeight": 1254,
+      "RobloxImageId": null,
+      "RobloxPassId": null,
+      "AuthoringMethod": "Original OpenAI built-in image generation; custom Tempest Tide abstract ocean-wave coin embossing, 2× multiplier and aqua circular setting. No external artwork, price or Robux logo.",
+      "Normalization": "Aspect-preserving 1254×1254 RGB → 512×512 RGB LANCZOS downsample, no artwork/tint/text edits.",
+      "CircularCropQA": "Reviewed exact 512,96,48px masked icon. Key 2× and coin stacks inside central circle; harmless navy corners may crop.",
+      "RuntimeContract": "Source PNG only; optional future exact Templates.PassIcons/PassDoubleMoney verified import, TT_VerifiedPassIcon=true; no actual asset ID, listing, offer or prompt."
+    }
+  }
+}

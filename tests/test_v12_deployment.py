@@ -21,6 +21,12 @@ assert any("expected exactly 1" in e and "ProfileStore" in e for e in errors), e
 errors, _ = audit.audit(ROOT, [r for r in rows if r != source] +
                         [(source[0], "game.ReplicatedStorage.AquariumShared.ProfileStore", "ModuleScript")])
 assert any("Server authority module exposed" in e for e in errors), errors
+pass_authority = next(r for r in rows if r[0] == "src/aquarium/PassEntitlementService.luau")
+assert pass_authority == ("src/aquarium/PassEntitlementService.luau","game.ServerScriptService.AquariumServer.PassEntitlementService","ModuleScript")
+errors,_=audit.audit(ROOT,[r for r in rows if r!=pass_authority]+[(pass_authority[0],"game.ReplicatedStorage.AquariumShared.PassEntitlementService","ModuleScript")])
+assert any("Server authority module exposed" in e for e in errors),errors
+for name in ("RetentionQuestRules","MonetizationCatalog"):
+    assert (f"src/aquarium/{name}.luau",f"game.ReplicatedStorage.AquariumShared.{name}","ModuleScript") in rows
 shared = next(r for r in rows if r[0] == "src/submarine/SubmarineFlightMath.luau")
 errors, _ = audit.audit(ROOT, [r for r in rows if r != shared] +
                         [(shared[0], "game.ReplicatedStorage.SubmarineShared.FlightWrongName", "ModuleScript")])

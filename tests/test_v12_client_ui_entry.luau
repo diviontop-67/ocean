@@ -19,7 +19,7 @@ local function signal()
 end
 local classes={Frame={GuiObject=true},ImageLabel={GuiObject=true},TextLabel={GuiObject=true},TextButton={GuiObject=true,GuiButton=true},TextBox={GuiObject=true},ScrollingFrame={GuiObject=true},ViewportFrame={GuiObject=true},CanvasGroup={GuiObject=true},Model={PVInstance=true},Part={PVInstance=true,BasePart=true},MeshPart={PVInstance=true,BasePart=true}}
 local signals={InputBegan=true,InputEnded=true,InputChanged=true,Activated=true,SelectionGained=true,SelectionLost=true,MouseEnter=true,MouseLeave=true,Changed=true,Destroying=true,ChildAdded=true,ChildRemoved=true,AncestryChanged=true}
-local function fixture(mode,allowed,place,universe,dimensions)
+local function fixture(mode,allowed,place,universe,dimensions,passFixture)
  local size=dimensions or (if mode=='Touch' then Vector2.new(390,844)else Vector2.new(1366,768))
  local methods={};local mt={}
  function methods:IsA(c)return self.ClassName==c or (classes[self.ClassName] and classes[self.ClassName][c])==true end
@@ -57,7 +57,7 @@ local function fixture(mode,allowed,place,universe,dimensions)
   return setmetatable({_children={},_attributes={},_signals={},_props={ClassName=c,Name=c,Visible=true,Enabled=true,Size=UDim2.fromOffset(100,100),Position=UDim2.new(),AnchorPoint=Vector2.zero,Rotation=0,BackgroundColor3=Color3.fromRGB(255,255,255),BackgroundTransparency=0,ZIndex=1,LayoutOrder=0,CanvasPosition=Vector2.zero}},mt)
  end
  local function add(parent,class,name)local o=instance(class);o.Name=name;o.Parent=parent;return o end
- local world=instance('Workspace');world:SetAttribute('TT_GameplayExperience',if allowed then 'SubmarineV12'else 'Legacy');world:SetAttribute('TT_SubmarineRuntimeReady',true);world:SetAttribute('TT_SubmarineQA',true);world:SetAttribute('TT_V12WorldSessionId','ui-entry-world')
+ local world=instance('Workspace');world:SetAttribute('TT_GameplayExperience',if allowed then 'SubmarineV12'else 'Legacy');world:SetAttribute('TT_SubmarineRuntimeReady',true);world:SetAttribute('TT_SubmarineQA',passFixture~=true);world:SetAttribute('TT_V12WorldSessionId','ui-entry-world')
  local now=1000;function world:GetServerTimeNow()return now end
  local cam={ViewportSize=size,CFrame=CFrame.new(10,10,200)};function cam:WorldToViewportPoint(pos)return Vector3.new(size.X/2,size.Y/2,10),true end
  world.CurrentCamera=cam
@@ -70,10 +70,19 @@ local function fixture(mode,allowed,place,universe,dimensions)
  local gui={SelectedObject=nil};function gui:GetGuiInset()return Vector2.new(4,36),Vector2.new(4,12)end;function gui:GetPropertyChangedSignal()return signal()end
  local run={Heartbeat=signal(),RenderStepped=signal(),RenderBindings={}};function run:IsStudio()return true end;function run:BindToRenderStep(k,p,f)self.RenderBindings[k]=f end;function run:UnbindFromRenderStep(k)self.RenderBindings[k]=nil end
  local rs=instance('ReplicatedStorage');local tt=add(rs,'Folder','TempestTide');local v12=add(tt,'Folder','V12');local remotes=add(v12,'Folder','Remotes');local templates=add(v12,'Folder','Templates')
- local remote={};for _,name in ipairs({'SubInput','SubRelease','SubAction','SubState','SubResult','SubCaptureRequest','SubCaptureState','SubCaptureResult','AquariumAction','AquariumOwnerState','AquariumOwnerResult','AquariumPlotsRequest','AquariumPlotsState','AquariumUnloadResult','ResearchState','WorldEventState','MerchantOpen','MerchantState'})do
+ local remote={};for _,name in ipairs({'SubInput','SubRelease','SubAction','SubState','SubResult','SubCaptureRequest','SubCaptureState','SubCaptureResult','AquariumAction','AquariumOwnerState','AquariumOwnerResult','AquariumPlotsRequest','AquariumPlotsState','AquariumUnloadResult','ResearchState','WorldEventState','MerchantOpen','MerchantState','PassState','PassPromptRequest','PassPromptResult'})do
   local r=add(remotes,'RemoteEvent',name);r.Messages={};r.OnClientEvent=signal();function r:FireServer(...)table.insert(self.Messages,table.pack(...))end;remote[name]=r
  end
  local nonce=0;local services={Workspace=world,Players=players,ReplicatedStorage=rs,UserInputService=input,RunService=run,GuiService=gui,HttpService={GenerateGUID=function()nonce+=1;return 'client-entry-'..nonce end},TweenService={Create=function()return {Play=function()end,Cancel=function()end,Completed=signal()}end}}
+ -- Private platform double: the configured ID below is fixture-only.
+ -- No actual MarketplaceService exists for nil/QA tests, and every native
+ -- prompt in this non-QA-shaped test is just an append to a local table.
+ local platform=if passFixture then {Price=150,OnSale=true,Quotes={},Prompts={}}else nil
+ if platform then
+  function platform:GetProductInfoAsync(id,infoType)assert(id==123456 and infoType==Enum.InfoType.GamePass);table.insert(self.Quotes,id);if self.Fail then error('simulated platform quote unavailable')end;return {TargetId=id,IsForSale=self.OnSale,PriceInRobux=self.Price}end
+  function platform:PromptGamePassPurchase(who,id)assert(who==player and id==123456);table.insert(self.Prompts,{Player=who,PassId=id})end
+  services.MarketplaceService=platform
+ end
  local game={PlaceId=place or 12345,GameId=universe or 56789};function game:GetService(k)return assert(services[k],'unexpected service '..k)end
  local deployment=serde.decode('json',fs.readFile('tools/v12_deployment_manifest.json'))
  local paths={};local nameToInstance={};for _,r in ipairs(deployment.sources)do
@@ -115,6 +124,7 @@ local function fixture(mode,allowed,place,universe,dimensions)
   if overrides[node.Name]then loaded[node]=overrides[node.Name];return loaded[node]end
   local chunk=assert(loadstring(fs.readFile(path),path));local env={game=game,workspace=world,script=node,require=localRequire,Instance={new=instance},Enum=Enum,Vector2=Vector2,Vector3=Vector3,CFrame=CFrame,UDim=UDim,UDim2=UDim2,Color3=Color3,ColorSequence=rb.ColorSequence,NumberSequence=rb.NumberSequence,NumberSequenceKeypoint=rb.NumberSequenceKeypoint,TweenInfo=rb.TweenInfo or {new=function(...)return {...}end},task={wait=function()error('unexpected blocking wait')end,delay=function()end,defer=function(f,...)f(...)end,spawn=function(f,...)f(...)end}}
   setmetatable(env,{__index=getfenv()});setfenv(chunk,env);local value=chunk()
+  if passFixture and node.Name=='MonetizationCatalog'then local configured=table.clone(value);configured.ConfiguredIds=table.freeze({DoubleMoney=123456});value=table.freeze(configured)end
   if node.Name=='OverhaulUIController'or node.Name=='SubmarineClientController'then local new=value.new;value.new=function(opts)local result=new(opts);handles[node.Name]=result;return result end end
   loaded[node]=value;return value
  end
@@ -129,7 +139,7 @@ local function fixture(mode,allowed,place,universe,dimensions)
  local scriptNode=instance('LocalScript');scriptNode.Name='SubmarineClient';local scriptChunk=assert(loadstring(fs.readFile('src/submarine/SubmarineClient.client.luau'),'actual entry'))
  local env={game=game,workspace=world,script=scriptNode,require=localRequire,Instance={new=instance},Vector2=Vector2,Vector3=Vector3,CFrame=CFrame,UDim=UDim,UDim2=UDim2,Color3=Color3,ColorSequence=rb.ColorSequence,NumberSequence=rb.NumberSequence,NumberSequenceKeypoint=rb.NumberSequenceKeypoint,Enum=Enum,task={wait=function()error('unexpected blocking wait')end,delay=function()end,defer=function(f,...)f(...)end,spawn=function(f,...)f(...)end}}
  setmetatable(env,{__index=getfenv()});setfenv(scriptChunk,env);scriptChunk()
- return {World=world,WorldConfig=W,Player=player,Gui=pg,GuiService=gui,Root=hrp,CarrierRoot=carrierRoot,Input=input,Run=run,Remotes=remote,Handle=handles,Started=started,Stopped=stopped,Cues=cues,Script=scriptNode,WorldModel=model,Templates=templates,AddFixture=add,Tick=function(dt)now+=dt;run.Heartbeat:Fire(dt);run.RenderStepped:Fire(dt)end,Now=function()return now end,Require=function(n)return localRequire(assert(nameToInstance[n],n))end}
+ return {World=world,WorldConfig=W,Player=player,Gui=pg,GuiService=gui,Root=hrp,CarrierRoot=carrierRoot,Input=input,Run=run,Remotes=remote,Handle=handles,Started=started,Stopped=stopped,Cues=cues,Script=scriptNode,WorldModel=model,Templates=templates,AddFixture=add,Marketplace=platform,Tick=function(dt)now+=dt;run.Heartbeat:Fire(dt);run.RenderStepped:Fire(dt)end,Now=function()return now end,Require=function(n)return localRequire(assert(nameToInstance[n],n))end}
 end
 -- Exact private disabled/original-place/universe guards before runtime
 -- resources, listeners or remote writes; not a real deployed place.
@@ -161,6 +171,59 @@ do
  local button=a(folder,'ImageButton','BRISTLEBACK');button.Image='rbxassetid://123';button:SetAttribute('TT_VerifiedCollectionPreview',true);check(resolve('BRISTLEBACK')==button,'verified image button holder accepted')
  local fake=a(folder,'ImageLabel','PRIVATE_UNKNOWN');fake.Image='rbxassetid://123';fake:SetAttribute('TT_VerifiedCollectionPreview',true);check(resolve('PRIVATE_UNKNOWN')==nil,'unknown species cannot expose a private image')
  check(#f.Remotes.AquariumAction.Messages==initial and #f.Remotes.SubAction.Messages==0 and #f.Handle.Capture.Requests==0,'picture resolver never mutates or requests gameplay')
+ local getIcon=ui.Actions.getPassIcon;check(getIcon('PassDoubleMoney')==nil,'missing optional pass picture uses code-native fallback')
+ local iconFolder=a(f.Templates,'Folder','PassIcons');local icon=a(iconFolder,'ImageLabel','PassDoubleMoney');icon.Image='rbxassetid://123';check(getIcon('PassDoubleMoney')==nil,'unverified pass picture rejected');icon:SetAttribute('TT_VerifiedPassIcon',true);check(getIcon('PassDoubleMoney')==icon and getIcon('PassMutationChance')==nil,'exact verified supported pass art only')
+ local twin=a(iconFolder,'ImageLabel','PassDoubleMoney');twin.Image=icon.Image;twin:SetAttribute('TT_VerifiedPassIcon',true);check(getIcon('PassDoubleMoney')==nil,'ambiguous pass art rejected');twin:Destroy()
+ icon.Image='rbxassetid://0';check(getIcon('PassDoubleMoney')==nil,'zero-ID pass icon rejected')
+ f.Script.Destroying:Fire()
+end
+do
+ -- Real deployed LocalScript, controller, reducer and native-shaped widget
+ -- callbacks with a privately injected configured catalog/platform double.
+ -- This never calls a real MarketplaceService or charges actual Robux.
+ local f=fixture('Touch',true,nil,nil,Vector2.new(844,390),true);local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local mock=f.Marketplace
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ local raw=P.New(7,1000);local p=Rules.View(raw,1000);p.Generation=1;p.PlotId='Plot01';p.Revision=10
+ local function dto(rev,status,checking,trial)
+  local offer={Key='DoubleMoney',Status=status,PassId=123456,Multiplier=if status=='Owned'then 2 elseif status=='NotOwned'then 1 else nil,CanPrompt=status=='NotOwned'and not checking and not trial,Checking=checking==true,TrialActive=trial==true}
+  return {SchemaVersion=1,OwnerUserId=7,WorldSessionId='ui-entry-world',PlotId='Plot01',Generation=1,Revision=rev,Offers={DoubleMoney=offer}}
+ end
+ local function statePass(...)R.PassState.OnClientEvent:Fire(dto(...))end
+ local function permit(req,rev,other)
+  local result={WorldSessionId='ui-entry-world',OwnerUserId=7,PlotId='Plot01',Generation=1,Key='DoubleMoney',Serial=req.Serial,Accepted=true,PassId=123456,PassRevision=rev,ExpiresAt=f.Now()+5}
+  for k,v in pairs(other or {})do result[k]=v end;R.PassPromptResult.OnClientEvent:Fire(result)
+ end
+ local function lastRequest()local messages=R.PassPromptRequest.Messages;return messages[#messages]and messages[#messages][1]end
+ local function clickBuy()
+  local buy=assert(ui.Body:FindFirstChild('BuyPass',true),'actual BuyPass CTA');check(buy:IsA('GuiButton')and buy.Active,'actual on-sale pass CTA');local n=#R.PassPromptRequest.Messages;buy.Activated:Fire();check(#R.PassPromptRequest.Messages==n+1,'one real explicit click requests server permit');local req=lastRequest();local count=0;for _ in pairs(req)do count+=1 end;check(count==4 and req.Key=='DoubleMoney'and req.PlotId=='Plot01'and req.Generation==1 and type(req.Serial)=='number','exact bounded request contains no price, ID or entitlement');return req
+ end
+ R.SubState.OnClientEvent:Fire(state(1,'Docked'));statePass(1,'NotOwned',false,false);check(ui.Model:passOffer()==nil and #mock.Quotes==0 and #mock.Prompts==0,'early pass before accepted profile cannot expose or prompt')
+ R.AquariumOwnerState.OnClientEvent:Fire(p);R.AquariumPlotsState.OnClientEvent:Fire({{PlotId='Plot01',OwnerUserId=7,Generation=1,Revision=10,Occupied=true,Name='My aquarium'}});f.Root.Position=f.WorldConfig.GetPlot('Plot01').Position+Vector3.new(0,3,0);f.Tick(.26)
+ check(ui.Model:passHarbor()and ui.Model:hasPasses()and #mock.Quotes==0,'exact private harbor admission consumes early pass; no join-time quote')
+ permit({Serial=91},1);check(#mock.Prompts==0,'no unsolicited server permit can prompt')
+ check(ui:open('More',true),'voluntary harbor More opened');local morePass=assert(ui.Body:FindFirstChild('Passes',true));morePass.Activated:Fire();check(ui.Model.Panel=='Passes'and #mock.Quotes==1 and ui.Model:passOffer().PriceInRobux==150 and #mock.Prompts==0,'actual user opens shop and local platform price lazily, never auto prompt')
+ local req=clickBuy();statePass(2,'NotOwned',true,false);statePass(3,'NotOwned',false,false);permit(req,3);check(#mock.Prompts==1 and #mock.Quotes==2,'state-first exact permit opens one mock native prompt after price recheck');permit(req,3);check(#mock.Prompts==1,'duplicate consumed permit cannot prompt')
+ f.Tick(9);req=clickBuy();permit(req,5);check(#mock.Prompts==1,'permit-first waits for final matching state revision');statePass(4,'NotOwned',true,false);check(#mock.Prompts==1,'Checking interim state cannot prompt');statePass(5,'NotOwned',false,false);check(#mock.Prompts==2,'final pass-state revision releases exactly one deliberate permit');permit(req,5);check(#mock.Prompts==2,'no replay after alternate arrival order')
+ f.Tick(9);req=clickBuy();mock.Price=199;permit(req,6);statePass(6,'NotOwned',false,false);check(#mock.Prompts==2 and ui.Model:passOffer().PriceInRobux==199,'changed actual regional price requires new explicit click, no surprise prompt')
+ req=clickBuy();permit(req,7,{PassId=123457});statePass(7,'NotOwned',false,false);check(#mock.Prompts==2,'wrong pass ID cannot prompt')
+ req=clickBuy();ui:open(nil,true);permit(req,8);statePass(8,'NotOwned',false,false);check(#mock.Prompts==2,'closed shop cancels still-current request')
+ check(ui:open('Passes',true),'voluntary reopen pass shop');req=clickBuy();permit(req,10);f.Tick(6);statePass(10,'NotOwned',false,false);check(#mock.Prompts==2,'expired permit before matching state never prompts')
+ -- No simulator can grant ownership; a genuine server status change only
+ -- updates local display. Even a trial with CanPrompt forced true is gated.
+ R.PassState.OnClientEvent:Fire(dto(11,'NotOwned',false,true));check(not ui.Model:passOffer().CanPrompt and not ui.Actions.requestPass('DoubleMoney'),'active trial never prompts')
+ statePass(12,'Owned',false,false);check(not ui.Model:passOffer().CanPrompt and not ui.Actions.requestPass('DoubleMoney'),'already owned never prompts')
+ statePass(13,'NotOwned',false,false);check(ui.Model:passOffer()~=nil,'real NotOwned status restores optional shop')
+ local changed=dto(14,'NotOwned',false,false);changed.PlotId='Plot02';R.PassState.OnClientEvent:Fire(changed);check(ui.Model.PassState.Revision==13,'foreign same-generation plot pass state cannot replace accepted state')
+ R.SubState.OnClientEvent:Fire(state(2,'Flight','sub-entry:trip:1'));f.Tick(.26);check(ui.Model.Panel~='Passes'and not ui.Actions.requestPass('DoubleMoney')and #mock.Prompts==2,'actual dive closes shop; no paid prompt at sea')
+ check(#R.AquariumAction.Messages==0 and ui.Model.Private.Coins==p.Coins,'mock platform prompt never grants or requests currency/owner mutation')
+ f.Script.Destroying:Fire()
+end
+do
+ local f=fixture('Touch',true);local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ local p=Rules.View(P.New(7,1000),1000);p.Generation=1;p.PlotId='Plot01';p.Revision=1;R.SubState.OnClientEvent:Fire(state(1,'Docked'));R.AquariumOwnerState.OnClientEvent:Fire(p)
+ local base={SchemaVersion=1,OwnerUserId=7,WorldSessionId='ui-entry-world',PlotId='Plot01',Generation=1,Revision=1,Offers={DoubleMoney={Key='DoubleMoney',Status='Disabled',CanPrompt=false,Multiplier=1}}}
+ R.PassState.OnClientEvent:Fire(base);check(not ui.Model:hasPasses()and not ui.Actions.refreshPassQuote('DoubleMoney')and not ui.Actions.requestPass('DoubleMoney')and f.Marketplace==nil,'shipped nil IDs and explicit QA never query or prompt')
+ base.Revision=2;base.Offers.DoubleMoney={Key='DoubleMoney',Status='NotOwned',CanPrompt=true,PassId=123456,Multiplier=1};R.PassState.OnClientEvent:Fire(base);check(not ui.Model:hasPasses()and #R.PassPromptRequest.Messages==0,'malformed configured offer cannot appear in shipped disabled QA')
  f.Script.Destroying:Fire()
 end
 for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do

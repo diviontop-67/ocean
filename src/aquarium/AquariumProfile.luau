@@ -19,10 +19,22 @@ function P.Id(s: any): boolean
 end
 function P.Day(now: number): number return math.floor(now/86400) end
 function P.Week(now: number): number return math.floor(P.Day(now)/7) end
-local function newCounter(key: number): any return {Key=key,Counters={},Claims={}} end
+-- Gregorian calendar month in UTC, not a sliding 30-day window. Pure
+-- integer day conversion is stable across runtimes, leap years, and DST.
+function P.Month(now: number): number
+ local z=P.Day(now)+719468;local era=math.floor(z/146097);local doe=z-era*146097
+ local yoe=math.floor((doe-math.floor(doe/1460)+math.floor(doe/36524)-math.floor(doe/146096))/365)
+ local y=yoe+era*400;local doy=doe-(365*yoe+math.floor(yoe/4)-math.floor(yoe/100));local mp=math.floor((5*doy+2)/153)
+ local m=mp+(if mp<10 then 3 else -9);if m<=2 then y+=1 end;return y*12+m-1
+end
+function P.NewQuestPeriod(p:any,kind:string,key:number): any
+ local q={Key=key,Version=C.QuestVersion,Counters={},Claims={}}
+ if kind=='Daily' then (q :: any).FocusZone=C.QuestFocusZone(p,key)end
+ return q
+end
 function P.New(uid: number,now: number,migration: any?): any
 	local tanks={}; for _,id in ipairs(C.Rooms.StarterHall.Tanks) do tanks[id]=P.Copy(C.Tanks[id]) end
-	return {
+	local p:any = {
 		SchemaVersion=C.SchemaVersion, OwnerUserId=uid, Revision=0, NextSequence=1, NextSpecimen=1,
 		Migration=migration or {Version=1,Status='Unverified'},
 		Coins=C.StartCoins, ResearchStars=0,Tier=1, ActiveFrame='GUPPY-01',
@@ -30,9 +42,10 @@ function P.New(uid: number,now: number,migration: any?): any
 		Specimens={},FishIndex={},FirstExhibits={},Milestones={},Trophies={},Gear=Gear.New(uid),Tutorial={Skipped=false},DailyRewards={Claims=0,LastClaimDay=-1},Preferences=C.NewPreferences(migration and migration.CompatibleSettings),ControlBindings=C.NewBindings(),Analytics={FirstPlayDay=P.Day(now),LastVisitDay=-1,Visits=0,Day1Returned=false,HistoricalUnknown=false},
 		Aquarium={Name='Stormglass Aquarium',XP=0,Level=1,Accreditation=0,Rooms={StarterHall=true},Tanks=tanks,Decorations={},Treats=0,TreatUntil={},
 		 VisitorsToday=0,VisitorDay=P.Day(now),LifetimeVisitors=0,VisitorSeconds=0,UnclaimedCoins=0,LastIncomeAt=now},
-		Quests={Daily=newCounter(P.Day(now)),Weekly=newCounter(P.Week(now)),Achievements={Counters={},Claims={},SupplyClaims=0}},
+		Quests={Achievements={Counters={},Claims={},SupplyClaims=0},Archived={},ArchiveSerial=0},
 		Receipts={},ReceiptOrder={},FinalizedExpeditions={}
 	}
+ p.Quests.Daily=P.NewQuestPeriod(p,'Daily',P.Day(now));p.Quests.Weekly=P.NewQuestPeriod(p,'Weekly',P.Week(now));p.Quests.Monthly=P.NewQuestPeriod(p,'Monthly',P.Month(now));return p
 end
 local function count(t:any): number local n=0; for _ in pairs(t) do n+=1 end; return n end
 function P.PodCounts(p:any): (number,number)
@@ -136,7 +149,26 @@ function P.Validate(p:any,uid:number): (boolean,string?)
 	for socket,d in pairs(a.Decorations) do if not C.DecorationSockets[socket] or not a.Rooms[C.DecorationSockets[socket]] or type(d)~='table' or not C.Decorations[d.DecorId] or not P.Int(d.Rotation,0,270) or d.Rotation%90~=0 then return false,'InvalidDecor' end end
 	for specimen,ends in pairs(a.TreatUntil) do if not assigned[specimen] or not P.Int(ends,0,1e12) then return false,'InvalidTreat' end end
 	if type(p.Quests)~='table' or type(p.Receipts)~='table' or type(p.ReceiptOrder)~='table' or #p.ReceiptOrder>P.MaxReceipts then return false,'InvalidHistory' end
-	for _,k in ipairs({'Daily','Weekly','Achievements'}) do local q=p.Quests[k]; if type(q)~='table' or type(q.Counters)~='table' or type(q.Claims)~='table' then return false,'InvalidQuests' end; for _,n in pairs(q.Counters) do if not P.Int(n,0,1e12) then return false,'InvalidQuestCounter' end end end
+	for _,k in ipairs({'Daily','Weekly','Monthly','Achievements'}) do
+  local q=p.Quests[k];if type(q)~='table' or type(q.Counters)~='table' or type(q.Claims)~='table' then return false,'InvalidQuests'end
+  if k~='Achievements' then
+   if not P.Int(q.Key,0,1e9)or (q.Version~=1 and q.Version~=C.QuestVersion)or (k=='Monthly'and q.Version~=C.QuestVersion)then return false,'InvalidQuestPeriod'end
+   if k=='Daily'and q.Version==C.QuestVersion then if not C.ValidQuestFocusZone(q.FocusZone)then return false,'InvalidQuestFocus'end
+   elseif q.FocusZone~=nil then return false,'InvalidQuestFocus'end
+   local valid={};for _,def in ipairs(C.QuestTemplates(k,q.Key,q.Version,q.FocusZone))do valid[def.Id]=true end
+   for id,claimed in pairs(q.Claims)do if (not valid[id]and not(q.Version==1 and C.QuestDefinition(k,id)))or claimed~=true then return false,'InvalidQuestClaim'end end
+  end
+  for key,n in pairs(q.Counters)do if not P.Id(key)or not P.Int(n,0,1e12)then return false,'InvalidQuestCounter'end end
+ end
+ local archive=p.Quests.Archived;local serial=p.Quests.ArchiveSerial
+ if type(archive)~='table'or not P.Int(serial,0,1e12)or count(archive)>64 then return false,'InvalidQuestArchive'end
+ local revisions={}
+ for bucket,row in pairs(archive)do
+  if type(bucket)~='string'or type(row)~='table' then return false,'InvalidQuestArchive'end
+  local kind,id=string.match(bucket,'^(%a+):([%w_]+)$');local def=kind and C.QuestDefinition(kind,id)
+  if (kind~='Daily'and kind~='Weekly'and kind~='Monthly')or not def or not P.Int(row.Count,1,1e9)or not P.Int(row.Revision,1,serial)or revisions[row.Revision]or not P.Int(row.Coins,0,1e12)or not P.Int(row.XP,0,1e12)or row.Coins~=row.Count*(def.Coins or 0)or row.XP~=row.Count*(def.XP or 0) then return false,'InvalidQuestArchive'end
+  revisions[row.Revision]=true
+ end
  if not P.Int(p.Quests.Achievements.SupplyClaims or 0,0,1e12) or (p.Quests.Achievements.SupplyClaims or 0)*C.SupplyContract.Goal>(p.Quests.Achievements.Counters.Unloaded or 0) then return false,'InvalidSupplyClaims' end
 	return true,nil
 end
@@ -157,6 +189,15 @@ function P.Reconcile(raw:any,uid:number,now:number): (any,string?)
   if v.Trophies==nil then v.Trophies={}end
   if v.Tutorial==nil then v.Tutorial={Skipped=false}end
   if v.DailyRewards==nil then v.DailyRewards={Claims=0,LastClaimDay=-1}end
+  -- Existing period keys/progress/claims remain untouched; only the next
+  -- rollover starts the new template version. No fabricated prior monthly
+  -- progress, and no destructive migration of completed legacy rewards.
+  if type(v.Quests)=='table'then
+   for _,kind in ipairs({'Daily','Weekly'})do local q=v.Quests[kind];if type(q)=='table'and q.Version==nil then q.Version=1 end end
+   if v.Quests.Monthly==nil then v.Quests.Monthly=P.NewQuestPeriod(v,'Monthly',P.Month(now))end
+   if v.Quests.Archived==nil then v.Quests.Archived={}end
+   if v.Quests.ArchiveSerial==nil then v.Quests.ArchiveSerial=0 end
+  end
   if v.Preferences==nil then v.Preferences=C.NewPreferences(v.Migration and v.Migration.CompatibleSettings)elseif type(v.Preferences)=='table' and v.Preferences.GamepadPreset==nil then v.Preferences.GamepadPreset='Standard' end
   -- Reconcile only an absent, exact legacy 14-action or exact current
   -- 15-action control map. Reject corrupt controls instead of silently
