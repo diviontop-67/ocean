@@ -595,6 +595,7 @@ EXPECTED_RADIAL_PATHS = {
     'tests/test_v12_radial_geometry_contract.luau',
     'tests/test_v12_radial_vehicle_navigation.luau',
     'tests/test_v12_retention_quest_proofs.luau',
+    'tests/test_v12_seabed_palette.luau',
     'tests/test_v12_ui_map_rules.luau',
     'tests/test_v12_ui_map_view.luau',
     'tests/test_v12_ui_minimap_rules.luau',

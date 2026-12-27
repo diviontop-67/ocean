@@ -366,6 +366,14 @@
       "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
     },
     {
+      "Path": "tests/test_v12_seabed_palette.luau",
+      "BaseBytes": 2532,
+      "BaseSHA256": "f3025d6434ca6742cc1da5dfb7c5678b28bcd4bb95eb39c26775c49ac4255eb3",
+      "Bytes": 4104,
+      "SHA256": "2342c97c1fb44882313c4f59bb6b10b2c0369e53e6d9cf8113d0977513b3bd76",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
       "Path": "tests/test_v12_ui_map_rules.luau",
       "BaseBytes": 9492,
       "BaseSHA256": "35431831ef1e26e379cf01cc068d4093d32d74185c8b463a561b2b5c52fa1f30",
@@ -401,8 +409,8 @@
       "Path": "tests/test_v12_ui_selection.py",
       "BaseBytes": 57324,
       "BaseSHA256": "a748ecc429810bfe84cc311afc4d49699930baa40d5d43a58fcd149f3a5b6148",
-      "Bytes": 63425,
-      "SHA256": "33bfc06580d6a43619d2bd0fcf0713a42107497b94554599e9720091e84299f2",
+      "Bytes": 63467,
+      "SHA256": "a318c7431b662ed793e804edd82a1764c0544e42a87b3889d431a1c0e448150f",
       "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
     },
     {
