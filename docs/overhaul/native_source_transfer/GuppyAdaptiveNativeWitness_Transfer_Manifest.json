@@ -1,0 +1,60 @@
+{
+  "Schema": "TempestTideGuppyAdaptiveNativeWitnessSuccessorV1",
+  "BaseCommit": "211d353bbc2725c42e3ab65dc7594fbd5b9d1d81",
+  "ChangedPaths": [
+    {
+      "Path": "src/submarine/SubmarineVisualRig.luau",
+      "BeforeSHA256": "db57c8a8f6ff391c80a6f4e610544e86e4378b3666d230d72ed62e17023f8764",
+      "AfterSHA256": "4d38268454ec7a48b07a72057b5a098af4806a0e2b2e0ab3397e2438afd0b5ea",
+      "BeforeBytes": 25643,
+      "AfterBytes": 28220
+    },
+    {
+      "Path": "src/submarine/SubmarineRigClient.luau",
+      "BeforeSHA256": "f06200b1ead37c65af3e53d2129181712c2ab15ba72509845f02abebe2db5c18",
+      "AfterSHA256": "78a3d4c69623299be3bd7971e77446f1ed050344a5dac64350b125edff7d7798",
+      "BeforeBytes": 21195,
+      "AfterBytes": 21904
+    },
+    {
+      "Path": "tests/test_v12_adaptive_internal_net_visual.luau",
+      "BeforeSHA256": "a2fce3928165450b85f34f3d0688c281857ea7e5e2dbd2e7106669dd3167ef37",
+      "AfterSHA256": "2858051c61b9ad226ddf353b43135ecc2f63ed76efb9905a1cf2521d20f81346",
+      "BeforeBytes": 12790,
+      "AfterBytes": 18482
+    }
+  ],
+  "Patch": {
+    "Name": "GUPPY_ADAPTIVE_NATIVE_WITNESS_SUCCESSOR.patch",
+    "SHA256": "7dd996a592082fb0341d62ee3a035e94d424382d9b662c423cc3bb60761dff01"
+  },
+  "Handoff": {
+    "Name": "GUPPY_ADAPTIVE_NATIVE_WITNESS_SUCCESSOR.md",
+    "SHA256": "42eb97c4179caae2b44cd9c1ff4e24a4f3109f42bde95bceb48154144a701e26"
+  },
+  "Scope": "Exact optional visual source verification only; existing art/authority/legacy unchanged",
+  "Tests": {
+    "Adaptive": 69435,
+    "StylizedRigid": 75432,
+    "LegacyRigAbility": 6648,
+    "LegacyRigClient": 19957,
+    "Modules": 6037,
+    "Aim": 413827,
+    "WinningTransfer": 189,
+    "Flight": 46,
+    "Sonar": 16,
+    "MassEscrow": 44,
+    "NativeV3": 7546,
+    "NativeTemplateModuleReadbacks": 10,
+    "DeploymentDestinations": 167,
+    "EntryPoints": 7,
+    "FocusedProductionLSP": "PASS",
+    "FixtureDiagnosticSignatures": "identical to baseline"
+  },
+  "V3SeparatePrivateQATool": {
+    "Path": "ocean_art_work/native_import_verification/submarine_fleet_v3/DELIVERY_MANIFEST.json",
+    "SHA256": "ae2bc1a501ddac44c045f37b60ed021d8e255de750e4e4556d9f6b0839e44959",
+    "Files": 25,
+    "InertRBXMX_SHA256": "f0b32f33fd28ff631fa92ef4f6ac0c6991f8744ebb54384cf96d9ca7bac3e4ba"
+  }
+}

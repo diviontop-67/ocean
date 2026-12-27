@@ -57,6 +57,12 @@ native_successor=json.loads(NATIVE.read_text())
 assert hashlib.sha256(NATIVE.read_bytes()).hexdigest()=='c18e79d7587b0c002e2a774f2564e0583eca73b28c7f836394537f0f06be71f5'
 ADMISSION=ROOT/'docs/overhaul/OCEAN_ART_ADMISSION_SUCCESSOR_MANIFEST.json'
 admission_successor=json.loads(ADMISSION.read_text())
+assert hashlib.sha256(ADMISSION.read_bytes()).hexdigest()=='93e22d2afc1d409426a6caae5b14d3d42b3f6cf14ca4ba72b36731d7cd645030'
+GUARD=ROOT/'docs/overhaul/OCEAN_PRIVATE_NATIVE_GUARD_SUCCESSOR_MANIFEST.json'
+guard_successor=json.loads(GUARD.read_text())
+EXPECTED_GUARD_AUDIO_DELTAS={
+    'tests/test_v12_audio_selection.py',
+}
 EXPECTED_ADMISSION_AUDIO_DELTAS={
     'src/overhaul_world/WorldAudio.luau',
     'src/submarine/SubmarineClient.client.luau',
@@ -189,7 +195,7 @@ EXPECTED_VISUAL_GENERATORS={
  ]
 }
 def digest(data):return hashlib.sha256(data).hexdigest()
-def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor,radial=radial_successor,style_b=style_b_successor,ambient=ambient_successor,native=native_successor,admission=admission_successor):
+def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor,radial=radial_successor,style_b=style_b_successor,ambient=ambient_successor,native=native_successor,admission=admission_successor,guard=guard_successor):
     assert current['BaseAudioCommit']=='7c36ae9e06ae345fadc749ebdefb26f68e17dc7d'
     assert current['OriginalSelectionManifestSHA256']==digest(P.read_bytes())
     selected={row['Path']:row for row in historical['SelectedPaths']}
@@ -290,6 +296,12 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
     for path,row in added_admission.items():
         data=override[path] if override and path in override else (ROOT/path).read_bytes()
         assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
+    assert guard['BaseCommit']=='211d353bbc2725c42e3ab65dc7594fbd5b9d1d81'
+    assert guard['HistoricalAdmissionManifestSHA256']==digest(ADMISSION.read_bytes())
+    guardrows={r['Path']:r for r in guard['Files']};assert len(guardrows)==len(guard['Files'])
+    guard_audio={p:r for p,r in guardrows.items() if p in selected}
+    assert set(guard_audio)==EXPECTED_GUARD_AUDIO_DELTAS
+    assert all(not p.startswith(('assets/','art/')) for p in guardrows)
     def exact_current(path,data,sha,n):
         if path in ret_audio:
             r=ret_audio[path]
@@ -338,6 +350,10 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
             sha,n=row['SHA256'],row['Bytes']
         if path in admission_audio:
             row=admission_audio[path]
+            assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
+            sha,n=row['SHA256'],row['Bytes']
+        if path in guard_audio:
+            row=guard_audio[path]
             assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
             sha,n=row['SHA256'],row['Bytes']
         assert digest(data)==sha and len(data)==n,path
@@ -449,3 +465,6 @@ must_fail(lambda:selection_integrity(m,successor,native=wrong_native))
 
 wrong_admission=copy.deepcopy(admission_successor);wrong_admission['AddedAssets'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,admission=wrong_admission))
+
+wrong_guard=copy.deepcopy(guard_successor);wrong_guard['Files'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,guard=wrong_guard))

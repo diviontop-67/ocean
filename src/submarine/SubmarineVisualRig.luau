@@ -84,6 +84,7 @@ function Rig.Get(id,revision)
   local b=positiveVec(src.BaselineScale)
   local f=adaptiveFrames
   if not data.DualNet or not b or not Net.VerifiedScale(b)
+   or type(src.RigSHA256)~="string"or #src.RigSHA256~=64
    or f.Start~=54 or f.End~=83 or f.Step~=.5 or f.Count~=59 then return nil end
   local exact={Idle=1,AimOpen=45,Closed=54,BayOpen=57,NetExit=60,NetSwing=62,NetOutside=65,Handoff=67,NetCaptured=70,NetContract=73,NetReturnSwing=75,NetEntry=76,NetRetract=79,Retrieve=83}
   for pose,frame in pairs(exact)do if src.StateFrames[pose]~=frame then return nil end end
@@ -105,7 +106,8 @@ function Rig.Get(id,revision)
    local arr={};for i,row in ipairs(rows)do arr[i]=positiveVec(row);if not arr[i]then return nil end end;scales[name]=arr
   end
   if not tracks.CaptureNetBayDoor_L or not tracks.CaptureNetStow or not tracks.CaptureNetLid_L then return nil end
-  data.InternalAdaptive=true;data.AssetSHA256=revision;data.ScaleLeaves=scaleLeaves;data.BaselineScale=b
+  data.InternalAdaptive=true;data.AssetSHA256=revision;data.NativeRigSHA256=src.RigSHA256;data.TemplateName="GUPPY-01_InternalNet"
+  data.ScaleLeaves=scaleLeaves;data.BaselineScale=b
   data.Frames=tracks;data.ScaleFrames=scales
  end
  cache[key]=data;return data
@@ -190,7 +192,7 @@ function Rig.AdaptiveBinding(data,name,part,rest)
  if math.min((offset.Position-center).Magnitude,offset.Position.Magnitude)>math.max(.018,size.Magnitude*.025)then return nil end
  return {OriginalSize=actual,Offset=offset,AxisMap=map,IdleScale=n.IdleScale,Part=part}
 end
--- New rigid variants have an independently verified actual native leaf ID
+-- New optional variants have an independently verified actual native leaf ID
 -- on each MeshPart. A matching artist SHA alone is not proof of native
 -- content. Never manufacture IDs or accept skinned substitutes.
 local function assetId(value)
@@ -228,6 +230,33 @@ function Rig.StylizedBinding(data,name,part,rest)
  local am=math.max(mesh.X,mesh.Y,mesh.Z);local bm=math.max(size.X,size.Y,size.Z)
  if am<.00001 or bm<.00001 or (mesh/am-size/bm).Magnitude>.06 then return nil end
  return {Part=part,NativeId=id,Offset=offset}
+end
+-- The adaptive native import has both unscaled artist mesh geometry and
+-- the compact authored Idle scale. Studio may bake either into MeshSize;
+-- only those two actual proportions (under the proved signed axis map)
+-- pass. Part.Size must still fit the compact authored rest dimensions.
+function Rig.NativeAdaptiveBinding(data,name,part,rest)
+ if not data.InternalAdaptive or not part or part.Name~=name then return nil end
+ local id=Rig.NativeStylizedMeshId(part);local n=data.Meshes[name]
+ if not id or not n or not n.IdleScale or not n.Bounds or not n.Bounds.size or not n.Bounds.center then return nil end
+ local offset=n.IdleRoot:Inverse()*rest;local map=axisMap(offset)
+ if not map then return nil end
+ local raw=mapped(vec(n.Bounds.size),map)
+ local size=mapped(times(vec(n.Bounds.size),n.IdleScale),map)
+ local actual=part.Size
+ if not validSize(actual)or math.min(actual.X,actual.Y,actual.Z)<=0 then return nil end
+ local err=actual-size
+ if math.abs(err.X)>math.max(.008,size.X*.06)or math.abs(err.Y)>math.max(.008,size.Y*.06)or math.abs(err.Z)>math.max(.008,size.Z*.06)then return nil end
+ local center=times(vec(n.Bounds.center),n.IdleScale)
+ if math.min((offset.Position-center).Magnitude,offset.Position.Magnitude)>math.max(.018,size.Magnitude*.025)then return nil end
+ local ok,mesh=pcall(function()return part.MeshSize end)
+ if not ok or not validSize(mesh)or math.min(mesh.X,mesh.Y,mesh.Z)<0 then return nil end
+ local am=math.max(mesh.X,mesh.Y,mesh.Z);local rm=math.max(raw.X,raw.Y,raw.Z);local bm=math.max(size.X,size.Y,size.Z)
+ if math.min(am,rm,bm)<.00001 or math.min((mesh/am-raw/rm).Magnitude,(mesh/am-size/bm).Magnitude)>.06 then return nil end
+ local binding=if data.ScaleLeaves[name]then Rig.AdaptiveBinding(data,name,part,rest)else {Part=part,Offset=offset}
+ if not binding then return nil end
+ binding.NativeId=id
+ return binding
 end
 function Rig.AdaptiveLeafPose(binding,root,scale)
  local ratio=over(scale,binding.IdleScale)
@@ -277,7 +306,7 @@ function Rig.ValidateTemplate(source,id,rootPose,delta)
  local sha=source:GetAttribute("TT_SubRigAssetSHA256")
  if sha~=nil and source:GetAttribute("TT_SubRigImportVerified")~=true then return false,if id=="GUPPY-01"then "UnverifiedAdaptiveImport"else "UnverifiedStylizedImport"end
  local data=Rig.Get(id,sha);if not data then return false,"MissingRigManifest"end
- if data.VerifiedStylized and source:GetAttribute("TT_NativeImportRigSHA256")~=data.NativeRigSHA256 then return false,"UnverifiedStylizedRigSource"end
+ if (data.InternalAdaptive or data.VerifiedStylized) and source:GetAttribute("TT_NativeImportRigSHA256")~=data.NativeRigSHA256 then return false,if data.InternalAdaptive then "UnverifiedAdaptiveRigSource"else "UnverifiedStylizedRigSource"end
  if not rootPose or not delta then
 		local marker=markerPose(source:FindFirstChild("SubRoot",true));local axis=source:GetAttribute("TT_SubAxis")
 		if not marker or(axis~="RuntimeNegZ"and axis~="AuthorPosX")then return false,"MissingRootAxis"end
@@ -289,18 +318,22 @@ function Rig.ValidateTemplate(source,id,rootPose,delta)
 		if names[p.Name]~=nil then names[p.Name]=false else names[p.Name]=p end
 	end end
 	if data.InternalAdaptive or data.VerifiedStylized then
-  local rootCount=0
+  local rootCount=0;local nativeMarkers={}
   for _,o in ipairs(source:GetDescendants())do
    if o.Name=="SubRoot"and(o:IsA("BasePart")or o:IsA("Attachment"))then rootCount+=1 end
    if o:IsA("LuaSourceContainer")then return false,"UnexpectedRigScript"end
-   if data.VerifiedStylized and (o:IsA("Bone")or o:IsA("JointInstance")or o:IsA("WeldConstraint")or o:IsA("Constraint")
-    or o:IsA("AnimationController")or o:IsA("Humanoid")or o:IsA("Animator"))then return false,"UnexpectedStylizedRigObject:"..o.Name end
+   if (o:IsA("Bone")or o:IsA("JointInstance")or o:IsA("WeldConstraint")or o:IsA("Constraint")
+    or o:IsA("AnimationController")or o:IsA("Humanoid")or o:IsA("Animator"))then return false,if data.InternalAdaptive then "UnexpectedAdaptiveRigObject:"..o.Name else "UnexpectedStylizedRigObject:"..o.Name end
    if o:IsA("MeshPart")then
     if not data.Meshes[o.Name]then return false,"UnexpectedRigMesh:"..o.Name end
-    if data.VerifiedStylized and not Rig.NativeStylizedMeshId(o)then return false,"MissingVerifiedNativeMeshId:"..o.Name end
+    if not Rig.NativeStylizedMeshId(o)then return false,"MissingVerifiedNativeMeshId:"..o.Name end
     if script and o.MeshId==""then return false,"MissingActualMesh:"..o.Name end
    elseif data.VerifiedStylized and o:IsA("Attachment")and not data.Nodes[o.Name]then return false,"UnexpectedStylizedMarker:"..o.Name
-   elseif o:IsA("BasePart") and (o.Name~="SubRoot"or o.Transparency<1)then return false,"UnexpectedRigPart:"..o.Name end
+   elseif data.InternalAdaptive and o:IsA("Attachment")then
+    if not data.Nodes[o.Name] or nativeMarkers[o.Name]then return false,"UnexpectedOrDuplicateAdaptiveMarker:"..o.Name end
+    nativeMarkers[o.Name]=true
+   elseif o:IsA("BasePart") and (o.Name~="SubRoot"or o.Transparency<1)then return false,"UnexpectedRigPart:"..o.Name
+   elseif data.InternalAdaptive and not (o:IsA("BasePart")or o:IsA("Model")or o:IsA("Folder")or o:IsA("SurfaceAppearance"))then return false,"UnexpectedAdaptiveRigObject:"..o.Name end
   end
   if rootCount~=1 then return false,"AmbiguousRigRoot"end
  end
@@ -318,8 +351,7 @@ function Rig.ValidateTemplate(source,id,rootPose,delta)
 		local err=math.min((rest.Position-center).Magnitude,(rest.Position-expected.Position).Magnitude)
 		if err>math.max(.35,size.Magnitude*.055)then return false,"RigRestMismatch:"..name end
 		if data.VerifiedStylized and not Rig.StylizedBinding(data,name,leaf,rest)then return false,"StylizedNativeRestMismatch:"..name end
-  local special=if data.InternalAdaptive and data.ScaleLeaves[name] then Rig.AdaptiveBinding(data,name,leaf,rest)else nil
-  if data.InternalAdaptive and data.ScaleLeaves[name] and not special then return false,"RigAdaptiveAxisMismatch:"..name end
+  if data.InternalAdaptive and not Rig.NativeAdaptiveBinding(data,name,leaf,rest)then return false,"AdaptiveNativeRestMismatch:"..name end
   local a,b=sortSize(leaf.Size),sortSize(size)
   for i=1,3 do if math.abs(a[i]-b[i])>math.max(.12,b[i]*.12)then return false,"RigScaleMismatch:"..name end end
   if data.Nodes[name]and data.Nodes[name].Leaf then matched[name]={Part=leaf,Rest=rest,Offset=expected:Inverse()*rest}end
@@ -332,8 +364,12 @@ end
 function Rig.SelectTemplate(registry,id)
  if not registry then return nil end
  if id=="GUPPY-01"then
-  local candidate=registry:FindFirstChild("GUPPY-01_InternalNet")
-  if candidate and candidate:GetAttribute("TT_SubRigAssetSHA256")==adaptiveManifest.AssetSHA256
+  local candidate=nil;local duplicate=false
+  for _,o in ipairs(registry:GetChildren())do if o.Name=="GUPPY-01_InternalNet"then
+   if candidate then duplicate=true;break end
+   candidate=o
+  end end
+  if not duplicate and candidate and candidate:GetAttribute("TT_SubRigAssetSHA256")==adaptiveManifest.AssetSHA256
     and candidate:GetAttribute("TT_SubRigImportVerified")==true and Rig.ValidateTemplate(candidate,id)then return candidate end
  else
   local row=stylizedManifest[id]

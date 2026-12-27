@@ -143,10 +143,21 @@ local staged=folder(folder(folder(folder(rs,'TempestTide'),'V12'),'Templates'),'
 local legacy=template('BubbleRepeater','RuntimeNegZ',false,false);legacy.Parent=staged
 local incoming,receipt=template('BubbleRepeater','AuthorPosX',true,true)
 local run={Studio=false,Running=false};function run:IsStudio()return self.Studio end;function run:IsRunning()return self.Running end
-local gameStub={};function gameStub:GetService(name)return ({RunService=run,Workspace=ws,ReplicatedStorage=rs})[name]end
+local serviceReads=0;local gameStub:any={PlaceId=0,GameId=0};function gameStub:GetService(name)serviceReads+=1;return ({RunService=run,Workspace=ws,ReplicatedStorage=rs})[name]end
 local op=luau.load(fs.readFile('tools/native_studio/NativeStylizedEquipmentImportVerifier.luau'),{environment={game=gameStub,require=function(m)ck(m==rigScript);return Rig end}})()
 ck(not op.Verify(incoming,receipt,'AuthorPosX'));run.Studio=true;ws:SetAttribute('TT_SubmarineQA',true);run.Running=true
 ck(not op.Verify(incoming,receipt,'AuthorPosX'));run.Running=false
+-- Actual private tool must refuse every non-0/0 identity, even Studio
+-- Edit+QA with a valid source receipt and explicit local confirmation.
+local blockedIdentities:any={{98704929584390,0},{0,10791409101},{98704929584390,10791409101},{12345,67890},{'0',0},{0,'0'},{nil,0},{0,nil}}
+for _,ids in ipairs(blockedIdentities)do
+ gameStub.PlaceId=ids[1];gameStub.GameId=ids[2];local readsBefore=serviceReads
+ local valid,why=op.Verify(incoming,receipt,'AuthorPosX');ck(not valid and why=='PrivateUnpublishedQAOnly','non-0/0 verify denied')
+ local stagedOk,stageWhy=op.InstallClone(incoming,receipt,'AuthorPosX','INSTALL VERIFIED STYLIZED MODULE PREVIEW');ck(not stagedOk and stageWhy=='PrivateUnpublishedQAOnly','non-0/0 candidate staging denied')
+ ck(serviceReads==readsBefore,'linked place guard never inspects game services')
+ ck(#staged:GetChildren()==1 and legacy.Parent==staged and incoming:GetAttribute('TT_ModuleArtImportVerified')==nil,'linked place guard changes nothing')
+end
+gameStub.PlaceId=0;gameStub.GameId=0
 ck(op.Verify(incoming,receipt,'AuthorPosX'));ck(not op.InstallClone(incoming,receipt,'AuthorPosX','incorrect'))
 local ok,installed=op.InstallClone(incoming,receipt,'AuthorPosX','INSTALL VERIFIED STYLIZED MODULE PREVIEW');ck(ok and installed~=incoming and installed.Parent==staged and installed.Name==Manifest.Items.BubbleRepeater.TemplateName)
 ck(incoming:GetAttribute('TT_ModuleArtImportVerified')==nil and legacy.Parent==staged,'original and fallback unchanged')

@@ -1,5 +1,6 @@
 -- Exact measured artist metadata + native-shaped fixture. Deliberately no
--- Roblox asset IDs, no production import verification claim.
+-- real Roblox asset IDs, no production import verification claim. Numeric
+-- identifiers below are synthetic native-shaped Lune fixture values only.
 local rb=require("@lune/roblox")
 CFrame,Vector3,Instance=rb.CFrame,rb.Vector3,rb.Instance
 local Rig=require("../src/submarine/SubmarineVisualRig")
@@ -19,7 +20,7 @@ local function cf(a)return CFrame.new(table.unpack(a))end
 local function nearcf(a,b,e)return near(a.Position,b.Position,e) and near(a.RightVector,b.RightVector,e) and near(a.UpVector,b.UpVector,e)end
 local id="GUPPY-01";local sha=Manifest.AssetSHA256
 local d=Rig.Get(id,sha)
-ck(d and d.InternalAdaptive and d.DualNet and d.AssetSHA256==sha,"actual optional verified rig")
+ck(d and d.InternalAdaptive and d.DualNet and d.AssetSHA256==sha and d.NativeRigSHA256==Manifest.RigSHA256,"actual optional verified rig and exact artist digest")
 ck(not Rig.Get(id,string.rep("0",64)) and not Rig.Get("MANTA-02",sha),"exact source identity required")
 ck(Rig.Get(id) and not Rig.Get(id).InternalAdaptive,"existing legacy default unchanged")
 local base=Net.Fit("PEBBLEFIN","Standard")
@@ -61,17 +62,28 @@ ck(not Net.VerifiedScale(Vector3.new(2,2,7)) and not Net.Fit("PEBBLEFIN","Huge")
 local folder=Instance.new("Folder");folder.Name="V12Submarines"
 local reg=Instance.new("Folder")
 local legacy=Instance.new("Model");legacy.Name=id;legacy.Parent=reg
+local serial=910000
 local function fixture(axes)
  local m=Instance.new("Model");m.Name="GUPPY-01_InternalNet"
  m:SetAttribute("TT_SubAxis",axes)
  m:SetAttribute("TT_SubRigAssetSHA256",sha);m:SetAttribute("TT_SubRigImportVerified",true)
+ m:SetAttribute("TT_NativeImportRigSHA256",d.NativeRigSHA256)
  local marker=Instance.new("Part");marker.Name="SubRoot";marker.Transparency=1;marker.CFrame=CFrame.new(7,-6,8)*CFrame.Angles(.2,.3,.1);marker.Parent=m
  local rot=if axes=="AuthorPosX"then CFrame.Angles(0,-math.pi*.5,0)else CFrame.new()
+ local j=0
  for name,x in pairs(d.Meshes)do
-  local part=Instance.new("MeshPart");part.Name=name;local size=mul(v(x.Bounds.size),x.IdleScale)
-  local orientation=if d.ScaleLeaves[name]then CFrame.Angles(0,math.pi*.5,0)else CFrame.new()
-  if d.ScaleLeaves[name]then size=Vector3.new(size.Z,size.Y,size.X)end
-  part.Size=size;part.CFrame=marker.CFrame*rot*x.IdleRoot*CFrame.new(mul(v(x.Bounds.center),x.IdleScale))*orientation
+  j+=1;serial+=1
+  local part=Instance.new("MeshPart");part.Name=name;local raw=v(x.Bounds.size);local size=mul(raw,x.IdleScale)
+  local permute=d.ScaleLeaves[name]or j%3==0
+  local orientation=if permute then CFrame.Angles(0,math.pi*.5,0)else CFrame.new()
+  if permute then raw=Vector3.new(raw.Z,raw.Y,raw.X);size=Vector3.new(size.Z,size.Y,size.X)end
+  part.Size=Vector3.new(math.max(.001,size.X),math.max(.001,size.Y),math.max(.001,size.Z))
+  -- The actual native importer may bake raw or compact folded artist scale
+  -- into content (with uniform unit conversion). Both exact cases tested.
+  part.MeshSize=(if j%2==0 then raw else size)*1.7
+  part.MeshId="rbxassetid://"..tostring(serial)
+  part:SetAttribute("TT_SubRigNativeMeshId",tostring(serial))
+  part.CFrame=marker.CFrame*rot*x.IdleRoot*CFrame.new(mul(v(x.Bounds.center),x.IdleScale))*orientation
   part.CanCollide=false;part.CanTouch=false;part.CanQuery=false;part.Massless=true;part.Parent=m
  end
  return m,marker
@@ -85,6 +97,41 @@ source:SetAttribute("TT_SubRigImportVerified",true)
 source:SetAttribute("TT_SubRigAssetSHA256",string.rep("0",64));ck(Rig.SelectTemplate(reg,id)==legacy)
 source:SetAttribute("TT_SubRigAssetSHA256",sha)
 local name=next(d.ScaleLeaves);local mesh=source:FindFirstChild(name);local original=mesh.CFrame
+local static
+for k in pairs(d.Meshes)do if not d.ScaleLeaves[k]and not d.Nodes[k]then static=source:FindFirstChild(k);break end end
+if not static then for k in pairs(d.Meshes)do if not d.ScaleLeaves[k]and not d.Nodes[k].Leaf then static=source:FindFirstChild(k);break end end end
+ck(static~=nil,"witness static hull leaf separately from flexible net")
+local function deny(label)
+ ck(not Rig.ValidateTemplate(source,id)and Rig.SelectTemplate(reg,id)==legacy,label)
+end
+source:SetAttribute("TT_NativeImportRigSHA256",nil);deny("missing exact independent rig digest")
+source:SetAttribute("TT_NativeImportRigSHA256",string.rep("7",64));deny("wrong rig digest")
+source:SetAttribute("TT_NativeImportRigSHA256",d.NativeRigSHA256)
+for _,part in ipairs({mesh,static})do
+ local witness=part:GetAttribute("TT_SubRigNativeMeshId");local meshId=part.MeshId;local size=part.MeshSize
+ part:SetAttribute("TT_SubRigNativeMeshId",nil);deny("missing actual native per-leaf proof "..part.Name)
+ part:SetAttribute("TT_SubRigNativeMeshId","rbxassetid://0");deny("invalid numeric native proof")
+ part:SetAttribute("TT_SubRigNativeMeshId",witness)
+ part.MeshId="rbxassetid://998877";deny("actual mesh asset mismatch")
+ part.MeshId="";deny("empty actual mesh identifier");part.MeshId=meshId
+ part.MeshSize=Vector3.zero;deny("unloaded actual mesh content")
+ part.MeshSize=Vector3.new(40,.0001,.0001);deny("adjustable Part.Size alone cannot forge actual content")
+ part.MeshSize=size
+ part.HasSkinnedMesh=true;deny("unexpected skin");part.HasSkinnedMesh=false
+ local bad=Instance.new("Bone");bad.Parent=part;deny("unexpected native Bone");bad:Destroy()
+ local dup=part:Clone();dup.Parent=source;deny("duplicate expected mesh leaf");dup:Destroy()
+ ck(Rig.ValidateTemplate(source,id),"restored correct leaf witness")
+end
+for _,class in ipairs({"Script","LocalScript","ModuleScript","Motor6D","WeldConstraint","HingeConstraint","AnimationController","Humanoid","Animator","ProximityPrompt","SpecialMesh"})do
+ local bad=Instance.new(class);bad.Parent=source;deny("unexpected exact rig object "..class);bad:Destroy()
+end
+local a=Instance.new("Attachment");a.Name="CaptureNetStow";a.Parent=marker
+local a2=a:Clone();a2.Parent=marker;deny("duplicate authored marker");a2:Destroy()
+a.Name="FakeNativeMarker";deny("unexpected marker");a:Destroy()
+local twin=source:Clone();twin.Parent=reg;ck(Rig.SelectTemplate(reg,id)==legacy,"duplicate exact optional template rejected");twin:Destroy()
+legacy.Parent=nil;twin=source:Clone();twin.Parent=reg;ck(Rig.SelectTemplate(reg,id)==nil,"duplicate with no fallback denied");twin:Destroy();legacy.Parent=reg
+local saved=static.CFrame;static.CFrame=saved*CFrame.Angles(.2,.3,.11);deny("wrong static signed axis");static.CFrame=saved
+ck(Rig.SelectTemplate(reg,id)==source,"valid optional remains selected after adversarial checks")
 mesh.CFrame=original*CFrame.Angles(.30,.2,.15);ck(not Rig.ValidateTemplate(source,id),"arbitrary native anisotropic rotation rejected")
 mesh.CFrame=original;local oldSize=mesh.Size;mesh.Size=oldSize*2;ck(not Rig.ValidateTemplate(source,id),"wrong folded native size rejected");mesh.Size=oldSize
 local unexpected=Instance.new("MeshPart");unexpected.Name="FakeNet";unexpected.Parent=source;ck(Rig.SelectTemplate(reg,id)==legacy);unexpected:Destroy()
@@ -96,7 +143,7 @@ local root=Instance.new("Part");root.Name="SubRoot";root.CFrame=CFrame.new(22,-3
 local rootPose,rootSize=root.CFrame,root.Size
 local delta=Adapter.authorTransform(root.CFrame,marker.CFrame,"AuthorPosX")
 for _,p in ipairs(source:GetDescendants())do if p:IsA("BasePart")then p.CFrame=delta*p.CFrame end end
-source.Parent=model
+source.Name="AuthoredVisual";source.Parent=model
 ck(Rig.Bind(root,source,id),"native named exact passive art rig bound")
 ck(model:GetAttribute("TT_V12RigAssetRevision")==sha)
 local now=6000;local world={}
@@ -115,7 +162,10 @@ local function step(dt)now+=dt;client:Update(dt)end
 ck(Creature.Claim(fish,"receipt-not-shared",11,now,now+10,"Stabilizing","fixture",t,id))
 state("CHALLENGE",Creature.Snapshot(fish));ck(model:GetAttribute("TT_V12VisualNetScale")==nil)
 step(.21);local x=client.Models[model];ck(x~=nil,"native-shaped optional art binds")
-for k,b in pairs(x.Entries)do if b.Adaptive then ck(near(b.Adaptive.Part.Size,b.Adaptive.OriginalSize),"net compact before skill win")end end
+for k,b in pairs(x.Entries)do
+ ck(b.Native and b.Native.Part==b.Motor.Part1 and Rig.NativeStylizedMeshId(b.Native.Part)==b.Native.NativeId,"all actual moving leaves carry independent proof")
+ if b.Adaptive then ck(near(b.Adaptive.Part.Size,b.Adaptive.OriginalSize),"net compact before skill win")end
+end
 local at=now;ending=at+Capture.Device(id).Retrieve
 ck(Creature.BeginRetrieve(fish,"receipt-not-shared",11,at,ending,"fixture",t,id))
 local trueTarget=Creature.Snapshot(fish);local bad=table.clone(trueTarget);bad.ClaimExpeditionId="old"
@@ -128,6 +178,12 @@ local rev=model:GetAttribute("TT_V12VisualRevision");state("RETRIEVING",trueTarg
 now=at+.52*(ending-at);client:Update(.02)
 x=client.Models[model];ck(x.Fit and math.abs(x.Progress-.52)<.00001,"late/normal observer uses exact accepted elapsed claim")
 local markers=client:GetCaptureMarkers(root,"fixture",11);ck(markers and markers.DualNet and markers.InternalAdaptive and markers.ExpeditionId==t,"truthful actual marker state")
+source:SetAttribute("TT_NativeImportRigSHA256",nil);ck(not client:GetCaptureMarkers(root,"fixture",11),"replica without exact rig digest never exposes transfer")
+source:SetAttribute("TT_NativeImportRigSHA256",d.NativeRigSHA256)
+local proof=mesh:GetAttribute("TT_SubRigNativeMeshId");mesh:SetAttribute("TT_SubRigNativeMeshId",nil)
+ck(not client:GetCaptureMarkers(root,"fixture",11),"stale actual moving leaf witness never exposes transfer")
+mesh:SetAttribute("TT_SubRigNativeMeshId",proof)
+ck(client:GetCaptureMarkers(root,"fixture",11).DualNet,"restored same exact current native marker")
 model:SetAttribute("TT_V12VisualNetTrip","stale")
 ck(client:GetCaptureMarkers(root,"fixture",11)==nil,"partially replicated stale trip never exposes true prior net")
 model:SetAttribute("TT_V12VisualNetTrip",t)
@@ -164,4 +220,18 @@ ck(moved==8,"all actual flexible leaves stretch only during valid winning handof
 late:Destroy()
 for _,b in pairs(lx.Entries)do if b.Adaptive then ck(near(b.Adaptive.Part.Size,b.Adaptive.OriginalSize),"active expanded teardown restores compact native leaf size")end end
 ck(root.Size==rootSize and nearcf(root.CFrame,rootPose),"late and teardown never change actual authority body")
+-- Streamed incomplete static leaf must also block binding, not merely
+-- the deforming net. The old legacy model and physical root untouched.
+local missing=static:GetAttribute("TT_SubRigNativeMeshId");static:SetAttribute("TT_SubRigNativeMeshId",nil)
+local partial=Client.new(world,run);partial:Update(.21);ck(not partial.Models[model],"missing static witness prevents client readiness")
+static:SetAttribute("TT_SubRigNativeMeshId",missing);partial:Update(.21);ck(partial.Models[model]~=nil)
+static.Parent=nil;partial:Update(.21);ck(not partial.Models[model],"static stream-out invalidates actual native client binding")
+static.Parent=source;partial:Update(.21);ck(partial.Models[model]~=nil,"exact restored library content rebinds")
+local bx=partial.Models[model].Entries[name].Adaptive;ck(not near(mesh.Size,bx.OriginalSize,.001),"currently actual expanded net")
+local savedWitness=mesh:GetAttribute("TT_SubRigNativeMeshId")
+mesh:SetAttribute("TT_SubRigNativeMeshId",nil);partial:Update(.21)
+ck(not partial.Models[model] and near(mesh.Size,bx.OriginalSize,.001),"proof loss invalidates binding and restores same compact clone")
+mesh:SetAttribute("TT_SubRigNativeMeshId",savedWitness);partial:Update(.21)
+ck(partial.Models[model]~=nil,"restored exact moving witness can rebind")
+partial:Destroy();ck(root.Size==rootSize and nearcf(root.CFrame,rootPose))
 print("V12 actual adaptive internal net",n,"checks; 59 half-frames, 12 genuine ordinary fits, actual claim/axis/import/Motor6D/presentation fixture; no native upload")

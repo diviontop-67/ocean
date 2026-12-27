@@ -1,0 +1,100 @@
+{
+  "BaseCommit": "211d353bbc2725c42e3ab65dc7594fbd5b9d1d81",
+  "HistoricalAdmissionManifestSHA256": "93e22d2afc1d409426a6caae5b14d3d42b3f6cf14ca4ba72b36731d7cd645030",
+  "Scope": "Private native receipt/safety exact source hardening only; no upload, asset ID invention, game publication, authority or visual design change.",
+  "BaseSourceTree": {
+    "Files": 166,
+    "Bytes": 5888478,
+    "SHA256": "9bad3c492e05a8dbcd652aee31990ce97a10ddb3c5348ee54a1891d5b31db6b8"
+  },
+  "Files": [
+    {
+      "Path": "docs/overhaul/GUPPY_ADAPTIVE_NATIVE_WITNESS_SUCCESSOR.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3701,
+      "SHA256": "42eb97c4179caae2b44cd9c1ff4e24a4f3109f42bde95bceb48154144a701e26",
+      "Reason": "Actual exact source-only native receipt and adaptive trust handoff; no activation."
+    },
+    {
+      "Path": "docs/overhaul/STYLIZED_MODULE_NATIVE_HANDOFF.md",
+      "BaseBytes": 8065,
+      "BaseSHA256": "78ae6317d8534d2ca27588a2045dd204d82235225b9f991f0f1eb8a44b921aee",
+      "Bytes": 8228,
+      "SHA256": "e8e2e0442fee49c14c9a481fcc45ff3b376f12b71c120c8a41e0b359aa14775c",
+      "Reason": "Private Studio equipment verifier exact actual numeric PlaceId/GameId==0 guard and targeted rejection/unchanged legacy proof."
+    },
+    {
+      "Path": "docs/overhaul/native_source_transfer/EquipmentPrivate00Guard_Transfer_Manifest.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 1594,
+      "SHA256": "8c1e92528b735be7bab369a2590db695eb0cf3d33482b9494801b5fccfd1c296",
+      "Reason": "Exact isolated independent transfer manifest."
+    },
+    {
+      "Path": "docs/overhaul/native_source_transfer/GuppyAdaptiveNativeWitness_Transfer_Manifest.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2281,
+      "SHA256": "2e734af0dff8feed4ae89c9fb5b88a5a0f7a2c64ced526ef3ad6af37801da4a1",
+      "Reason": "Exact independent source transfer manifest."
+    },
+    {
+      "Path": "src/submarine/SubmarineRigClient.luau",
+      "BaseBytes": 21195,
+      "BaseSHA256": "f06200b1ead37c65af3e53d2129181712c2ab15ba72509845f02abebe2db5c18",
+      "Bytes": 21904,
+      "SHA256": "78a3d4c69623299be3bd7971e77446f1ed050344a5dac64350b125edff7d7798",
+      "Reason": "Exact GUPPY adaptive verified native per-leaf receipt, rig hash and duplicate rejection; pose behavior, authority and legacy fallback preserved."
+    },
+    {
+      "Path": "src/submarine/SubmarineVisualRig.luau",
+      "BaseBytes": 25643,
+      "BaseSHA256": "db57c8a8f6ff391c80a6f4e610544e86e4378b3666d230d72ed62e17023f8764",
+      "Bytes": 28220,
+      "SHA256": "4d38268454ec7a48b07a72057b5a098af4806a0e2b2e0ab3397e2438afd0b5ea",
+      "Reason": "Exact GUPPY adaptive verified native per-leaf receipt, rig hash and duplicate rejection; pose behavior, authority and legacy fallback preserved."
+    },
+    {
+      "Path": "tests/test_v12_adaptive_internal_net_visual.luau",
+      "BaseBytes": 12790,
+      "BaseSHA256": "a2fce3928165450b85f34f3d0688c281857ea7e5e2dbd2e7106669dd3167ef37",
+      "Bytes": 18482,
+      "SHA256": "2858051c61b9ad226ddf353b43135ecc2f63ed76efb9905a1cf2521d20f81346",
+      "Reason": "Exact GUPPY adaptive verified native per-leaf receipt, rig hash and duplicate rejection; pose behavior, authority and legacy fallback preserved."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 28585,
+      "BaseSHA256": "982cbd89f43a250c3fe6d893145fa01b1f734604c2ad6aa47a413f5102cebae7",
+      "Bytes": 29761,
+      "SHA256": "b7b8dc0c4d05f963d3aeed137239723bd20069cc91b620c741cc03aa8a536097",
+      "Reason": "Exact successor provenance for reviewed private native visual safeguards; unchanged old assets/history."
+    },
+    {
+      "Path": "tests/test_v12_stylized_module_art.luau",
+      "BaseBytes": 14363,
+      "BaseSHA256": "5823f691a817f28fa3aa11da4df60ed05339e8d28e05706bb2e32420b4ab8914",
+      "Bytes": 15441,
+      "SHA256": "4344e9f7906ba9e72880c3a12cb6b1601d455002150639cb54da1bf7136909b3",
+      "Reason": "Private Studio equipment verifier exact actual numeric PlaceId/GameId==0 guard and targeted rejection/unchanged legacy proof."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 94174,
+      "BaseSHA256": "1016a6d68d493e0352689ee74b02460ea11894b6b5b94279ee404a3ac613953c",
+      "Bytes": 98387,
+      "SHA256": "a38389a7fc250ffe3c82069959c0b837ef9cb482f7f4d81e3a701f5bb454ddb7",
+      "Reason": "Exact successor provenance for reviewed private native visual safeguards; unchanged old assets/history."
+    },
+    {
+      "Path": "tools/native_studio/NativeStylizedEquipmentImportVerifier.luau",
+      "BaseBytes": 2923,
+      "BaseSHA256": "3c7cda857bf7328fbabcac231b2a6620ca3506a0f98768977c5d4775bda8fa93",
+      "Bytes": 3163,
+      "SHA256": "f7a6bf9e3f683844fafb9fac3676e1497a2c7169c320827cfc155311b7cb32d2",
+      "Reason": "Private Studio equipment verifier exact actual numeric PlaceId/GameId==0 guard and targeted rejection/unchanged legacy proof."
+    }
+  ]
+}

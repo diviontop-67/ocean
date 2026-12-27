@@ -1,0 +1,33 @@
+{
+  "scope": "Narrow optional local Edit helper safety correction: actual numeric native PlaceId and GameId must both be 0 before inspecting any game service; nonzero/missing/string IDs fail closed; no runtime source, native activation, upload, art or authority changes",
+  "baseCommit": "211d353bbc2725c42e3ab65dc7594fbd5b9d1d81",
+  "latestIdenticalPreimages": "211d353bbc2725c42e3ab65dc7594fbd5b9d1d81",
+  "files": {
+    "tools/native_studio/NativeStylizedEquipmentImportVerifier.luau": {
+      "beforeSHA256": "3c7cda857bf7328fbabcac231b2a6620ca3506a0f98768977c5d4775bda8fa93",
+      "afterSHA256": "f7a6bf9e3f683844fafb9fac3676e1497a2c7169c320827cfc155311b7cb32d2",
+      "beforeBytes": 2923,
+      "afterBytes": 3163,
+      "mode": "replaceExact"
+    },
+    "tests/test_v12_stylized_module_art.luau": {
+      "beforeSHA256": "5823f691a817f28fa3aa11da4df60ed05339e8d28e05706bb2e32420b4ab8914",
+      "afterSHA256": "4344e9f7906ba9e72880c3a12cb6b1601d455002150639cb54da1bf7136909b3",
+      "beforeBytes": 14363,
+      "afterBytes": 15441,
+      "mode": "replaceExact"
+    },
+    "docs/overhaul/STYLIZED_MODULE_NATIVE_HANDOFF.md": {
+      "beforeSHA256": "78ae6317d8534d2ca27588a2045dd204d82235225b9f991f0f1eb8a44b921aee",
+      "afterSHA256": "e8e2e0442fee49c14c9a481fcc45ff3b376f12b71c120c8a41e0b359aa14775c",
+      "beforeBytes": 8065,
+      "afterBytes": 8228,
+      "mode": "replaceExact"
+    }
+  },
+  "focusedActualNativeShapedChecks": 7690,
+  "deploymentUniqueDestinations": 167,
+  "newBlockingPinnedLuauDiagnostics": 0,
+  "nativeStudioVerified": false,
+  "runtimeActivation": false
+}

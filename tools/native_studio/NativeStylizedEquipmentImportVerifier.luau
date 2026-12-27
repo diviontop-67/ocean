@@ -13,6 +13,9 @@ local function unique(p,name)
 end
 local function folder(p,n)local f=unique(p,n);return if f and f:IsA('Folder')then f else nil end
 local function operatorContext()
+ -- Even an authorized Studio Edit session must be an unsaved 0/0 private
+ -- QA copy. Never inspect or stage imports in a linked historic/published place.
+ if game.PlaceId~=0 or game.GameId~=0 then return nil,'PrivateUnpublishedQAOnly'end
  local run=game:GetService('RunService');local space=game:GetService('Workspace')
  if not run:IsStudio()or run:IsRunning()or space:GetAttribute('TT_SubmarineQA')~=true then return nil,'PrivateStudioEditOnly' end
  local rs=game:GetService('ReplicatedStorage')

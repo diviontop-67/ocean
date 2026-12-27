@@ -16,19 +16,23 @@ function Client:_bind(model)
 	if model:GetAttribute("TT_V12RigReady")~=true then return nil end
 	local root=model:FindFirstChild("SubRoot")
 	local data=Rig.Get(model:GetAttribute("TT_V12FrameId"),model:GetAttribute("TT_V12RigAssetRevision"));if not root or not data then return nil end
-	local entries={};local nativeLeaves,nativeVisual
- if data.VerifiedStylized then
+	local entries={};local nativeLeaves,nativeVisual,nativeIds
+ if data.VerifiedStylized or data.InternalAdaptive then
   -- Atomic server visual clone; an incomplete/unloaded client replica
   -- is not ready to expose artist contact until its exact meshes arrive.
   nativeVisual=model:FindFirstChild("AuthoredVisual")
   if not nativeVisual or not nativeVisual:IsA("Model")or nativeVisual:GetAttribute("TT_SubRigAssetSHA256")~=data.AssetSHA256
    or nativeVisual:GetAttribute("TT_SubRigImportVerified")~=true or nativeVisual:GetAttribute("TT_NativeImportRigSHA256")~=data.NativeRigSHA256 then return nil end
-  nativeLeaves={}
-  for _,p in ipairs(nativeVisual:GetDescendants())do if p:IsA("MeshPart")then
-   if not data.Meshes[p.Name]or nativeLeaves[p.Name]or not Rig.NativeStylizedMeshId(p)
-    or p.CanCollide or p.CanTouch or p.CanQuery or not p.Massless then return nil end
-   nativeLeaves[p.Name]=p
-  end end
+  nativeLeaves={};nativeIds={}
+  for _,p in ipairs(nativeVisual:GetDescendants())do
+   if p:IsA("MeshPart")then
+    local id=Rig.NativeStylizedMeshId(p)
+    if not data.Meshes[p.Name]or nativeLeaves[p.Name]or not id
+     or p.CanCollide or p.CanTouch or p.CanQuery or not p.Massless then return nil end
+    nativeLeaves[p.Name]=p;nativeIds[p.Name]=id
+   elseif data.InternalAdaptive and (p:IsA("Bone")or p:IsA("LuaSourceContainer")or p:IsA("JointInstance")
+    or p:IsA("Constraint")or p:IsA("WeldConstraint")or p:IsA("Animator")or p:IsA("AnimationController")or p:IsA("Humanoid"))then return nil end
+  end
   for name in pairs(data.Meshes)do if not nativeLeaves[name]then return nil end end
  end
  for _,name in ipairs(data.Leaves)do
@@ -36,18 +40,29 @@ function Client:_bind(model)
 		if not motor or not motor:IsA("Motor6D")or motor.Part0~=root or not motor.Part1 then return nil end
 		local rest=motor.C0
 		local part=motor.Part1
-  local binding=nil;local rigid=nil
+  local binding=nil;local rigid=nil;local native=nil
   if data.VerifiedStylized then
    if part~=nativeLeaves[name]then return nil end
    rigid=Rig.StylizedBinding(data,name,part,rest);if not rigid then return nil end
+   native=rigid
+  elseif data.InternalAdaptive then
+   if part~=nativeLeaves[name]then return nil end
+   native=Rig.NativeAdaptiveBinding(data,name,part,rest);if not native then return nil end
+   if data.ScaleLeaves[name]then binding=native end
   end
-  if data.InternalAdaptive and data.ScaleLeaves[name]then
-   if part.Name~=name or not part:IsA("MeshPart")or not part:IsDescendantOf(model)or part.CanCollide or part.CanTouch or part.CanQuery or not part.Massless then return nil end
-   binding=Rig.AdaptiveBinding(data,name,part,rest);if not binding then return nil end
-  end
-  entries[name]={Motor=motor,Rest=rest,Offset=data.Nodes[name].IdleRoot:Inverse()*rest,Adaptive=binding,Stylized=rigid}
+  entries[name]={Motor=motor,Rest=rest,Offset=data.Nodes[name].IdleRoot:Inverse()*rest,Adaptive=binding,Stylized=rigid,Native=native}
  end
- return {Root=root,Data=data,Entries=entries,Modules={},Revision=nil,NativeLeaves=nativeLeaves,NativeVisual=nativeVisual}
+ return {Root=root,Data=data,Entries=entries,Modules={},Revision=nil,NativeLeaves=nativeLeaves,NativeVisual=nativeVisual,NativeIds=nativeIds}
+end
+local function nativeVisualCurrent(model,x)
+ if not x.NativeLeaves then return true end
+ local v=x.NativeVisual
+ if x.Data.AssetSHA256~=model:GetAttribute("TT_V12RigAssetRevision")or not v or v.Parent~=model then return false end
+ if x.Data.InternalAdaptive then
+  return v:GetAttribute("TT_SubRigAssetSHA256")==x.Data.AssetSHA256 and v:GetAttribute("TT_SubRigImportVerified")==true
+   and v:GetAttribute("TT_NativeImportRigSHA256")==x.Data.NativeRigSHA256
+ end
+ return true
 end
 local function resetModule(_,_,b)
 	-- ModuleRig binds the actual clone-specific origin object. Reset must
@@ -123,7 +138,7 @@ local function phasePose(x,raw)
  return Rig.Blend(x.Data,x.Grasp,x.To,Rig.Smooth((raw-.25)/.75))
 end
 function Client:_update(model,x,now,dt)
- if x.Data.VerifiedStylized and (x.Data.AssetSHA256~=model:GetAttribute("TT_V12RigAssetRevision")or not x.NativeVisual or x.NativeVisual.Parent~=model)then return end
+ if not nativeVisualCurrent(model,x)then return end
  local phase=model:GetAttribute("TT_V12VisualPhase")or "IDLE"
  local mode=model:GetAttribute("TT_V12VisualBossMode")
  local revision=model:GetAttribute("TT_V12VisualRevision")or 0
@@ -226,8 +241,8 @@ function Client:_update(model,x,now,dt)
      if (p.Size-size).Magnitude>.0001 then p.Size=size end
      entry.Motor.Transform=entry.Rest:Inverse()*goal
     end
-   elseif not entry.Stylized or entry.Motor.Part1==entry.Stylized.Part and not entry.Stylized.Part.CanCollide
-    and not entry.Stylized.Part.CanTouch and not entry.Stylized.Part.CanQuery and entry.Stylized.Part.Massless then
+   elseif not entry.Native or entry.Motor.Part1==entry.Native.Part and not entry.Native.Part.CanCollide
+    and not entry.Native.Part.CanTouch and not entry.Native.Part.CanQuery and entry.Native.Part.Massless then
     entry.Motor.Transform=entry.Rest:Inverse()*roots[name]*entry.Offset
    end
   end
@@ -251,7 +266,7 @@ function Client:AcceptSonar(root,actor,scanAt)
   or model:GetAttribute("TT_V12VehicleId")~=actor.VehicleId or model:GetAttribute("TT_V12OwnerUserId")~=actor.OwnerUserId
   or model:GetAttribute("TT_V12Generation")~=actor.Generation or model:GetAttribute("TT_V12FrameId")~=actor.FrameId
   or model:GetAttribute("TT_V12VisualExpeditionId")~=actor.ExpeditionId then return false end
- if x.Data.VerifiedStylized and (x.Data.AssetSHA256~=model:GetAttribute("TT_V12RigAssetRevision")or not x.NativeVisual or x.NativeVisual.Parent~=model)then return false end
+ if not nativeVisualCurrent(model,x)then return false end
  local pivot=x.Data.Nodes.SonarPivot;local marker=root:FindFirstChild("SonarPivot")
  if not pivot or not marker or not marker:IsA("Attachment")or marker.Parent~=root
   or (marker.CFrame.Position-pivot.IdleRoot.Position).Magnitude>.001 then return false end
@@ -262,7 +277,7 @@ function Client:AcceptSonar(root,actor,scanAt)
    if not node or not node.Parent then break end
    if node.Parent=="SonarPivot"then
     if entry.Motor.Parent~=root or not entry.Motor.Part1 or not entry.Motor.Part1:IsDescendantOf(model)then return false end
-    if entry.Stylized and (entry.Motor.Part1~=entry.Stylized.Part or Rig.NativeStylizedMeshId(entry.Motor.Part1)~=entry.Stylized.NativeId)then return false end
+    if entry.Native and (entry.Motor.Part1~=entry.Native.Part or Rig.NativeStylizedMeshId(entry.Motor.Part1)~=entry.Native.NativeId)then return false end
     leaves+=1;break
    end
    node=x.Data.Nodes[node.Parent]
@@ -288,15 +303,15 @@ function Client:GetCaptureMarkers(root,vehicleId,ownerUid)
   or model:GetAttribute("TT_V12VehicleId")~=vehicleId or model:GetAttribute("TT_V12OwnerUserId")~=ownerUid
   or x.Revision~=(model:GetAttribute("TT_V12VisualRevision")or 0)
   or x.Phase~=(model:GetAttribute("TT_V12VisualPhase")or "IDLE")or x.BossMode~=model:GetAttribute("TT_V12VisualBossMode")or not x.MarkerRoots then return nil end
- if x.Data.VerifiedStylized and (x.Data.AssetSHA256~=model:GetAttribute("TT_V12RigAssetRevision")or not x.NativeVisual or x.NativeVisual.Parent~=model)then return nil end
+ if not nativeVisualCurrent(model,x)then return nil end
  local now=self.World:GetServerTimeNow()
  if type(x.VisualAt)~="number"or now-x.VisualAt>.25 or now-x.VisualAt<-.20 then return nil end
  for name,entry in pairs(x.Entries)do
   local p=entry.Motor.Part1
   if entry.Motor.Parent~=root or entry.Motor.Part0~=root or not p or p.Name~=name or not p:IsDescendantOf(model) then return nil end
   if entry.Adaptive and (p~=entry.Adaptive.Part or p.CanCollide or p.CanTouch or p.CanQuery or not p.Massless)then return nil end
-  if entry.Stylized and (p~=entry.Stylized.Part or p.CanCollide or p.CanTouch or p.CanQuery or not p.Massless
-   or Rig.NativeStylizedMeshId(p)~=entry.Stylized.NativeId)then return nil end
+  if entry.Native and (p~=entry.Native.Part or p.CanCollide or p.CanTouch or p.CanQuery or not p.Massless
+   or Rig.NativeStylizedMeshId(p)~=entry.Native.NativeId)then return nil end
  end
  if x.Data.InternalAdaptive and x.Fit then
   local replicated=Rig.VerifiedAdaptiveScale(model:GetAttribute("TT_V12VisualNetScale"))
@@ -313,9 +328,11 @@ function Client:GetCaptureMarkers(root,vehicleId,ownerUid)
 end
 local function resetEntries(x)
  for _,e in pairs(x.Entries)do
-  if e.Motor.Parent==x.Root and e.Motor.Part0==x.Root and (not e.Stylized or e.Motor.Part1==e.Stylized.Part)then
+  if e.Motor.Parent==x.Root and e.Motor.Part0==x.Root and (not e.Native or e.Motor.Part1==e.Native.Part)then
    e.Motor.Transform=CFrame.new()
    local b=e.Adaptive
+   -- Restore only the exact previously bound passive clone leaf, including
+   -- when its witness vanishes during streaming. Never touch a replacement.
    if b and e.Motor.Part1==b.Part and b.Part.Parent and not b.Part.CanCollide and not b.Part.CanQuery and not b.Part.CanTouch and b.Part.Massless then b.Part.Size=b.OriginalSize end
   end
  end
@@ -331,14 +348,17 @@ function Client:Update(dt)
 		for model,x in pairs(self.Models)do
 			local valid=model.Parent==folder and x.Root.Parent==model and x.Data.AssetSHA256==model:GetAttribute("TT_V12RigAssetRevision")
 			if valid and x.NativeLeaves then
-    valid=x.NativeVisual~=nil and x.NativeVisual.Parent==model
-    if valid then for _,part in pairs(x.NativeLeaves)do if not part.Parent or not part:IsDescendantOf(x.NativeVisual)then valid=false;break end end end
+    valid=nativeVisualCurrent(model,x)
+    if valid then for name,part in pairs(x.NativeLeaves)do
+     if not part.Parent or not part:IsDescendantOf(x.NativeVisual)
+      or x.Data.InternalAdaptive and (Rig.NativeStylizedMeshId(part)~=x.NativeIds[name]or not part.Massless or part.CanTouch or part.CanCollide or part.CanQuery)then valid=false;break end
+    end end
    end
    if valid then for name,entry in pairs(x.Entries)do
     local p=entry.Motor.Part1
     if entry.Motor.Parent~=x.Root or entry.Motor.Part0~=x.Root or not p or p.Name~=name or not p:IsDescendantOf(model)
      or entry.Adaptive and (p~=entry.Adaptive.Part or not p.Massless or p.CanTouch or p.CanCollide or p.CanQuery)
-     or entry.Stylized and (p~=entry.Stylized.Part or not p.Massless or p.CanTouch or p.CanCollide or p.CanQuery or Rig.NativeStylizedMeshId(p)~=entry.Stylized.NativeId)then valid=false;break end
+     or entry.Native and (p~=entry.Native.Part or not p.Massless or p.CanTouch or p.CanCollide or p.CanQuery or Rig.NativeStylizedMeshId(p)~=entry.Native.NativeId)then valid=false;break end
    end end
 			if not valid then resetEntries(x);for slot,b in pairs(x.Modules)do resetModule(x.Root,slot,b)end;self.Models[model]=nil end
 		end
