@@ -1,0 +1,107 @@
+{
+  "BaseCommit": "598ff9ebfed9cac480086bcf21548f49ec2c9c83",
+  "Scope": "Visual-only optional GUPPY internal adaptive net presentation and exact verified native asset gate; no authority or economy",
+  "ProductionNativeImportPerformed": false,
+  "ExactNearAssetSHA256": "3d016a6da4442bc7d18645cfec730e9a7989b316eb0229c7d2373724d9bec7a1",
+  "ExactNearRigSHA256": "8aec918f18e947fed7396689e9efa888bd11db1d20ca41ad8c35abcae83e9e94",
+  "PatchFilename": "adaptive_internal_net_visual_598ff9e.patch",
+  "PatchSHA256": "66eb64710818a0bfe0a080a7330a5c7f7631bebe90164248e7d70016a2807add",
+  "Files": {
+    "docs/overhaul/ADAPTIVE_INTERNAL_NET_VISUAL_HANDOFF.md": {
+      "Status": "Add",
+      "SHA256": "782c09a77ead314ec6cceb4448abab367a1ba6df4409bda13921d79b583252b9",
+      "Bytes": 5803
+    },
+    "src/subcapture/CreatureReactionVfxRules.luau": {
+      "Status": "Modify",
+      "SHA256": "49ee98b4dd569cfc31906e1b81acc2363266ff0c5831366a930ba263b4e546d2",
+      "Bytes": 18212,
+      "PreviousSHA256": "3626e5feca8cdc11160dd317cf7d3afbec01a8475ce23037c152546e7f6590b9"
+    },
+    "src/submarine/SubmarineAdaptiveNetRules.luau": {
+      "Status": "Add",
+      "SHA256": "06d3af562a5e1d75064defcc5240795ffc8c98d8859398f9d11c6be9b2478bb4",
+      "Bytes": 4098
+    },
+    "src/submarine/SubmarineAdaptiveRigFrames.luau": {
+      "Status": "Add",
+      "SHA256": "d424dd34fb5de0f04f148db14f0a4fa4f3e7bd2ca9811510f45bb3aad7e90d5b",
+      "Bytes": 75748
+    },
+    "src/submarine/SubmarineAdaptiveRigManifest.luau": {
+      "Status": "Add",
+      "SHA256": "3cab51bf929a1af21c02ea921092ee10a3a9edc1e951e9c747a6f6a812db25a8",
+      "Bytes": 76662
+    },
+    "src/submarine/SubmarineBootstrap.server.luau": {
+      "Status": "Modify",
+      "SHA256": "9f3d6257b98b7ca7ab3fcc6c157dad0588da31ade291844126eafc27d9a9f032",
+      "Bytes": 66161,
+      "PreviousSHA256": "22b0ff72e2743d07c31966a4d70a17caac0d48f6f0f19c790f4225664be16c05"
+    },
+    "src/submarine/SubmarineClient.client.luau": {
+      "Status": "Modify",
+      "SHA256": "50665ab33f72536b274292f1be4fc7bb41269fecd62d672246f8447b0dde29bc",
+      "Bytes": 60427,
+      "PreviousSHA256": "6169a78325f50aa988c8ce35b7f93ab814a45abb89e2e7574aa903bf6a9852a2"
+    },
+    "src/submarine/SubmarineHangarPreview.luau": {
+      "Status": "Modify",
+      "SHA256": "246a5dfd847b91edc04602ae4f1edecfcffc3b063a1c444c989923e377b532f4",
+      "Bytes": 8150,
+      "PreviousSHA256": "fbd28487c6e98f32977f864bf7a28a10cdf8651fbc3061ac609609d128eb2400"
+    },
+    "src/submarine/SubmarineRigClient.luau": {
+      "Status": "Modify",
+      "SHA256": "bd1e7faf27b077dfb8c33fb99c56b763eceb44ecdba25fbb0d83aa87a089d11f",
+      "Bytes": 18429,
+      "PreviousSHA256": "29ccafbf14083037b235cde67309525c6d79cf6778c5de8e3721815c62cd2a2a"
+    },
+    "src/submarine/SubmarineVisualRig.luau": {
+      "Status": "Modify",
+      "SHA256": "1481c66795868e10966f671dfbf14cde71b7390215129217c18489971773d131",
+      "Bytes": 20668,
+      "PreviousSHA256": "6a881f3780ef4094aed7a5553876dd6119a3ab7e75f9d9f4ec0e970fdf2a7aea"
+    },
+    "src/submarine/SubmarineWorldAdapter.luau": {
+      "Status": "Modify",
+      "SHA256": "cf93607383bb69751f9bd646e2feb2aea17d632e69e1f058e7219f9d5533a621",
+      "Bytes": 24476,
+      "PreviousSHA256": "add32b2d8b8c7213df0408ffaefd39de89853de5e7cf88d38b9092c7150314e0"
+    },
+    "tests/test_v12_adaptive_internal_net_visual.luau": {
+      "Status": "Add",
+      "SHA256": "a2fce3928165450b85f34f3d0688c281857ea7e5e2dbd2e7106669dd3167ef37",
+      "Bytes": 12790
+    },
+    "tests/test_v12_client_ui_entry.luau": {
+      "Status": "Modify",
+      "SHA256": "6d7b8ae60644180cfcf132318ba9a53f10c9c64a898e150c535cb318ea26e46c",
+      "Bytes": 142632,
+      "PreviousSHA256": "290a45e2b7783ec93405753052088c65a2681582160ba12f25a0b7e58453c681"
+    },
+    "tools/generate_adaptive_submarine_rig.py": {
+      "Status": "Add",
+      "SHA256": "c2740a1fd1d7e379f0e223fa6d885026435e74b1f9c10283a73bdb05f0c7d0e7",
+      "Bytes": 7566
+    },
+    "tools/v12_deployment_manifest.json": {
+      "Status": "Modify",
+      "SHA256": "ec5b69fb886293d252b2b32de8f8b02c966b3803e0d9b45faeecc81e8c545f15",
+      "Bytes": 23917,
+      "PreviousSHA256": "421d9f560fb7ac100215daad7111543f064805441376624e83a34ddd8707068d"
+    }
+  },
+  "Gate": {
+    "AdaptiveNativeShaped": 69335,
+    "RigAbility": 6648,
+    "FourRigNativeShapedClient": 19957,
+    "WinningTransfer": 189,
+    "ActualBootstrap": 379,
+    "ActualClientEntry": 1125,
+    "DeploymentDestinations": 132,
+    "DeploymentEntrypoints": 7,
+    "DeploymentMockGuardCases": "PASS",
+    "FocusedNewLuauAnalyzer": "PASS"
+  }
+}

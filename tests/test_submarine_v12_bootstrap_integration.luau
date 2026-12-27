@@ -29,6 +29,7 @@ local CreatureCatalog=require("../src/subcapture/CreatureCatalog")
 local AqCatalog=require("../src/aquarium/AquariumCatalog")
 local CaptureRules=require("../src/subcapture/CaptureRules")
 local CompleteChallenge=require("./helpers/CompleteCaptureChallenge")
+local RealTerrainAdmission=require("../src/overhaul_world/TerrainAdmission")
 local checks=0
 local function check(v,m)checks+=1;assert(v,m or tostring(checks))end
 local function signal()
@@ -74,10 +75,10 @@ local builder=luau.load(fs.readFile("src/overhaul_world/WorldBuilder.luau"),{env
  game={GetService=function()return registry end},
 }})()
 local spatialAdapter
-local function fixture(qa,acceptedCount,withTemplates,passFixture)
+local function fixture(qa,acceptedCount,withTemplates,passFixture,terrainRequested,noTerrainModule)
  local t=1700700000;local nonce=0
  local workspace=tree("Workspace");workspace:SetAttribute("TT_GameplayExperience","SubmarineV12")
- workspace:SetAttribute("TT_SubmarineQA",qa==true);workspace:SetAttribute("VoyageRuntimeMode",if acceptedCount>0 then "Game"else "Menu")
+ workspace:SetAttribute("TT_SubmarineQA",qa==true);workspace:SetAttribute("TT_TerrainPreflightRequested",terrainRequested==true);workspace:SetAttribute("VoyageRuntimeMode",if acceptedCount>0 then "Game"else "Menu")
  function workspace:GetServerTimeNow()return t end
  local merchantObstructed=false
  function workspace:Raycast()return if merchantObstructed then {Distance=1,Instance=actualWorld}else nil end
@@ -109,7 +110,7 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
   local f=folder(parent,group)
   for n,v in pairs(items)do local m=tree("ModuleScript",n);m.Parent=f;map[m]=v end
  end
- local buildCalls,dataCalls=0,0
+ local buildCalls,dataCalls,terrainCalls=0,0,0
  local damageHook,encounterInstance,encounterOptions,motionInstance,metricsInstance,passInstance,aquariumInstance,captureInstance,researchInstance
  local privateBuilds,cosmeticRefreshes,plotUpdates=0,0,0
  local afterUnload
@@ -201,7 +202,9 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
  add(rs,"AquariumShared",{AquariumCatalog=AqCatalog,MerchantCatalog=MerchantCatalog,MonetizationCatalog=Monetization})
  add(rs,"SubmarineShared",{SubmarineConfig=Config,SubmarineInteractionContext=Context,SubmarineVisualRig=Rig})
  add(rs,"OverhaulWorldShared",{WorldConfig=W,WorldBuilder=Builder})
- add(sss,"OverhaulWorldServer",{VisitorAvatarFactory={Start=function()return nil end,Stop=function()end}})
+ local worldServer={VisitorAvatarFactory={Start=function()return nil end,Stop=function()end}}
+ if noTerrainModule~=true then worldServer.TerrainAdmission={Preflight=function(opts)terrainCalls+=1;return RealTerrainAdmission.Preflight(opts)end}end
+ add(sss,"OverhaulWorldServer",worldServer)
  add(sss,"SubmarineServer",{SubmarineSessionService={new=function(opts)motionInstance=Motion.new(opts);return motionInstance end},SubmarineWorldAdapter=Adapter,SubmarineCosmeticGear=CosmeticFixture})
  add(sss,"AquariumServer",{ProfileStore=StoreFixture,AquariumService=AquariumFixture,LegacyMigration=Migration,ResearchProgressionService={new=function(opts)researchInstance=Research.new(opts);return researchInstance end},EnvironmentalEventService=Environment,GameplayMetrics={new=function(opts)metricsInstance=Metrics.new(opts);return metricsInstance end},MerchantAccessService=MerchantAccess,PassEntitlementService=PassFixture})
  add(sss,"SubcaptureServer",{CreatureEncounterService={new=function(opts)damageHook=opts.Damage;encounterOptions=opts;encounterInstance=Encounter.new(opts);return encounterInstance end},SubCaptureService={new=function(opts)captureInstance=Capture.new(opts);return captureInstance end}})
@@ -230,7 +233,7 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
   os={time=function()return math.floor(t)end,clock=os.clock},warn=function()end,
  }})
  local success,err=pcall(chunk)
- return {Ok=success,Error=err,Workspace=workspace,RS=rs,Players=players,Run=run,Services=services,Builds=buildCalls,DataCalls=dataCalls,Metrics=metricsInstance,PassService=passInstance,PurchaseMock=purchaseMock,
+ return {Ok=success,Error=err,ActualWorld=actualWorld,TerrainPreflightCalls=terrainCalls,Workspace=workspace,RS=rs,Players=players,Run=run,Services=services,Builds=buildCalls,DataCalls=dataCalls,Metrics=metricsInstance,PassService=passInstance,PurchaseMock=purchaseMock,
   Step=step,Now=function()return t end,Damage=function(...)return damageHook(...)end,Encounter=encounterInstance,EncounterOptions=encounterOptions,Motion=motionInstance,Aquarium=aquariumInstance,Capture=captureInstance,Research=researchInstance,
   Counts=function()return privateBuilds,cosmeticRefreshes,plotUpdates end,
   SetMerchantObstruction=function(blocked)merchantObstructed=blocked==true end,
@@ -253,8 +256,11 @@ local menu=fixture(false,0,false)
 check(not menu.Ok and tostring(menu.Error):find("FIXTURE_WAIT")and menu.Builds==0 and menu.DataCalls==0,"menu does not construct V12 world or acquire a profile")
 local missing=fixture(false,1,false)
 check(missing.Ok and missing.Builds==0 and missing.DataCalls==0 and missing.Workspace:GetAttribute("TT_SubmarineRuntimeReady")~=true and type(missing.Workspace:GetAttribute("TT_SubmarineRuntimeError"))=="string","production missing art fails closed before profile acquisition")
+local deniedTerrain=fixture(false,1,false,false,true)
+check(deniedTerrain.Ok and deniedTerrain.Builds==0 and deniedTerrain.TerrainPreflightCalls==0,"non-QA cannot enter terrain preflight by request attribute")
 local boot=fixture(true,6,false)
 check(boot.Ok,tostring(boot.Error));check(boot.Builds==1 and boot.DataCalls==0 and boot.Workspace:GetAttribute("TT_SubmarineRuntimeReady")==true,"explicit Studio-only isolated memory boot")
+check(boot.TerrainPreflightCalls==0 and boot.ActualWorld:GetAttribute("TT_TerrainPreflightStatus")==nil,"default actual Bootstrap does no optional terrain work")
 local R=boot.RS.TempestTide.V12.Remotes
 check(R.SubInput:IsA("UnreliableRemoteEvent")and R.SubRelease:IsA("RemoteEvent"),"actual deployed separate input/release remotes")
 local function player(i)return boot.Players.Players[i]end
@@ -995,4 +1001,22 @@ do
 
  f.Services.Close()
 end
+-- The shared native-shaped world fixture is reused across boots, so run
+-- explicit staged status after the original default/no-runtime checks.
+local privateTerrain=fixture(true,1,false,false,true)
+check(privateTerrain.Ok and privateTerrain.TerrainPreflightCalls==1 and privateTerrain.ActualWorld:GetAttribute("TT_TerrainPreflightStatus")=="MissingTerrainRegistry","explicit private actual Bootstrap terrain request safely reports missing real registry")
+check(privateTerrain.ActualWorld:GetAttribute("TT_TerrainAdmissionActive")==false and privateTerrain.ActualWorld:GetAttribute("RadialBedSource")=="CodeNativeCanonical" and privateTerrain.ActualWorld:GetAttribute("RadialGeometryReady")==true,"actual old world and physics remain unchanged on missing terrain")
+check(privateTerrain.RS:FindFirstChild("OverhaulWorldShared"):FindFirstChild("TerrainAdmission")==nil,"terrain source never located in replicated client shared modules")
+privateTerrain.Services.Close()
+-- Reproduce a previous positive diagnostic on the fixture's reused native
+-- world, then simulate an incomplete private server sync: no stale proof.
+privateTerrain.ActualWorld:SetAttribute("TT_TerrainCandidateDigest","OldCandidate")
+privateTerrain.ActualWorld:SetAttribute("TT_TerrainPreflightVisualNodes",1119)
+privateTerrain.ActualWorld:SetAttribute("TT_TerrainPreflightProxyNodes",1850)
+privateTerrain.ActualWorld:SetAttribute("TT_TerrainPreflightSourcePassed",true)
+local partialTerrain=fixture(true,1,false,false,true,true)
+check(partialTerrain.Ok and partialTerrain.TerrainPreflightCalls==0 and partialTerrain.ActualWorld:GetAttribute("TT_TerrainPreflightStatus")=="MissingTerrainPreflightModule","partial private Studio sync does not wait or activate")
+check(partialTerrain.ActualWorld:GetAttribute("TT_TerrainAdmissionActive")==false and partialTerrain.ActualWorld:GetAttribute("RadialGeometryReady")==true and partialTerrain.Workspace:GetAttribute("TT_SubmarineRuntimeReady")==true,"partial optional preflight preserves normal old world bootstrap")
+check(partialTerrain.ActualWorld:GetAttribute("TT_TerrainCandidateDigest")==nil and partialTerrain.ActualWorld:GetAttribute("TT_TerrainPreflightVisualNodes")==0 and partialTerrain.ActualWorld:GetAttribute("TT_TerrainPreflightProxyNodes")==0 and partialTerrain.ActualWorld:GetAttribute("TT_TerrainPreflightSourcePassed")==false,"failed current preflight clears stale diagnostic proof")
+partialTerrain.Services.Close()
 print(string.format("V1.2 ACTUAL BOOTSTRAP: %d checks; exact guards, QA native world, genuine first loop, crash/escrow/rejoin/Recover, six concurrent owners + stale rejection",checks))

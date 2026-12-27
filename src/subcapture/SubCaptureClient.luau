@@ -13,6 +13,7 @@ local Capture=require(shared:WaitForChild("CaptureRules"))
 local Catalog=require(shared:WaitForChild("CreatureCatalog"))
 local AquariumCatalog=require(RS:WaitForChild("AquariumShared"):WaitForChild("AquariumCatalog"))
 local Motion=require(shared:WaitForChild("CreatureMotion"))
+local ArtTemplates=require(shared:WaitForChild("CreatureArtTemplates"))
 local ControlVfx=require(shared:WaitForChild("CreatureVfxClient"))
 local EncounterVfx=require(shared:WaitForChild("CreatureReactionVfxClient"))
 local EncounterVisualRules=require(shared:WaitForChild("CreatureReactionVfxRules"))
@@ -69,14 +70,6 @@ local function fallback(id)
 	m:PivotTo(CFrame.new())
 	return m,tail
 end
-local function findTemplate(folder,key)
-	if not folder then return nil end
-	local source=folder:FindFirstChild(key)
-	if source and (source:IsA("Model") or source:IsA("MeshPart")) then
-		if source:IsA("MeshPart") or source:FindFirstChildWhichIsA("BasePart",true) then return source end
-	end
-	return nil
-end
 local function cloneModel(source)
 	local clone=source:Clone()
 	if clone:IsA("Model") then return clone end
@@ -117,15 +110,16 @@ local function drawDashedGuide(parts,v)
 end
 local function makeVisual(folder,e,library,lod,allowFallback)
 	local sp=Catalog.Get(e.SpeciesId)
-	local template=findTemplate(library,sp.Model..(lod==0 and "" or "_LOD"..lod)) or findTemplate(library,sp.Model)
+	local template,art=ArtTemplates.Resolve(library,sp.Model,lod)
 	local model,tail
 	if template then model=cloneModel(template) elseif allowFallback then model,tail=fallback(e.SpeciesId) else return nil end
 	model.Name=e.Id
 	for _,p in ipairs(model:GetDescendants()) do if p:IsA("BasePart") then basePart(p) end end
 	local _,size=model:GetBoundingBox()
-	if size.X>.05 then model:ScaleTo(model:GetScale()*e.Length/size.X) end
+ local nativeLength=art and art.NativeLength or size.X
+	if nativeLength>.05 then model:ScaleTo(model:GetScale()*e.Length/nativeLength) end
 	model.Parent=folder;model:PivotTo(CFrame.new(e.Position))
-	local rig=Motion.Bind(model)
+	local rig=Motion.Bind(model,art)
 	local parts={}
 	for _,part in ipairs(model:GetDescendants()) do if part:IsA("BasePart") then table.insert(parts,part) end end
 	local seed=0
@@ -134,7 +128,7 @@ local function makeVisual(folder,e,library,lod,allowFallback)
 	hi.OutlineTransparency=.15;hi.DepthMode=Enum.HighlightDepthMode.Occluded;hi.Adornee=model;hi.Enabled=false;hi.Parent=model
 	-- Attack cues share one bounded local pool rather than one permanent
 	-- translucent volume (and arc segments) per visible creature.
-	return {Model=model,Tail=tail,Rig=rig,Parts=parts,MotionPhase=seed/997*math.pi*2,Highlight=hi,Snapshot=e,LastSeen=0,Template=template~=nil,LOD=lod}
+	return {Model=model,Tail=tail,Rig=rig,Parts=parts,MotionPhase=seed/997*math.pi*2,Highlight=hi,Snapshot=e,LastSeen=0,Template=template~=nil,Art=art,LOD=lod}
 end
 local function destroyVisual(x)
 	if x.Model then x.Model:Destroy() end
@@ -156,14 +150,14 @@ end
 local function makePod(folder,row,templates,allowFallback)
 	local sp=Catalog.Get(row.SpeciesId)
 	if not sp or typeof(row.Pose)~="CFrame" then return nil end
-	local template=findTemplate(templates,sp.Model.."_LOD2") or findTemplate(templates,sp.Model)
+	local template,art=ArtTemplates.Resolve(templates,sp.Model,2)
 	local model
 	if template then model=cloneModel(template) elseif allowFallback then model=fallback(row.SpeciesId) else return nil end
 	model.Name="SecuredSpecimen_"..tostring(row.Slot)
 	for _,p in ipairs(model:GetDescendants()) do if p:IsA("BasePart") then basePart(p) end end
 	local _,size=model:GetBoundingBox()
 	local maxLength=type(row.MaxLength)=="number" and math.clamp(row.MaxLength,.2,18) or row.Slot=="Boss" and 4.0 or 1.10
-	local scale=maxLength*(Catalog.Scale(row.SizeClass)/1.18)/math.max(.05,size.X)
+	local scale=maxLength*(Catalog.Scale(row.SizeClass)/1.18)/math.max(.05,art and art.NativeLength or size.X)
 	if type(row.MaxHeight)=="number" then scale=math.min(scale,row.MaxHeight/math.max(.05,size.Y)) end
 	if type(row.MaxWidth)=="number" then scale=math.min(scale,row.MaxWidth/math.max(.05,size.Z)) end
 	model:ScaleTo(model:GetScale()*scale)
@@ -184,14 +178,12 @@ local function clampAim(frame,v,mode)
 	return Vector3.new(side.X,side.Y,-forward)
 end
 function Client.ValidateTemplates(folder)
-	local missing={}
-	for _,key in ipairs(Catalog.TemplateKeys()) do
-		local template=findTemplate(folder,key)
-		local mesh=template and (template:IsA("MeshPart") and template or template:FindFirstChildWhichIsA("MeshPart",true))
-		local bone=template and template:FindFirstChildWhichIsA("Bone",true)
-		if not mesh or not bone then table.insert(missing,key) end
-	end
-	return #missing==0,missing
+ return ArtTemplates.Readiness(folder,Catalog.TemplateKeys(),false)
+end
+-- Actual source hash and native structure readiness is separately observable;
+-- ordinary legacy art and Studio QA blockouts never count as the new artwork.
+function Client.ValidateApprovedTemplates(folder)
+ return ArtTemplates.Readiness(folder,Catalog.TemplateKeys(),true)
 end
 function Client.new(opts)
 	assert(opts and opts.RequestRemote and opts.StateRemote,"Capture client remotes required")
@@ -206,6 +198,9 @@ function Client.new(opts)
 	self.Volume=makePart(self.Folder,"ExactCaptureVolume",Vector3.one,CFrame.new(),Color3.fromRGB(70,218,206),Enum.PartType.Ball)
 	self.Volume.Material=Enum.Material.ForceField;self.Volume.Transparency=1
 	self.Anchor=makePart(self.Folder,"MiremawPlate",Vector3.one,CFrame.new(),Color3.fromRGB(255,213,85),Enum.PartType.Ball);self.Anchor.Material=Enum.Material.Neon;self.Anchor.Transparency=1
+ self.PlateLight=Instance.new("PointLight");self.PlateLight.Name="VerifiedMiremawPlateGlint"
+ self.PlateLight.Color=Color3.fromRGB(255,190,85);self.PlateLight.Range=4.8;self.PlateLight.Brightness=.65
+ self.PlateLight.Shadows=false;self.PlateLight.Enabled=false;self.PlateLight.Parent=self.Anchor
 	self.Tether=makePart(self.Folder,"ContainmentTether",Vector3.one,CFrame.new(),Color3.fromRGB(83,221,183));self.Tether.Material=Enum.Material.Neon;self.Tether.Transparency=1
 	self.SnapRing=makeSegments(self.Folder,12,"SnapWindowRing")
 	self.GuideRing=makeSegments(self.Folder,10,"OptionalGuideOnly")
@@ -248,6 +243,7 @@ function Client:_clearSession()
 	for _,x in ipairs(self.SonarBlips) do x.Part:Destroy() end;table.clear(self.SonarBlips)
 	clearSegments(self.SonarRing);clearSegments(self.SnapRing);clearSegments(self.GuideRing)
 	for _,p in ipairs({self.Volume,self.Anchor,self.Tether}) do p.Transparency=1 end
+ if self.PlateLight then self.PlateLight.Enabled=false end
 	self.ControlVfx:Update({},Workspace:GetServerTimeNow(),true)
 end
 function Client:ObserveVehicle(candidate)
@@ -789,11 +785,20 @@ function Client:_draw()
    or reacted or fleeing or e.EventCue~=nil or x.LastAppliedAlpha~=alpha
   local radius=x.Rig and x.Rig.VisualRadius
   local asleep=not protected and Frustum.CanSleep(view,displayed,radius,x.DisplayedPosition,radius)
+  -- Build the same accepted cue row once. Only a real, explicitly
+  -- verified optional giant rig can consume the extra pose; all ordinary
+  -- fish and legacy rigs keep their existing tick/operation budgets.
+  local row=nil;local bossPose=nil
+  local usesExtras=x.Rig and x.Rig.ExtraEntries and #x.Rig.ExtraEntries>0
+  if e.SpeciesId=="MIREMAW"and usesExtras then
+   if freshEncounter and not hidden then row=EncounterVisualRules.Describe(e,now,owner,eye,displayed,actor)end
+   bossPose=Motion.BossPose(e.State,row,freshEncounter,acceptedTransfer)
+  end
   if not asleep then
    local basis=CFrame.lookAt(displayed,displayed+h)*CFrame.Angles(0,math.pi*.5,0)
    x.Model:PivotTo(basis);x.DisplayedPosition=displayed
    local ratio=(e.Velocity and e.Velocity.Magnitude or 0)/math.max(.1,sp.Speed)
-   Motion.Apply(x.Rig,e.SpeciesId,now,x.MotionPhase,acceptedTransfer and "CAPTURE" or fleeing and "ESCAPE" or e.State,ratio,reduced,reacted,x.LOD==0 and 30 or x.LOD==1 and 18 or 12)
+   Motion.Apply(x.Rig,e.SpeciesId,now,x.MotionPhase,acceptedTransfer and "CAPTURE" or fleeing and "ESCAPE" or e.State,ratio,reduced,reacted,x.LOD==0 and 30 or x.LOD==1 and 18 or 12,bossPose)
   end
   -- Cleanup and accepted presentation state are not culled. Avoid writing
   -- unchanged cosmetics on every frame, even for an awake fish.
@@ -807,7 +812,7 @@ function Client:_draw()
   if x.Highlight.OutlineColor~=color then x.Highlight.OutlineColor=color end
   if x.Highlight.FillTransparency~=.94 then x.Highlight.FillTransparency=.94 end
 		if freshEncounter and not hidden then
-			local row=EncounterVisualRules.Describe(e,now,owner,eye,displayed,actor)
+			if not usesExtras or e.SpeciesId~="MIREMAW"then row=EncounterVisualRules.Describe(e,now,owner,eye,displayed,actor)end
 			if row then
 				if row.Mode=="HOLDING" then
 					local root=if row.HoldOwner==owner and self.O.GetVehicleRoot then self.O.GetVehicleRoot()else self.RemoteRoots[row.HoldOwner]
@@ -941,9 +946,20 @@ function Client:_draw()
 		local q=bossContainmentCue.Progress
 		drawArc(self.SnapRing,bossContainmentCue.Position,Vector3.xAxis,Vector3.zAxis,1.7+1.4*q,math.pi,.08,Color3.fromRGB(100,210,231),.56*(1-q))
 	end
+ local plateGlow=false
 	if plate and target.Claimed~=true and (target.State=="RECOVERY" or target.State=="STUNNED" or self.State.Phase=="TETHER") then
 		self.Anchor.Size=Vector3.one*1.3;self.Anchor.CFrame=CFrame.new(plate);self.Anchor.Transparency=.25
+  local visual=self.Visuals[target.Id]
+  -- Never move the authoritative plate cue onto an animated mesh.
+  -- Optional light only illuminates the actually aligned authored plate.
+  if self.PlateLight and freshEncounter and target.SpeciesId=="MIREMAW"and visual and visual.Art and visual.Art.Mode=="Approved"then
+   plateGlow=Motion.BossPlateAligned(visual.Rig,target.BossProgress,plate,.8)
+  end
 	else self.Anchor.Transparency=1 end
+ if self.PlateLight then
+  self.PlateLight.Enabled=plateGlow
+  self.PlateLight.Brightness=if reduced then .35 else .65
+ end
 	if self.State.Phase=="TETHER" and plate and actor and actor.Pose then
 		local root=self.O.GetVehicleRoot and self.O.GetVehicleRoot()
 		local anchor=directMarker(root,"TetherVisualAnchor")

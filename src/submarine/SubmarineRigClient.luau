@@ -15,13 +15,19 @@ end
 function Client:_bind(model)
 	if model:GetAttribute("TT_V12RigReady")~=true then return nil end
 	local root=model:FindFirstChild("SubRoot")
-	local data=Rig.Get(model:GetAttribute("TT_V12FrameId"));if not root or not data then return nil end
+	local data=Rig.Get(model:GetAttribute("TT_V12FrameId"),model:GetAttribute("TT_V12RigAssetRevision"));if not root or not data then return nil end
 	local entries={}
 	for _,name in ipairs(data.Leaves)do
 		local motor=root:FindFirstChild("TT_CaptureRig_"..name)
 		if not motor or not motor:IsA("Motor6D")or motor.Part0~=root or not motor.Part1 then return nil end
 		local rest=motor.C0
-		entries[name]={Motor=motor,Rest=rest,Offset=data.Nodes[name].IdleRoot:Inverse()*rest}
+		local part=motor.Part1
+  local binding=nil
+  if data.InternalAdaptive and data.ScaleLeaves[name]then
+   if part.Name~=name or not part:IsA("MeshPart")or not part:IsDescendantOf(model)or part.CanCollide or part.CanTouch or part.CanQuery or not part.Massless then return nil end
+   binding=Rig.AdaptiveBinding(data,name,part,rest);if not binding then return nil end
+  end
+  entries[name]={Motor=motor,Rest=rest,Offset=data.Nodes[name].IdleRoot:Inverse()*rest,Adaptive=binding}
 	end
 	return {Root=root,Data=data,Entries=entries,Modules={},Revision=nil}
 end
@@ -59,6 +65,30 @@ local function isAim(phase,mode)
  return mode~="Tether"and (phase=="AIM"or phase=="DEPLOY"or phase=="CHALLENGE")
 end
 local function phasePose(x,raw)
+ if x.Data.InternalAdaptive then
+  local compact=Rig.CompactScales(x.Data)
+  if x.Phase~="RETRIEVING"or not x.Grasp then return Rig.Blend(x.Data,x.From,x.To,Rig.Smooth(raw)),compact end
+  if not x.Fit then
+   if raw<=.25 then return Rig.Blend(x.Data,x.From,x.Grasp,Rig.Smooth(raw/.25)),compact end
+   return Rig.Blend(x.Data,x.Grasp,x.To,Rig.Smooth((raw-.25)/.75)),compact
+  end
+  if raw<=.20 then return Rig.Blend(x.Data,x.From,x.Grasp,Rig.Smooth(raw/.20)),compact end
+  local frame=if raw<=.52 then 54+13*(raw-.20)/.32 elseif raw<=.86 then 67+12*(raw-.52)/.34 else 79+4*(raw-.86)/.14
+  local locals,scales=Rig.SampleAdaptive(x.Data,frame,x.Fit)
+  -- The measured net coordinates are fixed by the carved bay. Correct
+  -- only the claw's previous accepted aim, then settle to the exact
+  -- measured common handoff before that fish enters the opened basket.
+  if frame<65 then
+   local blend=1-Rig.Smooth((frame-54)/11)
+   for _,name in ipairs({"CaptureYaw","CaptureShoulder","CaptureElbow","CaptureHead"})do
+    if locals[name]and x.Grasp[name]then
+     local delta=x.Data.Nodes[name].Poses.Closed:Inverse()*x.Grasp[name]
+     locals[name]=locals[name]*CFrame.new():Lerp(delta,blend)
+    end
+   end
+  end
+  return locals,scales
+ end
  if x.Phase~="RETRIEVING"or not x.Grasp then
   return Rig.Blend(x.Data,x.From,x.To,Rig.Smooth(raw))
  end
@@ -80,12 +110,30 @@ function Client:_update(model,x,now,dt)
  local revision=model:GetAttribute("TT_V12VisualRevision")or 0
  local target=model:GetAttribute("TT_V12VisualAim")
  local aimPhase=isAim(phase,mode)
- if revision~=x.Revision or phase~=x.Phase or mode~=x.BossMode then
+ local trip=model:GetAttribute("TT_V12VisualExpeditionId")
+ local fit=nil
+ if x.Data.InternalAdaptive and phase=="RETRIEVING"and mode==nil and type(trip)=="string"and #trip>0 and trip==model:GetAttribute("TT_V12VisualNetTrip")then
+  local at=model:GetAttribute("TT_V12VisualPhaseAt")
+  local ending=model:GetAttribute("TT_V12VisualPhaseEndsAt")
+  local netAt=model:GetAttribute("TT_V12VisualNetClaimAt")
+  local netEnd=model:GetAttribute("TT_V12VisualNetClaimEnd")
+  if type(at)=="number"and type(ending)=="number"and at==netAt and ending==netEnd
+   and ending-at>=.045 and ending-at<=2.5 and now>=at-.20 and now<=ending+.10 then
+   fit=Rig.VerifiedAdaptiveScale(model:GetAttribute("TT_V12VisualNetScale"))
+  end
+ end
+ local sameFit=if fit then x.Fit~=nil and (x.Fit-fit).Magnitude<.0001 else x.Fit==nil
+ if revision~=x.Revision or phase~=x.Phase or mode~=x.BossMode or (x.Data.InternalAdaptive and (not sameFit or trip~=x.Trip))then
   local at=model:GetAttribute("TT_V12VisualPhaseAt")
   local ending=model:GetAttribute("TT_V12VisualPhaseEndsAt")
   if type(at)~="number"or type(ending)~="number"or at~=at or ending~=ending or at>now+.25 or ending<at then at=now;ending=now+.35 end
   local wasAim=isAim(x.Phase,x.BossMode)
   local prior=x.VisualLocals
+  if x.Data.InternalAdaptive and (x.Fit and not fit or x.Trip and trip~=x.Trip)then
+   -- Interrupted or replaced claims must leave the real hatch closed and
+   -- compact bag fully inside, without interpolating through hull walls.
+   prior=Rig.Preset(x.Data,"Idle");x.Locals=prior
+  end
   local start=Rig.Preset(x.Data,Rig.PhaseStart(phase,mode))
   x.From=prior or x.Locals or start
   x.Grasp=nil;x.Handoff=nil;x.NetRetract=nil
@@ -94,7 +142,7 @@ function Client:_update(model,x,now,dt)
    -- edge. Late join reconstructs the same accepted aim and elapsed stage.
    if not prior and not x.Locals then x.From=correction(x.Data,start,target)end
    x.Grasp=correction(x.Data,Rig.Preset(x.Data,"Closed"),target)
-   if x.Data.DualNet then x.Handoff=Rig.Preset(x.Data,"Handoff");x.NetRetract=Rig.Preset(x.Data,"NetRetract")end
+   if x.Data.DualNet and not x.Data.InternalAdaptive then x.Handoff=Rig.Preset(x.Data,"Handoff");x.NetRetract=Rig.Preset(x.Data,"NetRetract")end
    x.AimWeight=0
   elseif wasAim and not aimPhase then
    x.AimWeight=0
@@ -106,13 +154,13 @@ function Client:_update(model,x,now,dt)
    x.From=x.Locals or start
   end
   x.To=Rig.Preset(x.Data,Rig.PhaseTarget(phase,mode))
-  x.At=if x.Locals then now else at
+  x.At=if x.Data.InternalAdaptive and fit then at elseif x.Locals then now else at
   x.End=math.max(x.At+.045,ending);x.ServerAt=at;x.ServerEnd=ending
-  x.Revision=revision;x.Phase=phase;x.BossMode=mode
+  x.Revision=revision;x.Phase=phase;x.BossMode=mode;x.Fit=fit;x.Trip=trip
  end
  local raw=math.clamp((now-x.At)/math.max(.045,x.End-x.At),0,1)
  x.Progress=raw
- x.Locals=phasePose(x,raw)
+ x.Locals,x.Scales=phasePose(x,raw)
  local blend=1-math.exp(-math.clamp(dt,0,.1)*12)
  if aimPhase and typeof(target)=="Vector3"then
   x.Aim=if x.Aim then x.Aim:Lerp(target,blend)else target
@@ -144,14 +192,23 @@ function Client:_update(model,x,now,dt)
 	-- Only actual composed artist marker poses are exposed for client
 	-- transfer presentation, never used by CaptureRules/physics.
 	x.MarkerRoots={CaptureContact=roots.CaptureContact}
-	if x.Data.DualNet then
+	if x.Data.DualNet and (not x.Data.InternalAdaptive or x.Fit)then
 		x.MarkerRoots.ClawContact=roots.CaptureClawContact
 		x.MarkerRoots.NetContact=roots.CaptureNetContact
 		x.MarkerRoots.NetStow=roots.CaptureNetStow
 	end
 	x.VisualAt=now
 	for name,entry in pairs(x.Entries)do
-		if entry.Motor.Parent then entry.Motor.Transform=entry.Rest:Inverse()*roots[name]*entry.Offset end
+		if entry.Motor.Parent and entry.Motor.Part1 and entry.Motor.Part1:IsDescendantOf(model)then
+   if entry.Adaptive then
+    local b=entry.Adaptive;local p=b.Part
+    if entry.Motor.Part1==p and p.Massless and not p.CanCollide and not p.CanQuery and not p.CanTouch then
+     local goal,size=Rig.AdaptiveLeafPose(b,roots[name],x.Scales[name]or b.IdleScale)
+     if (p.Size-size).Magnitude>.0001 then p.Size=size end
+     entry.Motor.Transform=entry.Rest:Inverse()*goal
+    end
+   else entry.Motor.Transform=entry.Rest:Inverse()*roots[name]*entry.Offset end
+  end
 	end
 	self:_updateModules(model,x,now)
 end
@@ -209,16 +266,32 @@ function Client:GetCaptureMarkers(root,vehicleId,ownerUid)
   or x.Phase~=(model:GetAttribute("TT_V12VisualPhase")or "IDLE")or x.BossMode~=model:GetAttribute("TT_V12VisualBossMode")or not x.MarkerRoots then return nil end
  local now=self.World:GetServerTimeNow()
  if type(x.VisualAt)~="number"or now-x.VisualAt>.25 or now-x.VisualAt<-.20 then return nil end
- for _,entry in pairs(x.Entries)do
-  if entry.Motor.Parent~=root or not entry.Motor.Part1 or not entry.Motor.Part1:IsDescendantOf(model)then return nil end
+ for name,entry in pairs(x.Entries)do
+  local p=entry.Motor.Part1
+  if entry.Motor.Parent~=root or entry.Motor.Part0~=root or not p or p.Name~=name or not p:IsDescendantOf(model) then return nil end
+  if entry.Adaptive and (p~=entry.Adaptive.Part or p.CanCollide or p.CanTouch or p.CanQuery or not p.Massless)then return nil end
+ end
+ if x.Data.InternalAdaptive and x.Fit then
+  local replicated=Rig.VerifiedAdaptiveScale(model:GetAttribute("TT_V12VisualNetScale"))
+  if not replicated or (replicated-x.Fit).Magnitude>.0001 or x.Trip~=model:GetAttribute("TT_V12VisualNetTrip")
+   or x.ServerAt~=model:GetAttribute("TT_V12VisualNetClaimAt")or x.ServerEnd~=model:GetAttribute("TT_V12VisualNetClaimEnd")then return nil end
  end
  local function world(cf)return if typeof(cf)=="CFrame"then root.CFrame*cf else nil end
  local r=x.MarkerRoots;local contact=world(r.CaptureContact)
  if not contact then return nil end
- local dual=x.Data.DualNet==true and r.ClawContact~=nil and r.NetContact~=nil and r.NetStow~=nil
+ local dual=x.Data.DualNet==true and (not x.Data.InternalAdaptive or x.Fit~=nil and x.Trip==model:GetAttribute("TT_V12VisualExpeditionId"))and r.ClawContact~=nil and r.NetContact~=nil and r.NetStow~=nil
  return {CaptureContact=contact,ClawContact=if dual then world(r.ClawContact)else nil,
   NetContact=if dual then world(r.NetContact)else nil,NetStow=if dual then world(r.NetStow)else nil,
-  DualNet=dual,Phase=x.Phase,BossMode=x.BossMode,Revision=x.Revision,At=x.ServerAt,EndsAt=x.ServerEnd,Progress=x.Progress}
+  DualNet=dual,InternalAdaptive=dual and x.Data.InternalAdaptive==true,ExpeditionId=x.Trip,Phase=x.Phase,BossMode=x.BossMode,Revision=x.Revision,At=x.ServerAt,EndsAt=x.ServerEnd,Progress=x.Progress}
+end
+local function resetEntries(x)
+ for _,e in pairs(x.Entries)do
+  if e.Motor.Parent==x.Root and e.Motor.Part0==x.Root then
+   e.Motor.Transform=CFrame.new()
+   local b=e.Adaptive
+   if b and e.Motor.Part1==b.Part and b.Part.Parent and not b.Part.CanCollide and not b.Part.CanQuery and not b.Part.CanTouch and b.Part.Massless then b.Part.Size=b.OriginalSize end
+  end
+ end
 end
 function Client:Update(dt)
 	self.Elapsed+=dt
@@ -229,9 +302,13 @@ function Client:Update(dt)
 			if not self.Models[model]and model:IsA("Model")then self.Models[model]=self:_bind(model)end
 		end end
 		for model,x in pairs(self.Models)do
-			local valid=model.Parent==folder and x.Root.Parent==model
-			if valid then for _,entry in pairs(x.Entries)do if entry.Motor.Parent~=x.Root or not entry.Motor.Part1 or not entry.Motor.Part1:IsDescendantOf(model)then valid=false;break end end end
-			if not valid then for slot,b in pairs(x.Modules)do resetModule(x.Root,slot,b)end;self.Models[model]=nil end
+			local valid=model.Parent==folder and x.Root.Parent==model and x.Data.AssetSHA256==model:GetAttribute("TT_V12RigAssetRevision")
+			if valid then for name,entry in pairs(x.Entries)do
+    local p=entry.Motor.Part1
+    if entry.Motor.Parent~=x.Root or entry.Motor.Part0~=x.Root or not p or p.Name~=name or not p:IsDescendantOf(model)
+     or entry.Adaptive and (p~=entry.Adaptive.Part or not p.Massless or p.CanTouch or p.CanCollide or p.CanQuery)then valid=false;break end
+   end end
+			if not valid then resetEntries(x);for slot,b in pairs(x.Modules)do resetModule(x.Root,slot,b)end;self.Models[model]=nil end
 		end
 	end
 	local now=self.World:GetServerTimeNow()
@@ -241,7 +318,7 @@ end
 function Client:Destroy()
 	if self.Link then self.Link:Disconnect();self.Link=nil end
 	if self.Status then self.Status:Destroy();self.Status=nil end
-	for _,x in pairs(self.Models)do for _,e in pairs(x.Entries)do if e.Motor.Parent then e.Motor.Transform=CFrame.new()end end;for slot,b in pairs(x.Modules)do resetModule(x.Root,slot,b)end end
+	for _,x in pairs(self.Models)do resetEntries(x);for slot,b in pairs(x.Modules)do resetModule(x.Root,slot,b)end end
 	table.clear(self.Models)
 end
 return Client

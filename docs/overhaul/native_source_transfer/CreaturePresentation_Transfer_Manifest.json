@@ -1,0 +1,111 @@
+{
+  "BaseCommit": "0caf7b5d5ac856d73d4dfa5d9363f7c7d6fcc6c7",
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "AuthorityChanged": false,
+  "PatchSHA256": "6e928d93a2cb64112b1f315ff309e875789d43c14d61d4375a7e5b75cc7817f5",
+  "Files": [
+    {
+      "Path": "docs/overhaul/CREATURE_ART_NATIVE_HANDOFF.md",
+      "BeforeSHA256": null,
+      "AfterSHA256": "cf1ea57d58010b17dfd2397c5943b10d17ec35fefa77e785c2714220658a2fe4",
+      "Bytes": 6829
+    },
+    {
+      "Path": "docs/overhaul/CREATURE_ART_RUNTIME_POSE_PROOF.json",
+      "BeforeSHA256": null,
+      "AfterSHA256": "ee9900858ebf336a699a3f98d0aa6f24a6f007c5bccf3a5b5c5ca5a2b6d5c769",
+      "Bytes": 1481
+    },
+    {
+      "Path": "src/subcapture/CreatureArtManifest.luau",
+      "BeforeSHA256": null,
+      "AfterSHA256": "4979586e8090b4f3568d10bd0dba839868c0681d5a06568cb5ba0e7c90b2cdf4",
+      "Bytes": 40718
+    },
+    {
+      "Path": "src/subcapture/CreatureArtTemplates.luau",
+      "BeforeSHA256": null,
+      "AfterSHA256": "14a7a0bd578f3841b6bffaf1b591593cb55ef09b2f4d4a193b9c8ff1e7388e8a",
+      "Bytes": 8996
+    },
+    {
+      "Path": "src/subcapture/CreatureMotion.luau",
+      "BeforeSHA256": "09b2a5383d64064b639b0e9ebd5a498763c763fb78bbb131c9d5ff0629fb8a81",
+      "AfterSHA256": "2301050261e36b38b88d2e0bb62b453dc44f43a4c892b65539341987b0a656f9",
+      "Bytes": 11912
+    },
+    {
+      "Path": "src/subcapture/SubCaptureClient.luau",
+      "BeforeSHA256": "003cb3eca2d7d72af7b87f7c76c0ea96e78b8e2e97a52078467b90ee4518941e",
+      "AfterSHA256": "bfb3e9ac5d7acc0a3226cce45c7da2e22d8bd879f2cf484c7c0692211d2676f6",
+      "Bytes": 62160
+    },
+    {
+      "Path": "tests/test_v12_capture_client_boundaries.luau",
+      "BeforeSHA256": "ae2a37538ed29c4ae4da4cc8af556376ad5d8478e5ae74474932df23a39db38d",
+      "AfterSHA256": "d0b8649dd1087422acbf4a5df519add1805eb1b875847440ee9e68bc53070056",
+      "Bytes": 10802
+    },
+    {
+      "Path": "tests/test_v12_creature_art_rigs.luau",
+      "BeforeSHA256": null,
+      "AfterSHA256": "20ffffba14ceded9450f438e819bc36e8cc98db032303c613029011253ff3c34",
+      "Bytes": 16288
+    },
+    {
+      "Path": "tests/test_v12_creature_visual_performance.luau",
+      "BeforeSHA256": "3f81d7121af517e8a38467c8f1c1b900c9fe3ad69bf210ffe3fbeef4c89b6ff4",
+      "AfterSHA256": "07727cc4585665b277a24a379ba79a2871106d80dc15c8ba7e16407c50b39a76",
+      "Bytes": 21827
+    },
+    {
+      "Path": "tests/test_v12_ecology_client_presentation.luau",
+      "BeforeSHA256": "adb9f9b5c4b74907dc59cf9fe204c63b9a31148a1876f5195e8ab8d9afd8710d",
+      "AfterSHA256": "b736c2786328186a1fbcab0a110a6bed64e55b7c8664f30b4172ee4f2884a3c0",
+      "Bytes": 15568
+    },
+    {
+      "Path": "tests/test_v12_hud_capture_contract.luau",
+      "BeforeSHA256": "f798e5017748b8d0573a882f98f918062326909be79be0d8131549d9e58ab9af",
+      "AfterSHA256": "0804422137c5cb11491a67f3ec524fb51aac42f0bf0e7452133770b4bd4fb5c4",
+      "Bytes": 21827
+    },
+    {
+      "Path": "tests/test_v12_performance_capture_sweep.luau",
+      "BeforeSHA256": "06319ee0e43fcbcff2e6b2ab191a5cd11e47a85c9a24b325074ab4727aec2024",
+      "AfterSHA256": "5df1cc46a1ed92b2a44af2c476978f9b1346db6a1924c06c876258864980e92c",
+      "Bytes": 16586
+    },
+    {
+      "Path": "tests/test_v12_winning_transfer_focus.luau",
+      "BeforeSHA256": "78e357a2edbc633577fde539a50f2d23b66bfd527ead7bb641bacaa637a95243",
+      "AfterSHA256": "f043083214b184e1ff6709f3746864b93ae91a69d63df243494ab81d5f4dd781",
+      "Bytes": 14757
+    },
+    {
+      "Path": "tools/build_v12_creature_art_contract.py",
+      "BeforeSHA256": null,
+      "AfterSHA256": "242f497e785faaa2ba3cd965de32b103a3b560b2590ca4336656b98a3ba89ac9",
+      "Bytes": 4907
+    },
+    {
+      "Path": "tools/export_v12_boss_art_poses.luau",
+      "BeforeSHA256": null,
+      "AfterSHA256": "e2dba4e258e9b22fda58ca92e4f59629b4b143b9c74bb3ced98305ba6a758307",
+      "Bytes": 1682
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BeforeSHA256": "b214e25023012c17704561af46cfb070647547d77d485cef101d2fc8016f7221",
+      "AfterSHA256": "9bff4ce53616bd7b2e966bd6e5ff52e88b7bdc9aeca09c8da8e57f25ca5e203d",
+      "Bytes": 23904
+    },
+    {
+      "Path": "tools/verify_v12_boss_optional_pose.py",
+      "BeforeSHA256": null,
+      "AfterSHA256": "3abba29f570266fc5e0c417f9368f32884822c6b3e7590f2ab2327010dd17ae9",
+      "Bytes": 4954
+    }
+  ]
+}

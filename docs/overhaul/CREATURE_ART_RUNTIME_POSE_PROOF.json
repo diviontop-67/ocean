@@ -1,0 +1,38 @@
+{
+  "SourceSHA256": "2301050261e36b38b88d2e0bb62b453dc44f43a4c892b65539341987b0a656f9",
+  "PoseInputSHA256": "97aacfcaab72bd2acfadbeb945e4d200e569ccf60bb61b8324287f709761d49c",
+  "NativeStudioVerified": false,
+  "ActualBlenderGLBReimport": true,
+  "Variants": [
+    {
+      "Variant": "Creature_Miremaw_A.glb",
+      "SHA256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+      "Poses": 384,
+      "MaxHorizontalRadius": 30.01999094231905,
+      "MaxVerticalHalf": 9.831238744611518,
+      "PlateError": 0.009311602094818554,
+      "JawWeightedVertexMotion": 1.5156184184154164,
+      "LureWeightedVertexMotion": 0.16570073623766882
+    },
+    {
+      "Variant": "Creature_Miremaw_A_LOD1.glb",
+      "SHA256": "51150ceed1a3900276f23c62e36cee8bacb24fa36d43a0b2325b19dfa04606d0",
+      "Poses": 384,
+      "MaxHorizontalRadius": 30.019989991185344,
+      "MaxVerticalHalf": 9.803735931596966,
+      "PlateError": 0.009310271072309355,
+      "JawWeightedVertexMotion": 1.5132862599532504,
+      "LureWeightedVertexMotion": 0.16569935930030172
+    },
+    {
+      "Variant": "Creature_Miremaw_A_LOD2.glb",
+      "SHA256": "87750aa124cb0f4499359dc27a095e918a21300f6ec22fa93be8a864cb168174",
+      "Poses": 384,
+      "MaxHorizontalRadius": 30.063697469201372,
+      "MaxVerticalHalf": 9.818009639643874,
+      "PlateError": 0.011023597693213245,
+      "JawWeightedVertexMotion": 1.515489522711107,
+      "LureWeightedVertexMotion": 0.16594060858472906
+    }
+  ]
+}

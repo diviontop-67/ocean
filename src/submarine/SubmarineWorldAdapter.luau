@@ -262,7 +262,7 @@ function Adapter:FilterMotion(_,frame,old,candidate,dt)
 end
 
 function Adapter:_authored(root,model,frame,pose)
-	local source=self.Templates and self.Templates:FindFirstChild(frame.Id)
+	local source=Rig.SelectTemplate(self.Templates,frame.Id)
 	if not source or not source:IsA("Model")then return nil end
 	local clone=source:Clone();clone.Name="AuthoredVisual"
 	local marker=clone:FindFirstChild("SubRoot",true)

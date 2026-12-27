@@ -3,7 +3,7 @@
 local fs=require("@lune/fs");local luau=require("@lune/luau");local rb=require("@lune/roblox")
 local V,V2,CF=rb.Vector3,rb.Vector2,rb.CFrame
 local Rules=require("../src/subcapture/CaptureRules")
-local modules={AquariumCatalog=require("../src/aquarium/AquariumCatalog"),VisualFrustum=require("../src/overhaul_world/VisualFrustum"),CaptureRules=Rules,CreatureCatalog=require("../src/subcapture/CreatureCatalog"),CreatureMotion=require("../src/subcapture/CreatureMotion"),CreatureVfxClient={},CreatureReactionVfxClient={},CreatureReactionVfxRules=require("../src/subcapture/CreatureReactionVfxRules"),CreatureVfxTiming=require("../src/subcapture/CreatureVfxTiming"),ArcadeControlRules=require("../src/subcapture/ArcadeControlRules"),SubmarinePodPresentation={}}
+local modules={AquariumCatalog=require("../src/aquarium/AquariumCatalog"),VisualFrustum=require("../src/overhaul_world/VisualFrustum"),CaptureRules=Rules,CreatureCatalog=require("../src/subcapture/CreatureCatalog"),CreatureArtTemplates=require("../src/subcapture/CreatureArtTemplates"),CreatureMotion=require("../src/subcapture/CreatureMotion"),CreatureVfxClient={},CreatureReactionVfxClient={},CreatureReactionVfxRules=require("../src/subcapture/CreatureReactionVfxRules"),CreatureVfxTiming=require("../src/subcapture/CreatureVfxTiming"),ArcadeControlRules=require("../src/subcapture/ArcadeControlRules"),SubmarinePodPresentation={}}
 local worldSolid,terrain,invisible={Name="World"},{Name="Terrain"},{Name="InvisibleSubRoot"}
 local sid="world-alpha";local uid=18
 local player={UserId=uid,GetAttribute=function()return nil end}

@@ -93,7 +93,20 @@ function R.TransferPose(e,window,markers,reduced)
  local claw=contact
  if contact and markers.DualNet==true and window.FrameId=="GUPPY-01"then
   local c,n,s=marker(markers.ClawContact),marker(markers.NetContact),marker(markers.NetStow)
-  if c and n and s then
+  if c and n and s and markers.InternalAdaptive==true then
+   if markers.ExpeditionId~=window.SessionId or math.abs(markers.At-window.ClaimAt)>.002 or math.abs(markers.EndsAt-window.ClaimEndsAt)>.002 then
+    return {Position=source,Heading=h,Alpha=R.Smooth(math.clamp((f-.76)/.20,0,1)),Mode="NoMarker"}
+   end
+   if t<=.20 then target=c;pos=source:Lerp(c,R.Smooth(t/.20))
+   elseif t<=.52 then pos=c;target=n -- hold true moving claw while the net leaves the bay
+   elseif t<=.605 then pos=c:Lerp(s,R.Smooth((t-.52)/.085));target=s
+   else pos=s;target=s end
+   -- Disappear inside the actual closed bag before it physically folds
+   -- and crosses the hatch. This is not a secure-result or receipt.
+   alpha=R.Smooth(math.clamp((t-.605)/.085,0,1))
+   if target and (target-pos).Magnitude>.04 then h=R.Unit(target-pos,h)end
+   return {Position=pos,Heading=h,Alpha=alpha,Mode="DualNet"}
+  elseif c and n and s then
    if t<=.20 then target=c;pos=source:Lerp(c,R.Smooth(t/.20))
    elseif t<=.52 then target=n;pos=c:Lerp(n,R.Smooth((t-.20)/.32))
    elseif t<=.86 then target=s;pos=n:Lerp(s,R.Smooth((t-.52)/.34))

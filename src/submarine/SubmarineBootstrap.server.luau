@@ -71,7 +71,7 @@ if not QA then
 	if not modulesReady then fail(moduleReason);return end
 	if not templates or not submarineTemplates then fail("Missing imported V1.2 templates");return end
 	for id in pairs(C.Frames)do
-		local t=submarineTemplates:FindFirstChild(id)
+		local t=VisualRig.SelectTemplate(submarineTemplates,id)
 		local marker=t and t:FindFirstChild("SubRoot",true)
 		local axis=t and t:GetAttribute("TT_SubAxis")
 		if not t or not t:IsA("Model")or not marker or (not marker:IsA("BasePart")and not marker:IsA("Attachment"))
@@ -82,6 +82,32 @@ if not QA then
 end
 local world,why=WorldBuilder.Build(Workspace,{templates=templates and templates:FindFirstChild("World"),allowFallback=QA,catalog=AquariumCatalog})
 if not world then fail(why or "WorldBuildFailed");return end
+-- Stage-1 authored terrain preflight is deliberately private, explicit and
+-- non-admitting. The actual canonical floor/region/physics and current art
+-- remain exactly as built even when native templates pass this source gate.
+if QA and Workspace:GetAttribute("TT_TerrainPreflightRequested")==true then
+ -- Optional server-only source never replicates to a client. A partial
+ -- private Studio sync cannot wait indefinitely or block the old world.
+ local terrainFolder=ServerScriptService:FindFirstChild("OverhaulWorldServer")
+ local source=terrainFolder and terrainFolder:FindFirstChild("TerrainAdmission")
+ local available=source~=nil and source:IsA("ModuleScript")
+ local checked,result=false,nil
+ if available then
+  checked,result=pcall(function()
+   local Admission=require(source)
+   return Admission.Preflight({Requested=true,PrivateStudio=true,Templates=templates,WorldConfig=WorldConfig,Frames=C.Frames})
+  end)
+ end
+ world:SetAttribute("TT_TerrainAdmissionActive",false)
+ world:SetAttribute("TT_TerrainPreflightStatus",if not available then "MissingTerrainPreflightModule" elseif checked and result then result.Status else "PreflightError")
+ -- All requested-run diagnostics belong to this exact result; never
+ -- retain stale positive counts or a previous candidate on a partial sync.
+ local proof=if checked and type(result)=="table"then result else nil
+ world:SetAttribute("TT_TerrainCandidateDigest",if proof then proof.CandidateDigest else nil)
+ world:SetAttribute("TT_TerrainPreflightVisualNodes",if proof then proof.VisualNodes or 0 else 0)
+ world:SetAttribute("TT_TerrainPreflightProxyNodes",if proof then proof.ProxyNodes or 0 else 0)
+ world:SetAttribute("TT_TerrainPreflightSourcePassed",proof~=nil and proof.SourcePreview==true)
+end
 local visitorTemplates=if templates then VisitorFactory.Start(templates)else nil
 if visitorTemplates then VisitorFactory.MountMerchants(world,visitorTemplates)end
 local sid=Http:GenerateGUID(false)

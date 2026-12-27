@@ -84,7 +84,7 @@ local function countApply(...)
  currentCounters.Motion+=1;local ok,writes=Motion.Apply(...);currentCounters.Bones+=writes;return ok,writes
 end
 local function factory()return {Update=function()end,Clear=function()end,Destroy=function()end}end
-local modules={AquariumCatalog=require("../src/aquarium/AquariumCatalog"),VisualFrustum=F,CaptureRules=Capture,CreatureCatalog=Catalog,CreatureMotion={Bind=Motion.Bind,Reset=Motion.Reset,Apply=countApply},CreatureVfxClient={new=factory},CreatureReactionVfxClient={new=factory},CreatureReactionVfxRules=Reaction,CreatureVfxTiming=Timing,ArcadeControlRules=require('../src/subcapture/ArcadeControlRules'),SubmarinePodPresentation=Pods}
+local modules={AquariumCatalog=require("../src/aquarium/AquariumCatalog"),VisualFrustum=F,CaptureRules=Capture,CreatureCatalog=Catalog,CreatureArtTemplates=require("../src/subcapture/CreatureArtTemplates"),CreatureMotion={Bind=Motion.Bind,Reset=Motion.Reset,Apply=countApply},CreatureVfxClient={new=factory},CreatureReactionVfxClient={new=factory},CreatureReactionVfxRules=Reaction,CreatureVfxTiming=Timing,ArcadeControlRules=require('../src/subcapture/ArcadeControlRules'),SubmarinePodPresentation=Pods}
 local services={ReplicatedStorage={WaitForChild=function()return ns end},RunService=Run,Workspace=ws,UserInputService={TouchEnabled=false,KeyboardEnabled=true},GuiService={ReducedMotionEnabled=false},Players={LocalPlayer=player},VRService=vr}
 local env={game={GetService=function(_,name)return services[name]end},require=function(name)return assert(modules[name],name)end,Instance=rb.Instance,Enum=rb.Enum,Vector3=V,Vector2=V2,CFrame=CF,Color3=rb.Color3,UDim2=rb.UDim2,UDim=rb.UDim}
 local Client=luau.load(fs.readFile('src/subcapture/SubCaptureClient.luau'),{environment=env})()

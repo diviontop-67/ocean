@@ -15,6 +15,7 @@ local C3=if script then Color3 else RB.Color3
 local I=if script then Instance else RB.Instance
 local E=if script then Enum else RB.Enum
 local Preview={};Preview.__index=Preview
+function Preview.SelectTemplate(folder,id)return Fleet.SelectTemplate(folder,id)end
 local function markerPose(m)
  if not m then return nil end
  if m:IsA("BasePart")then return m.CFrame end

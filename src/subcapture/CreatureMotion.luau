@@ -56,6 +56,46 @@ function Motion.Angle(species,kind,index,side,time,phase,state,speed,reduced,rea
 	if reaction and state~="STUNNED" then bend+=math.sin(time*TAU*8+index)*3 end
 	return math.rad(math.clamp(bend*amp,-42,42))
 end
+-- Optional artist-authored jaw/lure movement is a cosmetic pose only.
+-- The caller supplies a validated accepted reaction row, never a contact,
+-- player hit, or guessed elapsed transition. Stale cues return neutral.
+function Motion.BossPose(state,row,fresh,acceptedTransfer)
+ if fresh~=true or acceptedTransfer then return nil end
+ if type(row)=="table"and row.SpeciesId=="MIREMAW"then
+  local progress=math.clamp(finite(row.Progress,0),0,1)
+  if state=="TELL"and row.Mode=="TELL" then return {Mode="TELL",Progress=progress}end
+  if state=="ACTIVE"and row.Mode=="ACTIVE" then return {Mode="ACTIVE",Progress=progress}end
+  local beat=row.Beat
+  if type(beat)=="table"then
+   local name=beat.Kind
+   local hold=(name=="Clamp"or name=="Lift"or name=="Roll"or name=="Dive")
+    and state=="HOLDING"and (row.Mode=="HOLDING"or row.Mode=="BEAT")
+   local release=name=="Release"and row.Mode=="BEAT"and (state=="RECOVERY"or state=="STUNNED")
+   if hold or release then return {Mode=name,Progress=math.clamp(finite(beat.Progress,0),0,1)}end
+  end
+ end
+ if state=="CRUISE"or state=="RECOVERY"or state=="STUNNED"then return {Mode=state,Progress=0}end
+ return nil
+end
+function Motion.BossAngles(time,phase,pose,reduced)
+ if type(pose)~="table"then return 0,0 end
+ local f=finite(time,0)*.65*TAU+finite(phase,0)
+ local p=math.clamp(finite(pose.Progress,0),0,1)
+ local mode=pose.Mode;local jaw,lure=0,0
+ if mode=="CRUISE"then jaw=1.1+.65*math.sin(f);lure=1.65*math.sin(f+.4)
+ elseif mode=="RECOVERY"then jaw=.6+.40*math.sin(f);lure=1.0*math.sin(f+.4)
+ elseif mode=="STUNNED"then jaw=.2;lure=.28*math.sin(f*.58)
+ elseif mode=="TELL"then jaw=1.1+4.5*p;lure=2.5*math.sin(f+.4)
+ elseif mode=="ACTIVE"then jaw=3.7+1.9*math.sin(math.pi*p);lure=2.5*math.sin(f+.4)
+ elseif mode=="Clamp"or mode=="Lift"or mode=="Roll"or mode=="Dive"then
+  -- The real accepted hold changes posture, never a fabricated jaw-to-hull
+  -- constraint or unverified collision animation. Subtle natural articulation.
+  jaw=.45+1.0*math.sin(f)^2;lure=1.8*math.sin(f+.4)
+ elseif mode=="Release"then jaw=1.0+3.4*math.sin(math.pi*p);lure=2.0*math.sin(f+.4)
+ end
+ local scale=if reduced then .70 else 1
+ return math.rad(math.clamp(jaw,0,6)*scale),math.rad(math.clamp(lure,-2.5,2.5)*scale)
+end
 local function finiteVector(v)
  return typeof(v)=="Vector3" and finite(v.X,nil)~=nil and finite(v.Y,nil)~=nil and finite(v.Z,nil)~=nil
 end
@@ -96,8 +136,10 @@ function Motion.VisualRadius(model,root,descendants)
  end)
  return if ok then result else nil
 end
-function Motion.Bind(model)
+function Motion.Bind(model,capability)
 	local entries,groups={},{}
+ local extras,plates={},{}
+ local optional=type(capability)=="table"and capability.Mode=="Approved"and capability.BossExtras==true and capability.LeafCount==2
 	local ok,root=pcall(function() return model:GetPivot() end)
 	if not ok then return {Entries={},Groups={},Overflow=true} end
 	local descendants=model:GetDescendants()
@@ -117,28 +159,68 @@ function Motion.Bind(model)
 				local g=groups[key]
 				if not g then g={Kind=kind,Index=index,Side=side,Entries={}};groups[key]=g end
 				table.insert(g.Entries,entry)
+   elseif optional and (b.Name=="Jaw"or b.Name=="Lure")then
+    local success,entry=pcall(function()
+     -- Blender +Y (jaw pitch) converts to source local -Z; lure yaw
+     -- is source up. Measure the cloned Bone rest basis, not euler guesses.
+     local worldAxis=if b.Name=="Jaw"then root.LookVector else root.UpVector
+     return {Bone=b,Axis=b.WorldCFrame:VectorToObjectSpace(worldAxis).Unit,Base=b.Transform,Kind=b.Name}
+    end)
+    if success then table.insert(extras,entry)else optional=false end
+   elseif optional and (b.Name=="PlateAnchor_01"or b.Name=="PlateAnchor_02")then
+    plates[b.Name]=plates[b.Name]or{};table.insert(plates[b.Name],b)
 			end
 		end
 	end
-	return {Entries=entries,Groups=groups,Overflow=false,VisualRadius=Motion.VisualRadius(model,root,descendants)}
+ local jaw,lure=0,0
+ for _,e in ipairs(extras)do if e.Kind=="Jaw"then jaw+=1 else lure+=1 end end
+ -- Both actual imported skin leaves must contain their exact extras. A
+ -- partial clone is ordinary body animation, never one half of a mouth.
+ if not optional or jaw~=2 or lure~=2 or #(plates.PlateAnchor_01 or{})~=2 or #(plates.PlateAnchor_02 or{})~=2 then extras={};plates={}end
+	return {Entries=entries,Groups=groups,ExtraEntries=extras,Plates=plates,Overflow=false,VisualRadius=Motion.VisualRadius(model,root,descendants)}
 end
 function Motion.Reset(rig)
 	if not rig then return 0 end
 	local n=0
 	for _,e in ipairs(rig.Entries) do if e.Bone.Parent then e.Bone.Transform=e.Base;n+=1 end end
-	rig.Tick=nil;return n
+ for _,e in ipairs(rig.ExtraEntries or{})do if e.Bone.Parent then e.Bone.Transform=e.Base;n+=1 end end
+	rig.Tick=nil;rig.BossMode=nil;return n
 end
-function Motion.Apply(rig,species,time,phase,state,speed,reduced,reaction,hz)
+function Motion.Apply(rig,species,time,phase,state,speed,reduced,reaction,hz,bossPose)
 	if not rig or rig.Overflow or #rig.Entries==0 then return false,0 end
 	local rate=math.clamp(finite(hz,24),8,30);local tick=math.floor(finite(time,0)*rate)
-	if rig.Tick==tick and rig.State==state and rig.Reaction==reaction then return true,0 end
+ local extras=rig.ExtraEntries or{}
+ local pose=if species=="MIREMAW"and #extras>0 and type(bossPose)=="table"then bossPose else nil
+ local mode=pose and pose.Mode or nil
+	if rig.Tick==tick and rig.State==state and rig.Reaction==reaction and rig.BossMode==mode and rig.Reduced==reduced then return true,0 end
 	for _,e in ipairs(rig.Entries) do if not e.Bone.Parent then Motion.Reset(rig);return false,0 end end
-	rig.Tick=tick;rig.State=state;rig.Reaction=reaction
+ for _,e in ipairs(extras)do if not e.Bone.Parent then Motion.Reset(rig);return false,0 end end
+	rig.Tick=tick;rig.State=state;rig.Reaction=reaction;rig.BossMode=mode;rig.Reduced=reduced
 	local n=0;local t=tick/rate
 	for _,g in pairs(rig.Groups) do
 		local angle=Motion.Angle(species,g.Kind,g.Index,g.Side,t,phase,state,speed,reduced,reaction)
 		for _,e in ipairs(g.Entries) do e.Bone.Transform=e.Base*CF.fromAxisAngle(e.Axis,angle);n+=1 end
 	end
+ if #extras>0 then
+  local jaw,lure=Motion.BossAngles(t,phase,pose,reduced)
+  for _,e in ipairs(extras)do
+   e.Bone.Transform=e.Base*CF.fromAxisAngle(e.Axis,if e.Kind=="Jaw"then jaw else lure);n+=1
+  end
+ end
 	return true,n
+end
+-- Read only the verified actual duplicate skin anchors. The server-provided
+-- plate point remains the gameplay/aim/VFX anchor; never return a substitute
+-- when imported geometry is partial or misaligned.
+function Motion.BossPlateAligned(rig,progress,serverPoint,tolerance)
+ if not rig or not rig.Plates or not finiteVector(serverPoint)or not finite(progress,nil)or progress%1~=0 or progress<0 or progress>2 then return false end
+ local key=if progress<1 then "PlateAnchor_01"else "PlateAnchor_02"
+ local ps=rig.Plates[key];if not ps or #ps~=2 then return false end
+ local limit=math.clamp(finite(tolerance,.6),.05,.9)
+ for _,b in ipairs(ps)do
+  local ok,p=pcall(function()return b.Parent and b.TransformedWorldCFrame.Position end)
+  if not ok or not finiteVector(p)or (p-serverPoint).Magnitude>limit then return false end
+ end
+ return true
 end
 return Motion

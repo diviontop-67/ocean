@@ -51,6 +51,14 @@ assert hashlib.sha256(STYLE_B.read_bytes()).hexdigest()=='c59aa60a1ca5b55d62afc4
 style_b_successor=json.loads(STYLE_B.read_text())
 AMBIENT=ROOT/'docs/overhaul/OCEAN_AMBIENT_SUCCESSOR_MANIFEST.json'
 ambient_successor=json.loads(AMBIENT.read_text())
+assert hashlib.sha256(AMBIENT.read_bytes()).hexdigest()=='d66fe2362dc718cf403418cd778146912a78a9d3723cc177c91a5de8dd249c16'
+NATIVE=ROOT/'docs/overhaul/OCEAN_NATIVE_SOURCE_SUCCESSOR_MANIFEST.json'
+native_successor=json.loads(NATIVE.read_text())
+EXPECTED_NATIVE_AUDIO_DELTAS={
+    'src/submarine/SubmarineClient.client.luau',
+    'tests/test_v12_audio_selection.py',
+    'tools/v12_deployment_manifest.json',
+}
 EXPECTED_AMBIENT_AUDIO_DELTAS={
     'src/submarine/SubmarineClient.client.luau',
     'tests/test_v12_audio_selection.py',
@@ -165,7 +173,7 @@ EXPECTED_VISUAL_GENERATORS={
  ]
 }
 def digest(data):return hashlib.sha256(data).hexdigest()
-def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor,radial=radial_successor,style_b=style_b_successor,ambient=ambient_successor):
+def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor,radial=radial_successor,style_b=style_b_successor,ambient=ambient_successor,native=native_successor):
     assert current['BaseAudioCommit']=='7c36ae9e06ae345fadc749ebdefb26f68e17dc7d'
     assert current['OriginalSelectionManifestSHA256']==digest(P.read_bytes())
     selected={row['Path']:row for row in historical['SelectedPaths']}
@@ -248,6 +256,12 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
     ambient_audio={p:r for p,r in ambientrows.items() if p in selected}
     assert set(ambient_audio)==EXPECTED_AMBIENT_AUDIO_DELTAS
     assert all(not p.startswith('assets/') for p in ambientrows)
+    assert native['BaseCommit']=='807398ca4871a8a07fbf3cf486e75b45e4bc161a'
+    assert native['HistoricalAmbientManifestSHA256']==digest(AMBIENT.read_bytes())
+    native_rows={r['Path']:r for r in native['Files']};assert len(native_rows)==len(native['Files'])
+    native_audio={p:r for p,r in native_rows.items() if p in selected}
+    assert set(native_audio)==EXPECTED_NATIVE_AUDIO_DELTAS
+    assert all(not p.startswith(('assets/','art/')) for p in native_rows)
     def exact_current(path,data,sha,n):
         if path in ret_audio:
             r=ret_audio[path]
@@ -288,6 +302,10 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
             sha,n=row['SHA256'],row['Bytes']
         if path in ambient_audio:
             row=ambient_audio[path]
+            assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
+            sha,n=row['SHA256'],row['Bytes']
+        if path in native_audio:
+            row=native_audio[path]
             assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
             sha,n=row['SHA256'],row['Bytes']
         assert digest(data)==sha and len(data)==n,path
@@ -393,3 +411,6 @@ must_fail(lambda:selection_integrity(m,successor,style_b=wrong_style))
 
 wrong_ambient=copy.deepcopy(ambient_successor);wrong_ambient['Files'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,ambient=wrong_ambient))
+
+wrong_native=copy.deepcopy(native_successor);wrong_native['Files'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,native=wrong_native))

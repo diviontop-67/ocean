@@ -721,6 +721,158 @@ EXPECTED_AMBIENT_PATHS={
     'tools/v12_deployment_manifest.json',
 }
 EXPECTED_AMBIENT_NEW_SOURCE={'src/overhaul_world/OceanDecorativePresentation.luau'}
+# Exact opt-in authored native source successor. No published IDs/activation.
+OCEAN_NATIVE_BASE='807398ca4871a8a07fbf3cf486e75b45e4bc161a'
+HISTORICAL_AMBIENT_SHA='d66fe2362dc718cf403418cd778146912a78a9d3723cc177c91a5de8dd249c16'
+NATIVE_BASE_SOURCE={'Files': 129, 'Bytes': 3531449, 'SHA256': '0f0618c960a4819b8360d21158a906e0e3ea00e2ee9a62509c8a6d07c06bda2f'}
+EXPECTED_NATIVE_PATHS={
+    'docs/overhaul/ADAPTIVE_INTERNAL_NET_VISUAL_HANDOFF.md',
+    'docs/overhaul/CREATURE_ART_NATIVE_HANDOFF.md',
+    'docs/overhaul/CREATURE_ART_RUNTIME_POSE_PROOF.json',
+    'docs/overhaul/TERRAIN_ADMISSION_STAGE1.md',
+    'docs/overhaul/TERRAIN_SOURCE_DATA_MANIFEST.json',
+    'docs/overhaul/native_source_transfer/AdaptiveInternalNet_Transfer_Manifest.json',
+    'docs/overhaul/native_source_transfer/CreaturePresentation_Transfer_Manifest.json',
+    'docs/overhaul/native_source_transfer/TerrainStage1_Transfer_Manifest.json',
+    'src/overhaul_world/TerrainAdmission.luau',
+    'src/overhaul_world/TerrainArtLOD1_DeepGrotto.luau',
+    'src/overhaul_world/TerrainArtLOD1_Rootmaze.luau',
+    'src/overhaul_world/TerrainArtLOD1_SaltglassReach.luau',
+    'src/overhaul_world/TerrainArtLOD1_Sunlit_and_Apron.luau',
+    'src/overhaul_world/TerrainArtNear_DeepGrotto.luau',
+    'src/overhaul_world/TerrainArtNear_Rootmaze.luau',
+    'src/overhaul_world/TerrainArtNear_SaltglassReach.luau',
+    'src/overhaul_world/TerrainArtNear_Sunlit_and_Apron.luau',
+    'src/overhaul_world/TerrainChunkManifest.luau',
+    'src/overhaul_world/TerrainConvexPage01.luau',
+    'src/overhaul_world/TerrainConvexPage02.luau',
+    'src/overhaul_world/TerrainConvexPage03.luau',
+    'src/overhaul_world/TerrainConvexPage04.luau',
+    'src/overhaul_world/TerrainConvexPage05.luau',
+    'src/overhaul_world/TerrainConvexPage06.luau',
+    'src/overhaul_world/TerrainConvexPage07.luau',
+    'src/overhaul_world/TerrainConvexPage08.luau',
+    'src/overhaul_world/TerrainConvexPage09.luau',
+    'src/overhaul_world/TerrainConvexPage10.luau',
+    'src/overhaul_world/TerrainConvexPage11.luau',
+    'src/overhaul_world/TerrainConvexPage12.luau',
+    'src/overhaul_world/TerrainConvexPage13.luau',
+    'src/overhaul_world/TerrainConvexPage14.luau',
+    'src/overhaul_world/TerrainConvexRules.luau',
+    'src/overhaul_world/TerrainDataLoader.luau',
+    'src/overhaul_world/TerrainGeometryIndex.luau',
+    'src/overhaul_world/TerrainPlacementValidator.luau',
+    'src/subcapture/CreatureArtManifest.luau',
+    'src/subcapture/CreatureArtTemplates.luau',
+    'src/subcapture/CreatureMotion.luau',
+    'src/subcapture/CreatureReactionVfxRules.luau',
+    'src/subcapture/SubCaptureClient.luau',
+    'src/submarine/SubmarineAdaptiveNetRules.luau',
+    'src/submarine/SubmarineAdaptiveRigFrames.luau',
+    'src/submarine/SubmarineAdaptiveRigManifest.luau',
+    'src/submarine/SubmarineBootstrap.server.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'src/submarine/SubmarineHangarPreview.luau',
+    'src/submarine/SubmarineRigClient.luau',
+    'src/submarine/SubmarineVisualRig.luau',
+    'src/submarine/SubmarineWorldAdapter.luau',
+    'tests/fixtures/terrain_reference_cases.json',
+    'tests/test_submarine_v12_bootstrap_integration.luau',
+    'tests/test_v12_adaptive_internal_net_visual.luau',
+    'tests/test_v12_audio_selection.py',
+    'tests/test_v12_capture_client_boundaries.luau',
+    'tests/test_v12_client_ui_entry.luau',
+    'tests/test_v12_creature_art_rigs.luau',
+    'tests/test_v12_creature_visual_performance.luau',
+    'tests/test_v12_ecology_client_presentation.luau',
+    'tests/test_v12_hud_capture_contract.luau',
+    'tests/test_v12_ocean_additive_art.py',
+    'tests/test_v12_performance_capture_sweep.luau',
+    'tests/test_v12_terrain_convex_source.luau',
+    'tests/test_v12_terrain_native_preflight.luau',
+    'tests/test_v12_terrain_placement_candidate.luau',
+    'tests/test_v12_terrain_source_data.py',
+    'tests/test_v12_ui_selection.py',
+    'tests/test_v12_winning_transfer_focus.luau',
+    'tools/build_v12_creature_art_contract.py',
+    'tools/check_v12_deployment.py',
+    'tools/export_v12_boss_art_poses.luau',
+    'tools/generate_adaptive_submarine_rig.py',
+    'tools/generate_terrain_admission.py',
+    'tools/generate_terrain_reference_cases.py',
+    'tools/v12_deployment_manifest.json',
+    'tools/verify_v12_boss_optional_pose.py',
+}
+EXPECTED_NATIVE_NEW_SOURCE={
+    'src/overhaul_world/TerrainAdmission.luau',
+    'src/overhaul_world/TerrainArtLOD1_DeepGrotto.luau',
+    'src/overhaul_world/TerrainArtLOD1_Rootmaze.luau',
+    'src/overhaul_world/TerrainArtLOD1_SaltglassReach.luau',
+    'src/overhaul_world/TerrainArtLOD1_Sunlit_and_Apron.luau',
+    'src/overhaul_world/TerrainArtNear_DeepGrotto.luau',
+    'src/overhaul_world/TerrainArtNear_Rootmaze.luau',
+    'src/overhaul_world/TerrainArtNear_SaltglassReach.luau',
+    'src/overhaul_world/TerrainArtNear_Sunlit_and_Apron.luau',
+    'src/overhaul_world/TerrainChunkManifest.luau',
+    'src/overhaul_world/TerrainConvexPage01.luau',
+    'src/overhaul_world/TerrainConvexPage02.luau',
+    'src/overhaul_world/TerrainConvexPage03.luau',
+    'src/overhaul_world/TerrainConvexPage04.luau',
+    'src/overhaul_world/TerrainConvexPage05.luau',
+    'src/overhaul_world/TerrainConvexPage06.luau',
+    'src/overhaul_world/TerrainConvexPage07.luau',
+    'src/overhaul_world/TerrainConvexPage08.luau',
+    'src/overhaul_world/TerrainConvexPage09.luau',
+    'src/overhaul_world/TerrainConvexPage10.luau',
+    'src/overhaul_world/TerrainConvexPage11.luau',
+    'src/overhaul_world/TerrainConvexPage12.luau',
+    'src/overhaul_world/TerrainConvexPage13.luau',
+    'src/overhaul_world/TerrainConvexPage14.luau',
+    'src/overhaul_world/TerrainConvexRules.luau',
+    'src/overhaul_world/TerrainDataLoader.luau',
+    'src/overhaul_world/TerrainGeometryIndex.luau',
+    'src/overhaul_world/TerrainPlacementValidator.luau',
+    'src/subcapture/CreatureArtManifest.luau',
+    'src/subcapture/CreatureArtTemplates.luau',
+    'src/submarine/SubmarineAdaptiveNetRules.luau',
+    'src/submarine/SubmarineAdaptiveRigFrames.luau',
+    'src/submarine/SubmarineAdaptiveRigManifest.luau',
+}
+native=json.loads(read_path('docs/overhaul/OCEAN_NATIVE_SOURCE_SUCCESSOR_MANIFEST.json'))
+assert digest(read_path('docs/overhaul/OCEAN_AMBIENT_SUCCESSOR_MANIFEST.json'))==HISTORICAL_AMBIENT_SHA
+def exact_native(doc,override=None):
+    assert set(doc)=={'BaseCommit','HistoricalAmbientManifestSHA256','Scope','BaseSourceTree','Files'}
+    assert doc['BaseCommit']==OCEAN_NATIVE_BASE and doc['HistoricalAmbientManifestSHA256']==HISTORICAL_AMBIENT_SHA
+    assert doc['BaseSourceTree']==NATIVE_BASE_SOURCE and doc['Scope']
+    changes={r['Path']:r for r in doc['Files']}
+    assert len(changes)==len(doc['Files']) and set(changes)==EXPECTED_NATIVE_PATHS
+    assert {p for p,v in changes.items() if p.startswith('src/') and v['BaseSHA256'] is None}==EXPECTED_NATIVE_NEW_SOURCE
+    for path,row in changes.items():
+        assert not path.startswith(('assets/','art/')) and set(row)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and row['Reason']
+        assert (row['BaseBytes'] is None)==(row['BaseSHA256'] is None) and row['SHA256']!=row['BaseSHA256']
+        data=override[path] if override and path in override else read_path(path)
+        assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
+    return changes
+native_changes=exact_native(native)
+def native_current(path,old):
+    if path not in native_changes:return old
+    row=native_changes[path]
+    assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+    return row
+def native_base_bytes(path):
+    if path in native_changes:
+        row=native_changes[path];assert row['BaseSHA256'] is not None,path
+        return row['BaseSHA256'],row['BaseBytes']
+    data=read_path(path);return digest(data),len(data)
+def native_predecessor_tree(paths):
+    h=hashlib.sha256();count=total=0
+    for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
+        path=p.relative_to(ROOT).as_posix()
+        if path in EXPECTED_NATIVE_NEW_SOURCE:continue
+        sha,n=native_base_bytes(path)
+        h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
+    return count,total,h.hexdigest()
+assert native_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(NATIVE_BASE_SOURCE['Files'],NATIVE_BASE_SOURCE['Bytes'],NATIVE_BASE_SOURCE['SHA256'])
 ambient=json.loads(read_path('docs/overhaul/OCEAN_AMBIENT_SUCCESSOR_MANIFEST.json'))
 def exact_ambient(doc,override=None):
     assert set(doc)=={'BaseCommit','HistoricalStyleBManifestSHA256','Scope','BaseSourceTree','Files'}
@@ -733,24 +885,25 @@ def exact_ambient(doc,override=None):
         assert not path.startswith('assets/') and set(row)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and row['Reason']
         assert (row['BaseBytes'] is None)==(row['BaseSHA256'] is None) and row['SHA256']!=row['BaseSHA256']
         data=override[path] if override and path in override else read_path(path)
-        assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
+        expected=native_current(path,row);assert digest(data)==expected['SHA256'] and len(data)==expected['Bytes'],path
     return changes
 ambient_changes=exact_ambient(ambient)
 def ambient_current(path,old):
-    if path not in ambient_changes:return old
-    row=ambient_changes[path]
-    assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
-    return row
+    if path in ambient_changes:
+        row=ambient_changes[path]
+        assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+        old=row
+    return native_current(path,old)
 def ambient_base_bytes(path):
     if path in ambient_changes:
         row=ambient_changes[path];assert row['BaseSHA256'] is not None,path
         return row['BaseSHA256'],row['BaseBytes']
-    data=read_path(path);return digest(data),len(data)
+    return native_base_bytes(path)
 def ambient_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_AMBIENT_NEW_SOURCE:continue
+        if path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
         sha,n=ambient_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -791,7 +944,7 @@ def style_b_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE:continue
+        if path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
         sha,n=style_b_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -827,7 +980,7 @@ def radial_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
         sha,n=radial_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -864,7 +1017,7 @@ def hud2_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
         sha,n=hud2_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -901,7 +1054,7 @@ def hud1_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
         sha,n=hud1_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -938,7 +1091,7 @@ def perf_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
         sha,n=perf_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -981,7 +1134,7 @@ def audit_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
         sha,n=audit_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -1011,7 +1164,7 @@ def ecology_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
         if path in ecology_changes:
             row=ecology_changes[path]
             if row['BaseSHA256'] is None:
@@ -1049,7 +1202,7 @@ def combat_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
         if path in combat_changes:
             row=combat_changes[path]
             if row['BaseSHA256'] is None:
@@ -1102,7 +1255,7 @@ def reconstructed_source_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
         if path in ret_changes:
             row=ret_changes[path]
             if row['BaseSHA256'] is None:
@@ -1236,6 +1389,10 @@ wrong=copy.deepcopy(refinement);wrong['Files'].append({'Path':'src/submarine/Sub
 must_fail(lambda:exact_refinement(wrong))
 wrong=copy.deepcopy(refinement);wrong['AddedCollectionArt'].append({'Path':next(p.relative_to(ROOT).as_posix() for p in original_assets if p.suffix=='.wav')})
 must_fail(lambda:exact_refinement(wrong))
+native_path=next(p for p in native_changes if p.startswith('src/'))
+must_fail(lambda:exact_native(native,{native_path:read_path(native_path)+b'\n'}))
+wrong=copy.deepcopy(native);wrong['Files'].append({'Path':pass_path})
+must_fail(lambda:exact_native(wrong))
 ambient_path=next(p for p in ambient_changes if p.startswith('src/'))
 must_fail(lambda:exact_ambient(ambient,{ambient_path:read_path(ambient_path)+b'\n'}))
 wrong=copy.deepcopy(ambient);wrong['Files'].append({'Path':pass_path})
@@ -1331,3 +1488,5 @@ print(f'PASS exact radial successor: {len(radial_changes)} reviewed changes; all
 print(f"PASS exact approved Style B successor: {len(style_b_changes)} exact reviewed source/test/doc files, {len(style_b_art)} add-only art sources; all 442 historical assets and all 117 predecessor source files preserved")
 
 print(f'PASS exact optional ocean decoration successor: {len(ambient_changes)} reviewed paths, 128 prior sources and all 483 prior assets preserved')
+
+print(f'PASS exact native-source successor: {len(native_changes)} reviewed paths, 129 predecessor sources and all prior live assets preserved')

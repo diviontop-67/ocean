@@ -651,6 +651,171 @@
       "source": "src/overhaul_ui/HudRasterPreview.luau",
       "destination": "game.ReplicatedStorage.OverhaulUI.HudRasterPreview",
       "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainAdmission.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainAdmission",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainArtLOD1_DeepGrotto.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainArtLOD1_DeepGrotto",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainArtLOD1_Rootmaze.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainArtLOD1_Rootmaze",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainArtLOD1_SaltglassReach.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainArtLOD1_SaltglassReach",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainArtLOD1_Sunlit_and_Apron.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainArtLOD1_Sunlit_and_Apron",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainArtNear_DeepGrotto.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainArtNear_DeepGrotto",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainArtNear_Rootmaze.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainArtNear_Rootmaze",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainArtNear_SaltglassReach.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainArtNear_SaltglassReach",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainArtNear_Sunlit_and_Apron.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainArtNear_Sunlit_and_Apron",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainChunkManifest.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainChunkManifest",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage01.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage01",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage02.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage02",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage03.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage03",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage04.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage04",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage05.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage05",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage06.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage06",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage07.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage07",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage08.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage08",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage09.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage09",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage10.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage10",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage11.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage11",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage12.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage12",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage13.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage13",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexPage14.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexPage14",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainConvexRules.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainConvexRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainDataLoader.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainDataLoader",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainGeometryIndex.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainGeometryIndex",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/TerrainPlacementValidator.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.TerrainPlacementValidator",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineAdaptiveNetRules.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineAdaptiveNetRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineAdaptiveRigManifest.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineAdaptiveRigManifest",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineAdaptiveRigFrames.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineAdaptiveRigFrames",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CreatureArtManifest.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureArtManifest",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/subcapture/CreatureArtTemplates.luau",
+      "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureArtTemplates",
+      "class": "ModuleScript"
     }
   ]
 }

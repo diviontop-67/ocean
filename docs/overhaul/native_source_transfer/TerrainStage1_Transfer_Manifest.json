@@ -1,0 +1,224 @@
+{
+  "SchemaVersion": 1,
+  "BaseCommit": "ac078a11b2d0d491677f84aab02426d2b9e0571c",
+  "Scope": "Stage1 source-only server-exclusive terrain admission; no native activation; exact transfer for parent combined successor; not historical ledger",
+  "CandidateDigest": "f9c57f58506890c8047cf5d74b65f3b4c7bfd549e2387c1a533ae9fc6a34fff7",
+  "Files": {
+    "docs/overhaul/TERRAIN_ADMISSION_STAGE1.md": {
+      "Status": "Added",
+      "Bytes": 12561,
+      "SHA256": "504be8b43f8f30be4347e9bfddedf9747156f779e33a2529ece1d6813a3dfdc0"
+    },
+    "docs/overhaul/TERRAIN_SOURCE_DATA_MANIFEST.json": {
+      "Status": "Added",
+      "Bytes": 5859,
+      "SHA256": "b69ebec7beff8c55b563223117d124b707438847fcfbd9729a7ffd5ade7e79cc"
+    },
+    "src/overhaul_world/TerrainAdmission.luau": {
+      "Status": "Added",
+      "Bytes": 9710,
+      "SHA256": "f78d9e0b5679f1e2e05d76a2320e3c87c75f2d521525f55e9bcab8d63ef20dd5"
+    },
+    "src/overhaul_world/TerrainArtLOD1_DeepGrotto.luau": {
+      "Status": "Added",
+      "Bytes": 35989,
+      "SHA256": "4909d3812506a70d5bb398aab931e2da64ef2a28b135d044f08db0fc96d31da8"
+    },
+    "src/overhaul_world/TerrainArtLOD1_Rootmaze.luau": {
+      "Status": "Added",
+      "Bytes": 21503,
+      "SHA256": "7c5b37c6cb1bedf504c4c77fd388d88c3eea5d9242c214635b4ab86edf639f14"
+    },
+    "src/overhaul_world/TerrainArtLOD1_SaltglassReach.luau": {
+      "Status": "Added",
+      "Bytes": 25497,
+      "SHA256": "ca62d5bd9ab84396dccfbfae83a430fa3c0997c95bc0f48ca1d45805ba4e69c1"
+    },
+    "src/overhaul_world/TerrainArtLOD1_Sunlit_and_Apron.luau": {
+      "Status": "Added",
+      "Bytes": 27576,
+      "SHA256": "6e2f0f7d528e04b3bc857588ea059e0beb0c0fb2bd687338879c55d9390e335e"
+    },
+    "src/overhaul_world/TerrainArtNear_DeepGrotto.luau": {
+      "Status": "Added",
+      "Bytes": 62636,
+      "SHA256": "d2fec87bde7e1588ed5c0baa417bdab30d42ce201353fc9a736844863b65fa9b"
+    },
+    "src/overhaul_world/TerrainArtNear_Rootmaze.luau": {
+      "Status": "Added",
+      "Bytes": 37782,
+      "SHA256": "c1ebfc01ab081cc5e50d3a59bbc4826101354bd8d5809fb5a1bc45e90eff4193"
+    },
+    "src/overhaul_world/TerrainArtNear_SaltglassReach.luau": {
+      "Status": "Added",
+      "Bytes": 33286,
+      "SHA256": "dc084ec29c77e2d71820513aff2ec461a2cab57765d76b4c4003ed15321a2fb3"
+    },
+    "src/overhaul_world/TerrainArtNear_Sunlit_and_Apron.luau": {
+      "Status": "Added",
+      "Bytes": 40329,
+      "SHA256": "f80d61a0aa61e1ca6d61ebaf9f3e38ba702df273273364248d2d1987befdae4e"
+    },
+    "src/overhaul_world/TerrainChunkManifest.luau": {
+      "Status": "Added",
+      "Bytes": 32044,
+      "SHA256": "80b6f5c6f517d779c7a7eb2fc9d45d983f67f6f643c9fb2c014defd6c7e6b8c9"
+    },
+    "src/overhaul_world/TerrainConvexPage01.luau": {
+      "Status": "Added",
+      "Bytes": 98878,
+      "SHA256": "9d5af6abcd358e8c04e8541ecb7f4cffc1c87614d731b21a279ce2fcb25a4f0d"
+    },
+    "src/overhaul_world/TerrainConvexPage02.luau": {
+      "Status": "Added",
+      "Bytes": 99737,
+      "SHA256": "19a5be2c3d1e11afcaf48becfae8df0bcd35bfd9dfb6f3c2d77807f4c59d134b"
+    },
+    "src/overhaul_world/TerrainConvexPage03.luau": {
+      "Status": "Added",
+      "Bytes": 95340,
+      "SHA256": "0b28c1aa8dcf39a8abae929eae374e5c1c3819509a99a90803cb1ea0e7a42f24"
+    },
+    "src/overhaul_world/TerrainConvexPage04.luau": {
+      "Status": "Added",
+      "Bytes": 95481,
+      "SHA256": "380d591e1a4b66832edf6208a712009408c5c87d7cbf1375232189ff56e8caf4"
+    },
+    "src/overhaul_world/TerrainConvexPage05.luau": {
+      "Status": "Added",
+      "Bytes": 96994,
+      "SHA256": "a798bcdb184c9e5cbb6eb902451f182f0372b1af534971748ae64303499d27d3"
+    },
+    "src/overhaul_world/TerrainConvexPage06.luau": {
+      "Status": "Added",
+      "Bytes": 98701,
+      "SHA256": "60496256043dc44e6d1c58c0357689c6ce7a881b63ef82235599d0df935669f7"
+    },
+    "src/overhaul_world/TerrainConvexPage07.luau": {
+      "Status": "Added",
+      "Bytes": 94844,
+      "SHA256": "e17398d8f887e2c2d0031e153bf4ccbb3f86510b355c8530575c869911602a17"
+    },
+    "src/overhaul_world/TerrainConvexPage08.luau": {
+      "Status": "Added",
+      "Bytes": 94397,
+      "SHA256": "ef0942327f4985a579084b37946cd2967b308ad14e20d812b1de9f3adf37003b"
+    },
+    "src/overhaul_world/TerrainConvexPage09.luau": {
+      "Status": "Added",
+      "Bytes": 97264,
+      "SHA256": "1bfd7e97a189fd660e5308e119e461e1947bd7f888b8f1df75b27a2021cc5f90"
+    },
+    "src/overhaul_world/TerrainConvexPage10.luau": {
+      "Status": "Added",
+      "Bytes": 95987,
+      "SHA256": "91915129fdfbddf7ee5bdf4e924225d57c5ef78c3cc8f9eb18c2a22fd09bfb3d"
+    },
+    "src/overhaul_world/TerrainConvexPage11.luau": {
+      "Status": "Added",
+      "Bytes": 96485,
+      "SHA256": "53207d83e382c0be4169c1527e830e2b86c4cc662853f47694f50d0f677952d7"
+    },
+    "src/overhaul_world/TerrainConvexPage12.luau": {
+      "Status": "Added",
+      "Bytes": 96124,
+      "SHA256": "464d9983ee0500209465bb115ccbdcf660b4bb007370c7e23a68464ae2612f2c"
+    },
+    "src/overhaul_world/TerrainConvexPage13.luau": {
+      "Status": "Added",
+      "Bytes": 94743,
+      "SHA256": "c12ac9992b917da5b805a285aa0812824eb28ae562ced60ef24ef7844c2024dd"
+    },
+    "src/overhaul_world/TerrainConvexPage14.luau": {
+      "Status": "Added",
+      "Bytes": 87806,
+      "SHA256": "9437be8959c3db89513d451d3b34de61e9dc496b8433b52514b93f301c3a0fd8"
+    },
+    "src/overhaul_world/TerrainConvexRules.luau": {
+      "Status": "Added",
+      "Bytes": 10087,
+      "SHA256": "e45976acb75ad7bbc76b83996a3f728efc0489d42207f8b0d7d2edcb28ba4e21"
+    },
+    "src/overhaul_world/TerrainDataLoader.luau": {
+      "Status": "Added",
+      "Bytes": 3587,
+      "SHA256": "ce4994abe19f69f5140a36c2dd84d7c1ecffe5efd1be74d13e4793bf8b8d4ece"
+    },
+    "src/overhaul_world/TerrainGeometryIndex.luau": {
+      "Status": "Added",
+      "Bytes": 42035,
+      "SHA256": "0552b1b111705433988b9e14d50486e9fbee485569f8151d18b6097a11c10ec2"
+    },
+    "src/overhaul_world/TerrainPlacementValidator.luau": {
+      "Status": "Added",
+      "Bytes": 7266,
+      "SHA256": "10ea05bfffb2e0d584568b02e318075069ab2d02ba0ef432dc8a1a752c74bcdd"
+    },
+    "src/submarine/SubmarineBootstrap.server.luau": {
+      "Status": "Modified",
+      "Bytes": 67908,
+      "SHA256": "f50c2ffba161f003ca9d59def72bae6f3553127cdd7b4c26005b58bfe58f0f68",
+      "BaseSHA256": "22b0ff72e2743d07c31966a4d70a17caac0d48f6f0f19c790f4225664be16c05",
+      "BaseBytes": 66151
+    },
+    "tests/fixtures/terrain_reference_cases.json": {
+      "Status": "Added",
+      "Bytes": 749284,
+      "SHA256": "fc5644b82c57c5c117170edf0a77bf8327c3dada3fd81b0cdf09c110bdc2830d"
+    },
+    "tests/test_submarine_v12_bootstrap_integration.luau": {
+      "Status": "Modified",
+      "Bytes": 80558,
+      "SHA256": "19b57c9896ad5151a74b6cfdc7874f5abf172ffd202921ec62db6487fc08ed15",
+      "BaseSHA256": "d03e51b67a86d75a29f14c5626b849a43dbe33724efd00455f6972f350277475",
+      "BaseBytes": 77298
+    },
+    "tests/test_v12_terrain_convex_source.luau": {
+      "Status": "Added",
+      "Bytes": 2402,
+      "SHA256": "2d5678ae10858ade2b0aeeecb7e2a2818d77d47bbde8eb6ab2b863459e78cd29"
+    },
+    "tests/test_v12_terrain_native_preflight.luau": {
+      "Status": "Added",
+      "Bytes": 7192,
+      "SHA256": "bd695d9c38258fc1bbd08b9dd2d0285a8311ae62921a462f85054490fefc15fd"
+    },
+    "tests/test_v12_terrain_placement_candidate.luau": {
+      "Status": "Added",
+      "Bytes": 3128,
+      "SHA256": "55326082746c100454ccdefd6f9c2d11948381715764d7d5d22efe24a0873c28"
+    },
+    "tests/test_v12_terrain_source_data.py": {
+      "Status": "Added",
+      "Bytes": 4560,
+      "SHA256": "3fd907fe7ca5cd5f92a34ea8ee8f27cf5b46d7c0f222cde3e0e06960dafd0ceb"
+    },
+    "tools/check_v12_deployment.py": {
+      "Status": "Modified",
+      "Bytes": 11026,
+      "SHA256": "d9621cbc0825a35ba6bbac7e304bd41b91bed30bc5a375c8a68c0f281e23e059",
+      "BaseSHA256": "19a463c5250ff926bf7225ba473904b6cc0f4e74abd4706e8a9f0a9d8c592c21",
+      "BaseBytes": 10467
+    },
+    "tools/generate_terrain_admission.py": {
+      "Status": "Added",
+      "Bytes": 11028,
+      "SHA256": "7774d7d5d4609b12a827a94a68419878c08345015abcde1e273da7126a522c88"
+    },
+    "tools/generate_terrain_reference_cases.py": {
+      "Status": "Added",
+      "Bytes": 6131,
+      "SHA256": "ecc956f3d534f57123d6083526f130f7c0140dc119e896e887ad4ff584d29184"
+    },
+    "tools/v12_deployment_manifest.json": {
+      "Status": "Modified",
+      "Bytes": 28913,
+      "SHA256": "e6c9f4e10ff34e0118342740219b13d5d68b073faa746e69c01c15562432dd8a",
+      "BaseSHA256": "421d9f560fb7ac100215daad7111543f064805441376624e83a34ddd8707068d",
+      "BaseBytes": 23321
+    }
+  },
+  "ExistingMediaChanged": false,
+  "TotalPaths": 41,
+  "ServerExclusiveModuleCount": 28
+}

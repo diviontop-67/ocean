@@ -19,7 +19,14 @@ SERVER_AUTHORITY = {
                  "ResearchProgressionService", "EnvironmentalEventService", "GameplayMetrics", "MerchantAccessService", "PassEntitlementService"},
     "subcapture": {"CreatureEncounterService", "SubCaptureService", "ArcadeControlService"},
     "submarine": {"SubmarineSessionService", "SubmarineWorldAdapter", "SubmarineCosmeticGear"},
-    "overhaul_world": {"VisitorAvatarFactory"},
+    # Stage-1 terrain data and exact admission checks are server-only; never
+    # ship the dormant ~1.7 MB authored geometry package to mobile clients.
+    "overhaul_world": {"VisitorAvatarFactory", "TerrainAdmission", "TerrainConvexRules",
+                       "TerrainPlacementValidator", "TerrainGeometryIndex", "TerrainChunkManifest",
+                       "TerrainDataLoader"} |
+        {f"TerrainConvexPage{i:02d}" for i in range(1, 15)} |
+        {f"TerrainArt{tier}_{region}" for tier in ("Near", "LOD1") for region in
+         ("Sunlit_and_Apron", "Rootmaze", "DeepGrotto", "SaltglassReach")},
 }
 SERVICES = {"ReplicatedStorage", "ReplicatedFirst", "StarterPlayer", "ServerScriptService"}
 PROTECTED_SHARED = {

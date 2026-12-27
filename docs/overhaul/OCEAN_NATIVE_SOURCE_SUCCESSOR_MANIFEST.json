@@ -1,0 +1,620 @@
+{
+  "BaseCommit": "807398ca4871a8a07fbf3cf486e75b45e4bc161a",
+  "HistoricalAmbientManifestSHA256": "d66fe2362dc718cf403418cd778146912a78a9d3723cc177c91a5de8dd249c16",
+  "Scope": "Integrated independently frozen source-only native preparation; new art remains explicitly gated behind genuine native import, no public upload or live activation.",
+  "BaseSourceTree": {
+    "Files": 129,
+    "Bytes": 3531449,
+    "SHA256": "0f0618c960a4819b8360d21158a906e0e3ea00e2ee9a62509c8a6d07c06bda2f"
+  },
+  "Files": [
+    {
+      "Path": "docs/overhaul/ADAPTIVE_INTERNAL_NET_VISUAL_HANDOFF.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5803,
+      "SHA256": "782c09a77ead314ec6cceb4448abab367a1ba6df4409bda13921d79b583252b9",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "docs/overhaul/CREATURE_ART_NATIVE_HANDOFF.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6829,
+      "SHA256": "cf1ea57d58010b17dfd2397c5943b10d17ec35fefa77e785c2714220658a2fe4",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "docs/overhaul/CREATURE_ART_RUNTIME_POSE_PROOF.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 1481,
+      "SHA256": "ee9900858ebf336a699a3f98d0aa6f24a6f007c5bccf3a5b5c5ca5a2b6d5c769",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "docs/overhaul/TERRAIN_ADMISSION_STAGE1.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12561,
+      "SHA256": "504be8b43f8f30be4347e9bfddedf9747156f779e33a2529ece1d6813a3dfdc0",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "docs/overhaul/TERRAIN_SOURCE_DATA_MANIFEST.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5859,
+      "SHA256": "b69ebec7beff8c55b563223117d124b707438847fcfbd9729a7ffd5ade7e79cc",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "docs/overhaul/native_source_transfer/AdaptiveInternalNet_Transfer_Manifest.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4602,
+      "SHA256": "ca6fd867abc95e165fdff12dfecea5193d27a0d111941da653c72251698964ac",
+      "Reason": "Frozen independent transfer manifest of the exact reviewed source candidate."
+    },
+    {
+      "Path": "docs/overhaul/native_source_transfer/CreaturePresentation_Transfer_Manifest.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4368,
+      "SHA256": "44c34dc91de834fac0a8946b7fe5d6f3595ed8c73fd605892f86ea19c143bb2d",
+      "Reason": "Frozen independent transfer manifest of the exact reviewed source candidate."
+    },
+    {
+      "Path": "docs/overhaul/native_source_transfer/TerrainStage1_Transfer_Manifest.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8730,
+      "SHA256": "14f583d163f3431b6d3e1bbf9d7c87b9e4406734e5ab35c4f68af00d974b224d",
+      "Reason": "Frozen independent transfer manifest of the exact reviewed source candidate."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainAdmission.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 9710,
+      "SHA256": "f78d9e0b5679f1e2e05d76a2320e3c87c75f2d521525f55e9bcab8d63ef20dd5",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainArtLOD1_DeepGrotto.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 35989,
+      "SHA256": "4909d3812506a70d5bb398aab931e2da64ef2a28b135d044f08db0fc96d31da8",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainArtLOD1_Rootmaze.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 21503,
+      "SHA256": "7c5b37c6cb1bedf504c4c77fd388d88c3eea5d9242c214635b4ab86edf639f14",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainArtLOD1_SaltglassReach.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 25497,
+      "SHA256": "ca62d5bd9ab84396dccfbfae83a430fa3c0997c95bc0f48ca1d45805ba4e69c1",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainArtLOD1_Sunlit_and_Apron.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 27576,
+      "SHA256": "6e2f0f7d528e04b3bc857588ea059e0beb0c0fb2bd687338879c55d9390e335e",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainArtNear_DeepGrotto.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 62636,
+      "SHA256": "d2fec87bde7e1588ed5c0baa417bdab30d42ce201353fc9a736844863b65fa9b",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainArtNear_Rootmaze.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 37782,
+      "SHA256": "c1ebfc01ab081cc5e50d3a59bbc4826101354bd8d5809fb5a1bc45e90eff4193",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainArtNear_SaltglassReach.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 33286,
+      "SHA256": "dc084ec29c77e2d71820513aff2ec461a2cab57765d76b4c4003ed15321a2fb3",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainArtNear_Sunlit_and_Apron.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 40329,
+      "SHA256": "f80d61a0aa61e1ca6d61ebaf9f3e38ba702df273273364248d2d1987befdae4e",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainChunkManifest.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 32044,
+      "SHA256": "80b6f5c6f517d779c7a7eb2fc9d45d983f67f6f643c9fb2c014defd6c7e6b8c9",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage01.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 98878,
+      "SHA256": "9d5af6abcd358e8c04e8541ecb7f4cffc1c87614d731b21a279ce2fcb25a4f0d",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage02.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 99737,
+      "SHA256": "19a5be2c3d1e11afcaf48becfae8df0bcd35bfd9dfb6f3c2d77807f4c59d134b",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage03.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 95340,
+      "SHA256": "0b28c1aa8dcf39a8abae929eae374e5c1c3819509a99a90803cb1ea0e7a42f24",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage04.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 95481,
+      "SHA256": "380d591e1a4b66832edf6208a712009408c5c87d7cbf1375232189ff56e8caf4",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage05.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 96994,
+      "SHA256": "a798bcdb184c9e5cbb6eb902451f182f0372b1af534971748ae64303499d27d3",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage06.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 98701,
+      "SHA256": "60496256043dc44e6d1c58c0357689c6ce7a881b63ef82235599d0df935669f7",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage07.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 94844,
+      "SHA256": "e17398d8f887e2c2d0031e153bf4ccbb3f86510b355c8530575c869911602a17",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage08.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 94397,
+      "SHA256": "ef0942327f4985a579084b37946cd2967b308ad14e20d812b1de9f3adf37003b",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage09.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 97264,
+      "SHA256": "1bfd7e97a189fd660e5308e119e461e1947bd7f888b8f1df75b27a2021cc5f90",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage10.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 95987,
+      "SHA256": "91915129fdfbddf7ee5bdf4e924225d57c5ef78c3cc8f9eb18c2a22fd09bfb3d",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage11.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 96485,
+      "SHA256": "53207d83e382c0be4169c1527e830e2b86c4cc662853f47694f50d0f677952d7",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage12.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 96124,
+      "SHA256": "464d9983ee0500209465bb115ccbdcf660b4bb007370c7e23a68464ae2612f2c",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage13.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 94743,
+      "SHA256": "c12ac9992b917da5b805a285aa0812824eb28ae562ced60ef24ef7844c2024dd",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexPage14.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 87806,
+      "SHA256": "9437be8959c3db89513d451d3b34de61e9dc496b8433b52514b93f301c3a0fd8",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainConvexRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 10087,
+      "SHA256": "e45976acb75ad7bbc76b83996a3f728efc0489d42207f8b0d7d2edcb28ba4e21",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainDataLoader.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3587,
+      "SHA256": "ce4994abe19f69f5140a36c2dd84d7c1ecffe5efd1be74d13e4793bf8b8d4ece",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainGeometryIndex.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 42035,
+      "SHA256": "0552b1b111705433988b9e14d50486e9fbee485569f8151d18b6097a11c10ec2",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/overhaul_world/TerrainPlacementValidator.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 7266,
+      "SHA256": "10ea05bfffb2e0d584568b02e318075069ab2d02ba0ef432dc8a1a752c74bcdd",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "src/subcapture/CreatureArtManifest.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 40718,
+      "SHA256": "4979586e8090b4f3568d10bd0dba839868c0681d5a06568cb5ba0e7c90b2cdf4",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "src/subcapture/CreatureArtTemplates.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8996,
+      "SHA256": "14a7a0bd578f3841b6bffaf1b591593cb55ef09b2f4d4a193b9c8ff1e7388e8a",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "src/subcapture/CreatureMotion.luau",
+      "BaseBytes": 6887,
+      "BaseSHA256": "09b2a5383d64064b639b0e9ebd5a498763c763fb78bbb131c9d5ff0629fb8a81",
+      "Bytes": 11912,
+      "SHA256": "2301050261e36b38b88d2e0bb62b453dc44f43a4c892b65539341987b0a656f9",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "src/subcapture/CreatureReactionVfxRules.luau",
+      "BaseBytes": 17321,
+      "BaseSHA256": "3626e5feca8cdc11160dd317cf7d3afbec01a8475ce23037c152546e7f6590b9",
+      "Bytes": 18212,
+      "SHA256": "49ee98b4dd569cfc31906e1b81acc2363266ff0c5831366a930ba263b4e546d2",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureClient.luau",
+      "BaseBytes": 60902,
+      "BaseSHA256": "003cb3eca2d7d72af7b87f7c76c0ea96e78b8e2e97a52078467b90ee4518941e",
+      "Bytes": 62160,
+      "SHA256": "bfb3e9ac5d7acc0a3226cce45c7da2e22d8bd879f2cf484c7c0692211d2676f6",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "src/submarine/SubmarineAdaptiveNetRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4098,
+      "SHA256": "06d3af562a5e1d75064defcc5240795ffc8c98d8859398f9d11c6be9b2478bb4",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "src/submarine/SubmarineAdaptiveRigFrames.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 75748,
+      "SHA256": "d424dd34fb5de0f04f148db14f0a4fa4f3e7bd2ca9811510f45bb3aad7e90d5b",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "src/submarine/SubmarineAdaptiveRigManifest.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 76662,
+      "SHA256": "3cab51bf929a1af21c02ea921092ee10a3a9edc1e951e9c747a6f6a812db25a8",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "src/submarine/SubmarineBootstrap.server.luau",
+      "BaseBytes": 66151,
+      "BaseSHA256": "22b0ff72e2743d07c31966a4d70a17caac0d48f6f0f19c790f4225664be16c05",
+      "Bytes": 67918,
+      "SHA256": "aa210e2c54a78dfd9cf02d286bd3e4aa98729d2e4889a8df2c56bc1ff04721f6",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission. Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 60866,
+      "BaseSHA256": "1312ff470684ca56ecb0bf03b5bc6d44daad0210e6f66b50c0ff0ae31b9fa01f",
+      "Bytes": 60869,
+      "SHA256": "049651937b64b4b1e83a8acb76cefe8744692fd873484015a7af47766f05504e",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "src/submarine/SubmarineHangarPreview.luau",
+      "BaseBytes": 8066,
+      "BaseSHA256": "fbd28487c6e98f32977f864bf7a28a10cdf8651fbc3061ac609609d128eb2400",
+      "Bytes": 8150,
+      "SHA256": "246a5dfd847b91edc04602ae4f1edecfcffc3b063a1c444c989923e377b532f4",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "src/submarine/SubmarineRigClient.luau",
+      "BaseBytes": 13697,
+      "BaseSHA256": "29ccafbf14083037b235cde67309525c6d79cf6778c5de8e3721815c62cd2a2a",
+      "Bytes": 18429,
+      "SHA256": "bd1e7faf27b077dfb8c33fb99c56b763eceb44ecdba25fbb0d83aa87a089d11f",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "src/submarine/SubmarineVisualRig.luau",
+      "BaseBytes": 10402,
+      "BaseSHA256": "6a881f3780ef4094aed7a5553876dd6119a3ab7e75f9d9f4ec0e970fdf2a7aea",
+      "Bytes": 20668,
+      "SHA256": "1481c66795868e10966f671dfbf14cde71b7390215129217c18489971773d131",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "src/submarine/SubmarineWorldAdapter.luau",
+      "BaseBytes": 24491,
+      "BaseSHA256": "add32b2d8b8c7213df0408ffaefd39de89853de5e7cf88d38b9092c7150314e0",
+      "Bytes": 24476,
+      "SHA256": "cf93607383bb69751f9bd646e2feb2aea17d632e69e1f058e7219f9d5533a621",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "tests/fixtures/terrain_reference_cases.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 749284,
+      "SHA256": "fc5644b82c57c5c117170edf0a77bf8327c3dada3fd81b0cdf09c110bdc2830d",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "BaseBytes": 77298,
+      "BaseSHA256": "d03e51b67a86d75a29f14c5626b849a43dbe33724efd00455f6972f350277475",
+      "Bytes": 80558,
+      "SHA256": "19b57c9896ad5151a74b6cfdc7874f5abf172ffd202921ec62db6487fc08ed15",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "tests/test_v12_adaptive_internal_net_visual.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12790,
+      "SHA256": "a2fce3928165450b85f34f3d0688c281857ea7e5e2dbd2e7106669dd3167ef37",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 25039,
+      "BaseSHA256": "ccfd5d71a7c6ad8b72cebb52f110d8a00303a855b7026a6d449f8e5ec785e189",
+      "Bytes": 26321,
+      "SHA256": "e345feaddbfa25c567fc20367ba0c413f7afc1cb49d5a073c531139d85122709",
+      "Reason": "Preserve all predecessor audio bytes and exact source provenance across reviewed source successor."
+    },
+    {
+      "Path": "tests/test_v12_capture_client_boundaries.luau",
+      "BaseBytes": 10731,
+      "BaseSHA256": "ae2a37538ed29c4ae4da4cc8af556376ad5d8478e5ae74474932df23a39db38d",
+      "Bytes": 10802,
+      "SHA256": "d0b8649dd1087422acbf4a5df519add1805eb1b875847440ee9e68bc53070056",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": 142611,
+      "BaseSHA256": "64f8c0c8daf1b2be4ab7dc33a139f1a1c2157fa6b37625ca7be89b7b325eae85",
+      "Bytes": 142692,
+      "SHA256": "da8ce593823135d88b6489919f0e4c008cae9e3d125906a5ccfc979de21951ad",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "tests/test_v12_creature_art_rigs.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 16288,
+      "SHA256": "20ffffba14ceded9450f438e819bc36e8cc98db032303c613029011253ff3c34",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "tests/test_v12_creature_visual_performance.luau",
+      "BaseBytes": 21756,
+      "BaseSHA256": "3f81d7121af517e8a38467c8f1c1b900c9fe3ad69bf210ffe3fbeef4c89b6ff4",
+      "Bytes": 21827,
+      "SHA256": "07727cc4585665b277a24a379ba79a2871106d80dc15c8ba7e16407c50b39a76",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "tests/test_v12_ecology_client_presentation.luau",
+      "BaseBytes": 15497,
+      "BaseSHA256": "adb9f9b5c4b74907dc59cf9fe204c63b9a31148a1876f5195e8ab8d9afd8710d",
+      "Bytes": 15568,
+      "SHA256": "b736c2786328186a1fbcab0a110a6bed64e55b7c8664f30b4172ee4f2884a3c0",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "tests/test_v12_hud_capture_contract.luau",
+      "BaseBytes": 21756,
+      "BaseSHA256": "f798e5017748b8d0573a882f98f918062326909be79be0d8131549d9e58ab9af",
+      "Bytes": 21827,
+      "SHA256": "0804422137c5cb11491a67f3ec524fb51aac42f0bf0e7452133770b4bd4fb5c4",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "tests/test_v12_ocean_additive_art.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2064,
+      "SHA256": "f4ccffd795d97707187647911425a92386b61df5c821b9c414641b516f78aa10",
+      "Reason": "Independent exact immutable art checkpoints 02 and 03 verification."
+    },
+    {
+      "Path": "tests/test_v12_performance_capture_sweep.luau",
+      "BaseBytes": 16515,
+      "BaseSHA256": "06319ee0e43fcbcff2e6b2ab191a5cd11e47a85c9a24b325074ab4727aec2024",
+      "Bytes": 16586,
+      "SHA256": "5df1cc46a1ed92b2a44af2c476978f9b1346db6a1924c06c876258864980e92c",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "tests/test_v12_terrain_convex_source.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2402,
+      "SHA256": "2d5678ae10858ade2b0aeeecb7e2a2818d77d47bbde8eb6ab2b863459e78cd29",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "tests/test_v12_terrain_native_preflight.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 7192,
+      "SHA256": "bd695d9c38258fc1bbd08b9dd2d0285a8311ae62921a462f85054490fefc15fd",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "tests/test_v12_terrain_placement_candidate.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3128,
+      "SHA256": "55326082746c100454ccdefd6f9c2d11948381715764d7d5d22efe24a0873c28",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "tests/test_v12_terrain_source_data.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4560,
+      "SHA256": "3fd907fe7ca5cd5f92a34ea8ee8f27cf5b46d7c0f222cde3e0e06960dafd0ceb",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 76141,
+      "BaseSHA256": "7b41733c01352c5b743aa389190bb929f744ee57d3518663eb4ad289d1195f79",
+      "Bytes": 85391,
+      "SHA256": "01d987f2028993bfe0110223665f818dc5b667da3c441d94181e7591923816c4",
+      "Reason": "Preserve all predecessor exact source and live art provenance while sealing reviewed source successor."
+    },
+    {
+      "Path": "tests/test_v12_winning_transfer_focus.luau",
+      "BaseBytes": 14686,
+      "BaseSHA256": "78e357a2edbc633577fde539a50f2d23b66bfd527ead7bb641bacaa637a95243",
+      "Bytes": 14757,
+      "SHA256": "f043083214b184e1ff6709f3746864b93ae91a69d63df243494ab81d5f4dd781",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "tools/build_v12_creature_art_contract.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4907,
+      "SHA256": "242f497e785faaa2ba3cd965de32b103a3b560b2590ca4336656b98a3ba89ac9",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "tools/check_v12_deployment.py",
+      "BaseBytes": 10467,
+      "BaseSHA256": "19a463c5250ff926bf7225ba473904b6cc0f4e74abd4706e8a9f0a9d8c592c21",
+      "Bytes": 11026,
+      "SHA256": "d9621cbc0825a35ba6bbac7e304bd41b91bed30bc5a375c8a68c0f281e23e059",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "tools/export_v12_boss_art_poses.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 1682,
+      "SHA256": "e2dba4e258e9b22fda58ca92e4f59629b4b143b9c74bb3ced98305ba6a758307",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "tools/generate_adaptive_submarine_rig.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 7566,
+      "SHA256": "c2740a1fd1d7e379f0e223fa6d885026435e74b1f9c10283a73bdb05f0c7d0e7",
+      "Reason": " Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged."
+    },
+    {
+      "Path": "tools/generate_terrain_admission.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 11028,
+      "SHA256": "7774d7d5d4609b12a827a94a68419878c08345015abcde1e273da7126a522c88",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "tools/generate_terrain_reference_cases.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6131,
+      "SHA256": "ecc956f3d534f57123d6083526f130f7c0140dc119e896e887ad4ff584d29184",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 23530,
+      "BaseSHA256": "b214e25023012c17704561af46cfb070647547d77d485cef101d2fc8016f7221",
+      "Bytes": 30092,
+      "SHA256": "afd81d5f701ee00da6b6e9e9f420b22f397d411053decd46e4a2e2f19d4e9d30",
+      "Reason": "Terrain Stage1 exact server-only source/verification, no native admission. Optional verified authored GUPPY adaptive internal net presentation, existing authority unchanged. Optional verified authored creature presentation, cosmetics only."
+    },
+    {
+      "Path": "tools/verify_v12_boss_optional_pose.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4954,
+      "SHA256": "3abba29f570266fc5e0c417f9368f32884822c6b3e7590f2ab2327010dd17ae9",
+      "Reason": " Optional verified authored creature presentation, cosmetics only."
+    }
+  ]
+}
