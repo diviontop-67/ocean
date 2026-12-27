@@ -44,12 +44,54 @@ fixture.AquariumRoom_StarterHall.Archivable=false;chk(not B.ValidateTemplates(fi
 fixture.AquariumRoom_StarterHall.Archivable=true
 local fakeBlocks=r.Instance.new("Folder")
 for name in pairs(Meta.Required)do local p=r.Instance.new("Part");p.Name=name;p.Size=Meta.Bounds[name][2]-Meta.Bounds[name][1];p.Parent=fakeBlocks end
-local blockReady,blockReasons=B.ValidateTemplates(fakeBlocks);chk(not blockReady and #blockReasons==#fakeBlocks:GetChildren(),"all dimensionally matching rectangular block placeholders rejected")
-for _,failure in ipairs(blockReasons)do chk(failure:find("MissingAuthoredMesh:",1,true)==1,"explicit mesh reason")end
+local blockReady,blockReasons=B.ValidateTemplates(fakeBlocks);chk(not blockReady and #blockReasons==#fakeBlocks:GetChildren()-4,"all active dimensionally matching block placeholders rejected; unused rectangular floor keys excluded")
+for _,failure in ipairs(blockReasons)do chk(failure:find("MissingAuthoredMesh:",1,true)==1 and not failure:find("HabitatFloor_",1,true),"explicit active mesh reason")end
+for _,id in ipairs({"SunlitShelf","Rootmaze","DeepGrotto","SaltglassReach"})do fixture:FindFirstChild("HabitatFloor_"..id):Destroy()end
+chk(B.ValidateTemplates(fixture),"four obsolete rectangular floors not required for radial build")
 fakeBlocks:Destroy()
 local world,why=B.Build(root,{templates=empty,allowFallback=true,catalog=Catalog});chk(world~=nil,tostring(why))
 local function positions(parent)for _,p in ipairs(parent:GetDescendants())do if p:IsA("BasePart")then p.Position=p.CFrame.Position end end end
 positions(world)
+-- Lune cannot native raycast the generated WedgePart. Intersect the actual
+-- top polygons emitted by WorldBuilder; never invent a flat floor hit.
+local Optics=load("WorldOpticsRules")
+local function vertices(p)
+ local a={};for i=1,p:GetAttribute("TT_SurfaceVertexCount") or 0 do a[i]=p:GetAttribute("TT_SurfaceV"..i)end;return a
+end
+local floorFacets={}
+for _,p in ipairs(world.Habitats.RadialSeabed:GetChildren())do
+ if p:IsA("BasePart")and p:GetAttribute("TT_RadialNativeFloor")==true then
+  local a=vertices(p);if #a>=3 then
+   local normal=(a[2]-a[1]):Cross(a[3]-a[1]).Unit;if normal.Y<0 then normal=-normal end
+   floorFacets[#floorFacets+1]={Part=p,V=a,Normal=normal}
+  end
+ end
+end
+chk(#floorFacets>100,"actual radial floor facets for optic cast adapter")
+local rayCalls=0
+local function raycast(origin,direction,_)
+ rayCalls+=1
+ local closest=1.00001;local hit=nil
+ for _,q in ipairs(floorFacets)do
+  local den=direction:Dot(q.Normal)
+  if q.Part.Parent and math.abs(den)>1e-9 then
+   local t=(q.V[1]-origin):Dot(q.Normal)/den
+   if t>=0 and t<=1 and t<closest then
+    local point=origin+direction*t;local _,_,d2=Optics.NearestXZ(q.V,point.X,point.Z)
+    if d2 and d2<.00001 then closest=t;hit={Position=point,Normal=q.Normal,Instance=q.Part}end
+   end
+  end
+ end
+ return hit
+end
+local function waterAt(x,z,kind)
+ for _,p in ipairs(world.WaterSurfaces:GetChildren())do
+  if p:IsA("BasePart")and p:GetAttribute("WaterType")==kind then
+   local _,_,d2=Optics.NearestXZ(vertices(p),x,z);if d2 and d2<.00001 then return p end
+  end
+ end
+ return nil
+end
 local d1={PlotId="Plot01",Generation=1,Revision=1,Occupied=true,OwnerUserId=1001,Name="First Aquarium",Rooms={StarterHall=true},Tanks={TankStarterA={Specimen={SpeciesId="PEBBLEFIN",SizeClass="Standard",Count=1}}},VisibleVisitorTarget=8,VisitorsPerMin=16,Decorations={}}
 local d2={PlotId="Plot02",Generation=1,Revision=1,Occupied=true,OwnerUserId=1002,Name="Second Aquarium",Rooms={StarterHall=true},Tanks={TankStarterB={Specimen={SpeciesId="DARTFIN",SizeClass="Standard",Count=1}}},VisibleVisitorTarget=8,VisitorsPerMin=16,Decorations={}}
 chk(B.SetPlotState(world,d1));chk(B.SetPlotState(world,d2));positions(world)
@@ -62,6 +104,7 @@ eq(optional:GetAttribute("Cost"),Catalog.OptionalTanks.TankStarterC.Cost)
 chk(world.Plots.Plot01.Rooms.RiverGallery:FindFirstChild("ExpansionPad")==nil,"locked prerequisite has no inaccessible fake purchase pad")
 
 -- Actual tagged model may replicate before its metadata and mesh nodes.
+do
 local LOD=load("WorldVisualLOD");local lodCam={CFrame=r.CFrame.new(0,4,0)}
 local lod=LOD.new({mobile=true,worldProvider=function()return world end,registryProvider=function()return empty end,cameraProvider=function()return lodCam end})
 lod:Start();lod:Update(.1)
@@ -98,7 +141,10 @@ probe.clock=3.1;probe:_set(entry,"LOD1",empty);eq(attempts,2)
 src:Destroy();local replacementSrc=r.Instance.new("MeshPart");replacementSrc.Name="AquariumRoom_ApexHall_LOD1";replacementSrc.Size=v(1,1,1);replacementSrc.Parent=empty
 probe.clock=3.2;probe:_set(entry,"LOD1",empty);eq(attempts,3,"new variant identity can retry immediately")
 B.CloneVisualTemplate=actualClone;replacementSrc:Destroy();probeArt:Destroy();probe:Stop()
+end
 
+local cam={CFrame=r.CFrame.new(W.PlotCenters.Plot01.Position+v(0,4,0))}
+do
 local VFactory=load("VisitorAvatarFactory")
 local bodyNames={"HumanoidRootPart","Head","UpperTorso","LowerTorso","LeftUpperArm","LeftLowerArm","LeftHand","RightUpperArm","RightLowerArm","RightHand","LeftUpperLeg","LeftLowerLeg","LeftFoot","RightUpperLeg","RightLowerLeg","RightFoot"}
 local joints={"Root","Neck","Waist","LeftShoulder","LeftElbow","LeftWrist","RightShoulder","RightElbow","RightWrist","LeftHip","LeftKnee","LeftAnkle","RightHip","RightKnee","RightAnkle"}
@@ -113,7 +159,6 @@ end
 chk(not VFactory.IsGenuineRig(visitorRig(false)),"fake block body rejected")
 local rig=visitorRig(true);chk(VFactory.IsGenuineRig(rig),"genuine R15 mesh-and-joint structural fixture")
 local visitorTemplates=r.Instance.new("Folder");rig.Parent=visitorTemplates
-local cam={CFrame=r.CFrame.new(W.PlotCenters.Plot01.Position+v(0,4,0))}
 local Visitor=load("VisitorPresentation")
 local poses=0
 local visitors=Visitor.new({mobile=false,worldProvider=function()return world end,templatesProvider=function()return visitorTemplates end,cameraProvider=function()return cam end,poseAdapter=function(m,cf)poses+=1;m.PrimaryPart.CFrame=cf end})
@@ -151,9 +196,12 @@ eq(destination(2),"TankStarterA","missing target marker cannot leave stale exhib
 interact.Parent=wing.TankReefA;lateVisitors:_refresh(cam.CFrame.Position);eq(destination(2),"TankReefA")
 wing.Parent=nil;lateVisitors:_refresh(cam.CFrame.Position);eq(destination(2),"TankStarterA","stream-out same revision removes old route")
 wing.Parent=roomParent;lateVisitors:Stop();eq(#lateVisitors.pool,0)
+end
 
 -- Actual fish source selection and motion using native MeshPart fixture; model
 -- transform adapter records poses because Lune lacks Model:GetPivot/ScaleTo.
+local now=500
+do
 local creatureFolder=r.Instance.new("Folder")
 for _,key in ipairs({"Fish_Pebblefin_A","Fish_Dartfin_A"})do local m=r.Instance.new("MeshPart");m.Name=key;m.Size=v(5,2,1.5);m.Parent=creatureFolder end
 local Exhibit=load("AquariumExhibitPresentation")
@@ -163,7 +211,6 @@ local moves={Bounds=function(m)
 end,Scale=function(m,s)for _,p in ipairs(m:GetDescendants())do if p:IsA("BasePart")then p.Size*=s end end end,
 	GetPivot=function(m)return r.CFrame.new()end,Pivot=function(m,cf)pivotCalls+=1;m:SetAttribute("FixturePose",cf)end}
 cam.CFrame=r.CFrame.new(W.PlotCenters.Plot01.Position+v(0,4,0))
-local now=500
 local exhibit=Exhibit.new({mobile=false,now=function()return now end,worldProvider=function()return world end,templatesProvider=function()return creatureFolder end,cameraProvider=function()return cam end,modelOps=moves,motion={Bind=function(m)return {m=m}end,Apply=function()motionCalls+=1 end,Reset=function()end}})
 exhibit.running=true
 for i=1,14 do now+=.055;exhibit:Update(.055)end
@@ -173,12 +220,14 @@ d1.Revision=3;d1.Tanks={};chk(B.SetPlotState(world,d1));positions(world)
 for i=1,13 do now+=.055;exhibit:Update(.055)end
 local tank=world.Plots.Plot01.Rooms.StarterHall.TankStarterA;eq(exhibit.entries[tank],nil,"actual specimen storage removes local fish")
 exhibit:Stop();eq(next(exhibit.entries),nil,"specimen teardown")
+end
 
 -- Authoritative event snapshot presentation executes actual native Parts.
 local Event=load("WorldEventPresentation")
-local cues=0;cam.CFrame=r.CFrame.new(346,-27,226);now=15
+do
+local cues=0;cam.CFrame=r.CFrame.new(W.EventSites.Whirlpool[1].C);now=15
 local e=Event.new({mobile=true,now=function()return now end,cameraProvider=function()return cam end,onCue=function()cues+=1 end})
-local dto={WorldSessionId="World",EventId="Whirl",Kind="Whirlpool",RegionId="StormglassBasin",WaterType="Freshwater",Phase="Warning",Center=v(346,-27,226),Radius=56,DepthMin=-62,DepthMax=-3,WarningAt=13,StartsAt=28,EndsAt=88,Direction=v(1,0,0),Revision=1}
+local dto={WorldSessionId="World",EventId="Whirl",Kind="Whirlpool",RegionId="StormglassBasin",WaterType="Freshwater",Phase="Warning",Center=W.EventSites.Whirlpool[1].C,Radius=W.EventSites.Whirlpool[1].R,DepthMin=-62,DepthMax=-3,WarningAt=13,StartsAt=28,EndsAt=88,Direction=v(1,0,0),Revision=1}
 chk(e:ApplySnapshot(dto,"World"));e:Update(.11);eq(e:Impact().Phase,"Warning");chk(cues==1,"fresh actual warning cue")
 local visible=0;for _,p in ipairs(e.root:GetChildren())do if p:IsA("BasePart") and p.Transparency<1 then visible+=1 end end
 eq(visible,14,"mobile warning ring only")
@@ -190,6 +239,7 @@ chk(not e:ApplySnapshot(dto,"FutureWorld"),"prior-session event cannot revive in
 chk(e:ApplySnapshot(dto,"World"));e:Update(.11);chk(e:Impact().Intensity>0,"new explicitly selected original session active again")
 now=100;e:Update(.11);eq(e:Impact().Phase,"Hidden")
 for _,p in ipairs(e.root:GetChildren())do chk(p.Transparency==1,"expired world VFX hidden")end;e:Stop()
+end
 
 -- Actual verified-template routing, independent ambience volume. Native Sound
 -- fixture uses explicit non-publishable string and injected play adapter.
@@ -302,10 +352,9 @@ local sub=r.Instance.new("Part");sub.Name="SubRoot";sub.CFrame=r.CFrame.new(240,
 for _,name in ipairs({"Thruster_Main_BubbleExit","Searchlight_L","Searchlight_R"})do local a=r.Instance.new("Attachment");a.Name=name;if name:match("_BubbleExit$")then a.CFrame=r.CFrame.Angles(0,math.pi,0)else a.CFrame=r.CFrame.new(if name=="Searchlight_L"then -2.25 else 2.25,.08,-3.59)end;a.Parent=sub end
 cam.CFrame=r.CFrame.new(245,-11,95);now=600
 local A=load("WorldAmbience")
-local floorPart=world.Habitats.SunlitShelf:FindFirstChild("HabitatFloorCollision")
 local state={VehicleId="ActualFixtureVehicle",Generation=1,Phase="Flight",DriveActivity=.8,DriveSurge=.65,SearchLightBright=true,Position=sub.Position,Velocity=v(0,0,-15)}
 local amb=A.new({mobile=true,cameraProvider=function()return cam end,worldProvider=function()return world end,now=function()return now end,vfxTemplates=function()return VFX end,
-	sunProvider=function()return v(.5,.8,.3)end,modelPivot={Get=function(m)return m:GetAttribute("TT_OriginalCFrame") or r.CFrame.new()end,Set=function(m,cf)m:SetAttribute("FixturePivot",cf)end},markerPosition=function(a)return a.Parent.Position end,vehicleProvider=function()return state,sub end,raycast=function(origin,_,_)return {Position=v(origin.X,-27,origin.Z),Normal=v(0,1,0),Instance=floorPart}end})
+	sunProvider=function()return v(.5,.8,.3)end,modelPivot={Get=function(m)return m:GetAttribute("TT_OriginalCFrame") or r.CFrame.new()end,Set=function(m,cf)m:SetAttribute("FixturePivot",cf)end},markerPosition=function(a)return a.Parent.Position end,vehicleProvider=function()return state,sub end,raycast=raycast})
 amb.running=true
 for i=1,7 do now+=.12;state=table.clone(state);amb:Update(.12)end
 local beams=0;for _,ray in ipairs(amb.rays)do if ray.Beam.Enabled then beams+=1 end end
@@ -331,7 +380,7 @@ direct:_setPivot(proxy,requested);eq(pivotCalls,1,"production pivot path invokes
 local lateVfx=r.Instance.new("Folder")
 local late=A.new({mobile=true,now=function()return now end,cameraProvider=function()return cam end,worldProvider=function()return world end,vfxTemplates=function()return lateVfx end,
 	sunProvider=function()return v(.5,.8,.3)end,modelPivot={Get=function()return r.CFrame.new()end,Set=function()end},
-	raycast=function(origin,_,_)return {Position=v(origin.X,-27,origin.Z),Normal=v(0,1,0),Instance=floorPart}end})
+	raycast=raycast})
 local function verifiedTexture(parent,name,id)local t=r.Instance.new("Texture");t.Name=name;t.Texture=id;t:SetAttribute("TT_VerifiedVFX",true);t.Parent=parent;return t end
 late.running=true;late:Update(.15)
 eq(late.caustics[1].Texture,nil,"no fabricated caustic on cold start");eq(late.rays[1].Beam.Texture,"")
@@ -372,28 +421,28 @@ local terrain=r.Instance.new("Terrain");terrain.Parent=root
 local clouds=r.Instance.new("Clouds");clouds.Name="PriorClouds";clouds.Cover=.22;clouds.Density=.41;clouds.Color=r.Color3.fromRGB(222,231,239);clouds.Enabled=false;clouds.Parent=terrain
 lighting.ExposureCompensation=.25;local savedCloudColor=clouds.Color
 local weatherVisual=Event.new({mobile=true,now=function()return now end,cameraProvider=function()return cam end})
-now=1800000000;cam.CFrame=r.CFrame.new(314,6,116)
-local stormDto={WorldSessionId="World",EventId="Storm",Kind="Stormfront",RegionId="StormglassBasin",WaterType="Freshwater",Phase="Active",Center=v(314,-16,116),Radius=88,DepthMin=-52,DepthMax=-3,
+now=1800000000;cam.CFrame=r.CFrame.new(W.EventSites.Stormfront[1].C+v(0,22,0))
+local stormDto={WorldSessionId="World",EventId="Storm",Kind="Stormfront",RegionId="StormglassBasin",WaterType="Freshwater",Phase="Active",Center=W.EventSites.Stormfront[1].C,Radius=W.EventSites.Stormfront[1].R,DepthMin=-52,DepthMax=-3,
  WarningAt=now-25,StartsAt=now-10,EndsAt=now+65,Direction=v(1,0,0),Revision=1}
 chk(weatherVisual:ApplySnapshot(stormDto,"World"));weatherVisual:Update(.11)
 eq(weatherVisual:Impact().Intensity,0,"above-water no physical event strength")
 chk(weatherVisual:Impact().SurfaceStorm>.99,"accepted descriptor forwards actual surface weather")
 local reducedWeather=false;local weatherCamera=cam
 local hullCue=r.Instance.new("Sound");hullCue.Name="Vehicle_CurrentStress";hullCue.SoundId="fixture://original-current-stress";hullCue:SetAttribute("TT_VerifiedCue",true);hullCue.Parent=audioFolder
-local actualHull={Phase="Flight",WorldSessionId="World",ExpeditionId="World:71:1:trip:1",RegionId="StormglassBasin",WaterType="Freshwater",Position=v(314,-16,116),Hull=100}
+local actualHull={Phase="Flight",WorldSessionId="World",ExpeditionId="World:71:1:trip:1",RegionId="StormglassBasin",WaterType="Freshwater",Position=W.EventSites.Stormfront[1].C,Hull=100}
 sub.Position=actualHull.Position
 local hullDescriptorCalls=0;local currentCarrier=sub
 local stormAmb=A.new({mobile=true,now=function()return now end,reducedMotion=function()return reducedWeather end,audio=audio,
  cameraProvider=function()return weatherCamera end,worldProvider=function()return world end,eventProvider=function()return weatherVisual:Impact()end,vfxTemplates=function()return VFX end,
  hullEventProvider=function()hullDescriptorCalls+=1;return weatherVisual:CurrentDescriptor()end,vehicleProvider=function()return actualHull,currentCarrier end,
  sunProvider=function()return v(.5,.8,.3)end,modelPivot={Get=function()return r.CFrame.new()end,Set=function()end},
- raycast=function(origin,_,_)return {Position=v(origin.X,-27,origin.Z),Normal=v(0,1,0),Instance=floorPart}end})
+ raycast=raycast})
 stormAmb.running=true;stormAmb:Update(.11)
 local function currentStressCount()local n=0;for _,shot in ipairs(audio.oneshots)do if shot.Sound.Name=="Vehicle.CurrentStress"then n+=1 end end;return n end
 eq(currentStressCount(),1,"actual own submerged current emits one stress cue despite above-water camera");eq(audio.loops.HullCurrent,nil)
 local calls=hullDescriptorCalls;stormAmb:Update(.01);eq(hullDescriptorCalls,calls,"bounded accepted descriptor copies")
 local priorStress=audio.lastCurrentStress;actualHull.Position=v(500,-16,116);sub.Position=actualHull.Position;now+=.11;stormAmb:Update(.11);eq(audio.lastCurrentStress,priorStress,"camera storm cannot trigger another cue outside actual own hull radius")
-actualHull.Position=v(314,-16,116);sub.Position=actualHull.Position;now+=.11;stormAmb:Update(.11);eq(currentStressCount(),1,"same event reentry is silent")
+actualHull.Position=W.EventSites.Stormfront[1].C;sub.Position=actualHull.Position;now+=.11;stormAmb:Update(.11);eq(currentStressCount(),1,"same event reentry is silent")
 currentCarrier=nil;stormAmb:Update(.02);eq(stormAmb.lastHullSample,nil,"carrier streaming loss clears sampling immediately");currentCarrier=sub;stormAmb:Update(.02);eq(currentStressCount(),1,"returning carrier does not repeat cue")
 chk(lighting.ExposureCompensation<.0 and clouds.Cover>.8 and clouds.Density>.8 and clouds.Enabled,"native local actual storm darkens sky")
 chk(clouds.Color.R<savedCloudColor.R,"actual cloud darkening")
@@ -405,13 +454,13 @@ end
 eq(visibleRain(),18,"mobile storm rain budget")
 reducedWeather=true;now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
 eq(visibleRain(),9,"ReducedMotion halves visible rain density")
-cam.CFrame=r.CFrame.new(314,-16,116);now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
+cam.CFrame=r.CFrame.new(W.EventSites.Stormfront[1].C);now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
 eq(visibleRain(),0,"underwater never gets rain");chk(weatherVisual:Impact().Intensity>.9,"underwater current/grade retains true event")
 chk(math.abs(lighting.ExposureCompensation-.25)<1e-5 and math.abs(clouds.Cover-.22)<1e-5 and math.abs(clouds.Density-.41)<1e-5 and clouds.Color==savedCloudColor and not clouds.Enabled,"exact prior native sky restored when submerged")
 cam.CFrame=r.CFrame.new(285,6,-260);now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
 eq(visibleRain(),0,"other water region never gets storm")
 chk(math.abs(lighting.ExposureCompensation-.25)<1e-5,"other region original sky")
-cam.CFrame=r.CFrame.new(314,6,116);now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
+cam.CFrame=r.CFrame.new(W.EventSites.Stormfront[1].C+v(0,22,0));now+=.15;weatherVisual:Update(.15);stormAmb:Update(.15)
 chk(clouds.Cover>.8,"returning to actual exterior storm reapplies")
 weatherCamera=nil;stormAmb:Update(.15);eq(visibleRain(),0);eq(audio.loops.HullCurrent,nil,"camera loss never leaves a hull loop");chk(math.abs(clouds.Cover-.22)<1e-5,"camera loss restores previous native sky")
 -- No prior Clouds: the controller creates one native local object and
@@ -426,9 +475,55 @@ local templates=r.Instance.new("Folder");VFX.Name="VFX";VFX.Parent=templates
 local Surface=load("WorldSurfacePresentation")
 local surface=Surface.new({mobile=true,cameraProvider=function()return cam end,worldProvider=function()return world end,now=function()return now end,templatesProvider=function()return templates end})
 cam.CFrame=r.CFrame.new(245,4,95);surface:Update(.16)
-local fresh=world.WaterSurfaces.FreshwaterSurface;local rec=surface.textures[fresh]
+local fresh=waterAt(245,95,"Freshwater");local rec=surface.textures[fresh]
 chk(rec and #rec==3,"actual fresh top/bottom/overlay texture layers mobile")
+local function surfaceCounts(view,mobile)
+ local base,extra,wedges=0,0,0
+ for p,rr in pairs(view.textures)do
+  local top,bottom=false,false
+  for _,tex in ipairs(rr)do
+   if tex.Name=="TT_V12SurfaceColor"then
+    base+=1;top=top or tex.Face.Name==p:GetAttribute("TT_SurfaceTopFace")
+    bottom=bottom or tex.Face.Name==p:GetAttribute("TT_SurfaceBottomFace")
+   else extra+=1 end
+  end
+  chk(top and bottom,"actual every water tile two valid primary faces")
+  if p:IsA("WedgePart")then wedges+=1 end
+ end
+ local tiles=#world.WaterSurfaces:GetChildren()
+ eq(base,2*tiles,"complete primary world coverage")
+ chk(extra<=(mobile and 16 or 48),"only locally bounded optional highlight layers")
+ chk(extra>0 and wedges>0,"real near detail and curved edge facets present")
+ return base,extra
+end
+local mb,me=surfaceCounts(surface,true)
 local before=rec[1].OffsetStudsU;now+=1;surface:Update(.16);chk(rec[1].OffsetStudsU~=before,"animated water lines actual Texture offset")
+local tile=surface.tiles[fresh];local first=rec[1]
+surface:_scanSurfaces();eq(surface.tiles[fresh],tile,"stable exact geometry retains cached tile")
+eq(surface.textures[fresh][1],first,"same position scan no layer reallocation")
+local originalAnimate=surface._animateTile;local advances=0
+surface._animateTile=function(self,t,r,p,o,l,a)if a then advances+=1 end;originalAnimate(self,t,r,p,o,l,a)end
+for _=1,8 do advances=0;now+=.10;surface:Update(.10);chk(advances<=9,"stable mobile phase advances at most seven near plus two far tiles")end
+-- Explicit near layers use the exact shared world clock projected through
+-- actual face directions. This tests mathematical phase, not Studio UVs.
+for _,tile0 in ipairs(surface.tileList)do if tile0.Active then
+ for _,tex in ipairs(surface.textures[tile0.Part])do
+  local highlight=tex.Name=="TT_V12SurfaceHighlight"
+  local phase=surface.phase
+  local u,w=Optics.SurfaceOffsets(tile0.Frames[tex.Face],highlight and phase.HighlightX or phase.ColorX,highlight and phase.HighlightZ or phase.ColorZ,tex.StudsPerTileU,tex.StudsPerTileV)
+  chk(math.abs(tex.OffsetStudsU-u)<.001 and math.abs(tex.OffsetStudsV-w)<.001,"actual near tile shares exact mapped phase")
+ end
+end end
+cam.CFrame=r.CFrame.new(285,4,-260);surface:_scanSurfaces();local after=surface.textures[fresh]
+chk(after and #after==2 and after[1]==first,"far fresh retains original two primary color layers")
+local reef=waterAt(285,-260,"Saltwater");eq(#surface.textures[reef],3,"near actual salt highlight acquired")
+surfaceCounts(surface,true)
+local desktopSurface=Surface.new({mobile=false,cameraProvider=function()return cam end,worldProvider=function()return world end,now=function()return now end,templatesProvider=function()return templates end})
+desktopSurface._art=function()return nil end;desktopSurface:Update(.1)
+local db,de=surfaceCounts(desktopSurface,false)
+desktopSurface:Stop()
+print("Radial water geometry",#world.WaterSurfaces:GetChildren(),"mobile textures",mb,me,"desktop textures",db,de)
+cam.CFrame=r.CFrame.new(245,4,95)
 surface:Stop();eq(next(surface.textures),nil,"texture lifecycle")
 -- A late highlight layer must augment, not duplicate, the real water color
 -- instances. Sources that become unverified or replaced cannot remain stale.
@@ -477,26 +572,54 @@ surfaceWeather._art=function(_,key,scale)
  local obj={GetDescendants=function()return {p}end,ScaleTo=function(self,v)self.appliedScale=v end,Destroy=function()crestDestroyed+=1;p:Destroy()end, PivotTo=function(_,cf)crestPoses+=1 end}
  return {Rest=r.CFrame.new(),Scale=scale,Model=obj,TestPart=p}
 end
-cam.CFrame=r.CFrame.new(314,6,116);now+=.2;surfaceWeather:Update(.11)
+cam.CFrame=r.CFrame.new(W.EventSites.Stormfront[1].C+v(0,22,0));now+=.2;surfaceWeather:Update(.11)
 eq(crestCreated,7,"bounded mobile existing crest pool increases only for storm");chk(crestPoses>0)
 local larger=0;for _,e in pairs(surfaceWeather.crests)do if (e.LastStormScale or 1)>1.15 then larger+=1;chk(math.abs(e.Model.appliedScale-e.Scale*e.LastStormScale)<1e-5,"actual model scale call uses weather scale")end end
 chk(larger>0,"actual verified crest scaling increases in footprint")
-local freshSurface=world.WaterSurfaces.FreshwaterSurface;local saltSurface=world.WaterSurfaces.SaltwaterSurface
+local eventCenter=W.EventSites.Stormfront[1].C
+local freshSurface=waterAt(eventCenter.X,eventCenter.Z,"Freshwater");local saltSurface=waterAt(285,-260,"Saltwater")
+local calmFresh=waterAt(180,-48,"Freshwater")
 local rawColor=freshSurface.Color
 local baseFresh=nil;local baseSalt=nil
-for _,t in ipairs(surfaceWeather.textures[freshSurface])do if t.Name=="TT_V12SurfaceColor"and t.Face==r.Enum.NormalId.Top then baseFresh=t end end
-for _,t in ipairs(surfaceWeather.textures[saltSurface])do if t.Name=="TT_V12SurfaceColor"and t.Face==r.Enum.NormalId.Top then baseSalt=t end end
+for _,t in ipairs(surfaceWeather.textures[freshSurface])do if t.Name=="TT_V12SurfaceColor"and t.Face.Name==freshSurface:GetAttribute("TT_SurfaceTopFace") then baseFresh=t end end
+for _,t in ipairs(surfaceWeather.textures[saltSurface])do if t.Name=="TT_V12SurfaceColor"and t.Face.Name==saltSurface:GetAttribute("TT_SurfaceTopFace") then baseSalt=t end end
 chk(baseFresh.Color3.R<.80 and baseSalt.Color3==r.Color3.new(1,1,1),"only actual affected region local texture darkens")
 eq(freshSurface.Color,rawColor,"source region material untouched")
+local calmTex=nil;for _,t in ipairs(surfaceWeather.textures[calmFresh])do if t.Name=="TT_V12SurfaceColor"then calmTex=t;break end end
+eq(calmTex.Color3,r.Color3.new(1,1,1),"distant same-region tile remains calm under local storm")
 local prevOffset=baseFresh.OffsetStudsU
-cam.CFrame=r.CFrame.new(180,6,-48);now+=.11;surfaceWeather:Update(.11)
-eq(baseFresh.Color3,r.Color3.new(1,1,1),"same-region outside footprint restores exact local texture")
+now+=.11;surfaceWeather:Update(.11)
 local delta=(baseFresh.OffsetStudsU-prevOffset)%baseFresh.StudsPerTileU
-chk(delta>0 and delta<.12,"variable storm speed continuous under actual epoch time")
+chk(math.min(delta,baseFresh.StudsPerTileU-delta)<.12,"world-phase continuous under actual epoch time")
+cam.CFrame=r.CFrame.new(180,6,-48);now+=.11;surfaceWeather:Update(.11)
+chk(baseFresh.Color3.R<.80,"storm geography remains navy when camera leaves true footprint")
+eq(calmTex.Color3,r.Color3.new(1,1,1),"actual distant calm texture remains exact")
 eq(surfaceWeather.crests[7].TestPart.LocalTransparencyModifier,1,"extra storm crest hidden outside real footprint")
-cam.CFrame=r.CFrame.new(314,6,116);reducedSurface=true;now+=.11;surfaceWeather:Update(.11)
+cam.CFrame=r.CFrame.new(W.EventSites.Stormfront[1].C+v(0,22,0));reducedSurface=true;now+=.11;surfaceWeather:Update(.11)
 eq(surfaceWeather.crests[7].TestPart.LocalTransparencyModifier,1,"ReducedMotion avoids extra crest count")
 for i=1,5 do chk((surfaceWeather.crests[i].LastStormScale or 1)<=1.17,"reduced wave amplitude capped")end
+-- No global flash, only the same descriptor-clock deterministic distant
+-- strike, with native bounded segments and no collision/query/hit surface.
+local Rules=load("WorldEventVisualRules")
+local strikeAt=nil;local pulse=nil
+for t=stormDto.StartsAt,stormDto.EndsAt,.06 do
+ local q=Rules.Lightning(stormDto,t,cam.CFrame.Position,stormDto.RegionId,false)
+ if q and W.RegionContainsDisk(stormDto.RegionId,v(q.X,0,q.Z),3)and q.Fade>.7 then strikeAt=t;pulse=q;break end
+end
+chk(strikeAt and pulse,"actual rare validated event strike exists")
+local localRegion=W.RegionFootprintAt(cam.CFrame.Position)
+surfaceWeather:_lightning(stormDto,strikeAt,cam.CFrame.Position,localRegion,false)
+eq(#surfaceWeather.lightning,3,"three native mobile segments")
+for _,p in ipairs(surfaceWeather.lightning)do chk(p.Transparency<1 and not p.CanCollide and not p.CanTouch and not p.CanQuery,"real cosmetic-only lightning segment")end
+local desktopLightning=Surface.new({mobile=false});desktopLightning:_lightning(stormDto,strikeAt,cam.CFrame.Position,localRegion,false)
+eq(#desktopLightning.lightning,6,"six native desktop segments")
+local topMobile=surfaceWeather.lightning[1];local topDesktop=desktopLightning.lightning[1]
+local a=topMobile.CFrame.Position-topMobile.CFrame.LookVector*((topMobile.Size.Z-.06)*.5)
+local b=topDesktop.CFrame.Position-topDesktop.CFrame.LookVector*((topDesktop.Size.Z-.06)*.5)
+chk((a-b).Magnitude<.001,"both device budgets share the exact strike start")
+desktopLightning:Stop()
+surfaceWeather:_lightning(stormDto,strikeAt,cam.CFrame.Position,localRegion,true)
+for _,p in ipairs(surfaceWeather.lightning)do eq(p.Transparency,1,"reduced motion hides distant lightning")end
 stormDto.Phase="Ended";stormDto.FadeEndsAt=stormDto.EndsAt+6
 now=stormDto.FadeEndsAt+1;surfaceWeather:Update(.11)
 eq(baseFresh.Color3,r.Color3.new(1,1,1),"event expiry restores local surface color")

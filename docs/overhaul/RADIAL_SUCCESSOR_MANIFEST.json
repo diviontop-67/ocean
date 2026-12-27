@@ -1,0 +1,449 @@
+{
+  "BaseHudWave2Commit": "4f31a5860404a62a68b204b8ae38d98acfab2565",
+  "HistoricalHudWave2ManifestSHA256": "891b2949e58fad037ac698f1496d7315ab76926ef9b085cbd3d5158265f00dc4",
+  "Scope": "Canonical concentric freshwater regions, separate gated saltwater cove, physical routes, ecology, localized water/weather, truthful chart and native-proven HUD corrections. All 442 historical media assets preserved. No production publish or new monetization.",
+  "BaseAssetTree": {
+    "Files": 442,
+    "Bytes": 288250723,
+    "SHA256": "596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070"
+  },
+  "BaseSourceTree": {
+    "Files": 117,
+    "Bytes": 2952725,
+    "SHA256": "ff1594e0a70b5cb817034fc80416f2e926361fab5681673ab36ebe6cce9891cf"
+  },
+  "Files": [
+    {
+      "Path": "docs/overhaul/RADIAL_CHART_PRESENTATION.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4592,
+      "SHA256": "f54f2dfbeb61a36d23630c65b43aaf44e13464b70859c506a1a01a72085303f9",
+      "Reason": "Radial world scope and source-backed runtime audit; native QA limitations documented."
+    },
+    {
+      "Path": "docs/overhaul/RADIAL_ECOLOGY.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6838,
+      "SHA256": "7f0d0f85009cb5ba41e0648db0c441dfa19c98ff68d0340b573d224f60f5e786",
+      "Reason": "Radial world scope and source-backed runtime audit; native QA limitations documented."
+    },
+    {
+      "Path": "docs/overhaul/RADIAL_RUNTIME_QA.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2278,
+      "SHA256": "e430f9c73642506012022c7ecb6718494e0c2ee91b322dfb5a8baf64405346cd",
+      "Reason": "Radial world scope and source-backed runtime audit; native QA limitations documented."
+    },
+    {
+      "Path": "docs/overhaul/RADIAL_VEHICLE_NAVIGATION.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4785,
+      "SHA256": "16679ff9780b11daaed5e7308b61f64c00c675c5787111cac1fda470b9740a74",
+      "Reason": "Radial world scope and source-backed runtime audit; native QA limitations documented."
+    },
+    {
+      "Path": "docs/overhaul/RADIAL_WATER_PRESENTATION.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5286,
+      "SHA256": "c053a8fc067ea0f9c6d2ed58ba406c9a409aae9476ef50aeb825fefcf9d0357f",
+      "Reason": "Radial world scope and source-backed runtime audit; native QA limitations documented."
+    },
+    {
+      "Path": "docs/overhaul/RADIAL_WORLD_GEOMETRY.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 7559,
+      "SHA256": "8edd6d05e56d06b4437d4062a1f3e359ecce9d0b8091a74ae7bf4df580b4f505",
+      "Reason": "Radial world scope and source-backed runtime audit; native QA limitations documented."
+    },
+    {
+      "Path": "src/aquarium/EnvironmentalEventService.luau",
+      "BaseBytes": 9718,
+      "BaseSHA256": "f53db7e18ef0f93d71212bc1924cd8cf4a69264cf872ebe012c983dc4b8ff2c6",
+      "Bytes": 10140,
+      "SHA256": "81a96f87ed3065a136f7fd6aee42a1d941d622e356e855bcf89755355eabd9ef",
+      "Reason": "Canonical geometry-aware environmental and research events, retaining existing authority."
+    },
+    {
+      "Path": "src/aquarium/ResearchProgressionService.luau",
+      "BaseBytes": 19299,
+      "BaseSHA256": "b52d7c2fc1e283a63a2e05d8e464d463dbd6af92417c85331cd5ef11b4cf4424",
+      "Bytes": 19437,
+      "SHA256": "fe72a8e40c1028d8c9c30bd9049bd8b771b33b29c1cc2c4449adbd3949541ccd",
+      "Reason": "Canonical geometry-aware environmental and research events, retaining existing authority."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "BaseBytes": 61177,
+      "BaseSHA256": "ee38c507a7a0046a68e43d638f852a623f9a3777dce0bbece684fe95199a137c",
+      "Bytes": 64671,
+      "SHA256": "a04cbd65bab9f7d0003122872ea7a17c6718e9f5cf3add65f3f1f639e6a0350c",
+      "Reason": "Truthful radial chart/minimap and compact, accessible HUD interaction fixes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 153423,
+      "BaseSHA256": "98633e8ba673058ef0eb881ea267ed29f8697b49d2392fc02d89a65fc1a18099",
+      "Bytes": 155480,
+      "SHA256": "1ea7de725b862201b84c48eaa7dcc8357ff2aeefe9ada955407f17149799dbe8",
+      "Reason": "Truthful radial chart/minimap and compact, accessible HUD interaction fixes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUILayout.luau",
+      "BaseBytes": 24139,
+      "BaseSHA256": "71cb0a58cff939a47f9763a6848fd5d1e6c307ff30257b1691046b2aff1860c4",
+      "Bytes": 24651,
+      "SHA256": "2a4b6eac99df08e4204f7566e6faaf31b38dc3415bc8346cd5fb2325e27c43d0",
+      "Reason": "Truthful radial chart/minimap and compact, accessible HUD interaction fixes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMapRules.luau",
+      "BaseBytes": 22084,
+      "BaseSHA256": "a879a53d1b7612fc8b291ae82c43fc4e8ca726988546945b37af5bcd2d91b4ee",
+      "Bytes": 30076,
+      "SHA256": "44a90076cdcbc6839dee1c66ba1dbb603bfc14fc1627896e057278ad614bde35",
+      "Reason": "Truthful radial chart/minimap and compact, accessible HUD interaction fixes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMapView.luau",
+      "BaseBytes": 49211,
+      "BaseSHA256": "2e0778fbd2cf6b9ec613d57d2fd9501624330cbec5c22fb616b2de6a1364d8bc",
+      "Bytes": 53371,
+      "SHA256": "3cb4e498057e47d9738ccb710308d184b7deadb7537e51a83346c1d5decff7e7",
+      "Reason": "Truthful radial chart/minimap and compact, accessible HUD interaction fixes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMiniMapRules.luau",
+      "BaseBytes": 15978,
+      "BaseSHA256": "75c6118be883784ab3714e7c0a381a973395d31a4fd75ccc0cce82035afab62c",
+      "Bytes": 16588,
+      "SHA256": "a4bab99b8cb4ecb7b6dcd1e9fd500c24e15713b35ef02b37684edd2f09c74143",
+      "Reason": "Truthful radial chart/minimap and compact, accessible HUD interaction fixes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMiniMapView.luau",
+      "BaseBytes": 16559,
+      "BaseSHA256": "b67933ac8f5b35b5ba25805195bcc74f2da6b4a5c94b91e956bd05be82af8702",
+      "Bytes": 16944,
+      "SHA256": "b6d805aee78ef4ecdf7201d5348d0a6ea09d95c40eed83d6882fb8abc9bdd519",
+      "Reason": "Truthful radial chart/minimap and compact, accessible HUD interaction fixes."
+    },
+    {
+      "Path": "src/overhaul_world/AmbientSchoolPresentation.luau",
+      "BaseBytes": 9080,
+      "BaseSHA256": "c2178af77f0491ee558887b7efa4908fe3b31c7bf1902dc669a4c01cdbdb98a9",
+      "Bytes": 11261,
+      "SHA256": "491a048507e97ecfa6565eb81eb04d03e47008e4dbf6b095af19b17f552daf02",
+      "Reason": "Canonical world geometry, routes, ecology and localized presentation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldAmbience.luau",
+      "BaseBytes": 67651,
+      "BaseSHA256": "c530deb14f52eec1586a7cec51eeee7baed65349c35645b1715569126797326e",
+      "Bytes": 70754,
+      "SHA256": "8bf2ac2892454f4db8b6836a21c673bb0986101292dc601c3d73f8a203744017",
+      "Reason": "Canonical world geometry, routes, ecology and localized presentation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldBuilder.luau",
+      "BaseBytes": 48603,
+      "BaseSHA256": "3a05964ff644c1468ab59032392e6344c8e15e380ba5b982c0ced64f52957ff9",
+      "Bytes": 57780,
+      "SHA256": "e7cd5d064e736a83607f1e25feb20a88e380df941df847cf62aab7be20329a8b",
+      "Reason": "Canonical world geometry, routes, ecology and localized presentation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldConfig.luau",
+      "BaseBytes": 26434,
+      "BaseSHA256": "41ce29dcafe74782173684afa1a5e220d43e3dc670c62afd94776b153f35c4ba",
+      "Bytes": 46547,
+      "SHA256": "d191faa97beaff179b275a20520ad3d6d1a1e4e863d044fc9af94f1dd57f517d",
+      "Reason": "Canonical world geometry, routes, ecology and localized presentation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldEventPresentation.luau",
+      "BaseBytes": 10394,
+      "BaseSHA256": "52bb86a0a05779158176ae9e7603f6e27f6ba53329edb471a12546cccd296c93",
+      "Bytes": 10460,
+      "SHA256": "a7b26adc480aa5d0bda9105ce3bf1e49e96597cf00dfcf06125c3026a9a3a420",
+      "Reason": "Canonical world geometry, routes, ecology and localized presentation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldEventVisualRules.luau",
+      "BaseBytes": 4709,
+      "BaseSHA256": "e23ea3a5e04bf112910e5b0298dc8458de3bb2d423cc74338097416c73093bb2",
+      "Bytes": 6241,
+      "SHA256": "1a9527bde270bb5917cb1558b9384c41c5b89dc79159eb900b5590be2b4f81ac",
+      "Reason": "Canonical world geometry, routes, ecology and localized presentation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldOpticsRules.luau",
+      "BaseBytes": 3028,
+      "BaseSHA256": "78ba0865c04a585cb0e0ef3b8a4eae8f27da6d1731c13af8e118852195fcee34",
+      "Bytes": 6108,
+      "SHA256": "c71b8cfc6cf9268cba15d9f0ba59cdd7bd7b38e46507971eea37a37acb28a9a8",
+      "Reason": "Canonical world geometry, routes, ecology and localized presentation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldSurfacePresentation.luau",
+      "BaseBytes": 21095,
+      "BaseSHA256": "063f1021b13c88bd2c29d8a598db7662ad70dcfef524297209c9d1c5348f4199",
+      "Bytes": 31634,
+      "SHA256": "bedab8c76a53f2403e6add67b1fbb390bfb9fdeeea1d0864da7df77a272f01d5",
+      "Reason": "Canonical world geometry, routes, ecology and localized presentation."
+    },
+    {
+      "Path": "src/subcapture/CreatureEncounterService.luau",
+      "BaseBytes": 25979,
+      "BaseSHA256": "0a1fc604679b9080db46938ed2d5cec6a58fc486632dda7e3e1e714926de5659",
+      "Bytes": 30193,
+      "SHA256": "68e38f4127af5a634e7a684b44fd5319212a4c67d07caf955b9254f38feca704",
+      "Reason": "Canonical world geometry, routes, ecology and localized presentation."
+    },
+    {
+      "Path": "src/subcapture/CreatureRules.luau",
+      "BaseBytes": 22800,
+      "BaseSHA256": "d85f086632aa5f8cc9c3d024a28494e1d9ee5a25c21eb811f1ca69215b614f29",
+      "Bytes": 23126,
+      "SHA256": "95c72bd2ebaba494dcf6b46c772f01dae9023fb2cf4f7aee9df89916390f4465",
+      "Reason": "Canonical world geometry, routes, ecology and localized presentation."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureService.luau",
+      "BaseBytes": 52327,
+      "BaseSHA256": "58a10cca73874bc6a15c251a296308e325027433f6dc19bb7abb78268d213243",
+      "Bytes": 53033,
+      "SHA256": "990371dcebbf47b2b20f0e5f08842a2c5eedac1b8fe1890b587d608878e7b5e0",
+      "Reason": "Canonical world geometry, routes, ecology and localized presentation."
+    },
+    {
+      "Path": "src/submarine/SubmarineBootstrap.server.luau",
+      "BaseBytes": 64866,
+      "BaseSHA256": "d42c6364ad535dd0a18a8202cfeccce0121a197c8483e2d05531e2191787b09d",
+      "Bytes": 66151,
+      "SHA256": "22b0ff72e2743d07c31966a4d70a17caac0d48f6f0f19c790f4225664be16c05",
+      "Reason": "Canonical swept navigation, truthful marker routing, board and chart recovery; no new authority."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 59419,
+      "BaseSHA256": "c30a9485d1f4da8db4574f7d69773caca0d017cf594b8cb257cb56b8186123e1",
+      "Bytes": 60000,
+      "SHA256": "fa7c7cdb44ce199489312ae1ad92293134f29721e3fde8bd09fc8ffa50a3c30c",
+      "Reason": "Canonical swept navigation, truthful marker routing, board and chart recovery; no new authority."
+    },
+    {
+      "Path": "src/submarine/SubmarineMapNavigation.luau",
+      "BaseBytes": 8342,
+      "BaseSHA256": "4e6cb12f81ba0208c08a361f0aa142a6e681d84fcb314cfe629025060d1bd84f",
+      "Bytes": 12257,
+      "SHA256": "f5cca612f4c9ffabcf7e07cc289d624c7b48783cd57c2e749ad1d52bfaa31009",
+      "Reason": "Canonical swept navigation, truthful marker routing, board and chart recovery; no new authority."
+    },
+    {
+      "Path": "src/submarine/SubmarineWorldAdapter.luau",
+      "BaseBytes": 21394,
+      "BaseSHA256": "503c3aafdd88876b988e8f0e07ba6b4fd89bbddf2a5e0cc6f63c6fd3c2a55273",
+      "Bytes": 24491,
+      "SHA256": "add32b2d8b8c7213df0408ffaefd39de89853de5e7cf88d38b9092c7150314e0",
+      "Reason": "Canonical swept navigation, truthful marker routing, board and chart recovery; no new authority."
+    },
+    {
+      "Path": "tests/test_overhaul_v12_ui.luau",
+      "BaseBytes": 39513,
+      "BaseSHA256": "47e7be7f838430b0d8ae2d67e641ad36a6a39f82d0628916b06059a7c8b065dd",
+      "Bytes": 41195,
+      "SHA256": "cdc5d9be36b2b3b9a50275c47e19d70852f7e120cbbe0b59f8828d4efef02d63",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_audio_regions.luau",
+      "BaseBytes": 6391,
+      "BaseSHA256": "7693156df1529e4ded59cac4793fa07c809335af84a9f9946c6757e4d8a25916",
+      "Bytes": 6421,
+      "SHA256": "197e7149736e8c2cd75194f17849dda300993b0a881d81d8c6c31afead4d90ae",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 20740,
+      "BaseSHA256": "795e0dcdbf0b72d934e3e71bc5f2644c2d1ad23226a50278a80b3933e7a86bbc",
+      "Bytes": 22231,
+      "SHA256": "b931601eefb032084279caeac93c8e91715b5b37938770982ebf1fb4f815c449",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_capture_flight_endtoend.luau",
+      "BaseBytes": 24152,
+      "BaseSHA256": "7437a37a9e44489fea23d1784ce16d57a35275bb254c6ddadeb9e0d86eda3360",
+      "Bytes": 24427,
+      "SHA256": "fe1351b136f02f67f7b9e4d1d274ef5032b5aca658a472ed52915835f3ebf711",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_collection_ui.luau",
+      "BaseBytes": 35118,
+      "BaseSHA256": "198de03e412a7f695b685ce27bc4ccf7fd58985af6aa6b9d6924bdf2405cb788",
+      "Bytes": 39092,
+      "SHA256": "2f45bc500fd11df63202a9bce869f83e3cc78b4d3f6f40dbb00befb58670eb69",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_creature_ecology.luau",
+      "BaseBytes": 9203,
+      "BaseSHA256": "1e21dd279c16e52b6b631c3e774141f2e11c437bf437cbf640ce1429e74cb8fc",
+      "Bytes": 9225,
+      "SHA256": "8560653077fc4a1d9711f11f52f5bb4c175692e70421ff0273b0ad14d10f7196",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_creature_hold_motion.luau",
+      "BaseBytes": 18259,
+      "BaseSHA256": "e11226b64e174c8e3518af78205c1b28f88f4f41e87d49e2c80d030426698255",
+      "Bytes": 18347,
+      "SHA256": "d8c5593bad445bf9cc56cc9ee74c5e18a877e9a6c260173c0b0275125c97d9e7",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_event_visual_rules.luau",
+      "BaseBytes": 3913,
+      "BaseSHA256": "c8d8ee6a149641197e1768158624c45ed6ddb8bfe1f2eb33480a93fe2fed040d",
+      "Bytes": 5255,
+      "SHA256": "aaef36beeaa4429b30ec3ace4f846dab7420e596f1bc7cd67970e8f6eb3e6eab",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_lure_authority_integration.luau",
+      "BaseBytes": 13313,
+      "BaseSHA256": "4c13d161cbc01bbc3242d29f8e46d9fa78bdf6881f7423d62aa26e909fcf268b",
+      "Bytes": 13335,
+      "SHA256": "0888fc76e85771888693b39a2718a623a6b61509e0819e0c5dcf7af398c43a7b",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_map_navigation_input.luau",
+      "BaseBytes": 13042,
+      "BaseSHA256": "18455d2c6ead8f68dccb03ba521297d3bb50f4f9dd572960135a11fc46e582c3",
+      "Bytes": 13036,
+      "SHA256": "5f6bac8791dc6a3a002f32d0afc0e9912f07535622d0b04c31643eb581dfabc0",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_radial_ecology.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 11190,
+      "SHA256": "cc1f901cc630b839938289e844dc8ec8fe0ff2c0e5e8941bd06b9dce36c3e725",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_radial_geometry_contract.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 10677,
+      "SHA256": "3456eae70e473cf420666a6cfb5e4313059a094c3dad27c6a9971defa1737f53",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_radial_vehicle_navigation.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 10010,
+      "SHA256": "0264895131e57908eb0b34e0eb45ba741a66837007f2a439f6af8831928247f0",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_retention_quest_proofs.luau",
+      "BaseBytes": 15003,
+      "BaseSHA256": "cf683fe6c6a06a39c785f211be7371d68257a305967ce5977706eeb3fb52f95f",
+      "Bytes": 15112,
+      "SHA256": "f72bc5d1cbf30f523c914e8d23c65a35c81d013d3591cb8d9487f457d10d339c",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_ui_map_rules.luau",
+      "BaseBytes": 9492,
+      "BaseSHA256": "35431831ef1e26e379cf01cc068d4093d32d74185c8b463a561b2b5c52fa1f30",
+      "Bytes": 12727,
+      "SHA256": "da10b06c786f5f11ae2048062d39df4ac1504cf05520266cc9ed3ff4c8e7e552",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_ui_map_view.luau",
+      "BaseBytes": 19722,
+      "BaseSHA256": "7f7096359feb3ea982fee1279d203bbaa958507ed9943b0665bc17e48747ccd5",
+      "Bytes": 21227,
+      "SHA256": "a6926ab2fc30d4be60392363e6a3a3219d908e8ee17485d6069255fbb30d32e6",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_ui_minimap_rules.luau",
+      "BaseBytes": 8012,
+      "BaseSHA256": "651da586c8e8f9a69039cbde533ae4742c22e3bdbc1f81a066a57b6256162074",
+      "Bytes": 8328,
+      "SHA256": "19c4441427d031f5119ee722216e5047fac99bbf4ae886108a738455a8eb09e7",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_ui_minimap_view.luau",
+      "BaseBytes": 13219,
+      "BaseSHA256": "e264ada6bb0ed7b42e8cc64f32778f499418975f1507f2aa65647de8209c674a",
+      "Bytes": 13749,
+      "SHA256": "bc520135205801524c02df7ab4832c9ae1dab5068af9331ae59ee3e79e819563",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 57324,
+      "BaseSHA256": "a748ecc429810bfe84cc311afc4d49699930baa40d5d43a58fcd149f3a5b6148",
+      "Bytes": 63425,
+      "SHA256": "33bfc06580d6a43619d2bd0fcf0713a42107497b94554599e9720091e84299f2",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_world_config.luau",
+      "BaseBytes": 4520,
+      "BaseSHA256": "00b33e7c058d9fe305bf0826db06ecf709ec14364a763f05ed1d60679dbed749",
+      "Bytes": 4522,
+      "SHA256": "b23ac8312b08c30909949fde8d39c227d2a3b6eacfc6d21e94d915efb75e1d4b",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_world_instance_budget.luau",
+      "BaseBytes": 6137,
+      "BaseSHA256": "300b9589e9f892da4fe512cb1f86784b679f13bb65d82c2049894b4df4fa5cd2",
+      "Bytes": 6181,
+      "SHA256": "7c3eaf2dc8e302a1e8c6254fc00cb6b0cb36296be36efc0d2f6effe8175c9472",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_world_physical_routes.luau",
+      "BaseBytes": 9549,
+      "BaseSHA256": "195bf528980fbe8cf659a2d129708058650d92ac672890e8c73ba58d704af4da",
+      "Bytes": 9955,
+      "SHA256": "e9ca8776a120735173166646136b7697245e0fadf3d0283324d88065fac3f950",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_world_presentation_runtime.luau",
+      "BaseBytes": 48835,
+      "BaseSHA256": "9f0acbe322883f2cd01c8f37258f408a5125b5ef232bce1c56727635ce0d866d",
+      "Bytes": 55702,
+      "SHA256": "91063b3a5d93b07d130ea2949b04b70932a2996fb13d817230d61293c52f1364",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "BaseBytes": 160760,
+      "BaseSHA256": "8e5b3987c3c2f61051a6e12288c56e34c998e0eb772a7f4b2099cc9e7d2a044b",
+      "Bytes": 165811,
+      "SHA256": "7bf2b9cb2602d5a57bd2c45c2bf28661964c21236924e73f3c989408b1cfb3ab",
+      "Reason": "Actual world, ecology, navigation and widget regressions; exact predecessor source/media preservation."
+    }
+  ]
+}

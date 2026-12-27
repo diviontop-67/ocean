@@ -38,12 +38,10 @@ end
 -- Surface weather is cosmetic horizontal coverage from the same accepted
 -- descriptor and clock. Do not extend submarine current/damage outside the
 -- actual underwater event cylinder. Feather only the visible sky/water edge.
-function R.SurfaceStorm(dto,now,position,regionId)
+function R.SurfaceStormDistance(dto,now,d,regionId)
 	local phase,fade=R.Phase(dto,now)
 	if not dto or dto.Kind~="Stormfront"or dto.RegionId~=regionId or phase=="Hidden"then return 0 end
-	local x,_,z=xyz(position);local cx,_y,cz=xyz(dto.Center)
-	if not x or not cx or not finite(dto.Radius) or dto.Radius<=0 then return 0 end
-	local d=math.sqrt((x-cx)^2+(z-cz)^2)
+	if not finite(d)or d<0 or not finite(dto.Radius)or dto.Radius<=0 then return 0 end
 	local t=math.clamp((dto.Radius+18-d)/36,0,1)
 	local coverage=t*t*(3-2*t);local radial=math.clamp(1-d/dto.Radius,0,1)
 	local strength=1
@@ -51,6 +49,34 @@ function R.SurfaceStorm(dto,now,position,regionId)
 	elseif phase=="Active"then strength=.45+.55*math.clamp((now-dto.StartsAt)/4,0,1)
 	elseif phase=="Ended"then strength=fade end
 	return math.clamp(coverage*(.58+.42*radial)*strength,0,1)
+end
+function R.SurfaceStorm(dto,now,position,regionId)
+ if not dto then return 0 end
+ local x,_,z=xyz(position);local cx,_y,cz=xyz(dto.Center)
+ if not x or not cx then return 0 end
+ return R.SurfaceStormDistance(dto,now,math.sqrt((x-cx)^2+(z-cz)^2),regionId)
+end
+-- Rare, deterministic distant lightning decoration from the accepted event
+-- clock only. Never drives damage, global lighting/exposure or a new cue.
+-- Different device geometry budgets share the very same strike time/end.
+function R.Lightning(dto,now,position,regionId,reduced)
+ if reduced or not dto or dto.Kind~="Stormfront"or dto.RegionId~=regionId or R.Phase(dto,now)~="Active"or type(dto.EventId)~="string"then return nil end
+ local x,y,z=xyz(position);local cx,_,cz=xyz(dto.Center)
+ if not x or not cx or y<=.25 or not finite(dto.Radius)or dto.Radius<10 or not finite(dto.StartsAt)then return nil end
+ local epoch=now-dto.StartsAt;if epoch<0 then return nil end
+ local slot=math.floor(epoch/9)
+ local hash=1;for i=1,math.min(#dto.EventId,160)do hash=(hash*131+string.byte(dto.EventId,i))%2147483647 end
+ local seed=(hash+slot*48271)%2147483647
+ local strike=slot*9+1.3+(seed%233)/100
+ local age=epoch-strike
+ if age<0 or age>=.38 then return nil end
+ local ahead=((seed*16807)%2147483647)/2147483647*math.pi*2
+ local radius=dto.Radius*(.62+.22*((seed%97)/96))
+ local sx,sz=cx+math.cos(ahead)*radius,cz+math.sin(ahead)*radius
+ local d=math.sqrt((sx-x)^2+(sz-z)^2)
+ if d<42 or d>dto.Radius+170 then return nil end
+ local fade=math.sin(math.pi*age/.38)^.8
+ return {X=sx,Z=sz,TopY=49+dto.Radius*.22,BottomY=1.8+(seed%17)*.12,Fade=fade,Seed=seed,Slot=slot}
 end
 function R.Sample(dto,now,cameraPosition,regionId)
 	local phase,fade=R.Phase(dto,now)

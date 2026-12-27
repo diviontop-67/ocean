@@ -342,15 +342,27 @@ local function hitSignature(instance)
  if ok then return {Pose=cf,Size=size,Query=query}end
  return nil
 end
-local function validHit(row,habitats)
- if not row.Hit then return true end -- cached miss; remain hidden until next validation.
- local instance=row.Hit
- if not instance.Parent or not instance:IsDescendantOf(habitats)then return false end
- if row.Signature then
+local function oneHit(instance,signature,habitats)
+ if not instance or not instance.Parent or not instance:IsDescendantOf(habitats)then return false end
+ if signature then
   local sig=hitSignature(instance)
-  if not sig or sig.Pose~=row.Signature.Pose or sig.Size~=row.Signature.Size or sig.Query~=row.Signature.Query then return false end
+  if not sig or sig.Pose~=signature.Pose or sig.Size~=signature.Size or sig.Query~=signature.Query then return false end
  end
  return true
+end
+local function validHit(row,habitats)
+ if not row.Hit then return true end -- cached miss; remain hidden until next validation.
+ if not oneHit(row.Hit,row.Signature,habitats)then return false end
+ for _,extra in ipairs(row.ExtraHits or {})do if not oneHit(extra.Hit,extra.Signature,habitats)then return false end end
+ return true
+end
+local function trustedBed(instance)
+ return instance and instance:GetAttribute("TT_RadialNativeFloor")==true
+end
+local function realBedPoint(hit)
+ if not hit or not hit.Instance or not trustedBed(hit.Instance)then return false end
+ local expected=Config.FloorAt(hit.Position)
+ return expected~=nil and math.abs(hit.Position.Y-expected)<=.32 and hit.Normal.Y>.57
 end
 function A:_watchOpticalHabitat(habitats)
  if self.opticalWatch==habitats then return end
@@ -372,10 +384,10 @@ function A:_clearCausticWork()
  self.causticGrid=nil;self.causticCache={};self.causticWanted=nil
  for _,c in ipairs(self.caustics)do c.Valid=false;c.Record=nil end
 end
-function A:_projectCaustics(cp,zone,now,habitats)
+function A:_projectCaustics(cp,zone,now,habitats,region)
  local haveTexture=false
  for _,c in ipairs(self.caustics)do if c.Texture then haveTexture=true;break end end
- if not haveTexture or not zone or not habitats then if self.causticGrid~=nil then self:_clearCausticWork()end;return end
+ if not haveTexture or not region or not habitats then if self.causticGrid~=nil then self:_clearCausticWork()end;return end
  if self.causticHabitat~=habitats then
   self:_clearCausticWork();self.causticHabitat=habitats
   if not self.raycast then
@@ -384,16 +396,17 @@ function A:_projectCaustics(cp,zone,now,habitats)
  end
  local params=self.causticRayParams
  local function cast(a,b)if self.raycast then return self.raycast(a,b,habitats)end;return workspace:Raycast(a,b,params)end
- local n=self.mobile and 2 or 3;local h,cen=zone.HalfExtents,zone.Center
+ local n=self.mobile and 2 or 3
  local gx,gz=math.floor(cp.X/15+.5)*15,math.floor(cp.Z/15+.5)*15
- local grid=tostring(zone.Id)..":"..tostring(zone.FloorY)..":"..tostring(gx)..":"..tostring(gz)
+ local grid=tostring(Config.Version)..":"..region.Id..":"..tostring(gx)..":"..tostring(gz)
  if self.causticGrid~=grid or not self.causticWanted then
   self.causticGrid=grid;self.causticWanted={}
   for i,c in ipairs(self.caustics)do
    local x=gx+((i-1)%n-math.floor(n/2))*15
    local z=gz+(math.floor((i-1)/n)-math.floor(n/2))*15
-   if math.abs(x-cen.X)<h.X-3 and math.abs(z-cen.Z)<h.Z-3 then
-    self.causticWanted[i]={X=x,Z=z,Key=tostring(zone.Id)..":"..tostring(zone.FloorY)..":"..tostring(x)..":"..tostring(z)}
+   local water=Config.RegionFootprintAt(x,z);local bed=water and Config.FloorAt(x,z)
+   if water and water.Id==region.Id and bed and bed>=-55.3 and Config.RegionContainsDisk(region.Id,Vector3.new(x,0,z),2.5)then
+    self.causticWanted[i]={X=x,Z=z,Floor=bed,Key=grid:match("^[^:]*:[^:]*")..":"..tostring(x)..":"..tostring(z)..":"..tostring(bed)}
    else c.Valid=false;c.Record=nil end
   end
  end
@@ -434,24 +447,43 @@ function A:_projectCaustics(cp,zone,now,habitats)
  -- eight/four actual sun shafts. Missing hits remain invisible.
  for i=1,math.min(#due,self.mobile and 1 or 2)do
   local work=due[i];local w=work.Wanted;local x,z=w.X,w.Z
-  local displacement=Vector3.new(0,zone.FloorY-5,0)
+  local displacement=Vector3.new(0,w.Floor-6,0)
   local hit=cast(Vector3.new(x,1,z),displacement)
   local row={At=now}
-  if hit and hit.Normal.Y>.76 and hit.Instance and hit.Instance.Parent and hit.Instance:IsDescendantOf(habitats)then
-   local size=hit.Instance.Name=="HabitatFloorCollision" and 14.2 or 3.2
-   if size>5 then
-    local half=size*.45
-    for _,o in ipairs({{-half,-half},{half,-half},{-half,half},{half,half}})do
-     local sample=cast(Vector3.new(x+o[1],1,z+o[2]),displacement)
-     if not sample or sample.Instance~=hit.Instance or math.abs(sample.Position.Y-hit.Position.Y)>.30 then size=3.2;break end
-    end
-   end
-   local normal=hit.Normal;local right=normal:Cross(Vector3.zAxis)
-   if right.Magnitude>.01 then
+  if hit and hit.Normal.Y>.57 and hit.Instance and hit.Instance.Parent and hit.Instance:IsDescendantOf(habitats)then
+   local radial=trustedBed(hit.Instance);local normal=hit.Normal;local right=normal:Cross(Vector3.zAxis)
+   if right.Magnitude>.01 and (not radial or realBedPoint(hit))then
     right=right.Unit;local back=right:Cross(normal).Unit
-    row.Pose=CFrame.fromMatrix(hit.Position+normal*.095,right,normal,back)
-    row.Size=size;row.Depth=math.max(0,-hit.Position.Y);row.X=hit.Position.X;row.Z=hit.Position.Z
-    row.Hit=hit.Instance;row.Signature=hitSignature(hit.Instance)
+    local size=if radial or hit.Instance.Name=="HabitatFloorCollision"then 14.2 else 3.2
+    local contributors={};local known={[hit.Instance]=true}
+    if size>5 then
+     local half=size*.5
+     for _,o in ipairs({{-half,-half},{half,-half},{-half,half},{half,half}})do
+      local q=hit.Position+right*o[1]+back*o[2]
+      local water=Config.RegionFootprintAt(q);local floor=water and Config.FloorAt(q)
+      if not water or water.Id~=region.Id or not floor then size=3.2;break end
+      local sample=cast(Vector3.new(q.X,1,q.Z),Vector3.new(0,floor-6,0))
+      local same=sample and sample.Instance==hit.Instance
+      local adjacent=radial and sample and realBedPoint(sample)and sample.Instance.Parent and sample.Instance:IsDescendantOf(habitats)
+      if not(same or adjacent)or sample.Normal:Dot(normal)<.965 or math.abs((sample.Position-hit.Position):Dot(normal))>.30 then size=3.2;break end
+      if not known[sample.Instance]then known[sample.Instance]=true;contributors[#contributors+1]={Hit=sample.Instance,Signature=hitSignature(sample.Instance)}end
+     end
+    end
+    local fits=true
+    if size<=5 and radial then
+     -- Analytic conservative check for the small fallback when a large
+     -- five-ray card crosses a crease or actual shore. No extra casts.
+     local half=size*.5
+     for _,o in ipairs({{-half,-half},{half,-half},{-half,half},{half,half}})do
+      local q=hit.Position+right*o[1]+back*o[2];local water=Config.RegionFootprintAt(q);local bed=water and Config.FloorAt(q)
+      if not water or water.Id~=region.Id or not bed or math.abs(q.Y-bed)>.46 then fits=false;break end
+     end
+    end
+    if fits then
+     row.Pose=CFrame.fromMatrix(hit.Position+normal*.095,right,normal,back)
+     row.Size=size;row.Depth=math.max(0,-hit.Position.Y);row.X=hit.Position.X;row.Z=hit.Position.Z
+     row.Hit=hit.Instance;row.Signature=hitSignature(hit.Instance);row.ExtraHits=if size>5 then contributors else nil
+    end
    end
   end
   cache[w.Key]=row;apply(work.Card,row)
@@ -477,7 +509,7 @@ function A:_rays(cp,zone,region,impact,now)
 	local gx=math.floor(cp.X/18+.5)*18;local gz=math.floor(cp.Z/18+.5)*18
 	-- Light starts above mean waterline and points through water along the
 	-- actual refracted sun direction. Endpoints respect real local floor.
-	local endY=zone and math.max(zone.FloorY+.3,-54) or -44
+	local localFloor=Config.FloorAt(cp)
 	if ray then ray=Vector3.new(ray.X,ray.Y,ray.Z) end
  local habitatWorld=self.worldProvider();local habitats=habitatWorld and habitatWorld:FindFirstChild("Habitats")
  self:_watchOpticalHabitat(habitats)
@@ -485,7 +517,7 @@ function A:_rays(cp,zone,region,impact,now)
   self.opticalDirty=false;self.rayGrid=nil;self:_clearCausticWork()
   for _,r in ipairs(self.rays)do r.Path=nil end
  end
- local grid=tostring(gx)..":"..tostring(gz)..":"..tostring(zone and zone.Id)..":"..tostring(region and region.Id)
+ local grid=tostring(Config.Version)..":"..tostring(gx)..":"..tostring(gz)..":"..tostring(region and region.Id)
  for _,r in ipairs(self.rays)do
   if r.Path and r.Path.Hit and (not habitats or not validHit(r.Path,habitats))then self.rayGrid=nil;break end
  end
@@ -495,17 +527,22 @@ function A:_rays(cp,zone,region,impact,now)
   if refresh then
    r.Path=nil
    local a=i*2.399;local rad=8+(i%3)*8
-   local bottom=Vector3.new(gx+math.cos(a)*rad,endY,gz+math.sin(a)*rad)
-   local distance=(endY-.25)/ray.Y;local top=bottom-ray*distance
-   local topRegion=Config.RegionAt(Vector3.new(top.X,0,top.Z));local endRegion=Config.RegionAt(bottom)
-   if topRegion and endRegion and topRegion.Id==region.Id and endRegion.Id==region.Id then
-    local hit=self:_opticalCast(top,bottom-top,habitats)
-    if hit and typeof(hit.Position)=="Vector3"then
-     distance=math.clamp((hit.Position-top):Dot(ray)-.13,0,distance);bottom=top+ray*distance
-    end
-    if distance>2 then
-     local instance=hit and hit.Instance
-     r.Path={Top=top,Bottom=bottom,Hit=instance,Signature=instance and hitSignature(instance)or nil}
+   local bx,bz=gx+math.cos(a)*rad,gz+math.sin(a)*rad
+   local water=Config.RegionFootprintAt(bx,bz);local floor=water and Config.FloorAt(bx,bz)
+   if water and water.Id==region.Id and floor then
+    local endY=math.max(floor+.3,-54);local bottom=Vector3.new(bx,endY,bz)
+    local distance=(endY-.25)/ray.Y;local top=bottom-ray*distance
+    local topRegion=Config.RegionFootprintAt(top);local endRegion=Config.RegionAt(bottom)
+    local half=Vector3.new(math.abs(top.X-bottom.X)*.5,0,math.abs(top.Z-bottom.Z)*.5)
+    if topRegion and endRegion and topRegion.Id==region.Id and endRegion.Id==region.Id and Config.RegionContainsBox(region.Id,(top+bottom)*.5,half)then
+     local hit=self:_opticalCast(top,bottom-top,habitats)
+     if hit and typeof(hit.Position)=="Vector3"then
+      distance=math.clamp((hit.Position-top):Dot(ray)-.13,0,distance);bottom=top+ray*distance
+     end
+     if distance>2 then
+      local instance=hit and hit.Instance
+      r.Path={Top=top,Bottom=bottom,Hit=instance,Signature=instance and hitSignature(instance)or nil}
+     end
     end
    end
   end
@@ -525,7 +562,7 @@ function A:_rays(cp,zone,region,impact,now)
  if not visible then self.rayGrid=nil end
 	-- Sparse projected caustics, real surface sampled at low rate and flowing
 	-- texture offsets at visual rate. No screen-space overlay.
- if visible and zone and cp.Y-zone.FloorY<42 then self:_projectCaustics(cp,zone,now,habitats)
+ if visible and localFloor and cp.Y-localFloor<42 then self:_projectCaustics(cp,zone,now,habitats,region)
  elseif self.causticGrid~=nil then self:_clearCausticWork()end
 	for _,c in ipairs(self.caustics) do
 		if c.Texture and c.Valid and visible then
@@ -545,12 +582,27 @@ function A:_rays(cp,zone,region,impact,now)
 	end
 end
 
+local function wetEmitterBox(cp,region)
+ for _,h in ipairs({12,8,4,1.8})do
+  local half=Vector3.new(h,2,h)
+  if Config.RegionContainsBox(region.Id,cp,half)then
+   local floor=Config.MaxFloorInBox(cp,half)
+   if floor and floor<-.8 then
+    local hy=math.min(2,(-floor-.5)*.5);local low=floor+hy+.25;local high=-hy-.25
+    if low<=high then return Vector3.new(cp.X,math.clamp(cp.Y-2,low,high),cp.Z),Vector3.new(h*2,hy*2,h*2)end
+   end
+  end
+ end
+ return nil
+end
+
 function A:_waterMotes(cp,region,impact,now)
 	local underwater=region~=nil and cp.Y<0 and cp.Y>=-145
  local reduced=self.reducedMotion()==true
- if underwater and cp.Y< -3 and (self.moteId or self.bubbleId)then
+ local center,extent;if underwater and cp.Y< -3 then center,extent=wetEmitterBox(cp,region)end
+ if center and extent and (self.moteId or self.bubbleId)then
   if not self.ambientEmitterRoot then self.ambientEmitterRoot=part(self.root,"LocalMicroParticleVolume");self.ambientEmitterRoot.Size=Vector3.new(24,4,24)end
-  write(self.ambientEmitterRoot,"Position",cp-Vector3.yAxis*2)
+  write(self.ambientEmitterRoot,"Position",center);write(self.ambientEmitterRoot,"Size",extent)
   if self.moteId and not self.moteEmitter then self.moteEmitter=self:_opticEmitter(self.ambientEmitterRoot,"WaterMicroParticles",self.moteId,"mote")end
   if self.bubbleId and not self.bubbleEmitter then self.bubbleEmitter=self:_opticEmitter(self.ambientEmitterRoot,"SmallRisingBubbles",self.bubbleId,"bubble")end
   local used=false;local quiet=reduced and .5 or 1
@@ -567,8 +619,10 @@ function A:_waterMotes(cp,region,impact,now)
 			local a=i*2.399;local rr=6+(i%7)*2.3
 			local y=cp.Y-7+((i*.91+now*(reduced and .34 or .59))%13)
 			local x=math.floor(cp.X/5)*5+math.cos(a)*rr;local z=math.floor(cp.Z/5)*5+math.sin(a)*rr
-			if y<-.20 then
-				p.Position=Vector3.new(x+.35*math.sin(now*.5+i),y,z+.22*math.cos(now*.4+i))
+			local at=Vector3.new(x+.35*math.sin(now*.5+i),y,z+.22*math.cos(now*.4+i))
+   local r=if y<-.20 then Config.RegionAt(at)else nil
+   if r and r.Id==region.Id then
+    p.Position=at
     write(p,"Size",Vector3.one*(.07+(i%5)*.025))
     write(p,"Transparency",.72+(i%4)*.045)
 			else hidePart(p)end

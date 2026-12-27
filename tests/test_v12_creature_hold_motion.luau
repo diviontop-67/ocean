@@ -33,20 +33,20 @@ local workspace={}
 function workspace:Blockcast(before,size,displacement)
  -- Mock actual engine sweep result for one fixture carrier only. Exact
  -- WorldAdapter consumes hit distance/normal and applies existing clearance.
- if stageCeiling and before.Position.X<545 and displacement.Y>0 and before.Position.Y+displacement.Y>stageCeiling then
+ if stageCeiling and before.Position.X<458 and displacement.Y>0 and before.Position.Y+displacement.Y>stageCeiling then
   local t=math.clamp((stageCeiling-before.Position.Y)/displacement.Y,0,1)
   return {Distance=displacement.Magnitude*t,Normal=Vector3.new(0,-1,0)}
  end
  return nil
 end
 function workspace:GetPartBoundsInBox(pose,size)
- if blockRoll and pose.Position.X<545 and math.abs(pose.RightVector.Y)>.045 then return {{FixtureSolid=true}}end
+ if blockRoll and pose.Position.X<458 and math.abs(pose.RightVector.Y)>.045 then return {{FixtureSolid=true}}end
  return {}
 end
 local adapter=setmetatable({WorldConfig=W,Workspace=workspace,Raycast={},Overlap={},Stats={Sweeps=0,OverlapChecks=0,Blocked=0}},Adapter)
 local handles={};local generations={};local plotted={}
 local svc=S.new({Now=function()return now end,WorldSessionId="test-ecology-hold",
- DockPose=function(uid)return CFrame.new(532+(uid-1)*8,-82,242)end,RegionAt=function(p)return W.RegionAt(p)end,
+ DockPose=function(uid)return CFrame.new(445+(uid-1)*8,-82,242)end,RegionAt=function(p)return W.RegionAt(p)end,
  FilterMotion=function(uid,fr,old,candidate,d)return adapter:FilterMotion(uid,fr,old,candidate,d)end,
  CreateVehicle=function(uid,fr,pose,id,g)local h={Root={Pose=pose},Id=id};handles[uid]=h;return h end,
  MoveVehicle=function(h,p)h.Root.Pose=p;return true end,DestroyVehicle=function(h)h.Dead=true end,
@@ -74,7 +74,7 @@ local function advance(seconds,commands)
   now+=dt;svc:Step(dt)
   for uid=1,6 do
    local v=svc:GetState(uid)
-   check(F.finitePose(v.Pose)and (v.Position-prev[uid]).Magnitude<=1.25 and W.CanOccupy(frame,v.Position),"bounded accepted per-step pose and certified depth/water")
+   check(F.finitePose(v.Pose)and (v.Position-prev[uid]).Magnitude<=1.25 and W.CanOccupy(frame,v.Position,Adapter.halfExtents(v.Pose,frame.BodySize)),"bounded accepted per-step pose and certified depth/water")
    check(handles[uid].Root.Pose==v.Pose,"actual accepted root pose, not visual teleport")
   end
  end
@@ -182,7 +182,7 @@ do
  local t=2000;local svc2,enc
  local worldMock={Blockcast=function()return nil end,GetPartBoundsInBox=function()return {}end}
  local spatial=setmetatable({WorldConfig=W,Workspace=worldMock,Raycast={},Overlap={},Stats={Sweeps=0,OverlapChecks=0,Blocked=0}},Adapter)
- local berth=CFrame.new(580,-78.5,247)
+ local berth=CFrame.new(W.MiremawAnchor)
  local lastRoot
  svc2=S.new({Now=function()return t end,WorldSessionId="actual-ecology-attack",DockPose=function()return berth end,
   RegionAt=function(p)return W.RegionAt(p)end,FilterMotion=function(uid,fr,old,cand,d)return spatial:FilterMotion(uid,fr,old,cand,d)end,
@@ -235,7 +235,7 @@ do
   end
   svc2:Step(dt)
   if ticks%3==0 then enc:SetActors(svc2:GetAllStates());enc:Step()end
-  local v=svc2:GetState(77);check(lastRoot.Pose==v.Pose and W.CanOccupy(frame,v.Position),"actual paired encounter/vehicle stays in certified bounds")
+  local v=svc2:GetState(77);check(lastRoot.Pose==v.Pose and W.CanOccupy(frame,v.Position,Adapter.halfExtents(v.Pose,frame.BodySize)),"actual paired encounter/vehicle stays in certified bounds")
  end
  for _=1,2400 do
   tick()

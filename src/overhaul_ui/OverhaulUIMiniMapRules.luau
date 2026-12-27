@@ -6,8 +6,9 @@ local M={}
 M.Range=150 -- stable across all devices/scans; max accepted sonar range
 M.Disc=.474
 M.BandCount=20
-M.MaxSpans=112
+M.MaxSpans=112 -- fixed native pool for actual annular terrain
 M.MaxCoast=35
+M.MaxRouteLines=4
 M.MaxEvent=24
 M.MaxPulse=16
 M.MaxRelief=12
@@ -32,15 +33,15 @@ function M.Geography(config)
  if not source then return nil end
  local out={Config=config,Bounds=source.Bounds,Regions={},Rects={},Polygons={},Sites={},Landmarks=source.Landmarks,Lines={}}
  for _,r in ipairs(source.Regions)do
-  local row=rect(r.Id,r.MinX,r.MaxX,r.MinZ,r.MaxZ,1,r.WaterType)
-  out.Regions[r.Id]=row;out.Rects[#out.Rects+1]=row
+  out.Regions[r.Id]=rect(r.Id,r.MinX,r.MaxX,r.MinZ,r.MaxZ,1,r.WaterType)
  end
- for _,z in ipairs(config.Zones or {})do
-  local x,_,zz=pos(z.Center);local hx,_,hz=pos(z.HalfExtents)
-  if x and hx and hx>0 and hz>0 then
-   out.Rects[#out.Rects+1]=rect(z.Id,x-hx,x+hx,zz-hz,zz+hz,2,z.Id)
-  end
- end
+ -- Region/zone broad boxes are NOT paint. Canonical footprint intervals
+ -- are sampled for each true local-disc strip below.
+ out.Cuts={}
+ local function cut(n)if finite(n)then out.Cuts[#out.Cuts+1]=n end end
+ for _,r in ipairs(source.Regions)do cut(r.MinZ);cut(r.MaxZ)end
+ for _,zone in ipairs(config.Zones or {})do cut(zone.MinZ);cut(zone.MaxZ);cut(zone.InnerRadius);cut(zone.OuterRadius)end
+ cut(0)
  -- Outer coastline and inner terrestrial shade derive from the same true
  -- authored shoreline used by the full chart; not guessed land/reefs.
  local shore=Chart.Shore(config,64)
@@ -50,6 +51,8 @@ function M.Geography(config)
   return {Points=points,Kind=kind,Priority=priority,MinX=minX,MaxX=maxX,MinZ=minZ,MaxZ=maxZ}
  end
  out.Polygons={polygon(shore,"Land",3),polygon(Chart.Shore(config,64,.94),"LandCore",4)}
+ local land=config.IslandCollisionFootprint
+ if land then out.Rects[#out.Rects+1]=rect("IslandCollision",land.MinX,land.MaxX,land.MinZ,land.MaxZ,3,"Land")end
  for _,s in ipairs(source.Infrastructure or {})do
   local b=source.Bounds
   local x=b.MinX+s.X*b.W;local z=b.MinZ+s.Y*b.H
@@ -61,12 +64,7 @@ function M.Geography(config)
  for i=1,#shore,2 do
   out.Lines[#out.Lines+1]={A=shore[i],B=shore[(i+1)%#shore+1],Kind="Shore"}
  end
- local g=config.Gate;local b=out.Bounds
- if g and finite(g.MinX)and finite(g.MaxX)and finite(g.BoundaryZ) then
-  out.Lines[#out.Lines+1]={A=point(b.MinX,g.BoundaryZ),B=point(g.MinX,g.BoundaryZ),Kind="Wall"}
-  out.Lines[#out.Lines+1]={A=point(g.MaxX,g.BoundaryZ),B=point(b.MaxX,g.BoundaryZ),Kind="Wall"}
-  out.Lines[#out.Lines+1]={A=point(g.MinX,g.BoundaryZ),B=point(g.MaxX,g.BoundaryZ),Kind="Gate"}
- end
+ for _,edge in ipairs(source.BoundaryLines or {})do out.Lines[#out.Lines+1]=edge end
  for _,zone in ipairs(source.Atlas or {})do
   for _,site in ipairs(zone.Sites or {})do
    out.Sites[#out.Sites+1]={Id=site.Id,Position=site.Position,ZoneId=zone.Id,Kind=site.Kind,Radius=site.Radius,Yaw=site.Yaw}
@@ -184,11 +182,12 @@ end
 -- circular native dial can use that region color directly. This removes
 -- banded round-edge steps and avoids painting redundant water frames.
 function M.BaseKind(geo,center,range)
- local x,_,z=pos(center);range=range or M.Range
- if not geo or not x or not finite(range)or range<=0 then return nil end
- local r=range
- for _,box in pairs(geo.Regions)do
-  if x-r>=box.MinX and x+r<=box.MaxX and z-r>=box.MinZ and z+r<=box.MaxZ then return box.Kind end
+ range=range or M.Range
+ if not geo or not pos(center)or not finite(range)or range<=0 then return nil end
+ -- A homogeneous base may cover the entire local dial ONLY when the
+ -- complete actual disk is certified within this water, not an AABB.
+ for id,box in pairs(geo.Regions)do
+  if geo.Config.RegionContainsDisk(id,center,range)then return box.Kind end
  end
  return nil
 end
@@ -196,7 +195,7 @@ function M.Spans(geo,center,range,rows)
  if not geo then return {}end
  local cx,_,cz=pos(center);range=range or M.Range
  if not cx or not finite(range)or range<=0 then return {}end
- rows=math.clamp(math.floor(tonumber(rows)or M.BandCount),12,M.BandCount)
+ rows=math.clamp(math.floor(tonumber(rows)or M.BandCount),8,M.BandCount)
  local r=M.Disc;local zmin,zmax=cz-r*range*2,cz+r*range*2
  local cuts={}
  for i=0,rows do cuts[#cuts+1]=zmin+(zmax-zmin)*i/rows end
@@ -208,6 +207,7 @@ function M.Spans(geo,center,range,rows)
    if box.MaxZ>zmin and box.MaxZ<zmax then cuts[#cuts+1]=box.MaxZ end
   end
  end
+ for _,z in ipairs(geo.Cuts or {})do if z>zmin and z<zmax then cuts[#cuts+1]=z end end
  table.sort(cuts)
  local result={}
  for i=1,#cuts-1 do
@@ -225,8 +225,11 @@ function M.Spans(geo,center,range,rows)
     edges[#edges+1]=lo;edges[#edges+1]=hi
    end
   end
+  for _,span in ipairs(geo.Config.FootprintIntervals(z0,z1))do
+   local region=geo.Regions[span.RegionId];if region then add(span.MinX,span.MaxX,span.ZoneId or region.Kind,if span.ZoneId then 2 else 1)end
+  end
   for _,box in ipairs(geo.Rects)do
-   if mid>=box.MinZ and mid<=box.MaxZ then add(box.MinX,box.MaxX,box.Kind,box.Priority)end
+   if z0>=box.MinZ and z1<=box.MaxZ then add(box.MinX,box.MaxX,box.Kind,box.Priority)end
   end
   for _,poly in ipairs(geo.Polygons)do
    if poly.MinX<x1 and poly.MaxX>x0 and poly.MinZ<z1 and poly.MaxZ>z0 then
@@ -256,6 +259,7 @@ function M.Spans(geo,center,range,rows)
  -- event a future map exceeds it, degrade detail density instead of allocating
  -- additional GUI on the frame path or truncating a partial geography.
  if #result>M.MaxSpans and rows>12 then return M.Spans(geo,center,range,12)end
+ if #result>M.MaxSpans and rows>8 then return M.Spans(geo,center,range,8)end
  if #result>M.MaxSpans then return {}end
  return result
 end
@@ -326,16 +330,16 @@ function M.Route(state,center,range)
  local w=state and state.Waypoint
  if type(w)~="table"or not pos(w.Position)then return out end
  out.Pin=mapPoint(center,range,w.Position,.085)
- if state.Phase=="Docked"or w.Pending==true or w.Suspended==true then return out end
+ if state.Phase=="Docked"or w.Pending==true or w.Suspended==true or w.Unavailable==true then return out end
  -- Use only the accepted local navigation owner's path, never invent an
  -- obstacle-free route from map coordinates or steer the vehicle.
- if type(w.Path)=="table"then
+ if type(w.Path)=="table"and #w.Path<=Chart.MaxRouteLegs then
   local last=state.Position
-  for i=1,math.min(3,#w.Path)do
+  for i=1,math.min(Chart.MaxRouteLegs,#w.Path)do
    local p=w.Path[i]
    if not pos(p)then break end
    local seg=M.ClipSegment(center,last,p,range,nil,.028)
-   if seg then out.Lines[#out.Lines+1]=seg end
+   if seg and #out.Lines<M.MaxRouteLines then out.Lines[#out.Lines+1]=seg end
    last=p
   end
  end

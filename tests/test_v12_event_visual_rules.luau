@@ -53,4 +53,24 @@ storm.Phase="Ended";storm.FadeEndsAt=196;storm.Revision=6
 chk(math.abs(R.SurfaceStorm(storm,193,v(314,6,116),"StormglassBasin")-.5)<.001,"actual ended sky fade")
 chk(R.SurfaceStorm(storm,197,v(314,6,116),"StormglassBasin")==0,"event expiry restores local surface")
 chk(R.Sample(dto,87.5,v(346,6,226),"StormglassBasin").SurfaceStorm==0,"Whirlpool never invokes storm weather")
+-- Absolute epoch, deterministic rare pulse geometry, exact same accepted
+-- descriptor. No event damage/authority is changed by this visual helper.
+storm.Phase="Active";storm.StartsAt=1800000000;storm.WarningAt=storm.StartsAt-25;storm.EndsAt=storm.StartsAt+75
+local visible=0
+for i=0,7500 do
+ local t=storm.StartsAt+i*.01;local point=v(314,6,116)
+ local pulse=R.Lightning(storm,t,point,storm.RegionId,false)
+ if pulse then
+  visible+=1;local again=R.Lightning(storm,t,point,storm.RegionId,false)
+  chk(pulse.X==again.X and pulse.Z==again.Z and pulse.TopY==again.TopY and pulse.Seed==again.Seed,"deterministic time/geometry")
+  local d=math.sqrt((pulse.X-314)^2+(pulse.Z-116)^2)
+  chk(d>=storm.Radius*.62-.001 and d<=storm.Radius*.84+.001 and pulse.Fade>=0 and pulse.Fade<=1 and pulse.TopY>pulse.BottomY,"bounded distant geometry")
+  chk(not R.Lightning(storm,t,v(pulse.X,6,pulse.Z),storm.RegionId,false),"no near-observer strike")
+  chk(not R.Lightning(storm,t,v(314,-6,116),storm.RegionId,false),"not underwater")
+  chk(not R.Lightning(storm,t,point,"SaltglassReach",false),"never another region")
+  chk(not R.Lightning(storm,t,point,storm.RegionId,true),"reduced motion off")
+ end
+end
+chk(visible>100 and visible<400,"rare limited duty cycle")
+chk(not R.Lightning(storm,storm.EndsAt,v(314,6,116),storm.RegionId,false),"no expired strike")
 print("V12 environmental presentation: "..count.." checks passed")

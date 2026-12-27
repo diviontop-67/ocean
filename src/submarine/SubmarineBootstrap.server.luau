@@ -681,13 +681,31 @@ local function clearPath(a,b)
 	local d=b-a;if d.Magnitude<.01 then return true end
 	return Workspace:Raycast(a,d,adapter.Raycast)==nil
 end
+-- Creature domain validates exact water, habitat and full analytic floor
+-- clearance first. These callbacks keep the real native world obstruction
+-- check; no guessed collision, target reach or new capture authority.
+local function creatureBox(horizontalHalf,verticalHalf)
+	if type(horizontalHalf)~="number"or type(verticalHalf)~="number"or horizontalHalf~=horizontalHalf or verticalHalf~=verticalHalf
+		or horizontalHalf<=0 or horizontalHalf>40 or verticalHalf<=0 or verticalHalf>40 then return nil end
+	return Vector3.new(horizontalHalf*2,verticalHalf*2,horizontalHalf*2)
+end
+local function nativeCreatureBody(p,horizontalHalf,verticalHalf,zone)
+	local size=creatureBox(horizontalHalf,verticalHalf);local region=WorldConfig.RegionAt(p)
+	return size~=nil and region~=nil and zone~=nil and region.WaterType==zone.WaterType
+		and not adapter:_solidOverlap(CFrame.new(p),size,true)
+end
+local function nativeCreatureSweep(from,to,horizontalHalf,verticalHalf,zone)
+	local size=creatureBox(horizontalHalf,verticalHalf)
+	if not size or not nativeCreatureBody(from,horizontalHalf,verticalHalf,zone)or not nativeCreatureBody(to,horizontalHalf,verticalHalf,zone)then return false end
+	local delta=to-from
+	return delta.Magnitude<.0001 or Workspace:Blockcast(CFrame.new(from),size*.985,delta,adapter.Raycast)==nil
+end
 encounter=Encounter.new({Now=now,WorldId=sid,ClearPath=clearPath,
 	ValidPosition=function(p,r,zone)
-		local region=WorldConfig.RegionAt(p)
-		if not region or not zone or region.WaterType~=zone.WaterType then return false end
-		local diameter=math.max(.2,math.min(24,r*2))
-		return not adapter:_solidOverlap(CFrame.new(p),Vector3.one*diameter)
+		if type(r)~="number"or r~=r or r<.1 or r>12 then return false end
+		return nativeCreatureBody(p,r,r,zone)
 	end,
+	ValidCreatureSweep=nativeCreatureSweep,ValidBossBody=nativeCreatureBody,ValidBossSweep=nativeCreatureSweep,
 	Damage=function(uid,gen,amount,reason,targetId,expeditionId)
 		local state=vehicle:GetState(uid);local e=encounter and targetId and encounter:Get(targetId)
 		if not state or state.Generation~=gen or type(expeditionId)~="string"or state.ExpeditionId~=expeditionId

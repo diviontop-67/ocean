@@ -251,7 +251,12 @@ local function resolveWaypoint(state)
 	if not manualRoute or not manualRoute.Navigation then return nil end
 	if not Navigation.Observe(manualRoute.Navigation,state)then manualRoute=nil;return nil end
 	local view=Navigation.Resolve(manualRoute.Navigation,state)
-	if not view then manualRoute=nil;return nil end
+	if not view then
+		-- A live destination may be temporarily unreachable at this depth;
+		-- retain its pin but advertise no uncertified segment.
+		local nav=manualRoute.Navigation
+		return {Name=nav.Name,Position=nav.Position,Suspended=true,Unavailable=true,Pending=state.Phase=="Docked",Path={}}
+	end
 	view.Suspended=tutorialActive
 	return view
 end
@@ -409,7 +414,9 @@ local function guideTutorial(kind,id,_position,label)
 	if kind=="Board"then local m=world:FindFirstChild("BoardingPoint");pos=m and m.Position
 	elseif kind=="Move"then
 		pos=state.Position+state.Pose.LookVector*20
-		if not WorldConfig.CanOccupy(state.FrameId,pos)then local zone=WorldConfig.GetZone("SunlitShelf");pos=zone and zone.Center end
+		local frame=Config.getFrame(state.FrameId);local extent=WorldConfig.LevelHullExtent(frame)
+		if not extent or not WorldConfig.CanTraverse(frame,state.Position,pos,extent)then local zone=WorldConfig.GetZone("SunlitShelf");local ref=zone and zone.ReferencePosition;pos=ref and Vector3.new(ref.X,ref.Y,ref.Z) end
+		if not extent or typeof(pos)~="Vector3"or not WorldConfig.CanTraverse(frame,state.Position,pos,extent)then pos=nil end
 	elseif kind=="Creature"then
 		-- A tutorial arrow never leaks an exact unselected/occluded fish.
 		-- Retain only the requested identity so a later deliberate visible
@@ -849,7 +856,7 @@ connect(Run.Heartbeat,function(dt)
 	end
 	local route=if tutorialActive then tutorialRoute else manualRoute
 	local routeView=if tutorialActive and route and route.Navigation then Navigation.Resolve(route.Navigation,s)elseif not tutorialActive then mapView else nil
-	if route and route.Navigation and (not routeView or routeView.Pending)then route=nil end
+	if route and route.Navigation and (not routeView or routeView.Pending or routeView.Suspended)then route=nil end
 	if ui and ui.Model.Panel then route=nil end
 	if s and (s.Phase=="Flight"or s.Phase=="Capture")and not flight:getReadyRoot()then route=nil end
 	if not s or (s.Phase~="Flight"and s.Phase~="Capture"and s.Phase~="Docked")or s.CrashRecoveryPending==true or Workspace:GetAttribute("TT_V12WorldSessionId")~=sid or Workspace:GetAttribute("TT_SubmarineRuntimeReady")~=true then route=nil end

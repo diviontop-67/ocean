@@ -3,6 +3,7 @@
 -- All local cosmetic instances, no physics/hit decisions or fake event clocks.
 local R=require(script.Parent.WorldEventVisualRules)
 local Config=require(script.Parent.WorldConfig)
+local Optics=require(script.Parent.WorldOpticsRules)
 local P={};P.__index=P
 local C={Aqua=Color3.fromRGB(100,229,222),Foam=Color3.fromRGB(223,249,236),Current=Color3.fromRGB(107,186,205),Amber=Color3.fromRGB(255,191,91),Silt=Color3.fromRGB(158,132,87),Olive=Color3.fromRGB(124,143,92),Dark=Color3.fromRGB(49,104,128)}
 local function part(parent,name,shape,material)
@@ -78,12 +79,12 @@ function P:_ring(e,t,phase,fade)
 end
 function P:_whirlpool(e,t,fade,reduced)
 	local c=vector(e.Center);local n=#self.surface
-	local speed=reduced and .32 or .75
+	local speed=reduced and .32 or .75;local phase=math.max(0,t-e.StartsAt)*speed
 	-- A broad visible spiral with two alternating value layers. Geometry shifts
 	-- around actual center, never gives fake attraction/damage to players.
 	for i,p in ipairs(self.surface) do
 		local f=(i-1)/(n-1);local f2=math.min(1,f+.80/(n-1))
-		local a=f*math.pi*4.1+t*speed;local b=f2*math.pi*4.1+t*speed
+		local a=f*math.pi*4.1+phase;local b=f2*math.pi*4.1+phase
 		local ra=e.Radius*(.91-.75*f);local rb=e.Radius*(.91-.75*f2)
 		local A=Vector3.new(c.X+math.cos(a)*ra,.16+.18*math.sin(f*4),c.Z+math.sin(a)*ra)
 		local B=Vector3.new(c.X+math.cos(b)*rb,.16+.18*math.sin(f2*4),c.Z+math.sin(b)*rb)
@@ -147,7 +148,7 @@ function P:Update(dt)
 	local cp=cam.CFrame.Position
 	-- A surface camera still belongs to the region beneath it, so a genuine storm
 	-- can be seen from the launch dock without inventing a second event.
-	local region=Config.RegionAt(Vector3.new(cp.X,math.min(0,cp.Y),cp.Z))
+	local region=Optics.CameraRegion(Config,cp)
 	local impact=R.Sample(e,now,cp,region and region.Id or nil);impact.Kind=e.Kind;impact.EventId=e.EventId
 	self.impact=impact
 	if not impact.Visible or impact.Phase=="Hidden" then if self.wasVisible then self:_hide() end;self.wasVisible=false;return end

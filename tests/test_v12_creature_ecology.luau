@@ -19,8 +19,8 @@ local function fixture()
  local function step(dt,actors)now+=dt;if actors then e:SetActors(actors)end;e:Step()end
  return {Enc=e,Now=function()return now end,Step=step,Clear=function(x)clear=x end,Space=function(x)space=x end}
 end
-local shelf=v(World.Zones[1].Center)
-local salt=v(World.Zones[4].Center)
+local shelf=v(World.Zones[1].ReferencePosition)
+local salt=v(World.Zones[4].ReferencePosition)
 local function actor(uid,pos,water,trip)
  return {OwnerUserId=uid,Generation=1,WorldSessionId='ecology',VehicleId='ship/'..uid,ExpeditionId=trip or 'trip/'..uid,Phase='Flight',FrameId=water=='Saltwater'and'MANTA-02'or'GUPPY-01',Pose=C.new(pos),WaterType=water or'Freshwater',Velocity=V.zero,SearchLightBright=false}
 end

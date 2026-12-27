@@ -74,11 +74,20 @@ local parent=instance("Frame");parent._fixed={X=4,Y=36,W=836,H=342}
 local mini=View.new(parent,{WorldConfig=W,OnExpand=function()opens+=1;return true end})
 local initial=#mini.Object:GetDescendants();local initialCreated=created
 chk(initial<=340 and #mini.Spans.Rows==Rules.MaxSpans,"bounded fixed GUI pool "..tostring(initial))
-chk(not mini.Object.Visible and not mini.Hit.Active,"no actual nav, no map hit")
+local function effective(hit)
+ if hit.Active~=true or hit.Selectable~=true then return false end
+ local o=hit
+ while o do if o:IsA("GuiObject")and(o.Interactable==false or o.Visible==false)then return false end;o=o.Parent end
+ return true
+end
+local function activate(input)
+ if effective(mini.Hit)then mini.Hit.Activated:Fire(input)end
+end
+chk(not mini.Object.Visible and not mini.Hit.Active and not effective(mini.Hit)and mini.Object.Interactable==false,"no actual nav, no effective map hit")
 local now=1800000000
 local state={WorldSessionId="World",OwnerUserId=67,Generation=2,VehicleId="Sub",ExpeditionId="Trip",FrameId="KRAKEN-04",Frame=Sub.getFrame("KRAKEN-04"),Phase="Flight",Position=V3.new(245,-12,95),LookVector=V3.new(1,0,0),Heading=90,Now=now}
 mini:SetRect({X=706,Y=12,W=118,H=118});mini:Update(state)
-chk(mini.Object.Visible and mini.Hit.Active and mini.Hit.Selectable,"real eligible local map/expansion")
+chk(mini.Object.Visible and mini.Hit.Active and mini.Hit.Selectable and mini.Object.Interactable==true and mini.Hit.Interactable==true and effective(mini.Hit),"real native hierarchy eligible local map/expansion")
 chk(mini.Own.Visible and mini.OwnHeading.Rotation==90 and mini.Spans.Count>0,"actual local map geometry+heading")
 chk(#mini.Object:GetDescendants()==initial and created==initialCreated,"no new GUI nodes after creation")
 local after= writes;mini:Update(state)
@@ -95,12 +104,12 @@ local r=rect(mini.Hit);local function touch(x,y)
  return{UserInputType=rb.Enum.UserInputType.Touch,Position=V3.new(r.X+r.W*x,r.Y+r.H*y,0)}
 end
 local corner=touch(.02,.02)
-mini.Hit.InputBegan:Fire(corner);mini.Hit.Activated:Fire(corner);chk(opens==0,"square corner outside circle does not expand")
+mini.Hit.InputBegan:Fire(corner);activate(corner);chk(opens==0,"square corner outside circle does not expand")
 local tap=touch(.5,.5);local drag=touch(.85,.5)
-mini.Hit.InputBegan:Fire(tap);mini.Hit.Activated:Fire(drag);chk(opens==0,"touch drag does not expand")
-mini.Hit.InputBegan:Fire(tap);mini.Hit.Activated:Fire(tap);mini.Hit.Activated:Fire(tap);chk(opens==1,"one true tap opens chart, repeat latched")
-mini:SetVisible(false);mini.Hit.Activated:Fire(tap);chk(opens==1 and not mini.Object.Visible and not mini.Hit.Active,"modal hidden map cannot intercept")
-mini:SetVisible(true);mini:Update(state);mini.Hit.Activated:Fire();chk(opens==2,"gamepad selection actual Expand action")
+mini.Hit.InputBegan:Fire(tap);activate(drag);chk(opens==0,"touch drag does not expand")
+mini.Hit.InputBegan:Fire(tap);activate(tap);activate(tap);chk(opens==1,"one true tap opens chart, repeat latched")
+mini:SetVisible(false);activate(tap);chk(opens==1 and not mini.Object.Visible and not mini.Hit.Active and not effective(mini.Hit)and mini.Object.Interactable==false and mini.Hit.Interactable==false,"modal hidden map cannot intercept")
+mini:SetVisible(true);mini:Update(state);activate(nil);chk(opens==2,"gamepad selection actual Expand action")
 mini:SetVisible(false);mini:SetVisible(true);mini:Update(state)
 local wp=V3.new(300,-12,90);state.Waypoint={Position=wp,Next=wp,Path={wp}}
 state.WorldEvent={WorldSessionId="World",EventId="event",Kind="Stormfront",Phase="Active",Center=V3.new(314,-16,116),Radius=88,WarningAt=now-30,StartsAt=now-5,EndsAt=now+70,RegionId="StormglassBasin"}

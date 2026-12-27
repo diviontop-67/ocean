@@ -15,9 +15,9 @@ local function inBox(p,zone)
 	local h=zone.HalfExtents
 	return math.abs(d.X)<=h.X and math.abs(d.Y)<=h.Y and math.abs(d.Z)<=h.Z
 end
-local function cloneActor(actor,zone)
+local function cloneActor(actor,zone,canonical)
 	return {UserId=uidOf(actor),Position=actor.Pose.Position,WaterType=actor.WaterType,
-		ZoneId=zone and zone.Id or actor.ZoneId,Generation=actor.Generation,Phase=actor.Phase,
+		ZoneId=if canonical then zone and zone.Id or nil else zone and zone.Id or actor.ZoneId,Generation=actor.Generation,Phase=actor.Phase,
 		VehicleId=actor.VehicleId,ExpeditionId=actor.ExpeditionId,WorldSessionId=actor.WorldSessionId,
 		Speed=actor.Velocity and actor.Velocity.Magnitude or 0,BrightLight=actor.SearchLightBright==true}
 end
@@ -39,39 +39,39 @@ local function toVector(p)
 	return typeof(p)=="Vector3" and p or V.new(p.X,p.Y,p.Z)
 end
 function Encounter:ConfigureWorld(world)
-	for _,z in ipairs(world.Zones) do
-		self:AddZone({Id=z.Id,WaterType=z.WaterType,Center=toVector(z.Center),HalfExtents=toVector(z.HalfExtents)})
+	assert(type(world.ZoneAt)=="function"and type(world.RegionAt)=="function"and type(world.WaterSegment)=="function"and type(world.IsSpawnSiteSafe)=="function","Canonical habitat geometry required")
+	self.World=world
+	for _,z in ipairs(world.Zones)do
+		self:AddZone({Id=z.Id,WaterType=z.WaterType,Center=toVector(z.Center),HalfExtents=toVector(z.HalfExtents),ReferencePosition=toVector(z.ReferencePosition or z.Center)})
 	end
-	-- Deterministic school-centre + member offsets, adapted from the legacy
-	-- analytic school pattern; each visible catchable member still has its own
-	-- server registry identity. No phantom client-decorative fish in the scoop.
+	-- The new radial catalogue already authors exact compact school members.
+	-- Retain those positions and immutable slot IDs, not a second geometry
+	-- solver which could relocate a member through an inner ring or dry land.
 	local groups={}
-	for _,site in ipairs(world.SpawnSites) do
+	for _,site in ipairs(world.SpawnSites)do
 		if site.SchoolId then
-			local g=groups[site.SchoolId] or {Sum=V.zero,Count=0}
-			g.Sum+=toVector(site.Position);g.Count+=1;groups[site.SchoolId]=g
+			local g=groups[site.SchoolId]or {Sum=V.zero,Count=0,Members={}}
+			g.Sum+=toVector(site.Position);g.Count+=1;table.insert(g.Members,site);groups[site.SchoolId]=g
 		end
 	end
-	local offsets={V.new(-2.3,0,-1.9),V.new(2.3,.45,-1.6),V.new(-1.2,-.5,2.0),V.new(1.8,.15,2.4)}
-	local groupIndex={}
-	for i,site in ipairs(world.SpawnSites) do
-		local pos=toVector(site.Position);local radius=math.max(1,math.min(6,site.SafeRadius or 4))
-		local phase=nil
-		if site.SchoolId and groups[site.SchoolId] and groups[site.SchoolId].Count==4 then
-			local g=groups[site.SchoolId]
-			local ix=(groupIndex[site.SchoolId] or 0)+1;groupIndex[site.SchoolId]=ix
-			local compact=g.Sum/g.Count+offsets[ix]
-			local candidate={ZoneId=site.ZoneId,Position=compact,SafeRadius=4}
-			if not world.IsSpawnSiteSafe or world.IsSpawnSiteSafe(candidate,4) then
-				pos=compact;radius=3.4
-				phase=(#site.SchoolId+string.byte(site.SchoolId,#site.SchoolId))*.231
+	local compact={}
+	for id,g in pairs(groups)do
+		if g.Count==4 then
+			local center=g.Sum/g.Count;local safe=true
+			for _,site in ipairs(g.Members)do
+				if (toVector(site.Position)-center).Magnitude>5 or not world.IsSpawnSiteSafe(site,4)then safe=false;break end
 			end
+			if safe then compact[id]=(#id+string.byte(id,#id))*.231 end
 		end
+	end
+	for i,site in ipairs(world.SpawnSites)do
+		local pos=toVector(site.Position);local phase=site.SchoolId and compact[site.SchoolId]
+		local safeRadius=math.max(1,math.min(6,site.SafeRadius or 4))
+		local radius=if phase then 3.4 else safeRadius
 		self:ConfigureSpawnSlot(site.Id,{SpeciesId=string.upper(site.SpeciesId),ZoneId=site.ZoneId,
 			Position=pos,Center=pos,HalfExtents=V.new(radius,math.min(2,radius*.45),radius),
-			SchoolId=site.SchoolId,Seed=1000+i*43,Phase=phase})
+			SchoolId=site.SchoolId,Seed=1000+i*43,Phase=phase,SafeRadius=safeRadius})
 	end
-	self.World=world
 	self:Populate()
 end
 local function bossTrip(actor)
@@ -115,30 +115,87 @@ function Encounter:EnsureBoss(uid,actor,allowed)
 	local e=self:Spawn({SpeciesId="MIREMAW",ZoneId="DeepGrotto",Position=p,Center=p,HalfExtents=ext,PrivateOwner=uid,SizeClass="Standard",Seed=uid%104729+1})
 	if e then
 		e.PrivateExpedition=trip;self.PrivateBoss[uid]=e.Id
-		Rules.BeginBossOrbit(e,cloneActor(actor,z),self.Options.Now())
+		Rules.BeginBossOrbit(e,cloneActor(actor,z,self.World~=nil),self.Options.Now())
 	end
 	return e
 end
 function Encounter:ResolveZone(position,water)
-	if not Capture.FiniteVector(position) then return nil end
+	if not Capture.FiniteVector(position)then return nil end
+	if self.World then
+		local zone=self.World.ZoneAt(position)
+		return zone and zone.WaterType==water and self.Zones[zone.Id]or nil
+	end
+	-- Synthetic explicit AddZone-only rule fixtures retain their local box.
 	local best,bestVolume=nil,math.huge
-	for _,zone in pairs(self.Zones) do
-		if zone.WaterType==water and inBox(position,zone) then
+	for _,zone in pairs(self.Zones)do
+		if zone.WaterType==water and inBox(position,zone)then
 			local v=zone.HalfExtents.X*zone.HalfExtents.Y*zone.HalfExtents.Z
-			if v<bestVolume or (v==bestVolume and best and zone.Id<best.Id) then best,bestVolume=zone,v end
+			if v<bestVolume or (v==bestVolume and best and zone.Id<best.Id)then best,bestVolume=zone,v end
 		end
 	end
 	return best
 end
--- Full certified giant envelope, not a generic sphere fallback. Center
--- paths remain horizontal-heading within the audited DeepGrotto safe arena.
+-- A real contact/ray can cross adjacent habitats in the *same water*;
+-- ecology movement/lure attraction may optionally require its own habitat.
+-- No new depth certification on the target or sonar beyond the actual
+-- carrier; the canonical segment simply cannot cross land, bottom or salt.
+function Encounter:WaterPath(from,to,zoneId)
+	if not Capture.FiniteVector(from)or not Capture.FiniteVector(to)then return false end
+	if not self.World then return true end
+	local a,b=self.World.RegionAt(from),self.World.RegionAt(to)
+	return a~=nil and b~=nil and a.Id==b.Id and a.WaterType==b.WaterType and self.World.WaterSegment(from,to,0,0,a.Id,zoneId)==true
+end
+function Encounter:_clear(from,to,e,actor,zoneId)
+	return self:WaterPath(from,to,zoneId)and self.Options.ClearPath(from,to,e,actor)==true
+end
+-- Full body envelopes from the actual canonical game size. Ordinary fish
+-- can pitch with their heading, so enclose their complete tapered length
+-- plus radial thickness in a conservative sphere. Giant heading is
+-- horizontal: use its certified length/height and broad horizontal radius.
+function Encounter:_bodyExtent(species,size)
+	if species.Boss and self.World then
+		local arena=self.World.MiremawArena
+		local width=arena.MaxEncounterHalfWidth or arena.MaxEncounterHalfHeight
+		return math.sqrt((arena.MaxEncounterLength*.5)^2+width^2),arena.MaxEncounterHalfHeight
+	end
+	local scale=Catalog.Scale(size)
+	local halfLength=species.Length*.5*scale;local radial=species.Radius*scale
+	local radius=math.sqrt(halfLength^2+radial^2)
+	return radius,radius
+end
+-- Full certified giant envelope, not a generic small sphere fallback.
 function Encounter:_bossPositionSafe(p)
 	local arena=self.World and self.World.MiremawArena
 	if not arena then return self.World==nil end
 	local center,offset,ext=toVector(arena.Center),toVector(arena.MaxCenterOffset),toVector(arena.HalfExtents)
-	local d=p-center;local halfLength=arena.MaxEncounterLength*.5;local halfHeight=arena.MaxEncounterHalfHeight
+	local d=p-center;local hr,hh=self:_bodyExtent(Catalog.Get("MIREMAW"),"Standard")
 	return math.abs(d.X)<=offset.X+1e-5 and math.abs(d.Y)<=offset.Y+1e-5 and math.abs(d.Z)<=offset.Z+1e-5 and
-		math.abs(d.X)+halfLength<=ext.X and math.abs(d.Z)+halfLength<=ext.Z and math.abs(d.Y)+halfHeight<=ext.Y and p.Y-halfHeight>=arena.MinBodyClearY
+		math.abs(d.X)+hr<=ext.X and math.abs(d.Z)+hr<=ext.Z and math.abs(d.Y)+hh<=ext.Y and p.Y-hh>=arena.MinBodyClearY
+end
+function Encounter:_bodyPath(from,to,zone,species,size)
+	if not zone or not Capture.FiniteVector(from)or not Capture.FiniteVector(to)then return false end
+	if species.Boss and (not self:_bossPositionSafe(from)or not self:_bossPositionSafe(to))then return false end
+	if not self.World then return inBox(from,zone)and inBox(to,zone)end
+	local z1,z2=self:ResolveZone(from,zone.WaterType),self:ResolveZone(to,zone.WaterType)
+	local r=self.World.RegionAt(from)
+	if not z1 or z1.Id~=zone.Id or not z2 or z2.Id~=zone.Id or not r or r.WaterType~=zone.WaterType then return false end
+	local radius,height=self:_bodyExtent(species,size)
+	return self.World.WaterSegment(from,to,radius,height,r.Id,zone.Id)==true
+end
+function Encounter:_nativeBody(p,zone,species,size)
+	local radius,height=self:_bodyExtent(species,size)
+	if species.Boss and self.Options.ValidBossBody then return self.Options.ValidBossBody(p,radius,height,zone)==true end
+	return not self.Options.ValidPosition or self.Options.ValidPosition(p,radius,zone)==true
+end
+function Encounter:_moveSafe(e,from,to)
+	local species=Catalog.Get(e.SpeciesId);local zone=self.Zones[e.ZoneId]
+	if not species or not self:_bodyPath(from,to,zone,species,e.SizeClass)then return false end
+	local radius,height=self:_bodyExtent(species,e.SizeClass)
+	if species.Boss and self.Options.ValidBossSweep then return self.Options.ValidBossSweep(from,to,radius,height,zone)==true end
+	if not species.Boss and self.Options.ValidCreatureSweep then return self.Options.ValidCreatureSweep(from,to,radius,height,zone)==true end
+	-- Headless fixture/legacy native callback: original center ray plus
+	-- actual endpoint overlap. Production supplies exact swept native volume.
+	return self.Options.ClearPath(from,to,e)==true and self:_nativeBody(to,zone,species,e.SizeClass)
 end
 function Encounter:_count()
 	local n=0;for _ in pairs(self.Entities) do n+=1 end;return n
@@ -152,26 +209,40 @@ function Encounter:Spawn(spec)
 	local unique=tostring(self.Options.WorldId or "world").."/"..tostring(self.Sequence)
 	local seeded=spec.Seed or self.Sequence+1981
 	local now=self.Options.Now()
+	local center=spec.Center or spec.Position or zone.ReferencePosition or zone.Center
+	local patrol=spec.HalfExtents or (self.World and V.new(4,1.5,4)or zone.HalfExtents)
 	local entity=Rules.New({Id=unique,SpeciesId=spec.SpeciesId,ZoneId=zone.Id,
-		Center=spec.Center or zone.Center,HalfExtents=spec.HalfExtents or zone.HalfExtents,HabitatCenter=species.Boss and (spec.Center or zone.Center) or zone.Center,HabitatHalfExtents=species.Boss and (spec.HalfExtents or zone.HalfExtents) or zone.HalfExtents,
-		Position=spec.Position,SizeClass=spec.SizeClass, SchoolId=spec.SchoolId,
+		Center=center,HalfExtents=patrol,HabitatCenter=species.Boss and center or zone.Center,HabitatHalfExtents=species.Boss and patrol or zone.HalfExtents,
+		Position=spec.Position,SizeClass=spec.SizeClass,SchoolId=spec.SchoolId,
 		Seed=seeded,Phase=spec.Phase,PrivateOwner=spec.PrivateOwner},now)
-	-- Spawn only in actual water. If first point is blocked, check bounded
-	-- deterministic offsets around the supplied habitat marker, never roam map.
-	local allowed=function(p)
-		return inBox(p,zone) and (not species.Boss or self:_bossPositionSafe(p)) and (not self.Options.ValidPosition or self.Options.ValidPosition(p,species.Radius*Catalog.Scale(entity.SizeClass),zone))
-	end
-	if not allowed(entity.Position) then
-		-- A blocked giant arena must fail closed; never relocate a 60-stud
-		-- body into an arbitrary cave corridor through the small-fish fallback.
-		if species.Boss then return nil,"NoSafeArena" end
-		local found=false
-		for i=1,12 do
-			local a=i*2.399963;local r=math.min(zone.HalfExtents.X,zone.HalfExtents.Z)*(.18+.04*i)
-			local p=zone.Center+V.new(math.cos(a)*r, math.sin(i*1.3)*zone.HalfExtents.Y*.38,math.sin(a)*r)
-			if allowed(p) then entity.Position=p;entity.Center=p;found=true;break end
+	local function allowed(p)
+		if not self:_bodyPath(p,p,zone,species,entity.SizeClass)then return false end
+		if self.World and not species.Boss and spec.SpawnSlot then
+			local radius=self:_bodyExtent(species,entity.SizeClass)
+			if not self.World.IsSpawnSiteSafe({ZoneId=zone.Id,Position=p,SafeRadius=radius},radius)then return false end
 		end
-		if not found then return nil,"NoSafeWater" end
+		return self:_nativeBody(p,zone,species,entity.SizeClass)
+	end
+	if not allowed(entity.Position)then
+		if species.Boss then return nil,"NoSafeArena"end
+		local found=false
+		-- A ring's AABB center is not its habitat. Retry only nearby authored
+		-- slot water, never teleport a missing fish into an unrelated band.
+		local origin=entity.Position
+		local reach=math.max(1,math.min(6,spec.SafeRadius or 4))
+		for i=1,12 do
+			local a=i*2.399963
+			local p
+			if self.World then
+				local r=reach*(.20+.065*i)
+				p=origin+V.new(math.cos(a)*r,math.sin(i*1.3)*math.min(1,reach*.2),math.sin(a)*r)
+			else
+				local r=math.min(zone.HalfExtents.X,zone.HalfExtents.Z)*(.18+.04*i)
+				p=zone.Center+V.new(math.cos(a)*r,math.sin(i*1.3)*zone.HalfExtents.Y*.38,math.sin(a)*r)
+			end
+			if allowed(p)then entity.Position=p;entity.Center=p;found=true;break end
+		end
+		if not found then return nil,"NoSafeWater"end
 	end
 	entity.SpawnSlot=spec.SpawnSlot
 	self.Entities[unique]=entity
@@ -203,9 +274,11 @@ end
 function Encounter:SetActors(actors)
 	table.clear(self.Actors)
 	for _,a in ipairs(actors or {}) do
-		if active(a) and a.Pose and Capture.FiniteVector(a.Pose.Position) then
+		if active(a)and a.Pose and Capture.FiniteVector(a.Pose.Position)then
+			local region=self.World and self.World.RegionAt(a.Pose.Position)
+			if self.World and (not region or region.WaterType~=a.WaterType)then continue end
 			local zone=self:ResolveZone(a.Pose.Position,a.WaterType)
-			self.Actors[uidOf(a)]=cloneActor(a,zone)
+			self.Actors[uidOf(a)]=cloneActor(a,zone,self.World~=nil)
 		end
 	end
 	self:_pruneLures()
@@ -227,7 +300,7 @@ function Encounter:LureFor(uid,a)
 	local l=self.Lures[uid]
 	if not l or not a or not a.Pose or not Capture.FiniteVector(a.Pose.Position) then return nil end
 	local z=self:ResolveZone(a.Pose.Position,a.WaterType)
-	if not z or not Lure.ActorMatches(l,cloneActor(a,z),self.Options.Now()) then self:RemoveLure(uid);return nil end
+	if not z or not Lure.ActorMatches(l,cloneActor(a,z,self.World~=nil),self.Options.Now()) then self:RemoveLure(uid);return nil end
 	return Lure.View(l)
 end
 function Encounter:DeployLure(uid,a,speciesId)
@@ -239,12 +312,13 @@ function Encounter:DeployLure(uid,a,speciesId)
 	if not zone or position.Y>=0 or not Catalog.InZone(speciesId,zone.Id,a.WaterType) then return false,"LureHabitat" end
 	if self.World then
 		local region=self.World.RegionAt(position)
-		if not region or region.WaterType~=zone.WaterType then return false,"LureHabitat" end
+		if not region or region.WaterType~=zone.WaterType then return false,"LureHabitat"end
+		if self.World.WaterSegment(position,position,.6,.6,region.Id,zone.Id)~=true then return false,"LureObstructed"end
 	end
-	local actor=cloneActor(a,zone)
+	local actor=cloneActor(a,zone,self.World~=nil)
 	if p.Dim and (actor.BrightLight or actor.Speed>4) then return false,"DimLightRequired" end
 	if self.Options.ValidPosition and not self.Options.ValidPosition(position,.6,zone) then return false,"LureObstructed" end
-	if not self.Options.ClearPath(a.Pose.Position,position,nil,a) then return false,"LureObstructed" end
+	if not self:_clear(a.Pose.Position,position,nil,a,zone.Id)then return false,"LureObstructed"end
 	local count=0;for _ in pairs(self.Lures)do count+=1 end
 	if count>=Lure.MaxActive then return false,"LureBusy" end
 	local cooling=0
@@ -269,7 +343,12 @@ function Encounter:EventAt(position,water,regionId)
 	if type(event)~="table" or event.Phase~="Active" or type(event.StartsAt)~="number" or type(event.EndsAt)~="number" or
 		now<event.StartsAt or now>=event.EndsAt or event.WaterType~=water or not Capture.FiniteVector(event.Center) or
 		type(event.Radius)~="number" or event.Radius<=0 or not Capture.FiniteVector(position) then return nil end
-	local region=regionId or (self.World and self.World.RegionAt(position) and self.World.RegionAt(position).Id)
+	local region=regionId
+	if self.World then
+		local actual=self.World.RegionAt(position)
+		if not actual or actual.WaterType~=water or (regionId and regionId~=actual.Id)then return nil end
+		region=actual.Id
+	end
 	if event.RegionId~=region then return nil end
 	-- Canonical EnvironmentalEventService uses signed world Y below sea level,
 	-- not positive depth meters. Match the same authoritative cylinder.
@@ -284,7 +363,7 @@ function Encounter:Step()
 	local now=self.Options.Now()
 	self.LastStep=now
 	self:_pruneLures()
-	local interests=if next(self.Lures) then Lure.Assign(self.Lures,self.Entities,now,self.Options.ClearPath) else {}
+	local interests=if next(self.Lures)then Lure.Assign(self.Lures,self.Entities,now,function(a,b,e)return self:_clear(a,b,e,nil,e.ZoneId)end)else {}
 	local retire={}
 	for id,e in pairs(self.Entities) do
 		if e.State=="CAPTURED" or e.State=="QUARANTINED" then
@@ -310,10 +389,8 @@ function Encounter:Step()
 			end
 			Rules.Step(e,now,nearest,function(uid) return self.Actors[uid] end,{
 				Pace=pace,Lure=interests[e.Id],
-				Clear=function(a,b) return self.Options.ClearPath(a,b,e) end,
-				ValidPosition=function(b)
-					return (e.SpeciesId~="MIREMAW" or self:_bossPositionSafe(b)) and (not self.Options.ValidPosition or self.Options.ValidPosition(b,Catalog.Get(e.SpeciesId).Radius*Catalog.Scale(e.SizeClass),self.Zones[e.ZoneId]))
-				end,
+				Clear=function(a,b)return self:_clear(a,b,e)end,
+				ValidMove=function(a,b)return self:_moveSafe(e,a,b)end,
 				Damage=function(uid,amount,kind,targetId,gen,trip)
 					local a=self.Actors[uid]
 					return a and a.Generation==gen and a.ExpeditionId==trip and self.Options.Damage and self.Options.Damage(uid,gen,amount,"Creature:"..kind,targetId,trip)==true or false

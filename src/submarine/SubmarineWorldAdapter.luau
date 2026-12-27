@@ -20,7 +20,26 @@ local function halfExtents(cf,size)
 		math.abs(r.Z)*h.X+math.abs(u.Z)*h.Y+math.abs(b.Z)*h.Z)
 end
 Adapter.halfExtents=halfExtents
+-- Use basis differences rather than trace/acos, which can round tiny real
+-- turns down to zero near the identity in native single precision.
+local function rotationAngle(a,b)
+ local r=(a.RightVector-b.RightVector).Magnitude;local u=(a.UpVector-b.UpVector).Magnitude;local f=(a.LookVector-b.LookVector).Magnitude
+ return 2*math.asin(math.clamp(math.sqrt((r*r+u*u+f*f)/8),0,1))
+end
 local function maxv(a,b)return Vector3.new(math.max(a.X,b.X),math.max(a.Y,b.Y),math.max(a.Z,b.Z))end
+-- A rotating root is contained by a box at its midpoint orientation, expanded
+-- by the maximum chord displacement of ANY corner to that orientation.
+-- Keep the existing native contact inset, adding the angular margin outside it.
+local function sweptShape(before,sought,size)
+	local angle=rotationAngle(before,sought)
+	if angle==0 then return before,size,maxv(halfExtents(before,size),halfExtents(sought,size)),false end
+	local midpoint=withPos(before:Lerp(sought,.5),before.Position)
+	local pad=2*(size*.5).Magnitude*math.sin(angle*.25)+.00005
+	local shapeSize=size+Vector3.one*(2*pad/.985)
+	local extent=maxv(halfExtents(midpoint,shapeSize),maxv(halfExtents(before,size),halfExtents(sought,size)))
+	return midpoint,shapeSize,extent,true
+end
+Adapter.sweptShape=sweptShape
 local function allParts(model)
 	local parts={}
 	for _,node in ipairs(model:GetDescendants())do if node:IsA("BasePart")then parts[#parts+1]=node end end
@@ -132,7 +151,10 @@ function Adapter.new(opts)
 	self.Raycast=RaycastParams.new();self.Raycast.FilterType=Enum.RaycastFilterType.Include
 	self.Raycast.FilterDescendantsInstances=include;self.Raycast.IgnoreWater=true;self.Raycast.RespectCanCollide=true
 	self.Overlap=OverlapParams.new();self.Overlap.FilterType=Enum.RaycastFilterType.Include
-	self.Overlap.FilterDescendantsInstances=include;self.Overlap.RespectCanCollide=true;self.Overlap.MaxParts=1
+	self.Overlap.FilterDescendantsInstances=include;self.Overlap.RespectCanCollide=true
+	-- Query every local overlapping solid: filtering a single radial-floor
+	-- broadphase false positive must never conceal another real obstacle.
+	self.Overlap.MaxParts=0
 	return self
 end
 function Adapter:RegionAt(position)
@@ -147,67 +169,94 @@ function Adapter:DockPose(_,plotId,frame,preference)
 	local marker=f and f:FindFirstChild(plotId)
 	return markerCFrame(marker)
 end
-function Adapter:_solidOverlap(pose,size)
+function Adapter:_solidOverlap(pose,size,floorCertified)
 	self.Stats.OverlapChecks+=1
-	-- Slight inset avoids touching-surface jitter at a swept stop, not an
-	-- open collision bypass. Any actual filled overlap blocks rotation.
 	local hits=self.Workspace:GetPartBoundsInBox(pose,size*.985,self.Overlap)
-	return #hits>0
+	if #hits==0 then return false end
+	-- Native PartBoundsInBox is broadphase, so a real sloped wedge may have
+	-- an AABB above its physical top. Only the exact generated canonical
+	-- floor subtree is exempt after the analytic whole-body floor check;
+	-- all other native solids, including a second hit, stay authoritative.
+	local habitats=floorCertified==true and self.World and self.World:FindFirstChild("Habitats")
+	local floor=habitats and habitats:FindFirstChild("RadialSeabed")
+	if not floor then return true end
+	for _,hit in ipairs(hits)do
+		if typeof(hit)~="Instance"or hit:GetAttribute("TT_V12RadialFloor")~=true or hit:GetAttribute("TT_RadialNativeFloor")~=true or not hit:IsDescendantOf(floor)then return true end
+	end
+	return false
 end
 function Adapter:_canPosition(frame,p,past,extent)
-	local a,why=self.WorldConfig.CanOccupy(frame,p)
-	if not a then return false,why or "RegionBoundary" end
-	if past then
-		local b,reason=self.WorldConfig.CanTraverse(frame,past,p,extent)
-		if not b then return false,reason or "GateBoundary" end
-	end
-	return true,nil
+ local ok,why
+ if past and past~=p then ok,why=self.WorldConfig.CanTraverse(frame,past,p,extent)
+ else ok,why=self.WorldConfig.CanOccupy(frame,p,extent)end
+ if not ok then return false,why or "RegionBoundary"end
+ return true,nil
 end
 function Adapter:FilterMotion(_,frame,old,candidate,dt)
 	local out=table.clone(candidate);local before=old.Pose;local sought=candidate.Pose
 	local size=frame.BodySize
-	local extent=maxv(halfExtents(before,size),halfExtents(sought,size))
-	local okay,reason=self:_canPosition(frame,sought.Position,before.Position,extent)
-	local position=sought.Position
-	if not okay then
-		position=before.Position;out.Velocity=Vector3.zero;out.BlockReason=reason;self.Stats.Blocked+=1
-	else
-		local displacement=position-before.Position;local length=displacement.Magnitude
+	if not finitePose(before)or not finitePose(sought)then
+		out.Pose=before;out.Velocity=Vector3.zero;out.Angular=Vector3.zero;out.BlockReason="InvalidPosition";self.Stats.Blocked+=1
+		return out
+	end
+	local desiredVelocity=out.Velocity
+	local function attempt(goal)
+		local sweep,shapeSize,extent,turning=sweptShape(before,goal,size)
+		local permitted,reason=self:_canPosition(frame,goal.Position,before.Position,extent)
+		if not permitted then return nil,reason end
+		local displacement=goal.Position-before.Position;local length=displacement.Magnitude
+		local position=goal.Position;local velocity=desiredVelocity;local blocked=nil
+		-- Expanded midpoint orientation encloses the complete angular sweep,
+		-- even before the actual native translational cast. No arbitrary
+		-- endpoint-only rotation through a prop or gate post.
+		if turning and self:_solidOverlap(sweep,shapeSize,true)then return nil,"RotationObstruction"end
 		if length>1e-6 then
 			self.Stats.Sweeps+=1
-			local hit=self.Workspace:Blockcast(before,size*.985,displacement,self.Raycast)
+			local hit=self.Workspace:Blockcast(sweep,shapeSize*.985,displacement,self.Raycast)
 			if hit then
 				local distance=math.clamp(hit.Distance-.12,0,length)
 				position=before.Position+displacement.Unit*distance
-				local n=hit.Normal
-				if typeof(n)=="Vector3"and n.Magnitude>.5 then
-					local into=out.Velocity:Dot(n)
-					if into<0 then out.Velocity-=n*into end
-				else out.Velocity=Vector3.zero end
-				out.BlockReason="SolidObstruction";self.Stats.Blocked+=1
+				local normal=hit.Normal
+				if typeof(normal)=="Vector3"and normal.Magnitude>.5 then
+					local into=velocity:Dot(normal);if into<0 then velocity-=normal*into end
+				else velocity=Vector3.zero end
+				blocked="SolidObstruction"
 			end
 		end
+		local moved=(position-before.Position).Magnitude>.0001
+		if turning and self:_solidOverlap(withPos(sweep,position),shapeSize,true)then return nil,"RotationObstruction"end
+		local pose=withPos(goal,position)
+		if (turning or moved)and self:_solidOverlap(pose,size,true)then return nil,if turning then "RotationObstruction"else "SolidObstruction"end
+		-- The full certified sweep also contained any clipped prefix. Recheck
+		-- the actual final oriented hull, never blindly trust a native hit.
+		if (turning or blocked)and not self:_canPosition(frame,position,nil,halfExtents(pose,size))then return nil,"RegionBoundary"end
+		return {Pose=pose,Velocity=velocity,Turned=turning,BlockReason=blocked},nil
 	end
-	local posed=withPos(sought,position)
-	local rotDelta=rotation(before):ToObjectSpace(rotation(posed))
-	local _,angle=rotDelta:ToAxisAngle()
-	-- Blockcast is translational at the old orientation. Check rotating
-	-- hull mid-pose + endpoint as well, never assume animated art collider.
-	-- At 30Hz the maximum commanded rotation is <0.15rad per step.
-	local moved=(position-before.Position).Magnitude>.0001
-	if angle>.0005 then
-		local mid=before:Lerp(posed,.5)
-		local midExtent=maxv(extent,halfExtents(mid,size))
-		local midAllowed=self:_canPosition(frame,mid.Position,before.Position,midExtent)
-		if not midAllowed or self:_solidOverlap(mid,size)or self:_solidOverlap(posed,size)then
-			posed=withPos(before,position);out.Angular=Vector3.zero;out.BlockReason=out.BlockReason or "RotationObstruction";self.Stats.Blocked+=1
-			if moved and self:_solidOverlap(posed,size)then posed=before;out.Velocity=Vector3.zero end
+	local result,reason=attempt(sought)
+	local angle=rotationAngle(before,sought)
+	if not result and angle>0 then
+		-- A tight boundary may permit translation at the old orientation
+		-- but not the requested turn, or allow a stationary turn away from
+		-- the obstacle. Both are freshly certified, never position clamps.
+		local translated=attempt(withPos(before,sought.Position))
+		if translated and (translated.Pose.Position-before.Position).Magnitude>.0001 then
+			result=translated;out.Angular=Vector3.zero
+		else
+			local rotated=attempt(withPos(sought,before.Position))
+			if rotated then result=rotated;result.Velocity=Vector3.zero
+			elseif translated then result=translated;result.Velocity=Vector3.zero;out.Angular=Vector3.zero end
 		end
-	elseif moved and self:_solidOverlap(posed,size)then
-		posed=before;out.Velocity=Vector3.zero;out.BlockReason=out.BlockReason or "SolidObstruction";self.Stats.Blocked+=1
 	end
-	out.Pose=posed
-	local flat=Vector3.new(posed.LookVector.X,0,posed.LookVector.Z)
+	if result then
+		out.Pose=result.Pose;out.Velocity=result.Velocity
+		out.BlockReason=result.BlockReason or reason
+		if angle>0 and not result.Turned then out.Angular=Vector3.zero end
+	else
+		out.Pose=before;out.Velocity=Vector3.zero;out.Angular=Vector3.zero
+		out.BlockReason=reason or "RegionBoundary"
+	end
+	if out.BlockReason then self.Stats.Blocked+=1 end
+	local flat=Vector3.new(out.Pose.LookVector.X,0,out.Pose.LookVector.Z)
 	if flat.Magnitude>.12 then out.Horizontal=flat.Unit else out.Horizontal=old.Horizontal end
 	return out
 end
@@ -264,7 +313,7 @@ end
 function Adapter:CreateVehicle(uid,frame,pose,id,generation)
 	if not finitePose(pose)then return nil end
 	local permitted=self:_canPosition(frame,pose.Position,nil,halfExtents(pose,frame.BodySize))
-	if not permitted or self:_solidOverlap(pose,frame.BodySize)then return nil end
+	if not permitted or self:_solidOverlap(pose,frame.BodySize,true)then return nil end
 	local model=Instance.new("Model");model.Name="Submarine_"..tostring(uid).."_"..tostring(generation)
 	model:SetAttribute("TT_V12OwnerUserId",uid);model:SetAttribute("TT_V12VehicleId",id)
 	model:SetAttribute("TT_V12Generation",generation);model:SetAttribute("TT_V12FrameId",frame.Id)

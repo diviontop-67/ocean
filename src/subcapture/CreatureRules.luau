@@ -303,7 +303,15 @@ function Rules.Step(e,now,nearest,victim,callbacks)
 		nextp=inBounds(e,activeTell.Origin:Lerp(activeTell.TargetPoint,activeAlpha))
 		e.Velocity=(nextp-p)/math.max(.05,dt)
 	end
-	if (nextp-p).Magnitude>.015 and (not clear(p,nextp) or (callbacks.ValidPosition and not callbacks.ValidPosition(nextp))) then
+	local moved=(nextp-p).Magnitude>(if callbacks.ValidMove then 0 else .015)
+	local blocked=false
+	if moved then
+		-- The actual world adapter certifies the continuous full body path.
+		-- Standalone pure rule fixtures can still use their prior point/ray.
+		if callbacks.ValidMove then blocked=callbacks.ValidMove(p,nextp)~=true
+		else blocked=not clear(p,nextp)or (callbacks.ValidPosition and not callbacks.ValidPosition(nextp))end
+	end
+	if blocked then
 		nextp=p;e.Velocity=ZERO
 		-- Offset the analytic route phase to find another way around the root.
 		e.Phase=(e.Phase+.28)%(math.pi*2)

@@ -719,21 +719,60 @@ function C:_layout()
  T.place(self.Modal,self.ModalLayout.Panel);T.place(self.ModalTitle,self.ModalLayout.Title);T.place(self.Close.Object,self.ModalLayout.Close)
 end
 function C:_openObjective()
- local tutorial=self.Model:tutorial()
- if tutorial then
-  local guide=self.Model:guidance(self.Input,self:now(),self.Catalog)
-  if guide and guide.Widget=='Objective' and guide.Text=='CLAIM REWARD' then return self:open('Quests',true)end
-  local id=tutorial.Id
-  if id=='Board' or id=='Return' or id=='Choose' or id=='Income' or id=='Upgrade' then
-   local a=self.Model:primary(self:now())
-   if a.Enabled and a.Action and (a.Action:sub(1,6)=='Guide:' or a.Action=='Merchant:Open' or a.Action=='VisitHome' or a.Action=='PlotHome' or a.Action:sub(1,6)=='Panel:' or (a.Action=='Owner:CollectIncome' and self.Model.Context.NearRegister==true)) then return self:_primary()end
-  end
- end
+ -- Objective buttons name a specific tutorial goal. The independent
+ -- contextual Talk/Interact button may legitimately refer to a nearby
+ -- merchant, but an objective must never dispatch that unrelated action.
+ local m=self.Model;local tutorial=m:tutorial();local mode=m:mode();local p,v,c=m.Private,m.Vehicle,m.Capture
+ if m.Panel or mode=="Crash"or mode=="Recovery"then return false end
  local function go(kind,id)
   if type(self.Actions.guideStation)=='function' and self.Actions.guideStation(kind,id)==true then return true end
   self:notify('Marker unavailable','Wait for your harbor to finish loading.','info');return false
  end
- local obj=self:_objective();local mode=self.Model:mode();local p=self.Model.Private
+ local function merchant(id)
+  if m:nearMerchant(id)then return self:requestMerchant(id)end
+  return go('Merchant',id)
+ end
+ local function board()
+  if not v or v.Phase~='Docked'or v.DockBusy==true or mode=='Recovery'or mode=='Crash'then return false end
+  if v.CanBoard==true then return self:invoke('Board')end
+  if v.BoardReason=='EquippedVisualUnavailable'then return merchant('GearDealer')end
+  return go('Board')
+ end
+ local function aquarium()
+  if not p then return false end
+  if mode~='Aquarium'then return self:visit(p.PlotId)end
+  local tank=m:firstCompatibleTank(self.Catalog)
+  if tank and m.Context.NearTankId~=tank then return go('Tank',tank)end
+  local a=m:primary(self:now())
+  if a.Enabled and a.Action=='Panel:Animals'then return self:_primary()end
+  return self:open('Animals',true)
+ end
+ local function register()
+  local a=m:primary(self:now())
+  if mode=='Aquarium'and m.Context.NearRegister==true and a.Action=='Owner:CollectIncome'and a.Enabled then return self:_primary()end
+  return go('Register')
+ end
+ if tutorial then
+  local guidance=m:guidance(self.Input,self:now(),self.Catalog)
+  if guidance and guidance.Widget=='Objective' and guidance.Text=='CLAIM REWARD' then return self:open('Quests',true)end
+  local id,target=tutorial.Id,tutorial.Target
+  local earnAgain=(id=='Income'or id=='Upgrade')and target=='BoardingPoint'
+  if id=='Board'or earnAgain and v and v.Phase=='Docked'then return board()end
+  if id=='Return'or earnAgain and v and v.Phase=='Flight'and ((p and(p.PodCount or 0)>0)or(c and(c.PodCount or 0)>0)) then
+   if v and v.Phase=='Flight'then if v.CanDock==true then return self:invoke('Dock')end;if p then return self:visit(p.PlotId)end end
+   return false
+  end
+  if id=='Choose'or id=='Income'and target=='OwnAquarium'then
+   if v and v.Phase=='Docked'then return aquarium()end;return false
+  end
+  if (id=='Income'or id=='Upgrade')and target=='OwnRegister'then if v and v.Phase=='Docked'then return register()end;return false end
+  if id=='Upgrade' and v and v.Phase=='Docked'then
+   local dealer=if target=='OwnAquariumContractor'or target=='OwnBuildTerminal'then 'AquariumContractor'elseif target=='UtilityDealer'or target=='GarageButton'or target=='ServicesPoint'then 'UtilityDealer'elseif target=='FrameEngineer'then 'FrameEngineer'else nil
+   if dealer then return merchant(dealer)end
+  end
+ end
+ local obj=self:_objective()
+ if obj=='BOARD YOUR SUB'then return board()end
  if obj=='SURVEY' then return self:open('Research',true)end
  -- Read-only route guidance, never movement or an unvalidated purchase.
  -- The ordinary at-sea objective may be hidden; its explicit callback still

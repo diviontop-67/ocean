@@ -10,7 +10,7 @@ local color={
  Freshwater=C(20,75,107),Saltwater=C(21,67,125),
  SunlitShelf=C(23,90,120),Rootmaze=C(23,83,110),DeepGrotto=C(31,49,83),SaltglassReach=C(25,83,137),
  Land=C(167,163,112),LandCore=C(78,140,114),Promenade=C(223,204,150),Harbor=C(194,170,117),Pontoon=C(133,174,184),
- Shore=C(133,210,189),Wall=C(166,208,230),Gate=P.Gold,
+ Shore=C(133,210,189),WaterEdge=C(109,181,202),HabitatBoundary=C(95,175,190),Wall=C(166,208,230),Gate=P.Gold,
  Stormfront=C(101,201,255),Whirlpool=C(255,185,73),SiltBloom=C(158,235,115),
  Sonar=C(99,229,242),Creature=C(144,240,241),Research=P.Gold,Event=C(194,158,250),
  Survey=P.Gold,SurveyDone=P.Mint,Home=C(245,231,192),Dock=C(151,237,219)
@@ -119,8 +119,8 @@ function Mini.new(parent,opts)
  self.Coast=pool(content,"Coast",z+5,R.MaxCoast)
  self.EventLines=pool(content,"EventBoundary",z+6,R.MaxEvent)
  self.Pulse=pool(content,"SonarSweep",z+7,R.MaxPulse)
- self.RouteBack=pool(content,"RouteOutline",z+8,3)
- self.RouteLines=pool(content,"RouteLeg",z+9,3)
+ self.RouteBack=pool(content,"RouteOutline",z+8,R.MaxRouteLines)
+ self.RouteLines=pool(content,"RouteLeg",z+9,R.MaxRouteLines)
  self.Markers={
   Home=marker(content,"Home",z+9,color.Home,12,"Home"),
   Harbor=marker(content,"Harbor",z+9,color.Dock,12,"Dock"),
@@ -138,7 +138,7 @@ function Mini.new(parent,opts)
  local north=frame(rim,"NorthChip",z+16,color.Ink,.04);center(north,.5,.05);north.Size=UDim2.fromOffset(17,15);T.round(north,5)
  local l=T.label(north,"N",11,{Name="North",Bold=true,Color=P.White,X=Enum.TextXAlignment.Center,Z=z+17});l.TextStrokeTransparency=.02
  self.North=north
- self.Hit=T.make("TextButton",self.Object,{Name="ExpandMap",ZIndex=z+20,Size=UDim2.fromScale(1,1),Position=UDim2.fromScale(0,0),BackgroundTransparency=1,BorderSizePixel=0,Text="",AutoButtonColor=false,Active=false,Selectable=false})
+ self.Hit=T.make("TextButton",self.Object,{Name="ExpandMap",ZIndex=z+20,Size=UDim2.fromScale(1,1),Position=UDim2.fromScale(0,0),BackgroundTransparency=1,BorderSizePixel=0,Text="",AutoButtonColor=false,Active=false,Selectable=false,Interactable=false})
  circle(self.Hit)
  self.Geo=R.Geography(opts.WorldConfig)
  connect(self,self.Hit.InputBegan,function(input)
@@ -165,7 +165,11 @@ function Mini.new(parent,opts)
 end
 function Mini:_show()
  local yes=self.Visible and self.HasState and not self.Destroyed
- visible(self.Object,yes);set(self.Hit,"Active",yes);set(self.Hit,"Selectable",yes)
+ visible(self.Object,yes)
+ -- A native GuiButton is not interactive if ANY GuiObject ancestor is
+ -- Interactable=false. Decorations remain inert; only the actual root
+ -- and its direct full-dial Hit are enabled for accepted visible nav.
+ set(self.Object,"Interactable",yes);set(self.Hit,"Interactable",yes);set(self.Hit,"Active",yes);set(self.Hit,"Selectable",yes)
 end
 function Mini:SetRect(r)
  if self.Destroyed or not r or not finite(r.X)or not finite(r.Y)or not finite(r.W)or not finite(r.H)then return end

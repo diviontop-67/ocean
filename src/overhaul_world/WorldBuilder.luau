@@ -134,11 +134,17 @@ local function validateTemplate(registry,key)
 	if math.abs(sx-ratio)>ratio*.12 or math.abs(sy-ratio)>ratio*.12 or math.abs(sz-ratio)>ratio*.12 then return false,"BoundsMismatch:"..key end
 	return true,ratio
 end
+-- These four retained archived rectangular floor assets cannot fit the
+-- new radial terrain. The actual canonical bed is always native below;
+-- no other imported asset, mesh evidence or deployment guard is relaxed.
+local obsoleteFloor={HabitatFloor_SunlitShelf=true,HabitatFloor_Rootmaze=true,HabitatFloor_DeepGrotto=true,HabitatFloor_SaltglassReach=true}
 function Builder.ValidateTemplates(registry)
 	local missing={}
 	for key in pairs(ArtMetadata.Required) do
-		local ok,reason=validateTemplate(registry,key)
-		if not ok then table.insert(missing,reason) end
+		if not obsoleteFloor[key] then
+			local ok,reason=validateTemplate(registry,key)
+			if not ok then table.insert(missing,reason) end
+		end
 	end
 	table.sort(missing);return #missing==0,missing
 end
@@ -602,22 +608,214 @@ local function dockingGuide(parent,id,water,cf)
 	return bay
 end
 
+-- Code-native collision/bed/surface facets. Each part exposes its actual
+-- planar top polygon and face, so the optics controller never assumes an
+-- axis-aligned water rectangle. No imported placeholder is passed as a
+-- radial terrain mesh. WedgePart triangles are right prisms (local ±X
+-- faces); the top face lies on the provided vertices exactly.
+local function facetsAttrs(p,points,top,bottom,kind,water)
+ p:SetAttribute("TT_SurfaceVertexCount",#points)
+ for i,q in ipairs(points)do p:SetAttribute("TT_SurfaceV"..i,q)end
+ p:SetAttribute("TT_SurfaceTopFace",top);p:SetAttribute("TT_SurfaceBottomFace",bottom)
+ if kind=="Floor"then
+  p:SetAttribute("TT_V12RadialFloor",true);p:SetAttribute("TT_RadialNativeFloor",true)
+  p:SetAttribute("TT_WorldCollisionProxy",true)
+ elseif kind=="Water"then
+  p:SetAttribute("TT_RadialWaterTile",true);p:SetAttribute("WaterType",water)
+ elseif kind=="Land"then
+  p:SetAttribute("TT_V12LandFoundation",true);p:SetAttribute("TT_WorldCollisionProxy",true)
+ end
+end
+local function facetOptions(kind,water,class)
+ return {ClassName=class,Collide=kind~="Water",Query=kind~="Water",Shadow=kind~="Water",
+  Transparency=if kind=="Water"then (if water=="Saltwater"then .38 else .40)else 0}
+end
+local function nextFacet(parent,kind)
+ local index=(parent:GetAttribute("TT_FacetCount")or 0)+1;parent:SetAttribute("TT_FacetCount",index)
+ if kind=="Water"then return "WaterSurface_"..string.format("%03d",index)end
+ return kind.."Facet_"..string.format("%04d",index)
+end
+local function planePart(parent,a,b,c,d,hue,thickness,kind,water)
+ local ab,ad=b-a,d-a
+ if ab.Magnitude<.05 or ad.Magnitude<.05 then return nil end
+ local right,back=ab.Unit,ad.Unit
+ if math.abs(right:Dot(back))>1e-4 or (a+c-b-d).Magnitude>.001 then return nil end
+ local up=back:Cross(right).Unit
+ if up.Y<0 then right=-right;up=-up end
+ local cf=CFrame.fromMatrix((a+c)*.5-up*thickness*.5,right,up,back)
+ local p=shape(parent,nextFacet(parent,kind),cf,v(ab.Magnitude,thickness,ad.Magnitude),hue,facetOptions(kind,water))
+ facetsAttrs(p,{a,b,c,d},"Top","Bottom",kind,water);return p
+end
+local function rightFacet(parent,a,b,c,hue,thickness,kind,water)
+ -- b is the right-angle point. The local wedge vertices on either side
+ -- are (-Y,+Z), (+Y,+Z), (-Y,-Z); rotate its extruded X axis into the
+ -- upward-facing normal, then lower it half a thickness.
+ local ab,bc=a-b,c-b
+ local height,length=ab.Magnitude,bc.Magnitude
+ if height<.05 or length<.05 then return nil end
+ local up,back=ab.Unit,-bc.Unit
+ if math.abs(up:Dot(back))>1e-4 then return nil end
+ local right=up:Cross(back).Unit
+ local positive=right.Y>0;local normal=if positive then right else -right
+ local cf=CFrame.fromMatrix(b+(ab+bc)*.5-normal*thickness*.5,right,up,back)
+ local p=shape(parent,nextFacet(parent,kind),cf,v(thickness,height,length),hue,facetOptions(kind,water,"WedgePart"))
+ facetsAttrs(p,{a,b,c},positive and "Right"or "Left",positive and "Left"or "Right",kind,water)
+ return p
+end
+local function triangle(parent,a,b,c,hue,thickness,kind,water)
+ -- Longest edge as hypotenuse. Split at its perpendicular projection;
+ -- this yields two nonoverlapping right triangles with a common seam.
+ local ab,ac,bc=(b-a).Magnitude,(c-a).Magnitude,(c-b).Magnitude
+ if ab>=ac and ab>=bc then a,b,c=c,a,b
+ elseif ac>=ab and ac>=bc then a,b,c=b,a,c end
+ local edge=c-b;local len=edge.Magnitude;if len<.05 then return end
+ local foot=b+edge*math.clamp((a-b):Dot(edge)/(len*len),0,1)
+ if (a-foot).Magnitude<.05 then return end
+ rightFacet(parent,a,foot,b,hue,thickness,kind,water)
+ rightFacet(parent,a,foot,c,hue,thickness,kind,water)
+end
+local function quad(parent,a,b,c,d,hue,thickness,kind,water,diagonal)
+ if planePart(parent,a,b,c,d,hue,thickness,kind,water)then return end
+ if diagonal then
+  triangle(parent,a,b,c,hue,thickness,kind,water);triangle(parent,a,c,d,hue,thickness,kind,water)
+ else
+  triangle(parent,a,b,d,hue,thickness,kind,water);triangle(parent,b,c,d,hue,thickness,kind,water)
+ end
+end
+local function floorHue(r)
+ return if r>=405 then "SeabedDeep"elseif r>=285 then "SeabedRootmaze"else "SeabedShelf"
+end
+local function buildRadialBed(habitats)
+ local bed=folder(habitats,"RadialSeabed");local radial=Config.Radial
+ -- Inscribed angular sectors. The radial slope is monotone, so chord
+ -- interpolation lies no higher than the analytic bed. At 64 divisions
+ -- the 580-stud outer chord error is <.175 studs; the steepest occupied
+ -- ramp's vertical discrepancy is <.25. Native apron/cove use exact
+ -- canonical piecewise planar cells, not the old broad rectangular floors.
+ local half=math.pi/(2*radial.Segments);local co,si=math.cos(half),math.sin(half)
+ local knots=radial.FloorKnots
+ -- A flat stratum is a shared inscribed half-disc below any upper beds.
+ -- Merge across angular seams into 32 exact horizontal trapezoid strips;
+ -- its hidden inner underfill is below the visible shallower floor, not
+ -- another rectangle outside the basin. This halves flat-bed instances.
+ for j=2,#knots do
+  local inner,outer=knots[j-1],knots[j]
+  if inner.Y==outer.Y then
+   local radius,y=outer.Radius,outer.Y;local hue=floorHue((inner.Radius+radius)*.5)
+   for i=1,radial.Segments/2 do
+    local a0,a1=(i-1)*2*half,i*2*half
+    local z0,z1=radius*math.sin(a0),radius*math.sin(a1)
+    local w0,w1=radius*math.cos(a0),radius*math.cos(a1)
+    local a,b,c,d=v(-w1,y,z0),v(w1,y,z0),v(w1,y,z1),v(-w1,y,z1)
+    local left,right=v(-w0,y,z0),v(w0,y,z0)
+    if w1>.05 then planePart(bed,a,b,c,d,hue,1,"Floor")end
+    rightFacet(bed,d,a,left,hue,1,"Floor");rightFacet(bed,c,b,right,hue,1,"Floor")
+   end
+  end
+ end
+ for i=1,radial.Segments do
+  local theta=(i-.5)*2*half
+  local axis=v(math.cos(theta),0,math.sin(theta));local tangent=v(-math.sin(theta),0,math.cos(theta))
+  for j=2,#knots do
+   local inner,outer=knots[j-1],knots[j]
+   if inner.Y~=outer.Y then
+    local r0,r1=inner.Radius,outer.Radius;local w0,w1=r0*si,r1*si
+    local c0=axis*(r0*co)+v(0,inner.Y,0);local c1=axis*(r1*co)+v(0,outer.Y,0)
+    local a,b=c0-tangent*w0,c0+tangent*w0
+    local d,c=c1-tangent*w0,c1+tangent*w0
+    local left,right=c1-tangent*w1,c1+tangent*w1
+    local hue=floorHue((r0+r1)*.5)
+    if w0>.05 then planePart(bed,a,b,c,d,hue,1,"Floor")end
+    rightFacet(bed,a,d,left,hue,1,"Floor");rightFacet(bed,b,c,right,hue,1,"Floor")
+   end
+  end
+ end
+ for _,cell in ipairs(radial.NorthFloorCells)do
+  quad(bed,cell.A,cell.B,cell.C,cell.D,"SeabedShelf",1,"Floor",nil,cell.AC)
+ end
+ for _,cell in ipairs(radial.SaltFloorCells)do
+  quad(bed,cell.A,cell.B,cell.C,cell.D,"SeabedSalt",1,"Floor",nil,cell.AC)
+ end
+ bed:SetAttribute("TT_RadialNativeGeometry",true)
+ return bed
+end
+local function buildIslandFoundation(world)
+ local island=world:FindFirstChild("HomeIsland")
+ if not island then return end
+ local foundation=folder(island,"SubmergedFoundation")
+ local y=.20;local bottom=Config.Radial.FloorKnots[1].Y;local h=y-bottom
+ local core=Config.IslandCollisionFootprint
+ local a,b,c,d=v(core.MinX,y,core.MinZ),v(core.MaxX,y,core.MinZ),v(core.MaxX,y,core.MaxZ),v(core.MinX,y,core.MaxZ)
+ planePart(foundation,a,b,c,d,"Sand",h,"Land")
+ local points=Config.ShorePolygon();local center=v(0,y,0)
+ for i,p in ipairs(points)do
+  local q=points[i%#points+1]
+  triangle(foundation,center,v(p.X,y,p.Z),v(q.X,y,q.Z),"Sand",h,"Land")
+ end
+end
+local function clipPoly(poly,axis,limit,keepGreater)
+ local out={};if #poly==0 then return out end
+ local function coordinate(p)return if axis=="X"then p.X else p.Z end
+ local function inside(p)local k=coordinate(p);return if keepGreater then k>=limit-1e-7 else k<=limit+1e-7 end
+ local a=poly[#poly]
+ for _,b in ipairs(poly)do
+  local ai,bi=inside(a),inside(b)
+  if ai~=bi then
+   local aa,bb=coordinate(a),coordinate(b)
+   if math.abs(bb-aa)>1e-8 then out[#out+1]=a+(b-a)*math.clamp((limit-aa)/(bb-aa),0,1)end
+  end
+  if bi then out[#out+1]=b end;a=b
+ end
+ local unique={}
+ for _,p in ipairs(out)do if #unique==0 or (p-unique[#unique]).Magnitude>1e-5 then unique[#unique+1]=p end end
+ if #unique>1 and (unique[1]-unique[#unique]).Magnitude<=1e-5 then table.remove(unique)end
+ return unique
+end
+local function surfaceGrid(parent,x0,x1,z0,z1,clip,water)
+ local hue=water=="Saltwater"and "Blue"or "Aqua"
+ -- Local event tint/texture phase cannot paint one 1,000-stud slab.
+ -- Fixed 80-stud cells, actual clipped boundary wedges only; all face
+ -- coordinates are world-space and the top waterline is exactly Y=0.
+ local width=80
+ for x=x0,x1-.001,width do for z=z0,z1-.001,width do
+  local xx,zz=math.min(x+width,x1),math.min(z+width,z1)
+  local a,b,c,d=v(x,0,z),v(xx,0,z),v(xx,0,zz),v(x,0,zz)
+  local p=if clip then clipPoly(clipPoly(clipPoly(clipPoly(clip,"X",x,true),"X",xx,false),"Z",z,true),"Z",zz,false)else {a,b,c,d}
+  if #p>=3 then
+   local area=0;for i,q in ipairs(p)do local n=p[i%#p+1];area+=q.X*n.Z-q.Z*n.X end
+   if math.abs(area)>.005 then
+    if #p==4 and planePart(parent,p[1],p[2],p[3],p[4],hue,.05,"Water",water)then continue end
+    for i=2,#p-1 do triangle(parent,p[1],p[i],p[i+1],hue,.05,"Water",water)end
+   end
+  end
+ end end
+end
+local function buildWaterSurfaces(world)
+ local surfaces=folder(world,"WaterSurfaces");local radial=Config.Radial
+ local polygon={}
+ for i=0,radial.Segments do
+  local a=i*math.pi/radial.Segments
+  polygon[#polygon+1]=v(radial.OuterRadius*math.cos(a),0,radial.OuterRadius*math.sin(a))
+ end
+ surfaceGrid(surfaces,-radial.OuterRadius,radial.OuterRadius,0,radial.OuterRadius,polygon,"Freshwater")
+ local apron=radial.NorthApron
+ surfaceGrid(surfaces,apron.MinX,apron.MaxX,apron.MinZ,apron.MaxZ,nil,"Freshwater")
+ local salt=Config.Regions.Saltwater
+ surfaceGrid(surfaces,salt.MinX,salt.MaxX,salt.MinZ,salt.MaxZ,nil,"Saltwater")
+ return surfaces
+end
+
 local function seabedAndGate(ctx,world)
 	local habitats=model(world,"Habitats",false)
-	-- Low stepped/terraced seabed collision design; zone floors have broad readable travel lanes.
-	for _,zone in ipairs(Config.Zones) do
+	-- All actual zone geometry is derived from shared radial facets.
+	for _,zone in ipairs(Config.Zones)do
 		local z=model(habitats,zone.Id,true);z:SetAttribute("ZoneId",zone.Id);z:SetAttribute("WaterType",zone.WaterType)
-		local hue=if zone.WaterType=="Saltwater" then "SeabedSalt" elseif zone.Id=="DeepGrotto"then "SeabedDeep" elseif zone.Id=="Rootmaze"then "SeabedRootmaze" else "SeabedShelf"
-		local floorCF=CFrame.new(zone.Center.X,zone.FloorY,zone.Center.Z)
-		local floor=model(z,"SeabedArt",true)
-		artOrFallback(ctx,floor,"HabitatFloor_"..zone.Id,floorCF,1,function(a)
-			block(a,"HabitatFloor",floorCF,0,-1,0,zone.HalfExtents.X*2,2,zone.HalfExtents.Z*2,hue)
-		end)
-		proxy(z,"HabitatFloorCollision",floorCF*CFrame.new(0,-1,0),v(zone.HalfExtents.X*2,2,zone.HalfExtents.Z*2))
 	end
-	-- Broad basin bed is below playable zone floors. No land collision sheet near the open dive lanes.
-	block(habitats,"BasinBase",CFrame.new(242.5,-146,127.5),0,0,0,815,2,545,"SeabedDeep",{Collide=true})
-	block(habitats,"SaltBase",CFrame.new(285,-86,-255),0,0,0,260,2,220,"Sand",{Collide=true})
+	local bed=buildRadialBed(habitats)
+	assert(#bed:GetChildren()>=Config.Radial.Segments*2,"missing native radial bed")
+	world:SetAttribute("RadialBedFacetCount",#bed:GetChildren())
+	world:SetAttribute("RadialBedSource","CodeNativeCanonical")
+	buildIslandFoundation(world)
 	for _,site in ipairs(Config.HabitatSites) do
 		local z=habitats:FindFirstChild(site.ZoneId) or habitats
 		local prop=model(z,site.Id,true)
@@ -649,8 +847,8 @@ local function seabedAndGate(ctx,world)
 	proxy(gates,"GateLintel",gateCF*CFrame.new(0,17.3*gs,0),v(33.3*gs,2.0*gs,5.1*gs))
 	-- Natural solid separating rock shelves outside opening; geometry and region test agree.
 	local boundaryZ=g.BoundaryZ
-	for _,side in ipairs({{-165,g.MinX},{g.MaxX,650}}) do
-		local lo,hi=side[1],side[2]
+	for _,side in ipairs(g.WallSpans) do
+		local lo,hi=side.MinX,side.MaxX
 		proxy(gates,"SalinityBoundaryCollision",CFrame.new((lo+hi)/2,-42,boundaryZ),v(hi-lo,84,9))
 	end
 	-- The gate is set into a visible sculpted rocky channel, not an endless opaque flat wall.
@@ -663,12 +861,10 @@ local function seabedAndGate(ctx,world)
 			end)
 		end
 	end
-	-- Two distinct broad simple surfaces, underwater are decorative only; movement authority uses region geometry.
-	local surfaces=folder(world,"WaterSurfaces")
-	local fresh=block(surfaces,"FreshwaterSurface",CFrame.new(242.5,0,127.5),0,0,0,815,.05,545,"Aqua",{Transparency=.40,Shadow=false})
-	fresh:SetAttribute("WaterType","Freshwater")
-	local salt=block(surfaces,"SaltwaterSurface",CFrame.new(285,0,-255),0,0,0,260,.05,220,"Blue",{Transparency=.38,Shadow=false})
-	salt:SetAttribute("WaterType","Saltwater")
+	local surfaces=buildWaterSurfaces(world)
+	assert(#surfaces:GetChildren()>2,"missing native radial surface")
+	world:SetAttribute("RadialSurfaceFacetCount",#surfaces:GetChildren())
+	world:SetAttribute("RadialGeometryReady",true)
 end
 
 function Builder.Build(parent,options)

@@ -5,6 +5,8 @@ local rb=require("@lune/roblox")
 Vector3,CFrame=rb.Vector3,rb.CFrame
 local Vehicle=require("../src/submarine/SubmarineSessionService")
 local World=require("../src/overhaul_world/WorldConfig")
+local Adapter=require("../src/submarine/SubmarineWorldAdapter")
+local spatial=setmetatable({WorldConfig=World,Workspace={Blockcast=function()return nil end,GetPartBoundsInBox=function()return {}end},Raycast={},Overlap={},Stats={Sweeps=0,OverlapChecks=0,Blocked=0}},Adapter)
 local Catalog=require("../src/subcapture/CreatureCatalog")
 local Encounter=require("../src/subcapture/CreatureEncounterService")
 local Capture=require("../src/subcapture/SubCaptureService")
@@ -70,10 +72,10 @@ vehicle=Vehicle.new({Now=function()return now end,WorldSessionId="actual-v12-loo
 	CreateVehicle=function(uid,fr,p,id,g)return {Root={Pose=p,Uid=uid,Id=id}}end,
 	MoveVehicle=function(handle,p)handle.Root.Pose=p;return true end,
 	DestroyVehicle=function(handle)handle.Destroyed=true end,
-	FilterMotion=function(_,_,old,candidate)
-		-- Engine geometry does not exist in pure Lune. Preserve actual config
-		-- water region boundaries; native overlap sweeps remain Studio QA.
-		return World.RegionAt(candidate.Pose.Position) and candidate or old
+	FilterMotion=function(uid,frame,old,candidate,dt)
+		-- Actual authoritative spatial filter. Native cast responses are empty
+		-- in this pure fixture; structural hit geometry is tested separately.
+		return spatial:FilterMotion(uid,frame,old,candidate,dt)
 	end,
 	CanBoard=function()return true end,OnBoard=function()return true end,OnExit=function()end,
 	OnCrashStarted=function(uid,gen,plotGen,exp,seq)

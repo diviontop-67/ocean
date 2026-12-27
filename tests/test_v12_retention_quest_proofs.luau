@@ -113,15 +113,15 @@ now+=6
 check(not scan({ObservedZones={SunlitShelf=true}}),'client request cannot include proof')
 eq(#proofs,1)
 move(shelf)
-a.WaterType='Saltwater';check(scan());eq(proofs[#proofs].Count,0,'wrong water no contact');eq(#calls,0)
+a.WaterType='Saltwater';local priorProofs=#proofs;local bad,why=scan();check(not bad and why=='StaleVehicle','canonical actual water mismatch denied');eq(#proofs,priorProofs,'wrong water no proof');eq(#calls,0)
 a.WaterType='Freshwater';now+=6
 local entities=enc.Entities;enc.Entities={}
 check(scan());eq(proofs[#proofs].Count,0,'empty scan no reward');eq(#calls,0);enc.Entities=entities
 now+=6
 -- Canonical open water, close enough to hear actual shelf fish but outside
--- the shelf box, must not fulfill the region visit.
+-- the shelf ring, must not fulfill the region visit.
 move(V.new(160,-10,55));check(World.ZoneAt(a.Position)==nil)
-check(scan());check(proofs[#proofs].ObservedZones.SunlitShelf==true,'actual shelf echo outside box');eq(#calls,0)
+check(scan());check(proofs[#proofs].ObservedZones.SunlitShelf==true,'actual shelf echo outside ring');eq(#calls,0)
 now+=6;move(shelf)
 check(scan());local p=proofs[#proofs]
 check(p.ObservedZones.SunlitShelf==true and p.Count>0,'actual included ordinary shelf contact')

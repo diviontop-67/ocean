@@ -545,7 +545,106 @@ EXPECTED_NEW_HUD2_SOURCE = {
     'src/overhaul_ui/OverhaulUIJournalViews.luau',
     # FINAL_HUD2_NEW_SOURCE
 }
-hud2 = json.loads(read_path('docs/overhaul/HUD_WAVE2_SUCCESSOR_MANIFEST.json'))
+# Radial world successor: canonical actual geometry, ecology, routes, weather, chart and reviewed HUD fixes.
+RADIAL_BASE = '4f31a5860404a62a68b204b8ae38d98acfab2565'
+HISTORICAL_HUD2_SHA = '891b2949e58fad037ac698f1496d7315ab76926ef9b085cbd3d5158265f00dc4'
+RADIAL_BASE_SOURCE = {'Files':117,'Bytes':2952725,'SHA256':'ff1594e0a70b5cb817034fc80416f2e926361fab5681673ab36ebe6cce9891cf'}
+RADIAL_BASE_ASSETS = {'Files':442,'Bytes':288250723,'SHA256':'596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070'}
+EXPECTED_RADIAL_PATHS = {
+    'docs/overhaul/RADIAL_CHART_PRESENTATION.md',
+    'docs/overhaul/RADIAL_ECOLOGY.md',
+    'docs/overhaul/RADIAL_RUNTIME_QA.md',
+    'docs/overhaul/RADIAL_VEHICLE_NAVIGATION.md',
+    'docs/overhaul/RADIAL_WATER_PRESENTATION.md',
+    'docs/overhaul/RADIAL_WORLD_GEOMETRY.md',
+    'src/aquarium/EnvironmentalEventService.luau',
+    'src/aquarium/ResearchProgressionService.luau',
+    'src/overhaul_ui/OverhaulUICollectionViews.luau',
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUILayout.luau',
+    'src/overhaul_ui/OverhaulUIMapRules.luau',
+    'src/overhaul_ui/OverhaulUIMapView.luau',
+    'src/overhaul_ui/OverhaulUIMiniMapRules.luau',
+    'src/overhaul_ui/OverhaulUIMiniMapView.luau',
+    'src/overhaul_world/AmbientSchoolPresentation.luau',
+    'src/overhaul_world/WorldAmbience.luau',
+    'src/overhaul_world/WorldBuilder.luau',
+    'src/overhaul_world/WorldConfig.luau',
+    'src/overhaul_world/WorldEventPresentation.luau',
+    'src/overhaul_world/WorldEventVisualRules.luau',
+    'src/overhaul_world/WorldOpticsRules.luau',
+    'src/overhaul_world/WorldSurfacePresentation.luau',
+    'src/subcapture/CreatureEncounterService.luau',
+    'src/subcapture/CreatureRules.luau',
+    'src/subcapture/SubCaptureService.luau',
+    'src/submarine/SubmarineBootstrap.server.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'src/submarine/SubmarineMapNavigation.luau',
+    'src/submarine/SubmarineWorldAdapter.luau',
+    'tests/test_overhaul_v12_ui.luau',
+    'tests/test_v12_audio_regions.luau',
+    'tests/test_v12_audio_selection.py',
+    'tests/test_v12_capture_flight_endtoend.luau',
+    'tests/test_v12_collection_ui.luau',
+    'tests/test_v12_creature_ecology.luau',
+    'tests/test_v12_creature_hold_motion.luau',
+    'tests/test_v12_event_visual_rules.luau',
+    'tests/test_v12_lure_authority_integration.luau',
+    'tests/test_v12_map_navigation_input.luau',
+    'tests/test_v12_radial_ecology.luau',
+    'tests/test_v12_radial_geometry_contract.luau',
+    'tests/test_v12_radial_vehicle_navigation.luau',
+    'tests/test_v12_retention_quest_proofs.luau',
+    'tests/test_v12_ui_map_rules.luau',
+    'tests/test_v12_ui_map_view.luau',
+    'tests/test_v12_ui_minimap_rules.luau',
+    'tests/test_v12_ui_minimap_view.luau',
+    'tests/test_v12_ui_selection.py',
+    'tests/test_v12_world_config.luau',
+    'tests/test_v12_world_instance_budget.luau',
+    'tests/test_v12_world_physical_routes.luau',
+    'tests/test_v12_world_presentation_runtime.luau',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    # FINAL_RADIAL_PATHS
+}
+EXPECTED_NEW_RADIAL_SOURCE = set()
+radial = json.loads(read_path('docs/overhaul/RADIAL_SUCCESSOR_MANIFEST.json'))
+def exact_radial(doc, override=None):
+    assert set(doc)=={'BaseHudWave2Commit','HistoricalHudWave2ManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
+    assert doc['BaseHudWave2Commit']==RADIAL_BASE and doc['HistoricalHudWave2ManifestSHA256']==HISTORICAL_HUD2_SHA
+    assert doc['BaseAssetTree']==RADIAL_BASE_ASSETS and doc['BaseSourceTree']==RADIAL_BASE_SOURCE and doc['Scope']
+    changes={r['Path']:r for r in doc['Files']}
+    assert set(changes)==EXPECTED_RADIAL_PATHS and len(changes)==len(doc['Files'])
+    assert {p for p,r in changes.items() if p.startswith('src/') and r['BaseSHA256'] is None}==EXPECTED_NEW_RADIAL_SOURCE
+    for path,r in changes.items():
+        assert not path.startswith('assets/') and set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
+        assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None) and r['BaseSHA256']!=r['SHA256']
+        data=override[path] if override and path in override else read_path(path)
+        assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+    return changes
+radial_changes=exact_radial(radial)
+def radial_current(path, old):
+    if path not in radial_changes:return old
+    row=radial_changes[path]
+    assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+    return row
+
+def radial_base_bytes(path):
+    if path in radial_changes:
+        row=radial_changes[path];assert row['BaseSHA256'] is not None,path
+        return row['BaseSHA256'],row['BaseBytes']
+    data=read_path(path);return digest(data),len(data)
+
+def radial_predecessor_tree(paths):
+    h=hashlib.sha256();count=total=0
+    for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
+        path=p.relative_to(ROOT).as_posix()
+        if path in EXPECTED_NEW_RADIAL_SOURCE:continue
+        sha,n=radial_base_bytes(path)
+        h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
+    return count,total,h.hexdigest()
+assert radial_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(RADIAL_BASE_SOURCE['Files'],RADIAL_BASE_SOURCE['Bytes'],RADIAL_BASE_SOURCE['SHA256'])
+hud2 = load_exact('HUD_WAVE2_SUCCESSOR_MANIFEST.json', HISTORICAL_HUD2_SHA)
 def exact_hud2(doc, override=None):
     assert set(doc)=={'BaseHudWave1Commit','HistoricalHudWave1ManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
     assert doc['BaseHudWave1Commit']==HUD2_BASE and doc['HistoricalHudWave1ManifestSHA256']==HISTORICAL_HUD1_SHA
@@ -557,26 +656,27 @@ def exact_hud2(doc, override=None):
         assert not path.startswith('assets/') and set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
         assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None) and r['BaseSHA256']!=r['SHA256']
         data=override[path] if override and path in override else read_path(path)
-        assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+        expected=radial_current(path,r);assert digest(data)==expected['SHA256'] and len(data)==expected['Bytes'],path
     return changes
 hud2_changes=exact_hud2(hud2)
 def hud2_current(path, old):
-    if path not in hud2_changes:return old
-    row=hud2_changes[path]
-    assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
-    return row
+    if path in hud2_changes:
+        row=hud2_changes[path]
+        assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+        old=row
+    return radial_current(path,old)
 
 def hud2_base_bytes(path):
     if path in hud2_changes:
         row=hud2_changes[path];assert row['BaseSHA256'] is not None,path
         return row['BaseSHA256'],row['BaseBytes']
-    data=read_path(path);return digest(data),len(data)
+    return radial_base_bytes(path)
 
 def hud2_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_HUD2_SOURCE:continue
+        if path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE:continue
         sha,n=hud2_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -613,7 +713,7 @@ def hud1_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE:continue
+        if path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE:continue
         sha,n=hud1_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -650,7 +750,7 @@ def perf_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE:continue
+        if path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE:continue
         sha,n=perf_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -693,7 +793,7 @@ def audit_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE:continue
         sha,n=audit_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -723,7 +823,7 @@ def ecology_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE:continue
         if path in ecology_changes:
             row=ecology_changes[path]
             if row['BaseSHA256'] is None:
@@ -761,7 +861,7 @@ def combat_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE:continue
         if path in combat_changes:
             row=combat_changes[path]
             if row['BaseSHA256'] is None:
@@ -814,7 +914,7 @@ def reconstructed_source_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE:continue
         if path in ret_changes:
             row=ret_changes[path]
             if row['BaseSHA256'] is None:
@@ -945,6 +1045,10 @@ wrong=copy.deepcopy(refinement);wrong['Files'].append({'Path':'src/submarine/Sub
 must_fail(lambda:exact_refinement(wrong))
 wrong=copy.deepcopy(refinement);wrong['AddedCollectionArt'].append({'Path':next(p.relative_to(ROOT).as_posix() for p in original_assets if p.suffix=='.wav')})
 must_fail(lambda:exact_refinement(wrong))
+radial_path=next(p for p in radial_changes if p.startswith('src/'))
+must_fail(lambda:exact_radial(radial,{radial_path:read_path(radial_path)+b'\n'}))
+wrong=copy.deepcopy(radial);wrong['Files'].append({'Path':pass_path})
+must_fail(lambda:exact_radial(wrong))
 hud2_path=next(p for p in hud2_changes if p.startswith('src/'))
 must_fail(lambda:exact_hud2(hud2,{hud2_path:read_path(hud2_path)+b'\n'}))
 wrong=copy.deepcopy(hud2);wrong['Files'].append({'Path':pass_path})
@@ -1018,3 +1122,5 @@ print(f'PASS exact performance successor: {len(perf_changes)} reviewed changes; 
 print(f'PASS exact HUD wave 1 successor: {len(hud1_changes)} reviewed changes; all 442 assets and 107 exact predecessor source files preserved')
 
 print(f'PASS exact HUD wave 2 successor: {len(hud2_changes)} reviewed changes; all 442 assets and 113 exact predecessor source files preserved')
+
+print(f'PASS exact radial successor: {len(radial_changes)} reviewed changes; all 442 assets and 117 exact predecessor source files preserved')

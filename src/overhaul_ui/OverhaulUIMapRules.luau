@@ -68,33 +68,150 @@ end
 -- Same authored shoreline construction as WorldOpticsRules.ShorePoint.
 -- Use explicit 64-point geometry, not a guessed coastline texture/map.
 function M.Shore(config,count,ringFactor)
- local island=config.Island;local cx,ground,cz=pos(island and island.Center)
- local rx,_,rz=pos(island and island.HalfExtents)
- if not cx or not rx or rx<=0 or rz<=0 then return {} end
- count=count or 64;if not finite(count)or count<8 or count>64 then count=64 end
- count=math.floor(count)
- local output={}
- local function signed(x)return (x<0 and -1 or 1)*math.abs(x)^.48 end
+ if type(config.ShorePolygon)~="function"then return {}end
+ local exact=config.ShorePolygon();if type(exact)~="table"or #exact<8 then return {}end
+ count=math.clamp(math.floor(tonumber(count)or #exact),8,#exact)
+ local cx,_,cz=pos(config.Island and config.Island.Center);if not cx then return {}end
+ local out={}
  for i=0,count-1 do
-  local a=math.floor(i*64/count)*math.pi*2/64;local c,s=math.cos(a),math.sin(a)
-  local jitter=1+.012*math.sin(a*7)+.008*math.cos(a*11)
-  local dz=.03*math.sin(a*9)
-  local f=finite(ringFactor)and ringFactor or .92+.07*math.clamp((-ground+4.5-dz)/2.9,0,1)
-  output[#output+1]=vector(cx+rx*signed(c)*f*jitter,0,cz-rz*signed(s)*f*jitter)
+  local p=exact[math.floor(i*#exact/count)+1]
+  if finite(ringFactor)then local x,_,z=pos(p);out[#out+1]=vector(cx+(x-cx)*ringFactor,0,cz+(z-cz)*ringFactor)
+  else out[#out+1]=p end
  end
- return output
+ return out
 end
 function M.IsLand(config,position)
- local x,_,z=pos(position);if not x then return false end
- local c=config.Island and config.Island.Center
- -- Actual island collision proxy: 250×202, plus authored irregular shore.
- if c and math.abs(x-c.X)<=125 and math.abs(z-c.Z)<=101 then return true end
- local poly=M.Shore(config,64);local inside=false
- for i=1,#poly do
-  local a=poly[i];local b=poly[i%#poly+1]
-  if (a.Z>z)~=(b.Z>z) and x<(b.X-a.X)*(z-a.Z)/(b.Z-a.Z)+a.X then inside=not inside end
+ return type(config.IsLand)=="function"and config.IsLand(position)==true
+end
+-- Both chart and minimap consume the exact shared conservative footprint
+-- strips. Region AABBs supply only extents, never filled pixels.
+function M.WaterBands(config,compact)
+ local bounds=M.Bounds(config);if not bounds or type(config.FootprintIntervals)~="function"then return {}end
+ local n=if compact then 20 else 64;local cuts={}
+ for i=0,n do cuts[#cuts+1]=bounds.MinZ+bounds.H*i/n end
+ local function cut(z)if finite(z)and z>bounds.MinZ and z<bounds.MaxZ then cuts[#cuts+1]=z end end
+ local radial=config.Radial
+ if radial then
+  local c=radial.Center;local _,_,cz=pos(c);cut(cz or 0);cut(radial.SouthMinZ)
+  for _,band in ipairs(radial.Bands or {})do cut((cz or 0)+band.InnerRadius);cut((cz or 0)+band.OuterRadius)end
+  local apron=radial.NorthApron;if apron then cut(apron.MinZ);cut(apron.MaxZ)end
  end
- return inside
+ for _,r in pairs(config.Regions or {})do cut(r.MinZ);cut(r.MaxZ)end
+ for _,zone in ipairs(config.Zones or {})do cut(zone.MinZ);cut(zone.MaxZ)end
+ table.sort(cuts);local rows={}
+ for i=1,#cuts-1 do local z0,z1=cuts[i],cuts[i+1]
+  if z1-z0>1e-4 then
+   local water,habitats={},{}
+   local function add(span,list,zone)
+    list[#list+1]={MinX=span.MinX,MaxX=span.MaxX,RegionId=span.RegionId,ZoneId=zone}
+   end
+   for _,span in ipairs(config.FootprintIntervals(z0,z1))do
+    if finite(span.MinX)and finite(span.MaxX)and span.MaxX>span.MinX then
+     local prior=water[#water]
+     if prior and prior.RegionId==span.RegionId and math.abs(prior.MaxX-span.MinX)<1e-5 then prior.MaxX=span.MaxX
+     else add(span,water,nil)end
+     if span.ZoneId then add(span,habitats,span.ZoneId)end
+    end
+   end
+   -- One actual continuous water base per interval plus habitat overlays
+   -- reduces native node count without painting either outside the source.
+   for layer,list in ipairs({water,habitats})do
+    for _,span in ipairs(list)do
+     rows[#rows+1]={X=(span.MinX-bounds.MinX)/bounds.W,Y=(z0-bounds.MinZ)/bounds.H,W=(span.MaxX-span.MinX)/bounds.W,H=(z1-z0)/bounds.H,RegionId=span.RegionId,ZoneId=span.ZoneId,Kind=span.ZoneId or (if span.RegionId==config.Regions.Saltwater.Id then "Saltwater"else "Freshwater"),Layer=layer}
+    end
+   end
+  end
+ end
+ return rows
+end
+-- Source-native full-chart paint. The physical region is exactly a
+-- half-disc and three contiguous annuli, so four genuine clipped round
+-- backgrounds are a more faithful visual than coarse rectangular strips.
+-- All descriptors are derived from the shared canonical shape; any new
+-- geometry that does not satisfy this contract falls back to exact strips.
+function M.RadialPaint(config)
+ local r=config.Radial;local bounds=M.Bounds(config)
+ local fresh=config.Regions and config.Regions.Freshwater;local salt=config.Regions and config.Regions.Saltwater
+ if not(r and bounds and fresh and salt and fresh.Shape=="SouthDiscAndApron"and salt.Shape=="Box"and type(r.Bands)=="table"and #r.Bands==3)then return nil end
+ local cx,_,cz=pos(r.Center)
+ if not cx or r.SouthMinZ~=cz or not(finite(r.InnerRadius)and finite(r.OuterRadius)and r.InnerRadius>0 and r.OuterRadius>r.InnerRadius)then return nil end
+ local apron=r.NorthApron;local reef=config.GetZone(salt.Id)
+ if not(apron and reef and reef.Shape=="Box"and apron.MaxZ==cz and apron.MinZ==salt.MaxZ
+  and fresh.MinX==cx-r.OuterRadius and fresh.MaxX==cx+r.OuterRadius and fresh.MaxZ==cz+r.OuterRadius
+  and r.Bands[1].InnerRadius==r.InnerRadius and r.Bands[#r.Bands].OuterRadius==r.OuterRadius)then return nil end
+ local prior=r.InnerRadius
+ for _,band in ipairs(r.Bands)do
+  if band.Shape~="SouthRing"or band.InnerRadius~=prior or not finite(band.OuterRadius)or band.OuterRadius<=prior then return nil end
+  prior=band.OuterRadius
+ end
+ local function rect(source,region,zone,kind)
+  if not(finite(source.MinX)and finite(source.MaxX)and finite(source.MinZ)and finite(source.MaxZ)and source.MaxX>source.MinX and source.MaxZ>source.MinZ)then return nil end
+  return {MinX=source.MinX,MaxX=source.MaxX,MinZ=source.MinZ,MaxZ=source.MaxZ,RegionId=region,ZoneId=zone,Kind=kind,
+   X=(source.MinX-bounds.MinX)/bounds.W,Y=(source.MinZ-bounds.MinZ)/bounds.H,W=(source.MaxX-source.MinX)/bounds.W,H=(source.MaxZ-source.MinZ)/bounds.H}
+ end
+ local out={CenterX=cx,CenterZ=cz,OuterRadius=r.OuterRadius,FreshId=fresh.Id,SaltId=salt.Id,Rects={},Discs={},Clip={X=(cx-r.OuterRadius-bounds.MinX)/bounds.W,Y=(cz-bounds.MinZ)/bounds.H,W=2*r.OuterRadius/bounds.W,H=r.OuterRadius/bounds.H,WorldW=2*r.OuterRadius,WorldH=r.OuterRadius}}
+ local a,b,c=rect(apron,fresh.Id,nil,"Freshwater"),rect(salt,salt.Id,nil,"Saltwater"),rect(reef,salt.Id,reef.Id,reef.Id)
+ if not(a and b and c)then return nil end;out.Rects={a,b,c}
+ for i=#r.Bands,1,-1 do local band=r.Bands[i];out.Discs[#out.Discs+1]={Radius=band.OuterRadius,RegionId=fresh.Id,ZoneId=band.Id,Kind=band.Id}end
+ out.Discs[#out.Discs+1]={Radius=r.InnerRadius,RegionId=fresh.Id,Kind="Freshwater"}
+ return out
+end
+-- The exact paint predicate is independently compared to canonical water
+-- classification in dense boundary/geometry tests. The land mask always
+-- has precedence over the mathematical water backgrounds.
+function M.PaintKindAt(config,paint,position)
+ local x,_,z=pos(position);if not paint or not x or config.IsLand(position)then return nil end
+ if z>=paint.CenterZ then
+  local d=math.sqrt((x-paint.CenterX)^2+(z-paint.CenterZ)^2)
+  if d>paint.OuterRadius then
+   -- Canonical geometry permits a subpixel numeric tolerance for native
+   -- Vector3 edge samples. It has no extra habitat tint or painted extent.
+   if d-paint.OuterRadius<.001 then local actual=config.RegionFootprintAt(position);if actual and actual.Id==paint.FreshId then return paint.FreshId,nil end end
+   return nil
+  end
+  local chosen=paint.Discs[1]
+  for i=2,#paint.Discs do local row=paint.Discs[i];if d<row.Radius then chosen=row end end
+  return chosen.RegionId,chosen.ZoneId
+ end
+ local region,zone=nil,nil
+ for _,row in ipairs(paint.Rects)do
+  if x>=row.MinX and x<=row.MaxX and z>=row.MinZ and z<=row.MaxZ and not(row.RegionId==paint.SaltId and z==row.MaxZ and row.ZoneId==nil)then
+   region,zone=row.RegionId,row.ZoneId
+  end
+ end
+ return region,zone
+end
+-- Geometry decoration uses actual radial boundaries and gate/cove. No
+-- artificial full-map wall or four fictitious rectangular habitat boxes.
+function M.BoundaryLines(config,compact)
+ local out={};local radial=config.Radial;if not radial then return out end
+ local cx,_,cz=pos(radial.Center);if not cx then return out end
+ local function line(ax,az,bx,bz,kind)
+  if finite(ax)and finite(az)and finite(bx)and finite(bz)and math.abs(ax-bx)+math.abs(az-bz)>.001 then
+   out[#out+1]={A=vector(ax,0,az),B=vector(bx,0,bz),Kind=kind}
+  end
+ end
+ local arcs={};for _,band in ipairs(radial.Bands or {})do arcs[band.InnerRadius]="HabitatBoundary";arcs[band.OuterRadius]="HabitatBoundary"end
+ arcs[radial.OuterRadius]="WaterEdge";local radii={};for r in pairs(arcs)do radii[#radii+1]=r end;table.sort(radii)
+ local n=if compact then 16 else 24
+ for _,r in ipairs(radii)do
+  for i=0,n-1 do local a,b=math.pi*i/n,math.pi*(i+1)/n;line(cx+r*math.cos(a),cz+r*math.sin(a),cx+r*math.cos(b),cz+r*math.sin(b),arcs[r])end
+ end
+ local apron=radial.NorthApron
+ if apron then
+  line(cx-radial.OuterRadius,cz,apron.MinX,cz,"WaterEdge");line(apron.MaxX,cz,cx+radial.OuterRadius,cz,"WaterEdge")
+  line(apron.MinX,apron.MinZ,apron.MinX,apron.MaxZ,"WaterEdge");line(apron.MaxX,apron.MinZ,apron.MaxX,apron.MaxZ,"WaterEdge")
+ end
+ local salt=config.Regions and config.Regions.Saltwater
+ if salt then
+  line(salt.MinX,salt.MinZ,salt.MaxX,salt.MinZ,"WaterEdge");line(salt.MinX,salt.MinZ,salt.MinX,salt.MaxZ,"WaterEdge");line(salt.MaxX,salt.MinZ,salt.MaxX,salt.MaxZ,"WaterEdge")
+ end
+ local g=config.Gate
+ if g then
+  for _,span in ipairs(g.WallSpans or {})do line(span.MinX,g.BoundaryZ,span.MaxX,g.BoundaryZ,"Wall")end
+  line(g.MinX,g.BoundaryZ,g.MaxX,g.BoundaryZ,"Gate")
+ end
+ return out
 end
 -- Slice the real shoreline polygon into bounded bands, suitable for a
 -- code-native Roblox GUI (no uploaded map image or guessed map island).
@@ -145,7 +262,7 @@ function M.HabitatAtlas(config,compact)
    local sites={}
    for _,site in ipairs(config.HabitatSites or {}) do
     local kind=habitatKind(site.Template);local x,_,z=pos(site.Position)
-    if kind and x and site.ZoneId==zone.Id and x>=loX and x<=hiX and z>=loZ and z<=hiZ then
+    if kind and x and site.ZoneId==zone.Id and config.ZoneFootprintAt(x,z)==zone then
      local radius=math.clamp(tonumber(site.AvoidRadius) or 5,3,24)
      sites[#sites+1]={Position=site.Position,Id=site.Id,Kind=kind,X=x,Z=z,Radius=radius,Yaw=finite(site.Yaw)and site.Yaw or 0}
     end
@@ -154,6 +271,7 @@ function M.HabitatAtlas(config,compact)
    -- bathymetry: broad low frequency shapes merge nearby authored sites.
    -- Anisotropy is based on the real instanced prop orientation.
    local function density(x,z)
+    if config.ZoneFootprintAt(x,z)~=zone or config.IsLand(x,z)then return 0 end
     local strongest,extra=0,0
     for _,site in ipairs(sites)do
      local a=math.rad(site.Yaw);local dx,dz=x-site.X,z-site.Z
@@ -233,7 +351,9 @@ function M.HabitatAtlas(config,compact)
       for i=2,#c do
        local nextPoint=c[i]
        local keep=i==#c or M.Distance(a,nextPoint)>=19
-       if keep and M.Distance(a,nextPoint)>.05 then lines[#lines+1]={A=a,B=nextPoint};a=nextPoint end
+       if keep and M.Distance(a,nextPoint)>.05 then
+        local length=M.Distance(a,nextPoint);local midpoint=vector((a.X+nextPoint.X)*.5,0,(a.Z+nextPoint.Z)*.5);if config.ZoneContainsDisk(zone.Id,midpoint,length*.5)then lines[#lines+1]={A=a,B=nextPoint}end;a=nextPoint
+       end
       end
      end
      -- The four current zones remain under a fixed 56 segments
@@ -271,7 +391,8 @@ function M.RegionAccess(config,state,region)
  if type(state)~="table" or type(region)~="table"then return nil end
  local frame=state.Frame or state.FrameId
  if not frame then return nil end
- local ok,reason=config.CanOccupy(frame,vector((region.MinX+region.MaxX)*.5,-10,(region.MinZ+region.MaxZ)*.5))
+ if not pos(region.ReferencePosition)then return nil end
+ local ok,reason=config.CanOccupy(frame,region.ReferencePosition)
  if ok then return true end
  if reason=="FreshwaterCertificationRequired" or reason=="SaltwaterCertificationRequired"then return false,reason end
  return nil
@@ -280,12 +401,12 @@ function M.Geography(config,compact)
  local bounds=M.Bounds(config);if not bounds then return nil end
  local regions,zones,landmarks,plots={},{},{},{}
  for _,r in pairs(config.Regions)do
-  regions[#regions+1]={Id=r.Id,WaterType=r.WaterType,MinX=r.MinX,MaxX=r.MaxX,MinZ=r.MinZ,MaxZ=r.MaxZ,X=(r.MinX-bounds.MinX)/bounds.W,Y=(r.MinZ-bounds.MinZ)/bounds.H,W=(r.MaxX-r.MinX)/bounds.W,H=(r.MaxZ-r.MinZ)/bounds.H}
+  regions[#regions+1]={Id=r.Id,WaterType=r.WaterType,ReferencePosition=r.ReferencePosition,MinX=r.MinX,MaxX=r.MaxX,MinZ=r.MinZ,MaxZ=r.MaxZ,X=(r.MinX-bounds.MinX)/bounds.W,Y=(r.MinZ-bounds.MinZ)/bounds.H,W=(r.MaxX-r.MinX)/bounds.W,H=(r.MaxZ-r.MinZ)/bounds.H}
  end
  table.sort(regions,function(a,b)return a.Id<b.Id end)
  for _,z in ipairs(config.Zones or{})do
   local x,_,zz=pos(z.Center);local hx,_,hz=pos(z.HalfExtents)
-  if x and hx then zones[#zones+1]={Id=z.Id,Name=z.Name,WaterType=z.WaterType,Center=z.Center,FloorY=z.FloorY,DeepPressureBelowY=z.DeepPressureBelowY,X=(x-hx-bounds.MinX)/bounds.W,Y=(zz-hz-bounds.MinZ)/bounds.H,W=hx*2/bounds.W,H=hz*2/bounds.H}end
+  if x and hx then zones[#zones+1]={Id=z.Id,Name=z.Name,WaterType=z.WaterType,Center=z.Center,ReferencePosition=z.ReferencePosition,FloorY=z.FloorY,DeepPressureBelowY=z.DeepPressureBelowY,X=(x-hx-bounds.MinX)/bounds.W,Y=(zz-hz-bounds.MinZ)/bounds.H,W=hx*2/bounds.W,H=hz*2/bounds.H}end
  end
  local home=config.Island and config.Island.Center;local dock=config.BoardingPoint
  if home then landmarks[#landmarks+1]={Id="Home",Name="Stormglass Island",Kind="Home",Position=home}end
@@ -323,7 +444,7 @@ function M.Geography(config,compact)
    buildings[#buildings+1]={Id=slot.Id,Position=vector(x,0,z),Size=room.Size,Yaw=slot.Yaw}
   end
  end
- return {Atlas=M.HabitatAtlas(config,compact),Buildings=buildings,Services=services,Bounds=bounds,Regions=regions,Zones=zones,Landmarks=landmarks,Land=M.LandBands(config,compact and 10 or 24),LandCore=M.LandBands(config,compact and 8 or 24,.94),Shore=M.Shore(config,compact and 16 or 64),Plots=plots,Gate=config.Gate,Infrastructure=infrastructure}
+ return {RadialPaint=M.RadialPaint(config),WaterBands=M.WaterBands(config,compact),BoundaryLines=M.BoundaryLines(config,compact),Atlas=M.HabitatAtlas(config,compact),Buildings=buildings,Services=services,Bounds=bounds,Regions=regions,Zones=zones,Landmarks=landmarks,Land=M.LandBands(config,compact and 10 or 24),LandCore=M.LandBands(config,compact and 8 or 24,.94),Shore=M.Shore(config,compact and 16 or 64),Plots=plots,Gate=config.Gate,Infrastructure=infrastructure}
 end
 function M.Surveys(config,sites)
  local expected={SaltwaterSurvey={Name="Saltglass survey",Position=config.SaltSurveyPoint},DeepGrottoSurvey={Name="Deep Grotto survey",Position=config.DeepSurveyPoint}}
@@ -348,7 +469,7 @@ function M.Event(config,state)
  if not(x and finite(e.Radius)and e.Radius>=10 and e.Radius<=120 and finite(now)and finite(e.StartsAt)and finite(e.EndsAt))then return nil end
  local valid=e.Phase=="Warning"and finite(e.WarningAt)and now>=e.WarningAt-.5 and now<e.StartsAt+1.5 or e.Phase=="Active"and now>=e.StartsAt-.25 and now<e.EndsAt
  if not valid then return nil end
- local r=config.RegionAt(vector(x,y,z));if not r or r.Id~=e.RegionId then return nil end
+ local r=config.RegionAt(vector(x,y,z));if not r or r.Id~=e.RegionId or not config.RegionContainsDisk(r.Id,vector(x,y,z),e.Radius)then return nil end
  return {Id=e.EventId,Kind=e.Kind,Phase=e.Phase,Center=vector(x,y,z),Radius=e.Radius,EndsAt=e.EndsAt}
 end
 local function frameFor(state)
@@ -356,73 +477,71 @@ local function frameFor(state)
  if type(state.Frame)=="table"then return state.Frame end
  return type(state.FrameId)=="string"and state.FrameId or nil
 end
-local function halfClear(frame)
- if type(frame)=="table"then local _,y=pos(frame.BodySize);if y then return math.clamp(y*.5+.8,2.2,8)end end
- return 3.2
+local function hullHalf(config,frame)
+ return type(config.LevelHullExtent)=="function"and config.LevelHullExtent(frame,.35)or nil
 end
-local function depthFloor(config,frame,x,z,region)
- local clearance=halfClear(frame)
- local floor=region.MinY+clearance
- for _,zone in ipairs(config.Zones or{})do
-  if zone.WaterType==region.WaterType and math.abs(x-zone.Center.X)<=zone.HalfExtents.X and math.abs(z-zone.Center.Z)<=zone.HalfExtents.Z then
-   floor=math.max(floor,zone.FloorY+clearance)
-   local deep=type(frame)=="table"and frame.DeepPressure==true or type(frame)=="string"and frame:match("^KRAKEN")~=nil
-   if zone.DeepPressureBelowY and not deep then floor=math.max(floor,zone.DeepPressureBelowY+clearance)end
-  end
+function M.HullHalf(config,frame)return hullHalf(config,frame)end
+local function depthRange(config,frame,x,z,region,half)
+ local floor=config.FloorAt(x,z);if not finite(floor)then return nil end
+ local minY=math.max(region.MinY,floor)+half.Y+(config.Radial.FloorCollisionMargin or 0)
+ local maxY=-half.Y
+ local zone=config.ZoneFootprintAt(x,z)
+ if zone and zone.DeepPressureBelowY and frame.DeepPressure~=true then minY=math.max(minY,zone.DeepPressureBelowY+half.Y)end
+ if finite(frame.Depth)then minY=math.max(minY,-frame.Depth)end
+ local g=config.Gate
+ if g and math.abs(z-g.BoundaryZ)<g.HalfLength+half.Z then
+  if x-half.X<g.MinX or x+half.X>g.MaxX then return nil,"UseWaterGate"end
+  minY=math.max(minY,g.MinY+half.Y);maxY=math.min(maxY,g.MaxY-half.Y)
  end
- if type(frame)=="table"and finite(frame.Depth)then floor=math.max(floor,-frame.Depth+clearance)end
- return floor
+ if minY>maxY then return nil,"SeabedClearance"end
+ return minY,maxY
 end
 function M.ValidateWaypoint(config,state,position)
- local x,y,z=pos(position);local frame=frameFor(state)
- if not x or not frame or type(state.WorldSessionId)~="string"or state.WorldSessionId==""then return false,"NavigationUnavailable" end
+ local x,y,z=pos(position);local frame=frameFor(state);local half=hullHalf(config,frame)
+ if not x or not half or type(state.WorldSessionId)~="string"or state.WorldSessionId==""then return false,"NavigationUnavailable"end
  if state.Phase~="Docked" and state.Phase~="Flight" and state.Phase~="Capture"then return false,"NavigationUnavailable"end
  if M.IsLand(config,position)then return false,"Land"end
- local region=config.RegionAt(position)
- if not region or y>=0 then return false,"OutsideWater"end
- if y> -halfClear(frame)+.01 then return false,"SurfaceClearance"end
- if y<depthFloor(config,frame,x,z,region)-.01 then return false,"SeabedClearance"end
- local g=config.Gate
- if g and type(frame)=="table"then
-  local hx,hy,hz=pos(frame.BodySize)
-  if hx and math.abs(z-g.BoundaryZ)<g.HalfLength+hz*.5 then
-   local margin=.35
-   if x-hx*.5<g.MinX+margin or x+hx*.5>g.MaxX-margin or y-hy*.5<g.MinY+margin or y+hy*.5>g.MaxY-margin then return false,"UseWaterGate"end
-  end
- end
- local ok,reason=config.CanOccupy(frame,position)
- return ok==true,reason
+ local region=config.RegionFootprintAt(x,z);if not region then return false,"OutsideWater"end
+ local minY,maxY=depthRange(config,frame,x,z,region,half)
+ if not minY then return false,maxY end
+ if y>maxY+.001 then return false,"SurfaceClearance"end
+ if y<minY-.001 then return false,"SeabedClearance"end
+ return config.CanOccupy(frame,position,half)
 end
 function M.WaypointAt(config,state,u,v)
  local bounds=M.Bounds(config);local surface=M.Unproject(bounds,u,v,0)
  if not surface then return nil,"OutsideMap"end
- local frame=frameFor(state);if not frame then return nil,"NavigationUnavailable"end
+ local frame=frameFor(state);local half=hullHalf(config,frame);if not half then return nil,"NavigationUnavailable"end
  local x,_,z=pos(surface)
  if M.IsLand(config,surface)then return nil,"Land"end
- local region=config.RegionAt(surface);if not region then return nil,"OutsideWater"end
- local _,y=pos(state.Phase=="Docked"and state.DockPosition or state.Position)
- if not y then return nil,"NavigationUnavailable"end
- local minY,maxY=depthFloor(config,frame,x,z,region),-halfClear(frame)
- local g=config.Gate
- if g and type(frame)=="table"then
-  local hx,hy,hz=pos(frame.BodySize)
-  if hx and math.abs(z-g.BoundaryZ)<g.HalfLength+hz*.5 then
-   if x-hx*.5<g.MinX+.35 or x+hx*.5>g.MaxX-.35 then return nil,"UseWaterGate"end
-   minY=math.max(minY,g.MinY+hy*.5+.35);maxY=math.min(maxY,g.MaxY-hy*.5-.35)
+ local region=config.RegionFootprintAt(x,z);if not region then return nil,"OutsideWater"end
+ local _,y=pos(state.Phase=="Docked"and state.DockPosition or state.Position);if not y then return nil,"NavigationUnavailable"end
+ local minY,maxY=depthRange(config,frame,x,z,region,half)
+ if not minY then return nil,maxY end
+ -- Preserve the chosen X/Z. If a sloped floor crosses part of the
+ -- actual hull footprint, seek a shallower valid center only; never
+ -- move a point across a land/region/gate/certification boundary.
+ local first=math.clamp(y,minY,maxY)
+ local target=vector(x,first,z)
+ local ok,reason=M.ValidateWaypoint(config,state,target)
+ if ok then return target end
+ if first<maxY-.01 then
+  local high=vector(x,maxY,z);local topOk=M.ValidateWaypoint(config,state,high)
+  if topOk then
+   local a,b=first,maxY
+   for _=1,12 do local mid=(a+b)*.5;if M.ValidateWaypoint(config,state,vector(x,mid,z))then b=mid else a=mid end end
+   return vector(x,b,z)
   end
  end
- if minY>maxY then return nil,"SeabedClearance"end
- local depth=math.clamp(y,minY,maxY)
- local target=vector(x,depth,z)
- local ok,reason=M.ValidateWaypoint(config,state,target)
- if not ok then return nil,reason end
- return target
+ return nil,reason
 end
-function M.RouteNodes(config,from,target)
- local ax,_,az=pos(from);local bx,_,bz=pos(target)
- if not ax or not bx then return {}end
- local a=config.RegionAt(vector(ax,0,az));local b=config.RegionAt(vector(bx,0,bz))
- if a and b and a.Id~=b.Id and config.Gate and pos(config.Gate.Center)then return {from,config.Gate.Center,target}end
- return {from,target}
+-- Only the actual local route owner's accepted path can advertise a line.
+-- A lone pin is not a claim that its straight line is navigable.
+M.MaxRouteLegs=12
+function M.AcceptedRouteNodes(state)
+ local w=state and state.Waypoint
+ if type(w)~="table"or type(w.Path)~="table"or #w.Path<1 or #w.Path>M.MaxRouteLegs or not pos(state.Position)or w.Pending==true or w.Suspended==true or w.Unavailable==true or state.Phase=="Docked"then return {}end
+ local out={state.Position};for _,p in ipairs(w.Path)do if not pos(p)then return {}end;out[#out+1]=p end
+ return out
 end
 return M

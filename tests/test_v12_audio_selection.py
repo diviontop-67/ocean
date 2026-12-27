@@ -42,7 +42,20 @@ HUD1=ROOT/'docs/overhaul/HUD_WAVE1_SUCCESSOR_MANIFEST.json'
 assert hashlib.sha256(HUD1.read_bytes()).hexdigest()=='d440ba34689e291e1b4c65fe658112515c6e54b6cf217b55ffdeca3aadc765ca'
 hud1_successor=json.loads(HUD1.read_text())
 HUD2=ROOT/'docs/overhaul/HUD_WAVE2_SUCCESSOR_MANIFEST.json'
+assert hashlib.sha256(HUD2.read_bytes()).hexdigest()=='891b2949e58fad037ac698f1496d7315ab76926ef9b085cbd3d5158265f00dc4'
 hud2_successor=json.loads(HUD2.read_text())
+RADIAL=ROOT/'docs/overhaul/RADIAL_SUCCESSOR_MANIFEST.json'
+radial_successor=json.loads(RADIAL.read_text())
+EXPECTED_RADIAL_AUDIO_DELTAS = {
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_world/WorldAmbience.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'tests/test_v12_audio_regions.luau',
+    'tests/test_v12_audio_selection.py',
+    'tests/test_v12_world_presentation_runtime.luau',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    # FINAL_RADIAL_AUDIO_PATHS
+}
 EXPECTED_HUD2_AUDIO_DELTAS = {
     'src/overhaul_ui/OverhaulUIController.luau',
     'src/overhaul_ui/OverhaulUIViews.luau',
@@ -134,7 +147,7 @@ EXPECTED_VISUAL_GENERATORS={
  ]
 }
 def digest(data):return hashlib.sha256(data).hexdigest()
-def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor):
+def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor,radial=radial_successor):
     assert current['BaseAudioCommit']=='7c36ae9e06ae345fadc749ebdefb26f68e17dc7d'
     assert current['OriginalSelectionManifestSHA256']==digest(P.read_bytes())
     selected={row['Path']:row for row in historical['SelectedPaths']}
@@ -197,6 +210,12 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
     hud2_audio={p:r for p,r in hud2rows.items() if p in selected}
     assert set(hud2_audio)==EXPECTED_HUD2_AUDIO_DELTAS
     assert all(not p.startswith('assets/') for p in hud2rows)
+    assert radial['BaseHudWave2Commit']=='4f31a5860404a62a68b204b8ae38d98acfab2565'
+    assert radial['HistoricalHudWave2ManifestSHA256']==digest(HUD2.read_bytes())
+    radialrows={r['Path']:r for r in radial['Files']};assert len(radialrows)==len(radial['Files'])
+    radial_audio={p:r for p,r in radialrows.items() if p in selected}
+    assert set(radial_audio)==EXPECTED_RADIAL_AUDIO_DELTAS
+    assert all(not p.startswith('assets/') for p in radialrows)
     def exact_current(path,data,sha,n):
         if path in ret_audio:
             r=ret_audio[path]
@@ -225,6 +244,10 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
             sha,n=row['SHA256'],row['Bytes']
         if path in hud2_audio:
             row=hud2_audio[path]
+            assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
+            sha,n=row['SHA256'],row['Bytes']
+        if path in radial_audio:
+            row=radial_audio[path]
             assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
             sha,n=row['SHA256'],row['Bytes']
         assert digest(data)==sha and len(data)==n,path
@@ -299,6 +322,8 @@ wrong_hud=copy.deepcopy(hud1_successor);wrong_hud['Files'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,hud1=wrong_hud))
 wrong_hud2=copy.deepcopy(hud2_successor);wrong_hud2['Files'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,hud2=wrong_hud2))
+wrong_radial=copy.deepcopy(radial_successor);wrong_radial['Files'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,radial=wrong_radial))
 assert len(m['NativeTemplates'])==79 and len({r['TemplateName']for r in m['NativeTemplates']})==79
 assert all(r['RobloxSoundId']is None and r['NativeStatus']=='NotUploaded'for r in m['NativeTemplates'])
 assert sum(r['Looped']for r in m['NativeTemplates'])==12

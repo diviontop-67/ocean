@@ -54,4 +54,62 @@ function O.ShorePoint(i,groundY)
  local f=.92+.07*math.clamp((-groundY+4.5-dz)/2.9,0,1)
  return v(136*signed(c)*f*jitter,.047,-110*signed(s)*f*jitter)
 end
+-- Exact horizontal point-to-perimeter distance for a convex water tile.
+-- Works for either winding and triangular/wedge faces. No AABB overreach
+-- when a storm is near the missing portion of a triangular segment.
+function O.NearestXZ(vertices,x,z)
+ if not finite(x) or not finite(z) or type(vertices)~="table"or #vertices<3 or #vertices>4 then return nil end
+ local px,pz,d2=nil,nil,math.huge;local inside=false
+ for i,a in ipairs(vertices)do
+  local b=vertices[i%#vertices+1];local ax,az,bx,bz=a.X,a.Z,b.X,b.Z
+  if not finite(ax)or not finite(az)or not finite(bx)or not finite(bz)then return nil end
+  local dx,dz=bx-ax,bz-az;local length=dx*dx+dz*dz
+  if length<1e-8 then return nil end
+  local t=math.clamp(((x-ax)*dx+(z-az)*dz)/length,0,1)
+  local qx,qz=ax+dx*t,az+dz*t;local d=(x-qx)^2+(z-qz)^2
+  if d<d2 then d2,px,pz=d,qx,qz end
+  if (az>z)~=(bz>z) and x<(bx-ax)*(z-az)/(bz-az)+ax then inside=not inside end
+ end
+ if inside or d2<1e-10 then return x,z,0 end
+ return px,pz,d2
+end
+-- Native face mapping expressed as two U/V unit axes in the actual part
+-- CFrame and a face corner origin. All water planes are horizontal. The
+-- exact native texture UV orientation remains a Studio texture-grid check;
+-- this function keeps the same world clock and absolute world-axis origin
+-- across neighboring planes even when their local axes are reversed.
+function O.SurfaceFaceFrame(cf,size,faceName)
+ if not cf or not size then return nil end
+ local ux,uy,uz,vx,vy,vz
+ if faceName=="Top"then ux,uy,uz,vx,vy,vz=1,0,0,0,0,1
+ elseif faceName=="Bottom"then ux,uy,uz,vx,vy,vz=1,0,0,0,0,-1
+ elseif faceName=="Left"then ux,uy,uz,vx,vy,vz=0,0,1,0,-1,0
+ elseif faceName=="Right"then ux,uy,uz,vx,vy,vz=0,0,-1,0,-1,0
+ elseif faceName=="Front"then ux,uy,uz,vx,vy,vz=1,0,0,0,-1,0
+ elseif faceName=="Back"then ux,uy,uz,vx,vy,vz=-1,0,0,0,-1,0
+ else return nil end
+ local u=cf:VectorToWorldSpace(v(ux,uy,uz));local vv=cf:VectorToWorldSpace(v(vx,vy,vz))
+ if math.abs(u.Y)>.015 or math.abs(vv.Y)>.015 then return nil end
+ local us=math.abs(ux)*size.X+math.abs(uy)*size.Y+math.abs(uz)*size.Z
+ local vs=math.abs(vx)*size.X+math.abs(vy)*size.Y+math.abs(vz)*size.Z
+ local origin=cf.Position-u*(us*.5)-vv*(vs*.5)
+ return {U=u,V=vv,Origin=origin}
+end
+function O.SurfaceOffsets(frame,travelX,travelZ,tileU,tileV)
+ if not frame then return travelX%tileU,travelZ%tileV end
+ local u,vv,o=frame.U,frame.V,frame.Origin
+ return ((travelX-o.X)*u.X+(travelZ-o.Z)*u.Z)%tileU,((travelX-o.X)*vv.X+(travelZ-o.Z)*vv.Z)%tileV
+end
+
+-- Above-water island viewers may see accepted atmospheric weather over the
+-- adjoining basin. Never use this presentation helper for swimming, depth,
+-- collisions or environmental damage. Underwater still uses exact region.
+function O.CameraRegion(config,position)
+ local x,y,z=position.X,position.Y,position.Z
+ local region=config.RegionAt(v(x,math.min(y,config.WaterlineY),z))
+ if region or y<config.WaterlineY then return region end
+ if config.IsLand and config.FloorAt and config.IsLand(x,z)and config.FloorAt(x,z)~=nil then return config.Regions.Freshwater end
+ return nil
+end
+
 return O

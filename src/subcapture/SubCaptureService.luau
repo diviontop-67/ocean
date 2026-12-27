@@ -106,9 +106,19 @@ function Service.new(o)
 	assert(type(o)=="table" and type(o.Now)=="function" and type(o.ClearPath)=="function","SubCapture requires authoritative clock/LOS")
 	assert(o.Vehicle and o.Encounter and o.Aquarium,"Missing authoritative dependencies")
 	local self=setmetatable({},Service)
-	self.O=o;if o.Environment and o.Encounter.SetEnvironmentProvider then o.Encounter:SetEnvironmentProvider(o.Environment) end;self.Sessions={};self.Pending={};self.ClosedVoyages={};self.Live=true
+	self.O=table.clone(o)
+	-- All capture, sonar, tether and fictional gear contact shares the
+	-- configured encounter's true continuous same-water geometry BEFORE
+	-- the existing native solid ray. Actor depth/certificate and actual
+	-- reach/volume/ownership checks remain in their original owners.
+	self.O.ClearPath=function(from,to,entity,actor)
+		if o.Encounter.WaterPath and not o.Encounter:WaterPath(from,to)then return false end
+		return o.ClearPath(from,to,entity,actor)
+	end
+	if o.Environment and o.Encounter.SetEnvironmentProvider then o.Encounter:SetEnvironmentProvider(o.Environment)end
+	self.Sessions={};self.Pending={};self.ClosedVoyages={};self.Live=true
 	self.RequestBudget={};self.LastPublish={}
-	self.Control=ArcadeControl.new({Now=o.Now,Encounter=o.Encounter,Aquarium=o.Aquarium,ClearPath=o.ClearPath,OnUse=o.OnControlUse,OnProgress=o.OnControlProgress,Spawn=o.Spawn})
+	self.Control=ArcadeControl.new({Now=o.Now,Encounter=o.Encounter,Aquarium=o.Aquarium,ClearPath=self.O.ClearPath,OnUse=o.OnControlUse,OnProgress=o.OnControlProgress,Spawn=o.Spawn})
 	return self
 end
 function Service:_mode(uid,s,value)
@@ -135,6 +145,11 @@ function Service:_sensorOwner(uid,a,s,owner)
 		or a.Generation~=s.Generation or a.FrameId~=s.FrameId or sessionKey(a)~=s.SessionId
 		or not positiveId(s.PlotGeneration) or not a.Pose or not Capture.FiniteVector(a.Pose.Position) or a.Pose.Position.Y>=0
 		or (a.WaterType~="Freshwater" and a.WaterType~="Saltwater") then return nil,"StaleVehicle" end
+	local world=self.O.Encounter.World
+	if world then
+		local region=world.RegionAt(a.Pose.Position)
+		if not region or region.WaterType~=a.WaterType or (a.RegionId and a.RegionId~=region.Id)then return nil,"StaleVehicle"end
+	end
 	local current,why=self:_owner(uid,s,owner)
 	if not current then return nil,why end
 	if current.OwnerUserId~=nil and current.OwnerUserId~=uid then return nil,"OwnerNotReady" end

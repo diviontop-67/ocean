@@ -86,8 +86,8 @@ local cameras={
 	{"Plot01",W.PlotCenters.Plot01.Position+v(0,4,-19)},
 	{"Plot06",W.PlotCenters.Plot06.Position+v(0,4,19)},
 	{"Harbor",W.BoardingPoint},
-	{"Shelf",W.Zones[1].Center},{"Rootmaze",W.Zones[2].Center},
-	{"Grotto",W.Zones[3].Center},{"Reef",W.Zones[4].Center},
+	{"Shelf",W.Zones[1].ReferencePosition},{"Rootmaze",W.Zones[2].ReferencePosition},
+	{"Grotto",W.Zones[3].ReferencePosition},{"Reef",W.Zones[4].ReferencePosition},
 }
 local maxima={}
 print(("All authored repeated placements: %d instances, %d triangles, %d mesh nodes (no culling; all 144 decor coral)"):format(#instances,raw,rawMeshes))

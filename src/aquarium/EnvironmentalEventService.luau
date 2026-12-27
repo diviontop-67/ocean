@@ -5,13 +5,9 @@ local V=Vector3 or require('@lune/roblox').Vector3
 local E={};E.__index=E
 local zero=V.zero
 local defs={Stormfront={Warning=15,Duration=75,Required=20},Whirlpool={Warning=15,Duration=60,Required=15},SiltBloom={Warning=12,Duration=75,Required=20}}
--- Open water pockets within the actual WorldConfig freshwater/saltwater bounds.
--- Event cylinders are deliberately separate from dock, gate and boss arena.
-local sites={
- Stormfront={{C=V.new(314,-16,116),R=88,W='Freshwater'},{C=V.new(420,-25,227),R=84,W='Freshwater'},{C=V.new(315,-17,-287),R=60,W='Saltwater'}},
- Whirlpool={{C=V.new(346,-27,226),R=56,W='Freshwater'},{C=V.new(466,-25,290),R=52,W='Freshwater'},{C=V.new(325,-18,-261),R=46,W='Saltwater'}},
- SiltBloom={{C=V.new(409,-31,115),R=66,W='Freshwater'},{C=V.new(336,-28,172),R=58,W='Freshwater'},{C=V.new(315,-23,-287),R=45,W='Saltwater'}},
-}
+-- Sites are canonical WorldConfig records, not old rectangular coordinates
+-- retained separately by scheduler. A warning is valid only if its complete
+-- disk belongs to one real water region and its center depth is clear.
 local function finite(n)return type(n)=='number' and n==n and math.abs(n)<1e12 end
 local function validVec(v)return typeof(v)=='Vector3' and finite(v.X) and finite(v.Y) and finite(v.Z) end
 local function horizontal(v)return V.new(v.X,0,v.Z)end
@@ -20,14 +16,25 @@ local function copy(v)local out={};for k,x in pairs(v)do out[k]=x end;return out
 local function smooth(t)t=math.clamp(t,0,1);return t*t*(3-2*t)end
 function E.new(o)
  assert(o and o.World and type(o.WorldId)=='string' and type(o.Now)=='function' and type(o.GetActors)=='function','Require actual world and server actors')
- local t=o.Now();local self=setmetatable({O=o,Seed=math.max(1,math.floor(tonumber(o.Seed) or 1)%2147483647),NextAt=t+45,LastAt=t,Revision=0,Serial=0,Actors={},Proofs={},Live=true},E)
- -- Validate actual current world geometry, rather than accepting client sites.
- for _,list in pairs(sites)do for _,s in ipairs(list)do
-  local actual=o.World.RegionAt(s.C);assert(actual and actual.WaterType==s.W,'Event center not in canonical water')
-  local frame=if s.W=='Saltwater' then 'MANTA-02' else 'GUPPY-01'
-  assert(o.World.CanOccupy(frame,s.C),'Event center inaccessible')
-  for _,dir in ipairs({V.xAxis,-V.xAxis,V.zAxis,-V.zAxis})do local edge=s.C+dir*s.R;local r=o.World.RegionAt(edge);assert(r and r.WaterType==s.W,'Event radius crosses region boundary')end
- end end
+ local t=o.Now();local self=setmetatable({O=o,Seed=math.max(1,math.floor(tonumber(o.Seed) or 1)%2147483647),NextAt=t+45,LastAt=t,Revision=0,Serial=0,Actors={},Proofs={},Live=true,Sites={}},E)
+ assert(type(o.World.EventSites)=='table'and type(o.World.RegionContainsDisk)=='function'and type(o.World.MaxFloorInDisk)=='function','Require canonical complete event disks')
+ for kind in pairs(defs)do
+  local list=o.World.EventSites[kind];assert(type(list)=='table'and #list==3,'Missing actual event sites: '..kind)
+  local checked={}
+  for _,s in ipairs(list)do
+   local p=s.C
+   if not validVec(p)and type(p)=='table'and finite(p.X)and finite(p.Y)and finite(p.Z)then p=V.new(p.X,p.Y,p.Z)end
+   assert(validVec(p)and finite(s.R)and s.R>0 and (s.W=='Freshwater'or s.W=='Saltwater'),'Invalid event site')
+   local actual=o.World.RegionAt(p);assert(actual and actual.WaterType==s.W,'Event center not in canonical water')
+   local frame=if s.W=='Saltwater'then 'MANTA-02'else 'GUPPY-01'
+   assert(o.World.CanOccupy(frame,p),'Event center inaccessible')
+   assert(o.World.RegionContainsDisk(actual.Id,p,s.R),'Event disk crosses actual water boundary')
+   local floor=o.World.MaxFloorInDisk(p,s.R)
+   assert(finite(floor)and p.Y>=floor and p.Y<0,'Event disk center depth obstructed by seabed')
+   table.insert(checked,{C=p,R=s.R,W=s.W,RegionId=actual.Id})
+  end
+  self.Sites[kind]=checked
+ end
  return self
 end
 function E:_rng()self.Seed=(self.Seed*48271)%2147483647;return self.Seed/2147483647 end
@@ -40,16 +47,19 @@ function E:_pickKind()
 end
 function E:_inside(e,p)
  if not validVec(p) or p.Y>e.DepthMax or p.Y<e.DepthMin then return false end
- local region=self.O.World.RegionAt(p);if not region or region.Id~=e.RegionId then return false end
+ local region=self.O.World.RegionAt(p);if not region or region.Id~=e.RegionId or region.WaterType~=e.WaterType then return false end
  return horizontal(p-e.Center).Magnitude<=e.Radius
 end
 function E:_start(now)
  local kind=self:_pickKind();local chosen,best=nil,math.huge
- for _,candidate in ipairs(sites[kind])do
+ for _,candidate in ipairs(self.Sites[kind])do
   local nearest=math.huge;local safe=true;local present=false
   for _,a in pairs(self.Actors)do if active(a) and a.WaterType==candidate.W then
-   present=true;local dist=horizontal(a.Position-candidate.C).Magnitude;nearest=math.min(nearest,dist)
-   if kind=='Whirlpool' and dist<candidate.R+22 then safe=false end
+   local region=self.O.World.RegionAt(a.Position)
+   if region and region.Id==candidate.RegionId and region.WaterType==candidate.W then
+    present=true;local dist=horizontal(a.Position-candidate.C).Magnitude;nearest=math.min(nearest,dist)
+    if kind=='Whirlpool' and dist<candidate.R+22 then safe=false end
+   end
   end end
   if present and safe and nearest<=340 then
    local score=math.abs(nearest-(candidate.R+35))+self:_rng()*20

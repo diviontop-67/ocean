@@ -789,24 +789,71 @@ local function pair(a,b,unit)return if finite(a)and finite(b)then (if unit=='kg'
 local function meter(parent,name,value,limit,text,y,extra,color)
  pictogram(parent,if name=='PodCount'then 'Cargo'else 'Mass',12,y,23,23,color);label(parent,name..'Value',text,17,0,y,1,24+extra,{Bold=true,Color=P.White,Offset=40,Width=-52,Wrap=true});local b=T.bar(parent,name,color,8);b.Object.Position=UDim2.fromOffset(12,y+27+extra);b.Object.Size=UDim2.new(1,-24,0,8);b:set(ratio(value,limit));T.edge(b.Object,rgb(2,9,22),2,0);return b
 end
+-- Expedition cargo is a small read-only manifest, distinct from the
+-- owner's permanent gallery. Keep actual count and mass separate, use
+-- approved picture art (or its honest symbolic fallback), no sales,
+-- income, gear, or hidden action on any cargo card.
+local function cargoGrid(s,body,rows)
+ local extra=T.textExtra();local usable=math.max(104,body.Size.X.Offset-16);local gap=8
+ local cols=if usable>=620 then 4 elseif usable>=400 then 3 elseif usable>=236 then 2 else 1
+ local width=math.floor((usable-(cols-1)*gap)/cols);local artH=math.clamp(math.floor(width*.55),62,100)
+ local nameH=if width<126 then 20+extra else 22+extra;local metaH=18+extra;local factsH=22+extra
+ local cellH=artH+5+nameH+metaH+factsH+7;local row=nil
+ for i,item in ipairs(rows)do
+  local col=(i-1)%cols
+  if col==0 then row=T.make('Frame',body,{Name='CargoGalleryRow_'..i,Size=UDim2.new(1,-2,0,cellH),BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=#body:GetChildren(),ZIndex=2})end
+  local tone=hue(item.Rarity)
+  local tile=T.panel(row,'CargoSpecimen_'..item.Id,'dark');tile.Position=UDim2.fromOffset(col*(width+gap),0);tile.Size=UDim2.fromOffset(width,cellH);tile.ZIndex=3;tile.BackgroundTransparency=0;tile:SetAttribute('HUDTransparency',0)
+  tile.Active=false;tile.Selectable=false;tile.Interactable=false
+  local g=tile:FindFirstChildOfClass('UIGradient');if g then g.Color=ColorSequence.new(tone:Lerp(rgb(15,43,74),.70),rgb(9,24,43))end
+  trim(tile,tone,11,false)
+  local f=shell(tile,'CargoArtwork_'..item.SpeciesId,5,5,width-10,artH,item.Quality,false,item.Rarity)
+  if not imageArt(s,f,item)then glyph(f,false,item.Rarity,item.Quality,item.SpeciesId);pendingArt(f)end
+  local y=artH+5
+  label(tile,'CargoName',item.Name,if width<126 then 13 else 16,0,y,1,nameH,{Bold=true,Color=P.HudText,Offset=4,Width=-8,X=Enum.TextXAlignment.Center});y+=nameH
+  label(tile,'CargoRaritySize',tostring(item.Rarity)..' · '..tostring(item.SizeClass),if width<126 then 10 else 12,0,y,1,metaH,{Bold=true,Color=tone,Offset=3,Width=-6,X=Enum.TextXAlignment.Center});y+=metaH
+  label(tile,'CargoCountMass',exact(item.Count)..' fish · '..V.formatKg(item.MassKg),if width<126 then 11 else 13,0,y,1,factsH,{Bold=true,Color=P.White,Offset=3,Width=-6,X=Enum.TextXAlignment.Center})
+ end
+end
 function V.inventory(s,body)
  ensureScope(s)
  local c=V.cargo(s.Model.Private,s.Model.Vehicle,s.Model.Capture,s.Catalog);local extra=T.textExtra()
  if not c.Active then note(body,'NoActiveCargo','No active expedition','Board your submarine to view its sealed cargo.');return end
  if not c.Ready then note(body,'CargoLoading','Cargo loading','Waiting for your current expedition manifest.');return end
- local f=card(body,'CargoCounters',153+extra*3);pictogram(f,'Cargo',12,3,23,23,P.Cyan);label(f,'Kicker','EXPEDITION CARGO · READ ONLY',13,0,3,1,25+extra,{Bold=true,Color=P.White,Offset=40,Width=-52,Wrap=true})
- meter(f,'PodCount',c.PodCount,c.PodCapacity,pair(c.PodCount,c.PodCapacity,'pods'),31+extra,extra,P.Cyan)
- meter(f,'Mass',c.MassKg,c.CapacityKg,pair(c.MassKg,c.CapacityKg,'kg'),77+extra*2,extra,if c.OverLimit then P.Coral else P.Mint)
- simple(f,'FishCount',if finite(c.FishCount)then exact(c.FishCount)..' fish in ordinary pods'else 'Fish count awaiting manifest',13,120+extra*3,27,false,P.HudMuted,true)
+ local wide=body.Size.X.Offset>=360
+ local f=card(body,'CargoCounters',if wide then 94+extra*2 else 140+extra*3)
+ label(f,'Kicker','READ ONLY',13,0,3,if wide then .36 else 1,23+extra,{Bold=true,Color=P.White,Wrap=true})
+ local countText=if finite(c.FishCount)then exact(c.FishCount)..' fish in ordinary pods'else 'Fish count awaiting manifest'
+ local y=if wide then 27+extra else 25+extra
+ if wide then
+  label(f,'FishCount',countText,13,.36,3,.64,23+extra,{Bold=true,Color=P.HudMuted,X=Enum.TextXAlignment.Right,Offset=0,Width=-12})
+  for i,row in ipairs({{'PodCount',c.PodCount,c.PodCapacity,pair(c.PodCount,c.PodCapacity,'pods'),P.Cyan},{'Mass',c.MassKg,c.CapacityKg,pair(c.MassKg,c.CapacityKg,'kg'),if c.OverLimit then P.Coral else P.Mint}})do
+   local lane=T.make('Frame',f,{Name=row[1]..'Lane',Position=UDim2.new((i-1)*.5,0,0,y),Size=UDim2.new(.5,0,0,56+extra),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=f.ZIndex+1})
+   meter(lane,row[1],row[2],row[3],row[4],0,extra,row[5])
+  end
+ else
+  meter(f,'PodCount',c.PodCount,c.PodCapacity,pair(c.PodCount,c.PodCapacity,'pods'),y,extra,P.Cyan)
+  meter(f,'Mass',c.MassKg,c.CapacityKg,pair(c.MassKg,c.CapacityKg,'kg'),y+43+extra,extra,if c.OverLimit then P.Coral else P.Mint)
+  simple(f,'FishCount',countText,13,113+extra*3,23,true,P.HudMuted,true)
+ end
  if finite(c.LargeCapacity)and c.LargeCapacity>0 then
-  local b=card(body,'GiantCapsule',112+extra*2);simple(b,'Title','GIANT CAPSULE',14,3,26+extra,true,P.Gold)
-  meter(b,'GiantMass',c.LargeMassKg,c.LargeCapacityKg,pair(c.LargeMassKg,c.LargeCapacityKg,'kg'),31+extra,extra,P.Gold)
-  simple(b,'GiantCount',pair(c.LargeCount,c.LargeCapacity,'capsules'),14,76+extra*2,30,false,P.HudMuted,true)
+  local b=card(body,'GiantCapsule',if wide then 78+extra else 107+extra*2)
+  if wide then
+   label(b,'Title','GIANT CAPSULE',13,0,4,.5,20+extra,{Bold=true,Color=P.Gold})
+   label(b,'GiantCount',pair(c.LargeCount,c.LargeCapacity,'capsules'),15,0,27+extra,.5,24+extra,{Bold=true,Color=P.White})
+   local lane=T.make('Frame',b,{Name='GiantMassLane',Position=UDim2.new(.5,0,0,17),Size=UDim2.new(.5,0,0,52+extra),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=b.ZIndex+1})
+   meter(lane,'GiantMass',c.LargeMassKg,c.LargeCapacityKg,pair(c.LargeMassKg,c.LargeCapacityKg,'kg'),0,extra,P.Gold)
+  else
+   simple(b,'Title','GIANT CAPSULE',14,3,23+extra,true,P.Gold)
+   meter(b,'GiantMass',c.LargeMassKg,c.LargeCapacityKg,pair(c.LargeMassKg,c.LargeCapacityKg,'kg'),28+extra,extra,P.Gold)
+   simple(b,'GiantCount',pair(c.LargeCount,c.LargeCapacity,'capsules'),14,71+extra*2,29,true,P.HudText,true)
+  end
  end
  if c.OverLimit then note(body,'CargoLimit','Cargo at capacity','Return to your dock before securing more specimens.')end
  if c.Syncing then note(body,'SyncingCargo','Updating manifest','Confirmed totals and specimen records are synchronising.')end
- for _,e in ipairs(c.Rows)do summaryCard(s,body,e,false)end
+ cargoGrid(s,body,c.Rows)
  if #c.Rows==0 and not c.Syncing then note(body,'EmptyCargo','No sealed fish yet','Secure a fish to fill your capture pods.')end
- note(body,'ReturnCargo','Return to your dock','Unload before exhibiting, storing or selling. Counts and mass are separate limits.')
+ local footer=card(body,'ReturnCargo',38+extra)
+ simple(footer,'ReturnHint','Return to your dock to unload.',14,3,32+extra,true,P.HudText,true)
 end
 return V

@@ -35,31 +35,34 @@ local function voyageHud(m,opts)
  if m.Touch then
   local joy=math.clamp(math.floor(h*.28+.5),76,104);local attack=math.clamp(math.floor(h*.25+.5),72,88);local catch=math.clamp(math.floor(attack*.78+.5),56,68)
   local k=if h>=330 and w>=760 then 48 else 46
+  local edge=3;local actionGap=if h>=330 then 12 else 10;local controlGap=if h>=330 then 12 else 10
   m.LeftStick=rect(x+p,by-joy,joy,joy);m.RightStick=rect(bx-joy,by-joy,joy,joy)
-  m.DirectAttacks=true;m.Weapon2=rect(m.RightStick.X-gap-attack,by-attack,attack,attack)
-  m.Weapon1=rect(m.Weapon2.X-gap-attack,by-attack,attack,attack);m.Primary=rect(m.Weapon1.X-gap-catch,by-catch,catch,catch);m.Secondary=rect(m.Primary.X-gap-44,by-44,44,44)
-  local axisX=bx-(4*k+3*gap);local axisY=by-math.max(joy,attack,catch)-gap-k
-  for i,id in ipairs({'RollLeft','RollRight','Rise','Dive'})do m[id]=rect(axisX+(i-1)*(k+gap),axisY,k,k)end
-  -- The right-hand action cluster sits left of the real movement buttons.
-  -- Less-frequent scan/ability remain above the two independent attacks.
-  local gearX=axisX-gap-(2*k+gap);local gearY=axisY-k-gap
-  for i,id in ipairs({'Sonar','Ability'})do m[id]=rect(gearX+(i-1)*(k+gap),gearY,k,k)end
+  m.DirectAttacks=true;m.Weapon2=rect(m.RightStick.X-actionGap-attack,by-attack,attack,attack)
+  m.Weapon1=rect(m.Weapon2.X-actionGap-attack,by-attack,attack,attack);m.Primary=rect(m.Weapon1.X-actionGap-catch,by-catch,catch,catch);m.Secondary=rect(m.Primary.X-actionGap-44,by-44,44,44)
+  -- Spread piloting across thumbs: roll next to movement, depth next to
+  -- look. The larger capture/attack targets keep their proven lower lane.
+  local axisY=by-math.max(joy,attack,catch)-controlGap-k
+  local rollX=x+p;local rollY=m.LeftStick.Y-controlGap-k
+  m.RollLeft=rect(rollX,rollY,k,k);m.RollRight=rect(rollX+k+controlGap,rollY,k,k)
+  local axisX=bx-(2*k+controlGap)
+  m.Rise=rect(axisX,axisY,k,k);m.Dive=rect(axisX+k+controlGap,axisY,k,k)
+  -- Scan/ability get their own row centered over Capture/first gadget.
+  -- Leave a full extra gap beside the orientation/vertical controls.
+  local gearX=math.floor(m.Primary.X+(m.Primary.W-k)*.5+.5)
+  local gearY=axisY
+  m.Sonar=rect(gearX,gearY,k,k)
+  m.Ability=rect(math.floor(m.Weapon1.X+(m.Weapon1.W-k)*.5+.5),gearY,k,k)
   m.AimToggle=m.Sonar
-  local mapD=math.min(math.clamp(math.floor(h*.36+.5),92,128),axisY-y-p-gap)
-  if mapD>=72 and opts.Challenge~=true then m.MapMini=rect(bx-mapD,y+p,mapD,mapD)end
-  -- When an ordinary flight has no available map, a labeled touch-only
-  -- fallback opens the existing menu; it never appears beside a live mini.
-  m.FlightMenu=rect(bx-78,y+p,78,44)
-  -- The mobile left rail is intentionally empty. Chart, journal, collection
-  -- and cargo remain available in More; the actual local mini opens Chart.
-  -- The transparent instruments are anchored to the freed upper-left
-  -- safe inset, independent of the joystick's height. Preserve a clear
-  -- central world and keep both status rows away from the left thumb.
-  local sx=x+p;local sy=y+p;local sw=math.min(188,gearX-gap-sx)
-  if sy+groupH>m.LeftStick.Y-gap or sw<132 then return nil end
+  local mapD=math.min(math.clamp(math.floor(h*.36+.5),92,128),axisY-y-edge-gap)
+  if mapD>=72 and opts.Challenge~=true then m.MapMini=rect(right-edge-mapD,y+edge,mapD,mapD)end
+  m.FlightMenu=rect(right-edge-78,y+edge,78,44)
+  -- Respect safe cutouts: only clear ornamental padding, not the inset.
+  -- The former left shortcut lane remains clear of navigation buttons.
+  local sx=x+edge;local sy=y+edge;local sw=math.min(188,gearX-gap-sx)
+  if sy+groupH>math.min(m.LeftStick.Y-gap,rollY-gap)or sw<132 then return nil end
   m.Status=rect(sx,sy,sw,62);m.Pods=rect(sx,sy+groupH-podsH,sw,podsH)
-  noticeY=y+p;targetL=sx+sw+gap;targetR=if m.MapMini then m.MapMini.X-gap else m.FlightMenu.X-gap
-  if targetR-targetL<132 then noticeY=m.Pods.Y+m.Pods.H+gap;targetL=sx;targetR=gearX-gap;if noticeY+62>m.LeftStick.Y-gap then return nil end end
+  noticeY=y+edge;targetL=sx+sw+gap;targetR=if m.MapMini then m.MapMini.X-gap else m.FlightMenu.X-gap
+  if targetR-targetL<132 then noticeY=m.Pods.Y+m.Pods.H+gap;targetL=sx;targetR=gearX-gap;if noticeY+62>rollY-gap then return nil end end
   if opts.Challenge==true then
    -- Skill HUD uses the largest centered unobstructed upper lane. No extra
    -- map or gear control during actual CHALLENGE. The two action controls
@@ -261,6 +264,13 @@ function L.mobileShowroomCore(width,height)
 end
 function L.modal(width,height,insets,kind,opts)
  local s=L.safe(width,height,insets);opts=opts or {};local capW=({Hangar=1180,FrameEngineer=1180,Utility=1180,Gear=1180,Map=920,Visit=680,Inventory=680,Expansion=440,Purchase=440,More=420,Status=650,Settings=680,Plots=710,Merchants=580,Animals=1000,Build=760,Manage=690,Supplies=690,Quests=880,Index=1000,Passes=560,MoneyChoice=460,Bait=720})[kind] or 1000;local capH=({Hangar=710,FrameEngineer=710,Utility=710,Gear=710,Expansion=405,Purchase=306,More=416,Status=568,Settings=586,Passes=340,MoneyChoice=260,Bait=318,Visit=math.clamp(160+(opts.Exhibits or 2)*104,270,590)})[kind] or 648;if opts.CompactTutorial and kind=='Animals' then capW=460;capH=332 elseif kind=='Bait' then local n=math.clamp(finite(opts.BaitRecipes,6),1,6);capW=if n<=2 then 600 else 720;local availableWidth=math.min(capW,s.W-16)-28;capH=if availableWidth<470 then 410 else (if n<=4 then 244 else 264)+math.clamp(finite(opts.BaitExtra,0),0,6)*2 end;local w=math.min(capW,s.W-16);local h=math.min(capH,s.H-16)
+ if kind=='Inventory' and opts.Touch~=true and s.W>=900 and s.H>=500 then
+  -- A compact centered expedition ledger, not a screen-filling overlay.
+  -- Keep actual native list scrolling and close target; small desktop
+  -- windows and physical mobile retain their existing safe-area layout.
+  w=math.min(w,math.clamp(math.floor(s.W*.40+.5),420,620))
+  h=math.min(h,math.clamp(math.floor(s.H*.52+.5),300,460))
+ end
  if kind=='Map' then
   -- The map is the entire body. Fit a near-square chart to the actual
   -- public world aspect (provided by controller), with one slim status line.

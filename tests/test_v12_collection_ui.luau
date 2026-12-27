@@ -222,6 +222,37 @@ local full=Profile.New(7,now);full.Generation=1;full.PlotId='Plot01';full.Tutori
 vehicle.Phase='Flight';vehicle.Revision=2;model:vehicle(vehicle);model:profile(view(full));local cv=Rules.CaptureView(full);cv.SessionId=trip;cv.ExpeditionId=trip;cv.Phase='IDLE';cv.ServerTime=now+2;model:capture(cv);s.Panel='Inventory';s:refreshModal()
 check(textContains('1 / 3 pods') and textContains('2 / 18 kg') and textContains('1 fish in ordinary pods')and textContains('READ ONLY'),'native separate live cargo limits')
 for _,o in ipairs(s.Body:GetDescendants())do check(not o:IsA('GuiButton'),'cargo no mutating or fake controls')end
+check(#widgets('CargoArtwork_PEBBLEFIN')==1 and #widgets('CargoCountMass')==1 and textContains('1 fish · 2 kg')and not textContains('no income')and not textContains('Sale:'),'picture-first current trip card exact individual count/mass; no repeated income/sale')
+checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
 shot('collection_cargo_phone',390,844);shot('collection_cargo_landscape',640,360)
+local ok3,r3=Rules.SecureSpecimen(full,'DARTFIN','Small','GUPPY-01',1,'Secure',now+3,nil,trip)
+local ok4,r4=Rules.SecureSpecimen(full,'PEBBLEFIN','Small','GUPPY-01',1,'Secure',now+4,nil,trip)
+check(ok3 and ok4 and r3.SpecimenId~=r4.SpecimenId,'actual three distinct sealed records')
+full.Revision+=1;check(model:profile(view(full)),'actual confirmed three-pod manifest');cv=Rules.CaptureView(full);cv.SessionId=trip;cv.ExpeditionId=trip;cv.Phase='IDLE';cv.ServerTime=now+4;check(model:capture(cv),'actual same-trip aggregate')
+for _,dims in ipairs({{620,460},{844,390},{640,360},{390,844}})do
+ s.Width=dims[1];s.Height=dims[2];s:refreshModal()
+ check(#widgets('CargoName')==3 and #widgets('CargoArtwork_PEBBLEFIN')==2 and #widgets('CargoArtwork_DARTFIN')==1 and textContains('3 / 3 pods')and textContains('3 fish in ordinary pods'),'actual visual grid of distinct sealed physical records and real aggregate')
+ check(not textContains('Coins/s')and not textContains('Sale:') and #widgets('IncomeEstimateBadge')==0 and viewports()==0,'cargo no income or model clone')
+ local seen={};for _,node in ipairs(widgets('CargoName'))do local tile=node.Parent;check(tile.Active==false and tile.Interactable==false and tile.Selectable==false,'passive individual cargo tile');local row=tile.Parent;local list=seen[row]or {};for _,other in ipairs(list)do check(tile.Position.X.Offset>=other.Position.X.Offset+other.Size.X.Offset or other.Position.X.Offset>=tile.Position.X.Offset+tile.Size.X.Offset,'actual horizontally separated grid tiles')end;list[#list+1]=tile;seen[row]=list end
+ checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
+ shot('collection_cargo_grid_'..dims[1],dims[1],dims[2])
+end
+gui.PreferredTextSize='Largest';shot('collection_cargo_grid_large_text',640,360);checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset);gui.PreferredTextSize='Normal'
+-- An actual certified Kraken and secured Apex plus an ordinary pod.
+-- Never merge the giant capsule into ordinary slot/mass limits.
+do
+ local giant=Profile.Copy(p);giant.Tier=4;giant.ActiveFrame='KRAKEN-04';giant.OwnedFrames['KRAKEN-04']=Profile.Copy(giant.OwnedFrames['GUPPY-01'])
+ giant.OwnedFrames['KRAKEN-04'].Modules.HullReinforcement=1;giant.OwnedFrames['KRAKEN-04'].Modules.PressureSeal=1;giant.Milestones.DeepGrottoSurvey=true
+ local newTrip='fixture:7:2:trip:51';check(Rules.CanStartMiremaw(giant),'actual giant capsule eligibility')
+ local okBoss=Rules.SecureSpecimen(giant,'MIREMAW','Standard','KRAKEN-04',1,'Perfect',now+90,nil,newTrip)
+ local okFish=Rules.SecureSpecimen(giant,'PEBBLEFIN','Small','KRAKEN-04',1,'Secure',now+91,nil,newTrip);check(okBoss and okFish,'actual giant and ordinary sealed specimens')
+ giant.Revision=full.Revision+1;vehicle=table.clone(vehicle);vehicle.Revision+=1;vehicle.FrameId='KRAKEN-04';vehicle.ExpeditionId=newTrip;check(model:vehicle(vehicle)and model:profile(view(giant)),'actual next giant voyage owner state')
+ local capture=Rules.CaptureView(giant);capture.SessionId=newTrip;capture.ExpeditionId=newTrip;capture.Phase='IDLE';capture.ServerTime=now+91;check(model:capture(capture),'actual distinct giant and ordinary capacity snapshot')
+ for _,dims in ipairs({{620,460},{844,390},{640,360}})do
+  shot('collection_cargo_giant_'..dims[1],dims[1],dims[2])
+  check(#widgets('CargoArtwork_MIREMAW')==1 and #widgets('CargoArtwork_PEBBLEFIN')==1 and #widgets('GiantCapsule')==1 and textContains('1 / 1 capsules')and textContains('1 fish in ordinary pods')and textContains(V.formatKg(capture.LargePodMassKg)),'actual separate giant pod, fish count and kg visible')
+  checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
+ end
+end
 if process.args[1]then fs.writeFile(process.args[1],serde.encode('json',shots))end
 print('V12 collection UI authoritative rows, callbacks and geometry checks:',n,'fixtures:',(function()local total=0;for _ in pairs(shots)do total+=1 end;return total end)())

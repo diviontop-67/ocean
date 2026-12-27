@@ -35,7 +35,7 @@ local function blockers()
 	local solids={}
 	for _,p in ipairs(world:GetDescendants())do
 		if p:IsA("BasePart") and p.CanCollide then
-			local a,b=aabb(p);table.insert(solids,{A=a,B=b,Name=p:GetFullName()})
+			local a,b=aabb(p);table.insert(solids,{A=a,B=b,Name=p:GetFullName(),NativeRadial=p:GetAttribute("TT_RadialNativeFloor")==true or p:GetAttribute("TT_V12LandFoundation")==true})
 		end
 	end
 	return solids
@@ -140,7 +140,11 @@ end
 local solids=blockers()
 local function clear(pos,h)
 	for _,p in ipairs(solids)do
-		if pos.X+h.X>p.A.X and pos.X-h.X<p.B.X
+		-- An angled native wedge's bounding box contains empty water.
+		-- These exact generated bed/foundation surfaces have separate
+		-- reconstructed face proof and complete canonical hull clearance;
+		-- retain the actual AABB tests for all authored obstacles.
+		if not p.NativeRadial and pos.X+h.X>p.A.X and pos.X-h.X<p.B.X
 			and pos.Y+h.Y>p.A.Y and pos.Y-h.Y<p.B.Y
 			and pos.Z+h.Z>p.A.Z and pos.Z-h.Z<p.B.Z then return false,p.Name end
 	end
@@ -187,7 +191,7 @@ for _,id in ipairs(C.PlotIds)do
 		for _,fid in ipairs(frames)do
 			local f=C.getFrame(fid)
 			local exact=extent(f,marker.CFrame.LookVector)
-			chk(W.CanOccupy(f,marker.CFrame.Position),"authorized direct compatible dock "..id.."/"..fid)
+			chk(W.CanOccupy(f,marker.CFrame.Position,exact),"authorized direct compatible dock "..id.."/"..fid)
 			chk(clear(marker.CFrame.Position,exact),"whole hull clear at exact dock marker "..id.."/"..fid)
 			if salt then route(f,{marker.CFrame.Position,v(285,-14,-245),v(285,-20,-270)},id.."/"..fid)
 			else route(f,{marker.CFrame.Position,v(245,-10,75),v(245,-14,95)},id.."/"..fid)end
@@ -199,7 +203,7 @@ end
 local kraken=C.getFrame("KRAKEN-04")
 route(kraken,{v(235,-14,-127),v(235,-14,-165)},"KRAKEN gate")
 route(C.getFrame("TORTOISE-03"),{v(245,-14,95),v(355,-18,95),v(420,-28,115)},"rootmaze")
-route(kraken,{v(420,-28,115),v(475,-26,135),v(535,-47,220),v(580,-78.5,253)},"deep grotto approach")
+route(kraken,{v(420,-28,115),v(445,-31,170),W.MiremawAnchor+v(0,30,0),W.MiremawAnchor},"deep grotto approach")
 chk(not W.CanTraverse(C.getFrame("GUPPY-01"),v(235,-14,-144),v(235,-14,-146),v(4,3,6)),"wrong salinity denied")
 chk(not W.CanTraverse(kraken,v(265,-14,-144),v(265,-14,-146),v(6,4,10)),"outside visible gate denied")
 chk(not W.CanTraverse(kraken,v(235,-35,-144),v(235,-35,-146),v(6,4,10)),"under visible gate denied")

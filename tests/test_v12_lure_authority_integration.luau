@@ -32,7 +32,7 @@ end
 seed(902,1,'GUPPY-01',{'DARTFIN'})
 seed(905,2,'MANTA-02',{'NEEDLEFIN','GLOWGILL'})
 seed(906,4,'KRAKEN-04',{'ANCHORJAW'},{HullReinforcement=1,PressureSeal=1})
-local stage=vec(World.Zones[1].Center);local salt=vec(World.Zones[4].Center);local deep=vec(World.MiremawAnchor)+V.new(-20,4,0)
+local stage=vec(World.Zones[1].ReferencePosition);local salt=vec(World.Zones[4].ReferencePosition);local deep=vec(World.MiremawAnchor)+V.new(-20,4,0)
 ck(World.ZoneAt(stage).Id=='SunlitShelf' and World.ZoneAt(salt).Id=='SaltglassReach' and World.ZoneAt(deep).Id=='DeepGrotto')
 local function dock(uid)return CF.new(if uid==905 then salt elseif uid==906 then deep else stage+V.new((uid-901)*2,0,0))end
 local store=S.new({StoreName=S.StoreName,Backend=db,Clock=function()return math.floor(now)end,Token=function()token+=1;return 'eco-lease-'..token end,LegacyReader=function()return true,{Version=1,Status='Complete'}end})

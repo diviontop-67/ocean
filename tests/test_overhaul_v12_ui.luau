@@ -40,6 +40,15 @@ for _,size in ipairs({{844,390},{720,320},{640,360},{932,430}})do
  for _,name in ipairs({'HEALTH','SHIELD','SPEED','DEPTH'})do local r=core.Stats[name];check(r.H>=24,'full-width core stat readable row');table.insert(rows,r)end
  for i,a in ipairs(rows)do check(L.inside(a,panel),'mobile essential info inside non-scrolling panel');for j=i+1,#rows do check(not L.overlap(a,rows[j]),'no core stat/metadata overlap')end end
 end
+do
+ for _,dims in ipairs({{1914,1004},{1366,768},{1280,720},{1024,600}})do
+  local r=L.modal(dims[1],dims[2],{Left=4,Right=4,Top=36,Bottom=12},'Inventory',{Touch=false})
+  check(r.Panel.W/r.Safe.W>=.30 and r.Panel.W/r.Safe.W<=.45 and r.Panel.H/r.Safe.H>=.30 and r.Panel.H/r.Safe.H<=.55,'compact desktop cargo preserves surrounding world')
+  check(math.abs(r.Panel.X+r.Panel.W*.5-r.Safe.X-r.Safe.W*.5)<=1 and math.abs(r.Panel.Y+r.Panel.H*.5-r.Safe.Y-r.Safe.H*.5)<=1 and r.Close.W>=44 and r.Close.H>=44 and r.Body.H>=230,'centered scrollable actual cargo with accessible Close')
+ end
+ local mobile=L.modal(844,390,{Left=4,Right=4,Top=36,Bottom=12},'Inventory',{Touch=true})
+ check(mobile.Panel.W==680 and mobile.Panel.H==326 and mobile.Body.H>=250,'existing dedicated mobile landscape cargo size unchanged')
+end
 local portrait=L.modal(390,844,{},'Hangar',{Touch=true});check(not portrait.Wide and not portrait.CompactLandscape,'temporary portrait still safe compact fallback')
 print('layout bounds',n)
 local rb=require('@lune/roblox');local V3,CF=rb.Vector3,rb.CFrame;local Capture=require('../src/subcapture/CaptureRules')
@@ -197,7 +206,12 @@ do
   check(m.VoyageHud and m.MapMini and m.MapMini.W>=72 and m.Map==nil,label..' visible single mini');check(m.Objective==nil and m.Region==nil,label..' no voyage banner')
   check(m.DirectAttacks and not m.Attack and m.Weapon1.W>=72 and m.Weapon1.H>=72 and m.Weapon2.W>=72 and m.Weapon2.H>=72 and m.Primary.W>=56 and m.Primary.H>=56,label..' two large direct slot controls');check(m.Weapon2.X+m.Weapon2.W<=m.RightStick.X and m.Weapon1.X+m.Weapon1.W<=m.Weapon2.X and m.Primary.X+m.Primary.W<=m.Weapon1.X and m.Secondary.X>=m.LeftStick.X+m.LeftStick.W,label..' adjacent right-thumb action lane')
   check(m.Status.W>=132 and m.Pods.H>=(if giant then 48 else 32),label..' transparent readable instrument geometry')
-  for _,key in ipairs({'Map','Journal','Index','Cargo','Wallet','More'})do check(m[key]==nil,label..' mobile rail and voyage clutter removed '..key)end;check(m.Status.X==m.LeftStick.X and m.Status.Y==m.Safe.Y+(if m.Safe.H<330 then 8 else 12) and m.Pods.Y+m.Pods.H<=m.LeftStick.Y,label..' upper-left safe survival group clear of left thumb');for _,key in ipairs({'FlightMenu','Secondary','Sonar','Weapon1','Weapon2','Ability','Rise','Dive','RollLeft','RollRight'})do check(m[key].W>=44 and m[key].H>=44,label..' '..key..' hit')end
+  for _,key in ipairs({'Map','Journal','Index','Cargo','Wallet','More'})do check(m[key]==nil,label..' mobile rail and voyage clutter removed '..key)end;check(m.Status.X==m.Safe.X+3 and m.Status.Y==m.Safe.Y+3 and m.Pods.Y+m.Pods.H<=m.RollLeft.Y and m.RollLeft.Y+m.RollLeft.H<=m.LeftStick.Y,label..' status group close to true safe corner and clear of movement/roll')
+  check(m.MapMini.X+m.MapMini.W==m.Safe.X+m.Safe.W-3 and m.MapMini.Y==m.Safe.Y+3,label..' minimap close to true safe corner')
+  check(m.RollLeft.X==m.LeftStick.X and m.RollRight.X-m.RollLeft.X-m.RollLeft.W>=10 and m.RollRight.X+m.RollRight.W<m.Secondary.X,label..' left roll group separate from core action lane')
+  check(m.Rise.X>=m.RightStick.X-m.Rise.W and m.Dive.X-m.Rise.X-m.Rise.W>=10 and m.Rise.Y+m.Rise.H<=m.RightStick.Y,label..' right depth controls above look')
+  check(m.Sonar.X==math.floor(m.Primary.X+(m.Primary.W-m.Sonar.W)*.5+.5)and m.Ability.X>=m.Sonar.X+m.Sonar.W+10 and m.Ability.X+m.Ability.W<m.Rise.X-10,label..' separate scan/ability lane')
+  check(m.Weapon1.X-m.Primary.X-m.Primary.W>=10 and m.Weapon2.X-m.Weapon1.X-m.Weapon1.W>=10 and m.RightStick.X-m.Weapon2.X-m.Weapon2.W>=10,label..' spacious full-size primary attacks');for _,key in ipairs({'FlightMenu','Secondary','Sonar','Weapon1','Weapon2','Ability','Rise','Dive','RollLeft','RollRight'})do check(m[key].W>=44 and m[key].H>=44,label..' '..key..' hit')end
   noOverlap(m,{'Journal','Index','Cargo','More','Wallet','MapMini','Target','Status','Pods','Primary','Attack','Secondary','Sonar','Weapon1','Weapon2','Ability','LeftStick','RightStick','Rise','Dive','RollLeft','RollRight'},label)
   local skill=L.layout(case[1],case[2],case[3],'Touch','Capture',{Challenge=true,GiantCargo=giant});check(skill.Challenge and skill.Challenge.H>=52 and skill.Challenge.H<=62 and skill.MapMini==nil and skill.Attack==nil and not skill.FlightMenu,label..' actual skill lane');check(skill.Secondary.W>=56 and skill.Primary.W>=44 and skill.Primary.H>=44 and skill.Primary.H==skill.Secondary.H and skill.Primary.Y==skill.Secondary.Y,label..' aligned full cancel and hold')
   noOverlap(skill,{'Journal','Index','Cargo','More','Wallet','Status','Pods','LeftStick','RightStick','Rise','Dive','RollLeft','RollRight','Primary','Secondary','Challenge'},label..' skill')

@@ -68,7 +68,10 @@ local View=load("OverhaulUIMapView");local M=load("OverhaulUIMapRules");local co
 local opts={WorldConfig=W,Clock=function()return clock end,OnWaypoint=function(p)count+=1;selected=p;return true end,OnClear=function()clear+=1;return true end,OnExpand=function()expanded+=1 end}
 local chart=View.new(viewport,opts)
 local initialNodes=#chart.Object:GetDescendants()
-chk(initialNodes<=1120,"full chart static bounded UI budget")
+chk(initialNodes<=1120,"full chart static bounded UI budget "..tostring(initialNodes))
+local clip=assert(chart.RadialClip);chk(clip.ClipsDescendants and clip.BackgroundTransparency==1,"canonical half-disc clip has no fictitious water box")
+local expected=chart.Geo.RadialPaint
+for i,row in ipairs(expected.Discs)do local disc=assert(clip:FindFirstChild("CanonicalDisc_"..row.Kind));local corner=assert(disc:FindFirstChildOfClass("UICorner"));chk(corner.CornerRadius.Scale==.5 and disc.AnchorPoint==V2.new(.5,.5)and disc.Position.Y.Scale==0 and math.abs(disc.Size.X.Scale-row.Radius*2/expected.Clip.WorldW)<1e-6 and math.abs(disc.Size.Y.Scale-row.Radius*2/expected.Clip.WorldH)<1e-6,"exact mathematical native arc and south clipping")end
 local state={Position=V3.new(245,-11,95),LookVector=V3.new(1,0,-1),Frame=Sub.getFrame("KRAKEN-04"),FrameId="KRAKEN-04",Phase="Flight",WorldSessionId="real-session",Now=100,OwnPlotId="Plot02",SurveySites={{Id="SaltwaterSurvey",Position=W.SaltSurveyPoint,Available=true}}}
 chart:Update(state)
 chk(chart.OwnArrow.Visible and chart.ArrowDirection.Rotation==45,"actual local heading arrow")
@@ -142,6 +145,7 @@ state.Waypoint.Pending=true;state.Phase="Docked";state.DockPosition=V3.new(185,-
 chk(chart.WaypointMark.Visible and not chart.Paths[1].Visible and chart.Status.Text:find("next launch"),"docked pin not fake route across land")
 state.Phase="Flight";state.Waypoint.Pending=false;state.Waypoint.Suspended=true;state.Now=109;chart:Update(state)
 chk(chart.WaypointMark.Visible and not chart.Paths[1].Visible and chart.Status.Text:find("Tutorial"),"tutorial suspended route")
+state.Waypoint.Unavailable=true;chart:Update(state);chk(chart.WaypointMark.Visible and not chart.Paths[1].Visible and (chart.Status.Text:find("unavailable")or chart.Status.Text:find("clear water")),"temporarily uncertifiable route retains pin without fake route or tutorial claim");state.Waypoint.Unavailable=nil;chart:Update(state)
 state.Waypoint.Suspended=false;state.Position=V3.new(245,-11,95);state.Now=110
 for i=1,30 do state.Position=V3.new(245+i*.1,-11,95);chart:Update(state);chk(#chart.Object:GetDescendants()==initialNodes,"stable GUI tree no rebuild on motion")end
 local function serialValue(v)
@@ -188,12 +192,15 @@ local function saltLabels(w,h)
  chk(not depth.Visible or lockRect.Y+lockRect.H+1<=rect(depth).Y,"visible floor depth does not cover restriction")
  chk(restriction.Text=="LOCKED" or restriction.Text=="SALT LOCKED" or restriction.Text=="SALT CERT REQUIRED","readable truthful certificate copy")
  local saltRegion=chart.RegionGui.SaltglassReach.Object
- chk(Layout.inside(lockRect,rect(saltRegion)),"certificate caption remains within saltwater region")
+ if chart.SaltOutside then
+  local edge=rect(saltRegion).X;local lead=rect(chart.SaltLeader)
+  chk(chart.SaltLeader.Visible and nameRect.X+nameRect.W<=edge and lockRect.X+lockRect.W<=edge and lead.X<=edge and lead.X+lead.W>=edge,"narrow actual cove callout in empty north-west with exact edge leader")
+ else chk(Layout.inside(lockRect,rect(saltRegion))and not chart.SaltLeader.Visible,"wide certificate caption remains in actual cove")end
  local reef=chart.LandmarkLabels.ReefArch
  local survey=chart.SurveyGui.SaltwaterSurvey
  for _,mark in ipairs({reef.Marker,reef.Text,survey.Object,survey.Text})do
   if mark.Visible and mark.Parent.Visible then
-   chk(not Layout.overlap(nameRect,rect(mark)) and not Layout.overlap(lockRect,rect(mark)),"salt labels do not obscure actual public landmarks/surveys")
+   chk(not Layout.overlap(nameRect,rect(mark)) and not Layout.overlap(lockRect,rect(mark)),"salt labels do not obscure actual public landmarks/surveys "..w.."x"..h.." "..mark.Name.." name="..nameRect.Y.." lock="..lockRect.Y.." mark="..rect(mark).Y.." h="..rect(mark).H)
    chk(not depth.Visible or not Layout.overlap(rect(depth),rect(mark)),"salt depth does not obscure actual public landmarks/surveys")
   end
  end
@@ -220,7 +227,7 @@ chk(count==beforeTiny+1 and math.abs(selected.X-280)<.01 and math.abs(selected.Z
 
 local miniParent=instance("Frame");miniParent._fixed={X=0,Y=0,W=196,H=186}
 local mini=View.new(miniParent,{Mode="Mini",WorldConfig=W,OnExpand=opts.OnExpand});mini:Update(state)
-chk(mini.Compact and #mini.Object:GetDescendants()<=310 and #mini.Object:GetDescendants()<initialNodes and mini.Control==nil,"compact chart lower draw instance budget")
+chk(mini.Compact and #mini.Object:GetDescendants()<=310 and #mini.Object:GetDescendants()<initialNodes and mini.Control==nil,"compact chart lower draw instance budget "..tostring(#mini.Object:GetDescendants()))
 mini.Hit.Activated:Fire(event);chk(expanded==1,"compact expansion not a waypoint")
 preview.Mini=serial(mini.Object)
 state.Now=166;state.WorldSessionId="new";state.Waypoint=nil;state.SurveySites={};chart:Update(state)

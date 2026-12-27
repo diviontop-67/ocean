@@ -50,7 +50,10 @@ end
 function R:_near(uid,s,p)
  if not active(s) or not self.O.Vehicle:IsActive(uid,s.Generation) or not vec(s.Position) then return nil end
  for _,site in ipairs(self.Sites)do
-  if self:_siteAllowed(site,s,p) and s.WaterType==site.WaterType and self.O.World.CanOccupy(s.FrameId,s.Position)==true and (s.Position-site.Position).Magnitude<=radius then return site end
+  if self:_siteAllowed(site,s,p)and s.WaterType==site.WaterType and self.O.World.CanOccupy(s.FrameId,s.Position)==true and (s.Position-site.Position).Magnitude<=radius then
+   local world=self.O.World
+   if type(world.WaterSegment)~='function'or world.WaterSegment(s.Position,site.Position,0,0)==true then return site end
+  end
  end;return nil
 end
 -- General repeatable queue remains bounded at twelve. Reserved typed

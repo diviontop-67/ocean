@@ -5,12 +5,12 @@ local rb=require("@lune/roblox");local V=rb.Vector3
 local n=0;local function check(x,msg)n+=1;assert(x,msg or tostring(n))end
 local function near(a,b,t)return math.abs(a-b)<(t or 1e-6)end
 local geo=R.Geography(W);check(geo and R.Geography(W)==geo,"cached actual static source geometry")
-check(#geo.Landmarks==3 and #geo.Lines==35,"public harbor, home, gate, actual coast and boundary only")
+check(#geo.Landmarks==3 and #geo.Lines>100,"public harbor, home, gate, actual coast and boundary only")
 for _,site in ipairs(geo.Sites)do
  check(site.Id~="ResearchMarker"and site.Id~="MiremawAnchor","no hidden creature/target geography")
 end
 local range=R.Range
-check(R.BaseKind(geo,V.new(245,-10,95),range)=="Freshwater","entire local disk within actual fresh region")
+check(R.BaseKind(geo,V.new(355,-10,150),range)=="Freshwater","entire local disk within actual fresh region")
 check(R.BaseKind(geo,V.new(235,-14,-145),range)==nil,"mixed gate rectangle must not falsely paint whole dial")
 local center=R.Center(V.new(245.2,-12,96.1))
 check(center.X==246 and center.Z==96,"bounded two stud cache center")
@@ -33,11 +33,9 @@ local tangent=R.ClipSegment(center,V.new(center.X-1000,0,center.Z+range*2*R.Disc
 check(tangent==nil,"outward tangent does not create edge leak")
 local edge=R.Edge(center,V.new(center.X+500,0,center.Z),range,.08)
 check(edge and edge.Heading==90 and near(edge.V,.5)and R.InDisc(edge.U,edge.V,.08),"true offscreen bearing only")
-local byKind={}
-for _,box in ipairs(geo.Rects)do byKind[box.Kind]=box end
 local maxSpans=0;local tested=0
 -- Full finite original world, including perimeter/shore and both salinities.
-for x=-165,650,46 do for z=-365,400,44 do
+for x=-580,580,40 do for z=-365,580,40 do
  local c=R.Center(V.new(x,-10,z));local spans=R.Spans(geo,c,range)
  maxSpans=math.max(maxSpans,#spans);tested+=1
  check(#spans<=R.MaxSpans,"fixed pooled span budget")
@@ -46,18 +44,22 @@ for x=-165,650,46 do for z=-365,400,44 do
   local worldX=c.X+(s.X+s.W*.5-.5)*range*2
   local worldZ=c.Z+(s.Y+s.H*.5-.5)*range*2
   if s.Kind=="Freshwater"or s.Kind=="Saltwater"then
-   local reg=W.RegionAt(V.new(worldX,0,worldZ));check(reg and reg.WaterType==s.Kind,"exact actual water-region colour")
+   local reg=W.RegionFootprintAt(V.new(worldX,0,worldZ));check(reg and reg.WaterType==s.Kind,"exact actual water-region colour")
   elseif s.Kind=="Land"or s.Kind=="LandCore"then
    check(require("../src/overhaul_ui/OverhaulUIMapRules").IsLand(W,V.new(worldX,0,worldZ)),"actual shoreline fill")
   elseif W.ZoneAt and (s.Kind=="SunlitShelf"or s.Kind=="Rootmaze"or s.Kind=="DeepGrotto"or s.Kind=="SaltglassReach")then
-   local box=byKind[s.Kind]
-   check(box and worldX>=box.MinX-.001 and worldX<=box.MaxX+.001 and worldZ>=box.MinZ-.001 and worldZ<=box.MaxZ+.001,"truthful actual habitat footprint")
+   local zone=W.ZoneFootprintAt(worldX,worldZ)
+   check(zone and zone.Id==s.Kind,"truthful actual habitat footprint")
   end
  end
- for _,l in ipairs(R.Coast(geo,c,range))do check(R.InDisc(l.U1,l.V1)and R.InDisc(l.U2,l.V2),"real coastline/wall clipped")end
+ local coast=R.Coast(geo,c,range);check(#coast<=R.MaxCoast,"bounded true coast and arc pool");for _,l in ipairs(coast)do check(R.InDisc(l.U1,l.V1)and R.InDisc(l.U2,l.V2),"real coastline/wall clipped")end
  check(#R.Relief(geo,c,range)<=R.MaxRelief,"bounded authentic relief")
 end end
 check(maxSpans>20,"actual detailed local terrain bands not a blank chart")
+for _,p in ipairs({V.new(0,-14,230),V.new(-200,-14,80),V.new(200,-14,80),V.new(0,-35,340),V.new(-330,-35,100),V.new(0,-83,500),V.new(235,-14,-145),V.new(285,-24,-260)})do
+ check(#R.Spans(geo,R.Center(p),range)>0,"actual water never blank in pooled minimap")
+end
+check(R.BaseKind(geo,V.new(525,-10,300),range)==nil,"outer curved void not filled by broad region box")
 local now=1800000000
 local state={WorldSessionId="World",OwnerUserId=67,Generation=2,VehicleId="Sub",ExpeditionId="Trip",FrameId="KRAKEN-04",Phase="Flight",Position=V.new(245,-12,95),LookVector=V.new(1,0,0),Now=now}
 center=R.Center(state.Position)
