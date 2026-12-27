@@ -182,7 +182,7 @@ function T.button(parent,name,text,style,icon,callback)
   l.TextStrokeColor3=P.Outline;l.TextStrokeTransparency=if self.Enabled then .05 else .40
  end
  function rec:setIcon(key)
-  if not i or key==self.IconKey then return end;local position,size=i.Position,i.Size;i:Destroy();i=T.icon(b,key,P.Ink);i.Position=position;i.Size=size;self.Icon=i;self.IconKey=key;self:set(l.Text,self.Enabled,self.Style,true)
+  if not i or key==self.IconKey then return end;local position,size=i.Position,i.Size;if self.HudVisual and type(self.HudVisual.ReleaseIcon)=="function"then self.HudVisual.ReleaseIcon(i)end;i:Destroy();i=T.icon(b,key,P.Ink);i.Position=position;i.Size=size;self.Icon=i;self.IconKey=key;self:set(l.Text,self.Enabled,self.Style,true)
  end
  b.SelectionGained:Connect(function()if rec.Enabled then e.Thickness=3.8;innerEdge.Color=P.White;e.Color=P.Gold end end)
  b.SelectionLost:Connect(function()rec:set(l.Text,rec.Enabled,rec.Style,true)end)

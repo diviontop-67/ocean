@@ -111,6 +111,90 @@ function L.packDesktopGear(m,visible)
  for i,key in ipairs(keys)do out[key]=rect(left+(i-1)*(row.Size+row.Gap),row.Y,row.Size,row.Size)end
  return out
 end
+-- STYLE B independent candidate: desktop single aligned action dock and
+-- a compact staggered two-row thumb island. The center ocean stays open;
+-- the true safe rectangle, existing touch targets and skill fallback remain.
+local function simulatorHud(m,opts)
+ local s=m.Safe;local x,y,w,h=s.X,s.Y,s.W,s.H;local right,bottom=x+w,y+h
+ if m.Portrait or h<255 or w<610 or (not m.Touch and w<940) then return nil end
+ local p=h<330 and 8 or 12;local gap=h<330 and 10 or 12
+ local bx,by=right-p,bottom-p;local edge=3
+ local giant=opts.GiantCargo==true;local groupH=giant and 120 or 104;local podsH=giant and 48 or 32
+ m.StyleB=true;m.DirectAttacks=true
+ if m.Touch then
+  local joy=math.clamp(math.floor(h*.27+.5),76,96);local attack=math.clamp(math.floor(h*.235+.5),72,88);local catch=math.clamp(math.floor(attack*.79+.5),56,68)
+  local k=(h>=330 and w>=760)and 48 or 46;local scan=math.max(48,k+4)
+  m.LeftStick=rect(x+p,by-joy,joy,joy);m.RightStick=rect(bx-joy,by-joy,joy,joy)
+  local attackY=by-joy-gap-attack
+  local depthX=bx-2*k-gap
+  m.Weapon2=rect(math.min(m.RightStick.X,depthX)-gap-attack,attackY,attack,attack)
+  m.Weapon1=rect(m.Weapon2.X-gap-attack,attackY,attack,attack)
+  m.Primary=rect(m.RightStick.X-gap-catch,by-catch,catch,catch)
+  m.Secondary=rect(m.Primary.X-gap-k,by-k,k,k)
+  m.Sonar=rect(m.Secondary.X-gap-scan,by-scan,scan,scan)
+  m.Ability=rect(m.Weapon1.X-gap-k,attackY+(attack-k)*.5,k,k)
+  m.AimToggle=m.Sonar
+  local depthY=m.RightStick.Y-gap-k
+  m.Rise=rect(depthX,depthY,k,k);m.Dive=rect(depthX+k+gap,depthY,k,k)
+  local rollY=m.LeftStick.Y-gap-k
+  m.RollLeft=rect(m.LeftStick.X,rollY,k,k);m.RollRight=rect(m.LeftStick.X+k+gap,rollY,k,k)
+  -- A complete minimap stays high-right, separate from both rows.
+  local d=math.min(math.clamp(math.floor(h*.31+.5),88,116),attackY-y-gap-edge)
+  if d<72 or m.Weapon2.X+m.Weapon2.W>depthX or m.Sonar.X<m.RollRight.X+m.RollRight.W+gap then return nil end
+  m.MapMini=rect(right-edge-d,y+edge,d,d);m.FlightMenu=rect(right-edge-78,y+edge,78,44)
+  local sw=math.min(188,m.Ability.X-gap-(x+edge))
+  if sw<132 or y+edge+groupH>rollY-gap then return nil end
+  m.Status=rect(x+edge,y+edge,sw,62);m.Pods=rect(x+edge,y+edge+groupH-podsH,sw,podsH)
+ else
+  local k=72;local nav=62;m.UniformActions=true
+  -- Three desktop-only navigation tiles at the bottom left; status is
+  -- genuinely raised to the upper left, no enclosure/banner/wallet.
+  for i,key in ipairs({'Cargo','Index','Journal'})do m[key]=rect(x+p+(i-1)*(nav+gap),by-nav,nav,nav)end
+  local sy=y+edge;local sw=math.min(240,math.floor(w*.24))
+  m.Status=rect(x+edge,sy,sw,62);m.Pods=rect(x+edge,sy+groupH-podsH,sw,podsH)
+  local rowY=by-k
+  m.Weapon2=rect(bx-k,rowY,k,k);m.Weapon1=rect(m.Weapon2.X-gap-k,rowY,k,k)
+  m.Primary=rect(m.Weapon1.X-gap-k,rowY,k,k);m.Secondary=rect(m.Primary.X-gap-k,rowY,k,k)
+  m.DesktopGearRow={Right=m.Secondary.X-gap,Y=rowY,Size=k,Gap=gap}
+  m.Ability=rect(m.DesktopGearRow.Right-k,rowY,k,k);m.Sonar=rect(m.Ability.X-gap-k,rowY,k,k)
+  if m.Sonar.X<m.Journal.X+m.Journal.W+gap then return nil end
+  local d=math.clamp(math.floor(h*.194+.5),110,148);m.MapMini=rect(right-edge-d,y+edge,d,d)
+ end
+ local left=m.Status.X+m.Status.W+gap;local rn=m.MapMini.X-gap
+ local tw=math.min(m.Touch and 284 or 356,rn-left)
+ if tw<136 then return nil end
+ local tx=math.clamp(x+(w-tw)*.5,left,rn-tw)
+ m.Target=rect(tx,y+edge,tw,62);m.Notice=rect(tx,y+edge,tw,56);m.Tutorial=m.Notice;m.ObjectiveDetail=m.Target
+ m.Reticle=rect(x+w*.5-44,y+h*.43-44,88,88)
+ -- No fallback into a cramped or intersecting modern lane.
+ local ids={'Status','Pods','Target','MapMini','Primary','Secondary','Weapon1','Weapon2','Sonar','Ability','LeftStick','RightStick','RollLeft','RollRight','Rise','Dive','Cargo','Index','Journal'}
+ for i,id in ipairs(ids)do local a=m[id];if a then
+  if not L.inside(a,s)then return nil end
+  for j=i+1,#ids do local b=m[ids[j]];if b and L.overlap(a,b)then return nil end end
+ end end
+ if opts.Challenge then
+  m.MapMini=nil;m.FlightMenu=nil;m.Attack=nil
+  if m.Touch then
+   local gl=m.Status.X+m.Status.W+gap;local gr=bx;local gw=math.min(360,gr-gl)
+   if gw<180 then return nil end
+   local center=math.clamp(x+w*.5,gl+gw*.5,gr-gw*.5)
+   m.Challenge=rect(center-gw*.5,y+edge,gw,58)
+   local al=m.LeftStick.X+m.LeftStick.W+gap;local ar=m.RightStick.X-gap
+   local cancel=ar-al>=240 and 70 or 58;local hold=math.min(176,ar-al-cancel-gap)
+   if hold<44 then return nil end
+   m.Primary=rect(ar-hold,by-54,hold,54);m.Secondary=rect(ar-hold-gap-cancel,by-54,cancel,54)
+  else
+   local gl=m.Journal.X+m.Journal.W+gap;local gr=bx;local gw=math.min(380,gr-gl)
+   local center=math.clamp(x+w*.55,gl+gw*.5,gr-gw*.5);local py=by-54
+   m.Challenge=rect(center-gw*.5,py-68,gw,58)
+   local cancel,hold=76,176;local ax=center-(cancel+hold+gap)*.5
+   m.Secondary=rect(ax,py,cancel,54);m.Primary=rect(ax+cancel+gap,py,hold,54)
+  end
+  local active={'Status','Pods','Primary','Secondary','Challenge','LeftStick','RightStick','Rise','Dive','RollLeft','RollRight','Cargo','Index','Journal'}
+  for i,id in ipairs(active)do local a=m[id];if a then if not L.inside(a,s)then return nil end;for j=i+1,#active do if m[active[j]] and L.overlap(a,m[active[j]])then return nil end end end end
+ end
+ m.VoyageHud=true;return m
+end
 function L.layout(width,height,insets,input,mode,opts)
  local s=L.safe(width,height,insets);local x,y,w,h=s.X,s.Y,s.W,s.H;local right,bottom=x+w,y+h
  local p=if w<500 then 8 else 12;local gap=if w<500 then 4 else 8
@@ -118,7 +202,7 @@ function L.layout(width,height,insets,input,mode,opts)
  local m={Safe=s,Compact=compact,Portrait=portrait,Touch=touch,Mode=mode,GiantCargo=opts.GiantCargo==true}
  if mode=="Crash" then local cw=math.min(540,w-2*p);m.Crash=rect(x+(w-cw)/2,y+h*.24,cw,92);return m end
  if mode=="Recovery" then local cw=math.min(440,w-2*p);local ch=math.min(230,h-2*p);m.Recovery=rect(x+(w-cw)/2,y+(h-ch)/2,cw,ch);return m end
- if flight(mode) then local modern=voyageHud(table.clone(m),opts);if modern then return modern end end
+ if flight(mode) then local modern=simulatorHud(table.clone(m),opts) or voyageHud(table.clone(m),opts);if modern then return modern end end
  local topY=y+p;local available=w-2*p;local oneRow=w>=570
  if oneRow then
   -- One small top rail. Map has its own icon at desktop/tablet widths;

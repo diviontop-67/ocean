@@ -591,6 +591,61 @@
       "source": "src/overhaul_ui/OverhaulUIIconArt.luau",
       "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIIconArt",
       "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/HudAtlasManifest.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.HudAtlasManifest",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/HudAtlasPage1.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.HudAtlasPage1",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/HudAtlasPage2.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.HudAtlasPage2",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/HudAtlasPayload1_1.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.HudAtlasPayload1_1",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/HudAtlasPayload1_2.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.HudAtlasPayload1_2",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/HudAtlasPayload1_3.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.HudAtlasPayload1_3",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/HudAtlasPayload1_4.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.HudAtlasPayload1_4",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/HudAtlasPayload2_1.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.HudAtlasPayload2_1",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/HudAtlasPayload2_2.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.HudAtlasPayload2_2",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/HudAtlasPayload2_3.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.HudAtlasPayload2_3",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/HudRasterPreview.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.HudRasterPreview",
+      "class": "ModuleScript"
     }
   ]
 }

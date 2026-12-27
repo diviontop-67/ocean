@@ -22,8 +22,9 @@ end
 eq(h.Hull.Icon:GetAttribute("TT_IconArtKey"),"Health")
 eq(h.Shield.Icon:GetAttribute("TT_IconArtKey"),"Shield")
 eq(h.Cargo.Icon:GetAttribute("TT_IconArtKey"),"Cargo")
+eq(h.Hull.Icon:GetAttribute("TT_StyleBSprite"),"Health");eq(h.Shield.Icon:GetAttribute("TT_StyleBSprite"),"Shield");eq(h.Cargo.Icon:GetAttribute("TT_StyleBSprite"),"Cargo")
 for _,row in ipairs({h.Hull,h.Shield,h.Cargo})do
- eq(row.Icon:GetAttribute("TT_HudSoftOriginal"),row.Icon:GetAttribute("TT_IconArtKey"));check(math.abs(row.Label.TextStrokeTransparency-.55)<1e-5);check(math.abs(row.Number.TextStrokeTransparency-.55)<1e-5)
+ eq(row.Icon:GetAttribute("TT_HudSoftOriginal"),row.Icon:GetAttribute("TT_IconArtKey"));check(math.abs(row.Label.TextStrokeTransparency-.24)<1e-5);check(math.abs(row.Number.TextStrokeTransparency-.24)<1e-5)
  for _,node in ipairs(row.Icon:GetChildren())do
   check(node:GetAttribute("TT_IconInk")~=true)
   local stroke=node:FindFirstChildOfClass("UIStroke");if stroke then check(stroke.Thickness<=.91 and math.max(stroke.Color.R,stroke.Color.G,stroke.Color.B)>.26)end
@@ -95,17 +96,17 @@ for _,d0 in ipairs({72,78,86})do
  check(action.Text.TextSize>=12 and action.Text.TextSize<=16)
  check(action.Icon.Position.Y.Offset+action.Icon.Size.Y.Offset<=action.Text.Position.Y.Offset+1,"no overlapping action art")
 end
-eq(action.Icon:GetAttribute("TT_HudIconArtKey"),"BubbleRepeater");check(math.abs(action.Text.TextStrokeTransparency-.55)<1e-5)
+eq(action.Icon:GetAttribute("TT_HudIconArtKey"),"BubbleRepeater");check(math.abs(action.Text.TextStrokeTransparency-.15)<1e-5)
 local setCount=action.Callbacks;local actionNodes=#action.Object:GetDescendants()
 for _=1,50 do H.StyleAction(action,T,"Attack",{W=86,H=86});action:set("ATTACK",true,"primary")end
 eq(action.Callbacks,setCount);eq(#action.Object:GetDescendants(),actionNodes)
 action:set("COOLDOWN",false,"hud");eq(action.Object.Active,false);eq(action.Object.Interactable,false);eq(action.Icon:GetAttribute("TT_IconEnabled"),false)
-action:setIcon("SonicDisruptor");eq(action.Icon:GetAttribute("TT_IconArtKey"),"SonicDisruptor");eq(action.Icon:GetAttribute("TT_HudIconArtKey"),"SonicDisruptor");eq(action.Icon.Size.X.Offset,53)
+action:setIcon("SonicDisruptor");eq(action.Icon:GetAttribute("TT_IconArtKey"),"SonicDisruptor");eq(action.Icon:GetAttribute("TT_HudIconArtKey"),"SonicDisruptor");eq(action.Icon.Size.X.Offset,54)
 action:set("ATTACK",true,"primary");eq(action.Object.Active,true);eq(action.Icon:GetAttribute("TT_IconEnabled"),true)
 local wrapped=action.set
 H.ResetAction(action);eq(action.HudVisual.Active,false);eq(action.Icon.Size,originalIconSize);eq(action.Text.Size,originalTextSize);eq(action.Icon.AnchorPoint,originalAnchor);eq(action.Icon:GetAttribute("TT_HudIconArtKey"),nil);eq(action.Icon:GetAttribute("TT_IconArtKey"),"SonicDisruptor")
 H.ResetAction(action);eq(action.set,wrapped)
-H.StyleAction(action,T,"Attack",{W=86,H=86});eq(action.HudVisual.Active,true);eq(action.set,wrapped);eq(action.Icon.Size.X.Offset,53);eq(action.Icon:GetAttribute("TT_HudIconArtKey"),"SonicDisruptor")
+H.StyleAction(action,T,"Attack",{W=86,H=86});eq(action.HudVisual.Active,true);eq(action.set,wrapped);eq(action.Icon.Size.X.Offset,54);eq(action.Icon:GetAttribute("TT_HudIconArtKey"),"SonicDisruptor")
 local cap=record("Capture","Grab")
 for _,d0 in ipairs({56,61,67})do local r0={X=0,Y=0,W=d0,H=d0};T.place(cap.Object,r0);H.StyleAction(cap,T,"Capture",r0);cap:set("CAPTURE",true,"primary");bounds(cap.Icon,cap.Object);bounds(cap.Text,cap.Object);check(cap.Icon.Size.X.Offset>=34 and cap.Icon.Size.X.Offset<=42)end
 -- Actual modern 640/720/844 challenge layout allocates 184x54.
@@ -147,9 +148,9 @@ end
 -- Same actual control can return to a touch screen (device change) without
 -- retaining desktop glyph sizes or recursively attaching style setters.
 local result=action.set
-H.StyleAction(action,T,"Attack",{W=86,H=86},false);eq(action.set,result);eq(action.Icon.Size.X.Offset,53)
+H.StyleAction(action,T,"Attack",{W=86,H=86},false);eq(action.set,result);eq(action.Icon.Size.X.Offset,54)
 local nav=record("More","More");local originalNavStroke=nav.Text.TextStrokeTransparency
-local n0=#nav.Icon:GetDescendants();H.StyleAction(nav,T,"Nav",{W=44,H=44});eq(nav.Icon:GetAttribute("TT_HudSoftOriginal"),"More");check(math.abs(nav.Text.TextStrokeTransparency-.55)<1e-5)
+local n0=#nav.Icon:GetDescendants();H.StyleAction(nav,T,"Nav",{W=44,H=44});eq(nav.Icon:GetAttribute("TT_HudSoftOriginal"),"More");check(math.abs(nav.Text.TextStrokeTransparency-.15)<1e-5)
 for _,node in ipairs(nav.Icon:GetChildren())do local stroke=node:FindFirstChildOfClass("UIStroke");if stroke then check(stroke.Thickness<=.91 and math.max(stroke.Color.R,stroke.Color.G,stroke.Color.B)>.26)end end
 H.ResetAction(nav);eq(nav.Icon:GetAttribute("TT_HudSoftOriginal"),nil);eq(nav.Text.TextStrokeTransparency,originalNavStroke);eq(#nav.Icon:GetDescendants(),n0)
 local restored=0;for _,node in ipairs(nav.Icon:GetChildren())do local stroke=node:FindFirstChildOfClass("UIStroke");if stroke and stroke.Thickness>1.2 then restored+=1 end end;check(restored>0,"original non-flight glyph restored")
@@ -158,10 +159,11 @@ local count=0;for _ in pairs(A.Keys)do count+=1 end;eq(count,40,"all approved ar
 -- without replacing the underlying real equipped identity or the prior scan.
 for _,name in ipairs({"Weapon1","Weapon2"})do
  local attackSlot=record(name,name);H.StyleAction(attackSlot,T,"Attack",{W=86,H=86})
- eq(attackSlot.Icon:GetAttribute("TT_HudIconArtKey"),"AttackFist");eq(attackSlot.Icon:GetAttribute("TT_IconArtKey"),name)
- attackSlot:set("ATTACK "..name:sub(-1),true,"hud");check(math.abs(attackSlot.Text.TextStrokeTransparency-.55)<1e-5)
- H.ResetAction(attackSlot);eq(attackSlot.Icon:GetAttribute("TT_HudIconArtKey"),nil);eq(attackSlot.Icon:GetAttribute("TT_IconArtKey"),name)
+ eq(attackSlot.Icon:GetAttribute("TT_HudIconArtKey"),"AttackFist");eq(attackSlot.Icon:GetAttribute("TT_IconArtKey"),name);eq(attackSlot.Icon:GetAttribute("TT_StyleBSprite"),"AttackFist")
+ attackSlot:set("ATTACK "..name:sub(-1),true,"hud");check(math.abs(attackSlot.Text.TextStrokeTransparency-.15)<1e-5)
+ H.ResetAction(attackSlot);eq(attackSlot.Icon:GetAttribute("TT_HudIconArtKey"),nil);eq(attackSlot.Icon:GetAttribute("TT_IconArtKey"),name);eq(attackSlot.Icon:GetAttribute("TT_StyleBSprite"),nil);eq(attackSlot.HudVisual.LabelPlate.Visible,false)
 end
+local net=record("Primary","Grab");H.StyleAction(net,T,"Capture",{W=72,H=72},true);eq(net.Icon:GetAttribute("TT_StyleBSprite"),"Net");eq(net.Icon:GetAttribute("TT_IconArtKey"),"Grab");net:setIcon("Home");eq(net.Icon:GetAttribute("TT_StyleBSprite"),"Dock");eq(net.Icon:GetAttribute("TT_HudIconArtKey"),"Dock");eq(net.Icon:GetAttribute("TT_IconArtKey"),"Home")
 local scan=record("Sonar","Sonar");H.StyleAction(scan,T,"Secondary",{W=44,H=44});eq(scan.Icon:GetAttribute("TT_HudIconArtKey"),nil);eq(scan.Icon:GetAttribute("TT_HudSoftOriginal"),"Sonar")
 -- Single slim true chase track with generic Fish and one accepted % only.
 local skill=H.CreateChallenge(root,T)
@@ -172,7 +174,7 @@ for _,sz in ipairs({{220,52},{330,58},{420,62},{240,48}})do
  for _,o in ipairs({skill.ChallengeTrack,skill.ChallengeProgressLabel})do bounds(o,skill.Object)end
  eq(skill.Object.BackgroundTransparency,1);eq(skill.Object:FindFirstChildOfClass("UIStroke"),nil)
  check(skill.ChallengeTrack.Position.Y.Offset+skill.ChallengeTrack.Size.Y.Offset<skill.ChallengeProgressLabel.Position.Y.Offset)
- eq(skill.ChallengeProgressLabel.Text,"48%");check(math.abs(skill.ChallengeProgressLabel.TextStrokeTransparency-.55)<1e-5);eq(skill.ChallengeProgress.Ratio,.489)
+ eq(skill.ChallengeProgressLabel.Text,"48%");check(math.abs(skill.ChallengeProgressLabel.TextStrokeTransparency-.24)<1e-5);eq(skill.ChallengeProgress.Ratio,.489)
  eq(skill.ChallengeTime,nil);eq(skill.ChallengeHint,nil);eq(skill.ChallengeDirection,nil)
  local labelCount=0;for _,o in ipairs(skill.Object:GetDescendants())do if o:IsA("TextLabel")then labelCount+=1 end end;eq(labelCount,1)
  check(skill.ChallengeMarker.Size.X.Offset<=2*skill.ChallengeTrack.Position.X.Offset,"target remains within card when touching either end")
@@ -195,4 +197,14 @@ for _,right in ipairs({false,true})do
  eq(old.Visible,false);eq(k.Position,p0);eq(k.Size,s0);eq(j.Axes,axes);eq(b.Active,true);eq(k.Active,false)
  local nodes=#b:GetDescendants();H.StyleJoystick(j,T,right);eq(#b:GetDescendants(),nodes)
 end
+-- Optional private raster attachment consumes only source-selected art.
+-- The normal path is the same native art/input. On exit the optional image
+-- releases and the ordinary category art is restored.
+local drawn,released=0,0
+local provider={Enabled=true,Draw=function(_,parent,key,on)drawn+=1;check(parent:GetAttribute("TT_StyleBSprite")==key);check(on==true or on==false)end,Release=function(_,parent)released+=1 end}
+check(H.BindPrivateRasterProvider(root,provider))
+local probe=record("Primary","Grab");H.StyleAction(probe,T,"Capture",{W=72,H=72},true)
+check(drawn==1 and probe.Icon:GetAttribute("TT_StyleBSprite")=="Net"and #probe.Icon:GetDescendants()>2)
+H.ResetAction(probe);check(released==1 and probe.Icon:GetAttribute("TT_StyleBSprite")==nil and probe.Icon:GetAttribute("TT_IconArtKey")=="Grab")
+H.UnbindPrivateRasterProvider(root)
 root:Destroy();print("Actual transparent status and chunky HUD action components: "..n.." checks passed")

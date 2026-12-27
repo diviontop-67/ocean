@@ -16,7 +16,7 @@ local goldEdge=C(220,133,37)
 local edgeByKey={BubbleRepeater=C(36,166,231),Sonar=blueEdge,SonicDisruptor=C(151,87,214),Grab=goldEdge,Claw=goldEdge,
  Net=C(45,147,198),TetherHarpoon=goldEdge,ArcLance=blueEdge,Ability=goldEdge,Aim=blueEdge,Up=C(25,161,211),Down=C(25,161,211),
  RollLeft=blueEdge,RollRight=blueEdge,ReLevel=blueEdge,Close=C(222,64,93),MoveStick=blueEdge,LookStick=C(111,195,224),
- AttackFist=C(218,105,43),Health=C(213,72,101),Hull=C(213,72,101),Shield=C(40,128,214),Cargo=C(183,103,40),Inventory=C(183,103,40),
+ AttackFist=C(218,105,43),Dock=C(190,133,61),Health=C(213,72,101),Hull=C(213,72,101),Shield=C(40,128,214),Cargo=C(183,103,40),Inventory=C(183,103,40),
  Map=C(183,123,49),Quest=C(139,100,208),Index=C(80,130,201),More=C(72,154,211),Fish=C(43,149,185)}
 local function enamelEdge(c,fallback)
  -- Preserve each face's color through a thin, low-contrast bevel; use the
@@ -47,7 +47,7 @@ function A.SoftenOriginal(parent,key,accent)
  parent:SetAttribute("TT_HudSoftOriginal",key);parent:SetAttribute("TT_IconEnabled",nil)
  return true
 end
-A.Keys=table.freeze({AttackFist=true,BubbleRepeater=true,Sonar=true,SonicDisruptor=true,Grab=true,Claw=true,Net=true,TetherHarpoon=true,ArcLance=true,Ability=true,Aim=true,Up=true,Down=true,RollLeft=true,RollRight=true,ReLevel=true,Close=true,MoveStick=true,LookStick=true})
+A.Keys=table.freeze({AttackFist=true,Dock=true,BubbleRepeater=true,Sonar=true,SonicDisruptor=true,Grab=true,Claw=true,Net=true,TetherHarpoon=true,ArcLance=true,Ability=true,Aim=true,Up=true,Down=true,RollLeft=true,RollRight=true,ReLevel=true,Close=true,MoveStick=true,LookStick=true})
 local function make(class,parent,props)
  local n=Instance.new(class);for k,v in pairs(props)do n[k]=v end;n.Parent=parent;return n
 end
@@ -125,7 +125,26 @@ function A.Draw(parent,key)
   -- An integrated light-facing facet, not a separate silhouette.
   polygon({{.61,.18},{.29,.51},{.47,.51},{.64,.36},{.57,.36}},if useCyan then ice else lightGold)
  end
- if key=="AttackFist"then
+ if key=="Dock"then
+  -- Honest source-native fallback for the new private HD Dock illustration:
+  -- an elevated, angled wood wharf, pilings and side-profile research sub
+  -- in visible blue water. No house/anchor ambiguity or fake route arrow.
+  r(.07,.43,.86,.45,blue,0,.31,true,C(85,217,250),C(38,94,184))
+  line(.15,.77,.29,.77,.045,ice);line(.68,.82,.83,.82,.045,ice)
+  r(.12,.18,.58,.28,amber,-18,.12,true,lightGold,amber)
+  r(.28,.31,.42,.16,gold,32,.12,true,lightGold,amber)
+  for _,q in ipairs({{.17,.34},{.39,.48}})do
+   r(q[1],q[2],.09,.24,amber,0,.18,true,gold,amber)
+   r(q[1],q[2]-.01,.09,.05,lightGold,0,.5)
+  end
+  for _,q in ipairs({{.27,.18},{.38,.15},{.49,.12}})do line(q[1],q[2],q[1]+.08,q[2]+.12,.018,amber)end
+  line(.57,.29,.67,.49,.025,lightGold)
+  r(.39,.57,.13,.19,blue,-10,.13,true)
+  r(.54,.44,.20,.18,gold,-10,.24,true,lightGold,amber)
+  r(.44,.52,.48,.27,gold,-10,.50,true,lightGold,amber)
+  disk(.72,.57,.14,blue,true,ice,blue);disk(.58,.59,.10,blue,true,ice,blue)
+  line(.51,.58,.62,.56,.027,white)
+ elseif key=="AttackFist"then
   -- Original clenched-fist emblem, purely a generic arcade action cue.
   -- Four connected rounded upper knuckles, wrapping thumb and wrist.
   local skin=C(255,181,78);local shade=C(222,110,45);local pale=C(255,230,153);local bright=C(255,200,97)

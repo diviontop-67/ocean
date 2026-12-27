@@ -750,7 +750,12 @@ capture=Capture.new({RequestRemote=R.SubCaptureRequest,StateRemote=R.SubCaptureS
 		local target=view.Target
 		flight:setCaptureTarget(target and (target.AnchorPoint or target.Position));flight:setCapturePresentation(view)
 	end})
-ui=UI.new({Player=player,OwnerUserId=player:GetAttribute("TT_V12OwnerKey"),World=Workspace,WorldConfig=WorldConfig,Actions=actions,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Templates=Templates,Settings=settings})
+-- Private local dynamic-image smoke is separately explicit and Studio-only.
+-- A real verified imported static atlas can work without this flag. No
+-- security setting/asset ID/upload is created by the client.
+local allowHudRasterQA=false
+if qa then local ok,enabled=pcall(function()return script:GetAttribute("TT_AllowLocalHudRasterQA")end);allowHudRasterQA=ok and enabled==true end
+ui=UI.new({Player=player,OwnerUserId=player:GetAttribute("TT_V12OwnerKey"),World=Workspace,WorldConfig=WorldConfig,Actions=actions,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Templates=Templates,Settings=settings,AllowLocalHudRasterQA=allowHudRasterQA})
 ui:setSession(sid);ui:start()
 local function syncAcceptedProfile()
     local state=ui.Model.Private

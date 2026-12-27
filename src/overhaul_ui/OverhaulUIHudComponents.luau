@@ -6,8 +6,39 @@ local H={}
 local HudArt=require(script.Parent.OverhaulUIHudIconArt)
 local OriginalArt=require(script.Parent.OverhaulUIIconArt)
 local C=Color3.fromRGB
-local textEdge=C(12,43,68)
-local textEdgeTransparency=.55
+local textEdge=C(5,25,58)
+local textEdgeTransparency=.24
+-- Exact source-selected original sprite key for the optional HD artwork.
+-- The native fallback remains present and usable by default. Only an
+-- explicitly installed private Studio QA provider may add ImageLabel art.
+local rasters=setmetatable({},{__mode="k"})
+local function providerFor(parent)
+ if not next(rasters)then return nil end
+ local node=parent
+ while node do local provider=rasters[node];if provider then return provider end;node=node.Parent end
+ return nil
+end
+-- One chart/flight UI screen owns its provider. Never change another
+-- controller's art, or enable native APIs here.
+function H.BindPrivateRasterProvider(root,provider)
+ if not root or type(provider)~="table"or provider.Enabled~=true then return false end
+ rasters[root]=provider;return true
+end
+function H.UnbindPrivateRasterProvider(root)if root then rasters[root]=nil end end
+local function sprite(parent,key,enabled)
+ if not parent then return end
+ if parent:GetAttribute("TT_StyleBSprite")~=key then parent:SetAttribute("TT_StyleBSprite",key)end
+ local disabled=enabled==false
+ if parent:GetAttribute("TT_StyleBSpriteDisabled")~=disabled then parent:SetAttribute("TT_StyleBSpriteDisabled",disabled)end
+ local raster=providerFor(parent)
+ if raster and type(raster.Draw)=="function"then pcall(raster.Draw,raster,parent,key,not disabled)end
+end
+H.MarkSprite=sprite
+function H.ClearSprite(parent)
+ if not parent then return end
+ local raster=providerFor(parent);if raster and type(raster.Release)=="function"then pcall(raster.Release,raster,parent)end
+ parent:SetAttribute("TT_StyleBSprite",nil);parent:SetAttribute("TT_StyleBSpriteDisabled",nil)
+end
 local function finite(n)return type(n)=="number"and n==n and math.abs(n)<math.huge end
 local function changed(o,k,v)if o[k]~=v then o[k]=v end end
 local function fraction(a,b)
@@ -32,14 +63,14 @@ local function meter(T,parent,name,iconKey,tone,label)
  local p=T.Colors
  local row=passive(T,parent,name,3)
  local icon=T.icon(row,iconKey,p.White)
- HudArt.SoftenOriginal(icon,iconKey);OriginalArt.SetEnabled(icon,true)
+ HudArt.SoftenOriginal(icon,iconKey);OriginalArt.SetEnabled(icon,true);sprite(icon,iconKey,true)
  local title=text(T,row,name.."Label",label,14,false)
  local number=text(T,row,name.."Number","—",14,true)
- local track=T.make("Frame",row,{Name="Track",BackgroundColor3=p.HudBottom,BorderSizePixel=0,Active=false,Selectable=false,Interactable=false,ZIndex=4})
- T.round(track,99);local rim=T.edge(track,p.Outline,1.7,.05)
+ local track=T.make("Frame",row,{Name="Track",BackgroundColor3=C(8,25,57),BorderSizePixel=0,Active=false,Selectable=false,Interactable=false,ZIndex=4})
+ T.round(track,99);local rim=T.edge(track,C(5,16,41),2,.02)
  local fill=T.make("Frame",track,{Name="ActualFill",Size=UDim2.fromScale(0,1),BackgroundColor3=p.White,BorderSizePixel=0,ClipsDescendants=true,Active=false,Selectable=false,Interactable=false,ZIndex=5})
  T.round(fill,99)
- local gradient=T.gradient(fill,tone:Lerp(p.White,.22),tone)
+ local gradient=T.gradient(fill,tone:Lerp(p.White,.40),tone)
  -- A single soft highlight on the real fill, not a faceted/shiny panel.
  local gleam=T.make("Frame",fill,{Name="FillHighlight",Position=UDim2.new(.06,0,0,1),Size=UDim2.new(.88,0,0,1),BackgroundColor3=p.White,BackgroundTransparency=.57,BorderSizePixel=0,Active=false,Selectable=false,Interactable=false,ZIndex=6})
  T.round(gleam,99)
@@ -98,7 +129,7 @@ local function layoutRow(T,r,w,h,extra,giant)
  local compact=isCargo and w<166
  local barH=if compact then 7 else math.clamp(math.floor(mainH*.31),7,11)
  local textH=math.max(10,mainH-barH-3)
- local size=math.clamp(math.floor(textH*.83)+(extra or 0),math.min(12,textH),math.min(18,textH))
+ local size=math.clamp(math.floor(textH*.83)+(extra or 0),math.min(12,textH),math.min(19,textH))
  local labelW=if isCargo then math.min(44,math.floor((w-lane)*.35))else math.floor((w-lane)*.49)
  T.place(r.Icon,{X=0,Y=math.floor((mainH-iconSize)/2),W=iconSize,H=iconSize})
  if compact then
@@ -191,17 +222,17 @@ end
 function H.CreateChallenge(parent,T)
  local p=T.Colors
  local card=passive(T,parent,"Challenge",5);card.Visible=false
- local track=T.make("Frame",card,{Name="SkillTrack",BackgroundColor3=C(5,33,62),BackgroundTransparency=.08,BorderSizePixel=0,ZIndex=7,Active=false,Selectable=false,Interactable=false,ClipsDescendants=false})
- track:SetAttribute("HUDTransparency",.08);T.round(track,8);T.edge(track,C(74,169,213),1.4,.08)
+ local track=T.make("Frame",card,{Name="SkillTrack",BackgroundColor3=C(6,24,68),BackgroundTransparency=.04,BorderSizePixel=0,ZIndex=7,Active=false,Selectable=false,Interactable=false,ClipsDescendants=false})
+ track:SetAttribute("HUDTransparency",.04);T.round(track,10);T.edge(track,C(105,211,255),2.5,.04)
  local band=T.make("Frame",track,{Name="ControlBand",BackgroundColor3=p.White,BorderSizePixel=0,ZIndex=9,Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(.4,1),Active=false,Selectable=false,Interactable=false})
- T.round(band,7);local bandRim=T.edge(band,p.Cyan,1.5,.05);T.gradient(band,C(69,221,183),C(15,149,137))
+ T.round(band,9);local bandRim=T.edge(band,C(202,255,228),1.7,.05);T.gradient(band,C(96,255,197),C(11,169,167))
  local marker=passive(T,track,"MovingMarker",12);marker.AnchorPoint=Vector2.new(.5,.5);marker.Position=UDim2.fromScale(.5,.5)
  -- Existing approved generic tapered Fish silhouette with a warm enamel
  -- color only for this marker. Its center is the actual normalized target;
  -- no species, hidden target data, conversion or local reward logic.
  local fish=T.icon(marker,"Fish",C(255,199,65));fish.Size=UDim2.fromScale(1,1);fish.Position=UDim2.fromScale(0,0)
- HudArt.SoftenOriginal(fish,"Fish",C(216,142,49));OriginalArt.SetEnabled(fish,true)
- local value=text(T,card,"CapturePercent","0%",18,false);value.TextXAlignment=Enum.TextXAlignment.Center
+ HudArt.SoftenOriginal(fish,"Fish",C(216,142,49));OriginalArt.SetEnabled(fish,true);sprite(fish,"SkillFish",true)
+ local value=text(T,card,"CapturePercent","0%",20,false);value.TextXAlignment=Enum.TextXAlignment.Center
  local progress={Ratio=0}
  function progress:set(ratio)
   if not finite(ratio)then changed(value,"Text","—");self.Ratio=nil;return end
@@ -228,7 +259,9 @@ end
 
 local function restoreHudIcon(rec,T)
  local icon=rec.Icon
- if not icon or (icon:GetAttribute("TT_HudIconArtKey")==nil and icon:GetAttribute("TT_HudSoftOriginal")==nil)then return end
+ if not icon then return end
+ H.ClearSprite(icon)
+ if icon:GetAttribute("TT_HudIconArtKey")==nil and icon:GetAttribute("TT_HudSoftOriginal")==nil then return end
  icon:ClearAllChildren()
  icon:SetAttribute("TT_HudIconArtKey",nil);icon:SetAttribute("TT_HudSoftOriginal",nil)
  icon:SetAttribute("TT_IllustratedIcon",nil);icon:SetAttribute("TT_IconArtKey",nil);icon:SetAttribute("TT_IconEnabled",nil)
@@ -241,10 +274,13 @@ local function dedicatedIcon(rec,T,role)
  local icon=rec.Icon
  if not icon then return end
  local actualAttack=role=="Attack"and(rec.Object.Name=="Weapon1"or rec.Object.Name=="Weapon2")
- local key=if actualAttack then "AttackFist"elseif rec.Object.Name=="AimToggle"then "Aim"else rec.IconKey
+ local actualNet=rec.Object.Name=="Primary"and(rec.IconKey=="Grab"or rec.IconKey=="Claw")
+ local actualDock=rec.Object.Name=="Primary"and rec.IconKey=="Home"
+ local key=if actualAttack then "AttackFist"elseif actualNet then "Net"elseif actualDock then "Dock"elseif rec.Object.Name=="AimToggle"then "Aim"else rec.IconKey
+ local spriteKey=key
  if role=="Nav"or rec.Object.Name=="Sonar"or not HudArt.Keys[key]or not OriginalArt.Keys[rec.IconKey]then
   if icon:GetAttribute("TT_HudIconArtKey")~=nil then restoreHudIcon(rec,T)end
-  HudArt.SoftenOriginal(icon,rec.IconKey);OriginalArt.SetEnabled(icon,rec.Enabled~=false);return
+  HudArt.SoftenOriginal(icon,rec.IconKey);OriginalArt.SetEnabled(icon,rec.Enabled~=false);sprite(icon,spriteKey,rec.Enabled~=false);return
  end
  if icon:GetAttribute("TT_HudIconArtKey")~=key then
   icon:ClearAllChildren();icon:SetAttribute("TT_HudIconArtKey",nil);icon:SetAttribute("TT_HudSoftOriginal",nil)
@@ -253,7 +289,7 @@ local function dedicatedIcon(rec,T,role)
   -- enabled-state tint protocol; never change gameplay association.
   icon:SetAttribute("TT_IllustratedIcon",true);icon:SetAttribute("TT_IconArtKey",rec.IconKey);icon:SetAttribute("TT_IconEnabled",nil)
  end
- OriginalArt.SetEnabled(icon,rec.Enabled~=false)
+ OriginalArt.SetEnabled(icon,rec.Enabled~=false);sprite(icon,spriteKey,rec.Enabled~=false)
 end
 
 -- One passive visual treatment for the actual existing moving thumb.
@@ -264,17 +300,17 @@ function H.StyleJoystick(j,T,right)
  local b,k=j.Object,j.Knob;local p=T.Colors
  local previous=b:FindFirstChild(if right then "Icon_Sonar"else "Icon_Sub")
  if previous then previous.Visible=false end
- b.BackgroundColor3=p.White;b.BackgroundTransparency=.26;b:SetAttribute("HUDTransparency",.26)
+ b.BackgroundColor3=p.White;b.BackgroundTransparency=.12;b:SetAttribute("HUDTransparency",.12)
  local baseEdge=b:FindFirstChildOfClass("UIStroke");if baseEdge then baseEdge.Color=p.Outline;baseEdge.Thickness=3.2;baseEdge.Transparency=.06 end
- T.gradient(b,C(34,107,162),C(5,29,67))
- local ring=passive(T,b,"JoystickOuterRing",5);ring.Position=UDim2.fromScale(.052,.052);ring.Size=UDim2.fromScale(.896,.896);T.round(ring,99);T.edge(ring,C(65,177,244),1.7,.16)
- local inner=passive(T,b,"JoystickInnerRing",5);inner.Position=UDim2.fromScale(.20,.20);inner.Size=UDim2.fromScale(.60,.60);T.round(inner,99);T.edge(inner,C(28,92,144),1.3,.32)
+ T.gradient(b,C(51,145,207),C(6,32,85))
+ local ring=passive(T,b,"JoystickOuterRing",5);ring.Position=UDim2.fromScale(.052,.052);ring.Size=UDim2.fromScale(.896,.896);T.round(ring,99);T.edge(ring,C(133,223,255),2.5,.08)
+ local inner=passive(T,b,"JoystickInnerRing",5);inner.Position=UDim2.fromScale(.20,.20);inner.Size=UDim2.fromScale(.60,.60);T.round(inner,99);T.edge(inner,C(38,133,216),1.5,.25)
  k.BackgroundColor3=p.White;k.BackgroundTransparency=0;k.Active=false;k.Selectable=false;k.Interactable=false
  local knobEdge=k:FindFirstChildOfClass("UIStroke");if knobEdge then knobEdge.Color=p.Outline;knobEdge.Thickness=2.7;knobEdge.Transparency=0 end
- T.gradient(k,C(59,142,224),C(9,57,137))
+ T.gradient(k,C(105,207,255),C(9,75,194))
  local knobRim=passive(T,k,"ThumbBevel",k.ZIndex+1);knobRim.Position=UDim2.fromScale(.055,.055);knobRim.Size=UDim2.fromScale(.89,.89);T.round(knobRim,99);T.edge(knobRim,C(130,224,255),1.4,.10)
  local glyph=passive(T,k,"ActualThumbGlyph",k.ZIndex+2);glyph.Position=UDim2.fromScale(.12,.12);glyph.Size=UDim2.fromScale(.76,.76)
- HudArt.Draw(glyph,if right then "LookStick"else "MoveStick")
+ local thumbKey=if right then "LookStick"else "MoveStick";HudArt.Draw(glyph,thumbKey);sprite(glyph,thumbKey,true)
  j.HudGlyph=glyph
  return j
 end
@@ -294,35 +330,27 @@ local function actionStyle(rec,T)
  local enabled=rec.Enabled~=false;local selected=role=="Tool"and rec.Style=="primary"
  dedicatedIcon(rec,T,role)
  local category=T.Category[rec.IconKey] or T.Category.More
- local a,z=category[1],category[2]
+ local a,z,accent=C(41,198,255),C(14,72,196),C(141,239,255)
  if attack then
-  a=a:Lerp(p.Deep,.40);z=z:Lerp(p.Outline,.23)
- elseif capture then
-  a=C(28,194,163);z=C(13,105,130)
- elseif role=="Secondary"then
-  a=C(54,103,148);z=C(19,48,83)
- else
-  a=a:Lerp(p.Deep,.14);z=z:Lerp(p.Outline,.13)
+  if b.Name=="Weapon2"then a,z,accent=C(129,141,255),C(53,49,164),C(226,211,255)
+  else a,z,accent=C(61,206,255),C(11,78,204),C(255,217,132)end
+ elseif capture then a,z,accent=C(73,242,205),C(6,130,183),C(201,255,224)
+ elseif role=="Secondary"then a,z,accent=C(55,176,249),C(13,64,164),C(147,222,255)
+ elseif role=="Nav"then
+  if rec.IconKey=="Cargo"then a,z,accent=C(255,201,77),C(184,94,30),C(255,239,170)
+  elseif rec.IconKey=="Quest"then a,z,accent=C(163,117,253),C(95,50,185),C(235,216,255)
+  else a,z,accent=C(77,184,255),C(31,83,213),C(176,240,255)end
+ elseif rec.IconKey=="Ability"then a,z,accent=C(124,175,255),C(41,70,192),C(211,228,255)
  end
- local accent=if capture then C(136,250,182)else category[1]:Lerp(p.White,.22)
- if not uniform then
-  -- Brighter arcade enamel over a rich blue base, with separate vivid
-  -- semantic icon colors rather than a muted monochrome instrument.
-  if attack then a=category[1]:Lerp(C(20,72,155),.20);z=category[2]:Lerp(C(6,30,104),.13)
-  elseif capture then a=C(32,220,193);z=C(11,113,174);accent=C(155,255,203)
-  elseif role=="Secondary"then a=C(38,110,187);z=C(10,42,102);accent=C(79,198,255)
-  elseif role=="Nav"and rec.IconKey=="Quest"then a=C(248,175,42);z=C(181,88,26);accent=C(255,233,130)
-  else a=category[1]:Lerp(C(16,63,139),.10);z=category[2]:Lerp(C(6,28,90),.10)end
- end
- if selected then a=category[1];z=category[2];accent=p.Gold end
- if rec.Style=="danger"then a=C(231,81,76);z=C(149,36,66);accent=C(255,183,155)
- elseif rec.Style=="gold"and not attack and not capture then a=C(242,187,51);z=C(181,107,29);accent=p.White end
- if not enabled then a=p.SteelDark;z=p.PanelBottom;accent=p.Steel end
- local radius=math.floor(d*(if uniform then .23 elseif attack then .24 elseif capture then .25 else .22)+.5)
- local rimWidth=if uniform then 3.2 elseif large then 3.8 else 3.0
+ if selected then a=a:Lerp(p.White,.16);z=z:Lerp(C(28,112,233),.18);accent=p.Gold end
+ if rec.Style=="danger"then a,z,accent=C(255,118,88),C(188,47,83),C(255,215,181)
+ elseif rec.Style=="gold"and not attack and not capture then a,z,accent=C(255,208,86),C(190,100,37),C(255,245,198)end
+ if not enabled then a,z,accent=C(86,112,151),C(30,52,88),C(145,168,199) end
+ local radius=math.floor(d*(if wide then .24 else .20)+.5)
+ local rimWidth=if uniform then 3.5 elseif large then 3.9 else 3.0
  local hasFocus=false;pcall(function()hasFocus=game:GetService("GuiService").SelectedObject==b end)
  rec.Round.CornerRadius=UDim.new(0,radius)
- rec.Edge.Color=if enabled and hasFocus then p.Gold else p.Outline
+ rec.Edge.Color=if enabled and hasFocus then p.Gold else C(5,17,49)
  rec.Edge.Thickness=if enabled and hasFocus then rimWidth+1 else rimWidth
  rec.Edge.Transparency=if enabled then 0 else .12
  rec.Gradient.Color=ColorSequence.new(a,z)
@@ -330,12 +358,12 @@ local function actionStyle(rec,T)
  if s.InsetRound then s.InsetRound.CornerRadius=UDim.new(0,math.max(3,radius-3))end
  if s.InsetEdge then
   s.InsetEdge.Color=if enabled and hasFocus then p.White else accent
-  s.InsetEdge.Thickness=if uniform then 1.9 elseif large then 2.5 else 1.8
+  s.InsetEdge.Thickness=if uniform then 2.2 elseif large then 2.3 else 1.7
   s.InsetEdge.Transparency=if enabled then .08 else .56
  end
  rec.Text.TextColor3=if enabled then p.White else p.Muted
  rec.Text.Font=Enum.Font.GothamBlack;rec.Text.TextStrokeColor3=textEdge
- rec.Text.TextStrokeTransparency=if enabled then textEdgeTransparency else .72
+ rec.Text.TextStrokeTransparency=if enabled then .15 else .47
  rec.Text.TextWrapped=false;rec.Text.TextTruncate=Enum.TextTruncate.AtEnd
  -- The accepted challenge uses an intentionally wide Hold/Release touch
  -- target, not the square contextual Capture button. Spend that real lane
@@ -350,19 +378,31 @@ local function actionStyle(rec,T)
   changed(rec.Text,"Position",UDim2.fromOffset(textLeft,3))
   changed(rec.Text,"Size",UDim2.fromOffset(math.max(1,w-textLeft-6),math.max(1,h-6)))
  elseif rec.Icon then
-  local glyph=math.floor(d*(if not hasLabel then .72 elseif uniform then .60 elseif attack then .62 elseif capture then .61 else .60)+.5)
-  local top=if uniform or large then 4 else 3
+  local glyph=math.floor(d*(if not hasLabel then .72 elseif uniform then .61 elseif attack then .64 elseif capture then .61 else .57)+.5)
+  if attack and not uniform then glyph=math.min(54,glyph)end
+  local top=if uniform or large then 5 else 4
   if not hasLabel then top=math.floor((h-glyph)/2)end
   rec.Icon.Size=UDim2.fromOffset(glyph,glyph)
   rec.Icon.Position=UDim2.fromOffset(math.floor((w-glyph)/2),top)
   local ty=top+glyph-1
-  rec.Text.Position=UDim2.fromOffset(3,ty);rec.Text.Size=UDim2.fromOffset(math.max(1,w-6),math.max(1,h-ty-2))
+  rec.Text.Position=UDim2.fromOffset(4,ty);rec.Text.Size=UDim2.fromOffset(math.max(1,w-8),math.max(1,h-ty-4))
  else
   rec.Text.Position=UDim2.fromOffset(4,3);rec.Text.Size=UDim2.fromOffset(math.max(1,w-8),math.max(1,h-6))
  end
- local labelSize=if wide then math.clamp(math.floor(h*.32+.5),16,18)elseif uniform then math.clamp(math.floor(d*.19+.5),10,13)else math.clamp(math.floor(d*(if attack then .19 elseif capture then .21 else .24)),if large then 12 else 10,if attack then 16 elseif capture then 14 else 12)
+ local labelSize=if wide then math.clamp(math.floor(h*.34+.5),16,18)elseif uniform then math.clamp(math.floor(d*.20+.5),10,15)else math.clamp(math.floor(d*(if attack then .19 elseif capture then .20 else .23)),if large then 12 else 10,if attack then 16 elseif capture then 14 else 12)
  fit(rec.Text,labelSize,if wide then 12 elseif uniform then 9 elseif attack then 11 else 10)
- if s.Inlay then s.Inlay.BackgroundTransparency=if enabled then (if uniform then .30 else .18)else .70;s.Inlay.Visible=enabled end
+ if s.Inlay then s.Inlay.BackgroundTransparency=if enabled then .36 else .74;s.Inlay.Visible=enabled end
+ -- Low-profile deeply inset label band, not a separate actionable button.
+ if not s.LabelPlate then
+  s.LabelPlate=passive(T,b,"StyleBLabelPlate",6);T.round(s.LabelPlate,5);T.gradient(s.LabelPlate,C(22,69,142),C(7,25,73))
+ end
+ local plate=s.LabelPlate
+ plate.BackgroundColor3=C(255,255,255);plate.BackgroundTransparency=if enabled then .37 else .44
+ plate.Visible=hasLabel and not wide
+ if plate.Visible then
+  plate.Position=UDim2.fromOffset(5,math.max(4,rec.Text.Position.Y.Offset))
+  plate.Size=UDim2.fromOffset(math.max(1,w-10),math.max(1,rec.Text.Size.Y.Offset+1))
+ end
 end
 local function saveActionGeometry(rec)
  local t=rec.Text
@@ -379,7 +419,7 @@ function H.StyleAction(rec,T,role,rect,uniform)
  if not s then
   local inset=rec.Object:FindFirstChild("ButtonInset")
   local original=rec.set
-  s={Active=true,Role=role,W=w,H=h,Uniform=uniform,T=T,OriginalSet=original,Saved=saveActionGeometry(rec),
+  s={Active=true,Role=role,W=w,H=h,Uniform=uniform,T=T,OriginalSet=original,ReleaseIcon=H.ClearSprite,Saved=saveActionGeometry(rec),
    InsetRound=inset and inset:FindFirstChildOfClass("UICorner"),
    InsetEdge=inset and inset:FindFirstChildOfClass("UIStroke"),Inlay=rec.Object:FindFirstChild("Inlay")}
   rec.HudVisual=s
@@ -399,7 +439,7 @@ end
 function H.ResetAction(rec)
  local s=rec and rec.HudVisual
  if not s or not s.Active then return rec end
- s.Active=false;restoreHudIcon(rec,s.T)
+ s.Active=false;if s.LabelPlate then s.LabelPlate.Visible=false end;restoreHudIcon(rec,s.T)
  -- Shared dock/aquarium buttons leave this flight-only style without
  -- reconnecting callbacks or recursively wrapping their state methods.
  s.OriginalSet(rec,rec.Text.Text,rec.Enabled,rec.Style,true)

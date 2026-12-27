@@ -17,7 +17,7 @@ local function softHudButton(rec)local original=rec.set;function rec:set(...)ori
 local function rectText(parent,text,size,x,y,w,h,opts)local l=T.label(parent,text,size,opts);l.Position=UDim2.fromOffset(x,y);l.Size=UDim2.new(1,-x-w,0,h);return l end
 function C.new(o)
  assert(type(o)=='table' and type(o.Actions)=='table' and type(o.Catalog)=='table','V12 UI requires injected actions and shared AquariumCatalog')
- local self=setmetatable({},C);self.Player=o.Player or Players.LocalPlayer;self.World=o.World or workspace;self.WorldConfig=o.WorldConfig;local bounds=self.WorldConfig and MapRules.Bounds(self.WorldConfig);self.MapAspect=bounds and bounds.W/bounds.H or nil;self.UserId=if type(o.OwnerUserId)=="number" then o.OwnerUserId else self.Player.UserId;self.Actions=o.Actions;self.Catalog=o.Catalog;self.Frames=o.Frames or {};self.Abilities=o.Abilities or {};self.Settings=o.Settings or {};self.Model=U.new(self.UserId);self.DockReceipts=DockRules.new();self.Model.Catalog=self.Catalog;self.Widgets={};self.Buttons={};self.Connections={};self.Held={};self.Joysticks={};self.TetherHolds={};self.LastReelAt=0;self.ControlHolds={};self.LastControlAt=0;self.ChallengePointer=setmetatable({},{__mode='k'});self.PrimaryPointerHeld=setmetatable({},{__mode='k'});self.AttackPointerHeld=setmetatable({},{__mode='k'});self.SuppressWeaponUntil={};self.SeenResults={};self.Input=inputMode();self.Live=false;return self
+ local self=setmetatable({},C);self.Player=o.Player or Players.LocalPlayer;self.World=o.World or workspace;self.WorldConfig=o.WorldConfig;local bounds=self.WorldConfig and MapRules.Bounds(self.WorldConfig);self.MapAspect=bounds and bounds.W/bounds.H or nil;self.UserId=if type(o.OwnerUserId)=="number" then o.OwnerUserId else self.Player.UserId;self.Actions=o.Actions;self.Templates=o.Templates;self.AllowLocalHudRasterQA=o.AllowLocalHudRasterQA==true;self.Catalog=o.Catalog;self.Frames=o.Frames or {};self.Abilities=o.Abilities or {};self.Settings=o.Settings or {};self.Model=U.new(self.UserId);self.DockReceipts=DockRules.new();self.Model.Catalog=self.Catalog;self.Widgets={};self.Buttons={};self.Connections={};self.Held={};self.Joysticks={};self.TetherHolds={};self.LastReelAt=0;self.ControlHolds={};self.LastControlAt=0;self.ChallengePointer=setmetatable({},{__mode='k'});self.PrimaryPointerHeld=setmetatable({},{__mode='k'});self.AttackPointerHeld=setmetatable({},{__mode='k'});self.SuppressWeaponUntil={};self.SeenResults={};self.Input=inputMode();self.Live=false;return self
 end
 function C:now()return self.World:GetServerTimeNow()end
 function C:_connect(sig,fn)local c=sig:Connect(fn);table.insert(self.Connections,c);return c end
@@ -596,6 +596,17 @@ function C:_create()
   table.insert(self.ImpactEdges,edge)
  end
  self.Screen=T.make('ScreenGui',pg,{Name='TempestTideV12UI',ScreenInsets=Enum.ScreenInsets.CoreUISafeInsets,SafeAreaCompatibility=Enum.SafeAreaCompatibility.None,ClipToDeviceSafeArea=true,DisplayOrder=28,ResetOnSpawn=false,ZIndexBehavior=Enum.ZIndexBehavior.Global})
+ -- Lazy, optional local presenter. Real verified static atlas availability
+ -- is separate from private Studio-only EditableImage opt-in; absent,
+ -- failed or late assets must not delay UI start or hide native artwork.
+ if self.Templates or self.AllowLocalHudRasterQA then
+  local ok,provider=pcall(function()
+   local Raster=require(script.Parent.HudRasterPreview)
+   return Raster.new({Root=self.Screen,Now=function()return self:now()end,AllowLocalQA=self.AllowLocalHudRasterQA,TemplatesProvider=if self.Templates then function()return self.Templates end else nil})
+  end)
+  if ok and provider and Hud.BindPrivateRasterProvider(self.Screen,provider)then self.HudRaster=provider
+  elseif ok and provider and type(provider.Destroy)=='function'then provider:Destroy()end
+ end
  self.HudTransparencyNodes=nil
  self.Root=T.make('Frame',self.Screen,{Name='HUD',BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.fromScale(1,1),Active=false})
  self.DockReceiptView=DockCard.new(self.Root,{GoAquarium=function(plot,id)local current=self.DockReceipts:view(self.Model);if current and current.ReceiptId==id and current.PlotId==plot and not self.Model.Panel and self:visit(plot)then self.DockReceipts:dismiss();self:_render()end end,Dismiss=function(id)local current=self.DockReceipts:view(self.Model);if current and current.ReceiptId==id then self.DockReceipts:dismiss();self:_render();self:uiCue('UI.Select')end end})
@@ -1196,17 +1207,18 @@ function C:refreshModal()
  if not self.Live or not self.Modal then return end
  self.AbilityTooltipDismiss=nil
  if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end
- local kind=self.Model.Panel;if not kind then self:_destroyMapChart();self.RenderedPanelKind=nil;self.ModalLayer.Visible=false;self.ModalFeedback.Visible=false;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer) then Gui.SelectedObject=nil end;return end
+ local kind=self.Model.Panel;if not kind then Hud.ClearSprite(self.ModalHeadingIcon);Hud.ClearSprite(self.Close.Icon);self:_destroyMapChart();self.RenderedPanelKind=nil;self.ModalLayer.Visible=false;self.ModalFeedback.Visible=false;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer) then Gui.SelectedObject=nil end;return end
  self:_layout()
  if kind=='Map' and self.MapChart and self.Body then
   self.ModalFeedback.Visible=false;self.HadModalNotice=false
   local r=self.ModalLayout.Body;T.place(self.Body,r);self.MapChart:SetRect({X=0,Y=0,W=r.W,H=r.H});self.MapChart:Update(self:_mapSnapshot());return
  end
- self:_destroyMapChart();self.ModalLayer.Visible=true;local garage=kind=='Hangar' or kind=='FrameEngineer' or kind=='Utility' or kind=='Gear';local modalGradient=self.Modal:FindFirstChildOfClass('UIGradient');local modalStroke=self.Modal:FindFirstChildOfClass('UIStroke');if modalGradient then modalGradient.Color=if garage then ColorSequence.new(Color3.fromRGB(18,39,53),Color3.fromRGB(6,18,28)) else ColorSequence.new(P.PanelTop,P.PanelBottom)end;if modalStroke then modalStroke.Color=if garage then P.HudEdge else P.Edge;modalStroke.Transparency=if garage then .22 else .08 end;local title=({Research='Research sites',Events='Ocean events',DailyRewards='Daily rewards',Index='Discovery index',Quests='Expedition log',Plots='Harbor directory',Build='Build aquarium',Animals='Specimen collection',Supplies='Supplies',Manage='Aquarium management',Inventory='Expedition cargo',Hangar='Submarine dealer',FrameEngineer='Frame engineer',Utility='Module specialist',Gear='Gear specialist',Merchants='Harbor merchants',Expansion='Expand aquarium',Purchase='Confirm purchase',Status='Submarine status',Passes='Passes',MoneyChoice='Coin reward verification',Bait='Species bait',Settings='Controls & comfort',Visit='Aquarium visit',More='Quick access',Map='Ocean chart'})[kind] or kind
+ self:_destroyMapChart();self.ModalLayer.Visible=true;local garage=kind=='Hangar' or kind=='FrameEngineer' or kind=='Utility' or kind=='Gear';local modalGradient=self.Modal:FindFirstChildOfClass('UIGradient');local modalStroke=self.Modal:FindFirstChildOfClass('UIStroke');if modalGradient then modalGradient.Color=if garage then ColorSequence.new(Color3.fromRGB(18,39,53),Color3.fromRGB(6,18,28)) elseif kind=='Inventory'then ColorSequence.new(Color3.fromRGB(20,94,164),Color3.fromRGB(8,35,85)) else ColorSequence.new(P.PanelTop,P.PanelBottom)end;if modalStroke then modalStroke.Color=if garage then P.HudEdge elseif kind=='Inventory'then Color3.fromRGB(110,218,255)else P.Edge;modalStroke.Transparency=if garage then .22 else .08 end;local title=({Research='Research sites',Events='Ocean events',DailyRewards='Daily rewards',Index='Discovery index',Quests='Expedition log',Plots='Harbor directory',Build='Build aquarium',Animals='Specimen collection',Supplies='Supplies',Manage='Aquarium management',Inventory='CARGO',Hangar='Submarine dealer',FrameEngineer='Frame engineer',Utility='Module specialist',Gear='Gear specialist',Merchants='Harbor merchants',Expansion='Expand aquarium',Purchase='Confirm purchase',Status='Submarine status',Passes='Passes',MoneyChoice='Coin reward verification',Bait='Species bait',Settings='Controls & comfort',Visit='Aquarium visit',More='Quick access',Map='Ocean chart'})[kind] or kind
  if kind=='Map' and self.ModalLayout.ChartMenu and self.ModalLayout.Title.W<154 then title='Chart'end
  local heading=({Map='Map',Index='Index',Animals='Fish',Inventory='Cargo',Quests='Quest',DailyRewards='Calendar',Research='Sonar',Events='Award',Hangar='Sub',FrameEngineer='Sub',Utility='Supplies',Gear='Ability',Merchants='Merchant',Build='Build',Expansion='Build',Purchase='Coin',Supplies='Supplies',Manage='Manage',Visit='Fish',Plots='Home',Settings='Settings',Status='Sub',Passes='Coin',MoneyChoice='Coin',Bait='Fish',More='More'})[kind] or 'Quest'
- if self.ModalHeadingKey~=heading then self.ModalHeadingIcon:Destroy();self.ModalHeadingIcon=T.icon(self.ModalHeader,heading,P.Gold);self.ModalHeadingIcon.Position=UDim2.fromOffset(13,11);self.ModalHeadingIcon.Size=UDim2.fromOffset(31,31);self.ModalHeadingKey=heading end
- local accents=T.Category[heading] or T.Category.More
+ if self.ModalHeadingKey~=heading then Hud.ClearSprite(self.ModalHeadingIcon);self.ModalHeadingIcon:Destroy();self.ModalHeadingIcon=T.icon(self.ModalHeader,heading,P.Gold);self.ModalHeadingIcon.Position=UDim2.fromOffset(13,11);self.ModalHeadingIcon.Size=UDim2.fromOffset(31,31);self.ModalHeadingKey=heading end
+ if kind=='Inventory'then Hud.MarkSprite(self.ModalHeadingIcon,'Cargo',true);Hud.MarkSprite(self.Close.Icon,'Close',true)else Hud.ClearSprite(self.ModalHeadingIcon);Hud.ClearSprite(self.Close.Icon)end
+ local accents=if kind=='Inventory'then {Color3.fromRGB(62,201,255),Color3.fromRGB(13,81,207)}else T.Category[heading] or T.Category.More
  local hg=self.ModalHeader:FindFirstChildOfClass('UIGradient');if hg then hg.Color=ColorSequence.new(accents[1],accents[2])end
  local rim=self.ModalHeader:FindFirstChildOfClass('UIStroke');if rim then rim.Color=P.Outline;rim.Thickness=3.3;rim.Transparency=0 end
  self.ModalTitle.TextSize=if self.ModalLayout.Title.W<250 then 20 else 25
@@ -1298,11 +1310,21 @@ function C:start()
   if not self.Live then return end;self:_visualStep()
   if self.LastContext=='Capture' and self.Input=='Touch' and not self.TouchSteer and not self.Model.Panel and type(self.Actions.aimDelta)=='function' and self.Model.Capture and self.Model.Capture.Phase=='AIM' then local j=self.Joysticks.RightStick;local depth=0;for _,h in pairs(self.Held)do if h.Input and h.AimDepth then depth+=h.Value end end;if (j and j.Input) or depth~=0 then local d=math.min(dt,.05)*3;self.Actions.aimDelta(if j and j.Input then j.X*d else 0,if j and j.Input then j.Y*d else 0,math.clamp(depth,-1,1)*d)end end
   if self.ChallengeHold then self:_stepChallenge()end;if self:_tetherActive() and next(self.TetherHolds) then self:_reel(false)end;if next(self.ControlHolds) then self:_stepControl()end
-  elapsed+=dt;if elapsed>=.18 then elapsed=0;self:_lureUpdate(nil);self:_render();self:_refreshLurePanel();self:_refreshJournalPanel();if self.Model.Panel and self.HadModalNotice and (not self.Notice or self.Notice.Until<=self:now()) then self:refreshModal()end end
+  elapsed+=dt;if elapsed>=.18 then elapsed=0;
+   if self.HudRaster then
+    if not self.Screen or not self.Screen.Parent then self:_stopHudRaster()
+    else local ok=pcall(self.HudRaster.Update,self.HudRaster);if not ok then self:_stopHudRaster()end end
+   end
+   self:_lureUpdate(nil);self:_render();self:_refreshLurePanel();self:_refreshJournalPanel();if self.Model.Panel and self.HadModalNotice and (not self.Notice or self.Notice.Until<=self:now()) then self:refreshModal()end end
  end)
 end
+function C:_stopHudRaster()
+ local provider=self.HudRaster;self.HudRaster=nil
+ Hud.UnbindPrivateRasterProvider(self.Screen)
+ if provider then pcall(provider.Destroy,provider)end
+end
 function C:destroy()
- if not self.Live then return end;self.Live=false;self:_destroyMapChart();if self.MapMiniView then self.MapMiniView:Destroy();self.MapMiniView=nil end;self.MapMiniOpen=false;if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end;if self.DockReceiptView then self.DockReceiptView:Destroy();self.DockReceiptView=nil end;self.DockReceipts:clear();self:_clearTutorialWorld(false);self:_clearTutorialUI();self:_releaseAll();if type(self.Actions.setContext)=='function' then self.Actions.setContext('Flight')end;if type(self.Actions.setInputEnabled)=='function' then self.Actions.setInputEnabled(true)end
+ if not self.Live then return end;self.Live=false;self:_stopHudRaster();self:_destroyMapChart();if self.MapMiniView then self.MapMiniView:Destroy();self.MapMiniView=nil end;self.MapMiniOpen=false;if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end;if self.DockReceiptView then self.DockReceiptView:Destroy();self.DockReceiptView=nil end;self.DockReceipts:clear();self:_clearTutorialWorld(false);self:_clearTutorialUI();self:_releaseAll();if type(self.Actions.setContext)=='function' then self.Actions.setContext('Flight')end;if type(self.Actions.setInputEnabled)=='function' then self.Actions.setInputEnabled(true)end
  for _,c in ipairs(self.Connections)do c:Disconnect()end;table.clear(self.Connections);if self.Screen then self.Screen:Destroy();self.Screen=nil end;self:_clearDamageFeedback();if self.ImpactScreen then self.ImpactScreen:Destroy();self.ImpactScreen=nil end;self.ImpactEdges={};self.HudTransparencyNodes=nil;self.Root=nil
 end
 return C

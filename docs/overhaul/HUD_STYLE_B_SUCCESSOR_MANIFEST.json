@@ -1,0 +1,505 @@
+{
+  "BaseRadialCommit": "334ec9bc2c0b815fe2ed2ac3c9e9ac89ce85fc56",
+  "HistoricalRadialManifestSHA256": "fea8146ace310eb0d2879c3a5484cdaf0d0a497dc31ea0170eeef9ce656f4eed",
+  "Scope": "Approved isolated Style B original UI art and actual source wiring. Immutable historical world/gameplay/audio and assets; default native fallback, explicitly gated private raster QA; no publishing",
+  "BaseAssetTree": {
+    "Files": 442,
+    "Bytes": 288250723,
+    "SHA256": "596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070"
+  },
+  "BaseSourceTree": {
+    "Files": 117,
+    "Bytes": 3036410,
+    "SHA256": "8bd8c85419f408ea01de09fb18f3b4bb1913ee36a7d1294fa08b4f8da2545784"
+  },
+  "Files": [
+    {
+      "Path": "docs/overhaul/HUD_STYLE_B.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5524,
+      "SHA256": "4a75fa593d3413d9f2e9aaa40477df6181fdb53b8dfef297d8cad62573981899",
+      "Reason": "Approved layout, import contract and native validation limits"
+    },
+    {
+      "Path": "src/overhaul_ui/HudAtlasManifest.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2565,
+      "SHA256": "2f0c80e8064402efb4611131397d9cdf66a426138bbe29d76013072bfc1570d7",
+      "Reason": "Exact optional original atlas metadata or compressed immutable payload"
+    },
+    {
+      "Path": "src/overhaul_ui/HudAtlasPage1.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 357,
+      "SHA256": "e84579c4e396b05f78a9a724fa6dd9d061ed54e5b095527a2907293a055f4e42",
+      "Reason": "Exact optional original atlas metadata or compressed immutable payload"
+    },
+    {
+      "Path": "src/overhaul_ui/HudAtlasPage2.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 357,
+      "SHA256": "1bad1dfdc0baefe1cc58f0a90dea3b3b4adea2adfa9e0d355993c1d6807aae9a",
+      "Reason": "Exact optional original atlas metadata or compressed immutable payload"
+    },
+    {
+      "Path": "src/overhaul_ui/HudAtlasPayload1_1.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 72213,
+      "SHA256": "0648668db9edaf15fb3b933f6c3ce06c77c4a8a18b36b7ad67b9b61f29afc299",
+      "Reason": "Exact optional original atlas metadata or compressed immutable payload"
+    },
+    {
+      "Path": "src/overhaul_ui/HudAtlasPayload1_2.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 72213,
+      "SHA256": "b328fc9bdbefca169305eb2da5642a34e03d3abaf6367842b71651b4bd9dd682",
+      "Reason": "Exact optional original atlas metadata or compressed immutable payload"
+    },
+    {
+      "Path": "src/overhaul_ui/HudAtlasPayload1_3.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 72213,
+      "SHA256": "0cf76ff903035d6e01646de810ef1eb449f29351d688e39cb956a2213963e53a",
+      "Reason": "Exact optional original atlas metadata or compressed immutable payload"
+    },
+    {
+      "Path": "src/overhaul_ui/HudAtlasPayload1_4.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 51895,
+      "SHA256": "c74c6e5edfc66a67fa95c000bd97d29872e21974ea067da3fa1b8ff894ef3560",
+      "Reason": "Exact optional original atlas metadata or compressed immutable payload"
+    },
+    {
+      "Path": "src/overhaul_ui/HudAtlasPayload2_1.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 72213,
+      "SHA256": "cb86e4d0d12d029d03089d92698d5fce71ae974809690fd5fa2eb97c69f404db",
+      "Reason": "Exact optional original atlas metadata or compressed immutable payload"
+    },
+    {
+      "Path": "src/overhaul_ui/HudAtlasPayload2_2.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 72213,
+      "SHA256": "842bc19f156de05267f86b65a9a9cb64949e00a6a6a394c505cb8fb7c7b569f6",
+      "Reason": "Exact optional original atlas metadata or compressed immutable payload"
+    },
+    {
+      "Path": "src/overhaul_ui/HudAtlasPayload2_3.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 32293,
+      "SHA256": "3f97bae0c47f905ca5461221f1ebe0965ec3ec4f89884186d903e2323d6aa58b",
+      "Reason": "Exact optional original atlas metadata or compressed immutable payload"
+    },
+    {
+      "Path": "src/overhaul_ui/HudRasterPreview.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 14353,
+      "SHA256": "596407f8ba3c974849ddd2058e2be95455b1518eeb3fd2dbe414ad9bcdc86913",
+      "Reason": "Bounded optional native raster provider, default fail-open, private QA only"
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 155480,
+      "BaseSHA256": "1ea7de725b862201b84c48eaa7dcc8357ff2aeefe9ada955407f17149799dbe8",
+      "Bytes": 157303,
+      "SHA256": "31b692394465a5fca0d30faa4edb71866d935e1121b217522f1e80e711bf1400",
+      "Reason": "Approved Style B live UI styling and scoped optional raster lifecycle"
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIHudComponents.luau",
+      "BaseBytes": 24539,
+      "BaseSHA256": "cf783d7561655c1c4225fba55ba8313aaccefeb510b92c78f3abde3580b62c00",
+      "Bytes": 27081,
+      "SHA256": "f1ac8192e254a569d431b884e7ca4ba20d635149771f8905d948f508f550af74",
+      "Reason": "Approved Style B actual status/action styling and reversible passive raster binding"
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIHudIconArt.luau",
+      "BaseBytes": 14021,
+      "BaseSHA256": "cf814549fdb7db91ed7072eaf6edd447649827a6907dc4c6e74fe13a685f1f0b",
+      "Bytes": 15087,
+      "SHA256": "baf89203cc4888ba8d1d6335899a967b9dd5634da9d9ac6b7778df34b1ae775d",
+      "Reason": "Original wharf/sub dock glyph fallback only; remaining approved shapes preserved"
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUILayout.luau",
+      "BaseBytes": 24651,
+      "BaseSHA256": "2a4b6eac99df08e4204f7566e6faaf31b38dc3415bc8346cd5fb2325e27c43d0",
+      "Bytes": 29934,
+      "SHA256": "6bfbb047a9e465ea22ea51ae68ea22eb2224e374e61387fdacf9db414d3dabd4",
+      "Reason": "Approved distinct desktop/mobile placement, safe compact fallback"
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUITheme.luau",
+      "BaseBytes": 21182,
+      "BaseSHA256": "3b97fbcfb6aea540a0e3c78cd078ea98e40166b30261d95916eef253b4da1207",
+      "Bytes": 21286,
+      "SHA256": "4041981c1c47603fdbf3494334ca4db4f620ca3a2a628b8c83b52511e75d1707",
+      "Reason": "Release old optional icon binding before rebuild; no gameplay or broad theme changes"
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 60000,
+      "BaseSHA256": "fa7c7cdb44ce199489312ae1ad92293134f29721e3fde8bd09fc8ffa50a3c30c",
+      "Bytes": 60424,
+      "SHA256": "6169a78325f50aa988c8ce35b7f93ab814a45abb89e2e7574aa903bf6a9852a2",
+      "Reason": "Actual Templates and explicit private QA opt-in only, no settings/authority change"
+    },
+    {
+      "Path": "tests/test_overhaul_v12_ui.luau",
+      "BaseBytes": 41195,
+      "BaseSHA256": "cdc5d9be36b2b3b9a50275c47e19d70852f7e120cbbe0b59f8828d4efef02d63",
+      "Bytes": 41910,
+      "SHA256": "5f9e496cd9fa2ca5ace3078fcca932ecf05fa6807356471c66747eb77f5f0ba1",
+      "Reason": "Focused actual Style B layout, entry, component, icon or source integrity proof"
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 22231,
+      "BaseSHA256": "b931601eefb032084279caeac93c8e91715b5b37938770982ebf1fb4f815c449",
+      "Bytes": 23753,
+      "SHA256": "a3578ce824b65b17360653694d78b19822aa8f40e714fea6104c145e47fae8e2",
+      "Reason": "Exact reviewed successor source deltas; immutable selected audio/media"
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": 136955,
+      "BaseSHA256": "66e0529493438160b5c2e332ad65eb2bf547158df36fc7e5f2e575fcc85beefc",
+      "Bytes": 142551,
+      "SHA256": "290a45e2b7783ec93405753052088c65a2681582160ba12f25a0b7e58453c681",
+      "Reason": "Focused actual Style B layout, entry, component, icon or source integrity proof"
+    },
+    {
+      "Path": "tests/test_v12_flight_hud_icon_art.luau",
+      "BaseBytes": 3155,
+      "BaseSHA256": "d04f589ae77c1e88d6540fc0a1055e8442ed27f2d4e835af9aafdfc7e0155cb0",
+      "Bytes": 3155,
+      "SHA256": "4cda41d99c114730009024e514da935018e2ef803fc8890e32a45bacd750a080",
+      "Reason": "Focused actual Style B layout, entry, component, icon or source integrity proof"
+    },
+    {
+      "Path": "tests/test_v12_hud_components.luau",
+      "BaseBytes": 16943,
+      "BaseSHA256": "c605c36a1fee43cb73e3039db0f2946f9e85ae49d5d59f5756246983e46ea81e",
+      "Bytes": 18491,
+      "SHA256": "34703f86d8d11111e40067c09f12695a27772a8ac88ba3abd6c58927d3dfa788",
+      "Reason": "Focused actual Style B layout, entry, component, icon or source integrity proof"
+    },
+    {
+      "Path": "tests/test_v12_hud_raster_provider.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 11799,
+      "SHA256": "8e1438d5c2f6b4b52ee97df0d5ea2dd08403f97c712ec13c68ef435c31420f20",
+      "Reason": "Focused actual Style B layout, entry, component, icon or source integrity proof"
+    },
+    {
+      "Path": "tests/test_v12_hud_style_b_assets.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3342,
+      "SHA256": "613a502dfa6ce3219259cc52632d490e67867268e66e77d8b796bdc16fd3372c",
+      "Reason": "Focused actual Style B layout, entry, component, icon or source integrity proof"
+    },
+    {
+      "Path": "tests/test_v12_style_b_layout.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 1969,
+      "SHA256": "c159f9f280ea5132e42b4339c4d15fd98b081ec269eb15c830e14bdc2fd0903f",
+      "Reason": "Focused actual Style B layout, entry, component, icon or source integrity proof"
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 63467,
+      "BaseSHA256": "a318c7431b662ed793e804edd82a1764c0544e42a87b3889d431a1c0e448150f",
+      "Bytes": 72083,
+      "SHA256": "c31c691313f38526ee45b226a46a5d839a0421f3f5e4be5617cddd0bf7bcbb05",
+      "Reason": "Precise successor provenance preserving all predecessor asset/source bytes"
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "BaseBytes": 165811,
+      "BaseSHA256": "7bf2b9cb2602d5a57bd2c45c2bf28661964c21236924e73f3c989408b1cfb3ab",
+      "Bytes": 167262,
+      "SHA256": "791b7505303a77aa75f7fabc6ca0f7c083a3d7d8a21132f7238e99a4d3b6e02a",
+      "Reason": "Actual source GUI tree snapshots and real accepted completed tutorial state"
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_style_b_fixture.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 18477,
+      "SHA256": "670dd9b7b097d4f05a39338a93d6f8ce2752282ca472f43367bc06572d31286f",
+      "Reason": "Reproduce truthful actual source offline visual diagnostic, no Studio"
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 21380,
+      "BaseSHA256": "1d10708acf682c9c4b3e65f5f10d76cc08b6f46d6177f3ac76c08e1e7807c2fd",
+      "Bytes": 23321,
+      "SHA256": "421d9f560fb7ac100215daad7111543f064805441376624e83a34ddd8707068d",
+      "Reason": "Map exact 11 HUD raster modules, same seven entrypoints"
+    }
+  ],
+  "AddedHUDArt": [
+    {
+      "Path": "assets/ui/hud_style_b/HudAtlas1.png",
+      "Bytes": 253725,
+      "SHA256": "60c852b6d3cd5cadd80ed11732878c500e010b61a31d0b472a296e3757bedaec",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/HudAtlas2.png",
+      "Bytes": 148824,
+      "SHA256": "725eb8ad9e9a00925fe1c3c91ed522939494dc57d83982cf8f86a200c5801b6e",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/atlas_manifest.json",
+      "Bytes": 18906,
+      "SHA256": "4ada287ce290bbc60d310913b07b7ff60a0755444079059a3f4be2078b8d97fb",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Ability.svg",
+      "Bytes": 438,
+      "SHA256": "b2c0f225c43b7a10823d3eca8d6aba8790097bfbe0a5061dfc96ab681cf952e9",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Aim.svg",
+      "Bytes": 5378,
+      "SHA256": "d5498dedbde09b032a9e8837569a6758aa3f88cef13835171b92b1c6506a4fb4",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/ArcLance.svg",
+      "Bytes": 974,
+      "SHA256": "16f58774f7b326a3f8ce2af10a16175a8c87f12e383565813a19f10f5cfae79a",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/AttackFist.svg",
+      "Bytes": 3304,
+      "SHA256": "aa1e66e0c2b09409d58fd3c8eadcdfdf8487ebfd0db424d61400cbfdfcf040d2",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/BubbleRepeater.svg",
+      "Bytes": 1834,
+      "SHA256": "974ed440ac723307672fd2979aada171851c7c90c73f298557ac33a6fa9e1836",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Cargo.svg",
+      "Bytes": 1233,
+      "SHA256": "04b9e064ea142b3da0c09691bbfdc30fedd8591cbe7e8da48589593b5dfe747c",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Claw.svg",
+      "Bytes": 3657,
+      "SHA256": "afef2bbc81140cc8c456dd32621e17fd6f4bae73fc5bbb4c046672a501da5848",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Close.svg",
+      "Bytes": 824,
+      "SHA256": "041cae30c88d437ca98abbe3c2d3a09cf356193d8c2fc92a76f4dadfb4e622e7",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Coin.svg",
+      "Bytes": 1092,
+      "SHA256": "b34021613fb3cae98cd5c7f05c80f0ce57a9bc17031913294af5508dccd9f362",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Dock.svg",
+      "Bytes": 4235,
+      "SHA256": "b887401799a5b670c481ed4ae1e03e69e0feca26735ce739f6eb9969ab56d322",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Down.svg",
+      "Bytes": 415,
+      "SHA256": "e5e05d69d27497d9cf6d5aceb9dbb1e7aedb41444f4519b84981f4a77647a9fa",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Fish.svg",
+      "Bytes": 46762,
+      "SHA256": "026dc3c32c4b0912a46902b4c9a2646a36d1df48334bd60c06f302773632566f",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Grab.svg",
+      "Bytes": 3657,
+      "SHA256": "afef2bbc81140cc8c456dd32621e17fd6f4bae73fc5bbb4c046672a501da5848",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Health.svg",
+      "Bytes": 1058,
+      "SHA256": "4bc2bc86c5d79d20d4cc8b370a8502eedb1b2ca64ae38ee02ecff6979055fb1d",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Home.svg",
+      "Bytes": 1184,
+      "SHA256": "03f6f92c58da19020094c4196f95633b8c4ed3d5f7758320792e4ecabad84ceb",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Index.svg",
+      "Bytes": 1211,
+      "SHA256": "ee417edfcd3f65be87379c84a7e9078cc36a0ef0a431ecfc4012f521f87ea132",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Inventory.svg",
+      "Bytes": 1233,
+      "SHA256": "04b9e064ea142b3da0c09691bbfdc30fedd8591cbe7e8da48589593b5dfe747c",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/LookStick.svg",
+      "Bytes": 937,
+      "SHA256": "c72837f8620714c31998919da5f6aa22f82580aec2664b0ff342e7b9aef0be93",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Map.svg",
+      "Bytes": 1598,
+      "SHA256": "c4e370bc252c4ce1fe239a8f5c5ab295eb658ea298625f0cbc3e62f5c07a977c",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Merchant.svg",
+      "Bytes": 1344,
+      "SHA256": "edeb0aaad650ec716c0dc8a19cc31efb5f92066e938a7c91554520661f763279",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/More.svg",
+      "Bytes": 888,
+      "SHA256": "75cec541b6db9eb2e900354f2ecb2ac2f9a1dcfd8a4c13622f84856e0239b4e9",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/MoveStick.svg",
+      "Bytes": 2685,
+      "SHA256": "161e0e7957de6606df505f7c234d47b9c885c83e67846c05f39d3e43bb1afbd7",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Net.svg",
+      "Bytes": 2341,
+      "SHA256": "9947e943f55a163da59e2452a98cf267c5914b84ba18862507c4b4c35f509934",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Quest.svg",
+      "Bytes": 1435,
+      "SHA256": "189360c247f4beaf197e89a4ea13ae89ffcaf0cf50d3f37b40e744a579395b2b",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/ReLevel.svg",
+      "Bytes": 2282,
+      "SHA256": "0ce3786f724a56dbf7856a1c99a0ab40ad3d9af656932b4479c28675e671fa63",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/RollLeft.svg",
+      "Bytes": 2316,
+      "SHA256": "35ce9330cb0bd2a4fb3633c83be52e1dea53ca6f5897f14b42c080e2a244175a",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/RollRight.svg",
+      "Bytes": 2237,
+      "SHA256": "f573e61a98985c741aa02ac51498fd5cef65c923433e57c93c5a6a901cf7755a",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Settings.svg",
+      "Bytes": 1544,
+      "SHA256": "ad3b444c0de1cbf9eac3dbe1cc046b3fed06202567f259556dc7aa47f13f0e12",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Shield.svg",
+      "Bytes": 1255,
+      "SHA256": "b7336a546714ff4a14ff9fd21c73a140e26ffb907f695109703fb9ce31a3602f",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/SkillFish.svg",
+      "Bytes": 46762,
+      "SHA256": "36dc18c32cbbc659b2b0f541cb4b2f6eafcc8d20f03c1e5deebdb015247de2ac",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Sonar.svg",
+      "Bytes": 1335,
+      "SHA256": "45b1d908e81815f8a754e62acfd670ac43f9e1968c97d2fcbfdb5b19da989371",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/SonicDisruptor.svg",
+      "Bytes": 1293,
+      "SHA256": "25753a672424914f10272a3fe74b1c9a192b3e2b79b46d933b578a44e048ebf7",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Sub.svg",
+      "Bytes": 1297,
+      "SHA256": "87c9d89db1fd68cb8ac873b8015ab5cefe2b40c4e972a92c2f663b3288daab4e",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/TetherHarpoon.svg",
+      "Bytes": 1868,
+      "SHA256": "08f526cad4ba75366d133909e30909a553dbc522a7d056ddd30bf965d6112489",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Up.svg",
+      "Bytes": 415,
+      "SHA256": "e11ec8cadfc4090ac53fbe65d3ddd604400a065550e88b7077c4c0ce518f0600",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Upgrade.svg",
+      "Bytes": 954,
+      "SHA256": "7b9031dd54b238e8933995c97ddf381d2260f47d5f734284dc71e2a02fcb5fa8",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Weapon1.svg",
+      "Bytes": 624,
+      "SHA256": "e01a3c219c979126d7ef674711d53e1d092cf874827783772a706d48e70f2438",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    },
+    {
+      "Path": "assets/ui/hud_style_b/source_svg/Weapon2.svg",
+      "Bytes": 624,
+      "SHA256": "62b6570d8ab29ba4e12a8a497f8f174af6130dd21930a55e02c7f86aa91f196c",
+      "Reason": "Original approved local editable SVG, exact antialiased PNG atlas or source-only manifest; never uploaded"
+    }
+  ]
+}

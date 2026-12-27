@@ -46,6 +46,16 @@ assert hashlib.sha256(HUD2.read_bytes()).hexdigest()=='891b2949e58fad037ac698f14
 hud2_successor=json.loads(HUD2.read_text())
 RADIAL=ROOT/'docs/overhaul/RADIAL_SUCCESSOR_MANIFEST.json'
 radial_successor=json.loads(RADIAL.read_text())
+STYLE_B=ROOT/'docs/overhaul/HUD_STYLE_B_SUCCESSOR_MANIFEST.json'
+style_b_successor=json.loads(STYLE_B.read_text())
+assert hashlib.sha256(RADIAL.read_bytes()).hexdigest()=='fea8146ace310eb0d2879c3a5484cdaf0d0a497dc31ea0170eeef9ce656f4eed'
+EXPECTED_STYLE_B_AUDIO_DELTAS={
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'tests/test_v12_audio_selection.py',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tools/v12_deployment_manifest.json',
+}
 EXPECTED_RADIAL_AUDIO_DELTAS = {
     'src/overhaul_ui/OverhaulUIController.luau',
     'src/overhaul_world/WorldAmbience.luau',
@@ -147,7 +157,7 @@ EXPECTED_VISUAL_GENERATORS={
  ]
 }
 def digest(data):return hashlib.sha256(data).hexdigest()
-def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor,radial=radial_successor):
+def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor,radial=radial_successor,style_b=style_b_successor):
     assert current['BaseAudioCommit']=='7c36ae9e06ae345fadc749ebdefb26f68e17dc7d'
     assert current['OriginalSelectionManifestSHA256']==digest(P.read_bytes())
     selected={row['Path']:row for row in historical['SelectedPaths']}
@@ -216,6 +226,14 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
     radial_audio={p:r for p,r in radialrows.items() if p in selected}
     assert set(radial_audio)==EXPECTED_RADIAL_AUDIO_DELTAS
     assert all(not p.startswith('assets/') for p in radialrows)
+    assert style_b['BaseRadialCommit']=='334ec9bc2c0b815fe2ed2ac3c9e9ac89ce85fc56'
+    assert style_b['HistoricalRadialManifestSHA256']==digest(RADIAL.read_bytes())
+    stylerows={r['Path']:r for r in style_b['Files']};assert len(stylerows)==len(style_b['Files'])
+    style_audio={p:r for p,r in stylerows.items() if p in selected}
+    assert set(style_audio)==EXPECTED_STYLE_B_AUDIO_DELTAS
+    assert all(not p.startswith('assets/') for p in stylerows)
+    style_art={r['Path'] for r in style_b['AddedHUDArt']}
+    assert not style_art.intersection(selected) and not style_art.intersection(stylerows)
     def exact_current(path,data,sha,n):
         if path in ret_audio:
             r=ret_audio[path]
@@ -248,6 +266,10 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
             sha,n=row['SHA256'],row['Bytes']
         if path in radial_audio:
             row=radial_audio[path]
+            assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
+            sha,n=row['SHA256'],row['Bytes']
+        if path in style_audio:
+            row=style_audio[path]
             assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
             sha,n=row['SHA256'],row['Bytes']
         assert digest(data)==sha and len(data)==n,path
@@ -347,3 +369,6 @@ validate_generators({p.name for p in source.glob('*.py')})
 must_fail(lambda:validate_generators(audio_generators|{Path(p).name for p in EXPECTED_VISUAL_GENERATORS}|{'build_unknown_rejected_vocal.py'}))
 creature=(source/'build_creature_vocals.py').read_text();assert 'def boss_roar('not in creature and 'def distant_call('not in creature and "add('Miremaw.TellWarning'"not in creature and "add('Miremaw.DeepSignal'"not in creature
 print(f'PASS exact final source selection {len(m["SelectedPaths"])} historical rows / 8 visual / 6 UI / 5 refinement / 6 retention / {len(EXPECTED_COMBAT_AUDIO_DELTAS)} capture / {len(EXPECTED_ECOLOGY_AUDIO_DELTAS)} ecology successor source deltas; 79 unchanged native source templates, selected authentic whale and pop bank; no retired engine or rejected vocal assets')
+
+wrong_style=copy.deepcopy(style_b_successor);wrong_style['AddedHUDArt'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,style_b=wrong_style))

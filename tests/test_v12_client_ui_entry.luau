@@ -70,7 +70,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture,startu
  function input:GetFocusedTextBox()return nil end;function input:GetLastInputType()return if mode=='Touch' then Enum.UserInputType.Touch elseif mode=='Gamepad' then Enum.UserInputType.Gamepad1 else Enum.UserInputType.Keyboard end
  function input:GetPropertyChangedSignal(k)return signal()end;function input:GetMouseLocation()return size*.5 end;function input:GetGamepadState()return self.PadState or {}end;function input:IsMouseButtonPressed()return self.MouseHeld==true end;function input:IsKeyDown(k)return self.KeysDown and self.KeysDown[k.Name]==true or false end
  local gui={SelectedObject=nil,TouchControlsEnabled=true};function gui:GetGuiInset()return Vector2.new(4,36),Vector2.new(4,12)end;function gui:GetPropertyChangedSignal()return signal()end
- local run={Heartbeat=signal(),RenderStepped=signal(),RenderBindings={}};function run:IsStudio()return true end;function run:BindToRenderStep(k,p,f)self.RenderBindings[k]=f end;function run:UnbindFromRenderStep(k)self.RenderBindings[k]=nil end
+ local run={Heartbeat=signal(),RenderStepped=signal(),RenderBindings={}};function run:IsStudio()return not (startup and startup.LiveClient==true)end;function run:IsClient()return true end;function run:BindToRenderStep(k,p,f)self.RenderBindings[k]=f end;function run:UnbindFromRenderStep(k)self.RenderBindings[k]=nil end
  local rs=instance('ReplicatedStorage');local tt=add(rs,'Folder','TempestTide');local v12=add(tt,'Folder','V12');local remotes=add(v12,'Folder','Remotes');local templates=add(v12,'Folder','Templates')
  if passFixture then for _,name in ipairs({'Creatures','Modules','Submarines'})do add(templates,'Folder',name)end end
  local remote={};for _,name in ipairs({'SubInput','SubRelease','SubAction','SubState','SubResult','SubCaptureRequest','SubCaptureState','SubCaptureResult','AquariumAction','AquariumOwnerState','AquariumOwnerResult','AquariumPlotsRequest','AquariumPlotsState','AquariumUnloadResult','ResearchState','WorldEventState','MerchantOpen','MerchantState','PassState','PassPromptRequest','PassPromptResult'})do
@@ -86,7 +86,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture,startu
   function platform:PromptGamePassPurchase(who,id)assert(who==player and id==123456);table.insert(self.Prompts,{Player=who,PassId=id})end
   services.MarketplaceService=platform
  end
- local game={PlaceId=place or 12345,GameId=universe or 56789};function game:GetService(k)return assert(services[k],'unexpected service '..k)end
+ local serviceReads={};local game={PlaceId=place or 12345,GameId=universe or 56789};function game:GetService(k)serviceReads[k]=(serviceReads[k]or 0)+1;return assert(services[k],'unexpected service '..k)end
  local deployment=serde.decode('json',fs.readFile('tools/v12_deployment_manifest.json'))
  local paths={};local nameToInstance={};for _,r in ipairs(deployment.sources)do
   local group,name=r.destination:match('^game%.ReplicatedStorage%.([^%.]+)%.([^%.]+)$')
@@ -151,7 +151,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture,startu
  marker(model,'BoardingPoint',W.BoardingPoint);marker(model,'ServicesPoint',W.ServicesPoint);marker(model,'ResearchPoint',W.ResearchPoint)
  local merchants=add(model,'Folder','Merchants');for _,row in ipairs(W.Merchants)do local m=add(merchants,'Model',row.Id);m:SetAttribute('MerchantId',row.Id);local point=marker(m,'Interact',row.Interact);point:SetAttribute('MerchantId',row.Id)end
  local carrierFolder=add(world,'Folder','V12Submarines');local carrier=add(carrierFolder,'Model','FixtureSub');carrier:SetAttribute('TT_V12VehicleId','sub-entry');carrier:SetAttribute('TT_V12OwnerUserId',7);carrier:SetAttribute('TT_V12Generation',2);carrier:SetAttribute('TT_V12FrameId','GUPPY-01');local carrierRoot=add(carrier,'Part','SubRoot');carrierRoot.CFrame=CFrame.new(185,-10,-48);carrierRoot.Position=carrierRoot.CFrame.Position
- local scriptNode=instance('LocalScript');scriptNode.Name='SubmarineClient';local scriptChunk=assert(loadstring(fs.readFile('src/submarine/SubmarineClient.client.luau'),'actual entry'))
+ local scriptNode=instance('LocalScript');scriptNode.Name='SubmarineClient';if startup and startup.HudRasterQA then scriptNode:SetAttribute('TT_AllowLocalHudRasterQA',true)end;local scriptChunk=assert(loadstring(fs.readFile('src/submarine/SubmarineClient.client.luau'),'actual entry'))
  local startupWaits=0
  if startup and startup.MissingRemote then remote.SubState.Parent=nil end
  local wrongKind=nil
@@ -176,7 +176,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture,startu
  end
  local env={game=game,workspace=world,script=scriptNode,require=localRequire,Instance={new=instance},Vector2=Vector2,Vector3=Vector3,CFrame=CFrame,UDim=UDim,UDim2=UDim2,Color3=Color3,ColorSequence=rb.ColorSequence,NumberSequence=rb.NumberSequence,NumberSequenceKeypoint=rb.NumberSequenceKeypoint,Enum=Enum,task={wait=startupWait,delay=function()end,defer=function(f,...)f(...)end,spawn=function(f,...)f(...)end}}
  setmetatable(env,{__index=getfenv()});setfenv(scriptChunk,env);scriptChunk()
- return {World=world,WorldConfig=W,Player=player,Gui=pg,GuiService=gui,Root=hrp,CarrierRoot=carrierRoot,Carrier=carrier,CarrierFolder=carrierFolder,StartupWaits=startupWaits,Input=input,Run=run,Remotes=remote,Handle=handles,Started=started,Stopped=stopped,Cues=cues,Script=scriptNode,WorldModel=model,Templates=templates,AddFixture=add,Marketplace=platform,Tick=function(dt)now+=dt;run.Heartbeat:Fire(dt);run.RenderStepped:Fire(dt)end,Now=function()return now end,Require=function(n)return localRequire(assert(nameToInstance[n],n))end}
+ return {World=world,WorldConfig=W,Player=player,Gui=pg,GuiService=gui,Root=hrp,CarrierRoot=carrierRoot,Carrier=carrier,CarrierFolder=carrierFolder,StartupWaits=startupWaits,Input=input,Run=run,Remotes=remote,Handle=handles,Started=started,Stopped=stopped,Cues=cues,Script=scriptNode,WorldModel=model,Templates=templates,AddFixture=add,Marketplace=platform,ServiceReads=serviceReads,Tick=function(dt)now+=dt;run.Heartbeat:Fire(dt);run.RenderStepped:Fire(dt)end,Now=function()return now end,Require=function(n)return localRequire(assert(nameToInstance[n],n))end}
 end
 -- Exact private disabled/original-place/universe guards before runtime
 -- resources, listeners or remote writes; not a real deployed place.
@@ -186,6 +186,45 @@ end
 local function state(revision,phase,expedition)
  local position=Vector3.new(185,-10,-48)
  return {WorldSessionId='ui-entry-world',OwnerUserId=7,Generation=2,VehicleId='sub-entry',InputEpoch=3,Revision=revision,ExpeditionId=expedition,Phase=phase,FrameId='GUPPY-01',Pose=CFrame.new(position),Position=position,DockPosition=position,DockId='Plot01',DockBusy=false,CanBoard=phase=='Docked',CanDock=false,Hull=100,HullMax=100,Shield=50,ShieldMax=50,RegionId='StormglassBasin',WaterType='Freshwater',DepthMeters=10,AutoStabilise=true}
+end
+-- Actual deployed UI controller and LocalScript integration of original HD
+-- Style B sprites. Native-shaped verified static image holders are injected
+-- with test-only URIs; actual IsLoaded simulated, never external requests.
+do
+ local f=fixture('Touch',true,nil,nil,Vector2.new(844,390));local ui=f.Handle.OverhaulUIController;local raster=ui.HudRaster;local R=f.Remotes
+ check(raster and raster.Enabled and not raster.LocalQA and raster.Count==0 and not f.ServiceReads.EncodingService and not f.ServiceReads.AssetService,'actual default client native art, optional verified-static readiness only')
+ local Profile=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ local raw=Profile.New(7,1000);raw.Generation=1;raw.PlotId='Plot01';assert(Rules.Milestone(raw,'Boarded',true,1000));assert(Rules.Milestone(raw,'Moved',true,1000));assert(Rules.Milestone(raw,'Sonar','PEBBLEFIN',1000));assert(Rules.ApplyOwner(raw,'SkipTutorial',{},1001));local dto=Rules.View(raw,1001);dto.Generation=1;dto.PlotId='Plot01';dto.Revision=10
+ R.AquariumOwnerState.OnClientEvent:Fire(dto);local trip='sub-entry:trip:raster';R.SubState.OnClientEvent:Fire(state(1,'Flight',trip))
+ local target={Id='rasterfish',SpeciesId='PEBBLEFIN',Name='Pebblefin',State='CRUISE',Guard=60,GuardMax=60,Stagger=0,StaggerThreshold=45,Length=3.6,CanCatchNow=false,Position=Vector3.new(185,-10.45,-59)}
+ local view={SessionId=trip,ExpeditionId=trip,ServerTime=f.Now(),Phase='IDLE',Creatures={target},SelectedTarget=target,CanEnter=true,ManualTargetVisible=true,SonarReadyAt=0,PodCount=0,PodCapacity=3,Control={Slots={{Slot=1,ItemId='Gear_7_1',WeaponId='BubbleRepeater',Intent='Tap',Phase='Ready',ReadyAt=0,CanUseSelected=true}}}}
+ f.Handle.Capture:Emit(view)
+ check(ui.Layout.StyleB and ui.HudStatus.Hull.Icon:GetAttribute('TT_StyleBSprite')=='Health' and ui.Buttons.Weapon1.Icon:GetAttribute('TT_StyleBSprite')=='AttackFist','actual admitted HUD source selects approved HD keys')
+ local folder=f.AddFixture(f.Templates,'Folder','HudAtlases');local manifest=f.Require('HudAtlasManifest')
+ for i=1,2 do local h=f.AddFixture(folder,'ImageLabel','HudAtlas'..i);local p=manifest.Pages[i];h.Image='rbxassetid://12345'..i;h:SetAttribute('TT_VerifiedHudAtlas',true);h:SetAttribute('TT_HudAtlasPNG_SHA256',p.PngSHA256);h:SetAttribute('TT_HudAtlasWidth',p.Width);h:SetAttribute('TT_HudAtlasHeight',p.Height)end
+ local before=#f.Handle.Capture.Requests;f.Tick(1.5)
+ local health=ui.HudStatus.Hull.Icon;local attack=ui.Buttons.Weapon1.Icon;local h=raster.Bindings[health];local k=raster.Bindings[attack]
+ check(h and k and not h.Ready and not k.Ready and h.Label.ImageTransparency==1 and k.Label.ImageTransparency==1,'actual late atlas binds into existing icon containers only while native fallback remains')
+ check(h.Label.Parent==health and k.Label.Parent==attack and k.Label.Active==false and k.Label.Interactable==false and k.Label.ImageRectOffset==Vector2.new(manifest.Icons.AttackFist.X,manifest.Icons.AttackFist.Y),'actual loaded-art geometry exact and noninteractive')
+ h.Label.IsLoaded=true;k.Label.IsLoaded=true;view.ServerTime=f.Now();f.Handle.Capture:Emit(view);f.Tick(.20)
+ check(h.Ready and k.Ready and h.Label.ImageTransparency==0 and k.Label.ImageTransparency==0 and ui.Buttons.Weapon1.Object.Active,'actual visible raster replaces glyph only, button remains authorized')
+ check(#f.Handle.Capture.Requests==before and not f.ServiceReads.EncodingService and not f.ServiceReads.AssetService,'static presentation cannot send gameplay or decode editable pixels')
+ check(ui:open('Inventory',true),'actual cargo opens');local header=ui.ModalHeadingIcon;local close=ui.Close.Icon
+ check(raster.Bindings[header]and raster.Bindings[close]and raster.Bindings[header].Key=='Cargo'and raster.Bindings[close].Key=='Close','actual compact cargo header/close source keys share pages')
+ ui:open(nil,true);check(not raster.Bindings[header]and not raster.Bindings[close]and header:GetAttribute('TT_StyleBSprite')==nil,'actual cargo close releases temporary raster labels')
+ folder:Destroy();f.Tick(1.5);check(not raster.Bindings[health]and not raster.Bindings[attack]and h.Label.Parent==nil and k.Label.Parent==nil,'withdrawn actual template returns native fallback')
+ f.Script.Destroying:Fire();check(raster.Stopped and raster.Count==0 and raster.DesiredCount==0 and ui.HudRaster==nil,'actual entry cleanup owns all raster state')
+end
+do
+ local f=fixture('Touch',true,nil,nil,Vector2.new(844,390),false,{HudRasterQA=true})
+ local ui=f.Handle.OverhaulUIController
+ check(ui.AllowLocalHudRasterQA and ui.HudRaster and ui.HudRaster.LocalQA,'explicit private Studio QA attribute reaches actual client only')
+ check(ui.HudRaster.Count==0 and f.ServiceReads.EncodingService~=nil and not f.ServiceReads.AssetService,'unavailable native encoding fails open before editable image creation')
+ f.Script.Destroying:Fire()
+ local live=fixture('Touch',true,nil,nil,Vector2.new(844,390),true,{HudRasterQA=true,LiveClient=true})
+ local controller=live.Handle.OverhaulUIController
+ check(not controller.AllowLocalHudRasterQA and controller.HudRaster and not controller.HudRaster.LocalQA and not live.ServiceReads.EncodingService,'live client cannot activate native dynamic generation with local QA attribute')
+ live.Script.Destroying:Fire()
 end
 local function key(k)return {UserInputType=Enum.UserInputType.Keyboard,KeyCode=Enum.KeyCode[k],Position=Vector3.zero}end
 local function researchProducer(f,readProfile)

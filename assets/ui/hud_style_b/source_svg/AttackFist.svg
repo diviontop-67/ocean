@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="base" x1=".1" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffe5a0"/><stop offset=".39" stop-color="#ffc568"/><stop offset=".72" stop-color="#f29140"/><stop offset="1" stop-color="#b95036"/></linearGradient>
+ <linearGradient id="knuckle" x1=".2" y1="0" x2=".9" y2="1"><stop stop-color="#fff3cb"/><stop offset=".42" stop-color="#ffd077"/><stop offset="1" stop-color="#eb8138"/></linearGradient>
+ <linearGradient id="thumb" x1="0" y1=".1" x2=".95" y2="1"><stop stop-color="#ffdc88"/><stop offset=".6" stop-color="#ffa957"/><stop offset="1" stop-color="#d96436"/></linearGradient>
+ <linearGradient id="cuff" x1="0" y1="0" x2=".95" y2="1"><stop stop-color="#b7ebff"/><stop offset=".3" stop-color="#4ebbf4"/><stop offset="1" stop-color="#1754b1"/></linearGradient>
+</defs>
+<!-- Single sculpted fist silhouette, angular energetic tilt toward upper right,
+     a folded thumb and four anatomically connected curved knuckle faces. -->
+<g transform="rotate(-14 64 62)" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#746385" opacity=".43" d="M28 27 Q30 16 43 17 Q49 10 61 14 Q72 7 84 15 Q97 12 104 25 Q116 42 110 64 Q106 82 91 101 L92 115 Q83 122 58 121 L45 113 L44 96 Q25 91 18 78 Q6 64 15 48 Z"/>
+<path fill="url(#base)" stroke="#513340" stroke-width="3.4" d="M29 23 Q31 13 44 14 Q51 7 62 12 Q75 6 85 14 Q96 11 103 23 Q115 40 109 61 Q105 79 89 97 L87 108 L53 108 L45 91 Q34 89 25 83 Q11 74 15 58 L20 43 Z"/>
+<!-- Four rounded continuous knuckle caps. -->
+<path fill="url(#knuckle)" stroke="#ae5c31" stroke-width="1.9" d="M31 23 Q33 15 44 15 Q48 16 49 25 L49 49 Q42 55 31 49 Q24 46 25 37 Z"/>
+<path fill="url(#knuckle)" stroke="#ae5c31" stroke-width="1.9" d="M49 18 Q54 9 63 14 Q70 17 70 28 L70 48 Q62 54 50 49 Z"/>
+<path fill="url(#knuckle)" stroke="#ae5c31" stroke-width="1.9" d="M70 17 Q76 9 85 16 Q91 19 93 29 L91 47 Q83 54 71 49 L70 28 Z"/>
+<path fill="url(#knuckle)" stroke="#ae5c31" stroke-width="1.9" d="M91 23 Q97 16 103 26 L108 38 Q110 47 102 55 Q94 58 89 50 L93 31 Z"/>
+<!-- Broad palm, convex planes and genuine folded thumb wrapping across. -->
+<path d="M87 54 Q102 53 106 47 Q108 72 89 91 Q79 100 58 93 L50 83 Q67 72 87 54Z" fill="#dd7839" opacity=".83"/>
+<path d="M80 69 Q93 64 99 57 Q97 74 86 85 Q70 96 57 88 Z" fill="#c95c35" opacity=".63"/>
+<path fill="url(#thumb)" stroke="#9b4c36" stroke-width="2.7" d="M28 45 Q19 46 16 58 Q9 74 25 83 Q37 91 49 84 L76 71 Q87 65 83 53 Q78 40 66 46 L43 58 Q45 49 39 45 Q35 42 28 45Z"/>
+<path fill="none" stroke="#ffe5a1" stroke-width="4.3" d="M24 57 Q24 51 31 51 M35 76 Q42 78 50 73 L68 62"/>
+<path d="M39 60 Q48 52 54 51" fill="none" stroke="#b96331" stroke-width="2.1"/>
+<path fill="none" stroke="#b95e33" stroke-width="2.5" d="M61 85 Q70 87 79 82"/>
+<!-- One clear navy-blue wrist cuff visually grounds the fist. -->
+<path fill="url(#cuff)" stroke="#244780" stroke-width="2.8" d="M45 93 Q64 102 89 91 L96 111 Q79 121 56 117 L49 111Z"/>
+<path fill="#1c75c7" d="M49 105 Q67 112 92 101 L95 110 Q77 119 57 115Z"/>
+<path fill="none" stroke="#d4f6ff" stroke-width="3.1" d="M54 99 Q69 104 81 99"/>
+<path fill="none" stroke="#fff2c9" stroke-width="3.8" d="M35 24 Q39 20 43 21 M56 20 Q60 17 64 21 M77 20 Q82 17 85 22"/>
+</g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+ <linearGradient id="deck" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#ffeab0"/><stop offset=".48" stop-color="#ffc865"/><stop offset="1" stop-color="#bd7139"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ba8246"/><stop offset="1" stop-color="#694f3e"/></linearGradient>
+ <linearGradient id="sea" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#7ee9ff"/><stop offset=".47" stop-color="#29b5ec"/><stop offset="1" stop-color="#2e6bbf"/></linearGradient>
+ <linearGradient id="hull" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#ffecac"/><stop offset=".45" stop-color="#ffc45c"/><stop offset="1" stop-color="#dd7834"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#d9fcff"/><stop offset=".42" stop-color="#66cffa"/><stop offset="1" stop-color="#225ab1"/></linearGradient>
+</defs>
+<g stroke-linejoin="round" stroke-linecap="round">
+ <!-- Blue water shape under a narrow elevated wooden wharf, open to sea. -->
+ <path fill="#243b68" opacity=".46" d="M12 54 Q38 30 93 43 Q113 47 119 70 L116 92 Q65 121 12 100Z"/>
+ <path fill="url(#sea)" stroke="#26568d" stroke-width="3" d="M10 53 Q35 30 92 42 Q114 47 118 66 L115 92 Q63 115 12 98Z"/>
+ <g fill="none" stroke="#d7fbff" stroke-width="3.0" opacity=".9"><path d="M13 86 Q20 82 28 86 M18 98 Q26 94 34 98 M89 97 Q98 93 108 95 M94 50Q103 47 111 54"/></g>
+ <!-- L-shaped dock walks down from the shoreline and over water; broad clear
+      planks and two pilings instead of a large closed brown square. -->
+ <path fill="url(#side)" stroke="#34405a" stroke-width="3.4" d="M6 29 L75 8 L101 23 L51 43 L70 56 L46 66 L6 41Z"/>
+ <path fill="url(#deck)" stroke="#34405a" stroke-width="3.4" d="M6 24 L75 5 L102 20 L48 38 L71 51 L45 61 L6 36Z"/>
+ <path fill="#f9ce7c" d="M11 26 L75 10 L93 20 L42 36 L62 50 L45 56 L11 33Z"/>
+ <g stroke="#ad753f" stroke-width="2.3" fill="none"><path d="M24 20L41 36 M40 15L57 30 M57 10L74 25 M12 35L43 26 M29 49L50 41 M42 57L63 48"/></g>
+ <path d="M11 26L75 9L91 18" fill="none" stroke="#fff0b0" stroke-width="2.6"/>
+ <!-- Two visible dock support piles with true rounded caps. -->
+ <path fill="url(#side)" stroke="#354059" stroke-width="2.7" d="M13 33 L13 64 Q18 70 24 64L24 37Z"/>
+ <path fill="#ffe3a1" stroke="#785e44" stroke-width="1.4" d="M13 33 Q19 29 24 34 Q19 38 13 33Z"/>
+ <path fill="url(#side)" stroke="#354059" stroke-width="2.7" d="M44 57 L44 79 Q50 85 56 79L56 56Z"/>
+ <path fill="#ffe3a1" stroke="#785e44" stroke-width="1.4" d="M44 57 Q50 52 56 56 Q51 62 44 57Z"/>
+ <!-- One mooring cleat silhouette and loose line to the beam of the vessel. -->
+ <path fill="none" stroke="#45556c" stroke-width="5.5" d="M71 23L79 27 M75 24L73 29"/>
+ <path fill="none" stroke="#ffdf9a" stroke-width="2.7" d="M75 27 Q90 31 83 52 Q81 56 88 61"/>
+ <!-- Recognizable side-profile mini research submarine, moving alongside,
+      in three-quarter orientation. Its conning tower, broad hull, paired
+      portholes and small tail/body recess distinguish it from a boat/fish. -->
+ <g transform="rotate(-10 73 78)">
+  <path fill="#244d7a" opacity=".55" d="M37 90 Q37 69 55 65 L91 65 Q111 69 116 88 Q97 104 65 105 Q45 102 37 90Z"/>
+  <path fill="#1890bb" stroke="#304664" stroke-width="2.8" d="M39 77 L26 66 L26 88 L39 89Z"/>
+  <path fill="url(#hull)" stroke="#354057" stroke-width="3.2" d="M42 65 Q55 58 75 59 L95 61 Q111 64 115 78 Q113 92 94 96 L63 97 Q43 94 37 84 Q34 71 42 65Z"/>
+  <path fill="#c37632" d="M43 85 Q60 93 91 90 Q105 88 114 78 Q111 92 94 95 L64 95 Q46 92 43 85Z"/>
+  <path fill="url(#hull)" stroke="#354057" stroke-width="2.8" d="M60 60 L60 45 Q70 40 80 45 L85 60Z"/>
+  <path fill="none" stroke="#fff0b7" stroke-width="3" d="M47 68 Q62 63 81 65"/>
+  <path fill="#2763a3" stroke="#304664" stroke-width="2" d="M69 46H77V55H65V51Z"/>
+  <circle cx="94" cy="77" r="10.8" fill="url(#glass)" stroke="#2c5682" stroke-width="2.7"/>
+  <circle cx="68" cy="77" r="7.4" fill="url(#glass)" stroke="#2c5682" stroke-width="2.5"/>
+  <path d="M88 75Q91 69 96 70 M65 75L68 72" fill="none" stroke="#eaffff" stroke-width="2.6"/>
+  <path d="M51 82H56" fill="none" stroke="#a36b36" stroke-width="2.6"/>
+ </g>
+</g>
+</svg>

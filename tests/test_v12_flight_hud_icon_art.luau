@@ -32,7 +32,7 @@ for key in pairs(A.Keys)do
  local before=#f:GetDescendants();check(A.Draw(f,key));check(#f:GetDescendants()==before)
  f:Destroy()
 end
-check(count==19)
+check(count==20)
 local unknown=r.Instance.new("Frame");check(not A.Draw(unknown,"Unknown"));check(#unknown:GetDescendants()==0);unknown:Destroy()
 if process.env.TT_HUD_ICON_EXPORT then fs.writeFile(process.env.TT_HUD_ICON_EXPORT,serde.encode("json",data,true))end
 print("Actual dedicated flight HUD icon art: "..n.." checks; "..count.." variants")
