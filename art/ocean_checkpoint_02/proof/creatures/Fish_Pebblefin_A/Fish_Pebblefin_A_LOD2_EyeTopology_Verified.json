@@ -1,0 +1,62 @@
+{
+  "file": "Fish_Pebblefin_A_LOD2.glb",
+  "sha256": "f2d0cc77119abd7807be591e6c17a929d95eb740ae203c1b1e7f3bdf5726aa2e",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 168,
+  "sharedSkullEyePositions": 24,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 74,
+          "sampled": 84,
+          "fraction": 0.8809523809523809
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 75,
+          "sampled": 84,
+          "fraction": 0.8928571428571429
+        }
+      }
+    }
+  ]
+}

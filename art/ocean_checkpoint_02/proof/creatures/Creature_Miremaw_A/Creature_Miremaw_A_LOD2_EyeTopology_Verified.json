@@ -1,0 +1,62 @@
+{
+  "file": "Creature_Miremaw_A_LOD2.glb",
+  "sha256": "87750aa124cb0f4499359dc27a095e918a21300f6ec22fa93be8a864cb168174",
+  "actualSkinnedMeshes": 2,
+  "atlasEyeTriangles": 200,
+  "sharedSkullEyePositions": 40,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 20,
+      "visibility": {
+        "outward": {
+          "visible": 100,
+          "sampled": 100,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 100,
+          "sampled": 100,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 100,
+          "sampled": 100,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 82,
+          "sampled": 100,
+          "fraction": 0.82
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 20,
+      "visibility": {
+        "outward": {
+          "visible": 100,
+          "sampled": 100,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 100,
+          "sampled": 100,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 100,
+          "sampled": 100,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 82,
+          "sampled": 100,
+          "fraction": 0.82
+        }
+      }
+    }
+  ]
+}

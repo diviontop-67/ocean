@@ -1,0 +1,26 @@
+{
+  "species": "GLOWGILL",
+  "variant": "Fish_Glowgill_A_LOD2.glb",
+  "sha256": "d945a4362f5ce4c1abb0b4de06e36758cc0ede4fafcf3c4df65e4f27dcc378bd",
+  "runtimeMotionSourceSha": "09b2a5383d64064b639b0e9ebd5a498763c763fb78bbb131c9d5ff0629fb8a81",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 2.002135569367396,
+  "limitRadius": 2.0615528128088303,
+  "maxSampledVertical": 0.853758095525466,
+  "plateAnchorMaxError": 0.0,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "canonical actual profile"
+}

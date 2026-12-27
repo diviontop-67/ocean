@@ -1,0 +1,26 @@
+{
+  "species": "PEBBLEFIN",
+  "variant": "Fish_Pebblefin_A.glb",
+  "sha256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+  "runtimeMotionSourceSha": "09b2a5383d64064b639b0e9ebd5a498763c763fb78bbb131c9d5ff0629fb8a81",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 1.7092150700147368,
+  "limitRadius": 1.7219175357722565,
+  "maxSampledVertical": 0.7192593800494503,
+  "plateAnchorMaxError": 0.0,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "canonical actual profile"
+}

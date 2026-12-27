@@ -1,0 +1,26 @@
+{
+  "species": "BRISTLEBACK",
+  "variant": "Fish_Bristleback_A.glb",
+  "sha256": "56f5dba01c420428c52b85f1d73faa98953131b9d98128880c166dd69d85cc13",
+  "runtimeMotionSourceSha": "09b2a5383d64064b639b0e9ebd5a498763c763fb78bbb131c9d5ff0629fb8a81",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 2.074925573287094,
+  "limitRadius": 2.3753947040439405,
+  "maxSampledVertical": 1.2095552260856433,
+  "plateAnchorMaxError": 0.0,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "canonical actual profile"
+}

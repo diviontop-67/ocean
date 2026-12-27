@@ -1,0 +1,433 @@
+{
+  "species": "ANCHORJAW",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_Anchorjaw_A.glb",
+      "sha256": "ad25ed0b837b031574e687a7b609707f9e8719c77d9e9f6c00280fe17f145a7c",
+      "triangles": 4368,
+      "largest_mesh": 4368,
+      "mesh_count": 1,
+      "bone_count": 16,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 11396,
+      "max_influences": 3,
+      "max_weight_error": 8.195638656616211e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 13104,
+      "rest_dims_Blender_X_Y_Z": [
+        4.497240781784058,
+        1.9689739346504211,
+        1.8878483772277832
+      ],
+      "rest_min": [
+        -2.2472407817840576,
+        -0.984486997127533,
+        -0.843848466873169
+      ],
+      "rest_max": [
+        2.25,
+        0.9844869375228882,
+        1.0439999103546143
+      ],
+      "actual_runtime_normalize": 1.0006135357989099,
+      "max_animated_radius": 2.365317009568806,
+      "canonical_radius_limit": 2.5044959572736385,
+      "max_animated_vertical_half": 1.0447077169634722,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_Anchorjaw_A_Active_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.989805176078883,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.3651580495324818,
+          "pose_vertical_half_studs": 1.0445213978098156
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Cruise_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.3094034123880873,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.364286988701418,
+          "pose_vertical_half_studs": 1.0445976192817659
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Escape_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 2.1274404789317174,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.365317009568806,
+          "pose_vertical_half_studs": 1.0445169843599529
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Recovery_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7175877982410538,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.3636074952776585,
+          "pose_vertical_half_studs": 1.0446487914436857
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Restraint_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            21.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.6497305741348605,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.364745196462319,
+          "pose_vertical_half_studs": 1.0445824704133189
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Stunned_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            29.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.1804913251026699,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.3632202287524846,
+          "pose_vertical_half_studs": 1.0447077169634722
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Tell_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            29.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.0694045748363048,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.3639856582152685,
+          "pose_vertical_half_studs": 1.0445976192817659
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_Anchorjaw_A_LOD1.glb",
+      "sha256": "da014f3e66b480d85a66f99d5aa349a32e4daddc854c07dd943cf6b55f48ea29",
+      "triangles": 2588,
+      "largest_mesh": 2588,
+      "mesh_count": 1,
+      "bone_count": 16,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 6416,
+      "max_influences": 3,
+      "max_weight_error": 4.284083843231201e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 7764,
+      "rest_dims_Blender_X_Y_Z": [
+        4.49399995803833,
+        1.9689739346504211,
+        1.8886421918869019
+      ],
+      "rest_min": [
+        -2.24399995803833,
+        -0.984486997127533,
+        -0.8446422815322876
+      ],
+      "rest_max": [
+        2.25,
+        0.9844869375228882,
+        1.0439999103546143
+      ],
+      "actual_runtime_normalize": 1.0013351228343779,
+      "max_animated_radius": 2.3691860956264623,
+      "canonical_radius_limit": 2.5044959572736385,
+      "max_animated_vertical_half": 1.0454572824886699,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_Anchorjaw_A_Active_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.9891290353899218,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.3690045258739834,
+          "pose_vertical_half_studs": 1.0452486264405252
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Cruise_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.3089619102651315,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.368049518845021,
+          "pose_vertical_half_studs": 1.0453376753031773
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Escape_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 2.1267126865545447,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.3691860956264623,
+          "pose_vertical_half_studs": 1.0452436129656841
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Recovery_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7173541281422613,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.367330606710498,
+          "pose_vertical_half_studs": 1.0453952108954003
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Restraint_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            21.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.6491705028069241,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.368546383694877,
+          "pose_vertical_half_studs": 1.0453196506674394
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Stunned_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            29.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.18043276150750998,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.366927521066717,
+          "pose_vertical_half_studs": 1.0454572824886699
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Tell_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            29.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.0690524934344932,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.367729604174946,
+          "pose_vertical_half_studs": 1.0453376753031773
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_Anchorjaw_A_LOD2.glb",
+      "sha256": "4974eab2bdfda6688587e31c733e8130ea4b22bb97fbd2d822b31adea8bdbd80",
+      "triangles": 1848,
+      "largest_mesh": 1848,
+      "mesh_count": 1,
+      "bone_count": 16,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 4522,
+      "max_influences": 3,
+      "max_weight_error": 4.284083843231201e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 5544,
+      "rest_dims_Blender_X_Y_Z": [
+        4.5,
+        1.9689739346504211,
+        1.8886421918869019
+      ],
+      "rest_min": [
+        -2.25,
+        -0.984486997127533,
+        -0.8446422815322876
+      ],
+      "rest_max": [
+        2.25,
+        0.9844869375228882,
+        1.0439999103546143
+      ],
+      "actual_runtime_normalize": 1.0,
+      "max_animated_radius": 2.351124919523046,
+      "canonical_radius_limit": 2.5044959572736385,
+      "max_animated_vertical_half": 1.0440415143966675,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_Anchorjaw_A_Active_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.9903802814015887,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.350984538424442,
+          "pose_vertical_half_studs": 1.0438809394836426
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Cruise_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.3097788933210237,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.350181636079189,
+          "pose_vertical_half_studs": 1.0439571142196655
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Escape_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 2.128059637305023,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.351124919523046,
+          "pose_vertical_half_studs": 1.0438765287399292
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Recovery_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7177864598332592,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.3495325344055518,
+          "pose_vertical_half_studs": 1.0439785718917847
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Restraint_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            21.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.6502068030816577,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.350608666916557,
+          "pose_vertical_half_studs": 1.0439419746398926
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Stunned_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            29.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.18054112072717918,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.3491570015575105,
+          "pose_vertical_half_studs": 1.0440415143966675
+        },
+        {
+          "clip": "Fish_Anchorjaw_A_Tell_Fish_Anchorjaw_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            29.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.0697038519226436,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.3498945517196477,
+          "pose_vertical_half_studs": 1.0439571142196655
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.019677428528666496,
+      "lod_to_near_p95": 0.00949158240109682,
+      "max_error": 0.04301992058753967,
+      "p95_fraction_length": 0.004372761895259221
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.033423617482185364,
+      "lod_to_near_p95": 0.00761377764865756,
+      "max_error": 0.08682789653539658,
+      "p95_fraction_length": 0.007427470551596748
+    }
+  ]
+}

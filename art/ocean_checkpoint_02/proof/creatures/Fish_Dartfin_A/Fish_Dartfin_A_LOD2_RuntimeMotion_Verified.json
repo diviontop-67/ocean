@@ -1,0 +1,26 @@
+{
+  "species": "DARTFIN",
+  "variant": "Fish_Dartfin_A_LOD2.glb",
+  "sha256": "9def3b44eba76348742af7e57dc760e052eee9c1f91efb22d540f400cf606a2d",
+  "runtimeMotionSourceSha": "09b2a5383d64064b639b0e9ebd5a498763c763fb78bbb131c9d5ff0629fb8a81",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 1.892434234517481,
+  "limitRadius": 1.9037857022259623,
+  "maxSampledVertical": 0.5939999976158141,
+  "plateAnchorMaxError": 0.0,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "canonical actual profile"
+}

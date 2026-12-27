@@ -1,0 +1,62 @@
+{
+  "file": "Creature_Miremaw_A.glb",
+  "sha256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+  "actualSkinnedMeshes": 2,
+  "atlasEyeTriangles": 240,
+  "sharedSkullEyePositions": 48,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 24,
+      "visibility": {
+        "outward": {
+          "visible": 120,
+          "sampled": 120,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 120,
+          "sampled": 120,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 120,
+          "sampled": 120,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 104,
+          "sampled": 120,
+          "fraction": 0.8666666666666667
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 24,
+      "visibility": {
+        "outward": {
+          "visible": 120,
+          "sampled": 120,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 120,
+          "sampled": 120,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 120,
+          "sampled": 120,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 103,
+          "sampled": 120,
+          "fraction": 0.8583333333333333
+        }
+      }
+    }
+  ]
+}

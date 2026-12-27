@@ -1,0 +1,137 @@
+{
+  "file": "Fish_Bristleback_A_LOD1.glb",
+  "sha256": "ee2ee3e0c9458f2fd3b28f1513d00f3af942fd48c0943acd9fcae12de28a02b0",
+  "triangles": 2408,
+  "largest_mesh": 2408,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 5426,
+  "max_influences": 3,
+  "max_weight_error": 8.847564458847046e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 7224,
+  "rest_dims_Blender_X_Y_Z": [
+    4.1000001430511475,
+    1.9373080730438232,
+    2.256148099899292
+  ],
+  "rest_min": [
+    -2.0500001907348633,
+    -0.9686540365219116,
+    -1.0466480255126953
+  ],
+  "rest_max": [
+    2.049999952316284,
+    0.9686540365219116,
+    1.2095000743865967
+  ],
+  "actual_runtime_normalize": 0.9999999651094773,
+  "max_animated_radius": 2.0673869340821183,
+  "canonical_radius_limit": 2.3753947040439405,
+  "max_animated_vertical_half": 1.2095547492485015,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_Bristleback_A_Active_Fish_Bristleback_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.799999237060547
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.9725272244243096,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.0636812966143854,
+      "pose_vertical_half_studs": 1.209389882806805
+    },
+    {
+      "clip": "Fish_Bristleback_A_Cruise_Fish_Bristleback_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        19.200000762939453
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.6319804226239758,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.0659235760553627,
+      "pose_vertical_half_studs": 1.2093835647146793
+    },
+    {
+      "clip": "Fish_Bristleback_A_Escape_Fish_Bristleback_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        15.199999809265137
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.0456266651411823,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.0629372354305313,
+      "pose_vertical_half_studs": 1.2091786439530914
+    },
+    {
+      "clip": "Fish_Bristleback_A_Recovery_Fish_Bristleback_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        26.400001525878906
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.3435570885636505,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.067009121793449,
+      "pose_vertical_half_studs": 1.2094213540581484
+    },
+    {
+      "clip": "Fish_Bristleback_A_Restraint_Fish_Bristleback_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        23.19999885559082
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.807910708593975,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.0648383988112045,
+      "pose_vertical_half_studs": 1.209332304721961
+    },
+    {
+      "clip": "Fish_Bristleback_A_Stunned_Fish_Bristleback_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        31.19999885559082
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.08547396016914899,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.0673869340821183,
+      "pose_vertical_half_studs": 1.2095547492485015
+    },
+    {
+      "clip": "Fish_Bristleback_A_Tell_Fish_Bristleback_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        31.19999885559082
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5104933197423379,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 2.0664379810707216,
+      "pose_vertical_half_studs": 1.2085030849327778
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

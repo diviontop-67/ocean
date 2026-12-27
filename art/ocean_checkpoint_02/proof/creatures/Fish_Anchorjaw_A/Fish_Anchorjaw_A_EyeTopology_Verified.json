@@ -1,0 +1,62 @@
+{
+  "file": "Fish_Anchorjaw_A.glb",
+  "sha256": "ad25ed0b837b031574e687a7b609707f9e8719c77d9e9f6c00280fe17f145a7c",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 280,
+  "sharedSkullEyePositions": 40,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 20,
+      "visibility": {
+        "outward": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 113,
+          "sampled": 140,
+          "fraction": 0.8071428571428572
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 20,
+      "visibility": {
+        "outward": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 113,
+          "sampled": 140,
+          "fraction": 0.8071428571428572
+        }
+      }
+    }
+  ]
+}

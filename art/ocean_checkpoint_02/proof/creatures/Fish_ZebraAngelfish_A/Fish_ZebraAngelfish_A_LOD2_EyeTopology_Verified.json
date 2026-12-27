@@ -1,0 +1,62 @@
+{
+  "file": "Fish_ZebraAngelfish_A_LOD2.glb",
+  "sha256": "44fcdfb73b8537942af6e0ef14bf77244eb668e983ed8fdf3e910e14a13a5969",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 168,
+  "sharedSkullEyePositions": 24,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 77,
+          "sampled": 84,
+          "fraction": 0.9166666666666666
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 77,
+          "sampled": 84,
+          "fraction": 0.9166666666666666
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "file": "Fish_Bristleback_A_LOD2.glb",
+  "sha256": "f10488a624f5a2cbcc854eb9db5bb6d5ece40614ed4ae118b98dbfb73956035d",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 168,
+  "sharedSkullEyePositions": 24,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 82,
+          "sampled": 84,
+          "fraction": 0.9761904761904762
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 82,
+          "sampled": 84,
+          "fraction": 0.9761904761904762
+        }
+      }
+    }
+  ]
+}

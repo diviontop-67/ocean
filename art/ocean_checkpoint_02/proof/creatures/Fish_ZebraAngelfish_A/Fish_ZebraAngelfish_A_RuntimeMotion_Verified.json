@@ -1,0 +1,26 @@
+{
+  "species": "ZEBRAANGELFISH",
+  "variant": "Fish_ZebraAngelfish_A.glb",
+  "sha256": "804cce5dadde805cd9ccf14a161026b55ca39bf08c5dd5fd688de9ab515cb404",
+  "runtimeMotionSourceSha": "09b2a5383d64064b639b0e9ebd5a498763c763fb78bbb131c9d5ff0629fb8a81",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 2.210403585248004,
+  "limitRadius": 2.7802877548915688,
+  "maxSampledVertical": 2.1979209760239273,
+  "plateAnchorMaxError": 0.0,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "Unintegrated visual-only species; using existing runtime fallback for geometry benchmark only"
+}

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "source": "GUPPY_01_LOD1.glb",
+  "actualNodes": 181,
+  "meshLeaves": 139,
+  "actualTriangles": 28350,
+  "largestMeshTriangles": 5794,
+  "maxReimportIdleRootError": 1.430511474609375e-06,
+  "maxReimportPoseRootError": 1.7881393432617188e-06,
+  "actualActions": 25,
+  "sampledCanonicalPoseCount": 14,
+  "actualImportFirstKeyFrame": 0.5,
+  "maxActualHalfFrameImportError": 2.86102294921875e-06,
+  "nativeStudioImportPending": true
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "source": "KRAKEN_04.glb",
+  "actualNodes": 159,
+  "meshLeaves": 127,
+  "actualTriangles": 23014,
+  "largestMeshTriangles": 1504,
+  "maxReimportIdleRootError": 1.9073486328125e-06,
+  "maxReimportPoseRootError": 1.9073486328125e-06,
+  "actualActions": 6,
+  "sampledCanonicalPoseCount": 4,
+  "actualImportFirstKeyFrame": 1.0,
+  "nativeStudioImportPending": true
+}

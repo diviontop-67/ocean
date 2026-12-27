@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "source": "TORTOISE_03.glb",
+  "actualNodes": 173,
+  "meshLeaves": 143,
+  "actualTriangles": 29984,
+  "largestMeshTriangles": 4000,
+  "maxReimportIdleRootError": 3.371748036329336e-07,
+  "maxReimportPoseRootError": 9.5367431640625e-07,
+  "actualActions": 3,
+  "sampledCanonicalPoseCount": 4,
+  "actualImportFirstKeyFrame": 1.0,
+  "maxActualHalfFrameImportError": 0.0,
+  "nativeStudioImportPending": true
+}

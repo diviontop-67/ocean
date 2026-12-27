@@ -1,0 +1,137 @@
+{
+  "file": "Fish_Pebblefin_A.glb",
+  "sha256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+  "triangles": 2532,
+  "largest_mesh": 2532,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 5480,
+  "max_influences": 3,
+  "max_weight_error": 8.940696716308594e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 7596,
+  "rest_dims_Blender_X_Y_Z": [
+    3.100000262260437,
+    1.1057692766189575,
+    1.3916704654693604
+  ],
+  "rest_min": [
+    -1.5500003099441528,
+    -0.5528846979141235,
+    -0.6724703907966614
+  ],
+  "rest_max": [
+    1.5499999523162842,
+    0.552884578704834,
+    0.719200074672699
+  ],
+  "actual_runtime_normalize": 0.9999999153998662,
+  "max_animated_radius": 1.6802621870583103,
+  "canonical_radius_limit": 1.7219175357722565,
+  "max_animated_vertical_half": 0.7192571150731405,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_Pebblefin_A_Active_Fish_Pebblefin_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        12.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.2791047407531846,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.673583740652233,
+      "pose_vertical_half_studs": 0.7191492306752241
+    },
+    {
+      "clip": "Fish_Pebblefin_A_Cruise_Fish_Pebblefin_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        14.40000057220459
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.8534905941148483,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6775843112138535,
+      "pose_vertical_half_studs": 0.7191721188568815
+    },
+    {
+      "clip": "Fish_Pebblefin_A_Escape_Fish_Pebblefin_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        11.199999809265137
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.3496810283597367,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6726561962626392,
+      "pose_vertical_half_studs": 0.7191513168376147
+    },
+    {
+      "clip": "Fish_Pebblefin_A_Recovery_Fish_Pebblefin_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        19.200000762939453
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.4600385680138524,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6796216347204591,
+      "pose_vertical_half_studs": 0.7192571150731405
+    },
+    {
+      "clip": "Fish_Pebblefin_A_Restraint_Fish_Pebblefin_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.799999237060547
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.0749548118103092,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6759149729141034,
+      "pose_vertical_half_studs": 0.7191778409022959
+    },
+    {
+      "clip": "Fish_Pebblefin_A_Stunned_Fish_Pebblefin_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        23.19999885559082
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.117332175398028,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6802621870583103,
+      "pose_vertical_half_studs": 0.7192515718416453
+    },
+    {
+      "clip": "Fish_Pebblefin_A_Tell_Fish_Pebblefin_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        23.19999885559082
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.6940765371351084,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6785986427782884,
+      "pose_vertical_half_studs": 0.7192168819413208
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

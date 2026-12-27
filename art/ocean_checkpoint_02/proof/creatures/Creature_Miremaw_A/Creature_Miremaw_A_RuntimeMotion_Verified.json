@@ -1,0 +1,26 @@
+{
+  "species": "MIREMAW",
+  "variant": "Creature_Miremaw_A.glb",
+  "sha256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+  "runtimeMotionSourceSha": "09b2a5383d64064b639b0e9ebd5a498763c763fb78bbb131c9d5ff0629fb8a81",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 30.01999094231905,
+  "limitRadius": 31.718921797564306,
+  "maxSampledVertical": 9.831237791572697,
+  "plateAnchorMaxError": 0.009311602094818554,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "canonical actual profile"
+}

@@ -1,0 +1,26 @@
+{
+  "species": "ANCHORJAW",
+  "variant": "Fish_Anchorjaw_A_LOD2.glb",
+  "sha256": "4974eab2bdfda6688587e31c733e8130ea4b22bb97fbd2d822b31adea8bdbd80",
+  "runtimeMotionSourceSha": "09b2a5383d64064b639b0e9ebd5a498763c763fb78bbb131c9d5ff0629fb8a81",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 2.41885148017485,
+  "limitRadius": 2.504495957273639,
+  "maxSampledVertical": 1.044041395187378,
+  "plateAnchorMaxError": 0.0,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "canonical actual profile"
+}

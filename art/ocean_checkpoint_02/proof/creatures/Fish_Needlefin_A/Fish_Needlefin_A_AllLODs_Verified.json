@@ -1,0 +1,433 @@
+{
+  "species": "NEEDLEFIN",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_Needlefin_A.glb",
+      "sha256": "205a1ebb4719eec67898c2f3998c5c58e9e68a54783a6c305a33717af12ab2c1",
+      "triangles": 2476,
+      "largest_mesh": 2476,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 5782,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 7428,
+      "rest_dims_Blender_X_Y_Z": [
+        4.79182243347168,
+        0.7029397189617157,
+        1.3324444890022278
+      ],
+      "rest_min": [
+        -2.391822338104248,
+        -0.35146987438201904,
+        -0.6597333550453186
+      ],
+      "rest_max": [
+        2.4000000953674316,
+        0.35146984457969666,
+        0.6727111339569092
+      ],
+      "actual_runtime_normalize": 1.0017065671029874,
+      "max_animated_radius": 2.481973055081928,
+      "canonical_radius_limit": 2.5,
+      "max_animated_vertical_half": 0.6738591606479334,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_Needlefin_A_Active_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            8.800000190734863
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.5481275434603103,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.4653958935990206,
+          "pose_vertical_half_studs": 0.6738591606479334
+        },
+        {
+          "clip": "Fish_Needlefin_A_Cruise_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            9.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.0099050278428483,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.4753612451090423,
+          "pose_vertical_half_studs": 0.6738591606479334
+        },
+        {
+          "clip": "Fish_Needlefin_A_Escape_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            8.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.613624937686898,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.463710741663081,
+          "pose_vertical_half_studs": 0.6738591606479334
+        },
+        {
+          "clip": "Fish_Needlefin_A_Recovery_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.80000114440918
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5492720904359688,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.48016286486528,
+          "pose_vertical_half_studs": 0.6738591606479334
+        },
+        {
+          "clip": "Fish_Needlefin_A_Restraint_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.2932030422722975,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.470582973169147,
+          "pose_vertical_half_studs": 0.6738591606479334
+        },
+        {
+          "clip": "Fish_Needlefin_A_Stunned_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.1384221379273125,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.481973055081928,
+          "pose_vertical_half_studs": 0.6738591606479334
+        },
+        {
+          "clip": "Fish_Needlefin_A_Tell_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.823008754716882,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.4775822486917645,
+          "pose_vertical_half_studs": 0.6738591606479334
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_Needlefin_A_LOD1.glb",
+      "sha256": "fb75b8cc62cb15666f741d8e373aba50d5e1eec0067c9a562a769147825888a8",
+      "triangles": 1608,
+      "largest_mesh": 1608,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 3506,
+      "max_influences": 3,
+      "max_weight_error": 4.355388227850199e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 4824,
+      "rest_dims_Blender_X_Y_Z": [
+        4.798272132873535,
+        0.7029397189617157,
+        1.341158390045166
+      ],
+      "rest_min": [
+        -2.3982720375061035,
+        -0.35146987438201904,
+        -0.6693887710571289
+      ],
+      "rest_max": [
+        2.4000000953674316,
+        0.35146984457969666,
+        0.6717696189880371
+      ],
+      "actual_runtime_normalize": 1.0003601019447452,
+      "max_animated_radius": 2.491365710798379,
+      "canonical_radius_limit": 2.5,
+      "max_animated_vertical_half": 0.6720115245342555,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_Needlefin_A_Active_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            8.800000190734863
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.550408958574877,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.4744818466921163,
+          "pose_vertical_half_studs": 0.6720115245342555
+        },
+        {
+          "clip": "Fish_Needlefin_A_Cruise_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            9.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.0113680002673975,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.4846290906277875,
+          "pose_vertical_half_studs": 0.6720115245342555
+        },
+        {
+          "clip": "Fish_Needlefin_A_Escape_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            8.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.616009255144988,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.4727731465449483,
+          "pose_vertical_half_studs": 0.6720115245342555
+        },
+        {
+          "clip": "Fish_Needlefin_A_Recovery_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.80000114440918
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5500611277503937,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.489519186222474,
+          "pose_vertical_half_studs": 0.6720115245342555
+        },
+        {
+          "clip": "Fish_Needlefin_A_Restraint_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.2950913931346963,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.4797646771019193,
+          "pose_vertical_half_studs": 0.6720115245342555
+        },
+        {
+          "clip": "Fish_Needlefin_A_Stunned_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.138620350246017,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.491365710798379,
+          "pose_vertical_half_studs": 0.6720115245342555
+        },
+        {
+          "clip": "Fish_Needlefin_A_Tell_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8241961568538654,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.486890392836285,
+          "pose_vertical_half_studs": 0.6720115245342555
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_Needlefin_A_LOD2.glb",
+      "sha256": "2fdfccd2fe6475fe751716dc3f128d8ad543142ab7f93f7aeb226eb3db4057e4",
+      "triangles": 1324,
+      "largest_mesh": 1324,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 2495,
+      "max_influences": 3,
+      "max_weight_error": 8.777715265750885e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 3972,
+      "rest_dims_Blender_X_Y_Z": [
+        4.790922164916992,
+        0.7029397189617157,
+        1.358225166797638
+      ],
+      "rest_min": [
+        -2.3909220695495605,
+        -0.35146987438201904,
+        -0.6741563677787781
+      ],
+      "rest_max": [
+        2.4000000953674316,
+        0.35146984457969666,
+        0.6840687990188599
+      ],
+      "actual_runtime_normalize": 1.0018947991160205,
+      "max_animated_radius": 2.491499699403978,
+      "canonical_radius_limit": 2.5,
+      "max_animated_vertical_half": 0.685364971974538,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_Needlefin_A_Active_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            8.800000190734863
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.547808618474279,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.475038298938508,
+          "pose_vertical_half_studs": 0.685364971974538
+        },
+        {
+          "clip": "Fish_Needlefin_A_Cruise_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            9.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.009700542513453,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.4849341121422626,
+          "pose_vertical_half_studs": 0.685364971974538
+        },
+        {
+          "clip": "Fish_Needlefin_A_Escape_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            8.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.6132915901348268,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.473363928580835,
+          "pose_vertical_half_studs": 0.685364971974538
+        },
+        {
+          "clip": "Fish_Needlefin_A_Recovery_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.80000114440918
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.549161814614221,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.4897021660290064,
+          "pose_vertical_half_studs": 0.685364971974538
+        },
+        {
+          "clip": "Fish_Needlefin_A_Restraint_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.292939107432706,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.480188833212093,
+          "pose_vertical_half_studs": 0.685364971974538
+        },
+        {
+          "clip": "Fish_Needlefin_A_Stunned_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.1383944330867234,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.491499699403978,
+          "pose_vertical_half_studs": 0.685364971974538
+        },
+        {
+          "clip": "Fish_Needlefin_A_Tell_Fish_Needlefin_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8228427536176788,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 2.487139616851279,
+          "pose_vertical_half_studs": 0.685364971974538
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.009863661602139473,
+      "lod_to_near_p95": 0.005539843812584877,
+      "max_error": 0.021129315719008446,
+      "p95_fraction_length": 0.0020549295004457235
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.016969627700745924,
+      "lod_to_near_p95": 0.004751032683998346,
+      "max_error": 0.05017756670713425,
+      "p95_fraction_length": 0.0035353391043220677
+    }
+  ]
+}

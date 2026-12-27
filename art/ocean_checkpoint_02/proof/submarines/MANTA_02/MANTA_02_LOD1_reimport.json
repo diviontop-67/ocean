@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "source": "MANTA_02_LOD1.glb",
+  "actualNodes": 134,
+  "meshLeaves": 106,
+  "actualTriangles": 10584,
+  "largestMeshTriangles": 756,
+  "maxReimportIdleRootError": 2.86102294921875e-06,
+  "maxReimportPoseRootError": 2.86102294921875e-06,
+  "actualActions": 12,
+  "sampledCanonicalPoseCount": 4,
+  "actualImportFirstKeyFrame": 1.0,
+  "nativeStudioImportPending": true
+}

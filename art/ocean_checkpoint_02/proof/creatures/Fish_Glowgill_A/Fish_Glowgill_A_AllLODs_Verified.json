@@ -1,0 +1,433 @@
+{
+  "species": "GLOWGILL",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_Glowgill_A.glb",
+      "sha256": "7be75d6e3957d8114da57dd6fd91d491f99cb241609a747a862070a0dec25d25",
+      "triangles": 2564,
+      "largest_mesh": 2564,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 5814,
+      "max_influences": 3,
+      "max_weight_error": 5.681067705154419e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 7692,
+      "rest_dims_Blender_X_Y_Z": [
+        3.7979514598846436,
+        1.2482205629348755,
+        1.7061998844146729
+      ],
+      "rest_min": [
+        -1.8979514837265015,
+        -0.6241102814674377,
+        -0.8511999249458313
+      ],
+      "rest_max": [
+        1.899999976158142,
+        0.6241102814674377,
+        0.8549999594688416
+      ],
+      "actual_runtime_normalize": 1.0005393802782878,
+      "max_animated_radius": 1.9799690994189694,
+      "canonical_radius_limit": 2.0615528128088303,
+      "max_animated_vertical_half": 0.8555205278320839,
+      "embedded_images": 3,
+      "animations": [
+        {
+          "clip": "Fish_Glowgill_A_Active_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.4277079061259073,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9761566180215242,
+          "pose_vertical_half_studs": 0.8550010317165421
+        },
+        {
+          "clip": "Fish_Glowgill_A_Cruise_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9483756124537895,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9784797772518794,
+          "pose_vertical_half_studs": 0.8552801915508723
+        },
+        {
+          "clip": "Fish_Glowgill_A_Escape_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.80000114440918
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.5135264173828047,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9754805243421323,
+          "pose_vertical_half_studs": 0.8551438022022048
+        },
+        {
+          "clip": "Fish_Glowgill_A_Recovery_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            21.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5084711705683976,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.979634420226269,
+          "pose_vertical_half_studs": 0.8554095437578073
+        },
+        {
+          "clip": "Fish_Glowgill_A_Restraint_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            19.200000762939453
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.179995255479125,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9775775006391554,
+          "pose_vertical_half_studs": 0.8552648052579312
+        },
+        {
+          "clip": "Fish_Glowgill_A_Stunned_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            25.60000228881836
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.12860461858234654,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9799690994189694,
+          "pose_vertical_half_studs": 0.8555205278320839
+        },
+        {
+          "clip": "Fish_Glowgill_A_Tell_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            25.60000228881836
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7629910006508674,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9790830605095038,
+          "pose_vertical_half_studs": 0.8553360115903795
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_Glowgill_A_LOD1.glb",
+      "sha256": "976d42a4963c497e367f5076cfaaf1d43c8df552c217a4e6af3122b14d6417d2",
+      "triangles": 1608,
+      "largest_mesh": 1608,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 3516,
+      "max_influences": 3,
+      "max_weight_error": 4.3015461415052414e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 4824,
+      "rest_dims_Blender_X_Y_Z": [
+        3.7726906538009644,
+        1.2482205629348755,
+        1.6844302415847778
+      ],
+      "rest_min": [
+        -1.8726906776428223,
+        -0.6241102814674377,
+        -0.8294302821159363
+      ],
+      "rest_max": [
+        1.899999976158142,
+        0.6241102814674377,
+        0.8549999594688416
+      ],
+      "actual_runtime_normalize": 1.0072386921444305,
+      "max_animated_radius": 1.9938991048980454,
+      "canonical_radius_limit": 2.0615528128088303,
+      "max_animated_vertical_half": 0.861246495510895,
+      "embedded_images": 3,
+      "animations": [
+        {
+          "clip": "Fish_Glowgill_A_Active_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.415891926660368,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9905831426677618,
+          "pose_vertical_half_studs": 0.8607313857347201
+        },
+        {
+          "clip": "Fish_Glowgill_A_Cruise_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9406238753603621,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9926227948646258,
+          "pose_vertical_half_studs": 0.8610098932232604
+        },
+        {
+          "clip": "Fish_Glowgill_A_Escape_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.80000114440918
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.500963259066523,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9899927869645528,
+          "pose_vertical_half_studs": 0.8608739114466827
+        },
+        {
+          "clip": "Fish_Glowgill_A_Recovery_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            21.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5043419931507545,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9936206946094601,
+          "pose_vertical_half_studs": 0.8611383104506775
+        },
+        {
+          "clip": "Fish_Glowgill_A_Restraint_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            19.200000762939453
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.170266422001982,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.99183299477637,
+          "pose_vertical_half_studs": 0.8609945239805213
+        },
+        {
+          "clip": "Fish_Glowgill_A_Stunned_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            25.60000228881836
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.12756122962849245,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9938991048980454,
+          "pose_vertical_half_studs": 0.861246495510895
+        },
+        {
+          "clip": "Fish_Glowgill_A_Tell_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            25.60000228881836
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7567660202435212,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9931462429725717,
+          "pose_vertical_half_studs": 0.861065426619876
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_Glowgill_A_LOD2.glb",
+      "sha256": "d945a4362f5ce4c1abb0b4de06e36758cc0ede4fafcf3c4df65e4f27dcc378bd",
+      "triangles": 1232,
+      "largest_mesh": 1232,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 2459,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 3696,
+      "rest_dims_Blender_X_Y_Z": [
+        3.7800660133361816,
+        1.2482205629348755,
+        1.6603870391845703
+      ],
+      "rest_min": [
+        -1.8800660371780396,
+        -0.6241102814674377,
+        -0.8111631274223328
+      ],
+      "rest_max": [
+        1.899999976158142,
+        0.6241102814674377,
+        0.8492239117622375
+      ],
+      "actual_runtime_normalize": 1.0052734493507496,
+      "max_animated_radius": 1.9722750793910255,
+      "canonical_radius_limit": 2.0615528128088303,
+      "max_animated_vertical_half": 0.8537581554444328,
+      "embedded_images": 3,
+      "animations": [
+        {
+          "clip": "Fish_Glowgill_A_Active_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.4193581657184697,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9681990062894952,
+          "pose_vertical_half_studs": 0.8532550158797877
+        },
+        {
+          "clip": "Fish_Glowgill_A_Cruise_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9428979135505291,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9704869540897059,
+          "pose_vertical_half_studs": 0.8535275872599914
+        },
+        {
+          "clip": "Fish_Glowgill_A_Escape_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.80000114440918
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.5046486945039885,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9679843175002458,
+          "pose_vertical_half_studs": 0.8533945671535829
+        },
+        {
+          "clip": "Fish_Glowgill_A_Recovery_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            21.599998474121094
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5055532763586948,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9718624820586161,
+          "pose_vertical_half_studs": 0.853652937738643
+        },
+        {
+          "clip": "Fish_Glowgill_A_Restraint_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            19.200000762939453
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.1731203412801186,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9694244785004549,
+          "pose_vertical_half_studs": 0.8535126075182787
+        },
+        {
+          "clip": "Fish_Glowgill_A_Stunned_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            25.60000228881836
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.1278673041081874,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.9722750793910255,
+          "pose_vertical_half_studs": 0.8537581554444328
+        },
+        {
+          "clip": "Fish_Glowgill_A_Tell_Fish_Glowgill_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            25.60000228881836
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7585921240283591,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.971203068906192,
+          "pose_vertical_half_studs": 0.8535818738439581
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.019019776955246925,
+      "lod_to_near_p95": 0.01008278108201921,
+      "max_error": 0.02955820970237255,
+      "p95_fraction_length": 0.005005204461907086
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.029455875977873802,
+      "lod_to_near_p95": 0.008444756269454956,
+      "max_error": 0.06749884784221649,
+      "p95_fraction_length": 0.007751546309966791
+    }
+  ]
+}

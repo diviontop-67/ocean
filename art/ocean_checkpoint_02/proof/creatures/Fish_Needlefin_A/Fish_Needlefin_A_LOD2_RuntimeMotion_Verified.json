@@ -1,0 +1,26 @@
+{
+  "species": "NEEDLEFIN",
+  "variant": "Fish_Needlefin_A_LOD2.glb",
+  "sha256": "2fdfccd2fe6475fe751716dc3f128d8ad543142ab7f93f7aeb226eb3db4057e4",
+  "runtimeMotionSourceSha": "09b2a5383d64064b639b0e9ebd5a498763c763fb78bbb131c9d5ff0629fb8a81",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 2.4976279632093514,
+  "limitRadius": 2.5,
+  "maxSampledVertical": 0.685364971974538,
+  "plateAnchorMaxError": 0.0,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "canonical actual profile"
+}

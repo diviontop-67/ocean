@@ -1,0 +1,140 @@
+{
+  "file": "Creature_Miremaw_A_LOD2.glb",
+  "sha256": "87750aa124cb0f4499359dc27a095e918a21300f6ec22fa93be8a864cb168174",
+  "triangles": 5428,
+  "largest_mesh": 4784,
+  "mesh_count": 2,
+  "bone_count": 18,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 24,
+  "weights_vertices": 13260,
+  "max_influences": 3,
+  "max_weight_error": 4.377216100692749e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 16284,
+  "rest_dims_Blender_X_Y_Z": [
+    59.95271682739258,
+    20.479999542236328,
+    18.510271072387695
+  ],
+  "rest_min": [
+    -29.91271209716797,
+    -10.239999771118164,
+    -8.699999809265137
+  ],
+  "rest_max": [
+    30.04000473022461,
+    10.239999771118164,
+    9.810271263122559
+  ],
+  "actual_runtime_normalize": 1.0007886743939154,
+  "max_animated_radius": 30.02617991765846,
+  "canonical_radius_limit": 31.718921797564306,
+  "max_animated_vertical_half": 9.818009327291602,
+  "embedded_images": 3,
+  "animations": [
+    {
+      "clip": "Creature_Miremaw_A_Active_Creature_Miremaw_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        32.79999923706055
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 16.298124449521236,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 29.83132039491623,
+      "pose_vertical_half_studs": 9.818008372865147
+    },
+    {
+      "clip": "Creature_Miremaw_A_Cruise_Creature_Miremaw_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        37.60000228881836
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 11.114513908839289,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 29.995378667105292,
+      "pose_vertical_half_studs": 9.818009327291602
+    },
+    {
+      "clip": "Creature_Miremaw_A_Escape_Creature_Miremaw_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        30.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 17.350612485708098,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 30.025962308426738,
+      "pose_vertical_half_studs": 9.818009327291602
+    },
+    {
+      "clip": "Creature_Miremaw_A_Recovery_Creature_Miremaw_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        52.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 6.079752395320353,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 30.02617991765846,
+      "pose_vertical_half_studs": 9.818009327291602
+    },
+    {
+      "clip": "Creature_Miremaw_A_Restraint_Creature_Miremaw_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        45.599998474121094
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 13.828368249742814,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 29.83132039491623,
+      "pose_vertical_half_studs": 9.818009327291602
+    },
+    {
+      "clip": "Creature_Miremaw_A_Stunned_Creature_Miremaw_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        62.39999771118164
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.5358698436334748,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 30.0261302874828,
+      "pose_vertical_half_studs": 9.818009327291602
+    },
+    {
+      "clip": "Creature_Miremaw_A_Tell_Creature_Miremaw_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        62.39999771118164
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 9.03248839507809,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 29.830993981068648,
+      "pose_vertical_half_studs": 9.818009327291602
+    }
+  ],
+  "plateAnchorMaxError": {
+    "PlateAnchor_01": 0.011023152726143804,
+    "PlateAnchor_02": 0.00852862970506635
+  },
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

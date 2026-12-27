@@ -1,0 +1,1164 @@
+{
+  "CanonicalSourceCommit": "334ec9bc2c0b815fe2ed2ac3c9e9ac89ce85fc56",
+  "StaticChecks": 882,
+  "SelectedStaticTemplates": {
+    "Habitat_FreshRootArch_A": {
+      "Full": {
+        "SHA256": "e8cc2b241c459d11fdb8862f7c71382c306aa26a6db7aaf6a302503abc7066da",
+        "TrianglesReimported": 14810,
+        "Vertices": 28904,
+        "BoundsSource": [
+          [
+            -7.521798133850098,
+            -1.7708323001861572,
+            0.024372166022658348
+          ],
+          [
+            7.549365520477295,
+            1.767835259437561,
+            10.072209358215332
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -7.521798133850098,
+            0.024372166022658348,
+            -1.767835259437561
+          ],
+          [
+            7.549365520477295,
+            10.072209358215332,
+            1.7708323001861572
+          ]
+        ],
+        "MeshLeaves": 2,
+        "EmbeddedTextures": 6,
+        "Bytes": 6439140,
+        "RadiusHorizontal": 7.579482900053048,
+        "File": "Habitat_FreshRootArch_A.glb",
+        "MeshTriangleCounts": [
+          6350,
+          8460
+        ],
+        "MaxIndividualMeshTriangles": 8460
+      },
+      "LOD1": {
+        "SHA256": "436abf6f9d6b39fffd95744e59a584a89616985ce900e65faa7c4e8a334db213",
+        "TrianglesReimported": 5036,
+        "Vertices": 9600,
+        "BoundsSource": [
+          [
+            -7.490973472595215,
+            -1.767877221107483,
+            0.024778228253126144
+          ],
+          [
+            7.506289005279541,
+            1.7661067247390747,
+            10.064681053161621
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -7.490973472595215,
+            0.024778228253126144,
+            -1.7661067247390747
+          ],
+          [
+            7.506289005279541,
+            10.064681053161621,
+            1.767877221107483
+          ]
+        ],
+        "MeshLeaves": 2,
+        "EmbeddedTextures": 6,
+        "Bytes": 5762768,
+        "RadiusHorizontal": 7.506621417547255,
+        "File": "Habitat_FreshRootArch_A_LOD1.glb",
+        "MeshTriangleCounts": [
+          2358,
+          2678
+        ],
+        "MaxIndividualMeshTriangles": 2678
+      }
+    },
+    "Habitat_RootOverhang_A": {
+      "Full": {
+        "SHA256": "eb0726962a48f3a7afd3e78a189da91420cfe8a88f6ec2722c0d5ebc2d78bd26",
+        "TrianglesReimported": 14810,
+        "Vertices": 28873,
+        "BoundsSource": [
+          [
+            -7.523001194000244,
+            -1.770653486251831,
+            0.02436273731291294
+          ],
+          [
+            7.548101902008057,
+            1.7687028646469116,
+            8.497713088989258
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -7.523001194000244,
+            0.02436273731291294,
+            -1.7687028646469116
+          ],
+          [
+            7.548101902008057,
+            8.497713088989258,
+            1.770653486251831
+          ]
+        ],
+        "MeshLeaves": 2,
+        "EmbeddedTextures": 6,
+        "Bytes": 6438156,
+        "RadiusHorizontal": 7.5777950509210195,
+        "File": "Habitat_RootOverhang_A.glb",
+        "MeshTriangleCounts": [
+          6350,
+          8460
+        ],
+        "MaxIndividualMeshTriangles": 8460
+      },
+      "LOD1": {
+        "SHA256": "21d9fe88ef4d2a0269d6545d2dc243fdcda49bc783c46fec636bdf730a44908d",
+        "TrianglesReimported": 5036,
+        "Vertices": 9624,
+        "BoundsSource": [
+          [
+            -7.490973472595215,
+            -1.7682240009307861,
+            0.023893196135759354
+          ],
+          [
+            7.506289005279541,
+            1.7744226455688477,
+            8.482695579528809
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -7.490973472595215,
+            0.023893196135759354,
+            -1.7744226455688477
+          ],
+          [
+            7.506289005279541,
+            8.482695579528809,
+            1.7682240009307861
+          ]
+        ],
+        "MeshLeaves": 2,
+        "EmbeddedTextures": 6,
+        "Bytes": 5763532,
+        "RadiusHorizontal": 7.506621417547255,
+        "File": "Habitat_RootOverhang_A_LOD1.glb",
+        "MeshTriangleCounts": [
+          2358,
+          2678
+        ],
+        "MaxIndividualMeshTriangles": 2678
+      }
+    },
+    "Habitat_GrottoArch_A": {
+      "Full": {
+        "SHA256": "f3086cc9b72dc43b711d22efd6bd24312b2cfcbe0c1b414e0c8ce04b1f9eb194",
+        "TrianglesReimported": 8460,
+        "Vertices": 23858,
+        "BoundsSource": [
+          [
+            -9.512758255004883,
+            -1.7719049453735352,
+            0.024179261177778244
+          ],
+          [
+            9.545077323913574,
+            1.769262671470642,
+            13.07233715057373
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -9.512758255004883,
+            0.024179261177778244,
+            -1.769262671470642
+          ],
+          [
+            9.545077323913574,
+            13.07233715057373,
+            1.7719049453735352
+          ]
+        ],
+        "MeshLeaves": 1,
+        "EmbeddedTextures": 3,
+        "Bytes": 3215228,
+        "RadiusHorizontal": 9.563952222130732,
+        "File": "Habitat_GrottoArch_A.glb",
+        "MeshTriangleCounts": [
+          8460
+        ],
+        "MaxIndividualMeshTriangles": 8460
+      },
+      "LOD1": {
+        "SHA256": "7cb43653ba0fbcce682846a9f22cac0b3b2f43ccab08bc2f5781e4bfda765b3c",
+        "TrianglesReimported": 2678,
+        "Vertices": 7550,
+        "BoundsSource": [
+          [
+            -9.474848747253418,
+            -1.7655802965164185,
+            0.023722002282738686
+          ],
+          [
+            9.465295791625977,
+            1.7610911130905151,
+            13.068865776062012
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -9.474848747253418,
+            0.023722002282738686,
+            -1.7610911130905151
+          ],
+          [
+            9.465295791625977,
+            13.068865776062012,
+            1.7655802965164185
+          ]
+        ],
+        "MeshLeaves": 1,
+        "EmbeddedTextures": 3,
+        "Bytes": 2658680,
+        "RadiusHorizontal": 9.475593694303313,
+        "File": "Habitat_GrottoArch_A_LOD1.glb",
+        "MeshTriangleCounts": [
+          2678
+        ],
+        "MaxIndividualMeshTriangles": 2678
+      }
+    },
+    "Habitat_SeaArch_A": {
+      "Full": {
+        "SHA256": "e30066168ea727c2fa0abfa2fd396e770868ac5152f3f19f60a560bad93e1aef",
+        "TrianglesReimported": 8460,
+        "Vertices": 23540,
+        "BoundsSource": [
+          [
+            -7.02340841293335,
+            -1.7698596715927124,
+            0.023055383935570717
+          ],
+          [
+            7.042356967926025,
+            1.7701956033706665,
+            9.069151878356934
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -7.02340841293335,
+            0.023055383935570717,
+            -1.7701956033706665
+          ],
+          [
+            7.042356967926025,
+            9.069151878356934,
+            1.7698596715927124
+          ]
+        ],
+        "MeshLeaves": 1,
+        "EmbeddedTextures": 3,
+        "Bytes": 3205048,
+        "RadiusHorizontal": 7.073551430739241,
+        "File": "Habitat_SeaArch_A.glb",
+        "MeshTriangleCounts": [
+          8460
+        ],
+        "MaxIndividualMeshTriangles": 8460
+      },
+      "LOD1": {
+        "SHA256": "a53cdacaf3e97aaa3a5827b7e60b56f00e0244efe2b8b26edb9b6aad8893571a",
+        "TrianglesReimported": 2678,
+        "Vertices": 7396,
+        "BoundsSource": [
+          [
+            -6.957149028778076,
+            -1.7637993097305298,
+            0.02431337535381317
+          ],
+          [
+            6.966307163238525,
+            1.763018250465393,
+            9.06492805480957
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -6.957149028778076,
+            0.02431337535381317,
+            -1.763018250465393
+          ],
+          [
+            6.966307163238525,
+            9.06492805480957,
+            1.7637993097305298
+          ]
+        ],
+        "MeshLeaves": 1,
+        "EmbeddedTextures": 3,
+        "Bytes": 2653736,
+        "RadiusHorizontal": 6.969901137515423,
+        "File": "Habitat_SeaArch_A_LOD1.glb",
+        "MeshTriangleCounts": [
+          2678
+        ],
+        "MaxIndividualMeshTriangles": 2678
+      }
+    },
+    "Habitat_FreshLog_A": {
+      "Full": {
+        "SHA256": "39f6e0cc73e9ea9f80082eac080d6e1a980584fa4e3c1dad7ae9a7a11a9f4693",
+        "TrianglesReimported": 3252,
+        "Vertices": 3131,
+        "BoundsSource": [
+          [
+            -5.817999839782715,
+            -0.9422295689582825,
+            0.09009367227554321
+          ],
+          [
+            5.817999839782715,
+            1.108394980430603,
+            2.1620330810546875
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -5.817999839782715,
+            0.09009367227554321,
+            -1.108394980430603
+          ],
+          [
+            5.817999839782715,
+            2.1620330810546875,
+            0.9422295689582825
+          ]
+        ],
+        "MeshLeaves": 1,
+        "EmbeddedTextures": 3,
+        "Bytes": 3144428,
+        "RadiusHorizontal": 5.877363915295184,
+        "File": "Habitat_FreshLog_A.glb",
+        "MeshTriangleCounts": [
+          3252
+        ],
+        "MaxIndividualMeshTriangles": 3252
+      },
+      "LOD1": {
+        "SHA256": "c7c15f66f568956caf3a3d1fcb1c0bc60f8b7896c43222e13357f4183b8179ad",
+        "TrianglesReimported": 1980,
+        "Vertices": 1985,
+        "BoundsSource": [
+          [
+            -5.817999839782715,
+            -0.9422295689582825,
+            0.12867671251296997
+          ],
+          [
+            5.817999839782715,
+            1.0686304569244385,
+            2.1096949577331543
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -5.817999839782715,
+            0.12867671251296997,
+            -1.0686304569244385
+          ],
+          [
+            5.817999839782715,
+            2.1096949577331543,
+            0.9422295689582825
+          ]
+        ],
+        "MeshLeaves": 1,
+        "EmbeddedTextures": 3,
+        "Bytes": 3100128,
+        "RadiusHorizontal": 5.8661420146218495,
+        "File": "Habitat_FreshLog_A_LOD1.glb",
+        "MeshTriangleCounts": [
+          1980
+        ],
+        "MaxIndividualMeshTriangles": 1980
+      }
+    },
+    "Habitat_ResearchMarker_A": {
+      "Full": {
+        "SHA256": "1caa1f9f54cafe675dedab0112a909a8edde33c921c85487bae7faf9151d13f5",
+        "TrianglesReimported": 1240,
+        "Vertices": 2166,
+        "BoundsSource": [
+          [
+            -1.8250000476837158,
+            -1.8250000476837158,
+            0.0
+          ],
+          [
+            1.8250000476837158,
+            1.8250000476837158,
+            4.660000324249268
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -1.8250000476837158,
+            0.0,
+            -1.8250000476837158
+          ],
+          [
+            1.8250000476837158,
+            4.660000324249268,
+            1.8250000476837158
+          ]
+        ],
+        "MeshLeaves": 2,
+        "EmbeddedTextures": 3,
+        "Bytes": 3102780,
+        "RadiusHorizontal": 2.510523561672159,
+        "File": "Habitat_ResearchMarker_A.glb",
+        "MeshTriangleCounts": [
+          1088,
+          152
+        ],
+        "MaxIndividualMeshTriangles": 1088
+      },
+      "LOD1": {
+        "SHA256": "a36189f4d3593d7653f86d49f976ac1c16c618d0ac65aef99ad801d3e3e7e78d",
+        "TrianglesReimported": 728,
+        "Vertices": 1222,
+        "BoundsSource": [
+          [
+            -1.8250000476837158,
+            -1.8250000476837158,
+            0.0
+          ],
+          [
+            1.8250000476837158,
+            1.8250000476837158,
+            4.660000324249268
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -1.8250000476837158,
+            0.0,
+            -1.8250000476837158
+          ],
+          [
+            1.8250000476837158,
+            4.660000324249268,
+            1.8250000476837158
+          ]
+        ],
+        "MeshLeaves": 2,
+        "EmbeddedTextures": 3,
+        "Bytes": 3069500,
+        "RadiusHorizontal": 2.4636660638017607,
+        "File": "Habitat_ResearchMarker_A_LOD1.glb",
+        "MeshTriangleCounts": [
+          640,
+          88
+        ],
+        "MaxIndividualMeshTriangles": 640
+      }
+    },
+    "SaltglassGateArch": {
+      "Full": {
+        "SHA256": "1a8d57e9d85f0f120229087dff1eed9fc76c0ecca7043228d12b8fcbe753cfb3",
+        "TrianglesReimported": 14404,
+        "Vertices": 22231,
+        "BoundsSource": [
+          [
+            -16.93000030517578,
+            -2.7200000286102295,
+            0.0
+          ],
+          [
+            16.93000030517578,
+            2.7200000286102295,
+            18.299999237060547
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -16.93000030517578,
+            0.0,
+            -2.7200000286102295
+          ],
+          [
+            16.93000030517578,
+            18.299999237060547,
+            2.7200000286102295
+          ]
+        ],
+        "MeshLeaves": 3,
+        "EmbeddedTextures": 3,
+        "Bytes": 3824932,
+        "RadiusHorizontal": 17.050082412005967,
+        "File": "SaltglassGateArch.glb",
+        "MeshTriangleCounts": [
+          5556,
+          6688,
+          2160
+        ],
+        "MaxIndividualMeshTriangles": 6688
+      },
+      "LOD1": {
+        "SHA256": "e7a9ca8951c3e04bbad0e1453ba62ff9d0b4a5d7243e1bc214268ef591bc023e",
+        "TrianglesReimported": 8580,
+        "Vertices": 11895,
+        "BoundsSource": [
+          [
+            -16.93000030517578,
+            -2.7200000286102295,
+            0.0
+          ],
+          [
+            16.93000030517578,
+            2.7200000286102295,
+            18.299999237060547
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -16.93000030517578,
+            0.0,
+            -2.7200000286102295
+          ],
+          [
+            16.93000030517578,
+            18.299999237060547,
+            2.7200000286102295
+          ]
+        ],
+        "MeshLeaves": 3,
+        "EmbeddedTextures": 3,
+        "Bytes": 3459228,
+        "RadiusHorizontal": 17.050082412005967,
+        "File": "SaltglassGateArch_LOD1.glb",
+        "MeshTriangleCounts": [
+          1188,
+          6688,
+          704
+        ],
+        "MaxIndividualMeshTriangles": 6688
+      }
+    },
+    "AquaForgeHangar": {
+      "Full": {
+        "SHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+        "TrianglesReimported": 16800,
+        "Vertices": 28418,
+        "BoundsSource": [
+          [
+            -14.274999618530273,
+            -12.5,
+            -0.5600000023841858
+          ],
+          [
+            14.274999618530273,
+            12.5,
+            11.545000076293945
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -14.274999618530273,
+            -0.5600000023841858,
+            -12.5
+          ],
+          [
+            14.274999618530273,
+            11.545000076293945,
+            12.5
+          ]
+        ],
+        "MeshLeaves": 10,
+        "EmbeddedTextures": 1,
+        "Bytes": 1355032,
+        "RadiusHorizontal": 18.706292132433724,
+        "File": "AquaForgeHangar.glb",
+        "MeshTriangleCounts": [
+          360,
+          108,
+          2328,
+          1648,
+          216,
+          3728,
+          1296,
+          2252,
+          4720,
+          144
+        ],
+        "MaxIndividualMeshTriangles": 4720
+      },
+      "LOD1": {
+        "SHA256": "62cafa3216cc3764a2f9a83a6e6114251325c1d9ad0ae33815d61448bf08e3e3",
+        "TrianglesReimported": 9992,
+        "Vertices": 15722,
+        "BoundsSource": [
+          [
+            -14.274999618530273,
+            -12.5,
+            -0.5600000023841858
+          ],
+          [
+            14.274999618530273,
+            12.5,
+            11.545000076293945
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -14.274999618530273,
+            -0.5600000023841858,
+            -12.5
+          ],
+          [
+            14.274999618530273,
+            11.545000076293945,
+            12.5
+          ]
+        ],
+        "MeshLeaves": 10,
+        "EmbeddedTextures": 1,
+        "Bytes": 907888,
+        "RadiusHorizontal": 18.668757575754803,
+        "File": "AquaForgeHangar_LOD1.glb",
+        "MeshTriangleCounts": [
+          200,
+          44,
+          1048,
+          880,
+          88,
+          1156,
+          308,
+          1404,
+          4720,
+          144
+        ],
+        "MaxIndividualMeshTriangles": 4720
+      }
+    },
+    "LaunchDockSegment": {
+      "Full": {
+        "SHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+        "TrianglesReimported": 3276,
+        "Vertices": 5604,
+        "BoundsSource": [
+          [
+            -6.0,
+            -8.5,
+            -0.800000011920929
+          ],
+          [
+            6.0,
+            8.5,
+            0.7850000858306885
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -6.0,
+            -0.800000011920929,
+            -8.5
+          ],
+          [
+            6.0,
+            0.7850000858306885,
+            8.5
+          ]
+        ],
+        "MeshLeaves": 6,
+        "EmbeddedTextures": 0,
+        "Bytes": 204068,
+        "RadiusHorizontal": 10.330859079932452,
+        "File": "LaunchDockSegment.glb",
+        "MeshTriangleCounts": [
+          648,
+          252,
+          720,
+          864,
+          540,
+          252
+        ],
+        "MaxIndividualMeshTriangles": 864
+      },
+      "LOD1": {
+        "SHA256": "c190f6806400a39a3cf0c97fff0e4cab08560bf9c74952ae0f23683c51bf8a13",
+        "TrianglesReimported": 1036,
+        "Vertices": 1968,
+        "BoundsSource": [
+          [
+            -6.0,
+            -8.5,
+            -0.800000011920929
+          ],
+          [
+            6.0,
+            8.5,
+            0.7850000858306885
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -6.0,
+            -0.800000011920929,
+            -8.5
+          ],
+          [
+            6.0,
+            0.7850000858306885,
+            8.5
+          ]
+        ],
+        "MeshLeaves": 6,
+        "EmbeddedTextures": 0,
+        "Bytes": 74612,
+        "RadiusHorizontal": 10.30157279244963,
+        "File": "LaunchDockSegment_LOD1.glb",
+        "MeshTriangleCounts": [
+          264,
+          188,
+          88,
+          176,
+          132,
+          188
+        ],
+        "MaxIndividualMeshTriangles": 264
+      }
+    },
+    "IslandResearchKiosk": {
+      "Full": {
+        "SHA256": "439eb5bcba07fcd23465493f6770cbd8807575de102fb8b0e51dab07e0a23459",
+        "TrianglesReimported": 15662,
+        "Vertices": 27018,
+        "BoundsSource": [
+          [
+            -8.609999656677246,
+            -6.010000228881836,
+            -0.2800000011920929
+          ],
+          [
+            8.609999656677246,
+            6.22599983215332,
+            8.90999984741211
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -8.609999656677246,
+            -0.2800000011920929,
+            -6.22599983215332
+          ],
+          [
+            8.609999656677246,
+            8.90999984741211,
+            6.010000228881836
+          ]
+        ],
+        "MeshLeaves": 10,
+        "EmbeddedTextures": 1,
+        "Bytes": 1306844,
+        "RadiusHorizontal": 10.40398989205861,
+        "File": "IslandResearchKiosk.glb",
+        "MeshTriangleCounts": [
+          596,
+          2192,
+          2076,
+          2774,
+          632,
+          1424,
+          2160,
+          1936,
+          1800,
+          72
+        ],
+        "MaxIndividualMeshTriangles": 2774
+      },
+      "LOD1": {
+        "SHA256": "defed648423963270e1b1272feeb8345cf3ac6d6e58efe12dc88f2d211f657be",
+        "TrianglesReimported": 8326,
+        "Vertices": 13298,
+        "BoundsSource": [
+          [
+            -8.609999656677246,
+            -6.010000228881836,
+            -0.2800000011920929
+          ],
+          [
+            8.609999656677246,
+            6.22599983215332,
+            8.90999984741211
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -8.609999656677246,
+            -0.2800000011920929,
+            -6.22599983215332
+          ],
+          [
+            8.609999656677246,
+            8.90999984741211,
+            6.010000228881836
+          ]
+        ],
+        "MeshLeaves": 10,
+        "EmbeddedTextures": 1,
+        "Bytes": 823720,
+        "RadiusHorizontal": 10.393201890514545,
+        "File": "IslandResearchKiosk_LOD1.glb",
+        "MeshTriangleCounts": [
+          596,
+          1248,
+          684,
+          1366,
+          376,
+          664,
+          528,
+          992,
+          1800,
+          72
+        ],
+        "MaxIndividualMeshTriangles": 1800
+      }
+    },
+    "IslandServiceKiosk": {
+      "Full": {
+        "SHA256": "2b7496b6e136b90833c40e434ed70ca4827be7c3e7f37234cb58bd5d2f71b62e",
+        "TrianglesReimported": 13836,
+        "Vertices": 24420,
+        "BoundsSource": [
+          [
+            -8.524999618530273,
+            -6.025000095367432,
+            -0.2800000011920929
+          ],
+          [
+            8.524999618530273,
+            6.480000019073486,
+            8.014999389648438
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -8.524999618530273,
+            -0.2800000011920929,
+            -6.480000019073486
+          ],
+          [
+            8.524999618530273,
+            8.014999389648438,
+            6.025000095367432
+          ]
+        ],
+        "MeshLeaves": 10,
+        "EmbeddedTextures": 1,
+        "Bytes": 1213004,
+        "RadiusHorizontal": 10.642107937336972,
+        "File": "IslandServiceKiosk.glb",
+        "MeshTriangleCounts": [
+          600,
+          1100,
+          540,
+          1788,
+          432,
+          1968,
+          2528,
+          2936,
+          1856,
+          88
+        ],
+        "MaxIndividualMeshTriangles": 2936
+      },
+      "LOD1": {
+        "SHA256": "65d119d5de130e7b0c809b96724336f84c356ecdd6927af9610fb3af28b1a399",
+        "TrianglesReimported": 7132,
+        "Vertices": 11828,
+        "BoundsSource": [
+          [
+            -8.524999618530273,
+            -6.025000095367432,
+            -0.2800000011920929
+          ],
+          [
+            8.524999618530273,
+            6.480000019073486,
+            8.014999389648438
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -8.524999618530273,
+            -0.2800000011920929,
+            -6.480000019073486
+          ],
+          [
+            8.524999618530273,
+            8.014999389648438,
+            6.025000095367432
+          ]
+        ],
+        "MeshLeaves": 10,
+        "EmbeddedTextures": 1,
+        "Bytes": 769772,
+        "RadiusHorizontal": 10.634260695065949,
+        "File": "IslandServiceKiosk_LOD1.glb",
+        "MeshTriangleCounts": [
+          168,
+          716,
+          220,
+          652,
+          176,
+          904,
+          704,
+          1648,
+          1856,
+          88
+        ],
+        "MaxIndividualMeshTriangles": 1856
+      }
+    },
+    "HarborBuoy_A": {
+      "Full": {
+        "SHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+        "TrianglesReimported": 312,
+        "Vertices": 348,
+        "BoundsSource": [
+          [
+            -0.8676857948303223,
+            -0.8899999856948853,
+            -0.034999996423721313
+          ],
+          [
+            0.8676857948303223,
+            0.8899999856948853,
+            1.6150000095367432
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -0.8676857948303223,
+            -0.034999996423721313,
+            -0.8899999856948853
+          ],
+          [
+            0.8676857948303223,
+            1.6150000095367432,
+            0.8899999856948853
+          ]
+        ],
+        "MeshLeaves": 5,
+        "EmbeddedTextures": 0,
+        "Bytes": 17408,
+        "RadiusHorizontal": 0.8899999921467431,
+        "File": "HarborBuoy_A.glb",
+        "MeshTriangleCounts": [
+          52,
+          52,
+          104,
+          52,
+          52
+        ],
+        "MaxIndividualMeshTriangles": 104
+      },
+      "LOD1": {
+        "SHA256": "91760a1e6db60c40be7f6478532f74ae51a2b229a22bfa3cfd1d95db471ac5ca",
+        "TrianglesReimported": 216,
+        "Vertices": 252,
+        "BoundsSource": [
+          [
+            -0.846440315246582,
+            -0.8899999856948853,
+            -0.034999996423721313
+          ],
+          [
+            0.846440315246582,
+            0.8899999856948853,
+            1.6150000095367432
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -0.846440315246582,
+            -0.034999996423721313,
+            -0.8899999856948853
+          ],
+          [
+            0.846440315246582,
+            1.6150000095367432,
+            0.8899999856948853
+          ]
+        ],
+        "MeshLeaves": 5,
+        "EmbeddedTextures": 0,
+        "Bytes": 14036,
+        "RadiusHorizontal": 0.8900000163096888,
+        "File": "HarborBuoy_A_LOD1.glb",
+        "MeshTriangleCounts": [
+          36,
+          36,
+          72,
+          36,
+          36
+        ],
+        "MaxIndividualMeshTriangles": 72
+      }
+    },
+    "Distant_Leviathan_Fossil_A": {
+      "Full": {
+        "SHA256": "4f2c78938a8840abf8a4643901cfc6cb70bdce6cccd91b98b6ce9e229c0d26fc",
+        "TrianglesReimported": 10416,
+        "Vertices": 11252,
+        "BoundsSource": [
+          [
+            -29.44175148010254,
+            -9.974007606506348,
+            -0.17077022790908813
+          ],
+          [
+            29.612110137939453,
+            9.955918312072754,
+            12.653714179992676
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -29.44175148010254,
+            -0.17077022790908813,
+            -9.955918312072754
+          ],
+          [
+            29.612110137939453,
+            12.653714179992676,
+            9.974007606506348
+          ]
+        ],
+        "MeshLeaves": 2,
+        "EmbeddedTextures": 3,
+        "Bytes": 3448212,
+        "RadiusHorizontal": 29.61297074542692,
+        "File": "Distant_Leviathan_Fossil_A.glb",
+        "MeshTriangleCounts": [
+          9470,
+          946
+        ],
+        "MaxIndividualMeshTriangles": 9470
+      },
+      "LOD1": {
+        "SHA256": "b43128cb7e8bce75bbdcc3c14ea4254f40963224fb123d6a703a0dd39196f59d",
+        "TrianglesReimported": 4198,
+        "Vertices": 5077,
+        "BoundsSource": [
+          [
+            -29.44175148010254,
+            -10.231982231140137,
+            -0.09602463245391846
+          ],
+          [
+            29.612110137939453,
+            10.23044490814209,
+            13.126346588134766
+          ]
+        ],
+        "BoundsRoblox": [
+          [
+            -29.44175148010254,
+            -0.09602463245391846,
+            -10.23044490814209
+          ],
+          [
+            29.612110137939453,
+            13.126346588134766,
+            10.231982231140137
+          ]
+        ],
+        "MeshLeaves": 1,
+        "EmbeddedTextures": 3,
+        "Bytes": 3212424,
+        "RadiusHorizontal": 29.61297074542692,
+        "File": "Distant_Leviathan_Fossil_A_LOD1.glb",
+        "MeshTriangleCounts": [
+          4198
+        ],
+        "MaxIndividualMeshTriangles": 4198
+      }
+    }
+  },
+  "ExcludedDuplicate": "Habitat_FreshBoulder_A (terrain-author selected separately)",
+  "FossilCandidate": {
+    "PositionRoblox": [
+      -460,
+      -125,
+      460
+    ],
+    "YawDegrees": -45,
+    "Scale": 2,
+    "DecorativeOnly": true,
+    "NoCollider": true,
+    "OutsidePlayableRadius": 580
+  },
+  "CaptureInternalShapeVariants": {
+    "PEBBLEFIN_Small": {
+      "File": "GUPPY_InternalCapture_PEBBLEFIN_Small.glb",
+      "SHA256": "18a0a84ef4713aae2327f9fa7502428d514edef61665d242cde2163bc4a35ccc",
+      "Triangles": 11776,
+      "MaxIndividualMeshTriangles": 3756,
+      "RealAnimationClips": 22,
+      "VertexSweepChecks": 1051891,
+      "ShapeScale": [
+        1.4102222222222223,
+        0.7064332351437671,
+        0.7064332351437671
+      ],
+      "PoseCount": 14
+    },
+    "ANCHORJAW_Large": {
+      "File": "GUPPY_InternalCapture_ANCHORJAW_Large.glb",
+      "SHA256": "8ac64e8d96c47649add479732ef4ffbe1bde11d78bab074cce3732dc6c574485",
+      "Triangles": 11776,
+      "MaxIndividualMeshTriangles": 3756,
+      "RealAnimationClips": 23,
+      "VertexSweepChecks": 1051891,
+      "ShapeScale": [
+        2.6266666666666665,
+        1.4048420091295186,
+        1.4048420091295186
+      ],
+      "PoseCount": 14
+    },
+    "BRISTLEBACK_Large": {
+      "File": "GUPPY_InternalCapture_BRISTLEBACK_Large.glb",
+      "SHA256": "e29e78cab3b1c1ed5f0f8dd0da152fea1b7c5fb7cc7caca8131c416e89789346",
+      "Triangles": 11776,
+      "MaxIndividualMeshTriangles": 3756,
+      "RealAnimationClips": 23,
+      "VertexSweepChecks": 1051891,
+      "ShapeScale": [
+        2.4168888888888884,
+        1.5151744701042629,
+        1.5151744701042629
+      ],
+      "PoseCount": 14
+    }
+  },
+  "CanonicalNetSizeFitChecks": 12063,
+  "CaptureSourceSHA256": "655856fe3c8807eae394b666bfce9df1ec038221d63371a91de07896c3cc7151",
+  "OriginalCaptureArtistHelperSHA256": "335b3bb69d3e59ef407562f6033902e15275e44de5ceb178d7b14e107672b9d1",
+  "NativeRobloxImport": "Requires authorized private Studio import and exact verified runtime integration. No asset IDs assigned."
+}
