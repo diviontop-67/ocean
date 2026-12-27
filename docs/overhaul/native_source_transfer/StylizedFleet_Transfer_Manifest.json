@@ -1,0 +1,60 @@
+{
+  "Base": "Exact adaptive merged source SHA (SubmarineVisualRig 1481c667...131, SubmarineRigClient bd1e7faf...11f), local source snapshot parent 807398ca4871a8a07fbf3cf486e75b45e4bc161a plus validated GUPPY/terrain/creature integration",
+  "NeverNativeImported": true,
+  "Scope": "Only three exact optional rigid near visual selectors, native-leaf ID receipt, real visual Motor6D and fallback; preserve old GUPPY adaptive and all authority; no changes to shared source, gear, world, UI or game data",
+  "Files": {
+    "docs/overhaul/STYLIZED_FLEET_NATIVE_VISUAL_HANDOFF.md": {
+      "Status": "Add",
+      "SHA256": "54e2a3a6e65cd2e6597782bbfd029210f9fbe9b603dcbc6de6957af5c70db1e1",
+      "Bytes": 6086
+    },
+    "src/submarine/SubmarineRigClient.luau": {
+      "Status": "Modify",
+      "SHA256": "f06200b1ead37c65af3e53d2129181712c2ab15ba72509845f02abebe2db5c18",
+      "Bytes": 21195,
+      "PreviousSHA256": "bd1e7faf27b077dfb8c33fb99c56b763eceb44ecdba25fbb0d83aa87a089d11f"
+    },
+    "src/submarine/SubmarineStylizedRigManifest.luau": {
+      "Status": "Add",
+      "SHA256": "0450a796e57009333421856078f02d1dfd56da0449ea45f393d437b020d1fa02",
+      "Bytes": 166129
+    },
+    "src/submarine/SubmarineVisualRig.luau": {
+      "Status": "Modify",
+      "SHA256": "db57c8a8f6ff391c80a6f4e610544e86e4378b3666d230d72ed62e17023f8764",
+      "Bytes": 25643,
+      "PreviousSHA256": "1481c66795868e10966f671dfbf14cde71b7390215129217c18489971773d131"
+    },
+    "tests/test_v12_stylized_fleet_native_visual.luau": {
+      "Status": "Add",
+      "SHA256": "b99358a3a09f22ad489826dfa6fdad92bf8570fdc20f78b9a5921061c87023b5",
+      "Bytes": 14020
+    },
+    "tools/generate_stylized_fleet_visual_manifest.py": {
+      "Status": "Add",
+      "SHA256": "b6097b7d3be48c8286a2ca211d3cb460543240cfd73462531dc2795c2a195ec6",
+      "Bytes": 7387
+    },
+    "tools/v12_deployment_manifest.json": {
+      "Status": "Modify",
+      "SHA256": "5ae9c41dd79499da91dfd1f251df188ceee7ab9e1ed7640bb7d21968726473d2",
+      "Bytes": 30294,
+      "PreviousSHA256": "afd81d5f701ee00da6b6e9e9f420b22f397d411053decd46e4a2e2f19d4e9d30"
+    }
+  },
+  "Patch": "stylized_rigid_fleet_visual_after_adaptive.patch",
+  "PatchSHA256": "3fa61e1d447d88c63ef9fb5352cbf6b994ca560230b7225a33726bd6f659631b",
+  "NewExactManifestSHA256": "0450a796e57009333421856078f02d1dfd56da0449ea45f393d437b020d1fa02",
+  "Checks": {
+    "StylizedThreeNearNativeShaped": 75432,
+    "AdaptivePrevious": 69335,
+    "LegacyRigAbility": 6648,
+    "LegacyRigClient": 19957,
+    "LegacyAim": 413827,
+    "ExactDeploymentDestinations": 164,
+    "DeploymentEntrypoints": 7,
+    "GeneratedCheck": "PASS",
+    "FocusedLuauAnalyzer": "PASS",
+    "WinningTransfer": 189
+  }
+}

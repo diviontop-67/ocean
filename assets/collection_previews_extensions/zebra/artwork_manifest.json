@@ -1,0 +1,47 @@
+{
+  "SchemaVersion": 1,
+  "SourceOnly": true,
+  "NativePublished": false,
+  "NativeVerified": false,
+  "Status": "StagedDefaultDisabledExtension",
+  "AuthoringMethod": "Actual clean Blender reimport of the approved original exact low-poly Zebra Angelfish skin, neutral source pose, transparent soft studio lighting; no new geometry or copied illustration.",
+  "RuntimeContract": "Optional Templates.CollectionPreviews/ZEBRAANGELFISH verified ImageLabel after authorized import; no ID or disclosure on undiscovered cards.",
+  "Cards": {
+    "ZEBRAANGELFISH": {
+      "File": "ZEBRAANGELFISH.png",
+      "SHA256": "97e1b7a82a3e12cd8e12407d0726a834fd234e2c0a7a6f019458f8c837078067",
+      "Bytes": 49445,
+      "Width": 512,
+      "Height": 320,
+      "RobloxImageId": null,
+      "SourceSHA256": "804cce5dadde805cd9ccf14a161026b55ca39bf08c5dd5fd688de9ab515cb404",
+      "OriginalRenderSHA256": "fab52ee1f3462bf09e6da003f31ae45d2c3d754f0d59e42629cbae3756cfc32e",
+      "SourceGLB": "art/ocean_checkpoint_02/creatures/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A.glb",
+      "SourceRenderSize": [
+        1024,
+        640
+      ],
+      "SourceCrop": [
+        299,
+        52,
+        726,
+        595
+      ],
+      "AlphaBounds": [
+        150,
+        25,
+        361,
+        295
+      ],
+      "AlphaMin": 0,
+      "AlphaMax": 255,
+      "AlphaFullyTransparentPixels": 138845,
+      "AlphaFullyOpaquePixels": 21734,
+      "AlphaNearOpaquePixels": 22559,
+      "SpeciesName": "Zebra Angelfish",
+      "Rarity": "Uncommon",
+      "WaterType": "Freshwater",
+      "Description": "Original tall diamond-shaped ivory and black zebra striped fish with trailing pelvic fins; source model actual cutout."
+    }
+  }
+}

@@ -254,5 +254,33 @@ do
   checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
  end
 end
+-- Separate gated extension: native-shaped actual gallery cannot reveal its
+-- illustration before real discovery, and a compatible disabled server
+-- continues to show a genuine stored/displayed/owned specimen after rollout.
+do
+ check(Creature.ZebraEnabled==false,'release default still disabled')
+ local z=Profile.New(7,now);z.Generation=1;z.PlotId='Plot01';z.Tutorial.Skipped=true
+ z.Revision=model.Private.Revision+1
+ vehicle=table.clone(vehicle);vehicle.Revision+=1;vehicle.Phase='Docked';vehicle.FrameId='GUPPY-01';check(model:vehicle(vehicle)and model:profile(view(z)),'actual extension gallery scope')
+ local h=inst('ImageLabel');h.Name='ZEBRAANGELFISH';h.Image='rbxassetid://1';h:SetAttribute('TT_VerifiedCollectionPreview',true);holders.ZEBRAANGELFISH=h
+ Creature.ZebraEnabled=true;s.Panel='Index';s.IndexSelectedSpecies=nil;s.IndexFilter='All';s.RealModal=true
+ shot('collection_zebra_enabled_unknown_landscape',844,390)
+ check(not textContains('Zebra Angelfish')and #widgets('CollectionImage_ZEBRAANGELFISH')==0 and #widgets('FishSymbol_ZEBRAANGELFISH')==0 and #widgets('UnknownArtwork')==8,'enabled new species remains unidentified until actual capture')
+ local eTrip='fixture:7:2:trip:70'
+ local got,receipt=Rules.SecureSpecimen(z,'ZEBRAANGELFISH','Standard','GUPPY-01',1,'Secure',now+2,nil,eTrip)
+ check(got and Rules.Unload(z,now+4,eTrip),'actual extension specimen banked')
+ Creature.ZebraEnabled=false;z.Revision+=1
+ check(model:profile(view(z)),'compatibility-disabled accepts genuine persisted discovery')
+ shot('collection_zebra_index_landscape',844,390);check(textContains('Zebra Angelfish')and #widgets('CollectionImage_ZEBRAANGELFISH')==1 and viewports()==0,'actual discovered image only, no per-row viewport')
+ click('InspectDiscovery','Discovery_ZEBRAANGELFISH')
+ shot('collection_zebra_index_detail_landscape',844,390);check(textContains('Zebra Angelfish') and textContains('1 owned'),'actual distinct lifetime/ownership detail');click('CloseDiscovery')
+ h:SetAttribute('TT_VerifiedCollectionPreview',false);s:refreshModal();check(#widgets('CollectionImage_ZEBRAANGELFISH')==0 and #widgets('FishSymbol_ZEBRAANGELFISH')==1,'missing verified image truthful distinct diamond fallback');h:SetAttribute('TT_VerifiedCollectionPreview',true)
+ s.Panel='Animals';s.Model.SelectedSpecimen=nil;s.AnimalPage=1;s.AnimalFilter='All';s.AnimalSpecies='All';s.AnimalWater='All';s.AnimalRarity='All'
+ model:setContext({OwnPlot=true,NearTankId='TankStarterA'})
+ shot('collection_zebra_animals_landscape',844,390);check(#widgets('CollectionImage_ZEBRAANGELFISH')==1 and #widgets('Details')==1,'actual stored item uses verified image')
+ click('Details',receipt.SpecimenId);shot('collection_zebra_specimen_detail_landscape',844,390);check(textContains('Zebra Angelfish') and textContains('2.4 kg')and textContains('Sale: 75 Coins')and textContains('Income: 0 Coins/s'),'real extension specimen action detail, mass/price and zero stored income')
+ check(button('ExhibitHere')~=nil,'actual compatible tank action');local before=#s.Commands;click('ExhibitHere');check(#s.Commands==before+1 and s.Commands[#s.Commands].Action=='Exhibit'and s.Commands[#s.Commands].Data.SpecimenId==receipt.SpecimenId,'actual exact stored specimen callback')
+ check(Creature.ZebraEnabled==false,'fixture leaves release disabled')
+end
 if process.args[1]then fs.writeFile(process.args[1],serde.encode('json',shots))end
 print('V12 collection UI authoritative rows, callbacks and geometry checks:',n,'fixtures:',(function()local total=0;for _ in pairs(shots)do total+=1 end;return total end)())

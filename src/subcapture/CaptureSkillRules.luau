@@ -16,6 +16,7 @@ local Profiles={
  NEEDLEFIN={Width=.30,Speed=.60,Period=4.9,Amplitude=.32,Ripple=.017,Second=3,Need=.63,Drain=.27},
  ANCHORJAW={Width=.30,Speed=.56,Period=5.4,Amplitude=.34,Ripple=.040,Second=2,Need=.64,Drain=.30},
  GLOWGILL={Width=.30,Speed=.59,Period=5.0,Amplitude=.32,Ripple=.027,Second=2,Need=.62,Drain=.28},
+ ZEBRAANGELFISH={Width=.34,Speed=.61,Period=4.7,Amplitude=.31,Ripple=.014,Second=2,Need=.60,Drain=.22},
 }
 -- Ordinary difficulty uses the canonical creature rarity, never a client
 -- value. Boss containment remains its distinct authoritative mechanic.

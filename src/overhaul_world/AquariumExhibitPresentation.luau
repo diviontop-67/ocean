@@ -7,7 +7,7 @@ local Frustum=require(script.Parent.VisualFrustum)
 local function vrEnabled()return game:GetService("VRService").VREnabled end
 local function finite(n)return type(n)=="number"and n==n and math.abs(n)<math.huge end
 local Exhibit={};Exhibit.__index=Exhibit
-local KEYS={PEBBLEFIN="Fish_Pebblefin_A",DARTFIN="Fish_Dartfin_A",BRISTLEBACK="Fish_Bristleback_A",NEEDLEFIN="Fish_Needlefin_A",ANCHORJAW="Fish_Anchorjaw_A",GLOWGILL="Fish_Glowgill_A",MIREMAW="Creature_Miremaw_A"}
+local KEYS={PEBBLEFIN="Fish_Pebblefin_A",DARTFIN="Fish_Dartfin_A",BRISTLEBACK="Fish_Bristleback_A",NEEDLEFIN="Fish_Needlefin_A",ANCHORJAW="Fish_Anchorjaw_A",GLOWGILL="Fish_Glowgill_A",ZEBRAANGELFISH="Fish_ZebraAngelfish_A",MIREMAW="Creature_Miremaw_A"}
 local function templates()
 	local rs=game:GetService("ReplicatedStorage");local tt=rs:FindFirstChild("TempestTide");local v12=tt and tt:FindFirstChild("V12");local t=v12 and v12:FindFirstChild("Templates")
 	return t and t:FindFirstChild("Creatures")

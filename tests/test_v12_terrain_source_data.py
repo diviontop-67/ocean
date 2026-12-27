@@ -25,7 +25,18 @@ assert set(source_glb) == set(META["SourceFiles"])
 for key, file in source_glb.items():
     assert sha(file) == META["SourceFiles"][key], key
 assert sha(ART / "proof/terrain/Terrain_BinaryVerification_AllLODs.json") == META["SourceProofSHA256"]
-assert sha(SRC / "WorldConfig.luau") == "d191faa97beaff179b275a20520ad3d6d1a1e4e863d044fc9af94f1dd57f517d"
+import sys
+sys.path.insert(0,str(ROOT/'tools'))
+from world_geometry_provenance import verify_world_geometry,predecessor_geometry_sha,PREDECESSOR,CURRENT
+verify_world_geometry(SRC / "WorldConfig.luau", "d191faa97beaff179b275a20520ad3d6d1a1e4e863d044fc9af94f1dd57f517d")
+wc=(SRC / "WorldConfig.luau").read_bytes()
+assert hashlib.sha256(wc).hexdigest()==CURRENT
+assert predecessor_geometry_sha(wc)==PREDECESSOR
+for tampered in (wc+b'\n',wc.replace(b'280,-30,185',b'281,-30,185'),wc.replace(b'FloorY=3',b'FloorY=4')):
+    assert tampered!=wc
+    try:predecessor_geometry_sha(tampered)
+    except AssertionError:pass
+    else:raise AssertionError("Unreviewed WorldConfig source was accepted")
 
 data = {f"TerrainConvexPage{n:02d}" for n in range(1, 15)}
 data |= {f"TerrainArt{tier}_{r}" for tier in ("Near", "LOD1") for r in regions}

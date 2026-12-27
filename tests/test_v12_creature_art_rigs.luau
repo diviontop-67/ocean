@@ -126,7 +126,7 @@ for key,row in pairs(Rows)do
  end
 end
 check(count==24 and #Catalog.TemplateKeys()==21,"eight authored models; only seven existing canonical species")
-check(Catalog.Get("ZEBRAANGELFISH")==nil,"visual-only asset does not become a capture target")
+check(Catalog.Get("ZEBRAANGELFISH")~=nil and not Catalog.IsEncounterEnabled("ZEBRAANGELFISH"),"backward-readable optional extension art does not become a default capture target")
 check(Art.Readiness(registry,Catalog.TemplateKeys(),true),"all 21 explicit attested variants")
 check(Art.Readiness(registry,Catalog.TemplateKeys(),false),"production structural template readiness")
 local missing=node("Folder","Missing");check(not Art.Readiness(missing,Catalog.TemplateKeys(),true));check(not Art.Resolve(missing,"Fish_Pebblefin_A",0))

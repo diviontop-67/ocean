@@ -54,6 +54,22 @@ ambient_successor=json.loads(AMBIENT.read_text())
 assert hashlib.sha256(AMBIENT.read_bytes()).hexdigest()=='d66fe2362dc718cf403418cd778146912a78a9d3723cc177c91a5de8dd249c16'
 NATIVE=ROOT/'docs/overhaul/OCEAN_NATIVE_SOURCE_SUCCESSOR_MANIFEST.json'
 native_successor=json.loads(NATIVE.read_text())
+assert hashlib.sha256(NATIVE.read_bytes()).hexdigest()=='c18e79d7587b0c002e2a774f2564e0583eca73b28c7f836394537f0f06be71f5'
+ADMISSION=ROOT/'docs/overhaul/OCEAN_ART_ADMISSION_SUCCESSOR_MANIFEST.json'
+admission_successor=json.loads(ADMISSION.read_text())
+EXPECTED_ADMISSION_AUDIO_DELTAS={
+    'src/overhaul_world/WorldAudio.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'tests/test_v12_audio_selection.py',
+    'tools/v12_deployment_manifest.json',
+}
+EXPECTED_ADMISSION_ADDED_ASSETS={
+    'assets/collection_previews_extensions/zebra/ZEBRAANGELFISH.png',
+    'assets/collection_previews_extensions/zebra/artwork_manifest.json',
+    'assets/models/overhaul_world/audio_extensions/zebra/Fish_ZebraFlee.wav',
+    'assets/models/overhaul_world/audio_extensions/zebra/Fish_ZebraTell.wav',
+    'assets/models/overhaul_world/audio_extensions/zebra/audio_manifest.json',
+}
 EXPECTED_NATIVE_AUDIO_DELTAS={
     'src/submarine/SubmarineClient.client.luau',
     'tests/test_v12_audio_selection.py',
@@ -173,7 +189,7 @@ EXPECTED_VISUAL_GENERATORS={
  ]
 }
 def digest(data):return hashlib.sha256(data).hexdigest()
-def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor,radial=radial_successor,style_b=style_b_successor,ambient=ambient_successor,native=native_successor):
+def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor,radial=radial_successor,style_b=style_b_successor,ambient=ambient_successor,native=native_successor,admission=admission_successor):
     assert current['BaseAudioCommit']=='7c36ae9e06ae345fadc749ebdefb26f68e17dc7d'
     assert current['OriginalSelectionManifestSHA256']==digest(P.read_bytes())
     selected={row['Path']:row for row in historical['SelectedPaths']}
@@ -262,6 +278,18 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
     native_audio={p:r for p,r in native_rows.items() if p in selected}
     assert set(native_audio)==EXPECTED_NATIVE_AUDIO_DELTAS
     assert all(not p.startswith(('assets/','art/')) for p in native_rows)
+    assert admission['BaseCommit']=='20a206d2d3874ab6f8edc32f86e109987dbb53d5'
+    assert admission['HistoricalNativeManifestSHA256']==digest(NATIVE.read_bytes())
+    admission_rows={r['Path']:r for r in admission['Files']};assert len(admission_rows)==len(admission['Files'])
+    admission_audio={p:r for p,r in admission_rows.items() if p in selected}
+    assert set(admission_audio)==EXPECTED_ADMISSION_AUDIO_DELTAS
+    assert all(not p.startswith(('assets/','art/')) for p in admission_rows)
+    added_admission={r['Path']:r for r in admission['AddedAssets']}
+    assert len(added_admission)==len(admission['AddedAssets']) and set(added_admission)==EXPECTED_ADMISSION_ADDED_ASSETS
+    assert not set(added_admission)&set(selected)
+    for path,row in added_admission.items():
+        data=override[path] if override and path in override else (ROOT/path).read_bytes()
+        assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
     def exact_current(path,data,sha,n):
         if path in ret_audio:
             r=ret_audio[path]
@@ -306,6 +334,10 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
             sha,n=row['SHA256'],row['Bytes']
         if path in native_audio:
             row=native_audio[path]
+            assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
+            sha,n=row['SHA256'],row['Bytes']
+        if path in admission_audio:
+            row=admission_audio[path]
             assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
             sha,n=row['SHA256'],row['Bytes']
         assert digest(data)==sha and len(data)==n,path
@@ -414,3 +446,6 @@ must_fail(lambda:selection_integrity(m,successor,ambient=wrong_ambient))
 
 wrong_native=copy.deepcopy(native_successor);wrong_native['Files'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,native=wrong_native))
+
+wrong_admission=copy.deepcopy(admission_successor);wrong_admission['AddedAssets'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,admission=wrong_admission))

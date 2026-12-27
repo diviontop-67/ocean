@@ -4,6 +4,7 @@
 local manifest=if script and script.Parent then require(script.Parent:WaitForChild("SubmarineRigManifest"))else require("./SubmarineRigManifest")
 local adaptiveManifest=if script and script.Parent then require(script.Parent:WaitForChild("SubmarineAdaptiveRigManifest"))else require("./SubmarineAdaptiveRigManifest")
 local adaptiveFrames=if script and script.Parent then require(script.Parent:WaitForChild("SubmarineAdaptiveRigFrames"))else require("./SubmarineAdaptiveRigFrames")
+local stylizedManifest=if script and script.Parent then require(script.Parent:WaitForChild("SubmarineStylizedRigManifest"))else require("./SubmarineStylizedRigManifest")
 local Net=if script and script.Parent then require(script.Parent:WaitForChild("SubmarineAdaptiveNetRules"))else require("./SubmarineAdaptiveNetRules")
 local Rig={}
 local cache={}
@@ -26,13 +27,17 @@ local function positiveVec(a)
  return vec(a)
 end
 function Rig.Get(id,revision)
- local adaptive=revision~=nil
- if adaptive and (id~="GUPPY-01"or type(revision)~="string"or #revision~=64
+ local adaptive=revision~=nil and id=="GUPPY-01"
+ local stylized=revision~=nil and id~="GUPPY-01"
+ if adaptive and (type(revision)~="string"or #revision~=64
   or adaptiveManifest.Schema~="InternalAdaptiveNetV1"or adaptiveManifest.AssetSHA256~=revision
   or adaptiveManifest.TestFixture==true or adaptiveFrames.AssetSHA256~=revision)then return nil end
+ local selected=if stylized then stylizedManifest[id]else nil
+ if stylized and (not selected or selected.Schema~="VerifiedStylizedRigidV1"or selected.FrameId~=id
+  or type(revision)~="string"or #revision~=64 or selected.AssetSHA256~=revision or selected.TemplateName~=id.."_Stylized")then return nil end
  local key=revision or id
  if cache[key]then return cache[key]end
- local src=if adaptive then adaptiveManifest else manifest[id];if not src then return nil end
+ local src=if adaptive then adaptiveManifest elseif stylized then selected else manifest[id];if not src then return nil end
 	local data={FrameId=id,Nodes={},Order={},Leaves={},Meshes={},LeafCount=src.LeafCount,Source=src.Source}
 	for name,node in pairs(src.Meshes or {})do
   data.Meshes[name]={IdleRoot=cf(node.IdleRoot),Bounds=node.Bounds,IdleScale=if adaptive then positiveVec(node.IdleScale)else nil}
@@ -68,6 +73,13 @@ function Rig.Get(id,revision)
 	for _,n in ipairs(names)do if not add(n)then return nil end end
 	if #data.Leaves~=src.LeafCount then return nil end
 	data.DualNet=Rig.HasDualNet(data)
+ if stylized then
+  if data.DualNet or not data.Nodes.CaptureContact or not data.Nodes.CaptureBase or not data.Nodes.SubRoot
+   or type(src.RigSHA256)~="string"or #src.RigSHA256~=64 then return nil end
+  local expected={Idle=1,AimOpen=45,Closed=54,Retrieve=83}
+  for pose,frame in pairs(expected)do if src.StateFrames[pose]~=frame then return nil end end
+  data.VerifiedStylized=true;data.AssetSHA256=revision;data.NativeRigSHA256=src.RigSHA256;data.TemplateName=src.TemplateName
+ end
  if adaptive then
   local b=positiveVec(src.BaselineScale)
   local f=adaptiveFrames
@@ -178,6 +190,45 @@ function Rig.AdaptiveBinding(data,name,part,rest)
  if math.min((offset.Position-center).Magnitude,offset.Position.Magnitude)>math.max(.018,size.Magnitude*.025)then return nil end
  return {OriginalSize=actual,Offset=offset,AxisMap=map,IdleScale=n.IdleScale,Part=part}
 end
+-- New rigid variants have an independently verified actual native leaf ID
+-- on each MeshPart. A matching artist SHA alone is not proof of native
+-- content. Never manufacture IDs or accept skinned substitutes.
+local function assetId(value)
+ if type(value)~="string"or #value>64 then return nil end
+ local id=value:match("^([1-9]%d*)$")or value:match("^rbxassetid://([1-9]%d*)$")
+ if not id or #id>20 then return nil end
+ return id
+end
+function Rig.NativeStylizedMeshId(part)
+ if not part or not part:IsA("MeshPart")then return nil end
+ local ok,actual,skinned,mesh=pcall(function()return part.MeshId,part.HasSkinnedMesh,part.MeshSize end)
+ if not ok or skinned~=false or typeof(mesh)~="Vector3"or not finite(mesh.X)or not finite(mesh.Y)or not finite(mesh.Z)
+  or math.min(mesh.X,mesh.Y,mesh.Z)<0 or math.max(mesh.X,mesh.Y,mesh.Z)<.00001 then return nil end
+ local id=assetId(actual);local recorded=assetId(part:GetAttribute("TT_SubRigNativeMeshId"))
+ return if id and recorded==id then id else nil
+end
+local function validSize(v)return typeof(v)=="Vector3"and finite(v.X)and finite(v.Y)and finite(v.Z)end
+function Rig.StylizedBinding(data,name,part,rest)
+ if not data.VerifiedStylized or not part or part.Name~=name then return nil end
+ local id=Rig.NativeStylizedMeshId(part);local n=data.Meshes[name]
+ if not id or not n or not n.Bounds or not n.Bounds.size or not n.Bounds.center then return nil end
+ local offset=n.IdleRoot:Inverse()*rest;local map=axisMap(offset)
+ if not map then return nil end
+ local size=mapped(vec(n.Bounds.size),map);local actual=part.Size
+ if not validSize(actual)or math.min(actual.X,actual.Y,actual.Z)<=0 then return nil end
+ local err=actual-size
+ if math.abs(err.X)>math.max(.008,size.X*.06)or math.abs(err.Y)>math.max(.008,size.Y*.06)or math.abs(err.Z)>math.max(.008,size.Z*.06)then return nil end
+ local center=vec(n.Bounds.center)
+ if math.min((offset.Position-center).Magnitude,offset.Position.Magnitude)>math.max(.018,size.Magnitude*.025)then return nil end
+ -- Actual loaded MeshSize aspect is independent of adjustable Part.Size.
+ -- Uniform importer unit conversion is acceptable; a guessed object
+ -- resized to the artist bbox with the wrong content does not pass.
+ local ok,mesh=pcall(function()return part.MeshSize end)
+ if not ok or not validSize(mesh)or math.min(mesh.X,mesh.Y,mesh.Z)<0 then return nil end
+ local am=math.max(mesh.X,mesh.Y,mesh.Z);local bm=math.max(size.X,size.Y,size.Z)
+ if am<.00001 or bm<.00001 or (mesh/am-size/bm).Magnitude>.06 then return nil end
+ return {Part=part,NativeId=id,Offset=offset}
+end
 function Rig.AdaptiveLeafPose(binding,root,scale)
  local ratio=over(scale,binding.IdleScale)
  local v=binding.Offset
@@ -224,9 +275,10 @@ end
 function Rig.ValidateTemplate(source,id,rootPose,delta)
 	if not source or not source:IsA("Model")then return false,"MissingTemplate"end
  local sha=source:GetAttribute("TT_SubRigAssetSHA256")
- if sha~=nil and source:GetAttribute("TT_SubRigImportVerified")~=true then return false,"UnverifiedAdaptiveImport"end
+ if sha~=nil and source:GetAttribute("TT_SubRigImportVerified")~=true then return false,if id=="GUPPY-01"then "UnverifiedAdaptiveImport"else "UnverifiedStylizedImport"end
  local data=Rig.Get(id,sha);if not data then return false,"MissingRigManifest"end
-	if not rootPose or not delta then
+ if data.VerifiedStylized and source:GetAttribute("TT_NativeImportRigSHA256")~=data.NativeRigSHA256 then return false,"UnverifiedStylizedRigSource"end
+ if not rootPose or not delta then
 		local marker=markerPose(source:FindFirstChild("SubRoot",true));local axis=source:GetAttribute("TT_SubAxis")
 		if not marker or(axis~="RuntimeNegZ"and axis~="AuthorPosX")then return false,"MissingRootAxis"end
 		rootPose=CFrame.new()
@@ -236,14 +288,18 @@ function Rig.ValidateTemplate(source,id,rootPose,delta)
 	for _,p in ipairs(source:GetDescendants())do if p:IsA("BasePart")then
 		if names[p.Name]~=nil then names[p.Name]=false else names[p.Name]=p end
 	end end
-	if data.InternalAdaptive then
+	if data.InternalAdaptive or data.VerifiedStylized then
   local rootCount=0
   for _,o in ipairs(source:GetDescendants())do
    if o.Name=="SubRoot"and(o:IsA("BasePart")or o:IsA("Attachment"))then rootCount+=1 end
    if o:IsA("LuaSourceContainer")then return false,"UnexpectedRigScript"end
+   if data.VerifiedStylized and (o:IsA("Bone")or o:IsA("JointInstance")or o:IsA("WeldConstraint")or o:IsA("Constraint")
+    or o:IsA("AnimationController")or o:IsA("Humanoid")or o:IsA("Animator"))then return false,"UnexpectedStylizedRigObject:"..o.Name end
    if o:IsA("MeshPart")then
     if not data.Meshes[o.Name]then return false,"UnexpectedRigMesh:"..o.Name end
+    if data.VerifiedStylized and not Rig.NativeStylizedMeshId(o)then return false,"MissingVerifiedNativeMeshId:"..o.Name end
     if script and o.MeshId==""then return false,"MissingActualMesh:"..o.Name end
+   elseif data.VerifiedStylized and o:IsA("Attachment")and not data.Nodes[o.Name]then return false,"UnexpectedStylizedMarker:"..o.Name
    elseif o:IsA("BasePart") and (o.Name~="SubRoot"or o.Transparency<1)then return false,"UnexpectedRigPart:"..o.Name end
   end
   if rootCount~=1 then return false,"AmbiguousRigRoot"end
@@ -261,7 +317,8 @@ function Rig.ValidateTemplate(source,id,rootPose,delta)
   local center=expected:PointToWorldSpace(rawCenter)
 		local err=math.min((rest.Position-center).Magnitude,(rest.Position-expected.Position).Magnitude)
 		if err>math.max(.35,size.Magnitude*.055)then return false,"RigRestMismatch:"..name end
-		local special=if data.InternalAdaptive and data.ScaleLeaves[name] then Rig.AdaptiveBinding(data,name,leaf,rest)else nil
+		if data.VerifiedStylized and not Rig.StylizedBinding(data,name,leaf,rest)then return false,"StylizedNativeRestMismatch:"..name end
+  local special=if data.InternalAdaptive and data.ScaleLeaves[name] then Rig.AdaptiveBinding(data,name,leaf,rest)else nil
   if data.InternalAdaptive and data.ScaleLeaves[name] and not special then return false,"RigAdaptiveAxisMismatch:"..name end
   local a,b=sortSize(leaf.Size),sortSize(size)
   for i=1,3 do if math.abs(a[i]-b[i])>math.max(.12,b[i]*.12)then return false,"RigScaleMismatch:"..name end end
@@ -278,6 +335,17 @@ function Rig.SelectTemplate(registry,id)
   local candidate=registry:FindFirstChild("GUPPY-01_InternalNet")
   if candidate and candidate:GetAttribute("TT_SubRigAssetSHA256")==adaptiveManifest.AssetSHA256
     and candidate:GetAttribute("TT_SubRigImportVerified")==true and Rig.ValidateTemplate(candidate,id)then return candidate end
+ else
+  local row=stylizedManifest[id]
+  if row then
+   local candidate=nil;local duplicate=false
+   for _,o in ipairs(registry:GetChildren())do if o.Name==row.TemplateName then
+    if candidate then duplicate=true;break end
+    candidate=o
+   end end
+   if not duplicate and candidate and candidate:GetAttribute("TT_SubRigAssetSHA256")==row.AssetSHA256
+    and candidate:GetAttribute("TT_SubRigImportVerified")==true and Rig.ValidateTemplate(candidate,id)then return candidate end
+  end
  end
  local fallback=registry:FindFirstChild(id)
  if fallback and fallback:GetAttribute("TT_SubRigAssetSHA256")==nil then return fallback end

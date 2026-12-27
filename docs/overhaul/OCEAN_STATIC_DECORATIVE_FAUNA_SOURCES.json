@@ -1,0 +1,72 @@
+{
+  "SchemaVersion": 1,
+  "Scope": "Optional original noncatchable noncollidable static visual art only; no active spawn, gameplay or placement registration; actual placement pending certified review.",
+  "SourceBase": "531d4c7b821ec2fc8a8271f471de4bf1959b751b",
+  "Rows": [
+    {
+      "Key": "Habitat_GiantClam_A",
+      "Tier": "Near",
+      "NativeName": "Habitat_GiantClam_A",
+      "Policy": "DecorativeNoncollidableCandidate",
+      "Path": "art/ocean_checkpoint_04/fauna/models/Habitat_GiantClam_A.glb",
+      "AuthoringFallback": "ocean_fauna_props/models/Habitat_GiantClam_A.glb",
+      "SHA256": "8d5a4b158813718db706fedd911cd637100b15d38e321b5a4c7462174adf4322",
+      "Bytes": 430176,
+      "Triangles": 7328,
+      "Meshes": 9,
+      "Provenance": "OriginalRootDecorativeFauna",
+      "AuthorProofSHA256": "bd50dbe3bc74ce901856e0e6c9a47c6a67a03f38305602dec55d19d8d460ddb2",
+      "FreshImportProofSHA256": "d032451b467aa754b5ccf246a4c11b2f6d030ca24608012d7664e2b6111f6b85",
+      "LODProofSHA256": "ee2a8d5c0a53a768329846efcd37a32ee995b845df465154a7b8ebde33bc2b35"
+    },
+    {
+      "Key": "Habitat_GiantClam_A",
+      "Tier": "LOD1",
+      "NativeName": "Habitat_GiantClam_A_LOD1",
+      "Policy": "DecorativeNoncollidableCandidate",
+      "Path": "art/ocean_checkpoint_04/fauna/models/Habitat_GiantClam_A_LOD1.glb",
+      "AuthoringFallback": "ocean_fauna_props/models/Habitat_GiantClam_A_LOD1.glb",
+      "SHA256": "b1ebabf9e08540291910510be4b94a3f5f0c5334421ce741104b2fe79ab6810b",
+      "Bytes": 169588,
+      "Triangles": 2776,
+      "Meshes": 9,
+      "Provenance": "OriginalRootDecorativeFauna",
+      "AuthorProofSHA256": "bd50dbe3bc74ce901856e0e6c9a47c6a67a03f38305602dec55d19d8d460ddb2",
+      "FreshImportProofSHA256": "d032451b467aa754b5ccf246a4c11b2f6d030ca24608012d7664e2b6111f6b85",
+      "LODProofSHA256": "ee2a8d5c0a53a768329846efcd37a32ee995b845df465154a7b8ebde33bc2b35"
+    },
+    {
+      "Key": "Habitat_SpongeChimneys_A",
+      "Tier": "Near",
+      "NativeName": "Habitat_SpongeChimneys_A",
+      "Policy": "DecorativeNoncollidableCandidate",
+      "Path": "art/ocean_checkpoint_04/fauna/models/Habitat_SpongeChimneys_A.glb",
+      "AuthoringFallback": "ocean_fauna_props/models/Habitat_SpongeChimneys_A.glb",
+      "SHA256": "4c122dbb4a325bc39e063f0623853827c0c6035be6fb3a9c8f3f013188cf5847",
+      "Bytes": 252564,
+      "Triangles": 4076,
+      "Meshes": 10,
+      "Provenance": "OriginalRootDecorativeFauna",
+      "AuthorProofSHA256": "bd50dbe3bc74ce901856e0e6c9a47c6a67a03f38305602dec55d19d8d460ddb2",
+      "FreshImportProofSHA256": "d032451b467aa754b5ccf246a4c11b2f6d030ca24608012d7664e2b6111f6b85",
+      "LODProofSHA256": "ee2a8d5c0a53a768329846efcd37a32ee995b845df465154a7b8ebde33bc2b35"
+    },
+    {
+      "Key": "Habitat_SpongeChimneys_A",
+      "Tier": "LOD1",
+      "NativeName": "Habitat_SpongeChimneys_A_LOD1",
+      "Policy": "DecorativeNoncollidableCandidate",
+      "Path": "art/ocean_checkpoint_04/fauna/models/Habitat_SpongeChimneys_A_LOD1.glb",
+      "AuthoringFallback": "ocean_fauna_props/models/Habitat_SpongeChimneys_A_LOD1.glb",
+      "SHA256": "6f273cf87618d24629ec872825c8febef392135a63067dff7db9a9c8a2813f08",
+      "Bytes": 102140,
+      "Triangles": 1460,
+      "Meshes": 10,
+      "Provenance": "OriginalRootDecorativeFauna",
+      "AuthorProofSHA256": "bd50dbe3bc74ce901856e0e6c9a47c6a67a03f38305602dec55d19d8d460ddb2",
+      "FreshImportProofSHA256": "d032451b467aa754b5ccf246a4c11b2f6d030ca24608012d7664e2b6111f6b85",
+      "LODProofSHA256": "ee2a8d5c0a53a768329846efcd37a32ee995b845df465154a7b8ebde33bc2b35"
+    }
+  ],
+  "LatestArtCheckpoint": "20a206d2d3874ab6f8edc32f86e109987dbb53d5"
+}

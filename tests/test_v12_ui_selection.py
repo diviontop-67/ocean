@@ -838,6 +838,131 @@ EXPECTED_NATIVE_NEW_SOURCE={
     'src/submarine/SubmarineAdaptiveRigFrames.luau',
     'src/submarine/SubmarineAdaptiveRigManifest.luau',
 }
+# Exact optional authored import/extension successor; old live asset tree remains immutable.
+OCEAN_ADMISSION_BASE='20a206d2d3874ab6f8edc32f86e109987dbb53d5'
+HISTORICAL_NATIVE_SHA='c18e79d7587b0c002e2a774f2564e0583eca73b28c7f836394537f0f06be71f5'
+ADMISSION_BASE_SOURCE={'Files': 162, 'Bytes': 5493790, 'SHA256': '6dbf3cc192c2a108e49a289848c973ea9ec50760c7bfd8b18d8367efea3fc65b'}
+EXPECTED_ADMISSION_PATHS={
+    'docs/overhaul/CREATURE_ART_RUNTIME_POSE_PROOF.json',
+    'docs/overhaul/OCEAN_STATIC_ART_ADMISSION.md',
+    'docs/overhaul/OCEAN_STATIC_ART_BUILD_PROOF.json',
+    'docs/overhaul/OCEAN_STATIC_ART_SOURCES.json',
+    'docs/overhaul/OCEAN_STATIC_DECORATIVE_FAUNA_SOURCES.json',
+    'docs/overhaul/STYLIZED_FLEET_NATIVE_VISUAL_HANDOFF.md',
+    'docs/overhaul/STYLIZED_MODULE_NATIVE_HANDOFF.md',
+    'docs/overhaul/ZEBRA_ANGELFISH_STAGED_EXTENSION.md',
+    'docs/overhaul/ZEBRA_ART_RUNTIME_POSE_PROOF.json',
+    'docs/overhaul/native_source_transfer/EquipmentCosmetic_Transfer_Manifest.json',
+    'docs/overhaul/native_source_transfer/StaticArt_Transfer_Manifest.json',
+    'docs/overhaul/native_source_transfer/StylizedFleet_Transfer_Manifest.json',
+    'docs/overhaul/native_source_transfer/ZebraExtension_Transfer_Manifest.json',
+    'src/aquarium/AquariumCatalog.luau',
+    'src/aquarium/AquariumProfile.luau',
+    'src/aquarium/AquariumRules.luau',
+    'src/aquarium/RetentionQuestRules.luau',
+    'src/overhaul_ui/OverhaulUICollectionViews.luau',
+    'src/overhaul_world/AquariumExhibitPresentation.luau',
+    'src/overhaul_world/OceanStaticArtAdmission.luau',
+    'src/overhaul_world/OceanStaticArtManifest.luau',
+    'src/overhaul_world/WorldAudio.luau',
+    'src/overhaul_world/WorldConfig.luau',
+    'src/subcapture/CaptureSkillRules.luau',
+    'src/subcapture/CreatureCatalog.luau',
+    'src/subcapture/CreatureEncounterService.luau',
+    'src/subcapture/CreatureMotion.luau',
+    'src/subcapture/CreatureReactionVfxRules.luau',
+    'src/subcapture/SubCaptureClient.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'src/submarine/SubmarineCosmeticGear.luau',
+    'src/submarine/SubmarineModuleRig.luau',
+    'src/submarine/SubmarineRigClient.luau',
+    'src/submarine/SubmarineStylizedModuleManifest.luau',
+    'src/submarine/SubmarineStylizedRigManifest.luau',
+    'src/submarine/SubmarineVisualRig.luau',
+    'tests/test_v12_audio_selection.py',
+    'tests/test_v12_capture_skill_rules.luau',
+    'tests/test_v12_client_ui_entry.luau',
+    'tests/test_v12_collection_ui.luau',
+    'tests/test_v12_collection_view_rules.luau',
+    'tests/test_v12_creature_art_rigs.luau',
+    'tests/test_v12_ocean_additive_art.py',
+    'tests/test_v12_ocean_static_art_admission.luau',
+    'tests/test_v12_ocean_static_art_source.py',
+    'tests/test_v12_stylized_fleet_native_visual.luau',
+    'tests/test_v12_stylized_module_art.luau',
+    'tests/test_v12_terrain_source_data.py',
+    'tests/test_v12_ui_selection.py',
+    'tests/test_v12_zebra_audio.luau',
+    'tests/test_v12_zebra_extension.luau',
+    'tests/test_v12_zebra_extension_assets.py',
+    'tools/build_v12_zebra_sfx.py',
+    'tools/check_v12_deployment.py',
+    'tools/export_v12_zebra_art_poses.luau',
+    'tools/finalize_v12_zebra_card.py',
+    'tools/generate_ocean_static_art_manifest.py',
+    'tools/generate_stylized_fleet_visual_manifest.py',
+    'tools/generate_stylized_module_art_manifest.py',
+    'tools/native_studio/NativeStylizedEquipmentImportVerifier.luau',
+    'tools/overhaul_ui_fixture/render_collection_fixture.py',
+    'tools/render_v12_zebra_card.py',
+    'tools/v12_deployment_manifest.json',
+    'tools/verify_v12_zebra_art_motion.py',
+    'tools/verify_v12_zebra_prior_reader.luau',
+    'tools/world_geometry_provenance.py',
+}
+EXPECTED_ADMISSION_NEW_SOURCE={
+    'src/overhaul_world/OceanStaticArtAdmission.luau',
+    'src/overhaul_world/OceanStaticArtManifest.luau',
+    'src/submarine/SubmarineStylizedModuleManifest.luau',
+    'src/submarine/SubmarineStylizedRigManifest.luau',
+}
+EXPECTED_ADMISSION_ASSETS={
+    'assets/collection_previews_extensions/zebra/ZEBRAANGELFISH.png',
+    'assets/collection_previews_extensions/zebra/artwork_manifest.json',
+    'assets/models/overhaul_world/audio_extensions/zebra/Fish_ZebraFlee.wav',
+    'assets/models/overhaul_world/audio_extensions/zebra/Fish_ZebraTell.wav',
+    'assets/models/overhaul_world/audio_extensions/zebra/audio_manifest.json',
+}
+admission=json.loads(read_path('docs/overhaul/OCEAN_ART_ADMISSION_SUCCESSOR_MANIFEST.json'))
+assert digest(read_path('docs/overhaul/OCEAN_NATIVE_SOURCE_SUCCESSOR_MANIFEST.json'))==HISTORICAL_NATIVE_SHA
+def exact_admission(doc,override=None):
+    assert set(doc)=={'BaseCommit','HistoricalNativeManifestSHA256','Scope','BaseSourceTree','Files','AddedAssets'}
+    assert doc['BaseCommit']==OCEAN_ADMISSION_BASE and doc['HistoricalNativeManifestSHA256']==HISTORICAL_NATIVE_SHA
+    assert doc['BaseSourceTree']==ADMISSION_BASE_SOURCE and doc['Scope']
+    changes={r['Path']:r for r in doc['Files']};assets={r['Path']:r for r in doc['AddedAssets']}
+    assert len(changes)==len(doc['Files']) and set(changes)==EXPECTED_ADMISSION_PATHS
+    assert len(assets)==len(doc['AddedAssets']) and set(assets)==EXPECTED_ADMISSION_ASSETS
+    assert {p for p,v in changes.items() if p.startswith('src/') and v['BaseSHA256'] is None}==EXPECTED_ADMISSION_NEW_SOURCE
+    for path,row in changes.items():
+        assert not path.startswith(('assets/','art/')) and set(row)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and row['Reason']
+        assert (row['BaseBytes'] is None)==(row['BaseSHA256'] is None) and row['SHA256']!=row['BaseSHA256']
+        data=override[path] if override and path in override else read_path(path)
+        assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
+    for path,row in assets.items():
+        assert path.startswith('assets/') and set(row)=={'Path','Bytes','SHA256','Reason'} and row['Reason']
+        data=override[path] if override and path in override else read_path(path)
+        assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
+    return changes,assets
+admission_changes,admission_assets=exact_admission(admission)
+def admission_current(path,old):
+    if path not in admission_changes:return old
+    row=admission_changes[path]
+    assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+    return row
+def admission_base_bytes(path):
+    if path in admission_changes:
+        row=admission_changes[path];assert row['BaseSHA256'] is not None,path
+        return row['BaseSHA256'],row['BaseBytes']
+    data=read_path(path);return digest(data),len(data)
+def admission_predecessor_tree(paths):
+    h=hashlib.sha256();count=total=0
+    for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
+        path=p.relative_to(ROOT).as_posix()
+        if path in EXPECTED_ADMISSION_NEW_SOURCE:continue
+        sha,n=admission_base_bytes(path)
+        h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
+    return count,total,h.hexdigest()
+assert admission_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(ADMISSION_BASE_SOURCE['Files'],ADMISSION_BASE_SOURCE['Bytes'],ADMISSION_BASE_SOURCE['SHA256'])
 native=json.loads(read_path('docs/overhaul/OCEAN_NATIVE_SOURCE_SUCCESSOR_MANIFEST.json'))
 assert digest(read_path('docs/overhaul/OCEAN_AMBIENT_SUCCESSOR_MANIFEST.json'))==HISTORICAL_AMBIENT_SHA
 def exact_native(doc,override=None):
@@ -851,24 +976,25 @@ def exact_native(doc,override=None):
         assert not path.startswith(('assets/','art/')) and set(row)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and row['Reason']
         assert (row['BaseBytes'] is None)==(row['BaseSHA256'] is None) and row['SHA256']!=row['BaseSHA256']
         data=override[path] if override and path in override else read_path(path)
-        assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
+        expected=admission_current(path,row);assert digest(data)==expected['SHA256'] and len(data)==expected['Bytes'],path
     return changes
 native_changes=exact_native(native)
 def native_current(path,old):
-    if path not in native_changes:return old
-    row=native_changes[path]
-    assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
-    return row
+    if path in native_changes:
+        row=native_changes[path]
+        assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+        old=row
+    return admission_current(path,old)
 def native_base_bytes(path):
     if path in native_changes:
         row=native_changes[path];assert row['BaseSHA256'] is not None,path
         return row['BaseSHA256'],row['BaseBytes']
-    data=read_path(path);return digest(data),len(data)
+    return admission_base_bytes(path)
 def native_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NATIVE_NEW_SOURCE:continue
+        if path in EXPECTED_NATIVE_NEW_SOURCE or path in EXPECTED_ADMISSION_NEW_SOURCE:continue
         sha,n=native_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -903,7 +1029,7 @@ def ambient_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
+        if path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE or path in EXPECTED_ADMISSION_NEW_SOURCE:continue
         sha,n=ambient_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -944,7 +1070,7 @@ def style_b_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
+        if path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE or path in EXPECTED_ADMISSION_NEW_SOURCE:continue
         sha,n=style_b_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -980,7 +1106,7 @@ def radial_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE or path in EXPECTED_ADMISSION_NEW_SOURCE:continue
         sha,n=radial_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -1017,7 +1143,7 @@ def hud2_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE or path in EXPECTED_ADMISSION_NEW_SOURCE:continue
         sha,n=hud2_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -1054,7 +1180,7 @@ def hud1_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE or path in EXPECTED_ADMISSION_NEW_SOURCE:continue
         sha,n=hud1_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -1091,7 +1217,7 @@ def perf_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE or path in EXPECTED_ADMISSION_NEW_SOURCE:continue
         sha,n=perf_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -1134,7 +1260,7 @@ def audit_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE or path in EXPECTED_ADMISSION_NEW_SOURCE:continue
         sha,n=audit_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -1164,7 +1290,7 @@ def ecology_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE or path in EXPECTED_ADMISSION_NEW_SOURCE:continue
         if path in ecology_changes:
             row=ecology_changes[path]
             if row['BaseSHA256'] is None:
@@ -1202,7 +1328,7 @@ def combat_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE or path in EXPECTED_ADMISSION_NEW_SOURCE:continue
         if path in combat_changes:
             row=combat_changes[path]
             if row['BaseSHA256'] is None:
@@ -1255,7 +1381,7 @@ def reconstructed_source_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE or path in EXPECTED_NEW_HUD2_SOURCE or path in EXPECTED_NEW_RADIAL_SOURCE or path in EXPECTED_STYLE_B_NEW_SOURCE or path in EXPECTED_AMBIENT_NEW_SOURCE or path in EXPECTED_NATIVE_NEW_SOURCE or path in EXPECTED_ADMISSION_NEW_SOURCE:continue
         if path in ret_changes:
             row=ret_changes[path]
             if row['BaseSHA256'] is None:
@@ -1294,6 +1420,9 @@ assert ui['ProtectedSourceTree'] == {'Files':82, 'Bytes':1836462, 'SHA256':PROTE
 # generic media/source exception is granted.
 all_assets = [p for p in (ROOT / 'assets').rglob('*') if p.is_file()
           and not ('__pycache__' in p.parts and p.suffix == '.pyc')]
+# Authoritative predecessor tree remains exact; new add-only approved extension files are separately pinned.
+assert {p.relative_to(ROOT).as_posix() for p in all_assets if p.relative_to(ROOT).as_posix() in EXPECTED_ADMISSION_ASSETS}==EXPECTED_ADMISSION_ASSETS
+all_assets=[p for p in all_assets if p.relative_to(ROOT).as_posix() not in EXPECTED_ADMISSION_ASSETS]
 assets=[p for p in all_assets if p.relative_to(ROOT).as_posix() not in EXPECTED_STYLE_B_ASSETS]
 assert {p.relative_to(ROOT).as_posix() for p in all_assets if p not in assets}==EXPECTED_STYLE_B_ASSETS
 assert len(all_assets)==442+len(EXPECTED_STYLE_B_ASSETS)
@@ -1389,6 +1518,13 @@ wrong=copy.deepcopy(refinement);wrong['Files'].append({'Path':'src/submarine/Sub
 must_fail(lambda:exact_refinement(wrong))
 wrong=copy.deepcopy(refinement);wrong['AddedCollectionArt'].append({'Path':next(p.relative_to(ROOT).as_posix() for p in original_assets if p.suffix=='.wav')})
 must_fail(lambda:exact_refinement(wrong))
+admission_path=next(p for p in admission_changes if p.startswith('src/'))
+must_fail(lambda:exact_admission(admission,{admission_path:read_path(admission_path)+b'\n'}))
+if admission_assets:
+    new_asset_path=next(iter(admission_assets))
+    must_fail(lambda:exact_admission(admission,{new_asset_path:read_path(new_asset_path)+b'\n'}))
+wrong=copy.deepcopy(admission);wrong['AddedAssets'].append({'Path':pass_path})
+must_fail(lambda:exact_admission(wrong))
 native_path=next(p for p in native_changes if p.startswith('src/'))
 must_fail(lambda:exact_native(native,{native_path:read_path(native_path)+b'\n'}))
 wrong=copy.deepcopy(native);wrong['Files'].append({'Path':pass_path})
@@ -1490,3 +1626,5 @@ print(f"PASS exact approved Style B successor: {len(style_b_changes)} exact revi
 print(f'PASS exact optional ocean decoration successor: {len(ambient_changes)} reviewed paths, 128 prior sources and all 483 prior assets preserved')
 
 print(f'PASS exact native-source successor: {len(native_changes)} reviewed paths, 129 predecessor sources and all prior live assets preserved')
+
+print(f'PASS exact authored art-admission successor: {len(admission_changes)} reviewed paths and {len(admission_assets)} add-only protected extension assets; all 162 source preimages and 483 prior assets preserved')

@@ -11,8 +11,9 @@ local Creatures=if script then require(game:GetService('ReplicatedStorage'):Wait
 local V={}
 local P=T and T.Colors or nil
 local ORDER=table.clone(Creatures.Order);table.insert(ORDER,'MIREMAW')
-V.SpeciesOrder=table.freeze(ORDER);V.PageSize=12
-local rank={};for i,id in ipairs(ORDER)do rank[id]=i end
+local EXTENDED_ORDER=table.clone(Creatures.Order);table.insert(EXTENDED_ORDER,'ZEBRAANGELFISH');table.insert(EXTENDED_ORDER,'MIREMAW')
+V.SpeciesOrder=table.freeze(if Creatures.ZebraEnabled==true then EXTENDED_ORDER else ORDER);V.PageSize=12
+local rank={};for i,id in ipairs(EXTENDED_ORDER)do rank[id]=i end
 local LOC={Stored='Stored',Exhibited='On display',Pod='In pod',CrashEscrow='Recovering'}
 local function finite(n)return type(n)=='number' and n==n and math.abs(n)<=1e12 end
 local function int(n,lo,hi)return finite(n) and n%1==0 and n>=lo and n<=hi end
@@ -48,7 +49,12 @@ function V.indexRows(profile,cat)
   end
  end
  local rows,discovered,apex={},0,false
- for i,id in ipairs(ORDER)do
+ -- Older-compatible servers with encounters disabled still render a genuine
+ -- previously recorded extension discovery, with the same durable rows.
+ local knownZebra=index.ZEBRAANGELFISH
+ local zebraVisible=Creatures.ZebraEnabled==true or (type(knownZebra)=='table' and int(knownZebra.Count,1,1e12) and cat.SizeOrder[knownZebra.BestSize]~=nil)
+ local order=if zebraVisible then EXTENDED_ORDER else ORDER
+ for i,id in ipairs(order)do
   local d=species(cat,id);local e=index[id]
   if d then
    local found=type(e)=='table' and int(e.Count,1,1e12) and cat.SizeOrder[e.BestSize]~=nil
@@ -62,7 +68,7 @@ function V.indexRows(profile,cat)
    table.insert(rows,r)
   end
  end
- return {Rows=rows,Count=discovered,Total=#Creatures.Order,ApexDiscovered=apex,Known=type(p.FishIndex)=='table'}
+ return {Rows=rows,Count=discovered,Total=#order-1,ApexDiscovered=apex,Known=type(p.FishIndex)=='table'}
 end
 local function rowOf(id,s,cat)
  if not named(id) or type(s)~='table' or not LOC[s.Location] then return nil end
@@ -211,7 +217,7 @@ end
 -- These shapes are only used for known specimens; unknown slots always use a
 -- generic question mark icon, preserving discovery reveal. Bounded native GUI
 -- primitives, no asset IDs, color plus recognizable body/fin morphology.
-local SymbolKinds={PEBBLEFIN='Round',DARTFIN='Forktail',BRISTLEBACK='Spiny',NEEDLEFIN='Needle',ANCHORJAW='Broadjaw',GLOWGILL='Lobed',MIREMAW='Leviathan'}
+local SymbolKinds={PEBBLEFIN='Round',DARTFIN='Forktail',BRISTLEBACK='Spiny',NEEDLEFIN='Needle',ANCHORJAW='Broadjaw',GLOWGILL='Lobed',ZEBRAANGELFISH='Diamond',MIREMAW='Leviathan'}
 function V.symbolKind(id,discovered)return if discovered==true then SymbolKinds[id] or 'Unknown' else 'Unknown' end
 local function speciesSymbol(f,id)
  local kind=V.symbolKind(id,true);if kind=='Unknown' then return nil end
@@ -254,6 +260,15 @@ local function speciesSymbol(f,id)
   shape('LobeDorsal',.39,.17,.29,.26,rgb(115,226,196),-24,.40);shape('LobedBody',.26,.29,.60,.45,rgb(105,82,207),0,.44)
   shape('GlowBelly',.37,.56,.34,.14,rgb(203,255,225),0,.5,false)
   for i=1,3 do shape('GlowGill'..i,.45+i*.065,.46,.045,.055,rgb(96,255,206),0,.5,false)end;eye(.72,.38,.11)
+ elseif id=='ZEBRAANGELFISH' then
+  -- Original geometric fallback only; the verified optional portrait is
+  -- rendered from the actual approved low-poly model source.
+  shape('TallDorsal',.42,.04,.17,.48,rgb(212,222,224),-27,.12)
+  shape('TallAnal',.41,.49,.17,.46,rgb(205,219,223),24,.12)
+  shape('TailFan',.12,.32,.25,.34,rgb(44,53,65),45,.12)
+  shape('DiamondBody',.37,.26,.39,.46,rgb(226,229,225),45,.13)
+  for i=1,3 do shape('ZebraStripe'..i,.40+(i-1)*.095,.29+math.abs(i-2)*.027,.058,.38-math.abs(i-2)*.055,rgb(25,33,45),-9,.12,false)end
+  shape('PelvicLeft',.56,.69,.035,.22,rgb(231,236,230),13,.25,false);shape('PelvicRight',.62,.66,.035,.24,rgb(231,236,230),-9,.25,false);eye(.69,.40,.10)
  elseif id=='MIREMAW' then
   shape('FanTail',.06,.25,.30,.31,rgb(40,145,134),30,.30);shape('BendA',.21,.41,.32,.34,rgb(57,117,113),14,.43);shape('BendB',.37,.36,.32,.32,rgb(46,125,105),-14,.43)
   for i=1,3 do shape('StonePlate'..i,.36+i*.09,.24,.12,.19,rgb(145,160,154),-8,.16)end
@@ -639,7 +654,7 @@ local function renderFilters(s,body,allRows)
   choiceRow(s,body,fieldKey,'RARITY',values)
  elseif fieldKey=='AnimalSpecies'then
   local owned={};for _,e in ipairs(allRows)do owned[e.SpeciesId]=true end
-  for _,id in ipairs(ORDER)do if owned[id] then table.insert(values,{Value=id,Label=species(s.Catalog,id).Name})end end
+  for _,id in ipairs(EXTENDED_ORDER)do if owned[id] then table.insert(values,{Value=id,Label=species(s.Catalog,id).Name})end end
   choiceRow(s,body,fieldKey,'OWNED SPECIES',values)
  end
 end

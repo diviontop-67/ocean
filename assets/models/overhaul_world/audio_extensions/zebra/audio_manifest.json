@@ -1,0 +1,42 @@
+{
+  "SchemaVersion": 1,
+  "Status": "DefaultDisabledExtensionSourceOnly",
+  "NativePublished": false,
+  "Generator": "tools/build_v12_zebra_sfx.py",
+  "License": "Original procedural nonmusic water-motion sound effects; no recordings or external audio.",
+  "RuntimeContract": "Only exact unique verified native Sound templates Fish_ZebraTell / Fish_ZebraFlee can play. Missing remains silent; same trip, actual state/timing, existing dedupe/budget. No new SFX or gameplay when extension disabled.",
+  "Cues": {
+    "Fish.ZebraTell": {
+      "File": "Fish_ZebraTell.wav",
+      "TemplateName": "Fish_ZebraTell",
+      "SHA256": "a59e2122c7d7a35c3da247163a81dd1e7d1da3b00dd0dee259f617d45ff57c9a",
+      "Bytes": 74924,
+      "Duration": 0.78,
+      "SampleRate": 48000,
+      "Channels": 1,
+      "Bits": 16,
+      "Loop": false,
+      "NativeSoundId": null,
+      "PeakDbFS": -12.0,
+      "RmsDbFS": -26.574,
+      "Energy250To2500Hz": 0.6203,
+      "Purpose": "Quiet irregular fin rustle: actual accepted passive Escape warning only."
+    },
+    "Fish.ZebraFlee": {
+      "File": "Fish_ZebraFlee.wav",
+      "TemplateName": "Fish_ZebraFlee",
+      "SHA256": "f281bd7199533c047d7e4a9fb1978644dca16aa974f6d6d6ea1a77ac1ff70f9c",
+      "Bytes": 58604,
+      "Duration": 0.61,
+      "SampleRate": 48000,
+      "Channels": 1,
+      "Bits": 16,
+      "Loop": false,
+      "NativeSoundId": null,
+      "PeakDbFS": -12.0,
+      "RmsDbFS": -25.301,
+      "Energy250To2500Hz": 0.7686,
+      "Purpose": "Different quick underwater tail swish: actual accepted ESCAPE phase only."
+    }
+  }
+}

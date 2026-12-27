@@ -214,7 +214,7 @@ function P.Validate(p:any,uid:number): (boolean,string?)
         if s.Location=='Exhibited' then if not assigned[id] then return false,'DanglingExhibit' end
 		elseif s.Location=='Stored' or s.Location=='Pod' or s.Location=='CrashEscrow' then if s.TankId~=nil or assigned[id] then return false,'DuplicateLocation' end
 		else return false,'InvalidLocation' end
-		if s.Count>1 and s.SpeciesId=='MIREMAW' then return false,'InvalidSchool' end
+		if s.Count>1 and (s.SpeciesId=='MIREMAW' or s.SpeciesId=='ZEBRAANGELFISH') then return false,'InvalidSchool' end
 		if not p.FishIndex[s.SpeciesId] then return false,'MissingFishIndex' end
 	end
 	for species,id in pairs(p.FishIndex) do if not C.Species[species] or type(id)~='table' or not P.Int(id.FirstAt,0,1e12) or not C.SizeOrder[id.BestSize] or not P.Int(id.Count,1,1e12) then return false,'InvalidFishIndex' end end

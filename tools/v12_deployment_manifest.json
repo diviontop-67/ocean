@@ -816,6 +816,26 @@
       "source": "src/subcapture/CreatureArtTemplates.luau",
       "destination": "game.ReplicatedStorage.SubcaptureShared.CreatureArtTemplates",
       "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineStylizedModuleManifest.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineStylizedModuleManifest",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/submarine/SubmarineStylizedRigManifest.luau",
+      "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineStylizedRigManifest",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/OceanStaticArtAdmission.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.OceanStaticArtAdmission",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_world/OceanStaticArtManifest.luau",
+      "destination": "game.ServerScriptService.OverhaulWorldServer.OceanStaticArtManifest",
+      "class": "ModuleScript"
     }
   ]
 }

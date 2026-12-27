@@ -102,6 +102,9 @@ end
 function Q.Distinct(counters,prefix)
  if prefix~='BankedSpecies_'and prefix~='ExhibitedSpecies_'then return 0 end
  local n=0;for _,id in ipairs(Q.OrdinarySpecies)do if amount(counters,prefix..id)>0 then n+=1 end end
+ -- Compatibility readers recognize real durable optional-species counts
+ -- without adding mandatory targets or altering the original six list.
+ if amount(counters,prefix..'ZEBRAANGELFISH')>0 then n+=1 end
  return n
 end
 local function aquarium(counters)

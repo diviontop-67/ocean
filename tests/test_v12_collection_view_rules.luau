@@ -114,10 +114,10 @@ local x=P.New(11,now);x.Generation=8;x.PlotId='Plot11'
 for tankId,tank in pairs(C.Tanks)do x.Aquarium.Rooms[tank.RoomId]=true;x.Aquarium.Tanks[tankId]=P.Copy(tank)end
 local canonCats={'Small','Standard','Large'}
 local function matrixScope(near)return {OwnerUserId=11,Generation=8,PlotId='Plot11',Mode='Aquarium',OwnPlot=true,NearTankId=near}end
-local cases=0
+local cases,coreCases,zebraCases=0,0,0
 for speciesId,species in pairs(C.Species)do for _,size in ipairs(canonCats)do
  local schools={{Count=1,Size=size,Histogram=nil}}
- if not species.Apex then
+ if not species.Apex and speciesId~="ZEBRAANGELFISH" then
   table.insert(schools,{Count=2,Size=size,Histogram=if size=='Small'then '1/0/1'elseif size=='Standard'then '0/1/1'else '1/0/1'})
  end
  for _,scenario in ipairs(schools)do for _,water in ipairs({'Freshwater','Saltwater'})do
@@ -137,8 +137,9 @@ for speciesId,species in pairs(C.Species)do for _,size in ipairs(canonCats)do
    end
   end
   cases+=1
+  if speciesId=="ZEBRAANGELFISH"then zebraCases+=1 else coreCases+=1 end
  end end end end
-eq(cases,78)
+eq(coreCases,78);eq(zebraCases,6);eq(cases,84)
 -- Genuine public profile, only currently displayed fish from actual
 -- server view. Even an extra forged private field never leaves the helper.
 local guest=P.New(21,now);guest.Generation=1;guest.PlotId='Plot02'

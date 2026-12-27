@@ -6,7 +6,7 @@ local V = if script then Vector3 else require("@lune/roblox").Vector3
 local CF = if script then CFrame else require("@lune/roblox").CFrame
 local R={}
 local kinds={Dash=true,Burst=true,Ranged=true,Hold=true,Escape=true,Sweep=true,MudBurst=true}
-local species={PEBBLEFIN=true,DARTFIN=true,BRISTLEBACK=true,NEEDLEFIN=true,ANCHORJAW=true,GLOWGILL=true,MIREMAW=true}
+local species={PEBBLEFIN=true,DARTFIN=true,BRISTLEBACK=true,NEEDLEFIN=true,ANCHORJAW=true,GLOWGILL=true,ZEBRAANGELFISH=true,MIREMAW=true}
 local function finite(x)return type(x)=="number" and x==x and math.abs(x)<math.huge end
 local function vec(x)return typeof(x)=="Vector3" and finite(x.X) and finite(x.Y) and finite(x.Z) end
 R.Finite=finite;R.Vector=vec
@@ -158,7 +158,7 @@ end
 -- attractiveness inference, client-spawned fish or gameplay influence.
 function R.LureRow(lure,actor,now,eye)
  if type(lure)~="table"or type(actor)~="table"or not finite(now)or not identity(lure.Id,128)
-  or not species[lure.SpeciesId]or lure.SpeciesId=="MIREMAW"or not vec(lure.Position)or lure.Position.Y>=0
+  or not species[lure.SpeciesId]or lure.SpeciesId=="MIREMAW"or lure.SpeciesId=="ZEBRAANGELFISH"or not vec(lure.Position)or lure.Position.Y>=0
   or lure.OwnerUserId~=actor.OwnerUserId or lure.VehicleId~=actor.VehicleId or lure.ExpeditionId~=actor.ExpeditionId
   or lure.Generation~=actor.Generation or lure.WorldSessionId~=actor.WorldSessionId
   or not finite(lure.OwnerUserId)or lure.OwnerUserId<=0 or not identity(lure.VehicleId,128)

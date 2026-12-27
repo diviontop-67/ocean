@@ -12,6 +12,7 @@ local Profiles={
 	NEEDLEFIN={Hz=2.7,Body=4,Tail=21,Fin=8},
 	ANCHORJAW={Hz=1.4,Body=8,Tail=17,Fin=13},
 	GLOWGILL={Hz=1.6,Body=5.5,Tail=18,Fin=21},
+ ZEBRAANGELFISH={Hz=1.35,Body=4,Tail=12,Fin=14},
 	MIREMAW={Hz=.65,Body=19,Tail=27,Fin=9},
 }
 Motion.Profiles=Profiles

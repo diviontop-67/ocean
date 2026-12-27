@@ -1,0 +1,35 @@
+{
+  "SourceSHA256": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "PoseInputSHA256": "cf1870eb8db959962541d50010f0743de2d1467e29e910513dd221b64e78ec29",
+  "ActualBlenderGLBReimport": true,
+  "NativeStudioVerified": false,
+  "Variants": [
+    {
+      "Variant": "Fish_ZebraAngelfish_A.glb",
+      "SHA256": "804cce5dadde805cd9ccf14a161026b55ca39bf08c5dd5fd688de9ab515cb404",
+      "Poses": 320,
+      "MaxFullSphereRadius": 2.210403737239688,
+      "LimitRadius": 2.7802877548915688,
+      "MaxVerticalHalf": 2.1979200223496376,
+      "MaxWeightedMotion": 1.0276537658445328
+    },
+    {
+      "Variant": "Fish_ZebraAngelfish_A_LOD1.glb",
+      "SHA256": "b1022d6799decd67d236c599bd598b856829de77e854e823f43abf4e2c5e6f91",
+      "Poses": 320,
+      "MaxFullSphereRadius": 2.210403737239688,
+      "LimitRadius": 2.7802877548915688,
+      "MaxVerticalHalf": 2.1979200223496376,
+      "MaxWeightedMotion": 1.0276537658445328
+    },
+    {
+      "Variant": "Fish_ZebraAngelfish_A_LOD2.glb",
+      "SHA256": "44fcdfb73b8537942af6e0ef14bf77244eb668e983ed8fdf3e910e14a13a5969",
+      "Poses": 320,
+      "MaxFullSphereRadius": 2.2105561786394157,
+      "LimitRadius": 2.7802877548915688,
+      "MaxVerticalHalf": 2.1980523446573272,
+      "MaxWeightedMotion": 1.0276537658445328
+    }
+  ]
+}

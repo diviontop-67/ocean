@@ -14,9 +14,12 @@ C.SizeOrder = { Small = 1, Standard = 2, Large = 3 }
 C.SizeValue = {}
 C.SizeAppeal = {}
 for size, v in pairs(Creature.Size) do C.SizeValue[size]=v.ValueScale; C.SizeAppeal[size]=v.AppealBonus end
+C.CoreOrdinarySpecies=table.freeze(table.clone(Creature.Order))
+function C.IsCoreOrdinarySpecies(id:string):boolean return table.find(C.CoreOrdinarySpecies,id)~=nil end
+function C.IsCaptureSpeciesEnabled(id:string):boolean return Creature.IsEncounterEnabled(id) end
 local tankMetadata = {
  PEBBLEFIN={BodySize=1,MassGrams=2000}, DARTFIN={BodySize=1,MassGrams=3000}, BRISTLEBACK={BodySize=2,MassGrams=4500}, NEEDLEFIN={BodySize=2,MassGrams=4000},
- ANCHORJAW={BodySize=2,Deep=true,MassGrams=6000}, GLOWGILL={BodySize=2,Deep=true,MassGrams=3500}, MIREMAW={BodySize=4,Apex=true,MassGrams=240000},
+ ANCHORJAW={BodySize=2,Deep=true,MassGrams=6000}, GLOWGILL={BodySize=2,Deep=true,MassGrams=3500}, ZEBRAANGELFISH={BodySize=2,MassGrams=2400}, MIREMAW={BodySize=4,Apex=true,MassGrams=240000},
 }
 C.Species = {}
 -- Exactly one canonical source for fish economy. This projection adds only

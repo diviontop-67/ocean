@@ -391,7 +391,7 @@ function R.ApplyOwner(p,action,d,now,authority)
 end
 function R.CanStartMiremaw(p)
  local missing={}; local discovered=0
- for id,data in pairs(p.FishIndex) do if C.Species[id] and not C.Species[id].Apex and data then discovered+=1 end end
+ for _,id in ipairs(C.CoreOrdinarySpecies)do if p.FishIndex[id]then discovered+=1 end end
  if discovered<5 then table.insert(missing,{Kind='FishIndex',Current=discovered,Required=5}) end
  if p.Tier<4 then table.insert(missing,{Kind='Tier',Current=p.Tier,Required=4}) end
  local kraken=p.OwnedFrames['KRAKEN-04']
@@ -406,10 +406,11 @@ end
 function R.CanSecureSpecimen(p,speciesId,sizeClass,frameId,schoolCount,schoolSizes,expeditionId)
  local species,frame=C.Species[speciesId],C.Frames[frameId]
  if not species or not frame or not C.SizeOrder[sizeClass] or frameId~=p.ActiveFrame or not p.OwnedFrames[frameId] then return false,'InvalidCapture' end
+ if not C.IsCaptureSpeciesEnabled(speciesId)then return false,'SpeciesNotEnabled'end
  if p.CrashRecovery then return false,'CrashRecoveryRequired' end
  if expeditionId~=nil and (not P.ExpeditionParts(expeditionId,p.OwnerUserId) or P.IsFinalized(p,expeditionId)) then return false,'ExpeditionFinalized' end
  if not frame.Waters[species.Water] then return false,'WaterCertificationRequired' end
- if not P.Int(schoolCount,1,7) or (schoolCount>1 and not frame.School) then return false,'InvalidSchoolCount' end
+ if not P.Int(schoolCount,1,7) or (schoolCount>1 and (not frame.School or speciesId=='ZEBRAANGELFISH')) then return false,'InvalidSchoolCount' end
  local mass=C.SpecimenMassGrams(speciesId,sizeClass,schoolCount,schoolSizes)
  if not mass then return false,'InvalidSchoolSizes' end
  if count(p.Specimens)>=C.SpecimenCap then return false,'CollectionFull' end
@@ -592,8 +593,8 @@ end
 function R.BaitUnlocks(p)
  local recipes={PEBBLEFIN=true};local missing=0
  local counters=p.Quests.Achievements.Counters
- for id,def in pairs(C.Species)do
-  if id~='PEBBLEFIN' and not def.Apex then
+ for _,id in ipairs(C.CoreOrdinarySpecies)do
+  if id~='PEBBLEFIN' then
    if P.Int(counters['BankedSpecies_'..id],1,1e12)or p.FirstExhibits[id]==true then recipes[id]=true
    else missing+=1 end
   end
@@ -601,7 +602,7 @@ function R.BaitUnlocks(p)
  if missing>0 then
   for _,s in pairs(p.Specimens)do
    local def=C.Species[s.SpeciesId]
-   if def and not def.Apex and not recipes[s.SpeciesId] and (s.Location=='Stored'or s.Location=='Exhibited')then
+   if def and C.IsCoreOrdinarySpecies(s.SpeciesId) and not recipes[s.SpeciesId] and (s.Location=='Stored'or s.Location=='Exhibited')then
     recipes[s.SpeciesId]=true;missing-=1;if missing==0 then break end
    end
   end

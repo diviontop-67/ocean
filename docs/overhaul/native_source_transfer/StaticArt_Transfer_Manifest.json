@@ -1,0 +1,74 @@
+{
+  "SchemaVersion": 1,
+  "BaseCommit": "20a206d2d3874ab6f8edc32f86e109987dbb53d5",
+  "SourceRuntimeBasis": "531d4c7b821ec2fc8a8271f471de4bf1959b751b",
+  "Scope": "Exact committed source-only server-exclusive static art edition and nonadmitting private registry; updated two exterior kiosks and separate optional fauna source ledger; no runtime install/activation or historic bounds edits",
+  "ManifestDigest": "9d2a5d33e47c0ea7229a7137c0c2f8baa5f67cd67577a6781a217a849feeb974",
+  "Files": {
+    "docs/overhaul/OCEAN_STATIC_ART_ADMISSION.md": {
+      "Status": "Added",
+      "Bytes": 12590,
+      "SHA256": "82ad5b48a592d55f805559543ac60b01af7eb6c8cc5a61a4329be1e526e7788d"
+    },
+    "docs/overhaul/OCEAN_STATIC_ART_BUILD_PROOF.json": {
+      "Status": "Added",
+      "Bytes": 767,
+      "SHA256": "37ecfe12b359a4acecfcad4bdee1ac4c6e63a03befcdb597b59f3bbd8eb26829"
+    },
+    "docs/overhaul/OCEAN_STATIC_ART_SOURCES.json": {
+      "Status": "Added",
+      "Bytes": 39196,
+      "SHA256": "9ab352076ac0894cfac89a402a230704137f611fd96b3e96475620408e3a3ed7"
+    },
+    "docs/overhaul/OCEAN_STATIC_DECORATIVE_FAUNA_SOURCES.json": {
+      "Status": "Added",
+      "Bytes": 3665,
+      "SHA256": "40be9026a0811752162b018e0dc809524705bfb51c95ee55b25ca38e65e30519"
+    },
+    "src/overhaul_world/OceanStaticArtAdmission.luau": {
+      "Status": "Added",
+      "Bytes": 12933,
+      "SHA256": "faaf83391a6a15874f2e7bba595d2f589c687dc4d11abe1232007136ca05b066"
+    },
+    "src/overhaul_world/OceanStaticArtManifest.luau": {
+      "Status": "Added",
+      "Bytes": 143383,
+      "SHA256": "df7867beaf24958fd64ad57cb90f79d6332203d3b644cf21688981d185c0c0cd"
+    },
+    "tests/test_v12_ocean_static_art_admission.luau": {
+      "Status": "Added",
+      "Bytes": 11509,
+      "SHA256": "80089d88a94cc20b91ece13caa73ac32a40a0981e404c1fe0f743c71575777ac"
+    },
+    "tests/test_v12_ocean_static_art_source.py": {
+      "Status": "Added",
+      "Bytes": 3950,
+      "SHA256": "9da22707c83f170adbc84b349dba64d52c4605b247501ff32ad5d3f348fa5abf"
+    },
+    "tools/check_v12_deployment.py": {
+      "Status": "Modified",
+      "Bytes": 11079,
+      "SHA256": "0bd90e7b7a09914634fc1abdfd47568b63fa200b0ece8c05dc2f66fac8133273",
+      "BaseSHA256": "d9621cbc0825a35ba6bbac7e304bd41b91bed30bc5a375c8a68c0f281e23e059",
+      "BaseBytes": 11026
+    },
+    "tools/generate_ocean_static_art_manifest.py": {
+      "Status": "Added",
+      "Bytes": 8913,
+      "SHA256": "2e9db852272c8fad5673d18a3906a443e5ea5efeaed04a8e2a75a3a86dc7cec2"
+    },
+    "tools/v12_deployment_manifest.json": {
+      "Status": "Modified",
+      "Bytes": 30496,
+      "SHA256": "7e7bb33dbe704a56c3abd9757425e0c02ce9589c31573616f54da4bc3b0a7a37",
+      "BaseSHA256": "afd81d5f701ee00da6b6e9e9f420b22f397d411053decd46e4a2e2f19d4e9d30",
+      "BaseBytes": 30092
+    }
+  },
+  "ExistingMediaChanged": false,
+  "TotalPaths": 11,
+  "ServerExclusiveModuleCount": 2,
+  "RawArchivesVerified": 81,
+  "PendingArchivePaths": 0,
+  "MergeNotes": "Apply nine additive files. For both tools append only two OceanStaticArt server-exclusive names/destinations; preserve all existing 163 base destinations and any gear/zebra/etc later successor mappings. All checkpoint04 raw source paths and hashes are already actual committed at this base."
+}

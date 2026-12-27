@@ -13,6 +13,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('fixture', type=Path)
 parser.add_argument('output', type=Path)
 parser.add_argument('--art-dir', type=Path, help='Original source <CANONICAL_ID>.png illustrations; no live IDs or Studio import.')
+parser.add_argument('--extension-art-dir', type=Path, help='Explicit optional source-only Zebra card manifest; no change to original seven art checks.')
 args = parser.parse_args()
 root = Path(__file__).resolve().parents[2]
 out = args.output.resolve()
@@ -33,24 +34,35 @@ if "'Black' in n.get('Font','')" not in head:
 ns = {'__file__': str(Path(__file__).with_name('render_fixture.py'))}
 exec(compile(head, 'shared_source_ui_rasterizer', 'exec'), ns)
 CANONICAL = {'PEBBLEFIN', 'DARTFIN', 'BRISTLEBACK', 'NEEDLEFIN', 'ANCHORJAW', 'GLOWGILL', 'MIREMAW'}
+EXTENSION = {'ZEBRAANGELFISH'}
 verified_art = {}
-if args.art_dir:
-    manifest = json.loads((args.art_dir / 'artwork_manifest.json').read_text())
+def load_art(directory, allowed, extension=False):
+    manifest = json.loads((directory / 'artwork_manifest.json').read_text())
     if manifest.get('SchemaVersion') != 1 or manifest.get('SourceOnly') is not True or manifest.get('NativePublished') is not False:
         raise RuntimeError('Unknown original artwork manifest schema')
-    for key, row in manifest.get('Cards', {}).items():
-        if key not in CANONICAL or key in verified_art or row.get('File') != key + '.png' or row.get('RobloxImageId') is not None:
+    if set(manifest.get('Cards', {})) != allowed:
+        raise RuntimeError('Incomplete or unexpected exact artwork roster')
+    if extension and manifest.get('Status') != 'StagedDefaultDisabledExtension':
+        raise RuntimeError('Extension artwork is not a source-only staged original')
+    for key, row in manifest['Cards'].items():
+        if key in verified_art or row.get('File') != key + '.png' or row.get('RobloxImageId') is not None:
             raise RuntimeError(f'Invalid artwork species/path: {key}')
-        raw = (args.art_dir / row['File']).read_bytes()
+        raw = (directory / row['File']).read_bytes()
         if hashlib.sha256(raw).hexdigest() != row.get('SHA256'):
             raise RuntimeError(f'Source artwork SHA mismatch: {key}')
+        if extension:
+            actual_source = (root / row['SourceGLB']).resolve()
+            expected_source = (root / 'art/ocean_checkpoint_02/creatures/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A.glb').resolve()
+            if actual_source != expected_source or hashlib.sha256(expected_source.read_bytes()).hexdigest() != row.get('SourceSHA256'):
+                raise RuntimeError('Extension card is not from the approved exact skinned source')
         art = Image.open(io.BytesIO(raw))
         if art.format != 'PNG' or art.mode != 'RGBA' or art.size != (row.get('Width'),row.get('Height')) or art.size != (512,320):
             raise RuntimeError(f'Artwork dimensions/format mismatch: {key}')
-        art.load()
-        verified_art[key] = art
-    if set(verified_art) != CANONICAL:
-        raise RuntimeError('Incomplete seven-species original art manifest')
+        art.load();verified_art[key] = art
+if args.art_dir:
+    load_art(args.art_dir,CANONICAL)
+if args.extension_art_dir:
+    load_art(args.extension_art_dir,EXTENSION,True)
 
 def art_layer(im, node, rect, clip):
     """Paint only an actual Collection ImageLabel emitted by the view."""
@@ -60,7 +72,7 @@ def art_layer(im, node, rect, clip):
         return False
     key = name[len(prefix):]
     # Only exact known game IDs, never an arbitrary fixture file reference.
-    if key not in CANONICAL:
+    if key not in CANONICAL|EXTENSION:
         return False
     x, y, w, h = [round(v) for v in rect]
     if w <= 0 or h <= 0:

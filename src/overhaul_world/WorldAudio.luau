@@ -11,7 +11,7 @@ local EVENTS={Stormfront="Event.StormfrontLoop",Whirlpool="Event.WhirlpoolLoop",
 -- beds and no routine acceleration cues, even if old templates remain.
 local RETIRED={['Sub.EngineLoop']=true,['Sub.EngineGuppyLoop']=true,['Sub.EngineMantaLoop']=true,['Sub.EngineTortoiseLoop']=true,['Sub.EngineKrakenLoop']=true,['Sub.HullCurrentLoop']=true,['Sub.Thruster']=true}
 local ABILITY={['GUPPY-01']={Id="SteadyGrip",Duration=3,CaptureOnly=true},['MANTA-02']={Id="FlashSnap",Duration=3.5,CaptureOnly=true},['TORTOISE-03']={Id="WideSweep",Duration=4,CaptureOnly=true},['KRAKEN-04']={Id="AnchorLock",Duration=4,CaptureOnly=false}}
-local PRIORITY={['Vehicle.Crash']=5,['Cargo.Recovered']=4,['Cargo.Left']=4,['Miremaw.Containment']=4,['Capture.Secure']=4,['Capture.Perfect']=4,['Reward.Discovery']=3,['Vehicle.HullHit']=3,['Vehicle.ShieldHit']=3,['Sonar.Ping']=3,['Miremaw.TellWarning']=4,['Ability.SteadyGrip']=3,['Ability.FlashSnap']=3,['Ability.WideSweep']=3,['Ability.AnchorLock']=3,['Vehicle.CurrentStress']=2,['Aquarium.Accreditation']=3,['Aquarium.RoomUnlock']=3,['Aquarium.CoinCollect']=3,['Cargo.DockUnload']=3,['Capture.WindowExpired']=3,['Fish.DartTell']=2,['Fish.BristleTell']=2,['Fish.NeedleTell']=2,['Fish.AnchorTell']=2,['Fish.GlowTell']=1,['UI.Confirm']=2,['UI.Error']=2,['UI.PanelOpen']=0,['UI.PanelClose']=0,['UI.Select']=0,['Aquarium.VisitorReact']=0,['Fish.BubbleChirp']=0,['Fish.GlowSignal']=0}
+local PRIORITY={['Vehicle.Crash']=5,['Cargo.Recovered']=4,['Cargo.Left']=4,['Miremaw.Containment']=4,['Capture.Secure']=4,['Capture.Perfect']=4,['Reward.Discovery']=3,['Vehicle.HullHit']=3,['Vehicle.ShieldHit']=3,['Sonar.Ping']=3,['Miremaw.TellWarning']=4,['Ability.SteadyGrip']=3,['Ability.FlashSnap']=3,['Ability.WideSweep']=3,['Ability.AnchorLock']=3,['Vehicle.CurrentStress']=2,['Aquarium.Accreditation']=3,['Aquarium.RoomUnlock']=3,['Aquarium.CoinCollect']=3,['Cargo.DockUnload']=3,['Capture.WindowExpired']=3,['Fish.DartTell']=2,['Fish.BristleTell']=2,['Fish.NeedleTell']=2,['Fish.AnchorTell']=2,['Fish.GlowTell']=1,['Fish.ZebraTell']=1,['Fish.ZebraFlee']=1,['UI.Confirm']=2,['UI.Error']=2,['UI.PanelOpen']=0,['UI.PanelClose']=0,['UI.Select']=0,['Aquarium.VisitorReact']=0,['Fish.BubbleChirp']=0,['Fish.GlowSignal']=0}
 local function priority(key)return PRIORITY[key] or (key:find('Warning',1,true) and 3 or 1)end
 local function defaultRegistry()
 	local rs=game:GetService("ReplicatedStorage");local tt=rs:FindFirstChild("TempestTide");local v=tt and tt:FindFirstChild("V12");local t=v and v:FindFirstChild("Templates")
@@ -295,10 +295,11 @@ function Audio:OnCaptureView(view,vehicle)
             if prior and (e.State=="RECOVERY"or e.State=="STUNNED"or e.Claimed==true) and now<prior.ActiveAt then self:_fadeCue(prior.Id) end
 			if type(telegraph)=="table" and distance<=75 then
 				local cue=map[telegraph.Kind]
+    if e.SpeciesId=="ZEBRAANGELFISH"and telegraph.Kind=="Escape"then cue="Fish.ZebraFlee"end
 				if e.SpeciesId=="MIREMAW" and telegraph.Kind=="Hold" then cue="Miremaw.CoilSweep" end
                 if e.State=="TELL" and prior and finite(telegraph.ActiveAt)and now<telegraph.ActiveAt and tostring(telegraph.StartsAt)==prior.StartsAt then nextWarnings[e.Id]=prior end
                 if e.State=="TELL" and fresh(now,telegraph.StartsAt,.40) then
-                    local warn=if e.SpeciesId=="MIREMAW" then "Miremaw.TellWarning"else tellMap[telegraph.Kind]
+                    local warn=if e.SpeciesId=="MIREMAW" then "Miremaw.TellWarning"elseif e.SpeciesId=="ZEBRAANGELFISH"and telegraph.Kind=="Escape"then "Fish.ZebraTell"else tellMap[telegraph.Kind]
                     if warn and (e.SpeciesId=="MIREMAW" or distance<=48)then
                      local isBoss=e.SpeciesId=="MIREMAW";local id=(isBoss and "BossTell:"or "CreatureTell:")..e.Id..":"..tostring(telegraph.StartsAt)
                      if finite(telegraph.ActiveAt)then nextWarnings[e.Id]={Id=id,ActiveAt=telegraph.ActiveAt,StartsAt=tostring(telegraph.StartsAt)}end

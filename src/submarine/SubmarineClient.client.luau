@@ -653,7 +653,7 @@ local actions={
 		return true
 	end,
 	getFrameTemplate=function(id)local folder=Templates and Templates:FindFirstChild("Submarines");return HangarPreview.SelectTemplate(folder,id)end,
-	attachHangarPreview=function(frameClone,frameId,ownerGear,slot)local folder=Templates and Templates:FindFirstChild("Modules");return HangarPreview.Attach(frameClone,frameId,ownerGear,function(id)return folder and folder:FindFirstChild(id)end,slot)end,
+	attachHangarPreview=function(frameClone,frameId,ownerGear,slot)local folder=Templates and Templates:FindFirstChild("Modules");return HangarPreview.Attach(frameClone,frameId,ownerGear,function(id)return ModuleRig.SelectTemplate(folder,id)end,slot)end,
 	getCreatureTemplate=function(id)local creature=CreatureCatalog.Get(id);local folder=Templates and Templates:FindFirstChild("Creatures");return folder and creature and folder:FindFirstChild(creature.Model or "")end,
 	getPassIcon=function(key)
 		if key~="PassDoubleMoney"then return nil end

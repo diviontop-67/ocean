@@ -1,0 +1,93 @@
+{
+  "scope": "Optional exact original stylized near inert fantasy cosmetic equipment presentation; no authority, real native IDs, action changes, purchases/imports/publication",
+  "baseCommit": "531d4c7b821ec2fc8a8271f471de4bf1959b751b",
+  "latestIdenticalSourcePreimagesAtSeal": "20a206d2d3874ab6f8edc32f86e109987dbb53d5",
+  "baseTree": "exact committed source preimages validated against both stated commits; isolated minimal copy",
+  "sourcePacketSHA256": "88ec49026c24d17e1a200fa1627b12f7f7ce0b63b16eed94ad51a0bb10fc4c95",
+  "newDeploymentMapping": {
+    "source": "src/submarine/SubmarineStylizedModuleManifest.luau",
+    "destination": "game.ReplicatedStorage.SubmarineShared.SubmarineStylizedModuleManifest",
+    "class": "ModuleScript"
+  },
+  "files": {
+    "src/submarine/SubmarineModuleRig.luau": {
+      "beforeSHA256": "fff5e3c381a16a310e607519724440d7e1b03d243b8247ed98929ad3bad480f1",
+      "afterSHA256": "0d7a95a11297d8a60fdf2c188385ce0109dff63598be544eb7f6ab3edd8921a5",
+      "beforeBytes": 10692,
+      "afterBytes": 22970,
+      "mode": "replaceExact"
+    },
+    "src/submarine/SubmarineCosmeticGear.luau": {
+      "beforeSHA256": "24205b69a94085c5a9729cdc5bc715e01cc343c1998701658c94e2ff08f2c49c",
+      "afterSHA256": "305dbdbec68270f32602c7ff52d8707afe12054beb643e5cc059cd732e29d6b6",
+      "beforeBytes": 7591,
+      "afterBytes": 8319,
+      "mode": "replaceExact"
+    },
+    "src/submarine/SubmarineClient.client.luau": {
+      "beforeSHA256": "049651937b64b4b1e83a8acb76cefe8744692fd873484015a7af47766f05504e",
+      "afterSHA256": "3392f4ac0e524eef8efda1a21ef01dace68ddf3d5770a77cba4ce6c5f546f815",
+      "beforeBytes": 60869,
+      "afterBytes": 60868,
+      "mode": "replaceExact"
+    },
+    "tests/test_v12_client_ui_entry.luau": {
+      "beforeSHA256": "da8ce593823135d88b6489919f0e4c008cae9e3d125906a5ccfc979de21951ad",
+      "afterSHA256": "ee790a9b468c7d80b4d2b78bfdf8d3311259e5211cfa5f944cadcfaa9b3ebfc5",
+      "beforeBytes": 142692,
+      "afterBytes": 142769,
+      "mode": "replaceExact"
+    },
+    "src/submarine/SubmarineStylizedModuleManifest.luau": {
+      "beforeSHA256": null,
+      "afterSHA256": "9522ef0cb4864acd0a1873a3d4772b9a024e1a8f2e4ab6c5891163cf2239a12e",
+      "beforeBytes": 0,
+      "afterBytes": 46706,
+      "mode": "addOnly"
+    },
+    "tests/test_v12_stylized_module_art.luau": {
+      "beforeSHA256": null,
+      "afterSHA256": "5823f691a817f28fa3aa11da4df60ed05339e8d28e05706bb2e32420b4ab8914",
+      "beforeBytes": 0,
+      "afterBytes": 14363,
+      "mode": "addOnly"
+    },
+    "tools/generate_stylized_module_art_manifest.py": {
+      "beforeSHA256": null,
+      "afterSHA256": "058cce258b18d60a75291e67369a57e89668973f7bb50b3caf82be35607074f7",
+      "beforeBytes": 0,
+      "afterBytes": 3983,
+      "mode": "addOnly"
+    },
+    "tools/native_studio/NativeStylizedEquipmentImportVerifier.luau": {
+      "beforeSHA256": null,
+      "afterSHA256": "3c7cda857bf7328fbabcac231b2a6620ca3506a0f98768977c5d4775bda8fa93",
+      "beforeBytes": 0,
+      "afterBytes": 2923,
+      "mode": "addOnly"
+    },
+    "docs/overhaul/STYLIZED_MODULE_NATIVE_HANDOFF.md": {
+      "beforeSHA256": null,
+      "afterSHA256": "78ae6317d8534d2ca27588a2045dd204d82235225b9f991f0f1eb8a44b921aee",
+      "beforeBytes": 0,
+      "afterBytes": 8065,
+      "mode": "addOnly"
+    }
+  },
+  "offlineEvidence": {
+    "newActualNativeShapedCosmeticAndEditHelper": 7658,
+    "legacyVisualRig": 6037,
+    "actualModuleClient": 665,
+    "actualGaragePreview": 632,
+    "actualLocalScriptEntry": 1131,
+    "actualServerBootstrap": 389,
+    "pinnedFocusedLuauNewBlocking": 0,
+    "nativeTested": false,
+    "nativeUploaded": false
+  },
+  "excluded": [
+    "tools/v12_deployment_manifest.json (parent owns exact destination append)",
+    "art delivery files (already frozen, parent owns integration)",
+    "all other copied source/test files/logs"
+  ]
+}

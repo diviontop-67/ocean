@@ -36,6 +36,7 @@ local PALETTE={
 	NEEDLEFIN={Color3.fromRGB(64,133,201),Color3.fromRGB(171,125,211),Color3.fromRGB(255,137,72)},
 	ANCHORJAW={Color3.fromRGB(106,155,93),Color3.fromRGB(165,170,151),Color3.fromRGB(80,220,217)},
 	GLOWGILL={Color3.fromRGB(83,75,166),Color3.fromRGB(168,212,231),Color3.fromRGB(103,255,207)},
+ ZEBRAANGELFISH={Color3.fromRGB(222,223,213),Color3.fromRGB(239,236,220),Color3.fromRGB(28,32,38)},
 	MIREMAW={Color3.fromRGB(28,87,80),Color3.fromRGB(108,137,70),Color3.fromRGB(255,183,61)},
 }
 local function basePart(p)
@@ -53,15 +54,19 @@ local function fallback(id)
 	local sp=Catalog.Get(id);local pal=PALETTE[id] or PALETTE.PEBBLEFIN
 	local m=Instance.new("Model");m.Name="CaptureFallback_"..id
 	local l=sp.Length;local oval=(id=="PEBBLEFIN" or id=="BRISTLEBACK" or id=="ANCHORJAW")
-	local height=l*(oval and .53 or .32)
-	local body=makePart(m,"Body",Vector3.new(l*.68,height,height*.8),CFrame.new(l*.05,0,0),pal[1],Enum.PartType.Ball)
+	local zebra=id=="ZEBRAANGELFISH";local height=l*(zebra and 1.22 or oval and .53 or .32)
+ local width=height*(zebra and .18 or .8)
+	local body=makePart(m,"Body",Vector3.new(l*.68,height,width),CFrame.new(l*.05,0,0),pal[1],Enum.PartType.Ball)
 	m.PrimaryPart=body
-	makePart(m,"Belly",Vector3.new(l*.55,height*.5,height*.66),CFrame.new(l*.03,-height*.18,0),pal[2],Enum.PartType.Ball)
+	makePart(m,"Belly",Vector3.new(l*.55,height*.5,if zebra then width*.82 else height*.66),CFrame.new(l*.03,-height*.18,0),pal[2],Enum.PartType.Ball)
 	local tail=makePart(m,"Tail",Vector3.new(l*.25,height*.82,height*.19),CFrame.new(-l*.39,0,0),pal[3],Enum.PartType.Ball)
 	for _,sign in ipairs({-1,1}) do
-		makePart(m,"Eye",Vector3.new(height*.26,height*.26,height*.12),CFrame.new(l*.23,height*.11,sign*height*.34),Color3.fromRGB(15,32,47),Enum.PartType.Ball)
-		makePart(m,"EyeGlint",Vector3.new(height*.08,height*.08,height*.07),CFrame.new(l*.23+height*.045,height*.14,sign*height*.4),Color3.fromRGB(255,255,255),Enum.PartType.Ball)
+		makePart(m,"Eye",Vector3.new(height*.26,height*.26,height*.12),CFrame.new(l*.23,height*.11,sign*width*.425),Color3.fromRGB(15,32,47),Enum.PartType.Ball)
+		makePart(m,"EyeGlint",Vector3.new(height*.08,height*.08,height*.07),CFrame.new(l*.23+height*.045,height*.14,sign*width*.50),Color3.fromRGB(255,255,255),Enum.PartType.Ball)
 	end
+ if zebra then
+  for i=1,3 do makePart(m,"QA Zebra band",Vector3.new(l*.055,height*.70,width*.90),CFrame.new(l*(.22-i*.14),0,0),pal[3],Enum.PartType.Ball)end
+ end
 	for i=1,(id=="BRISTLEBACK" and 5 or id=="MIREMAW" and 8 or 1) do
 		local x=l*.27-i*l*.45/(id=="MIREMAW" and 8 or 5)
 		local h=id=="MIREMAW" and height*.32 or height*.24

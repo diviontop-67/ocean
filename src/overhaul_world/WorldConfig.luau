@@ -231,6 +231,20 @@ WorldConfig.SpawnSites={
 	site("SaltGlow03","SaltglassReach","Glowgill",343,-31,-329),
 	site("SaltGlow04","SaltglassReach","Glowgill",204,-24,-300),
 }
+-- Optional compatibility-stage fish. Original 32 spawn rows and their
+-- seeds/IDs remain exactly unchanged. These two separately certified
+-- freshwater pockets are not live until the server enables the extension.
+WorldConfig.ZebraSpawnSites={
+ site("ZebraRootEast01","Rootmaze","ZebraAngelfish",280,-30,185),
+ site("ZebraRootWest01","Rootmaze","ZebraAngelfish",-235,-30,235),
+}
+function WorldConfig.GetEncounterSpawnSites(enableZebra)
+ local out=table.clone(WorldConfig.SpawnSites)
+ if enableZebra==true then
+  for _,row in ipairs(WorldConfig.ZebraSpawnSites)do table.insert(out,row)end
+ end
+ return out
+end
 local spawnByZone={}
 for _,s in ipairs(WorldConfig.SpawnSites) do
 	spawnByZone[s.ZoneId]=spawnByZone[s.ZoneId] or {};table.insert(spawnByZone[s.ZoneId],s)

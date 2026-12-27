@@ -1,0 +1,264 @@
+{
+  "BaseCommit": "807398ca4871a8a07fbf3cf486e75b45e4bc161a",
+  "FrozenPresentationPatchSHA256": "6e928d93a2cb64112b1f315ff309e875789d43c14d61d4375a7e5b75cc7817f5",
+  "SourceOnly": true,
+  "DefaultEnabled": false,
+  "NativeStudioVerified": false,
+  "LiveDataChanged": false,
+  "PatchSHA256": "c5a86883cad5c295646d2b764c0ae8e3982f35b79e6659bb9cebcf9940b7e36a",
+  "PriorAssetBytesVerified": {
+    "Files": 483,
+    "Bytes": 288826701,
+    "SortedPathBytesSHA256Ledger": "a7eccb9dc8cf3eccbb3a04b0cacd613afd84caad88da8434123dbfb1fd7ab042"
+  },
+  "NewAssetPaths": [
+    {
+      "Path": "assets/collection_previews_extensions/zebra/ZEBRAANGELFISH.png",
+      "BeforeSHA256": null,
+      "AfterSHA256": "97e1b7a82a3e12cd8e12407d0726a834fd234e2c0a7a6f019458f8c837078067",
+      "Bytes": 49445
+    },
+    {
+      "Path": "assets/collection_previews_extensions/zebra/artwork_manifest.json",
+      "BeforeSHA256": null,
+      "AfterSHA256": "117081f13d41198ecd54ff56a4b6167816547c39e0ea90a970e28f5a026232b1",
+      "Bytes": 1711
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio_extensions/zebra/Fish_ZebraFlee.wav",
+      "BeforeSHA256": null,
+      "AfterSHA256": "f281bd7199533c047d7e4a9fb1978644dca16aa974f6d6d6ea1a77ac1ff70f9c",
+      "Bytes": 58604
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio_extensions/zebra/Fish_ZebraTell.wav",
+      "BeforeSHA256": null,
+      "AfterSHA256": "a59e2122c7d7a35c3da247163a81dd1e7d1da3b00dd0dee259f617d45ff57c9a",
+      "Bytes": 74924
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio_extensions/zebra/audio_manifest.json",
+      "BeforeSHA256": null,
+      "AfterSHA256": "111e194e50461db5d889593750e8ee088e8f1d69202ed51f9d03d5e761806352",
+      "Bytes": 1579
+    }
+  ],
+  "Files": [
+    {
+      "Path": "assets/collection_previews_extensions/zebra/ZEBRAANGELFISH.png",
+      "BeforeSHA256": null,
+      "AfterSHA256": "97e1b7a82a3e12cd8e12407d0726a834fd234e2c0a7a6f019458f8c837078067",
+      "Bytes": 49445
+    },
+    {
+      "Path": "assets/collection_previews_extensions/zebra/artwork_manifest.json",
+      "BeforeSHA256": null,
+      "AfterSHA256": "117081f13d41198ecd54ff56a4b6167816547c39e0ea90a970e28f5a026232b1",
+      "Bytes": 1711
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio_extensions/zebra/Fish_ZebraFlee.wav",
+      "BeforeSHA256": null,
+      "AfterSHA256": "f281bd7199533c047d7e4a9fb1978644dca16aa974f6d6d6ea1a77ac1ff70f9c",
+      "Bytes": 58604
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio_extensions/zebra/Fish_ZebraTell.wav",
+      "BeforeSHA256": null,
+      "AfterSHA256": "a59e2122c7d7a35c3da247163a81dd1e7d1da3b00dd0dee259f617d45ff57c9a",
+      "Bytes": 74924
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio_extensions/zebra/audio_manifest.json",
+      "BeforeSHA256": null,
+      "AfterSHA256": "111e194e50461db5d889593750e8ee088e8f1d69202ed51f9d03d5e761806352",
+      "Bytes": 1579
+    },
+    {
+      "Path": "docs/overhaul/CREATURE_ART_RUNTIME_POSE_PROOF.json",
+      "BeforeSHA256": "ee9900858ebf336a699a3f98d0aa6f24a6f007c5bccf3a5b5c5ca5a2b6d5c769",
+      "AfterSHA256": "932f18660760f286424b51d54e74b4a8621fa99e0302e394217a26dadda6f9dc",
+      "Bytes": 1481
+    },
+    {
+      "Path": "docs/overhaul/ZEBRA_ANGELFISH_STAGED_EXTENSION.md",
+      "BeforeSHA256": null,
+      "AfterSHA256": "abb435e11ccf4ac24b841d22e748a0b934c000ee22d5faf1cb0286c9ca9b93ab",
+      "Bytes": 6835
+    },
+    {
+      "Path": "docs/overhaul/ZEBRA_ART_RUNTIME_POSE_PROOF.json",
+      "BeforeSHA256": null,
+      "AfterSHA256": "6ddfbcec620a5a63dfda387577c71660859b608d14df9091c2026dc1263e912f",
+      "Bytes": 1307
+    },
+    {
+      "Path": "src/aquarium/AquariumCatalog.luau",
+      "BeforeSHA256": "1f97b4891ef9d46265ba1479107454d6e2c00c1467652935dd432ee6e74e2a15",
+      "AfterSHA256": "70e3909e8df409355907ff613b944bdabbad7c0ceb60b84e76be3b07898092f7",
+      "Bytes": 19114
+    },
+    {
+      "Path": "src/aquarium/AquariumProfile.luau",
+      "BeforeSHA256": "757a07c6c2408d7b56d3472c53fb756cccd86906eb71a06945e0d2ca52b5cbdd",
+      "AfterSHA256": "476edf1ecc52a4e082d791579ab4ab49f0a8cff2e3981bda99f999ac904af026",
+      "Bytes": 25099
+    },
+    {
+      "Path": "src/aquarium/AquariumRules.luau",
+      "BeforeSHA256": "937f2ed0de3238326cafd377eb3a42ec091e1418cf703731f0707c71112868d1",
+      "AfterSHA256": "69fd160578132250f69fd17d055dafdc28110f21ce4e014b0098840027ba400d",
+      "Bytes": 53218
+    },
+    {
+      "Path": "src/aquarium/RetentionQuestRules.luau",
+      "BeforeSHA256": "d8a4b2d974ee4a1e513738f9f295a09273eaa7752c707d03f67c1a0069a39e50",
+      "AfterSHA256": "f22a3ba3eb0c464498740ed5e5b652b24e596793d981edcec4d40b6cd72ee1a6",
+      "Bytes": 6910
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "BeforeSHA256": "a04cbd65bab9f7d0003122872ea7a17c6718e9f5cf3add65f3f1f639e6a0350c",
+      "AfterSHA256": "a496afe509099ab65d518de61213334e96564e12b94a3c0240fbbaa988d49661",
+      "Bytes": 66004
+    },
+    {
+      "Path": "src/overhaul_world/AquariumExhibitPresentation.luau",
+      "BeforeSHA256": "ee93b2fff9f07b5139ed91307d7adfd7243d89b35e86030791eb8e0c01439c57",
+      "AfterSHA256": "c2abc62658b6725cbdbaa448044529d8d8e7d9d2c45b1f6ecb0fb17504d640c2",
+      "Bytes": 11450
+    },
+    {
+      "Path": "src/overhaul_world/WorldAudio.luau",
+      "BeforeSHA256": "01045b78a5e30b4b3539a664476391564e09612c7b203cb98fb364c3413e68e6",
+      "AfterSHA256": "d078de05c9fd848f68f806592805f43e3fce357f221d71462a63a53b3583e78c",
+      "Bytes": 30456
+    },
+    {
+      "Path": "src/overhaul_world/WorldConfig.luau",
+      "BeforeSHA256": "d191faa97beaff179b275a20520ad3d6d1a1e4e863d044fc9af94f1dd57f517d",
+      "AfterSHA256": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+      "Bytes": 47158
+    },
+    {
+      "Path": "src/subcapture/CaptureSkillRules.luau",
+      "BeforeSHA256": "9da0c47de1a9a83f52deb930c9eb4b5a1a436e027d7f18c3c3352f593c36f9e8",
+      "AfterSHA256": "7d1a9eb5821daa9398356ec263578d981b8f01e494f5b1e9c9bdb0e4e8a3efde",
+      "Bytes": 4891
+    },
+    {
+      "Path": "src/subcapture/CreatureCatalog.luau",
+      "BeforeSHA256": "384c5ff6bf60be0e3463355c93a77a842574c2ce3047a92479a9e3c0e01e830a",
+      "AfterSHA256": "d12e98f0f32f3acc8bf5e0861f47306095b207895005badb5e9704034e72d41e",
+      "Bytes": 4917
+    },
+    {
+      "Path": "src/subcapture/CreatureEncounterService.luau",
+      "BeforeSHA256": "68e38f4127af5a634e7a684b44fd5319212a4c67d07caf955b9254f38feca704",
+      "AfterSHA256": "8a7faf830a584f85bad2a43f08c246bb0b5f1ec51f06ea5975b9d014eeb8619d",
+      "Bytes": 30406
+    },
+    {
+      "Path": "src/subcapture/CreatureMotion.luau",
+      "BeforeSHA256": "2301050261e36b38b88d2e0bb62b453dc44f43a4c892b65539341987b0a656f9",
+      "AfterSHA256": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+      "Bytes": 11961
+    },
+    {
+      "Path": "src/subcapture/CreatureReactionVfxRules.luau",
+      "BeforeSHA256": "3626e5feca8cdc11160dd317cf7d3afbec01a8475ce23037c152546e7f6590b9",
+      "AfterSHA256": "fba12159aaead256d216df3c2ef65cc8753875574f10076eaf3251ad288a2351",
+      "Bytes": 17376
+    },
+    {
+      "Path": "src/subcapture/SubCaptureClient.luau",
+      "BeforeSHA256": "bfb3e9ac5d7acc0a3226cce45c7da2e22d8bd879f2cf484c7c0692211d2676f6",
+      "AfterSHA256": "7e2cf413b7142f985d88599f24f1939555cbfc8ea6f3c470a42ed5b7f3459cad",
+      "Bytes": 62541
+    },
+    {
+      "Path": "tests/test_v12_capture_skill_rules.luau",
+      "BeforeSHA256": "c0fa506033bf111c96790d6e15092c88521eb7dd17c8fa2509ac1650da8c0127",
+      "AfterSHA256": "6353e03ffe0188a2a6eace1d94c87a246c75ed4b8d036a9eea3b9bd53003ba45",
+      "Bytes": 5158
+    },
+    {
+      "Path": "tests/test_v12_collection_ui.luau",
+      "BeforeSHA256": "2f45bc500fd11df63202a9bce869f83e3cc78b4d3f6f40dbb00befb58670eb69",
+      "AfterSHA256": "cc6d3e3d3652341aaa78cd7ce35b26e858507c81769704b1197a85804bd0d047",
+      "Bytes": 42408
+    },
+    {
+      "Path": "tests/test_v12_collection_view_rules.luau",
+      "BeforeSHA256": "a1dfeef16e7d97a4810d56adfe8df32927aad5ceb423c1969d71057955ec9945",
+      "AfterSHA256": "3e60b005743f2571aff692098a40b108d2950b986db8df3ff991ab461cfdee29",
+      "Bytes": 13959
+    },
+    {
+      "Path": "tests/test_v12_creature_art_rigs.luau",
+      "BeforeSHA256": "20ffffba14ceded9450f438e819bc36e8cc98db032303c613029011253ff3c34",
+      "AfterSHA256": "bad2356c0a1507c955b7c089170b3069cc7ed7beb587bd760f053c9696d07d2a",
+      "Bytes": 16372
+    },
+    {
+      "Path": "tests/test_v12_zebra_audio.luau",
+      "BeforeSHA256": null,
+      "AfterSHA256": "ea21127f21e0364530cbacf3a08b6fcf1c863e685259d1e473a81cbee220dc0c",
+      "Bytes": 4066
+    },
+    {
+      "Path": "tests/test_v12_zebra_extension.luau",
+      "BeforeSHA256": null,
+      "AfterSHA256": "cbb579ed75534c561c7f7fb5644897dd177799f1277d404a02330c556dd9b083",
+      "Bytes": 17509
+    },
+    {
+      "Path": "tests/test_v12_zebra_extension_assets.py",
+      "BeforeSHA256": null,
+      "AfterSHA256": "a9280c51425ab7a16e340638dcaa79b617da853c9d1868887114438d8a210d0f",
+      "Bytes": 3984
+    },
+    {
+      "Path": "tools/build_v12_zebra_sfx.py",
+      "BeforeSHA256": null,
+      "AfterSHA256": "f521c5a6219247e05af1821ccc937f15864bba5033e5f5f197b3c58c379ffbad",
+      "Bytes": 3661
+    },
+    {
+      "Path": "tools/export_v12_zebra_art_poses.luau",
+      "BeforeSHA256": null,
+      "AfterSHA256": "1eebaca1b977c97b6c3e0ea298a31b091f93369446a6fb38cb84723bd3fa2337",
+      "Bytes": 1101
+    },
+    {
+      "Path": "tools/finalize_v12_zebra_card.py",
+      "BeforeSHA256": null,
+      "AfterSHA256": "ca019d00f2c0c7c0318ac8b4f1528185d3699703c6f84b7237844ab2263a7ae5",
+      "Bytes": 2713
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_collection_fixture.py",
+      "BeforeSHA256": "e4aeb918c8e31cc0cd23911f19058ca3721a4d5ec88048e603bc6882a176bdcb",
+      "AfterSHA256": "610a860e346f0a618e766463c1dd4798523e26621da9f60e11e92b1affefb0ef",
+      "Bytes": 6709
+    },
+    {
+      "Path": "tools/render_v12_zebra_card.py",
+      "BeforeSHA256": null,
+      "AfterSHA256": "90d4964db5200da75fb0e6ae6edc2f621f3a54d2c581bc1cc5c0725855eef0ca",
+      "Bytes": 3171
+    },
+    {
+      "Path": "tools/verify_v12_zebra_art_motion.py",
+      "BeforeSHA256": null,
+      "AfterSHA256": "75c5bff7ae50b87531f8bfa1fe471fd0896bcdb1edf7e69c8e767ad0e1c85c97",
+      "Bytes": 3246
+    },
+    {
+      "Path": "tools/verify_v12_zebra_prior_reader.luau",
+      "BeforeSHA256": null,
+      "AfterSHA256": "ff1ed87101308c5c367e4b5fb27acd1915997986d0272fb3554d880dddcbd4e4",
+      "Bytes": 4509
+    }
+  ]
+}

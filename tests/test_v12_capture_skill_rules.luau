@@ -1,6 +1,6 @@
 local Skill=require('../src/subcapture/CaptureSkillRules')
 local Catalog=require('../src/subcapture/CreatureCatalog')
-local Species={'PEBBLEFIN','DARTFIN','BRISTLEBACK','NEEDLEFIN','ANCHORJAW','GLOWGILL'}
+local Species={'PEBBLEFIN','DARTFIN','BRISTLEBACK','NEEDLEFIN','ANCHORJAW','GLOWGILL','ZEBRAANGELFISH'}
 local n=0
 local function check(ok,msg) n+=1;if not ok then error(msg or 'failed',2) end end
 local function play(id,seed,delay,mode)
@@ -53,7 +53,7 @@ end
 local durations={Common=10,Uncommon=12.5,Rare=15}
 local widths={Common=.36,Uncommon=.34,Rare=.30}
 local need={Common=.56,Uncommon=.60,Rare=.62}
-for _,id in ipairs(Catalog.Order)do
+for _,id in ipairs(Species)do
  local rarity=Catalog.Get(id).Rarity;local profile=assert(Skill.Profile(id))
  check(profile.Duration==durations[rarity]and profile.Width==widths[rarity]and profile.Need>=need[rarity],'actual rarity profile '..id)
  local c=assert(Skill.Begin(id,'new/'..id,39,1000));check(c.EndsAt-c.StartedAt==durations[rarity]);local start=Skill.Snapshot(c,1000)

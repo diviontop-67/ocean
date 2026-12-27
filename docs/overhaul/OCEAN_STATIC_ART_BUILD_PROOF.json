@@ -1,0 +1,18 @@
+{
+  "SchemaVersion": 1,
+  "SourceLedgerSHA256": "9ab352076ac0894cfac89a402a230704137f611fd96b3e96475620408e3a3ed7",
+  "DecorativeFaunaLedgerSHA256": "40be9026a0811752162b018e0dc809524705bfb51c95ee55b25ca38e65e30519",
+  "ManifestDigest": "9d2a5d33e47c0ea7229a7137c0c2f8baa5f67cd67577a6781a217a849feeb974",
+  "GeneratedPath": "src/overhaul_world/OceanStaticArtManifest.luau",
+  "GeneratedSHA256": "df7867beaf24958fd64ad57cb90f79d6332203d3b644cf21688981d185c0c0cd",
+  "GeneratedBytes": 143383,
+  "Families": 41,
+  "Variants": 81,
+  "Nodes": 344,
+  "PrimitiveRows": 464,
+  "RawSourceEdits": false,
+  "NativeVerified": false,
+  "RegisteredActive": false,
+  "PendingArchivePathsAtGeneration": [],
+  "ExactArtArchiveCheckpoint": "20a206d2d3874ab6f8edc32f86e109987dbb53d5"
+}

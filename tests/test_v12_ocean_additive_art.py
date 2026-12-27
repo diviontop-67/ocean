@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 CHECKS=(
  ('ocean_checkpoint_02','208cdbffee92da1479bc4a4476aa365c0a4571eb72c6c9d15b396a7edfb6cfaf',150,15,38,12552),
  ('ocean_checkpoint_03','7b98d335a47338a5818ccc1c764affe71c5e62863e5cd9af52bddb8bb287db87',103,12,23,8316),
+ ('ocean_checkpoint_04','db7d4ccd6999572902a40236f014dc2c4028680ae375e40294a2f45f969c9a0a',158,11,28,5794),
 )
 for name,pin,count,families,glbs,max_mesh in CHECKS:
  art=ROOT/'art'/name

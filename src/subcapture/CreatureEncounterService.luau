@@ -48,7 +48,8 @@ function Encounter:ConfigureWorld(world)
 	-- Retain those positions and immutable slot IDs, not a second geometry
 	-- solver which could relocate a member through an inner ring or dry land.
 	local groups={}
-	for _,site in ipairs(world.SpawnSites)do
+ local sites=if world.GetEncounterSpawnSites then world.GetEncounterSpawnSites(Catalog.ZebraEnabled==true)else world.SpawnSites
+	for _,site in ipairs(sites)do
 		if site.SchoolId then
 			local g=groups[site.SchoolId]or {Sum=V.zero,Count=0,Members={}}
 			g.Sum+=toVector(site.Position);g.Count+=1;table.insert(g.Members,site);groups[site.SchoolId]=g
@@ -64,7 +65,8 @@ function Encounter:ConfigureWorld(world)
 			if safe then compact[id]=(#id+string.byte(id,#id))*.231 end
 		end
 	end
-	for i,site in ipairs(world.SpawnSites)do
+	for i,site in ipairs(sites)do
+  if string.upper(site.SpeciesId)=="ZEBRAANGELFISH"and not world.IsSpawnSiteSafe(site,10)then continue end
 		local pos=toVector(site.Position);local phase=site.SchoolId and compact[site.SchoolId]
 		local safeRadius=math.max(1,math.min(6,site.SafeRadius or 4))
 		local radius=if phase then 3.4 else safeRadius

@@ -1,0 +1,572 @@
+{
+  "BaseCommit": "20a206d2d3874ab6f8edc32f86e109987dbb53d5",
+  "HistoricalNativeManifestSHA256": "c18e79d7587b0c002e2a774f2564e0583eca73b28c7f836394537f0f06be71f5",
+  "Scope": "Exact source-only optional authored native-art preparation and compatible extension. No runtime activation of unverified content, no production publishing.",
+  "BaseSourceTree": {
+    "Files": 162,
+    "Bytes": 5493790,
+    "SHA256": "6dbf3cc192c2a108e49a289848c973ea9ec50760c7bfd8b18d8367efea3fc65b"
+  },
+  "Files": [
+    {
+      "Path": "docs/overhaul/CREATURE_ART_RUNTIME_POSE_PROOF.json",
+      "BaseBytes": 1481,
+      "BaseSHA256": "ee9900858ebf336a699a3f98d0aa6f24a6f007c5bccf3a5b5c5ca5a2b6d5c769",
+      "Bytes": 1481,
+      "SHA256": "932f18660760f286424b51d54e74b4a8621fa99e0302e394217a26dadda6f9dc",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "docs/overhaul/OCEAN_STATIC_ART_ADMISSION.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12590,
+      "SHA256": "82ad5b48a592d55f805559543ac60b01af7eb6c8cc5a61a4329be1e526e7788d",
+      "Reason": " Exact committed 81 static art preflight metadata and server-only nonadmitting verification, no legacy changes."
+    },
+    {
+      "Path": "docs/overhaul/OCEAN_STATIC_ART_BUILD_PROOF.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 767,
+      "SHA256": "37ecfe12b359a4acecfcad4bdee1ac4c6e63a03befcdb597b59f3bbd8eb26829",
+      "Reason": " Exact committed 81 static art preflight metadata and server-only nonadmitting verification, no legacy changes."
+    },
+    {
+      "Path": "docs/overhaul/OCEAN_STATIC_ART_SOURCES.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 39196,
+      "SHA256": "9ab352076ac0894cfac89a402a230704137f611fd96b3e96475620408e3a3ed7",
+      "Reason": " Exact committed 81 static art preflight metadata and server-only nonadmitting verification, no legacy changes."
+    },
+    {
+      "Path": "docs/overhaul/OCEAN_STATIC_DECORATIVE_FAUNA_SOURCES.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3665,
+      "SHA256": "40be9026a0811752162b018e0dc809524705bfb51c95ee55b25ca38e65e30519",
+      "Reason": " Exact committed 81 static art preflight metadata and server-only nonadmitting verification, no legacy changes."
+    },
+    {
+      "Path": "docs/overhaul/STYLIZED_FLEET_NATIVE_VISUAL_HANDOFF.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6086,
+      "SHA256": "54e2a3a6e65cd2e6597782bbfd029210f9fbe9b603dcbc6de6957af5c70db1e1",
+      "Reason": " Optional exact native-receipt-bound visual selection for three authored near submarine rigs; legacy fallback and GUPPY conserved."
+    },
+    {
+      "Path": "docs/overhaul/STYLIZED_MODULE_NATIVE_HANDOFF.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8065,
+      "SHA256": "78ae6317d8534d2ca27588a2045dd204d82235225b9f991f0f1eb8a44b921aee",
+      "Reason": "Exact independently reviewed optional virtual cosmetic equipment visual and native receipt gate, legacy behavior retained."
+    },
+    {
+      "Path": "docs/overhaul/ZEBRA_ANGELFISH_STAGED_EXTENSION.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6835,
+      "SHA256": "abb435e11ccf4ac24b841d22e748a0b934c000ee22d5faf1cb0286c9ca9b93ab",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "docs/overhaul/ZEBRA_ART_RUNTIME_POSE_PROOF.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 1307,
+      "SHA256": "6ddfbcec620a5a63dfda387577c71660859b608d14df9091c2026dc1263e912f",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "docs/overhaul/native_source_transfer/EquipmentCosmetic_Transfer_Manifest.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3882,
+      "SHA256": "6c8b0602a1236d275b2b038a4b1f4c6f200cf4e2bf1c2868d4822dfc7f3956c6",
+      "Reason": "Independent frozen source transfer manifest."
+    },
+    {
+      "Path": "docs/overhaul/native_source_transfer/StaticArt_Transfer_Manifest.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3274,
+      "SHA256": "bf1d1ec74b008b737b71c61e6cedd06611820c59027a7958a4d93a5fcd5f633f",
+      "Reason": "Exact independently frozen verified source transfer."
+    },
+    {
+      "Path": "docs/overhaul/native_source_transfer/StylizedFleet_Transfer_Manifest.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2711,
+      "SHA256": "f33df73d46c9f7d0276cf6027996345a37083231c8f0ad6265d7e5a0584c0661",
+      "Reason": "Exact independently frozen verified source transfer."
+    },
+    {
+      "Path": "docs/overhaul/native_source_transfer/ZebraExtension_Transfer_Manifest.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 10597,
+      "SHA256": "b15b12ebb35af178d1430d409eeea2e876e5d932d392cddd515a47ab1e413cf0",
+      "Reason": "Exact frozen extension-only transfer manifest, no prior art modification."
+    },
+    {
+      "Path": "src/aquarium/AquariumCatalog.luau",
+      "BaseBytes": 18804,
+      "BaseSHA256": "1f97b4891ef9d46265ba1479107454d6e2c00c1467652935dd432ee6e74e2a15",
+      "Bytes": 19114,
+      "SHA256": "70e3909e8df409355907ff613b944bdabbad7c0ceb60b84e76be3b07898092f7",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/aquarium/AquariumProfile.luau",
+      "BaseBytes": 25064,
+      "BaseSHA256": "757a07c6c2408d7b56d3472c53fb756cccd86906eb71a06945e0d2ca52b5cbdd",
+      "Bytes": 25099,
+      "SHA256": "476edf1ecc52a4e082d791579ab4ab49f0a8cff2e3981bda99f999ac904af026",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/aquarium/AquariumRules.luau",
+      "BaseBytes": 53110,
+      "BaseSHA256": "937f2ed0de3238326cafd377eb3a42ec091e1418cf703731f0707c71112868d1",
+      "Bytes": 53218,
+      "SHA256": "69fd160578132250f69fd17d055dafdc28110f21ce4e014b0098840027ba400d",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/aquarium/RetentionQuestRules.luau",
+      "BaseBytes": 6703,
+      "BaseSHA256": "d8a4b2d974ee4a1e513738f9f295a09273eaa7752c707d03f67c1a0069a39e50",
+      "Bytes": 6910,
+      "SHA256": "f22a3ba3eb0c464498740ed5e5b652b24e596793d981edcec4d40b6cd72ee1a6",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "BaseBytes": 64671,
+      "BaseSHA256": "a04cbd65bab9f7d0003122872ea7a17c6718e9f5cf3add65f3f1f639e6a0350c",
+      "Bytes": 66004,
+      "SHA256": "a496afe509099ab65d518de61213334e96564e12b94a3c0240fbbaa988d49661",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/overhaul_world/AquariumExhibitPresentation.luau",
+      "BaseBytes": 11411,
+      "BaseSHA256": "ee93b2fff9f07b5139ed91307d7adfd7243d89b35e86030791eb8e0c01439c57",
+      "Bytes": 11450,
+      "SHA256": "c2abc62658b6725cbdbaa448044529d8d8e7d9d2c45b1f6ecb0fb17504d640c2",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/overhaul_world/OceanStaticArtAdmission.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12933,
+      "SHA256": "faaf83391a6a15874f2e7bba595d2f589c687dc4d11abe1232007136ca05b066",
+      "Reason": " Exact committed 81 static art preflight metadata and server-only nonadmitting verification, no legacy changes."
+    },
+    {
+      "Path": "src/overhaul_world/OceanStaticArtManifest.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 143383,
+      "SHA256": "df7867beaf24958fd64ad57cb90f79d6332203d3b644cf21688981d185c0c0cd",
+      "Reason": " Exact committed 81 static art preflight metadata and server-only nonadmitting verification, no legacy changes."
+    },
+    {
+      "Path": "src/overhaul_world/WorldAudio.luau",
+      "BaseBytes": 30236,
+      "BaseSHA256": "01045b78a5e30b4b3539a664476391564e09612c7b203cb98fb364c3413e68e6",
+      "Bytes": 30456,
+      "SHA256": "d078de05c9fd848f68f806592805f43e3fce357f221d71462a63a53b3583e78c",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldConfig.luau",
+      "BaseBytes": 46547,
+      "BaseSHA256": "d191faa97beaff179b275a20520ad3d6d1a1e4e863d044fc9af94f1dd57f517d",
+      "Bytes": 47158,
+      "SHA256": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/subcapture/CaptureSkillRules.luau",
+      "BaseBytes": 4787,
+      "BaseSHA256": "9da0c47de1a9a83f52deb930c9eb4b5a1a436e027d7f18c3c3352f593c36f9e8",
+      "Bytes": 4891,
+      "SHA256": "7d1a9eb5821daa9398356ec263578d981b8f01e494f5b1e9c9bdb0e4e8a3efde",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/subcapture/CreatureCatalog.luau",
+      "BaseBytes": 3791,
+      "BaseSHA256": "384c5ff6bf60be0e3463355c93a77a842574c2ce3047a92479a9e3c0e01e830a",
+      "Bytes": 4917,
+      "SHA256": "d12e98f0f32f3acc8bf5e0861f47306095b207895005badb5e9704034e72d41e",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/subcapture/CreatureEncounterService.luau",
+      "BaseBytes": 30193,
+      "BaseSHA256": "68e38f4127af5a634e7a684b44fd5319212a4c67d07caf955b9254f38feca704",
+      "Bytes": 30406,
+      "SHA256": "8a7faf830a584f85bad2a43f08c246bb0b5f1ec51f06ea5975b9d014eeb8619d",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/subcapture/CreatureMotion.luau",
+      "BaseBytes": 11912,
+      "BaseSHA256": "2301050261e36b38b88d2e0bb62b453dc44f43a4c892b65539341987b0a656f9",
+      "Bytes": 11961,
+      "SHA256": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/subcapture/CreatureReactionVfxRules.luau",
+      "BaseBytes": 18212,
+      "BaseSHA256": "49ee98b4dd569cfc31906e1b81acc2363266ff0c5831366a930ba263b4e546d2",
+      "Bytes": 18267,
+      "SHA256": "3b332840a07067ec81b539318c624c26d224a4d7ea0785917dfd9452956f09be",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureClient.luau",
+      "BaseBytes": 62160,
+      "BaseSHA256": "bfb3e9ac5d7acc0a3226cce45c7da2e22d8bd879f2cf484c7c0692211d2676f6",
+      "Bytes": 62541,
+      "SHA256": "7e2cf413b7142f985d88599f24f1939555cbfc8ea6f3c470a42ed5b7f3459cad",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 60869,
+      "BaseSHA256": "049651937b64b4b1e83a8acb76cefe8744692fd873484015a7af47766f05504e",
+      "Bytes": 60868,
+      "SHA256": "3392f4ac0e524eef8efda1a21ef01dace68ddf3d5770a77cba4ce6c5f546f815",
+      "Reason": "Exact independently reviewed optional virtual cosmetic equipment visual and native receipt gate, legacy behavior retained."
+    },
+    {
+      "Path": "src/submarine/SubmarineCosmeticGear.luau",
+      "BaseBytes": 7591,
+      "BaseSHA256": "24205b69a94085c5a9729cdc5bc715e01cc343c1998701658c94e2ff08f2c49c",
+      "Bytes": 8319,
+      "SHA256": "305dbdbec68270f32602c7ff52d8707afe12054beb643e5cc059cd732e29d6b6",
+      "Reason": "Exact independently reviewed optional virtual cosmetic equipment visual and native receipt gate, legacy behavior retained."
+    },
+    {
+      "Path": "src/submarine/SubmarineModuleRig.luau",
+      "BaseBytes": 10692,
+      "BaseSHA256": "fff5e3c381a16a310e607519724440d7e1b03d243b8247ed98929ad3bad480f1",
+      "Bytes": 22970,
+      "SHA256": "0d7a95a11297d8a60fdf2c188385ce0109dff63598be544eb7f6ab3edd8921a5",
+      "Reason": "Exact independently reviewed optional virtual cosmetic equipment visual and native receipt gate, legacy behavior retained."
+    },
+    {
+      "Path": "src/submarine/SubmarineRigClient.luau",
+      "BaseBytes": 18429,
+      "BaseSHA256": "bd1e7faf27b077dfb8c33fb99c56b763eceb44ecdba25fbb0d83aa87a089d11f",
+      "Bytes": 21195,
+      "SHA256": "f06200b1ead37c65af3e53d2129181712c2ab15ba72509845f02abebe2db5c18",
+      "Reason": " Optional exact native-receipt-bound visual selection for three authored near submarine rigs; legacy fallback and GUPPY conserved."
+    },
+    {
+      "Path": "src/submarine/SubmarineStylizedModuleManifest.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 46706,
+      "SHA256": "9522ef0cb4864acd0a1873a3d4772b9a024e1a8f2e4ab6c5891163cf2239a12e",
+      "Reason": "Exact independently reviewed optional virtual cosmetic equipment visual and native receipt gate, legacy behavior retained."
+    },
+    {
+      "Path": "src/submarine/SubmarineStylizedRigManifest.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 166129,
+      "SHA256": "0450a796e57009333421856078f02d1dfd56da0449ea45f393d437b020d1fa02",
+      "Reason": " Optional exact native-receipt-bound visual selection for three authored near submarine rigs; legacy fallback and GUPPY conserved."
+    },
+    {
+      "Path": "src/submarine/SubmarineVisualRig.luau",
+      "BaseBytes": 20668,
+      "BaseSHA256": "1481c66795868e10966f671dfbf14cde71b7390215129217c18489971773d131",
+      "Bytes": 25643,
+      "SHA256": "db57c8a8f6ff391c80a6f4e610544e86e4378b3666d230d72ed62e17023f8764",
+      "Reason": " Optional exact native-receipt-bound visual selection for three authored near submarine rigs; legacy fallback and GUPPY conserved."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 26321,
+      "BaseSHA256": "e345feaddbfa25c567fc20367ba0c413f7afc1cb49d5a073c531139d85122709",
+      "Bytes": 28585,
+      "SHA256": "982cbd89f43a250c3fe6d893145fa01b1f734604c2ad6aa47a413f5102cebae7",
+      "Reason": "Strict exact successor provenance and immutable checkpoint04/add-only asset verification."
+    },
+    {
+      "Path": "tests/test_v12_capture_skill_rules.luau",
+      "BaseBytes": 5147,
+      "BaseSHA256": "c0fa506033bf111c96790d6e15092c88521eb7dd17c8fa2509ac1650da8c0127",
+      "Bytes": 5158,
+      "SHA256": "6353e03ffe0188a2a6eace1d94c87a246c75ed4b8d036a9eea3b9bd53003ba45",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": 142692,
+      "BaseSHA256": "da8ce593823135d88b6489919f0e4c008cae9e3d125906a5ccfc979de21951ad",
+      "Bytes": 142769,
+      "SHA256": "ee790a9b468c7d80b4d2b78bfdf8d3311259e5211cfa5f944cadcfaa9b3ebfc5",
+      "Reason": "Exact independently reviewed optional virtual cosmetic equipment visual and native receipt gate, legacy behavior retained."
+    },
+    {
+      "Path": "tests/test_v12_collection_ui.luau",
+      "BaseBytes": 39092,
+      "BaseSHA256": "2f45bc500fd11df63202a9bce869f83e3cc78b4d3f6f40dbb00befb58670eb69",
+      "Bytes": 42408,
+      "SHA256": "cc6d3e3d3652341aaa78cd7ce35b26e858507c81769704b1197a85804bd0d047",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tests/test_v12_collection_view_rules.luau",
+      "BaseBytes": 13795,
+      "BaseSHA256": "a1dfeef16e7d97a4810d56adfe8df32927aad5ceb423c1969d71057955ec9945",
+      "Bytes": 13959,
+      "SHA256": "3e60b005743f2571aff692098a40b108d2950b986db8df3ff991ab461cfdee29",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tests/test_v12_creature_art_rigs.luau",
+      "BaseBytes": 16288,
+      "BaseSHA256": "20ffffba14ceded9450f438e819bc36e8cc98db032303c613029011253ff3c34",
+      "Bytes": 16372,
+      "SHA256": "bad2356c0a1507c955b7c089170b3069cc7ed7beb587bd760f053c9696d07d2a",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tests/test_v12_ocean_additive_art.py",
+      "BaseBytes": 2064,
+      "BaseSHA256": "f4ccffd795d97707187647911425a92386b61df5c821b9c414641b516f78aa10",
+      "Bytes": 2172,
+      "SHA256": "038387d73668906b721043b4deefcb30642576b844223f401dbb5c0ea8442871",
+      "Reason": "Strict exact successor provenance and immutable checkpoint04/add-only asset verification."
+    },
+    {
+      "Path": "tests/test_v12_ocean_static_art_admission.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 11509,
+      "SHA256": "80089d88a94cc20b91ece13caa73ac32a40a0981e404c1fe0f743c71575777ac",
+      "Reason": " Exact committed 81 static art preflight metadata and server-only nonadmitting verification, no legacy changes."
+    },
+    {
+      "Path": "tests/test_v12_ocean_static_art_source.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4057,
+      "SHA256": "03be95148735f8a34b82cc469cd29a43ef21ccfddd45da791f08592def7d7320",
+      "Reason": " Exact committed 81 static art preflight metadata and server-only nonadmitting verification, no legacy changes. Verify exact predecessor geometry via pinned Zebra insertion, not weakened."
+    },
+    {
+      "Path": "tests/test_v12_stylized_fleet_native_visual.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 14020,
+      "SHA256": "b99358a3a09f22ad489826dfa6fdad92bf8570fdc20f78b9a5921061c87023b5",
+      "Reason": " Optional exact native-receipt-bound visual selection for three authored near submarine rigs; legacy fallback and GUPPY conserved."
+    },
+    {
+      "Path": "tests/test_v12_stylized_module_art.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 14363,
+      "SHA256": "5823f691a817f28fa3aa11da4df60ed05339e8d28e05706bb2e32420b4ab8914",
+      "Reason": "Exact independently reviewed optional virtual cosmetic equipment visual and native receipt gate, legacy behavior retained."
+    },
+    {
+      "Path": "tests/test_v12_terrain_source_data.py",
+      "BaseBytes": 4560,
+      "BaseSHA256": "3fd907fe7ca5cd5f92a34ea8ee8f27cf5b46d7c0f222cde3e0e06960dafd0ceb",
+      "Bytes": 5141,
+      "SHA256": "5a97b1d980c11498f73ad4dafcd4b7d3380e863345c8b89395446e71c5a44aeb",
+      "Reason": "Exact current WorldConfig and previous geometry recovered after 611-byte reviewed Zebra-only insertion, with adversarial geometry/Zebra mutation rejection; all original terrain data proofs preserved."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 85391,
+      "BaseSHA256": "01d987f2028993bfe0110223665f818dc5b667da3c441d94181e7591923816c4",
+      "Bytes": 94174,
+      "SHA256": "1016a6d68d493e0352689ee74b02460ea11894b6b5b94279ee404a3ac613953c",
+      "Reason": "Strict exact successor provenance and immutable checkpoint04/add-only asset verification."
+    },
+    {
+      "Path": "tests/test_v12_zebra_audio.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4066,
+      "SHA256": "ea21127f21e0364530cbacf3a08b6fcf1c863e685259d1e473a81cbee220dc0c",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tests/test_v12_zebra_extension.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 17509,
+      "SHA256": "cbb579ed75534c561c7f7fb5644897dd177799f1277d404a02330c556dd9b083",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tests/test_v12_zebra_extension_assets.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3984,
+      "SHA256": "a9280c51425ab7a16e340638dcaa79b617da853c9d1868887114438d8a210d0f",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tools/build_v12_zebra_sfx.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3661,
+      "SHA256": "f521c5a6219247e05af1821ccc937f15864bba5033e5f5f197b3c58c379ffbad",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tools/check_v12_deployment.py",
+      "BaseBytes": 11026,
+      "BaseSHA256": "d9621cbc0825a35ba6bbac7e304bd41b91bed30bc5a375c8a68c0f281e23e059",
+      "Bytes": 11079,
+      "SHA256": "0bd90e7b7a09914634fc1abdfd47568b63fa200b0ece8c05dc2f66fac8133273",
+      "Reason": " Exact committed 81 static art preflight metadata and server-only nonadmitting verification, no legacy changes."
+    },
+    {
+      "Path": "tools/export_v12_zebra_art_poses.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 1101,
+      "SHA256": "1eebaca1b977c97b6c3e0ea298a31b091f93369446a6fb38cb84723bd3fa2337",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tools/finalize_v12_zebra_card.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2713,
+      "SHA256": "ca019d00f2c0c7c0318ac8b4f1528185d3699703c6f84b7237844ab2263a7ae5",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tools/generate_ocean_static_art_manifest.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8966,
+      "SHA256": "0adcf5d1acc941ff0c3ad6eac8cfcc8e2a5a1f726b2b5be12a643df9b8c04295",
+      "Reason": " Exact committed 81 static art preflight metadata and server-only nonadmitting verification, no legacy changes. Exact approved Zebra-only insertion projection preserves older canonical geometry hash, all static output bytes remain identical."
+    },
+    {
+      "Path": "tools/generate_stylized_fleet_visual_manifest.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 7387,
+      "SHA256": "b6097b7d3be48c8286a2ca211d3cb460543240cfd73462531dc2795c2a195ec6",
+      "Reason": " Optional exact native-receipt-bound visual selection for three authored near submarine rigs; legacy fallback and GUPPY conserved."
+    },
+    {
+      "Path": "tools/generate_stylized_module_art_manifest.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3983,
+      "SHA256": "058cce258b18d60a75291e67369a57e89668973f7bb50b3caf82be35607074f7",
+      "Reason": "Exact independently reviewed optional virtual cosmetic equipment visual and native receipt gate, legacy behavior retained."
+    },
+    {
+      "Path": "tools/native_studio/NativeStylizedEquipmentImportVerifier.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2923,
+      "SHA256": "3c7cda857bf7328fbabcac231b2a6620ca3506a0f98768977c5d4775bda8fa93",
+      "Reason": "Exact independently reviewed optional virtual cosmetic equipment visual and native receipt gate, legacy behavior retained."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_collection_fixture.py",
+      "BaseBytes": 5764,
+      "BaseSHA256": "e4aeb918c8e31cc0cd23911f19058ca3721a4d5ec88048e603bc6882a176bdcb",
+      "Bytes": 6709,
+      "SHA256": "610a860e346f0a618e766463c1dd4798523e26621da9f60e11e92b1affefb0ef",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tools/render_v12_zebra_card.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3171,
+      "SHA256": "90d4964db5200da75fb0e6ae6edc2f621f3a54d2c581bc1cc5c0725855eef0ca",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 30092,
+      "BaseSHA256": "afd81d5f701ee00da6b6e9e9f420b22f397d411053decd46e4a2e2f19d4e9d30",
+      "Bytes": 30906,
+      "SHA256": "1352c3d2f7c972239b377b37f8639526a85f2930bfee78e7a05b5ca7546b3c2f",
+      "Reason": "Union exact gated authored art module destinations, no overwrite of prior mappings. Optional exact native-receipt-bound visual selection for three authored near submarine rigs; legacy fallback and GUPPY conserved. Exact committed 81 static art preflight metadata and server-only nonadmitting verification, no legacy changes."
+    },
+    {
+      "Path": "tools/verify_v12_zebra_art_motion.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3246,
+      "SHA256": "75c5bff7ae50b87531f8bfa1fe471fd0896bcdb1edf7e69c8e767ad0e1c85c97",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tools/verify_v12_zebra_prior_reader.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4509,
+      "SHA256": "ff1ed87101308c5c367e4b5fb27acd1915997986d0272fb3554d880dddcbd4e4",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "tools/world_geometry_provenance.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 1268,
+      "SHA256": "c47033b5fa037bbcdf9928bce702b0e8bd345cf31a74ac0c14334fa637546af5",
+      "Reason": "Exact full current WorldConfig and 611-byte default-off Zebra insertion proof; previous geometry source recovered byte-for-byte."
+    }
+  ],
+  "AddedAssets": [
+    {
+      "Path": "assets/collection_previews_extensions/zebra/ZEBRAANGELFISH.png",
+      "Bytes": 49445,
+      "SHA256": "97e1b7a82a3e12cd8e12407d0726a834fd234e2c0a7a6f019458f8c837078067",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "assets/collection_previews_extensions/zebra/artwork_manifest.json",
+      "Bytes": 1711,
+      "SHA256": "117081f13d41198ecd54ff56a4b6167816547c39e0ea90a970e28f5a026232b1",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio_extensions/zebra/Fish_ZebraFlee.wav",
+      "Bytes": 58604,
+      "SHA256": "f281bd7199533c047d7e4a9fb1978644dca16aa974f6d6d6ea1a77ac1ff70f9c",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio_extensions/zebra/Fish_ZebraTell.wav",
+      "Bytes": 74924,
+      "SHA256": "a59e2122c7d7a35c3da247163a81dd1e7d1da3b00dd0dee259f617d45ff57c9a",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    },
+    {
+      "Path": "assets/models/overhaul_world/audio_extensions/zebra/audio_manifest.json",
+      "Bytes": 1579,
+      "SHA256": "111e194e50461db5d889593750e8ee088e8f1d69202ed51f9d03d5e761806352",
+      "Reason": "Exact reviewed default-off additive Zebra Angelfish extension; preserved legacy readers, gates and assets; no live activation."
+    }
+  ]
+}

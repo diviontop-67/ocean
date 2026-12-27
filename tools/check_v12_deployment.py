@@ -21,7 +21,7 @@ SERVER_AUTHORITY = {
     "submarine": {"SubmarineSessionService", "SubmarineWorldAdapter", "SubmarineCosmeticGear"},
     # Stage-1 terrain data and exact admission checks are server-only; never
     # ship the dormant ~1.7 MB authored geometry package to mobile clients.
-    "overhaul_world": {"VisitorAvatarFactory", "TerrainAdmission", "TerrainConvexRules",
+    "overhaul_world": {"VisitorAvatarFactory", "OceanStaticArtAdmission", "OceanStaticArtManifest", "TerrainAdmission", "TerrainConvexRules",
                        "TerrainPlacementValidator", "TerrainGeometryIndex", "TerrainChunkManifest",
                        "TerrainDataLoader"} |
         {f"TerrainConvexPage{i:02d}" for i in range(1, 15)} |
