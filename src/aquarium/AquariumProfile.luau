@@ -35,7 +35,7 @@ end
 function P.New(uid: number,now: number,migration: any?): any
 	local tanks={}; for _,id in ipairs(C.Rooms.StarterHall.Tanks) do tanks[id]=P.Copy(C.Tanks[id]) end
 	local p:any = {
-		SchemaVersion=C.SchemaVersion, OwnerUserId=uid, Revision=0, NextSequence=1, NextSpecimen=1,
+		SchemaVersion=C.SchemaVersion, OwnerUserId=uid, Revision=0, NextSequence=1, NextSpecimen=1, SpecimenHighWater=0,
 		Migration=migration or {Version=1,Status='Unverified'},
 		Coins=C.StartCoins, ResearchStars=0,Tier=1, ActiveFrame='GUPPY-01',
 		OwnedFrames={['GUPPY-01']={Rank=1,Level=1,XP=0,LifetimeXP=0,Modules={},OwnedModules={}}},
@@ -87,9 +87,97 @@ function P.FinalizeExpedition(p:any,id:string,outcome:string,now:number):boolean
  while #keys>256 do local first=table.remove(keys,1);if first.Key~=world then p.FinalizedExpeditions[first.Key]=nil else local other=table.remove(keys,1);if other then p.FinalizedExpeditions[other.Key]=nil end end end
  return true
 end
+-- A receipt is durable idempotency evidence. Fail closed on corrupt saved
+-- shapes instead of dropping them and allowing an old command to pay twice.
+local specimenIdArrays={'UnloadedIds','EscrowedIds','RecoveredIds','LostIds'}
+local function safeReceiptValue(value:any,depth:number,budget:any):boolean
+ budget.Left-=1;if budget.Left<0 or depth>12 then return false end
+ local kind=type(value)
+ if kind=='string'then return #value<=2048 and utf8.len(value)~=nil end
+ if kind=='boolean'then return true end
+ if kind=='number'then return value==value and math.abs(value)<math.huge end
+ if kind~='table'then return false end
+ for key,v in pairs(value)do
+  if not ((type(key)=='string'and #key<=128 and utf8.len(key)~=nil)or P.Int(key,1,4096))then return false end
+  if not safeReceiptValue(v,depth+1,budget)then return false end
+ end
+ return true
+end
+function P.ValidReceipt(row:any,maxRevision:number):boolean
+ if type(row)~='table'or type(row.Fingerprint)~='string'or #row.Fingerprint<1 or #row.Fingerprint>1200
+  or utf8.len(row.Fingerprint)==nil or not P.Int(row.Revision,0,maxRevision)or type(row.Result)~='table'then return false end
+ local result=row.Result
+ -- Older compatible receipts did not include this redundant result field.
+ -- Where it exists, it must agree with the durable outer revision.
+ if result.Revision~=nil and result.Revision~=row.Revision then return false end
+ if result.Sequence~=nil and not P.Int(result.Sequence,1,1e12)then return false end
+ for _,field in ipairs({'SpecimenId','ReceiptId','RequestId'})do if result[field]~=nil and not P.Id(result[field])then return false end end
+ for _,field in ipairs(specimenIdArrays)do
+  local ids=result[field]
+  if ids~=nil then
+   if type(ids)~='table'or #ids>C.SpecimenCap then return false end
+   local seen={};local count=0
+   for i,id in pairs(ids)do if not P.Int(i,1,#ids)or not P.Id(id)or seen[id]then return false end;seen[id]=true;count+=1 end
+   if count~=#ids then return false end
+  end
+ end
+ return safeReceiptValue(result,0,{Left=4096})
+end
+function P.ValidateHistory(p:any):boolean
+ if type(p.Receipts)~='table'or type(p.ReceiptOrder)~='table'or #p.ReceiptOrder>P.MaxReceipts then return false end
+ local order=p.ReceiptOrder;local seen={};local count=0;local previous=-1
+ -- pairs catches sparse and non-array keys that ipairs/# alone can miss.
+ for i in pairs(order)do if not P.Int(i,1,#order)then return false end;count+=1 end
+ if count~=#order then return false end
+ for _,key in ipairs(order)do
+  if not P.Id(key)or seen[key]then return false end
+  local receipt=p.Receipts[key]
+  if not P.ValidReceipt(receipt,p.Revision)or receipt.Revision<previous then return false end
+  local ownerSeq=string.match(key,'^owner:(%d+)$');local result=receipt.Result
+  -- Key/result identity, when present in the newer receipt format, must
+  -- agree. Legacy rows may lack redundant result fields and remain valid.
+  if ownerSeq then
+   if result.Sequence~=nil and result.Sequence~=tonumber(ownerSeq)then return false end
+   if result.RequestId~=nil then local prefix=result.RequestId..'|';if string.sub(receipt.Fingerprint,1,#prefix)~=prefix then return false end end
+  end
+  local serverId=string.match(key,'^server:(.+)$')
+  if serverId and result.ReceiptId~=nil and result.ReceiptId~=serverId then return false end
+  seen[key]=true;previous=receipt.Revision
+ end
+ local rows=0;for key in pairs(p.Receipts)do if not seen[key]then return false end;rows+=1 end
+ return rows==#order
+end
+local function specimenSerial(id:any,uid:number):number
+ if type(id)~='string'then return 0 end
+ local prefix='Specimen_'..tostring(uid)..'_'
+ if string.sub(id,1,#prefix)~=prefix then return 0 end
+ local suffix=string.sub(id,#prefix+1)
+ if not string.match(suffix,'^%d+$')then return 0 end
+ local value=tonumber(suffix)
+ return if P.Int(value,1,1e12)then value :: number else 0
+end
+-- Current live IDs plus the retained explicit capture/sale/unload/escrow
+-- receipts establish the highest *known* generated serial. Never fill a
+-- hole or rewind after a sale whose historical receipt is still present.
+function P.HighestKnownSpecimenSerial(p:any):number
+ local maximum=0;local uid=p.OwnerUserId
+ for id in pairs(p.Specimens)do maximum=math.max(maximum,specimenSerial(id,uid))end
+ for _,row in pairs(p.Receipts)do
+  if type(row)=='table'and type(row.Result)=='table'then
+   local result=row.Result;maximum=math.max(maximum,specimenSerial(result.SpecimenId,uid))
+   for _,field in ipairs(specimenIdArrays)do local ids=result[field];if type(ids)=='table'then for _,id in ipairs(ids)do maximum=math.max(maximum,specimenSerial(id,uid))end end end
+  end
+ end
+ return maximum
+end
+function P.HighestSpecimenSerial(p:any):number
+ local known=P.HighestKnownSpecimenSerial(p)
+ return math.max(known,if P.Int(p.SpecimenHighWater,0,1e12)then p.SpecimenHighWater else 0)
+end
 function P.Validate(p:any,uid:number): (boolean,string?)
 	if type(p)~='table' or p.SchemaVersion~=C.SchemaVersion or p.OwnerUserId~=uid then return false,'SchemaOrOwnerMismatch' end
 	if not P.Int(p.Coins,0,1e12) or not P.Int(p.ResearchStars,0,10000) or not P.Int(p.Tier,1,4) or not P.Int(p.Revision,0,1e12) or not P.Int(p.NextSequence,1,1e12) or not P.Int(p.NextSpecimen,1,1e12) then return false,'InvalidEconomy' end
+	if not P.Int(p.SpecimenHighWater,0,1e12)then return false,'InvalidSpecimenHighWater'end
 	if type(p.OwnedFrames)~='table' or not p.OwnedFrames['GUPPY-01'] or not p.OwnedFrames[p.ActiveFrame] or type(p.Specimens)~='table' or type(p.FishIndex)~='table' or type(p.FirstExhibits)~='table' or type(p.Milestones)~='table' then return false,'MissingOwnedData' end
 	for id,frame in pairs(p.OwnedFrames) do
 		if not C.Frames[id] or C.Frames[id].Tier>p.Tier or type(frame)~='table' or not P.Int(frame.Rank,1,3) or not P.Int(frame.Level,1,5) or not P.Int(frame.XP,0,1e12) or not P.Int(frame.LifetimeXP,frame.XP,1e12) or type(frame.Modules)~='table' or type(frame.OwnedModules)~='table' or count(frame.Modules)>frame.Rank+1 then return false,'InvalidFrame' end
@@ -148,7 +236,9 @@ function P.Validate(p:any,uid:number): (boolean,string?)
 	if a.FeaturedSpecimenId~=nil and not assigned[a.FeaturedSpecimenId] then return false,'InvalidFeatured' end
 	for socket,d in pairs(a.Decorations) do if not C.DecorationSockets[socket] or not a.Rooms[C.DecorationSockets[socket]] or type(d)~='table' or not C.Decorations[d.DecorId] or not P.Int(d.Rotation,0,270) or d.Rotation%90~=0 then return false,'InvalidDecor' end end
 	for specimen,ends in pairs(a.TreatUntil) do if not assigned[specimen] or not P.Int(ends,0,1e12) then return false,'InvalidTreat' end end
-	if type(p.Quests)~='table' or type(p.Receipts)~='table' or type(p.ReceiptOrder)~='table' or #p.ReceiptOrder>P.MaxReceipts then return false,'InvalidHistory' end
+	if type(p.Quests)~='table' or not P.ValidateHistory(p) then return false,'InvalidHistory' end
+	if p.SpecimenHighWater<P.HighestKnownSpecimenSerial(p)then return false,'SpecimenHighWaterRegression'end
+	if p.NextSpecimen<=p.SpecimenHighWater then return false,'SpecimenCounterRegression'end
 	for _,k in ipairs({'Daily','Weekly','Monthly','Achievements'}) do
   local q=p.Quests[k];if type(q)~='table' or type(q.Counters)~='table' or type(q.Claims)~='table' then return false,'InvalidQuests'end
   if k~='Achievements' then
@@ -207,6 +297,18 @@ function P.Reconcile(raw:any,uid:number,now:number): (any,string?)
   v.ControlBindings=bindings
   if v.Analytics==nil then v.Analytics={FirstPlayDay=P.Day(now),LastVisitDay=-1,Visits=0,Day1Returned=false,HistoricalUnknown=true}end
   if type(v.OwnedFrames)=='table'then for _,f in pairs(v.OwnedFrames)do if type(f)=='table' and f.OwnedModules==nil and type(f.Modules)=='table'then f.OwnedModules=P.Copy(f.Modules)end end end
+ end
+ -- Durable independent high-water evidence survives sales and receipt
+ -- eviction. Add it to compatible older profiles using every surviving
+ -- proof and the current valid counter; never lower an already saved high
+ -- or a valid NextSpecimen. An erased pre-migration history cannot prove
+ -- forgotten IDs, so only known evidence is used, never guessed records.
+ if v.SchemaVersion==C.SchemaVersion and P.Int(v.NextSpecimen,1,1e12)
+  and type(v.Specimens)=='table'and type(v.Receipts)=='table'
+  and (v.SpecimenHighWater==nil or P.Int(v.SpecimenHighWater,0,1e12))then
+  local maximum=math.max(v.SpecimenHighWater or 0,v.NextSpecimen-1,P.HighestKnownSpecimenSerial(v))
+  if maximum>=1e12 then return nil,'SpecimenCounterExhausted'end
+  v.SpecimenHighWater=maximum;v.NextSpecimen=math.max(v.NextSpecimen,maximum+1)
  end
  local ok,reason=P.Validate(v,uid);if not ok then return nil,reason end
  return v,nil

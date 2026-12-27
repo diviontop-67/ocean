@@ -100,6 +100,7 @@ local metrics=Metrics.new({Now=now})
 local merchantAccess=MerchantAccessService.new({Now=now,Duration=90})
 local merchantPublished={}
 local people,arrivalIds,admitting,nextAdmission,releasing,budgets={},{},{},{},{},{}
+local terminalAdmissions={};local nextCosmeticRetry={}
 local function uidOf(p)
 	return if QA and p.UserId<0 then 1000000-p.UserId else p.UserId
 end
@@ -254,7 +255,7 @@ local function authorize(uid,action,payload,admission)
 		local merchant=merchantAccess:Snapshot(uid,admission.Generation,ctx)
 		ctx.ActiveMerchantId=merchant and merchant.ActiveMerchantId
 	end
-	return Context.Authorize(ctx,action,payload,aquarium:GetOwnerState(uid))
+	return Context.Authorize(ctx,action,payload,aquarium:GetInteractionProof(uid,admission.Generation,payload.SpecimenId))
 end
 aquarium=Aquarium.new({Store=store,Clock=os.time,Capacity=6,AuthorizeOwner=authorize,IsDocked=isDocked,CanCapture=canCapture,
 	GetMoneyEntitlement=function(uid,admission)return passService:GetMoneyEntitlement(uid,admission)end,
@@ -264,6 +265,8 @@ aquarium=Aquarium.new({Store=store,Clock=os.time,Capacity=6,AuthorizeOwner=autho
 		return {Status=if passConfigured then "Unavailable"else "Disabled"}
 	end,
 	VerifyGearUse=function(uid,gen,itemId,amount,proof)return capture and capture:VerifyAcceptedGearUse(uid,gen,itemId,amount,proof)or false end,
+	VerifyMilestone=function(uid,gen,id,kind,value)return research and research:VerifyAwardMilestone(uid,gen,id,kind,value)or false end,
+	RequireCaptureProof=true,
 	VerifyExpedition=verifyExpedition,
 	VerifyCrash=function(uid,gen,expeditionId,receiptId)
 		local record=crashRecords[uid]
@@ -290,18 +293,50 @@ local function updatePlot(plotId)
 	dto.Revision=dto.Revision or 0
 	local old=plotRevisions[plotId]
 	-- Dirty visual/forecast changes are handled by the builder, not client input.
-	if not old or old.Generation~=dto.Generation or old.Revision~=dto.Revision or old.VisibleVisitorTarget~=dto.VisibleVisitorTarget then
+	if not Aquarium.SamePublicPlot(old,dto)then
 		local called,ok,reason=pcall(WorldBuilder.SetPlotState,world,dto)
 		if called and ok then plotRevisions[plotId]=dto
 		else
 			world:SetAttribute("TT_V12PlotVisualError",plotId)
 			warn("[SubmarineV12] Actual saved plot visual update failed: "..tostring(if called then reason else ok))
 		end
+		return true
 	end
+	return false
 end
-local function refreshCosmetics(uid,profile)
+-- Identity-based visual dirty guard: unrelated private preferences,
+-- income and receipts do not republish the equipped rig/pod attributes.
+-- New carrier/root, changed exact gear/rank/modules/cargo, or a failed
+-- readiness check always refreshes from the confirmed owner.
+local cosmeticState={}
+local utilityIds={"DriveFin","ShieldCapacitor","SonarLens","PodRack","PressureSeal","HullReinforcement"}
+local function cosmeticKey(profile,frameId)
+	local owned=profile.OwnedFrames and profile.OwnedFrames[frameId]
+	local gear=profile.Gear;local loadout=gear and gear.Loadouts and gear.Loadouts[frameId]
+	local fields={tostring(frameId),tostring(profile.ActiveFrame),tostring(owned and owned.Rank),tostring(profile.PodCapacity),tostring(profile.LargePodCapacity)}
+	for _,id in ipairs(utilityIds)do fields[#fields+1]=tostring(owned and owned.Modules and owned.Modules[id]or 0)end
+	for slot=1,2 do
+		local id=loadout and loadout["Slot"..slot];local item=id and gear.Inventory and gear.Inventory[id]
+		fields[#fields+1]=tostring(id);fields[#fields+1]=tostring(item and item.WeaponId);fields[#fields+1]=tostring(item and item.Level)
+	end
+	local cargo={}
+	for _,fish in pairs(profile.Specimens or {})do
+		if fish.Location=="Pod"then cargo[#cargo+1]=table.concat({tostring(fish.Id),tostring(fish.SpeciesId),tostring(fish.SizeClass),tostring(fish.Count),tostring(fish.CapturedAt)},":")end
+	end
+	table.sort(cargo);for _,row in ipairs(cargo)do fields[#fields+1]=row end
+	return table.concat(fields,"|")
+end
+local function refreshCosmetics(uid,profile,force)
 	local s=vehicle and vehicle:GetState(uid);local root=s and vehicle:GetVehicleRoot(uid,s.Generation)
-	if not root or not profile then return end
+	if not root or not root.Parent or not profile then return false end
+	local key=cosmeticKey(profile,s.FrameId);local prior=cosmeticState[uid]
+	if not force and prior and prior.Root==root and prior.Key==key then
+		return prior.Ready==true and root.Parent:GetAttribute("TT_V12EquippedVisualReady")==true
+	end
+	-- Failed imports retain the attempted semantic key too. Unrelated
+	-- receipts cannot spin an expensive failing rig bind; the separately
+	-- bounded docked retry forces a fresh attempt.
+	local attempted={Root=root,Key=key,Ready=false};cosmeticState[uid]=attempted
 	local ready=true
 	for slot=1,2 do
 		local item=aquarium:GetEquippedGear(uid,profile.Generation,s.FrameId,slot)
@@ -311,15 +346,17 @@ local function refreshCosmetics(uid,profile)
 	local owned=profile.OwnedFrames[s.FrameId]
 	if owned then
 		root.Parent:SetAttribute("TT_V12FrameRank",owned.Rank)
-		for _,id in ipairs({"DriveFin","ShieldCapacitor","SonarLens","PodRack","PressureSeal","HullReinforcement"})do
-			root.Parent:SetAttribute("TT_V12Utility"..id,(owned.Modules and owned.Modules[id])or 0)
-		end
+		for _,id in ipairs(utilityIds)do root.Parent:SetAttribute("TT_V12Utility"..id,(owned.Modules and owned.Modules[id])or 0)end
 	end
 	root.Parent:SetAttribute("TT_V12EquippedVisualReady",ready)
+	attempted.Ready=ready
+	return ready
 end
-local function profileChanged(uid)
-	local p=aquarium:GetOwnerState(uid)
+local reconcileCrashChoice
+local function profileChanged(uid,confirmed,ownerIncluded)
+	local p=confirmed or aquarium:GetOwnerState(uid)
 	if not p then return end
+	if reconcileCrashChoice then reconcileCrashChoice(uid,p)end
 	pcall(function()metrics:Profile(uid,p)end)
 	-- Durable gameplay data is confirmed independently of optional local
 	-- presentation. Even a malformed imported mesh cannot hide a completed
@@ -331,9 +368,10 @@ local function profileChanged(uid)
 		local player=getPlayer(uid);if player then player:SetAttribute("TT_V12CosmeticError","ImportedCosmeticUnavailable")end
 		warn("[SubmarineV12] Cosmetic refresh failed: "..tostring(err))
 	end
-	send(R.AquariumOwnerState,uid,p);publishPass(uid,false);updatePlot(p.PlotId);publishPlots()
+	if not ownerIncluded then send(R.AquariumOwnerState,uid,p)end;publishPass(uid,false);if updatePlot(p.PlotId)then publishPlots()end
 end
 local function releaseAdmission(uid,a)
+	cosmeticState[uid]=nil;nextCosmeticRetry[uid]=nil
 	if a then removePass(uid,a.Generation)end
 	task.spawn(function()
 		if a then aquarium:Release(uid,a.Generation);updatePlot(a.PlotId);publishPlots()else aquarium:CancelAdmission(uid)end
@@ -341,13 +379,78 @@ local function releaseAdmission(uid,a)
 		releasing[uid]=nil;nextAdmission[uid]=nil
 	end)
 end
+-- Terminal token loss is specific, not a transient outage. Do not
+-- mutate or release a replacement profile lease. Discard only this
+-- server's validated stale gameplay authority and make its plot reusable.
+local function detachTerminalAdmission(uid,record)
+	local a=aquarium:GetAdmission(uid)
+	if not a or (record and record.PlotGeneration~=a.Generation)or not store:TerminalLeaseLoss(uid)then return false end
+	if aquarium.InFlight[uid]then return false end
+	if capture and not capture:DetachLostLease(uid,a.Generation)then return false end
+	if research and not research:DetachPending(uid,a.Generation)then return false end
+	local crash=crashRecords[uid]
+	local detached=aquarium:DetachLostAdmission(uid,a.Generation,crash)
+	if not detached then return false end
+	local player=getPlayer(uid)
+	if player then
+		terminalAdmissions[uid]=player;player:SetAttribute("TT_V12AdmissionError","LeaseLost")
+		player:SetAttribute("TT_SubmarinePhase",nil);player:SetAttribute("TT_V12VehicleId",nil);player:SetAttribute("TT_V12PlotId",nil)
+	end
+	local live=vehicle and vehicle.Owners[uid]
+	if live then vehicle:Remove(uid,live.Generation,"LeaseLost")end
+	removePass(uid,a.Generation);merchantAccess:Remove(uid);merchantPublished[uid]=nil
+	metrics:Remove(uid,nil)
+	crashRecords[uid]=nil;pendingDepartures[uid]=nil;people[uid]=nil;arrivalIds[uid]=nil
+	releasing[uid]=nil;nextAdmission[uid]=nil;nextCosmeticRetry[uid]=nil;cosmeticState[uid]=nil
+	updatePlot(a.PlotId);publishPlots()
+	return true
+end
+local function pendingProgress(uid)
+	return capture and capture:HasPendingGearUse(uid)or research and research:HasPending(uid)or false
+end
+local function hasDepartureWork(uid,expedition)
+	return capture and capture:HasPendingCapture(uid,expedition)or pendingProgress(uid)
+end
+local settleDeparture
+local function retainDeparture(uid,admission,expedition)
+	if not admission then return end
+	local record=pendingDepartures[uid]
+	if not record then
+		record={Uid=uid,PlotGeneration=admission.Generation,ExpeditionId=expedition,ReleaseAdmission=admission,CheckpointAt=now()+30}
+		pendingDepartures[uid]=record
+	end
+	if settleDeparture then settleDeparture(record)end
+end
+reconcileCrashChoice=function(uid,profile)
+	local a=aquarium:GetAdmission(uid)
+	if not a or type(profile)~="table"or profile.Generation~=a.Generation or profile.PlotId~=a.PlotId then return false end
+	local record=crashRecords[uid]
+	local state=vehicle and vehicle:GetState(uid)
+	local escrowId=record and record.RecoveryId or state and state.CrashRecoveryId
+	if not escrowId or profile.CrashRecovery~=nil then return false end
+	local result=aquarium:ReadCrashDecision(uid,a.Generation,escrowId,record and record.ExpeditionId)
+	if not result then return false end
+	-- The receipt is authoritative even when an expired carrier vanished.
+	-- Clear no replacement gate by inference or a mismatched request.
+	if state then
+		if state.CrashRecoveryId~=escrowId or not vehicle:ResolveCrashRecovery(uid,state.Generation,escrowId)then return false end
+		if record and crashRecords[uid]==record then crashRecords[uid]=nil end
+		aquarium:RetireCrashDecision(uid,a.Generation,escrowId,result.ExpeditionId)
+	elseif record then record.DecisionResolved=true end
+	return true
+end
 local function finishCrashGate(record)
 	if not record.Settled then return end
 	local uid=record.Uid
 	if record.Leaving then
-		if not record.Released then record.Released=true;releaseAdmission(uid,record.ReleaseAdmission)end
+		if not record.Released then
+			record.Released=true
+			if hasDepartureWork(uid,record.ExpeditionId)then retainDeparture(uid,record.ReleaseAdmission,record.ExpeditionId)
+			else releaseAdmission(uid,record.ReleaseAdmission)end
+		end
 		crashRecords[uid]=nil;return
 	end
+	if record.DecisionResolved then return end
 	local state=vehicle:GetState(uid)
 	if not state or state.Generation~=record.Generation or state.Phase~="Docked"or not record.DockReceipt then return end
 	if record.RecoveryId then
@@ -371,6 +474,9 @@ local function renewPendingLease(record)
         -- a new claim of another server's lock after a backend outage.
         local called,ok,reason=pcall(aquarium.Admit,aquarium,record.Uid)
         record.RenewBusy=nil
+        if called and not ok and reason=="LeaseLost"and store:TerminalLeaseLoss(record.Uid)then
+            detachTerminalAdmission(record.Uid,record);return
+        end
         if not called or not ok then
             local p=getPlayer(record.Uid)
             if p then p:SetAttribute("TT_V12AdmissionError",if reason=="LeaseLost"then "LeaseLost"else "SavePending")end
@@ -379,6 +485,8 @@ local function renewPendingLease(record)
     return store:HasActiveLease(record.Uid)
 end
 local function settleCrash(record)
+	if crashRecords[record.Uid]~=record then return end
+	if store:TerminalLeaseLoss(record.Uid)then detachTerminalAdmission(record.Uid,record);return end
 	if record.Settled then finishCrashGate(record);return end
     if not renewPendingLease(record)then return end
 	if record.InFlight or now()<(record.RetryAt or 0)then return end
@@ -420,20 +528,25 @@ local function onCrashStarted(uid,gen,plotGen,expeditionId,crashSeq)
 	if capture then capture:OnCrash(uid,gen,expeditionId)end
 	settleCrash(record);return true
 end
-local function settleDeparture(record)
- if not pendingDepartures[record.Uid] or pendingDepartures[record.Uid]~=record then return end
- if capture:HasPendingCapture(record.Uid,record.ExpeditionId) then
+settleDeparture=function(record)
+ if pendingDepartures[record.Uid]~=record then return end
+ local uid=record.Uid
+ if store:TerminalLeaseLoss(uid)then detachTerminalAdmission(uid,record);return end
+ if hasDepartureWork(uid,record.ExpeditionId)then
   if not renewPendingLease(record)then return end
-  if now()>=(record.CheckpointAt or 0) and not record.CheckpointBusy then
+  -- Actor may be gone, but these immutable accepted progression
+  -- receipts still belong to the exact retained profile admission.
+  capture:FlushGearUse(uid);research:FlushPending(uid)
+  if now()>=(record.CheckpointAt or 0)and not record.CheckpointBusy then
    record.CheckpointBusy=true
    task.spawn(function()
-    local called,ok=pcall(aquarium.Checkpoint,aquarium,record.Uid)
+    local called,ok=pcall(aquarium.Checkpoint,aquarium,uid)
     record.CheckpointBusy=nil;record.CheckpointAt=now()+(if called and ok then 32 else 3)
    end)
   end
-  return
+  if hasDepartureWork(uid,record.ExpeditionId)then return end
  end
- pendingDepartures[record.Uid]=nil;releaseAdmission(record.Uid,record.ReleaseAdmission)
+ pendingDepartures[uid]=nil;releaseAdmission(uid,record.ReleaseAdmission)
 end
 local function onDock(uid,gen,plotGen,receipt,reason,expeditionId,crashSeq)
 	if reason=="Crash"or(crashRecords[uid] and crashRecords[uid].ExpeditionId==expeditionId)then
@@ -456,7 +569,7 @@ local function onDock(uid,gen,plotGen,receipt,reason,expeditionId,crashSeq)
                 task.wait(.2);continue
             end
             local ok,result=aquarium:Unload(uid,plotGen,receipt,expeditionId)
-			if ok then vehicle:CompleteDockTransaction(uid,gen,receipt,true);pcall(function()metrics:Unloaded(uid,result,aquarium:GetOwnerState(uid))end);send(R.AquariumUnloadResult,uid,result);profileChanged(uid);return end
+			if ok then vehicle:CompleteDockTransaction(uid,gen,receipt,true);local confirmed=aquarium:GetOwnerState(uid);pcall(function()metrics:Unloaded(uid,result,confirmed)end);send(R.AquariumUnloadResult,uid,result);profileChanged(uid,confirmed);return end
 			vehicle:CompleteDockTransaction(uid,gen,receipt,false)
 			if result~="SavePending"and result~="ProfileBusy"and result~="ProfileUnavailable"then
 				local p=getPlayer(uid);if p then p:SetAttribute("TT_V12AdmissionError",tostring(result))end
@@ -473,14 +586,18 @@ vehicle=Service.new({
 		return capture~=nil and not capture:IsChallengeActive(uid,generation,expeditionId)
 	end,Now=now,WorldSessionId=sid,DockPose=bound("DockPose"),RegionAt=bound("RegionAt"),FilterMotion=bound("FilterMotion"),
 	CreateVehicle=bound("CreateVehicle"),MoveVehicle=bound("MoveVehicle"),DestroyVehicle=bound("DestroyVehicle"),
-	CanBoard=function(uid,plotId,pose,id)local owner=aquarium:GetOwnerState(uid);return owner~=nil and owner.ActiveFrame==id and adapter:CanBoard(uid,plotId,pose,id)end,OnBoard=bound("OnBoard"),OnExit=bound("OnExit"),IsLiving=bound("IsLiving"),
+	CanBoard=function(uid,plotId,_,id,handle)
+		local proof=aquarium:GetBoardingProof(uid)
+		if not proof or proof.PlotId~=plotId or proof.ActiveFrame~=id then return false,"FrameUnavailable"end
+		return adapter:CanBoard(uid,handle)
+	end,OnBoard=bound("OnBoard"),OnExit=bound("OnExit"),IsLiving=bound("IsLiving"),
 	CurrentAdmission=function(uid,gen,plotId)
 		local a=aquarium:GetAdmission(uid)
 		return currentPlayer(uid)~=nil and a~=nil and a.Generation==gen and a.PlotId==plotId and store:HasActiveLease(uid)
 	end,
-	OwnsFrame=function(uid,gen,id)local p=aquarium:GetOwnerState(uid);return p~=nil and p.Generation==gen and p.OwnedFrames[id]~=nil end,
+	OwnsFrame=function(uid,gen,id)return aquarium:GetFrameProof(uid,gen,id)end,
 	FrameTuning=function(uid,gen,id)return aquarium:GetFrameTuning(uid,gen,id)end,
-	AutoStabilisePreference=function(uid,gen)local p=aquarium:GetOwnerState(uid);return p and p.Generation==gen and p.Preferences and p.Preferences.AutoStabilise end,
+	AutoStabilisePreference=function(uid,gen)return aquarium:GetAutoStabilisePreference(uid,gen)end,
 	OnPhaseChanged=function(uid,gen,phase)
 		metrics:Phase(uid,gen,phase)
 		if phase~="Docked"then
@@ -489,7 +606,7 @@ vehicle=Service.new({
 		end
 	end,
 	OnDamageApplied=function(uid,shield,hull)metrics:Damage(uid,shield,hull)end,
-	OnDocked=onDock,OnCrashStarted=onCrashStarted,PendingCrashRecovery=function(uid,gen)local owner=aquarium:GetOwnerState(uid);local r=owner and owner.Generation==gen and owner.CrashRecovery;return r and r.EscrowId end,OnEmergency=function(uid,gen)if environment then environment:InvalidateParticipant(uid,gen)end end,ExternalCurrent=function(...)return if environment then environment:ExternalCurrent(...)else Vector3.zero end,
+	OnDocked=onDock,OnCrashStarted=onCrashStarted,PendingCrashRecovery=function(uid,gen)local proof=aquarium:GetBoardingProof(uid);return proof and proof.Generation==gen and proof.CrashRecoveryId or nil end,OnEmergency=function(uid,gen)if environment then environment:InvalidateParticipant(uid,gen)end end,ExternalCurrent=function(...)return if environment then environment:ExternalCurrent(...)else Vector3.zero end,
 	PublishState=function(uid,state)
 		local p=currentPlayer(uid);if not p then return end
 		p:SetAttribute("TT_SubmarinePhase",state.Phase);p:SetAttribute("TT_V12VehicleId",state.VehicleId)
@@ -514,6 +631,7 @@ vehicle=Service.new({
         if reason~="AdmissionLost"then return end
         local a=aquarium:GetAdmission(uid);local p=getPlayer(uid)
         if p then p:SetAttribute("TT_SubmarinePhase",nil);p:SetAttribute("TT_V12AdmissionError","ProfileUnavailable")end
+        if a and store:TerminalLeaseLoss(uid)then detachTerminalAdmission(uid);return end
         if currentPlayer(uid) and a and a.Generation==gen then
             -- The authenticated player remains here. Stop the stale
             -- carrier, retain the admitted slot/exact old token, and let
@@ -527,9 +645,7 @@ vehicle=Service.new({
         people[uid]=nil;arrivalIds[uid]=nil;releasing[uid]=true
         local crash=crashRecords[uid]
         if crash then crash.Leaving=true;crash.ReleaseAdmission=a;settleCrash(crash)
-        elseif capture:HasPendingCapture(uid)then
-            local record={Uid=uid,PlotGeneration=gen,ExpeditionId=capture:PendingExpeditionId(uid),ReleaseAdmission=a,CheckpointAt=now()+30}
-            pendingDepartures[uid]=record;settleDeparture(record)
+        elseif hasDepartureWork(uid)then retainDeparture(uid,a,capture:PendingExpeditionId(uid))
         else releaseAdmission(uid,a)end
     end})
 local function clearPath(a,b)
@@ -581,7 +697,7 @@ encounter=Encounter.new({Now=now,WorldId=sid,ClearPath=clearPath,
 		return vehicle:SetCreatureHoldMotion(uid,gen,expeditionId,targetId,holdId,beat,endsAt)
 	end})
 encounter:ConfigureWorld(WorldConfig)
-research=Research.new({Aquarium=aquarium,Vehicle=vehicle,World=WorldConfig,WorldId=sid,Now=now,Spawn=task.spawn,OnChanged=function(uid,result)metrics:Milestone(uid,result,aquarium:GetOwnerState(uid));profileChanged(uid)end,
+research=Research.new({Aquarium=aquarium,Vehicle=vehicle,World=WorldConfig,WorldId=sid,Now=now,Spawn=task.spawn,OnChanged=function(uid,result)local confirmed=aquarium:GetOwnerState(uid);metrics:Milestone(uid,result,confirmed);profileChanged(uid,confirmed)end,
 	VerifyEventProof=function(uid,proof)return environment and environment:VerifyCompletion(uid,proof)or false end})
 local eventSeed=0;for i=1,#sid do eventSeed=(eventSeed*131+string.byte(sid,i))%2147483647 end
 environment=Environment.new({World=WorldConfig,WorldId=sid,Now=now,Seed=math.max(1,eventSeed),GetActors=function()return vehicle:GetAllStates()end,
@@ -592,7 +708,7 @@ capture=Capture.new({Now=now,Spawn=task.spawn,ClearPath=clearPath,Vehicle=vehicl
 		local owner=aquarium:GetOwnerState(uid)
 		-- Only the exact confirmed durable receipt proves expedition and Pod
 		-- provenance; the public capture toast is intentionally not evidence.
-		metrics:Secured(uid,durableReceipt,owner);profileChanged(uid)
+		metrics:Secured(uid,durableReceipt,owner);profileChanged(uid,owner)
 		local state=vehicle:GetState(uid)
 		-- A previously accepted durable capture may finish after a safe
 		-- crash return's empty unload. Queue the same newly sealed pod
@@ -606,8 +722,9 @@ capture=Capture.new({Now=now,Spawn=task.spawn,ClearPath=clearPath,Vehicle=vehicl
 	Environment=function()return environment:Snapshot()end,
 	SonarSites=function(uid)return research:Snapshot(uid)end,
 	OnSonar=function(uid,proof)
-		research:OnSonar(uid,proof)
-		local s=vehicle:GetState(uid);if s then environment:RecordSonar(uid,s.Generation)end
+		local ok,why=research:OnSonar(uid,proof);if not ok then return false,why end
+		local s=vehicle:GetState(uid);if s then pcall(environment.RecordSonar,environment,uid,s.Generation)end
+		return true
 	end})
 local function authenticated(p)
 	local uid=uidOf(p)
@@ -704,12 +821,7 @@ R.AquariumAction.OnServerEvent:Connect(function(p,command)
 	if result.Ok then
 		pcall(function()metrics:OwnerCommitted(uid,result.Result,result.State)end)
 		local state=vehicle:GetState(uid);local profile=result.State
-		if state and type(command)=="table"and command.Action=="ResolveCrash"and profile and profile.CrashRecovery==nil then
-			local id=command.Payload.EscrowId
-			if vehicle:ResolveCrashRecovery(uid,state.Generation,id)then
-				local record=crashRecords[uid];if record and record.RecoveryId==id then crashRecords[uid]=nil end
-			end
-		end
+		if type(command)=="table"and command.Action=="ResolveCrash"and profile then reconcileCrashChoice(uid,profile)end
 		if profile and state and profile.ActiveFrame~=state.FrameId then
 			local selected,why=vehicle:SetFrame(uid,state.Generation,profile.ActiveFrame)
 			if not selected then p:SetAttribute("TT_V12AdmissionError","FramePlacement:"..tostring(why))end
@@ -721,11 +833,11 @@ R.AquariumAction.OnServerEvent:Connect(function(p,command)
 		end
 	end
 	send(R.AquariumOwnerResult,uid,result)
-	if result.Ok then profileChanged(uid)end
+	if result.Ok then profileChanged(uid,result.State,true)end
 end)
 R.AquariumPlotsRequest.OnServerEvent:Connect(function(p)
 	local uid=authenticated(p);if uid and budget(uid,"Read",1,3)then
-		send(R.AquariumPlotsState,uid,aquarium:GetPublicPlotList());local state=aquarium:GetOwnerState(uid);if state then send(R.AquariumOwnerState,uid,state)end;publishPass(uid,true)
+		send(R.AquariumPlotsState,uid,aquarium:GetPublicPlotList());local state=aquarium:GetOwnerState(uid);if state then reconcileCrashChoice(uid,state);send(R.AquariumOwnerState,uid,state)end;publishPass(uid,true)
 	end
 end)
 local function placeAvatar(p,uid,plot)
@@ -740,7 +852,7 @@ local function placeAvatar(p,uid,plot)
 end
 local function admit(p)
 	if not accepted(p)then return end
-	local uid=uidOf(p);if uid<=0 or admitting[uid]or releasing[uid]or (nextAdmission[uid]or 0)>now()then return end
+	local uid=uidOf(p);if uid<=0 or terminalAdmissions[uid]==p or admitting[uid]or releasing[uid]or (nextAdmission[uid]or 0)>now()then return end
 	if people[uid] and people[uid]~=p then return end
 	if QA then
 		Workspace:SetAttribute("VoyageRuntimeMode","Game");p:SetAttribute("VoyageMode","Game");p:SetAttribute("VoyageSessionId",sid)
@@ -749,10 +861,17 @@ local function admit(p)
 	local old=vehicle:GetState(uid)
 	if old then
 		if old.Phase=="Docked"and not old.DockBusy then
-			local owner=aquarium:GetOwnerState(uid)
-			if owner and owner.ActiveFrame~=old.FrameId then
-				local ok,reason=vehicle:SetFrame(uid,old.Generation,owner.ActiveFrame)
+			local proof=aquarium:GetBoardingProof(uid)
+			if proof and proof.ActiveFrame~=old.FrameId then
+				local ok,reason=vehicle:SetFrame(uid,old.Generation,proof.ActiveFrame)
 				p:SetAttribute("TT_V12AdmissionError",if ok then nil else "FramePlacement:"..tostring(reason));if ok then profileChanged(uid)end;nextAdmission[uid]=now()+3
+			else
+				local root=vehicle:GetVehicleRoot(uid,old.Generation)
+				if root and root.Parent and root.Parent:GetAttribute("TT_V12EquippedVisualReady")~=true and now()>=(nextCosmeticRetry[uid]or 0)then
+					nextCosmeticRetry[uid]=now()+10
+					local owner=aquarium:GetOwnerState(uid)
+					if owner then pcall(refreshCosmetics,uid,owner,true)end
+				end
 			end
 		end
 		return
@@ -760,7 +879,15 @@ local function admit(p)
 	admitting[uid]=true
 	task.spawn(function()
 		local ok,a=aquarium:Admit(uid)
-		if currentPlayer(uid)~=p then aquarium:CancelAdmission(uid);admitting[uid]=nil;return end
+		if currentPlayer(uid)~=p then
+			local retained=aquarium:GetAdmission(uid)
+			if retained and store:TerminalLeaseLoss(uid)then detachTerminalAdmission(uid)
+			elseif crashRecords[uid]then
+				local crash=crashRecords[uid];crash.Leaving=true;crash.ReleaseAdmission=retained;settleCrash(crash)
+			elseif retained and hasDepartureWork(uid)then retainDeparture(uid,retained,capture:PendingExpeditionId(uid))
+			elseif not pendingDepartures[uid]and not releasing[uid]then aquarium:CancelAdmission(uid)end
+			admitting[uid]=nil;return
+		end
 		if ok then
             -- A temporary backend outage may remove the stale carrier while
             -- a death or retrieved specimen still owns an immutable save.
@@ -773,7 +900,8 @@ local function admit(p)
                 admitting[uid]=nil;nextAdmission[uid]=now()+1;return
             end
 			local owner=aquarium:GetOwnerState(uid)
-            if crash and crash.RecoveryId and (not owner or not owner.CrashRecovery or owner.CrashRecovery.EscrowId~=crash.RecoveryId)then
+			if owner then reconcileCrashChoice(uid,owner)end
+            if crash and crash.RecoveryId and not crash.DecisionResolved and (not owner or not owner.CrashRecovery or owner.CrashRecovery.EscrowId~=crash.RecoveryId)then
                 p:SetAttribute("TT_V12AdmissionError","CrashSettlementPending")
                 admitting[uid]=nil;nextAdmission[uid]=now()+1;return
             end
@@ -782,7 +910,10 @@ local function admit(p)
                 -- The newly constructed Docked carrier adopted the exact
                 -- persisted recovery offer through PendingCrashRecovery.
                 -- Retire the old carrier's transient crash gate only now.
-                if crash and crash.Settled then crashRecords[uid]=nil end
+                if crash and crash.Settled then
+                    if crash.DecisionResolved then aquarium:RetireCrashDecision(uid,a.Generation,crash.RecoveryId,crash.ExpeditionId)end
+                    crashRecords[uid]=nil
+                end
 				metrics:Admit(uid,owner,a);local state=vehicle:GetState(uid);if state then metrics:Phase(uid,state.Generation,state.Phase)end
 				p:SetAttribute("TT_V12AdmissionError",nil);p:SetAttribute("TT_V12PlotId",a.PlotId)
 				passAdmissions[uid]={Player=p,Generation=a.Generation,PlotId=a.PlotId};passPublished[uid]=nil;passEffective[uid]=nil;passPromptSerial[uid]=nil;passPromptBusy[uid]=nil
@@ -798,12 +929,15 @@ local function admit(p)
 				p:SetAttribute("TT_V12AdmissionError",tostring(reason))
 				aquarium:Release(uid,a.Generation);updatePlot(a.PlotId)
 			end
-		else p:SetAttribute("TT_V12AdmissionError",tostring(a))end
-		admitting[uid]=nil;nextAdmission[uid]=now()+3
+		else
+			if a=="LeaseLost"and store:TerminalLeaseLoss(uid)then detachTerminalAdmission(uid)
+			else p:SetAttribute("TT_V12AdmissionError",tostring(a))end
+		end
+		admitting[uid]=nil;if not terminalAdmissions[uid]then nextAdmission[uid]=now()+3 end
 	end)
 end
 Players.PlayerRemoving:Connect(function(p)
-	local uid=uidOf(p);if people[uid]~=p then return end
+	local uid=uidOf(p);if terminalAdmissions[uid]==p then terminalAdmissions[uid]=nil;nextAdmission[uid]=nil;return end;if people[uid]~=p then return end
 	local s=vehicle:GetState(uid);local a=aquarium:GetAdmission(uid)
 	if a then removePass(uid,a.Generation)elseif passAdmissions[uid]then removePass(uid,passAdmissions[uid].Generation)end
 	metrics:Remove(uid,aquarium:GetOwnerState(uid))
@@ -813,10 +947,8 @@ Players.PlayerRemoving:Connect(function(p)
 	pcall(function()capture:RemovePlayer(uid)end);pcall(function()research:Remove(uid)end);people[uid]=nil;arrivalIds[uid]=nil;releasing[uid]=true
 	local crash=crashRecords[uid]
 	if crash then crash.Leaving=true;crash.ReleaseAdmission=a;settleCrash(crash)
- elseif a and capture:HasPendingCapture(uid) then
-  local expeditionId=capture:PendingExpeditionId(uid)
-  local record={Uid=uid,PlotGeneration=a.Generation,ExpeditionId=expeditionId,ReleaseAdmission=a,CheckpointAt=now()+30}
-  pendingDepartures[uid]=record;settleDeparture(record)
+ elseif a and store:TerminalLeaseLoss(uid)then detachTerminalAdmission(uid)
+ elseif a and hasDepartureWork(uid)then retainDeparture(uid,a,capture:PendingExpeditionId(uid))
  else releaseAdmission(uid,a)end
 	for k in pairs(budgets)do if k:sub(1,#tostring(uid)+1)==tostring(uid)..":"then budgets[k]=nil end end
 end)
@@ -881,7 +1013,7 @@ game:BindToClose(function()
 		local pendingCrash=false
 		for _,record in pairs(crashRecords)do if not record.Settled then pendingCrash=true;settleCrash(record)end end
 		for _,record in pairs(pendingDepartures)do pendingCrash=true;settleDeparture(record)end
-        for uid in pairs(people)do if capture:HasPendingCapture(uid)then pendingCrash=true end end
+        for uid in pairs(people)do if hasDepartureWork(uid)then pendingCrash=true;capture:FlushGearUse(uid);research:FlushPending(uid)end end
         if not pendingCrash then break end
         capture:Step({});task.wait(.1)
 	end
@@ -895,7 +1027,7 @@ game:BindToClose(function()
 		-- backend is unavailable. Leave lease to expire rather than
 		-- advertise settled cargo; complete platform failure before any
 		-- durable write remains an honest persistence limitation.
-		if (not record or record.Settled) and not capture:HasPendingCapture(uid) then
+		if (not record or record.Settled)and not hasDepartureWork(uid)then
 			pending+=1;task.spawn(function()aquarium:CancelAdmission(uid);aquarium:RetryRelease(uid);pending-=1 end)
 		end
 	end

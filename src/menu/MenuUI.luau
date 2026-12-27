@@ -2330,7 +2330,7 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 			self:_startCountdownRequest()
 		end,
 	})
-	buildPageButton(self, crewActions, {
+	voyage.leaveCrew=buildPageButton(self, crewActions, {
 		name = "LeaveCrewButton",
 		text = "LEAVE CREW",
 		page = "crew",
@@ -3135,9 +3135,9 @@ local function buildInterface(self: any)
 	makeSliderRow(self, settingsScroll, "MusicVolume", "Music", 1)
 	makeSliderRow(self, settingsScroll, "SfxVolume", "Effects", 2)
 	makeSliderRow(self, settingsScroll, "AmbienceVolume", "Ambience", 3)
-	makeCycleRow(self, settingsScroll, "Graphics", "Graphics", GRAPHICS_OPTIONS, 4)
+	-- Platform graphics quality is controlled by Roblox; no unsupported title row.
 	makeCycleRow(self, settingsScroll, "WaveSound", "Wave Sound", WAVE_SOUND_OPTIONS, 5)
-	makeSliderRow(self, settingsScroll, "CameraSensitivity", "Camera Sensitivity", 6)
+	-- Camera sensitivity has a real saved control in V1.2 gameplay Settings.
 	makeToggleRow(self, settingsScroll, "ReducedMotion", "Reduced Motion", 7)
 	makeToggleRow(self, settingsScroll, "Subtitles", "Subtitles", 8)
 
@@ -4911,6 +4911,11 @@ function Controller:_joinLobby(lobbyId: any): ()
 	if self._voyageBusy ~= nil or type(lobbyId) ~= "string" or lobbyId == "" then
 		return
 	end
+	local joinable=false
+	for _,entry in ipairs(self._voyageLobbies or {})do
+		if type(entry)=="table"and entry.LobbyId==lobbyId and entry.Joinable==true then joinable=true;break end
+	end
+	if not joinable then return end
 	local remotes = self:_ensureVoyageRemotes(0.4)
 	if remotes == nil then
 		self:_showVoyageError("Voyage service unavailable")
@@ -4927,7 +4932,8 @@ function Controller:_joinLobby(lobbyId: any): ()
 end
 
 function Controller:_leaveLobby(): ()
-	if self._voyageBusy ~= nil then
+	local state=self._voyageLobbyState
+	if self._voyageBusy ~= nil or state and state.State=="Launching"and state.LaunchFailed~=true then
 		return
 	end
 	local remotes = self:_ensureVoyageRemotes(0.4)
@@ -4943,23 +4949,21 @@ function Controller:_leaveLobby(): ()
 		self:_showVoyageError("Voyage service unavailable")
 		return
 	end
-	self:_hideTeleportOverlay()
-	-- If the server teleports back to the menu place this client is torn down;
-	-- in single-place Studio fallback release the lock and return to the list.
-	task.delay(1.6, function()
-		if self._destroyed or self._voyageBusy == nil then
-			return
-		end
-		self:_stopCountdownState()
-		self._voyageLobbyState = nil
-		self._voyageIsHost = false
+	-- The actual accepted LobbyExited or server return state owns exit.
+	-- A timeout never discards current membership or opens the browser.
+	task.delay(8, function()
+		if self._destroyed or self._voyageBusy~="LEAVING CREW…" then return end
+		local status=self.player:GetAttribute("VoyageReturnStatus")
+		if status=="Returning"or status=="Retry"then return end
 		self:_clearVoyageBusy()
-		self:_showVoyagePage("lobbies")
+		self:_setVoyageStatus("Leave not confirmed. Try again.")
 	end)
 end
 
 function Controller:_startCountdownRequest(): ()
-	if self._voyageIsHost ~= true or self._voyageBusy ~= nil then
+	local state=self._voyageLobbyState
+	if self._voyageIsHost ~= true or self._voyageBusy ~= nil or not state
+		or not(state.State=="Open"or state.State=="Launching"and state.LaunchFailed==true and state.CanRetryLaunch==true)then
 		return
 	end
 	local remotes = self:_ensureVoyageRemotes(0.4)
@@ -4967,7 +4971,9 @@ function Controller:_startCountdownRequest(): ()
 		self:_showVoyageError("Voyage service unavailable")
 		return
 	end
-	self:_showTeleportOverlay("Sailing to your server…", "PREPARING THE VOYAGE")
+	local retry=state.State=="Launching"
+	self:_setVoyageBusy(if retry then "RETRYING VOYAGE…"else "PREPARING VOYAGE…")
+	self:_showTeleportOverlay("Sailing to your server…", if retry then "RETRYING THE VOYAGE"else "PREPARING THE VOYAGE")
 	local ok = pcall(function()
 		remotes.StartCountdown:FireServer()
 	end)
@@ -4977,7 +4983,8 @@ function Controller:_startCountdownRequest(): ()
 end
 
 function Controller:_cancelCountdownRequest(): ()
-	if self._voyageIsHost ~= true then
+	if self._voyageIsHost ~= true or self._voyagePreparing==true or type(self._voyageLaunchAt)~="number"
+		or (self._voyageLobbyState and self._voyageLobbyState.State=="Launching")then
 		return
 	end
 	local remotes = self:_ensureVoyageRemotes(0.4)
@@ -4996,7 +5003,7 @@ function Controller:_cancelCountdownRequest(): ()
 end
 
 function Controller:_openInvitePanel(): ()
-	if self._voyageIsHost ~= true then
+	if self._voyageIsHost ~= true or not self._voyageLobbyState or self._voyageLobbyState.CanInvite~=true then
 		return
 	end
 	local elements = self._voyageElements
@@ -5146,7 +5153,7 @@ function Controller:_renderInviteList(list: any, emptyText: string?): ()
 end
 
 function Controller:_invitePlayer(targetUserId: any, displayName: any): ()
-	if self._voyageIsHost ~= true then
+	if self._voyageIsHost ~= true or not self._voyageLobbyState or self._voyageLobbyState.CanInvite~=true then
 		return
 	end
 	local userId = tonumber(targetUserId)
@@ -5173,7 +5180,7 @@ function Controller:_invitePlayer(targetUserId: any, displayName: any): ()
 end
 
 function Controller:_kickPlayer(targetUserId: any): ()
-	if self._voyageIsHost ~= true then
+	if self._voyageIsHost ~= true or (self._voyageLobbyState and self._voyageLobbyState.State=="Launching") then
 		return
 	end
 	local userId = tonumber(targetUserId)
@@ -5306,6 +5313,7 @@ end
 -- Voyage remote handlers ------------------------------------------------------
 
 function Controller:_handleInvitePlayerList(list: any)
+	if not self._voyageLobbyState or self._voyageLobbyState.CanInvite~=true or self._voyageIsHost~=true then return end
 	if type(list) ~= "table" then
 		self._inviteList = {}
 	else
@@ -5363,7 +5371,29 @@ function Controller:_handleInviteResult(payload: any)
 	self:_applyControlLock()
 end
 
+function Controller:_syncReturnStatus()
+	local status=self.player:GetAttribute("VoyageReturnStatus")
+	if status=="Returning"or status=="Retry"then
+		self._returnLocked=true
+		self._invitePanelOpen=false
+		self._voyageBusy=if status=="Returning"then "RETURNING…" else "RETURN NEEDS RETRY"
+		self:setInputLocked(true)
+		self:_refreshVoyageVisibility()
+		return true
+	elseif self._returnLocked then
+		self._returnLocked=false
+		self._voyageBusy=nil
+		self:setInputLocked(false)
+		if status=="Restored"then
+			local message=self.player:GetAttribute("VoyageReturnMessage")
+			self:_setVoyageStatus(if type(message)=="string"and message~=""then message:sub(1,160)else "Return unsuccessful. You are still in your crew.")
+		end
+	end
+	return false
+end
+
 function Controller:_handleLobbyExited(payload: any)
+	if self:_syncReturnStatus()then return end
 	self:_hideTeleportOverlay()
 	local data = if type(payload) == "table" then payload else {}
 	local reason = if type(data.Reason) == "string" then data.Reason else "left"
@@ -5443,7 +5473,10 @@ function Controller:_renderLobbyList(list: any)
 		local hostName = tostring(entry.HostDisplayName or "Captain")
 		local capacity = clamp(math.floor(tonumber(entry.Capacity) or rosterCapacity()), 1, rosterCapacity())
 		local memberCount = clamp(math.floor(tonumber(entry.MemberCount) or 0), 0, capacity)
-		local stateText = string.gsub(tostring(entry.State or "Waiting"), "_", " ")
+		local reserved = clamp(math.floor(tonumber(entry.ReservedCount) or 0),0,capacity-memberCount)
+		local occupied = clamp(math.floor(tonumber(entry.OccupiedCount) or memberCount+reserved),memberCount,capacity)
+		local joinable = entry.Joinable==true
+		local stateText = if reserved>0 then tostring(reserved).." held" elseif joinable then "Open" else ({Full="Full",Countdown="Countdown",Launching="Launching",HostPending="Host pending",Closed="Closed"})[entry.JoinReason] or "Closed"
 		local hostLabel = create("TextLabel", {
 			Name = "Host",
 			AnchorPoint = Vector2.new(0, 0.5),
@@ -5464,7 +5497,7 @@ function Controller:_renderLobbyList(list: any)
 			Position = UDim2.new(0.41, 0, 0.5, 0),
 			Size = UDim2.new(0.33, 0, 1, 0),
 			BackgroundTransparency = 1,
-			Text = string.format("%d/%d  ·  %s", memberCount, capacity, stateText),
+			Text = string.format("%d/%d  ·  %s", occupied, capacity, stateText),
 			TextColor3 = palette.MutedInk,
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Center,
@@ -5474,20 +5507,27 @@ function Controller:_renderLobbyList(list: any)
 		theme.applyFont(infoLabel, smallFont)
 		local lobbyId = entry.LobbyId
 		local joinWidth = math.floor(rowH * 2.1)
-		local joinApi = buildPageButton(self, row, {
-			name = "JoinButton",
-			text = "JOIN",
-			page = "lobbies",
-			dynamic = true,
-			anchorPoint = Vector2.new(1, 0.5),
-			position = UDim2.new(1, -6, 0.5, 0),
-			size = UDim2.fromOffset(joinWidth, math.max(rowH - 8, 18)),
-			silent = true,
-			onActivate = function()
-				self:_joinLobby(lobbyId)
-			end,
-		})
-		joinApi.button.Visible = (self._voyagePage == "lobbies")
+		if joinable then
+			local joinApi = buildPageButton(self, row, {
+				name = "JoinButton",
+				text = "JOIN",
+				page = "lobbies",
+				dynamic = true,
+				anchorPoint = Vector2.new(1, 0.5),
+				position = UDim2.new(1, -6, 0.5, 0),
+				size = UDim2.fromOffset(joinWidth, math.max(rowH - 8, 18)),
+				silent = true,
+				onActivate = function()
+					self:_joinLobby(lobbyId)
+				end,
+			})
+			joinApi.button.Visible = (self._voyagePage == "lobbies")
+		else
+			-- A nonjoinable row has no actionable/keyboard-focusable button or
+			-- travel trigger; server still rechecks every genuinely open click.
+			local unavailable=create("TextLabel",{Name="JoinUnavailable",AnchorPoint=Vector2.new(1,.5),Position=UDim2.new(1,-6,.5,0),Size=UDim2.fromOffset(joinWidth,math.max(rowH-8,18)),BackgroundTransparency=1,Text=if entry.JoinReason=="Full"then "FULL"elseif entry.JoinReason=="Countdown"or entry.JoinReason=="Launching"then "STARTING"else "CLOSED",TextColor3=palette.MutedInk,ZIndex=21},row)
+			theme.applyFont(unavailable,smallFont)
+		end
 		elements.lobbyRows[#elements.lobbyRows + 1] = row
 	end
 	-- Drop destroyed dynamic button records from the previous build.
@@ -5514,6 +5554,8 @@ function Controller:_renderLobbyState(state: any)
 	local isHost = (hostUserId ~= nil and hostUserId == self.player.UserId) or state.IsHost == true
 	self._voyageIsHost = isHost
 	local preparing = self._voyagePreparing == true
+	local frozen=state.State=="Launching"
+	local retry=frozen and state.LaunchFailed==true and state.CanRetryLaunch==true
 	elements.crewCaptain.Text = "CAPTAIN: " .. string.upper(hostName)
 	elements.crewSize.Text = string.format("CREW SIZE %d/%d", memberCount, capacity)
 	local ordered = {}
@@ -5542,7 +5584,7 @@ function Controller:_renderLobbyState(state: any)
 				slot.name.Text = tostring(entry.member.DisplayName or "Sailor")
 				slot.name.TextColor3 = palette.DarkWood
 				slot.role.Text = if entry.isHost then "CAPTAIN" else ""
-				if not entry.isHost and isHost and not preparing then
+				if not entry.isHost and isHost and not preparing and not frozen then
 					local targetId = tonumber(entry.member.UserId)
 					if type(targetId) == "number" and targetId == targetId and targetId > 0 and math.floor(targetId) ~= self.player.UserId then
 						slot.kickUserId = math.floor(targetId)
@@ -5563,15 +5605,18 @@ function Controller:_renderLobbyState(state: any)
 			end
 		end
 	end
-	local showInvite = isHost and not preparing
+	local showInvite = isHost and not preparing and not frozen and state.CanInvite==true
 	elements.inviteRow.Visible = showInvite
 	elements.inviteButton.shown = showInvite
-	if not isHost and self._invitePanelOpen == true then
+	if not showInvite and self._invitePanelOpen == true then
 		self._invitePanelOpen = false
 	end
-	elements.setSail.shown = isHost and not preparing
-	elements.cancelCountdown.shown = isHost and not preparing
+	elements.setSail.shown = isHost and not preparing and (not frozen or retry)
+	elements.setSail.button.Text=if retry then "RETRY VOYAGE"else "SET SAIL"
+	elements.cancelCountdown.shown = isHost and not preparing and not frozen
+	if elements.leaveCrew then elements.leaveCrew.shown=not frozen or state.LaunchFailed==true end
 	elements.waitingLabel.Visible = (not isHost) and not preparing
+	elements.waitingLabel.Text=if frozen then "Waiting for voyage recovery…"else "Waiting for the captain to set sail…"
 	local message = state.Message
 	if type(message) == "string" and message ~= "" then
 		elements.crewMessage.Text = message
@@ -5588,12 +5633,26 @@ function Controller:_handleLobbyState(state: any)
 	if type(state) ~= "table" then
 		return
 	end
-	if state.State == "Open" or state.State == "Closed" then
+	self._voyageLobbyState=state
+	-- Failed frozen launch and an in-flight retry may share a nil LaunchAt.
+	-- Only the exact authoritative LaunchFailed permits returning to crew controls.
+	if state.State=="Launching"and state.LaunchFailed~=true then
+		self._voyagePreparing=true
+		self._voyageBusy="PREPARING VOYAGE…"
+		self:_renderLobbyState(state)
+		if self._voyagePage~="countdown"then self:_showVoyagePage("countdown")end
+		self:_handleVoyagePreparing(state.Message)
+		self:setInputLocked(true)
+		self:_syncReturnStatus()
+		return
+	end
+	if state.State=="Open"or state.State=="Closed"or state.State=="Launching"and state.LaunchFailed==true then
 		self:_hideTeleportOverlay()
 	end
-	self._voyageLobbyState = state
+	self._voyagePreparing=false
 	self._voyageBusy = nil
 	self:setInputLocked(false)
+	if type(state.LaunchAt)~="number" then self:_stopCountdownState()end
 	self:_renderLobbyState(state)
 	if type(state.LaunchAt) == "number" then
 		self._voyageLaunchAt = state.LaunchAt
@@ -5603,7 +5662,6 @@ function Controller:_handleLobbyState(state: any)
 		end
 		self:_updateCountdownLabels()
 	else
-		self:_stopCountdownState()
 		if self._voyagePage ~= "crew" then
 			self:_showVoyagePage("crew")
 		else
@@ -5611,6 +5669,7 @@ function Controller:_handleLobbyState(state: any)
 			self:_applyControlLock()
 		end
 	end
+	self:_syncReturnStatus()
 end
 
 function Controller:_updateCountdownLabels()
@@ -5676,14 +5735,19 @@ function Controller:_stopCountdownState(): ()
 		elements.countdownNumber.Visible = true
 		elements.preparingLabel.Visible = false
 		elements.countdownSub.Visible = true
-		elements.setSail.shown = self._voyageIsHost == true
-		elements.cancelCountdown.shown = self._voyageIsHost == true
+		local state=self._voyageLobbyState
+		local frozen=state and state.State=="Launching"
+		local retry=frozen and state.LaunchFailed==true and state.CanRetryLaunch==true
+		elements.setSail.shown = self._voyageIsHost == true and (not frozen or retry)
+		elements.setSail.button.Text=if retry then "RETRY VOYAGE"else "SET SAIL"
+		elements.cancelCountdown.shown = self._voyageIsHost == true and not frozen
+		if elements.leaveCrew then elements.leaveCrew.shown=not frozen or state.LaunchFailed==true end
 		elements.waitingLabel.Visible = self._voyageIsHost ~= true
 	end
 end
 
 function Controller:_handleCountdownStarted(launchAt: any)
-	if type(launchAt) ~= "number" then
+	if self:_syncReturnStatus()or (self._voyageLobbyState and self._voyageLobbyState.State=="Launching")or type(launchAt) ~= "number" then
 		return
 	end
 	self._voyageLaunchAt = launchAt
@@ -5738,6 +5802,7 @@ function Controller:_handleVoyagePreparing(message: any)
 end
 
 function Controller:_handleVoyageError(message: any)
+	if self:_syncReturnStatus()or (self._voyageLobbyState and self._voyageLobbyState.State=="Launching"and self._voyageLobbyState.LaunchFailed~=true)then return end
 	self:_hideTeleportOverlay()
 	local text = if type(message) == "string" and message ~= "" then message else "Voyage service unavailable"
 	local page = self._voyagePage
@@ -6295,6 +6360,10 @@ function MenuUI.new(options: any?): any
 		end))
 	end)
 
+	table.insert(self._connections,self.player:GetAttributeChangedSignal("VoyageReturnStatus"):Connect(function()
+		if not self._destroyed then self:_syncReturnStatus()end
+	end))
+	self:_syncReturnStatus()
 	-- Voyage remotes (ReplicatedStorage.VoyageRemotes) can arrive a beat after
 	-- the menu in Studio; bind when present without blocking the title screen.
 	-- If the backend is absent, actions show "Voyage service unavailable".

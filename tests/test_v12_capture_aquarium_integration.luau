@@ -30,17 +30,14 @@ function vehicle:SetCaptureMode(uid,generation,on)
 	if not actors[uid] or actors[uid].Generation~=generation then return false end
 	actors[uid].Phase=on and "Capture" or "Flight";return true
 end
-local aquarium=Aquarium.new({Store=store,Clock=clock,Capacity=6,AuthorizeOwner=function() return true end,
+local aquarium
+aquarium=Aquarium.new({Store=store,Clock=clock,Capacity=6,AuthorizeOwner=function() return true end,
 	VerifyExpedition=function(uid,generation,id)local a=actors[uid];return a and a.PlotGeneration==generation and a.ExpeditionId==id end,
 	IsDocked=function(uid) return actors[uid] and actors[uid].Phase=="Docked" end,
 	CanCapture=function(uid,gen,frame)
-		local a=actors[uid];return a and a.Phase=="Capture" and a.FrameId==frame and aquarium:GetAdmission(uid).Generation==gen
+		local a=actors[uid];local admission=aquarium:GetAdmission(uid)
+		return a and a.Phase=="Capture" and a.FrameId==frame and admission and admission.Generation==gen
 	end})
--- Lua locals are not captured by closures in their own initializer:
-aquarium.CanCapture=function(uid,gen,frame)
-	local a=actors[uid];local admission=aquarium:GetAdmission(uid)
-	return a and a.Phase=="Capture" and a.FrameId==frame and admission and admission.Generation==gen
-end
 local count=0
 local function check(value,label) assert(value,label);count+=1 end
 for _,id in ipairs(Catalog.Order) do

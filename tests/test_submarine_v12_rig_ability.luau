@@ -92,7 +92,7 @@ local rev=carrier:GetAttribute("TT_V12VisualRevision")
 Rig.SetServerState(carrier,{Phase="AIM",PhaseEndsAt=0,LocalAim=Vector3.new(1,-1.25,-10.75)},100.1)
 check(carrier:GetAttribute("TT_V12VisualRevision")==rev,"aim update no animation restart")
 Rig.SetServerState(carrier,{Phase="DEPLOY",PhaseEndsAt=100.6},100.2)
-check(carrier:GetAttribute("TT_V12VisualPhase")=="DEPLOY"and near==nil and math.abs(carrier:GetAttribute("TT_V12VisualPhaseEndsAt")-100.6)<1e-6,"authoritative closure timestamp mirrors exact")
+check(carrier:GetAttribute("TT_V12VisualPhase")=="DEPLOY"and math.abs(carrier:GetAttribute("TT_V12VisualPhaseEndsAt")-100.6)<1e-6,"authoritative closure timestamp mirrors exact")
 carrier:Destroy()
 -- Four signature lifecycles under actual service, each independent owner.
 local t=1000;local s=Service.new({Now=function()return t end,WorldSessionId="ability-fixture",

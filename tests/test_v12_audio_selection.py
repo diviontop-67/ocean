@@ -30,7 +30,18 @@ COMBAT=ROOT/'docs/overhaul/CAPTURE_SUCCESSOR_MANIFEST.json'
 assert hashlib.sha256(COMBAT.read_bytes()).hexdigest()=='f08f7ac65c52dd9ae69b7a3e306acb5b87e5f0b7d98f78e0a1a73480eed09df2'
 combat_successor=json.loads(COMBAT.read_text())
 ECOLOGY=ROOT/'docs/overhaul/ECOLOGY_SUCCESSOR_MANIFEST.json'
+assert hashlib.sha256(ECOLOGY.read_bytes()).hexdigest()=='cb7f047f211857e7e17537878c0f82e5774fad57a1de66ac225e7bf4523ee8fe'
 ecology_successor=json.loads(ECOLOGY.read_text())
+AUDIT=ROOT/'docs/overhaul/AUDIT_SUCCESSOR_MANIFEST.json'
+audit_successor=json.loads(AUDIT.read_text())
+EXPECTED_AUDIT_AUDIO_DELTAS = {
+    'src/menu/MenuExperience.client.luau',
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'tests/test_v12_audio_selection.py',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tools/v12_deployment_manifest.json',
+    # FINAL_AUDIT_AUDIO_PATHS
+}
 EXPECTED_ECOLOGY_AUDIO_DELTAS = {
     'src/overhaul_ui/OverhaulUIController.luau',
     'src/overhaul_ui/OverhaulUIViews.luau',
@@ -85,7 +96,7 @@ EXPECTED_VISUAL_GENERATORS={
  ]
 }
 def digest(data):return hashlib.sha256(data).hexdigest()
-def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor):
+def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor):
     assert current['BaseAudioCommit']=='7c36ae9e06ae345fadc749ebdefb26f68e17dc7d'
     assert current['OriginalSelectionManifestSHA256']==digest(P.read_bytes())
     selected={row['Path']:row for row in historical['SelectedPaths']}
@@ -124,6 +135,12 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
     eco_audio={p:r for p,r in eco.items() if p in selected}
     assert set(eco_audio)==EXPECTED_ECOLOGY_AUDIO_DELTAS and set(eco_audio)<=set(ret_audio)
     assert all(not p.startswith('assets/') for p in eco)
+    assert audit['BaseEcologyCommit']=='86d41a74a97d5fcd1d7da7a20e5c5474eda33da3'
+    assert audit['HistoricalEcologyManifestSHA256']==digest(ECOLOGY.read_bytes())
+    audited={r['Path']:r for r in audit['Files']};assert len(audited)==len(audit['Files'])
+    audit_audio={p:r for p,r in audited.items() if p in selected}
+    assert set(audit_audio)==EXPECTED_AUDIT_AUDIO_DELTAS
+    assert all(not p.startswith('assets/') for p in audited)
     def exact_current(path,data,sha,n):
         if path in ret_audio:
             r=ret_audio[path]
@@ -138,6 +155,10 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
             r=eco_audio[path]
             assert r['BaseSHA256']==sha and r['BaseBytes']==n and r['Reason'] and r['SHA256']!=sha,path
             sha,n=r['SHA256'],r['Bytes']
+        if path in audit_audio:
+            row=audit_audio[path]
+            assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
+            sha,n=row['SHA256'],row['Bytes']
         assert digest(data)==sha and len(data)==n,path
     deltas={row['Path']:row for row in current['AuthorizedSourceDeltas']}
     assert set(deltas)==EXPECTED_DELTAS and len(current['AuthorizedSourceDeltas'])==len(deltas)
@@ -202,6 +223,8 @@ wrong_co=copy.deepcopy(combat_successor);wrong_co['Files'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,combat=wrong_co))
 wrong_eco=copy.deepcopy(ecology_successor);wrong_eco['Files'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,ecology=wrong_eco))
+wrong_audit=copy.deepcopy(audit_successor);wrong_audit['Files'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,audit=wrong_audit))
 assert len(m['NativeTemplates'])==79 and len({r['TemplateName']for r in m['NativeTemplates']})==79
 assert all(r['RobloxSoundId']is None and r['NativeStatus']=='NotUploaded'for r in m['NativeTemplates'])
 assert sum(r['Looped']for r in m['NativeTemplates'])==12

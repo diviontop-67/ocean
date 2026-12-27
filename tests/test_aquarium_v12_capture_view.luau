@@ -19,7 +19,7 @@ local a=A.new({Store=store,Clock=function()return now end,AuthorizeOwner=functio
 local users={}
 for _,count in ipairs({1,100,1000})do
  local uid=8000+count;table.insert(users,uid);local p=P.New(uid,now,{Version=1,Status='Complete'});local trip='view-world:'..uid..':1:trip:1';p.FishIndex.PEBBLEFIN={FirstAt=now,BestSize='Large',Count=count}
- for i=1,count do local id='Specimen_'..uid..'_'..i;local size=if i%2==0 then 'Large'else 'Small';p.Specimens[id]={Id=id,SpeciesId='PEBBLEFIN',SizeClass=size,Quality='Secure',Count=1,MassGrams=C.SpecimenMassGrams('PEBBLEFIN',size,1),Location=if i<=2 then 'Pod'else 'Stored',CapturedAt=now,ExpeditionId=if i<=2 then trip else nil}end;p.NextSpecimen=count+1
+ for i=1,count do local id='Specimen_'..uid..'_'..i;local size=if i%2==0 then 'Large'else 'Small';p.Specimens[id]={Id=id,SpeciesId='PEBBLEFIN',SizeClass=size,Quality='Secure',Count=1,MassGrams=C.SpecimenMassGrams('PEBBLEFIN',size,1),Location=if i<=2 then 'Pod'else 'Stored',CapturedAt=now,ExpeditionId=if i<=2 then trip else nil}end;p.NextSpecimen=count+1;p.SpecimenHighWater=count
  check(P.Validate(p,uid));db.Rows['User_'..uid]={Data=p};local ok,ad=a:Admit(uid);check(ok)
  local raw=store:Get(uid);local full=a:GetOwnerState(uid);local lean=a:GetCaptureState(uid);check(lean~=nil)
  for key,value in pairs(lean)do check(equal(value,full[key]),'Capture projection drift: '..key..' at '..count)end

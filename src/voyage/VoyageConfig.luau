@@ -45,6 +45,8 @@ VoyageConfig.LobbyBrowserRefreshSeconds = 2
 VoyageConfig.InviteTimeoutSeconds = 6
 VoyageConfig.LobbyHeartbeatSeconds = 12
 VoyageConfig.LobbyDirectoryTTLSeconds = 75
+-- Per-seat deadline, independent of the room's renewable heartbeat.
+VoyageConfig.LobbyReservationTTLSeconds = 60
 VoyageConfig.VoyageSessionTTLSeconds = 180
 VoyageConfig.SoloSessionTTLSeconds = 120
 VoyageConfig.CountdownAttributeIntervalSeconds = 0.5
@@ -82,6 +84,8 @@ VoyageConfig.LaunchMaxAutoRetries = 2
 VoyageConfig.LaunchBackoffBaseSeconds = 1
 VoyageConfig.LaunchWatchdogSeconds = 8
 VoyageConfig.TeleportInitRetryDelaySeconds = 2
+VoyageConfig.ReturnMaxAttempts = 3
+VoyageConfig.ReturnWatchdogSeconds = 8
 
 -- Payload validation / sanitisation -----------------------------------------
 VoyageConfig.MaxLobbyIdLength = 64
@@ -107,6 +111,7 @@ VoyageConfig.ClientToServerRemotes = table.freeze({
 	"RespondInvite",
 	"KickPlayer",
 	"RequestInviteList",
+	"RetryReturn",
 })
 VoyageConfig.ServerToClientRemotes = table.freeze({
 	"LobbyList",
@@ -118,6 +123,7 @@ VoyageConfig.ServerToClientRemotes = table.freeze({
 	"LobbyInvite",
 	"InviteResult",
 	"LobbyExited",
+	"ReturnState",
 })
 
 return VoyageConfig

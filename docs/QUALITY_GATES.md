@@ -10,7 +10,9 @@ skipped from this branch's active test count.
 2. Exact declarative deployment (all active sources, protected title/school
    dependencies, authoritative server visibility, seven actual entrypoints);
    source-only rig manifest recreation, retained title provenance.
-3. Luau syntax compilation and optional static diagnostics.
+3. Compile every Luau file under src, tests and tools. Run the pinned
+   Roblox-aware analyzer with the exact manifest-derived deployment source map
+   (mandatory in CI; optional only for a local development run).
 4. Every applicable Python and Lune regression, including fake-only
    Studio bridge failure/identity checks and actual retained title preload/
    deterministic ambient school checks.
@@ -20,3 +22,53 @@ adds a read-only actual GLB/skin/animation/vertex/texture/audio hash audit.
 An offline pass does **not** prove native import, permissions, actual
 Studio runtime, live persistence, publication or device performance. See
 [native handoff](overhaul/NATIVE_IMPORT_HANDOFF.md).
+
+## Static analyzer policy
+
+CI installs official [Lune 0.11.0](https://github.com/lune-org/lune/releases/tag/v0.11.0)
+and [Luau LSP 1.70.1](https://github.com/JohnnyMorganz/luau-lsp/releases/tag/1.70.1)
+Linux release archives with their exact verified SHA-256 digests. It also
+downloads the Roblox definitions at the immutable analyzer release commit
+[`0382dc76ca9b73df3c8e7c9cd85a8dd493cbd0ae`](https://github.com/JohnnyMorganz/luau-lsp/tree/0382dc76ca9b73df3c8e7c9cd85a8dd493cbd0ae/scripts)
+and validates definitions SHA-256
+`2857efa8245485f8c25c19c018ee1ef9b46afab4efd2ea70fc3257cd3faf7080`.
+The gate verifies the analyzer version/definition bytes before analysis.
+
+For a local installation use the same binaries and definitions; for example:
+
+```sh
+LUNE_BIN=/path/to/lune LUAU_LSP_BIN=/path/to/luau-lsp \
+LUAU_DEFINITIONS_PATH=/path/to/globalTypes_1.70.1.d.luau \
+LUAU_LSP_REQUIRED=1 bash tools/validate.sh
+```
+
+The definition file may also be placed next to the analyzer with the
+filename shown above. Set `LUAU_LSP_LOG_DIR` to retain both raw analyzer
+logs and the generated source map. Local `SKIP_LUAU_LSP=1` (or an absent
+optional local analyzer) explicitly skips analysis; this is **not** release
+sign-off. CI sets `LUAU_LSP_REQUIRED=1` and cannot skip.
+
+`check_luau_diagnostics.py` obtains an exact source map through the
+actual private deployment auditor, with Roblox platform mode and explicit
+source sets. Runtime `src` and headless `tests/tools` diagnostics are tracked
+separately; repeated transitive diagnostics across invocations are not
+double-counted. The reviewed baseline in `tools/luau_lsp_baseline.json`
+comes from exact audited commit
+`86d41a74a97d5fcd1d7da7a20e5c5474eda33da3`, excluding the two corrected
+undeclared fixture globals and associated obsolete shadow warning (167
+production and 449 fixture diagnostic occurrences in the exact invocation).
+Baseline entries identify repo-relative file, category, full diagnostic
+message and occurrence count; moved source lines and checkout roots are
+normalized. A lower overall count cannot hide an unrelated new diagnostic.
+
+New type errors, unknown globals/requires, production shadow/implicit-return
+issues and other non-stylistic categories fail the gate. Syntax errors always
+fail, even if present in an old baseline. Stylistic lints and specific known
+Lune standard-library resolver/fixture engine-global adapters are reported
+separately as informational, not silently removed. New arbitrary module
+requires or other overwritten globals are not exempt. Normal validation never
+regenerates or grows the baseline; any future exact exception or baseline
+change requires a separate review of the actual diagnostic evidence.
+Tool execution, invalid definitions, malformed output and required missing
+analyzer failures are blocking. This is source/static evidence, not a claim
+of native Roblox physics, assets, production services or mobile performance.

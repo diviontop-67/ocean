@@ -98,7 +98,7 @@ local clear=true;local enc=Encounter.new({Now=function()return now end,ClearPath
 local research=Research.new({Aquarium=aquarium,Vehicle=vehicle,World=World,WorldId=worldId,Now=function()return now end,Spawn=function(f)f()end})
 local proofs={}
 local service=Capture.new({Now=function()return now end,ClearPath=function()return clear end,Vehicle=vehicle,Aquarium=aquarium,Encounter=enc,Spawn=function(f)f()end,OnSonar=function(u,p)
- table.insert(proofs,p);check(research:OnSonar(u,p))
+ table.insert(proofs,p);check(research:OnSonar(u,p));return true
 end})
 local seq=0
 local function scan(extra)
@@ -163,9 +163,12 @@ function rv:IsActive(u,g)return u==realId and actual.Generation==g and actual.Ph
 local re=Encounter.new({Now=function()return t end,ClearPath=function()return true end,WorldId=worldId});re:ConfigureWorld(World)
 local callbacks=0
 local rr=Research.new({Aquarium=real,Vehicle=rv,World=World,WorldId=worldId,Now=function()return t end,Spawn=function(f)f()end,OnChanged=function(_,r)if r.Kind=='HabitatScan'then callbacks+=1 end end})
-local rs=Capture.new({Now=function()return t end,ClearPath=function()return true end,Vehicle=rv,Aquarium=real,Encounter=re,Spawn=function(f)f()end,OnSonar=function(u,proof)check(rr:OnSonar(u,proof),'actual accepted research proof')end})
+local rs=Capture.new({Now=function()return t end,ClearPath=function()return true end,Vehicle=rv,Aquarium=real,Encounter=re,Spawn=function(f)f()end,OnSonar=function(u,proof)check(rr:OnSonar(u,proof),'actual accepted research proof');return true end})
 local trip=rs:Snapshot(realId).SessionId
 check(rs:Handle(realId,{SessionId=trip,Sequence=1,Action='Sonar'}),'actual sonar accepted')
+-- Multiple exact accepted intents are serialized, never independently yielded
+-- from the same pulse; drain the next pending milestone through the real step.
+rr:Step({realId})
 eq(fieldRow().Progress,1,'real durable field milestone recorded')
 eq(callbacks,1,'one durable proof receipt')
 local before=view();local req={Generation=admission.Generation,Sequence=before.NextSequence,RequestId='field-claim-1',Action='ClaimQuest',Payload={Kind='Daily',QuestId='FieldJournal',PeriodKey=day}}

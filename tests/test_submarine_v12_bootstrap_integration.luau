@@ -110,7 +110,8 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
   for n,v in pairs(items)do local m=tree("ModuleScript",n);m.Parent=f;map[m]=v end
  end
  local buildCalls,dataCalls=0,0
- local damageHook,encounterInstance,encounterOptions,motionInstance,metricsInstance,passInstance
+ local damageHook,encounterInstance,encounterOptions,motionInstance,metricsInstance,passInstance,aquariumInstance,captureInstance,researchInstance
+ local privateBuilds,cosmeticRefreshes,plotUpdates=0,0,0
  -- Explicit test-only positive account IDs and in-memory platform responses
  -- exercise private settled-status publication; the actual QA bootstrap's
  -- platform guard still prevents any real lookup or accepted native prompt.
@@ -121,18 +122,23 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
   if passFixture then opts.MarketplaceService=purchaseMock;opts.ConfiguredIds={DoubleMoney=123456};opts.PlatformDisabled=false end
   passInstance=PassEntitlement.new(opts);return passInstance
  end}
- local backend, failAfter, outage = nil, {}, {}
+ local backend, failAfter, outage, loseDecision = nil, {}, {}, {}
  local StoreFixture={StoreName=Store.StoreName,new=function(opts)
   backend=opts.Backend;local update=backend.UpdateAsync
   backend.UpdateAsync=function(self,key,fn)
    if outage[key]then error("fixture persistence temporarily unavailable")end
-   local wroteCapture=false
+   local wroteCapture,wroteDecision=false,false
    local result=update(self,key,function(old)
     local next=fn(old)
     if failAfter[key]and old and next and old.Data and next.Data and next.Data.NextSpecimen>old.Data.NextSpecimen then wroteCapture=true end
+    if loseDecision[key]and old and next and old.Data and next.Data and old.Data.CrashRecovery and not next.Data.CrashRecovery and next.Data.NextSequence>old.Data.NextSequence then
+     if loseDecision[key]=="Before"then loseDecision[key]=nil;outage[key]=true;error("fixture decision not committed")end
+     wroteDecision=true
+    end
     return next
    end)
    if wroteCapture then failAfter[key]=nil;outage[key]=true;error("fixture capture committed but response lost")end
+   if wroteDecision then loseDecision[key]=nil;outage[key]=true;error("fixture crash resolution committed but response lost")end
    return result
   end
   return Store.new(opts)
@@ -147,6 +153,7 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
   end end
   return actualWorld
  end,SetPlotState=function(world,dto)
+  plotUpdates+=1
   local ok,why=builder.SetPlotState(world,dto)
   if not ok then print("SetPlotState failed",dto.PlotId,dto.Generation,dto.Revision,why)end
   for _,node in ipairs(world:GetDescendants())do if node:IsA("BasePart")then
@@ -177,13 +184,20 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
   function a:PlaceAvatar(uid,plotId)local p=opts.PlayerForUid(uid);if not p then return false end;p.AvatarRoot.Position=actualWorld.PlotSpawns:FindFirstChild(plotId).Position;return true end
   return a
  end}
+ local AquariumFixture={SamePublicPlot=Aquarium.SamePublicPlot,new=function(opts)
+  local a=Aquarium.new(opts);aquariumInstance=a
+  local read=a.GetOwnerState
+  function a:GetOwnerState(uid)privateBuilds+=1;return read(self,uid)end
+  return a
+ end}
+ local CosmeticFixture={SetPods=function(root,profile)cosmeticRefreshes+=1;return Cosmetic.SetPods(root,profile)end,SetControlVisual=Cosmetic.SetControlVisual,ValidateTemplates=Cosmetic.ValidateTemplates,new=Cosmetic.new}
  add(rs,"AquariumShared",{AquariumCatalog=AqCatalog,MerchantCatalog=MerchantCatalog,MonetizationCatalog=Monetization})
  add(rs,"SubmarineShared",{SubmarineConfig=Config,SubmarineInteractionContext=Context,SubmarineVisualRig=Rig})
  add(rs,"OverhaulWorldShared",{WorldConfig=W,WorldBuilder=Builder})
  add(sss,"OverhaulWorldServer",{VisitorAvatarFactory={Start=function()return nil end,Stop=function()end}})
- add(sss,"SubmarineServer",{SubmarineSessionService={new=function(opts)motionInstance=Motion.new(opts);return motionInstance end},SubmarineWorldAdapter=Adapter,SubmarineCosmeticGear=Cosmetic})
- add(sss,"AquariumServer",{ProfileStore=StoreFixture,AquariumService=Aquarium,LegacyMigration=Migration,ResearchProgressionService=Research,EnvironmentalEventService=Environment,GameplayMetrics={new=function(opts)metricsInstance=Metrics.new(opts);return metricsInstance end},MerchantAccessService=MerchantAccess,PassEntitlementService=PassFixture})
- add(sss,"SubcaptureServer",{CreatureEncounterService={new=function(opts)damageHook=opts.Damage;encounterOptions=opts;encounterInstance=Encounter.new(opts);return encounterInstance end},SubCaptureService=Capture})
+ add(sss,"SubmarineServer",{SubmarineSessionService={new=function(opts)motionInstance=Motion.new(opts);return motionInstance end},SubmarineWorldAdapter=Adapter,SubmarineCosmeticGear=CosmeticFixture})
+ add(sss,"AquariumServer",{ProfileStore=StoreFixture,AquariumService=AquariumFixture,LegacyMigration=Migration,ResearchProgressionService={new=function(opts)researchInstance=Research.new(opts);return researchInstance end},EnvironmentalEventService=Environment,GameplayMetrics={new=function(opts)metricsInstance=Metrics.new(opts);return metricsInstance end},MerchantAccessService=MerchantAccess,PassEntitlementService=PassFixture})
+ add(sss,"SubcaptureServer",{CreatureEncounterService={new=function(opts)damageHook=opts.Damage;encounterOptions=opts;encounterInstance=Encounter.new(opts);return encounterInstance end},SubCaptureService={new=function(opts)captureInstance=Capture.new(opts);return captureInstance end}})
  add(rs,"SubcaptureShared",{SubCaptureClient={ValidateTemplates=function(folder)return false,CreatureCatalog.TemplateKeys()end}})
  local services={Workspace=workspace,Players=players,ReplicatedStorage=rs,ServerScriptService=sss,RunService=run,
   HttpService={GenerateGUID=function()nonce+=1;return "boot-fixture-"..nonce end,JSONEncode=function(_,v)return serde.encode("json",v)end},
@@ -210,12 +224,20 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
  }})
  local success,err=pcall(chunk)
  return {Ok=success,Error=err,Workspace=workspace,RS=rs,Players=players,Run=run,Services=services,Builds=buildCalls,DataCalls=dataCalls,Metrics=metricsInstance,PassService=passInstance,PurchaseMock=purchaseMock,
-  Step=step,Now=function()return t end,Damage=function(...)return damageHook(...)end,Encounter=encounterInstance,EncounterOptions=encounterOptions,Motion=motionInstance,
+  Step=step,Now=function()return t end,Damage=function(...)return damageHook(...)end,Encounter=encounterInstance,EncounterOptions=encounterOptions,Motion=motionInstance,Aquarium=aquariumInstance,Capture=captureInstance,Research=researchInstance,
+  Counts=function()return privateBuilds,cosmeticRefreshes,plotUpdates end,
   SetMerchantObstruction=function(blocked)merchantObstructed=blocked==true end,
   LoseCaptureResponse=function(uid)failAfter["User_"..uid]=true end,
+  LoseCrashChoiceResponse=function(uid,mode)loseDecision["User_"..uid]=mode end,
   SetOutage=function(uid,on)outage["User_"..uid]=if on then true else nil end,
   IsOutage=function(uid)return outage["User_"..uid]==true end,
-  Durable=function(uid)return backend:GetAsync("User_"..uid)end}
+  Durable=function(uid)return backend:GetAsync("User_"..uid)end,
+  AcquireReplacement=function(uid)
+   local other=Store.new({StoreName=Store.StoreName,Backend=backend,Clock=function()return math.floor(t)end,
+    Token=function()nonce+=1;return "audit-replacement-"..nonce end,JobId="other-fixture",
+    LegacyReader=function()return true,{Version=1,Status="Complete"}end})
+   local ok,data=other:Acquire(uid);return ok,data,other
+  end}
 end
 -- Actual bootstrap must wait before building in unauthenticated menu, and
 -- production missing required template artifacts must abort pre-DataStore.
@@ -228,7 +250,15 @@ check(boot.Ok,tostring(boot.Error));check(boot.Builds==1 and boot.DataCalls==0 a
 local R=boot.RS.TempestTide.V12.Remotes
 check(R.SubInput:IsA("UnreliableRemoteEvent")and R.SubRelease:IsA("RemoteEvent"),"actual deployed separate input/release remotes")
 local function player(i)return boot.Players.Players[i]end
-local function latest(remote,p)local messages=remote.Messages[p]or{};return messages[#messages]end
+local function latest(remote,p)
+ local messages=remote.Messages[p]or{};local view=messages[#messages]
+ if remote.Name=="AquariumOwnerState"then
+  local result=remote.Parent:FindFirstChild("AquariumOwnerResult")
+  local a=result and result.Messages[p]or{};local doc=nil;for i=#a,1,-1 do if a[i].Ok and a[i].State then doc=a[i].State;break end end
+  if doc and (not view or doc.Generation>view.Generation or doc.Generation==view.Generation and doc.Revision>view.Revision)then return doc end
+ end
+ return view
+end
 for i=1,6 do
  local p=player(i);local s=latest(R.SubState,p);local profile=latest(R.AquariumOwnerState,p)
  check(s and profile and s.OwnerUserId==1000000+i and s.Phase=="Docked","actual unique owner profile/vehicle targeted")
@@ -241,6 +271,9 @@ for i=1,6 do
 end
 check(latest(R.SubState,player(7))==nil and player(7):GetAttribute("TT_SubmarinePhase")==nil,"seventh player cannot obtain vehicle or own plot")
 check(latest(R.PassState,player(7))==nil,"seventh unauthenticated owner never receives pass DTO")
+local readsBefore=boot.Counts()
+for _=1,12 do boot.Step(.05)end
+check(boot.Counts()==readsBefore,"six routine docked snapshot steps build no full private inventory DTO")
 -- MarketplaceService is deliberately not present in this bootstrap fixture:
 -- default nil/QA can never make a native lookup/prompt, but all actual
 -- request/remotes and same-admission server checks are exercised.
@@ -505,7 +538,27 @@ local function ownerAction(name,payload)
 end
 check(not ownerAction("Exhibit",{SpecimenId=specimenId,TankId=tankId}).Ok,"cannot exhibit remotely from boarding point")
 p.AvatarRoot.Position=plot:FindFirstChild(tankId,true).Interact.Position
-check(ownerAction("Exhibit",{SpecimenId=specimenId,TankId=tankId}).Ok,"actual owner physical tank exhibit")
+local ownMessages=#R.AquariumOwnerState.Messages[p]
+local ownResults=#R.AquariumOwnerResult.Messages[p]
+local exhibitAck=ownerAction("Exhibit",{SpecimenId=specimenId,TankId=tankId})
+check(exhibitAck.Ok and exhibitAck.State and #R.AquariumOwnerResult.Messages[p]==ownResults+1,"actual owner physical tank exhibit returns one full accepted private state")
+check(#R.AquariumOwnerState.Messages[p]==ownMessages,"successful exhibit does not duplicate full owner state on second remote")
+local current=latest(R.AquariumOwnerState,p)
+local privateMessages=#R.AquariumOwnerState.Messages[p];local publicMessages=#R.AquariumPlotsState.Messages[q]
+local builds0,cosmetics0,plots0=boot.Counts()
+-- Measure the exact synchronous owner command, not unrelated periodic
+-- recovery retries of the deliberately missing QA art fixtures.
+local pseq=current.NextSequence
+R.AquariumAction.OnServerEvent:Fire(p,{Generation=current.Generation,Sequence=pseq,RequestId="audit-private-"..pseq,Action="UpdatePreferences",Payload={Key="AutoStabilise",Value=false}})
+local pref=latest(R.AquariumOwnerResult,p)
+check(pref.Ok and pref.State.Preferences.AutoStabilise==false,"explicit private preference confirmed")
+local builds1,cosmetics1,plots1=boot.Counts()
+check(#R.AquariumOwnerState.Messages[p]==privateMessages and #R.AquariumPlotsState.Messages[q]==publicMessages and cosmetics1==cosmetics0 and plots1==plots0,"private-only change does not duplicate owner, repaint public plots or rebind unchanged cargo/modules: owner "..#R.AquariumOwnerState.Messages[p].."/"..privateMessages.." public "..#R.AquariumPlotsState.Messages[q].."/"..publicMessages.." cosmetics "..cosmetics1.."/"..cosmetics0.." plots "..plots1.."/"..plots0)
+boot.Step(1)
+local replayCommand={Generation=pref.Generation,Sequence=pref.Sequence,RequestId=pref.RequestId,Action="UpdatePreferences",Payload={Key="AutoStabilise",Value=false}}
+R.AquariumAction.OnServerEvent:Fire(p,replayCommand)
+local replay=latest(R.AquariumOwnerResult,p);check(replay.Ok and replay.Replayed and replay.Revision==pref.Revision and #R.AquariumOwnerState.Messages[p]==privateMessages,"matching replay gives only one exact accepted result state")
+boot.Step(1)
 check(plot:FindFirstChild(tankId,true):GetAttribute("SpecimenSpeciesId")=="PEBBLEFIN","actual durable specimen DTO updates actual tank model")
 local firstLoop=boot.Metrics:Snapshot().FirstLoop.Reached
 check(firstLoop[1]==6 and firstLoop[2]==1 and firstLoop[3]==1 and firstLoop[4]==1 and firstLoop[5]==1,"one genuine completed first-loop receipt chain out of six actual admitted owners, no inferred peer stages: "..table.concat(firstLoop,","))
@@ -696,6 +749,47 @@ local left=latest(R.AquariumOwnerState,p)
 check(left.CrashRecovery==nil and left.Coins==leaveCoins and left.Specimens[thirdId]==nil and left.Specimens[bankedId].Location=="Exhibited"and left.Specimens[crashSpec].Location=="Stored","Leave removes only crashed current cargo, no debit or earlier loss")
 p.AvatarRoot.Position=actualWorld.BoardingPoint.Position;boot.Step(.10)
 check(action("Board").Ok,"resume next voyage after explicit Leave")
+-- S1 adversarial live-carrier choice: the durable choice commits, reply
+-- is lost, lease expires, old carrier disappears. Exact receipt must
+-- reconcile before replacement admission; a missing offer alone cannot.
+for _,scenario in ipairs({{Choice="Recover",Mode="After"},{Choice="Leave",Mode="After"},{Choice="Recover",Mode="Before"}})do
+ local id,fish=nextRealCatch();local active=latest(R.SubState,p);local uid=active.OwnerUserId
+ local oldLease=boot.Durable(uid).SessionLock.Token
+ local target=damageTarget(active)
+ check(boot.Damage(uid,active.Generation,100,"Creature:TailSweep",target.Id,active.ExpeditionId)and not boot.Damage(uid,active.Generation,100,"Creature:MudBurst",target.Id,active.ExpeditionId),"live actual accepted fatal incident for lost decision")
+ for _=1,35 do boot.Step(.1)end
+ local offerDoc=latest(R.AquariumOwnerState,p);local offer=assert(offerDoc.CrashRecovery);local docked=latest(R.SubState,p)
+ check(docked.Phase=="Docked"and docked.CrashRecoveryId==offer.EscrowId and offer.ExpeditionId==active.ExpeditionId,"actual matching live recovery offer")
+ local request={Generation=offerDoc.Generation,Sequence=offerDoc.NextSequence,RequestId="audit-choice-"..scenario.Choice.."-"..scenario.Mode.."-"..offerDoc.NextSequence,Action="ResolveCrash",Payload={EscrowId=offer.EscrowId,Choice=scenario.Choice}}
+ boot.LoseCrashChoiceResponse(uid,scenario.Mode)
+ R.AquariumAction.OnServerEvent:Fire(p,request)
+ local failure=latest(R.AquariumOwnerResult,p);check(not failure.Ok and failure.Reason=="SavePending","actual choice reply lost")
+ local durable=boot.Durable(uid).Data
+ if scenario.Mode=="After"then
+  check(durable.CrashRecovery==nil and durable.Coins==offerDoc.Coins-(if scenario.Choice=="Recover"then offer.Cost else 0),"actual committed choice debit/disposition despite lost reply")
+ else check(durable.CrashRecovery and durable.Coins==offerDoc.Coins,"before-write failure leaves exact offer and wallet unchanged")end
+ local rootModel=spatialAdapter.Models[uid].Model
+ boot.Step(126);check(rootModel.Parent==nil and boot.Durable(uid).SessionLock.Token==oldLease,"stale carrier removed without claiming replacement token")
+ boot.SetOutage(uid,false)
+ for _=1,40 do boot.Step(1);local nextState=latest(R.SubState,p);if nextState.Generation~=docked.Generation then break end end
+ local resumed=latest(R.SubState,p);local resumedDoc=latest(R.AquariumOwnerState,p)
+ check(resumed.Generation~=docked.Generation and resumed.Phase=="Docked"and boot.Durable(uid).SessionLock.Token==oldLease,"same-token exact receipt recovery creates actual usable replacement carrier")
+ if scenario.Mode=="After"then
+  check(not resumed.DockBusy and not resumedDoc.CrashRecovery and resumedDoc.Coins==durable.Coins,"committed exact choice retired without missing-offer inference")
+  R.AquariumAction.OnServerEvent:Fire(p,request)
+  local replayed=latest(R.AquariumOwnerResult,p);check(replayed.Ok and replayed.Replayed and replayed.Result.EscrowId==offer.EscrowId and replayed.Result.ExpeditionId==offer.ExpeditionId and replayed.State.Coins==durable.Coins,"exact prior paid/free choice replay does not debit twice")
+ else
+  check(resumed.DockBusy and resumedDoc.CrashRecovery and resumedDoc.CrashRecovery.EscrowId==offer.EscrowId,"before-write ambiguity correctly preserves recovery gate")
+  R.AquariumAction.OnServerEvent:Fire(p,request)
+  local committed=latest(R.AquariumOwnerResult,p);check(committed.Ok and not committed.Replayed and committed.Result.CoinsSpent==offer.Cost,"same immutable before-write request commits once")
+ end
+ local final=boot.Durable(uid).Data
+ if scenario.Choice=="Recover"then check(final.Specimens[id] and final.Specimens[id].Location=="Stored","exact paid recovery preserves caught specimen")
+ else check(final.Specimens[id]==nil,"exact free Leave removes only current caught specimen")end
+ check(final.Specimens[bankedId].Location=="Exhibited" and final.Specimens[crashSpec].Location=="Stored","earlier banked cargo untouched")
+ p.AvatarRoot.Position=actualWorld.BoardingPoint.Position;boot.Step(.1)
+ check(action("Board").Ok,"replacement carrier actually boards after durable choice")
+end
 -- Public rows contain only plot DTO (no coins, specimens ledger or loadout).
 local rows=latest(R.AquariumPlotsState,q);check(#rows==6 and rows[1].Coins==nil and rows[1].Specimens==nil and rows[1].Gear==nil,"no private profile in public plot replication")
 local gen=latest(R.AquariumOwnerState,q).Generation
@@ -772,6 +866,81 @@ do
  check(latest(r.AquariumOwnerState,a).MoneyBenefit.Multiplier==nil and #r.AquariumOwnerState.Messages[b]==b0,"unavailable/advisory updates do not leak to another owner")
  local snap=latest(r.PassState,a);check(snap.Offers.DoubleMoney.Status=="Unavailable"and snap.OwnerUserId==uid and snap.PlotId==a0.PlotId,"private settled pass state exact admission")
  m.Fail=false;r.PassPromptRequest.OnServerEvent:Fire(a,{Generation=gen,PlotId=a0.PlotId,Key="DoubleMoney",Serial=1});local denied=latest(r.PassPromptResult,a);check(denied and denied.Accepted==false and denied.PassId==nil,"actual QA bootstrap cannot authorize native prompt even with configured mock service")
+ f.Services.Close()
+end
+-- S5/S6 actual entry-point departure barrier. Seed two immutable
+-- accepted gear batches + one server research backlog, exactly the
+-- audit's internal backlog reproduction; effect/contact and event
+-- authority themselves have separate actual source regressions.
+for _,child in ipairs(nativeWorldRoot:GetChildren())do child:Destroy()end
+do
+ local f=fixture(true,2,false);check(f.Ok,tostring(f.Error))
+ local pp=f.Players.Players[1];local remote=f.RS.TempestTide.V12.Remotes
+ local st=latest(remote.SubState,pp);local uid=st.OwnerUserId;local a=f.Aquarium:GetAdmission(uid)
+ local load=f.Aquarium:GetEquippedGear(uid,a.Generation,"GUPPY-01",1);check(load and load.ItemId,"actual trusted equipped gear")
+ local control=f.Capture.Control
+ for i=1,6 do
+  local reserved,batch=control:_reserveUse(uid,st,load);check(reserved,"actual immutable accepted progression reservation")
+  check(control:_finishUse(uid,batch,{Id="audit/accepted/"..i}),"actual accepted effect record retained")
+ end
+ check(#control.UseBatches[uid]==2 and f.Capture:HasPendingGearUse(uid),"two actual distinct accepted-use batches")
+ f.SetOutage(uid,true)
+ check(f.Research:_queue(uid,"audit/event/accepted","Event","Stormfront") and f.Research:HasPending(uid),"actual retained server milestone backlog")
+ local token=f.Durable(uid).SessionLock.Token
+ f.Players.PlayerRemoving:Fire(pp);rawset(pp,"_parent",nil);table.remove(f.Players.Players,1)
+ check(f.Aquarium:GetAdmission(uid)~=nil and f.Durable(uid).SessionLock.Token==token,"actual PlayerRemoving cannot release admission while accepted proof unresolved")
+ for _=1,5 do f.Step(1)end
+ f.SetOutage(uid,false)
+ for _=1,35 do f.Step(1);if not f.Aquarium:GetAdmission(uid)then break end end
+ local saved=f.Durable(uid)
+ check(f.Aquarium:GetAdmission(uid)==nil and saved.SessionLock==nil and saved.Data.Gear.Items[load.ItemId].Proficiency==6,"two real accepted gear batches durably drain before release")
+ check(saved.Data.Milestones["Event:Stormfront"]==true and saved.Data.Quests.Achievements.Counters.Events==1 and not f.Research:HasPending(uid),"actual accepted environmental milestone persisted exactly once before release")
+ f.Services.Close()
+end
+-- Actual Bootstrap terminal loss path, unlike a service-only cancellation:
+-- all six known death records become obsolete after an independently
+-- acquired database lock. No stale unload/release touches replacements,
+-- and six new real admitted owners can occupy the now-free native plots.
+for _,child in ipairs(nativeWorldRoot:GetChildren())do child:Destroy()end
+do
+ local f=fixture(true,6,false);check(f.Ok,tostring(f.Error))
+ local remote=f.RS.TempestTide.V12.Remotes;local oldPlayers={};local owners={}
+ for i=1,6 do
+  local pp=f.Players.Players[i];oldPlayers[i]=pp
+  local st=latest(remote.SubState,pp);local uid=st.OwnerUserId;owners[i]=uid
+  pp.AvatarRoot.Position=actualWorld.BoardingPoint.Position
+  remote.SubAction.OnServerEvent:Fire(pp,{Generation=st.Generation,RequestId=1,Action="Board"})
+  check(latest(remote.SubResult,pp).Ok,"actual terminal fixture admitted owner boarded")
+  f.SetOutage(uid,true)
+  local flying=f.Motion:GetState(uid)
+  local firstHit=f.Motion:ApplyDamage(uid,flying.Generation,100,"Creature:Hold")
+  local secondHit=f.Motion:ApplyDamage(uid,flying.Generation,100,"Creature:Hold")
+  check(firstHit and secondHit,"actual trusted shield depletion and fatal game hit")
+  check(f.Motion:GetState(uid).Phase=="Crash"and f.Aquarium.CrashIntent[uid]~=nil,"accepted actual death record retained")
+ end
+ for i=1,6 do local pp=oldPlayers[i];f.Players.PlayerRemoving:Fire(pp);rawset(pp,"_parent",nil)end
+ table.clear(f.Players.Players)
+ f.Step(126)
+ local rightful={}
+ for i,uid in ipairs(owners)do
+  f.SetOutage(uid,false);local ok,_,store=f.AcquireReplacement(uid);check(ok,"actual independent rightful replacement lease")
+  rightful[uid]={Store=store,Token=f.Durable(uid).SessionLock.Token,Revision=f.Durable(uid).Data.Revision}
+ end
+ for _=1,12 do f.Step(1)end
+ for _,uid in ipairs(owners)do
+  check(f.Aquarium:GetAdmission(uid)==nil and f.Aquarium.CrashIntent[uid]==nil,"obsolete disconnected death releases local plot and retry records")
+  local row=rightful[uid];local doc=f.Durable(uid)
+  check(doc.SessionLock.Token==row.Token and doc.Data.Revision==row.Revision and doc.Data.CrashRecovery==nil,"replacement data/lock never rewritten or free-unloaded by obsolete death")
+ end
+ check(#f.Aquarium.LostLeaseAudit==6,"actual Bootstrap retains six bounded exact terminal death audit witnesses")
+ for i,prior in ipairs(oldPlayers)do
+  local pp=tree("Player","NewOwner"..i);pp.UserId=-100-i;rawset(pp,"_parent",f.Players);pp.Character=prior.Character;pp.AvatarRoot=prior.AvatarRoot;pp.CharacterAdded=signal()
+  table.insert(f.Players.Players,pp)
+ end
+ f.Step(1.2)
+ for i,pp in ipairs(f.Players.Players)do
+  local st=latest(remote.SubState,pp);check(st and st.OwnerUserId==1000100+i and st.Phase=="Docked","actual fresh owner occupies reusable native plot after terminal loss")
+ end
  f.Services.Close()
 end
 print(string.format("V1.2 ACTUAL BOOTSTRAP: %d checks; exact guards, QA native world, genuine first loop, crash/escrow/rejoin/Recover, six concurrent owners + stale rejection",checks))

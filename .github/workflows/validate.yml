@@ -18,10 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      # Known inherited luau-lsp diagnostic baseline; informational unless
-      # QUALITY_STRICT_DIAGNOSTICS=1. Syntax errors always fail.
-      LUAU_DIAGNOSTIC_BASELINE: "1796"
-      QUALITY_STRICT_DIAGNOSTICS: "0"
+      # CI cannot silently skip the pinned definition-aware analyzer.
+      LUAU_LSP_REQUIRED: "1"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,51 +35,40 @@ jobs:
           python -m pip install --disable-pip-version-check numpy pillow
           python --version
 
-      # Best-effort tool installs (no secrets, no GitHub token required).
-      # Lune 0.11.0 is required for the Lune test loop and the Lune-compile
-      # syntax check. If the release download fails the workflow tries cargo;
-      # if both fail, validate.sh reports the Lune steps as FAIL.
-      - name: Install Lune 0.11.0 (best effort)
+      # Exact official release binaries and definitions; fail closed on a
+      # corrupt download, absent tool, version mismatch or analyzer failure.
+      - name: Install verified Lune 0.11.0
         run: |
-          set -u
+          set -euo pipefail
           mkdir -p "$RUNNER_TEMP/lune"
-          if curl -fsSL --retry 3 -o "$RUNNER_TEMP/lune.zip" \
-            https://github.com/lune-org/lune/releases/download/v0.11.0/lune-0.11.0-linux-x86_64.zip; then
-            python -m zipfile -e "$RUNNER_TEMP/lune.zip" "$RUNNER_TEMP/lune"
-            LUNE_BIN="$(find "$RUNNER_TEMP/lune" -type f -name lune | head -1)"
-            if [ -n "$LUNE_BIN" ]; then
-              chmod +x "$LUNE_BIN"
-              echo "LUNE_BIN=$LUNE_BIN" >> "$GITHUB_ENV"
-              "$LUNE_BIN" --version
-              exit 0
-            fi
-          fi
-          if command -v cargo >/dev/null 2>&1; then
-            echo "::warning::Lune release download failed; falling back to cargo install"
-            cargo install lune --version 0.11.0 --locked
-            echo "LUNE_BIN=$(command -v lune)" >> "$GITHUB_ENV"
-            lune --version
-            exit 0
-          fi
-          echo "::warning::Lune could not be installed; Lune steps will fail locally in validate.sh"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/lune.zip" \
+            https://github.com/lune-org/lune/releases/download/v0.11.0/lune-0.11.0-linux-x86_64.zip
+          echo "5a0ea32c3e13e5e3b1dc415c2056bcfe44258b3a811dcd473c50e3b437d10f72  $RUNNER_TEMP/lune.zip" | sha256sum -c -
+          python -m zipfile -e "$RUNNER_TEMP/lune.zip" "$RUNNER_TEMP/lune"
+          LUNE_BIN="$(find "$RUNNER_TEMP/lune" -type f -name lune -print -quit)"
+          test -n "$LUNE_BIN"
+          chmod +x "$LUNE_BIN"
+          test "$("$LUNE_BIN" --version)" = "lune 0.11.0"
+          echo "LUNE_BIN=$LUNE_BIN" >> "$GITHUB_ENV"
 
-      # Best-effort luau-lsp 1.70.1 install for static analysis. The gate always
-      # runs the Lune-compile syntax check even when luau-lsp is unavailable.
-      - name: Install luau-lsp 1.70.1 (best effort, optional)
-        continue-on-error: true
+      - name: Install verified luau-lsp 1.70.1 and pinned Roblox definitions
         run: |
+          set -euo pipefail
           mkdir -p "$RUNNER_TEMP/luau-lsp"
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/luau-lsp.zip" \
             https://github.com/JohnnyMorganz/luau-lsp/releases/download/1.70.1/luau-lsp-linux-x86_64.zip
+          echo "1a2ea1ae4f98f8946cefd970a4b54853e11ab4775e6932faa7f60cf920346567  $RUNNER_TEMP/luau-lsp.zip" | sha256sum -c -
           python -m zipfile -e "$RUNNER_TEMP/luau-lsp.zip" "$RUNNER_TEMP/luau-lsp"
-          LUAU_LSP_BIN="$(find "$RUNNER_TEMP/luau-lsp" -type f -name luau-lsp | head -1)"
-          if [ -n "$LUAU_LSP_BIN" ]; then
-            chmod +x "$LUAU_LSP_BIN"
-            echo "LUAU_LSP_BIN=$LUAU_LSP_BIN" >> "$GITHUB_ENV"
-            "$LUAU_LSP_BIN" --version
-          else
-            echo "::warning::luau-lsp binary not found in archive; analyze step will be skipped"
-          fi
+          LUAU_LSP_BIN="$(find "$RUNNER_TEMP/luau-lsp" -type f -name luau-lsp -print -quit)"
+          test -n "$LUAU_LSP_BIN"
+          chmod +x "$LUAU_LSP_BIN"
+          test "$("$LUAU_LSP_BIN" --version)" = "1.70.1"
+          LUAU_DEFINITIONS_PATH="$RUNNER_TEMP/luau-lsp/globalTypes_1.70.1.d.luau"
+          curl -fsSL --retry 3 -o "$LUAU_DEFINITIONS_PATH" \
+            https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/0382dc76ca9b73df3c8e7c9cd85a8dd493cbd0ae/scripts/globalTypes.d.luau
+          echo "2857efa8245485f8c25c19c018ee1ef9b46afab4efd2ea70fc3257cd3faf7080  $LUAU_DEFINITIONS_PATH" | sha256sum -c -
+          echo "LUAU_LSP_BIN=$LUAU_LSP_BIN" >> "$GITHUB_ENV"
+          echo "LUAU_DEFINITIONS_PATH=$LUAU_DEFINITIONS_PATH" >> "$GITHUB_ENV"
 
       # One-command gate: repo hygiene, V1.2-only deployment map, source asset-interface
       # verification (full authored art remains a separate native gate), markdown fences, Luau syntax/analyze, Python tests,

@@ -35,17 +35,28 @@ identity_check() {
 if ! identity_check;then echo "V1.2 Studio place/universe identity not verified; no edits applied";exit 2;fi
 python tools/check_v12_deployment.py || exit 2
 export STUDIO_ID="$SID" TT_EXPERIENCE TT_SUBMARINE_QA
-mcp__roblox_studio_start_stop_play --studio-id "$SID" --no-is-start >/dev/null 2>&1 || true
-if [ "$MODE" = stop ];then exit 0;fi
+# The stop command can fail because the session was already stopped. Only
+# a successful subsequent state query and exact Edit identity prove success.
+stop_rc=0
+mcp__roblox_studio_start_stop_play --studio-id "$SID" --no-is-start >/dev/null 2>&1 || stop_rc=$?
 wait_edit() {
+ local state
  for _ in $(seq 1 25);do
-  if mcp__roblox_studio_get_studio_state --studio-id "$SID" 2>&1 | grep -q 'Current Studio Mode: Edit';then return 0;fi
+  if state=$(mcp__roblox_studio_get_studio_state --studio-id "$SID" 2>&1) &&
+     printf '%s\n' "$state" | grep -Eq '^[[:space:]]*Current Studio Mode: Edit[[:space:]]*$';then return 0;fi
   sleep 1
  done
  return 1
 }
-wait_edit || { echo "Private Studio did not return to Edit";exit 1; }
+if ! wait_edit;then
+ echo "Private Studio did not return to verified Edit (stop request exit $stop_rc); no edits applied"
+ exit 1
+fi
 if ! identity_check;then echo "Edit identity changed; no edits applied";exit 2;fi
+if [ "$MODE" = stop ];then
+ echo "Private Studio confirmed in Edit (stop request exit $stop_rc)"
+ exit 0
+fi
 lua_edit() {
  local code="$1" r
  for _ in 1 2 3 4 5;do

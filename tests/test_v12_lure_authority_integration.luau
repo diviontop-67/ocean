@@ -53,7 +53,7 @@ local function clearPath(a,b)return (b-a).Magnitude<.01 or not blocked end
 local enc=Encounter.new({Now=function()return now end,WorldId=worldId,ClearPath=clearPath,
  ValidPosition=function(p,r,z)local region=World.RegionAt(p);return region and z and region.WaterType==z.WaterType and (not blockedPlacement or (p-blockedPlacement).Magnitude>.05)end})
 enc:ConfigureWorld(World)
-local proofs={};capture=Capture.new({Now=function()return now end,Vehicle=vehicle,Encounter=enc,Aquarium=aq,ClearPath=clearPath,OnSonar=function(uid,row)proofs[uid]=P.Copy(row)end})
+local proofs={};capture=Capture.new({Now=function()return now end,Vehicle=vehicle,Encounter=enc,Aquarium=aq,ClearPath=clearPath,OnSonar=function(uid,row)proofs[uid]=P.Copy(row);return true end})
 local actions,requests={},{}
 local function carrier(uid)return assert(vehicle:GetState(uid))end
 local function state(uid)return assert(store:Get(uid))end

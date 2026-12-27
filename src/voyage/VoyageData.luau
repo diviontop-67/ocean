@@ -31,12 +31,18 @@ export type ParsedTeleportData = {
 	lobbyId: string?,
 	sessionId: string?,
 	version: number,
+	bookingId: string?,
+	attemptId: string?,
 }
 
 export type LobbySummary = {
 	LobbyId: string,
 	HostDisplayName: string,
 	MemberCount: number,
+	ReservedCount: number,
+	OccupiedCount: number,
+	Joinable: boolean,
+	JoinReason: string?,
 	Capacity: number,
 	State: LobbyStateName,
 	Visibility: "Public",
@@ -62,6 +68,9 @@ export type LobbyStatePayload = {
 	LaunchAt: number?,
 	SessionId: string?,
 	Message: string?,
+	CanInvite: boolean,
+	CanRetryLaunch: boolean,
+	LaunchFailed: boolean,
 }
 
 export type InviteCandidate = {
@@ -107,6 +116,8 @@ export type LobbyDirectoryRecord = {
 	MemberCount: number,
 	MemberUserIds: { number },
 	PendingUserIds: { number },
+	PendingReservations: { any }?,
+	MemberBookings: { any }?,
 	State: LobbyStateName,
 	Visibility: Visibility,
 	InviteCode: string,
@@ -418,45 +429,49 @@ function VoyageData.parseTeleportData(teleportData: any): ParsedTeleportData?
 		return nil
 	end
 	local mode = teleportData.mode
+	local attemptId = VoyageData.validateSessionId(teleportData.attemptId)
+	if teleportData.attemptId ~= nil and not attemptId then return nil end
 	if mode == "Solo" then
 		local sessionId = VoyageData.validateSessionId(teleportData.sessionId)
 		if sessionId == nil then
 			return nil
 		end
-		return { mode = "Solo", sessionId = sessionId, version = 1 }
+		return { mode = "Solo", sessionId = sessionId, version = 1, attemptId = attemptId }
 	elseif mode == "MultiplayerLobby" then
 		local lobbyId = VoyageData.validateLobbyId(teleportData.lobbyId)
 		if lobbyId == nil then
 			return nil
 		end
-		return { mode = "MultiplayerLobby", lobbyId = lobbyId, version = 1 }
+		local bookingId = VoyageData.validateSessionId(teleportData.bookingId)
+		if teleportData.bookingId ~= nil and not bookingId then return nil end
+		return { mode = "MultiplayerLobby", lobbyId = lobbyId, version = 1, bookingId = bookingId, attemptId = attemptId }
 	elseif mode == "Multiplayer" then
 		local lobbyId = VoyageData.validateLobbyId(teleportData.lobbyId)
 		local sessionId = VoyageData.validateSessionId(teleportData.sessionId)
 		if lobbyId == nil or sessionId == nil then
 			return nil
 		end
-		return { mode = "Multiplayer", lobbyId = lobbyId, sessionId = sessionId, version = 1 }
+		return { mode = "Multiplayer", lobbyId = lobbyId, sessionId = sessionId, version = 1, attemptId = attemptId }
 	end
 	return nil
 end
 
-function VoyageData.soloTeleportData(sessionId: string): { [string]: any }
-	return { mode = "Solo", sessionId = sessionId, version = 1 }
+function VoyageData.soloTeleportData(sessionId: string, attemptId: string?): { [string]: any }
+	return { mode = "Solo", sessionId = sessionId, version = 1, attemptId = attemptId }
 end
 
-function VoyageData.lobbyTeleportData(lobbyId: string): { [string]: any }
-	return { mode = "MultiplayerLobby", lobbyId = lobbyId, version = 1 }
+function VoyageData.lobbyTeleportData(lobbyId: string, bookingId: string?, attemptId: string?): { [string]: any }
+	return { mode = "MultiplayerLobby", lobbyId = lobbyId, version = 1, bookingId = bookingId, attemptId = attemptId }
 end
 
-function VoyageData.gameTeleportData(lobbyId: string, sessionId: string): { [string]: any }
-	return { mode = "Multiplayer", lobbyId = lobbyId, sessionId = sessionId, version = 1 }
+function VoyageData.gameTeleportData(lobbyId: string, sessionId: string, attemptId: string?): { [string]: any }
+	return { mode = "Multiplayer", lobbyId = lobbyId, sessionId = sessionId, version = 1, attemptId = attemptId }
 end
 
 --- Teleport data used when returning a rejected/leaving player to the menu place.
 --- Intentionally has no `mode` so the menu server treats it as a normal menu arrival.
-function VoyageData.returnTeleportData(errorMessage: any?): { [string]: any }
-	local payload: { [string]: any } = { version = 1 }
+function VoyageData.returnTeleportData(errorMessage: any?, attemptId: string?): { [string]: any }
+	local payload: { [string]: any } = { version = 1, returnAttemptId = attemptId }
 	if errorMessage ~= nil then
 		local message = VoyageData.truncateMessage(errorMessage)
 		if message ~= "" then
@@ -464,6 +479,80 @@ function VoyageData.returnTeleportData(errorMessage: any?): { [string]: any }
 		end
 	end
 	return payload
+end
+
+-- The engine supplies a NEW TeleportOptions object for an asynchronous
+-- failure. Match its immutable outbound data, not object identity or the
+-- current lobby token. Missing/malformed metadata is not authorization.
+function VoyageData.failureTeleportData(options: any): any
+ if options==nil then return nil end
+ local ok,data=pcall(function()return options:GetTeleportData()end)
+ return if ok and type(data)=="table"then data else nil
+end
+
+-- Shared bounded server return coordinator for rejected game arrivals and
+-- lobby exits. A detached sailor can retry without regaining membership.
+-- State lives only for that actual Player instance; the client never picks
+-- the place, reason, attempt identity or retry schedule.
+function VoyageData.newReturnController(deps: any): any
+ local config=getConfig();local records={};local serial=0;local controller={}
+ local function publish(player,row,state,message)
+  row.State=state
+  local text=VoyageData.truncateMessage(message or row.Message)
+  player:SetAttribute("VoyageReturnReason",row.Reason);player:SetAttribute("VoyageReturnMessage",text)
+  player:SetAttribute("VoyageReturnAttempt",row.Attempts);player:SetAttribute("VoyageReturnStatus",state)
+  VoyageData.safeFire(deps.Remote,player,{State=state,Reason=row.Reason,Message=text,Attempt=row.Attempts})
+ end
+ local attempt,fail
+ fail=function(player,row,id,detail)
+  if records[player]~=row or row.Token~=id or row.State~="Returning"or player.Parent==nil then return end
+  row.Token=nil
+  if deps.OnError then deps.OnError(detail)end
+  if row.Attempts<row.MaxAttempts then
+   -- Token retirement precedes scheduling; duplicate/delayed failures
+   -- cannot start a second retry or cancel a later attempt.
+   deps.Delay(config.TeleportInitRetryDelaySeconds*2^(row.Attempts-1),function()
+    if records[player]==row and row.Token==nil and row.State=="Returning"and player.Parent~=nil then attempt(player,row)end
+   end)
+  else
+   local restored=false
+   if row.OnExhausted then local ok,value=pcall(row.OnExhausted,player);restored=ok and value==true end
+   if records[player]~=row then return end
+   if restored then publish(player,row,"Restored","Could not return to the harbor. You are still in your crew.");records[player]=nil
+   else row.NextRetryAt=deps.Now();publish(player,row,"Retry","Could not return to the harbor. Try again.")end
+  end
+ end
+ attempt=function(player,row)
+  if records[player]~=row or player.Parent==nil then return end
+  serial+=1;row.Attempts+=1
+  local id="return-"..deps.Scope.."-"..tostring(serial);row.Token=id
+  publish(player,row,"Returning",row.Message)
+  local ok,err=pcall(function()
+   local options=deps.NewOptions();options.ForcePublicServer=true
+   options:SetTeleportData(VoyageData.returnTeleportData(row.ReturnError,id))
+   deps.Teleport:TeleportAsync(config.MenuPlaceId,{player},options)
+  end)
+  if not ok then fail(player,row,id,tostring(err));return end
+  if records[player]~=row or row.Token~=id then return end
+  deps.Delay(config.ReturnWatchdogSeconds,function()fail(player,row,id,"Return watchdog expired")end)
+ end
+ function controller:Start(player,reason,message,returnError,onExhausted,maxAttempts)
+  if player.Parent==nil or records[player]~=nil then return false end
+  local row={Reason=reason,Message=VoyageData.truncateMessage(message),ReturnError=returnError,OnExhausted=onExhausted,Attempts=0,MaxAttempts=maxAttempts or config.ReturnMaxAttempts}
+  records[player]=row;attempt(player,row);return true
+ end
+ function controller:Failure(player,placeId,options,detail)
+  local row=records[player];local data=VoyageData.failureTeleportData(options)
+  if not row or not data or placeId~=config.MenuPlaceId or not row.Token or data.returnAttemptId~=row.Token then return false end
+  fail(player,row,row.Token,detail);return true
+ end
+ function controller:Retry(player)
+  local row=records[player];if not row or row.State~="Retry"or player.Parent==nil or deps.Now()<(row.NextRetryAt or 0)then return false end
+  row.Attempts=0;row.MaxAttempts=config.ReturnMaxAttempts;row.OnExhausted=nil;attempt(player,row);return true
+ end
+ function controller:Has(player)return records[player]~=nil end
+ function controller:Remove(player)records[player]=nil end
+ return controller
 end
 
 -- ---------------------------------------------------------------------------
@@ -498,6 +587,84 @@ end
 -- Public lobby summaries (allowlist ONLY - never leaks reserved ids / internals)
 -- ---------------------------------------------------------------------------
 
+-- Reservation rows are a bounded internal ledger. Old records without
+-- tokens get a single grace window anchored to CreatedAt, NEVER a moving
+-- LastHeartbeat; once converted, legacy PendingUserIds is only a mirror.
+function VoyageData.memberIds(record: any): { number }
+ local out,seen={},{}
+ for _,uid in ipairs(type(record.MemberUserIds)=="table"and record.MemberUserIds or {})do
+  if VoyageData.validateUserId(uid) and not seen[uid]then seen[uid]=true;out[#out+1]=uid end
+ end
+ return out
+end
+function VoyageData.memberBookingMatches(record: any,uid: number,bookingId: string?): boolean
+ for _,row in ipairs(type(record.MemberBookings)=="table"and record.MemberBookings or {})do
+  if type(row)=="table"and row.UserId==uid then return row.BookingId==bookingId end
+ end
+ -- Existing already-accepted legacy members may have no token; only the
+ -- legacy nil token can match, never an unrelated new reservation.
+ return bookingId==nil and table.find(VoyageData.memberIds(record),uid)~=nil
+end
+function VoyageData.pruneMemberBookings(record: any): ()
+ local rows,seen={},{};local members=VoyageData.memberIds(record)
+ for _,row in ipairs(type(record.MemberBookings)=="table"and record.MemberBookings or {})do
+  if type(row)=="table"and table.find(members,row.UserId)and not seen[row.UserId]then
+   seen[row.UserId]=true;rows[#rows+1]={UserId=row.UserId,BookingId=VoyageData.validateSessionId(row.BookingId)}
+  end
+ end
+ record.MemberBookings=rows
+end
+function VoyageData.activeReservations(record: any,now: number): { any }
+ local out,seen={},{};local members=VoyageData.memberIds(record);for _,uid in ipairs(members)do seen[uid]=true end
+ local ttl=getConfig().LobbyReservationTTLSeconds;local capacity=VoyageData.normalizeCapacity(record.Capacity)or 0
+ local function add(uid,bookingId,expiry,legacy)
+  if #out+#members>=capacity or not VoyageData.validateUserId(uid)or seen[uid]or not VoyageData.isFiniteNumber(expiry)or expiry<=now or expiry>now+ttl+5 then return end
+  if not (VoyageData.validateSessionId(bookingId)or (legacy==true and bookingId==nil))then return end
+  seen[uid]=true;out[#out+1]={UserId=uid,BookingId=bookingId,ExpiresAt=expiry,Legacy=legacy==true}
+ end
+ if type(record.PendingReservations)=="table"then
+  for _,row in ipairs(record.PendingReservations)do if type(row)=="table"then add(row.UserId,row.BookingId,row.ExpiresAt,row.Legacy)end end
+ elseif VoyageData.isFiniteNumber(record.CreatedAt)then
+  for _,uid in ipairs(type(record.PendingUserIds)=="table"and record.PendingUserIds or {})do add(uid,nil,record.CreatedAt+ttl,true)end
+ end
+ return out
+end
+function VoyageData.pruneReservations(record: any,now: number): any
+ local updated=VoyageData.copyTable(record);updated.MemberUserIds=VoyageData.memberIds(record);updated.MemberCount=#updated.MemberUserIds
+ updated.PendingReservations=VoyageData.activeReservations(record,now);updated.PendingUserIds={}
+ for _,row in ipairs(updated.PendingReservations)do table.insert(updated.PendingUserIds,row.UserId)end
+ VoyageData.pruneMemberBookings(updated)
+ return updated
+end
+function VoyageData.setReservations(record: any,rows: { any }): ()
+ record.PendingReservations=rows;record.PendingUserIds={};for _,row in ipairs(rows)do table.insert(record.PendingUserIds,row.UserId)end
+end
+function VoyageData.findReservation(record: any,uid: number,now: number): any
+ for _,row in ipairs(VoyageData.activeReservations(record,now))do if row.UserId==uid then return row end end
+ return nil
+end
+function VoyageData.removeReservation(record: any,uid: number,bookingId: string?): boolean
+ local rows=record.PendingReservations or {};for i,row in ipairs(rows)do
+  if row.UserId==uid and row.BookingId==bookingId then table.remove(rows,i);VoyageData.setReservations(record,rows);return true end
+ end
+ return false
+end
+function VoyageData.promoteMissingHost(record: any,now: number,nameFor: any): boolean
+ local members=VoyageData.memberIds(record)
+ if #members==0 or table.find(members,record.HostUserId)or VoyageData.findReservation(record,record.HostUserId,now)then return false end
+ record.HostUserId=members[1];record.HostDisplayName=VoyageData.sanitizeDisplayName(nameFor and nameFor(members[1])or "Sailor")
+ record.HostEpoch=(if VoyageData.isFiniteNumber(record.HostEpoch)then record.HostEpoch else 0)+1
+ return true
+end
+function VoyageData.joinAvailability(record: any,now: number): (boolean,string?,number,number)
+ local c=getConfig();local members=VoyageData.memberIds(record);local reserved=VoyageData.activeReservations(record,now);local capacity=VoyageData.normalizeCapacity(record.Capacity)
+ local occupied=#members+#reserved
+ if record.Visibility~=c.Visibilities.Public or not capacity then return false,"Closed",#reserved,occupied end
+ if record.State~=c.States.Open then return false,if record.State==c.States.Countdown then "Countdown"else "Closed",#reserved,occupied end
+ if not table.find(members,record.HostUserId)then return false,"HostPending",#reserved,occupied end
+ if occupied>=capacity then return false,"Full",#reserved,occupied end
+ return true,nil,#reserved,occupied
+end
 function VoyageData.sanitizePublicLobbySummary(record: any, now: number, ttlSeconds: number?): LobbySummary?
 	if type(record) ~= "table" then
 		return nil
@@ -521,9 +688,10 @@ function VoyageData.sanitizePublicLobbySummary(record: any, now: number, ttlSeco
 		return nil
 	end
 
+	local joinable,joinReason,reservedCount,occupiedCount=VoyageData.joinAvailability(record,now)
 	local memberCount = 0
 	if type(record.MemberUserIds) == "table" then
-		memberCount = #VoyageData.copyNumberList(record.MemberUserIds)
+		memberCount = #VoyageData.memberIds(record)
 	elseif VoyageData.isFiniteNumber(record.MemberCount) then
 		memberCount = math.floor(record.MemberCount)
 	end
@@ -538,6 +706,10 @@ function VoyageData.sanitizePublicLobbySummary(record: any, now: number, ttlSeco
 		LobbyId = lobbyId,
 		HostDisplayName = VoyageData.sanitizeDisplayName(record.HostDisplayName),
 		MemberCount = memberCount,
+		ReservedCount=math.clamp(reservedCount,0,capacity),
+		OccupiedCount=math.clamp(math.max(occupiedCount,memberCount),0,capacity),
+		Joinable=joinable,
+		JoinReason=joinReason,
 		Capacity = capacity,
 		State = record.State,
 		Visibility = "Public",
@@ -633,6 +805,9 @@ function VoyageData.buildLobbyState(fields: any, includeInviteCode: boolean?): L
 		LaunchAt = nil,
 		SessionId = nil,
 		Message = nil,
+		CanInvite = source.CanInvite==true,
+		CanRetryLaunch = source.CanRetryLaunch==true,
+		LaunchFailed = source.LaunchFailed==true,
 	}
 
 	if includeInviteCode == true then
@@ -793,6 +968,7 @@ function VoyageData.newLobbyRecord(params: any): LobbyDirectoryRecord
 	return {
 		LobbyId = params.LobbyId,
 		HostUserId = math.floor(params.HostUserId),
+		HostEpoch=0,
 		HostDisplayName = VoyageData.sanitizeDisplayName(params.HostDisplayName),
 		ReservedLobbyServerId = params.ReservedLobbyServerId,
 		PlaceId = if VoyageData.isFiniteNumber(params.PlaceId) then params.PlaceId else c.LobbyPlaceId,
@@ -800,6 +976,8 @@ function VoyageData.newLobbyRecord(params: any): LobbyDirectoryRecord
 		MemberCount = 0,
 		MemberUserIds = {},
 		PendingUserIds = { math.floor(params.HostUserId) },
+		PendingReservations = {{UserId=math.floor(params.HostUserId),BookingId=VoyageData.validateSessionId(params.HostBookingId),ExpiresAt=createdAt+c.LobbyReservationTTLSeconds,Legacy=params.HostBookingId==nil}},
+		MemberBookings = {},
 		State = c.States.Open,
 		Visibility = visibility,
 		InviteCode = VoyageData.sanitizeInviteCode(params.InviteCode) or VoyageData.makeInviteCode(),

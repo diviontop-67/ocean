@@ -35,7 +35,7 @@ local proof,override=nil,nil
 local capture=Service.new({Now=function()return now end,Vehicle=vehicle,Aquarium=aquarium,Encounter=encounter,ClearPath=function()return true end,
  Environment=function()return event:Snapshot()end,
  SonarSites=function(uid)return override or research:Snapshot(uid)end,
- OnSonar=function(_,p)proof=p end})
+ OnSonar=function(_,p)proof=p;return true end})
 local sequence=0
 local function scan()
  sequence+=1

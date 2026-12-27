@@ -198,25 +198,17 @@ local function removeSoloRecord(sessionId: string): ()
 	if map == nil then
 		return
 	end
-	local ok, err = VoyageData.removeAsync(map, sessionId, 2, 0.15)
+	local ok, _, _, err = VoyageData.updateAsync(map,sessionId,function(old,sortKey)
+		if type(old)~="table"or old.SessionId~=sessionId or old.Mode~="Solo"or old.State~="Launching"or #VoyageData.copyNumberList(old.ArrivedUserIds)>0 then return nil end
+		local updated=VoyageData.copyTable(old);updated.State="Closed"
+		return updated,sortKey
+	end,Config.SoloSessionTTLSeconds,2,0.15)
 	if not ok then
 		warn("[VoyageMenuServer] solo session rollback failed: " .. tostring(err))
 	end
 end
 
-local function rollbackLobbyCreation(lobbyId: string): ()
-	local map = getDirectoryMap()
-	if map == nil then
-		return
-	end
-	local ok, err = VoyageData.removeAsync(map, lobbyId, Config.MemoryStoreMaxAttempts, Config.MemoryStoreBackoffBaseSeconds)
-	if not ok then
-		warn("[VoyageMenuServer] lobby creation rollback failed: " .. tostring(err))
-		setLastError("Lobby rollback failed")
-	end
-end
-
-local function rollbackJoinPending(lobbyId: string, userId: number): ()
+local function rollbackJoinPending(lobbyId: string, userId: number, bookingId: string, created: boolean?): ()
 	local map = getDirectoryMap()
 	if map == nil then
 		return
@@ -228,17 +220,12 @@ local function rollbackJoinPending(lobbyId: string, userId: number): ()
 		if type(oldValue) ~= "table" then
 			return nil
 		end
-		local pending = VoyageData.copyNumberList(oldValue.PendingUserIds)
-		local index = table.find(pending, userId)
-		if index == nil then
-			return nil
-		end
-		table.remove(pending, index)
+		local updated = VoyageData.pruneReservations(oldValue,Workspace:GetServerTimeNow())
+		if not VoyageData.removeReservation(updated,userId,bookingId) then return nil end
 		changed = true
-		local updated = VoyageData.copyTable(oldValue)
-		updated.PendingUserIds = pending
-		updated.MemberUserIds = VoyageData.copyNumberList(oldValue.MemberUserIds)
-		updated.MemberCount = #updated.MemberUserIds
+		-- A delayed creator failure may have an already accepted sailor.
+		-- Never delete that live crew; expire only this exact booking.
+		if created==true and #updated.MemberUserIds==0 then updated.State=States.Closed end
 		updated.LastHeartbeat = oldValue.LastHeartbeat
 		updated.Expiry = oldValue.Expiry
 		return updated, oldSortKey or oldValue.CreatedAt or now
@@ -301,7 +288,7 @@ local playerLobby = {} :: { [number]: string }
 local pendingInvites = {} :: { [number]: { lobbyId: string, inviteId: string } }
 local lastActiveLobbyId: string? = nil
 
-local beginLocalLaunch: (any, number) -> ()
+local beginLocalLaunch: (any, number, boolean?) -> ()
 local handleLocalLaunchFailure: (any, number, string?) -> ()
 local cancelLocalCountdown: (any, string?) -> boolean
 local deleteLocalLobby: (any, any?, boolean?) -> ()
@@ -394,6 +381,9 @@ local function buildLocalLobbyState(lobby: any): any
 		LaunchAt = lobby.launchAt,
 		SessionId = lobby.sessionId,
 		Message = lobby.message,
+		CanInvite = lobby.state==States.Open and #lobby.memberOrder<lobby.capacity,
+		CanRetryLaunch = lobby.state==States.Launching and lobby.launchFailed==true and lobby.retryBlocked~=true,
+		LaunchFailed=lobby.state==States.Launching and lobby.launchFailed==true,
 	}, true)
 end
 
@@ -516,6 +506,10 @@ local function createLocalLobby(player: any, capacity: number): any?
 		gameServerId = nil :: string?,
 		sessionExpectedUserIds = nil :: { number }?,
 		sessionCreatedAt = nil :: number?,
+		sessionHostUserId = nil :: number?,
+		transferStarted = false,
+		launchAttemptId = nil :: string?,
+		retryBlocked = false,
 		message = nil :: string?,
 		generation = 0,
 		launchToken = 0,
@@ -631,6 +625,10 @@ cancelLocalCountdown = function(lobby: any, message: string?): boolean
 	lobby.gameServerId = nil
 	lobby.sessionExpectedUserIds = nil
 	lobby.sessionCreatedAt = nil
+	lobby.sessionHostUserId = nil
+	lobby.transferStarted = false
+	lobby.launchAttemptId = nil
+	lobby.retryBlocked = false
 	lobby.message = nil
 	lobby.launchFailed = false
 	publishLocalLobbyState(lobby)
@@ -658,14 +656,14 @@ handleLocalLaunchFailure = function(lobby: any, token: number, detail: string?):
 	end
 	lobby.launchToken += 1
 	lobby.generation += 1
-	lobby.state = States.Open
+	-- Freeze the original roster and destination once a transfer can have
+	-- begun. Retry missing sailors into that same live session, not a new
+	-- countdown/server. Explicit leaving is still available on failure.
+	lobby.state = States.Launching
 	lobby.launchAt = nil
-	lobby.sessionId = nil
-	lobby.gameServerId = nil
-	lobby.sessionExpectedUserIds = nil
-	lobby.sessionCreatedAt = nil
-	lobby.launchFailed = false
-	lobby.message = "Voyage could not begin — try again"
+	lobby.launchAttemptId=nil
+	lobby.launchFailed = true
+	lobby.message = if lobby.retryBlocked then "The original voyage is unavailable. Leave the crew to start a new voyage." else "The voyage could not begin — retry the same voyage."
 	publishLocalLobbyState(lobby)
 	for _, userId in ipairs(lobby.memberOrder) do
 		local memberPlayer = findPlayerByUserId(userId)
@@ -677,8 +675,8 @@ end
 
 local spawnLocalCountdownWorker: (any, number) -> ()
 
-beginLocalLaunch = function(lobby: any, generation: number): ()
-	if localLobbies[lobby.lobbyId] ~= lobby or lobby.generation ~= generation or lobby.state ~= States.Countdown then
+beginLocalLaunch = function(lobby: any, generation: number, isRetry: boolean?): ()
+	if localLobbies[lobby.lobbyId] ~= lobby or lobby.generation ~= generation or (isRetry==true and lobby.state~=States.Launching or isRetry~=true and lobby.state~=States.Countdown) then
 		return
 	end
 	local lobbyId = lobby.lobbyId
@@ -726,6 +724,7 @@ beginLocalLaunch = function(lobby: any, generation: number): ()
 		lobby.gameServerId = gameServerId
 		lobby.sessionExpectedUserIds = roster
 		lobby.sessionCreatedAt = Workspace:GetServerTimeNow()
+		lobby.sessionHostUserId=lobby.hostUserId
 	end
 
 	local sessions = getSessionsMap()
@@ -741,32 +740,30 @@ beginLocalLaunch = function(lobby: any, generation: number): ()
 		GameServerId = lobby.gameServerId,
 		PlaceId = Config.GamePlaceId,
 		ExpectedUserIds = lobby.sessionExpectedUserIds,
-		HostUserId = lobby.hostUserId,
+		HostUserId = lobby.sessionHostUserId,
 		State = "Launching",
 		CreatedAt = lobby.sessionCreatedAt,
 		TTLSeconds = Config.VoyageSessionTTLSeconds,
 	})
+	local rejectedOriginal=false
 	local sessionTransform = function(oldValue: any, oldSortKey: any): (any, any?)
+		rejectedOriginal=false
+		if localLobbies[lobbyId]~=lobby or lobby.launchToken~=token then return nil end
+		if oldValue==nil and lobby.transferStarted then rejectedOriginal=true;return nil end
 		local updated = VoyageData.copyTable(baseRecord)
 		if type(oldValue) == "table" then
-			updated.ArrivedUserIds = VoyageData.copyNumberList(oldValue.ArrivedUserIds)
-			if oldValue.State == "Active" then
-				updated.State = "Active"
-			end
-			if VoyageData.isFiniteNumber(oldValue.CreatedAt) then
-				updated.CreatedAt = oldValue.CreatedAt
-			end
-			local oldExpected = VoyageData.copyNumberList(oldValue.ExpectedUserIds)
-			if #oldExpected > 0 then
-				updated.ExpectedUserIds = oldExpected
-			end
+			local expected=VoyageData.copyNumberList(oldValue.ExpectedUserIds)
+			if oldValue.SessionId~=baseRecord.SessionId or oldValue.GameServerId~=baseRecord.GameServerId or oldValue.LobbyId~=lobbyId or oldValue.PlaceId~=Config.GamePlaceId or oldValue.Mode~="Multiplayer" or oldValue.HostUserId~=baseRecord.HostUserId or (oldValue.State~="Launching"and oldValue.State~="Active") or not VoyageData.isFresh(oldValue,Workspace:GetServerTimeNow(),Config.VoyageSessionTTLSeconds) or #expected~=#baseRecord.ExpectedUserIds then rejectedOriginal=true;return nil end
+			for i,uid in ipairs(expected)do if uid~=baseRecord.ExpectedUserIds[i]then rejectedOriginal=true;return nil end end
+			updated=VoyageData.copyTable(oldValue)
+		elseif oldValue~=nil then rejectedOriginal=true;return nil
 		end
 		local now = Workspace:GetServerTimeNow()
 		updated.LastHeartbeat = now
 		updated.Expiry = now + Config.VoyageSessionTTLSeconds
 		return updated, oldSortKey or updated.CreatedAt or now
 	end
-	local sessionOk, _, _, sessionErr = VoyageData.updateAsync(
+	local sessionOk, savedSession, _, sessionErr = VoyageData.updateAsync(
 		sessions,
 		lobby.sessionId,
 		sessionTransform,
@@ -774,14 +771,28 @@ beginLocalLaunch = function(lobby: any, generation: number): ()
 		Config.MemoryStoreMaxAttempts,
 		Config.MemoryStoreBackoffBaseSeconds
 	)
-	if not sessionOk then
+	if not sessionOk or type(savedSession)~="table" then
+		if localLobbies[lobbyId]~=lobby or lobby.launchToken~=token then return end
+		if sessionOk and rejectedOriginal then lobby.retryBlocked=true end
 		handleLocalLaunchFailure(lobby, token, "Session record write failed: " .. tostring(sessionErr))
 		return
 	end
+	if localLobbies[lobbyId]~=lobby or lobby.launchToken~=token then return end
+	-- Only still-present original sailors without a confirmed arrival are
+	-- eligible on retry, including host-first or guest-first displacement.
+	crew={};local arrived=VoyageData.copyNumberList(savedSession.ArrivedUserIds)
+	for _,uid in ipairs(lobby.sessionExpectedUserIds)do
+		local memberPlayer=findPlayerByUserId(uid)
+		if lobby.members[uid] and memberPlayer and not table.find(arrived,uid)then table.insert(crew,memberPlayer)end
+	end
+	if #crew==0 then lobby.retryBlocked=true;handleLocalLaunchFailure(lobby,token,"No unarrived sailors remain");return end
+	local attemptId=VoyageData.generateGuid(HttpService)
+	if not attemptId then handleLocalLaunchFailure(lobby,token,"Launch attempt identity unavailable");return end
+	lobby.launchAttemptId=attemptId
 
 	local options = Instance.new("TeleportOptions")
 	options.ReservedServerId = lobby.gameServerId
-	options:SetTeleportData(VoyageData.gameTeleportData(lobbyId, lobby.sessionId))
+	options:SetTeleportData(VoyageData.gameTeleportData(lobbyId, lobby.sessionId,attemptId))
 
 	for _, memberPlayer in ipairs(crew) do
 		VoyageData.safeFire(Remotes.VoyagePreparing, memberPlayer, "Setting sail…")
@@ -789,6 +800,7 @@ beginLocalLaunch = function(lobby: any, generation: number): ()
 	publishLocalLobbyState(lobby)
 
 	local ok, err = pcall(function()
+		lobby.transferStarted=true
 		TeleportService:TeleportAsync(Config.GamePlaceId, crew, options)
 	end)
 	if not ok then
@@ -839,7 +851,7 @@ end
 local function handleRequestInviteList(player: any): ()
 	local candidates = {}
 	local lobby = getPlayerLocalLobby(player)
-	if lobby ~= nil and lobby.hostUserId == player.UserId then
+	if lobby ~= nil and lobby.hostUserId == player.UserId and lobby.state==States.Open and #lobby.memberOrder<lobby.capacity then
 		for _, candidate in ipairs(Players:GetPlayers()) do
 			local userId = candidate.UserId
 			if userId ~= player.UserId
@@ -1077,7 +1089,7 @@ local function handleLeaveLocalLobby(player: any): ()
 		sendError(player, "You are not aboard a crew lobby.")
 		return
 	end
-	if lobby.state == States.Launching then
+	if lobby.state == States.Launching and not lobby.launchFailed then
 		sendError(player, "The voyage is already setting sail.")
 		return
 	end
@@ -1113,6 +1125,7 @@ local function handleStartLocalCountdown(lobby: any, player: any): ()
 		sendError(player, "The countdown is already underway.")
 		return
 	elseif lobby.state == States.Launching then
+		if lobby.launchFailed and not lobby.retryBlocked then lobby.launchFailed=false;beginLocalLaunch(lobby,lobby.generation,true);return end
 		sendError(player, "The voyage is already setting sail.")
 		return
 	elseif lobby.state ~= States.Open then
@@ -1135,6 +1148,7 @@ local function handleStartLocalCountdown(lobby: any, player: any): ()
 	lobby.gameServerId = nil
 	lobby.sessionExpectedUserIds = nil
 	lobby.sessionCreatedAt = nil
+	lobby.sessionHostUserId=nil;lobby.transferStarted=false;lobby.launchAttemptId=nil;lobby.retryBlocked=false
 	lobby.message = nil
 	lobby.launchFailed = false
 	lobby.launchToken += 1
@@ -1202,11 +1216,14 @@ end
 -- ---------------------------------------------------------------------------
 
 TeleportService.TeleportInitFailed:Connect(function(player: any, teleportResult: any, errorMessage: any, placeId: any, teleportOptions: any)
+	local data=VoyageData.failureTeleportData(teleportOptions)
 	local guard = guards[player]
 	local pending = if guard ~= nil then guard.pendingTeleport else nil
 	if pending == nil then
 		local lobby = getPlayerLocalLobby(player)
-		if lobby ~= nil and lobby.state == States.Launching then
+		if lobby ~= nil and lobby.state == States.Launching and data and placeId==Config.GamePlaceId
+			and data.mode=="Multiplayer"and data.lobbyId==lobby.lobbyId and data.sessionId==lobby.sessionId
+			and lobby.launchAttemptId~=nil and data.attemptId==lobby.launchAttemptId then
 			local structured = string.format(
 				"LocalLaunch TeleportInitFailed player=%s result=%s place=%s message=%s",
 				tostring(player.UserId),
@@ -1218,6 +1235,12 @@ TeleportService.TeleportInitFailed:Connect(function(player: any, teleportResult:
 		end
 		return
 	end
+	if not data or data.attemptId~=pending.attemptId then return end
+	if pending.kind=="Solo"then
+		if placeId~=Config.GamePlaceId or data.mode~="Solo"or data.sessionId~=pending.sessionId then return end
+	else
+		if placeId~=Config.LobbyPlaceId or data.mode~="MultiplayerLobby"or data.lobbyId~=pending.lobbyId or data.bookingId~=pending.bookingId then return end
+	end
 	local structured = string.format(
 		"TeleportInitFailed player=%s result=%s place=%s message=%s",
 		tostring(player.UserId),
@@ -1228,29 +1251,41 @@ TeleportService.TeleportInitFailed:Connect(function(player: any, teleportResult:
 	warn("[VoyageMenuServer] " .. structured)
 	setLastError(structured)
 
-	if pending.kind == "Solo" then
-		removeSoloRecord(pending.sessionId)
-		guard.pendingTeleport = nil
-		guard.busy = false
-		sendError(player, "The tide would not carry you out — try again.")
-	elseif pending.kind == "CreateLobby" then
-		rollbackLobbyCreation(pending.lobbyId)
-		if guard.activeLobbyId == pending.lobbyId then
-			guard.activeLobbyId = nil
-		end
-		guard.pendingTeleport = nil
-		guard.busy = false
-		sendError(player, "Could not open your crew lobby — try again.")
-	elseif pending.kind == "JoinLobby" then
-		rollbackJoinPending(pending.lobbyId, pending.userId)
-		guard.pendingTeleport = nil
-		guard.busy = false
-		sendError(player, "Could not join that crew — try again.")
-	else
-		guard.pendingTeleport = nil
-		guard.busy = false
+	-- Retire the exact operation before a yielding MemoryStore rollback.
+	-- Keep the busy guard until rollback completes; duplicate callbacks and
+	-- watchdogs cannot clear or report against a newer operation.
+	guard.pendingTeleport=nil
+	local message
+	if pending.kind=="Solo" then
+		removeSoloRecord(pending.sessionId);message="The tide would not carry you out — try again."
+	elseif pending.kind=="CreateLobby" then
+		rollbackJoinPending(pending.lobbyId,pending.hostUserId,pending.bookingId,true)
+		if guard.activeLobbyId==pending.lobbyId then guard.activeLobbyId=nil end
+		message="Could not open your crew lobby — try again."
+	elseif pending.kind=="JoinLobby" then
+		rollbackJoinPending(pending.lobbyId,pending.userId,pending.bookingId)
+		message="Could not join that crew — try again."
 	end
+	if guards[player]~=guard then return end
+	guard.busy=false
+	if message then sendError(player,message)end
 end)
+
+-- Silent failure cannot leave a source player busy forever. Only the
+-- exact still-pending operation may clear its own guard/reservation.
+local function watchPending(player,guard,pending)
+	task.delay(Config.LaunchWatchdogSeconds,function()
+		if player.Parent==nil or guards[player]~=guard or guard.pendingTeleport~=pending then return end
+		guard.pendingTeleport=nil
+		if pending.kind=="Solo"then removeSoloRecord(pending.sessionId)
+		else rollbackJoinPending(pending.lobbyId,pending.userId or pending.hostUserId,pending.bookingId,pending.kind=="CreateLobby")
+			if guard.activeLobbyId==pending.lobbyId then guard.activeLobbyId=nil end
+		end
+		if guards[player]~=guard then return end
+		guard.busy=false
+		sendError(player,"The voyage transfer did not finish — try again.")
+	end)
+end
 
 -- ---------------------------------------------------------------------------
 -- RequestSoloVoyage
@@ -1323,10 +1358,13 @@ local function handleRequestSoloVoyage(player: any): ()
 		end
 	end
 
+	if player.Parent==nil or guards[player]~=guard then return end
 	guard.pendingTeleport = {
 		kind = "Solo",
 		sessionId = sessionId,
+		attemptId = sessionId,
 	}
+	local pending=guard.pendingTeleport
 	sendPreparing(player, "Charting a course for open water…")
 
 	-- Studio local Play cannot teleport to the same place; hand off in-place so
@@ -1343,19 +1381,21 @@ local function handleRequestSoloVoyage(player: any): ()
 
 	local options = Instance.new("TeleportOptions")
 	options.ReservedServerId = reservedServerId
-	options:SetTeleportData(VoyageData.soloTeleportData(sessionId))
+	options:SetTeleportData(VoyageData.soloTeleportData(sessionId,pending.attemptId))
 
 	local ok, err = pcall(function()
 		TeleportService:TeleportAsync(Config.GamePlaceId, { player }, options)
 	end)
 	if not ok then
+		if guard.pendingTeleport~=pending then return end
 		guard.pendingTeleport = nil
-		guard.busy = false
 		removeSoloRecord(sessionId)
+		if guards[player]~=guard then return end
+		guard.busy = false
 		warn("[VoyageMenuServer] solo TeleportAsync failed: " .. tostring(err))
 		setLastError("Solo teleport failed: " .. tostring(err))
 		sendError(player, "The tide would not carry you out — try again.")
-	end
+	elseif guard.pendingTeleport==pending then watchPending(player,guard,pending)end
 	-- On success keep guard.busy / pendingTeleport until PlayerRemoving or TeleportInitFailed.
 end
 
@@ -1503,7 +1543,8 @@ local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: a
 
 	local lobbyId = VoyageData.generateGuid(HttpService)
 	local lobbyServerId = VoyageData.generateGuid(HttpService)
-	if lobbyId == nil or lobbyServerId == nil then
+	local bookingId=VoyageData.generateGuid(HttpService)
+	if lobbyId == nil or lobbyServerId == nil or bookingId==nil then
 		guard.busy = false
 		setLastError("GUID generation failed during CreateLobby")
 		sendError(player, "Could not open your crew lobby — try again.")
@@ -1520,6 +1561,7 @@ local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: a
 		Capacity = capacity,
 		Visibility = visibility,
 		CreatedAt = now,
+		HostBookingId=bookingId,
 	})
 
 	local stored, storeErr = VoyageData.setAsync(
@@ -1539,23 +1581,30 @@ local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: a
 		return
 	end
 
+	if player.Parent==nil or guards[player]~=guard then rollbackJoinPending(lobbyId,player.UserId,bookingId,true);return end
 	guard.activeLobbyId = lobbyId
 	guard.pendingTeleport = {
 		kind = "CreateLobby",
 		lobbyId = lobbyId,
 		hostUserId = player.UserId,
+		bookingId=bookingId,
+		attemptId=bookingId,
 	}
+	local pending=guard.pendingTeleport
 	sendPreparing(player, "Opening your crew lobby…")
 
 	local options = Instance.new("TeleportOptions")
 	options.ReservedServerId = lobbyServerId
-	options:SetTeleportData(VoyageData.lobbyTeleportData(lobbyId))
+	options:SetTeleportData(VoyageData.lobbyTeleportData(lobbyId,bookingId,bookingId))
 
 	local ok, err = pcall(function()
 		TeleportService:TeleportAsync(Config.LobbyPlaceId, { player }, options)
 	end)
 	if not ok then
-		rollbackLobbyCreation(lobbyId)
+		if guard.pendingTeleport~=pending then return end
+		guard.pendingTeleport=nil
+		rollbackJoinPending(lobbyId,player.UserId,bookingId,true)
+		if guards[player]~=guard then return end
 		if guard.activeLobbyId == lobbyId then
 			guard.activeLobbyId = nil
 		end
@@ -1564,7 +1613,7 @@ local function handleCreateLobby(player: any, rawCapacity: any, rawVisibility: a
 		warn("[VoyageMenuServer] lobby TeleportAsync failed: " .. tostring(err))
 		setLastError("Lobby teleport failed: " .. tostring(err))
 		sendError(player, "Could not open your crew lobby — try again.")
-	end
+	elseif guard.pendingTeleport==pending then watchPending(player,guard,pending)end
 end
 
 -- ---------------------------------------------------------------------------
@@ -1606,6 +1655,9 @@ local function handleJoinLobby(player: any, rawLobbyId: any): ()
 
 	local userId = player.UserId
 	local now = Workspace:GetServerTimeNow()
+	local bookingId=VoyageData.generateGuid(HttpService)
+	if not bookingId then guard.busy=false;sendError(player,"Could not reserve a seat — try again.");return end
+	local bookingExpiry=now+Config.LobbyReservationTTLSeconds
 	local rejectionReason: string? = nil
 
 	local transform = function(oldValue: any, oldSortKey: any): (any, any?)
@@ -1633,23 +1685,22 @@ local function handleJoinLobby(player: any, rawLobbyId: any): ()
 			return nil
 		end
 
-		local memberIds = VoyageData.copyNumberList(oldValue.MemberUserIds)
-		local pendingIds = VoyageData.copyNumberList(oldValue.PendingUserIds)
-		if table.find(memberIds, userId) ~= nil or table.find(pendingIds, userId) ~= nil then
+		local at=Workspace:GetServerTimeNow()
+		local updated=VoyageData.pruneReservations(oldValue,at)
+		local memberIds=updated.MemberUserIds
+		local existing=VoyageData.findReservation(updated,userId,at)
+		if existing and existing.BookingId==bookingId then return updated,oldSortKey or updated.CreatedAt or now end
+		if table.find(memberIds, userId) ~= nil or existing then
 			rejectionReason = "You are already booked on that crew."
 			return nil
 		end
-		local capacity = VoyageData.normalizeCapacity(oldValue.Capacity) or Config.DefaultCapacity
-		if #memberIds + #pendingIds >= capacity then
-			rejectionReason = "That crew is already full."
+		local joinable,reason=VoyageData.joinAvailability(updated,at)
+		if not joinable or at>=bookingExpiry then
+			rejectionReason = if reason=="Full"then "That crew is already full."elseif reason=="HostPending"then "The captain has not reached the crew yet."else "That crew is no longer available."
 			return nil
 		end
-		table.insert(pendingIds, userId)
-
-		local updated = VoyageData.copyTable(oldValue)
-		updated.MemberUserIds = memberIds
-		updated.PendingUserIds = pendingIds
-		updated.MemberCount = #memberIds
+		table.insert(updated.PendingReservations,{UserId=userId,BookingId=bookingId,ExpiresAt=bookingExpiry})
+		VoyageData.setReservations(updated,updated.PendingReservations)
 		updated.LastHeartbeat = oldValue.LastHeartbeat
 		updated.Expiry = oldValue.Expiry
 		return updated, oldSortKey or oldValue.CreatedAt or now
@@ -1676,7 +1727,8 @@ local function handleJoinLobby(player: any, rawLobbyId: any): ()
 		return
 	end
 
-	if not VoyageData.listContains(updated.PendingUserIds, userId) then
+	local booked=VoyageData.findReservation(updated,userId,Workspace:GetServerTimeNow())
+	if not booked or booked.BookingId~=bookingId then
 		guard.busy = false
 		sendError(player, "Could not join that crew — try again.")
 		return
@@ -1684,35 +1736,42 @@ local function handleJoinLobby(player: any, rawLobbyId: any): ()
 
 	local reservedLobbyServerId = updated.ReservedLobbyServerId
 	if type(reservedLobbyServerId) ~= "string" or reservedLobbyServerId == "" then
-		rollbackJoinPending(lobbyId, userId)
+		rollbackJoinPending(lobbyId, userId,bookingId)
 		guard.busy = false
 		setLastError("Lobby record missing ReservedLobbyServerId")
 		sendError(player, "That crew is no longer available.")
 		return
 	end
 
+	if player.Parent==nil or guards[player]~=guard then rollbackJoinPending(lobbyId,userId,bookingId);return end
 	guard.pendingTeleport = {
 		kind = "JoinLobby",
 		lobbyId = lobbyId,
 		userId = userId,
+		bookingId=bookingId,
+		attemptId=bookingId,
 	}
+	local pending=guard.pendingTeleport
 	sendPreparing(player, "Joining the crew…")
 
 	local options = Instance.new("TeleportOptions")
 	options.ReservedServerId = reservedLobbyServerId
-	options:SetTeleportData(VoyageData.lobbyTeleportData(lobbyId))
+	options:SetTeleportData(VoyageData.lobbyTeleportData(lobbyId,bookingId,bookingId))
 
 	local teleOk, teleErr = pcall(function()
 		TeleportService:TeleportAsync(Config.LobbyPlaceId, { player }, options)
 	end)
 	if not teleOk then
-		rollbackJoinPending(lobbyId, userId)
+		if guard.pendingTeleport~=pending then return end
+		guard.pendingTeleport=nil
+		rollbackJoinPending(lobbyId, userId,bookingId)
+		if guards[player]~=guard then return end
 		guard.pendingTeleport = nil
 		guard.busy = false
 		warn("[VoyageMenuServer] join TeleportAsync failed: " .. tostring(teleErr))
 		setLastError("Join teleport failed: " .. tostring(teleErr))
 		sendError(player, "Could not join that crew — try again.")
-	end
+	elseif guard.pendingTeleport==pending then watchPending(player,guard,pending)end
 end
 
 -- ---------------------------------------------------------------------------

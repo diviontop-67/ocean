@@ -29,6 +29,17 @@ local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local player = Players.LocalPlayer
+-- Return retry must remain reachable even when Game admission fails and
+-- ordinary title/loading logic returns early. This overlay uses actual
+-- authoritative return attributes, never a fabricated Menu mode.
+task.spawn(function()
+	local folder=ReplicatedStorage:WaitForChild("Menu",30)
+	local module=folder and folder:WaitForChild("MenuReturnOverlay",10)
+	if module then
+		local ok,overlay=pcall(require,module)
+		if ok and type(overlay)=="table"then pcall(overlay.Start,{Player=player,ReplicatedStorage=ReplicatedStorage})end
+	end
+end)
 local poolDebug = Workspace:FindFirstChild("PoolDebug")
 if poolDebug == nil then
 	poolDebug = Instance.new("Folder")

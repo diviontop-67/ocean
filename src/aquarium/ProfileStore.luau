@@ -58,9 +58,51 @@ function S:ReadBaitUnlocks(uid)
  if not cached or cached.Revision~=e.Data.Revision then cached=R.BaitUnlocks(e.Data);e.BaitUnlocks=cached end
  return {Recipes=table.clone(cached.Recipes),Revision=cached.Revision}
 end
+-- Hot vehicle checks use exact lease-protected scalar evidence, never a
+-- private owner view, whole inventory copy, forecast or DataStore request.
+function S:ReadBoardingProof(uid)
+ local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end
+ local p=e.Data;return {OwnerUserId=p.OwnerUserId,ActiveFrame=p.ActiveFrame,Revision=p.Revision,
+  CrashRecoveryId=p.CrashRecovery and p.CrashRecovery.EscrowId}
+end
+function S:ReadOwnsFrame(uid,id)
+ local e=self.Entries[uid];return self:HasActiveLease(uid)and e.Data.OwnedFrames[id]~=nil
+end
+function S:ReadAutoStabilisePreference(uid)
+ local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end
+ return e.Data.Preferences.AutoStabilise
+end
+function S:ReadSpecimenTank(uid,id)
+ local e=self.Entries[uid];if not self:HasActiveLease(uid)or not P.Id(id)then return nil end
+ local s=e.Data.Specimens[id];return s and s.TankId or nil
+end
+function S:PublicView(uid,displayNow)
+ local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end
+ return R.PublicPlotView(e.Data,self:_now(),displayNow)
+end
+function S:ReadResearchState(uid)
+ local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end
+ local identity=e.ResearchIdentity;local at=self:_now()
+ if not identity or identity.Data~=e.Data then
+  e.ResearchIdentity=setmetatable({Data=e.Data},{__mode='v'});e.ResearchEvidence=R.ResearchEvidence(e.Data);e.ResearchAt=nil
+ end
+ -- Exact integer server second preserves any actual UTC/day rollover and
+ -- time-dependent tutorial/forecast, without recomputing every vehicle tick.
+ if e.ResearchAt~=at then e.ResearchCache=R.ResearchView(e.Data,at,e.ResearchEvidence);e.ResearchAt=at end
+ return P.Copy(e.ResearchCache)
+end
 function S:CaptureView(uid)
  local e=self.Entries[uid];if not self:HasActiveLease(uid)then return nil end
- return R.CaptureView(e.Data)
+ -- Each confirmed load/transaction/renewal replaces the data table. This
+ -- identity cache never observes speculative/unacknowledged mutations;
+ -- callers receive detached bounded DTOs and cannot poison the cache.
+ local identity=e.CaptureViewIdentity
+ if not identity or identity.Data~=e.Data then
+  -- Weak identity does not retain an obsolete full inventory while a
+  -- docked owner makes changes without subsequently entering capture.
+  e.CaptureViewIdentity=setmetatable({Data=e.Data},{__mode='v'});e.CaptureViewCache=R.CaptureView(e.Data)
+ end
+ return P.Copy(e.CaptureViewCache)
 end
 function S:ReadCanSecureSpecimen(uid,speciesId,sizeClass,frameId,count,schoolSizes,expeditionId)
  local e=self.Entries[uid];if not self:HasActiveLease(uid)then return false,'ProfileUnavailable'end
@@ -105,7 +147,7 @@ function S:RenewOwnLease(uid)
   return true,{Recovered=true,Pending=false,Committed=receipt~=nil,Receipt=if receipt then P.Copy(receipt.Result)else nil}
  end
  if ok and rejection then
-  if rejection=='LeaseLost'or rejection=='RevisionRegression'or rejection=='TransactionConflict'then e.Ready=false;e.RecoveryDenied=true;return false,'LeaseLost'end
+  if rejection=='LeaseLost'or rejection=='RevisionRegression'or rejection=='TransactionConflict'then e.Ready=false;e.RecoveryDenied=true;e.RecoveryDeniedReason=rejection;return false,'LeaseLost'end
   return false,rejection
  end
  return false,'SavePending'
@@ -236,6 +278,33 @@ function S:ResolveMatchingPending(uid,key,fingerprint)
  if e.PendingKey~=key then return false,'SavePending'end
  if e.PendingFingerprint~=fingerprint then return false,'SavePending'end
  return self:ResolvePending(uid)
+end
+-- Exact, detached authoritative receipt only; never expose mutable cache
+-- or regard a missing receipt after a lease outage as a successful mutation.
+function S:ReadReceipt(uid,key)
+ local e=self.Entries[uid];if not self:HasActiveLease(uid)or not e or type(key)~="string"then return nil end
+ local r=e.Data.Receipts[key];return if type(r)=="table"then P.Copy(r)else nil
+end
+function S:IsFinalizedExpedition(uid,expeditionId)
+ local e=self.Entries[uid];return self:HasActiveLease(uid)and e~=nil and P.IsFinalized(e.Data,expeditionId)or false
+end
+function S:HasPendingTransaction(uid,key,fp)
+ local e=self.Entries[uid];return e~=nil and e.PendingKey==key and e.PendingFingerprint==fp
+end
+-- Only a confirmed same-token renewal denial is terminal; a transient
+-- expiry or failed backend call is never permission to discard a lease.
+function S:TerminalLeaseLoss(uid)
+ local e=self.Entries[uid]
+ return e~=nil and e.RecoveryDenied==true,e and e.RecoveryDeniedReason
+end
+function S:DetachLostLease(uid)
+ local e=self.Entries[uid]
+ if not e or not e.RecoveryDenied then return false,"LeaseNotTerminal"end
+ if e.Busy then return false,"ProfileBusy"end
+ -- No backend call and no stale profile write, even if another token now
+ -- owns this account. The caller separately retires verified local proof.
+ self.Entries[uid]=nil
+ return true
 end
 function S:Checkpoint(uid)
 	local e=self.Entries[uid];if not e or not e.Data then return false,'ProfileUnavailable'end

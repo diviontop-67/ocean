@@ -98,6 +98,42 @@ local function setLastError(message: any): ()
 	Workspace:SetAttribute("VoyageLastError", VoyageData.truncateMessage(message, Config.MaxMessageLength))
 end
 
+local returner=VoyageData.newReturnController({Scope="game",Now=function()return Workspace:GetServerTimeNow()end,Delay=task.delay,
+ NewOptions=function()return Instance.new("TeleportOptions")end,Teleport=TeleportService,Remote=Remotes.ReturnState,OnError=setLastError})
+TeleportService.TeleportInitFailed:Connect(function(player,_,errorMessage,placeId,options)
+ if runtimeMode=="Game"then returner:Failure(player,placeId,options,tostring(errorMessage))end
+end)
+
+-- Keep a genuinely occupied multiplayer destination available to missing
+-- original sailors. Never resurrect an absent/closed record or extend a
+-- session on behalf of a source lobby that merely claims it is alive.
+local heartbeatRunning=false
+local function ensureSessionHeartbeat()
+ if heartbeatRunning then return end;heartbeatRunning=true
+ task.spawn(function()
+  while true do
+   task.wait(Config.LobbyHeartbeatSeconds)
+   local live={};for player,row in pairs(accepted)do if player.Parent~=nil and row.mode=="Multiplayer"then live[row.sessionId]=true end end
+   if next(live)==nil then break end
+   local map=getSessionsMap();if not map then continue end
+   for sid in pairs(live)do
+    VoyageData.updateAsync(map,sid,function(old,sortKey)
+     if type(old)~="table"or old.SessionId~=sid or old.Mode~="Multiplayer"or old.State~="Active"or old.PlaceId~=Config.GamePlaceId then return nil end
+     local has=false;for player,row in pairs(accepted)do if player.Parent~=nil and row.sessionId==sid and VoyageData.listContains(old.ArrivedUserIds,row.userId)then has=true;break end end
+     if not has then return nil end
+     local at=Workspace:GetServerTimeNow();if not VoyageData.isFresh(old,at,Config.VoyageSessionTTLSeconds)then return nil end
+     local nextRecord=VoyageData.copyTable(old);nextRecord.LastHeartbeat=at;nextRecord.Expiry=at+Config.VoyageSessionTTLSeconds
+     return nextRecord,sortKey or old.CreatedAt or at
+    end,Config.VoyageSessionTTLSeconds,Config.MemoryStoreMaxAttempts,Config.MemoryStoreBackoffBaseSeconds)
+   end
+  end
+  heartbeatRunning=false
+ end)
+end
+Remotes.RetryReturn.OnServerEvent:Connect(function(player)
+ if runtimeMode=="Game"then returner:Retry(player)end
+end)
+
 local function rejectArrival(player: any, message: any): ()
 	local text = VoyageData.truncateMessage(message, Config.MaxMessageLength)
 	if text == "" then
@@ -109,28 +145,11 @@ local function rejectArrival(player: any, message: any): ()
 	Workspace:SetAttribute("VoyageLastError", text)
 	VoyageData.safeFire(Remotes.VoyageError, player, text)
 
-	local options = Instance.new("TeleportOptions")
-	options:SetTeleportData(VoyageData.returnTeleportData(text))
-	local ok, err = pcall(function()
-		TeleportService:TeleportAsync(Config.MenuPlaceId, { player }, options)
-	end)
-	if not ok then
-		warn("[VoyageGameValidator] return-to-menu teleport failed: " .. tostring(err))
-		task.delay(Config.TeleportInitRetryDelaySeconds, function()
-			if player.Parent == nil then
-				return
-			end
-			local retryOk = pcall(function()
-				TeleportService:TeleportAsync(Config.MenuPlaceId, { player }, options)
-			end)
-			if not retryOk then
-				warn("[VoyageGameValidator] return-to-menu retry failed for " .. tostring(player.UserId))
-			end
-		end)
-	end
+	returner:Start(player,"rejected",text,text)
 end
 
 local function acceptPlayer(player: any, mode: string, sessionId: string): ()
+	if player.Parent==nil then return end
 	accepted[player] = {
 		mode = mode,
 		sessionId = sessionId,
@@ -141,6 +160,7 @@ local function acceptPlayer(player: any, mode: string, sessionId: string): ()
 	player:SetAttribute("VoyageError", nil)
 	Workspace:SetAttribute("VoyageRuntimeMode", "Game")
 	Workspace:SetAttribute("VoyageLastError", nil)
+	if mode=="Multiplayer"then ensureSessionHeartbeat()end
 end
 
 --- SourcePlaceId allowlist with same-place reserved-server fallback.
@@ -295,13 +315,16 @@ local function validateMultiplayerArrival(player: any, joinData: any, parsed: an
 			rejectionReason = "This voyage is no longer available."
 			return nil
 		end
-		if oldValue.Mode ~= nil and oldValue.Mode ~= "Multiplayer" then
+		if player.Parent==nil or oldValue.SessionId~=parsed.sessionId or oldValue.Mode~="Multiplayer" then
 			rejectionReason = "This voyage is no longer available."
 			return nil
 		end
 		if oldValue.LobbyId ~= nil and oldValue.LobbyId ~= parsed.lobbyId then
 			rejectionReason = "This voyage does not match your crew."
 			return nil
+		end
+		if type(game.PrivateServerId)=="string"and game.PrivateServerId~=""and oldValue.GameServerId~=game.PrivateServerId then
+			rejectionReason="This voyage does not match your destination.";return nil
 		end
 		if oldValue.PlaceId ~= nil and oldValue.PlaceId ~= Config.GamePlaceId then
 			rejectionReason = "This voyage is no longer available."
@@ -310,6 +333,9 @@ local function validateMultiplayerArrival(player: any, joinData: any, parsed: an
 		if oldValue.State == "Closed" then
 			rejectionReason = "This voyage has already ended."
 			return nil
+		end
+		if oldValue.State~="Launching"and oldValue.State~="Active"then
+			rejectionReason="This voyage is no longer available.";return nil
 		end
 		if VoyageData.isFiniteNumber(oldValue.Expiry) and now > oldValue.Expiry then
 			rejectionReason = "This voyage has expired."
@@ -378,6 +404,7 @@ end
 -- ---------------------------------------------------------------------------
 
 local function onPlayerAdded(player: any): ()
+	if accepted[player]or returner:Has(player)then return end
 	local joinData = VoyageData.getJoinData(player)
 	local teleportData = if joinData ~= nil then joinData.TeleportData else nil
 	local parsed = VoyageData.parseTeleportData(teleportData)
@@ -402,6 +429,7 @@ end
 
 local function onPlayerRemoving(player: any): ()
 	accepted[player] = nil
+	returner:Remove(player)
 end
 
 Players.PlayerAdded:Connect(onPlayerAdded)

@@ -251,10 +251,10 @@ function Service:_capacity(uid,s,species,speciesId,sizeClass,count,schoolSizes)
 	-- Exact canonical integer game mass/count/water check is supplied by the
 	-- leased Aquarium owner service. No client kg/size can be submitted.
 	if self.O.Aquarium.CanSecureSpecimen and speciesId and sizeClass then
-		local ok,why,detail=self.O.Aquarium:CanSecureSpecimen(uid,s.PlotGeneration,s.FrameId,speciesId,sizeClass,count or 1,schoolSizes,s.ExpeditionId)
+		local ok,capacityWhy,detail=self.O.Aquarium:CanSecureSpecimen(uid,s.PlotGeneration,s.FrameId,speciesId,sizeClass,count or 1,schoolSizes,s.ExpeditionId)
 		if not ok then
-			local reason=reasonOf(why)
-			s.CapacityDetail=type(detail)=="table" and detail or type(why)=="table" and why or nil
+			local reason=reasonOf(capacityWhy)
+			s.CapacityDetail=type(detail)=="table" and detail or type(capacityWhy)=="table" and capacityWhy or nil
 			return false,reason
 		end
 	end
@@ -549,22 +549,24 @@ function Service:Handle(uid,payload)
 		if now<s.NextSonarAt then return false,"SonarCooling" end
 		local range=SonarCue.Range(a.SonarRange)
 		if not range or not finite(now) then return false,"SonarUnavailable" end
-		s.NextSonarAt=now+SonarCue.Cooldown
-		s.SonarAt=now;s.SonarOrigin=a.Pose.Position;s.SonarRangeEffective=range;s.Sonar={}
-		local origin=s.SonarOrigin
+		-- Stage the prospective accepted pulse locally. Its exact emitted proof
+		-- must be retained by the research owner BEFORE publishing or starting
+		-- cooldown; a saturated proof lane is explicit backpressure, not loss.
+		local scan={PlotGeneration=s.PlotGeneration,Sonar={}}
+		local origin=a.Pose.Position
 		local storm=self.O.Encounter.EventAt and self.O.Encounter:EventAt(origin,a.WaterType,a.RegionId)=="Stormfront"
 		-- Closest genuine special clues reserve <=2 slots. Every platform
 		-- displays the same final eight accepted contacts. Build research
 		-- proof only from the exact emitted creature rows, never from hidden,
 		-- out-of-range, over-cap or obstructed preliminary candidates.
-		self:_sonarSpecials(uid,a,s,range,storm,now)
+		self:_sonarSpecials(uid,a,scan,range,storm,now)
 		local count,hasPebblefin=0,false;local observedZones={}
 		local seen={}
 		-- The actual registry hard-caps 128 entities and Search sorts by
 		-- distance/immutable ID. Scan once per accepted five-second pulse;
 		-- blocked near candidates cannot hide a legitimate farther echo.
 		for _,e in ipairs(self.O.Encounter:Search(uid,origin,a.WaterType,range,128,false)) do
-			if #s.Sonar>=SonarCue.MaxContacts then break end
+			if #scan.Sonar>=SonarCue.MaxContacts then break end
 			local definition=Catalog.Get(e.SpeciesId)
 			if not definition or not validId(e.Id) or seen[e.Id] or self.O.Encounter:Get(e.Id)~=e
 				or not self.O.Encounter:CanSee(uid,e) or e.Claim or e.WaterType~=a.WaterType
@@ -578,12 +580,16 @@ function Service:Handle(uid,payload)
 			local size=definition.Boss and "Giant signal" or e.SizeClass=="Large" and "Large signal" or e.SizeClass=="Small" and "Small signal" or "Medium signal"
 			local echo=SonarCue.Echo(origin,e.Position,range,range,storm,now,"Creature",definition.Rarity,threat,size)
 			if echo then
-				seen[e.Id]=true;table.insert(s.Sonar,echo);count+=1
+				seen[e.Id]=true;table.insert(scan.Sonar,echo);count+=1
 				if e.SpeciesId=="PEBBLEFIN" then hasPebblefin=true end
 				if not definition.Boss then observedZones[e.ZoneId]=true end
 			end
 		end
-		if self.O.OnSonar then pcall(self.O.OnSonar,uid,{SessionId=s.SessionId,Sequence=s.Sequence,HasPebblefin=hasPebblefin,Count=count,ObservedZones=observedZones}) end
+		if self.O.OnSonar then
+			local called,accepted,why=pcall(self.O.OnSonar,uid,{SessionId=s.SessionId,Sequence=s.Sequence,HasPebblefin=hasPebblefin,Count=count,ObservedZones=observedZones})
+			if not called or accepted~=true then return false,if called and type(why)=="string"then why else "ResearchUnavailable" end
+		end
+		s.NextSonarAt=now+SonarCue.Cooldown;s.SonarAt=now;s.SonarOrigin=origin;s.SonarRangeEffective=range;s.Sonar=scan.Sonar
 		return true
 	elseif action=="Cancel" then
 		if s.Phase=="IDLE" then return true end
@@ -826,7 +832,22 @@ function Service:OnCreatureHit(uid,generation,kind)
 	return false
 end
 function Service:VerifyAcceptedGearUse(uid,generation,itemId,amount,proof) return self.Control:VerifyAcceptedGearUse(uid,generation,itemId,amount,proof) end
+function Service:HasPendingGearUse(uid) return self.Control:HasPending(uid) end
 function Service:FlushGearUse(uid) return self.Control:FlushUser(uid) end
+function Service:DetachLostLease(uid,plotGeneration)
+	-- Only the verified terminal-token-loss bootstrap may use this. No
+	-- unresolved accepted receipt is re-authorized under a replacement lease.
+	local p=self.Pending[uid];local s=self.Sessions[uid]
+	if p and (p.Session.PlotGeneration~=plotGeneration or p.InFlight) then return false end
+	if s and s.PlotGeneration~=plotGeneration then return false end
+	if not self.Control:DetachProgress(uid,plotGeneration) then return false end
+	if p then self:_retirePending(p) -- immutable unknown outcome: quarantine, no reusable fish
+	elseif s then self:_reset(uid,s,"LeaseLost");self.Sessions[uid]=nil end
+	if self.O.Encounter.RetirePrivateBoss then self.O.Encounter:RetirePrivateBoss(uid) end
+	if self.O.Encounter.RemoveLure then self.O.Encounter:RemoveLure(uid) end
+	self.Control:Remove(uid);self.RequestBudget[uid]=nil
+	return true
+end
 function Service:RemovePlayer(uid)
 	-- A pending durable write retains its server claim. Otherwise the attempt
 	-- was never sealed and it can safely be released on disconnect.

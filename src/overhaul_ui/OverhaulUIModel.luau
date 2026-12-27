@@ -68,7 +68,7 @@ function U:profile(s)
  if s.SessionId~=nil and s.SessionId~=self.SessionId then return false end
  local old=self.Private
  if old and (s.Generation<old.Generation or (s.Generation==old.Generation and s.Revision<old.Revision)) then return false end
- if old and (s.Generation~=old.Generation or s.PlotId~=old.PlotId) then self.Pending=nil;self.LastReceipt=nil;self.ViewedPlot=nil;self.Research=nil;self.Merchant=nil;self.MerchantRevision=nil;self.PassState=nil;self.PassQuote=nil;self.MoneyChoice=nil end
+ if old and (s.Generation~=old.Generation or s.PlotId~=old.PlotId) then self.Pending=nil;self.PendingCrashExpedition=nil;self.LastReceipt=nil;self.ViewedPlot=nil;self.Research=nil;self.Merchant=nil;self.MerchantRevision=nil;self.PassState=nil;self.PassQuote=nil;self.MoneyChoice=nil end
  self.Private=s;return true
 end
 -- Retention surfaces only consume accepted private snapshots. The client
@@ -194,15 +194,29 @@ end
 function U:receipt(ack)
  if type(ack)~="table" or not self.Pending or ack.RequestId~=self.Pending.RequestId or ack.Sequence~=self.Pending.Sequence then return false end
  if ack.Generation~=nil and ack.Generation~=self.Pending.Generation then return false end
+ local pending=self.Pending
+ local deciding=pending.Action=="ResolveCrash"
+ if deciding and ack.Ok==true then
+  local r=ack.Result;local payload=pending.Payload
+  if type(r)~="table"or r.Action~="ResolveCrash"or r.Resolved~=true or r.EscrowId~=payload.EscrowId or r.Choice~=payload.Choice
+   or (self.PendingCrashExpedition and r.ExpeditionId~=self.PendingCrashExpedition)then return false end
+ end
  if type(ack.State)=="table" then self:profile(ack.State) end
  self.LastReceipt={Ok=ack.Ok==true,Reason=safeString(ack.Reason,if ack.Ok then "Confirmed" else "Unavailable",100),Result=ack.Result,Revision=ack.Revision,RequestId=ack.RequestId}
- if not ({SavePending=true,ProfileBusy=true,SaveUnavailable=true,Retry=true,LeaseLost=true,LeaseExpired=true})[ack.Reason] then self.Pending=nil end;return true
+ local transient=({SavePending=true,ProfileBusy=true,SaveUnavailable=true,ProfileUnavailable=true,BudgetLow=true,Retry=true,RateLimited=true,LeaseLost=true,LeaseExpired=true,CrashSettlementPending=true})[ack.Reason]==true
+ -- A differently delivered checkpoint may remove the offer before the exact
+ -- decision reply arrives. A retry rejection is not proof the paid choice
+ -- failed or succeeded. Keep the immutable original request available.
+ local uncertainDecision=deciding and ack.Ok~=true and not self:crashOffer()
+  and ({NoCrashRecovery=true,StaleCrashRecovery=true,StaleSequence=true,SequenceMismatch=true})[ack.Reason]==true
+ if not transient and not uncertainDecision then self.Pending=nil;self.PendingCrashExpedition=nil end
+ return true
 end
 function U:beginOwner(action,payload,requestId)
  local p=self.Private
  if not p or not nonempty(action) or not nonempty(requestId) or self.Pending or not finite(p.NextSequence) or not self:canOwnerAction(action,payload) then return nil end
  local cmd={Generation=p.Generation,Sequence=p.NextSequence,RequestId=requestId,Action=action,Payload=if type(payload)=="table" then payload else {}}
- self.Pending=cmd;return cmd
+ self.Pending=cmd;self.PendingCrashExpedition=if action=="ResolveCrash"and type(p.CrashRecovery)=="table"then p.CrashRecovery.ExpeditionId else nil;return cmd
 end
 function U:retryOwner()return self.Pending end
 function U.isCrash(v)
@@ -211,7 +225,7 @@ end
 function U:mode()
  local v=self.Vehicle;local c=self.Capture
  if U.isCrash(v) then return "Crash" end
- if v and v.Phase=="Docked" and (v.CrashRecoveryPending==true or (v.LastRecovery=="Crash" and v.DockBusy==true) or (self.Private and type(self.Private.CrashRecovery)=="table")) then return "Recovery" end
+ if v and v.Phase=="Docked" and (v.CrashRecoveryPending==true or (v.LastRecovery=="Crash" and v.DockBusy==true) or (self.Private and type(self.Private.CrashRecovery)=="table") or (self.Pending and self.Pending.Action=="ResolveCrash")) then return "Recovery" end
  if v and not terminal[v.Phase] then
   if (v.Phase=="Capture") or (c and activeCapture[c.Phase]) then return if c and c.Target and c.Target.SpeciesId=="MIREMAW" then "Boss" else "Capture" end
   local t=c and c.Target or (self.Selection and self.Selection.Target)
@@ -346,6 +360,8 @@ function U:guidance(input,now,catalog,touchSteer)
  local step=t.Id;local earnAgain=(step=="Income" or step=="Upgrade") and t.Target=="BoardingPoint";local exhibitAgain=step=="Income" and t.Target=="OwnAquarium";if c and type(c.Hold)=="table" then return nil end;local a=self:primary(now);local key=if input=="Touch" then "TAP" elseif input=="Gamepad" then "PRESS A" else "CLICK";local bindings=p and p.ControlBindings or {};local function press(action,fallback)return "PRESS "..string.upper(bindings[action] or fallback)end;local southpaw=p and p.Preferences and p.Preferences.GamepadPreset=="Southpaw"
  if (step=="Board" or earnAgain) and v.Phase=="Docked" then
   if v.CanBoard then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key) end
+  if v.BoardReason=="EquippedVisualUnavailable"then if self:nearMerchant("GearDealer")then return uiGuide("Primary",key)end;return worldGuide("Merchant","CHECK GEAR","GearDealer")end
+  if v.BoardReason=="SubmarineUnavailable"or v.BoardReason=="FrameUnavailable"or v.BoardReason=="AdmissionUnavailable"or v.BoardReason=="DockBusy"then return nil end
   return worldGuide("Board","GO TO DOCK")
  elseif step=="Move" and v.Phase=="Flight" then
   if input=="Touch" then return uiGuide("LeftStick","MOVE") end
@@ -433,8 +449,12 @@ function U:primary(now)
  if mode=="Dock" and v and v.Phase=="Docking" then return {Label="DOCKING…",Enabled=false,Reason="Docking in progress"}end
  if mode=="Dock" and step=="Upgrade" and targetHint=="OwnRegister" then return {Label="FIND REGISTER",Action="Guide:Register",Enabled=true}end
  if mode=="Dock" and (step=="Choose" or (step=="Income" and not earnAgain)) then return {Label="FIND AQUARIUM",Action="VisitHome",Enabled=p~=nil}end
+ if mode=="Dock" and v and v.Phase=="Docked" and v.CanBoard~=true then
+  if v.BoardReason=="EquippedVisualUnavailable"then return {Label="CHECK GEAR",Action="Guide:Merchant",TargetId="GearDealer",Enabled=true,Reason="EquippedVisualUnavailable"}end
+  if v.BoardReason=="SubmarineUnavailable"or v.BoardReason=="FrameUnavailable"or v.BoardReason=="AdmissionUnavailable"or v.BoardReason=="DockBusy"then return {Label="SUBMARINE LOADING",Enabled=false,Reason=v.BoardReason}end
+ end
  if mode=="Dock" and (step=="Board" or earnAgain) and v and v.Phase=="Docked" and v.CanBoard~=true then return {Label="FIND DOCK",Action="Guide:Board",Enabled=true}end
- if mode=="Dock" then return {Label="BOARD "..(v and tostring(v.FrameId):gsub("%-%d+$","") or "SUBMARINE"),Action="Board",Enabled=v~=nil and (v.CanBoard==true or self.Context.CanBoard==true) and v.Phase=="Docked" and v.DockBusy~=true,Sub=if v then "Launch from the dock" else "Connecting to your submarine…"} end
+ if mode=="Dock" then return {Label="BOARD "..(v and tostring(v.FrameId):gsub("%-%d+$","") or "SUBMARINE"),Action="Board",Enabled=v~=nil and v.CanBoard==true and v.Phase=="Docked" and v.DockBusy~=true,Sub=if v then "Launch from the dock" else "Connecting to your submarine…"} end
  if not v then return {Label="CONNECTING…",Enabled=false} end
  if c and c.Phase=='CHALLENGE' then local d=U.challengeView(c,now);return {Label='HOLD',Action='Capture:ChallengeHold',Enabled=d~=nil and d.CanHold==true}end
  if c and (c.Phase=="DEPLOY" or c.Phase=="RETRIEVING") then return {Label=if c.Phase=="DEPLOY" then "DEPLOYING…" else "SECURING…",Enabled=false} end

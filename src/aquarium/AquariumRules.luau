@@ -429,8 +429,15 @@ end
 function R.SecureSpecimen(p,speciesId,sizeClass,frameId,schoolCount,quality,now,schoolSizes,expeditionId)
  if quality~='Secure' and quality~='Perfect' then return false,'InvalidQuality'end
  local ok,mass=R.CanSecureSpecimen(p,speciesId,sizeClass,frameId,schoolCount,schoolSizes,expeditionId);if not ok then return false,mass end
- local species=C.Species[speciesId];R.Accrue(p,now)
- local id='Specimen_'..p.OwnerUserId..'_'..p.NextSpecimen;p.NextSpecimen+=1
+ -- Never overwrite an occupied key or reuse a known durable historical
+ -- serial, even if a malformed imported profile bypassed reconciliation.
+ -- All rejection occurs before accrual, research, XP or cargo mutation.
+ if not P.Int(p.NextSpecimen,1,1e12-1)then return false,'SpecimenCounterExhausted'end
+ if not P.Int(p.SpecimenHighWater,0,1e12)then return false,'InvalidSpecimenHighWater'end
+ local id='Specimen_'..p.OwnerUserId..'_'..p.NextSpecimen
+ if p.Specimens[id]~=nil then return false,'SpecimenIdCollision'end
+ if p.NextSpecimen<=P.HighestSpecimenSerial(p)then return false,'SpecimenCounterRegression'end
+ local species=C.Species[speciesId];R.Accrue(p,now);p.SpecimenHighWater=p.NextSpecimen;p.NextSpecimen+=1
  local s={Id=id,SpeciesId=speciesId,SizeClass=sizeClass,Count=schoolCount,Quality=quality,Location='Pod',CapturedAt=now,MassGrams=mass,SchoolSizes=schoolSizes,ExpeditionId=expeditionId};p.Specimens[id]=s
  local old=p.FishIndex[speciesId];local first=old==nil;local best=C.SchoolBestSize(sizeClass,schoolCount,schoolSizes)
  if first then old={FirstAt=now,BestSize=best,Count=0};p.FishIndex[speciesId]=old;if not species.Apex then p.ResearchStars+=1 end end
@@ -611,6 +618,66 @@ function R.CaptureView(p)
   PodMassKg=mass/1000,LargePodMassKg=large/1000,PodMassCapacityKg=cap/1000,LargePodMassCapacityKg=largeCap/1000,
   PodMassRemainingKg=math.max(0,cap-mass)/1000,LargePodMassRemainingKg=math.max(0,largeCap-large)/1000,PodFishCount=fish,LargePodFishCount=giant,CargoOverLimit=mass>cap or large>largeCap,Gear=Gear.View(p)}
 end
+-- Public plot state is a bounded projection of actual exhibits. The same
+-- accrual/forecast is applied to a detached small profile so time-dependent
+-- visitor milestones, level and treat expiry remain identical to R.View.
+-- No stored/pod/escrow inventory, private receipts or owner quests are sent.
+local function boundedAccrued(p,now,evidence)
+ local copy={OwnerUserId=p.OwnerUserId,Revision=p.Revision,Coins=p.Coins,ResearchStars=p.ResearchStars,Tier=p.Tier,ActiveFrame=p.ActiveFrame,
+  Aquarium=P.Copy(p.Aquarium),Quests=P.Copy(p.Quests),Milestones=P.Copy(p.Milestones),OwnedFrames=P.Copy(p.OwnedFrames),
+  Trophies=P.Copy(p.Trophies),Specimens={},Tutorial=P.Copy(p.Tutorial),CrashRecovery=P.Copy(p.CrashRecovery),
+  LegacyReturning=p.Migration and (p.Migration.LegacyProfileFound==true or p.Migration.LegacyFishingFound==true)or false}
+ for _,t in pairs(copy.Aquarium.Tanks)do local id=t.SpecimenId;if id then copy.Specimens[id]=P.Copy(p.Specimens[id])end end
+ for id,s in pairs(evidence or {})do copy.Specimens[id]=P.Copy(s)end
+ R.Accrue(copy,now);return copy
+end
+function R.PublicPlotView(p,now,displayNow)
+ local copy=boundedAccrued(p,now)
+ local a=copy.Aquarium;local forecast=R.Forecast(copy,now);local variety,rare={},0
+ local public={OwnerUserId=p.OwnerUserId,Name=a.Name,Rooms=a.Rooms,Tanks={},Decorations=a.Decorations,
+  VisitorsPerMin=forecast.VisitorsPerMin,VisibleVisitorTarget=if forecast.VisitorsPerMin>0 then math.min(C.VisibleVisitorCap,math.max(1,math.ceil(forecast.VisitorsPerMin/2)))else 0,
+  Revision=p.Revision,Level=a.Level,Accreditation=a.Accreditation,AccreditationName=Growth.View(copy).Name,
+  TrophyTitle=if copy.Trophies.MiremawKeeper then C.MiremawTrophyTitle else nil}
+ local featured=a.FeaturedSpecimenId and copy.Specimens[a.FeaturedSpecimenId]
+ if featured then local def=C.Species[featured.SpeciesId];public.Featured={SpeciesId=featured.SpeciesId,SizeClass=featured.SizeClass,Rarity=def.Rarity,Name=def.Name}end
+ for id,t in pairs(a.Tanks)do
+  local specimen=t.SpecimenId and copy.Specimens[t.SpecimenId];local row={RoomId=t.RoomId,WaterType=t.WaterType,SizeClass=t.SizeClass}
+  if specimen then
+   local def=C.Species[specimen.SpeciesId];variety[specimen.SpeciesId]=true;if def.Rarity=='Rare'or def.Apex then rare+=1 end
+   row.Specimen={SpeciesId=specimen.SpeciesId,SizeClass=specimen.SizeClass,Count=specimen.Count,Quality=specimen.Quality,
+    Featured=a.FeaturedSpecimenId==specimen.Id,TreatActive=(a.TreatUntil[specimen.Id]or 0)>(displayNow or now),TreatEndsAt=a.TreatUntil[specimen.Id]}
+  end
+  public.Tanks[id]=row
+ end
+ public.Prestige=count(a.Rooms)*10+count(variety)*3+rare*5+count(a.Decorations)
+ return public
+end
+-- Only actual pod rows and the existence of one stored specimen affect
+-- TutorialView's Return/Income branch. Derive this once per confirmed data
+-- identity; the clock-dependent read never scans the full collection again.
+function R.ResearchEvidence(p)
+ local evidence={};local stored=false
+ for id,s in pairs(p.Specimens)do
+  if s.Location=='Pod'or (s.Location=='Stored'and not stored)then evidence[id]=P.Copy(s);if s.Location=='Stored'then stored=true end end
+ end
+ return evidence
+end
+function R.ResearchView(p,now,evidence)
+ local copy=boundedAccrued(p,now,evidence or R.ResearchEvidence(p))
+ local tutorial=R.TutorialView(copy)
+ local quests={DailyKey=copy.Quests.Daily.Key,Daily={},Achievements={}}
+ for _,kind in ipairs({'Daily','Achievements'})do
+  local source=copy.Quests[kind]
+  for _,def in ipairs(C.QuestTemplates(kind,source.Key,source.Version,source.FocusZone))do
+   if (kind=='Daily'and (def.Id=='Sonar5'or def.Id=='FieldJournal'))or (kind=='Achievements'and def.Id=='FirstContact')then
+    table.insert(quests[kind],{Id=def.Id,Goal=def.Goal,Progress=C.QuestProgress(def,source.Counters),Claimed=source.Claims[def.Id]==true,ZoneId=def.ZoneId,PeriodKey=source.Key})
+   end
+  end
+ end
+ return {OwnerUserId=p.OwnerUserId,Revision=p.Revision,ActiveFrame=p.ActiveFrame,Tier=copy.Tier,
+  Surveys={SaltwaterSurvey=copy.Milestones.SaltwaterSurvey==true,DeepGrottoSurvey=copy.Milestones.DeepGrottoSurvey==true},
+  Tutorial={Id=tutorial.Id,Skipped=tutorial.Skipped},Quests=quests}
+end
 function R.View(p,now)
 	local copy={}; for k,v in pairs(p) do if k~='Receipts' and k~='ReceiptOrder' and k~='Migration' then copy[k]=P.Copy(v) end end; R.Accrue(copy,now); local forecast=R.Forecast(copy,now,true)
 	copy.Aquarium.VisitorsPerMin=forecast.VisitorsPerMin; copy.Aquarium.CoinsPerMin=forecast.CoinsPerMin; copy.Aquarium.AttractionPoints=forecast.AttractionPoints; copy.Aquarium.RoomFlowCap=forecast.RoomFlowCap;copy.Aquarium.AccreditationView=Growth.View(copy);copy.Aquarium.Ticket=forecast.Ticket
@@ -630,7 +697,7 @@ function R.View(p,now)
   copy.LegacyAccount={Found=migration.LegacyProfileFound or migration.LegacyFishingFound,Archived=true,CompatibleSettings=P.Copy(migration.CompatibleSettings),UnlockedCosmetics=if legacy then P.Copy(legacy.UnlockedCosmetics) else nil,EquippedCosmetics=if legacy then P.Copy(legacy.EquippedCosmetics) else nil}
  end
  if copy.CrashRecovery then local e=copy.CrashRecovery;e.MassKg=e.MassGrams/1000;e.CanAfford=copy.Coins>=e.Cost;e.Specimens={};for _,s in pairs(copy.Specimens)do if s.Location=='CrashEscrow'then table.insert(e.Specimens,P.Copy(s))end end;table.sort(e.Specimens,function(a,b)return a.Id<b.Id end)end
- copy.FinalizedExpeditions=nil;copy.Receipts=nil; copy.ReceiptOrder=nil;copy.Analytics=nil; copy.Migration=nil; copy.NextSpecimen=nil; copy.Milestones=nil; copy.FirstExhibits=nil
+ copy.FinalizedExpeditions=nil;copy.Receipts=nil; copy.ReceiptOrder=nil;copy.Analytics=nil; copy.Migration=nil; copy.NextSpecimen=nil;copy.SpecimenHighWater=nil; copy.Milestones=nil; copy.FirstExhibits=nil
 	return copy
 end
 return R

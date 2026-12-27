@@ -86,12 +86,17 @@ function Service:_canDock(s)
 		and s.Motion.Velocity.Magnitude<=C.DockMaxSpeed
 end
 function Service:_canBoard(s)
-	if s.Phase~="Docked"or s.DockBusy or not self:_admitted(s)then return false end
-	local ok,value=safe(self.Deps.CanBoard,s.Uid,s.PlotId,s.DockPose,s.Frame.Id)
-	return ok and value==true
+	if s.Phase~="Docked"then return false,"OwnDockBoardingRequired"end
+	if s.DockBusy then return false,"DockBusy"end
+	if not self:_admitted(s)then return false,"AdmissionUnavailable"end
+	local ok,value,reason=safe(self.Deps.CanBoard,s.Uid,s.PlotId,s.DockPose,s.Frame.Id,s.Handle)
+	if not ok then return false,"BoardingUnavailable"end
+	if value~=true then return false,type(reason)=="string"and reason or "OwnDockBoardingRequired"end
+	return true,nil
 end
 function Service:_snapshot(s)
 	local region=self:_region(s.Motion.Pose.Position)
+	local canBoard,boardReason=self:_canBoard(s)
 	local leaseActive=ACTIVE[s.Phase]==true and s.Lease.ReceivedAt~=nil and self:_now()-s.Lease.ReceivedAt<=s.Lease.Seconds
 	local drive=if leaseActive then math.clamp(Vector3.new(s.Lease.Input.Strafe,s.Lease.Input.Heave,s.Lease.Input.Surge).Magnitude,0,1)else 0
 	return table.freeze({
@@ -102,7 +107,7 @@ function Service:_snapshot(s)
 		WaterType=if region then region.WaterType else "Unknown",DepthMeters=self:_depth(s.Motion.Pose.Position),
 		Hull=s.Hull,Shield=s.Shield,HullMax=s.Frame.Hull,ShieldMax=s.Frame.Shield,
 		SonarRange=s.Frame.SonarRange or 90,RoleScale=s.Frame.RoleScale or 1,OrdinaryCapacity=s.Frame.OrdinaryCapacity,LargeCapacity=s.Frame.LargeCapacity,PressureResistance=s.Frame.PressureResistance or 0,
-		AutoStabilise=s.AutoStabilise,SearchLightBright=s.SearchLightBright,DockId=s.PlotId,CanBoard=self:_canBoard(s),CanDock=self:_canDock(s),
+		AutoStabilise=s.AutoStabilise,SearchLightBright=s.SearchLightBright,DockId=s.PlotId,CanBoard=canBoard,BoardReason=boardReason,CanDock=self:_canDock(s),
 		DockDistance=(s.Motion.Pose.Position-s.DockPose.Position).Magnitude,DockPosition=s.DockPose.Position,DockBusy=s.DockBusy==true,
 		LastAckSequence=s.Lease.Sequence,BlockReason=s.BlockReason,
 		CrashSequence=s.CrashSequence,CrashEndsAt=s.CrashEndsAt,LastRecovery=s.LastRecovery,
@@ -465,9 +470,14 @@ end
 function Service:_action(s,action,value,now)
 	if action=="Board"then
 		if value~=nil then return false,"UnexpectedValue" end
-		if not self:_canBoard(s)then return false,"OwnDockBoardingRequired" end
-		local ok,accepted=safe(self.Deps.OnBoard,s.Uid,s.Handle,self:_snapshot(s))
-		if not ok or accepted~=true then return false,"BoardingUnavailable" end
+		local ready,reason=self:_canBoard(s)
+		if not ready then return false,reason end
+		local ok,accepted,boardReason=safe(self.Deps.OnBoard,s.Uid,s.Handle,self:_snapshot(s))
+		if not ok or accepted~=true then return false,if ok and type(boardReason)=="string"then boardReason else "BoardingUnavailable"end
+		-- Flight changes are trip-local; each genuinely accepted launch
+		-- uses the current durable comfort default, not the previous override.
+		local prefOk,stabilise=safe(self.Deps.AutoStabilisePreference,s.Uid,s.PlotGeneration)
+		s.AutoStabilise=if prefOk and type(stabilise)=="boolean"then stabilise else true
 		s.CrashEndsAt=0;s.LastRecovery=nil;s.ExpeditionSerial+=1;s.ExpeditionId=s.VehicleId..":trip:"..tostring(s.ExpeditionSerial)
 		self:_phase(s,"Flight",now);return true,"Boarded"
 	elseif action=="Dock"then

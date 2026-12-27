@@ -1,0 +1,509 @@
+{
+  "BaseEcologyCommit": "86d41a74a97d5fcd1d7da7a20e5c5474eda33da3",
+  "HistoricalEcologyManifestSHA256": "cb7f047f211857e7e17537878c0f82e5774fad57a1de66ac225e7bf4523ee8fe",
+  "Scope": "User-supplied combined 27-finding audit, source reliability and tooling only. All 442 prior assets and all historical ledgers immutable; exactly three archival renames byte-identical. No native Studio or public deployment.",
+  "BaseAssetTree": {
+    "Files": 442,
+    "Bytes": 288250723,
+    "SHA256": "596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070"
+  },
+  "BaseSourceTree": {
+    "Files": 105,
+    "Bytes": 2606185,
+    "SHA256": "982ca8280649865890c3b3e8f0dad6b331cdb09be05deb68466e0107db2b1b4b"
+  },
+  "Files": [
+    {
+      "Path": ".github/workflows/validate.yml",
+      "BaseBytes": 3640,
+      "BaseSHA256": "52f0c1519d29719e47dec2244a6004f463e549cf4d50e0fadba39d34754e80bd",
+      "Bytes": 3374,
+      "SHA256": "d11aea3b5dff0013fa05bd6db241ea2569ab8ed9321da73bed061c25c81fc233",
+      "Reason": "Q1/Q2 exact pinned build diagnostics, deployment entry mapping or private stop verification."
+    },
+    {
+      "Path": "_ocean_look_uploads.psv",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 1392,
+      "SHA256": "f41df0c812999524da182d9c5eb3017c3f47124f8e200ac3fa279f89c4bcc91c",
+      "Reason": "Q3 archive format correction and exact original-byte preservation."
+    },
+    {
+      "Path": "_sky_v6_roblox_uploads.psv",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 639,
+      "SHA256": "dc7a35dcc58c9f120ee1af9cfab4ff203f31c461facb21a2620326239fb58300",
+      "Reason": "Q3 archive format correction and exact original-byte preservation."
+    },
+    {
+      "Path": "archive/uploads/FORMAT_NOTES.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 1527,
+      "SHA256": "e78adb50ec86a5b62cc90bb3ab76a4ba8ba94a33477772223b3e304b7746ce06",
+      "Reason": "Q3 archive format correction and exact original-byte preservation."
+    },
+    {
+      "Path": "archive/uploads/perms.raw.txt",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 41077,
+      "SHA256": "0e9f49378ea5eaa7670f9a7fe1c3a357b35e07d792151bb27db20b3853568115",
+      "Reason": "Q3 archive format correction and exact original-byte preservation."
+    },
+    {
+      "Path": "docs/QUALITY_GATES.md",
+      "BaseBytes": 1242,
+      "BaseSHA256": "875b44fe0da1b20815dc9854171b6cefd5e38653963bbc8de7c83afc7cbf25b2",
+      "Bytes": 4323,
+      "SHA256": "7deb3814b89bcd674b6015377b6aec466dfb0dc3649d262d554aba9808874541",
+      "Reason": "Audit implementation, provenance, native limits and exact regression contracts."
+    },
+    {
+      "Path": "docs/overhaul/AUDIT_PROFILE_INTEGRITY_AND_READS.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6944,
+      "SHA256": "795359266d9731ad599ad9983279e9c7b55f167a986cbf222d4571576bad7320",
+      "Reason": "Audit implementation, provenance, native limits and exact regression contracts."
+    },
+    {
+      "Path": "docs/overhaul/AUDIT_RUNTIME_QA.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6860,
+      "SHA256": "a8db726295d4c73f4e93031d46f5fb07e44f8186107b7ad786ddcc525ed5376b",
+      "Reason": "Audit implementation, provenance, native limits and exact regression contracts."
+    },
+    {
+      "Path": "records/asset_ids/_asset_ids_ocean_looks.json",
+      "BaseBytes": 7916,
+      "BaseSHA256": "27670888afef627c6cdace9796884aa616a3fbec6ade131c35d2e193f3c3968d",
+      "Bytes": 7914,
+      "SHA256": "aec4125e93187eacb34a322348f58ec679866db10b738dab89aac9db734b72a1",
+      "Reason": "Q3 archive format correction and exact original-byte preservation."
+    },
+    {
+      "Path": "src/aquarium/AquariumProfile.luau",
+      "BaseBytes": 19179,
+      "BaseSHA256": "7ea8792c7186cb872c25b0a6e46ef77b56ce0e18c89e158e7baa1c1a6cfcae7c",
+      "Bytes": 25064,
+      "SHA256": "757a07c6c2408d7b56d3472c53fb756cccd86906eb71a06945e0d2ca52b5cbdd",
+      "Reason": "S1–S9/P1–P2 durable authority, profile integrity, exact receipt/research and bounded private/public projections."
+    },
+    {
+      "Path": "src/aquarium/AquariumRules.luau",
+      "BaseBytes": 48327,
+      "BaseSHA256": "1336c9e49f4dcf232d8e5ecd65fde7b454344b5deb6da49b8e95a822ea32d2d7",
+      "Bytes": 53110,
+      "SHA256": "937f2ed0de3238326cafd377eb3a42ec091e1418cf703731f0707c71112868d1",
+      "Reason": "S1–S9/P1–P2 durable authority, profile integrity, exact receipt/research and bounded private/public projections."
+    },
+    {
+      "Path": "src/aquarium/AquariumService.luau",
+      "BaseBytes": 28386,
+      "BaseSHA256": "613e6dbaae2721f12f724dbc53de1b102216efa86a0075ca5471d2e6ce05e570",
+      "Bytes": 38285,
+      "SHA256": "df232348e12640fdfc7166cf7dcc33d278348af365042ac8160375abe9d5b30f",
+      "Reason": "S1–S9/P1–P2 durable authority, profile integrity, exact receipt/research and bounded private/public projections."
+    },
+    {
+      "Path": "src/aquarium/ProfileStore.luau",
+      "BaseBytes": 19120,
+      "BaseSHA256": "41c0a079a508eebe1a4a64ac2e7216b5f96001c72188c5f31a0e98b7c6b5c1e5",
+      "Bytes": 22776,
+      "SHA256": "a9e2bd458cc964e38515348c6e44939b99a25ac65d847bd7825ffb1e99692302",
+      "Reason": "S1–S9/P1–P2 durable authority, profile integrity, exact receipt/research and bounded private/public projections."
+    },
+    {
+      "Path": "src/aquarium/ResearchProgressionService.luau",
+      "BaseBytes": 11764,
+      "BaseSHA256": "abc00e2b2b81cf702f87d28981d24e494ea1425d0a7f36bb5d0316ff3fa3948f",
+      "Bytes": 18016,
+      "SHA256": "81dec1f82f3473ca48d0f00068d13d647aa78b16a39d1ed7f93e42a97a0572f4",
+      "Reason": "S1–S9/P1–P2 durable authority, profile integrity, exact receipt/research and bounded private/public projections."
+    },
+    {
+      "Path": "src/menu/MenuExperience.client.luau",
+      "BaseBytes": 28847,
+      "BaseSHA256": "77f7b60e60a621bcf6aab4dc6525239182dea16dedc69cc9c247bab45e39d166",
+      "Bytes": 29387,
+      "SHA256": "bd7b9d96b101f7ea72288109154940aebc8ac09cc6bfad8d2604fcefcf4a6bea",
+      "Reason": "L1–L9 authoritative lobby, return, exact destination and attempt lifecycle; P6 honest title controls."
+    },
+    {
+      "Path": "src/menu/MenuReturnOverlay.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6019,
+      "SHA256": "d6020269e549954f44000e7cb54456314846d8537a90d25f44b2919fd0fa0cf5",
+      "Reason": "L1–L9 authoritative lobby, return, exact destination and attempt lifecycle; P6 honest title controls."
+    },
+    {
+      "Path": "src/menu/MenuUI.luau",
+      "BaseBytes": 204791,
+      "BaseSHA256": "012460ad80cca750dfb266a8a38204366f880a4cc66b0dbac553795bd689fcaa",
+      "Bytes": 209762,
+      "SHA256": "acdd9fa805423f3c85f2df5c212454c0aade734663939076fb6539826e36ae43",
+      "Reason": "L1–L9 authoritative lobby, return, exact destination and attempt lifecycle; P6 honest title controls."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 134322,
+      "BaseSHA256": "21ed8897e72e7eab20242df4ffb2404a77ffa2281a167bc677239bea07aa38d8",
+      "Bytes": 135862,
+      "SHA256": "ca75bf975bed44a62e73598fbce84b7904ebe567e6e835ae3ba51e31a25ffd16",
+      "Reason": "S1/P3–P5 exact recovery acknowledgement, readiness and safe touch layout."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUILayout.luau",
+      "BaseBytes": 16487,
+      "BaseSHA256": "b8bc75f2ec2f91b5cbd83bd1dabec267a05a0ba809b3fbc651d810c2173641e4",
+      "Bytes": 16654,
+      "SHA256": "1a4877ea269bedac0cfc1d850428183b8c55cc5e79fdf590be5ec0cbd14600fe",
+      "Reason": "S1/P3–P5 exact recovery acknowledgement, readiness and safe touch layout."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIModel.luau",
+      "BaseBytes": 51176,
+      "BaseSHA256": "6c908e43ff387954483bce7551b3202fcc6686167640fdc8f28494f44248c9a7",
+      "Bytes": 53179,
+      "SHA256": "15d155e0be43686617fd113de9cb34464a6208127032a11df6f9705e0b17b342",
+      "Reason": "S1/P3–P5 exact recovery acknowledgement, readiness and safe touch layout."
+    },
+    {
+      "Path": "src/subcapture/ArcadeControlService.luau",
+      "BaseBytes": 13841,
+      "BaseSHA256": "4b634380d0121b2624c73a94d4fdfc04e166752d7dfaf04f65804e85ecb06753",
+      "Bytes": 16848,
+      "SHA256": "bd7be75de30e1896d725ad1da7fa7740f13523911bb02dee638c1722586240ac",
+      "Reason": "S1–S9/P1–P5 accepted gameplay, capture and recovery/lease safety, narrow authority and actual readiness."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureService.luau",
+      "BaseBytes": 50833,
+      "BaseSHA256": "41c430b92d55e960ceb416c6809edd93e49580da9542105cda9818c9171b3868",
+      "Bytes": 52272,
+      "SHA256": "50b4853b3690c2f92114c737ba222680ba076ca4bbcc04a6f4455ebe0a09965c",
+      "Reason": "S1–S9/P1–P5 accepted gameplay, capture and recovery/lease safety, narrow authority and actual readiness."
+    },
+    {
+      "Path": "src/submarine/SubmarineBootstrap.server.luau",
+      "BaseBytes": 55685,
+      "BaseSHA256": "f6afa7f6dd0b813e22276c004ad42073aeb806267882e7f0c196f318e62cf1f4",
+      "Bytes": 63168,
+      "SHA256": "eb964afedf35422e7801ea00bdea7078e0bf4d179f92693c80716927d6dfb3e0",
+      "Reason": "S1–S9/P1–P5 accepted gameplay, capture and recovery/lease safety, narrow authority and actual readiness."
+    },
+    {
+      "Path": "src/submarine/SubmarineSessionService.luau",
+      "BaseBytes": 36597,
+      "BaseSHA256": "45b879f693af866e5d5a0bf52f2969f5bd6e224ba05545f43dd314ff31f6c2d6",
+      "Bytes": 37311,
+      "SHA256": "62347a7aab39933bf89998b4ab80ab16af1469229a1fabe0fc1c03c7f3a44f37",
+      "Reason": "S1–S9/P1–P5 accepted gameplay, capture and recovery/lease safety, narrow authority and actual readiness."
+    },
+    {
+      "Path": "src/submarine/SubmarineWorldAdapter.luau",
+      "BaseBytes": 19022,
+      "BaseSHA256": "9e14e68a943f65f4693b14f5dc5a15adb083b0c6f606589d0a32dffd545c2b47",
+      "Bytes": 19538,
+      "SHA256": "caf29c5420553c82d8014734401a9f38b4f439d106f00c101246690740f38d1e",
+      "Reason": "S1–S9/P1–P5 accepted gameplay, capture and recovery/lease safety, narrow authority and actual readiness."
+    },
+    {
+      "Path": "src/voyage/VoyageConfig.luau",
+      "BaseBytes": 4507,
+      "BaseSHA256": "f3eb7c30344a400644b2b97c873db738a9575085114f819e3e1caadf0a0f62de",
+      "Bytes": 4727,
+      "SHA256": "4f6083d51bc16a40dedc8513ced62093b3b21b9533a252f12bd170a9fd5033f6",
+      "Reason": "L1–L9 authoritative lobby, return, exact destination and attempt lifecycle; P6 honest title controls."
+    },
+    {
+      "Path": "src/voyage/VoyageData.luau",
+      "BaseBytes": 31949,
+      "BaseSHA256": "66d5f2b8c72b3e6401d000771855c79caf4ca980a0ebf34f812ecccc38c5c7a3",
+      "Bytes": 42735,
+      "SHA256": "396b1320b09634acc93177606580dce671cf55a7146d1442396de7286aca0bd2",
+      "Reason": "L1–L9 authoritative lobby, return, exact destination and attempt lifecycle; P6 honest title controls."
+    },
+    {
+      "Path": "src/voyage/VoyageGameValidator.luau",
+      "BaseBytes": 15306,
+      "BaseSHA256": "8665d29f200d66f71bf03ed831c494cb3bba69ca014da1ec2c5ef850c0b067b5",
+      "Bytes": 17389,
+      "SHA256": "0b0354309b7498459ee6dbb302ab054a4df03bbd37efe5fb7e5301302a9247c8",
+      "Reason": "L1–L9 authoritative lobby, return, exact destination and attempt lifecycle; P6 honest title controls."
+    },
+    {
+      "Path": "src/voyage/VoyageLobbyServer.luau",
+      "BaseBytes": 47296,
+      "BaseSHA256": "5d16b2fab80d7df32d96b7a93430d748b12aabca82915ae599cd4320297e3ca6",
+      "Bytes": 53328,
+      "SHA256": "d44652af27573aac71fa8c52220e887d6168872f13469ce1291f9fa4dd3ff202",
+      "Reason": "L1–L9 authoritative lobby, return, exact destination and attempt lifecycle; P6 honest title controls."
+    },
+    {
+      "Path": "src/voyage/VoyageMenuServer.luau",
+      "BaseBytes": 59474,
+      "BaseSHA256": "88e6a86fd49bec2c2b99f9e4515a96b2a6f0fddb8d425fdd837b068f12eda23a",
+      "Bytes": 65728,
+      "SHA256": "938484f087f2e6efd5acde283e4981e14b3d087ea0e60d78f90832b249f88427",
+      "Reason": "L1–L9 authoritative lobby, return, exact destination and attempt lifecycle; P6 honest title controls."
+    },
+    {
+      "Path": "tests/test_aquarium_v12_capture_view.luau",
+      "BaseBytes": 3533,
+      "BaseSHA256": "911b624d175765d4b1f4596a483ee17292fe6048793858a5fc62887de54417bb",
+      "Bytes": 3559,
+      "SHA256": "937e4136668d42fae87733c233334d1d6c4d8758f8ce2dd698b97c5f1aaee193",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_aquarium_v12_growth_durable.luau",
+      "BaseBytes": 6373,
+      "BaseSHA256": "72148ee02e929c2a66b0af357f24da20f4a279dbd9399d38b236cabf43b4eefd",
+      "Bytes": 6395,
+      "SHA256": "40783bbf1fd1f9e6fc9f58b0a22a8f9de18cfeebeb708a6c45f4baad7d724fb8",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_overhaul_v12_ui.luau",
+      "BaseBytes": 32428,
+      "BaseSHA256": "6447aabdd56af3f5cce917fe98ab039e6c70bec8df5b3d6a392fde4faf3ea960",
+      "Bytes": 32467,
+      "SHA256": "7bf35240f5d511db8786955bbd1234c4e2d4db15d1ef6ea0b4f16bbb7e2088e9",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "BaseBytes": 59209,
+      "BaseSHA256": "d3fff951464ad5ec61e776ad62946a193dfef6d026188e1ea4d14546fd312093",
+      "Bytes": 72867,
+      "SHA256": "b4ab2746c298b099e16205354319d6cbe261c2138f4e49d3181b3294c6bede69",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_submarine_v12_rig_ability.luau",
+      "BaseBytes": 8465,
+      "BaseSHA256": "467da2f9e1c82d88b022e798510c18d515dabf18f497d0a86617b69bdbaac259",
+      "Bytes": 8451,
+      "SHA256": "34e0af969c955fc2bffc1bcc5baff157fe3a67c32ae284e4a361b6c430dca20f",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_archive_formats.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 1580,
+      "SHA256": "7d193b29a9a42d24ba97a69c9b3eae0b092033d6c363268718dc3457685d53f1",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 15070,
+      "BaseSHA256": "6098cc1ce3c56a022c90887ba373f41bbbcbb86a2aba97ff3dc21e2bd463c67b",
+      "Bytes": 16427,
+      "SHA256": "94a3eebb4f0fe7d1fdeb08a415d31442e891d46347235152ec9f0c04907f7f8e",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_audit_crash_registry.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12944,
+      "SHA256": "b4753ad3b1b3690cbd2388d222fbe26995e4313463b7a5e246fd13c7457c22d6",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_audit_profile_efficiency.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12806,
+      "SHA256": "92b1c96715b86ae43884e51e3812e0520e21ddc806dc57fa1617fd69bf850fb0",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_audit_profile_integrity.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 9887,
+      "SHA256": "9d4ee36d13904f5758fe93e9a006eb87d97447562ba8a67c1f1cc9f41655baf1",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_audit_progression_loss.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 19183,
+      "SHA256": "0bb48fd326adb0f612d790274a06113f63daec5ca9cdd6fee3b2a8667f9fc6d2",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_audit_ui_return_board.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 14609,
+      "SHA256": "9fb4933b53be87b3d3b84cfe96f3551e2bf5bf656783720087426a8669e8de6d",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_bait_unlocks.luau",
+      "BaseBytes": 13992,
+      "BaseSHA256": "9c8155be85b5879a2b2631c2ca935bf8a13a337e2ffdd37f8fadc5360d80d3dc",
+      "Bytes": 14057,
+      "SHA256": "e4e247815d3aeefaede5ec6f36bc0645634b1190adcb1409a24abad321a92534",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_bounded_sonar.luau",
+      "BaseBytes": 9837,
+      "BaseSHA256": "99293b49c3be0f41f1b51b2ba8467749ba88af1cddd3877c24c7ebb959d5081b",
+      "Bytes": 9850,
+      "SHA256": "e63ac982fc3824259681ccf5570f7553b9f459f30d5dbd9e677ac2b05dc98a2f",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_capture_aquarium_integration.luau",
+      "BaseBytes": 9568,
+      "BaseSHA256": "f948e16497cd38e0c33838cab395e8341e50c649beb7d054a1d6765445e4626e",
+      "Bytes": 9340,
+      "SHA256": "0f8f21f0af1b39301d5f9ff5873ba8701437e9febcdcd8d1f2d4e02414e06c97",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_capture_flight_endtoend.luau",
+      "BaseBytes": 24140,
+      "BaseSHA256": "8868b0b11d9c9fe7a13fd6abf2da0116a38d5952810de9d70d119d4dd954eae7",
+      "Bytes": 24152,
+      "SHA256": "7437a37a9e44489fea23d1784ce16d57a35275bb254c6ddadeb9e0d86eda3360",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_luau_diagnostics.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5356,
+      "SHA256": "c9dc7041a3e124cd2e8931c8738fa7fe929c8ad81c601928b3e5dfcea5689d1e",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_lure_authority_integration.luau",
+      "BaseBytes": 13300,
+      "BaseSHA256": "a1600b54f003a5a62fc2013615f8f46c13d8692d86b2e364b4c9e922317481a5",
+      "Bytes": 13313,
+      "SHA256": "4c13d161cbc01bbc3242d29f8e46d9fa78bdf6881f7423d62aa26e909fcf268b",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_retention_quest_proofs.luau",
+      "BaseBytes": 14801,
+      "BaseSHA256": "ab0f28d67c2d2c15076568bf87107fccf3ac5bd8d0393057892580bff4e3fa02",
+      "Bytes": 15003,
+      "SHA256": "cf683fe6c6a06a39c785f211be7371d68257a305967ce5977706eeb3fb52f95f",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_sonar_specials.luau",
+      "BaseBytes": 7153,
+      "BaseSHA256": "7a5c4f6c5e678ff19772581b9276d8a7f9c7e2b5e154100dcbacb68aceea7520",
+      "Bytes": 7165,
+      "SHA256": "de74f4c38ab7ce9187b090bd6fb7f339651a5efdd1146996c8b745caa650e5d7",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_studio_stop.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3927,
+      "SHA256": "c55c2eabe8ee94aad4e07d7b05ad5ebe0e9300b44d356ed41d5e848a97546abc",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 33718,
+      "BaseSHA256": "8e09fb47cc2340d1eeac216b9cc2e1edfb65f04db77c021f8e616bfc44a53d73",
+      "Bytes": 40699,
+      "SHA256": "7d7d55a38178cc0a1f07140798e551c5e478dce9481ebad2bd5fe8084b80191d",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tests/test_voyage_audit_reliability.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 26054,
+      "SHA256": "89a4377d2f6cff11c4f7056f63ca3f1e2da37e82b2767cd9171fd8c4942b0e57",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tools/check_luau_diagnostics.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12267,
+      "SHA256": "bbcb640169f969ea043422e3fae6924c9a313e2b540b75e31c17b52641b00020",
+      "Reason": "Q1/Q2 exact pinned build diagnostics, deployment entry mapping or private stop verification."
+    },
+    {
+      "Path": "tools/luau_lsp_baseline.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 123265,
+      "SHA256": "39a6ea7f55d4dfeee0d8ac84cb55e01e21a671838bd7a9c6f9540f5f3b691a27",
+      "Reason": "Q1/Q2 exact pinned build diagnostics, deployment entry mapping or private stop verification."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "BaseBytes": 131996,
+      "BaseSHA256": "78a01851cc687c0b325fa2020dfbfe3f94533f5ba80f33ddcdd8c0a8315965bd",
+      "Bytes": 133228,
+      "SHA256": "0dbe9dd71709acbd226e1b80995d37e603172901c065bf03530e36dd4da102d4",
+      "Reason": "Actual-source audit regression, updated specific protocol fixtures and strict immutable predecessor validation."
+    },
+    {
+      "Path": "tools/sync_storm_ocean.sh",
+      "BaseBytes": 8290,
+      "BaseSHA256": "8542c7309579fd92591e7579df186a8c1faa199e03803985d35f512854d4ce59",
+      "Bytes": 8671,
+      "SHA256": "c3da496c4b0996376c877f1ae0199c486f23c7c67ac9c2bdcd6f946cbaacf0f8",
+      "Reason": "Q1/Q2 exact pinned build diagnostics, deployment entry mapping or private stop verification."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 19151,
+      "BaseSHA256": "d5ab7ea751b3d801031d83344d28223b6b37819a74fe54f32e0738f2ab825234",
+      "Bytes": 19315,
+      "SHA256": "1a329c89bb0c38c5f41b44b79c26ea1c203cb9b2cc277e5ccaad33e1d56c8ee9",
+      "Reason": "Q1/Q2 exact pinned build diagnostics, deployment entry mapping or private stop verification."
+    },
+    {
+      "Path": "tools/validate.sh",
+      "BaseBytes": 16417,
+      "BaseSHA256": "e8f7aa94f88f7a510f890ccb9d52c41171c143582c1eed904eba7400273f3cc1",
+      "Bytes": 16120,
+      "SHA256": "87e2b3dcf806df0b1ed0a1652d92b3e183ca890e8c1078f8acc473961e301803",
+      "Reason": "Q1/Q2 exact pinned build diagnostics, deployment entry mapping or private stop verification."
+    }
+  ],
+  "ArchivalRenames": [
+    {
+      "OldPath": "_ocean_look_uploads.jsonl",
+      "NewPath": "_ocean_look_uploads.psv",
+      "SHA256": "f41df0c812999524da182d9c5eb3017c3f47124f8e200ac3fa279f89c4bcc91c",
+      "Bytes": 1392
+    },
+    {
+      "OldPath": "_sky_v6_roblox_uploads.jsonl",
+      "NewPath": "_sky_v6_roblox_uploads.psv",
+      "SHA256": "dc7a35dcc58c9f120ee1af9cfab4ff203f31c461facb21a2620326239fb58300",
+      "Bytes": 639
+    },
+    {
+      "OldPath": "archive/uploads/perms.json",
+      "NewPath": "archive/uploads/perms.raw.txt",
+      "SHA256": "0e9f49378ea5eaa7670f9a7fe1c3a357b35e07d792151bb27db20b3853568115",
+      "Bytes": 41077
+    }
+  ]
+}

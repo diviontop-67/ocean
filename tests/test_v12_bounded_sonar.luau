@@ -89,7 +89,7 @@ local function sites()
 end
 local proof={}
 local svc=Service.new({Now=function()return now end,ClearPath=clear,Vehicle=vehicle,Aquarium=aquarium,Encounter=enc,
- SonarSites=sites,CanTarget=function(_,_,e)return e~=locked end,OnSonar=function(u,p)check(u==uid);table.insert(proof,p)end})
+ SonarSites=sites,CanTarget=function(_,_,e)return e~=locked end,OnSonar=function(u,p)check(u==uid);table.insert(proof,p);return true end})
 local seq=0
 local function req(action,extra,session,who)
  seq+=1;local p={SessionId=session or a.ExpeditionId,Sequence=seq,Action=action}

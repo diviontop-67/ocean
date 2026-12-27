@@ -16,7 +16,7 @@ p.Aquarium.XP=3000;p.Aquarium.Level=6;p.Milestones.Miremaw=true;p.Milestones.Mir
 for roomId,r in pairs(C.Rooms)do p.Aquarium.Rooms[roomId]=true;for _,t in ipairs(r.Tanks)do p.Aquarium.Tanks[t]=P.Copy(C.Tanks[t])end end
 local placements={{'PEBBLEFIN','TankStarterA'},{'DARTFIN','TankStarterB'},{'BRISTLEBACK','TankReefA'},{'NEEDLEFIN','TankBrineA'},{'ANCHORJAW','TankDeepA'},{'GLOWGILL','TankBrineB'},{'MIREMAW','TankApexA'}}
 for i,row in ipairs(placements)do local sp,tank=row[1],row[2];local id='Specimen_'..uid..'_'..i;p.Specimens[id]={Id=id,SpeciesId=sp,SizeClass='Standard',Count=1,Quality='Secure',Location='Exhibited',TankId=tank,CapturedAt=now,MassGrams=C.SpecimenMassGrams(sp,'Standard',1)};p.Aquarium.Tanks[tank].SpecimenId=id;p.FishIndex[sp]={FirstAt=now,BestSize='Standard',Count=1};p.FirstExhibits[sp]=true end
-p.NextSpecimen=8;check(P.Validate(p,uid));local db={Row={Data=P.Copy(p)},Writes=0}
+p.NextSpecimen=8;p.SpecimenHighWater=7;check(P.Validate(p,uid));local db={Row={Data=P.Copy(p)},Writes=0}
 function db:GetAsync()return P.Copy(self.Row)end
 function db:UpdateAsync(_,fn)local old=fn(P.Copy(self.Row));if not old then return nil end;self.Row=P.Copy(old);self.Writes+=1;if self.FailAfter then self.FailAfter=false;error('ambiguous acknowledgement')end;return P.Copy(old)end
 local function setup(job)

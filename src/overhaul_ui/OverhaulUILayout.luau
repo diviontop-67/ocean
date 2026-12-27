@@ -67,7 +67,9 @@ function L.layout(width,height,insets,input,mode,opts)
    local primaryW=math.min(158,midw);m.Primary=rect(cx-primaryW/2,bottom-p-54,primaryW,54)
    local item=44;local cols=if midw>=192 then 4 else 2;local rowW=cols*44+(cols-1)*4;local baseY=m.Primary.Y-50
    for i,id in ipairs({"Weapon1","Weapon2","Sonar","Ability"})do local col=(i-1)%cols;local row=math.floor((i-1)/cols);m[id]=rect(cx-rowW/2+col*48,baseY-row*48,item,item)end
-   local statusY=baseY-(if cols==2 then 48 else 0)-68;local single=w<315;local sw=math.min(w-2*p-(if single then 48 else 96),216)
+   -- Portrait orientation transitions keep the status above the left
+   -- secondary touch target and thumbstick, rather than underneath them.
+   local statusY=math.min(baseY-(if cols==2 then 48 else 0)-68,jy-50-gap-62);local single=w<315;local sw=math.min(w-2*p-(if single then 48 else 96),216)
    m.Status=rect(x+p,statusY,sw,62);m.Pods=rect(x+p,statusY-26,sw,24)
    local q=44;local colX=right-p-(if single then 44 else 92)
    if single then m.Rise=rect(colX,jy-50,q,q);m.Dive=rect(colX,jy-98,q,q);m.RollLeft=rect(colX,jy-146,q,q);m.RollRight=rect(colX,jy-194,q,q)

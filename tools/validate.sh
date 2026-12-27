@@ -8,17 +8,18 @@
 #   V12_ASSET_ROOT            optional full-authoring checkout for actual raw asset audit
 #   LUNE_BIN                 path to lune 0.11+
 #   PYTHON_BIN               path to Python 3.12+
-#   LUAU_LSP_BIN             path to luau-lsp (optional; analyze step)
-#   LUAU_LSP_PATHS           space-separated analyze paths (default: "src tests")
+#   LUAU_LSP_BIN             path to exact luau-lsp 1.70.1 (optional locally)
+#   LUAU_DEFINITIONS_PATH    pinned Roblox defs, defaults next to luau-lsp
+#   LUAU_LSP_REQUIRED=1      require analyzer (CI sets this; cannot skip)
+#   LUAU_LSP_LOG_DIR         optional retained raw diagnostics directory
 #   LUNE_TEST_TIMEOUT        seconds per Lune test (default: 120)
 #   PY_TEST_TIMEOUT          seconds per Python test (default: 180)
 #   LUAU_LSP_TIMEOUT         seconds for luau-lsp analyze (default: 180)
-#   LUAU_DIAGNOSTIC_BASELINE known pre-existing diagnostic baseline (default: 1796)
-#   QUALITY_STRICT_DIAGNOSTICS=1  fail when diagnostics > baseline (default: 0/non-blocking)
 #   SKIP_LUAU_LSP=1          skip luau-lsp analyze even if available
 #
-# Exit code 0 only when every blocking check passes. luau-lsp diagnostics are
-# non-blocking by default (see docs/QUALITY_GATES.md); syntax errors always fail.
+# Exit code 0 only when every blocking check passes. When analyzer is
+# available, reviewed exact diagnostic signatures are enforced (not counts).
+# Syntax errors always fail; CI requires the pinned analyzer and definitions.
 
 set -u
 
@@ -97,7 +98,7 @@ find_python() {
     "python3" \
     "python"; do
     [ -n "$c" ] || continue
-    if "$c" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 8) else 1)' >/dev/null 2>&1; then
+    if "$c" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 12) else 1)' >/dev/null 2>&1; then
       printf '%s\n' "$c"
       return 0
     fi
@@ -131,10 +132,15 @@ LUAU_LSP="$(find_luau_lsp || true)"
 LUNE_TEST_TIMEOUT="${LUNE_TEST_TIMEOUT:-120}"
 PY_TEST_TIMEOUT="${PY_TEST_TIMEOUT:-180}"
 LUAU_LSP_TIMEOUT="${LUAU_LSP_TIMEOUT:-180}"
-LUAU_LSP_PATHS="${LUAU_LSP_PATHS:-src tests}"
-LUAU_DIAGNOSTIC_BASELINE="${LUAU_DIAGNOSTIC_BASELINE:-1796}"
-QUALITY_STRICT_DIAGNOSTICS="${QUALITY_STRICT_DIAGNOSTICS:-0}"
+LUAU_LSP_REQUIRED="${LUAU_LSP_REQUIRED:-0}"
 SKIP_LUAU_LSP="${SKIP_LUAU_LSP:-0}"
+LUAU_LSP_LOG_DIR="${LUAU_LSP_LOG_DIR:-$LOG_DIR}"
+LUAU_DEFS="${LUAU_DEFINITIONS_PATH:-}"
+if [ -z "$LUAU_DEFS" ] && [ -n "$LUAU_LSP" ]; then
+  LSP_PATH="$(command -v "$LUAU_LSP" || true)"
+  [ -n "$LSP_PATH" ] || LSP_PATH="$LUAU_LSP"
+  LUAU_DEFS="$(dirname "$LSP_PATH")/globalTypes_1.70.1.d.luau"
+fi
 
 if [ -n "$LUNE" ]; then
   echo "tool: lune      $("$LUNE" --version 2>&1 | head -1 | tr -d "\r") ($LUNE)"
@@ -308,6 +314,7 @@ end
 
 walk(root .. "/src")
 walk(root .. "/tests")
+walk(root .. "/tools")
 
 if #failures > 0 then
 	for _, failure in ipairs(failures) do
@@ -329,38 +336,32 @@ LUAU
 fi
 
 # ---------------------------------------------------------------------------
-# 5. Luau static analysis (luau-lsp, optional / non-blocking baseline)
+# 5. Luau static analysis (pinned Roblox definitions + exact manifest map)
 # ---------------------------------------------------------------------------
 echo "[5/7] Luau static analysis (luau-lsp)"
 if [ "$SKIP_LUAU_LSP" = "1" ]; then
-  record_skip "Luau static analysis" "SKIP_LUAU_LSP=1"
-elif [ -z "$LUAU_LSP" ]; then
-  record_skip "Luau static analysis" "luau-lsp not found (optional; set LUAU_LSP_BIN or install, see docs/QUALITY_GATES.md)"
-else
-  # shellcheck disable=SC2086
-  run_with_timeout "$LUAU_LSP_TIMEOUT" "$LUAU_LSP" analyze $LUAU_LSP_PATHS >"$LOG_DIR/luau_lsp.txt" 2>&1
-  LSP_EXIT=$?
-  if [ ! -s "$LOG_DIR/luau_lsp.txt" ] && [ "$LSP_EXIT" -ne 0 ]; then
-    record_skip "Luau static analysis" "luau-lsp analyze failed to run (exit $LSP_EXIT; timeout or missing definitions)"
+  if [ "$LUAU_LSP_REQUIRED" = "1" ]; then
+    record_fail "Luau static analysis" "CI-required analyzer cannot be skipped"
   else
-    DIAG_COUNT="$(grep -cE '^[A-Za-z0-9_./\\-]+\.luau\([0-9]+,[0-9]+\): ' "$LOG_DIR/luau_lsp.txt" || true)"
-    [ -n "$DIAG_COUNT" ] || DIAG_COUNT=0
-    SYNTAX_ERRORS="$(grep -c 'SyntaxError' "$LOG_DIR/luau_lsp.txt" || true)"
-    [ -n "$SYNTAX_ERRORS" ] || SYNTAX_ERRORS=0
-    if [ "$SYNTAX_ERRORS" -gt 0 ]; then
-      echo "  syntax errors reported by luau-lsp:"
-      grep 'SyntaxError' "$LOG_DIR/luau_lsp.txt" | head -10 | sed 's/^/    /'
-      record_fail "Luau static analysis" "$SYNTAX_ERRORS SyntaxError(s) in analyzed paths"
-    elif [ "$QUALITY_STRICT_DIAGNOSTICS" = "1" ] && [ "$DIAG_COUNT" -gt "$LUAU_DIAGNOSTIC_BASELINE" ]; then
-      record_fail "Luau static analysis" "diagnostics $DIAG_COUNT exceed baseline $LUAU_DIAGNOSTIC_BASELINE (strict mode)"
-    else
-      if [ "$DIAG_COUNT" -le "$LUAU_DIAGNOSTIC_BASELINE" ]; then
-        BASE_NOTE="within baseline $LUAU_DIAGNOSTIC_BASELINE"
-      else
-        BASE_NOTE="above baseline $LUAU_DIAGNOSTIC_BASELINE, non-blocking"
-      fi
-      record_pass "Luau static analysis" "0 SyntaxErrors; diagnostics=$DIAG_COUNT ($BASE_NOTE; strict=$QUALITY_STRICT_DIAGNOSTICS)"
-    fi
+    record_skip "Luau static analysis" "explicit local SKIP_LUAU_LSP=1 (not release sign-off)"
+  fi
+elif [ -z "$LUAU_LSP" ]; then
+  if [ "$LUAU_LSP_REQUIRED" = "1" ]; then
+    record_fail "Luau static analysis" "required luau-lsp 1.70.1 not found"
+  else
+    record_skip "Luau static analysis" "optional local luau-lsp absent; CI requires it"
+  fi
+elif [ -z "$PY" ] || [ ! -f "$LUAU_DEFS" ]; then
+  record_fail "Luau static analysis" "require Python and pinned Roblox definitions; set LUAU_DEFINITIONS_PATH (see docs/QUALITY_GATES.md)"
+else
+  "$PY" tools/check_luau_diagnostics.py --lsp "$LUAU_LSP" --definitions "$LUAU_DEFS" \
+    --timeout "$LUAU_LSP_TIMEOUT" --log-dir "$LUAU_LSP_LOG_DIR" >"$LOG_DIR/luau_gate.txt" 2>&1
+  LSP_EXIT=$?
+  sed 's/^/    /' "$LOG_DIR/luau_gate.txt"
+  if [ "$LSP_EXIT" -eq 0 ]; then
+    record_pass "Luau static analysis" "pinned definitions/map, production+fixture reviewed signatures"
+  else
+    record_fail "Luau static analysis" "setup/execution or new diagnostic signature; see actual report above"
   fi
 fi
 

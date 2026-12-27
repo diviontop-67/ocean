@@ -1,0 +1,3521 @@
+{
+  "schema": 1,
+  "source_commit": "86d41a74a97d5fcd1d7da7a20e5c5474eda33da3",
+  "analyzer_version": "1.70.1",
+  "definitions_commit": "0382dc76ca9b73df3c8e7c9cd85a8dd493cbd0ae",
+  "definitions_sha256": "2857efa8245485f8c25c19c018ee1ef9b46afab4efd2ea70fc3257cd3faf7080",
+  "analyze_args": [
+    "--platform",
+    "roblox",
+    "--no-strict-dm-types"
+  ],
+  "diagnostics": [
+    {
+      "group": "fixture",
+      "file": "tests/helpers/CompleteCaptureChallenge.luau",
+      "category": "TypeError",
+      "message": "Type \"CHALLENGE\" cannot be compared with \"RETRIEVING\"",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_capture_view.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'UpdateAsync' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_capture_view.luau",
+      "category": "TypeError",
+      "message": "Argument count mismatch. Function 'C.SpecimenMassGrams' expects 4 arguments, but only 3 are specified",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_cargo_crash.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'why' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_cargo_crash.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'st' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_cargo_crash.luau",
+      "category": "TypeError",
+      "message": "Argument count mismatch. Function 'C.SpecimenMassGrams' expects 4 arguments, but only 3 are specified",
+      "count": 2
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_datastore_budget.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'UpdateAsync' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_datastore_budget.luau",
+      "category": "TypeError",
+      "message": "Key 'User_801' not found in table '{|  |}'",
+      "count": 7
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_datastore_budget.luau",
+      "category": "TypeError",
+      "message": "Key 'User_802' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_foundation.luau",
+      "category": "ImportUnused",
+      "message": "Import 'Plot' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_foundation.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'ok' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_foundation.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'why' shadows previous declaration at line <line>",
+      "count": 3
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_foundation.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'otherStore' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_foundation.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'store' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_gear_inventory.luau",
+      "category": "ImportUnused",
+      "message": "Import 'C' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_gear_inventory.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'new' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_gear_inventory.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'otherStore' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_gear_inventory.luau",
+      "category": "LocalUnused",
+      "message": "Variable 's' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_growth_durable.luau",
+      "category": "TypeError",
+      "message": "Argument count mismatch. Function 'C.SpecimenMassGrams' expects 4 arguments, but only 3 are specified",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_lease_recovery.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'ready' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_lease_recovery.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'why' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_lease_recovery.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'adm' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_lease_recovery.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'newAd' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_map_binding_migration.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'r' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_playthrough.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'UpdateAsync' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_playthrough.luau",
+      "category": "ImportUnused",
+      "message": "Import 'R' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_playthrough.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'anchor' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_playthrough.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_preferences_metrics.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'bs' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_preferences_metrics.luau",
+      "category": "LocalUnused",
+      "message": "Variable 's' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_research_events.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'UpdateAsync' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_research_events.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'event' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_research_events.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'g' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_research_events.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'n' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_research_events.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_resilience.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'er' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_resilience.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'store' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_resilience.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'ta' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_resilience.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'ts' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_resilience.luau",
+      "category": "TypeError",
+      "message": "Key 'User_301' not found in table '{| User_900: any |}'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_resilience.luau",
+      "category": "TypeError",
+      "message": "Key 'User_401' not found in table '{| User_900: any |}'",
+      "count": 2
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_retention_economy.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'find' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_runtime_tuning.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_runtime_tuning.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_runtime_tuning.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'script' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_runtime_tuning.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'UpdateAsync' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_runtime_tuning.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_tutorial_utilities.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'UpdateAsync' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_tutorial_utilities.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'nad' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_tutorial_utilities.luau",
+      "category": "LocalUnused",
+      "message": "Variable 's' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_tutorial_utilities.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_world_ui_integration.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'UpdateAsync' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_world_ui_integration.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_world_ui_integration.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_aquarium_v12_world_ui_integration.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_overhaul_v12_ui.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'row' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_overhaul_v12_ui.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'selected' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_overhaul_v12_ui.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'wrong' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_overhaul_v12_ui.luau",
+      "category": "TypeError",
+      "message": "Argument count mismatch. Function 'C.SpecimenMassGrams' expects 4 arguments, but only 3 are specified",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_overhaul_v12_ui.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_aim_presentation.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_aim_presentation.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_aim_presentation.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Instance' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'FindFirstChild' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "ImplicitReturn",
+      "message": "Function '__index' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'selected' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'denied' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'gen' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'v' shadows previous declaration at line <line>",
+      "count": 3
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'banked' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'owner' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'why' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_camera_transport.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_camera_transport.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_camera_transport.luau",
+      "category": "FunctionUnused",
+      "message": "Function 'control' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_camera_transport.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'Blockcast' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_camera_transport.luau",
+      "category": "ImportUnused",
+      "message": "Import 'Context' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_camera_transport.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_camera_transport.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_camera_transport.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_flight.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_flight.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_flight.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'script' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_flight.luau",
+      "category": "FunctionUnused",
+      "message": "Function 'near' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_flight.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_hangar_preview.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_hangar_preview.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Instance' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_hangar_preview.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_hangar_preview.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_hangar_preview.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_loading_gate.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_loading_gate.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_module_client_integration.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_module_client_integration.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Instance' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_module_client_integration.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_module_client_integration.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_module_rig.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_module_rig.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Instance' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_module_rig.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_module_rig.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'ok' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_module_rig.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_module_rig.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_module_rig.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_optional_pod_markers.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_optional_pod_markers.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Instance' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_optional_pod_markers.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_optional_pod_markers.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_optional_pod_markers.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_rig_ability.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_rig_ability.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Instance' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_rig_ability.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_rig_ability.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_rig_ability.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_rig_ability.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_rig_client_integration.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_rig_client_integration.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Instance' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_rig_client_integration.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_rig_client_integration.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'moving' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_rig_client_integration.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_roles_bindings.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_roles_bindings.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Enum' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_roles_bindings.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector2' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_roles_bindings.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_roles_bindings.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_status_presentation.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_status_presentation.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Color3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_status_presentation.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Enum' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_status_presentation.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Instance' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_status_presentation.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_status_presentation.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'b' shadows previous declaration at line <line>",
+      "count": 2
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_status_presentation.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'c' shadows previous declaration at line <line>",
+      "count": 4
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_submarine_v12_status_presentation.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_arcade_control.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_audio_regions.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_audio_regions.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_audio_regions.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_bait_ui.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'a' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_bait_ui.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_bait_unlocks.luau",
+      "category": "TypeError",
+      "message": "Argument count mismatch. Function 'C.SpecimenMassGrams' expects 4 arguments, but only 3 are specified",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_bounded_sonar.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'foreign' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_bounded_sonar.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'outside' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_bounded_sonar.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'salt' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_bounded_sonar.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'wrongBoss' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_bounded_sonar.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_bubble_bead_presentation.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'GetControlOrigin' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_bubble_bead_presentation.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_bubble_bead_presentation.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_bubble_bead_presentation.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_aquarium_integration.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'p' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_aquarium_integration.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'unload' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_aquarium_integration.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_challenge_durable.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_challenge_durable.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_challenge_durable.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'ordinary' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_challenge_durable.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'number', but got 'nil'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_challenge_durable.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_client_boundaries.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'GetAttribute' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_client_boundaries.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_client_boundaries.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_client_boundaries.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_devices.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_flight_endtoend.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_flight_endtoend.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_flight_endtoend.luau",
+      "category": "DuplicateCondition",
+      "message": "Condition has already been checked on column 7",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_flight_endtoend.luau",
+      "category": "ImportUnused",
+      "message": "Import 'Catalog' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_flight_endtoend.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'dist' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_flight_endtoend.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_mass_escrow_contract.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'number', but got 'number?'",
+      "count": 3
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_mass_escrow_contract.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_skill_rules.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'target0' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_capture_skill_rules.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'target1' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'FindFirstChild' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'FindFirstChildOfClass' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'event' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'point' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "TypeError",
+      "message": "Argument count mismatch. Function 'localRequire' expects 0 to 1 argument, but 2 are specified",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| CFrame: any, Color3: any, ColorSequence: any, Enum: any, Instance: {| new: (any) -> (...any) |}, NumberSequence: any, NumberSequenceKeypoint: any, TweenInfo: any, UDim: any, UDim2: any, Vector2: any, Vector3: any, game: {| GameId: any, GetService: (any, any) -> (...any), PlaceId: any |}, require: (any) -> (...any), script: any, task: {| defer: (any, ...any) -> (...any), delay: () -> (...any), spawn: (any, ...any) -> (...any), wait: () -> (...any) |}, workspace: any |}, {| __index: ... *TRUNCATED*'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| CFrame: any, Color3: any, ColorSequence: any, Enum: any, Instance: {| new: (any) -> (...any) |}, NumberSequence: any, NumberSequenceKeypoint: any, UDim: any, UDim2: any, Vector2: any, Vector3: any, game: {| GameId: any, GetService: (any, any) -> (...any), PlaceId: any |}, require: (any) -> (...any), script: any, task: {| defer: (any, ...any) -> (...any), delay: () -> (...any), spawn: (any, ...any) -> (...any), wait: () -> (...any) |}, workspace: any |}, {| __index: { [string]: any... *TRUNCATED*'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_client_ui_entry.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'convert' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "ImplicitReturn",
+      "message": "Function can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'd' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'r2' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| CFrame: any, Color3: any, ColorSequence: any, Enum: any, Instance: {| new: (any) -> (...any) |}, TweenInfo: any, UDim: any, UDim2: any, Vector2: any, Vector3: any, game: game, require: (any) -> (...any), script: {| Parent: parent |} |}, {| __index: { [string]: any } |}>'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'number', but got 'nil'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "TypeError",
+      "message": "Key 'AnimalRarity' not found in table 's'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "TypeError",
+      "message": "Key 'AnimalSpecies' not found in table 's'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "TypeError",
+      "message": "Key 'AnimalWater' not found in table 's'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "TypeError",
+      "message": "Key 'Body' not found in table 's'",
+      "count": 13
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/process.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_collection_ui.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_attack_ecology.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'last' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_attack_ecology.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_choreography.luau",
+      "category": "ImportUnused",
+      "message": "Import 'Catalog' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_choreography.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_control_vfx_pool.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'GetControlOrigin' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_control_vfx_pool.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'ev2' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_control_vfx_pool.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_control_vfx_pool.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_control_vfx_pool.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_ecology.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_hold_motion.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_hold_motion.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_hold_motion.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'hits' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_hold_motion.luau",
+      "category": "LocalShadow",
+      "message": "Variable 't' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_hold_motion.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'end2' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_hold_motion.luau",
+      "category": "TypeError",
+      "message": "Type \"TELL\" cannot be compared with \"RECOVERY\"",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_hold_motion.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_reaction_vfx.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'cb' is never used; prefix with '_' to silence",
+      "count": 2
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_reaction_vfx.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'no' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_reaction_vfx.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_reaction_vfx.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_reaction_vfx.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/process.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_reaction_vfx.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_creature_reaction_vfx.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ecology_client_presentation.luau",
+      "category": "FunctionUnused",
+      "message": "Function 'snap' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ecology_client_presentation.luau",
+      "category": "ImportUnused",
+      "message": "Import 'Attack' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ecology_client_presentation.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'snap' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ecology_client_presentation.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ecology_client_presentation.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ecology_client_presentation.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_environment_optics_refit.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'cam', but got 'nil'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_environment_optics_refit.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_environment_optics_refit.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_environment_optics_refit.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_illustrated_icon_art.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_illustrated_icon_art.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_illustrated_icon_art.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/process.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_illustrated_icon_art.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_illustrated_icon_art.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_lure_authority_integration.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_lure_authority_integration.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_lure_authority_integration.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'UpdateAsync' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_lure_authority_integration.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'first' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_lure_authority_integration.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_lure_service_route.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'UpdateAsync' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_lure_service_route.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_map_navigation_input.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_map_navigation_input.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Enum' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_map_navigation_input.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector2' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_map_navigation_input.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_map_navigation_input.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'GetAttribute' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_map_navigation_input.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_map_navigation_input.luau",
+      "category": "TypeError",
+      "message": "Value of type 'Frame?' could be nil",
+      "count": 3
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_menu_admission_copy.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_merchant_access.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'UpdateAsync' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_merchant_access.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'c' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_merchant_world.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'e' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_merchant_world.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_merchant_world.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_merchant_world.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_merchant_world.luau",
+      "category": "TypeError",
+      "message": "Value of type 'any?' could be nil",
+      "count": 2
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_miremaw_capture.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'number'",
+      "count": 13
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got 'string'",
+      "count": 2
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got '{| Active: any |}'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got '{| Active: any, Owned: any |}'",
+      "count": 3
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'boolean', but got '{| Owned: any |}'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Key 'failMetadata' not found in table '{| CallbackErrors: {string}, Calls: any, Changes: {any}, FallbackCalls: any, MetadataCalls: any, admit: (any) -> (...any), clock: any, gen: any, info: {| IsForSale: any, PriceInRobux: any, TargetId: any |}, money: (any) -> (...any), player: {| UserId: any |}, plot: any, prompt: (any) -> (...any), proof: {| Active: any, Owned: any |}, service: any, status: (any) -> (...any), uid: any, world: any |}'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Key 'failOwnership' not found in table '{| CallbackErrors: {string}, Calls: any, Changes: {any}, FallbackCalls: any, MetadataCalls: any, admit: (any) -> (...any), clock: any, gen: any, info: {| IsForSale: any, PriceInRobux: any, TargetId: any |}, money: (any) -> (...any), player: {| UserId: any |}, plot: any, prompt: (any) -> (...any), proof: {| Active: any, Owned: any |}, service: any, status: (any) -> (...any), uid: any, world: any |}'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Key 'live' not found in table '{| CallbackErrors: {string}, Calls: any, Changes: {any}, FallbackCalls: any, MetadataCalls: any, admit: (any) -> (...any), clock: any, gen: any, info: {| IsForSale: any, PriceInRobux: any, TargetId: any |}, money: (any) -> (...any), player: {| UserId: any |}, plot: any, prompt: (any) -> (...any), proof: {| Active: any, Owned: any |}, service: any, status: (any) -> (...any), uid: any, world: any |}'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Key 'yieldMetadata' not found in table '{| CallbackErrors: {string}, Calls: any, Changes: {any}, FallbackCalls: any, MetadataCalls: any, admit: (any) -> (...any), clock: any, gen: any, info: {| IsForSale: any, PriceInRobux: any, TargetId: any |}, money: (any) -> (...any), player: {| UserId: any |}, plot: any, prompt: (any) -> (...any), proof: {| Active: any, Owned: any |}, service: any, status: (any) -> (...any), uid: any, world: any |}'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_pass_entitlements.luau",
+      "category": "TypeError",
+      "message": "Key 'yieldOwnership' not found in table '{| CallbackErrors: {string}, Calls: any, Changes: {any}, FallbackCalls: any, MetadataCalls: any, admit: (any) -> (...any), clock: any, gen: any, info: {| IsForSale: any, PriceInRobux: any, TargetId: any |}, money: (any) -> (...any), player: {| UserId: any |}, plot: any, prompt: (any) -> (...any), proof: {| Active: any, Owned: any |}, service: any, status: (any) -> (...any), uid: any, world: any |}'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_primary_sonar_cue.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'fn' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_primary_sonar_cue.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_primary_sonar_cue.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_primary_sonar_cue.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_private_boss_lifecycle.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_retained_school_motion.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_retained_school_motion.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_retained_school_motion.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_retention_metrics.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'store' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_retention_metrics.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_retention_quest_proofs.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'UpdateAsync' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_retention_quest_proofs.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'fieldRow' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_retention_quest_proofs.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_seabed_palette.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_seabed_palette.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_seabed_palette.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_sfx_enhanced_runtime.luau",
+      "category": "TypeError",
+      "message": "Expected this to be '{| ActiveAt: any, Kind: any, StartsAt: any, TargetUserId: any |}', but got 'nil'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_sfx_enhanced_runtime.luau",
+      "category": "TypeError",
+      "message": "Expected this to be '{| Kind: any, StartsAt: any |}', but got 'nil'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_sfx_enhanced_runtime.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_sfx_enhanced_runtime.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_sfx_enhanced_runtime.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_sfx_enhanced_runtime.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_sonar_specials.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_sonar_specials.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_sonar_specials.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_subcapture.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Color3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Enum' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Instance' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'cameraProvider' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'e' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'rexits' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'ripple' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/process.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_motion_vfx.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_soft_focus.luau",
+      "category": "ImplicitReturn",
+      "message": "Function '__index' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_soft_focus.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'before' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_soft_focus.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'forward' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_soft_focus.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_soft_focus.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_submarine_soft_focus.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_timed_capture_windows.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'deadline' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_timed_capture_windows.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_title_import_preload.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_title_import_preload.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ui_map_rules.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ui_map_rules.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ui_map_rules.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ui_map_view.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'FindFirstChild' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ui_map_view.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'FindFirstChildOfClass' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ui_map_view.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ui_map_view.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ui_map_view.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/process.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ui_map_view.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_ui_map_view.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_winning_transfer_focus.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'CFrame' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_winning_transfer_focus.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Instance' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_winning_transfer_focus.luau",
+      "category": "BuiltinGlobalWrite",
+      "message": "Built-in global 'Vector3' is overwritten here; consider using a local or changing the name",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_winning_transfer_focus.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'replacement' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_winning_transfer_focus.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_winning_transfer_focus.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_winning_transfer_focus.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_instance_budget.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'maxima' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_instance_budget.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_instance_budget.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_instance_budget.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_music_lifecycle.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_music_lifecycle.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_music_lifecycle.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_physical_routes.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_physical_routes.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_physical_routes.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'before' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'e' shadows previous declaration at line <line>",
+      "count": 3
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'pivotCalls' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'poses' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'exit' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'extraExit' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'second' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "TypeError",
+      "message": "Expected this to be '{| Kind: any, StartsAt: any |}', but got 'nil'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "TypeError",
+      "message": "Table type '{|  |}' not compatible with type '{| TankReefA: any, TankStarterA: {| Specimen: {| Count: any, SizeClass: any, SpeciesId: any |} |} |}' because the former is missing field 'TankStarterA'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_v12_world_presentation_runtime.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_voyage_v12_private_routing.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'number', but got 'string'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_voyage_v12_private_routing.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tests/test_voyage_v12_private_routing.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tests/@lune/luau.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'FindFirstChild' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'FindFirstChildOfClass' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'UpdateAsync' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 3
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'getCreatureImage' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'getCreatureTemplate' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 2
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "ImplicitReturn",
+      "message": "Function 'getFrameTemplate' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 2
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'n' shadows previous declaration at line <line>",
+      "count": 2
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'sent' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'stamp' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'v' shadows previous declaration at line <line>",
+      "count": 3
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'aa' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'admission' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'fish' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Argument count mismatch. Function 'Catalog.SpecimenMassGrams' expects 4 arguments, but only 3 are specified",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| CFrame: any, Color3: any, ColorSequence: any, Enum: any, Instance: Instance, NumberSequence: any, NumberSequenceKeypoint: any, TweenInfo: any, UDim: any, UDim2: any, Vector2: any, Vector3: any, game: game, require: (any) -> (...any), script: {| Parent: parent |}, workspace: world |}, {| __index: { [string]: any } |}>'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| CFrame: any, Enum: any, Vector2: any, Vector3: any, require: (any) -> (...any) |}, {| __index: { [string]: any } |}>'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| Vector3: any |}, {| __index: { [string]: any } |}>'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Expected this to be\n'{ [string]: any }'\nbut got\n'setmetatable<{| Vector3: any, require: (any) -> (...any) |}, {| __index: { [string]: any } |}>'",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Type \"0/3 · 0.0/18kg\" cannot be compared with \"10/10 · 52.5/52.5kg\"",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Type \"Requirements\" cannot be compared with \"Overview\"",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tools/overhaul_ui_fixture/@lune/fs.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tools/overhaul_ui_fixture/@lune/process.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tools/overhaul_ui_fixture/@lune/roblox.lua",
+      "count": 1
+    },
+    {
+      "group": "fixture",
+      "file": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "category": "TypeError",
+      "message": "Unknown require: <repo>/tools/overhaul_ui_fixture/@lune/serde.lua",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'nil', but got 'number'",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'nil', but got 'string'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'nil', but got '{number}'",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'nil', but got '{| AccelerationScale: number, HullBonus: number, OrdinaryPodBonus: number, PressureResistance: number, RoleScale: number, ShieldBonus: number, SonarRange: number, TurnScale: number |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'number', but got 'unknown'",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Expected this to be exactly '{number}', but got '{number?}'\ncaused by:\nProperty '[indexer value]' is not compatible.\nExpected this to be exactly 'number', but got 'number?'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Table type '{| Counter: string, Goal: number, Id: string, Name: string, XP: number |}' not compatible with type '{| Coins: number, Counter: string, Goal: number, Id: string, Name: string |}' because the former is missing field 'Coins'",
+      "count": 3
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Type unknown cannot be compared with > because it has no metatable",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/subcapture/CreatureCatalog",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumCatalog.luau",
+      "category": "TypeError",
+      "message": "Unknown type used in * operation; consider adding a type annotation to 'species'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumProfile.luau",
+      "category": "TypeError",
+      "message": "Expected this to be 'nil', but got 'string'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumProfile.luau",
+      "category": "TypeError",
+      "message": "Function only returns 1 value, but 3 are required here",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumProfile.luau",
+      "category": "TypeError",
+      "message": "Type 'nil' does not have key 'OrdinaryPodBonus'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumProfile.luau",
+      "category": "TypeError",
+      "message": "Value of type '{| At: any, Key: any |}?' could be nil",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumRules.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'chosen' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumRules.luau",
+      "category": "TypeError",
+      "message": "Type \"ResolveCrash\" cannot be compared with \"Exhibit\"",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumRules.luau",
+      "category": "TypeError",
+      "message": "Type \"ResolveCrash\" cannot be compared with \"FavouriteSpecimen\"",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumRules.luau",
+      "category": "TypeError",
+      "message": "Type \"ResolveCrash\" cannot be compared with \"Feature\"",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumRules.luau",
+      "category": "TypeError",
+      "message": "Type \"ResolveCrash\" cannot be compared with \"Sell\"",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumRules.luau",
+      "category": "TypeError",
+      "message": "Type \"ResolveCrash\" cannot be compared with \"Store\"",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Type \"ResolveCrash\" | never cannot be compared with \"RenameAquarium\"",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumCatalog",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumProfile",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/GearCatalog",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/LateAquariumGrowth",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/AquariumService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/PlotRegistry",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/MerchantAccessService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/MerchantCatalog",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/PassEntitlementService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/MonetizationCatalog",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/PlotRegistry.luau",
+      "category": "TypeError",
+      "message": "Unknown type used in + operation; consider adding a type annotation to 's'",
+      "count": 4
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/ProfileStore.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumCatalog",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/ProfileStore.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumProfile",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/ProfileStore.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/ProfileStore.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/GearCatalog",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/ResearchProgressionService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/AquariumProfile",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/aquarium/ResearchProgressionService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/AquariumServer/RetentionQuestRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Expected this to be exactly\n'OverhaulHeroMotion'\nbut got\n'{| index: number, kind: \"Guppy\", node: Model, rest: CFrame |}'\ncaused by:\nProperty 'kind' is not compatible.\nExpected this to be exactly 'string', but got '\"Guppy\"'",
+      "count": 3
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Expected this to be exactly\n'OverhaulHeroMotion'\nbut got\n'{| index: number, kind: \"Guppy\", node: Model, rest: CFrame |}'\ncaused by:\nProperty 'node' is not compatible.\nExpected this to be exactly 'PVInstance', but got 'Model'",
+      "count": 3
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Expected this to be exactly\n'OverhaulHeroMotion'\nbut got\n'{| index: number, kind: string, node: BasePart | Model, rest: CFrame |}'\ncaused by:\nProperty 'node' is not compatible.\nExpected this to be exactly 'PVInstance', but got 'BasePart | Model'\ncaused by:\nNot all union options are compatible.\nExpected this to be exactly 'PVInstance', but got 'BasePart'",
+      "count": 3
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Expected type table, got 'PointLight | SpotLight' instead",
+      "count": 3
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Key 'Enabled' not found in external type 'Instance'",
+      "count": 3
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Types Color3 and nil cannot be compared with ~= because they do not have the same metatable",
+      "count": 12
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Types Instance and nil cannot be compared with == because they do not have the same metatable",
+      "count": 3
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuSceneBuilder.luau",
+      "category": "TypeError",
+      "message": "Types Instance and nil cannot be compared with ~= because they do not have the same metatable",
+      "count": 12
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuSceneController.luau",
+      "category": "TypeError",
+      "message": "Types BasePart and nil cannot be compared with == because they do not have the same metatable",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuSceneController.luau",
+      "category": "TypeError",
+      "message": "Types Texture and nil cannot be compared with ~= because they do not have the same metatable",
+      "count": 4
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuStormVfx.luau",
+      "category": "FunctionUnused",
+      "message": "Function 'smooth01' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuStormVfx.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'BOLT_BRANCH_SEGMENTS' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuStormVfx.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'BOLT_SEGMENTS' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuStormVfx.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'Players' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/menu/MenuStormVfx.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'err' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "category": "TypeError",
+      "message": "Expected this to be '\"!*t\" | \"*t\"', but got 'string'; none of the union options are compatible",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/subcapture/CreatureCatalog",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/overhaul_ui/OverhaulUILayout.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'available' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/overhaul_ui/OverhaulUIMapView.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'gate' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/overhaul_ui/OverhaulUIModel.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/aquarium/MerchantCatalog",
+      "count": 3
+    },
+    {
+      "group": "production",
+      "file": "src/overhaul_ui/OverhaulUIViews.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'garageLine' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/overhaul_world/WorldAudio.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'prior' shadows previous declaration at line <line>",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/overhaul_world/WorldBuilder.luau",
+      "category": "TypeError",
+      "message": "Type \"Habitat_RootOverhang_A\" cannot be compared with \"Habitat_GrottoArch_A\"",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/overhaul_world/WorldBuilder.luau",
+      "category": "TypeError",
+      "message": "Type \"Habitat_RootOverhang_A\" | never cannot be compared with \"Habitat_FreshRootArch_A\"",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/overhaul_world/WorldMusic.luau",
+      "category": "MultiLineStatement",
+      "message": "Statement spans multiple lines; use indentation to silence",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/ArcadeControlService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/ArcadeControlRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/ArcadeControlService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CaptureRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/ArcadeControlService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CreatureVfxTiming",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/ArcadeControlService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/MiremawRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/CreatureEncounterService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CaptureRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/CreatureEncounterService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CreatureCatalog",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/CreatureEncounterService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CreatureLureRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/CreatureEncounterService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CreatureRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/CreatureReactionVfxClient.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'f' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/CreatureReactionVfxRules.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'CF' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/CreatureReactionVfxRules.luau",
+      "category": "TypeError",
+      "message": "Type \"Escape\" cannot be compared with \"Hold\"",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "ImplicitReturn",
+      "message": "Function '_commit' can implicitly return no values even though there's an explicit return at line <line>; add explicit return to silence",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "LocalShadow",
+      "message": "Variable 'why' shadows previous declaration at line <line>",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Type \"CHALLENGE\" cannot be compared with \"RETRIEVING\"",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CaptureRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CaptureSkillRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CreatureCatalog",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/CreatureRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/MiremawRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/subcapture/SubCaptureService.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubcaptureServer/SonarCueRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineBootstrap.server.luau",
+      "category": "TypeError",
+      "message": "Key 'NearMerchantId' not found in table '{| Docked: any, Generation: any, Living: any, NearMerchantId: any, OwnerUserId: any, PlotId: any |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'NearBuild' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'NearDock' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'NearExpansionRoomId' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'NearExpansionTankId' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'NearForge' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'NearHarbor' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'NearMerchantId' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'NearMerchantUnavailableId' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'NearRegister' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'NearSocketId' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'NearTankId' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'OwnPlot' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClient.client.luau",
+      "category": "TypeError",
+      "message": "Key 'ViewedPlotId' not found in table '{|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineClientController.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/aquarium/AquariumCatalog",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineCosmeticGear.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubmarineServer/SubmarineModuleRig",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineCosmeticGear.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubmarineServer/SubmarinePodPresentation",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineFlightMath.luau",
+      "category": "TypeError",
+      "message": "Key 'AutoStabilise' is missing from '{|  |}' in the type 'Options | {|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineFlightMath.luau",
+      "category": "TypeError",
+      "message": "Key 'Capture' is missing from '{|  |}' in the type 'Options | {|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineFlightMath.luau",
+      "category": "TypeError",
+      "message": "Key 'Current' is missing from '{|  |}' in the type 'Options | {|  |}'",
+      "count": 2
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineFlightMath.luau",
+      "category": "TypeError",
+      "message": "Key 'ExternalRoll' is missing from '{|  |}' in the type 'Options | {|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineFlightMath.luau",
+      "category": "TypeError",
+      "message": "Key 'SpeedScale' is missing from '{|  |}' in the type 'Options | {|  |}'",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineInteractionContext.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/aquarium/MerchantCatalog",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineMapNavigation.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/overhaul_ui/OverhaulUIMapRules",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineMapNavigation.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ReplicatedStorage/overhaul_world/WorldConfig",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/submarine/SubmarineWorldAdapter.luau",
+      "category": "TypeError",
+      "message": "Unknown require: game/ServerScriptService/SubmarineServer/SubmarineVisualRig",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/underwater/UnderwaterFishSchool.luau",
+      "category": "LocalUnused",
+      "message": "Variable 'hy' is never used; prefix with '_' to silence",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/voyage/VoyageData.luau",
+      "category": "TypeError",
+      "message": "Expected this to be '\"closed\" | \"kicked\" | \"left\"', but got 'string'; none of the union options are compatible",
+      "count": 1
+    },
+    {
+      "group": "production",
+      "file": "src/voyage/VoyageData.luau",
+      "category": "TypeError",
+      "message": "Expected this to be '\"declined\" | \"expired\" | \"full\" | \"joined\" | \"unavailable\"', but got 'string'; none of the union options are compatible",
+      "count": 1
+    }
+  ]
+}

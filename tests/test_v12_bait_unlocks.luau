@@ -107,7 +107,7 @@ legacyFish(legacy,'Specimen_680_1','DARTFIN','Stored')
 legacyFish(legacy,'Specimen_680_2','BRISTLEBACK','Exhibited','TankStarterA')
 legacyFish(legacy,'Specimen_680_3','MIREMAW','Stored')
 legacyFish(legacy,'Specimen_680_4','ANCHORJAW','Pod')
-legacy.NextSpecimen=5;legacy.FirstExhibits.NEEDLEFIN=true;legacy.FirstExhibits.MIREMAW=true
+legacy.NextSpecimen=5;legacy.SpecimenHighWater=4;legacy.FirstExhibits.NEEDLEFIN=true;legacy.FirstExhibits.MIREMAW=true
 legacy.FishIndex.GLOWGILL={FirstAt=now,BestSize='Large',Count=600};legacy.Quests.Daily.Counters.BankedSpecies_GLOWGILL=5;legacy.Quests.Achievements.Counters.Captures=600
 legacy.Quests.Achievements.Counters.BankedSpecies_MIREMAW=1;legacy.Quests.Achievements.Counters.BankedSpecies_UNKNOWN=1
 check(P.Validate(legacy,legacyUid));db.Rows['User_'..legacyUid]={Data=legacy};ok,ad=a:Admit(legacyUid);check(ok);local lg=ad.Generation
@@ -131,7 +131,7 @@ local oldLg=lg;check(a:Release(legacyUid,lg));now+=40*86400;ok,ad=a:Admit(legacy
 -- revision, returning detached 6-key data without full profile/owner view.
 local bigUid=681;local large=P.New(bigUid,now,{Version=1,Status='Complete'})
 for i=1,C.SpecimenCap do legacyFish(large,'Specimen_681_'..i,if i==C.SpecimenCap then 'GLOWGILL'else 'PEBBLEFIN','Stored')end
-large.NextSpecimen=C.SpecimenCap+1;large.FishIndex.PEBBLEFIN.Count=C.SpecimenCap-1;check(P.Validate(large,bigUid));db.Rows['User_'..bigUid]={Data=large};ok,ad=a:Admit(bigUid);check(ok);local bg=ad.Generation
+large.NextSpecimen=C.SpecimenCap+1;large.SpecimenHighWater=C.SpecimenCap;large.FishIndex.PEBBLEFIN.Count=C.SpecimenCap-1;check(P.Validate(large,bigUid));db.Rows['User_'..bigUid]={Data=large};ok,ad=a:Admit(bigUid);check(ok);local bg=ad.Generation
 local original=R.BaitUnlocks;local derivations=0;R.BaitUnlocks=function(p)derivations+=1;return original(p)end
 local originalGet,originalView=st.Get,st.View;st.Get=function()error('unexpected full profile clone')end;st.View=function()error('unexpected owner projection')end
 local maxExpected={PEBBLEFIN=true,GLOWGILL=true};local callBefore,writeBefore,readBefore=db.Calls,db.Writes,db.Reads

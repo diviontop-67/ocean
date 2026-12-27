@@ -160,9 +160,8 @@ check(U.animalPage(many,'Pod',99,'Specimen_7_1').Selected==nil and #U.animalPage
 -- Per-slot monotonic public DTOs use real registry reserve/activation/release
 -- and service public projection; vacancy is a positive new generation.
 local Registry=require('../src/aquarium/PlotRegistry');local Service=require('../src/aquarium/AquariumService')
-local reg=Registry.new(6);local sv=setmetatable({Plots=reg,Clock=function()return 100 end},{__index=Service});local owners={}
-function sv:GetOwnerState(uid)return owners[uid]end
-for _,uid in ipairs({11,12})do local pp=Profile.New(uid,90);pp.Aquarium.Name='Owner '..uid;owners[uid]=R.View(pp,100)end
+local reg=Registry.new(6);local owners={};local sv=setmetatable({Plots=reg,Clock=function()return 100 end,Store={PublicView=function(_,uid,now)local p=owners[uid];return p and R.PublicPlotView(p,100,now)end}},{__index=Service})
+for _,uid in ipairs({11,12})do local pp=Profile.New(uid,90);pp.Aquarium.Name='Owner '..uid;owners[uid]=pp end
 local pub=U.new(7);pub:setSession('session');check(pub:plotList(sv:GetPublicPlotList()) and #pub.PublicPlots==6,'actual six empty slots')
 local ok,reserve=reg:Reserve(11);check(ok,'reserve actual slot');local reserveList=sv:GetPublicPlotList();check(pub:plotList(reserveList) and not pub.PublicPlots[1].Occupied,'actual reserved vacancy')
 check(reg:Activate(11,reserve.Generation),'activate same gen');local readyList=sv:GetPublicPlotList();check(pub:plotList(readyList) and pub.PublicPlots[1].OwnerUserId==11,'same-generation ready row accepted')

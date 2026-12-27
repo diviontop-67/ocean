@@ -289,11 +289,19 @@ function Adapter:IsLiving(uid)
 	local hum=ch and ch:FindFirstChildOfClass("Humanoid")
 	return hum~=nil and hum.Health>0
 end
-function Adapter:CanBoard(uid)
+function Adapter:CanBoard(uid,handle)
 	local char,hrp=avatarParts(self.PlayerForUid(uid))
 	local point=self.World:FindFirstChild("BoardingPoint")
-	if not char or not point or not point:IsA("BasePart")or self.Avatars[uid]then return false end
-	return (hrp.Position-point.Position).Magnitude<=18
+	if not char or not point or not point:IsA("BasePart")or self.Avatars[uid] then return false,"OwnDockBoardingRequired" end
+	-- The exact same strict model/readiness gate used at actual boarding.
+	-- QA greyboxes continue to use their explicitly enabled fallback only.
+	if type(handle)~="table"or not handle.Model or not handle.Root then return false,"SubmarineUnavailable"end
+	if not self.AllowFallback then
+		local visualReady=handle.Model:GetAttribute("TT_V12EquippedVisualReady")
+		if visualReady~=true then return false,if visualReady==false then "EquippedVisualUnavailable"else "SubmarineUnavailable"end
+	end
+	if (hrp.Position-point.Position).Magnitude>18 then return false,"OwnDockBoardingRequired"end
+	return true,nil
 end
 function Adapter:PlaceAvatar(uid,plotId)
 	local char,hrp=avatarParts(self.PlayerForUid(uid))
@@ -304,8 +312,8 @@ function Adapter:PlaceAvatar(uid,plotId)
 	return true
 end
 function Adapter:OnBoard(uid,handle)
-	if not self.AllowFallback and handle.Model:GetAttribute("TT_V12EquippedVisualReady")~=true then return false end
-	if self.Avatars[uid]then return false end
+	local ready,reason=self:CanBoard(uid,handle)
+	if not ready then return false,reason end
 	local player=self.PlayerForUid(uid)
 	local char,hrp,hum=avatarParts(player)
 	if not char then return false end

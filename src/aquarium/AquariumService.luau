@@ -37,11 +37,78 @@ end
 local function failure(reason,seq,id,generation) return {Ok=false,Reason=if type(reason)=='table' then reason.Reason else reason,Result=if type(reason)=='table' then reason else nil,Sequence=seq,RequestId=id,Generation=generation} end
 function A.new(opts)
 	assert(opts and opts.Store and type(opts.Clock)=='function' and type(opts.AuthorizeOwner)=='function' and type(opts.IsDocked)=='function' and type(opts.CanCapture)=='function','Require real server admission/context validators')
-	return setmetatable({Store=opts.Store,Clock=opts.Clock,Plots=Slots.new(opts.Capacity or C.MaxPlots),AuthorizeOwner=opts.AuthorizeOwner,IsDocked=opts.IsDocked,CanCapture=opts.CanCapture,FilterName=opts.FilterName,GetMoneyEntitlement=opts.GetMoneyEntitlement,GetMoneyStatus=opts.GetMoneyStatus,VerifyGearUse=opts.VerifyGearUse,VerifyExpedition=opts.VerifyExpedition,CanSettleRetrievedReceipt=opts.CanSettleRetrievedReceipt,CanSettleCrashReceipt=opts.CanSettleCrashReceipt,VerifyCrash=opts.VerifyCrash,CrashPending={},CrashIntent={},Admissions={},OfflineReturns={},Leaving={},Claims={},ClaimCount=0,ServerReceipts={},ServerReceiptCount=0,InFlight={}},A)
+	return setmetatable({Store=opts.Store,Clock=opts.Clock,Plots=Slots.new(opts.Capacity or C.MaxPlots),AuthorizeOwner=opts.AuthorizeOwner,IsDocked=opts.IsDocked,CanCapture=opts.CanCapture,FilterName=opts.FilterName,GetMoneyEntitlement=opts.GetMoneyEntitlement,GetMoneyStatus=opts.GetMoneyStatus,VerifyGearUse=opts.VerifyGearUse,VerifyMilestone=opts.VerifyMilestone,RequireCaptureProof=opts.RequireCaptureProof==true,VerifyExpedition=opts.VerifyExpedition,CanSettleRetrievedReceipt=opts.CanSettleRetrievedReceipt,CanSettleCrashReceipt=opts.CanSettleCrashReceipt,VerifyCrash=opts.VerifyCrash,CrashPending={},CrashIntent={},CrashDecisions={},LostLeaseAudit={},Admissions={},OfflineReturns={},Leaving={},Claims={},ClaimCount=0,ServerReceipts={},ServerReceiptCount=0,NextRegistryPruneAt=0,InFlight={}},A)
+end
+local CLAIM_LIMIT,RECEIPT_LIMIT=10000,20000
+local RETRY_GRACE=180
+local function retryable(reason)
+ return reason=='SavePending'or reason=='ProfileBusy'or reason=='ProfileUnavailable'or reason=='LeaseLost'or reason=='LeaseExpired'or reason=='BudgetLow'
+end
+function A:_dropClaim(id)
+ if self.Claims[id]then self.Claims[id]=nil;self.ClaimCount=math.max(0,self.ClaimCount-1)end
+end
+function A:_dropReceipt(id)
+ if self.ServerReceipts[id]then self.ServerReceipts[id]=nil;self.ServerReceiptCount=math.max(0,self.ServerReceiptCount-1)end
+end
+-- Finalization is the durable replay fence; the next voyage can never
+-- regrant the prior creature even after its transient history retires.
+function A:_retireExpedition(uid,expedition)
+ if not expedition then return end
+ for key,row in pairs(self.Claims)do if row.Owner==uid and row.ExpeditionId==expedition then self:_dropClaim(key)end end
+ for key,row in pairs(self.ServerReceipts)do if row.Owner==uid and row.Kind=='Capture'and row.ExpeditionId==expedition then self:_dropReceipt(key)end end
+end
+function A:_retireAdmission(uid,generation,terminal)
+ for key,row in pairs(self.Claims)do
+  if row.Owner==uid and (row.Generation==generation or terminal)and (terminal or(self.RequireCaptureProof and row.ExpeditionId))then self:_dropClaim(key)end
+ end
+ for key,row in pairs(self.ServerReceipts)do
+  if row.Owner==uid and (row.Generation==generation or terminal)and (terminal or self.RequireCaptureProof)then self:_dropReceipt(key)end
+ end
+ self.CrashDecisions[uid]=nil
+end
+-- In-memory history is a retry cache, not a lifetime registry. Retain
+-- unresolved exact writes, then expire completed closed-admission records
+-- (including historical no-expedition fixture/compatibility receipts) after
+-- a bounded grace. Production completed capture and milestone replays are
+-- protected by trusted current proof plus durable history/finalization.
+function A:_pruneRegistries(force)
+ local now=self.Clock()
+ if not force and now<self.NextRegistryPruneAt then return end
+ self.NextRegistryPruneAt=now+30
+ local claimCount,receiptCount=0,0
+ for key,row in pairs(self.Claims)do
+  local a=self:GetAdmission(row.Owner)
+  if row.ExpeditionId and self.RequireCaptureProof and self.Store:IsFinalizedExpedition(row.Owner,row.ExpeditionId)then self.Claims[key]=nil
+  elseif row.Receipt and not a and now-(row.At or 0)>=RETRY_GRACE then self.Claims[key]=nil
+  else claimCount+=1 end
+ end
+ local completed={}
+ for key,row in pairs(self.ServerReceipts)do
+  local a=row.Owner and self:GetAdmission(row.Owner)
+  local pending=row.Owner and self.Store:HasPendingTransaction(row.Owner,row.Key,row.Fingerprint)
+  if row.Kind=='Capture'and row.Owner and row.ExpeditionId and self.RequireCaptureProof and self.Store:IsFinalizedExpedition(row.Owner,row.ExpeditionId)then self.ServerReceipts[key]=nil
+  elseif not row.Receipt and not pending then self.ServerReceipts[key]=nil
+  elseif row.Receipt and not a and now-(row.At or 0)>=RETRY_GRACE then self.ServerReceipts[key]=nil
+  else
+   receiptCount+=1
+   if row.Receipt and row.Owner and (not a or self.RequireCaptureProof)then completed[#completed+1]={Key=key,At=row.At or 0}end
+  end
+ end
+ self.ClaimCount=claimCount;self.ServerReceiptCount=receiptCount
+ if force and self.ServerReceiptCount>=RECEIPT_LIMIT then
+  -- Reserve room for settlements. Completed cache entries may retire;
+  -- never discard a real ambiguous in-flight write to make room.
+  table.sort(completed,function(a,b)return a.At==b.At and a.Key<b.Key or a.At<b.At end)
+  for _,item in ipairs(completed)do
+   if self.ServerReceiptCount<RECEIPT_LIMIT-64 then break end
+   self:_dropReceipt(item.Key)
+  end
+ end
 end
 function A:GetAdmission(uid) return self.Plots:GetAdmission(uid) end
 function A:Admit(uid)
-	if self.Leaving[uid] then local ok=self.Store:Release(uid); if not ok then return false,'ReleasePending' end; self.Leaving[uid]=nil end
+	self:_pruneRegistries(false)
+	if self.Leaving[uid] then local generation=self.Leaving[uid];local ok=self.Store:Release(uid); if not ok then return false,'ReleasePending' end; self.Leaving[uid]=nil;self:_retireAdmission(uid,generation,false)end
 	local old=self:GetAdmission(uid);if old then
   if not self.Store:HasActiveLease(uid)then local renewed,reason=self.Store:RenewOwnLease(uid);if not renewed then return false,reason end end
   return true,old
@@ -61,12 +128,14 @@ function A:Admit(uid)
 	return true,admission
 end
 function A:Release(uid,generation)
+ local terminal=self.Store:TerminalLeaseLoss(uid)
+ if terminal then return self:DetachLostAdmission(uid,generation)end
  if self.CrashIntent[uid]or self.CrashPending[uid]then return false,'CrashSettlementPending'end
 	local reserved=self.Admissions[uid]
 	if not reserved or reserved.Generation~=generation then return false,'StalePlot' end
-	self.Admissions[uid]=nil;self.OfflineReturns[uid]=nil; self.Plots:Release(uid,generation); self.Leaving[uid]=true
+	self.Admissions[uid]=nil;self.OfflineReturns[uid]=nil; self.Plots:Release(uid,generation); self.Leaving[uid]=generation
 	if self.InFlight[uid] then return false,'ReleasePending' end
-	local ok,reason=self.Store:Release(uid); if ok then self.Leaving[uid]=nil end; return ok,reason
+	local ok,reason=self.Store:Release(uid); if ok then self.Leaving[uid]=nil;self:_retireAdmission(uid,generation,false)end; return ok,reason
 end
 function A:CancelAdmission(uid)
  local s=self.Admissions[uid]; if not s then return true end
@@ -75,7 +144,34 @@ end
 function A:RetryRelease(uid)
 	if not self.Leaving[uid] then return true end
 	if self.InFlight[uid] then return false,'ProfileBusy' end
-	local ok,why=self.Store:Release(uid); if ok then self.Leaving[uid]=nil end; return ok,why
+	local generation=self.Leaving[uid];local ok,why=self.Store:Release(uid); if ok then self.Leaving[uid]=nil;self:_retireAdmission(uid,generation,false)end; return ok,why
+end
+-- A compare-verified terminal token loss is not a save retry. Remove
+-- only our stale reservation and immutable local work after proving the
+-- store is no longer allowed to mutate. Record exact known death evidence
+-- for operator/rightful-owner reconciliation; never ordinary-unload it.
+function A:DetachLostAdmission(uid,generation,deathWitness)
+ local reserved=self.Admissions[uid]
+ if not reserved or reserved.Generation~=generation then return false,'StalePlot'end
+ local terminal,why=self.Store:TerminalLeaseLoss(uid)
+ if not terminal then return false,'LeaseNotTerminal'end
+ if self.InFlight[uid]then return false,'ProfileBusy'end
+ local proof=self.CrashPending[uid]or self.CrashIntent[uid]
+ if type(deathWitness)=='table'and P.Id(deathWitness.ReceiptId)and P.ExpeditionParts(deathWitness.ExpeditionId,uid)
+  and type(self.VerifyCrash)=='function'and safeFlag(self.VerifyCrash,uid,generation,deathWitness.ExpeditionId,deathWitness.ReceiptId)then
+  proof={ReceiptId=deathWitness.ReceiptId,ExpeditionId=deathWitness.ExpeditionId,RecoveryId=deathWitness.RecoveryId,Settled=deathWitness.Settled==true}
+ end
+ local decision=self.CrashDecisions[uid]
+ local ok,reason=self.Store:DetachLostLease(uid);if not ok then return false,reason end
+ if proof or decision then
+  local row={OwnerUserId=uid,PlotId=reserved.PlotId,Generation=generation,At=self.Clock(),Reason=why or 'LeaseLost',
+   Death=proof and P.Copy(proof)or nil,Decision=decision and P.Copy(decision)or nil}
+  table.insert(self.LostLeaseAudit,row);if #self.LostLeaseAudit>64 then table.remove(self.LostLeaseAudit,1)end
+ end
+ self.Admissions[uid]=nil;self.OfflineReturns[uid]=nil;self.Leaving[uid]=nil
+ self.CrashPending[uid]=nil;self.CrashIntent[uid]=nil
+ self.Plots:Release(uid,generation);self:_retireAdmission(uid,generation,true)
+ return true,{PlotId=reserved.PlotId,Generation=generation,Death=proof~=nil or decision~=nil}
 end
 function A:_finish(uid)
 	self.InFlight[uid]=nil
@@ -100,6 +196,45 @@ function A:GetOwnerState(uid)
  end
  return v
 end
+-- Routine vehicle snapshots require only the active plot/lease and exact
+-- current frame, not the player's entire private aquarium collection.
+function A:GetBoardingProof(uid)
+ local admission=self:GetAdmission(uid);if not admission then return nil end
+ local p=self.Store:ReadBoardingProof(uid);if not p or p.OwnerUserId~=uid then return nil end
+ p.PlotId=admission.PlotId;p.Generation=admission.Generation;return p
+end
+function A:GetFrameProof(uid,generation,frameId)
+ local admission=self:GetAdmission(uid);if not admission or admission.Generation~=generation then return false end
+ return self.Store:ReadOwnsFrame(uid,frameId)==true
+end
+function A:GetAutoStabilisePreference(uid,generation)
+ local admission=self:GetAdmission(uid);if not admission or admission.Generation~=generation then return nil end
+ return self.Store:ReadAutoStabilisePreference(uid)
+end
+function A:GetInteractionProof(uid,generation,specimenId)
+ local admission=self:GetAdmission(uid);if not admission or admission.Generation~=generation or not P.Id(specimenId)then return nil end
+ local tank=self.Store:ReadSpecimenTank(uid,specimenId);if not tank then return nil end
+ return {Specimens={[specimenId]={TankId=tank}}}
+end
+-- Revision is a private/durable sequence, not a visual change. This exact
+-- bounded public equivalence lets the caller skip redundant public repaints
+-- and broadcasts while respecting every semantic field and generation.
+function A.SamePublicPlot(a,b)
+ if type(a)~='table'or type(b)~='table'then return false end
+ local function equal(x,y)
+  if type(x)~=type(y)then return false end;if type(x)~='table'then return x==y end
+  for k,v in pairs(x)do if not equal(v,y[k])then return false end end
+  for k in pairs(y)do if x[k]==nil then return false end end;return true
+ end
+ for k,v in pairs(a)do if k~='Revision'and not equal(v,b[k])then return false end end
+ for k in pairs(b)do if k~='Revision'and a[k]==nil then return false end end
+ return true
+end
+function A:GetResearchState(uid)
+ local admission=self:GetAdmission(uid);if not admission then return nil end
+ local p=self.Store:ReadResearchState(uid);if not p or p.OwnerUserId~=uid then return nil end
+ p.PlotId=admission.PlotId;p.Generation=admission.Generation;return p
+end
 function A:GetCaptureState(uid)
  local admission=self:GetAdmission(uid);if not admission then return nil end
  local v=self.Store:CaptureView(uid);if not v then return nil end
@@ -113,21 +248,33 @@ function A:GetBaitUnlocks(uid,generation)
  return self.Store:ReadBaitUnlocks(uid)
 end
 function A:GetPublicPlot(plotId)
-	local slot=self.Plots:GetPlot(plotId); if not slot then return nil end
-	local uid=slot.UserId
-	local public={PlotId=plotId,Generation=slot.Generation,Revision=0,Occupied=slot.Ready==true}
-	if not slot.Ready or not uid then return public end
-	local p=self:GetOwnerState(uid); if not p then public.Loading=true; return public end
-	public.OwnerUserId=uid; public.Name=p.Aquarium.Name; public.Rooms=P.Copy(p.Aquarium.Rooms); public.Tanks={}; public.Decorations=P.Copy(p.Aquarium.Decorations); public.VisitorsPerMin=p.Aquarium.VisitorsPerMin; public.VisibleVisitorTarget=p.Aquarium.VisibleVisitorTarget; public.Prestige=p.Aquarium.Prestige; public.Revision=p.Revision; public.Level=p.Aquarium.Level;public.Accreditation=p.Aquarium.Accreditation;public.AccreditationName=p.Aquarium.AccreditationView.Name;public.TrophyTitle=if p.Trophies.MiremawKeeper then C.MiremawTrophyTitle else nil
- local featured=p.Aquarium.FeaturedSpecimenId and p.Specimens[p.Aquarium.FeaturedSpecimenId]; if featured then public.Featured={SpeciesId=featured.SpeciesId,SizeClass=featured.SizeClass,Rarity=featured.Rarity,Name=C.Species[featured.SpeciesId].Name} end
-	for id,t in pairs(p.Aquarium.Tanks) do
-		local specimen=t.SpecimenId and p.Specimens[t.SpecimenId]; local row={RoomId=t.RoomId,WaterType=t.WaterType,SizeClass=t.SizeClass}
-		if specimen then row.Specimen={SpeciesId=specimen.SpeciesId,SizeClass=specimen.SizeClass,Count=specimen.Count,Quality=specimen.Quality,Featured=p.Aquarium.FeaturedSpecimenId==specimen.Id,TreatActive=(p.Aquarium.TreatUntil[specimen.Id] or 0)>self.Clock(),TreatEndsAt=p.Aquarium.TreatUntil[specimen.Id]} end
-		public.Tanks[id]=row
-	end
-	return public
+ local slot=self.Plots:GetPlot(plotId);if not slot then return nil end
+ local uid=slot.UserId
+ local public={PlotId=plotId,Generation=slot.Generation,Revision=0,Occupied=slot.Ready==true}
+ if not slot.Ready or not uid then return public end
+ -- The actual admitted profile lease still gates every public projection.
+ local p=self.Store:PublicView(uid,self.Clock());if not p then public.Loading=true;return public end
+ for k,v in pairs(p)do public[k]=v end
+ return public
 end
 function A:GetPublicPlotList() local rows={}; for _,slot in ipairs(self.Plots:List()) do table.insert(rows,self:GetPublicPlot(slot.PlotId)) end; return rows end
+-- Exact current-lease confirmed crash decision. Missing escrow is
+-- never proof of a debit/disposition; match the original command and
+-- its durable receipt, including the owner expedition and choice.
+function A:ReadCrashDecision(uid,generation,escrowId,expeditionId)
+ local a=self:GetAdmission(uid);local d=self.CrashDecisions[uid]
+ if not a or a.Generation~=generation or not d or d.Generation~=generation or d.EscrowId~=escrowId
+  or (expeditionId~=nil and d.ExpeditionId~=expeditionId)then return nil end
+ local receipt=self.Store:ReadReceipt(uid,d.Key)
+ local r=receipt and receipt.Fingerprint==d.Fingerprint and receipt.Result
+ if type(r)~='table'or r.Action~='ResolveCrash'or r.Resolved~=true or r.Sequence~=d.Sequence or r.RequestId~=d.RequestId
+  or r.EscrowId~=d.EscrowId or r.ExpeditionId~=d.ExpeditionId or r.Choice~=d.Choice then return nil end
+ return P.Copy(r)
+end
+function A:RetireCrashDecision(uid,generation,escrowId,expeditionId)
+ if not self:ReadCrashDecision(uid,generation,escrowId,expeditionId)then return false end
+ self.CrashDecisions[uid]=nil;return true
+end
 function A:ApplyOwner(uid,command)
 	if type(command)~='table' then return failure('BadRequest') end
 	local seq,id,action=command.Sequence,command.RequestId,command.Action
@@ -148,13 +295,14 @@ function A:ApplyOwner(uid,command)
  -- For an ambiguous write, reconcile the exact request before lookup or
  -- proximity checks. A recorded payout is immutable; it is not an occasion
  -- to rerun entitlement verification or recompute the amount.
- if moneyActions[action]and not prior then
+ if (moneyActions[action]or action=='ResolveCrash')and not prior then
   self.InFlight[uid]=true;local resolved,why=self.Store:ResolveMatchingPending(uid,key,composite);self:_finish(uid)
   if not resolved then return fail(why)end
   if not self.Plots:Owns(uid,admission.PlotId,admission.Generation)then return fail('StalePlot')end
   data=self.Store:Get(uid);if not data then return fail('ProfileUnavailable')end;prior=data.Receipts[key]
  end
 	if prior then
+		if not P.ValidReceipt(prior,data.Revision)then return fail('InvalidHistory')end
 		if prior.Fingerprint~=composite then return fail('TransactionConflict') end
 		return {Ok=true,Generation=admission.Generation,Sequence=seq,RequestId=id,Revision=prior.Revision,Result=P.Copy(prior.Result),State=self:GetOwnerState(uid),Replayed=true}
 	end
@@ -164,6 +312,12 @@ function A:ApplyOwner(uid,command)
 	if seq~=data.NextSequence then return fail('SequenceMismatch') end
 	if not safeFlag(self.AuthorizeOwner,uid,action,raw,admission) then return fail('OwnerInteractionRequired') end
 	if (fleetActions[action] or action=='ResolveCrash') and not safeFlag(self.IsDocked,uid,admission.Generation) then return fail('DockRequired') end
+ if action=='ResolveCrash'then
+  local escrow=data.CrashRecovery
+  if type(escrow)~='table'or escrow.EscrowId~=raw.EscrowId or (raw.Choice~='Recover'and raw.Choice~='Leave')then return fail('NoCrashRecovery')end
+  self.CrashDecisions[uid]={Generation=admission.Generation,EscrowId=escrow.EscrowId,ExpeditionId=escrow.ExpeditionId,
+   Choice=raw.Choice,Sequence=seq,RequestId=id,Key=key,Fingerprint=composite}
+ end
 	self.InFlight[uid]=true
 	local payload=P.Copy(raw)
  local authority=nil
@@ -199,34 +353,51 @@ function A:ApplyOwner(uid,command)
 		p.NextSequence+=1; value.Sequence=seq; value.RequestId=id; return true,value
 	end)
 	self:_finish(uid)
-	if not ok then return fail(result) end
+	if not ok then
+  if action=='ResolveCrash'and not retryable(result)then
+   local d=self.CrashDecisions[uid];if d and d.Key==key and d.Fingerprint==composite then self.CrashDecisions[uid]=nil end
+  end
+  return fail(result)
+ end
 	return {Ok=true,Generation=admission.Generation,Sequence=seq,RequestId=id,Revision=result.Revision,Result=result,State=self:GetOwnerState(uid)}
 end
 function A:_serverTransaction(uid,generation,receiptId,kind,args,mutation,requireContext)
-	local admission=self:GetAdmission(uid)
-	if not admission or generation~=admission.Generation then return false,'StalePlot' end
-	if self.InFlight[uid] then return false,'ProfileBusy' end
-	if not P.Id(receiptId) or #receiptId>88 then return false,'InvalidReceipt' end
-	local fp=fingerprint(kind,args); if not fp then return false,'InvalidReceipt' end
-	local key='server:'..receiptId
- local liveKey=tostring(uid)..':'..receiptId
+ local admission=self:GetAdmission(uid)
+ if not admission or generation~=admission.Generation then return false,'StalePlot'end
+ if not self.Store:HasActiveLease(uid)then return false,'ProfileUnavailable'end
+ if not P.Id(receiptId)or #receiptId>88 then return false,'InvalidReceipt'end
+ local fp=fingerprint(kind,args);if not fp then return false,'InvalidReceipt'end
+ local key='server:'..receiptId;local liveKey=tostring(uid)..':'..receiptId
+ -- Durable match precedes cache allocation/capacity and mutable context.
+ local prior=self.Store:ReadReceipt(uid,key)
+ if prior then if prior.Fingerprint~=fp then return false,'TransactionConflict'end;return true,P.Copy(prior.Result)end
  local known=self.ServerReceipts[liveKey]
  if known then
-  if known.Fingerprint~=fp then return false,'TransactionConflict' end
-  if known.Receipt then return true,P.Copy(known.Receipt) end
- elseif self.ServerReceiptCount>=20000 then return false,'ReceiptRegistryFull' end
- local p=self.Store:Get(uid); if not p then return false,'ProfileUnavailable' end
-	local prior=p.Receipts[key]
-	if prior then if prior.Fingerprint~=fp then return false,'TransactionConflict' end; return true,P.Copy(prior.Result) end
-	if requireContext and not requireContext() then return false,'InvalidServerContext' end
-	if not known then known={Fingerprint=fp}; self.ServerReceipts[liveKey]=known; self.ServerReceiptCount+=1 end
+  if known.Fingerprint~=fp then return false,'TransactionConflict'end
+  if known.Receipt then return true,P.Copy(known.Receipt)end
+ end
+ if self.InFlight[uid]then return false,'ProfileBusy'end
+ if not self.Store:HasActiveLease(uid)then return false,'ProfileUnavailable'end
+ if requireContext and not requireContext()then return false,'InvalidServerContext'end
+ self:_pruneRegistries(self.ServerReceiptCount>=RECEIPT_LIMIT)
+ known=self.ServerReceipts[liveKey]
  self.InFlight[uid]=true
-	local ok,result=self.Store:Transact(uid,key,fp,function(profile,now)
-		local success,value=mutation(profile,now); if success then value.ReceiptId=receiptId end; return success,value
-	end)
-	if ok then known.Receipt=P.Copy(result)
- elseif result~='SavePending' and result~='ProfileBusy' and result~='ProfileUnavailable' and result~='LeaseLost' and result~='LeaseExpired' then self.ServerReceipts[liveKey]=nil; self.ServerReceiptCount-=1 end
- self:_finish(uid); return ok,result
+ local ok,result=self.Store:Transact(uid,key,fp,function(profile,now)
+  local success,value=mutation(profile,now);if success then value.ReceiptId=receiptId end;return success,value
+ end)
+ -- Only real confirmed receipts or the actual unique pending write
+ -- warrant a retry cache entry. No rejected/spurious queue request grows
+ -- the registry. Settlement never rejects because history is full.
+ if ok or self.Store:HasPendingTransaction(uid,key,fp)then
+  if not known then
+   if self.ServerReceiptCount<RECEIPT_LIMIT or not ok then
+    known={Owner=uid,Generation=generation,Kind=kind,Key=key,Fingerprint=fp,ExpeditionId=args.ExpeditionId,At=self.Clock()}
+    self.ServerReceipts[liveKey]=known;self.ServerReceiptCount+=1
+   end
+  end
+  if known and ok then known.Receipt=P.Copy(result);known.At=self.Clock()end
+ elseif known then self:_dropReceipt(liveKey)end
+ self:_finish(uid);return ok,result
 end
 function A:CanSecureSpecimen(uid,generation,frameId,speciesId,sizeClass,schoolCount,schoolSizes,expeditionId)
  local a=self:GetAdmission(uid);if not a or a.Generation~=generation then return false,'StalePlot'end
@@ -246,13 +417,16 @@ function A:SecureSpecimen(uid,generation,receiptId,speciesId,sizeClass,frameId,s
  -- Finalized trips, including recovered/left crash escrow, must be rejected
  -- BEFORE even an in-memory cached capture receipt can be acknowledged.
  if self.CrashPending[uid] or profile.CrashRecovery or (expeditionId and P.IsFinalized(profile,expeditionId))then return false,'ExpeditionFinalized'end
+ local saved=profile.Receipts['server:'..receiptId]
+ if saved then if saved.Fingerprint~=fp then return false,'TransactionConflict'end;return true,P.Copy(saved.Result)end
  local claim=self.Claims[receiptId]
  if claim then
   if claim.Owner~=uid or claim.Fingerprint~=fp then return false,'TargetClaimed'end
   if claim.Receipt then return true,P.Copy(claim.Receipt)end
  else
-  if self.ClaimCount>=10000 then return false,'CaptureRegistryFull'end
-  claim={Owner=uid,Fingerprint=fp,ExpeditionId=expeditionId};self.Claims[receiptId]=claim;self.ClaimCount+=1
+  self:_pruneRegistries(self.ClaimCount>=CLAIM_LIMIT)
+  if self.ClaimCount>=CLAIM_LIMIT then return false,'CaptureRegistryFull'end
+  claim={Owner=uid,Generation=generation,Fingerprint=fp,ExpeditionId=expeditionId,At=self.Clock()};self.Claims[receiptId]=claim;self.ClaimCount+=1
  end
  if not claim.Authorized then
   local current=not self.VerifyExpedition or safeFlag(self.VerifyExpedition,uid,generation,expeditionId)
@@ -263,12 +437,13 @@ function A:SecureSpecimen(uid,generation,receiptId,speciesId,sizeClass,frameId,s
   -- Exact immutable Pending proof (not a client claim) bridges that race.
   -- During a trusted crash, only the stricter explicit predeath proof applies.
   local settlingRetrieved=not self.CrashIntent[uid] and expeditionId~=nil and type(self.CanSettleRetrievedReceipt)=='function' and safeFlag(self.CanSettleRetrievedReceipt,uid,generation,frameId,receiptId,expeditionId)
-  if not active and not settlingCrash and not settlingRetrieved then self.Claims[receiptId]=nil;self.ClaimCount-=1;return false,'InvalidServerContext'end
+  if self.RequireCaptureProof and not settlingCrash and not settlingRetrieved then active=false end
+  if not active and not settlingCrash and not settlingRetrieved then self:_dropClaim(receiptId);return false,'InvalidServerContext'end
   claim.Authorized=true
  end
  local ok,result=self:_serverTransaction(uid,generation,receiptId,'Capture',args,function(p,now)return R.SecureSpecimen(p,speciesId,sizeClass,frameId,schoolCount,quality,now,schoolSizes,expeditionId)end,nil)
- if ok then claim.Receipt=P.Copy(result)
- elseif result~='SavePending'and result~='ProfileBusy'and result~='ProfileUnavailable'and result~='LeaseExpired'and result~='LeaseLost'then self.Claims[receiptId]=nil;self.ClaimCount-=1 end
+ if ok then claim.Receipt=P.Copy(result);claim.At=self.Clock()
+ elseif not retryable(result)then self:_dropClaim(receiptId)end
  return ok,result
 end
 function A:GetFrameTuning(uid,generation,frameId)
@@ -302,7 +477,9 @@ end
 function A:Unload(uid,generation,receiptId,expeditionId)
  if self.CrashPending[uid]or self.CrashIntent[uid]then return false,'CrashSettlementPending'end
  if expeditionId~=nil and not P.ExpeditionParts(expeditionId,uid)then return false,'InvalidExpedition'end
- return self:_serverTransaction(uid,generation,receiptId,'Unload',{ExpeditionId=expeditionId},function(p,now)return R.Unload(p,now,expeditionId)end,function()return safeFlag(self.IsDocked,uid,generation) and (expeditionId==nil or not self.VerifyExpedition or safeFlag(self.VerifyExpedition,uid,generation,expeditionId))end)
+ local ok,result=self:_serverTransaction(uid,generation,receiptId,'Unload',{ExpeditionId=expeditionId},function(p,now)return R.Unload(p,now,expeditionId)end,function()return safeFlag(self.IsDocked,uid,generation) and (expeditionId==nil or not self.VerifyExpedition or safeFlag(self.VerifyExpedition,uid,generation,expeditionId))end)
+ if ok and expeditionId then self:_retireExpedition(uid,expeditionId)end
+ return ok,result
 end
 function A:MarkCrashStarted(uid,generation,receiptId,expeditionId)
  local a=self:GetAdmission(uid);if not a or a.Generation~=generation then return false,'StalePlot'end
@@ -321,7 +498,7 @@ function A:PrepareCrashCargo(uid,generation,receiptId,expeditionId)
  if self.InFlight[uid]then return false,'ProfileBusy'end
  local resolved,reason=self.Store:ResolvePending(uid);if not resolved then return false,reason end
  local ok,result=self:_serverTransaction(uid,generation,receiptId,'CrashCargo',{ExpeditionId=expeditionId},function(p,now)return R.PrepareCrashCargo(p,receiptId,expeditionId,now)end,nil)
- if ok then self.CrashPending[uid]=nil;self.CrashIntent[uid]=nil end
+ if ok then self.CrashPending[uid]=nil;self.CrashIntent[uid]=nil;self:_retireExpedition(uid,expeditionId)end
  return ok,result
 end
 function A:AwardMilestone(uid,generation,receiptId,kind,value)
@@ -332,7 +509,8 @@ function A:AwardMilestone(uid,generation,receiptId,kind,value)
   for key in pairs(value)do if key~='ZoneId'and key~='DayKey'then return false,'InvalidMilestone'end end
   value=P.Copy(value);args={Kind=kind,ZoneId=value.ZoneId,DayKey=value.DayKey}
  end
-	return self:_serverTransaction(uid,generation,receiptId,'Milestone',args,function(p,now) return R.Milestone(p,kind,value,now) end,nil)
+	return self:_serverTransaction(uid,generation,receiptId,'Milestone',args,function(p,now) return R.Milestone(p,kind,value,now) end,
+  if type(self.VerifyMilestone)=='function'then function()return safeFlag(self.VerifyMilestone,uid,generation,receiptId,kind,value)end else nil)
 end
 function A:Checkpoint(uid)
 	if not self:GetAdmission(uid) then return false,'StalePlot' end

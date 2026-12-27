@@ -5,7 +5,7 @@
     "generated_by": "tools/generate_ocean_surface_maps.py",
     "generated_date": "2026-12-25",
     "uploaded_date": "2026-12-25",
-    "upload_log": "_ocean_look_uploads.jsonl",
+    "upload_log": "_ocean_look_uploads.psv",
     "resolution": {
       "width": 1024,
       "height": 1024

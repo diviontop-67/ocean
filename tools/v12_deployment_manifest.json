@@ -93,6 +93,11 @@
       "class": "ModuleScript"
     },
     {
+      "source": "src/menu/MenuReturnOverlay.luau",
+      "destination": "game.ReplicatedStorage.Menu.MenuReturnOverlay",
+      "class": "ModuleScript"
+    },
+    {
       "source": "src/menu/MenuExperience.client.luau",
       "destination": "game.StarterPlayer.StarterPlayerScripts.MenuExperience",
       "class": "LocalScript"

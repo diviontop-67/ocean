@@ -314,7 +314,119 @@ ui = load_exact('UI_SELECTION_MANIFEST.json', HISTORICAL_UI_SHA)
 refinement = load_exact('UI_REFINEMENT_SUCCESSOR_MANIFEST.json', HISTORICAL_REFINEMENT_SHA)
 retention = load_exact('RETENTION_SUCCESSOR_MANIFEST.json', HISTORICAL_RETENTION_SHA)
 combat = load_exact('CAPTURE_SUCCESSOR_MANIFEST.json', HISTORICAL_COMBAT_SHA)
-ecology = json.loads(read_path('docs/overhaul/ECOLOGY_SUCCESSOR_MANIFEST.json'))
+# The audit repairs only reviewed source/test/tool/docs and three archival
+# filename corrections; all approved art/audio bytes remain immutable.
+AUDIT_BASE = '86d41a74a97d5fcd1d7da7a20e5c5474eda33da3'
+HISTORICAL_ECOLOGY_SHA = 'cb7f047f211857e7e17537878c0f82e5774fad57a1de66ac225e7bf4523ee8fe'
+AUDIT_BASE_SOURCE = {'Files':105,'Bytes':2606185,'SHA256':'982ca8280649865890c3b3e8f0dad6b331cdb09be05deb68466e0107db2b1b4b'}
+AUDIT_BASE_ASSETS = {'Files':442,'Bytes':288250723,'SHA256':'596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070'}
+EXPECTED_AUDIT_PATHS = {
+    '.github/workflows/validate.yml',
+    '_ocean_look_uploads.psv',
+    '_sky_v6_roblox_uploads.psv',
+    'archive/uploads/FORMAT_NOTES.md',
+    'archive/uploads/perms.raw.txt',
+    'docs/QUALITY_GATES.md',
+    'docs/overhaul/AUDIT_PROFILE_INTEGRITY_AND_READS.md',
+    'docs/overhaul/AUDIT_RUNTIME_QA.md',
+    'records/asset_ids/_asset_ids_ocean_looks.json',
+    'src/aquarium/AquariumProfile.luau',
+    'src/aquarium/AquariumRules.luau',
+    'src/aquarium/AquariumService.luau',
+    'src/aquarium/ProfileStore.luau',
+    'src/aquarium/ResearchProgressionService.luau',
+    'src/menu/MenuExperience.client.luau',
+    'src/menu/MenuReturnOverlay.luau',
+    'src/menu/MenuUI.luau',
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUILayout.luau',
+    'src/overhaul_ui/OverhaulUIModel.luau',
+    'src/subcapture/ArcadeControlService.luau',
+    'src/subcapture/SubCaptureService.luau',
+    'src/submarine/SubmarineBootstrap.server.luau',
+    'src/submarine/SubmarineSessionService.luau',
+    'src/submarine/SubmarineWorldAdapter.luau',
+    'src/voyage/VoyageConfig.luau',
+    'src/voyage/VoyageData.luau',
+    'src/voyage/VoyageGameValidator.luau',
+    'src/voyage/VoyageLobbyServer.luau',
+    'src/voyage/VoyageMenuServer.luau',
+    'tests/test_aquarium_v12_capture_view.luau',
+    'tests/test_aquarium_v12_growth_durable.luau',
+    'tests/test_overhaul_v12_ui.luau',
+    'tests/test_submarine_v12_bootstrap_integration.luau',
+    'tests/test_submarine_v12_rig_ability.luau',
+    'tests/test_v12_archive_formats.py',
+    'tests/test_v12_audio_selection.py',
+    'tests/test_v12_audit_crash_registry.luau',
+    'tests/test_v12_audit_profile_efficiency.luau',
+    'tests/test_v12_audit_profile_integrity.luau',
+    'tests/test_v12_audit_progression_loss.luau',
+    'tests/test_v12_audit_ui_return_board.luau',
+    'tests/test_v12_bait_unlocks.luau',
+    'tests/test_v12_bounded_sonar.luau',
+    'tests/test_v12_capture_aquarium_integration.luau',
+    'tests/test_v12_capture_flight_endtoend.luau',
+    'tests/test_v12_luau_diagnostics.py',
+    'tests/test_v12_lure_authority_integration.luau',
+    'tests/test_v12_retention_quest_proofs.luau',
+    'tests/test_v12_sonar_specials.luau',
+    'tests/test_v12_studio_stop.py',
+    'tests/test_v12_ui_selection.py',
+    'tests/test_voyage_audit_reliability.luau',
+    'tools/check_luau_diagnostics.py',
+    'tools/luau_lsp_baseline.json',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tools/sync_storm_ocean.sh',
+    'tools/v12_deployment_manifest.json',
+    'tools/validate.sh',
+    # FINAL_AUDIT_PATHS
+}
+EXPECTED_NEW_AUDIT_SOURCE = {'src/menu/MenuReturnOverlay.luau'}
+ARCHIVAL_RENAMES = {'_ocean_look_uploads.jsonl':'_ocean_look_uploads.psv', '_sky_v6_roblox_uploads.jsonl':'_sky_v6_roblox_uploads.psv', 'archive/uploads/perms.json':'archive/uploads/perms.raw.txt'}
+audit = json.loads(read_path('docs/overhaul/AUDIT_SUCCESSOR_MANIFEST.json'))
+def exact_audit(doc, override=None):
+    assert set(doc)=={'BaseEcologyCommit','HistoricalEcologyManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files','ArchivalRenames'}
+    assert doc['BaseEcologyCommit']==AUDIT_BASE and doc['HistoricalEcologyManifestSHA256']==HISTORICAL_ECOLOGY_SHA
+    assert doc['BaseAssetTree']==AUDIT_BASE_ASSETS and doc['BaseSourceTree']==AUDIT_BASE_SOURCE and doc['Scope']
+    changes={r['Path']:r for r in doc['Files']}
+    assert set(changes)==EXPECTED_AUDIT_PATHS and len(changes)==len(doc['Files'])
+    assert {p for p,r in changes.items() if p.startswith('src/') and r['BaseSHA256'] is None}==EXPECTED_NEW_AUDIT_SOURCE
+    for path,r in changes.items():
+        assert not path.startswith('assets/') and set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
+        assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None) and r['BaseSHA256']!=r['SHA256']
+        data=override[path] if override and path in override else read_path(path)
+        assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+    renames={r['OldPath']:r for r in doc['ArchivalRenames']}
+    assert set(renames)==set(ARCHIVAL_RENAMES) and len(renames)==len(doc['ArchivalRenames'])
+    for old,new in ARCHIVAL_RENAMES.items():
+        r=renames[old];assert set(r)=={'OldPath','NewPath','SHA256','Bytes'} and r['NewPath']==new
+        assert not (ROOT/old).exists() and changes[new]['BaseSHA256'] is None and changes[new]['SHA256']==r['SHA256'] and changes[new]['Bytes']==r['Bytes']
+    return changes
+audit_changes=exact_audit(audit)
+def audit_current(path, old):
+    if path not in audit_changes:return old
+    row=audit_changes[path]
+    assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+    return row
+
+def audit_base_bytes(path):
+    if path in audit_changes:
+        row=audit_changes[path];assert row['BaseSHA256'] is not None,path
+        return row['BaseSHA256'],row['BaseBytes']
+    data=read_path(path);return digest(data),len(data)
+
+# New source files are explicitly enumerated, never accepted by wildcard.
+def audit_predecessor_tree(paths):
+    h=hashlib.sha256();count=total=0
+    for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
+        path=p.relative_to(ROOT).as_posix()
+        if path in EXPECTED_NEW_AUDIT_SOURCE:continue
+        sha,n=audit_base_bytes(path)
+        h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
+    return count,total,h.hexdigest()
+assert audit_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(AUDIT_BASE_SOURCE['Files'],AUDIT_BASE_SOURCE['Bytes'],AUDIT_BASE_SOURCE['SHA256'])
+ecology = load_exact('ECOLOGY_SUCCESSOR_MANIFEST.json', HISTORICAL_ECOLOGY_SHA)
 def exact_ecology(doc, override=None):
     assert set(doc)=={'BaseCaptureCommit','HistoricalCaptureManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
     assert doc['BaseCaptureCommit']==ECOLOGY_BASE and doc['HistoricalCaptureManifestSHA256']==HISTORICAL_COMBAT_SHA
@@ -326,25 +438,27 @@ def exact_ecology(doc, override=None):
         assert not path.startswith('assets/') and set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
         assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None) and r['BaseSHA256']!=r['SHA256']
         data=override[path] if override and path in override else read_path(path)
-        assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+        expected=audit_current(path,r);assert digest(data)==expected['SHA256'] and len(data)==expected['Bytes'],path
     return changes
 ecology_changes=exact_ecology(ecology)
 def ecology_current(path,old):
-    if path not in ecology_changes:return old
-    new=ecology_changes[path]
-    assert new['BaseSHA256']==old['SHA256'] and new['BaseBytes']==old['Bytes'],path
-    return new
+    if path in ecology_changes:
+        new=ecology_changes[path]
+        assert new['BaseSHA256']==old['SHA256'] and new['BaseBytes']==old['Bytes'],path
+        old=new
+    return audit_current(path,old)
 def ecology_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
+        if path in EXPECTED_NEW_AUDIT_SOURCE:continue
         if path in ecology_changes:
             row=ecology_changes[path]
             if row['BaseSHA256'] is None:
                 assert path in EXPECTED_NEW_ECOLOGY_SOURCE;continue
             sha,n=row['BaseSHA256'],row['BaseBytes']
         else:
-            data=read_path(path);sha,n=digest(data),len(data)
+            sha,n=audit_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
 assert ecology_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(
@@ -375,6 +489,7 @@ def combat_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
+        if path in EXPECTED_NEW_AUDIT_SOURCE:continue
         if path in combat_changes:
             row=combat_changes[path]
             if row['BaseSHA256'] is None:
@@ -386,7 +501,7 @@ def combat_predecessor_tree(paths):
                 assert path in EXPECTED_NEW_ECOLOGY_SOURCE;continue
             sha,n=row['BaseSHA256'],row['BaseBytes']
         else:
-            data=read_path(path);sha,n=digest(data),len(data)
+            sha,n=audit_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
 assert combat_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(
@@ -427,6 +542,7 @@ def reconstructed_source_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
+        if path in EXPECTED_NEW_AUDIT_SOURCE:continue
         if path in ret_changes:
             row=ret_changes[path]
             if row['BaseSHA256'] is None:
@@ -444,7 +560,7 @@ def reconstructed_source_tree(paths):
                 assert path in EXPECTED_NEW_ECOLOGY_SOURCE;continue
             sha,n=row['BaseSHA256'],row['BaseBytes']
         else:
-            data=read_path(path);sha,n=digest(data),len(data)
+            sha,n=audit_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
 
@@ -557,6 +673,14 @@ wrong=copy.deepcopy(refinement);wrong['Files'].append({'Path':'src/submarine/Sub
 must_fail(lambda:exact_refinement(wrong))
 wrong=copy.deepcopy(refinement);wrong['AddedCollectionArt'].append({'Path':next(p.relative_to(ROOT).as_posix() for p in original_assets if p.suffix=='.wav')})
 must_fail(lambda:exact_refinement(wrong))
+audit_path=next(p for p in audit_changes if p.startswith('src/'))
+must_fail(lambda:exact_audit(audit,{audit_path:read_path(audit_path)+b'\n'}))
+wrong=copy.deepcopy(audit);wrong['Files'].append({'Path':pass_path})
+must_fail(lambda:exact_audit(wrong))
+wrong=copy.deepcopy(audit);wrong['Files'].append({'Path':'src/aquarium/PassEntitlementService.luau'})
+must_fail(lambda:exact_audit(wrong))
+wrong=copy.deepcopy(audit);wrong['ArchivalRenames'][0]['SHA256']='0'*64
+must_fail(lambda:exact_audit(wrong))
 eco_path=next(iter(ecology_changes))
 must_fail(lambda:exact_ecology(ecology,{eco_path:read_path(eco_path)+b'\n'}))
 wrong=copy.deepcopy(ecology);wrong['Files'].append({'Path':pass_path})
@@ -598,3 +722,5 @@ print(f'PASS exact ecology successor: {len(ecology_changes)} approved code/test/
 print(f'PASS exact capture successor: {len(combat_changes)} approved code/test/doc paths; all 442 predecessor assets and 100 exact predecessor runtime sources preserved')
 print(f'PASS exact retention successor: {len(ret_changes)} approved code/test/doc paths, {len(pass_art)} add-only pass-art files; 440 immutable predecessor assets, 97 exact predecessor runtime sources')
 print(f'PASS full UI refinement: {len(refined)} exact checkpoint source/test deltas, {len(added_art)} add-only collection art files; 432 immutable predecessor assets, 82 protected runtime files; historical UI/visual/audio manifests byte-identical')
+
+print(f'PASS exact audit successor: {len(audit_changes)} reviewed changes; all 442 assets and 105 exact predecessor source files preserved')
