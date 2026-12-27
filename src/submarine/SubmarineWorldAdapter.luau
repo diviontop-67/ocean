@@ -237,6 +237,30 @@ function Adapter:_authored(root,model,frame,pose)
 	weldComponents(root,parts,clone,moving)
 	return clone
 end
+local function streamingEnabled(workspace)
+	local ok,value=pcall(function()return workspace and workspace.StreamingEnabled end)
+	return ok and value==true
+end
+function Adapter:_publishCarrier(model,uid)
+	-- Native streaming settings are place configuration. Only one real
+	-- small carrier is retained for its own player, never the whole world.
+	local streaming=streamingEnabled(self.Workspace)
+	local owner=nil
+	if streaming then pcall(function()model.ModelStreamingMode=Enum.ModelStreamingMode.Atomic end)end
+	model.Parent=self.Folder
+	if streaming then
+		local player=self.PlayerForUid(uid)
+		if player then
+			local ok=pcall(function()
+				model.ModelStreamingMode=Enum.ModelStreamingMode.PersistentPerPlayer
+				model:AddPersistentPlayer(player)
+			end)
+			if ok then owner=player
+			else pcall(function()model.ModelStreamingMode=Enum.ModelStreamingMode.Atomic end)end
+		end
+	end
+	return owner
+end
 function Adapter:CreateVehicle(uid,frame,pose,id,generation)
 	if not finitePose(pose)then return nil end
 	local permitted=self:_canPosition(frame,pose.Position,nil,halfExtents(pose,frame.BodySize))
@@ -263,8 +287,8 @@ function Adapter:CreateVehicle(uid,frame,pose,id,generation)
 			else CFrame.new(0,-1.25,if frame.Id=="GUPPY-01"then -4.20 else -frame.BodySize.Z*.37)
 		att.Parent=root
 	end
-	model.Parent=self.Folder
-	return {Root=root,Model=model,Id=id,TemplateStatus=sourceKind}
+	local streamingOwner=self:_publishCarrier(model,uid)
+	return {Root=root,Model=model,Id=id,TemplateStatus=sourceKind,StreamingOwner=streamingOwner}
 end
 function Adapter:MoveVehicle(handle,pose)
 	if not handle or not handle.Root or handle.Root.Parent==nil or not finitePose(pose)then return false end
@@ -272,7 +296,12 @@ function Adapter:MoveVehicle(handle,pose)
 	return true
 end
 function Adapter:DestroyVehicle(handle)
-	if handle and handle.Model then handle.Model:Destroy()end
+	if handle and handle.Model then
+		if handle.StreamingOwner then
+			pcall(function()handle.Model:RemovePersistentPlayer(handle.StreamingOwner)end);handle.StreamingOwner=nil
+		end
+		handle.Model:Destroy()
+	end
 end
 local function avatarParts(player)
 	local char=player and player.Character
@@ -295,7 +324,7 @@ function Adapter:CanBoard(uid,handle)
 	if not char or not point or not point:IsA("BasePart")or self.Avatars[uid] then return false,"OwnDockBoardingRequired" end
 	-- The exact same strict model/readiness gate used at actual boarding.
 	-- QA greyboxes continue to use their explicitly enabled fallback only.
-	if type(handle)~="table"or not handle.Model or not handle.Root then return false,"SubmarineUnavailable"end
+	if type(handle)~="table"or not handle.Model or not handle.Root or handle.Root.Parent~=handle.Model then return false,"SubmarineUnavailable"end
 	if not self.AllowFallback then
 		local visualReady=handle.Model:GetAttribute("TT_V12EquippedVisualReady")
 		if visualReady~=true then return false,if visualReady==false then "EquippedVisualUnavailable"else "SubmarineUnavailable"end
@@ -319,7 +348,12 @@ function Adapter:OnBoard(uid,handle)
 	if not char then return false end
 	local data={Character=char,Root=hrp,Humanoid=hum,Anchored=hrp.Anchored,WalkSpeed=hum.WalkSpeed,
 		AutoRotate=hum.AutoRotate,JumpHeight=hum.JumpHeight,JumpPower=hum.JumpPower,
-		Focus=player.ReplicationFocus,Parts={},Decals={}}
+		Player=player,Focus=player.ReplicationFocus,Parts={},Decals={}}
+	-- Acquire focus before hiding/freezing the avatar. A stream-enabled
+	-- board with a failed focus write does not strand an invisible pilot.
+	local focused=pcall(function()player.ReplicationFocus=handle.Root end)
+	if focused and player.ReplicationFocus==handle.Root then data.InstalledFocus=handle.Root
+	elseif streamingEnabled(self.Workspace)then return false,"SubmarineUnavailable"end
 	-- The avatar is hidden/frozen at the safe dock, NOT physically
 	-- welded to the moving anchored sub (no shared body/ownership bug).
 	hrp.Anchored=true;hum.AutoRotate=false;hum.WalkSpeed=0;hum.JumpHeight=0;hum.JumpPower=0
@@ -334,18 +368,23 @@ function Adapter:OnBoard(uid,handle)
 	end
 	data.DescendantConnection=char.DescendantAdded:Connect(hideAdded)
 	self.Avatars[uid]=data
-	pcall(function()player.ReplicationFocus=handle.Root end)
 	return true
 end
 function Adapter:OnExit(uid,_,state,reason)
 	local data=self.Avatars[uid];self.Avatars[uid]=nil
 	local player=self.PlayerForUid(uid)
-	if player then pcall(function()player.ReplicationFocus=if data then data.Focus else nil end)end
+	if data and player==data.Player and data.InstalledFocus and player.ReplicationFocus==data.InstalledFocus then
+		local previous=data.Focus
+		-- A removed old focus or changed owner cannot be restored. Leave
+		-- any newer engine/game focus untouched instead of clearing it.
+		local valid=previous~=nil and self.Workspace and previous:IsDescendantOf(self.Workspace)
+		pcall(function()player.ReplicationFocus=if valid then previous else nil end)
+	end
 	if data==nil then return end
 	if data.DescendantConnection then data.DescendantConnection:Disconnect()end
 	-- Restore only the exact captured avatar; a respawn is a different
 	-- assembly and receives ordinary safe home spawn from bootstrap.
-	if player and player.Character==data.Character and data.Character.Parent~=nil then
+	if player==data.Player and player.Character==data.Character and data.Character.Parent~=nil then
 		for part,values in pairs(data.Parts)do if part.Parent~=nil and part:IsDescendantOf(data.Character)then
 			part.Transparency=values[1];part.CanCollide=values[2];part.CanTouch=values[3];part.CanQuery=values[4]
 		end end

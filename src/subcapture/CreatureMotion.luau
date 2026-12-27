@@ -56,11 +56,52 @@ function Motion.Angle(species,kind,index,side,time,phase,state,speed,reduced,rea
 	if reaction and state~="STUNNED" then bend+=math.sin(time*TAU*8+index)*3 end
 	return math.rad(math.clamp(bend*amp,-42,42))
 end
+local function finiteVector(v)
+ return typeof(v)=="Vector3" and finite(v.X,nil)~=nil and finite(v.Y,nil)~=nil and finite(v.Z,nil)~=nil
+end
+-- All procedural Bone transforms keep their measured base translation and
+-- append rotations only. Bound any weighted vertex by its rest-box distance,
+-- rest distance to the influencing bone, and the complete animated chain's
+-- maximum reach from model pivot. Unknown native topology fails open.
+function Motion.VisualRadius(model,root,descendants)
+ local ok,result=pcall(function()
+  root=root or model:GetPivot();descendants=descendants or model:GetDescendants()
+  local box,size=model:GetBoundingBox();local pivot=root.Position
+  if not finiteVector(pivot)or not finiteVector(box.Position)or not finiteVector(size)or size.X<=0 or size.Y<=0 or size.Z<=0 then return nil end
+  local restRadius=(box.Position-pivot).Magnitude+size.Magnitude*.5
+  local reachCache={};local visiting={}
+  local function reach(node,depth)
+   if not node or depth>64 or visiting[node] then return nil end
+   if reachCache[node]~=nil then return reachCache[node]end
+   local radius
+   if node:IsA("BasePart")then radius=(node.CFrame.Position-pivot).Magnitude
+   elseif node:IsA("Bone")then
+    visiting[node]=true;local parentRadius=reach(node.Parent,depth+1);visiting[node]=nil
+    local offset=(node.CFrame*node.Transform).Position
+    if parentRadius==nil or not finiteVector(offset)then return nil end
+    radius=parentRadius+offset.Magnitude
+   else return nil end
+   if finite(radius,nil)==nil then return nil end
+   reachCache[node]=radius;return radius
+  end
+  local bound=restRadius
+  for _,node in ipairs(descendants)do
+   if node:IsA("Bone")then
+    local rest=node.WorldCFrame.Position;local animated=reach(node,1)
+    if animated==nil or not finiteVector(rest)then return nil end
+    bound=math.max(bound,restRadius+(rest-pivot).Magnitude+animated)
+   end
+  end
+  return if finite(bound,nil)~=nil and bound>0 then bound else nil
+ end)
+ return if ok then result else nil
+end
 function Motion.Bind(model)
 	local entries,groups={},{}
 	local ok,root=pcall(function() return model:GetPivot() end)
 	if not ok then return {Entries={},Groups={},Overflow=true} end
-	for _,b in ipairs(model:GetDescendants()) do
+	local descendants=model:GetDescendants()
+	for _,b in ipairs(descendants) do
 		if b:IsA("Bone") then
 			local kind,index,side=Motion.Classify(b.Name)
 			if kind then
@@ -79,7 +120,7 @@ function Motion.Bind(model)
 			end
 		end
 	end
-	return {Entries=entries,Groups=groups,Overflow=false}
+	return {Entries=entries,Groups=groups,Overflow=false,VisualRadius=Motion.VisualRadius(model,root,descendants)}
 end
 function Motion.Reset(rig)
 	if not rig then return 0 end

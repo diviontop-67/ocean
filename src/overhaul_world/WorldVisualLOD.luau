@@ -13,7 +13,7 @@ function LOD.new(opts)
 	opts=opts or {}
 	return setmetatable({mobile=opts.mobile==true,worldProvider=opts.worldProvider or function()return workspace:FindFirstChild(Config.WorldModelName)end,
 		registryProvider=opts.registryProvider or registry,cameraProvider=opts.cameraProvider or function()return workspace.CurrentCamera end,
-		entries={},last=.65,tagScan=2.0,clock=0,connections={},measure={Detailed=0,LOD1=0,Hidden=0,EstimatedTriangles=0},running=false},LOD)
+		entries={},partOwners={},worldConnections={},sources={},policyDirty=true,last=.65,tagScan=2.0,partSweepBucket=0,entrySerial=0,clock=0,connections={},measure={Detailed=0,LOD1=0,Hidden=0,EstimatedTriangles=0},running=false},LOD)
 end
 function LOD:_register(art)
 	local world=self.worldProvider()
@@ -25,28 +25,84 @@ function LOD:_register(art)
 	local parts={}
 	for _,p in ipairs(art:GetDescendants()) do if p:IsA("BasePart") then parts[#parts+1]=p end end
 	if #parts==0 then return end
-	self.entries[art]={Art=art,Key=key,Origin=origin,Scale=scale,Parts=parts,State="Detailed",Saved={}}
+	self.entrySerial+=1;local e={Art=art,Key=key,Origin=origin,Scale=scale,Parts=parts,State="Detailed",Saved={},SweepBucket=(self.entrySerial-1)%4}
+ self.entries[art]=e;self.policyDirty=true
+ for _,p in ipairs(parts)do self.partOwners[p]=e end
+end
+local function restorePart(entry,p)
+ local prev=entry.Saved[p]
+ if prev~=nil then
+  -- Stream removal can be deferred until Parent is nil. Restore even then
+  -- if the Instance is still alive, so a reparented source never stays hidden.
+  pcall(function()if p.LocalTransparencyModifier==1 and prev~=1 then p.LocalTransparencyModifier=prev end end)
+  entry.Saved[p]=nil
+ end
 end
 function LOD:_restore(entry)
-	for p,prev in pairs(entry.Saved) do if p.Parent then pcall(function() if p.LocalTransparencyModifier==1 then p.LocalTransparencyModifier=prev end end) end end
-	entry.Saved={}
+ for p in pairs(entry.Saved)do restorePart(entry,p)end
+end
+local function hidePart(entry,p)
+ if not p.Parent then return end
+ pcall(function()
+  local before=p.LocalTransparencyModifier
+  if entry.Saved[p]==nil then entry.Saved[p]=before end
+  if before~=1 then p.LocalTransparencyModifier=1 end
+ end)
 end
 function LOD:_hide(entry)
-	for _,p in ipairs(entry.Parts) do if p.Parent then
-		pcall(function() if entry.Saved[p]==nil then entry.Saved[p]=p.LocalTransparencyModifier end;p.LocalTransparencyModifier=1 end)
-	end end
+ for _,p in ipairs(entry.Parts)do hidePart(entry,p)end
 end
 function LOD:_syncParts(e)
 	local parts,found={},{}
 	for _,p in ipairs(e.Art:GetDescendants())do if p:IsA("BasePart")then parts[#parts+1]=p;found[p]=true end end
-	for p,old in pairs(e.Saved)do if not found[p]then
-		if p.Parent then pcall(function()if p.LocalTransparencyModifier==1 then p.LocalTransparencyModifier=old end end)end
-		e.Saved[p]=nil
-	end end
-	e.Parts=parts
-	if e.State=="Hidden" or e.State=="LOD1"then self:_hide(e)end
+ for _,p in ipairs(e.Parts)do if not found[p]then
+  restorePart(e,p)
+  if self.partOwners[p]==e then self.partOwners[p]=nil end
+ end end
+ e.Parts=parts;e.DirtyParts=false
+ if #parts==0 then self:_remove(e.Art);return end
+ for _,p in ipairs(parts)do self.partOwners[p]=e end
+ if e.State=="Hidden" or e.State=="LOD1"then self:_hide(e)end
 end
-function LOD:_reconcile(world)
+function LOD:_partAdded(world,x)
+ if self.worldRef~=world or not x:IsA("BasePart")then return end
+ local parent=x.Parent
+ while parent and parent~=world do
+  local e=self.entries[parent]
+  if e then
+   local prior=self.partOwners[x]
+   if prior and prior~=e then prior.DirtyParts=true;restorePart(prior,x)end
+   e.DirtyParts=true
+   if prior~=e then self.partOwners[x]=e;e.Parts[#e.Parts+1]=x end
+   if e.State=="Hidden"or e.State=="LOD1"then hidePart(e,x)end
+   return
+  end
+  parent=parent.Parent
+ end
+end
+function LOD:_partRemoving(world,x)
+ if self.worldRef~=world then return end
+ local e=self.partOwners[x]
+ -- Deferred signal can arrive after a new parent is already assigned.
+ -- Verify actual membership in the dirty scan before restoring/forgetting.
+ if e then e.DirtyParts=true end
+end
+function LOD:_watchWorld(world)
+ for _,c in ipairs(self.worldConnections)do c:Disconnect()end
+ self.worldConnections={};self.partSignals=false;self.partSweepBucket=0
+ if not world then return end
+ -- One pair of world listeners; no per-mesh signal or per-frame traversal.
+ -- The retained part-owner index also works with deferred removing signals.
+ local ok=pcall(function()
+  self.worldConnections[#self.worldConnections+1]=world.DescendantAdded:Connect(function(x)self:_partAdded(world,x)end)
+  self.worldConnections[#self.worldConnections+1]=world.DescendantRemoving:Connect(function(x)self:_partRemoving(world,x)end)
+ end)
+ self.partSignals=ok and #self.worldConnections==2
+ if not self.partSignals then
+  for _,c in ipairs(self.worldConnections)do c:Disconnect()end;self.worldConnections={}
+ end
+end
+function LOD:_reconcile(world,fullParts)
 	-- Roblox replication may send a tag before its attributes, or an atomic
 	-- model before later-added children. Bounded catch-up for all finite
 	-- authored placements also restores newly arrived original mesh parts.
@@ -59,7 +115,9 @@ function LOD:_reconcile(world)
 				or art:GetAttribute("TT_AssetOrigin")~=e.Origin or art:GetAttribute("TT_AssetScale")~=e.Scale)then
 				self:_remove(art);e=nil
 			end
-			if e then self:_syncParts(e)else self:_register(art)end
+			if e then
+    if fullParts or e.DirtyParts or e.SweepBucket==self.partSweepBucket then self:_syncParts(e)end
+   else self:_register(art)end
 		end
 	end
 	for art in pairs(self.entries)do if not found[art]then self:_remove(art)end end
@@ -70,11 +128,14 @@ function LOD:_clearClone(entry)
 end
 function LOD:_remove(art)
 	local e=self.entries[art];if not e then return end
-	self:_restore(e);self:_clearClone(e);self.entries[art]=nil
+	self:_restore(e);self:_clearClone(e)
+ for _,p in ipairs(e.Parts)do if self.partOwners[p]==e then self.partOwners[p]=nil end end
+ self.entries[art]=nil;self.policyDirty=true
 end
-function LOD:_set(e,state,reg)
-	local source=state=="LOD1"and reg and reg:FindFirstChild(e.Key.."_LOD1")or nil
-	if e.State==state and (state~="LOD1"or(e.Clone and e.Clone.Parent and e.CloneSource==source))then return end
+function LOD:_set(e,state,reg,knownSource)
+ local source=state=="LOD1"and (knownSource or(reg and reg:FindFirstChild(e.Key.."_LOD1")))or nil
+ e.PendingRetry=false
+ if e.State==state and (state~="LOD1"or(e.Clone and e.Clone.Parent and e.CloneSource==source))then return end
 	if state=="LOD1"then
 		if source~=e.LastAttemptSource then e.RetryAt=0 end
 		if self.clock>=(e.RetryAt or 0)then
@@ -88,9 +149,9 @@ function LOD:_set(e,state,reg)
 		end
 		-- Never hide exterior silhouettes because the optional import is
 		-- incomplete; visible fallback persists during bounded retries.
-		state="Detailed"
-	end
-	self:_clearClone(e)
+  e.PendingRetry=true;state="Detailed"
+ end
+ self:_clearClone(e)
 	if state=="Hidden"then self:_hide(e)else self:_restore(e)end
 	e.State=state
 end
@@ -101,23 +162,51 @@ function LOD:Update(dt)
 	self.clock+=step;self.tagScan+=step;self.last+=step
 	if self.last<.65 then return end;self.last=0
 	local cam=self.cameraProvider();local world=self.worldProvider()
-	if world~=self.worldRef then
-		for art in pairs(self.entries) do self:_remove(art) end;self.worldRef=world
-		self.tagScan=2
-	end
-	if world and self.tagScan>=1.95 then self.tagScan=0;self:_reconcile(world)end
-	if not cam or not world then return end
-	local reg=self.registryProvider();local pos=cam.CFrame.Position
-	local desired={};local stats={Detailed=0,LOD1=0,Hidden=0,EstimatedTriangles=0}
-	for art,e in pairs(self.entries) do
-		if not art.Parent or not art:IsDescendantOf(world) then self:_remove(art)
-		else
-			local distance=(e.Origin.Position-pos).Magnitude
-			local hasLOD=reg and reg:FindFirstChild(e.Key.."_LOD1")~=nil and Builder.ArtStatistics[e.Key.."_LOD1"]~=nil
-			local state,priority=Rules.Decision(e.Key,distance,self.mobile,hasLOD,e.State)
-			desired[#desired+1]={Entry=e,State=state,Priority=priority,Distance=distance}
-		end
-	end
+ if world~=self.worldRef then
+  for art in pairs(self.entries)do self:_remove(art)end
+  self.worldRef=world;self:_watchWorld(world);self.tagScan=2
+  self.sources={};self.lastPosition=nil;self.policyDirty=true
+ end
+ if world and self.tagScan>=1.95 then
+  self.tagScan=0
+  -- Metadata/tag catch-up stays at the original cadence. Expensive full part
+  -- scans are needed only on dirty signals, or a bounded integrity sweep.
+  self:_reconcile(world,not self.partSignals)
+  -- Round-robin integrity sweep covers every entry ~7.8s without a spike.
+  self.partSweepBucket=(self.partSweepBucket+1)%4
+ end
+ if not cam or not world then return end
+ local reg=self.registryProvider();local pos=cam.CFrame.Position
+ local sources={}
+ for art,e in pairs(self.entries)do
+  if not art.Parent or not art:IsDescendantOf(world)then self:_remove(art)
+  else
+   if e.DirtyParts then self:_syncParts(e)end
+   if self.entries[art]==e then
+    -- Every placement sharing a key shares exactly one registry lookup.
+    local source=sources[e.Key]
+    if source==nil then
+     source=(reg and Builder.ArtStatistics[e.Key.."_LOD1"] and reg:FindFirstChild(e.Key.."_LOD1"))or false
+     sources[e.Key]=source
+     if self.sources[e.Key]~=source then self.policyDirty=true end
+    end
+    if e.State=="LOD1"and(not e.Clone or not e.Clone.Parent or e.CloneSource~=source)then self.policyDirty=true end
+    if e.PendingRetry and self.clock>=(e.RetryAt or 0)then self.policyDirty=true end
+   end
+  end
+ end
+ self.sources=sources
+ -- The allocation depends on distance, not yaw. Stationary and yaw-only
+ -- frames retain an exactly settled result; late assets, retries and streams
+ -- above always invalidate it before any early return.
+ if not self.policyDirty and self.lastPosition==pos then return end
+ self.policyDirty=false;self.lastPosition=pos
+ local desired={};local stats={Detailed=0,LOD1=0,Hidden=0,EstimatedTriangles=0}
+ for _,e in pairs(self.entries)do
+  local distance=(e.Origin.Position-pos).Magnitude
+  local state,priority=Rules.Decision(e.Key,distance,self.mobile,sources[e.Key]~=nil and sources[e.Key]~=false,e.State)
+  desired[#desired+1]={Entry=e,State=state,Priority=priority,Distance=distance}
+ end
 	table.sort(desired,function(a,b)
 		if a.State=="LOD1" and b.State=="LOD1" then if a.Priority~=b.Priority then return a.Priority>b.Priority end;return a.Distance<b.Distance end
 		if a.State=="LOD1" then return true end;if b.State=="LOD1" then return false end;return a.Distance<b.Distance
@@ -126,8 +215,11 @@ function LOD:Update(dt)
 	for _,d in ipairs(desired) do
 		local state
 		state,optionalUsed,structuralUsed=Rules.BudgetState(d.Entry.Key,d.State,optionalUsed,structuralUsed,self.mobile)
-		self:_set(d.Entry,state,reg)
-		local actual=d.Entry.State;stats[actual]+=1
+  local prior=d.Entry.State
+  self:_set(d.Entry,state,reg,sources[d.Entry.Key]or nil)
+  local actual=d.Entry.State;stats[actual]+=1
+  -- Give hysteresis one more normal tick to settle after any real state change.
+  if actual~=prior then self.policyDirty=true end
 		-- A missing/invalid local variant never consumes a successful clone slot
 		-- or claims a lower triangle estimate. Later real entries may still use it.
 		if state=="LOD1" and actual~="LOD1"then
@@ -140,8 +232,9 @@ function LOD:Update(dt)
 end
 function LOD:Start()
 	if self.running then return end;self.running=true
-	local tags=game:GetService("CollectionService")
-	for _,x in ipairs(tags:GetTagged("TT_V12WorldArt")) do self:_register(x) end
+ local tags=game:GetService("CollectionService")
+ self.worldRef=self.worldProvider();self:_watchWorld(self.worldRef)
+ for _,x in ipairs(tags:GetTagged("TT_V12WorldArt"))do self:_register(x)end
 	self.connections[#self.connections+1]=tags:GetInstanceAddedSignal("TT_V12WorldArt"):Connect(function(x)self:_register(x)end)
 	self.connections[#self.connections+1]=tags:GetInstanceRemovedSignal("TT_V12WorldArt"):Connect(function(x)self:_remove(x)end)
 	-- Room unlock/stream-in: tag signals arrive as actual replicated nodes.
@@ -153,7 +246,8 @@ function LOD:Stop()
 	self.running=false
 	for _,c in ipairs(self.connections) do c:Disconnect() end;self.connections={}
 	for art in pairs(self.entries) do self:_remove(art) end
-	self.worldRef=nil;self.last=.65;self.tagScan=2;self.clock=0
+ self:_watchWorld(nil);self.worldRef=nil;self.partOwners={};self.sources={};self.lastPosition=nil;self.policyDirty=true
+ self.last=.65;self.tagScan=2;self.partSweepBucket=0;self.entrySerial=0;self.clock=0
 	self.measure={Detailed=0,LOD1=0,Hidden=0,EstimatedTriangles=0,StructuralLOD=0,OptionalLOD=0}
 	if self.root then self.root:Destroy();self.root=nil end
 end

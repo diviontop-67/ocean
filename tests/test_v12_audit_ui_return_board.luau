@@ -1,6 +1,6 @@
 -- Actual production source, native-shaped offline fixtures; no Studio claim.
 local rb=require("@lune/roblox");local fs=require("@lune/fs");local luau=require("@lune/luau")
-Vector3,CFrame=rb.Vector3,rb.CFrame
+Vector3,CFrame,Enum=rb.Vector3,rb.CFrame,rb.Enum
 local C=require("../src/submarine/SubmarineConfig")
 local Service=require("../src/submarine/SubmarineSessionService")
 local Adapter=require("../src/submarine/SubmarineWorldAdapter")
@@ -36,7 +36,7 @@ function char:FindFirstChildOfClass(key)return key=="Humanoid"and hum or nil end
 function char:GetDescendants()return {root}end
 local player={Character=char};local ready=false
 local model={GetAttribute=function(_,key)check(key=="TT_V12EquippedVisualReady");return ready end}
-local handle={Model=model,Root={}}
+local handle={Model=model,Root={Parent=model}}
 local point={Position=root.Position,IsA=function(_,k)return k=="BasePart"end}
 local a=setmetatable({World={FindFirstChild=function(_,k)return k=="BoardingPoint"and point or nil end},PlayerForUid=function()return player end,Avatars={},AllowFallback=false},Adapter)
 local can,why=a:CanBoard(7,handle);check(not can and why=="EquippedVisualUnavailable","strict flag blocks displayed Board")
@@ -47,6 +47,39 @@ root.Position=point.Position;check(a:CanBoard(7,handle)and a:OnBoard(7,handle),"
 check(root.Anchored and hum.WalkSpeed==0 and a.Avatars[7]~=nil,"actual avatar hide and freeze")
 a:OnExit(7,handle,nil,"Return");check(not root.Anchored and hum.WalkSpeed==16 and a.Avatars[7]==nil,"actual restore")
 ready=false;a.AllowFallback=true;check(a:CanBoard(7,handle),"explicit isolated QA fallback only");a.AllowFallback=false
+-- Actual adapter lifecycle; native API behavior is emulated only in this
+-- fixture. Nothing changes Workspace streaming settings from production.
+do
+ local workspace={StreamingEnabled=true};a.Workspace=workspace;a.Folder={};ready=true
+ local initial={IsDescendantOf=function(_,where)return where==workspace end}
+ player.ReplicationFocus=initial
+ check(a:OnBoard(7,handle)and player.ReplicationFocus==handle.Root,"exact carrier acquires actual owner focus")
+ a:OnExit(7,handle,nil,"Return");check(player.ReplicationFocus==initial and not root.Anchored,"current installed focus restores the exact valid prior focus")
+ check(a:OnBoard(7,handle),"second actual board")
+ local newerFocus={};player.ReplicationFocus=newerFocus;a:OnExit(7,handle,nil,"Return")
+ check(player.ReplicationFocus==newerFocus and not root.Anchored,"unrelated new focus is not overwritten")
+ player.ReplicationFocus={IsDescendantOf=function()return false end};check(a:OnBoard(7,handle),"third actual board")
+ a:OnExit(7,handle,nil,"Return");check(player.ReplicationFocus==nil,"removed old focus clears to default only while installed focus still owned")
+ local failing=setmetatable({Character=char},{__newindex=function(_,k)if k=="ReplicationFocus"then error("simulated native focus write refusal")end end})
+ a.PlayerForUid=function()return failing end
+ local accepted,reason=a:OnBoard(7,handle)
+ check(not accepted and reason=="SubmarineUnavailable" and not root.Anchored and hum.WalkSpeed==16 and a.Avatars[7]==nil,"stream focus failure never hides/freezes avatar")
+ a.PlayerForUid=function()return player end
+ local function mockCarrier(fail)
+  local m={Adds={},Removes={},Destroy=function(self)self.Dead=true end}
+  function m:AddPersistentPlayer(who)if fail then error("simulated persistent refusal")end;table.insert(self.Adds,who)end
+  function m:RemovePersistentPlayer(who)table.insert(self.Removes,who)end
+  return m
+ end
+ local bound=mockCarrier(false);local owner=a:_publishCarrier(bound,7)
+ check(bound.Parent==a.Folder and bound.ModelStreamingMode==Enum.ModelStreamingMode.PersistentPerPlayer and owner==player and #bound.Adds==1 and bound.Adds[1]==player,"exact owner alone added to small atomic-for-others carrier")
+ local h={Model=bound,StreamingOwner=owner};a:DestroyVehicle(h)
+ check(bound.Dead and #bound.Removes==1 and bound.Removes[1]==player and h.StreamingOwner==nil,"carrier destruction removes exact association")
+ local unbound=mockCarrier(true);check(a:_publishCarrier(unbound,7)==nil and unbound.ModelStreamingMode==Enum.ModelStreamingMode.Atomic and #unbound.Adds==0,"failed owner retention falls back to individual atomic model")
+ workspace.StreamingEnabled=false;local legacy=mockCarrier(false)
+ check(a:_publishCarrier(legacy,7)==nil and legacy.Parent==a.Folder and legacy.ModelStreamingMode==nil and #legacy.Adds==0,"non-streaming place behavior unchanged")
+end
+
 -- Actual session lifecycle and persisted launch defaults, both values,
 -- two trips and actual frame change; board failures never read preferences.
 local now=100;local preferred=true;local reads=0;local calls=0;local boardReady=false

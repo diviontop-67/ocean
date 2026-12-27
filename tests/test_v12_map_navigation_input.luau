@@ -103,6 +103,12 @@ local function signal()
 end
 local focusedBox,title=false,false;local keysDown={};local now=100
 local world={GetAttribute=function(_,key)if key=="TT_V12WorldSessionId"then return "map-world"elseif key=="StormMenuActive"then return title end end,GetServerTimeNow=function()return now end}
+local fleet={Parent=world};local attributes={TT_V12OwnerUserId=7,TT_V12VehicleId="map-world:7:1",TT_V12Generation=1,TT_V12FrameId="GUPPY-01"}
+local carrier={Parent=fleet,IsA=function(_,c)return c=="Model"end,GetAttribute=function(_,k)return attributes[k]end}
+local root={Parent=carrier,IsA=function(_,c)return c=="BasePart"end}
+function carrier:FindFirstChild(n)return n=="SubRoot"and root or nil end
+function fleet:GetChildren()return {carrier}end
+function world:FindFirstChild(n)return n=="V12Submarines"and fleet or nil end
 local player={UserId=7,GetAttribute=function()return nil end,CharacterRemoving=signal(),FindFirstChildOfClass=function()return nil end}
 local input={GamepadEnabled=false,GetFocusedTextBox=function()return if focusedBox then {}else nil end,
  IsKeyDown=function(_,key)return keysDown[key.Name]==true end,GetGamepadState=function()return {}end}

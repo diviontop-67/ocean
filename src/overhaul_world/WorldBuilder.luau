@@ -143,7 +143,7 @@ function Builder.ValidateTemplates(registry)
 	table.sort(missing);return #missing==0,missing
 end
 
-local function safeTemplateClone(registry,key,parent,cf,scale)
+local function safeTemplateClone(registry,key,parent,cf,scale,skipWorldTag)
 	if not registry then return nil end
 	local src=registry:FindFirstChild(key)
 	local expected=Bounds[key]
@@ -175,11 +175,13 @@ local function safeTemplateClone(registry,key,parent,cf,scale)
 	if not success then art:Destroy();return nil end
 	art:SetAttribute("TT_ArtKey",key);art:SetAttribute("TT_AuthoredArt",true)
 	art:SetAttribute("TT_AssetOrigin",cf);art:SetAttribute("TT_AssetScale",scale or 1)
-	pcall(function() game:GetService("CollectionService"):AddTag(art,"TT_V12WorldArt") end)
+	if not skipWorldTag then pcall(function() game:GetService("CollectionService"):AddTag(art,"TT_V12WorldArt") end)end
 	return art
 end
 
-Builder.CloneVisualTemplate=safeTemplateClone
+function Builder.CloneVisualTemplate(registry,key,parent,cf,scale)
+ return safeTemplateClone(registry,key,parent,cf,scale,true)
+end
 Builder.ArtStatistics=ArtMetadata.Stats
 
 local function addPlant(parent,cf,sc)
@@ -711,6 +713,14 @@ function Builder.Build(parent,options)
 	return world
 end
 
+-- Avoid marking unchanged replicated display fields dirty on independent
+-- economy revisions. Actual topology/owner/generation checks are unchanged.
+local function setAttributeIfChanged(x,k,value)
+ if x:GetAttribute(k)~=value then x:SetAttribute(k,value)end
+end
+local function setPropertyIfChanged(x,k,value)
+ if x[k]~=value then x[k]=value end
+end
 function Builder.SetPlotState(world,dto)
 	-- ONLY server-authoritative AquariumService:GetPublicPlot DTO is supplied by central bootstrap.
 	-- No external client handler invokes this method.
@@ -763,17 +773,17 @@ function Builder.SetPlotState(world,dto)
 				local specimen=type(t)=="table" and t.Specimen or nil
 				if tank then
 					if Config.Tanks[tid].SelectableWater==true and type(t)=="table" and (t.WaterType=="Freshwater" or t.WaterType=="Saltwater") then
-						tank:SetAttribute("WaterType",t.WaterType)
+						setAttributeIfChanged(tank,"WaterType",t.WaterType)
 						local plaque=tank:FindFirstChild("WaterTypePlaque");local g=plaque and plaque:FindFirstChild("TT_Sign");local txt=g and g:FindFirstChild("Text")
-						if plaque then plaque.Color=rgb(t.WaterType=="Saltwater" and "Blue" or "DeepTeal") end
-						if txt and txt:IsA("TextLabel") then txt.Text="DEEP "..string.upper(t.WaterType) end
+						if plaque then setPropertyIfChanged(plaque,"Color",rgb(t.WaterType=="Saltwater" and "Blue" or "DeepTeal")) end
+						if txt and txt:IsA("TextLabel") then setPropertyIfChanged(txt,"Text","DEEP "..string.upper(t.WaterType)) end
 					end
-					tank:SetAttribute("SpecimenSpeciesId",type(specimen)=="table" and tostring(specimen.SpeciesId) or nil)
-					tank:SetAttribute("SpecimenSizeClass",type(specimen)=="table" and tostring(specimen.SizeClass or "Standard") or nil)
-					tank:SetAttribute("SpecimenCount",type(specimen)=="table" and math.clamp(tonumber(specimen.Count) or 1,1,25) or nil)
-					tank:SetAttribute("SpecimenFeatured",type(specimen)=="table" and specimen.Featured==true or false)
-					tank:SetAttribute("TreatActive",type(specimen)=="table" and specimen.TreatActive==true or false)
-					tank:SetAttribute("TreatEndsAt",type(specimen)=="table" and tonumber(specimen.TreatEndsAt) or nil)
+					setAttributeIfChanged(tank,"SpecimenSpeciesId",type(specimen)=="table" and tostring(specimen.SpeciesId) or nil)
+					setAttributeIfChanged(tank,"SpecimenSizeClass",type(specimen)=="table" and tostring(specimen.SizeClass or "Standard") or nil)
+					setAttributeIfChanged(tank,"SpecimenCount",type(specimen)=="table" and math.clamp(tonumber(specimen.Count) or 1,1,25) or nil)
+					setAttributeIfChanged(tank,"SpecimenFeatured",type(specimen)=="table" and specimen.Featured==true or false)
+					setAttributeIfChanged(tank,"TreatActive",type(specimen)=="table" and specimen.TreatActive==true or false)
+					setAttributeIfChanged(tank,"TreatEndsAt",type(specimen)=="table" and tonumber(specimen.TreatEndsAt) or nil)
 				end
 			end
 		end
@@ -819,15 +829,15 @@ function Builder.SetPlotState(world,dto)
 			entry.decorModels[id]={Id=d.DecorId,Rotation=d.Rotation,Model=m}
 		end
 	end
-	entry.model:SetAttribute("OwnerUserId",occupied and owner or 0)
-	entry.model:SetAttribute("PlotGeneration",generation);entry.model:SetAttribute("PlotRevision",revision);entry.model:SetAttribute("Occupied",occupied)
-	entry.model:SetAttribute("VisitorTarget",occupied and math.clamp(math.floor(tonumber(dto.VisibleVisitorTarget) or 0),0,8) or 0)
-	entry.model:SetAttribute("VisitorsPerMin",occupied and math.max(0,tonumber(dto.VisitorsPerMin) or 0) or 0)
-	entry.model:SetAttribute("Prestige",occupied and math.max(0,tonumber(dto.Prestige) or 0) or 0)
+	setAttributeIfChanged(entry.model,"OwnerUserId",occupied and owner or 0)
+	setAttributeIfChanged(entry.model,"PlotGeneration",generation);setAttributeIfChanged(entry.model,"PlotRevision",revision);setAttributeIfChanged(entry.model,"Occupied",occupied)
+	setAttributeIfChanged(entry.model,"VisitorTarget",occupied and math.clamp(math.floor(tonumber(dto.VisibleVisitorTarget) or 0),0,8) or 0)
+	setAttributeIfChanged(entry.model,"VisitorsPerMin",occupied and math.max(0,tonumber(dto.VisitorsPerMin) or 0) or 0)
+	setAttributeIfChanged(entry.model,"Prestige",occupied and math.max(0,tonumber(dto.Prestige) or 0) or 0)
 	-- Name is already server-filtered by AquariumService public profile pipeline.
 	local ownerName=occupied and tostring(dto.Name or "My Aquarium") or "AVAILABLE"
-	entry.namelabel.Text=dto.PlotId.." • "..string.sub(ownerName,1,42)
-	world:SetAttribute("AuthoredVisualCount",ctx.imported);world:SetAttribute("NativeFallbackCount",ctx.fallback)
+	setPropertyIfChanged(entry.namelabel,"Text",dto.PlotId.." • "..string.sub(ownerName,1,42))
+	setAttributeIfChanged(world,"AuthoredVisualCount",ctx.imported);setAttributeIfChanged(world,"NativeFallbackCount",ctx.fallback)
 	return true
 end
 

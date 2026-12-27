@@ -18,9 +18,10 @@ local classes={Frame={GuiObject=true},ImageLabel={GuiObject=true},TextLabel={Gui
 local signals={InputBegan=true,InputEnded=true,InputChanged=true,Activated=true,SelectionGained=true,SelectionLost=true,MouseEnter=true,MouseLeave=true,Changed=true}
 local random=0;local fixtureSize=Vector2.new(1366,768)
 local methods={};local mt={}
+methods.PerfMeter=nil -- optional counters, only enabled in the render-budget regression
 function methods:IsA(c)return self.ClassName==c or (classes[self.ClassName] and classes[self.ClassName][c])==true end
 function methods:GetChildren()return table.clone(self._children)end
-function methods:GetDescendants()local a={};local function rec(n)for _,c in ipairs(n._children)do table.insert(a,c);rec(c)end end;rec(self);return a end
+function methods:GetDescendants()local a={};local function rec(n)for _,c in ipairs(n._children)do table.insert(a,c);rec(c)end end;rec(self);if methods.PerfMeter and self.Name=="HUD"then methods.PerfMeter.HudVisits+=#a end;return a end
 function methods:FindFirstChild(n,recursive)for _,x in ipairs(if recursive then self:GetDescendants() else self._children)do if x.Name==n then return x end end end
 function methods:FindFirstChildOfClass(c)for _,x in ipairs(self._children)do if x.ClassName==c then return x end end end
 function methods:IsDescendantOf(o)local p=self.Parent;while p do if p==o then return true end;p=p.Parent end;return false end
@@ -41,6 +42,7 @@ mt.__index=function(self,key)
  return self._props[key]
 end
 mt.__newindex=function(self,key,value)
+ if methods.PerfMeter and key=='Visible' and self._props[key]~=value then methods.PerfMeter.VisibilityChanges+=1 end
  if key=='Parent' then local old=self._props.Parent;if old then for i,x in ipairs(old._children)do if x==self then table.remove(old._children,i);break end end end;if value then table.insert(value._children,self)end end
  self._props[key]=value
 end
@@ -758,6 +760,62 @@ end)()
  end
 end)()
 print('Actual GUI callback protocol checks: '..count);tested:destroy()
+-- Performance acceptance on genuine maximum-capacity banked profiles, not a
+-- synthetic 1000-row view grant. Run the actual production controller and
+-- 60Hz RenderStepped with accepted 10Hz vehicle/capture snapshots for 5s.
+-- Counts are engine-shaped Luau operation proxies, not native Roblox FPS.
+;(function()
+ local base=1800000000;local p=Profile.New(7,base);p.Generation=1;p.PlotId='Plot01'
+ for i=1,1000 do
+  local trip='renderBudget:7:2:trip:'..i
+  local ok=Rules.SecureSpecimen(p,'PEBBLEFIN','Small','GUPPY-01',1,'Secure',base+i*2,nil,trip)
+  assert(ok and Rules.Unload(p,base+i*2+1,trip),'actual capture and bank '..i)
+ end
+ assert(Rules.ApplyOwner(p,'SkipTutorial',{},base+2002));assert(Profile.Validate(p,7))
+ local full=Rules.View(p,base+2005);full.PlotId='Plot01';full.Generation=1
+ local n=0;for _,row in pairs(full.Specimens)do assert(row.Location=='Stored');n+=1 end;check(n==1000 and full.PodCount==0,'actual full banked profile')
+ local originalRender=Controller._render;local originalSpecimens=Model.specimens
+ Controller._render=function(self,...)if methods.PerfMeter then methods.PerfMeter.Renders+=1 end;return originalRender(self,...)end
+ Model.specimens=function(...)local rows=originalSpecimens(...);if methods.PerfMeter then methods.PerfMeter.SortedRows+=#rows end;return rows end
+ local function meter()return {VisibilityChanges=0,HudVisits=0,SortedRows=0,Navigation=0,Renders=0}end
+ local function visibleTree(o)
+  if o.Visible==false or o.Enabled==false then return nil end
+  local t={};for k,v in pairs(o)do if k~='Children'then t[k]=v end end;t.Children={}
+  for _,c in ipairs(o.Children or {})do local q=visibleTree(c);if q then table.insert(t.Children,q)end end;return t
+ end
+ local function same(a,b)
+  if type(a)~=type(b)then return false end;if type(a)~='table'then return a==b end
+  for k,v in pairs(a)do if not same(v,b[k])then return false end end;for k in pairs(b)do if a[k]==nil then return false end end;return true
+ end
+ for _,cc in ipairs({{'desktop Flight','Keyboard',1366,768,'Flight'},{'mobile Flight','Touch',844,390,'Flight'},{'mobile AIM','Touch',844,390,'Capture'},{'mobile Garage','Touch',844,390,'Docked','Hangar'},{'desktop active chart','Keyboard',1366,768,'Flight','Map'}})do
+  local name,phase,panel=cc[1],cc[5],cc[6];mode=cc[2];supportInput.TouchEnabled=mode=='Touch';supportInput.KeyboardEnabled=mode=='Keyboard';supportInput.GamepadEnabled=false;fixtureSize=Vector2.new(cc[3],cc[4]);world.CurrentCamera.ViewportSize=fixtureSize;time=1800005000
+  local ui;local v=flightState(phase);v.VehicleId='fixtureWorld:7:2';v.ExpeditionId=if phase=='Docked'then nil else v.VehicleId..':trip:1';v.Revision=20;v.InputEpoch=1;v.Position=Vector3.new(270,-18,80);v.DockPosition=Vector3.new(185,-10,-48);v.Pose=CFrame.lookAt(v.Position,v.Position+Vector3.new(1,0,0));v.CanBoard=phase=='Docked'
+  local targeted={Id='budgetFish',CanCatchNow=true,SpeciesId='PEBBLEFIN',Name='Pebblefin',Rarity='Common',State='CRUISE',Guard=0,GuardMax=0,Stagger=0,StaggerThreshold=1}
+  local cap={SessionId=v.ExpeditionId,ExpeditionId=v.ExpeditionId,ServerTime=time,Phase=if phase=='Capture'then 'AIM'else 'IDLE',Target=if phase=='Capture'then targeted else nil,CanEnter=false,Creatures=if phase=='Capture'then {targeted}else {},PodCount=0,PodCapacity=3,PodMassKg=0,PodMassCapacityKg=18,SonarReadyAt=time-1,CaptureEnabled=phase=='Capture',WindowActive=false}
+  local route=if panel=='Map'then assert(Navigation.New(v,Vector3.new(350,-15,140),'Budget waypoint'))else nil
+  local active=panel=='Map';local eventAt=time
+  ui=Controller.new({Player=player,World=world,WorldConfig=WorldConfig,Catalog=Catalog,Frames=Config.Frames,Abilities=Config.Abilities,Settings={ReducedMotion=true},Actions={invoke=function()end,setInputEnabled=function()end,setHeldAxis=function()end,setContext=function()end,capture=function()end,openMerchant=function()return true end,owner=function()end,visit=function()end,requestPlots=function()end,getNavigationState=function()
+   if methods.PerfMeter then methods.PerfMeter.Navigation+=1 end;local s=ui and ui.Model.Vehicle;if not s then return nil end;local data=Navigation.NavigationState(s,route and Navigation.Resolve(route,s)or nil)
+   if data then data.Now=time;data.OwnPlotId='Plot01';if active then data.SurveySites={{Id='SaltwaterSurvey',Position=WorldConfig.SaltSurveyPoint,Available=true},{Id='DeepGrottoSurvey',Position=WorldConfig.DeepSurveyPoint,Completed=true}};local region=assert(WorldConfig.RegionAt(v.Position));data.WorldEvent={WorldSessionId='fixtureWorld',EventId='budget-event',RegionId=region.Id,Kind='Stormfront',Phase='Active',Center=v.Position,Radius=45,WarningAt=eventAt-5,StartsAt=eventAt-2,EndsAt=eventAt+12}end end;return data
+  end}})
+  ui:start();ui:setSession('fixtureWorld');assert(ui:applyVehicle(v) and ui:applyProfile(full));if phase~='Docked'then assert(ui:applyCapture(cap))else ui:setContext({NearHarbor=true,NearDock=true})end
+  if panel=='Hangar'then ui:setContext({NearHarbor=true,NearMerchantId='FrameDealer'});assert(ui:requestMerchant('FrameDealer'));assert(ui:applyMerchantState({WorldSessionId='fixtureWorld',OwnerUserId=7,Generation=1,PlotId='Plot01',Revision=1,Accepted=true,ActiveMerchantId='FrameDealer',NearMerchantId='FrameDealer',MerchantExpiresAt=time+90}));assert(ui.Model.Panel=='Hangar')elseif panel=='Map'then assert(ui:open('Map',true))end
+  ui:_render();local before=visibleTree(serialize(ui.Screen));methods.PerfMeter=meter()
+  for i=1,300 do time+=1/60;if i%6==0 then v=table.clone(v);v.Revision+=1;assert(ui:applyVehicle(v));if phase~='Docked'then cap=table.clone(cap);cap.ServerTime=time;assert(ui:applyCapture(cap))end end;services.RunService.RenderStepped:Fire(1/60)end
+  local m=methods.PerfMeter;methods.PerfMeter=nil
+  check(m.VisibilityChanges==0,name..' no redundant visibility transitions: '..m.VisibilityChanges);check(m.HudVisits==0,name..' no full HUD walk');check(m.SortedRows==0,name..' no full collection sort');check(m.Navigation<=m.Renders and (panel~='Hangar'or m.Navigation==0),name..' at most one nav lookup; hidden Garage none');check(same(before,visibleTree(serialize(ui.Screen))),name..' exact steady visible tree')
+  print('UI render budget: '..name..' renders='..m.Renders..' visibility='..m.VisibilityChanges..' HUD walks='..m.HudVisits..' sorted rows='..m.SortedRows..' nav='..m.Navigation)
+  if panel=='Map'then
+   local chart=ui.MapChart;check(chart.SurveyGui.SaltwaterSurvey.Object.Visible and chart.SurveyGui.DeepGrottoSurvey.Object.Visible and chart.EventBadge.Visible and chart.Paths[1].Visible,'active accepted survey, event, route still shown')
+   active=false;route=nil;ui:_render();check(not chart.SurveyGui.SaltwaterSurvey.Object.Visible and not chart.SurveyGui.DeepGrottoSurvey.Object.Visible and not chart.EventBadge.Visible and not chart.Paths[1].Visible,'revoked survey, event, route clear immediately')
+  elseif name=='desktop Flight'then
+   check(ui:toggleMap() and ui.MapMiniView~=nil,'minimap allocates actual new panel');ui:_render();ui.Settings.HighContrast=true;ui.Settings.HudScale=1.15;ui:_applyComfort();check(ui.MapMiniView.Object.BackgroundTransparency==0 and ui.HullNumber.TextSize==17,'comfort updates new map and scaled text immediately');ui.Settings.HighContrast=false;ui.Settings.HudScale=1;ui:_applyComfort();check(math.abs(ui.MapMiniView.Object.BackgroundTransparency-.12)<1e-6 and ui.HullNumber.TextSize==15,'comfort reverts actual map and type');ui:toggleMap()
+  end
+  ui:destroy()
+ end
+ Controller._render=originalRender;Model.specimens=originalSpecimens
+end)()
+
 -- The source-only candidate never generates preview media under assets/.
 -- Run from the repository root; optional directory is explicit caller scratch.
 local process=require('@lune/process')

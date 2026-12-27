@@ -19,7 +19,7 @@ local function signal()
 end
 local classes={Frame={GuiObject=true},ImageLabel={GuiObject=true},TextLabel={GuiObject=true},TextButton={GuiObject=true,GuiButton=true},TextBox={GuiObject=true},ScrollingFrame={GuiObject=true},ViewportFrame={GuiObject=true},CanvasGroup={GuiObject=true},Model={PVInstance=true},Part={PVInstance=true,BasePart=true},MeshPart={PVInstance=true,BasePart=true}}
 local signals={InputBegan=true,InputEnded=true,InputChanged=true,Activated=true,SelectionGained=true,SelectionLost=true,MouseEnter=true,MouseLeave=true,Changed=true,Destroying=true,ChildAdded=true,ChildRemoved=true,AncestryChanged=true}
-local function fixture(mode,allowed,place,universe,dimensions,passFixture)
+local function fixture(mode,allowed,place,universe,dimensions,passFixture,startup)
  local size=dimensions or (if mode=='Touch' then Vector2.new(390,844)else Vector2.new(1366,768))
  local methods={};local mt={}
  function methods:IsA(c)return self.ClassName==c or (classes[self.ClassName] and classes[self.ClassName][c])==true end
@@ -66,10 +66,11 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture)
  local hrp=add(char,'Part','HumanoidRootPart');hrp.Position=Vector3.new(0,6.5,0);hrp.CFrame=CFrame.new(hrp.Position)
  local input={InputEnded=signal(),InputChanged=signal(),InputBegan=signal(),LastInputTypeChanged=signal(),WindowFocusReleased=signal(),WindowFocused=signal(),TextBoxFocused=signal(),TouchEnabled=mode=='Touch',KeyboardEnabled=mode=='Keyboard',GamepadEnabled=mode=='Gamepad'}
  function input:GetFocusedTextBox()return nil end;function input:GetLastInputType()return if mode=='Touch' then Enum.UserInputType.Touch elseif mode=='Gamepad' then Enum.UserInputType.Gamepad1 else Enum.UserInputType.Keyboard end
- function input:GetPropertyChangedSignal(k)return signal()end;function input:GetMouseLocation()return size*.5 end;function input:GetGamepadState()return self.PadState or {}end;function input:IsMouseButtonPressed()return self.MouseHeld==true end;function input:IsKeyDown()return false end
+ function input:GetPropertyChangedSignal(k)return signal()end;function input:GetMouseLocation()return size*.5 end;function input:GetGamepadState()return self.PadState or {}end;function input:IsMouseButtonPressed()return self.MouseHeld==true end;function input:IsKeyDown(k)return self.KeysDown and self.KeysDown[k.Name]==true or false end
  local gui={SelectedObject=nil};function gui:GetGuiInset()return Vector2.new(4,36),Vector2.new(4,12)end;function gui:GetPropertyChangedSignal()return signal()end
  local run={Heartbeat=signal(),RenderStepped=signal(),RenderBindings={}};function run:IsStudio()return true end;function run:BindToRenderStep(k,p,f)self.RenderBindings[k]=f end;function run:UnbindFromRenderStep(k)self.RenderBindings[k]=nil end
  local rs=instance('ReplicatedStorage');local tt=add(rs,'Folder','TempestTide');local v12=add(tt,'Folder','V12');local remotes=add(v12,'Folder','Remotes');local templates=add(v12,'Folder','Templates')
+ if passFixture then for _,name in ipairs({'Creatures','Modules','Submarines'})do add(templates,'Folder',name)end end
  local remote={};for _,name in ipairs({'SubInput','SubRelease','SubAction','SubState','SubResult','SubCaptureRequest','SubCaptureState','SubCaptureResult','AquariumAction','AquariumOwnerState','AquariumOwnerResult','AquariumPlotsRequest','AquariumPlotsState','AquariumUnloadResult','ResearchState','WorldEventState','MerchantOpen','MerchantState','PassState','PassPromptRequest','PassPromptResult'})do
   local r=add(remotes,'RemoteEvent',name);r.Messages={};r.OnClientEvent=signal();function r:FireServer(...)table.insert(self.Messages,table.pack(...))end;remote[name]=r
  end
@@ -93,7 +94,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture)
  local function visual(name)
   local V={};function V.new(opts)
    local o={Options=opts};handles[name]=o
-   function o:Start()started[name]=(started[name]or 0)+1 end
+   function o:Start()started[name]=(started[name]or 0)+1;if startup and startup.FailStart==name then error('simulated presentation start failure')end end
    function o:Stop()stopped[name]=(stopped[name]or 0)+1 end
    function o:SetSession(s)self.Session=s end;function o:Impact()return 0 end;function o:CurrentDescriptor()return nil end
    function o:ApplySnapshot(doc,sid)self.Event=doc;return true end
@@ -110,7 +111,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture)
  overrides.SubmarineHangarPreview={Attach=function()return false end};overrides.SubmarinePodPresentation={MarkerPose=function()return nil end};overrides.SubmarineModuleRig={FindOrigin=function()return nil end}
  -- Actual capture authority/reducer have dedicated tests. Here this strict
  -- bridge emits only deliberate capture callbacks and records their payload.
- overrides.SubCaptureClient={new=function(opts)
+ overrides.SubCaptureClient={ValidateTemplates=function(folder)return folder~=nil and not (startup and startup.PendingAssets)end,new=function(opts)
   local o={Options=opts,View={Phase='IDLE',Creatures={}},Requests={}};handles.Capture=o
   function o:GetView()return self.View end;function o:ObserveVehicle(s)self.Observed=s end
   function o:Emit(v)self.View=v;self.Options.OnState(v)end
@@ -136,11 +137,24 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture)
  for _,plot in ipairs({own,others})do local marks=add(plot,'Folder','Markers');local pos=W.GetPlot(plot.Name).Position;marker(marks,'Entrance',pos+Vector3.new(0,3,0));marker(marks,'Register',pos+Vector3.new(0,3,4));local c=marker(marks,'AquariumContractor',pos+Vector3.new(10,3,-36));c:SetAttribute('MerchantId','AquariumContractor')end
  marker(model,'BoardingPoint',W.BoardingPoint);marker(model,'ServicesPoint',W.ServicesPoint);marker(model,'ResearchPoint',W.ResearchPoint)
  local merchants=add(model,'Folder','Merchants');for _,row in ipairs(W.Merchants)do local m=add(merchants,'Model',row.Id);m:SetAttribute('MerchantId',row.Id);local point=marker(m,'Interact',row.Interact);point:SetAttribute('MerchantId',row.Id)end
- local carrierFolder=add(world,'Folder','V12Submarines');local carrier=add(carrierFolder,'Model','FixtureSub');carrier:SetAttribute('TT_V12VehicleId','sub-entry');carrier:SetAttribute('TT_V12OwnerUserId',7);local carrierRoot=add(carrier,'Part','SubRoot');carrierRoot.CFrame=CFrame.new(185,-10,-48);carrierRoot.Position=carrierRoot.CFrame.Position
+ local carrierFolder=add(world,'Folder','V12Submarines');local carrier=add(carrierFolder,'Model','FixtureSub');carrier:SetAttribute('TT_V12VehicleId','sub-entry');carrier:SetAttribute('TT_V12OwnerUserId',7);carrier:SetAttribute('TT_V12Generation',2);carrier:SetAttribute('TT_V12FrameId','GUPPY-01');local carrierRoot=add(carrier,'Part','SubRoot');carrierRoot.CFrame=CFrame.new(185,-10,-48);carrierRoot.Position=carrierRoot.CFrame.Position
  local scriptNode=instance('LocalScript');scriptNode.Name='SubmarineClient';local scriptChunk=assert(loadstring(fs.readFile('src/submarine/SubmarineClient.client.luau'),'actual entry'))
- local env={game=game,workspace=world,script=scriptNode,require=localRequire,Instance={new=instance},Vector2=Vector2,Vector3=Vector3,CFrame=CFrame,UDim=UDim,UDim2=UDim2,Color3=Color3,ColorSequence=rb.ColorSequence,NumberSequence=rb.NumberSequence,NumberSequenceKeypoint=rb.NumberSequenceKeypoint,Enum=Enum,task={wait=function()error('unexpected blocking wait')end,delay=function()end,defer=function(f,...)f(...)end,spawn=function(f,...)f(...)end}}
+ local startupWaits=0
+ if startup and startup.MissingRemote then remote.SubState.Parent=nil end
+ local function startupWait()
+  assert(startup,'unexpected blocking wait')
+  startupWaits+=1
+  check(next(started)==nil and not handles.OverhaulUIController and pg.ScreenOrientation==Enum.ScreenOrientation.Sensor,'preflight wait acquires no UI, visuals or landscape preference')
+  if startup.Cancel then scriptNode.Destroying:Fire();return end
+  if startup.MissingRemote then remote.SubState.Parent=remotes;startup.MissingRemote=false end
+  if startup.PendingAssets and startupWaits>=84 then
+   check(pg:GetAttribute('TT_SubmarineClientError')=='ClientAssetsPending','bounded delayed asset status reaches local loader without false readiness')
+   startup.PendingAssets=false
+  end
+ end
+ local env={game=game,workspace=world,script=scriptNode,require=localRequire,Instance={new=instance},Vector2=Vector2,Vector3=Vector3,CFrame=CFrame,UDim=UDim,UDim2=UDim2,Color3=Color3,ColorSequence=rb.ColorSequence,NumberSequence=rb.NumberSequence,NumberSequenceKeypoint=rb.NumberSequenceKeypoint,Enum=Enum,task={wait=startupWait,delay=function()end,defer=function(f,...)f(...)end,spawn=function(f,...)f(...)end}}
  setmetatable(env,{__index=getfenv()});setfenv(scriptChunk,env);scriptChunk()
- return {World=world,WorldConfig=W,Player=player,Gui=pg,GuiService=gui,Root=hrp,CarrierRoot=carrierRoot,Input=input,Run=run,Remotes=remote,Handle=handles,Started=started,Stopped=stopped,Cues=cues,Script=scriptNode,WorldModel=model,Templates=templates,AddFixture=add,Marketplace=platform,Tick=function(dt)now+=dt;run.Heartbeat:Fire(dt);run.RenderStepped:Fire(dt)end,Now=function()return now end,Require=function(n)return localRequire(assert(nameToInstance[n],n))end}
+ return {World=world,WorldConfig=W,Player=player,Gui=pg,GuiService=gui,Root=hrp,CarrierRoot=carrierRoot,Carrier=carrier,CarrierFolder=carrierFolder,StartupWaits=startupWaits,Input=input,Run=run,Remotes=remote,Handle=handles,Started=started,Stopped=stopped,Cues=cues,Script=scriptNode,WorldModel=model,Templates=templates,AddFixture=add,Marketplace=platform,Tick=function(dt)now+=dt;run.Heartbeat:Fire(dt);run.RenderStepped:Fire(dt)end,Now=function()return now end,Require=function(n)return localRequire(assert(nameToInstance[n],n))end}
 end
 -- Exact private disabled/original-place/universe guards before runtime
 -- resources, listeners or remote writes; not a real deployed place.
@@ -231,7 +245,7 @@ for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do
  local f=fixture(mode,true);local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local flight=f.Handle.SubmarineClientController;local capture=f.Handle.Capture
  check(ui and ui.Live and flight and flight.Started and capture,'actual entry started real UI/input '..mode)
  check(ui.Abilities==f.Require('SubmarineConfig').Abilities,'actual UI receives canonical frame ability timing catalog, not a duplicate table')
- check(f.Gui:GetAttribute('TT_SubmarineClientReady')==true and #R.AquariumPlotsRequest.Messages==1,'actual startup ready/list request')
+ check(f.Gui:GetAttribute('TT_SubmarineClientReady')==false and #R.AquariumPlotsRequest.Messages==1,'startup requests actual owner state, no premature Ready')
  check(f.Gui.ScreenOrientation==(if mode=='Touch'then Enum.ScreenOrientation.LandscapeSensor else Enum.ScreenOrientation.Sensor),'actual accepted gameplay requests landscape only on touch-capable devices')
  if mode=='Touch'then check(f.Gui.CurrentScreenOrientation==Enum.ScreenOrientation.Portrait,'orientation preference does not pretend actual device rotation or overwrite readonly reported state')end
  for _,k in ipairs({'WorldAudio','WorldMusic','WorldAmbience','WorldSurfacePresentation','VisitorPresentation','WorldVisualLOD','AquariumExhibitPresentation','AmbientSchoolPresentation','WorldEventPresentation'})do check(f.Started[k]==1,'one presentation start '..k)end
@@ -241,6 +255,7 @@ for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do
  R.AquariumOwnerState.OnClientEvent:Fire(p)
  check(flight:getState() and ui.Model.Vehicle and ui.Model.Vehicle.Revision==1,'actual vehicle callback reaches UI')
  check(ui.Model.Private and ui.Model.Private.Revision==10,'actual owner callback reaches UI')
+ f.Tick(.26);check(f.Gui:GetAttribute('TT_SubmarineClientReady')==true,'actual matching accepted owner, vehicle and direct root establish Ready')
  local stale=table.clone(p);stale.Revision=9;stale.ControlBindings=table.clone(p.ControlBindings);stale.ControlBindings.Forward='U'
  R.AquariumOwnerState.OnClientEvent:Fire(stale);check(ui.Model.Private==p and flight.Bindings.Forward==p.ControlBindings.Forward,'stale profile cannot change physical input bindings')
  local wrong=state(2,'Flight','foreign');wrong.OwnerUserId=999;R.SubState.OnClientEvent:Fire(wrong);check(flight:getState().Phase=='Docked'and ui.Model.Vehicle.Phase=='Docked','foreign vehicle ignored')
@@ -748,3 +763,51 @@ do
 end
 
 print('PASS actual V1.2 LocalScript, real controller/UI and exact manifest bindings',checks)
+
+-- Actual deployed startup preflight and streaming recovery (headless
+-- replica arrival simulation, not a native network/Studio benchmark).
+do
+ local late=fixture('Touch',true,nil,nil,Vector2.new(844,390),true,{MissingRemote=true,PendingAssets=true})
+ check(late.StartupWaits>=84 and late.Gui:GetAttribute('TT_SubmarineClientError')==nil and late.Gui:GetAttribute('TT_SubmarineClientReady')==false,'delayed exact assets/remotes recover without false Ready')
+ check(late.Started.WorldAudio==1 and late.Started.WorldEventPresentation==1 and late.Handle.OverhaulUIController.Live,'late replica starts each actual owner once')
+ late.Script.Destroying:Fire();check(late.Run.Heartbeat:Count()==0 and next(late.Run.RenderBindings)==nil,'late preflight teardown clears owners')
+ local canceled=fixture('Touch',true,nil,nil,nil,true,{MissingRemote=true,Cancel=true})
+ check(canceled.StartupWaits==1 and next(canceled.Started)==nil and canceled.Gui.ScreenOrientation==Enum.ScreenOrientation.Sensor and #canceled.Remotes.AquariumPlotsRequest.Messages==0,'destroy during initial replica wait never acquires resources')
+ local failed=fixture('Touch',true,nil,nil,nil,false,{FailStart='WorldAmbience'})
+ check(failed.Gui:GetAttribute('TT_SubmarineClientError')=='ClientInitializationFailed'and failed.Gui:GetAttribute('TT_SubmarineClientReady')~=true,'partial initialization fails visibly without Ready')
+ check(failed.Stopped.WorldAudio==1 and failed.Stopped.WorldAmbience==1 and failed.Gui.ScreenOrientation==Enum.ScreenOrientation.Sensor and failed.Run.Heartbeat:Count()==0,'partial initialized owners clean up and restore landscape')
+end
+for _,mode in ipairs({'Keyboard','Gamepad','Touch'})do
+ local f=fixture(mode,true,nil,nil,Vector2.new(844,390));local R=f.Remotes;local flight=f.Handle.SubmarineClientController;local cap=f.Handle.Capture;local ui=f.Handle.OverhaulUIController
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ local p=Rules.View(P.New(7,1000),1000);p.Generation=1;p.PlotId='Plot01';p.Revision=1
+ local active=state(1,'Flight','sub-entry:trip:stream');R.SubState.OnClientEvent:Fire(active)
+ f.Tick(1.6);check(f.Gui:GetAttribute('TT_SubmarineClientReady')==false and #R.AquariumPlotsRequest.Messages==2,'missing owner produces bounded explicit resync and never Ready')
+ R.AquariumOwnerState.OnClientEvent:Fire(p);f.Tick(.26);check(f.Gui:GetAttribute('TT_SubmarineClientReady')==true,'exact confirmed local state ready')
+ if mode=='Keyboard'then f.Input.KeysDown={W=true};f.Input.InputBegan:Fire(key('W'),false)
+ elseif mode=='Gamepad'then f.Input.PadState={{KeyCode=Enum.KeyCode.Thumbstick1,Position=Vector3.new(0,1,0),UserInputState=Enum.UserInputState.Change}}
+ else flight:setHeldAxis('Surge',1,'Touch:LeftStick')end
+ f.Tick(.06);check(R.SubInput.Messages[#R.SubInput.Messages][1].Surge>.9,'active motion exists before stream gap')
+ local before=#R.SubInput.Messages;local releases=#R.SubRelease.Messages;local acts=#R.SubAction.Messages;local n=#cap.Requests
+ local old=f.CarrierRoot;old.Parent=nil
+ f.Tick(.26);f.Tick(.26)
+ check(#R.SubInput.Messages==before and #R.SubRelease.Messages==releases+1 and flight:getReadyRoot()==nil and f.Gui:GetAttribute('TT_SubmarineClientReady')==false,'missing exact root clears and releases once, no movement or Ready')
+ check(not flight:invoke('UseAbility') and not ui.Actions.capture('Sonar',{})and #R.SubAction.Messages==acts and #cap.Requests==n,'missing root blocks deliberate gameplay action')
+ local malformed=f.AddFixture(f.CarrierFolder,'Model','OtherOwner');malformed:SetAttribute('TT_V12VehicleId','sub-entry');malformed:SetAttribute('TT_V12OwnerUserId',999);malformed:SetAttribute('TT_V12Generation',2);malformed:SetAttribute('TT_V12FrameId','GUPPY-01');f.AddFixture(malformed,'Part','SubRoot')
+ check(flight:getModel()==nil,'matching vehicle ID alone cannot bind another owner')
+ local replacement=f.AddFixture(f.Carrier,'Part','SubRoot');replacement.CFrame=old.CFrame
+ f.Tick(.26);check(flight:getReadyRoot()==replacement and f.Gui:GetAttribute('TT_SubmarineClientReady')==true and R.SubInput.Messages[#R.SubInput.Messages][1].Surge==0,'same exact carrier rebinds with neutral motion')
+ if mode=='Keyboard'then
+  f.Input.InputBegan:Fire(key('W'),false);f.Tick(.06);check(R.SubInput.Messages[#R.SubInput.Messages][1].Surge==0,'held stream-gap keyboard cannot reactivate')
+  f.Input.KeysDown.W=false;f.Input.InputEnded:Fire(key('W'));f.Input.KeysDown.W=true;f.Input.InputBegan:Fire(key('W'),false)
+ elseif mode=='Gamepad'then
+  f.Tick(.06);check(R.SubInput.Messages[#R.SubInput.Messages][1].Surge==0,'held stream-gap analog cannot reactivate')
+  f.Input.PadState={};f.Tick(.06);f.Input.PadState={{KeyCode=Enum.KeyCode.Thumbstick1,Position=Vector3.new(0,1,0),UserInputState=Enum.UserInputState.Change}}
+ else flight:setHeldAxis('Surge',1,'Touch:LeftStick')end
+ f.Tick(.06);check(R.SubInput.Messages[#R.SubInput.Messages][1].Surge>.9,'fresh deliberate gesture after exact recovery')
+ before=#R.SubInput.Messages;releases=#R.SubRelease.Messages;f.Player.GameplayPaused=true;f.Tick(.26);f.Tick(.26)
+ check(#R.SubInput.Messages==before and #R.SubRelease.Messages==releases+1 and flight:getReadyRoot()==nil,'native gameplay pause releases once even when root exists')
+ f.Player.GameplayPaused=false;f.Tick(.26);check(flight:getReadyRoot()==replacement and R.SubInput.Messages[#R.SubInput.Messages][1].Surge==0,'native pause resumes exact carrier neutral')
+ f.Script.Destroying:Fire();check(f.Run.Heartbeat:Count()==0 and next(f.Run.RenderBindings)==nil,'stream recovery teardown releases actual central owners')
+end
+print("V1.2 STREAM-SAFE ACTUAL CLIENT ENTRY cumulative",checks,"checks")

@@ -66,15 +66,42 @@ print("Actual WorldMusic independent lifecycle: "..n.." assertions; "..plays.." 
 -- Execute actual central client's tiny constructor block (not a duplicated
 -- policy), using native-shaped player/world objects and accepted settings.
 local clientSource=fs.readFile("src/submarine/SubmarineClient.client.luau")
-local i=assert(clientSource:find("local music=WorldMusic.new({",1,true))
+local i=assert(clientSource:find("local music=ownVisual(WorldMusic.new({",1,true))
 local j=assert(clientSource:find("local eventVisual=",i,true))
-local constructor=clientSource:sub(i,j-1).."\nreturn music"
+local ownAt=assert(clientSource:find("local function ownVisual(",1,true))
+local ownEnd=assert(clientSource:find("\n",ownAt,true))
+local cleanupAt=assert(clientSource:find("local cleaned=false\ncleanup=function()",1,true))
+local cleanupEnd=assert(clientSource:find("\nif UIS.TouchEnabled then previousOrientation=",cleanupAt,true))
+local startAt=assert(clientSource:find("for _,visual in ipairs(visuals)do if not live()then cleanup();return end;visual:Start()end",j,true))
+local startEnd=assert(clientSource:find("\n",startAt,true))
+-- Execute the source-owned registration, actual constructor, guarded Start
+-- and complete idempotent cleanup, not simply a string assertion that the
+-- old table-based registration happens to exist.
+local constructor="local visuals={}\n"..clientSource:sub(cleanupAt,cleanupEnd-1).."\n"..clientSource:sub(ownAt,ownEnd-1)
+ .."\n"..clientSource:sub(i,j-1).."\nlocal function startVisuals()\n"..clientSource:sub(startAt,startEnd-1)
+ .."\nend\nreturn music,visuals,startVisuals,cleanup"
 local ws=r.Instance.new("Workspace");local players=r.Instance.new("Players");local p=r.Instance.new("Player");p.Parent=players
 local settings={MusicVolume=.25,SfxVolume=0,AmbienceVolume=0}
 ws:SetAttribute("TT_GameplayExperience","SubmarineV12");ws:SetAttribute("TT_SubmarineRuntimeReady",true)
 ws:SetAttribute("TT_V12WorldSessionId","world-session");p:SetAttribute("TT_V12OwnerKey",71);p:SetAttribute("VoyageMode","Game")
-local function bind(profile,qa)
- return luau.load(constructor,{environment={WorldMusic={new=function(opts)return opts end},profile=profile,settings=settings,Workspace=ws,Players=players,player=p,sid="world-session",qa=qa}})()
+local function bind(profile,qa,available)
+ local actualOpts;local connected,disconnected=0,0
+ local pg=r.Instance.new("Folder");pg:SetAttribute("TT_SubmarineClientReady",true)
+ local owner,visuals,start,cleanup=luau.load(constructor,{environment={
+  WorldMusic={new=function(opts)
+   actualOpts=opts
+   -- Native playback is still explicitly absent in this fixture. Use the
+   -- actual music module with a missing registry and counted heartbeat.
+   opts.registry=function()return nil end
+   opts.now=function()return now end
+   opts.heartbeat=function()connected+=1;return {Disconnect=function()disconnected+=1 end}end
+   return Music.new(opts)
+  end},
+  profile=profile,settings=settings,Workspace=ws,Players=players,player=p,sid="world-session",qa=qa,
+  connections={},pg=pg,live=function()return available~=false end,
+ }})()
+ local function counts()return connected,disconnected end
+ return actualOpts,owner,visuals,start,cleanup,counts,pg
 end
 local pre=bind(nil,false);check(not pre.authorized());eq(pre.volume(),nil)
 local bound=bind({},false);check(bound.authorized());eq(bound.volume(),.25);check(bound.menuInactive())
@@ -82,9 +109,15 @@ settings.SfxVolume=1;settings.AmbienceVolume=1;eq(bound.volume(),.25);settings.M
 for _,key in ipairs({"MenuAudioActive","StormMenuActive"})do ws:SetAttribute(key,true);check(not bound.menuInactive());ws:SetAttribute(key,false);check(bound.menuInactive())end
 ws:SetAttribute("TT_V12WorldSessionId","other");check(not bound.authorized());ws:SetAttribute("TT_V12WorldSessionId","world-session")
 p:SetAttribute("VoyageMode","Lobby");check(not bound.authorized());check(bind({},true).authorized());p:SetAttribute("VoyageMode","Game")
-check(clientSource:find("local visuals={audio,music,",1,true))
-check(clientSource:find("for _,visual in ipairs(visuals)do visual:Start()end",1,true))
-check(clientSource:find("for _,visual in ipairs(visuals)do visual:Stop()end",1,true))
+local _,owned,owners,startOwned,stopOwned,countOwned,ownedGui=bind({},false)
+eq(#owners,1);eq(owners[1],owned)
+startOwned();startOwned();check(owned.Running);local joined,left=countOwned();eq(joined,1);eq(left,0)
+stopOwned();stopOwned();check(not owned.Running);eq(owned.Sound,nil);eq(ownedGui:GetAttribute("TT_SubmarineClientReady"),nil)
+joined,left=countOwned();eq(joined,1);eq(left,1);ownedGui:Destroy()
+local _,waiting,waitingOwners,startWaiting,stopWaiting,countWaiting,waitingGui=bind({},false,false)
+eq(#waitingOwners,1);eq(waitingOwners[1],waiting)
+startWaiting();check(not waiting.Running);joined,left=countWaiting();eq(joined,0);eq(left,0)
+eq(waitingGui:GetAttribute("TT_SubmarineClientReady"),nil);stopWaiting();joined,left=countWaiting();eq(joined,0);eq(left,0);waitingGui:Destroy()
 -- Execute the real title UI-failure branch in isolation, including the
 -- native Workspace flags, before any handoff event is allowed to fire.
 local menuSource=fs.readFile("src/menu/MenuExperience.client.luau")

@@ -7,29 +7,63 @@ local RS=game:GetService("ReplicatedStorage")
 local UIS=game:GetService("UserInputService")
 local Run=game:GetService("RunService")
 local player=Players.LocalPlayer
-local function mod(folder,name)return require(RS:WaitForChild(folder):WaitForChild(name))end
--- Wait for the real validator and authoritative runtime, not an old title
--- flag or presence of a model. Local fixture entry is explicit Studio only.
+-- Runtime readiness is authoritative; replica readiness is a separate
+-- local condition. Wait without acquiring visual/input owners, and cancel
+-- cleanly if the script/player/world goes away during initial replication.
+local stopped=false;local cleanup
+script.Destroying:Connect(function()stopped=true;if cleanup then cleanup()end end)
 local qa=Run:IsStudio()and Workspace:GetAttribute("TT_SubmarineQA")==true
-while player.Parent==Players and (Workspace:GetAttribute("TT_SubmarineRuntimeReady")~=true
-	or not player:GetAttribute("TT_V12OwnerKey")or (not qa and player:GetAttribute("VoyageMode")~="Game"))do task.wait(.1)end
-if player.Parent~=Players then return end
+while not stopped and player.Parent==Players and (Workspace:GetAttribute("TT_SubmarineRuntimeReady")~=true
+	or type(Workspace:GetAttribute("TT_V12WorldSessionId"))~="string"or not player:GetAttribute("TT_V12OwnerKey")or (not qa and player:GetAttribute("VoyageMode")~="Game"))do task.wait(.1)end
+if stopped or player.Parent~=Players then return end
 local sid=Workspace:GetAttribute("TT_V12WorldSessionId")
-if type(sid)~="string"then return end
--- Gameplay is landscape-only on mobile. This is the native preference,
--- not a claim that a physical device has already rotated. Keep safe layout
--- during the brief transition; do not modify the original title experience.
-local pg=player:WaitForChild("PlayerGui")
-local previousOrientation=nil
-if UIS.TouchEnabled then
-	previousOrientation=pg.ScreenOrientation
-	pg.ScreenOrientation=Enum.ScreenOrientation.LandscapeSensor
+local uid=player:GetAttribute("TT_V12OwnerKey")
+if type(sid)~="string"or #sid==0 then return end
+local function live()
+	return not stopped and player.Parent==Players and Workspace:GetAttribute("TT_SubmarineRuntimeReady")==true
+		and Workspace:GetAttribute("TT_V12WorldSessionId")==sid and player:GetAttribute("TT_V12OwnerKey")==uid
+		and (qa or player:GetAttribute("VoyageMode")=="Game")
 end
-local namespace=RS:WaitForChild("TempestTide"):WaitForChild("V12")
-local remotes=namespace:WaitForChild("Remotes")
+local pg
+local function replica(find,reason)
+	local attempts=0
+	while live()do
+		local value=find();if value then return value end
+		attempts+=1
+		-- Keep slow replication recoverable, with a bounded cheap attempt
+		-- and honest loader message rather than hanging on WaitForChild.
+		if attempts>=80 and pg and pg:GetAttribute("TT_SubmarineClientError")~=reason then pg:SetAttribute("TT_SubmarineClientError",reason)end
+		task.wait(.25)
+	end
+	return nil
+end
+pg=replica(function()return player:FindFirstChildOfClass("PlayerGui")end,"ClientReplicaPending")
+if not pg then return end
+pg:SetAttribute("TT_SubmarineClientReady",false)
+local namespace=replica(function()
+	local tt=RS:FindFirstChild("TempestTide");local v=tt and tt:FindFirstChild("V12")
+	return v and v:IsA("Folder") and v or nil
+end,"ClientReplicaPending")
+if not namespace then return end
 local R={}
-for _,name in ipairs({"SubInput","SubRelease","SubAction","SubState","SubResult","SubCaptureRequest","SubCaptureState","SubCaptureResult","AquariumAction","AquariumOwnerState","AquariumOwnerResult","AquariumPlotsRequest","AquariumPlotsState","AquariumUnloadResult","ResearchState","WorldEventState","MerchantOpen","MerchantState","PassState","PassPromptRequest","PassPromptResult"})do
-	R[name]=remotes:WaitForChild(name)
+local remoteNames={"SubInput","SubRelease","SubAction","SubState","SubResult","SubCaptureRequest","SubCaptureState","SubCaptureResult","AquariumAction","AquariumOwnerState","AquariumOwnerResult","AquariumPlotsRequest","AquariumPlotsState","AquariumUnloadResult","ResearchState","WorldEventState","MerchantOpen","MerchantState","PassState","PassPromptRequest","PassPromptResult"}
+local remotes=replica(function()
+	local folder=namespace:FindFirstChild("Remotes")
+	if not folder or not folder:IsA("Folder")then return nil end
+	for _,name in ipairs(remoteNames)do
+		local node=folder:FindFirstChild(name);if not node or not node:IsA("RemoteEvent")then return nil end
+		R[name]=node
+	end
+	return folder
+end,"ClientReplicaPending")
+if not remotes then return end
+local function mod(folder,name)
+	local node=replica(function()
+		local group=RS:FindFirstChild(folder);local item=group and group:FindFirstChild(name)
+		return item and item:IsA("ModuleScript")and item or nil
+	end,"ClientReplicaPending")
+	if node then return require(node)end
+	return nil
 end
 local Templates=namespace:FindFirstChild("Templates")
 local WorldConfig=mod("OverhaulWorldShared","WorldConfig")
@@ -56,6 +90,21 @@ local Catalog=mod("AquariumShared","AquariumCatalog")
 local MerchantCatalog=mod("AquariumShared","MerchantCatalog")
 local Monetization=mod("AquariumShared","MonetizationCatalog")
 local CreatureCatalog=mod("SubcaptureShared","CreatureCatalog")
+if not live()then return end
+if not qa then
+	Templates=replica(function()
+		local folder=namespace:FindFirstChild("Templates")
+		if not folder or not folder:IsA("Folder")then return nil end
+		local creatures=folder:FindFirstChild("Creatures")
+		if not creatures or not folder:FindFirstChild("Modules")or not folder:FindFirstChild("Submarines")then return nil end
+		return Capture.ValidateTemplates(creatures)and folder or nil
+	end,"ClientAssetsPending")
+	if not Templates then return end
+end
+pg:SetAttribute("TT_SubmarineClientError",nil)
+-- Acquire the local landscape preference and all resource owners only
+-- after the same strict creature import validation used by Capture.new.
+local function initialize()
 local flight,capture,ui
 local plots,profile={},nil
 local manualRoute,tutorialRoute,tutorialActive=nil,nil,false
@@ -64,12 +113,33 @@ local connections={}
 local function connect(signal,fn)connections[#connections+1]=signal:Connect(fn)end
 local settings={Sensitivity=1,RollFollow=false,ReducedMotion=false,ReducedShake=false,AimAssist=true,SfxVolume=.8,MusicVolume=.7,AmbienceVolume=.7}
 local audio,ambience,rig,surface
+local routePart,guideGui,cancelPassWork
+local visuals={}
+local previousOrientation=nil
+local cleaned=false
+cleanup=function()
+	if cleaned then return end;cleaned=true
+	if cancelPassWork then pcall(cancelPassWork)end
+	for _,c in ipairs(connections)do c:Disconnect()end
+	-- Release UI physical holds before retiring flight/capture owners.
+	if ui then pcall(ui.destroy,ui)end
+	if flight then pcall(flight.destroy,flight)end
+	if capture then pcall(capture.Destroy,capture)end
+	if rig then pcall(rig.Destroy,rig)end
+	for _,visual in ipairs(visuals)do pcall(visual.Stop,visual)end
+	if routePart then routePart:Destroy()end
+	if guideGui then guideGui:Destroy()end
+	pg:SetAttribute("TT_SubmarineClientReady",nil)
+	if previousOrientation~=nil and pg.ScreenOrientation==Enum.ScreenOrientation.LandscapeSensor then pg.ScreenOrientation=previousOrientation end
+end
+if UIS.TouchEnabled then previousOrientation=pg.ScreenOrientation;pg.ScreenOrientation=Enum.ScreenOrientation.LandscapeSensor end
+local function ownVisual(v)table.insert(visuals,v);return v end
 local lastSonarSession,lastSonarAt=nil,nil
 local mobile=UIS.TouchEnabled and not UIS.KeyboardEnabled
-audio=WorldAudio.new({mobile=mobile,volume=function()return settings.SfxVolume end,ambienceVolume=function()return settings.AmbienceVolume end})
+audio=ownVisual(WorldAudio.new({mobile=mobile,volume=function()return settings.SfxVolume end,ambienceVolume=function()return settings.AmbienceVolume end}))
 -- Independent base theme only after accepted owner preferences and actual
 -- title audio handoff. Never restarted by vehicle, weather, or UI phase.
-local music=WorldMusic.new({
+local music=ownVisual(WorldMusic.new({
  volume=function()return profile and settings.MusicVolume end,
  authorized=function()
   return profile~=nil and player.Parent==Players and Workspace:GetAttribute("TT_GameplayExperience")=="SubmarineV12"
@@ -77,25 +147,25 @@ local music=WorldMusic.new({
    and player:GetAttribute("TT_V12OwnerKey")~=nil and (qa or player:GetAttribute("VoyageMode")=="Game")
  end,
  menuInactive=function()return Workspace:GetAttribute("StormMenuActive")~=true and Workspace:GetAttribute("MenuAudioActive")~=true end,
-})
-local eventVisual=EventPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
-	onCue=function(kind,phase,pos,id)audio:OnEventCue(kind,phase,pos,id);if surface then surface:OnEventCue(kind,phase,pos,id)end end})
+}))
+local eventVisual=ownVisual(EventPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
+	onCue=function(kind,phase,pos,id)audio:OnEventCue(kind,phase,pos,id);if surface then surface:OnEventCue(kind,phase,pos,id)end end}))
 eventVisual:SetSession(sid)
-surface=WorldSurface.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,eventProvider=function()return eventVisual:CurrentDescriptor()end})
-ambience=WorldAmbience.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,audio=audio,
+surface=ownVisual(WorldSurface.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,eventProvider=function()return eventVisual:CurrentDescriptor()end}))
+ambience=ownVisual(WorldAmbience.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,audio=audio,
 	eventProvider=function()return eventVisual:Impact()end,
 	hullEventProvider=function()return eventVisual:CurrentDescriptor()end,
-	vehicleProvider=function()if not flight then return nil,nil end;local _,root=flight:getModel();return flight:getState(),root end})
-local visuals={audio,music,eventVisual,ambience,surface,
-	VisitorPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
-		onReaction=function(position)audio:PlayCue("Aquarium.VisitorReact",position,nil,.5)end}),
-	WorldVisualLOD.new({mobile=mobile}),
-	ExhibitPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
+	vehicleProvider=function()if not flight then return nil,nil end;local _,root=flight:getModel();return flight:getState(),root end}))
+
+ownVisual(VisitorPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
+		onReaction=function(position)audio:PlayCue("Aquarium.VisitorReact",position,nil,.5)end}))
+	ownVisual(WorldVisualLOD.new({mobile=mobile}))
+	ownVisual(ExhibitPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
 		onUpgrade=function(position,rid)ambience:Burst("RoomUnlock",position)end,
-		onTreat=function(position)ambience:Burst("Treat",position);audio:PlayCue("Aquarium.Treat",position,nil,.6)end}),
-	AmbientSchool.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,actorPositionProvider=function()local state=flight and flight:getState();return state and state.Position end}),
-}
-for _,visual in ipairs(visuals)do visual:Start()end
+		onTreat=function(position)ambience:Burst("Treat",position);audio:PlayCue("Aquarium.Treat",position,nil,.6)end}))
+	ownVisual(AmbientSchool.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,actorPositionProvider=function()local state=flight and flight:getState();return state and state.Position end}))
+visuals[4],visuals[5]=visuals[5],visuals[4]
+for _,visual in ipairs(visuals)do if not live()then cleanup();return end;visual:Start()end
 local function captureAction(action,extra)
 	if not capture then return false end
 	local view=capture:GetView()
@@ -105,6 +175,7 @@ local function captureAction(action,extra)
 		-- Always clear the original physical input identity, even if an
 		-- accepted phase update, modal or death has already changed lanes.
 		if ui then ui:challengeIntent(false,source);ui:tetherIntent("Pull",false,source);ui:controlIntent(false,source)end;return true
+	elseif not flight or not flight:hasActiveCarrier()then return false
 	elseif view.Phase=="CHALLENGE"then
 		-- No target/aim/gear/tether/sonar action may fall through into this
 		-- accepted phase. A fresh hold uses the current exact challenge ID.
@@ -149,7 +220,7 @@ local function aim(x,y,depth)
 	-- Nonzero actual manual reticle input takes visual focus away, just
 	-- like orbit/zoom/yaw. Idle sticks do not retire explicit selection.
 	if flight and type(x)=="number"and type(y)=="number"and type(depth)=="number"and math.abs(x)+math.abs(y)+math.abs(depth)>.003 then flight:_suppressSoftFocus()end
-	return capture and capture:AimDelta(x,y,depth)
+	return flight and flight:hasActiveCarrier()and capture and capture:AimDelta(x,y,depth)
 end
 -- Selecting a destination is local navigation guidance only. It never
 -- writes avatar or vehicle pose and never implies a server teleport.
@@ -440,6 +511,7 @@ local function applyPassState(dto)
  if not pendingPass and passPanelUsable()and eligibleOffer("DoubleMoney")then refreshPassQuote("DoubleMoney")end
  return true
 end
+cancelPassWork=function()clearPassPending();acceptedPass=nil;earlyPass=nil;passQuotes={};quoteBusy={}end
 local function applyPassPromptResult(dto)
  local token=pendingPass
  if not token or token.Permit or token.Authorizing or not passIdentity(dto)or not passIdentity(token)or dto.Serial~=token.Serial or dto.Key~=token.Key then return end
@@ -529,7 +601,7 @@ local actions={
 		return holder
 	end,
 }
-flight=Controller.new({Player=player,World=Workspace,Remotes=R,Settings=settings,
+flight=Controller.new({Player=player,World=Workspace,Remotes=R,Settings=settings,RuntimeCurrent=live,
 	CaptureAction=captureAction,AimDelta=aim,SoftFocusProvider=function(allowed)return capture and capture:GetVisibleFocus(allowed)end,ReleaseAction=function()if ui then ui:_releaseAll()end end,PrimaryAction=function()if ui then return ui:contextAction()end;return false end,
 	MapAction=function()if ui then return ui:toggleMap()end;return false end,
 	MapModalOpen=function()return ui~=nil and ui.Model.Panel=="Map"end,
@@ -549,7 +621,7 @@ flight=Controller.new({Player=player,World=Workspace,Remotes=R,Settings=settings
 	end})
 capture=Capture.new({RequestRemote=R.SubCaptureRequest,StateRemote=R.SubCaptureState,ResultRemote=R.SubCaptureResult,
 	Templates=Templates and Templates:FindFirstChild("Creatures"),AllowFallback=qa,VehicleState=function()return flight:getState()end,
-	GetVehicleRoot=function()local _,root=flight:getModel();return root end,
+	GetVehicleRoot=function()return flight:getReadyRoot()end,
 	GetCaptureMarkers=function(root,vehicleId,ownerUid)return rig and rig:GetCaptureMarkers(root,vehicleId,ownerUid)end,
 	OnAcceptedSonar=function(root,actor,scanAt)return rig and rig:AcceptSonar(root,actor,scanAt)end,
 	OnControlEffect=function(fx)audio:OnControlEffect(fx)end,
@@ -655,19 +727,36 @@ flight:start()
 R.AquariumPlotsRequest:FireServer()
 -- A single physical plot visitor/route indicator. Read-only local targets,
 -- no fabricated server position or public profile access.
-local routePart=Instance.new("Part");routePart.Name="TT_V12LocalRoute";routePart.Size=Vector3.one
+routePart=Instance.new("Part");routePart.Name="TT_V12LocalRoute";routePart.Size=Vector3.one
 routePart.Anchored=true;routePart.CanCollide=false;routePart.CanTouch=false;routePart.CanQuery=false
 routePart.Transparency=1;routePart.Parent=Workspace
 local bb=Instance.new("BillboardGui");bb.Name="RouteMarker";bb.Size=UDim2.fromOffset(156,68);bb.AlwaysOnTop=true;bb.Enabled=false;bb.Parent=routePart
 local arrow=Instance.new("TextLabel");arrow.Size=UDim2.fromScale(1,.60);arrow.BackgroundTransparency=1;arrow.Text="▼";arrow.TextColor3=Color3.fromRGB(255,220,86);arrow.TextStrokeTransparency=.2;arrow.TextScaled=true;arrow.Font=Enum.Font.GothamBlack;arrow.Parent=bb
 local label=Instance.new("TextLabel");label.Position=UDim2.fromScale(0,.60);label.Size=UDim2.fromScale(1,.40);label.BackgroundColor3=Color3.fromRGB(12,50,65);label.BackgroundTransparency=.12
 label.TextColor3=Color3.fromRGB(245,252,237);label.Font=Enum.Font.GothamBold;label.TextSize=15;label.TextScaled=true;label.Parent=bb
-local guideGui=Instance.new("ScreenGui");guideGui.Name="TT_V12RouteEdge";guideGui.IgnoreGuiInset=true;guideGui.ResetOnSpawn=false;guideGui.DisplayOrder=27;guideGui.Parent=player:WaitForChild("PlayerGui")
+guideGui=Instance.new("ScreenGui");guideGui.Name="TT_V12RouteEdge";guideGui.IgnoreGuiInset=true;guideGui.ResetOnSpawn=false;guideGui.DisplayOrder=27;guideGui.Parent=pg
 local edge=Instance.new("TextLabel");edge.AnchorPoint=Vector2.new(.5,.5);edge.Size=UDim2.fromOffset(48,48);edge.BackgroundTransparency=1;edge.Text="▶";edge.TextScaled=true;edge.TextColor3=Color3.fromRGB(255,220,86);edge.TextStrokeTransparency=.15;edge.Font=Enum.Font.GothamBlack;edge.Visible=false;edge.Parent=guideGui
 local edgeText=Instance.new("TextLabel");edgeText.AnchorPoint=Vector2.new(.5,.5);edgeText.Size=UDim2.fromOffset(148,24);edgeText.BackgroundColor3=Color3.fromRGB(12,50,65);edgeText.BackgroundTransparency=.1;edgeText.TextColor3=Color3.fromRGB(245,252,237);edgeText.Font=Enum.Font.GothamBold;edgeText.TextSize=15;edgeText.TextScaled=true;edgeText.Visible=false;edgeText.Parent=guideGui
 local timer=0;local viewed,lastContext=nil,nil
+local ready=false;local nextProfileRequest=Workspace:GetServerTimeNow()+1.5;local profileRetries=0
+local function updateReady()
+	if not live()then
+		-- A new world/admission cannot inherit an old local Ready owner.
+		if ready then pg:SetAttribute("TT_SubmarineClientReady",false);ready=false end;return
+	end
+	local state=flight:getState()
+	local ownerMatch=state and profile and state.WorldSessionId==sid and state.OwnerUserId==uid
+		and profile.OwnerUserId==uid and profile.PlotId==state.DockId
+	local value=ownerMatch==true and flight:getReadyRoot()~=nil
+	if value~=ready then ready=value;pg:SetAttribute("TT_SubmarineClientReady",ready)end
+	if not ownerMatch and profileRetries<20 and Workspace:GetServerTimeNow()>=nextProfileRequest then
+		profileRetries+=1;nextProfileRequest=Workspace:GetServerTimeNow()+1.5
+		R.AquariumPlotsRequest:FireServer()
+	end
+end
 connect(Run.Heartbeat,function(dt)
 	timer+=dt;if timer<.25 then return end;timer=0
+	if stopped then return end;updateReady()
 	local s=flight:getState();local char=player.Character
 	local root=char and char:FindFirstChild("HumanoidRootPart")
 	local ctx={}
@@ -690,6 +779,7 @@ connect(Run.Heartbeat,function(dt)
 	local routeView=if tutorialActive and route and route.Navigation then Navigation.Resolve(route.Navigation,s)elseif not tutorialActive then mapView else nil
 	if route and route.Navigation and (not routeView or routeView.Pending)then route=nil end
 	if ui and ui.Model.Panel then route=nil end
+	if s and (s.Phase=="Flight"or s.Phase=="Capture")and not flight:getReadyRoot()then route=nil end
 	if not s or (s.Phase~="Flight"and s.Phase~="Capture"and s.Phase~="Docked")or s.CrashRecoveryPending==true or Workspace:GetAttribute("TT_V12WorldSessionId")~=sid or Workspace:GetAttribute("TT_SubmarineRuntimeReady")~=true then route=nil end
 	local camera=Workspace.CurrentCamera
 	if route and route.Kind=="Creature"then
@@ -721,16 +811,10 @@ connect(Run.Heartbeat,function(dt)
 		end
 	else bb.Enabled=false;edge.Visible=false;edgeText.Visible=false end
 end)
-pg:SetAttribute("TT_SubmarineClientReady",true)
-script.Destroying:Connect(function()
-	clearPassPending();acceptedPass=nil;earlyPass=nil;passQuotes={};quoteBusy={}
-	for _,c in ipairs(connections)do c:Disconnect()end
-	for _,visual in ipairs(visuals)do visual:Stop()end
-	rig:Destroy();flight:destroy();capture:Destroy();ui:destroy();routePart:Destroy();guideGui:Destroy()
-	pg:SetAttribute("TT_SubmarineClientReady",nil)
-	-- Only restore the preference this gameplay client acquired. Another
-	-- owner may already have intentionally selected a different mode.
-	if previousOrientation~=nil and pg.ScreenOrientation==Enum.ScreenOrientation.LandscapeSensor then
-		pg.ScreenOrientation=previousOrientation
-	end
-end)
+updateReady()
+end
+local ok,why=xpcall(initialize,debug.traceback)
+if not ok then
+	if cleanup then cleanup()end
+	if not stopped then pg:SetAttribute("TT_SubmarineClientError","ClientInitializationFailed");warn("V1.2 local startup failed: "..tostring(why))end
+end

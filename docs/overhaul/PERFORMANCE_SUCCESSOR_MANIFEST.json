@@ -1,0 +1,353 @@
+{
+  "BaseAuditCommit": "ab96d0dbf96425d2839b9e0bb95d57263605755c",
+  "HistoricalAuditManifestSHA256": "5c5de3dc6ed1db68aeee1a97fb45e5620dcb90f6834a4bbd5187b602b8bcd7f6",
+  "Scope": "User reel-inspired measured client/local cosmetic performance and streaming compatibility only. All 442 prior media assets and authority unchanged; 103 visible HUD views preserved; native Studio FPS remains unverified.",
+  "BaseAssetTree": {
+    "Files": 442,
+    "Bytes": 288250723,
+    "SHA256": "596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070"
+  },
+  "BaseSourceTree": {
+    "Files": 106,
+    "Bytes": 2690434,
+    "SHA256": "b9ad6ced5138a7429b884a9143ccac2c9edae6f128a51b91e79b11676a449441"
+  },
+  "Files": [
+    {
+      "Path": "docs/overhaul/PERFORMANCE_BASELINE.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 9656,
+      "SHA256": "6c59d361817a5328347c461ec0b6a75b4e3c7cb74a57ae6b101a08e631b991c3",
+      "Reason": "Matched source operation baseline/results and explicit native validation limits."
+    },
+    {
+      "Path": "docs/overhaul/PERFORMANCE_CREATURE_VISIBILITY.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 7132,
+      "SHA256": "b112594bb136d57467a3549a44450d4fa327f0fd34b5fa15061417297146450b",
+      "Reason": "Matched source operation baseline/results and explicit native validation limits."
+    },
+    {
+      "Path": "docs/overhaul/PERFORMANCE_RUNTIME_QA.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6259,
+      "SHA256": "6f449189b1aa94fa52fdc32643f0186b629d34c2e12e99641a4099f25777830e",
+      "Reason": "Matched source operation baseline/results and explicit native validation limits."
+    },
+    {
+      "Path": "docs/overhaul/PERFORMANCE_WATER_OPTICS.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 7002,
+      "SHA256": "0402b380c1f1c3bc6120167f2b3ec667211d2742ee4c63a1e720fa8a45e7da14",
+      "Reason": "Matched source operation baseline/results and explicit native validation limits."
+    },
+    {
+      "Path": "docs/overhaul/PERFORMANCE_WORLD_ART_VISITORS.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6863,
+      "SHA256": "b00a434b49a7eee78cb845a0e4c30eae7994198d8383543df83e9f62bc75a5e2",
+      "Reason": "Matched source operation baseline/results and explicit native validation limits."
+    },
+    {
+      "Path": "src/menu/MenuBootLoader.luau",
+      "BaseBytes": 91884,
+      "BaseSHA256": "fe19c3532265f4fb23fe1511298c05cafbc35af125e84da885ecb64f11ba5a7a",
+      "Bytes": 92378,
+      "SHA256": "5b3ee47b43480ab8c5a2147be6c0a9ed2b6c8d47967aa8522e7d1e193c281b3e",
+      "Reason": "Strict streaming-compatible client startup, owner focus, exact local carrier rebind and neutral input; no workspace config change."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 135862,
+      "BaseSHA256": "ca75bf975bed44a62e73598fbce84b7904ebe567e6e835ae3ba51e31a25ffd16",
+      "Bytes": 137767,
+      "SHA256": "d08dc13c92a0dbd99147778eafe62414c472e0d0a2c1c2d610a46888f9d8595f",
+      "Reason": "Measured stable GUI update optimization and exact 103-view visual parity; no HUD redesign."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMapView.luau",
+      "BaseBytes": 47291,
+      "BaseSHA256": "897821d4f767a14fe2fb445b68c9509dcfd9bb606787c2ffb397dcc7c804789a",
+      "Bytes": 47781,
+      "SHA256": "ebf16607438334b4c927799ce58201ddb96e699e2b1457e18fd2a3e249bec407",
+      "Reason": "Measured stable GUI update optimization and exact 103-view visual parity; no HUD redesign."
+    },
+    {
+      "Path": "src/overhaul_world/AmbientSchoolPresentation.luau",
+      "BaseBytes": 7111,
+      "BaseSHA256": "92c8c13854cbd76c543dd8105d5cc20466c4bd91dfd8f593069fe71e4799bed1",
+      "Bytes": 9080,
+      "SHA256": "c2178af77f0491ee558887b7efa4908fe3b31c7bf1902dc669a4c01cdbdb98a9",
+      "Reason": "Measured client/local world presentation, optional cosmetic frustum/dirty budgets, structural and authority preservation."
+    },
+    {
+      "Path": "src/overhaul_world/AquariumExhibitPresentation.luau",
+      "BaseBytes": 9879,
+      "BaseSHA256": "01c3807ccdb1a7c956e888332269ea6d64fe4c8dd041cc5fbb58d002f6ad68aa",
+      "Bytes": 11411,
+      "SHA256": "ee93b2fff9f07b5139ed91307d7adfd7243d89b35e86030791eb8e0c01439c57",
+      "Reason": "Measured client/local world presentation, optional cosmetic frustum/dirty budgets, structural and authority preservation."
+    },
+    {
+      "Path": "src/overhaul_world/VisitorPresentation.luau",
+      "BaseBytes": 18142,
+      "BaseSHA256": "5bc954587eb77f2b69fd4d70ba63e504a225577be3586eeb78935df850ac803d",
+      "Bytes": 20921,
+      "SHA256": "53d76544798d723ed45af9f609d86ce5db846b57aea3f4485d9962b516a4ec04",
+      "Reason": "Measured client/local world presentation, optional cosmetic frustum/dirty budgets, structural and authority preservation."
+    },
+    {
+      "Path": "src/overhaul_world/VisualFrustum.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4119,
+      "SHA256": "e80fece217223613c3e784e7429c2dcc86998e505651996025e2d2ffb445879d",
+      "Reason": "Measured client/local world presentation, optional cosmetic frustum/dirty budgets, structural and authority preservation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldAmbience.luau",
+      "BaseBytes": 58722,
+      "BaseSHA256": "fab7aeb134e11a330ce587c460b1c3788424e59163b8e260e47f50d8a1dd657f",
+      "Bytes": 67651,
+      "SHA256": "c530deb14f52eec1586a7cec51eeee7baed65349c35645b1715569126797326e",
+      "Reason": "Measured client/local world presentation, optional cosmetic frustum/dirty budgets, structural and authority preservation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldBuilder.luau",
+      "BaseBytes": 47909,
+      "BaseSHA256": "b078c8f5844622b46e7dfd859a75e9815018d82f3aceb7fc81f142490357b046",
+      "Bytes": 48603,
+      "SHA256": "3a05964ff644c1468ab59032392e6344c8e15e380ba5b982c0ced64f52957ff9",
+      "Reason": "Measured client/local world presentation, optional cosmetic frustum/dirty budgets, structural and authority preservation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldEventPresentation.luau",
+      "BaseBytes": 9488,
+      "BaseSHA256": "740a7ca7738e66cd4cb1eaa3d575e4f29db868c58040498e0df179b7ddfeba8f",
+      "Bytes": 10394,
+      "SHA256": "52bb86a0a05779158176ae9e7603f6e27f6ba53329edb471a12546cccd296c93",
+      "Reason": "Measured client/local world presentation, optional cosmetic frustum/dirty budgets, structural and authority preservation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldSurfacePresentation.luau",
+      "BaseBytes": 18529,
+      "BaseSHA256": "36bb72052b0f7bf66cc8215ca87cb0cba060e4bb88e6e1c1b76962c9b25ab979",
+      "Bytes": 21095,
+      "SHA256": "063f1021b13c88bd2c29d8a598db7662ad70dcfef524297209c9d1c5348f4199",
+      "Reason": "Measured client/local world presentation, optional cosmetic frustum/dirty budgets, structural and authority preservation."
+    },
+    {
+      "Path": "src/overhaul_world/WorldVisualLOD.luau",
+      "BaseBytes": 8234,
+      "BaseSHA256": "681f6e0d6319a11c0ec560cb93fd040734580b9a61da2e3314c5b40dab5bd480",
+      "Bytes": 12517,
+      "SHA256": "30ebf0e463ebc22891101e09c25be59bc7c6ee4532d7d791084da7a80f0bbc59",
+      "Reason": "Measured client/local world presentation, optional cosmetic frustum/dirty budgets, structural and authority preservation."
+    },
+    {
+      "Path": "src/subcapture/CreatureMotion.luau",
+      "BaseBytes": 4791,
+      "BaseSHA256": "d218133e626c19cae1068a1d77136a708a732dbd545c595d61ef09a21f425c9b",
+      "Bytes": 6887,
+      "SHA256": "09b2a5383d64064b639b0e9ebd5a498763c763fb78bbb131c9d5ff0629fb8a81",
+      "Reason": "Measured cosmetic creature animation and render order; authoritative capture/LOS/proof/receipt unchanged."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureClient.luau",
+      "BaseBytes": 51006,
+      "BaseSHA256": "36cd17c1fc17e9e240fdde45fec0f35a665817222385df33fb02eca2f4ce2d16",
+      "Bytes": 53658,
+      "SHA256": "02e98022c5bf239f81ee7d4b872cef7d7e244b876bf5f137dcaf1af0a996160b",
+      "Reason": "Measured cosmetic creature animation and render order; authoritative capture/LOS/proof/receipt unchanged."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 50569,
+      "BaseSHA256": "ea982b09761683f93ff7509d70fc42c54891ca30b1250aa36ad03ba40561ca10",
+      "Bytes": 54651,
+      "SHA256": "da207a61bdbd64751a464ed0ef877ec3abe8225bd8e4d9e383af3e64072da47a",
+      "Reason": "Strict streaming-compatible client startup, owner focus, exact local carrier rebind and neutral input; no workspace config change."
+    },
+    {
+      "Path": "src/submarine/SubmarineClientController.luau",
+      "BaseBytes": 24549,
+      "BaseSHA256": "52b571b79d1bce8816ae952b1c0e484d8762cbb37016f60785cfa591eff14ddf",
+      "Bytes": 27493,
+      "SHA256": "d9232c8c6a9feeae8202bfe55e4bb1c3600a0767e5c3991a53b13156c92b9435",
+      "Reason": "Strict streaming-compatible client startup, owner focus, exact local carrier rebind and neutral input; no workspace config change."
+    },
+    {
+      "Path": "src/submarine/SubmarineWorldAdapter.luau",
+      "BaseBytes": 19538,
+      "BaseSHA256": "caf29c5420553c82d8014734401a9f38b4f439d106f00c101246690740f38d1e",
+      "Bytes": 21394,
+      "SHA256": "503c3aafdd88876b988e8f0e07ba6b4fd89bbddf2a5e0cc6f63c6fd3c2a55273",
+      "Reason": "Strict streaming-compatible client startup, owner focus, exact local carrier rebind and neutral input; no workspace config change."
+    },
+    {
+      "Path": "tests/test_submarine_v12_roles_bindings.luau",
+      "BaseBytes": 11400,
+      "BaseSHA256": "90797959b02c13e08b92b93574847ff954240135433e2e3f3db04b5e4a535fbc",
+      "Bytes": 11957,
+      "SHA256": "0332bef90f278a006054dd93191bee81fc1a4966ccef4495dd9a415979c54471",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_audio_regions.luau",
+      "BaseBytes": 6361,
+      "BaseSHA256": "941041698c53969c25e520e2be9167f3bd442e77b5857088806a70f3f086c1ce",
+      "Bytes": 6391,
+      "SHA256": "7693156df1529e4ded59cac4793fa07c809335af84a9f9946c6757e4d8a25916",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 16427,
+      "BaseSHA256": "94a3eebb4f0fe7d1fdeb08a415d31442e891d46347235152ec9f0c04907f7f8e",
+      "Bytes": 17967,
+      "SHA256": "f08dccbabe259c976dfbdc1361790051ac055d3c686c43076ae05cb637994b94",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_audit_ui_return_board.luau",
+      "BaseBytes": 14609,
+      "BaseSHA256": "9fb4933b53be87b3d3b84cfe96f3551e2bf5bf656783720087426a8669e8de6d",
+      "Bytes": 17500,
+      "SHA256": "e7ee6b63d25fd1a553b193a0f95e8d668b9c0a5a3c737803efc72a1ae2f02830",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_capture_client_boundaries.luau",
+      "BaseBytes": 10611,
+      "BaseSHA256": "51c57ecc62a3218d1b624d521ca2dc30b446a73e75e64e4a6a93f0cc7603c0c6",
+      "Bytes": 10672,
+      "SHA256": "39df10c858a0c4ea48e938b2fca11a18273c5317d812d85b9f435045a07cd638",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": 94347,
+      "BaseSHA256": "1824d9f3dbfc84f0a38e636e3643bdf825bea230401cc060039f7d6b75f88d83",
+      "Bytes": 101509,
+      "SHA256": "fe51fb37febde1f54e684be423508ed40f5f7efa18012589ea39fa2bdf71b88a",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_creature_visual_performance.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 21697,
+      "SHA256": "f5874fe3dd5010b8fbf9ee32b99ef122e8acb11d0e7769be519977525ae78725",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_ecology_client_presentation.luau",
+      "BaseBytes": 15356,
+      "BaseSHA256": "a4b795d7cd9cde7d4afa6bddd47daca48612077907c7c419ebf56f4db8d14181",
+      "Bytes": 15417,
+      "SHA256": "a3d2a6e44c82ab757b8f7f1c0b4df539e5df5655098d682a3eaf9f5e3c8ea8b4",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_environment_optics_refit.luau",
+      "BaseBytes": 7630,
+      "BaseSHA256": "7e904f9cf53f547acf3b0617cff23774f94868f9b431b8af3d27d575a0ab29ee",
+      "Bytes": 12006,
+      "SHA256": "a0352bf64c0d95baea9d25c0f7724a966dc6cbd0dd4182837737a4d8c5c26aa1",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_map_navigation_input.luau",
+      "BaseBytes": 12515,
+      "BaseSHA256": "1f0a595f872759975ae9697d0a20d9fa17a6950dcd858daaca44925ac44f795d",
+      "Bytes": 13042,
+      "SHA256": "18455d2c6ead8f68dccb03ba521297d3bb50f4f9dd572960135a11fc46e582c3",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_performance_capture_sweep.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 16456,
+      "SHA256": "39dab6b73c074b20ded73f30c09bc6caf5dcb3439351d5bd4dcc64bc30a86909",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_performance_world_sweep.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 11478,
+      "SHA256": "77588b09890ba0b524e22ac320cb8ff1cca2f12d2a8b6eb0ce749dbf850dc6b4",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 40699,
+      "BaseSHA256": "7d7d55a38178cc0a1f07140798e551c5e478dce9481ebad2bd5fe8084b80191d",
+      "Bytes": 46326,
+      "SHA256": "3e11347ddad8a7f1ff0c515e20e4a13b7aead5caac867fbbe19adf96334f99d7",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_visual_frustum.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4771,
+      "SHA256": "42ee660915999c6df29db99cc0c7c1f89d7211eb0f7833df723a420b7f201fb2",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_visual_frustum_adversarial.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8097,
+      "SHA256": "769a4bc77840f15604ed8f88661108644ad36b32d3030c16f2f57bdfe604cc24",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_winning_transfer_focus.luau",
+      "BaseBytes": 14566,
+      "BaseSHA256": "77ffde6ef35b9536acfe4f8f35bc8ea0c0d4552e741c3144b999f59a2a7ce639",
+      "Bytes": 14627,
+      "SHA256": "2a3771ab783cfcb50834c41a6e809409b960b8ccc4555c7ccf2f34c4c1272848",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_world_music_lifecycle.luau",
+      "BaseBytes": 8498,
+      "BaseSHA256": "042d5b7f8a408cc99931d488beb323b51bf8cef55e05a36025c82c6c09469536",
+      "Bytes": 10741,
+      "SHA256": "15c85ae7f5b81b9316022603b067adc7882e555ffdcb8fc7a4556caf36e6787e",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tests/test_v12_world_performance.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 11598,
+      "SHA256": "3df7066b58e8278e71e8f2705c44681345be85d41f8db4acacd0a92bd9dca255",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "BaseBytes": 133228,
+      "BaseSHA256": "0dbe9dd71709acbd226e1b80995d37e603172901c065bf03530e36dd4da102d4",
+      "Bytes": 141059,
+      "SHA256": "6757226be90a950f44e6feba85a03650ef63165955bbc9963eaf08f7b32e6694",
+      "Reason": "Actual-source matched performance and interaction regression, precise historic media/source protection."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 19315,
+      "BaseSHA256": "1a329c89bb0c38c5f41b44b79c26ea1c203cb9b2cc277e5ccaad33e1d56c8ee9",
+      "Bytes": 19496,
+      "SHA256": "d06efc6abe9fda7d0b8c9e4498876577d946c130e2d7fa451d021790da46425c",
+      "Reason": "Exact mapping for conservative cosmetic helper."
+    }
+  ]
+}

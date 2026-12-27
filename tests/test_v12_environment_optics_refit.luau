@@ -5,13 +5,13 @@ local fs=require("@lune/fs");local luau=require("@lune/luau");local r=require("@
 local n=0;local function chk(x,msg)n+=1;assert(x,msg or tostring(n))end
 local function eq(a,b,m)chk(a==b,(m or "")..tostring(a).." ~= "..tostring(b))end
 local function v(x,y,z)return r.Vector3.new(x,y,z)end
-local workspace=r.Instance.new("Workspace");local rs=r.Instance.new("Folder");local light=r.Instance.new("Lighting")
+local workspace=r.Instance.new("Workspace");local rs=r.Instance.new("Folder");local light=r.Instance.new("Lighting");local vr={VREnabled=false}
 light.FogColor=r.Color3.new(.5,.6,.7);light.FogStart=12;light.FogEnd=230
 local names,cache={},{}
 for _,f in ipairs(fs.readDir("src/overhaul_world"))do if f:match("%.luau$")then local k=f:gsub("%.luau$","");names[k]=k end end
 local function load(k)
  if cache[k]then return cache[k]end
- local env={script={Parent=names},require=load,workspace=workspace,game={GetService=function(_,s)return ({ReplicatedStorage=rs,Lighting=light})[s]end},Instance=r.Instance,Enum=r.Enum,Vector3=r.Vector3,Vector2=r.Vector2,CFrame=r.CFrame,Color3=r.Color3,NumberRange=r.NumberRange,NumberSequence=r.NumberSequence,NumberSequenceKeypoint=r.NumberSequenceKeypoint,ColorSequence=r.ColorSequence,UDim2=r.UDim2,UDim=r.UDim}
+ local env={script={Parent=names},require=load,workspace=workspace,game={GetService=function(_,s)return ({ReplicatedStorage=rs,Lighting=light,VRService=vr})[s]end},Instance=r.Instance,Enum=r.Enum,Vector3=r.Vector3,Vector2=r.Vector2,CFrame=r.CFrame,Color3=r.Color3,NumberRange=r.NumberRange,NumberSequence=r.NumberSequence,NumberSequenceKeypoint=r.NumberSequenceKeypoint,ColorSequence=r.ColorSequence,UDim2=r.UDim2,UDim=r.UDim}
  local m=luau.load(fs.readFile("src/overhaul_world/"..k..".luau"),{environment=env})();cache[k]=m;return m
 end
 local O,C,A,S=load("WorldOpticsRules"),load("WorldConfig"),load("WorldAmbience"),load("WorldSurfacePresentation")
@@ -66,11 +66,22 @@ local amb=A.new({mobile=false,worldProvider=function()return world end,vfxTempla
 amb:_init();amb:_syncOpticsTextures();amb:_rays(cp,zone,region,nil,now)
 local count=0
 for _,ray in ipairs(amb.rays)do if ray.Beam.Enabled then count+=1;chk(ray.B.Position.Y>zone.FloorY*.8,"shaft blocked by actual occluding hit");eq(ray.Beam.TextureMode,r.Enum.TextureMode.Stretch);eq(ray.Beam.TextureSpeed,0)end end
-chk(count>0 and count<=8,"bounded sampled light shafts");local casts1=casts
-amb:_rays(cp,zone,region,nil,now+.05);eq(casts,casts1,"no per-frame occlusion raycast")
+chk(count>0 and count<=8,"bounded sampled light shafts")
+chk(casts<=18,"initial full optical step caps sun plus whole caustic tiles")
+-- Pending floor work is spread over optical ticks; no repeated casts after
+-- all nine actual center/corner projections have been verified.
+for i=1,4 do local prior=casts;amb:_rays(cp,zone,region,nil,now+i*.05);chk(casts-prior<=10,"pending tiles use bounded complete five-ray validations")end
+local casts1=casts;amb:_rays(cp,zone,region,nil,now+.25);eq(casts,casts1,"settled optical cache avoids per-frame occlusion raycasts")
 local projected=0
 for _,patch in ipairs(amb.caustics)do if patch.Valid then projected+=1;eq(patch.Texture2.Texture,"fixture://FX_CausticFine","distinct fine counterflow");chk(patch.Texture.Transparency<1,"caustic actual projection visible")end end
-chk(projected>0 and projected<=9,"bounded actual floor patches")
+eq(projected,9,"all nine actual floor patches converge after bounded work")
+-- A removed native source is invalid immediately; no visible card may
+-- linger at the old floor. Reappearance can be validated anew.
+floor.Parent=nil;local prior=casts;amb:_rays(cp,zone,region,nil,now+.30)
+chk(casts-prior<=18,"invalidated source still obeys cast budget")
+for _,patch in ipairs(amb.caustics)do chk(not patch.Valid,"withdrawn source never leaves floating caustic")end
+floor.Parent=habitats
+for i=1,7 do local before=casts;amb:_rays(cp,zone,region,nil,now+.30+i*.10);chk(casts-before<=18,"rebind optical burst remains bounded")end
 amb:_waterMotes(cp,region,nil,now)
 chk(amb.moteEmitter and amb.bubbleEmitter,"verified native emitter object created")
 chk(amb.moteEmitter.Rate*amb.moteEmitter.Lifetime.Max+amb.bubbleEmitter.Rate*amb.bubbleEmitter.Lifetime.Max<=24,"bounded live soft particles")
@@ -82,4 +93,57 @@ amb:_stormRain(v(314,-8,116),0,nil,now);eq(amb.rainEmitter.Enabled,false)
 amb:_hideOptics();eq(amb.moteEmitter.Enabled,false);eq(amb.bubbleEmitter.Enabled,false)
 for _,ray in ipairs(amb.rays)do eq(ray.Beam.Enabled,false)end
 amb:Stop();eq(amb.root,nil)
+
+-- Actual presenter consumer: a private crest keeps its geometry and alpha
+-- while both old and new full conservative bounds lie outside one padded
+-- plane. Turning the camera instantly resumes the correct raw-time pose.
+local F=load("VisualFrustum")
+local function cameraAt(point,direction)
+ local vertical=64;local size=r.Vector2.new(1600,900)
+ local diagonal=math.deg(2*math.atan(math.tan(math.rad(vertical)*.5)*math.sqrt(1+(size.X/size.Y)^2)))
+ return {CFrame=r.CFrame.lookAt(point,point+direction),FieldOfView=vertical,DiagonalFieldOfView=diagonal,ViewportSize=size,FieldOfViewMode={Name="Vertical"},ProjectionType={Name="Perspective"},ViewStretch=1}
+end
+local eye=v(245,5,95);local forward=cameraAt(eye,v(1,0,0));local backward=cameraAt(eye,v(-1,0,0))
+local crestSurface=S.new({mobile=false});local calls={}
+crestSurface._art=function(self,key,scale)
+ local p=r.Instance.new("Part");p.LocalTransparencyModifier=1
+ local id=#calls+1;calls[id]=0
+ return {Rest=r.CFrame.new(),Scale=scale,Extent=2,TestPart=p,Model={GetDescendants=function()return {p}end,ScaleTo=function()end,Destroy=function()p:Destroy()end,PivotTo=function()calls[id]+=1 end}}
+end
+local crestRegion=C.RegionAt(v(eye.X,0,eye.Z))
+crestSurface:_crests(eye,crestRegion,200,nil,0,false,F.Capture(forward,false))
+local paused={}
+local prev=table.clone(calls)
+crestSurface:_crests(eye,crestRegion,200.05,nil,0,false,F.Capture(forward,false))
+for i,e in pairs(crestSurface.crests)do
+ if e.Alpha and e.Alpha<1 and calls[i]==prev[i]then
+  paused[i]=true;chk(math.abs(e.TestPart.LocalTransparencyModifier-.58)<1e-5,"behind cosmetic remains visible in geometry, unchanged alpha")
+ end
+end
+chk(next(paused)~=nil,"actual crest pose work spared behind padded camera")
+prev=table.clone(calls)
+crestSurface:_crests(eye,crestRegion,200.10,nil,0,false,F.Capture(backward,false))
+local resumed=false
+for i in pairs(paused)do if calls[i]>prev[i]then resumed=true end end
+chk(resumed,"fast camera turn wakes real crest pose")
+prev=table.clone(calls)
+crestSurface:_crests(eye,crestRegion,200.15,nil,0,false,nil)
+for i,e in pairs(crestSurface.crests)do if e.Alpha<1 then chk(calls[i]>prev[i],"missing or unsupported camera always updates active crest")end end
+for _,e in pairs(crestSurface.crests)do e.Model:Destroy()end
+
+-- Shared plant/harbor models must never be hidden or destroyed: frustum only
+-- sleeps optional pivots. Actual resting transform is retained and wake uses
+-- real server-clock phase, with VR or missing metadata fail-open.
+local plantMoves,buoyMoves=0,0
+local plant={Parent=true};local buoy={Parent=true}
+local far=r.CFrame.new(170,-20,95)
+local buoyFar=r.CFrame.new(170,0,95)
+local sleepy=A.new({modelPivot={Set=function(m,_)if m==plant then plantMoves+=1 else buoyMoves+=1 end end}})
+sleepy.plants[plant]={Origin=far,Rest=far,Relative=r.CFrame.new(),Phase=.6,Extent=2,LastPosition=far.Position}
+sleepy.buoys[buoy]={Rest=buoyFar,Extent=2,LastPosition=buoyFar.Position}
+sleepy:_ambientMotion(300,forward);eq(plantMoves,0);eq(buoyMoves,0)
+chk(plant.Parent and buoy.Parent,"actual plant and navigation silhouette not hidden")
+sleepy:_ambientMotion(300.05,backward);eq(plantMoves,1);eq(buoyMoves,1)
+vr.VREnabled=true;sleepy:_ambientMotion(300.1,forward);eq(plantMoves,2);eq(buoyMoves,2);vr.VREnabled=false
+sleepy:Stop();eq(plantMoves,3,"plant restored on teardown");eq(buoyMoves,3,"buoy restored on teardown")
 print("V12 original environment optics refit native fixture: "..n.." checks passed")

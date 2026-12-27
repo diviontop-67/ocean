@@ -40,8 +40,8 @@ function Client.new(opts)
 	self.Run=opts.RunService or game:GetService("RunService")
 	self.StateChanged=opts.StateChanged;self.ResultChanged=opts.ResultChanged
 	self.PrimaryAction=opts.PrimaryAction;self.CaptureAction=opts.CaptureAction;self.ReleaseAction=opts.ReleaseAction;self.AimDelta=opts.AimDelta;self.Settings=opts.Settings or {}
-	self.MapAction=opts.MapAction;self.MapModalOpen=opts.MapModalOpen;self.MapHeld={}
-	self.PrimaryHeld={}
+	self.MapAction=opts.MapAction;self.MapModalOpen=opts.MapModalOpen;self.MapHeld={};self.RuntimeCurrent=opts.RuntimeCurrent
+	self.PrimaryHeld={};self.StreamedKeys={};self.StreamBlocked=false;self.ActiveRoot=nil;self.PadNeedsNeutral=false
 	self.Camera=Camera.new({World=self.World,Player=self.Player,Settings=self.Settings,
 		SoftFocusProvider=opts.SoftFocusProvider,SoftFocusEnabledProvider=function()return self:_active()==true end})
 	self.Connection={};self.Sources={};self.State=nil;self.Sequence=0;self.RequestId=0
@@ -53,22 +53,73 @@ function Client.new(opts)
 	return self
 end
 function Client:getState()return self.State end
+local function matchesCarrier(model,folder,s)
+	return model~=nil and model.Parent==folder and model:IsA("Model")
+		and model:GetAttribute("TT_V12VehicleId")==s.VehicleId
+		and model:GetAttribute("TT_V12OwnerUserId")==s.OwnerUserId
+		and model:GetAttribute("TT_V12Generation")==s.Generation
+		and model:GetAttribute("TT_V12FrameId")==s.FrameId
+end
 function Client:getModel()
-	if not self.State then return nil end
-	if self.Model and self.Model.Parent and self.Model:GetAttribute("TT_V12VehicleId")==self.State.VehicleId and self.Root and self.Root.Parent then return self.Model,self.Root end
-	self.Model=nil;self.Root=nil
+	local s=self.State
+	if not s or (self.RuntimeCurrent and not self.RuntimeCurrent()) then return nil end
 	local folder=self.World:FindFirstChild("V12Submarines")
-	if folder then for _,model in ipairs(folder:GetChildren())do
-		if model:IsA("Model")and model:GetAttribute("TT_V12VehicleId")==self.State.VehicleId then
-			local root=model:FindFirstChild("SubRoot")
-			if root and root:IsA("BasePart")then self.Model=model;self.Root=root;return model,root end
+	if not folder or folder.Parent~=self.World then self.Model=nil;self.Root=nil;return nil end
+	if matchesCarrier(self.Model,folder,s)and self.Root and self.Root.Parent==self.Model
+		and self.Model:FindFirstChild("SubRoot")==self.Root and self.Root:IsA("BasePart")then return self.Model,self.Root end
+	self.Model=nil;self.Root=nil
+	local match=nil
+	for _,model in ipairs(folder:GetChildren())do
+		if matchesCarrier(model,folder,s)then
+			if match then return nil end -- ambiguous arrival, never choose an arbitrary carrier
+			match=model
 		end
-	end end
+	end
+	local root=match and match:FindFirstChild("SubRoot")
+	if root and root.Parent==match and root:IsA("BasePart")then self.Model=match;self.Root=root;return match,root end
 	return nil
 end
-function Client:_active()
+function Client:getReadyRoot()
+	if self.Player.GameplayPaused==true or self.StreamBlocked then return nil end
+	local _,root=self:getModel()
+	if self.ActiveRoot and self.State and ACTIVE[self.State.Phase]and root~=self.ActiveRoot then return nil end
+	return root
+end
+function Client:hasActiveCarrier()
 	local s=self.State
-	return self.Started and self.Enabled and self.Focused and s and ACTIVE[s.Phase]==true
+	return self.Started and s~=nil and ACTIVE[s.Phase]==true and self:getReadyRoot()~=nil
+end
+function Client:_latchStreamKeys()
+	for _,name in pairs(self.Bindings)do
+		local ok,down=pcall(function()return self.Input:IsKeyDown(Enum.KeyCode[name])end)
+		if ok then self.StreamedKeys[name]=if down then true else nil end
+	end
+	self:_latchPrimaryKeys()
+end
+function Client:_refreshCarrier()
+	local s=self.State
+	if not s or not ACTIVE[s.Phase]then
+		self.ActiveRoot=nil;self.StreamBlocked=false;self.PadNeedsNeutral=false;return false
+	end
+	local _,root=self:getModel()
+	if self.Player.GameplayPaused==true or not root or (self.ActiveRoot and self.ActiveRoot~=root)then
+		if not self.StreamBlocked then
+			self.StreamBlocked=true;self.PadNeedsNeutral=true;self.Accumulator=0
+			if self.ReleaseLatch and self.ReleaseAction then pcall(self.ReleaseAction)end
+			self:_clear(true);self:_suppressSoftFocus();self:_latchStreamKeys()
+		end
+		self.ActiveRoot=nil
+		return false
+	end
+	if self.StreamBlocked then
+		self:_latchStreamKeys() -- a key pressed during the gap is not a fresh gesture
+		self.StreamBlocked=false
+	end
+	self.ActiveRoot=root
+	return true
+end
+function Client:_active()
+	return self:hasActiveCarrier() and self.Enabled and self.Focused
 		and self.Context~="InteractionModal"and self.World:GetAttribute("StormMenuActive")~=true
 		and self.Input:GetFocusedTextBox()==nil
 end
@@ -141,7 +192,8 @@ function Client:zoomBy(delta)if finite(delta)then self.Camera:zoomBy(delta)end e
 function Client:invoke(action,value)
 	local s=self.State
 	if not s or type(action)~="string"then return false end
-	if action=="Board"and s.CanBoard~=true then return false end
+	if action=="Board"and(s.CanBoard~=true or not self:getReadyRoot())then return false end
+	if (action=="UseAbility"or action=="ReLevel"or action=="SearchLight")and not self:hasActiveCarrier()then return false end
 	if action=="Dock"and s.CanDock~=true then return false end
 	if action=="UseAbility"and self:_challengeActive()then return false end
 	self.RequestId=(self.RequestId+1)%MOD
@@ -163,9 +215,10 @@ function Client:_acceptState(state)
 	self.State=state
 	if changed then
 		self:_clear(false);self.Sequence=0;self.LastReleased=nil
-		if old==nil or state.Generation~=old.Generation then self.RequestId=0;self.Model=nil;self.Root=nil end
+		if old==nil or state.Generation~=old.Generation then self.RequestId=0;self.Model=nil;self.Root=nil;self.ActiveRoot=nil end
 		if self.Context~="InteractionModal"then self.Context=if state.Phase=="Capture"then "Capture"else "Flight"end
 	end
+	self:_refreshCarrier()
 	if not ACTIVE[state.Phase]and state.Phase~="Docking"and state.Phase~="Crash"then self.Camera:release()end
 	if self.StateChanged then pcall(self.StateChanged,state)end
 end
@@ -216,6 +269,7 @@ function Client:_began(input,processed)
 		self.PrimaryHeld[primary]=true -- even a GUI-processed press must release
 	end
 	local axis,value,logical=self:_motionKey(k)
+	if kind==Enum.UserInputType.Keyboard and (self.StreamedKeys[k.Name]or self.StreamBlocked)then self.StreamedKeys[k.Name]=true;return end
 	-- The sole keyboard map route uses the confirmed symbolic binding.
 	-- Latch across UI open/close callbacks: _clear() neutralizes flight, but
 	-- must not turn a held key into a second open/close until InputEnded.
@@ -278,6 +332,7 @@ end
 function Client:_ended(input)
 	local primary=primarySource(input)
 	if primary then self.PrimaryHeld[primary]=nil end
+	if input.UserInputType==Enum.UserInputType.Keyboard then self.StreamedKeys[input.KeyCode.Name]=nil end
 	if input.UserInputType==Enum.UserInputType.Keyboard and self.MapHeld[input.KeyCode.Name]then self.MapHeld[input.KeyCode.Name]=nil;return end
 	local touch=self.Touches[input]
 	if touch then
@@ -335,6 +390,14 @@ function Client:_gamepad(dt)
 	local function pos(k)local q=pad[k];return if q then q.Position else Vector3.zero end
 	local function down(k)local q=pad[k];return q~=nil and(q.UserInputState==Enum.UserInputState.Begin or q.UserInputState==Enum.UserInputState.Change)end
 	local l,r=pos(Enum.KeyCode.Thumbstick1),pos(Enum.KeyCode.Thumbstick2)
+	if self.PadNeedsNeutral then
+		if not ok then return end
+		if math.abs(l.X)>.12 or math.abs(l.Y)>.12 or math.abs(r.X)>.12 or math.abs(r.Y)>.12
+			or pos(Enum.KeyCode.ButtonR2).Z>.12 or pos(Enum.KeyCode.ButtonL2).Z>.12
+			or down(Enum.KeyCode.ButtonR1)or down(Enum.KeyCode.ButtonL1)or down(Enum.KeyCode.ButtonA)then return end
+		self.PadNeedsNeutral=false
+		return
+	end
 	local southpaw=self.GamepadPreset=="Southpaw";if southpaw then l,r=r,l end
 	self:setHeldAxis("Strafe",shape(l.X),"Pad");self:setHeldAxis("Surge",shape(l.Y),"Pad")
 	local orbit=down(if southpaw then Enum.KeyCode.ButtonR3 else Enum.KeyCode.ButtonL3)
@@ -356,9 +419,13 @@ function Client:_gamepad(dt)
 	end
 end
 function Client:_send(dt)
-	if not self:_active()then self:_clear(true);return end
-	local _,root=self:getModel()
-	if not root then self:_clear(true);return end
+	-- The missing-root transition already neutralized exactly once.
+	-- Do not reallocate empty touch/axis tables on every paused frame.
+	if not self:_refreshCarrier()then return end
+	if not self:_active()then
+		if not self.ReleaseLatch or next(self.Sources)or next(self.Touches)or self.MouseMode then self:_clear(true)end
+		return
+	end
 	self.ReleaseLatch=false
 	if self.Input.GamepadEnabled then self:_gamepad(dt)else for _,axis in ipairs(AXES)do self:setHeldAxis(axis,0,"Pad")end end
 	self.Accumulator+=math.min(dt,.1)
@@ -402,11 +469,10 @@ function Client:start()
 	add(self.Run.Heartbeat,function(dt)self:_send(dt)end)
 	self.RenderName="TT_V12SubmarineCamera_"..tostring(self.Player.UserId)
 	self.Run:BindToRenderStep(self.RenderName,Enum.RenderPriority.Camera.Value+1,function(dt)
-		local s=self.State;local _,root=self:getModel()
+		local s=self.State;local root=self:getReadyRoot()
 		local frame=s and Config.getFrame(s.FrameId)
 		if frame then self.Camera:update(dt,s,root,frame,self.CaptureTarget,self.CapturePresentation)else self.Camera:release()end
 	end)
-	local pg=self.Player:FindFirstChildOfClass("PlayerGui");if pg then pg:SetAttribute("TT_SubmarineClientReady",true)end
 end
 function Client:destroy()
 	if not self.Started then return end
@@ -414,6 +480,5 @@ function Client:destroy()
 	for _,c in ipairs(self.Connection)do c:Disconnect()end;self.Connection={}
 	if self.RenderName then self.Run:UnbindFromRenderStep(self.RenderName)end
 	self.Camera:destroy()
-	local pg=self.Player:FindFirstChildOfClass("PlayerGui");if pg then pg:SetAttribute("TT_SubmarineClientReady",false)end
 end
 return Client

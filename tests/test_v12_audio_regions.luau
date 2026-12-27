@@ -11,7 +11,7 @@ local services={ReplicatedStorage=roblox.Instance.new("Folder"),CollectionServic
 local root=roblox.Instance.new("Workspace");root.Name="Workspace"
 local function load(name)
 	if cache[name]then return cache[name]end
-	local files={WorldConfig="WorldConfig",WorldOpticsRules="WorldOpticsRules",WorldAmbience="WorldAmbience",WorldBuilder="WorldBuilder",WorldArtBounds="WorldArtBounds"}
+	local files={WorldConfig="WorldConfig",WorldOpticsRules="WorldOpticsRules",WorldAmbience="WorldAmbience",WorldBuilder="WorldBuilder",WorldArtBounds="WorldArtBounds",VisualFrustum="VisualFrustum"}
 	local env={script={Parent=files},require=load,game={GetService=function(_,s)return services[s]end},workspace=root,
 		Instance=roblox.Instance,Enum=roblox.Enum,Vector3=V,Vector2=roblox.Vector2,CFrame=C,Color3=roblox.Color3,UDim=roblox.UDim,UDim2=roblox.UDim2,NumberSequence=roblox.NumberSequence,NumberSequenceKeypoint=roblox.NumberSequenceKeypoint,ColorSequence=roblox.ColorSequence}
 	local module=luau.load(fs.readFile("src/overhaul_world/"..name..".luau"),{environment=env})();cache[name]=module;return module

@@ -18,8 +18,15 @@ local EncounterVisualRules=require(shared:WaitForChild("CreatureReactionVfxRules
 local Timing=require(shared:WaitForChild("CreatureVfxTiming"))
 local ArcadeRules=require(shared:WaitForChild("ArcadeControlRules"))
 local Pods=require(RS:WaitForChild("SubmarineShared"):WaitForChild("SubmarinePodPresentation"))
+local Frustum=require(RS:WaitForChild("OverhaulWorldShared"):WaitForChild("VisualFrustum"))
+local vrOK,VR=pcall(function()return game:GetService("VRService")end)
+local renderSerial=0
 local Client={}
 Client.__index=Client
+local function captureView(camera)
+ local ok,vr=pcall(function()if vrOK and VR then return VR.VREnabled end;return nil end)
+ return Frustum.Capture(camera,if ok then vr else nil)
+end
 local PALETTE={
 	PEBBLEFIN={Color3.fromRGB(244,137,58),Color3.fromRGB(255,227,172),Color3.fromRGB(48,177,170)},
 	DARTFIN={Color3.fromRGB(93,166,199),Color3.fromRGB(202,232,239),Color3.fromRGB(251,203,65)},
@@ -160,7 +167,8 @@ local function makePod(folder,row,templates,allowFallback)
 	if type(row.MaxWidth)=="number" then scale=math.min(scale,row.MaxWidth/math.max(.05,size.Z)) end
 	model:ScaleTo(model:GetScale()*scale)
 	model.Parent=folder;model:PivotTo(row.Pose*CFrame.Angles(0,math.pi*.5,0))
-	return {Model=model,Rig=Motion.Bind(model),SpeciesId=row.SpeciesId,SizeClass=row.SizeClass,Count=row.Count,Slot=row.Slot,OwnerUid=row.OwnerUid,Attachment=row.Attachment}
+	local rig=Motion.Bind(model)
+ return {Model=model,Rig=rig,SpeciesId=row.SpeciesId,SizeClass=row.SizeClass,Count=row.Count,Slot=row.Slot,OwnerUid=row.OwnerUid,Attachment=row.Attachment,LastRenderedPosition=row.Pose.Position}
 end
 local function finiteSnapshot(s)
 	return type(s)=="table" and type(s.ServerTime)=="number" and s.ServerTime==s.ServerTime and math.abs(s.ServerTime)<math.huge and type(s.Phase)=="string"
@@ -207,7 +215,10 @@ function Client.new(opts)
 	if opts.ResultRemote then table.insert(self.Links,opts.ResultRemote.OnClientEvent:Connect(function(ack)
 		self:_acceptAck(ack)
 	end)) end
-	table.insert(self.Links,Run.RenderStepped:Connect(function() self:_draw() end))
+	-- The vehicle camera commits at Camera + 1. Wake the actual current
+ -- frustum after that update, not an unordered old RenderStepped pose.
+ renderSerial+=1;self.RenderName="TT_V12CreaturePresentation_"..renderSerial
+ Run:BindToRenderStep(self.RenderName,Enum.RenderPriority.Camera.Value+2,function()self:_draw()end)
 	return self
 end
 function Client:_activeActor(candidate)
@@ -622,7 +633,7 @@ function Client:_draw()
 	local player=Players.LocalPlayer;local osOk,osReduced=pcall(function()return Gui.ReducedMotionEnabled end)
 	local reduced=(osOk and osReduced==true) or player:GetAttribute("TT_ReducedMotion")==true
 	local reactionRows={};local owner=ownerKey();local cam=Workspace.CurrentCamera
-	local eye=cam and cam.CFrame.Position or nil
+	local eye=cam and cam.CFrame.Position or nil;local view=captureView(cam)
 	local freshEncounter=type(self.State.ServerTime)=="number" and now-self.State.ServerTime<=.55 and now-self.State.ServerTime>=-.20
 	local actor=self.O.VehicleState and self.O.VehicleState()
 	local bossContainmentCue=nil
@@ -678,15 +689,35 @@ function Client:_draw()
 			x.LastTransfer=nil;x.ClaimMarker=nil
 		end
 		local hidden=alpha>=.99
-		local basis=CFrame.lookAt(displayed,displayed+h)*CFrame.Angles(0,math.pi*.5,0)
-		x.Model:PivotTo(basis);x.DisplayedPosition=displayed
-		for _,part in ipairs(x.Parts) do part.LocalTransparencyModifier=alpha end
-		local reacted=type(e.ReactionUntil)=="number" and now<e.ReactionUntil
-		x.Highlight.Enabled=not hidden and (self.Selected==id or e.EventCue=="GlowMarkings" or e.State=="TELL" or e.State=="STUNNED" or reacted)
-		x.Highlight.OutlineColor=e.State=="TELL" and Color3.fromRGB(255,165,67) or e.State=="STUNNED" and Color3.fromRGB(99,237,213) or self.Selected==id and Color3.fromRGB(255,222,104) or Color3.fromRGB(124,247,210)
-		x.Highlight.FillTransparency=.94
-		local ratio=(e.Velocity and e.Velocity.Magnitude or 0)/math.max(.1,sp.Speed)
-		Motion.Apply(x.Rig,e.SpeciesId,now,x.MotionPhase,acceptedTransfer and "CAPTURE" or (e.FleeUntil or 0)>now and "ESCAPE" or e.State,ratio,reduced,reacted,x.LOD==0 and 30 or x.LOD==1 and 18 or 12)
+  local reacted=type(e.ReactionUntil)=="number" and now<e.ReactionUntil
+  local fleeing=type(e.FleeUntil)=="number"and e.FleeUntil>now
+  -- Only an uneventful ordinary cruise can sleep. All explicit targets,
+  -- current selection, boss, claim/transfer, warning/attack/hold/recovery,
+  -- escape, reaction, and event presentation retain their original rate.
+  -- Keep actual old rendered bound as well as current extrapolated one:
+  -- never leave a stale pose where it has entered the new camera view.
+  local protected=not freshEncounter or e.SpeciesId=="MIREMAW"or self.Selected==id or (self.State.Target and self.State.Target.Id==id)
+   or e.Claimed==true or acceptedTransfer or e.State~="CRUISE"or e.Telegraph~=nil or e.Hold~=nil or e.BossBeat~=nil
+   or reacted or fleeing or e.EventCue~=nil or x.LastAppliedAlpha~=alpha
+  local radius=x.Rig and x.Rig.VisualRadius
+  local asleep=not protected and Frustum.CanSleep(view,displayed,radius,x.DisplayedPosition,radius)
+  if not asleep then
+   local basis=CFrame.lookAt(displayed,displayed+h)*CFrame.Angles(0,math.pi*.5,0)
+   x.Model:PivotTo(basis);x.DisplayedPosition=displayed
+   local ratio=(e.Velocity and e.Velocity.Magnitude or 0)/math.max(.1,sp.Speed)
+   Motion.Apply(x.Rig,e.SpeciesId,now,x.MotionPhase,acceptedTransfer and "CAPTURE" or fleeing and "ESCAPE" or e.State,ratio,reduced,reacted,x.LOD==0 and 30 or x.LOD==1 and 18 or 12)
+  end
+  -- Cleanup and accepted presentation state are not culled. Avoid writing
+  -- unchanged cosmetics on every frame, even for an awake fish.
+  if not asleep or x.LastAppliedAlpha~=alpha then
+   for _,part in ipairs(x.Parts) do if part.LocalTransparencyModifier~=alpha then part.LocalTransparencyModifier=alpha end end
+  end
+  x.LastAppliedAlpha=alpha
+  local highlight=not hidden and (self.Selected==id or e.EventCue=="GlowMarkings" or e.State=="TELL" or e.State=="STUNNED" or reacted)
+  local color=e.State=="TELL" and Color3.fromRGB(255,165,67) or e.State=="STUNNED" and Color3.fromRGB(99,237,213) or self.Selected==id and Color3.fromRGB(255,222,104) or Color3.fromRGB(124,247,210)
+  if x.Highlight.Enabled~=highlight then x.Highlight.Enabled=highlight end
+  if x.Highlight.OutlineColor~=color then x.Highlight.OutlineColor=color end
+  if x.Highlight.FillTransparency~=.94 then x.Highlight.FillTransparency=.94 end
 		if freshEncounter and not hidden then
 			local row=EncounterVisualRules.Describe(e,now,owner,eye,displayed,actor)
 			if row then
@@ -794,8 +825,16 @@ function Client:_draw()
   local root=x.Attachment and x.Attachment.Parent
   local pose,attachment=Pods.MarkerPose(root,x.Slot)
   if attachment==x.Attachment and typeof(pose)=="CFrame" then
-   x.Model:PivotTo(pose*CFrame.Angles(0,math.pi*.5+math.sin(now*.7)*.13,0))
-   Motion.Apply(x.Rig,x.SpeciesId,now,0,"POD",.5,reduced,false,18)
+   -- Actual attachment identity and cleanup stay evaluated each frame.
+   -- Local cargo and the giant capsule are always awake; distant remote
+   -- pod cosmetics may sleep only with both actual poses proven outside.
+   local radius=x.Rig and x.Rig.VisualRadius
+   local asleep=type(x.OwnerUid)=="number"and x.OwnerUid~=owner and x.SpeciesId~="MIREMAW"
+    and Frustum.CanSleep(view,pose.Position,radius,x.LastRenderedPosition,radius)
+   if not asleep then
+    x.Model:PivotTo(pose*CFrame.Angles(0,math.pi*.5+math.sin(now*.7)*.13,0));x.LastRenderedPosition=pose.Position
+    Motion.Apply(x.Rig,x.SpeciesId,now,0,"POD",.5,reduced,false,18)
+   end
   else
    -- Optional rank/grade changed or exact imported marker streamed out.
    -- Never leave a visible specimen floating at old world coordinates.
@@ -832,6 +871,7 @@ function Client:_draw()
 	else self.Tether.Transparency=1 end
 end
 function Client:Destroy()
+ if self.RenderName then Run:UnbindFromRenderStep(self.RenderName);self.RenderName=nil end
 	for _,c in ipairs(self.Links) do c:Disconnect() end
 	table.clear(self.Links);for _,x in pairs(self.Visuals) do destroyVisual(x) end;table.clear(self.Visuals)
 	for _,x in pairs(self.PodVisuals) do Motion.Reset(x.Rig);x.Model:Destroy() end;table.clear(self.PodVisuals)

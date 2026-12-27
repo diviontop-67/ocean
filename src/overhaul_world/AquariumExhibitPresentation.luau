@@ -3,6 +3,9 @@
 -- registration. Occupied tank attributes are produced only by AquariumService DTO.
 local Rules=require(script.Parent.AquariumExhibitRules)
 local Config=require(script.Parent.WorldConfig)
+local Frustum=require(script.Parent.VisualFrustum)
+local function vrEnabled()return game:GetService("VRService").VREnabled end
+local function finite(n)return type(n)=="number"and n==n and math.abs(n)<math.huge end
 local Exhibit={};Exhibit.__index=Exhibit
 local KEYS={PEBBLEFIN="Fish_Pebblefin_A",DARTFIN="Fish_Dartfin_A",BRISTLEBACK="Fish_Bristleback_A",NEEDLEFIN="Fish_Needlefin_A",ANCHORJAW="Fish_Anchorjaw_A",GLOWGILL="Fish_Glowgill_A",MIREMAW="Creature_Miremaw_A"}
 local function templates()
@@ -22,7 +25,7 @@ function Exhibit.new(opts)
 	return setmetatable({mobile=opts.mobile==true,templatesProvider=opts.templatesProvider or templates,motion=opts.motion or motionModule(),
 		worldProvider=opts.worldProvider or function()return workspace:FindFirstChild(Config.WorldModelName)end,
 		cameraProvider=opts.cameraProvider or function()return workspace.CurrentCamera end,
-		now=opts.now or function()return workspace:GetServerTimeNow()end,reducedMotion=opts.reducedMotion or function()return false end,
+		now=opts.now or function()return workspace:GetServerTimeNow()end,reducedMotion=opts.reducedMotion or function()return false end,vrProvider=opts.vrProvider or vrEnabled,
 		onUpgrade=opts.onUpgrade,onTreat=opts.onTreat,modelOps=opts.modelOps,entries={},seenPlots={},last=.6,accum=0,running=false},Exhibit)
 end
 local function sourceModel(reg,key,mobile,far)
@@ -46,7 +49,8 @@ function Exhibit:_make(tank,bounds,species,sizeClass,count,distance,plotGenerati
 	self:_ensureRoot()
 	local tankBounds=Vector3.new(tonumber(bounds:GetAttribute("BoundsX")) or 0,tonumber(bounds:GetAttribute("BoundsY")) or 0,tonumber(bounds:GetAttribute("BoundsZ")) or 0)
 	local maxFish=species=="MIREMAW" and 1 or math.clamp(count,1,self.mobile and 2 or 3)
-	local e={Species=species,SizeClass=sizeClass,Count=count,Generation=plotGeneration,Variant=variant,Fish={},Bounds=bounds,Phase=hash(tank:GetFullName()),Featured=tank:GetAttribute("SpecimenFeatured")==true,TreatActive=tank:GetAttribute("TreatActive")==true}
+	local e={Species=species,SizeClass=sizeClass,Count=count,Generation=plotGeneration,Variant=variant,Fish={},Bounds=bounds,Phase=hash(tank:GetFullName()),Featured=tank:GetAttribute("SpecimenFeatured")==true,TreatActive=tank:GetAttribute("TreatActive")==true,ForcePose=true}
+ local visualRadius=tankBounds.Magnitude*.5;local boundKnown=finite(visualRadius)and visualRadius>0
 	for i=1,maxFish do
 		local m=Instance.new("Model");m.Name=species.."_Aquarium_"..i;source:Clone().Parent=m
 		local valid=true
@@ -70,10 +74,18 @@ function Exhibit:_make(tank,bounds,species,sizeClass,count,distance,plotGenerati
 			local boundMotion=nil
 			if self.motion and self.motion.Bind then local ok,val=pcall(self.motion.Bind,m);if ok then boundMotion=val end end
 			m.Parent=self.root;e.Fish[#e.Fish+1]={Model=m,Fit=fit,Relative=relative,Motion=boundMotion,Index=i}
+   -- Enclose the complete in-tank route plus actual deformed model reach
+   -- measured by CreatureMotion. Unknown imported geometry stays awake.
+   local radius=boundMotion and boundMotion.VisualRadius
+   if finite(radius)and radius>0 and finite(relative.Position.Magnitude)then
+    local orbit=math.sqrt(fit.RadiusX^2+fit.RadiusY^2+fit.RadiusZ^2)
+    visualRadius=math.max(visualRadius,orbit+relative.Position.Magnitude+radius)
+   else boundKnown=false end
 		end
 	end
 	if #e.Fish==0 then return nil end
-	self.entries[tank]=e;return e
+	e.VisualRadius=boundKnown and visualRadius or nil
+ self.entries[tank]=e;return e
 end
 function Exhibit:_scan(cp)
 	local world=self.worldProvider();local plots=world and world:FindFirstChild("Plots")
@@ -137,26 +149,38 @@ function Exhibit:Update(dt)
 	dt=math.clamp(tonumber(dt) or 0,0,.15)
 	self.last+=dt;self.accum+=dt
 	if self.last>=.6 then self.last=0;self:_scan(cam.CFrame.Position) end
-	if self.accum<(self.mobile and 1/18 or 1/30) then return end;self.accum=0
-	local now=self.now();local reduced=self.reducedMotion()==true
-	for tank,e in pairs(self.entries) do
+	local due=self.accum>=(self.mobile and 1/18 or 1/30)
+ if due then self.accum=0 end
+ local now=self.now();local reduced=self.reducedMotion()==true
+ local ok,vr=pcall(self.vrProvider);local view=Frustum.Capture(cam,if ok then vr else nil)
+ for tank,e in pairs(self.entries) do
 		if not tank.Parent or not e.Bounds.Parent or string.upper(tostring(tank:GetAttribute("SpecimenSpeciesId") or ""))~=e.Species then self:_destroy(tank)
 		else
 			local cf=e.Bounds.CFrame
 			local treat=tank:GetAttribute("TreatActive")==true and (tonumber(tank:GetAttribute("TreatEndsAt")) or 0)>now
 			if treat and not e.TreatActive and self.onTreat then pcall(self.onTreat,cf.Position) end
 			e.TreatActive=treat
-			for _,f in ipairs(e.Fish) do
+   -- Treatment callbacks and actual tank/occupancy/stream-out checks
+   -- above always run; only pose/motion work may sleep. Apex remains
+   -- fully animated regardless of camera (large silhouette, centerpiece).
+   local asleep=e.Species~="MIREMAW"and not e.ForcePose and Frustum.CanSleep(view,cf.Position,e.VisualRadius,e.LastRenderedCenter,e.VisualRadius)
+   if not asleep and (due or e.ForcePose or e.Asleep) then
+    local posed=false
+    for _,f in ipairs(e.Fish) do
 				local p=Rules.Sample(f.Fit,now,e.Phase,f.Index,reduced)
 				if p and Rules.Contained(f.Fit,p) then
 					local at=cf:PointToWorldSpace(Vector3.new(p.X,p.Y,p.Z));local dir=cf:VectorToWorldSpace(Vector3.new(p.HeadingX,0,p.HeadingZ))
 					local pose=CFrame.lookAt(at,at+dir)*CFrame.Angles(0,math.pi/2,0)
 					if self.modelOps then self.modelOps.Pivot(f.Model,pose*f.Relative:Inverse()) else f.Model:PivotTo(pose*f.Relative:Inverse()) end
 					if f.Motion and self.motion and self.motion.Apply then pcall(self.motion.Apply,f.Motion,e.Species,now,e.Phase+f.Index,"EXHIBIT",treat and .68 or .45,reduced) end
-				end
-			end
-		end
-	end
+     posed=true
+    end
+   end
+   if posed then e.LastRenderedCenter=cf.Position;e.ForcePose=nil end
+  end
+  e.Asleep=asleep
+ end
+ end
 end
 function Exhibit:Start()
 	if self.running then return end;self.running=true

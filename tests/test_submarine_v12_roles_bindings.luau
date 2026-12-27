@@ -44,10 +44,17 @@ local events={}
 local player={UserId=1,GetAttribute=function()return nil end}
 local padClock=50
 local world={GetAttribute=function()return nil end,GetServerTimeNow=function()return padClock end}
+local fleet={Parent=world};local attrs={TT_V12VehicleId="roles:1",TT_V12OwnerUserId=1,TT_V12Generation=1,TT_V12FrameId="GUPPY-01"}
+local model={Parent=fleet,IsA=function(_,k)return k=="Model"end,GetAttribute=function(_,k)return attrs[k]end}
+local root={Parent=model,IsA=function(_,k)return k=="BasePart"end}
+function model:FindFirstChild(k)return k=="SubRoot"and root or nil end
+function fleet:GetChildren()return {model}end
+function world:FindFirstChild(k)return k=="V12Submarines"and fleet or nil end
+
 local pad={}
 local uis={GamepadEnabled=true,GetFocusedTextBox=function()return nil end,GetGamepadState=function()return pad end}
 local c=Client.new({Player=player,World=world,UserInputService=uis,RunService={},Remotes={SubRelease={FireServer=function(_,g,e)table.insert(events,{g,e})end},SubAction={FireServer=function(_,p)table.insert(events,p)end}},Settings={Sensitivity=1}})
-c.Started=true;c.State={Phase="Flight",Generation=1,InputEpoch=1}
+c.Started=true;c.State={Phase="Flight",Generation=1,InputEpoch=1,VehicleId="roles:1",OwnerUserId=1,FrameId="GUPPY-01"}
 local function key(name)return {KeyCode=Enum.KeyCode[name],UserInputType=Enum.UserInputType.Keyboard}end
 c:_began(key("W"),false)
 check(c.Sources.Surge.Key_W==1,"default W real surge source")

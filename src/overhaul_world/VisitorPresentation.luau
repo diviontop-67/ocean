@@ -3,6 +3,7 @@
 -- not 6 plot populations. No reward or pathfinding transaction per NPC.
 local Rules=require(script.Parent.VisitorRouteRules)
 local Config=require(script.Parent.WorldConfig)
+local Frustum=require(script.Parent.VisualFrustum)
 local Presentation={};Presentation.__index=Presentation
 
 local function finite(n) return type(n)=="number" and n==n and n~=math.huge and n~=-math.huge end
@@ -35,9 +36,14 @@ function Presentation.new(options)
 	local self=setmetatable({},Presentation)
 	self.worldProvider=options.worldProvider or findWorld;self.templatesProvider=options.templatesProvider or findTemplates
 	self.cameraProvider=options.cameraProvider or function() return workspace.CurrentCamera end
+ local ok,vr=pcall(function()return game:GetService("VRService")end)
+ self.vrProvider=options.vrProvider or function()
+  local success,value=pcall(function()return if ok and vr then vr.VREnabled else nil end)
+  return if success then value else nil
+ end
 	self.mobile=options.mobile==true;self.reducedMotion=options.reducedMotion or function() return false end
 	self.onReaction=options.onReaction;self.poseAdapter=options.poseAdapter;self.pool={};self.elapsed=0;self.scan=.45;self.visibleCount=0
-	self.activePlot=nil;self.activeGeneration=nil;self.activeRevision=nil;self.activeTarget=nil;self.activeRouteSignature=nil;self.routes={};self.routeKeys={};self.connection=nil;self.poseConnection=nil
+	self.activePlot=nil;self.activeGeneration=nil;self.activeRevision=nil;self.activeTarget=nil;self.activeRouteSignature=nil;self.routes={};self.routeKeys={};self.routeInputs=nil;self.prepared=nil;self.connection=nil;self.poseConnection=nil
 	return self
 end
 
@@ -91,6 +97,29 @@ local function occupiedTanks(plot)
 	end
 	return out
 end
+-- Exact inexpensive readiness fingerprint. Capture actual streamed positions,
+-- unlocks and occupied tanks once per scan; build arrays and string signatures
+-- only when inputs really changed. Public revision alone is never sufficient.
+local function routeInputs(plot,targets)
+ local entrance=entryMarker(plot);local rooms=plot:FindFirstChild("Rooms")
+ local inputs={if entrance and entrance:IsA("BasePart")then entrance.Position else false}
+ for _,rid in ipairs(Config.RoomOrder)do
+  local room=rooms and rooms:FindFirstChild(rid)
+  inputs[#inputs+1]=room and room:GetAttribute("Unlocked")==true or false
+  inputs[#inputs+1]=roomPoint(room,1)or false
+  inputs[#inputs+1]=roomPoint(room,2)or false
+ end
+ for _,t in ipairs(targets)do
+  inputs[#inputs+1]=t.RoomId;inputs[#inputs+1]=t.TankId
+  inputs[#inputs+1]=t.Position;inputs[#inputs+1]=t.LookAt;inputs[#inputs+1]=t.Species
+ end
+ return inputs
+end
+local function sameInputs(a,b)
+ if not a or #a~=#b then return false end
+ for i,value in ipairs(b)do if a[i]~=value then return false end end
+ return true
+end
 local function routePoints(plot,target)
 	local entrance=entryMarker(plot);local rooms=plot:FindFirstChild("Rooms");local starter=rooms and rooms:FindFirstChild("StarterHall")
 	if not entrance or not entrance:IsA("BasePart") or not starter or starter:GetAttribute("Unlocked")~=true then return nil end
@@ -143,7 +172,7 @@ function Presentation:_hide(entry)
 	if entry.model.Parent then entry.model.Parent=nil end
 	if entry.label then entry.label.Enabled=false end
 	if entry.bubble then entry.bubble.Enabled=false end
-	entry.active=false;entry.sample=nil;entry.lastPose=nil
+	entry.active=false;entry.sample=nil;entry.lastPose=nil;entry.lastCommittedPose=nil;entry.poseAwake=nil
 end
 function Presentation:_ensureRoot()
 	if not self.root or not self.root.Parent then
@@ -171,11 +200,13 @@ function Presentation:_makeEntry(index)
 	local clone=template:Clone();clone.Name=string.format("Visitor%02d",index)
 	local h=clone:FindFirstChildOfClass("Humanoid");local root=clone:FindFirstChild("HumanoidRootPart");clone.PrimaryPart=root
 	h.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None;h.AutoRotate=false;h.WalkSpeed=0
-	local joints={}
-	for _,d in ipairs(clone:GetDescendants()) do
+	local joints={};local bodyRadius=0
+ for _,d in ipairs(clone:GetDescendants()) do
 		if d:IsA("Motor6D") or d:IsA("AnimationConstraint") then joints[d.Name]=d
-		elseif d:IsA("BasePart") then
-			d.CanCollide=false;d.CanTouch=false;d.CanQuery=false;d.Massless=true;d.Anchored=(d==root)
+  elseif d:IsA("BasePart")then
+   local r=(d.CFrame.Position-root.CFrame.Position).Magnitude+d.Size.Magnitude*.5
+   if finite(r)then bodyRadius=math.max(bodyRadius,r)else bodyRadius=math.huge end
+   d.CanCollide=false;d.CanTouch=false;d.CanQuery=false;d.Massless=true;d.Anchored=(d==root)
 			-- Crowd shadows are costly and don't affect social readability.
 			if self.mobile then d.CastShadow=false end
 		elseif d:IsA("Script") or d:IsA("LocalScript") or d:IsA("ModuleScript") then d:Destroy() end
@@ -185,7 +216,10 @@ function Presentation:_makeEntry(index)
 	local bubble,bubbleText=makeBillboard(clone,head,"VisitorReaction","Look at that!",nil,UDim2.fromOffset(145,27),Vector3.new(0,2.06,0))
 	local entry={model=clone,root=root,joints=joints,label=label,bubble=bubble,bubbleText=bubbleText,active=false,
 		groundOffset=math.clamp(tonumber(template:GetAttribute("TT_VisitorGroundOffset")) or 2.8,1.3,4.5),
-		typeName=template:GetAttribute("VisitorType") or "Visitor",stateTime=0,lastInspect=nil,lastCueAt=-1000}
+		-- Conservative root sphere includes stretched limbs, accessories, and
+  -- the two billboards; uncertain/oversized rigs simply fail open.
+  poseRadius=if finite(bodyRadius) then math.max(5,bodyRadius*1.7+2)else math.huge,
+  typeName=template:GetAttribute("VisitorType") or "Visitor",stateTime=0,lastInspect=nil,lastCueAt=-1000}
 	self.pool[index]=entry;return entry
 end
 function Presentation:_refresh(cameraPosition)
@@ -195,19 +229,26 @@ function Presentation:_refresh(cameraPosition)
 	local changed=plot~=self.activePlot or generation~=self.activeGeneration
 	if changed then
 		for _,entry in pairs(self.pool) do self:_hide(entry);entry.lastInspect=nil;entry.stateTime=0 end
-		self.activePlot=plot;self.activeGeneration=generation;self.activeRevision=nil;self.activeRouteSignature=nil;self.routes={};self.routeKeys={}
+		self.activePlot=plot;self.activeGeneration=generation;self.activeRevision=nil;self.activeRouteSignature=nil;self.routeInputs=nil;self.prepared=nil;self.routes={};self.routeKeys={}
 	end
 	if not plot then self.visibleCount=0;return end
 	local target=Rules.VisibleCount(plot:GetAttribute("VisitorTarget"),self.mobile,true)
 	-- A public revision is not a replication-readiness watermark. Inspect
 	-- actual occupied tanks and complete required path markers at this bounded
 	-- cadence, then rebuild only when the available route geometry changes.
-	local prepared,signatures={},{}
-	for _,tank in ipairs(occupiedTanks(plot))do
-		local pts=routePoints(plot,tank)
-		if pts then local key=routeSignature(tank,pts);prepared[#prepared+1]={Points=pts,Key=key};signatures[#signatures+1]=key end
-	end
-	local signature=table.concat(signatures,";")
+ local targets=occupiedTanks(plot)
+ local inputs=routeInputs(plot,targets)
+ local prepared=self.prepared
+ local signature=self.activeRouteSignature
+ if not prepared or not sameInputs(self.routeInputs,inputs)then
+  prepared={};local signatures={}
+  for _,tank in ipairs(targets)do
+   local pts=routePoints(plot,tank)
+   if pts then local key=routeSignature(tank,pts);prepared[#prepared+1]={Points=pts,Key=key};signatures[#signatures+1]=key end
+  end
+  signature=table.concat(signatures,";")
+  self.routeInputs=inputs;self.prepared=prepared
+ end
 	if changed or target~=self.activeTarget or signature~=self.activeRouteSignature then
 		local routes,keys={},{}
 		for i=1,target do
@@ -242,7 +283,7 @@ local function setJoint(entry,name,x,y,z)
 end
 function Presentation:ApplyPoses()
 	local reduced=self.reducedMotion()==true
-	for _,e in pairs(self.pool) do if e.active and e.sample then
+	for _,e in pairs(self.pool) do if e.active and e.sample and e.poseAwake~=false then
 		local sample=e.sample
 		local stride=sample.Walking and math.sin(e.stateTime*7.8) or 0
 		local step=sample.Walking and math.cos(e.stateTime*7.8) or 0
@@ -266,8 +307,10 @@ function Presentation:Update(dt)
 	if not finite(dt) or dt<0 then return end
 	dt=math.min(dt,.15);self.elapsed+=dt;self.scan+=dt
 	local cam=self.cameraProvider();if not cam then return end
-	local cp=cam.CFrame.Position
-	if self.scan>=.45 then self.scan=0;self:_refresh(cp) end
+ local cp=cam.CFrame.Position
+ local vrOK,vr=pcall(self.vrProvider)
+ local view=Frustum.Capture(cam,if vrOK then vr else nil)
+ if self.scan>=.45 then self.scan=0;self:_refresh(cp) end
 	for i,e in pairs(self.pool) do if e.active then
 		local route=self.routes[i]
 		if route then
@@ -277,18 +320,28 @@ function Presentation:Update(dt)
 				local p=sample.Position+Vector3.new(0,e.groundOffset+(sample.Walking and math.abs(math.sin(e.stateTime*7.8))*.045 or 0),0)
 				local target=sample.LookAt
 				local look=Vector3.new(target.X,p.Y,target.Z)
-				if (look-p).Magnitude>.02 then
-					local wanted=CFrame.lookAt(p,look)
-					local prior=e.lastPose or (not self.poseAdapter and e.model:GetPivot()) or wanted
-					local pose=CFrame.new(p)*prior.Rotation:Lerp(wanted.Rotation,math.clamp(dt*9,0,1));e.lastPose=pose
-					if self.poseAdapter then self.poseAdapter(e.model,pose) else e.model:PivotTo(pose) end
-				else
-					local prior=e.lastPose or (not self.poseAdapter and e.model:GetPivot()) or CFrame.new(p)
-					local pose=CFrame.new(p)*prior.Rotation;e.lastPose=pose
-					if self.poseAdapter then self.poseAdapter(e.model,pose) else e.model:PivotTo(pose) end
-				end
-				local dist=(p-cp).Magnitude
-				e.label.Enabled=dist<=13 and (i%2==1 or sample.Inspect)
+    local prior=e.lastPose;local pose
+    if (look-p).Magnitude>.02 then
+     local wanted=CFrame.lookAt(p,look)
+     prior=prior or(not self.poseAdapter and e.model:GetPivot())or wanted
+     pose=CFrame.new(p)*prior.Rotation:Lerp(wanted.Rotation,math.clamp(dt*9,0,1))
+    else
+     prior=prior or(not self.poseAdapter and e.model:GetPivot())or CFrame.new(p)
+     pose=CFrame.new(p)*prior.Rotation
+    end
+    -- Keep the exact continuous route/rotation clock even in sleep.
+    -- Require *both* simulated and last displayed full body bounds outside
+    -- the same padded plane so a stale visible model can never be stranded.
+    e.lastPose=pose
+    local last=e.lastCommittedPose
+    e.poseAwake=not Frustum.CanSleep(view,p,e.poseRadius,last and last.Position,e.poseRadius,18)
+    if e.poseAwake then
+     if self.poseAdapter then self.poseAdapter(e.model,pose)else e.model:PivotTo(pose)end
+     e.lastCommittedPose=pose
+    end
+    local dist=(p-cp).Magnitude
+    local labelEnabled=dist<=13 and(i%2==1 or sample.Inspect)
+    if e.label.Enabled~=labelEnabled then e.label.Enabled=labelEnabled end
 				-- A reaction only when a visitor actually stops at a populated exhibit.
 				if sample.Inspect and sample.InspectKey~=nil and e.lastInspect~=sample.InspectKey then
 					e.lastInspect=sample.InspectKey
@@ -299,7 +352,8 @@ function Presentation:Update(dt)
 						if self.onReaction then pcall(self.onReaction,p) end
 					end
 				elseif not sample.Inspect then e.lastInspect=nil end
-				e.bubble.Enabled=sample.Inspect and dist<=18 and (e.bubbleUntil or 0)>self.elapsed
+				local bubbleEnabled=sample.Inspect and dist<=18 and(e.bubbleUntil or 0)>self.elapsed
+    if e.bubble.Enabled~=bubbleEnabled then e.bubble.Enabled=bubbleEnabled end
 			end
 		else self:_hide(e) end
 	end end
@@ -315,7 +369,7 @@ function Presentation:Stop()
 	if self.connection then self.connection:Disconnect();self.connection=nil end
 	if self.poseConnection then self.poseConnection:Disconnect();self.poseConnection=nil end
 	for _,entry in pairs(self.pool) do entry.model:Destroy() end
-	self.pool={};self.routes={};self.routeKeys={};self.activePlot=nil;self.activeGeneration=nil;self.activeRevision=nil;self.activeTarget=nil;self.activeRouteSignature=nil;self.visibleCount=0
+	self.pool={};self.routes={};self.routeKeys={};self.activePlot=nil;self.activeGeneration=nil;self.activeRevision=nil;self.activeTarget=nil;self.activeRouteSignature=nil;self.routeInputs=nil;self.prepared=nil;self.visibleCount=0
 	if self.root then self.root:Destroy();self.root=nil end
 end
 return Presentation

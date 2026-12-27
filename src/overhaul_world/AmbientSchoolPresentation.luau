@@ -3,6 +3,7 @@
 -- simulation math only, not its obsolete rod fish catalogue/white part fallback.
 -- Never registers with sonar, guard, capture or reward; kept out of reach.
 local Config=require(script.Parent.WorldConfig)
+local Frustum=require(script.Parent.VisualFrustum)
 local P={};P.__index=P
 local function templates()
 	local rs=game:GetService("ReplicatedStorage");local tt=rs:FindFirstChild("TempestTide");local v=tt and tt:FindFirstChild("V12");local t=v and v:FindFirstChild("Templates");return t and t:FindFirstChild("Creatures")
@@ -12,6 +13,8 @@ local function schoolModule()
 	if m then local ok,r=pcall(require,m);if ok then return r end end
 	return nil
 end
+local function vrEnabled()return game:GetService("VRService").VREnabled end
+local function finite(n)return type(n)=="number"and n==n and math.abs(n)<math.huge end
 local sites={
 	{Id="ShelfBackgroundSchoolA",Zone="SunlitShelf",Water="Freshwater",Species="Koi",Key="Fish_Pebblefin_A",Home=Vector3.new(181,-10,135),Half=Vector3.new(8,2.5,10),DepthMin=7,DepthMax=15,Floor=-27,Seed=16281,Scale=.53},
 	{Id="ShelfBackgroundSchoolB",Zone="SunlitShelf",Water="Freshwater",Species="Koi",Key="Fish_Pebblefin_A",Home=Vector3.new(288,-12,60),Half=Vector3.new(9,2.5,9),DepthMin=8,DepthMax=18,Floor=-27,Seed=47312,Scale=.48},
@@ -20,7 +23,7 @@ local sites={
 	{Id="ReefBackgroundSchoolB",Zone="SaltglassReach",Water="Saltwater",Species="ReefFish",Key="Fish_Needlefin_A",Home=Vector3.new(351,-14,-306),Half=Vector3.new(8,2.5,10),DepthMin=9,DepthMax=20,Floor=-48,Seed=58134,Scale=.45},
 }
 function P.new(opts)
-	opts=opts or {};return setmetatable({mobile=opts.mobile==true,templatesProvider=opts.templatesProvider or templates,school=opts.schoolModule or schoolModule(),cameraProvider=opts.cameraProvider or function()return workspace.CurrentCamera end,actorPositionProvider=opts.actorPositionProvider or function()return nil end,now=opts.now or function()return workspace:GetServerTimeNow()end,entries={},last=.45,move=0,visibleCount=0},P)
+	opts=opts or {};return setmetatable({mobile=opts.mobile==true,templatesProvider=opts.templatesProvider or templates,school=opts.schoolModule or schoolModule(),cameraProvider=opts.cameraProvider or function()return workspace.CurrentCamera end,actorPositionProvider=opts.actorPositionProvider or function()return nil end,now=opts.now or function()return workspace:GetServerTimeNow()end,vrProvider=opts.vrProvider or vrEnabled,modelOps=opts.modelOps,entries={},last=.45,move=0,visibleCount=0},P)
 end
 function P:_root()
 	if not self.root or not self.root.Parent then self.root=Instance.new("Folder");self.root.Name="ClientV12BackgroundSchools";self.root.Parent=workspace end
@@ -31,7 +34,7 @@ function P:_school(site)
 	if not model0 or not (model0:IsA("Model") or model0:IsA("MeshPart")) then return nil end
 	self:_root();local count=self.mobile and 4 or 6
 	local spec={id=site.Id,zoneId=site.Zone,species=site.Species,seed=site.Seed,home=site.Home,halfExtents=site.Half,count=count,minDepth=site.DepthMin,maxDepth=site.DepthMax,floorY=site.Floor,stepHz=8,fleeRadius=38}
-	local sim=self.school.new(spec);local fish={}
+	local sim=self.school.new(spec);local fish={};local radius=0;local boundKnown=true
 	for i=1,count do
 		local m=Instance.new("Model");m.Name=site.Id.."_"..i;model0:Clone().Parent=m
 		for _,x in ipairs(m:GetDescendants()) do
@@ -39,16 +42,27 @@ function P:_school(site)
 			elseif x:IsA("Script") or x:IsA("LocalScript") or x:IsA("ModuleScript") then x:Destroy() end
 		end
 		m:SetAttribute("TT_BackgroundOnly",true)
-		local _,size=m:GetBoundingBox();local desired=site.Scale*(site.Key=="Fish_Needlefin_A" and 2.5 or 2.0)
-		if size.X>0 then m:ScaleTo(m:GetScale()*desired/size.X);local box=m:GetBoundingBox();fish[i]={Model=m,Relative=m:GetPivot():ToObjectSpace(box)};m.Parent=self.root else m:Destroy() end
+		local function bounds()if self.modelOps then return self.modelOps.Bounds(m)else return m:GetBoundingBox()end end
+  local _,size=bounds();local desired=site.Scale*(site.Key=="Fish_Needlefin_A" and 2.5 or 2.0)
+  if size.X>0 then
+   if self.modelOps then self.modelOps.Scale(m,desired/size.X)else m:ScaleTo(m:GetScale()*desired/size.X)end
+   local box,scaled=bounds();local pivot=if self.modelOps then self.modelOps.GetPivot(m)else m:GetPivot()
+   fish[i]={Model=m,Relative=pivot:ToObjectSpace(box)};m.Parent=self.root
+   -- getFishOffset is a rotated static offset plus bounded analytic sway.
+   -- The entire rigid fish silhouette is enclosed in its measured box.
+   local off=sim.offAt and sim.offAt[i];local amp=sim.offAmp and sim.offAmp[i]
+   if typeof(off)=="Vector3"and finite(off.Magnitude)and finite(amp)and amp>=0 and typeof(scaled)=="Vector3"and finite(scaled.Magnitude)and scaled.Magnitude>0 then
+    radius=math.max(radius,off.Magnitude+amp*1.03+scaled.Magnitude*.5)
+   else boundKnown=false end
+  else m:Destroy() end
 	end
-	return {Site=site,Sim=sim,Fish=fish,Visible=true}
+	return {Site=site,Sim=sim,Fish=fish,Visible=true,ForcePose=true,VisualRadius=boundKnown and radius>0 and radius or nil}
 end
 function P:_hide(e)
 	for _,f in pairs(e.Fish) do f.Model.Parent=nil end;e.Visible=false
 end
 function P:_show(e)
-	self:_root();for _,f in pairs(e.Fish) do f.Model.Parent=self.root end;e.Visible=true
+	self:_root();for _,f in pairs(e.Fish) do f.Model.Parent=self.root end;e.Visible=true;e.ForcePose=true
 end
 function P.CanShow(center,cameraPosition,actorPosition,mobile)
 	local cameraDistance=(center-cameraPosition).Magnitude
@@ -90,13 +104,27 @@ function P:Update(dt)
 			if not P.CanShow(e.Sim:getCenter(),cp,actor,self.mobile) then self:_hide(e) end
 		end
 	end
-	if self.move<(self.mobile and .075 or .05) then return end;self.move=0;local now=self.now()
-	for _,e in pairs(self.entries) do if e.Visible then
-		for i,f in pairs(e.Fish) do
-			local transform=e.Sim:getFishTransform(i,now)*CFrame.Angles(0,math.pi/2,0)
-			f.Model:PivotTo(transform*f.Relative:Inverse())
-		end
-	end end
+	local due=self.move>=(self.mobile and .075 or .05)
+ if due then self.move=0 end
+ local now,view;local captured=false
+ for _,e in pairs(self.entries) do if e.Visible then
+  local center=e.Sim:getCenter()
+  -- Continue the exact center simulation above even if every member's
+  -- cosmetic transform sleeps. No camera-based reparenting or reset.
+  if not captured then local ok,vr=pcall(self.vrProvider);view=Frustum.Capture(cam,if ok then vr else nil);captured=true end
+  local asleep=not e.ForcePose and Frustum.CanSleep(view,center,e.VisualRadius,e.LastRenderedCenter,e.VisualRadius)
+  -- On the first frame returning to the view, commit current absolute
+  -- time even between normal pose ticks; never replay a frozen phase.
+  if not asleep and (due or e.ForcePose or e.Asleep)then
+   now=now or self.now()
+   for i,f in pairs(e.Fish) do
+    local transform=e.Sim:getFishTransform(i,now)*CFrame.Angles(0,math.pi/2,0)
+    if self.modelOps then self.modelOps.Pivot(f.Model,transform*f.Relative:Inverse())else f.Model:PivotTo(transform*f.Relative:Inverse())end
+   end
+   e.LastRenderedCenter=center;e.ForcePose=nil
+  end
+  e.Asleep=asleep
+ end end
 end
 function P:Start()
 	if self.connection then return end;self.connection=game:GetService("RunService").Heartbeat:Connect(function(dt)self:Update(dt)end)

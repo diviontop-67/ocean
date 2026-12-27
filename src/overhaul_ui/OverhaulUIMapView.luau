@@ -46,9 +46,12 @@ local function resolveConfig(opts)
  return ok and m or nil
 end
 local function pointInChart(u,v)return finite(u)and finite(v)and u>=0 and u<=1 and v>=0 and v<=1 end
+local function setVisible(gui,value)
+ if gui.Visible~=value then gui.Visible=value end
+end
 local function setPosition(gui,u,v)
- if pointInChart(u,v) then gui.Position=UDim2.fromScale(u,v);gui.Visible=true;return true end
- gui.Visible=false;return false
+ if pointInChart(u,v) then gui.Position=UDim2.fromScale(u,v);setVisible(gui,true);return true end
+ setVisible(gui,false);return false
 end
 local function connect(self,signal,callback)
  if not signal then return end
@@ -57,13 +60,13 @@ local function connect(self,signal,callback)
 end
 local function pathLine(self,gui,a,b,thickness)
  local ax,ay=Rules.Project(self.Bounds,a);local bx,by=Rules.Project(self.Bounds,b)
- if not pointInChart(ax,ay)or not pointInChart(bx,by)then gui.Visible=false;return end
+ if not pointInChart(ax,ay)or not pointInChart(bx,by)then setVisible(gui,false);return end
  local dx,dy=(bx-ax)*self.Bounds.W,(by-ay)*self.Bounds.H
  local length=math.sqrt(dx*dx+dy*dy)
- if length<.05 then gui.Visible=false;return end
+ if length<.05 then setVisible(gui,false);return end
  gui.AnchorPoint=Vector2.new(.5,.5)
  gui.Position=UDim2.fromScale((ax+bx)*.5,(ay+by)*.5);gui.Size=UDim2.new(length/self.Bounds.W,0,0,thickness or (self.Compact and 1 or 2))
- gui.Rotation=math.deg(math.atan2(dy,dx));gui.Visible=true
+ gui.Rotation=math.deg(math.atan2(dy,dx));setVisible(gui,true)
 end
 local function marker(parent,name,clr,size,z,shape)
  local root=frame(parent,name,clr,z,1);root.AnchorPoint=Vector2.new(.5,.5);root.Size=UDim2.fromOffset(size,size)
@@ -507,8 +510,8 @@ function View:SetRect(rect)
 end
 function View:SetVisible(visible)
  self.Visible=visible==true
- if self.Object then self.Object.Visible=self.Visible end
- if not self.Visible then self.LastTap=nil;self.PointerStart=nil;if self.CursorMark then self.CursorMark.Visible=false end end
+ if self.Object then setVisible(self.Object,self.Visible)end
+ if not self.Visible then self.LastTap=nil;self.PointerStart=nil;if self.CursorMark then setVisible(self.CursorMark,false)end end
 end
 local reasons={Land="Choose open water, not land.",OutsideWater="That is outside charted water.",OutsideMap="Choose a point inside the chart.",NavigationUnavailable="Navigation is unavailable right now.",FreshwaterCertificationRequired="This frame cannot enter freshwater.",SaltwaterCertificationRequired="This frame cannot enter saltwater.",DepthRatingExceeded="This frame cannot reach that depth.",DeepPressureRequired="This area requires deep-pressure certification.",SeabedClearance="Choose deeper open water.",SurfaceClearance="Choose submerged water.",UseWaterGate="Mark the open Saltglass gate channel."}
 function View:_notify(text)
@@ -626,7 +629,7 @@ function View:Update(state)
  self:_layout(false)
  for _,row in pairs(self.AccessCaptions or {})do
   local allowed=Rules.RegionAccess(self.Config,state,row.Region)
-  row.Label.Visible=allowed==false
+  setVisible(row.Label,allowed==false)
   row.Label.Text=if row.Region.WaterType=="Saltwater" then "SALT CERT REQUIRED" else "FRESH CERT REQUIRED"
  end
  local deep=self.ZoneLabels and self.ZoneLabels.DeepGrotto
@@ -638,19 +641,21 @@ function View:Update(state)
  end
  local actor=state.Position;local au,av=Rules.Project(self.Bounds,actor)
  local heading=finite(state.Heading)and state.Heading%360 or Rules.Heading(state.LookVector or state.Forward)
- if setPosition(self.OwnArrow,au,av)then self.ArrowDirection.Visible=heading~=nil;if heading then self.ArrowDirection.Rotation=heading end end
+ if setPosition(self.OwnArrow,au,av)then setVisible(self.ArrowDirection,heading~=nil);if heading then self.ArrowDirection.Rotation=heading end end
  for id,mark in pairs(self.PlotMarks)do
   local own=state.OwnPlotId==id;mark.Part.BackgroundTransparency=own and .67 or .90;mark.Stroke.Color=own and color.Pin or color.Outline;mark.Stroke.Transparency=own and .02 or .36
  end
- for _,mark in pairs(self.SurveyGui)do mark.Object.Visible=false end
+ -- Keep accepted, still-present markers visible rather than invalidating
+ -- their rendered descendants for every identical state update.
+ local presented={}
  for _,site in ipairs(Rules.Surveys(self.Config,state.SurveySites))do
   local mark=self.SurveyGui[site.Id]
-  if mark then mark.Object.Visible=true;if mark.Text then mark.Text.Visible=not self.NarrowMap;mark.Text.Text=site.Completed and "SURVEY COMPLETE"or "SURVEY";mark.Text.TextColor3=site.Completed and P.Mint or P.Gold end end
+  if mark then presented[site.Id]=true;setVisible(mark.Object,true);if mark.Text then setVisible(mark.Text,not self.NarrowMap);mark.Text.Text=site.Completed and "SURVEY COMPLETE"or "SURVEY";mark.Text.TextColor3=site.Completed and P.Mint or P.Gold end end
  end
- for _,e in pairs(self.EventGui)do e.Circle.Visible=false end
- local current=Rules.Event(self.Config,state)
+ for id,mark in pairs(self.SurveyGui)do if not presented[id]then setVisible(mark.Object,false)end end
+ local current=Rules.Event(self.Config,state);local activeCircle=nil
  if self.EventBadge then
-  self.EventBadge.Visible=current~=nil
+  setVisible(self.EventBadge,current~=nil)
   if current then local names=if self.TinyChart then {Stormfront="STORM",Whirlpool="WHIRL",SiltBloom="SILT"}else {Stormfront="STORMFRONT",Whirlpool="WHIRLPOOL",SiltBloom="SILT BLOOM"}
    self.EventBadgeText.Text=names[current.Kind]..(self.TinyChart and " "or "  /  ")..(self.TinyChart and current.Phase=="Warning"and "WARN"or string.upper(current.Phase))end
  end
@@ -660,13 +665,14 @@ function View:Update(state)
    local u,v=Rules.Project(self.Bounds,current.Center);local d=entry.Data
    e.Circle.Position=UDim2.fromScale((u-d.X)/d.W,(v-d.Y)/d.H);e.Circle.Size=UDim2.fromScale(current.Radius*2/self.Bounds.W/d.W,current.Radius*2/self.Bounds.H/d.H)
    local clr=if current.Kind=="Stormfront"then color.EventStorm elseif current.Kind=="Whirlpool"then color.EventWhirl else color.EventSilt
-   e.Circle.BackgroundColor3=clr;e.Stroke.Color=clr;e.Circle.BackgroundTransparency=current.Phase=="Warning"and .92 or .83;e.Circle.Visible=true
+   e.Circle.BackgroundColor3=clr;e.Stroke.Color=clr;e.Circle.BackgroundTransparency=current.Phase=="Warning"and .92 or .83;activeCircle=e.Circle;setVisible(activeCircle,true)
 
   end
  end
+ for _,e in pairs(self.EventGui)do if e.Circle~=activeCircle then setVisible(e.Circle,false)end end
  local wp=self:GetWaypoint();local wu,wv=Rules.Project(self.Bounds,wp)
  setPosition(self.WaypointMark,wu,wv)
- for _,f in ipairs(self.Paths)do f.Visible=false end;for _,f in ipairs(self.PathBack)do f.Visible=false end
+ local visibleLegs=0
  local waypointData=state.Waypoint
  local pending=state.Phase=="Docked"or type(waypointData)=="table"and waypointData.Pending==true
  local suspended=type(waypointData)=="table"and waypointData.Suspended==true
@@ -676,11 +682,13 @@ function View:Update(state)
    local actual={actor};for i=1,math.min(3,#waypointData.Path)do local p=waypointData.Path[i];if pos(p)then actual[#actual+1]=p end end
    if #actual>1 then nodes=actual end
   elseif type(waypointData)=="table"and pos(waypointData.Next)and waypointData.ViaGate==true then nodes={actor,waypointData.Next,wp}end
-  for i=1,math.min(#nodes-1,#self.Paths)do
+  visibleLegs=math.min(#nodes-1,#self.Paths)
+  for i=1,visibleLegs do
    pathLine(self,self.PathBack[i],nodes[i],nodes[i+1],self.Compact and 4 or 5)
    pathLine(self,self.Paths[i],nodes[i],nodes[i+1],self.Compact and 2 or 3)
   end
  end
+ for i=visibleLegs+1,#self.Paths do setVisible(self.Paths[i],false);setVisible(self.PathBack[i],false)end
  if self.Status then
   if self.Feedback then self.Status.Text=self.Feedback
   elseif wp and pending then self.Status.Text=if self.TinyChart then "Ready for next launch" else "Waypoint marked  •  Ready for next launch"

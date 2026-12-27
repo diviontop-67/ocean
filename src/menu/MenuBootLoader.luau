@@ -1741,13 +1741,16 @@ local function checkGameplayTelemetry(): (boolean, boolean, boolean, boolean)
 	return gameplay, weather, ocean, menuInactive
 end
 
-local function v12ArrivalMessage(runtimeError: any, admissionError: any): string
+local function v12ArrivalMessage(runtimeError: any, admissionError: any, clientError: any): string
 	if runtimeError~=nil then return "Required submarine assets are unavailable. Try again after the game is updated." end
 	if admissionError=="IslandFull" then return "All six aquarium plots are occupied. Wait for a free plot or rejoin another server." end
 	if admissionError=="CrashSettlementPending" then return "Recovering your expedition safely. Please wait." end
 	if admissionError=="ProfileUnavailable" or admissionError=="LeaseExpired" or admissionError=="LeaseLost" then
 		return "Your aquarium save is still connecting. Please wait."
 	end
+	if clientError=="ClientAssetsPending" then return "Waiting for your submarine and creature assets to finish loading." end
+	if clientError=="ClientInitializationFailed" then return "The submarine client could not start. Rejoin to try again." end
+	if clientError=="ClientReplicaPending" then return "Waiting for your game data to finish loading." end
 	return "Your aquarium is still connecting. Waiting for a safe admission…"
 end
 
@@ -1784,7 +1787,8 @@ local function completeGateAndFade(ctrl: any, gateReason: string?, timedOut: boo
 			setPhase(ctrl,"error","submarine-runtime-unavailable")
 			local function message(): string
 				local localPlayer=Players.LocalPlayer
-				return v12ArrivalMessage(Workspace:GetAttribute("TT_SubmarineRuntimeError"),localPlayer and localPlayer:GetAttribute("TT_V12AdmissionError"))
+				local pg=localPlayer and localPlayer:FindFirstChildOfClass("PlayerGui")
+				return v12ArrivalMessage(Workspace:GetAttribute("TT_SubmarineRuntimeError"),localPlayer and localPlayer:GetAttribute("TT_V12AdmissionError"),pg and pg:GetAttribute("TT_SubmarineClientError"))
 			end
 			local lastMessage=message()
 			setStatus(ctrl,lastMessage,true)

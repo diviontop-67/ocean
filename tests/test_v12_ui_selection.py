@@ -384,7 +384,97 @@ EXPECTED_AUDIT_PATHS = {
 }
 EXPECTED_NEW_AUDIT_SOURCE = {'src/menu/MenuReturnOverlay.luau'}
 ARCHIVAL_RENAMES = {'_ocean_look_uploads.jsonl':'_ocean_look_uploads.psv', '_sky_v6_roblox_uploads.jsonl':'_sky_v6_roblox_uploads.psv', 'archive/uploads/perms.json':'archive/uploads/perms.raw.txt'}
-audit = json.loads(read_path('docs/overhaul/AUDIT_SUCCESSOR_MANIFEST.json'))
+# Performance successor: actual measured cosmetic/runtime improvement only.
+PERF_BASE = 'ab96d0dbf96425d2839b9e0bb95d57263605755c'
+HISTORICAL_AUDIT_SHA = '5c5de3dc6ed1db68aeee1a97fb45e5620dcb90f6834a4bbd5187b602b8bcd7f6'
+PERF_BASE_SOURCE = {'Files':106,'Bytes':2690434,'SHA256':'b9ad6ced5138a7429b884a9143ccac2c9edae6f128a51b91e79b11676a449441'}
+PERF_BASE_ASSETS = {'Files':442,'Bytes':288250723,'SHA256':'596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070'}
+EXPECTED_PERF_PATHS = {
+    'docs/overhaul/PERFORMANCE_BASELINE.md',
+    'docs/overhaul/PERFORMANCE_CREATURE_VISIBILITY.md',
+    'docs/overhaul/PERFORMANCE_RUNTIME_QA.md',
+    'docs/overhaul/PERFORMANCE_WATER_OPTICS.md',
+    'docs/overhaul/PERFORMANCE_WORLD_ART_VISITORS.md',
+    'src/menu/MenuBootLoader.luau',
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUIMapView.luau',
+    'src/overhaul_world/AmbientSchoolPresentation.luau',
+    'src/overhaul_world/AquariumExhibitPresentation.luau',
+    'src/overhaul_world/VisitorPresentation.luau',
+    'src/overhaul_world/VisualFrustum.luau',
+    'src/overhaul_world/WorldAmbience.luau',
+    'src/overhaul_world/WorldBuilder.luau',
+    'src/overhaul_world/WorldEventPresentation.luau',
+    'src/overhaul_world/WorldSurfacePresentation.luau',
+    'src/overhaul_world/WorldVisualLOD.luau',
+    'src/subcapture/CreatureMotion.luau',
+    'src/subcapture/SubCaptureClient.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'src/submarine/SubmarineClientController.luau',
+    'src/submarine/SubmarineWorldAdapter.luau',
+    'tests/test_submarine_v12_roles_bindings.luau',
+    'tests/test_v12_audio_regions.luau',
+    'tests/test_v12_audio_selection.py',
+    'tests/test_v12_audit_ui_return_board.luau',
+    'tests/test_v12_capture_client_boundaries.luau',
+    'tests/test_v12_client_ui_entry.luau',
+    'tests/test_v12_creature_visual_performance.luau',
+    'tests/test_v12_ecology_client_presentation.luau',
+    'tests/test_v12_environment_optics_refit.luau',
+    'tests/test_v12_map_navigation_input.luau',
+    'tests/test_v12_performance_capture_sweep.luau',
+    'tests/test_v12_performance_world_sweep.luau',
+    'tests/test_v12_ui_selection.py',
+    'tests/test_v12_visual_frustum.luau',
+    'tests/test_v12_visual_frustum_adversarial.luau',
+    'tests/test_v12_winning_transfer_focus.luau',
+    'tests/test_v12_world_music_lifecycle.luau',
+    'tests/test_v12_world_performance.luau',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tools/v12_deployment_manifest.json',
+    # FINAL_PERF_PATHS
+}
+EXPECTED_NEW_PERF_SOURCE = {
+    'src/overhaul_world/VisualFrustum.luau',
+    # FINAL_PERF_NEW_SOURCE
+}
+performance = json.loads(read_path('docs/overhaul/PERFORMANCE_SUCCESSOR_MANIFEST.json'))
+def exact_performance(doc, override=None):
+    assert set(doc)=={'BaseAuditCommit','HistoricalAuditManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
+    assert doc['BaseAuditCommit']==PERF_BASE and doc['HistoricalAuditManifestSHA256']==HISTORICAL_AUDIT_SHA
+    assert doc['BaseAssetTree']==PERF_BASE_ASSETS and doc['BaseSourceTree']==PERF_BASE_SOURCE and doc['Scope']
+    changes={r['Path']:r for r in doc['Files']}
+    assert set(changes)==EXPECTED_PERF_PATHS and len(changes)==len(doc['Files'])
+    assert {p for p,r in changes.items() if p.startswith('src/') and r['BaseSHA256'] is None}==EXPECTED_NEW_PERF_SOURCE
+    for path,r in changes.items():
+        assert not path.startswith('assets/') and set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
+        assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None) and r['BaseSHA256']!=r['SHA256']
+        data=override[path] if override and path in override else read_path(path)
+        assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+    return changes
+perf_changes=exact_performance(performance)
+def perf_current(path, old):
+    if path not in perf_changes:return old
+    row=perf_changes[path]
+    assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+    return row
+
+def perf_base_bytes(path):
+    if path in perf_changes:
+        row=perf_changes[path];assert row['BaseSHA256'] is not None,path
+        return row['BaseSHA256'],row['BaseBytes']
+    data=read_path(path);return digest(data),len(data)
+
+def perf_predecessor_tree(paths):
+    h=hashlib.sha256();count=total=0
+    for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
+        path=p.relative_to(ROOT).as_posix()
+        if path in EXPECTED_NEW_PERF_SOURCE:continue
+        sha,n=perf_base_bytes(path)
+        h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
+    return count,total,h.hexdigest()
+assert perf_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(PERF_BASE_SOURCE['Files'],PERF_BASE_SOURCE['Bytes'],PERF_BASE_SOURCE['SHA256'])
+audit = load_exact('AUDIT_SUCCESSOR_MANIFEST.json', HISTORICAL_AUDIT_SHA)
 def exact_audit(doc, override=None):
     assert set(doc)=={'BaseEcologyCommit','HistoricalEcologyManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files','ArchivalRenames'}
     assert doc['BaseEcologyCommit']==AUDIT_BASE and doc['HistoricalEcologyManifestSHA256']==HISTORICAL_ECOLOGY_SHA
@@ -396,7 +486,7 @@ def exact_audit(doc, override=None):
         assert not path.startswith('assets/') and set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
         assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None) and r['BaseSHA256']!=r['SHA256']
         data=override[path] if override and path in override else read_path(path)
-        assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+        expected=perf_current(path,r);assert digest(data)==expected['SHA256'] and len(data)==expected['Bytes'],path
     renames={r['OldPath']:r for r in doc['ArchivalRenames']}
     assert set(renames)==set(ARCHIVAL_RENAMES) and len(renames)==len(doc['ArchivalRenames'])
     for old,new in ARCHIVAL_RENAMES.items():
@@ -405,23 +495,24 @@ def exact_audit(doc, override=None):
     return changes
 audit_changes=exact_audit(audit)
 def audit_current(path, old):
-    if path not in audit_changes:return old
-    row=audit_changes[path]
-    assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
-    return row
+    if path in audit_changes:
+        row=audit_changes[path]
+        assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+        old=row
+    return perf_current(path,old)
 
 def audit_base_bytes(path):
     if path in audit_changes:
         row=audit_changes[path];assert row['BaseSHA256'] is not None,path
         return row['BaseSHA256'],row['BaseBytes']
-    data=read_path(path);return digest(data),len(data)
+    return perf_base_bytes(path)
 
 # New source files are explicitly enumerated, never accepted by wildcard.
 def audit_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE:continue
         sha,n=audit_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -451,7 +542,7 @@ def ecology_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE:continue
         if path in ecology_changes:
             row=ecology_changes[path]
             if row['BaseSHA256'] is None:
@@ -489,7 +580,7 @@ def combat_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE:continue
         if path in combat_changes:
             row=combat_changes[path]
             if row['BaseSHA256'] is None:
@@ -542,7 +633,7 @@ def reconstructed_source_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE:continue
         if path in ret_changes:
             row=ret_changes[path]
             if row['BaseSHA256'] is None:
@@ -673,6 +764,12 @@ wrong=copy.deepcopy(refinement);wrong['Files'].append({'Path':'src/submarine/Sub
 must_fail(lambda:exact_refinement(wrong))
 wrong=copy.deepcopy(refinement);wrong['AddedCollectionArt'].append({'Path':next(p.relative_to(ROOT).as_posix() for p in original_assets if p.suffix=='.wav')})
 must_fail(lambda:exact_refinement(wrong))
+perf_path=next(p for p in perf_changes if p.startswith('src/'))
+must_fail(lambda:exact_performance(performance,{perf_path:read_path(perf_path)+b'\n'}))
+wrong=copy.deepcopy(performance);wrong['Files'].append({'Path':pass_path})
+must_fail(lambda:exact_performance(wrong))
+wrong=copy.deepcopy(performance);wrong['Files'].append({'Path':'src/aquarium/PassEntitlementService.luau'})
+must_fail(lambda:exact_performance(wrong))
 audit_path=next(p for p in audit_changes if p.startswith('src/'))
 must_fail(lambda:exact_audit(audit,{audit_path:read_path(audit_path)+b'\n'}))
 wrong=copy.deepcopy(audit);wrong['Files'].append({'Path':pass_path})
@@ -724,3 +821,5 @@ print(f'PASS exact retention successor: {len(ret_changes)} approved code/test/do
 print(f'PASS full UI refinement: {len(refined)} exact checkpoint source/test deltas, {len(added_art)} add-only collection art files; 432 immutable predecessor assets, 82 protected runtime files; historical UI/visual/audio manifests byte-identical')
 
 print(f'PASS exact audit successor: {len(audit_changes)} reviewed changes; all 442 assets and 105 exact predecessor source files preserved')
+
+print(f'PASS exact performance successor: {len(perf_changes)} reviewed changes; all 442 assets and 106 exact predecessor source files preserved')
