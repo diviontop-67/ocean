@@ -144,8 +144,8 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture,startu
   loaded[node]=value;return value
  end
  local W=localRequire(nameToInstance.WorldConfig);local model=add(world,'Model',W.WorldModelName);local f=add(model,'Folder','Plots')
- local own=add(f,'Model','Plot01');own:SetAttribute('PlotId','Plot01');own:SetAttribute('OwnerUserId',7);own:SetAttribute('PlotGeneration',1)
- local others=add(f,'Model','Plot02');others:SetAttribute('PlotId','Plot02');others:SetAttribute('OwnerUserId',8);others:SetAttribute('PlotGeneration',2)
+ local own=add(f,'Model','Plot01');own:SetAttribute('PlotId','Plot01');own:SetAttribute('OwnerUserId',7);own:SetAttribute('PlotGeneration',1);own:SetAttribute('Occupied',true)
+ local others=add(f,'Model','Plot02');others:SetAttribute('PlotId','Plot02');others:SetAttribute('OwnerUserId',8);others:SetAttribute('PlotGeneration',2);others:SetAttribute('Occupied',true)
  local function marker(p,n,pos)local x=add(p,'Part',n);x.Position=pos;return x end
  for _,plot in ipairs({own,others})do local marks=add(plot,'Folder','Markers');local pos=W.GetPlot(plot.Name).Position;marker(marks,'Entrance',pos+Vector3.new(0,3,0));marker(marks,'Register',pos+Vector3.new(0,3,4));local c=marker(marks,'AquariumContractor',pos+Vector3.new(10,3,-36));c:SetAttribute('MerchantId','AquariumContractor')end
  marker(model,'BoardingPoint',W.BoardingPoint);marker(model,'ServicesPoint',W.ServicesPoint);marker(model,'ResearchPoint',W.ResearchPoint)
@@ -188,6 +188,15 @@ local function state(revision,phase,expedition)
  return {WorldSessionId='ui-entry-world',OwnerUserId=7,Generation=2,VehicleId='sub-entry',InputEpoch=3,Revision=revision,ExpeditionId=expedition,Phase=phase,FrameId='GUPPY-01',Pose=CFrame.new(position),Position=position,DockPosition=position,DockId='Plot01',DockBusy=false,CanBoard=phase=='Docked',CanDock=false,Hull=100,HullMax=100,Shield=50,ShieldMax=50,RegionId='StormglassBasin',WaterType='Freshwater',DepthMeters=10,AutoStabilise=true}
 end
 local function key(k)return {UserInputType=Enum.UserInputType.Keyboard,KeyCode=Enum.KeyCode[k],Position=Vector3.zero}end
+local function researchProducer(f,readProfile)
+ local service=NativeRequire('../src/aquarium/ResearchProgressionService')
+ local function private()
+  local profile=table.clone(readProfile());profile.Tutorial={Skipped=true};return profile
+ end
+ return service.new({World=f.WorldConfig,WorldId='ui-entry-world',Now=f.Now,
+  Vehicle={GetState=function(_,uid)assert(uid==7);return f.Handle.SubmarineClientController:getState()end,GetPlotGeneration=function()return 1 end,IsActive=function()local s=f.Handle.SubmarineClientController:getState();return s.Phase=='Flight'or s.Phase=='Capture'end},
+  Aquarium={GetAdmission=function(_,uid)assert(uid==7);return {PlotId='Plot01',Generation=1}end,GetResearchState=private}})
+end
 do
  -- Exact optional verified source-image holder, no real uploaded ID implied.
  -- This is a test-only private instance URI and visual adapter, never native
@@ -304,7 +313,9 @@ for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do
  local before=f.Root.Position;local actionsBefore=#R.SubAction.Messages
  check(ui.Actions.guideStation('Board'),'real Board waypoint adapter');f.Tick(.26)
  local route=f.World:FindFirstChild('TT_V12LocalRoute');check(route~=nil,'one local route object');check(f.Root.Position==before and #R.SubAction.Messages==actionsBefore,'route never teleports or sends action')
- check(ui.Actions.visit('Plot02'),'map visitor adapter actual entrance');check(not ui.Actions.visit('Plot99'),'invalid plot not routed')
+ check(not ui.Actions.visit('Plot02'),'no current accepted public peer row, no fabricated route')
+ R.AquariumPlotsState.OnClientEvent:Fire({{PlotId='Plot01',OwnerUserId=7,Generation=1,Revision=10,Occupied=true,Name='My aquarium'},{PlotId='Plot02',OwnerUserId=8,Generation=2,Revision=1,Occupied=true,Name='Peer aquarium'}})
+ check(ui.Actions.visit('Plot02'),'map visitor adapter exact occupied real entrance');check(not ui.Actions.visit('Plot99'),'invalid plot not routed')
  local nav=ui.Actions.getNavigationState();check(nav and nav.Position==f.Root.Position and nav.OwnPlotId=='Plot01','docked chart shows actual admitted standing avatar and own plot, not launch point')
  local target=Vector3.new(300,-12,100);local beforeAction=#R.SubAction.Messages;local beforeMerchant=#R.MerchantOpen.Messages;local beforeOwner=#R.AquariumAction.Messages
  check(ui.Actions.setWaypoint(target,'SHELF'),'docked chart accepts actual reachable fresh-water waypoint')
@@ -323,15 +334,19 @@ for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do
  ui.Actions.capture('SelectCenter');check(capture.LastSelect==f.World.CurrentCamera.ViewportSize*.5 and capture.LastSelectSpace=='Viewport','gamepad center uses viewport coordinate')
  ui.Actions.capture('SelectPointer');check(capture.LastSelect==f.Input:GetMouseLocation() and capture.LastSelectSpace=='Viewport','desktop raw cursor uses viewport coordinate')
  local touchPoint=Vector2.new(122,178);ui.Actions.capture('SelectTouch',touchPoint);check(capture.LastSelect==touchPoint and capture.LastSelectSpace=='CoreUI','touch uses same core-safe InputObject coordinates without double subtract')
- local survey={WorldSessionId='ui-entry-world',OwnerUserId=7,PlotGeneration=1,VehicleGeneration=2,Revision=5,Sites={{Id='DeepGrottoSurvey',Position=f.WorldConfig.DeepSurveyPoint,Available=true,Completed=false}}}
- R.ResearchState.OnClientEvent:Fire(survey);local oldSurvey=table.clone(survey);oldSurvey.Revision=4;oldSurvey.Sites={{Id='PrivateMonster',Position=f.WorldConfig.MiremawAnchor,Available=true}};R.ResearchState.OnClientEvent:Fire(oldSurvey)
- local event={WorldSessionId='ui-entry-world',Revision=5,EventId='world-event-1',Kind='SiltBloom',Phase='Active',Center=Vector3.new(300,-15,100),Radius=35,RegionId='StormglassBasin',StartsAt=f.Now()-1,EndsAt=f.Now()+20}
- R.WorldEventState.OnClientEvent:Fire(event);local oldEvent=table.clone(event);oldEvent.Revision=4;oldEvent.Center=f.WorldConfig.MiremawAnchor;R.WorldEventState.OnClientEvent:Fire(oldEvent)
+ local producer=researchProducer(f,function()return p end);producer:Step({7});local survey=producer:Snapshot(7)
+ check(survey and #survey.Sites==2 and survey.Mode=='Active','actual Research service current accepted producer')
+ R.ResearchState.OnClientEvent:Fire(survey);local oldSurvey=table.clone(survey);oldSurvey.Revision=survey.Revision-1;oldSurvey.Sites={{Id='PrivateMonster',Position=f.WorldConfig.MiremawAnchor,Available=true}};R.ResearchState.OnClientEvent:Fire(oldSurvey)
+ local Env=NativeRequire('../src/aquarium/EnvironmentalEventService');local t=f.Now()-70
+ local es=Env.new({World=f.WorldConfig,WorldId='ui-entry-world',Now=function()return t end,GetActors=function()return {flight:getState()}end,Seed=1})
+ t=f.Now()-20;es:Step();t=f.Now();es:Step();local event=es:Snapshot();check(event.Phase=='Active','actual canonical environment event producer')
+ R.WorldEventState.OnClientEvent:Fire(event);local oldEvent=table.clone(event);oldEvent.Revision=event.Revision-1;oldEvent.Center=f.WorldConfig.MiremawAnchor;R.WorldEventState.OnClientEvent:Fire(oldEvent)
  local coarse={At=f.Now(),Origin=flight:getState().Position,Range=90,EndsAt=f.Now()+5,Trip=exp,VehicleId='sub-entry',Generation=2,Owner=7,WorldSessionId='ui-entry-world',Rows={{Position=Vector3.new(205,-10,-48),SignalKind='Normal',ReturnAt=f.Now(),ExpiresAt=f.Now()+5}}}
  capture.SonarProjection=coarse
  local navFlight=ui.Actions.getNavigationState();check(navFlight.Position==flight:getState().Position and navFlight.WorldSessionId=='ui-entry-world' and navFlight.ExpeditionId==exp,'chart uses actual accepted own vehicle in flight')
  check(navFlight.OwnerUserId==7 and navFlight.Sonar==coarse and navFlight.Sonar.Rows[1].Id==nil,'central chart includes only exact locally projected anonymous sonar and own scope')
- check(navFlight.SurveySites==survey.Sites and navFlight.WorldEvent==event and navFlight.Creatures==nil and navFlight.OtherPlayers==nil,'chart exposes only accepted own survey/public event, not stale/private targets')
+ local navSites=navFlight.SurveySites
+ check(navSites and #navSites==2 and navSites[1].Id==survey.Sites[1].Id and navSites[1].Position==survey.Sites[1].Position and navSites[2].Position==survey.Sites[2].Position and navSites~=survey.Sites and navFlight.WorldEvent and navFlight.WorldEvent.EventId==event.EventId and navFlight.WorldEvent.Center==event.Center and navFlight.Creatures==nil and navFlight.OtherPlayers==nil,'chart exposes detached exact accepted own survey/public event, not stale/private targets')
  local launched=ui.Actions.getWaypoint();check(launched and launched.Pending==false and launched.Position==target,'only next launch inherits explicit docked waypoint')
  check(ui.Actions.clearWaypoint()and ui.Actions.getWaypoint()==nil,'clear deletes only local chart destination')
  check(ui.Actions.setWaypoint(target,'SHELF'),'active chart route re-established')
@@ -1058,3 +1073,58 @@ do
  f.Script.Destroying:Fire()
 end
 print("V1.2 DESKTOP KEYBOARD actual entry cumulative",checks,"checks")
+
+do
+ -- Current actual owner, real occupied peer markers and public rows.
+ -- This route is purely presentational: neither a join nor owner admission.
+ local f=fixture('Keyboard',true);local R=f.Remotes;local ui=f.Handle.OverhaulUIController
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ local raw=P.New(7,1000);raw.Tier=3
+ check(Rules.Milestone(raw,'Boarded',true,1000) and Rules.ApplyOwner(raw,'SkipTutorial',{},1000),'actual player skipped after valid onboarding evidence')
+ local function dto(rev)local p=Rules.View(raw,f.Now());p.Generation=1;p.PlotId='Plot01';p.Revision=rev;return p end
+ local p=dto(20)
+ R.SubState.OnClientEvent:Fire(state(1,'Docked'));R.AquariumOwnerState.OnClientEvent:Fire(p)
+ local own={PlotId='Plot01',OwnerUserId=7,Generation=1,Revision=20,Occupied=true,Name='My aquarium'}
+ local peer={PlotId='Plot02',OwnerUserId=8,Generation=2,Revision=3,Occupied=true,Name='Peer aquarium'}
+ R.AquariumPlotsState.OnClientEvent:Fire({own,peer})
+ local plot=f.WorldModel.Plots.Plot02;local marker=plot.Markers.Entrance
+ local route=f.World:FindFirstChild('TT_V12LocalRoute')
+ local holder=f.Root.Position;local ownerWrites=#R.AquariumAction.Messages;local subWrites=#R.SubAction.Messages
+ check(ui.Actions.visit('Plot02'),'actual occupied peer guide succeeds on land')
+ f.Tick(.26);check(route.RouteMarker.Enabled and route.Position==marker.Position+Vector3.new(0,3,0),'actual peer marker not fabricated coordinate')
+ check(f.Root.Position==holder and #R.AquariumAction.Messages==ownerWrites and #R.SubAction.Messages==subWrites,'visit route is walk guidance only')
+ local replacement=table.clone(peer);replacement.Generation=3;replacement.OwnerUserId=9;replacement.Revision=1
+ R.AquariumPlotsState.OnClientEvent:Fire({replacement});f.Tick(.26)
+ check(not route.RouteMarker.Enabled and not ui.Actions.visit('Plot02'),'new DTO before physical model revokes stale route and old generation')
+ plot:SetAttribute('PlotGeneration',3);plot:SetAttribute('OwnerUserId',9)
+ check(ui.Actions.visit('Plot02'),'fresh peer matches actual occupied replacement')
+ f.Tick(.26);check(route.RouteMarker.Enabled,'fresh deliberate route')
+ marker.Parent=nil;f.Tick(.26);check(not route.RouteMarker.Enabled and not ui.Actions.visit('Plot02'),'missing streamed entrance clears guidance, never guessed')
+ marker.Parent=plot.Markers;check(ui.Actions.visit('Plot02'),'same verified marker fresh re-request')
+ local vacant={PlotId='Plot02',Generation=4,Revision=0,Occupied=false,Loading=true}
+ R.AquariumPlotsState.OnClientEvent:Fire({vacant});f.Tick(.26)
+ check(not route.RouteMarker.Enabled and not ui.Actions.visit('Plot02'),'vacant/loading peer cannot visit')
+ f.Root.Position=f.WorldConfig.GetPlot('Plot02').Position+Vector3.new(0,3,0);f.Tick(.26)
+ check(ui.Model.ViewedPlot==nil and ui.Model:mode()~='Visit','vacant/loading slot does not impersonate a real neighbor aquarium')
+ f.Root.Position=holder
+ local trip='sub-entry:trip:journal';R.SubState.OnClientEvent:Fire(state(2,'Flight',trip));f.Tick(.26)
+ check(not ui.Actions.visit('Plot02'),'at sea no misleading peer route')
+ check(ui.Actions.visit('Plot01') and ui.Actions.getWaypoint().Position==state(2,'Flight',trip).DockPosition,'actual own Home still routes real berth')
+ local producer=researchProducer(f,function()return p end);producer:Step({7});local first=producer:Snapshot(7)
+ R.ResearchState.OnClientEvent:Fire(first)
+ check(ui.Actions.guideSite('DeepGrottoSurvey') and ui.Actions.getWaypoint().Position==f.WorldConfig.DeepSurveyPoint,'actual Tier3 pre-Kraken certified Deep survey guides exact canonical point')
+ local chosen=ui.Actions.getWaypoint().Position
+ check(not ui.Actions.guideSite('SaltwaterSurvey')and not ui.Actions.guideSite('PrivateMonster')and ui.Actions.getWaypoint().Position==chosen,'wrong water/unknown surveys preserve previous valid waypoint')
+ local wrong=table.clone(first);wrong.ExpeditionId='sub-entry:trip:stale';wrong.Revision=first.Revision+10
+ R.ResearchState.OnClientEvent:Fire(wrong);check(ui.Actions.guideSite('DeepGrottoSurvey'),'foreign-trip update cannot replace accepted exact live survey')
+ f.Tick(3);check(not ui.Actions.guideSite('DeepGrottoSurvey') and ui.Actions.getWaypoint().Position==chosen and ui.Actions.getNavigationState().SurveySites==nil,'old live survey clock expires without invented marker')
+ producer:Step({7});R.ResearchState.OnClientEvent:Fire(producer:Snapshot(7));check(ui.Actions.guideSite('DeepGrottoSurvey'),'fresh authoritative survey restores guidance')
+ check(Rules.Milestone(raw,'Survey','DeepGrottoSurvey',f.Now()),'genuine durable survey completion fixture')
+ p=dto(21);R.AquariumOwnerState.OnClientEvent:Fire(p)
+ check(not ui.Actions.guideSite('DeepGrottoSurvey'),'accepted confirmed history overrides old live Available')
+ local projection=ui.Actions.getNavigationState().SurveySites;local deep=projection and projection[2]
+ check(deep and deep.Completed==true and not deep.Available and deep.Position==f.WorldConfig.DeepSurveyPoint,'chart projection merges durable completed evidence without new coordinates')
+ check(#R.SubAction.Messages==subWrites and #R.AquariumAction.Messages==ownerWrites,'all chart/peer actions are local; no authority change')
+ f.Script.Destroying:Fire()
+end
+print("V1.2 WAVE2 actual navigation/Journal entry cumulative",checks,"checks")

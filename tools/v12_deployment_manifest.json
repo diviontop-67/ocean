@@ -478,6 +478,26 @@
       "class": "ModuleScript"
     },
     {
+      "source": "src/overhaul_ui/OverhaulUIGarageViews.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIGarageViews",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUICollectionViewRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUICollectionViewRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUIJournalViews.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIJournalViews",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUIJournalRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIJournalRules",
+      "class": "ModuleScript"
+    },
+    {
       "source": "src/overhaul_ui/OverhaulUIHudIconArt.luau",
       "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIHudIconArt",
       "class": "ModuleScript"

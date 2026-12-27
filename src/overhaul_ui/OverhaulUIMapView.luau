@@ -467,6 +467,7 @@ function View:_layout(force)
  self.Status.TextSize=w<350 and 11 or 13
  local fit=Rules.Fit(self.Bounds,math.max(1,w-10),math.max(1,h-strip-15))
  local chartW=fit and fit.W or w-10
+ local chartH=fit and fit.H or math.max(1,h-strip-15)
  self.NarrowMap=chartW<430;self.TinyChart=chartW<280
  if self.Compass then self.Compass.Size=UDim2.fromOffset(self.TinyChart and 27 or 46,self.TinyChart and 27 or 46)end
  if self.EventBadge then
@@ -485,6 +486,31 @@ function View:_layout(force)
   row.Label.Size=UDim2.fromOffset(width,16)
   row.Label.Position=UDim2.fromScale(math.clamp(row.Data.X+row.Data.W*.5,half,math.max(half,1-half)),row.Data.Y+.014)
   if row.Depth then row.Depth.Visible=not self.NarrowMap end
+ end
+ -- Keep the real Saltglass title and its certificate restriction on
+ -- separate pixel-spaced rows. Scale-only anchors used to overlap at
+ -- every short landscape size; these text offsets never alter geography.
+ local salt=self.ZoneLabels.SaltglassReach
+ local access=self.AccessCaptions.SaltglassReach
+ if salt and access then
+  local namePos=salt.Label.Position
+  local region=access.Region
+  local rowH=if self.NarrowMap and chartH<180 then 10 else 12
+  salt.Label.Size=UDim2.fromOffset(salt.Label.Size.X.Offset,rowH)
+  salt.Label.Position=UDim2.new(namePos.X.Scale,0,region.Y,1+rowH/2)
+  local captionW=math.max(1,math.floor(region.W*chartW-4))
+  access.Label.Position=if self.NarrowMap then UDim2.new(namePos.X.Scale,0,region.Y,2+rowH*1.5)
+   else UDim2.fromScale(namePos.X.Scale,region.Y+region.H*.50)
+  access.Label.Size=UDim2.fromOffset(captionW,rowH)
+  self.SaltCaptionText=if not self.NarrowMap then "SALT CERT REQUIRED"
+   elseif captionW>=64 then "SALT LOCKED" else "LOCKED"
+  if salt.Depth then
+   -- On wide charts the mid-cove caption fits between the real reef
+   -- landmark and the surveyed site. Keep depth in the open southeast
+   -- margin, away from the gate and the other public labels.
+   salt.Depth.Size=UDim2.fromOffset(54,10)
+   salt.Depth.Position=UDim2.fromScale(region.X+region.W*.77,region.Y+region.H*.93)
+  end
  end
  if self.OwnArrow then self.OwnArrow.Size=UDim2.fromOffset(self.TinyChart and 20 or 28,self.TinyChart and 20 or 28)end
  if self.WaypointMark then self.WaypointMark.Size=UDim2.fromOffset(self.TinyChart and 18 or 25,self.TinyChart and 18 or 25)end
@@ -630,7 +656,7 @@ function View:Update(state)
  for _,row in pairs(self.AccessCaptions or {})do
   local allowed=Rules.RegionAccess(self.Config,state,row.Region)
   setVisible(row.Label,allowed==false)
-  row.Label.Text=if row.Region.WaterType=="Saltwater" then "SALT CERT REQUIRED" else "FRESH CERT REQUIRED"
+  row.Label.Text=if row.Region.WaterType=="Saltwater" then (self.SaltCaptionText or "SALT CERT REQUIRED") else "FRESH CERT REQUIRED"
  end
  local deep=self.ZoneLabels and self.ZoneLabels.DeepGrotto
  if deep and deep.Depth and finite(deep.Data.DeepPressureBelowY) then

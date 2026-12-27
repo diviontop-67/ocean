@@ -1,0 +1,257 @@
+{
+  "BaseHudWave1Commit": "eec2c625266bb9212aa18fcfbf24dc0cff916c13",
+  "HistoricalHudWave1ManifestSHA256": "d440ba34689e291e1b4c65fe658112515c6e54b6cf217b55ffdeca3aadc765ca",
+  "Scope": "Supported aquarium, gallery, journal, garage, chart, title, lobby and public-visit screens only, with real validated actions. Exact preceding exploration HUD/native startup fix retained; all 442 prior media assets preserved; no new monetization/private data/reward authority.",
+  "BaseAssetTree": {
+    "Files": 442,
+    "Bytes": 288250723,
+    "SHA256": "596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070"
+  },
+  "BaseSourceTree": {
+    "Files": 113,
+    "Bytes": 2871226,
+    "SHA256": "e46a63d30c84997dd87e5b2ee4ff811d1345aca7f1ee02481a83210e5628cf70"
+  },
+  "Files": [
+    {
+      "Path": "docs/overhaul/HUD_WAVE2_COLLECTION.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3866,
+      "SHA256": "5944ad236fe482d9903d79aed5f7ccbb009d3e3b578c6e92f00800fecfe947d0",
+      "Reason": "Wave 2 scope and actual source-backed audit and runtime evidence."
+    },
+    {
+      "Path": "docs/overhaul/HUD_WAVE2_JOURNAL.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 5868,
+      "SHA256": "b1743e634c6bc50bd29b68d56adeb7e27ae68187a79049ed5ac7016db6a6ece2",
+      "Reason": "Wave 2 scope and actual source-backed audit and runtime evidence."
+    },
+    {
+      "Path": "docs/overhaul/HUD_WAVE2_RUNTIME_QA.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 2803,
+      "SHA256": "b56348ef048a20928e7c8d1fbfe2bdafb18605b1185b3b61126b64d6b246f611",
+      "Reason": "Wave 2 scope and actual source-backed audit and runtime evidence."
+    },
+    {
+      "Path": "docs/overhaul/HUD_WAVE2_TITLE_NAVIGATION.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4038,
+      "SHA256": "c3ff3399dc9bc366f48a7ebd5fc7cb79836ac8d12f29ef24dd2b852d617e2f0c",
+      "Reason": "Wave 2 scope and actual source-backed audit and runtime evidence."
+    },
+    {
+      "Path": "src/aquarium/ResearchProgressionService.luau",
+      "BaseBytes": 18016,
+      "BaseSHA256": "81dec1f82f3473ca48d0f00068d13d647aa78b16a39d1ed7f93e42a97a0572f4",
+      "Bytes": 19299,
+      "SHA256": "b52d7c2fc1e283a63a2e05d8e464d463dbd6af92417c85331cd5ef11b4cf4424",
+      "Reason": "Additive exact research snapshot scope and confirmed history; no reward or persistence authority change."
+    },
+    {
+      "Path": "src/menu/MenuUI.luau",
+      "BaseBytes": 209762,
+      "BaseSHA256": "acdd9fa805423f3c85f2df5c212454c0aade734663939076fb6539826e36ae43",
+      "Bytes": 219894,
+      "SHA256": "17ffb84aa9568c2e7573775d517df6332ede606a5c5d04f291babb3b6b5f4525",
+      "Reason": "Genuine scoped marker routes, title/mobile/lobby accessibility and stable navigation; no new claims or purchases."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUICollectionViewRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 9708,
+      "SHA256": "68972d3d487c15ac4fabb4a6e85c2e510b2328f360939899e91bdbd7b4a6d424",
+      "Reason": "Reference-led honest collection, garage, aquarium, journal and chart presentation; integration with exact predecessor HUD."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "BaseBytes": 57770,
+      "BaseSHA256": "88e32fd2461329d015715778ef68a822dd79f4bb88e907a0dc1d044690ff4675",
+      "Bytes": 61177,
+      "SHA256": "ee38c507a7a0046a68e43d638f852a623f9a3777dce0bbece684fe95199a137c",
+      "Reason": "Reference-led honest collection, garage, aquarium, journal and chart presentation; integration with exact predecessor HUD."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 151334,
+      "BaseSHA256": "48f7ed5fe341962ee169489182142f6469c3623ba0af9ff2c4a3b2532ce940e5",
+      "Bytes": 153423,
+      "SHA256": "98633e8ba673058ef0eb881ea267ed29f8697b49d2392fc02d89a65fc1a18099",
+      "Reason": "Reference-led honest collection, garage, aquarium, journal and chart presentation; integration with exact predecessor HUD."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIGarageViews.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 9118,
+      "SHA256": "eb30baec18af9eb276c0d22a0e99749733612017b411fac6bb728be55c5804fb",
+      "Reason": "Reference-led honest collection, garage, aquarium, journal and chart presentation; integration with exact predecessor HUD."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIJournalRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 18421,
+      "SHA256": "3a5b31c4179343afd4330081d720412b5e3fd894d934a85732e543260a5e053a",
+      "Reason": "Reference-led honest collection, garage, aquarium, journal and chart presentation; integration with exact predecessor HUD."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIJournalViews.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 29149,
+      "SHA256": "be9abfc56f1451d9f4fd43ace180511f515cf7dea12c6946a3f0bfdb7098bbae",
+      "Reason": "Reference-led honest collection, garage, aquarium, journal and chart presentation; integration with exact predecessor HUD."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMapView.luau",
+      "BaseBytes": 47781,
+      "BaseSHA256": "ebf16607438334b4c927799ce58201ddb96e699e2b1457e18fd2a3e249bec407",
+      "Bytes": 49211,
+      "SHA256": "2e0778fbd2cf6b9ec613d57d2fd9501624330cbec5c22fb616b2de6a1364d8bc",
+      "Reason": "Reference-led honest collection, garage, aquarium, journal and chart presentation; integration with exact predecessor HUD."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIModel.luau",
+      "BaseBytes": 60301,
+      "BaseSHA256": "a20a4248c2cece19e62b7f2409d0bd310930ea06c9cde5524314eb80f351b359",
+      "Bytes": 60398,
+      "SHA256": "37bd3b62b3c271efd2456e64ff83c8db74a05a807f7ec6140d908ddcde5c730b",
+      "Reason": "Reference-led honest collection, garage, aquarium, journal and chart presentation; integration with exact predecessor HUD."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIViews.luau",
+      "BaseBytes": 94704,
+      "BaseSHA256": "7756d14804e56439ee9c6cda970041af92c01ecedbabc33bd4bded76532df1c0",
+      "Bytes": 88318,
+      "SHA256": "6adc7a04475f06c090278eff635d10861e0aaa3f60f1247246a5a5b18028d9d2",
+      "Reason": "Reference-led honest collection, garage, aquarium, journal and chart presentation; integration with exact predecessor HUD."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 56368,
+      "BaseSHA256": "18b5b729cb73890de565058ad2508d70fa0421fbb3415eebceb2d1645a125212",
+      "Bytes": 59419,
+      "SHA256": "c30a9485d1f4da8db4574f7d69773caca0d017cf594b8cb257cb56b8186123e1",
+      "Reason": "Genuine scoped marker routes, title/mobile/lobby accessibility and stable navigation; no new claims or purchases."
+    },
+    {
+      "Path": "tests/test_overhaul_v12_ui.luau",
+      "BaseBytes": 38789,
+      "BaseSHA256": "bb2676a0106cddad377e8a4757d994e4a3690846438b6ab34d500fdadab9c1c6",
+      "Bytes": 39513,
+      "SHA256": "47e7be7f838430b0d8ae2d67e641ad36a6a39f82d0628916b06059a7c8b065dd",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 19350,
+      "BaseSHA256": "bc71d0460524a3171644260c49fa3201000d5553ef1f9ac47a7e06a1882d4c0e",
+      "Bytes": 20740,
+      "SHA256": "795e0dcdbf0b72d934e3e71bc5f2644c2d1ad23226a50278a80b3933e7a86bbc",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_audit_ui_return_board.luau",
+      "BaseBytes": 17500,
+      "BaseSHA256": "e7ee6b63d25fd1a553b193a0f95e8d668b9c0a5a3c737803efc72a1ae2f02830",
+      "Bytes": 17720,
+      "SHA256": "c24c06918ad7809861cd8df53c51002e42db6b563f761411e6ba01280700ad02",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": 129962,
+      "BaseSHA256": "0eace6b9801d2f93475197d6e27999ef7ab9d20df4d3f1671a584328f9448a0e",
+      "Bytes": 136955,
+      "SHA256": "66e0529493438160b5c2e332ad65eb2bf547158df36fc7e5f2e575fcc85beefc",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_collection_ui.luau",
+      "BaseBytes": 28985,
+      "BaseSHA256": "f7650a59961f262cf487b0ef7df999df606204e8880354d617b650c05737bc56",
+      "Bytes": 35118,
+      "SHA256": "198de03e412a7f695b685ce27bc4ccf7fd58985af6aa6b9d6924bdf2405cb788",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_collection_view_rules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 13795,
+      "SHA256": "a1dfeef16e7d97a4810d56adfe8df32927aad5ceb423c1969d71057955ec9945",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_garage_loadout_views.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 14458,
+      "SHA256": "fa3b2e97e1d27503e7fcbf73a696d25c08c1f049ea1590bf7ad5dc8776887136",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_journal_rules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 17970,
+      "SHA256": "6a4aa67c83881f9d11199a771a4e38207a10b2e454fc83c852e178fc8b9ffcaf",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_journal_views.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 21562,
+      "SHA256": "3127304f10af2a63de3ce74995914799a910af68ead1d515247e9d16328e5201",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_title_touch_lobbies.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 16455,
+      "SHA256": "f7720c9682c47d3a2527ebc04c61ffb7235dc9fe49be33c0f19852018300cb1b",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_ui_map_view.luau",
+      "BaseBytes": 17005,
+      "BaseSHA256": "8da4b1620393f2e53513f4cc8ddf7991192b83bebaf90d76bc2a48b0a67a8677",
+      "Bytes": 19722,
+      "SHA256": "7f7096359feb3ea982fee1279d203bbaa958507ed9943b0665bc17e48747ccd5",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 52330,
+      "BaseSHA256": "aefbac609b0d91d59b157ba1e4f40a3011d267c55ec86487babbd771187e3c18",
+      "Bytes": 57324,
+      "SHA256": "a748ecc429810bfe84cc311afc4d49699930baa40d5d43a58fcd149f3a5b6148",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "BaseBytes": 152184,
+      "BaseSHA256": "60cfea959657db080962ce2d7d1c1d8a9c5d11248fbb605b946b47521a8dd99c",
+      "Bytes": 160760,
+      "SHA256": "8e5b3987c3c2f61051a6e12288c56e34c998e0eb772a7f4b2099cc9e7d2a044b",
+      "Reason": "Actual widget/authority regressions and exact historical source/media preservation."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 20620,
+      "BaseSHA256": "23311fe84e193a82a2ad024f1352779a05210533e6938b65bcd84664aca71c2f",
+      "Bytes": 21380,
+      "SHA256": "1d10708acf682c9c4b3e65f5f10d76cc08b6f46d6177f3ac76c08e1e7807c2fd",
+      "Reason": "Explicit native deployment mapping for new UI helpers."
+    }
+  ]
+}

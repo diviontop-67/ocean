@@ -171,6 +171,47 @@ chk(chart.TinyChart and not chart.TinyDetail[1].Visible,"844 landscape hides onl
 chart:SetRect(actualBody(720,320));chart:Update(state)
 chk(chart.TinyChart and chart.Host.AbsoluteSize.Y>150 and chart.WaypointMark.Visible and chart.OwnArrow.Visible and chart.Status.Text:find("430 studs") and not chart.Status.Text:find("357"),"720x320 compact chart remains navigable and exact")
 preview.TinyLandscape=serial(chart.Object)
+-- The public Saltglass title and genuine certificate restriction are
+-- separate readable rows, including the actual short landscape chart.
+-- Regression: they formerly shared a single line at every viewport.
+local savedRect=actualBody(720,320)
+local function saltLabels(w,h)
+ viewport._fixed=actualBody(w,h);chart:SetRect(viewport._fixed)
+ local locked=table.clone(state);locked.Frame=Sub.getFrame("GUPPY-01");locked.FrameId="GUPPY-01";locked.Waypoint=nil;locked.WorldEvent=nil;chart:Update(locked)
+ local name=chart.ZoneLabels.SaltglassReach.Label
+ local restriction=chart.AccessCaptions.SaltglassReach.Label
+ local depth=chart.ZoneLabels.SaltglassReach.Depth
+ local nameRect,lockRect=rect(name),rect(restriction)
+ chk(name.Visible and name.Text:find("SALTGLASS",1,true)~=nil and restriction.Visible,"actual Saltglass title and locked caption")
+ chk(nameRect.Y+nameRect.H+1<=lockRect.Y,"separate title and certificate rows at "..w.."x"..h)
+ chk(Layout.inside(nameRect,rect(chart.Canvas)) and Layout.inside(lockRect,rect(chart.Canvas)),"both salt labels within chart")
+ chk(not depth.Visible or lockRect.Y+lockRect.H+1<=rect(depth).Y,"visible floor depth does not cover restriction")
+ chk(restriction.Text=="LOCKED" or restriction.Text=="SALT LOCKED" or restriction.Text=="SALT CERT REQUIRED","readable truthful certificate copy")
+ local saltRegion=chart.RegionGui.SaltglassReach.Object
+ chk(Layout.inside(lockRect,rect(saltRegion)),"certificate caption remains within saltwater region")
+ local reef=chart.LandmarkLabels.ReefArch
+ local survey=chart.SurveyGui.SaltwaterSurvey
+ for _,mark in ipairs({reef.Marker,reef.Text,survey.Object,survey.Text})do
+  if mark.Visible and mark.Parent.Visible then
+   chk(not Layout.overlap(nameRect,rect(mark)) and not Layout.overlap(lockRect,rect(mark)),"salt labels do not obscure actual public landmarks/surveys")
+   chk(not depth.Visible or not Layout.overlap(rect(depth),rect(mark)),"salt depth does not obscure actual public landmarks/surveys")
+  end
+ end
+ local saved=serial(chart.Object)
+ locked.Frame=Sub.getFrame("KRAKEN-04");locked.FrameId="KRAKEN-04";chart:Update(locked)
+ chk(not restriction.Visible and name.Visible and name.Text:find("SALTGLASS",1,true)~=nil,"dual-certified frame clears only lock caption")
+ return saved
+end
+preview.LockedDesktop=saltLabels(1366,768)
+preview.LockedLandscape844=saltLabels(844,390)
+preview.LockedLandscape720=saltLabels(720,320)
+preview.LockedLandscape640=saltLabels(640,360)
+preview.LockedPortrait390=saltLabels(390,844)
+-- Tablet / shorter desktop windows sweep near the wide-detail breakpoint.
+for h=550,650,10 do saltLabels(1024,h)end
+saltLabels(768,1024)
+viewport._fixed=savedRect;chart:SetRect(savedRect);chart:Update(state)
+
 local minRect=rect(chart.Canvas);local tinyTarget=V3.new(280,-11,100);local tu,tv=M.Project(chart.Bounds,tinyTarget)
 local beforeTiny=count
 clock=clock+2;local tinyTouch={UserInputType=rb.Enum.UserInputType.Touch,Position=V3.new(minRect.X+minRect.W*tu,minRect.Y+minRect.H*tv,0)}

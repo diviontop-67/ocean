@@ -6,6 +6,7 @@
 -- explicit; undiscovered cards reveal no species-specific art or identity.
 local T=if script then require(script.Parent.OverhaulUITheme) else nil
 local U=if script then require(script.Parent.OverhaulUIModel) else require('./OverhaulUIModel')
+local ViewRules=if script then require(script.Parent.OverhaulUICollectionViewRules) else require('./OverhaulUICollectionViewRules')
 local Creatures=if script then require(game:GetService('ReplicatedStorage'):WaitForChild('SubcaptureShared'):WaitForChild('CreatureCatalog')) else require('../subcapture/CreatureCatalog')
 local V={}
 local P=T and T.Colors or nil
@@ -29,7 +30,7 @@ function V.date(n)
  -- Actual Workspace:GetServerTimeNow is Unix seconds. Old test/legacy
  -- relative clock values do not become misleading dates in Jan 1970.
  if not int(n,946684800,4102444800) then return 'Date unavailable' end
- local ok,date=pcall(os.date,'!*t',n)
+ local ok,date=pcall(function()return os.date('!*t',n)end)
  local months={'Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'}
  if ok and type(date)=='table' and int(date.month,1,12) and int(date.day,1,31) and int(date.year,2000,2100)then return string.format('%02d %s %04d UTC',date.day,months[date.month],date.year)end
  return 'Date unavailable'
@@ -39,7 +40,9 @@ function V.indexRows(profile,cat)
  local tanks=dict(dict(p.Aquarium).Tanks)
  for id,s in pairs(dict(p.Specimens))do
   if type(s)=='table' and species(cat,s.SpeciesId) and int(s.Count,1,7) then
-   held[s.SpeciesId]=(held[s.SpeciesId]or 0)+s.Count
+   -- Unresolved crash escrow is conditional recovery, not current owned
+   -- stock. FishIndex still retains the real lifetime discovery.
+   if s.Location=='Stored'or s.Location=='Exhibited'or s.Location=='Pod'then held[s.SpeciesId]=(held[s.SpeciesId]or 0)+s.Count end
    local tank=s.TankId and tanks[s.TankId]
    if s.Location=='Exhibited' and type(tank)=='table' and tank.SpecimenId==id then displayed[s.SpeciesId]=(displayed[s.SpeciesId]or 0)+s.Count end
   end
@@ -125,27 +128,28 @@ function V.cargo(profile,vehicle,capture,cat)
  local syncing=foreign or missingMass or not used or not usedMass or not num or neq(used,regular) or neq(usedMass,mass) or neq(num,fish) or neq(boss,large) or neq(bossMass,giantMass) or neq(bossNum,giantFish)
  return {Active=true,Ready=true,Rows=rows,Syncing=syncing,PodCount=used,PodCapacity=cap,MassKg=usedMass,CapacityKg=capMass,FishCount=num,LargeCount=boss,LargeCapacity=bossCap,LargeMassKg=bossMass,LargeCapacityKg=bossCapMass,LargeFishCount=bossNum,OverLimit=source.CargoOverLimit==true}
 end
--- The server apportions its canonical capped base pool across actual
--- exhibited entries. UI reads that estimate only for the exact assigned
--- tank; it never multiplies a school or invents per-fish revenue.
-function V.income(profile,item)
- local a=dict(dict(profile).Aquarium);local tank=item and item.TankId and dict(a.Tanks)[item.TankId]
- local displayed=item~=nil and item.Location=='Exhibited' and type(tank)=='table' and tank.SpecimenId==item.Id
- local rate=if finite(a.CoinsPerMin) and a.CoinsPerMin>=0 then a.CoinsPerMin else nil
- local share=if not displayed then 0 elseif rate and int(item.EstimatedCoinsPerMin,0,rate) then item.EstimatedCoinsPerMin else nil
- return {Displayed=displayed,PoolCoinsPerMin=rate,EstimatedCoinsPerMin=share,SpecimenCoinsPerSecond=if share~=nil then share/60 else nil,BaseAppeal=item and item.AttractionPoints or nil}
+-- The server apportions its capped base pool across actual exhibits. Resolve
+-- the current accepted specimen by ID; a previously rendered row is not
+-- authority for location, tank assignment, or its next estimated income.
+function V.income(profile,item,cat)
+ local a=dict(dict(profile).Aquarium)
+ local rate=if int(a.CoinsPerMin,0,1e12)then a.CoinsPerMin else nil
+ if not item then return {PoolCoinsPerMin=rate}end
+ local current=dict(dict(profile).Specimens)[item.Id]
+ if type(current)~='table'or current.SpeciesId~=item.SpeciesId then return {Status='Unavailable',Text='Income unavailable'}end
+ local inc=ViewRules.Income(profile,item.Id,cat)
+ inc.EstimatedCoinsPerMin=inc.PerMinute;inc.SpecimenCoinsPerSecond=inc.PerSecond
+ inc.BaseAppeal=if finite(current.AttractionPoints)then current.AttractionPoints else nil
+ return inc
 end
-function V.incomeShareText(inc,item)
- if inc.Displayed and inc.EstimatedCoinsPerMin~=nil then return 'Est. base income: '..exact(inc.EstimatedCoinsPerMin)..' Coins/min'..(if item.Count>1 then ' · school total' else '') end
- if inc.Displayed then return 'Income: shared aquarium pool'..(if item.Count>1 then ' · one school entry' else '') end
- if item.Location=='Exhibited' then return 'Display status updating' end
- return 'Income: 0 Coins/s'..(if item.Count>1 then ' · one school entry' else '')
+function V.incomeShareText(inc,_item)
+ return inc.Text or 'Income unavailable'
 end
 function V.poolRateText(perMinute)
- if not int(perMinute,0,1e12) then return 'Aquarium income updating' end
- if perMinute%60==0 then return 'Aquarium avg: '..exact(perMinute/60)..' Coins/s' end
- local seconds=string.format('%.2f',perMinute/60):gsub('0$',''):gsub('%.$','')
- return 'Aquarium avg: '..(if perMinute%3==0 then ''else '~')..seconds..' Coins/s ('..exact(perMinute)..'/min)'
+ local rate=ViewRules.Rate(perMinute)
+ if not rate then return 'Aquarium income updating' end
+ if perMinute%60==0 then return 'Aquarium avg: '..rate.SecondsLabel end
+ return 'Aquarium avg: '..rate.Text
 end
 -- Native layout. Use semantic dark UI palette so every label stays legible
 -- when the broader interface's palette is refined. No asset IDs.
@@ -359,21 +363,43 @@ end
 local function realOwner(s,action,payload)
  return s.Model.Pending==nil and type(s.Actions.owner)=='function' and s.Model:canOwnerAction(action,payload)
 end
+local function collectionScope(s)
+ local p=s.Model.Private;local c=s.Model.Context
+ return {OwnerUserId=s.Model.UserId,Generation=p and p.Generation,PlotId=p and p.PlotId,Mode=s.Model:mode(),OwnPlot=c.OwnPlot==true,NearTankId=c.NearTankId,Busy=s.Model.Pending~=nil}
+end
+local function tankContext(s,item)
+ return ViewRules.TankContext(s.Model.Private,item.Id,collectionScope(s),s.Catalog)
+end
 local function permitted(s,item,action,payload)
  local current=rowOf(item.Id,dict(dict(s.Model.Private).Specimens)[item.Id],s.Catalog)
  if not current or current.SpeciesId~=item.SpeciesId or current.Location=='Pod' or current.Location=='CrashEscrow' or not realOwner(s,action,payload)then return false end
- if action=='Exhibit' then
-  local tank=dict(dict(s.Model.Private.Aquarium).Tanks)[payload.TankId]
-  return tank~=nil and current.Location~='Pod'and (not tank.SpecimenId or tank.SpecimenId==current.Id)and V.compatible(s.Catalog,current,payload.TankId,tank.WaterType)==true
- elseif action=='Store' or action=='Feature'then return current.Location=='Exhibited'
- elseif action=='Sell'then return current.Sellable and current.SaleCoins==item.SaleCoins and payload.Confirm==true
+ local context=tankContext(s,current)
+ if context.Status=='ReadOnly'or context.Status=='Busy'or context.Status=='Updating'or context.Status=='Unavailable'then return false end
+ if action=='Exhibit' then return context.ExhibitHereTankId==payload.TankId
+ elseif action=='Store' or action=='Feature'then return current.Location=='Exhibited'and context.ManageHere==true
+ elseif action=='Sell'then return current.Sellable and current.SaleCoins==item.SaleCoins and current.SalePreviewCoins==item.SalePreviewCoins and payload.Confirm==true
  elseif action=='FavouriteSpecimen'then return type(payload.Favourite)=='boolean' and current.Favourite~=payload.Favourite end
  return false
 end
 local function action(s,item,kind,extra)
  local p={SpecimenId=item.Id};for k,v in pairs(extra or {})do p[k]=v end
  local session=s.Model.SessionId;local private=s.Model.Private;local generation=private and private.Generation;local plot=private and private.PlotId
- return permitted(s,item,kind,p),function()local current=s.Model.Private;if current and s.Model.SessionId==session and current.Generation==generation and current.PlotId==plot and permitted(s,item,kind,p)then s:owner(kind,p)end end
+ return permitted(s,item,kind,p),function()
+  local current=s.Model.Private
+  if kind=='Sell'and(s.SaleConfirm~=item.Id or s.Model.SelectedSpecimen~=item.Id)then return end
+  if current and s.Model.SessionId==session and current.Generation==generation and current.PlotId==plot and permitted(s,item,kind,p)then s:owner(kind,p)end
+ end
+end
+local function guideTank(s,item,tankId)
+ local private=s.Model.Private;local session=s.Model.SessionId
+ local gen,plot=private and private.Generation,private and private.PlotId
+ return function()
+  local p=s.Model.Private
+  if not p or p.Generation~=gen or p.PlotId~=plot or s.Model.SessionId~=session
+   or s.Model.SelectedSpecimen~=item.Id or tankContext(s,item).GuideTankId~=tankId
+   or type(s.guideCollectionTank)~='function'then return end
+  s:guideCollectionTank(tankId)
+ end
 end
 local function ensureScope(s)
  local p=s.Model.Private;local scope=tostring(s.Model.SessionId)..'/'..tostring(p and p.Generation)..'/'..tostring(p and p.PlotId)
@@ -423,7 +449,7 @@ local function closeGallery(s,field,fn)
   if pos and s.Body then s.Body.CanvasPosition=pos end
  end
 end
-local function galleryTile(s,row,name,item,layout,col,actionName,callback,caught)
+local function galleryTile(s,row,name,item,layout,col,actionName,callback,caught,public)
  local known=item.Discovered~=false
  local tone=if known then hue(item.Rarity)else rgb(106,139,171)
  local tile=T.panel(row,name,'dark');tile.Position=UDim2.fromOffset(col*(layout.CellWidth+layout.Gap),0);tile.Size=UDim2.fromOffset(layout.CellWidth,layout.CellHeight);tile.ZIndex=3;tile.BackgroundTransparency=0;tile:SetAttribute('HUDTransparency',0)
@@ -437,18 +463,18 @@ local function galleryTile(s,row,name,item,layout,col,actionName,callback,caught
   local qty=T.make('Frame',frame,{Name='QuantityBadge',Position=UDim2.fromOffset(5,5),Size=UDim2.fromOffset(44,21),BackgroundColor3=rgb(8,28,44),BorderSizePixel=0,ZIndex=frame.ZIndex+7});T.round(qty,6);T.edge(qty,tone,1.8,0)
   local text=T.label(qty,'×'..exact(count),12,{Bold=true,X=Enum.TextXAlignment.Center,Color=P.White});text.Size=UDim2.fromScale(1,1)
  end
- local status=if not known then 'Undiscovered' elseif caught then (if item.Displayed>0 then 'On display'elseif item.Owned>0 then 'Owned'else 'Recorded') else LOC[item.Location]or 'Unknown'
+ local status=if not known then 'Undiscovered' elseif public then (if item.Featured then 'Featured'else 'On display')elseif caught then (if item.Displayed>0 then 'On display'elseif item.Owned>0 then 'Owned'else 'Recorded') else LOC[item.Location]or 'Unknown'
  local title=if known then item.Name..(if item.Favourite then ' ★' else '') else '???'
  local extra=T.textExtra()
  label(tile,'Name',title,if layout.CellWidth<126 then 14 else 16,0,layout.ArtHeight+6,1,21+extra,{Bold=true,Color=P.HudText,Offset=5,Width=-10,X=Enum.TextXAlignment.Center})
- local meta=if known then item.Rarity..' · '..status else status
- if known and not caught and item.Location=='Exhibited' then
-  local inc=V.income(s.Model.Private,item)
-  if inc.Displayed and inc.EstimatedCoinsPerMin~=nil then
-   -- Preserve the approved rarity/location label and actual picture grid.
-   -- Only a real displayed entry earns this small estimated base badge.
-   local badge=T.make('Frame',frame,{Name='IncomeEstimateBadge',Position=UDim2.new(1,-77,1,-25),Size=UDim2.fromOffset(72,20),BackgroundColor3=rgb(8,28,44),BorderSizePixel=0,ZIndex=frame.ZIndex+7});T.round(badge,6);T.edge(badge,P.Mint,1.5,.05)
-   local txt=T.label(badge,'~'..U.coins(inc.EstimatedCoinsPerMin)..'/min',11,{Name='IncomeEstimate',Bold=true,X=Enum.TextXAlignment.Center,Color=P.Mint});txt.Size=UDim2.fromScale(1,1)
+ local meta=if public then (if item.Featured then 'Featured · 'else '')..(pretty(item.TankId):gsub('^Tank ','')) elseif known then item.Rarity..' · '..status else status
+ if known and not caught and not public and item.Location=='Exhibited' then
+  local inc=V.income(s.Model.Private,item,s.Catalog)
+  if inc.Displayed and inc.Badge and layout.CellWidth>=106 then
+   -- Preserve the approved picture grid; only actual displayed entries
+   -- have an estimate badge. Exact minute/seconds and school total in detail.
+   local badge=T.make('Frame',frame,{Name='IncomeEstimateBadge',Position=UDim2.new(1,-91,1,-25),Size=UDim2.fromOffset(86,20),BackgroundColor3=rgb(8,28,44),BorderSizePixel=0,ZIndex=frame.ZIndex+7});T.round(badge,6);T.edge(badge,P.Mint,1.5,.05)
+   local txt=T.label(badge,inc.Badge,11,{Name='IncomeEstimate',Bold=true,X=Enum.TextXAlignment.Center,Color=P.Mint});txt.Size=UDim2.fromScale(1,1)
   end
  end
  label(tile,'Status',meta,if layout.CellWidth<126 then 11 else 12,0,layout.ArtHeight+27+extra,1,17+extra,{Color=tone,Offset=4,Width=-8,X=Enum.TextXAlignment.Center})
@@ -462,6 +488,60 @@ local function galleryTile(s,row,name,item,layout,col,actionName,callback,caught
  end
  return tile
 end
+local function columns(width)
+ return if width>=690 then 4 elseif width>=520 then 3 elseif width>=310 then 2 else 1
+end
+local function rowHeight(items,width,extra)
+ return math.ceil(#items/columns(width))*(50+extra)
+end
+local function actionsRow(p,items,width,y,extra)
+ local max=columns(width)
+ for start=1,#items,max do
+  local count=math.min(max,#items-start+1);local step=1/count
+  local top=y+math.floor((start-1)/max)*(50+extra)
+  for i=1,count do
+   local a=items[start+i-1]
+   button(p,a.Name,a.Text,a.On,a.Fn,a.Style,(i-1)*step,top,step,44+extra,if i==1 then 12 else 4,if count==1 then -24 elseif i==1 or i==count then -16 else -8)
+  end
+ end
+end
+local function heroFacts(p,item,body,top,extra,fields)
+ local width=body.Size.X.Offset;local wide=width>=520
+ local artW=if wide then math.clamp(math.floor((width-30)*.33),136,300)else 80
+ local total=0;for _,field in ipairs(fields)do total+=field.Height+extra end
+ local artH=if wide then math.min(total,math.floor(artW*.74)+12)else 80
+ heroArt(item.View,p,item.Fish,12,top,artW,artH)
+ if wide then
+  local x=artW+25;local y=top
+  for _,field in ipairs(fields)do
+   label(p,field.Name,field.Text,field.Size,0,y,1,field.Height+extra,{Bold=field.Bold,Color=field.Color,Offset=x,Width=-x-12,Wrap=true})
+   y+=field.Height+extra
+  end
+  return math.max(artH,total)
+ end
+ local y=top;local x=104
+ for i,field in ipairs(fields)do
+  if i<=2 then
+   label(p,field.Name,field.Text,field.Size,0,y,1,field.Height+extra,{Bold=field.Bold,Color=field.Color,Offset=x,Width=-x-12,Wrap=true})
+   y+=field.Height+extra
+  else
+   if i==3 then y=math.max(y,top+86)end
+   simple(p,field.Name,field.Text,field.Size,y,field.Height+extra,field.Bold,field.Color,true);y+=field.Height+extra
+  end
+ end
+ return y-top
+end
+local function factsHeight(body,extra,fields)
+ local total=0
+ for _,field in ipairs(fields)do total+=field.Height+extra end
+ if body.Size.X.Offset>=520 then return total end
+ if #fields<=2 then return math.max(86,total)end
+ local first=fields[1].Height+fields[2].Height+extra*2
+ return math.max(86,first)+total-first
+end
+local function fact(name,text,size,height,bold,color)
+ return {Name=name,Text=text,Size=size,Height=height,Bold=bold,Color=color}
+end
 function V.index(s,body)
  ensureScope(s)
  local model=V.indexRows(s.Model.Private,s.Catalog);local extra=T.textExtra()
@@ -469,29 +549,20 @@ function V.index(s,body)
  local selected=nil;for _,r in ipairs(model.Rows)do if r.Discovered and r.SpeciesId==s.IndexSelectedSpecies then selected=r;break end end
  if not selected then s.IndexSelectedSpecies=nil end
  if selected then
-  local item=selected;local wide=body.Size.X.Offset>=520
-  local detail=card(body,'DiscoveryDetail',if wide then 250+extra*5 else 287+extra*5,true,hue(item.Rarity))
-  if wide then
-   local artW=math.floor((body.Size.X.Offset-30)*.36);local artH=math.min(174,math.floor(artW*.7));heroArt(s,detail,item,12,12,artW,artH)
-   local x=artW+25;local function right(name,txt,size,y,h,bold,color)label(detail,name,txt,size,0,y,1,h,{Bold=bold,Color=color,Offset=x,Width=-x-12,Wrap=true})end
-   right('Name',item.Name,24,6,32+extra,true,P.HudText);right('Rank',speciesSummary(item),15,38+extra,26+extra,true,hue(item.Rarity))
-   right('Discovery','First recorded: '..V.date(item.FirstAt),14,65+extra*2,28+extra,false,P.HudMuted)
-   right('Best','Best size: '..item.BestSize,15,94+extra*3,25+extra,true,P.HudText)
-   right('Lifetime','Lifetime: '..exact(item.Lifetime)..' caught',15,120+extra*4,25,true,P.HudText)
-   right('OwnerCounts',exact(item.Owned)..' owned  ·  '..exact(item.Displayed)..' displayed',14,145+extra*4,24,false,P.Mint)
-   right('Habitat',if item.Apex and item.Banked then 'Miremaw Keeper · trophy banked' else habitat(item),13,169+extra*4,27+extra,false,P.HudMuted)
-   button(detail,'CloseDiscovery','BACK TO INDEX',true,closeGallery(s,'IndexGalleryScroll',function()s.IndexSelectedSpecies=nil end),'dark',0,201+extra*5,nil,44)
-  else
-   heroArt(s,detail,item,12,12,80,80)
-   label(detail,'Name',item.Name,21,0,7,1,34+extra,{Bold=true,Color=P.HudText,Offset=104,Width=-116,Wrap=true})
-   label(detail,'Rank',speciesSummary(item),14,0,41+extra,1,44+extra,{Color=hue(item.Rarity),Offset=104,Width=-116,Wrap=true})
-   simple(detail,'Discovery','First recorded: '..V.date(item.FirstAt),14,94+extra*2,29+extra,false,P.HudMuted,true)
-   simple(detail,'Best','Best size: '..item.BestSize,15,123+extra*3,25+extra,true,P.HudText,true)
-   simple(detail,'Lifetime','Lifetime: '..exact(item.Lifetime)..' caught',15,148+extra*4,26,true,P.HudText,true)
-   simple(detail,'OwnerCounts',exact(item.Owned)..' owned  ·  '..exact(item.Displayed)..' displayed',14,176+extra*4,26,false,P.Mint,true)
-   simple(detail,'Habitat',if item.Apex and item.Banked then 'Miremaw Keeper · trophy banked' else habitat(item),13,203+extra*4,29+extra,false,P.HudMuted,true)
-   button(detail,'CloseDiscovery','BACK TO INDEX',true,closeGallery(s,'IndexGalleryScroll',function()s.IndexSelectedSpecies=nil end),'dark',nil,237+extra*5,nil,44)
-  end
+  local item=selected;local narrow=body.Size.X.Offset<520;local fields={
+   fact('Name',item.Name,24,if narrow then 46 else 31,true,P.HudText),
+   fact('Rank',speciesSummary(item),15,if narrow then 43 else 27,true,hue(item.Rarity)),
+   fact('Lifetime','Lifetime: '..exact(item.Lifetime)..' caught',17,28,true,P.HudText),
+   fact('Best','Best size: '..item.BestSize,15,25,true,P.HudText),
+   fact('OwnerCounts',exact(item.Owned)..' owned · '..exact(item.Displayed)..' displayed',15,28,false,P.Mint),
+  }
+  local acts={{Name='CloseDiscovery',Text='‹ BACK TO INDEX',On=true,Fn=closeGallery(s,'IndexGalleryScroll',function()s.IndexSelectedSpecies=nil end),Style='dark'}}
+  local top=8+rowHeight(acts,body.Size.X.Offset,extra)+3
+  local detail=card(body,'DiscoveryDetail',top+factsHeight(body,extra,fields)+12,true,hue(item.Rarity))
+  actionsRow(detail,acts,body.Size.X.Offset,8,extra);heroFacts(detail,{View=s,Fish=item},body,top,extra,fields)
+  local record=card(body,'DiscoveryRecord',85+extra*2,false,hue(item.Rarity))
+  simple(record,'Discovery','First recorded: '..V.date(item.FirstAt),14,6,29+extra,false,P.HudMuted,true)
+  simple(record,'Habitat',if item.Apex and item.Banked then 'Miremaw Keeper · trophy banked' else 'Habitat: '..habitat(item),15,37+extra,38+extra,true,P.HudText,true)
   return
  end
  local wide=body.Size.X.Offset>=520;local top=card(body,'IndexSummary',if wide then 60+extra else 108+extra*2)
@@ -514,6 +585,8 @@ local function sizeBreakdown(e)
  local h=e.Histogram;return if e.Count>1 and h then string.format('%d small · %d standard · %d large',h[1],h[2],h[3]) else e.SizeClass..' specimen'
 end
 local function priceText(e)
+ if e.Location=='Pod'then return 'Bank before selling'end
+ if e.Location=='CrashEscrow'then return 'Recover first'end
  if not e.Sellable or e.SaleCoins==nil then return 'Not for sale'end
  if e.SalePreviewCoins~=nil then return 'Sale: '..exact(e.SalePreviewCoins)..' Coins'..(if e.SalePreviewCoins>e.SaleCoins then ' (2×)'else '')end
  return (if e.SaleBaseOnly then 'Base sale: 'else 'Sale: ')..exact(e.SaleCoins)..' Coins'
@@ -523,8 +596,8 @@ local function summaryCard(s,parent,item,actions)
  local f=shell(o,'SpecimenGlyph',10,10,56,56,item.Quality,false,item.Rarity);glyph(f,false,item.Rarity,item.Quality,item.SpeciesId)
  label(o,'Name',titleName(item)..(item.Favourite and ' ★' or ''),18,0,3,1,29+extra,{Bold=true,Color=P.HudText,Offset=78,Width=-90})
  label(o,'Identity',item.Rarity..' · '..item.WaterType..' · '..sizeText(item),13,0,29+extra,1,28+extra,{Bold=true,Color=hue(item.Rarity),Offset=78,Width=-90,Wrap=true})
- local inc=V.income(s.Model.Private,item)
- local status=if inc.Displayed and inc.EstimatedCoinsPerMin~=nil then 'Est. base: '..exact(inc.EstimatedCoinsPerMin)..' Coins/min' elseif inc.Displayed then 'Display · shared income' elseif item.Location=='Exhibited' then 'Display updating' else locName(item)..' · no income'
+ local inc=V.income(s.Model.Private,item,s.Catalog)
+ local status=if inc.Displayed then inc.CompactText or 'Income updating' elseif item.Location=='Exhibited'then 'Display updating'else locName(item)..' · no income'
  label(o,'Status',status..'\n'..V.formatKg(item.MassKg)..' · '..item.Quality,13,0,54+extra*2,1,34,{Color=P.HudMuted,Offset=78,Width=-90,Wrap=true})
  if actions then
   if item.Sellable and item.SaleCoins then pictogram(o,'Coin',78,84+extra*2,20,20,P.Gold)end
@@ -576,73 +649,88 @@ local function resetIfStale(s,allRows)
   if not found then s.AnimalSpecies='All';resetPage(s)end
  end
 end
+local tankReason={
+ LargerTankRequired='This tank is too small for the largest fish.',
+ IncompatibleWater='This tank has different water.',
+ TankOccupied='This tank is occupied.',
+ DeepSpeciesRequired='This tank is for deep-water species.',
+ ApexOnly='This tank is for the giant exhibit.',
+ ApexTankRequired='This fish needs the giant exhibit.',
+ TankUnavailable='This tank is not available.',
+}
 local function inspect(s,body,e)
- local extra=T.textExtra();local compact=body.Size.X.Offset<=300;local wide=body.Size.X.Offset>=520
- local valuePad=if compact and e.AttractionPoints~=nil then 30 else 0;local d
- if wide then
-  d=card(body,'SpecimenDetail_'..e.Id,279+extra*6,true,hue(e.Rarity))
-  local artW=math.floor((body.Size.X.Offset-30)*.36);local artH=math.min(191,math.floor(artW*.74));heroArt(s,d,e,12,12,artW,artH)
-  local x=artW+25
-  local function right(name,txt,size,y,h,bold,color)label(d,name,txt,size,0,y,1,h,{Bold=bold,Color=color,Offset=x,Width=-x-12,Wrap=true})end
-  right('Name',titleName(e),24,6,33+extra,true,P.HudText)
-  right('Quality',e.Rarity..' · '..e.Quality,14,39+extra,25+extra,true,hue(e.Rarity))
-  right('Mass',V.formatKg(e.MassKg)..' · '..e.Count..' fish',17,65+extra*2,24+extra,true,P.HudText)
-  right('Size',sizeBreakdown(e),14,90+extra*3,25+extra,false,P.HudMuted)
-  right('Water',e.WaterType..' · '..locName(e),15,115+extra*4,22,true,P.HudText)
-  right('Value',priceText(e)..(if e.AttractionPoints~=nil then ' · Base appeal: '..exact(e.AttractionPoints)else ''),14,137+extra*4,33+extra,true,P.Gold)
-  local inc=V.income(s.Model.Private,e)
-  right('IncomeStatus',V.incomeShareText(inc,e),14,171+extra*5,33+extra,true,if inc.Displayed then P.Mint else P.HudMuted)
-  right('Date','Captured: '..V.date(e.CapturedAt),13,205+extra*6,23,false,P.HudMuted)
-  button(d,'CloseSpecimen','BACK TO COLLECTION',true,closeGallery(s,'AnimalGalleryScroll',function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end),'dark',nil,230+extra*6,nil,44)
- else
-  d=card(body,'SpecimenDetail_'..e.Id,335+extra*5+valuePad,true,hue(e.Rarity));heroArt(s,d,e,12,12,80,80)
- label(d,'Name',titleName(e),22,0,5,1,38+extra,{Bold=true,Color=P.HudText,Offset=104,Width=-116,Wrap=true})
- label(d,'Quality',e.Rarity..' · '..e.Quality,14,0,44+extra,1,35+extra,{Color=hue(e.Rarity),Offset=104,Width=-116,Wrap=true})
- simple(d,'Mass',V.formatKg(e.MassKg)..'  ·  '..e.Count..' fish',18,95+extra*2,29,true,P.HudText,true)
- simple(d,'Size',sizeBreakdown(e),14,124+extra*2,28+extra,false,P.HudMuted,true)
- simple(d,'Water',e.WaterType..'  ·  '..locName(e),15,152+extra*3,27,true,P.HudText,true)
- local valueWidth=if e.AttractionPoints~=nil and not compact then .54 else 1
- if e.Sellable and e.SaleCoins then pictogram(d,'Coin',12,181+extra*3,23,23,P.Gold)end
- label(d,'Value',priceText(e),14,0,180+extra*3,valueWidth,29+extra,{Bold=true,Color=P.Gold,Offset=if e.Sellable and e.SaleCoins then 38 else 12,Width=if e.Sellable and e.SaleCoins then -40 else -15,Wrap=true})
- if e.AttractionPoints~=nil then
-  local box=T.make('Frame',d,{Name='AppealMark',BackgroundTransparency=1,BorderSizePixel=0,Position=UDim2.new(if compact then 0 else .54,if compact then 12 else 0,0,180+extra*3+valuePad),Size=UDim2.fromOffset(23,23),ZIndex=d.ZIndex+2});local badge=T.icon(box,'Award',P.Gold);badge.Size=UDim2.fromScale(1,1)
-  label(d,'Appeal','Base appeal: '..exact(e.AttractionPoints),13,if compact then 0 else .54,180+extra*3+valuePad,if compact then 1 else .46,29+extra,{Bold=true,Color=P.Gold,Offset=if compact then 38 else 27,Width=if compact then -50 else -36,Wrap=true})
+ local extra=T.textExtra();local width=body.Size.X.Offset;local ctx=tankContext(s,e)
+ local income=V.income(s.Model.Private,e,s.Catalog);local a=dict(s.Model.Private.Aquarium)
+ local function act(name,text,on,fn,style)return {Name=name,Text=text,On=on==true,Fn=fn,Style=style or 'dark'}end
+ local primary={act('CloseSpecimen','‹ COLLECTION',true,closeGallery(s,'AnimalGalleryScroll',function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end),'dark')}
+ local secondary={};local confirming=false;local banked=e.Location=='Stored'or e.Location=='Exhibited'
+ local ready=banked and ctx.Status~='ReadOnly'and ctx.Status~='Busy'and ctx.Status~='Updating'and ctx.Status~='Unavailable'
+ if ready and ctx.ExhibitHereTankId then
+  local on,fn=action(s,e,'Exhibit',{TankId=ctx.ExhibitHereTankId})
+  table.insert(primary,act('ExhibitHere',if e.Location=='Exhibited'then 'MOVE HERE'else 'EXHIBIT HERE',on,fn,'gold'))
+ elseif ready and ctx.ManageHere then
+  local on,fn=action(s,e,'Store');table.insert(primary,act('StoreSpecimen','STORE',on,fn))
+  local feature,featureFn=action(s,e,'Feature');local featured=a.FeaturedSpecimenId==e.Id
+  table.insert(primary,act('FeatureSpecimen',if featured then 'FEATURED'else 'FEATURE',feature and not featured,featureFn,'gold'))
+ elseif ready and ctx.GuideTankId and type(s.guideCollectionTank)=='function'then
+  table.insert(primary,act('GuideCompatibleTank',if ctx.Status=='ApproachExhibit'then 'FIND MY TANK'else 'FIND TANK',true,guideTank(s,e,ctx.GuideTankId),'primary'))
  end
- local inc=V.income(s.Model.Private,e)
- simple(d,'IncomeStatus',V.incomeShareText(inc,e),14,213+extra*4+valuePad,36+extra,true,if inc.Displayed then P.Mint else P.HudMuted,true)
- simple(d,'Date','Captured: '..V.date(e.CapturedAt),13,252+extra*5+valuePad,26,false,P.HudMuted,true)
- button(d,'CloseSpecimen','BACK TO COLLECTION',true,closeGallery(s,'AnimalGalleryScroll',function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end),'dark',nil,282+extra*5+valuePad,nil,44)
- end
- if e.Location=='Pod' then note(body,'PodReadOnly','In a sealed pod','Return and unload at your dock before managing this specimen.');return end
- if e.Location=='CrashEscrow'then note(body,'EscrowReadOnly','Awaiting recovery','Resolve the actual crash recovery offer first.');return end
- local a=dict(s.Model.Private.Aquarium);local tanks=dict(a.Tanks);local nearby=s.Model.Context.NearTankId
- local fit={};for id,tank in pairs(tanks)do if type(tank)=='table'and (not tank.SpecimenId or tank.SpecimenId==e.Id)and V.compatible(s.Catalog,e,id,tank.WaterType)then table.insert(fit,id)end end;table.sort(fit)
- local exOn,exFn=false,nil
- if nearby and table.find(fit,nearby)and e.TankId~=nearby then exOn,exFn=action(s,e,'Exhibit',{TankId=nearby})end
- if exOn then
-  local box=card(body,'ExhibitOptions',111+extra*2);simple(box,'Title','Exhibit',17,4,27+extra,true,P.HudText)
-  simple(box,'Hint','Compatible tank nearby',14,31+extra,33+extra,false,P.HudMuted,true)
-  button(box,'ExhibitHere','EXHIBIT HERE',true,exFn,'gold',nil,63+extra*2,nil,44)
- elseif #fit>0 and e.Location=='Stored' then note(body,'ApproachTank','Compatible tank available','Approach a compatible empty tank to exhibit.');
- elseif #fit==0 then note(body,'NoCompatibleTank','No compatible empty tank','Keep it stored, or expand your aquarium for its water and largest size.')end
- if e.Location=='Exhibited' then
-  local f=card(body,'ExhibitActions',84+extra);simple(f,'Title',if e.TankId then 'On display · '..pretty(e.TankId)else 'On display',17,4,29+extra,true,P.HudText,true)
-  local canStore,storeFn=action(s,e,'Store');local canFeature,featureFn=action(s,e,'Feature');local featured=a.FeaturedSpecimenId==e.Id
-  button(f,'StoreSpecimen','STORE',canStore,storeFn,'dark',0,35+extra,.5,44,10,-14);button(f,'FeatureSpecimen',if featured then 'FEATURED' else 'FEATURE',canFeature and not featured,featureFn,'gold',.5,35+extra,.5,44,4,-14)
- end
- local f=card(body,'CollectionActions',65+extra)
- local canFav,favFn=action(s,e,'FavouriteSpecimen',{Favourite=not e.Favourite});local canSell,sellFn=action(s,e,'Sell',{Confirm=true})
- local hasSale=e.Sellable and e.SaleCoins~=nil
- button(f,'FavouriteSpecimen',if e.Favourite then '★ FAVOURITE'else '☆ FAVOURITE',canFav,favFn,'dark',0,8,if hasSale then .5 else 1,44+extra,10,if hasSale then -14 else -20)
- if hasSale then
-  button(f,'SellSpecimen','SELL…',canSell,redraw(s,function()s.SaleConfirm=e.Id end,false),'danger',.5,8,.5,44+extra,4,-14)
-  if s.SaleConfirm==e.Id then
-   local b=card(body,'ConfirmSale',135+extra*2);simple(b,'Title','Permanently sell?',18,4,29+extra,true,P.HudText)
-   simple(b,'ConfirmValue',priceText(e)..' · Fish leaves your collection. Discovery stays.',14,34+extra,49+extra,false,P.HudMuted,true)
-   button(b,'CancelSale','KEEP',true,redraw(s,function()s.SaleConfirm=nil end,false),'dark',0,85+extra*2,.5,44,10,-14)
-   button(b,'ConfirmPermanentSale','CONFIRM',canSell,sellFn,'danger',.5,85+extra*2,.5,44,4,-14)
+ if banked then
+  local canFav,favFn=action(s,e,'FavouriteSpecimen',{Favourite=not e.Favourite})
+  local canSell,sellFn=action(s,e,'Sell',{Confirm=true})
+  local hasSale=e.Sellable and e.SaleCoins~=nil
+  table.insert(secondary,act('FavouriteSpecimen',if e.Favourite then '★ FAVOURITE'else '☆ FAVOURITE',ready and canFav,favFn))
+  if hasSale then table.insert(secondary,act('SellSpecimen','SELL…',ready and canSell,redraw(s,function()s.SaleConfirm=e.Id end,true),'danger'))end
+  -- Destructive confirmation is explicit, current-price and first in the
+  -- scroll. Never conceal it under metadata or accidentally sell on a tile.
+  if s.SaleConfirm==e.Id and ready and hasSale then
+   confirming=true
+   local confirmItems={act('CancelSale','KEEP',true,redraw(s,function()s.SaleConfirm=nil end,true)),act('ConfirmPermanentSale','CONFIRM SELL',canSell,sellFn,'danger')}
+   local titleHeight=if width<520 then 48+extra else 27+extra;local bodyHeight=if width<520 then 39+extra else 25+extra
+   local confirmTop=7+titleHeight+bodyHeight+3
+   local confirm=card(body,'ConfirmSale',confirmTop+rowHeight(confirmItems,width,extra)+7,true,rgb(255,100,111))
+   simple(confirm,'Title','Permanently sell? '..priceText(e),17,5,titleHeight,true,P.White,true)
+   simple(confirm,'ConfirmValue','Fish leaves your collection. Discovery stays.',13,6+titleHeight,bodyHeight,false,P.HudMuted,true)
+   actionsRow(confirm,confirmItems,width,confirmTop,extra)
   end
  end
+ -- Keep ordinary quick actions in the first row when no physical tank
+ -- action exists, or when the real landscape has space without tiny text.
+ -- Any overflow remains immediately after the hero, before record metadata.
+ if confirming then primary={};secondary={}
+ elseif #primary==1 or #primary+#secondary<=columns(width)then
+  for _,x in ipairs(secondary)do table.insert(primary,x)end;secondary={}
+ end
+ local narrow=width<520
+ local fields={
+  fact('Name',titleName(e),22,if narrow then 46 else 29,true,P.HudText),
+  fact('Quality',e.Rarity..' · '..e.Quality..' · '..e.WaterType,14,if narrow then 43 else 27,true,hue(e.Rarity)),
+  fact('Mass',V.formatKg(e.MassKg)..' · '..exact(e.Count)..' fish · '..locName(e),16,26,true,P.HudText),
+  fact('Value',priceText(e),15,25,true,P.Gold),
+  fact('IncomeStatus',V.incomeShareText(income,e),14,38,true,if income.Displayed then P.Mint else P.HudMuted),
+ }
+ local top=8+rowHeight(primary,width,extra)+3
+ local panel=card(body,'SpecimenDetail_'..e.Id,top+factsHeight(body,extra,fields)+12,true,hue(e.Rarity))
+ actionsRow(panel,primary,width,8,extra);heroFacts(panel,{View=s,Fish=e},body,top,extra,fields)
+ if #secondary>0 then
+  local f=card(body,'CollectionActions',rowHeight(secondary,width,extra)+12)
+  actionsRow(f,secondary,width,7,extra)
+ end
+ if e.Location=='Pod'then note(body,'PodReadOnly','In a sealed pod','Return and unload at your dock before managing this specimen.')
+ elseif e.Location=='CrashEscrow'then note(body,'EscrowReadOnly','Awaiting recovery','Resolve the actual crash recovery offer first.')
+ elseif ctx.Status=='Updating'then note(body,'TankUpdating','Tank status updating','Wait for the confirmed exhibit assignment.')
+ elseif ctx.Status=='Busy'then note(body,'TankBusy','Saving collection','Wait for the current owner action.')
+ elseif ctx.Status=='ReadOnly'then note(body,'CollectionReadOnly','Read only','Visit your own aquarium to manage this specimen.')
+ elseif ctx.Status=='NoCompatibleTank'then
+  local anyFit=ctx.CompatibleTankCount>0
+  note(body,'NoCompatibleTank',if anyFit then 'Compatible tanks occupied'else 'No compatible tank',if anyFit then 'Store a displayed fish or expand your aquarium.'else 'Expand your aquarium for this fish’s water and largest size.')
+ elseif ctx.GuideTankId then note(body,'ApproachTank',if ctx.Status=='ApproachExhibit'then 'Manage current exhibit'else 'Compatible tank available',pretty(ctx.GuideTankId)..(if ctx.NearReason and tankReason[ctx.NearReason]then ' · '..tankReason[ctx.NearReason]else ' · Approach this tank.'))
+ elseif ctx.ManageHere then note(body,'CurrentExhibit','On display',pretty(ctx.CurrentTankId))
+ elseif ctx.ExhibitHereTankId then note(body,'ExhibitOptions','Compatible tank nearby',pretty(ctx.ExhibitHereTankId))end
+ local f=card(body,'SpecimenRecord',94+extra*3,false,hue(e.Rarity))
+ simple(f,'Size',sizeBreakdown(e),15,5,27+extra,true,P.HudText,true)
+ simple(f,'Appeal',if e.AttractionPoints~=nil then 'Base appeal: '..exact(e.AttractionPoints)else 'Base appeal unavailable',14,33+extra,24+extra,false,P.Gold,true)
+ simple(f,'Date','Captured: '..V.date(e.CapturedAt),13,58+extra*2,26+extra,false,P.HudMuted,true)
 end
 function V.animals(s,body)
  ensureScope(s)
@@ -652,7 +740,7 @@ function V.animals(s,body)
  local tutorial=s.Model:tutorial();local near=s.Model.Context.NearTankId
  if tutorial and (tutorial.Id=='Choose'or (tutorial.Id=='Income'and tutorial.Target=='OwnAquarium'))and near and not s.ShowFullAnimals then
   local tank=dict(a.Tanks)[near];local selected=nil
-  if tank and not tank.SpecimenId then for _,e in ipairs(allRows)do if e.Location=='Stored' and V.compatible(s.Catalog,e,near,tank.WaterType)then selected=e;break end end end
+  if tank and not tank.SpecimenId then for _,e in ipairs(allRows)do if e.Location=='Stored' and tankContext(s,e).ExhibitHereTankId==near then selected=e;break end end end
   if selected then
    local f=card(body,'TutorialSpecimen',154+extra*2,true);heroArt(s,f,selected,12,12,68,68)
    label(f,'Title','Exhibit your '..selected.Name,19,0,6,1,42+extra,{Bold=true,Color=P.HudText,Offset=91,Width=-103,Wrap=true})
@@ -669,7 +757,7 @@ function V.animals(s,body)
  local wide=body.Size.X.Offset>=520;local top=card(body,'CollectionSummary',if wide then 37+extra else 72+extra*2)
  local fish=0;for _,entry in ipairs(allRows)do fish+=entry.Count end
  label(top,'CollectionCount',exact(#allRows)..' entries · '..exact(fish)..' fish',19,0,4,if wide then .48 else 1,31+extra,{Bold=true,Color=P.HudText,Wrap=true})
- label(top,'AquariumIncome',V.poolRateText(V.income(p,nil).PoolCoinsPerMin),13,if wide then .48 else 0,if wide then 4 else 34+extra,if wide then .52 else 1,31+extra,{Bold=true,Color=P.Mint,Offset=if wide then 2 else 12,Width=if wide then -10 else -24,Wrap=true})
+ label(top,'AquariumIncome',V.poolRateText(V.income(p,nil,s.Catalog).PoolCoinsPerMin),13,if wide then .48 else 0,if wide then 4 else 34+extra,if wide then .52 else 1,31+extra,{Bold=true,Color=P.Mint,Offset=if wide then 2 else 12,Width=if wide then -10 else -24,Wrap=true})
  renderFilters(s,body,allRows)
  galleryRows(body,result.Items,'SpecimenGallery',function(row,e,layout,col)
   galleryTile(s,row,e.Id,e,layout,col,'Details',openGallery(s,'AnimalGalleryScroll',function()s.Model.SelectedSpecimen=e.Id;s.SaleConfirm=nil end),false)
@@ -680,6 +768,21 @@ function V.animals(s,body)
   button(f,'NextPage','NEXT ›',result.Page<result.Pages,redraw(s,function()s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil;s.AnimalPage=result.Page+1 end,true),'dark',.72,6,.28,44+extra,3,-12)
  end
  if result.Total==0 then note(body,'EmptyCollection','No matching specimens','Try another filter, or secure fish and return to your dock.')end
+end
+function V.visit(s,body)
+ local p=s.Model.ViewedPlot;local data=ViewRules.PublicExhibits(p,s.Catalog);local extra=T.textExtra()
+ if not data.Ready then note(body,'VisitLoading','Aquarium unavailable','Wait for the confirmed public exhibit list.');return end
+ local info=card(body,'PublicExhibitSummary',86+extra*2)
+ label(info,'PublicAquariumName',p.Name or 'Aquarium',21,0,4,1,29+extra,{Bold=true,Color=P.HudText,Wrap=true})
+ simple(info,'PublicExhibitCount',exact(#data.Rows)..' exhibits · '..exact(data.EmptyTanks)..' empty tanks · READ ONLY',14,34+extra,25+extra,true,P.Mint,true)
+ local visitor=if int(p.VisitorsPerMin,0,1e12)then exact(p.VisitorsPerMin)..' visitors/min'else nil
+ local facts=if type(p.AccreditationName)=='string'and p.AccreditationName~=''then p.AccreditationName else nil
+ simple(info,'PublicStats',(visitor or 'Public exhibits')..(if facts then ' · '..facts else ''),13,60+2*extra,20,false,P.HudMuted,true)
+ if type(p.TrophyTitle)=='string'and p.TrophyTitle~=''then note(body,'PublicTrophy',p.TrophyTitle,'Owner trophy')end
+ galleryRows(body,data.Rows,'VisitGallery',function(row,item,layout,col)
+  galleryTile(s,row,'PublicTank_'..item.TankId,item,layout,col,'PublicExhibit',nil,false,true)
+ end)
+ if #data.Rows==0 then note(body,'NoPublicExhibits','No fish on display yet','Browse again after the owner exhibits their collection.')end
 end
 local function ratio(a,b)return if finite(a)and finite(b)and b>0 then math.clamp(a/b,0,1) else 0 end
 local function pair(a,b,unit)return if finite(a)and finite(b)then (if unit=='kg' then V.formatKg(a):gsub(' kg$','')..' / '..V.formatKg(b)else exact(a)..' / '..exact(b)..' '..unit)else 'Awaiting manifest' end

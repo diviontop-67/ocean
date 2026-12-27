@@ -115,9 +115,9 @@ local source=fs.readFile("src/menu/MenuUI.luau");check(type(luau.load(source))==
 check(not source:find('makeCycleRow(self, settingsScroll, "Graphics"',1,true)and not source:find('makeSliderRow(self, settingsScroll, "CameraSensitivity"',1,true),"unsupported visible title controls removed")
 local controller={}
 local sent,overlays,starts,cancels=0,0,0,0
-local env={Controller=controller,clamp=math.clamp,rosterCapacity=function()return 6 end,Vector2=rb.Vector2,UDim2=rb.UDim2,UDim=rb.UDim,Enum=rb.Enum,
- create=function(class,props,parent)local o=table.clone(props);o.ClassName=class;o.Parent=parent;function o:Destroy()self.Parent=nil end;if parent then parent[o.Name or class]=o end;return o end,
- buildPageButton=function(self,parent,spec)local b={Name=spec.name,Visible=true,Parent=parent,Activate=spec.onActivate};parent[spec.name]=b;local api={button=b};table.insert(self._voyageElements.dynamicButtons,api);return api end}
+local env={Controller=controller,clamp=math.clamp,rosterCapacity=function()return 6 end,Vector2=rb.Vector2,UDim2=rb.UDim2,UDim=rb.UDim,Enum=rb.Enum,GuiService={},
+ create=function(class,props,parent)local o=table.clone(props);o.ClassName=class;o.Parent=parent;function o:Destroy()local p=self.Parent;if p and p[self.Name or class]==self then p[self.Name or class]=nil end;self.Parent=nil end;if parent then parent[o.Name or class]=o end;return o end,
+ buildPageButton=function(self,parent,spec)local b={Name=spec.name,Visible=true,Parent=parent,Activate=spec.onActivate};function b:Destroy()local p=self.Parent;if p and p[self.Name]==self then p[self.Name]=nil end;self.Parent=nil end;parent[spec.name]=b;local api={button=b};table.insert(self._voyageElements.dynamicButtons,api);return api end}
 local function loadMethod(name,nextName)
  local a=assert(source:find("function Controller:"..name.."(",1,true));local b=assert(source:find("function Controller:"..nextName.."(",a+1,true))
  luau.load(source:sub(a,b-1),{environment=env})()

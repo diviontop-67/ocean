@@ -4,6 +4,8 @@
 local T=require(script.Parent.OverhaulUITheme)
 local U=require(script.Parent.OverhaulUIModel)
 local Collection=require(script.Parent.OverhaulUICollectionViews)
+local JournalViews=require(script.Parent.OverhaulUIJournalViews)
+local Garage=require(script.Parent.OverhaulUIGarageViews)
 local P=T.Colors
 local V={}
 local function pretty(s)if type(s)~='string' then return '—' end;return (s:gsub('(%l)(%u)','%1 %2'):gsub('_',' '))end
@@ -25,23 +27,23 @@ local function wrappedHeight(text,fontSize,width,face,minimum)
  return math.max(minimum or 0,fallback,measured)
 end
 local function block(parent,h,name)
- local o=T.panel(parent,name or 'Card');o.Size=UDim2.new(1,-2,0,h);o.LayoutOrder=#parent:GetChildren();if parent:GetAttribute('GarageDetail') then o:SetAttribute('GarageDetail',true)end;return o
+ local o=T.panel(parent,name or 'Card');o.Size=UDim2.new(1,-2,0,h);o.LayoutOrder=#parent:GetChildren();if parent:GetAttribute('GarageDetail') then o:SetAttribute('GarageDetail',true)end;if parent:GetAttribute('AquariumDetail')then o:SetAttribute('AquariumDetail',true)end;return o
 end
 local function title(p,text,size,y)
- local strong=p:GetAttribute('GarageDetail')==true;local o=T.label(p,text,(size or 18)+(if strong then 1 else 0),{Bold=true,Color=if strong then P.White else P.Ink});if strong then o.Font=Enum.Font.GothamBlack;o.TextStrokeTransparency=.10 end;o.Position=UDim2.fromOffset(14,y or 6);o.Size=UDim2.new(1,-28,0,28);return o
+ local strong=p:GetAttribute('GarageDetail')==true or p:GetAttribute('AquariumDetail')==true;local o=T.label(p,text,(size or 18)+(if strong then 1 else 0),{Bold=true,Color=if strong then P.White else P.Ink});if strong then o.Font=Enum.Font.GothamBlack;o.TextStrokeTransparency=.10 end;o.Position=UDim2.fromOffset(14,y or 6);o.Size=UDim2.new(1,-28,0,28);return o
 end
 local function desc(p,text,y,h,color)
- local strong=p:GetAttribute('GarageDetail')==true;local o=T.label(p,text,if strong then 15 else 14,{Wrap=true,Bold=strong,Color=color or (if strong then P.HudText else P.Muted)});if strong then o.TextStrokeTransparency=.18 end;o.Position=UDim2.fromOffset(14,y or 36);o.Size=UDim2.new(1,-28,0,h or 35);return o
+ local strong=p:GetAttribute('GarageDetail')==true or p:GetAttribute('AquariumDetail')==true;local o=T.label(p,text,if strong then 15 else 14,{Wrap=true,Bold=strong,Color=color or (if strong then P.HudText else P.Muted)});if strong then o.TextStrokeTransparency=.18 end;o.Position=UDim2.fromOffset(14,y or 36);o.Size=UDim2.new(1,-28,0,h or 35);return o
 end
 local function header(parent,a,b)
- local extra=T.textExtra();local strong=parent:GetAttribute('GarageDetail')==true;local detailHeight=if strong and b then wrappedHeight(b,15+extra,(parent:GetAttribute('ContentWidth') or 198)-45,Enum.Font.GothamBold,26+extra) else 26+extra;local f=T.make('Frame',parent,{Name='Section_'..a,BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(1,-2,0,if b then math.max(60+extra*2,32+extra+detailHeight+2) else 40+extra),LayoutOrder=#parent:GetChildren(),ZIndex=4})
- if parent:GetAttribute('GarageDetail') then f:SetAttribute('GarageDetail',true)end
+ local extra=T.textExtra();local strong=parent:GetAttribute('GarageDetail')==true or parent:GetAttribute('AquariumDetail')==true;local detailHeight=if strong and b then wrappedHeight(b,15+extra,(parent:GetAttribute('ContentWidth') or 198)-45,Enum.Font.GothamBold,26+extra) else 26+extra;local f=T.make('Frame',parent,{Name='Section_'..a,BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(1,-2,0,if b then math.max(60+extra*2,32+extra+detailHeight+2) else 40+extra),LayoutOrder=#parent:GetChildren(),ZIndex=4})
+ if parent:GetAttribute('GarageDetail') then f:SetAttribute('GarageDetail',true)end;if parent:GetAttribute('AquariumDetail')then f:SetAttribute('AquariumDetail',true)end
  local accent=T.make('Frame',f,{Name='SectionRule',Position=UDim2.fromOffset(2,7),Size=UDim2.fromOffset(3,23),BackgroundColor3=P.Gold,BorderSizePixel=0,ZIndex=5});T.round(accent,2)
  local l=title(f,a,21,0);l.Position=UDim2.fromOffset(13,2);l.Size=UDim2.new(1,-26,0,32+extra)
  if b then desc(f,b,32+extra,detailHeight)end;return f
 end
 local function note(parent,a,b,clr)
- local extra=T.textExtra();local strong=parent:GetAttribute('GarageDetail')==true;local detailH=if strong and b then wrappedHeight(b,15+extra,(parent:GetAttribute('ContentWidth') or 198)-45,Enum.Font.GothamBold,48+extra) else 48+extra
+ local extra=T.textExtra();local strong=parent:GetAttribute('GarageDetail')==true or parent:GetAttribute('AquariumDetail')==true;local detailH=if strong and b then wrappedHeight(b,15+extra,(parent:GetAttribute('ContentWidth') or 198)-45,Enum.Font.GothamBold,48+extra) else 48+extra
  local h=(if b then 84 else 50)+extra*2;if b and strong then h=math.max(h,31+extra+detailH+5)end
  local f=block(parent,h);title(f,a,17,5);if b then local d=desc(f,b,31+extra,detailH,clr);if strong then d.Name='NoteDetail'end end;return f
 end
@@ -49,7 +51,7 @@ local function button(p,name,label,enabled,fn,style,x,y,w,h)
  local b=T.button(p,name,label,style or 'primary',nil,fn);b.Object.Position=UDim2.new(x or 0,if x then 4 else 14,0,y or 0);b.Object.Size=UDim2.new(w or 1,if w then -8 else -28,0,h or 46);b:set(label,enabled,style);return b.Object
 end
 local function row(parent,name,detail,action,enabled,fn,style)
- local extra=T.textExtra();local width=parent:GetAttribute('ContentWidth') or 0;local horizontal=action and width>=460 and extra<=4;local strong=parent:GetAttribute('GarageDetail')==true
+ local extra=T.textExtra();local width=parent:GetAttribute('ContentWidth') or 0;local horizontal=action and width>=460 and extra<=4;local strong=parent:GetAttribute('GarageDetail')==true or parent:GetAttribute('AquariumDetail')==true
  local actionWidth=if horizontal then math.min(200,math.floor(width*.39)) else 0
  local detailY=33+extra;local detailH=if strong then wrappedHeight(detail or '',15+extra,width-(if horizontal then actionWidth+53 else 45),Enum.Font.GothamBold,38+extra) else 38+extra
  local actionY=if strong then math.max(70+extra*2,detailY+detailH+4) else 70+extra*2
@@ -65,7 +67,7 @@ local function row(parent,name,detail,action,enabled,fn,style)
 end
 local function owner(s,action,data)return function()s:owner(action,data)end end
 local function selectionKey(s)
- return table.concat({tostring(s.QuestKind),tostring(s.AnimalFilter),tostring(s.AnimalPage),tostring(s.Model.SelectedSpecimen),tostring(s.Model.SelectedSlot),tostring(s.SaleConfirm),tostring(s.SkipConfirm),tostring(s.DecorSocket),tostring(s.ShowFullAnimals)},'|')
+ return table.concat({tostring(s.QuestKind),tostring(s.AnimalFilter),tostring(s.AnimalPage),tostring(s.Model.SelectedSpecimen),tostring(s.Model.SelectedSlot),tostring(s.SaleConfirm),tostring(s.SkipConfirm),tostring(s.DecorSocket),tostring(s.AquariumBuildTab),tostring(s.AquariumManageTab),tostring(s.ShowFullAnimals)},'|')
 end
 local function redraw(s,fn)return function()local before=selectionKey(s);fn();if before~=selectionKey(s) then s:uiCue('UI.Select')end;s:refreshModal()end end
 local function realOwner(s,action,payload)return s.Model:canOwnerAction(action,payload) and s.Model.Pending==nil and type(s.Actions.owner)=='function' end
@@ -89,70 +91,27 @@ local function artClone(template,world)
  if parts==0 then clone:Destroy();return nil end
  return clone
 end
-local function thumbnail(s,parent,id,x,y,size,discovered)
- local shell=T.make('Frame',parent,{Name='SpecimenMedallion',Position=UDim2.fromOffset(x,y),Size=UDim2.fromOffset(size,size),BackgroundColor3=P.HudBottom,BorderSizePixel=0,ZIndex=5});T.round(shell,11);T.edge(shell,P.Edge,1,.35)
- local d=discovered and species(s,id);local ic=T.icon(shell,'Fish',if d then T.Rarity[d.Rarity] or P.Teal else P.Steel);ic.Position=UDim2.fromScale(.18,.18);ic.Size=UDim2.fromScale(.64,.64);return shell
-end
-local function allQuests(s,body)
- local p=s.Model.Private;if not p or type(p.Quests)~='table' then note(body,'Quest log unavailable','Wait for your private collection profile.');return end
- local kinds={'Daily','Weekly','Monthly','Achievements'};if U.questSummary(p,'Archived').Total>0 then table.insert(kinds,'Archived')end
- local names={Daily='Daily',Weekly='Weekly',Monthly='Monthly',Achievements='Milestones',Archived='Unclaimed'};local kind=s.QuestKind or 'Daily';if not table.find(kinds,kind) then kind='Daily';s.QuestKind=kind end
- local summary=U.questSummary(p,kind);local extra=T.textExtra();local width=body:GetAttribute('ContentWidth') or 320;local short=s.Input=='Touch' and body.Size.Y.Offset<315
- -- Ready count belongs to the selected optional tab, not the persistent HUD.
- local tabCols=if width<380 and #kinds==5 then 3 else #kinds;local tabRows=math.ceil(#kinds/tabCols)
- local tabs=block(body,tabRows*48+4,'QuestTabs')
- for i,k in ipairs(kinds)do local q=U.questSummary(p,k);local col=(i-1)%tabCols;local ri=math.floor((i-1)/tabCols);local txt=names[k]..(if q.Ready>0 then ' · '..tostring(q.Ready)..' ready' else '')
-  local b=button(tabs,k,txt,true,function()if s.QuestKind~=k then s.QuestKind=k;s:uiCue('UI.Select');s:refreshModal()end end,if kind==k then 'primary' elseif q.Ready>0 then 'gold' else 'paper',col/tabCols,2+ri*48,1/tabCols,44)
-  local l=b:FindFirstChild('ButtonText');if l then l.TextSize=if width/tabCols<105 then 12 else 15 end
- end
- if not short then header(body,tostring(summary.Completed)..' / '..tostring(summary.Total)..' completed',if summary.Ready>0 then tostring(summary.Ready)..' rewards ready' elseif kind=='Archived' then 'Completed rewards are kept' else 'Optional tasks · Earn rewards as you play')end
- local cols=if width>=550 then 3 elseif width>=350 then 2 else 1;local gap=9;local cellW=math.floor((width-17-(cols-1)*gap)/cols);local rowFrame=nil
- local function rewardText(q)
-  local values={};if type(q.Coins)=='number' and q.Coins>0 then table.insert(values,'+'..U.exactCoins(q.Coins)..' Coins')end;if type(q.XP)=='number' and q.XP>0 then table.insert(values,'+'..U.exactCoins(q.XP)..' XP')end
-  return table.concat(values,' · ')
- end
- for i,q in ipairs(summary.Rows)do
-  local col=(i-1)%cols
-  if col==0 then
-   local height=0
-   for j=i,math.min(i+cols-1,#summary.Rows)do local t=summary.Rows[j];local ht=wrappedHeight(t.Name or t.Id,(if short then 15 else 17)+extra,cellW-44,Enum.Font.GothamBlack,29+extra);local detail=if type(t.Detail)=='string' and t.Detail~='' then wrappedHeight(t.Detail,13+extra,cellW-16,Enum.Font.GothamBold,21+extra) else 0;local reward=wrappedHeight(rewardText(t),14+extra,cellW-18,Enum.Font.GothamBold,21+extra);height=math.max(height,9+ht+detail+18+9+reward+44+8)end
-   rowFrame=T.make('Frame',body,{Name='QuestCardRow_'..tostring(i),BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(1,-2,0,height),LayoutOrder=#body:GetChildren(),ZIndex=4})
-  end
-  local progress=math.clamp(q.Progress,0,q.Goal);local earned=progress>=q.Goal;local claimed=q.Claimed==true;local ready=earned and not claimed
-  local tile=T.panel(rowFrame,q.Id,'solid');tile.Position=UDim2.fromOffset(col*(cellW+gap),0);tile.Size=UDim2.new(0,cellW,1,0)
-  local edge=tile:FindFirstChildOfClass('UIStroke');if edge and ready then edge.Color=P.Gold;edge.Thickness=3 elseif edge and claimed then edge.Color=P.Mint end
-  local icon=T.icon(tile,if claimed then 'Award' elseif (q.Coins or 0)>0 then 'Coin' else 'Quest',if claimed then P.Mint elseif ready then P.Gold else P.Cyan);icon.Position=UDim2.fromOffset(7,6);icon.Size=UDim2.fromOffset(30,30)
-  local titleSize=if short then 15 else 17;local titleH=wrappedHeight(q.Name or q.Id,titleSize+extra,cellW-44,Enum.Font.GothamBlack,29+extra)
-  local titleLabel=T.label(tile,q.Name or q.Id,titleSize,{Name='QuestTitle',Bold=true,Color=P.White,Wrap=true});titleLabel.Font=Enum.Font.GothamBlack;titleLabel.TextStrokeTransparency=.06;titleLabel.Position=UDim2.fromOffset(40,4);titleLabel.Size=UDim2.new(1,-46,0,titleH)
-  local y=5+titleH
-  if type(q.Detail)=='string' and q.Detail~='' then local dh=wrappedHeight(q.Detail,13+extra,cellW-16,Enum.Font.GothamBold,21+extra);local d=T.label(tile,q.Detail,13,{Name='QuestActualProgress',Bold=true,Color=P.HudMuted,Wrap=true});d.Position=UDim2.fromOffset(8,y);d.Size=UDim2.new(1,-16,0,dh);y+=dh end
-  local progressText=if q.ProgressUnit=='Percent' then tostring(math.floor(progress))..'%' elseif kind=='Archived' then tostring(q.Count or q.Goal)..(if (q.Count or q.Goal)==1 then ' task reward' else ' task rewards') else tostring(math.floor(progress))..' / '..tostring(q.Goal)
-  local stat=T.label(tile,progressText,13,{Name='QuestProgress',Bold=true,Color=if ready then P.Gold elseif claimed then P.Mint else P.HudText,X=Enum.TextXAlignment.Center});stat.Position=UDim2.fromOffset(6,y);stat.Size=UDim2.new(1,-12,0,18);y+=18
-  local bar=T.bar(tile,'Progress',if earned then P.Gold else P.Cyan,7);bar.Object.Position=UDim2.fromOffset(9,y);bar.Object.Size=UDim2.new(1,-18,0,7);bar:set(progress/q.Goal);y+=9
-  local reward=rewardText(q);local rh=wrappedHeight(reward,14+extra,cellW-18,Enum.Font.GothamBold,21+extra);local amount=T.label(tile,reward,14,{Name='QuestReward',Bold=true,Color=P.Gold,Wrap=true,X=Enum.TextXAlignment.Center});amount.Position=UDim2.fromOffset(8,y);amount.Size=UDim2.new(1,-16,0,rh)
-  local action=if claimed then 'CLAIMED' elseif ready then 'CLAIM' else 'IN PROGRESS';local enabled=ready and realOwner(s,'ClaimQuest');local btn=T.button(tile,'Claim',action,if ready then 'gold' else 'hud',nil,owner(s,'ClaimQuest',{Kind=kind,PeriodKey=q.PeriodKey,QuestId=q.Id}));btn.Object.Position=UDim2.new(0,8,1,-49);btn.Object.Size=UDim2.new(1,-16,0,44);btn:set(action,enabled,if ready then 'gold' else 'hud')
- end
- if summary.Total==0 then note(body,'No tasks in this tab','Optional tasks appear when ready.')end
- local guide=s.Model:tutorial();if guide then row(body,'First expedition · '..guide.Step..' / '..guide.Total,guide.Title,if guide.CanSkip then (if s.SkipConfirm then 'CONFIRM SKIP' else 'SKIP TUTORIAL…') else nil,guide.CanSkip and realOwner(s,'SkipTutorial'),if s.SkipConfirm then owner(s,'SkipTutorial',{})else redraw(s,function()s.SkipConfirm=true end),'paper')end
-end
 local function plots(s,body)
+ body:SetAttribute('AquariumDetail',true)
  header(body,'The harbor','Six shared-island plots. Other aquariums are visit-only.')
  local rows=s.Model.PublicPlots;if not rows then note(body,'Finding neighboring aquariums…');return end
  for _,p in ipairs(rows)do
   local mine=p.OwnerUserId==s.UserId;local name=if p.Occupied then p.Name else 'Available plot';local tanks=0;local featured=nil
   for _,t in pairs(p.Tanks or {})do if t.Specimen then tanks+=1;if t.Specimen.Featured then featured=t.Specimen.SpeciesId end end end
   local detail=if p.Occupied then (if mine then 'YOUR AQUARIUM' else 'VISITOR ACCESS')..'  •  '..tanks..' exhibits'..(featured and ('  •  '..speciesName(s,featured)) or '') elseif p.Loading then 'Opening soon' else 'Unoccupied'
-  row(body,name,detail,if mine then 'FIND HOME' else 'FIND PLOT '..p.PlotId,p.Occupied and type(s.Actions.visit)=='function',function()s:visit(p.PlotId)end,if mine then 'primary' else 'paper')
+  local v=s.Model.Vehicle;local atHarbor=v and v.Phase=='Docked'and v.DockBusy~=true;local available=p.Occupied==true and p.Loading~=true and (mine or atHarbor)and type(s.Actions.visit)=='function';local action=if mine then 'FIND HOME'elseif not atHarbor and p.Occupied then 'DOCK TO VISIT'elseif p.Loading then 'LOADING'elseif not p.Occupied then 'AVAILABLE'else 'FIND PLOT'
+  row(body,name,detail,action,available,function()s:visit(p.PlotId)end,if mine then 'primary' else 'paper')
  end
 end
 local function roomExpansion(s,body,id,withBack)
+ body:SetAttribute('AquariumDetail',true)
  local p=s.Model.Private;local a=p and p.Aquarium;local r=s.Catalog.Rooms[id];local req=p and p.RoomRequirements and p.RoomRequirements[id]
  if not (p and a and r and req) then note(body,'Expansion loading','Wait for your aquarium data.');return end
  local name=pretty(id);local price=req.Cost or r.Cost
  header(body,name,'Aquarium level '..tostring(req.Level or r.Level)..' · '..tostring(#r.Tanks)..' new tank sockets')
  if req.Owned then note(body,'Already built');return end
  if req.Preview or r.Preview then note(body,'Future expansion');return end
- if #req.Missing>0 then note(body,'Requirements',requirements(req.Missing));return end
+ if type(req.Missing)~='table'then note(body,'Requirements loading');return end;if #req.Missing>0 then note(body,'Requirements',requirements(req.Missing));return end
  local can=req.CanBuy==true and wallet(s,price) and realOwner(s,'BuyRoom',{RoomId=id})
  if req.WaterChoice==true then
   note(body,'Choose the water',U.exactCoins(price)..' Coins · Select a single water type for your new dome.')
@@ -164,6 +123,7 @@ local function roomExpansion(s,body,id,withBack)
  if withBack then row(body,'Other upgrades',nil,'BACK',true,function()s:open('Build',true)end)end
 end
 local function expansion(s,body)
+ body:SetAttribute('AquariumDetail',true)
  if s.ExpansionTank then
   local id=s.ExpansionTank;local p=s.Model.Private;local a=p and p.Aquarium;local tank=a and a.TankRequirements and a.TankRequirements[id]
   if not tank then note(body,'Tank unavailable');return end
@@ -188,35 +148,68 @@ local function purchase(s,body)
  row(body,'Keep your Coins',nil,'BACK',true,function()s.Purchase=nil;s:open(d.Back,true)end)
 end
 local accreditation
+local function aquariumTabs(s,body,field,tabs)
+ body:SetAttribute('AquariumDetail',true)
+ local selected=s[field];local found=false;for _,tab in ipairs(tabs)do if selected==tab[1]then found=true end end;if not found then selected=tabs[1][1];s[field]=selected end
+ local width=body:GetAttribute('ContentWidth')or 320;local cols=if width>=425 then #tabs else math.min(2,#tabs);local rows=math.ceil(#tabs/cols);local f=block(body,rows*49+4,field..'Tabs')
+ for i,tab in ipairs(tabs)do local id,label,icon=tab[1],tab[2],tab[3];local col=(i-1)%cols;local y=3+math.floor((i-1)/cols)*49
+  local b=T.button(f,'AquariumTab_'..id,label,if selected==id then 'primary'else 'hud',icon,redraw(s,function()s[field]=id end));b.Object.Position=UDim2.new(col/cols,4,0,y);b.Object.Size=UDim2.new(1/cols,-8,0,44);b:set(label,true,if selected==id then 'primary'else 'hud');b.Icon.Position=UDim2.fromOffset(7,8);b.Icon.Size=UDim2.fromOffset(28,28);b.Text.Position=UDim2.fromOffset(38,2);b.Text.Size=UDim2.new(1,-42,1,-4);b.Text.TextSize=if width/cols<120 then 12 else 15;b.Text.Font=Enum.Font.GothamBlack
+ end
+ return selected
+end
+local function tankDetails(s,body,a,p,atContractor)
+ header(body,'Installed tanks','Actual room, water, size and exhibit availability.')
+ local ids=ordered(a.Tanks or {});if #ids==0 then note(body,'No tanks available','Unlock your first room at the contractor.')end
+ for _,id in ipairs(ids)do local t=a.Tanks[id];local e=t.SpecimenId and p.Specimens and p.Specimens[t.SpecimenId];if e and(e.Location~='Exhibited'or e.TankId~=id)then e=nil end;local state=if e then speciesName(s,e.SpeciesId)..' · '..tostring(e.Count or 1)..' fish' elseif t.SpecimenId then 'Exhibit updating'else 'Empty tank'
+  local detail=pretty(t.RoomId)..' · '..tostring(t.WaterType)..' · '..tostring(t.SizeClass)..' · '..state
+  if atContractor then row(body,pretty(id),detail,nil,false,nil)
+  else row(body,pretty(id),detail,if e then 'VIEW SPECIMEN'elseif t.SpecimenId then 'UPDATING'else 'CHOOSE FISH',not s.Model.Pending and s.Model.Context.OwnPlot==true and (e~=nil or not t.SpecimenId),function()
+    local ownerState=s.Model.Private;local current=ownerState and ownerState.Aquarium and ownerState.Aquarium.Tanks[id];if not current or not s.Model.Context.OwnPlot or s.Model:mode()~='Aquarium'then return end
+    local specimen=current.SpecimenId and ownerState.Specimens and ownerState.Specimens[current.SpecimenId];if current.SpecimenId and (not specimen or specimen.Location~='Exhibited'or specimen.TankId~=id)then return end
+    s.Model.SelectedSpecimen=current.SpecimenId;s.AnimalFilter=if current.SpecimenId then 'Exhibited'else 'Stored';s.ShowFullAnimals=true;s:open('Animals',true)
+   end,'paper')end
+ end
+end
+local function installedOrOptional(s,body,a,p)
+ local tankReq=a.TankRequirements;if type(tankReq)=='table'and next(tankReq)then
+  if body.Size.Y.Offset>=300 then header(body,'Optional tank sockets','Install a tank only in its actual unlocked room.')end
+  for _,id in ipairs(ordered(tankReq))do local d=tankReq[id];local detail=pretty(d.RoomId)..' · '..U.exactCoins(d.Cost)..' Coins · '..(if d.Owned then 'Installed'else 'Level '..tostring(d.Level))
+   local enabled=if d.Owned then d.CanRemove==true and realOwner(s,'RemoveTank',{TankId=id})else d.CanBuy==true and wallet(s,d.Cost)and realOwner(s,'BuyTank',{TankId=id})
+   row(body,pretty(id),detail,if d.Owned then(if d.CanRemove then 'REMOVE EMPTY'else 'OCCUPIED')else 'INSTALL',enabled,function()if d.Owned then s:owner('RemoveTank',{TankId=id})else s.ExpansionRoom=nil;s.ExpansionTank=id;s:open('Expansion',true)end end,if d.Owned then 'paper'else 'gold')
+  end
+ end
+ tankDetails(s,body,a,p,true)
+end
 local function build(s,body)
  local p=s.Model.Private;local a=p and p.Aquarium;if not a then return end
+ body:SetAttribute('AquariumDetail',true)
  local tutorial=s.Model:tutorial();if tutorial and tutorial.Id=='Upgrade' and (tutorial.Target=='OwnAquariumContractor' or tutorial.Target=='OwnBuildTerminal') and s.Model:merchantValid('AquariumContractor') then
   local room=p.RoomRequirements and p.RoomRequirements.ReefWing;local tank=a.TankRequirements and a.TankRequirements.TankStarterC;local f
-  if room and room.CanBuy then f=row(body,'Open Reef Wing',U.coins(room.Cost)..' Coins','OPEN REEF WING',realOwner(s,'BuyRoom',{RoomId='ReefWing'}),owner(s,'BuyRoom',{RoomId='ReefWing'}),'gold')elseif tank and tank.CanBuy then f=row(body,'Buy a tank',U.coins(tank.Cost)..' Coins','INSTALL TANK',realOwner(s,'BuyTank',{TankId='TankStarterC'}),owner(s,'BuyTank',{TankId='TankStarterC'}),'gold')end
+  if room and room.CanBuy then f=row(body,'Open Reef Wing',U.exactCoins(room.Cost)..' Coins','OPEN REEF WING',realOwner(s,'BuyRoom',{RoomId='ReefWing'}),owner(s,'BuyRoom',{RoomId='ReefWing'}),'gold')elseif tank and tank.CanBuy then f=row(body,'Buy a tank',U.exactCoins(tank.Cost)..' Coins','INSTALL TANK',realOwner(s,'BuyTank',{TankId='TankStarterC'}),owner(s,'BuyTank',{TankId='TankStarterC'}),'gold')end
   if f then local b=f:FindFirstChild('Action');if b then b.Name='TutorialUpgrade'end end
  end
- header(body,'Aquarium contractor','Unlock room modules, tanks and decoration sockets.');accreditation(s,body,a,true)
- for _,id in ipairs({'StarterHall','ReefWing','RiverGallery','BrineGallery','DeepDome','ApexHall'})do local r=s.Catalog.Rooms[id];local own=a.Rooms and a.Rooms[id];if r then
-  local req=p.RoomRequirements and p.RoomRequirements[id]
-  local why=if own then 'Unlocked' elseif r.Preview then 'Future room preview' elseif req and #req.Missing>0 then requirements(req.Missing) elseif not req and a.Level<r.Level then 'Aquarium level '..r.Level..' required' elseif r.Boss then 'Requires the Miremaw milestone' else nil
-  row(body,pretty(id),#r.Tanks..' tank sockets • '..(why or U.coins(r.Cost)..' Coins'),if own then 'BUILT' elseif why then 'LOCKED' else 'BUILD · '..U.coins(r.Cost),not why and (not req or req.CanBuy==true) and wallet(s,r.Cost) and realOwner(s,'BuyRoom',{RoomId=id}),function()s.ExpansionRoom=id;s.ExpansionTank=nil;s:open('Expansion',true)end)
- end end
- local tankReq=a.TankRequirements
- if type(tankReq)=='table' and next(tankReq) then
-  header(body,'Optional tanks','Expand an actual included room socket, or remove an empty optional tank.')
-  for _,id in ipairs(ordered(tankReq))do local d=tankReq[id];row(body,pretty(id),pretty(d.RoomId)..' · '..U.coins(d.Cost)..' Coins · '..(if d.Owned then 'Installed' else 'Level '..d.Level),if d.Owned then (if d.CanRemove then 'REMOVE EMPTY TANK' else 'OCCUPIED') else 'INSTALL TANK',realOwner(s,if d.Owned then 'RemoveTank' else 'BuyTank',{TankId=id}) and (if d.Owned then d.CanRemove else d.CanBuy),owner(s,if d.Owned then 'RemoveTank' else 'BuyTank',{TankId=id}),if d.Owned then 'paper' else 'gold')end
+ local selected=aquariumTabs(s,body,'AquariumBuildTab',{{'Rooms','Rooms','Build'},{'Tanks','Tanks','Fish'},{'Decor','Decor','Supplies'},{'Prestige','Prestige','Award'}})
+ if selected=='Rooms'then
+  local ids={'StarterHall','ReefWing','RiverGallery','BrineGallery','DeepDome','ApexHall'}
+  if body.Size.Y.Offset>0 and body.Size.Y.Offset<300 then local priority={};for _,id in ipairs(ids)do if not(a.Rooms and a.Rooms[id])and p.RoomRequirements and p.RoomRequirements[id]and p.RoomRequirements[id].CanBuy then priority[#priority+1]=id end end;for _,id in ipairs(ids)do if not table.find(priority,id)then priority[#priority+1]=id end end;ids=priority else header(body,'Aquarium rooms','Expand your own plot with permanently unlocked rooms.')end
+  for _,id in ipairs(ids)do local r=s.Catalog.Rooms[id];local built=a.Rooms and a.Rooms[id];if r then
+   local req=p.RoomRequirements and p.RoomRequirements[id];local why=if built then 'Unlocked'elseif not req then 'Requirements loading'elseif req.Preview or r.Preview then 'Future room preview'elseif type(req.Missing)~='table'then 'Requirements loading'elseif #req.Missing>0 then requirements(req.Missing)elseif r.Boss then 'Requires the Miremaw milestone'else nil
+   local cost=req and req.Cost or r.Cost;local detail=#r.Tanks..' tank sockets · '..(if not built and not r.Boss and type(cost)=='number'then U.exactCoins(cost)..' Coins'..(if why then ' · '..why else '')else why or 'Unlock through expeditions');row(body,pretty(id),detail,if built then 'BUILT'elseif why then 'LOCKED'else 'BUILD · '..U.coins(cost),not why and req and req.CanBuy==true and wallet(s,cost)and realOwner(s,'BuyRoom',{RoomId=id}),function()s.ExpansionRoom=id;s.ExpansionTank=nil;s:open('Expansion',true)end,'gold')
+  end end
+ elseif selected=='Tanks'then installedOrOptional(s,body,a,p)
+ elseif selected=='Prestige'then accreditation(s,body,a,true)
+ else
+  if body.Size.Y.Offset>=300 then header(body,'Decoration sockets','Pick a real unlocked socket; place or rotate actual decor.')end
+  local chosen=s.DecorSocket;if chosen and not (s.Catalog.DecorationSockets[chosen]and a.Rooms and a.Rooms[s.Catalog.DecorationSockets[chosen]])then s.DecorSocket=nil;chosen=nil end
+  if chosen then
+   local d=a.Decorations and a.Decorations[chosen];row(body,'Selected: '..pretty(chosen),if d then pretty(d.DecorId)..' · '..tostring(d.Rotation)..'°'else 'Empty socket','CHANGE SOCKET',true,redraw(s,function()s.DecorSocket=nil end),'paper')
+   if d then row(body,'Rotate decoration','Current rotation '..tostring(d.Rotation)..'°','ROTATE 90°',realOwner(s,'RotateDecoration',{SocketId=chosen}),owner(s,'RotateDecoration',{SocketId=chosen,Rotation=(d.Rotation+90)%360}));row(body,'Remove decoration','This does not refund Coins.','REMOVE',realOwner(s,'RemoveDecoration',{SocketId=chosen}),owner(s,'RemoveDecoration',{SocketId=chosen}),'danger')
+   else for _,did in ipairs(ordered(s.Catalog.Decorations))do local def=s.Catalog.Decorations[did];row(body,def.Name,(def.Theme or 'Harbor decor')..' · '..U.exactCoins(def.Price)..' Coins','PLACE · '..U.coins(def.Price),wallet(s,def.Price)and realOwner(s,'BuyDecoration',{SocketId=chosen}),owner(s,'BuyDecoration',{SocketId=chosen,DecorId=did,Rotation=0}),'gold')end end
+  else for _,id in ipairs(ordered(s.Catalog.DecorationSockets))do local room=s.Catalog.DecorationSockets[id];if a.Rooms and a.Rooms[room]then local d=a.Decorations and a.Decorations[id];row(body,pretty(id),pretty(room)..' · '..(d and (pretty(d.DecorId)..' · '..tostring(d.Rotation)..'°')or 'Empty socket'),'CHOOSE SOCKET',true,redraw(s,function()s.DecorSocket=id end),'paper')end end end
  end
- header(body,'Decoration sockets','Choose a real unlocked socket and a decoration to place.')
- for _,id in ipairs(ordered(s.Catalog.DecorationSockets))do local room=s.Catalog.DecorationSockets[id];if a.Rooms and a.Rooms[room] then
-  local d=a.Decorations and a.Decorations[id];local f=block(body,120,id);title(f,pretty(id),16);desc(f,d and (pretty(d.DecorId)..' • '..tostring(d.Rotation)..'°') or 'Empty socket',34,28)
-  button(f,'Pick',if s.DecorSocket==id then 'SELECTED' else 'CHOOSE SOCKET',true,redraw(s,function()s.DecorSocket=if s.DecorSocket==id then nil else id end),'paper',nil,70,nil,44)
-  if s.DecorSocket==id then
-   if d then row(body,'Rotate decoration','Current rotation '..d.Rotation..'°','ROTATE 90°',realOwner(s,'RotateDecoration',{SocketId=id}),owner(s,'RotateDecoration',{SocketId=id,Rotation=(d.Rotation+90)%360}));row(body,'Remove decoration','This does not refund Coins.','REMOVE',realOwner(s,'RemoveDecoration',{SocketId=id}),owner(s,'RemoveDecoration',{SocketId=id}),'danger')
-   else for _,did in ipairs(ordered(s.Catalog.Decorations))do local def=s.Catalog.Decorations[did];row(body,def.Name,(def.Theme or 'Harbor decor')..' • '..U.coins(def.Price)..' Coins','PLACE',wallet(s,def.Price) and realOwner(s,'BuyDecoration',{SocketId=id}),owner(s,'BuyDecoration',{SocketId=id,DecorId=did,Rotation=0}))end end
-  end
- end end
 end
 local function supplies(s,body)
+ body:SetAttribute('AquariumDetail',true)
  local p=s.Model.Private;local a=p and p.Aquarium;if not a then return end
  header(body,'Supplies','Optional treats briefly boost attraction. Your fish never need paid upkeep.')
  local t=s.Catalog.Treat;row(body,'Visitor treat',tostring(a.Treats or 0)..' owned • '..t.Seconds..'s effect • '..U.coins(t.Price)..' Coins','BUY ONE',wallet(s,t.Price) and (a.Treats or 0)<t.MaxOwned and realOwner(s,'BuyTreat'),owner(s,'BuyTreat',{}))
@@ -224,34 +217,35 @@ local function supplies(s,body)
 end
 accreditation=function(s,body,a,atContractor)
  local q=a.AccreditationView;if type(q)~='table' or type(q.Tier)~='number' then return end
+ if body.Size.Y.Offset>0 and body.Size.Y.Offset<300 then local summary=block(body,52,'AccreditationSummary');local label=T.label(summary,q.Name..' · '..tostring(q.Tier)..' / '..tostring(q.MaxTier)..' · '..U.exactCoins(q.Ticket)..' Coins / visitor',15,{Bold=true,Color=P.White,Wrap=true,X=Enum.TextXAlignment.Center});label.Font=Enum.Font.GothamBlack;label.Position=UDim2.fromOffset(7,3);label.Size=UDim2.new(1,-14,1,-6)else
  header(body,'Aquarium accreditation',q.Name..' · '..tostring(q.Tier)..' / '..tostring(q.MaxTier))
- note(body,U.exactCoins(q.Ticket)..' Coins / visitor','Earn higher admission through a developed aquarium.')
+ note(body,U.exactCoins(q.Ticket)..' Coins / visitor','Earn higher admission through a developed aquarium.')end
  if not q.NextTier then return end
  local missing={};for _,d in ipairs(q.Missing or {})do table.insert(missing,pretty(d.Kind)..'  '..U.exactCoins(d.Current)..' / '..U.exactCoins(d.Required))end
  local info=U.exactCoins(q.Cost)..' Coins · '..U.exactCoins(q.NextTicket)..' per visitor'
- if atContractor then row(body,q.NextName,info,if q.CanBuy then 'UPGRADE' else 'LOCKED',q.CanBuy==true and wallet(s,q.Cost) and realOwner(s,'BuyAccreditation'),function()s:confirmPurchase('BuyAccreditation',{ExpectedTier=q.NextTier},q.Cost,q.NextName,'Build')end,'gold')else row(body,q.NextName,info,'FIND CONTRACTOR',type(s.Actions.guideStation)=='function',function()if s.Actions.guideStation('Merchant','AquariumContractor')~=false then s:open(nil,true)end end,'paper')end
+ if atContractor then row(body,q.NextName,info,if q.CanBuy then 'UPGRADE' else 'LOCKED',q.CanBuy==true and wallet(s,q.Cost) and realOwner(s,'BuyAccreditation'),function()s:confirmPurchase('BuyAccreditation',{ExpectedTier=q.NextTier},q.Cost,q.NextName,'Build')end,'gold')else row(body,q.NextName,info,'FIND CONTRACTOR',type(s.Actions.guideStation)=='function',function()if s.Actions.guideStation('Merchant','AquariumContractor')==true then s:open(nil,true)end end,'paper')end
  if #missing>0 then local card=block(body,44+#missing*24,'AccreditationRequirements');title(card,'Next tier requirements',17);for i,line in ipairs(missing)do desc(card,line,34+(i-1)*24,22)end end
 end
 local function manage(s,body)
  local p=s.Model.Private;local a=p and p.Aquarium;if not a then return end
- header(body,a.Name or 'My aquarium','Your harbor attraction · private owner tools.')
- note(body,'Level '..tostring(a.Level or '—')..'  •  '..tostring(a.XP or '—')..' XP',tostring(a.VisitorsToday or '—')..' visitors today • '..tostring(a.VisitorsPerMin or '—')..'/min • '..tostring(a.CoinsPerMin or '—')..' Coins/min')
- local base=U.exactCoins(a.UnclaimedCoins)..' base Coins waiting';local preview=a.CollectPreviewCoins;local money=p.MoneyBenefit
- if type(preview)=='number' and money and money.Status=='Owned' then base..=' · Collect '..U.exactCoins(preview)..' Coins (2×)' elseif money and (money.Status=='Unverified' or money.Status=='Unavailable') then base..=' · Bonus check pending' end
- row(body,'Collection register',base,'COLLECT',s.Model.Context.NearRegister==true and (a.UnclaimedCoins or 0)>0 and (preview==nil or preview>0) and realOwner(s,'CollectIncome'),owner(s,'CollectIncome',{}),'gold');accreditation(s,body,a,false)
- local f=block(body,142,'Rename');title(f,'Aquarium name');local field=T.make('TextBox',f,{Name='NameField',Text=a.Name or '',PlaceholderText='Choose a name',TextColor3=P.Ink,PlaceholderColor3=P.Muted,BackgroundColor3=P.HudBottom,Font=Enum.Font.BuilderSansMedium,TextSize=16,ClearTextOnFocus=false,Position=UDim2.fromOffset(14,38),Size=UDim2.new(1,-28,0,44),ZIndex=5,TextXAlignment=Enum.TextXAlignment.Left});T.round(field,12);T.edge(field,P.Edge)
- button(f,'Rename','SAVE NAME',realOwner(s,'RenameAquarium'),function()local n=field.Text:sub(1,40);if #n>0 then s:owner('RenameAquarium',{Name=n})end end,'primary',nil,90,nil,44)
-end
-local function visit(s,body)
- local p=s.Model.ViewedPlot;if not p then return end
- header(body,p.Name,'VISITOR MODE · Browse exhibits. Only the owner can change them.')
- if p.TrophyTitle then note(body,p.TrophyTitle,'Owner trophy',P.GoldDark)end;if p.AccreditationName then note(body,p.AccreditationName,'Aquarium accreditation')end
- if p.VisitorsPerMin then note(body,tostring(p.VisitorsPerMin)..' visitors/min','Public aquarium activity')end
- for _,id in ipairs(ordered(p.Tanks))do local t=p.Tanks[id];local d=t.Specimen
-  local f=block(body,96,id);thumbnail(s,f,d and d.SpeciesId or '',12,12,70,d~=nil)
-  local name=T.label(f,if d then speciesName(s,d.SpeciesId) else pretty(id),18,{Bold=true});name.Position=UDim2.fromOffset(94,8);name.Size=UDim2.new(1,-106,0,30)
-  local text=T.label(f,(d and d.Featured and 'FEATURED  •  ' or '')..tostring(t.WaterType)..'  •  '..(d and (d.SizeClass..' specimen') or 'No exhibit'),14,{Wrap=true,Color=if d and d.Featured then P.GoldDark else P.Muted});text.Position=UDim2.fromOffset(94,39);text.Size=UDim2.new(1,-106,0,46)
+ local selected=aquariumTabs(s,body,'AquariumManageTab',{{'Overview','Overview','Manage'},{'Tanks','Tanks','Fish'},{'Prestige','Prestige','Award'}})
+ if selected=='Tanks'then tankDetails(s,body,a,p,false);return elseif selected=='Prestige'then accreditation(s,body,a,false);return end
+ local compact=body.Size.Y.Offset>0 and body.Size.Y.Offset<300
+ if not compact then header(body,a.Name or 'My aquarium','Owner-only aquarium management.')end
+ local stats={{'Level','Award',tostring(a.Level or '—')},{'Visitors/min','Fish',tostring(a.VisitorsPerMin or '—')},{'Coins/min','Coin',U.coins(a.CoinsPerMin)}}
+ local function liveStats()
+ local f=block(body,83,'AquariumLiveStats');local width=body:GetAttribute('ContentWidth')or 320;local cellW=math.floor((width-18)/3)
+ for i,d in ipairs(stats)do local x=9+(i-1)*cellW;local icon=T.icon(f,d[2],P.Gold);icon.Position=UDim2.fromOffset(x+math.floor(cellW/2)-14,4);icon.Size=UDim2.fromOffset(28,28);local value=T.label(f,d[3],21,{Name='Actual'..d[2]..'Value',Bold=true,Color=P.White,X=Enum.TextXAlignment.Center});value.Font=Enum.Font.GothamBlack;value.Position=UDim2.fromOffset(x,33);value.Size=UDim2.fromOffset(cellW,23);local label=T.label(f,d[1],13,{Bold=true,Color=P.HudMuted,X=Enum.TextXAlignment.Center});label.Position=UDim2.fromOffset(x,57);label.Size=UDim2.fromOffset(cellW,20)end
  end
+ if not compact then liveStats()end
+ local base=U.exactCoins(a.UnclaimedCoins)..' base Coins waiting';local preview=a.CollectPreviewCoins;local money=p.MoneyBenefit
+ if type(preview)=='number'and money and money.Status=='Owned'then base..=' · Collect '..U.exactCoins(preview)..' Coins (2×)'elseif money and(money.Status=='Unverified'or money.Status=='Unavailable')then base..=' · Bonus check pending'end
+ local near=s.Model.Context.NearRegister==true;local can=near and(a.UnclaimedCoins or 0)>0 and(preview==nil or preview>0)and realOwner(s,'CollectIncome')
+ row(body,'Collection register',base,if near then 'COLLECT'else 'FIND REGISTER',if near then can else type(s.Actions.guideStation)=='function',function()if near then s:owner('CollectIncome',{})elseif s.Model:mode()=='Aquarium'and s.Model.Context.OwnPlot and s.Actions.guideStation('Register')==true then s:open(nil,true)end end,'gold')
+ if compact then liveStats()end
+ note(body,tostring(a.VisitorsToday or '—')..' visitors today',tostring(a.XP or '—')..' aquarium XP · Income belongs to the shared displayed aquarium pool.')
+ local f=block(body,142,'Rename');title(f,'Aquarium name');local field=T.make('TextBox',f,{Name='NameField',Text=a.Name or '',PlaceholderText='Choose a name',TextColor3=P.White,PlaceholderColor3=P.HudMuted,BackgroundColor3=P.HudBottom,Font=Enum.Font.BuilderSansMedium,TextSize=16,ClearTextOnFocus=false,Position=UDim2.fromOffset(14,38),Size=UDim2.new(1,-28,0,44),ZIndex=5,TextXAlignment=Enum.TextXAlignment.Left});T.round(field,12);T.edge(field,P.Edge)
+ button(f,'Rename','SAVE NAME',realOwner(s,'RenameAquarium'),function()local n=field.Text:sub(1,40);if #n>0 then s:owner('RenameAquarium',{Name=n})end end,'primary',nil,90,nil,44)
 end
 local function viewport(s,p,frameId,mobile)
  local v=T.make('ViewportFrame',p,{Name='FramePreview_'..frameId,BackgroundTransparency=1,Position=UDim2.fromScale(0,0),Size=UDim2.fromScale(1,1),Ambient=Color3.fromRGB(145,196,205),LightColor=Color3.fromRGB(255,245,215),LightDirection=Vector3.new(-.7,-1,-.6),ZIndex=5});T.round(v,16);if mobile then v:SetAttribute('MobileFraming',true)end
@@ -285,13 +279,8 @@ local function gear(s,body,frameId,own)
  if not own or type(g)~='table' or type(g.Loadouts)~='table' or type(g.Inventory)~='table' or type(g.Catalog)~='table' then return end
  local load=g.Loadouts[frameId];if not load then return end
  header(body,'AquaForge gear','2 slots · Energy = loadout limit')
- local compactSlots=(body:GetAttribute('ContentWidth') or 400)<340;local budget=block(body,if compactSlots then 176 else 138,'EnergyBudget');title(budget,'ENERGY  '..tostring(load.EnergyUsed)..' / '..tostring(load.EnergyCapacity),18)
- local bar=T.bar(budget,'Capacity',P.Teal,12);bar.Object.Position=UDim2.fromOffset(14,36);bar.Object.Size=UDim2.new(1,-28,0,12);bar:set(if (load.EnergyCapacity or 0)>0 then load.EnergyUsed/load.EnergyCapacity else 0,if load.Valid then P.Teal else P.Coral)
- local slots={};for i=1,2 do local id=load['Slot'..i];local item=id and g.Inventory[id];slots[i]=item
-  local label=if item then ('SLOT '..i..' · '..item.Name..' · '..item.EnergyCost..'E') else ('SLOT '..i..' · EMPTY')
-  local choose=redraw(s,function()s.Model.SelectedSlot=i end);local style=if s.Model.SelectedSlot==i then 'primary' else 'paper'
-  if compactSlots then button(budget,'Slot_'..i,label,true,choose,style,nil,56+(i-1)*56,nil,52)else button(budget,'Slot_'..i,label,true,choose,style,(i-1)/2,58,1/2,64)end
- end
+ local card=Garage.BuildLoadout(body,T,g,frameId,{Mode='Select',SelectedSlot=s.Model.SelectedSlot,OnSelect=function(i)if not realOwner(s,'EquipWeapon',{FrameId=frameId,Slot=i})then return end;if s.Model.SelectedSlot~=i then s.Model.SelectedSlot=i;s:uiCue('UI.Select');s:refreshModal()end end});if not card then note(body,'Loadout unavailable');return end
+ local slots={};for i=1,2 do local rowState=card.View.Slots[i];if rowState.State=='Equipped'then slots[i]=g.Inventory[rowState.ItemId]end end
  local chosen=s.Model.SelectedSlot or 1;local equipped=slots[chosen]
  if equipped then row(body,'Selected slot '..chosen,equipped.Name..' · Level '..equipped.Level..' · '..equipped.EnergyCost..' Energy','REMOVE FROM SLOT',realOwner(s,'RemoveWeapon'),owner(s,'RemoveWeapon',{FrameId=frameId,Slot=chosen}),'paper')end
  header(body,'Owned control gear','Select gear for this slot')
@@ -459,15 +448,7 @@ local function loadoutSummary(s,body,frameId,own,onlyGear)
  local p=s.Model.Private;local gearState=p.Gear;local load=gearState and gearState.Loadouts and gearState.Loadouts[frameId]
  if not own then note(body,'Frame not owned','Unlock it with the frame dealer.');return end
  if not load then note(body,'Loadout loading');return end
- local energy=block(body,56,'LoadoutEnergy');local e=T.icon(energy,'Ability',P.Cyan);e.Position=UDim2.fromOffset(9,12);e.Size=UDim2.fromOffset(30,30)
- local used=T.label(energy,'ENERGY  '..tostring(load.EnergyUsed)..' / '..tostring(load.EnergyCapacity),18,{Bold=true,Color=P.Cyan});used.Position=UDim2.fromOffset(48,3);used.Size=UDim2.new(1,-56,0,28)
- local meter=T.bar(energy,'EnergyUsage',P.Cyan,8);meter.Object.Position=UDim2.fromOffset(48,36);meter.Object.Size=UDim2.new(1,-59,0,8);meter:set(if load.EnergyCapacity>0 then load.EnergyUsed/load.EnergyCapacity else 0)
- for i=1,2 do
-  local item=load['Slot'..i] and gearState.Inventory[load['Slot'..i]]
-  local f=block(body,68,'EquippedSlot_'..i);local ic=T.icon(f,item and item.WeaponId or 'Weapon'..i,if item then P.Cyan else P.Steel);ic.Position=UDim2.fromOffset(8,13);ic.Size=UDim2.fromOffset(38,38)
-  local name=T.label(f,item and item.Name or 'Empty slot',18,{Bold=true,Wrap=true});name.Position=UDim2.fromOffset(52,4);name.Size=UDim2.new(1,-62,0,31)
-  local info=T.label(f,item and ('SLOT '..i..' · LV '..item.Level..' · '..item.EnergyCost..'E') or ('SLOT '..i),14,{Color=P.HudText,Bold=true});info.Position=UDim2.fromOffset(52,36);info.Size=UDim2.new(1,-62,0,25)
- end
+ if not Garage.BuildLoadout(body,T,gearState,frameId,{Mode='Summary'})then note(body,'Loadout unavailable');return end
  if not onlyGear then local count=0;for _ in pairs(own.Modules or {})do count+=1 end;note(body,tostring(count)..' installed modules','See Modules for exact fitted grades.')end
 end
 local function installedSummary(s,body,frameId,own,req)
@@ -478,15 +459,8 @@ local function installedSummary(s,body,frameId,own,req)
  for _,id in ipairs(ordered(own.Modules))do local d=s.Catalog.Utility[id];local g=own.Modules[id];local f=block(body,65,'Installed_'..id);local ic=T.icon(f,'Supplies',P.Cyan);ic.Position=UDim2.fromOffset(8,12);ic.Size=UDim2.fromOffset(36,36);local nm=T.label(f,d and d.Name or pretty(id),16,{Bold=true,Wrap=true});nm.Position=UDim2.fromOffset(50,3);nm.Size=UDim2.new(1,-60,0,32);local gr=T.label(f,'GRADE '..g,13,{Color=P.Mint,Bold=true});gr.Position=UDim2.fromOffset(50,35);gr.Size=UDim2.new(1,-60,0,23)end
 end
 local function compactLoadout(s,body,frameId)
- local g=s.Model.Private.Gear;local load=g and g.Loadouts and g.Loadouts[frameId];if not load then return end
- local f=block(body,87,'CompactLoadout');local title=T.label(f,'ENERGY  '..load.EnergyUsed..' / '..load.EnergyCapacity,17,{Bold=true,Color=P.Cyan});title.Position=UDim2.fromOffset(10,2);title.Size=UDim2.new(1,-20,0,24)
- for i=1,2 do
-  local item=load['Slot'..i] and g.Inventory[load['Slot'..i]]
-  local cell=T.make('Frame',f,{Name='PreviewSlot_'..i,Position=UDim2.new((i-1)/2,4,0,29),Size=UDim2.new(.5,-8,0,52),BackgroundColor3=P.HudBottom,BorderSizePixel=0,ZIndex=5});T.round(cell,7);T.edge(cell,P.Outline,2,.06)
-  local ic=T.icon(cell,item and item.WeaponId or 'Weapon'..i,item and P.Cyan or P.Steel);ic.Position=UDim2.fromOffset(4,10);ic.Size=UDim2.fromOffset(31,31)
-  local nm=T.label(cell,item and item.Name or 'Empty',14,{Bold=true,Wrap=true});nm.Position=UDim2.fromOffset(39,3);nm.Size=UDim2.new(1,-44,0,31)
-  local level=T.label(cell,item and ('LV '..item.Level) or 'SLOT '..i,13,{Bold=true,Color=P.HudText});level.Position=UDim2.fromOffset(39,34);level.Size=UDim2.new(1,-44,0,15)
- end
+ local g=s.Model.Private.Gear;if not g then return end
+ Garage.BuildLoadout(body,T,g,frameId,{Mode='Compact'})
 end
 local function selectedTab(s,kind)
  local fallback=if kind=='Utility' then 'Modules' elseif kind=='Gear' then 'Gear' else 'Overview'
@@ -684,37 +658,6 @@ local function status(s,body)
  if type(v.SearchLightBright)=='boolean' then row(body,'Searchlight',if v.SearchLightBright then 'Bright · some creatures may flee' else 'Dimmed · approach shy creatures',if v.SearchLightBright then 'DIM LIGHT' else 'BRIGHTEN',type(s.Actions.invoke)=='function',function()s:invoke('SearchLight',not v.SearchLightBright)end,'paper')end
  row(body,'Re-level','Restore the vehicle to level attitude without rotating automatically during normal flight.','RE-LEVEL',type(s.Actions.invoke)=='function',function()s:invoke('ReLevel')end,'paper')
 end
-local function research(s,body)
- local r=s.Model.Research;header(body,'Research surveys','Approach the actual marked site, use Sonar, and hold position.')
- if not r then note(body,'Research data unavailable');return end
- for _,d in ipairs(r.Sites)do local v=s.Model.Vehicle;local dist=nil
-  if v and typeof(v.Position)=='Vector3' and typeof(d.Position)=='Vector3' then dist=(v.Position-d.Position).Magnitude end
-  local detail=(d.Hint or tostring(d.WaterType))..(dist and (' · '..math.floor(dist+.5)..' studs away') or '')
-  if d.Completed then row(body,d.Name or pretty(d.Id),detail..' · Recorded')elseif not d.Available then row(body,d.Name or pretty(d.Id),detail..' · Locked')
-  else row(body,d.Name or pretty(d.Id),detail,if d.Near then 'AT SITE' else 'FIND MARKER',not d.Near and type(s.Actions.guideSite)=='function',function()s.Actions.guideSite(d.Id);s:open(nil,true)end)end
- end
-end
-local function events(s,body)
- local e=s.Model.WorldEvent;header(body,'Ocean events','Live regional hazards and discoveries. No reward until real participation is confirmed.')
- if not e or e.Phase=='Idle' or e.Phase=='Ended' then note(body,'No active major event');return end
- local remaining=math.max(0,(if e.Phase=='Warning' then e.StartsAt else e.EndsAt)-s:now());row(body,pretty(e.Kind),pretty(e.RegionId)..' · '..tostring(e.Phase)..' · '..math.ceil(remaining)..'s remaining',nil)
-end
-local function dailyRewards(s,body)
- local p=s.Model.Private;local d=p and p.DailyRewards
- if not d then note(body,'Daily rewards unavailable');return end
- local extra=T.textExtra();header(body,'Seven visits','Come back any day. No lost streaks.')
- local cols=if (body:GetAttribute('ContentWidth') or 0)>=430 then 4 else 3;local cardRow
- for i,r in ipairs(d.Rows or {})do
-  local col=(i-1)%cols;if col==0 then cardRow=T.make('Frame',body,{Name='DailyRow_'..i,BackgroundTransparency=1,BorderSizePixel=0,Size=UDim2.new(1,-2,0,108+extra*2),LayoutOrder=#body:GetChildren(),ZIndex=4})end
-  local tile=T.panel(cardRow,'Day_'..r.TrackIndex,'paper');tile.Position=UDim2.new(col/cols,3,0,3);tile.Size=UDim2.new(1/cols,-6,1,-6)
-  local edge=tile:FindFirstChildOfClass('UIStroke');if r.Current then edge.Color=P.Gold;edge.Thickness=2;edge.Transparency=.15 end
-  local lbl=T.label(tile,'DAY '..r.TrackIndex,13,{Bold=true,Color=if r.Current then P.Gold else P.HudMuted,X=Enum.TextXAlignment.Center});lbl.Position=UDim2.fromOffset(2,4);lbl.Size=UDim2.new(1,-4,0,22+extra)
-  local ico=T.icon(tile,if r.Claimed then 'Award' else 'Coin',if r.Claimed then P.Mint else P.Gold);ico.Position=UDim2.new(.5,-17,0,26+extra);ico.Size=UDim2.fromOffset(34,34)
-  local amount=T.label(tile,if r.Claimed then 'COLLECTED' else U.coins(r.Coins),if r.Claimed then 11 else 18,{Bold=true,Color=if r.Claimed then P.Mint else P.HudText,X=Enum.TextXAlignment.Center});amount.Position=UDim2.new(0,3,1,-34-extra);amount.Size=UDim2.new(1,-6,0,30+extra)
- end
- if d.ClaimedToday then note(body,'Today’s reward confirmed','Visit again on the next server day.')
- elseif d.NextIndex then row(body,'Day '..tostring(d.NextIndex),U.exactCoins(d.NextCoins)..' Coins','CLAIM REWARD',d.CanClaim==true and realOwner(s,'ClaimDailyReward'),owner(s,'ClaimDailyReward',{DayKey=d.DayKey,TrackIndex=d.NextIndex}),'gold')end
-end
 local function passArt(s,parent)
  local shell=T.make('Frame',parent,{Name='PassDoubleMoneyArt',Position=UDim2.fromOffset(12,10),Size=UDim2.fromOffset(60,60),BackgroundTransparency=1,BorderSizePixel=0,ZIndex=5})
  local holder=type(s.Actions.getPassIcon)=='function' and s.Actions.getPassIcon('PassDoubleMoney') or nil
@@ -816,7 +759,8 @@ local function settings(s,body)
  else note(body,'Preferences loading','Wait for your private player settings.')end
 end
 function V.render(s,body,kind,l)
- local f=({Quests=allQuests,Index=Collection.index,Plots=plots,Animals=Collection.animals,Build=build,Inventory=Collection.inventory,Expansion=expansion,Purchase=purchase,Supplies=supplies,Manage=manage,Hangar=hangar,FrameEngineer=hangar,Utility=hangar,Gear=hangar,Merchants=merchants,Status=status,Settings=settings,Visit=visit,Research=research,Events=events,DailyRewards=dailyRewards,Passes=passes,MoneyChoice=moneyChoice,Bait=bait})[kind]
+ if JournalViews.render(s,body,kind)then return end
+ local f=({Index=Collection.index,Plots=plots,Animals=Collection.animals,Build=build,Inventory=Collection.inventory,Expansion=expansion,Purchase=purchase,Supplies=supplies,Manage=manage,Hangar=hangar,FrameEngineer=hangar,Utility=hangar,Gear=hangar,Merchants=merchants,Status=status,Settings=settings,Visit=Collection.visit,Passes=passes,MoneyChoice=moneyChoice,Bait=bait})[kind]
  if f then f(s,body,l)else header(body,kind,'This feature is not available in the current session.')end
 end
 return V

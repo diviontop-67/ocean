@@ -39,7 +39,19 @@ PERFORMANCE=ROOT/'docs/overhaul/PERFORMANCE_SUCCESSOR_MANIFEST.json'
 assert hashlib.sha256(PERFORMANCE.read_bytes()).hexdigest()=='dbaaa10652715f4df168c9c4ea7ef957262bdd69350ca32a6c36afca4d7a987d'
 performance_successor=json.loads(PERFORMANCE.read_text())
 HUD1=ROOT/'docs/overhaul/HUD_WAVE1_SUCCESSOR_MANIFEST.json'
+assert hashlib.sha256(HUD1.read_bytes()).hexdigest()=='d440ba34689e291e1b4c65fe658112515c6e54b6cf217b55ffdeca3aadc765ca'
 hud1_successor=json.loads(HUD1.read_text())
+HUD2=ROOT/'docs/overhaul/HUD_WAVE2_SUCCESSOR_MANIFEST.json'
+hud2_successor=json.loads(HUD2.read_text())
+EXPECTED_HUD2_AUDIO_DELTAS = {
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUIViews.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'tests/test_v12_audio_selection.py',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tools/v12_deployment_manifest.json',
+    # FINAL_HUD2_AUDIO_PATHS
+}
 EXPECTED_HUD1_AUDIO_DELTAS = {
     'src/overhaul_ui/OverhaulUIController.luau',
     'src/overhaul_ui/OverhaulUIViews.luau',
@@ -122,7 +134,7 @@ EXPECTED_VISUAL_GENERATORS={
  ]
 }
 def digest(data):return hashlib.sha256(data).hexdigest()
-def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor):
+def selection_integrity(historical,current,override=None,ui=ui_successor,refinement=ui_refinement,retention=retention_successor,combat=combat_successor,ecology=ecology_successor,audit=audit_successor,performance=performance_successor,hud1=hud1_successor,hud2=hud2_successor):
     assert current['BaseAudioCommit']=='7c36ae9e06ae345fadc749ebdefb26f68e17dc7d'
     assert current['OriginalSelectionManifestSHA256']==digest(P.read_bytes())
     selected={row['Path']:row for row in historical['SelectedPaths']}
@@ -179,6 +191,12 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
     hud_audio={p:r for p,r in hud.items() if p in selected}
     assert set(hud_audio)==EXPECTED_HUD1_AUDIO_DELTAS
     assert all(not p.startswith('assets/') for p in hud)
+    assert hud2['BaseHudWave1Commit']=='eec2c625266bb9212aa18fcfbf24dc0cff916c13'
+    assert hud2['HistoricalHudWave1ManifestSHA256']==digest(HUD1.read_bytes())
+    hud2rows={r['Path']:r for r in hud2['Files']};assert len(hud2rows)==len(hud2['Files'])
+    hud2_audio={p:r for p,r in hud2rows.items() if p in selected}
+    assert set(hud2_audio)==EXPECTED_HUD2_AUDIO_DELTAS
+    assert all(not p.startswith('assets/') for p in hud2rows)
     def exact_current(path,data,sha,n):
         if path in ret_audio:
             r=ret_audio[path]
@@ -203,6 +221,10 @@ def selection_integrity(historical,current,override=None,ui=ui_successor,refinem
             sha,n=row['SHA256'],row['Bytes']
         if path in hud_audio:
             row=hud_audio[path]
+            assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
+            sha,n=row['SHA256'],row['Bytes']
+        if path in hud2_audio:
+            row=hud2_audio[path]
             assert row['BaseSHA256']==sha and row['BaseBytes']==n and row['Reason'] and row['SHA256']!=sha,path
             sha,n=row['SHA256'],row['Bytes']
         assert digest(data)==sha and len(data)==n,path
@@ -275,6 +297,8 @@ wrong_perf=copy.deepcopy(performance_successor);wrong_perf['Files'].append({'Pat
 must_fail(lambda:selection_integrity(m,successor,performance=wrong_perf))
 wrong_hud=copy.deepcopy(hud1_successor);wrong_hud['Files'].append({'Path':wav})
 must_fail(lambda:selection_integrity(m,successor,hud1=wrong_hud))
+wrong_hud2=copy.deepcopy(hud2_successor);wrong_hud2['Files'].append({'Path':wav})
+must_fail(lambda:selection_integrity(m,successor,hud2=wrong_hud2))
 assert len(m['NativeTemplates'])==79 and len({r['TemplateName']for r in m['NativeTemplates']})==79
 assert all(r['RobloxSoundId']is None and r['NativeStatus']=='NotUploaded'for r in m['NativeTemplates'])
 assert sum(r['Looped']for r in m['NativeTemplates'])==12

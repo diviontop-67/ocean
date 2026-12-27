@@ -493,12 +493,14 @@ local function makeSliderRow(self: any, parent: Instance, key: string, labelText
 			return
 		end
 		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			if self._dragInput ~= nil then return end
 			self._dragRow = row
+			self._dragInput = input
 			row.apply(valueFromX(input.Position.X), true)
 		end
 	end)
 	track.InputEnded:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		if input == self._dragInput and self._dragRow == row then
 			row._lastPointerUp = os.clock()
 		end
 	end)
@@ -518,7 +520,10 @@ local function makeSliderRow(self: any, parent: Instance, key: string, labelText
 		railStroke.Transparency = 0.12
 		rail.BackgroundTransparency = 0.12
 	end)
-	track.Activated:Connect(function()
+	track.Activated:Connect(function(input)
+		-- Pointer value is exclusively owned by the drag route. A second finger
+		-- (or its eventual Activated after another pointer) must not nudge it.
+		if input and (input.UserInputType==Enum.UserInputType.Touch or input.UserInputType==Enum.UserInputType.MouseButton1)then return end
 		if self._destroyed or self._inputLocked or self._panel ~= "settings" then
 			return
 		end
@@ -1636,6 +1641,12 @@ local function buildPageButton(self: any, parent: Instance, spec: any): any
 		state.selected = true
 		if not self._inputLocked and button.Visible then
 			self:_sound("select")
+			-- Preserve normal gamepad navigation into scrollable voyage content.
+			local parent=button.Parent
+			while parent do
+				if parent:IsA("ScrollingFrame")and parent.ScrollingEnabled then ensureRowVisible(parent,button);break end
+				parent=parent.Parent
+			end
 		end
 		refresh()
 	end)
@@ -1662,14 +1673,14 @@ local function buildPageButton(self: any, parent: Instance, spec: any): any
 			end
 		end
 	end)
-	button.Activated:Connect(function()
+	button.Activated:Connect(function(input)
 		if self._destroyed or self._inputLocked or not button.Visible then
 			return
 		end
 		if spec.silent ~= true then
 			self:_sound("confirm")
 		end
-		call(spec.onActivate)
+		call(spec.onActivate,input)
 	end)
 
 	table.insert(self._controls, { obj = button, selectable = true })
@@ -1769,6 +1780,21 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 		inviteRows = {},
 	}
 	self._voyageElements = voyage
+	local touchFlow=self._touch and rosterCapacity()==6
+	-- On a short projected title board the content scrolls, not the touch
+	-- targets. The existing title/background, page actions and routes stay put.
+	local function flow(props:any,parent:Instance):any
+		if not touchFlow then return create("Frame",props,parent) end
+		props.AutomaticSize=nil
+		props.CanvasSize=UDim2.new()
+		props.AutomaticCanvasSize=Enum.AutomaticSize.Y
+		props.ScrollingDirection=Enum.ScrollingDirection.Y
+		props.ScrollingEnabled=true
+		props.ScrollBarThickness=4
+		props.ScrollBarImageColor3=palette.AgedGold
+		props.ClipsDescendants=true
+		return create("ScrollingFrame",props,parent)
+	end
 
 	local function newPage(name: string): Frame
 		local page = create("Frame", {
@@ -1791,8 +1817,8 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 
 	-- 1. CHOOSE YOUR VOYAGE ----------------------------------------------------
 	local choosePage = newPage("choose")
-	makePageHeader(self, choosePage, "CHOOSE YOUR VOYAGE", "Sail alone into the storm, or gather your crew.")
-	local chooseList = create("Frame", {
+	makePageHeader(self,choosePage,"CHOOSE YOUR VOYAGE",if rosterCapacity()==6 then "Each player pilots their own submarine."else "Sail alone into the storm, or gather your crew.")
+	local chooseList = flow({
 		Name = "Options",
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromScale(0.5, 0.435),
@@ -1928,7 +1954,7 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 	-- 3. CREATE A CREW ---------------------------------------------------------
 	local createPage = newPage("create")
 	makePageHeader(self, createPage, "CREATE A CREW", "Choose your crew size and who can join.", true)
-	local createRows = create("Frame", {
+	local createRows = flow({
 		Name = "Rows",
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromScale(0.5, 0.50),
@@ -2001,7 +2027,7 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 		theme.applyFont(valueLabel, 24)
 		local left = buildPageButton(self, holder, {
 			name = namePrefix .. "_Left",
-			text = "",
+			text = if self.assets.ui_arrow_left then "" else "‹",
 			icon = self.assets.ui_arrow_left,
 			pill = true,
 			page = "create",
@@ -2015,7 +2041,7 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 		})
 		local right = buildPageButton(self, holder, {
 			name = namePrefix .. "_Right",
-			text = "",
+			text = if self.assets.ui_arrow_right then "" else "›",
 			icon = self.assets.ui_arrow_right,
 			pill = true,
 			page = "create",
@@ -2037,6 +2063,13 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 		-- Positions the arrows directly beside the measured value text so both
 		-- "4" and "INVITE ONLY" keep a tight ~14 px gap on every viewport.
 		function selector.layout()
+			if touchFlow then
+				local hit=left.button.Size.X.Offset
+				valueLabel.Size=UDim2.new(1,-2*hit-8,1,0)
+				left.button.Position=UDim2.new(0,hit,0.5,0)
+				right.button.Position=UDim2.new(1,-hit,0.5,0)
+				return
+			end
 			local fontSize = tonumber(valueLabel.TextSize) or 24
 			local width = measureTextWidth(valueLabel.Text, fontSize)
 			local halfSpan = width * 0.5 + ARROW_GAP
@@ -2109,7 +2142,7 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 	-- 4. CREW LOBBY ROOM -------------------------------------------------------
 	local crewPage = newPage("crew")
 	makePageHeader(self, crewPage, "YOUR CREW")
-	local crewFlow = create("Frame", {
+	local crewFlow = flow({
 		Name = "CrewFlow",
 		AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.fromScale(0.5, 0.45),
@@ -2231,7 +2264,7 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 		theme.applyFont(indexLabel, 14)
 		theme.applyFont(nameLabel, 20)
 		theme.applyFont(roleLabel, 12)
-		local record: any = { frame = slot, index = indexLabel, name = nameLabel, role = roleLabel, kickUserId = nil, kick = nil }
+		local record: any = {frame=slot,index=indexLabel,name=nameLabel,role=roleLabel,kickUserId=nil,kick=nil,kickPointers=setmetatable({},{__mode="k"})}
 		record.kick = buildPageButton(self, slot, {
 			name = "KickButton",
 			text = "KICK",
@@ -2244,12 +2277,25 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 			size = UDim2.fromOffset(48, 20),
 			fontSize = 11,
 			silent = true,
-			onActivate = function()
-				if record.kickUserId ~= nil then
-					self:_kickPlayer(record.kickUserId)
+			onActivate = function(input)
+				local target=record.kickUserId
+				-- Roster positions can change during a physical press. Never
+				-- kick the new occupant of a slot on an old touch or mouse tap.
+				if input and input.UserInputType==Enum.UserInputType.Touch then
+					local original=record.kickPointers[input];record.kickPointers[input]=nil
+					if not original or original~=target then return end
+				elseif input and input.UserInputType==Enum.UserInputType.MouseButton1 then
+					local original=record.kickMouse;record.kickMouse=nil
+					if not original or original~=target then return end
 				end
+				if target~=nil then self:_kickPlayer(target)end
 			end,
 		})
+		record.kick.button.InputBegan:Connect(function(input)
+			if self._destroyed or self._inputLocked or not record.kick.button.Visible then return end
+			if input.UserInputType==Enum.UserInputType.Touch then record.kickPointers[input]=record.kickUserId
+			elseif input.UserInputType==Enum.UserInputType.MouseButton1 then record.kickMouse=record.kickUserId end
+		end)
 		voyage.crewSlots[i] = record
 	end
 
@@ -2315,7 +2361,16 @@ local function buildVoyagePages(self: any, board: Instance, gui: Instance)
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		ZIndex = 20,
-	}, crewFlow)
+	}, if touchFlow then crewPage else crewFlow)
+	if touchFlow then
+		crewActions.AnchorPoint=Vector2.new(.5,0)
+		-- Keep invite accessible before the independently scrollable member slots.
+		voyage.inviteRow.LayoutOrder=2
+		if voyage.crewRoster then
+			voyage.crewRoster.LayoutOrder=3
+			voyage.crewRoster.ScrollingEnabled=false
+		end
+	end
 	voyage.crewActions = crewActions
 	voyage.setSail = buildPageButton(self, crewActions, {
 		name = "SetSailButton",
@@ -3136,7 +3191,7 @@ local function buildInterface(self: any)
 	makeSliderRow(self, settingsScroll, "SfxVolume", "Effects", 2)
 	makeSliderRow(self, settingsScroll, "AmbienceVolume", "Ambience", 3)
 	-- Platform graphics quality is controlled by Roblox; no unsupported title row.
-	makeCycleRow(self, settingsScroll, "WaveSound", "Wave Sound", WAVE_SOUND_OPTIONS, 5)
+	makeCycleRow(self,settingsScroll,"WaveSound",if rosterCapacity()==6 then "Title waves"else "Wave Sound",WAVE_SOUND_OPTIONS,5)
 	-- Camera sensitivity has a real saved control in V1.2 gameplay Settings.
 	makeToggleRow(self, settingsScroll, "ReducedMotion", "Reduced Motion", 7)
 	makeToggleRow(self, settingsScroll, "Subtitles", "Subtitles", 8)
@@ -3387,6 +3442,12 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 	local openingBottom = if hasFrame then 0.860 else 0.97
 	local openTopPx = math.floor(canvasH * openingTop)
 	local openBottomPx = math.floor(canvasH * openingBottom)
+	local touchFlow=self._touch and rosterCapacity()==6
+	local uiScale=math.max(.1,layout.uiScale or 1)
+	local hit=if touchFlow then math.ceil(theme.Layout.touchMinTarget/uiScale)else 0
+	local statusH=if touchFlow then math.ceil(15/uiScale)else 0
+	local statusBottom=openBottomPx
+	if touchFlow then openBottomPx-=statusH+3 end
 	local openH = math.max(openBottomPx - openTopPx, 80)
 	local headingFont = if compact then 19 elseif portrait then 21 else 23
 	local headingH = math.ceil(headingFont * 1.24)
@@ -3395,7 +3456,8 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 	local optionH = 42
 	local optionGap = 6
 	local pillFont = if compact then 14 elseif portrait then 16 else 18
-	local actionH = if compact then 32 elseif portrait then 34 else 36
+	if touchFlow then pillFont=math.max(pillFont,math.ceil(13/uiScale))end
+	local actionH = if touchFlow then hit elseif compact then 32 elseif portrait then 34 else 36
 	local infoFont = if compact then 14 elseif portrait then 15 else 16
 	local sizeFont = if compact then 12 elseif portrait then 13 else 14
 	local slotFont = if compact then 14 elseif portrait then 15 else 16
@@ -3405,7 +3467,7 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 	local placementCompact = hasFrame -- tighter header when inside the ornate opening
 	local createSubtitleFont = if compact then 14 elseif portrait then 16 else 17
 	local createSubtitleH = math.ceil(createSubtitleFont * 1.25)
-	local arrowSize = if compact then 22 elseif portrait then 24 else 26
+	local arrowSize = if touchFlow then hit elseif compact then 22 elseif portrait then 24 else 26
 
 	for _, page in pairs(voyage.pages) do
 		local heading = page:FindFirstChild("Heading")
@@ -3415,7 +3477,7 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 		local isCreate = page == voyage.pages.create
 		local isCrew = page == voyage.pages.crew
 		local isCountdown = page == voyage.pages.countdown
-		local useSubtitle = not ((isCrew or isCountdown) and placementCompact)
+		local useSubtitle = not touchFlow and not ((isCrew or isCountdown) and placementCompact)
 		local pageHeadingFont = if isChoose then headingFont + (if compact then 1 else 2) else headingFont
 		local pageHeadingH = math.ceil(pageHeadingFont * 1.24)
 		local pageSubtitleFont = if isChoose
@@ -3450,11 +3512,11 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 
 	-- Choose page
 	if voyage.pages.choose ~= nil then
-		local listTop = chooseContentWithSub + 5
-		local available = math.max((openBottomPx - 4) - listTop, 90)
-		local btnH = math.clamp(math.floor((available - optionGap * 2) / 3), 26, optionH)
+		local listTop = if touchFlow then topPx+chooseHeaderH+7 else chooseContentWithSub+5
+		local available = math.max((openBottomPx - 4) - listTop, if touchFlow then 1 else 90)
+		local btnH = if touchFlow then hit else math.clamp(math.floor((available-optionGap*2)/3),26,optionH)
 		voyage.chooseList.Position = UDim2.new(0.5, 0, 0, listTop)
-		voyage.chooseList.Size = UDim2.new(if compact then 0.70 else 0.56, 0, 0, 0)
+		voyage.chooseList.Size = UDim2.new(if touchFlow then .88 elseif compact then 0.70 else 0.56, 0, 0, if touchFlow then available else 0)
 		local listLayout = voyage.chooseList:FindFirstChildOfClass("UIListLayout")
 		if listLayout ~= nil then
 			listLayout.Padding = UDim.new(0, optionGap)
@@ -3468,7 +3530,7 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 	-- Crew Lobbies page
 	if voyage.pages.lobbies ~= nil then
 		voyage.lobbiesActions.Position = UDim2.new(0.5, 0, 0, headerEnd)
-		voyage.lobbiesActions.Size = UDim2.new(if compact then 0.84 else 0.72, 0, 0, actionH)
+		voyage.lobbiesActions.Size = UDim2.new(if touchFlow then .92 elseif compact then 0.84 else 0.72, 0, 0, actionH)
 		for _, api in ipairs(voyage.buttons.lobbies or {}) do
 			if api.button.Parent == voyage.lobbiesActions then
 				theme.applyFont(api.button, pillFont)
@@ -3477,12 +3539,13 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 		local scrollTop = headerEnd + actionH + 5
 		local scrollBottom = openBottomPx - 4
 		voyage.lobbiesScroll.Position = UDim2.new(0.5, 0, 0, scrollTop)
-		voyage.lobbiesScroll.Size = UDim2.new(if compact then 0.88 else 0.80, 0, 0, math.max(scrollBottom - scrollTop, 40))
+		voyage.lobbiesScroll.Size = UDim2.new(if touchFlow then .94 elseif compact then 0.88 else 0.80, 0, 0, math.max(scrollBottom-scrollTop,if touchFlow then 1 else 40))
 		voyage.lobbiesEmpty.Position = UDim2.new(0.5, 0, 0, math.floor((scrollTop + scrollBottom) * 0.5))
 		theme.applyFont(voyage.lobbiesEmpty, if compact then 15 else 18)
-		local rowH = if compact then 30 elseif portrait then 36 else 40
+		local rowH = if touchFlow then hit+8 elseif compact then 30 elseif portrait then 36 else 40
 		local lobbyFont = if compact then 15 elseif portrait then 17 else 19
 		local smallFont = if compact then 13 elseif portrait then 14 else 16
+		if touchFlow then lobbyFont=math.max(lobbyFont,math.ceil(13/uiScale));smallFont=math.max(smallFont,math.ceil(11/uiScale))end
 		self._voyageLobbyRowHeight = rowH
 		self._voyageLobbyFont = lobbyFont
 		self._voyageLobbySmallFont = smallFont
@@ -3497,12 +3560,18 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 
 	-- Create a Crew page
 	if voyage.pages.create ~= nil then
-		local rowsTop = createContentWithSub + 2
-		local createActionH = math.clamp(actionH, 28, 38)
-		local avail = math.max((openBottomPx - 4) - rowsTop - createActionH - 10, 80)
-		local rowH = math.clamp(math.floor((avail - 4) / 2), 26, 44)
-		voyage.createRows.Position = UDim2.new(0.5, 0, 0, rowsTop)
-		voyage.createRows.Size = UDim2.new(if compact then 0.84 else 0.74, 0, 0, rowH * 2 + 4)
+		local rowsTop = if touchFlow then contentNoSub else createContentWithSub+2
+		local createActionH = if touchFlow then hit else math.clamp(actionH,28,38)
+		local avail = math.max((openBottomPx-4)-rowsTop-createActionH-6,if touchFlow then 1 else 80)
+		local rowH = if touchFlow then hit else math.clamp(math.floor((avail-4)/2),26,44)
+		voyage.createRows.Position=UDim2.new(.5,0,0,rowsTop)
+		voyage.createRows.Size=UDim2.new(if touchFlow then .94 elseif compact then .84 else .74,0,0,if touchFlow then avail else rowH*2+4)
+		if touchFlow then
+			voyage.createRows.AutomaticCanvasSize=Enum.AutomaticSize.None
+			voyage.createRows.CanvasSize=UDim2.fromOffset(0,rowH*2+6)
+			for _,label in ipairs({voyage.createCapacityLabel,voyage.createVisibilityLabel}) do label.Position=UDim2.new(.02,0,.5,0);label.Size=UDim2.new(.30,0,1,0) end
+			for _,selector in ipairs({voyage.createCapacitySelector,voyage.createVisibilitySelector}) do selector.holder.Size=UDim2.new(.68,-4,1,0) end
+		end
 		voyage.createRowCapacity.Position = UDim2.fromOffset(0, 0)
 		voyage.createRowCapacity.Size = UDim2.new(1, 0, 0, rowH)
 		voyage.createRowVisibility.Position = UDim2.fromOffset(0, rowH + 4)
@@ -3521,8 +3590,8 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 			voyage.createVisibilitySelector.right.button.Size = UDim2.fromOffset(arrowSize, arrowSize)
 			voyage.createVisibilitySelector.layout()
 		end
-		voyage.createActions.Position = UDim2.new(0.5, 0, 0, rowsTop + rowH * 2 + 4 + 6)
-		voyage.createActions.Size = UDim2.new(if compact then 0.84 else 0.64, 0, 0, createActionH)
+		voyage.createActions.Position=UDim2.new(.5,0,0,if touchFlow then openBottomPx-createActionH-4 else rowsTop+rowH*2+10)
+		voyage.createActions.Size=UDim2.new(if touchFlow then .92 elseif compact then .84 else .64,0,0,createActionH)
 		for _, api in ipairs(voyage.buttons.create or {}) do
 			if api.button.Parent == voyage.createActions then
 				theme.applyFont(api.button, pillFont)
@@ -3536,13 +3605,13 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 		voyage.crewFlow.Position = UDim2.new(0.5, 0, 0, flowTop)
 		-- Inset from the parchment/wood board edges so CAPTAIN, slot labels and
 		-- invite controls never touch the frame trim.
-		voyage.crewFlow.Size = UDim2.new(if compact then 0.72 else 0.62, 0, 0, 0)
+		voyage.crewFlow.Size=UDim2.new(if touchFlow then .94 elseif compact then .72 else .62,0,0,if touchFlow then math.max(1,openBottomPx-hit-10-flowTop)else 0)
 		local flowLayout = voyage.crewFlow:FindFirstChildOfClass("UIListLayout")
 		if flowLayout ~= nil then
 			flowLayout.Padding = UDim.new(0, gap)
 		end
-		local crewActionH = math.clamp(actionH, 28, 34)
-		local inviteH = if compact then 24 else 28
+		local crewActionH = if touchFlow then hit else math.clamp(actionH,28,34)
+		local inviteH = if touchFlow then hit elseif compact then 24 else 28
 		local msgH = if compact then 14 else 16
 		local waitH = if compact then 14 else 16
 		-- Fit info + invite + message + waiting + actions + 4 slots inside the opening.
@@ -3551,27 +3620,32 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 		local computedSlotH = math.clamp(math.floor((avail - fixedH - gap * 8) / 4), 15, slotH)
 		if voyage.crewRoster ~= nil then
 			-- Leave readable member rows and a separately scrollable viewport.
-			computedSlotH = math.max(34, computedSlotH)
-			local rosterH = math.max(44, math.min(4*computedSlotH+3*gap, avail-fixedH-5*gap))
-			voyage.crewRoster.Size = UDim2.new(1,0,0,rosterH)
+			computedSlotH=if touchFlow then hit+6 else math.max(34,computedSlotH)
+			local rosterH=if touchFlow then rosterCapacity()*computedSlotH+(rosterCapacity()-1)*gap else math.max(44,math.min(4*computedSlotH+3*gap,avail-fixedH-5*gap))
+			voyage.crewRoster.Size=UDim2.new(1,0,0,rosterH)
 			local rosterLayout=voyage.crewRoster:FindFirstChildOfClass("UIListLayout")
 			if rosterLayout then rosterLayout.Padding=UDim.new(0,gap) end
 		end
 		voyage.crewInfoRow.Size = UDim2.new(1, 0, 0, 18)
 		theme.applyFont(voyage.crewCaptain, infoFont)
 		theme.applyFont(voyage.crewSize, sizeFont)
-		local kickW = if compact then 40 else 48
-		local kickH = math.max(computedSlotH - 6, 14)
+		local kickW=if touchFlow then math.max(hit,52) elseif compact then 40 else 48
+		local kickH=math.max(computedSlotH-6,14)
 		for i = 1, rosterCapacity() do
 			local slot = voyage.crewSlots[i]
 			slot.frame.Size = UDim2.new(1, 0, 0, computedSlotH)
 			theme.applyFont(slot.index, math.max(slotFont - 5, 9))
 			theme.applyFont(slot.name, math.clamp(computedSlotH - 2, 11, slotFont))
 			theme.applyFont(slot.role, if compact then 9 else 10)
+			if touchFlow then
+				slot.index.Position=UDim2.new(0,4,.5,0);slot.index.Size=UDim2.new(0,20,1,0)
+				slot.name.Position=UDim2.new(0,26,.5,0);slot.name.Size=UDim2.new(1,-(kickW+38),1,0)
+				slot.role.Size=UDim2.new(0,kickW+4,1,0)
+			end
 			if slot.kick ~= nil then
 				slot.kick.button.Size = UDim2.fromOffset(kickW, kickH)
 				slot.kick.button.Position = UDim2.new(1, -8, 0.5, 0)
-				theme.applyFont(slot.kick.button, if compact then 9 else 11)
+				theme.applyFont(slot.kick.button,if touchFlow then math.ceil(12/uiScale)elseif compact then 9 else 11)
 			end
 		end
 		voyage.inviteRow.Size = UDim2.new(1, 0, 0, inviteH)
@@ -3580,7 +3654,10 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 		theme.applyFont(voyage.crewMessage, if compact then 11 else 13)
 		voyage.waitingLabel.Size = UDim2.new(1, 0, 0, waitH)
 		voyage.crewMessage.Size = UDim2.new(1, 0, 0, msgH)
-		voyage.crewActions.Size = UDim2.new(1, 0, 0, crewActionH)
+		if touchFlow then
+			voyage.crewActions.Position=UDim2.new(.5,0,0,openBottomPx-crewActionH-4)
+			voyage.crewActions.Size=UDim2.new(.92,0,0,crewActionH)
+		else voyage.crewActions.Size=UDim2.new(1,0,0,crewActionH) end
 		for _, api in ipairs(voyage.buttons.crew or {}) do
 			theme.applyFont(api.button, pillFont)
 		end
@@ -3605,9 +3682,24 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 		voyage.inviteClose.button.Position = UDim2.fromScale(0.5, 0.91)
 		voyage.inviteClose.button.Size = UDim2.new(0.34, 0, 0, math.clamp(actionH, 26, 32))
 		theme.applyFont(voyage.inviteClose.button, if compact then 12 else 15)
-		local inviteRowH = if compact then 28 elseif portrait then 32 else 36
+		if touchFlow then
+			local cardH=math.max(1,statusBottom-openTopPx-4)
+			voyage.inviteCard.Position=UDim2.new(.5,0,0,math.floor(openTopPx+cardH*.5))
+			voyage.inviteCard.Size=UDim2.new(.94,0,0,cardH)
+			local titleH=math.ceil(inviteTitleFont*1.25)
+			voyage.inviteTitle.Position=UDim2.new(.5,0,0,4)
+			voyage.inviteHint.Visible=false
+			local listTop=titleH+8
+			local listH=math.max(1,cardH-listTop-hit-10)
+			voyage.inviteScroll.Position=UDim2.new(.5,0,0,listTop);voyage.inviteScroll.Size=UDim2.new(.94,0,0,listH)
+			voyage.inviteEmpty.Position=UDim2.new(.5,0,0,math.floor(listTop+listH*.5))
+			voyage.inviteClose.button.Position=UDim2.new(.5,0,0,math.floor(cardH-hit*.5-4))
+			voyage.inviteClose.button.Size=UDim2.new(.44,0,0,hit)
+		end
+		local inviteRowH=if touchFlow then hit+8 elseif compact then 28 elseif portrait then 32 else 36
 		local inviteFont = if compact then 14 elseif portrait then 16 else 18
 		local inviteBtnFont = if compact then 12 elseif portrait then 13 else 14
+		if touchFlow then inviteFont=math.max(inviteFont,math.ceil(13/uiScale));inviteBtnFont=math.max(inviteBtnFont,math.ceil(12/uiScale))end
 		self._inviteRowHeight = inviteRowH
 		self._inviteRowFont = inviteFont
 		self._inviteRowSmallFont = inviteBtnFont
@@ -3623,14 +3715,14 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 	-- Incoming invite toast (screen-space, top centre)
 	if voyage.inviteToast ~= nil then
 		voyage.inviteToast.Position = UDim2.new(0.5, 0, 0, if compact then 10 else 22)
-		voyage.inviteToast.Size = UDim2.new(if compact then 0.72 elseif portrait then 0.66 else 0.44, 0, 0, if compact then 98 else 108)
+		voyage.inviteToast.Size=UDim2.new(if touchFlow then .9 elseif compact then .72 elseif portrait then .66 else .44,0,0,if touchFlow then 130 elseif compact then 98 else 108)
 		theme.applyFont(voyage.inviteToastTitle, if compact then 11 else 13)
 		voyage.inviteToastTitle.Position = UDim2.new(0.04, 0, 0, if compact then 6 else 8)
 		voyage.inviteToastTitle.Size = UDim2.new(0.92, 0, 0, 16)
 		theme.applyFont(voyage.inviteToastMessage, if compact then 14 else 17)
 		voyage.inviteToastMessage.Position = UDim2.new(0.04, 0, 0, if compact then 24 else 28)
 		voyage.inviteToastMessage.Size = UDim2.new(0.92, 0, 0, if compact then 34 else 38)
-		local toastBtnH = if compact then 26 else 30
+		local toastBtnH=if touchFlow then theme.Layout.touchMinTarget elseif compact then 26 else 30
 		voyage.inviteAccept.button.Size = UDim2.new(0.34, 0, 0, toastBtnH)
 		voyage.inviteAccept.button.Position = UDim2.new(0.32, 0, 1, if compact then -6 else -8)
 		voyage.inviteDecline.button.Size = UDim2.new(0.34, 0, 0, toastBtnH)
@@ -3642,8 +3734,9 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 	-- Countdown / Preparing page
 	if voyage.pages.countdown ~= nil then
 		local bigFont = if compact then 54 elseif portrait then 76 else 92
-		local cancelH = math.clamp(actionH, 28, 38)
-		local cancelY = openBottomPx - cancelH - 2
+		local cancelH=if touchFlow then hit else math.clamp(actionH,28,38)
+		local cancelY=math.floor(openBottomPx-(if touchFlow then cancelH*.5 else cancelH)-2)
+		if touchFlow then bigFont=math.min(bigFont,math.max(20,math.floor((openH-headingH-cancelH-20)/1.2))) end
 		theme.applyFont(voyage.countdownNumber, bigFont)
 		voyage.countdownNumber.Position = UDim2.new(0.5, 0, 0, math.floor(openTopPx + openH * 0.44))
 		voyage.countdownNumber.Size = UDim2.new(0.7, 0, 0, math.ceil(bigFont * 1.2))
@@ -3651,17 +3744,17 @@ local function applyVoyageResponsive(self: any, layout: any, mode: string)
 		voyage.preparingLabel.Position = UDim2.new(0.5, 0, 0, math.floor(openTopPx + openH * 0.44))
 		voyage.preparingLabel.Size = UDim2.new(0.86, 0, 0, 40)
 		theme.applyFont(voyage.countdownSub, subtitleFont + 2)
-		voyage.countdownSub.Position = UDim2.new(0.5, 0, 0, cancelY - 30)
+		voyage.countdownSub.Position=UDim2.new(.5,0,0,if touchFlow then math.floor(cancelY-cancelH*.5-14)else cancelY-30)
 		voyage.countdownSub.Size = UDim2.new(0.86, 0, 0, 22)
 		voyage.cancelCountdown.button.Position = UDim2.new(0.5, 0, 0, cancelY)
-		voyage.cancelCountdown.button.Size = UDim2.new(if compact then 0.38 else 0.28, 0, 0, cancelH)
+		voyage.cancelCountdown.button.Size=UDim2.new(if touchFlow then .46 elseif compact then .38 else .28,0,0,cancelH)
 		theme.applyFont(voyage.cancelCountdown.button, pillFont)
 	end
 
 	-- Shared status / error line
-	theme.applyFont(voyage.status, if compact then 13 else 15)
-	voyage.status.Position = UDim2.new(0.5, 0, 0, openBottomPx - 16)
-	voyage.status.Size = UDim2.new(0.88, 0, 0, 18)
+	theme.applyFont(voyage.status,if touchFlow then math.max(13,math.ceil(11/uiScale))elseif compact then 13 else 15)
+	voyage.status.Position=UDim2.new(.5,0,0,if touchFlow then math.floor(statusBottom-statusH*.5)else openBottomPx-16)
+	voyage.status.Size=UDim2.new(.88,0,0,if touchFlow then statusH else 18)
 end
 
 local function applyResponsive(self: any)
@@ -3713,7 +3806,7 @@ local function applyResponsive(self: any)
 
 	local function targetPx(base: number): number
 		if touch then
-			return math.max(base, theme.Layout.touchMinTarget / uiScale)
+			return math.ceil(math.max(base,theme.Layout.touchMinTarget/uiScale))
 		end
 		return base
 	end
@@ -3834,9 +3927,9 @@ local function applyResponsive(self: any)
 
 	-- Panels ---------------------------------------------------------------
 	local titleFont = fontPx("panelHeading")
-	local closeHeight = if mode == "compact" then 30 else 32
-	local closeWidth = if mode == "compact" then 64 elseif mode == "portrait" then 68 else 72
-	local closeFont = math.max(14, fontPx("secondary") - 6)
+	local closeHeight=targetPx(if mode=="compact"then 30 else 32)
+	local closeWidth=targetPx(if mode=="compact"then 64 elseif mode=="portrait"then 68 else 72)
+	local closeFont=math.max(14,fontPx("secondary")-6,if touch then math.ceil(12/uiScale)else 0)
 	local panelMetrics = {
 		{ panel = elements.settings, dividerY = 0.145, scrollY = 0.170, scrollH = 0.768 },
 		{ panel = elements.credits, dividerY = 0.162, scrollY = 0.180, scrollH = 0.758 },
@@ -3851,10 +3944,25 @@ local function applyResponsive(self: any)
 		panel.scroll.Size = UDim2.new(0.86, 0, metrics.scrollH, 0)
 		panel.close.Size = UDim2.fromOffset(closeWidth, closeHeight)
 		theme.applyFont(panel.close, closeFont)
-		panel.close.Position = UDim2.fromScale(0.945, 0.082)
+		panel.close.Position=if touch then UDim2.new(.96,0,0,math.ceil(math.max(closeHeight*.5+3,layout.canvasH*.08)))else UDim2.fromScale(.945,.082)
+		if touch then
+			-- A 44px close target needs its own header band on short boards.
+			-- The scroll cannot sit underneath and intercept the same pointer.
+			local centerY=panel.close.Position.Y.Offset
+			local titleH=panel.title.Size.Y.Offset
+			panel.title.Position=UDim2.new(.38,0,0,centerY)
+			panel.title.Size=UDim2.new(.64,-8,0,titleH)
+			local headerBottom=math.ceil(centerY+math.max(closeHeight,titleH)*.5)
+			if panel==elements.credits then headerBottom+=20 end
+			local scrollTop=math.ceil(math.max(metrics.scrollY*layout.canvasH,headerBottom+6))
+			local scrollBottom=math.floor((metrics.scrollY+metrics.scrollH)*layout.canvasH)
+			panel.divider.Position=UDim2.new(.5,0,0,scrollTop-3)
+			panel.scroll.Position=UDim2.new(.5,0,0,scrollTop)
+			panel.scroll.Size=UDim2.new(.86,0,0,math.max(1,scrollBottom-scrollTop))
+		end
 	end
 	theme.applyFont(elements.credits.subtitle, fontPx("tagline"))
-	elements.credits.subtitle.Position = UDim2.fromScale(0.5, 0.128)
+	elements.credits.subtitle.Position=if touch then UDim2.new(.5,0,0,elements.credits.scroll.Position.Y.Offset-15)else UDim2.fromScale(.5,.128)
 	elements.credits.subtitle.Size = UDim2.new(0.7, 0, 0, 20)
 	local creditsFont = if mode == "compact" then 14 elseif portrait then 16 else 17
 	theme.applyFont(elements.credits.body, creditsFont)
@@ -3862,7 +3970,8 @@ local function applyResponsive(self: any)
 	-- Settings rows
 	local portraitRows = portrait
 	local baseRowH = if mode == "compact" then 50 elseif portraitRows then 72 else 58
-	local rowH = math.floor(targetPx(baseRowH) + 0.5)
+	local rowH=math.floor(targetPx(baseRowH)+.5)
+	if touch and portraitRows then rowH=math.max(rowH,math.ceil(targetPx(38)/.52)) end
 	local labelFont = if mode == "compact" then fontPx("secondary", 17) else fontPx("secondary")
 	local valueFont = if mode == "compact" then 16 else 17
 	local controlH = math.floor(targetPx(38) + 0.5)
@@ -4247,6 +4356,10 @@ function Controller:setInputLocked(locked: boolean): ()
 		return
 	end
 	self._inputLocked = locked
+	if locked and self._dragInput ~= nil then
+		if self._dragRow then self._dragRow._lastPointerUp=os.clock() end
+		self._dragRow=nil;self._dragInput=nil
+	end
 	if self.elements ~= nil then
 		self:_applyControlLock()
 	end
@@ -4334,6 +4447,8 @@ function Controller:_closePanel(silent: boolean?)
 		return
 	end
 	local kind = self._panel
+	if self._dragRow then self._dragRow._lastPointerUp=os.clock() end
+	self._dragRow=nil;self._dragInput=nil
 	self._panel = nil
 	self.elements.settingsPanel.Visible = false
 	self.elements.creditsPanel.Visible = false
@@ -5051,105 +5166,81 @@ function Controller:_closeInvitePanel(silent: boolean?): ()
 end
 
 function Controller:_renderInviteList(list: any, emptyText: string?): ()
-	local elements = self._voyageElements
-	if elements == nil or elements.inviteScroll == nil then
-		return
-	end
-	local theme = self.Theme
-	local palette = theme.Palette
-	local scroll = elements.inviteScroll
-	local rowH = self._inviteRowHeight or 34
-	local nameFont = self._inviteRowFont or 18
-	local buttonFont = self._inviteRowSmallFont or 14
-	for _, row in ipairs(elements.inviteRows) do
-		if row ~= nil and row.Parent ~= nil then
-			row:Destroy()
-		end
-	end
+	local elements=self._voyageElements
+	if elements==nil or elements.inviteScroll==nil then return end
+	local theme=self.Theme
+	local palette=theme.Palette
+	local scroll=elements.inviteScroll
+	local rowH=self._inviteRowHeight or 34
+	local nameFont=self._inviteRowFont or 18
+	local buttonFont=self._inviteRowSmallFont or 14
+	local previous=elements.inviteByUser or {}
+	local nextRows={}
+	local selected=GuiService.SelectedObject
+	local lostSelection=false
 	table.clear(elements.inviteRows)
 	table.clear(elements.inviteRowApis)
-	local valid = {}
-	if type(list) == "table" then
-		for _, entry in ipairs(list) do
-			if #valid >= 24 then
-				break
-			end
-			if type(entry) == "table" then
-				local userId = tonumber(entry.UserId)
-				if type(userId) == "number" and userId == userId and userId > 0 and math.floor(userId) ~= self.player.UserId then
-					local displayName = if type(entry.DisplayName) == "string" and entry.DisplayName ~= ""
-						then string.sub(entry.DisplayName, 1, 50)
-						else "Sailor"
-					valid[#valid + 1] = { UserId = math.floor(userId), DisplayName = displayName }
+	local valid={}
+	local seen={}
+	if type(list)=="table" then
+		for _,entry in ipairs(list) do
+			if #valid>=24 then break end
+			if type(entry)=="table" then
+				local userId=tonumber(entry.UserId)
+				if type(userId)=="number" and userId>0 and userId<math.huge and userId==math.floor(userId) and userId~=self.player.UserId and not seen[userId] then
+					seen[userId]=true
+					local name=if type(entry.DisplayName)=="string"and entry.DisplayName~=""then entry.DisplayName:sub(1,50)else "Sailor"
+					table.insert(valid,{UserId=userId,DisplayName=name})
 				end
 			end
 		end
 	end
-	if list == nil then
-		elements.inviteEmpty.Text = "Looking for sailors…"
-	else
-		elements.inviteEmpty.Text = if type(emptyText) == "string" and emptyText ~= ""
-			then emptyText
-			else "No sailors available to invite right now."
-	end
-	elements.inviteEmpty.Visible = (#valid == 0)
-	local buttonWidth = math.max(math.floor(rowH * 1.9), 56)
-	for index, entry in ipairs(valid) do
-		local row = create("Frame", {
-			Name = "InviteRow_" .. tostring(index),
-			LayoutOrder = index,
-			Size = UDim2.new(1, 0, 0, rowH),
-			BackgroundColor3 = palette.DarkWood,
-			BackgroundTransparency = 0.94,
-			BorderSizePixel = 0,
-			ZIndex = 37,
-		}, scroll)
-		create("UICorner", { CornerRadius = UDim.new(0, 4) }, row)
-		local nameLabel = create("TextLabel", {
-			Name = "Name",
-			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.new(0, 10, 0.5, 0),
-			Size = UDim2.new(1, -(buttonWidth + 20), 1, 0),
-			BackgroundTransparency = 1,
-			Text = entry.DisplayName,
-			TextColor3 = palette.DarkWood,
-			TextXAlignment = Enum.TextXAlignment.Left,
-			TextYAlignment = Enum.TextYAlignment.Center,
-			TextTruncate = Enum.TextTruncate.AtEnd,
-			ZIndex = 38,
-		}, row)
-		theme.applyFont(nameLabel, nameFont)
-		local userId = entry.UserId
-		local displayName = entry.DisplayName
-		local inviteApi = buildPageButton(self, row, {
-			name = "InvitePlayerButton",
-			text = "INVITE",
-			page = "crew",
-			dynamic = true,
-			pill = true,
-			anchorPoint = Vector2.new(1, 0.5),
-			position = UDim2.new(1, -6, 0.5, 0),
-			size = UDim2.fromOffset(buttonWidth, math.max(rowH - 8, 18)),
-			fontSize = buttonFont,
-			zIndex = 38,
-			silent = true,
-			onActivate = function()
-				self:_invitePlayer(userId, displayName)
-			end,
-		})
-		inviteApi.button.Visible = (self._voyagePage == "crew") and self._invitePanelOpen == true
-		elements.inviteRows[#elements.inviteRows + 1] = row
-		elements.inviteRowApis[#elements.inviteRowApis + 1] = inviteApi
-	end
-	-- Drop destroyed dynamic button records from the previous build.
-	for index = #elements.dynamicButtons, 1, -1 do
-		local api = elements.dynamicButtons[index]
-		if api.button.Parent == nil then
-			table.remove(elements.dynamicButtons, index)
+	elements.inviteEmpty.Text=if list==nil then "Looking for sailors…" elseif type(emptyText)=="string"and emptyText~=""then emptyText else "No sailors available to invite right now."
+	elements.inviteEmpty.Visible=#valid==0
+	local touchFlow=self._touch and rosterCapacity()==6
+	local buttonWidth=math.max(math.floor(rowH*(if touchFlow then 1.55 else 1.9)),56)
+	for index,entry in ipairs(valid) do
+		local uid=entry.UserId
+		local record=previous[uid]
+		if record==nil or record.Row.Parent~=scroll then
+			local row=create("Frame",{Name="InviteRow_"..tostring(uid),BackgroundColor3=palette.DarkWood,BackgroundTransparency=.94,BorderSizePixel=0,ZIndex=37},scroll)
+			create("UICorner",{CornerRadius=UDim.new(0,4)},row)
+			local label=create("TextLabel",{Name="Name",AnchorPoint=Vector2.new(0,.5),Position=UDim2.new(0,10,.5,0),BackgroundTransparency=1,TextColor3=palette.DarkWood,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=38},row)
+			local added:any={Row=row,Label=label,Name=entry.DisplayName}
+			added.Api=buildPageButton(self,row,{name="InvitePlayerButton",text="INVITE",page="crew",dynamic=true,pill=true,anchorPoint=Vector2.new(1,.5),position=UDim2.new(1,-6,.5,0),fontSize=buttonFont,zIndex=38,silent=true,onActivate=function()
+				if elements.inviteByUser and elements.inviteByUser[uid]==added and row.Parent==scroll and self._voyagePage=="crew" and self._invitePanelOpen==true then self:_invitePlayer(uid,added.Name)end
+			end})
+			record=added
 		end
+		record.Name=entry.DisplayName
+		record.Row.LayoutOrder=index
+		record.Row.Size=UDim2.new(1,0,0,rowH)
+		record.Label.Text=record.Name
+		record.Label.Size=UDim2.new(1,-(buttonWidth+20),1,0)
+		theme.applyFont(record.Label,nameFont)
+		record.Api.button.Size=UDim2.fromOffset(buttonWidth,math.max(rowH-8,18))
+		theme.applyFont(record.Api.button,buttonFont)
+		record.Api.button.Visible=self._voyagePage=="crew" and self._invitePanelOpen==true
+		nextRows[uid]=record
+		table.insert(elements.inviteRows,record.Row)
+		table.insert(elements.inviteRowApis,record.Api)
+	end
+	for uid,old in pairs(previous)do
+		if nextRows[uid]~=old then
+			if selected==old.Api.button then lostSelection=true end
+			old.Row:Destroy()
+		end
+	end
+	elements.inviteByUser=nextRows
+	for index=#elements.dynamicButtons,1,-1 do
+		if elements.dynamicButtons[index].button.Parent==nil then table.remove(elements.dynamicButtons,index)end
 	end
 	self:_refreshVoyageVisibility()
 	self:_applyControlLock()
+	if lostSelection and self._invitePanelOpen and self._voyagePage=="crew" and not self._inputLocked and (GuiService.SelectedObject==nil or GuiService.SelectedObject==selected)then
+		local first=elements.inviteRowApis[1]
+		GuiService.SelectedObject=if first then first.button else elements.inviteClose.button
+	end
 end
 
 function Controller:_invitePlayer(targetUserId: any, displayName: any): ()
@@ -5431,113 +5522,102 @@ function Controller:_handleLobbyList(list: any)
 end
 
 function Controller:_renderLobbyList(list: any)
-	local elements = self._voyageElements
-	if elements == nil or elements.lobbiesScroll == nil then
-		return
-	end
-	local theme = self.Theme
-	local palette = theme.Palette
-	local scroll = elements.lobbiesScroll
-	local rowH = self._voyageLobbyRowHeight or 42
-	local lobbyFont = self._voyageLobbyFont or 19
-	local smallFont = self._voyageLobbySmallFont or 16
-	for _, row in ipairs(elements.lobbyRows) do
-		if row ~= nil and row.Parent ~= nil then
-			row:Destroy()
-		end
-	end
+	local elements=self._voyageElements
+	if elements==nil or elements.lobbiesScroll==nil then return end
+	local theme=self.Theme
+	local palette=theme.Palette
+	local scroll=elements.lobbiesScroll
+	local rowH=self._voyageLobbyRowHeight or 42
+	local lobbyFont=self._voyageLobbyFont or 19
+	local smallFont=self._voyageLobbySmallFont or 16
+	local touchFlow=self._touch and rosterCapacity()==6
+	local previous=elements.lobbyById or {}
+	local nextRows={}
+	local selected=GuiService.SelectedObject
+	local lostSelection=false
 	table.clear(elements.lobbyRows)
-	local valid = {}
-	if type(list) == "table" then
-		for _, entry in ipairs(list) do
-			if type(entry) == "table" and type(entry.LobbyId) == "string" and entry.LobbyId ~= "" then
-				valid[#valid + 1] = entry
-				if #valid >= 24 then
-					break
-				end
+	local valid={}
+	local seen={}
+	if type(list)=="table" then
+		for _,entry in ipairs(list)do
+			if type(entry)=="table" and type(entry.LobbyId)=="string"and entry.LobbyId~=""and not seen[entry.LobbyId]then
+				seen[entry.LobbyId]=true
+				table.insert(valid,entry)
+				if #valid>=24 then break end
 			end
 		end
 	end
-	elements.lobbiesEmpty.Visible = (#valid == 0)
-	for index, entry in ipairs(valid) do
-		local row = create("Frame", {
-			Name = "Lobby_" .. tostring(index),
-			LayoutOrder = index,
-			Size = UDim2.new(1, 0, 0, rowH),
-			BackgroundColor3 = palette.DarkWood,
-			BackgroundTransparency = 0.94,
-			BorderSizePixel = 0,
-			ZIndex = 20,
-		}, scroll)
-		create("UICorner", { CornerRadius = UDim.new(0, 4) }, row)
-		local hostName = tostring(entry.HostDisplayName or "Captain")
-		local capacity = clamp(math.floor(tonumber(entry.Capacity) or rosterCapacity()), 1, rosterCapacity())
-		local memberCount = clamp(math.floor(tonumber(entry.MemberCount) or 0), 0, capacity)
-		local reserved = clamp(math.floor(tonumber(entry.ReservedCount) or 0),0,capacity-memberCount)
-		local occupied = clamp(math.floor(tonumber(entry.OccupiedCount) or memberCount+reserved),memberCount,capacity)
-		local joinable = entry.Joinable==true
-		local stateText = if reserved>0 then tostring(reserved).." held" elseif joinable then "Open" else ({Full="Full",Countdown="Countdown",Launching="Launching",HostPending="Host pending",Closed="Closed"})[entry.JoinReason] or "Closed"
-		local hostLabel = create("TextLabel", {
-			Name = "Host",
-			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.new(0, 10, 0.5, 0),
-			Size = UDim2.new(0.40, 0, 1, 0),
-			BackgroundTransparency = 1,
-			Text = hostName,
-			TextColor3 = palette.DarkWood,
-			TextXAlignment = Enum.TextXAlignment.Left,
-			TextYAlignment = Enum.TextYAlignment.Center,
-			TextTruncate = Enum.TextTruncate.AtEnd,
-			ZIndex = 21,
-		}, row)
-		theme.applyFont(hostLabel, lobbyFont)
-		local infoLabel = create("TextLabel", {
-			Name = "Info",
-			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.new(0.41, 0, 0.5, 0),
-			Size = UDim2.new(0.33, 0, 1, 0),
-			BackgroundTransparency = 1,
-			Text = string.format("%d/%d  ·  %s", occupied, capacity, stateText),
-			TextColor3 = palette.MutedInk,
-			TextXAlignment = Enum.TextXAlignment.Left,
-			TextYAlignment = Enum.TextYAlignment.Center,
-			TextTruncate = Enum.TextTruncate.AtEnd,
-			ZIndex = 21,
-		}, row)
-		theme.applyFont(infoLabel, smallFont)
-		local lobbyId = entry.LobbyId
-		local joinWidth = math.floor(rowH * 2.1)
-		if joinable then
-			local joinApi = buildPageButton(self, row, {
-				name = "JoinButton",
-				text = "JOIN",
-				page = "lobbies",
-				dynamic = true,
-				anchorPoint = Vector2.new(1, 0.5),
-				position = UDim2.new(1, -6, 0.5, 0),
-				size = UDim2.fromOffset(joinWidth, math.max(rowH - 8, 18)),
-				silent = true,
-				onActivate = function()
-					self:_joinLobby(lobbyId)
-				end,
-			})
-			joinApi.button.Visible = (self._voyagePage == "lobbies")
+	elements.lobbiesEmpty.Visible=#valid==0
+	local joinWidth=math.floor(rowH*(if touchFlow then 1.46 else 2.1))
+	for index,entry in ipairs(valid)do
+		local lobbyId=entry.LobbyId
+		local record=previous[lobbyId]
+		if record==nil or record.Row.Parent~=scroll then
+			local row=create("Frame",{Name="Lobby_"..lobbyId,BackgroundColor3=palette.DarkWood,BackgroundTransparency=.94,BorderSizePixel=0,ZIndex=20},scroll)
+			create("UICorner",{CornerRadius=UDim.new(0,4)},row)
+			local host=create("TextLabel",{Name="Host",AnchorPoint=Vector2.new(0,.5),BackgroundTransparency=1,TextColor3=palette.DarkWood,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=21},row)
+			local info=create("TextLabel",{Name="Info",AnchorPoint=Vector2.new(0,.5),BackgroundTransparency=1,TextColor3=palette.MutedInk,TextXAlignment=Enum.TextXAlignment.Left,TextYAlignment=Enum.TextYAlignment.Center,TextTruncate=Enum.TextTruncate.AtEnd,ZIndex=21},row)
+			record={Row=row,Host=host,Info=info}
+		end
+		local row=record.Row
+		row.LayoutOrder=index;row.Size=UDim2.new(1,0,0,rowH)
+		local capacity=clamp(math.floor(tonumber(entry.Capacity)or rosterCapacity()),1,rosterCapacity())
+		local memberCount=clamp(math.floor(tonumber(entry.MemberCount)or 0),0,capacity)
+		local reserved=clamp(math.floor(tonumber(entry.ReservedCount)or 0),0,capacity-memberCount)
+		local occupied=clamp(math.floor(tonumber(entry.OccupiedCount)or memberCount+reserved),memberCount,capacity)
+		local joinable=entry.Joinable==true
+		local stateText=if reserved>0 then tostring(reserved).." held" elseif joinable then "Open" else ({Full="Full",Countdown="Countdown",Launching="Launching",HostPending="Host pending",Closed="Closed"})[entry.JoinReason]or "Closed"
+		record.Host.Text=tostring(entry.HostDisplayName or "Captain"):sub(1,50)
+		record.Info.Text=string.format("%d/%d  ·  %s",occupied,capacity,stateText)
+		if touchFlow then
+			record.Host.Position=UDim2.new(0,8,0.27,0);record.Host.Size=UDim2.new(1,-joinWidth-20,.48,0)
+			record.Info.Position=UDim2.new(0,8,.73,0);record.Info.Size=UDim2.new(1,-joinWidth-20,.4,0)
 		else
-			-- A nonjoinable row has no actionable/keyboard-focusable button or
-			-- travel trigger; server still rechecks every genuinely open click.
-			local unavailable=create("TextLabel",{Name="JoinUnavailable",AnchorPoint=Vector2.new(1,.5),Position=UDim2.new(1,-6,.5,0),Size=UDim2.fromOffset(joinWidth,math.max(rowH-8,18)),BackgroundTransparency=1,Text=if entry.JoinReason=="Full"then "FULL"elseif entry.JoinReason=="Countdown"or entry.JoinReason=="Launching"then "STARTING"else "CLOSED",TextColor3=palette.MutedInk,ZIndex=21},row)
-			theme.applyFont(unavailable,smallFont)
+			record.Host.Position=UDim2.new(0,10,.5,0);record.Host.Size=UDim2.new(.40,0,1,0)
+			record.Info.Position=UDim2.new(.41,0,.5,0);record.Info.Size=UDim2.new(.33,0,1,0)
 		end
-		elements.lobbyRows[#elements.lobbyRows + 1] = row
+		theme.applyFont(record.Host,lobbyFont);theme.applyFont(record.Info,smallFont)
+		if joinable then
+			if record.Unavailable then record.Unavailable:Destroy();record.Unavailable=nil end
+			if record.Api==nil then
+				local current=record
+				local token={}
+				current.ActionToken=token
+				record.Api=buildPageButton(self,row,{name="JoinButton",text="JOIN",page="lobbies",dynamic=true,anchorPoint=Vector2.new(1,.5),position=UDim2.new(1,-6,.5,0),silent=true,onActivate=function()
+					if elements.lobbyById and elements.lobbyById[lobbyId]==current and current.ActionToken==token and row.Parent==scroll then self:_joinLobby(lobbyId)end
+				end})
+			end
+			record.Api.button.Size=UDim2.fromOffset(joinWidth,math.max(rowH-8,18))
+			record.Api.button.Visible=self._voyagePage=="lobbies"
+			if touchFlow then theme.applyFont(record.Api.button,math.max(lobbyFont,16))end
+		else
+			if record.Api then
+				if selected==record.Api.button then lostSelection=true end
+				record.Api.button:Destroy();record.Api=nil;record.ActionToken=nil
+			end
+			if record.Unavailable==nil then record.Unavailable=create("TextLabel",{Name="JoinUnavailable",AnchorPoint=Vector2.new(1,.5),Position=UDim2.new(1,-6,.5,0),BackgroundTransparency=1,TextColor3=palette.MutedInk,ZIndex=21},row)end
+			record.Unavailable.Size=UDim2.fromOffset(joinWidth,math.max(rowH-8,18))
+			record.Unavailable.Text=if entry.JoinReason=="Full"then "FULL"elseif entry.JoinReason=="Countdown"or entry.JoinReason=="Launching"then "STARTING"else "CLOSED"
+			theme.applyFont(record.Unavailable,smallFont)
+		end
+		nextRows[lobbyId]=record;table.insert(elements.lobbyRows,row)
 	end
-	-- Drop destroyed dynamic button records from the previous build.
-	for index = #elements.dynamicButtons, 1, -1 do
-		local api = elements.dynamicButtons[index]
-		if api.button.Parent == nil then
-			table.remove(elements.dynamicButtons, index)
+	for id,old in pairs(previous)do
+		if nextRows[id]~=old then
+			if old.Api and selected==old.Api.button then lostSelection=true end
+			old.Row:Destroy()
 		end
+	end
+	elements.lobbyById=nextRows
+	for index=#elements.dynamicButtons,1,-1 do
+		if elements.dynamicButtons[index].button.Parent==nil then table.remove(elements.dynamicButtons,index)end
 	end
 	self:_applyControlLock()
+	if lostSelection and self._voyagePage=="lobbies" and not self._inputLocked and (GuiService.SelectedObject==nil or GuiService.SelectedObject==selected)then
+		local replacement=nil
+		for _,entry in ipairs(valid)do local record=nextRows[entry.LobbyId];if record and record.Api then replacement=record.Api.button;break end end
+		GuiService.SelectedObject=replacement or self:_firstPageButton("lobbies")
+	end
 end
 
 function Controller:_renderLobbyState(state: any)
@@ -6037,6 +6117,7 @@ function Controller:destroy(): ()
 	self:_stopCountdownLoop()
 	self:_stopCountdownState()
 	self._dragRow = nil
+	self._dragInput = nil
 	for _, connection in ipairs(self._connections) do
 		pcall(function()
 			connection:Disconnect()
@@ -6092,31 +6173,30 @@ end
 
 local function connectInput(self: any)
 	table.insert(self._connections, UserInputService.InputChanged:Connect(function(input)
-		if self._destroyed or self._dragRow == nil then
-			return
-		end
-		if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-			local row = self._dragRow
-			if type(row.valueFromX) == "function" then
-				row.apply(row.valueFromX(input.Position.X), true)
-			end
+		local pointer=self._dragInput
+		if self._destroyed or self._inputLocked or self._panel~="settings" or self._dragRow==nil or pointer==nil then return end
+		local matchingTouch=pointer.UserInputType==Enum.UserInputType.Touch and input==pointer
+		local matchingMouse=pointer.UserInputType==Enum.UserInputType.MouseButton1 and input.UserInputType==Enum.UserInputType.MouseMovement
+		if matchingTouch or matchingMouse then
+			local row=self._dragRow
+			if type(row.valueFromX)=="function" then row.apply(row.valueFromX(input.Position.X),true) end
 		end
 	end))
 
 	table.insert(self._connections, UserInputService.InputEnded:Connect(function(input)
-		if self._destroyed or self._dragRow == nil then
-			return
-		end
-		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-			local row = self._dragRow
-			if row ~= nil then
-				row._lastPointerUp = os.clock()
-			end
-			self._dragRow = nil
+		local pointer=self._dragInput
+		if self._destroyed or pointer==nil or self._dragRow==nil then return end
+		if input==pointer or (pointer.UserInputType==Enum.UserInputType.MouseButton1 and input.UserInputType==Enum.UserInputType.MouseButton1) then
+			self._dragRow._lastPointerUp=os.clock()
+			self._dragRow=nil;self._dragInput=nil
 			self:_sound("slider")
 		end
 	end))
 
+	table.insert(self._connections,UserInputService.WindowFocusReleased:Connect(function()
+		if self._dragRow then self._dragRow._lastPointerUp=os.clock()end
+		self._dragRow=nil;self._dragInput=nil
+	end))
 	table.insert(self._connections, UserInputService.InputBegan:Connect(function(input, processed)
 		if processed or self._destroyed or self._inputLocked then
 			return

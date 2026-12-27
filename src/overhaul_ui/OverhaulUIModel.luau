@@ -1,7 +1,11 @@
 --!nonstrict
 -- Pure presentation policy. Server DTOs are immutable source snapshots;
 -- clients never award specimens, currency, gear, claims or plot ownership.
-local Merchant=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('MerchantCatalog')) else require('../aquarium/MerchantCatalog')
+-- The pure Lune loader uses the filesystem module; Roblox uses the deployed
+-- AquariumShared module, for which the native require stays statically mapped.
+local diskRequire=require
+local Merchant=if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('AquariumShared'):WaitForChild('MerchantCatalog')) else diskRequire('../aquarium/MerchantCatalog')
+local Journal=if script and script.Parent then require(script.Parent.OverhaulUIJournalRules)else require('./OverhaulUIJournalRules')
 local U={};U.__index=U
 local function finite(v)return type(v)=="number" and v==v and math.abs(v)<=1e12 end
 local function number(v,d,l,h)return if finite(v) then math.clamp(v,l,h) else d end
@@ -32,9 +36,9 @@ function U:vehicle(s)
  if type(s)~="table" or s.OwnerUserId~=self.UserId or s.WorldSessionId~=self.SessionId or not nonempty(self.SessionId) or not finite(s.Generation) or not finite(s.Revision) or not phases[s.Phase] then return false end
  local old=self.Vehicle
  if old and (s.Generation<old.Generation or (s.Generation==old.Generation and s.Revision<old.Revision)) then return false end
- if old and (s.Generation~=old.Generation or s.ExpeditionId~=old.ExpeditionId) then self.Capture=nil;self.LastRetiredChallengeId=nil;self.Weapon=nil;self.Selection=nil;self.Research=nil;self.SelectedWeaponSlot=1 end
+ if old and (s.Generation~=old.Generation or s.VehicleId~=old.VehicleId or s.ExpeditionId~=old.ExpeditionId) then self.Capture=nil;self.LastRetiredChallengeId=nil;self.Weapon=nil;self.Selection=nil;self.Research=nil;self.SelectedWeaponSlot=1 end
  if s.Phase~='Docked' or s.DockBusy==true or old and old.Generation~=s.Generation then self.Merchant=nil end;self.Vehicle=s
- if terminal[s.Phase] then self.Capture=nil;self.Selection=nil;self.Weapon=nil;self.Research=nil end
+ if terminal[s.Phase] then self.Capture=nil;self.Selection=nil;self.Weapon=nil;if s.Phase~='Docked'then self.Research=nil end end
  return true
 end
 -- Authoritative, current-attempt skill data. The client only presents
@@ -129,21 +133,18 @@ function U:moneyChoiceValid()
  local c=self.MoneyChoice;local p=self.Private
  return p~=nil and type(c)=='table' and c.Generation==p.Generation and c.PlotId==p.PlotId and (c.Action=='Sell' or c.Action=='CollectIncome') and not self.Pending and self:canOwnerAction(c.Action,c.Payload)
 end
-function U:research(s)
- local v,p=self.Vehicle,self.Private
- if not v or not p or terminal[v.Phase] or type(s)~="table" or s.WorldSessionId~=self.SessionId or s.OwnerUserId~=self.UserId or s.PlotGeneration~=p.Generation or s.VehicleGeneration~=v.Generation or not finite(s.Revision) or type(s.Sites)~="table" then return false end
- if self.Research and s.Revision<self.Research.Revision then return false end
- self.Research=s;return true
+function U:research(s,world,now)
+ local accepted=Journal.acceptResearch(s,self,world,now,self.Research);if not accepted then return false end
+ self.Research=accepted;return true
 end
-function U:worldEvent(s)
- if type(s)~="table" or s.WorldSessionId~=self.SessionId or not finite(s.Revision) or not ({Idle=true,Warning=true,Active=true,Ended=true})[s.Phase] then return false end
- if self.WorldEvent and s.Revision<self.WorldEvent.Revision then return false end
- if s.Phase~="Idle" and (not nonempty(s.EventId) or not nonempty(s.Kind) or not finite(s.StartsAt) or not finite(s.EndsAt)) then return false end
- self.WorldEvent=s;return true
+function U:worldEvent(s,world,now)
+ local accepted=Journal.acceptEvent(s,self.SessionId,world,now,self.WorldEvent);if not accepted then return false end
+ self.WorldEvent=accepted;return true
 end
-function U:nearResearch()
- local r=self.Research;if not r or not r.NearSiteId then return nil end
- for _,d in ipairs(r.Sites)do if d.Id==r.NearSiteId and d.Available==true and d.Completed~=true and d.Near==true then return d end end
+function U:nearResearch(now)
+ local r=self.Research;if not r or not r.NearSiteId or not finite(now)then return nil end
+ local view=Journal.surveys(self,r,now);if not view or not view.Live then return nil end
+ for _,d in ipairs(view.Rows)do if d.Id==r.NearSiteId and(d.Status=='Scan'or d.Status=='Hold')then return r.SitesById[d.Id]end end
  return nil
 end
 -- Public DTOs are copied/allowlisted; never retain private economy/storage on a visit.
@@ -313,7 +314,7 @@ function U:mapAvailable()
 end
 function U:open(panel)
  if panel==nil then self.Panel=nil;return true end
- local modes=self:mode();if modes=="Crash" or modes=="Recovery" then return false end;local allow={Map=true,Index=true,Quests=true,Events=true,Rewards=true,Settings=true,Plots=true,Status=true,Passes=true,MoneyChoice=true,Bait=true,Research=true,DailyRewards=true,Inventory=true,Hangar=true,FrameEngineer=true,Utility=true,Gear=true,Merchants=true,Expansion=true,Purchase=true,Build=true,Animals=true,Supplies=true,Manage=true}
+ local modes=self:mode();if modes=="Crash" or modes=="Recovery" then return false end;if (panel=="Quests"or panel=="Research"or panel=="Events"or panel=="DailyRewards")and not Journal.canOpen(self)then return false end;local allow={Map=true,Index=true,Quests=true,Events=true,Rewards=true,Settings=true,Plots=true,Status=true,Passes=true,MoneyChoice=true,Bait=true,Research=true,DailyRewards=true,Inventory=true,Hangar=true,FrameEngineer=true,Utility=true,Gear=true,Merchants=true,Expansion=true,Purchase=true,Build=true,Animals=true,Supplies=true,Manage=true}
  if not allow[panel] or panel=="Map" and not self:mapAvailable() or panel=="Passes" and not self:hasPasses() or panel=="MoneyChoice" and not self:moneyChoiceValid() or panel=="Bait" and not self:lureState() then return false end
  if not self:merchantPanelValid(panel) then return false end
  if (panel=="Expansion" or panel=="Build" or panel=="Animals" or panel=="Supplies" or panel=="Manage") and modes~="Aquarium" then return false end
@@ -589,7 +590,7 @@ function U:primary(now)
  local captureAction=self:capturePresentation(now);if captureAction then return captureAction end
  local attack=self:attackPresentation(now)
  if attack and attack.TargetId and(attack.Enabled or mode=="Combat")then return attack end
- local sonar=self:sonarPresentation(now);local site=self:nearResearch()
+ local sonar=self:sonarPresentation(now);local site=self:nearResearch(now)
  if sonar then if site and self.Research.NeedsSonar then sonar.Label="SURVEY SCAN"end;return sonar end
  return {Label="SCAN",Action="Capture:Sonar",Enabled=false,Reason="SonarUnavailable"}
 end

@@ -1,0 +1,20 @@
+# Wave 2 title and local navigation contract
+
+## Title accessibility and multiplayer
+
+The existing title board, pre-voyage solo/public/invite-only routes, authoritative lobby reservation, host invite/kick/countdown/retry, return overlay and six-player roster are retained. Each player actually pilots their own submarine; this does not invent a shared crew vessel, ready flag, role or scoreboard.
+
+- V1.2 touch-capable title pages compute hit sizes from the actual board UIScale (44 physical pixels minimum). Short projected boards scroll chooser, create selectors, roster and invitation content rather than shrink the controls; Create/Back and Start/Leave remain fixed. The six-member roster scrolls within its single parent touch flow.
+- Title settings have a separate close/header band, readable physical touch labels and independently scrollable rows. Music/effects/ambience and Title waves are the existing title/session settings; accepted in-game profile Preferences remain the durable authority.
+- Slider drag and activation belong to the initiating physical touch or mouse. An unrelated second finger cannot move, release or nudge the slider. Panel close, input lock, loss of focus and teardown retire the token.
+- Lobby rows reconcile by LobbyId and invitation rows by UserId. Identical and reordered directory snapshots retain the exact native row, action and focus, without resetting scroll. Real availability changes retire the button immediately; a destroyed old row/activation cannot join a newly reopened one or invite a different user. A held Kick additionally pins the current member's identity across roster reorder. Existing server-side checks still authorize every actual operation.
+
+tests/test_v12_title_touch_lobbies.luau loads the actual menu builders, responsive layout, native-shaped signal callbacks and route methods; 1,229 successful assertions include 24 safe-area/board-projection/viewport combinations (640×360, 720×320, 844×390, 1366×768, transient portrait 320×590/390×844) plus exact pointer, reordering and focus regressions. The existing board/portrait/launch/return audit test passes 2,842 assertions. This is offline code/geometry proof, not an actual Roblox Studio/device playtest.
+
+## Genuine visiting and survey guidance
+
+- At sea the existing Home action can guide only the admitted player's own actual DockPosition; choosing another plot is explicitly refused, never silently routed home.
+- On land, a peer route requires a current accepted occupied, non-loading public plot row and matching actual native plot PlotId, OwnerUserId, PlotGeneration, Occupied plus a physical Markers/Entrance BasePart. The local route remains bound to that plot owner/generation, is revalidated every quarter second, and clears on departure, replacement, vacancy, or streamed-out entrance. No teleport or owner request is generated. A vacant/loading or mismatched slot does not masquerade as a real visitor aquarium.
+- Journal Guide uses only the current accepted OverhaulUIJournalRules.surveys projection, exact actual site and CanGuide; failed/stale/unavailable/wrong-frame rows preserve the previous valid chart waypoint. Chart survey data is detached, current scoped and combines confirmed private history with the accepted live site metadata, never reconstructing hidden positions.
+
+The existing central tests/test_v12_client_ui_entry.luau is extended with real ResearchProgressionService/EnvironmentalEventService producer state, actual published public rows, marker replacement/missing/vacant cases, own Home and locked/stale/durable survey guidance. The integrated isolated Wave 2 baseline passed 928 actual client entry assertions, including the existing keyboard/touch/gamepad, stream readiness and dock receipt tests. A three-way dry run against the later Wave 1 visual/control amendment 26cb3f9 produced zero conflicts for the five shared files; rerun the full exact merged successor before claiming release. No new remotes, reward logic, movement simulation, assets or native Studio publishing.

@@ -3,6 +3,7 @@
 -- world-context and remote/controller actions. Never duplicated network listeners.
 local Players=game:GetService('Players');local UIS=game:GetService('UserInputService');local Run=game:GetService('RunService');local Gui=game:GetService('GuiService');local Http=game:GetService('HttpService')
 local L=require(script.Parent.OverhaulUILayout);local U=require(script.Parent.OverhaulUIModel);local T=require(script.Parent.OverhaulUITheme);local Views=require(script.Parent.OverhaulUIViews);local MapView=require(script.Parent.OverhaulUIMapView);local MapRules=require(script.Parent.OverhaulUIMapRules);local Mini=require(script.Parent.OverhaulUIMiniMapView);local Hud=require(script.Parent.OverhaulUIHudComponents);local DockRules=require(script.Parent.OverhaulDockReceiptRules);local DockCard=require(script.Parent.OverhaulDockReceiptView);local P=T.Colors
+local Journal=require(script.Parent.OverhaulUIJournalRules);local JournalViews=require(script.Parent.OverhaulUIJournalViews);local CollectionRules=require(script.Parent.OverhaulUICollectionViewRules)
 local C={};C.__index=C
 local function inputMode()local ok,pref=pcall(function()return UIS.PreferredInput end);if ok and pref then local name=tostring(pref);if name:find('Touch') then return 'Touch' elseif name:find('Gamepad') then return 'Gamepad' elseif name:find('Keyboard') then return 'Keyboard' end end;local input=UIS:GetLastInputType();if input==Enum.UserInputType.Touch then return 'Touch' elseif tostring(input):find('Gamepad') then return 'Gamepad' elseif UIS.TouchEnabled and not UIS.KeyboardEnabled and not UIS.GamepadEnabled then return 'Touch' end;return 'Keyboard'end
 local function finite(v)return type(v)=='number' and v==v and math.abs(v)<=1e12 end
@@ -36,7 +37,19 @@ function C:uiCue(key)
 end
 function C:invoke(action,value)if self.Model:mode()=='Crash' or self.Model:mode()=='Recovery' then return false end;if type(self.Actions.invoke)=='function' then return self.Actions.invoke(action,value)end;return false end
 function C:_capture(action,extra)if (self.Model:mode()=='Crash' or self.Model:mode()=='Recovery') and not (extra and (action=='Control' and extra.Intent=='Release' or action=='ChallengeHold' and extra.Held==false)) then return false end;if type(self.Actions.capture)=='function' then return self.Actions.capture(action,extra or {})end;return false end
-function C:visit(id)if id~=nil and type(self.Actions.visit)=='function' then local ok=self.Actions.visit(id);if ok~=false then self:open(nil,true);return true end;self:notify('Route unavailable','Wait for the harbor marker to load.','info')end;return false end
+function C:visit(id)
+ if id==nil or type(self.Actions.visit)~='function'then return false end
+ local ok,why=self.Actions.visit(id);if ok==true then self:open(nil,true);return true end
+ self:notify(if why=='ReturnToHarbor'then 'Return to harbor'else 'Route unavailable',if why=='ReturnToHarbor'then 'Visit neighbors after docking.'else 'Wait for the harbor marker to load.','info');return false
+end
+function C:guideCollectionTank(tankId)
+ if type(tankId)~='string'or tankId==''then return false end
+ local m=self.Model;local p=m.Private;if m.Panel~='Animals'or m:mode()~='Aquarium'or not p or m.Pending or not m.SelectedSpecimen or type(self.Actions.guideStation)~='function'then return false end
+ local ctx=CollectionRules.TankContext(p,m.SelectedSpecimen,{OwnerUserId=m.UserId,Generation=p.Generation,PlotId=p.PlotId,Mode=m:mode(),OwnPlot=m.Context.OwnPlot,NearTankId=m.Context.NearTankId,Busy=m.Pending~=nil},self.Catalog)
+ if not ctx or ctx.GuideTankId==nil or ctx.GuideTankId~=tankId then return false end
+ if self.Actions.guideStation('Tank',tankId)==true then return self:open(nil,true)end
+ self:notify('Tank route unavailable','Wait for your aquarium to finish loading.','info');return false
+end
 local receiptIcons={CollectIncome='Coin',BuyAccreditation='Award',BuyRoom='Build',BuyTank='Build',BuyDecoration='Build',Exhibit='Fish',Sell='Coin',BuyFrame='Sub',LevelFrame='Sub',PromoteFrame='Award',ClaimQuest='Award',ClaimDailyReward='Award',BuyModule='Supplies',EquipModule='Supplies',UpgradeWeapon='Ability',BuyWeapon='Ability',EquipWeapon='Ability'}
 local rareTone=Color3.fromRGB(197,170,248)
 function C:notify(title,body,kind,visual)
@@ -198,7 +211,7 @@ function C:_visualStep()
  end
 end
 function C:setSession(id)
- if self.Model:setSession(id) then self.DockReceipts:clear();if self.DockReceiptView then self.DockReceiptView:hide()end;self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.LeaveConfirmation=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.OfflineSeenKey=nil;self.OfflinePending=nil;self.PassPending=nil;self.LurePending=nil;self.LureSelected=nil;self.LureError=nil;self.LurePanelKey=nil;self:open(nil);self:_render()end
+ if self.Model:setSession(id) then self.DockReceipts:clear();if self.DockReceiptView then self.DockReceiptView:hide()end;self:_hideMini();self:_destroyMapChart();self:_releaseAll();self.SeenResults={};self.SaleConfirm=nil;self.DecorSocket=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.JournalPanelKey=nil;self.Notice=nil;self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.WalletReward=nil;self.WalletMotion=nil;self:_clearDamageFeedback();self.FrameChosen=false;self.ShowroomTab=nil;self.AnimalPage=1;self.LastCapturePhase=nil;self.LastCaptureReason=nil;self.CrashSeen=nil;self.RecoveryFailure=nil;self.LeaveConfirmation=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.OfflineSeenKey=nil;self.OfflinePending=nil;self.PassPending=nil;self.LurePending=nil;self.LureSelected=nil;self.LureError=nil;self.LurePanelKey=nil;self:open(nil);self:_render()end
 end
 function C:applyVehicle(v)
  local hadBait=self.Model:lureState(self:now())~=nil;local prior=self.Model.Vehicle
@@ -246,7 +259,7 @@ end
 function C:applyProfile(p)
  local priorState=self.Model.Private;local prior=priorState and priorState.Coins
  if not self.Model:profile(p) then return false end
- if priorState and (priorState.Generation~=p.Generation or priorState.PlotId~=p.PlotId) then self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.PassPending=nil;self.OfflinePending=nil;self.OfflineSeenKey=nil end
+ if priorState and (priorState.Generation~=p.Generation or priorState.PlotId~=p.PlotId) then self.PendingMerchant=nil;self.MerchantRequestedAt=nil;self.PassPending=nil;self.OfflinePending=nil;self.OfflineSeenKey=nil;self.AquariumBuildTab=nil;self.AquariumManageTab=nil;self.DecorSocket=nil;self.JournalPanelKey=nil end
  local away=self.Model:offlineReturn();if away then local key=tostring(self.Model.SessionId)..':'..away.PlotId..':'..tostring(away.Generation);if self.OfflineSeenKey~=key then self.OfflineSeenKey=key;self.OfflinePending=away end end
  self:_syncPreferences(p.Preferences)
  if prior~=p.Coins then self:_walletTransition(prior,p.Coins)end
@@ -385,14 +398,26 @@ end
 function C:contextAction()local a=self.Model:primary(self:now());local mode=self.Model:mode();local ctx=self.Model.Context;if a.Enabled and (a.Action=='Board' or a.Action=='Dock' or a.Action=='Merchant:Open' or (a.Action and a.Action:sub(1,6)=='Guide:') or a.Action=='VisitHome' or (mode=='Aquarium' and (ctx.NearRegister or ctx.NearBuild or ctx.NearTankId or ctx.NearSocketId or ctx.NearExpansionRoomId or ctx.NearExpansionTankId))) then return self:_primary()end;return false end
 function C:cancelCapture()local c=self.Model.Capture;if self.Model.Panel or not c then return false end;if c.Phase=='CHALLENGE' then return self:cancelChallenge()elseif c.Phase=='AIM' then return self:_capture('Cancel',{})end;return false end
 function C:captureToggle()local c=self.Model.Capture;if self.Model.Panel or not c then return false end;if c.Phase=='CHALLENGE' then return self:cancelChallenge() elseif c.Phase=='AIM' then return self:_capture('Cancel',{}) end;if c.Phase=='IDLE' then local a=self.Model:capturePresentation(self:now());if a and a.Action=='Capture:Enter' and a.Enabled then return self:captureAction()end end;return false end
+local journalPanels={Quests=true,Research=true,Events=true,DailyRewards=true}
+function C:_refreshJournalPanel()
+ local kind=self.Model.Panel;if kind~='Research'and kind~='Events'then self.JournalPanelKey=nil;return end
+ if not Journal.canOpen(self.Model)then self:open(nil);return end
+ local key=JournalViews.fingerprint(self,kind)
+ if self.JournalPanelKey~=key then self.JournalPanelKey=key;self:refreshModal()else JournalViews.updateClock(self,self.Body)end
+end
 function C:applyResearch(snapshot)
- local old=self.Model.Research;if not self.Model:research(snapshot) then return false end
- if old then local completed={};for _,d in ipairs(old.Sites)do completed[d.Id]=d.Completed end;for _,d in ipairs(snapshot.Sites)do if d.Completed==true and completed[d.Id]==false then self:notify('SURVEY RECORDED',d.Name or pretty(d.Id),'success',{Icon='Award',Major=true})end end end
- self:_render();if self.Model.Panel=='Research' and (not old or old.Revision~=snapshot.Revision) then self:refreshModal()end;return true
+ local old=self.Model.Research;if not self.Model:research(snapshot,self.WorldConfig,self:now())then return false end
+ local accepted=self.Model.Research
+ if old and old.WorldSessionId==accepted.WorldSessionId and old.PlotId==accepted.PlotId and old.PlotGeneration==accepted.PlotGeneration then
+  local completed={};for _,d in ipairs(old.Sites)do completed[d.Id]=d.Completed end
+  for _,d in ipairs(accepted.Sites)do if d.Completed==true and completed[d.Id]==false then self:notify('SURVEY RECORDED',d.Name,'success',{Icon='Award',Major=true})end end
+ end
+ self:_render();self:_refreshJournalPanel();return true
 end
 function C:applyResearchState(snapshot)return self:applyResearch(snapshot)end
 function C:applyWorldEvent(snapshot)
- local old=self.Model.WorldEvent;if not self.Model:worldEvent(snapshot) then return false end;self:_render();if self.Model.Panel=='Events' and (not old or old.Revision~=snapshot.Revision) then self:refreshModal()end;return true
+ if not self.Model:worldEvent(snapshot,self.WorldConfig,self:now())then return false end
+ self:_render();self:_refreshJournalPanel();return true
 end
 -- One deliberate physical source may hold an exact current attempt. A
 -- duplicate source is consumed but cannot start a second hold or release
@@ -733,7 +758,7 @@ function C:_objective()
  if not p then return 'CONNECTING' end
  local tutorial=self.Model:tutorial();if tutorial then if (tutorial.Id=='Income' or tutorial.Id=='Upgrade') and tutorial.Target=='OwnRegister' and p.Aquarium and (p.Aquarium.UnclaimedCoins or 0)<=0 then return 'WAIT FOR COINS' end;return string.upper(tutorial.Title or 'FIRST EXPEDITION')end
  if mode=='Capture' or mode=='Boss' then return 'LINE UP CAPTURE' end
- if self.Model:nearResearch() then return 'SURVEY' end
+ if self.Model:nearResearch(self:now()) then return 'SURVEY' end
  if (p.PodCount or 0)>0 or (c and (c.PodCount or 0)>0) then return if v and v.Phase=='Docked' then 'UNLOAD PODS' else 'BRING IT HOME' end
  -- Only existence matters here; don't copy/sort the entire collection.
  for id,d in pairs(if type(p.Specimens)=='table' then p.Specimens else {})do if type(id)=='string' and id~='' and #id<=128 and type(d)=='table' and d.Location=='Stored' then return 'DISPLAY A FISH'end end
@@ -933,7 +958,7 @@ function C:_render()
  if not self.Live or not self.Root then return end
  local delivered=self.DockReceipts:reconcile(self.Model);if delivered and type(self.Actions.onUnloadReceipt)=='function' then self.Actions.onUnloadReceipt(delivered)end
  if self.Model.Panel=='Bait' and not self.Model:lureState(self:now()) then self.Model.Panel=nil;self.LurePanelKey=nil;self.LureError=nil elseif self.Model.Panel=='Passes' and not self.Model:passHarbor() then self.Model.Panel=nil;self.PassPending=nil elseif self.Model.Panel=='MoneyChoice' and not self.Model:moneyChoiceValid() then self.Model.Panel=nil;self.Model.MoneyChoice=nil end
- self.Model:setMerchantClock(self:now());if self.Model.Panel and not self.Model:merchantPanelValid(self.Model.Panel) then self.Model.Panel=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil;if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer) then Gui.SelectedObject=nil end end;if self.PendingMerchant and self.MerchantRequestedAt and self:now()-self.MerchantRequestedAt>4 then self.PendingMerchant=nil;self.MerchantRequestedAt=nil end;local mode=self.Model:mode();local was=self.LastMode;self:_context();if self.Layout==nil or was~=mode or (self.Layout.Challenge~=nil)~=(self:_challengeActive()==true) or self.Layout.GiantCargo~=self:_giantCargo() then self:_layout()end
+ self.Model:setMerchantClock(self:now());if self.Model.Panel and journalPanels[self.Model.Panel]and not Journal.canOpen(self.Model)then self.Model.Panel=nil;self.JournalPanelKey=nil;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer)then Gui.SelectedObject=nil end end;if self.Model.Panel and not self.Model:merchantPanelValid(self.Model.Panel) then self.Model.Panel=nil;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil;if self.PreviewCleanup then self.PreviewCleanup();self.PreviewCleanup=nil end;if Gui.SelectedObject and Gui.SelectedObject:IsDescendantOf(self.ModalLayer) then Gui.SelectedObject=nil end end;if self.PendingMerchant and self.MerchantRequestedAt and self:now()-self.MerchantRequestedAt>4 then self.PendingMerchant=nil;self.MerchantRequestedAt=nil end;local mode=self.Model:mode();local was=self.LastMode;self:_context();if self.Layout==nil or was~=mode or (self.Layout.Challenge~=nil)~=(self:_challengeActive()==true) or self.Layout.GiantCargo~=self:_giantCargo() then self:_layout()end
  local m=self.Layout;local v=self.Model.Vehicle;local c=self.Model.Capture;local p=self.Model.Private;local skill=self:_challengeView();local target=if skill or not c or c.ManualTargetVisible~=true then nil else U.target(c,self:now(),self.Model.Selection and self.Model.Selection.Target);local a=self.Model:primary(self:now());local flight=mode=='Flight' or mode=='Combat' or mode=='Capture' or mode=='Boss';local cap=mode=='Capture' or mode=='Boss';local modal=self.Model.Panel~=nil
  -- Compose desired visibility once; avoid hiding and immediately showing
  -- the same controls (invalidating the GUI layer for every snapshot).
@@ -964,7 +989,7 @@ function C:_render()
  -- stays in the local mini/chart/status; actual event and safety notices
  -- use the contextual lane below, never a generic objective wall.
  if not flight then self.RegionText.TextColor3=P.HudText;self.RegionText.Text=if mode=='Aquarium' then 'MY AQUARIUM' elseif mode=='Visit' then 'VISITOR MODE' else 'THE HARBOR'end
- local event=self.Model.WorldEvent;local sameEvent=flight and v and event and event.RegionId==v.RegionId and (event.Phase=='Warning' or event.Phase=='Active') and finite(event.EndsAt) and self:now()<event.EndsAt
+ local event=Journal.nearbyEvent(self.Model,self.Model.WorldEvent,self.WorldConfig,self:now());local sameEvent=flight and event~=nil
  local waitingCapture=flight and c and (c.Phase=='DEPLOY' or c.Phase=='RETRIEVING' or c.Phase=='MISSED' or c.Saving==true)
  local shown=a;local presentationKind='Context';local modern=flight and m.VoyageHud
  local attack=if modern and m.Attack and type(self.Actions.capture)=='function' then self.Model:attackPresentation(self:now())else nil
@@ -1062,10 +1087,10 @@ function C:_render()
   end
   if m.Touch then for _,k in ipairs({'LeftStick','RightStick','Rise','Dive','RollLeft','RollRight'})do want(self.Widgets[k],true)end;local aimDepth=cap and c and c.Phase=='AIM' and not self.TouchSteer;self:_setButton('Rise',if aimDepth then 'FAR' else 'RISE',true);self:_setButton('Dive',if aimDepth then 'NEAR' else 'DIVE',true)
   else want(self.Widgets.LeftHint,false);self.HintText.Text=if skill then 'HOLD • RELEASE' elseif cap then 'AIM • GRAB • CANCEL' elseif self.Input=='Gamepad' then 'Sticks move/look · triggers depth · shoulders roll' else (if p and p.ControlBindings then string.format('%s%s%s%s MOVE · %s/%s DEPTH',p.ControlBindings.Forward,p.ControlBindings.StrafeLeft,p.ControlBindings.Reverse,p.ControlBindings.StrafeRight,p.ControlBindings.Rise:gsub('LeftControl','Ctrl'):gsub('RightControl','Ctrl'),p.ControlBindings.Dive:gsub('LeftControl','Ctrl'):gsub('RightControl','Ctrl')) else 'WASD MOVE • SPACE/CTRL DEPTH')end
-  local site=self.Model:nearResearch();local research=self.Model.Research
+  local site=self.Model:nearResearch(self:now());local research=self.Model.Research
   if not cap and site and not notice and not target and research then want(self.Widgets.Notice,true);self.NoticeTitle.Text=string.upper(site.Name or pretty(site.Id));self.NoticeTitle.TextColor3=P.HudText;self.NoticeBody.Text=if research.SavePending then 'Recording your survey…' elseif research.NeedsSonar then 'Use Sonar at this research marker' else string.format('Hold position · %.1f / %.1fs',research.ProgressSeconds or 0,research.RequiredSeconds or 3)
   elseif not skill and not notice and not target and type(v.BlockReason)=='string' and v.BlockReason~='' then self.NoticeTitle.Text='NAVIGATION LIMIT';self.NoticeTitle.TextColor3=P.Gold;self.NoticeBody.Text=reason(v.BlockReason);want(self.Widgets.Notice,true)
-  elseif sameEvent and not cap and not notice and not target then self.NoticeTitle.Text=string.upper(pretty(event.Kind));self.NoticeTitle.TextColor3=P.Gold;self.NoticeBody.Text=if event.Phase=='Warning' then 'Approaching · Check chart' else 'Active · Stay alert';want(self.Widgets.Notice,true)
+  elseif sameEvent and not cap and not notice and not target then self.NoticeTitle.Text=string.upper(event.Title);self.NoticeTitle.TextColor3=P.Gold;self.NoticeBody.Text=event.Body;want(self.Widgets.Notice,true)
   elseif not skill and a.Reason and not notice and not target and a.Action~='Capture:Sonar' and self.Model:tutorial()==nil then self.NoticeTitle.Text=a.Label;self.NoticeTitle.TextColor3=P.HudText;self.NoticeBody.Text=reason(a.Reason);want(self.Widgets.Notice,true)end
  else
   if mode=='Aquarium' then for _,k in ipairs({'Build','Animals','Supplies','Manage'})do want(self.Widgets[k],true)end;want(self.Widgets.Quickbar,false);want(self.Widgets.PlotDirectory,false);local aq=p and p.Aquarium;self.VisitorText.Text=aq and (tostring(aq.Name or 'My aquarium')..'\nLevel '..tostring(aq.Level or '—')..' · '..tostring(aq.VisitorsPerMin or '—')..' visitors/min') or 'MY AQUARIUM';want(self.Widgets.Visitor,not notice)
@@ -1104,6 +1129,7 @@ end
 function C:open(kind,userInitiated)
  self.Model:setMerchantClock(self:now());if kind and (self.Model:mode()=="Crash" or self.Model:mode()=="Recovery") then return false end
  local before=self.Model.Panel;if kind=='Map' and not self:_mapReady() then return false end;if kind and kind~='Map' then self:_hideMini()end;if before=='Map' and kind~='Map' then self:_destroyMapChart();self:_hideMini()end;if kind=='Map' then self:_hideMini()end;if kind==nil then self.ShowFullAnimals=false;self.Purchase=nil;self.ExpansionRoom=nil;self.ExpansionTank=nil;self.Model.MoneyChoice=nil end;if kind=='More' or kind=='Visit' then self.Model.Panel=kind elseif not self.Model:open(kind) then return false end
+ if before=='Animals'and self.Model.Panel~='Animals'then self.SaleConfirm=nil end
  if kind=='Visit' and self.Model:mode()~='Visit' then self.Model.Panel=nil end
  if kind=='Plots' and type(self.Actions.requestPlots)=='function' then self.Actions.requestPlots()end
  self:_context();self:_render();self:refreshModal();if kind=='Passes' and before~='Passes' and type(self.Actions.refreshPassQuote)=='function' then local offer=self.Model:passOffer();if offer and offer.Status~='Owned' then self.Actions.refreshPassQuote('DoubleMoney')end end;if kind and kind~=before then T.pop(self.Modal,'open',T.reduced(self.Player,self.Settings))end;if userInitiated==true and before~=self.Model.Panel then self:uiCue(if self.Model.Panel then 'UI.PanelOpen' else 'UI.PanelClose')end;return true
@@ -1187,13 +1213,13 @@ function C:refreshModal()
  self.Body=T.scroller(self.Modal,'Content',bodyRect);self.Body.ZIndex=12
  if self.Model.Pending then local box=T.panel(self.Body,'PendingTransaction');box.Size=UDim2.new(1,-2,0,98);box.LayoutOrder=-100;local l=T.label(box,'Waiting for confirmation',18,{Bold=true});l.Position=UDim2.fromOffset(12,4);l.Size=UDim2.new(1,-24,0,34);local b=T.button(box,'Retry','RETRY SAME REQUEST','gold',nil,function()self:retryOwner()end);b.Object.Position=UDim2.fromOffset(12,44);b.Object.Size=UDim2.new(1,-24,0,44)end
  if kind=='More' then
-  local pages={'Status','Merchants','Plots','Index','Quests','Settings'};if self:_mapReady() then table.insert(pages,2,'Map')end;local v=self.Model.Vehicle;if v and (v.Phase=='Flight' or v.Phase=='Capture') then table.insert(pages,2,'Inventory')end;if v and v.Phase=='Flight' and self.Model.Private and type(self.Actions.visit)=='function' then table.insert(pages,1,'HomeDock')end;if self.Model.Private and self.Model.Private.DailyRewards then table.insert(pages,'DailyRewards')end;if self.Model:hasPasses() and type(self.Actions.refreshPassQuote)=='function' then table.insert(pages,'Passes')end;if self.Model:lureState(self:now()) and type(self.Actions.capture)=='function' then table.insert(pages,'Bait')end;if self.Model.Research then table.insert(pages,4,'Research')end;if self.Model.WorldEvent and self.Model.WorldEvent.Phase~='Idle' then table.insert(pages,4,'Events')end;local names={HomeDock={'Home dock','Home'},Status={'Sub status','Sub'},Merchants={'Merchants','Merchant'},Plots={'Harbor','Home'},Index={'Fish index','Index'},Quests={'Quests','Quest'},Settings={'Settings','Settings'},Inventory={'Cargo','Cargo'},DailyRewards={'Daily reward','Calendar'},Passes={'Passes','Coin'},Bait={'Bait','Fish'},Research={'Research','Sonar'},Events={'Ocean events','Award'},Map={'Chart','Map'}}
+  local pages={'Status','Merchants','Plots','Index','Settings'};local journalOpen=Journal.canOpen(self.Model);if journalOpen then table.insert(pages,5,'Quests')end;if self:_mapReady() then table.insert(pages,2,'Map')end;local v=self.Model.Vehicle;if v and (v.Phase=='Flight' or v.Phase=='Capture') then table.insert(pages,2,'Inventory')end;if v and v.Phase=='Flight' and self.Model.Private and type(self.Actions.visit)=='function' then table.insert(pages,1,'HomeDock')end;if journalOpen and self.Model.Private and self.Model.Private.DailyRewards then table.insert(pages,'DailyRewards')end;if self.Model:hasPasses() and type(self.Actions.refreshPassQuote)=='function' then table.insert(pages,'Passes')end;if self.Model:lureState(self:now()) and type(self.Actions.capture)=='function' then table.insert(pages,'Bait')end;local names={HomeDock={'Home dock','Home'},Status={'Sub status','Sub'},Merchants={'Merchants','Merchant'},Plots={'Harbor','Home'},Index={'Fish index','Index'},Quests={'Journal','Quest'},Settings={'Settings','Settings'},Inventory={'Cargo','Cargo'},DailyRewards={'Daily reward','Calendar'},Passes={'Passes','Coin'},Bait={'Bait','Fish'},Research={'Research','Sonar'},Events={'Ocean events','Award'},Map={'Chart','Map'}}
   local cols=if bodyRect.W>=352 then 3 else 2
   local row
   for i,k in ipairs(pages)do
    local col=(i-1)%cols;if col==0 then row=T.make('Frame',self.Body,{Name='MenuRow_'..tostring(i),Size=UDim2.new(1,-2,0,77),BackgroundTransparency=1,BorderSizePixel=0,LayoutOrder=#self.Body:GetChildren(),ZIndex=5})end
    local d=names[k] or {pretty(k),'Quest'};local txt=d[1]
-   if k=='Quests' then local ready=U.questReady(self.Model.Private);if ready>0 then txt..=' · '..tostring(ready)end elseif k=='DailyRewards' and self.Model.Private and self.Model.Private.DailyRewards and self.Model.Private.DailyRewards.CanClaim==true then txt='Daily · ready'end
+   if k=='Quests' then local ready=Journal.questReady(self.Model);if ready>0 then txt..=' · '..tostring(ready)end elseif k=='DailyRewards' and self.Model.Private and self.Model.Private.DailyRewards and self.Model.Private.DailyRewards.CanClaim==true then txt='Daily · ready'end
    local o=T.button(row,k,txt,'paper',d[2],function()
     if k=='HomeDock' then
      local own=self.Model.Private;local current=self.Model.Vehicle
@@ -1206,6 +1232,7 @@ function C:refreshModal()
    o.Icon.Position=UDim2.new(.5,-17,0,6);o.Icon.Size=UDim2.fromOffset(34,34);o.Text.Position=UDim2.new(0,3,0,44);o.Text.Size=UDim2.new(1,-6,0,23);o.Text.TextSize=14
   end
  else Views.render(self,self.Body,kind,self.ModalLayout);if kind=='Bait' then self.LurePanelKey=self:_lureFingerprint()end end
+ if kind=='Research'or kind=='Events'then self.JournalPanelKey=JournalViews.fingerprint(self,kind)else self.JournalPanelKey=nil end
  -- Render native GUI descendants above the modal backplate, preserving relative layers.
  for _,d in ipairs(self.Body:GetDescendants())do if d:IsA('GuiObject') then d.ZIndex+=12 end end
  self.Body.CanvasPosition=prior
@@ -1232,7 +1259,7 @@ function C:start()
   if not self.Live then return end;self:_visualStep()
   if self.LastContext=='Capture' and self.Input=='Touch' and not self.TouchSteer and not self.Model.Panel and type(self.Actions.aimDelta)=='function' and self.Model.Capture and self.Model.Capture.Phase=='AIM' then local j=self.Joysticks.RightStick;local depth=0;for _,h in pairs(self.Held)do if h.Input and h.AimDepth then depth+=h.Value end end;if (j and j.Input) or depth~=0 then local d=math.min(dt,.05)*3;self.Actions.aimDelta(if j and j.Input then j.X*d else 0,if j and j.Input then j.Y*d else 0,math.clamp(depth,-1,1)*d)end end
   if self.ChallengeHold then self:_stepChallenge()end;if self:_tetherActive() and next(self.TetherHolds) then self:_reel(false)end;if next(self.ControlHolds) then self:_stepControl()end
-  elapsed+=dt;if elapsed>=.18 then elapsed=0;self:_lureUpdate(nil);self:_render();self:_refreshLurePanel();if self.Model.Panel and self.HadModalNotice and (not self.Notice or self.Notice.Until<=self:now()) then self:refreshModal()end end
+  elapsed+=dt;if elapsed>=.18 then elapsed=0;self:_lureUpdate(nil);self:_render();self:_refreshLurePanel();self:_refreshJournalPanel();if self.Model.Panel and self.HadModalNotice and (not self.Notice or self.Notice.Until<=self:now()) then self:refreshModal()end end
  end)
 end
 function C:destroy()

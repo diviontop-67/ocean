@@ -90,6 +90,7 @@ local Pods=mod("SubmarineShared","SubmarinePodPresentation")
 local ModuleRig=mod("SubmarineShared","SubmarineModuleRig")
 local Capture=mod("SubcaptureShared","SubCaptureClient")
 local UI=mod("OverhaulUI","OverhaulUIController")
+local JournalRules=mod("OverhaulUI","OverhaulUIJournalRules")
 local Catalog=mod("AquariumShared","AquariumCatalog")
 local MerchantCatalog=mod("AquariumShared","MerchantCatalog")
 local Monetization=mod("AquariumShared","MonetizationCatalog")
@@ -276,7 +277,20 @@ local function getNavigationState()
 	nav.OwnerUserId=state.OwnerUserId
 	if flight and flight:hasActiveCarrier()and capture then nav.Sonar=capture:GetSonarProjection()end
 	local research=ui and ui.Model.Research
-	nav.SurveySites=research and research.Sites or nil
+	local surveys=ui and JournalRules.surveys(ui.Model,research,nav.Now)
+	if surveys and surveys.Live==true then
+		nav.SurveySites={}
+		for _,row in ipairs(surveys.Rows)do
+			local site=research.SitesById[row.Id]
+			if site then
+				local projection=table.clone(site)
+				projection.Completed=row.Completed
+				projection.Available=site.Available==true and not row.Completed
+				projection.Near=row.Status=="Scan"or row.Status=="Hold"
+				table.insert(nav.SurveySites,projection)
+			end
+		end
+	end
 	nav.WorldEvent=ui and ui.Model.WorldEvent or nil
 	nav.OwnPlotId=profile and profile.PlotId==state.DockId and profile.PlotId or state.DockId
 	if state.Phase=="Docked"then
@@ -297,23 +311,49 @@ local function setRoute(name,position)
 	if not state or state.Phase~="Docked"or typeof(position)~="Vector3"then return false end
 	manualRoute={Name=name,Position=position,Ground=true,Generation=state.Generation,VehicleId=state.VehicleId,WorldSessionId=state.WorldSessionId};return true
 end
+-- Visiting is local guidance to an occupied public plot, never travel or
+-- owner admission. Reconcile both independent public DTO and native model.
+local function publicVisitPlot(id)
+	if type(id)~="string"or not id:match("^Plot0[1-6]$")or not WorldConfig.GetPlot(id)then return nil,nil end
+	local row=nil
+	for _,dto in ipairs(plots)do if dto.PlotId==id then row=dto;break end end
+	if not row or row.Occupied~=true or row.Loading==true or type(row.OwnerUserId)~="number"or row.OwnerUserId<=0 or type(row.Generation)~="number"or row.Generation<1 then return nil,nil end
+	local world=Workspace:FindFirstChild(WorldConfig.WorldModelName)
+	local folder=world and world:FindFirstChild("Plots")
+	local plot=folder and folder:FindFirstChild(id)
+	if not plot or not plot:IsA("Model")or plot:GetAttribute("PlotId")~=id or plot:GetAttribute("Occupied")~=true
+		or plot:GetAttribute("OwnerUserId")~=row.OwnerUserId or plot:GetAttribute("PlotGeneration")~=row.Generation then return nil,nil end
+	if profile and id==profile.PlotId and (row.OwnerUserId~=profile.OwnerUserId or row.Generation~=profile.Generation)then return nil,nil end
+	return plot,row
+end
+local function visitEntrance(id,expected)
+	local plot,row=publicVisitPlot(id)
+	if not plot or (expected and (row.Generation~=expected.Generation or row.OwnerUserId~=expected.OwnerUserId))then return nil,nil end
+	local markers=plot:FindFirstChild("Markers")
+	local entrance=markers and markers:FindFirstChild("Entrance")
+	if not entrance or not entrance:IsA("BasePart")or typeof(entrance.Position)~="Vector3"or entrance.Position.Magnitude>=math.huge or entrance.Position.Magnitude~=entrance.Position.Magnitude then return nil,nil end
+	return entrance,row
+end
 local function visit(id)
-	if not WorldConfig.GetPlot(id)then return false end
-	local s=flight and flight:getState()
-	if s and s.Phase~="Docked"then
-		local position=s.DockPosition
-		if typeof(position)~="Vector3"then return false end
-		if not setWaypoint(position,"HOME DOCK")then return false end
+	if type(id)~="string"or not WorldConfig.GetPlot(id)then return false,"PlotUnavailable" end
+	local state=navigationState()
+	if not state or not profile or state.OwnerUserId~=profile.OwnerUserId or state.DockId~=profile.PlotId or state.CrashRecoveryPending==true then return false,"RouteUnavailable"end
+	if state.Phase=="Flight"or state.Phase=="Capture"then
+		if id~=profile.PlotId then return false,"ReturnToHarbor"end
+		local position=state.DockPosition
+		if typeof(position)~="Vector3"then return false,"RouteUnavailable"end
+		local ok,why=setWaypoint(position,"HOME DOCK")
+		if not ok then return false,why or "RouteUnavailable"end
 		if ui then ui:notify("Return to your dock","Steer toward the marked home berth. Slow down before docking.","info")end
-	else
-		local world=Workspace:FindFirstChild(WorldConfig.WorldModelName)
-		local plotsFolder=world and world:FindFirstChild("Plots");local plot=plotsFolder and plotsFolder:FindFirstChild(id)
-		local markers=plot and plot:FindFirstChild("Markers");local entrance=markers and markers:FindFirstChild("Entrance")
-		if not entrance then return false end
-		setRoute(id,entrance.Position)
-		if ui then ui:notify("Visit aquarium","Walk to the marked plot entrance.","info")end
+		return true,nil
 	end
-	return true
+	if state.Phase~="Docked"or state.DockBusy or profile.CrashRecovery then return false,"RouteUnavailable"end
+	local entrance,row=visitEntrance(id,nil)
+	if not entrance then return false,"PlotUnavailable"end
+	if not setRoute(id,entrance.Position)then return false,"RouteUnavailable"end
+	manualRoute.Visit={PlotId=id,Generation=row.Generation,OwnerUserId=row.OwnerUserId}
+	if ui then ui:notify(if id==profile.PlotId then "Your aquarium"else "Visit aquarium","Walk to the marked plot entrance.","info")end
+	return true,nil
 end
 local function merchantMarker(world,id)
 	if not profile or not MerchantCatalog.IsMerchant(id)then return nil end
@@ -347,11 +387,13 @@ local function guideStation(kind,id)
 end
 local function guideSite(id)
 	local research=ui and ui.Model.Research
-	if not research then return false end
-	for _,site in ipairs(research.Sites or {})do
-		if site.Id==id and typeof(site.Position)=="Vector3"then return setWaypoint(site.Position,site.Name or id)end
+	local page=ui and JournalRules.surveys(ui.Model,research,Workspace:GetServerTimeNow())
+	if not research or not page or page.Live~=true then return false,"SurveyUnavailable"end
+	for _,view in ipairs(page.Rows)do
+		local site=research.SitesById[view.Id]
+		if view.Id==id and view.CanGuide==true and site then return setWaypoint(site.Position,site.Name)end
 	end
-	return false
+	return false,"SurveyUnavailable"
 end
 -- Tutorial may direct only actual admitted owner/world targets, never
 -- caller-supplied position or auto-board/select/catch. Manual route is
@@ -788,8 +830,7 @@ connect(Run.Heartbeat,function(dt)
 	if s and s.Phase=="Docked"and root and profile then
 		local world=Workspace:FindFirstChild(WorldConfig.WorldModelName)
 		ctx=Context.Resolve(world,WorldConfig,root.Position,player:GetAttribute("TT_V12OwnerKey"),profile.PlotId,profile.Generation,not qa)
-		local nearest=nil
-		for _,dto in ipairs(plots)do if dto.PlotId==ctx.ViewedPlotId then nearest=dto;break end end
+		local _,nearest=publicVisitPlot(ctx.ViewedPlotId)
 		local key=nearest and nearest.PlotId..":"..tostring(nearest.Generation)..":"..tostring(nearest.Revision)..":"..tostring(nearest.Occupied)..":"..tostring(nearest.OwnerUserId)..":"..tostring(nearest.Loading)
 		if key~=viewed then viewed=key;ui:setViewedPlot(nearest)end
 	elseif viewed~=nil then viewed=nil;ui:setViewedPlot(nil)end
@@ -800,6 +841,12 @@ connect(Run.Heartbeat,function(dt)
 	-- A chart/modal owns the screen until closed, with no duplicate marker
 	-- over a purchase, map, or tutorial control panel.
 	local mapView=resolveWaypoint(navigationState())
+	if manualRoute and manualRoute.Visit then
+		local visitScope=manualRoute.Visit
+		local entrance=visitEntrance(visitScope.PlotId,visitScope)
+		if not entrance or not s or s.Phase~="Docked"or s.DockBusy or s.CrashRecoveryPending==true then manualRoute=nil
+		else manualRoute.Position=entrance.Position end
+	end
 	local route=if tutorialActive then tutorialRoute else manualRoute
 	local routeView=if tutorialActive and route and route.Navigation then Navigation.Resolve(route.Navigation,s)elseif not tutorialActive then mapView else nil
 	if route and route.Navigation and (not routeView or routeView.Pending)then route=nil end

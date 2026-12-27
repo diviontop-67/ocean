@@ -38,10 +38,14 @@ function R:_owner(uid,s,a)
  return row,st
 end
 function R:_siteAllowed(site,s,p)
- if p.Tier<site.Tier or (p.Surveys and p.Surveys[site.Id]) then return false end
- if site.Id=='SaltwaterSurvey' and s.FrameId~='MANTA-02' and s.FrameId~='KRAKEN-04' then return false end
- if site.Id=='DeepGrottoSurvey' and s.FrameId=='MANTA-02' then return false end
- return self.O.World.CanOccupy(s.FrameId,site.Position)==true
+ -- Identical previous Boolean gate, with an additive truthful presentation
+ -- reason. Completed surveys cannot silently become purchasable/available.
+ if p.Surveys and p.Surveys[site.Id] then return false end
+ if p.Tier<site.Tier then return false,'TierRequired' end
+ if site.Id=='SaltwaterSurvey' and s.FrameId~='MANTA-02' and s.FrameId~='KRAKEN-04' then return false,'SaltwaterFrameRequired' end
+ if site.Id=='DeepGrottoSurvey' and s.FrameId=='MANTA-02' then return false,'FreshwaterFrameRequired' end
+ if self.O.World.CanOccupy(s.FrameId,site.Position)==true then return true end
+ return false,'SiteUnreachable'
 end
 function R:_near(uid,s,p)
  if not active(s) or not self.O.Vehicle:IsActive(uid,s.Generation) or not vec(s.Position) then return nil end
@@ -250,13 +254,24 @@ function R:_update(uid)
    if progress>=dwell then local key='research/survey/'..self.O.WorldId..'/'..site.Id; self:_queue(uid,key,'Survey',site.Id) end
   else row.StartedAt=nil;row.LastAt=nil end
  end
- local sites={};for _,definition in ipairs(self.Sites)do table.insert(sites,{Id=definition.Id,Name=definition.Name,Position=definition.Position,WaterType=definition.WaterType,Radius=radius,Completed=p.Surveys and p.Surveys[definition.Id]==true,Available=self:_siteAllowed(definition,s,p),Hint=definition.Hint,Near=nearId==definition.Id}) end
+ local sites={};for _,definition in ipairs(self.Sites)do
+  local allowed,why=self:_siteAllowed(definition,s,p)
+  table.insert(sites,{Id=definition.Id,Name=definition.Name,Position=definition.Position,WaterType=definition.WaterType,Radius=radius,
+   Completed=p.Surveys~=nil and p.Surveys[definition.Id]==true,Available=allowed,Hint=definition.Hint,Near=nearId==definition.Id,RequiredTier=definition.Tier,UnavailableReason=why})
+ end
  local pending=self:HasPending(uid)
+ -- Generic SavePending remains the exact existing departure barrier.
+ -- A retained Boarded/FirstContact/FieldJournal/event proof is NOT a
+ -- pending survey, so the UI receives only the exact active survey keys.
+ local pendingSurveys={}
+ eachItem(self.Queues[uid],function(item)if item.Kind=='Survey'and (item.Value=='SaltwaterSurvey'or item.Value=='DeepGrottoSurvey')then pendingSurveys[item.Value]=true end end)
+ local mode=if active(s)and self.O.Vehicle:IsActive(uid,s.Generation)then 'Active'elseif s.Phase=='Docked'then 'Docked'else 'Unavailable'
  local rounded=math.floor(progress*4)/4
- local flags='';for _,v in ipairs(sites)do flags..=tostring(v.Completed)..tostring(v.Available) end
- local signature=tostring(nearId)..':'..rounded..':'..tostring(needs)..':'..tostring(pending)..':'..flags
+ local flags='';for _,v in ipairs(sites)do flags..=':'..v.Id..':'..tostring(v.Completed)..':'..tostring(v.Available)..':'..tostring(v.RequiredTier)..':'..tostring(v.UnavailableReason)..':'..tostring(pendingSurveys[v.Id]==true) end
+ local signature=mode..':'..tostring(s.VehicleId)..':'..tostring(a.PlotId)..':'..tostring(s.ExpeditionId)..':'..tostring(nearId)..':'..rounded..':'..tostring(needs)..':'..tostring(pending)..':'..flags
  if row.Signature~=signature then row.Signature=signature;row.Revision+=1 end
- row.Snapshot={WorldSessionId=self.O.WorldId,OwnerUserId=uid,PlotGeneration=a.Generation,VehicleGeneration=s.Generation,Revision=row.Revision,Sites=sites,NearSiteId=nearId,ProgressSeconds=rounded,RequiredSeconds=dwell,NeedsSonar=nearId~=nil and needs,SavePending=pending}
+ row.Snapshot={WorldSessionId=self.O.WorldId,OwnerUserId=uid,PlotId=a.PlotId,PlotGeneration=a.Generation,VehicleId=s.VehicleId,VehicleGeneration=s.Generation,ExpeditionId=s.ExpeditionId,Mode=mode,ServerTime=now,
+  Revision=row.Revision,Sites=sites,NearSiteId=nearId,ProgressSeconds=rounded,RequiredSeconds=dwell,NeedsSonar=nearId~=nil and needs,SavePending=pending,PendingSurveys=pendingSurveys}
 end
 function R:Step(ids)
  if not self.Live then return end
