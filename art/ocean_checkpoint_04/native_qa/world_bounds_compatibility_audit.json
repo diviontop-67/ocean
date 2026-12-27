@@ -1,0 +1,1745 @@
+{
+  "Status": "Source-only compatibility comparison from ideal correctly normalized imported extents; not native import, not approval. Shop architecture currently subject to latest separate refinement.",
+  "WorldArtBoundsSHA256": "8486d5baacb5ff583c8c67ba8ffe4d35d60deca03115ac0c29570b3c64cecb30",
+  "WorldBuilderSHA256": "e7cd5d064e736a83607f1e25feb20a88e380df941df847cf62aab7be20329a8b",
+  "RequiredKeys": [
+    "AquaForgeHangar",
+    "AquariumLocked_ApexHall",
+    "AquariumLocked_BrineGallery",
+    "AquariumLocked_DeepDome",
+    "AquariumLocked_ReefWing",
+    "AquariumLocked_RiverGallery",
+    "AquariumPlotPad",
+    "AquariumRoom_ApexHall",
+    "AquariumRoom_BrineGallery",
+    "AquariumRoom_DeepDome",
+    "AquariumRoom_ReefWing",
+    "AquariumRoom_RiverGallery",
+    "AquariumRoom_StarterHall",
+    "AquariumTank_Apex",
+    "AquariumTank_DeepDome",
+    "AquariumTank_MediumFresh",
+    "AquariumTank_RiverLong",
+    "AquariumTank_SaltReef",
+    "AquariumTank_SmallFresh",
+    "Decor_GlowLamp",
+    "Decor_ReefCoral",
+    "Decor_RiverPlant",
+    "Decor_ViewingBench",
+    "HabitatFloor_DeepGrotto",
+    "HabitatFloor_Rootmaze",
+    "HabitatFloor_SaltglassReach",
+    "HabitatFloor_SunlitShelf",
+    "Habitat_FreshBoulder_A",
+    "Habitat_FreshLog_A",
+    "Habitat_FreshReeds_A",
+    "Habitat_FreshRootArch_A",
+    "Habitat_GrottoArch_A",
+    "Habitat_GrottoGarden_A",
+    "Habitat_GrottoGlow_A",
+    "Habitat_ReefGarden_A",
+    "Habitat_ReefGarden_B",
+    "Habitat_ReefHead_A",
+    "Habitat_ResearchMarker_A",
+    "Habitat_RootBed_A",
+    "Habitat_RootOverhang_A",
+    "Habitat_SeaArch_A",
+    "Habitat_SeaKelp_A",
+    "Habitat_ShelfGarden_A",
+    "Habitat_ShelfGarden_B",
+    "HarborBuoy_A",
+    "IslandBench_A",
+    "IslandLamp_A",
+    "IslandPalm_A",
+    "IslandResearchKiosk",
+    "IslandServiceKiosk",
+    "IslandShrub_A",
+    "LaunchDockSegment",
+    "SaltglassGateArch",
+    "StormglassIslandBase"
+  ],
+  "StrictNonObsoleteFloorRequiredCount": 50,
+  "DeferredAquariumAndDecorKeys": [
+    "AquariumLocked_ApexHall",
+    "AquariumLocked_BrineGallery",
+    "AquariumLocked_DeepDome",
+    "AquariumLocked_ReefWing",
+    "AquariumLocked_RiverGallery",
+    "AquariumPlotPad",
+    "AquariumRoom_ApexHall",
+    "AquariumRoom_BrineGallery",
+    "AquariumRoom_DeepDome",
+    "AquariumRoom_ReefWing",
+    "AquariumRoom_RiverGallery",
+    "AquariumRoom_StarterHall",
+    "AquariumTank_Apex",
+    "AquariumTank_DeepDome",
+    "AquariumTank_MediumFresh",
+    "AquariumTank_RiverLong",
+    "AquariumTank_SaltReef",
+    "AquariumTank_SmallFresh",
+    "Decor_GlowLamp",
+    "Decor_ReefCoral",
+    "Decor_RiverPlant",
+    "Decor_ViewingBench"
+  ],
+  "Rows": [
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "AquaForgeHangar",
+      "SourceBoundsRoblox": [
+        [
+          -14.274999618530273,
+          -0.5600000023841858,
+          -12.5
+        ],
+        [
+          14.274999618530273,
+          11.545000076293945,
+          12.5
+        ]
+      ],
+      "AssetSHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "OldBounds": [
+        [
+          -14.0,
+          -0.56,
+          -12.5
+        ],
+        [
+          14.0,
+          9.455,
+          12.5
+        ]
+      ],
+      "OldUniformNormalizationRatio": 0.9360265483972213,
+      "MaxAxisRelativeDeviation": 0.1161104685155843,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "AquaForgeHangar_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -14.274999618530273,
+          -0.5600000023841858,
+          -12.5
+        ],
+        [
+          14.274999618530273,
+          11.545000076293945,
+          12.5
+        ]
+      ],
+      "AssetSHA256": "62cafa3216cc3764a2f9a83a6e6114251325c1d9ad0ae33815d61448bf08e3e3",
+      "OldBounds": [
+        [
+          -14.0,
+          -0.56,
+          -12.5
+        ],
+        [
+          14.0,
+          9.455,
+          12.5
+        ]
+      ],
+      "OldUniformNormalizationRatio": 0.9360265483972213,
+      "MaxAxisRelativeDeviation": 0.1161104685155843,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Distant_Leviathan_Fossil_A",
+      "SourceBoundsRoblox": [
+        [
+          -29.44175148010254,
+          -0.17077022790908813,
+          -9.955918312072754
+        ],
+        [
+          29.612110137939453,
+          12.653714179992676,
+          9.974007606506348
+        ]
+      ],
+      "AssetSHA256": "4f2c78938a8840abf8a4643901cfc6cb70bdce6cccd91b98b6ce9e229c0d26fc",
+      "OldBounds": null,
+      "Status": "NoCanonicalRuntimeMetadata"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Distant_Leviathan_Fossil_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -29.44175148010254,
+          -0.09602463245391846,
+          -10.23044490814209
+        ],
+        [
+          29.612110137939453,
+          13.126346588134766,
+          10.231982231140137
+        ]
+      ],
+      "AssetSHA256": "b43128cb7e8bce75bbdcc3c14ea4254f40963224fb123d6a703a0dd39196f59d",
+      "OldBounds": null,
+      "Status": "NoCanonicalRuntimeMetadata"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Habitat_FreshLog_A",
+      "SourceBoundsRoblox": [
+        [
+          -5.817999839782715,
+          0.09009367227554321,
+          -1.108394980430603
+        ],
+        [
+          5.817999839782715,
+          2.1620330810546875,
+          0.9422295689582825
+        ]
+      ],
+      "AssetSHA256": "39f6e0cc73e9ea9f80082eac080d6e1a980584fa4e3c1dad7ae9a7a11a9f4693",
+      "OldBounds": [
+        [
+          -6.39,
+          -0.224,
+          -2.9812
+        ],
+        [
+          6.18,
+          3.0104,
+          2.5942
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.7867322206284022,
+      "MaxAxisRelativeDeviation": 0.5217047953798828,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Habitat_FreshLog_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -5.817999839782715,
+          0.12867671251296997,
+          -1.0686304569244385
+        ],
+        [
+          5.817999839782715,
+          2.1096949577331543,
+          0.9422295689582825
+        ]
+      ],
+      "AssetSHA256": "c7c15f66f568956caf3a3d1fcb1c0bc60f8b7896c43222e13357f4183b8179ad",
+      "OldBounds": [
+        [
+          -6.39,
+          -0.205,
+          -2.9824
+        ],
+        [
+          6.18,
+          3.0104,
+          2.5842
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.8238803727303479,
+      "MaxAxisRelativeDeviation": 0.5177904805995127,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Habitat_FreshRootArch_A",
+      "SourceBoundsRoblox": [
+        [
+          -7.521798133850098,
+          0.024372166022658348,
+          -1.767835259437561
+        ],
+        [
+          7.549365520477295,
+          10.072209358215332,
+          1.7708323001861572
+        ]
+      ],
+      "AssetSHA256": "e8cc2b241c459d11fdb8862f7c71382c306aa26a6db7aaf6a302503abc7066da",
+      "OldBounds": [
+        [
+          -7.9796,
+          -0.3998,
+          -3.0267
+        ],
+        [
+          7.9796,
+          10.2337,
+          2.9909
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.2725791350253857,
+      "MaxAxisRelativeDeviation": 0.3362839525906272,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Habitat_FreshRootArch_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -7.490973472595215,
+          0.024778228253126144,
+          -1.7661067247390747
+        ],
+        [
+          7.506289005279541,
+          10.064681053161621,
+          1.767877221107483
+        ]
+      ],
+      "AssetSHA256": "436abf6f9d6b39fffd95744e59a584a89616985ce900e65faa7c4e8a334db213",
+      "OldBounds": [
+        [
+          -7.9644,
+          -0.3883,
+          -3.0105
+        ],
+        [
+          7.9644,
+          10.2101,
+          2.9769
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.270658928397758,
+      "MaxAxisRelativeDeviation": 0.33335166731462756,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Habitat_GrottoArch_A",
+      "SourceBoundsRoblox": [
+        [
+          -9.512758255004883,
+          0.024179261177778244,
+          -1.769262671470642
+        ],
+        [
+          9.545077323913574,
+          13.07233715057373,
+          1.7719049453735352
+        ]
+      ],
+      "AssetSHA256": "f3086cc9b72dc43b711d22efd6bd24312b2cfcbe0c1b414e0c8ce04b1f9eb194",
+      "OldBounds": [
+        [
+          -11.2336,
+          -1.3,
+          -3.9
+        ],
+        [
+          11.2336,
+          14.35,
+          3.7
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.5081611559461168,
+      "MaxAxisRelativeDeviation": 0.42304737095254585,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Habitat_GrottoArch_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -9.474848747253418,
+          0.023722002282738686,
+          -1.7610911130905151
+        ],
+        [
+          9.465295791625977,
+          13.068865776062012,
+          1.7655802965164185
+        ]
+      ],
+      "AssetSHA256": "7cb43653ba0fbcce682846a9f22cac0b3b2f43ccab08bc2f5781e4bfda765b3c",
+      "OldBounds": [
+        [
+          -11.041,
+          -1.3,
+          -3.3324
+        ],
+        [
+          11.041,
+          14.35,
+          3.1324
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.399560056136303,
+      "MaxAxisRelativeDeviation": 0.30978061232182347,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Habitat_ResearchMarker_A",
+      "SourceBoundsRoblox": [
+        [
+          -1.8250000476837158,
+          0.0,
+          -1.8250000476837158
+        ],
+        [
+          1.8250000476837158,
+          4.660000324249268,
+          1.8250000476837158
+        ]
+      ],
+      "AssetSHA256": "1caa1f9f54cafe675dedab0112a909a8edde33c921c85487bae7faf9151d13f5",
+      "OldBounds": [
+        [
+          -1.85,
+          0.0,
+          -1.85
+        ],
+        [
+          1.85,
+          4.66,
+          1.85
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.009132379240209,
+      "MaxAxisRelativeDeviation": 0.009049802592270282,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Habitat_ResearchMarker_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -1.8250000476837158,
+          0.0,
+          -1.8250000476837158
+        ],
+        [
+          1.8250000476837158,
+          4.660000324249268,
+          1.8250000476837158
+        ]
+      ],
+      "AssetSHA256": "a36189f4d3593d7653f86d49f976ac1c16c618d0ac65aef99ad801d3e3e7e78d",
+      "OldBounds": [
+        [
+          -1.85,
+          0.0,
+          -1.85
+        ],
+        [
+          1.85,
+          4.66,
+          1.85
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.009132379240209,
+      "MaxAxisRelativeDeviation": 0.009049802592270282,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Habitat_RootOverhang_A",
+      "SourceBoundsRoblox": [
+        [
+          -7.523001194000244,
+          0.02436273731291294,
+          -1.7687028646469116
+        ],
+        [
+          7.548101902008057,
+          8.497713088989258,
+          1.770653486251831
+        ]
+      ],
+      "AssetSHA256": "eb0726962a48f3a7afd3e78a189da91420cfe8a88f6ec2722c0d5ebc2d78bd26",
+      "OldBounds": [
+        [
+          -7.3119,
+          -0.35,
+          -3.3
+        ],
+        [
+          7.3119,
+          8.6017,
+          2.8829
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.2578911503019763,
+      "MaxAxisRelativeDeviation": 0.38875255213411625,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Habitat_RootOverhang_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -7.490973472595215,
+          0.023893196135759354,
+          -1.7744226455688477
+        ],
+        [
+          7.506289005279541,
+          8.482695579528809,
+          1.7682240009307861
+        ]
+      ],
+      "AssetSHA256": "21d9fe88ef4d2a0269d6545d2dc243fdcda49bc783c46fec636bdf730a44908d",
+      "OldBounds": [
+        [
+          -7.2107,
+          -0.35,
+          -3.0461
+        ],
+        [
+          7.2107,
+          8.5875,
+          2.8656
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.2289726534712389,
+      "MaxAxisRelativeDeviation": 0.3578204049979998,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Habitat_SeaArch_A",
+      "SourceBoundsRoblox": [
+        [
+          -7.02340841293335,
+          0.023055383935570717,
+          -1.7701956033706665
+        ],
+        [
+          7.042356967926025,
+          9.069151878356934,
+          1.7698596715927124
+        ]
+      ],
+      "AssetSHA256": "e30066168ea727c2fa0abfa2fd396e770868ac5152f3f19f60a560bad93e1aef",
+      "OldBounds": [
+        [
+          -8.1154,
+          -1.0,
+          -2.1
+        ],
+        [
+          8.1154,
+          9.85,
+          2.1
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.1799189315409313,
+      "MaxAxisRelativeDeviation": 0.02203257782003529,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "Habitat_SeaArch_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -6.957149028778076,
+          0.02431337535381317,
+          -1.763018250465393
+        ],
+        [
+          6.966307163238525,
+          9.06492805480957,
+          1.7637993097305298
+        ]
+      ],
+      "AssetSHA256": "a53cdacaf3e97aaa3a5827b7e60b56f00e0244efe2b8b26edb9b6aad8893571a",
+      "OldBounds": [
+        [
+          -7.9597,
+          -1.0,
+          -1.7863
+        ],
+        [
+          7.9597,
+          9.85,
+          1.7863
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.1188240142765917,
+      "MaxAxisRelativeDeviation": 0.09460181415717278,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "HarborBuoy_A",
+      "SourceBoundsRoblox": [
+        [
+          -0.8676857948303223,
+          -0.034999996423721313,
+          -0.8899999856948853
+        ],
+        [
+          0.8676857948303223,
+          1.6150000095367432,
+          0.8899999856948853
+        ]
+      ],
+      "AssetSHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "OldBounds": [
+        [
+          -0.8677,
+          -0.06,
+          -0.89
+        ],
+        [
+          0.8677,
+          1.69,
+          0.89
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.0202074813923196,
+      "MaxAxisRelativeDeviation": 0.03959839162056639,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "HarborBuoy_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -0.846440315246582,
+          -0.034999996423721313,
+          -0.8899999856948853
+        ],
+        [
+          0.846440315246582,
+          1.6150000095367432,
+          0.8899999856948853
+        ]
+      ],
+      "AssetSHA256": "91760a1e6db60c40be7f6478532f74ae51a2b229a22bfa3cfd1d95db471ac5ca",
+      "OldBounds": null,
+      "Status": "NoCanonicalRuntimeMetadata"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "IslandResearchKiosk",
+      "SourceBoundsRoblox": [
+        [
+          -8.609999656677246,
+          -0.2800000011920929,
+          -6.22599983215332
+        ],
+        [
+          8.609999656677246,
+          8.90999984741211,
+          6.010000228881836
+        ]
+      ],
+      "AssetSHA256": "439eb5bcba07fcd23465493f6770cbd8807575de102fb8b0e51dab07e0a23459",
+      "OldBounds": [
+        [
+          -8.6,
+          -0.28,
+          -6.05
+        ],
+        [
+          8.6,
+          7.45,
+          6.05
+        ]
+      ],
+      "OldUniformNormalizationRatio": 0.9429518433465712,
+      "MaxAxisRelativeDeviation": 0.10798023817984934,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "IslandResearchKiosk_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -8.609999656677246,
+          -0.2800000011920929,
+          -6.22599983215332
+        ],
+        [
+          8.609999656677246,
+          8.90999984741211,
+          6.010000228881836
+        ]
+      ],
+      "AssetSHA256": "defed648423963270e1b1272feeb8345cf3ac6d6e58efe12dc88f2d211f657be",
+      "OldBounds": [
+        [
+          -8.6,
+          -0.28,
+          -6.05
+        ],
+        [
+          8.6,
+          7.45,
+          6.05
+        ]
+      ],
+      "OldUniformNormalizationRatio": 0.9429518433465712,
+      "MaxAxisRelativeDeviation": 0.10798023817984934,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "IslandServiceKiosk",
+      "SourceBoundsRoblox": [
+        [
+          -8.524999618530273,
+          -0.2800000011920929,
+          -6.480000019073486
+        ],
+        [
+          8.524999618530273,
+          8.014999389648438,
+          6.025000095367432
+        ]
+      ],
+      "AssetSHA256": "2b7496b6e136b90833c40e434ed70ca4827be7c3e7f37234cb58bd5d2f71b62e",
+      "OldBounds": [
+        [
+          -8.6,
+          -0.28,
+          -6.05
+        ],
+        [
+          8.6,
+          7.45,
+          6.05
+        ]
+      ],
+      "OldUniformNormalizationRatio": 0.9694324640732304,
+      "MaxAxisRelativeDeviation": 0.04060647490715191,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "IslandServiceKiosk_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -8.524999618530273,
+          -0.2800000011920929,
+          -6.480000019073486
+        ],
+        [
+          8.524999618530273,
+          8.014999389648438,
+          6.025000095367432
+        ]
+      ],
+      "AssetSHA256": "65d119d5de130e7b0c809b96724336f84c356ecdd6927af9610fb3af28b1a399",
+      "OldBounds": [
+        [
+          -8.6,
+          -0.28,
+          -6.05
+        ],
+        [
+          8.6,
+          7.45,
+          6.05
+        ]
+      ],
+      "OldUniformNormalizationRatio": 0.9694324640732304,
+      "MaxAxisRelativeDeviation": 0.04060647490715191,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "LaunchDockSegment",
+      "SourceBoundsRoblox": [
+        [
+          -6.0,
+          -0.800000011920929,
+          -8.5
+        ],
+        [
+          6.0,
+          0.7850000858306885,
+          8.5
+        ]
+      ],
+      "AssetSHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "OldBounds": [
+        [
+          -6.0,
+          -0.8,
+          -8.5
+        ],
+        [
+          6.0,
+          0.8,
+          8.5
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.0031545533802932,
+      "MaxAxisRelativeDeviation": 0.006289266932325779,
+      "Status": "OldBuilderAcceptsNearOriginalScale"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "LaunchDockSegment_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -6.0,
+          -0.800000011920929,
+          -8.5
+        ],
+        [
+          6.0,
+          0.7850000858306885,
+          8.5
+        ]
+      ],
+      "AssetSHA256": "c190f6806400a39a3cf0c97fff0e4cab08560bf9c74952ae0f23683c51bf8a13",
+      "OldBounds": null,
+      "Status": "NoCanonicalRuntimeMetadata"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "SaltglassGateArch",
+      "SourceBoundsRoblox": [
+        [
+          -16.93000030517578,
+          0.0,
+          -2.7200000286102295
+        ],
+        [
+          16.93000030517578,
+          18.299999237060547,
+          2.7200000286102295
+        ]
+      ],
+      "AssetSHA256": "1a8d57e9d85f0f120229087dff1eed9fc76c0ecca7043228d12b8fcbe753cfb3",
+      "OldBounds": [
+        [
+          -17.6,
+          0.0,
+          -2.994
+        ],
+        [
+          17.6,
+          19.025,
+          2.75
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.0450248574033096,
+      "MaxAxisRelativeDeviation": 0.010389690115680524,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "StructuralSnapshot",
+      "Key": "SaltglassGateArch_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -16.93000030517578,
+          0.0,
+          -2.7200000286102295
+        ],
+        [
+          16.93000030517578,
+          18.299999237060547,
+          2.7200000286102295
+        ]
+      ],
+      "AssetSHA256": "e7a9ca8951c3e04bbad0e1453ba62ff9d0b4a5d7243e1bc214268ef591bc023e",
+      "OldBounds": null,
+      "Status": "NoCanonicalRuntimeMetadata"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_ReefGarden_A",
+      "SourceBoundsRoblox": [
+        [
+          -3.97815,
+          -0.2,
+          -3.12355
+        ],
+        [
+          3.46547,
+          5.12975,
+          3.86121
+        ]
+      ],
+      "AssetSHA256": "dabb066beca8747002c35bd7e44414ded76086220675a963f5d99581ae34e129",
+      "OldBounds": [
+        [
+          -5.637,
+          -0.55,
+          -5.0563
+        ],
+        [
+          4.7843,
+          5.0358,
+          3.3
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.2148115380021947,
+      "MaxAxisRelativeDeviation": 0.1524677893109326,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_ReefGarden_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -3.97815,
+          -0.2,
+          -3.11216
+        ],
+        [
+          3.35354,
+          5.1245,
+          3.86292
+        ]
+      ],
+      "AssetSHA256": "2ab78a9c2cde111c5cf09635ba27eb4bb4a3b3fd304b2969fc0e0345c0020848",
+      "OldBounds": [
+        [
+          -5.6369,
+          -0.55,
+          -5.0563
+        ],
+        [
+          4.7843,
+          5.0358,
+          3.0777
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.2122059259955447,
+      "MaxAxisRelativeDeviation": 0.17256583031662112,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_ReefGarden_B",
+      "SourceBoundsRoblox": [
+        [
+          -3.82263,
+          -0.2,
+          -2.79685
+        ],
+        [
+          3.68326,
+          4.24232,
+          2.91094
+        ]
+      ],
+      "AssetSHA256": "78d72311d1266d88750852b9f8c13fafd97213632130fde1eb9f232f5be320dd",
+      "OldBounds": [
+        [
+          -5.1679,
+          -0.55,
+          -5.0563
+        ],
+        [
+          4.3463,
+          5.0358,
+          3.3
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.3296624334699638,
+      "MaxAxisRelativeDeviation": 0.10104390720208818,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_ReefGarden_B_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -3.82263,
+          -0.2,
+          -2.79685
+        ],
+        [
+          3.65743,
+          4.23912,
+          2.82789
+        ]
+      ],
+      "AssetSHA256": "2571cedab207b0f10746a4f0d3fa884f2970ef33afe73618cda191f9aa208b38",
+      "OldBounds": [
+        [
+          -5.0149,
+          -0.55,
+          -5.0563
+        ],
+        [
+          4.3338,
+          5.0358,
+          3.0777
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.3180799743972924,
+      "MaxAxisRelativeDeviation": 0.09713470731012203,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_ReefHead_A",
+      "SourceBoundsRoblox": [
+        [
+          -3.90005,
+          -0.2,
+          -2.39658
+        ],
+        [
+          3.67366,
+          3.49508,
+          2.27858
+        ]
+      ],
+      "AssetSHA256": "c058a9af2f17a9fb674cffac7e4f02f1a08cf61dee1367ceee94e37a6b342c8d",
+      "OldBounds": [
+        [
+          -5.3094,
+          -0.25,
+          -3.223
+        ],
+        [
+          4.0562,
+          4.0171,
+          2.8155
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.2276709418224383,
+      "MaxAxisRelativeDeviation": 0.059352298241473284,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_ReefHead_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -3.85977,
+          -0.2,
+          -2.32294
+        ],
+        [
+          3.69154,
+          3.46633,
+          2.27231
+        ]
+      ],
+      "AssetSHA256": "5b4d378addfc1abcc50d9d9c22c164449b09ec8966d2854f7d8205d20d1540d0",
+      "OldBounds": [
+        [
+          -4.9871,
+          -0.25,
+          -3.0895
+        ],
+        [
+          4.0562,
+          4.0171,
+          2.6217
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.201430096714451,
+      "MaxAxisRelativeDeviation": 0.034474329430658715,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_SeaKelp_A",
+      "SourceBoundsRoblox": [
+        [
+          -2.96042,
+          -0.15684,
+          -2.65382
+        ],
+        [
+          2.63462,
+          5.19,
+          2.62995
+        ]
+      ],
+      "AssetSHA256": "ba021b085cf0048c152749e4eaaa164dc2c6cdd6c7e12a1d3d76932f2f026f96",
+      "OldBounds": [
+        [
+          -4.3471,
+          -0.2,
+          -4.0991
+        ],
+        [
+          4.8556,
+          5.3892,
+          2.8521
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.3352332077185842,
+      "MaxAxisRelativeDeviation": 0.23184182030045722,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_SeaKelp_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -2.95906,
+          -0.15684,
+          -2.65382
+        ],
+        [
+          2.63462,
+          5.19,
+          2.62468
+        ]
+      ],
+      "AssetSHA256": "7d1c16cadeed9b532c73ba636426f0c2a817c55c0610a9b70759ded1813080ee",
+      "OldBounds": [
+        [
+          -4.3471,
+          -0.2,
+          -4.0991
+        ],
+        [
+          4.8556,
+          5.3892,
+          2.8521
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.3358043274290194,
+      "MaxAxisRelativeDeviation": 0.23161452103434554,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_FreshReeds_A",
+      "SourceBoundsRoblox": [
+        [
+          -2.37083,
+          -0.12,
+          -1.53983
+        ],
+        [
+          2.67649,
+          3.28194,
+          1.96498
+        ]
+      ],
+      "AssetSHA256": "1fb346fe61865f445e772ccac32fb53c51aa01baff12aa896fd07e9046c99a6d",
+      "OldBounds": [
+        [
+          -2.883,
+          -0.1,
+          -2.4311
+        ],
+        [
+          2.9563,
+          3.467,
+          1.887
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.1458266791575002,
+      "MaxAxisRelativeDeviation": 0.08492323201065932,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_FreshReeds_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -2.37901,
+          -0.12,
+          -1.53983
+        ],
+        [
+          2.67649,
+          3.28194,
+          1.96498
+        ]
+      ],
+      "AssetSHA256": "f95aff5d8af53c86f329107aec35123623cc0d1e120b0f14d3d1ea4815d9baae",
+      "OldBounds": [
+        [
+          -2.883,
+          -0.1,
+          -2.4311
+        ],
+        [
+          2.9563,
+          3.467,
+          1.887
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.1452027031621304,
+      "MaxAxisRelativeDeviation": 0.08442464260323877,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_ShelfGarden_A",
+      "SourceBoundsRoblox": [
+        [
+          -3.42982,
+          -0.18,
+          -2.54182
+        ],
+        [
+          3.50412,
+          2.64063,
+          2.55046
+        ]
+      ],
+      "AssetSHA256": "d589f2624058a79de134579c00bc2bcc8ed144869e600c49c02b7a52a111d881",
+      "OldBounds": [
+        [
+          -4.1404,
+          -0.4263,
+          -3.8109
+        ],
+        [
+          4.1076,
+          3.4572,
+          3.4743
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.3323225177247147,
+      "MaxAxisRelativeDeviation": 0.10718967325732451,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_ShelfGarden_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -3.3532,
+          -0.18,
+          -2.38811
+        ],
+        [
+          3.41897,
+          2.61174,
+          2.55046
+        ]
+      ],
+      "AssetSHA256": "e9250f9f935125e585dbdfebd2ab3ca14f82dafb7b84b8e662cdeed5fffaf64a",
+      "OldBounds": [
+        [
+          -4.1404,
+          -0.4263,
+          -3.715
+        ],
+        [
+          4.1076,
+          3.4572,
+          3.4743
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.354912979763099,
+      "MaxAxisRelativeDeviation": 0.10110410427588278,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_ShelfGarden_B",
+      "SourceBoundsRoblox": [
+        [
+          -3.96986,
+          -0.18,
+          -2.41271
+        ],
+        [
+          3.94859,
+          1.99577,
+          1.88097
+        ]
+      ],
+      "AssetSHA256": "e1b61bf96078b62930b3cc06e3dcf5112a904ba1f13d211b7d941172f1805702",
+      "OldBounds": [
+        [
+          -4.1404,
+          -0.4379,
+          -4.0874
+        ],
+        [
+          4.1076,
+          3.4572,
+          3.4743
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.5309860385594547,
+      "MaxAxisRelativeDeviation": 0.3196423956938788,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_ShelfGarden_B_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -3.90308,
+          -0.18,
+          -2.40842
+        ],
+        [
+          3.94857,
+          1.94595,
+          1.86059
+        ]
+      ],
+      "AssetSHA256": "7a0cd406b7a77bfa0e925b8c2d7d82e9268a0f1cd650fbb4a5afd279182870be",
+      "OldBounds": [
+        [
+          -4.1404,
+          -0.4379,
+          -3.9173
+        ],
+        [
+          4.1076,
+          3.4572,
+          3.4743
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.5380347618807149,
+      "MaxAxisRelativeDeviation": 0.31699863911783827,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_RootBed_A",
+      "SourceBoundsRoblox": [
+        [
+          -3.45516,
+          -0.16,
+          -3.08535
+        ],
+        [
+          3.62488,
+          2.69607,
+          2.75758
+        ]
+      ],
+      "AssetSHA256": "4bfee5100bd5ec972286fcffca6879226b9c14d3596796a2e54fa128757644f5",
+      "OldBounds": [
+        [
+          -4.8808,
+          -0.35,
+          -4.8808
+        ],
+        [
+          4.8808,
+          2.75,
+          4.8808
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.3782751657998873,
+      "MaxAxisRelativeDeviation": 0.21248848018471103,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_RootBed_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -3.54372,
+          -0.16,
+          -3.07989
+        ],
+        [
+          3.62427,
+          2.70604,
+          2.7243
+        ]
+      ],
+      "AssetSHA256": "23eca14486f29fb441ef7dba35a75f1f9cc002e6a716e0177f019e40ddd6262d",
+      "OldBounds": [
+        [
+          -4.88,
+          -0.35,
+          -4.88
+        ],
+        [
+          4.88,
+          2.75,
+          4.88
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.3749282304070343,
+      "MaxAxisRelativeDeviation": 0.22300481801929692,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_GrottoGarden_A",
+      "SourceBoundsRoblox": [
+        [
+          -2.93486,
+          -0.15376,
+          -2.15701
+        ],
+        [
+          3.01333,
+          3.82,
+          1.96727
+        ]
+      ],
+      "AssetSHA256": "18a8036818eefaba2382de9536fd573bef443a0a8876f9a1bb3a98407437b352",
+      "OldBounds": [
+        [
+          -4.7972,
+          -0.6,
+          -2.9
+        ],
+        [
+          4.1217,
+          3.8,
+          2.5308
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.3078273279593777,
+      "MaxAxisRelativeDeviation": 0.1533563905040366,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_GrottoGarden_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -2.85608,
+          -0.15381,
+          -2.15691
+        ],
+        [
+          3.065,
+          3.82,
+          1.91768
+        ]
+      ],
+      "AssetSHA256": "38e63fcda0f1bd5066603d9736a56cd6e116727118dd4131d78958ad3b32380a",
+      "OldBounds": [
+        [
+          -4.6783,
+          -0.6,
+          -2.6461
+        ],
+        [
+          4.0311,
+          3.8,
+          2.5308
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.2828988494133549,
+      "MaxAxisRelativeDeviation": 0.14655499977236403,
+      "Status": "OldBuilderRejects"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_GrottoGlow_A",
+      "SourceBoundsRoblox": [
+        [
+          -2.68666,
+          -0.17973,
+          -1.90296
+        ],
+        [
+          2.73613,
+          3.78,
+          1.81271
+        ]
+      ],
+      "AssetSHA256": "ebbb0f96d62f2598ed3c262dde6a53e60a20d8bf07798daffe9879ad1321479a",
+      "OldBounds": [
+        [
+          -2.3769,
+          -0.0129,
+          -2.18
+        ],
+        [
+          2.4111,
+          3.84,
+          1.08
+        ]
+      ],
+      "OldUniformNormalizationRatio": 0.9111088465423883,
+      "MaxAxisRelativeDeviation": 0.0679524092871762,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "Reef",
+      "Key": "Habitat_GrottoGlow_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -2.493,
+          -0.17974,
+          -1.85693
+        ],
+        [
+          2.69422,
+          3.78,
+          1.77116
+        ]
+      ],
+      "AssetSHA256": "52aedd62d05bbeddeb9deb1b74faa92cedd7b4299788bd2befe62156d94b4e08",
+      "OldBounds": [
+        [
+          -2.3769,
+          -0.0129,
+          -2.0934
+        ],
+        [
+          2.3777,
+          3.84,
+          0.9934
+        ]
+      ],
+      "OldUniformNormalizationRatio": 0.9134743660776087,
+      "MaxAxisRelativeDeviation": 0.06860462922414665,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "SharedIsland",
+      "Key": "IslandBench_A",
+      "SourceBoundsRoblox": [
+        [
+          -2.549999952316284,
+          0.0,
+          -0.7450000047683716
+        ],
+        [
+          2.549999952316284,
+          2.130000114440918,
+          0.8100000619888306
+        ]
+      ],
+      "AssetSHA256": "0273bbe32825458100433eb5f32520b5b67ff96bb3fc63fd4b450e29c2d2e027",
+      "OldBounds": [
+        [
+          -2.55,
+          0.02,
+          -0.8
+        ],
+        [
+          2.55,
+          2.12,
+          0.835
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.0124541196280479,
+      "MaxAxisRelativeDeviation": 0.03851313339963588,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "SharedIsland",
+      "Key": "IslandBench_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -2.549999952316284,
+          0.0,
+          -0.7450000047683716
+        ],
+        [
+          2.549999952316284,
+          2.130000114440918,
+          0.8100000619888306
+        ]
+      ],
+      "AssetSHA256": "e648a8efc4e95f2ba88d5dae8dcf2dcd344d9d636007c965d406741c7052f39f",
+      "OldBounds": null,
+      "Status": "NoCanonicalRuntimeMetadata"
+    },
+    {
+      "Family": "SharedIsland",
+      "Key": "IslandLamp_A",
+      "SourceBoundsRoblox": [
+        [
+          -0.5699999928474426,
+          0.0,
+          -1.559999942779541
+        ],
+        [
+          0.5699999928474426,
+          5.210000038146973,
+          0.5350000262260437
+        ]
+      ],
+      "AssetSHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "OldBounds": [
+        [
+          -0.57,
+          0.0,
+          -1.35
+        ],
+        [
+          0.57,
+          5.5,
+          0.54
+        ]
+      ],
+      "OldUniformNormalizationRatio": 0.9859367258753036,
+      "MaxAxisRelativeDeviation": 0.08498389295087204,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "SharedIsland",
+      "Key": "IslandLamp_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -0.5699999928474426,
+          0.0,
+          -1.559999942779541
+        ],
+        [
+          0.5699999928474426,
+          5.210000038146973,
+          0.5350000262260437
+        ]
+      ],
+      "AssetSHA256": "30f19656b5b62969f82d44472fe720dfede09395e41ae399ea86a5b8f326dfee",
+      "OldBounds": null,
+      "Status": "NoCanonicalRuntimeMetadata"
+    },
+    {
+      "Family": "SharedIsland",
+      "Key": "IslandPalm_A",
+      "SourceBoundsRoblox": [
+        [
+          -3.2404026985168457,
+          0.0,
+          -4.894876480102539
+        ],
+        [
+          5.393482685089111,
+          9.444457054138184,
+          4.146380424499512
+        ]
+      ],
+      "AssetSHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "OldBounds": [
+        [
+          -3.4162,
+          -0.0261,
+          -4.7662
+        ],
+        [
+          5.8162,
+          9.54,
+          4.4662
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.0344475390191867,
+      "MaxAxisRelativeDeviation": 0.03371272520417096,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "SharedIsland",
+      "Key": "IslandPalm_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -3.2404026985168457,
+          0.0,
+          -4.894876480102539
+        ],
+        [
+          5.393482685089111,
+          9.453554153442383,
+          4.146380424499512
+        ]
+      ],
+      "AssetSHA256": "be54202810f6f62a515438e3ab4d7cc5c08fc50a5f33db2f6be1610c074e8452",
+      "OldBounds": [
+        [
+          -3.4162,
+          -0.0271,
+          -4.7662
+        ],
+        [
+          5.8162,
+          9.54,
+          4.4662
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.0341579030364298,
+      "MaxAxisRelativeDeviation": 0.03400223650623975,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "SharedIsland",
+      "Key": "IslandShrub_A",
+      "SourceBoundsRoblox": [
+        [
+          -1.5163904428482056,
+          -0.029868483543395996,
+          -1.6287108659744263
+        ],
+        [
+          1.6149520874023438,
+          1.9200000762939453,
+          1.4568127393722534
+        ]
+      ],
+      "AssetSHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "OldBounds": [
+        [
+          -1.5882,
+          0.0724,
+          -1.6109
+        ],
+        [
+          1.6635,
+          1.99,
+          1.6109
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.0220178867434349,
+      "MaxAxisRelativeDeviation": 0.03773611219793182,
+      "Status": "OldBuilderAcceptsButRescales"
+    },
+    {
+      "Family": "SharedIsland",
+      "Key": "IslandShrub_A_LOD1",
+      "SourceBoundsRoblox": [
+        [
+          -1.5163904428482056,
+          -0.029868483543395996,
+          -1.6287108659744263
+        ],
+        [
+          1.6149520874023438,
+          1.9200000762939453,
+          1.4568127393722534
+        ]
+      ],
+      "AssetSHA256": "3853d6f787a7247bff8e552c9a76cc2c034a5ef0875ec57c296a57a060c06245",
+      "OldBounds": null,
+      "Status": "NoCanonicalRuntimeMetadata"
+    },
+    {
+      "Family": "SharedIsland",
+      "Key": "StormglassIslandBase",
+      "SourceBoundsRoblox": [
+        [
+          -130.83042907714844,
+          -4.199999809265137,
+          -104.67242431640625
+        ],
+        [
+          131.1433563232422,
+          1.4200000762939453,
+          106.70439910888672
+        ]
+      ],
+      "AssetSHA256": "0e6c4230fce8335e08e883f723e3844876e9191cab68ef1da7d510604e7140f4",
+      "OldBounds": [
+        [
+          -136.924,
+          -4.53,
+          -110.1978
+        ],
+        [
+          137.2299,
+          2.5085,
+          111.5377
+        ]
+      ],
+      "OldUniformNormalizationRatio": 1.1159671782064586,
+      "MaxAxisRelativeDeviation": 0.12225716418200397,
+      "Status": "OldBuilderRejects"
+    }
+  ],
+  "Rejected": 19
+}

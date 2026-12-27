@@ -1,0 +1,272 @@
+{
+  "Triangles": 10182,
+  "MeshCount": 214,
+  "BoundsMin": [
+    -8.609999656677246,
+    -6.010000228881836,
+    -0.2800000011920929
+  ],
+  "BoundsMax": [
+    8.609999656677246,
+    6.22599983215332,
+    8.90999984741211
+  ],
+  "NonRoofOriginalObjectsByteEquivalent": 130,
+  "RemovedRoofObjects": [
+    "ResearchExposedRafter",
+    "ResearchExposedRafter.001",
+    "ResearchExposedRafter.002",
+    "ResearchExposedRafter.003",
+    "ResearchExposedRafter.004",
+    "ResearchExposedRafter.005",
+    "Research_GabledBlueRoof",
+    "Research_GabledBlueRoof.001",
+    "ResearchWarmRidge",
+    "ResearchEaveBoard",
+    "ResearchEaveBoard.001",
+    "ResearchCottageGableEnd",
+    "ResearchGableTrim",
+    "ResearchGableTrim.001",
+    "GableRoundWindow",
+    "ResearchCottageGableEnd.001",
+    "ResearchGableTrim.002",
+    "ResearchGableTrim.003",
+    "GableRoundWindow.001",
+    "RoofTileSeam",
+    "RoofTileSeam.001",
+    "RoofTileSeam.002",
+    "RoofTileSeam.003",
+    "RoofTileSeam.004",
+    "RoofTileSeam.005",
+    "RoofTileSeam.006",
+    "RoofTileSeam.007",
+    "RoofTileSeam.008",
+    "RoofTileSeam.009"
+  ],
+  "RoofTopOnlyModified": [],
+  "OriginalNonRoofFingerprints": {
+    "KioskPaleBase": "b19cef526b4980ea7320b317468c6007ea588f149b9c837d43caf262d001910c",
+    "ClapboardRearWall": "47138b912c8c45346aa0fa12223c5ead2614e0eea4bdebbc20ccdc8f79ef9a6d",
+    "ShopTimberPost": "7794c69eabe589c319a28cdc1eb1accae433480426ce0c3cd159639b010e5542",
+    "ShopTimberPost.001": "6009ab5454a96550d8fccd3bba21af713bff5b0f4329ed7f3e50da4476152777",
+    "OpenSideKneeWall": "845467a86da6bf09f1088c0a5963f44c7fb2657f5b5616ee14b3c288c4b28999",
+    "CornerBrace": "c2d46513eedb6e2940e10d54df8b7d7cb83edb9c8c6b11e707758c062affb3e0",
+    "ShopTimberPost.002": "1e76f288cb987c8c85e8768fcb96465fa7832aabcb7639b9093dc85a6e56b4be",
+    "ShopTimberPost.003": "e9784bc25ac58363fa37071ef2fd0489ec96c93cbf1cdacf5de3db004a0b29f5",
+    "OpenSideKneeWall.001": "96a99db7bfb571fc361e5689cfafbaf2eed7bbde87b90a014ed4b0c1ecc77af2",
+    "CornerBrace.001": "0334601888ad2b868a2e43eb3345f57a30f12bf71f4dbb75a2977617498557c4",
+    "ShopCounterCore": "cfeaabe0c998b41ec1353556915985b7bb8b77bbe71f5d5ca16968e822be98eb",
+    "WarmCountertop": "c4e4f0f7fb10220040d88678b337fc1bb8b167aaa8f757042742eb0b8459dfed",
+    "CounterPaintInlay": "3c6b15ca68e0d1ae889f7a4555ec102895c135fc83661108a7abcb7fab179590",
+    "CounterTimberTrim": "7cb837d5fead76cc50875c12f32d6cc3f0553b3e664165dbaaaea123243311a2",
+    "CounterPaintInlay.001": "43f4053c6bcecfcca9e301db41c7de783e18e1caf88d71f7517c6060b5244c35",
+    "CounterTimberTrim.001": "78133bfdb6b1382d013cf68dad0e8889cfbae9d3a542481c4773b7d063b6e561",
+    "CounterPaintInlay.002": "c16fcbce5f940918e0f40d51f16541afde2d9eb476347b134f550fcedd736135",
+    "CounterTimberTrim.002": "e92b7466fe105077fff189ba3345747e5dc3f3edfa85b61d824f8a725f10e359",
+    "ExteriorUpperWall": "5e8f225a58274820799ce81490baa71c93e816f6d1e30b8c49930d8020a5978d",
+    "ExteriorUpperWall.001": "76564961c0c237429c7c23f0e683d1b38e56c8a6115959b3721ea2dd31caeb67",
+    "ExteriorUpperWall.002": "b92f4c9c2958de8a9fbb9b50019c0631f561c56b1598386d234bba381eba2d7a",
+    "ExteriorUpperWall.003": "3993af800dfb32d8fbfb7981b447648265a7ab3b086976d825eae8f4f053507b",
+    "ExteriorStaffFrame": "f5a1f7c679631af179bb9ba8ac3c804a1100e6d83c50dbb813185185dde31426",
+    "ExteriorStaffFrame.001": "de998305b6674898183bf40c852a0885dd9adcce17004253483000b101d9cfec",
+    "ExteriorStaffFrame.002": "42627377c1177fa10b86531e4efa582758ae35dd0e025b955ede6e2bcffa997e",
+    "ExteriorStaffFrame.003": "745de40e85742652c7e573852f89b92a853dd6e28067b43599c2ed61531a5834",
+    "ExteriorClapboardCourse": "da4c644c824e43af2b3f31718f1e4a9f3bfb14f4af86ba54e5023772224cfa6a",
+    "ExteriorClapboardCourse.001": "899fb43ea5dafdaffa020cae9856bdb0f8e45affd85732070755f7b268ade64a",
+    "ExteriorClapboardCourse.002": "b9eb5cd721e4013e7eb79b1524a37e89dd1f3e6f8ce1e64549f0970699b50b67",
+    "ExteriorClapboardCourse.003": "22be0afc892dc581b6b6c0b21913f645631984658e6633c3486bad8ff79f684f",
+    "ExteriorClapboardCourse.004": "ba438233cb89573869f7dc3448464395826e2bddf35cb04867b50a8a37371a37",
+    "ExteriorClapboardCourse.005": "583e94ffd7167dff581592875eeeddc9fce2f855c76f4f04591f144f0241ec36",
+    "ShopPostFoot": "76d23610d17779b34cfb737321af06cbbcd306b4245b4ffae764e7243ba8e881",
+    "ShopPostFoot.001": "5557821642d0d9a0e71b8f8f786e193835d09a9c9f382f10784cc734ff76fee8",
+    "ExteriorUpperWall.004": "e341b3ab9cba4656a6f1d34791932bff400a1daa6485ee9dd17b8315a4d4dbd3",
+    "ExteriorUpperWall.005": "4112b37adc9f89d5dd6c4652f1b63718a18771b1711970d43bb9d40032796281",
+    "ExteriorUpperWall.006": "b1f14e3498697535deb1de1f4ffb8eb0497fc1a1d90c93055d66fc99a95b4606",
+    "ExteriorUpperWall.007": "8541bb9e438438735281c649466a3bd662beb312403464fee7568b1e7e643d32",
+    "ExteriorStaffFrame.004": "ca4849b6d2e917861346d6656222493710a5750ef69f93dff33abc811d3c2820",
+    "ExteriorStaffFrame.005": "4f3aabe315fb80ba26e391423b545ac5f4a9aa9c0c19f99a7fa71c59f0e7f7f8",
+    "ExteriorStaffFrame.006": "0e74474015fcf7196673fff840c8fd8ad2279a8d26aac3282ec3353f32955606",
+    "ExteriorStaffFrame.007": "9306033c1fba0db9caa7cec440a86a5f0740cfb38a2bd190ef334dd0a0c727b6",
+    "ExteriorClapboardCourse.006": "22412776ebce7ee0f4a51b6e1f13e84193f654f9f4a7a7c707d7e76d359994b6",
+    "ExteriorClapboardCourse.007": "2bebe179dacf456c1a0718d1f87105117b645ca3d345e8b7e61b0e1cf8c9ba89",
+    "ExteriorClapboardCourse.008": "77bd0079b72f3013f243523453f0347a37c79ee76f48fcfdf8137a894c18580b",
+    "ExteriorClapboardCourse.009": "18b40e599835430ddb016f2c1e3f9711387d1d5377e40acd948dc1a28ecca5da",
+    "ExteriorClapboardCourse.010": "af0f5a3e2483bf6039213612717acb027f1375cff8088d49f73f96307ad57b43",
+    "ExteriorClapboardCourse.011": "76cf6f87174dbb76862537db8a9414027bd844bc7ea4f3667e0a450b94a54334",
+    "ShopPostFoot.002": "a4ca69cb32a2a66a2a541be91a848bb904c97f4c53eaa2746c9ac17e0f83c91a",
+    "ShopPostFoot.003": "9c6797f560f7d935f5aa2c21a6b278e686f03cf577c7831637d52e539b57c8fa",
+    "ExteriorRearClosure": "706c5d55a2c2a179538d9fa25e4dc30b837cf719a6698af8b70fb96d6b97c75f",
+    "RearRoofSupportBeam": "8cd63b0991236f4e3791d4aacdd3bfbb12232fa05ace4476a9498bdaa7840b30",
+    "ResearchTieBeam": "b8b71a7011a3a4a2194e6316c58607fdfd1f80eb63f3f4610202379647e2f63e",
+    "ResearchTieBeam.001": "4650432ec18aa0f7d612577cfa9c145517a6a50fd52a3178b52b551025110842",
+    "ResearchTieBeam.002": "ee555fcc309d3ae3097d27cefce38fbb0dbe83f7ef84ae3279ffc824646c1049",
+    "SidePaintedClapboard": "443595eb594c4ab1b342b3c2ce80ec7867b1b0fd91a3ed77f4cad55faf20f48d",
+    "SidePaintedClapboard.001": "58894fd4e1c045c8957d4d3c190993454deff75a7b12894d94789595c4b127ec",
+    "SidePaintedClapboard.002": "b4fe83732b7d165f1aefea1207cab4e8082e5ab5a462239246acc01e2c424752",
+    "SidePaintedClapboard.003": "4c657e10b6f004a2ea096007736769953f3ed03adf1720b5355bbc2b04266bc7",
+    "SidePaintedClapboard.004": "9223e4d82d88cae5c19dbdb0724e7c6fee6ee07a163245915f9ba282f8e9319b",
+    "SidePaintedClapboard.005": "0bff34339be77362fb5569cfcd47f326683b88dbb378b2605fc5f8987e95fa33",
+    "SidePaintedClapboard.006": "e91ff18b325ff1c8edafbb41ada7b3a4c474e501aedcc71ebfbe9f220fbbf724",
+    "SidePaintedClapboard.007": "a9e1bc5cd78d2020350c37e22517b47c030967f39afd07620f4a11669e95b1c9",
+    "ResearchWarmDisplayShelf": "fde30cbfc9cacdffbc25b16abe38c11093d12deaadcd39fc3f83f6490c08969e",
+    "ResearchWarmDisplayShelf.001": "410423096c1209030d166bcdecce4a7e02b63096a049b1270a5f94ff919170af",
+    "ResearchWarmDisplayShelf.002": "b2bc3be0d48537739afb76d4670aafc719c102209445e11301a01e0c6f1401bb",
+    "TintedSpecimenJar": "6a34a6fd81a7e1b9655c2f7549d28b6ac07f4de3a7181e55891f668cdfd166b9",
+    "JarCreamLid": "4c3b5803dc68f96597f2567e1bf236ca16e642c97a84341b529726e97b5e5363",
+    "JarGlassBase": "68147d05516ec2d13542ce1c467bdf3f38d155167374da1d6b748c8cd08b3417",
+    "JarLabel": "20d69a69abdcddc1f35b15cca2bb087e5a42a889663f603e8a5d398171e6726e",
+    "TintedSpecimenJar.001": "8ae4b9cee6095c2e0e787c1c630d88e328ac98adb8c624d2028a3486fcb625bb",
+    "JarCreamLid.001": "6804157877229e9c8498dda0a0144d031ddffeec9b6b89b2d26bc8a021055d91",
+    "JarGlassBase.001": "597aec8a952bf5268c4ea6ffb8688e593fb272907e9914c571b6549dd0e0f94c",
+    "JarLabel.001": "91bc886092c2161d7e84e7501a5c5df99e338d0c91cf9b2e3ce95737c15010b6",
+    "TintedSpecimenJar.002": "c0f1c4bbe32efb8cfe2c3240e7e289383dee2171019b4cb7ac01d0edd62f5bfc",
+    "JarCreamLid.002": "7dbc2617f0d37e2d71cf9b4cc27eb23e73d464ec0439fcbbe0a1521b691b3ca5",
+    "JarGlassBase.002": "baec18e95b0a332758f1121b85c3e6313458c720ffda30214723254be5948f08",
+    "JarLabel.002": "8b2d0de980959a57cc93fa2a4e312022b6d3df41ffdaa8d46ef05ec9d9427f06",
+    "ResearchFieldNotebook": "b939369352301976c597ec4bf5a927d5124be3737f1d84de067b87a7845e34ab",
+    "ResearchFieldNotebook.001": "fd83d5ff9070f674d67298c89d283804f350091c923c2e0bfb0cde0564c57537",
+    "ResearchFieldNotebook.002": "5828a7a9bdabd59c05128839daca836ec623cdca237a9bcdbcbdeff11e43d8c6",
+    "ResearchWarmDisplayShelf.003": "cb5417beb56d7e579fd5a32b24d7a5335d51cdfa1b22c96a9f3ba8161ed6f687",
+    "ResearchWarmDisplayShelf.004": "d962cad2e8e560a0e4a3993b28d88019734d391d10e5186e384380b650cb3351",
+    "ResearchWarmDisplayShelf.005": "35e291e50973f6edcafa1e62e41fcbe82af9193d3793d6afceb433c2d36612b5",
+    "TintedSpecimenJar.003": "dfc04d5884b2d1dfdfe04d4a104975d2fd67409fe27668871468cf199e76ed25",
+    "JarCreamLid.003": "4582b88860db2cbddfc694a915400f64f02deca6b80928ddb4879ebc69464819",
+    "JarGlassBase.003": "aaf4cc6eaced5dd96dcb1ab938d9b5a4c465017c24ad76bf02367189818dda89",
+    "JarLabel.003": "6abd00ad275aee7ea354ca8ec0c6429c60b1ce89e7214d0025fbf81df0df5a71",
+    "TintedSpecimenJar.004": "96bd596409c09880c3c46945a720802bd87695fdf9313b2faeeebcacb2ae72ec",
+    "JarCreamLid.004": "65b2bc029670c7bf9cca8f657fedf5d571b4ef8a9c1d4a05512db4b8ecaf6df6",
+    "JarGlassBase.004": "ccb5d6743f863a5b28d024406682fa1a347678e98ae2ce522bc3bd082362dda7",
+    "JarLabel.004": "f235035e4db992ffebe4aa918e0cad12dd888b7508ddda3fd0a03e156bff8cc8",
+    "TintedSpecimenJar.005": "278ec2badebbd50f1bb3e717e13c4f88c6c0c7b9b2e66b3ffd15564ac7dfdfcb",
+    "JarCreamLid.005": "0f43f1d6d055058f6504549001bfe64e0507e7d2bca19af643ea49c8b92ac941",
+    "JarGlassBase.005": "5aadf14cf0830d87147725cb37dcb34e1370fbcde57a216ad3bb0f3de1854f6c",
+    "JarLabel.005": "f4eff471c56a12ae45e2dbd4261e7b076197901ad1c45ad6a7cb30d3f0df48fb",
+    "ResearchFieldNotebook.003": "d3353cab38bde0668e19b4784a8a3b0c9afffa70fdc51208d23af7f7b02fc3b9",
+    "ResearchFieldNotebook.004": "d1e6c6fd8d0f7f1aebb5fda4f8db241170704633adcf700a01941cec78308005",
+    "ResearchFieldNotebook.005": "8daa6968c35c1833ba33616f24f81ba07253a0eafe9d634a15a3b2c7fb092f22",
+    "TintedSpecimenJar.006": "edf07c40c521a919c7b05c66f054287d3c32de2a6c1b4729b538419bc0d50218",
+    "JarCreamLid.006": "c10ad6086d380aa72729db426416306b378571e602b18de76de8f7ed7c2b8286",
+    "JarGlassBase.006": "8f58dc4add6b3e3bdf5cb3e2d09b7fd156896da27f2537ea33370aa72958b6b3",
+    "JarLabel.006": "ee1e6cf4e6d765548087c2facdf3747d4b7009040d90ee317a50ec01a11424d0",
+    "TintedSpecimenJar.007": "1864948e352c69a1f0f937d0fc5de6e13b8321126aa9876ea65fd65047172431",
+    "JarCreamLid.007": "86ff62d5c8309ef90078a4208bcd1d815d6372afcde1cf9042c1034f4749fae8",
+    "JarGlassBase.007": "68f064dcbb3608333cbe4b466c7608e06d0f498f5b801081064d61a77ba4b46a",
+    "JarLabel.007": "6ebed903d94742305b9114d233bae3b84e76f05c7172c344a82570ad7366c6a5",
+    "TintedSpecimenJar.008": "f158bfb8781f370ec134feb97cfac02fbc67aa529dcd60fe20d3a528f59bc891",
+    "JarCreamLid.008": "8c79c52d175ecedc0160719de3fc51e835fcabcfe5a4b38ff46a3dbbab47b869",
+    "JarGlassBase.008": "a7e17185bc787ac1b5b7866ab8d40e74ab1f6de9cefe9b8bb946a7e41a843f99",
+    "JarLabel.008": "c14f766568c8e55ff5e29cde1a7edead36317892b0ed39d5de1061f2dedb84ad",
+    "ChartBoard": "2f9eef3936a31b479c86a10f5bbb78d6f8deb043ef1b8521deb2be1b85c9cdce",
+    "ChartParchment": "94771e3f41f013d1b0cca77440cb0f4918b29b54f49b74f5f6af06018c847364",
+    "ChartBlueRoute": "41b57394967152330b363c0f6d1e48fc1d9d5d87d73e06fe4bbc02b589e4c63c",
+    "ChartBlueRoute.001": "f71aa70fa9b841ca1d851936bc3292b8fa4b3eab68e0f80c142c1fe92eeb7fcc",
+    "ChartBlueRoute.002": "897d1688d8bf9b8a5790991b427bdd4147ce7e4dfc8b7a195dffe3d0f4d3e152",
+    "DecorativeScopeStand": "f384b6353d016836bc4c05160a988261b11b1291030fd38204bb21461a6fae3a",
+    "RoundResearchViewer": "3137140f2eabece31f1f7cf7266ddb3232af4c339a9947be4bf25813ee710529",
+    "RoundViewerTrim": "37413ff11a73f206159db151155e4a7949a255167621a4b4a981744d22871720",
+    "ResearchChartDisplay": "81f18af345a6e52b1f870d309752435ddffddb690f02e9efc77f4500a246842d",
+    "ResearchChartParchment": "9f981c0ee36a2ee339a889d1b93da9bcd26649991c20f04200fd0c056868c3c6",
+    "ResearchChartMark": "38a7f85424c6efe818aa086ae5bebb2b159d55bf4050302f75ebe9078456a996",
+    "ResearchChartMark.001": "ed2766288f7f21ec4c4c5faf35b26e2dae6b58964c12427050fd867ebe7d0d1d",
+    "ResearchChartMark.002": "1d8c8149c724a8f9a3ebec6d77cf009d06aeb81e077d4c1290568a6d840385a8",
+    "ResearchFrontSign": "5be3e823f94ada7f8803ae2b97ff0cc5983832cf5f4bedc5e4c8ca7f197866fb",
+    "Engraved_RESEARCH": "f81bbf7fdfae1051b61f126195bffa5f62edd2d1820af8a3ec0adecf7ff6cdc9",
+    "ResearchPendantCord": "abb43d73b48191bda12445115fbfe03253e24a2a5110ae5f89488926567ab8d5",
+    "ResearchWarmLamp": "c1babd7990a6544e37b58609f7380220f32b608756f40ba2d0c5a7abc35db471",
+    "ResearchPendantCord.001": "845ced03746653b562954fac908eae9f157522f9acf6e1e17249febceee8e0d1",
+    "ResearchWarmLamp.001": "4638481a71881cf15d3da92b65d7009f468b05cb1183efa2a2baf13de3309284"
+  },
+  "BaselineSHA256": "defed648423963270e1b1272feeb8345cf3ac6d6e58efe12dc88f2d211f657be",
+  "CollisionAndMarkerUnchanged": true,
+  "MeshTrianglesAfterBatch": [
+    [
+      "Static_Friendly_WarmCream",
+      1232
+    ],
+    [
+      "Static_Friendly_WoodShade",
+      712
+    ],
+    [
+      "Static_Friendly_SeaPaint",
+      660
+    ],
+    [
+      "Static_Friendly_WoodLight",
+      664
+    ],
+    [
+      "Static_Friendly_SeaDark",
+      800
+    ],
+    [
+      "Static_Friendly_WoodMid",
+      528
+    ],
+    [
+      "Static_Friendly_MistBlue",
+      396
+    ],
+    [
+      "Static_Friendly_WaveGold",
+      376
+    ],
+    [
+      "Static_Lettering",
+      1800
+    ],
+    [
+      "Static_Navigation_Amber",
+      72
+    ],
+    [
+      "Static_Revised_ResRoofBase",
+      24
+    ],
+    [
+      "Static_Revised_ResRoofHoney",
+      144
+    ],
+    [
+      "Static_Revised_ResRoofAmber",
+      72
+    ],
+    [
+      "Static_Revised_ResRoofPale",
+      72
+    ],
+    [
+      "Static_Revised_ResTrim",
+      1100
+    ],
+    [
+      "Static_Revised_ResGableWood",
+      512
+    ],
+    [
+      "Static_Revised_ResBrace",
+      168
+    ],
+    [
+      "Static_Revised_ResWindowBlue",
+      68
+    ],
+    [
+      "Static_Revised_ResCreamWood",
+      782
+    ]
+  ],
+  "MaximumIndividualMesh": 1800,
+  "SHA256": "3c14fc39a2df0be08f244229e4bd67d148283685fcee094763fbba31292bdd78",
+  "Bytes": 956164,
+  "Markers": [
+    {
+      "Name": "KioskInteract",
+      "XYZ": [
+        0.0,
+        5.800000190734863,
+        0.0
+      ]
+    }
+  ]
+}

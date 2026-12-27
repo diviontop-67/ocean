@@ -1,0 +1,53 @@
+[
+  {
+    "Key": "Terrain_Scenic_SteppedPavement_A",
+    "ExactCorrespondingStructuralComponents": 33,
+    "OmittedLowFloorMicroPieces": [
+      "ErosionChip_0",
+      "ErosionChip_1",
+      "ErosionChip_2",
+      "ErosionChip_3",
+      "ErosionChip_4",
+      "ErosionChip_5"
+    ],
+    "Samples": 9636,
+    "MaxBidirectionalSurfaceDistanceStuds": 0.08811721950769424,
+    "P95DistanceStuds": 0.05150286480784416,
+    "TrianglesNear": 2340,
+    "TrianglesLOD1": 1452
+  },
+  {
+    "Key": "Terrain_Scenic_CollapsedWall_A",
+    "ExactCorrespondingStructuralComponents": 20,
+    "OmittedLowFloorMicroPieces": [
+      "FallenChip_0",
+      "FallenChip_1",
+      "FallenChip_2",
+      "FallenChip_3",
+      "FallenChip_4",
+      "FallenChip_5"
+    ],
+    "Samples": 5840,
+    "MaxBidirectionalSurfaceDistanceStuds": 0.07091649621725082,
+    "P95DistanceStuds": 0.04468946531414986,
+    "TrianglesNear": 1560,
+    "TrianglesLOD1": 880
+  },
+  {
+    "Key": "Terrain_Scenic_FoundationPlinths_A",
+    "ExactCorrespondingStructuralComponents": 17,
+    "OmittedLowFloorMicroPieces": [
+      "BrokenChip_0",
+      "BrokenChip_1",
+      "BrokenChip_2",
+      "BrokenChip_3",
+      "BrokenChip_4",
+      "BrokenChip_5"
+    ],
+    "Samples": 4964,
+    "MaxBidirectionalSurfaceDistanceStuds": 0.09423433989286423,
+    "P95DistanceStuds": 0.046832576394081116,
+    "TrianglesNear": 1380,
+    "TrianglesLOD1": 748
+  }
+]

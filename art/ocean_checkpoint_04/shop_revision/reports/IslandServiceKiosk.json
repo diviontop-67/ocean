@@ -1,0 +1,284 @@
+{
+  "Triangles": 19064,
+  "MeshCount": 252,
+  "BoundsMin": [
+    -8.524999618530273,
+    -6.025000095367432,
+    -0.2800000011920929
+  ],
+  "BoundsMax": [
+    8.524999618530273,
+    6.480000019073486,
+    8.015000343322754
+  ],
+  "NonRoofOriginalObjectsByteEquivalent": 92,
+  "RemovedRoofObjects": [
+    "ExteriorRearClosure",
+    "RearRoofSupportBeam",
+    "RearPostToRoof",
+    "RearPostToRoof.001",
+    "ServicesExposedRafter",
+    "ServicesAwningSupport",
+    "ServicesExposedRafter.001",
+    "ServicesAwningSupport.001",
+    "ServicesExposedRafter.002",
+    "ServicesAwningSupport.002",
+    "ServicesExposedRafter.003",
+    "ServicesAwningSupport.003",
+    "ServicesExposedRafter.004",
+    "ServicesAwningSupport.004",
+    "ServicesSlantedRoof",
+    "ServicesRoofBoardSeam",
+    "ServicesRoofBoardSeam.001",
+    "ServicesRoofBoardSeam.002",
+    "ServicesRoofBoardSeam.003",
+    "ServicesRoofBoardSeam.004",
+    "ServicesRoofBoardSeam.005",
+    "ServicesRoofBoardSeam.006",
+    "ServicesRoofBoardSeam.007",
+    "ServicesRoofBoardSeam.008",
+    "SlantedSideRafter",
+    "SlantedSideRafter.001",
+    "RearHighRoofFascia",
+    "ServiceAwningStripe",
+    "AwningSoftValance",
+    "ServiceAwningStripe.001",
+    "AwningSoftValance.001",
+    "ServiceAwningStripe.002",
+    "AwningSoftValance.002",
+    "ServiceAwningStripe.003",
+    "AwningSoftValance.003",
+    "ServiceAwningStripe.004",
+    "AwningSoftValance.004",
+    "ServiceAwningStripe.005",
+    "AwningSoftValance.005",
+    "ServiceAwningStripe.006",
+    "AwningSoftValance.006",
+    "ServiceAwningStripe.007",
+    "AwningSoftValance.007",
+    "ServiceAwningStripe.008",
+    "AwningSoftValance.008",
+    "ServiceAwningStripe.009",
+    "AwningSoftValance.009",
+    "ServiceAwningBacker"
+  ],
+  "RoofTopOnlyModified": [
+    {
+      "Object": "ExteriorUpperWall",
+      "ChangedVertices": 4,
+      "LowestChangedZ": 6.683988178605415
+    },
+    {
+      "Object": "ExteriorUpperWall.001",
+      "ChangedVertices": 1,
+      "LowestChangedZ": 6.8020533854166665
+    },
+    {
+      "Object": "ExteriorUpperWall.003",
+      "ChangedVertices": 3,
+      "LowestChangedZ": 6.8020533854166665
+    },
+    {
+      "Object": "ExteriorUpperWall.004",
+      "ChangedVertices": 4,
+      "LowestChangedZ": 6.683988178605415
+    },
+    {
+      "Object": "ExteriorUpperWall.005",
+      "ChangedVertices": 1,
+      "LowestChangedZ": 6.8020533854166665
+    },
+    {
+      "Object": "ExteriorUpperWall.007",
+      "ChangedVertices": 3,
+      "LowestChangedZ": 6.8020533854166665
+    }
+  ],
+  "OriginalNonRoofFingerprints": {
+    "KioskPaleBase": "79c8078cd9e9343c16d3407d372c631f0856a91920a6c32e2adde7e046fe9ec6",
+    "ClapboardRearWall": "16bff4f1ad92a7eeef4b3a3191d296495f55bdbe56c084daab3881499728d154",
+    "ShopTimberPost": "cf87c744b228b2e0add7d52b6a21514326a6003f7e21a29fb8ad9795eaaf2f24",
+    "ShopTimberPost.001": "df3dae621d3dba56f67b62a1974974841ce61cc563733cce4ab3d5e2da2434e7",
+    "OpenSideKneeWall": "5f77e8b44ffc1ca968bc0febd723fa09288747cf6f46261f7d0717eae5eb219b",
+    "CornerBrace": "c2d46513eedb6e2940e10d54df8b7d7cb83edb9c8c6b11e707758c062affb3e0",
+    "ShopTimberPost.002": "3eb55cec9002f95c313b46cce05d9c15e4f82f6ad0a96cc8763faeb2d09cd742",
+    "ShopTimberPost.003": "91d979f4db19aa87de279aa07c64fffcd2ecbb5cbb50b9177af3576131c74f0a",
+    "OpenSideKneeWall.001": "48da05f2f2362bbd1cb111e9d9e177f91b27bf5ffa2e0b23322465397c2033cb",
+    "CornerBrace.001": "0334601888ad2b868a2e43eb3345f57a30f12bf71f4dbb75a2977617498557c4",
+    "ShopCounterCore": "e30dd1e1325f53d74934bf38b20d81a5e9b42db98d6cb641bac2d08679a49634",
+    "WarmCountertop": "0b37bfe2b7b8263db7725869f3aa112a20365772cd3466049fa84f17563aa6a6",
+    "CounterPaintInlay": "bf6e5e1d5ddd42d24f2e478aba9f2b32fb1d35a9948277ca66ea796b28778a2e",
+    "CounterTimberTrim": "adacf750245fbf79fa5bf3cbe4a7ca4d27c57ce4415071bc7a4b27ea4351cb7b",
+    "CounterPaintInlay.001": "10feb8e1f7acd142e380a828cd2fa5d8e8546687114fcd0e693c4bd04858bc61",
+    "CounterTimberTrim.001": "c129dd80a6fe6ceb33f5cb6ddc91b8e64eeffdcf62f8e8ecf8aae7b085273d76",
+    "CounterPaintInlay.002": "6e819a9529fdbec8c72732703ef8cbc6c2c644f8fd991a633bd51d5c5e814265",
+    "CounterTimberTrim.002": "b2ed68e108e5ab9ab72cf2b0e5abe7f0c96944f197765c3ab72920dfe347f009",
+    "ExteriorStaffFrame": "ab8fa715b4e6ef5694e79d2e370aa32550b80a4831c811f169073d470aca69f1",
+    "ExteriorStaffFrame.001": "13d1780d171d97dda10ea8ed5a2f261e754316a1bb427ff1cde7e9159947ed18",
+    "ExteriorStaffFrame.002": "245b0f15edda08e21a80476d7f21f9eba06b21d97d2c3d15a71a4586aa0d849a",
+    "ExteriorStaffFrame.003": "b9c1aba0050ad3e02109b32cbbb05603ca991ba19955cf1d9cdb152e79da31f1",
+    "ExteriorClapboardCourse": "2800215f115c5a507f9907b93e8e4cee023f65b8261884cea6128b349e217154",
+    "ExteriorClapboardCourse.001": "5c0172c5b7ac6f660f545e4e9b7d6b878446343bfacd6af6893a9268b615f359",
+    "ExteriorClapboardCourse.002": "481335b3dd7ff9e87eb8d597c60397057e30b8b55f9a8fb963621b3fdf3b7198",
+    "ExteriorClapboardCourse.003": "e0538b8d4d3895d8c92898da955cd7d9daa41ae413bf891f8eeb1ffd84cb4277",
+    "ExteriorClapboardCourse.004": "5e90810d1bf0ad3bb18531e2c34cea3caf5a28ebe791ad981f5f2ece5149dc20",
+    "ExteriorClapboardCourse.005": "d2049a82b95484176732dd132a86704108c78275dd17484d15742ce937110163",
+    "ExteriorClapboardCourse.006": "df7068f699e89ba7db29fcb6fb9287c36ef28dbe2c417a2a1a67014551dac99d",
+    "ExteriorClapboardCourse.007": "a54b4c407a997fd1417d62960bd65594fada692ec0a8bc871a06cee89a70cf88",
+    "ExteriorClapboardCourse.008": "38f46b98d4d114c7d7cf971e796e221d5ee53e236020cad12daec45662560df9",
+    "ExteriorClapboardCourse.009": "d4c869cadad1a74341946e1d0365111db0570cecd72c6bddfc1b7d0fc6037b95",
+    "ShopPostFoot": "be6a40cbb783721c1e6b1df2231deb25a544c265d3a7549ade10602bd133e95a",
+    "ShopPostFoot.001": "96e37e5b5bcab0c0dae8b2fbcfd2f9d346c5404f23957dc5af90d3be92ec20ed",
+    "ExteriorStaffFrame.004": "a233896e156283bf9b9eca05bbf83078d96f3dc9692e1022ac201e7b59a3cba7",
+    "ExteriorStaffFrame.005": "79813cc5d93ff54a7cc47f1831ab2e4283569ed3642034bda5c0a88cfb111f52",
+    "ExteriorStaffFrame.006": "912d04eedfc402d0f595ba2262fdcf4b8310cafc385ca7d7966795e4bd780156",
+    "ExteriorStaffFrame.007": "b9c209c2d2102fa1bd9806173331d19891f2d7289b61747d06ed7e834b6705fc",
+    "ExteriorClapboardCourse.010": "7b581113afaccf97e7bcfe55d6c8221ecd1764c65faac11eb37524b8f23b4dc9",
+    "ExteriorClapboardCourse.011": "720e706aac1b55ef01565bec8a4d5ac9062236bfa48a42ff2f586a7ed6b1ed55",
+    "ExteriorClapboardCourse.012": "39f6e0cd9079ee26f11879229d5d03daf2953daa58899fb8261f6e892e6c3f15",
+    "ExteriorClapboardCourse.013": "603c5e491facbf23ea3ac76c9e8c2ddc72805c5711a964207ad8ddf7e2cf79b0",
+    "ExteriorClapboardCourse.014": "e673f9ccef9fccc6b600f017073ee5f7360ab2349a7513a34b27e717fab7a5f6",
+    "ExteriorClapboardCourse.015": "89cccaab05fafa41f593cb0949093e5aa07b49251d4645a7355ea228adff1d65",
+    "ExteriorClapboardCourse.016": "d0db687f242640b26ef9ea1ef3ace88f4f4ab3eb01288445cdb054fa9f51a37b",
+    "ExteriorClapboardCourse.017": "bcee916800fcb7e16cc37f338fbec59a42c5e944f0465fe38e6b4c7829e400a3",
+    "ExteriorClapboardCourse.018": "5e67f271f339f0630b4a3aa34ebc2b04ce6d49f8baa84be48a7d06744fbbaf17",
+    "ExteriorClapboardCourse.019": "0e83c893c95c12e99f2d9bd9a2f51343eb00ce65a81065946dbdf41398461a83",
+    "ShopPostFoot.002": "04a6a69233854765b843fabf9bb69e7a2a9cfe474e4b4269a59f9eb0f3ac0521",
+    "ShopPostFoot.003": "a222701962b93bdee846d5171d0198d9eaf062ecf2497592376d7fbd93c517f3",
+    "ServicesWoodShelf": "c5de27f523250c3392e65549e28c5bff942d87df872c99d7c5d82020240dad54",
+    "ServicesWoodShelf.001": "b8b83dab09437c01b48922fa3230d98bf0c99f3b3bda232d59576481bd538fe6",
+    "ShelfWoodUpright": "db957fd9f385555451af39af222b75c69495f5d9206413111987c7068f2b9f19",
+    "ShelfWoodUpright.001": "466b59b30f9c940e8617f9865ce02e18a7e64024d3aa414b8a45d564dc8b4f2e",
+    "SupplyTin": "dd1fee84ec4ee3203a30aad4a3efe7f993f8a839895aef90620520a02612aab2",
+    "SupplyTin.001": "906f53e7877d0520e867e67ae38b199cc17ab475b407bfc7bfb2b9df246b7e6d",
+    "SupplyTin.002": "d22b03d6dec9d7fa9adc18ff9df186ad24f80c46d21d2911c6cf8783f3833ef8",
+    "ServicesWoodShelf.002": "2dbc34a68afdbc71f175c5505dc2405206db5a6fddc8e765919b4a4f6f53f863",
+    "ServicesWoodShelf.003": "18268c482b53f6695734b246654560d5f026e403093df6b14eb5bea6f3990073",
+    "ShelfWoodUpright.002": "bb2a016942ad81a51ab5e17bf7011c6fd7b110799caf2b89e7393fbf2c38b8b3",
+    "ShelfWoodUpright.003": "f7fa6b6f6aea8a2f5886d50b759444b9b2b86b6a57ba6c3a1009b21e56a1ab53",
+    "SupplyTin.003": "41ff153e5a39677a9487a756f1bfd7af663d21c8cf4ce37e25d9d40c112881d2",
+    "SupplyTin.004": "1cc0eb2571b2c04bef0a91be42fe1314468962213139279fe2cf00f0da1580b8",
+    "SupplyTin.005": "fd6e8dd3b4f4554e00272e8ed4fc088499f9802794562b25101263b0fa5fe459",
+    "WoodenStoreBarrel": "efe6165995fdfe87e242121340e7f66ab616630650b1984580e42dd1c5ba7581",
+    "BarrelPaintedHoop": "30222fd6cc6e16a50fad4533e45c7f1645ddc22051c2ec960b74ab80c21aa4f4",
+    "BarrelPaintedHoop.001": "5f0196adae71dbd0405bbe04504b27bae1cd804ef4f174efed4c8ba5c992bf29",
+    "RoundBarrelLid": "d4ccaaec7502fd8160cf108c1e72bb5228f4a7293810378f910bdec26250f6b8",
+    "WarmStoreCrate": "bfa2ce38538d655eebb0461e4c5904909db38a6fd995411a8dafdb67212ae477",
+    "CrateWoodBand": "076a81989c3a7e89c60aa963a98a9bc8fab9a581f129438f287da71d105cae88",
+    "CrateWoodBand.001": "ba0b5a0f5dafa20ed976870d026738692645efad1f5a6e96b92b2985cd8725fa",
+    "WarmStoreCrate.001": "7a10872bd30da5a20974b225859ef2425bb536ff12506bea77215593189997fe",
+    "CrateWoodBand.002": "d6ccfe981ec13df54eee50d17db89dc3df7a8c13ae78a21216c52c2a21e6f5fc",
+    "CrateWoodBand.003": "07c30d0e7a9cd095b94df75228f3ac39be6f841c75b41a2fbee86ef31dc7e92b",
+    "StoresRopeStack": "25cc5640cb4bee4510bdd38a9eb5fe3e01cfcb020bfd455572cf208b2487466c",
+    "ServiceNoticeBoard": "1f75ca4d7a1dccc53f9dcec1b9b732ccded86a6310ff60d9efc3f589f172ca51",
+    "FriendlyToolIcon": "dd9ffa5d84fdd9b7045bbe3a163038621feb53992ee3ac49dbaf2d2f8c7aa9ab",
+    "FriendlyToolIconStem": "ad316004f1144f081dc83a6c201d499182b7af001ded300d8e5a7e7be356ddff",
+    "FriendlyToolIcon.001": "045b166c3bf7075ec0def5ad992a8b0b5e5b04e4ffabc51715d4a5c77c05a075",
+    "FriendlyToolIconStem.001": "194e48b5471120b27665870391b9a88e7da8f42d6038942a43941e99c3822944",
+    "WarmStoreCrate.002": "e4ffa192821a09271532c159a3c731d683ed86668b0b9774f81cf6bff9ee2f06",
+    "CrateWoodBand.004": "65b20c0767d7a6b8a6f72975d53f056f8df9d5686165edd2fda26d7d4fd4b308",
+    "CrateWoodBand.005": "e6f201d1c04b8a0b11665e68bed76f6bae24906b8fa20317ac64a738cc23c7c5",
+    "SimpleServiceCatalog": "00c5a25b2e3102b6fc8a68707ccc92bee9af006488e996345725f8584772718e",
+    "ServiceCatalogPage": "bb3ac9e8919d4784b1d26b75c2bae9fa0e530168426b3189414caf7eeea7275f",
+    "CoiledDockLineOnCounter": "0f64a4493669b994814a9699a9872d9784c389f1cc1ffcc1828f6a538f22d7db",
+    "ServicesFrontSign": "9da075e3d87b0d1b5fccdec17d911bb70a873ca6c5f883e6be0b3c66043bfef1",
+    "Engraved_SERVICES": "cd0f71afe44ce73cab8487be8cfdfc0df1f97e79feedf362c5e945d134f4309d",
+    "ServiceWarmLantern": "8502832ab1a50ef31d8318bc67a0faafd745ff0e9ce67fc370ab50eee96a9f03",
+    "LanternCap": "00f3af8c4049bd76b70a8ee5ca647605c70cf0f4d53311c7816948dc8b66f711",
+    "ServiceWarmLantern.001": "f1fdaa9eb07e92436e6f8b0e493c75dbd9e3d49c0c13f93d3bc75c3bdfe2e028",
+    "LanternCap.001": "edb833b1cfd275fca55393cdcbba60dfaa97cbac0dd1204ac2f69d176c5c3468"
+  },
+  "BaselineSHA256": "2b7496b6e136b90833c40e434ed70ca4827be7c3e7f37234cb58bd5d2f71b62e",
+  "CollisionAndMarkerUnchanged": true,
+  "MeshTrianglesAfterBatch": [
+    [
+      "Static_Friendly_WarmCream",
+      1080
+    ],
+    [
+      "Static_Friendly_WoodShade",
+      2236
+    ],
+    [
+      "Static_Friendly_SeaPaint",
+      540
+    ],
+    [
+      "Static_Friendly_WoodLight",
+      1652
+    ],
+    [
+      "Static_Friendly_SeaDark",
+      1088
+    ],
+    [
+      "Static_Friendly_WoodMid",
+      2528
+    ],
+    [
+      "Static_Friendly_WaveGold",
+      432
+    ],
+    [
+      "Static_Lettering",
+      1856
+    ],
+    [
+      "Static_Navigation_Amber",
+      88
+    ],
+    [
+      "Static_Revised_ServRoofBase",
+      52
+    ],
+    [
+      "Static_Revised_ServRoofChestnut",
+      1440
+    ],
+    [
+      "Static_Revised_ServRoofCedar",
+      624
+    ],
+    [
+      "Static_Revised_ServRoofHoney",
+      336
+    ],
+    [
+      "Static_Revised_ServTrim",
+      3152
+    ],
+    [
+      "Static_Revised_ServGable",
+      72
+    ],
+    [
+      "Static_Revised_ServAwningLight",
+      168
+    ],
+    [
+      "Static_Revised_ServAwningWood",
+      108
+    ],
+    [
+      "Static_Revised_ServCopperWood",
+      912
+    ],
+    [
+      "Static_Revised_ResCreamWood",
+      700
+    ]
+  ],
+  "MaximumIndividualMesh": 3152,
+  "SHA256": "3a7807413cb1fd58be5abc34ddb9728d6d88901233b030647e887dc152e407f4",
+  "Bytes": 1557452,
+  "Markers": [
+    {
+      "Name": "KioskInteract",
+      "XYZ": [
+        0.0,
+        5.800000190734863,
+        0.0
+      ]
+    }
+  ]
+}

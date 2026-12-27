@@ -1,0 +1,117 @@
+{
+  "Status": "Source verified only. No native imports, publication, permissions or active game changes.",
+  "SourceAssets": 8,
+  "ArtistMeshRows": 1030,
+  "ArtistMarkerRows": 264,
+  "MaxLeafTriangles": 5794,
+  "NativeShapedChecks": 6493,
+  "ActualFixtureAxisVariants": 16,
+  "ActualFixtureArtistRows": 2060,
+  "LocalXMLInertModuleReadback": 10,
+  "Files": {
+    "ImportContract_GUPPY_01_LOD1.luau": {
+      "SHA256": "90ddc52cf6427c9809dac3ed959dd7a86f95d1799ceb5eb452de4fc02cf99935",
+      "Bytes": 73208
+    },
+    "ImportContract_GUPPY_01_LOD1.receipt.template.json": {
+      "SHA256": "bd0183ec57f2a71ede0daceecc8fdecfd5c7c3b5a185482e803d77786599cc96",
+      "Bytes": 5130
+    },
+    "ImportContract_GUPPY_01_Near.luau": {
+      "SHA256": "4fc74f0e6412c907c1c7cd97f567844f9d18f550dad5c320e1faf1ea016c731b",
+      "Bytes": 73372
+    },
+    "ImportContract_GUPPY_01_Near.receipt.template.json": {
+      "SHA256": "892a9ea8a07e3ab608ec7ef45476f7a855b9b11bc1783e1efcd22f15c6c8510a",
+      "Bytes": 5130
+    },
+    "ImportContract_KRAKEN_04_LOD1.luau": {
+      "SHA256": "4b76348129eafa3cbc3efaf82ded95871778eb6d648351e70e994e089930ecd9",
+      "Bytes": 62917
+    },
+    "ImportContract_KRAKEN_04_LOD1.receipt.template.json": {
+      "SHA256": "3794e5ae1cd8a1cc2efb9667b1c514379f8eb1377bc4ce87155ca1399ba5fa8e",
+      "Bytes": 5157
+    },
+    "ImportContract_KRAKEN_04_Near.luau": {
+      "SHA256": "c1a76844c3c9ed051c07fcb94cdd2a0682241cfb7a37b9e03f4bf3ab4c5fc9c1",
+      "Bytes": 62990
+    },
+    "ImportContract_KRAKEN_04_Near.receipt.template.json": {
+      "SHA256": "2ba0445203696838574ebd755be7a7e8950432b6f318de0cd4334efeb16a5bfb",
+      "Bytes": 5157
+    },
+    "ImportContract_MANTA_02_LOD1.luau": {
+      "SHA256": "7ac0812b0e4071c909531257fe05c1db1941142a3dc8dfbcfedac4a07d287c35",
+      "Bytes": 52676
+    },
+    "ImportContract_MANTA_02_LOD1.receipt.template.json": {
+      "SHA256": "4d36a3dbbffad872df234c1de3944d649d04238f44d7959a5fab9b2a9e12f74e",
+      "Bytes": 4024
+    },
+    "ImportContract_MANTA_02_Near.luau": {
+      "SHA256": "a1709a34b55a722c3f2f71f11b4b71aed0a9c3c51b14fd181bea8e436927a45a",
+      "Bytes": 52691
+    },
+    "ImportContract_MANTA_02_Near.receipt.template.json": {
+      "SHA256": "c92242166878ed35214bdaadf5a99c839166ae2dc01b9c4b489d376a4d00c47e",
+      "Bytes": 4024
+    },
+    "ImportContract_TORTOISE_03_LOD1.luau": {
+      "SHA256": "0a21284d126d6397652b99b7448348bab92995711d84529c83588c81c8c8b350",
+      "Bytes": 66607
+    },
+    "ImportContract_TORTOISE_03_LOD1.receipt.template.json": {
+      "SHA256": "9882651069aa8c60ca9ea9c8b1c5c9f24eefadeedc337e6672c0f0f20dbf6ac3",
+      "Bytes": 5201
+    },
+    "ImportContract_TORTOISE_03_Near.luau": {
+      "SHA256": "8a5ea89cedf1470f9b423990bd60d666f6b948908bc07454c47e2c44cc6b45dc",
+      "Bytes": 66613
+    },
+    "ImportContract_TORTOISE_03_Near.receipt.template.json": {
+      "SHA256": "5f5bf25719e1a84e9d5c1d38017c4d177db23a46e1bc39f8fd57488a6442ee36",
+      "Bytes": 5201
+    },
+    "NativeSubmarineImportVerifier.luau": {
+      "SHA256": "10d48939d841614d515a3e4ff6dee564b0b8982edc0187146c56b56e427b271c",
+      "Bytes": 22800
+    },
+    "README_PRIVATE_QA_IMPORT.md": {
+      "SHA256": "9da434f85e9b6df898e97fc857221295cb658939137a07a26df085a0f84d9c00",
+      "Bytes": 11226
+    },
+    "SubmarineImportIndex.luau": {
+      "SHA256": "f8c4e3a8642e5fb13e9603b75ab136b34259b45c29200f6f9912089a46474585",
+      "Bytes": 34942
+    },
+    "TempestTide_Submarine_NativeImportTool.rbxmx": {
+      "SHA256": "1780432e14cfd406b3e0d585eba089b51693e2286f235cd2d75bfa2b2fbd5d8f",
+      "Bytes": 570885
+    },
+    "generate_import_contract.py": {
+      "SHA256": "5ee9e30a5ed86acc68b45c00deced662d71b9ea7febc6882171fdf743fb2f56a",
+      "Bytes": 10681
+    },
+    "local_studio_tool_package_manifest.json": {
+      "SHA256": "cb29eb1975a648711ff79889cc4546ae772c4ea02b4693df677afecce5ec2129",
+      "Bytes": 1873
+    },
+    "package_local_studio_tool.py": {
+      "SHA256": "f212f6e953562db2b773b6b8159dec5d3c5a64d17fd0c762219a6d6a36191176",
+      "Bytes": 1986
+    },
+    "source_verification_report.json": {
+      "SHA256": "96840c759cd2ab09267dbed81f60121857dbed9f779e499c0f207dd710fdf58b",
+      "Bytes": 47628
+    },
+    "test_local_studio_tool_package.luau": {
+      "SHA256": "99caeebd60bf02b027bb4223c8eb5d82ec14f7a410e25d080a8d81a2620e8b7e",
+      "Bytes": 911
+    },
+    "test_native_submarine_import.luau": {
+      "SHA256": "87c0ebe736678943bddcd00a735e0ec1bd35bea5bd7eb03c82507e094e2a0acb",
+      "Bytes": 14170
+    }
+  }
+}

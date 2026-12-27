@@ -1,0 +1,34 @@
+{
+  "IslandResearchKiosk": {
+    "InteriorTriangleCount": 5042,
+    "OriginalCoordinatesAllRetained": true,
+    "OccupiedInteriorMultisetIdentical": true,
+    "AddedExteriorFootingTriangles": 64,
+    "PreviousSHA": "054f88453d91217d3c978c6e8f6c768dad46a1854c18d369aaf2eaad6f11a6ad",
+    "FinalSHA": "439eb5bcba07fcd23465493f6770cbd8807575de102fb8b0e51dab07e0a23459"
+  },
+  "IslandResearchKiosk_LOD1": {
+    "InteriorTriangleCount": 2918,
+    "OriginalCoordinatesAllRetained": true,
+    "OccupiedInteriorMultisetIdentical": true,
+    "AddedExteriorFootingTriangles": 16,
+    "PreviousSHA": "8411579e303f23cf4b328d0d895fa3b1886607fd258a7f84e086d4e4c4de2140",
+    "FinalSHA": "defed648423963270e1b1272feeb8345cf3ac6d6e58efe12dc88f2d211f657be"
+  },
+  "IslandServiceKiosk": {
+    "InteriorTriangleCount": 4042,
+    "OriginalCoordinatesAllRetained": true,
+    "OccupiedInteriorMultisetIdentical": true,
+    "AddedExteriorFootingTriangles": 64,
+    "PreviousSHA": "6690e7e83cd9a4923a8d0be79ae79cad51f8e82dd161b9b9755a01a29bfc5589",
+    "FinalSHA": "2b7496b6e136b90833c40e434ed70ca4827be7c3e7f37234cb58bd5d2f71b62e"
+  },
+  "IslandServiceKiosk_LOD1": {
+    "InteriorTriangleCount": 2230,
+    "OriginalCoordinatesAllRetained": true,
+    "OccupiedInteriorMultisetIdentical": true,
+    "AddedExteriorFootingTriangles": 16,
+    "PreviousSHA": "3bf0bf9ad68b5d6a02c9e27365d4095133c011528ded0764437399965b392d6e",
+    "FinalSHA": "65d119d5de130e7b0c809b96724336f84c356ecdd6927af9610fb3af28b1a399"
+  }
+}

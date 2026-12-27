@@ -1,0 +1,4 @@
+# Ocean authored checkpoint 04
+
+Eleven new or comprehensively revised visual model families: four original fictional toy-like cosmetic equipment shells, three modular underwater ruins, two redesigned wooden shop exteriors (approved interiors unchanged), giant clam and sponge chimneys. Includes separate static MenuGuppyModel title derivative and corrected flowering shrub from checkpoint03. Three proposed collision GLBs are candidate geometry only, not active. Native QA helper and audit are read-only preparation for explicit unpublished Studio copies. No content IDs, live deployment or native admission. 
+All GLBs independently checked for self-contained buffers/images and strict per-mesh <20,000 triangle limit. Near/LOD exact artist evidence and editable files included. Earlier checkpoint packages immutable.

@@ -1,0 +1,1624 @@
+[
+  {
+    "Key": "Terrain_Scenic_SteppedPavement_A",
+    "LOD": 0,
+    "Path": "Terrain_Scenic_SteppedPavement_A.glb",
+    "Sha256": "58afa247101efdb037ddc62e924f5f946815846a961ec0efdc55ffb5c565fc01",
+    "Triangles": 2340,
+    "Meshes": 1,
+    "SourceClosedStoneComponents": 39,
+    "VerifiedRaisedSupportCount": 13,
+    "MaxRaisedSupportGapStuds": 0.0017025613784789062,
+    "Volume": 41.83857854908651,
+    "BoundsBlender": [
+      [
+        -4.593597,
+        -4.142343,
+        0.0
+      ],
+      [
+        4.536192,
+        4.296316,
+        1.551097
+      ]
+    ],
+    "HorizontalRadius": 5.784796457248825,
+    "OmittedMicroSurfacePieces": [],
+    "CollisionStatus": "Proposed authoring only; not active.",
+    "CollisionPath": "Terrain_Scenic_SteppedPavement_A_ProposedCollision.glb",
+    "CollisionSha256": "f1c0c17294a6bf7f01a4c8874de7ef19761f2b62e87f46253a6a482dc46e059f",
+    "ConvexCandidateCount": 33,
+    "ConvexCandidates": [
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_0_0",
+        "NearStone": "Paved_Step_0_0",
+        "Triangles": 60,
+        "Volume": 0.7733787604494812,
+        "MaxSourceVertexPlaneViolation": 1.816079020500183e-07,
+        "MaxHullSurfaceNearestNear": 0.01322049181908369,
+        "BoundsBlender": [
+          [
+            -3.93663,
+            -3.751071,
+            0.0
+          ],
+          [
+            -2.33908,
+            -2.291692,
+            0.397059
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_0_1",
+        "NearStone": "Paved_Step_0_1",
+        "Triangles": 60,
+        "Volume": 0.9262133795368512,
+        "MaxSourceVertexPlaneViolation": 1.6117701306939125e-07,
+        "MaxHullSurfaceNearestNear": 0.010245262645184994,
+        "BoundsBlender": [
+          [
+            -2.17771,
+            -3.848157,
+            0.0
+          ],
+          [
+            -0.529274,
+            -2.299714,
+            0.409747
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_0_2",
+        "NearStone": "Paved_Step_0_2",
+        "Triangles": 60,
+        "Volume": 0.9538300467668812,
+        "MaxSourceVertexPlaneViolation": 1.6763806343078613e-07,
+        "MaxHullSurfaceNearestNear": 0.0063853515312075615,
+        "BoundsBlender": [
+          [
+            -0.451176,
+            -3.631971,
+            0.0
+          ],
+          [
+            1.680364,
+            -2.305895,
+            0.389209
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_0_3",
+        "NearStone": "Paved_Step_0_3",
+        "Triangles": 60,
+        "Volume": 0.9892411386428991,
+        "MaxSourceVertexPlaneViolation": 2.0116567611694336e-07,
+        "MaxHullSurfaceNearestNear": 0.005475939251482487,
+        "BoundsBlender": [
+          [
+            1.973947,
+            -3.732116,
+            0.0
+          ],
+          [
+            4.001416,
+            -2.254139,
+            0.400606
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_1_0",
+        "NearStone": "Paved_Step_1_0",
+        "Triangles": 60,
+        "Volume": 0.8190448652598795,
+        "MaxSourceVertexPlaneViolation": 6.688060238957405e-08,
+        "MaxHullSurfaceNearestNear": 0.014671657234430313,
+        "BoundsBlender": [
+          [
+            -3.848757,
+            -2.325197,
+            0.38
+          ],
+          [
+            -2.139907,
+            -0.840037,
+            0.751701
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_1_1",
+        "NearStone": "Paved_Step_1_1",
+        "Triangles": 60,
+        "Volume": 1.371910734903351,
+        "MaxSourceVertexPlaneViolation": 4.353933036327362e-08,
+        "MaxHullSurfaceNearestNear": 0.012109337374567986,
+        "BoundsBlender": [
+          [
+            -2.104747,
+            -2.366037,
+            0.38
+          ],
+          [
+            0.587878,
+            -0.859145,
+            0.765916
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_1_2",
+        "NearStone": "Paved_Step_1_2",
+        "Triangles": 60,
+        "Volume": 0.7687791197412094,
+        "MaxSourceVertexPlaneViolation": 1.2293457984924316e-07,
+        "MaxHullSurfaceNearestNear": 0.015035159885883331,
+        "BoundsBlender": [
+          [
+            0.967671,
+            -2.248815,
+            0.38
+          ],
+          [
+            2.610179,
+            -0.805213,
+            0.777117
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_2_0",
+        "NearStone": "Paved_Step_2_0",
+        "Triangles": 60,
+        "Volume": 0.8978609337307636,
+        "MaxSourceVertexPlaneViolation": 2.896413207054138e-07,
+        "MaxHullSurfaceNearestNear": 0.01472654938697815,
+        "BoundsBlender": [
+          [
+            -3.903692,
+            -0.865012,
+            0.76
+          ],
+          [
+            -2.131118,
+            0.625692,
+            1.151434
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_2_1",
+        "NearStone": "Paved_Step_2_1",
+        "Triangles": 60,
+        "Volume": 1.1322337437253966,
+        "MaxSourceVertexPlaneViolation": 7.721246220171452e-08,
+        "MaxHullSurfaceNearestNear": 0.014086032286286354,
+        "BoundsBlender": [
+          [
+            -2.127611,
+            -0.717211,
+            0.76
+          ],
+          [
+            0.156212,
+            0.676144,
+            1.171352
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_2_2",
+        "NearStone": "Paved_Step_2_2",
+        "Triangles": 60,
+        "Volume": 0.6131282084691447,
+        "MaxSourceVertexPlaneViolation": 1.0710209608078003e-07,
+        "MaxHullSurfaceNearestNear": 0.012903030961751938,
+        "BoundsBlender": [
+          [
+            0.459164,
+            -0.711429,
+            0.76
+          ],
+          [
+            1.780948,
+            0.63013,
+            1.172107
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_2_3",
+        "NearStone": "Paved_Step_2_3",
+        "Triangles": 60,
+        "Volume": 0.7951329250494742,
+        "MaxSourceVertexPlaneViolation": 1.1455267667770386e-07,
+        "MaxHullSurfaceNearestNear": 0.012691185809671879,
+        "BoundsBlender": [
+          [
+            1.9527,
+            -0.836921,
+            0.76
+          ],
+          [
+            3.862324,
+            0.548895,
+            1.120641
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_3_0",
+        "NearStone": "Paved_Step_3_0",
+        "Triangles": 60,
+        "Volume": 1.1978831643128482,
+        "MaxSourceVertexPlaneViolation": 1.0710209608078003e-07,
+        "MaxHullSurfaceNearestNear": 0.004952375311404467,
+        "BoundsBlender": [
+          [
+            -2.862645,
+            0.663839,
+            1.14
+          ],
+          [
+            -0.553568,
+            2.145418,
+            1.545813
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_3_1",
+        "NearStone": "Paved_Step_3_1",
+        "Triangles": 60,
+        "Volume": 0.6568957115418259,
+        "MaxSourceVertexPlaneViolation": 9.220093488693237e-08,
+        "MaxHullSurfaceNearestNear": 0.027961749583482742,
+        "BoundsBlender": [
+          [
+            -0.318174,
+            0.874226,
+            1.14
+          ],
+          [
+            1.294647,
+            2.146179,
+            1.510826
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Paved_Step_3_2",
+        "NearStone": "Paved_Step_3_2",
+        "Triangles": 60,
+        "Volume": 1.0571386521698751,
+        "MaxSourceVertexPlaneViolation": 5.21540641784668e-08,
+        "MaxHullSurfaceNearestNear": 0.01584249921143055,
+        "BoundsBlender": [
+          [
+            1.729346,
+            0.657298,
+            1.14
+          ],
+          [
+            3.64985,
+            2.228762,
+            1.551097
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Landing_0",
+        "NearStone": "Landing_0",
+        "Triangles": 60,
+        "Volume": 1.235338889038306,
+        "MaxSourceVertexPlaneViolation": 3.725290298461914e-07,
+        "MaxHullSurfaceNearestNear": 0.014197214506566525,
+        "BoundsBlender": [
+          [
+            -4.027403,
+            2.206942,
+            1.14
+          ],
+          [
+            -1.45095,
+            3.812305,
+            1.541112
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Landing_1",
+        "NearStone": "Landing_1",
+        "Triangles": 60,
+        "Volume": 0.9930279927438177,
+        "MaxSourceVertexPlaneViolation": 5.960464477539063e-08,
+        "MaxHullSurfaceNearestNear": 0.010427436791360378,
+        "BoundsBlender": [
+          [
+            -1.23244,
+            2.2145,
+            1.14
+          ],
+          [
+            0.802106,
+            3.715816,
+            1.541891
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_Landing_2",
+        "NearStone": "Landing_2",
+        "Triangles": 60,
+        "Volume": 0.797700535811351,
+        "MaxSourceVertexPlaneViolation": 6.210757419466972e-08,
+        "MaxHullSurfaceNearestNear": 0.008117003366351128,
+        "BoundsBlender": [
+          [
+            0.942319,
+            2.240511,
+            1.14
+          ],
+          [
+            2.625967,
+            3.76182,
+            1.530084
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Paved_S",
+        "NearStone": "BuriedRiser_Paved_Step_1_0",
+        "Triangles": 60,
+        "Volume": 0.791437654767571,
+        "MaxSourceVertexPlaneViolation": 1.825392246246338e-07,
+        "MaxHullSurfaceNearestNear": 0.008876428008079529,
+        "BoundsBlender": [
+          [
+            -3.731079,
+            -2.2267,
+            0.0
+          ],
+          [
+            -2.230723,
+            -0.874233,
+            0.436335
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Pav",
+        "NearStone": "BuriedRiser_Paved_Step_1_1",
+        "Triangles": 60,
+        "Volume": 1.3373489388923763,
+        "MaxSourceVertexPlaneViolation": 1.4901161193847656e-07,
+        "MaxHullSurfaceNearestNear": 0.01886671409010887,
+        "BoundsBlender": [
+          [
+            -1.981982,
+            -2.343894,
+            0.0
+          ],
+          [
+            0.518271,
+            -0.878392,
+            0.431804
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Pav.001",
+        "NearStone": "BuriedRiser_Paved_Step_1_2",
+        "Triangles": 60,
+        "Volume": 0.72106128170815,
+        "MaxSourceVertexPlaneViolation": 1.73225998878479e-07,
+        "MaxHullSurfaceNearestNear": 0.019926901906728745,
+        "BoundsBlender": [
+          [
+            1.057875,
+            -2.231556,
+            0.0
+          ],
+          [
+            2.543393,
+            -0.863688,
+            0.439796
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Pav.002",
+        "NearStone": "BuriedRiser_Paved_Step_2_0",
+        "Triangles": 60,
+        "Volume": 1.5603402957760295,
+        "MaxSourceVertexPlaneViolation": 5.587935447692871e-08,
+        "MaxHullSurfaceNearestNear": 0.032876670360565186,
+        "BoundsBlender": [
+          [
+            -3.786884,
+            -0.842696,
+            0.0
+          ],
+          [
+            -2.272828,
+            0.600491,
+            0.809081
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Pav.003",
+        "NearStone": "BuriedRiser_Paved_Step_2_1",
+        "Triangles": 60,
+        "Volume": 1.95026010434104,
+        "MaxSourceVertexPlaneViolation": 3.742752596735954e-08,
+        "MaxHullSurfaceNearestNear": 0.014192549511790276,
+        "BoundsBlender": [
+          [
+            -2.076536,
+            -0.676169,
+            0.0
+          ],
+          [
+            0.016143,
+            0.611351,
+            0.825985
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Pav.004",
+        "NearStone": "BuriedRiser_Paved_Step_2_2",
+        "Triangles": 60,
+        "Volume": 1.0726954133198519,
+        "MaxSourceVertexPlaneViolation": 9.778887033462524e-08,
+        "MaxHullSurfaceNearestNear": 0.03631959855556488,
+        "BoundsBlender": [
+          [
+            0.503055,
+            -0.650773,
+            0.0
+          ],
+          [
+            1.674732,
+            0.595087,
+            0.829945
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Pav.005",
+        "NearStone": "BuriedRiser_Paved_Step_2_3",
+        "Triangles": 60,
+        "Volume": 1.5355570643996423,
+        "MaxSourceVertexPlaneViolation": 1.434236764907837e-07,
+        "MaxHullSurfaceNearestNear": 0.036819618195295334,
+        "BoundsBlender": [
+          [
+            2.122737,
+            -0.81232,
+            0.0
+          ],
+          [
+            3.828537,
+            0.507518,
+            0.823625
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Pav.006",
+        "NearStone": "BuriedRiser_Paved_Step_3_0",
+        "Triangles": 60,
+        "Volume": 3.0694475919325495,
+        "MaxSourceVertexPlaneViolation": 8.381903171539307e-08,
+        "MaxHullSurfaceNearestNear": 0.06435096263885498,
+        "BoundsBlender": [
+          [
+            -2.755732,
+            0.734487,
+            0.0
+          ],
+          [
+            -0.623348,
+            2.128691,
+            1.213304
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Pav.007",
+        "NearStone": "BuriedRiser_Paved_Step_3_1",
+        "Triangles": 60,
+        "Volume": 1.8639106908983054,
+        "MaxSourceVertexPlaneViolation": 1.1734664440155029e-07,
+        "MaxHullSurfaceNearestNear": 0.00935403723269701,
+        "BoundsBlender": [
+          [
+            -0.240799,
+            0.90902,
+            0.0
+          ],
+          [
+            1.213937,
+            2.101468,
+            1.217262
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Pav.008",
+        "NearStone": "BuriedRiser_Paved_Step_3_2",
+        "Triangles": 60,
+        "Volume": 2.562392295449732,
+        "MaxSourceVertexPlaneViolation": 1.8463470041751862e-07,
+        "MaxHullSurfaceNearestNear": 0.05623122304677963,
+        "BoundsBlender": [
+          [
+            1.82169,
+            0.751165,
+            0.0
+          ],
+          [
+            3.558968,
+            2.140071,
+            1.217534
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Landing",
+        "NearStone": "BuriedRiser_Landing_0",
+        "Triangles": 60,
+        "Volume": 3.203333364859539,
+        "MaxSourceVertexPlaneViolation": 1.7508864402770996e-07,
+        "MaxHullSurfaceNearestNear": 0.011145764961838722,
+        "BoundsBlender": [
+          [
+            -3.867049,
+            2.238661,
+            0.0
+          ],
+          [
+            -1.56361,
+            3.734331,
+            1.219985
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Lan",
+        "NearStone": "BuriedRiser_Landing_1",
+        "Triangles": 60,
+        "Volume": 2.438797036383873,
+        "MaxSourceVertexPlaneViolation": 1.4528632164001465e-07,
+        "MaxHullSurfaceNearestNear": 0.05448952317237854,
+        "BoundsBlender": [
+          [
+            -1.071226,
+            2.296858,
+            0.0
+          ],
+          [
+            0.657434,
+            3.698848,
+            1.219751
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BuriedRiser_Lan.001",
+        "NearStone": "BuriedRiser_Landing_2",
+        "Triangles": 60,
+        "Volume": 2.0483013629186995,
+        "MaxSourceVertexPlaneViolation": 1.0803341865539551e-07,
+        "MaxHullSurfaceNearestNear": 0.025789160281419754,
+        "BoundsBlender": [
+          [
+            1.072332,
+            2.293061,
+            0.0
+          ],
+          [
+            2.521015,
+            3.690188,
+            1.212304
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BrokenBorderWest",
+        "NearStone": "BrokenBorderWest",
+        "Triangles": 60,
+        "Volume": 0.8955255672008781,
+        "MaxSourceVertexPlaneViolation": 2.715969458222389e-07,
+        "MaxHullSurfaceNearestNear": 0.011153112165629864,
+        "BoundsBlender": [
+          [
+            -4.593597,
+            -1.674456,
+            0.01
+          ],
+          [
+            -3.704371,
+            0.892151,
+            0.603933
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_BorderEast",
+        "NearStone": "BorderEast",
+        "Triangles": 60,
+        "Volume": 0.706505387556837,
+        "MaxSourceVertexPlaneViolation": 3.5762786865234375e-07,
+        "MaxHullSurfaceNearestNear": 0.02947591058909893,
+        "BoundsBlender": [
+          [
+            3.518661,
+            0.456657,
+            0.01
+          ],
+          [
+            4.383852,
+            2.651561,
+            0.578308
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_SteppedPavement_A__Collision_FallenSlab",
+        "NearStone": "FallenSlab",
+        "Triangles": 60,
+        "Volume": 0.5698494976102523,
+        "MaxSourceVertexPlaneViolation": 2.123415470123291e-07,
+        "MaxHullSurfaceNearestNear": 0.013074200600385666,
+        "BoundsBlender": [
+          [
+            -4.429462,
+            2.456537,
+            0.02
+          ],
+          [
+            -2.78263,
+            4.296316,
+            0.329112
+          ]
+        ]
+      }
+    ],
+    "NearOnlyVisualMicroPieces": [
+      "ErosionChip_0",
+      "ErosionChip_1",
+      "ErosionChip_2",
+      "ErosionChip_3",
+      "ErosionChip_4",
+      "ErosionChip_5"
+    ]
+  },
+  {
+    "Key": "Terrain_Scenic_SteppedPavement_A",
+    "LOD": 1,
+    "Path": "Terrain_Scenic_SteppedPavement_A_LOD1.glb",
+    "Sha256": "934ba9c926f14a0a3fd47a4a2c65183140da671097f2042aa35106094fa31cc1",
+    "Triangles": 1452,
+    "Meshes": 1,
+    "SourceClosedStoneComponents": 33,
+    "VerifiedRaisedSupportCount": 13,
+    "MaxRaisedSupportGapStuds": 0.0017025613784789062,
+    "Volume": 40.23373558077156,
+    "BoundsBlender": [
+      [
+        -4.593597,
+        -3.848157,
+        0.0
+      ],
+      [
+        4.383852,
+        4.296316,
+        1.551097
+      ]
+    ],
+    "HorizontalRadius": 5.784796457248825,
+    "OmittedMicroSurfacePieces": [
+      "ErosionChip_0",
+      "ErosionChip_1",
+      "ErosionChip_2",
+      "ErosionChip_3",
+      "ErosionChip_4",
+      "ErosionChip_5"
+    ],
+    "CollisionStatus": "Proposed authoring only; not active."
+  },
+  {
+    "Key": "Terrain_Scenic_CollapsedWall_A",
+    "LOD": 0,
+    "Path": "Terrain_Scenic_CollapsedWall_A.glb",
+    "Sha256": "d9a7db1bfe35e5cd5503d41d3b4d7b04026b6770bf50fb44b5e2be1ecac6adc5",
+    "Triangles": 1560,
+    "Meshes": 1,
+    "SourceClosedStoneComponents": 26,
+    "VerifiedRaisedSupportCount": 11,
+    "MaxRaisedSupportGapStuds": 0.0012340259552001687,
+    "Volume": 22.74230069419689,
+    "BoundsBlender": [
+      [
+        -4.939671,
+        -3.278999,
+        0.0
+      ],
+      [
+        4.756319,
+        2.088735,
+        3.151769
+      ]
+    ],
+    "HorizontalRadius": 5.081991981898055,
+    "OmittedMicroSurfacePieces": [],
+    "CollisionStatus": "Proposed authoring only; not active.",
+    "CollisionPath": "Terrain_Scenic_CollapsedWall_A_ProposedCollision.glb",
+    "CollisionSha256": "2bea86560955a4a7d55e7c07763d676171ae9dbefc3ed924859913984ca86f12",
+    "ConvexCandidateCount": 20,
+    "ConvexCandidates": [
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_BuriedFoot_0",
+        "NearStone": "BuriedFoot_0",
+        "Triangles": 60,
+        "Volume": 1.124731514325242,
+        "MaxSourceVertexPlaneViolation": 2.384185791015625e-07,
+        "MaxHullSurfaceNearestNear": 0.01717127114534378,
+        "BoundsBlender": [
+          [
+            -4.939671,
+            -1.763585,
+            0.0
+          ],
+          [
+            -2.684995,
+            0.05142,
+            0.465574
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_WallCourse_0_0",
+        "NearStone": "WallCourse_0_0",
+        "Triangles": 60,
+        "Volume": 1.307531326373363,
+        "MaxSourceVertexPlaneViolation": 3.7439167499542236e-07,
+        "MaxHullSurfaceNearestNear": 0.030313897877931595,
+        "BoundsBlender": [
+          [
+            -4.840512,
+            -1.57156,
+            0.42
+          ],
+          [
+            -3.024592,
+            -0.087838,
+            1.267665
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_WallCourse_0_1",
+        "NearStone": "WallCourse_0_1",
+        "Triangles": 60,
+        "Volume": 1.457990585004308,
+        "MaxSourceVertexPlaneViolation": 3.7997961044311523e-07,
+        "MaxHullSurfaceNearestNear": 0.014460710808634758,
+        "BoundsBlender": [
+          [
+            -4.712574,
+            -1.59927,
+            1.22
+          ],
+          [
+            -2.765613,
+            0.018534,
+            2.077462
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_BuriedFoot_1",
+        "NearStone": "BuriedFoot_1",
+        "Triangles": 60,
+        "Volume": 1.1256060706665367,
+        "MaxSourceVertexPlaneViolation": 1.5631667338311672e-07,
+        "MaxHullSurfaceNearestNear": 0.012845736928284168,
+        "BoundsBlender": [
+          [
+            -3.195282,
+            -0.911072,
+            0.0
+          ],
+          [
+            -0.926106,
+            0.803977,
+            0.460169
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_WallCourse_1_0",
+        "NearStone": "WallCourse_1_0",
+        "Triangles": 60,
+        "Volume": 1.3563811230571308,
+        "MaxSourceVertexPlaneViolation": 1.1548399925231934e-07,
+        "MaxHullSurfaceNearestNear": 0.031749945133924484,
+        "BoundsBlender": [
+          [
+            -3.096714,
+            -0.736713,
+            0.42
+          ],
+          [
+            -1.16347,
+            0.653273,
+            1.26542
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_WallCourse_1_1",
+        "NearStone": "WallCourse_1_1",
+        "Triangles": 60,
+        "Volume": 1.4631842382263944,
+        "MaxSourceVertexPlaneViolation": 9.406358003616333e-08,
+        "MaxHullSurfaceNearestNear": 0.013869871385395527,
+        "BoundsBlender": [
+          [
+            -2.95256,
+            -0.750791,
+            1.22
+          ],
+          [
+            -0.945288,
+            0.763714,
+            2.067715
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_WallCourse_1_2",
+        "NearStone": "WallCourse_1_2",
+        "Triangles": 60,
+        "Volume": 1.4003322728037202,
+        "MaxSourceVertexPlaneViolation": 1.1175870895385742e-07,
+        "MaxHullSurfaceNearestNear": 0.036072079092264175,
+        "BoundsBlender": [
+          [
+            -3.11451,
+            -0.699501,
+            2.02
+          ],
+          [
+            -1.202664,
+            0.749115,
+            2.878911
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_BuriedFoot_2",
+        "NearStone": "BuriedFoot_2",
+        "Triangles": 60,
+        "Volume": 1.0994938690511742,
+        "MaxSourceVertexPlaneViolation": 1.0058283805847168e-07,
+        "MaxHullSurfaceNearestNear": 0.029839864000678062,
+        "BoundsBlender": [
+          [
+            -1.162614,
+            -0.274476,
+            0.0
+          ],
+          [
+            0.895293,
+            1.118784,
+            0.462012
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_WallCourse_2_0",
+        "NearStone": "WallCourse_2_0",
+        "Triangles": 60,
+        "Volume": 1.3240998584412642,
+        "MaxSourceVertexPlaneViolation": 6.984919309616089e-08,
+        "MaxHullSurfaceNearestNear": 0.02379439026117325,
+        "BoundsBlender": [
+          [
+            -1.079153,
+            -0.174543,
+            0.42
+          ],
+          [
+            0.636735,
+            0.935239,
+            1.26417
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_WallCourse_2_1",
+        "NearStone": "WallCourse_2_1",
+        "Triangles": 60,
+        "Volume": 1.4548530516888611,
+        "MaxSourceVertexPlaneViolation": 1.0570511221885681e-07,
+        "MaxHullSurfaceNearestNear": 0.010783069767057896,
+        "BoundsBlender": [
+          [
+            -1.001628,
+            -0.196429,
+            1.22
+          ],
+          [
+            0.903907,
+            0.995232,
+            2.067817
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_BuriedFoot_3",
+        "NearStone": "BuriedFoot_3",
+        "Triangles": 60,
+        "Volume": 1.1496572390217066,
+        "MaxSourceVertexPlaneViolation": 1.5925616025924683e-07,
+        "MaxHullSurfaceNearestNear": 0.012362910434603691,
+        "BoundsBlender": [
+          [
+            0.737972,
+            -0.741587,
+            0.0
+          ],
+          [
+            3.0009,
+            0.948175,
+            0.464348
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_WallCourse_3_0",
+        "NearStone": "WallCourse_3_0",
+        "Triangles": 60,
+        "Volume": 1.3502669215390706,
+        "MaxSourceVertexPlaneViolation": 1.816079020500183e-07,
+        "MaxHullSurfaceNearestNear": 0.04216066002845764,
+        "BoundsBlender": [
+          [
+            0.872249,
+            -0.521706,
+            0.42
+          ],
+          [
+            2.706958,
+            0.817636,
+            1.271907
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_BuriedFoot_4",
+        "NearStone": "BuriedFoot_4",
+        "Triangles": 60,
+        "Volume": 1.0963695429432263,
+        "MaxSourceVertexPlaneViolation": 4.6168453991413116e-05,
+        "MaxHullSurfaceNearestNear": 0.01912432350218296,
+        "BoundsBlender": [
+          [
+            2.424199,
+            -1.696362,
+            0.0
+          ],
+          [
+            4.756319,
+            0.225232,
+            0.46531
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_WallCourse_4_0",
+        "NearStone": "WallCourse_4_0",
+        "Triangles": 60,
+        "Volume": 1.352619477867791,
+        "MaxSourceVertexPlaneViolation": 1.8975697457790375e-07,
+        "MaxHullSurfaceNearestNear": 0.04727741330862045,
+        "BoundsBlender": [
+          [
+            2.509007,
+            -1.476475,
+            0.42
+          ],
+          [
+            4.438519,
+            0.02062,
+            1.274614
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_WallCourse_4_1",
+        "NearStone": "WallCourse_4_1",
+        "Triangles": 60,
+        "Volume": 1.4352582831527008,
+        "MaxSourceVertexPlaneViolation": 3.9674341678619385e-07,
+        "MaxHullSurfaceNearestNear": 0.040637120604515076,
+        "BoundsBlender": [
+          [
+            2.71973,
+            -1.483495,
+            1.22
+          ],
+          [
+            4.661866,
+            0.077462,
+            2.075876
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_SurvivingCapLeft",
+        "NearStone": "SurvivingCapLeft",
+        "Triangles": 60,
+        "Volume": 0.7856344075810378,
+        "MaxSourceVertexPlaneViolation": 1.9551953300833702e-07,
+        "MaxHullSurfaceNearestNear": 0.014086463488638401,
+        "BoundsBlender": [
+          [
+            -3.187693,
+            -0.781162,
+            2.79
+          ],
+          [
+            -1.04903,
+            0.780025,
+            3.151769
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_CollapsedLintel",
+        "NearStone": "CollapsedLintel",
+        "Triangles": 60,
+        "Volume": 0.9529000284757198,
+        "MaxSourceVertexPlaneViolation": 2.8312206268310547e-07,
+        "MaxHullSurfaceNearestNear": 0.01595783606171608,
+        "BoundsBlender": [
+          [
+            0.827038,
+            -3.278999,
+            0.01
+          ],
+          [
+            2.943502,
+            -1.431961,
+            0.600929
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_FallenAshlarWest",
+        "NearStone": "FallenAshlarWest",
+        "Triangles": 60,
+        "Volume": 0.7848897269756281,
+        "MaxSourceVertexPlaneViolation": 2.384185791015625e-07,
+        "MaxHullSurfaceNearestNear": 0.019988790154457092,
+        "BoundsBlender": [
+          [
+            -3.837555,
+            -2.942679,
+            0.04
+          ],
+          [
+            -2.429622,
+            -1.654474,
+            0.85496
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_FallenAshlarEast",
+        "NearStone": "FallenAshlarEast",
+        "Triangles": 60,
+        "Volume": 0.6171432911781225,
+        "MaxSourceVertexPlaneViolation": 3.604218363761902e-07,
+        "MaxHullSurfaceNearestNear": 0.00913770217448473,
+        "BoundsBlender": [
+          [
+            3.278739,
+            -2.574336,
+            0.04
+          ],
+          [
+            4.598206,
+            -1.208266,
+            0.615473
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_CollapsedWall_A__Collision_SlumpedCap",
+        "NearStone": "SlumpedCap",
+        "Triangles": 60,
+        "Volume": 0.31847944733179256,
+        "MaxSourceVertexPlaneViolation": 5.960464477539063e-08,
+        "MaxHullSurfaceNearestNear": 0.008806693367660046,
+        "BoundsBlender": [
+          [
+            -0.139069,
+            -2.446212,
+            0.03
+          ],
+          [
+            1.391427,
+            -1.110174,
+            0.33768
+          ]
+        ]
+      }
+    ],
+    "NearOnlyVisualMicroPieces": [
+      "FallenChip_0",
+      "FallenChip_1",
+      "FallenChip_2",
+      "FallenChip_3",
+      "FallenChip_4",
+      "FallenChip_5"
+    ]
+  },
+  {
+    "Key": "Terrain_Scenic_CollapsedWall_A",
+    "LOD": 1,
+    "Path": "Terrain_Scenic_CollapsedWall_A_LOD1.glb",
+    "Sha256": "1ccf07932d385045c1b51fed3bc6ed9c96fb52cd8604f6e367b438f5a15573c8",
+    "Triangles": 880,
+    "Meshes": 1,
+    "SourceClosedStoneComponents": 20,
+    "VerifiedRaisedSupportCount": 11,
+    "MaxRaisedSupportGapStuds": 0.0012340259552001687,
+    "Volume": 21.811430787331314,
+    "BoundsBlender": [
+      [
+        -4.939671,
+        -3.278999,
+        0.0
+      ],
+      [
+        4.756319,
+        1.118784,
+        3.151769
+      ]
+    ],
+    "HorizontalRadius": 5.081991981898055,
+    "OmittedMicroSurfacePieces": [
+      "FallenChip_0",
+      "FallenChip_1",
+      "FallenChip_2",
+      "FallenChip_3",
+      "FallenChip_4",
+      "FallenChip_5"
+    ],
+    "CollisionStatus": "Proposed authoring only; not active."
+  },
+  {
+    "Key": "Terrain_Scenic_FoundationPlinths_A",
+    "LOD": 0,
+    "Path": "Terrain_Scenic_FoundationPlinths_A.glb",
+    "Sha256": "d071ea1044b9ce85b0d82a5739224823bc47abfd4e0680e5b9fd3164866dde64",
+    "Triangles": 1380,
+    "Meshes": 1,
+    "SourceClosedStoneComponents": 23,
+    "VerifiedRaisedSupportCount": 10,
+    "MaxRaisedSupportGapStuds": 0.0032648777961730713,
+    "Volume": 24.303703732359867,
+    "BoundsBlender": [
+      [
+        -4.417545,
+        -4.262259,
+        0.0
+      ],
+      [
+        4.220041,
+        3.463779,
+        3.54973
+      ]
+    ],
+    "HorizontalRadius": 4.582812816610449,
+    "OmittedMicroSurfacePieces": [],
+    "CollisionStatus": "Proposed authoring only; not active.",
+    "CollisionPath": "Terrain_Scenic_FoundationPlinths_A_ProposedCollision.glb",
+    "CollisionSha256": "81096e672a58731b6a44286f3b0330ecd1874503f15d883c0dc2a30c92c49373",
+    "ConvexCandidateCount": 17,
+    "ConvexCandidates": [
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_PlinthBase_0",
+        "NearStone": "PlinthBase_0",
+        "Triangles": 60,
+        "Volume": 2.3895365913289455,
+        "MaxSourceVertexPlaneViolation": 4.023313522338867e-07,
+        "MaxHullSurfaceNearestNear": 0.01933271251618862,
+        "BoundsBlender": [
+          [
+            -4.417545,
+            -0.610423,
+            0.0
+          ],
+          [
+            -1.398922,
+            2.110485,
+            0.437249
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_PlinthStep_0",
+        "NearStone": "PlinthStep_0",
+        "Triangles": 60,
+        "Volume": 1.453344612790649,
+        "MaxSourceVertexPlaneViolation": 8.940696716308594e-08,
+        "MaxHullSurfaceNearestNear": 0.0213154386729002,
+        "BoundsBlender": [
+          [
+            -4.091422,
+            -0.444058,
+            0.41
+          ],
+          [
+            -1.680654,
+            2.035782,
+            0.800141
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_BrokenPierSegment",
+        "NearStone": "BrokenPierSegment_0_0",
+        "Triangles": 60,
+        "Volume": 1.6699242492402842,
+        "MaxSourceVertexPlaneViolation": 2.812594175338745e-07,
+        "MaxHullSurfaceNearestNear": 0.05520628020167351,
+        "BoundsBlender": [
+          [
+            -3.684853,
+            0.017847,
+            0.76
+          ],
+          [
+            -2.084461,
+            1.496335,
+            1.73949
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_BrokenPierSeg",
+        "NearStone": "BrokenPierSegment_0_1",
+        "Triangles": 60,
+        "Volume": 1.473085701672086,
+        "MaxSourceVertexPlaneViolation": 1.685693860054016e-07,
+        "MaxHullSurfaceNearestNear": 0.042955558747053146,
+        "BoundsBlender": [
+          [
+            -3.536794,
+            0.048408,
+            1.67
+          ],
+          [
+            -2.092283,
+            1.424818,
+            2.640268
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_BrokenPierSeg.001",
+        "NearStone": "BrokenPierSegment_0_2",
+        "Triangles": 60,
+        "Volume": 1.228242554959113,
+        "MaxSourceVertexPlaneViolation": 2.5331974029541016e-07,
+        "MaxHullSurfaceNearestNear": 0.015239792875945568,
+        "BoundsBlender": [
+          [
+            -3.375175,
+            0.047381,
+            2.58
+          ],
+          [
+            -2.024313,
+            1.369112,
+            3.54973
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_PlinthBase_1",
+        "NearStone": "PlinthBase_1",
+        "Triangles": 60,
+        "Volume": 2.3210464877830623,
+        "MaxSourceVertexPlaneViolation": 2.086162567138672e-07,
+        "MaxHullSurfaceNearestNear": 0.014656598679721355,
+        "BoundsBlender": [
+          [
+            1.260544,
+            -0.28477,
+            0.0
+          ],
+          [
+            4.072787,
+            2.458629,
+            0.431006
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_PlinthStep_1",
+        "NearStone": "PlinthStep_1",
+        "Triangles": 60,
+        "Volume": 1.45090848279887,
+        "MaxSourceVertexPlaneViolation": 1.4901161193847656e-07,
+        "MaxHullSurfaceNearestNear": 0.021690551191568375,
+        "BoundsBlender": [
+          [
+            1.484087,
+            -0.02287,
+            0.41
+          ],
+          [
+            3.751121,
+            2.237409,
+            0.801801
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_BrokenPierSeg.002",
+        "NearStone": "BrokenPierSegment_1_0",
+        "Triangles": 60,
+        "Volume": 1.6531024553137195,
+        "MaxSourceVertexPlaneViolation": 1.4901161193847656e-07,
+        "MaxHullSurfaceNearestNear": 0.04862263426184654,
+        "BoundsBlender": [
+          [
+            1.8348,
+            0.348091,
+            0.76
+          ],
+          [
+            3.435334,
+            1.870029,
+            1.737846
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_BrokenPierSeg.003",
+        "NearStone": "BrokenPierSegment_1_1",
+        "Triangles": 60,
+        "Volume": 1.399626319143309,
+        "MaxSourceVertexPlaneViolation": 1.7881393432617188e-07,
+        "MaxHullSurfaceNearestNear": 0.03424769267439842,
+        "BoundsBlender": [
+          [
+            1.995072,
+            0.343768,
+            1.67
+          ],
+          [
+            3.47185,
+            1.768192,
+            2.652322
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_RemainingPierCap",
+        "NearStone": "RemainingPierCap",
+        "Triangles": 60,
+        "Volume": 1.0974657742540466,
+        "MaxSourceVertexPlaneViolation": 2.139713615179062e-07,
+        "MaxHullSurfaceNearestNear": 0.010181362740695477,
+        "BoundsBlender": [
+          [
+            1.604497,
+            0.019507,
+            2.57
+          ],
+          [
+            3.748939,
+            2.173535,
+            2.920282
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_PlinthBase_2",
+        "NearStone": "PlinthBase_2",
+        "Triangles": 60,
+        "Volume": 2.349813074313184,
+        "MaxSourceVertexPlaneViolation": 1.3969838619232178e-07,
+        "MaxHullSurfaceNearestNear": 0.03145137429237366,
+        "BoundsBlender": [
+          [
+            -1.007447,
+            -4.262259,
+            0.0
+          ],
+          [
+            2.029254,
+            -1.28713,
+            0.439667
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_PlinthStep_2",
+        "NearStone": "PlinthStep_2",
+        "Triangles": 60,
+        "Volume": 1.4551932159326268,
+        "MaxSourceVertexPlaneViolation": 2.6664201868698e-07,
+        "MaxHullSurfaceNearestNear": 0.012499075382947922,
+        "BoundsBlender": [
+          [
+            -0.772681,
+            -3.883538,
+            0.41
+          ],
+          [
+            1.823839,
+            -1.497138,
+            0.802605
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_BrokenPierSeg.004",
+        "NearStone": "BrokenPierSegment_2_0",
+        "Triangles": 60,
+        "Volume": 1.6541885829425707,
+        "MaxSourceVertexPlaneViolation": 9.726500138640404e-08,
+        "MaxHullSurfaceNearestNear": 0.03586909547448158,
+        "BoundsBlender": [
+          [
+            -0.288392,
+            -3.497295,
+            0.76
+          ],
+          [
+            1.282283,
+            -1.953633,
+            1.739449
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_FallenFrieze",
+        "NearStone": "FallenFrieze",
+        "Triangles": 60,
+        "Volume": 0.8811333949994581,
+        "MaxSourceVertexPlaneViolation": 1.0244548320770264e-07,
+        "MaxHullSurfaceNearestNear": 0.014546356163918972,
+        "BoundsBlender": [
+          [
+            -1.96641,
+            -1.204291,
+            0.025
+          ],
+          [
+            0.847455,
+            0.493789,
+            0.455901
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_DetachedPlinthEdg",
+        "NearStone": "DetachedPlinthEdge",
+        "Triangles": 60,
+        "Volume": 0.28189142862641026,
+        "MaxSourceVertexPlaneViolation": 2.7567148208618164e-07,
+        "MaxHullSurfaceNearestNear": 0.016470544040203094,
+        "BoundsBlender": [
+          [
+            -4.221579,
+            -1.785671,
+            0.01
+          ],
+          [
+            -2.74798,
+            -0.794164,
+            0.359232
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_CollapsedCapStone",
+        "NearStone": "CollapsedCapStone",
+        "Triangles": 60,
+        "Volume": 1.1209461888663614,
+        "MaxSourceVertexPlaneViolation": 2.989545464515686e-07,
+        "MaxHullSurfaceNearestNear": 0.035680003464221954,
+        "BoundsBlender": [
+          [
+            1.945197,
+            -2.010725,
+            0.04
+          ],
+          [
+            3.972821,
+            -0.051919,
+            0.563844
+          ]
+        ]
+      },
+      {
+        "Name": "Terrain_Scenic_FoundationPlinths_A__Collision_FoundationalRemna",
+        "NearStone": "FoundationalRemnant",
+        "Triangles": 60,
+        "Volume": 0.7964478704112862,
+        "MaxSourceVertexPlaneViolation": 2.3562461137771606e-07,
+        "MaxHullSurfaceNearestNear": 0.015038051642477512,
+        "BoundsBlender": [
+          [
+            -0.692355,
+            2.173448,
+            0.025
+          ],
+          [
+            0.9745,
+            3.463779,
+            0.540818
+          ]
+        ]
+      }
+    ],
+    "NearOnlyVisualMicroPieces": [
+      "BrokenChip_0",
+      "BrokenChip_1",
+      "BrokenChip_2",
+      "BrokenChip_3",
+      "BrokenChip_4",
+      "BrokenChip_5"
+    ]
+  },
+  {
+    "Key": "Terrain_Scenic_FoundationPlinths_A",
+    "LOD": 1,
+    "Path": "Terrain_Scenic_FoundationPlinths_A_LOD1.glb",
+    "Sha256": "dc7bb1f7a90951b133b00810c5ace6e30e11a727448f4d617d00e9ee21ed27e2",
+    "Triangles": 748,
+    "Meshes": 1,
+    "SourceClosedStoneComponents": 17,
+    "VerifiedRaisedSupportCount": 10,
+    "MaxRaisedSupportGapStuds": 0.0032648777961730713,
+    "Volume": 23.307849976283812,
+    "BoundsBlender": [
+      [
+        -4.417545,
+        -4.262259,
+        0.0
+      ],
+      [
+        4.072787,
+        3.463779,
+        3.54973
+      ]
+    ],
+    "HorizontalRadius": 4.582812816610449,
+    "OmittedMicroSurfacePieces": [
+      "BrokenChip_0",
+      "BrokenChip_1",
+      "BrokenChip_2",
+      "BrokenChip_3",
+      "BrokenChip_4",
+      "BrokenChip_5"
+    ],
+    "CollisionStatus": "Proposed authoring only; not active."
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "Habitat_GiantClam_A": {
+    "Triangles": 7328,
+    "MaxMeshTriangles": 2348,
+    "Meshes": 9,
+    "BoundsBlender": [
+      [
+        -2.3677148818969727,
+        -2.1166698932647705,
+        -0.08000001311302185
+      ],
+      [
+        2.3677148818969727,
+        2.3712499141693115,
+        4.005678176879883
+      ]
+    ],
+    "DegenerateTriangles": 0,
+    "SHA256": "8d5a4b158813718db706fedd911cd637100b15d38e321b5a4c7462174adf4322"
+  },
+  "Habitat_GiantClam_A_LOD1": {
+    "Triangles": 2776,
+    "MaxMeshTriangles": 924,
+    "Meshes": 9,
+    "BoundsBlender": [
+      [
+        -2.369835138320923,
+        -1.948756217956543,
+        -0.08000001311302185
+      ],
+      [
+        2.369835138320923,
+        2.3712499141693115,
+        4.005678176879883
+      ]
+    ],
+    "DegenerateTriangles": 0,
+    "SHA256": "b1ebabf9e08540291910510be4b94a3f5f0c5334421ce741104b2fe79ab6810b"
+  },
+  "Habitat_SpongeChimneys_A": {
+    "Triangles": 4076,
+    "MaxMeshTriangles": 626,
+    "Meshes": 10,
+    "BoundsBlender": [
+      [
+        -2.020780086517334,
+        -2.1166698932647705,
+        -0.08000001311302185
+      ],
+      [
+        2.0101518630981445,
+        1.805769681930542,
+        3.6360580921173096
+      ]
+    ],
+    "DegenerateTriangles": 0,
+    "SHA256": "4c122dbb4a325bc39e063f0623853827c0c6035be6fb3a9c8f3f013188cf5847"
+  },
+  "Habitat_SpongeChimneys_A_LOD1": {
+    "Triangles": 1460,
+    "MaxMeshTriangles": 230,
+    "Meshes": 10,
+    "BoundsBlender": [
+      [
+        -1.952254295349121,
+        -1.948756217956543,
+        -0.08000001311302185
+      ],
+      [
+        1.8992871046066284,
+        1.7013616561889648,
+        3.6360580921173096
+      ]
+    ],
+    "DegenerateTriangles": 0,
+    "SHA256": "6f273cf87618d24629ec872825c8febef392135a63067dff7db9a9c8a2813f08"
+  }
+}

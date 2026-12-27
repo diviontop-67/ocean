@@ -1,0 +1,927 @@
+{
+  "baseCheckpoint": "531d4c7b821ec2fc8a8271f471de4bf1959b751b",
+  "scope": "Additive original verified authored visual art and private native import preparation; no live activation/IDs.",
+  "completedModelFamilies": [
+    "ArcLance",
+    "BubbleRepeater",
+    "Habitat_GiantClam_A",
+    "Habitat_SpongeChimneys_A",
+    "IslandResearchKiosk",
+    "IslandServiceKiosk",
+    "SonicDisruptor",
+    "Terrain_Scenic_CollapsedWall_A",
+    "Terrain_Scenic_FoundationPlinths_A",
+    "Terrain_Scenic_SteppedPavement_A",
+    "TetherHarpoon"
+  ],
+  "supplementaryVisuals": [
+    "MenuGuppyModel",
+    "IslandShrub_A revised connected flower stems"
+  ],
+  "glbCount": 28,
+  "maxIndividualMeshTriangles": 5794,
+  "files": [
+    {
+      "path": "equipment/Actual_Equipment_Fit_AllRanks_game.json",
+      "bytes": 2719,
+      "sha256": "badbd37421c8737b0b91defcd4da74a9abee23ce7f3aa8eae54b6f5747ed7155"
+    },
+    {
+      "path": "equipment/Actual_Equipment_Fit_AllRanks_lod.json",
+      "bytes": 2714,
+      "sha256": "670da7b2e925de90472dcf44cafd57f8f97f0898e7301b62e563ade5f1f80df0"
+    },
+    {
+      "path": "equipment/ArcLance/ArcLance.glb",
+      "bytes": 85088,
+      "sha256": "54386db38c480d878ade79b1041dc69d052add99753e728508a174842f118055",
+      "meshes": 16,
+      "triangles": 1472,
+      "maxIndividualMeshTriangles": 324,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "equipment/ArcLance/ArcLance_Game.blend",
+      "bytes": 818532,
+      "sha256": "0c094c5086547d31f9a6601a3997103621eaac85406e24939ec433d80b2757fb"
+    },
+    {
+      "path": "equipment/ArcLance/ArcLance_LOD1.blend",
+      "bytes": 793388,
+      "sha256": "fe429bf0cc88f776016466d84735b9b17f05b4b59a450bc74353aaaab0df7189"
+    },
+    {
+      "path": "equipment/ArcLance/ArcLance_LOD1.glb",
+      "bytes": 70100,
+      "sha256": "a3849d5fbb534e36c4c50dc35d83705b52cae78ca737191a5f74db5834e5c309",
+      "meshes": 16,
+      "triangles": 968,
+      "maxIndividualMeshTriangles": 144,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "equipment/ArcLance/ArcLance_LOD1_manifest.json",
+      "bytes": 30354,
+      "sha256": "cf4294b81f63b59eb19424902e1d2e304e4cfc316fe784f148b661eec41447d2"
+    },
+    {
+      "path": "equipment/ArcLance/ArcLance_LOD1_reimport.json",
+      "bytes": 236,
+      "sha256": "133eee40adae74854222ded5a3fb5b61d42d7f1af48bcecf79e6f8f9717cf8ef"
+    },
+    {
+      "path": "equipment/ArcLance/ArcLance_LOD1_verification.json",
+      "bytes": 1055,
+      "sha256": "4e91efd591623502ca05ae7896598a650176e86cdd53b97197a7ef8c583f00a6"
+    },
+    {
+      "path": "equipment/ArcLance/ArcLance_Master.blend",
+      "bytes": 841592,
+      "sha256": "46a90eba15f26dad0ab7541667baff99ff367716c574ce4755c86fddbbf29fb4"
+    },
+    {
+      "path": "equipment/ArcLance/ArcLance_Master_artist_proof.json",
+      "bytes": 30364,
+      "sha256": "d8975724ab51bbf6c25af181031a6d86e637bcc987e9cad3b3941aa9c967345a"
+    },
+    {
+      "path": "equipment/ArcLance/ArcLance_manifest.json",
+      "bytes": 30388,
+      "sha256": "d542ab065bc3458aeaaea1311e480166b2929c3264eb3474fa8b68592ccd8742"
+    },
+    {
+      "path": "equipment/ArcLance/ArcLance_reimport.json",
+      "bytes": 237,
+      "sha256": "e01ac7b742991382d1be84d51f65054309948de66e29d8073f9c370831659b7d"
+    },
+    {
+      "path": "equipment/ArcLance/ArcLance_verification.json",
+      "bytes": 1056,
+      "sha256": "a356f5afe4b9b66473d46cf4090722b9ba44119522f560bfb49dee853ede3a9a"
+    },
+    {
+      "path": "equipment/BubbleRepeater/BubbleRepeater.glb",
+      "bytes": 105592,
+      "sha256": "76f7d5aa37789b2de0ad712698448c21faab188da88916328c0267401e6f76cc",
+      "meshes": 15,
+      "triangles": 3280,
+      "maxIndividualMeshTriangles": 384,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "equipment/BubbleRepeater/BubbleRepeater_Game.blend",
+      "bytes": 929176,
+      "sha256": "400f4cfdfb9fd88245deeaf73a0a48a50ef2edc539d7740fdb382b9385cfebdb"
+    },
+    {
+      "path": "equipment/BubbleRepeater/BubbleRepeater_LOD1.blend",
+      "bytes": 848060,
+      "sha256": "458ebad76061600d47b5f12b0085272df2f7cbfb48a2d6be7cb873aca7ca47db"
+    },
+    {
+      "path": "equipment/BubbleRepeater/BubbleRepeater_LOD1.glb",
+      "bytes": 70224,
+      "sha256": "e27c0a2d8eaa5ae6ecbb4d02197a1a0f2e05d30356a322a4613c7192593e090b",
+      "meshes": 15,
+      "triangles": 1696,
+      "maxIndividualMeshTriangles": 192,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "equipment/BubbleRepeater/BubbleRepeater_LOD1_manifest.json",
+      "bytes": 28195,
+      "sha256": "7bc7e2ce96c7642af65921276685b7b32586f75495ace382792f8b06cc9a39bb"
+    },
+    {
+      "path": "equipment/BubbleRepeater/BubbleRepeater_LOD1_reimport.json",
+      "bytes": 237,
+      "sha256": "72290a1f73015b7b52dc2bab4cda967ad12567602146040b6e185e82b604489e"
+    },
+    {
+      "path": "equipment/BubbleRepeater/BubbleRepeater_LOD1_verification.json",
+      "bytes": 1077,
+      "sha256": "eaa5a879ecf0277591d71778caf15342df8db64915a88b835caefd781a0ac885"
+    },
+    {
+      "path": "equipment/BubbleRepeater/BubbleRepeater_Master.blend",
+      "bytes": 983624,
+      "sha256": "01bbcbb0a84f17805fdef105747c75908cefe91dc6d3b4e1e91ab601d901af76"
+    },
+    {
+      "path": "equipment/BubbleRepeater/BubbleRepeater_Master_artist_proof.json",
+      "bytes": 28242,
+      "sha256": "1267c65344f330b7c2fbd0f97b9309bf6b2d398731cd7229c616ab74414ebbdd"
+    },
+    {
+      "path": "equipment/BubbleRepeater/BubbleRepeater_manifest.json",
+      "bytes": 28270,
+      "sha256": "6ef6a75ca3bb96165a7bd3a47e477cdb8522488af61dc08333a28dc294e71d20"
+    },
+    {
+      "path": "equipment/BubbleRepeater/BubbleRepeater_reimport.json",
+      "bytes": 237,
+      "sha256": "3c983963b6bee980b4cffcb8eb22ffd66d8aa6825573c6201a854170ec7b6733"
+    },
+    {
+      "path": "equipment/BubbleRepeater/BubbleRepeater_verification.json",
+      "bytes": 1077,
+      "sha256": "714eeb6e65d01cdb998e3409a836f3967aabf45a395bb1b0eba781dcadc8f3b1"
+    },
+    {
+      "path": "equipment/README_EQUIPMENT.md",
+      "bytes": 2786,
+      "sha256": "ba3a8647e9879086fb30f7c9ddf352f4321cab5b879820a4a44bc599f3bf12c7"
+    },
+    {
+      "path": "equipment/SonicDisruptor/SonicDisruptor.glb",
+      "bytes": 93888,
+      "sha256": "19485f400dfd51402bfbbc94bf2a2a9092c01ec60f02386cee8360bf91c023b0",
+      "meshes": 15,
+      "triangles": 2620,
+      "maxIndividualMeshTriangles": 384,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "equipment/SonicDisruptor/SonicDisruptor_Game.blend",
+      "bytes": 888724,
+      "sha256": "cce6a20426cbbc5352121e7fb11b1e9e47fb79460cde20d91e669b9d21f4294b"
+    },
+    {
+      "path": "equipment/SonicDisruptor/SonicDisruptor_LOD1.blend",
+      "bytes": 827204,
+      "sha256": "7662aeee31daadc1ced5c6176bd92a971e83e4bd296f78a4f62b3663ff34ddd6"
+    },
+    {
+      "path": "equipment/SonicDisruptor/SonicDisruptor_LOD1.glb",
+      "bytes": 64832,
+      "sha256": "a045dec57e23e510191625cddf956fd9bb585d17a3108c1c517694ea96d68a84",
+      "meshes": 15,
+      "triangles": 1396,
+      "maxIndividualMeshTriangles": 192,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "equipment/SonicDisruptor/SonicDisruptor_LOD1_manifest.json",
+      "bytes": 45377,
+      "sha256": "ccd5c90cad618aa7089ba8e7a42d6726d77c5295409918568162d8cbc4b098cd"
+    },
+    {
+      "path": "equipment/SonicDisruptor/SonicDisruptor_LOD1_reimport.json",
+      "bytes": 237,
+      "sha256": "c00d87294421078669b20cc188496f68f1f1c537bac54feb6238d252e6f048fc"
+    },
+    {
+      "path": "equipment/SonicDisruptor/SonicDisruptor_LOD1_verification.json",
+      "bytes": 1073,
+      "sha256": "aff5127fd2f104d926acc6de6fa5c58fdda469837dd839339411ae5b2d5dfc3f"
+    },
+    {
+      "path": "equipment/SonicDisruptor/SonicDisruptor_Master.blend",
+      "bytes": 939724,
+      "sha256": "24f7f9dc80e9013e2e302a4e644cc4770178fd3b824d9218fbc4dddaccb4039e"
+    },
+    {
+      "path": "equipment/SonicDisruptor/SonicDisruptor_Master_artist_proof.json",
+      "bytes": 45419,
+      "sha256": "5baf93001f5dbbedda2f132c85c0a268992a0dee911c158859a0e17991854a37"
+    },
+    {
+      "path": "equipment/SonicDisruptor/SonicDisruptor_manifest.json",
+      "bytes": 45346,
+      "sha256": "86891883852b83ff03b2ad19b5356110c130260e2fc22977c750b7372c9f1c43"
+    },
+    {
+      "path": "equipment/SonicDisruptor/SonicDisruptor_reimport.json",
+      "bytes": 237,
+      "sha256": "dddb4a4ab27fa9abf5b79fe8981b921b0f9638ec3d488fc3e68c3dbecdfef784"
+    },
+    {
+      "path": "equipment/SonicDisruptor/SonicDisruptor_verification.json",
+      "bytes": 1073,
+      "sha256": "0027fa7e4ffbc9315150854364ed69305288351d40b726ce6f5ece80e4358358"
+    },
+    {
+      "path": "equipment/SubmarineModuleRigManifest_CANDIDATE_REVIEW_ONLY.luau",
+      "bytes": 41206,
+      "sha256": "3a2a0f5683b85925da4694d05f160b5bca9e5ea42461da27deaf73bd0f0551ed"
+    },
+    {
+      "path": "equipment/TetherHarpoon/TetherHarpoon.glb",
+      "bytes": 100532,
+      "sha256": "7470cd8d0c30a1601efb9d86b44ffac236fa2589335f5ae2a845d80176e6a9e9",
+      "meshes": 13,
+      "triangles": 3204,
+      "maxIndividualMeshTriangles": 384,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "equipment/TetherHarpoon/TetherHarpoon_Game.blend",
+      "bytes": 846328,
+      "sha256": "8c40675f9b24c08ef3d8ff3255c6e3fc26702425d8fc963ef487cc47a69c952a"
+    },
+    {
+      "path": "equipment/TetherHarpoon/TetherHarpoon_LOD1.blend",
+      "bytes": 764228,
+      "sha256": "9aaf45e5ceff282cc3c76b841a19967532cd4d755d402a1a885b5d58036270e5"
+    },
+    {
+      "path": "equipment/TetherHarpoon/TetherHarpoon_LOD1.glb",
+      "bytes": 61156,
+      "sha256": "9967c8487482604646e409d975a72b0bd8679392df554f942fc19945333b15f1",
+      "meshes": 13,
+      "triangles": 1608,
+      "maxIndividualMeshTriangles": 192,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "equipment/TetherHarpoon/TetherHarpoon_LOD1_manifest.json",
+      "bytes": 25968,
+      "sha256": "98e284fd495b9bfd8c426568db093831965add80b221d21e0c512f1cbfe612de"
+    },
+    {
+      "path": "equipment/TetherHarpoon/TetherHarpoon_LOD1_reimport.json",
+      "bytes": 237,
+      "sha256": "d096cc5c628b0c4e34ace3210c436914b0cfdbbed4fa4fcf42dae47973b99011"
+    },
+    {
+      "path": "equipment/TetherHarpoon/TetherHarpoon_LOD1_verification.json",
+      "bytes": 1074,
+      "sha256": "86fb3fbd1502a09a11018058a7eb219b5bbf4d5930d054967221f6159eccad0f"
+    },
+    {
+      "path": "equipment/TetherHarpoon/TetherHarpoon_Master.blend",
+      "bytes": 904664,
+      "sha256": "40885df877828a147f2a5c932948cda4df54dd189aa9e3d902f785b3c6d3502d"
+    },
+    {
+      "path": "equipment/TetherHarpoon/TetherHarpoon_Master_artist_proof.json",
+      "bytes": 26027,
+      "sha256": "c46a7a04e52702b916b1708ae4323ac9ea1debe640009513a6959e8d5d152add"
+    },
+    {
+      "path": "equipment/TetherHarpoon/TetherHarpoon_manifest.json",
+      "bytes": 26014,
+      "sha256": "365577c3348a7f528855c484fefc004b40386ab3aeb57a8f03071714b0ca172f"
+    },
+    {
+      "path": "equipment/TetherHarpoon/TetherHarpoon_reimport.json",
+      "bytes": 237,
+      "sha256": "c5440f17bd4aff2ba9208d81fcd7c53a66b256af2f2edac32da474dc5159b298"
+    },
+    {
+      "path": "equipment/TetherHarpoon/TetherHarpoon_verification.json",
+      "bytes": 1074,
+      "sha256": "b32a5eed25fcdd303b8f4098b16110b5ed6b5de6c1143d472c07233b54f5f8e8"
+    },
+    {
+      "path": "equipment/equipment_stylized_integration_manifest.json",
+      "bytes": 24378,
+      "sha256": "88ec49026c24d17e1a200fa1627b12f7f7ce0b63b16eed94ad51a0bb10fc4c95"
+    },
+    {
+      "path": "fauna/models/Habitat_GiantClam_A.blend",
+      "bytes": 174161,
+      "sha256": "789b780dc17b5d7eb17b050484f232661afce376c12876d18da5e97e4ebce2ba"
+    },
+    {
+      "path": "fauna/models/Habitat_GiantClam_A.glb",
+      "bytes": 430176,
+      "sha256": "8d5a4b158813718db706fedd911cd637100b15d38e321b5a4c7462174adf4322",
+      "meshes": 9,
+      "triangles": 7328,
+      "maxIndividualMeshTriangles": 2348,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "fauna/models/Habitat_GiantClam_A_LOD1.blend",
+      "bytes": 127939,
+      "sha256": "1b838724d82816fae064f737acb371a5ab4aeecbdfdffcea620409f03ac26e54"
+    },
+    {
+      "path": "fauna/models/Habitat_GiantClam_A_LOD1.glb",
+      "bytes": 169588,
+      "sha256": "b1ebabf9e08540291910510be4b94a3f5f0c5334421ce741104b2fe79ab6810b",
+      "meshes": 9,
+      "triangles": 2776,
+      "maxIndividualMeshTriangles": 924,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "fauna/models/Habitat_SpongeChimneys_A.blend",
+      "bytes": 133731,
+      "sha256": "64b3b5f48d139f387e8bded41439a8f027bc5634332c42a69875ea47cad22fcb"
+    },
+    {
+      "path": "fauna/models/Habitat_SpongeChimneys_A.glb",
+      "bytes": 252564,
+      "sha256": "4c122dbb4a325bc39e063f0623853827c0c6035be6fb3a9c8f3f013188cf5847",
+      "meshes": 10,
+      "triangles": 4076,
+      "maxIndividualMeshTriangles": 626,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "fauna/models/Habitat_SpongeChimneys_A_LOD1.blend",
+      "bytes": 117928,
+      "sha256": "2dce919799018d28a1285de0c02e93513faa4ba820fb956970d4437d54478367"
+    },
+    {
+      "path": "fauna/models/Habitat_SpongeChimneys_A_LOD1.glb",
+      "bytes": 102140,
+      "sha256": "6f273cf87618d24629ec872825c8febef392135a63067dff7db9a9c8a2813f08",
+      "meshes": 10,
+      "triangles": 1460,
+      "maxIndividualMeshTriangles": 230,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "fauna/reports/FAUNA_ART_MANIFEST.json",
+      "bytes": 2359,
+      "sha256": "bd50dbe3bc74ce901856e0e6c9a47c6a67a03f38305602dec55d19d8d460ddb2"
+    },
+    {
+      "path": "fauna/reports/FAUNA_LOD_SURFACE_PROOF.json",
+      "bytes": 705,
+      "sha256": "ee2a8d5c0a53a768329846efcd37a32ee995b845df465154a7b8ebde33bc2b35"
+    },
+    {
+      "path": "fauna/reports/FAUNA_REIMPORT_PROOF.json",
+      "bytes": 1797,
+      "sha256": "d032451b467aa754b5ccf246a4c11b2f6d030ca24608012d7664e2b6111f6b85"
+    },
+    {
+      "path": "fauna/source/build_fauna.py",
+      "bytes": 11105,
+      "sha256": "bad19f3fe3b0eba5784d7a355df483ae08a33d43f776c357b93aa5e55fb34fa7"
+    },
+    {
+      "path": "fauna/source/verify_lod.py",
+      "bytes": 1422,
+      "sha256": "328cec4811e9486750a71fb84b2a7b623f3bdda764e37965d06eb1523dee1814"
+    },
+    {
+      "path": "island_revision/ISLAND_ART_MANIFEST.json",
+      "bytes": 4963,
+      "sha256": "dbed77ecdeb107133f8a79300e4c785a841458eebc5cd9c26de9daa95759f8d1"
+    },
+    {
+      "path": "island_revision/ISLAND_ART_REIMPORT_PROOF.json",
+      "bytes": 4460,
+      "sha256": "4d59534405460dc766540a4c994c90ec38c3b06d77eb08391807cf4a8105a2c5"
+    },
+    {
+      "path": "island_revision/models/IslandShrub_A.blend",
+      "bytes": 115470,
+      "sha256": "230cd0208d96d2e039c1915b838352f5fa308a7ca2cec3f80a282379bf355202"
+    },
+    {
+      "path": "island_revision/models/IslandShrub_A.glb",
+      "bytes": 131392,
+      "sha256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "meshes": 6,
+      "triangles": 1280,
+      "maxIndividualMeshTriangles": 400,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "island_revision/models/IslandShrub_A_LOD1.blend",
+      "bytes": 108723,
+      "sha256": "d92ab46b9ce557faf81d54e20204f414d65d26667dbac03874adac465ce06bdd"
+    },
+    {
+      "path": "island_revision/models/IslandShrub_A_LOD1.glb",
+      "bytes": 80280,
+      "sha256": "3853d6f787a7247bff8e552c9a76cc2c034a5ef0875ec57c296a57a060c06245",
+      "meshes": 6,
+      "triangles": 760,
+      "maxIndividualMeshTriangles": 400,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "island_revision/source/build_shared_island.py",
+      "bytes": 16167,
+      "sha256": "96a14b08b16aba280478af26c92eb19e2f7a0804b9c309c0eee2a3ed2fe9a258"
+    },
+    {
+      "path": "island_revision/source/verify_import.py",
+      "bytes": 2958,
+      "sha256": "910d378b07d229ef30a183bd2d6d8dd7c503a8eebf14ef9e4ab6db58fb8ff65a"
+    },
+    {
+      "path": "native_qa/OCEAN_NATIVE_IMPORT_ORDER.md",
+      "bytes": 11528,
+      "sha256": "11b7a843d276acd7ec8f43b5231fbcc45f95f3d25a76b7fcb35f7483099443f4"
+    },
+    {
+      "path": "native_qa/audit_fleet_and_equipment_names.luau",
+      "bytes": 1713,
+      "sha256": "33a295e256f04a6650220cd981e3040b8acc479020dbc62fbb63eac8e9be3a55"
+    },
+    {
+      "path": "native_qa/audit_world_bounds.py",
+      "bytes": 3173,
+      "sha256": "0d8da73e4e6cac99143d9355cde47fd116446f9552a1837f654ec433a96be802"
+    },
+    {
+      "path": "native_qa/fleet_equipment_legacy_name_audit.json",
+      "bytes": 41411,
+      "sha256": "55b636afcb2567a3e74ce52ec56fe0180a5b47117fcf184293701823a167a24f"
+    },
+    {
+      "path": "native_qa/submarine/DELIVERY_MANIFEST.json",
+      "bytes": 4528,
+      "sha256": "3c79d4dff6f39018a8661d905560620facd2435fb742f92255477c8a746c8502"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_GUPPY_01_LOD1.luau",
+      "bytes": 73208,
+      "sha256": "90ddc52cf6427c9809dac3ed959dd7a86f95d1799ceb5eb452de4fc02cf99935"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_GUPPY_01_LOD1.receipt.template.json",
+      "bytes": 5130,
+      "sha256": "bd0183ec57f2a71ede0daceecc8fdecfd5c7c3b5a185482e803d77786599cc96"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_GUPPY_01_Near.luau",
+      "bytes": 73372,
+      "sha256": "4fc74f0e6412c907c1c7cd97f567844f9d18f550dad5c320e1faf1ea016c731b"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_GUPPY_01_Near.receipt.template.json",
+      "bytes": 5130,
+      "sha256": "892a9ea8a07e3ab608ec7ef45476f7a855b9b11bc1783e1efcd22f15c6c8510a"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_KRAKEN_04_LOD1.luau",
+      "bytes": 62917,
+      "sha256": "4b76348129eafa3cbc3efaf82ded95871778eb6d648351e70e994e089930ecd9"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_KRAKEN_04_LOD1.receipt.template.json",
+      "bytes": 5157,
+      "sha256": "3794e5ae1cd8a1cc2efb9667b1c514379f8eb1377bc4ce87155ca1399ba5fa8e"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_KRAKEN_04_Near.luau",
+      "bytes": 62990,
+      "sha256": "c1a76844c3c9ed051c07fcb94cdd2a0682241cfb7a37b9e03f4bf3ab4c5fc9c1"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_KRAKEN_04_Near.receipt.template.json",
+      "bytes": 5157,
+      "sha256": "2ba0445203696838574ebd755be7a7e8950432b6f318de0cd4334efeb16a5bfb"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_MANTA_02_LOD1.luau",
+      "bytes": 52676,
+      "sha256": "7ac0812b0e4071c909531257fe05c1db1941142a3dc8dfbcfedac4a07d287c35"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_MANTA_02_LOD1.receipt.template.json",
+      "bytes": 4024,
+      "sha256": "4d36a3dbbffad872df234c1de3944d649d04238f44d7959a5fab9b2a9e12f74e"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_MANTA_02_Near.luau",
+      "bytes": 52691,
+      "sha256": "a1709a34b55a722c3f2f71f11b4b71aed0a9c3c51b14fd181bea8e436927a45a"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_MANTA_02_Near.receipt.template.json",
+      "bytes": 4024,
+      "sha256": "c92242166878ed35214bdaadf5a99c839166ae2dc01b9c4b489d376a4d00c47e"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_TORTOISE_03_LOD1.luau",
+      "bytes": 66607,
+      "sha256": "0a21284d126d6397652b99b7448348bab92995711d84529c83588c81c8c8b350"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_TORTOISE_03_LOD1.receipt.template.json",
+      "bytes": 5201,
+      "sha256": "9882651069aa8c60ca9ea9c8b1c5c9f24eefadeedc337e6672c0f0f20dbf6ac3"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_TORTOISE_03_Near.luau",
+      "bytes": 66613,
+      "sha256": "8a5ea89cedf1470f9b423990bd60d666f6b948908bc07454c47e2c44cc6b45dc"
+    },
+    {
+      "path": "native_qa/submarine/ImportContract_TORTOISE_03_Near.receipt.template.json",
+      "bytes": 5201,
+      "sha256": "5f5bf25719e1a84e9d5c1d38017c4d177db23a46e1bc39f8fd57488a6442ee36"
+    },
+    {
+      "path": "native_qa/submarine/NativeSubmarineImportVerifier.luau",
+      "bytes": 22800,
+      "sha256": "10d48939d841614d515a3e4ff6dee564b0b8982edc0187146c56b56e427b271c"
+    },
+    {
+      "path": "native_qa/submarine/README_PRIVATE_QA_IMPORT.md",
+      "bytes": 11226,
+      "sha256": "9da434f85e9b6df898e97fc857221295cb658939137a07a26df085a0f84d9c00"
+    },
+    {
+      "path": "native_qa/submarine/SubmarineImportIndex.luau",
+      "bytes": 34942,
+      "sha256": "f8c4e3a8642e5fb13e9603b75ab136b34259b45c29200f6f9912089a46474585"
+    },
+    {
+      "path": "native_qa/submarine/TempestTide_Submarine_NativeImportTool.rbxmx",
+      "bytes": 570885,
+      "sha256": "1780432e14cfd406b3e0d585eba089b51693e2286f235cd2d75bfa2b2fbd5d8f"
+    },
+    {
+      "path": "native_qa/submarine/generate_import_contract.py",
+      "bytes": 10681,
+      "sha256": "5ee9e30a5ed86acc68b45c00deced662d71b9ea7febc6882171fdf743fb2f56a"
+    },
+    {
+      "path": "native_qa/submarine/local_studio_tool_package_manifest.json",
+      "bytes": 1873,
+      "sha256": "cb29eb1975a648711ff79889cc4546ae772c4ea02b4693df677afecce5ec2129"
+    },
+    {
+      "path": "native_qa/submarine/package_local_studio_tool.py",
+      "bytes": 1986,
+      "sha256": "f212f6e953562db2b773b6b8159dec5d3c5a64d17fd0c762219a6d6a36191176"
+    },
+    {
+      "path": "native_qa/submarine/source_verification_report.json",
+      "bytes": 47628,
+      "sha256": "96840c759cd2ab09267dbed81f60121857dbed9f779e499c0f207dd710fdf58b"
+    },
+    {
+      "path": "native_qa/submarine/test_local_studio_tool_package.luau",
+      "bytes": 911,
+      "sha256": "99caeebd60bf02b027bb4223c8eb5d82ec14f7a410e25d080a8d81a2620e8b7e"
+    },
+    {
+      "path": "native_qa/submarine/test_native_submarine_import.luau",
+      "bytes": 14170,
+      "sha256": "87c0ebe736678943bddcd00a735e0ec1bd35bea5bd7eb03c82507e094e2a0acb"
+    },
+    {
+      "path": "native_qa/world_bounds_compatibility_audit.json",
+      "bytes": 40706,
+      "sha256": "21a5d108c60d8b0d9d97949f8ceb8157179a1cc4a0f9231489eff21c1430d8a0"
+    },
+    {
+      "path": "scenic_kit/README.md",
+      "bytes": 1828,
+      "sha256": "9917066ac765556dc2575b15115f811944424b75f12415cd5e6264dc4bcaba0a"
+    },
+    {
+      "path": "scenic_kit/models/Terrain_Scenic_CollapsedWall_A.blend",
+      "bytes": 886556,
+      "sha256": "77463856be333daa1349ffa18015b8e9769797fcb9ed0533b6f9f7b77aeb5216"
+    },
+    {
+      "path": "scenic_kit/models/Terrain_Scenic_CollapsedWall_A.glb",
+      "bytes": 107608,
+      "sha256": "d9a7db1bfe35e5cd5503d41d3b4d7b04026b6770bf50fb44b5e2be1ecac6adc5",
+      "meshes": 1,
+      "triangles": 1560,
+      "maxIndividualMeshTriangles": 1560,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "scenic_kit/models/Terrain_Scenic_CollapsedWall_A_LOD1.blend",
+      "bytes": 676132,
+      "sha256": "bbc8404ceb0fa3e87a330cc69a7fe6797b2b0d9de9ef6a50ee4fbf4790816de7"
+    },
+    {
+      "path": "scenic_kit/models/Terrain_Scenic_CollapsedWall_A_LOD1.glb",
+      "bytes": 61536,
+      "sha256": "1ccf07932d385045c1b51fed3bc6ed9c96fb52cd8604f6e367b438f5a15573c8",
+      "meshes": 1,
+      "triangles": 880,
+      "maxIndividualMeshTriangles": 880,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "scenic_kit/models/Terrain_Scenic_FoundationPlinths_A.blend",
+      "bytes": 841208,
+      "sha256": "d482e71185c851cb7f02966d98e4a21708e1c2cda8982b34fc5718315c67e1ac"
+    },
+    {
+      "path": "scenic_kit/models/Terrain_Scenic_FoundationPlinths_A.glb",
+      "bytes": 95784,
+      "sha256": "d071ea1044b9ce85b0d82a5739224823bc47abfd4e0680e5b9fd3164866dde64",
+      "meshes": 1,
+      "triangles": 1380,
+      "maxIndividualMeshTriangles": 1380,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "scenic_kit/models/Terrain_Scenic_FoundationPlinths_A_LOD1.blend",
+      "bytes": 655360,
+      "sha256": "b89db891941c7dde08b6cde4071747f69691815a4d438650f1df1ea255994687"
+    },
+    {
+      "path": "scenic_kit/models/Terrain_Scenic_FoundationPlinths_A_LOD1.glb",
+      "bytes": 53084,
+      "sha256": "dc7bb1f7a90951b133b00810c5ace6e30e11a727448f4d617d00e9ee21ed27e2",
+      "meshes": 1,
+      "triangles": 748,
+      "maxIndividualMeshTriangles": 748,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "scenic_kit/models/Terrain_Scenic_SteppedPavement_A.blend",
+      "bytes": 1083064,
+      "sha256": "1ebde8fa4f63a133bc1902675f8a1964fa2c6c058ef6ecf6e5d825c0bf32b948"
+    },
+    {
+      "path": "scenic_kit/models/Terrain_Scenic_SteppedPavement_A.glb",
+      "bytes": 158856,
+      "sha256": "58afa247101efdb037ddc62e924f5f946815846a961ec0efdc55ffb5c565fc01",
+      "meshes": 1,
+      "triangles": 2340,
+      "maxIndividualMeshTriangles": 2340,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "scenic_kit/models/Terrain_Scenic_SteppedPavement_A_LOD1.blend",
+      "bytes": 766144,
+      "sha256": "c1a59e5497001efa90bb272ee2240f4525240143b4f904ff3bbee2e92115af33"
+    },
+    {
+      "path": "scenic_kit/models/Terrain_Scenic_SteppedPavement_A_LOD1.glb",
+      "bytes": 98244,
+      "sha256": "934ba9c926f14a0a3fd47a4a2c65183140da671097f2042aa35106094fa31cc1",
+      "meshes": 1,
+      "triangles": 1452,
+      "maxIndividualMeshTriangles": 1452,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "scenic_kit/proposed_collision/Terrain_Scenic_CollapsedWall_A_ProposedCollision.glb",
+      "bytes": 87908,
+      "sha256": "2bea86560955a4a7d55e7c07763d676171ae9dbefc3ed924859913984ca86f12",
+      "meshes": 20,
+      "triangles": 1200,
+      "maxIndividualMeshTriangles": 60,
+      "role": "proposed collision only, not active"
+    },
+    {
+      "path": "scenic_kit/proposed_collision/Terrain_Scenic_FoundationPlinths_A_ProposedCollision.glb",
+      "bytes": 74956,
+      "sha256": "81096e672a58731b6a44286f3b0330ecd1874503f15d883c0dc2a30c92c49373",
+      "meshes": 17,
+      "triangles": 1020,
+      "maxIndividualMeshTriangles": 60,
+      "role": "proposed collision only, not active"
+    },
+    {
+      "path": "scenic_kit/proposed_collision/Terrain_Scenic_SteppedPavement_A_ProposedCollision.glb",
+      "bytes": 145356,
+      "sha256": "f1c0c17294a6bf7f01a4c8874de7ef19761f2b62e87f46253a6a482dc46e059f",
+      "meshes": 33,
+      "triangles": 1980,
+      "maxIndividualMeshTriangles": 60,
+      "role": "proposed collision only, not active"
+    },
+    {
+      "path": "scenic_kit/reports/Kit_SourceVerification.json",
+      "bytes": 43445,
+      "sha256": "6c5980ed229d1504fd0e1894bcbb7598504a4ceb66bfa34795b1806bb71ab07c"
+    },
+    {
+      "path": "scenic_kit/reports/ScenicKit_BinaryAndFreshImportVerification.json",
+      "bytes": 7293,
+      "sha256": "25982a0c90a3e41ffa5e6076120510616eb097e2d78fc39298e370499b5971d6"
+    },
+    {
+      "path": "scenic_kit/reports/ScenicKit_LOD_SurfaceVerification.json",
+      "bytes": 1399,
+      "sha256": "844e469bb060fdd2165fcf6f92722399fddf4ae5e83f577de34c7565991eb8d9"
+    },
+    {
+      "path": "scenic_kit/source/build_scenic_kit.py",
+      "bytes": 14279,
+      "sha256": "52818772f7d162f5128227fc1b3ace73f47f5c9ddf097945f24ed9bba98a4724"
+    },
+    {
+      "path": "scenic_kit/source/compare_scenic_lod.py",
+      "bytes": 1918,
+      "sha256": "2f9de97d0a8260b9e65a5301ad583d51d06fe0d4e318c1097be08c1e250883c2"
+    },
+    {
+      "path": "scenic_kit/source/verify_render_scenic_kit.py",
+      "bytes": 6628,
+      "sha256": "45db97d1a820166d234da9c2d2df0c580a02bf412501424f15cd85696ac6316f"
+    },
+    {
+      "path": "shop_revision/README.md",
+      "bytes": 6319,
+      "sha256": "7e0a0991c1b2650f9c24b4d5d871e2dc06deb7c5cf6152d74f435be75ff01d99"
+    },
+    {
+      "path": "shop_revision/assets/IslandResearchKiosk.blend",
+      "bytes": 3633210,
+      "sha256": "aabeb68d6796b288294c3cef917f84127375c65ab0ee059c2918b447b8e3e993"
+    },
+    {
+      "path": "shop_revision/assets/IslandResearchKiosk.glb",
+      "bytes": 1590468,
+      "sha256": "7ad02564bcbe41316e956847c6ae4551f48bf2f85cc4bc4aa046ca8ad998bf35",
+      "meshes": 19,
+      "triangles": 20054,
+      "maxIndividualMeshTriangles": 2448,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "shop_revision/assets/IslandResearchKiosk_LOD1.blend",
+      "bytes": 3597281,
+      "sha256": "6c431ba8527b3bd2ba9f65c272e51a6236cbc1b2cdec237caf4f4f9fe3bd71b4"
+    },
+    {
+      "path": "shop_revision/assets/IslandResearchKiosk_LOD1.glb",
+      "bytes": 956164,
+      "sha256": "3c14fc39a2df0be08f244229e4bd67d148283685fcee094763fbba31292bdd78",
+      "meshes": 19,
+      "triangles": 10182,
+      "maxIndividualMeshTriangles": 1800,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "shop_revision/assets/IslandServiceKiosk.blend",
+      "bytes": 3633897,
+      "sha256": "64d522c9da0f03ecd4396a40c0df855c1da6ac572c16f3f4633811f2757d2a80"
+    },
+    {
+      "path": "shop_revision/assets/IslandServiceKiosk.glb",
+      "bytes": 1557452,
+      "sha256": "3a7807413cb1fd58be5abc34ddb9728d6d88901233b030647e887dc152e407f4",
+      "meshes": 19,
+      "triangles": 19064,
+      "maxIndividualMeshTriangles": 3152,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "shop_revision/assets/IslandServiceKiosk_LOD1.blend",
+      "bytes": 3603693,
+      "sha256": "e996a204615ba7fc43d8f425b82e0f558a49620be8f9884136aab4f4ad056f41"
+    },
+    {
+      "path": "shop_revision/assets/IslandServiceKiosk_LOD1.glb",
+      "bytes": 962712,
+      "sha256": "1b95b5c85abe094a8cf7afb57cc0094d24d9ca455f7f7e4ca9576e3c9d40ba0e",
+      "meshes": 19,
+      "triangles": 10024,
+      "maxIndividualMeshTriangles": 1856,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "shop_revision/assets/Landmarks_Atlas_BaseColor.png",
+      "bytes": 1250135,
+      "sha256": "aa0201cf6c7af5c856d75592970ceae153be97882caca6d5ee3b3bf459cf1c1b"
+    },
+    {
+      "path": "shop_revision/assets/Landmarks_Atlas_Normal.png",
+      "bytes": 1124482,
+      "sha256": "2df912d29332339e21ca755aa465b5b40f1488af49347561835d5cdd494d26fc"
+    },
+    {
+      "path": "shop_revision/assets/Landmarks_Atlas_Roughness.png",
+      "bytes": 649387,
+      "sha256": "eabf218a0c11ab115e6004e97b80d80d05763644d19dd5b4c7025fefc3cae576"
+    },
+    {
+      "path": "shop_revision/assets/Shop_ExteriorPlankColor.png",
+      "bytes": 332589,
+      "sha256": "4932a1f066b58f71a0f53d1cad33e3dce5c05eacedb5b77c53f42d39db597986"
+    },
+    {
+      "path": "shop_revision/baseline/shop_approved_interior_geometry_proof.json",
+      "bytes": 1486,
+      "sha256": "3732fc0188796188aaf38f1d095d5d61c01bfe39847b43ea033897b12a6a55ca"
+    },
+    {
+      "path": "shop_revision/reports/IslandResearchKiosk.json",
+      "bytes": 17048,
+      "sha256": "83486973972f87de5d36d5d76b31a2326e5820f50b428579a41aa8a617a5e9d0"
+    },
+    {
+      "path": "shop_revision/reports/IslandResearchKiosk_LOD1.json",
+      "bytes": 15092,
+      "sha256": "5377099c549112a4a5029fbb17b197fa4f1a4cc1462727e82bf84192add6a57d"
+    },
+    {
+      "path": "shop_revision/reports/IslandServiceKiosk.json",
+      "bytes": 12897,
+      "sha256": "1405061c47941c9f5b87e03ba6df77e76c75c38734e3cd5fb0d7d57f33690bfb"
+    },
+    {
+      "path": "shop_revision/reports/IslandServiceKiosk_LOD1.json",
+      "bytes": 11561,
+      "sha256": "945668e0fc6196876a44330ecf72065ce7d2634a2d47579edf1ea8594a60b446"
+    },
+    {
+      "path": "shop_revision/reports/actual_roof_profile_proof.json",
+      "bytes": 14189,
+      "sha256": "b7a360939bb6ddb254c1725820e2bc60877132f72c72b9803da6b2929a3bdab8"
+    },
+    {
+      "path": "shop_revision/reports/shop_binary_validation.json",
+      "bytes": 6853,
+      "sha256": "98e2e45bba798c940ab94c856e865cd296a809223ffd2654689bbbefb7f1e022"
+    },
+    {
+      "path": "shop_revision/reports/shop_exterior_exact_validation.json",
+      "bytes": 6403,
+      "sha256": "683eada730665b30740a8c05beb6be9816a9d9dc6b58062296e3950ed9efd194"
+    },
+    {
+      "path": "shop_revision/source/landmarks.py",
+      "bytes": 30582,
+      "sha256": "b08ac8359e6ee108399ce3483a24c1b1c30ce3764088ad895ebb224ec470bbc8"
+    },
+    {
+      "path": "shop_revision/source/render_revision.py",
+      "bytes": 5333,
+      "sha256": "23273ec5f30ba7fffae59b83c835e8e62242df93939e25978a365b0397546a1b"
+    },
+    {
+      "path": "shop_revision/source/revise_shop_exteriors.py",
+      "bytes": 19445,
+      "sha256": "2a97b6e5f821465f596f92f8942266496d9e577932227327cc8dec8f73d06740"
+    },
+    {
+      "path": "shop_revision/source/roof_profile_proof.py",
+      "bytes": 1762,
+      "sha256": "5442b75e3736f1693fbef1cddfa270acf3a7625db0ccaec18e959c50382a85a0"
+    },
+    {
+      "path": "shop_revision/source/surface_hub_refit.py",
+      "bytes": 23414,
+      "sha256": "b8e3e2d75a28f01636bf9e84099fa89e10f01db34bf5d64fa054eb8c4d286829"
+    },
+    {
+      "path": "shop_revision/source/verify_binary.py",
+      "bytes": 3046,
+      "sha256": "aeb0fcf180a086e7bd1688bc0e4d4e5e7e4982bc022a303b0f41c414155a9340"
+    },
+    {
+      "path": "shop_revision/source/verify_exterior_revision.py",
+      "bytes": 7384,
+      "sha256": "6a31b1576456072e2427e7238e73f5039d722a7d216b6f503f75716ab817eae9"
+    },
+    {
+      "path": "title/MenuGuppyModel.glb",
+      "bytes": 1235244,
+      "sha256": "5bbd66b7c65711672d457da3fbdeb46e1ae23c064d927bfb611f47547380c27a",
+      "meshes": 139,
+      "triangles": 33592,
+      "maxIndividualMeshTriangles": 5794,
+      "role": "verified artist visual"
+    },
+    {
+      "path": "title/MenuGuppyModel_proof.json",
+      "bytes": 331,
+      "sha256": "1ac09754b21be31a71ba4e5c4b7e0852d43c1ee75bf8c5ec63e941d3fd391550"
+    }
+  ]
+}

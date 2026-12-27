@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "sameActualNodes": 181,
+  "sameMeshLeaves": 139,
+  "animations": 0,
+  "textureImages": 0,
+  "sourceNearSha256": "3d016a6da4442bc7d18645cfec730e9a7989b316eb0229c7d2373724d9bec7a1",
+  "sha256": "5bbd66b7c65711672d457da3fbdeb46e1ae23c064d927bfb611f47547380c27a",
+  "nativePublished": false,
+  "assetId": null
+}

@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "itemId": "TetherHarpoon",
+  "cosmeticOnly": true,
+  "gameEffectAliasNotAuthority": true,
+  "actualGltfNodes": 19,
+  "meshLeaves": 13,
+  "triangles": 1608,
+  "largestMeshTriangles": 192,
+  "textureMaps": 0,
+  "oneCoordinatedClip": true,
+  "animatedJoints": 1,
+  "actualAnimationChannels": 1,
+  "sampledFrames": 36,
+  "actualWorldVertexSamples": 46944,
+  "sourceBounds": [
+    [
+      -1.0714754372859012,
+      -0.5883702784776688,
+      0.0
+    ],
+    [
+      1.2102362841647103,
+      0.5883702859282494,
+      1.3639999441802502
+    ]
+  ],
+  "historicalDecorativeEnvelope": [
+    [
+      -1.1699999570846558,
+      -0.6671577095985413,
+      0.0
+    ],
+    [
+      1.315898060798645,
+      0.6671577095985413,
+      1.3899999856948853
+    ]
+  ],
+  "maxLocalTransformError": 3.6637359812630166e-15,
+  "maxCosmeticSampleError": 1.640795197627165e-08,
+  "maxActualRootTransformError": 3.6637359812630166e-15,
+  "glbSha256": "9967c8487482604646e409d975a72b0bd8679392df554f942fc19945333b15f1",
+  "assertionCount": 48173,
+  "nativeImportPending": true
+}

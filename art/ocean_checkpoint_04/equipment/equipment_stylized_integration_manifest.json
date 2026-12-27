@@ -1,0 +1,761 @@
+{
+  "scope": "Inert original decorative fantasy game visual skins, exact existing keys and cosmetic marker identities, no actual weapon mechanics/gameplay/publish",
+  "style": "STYLIZED_SOLID_NO_TEXTURE_IMAGES",
+  "nativePublished": false,
+  "actualAssetIds": null,
+  "selectedFleet": "Exact final stylized fleet revision",
+  "items": {
+    "BubbleRepeater": {
+      "exactNativeTemplatePath": "ReplicatedStorage.TempestTide.V12.Templates.Modules.BubbleRepeater",
+      "assetId": null,
+      "style": "Original stylized solid colors and decorative soft highlights only",
+      "gameProof": {
+        "status": "PASS",
+        "itemId": "BubbleRepeater",
+        "cosmeticOnly": true,
+        "gameEffectAliasNotAuthority": true,
+        "actualGltfNodes": 21,
+        "meshLeaves": 15,
+        "triangles": 3280,
+        "largestMeshTriangles": 384,
+        "textureMaps": 0,
+        "oneCoordinatedClip": true,
+        "animatedJoints": 1,
+        "actualAnimationChannels": 1,
+        "sampledFrames": 36,
+        "actualWorldVertexSamples": 84924,
+        "sourceBounds": [
+          [
+            -1.1175423140879026,
+            -0.5099999904632568,
+            0.0
+          ],
+          [
+            0.9879999998956919,
+            0.5099999904632568,
+            1.8400000035762787
+          ]
+        ],
+        "historicalDecorativeEnvelope": [
+          [
+            -1.3400003910064697,
+            -0.5600000023841858,
+            0.0
+          ],
+          [
+            1.1260000467300415,
+            0.5600000023841858,
+            1.9399999380111694
+          ]
+        ],
+        "maxLocalTransformError": 3.6637359812630166e-15,
+        "maxCosmeticSampleError": 2.7550592821001807e-08,
+        "maxActualRootTransformError": 3.6637359812630166e-15,
+        "glbSha256": "76f7d5aa37789b2de0ad712698448c21faab188da88916328c0267401e6f76cc",
+        "assertionCount": 86187,
+        "nativeImportPending": true
+      },
+      "lodProof": {
+        "status": "PASS",
+        "itemId": "BubbleRepeater",
+        "cosmeticOnly": true,
+        "gameEffectAliasNotAuthority": true,
+        "actualGltfNodes": 21,
+        "meshLeaves": 15,
+        "triangles": 1696,
+        "largestMeshTriangles": 192,
+        "textureMaps": 0,
+        "oneCoordinatedClip": true,
+        "animatedJoints": 1,
+        "actualAnimationChannels": 1,
+        "sampledFrames": 36,
+        "actualWorldVertexSamples": 52200,
+        "sourceBounds": [
+          [
+            -1.1094407911653867,
+            -0.5099999904632568,
+            0.0
+          ],
+          [
+            0.9829999748617411,
+            0.5099999904632568,
+            1.8400000035762787
+          ]
+        ],
+        "historicalDecorativeEnvelope": [
+          [
+            -1.3400003910064697,
+            -0.5600000023841858,
+            0.0
+          ],
+          [
+            1.1260000467300415,
+            0.5600000023841858,
+            1.9399999380111694
+          ]
+        ],
+        "maxLocalTransformError": 3.6637359812630166e-15,
+        "maxCosmeticSampleError": 2.7550592821001807e-08,
+        "maxActualRootTransformError": 3.6637359812630166e-15,
+        "glbSha256": "e27c0a2d8eaa5ae6ecbb4d02197a1a0f2e05d30356a322a4613c7192593e090b",
+        "assertionCount": 53463,
+        "nativeImportPending": true
+      },
+      "freshGameReimport": {
+        "status": "PASS",
+        "actualNodes": 21,
+        "actualTriangles": 3280,
+        "largestMeshTriangles": 384,
+        "meshLeaves": 15,
+        "actualFirstKeyFrame": 1.0,
+        "maxIdleRootError": 0,
+        "max36FrameSampleError": 0,
+        "nativeImportPending": true
+      },
+      "freshLodReimport": {
+        "status": "PASS",
+        "actualNodes": 21,
+        "actualTriangles": 1696,
+        "largestMeshTriangles": 192,
+        "meshLeaves": 15,
+        "actualFirstKeyFrame": 1.0,
+        "maxIdleRootError": 0,
+        "max36FrameSampleError": 0,
+        "nativeImportPending": true
+      },
+      "sourceFiles": {
+        "BubbleRepeater.glb": {
+          "sha256": "76f7d5aa37789b2de0ad712698448c21faab188da88916328c0267401e6f76cc",
+          "bytes": 105592
+        },
+        "BubbleRepeater_LOD1.glb": {
+          "sha256": "e27c0a2d8eaa5ae6ecbb4d02197a1a0f2e05d30356a322a4613c7192593e090b",
+          "bytes": 70224
+        },
+        "BubbleRepeater_Game.blend": {
+          "sha256": "400f4cfdfb9fd88245deeaf73a0a48a50ef2edc539d7740fdb382b9385cfebdb",
+          "bytes": 929176
+        },
+        "BubbleRepeater_LOD1.blend": {
+          "sha256": "458ebad76061600d47b5f12b0085272df2f7cbfb48a2d6be7cb873aca7ca47db",
+          "bytes": 848060
+        },
+        "BubbleRepeater_Master.blend": {
+          "sha256": "01bbcbb0a84f17805fdef105747c75908cefe91dc6d3b4e1e91ab601d901af76",
+          "bytes": 983624
+        },
+        "BubbleRepeater_manifest.json": {
+          "sha256": "6ef6a75ca3bb96165a7bd3a47e477cdb8522488af61dc08333a28dc294e71d20",
+          "bytes": 28270
+        },
+        "BubbleRepeater_LOD1_manifest.json": {
+          "sha256": "7bc7e2ce96c7642af65921276685b7b32586f75495ace382792f8b06cc9a39bb",
+          "bytes": 28195
+        },
+        "BubbleRepeater_verification.json": {
+          "sha256": "714eeb6e65d01cdb998e3409a836f3967aabf45a395bb1b0eba781dcadc8f3b1",
+          "bytes": 1077
+        },
+        "BubbleRepeater_LOD1_verification.json": {
+          "sha256": "eaa5a879ecf0277591d71778caf15342df8db64915a88b835caefd781a0ac885",
+          "bytes": 1077
+        }
+      }
+    },
+    "SonicDisruptor": {
+      "exactNativeTemplatePath": "ReplicatedStorage.TempestTide.V12.Templates.Modules.SonicDisruptor",
+      "assetId": null,
+      "style": "Original stylized solid colors and decorative soft highlights only",
+      "gameProof": {
+        "status": "PASS",
+        "itemId": "SonicDisruptor",
+        "cosmeticOnly": true,
+        "gameEffectAliasNotAuthority": true,
+        "actualGltfNodes": 23,
+        "meshLeaves": 15,
+        "triangles": 2620,
+        "largestMeshTriangles": 384,
+        "textureMaps": 0,
+        "oneCoordinatedClip": true,
+        "animatedJoints": 3,
+        "actualAnimationChannels": 3,
+        "sampledFrames": 36,
+        "actualWorldVertexSamples": 72936,
+        "sourceBounds": [
+          [
+            -0.8308846867346764,
+            -0.7099999785423279,
+            0.0
+          ],
+          [
+            0.8679999284887553,
+            0.7099999785423279,
+            1.3439999632537365
+          ]
+        ],
+        "historicalDecorativeEnvelope": [
+          [
+            -0.925000011920929,
+            -0.8000000715255737,
+            0.0
+          ],
+          [
+            0.900621771812439,
+            0.800000011920929,
+            1.3700000047683716
+          ]
+        ],
+        "maxLocalTransformError": 3.6637359812630166e-15,
+        "maxCosmeticSampleError": 5.434030203588236e-08,
+        "maxActualRootTransformError": 3.6637359812630166e-15,
+        "glbSha256": "19485f400dfd51402bfbbc94bf2a2a9092c01ec60f02386cee8360bf91c023b0",
+        "assertionCount": 75975,
+        "nativeImportPending": true
+      },
+      "lodProof": {
+        "status": "PASS",
+        "itemId": "SonicDisruptor",
+        "cosmeticOnly": true,
+        "gameEffectAliasNotAuthority": true,
+        "actualGltfNodes": 23,
+        "meshLeaves": 15,
+        "triangles": 1396,
+        "largestMeshTriangles": 192,
+        "textureMaps": 0,
+        "oneCoordinatedClip": true,
+        "animatedJoints": 3,
+        "actualAnimationChannels": 3,
+        "sampledFrames": 36,
+        "actualWorldVertexSamples": 46584,
+        "sourceBounds": [
+          [
+            -0.8249567067885399,
+            -0.7014754414558411,
+            0.0
+          ],
+          [
+            0.8679999284887553,
+            0.7014755010604858,
+            1.3439999632537365
+          ]
+        ],
+        "historicalDecorativeEnvelope": [
+          [
+            -0.925000011920929,
+            -0.8000000715255737,
+            0.0
+          ],
+          [
+            0.900621771812439,
+            0.800000011920929,
+            1.3700000047683716
+          ]
+        ],
+        "maxLocalTransformError": 3.6637359812630166e-15,
+        "maxCosmeticSampleError": 5.434030203588236e-08,
+        "maxActualRootTransformError": 3.6637359812630166e-15,
+        "glbSha256": "a045dec57e23e510191625cddf956fd9bb585d17a3108c1c517694ea96d68a84",
+        "assertionCount": 49623,
+        "nativeImportPending": true
+      },
+      "freshGameReimport": {
+        "status": "PASS",
+        "actualNodes": 23,
+        "actualTriangles": 2620,
+        "largestMeshTriangles": 384,
+        "meshLeaves": 15,
+        "actualFirstKeyFrame": 1.0,
+        "maxIdleRootError": 0,
+        "max36FrameSampleError": 0,
+        "nativeImportPending": true
+      },
+      "freshLodReimport": {
+        "status": "PASS",
+        "actualNodes": 23,
+        "actualTriangles": 1396,
+        "largestMeshTriangles": 192,
+        "meshLeaves": 15,
+        "actualFirstKeyFrame": 1.0,
+        "maxIdleRootError": 0,
+        "max36FrameSampleError": 0,
+        "nativeImportPending": true
+      },
+      "sourceFiles": {
+        "SonicDisruptor.glb": {
+          "sha256": "19485f400dfd51402bfbbc94bf2a2a9092c01ec60f02386cee8360bf91c023b0",
+          "bytes": 93888
+        },
+        "SonicDisruptor_LOD1.glb": {
+          "sha256": "a045dec57e23e510191625cddf956fd9bb585d17a3108c1c517694ea96d68a84",
+          "bytes": 64832
+        },
+        "SonicDisruptor_Game.blend": {
+          "sha256": "cce6a20426cbbc5352121e7fb11b1e9e47fb79460cde20d91e669b9d21f4294b",
+          "bytes": 888724
+        },
+        "SonicDisruptor_LOD1.blend": {
+          "sha256": "7662aeee31daadc1ced5c6176bd92a971e83e4bd296f78a4f62b3663ff34ddd6",
+          "bytes": 827204
+        },
+        "SonicDisruptor_Master.blend": {
+          "sha256": "24f7f9dc80e9013e2e302a4e644cc4770178fd3b824d9218fbc4dddaccb4039e",
+          "bytes": 939724
+        },
+        "SonicDisruptor_manifest.json": {
+          "sha256": "86891883852b83ff03b2ad19b5356110c130260e2fc22977c750b7372c9f1c43",
+          "bytes": 45346
+        },
+        "SonicDisruptor_LOD1_manifest.json": {
+          "sha256": "ccd5c90cad618aa7089ba8e7a42d6726d77c5295409918568162d8cbc4b098cd",
+          "bytes": 45377
+        },
+        "SonicDisruptor_verification.json": {
+          "sha256": "0027fa7e4ffbc9315150854364ed69305288351d40b726ce6f5ece80e4358358",
+          "bytes": 1073
+        },
+        "SonicDisruptor_LOD1_verification.json": {
+          "sha256": "aff5127fd2f104d926acc6de6fa5c58fdda469837dd839339411ae5b2d5dfc3f",
+          "bytes": 1073
+        }
+      }
+    },
+    "TetherHarpoon": {
+      "exactNativeTemplatePath": "ReplicatedStorage.TempestTide.V12.Templates.Modules.TetherHarpoon",
+      "assetId": null,
+      "style": "Original stylized solid colors and decorative soft highlights only",
+      "gameProof": {
+        "status": "PASS",
+        "itemId": "TetherHarpoon",
+        "cosmeticOnly": true,
+        "gameEffectAliasNotAuthority": true,
+        "actualGltfNodes": 19,
+        "meshLeaves": 13,
+        "triangles": 3204,
+        "largestMeshTriangles": 384,
+        "textureMaps": 0,
+        "oneCoordinatedClip": true,
+        "animatedJoints": 1,
+        "actualAnimationChannels": 1,
+        "sampledFrames": 36,
+        "actualWorldVertexSamples": 79596,
+        "sourceBounds": [
+          [
+            -1.0748346358561527,
+            -0.5929999873042107,
+            0.0
+          ],
+          [
+            1.2121134579461053,
+            0.5929999873042107,
+            1.3639999441802502
+          ]
+        ],
+        "historicalDecorativeEnvelope": [
+          [
+            -1.1699999570846558,
+            -0.6671577095985413,
+            0.0
+          ],
+          [
+            1.315898060798645,
+            0.6671577095985413,
+            1.3899999856948853
+          ]
+        ],
+        "maxLocalTransformError": 3.6637359812630166e-15,
+        "maxCosmeticSampleError": 1.640795197627165e-08,
+        "maxActualRootTransformError": 3.6637359812630166e-15,
+        "glbSha256": "7470cd8d0c30a1601efb9d86b44ffac236fa2589335f5ae2a845d80176e6a9e9",
+        "assertionCount": 80825,
+        "nativeImportPending": true
+      },
+      "lodProof": {
+        "status": "PASS",
+        "itemId": "TetherHarpoon",
+        "cosmeticOnly": true,
+        "gameEffectAliasNotAuthority": true,
+        "actualGltfNodes": 19,
+        "meshLeaves": 13,
+        "triangles": 1608,
+        "largestMeshTriangles": 192,
+        "textureMaps": 0,
+        "oneCoordinatedClip": true,
+        "animatedJoints": 1,
+        "actualAnimationChannels": 1,
+        "sampledFrames": 36,
+        "actualWorldVertexSamples": 46944,
+        "sourceBounds": [
+          [
+            -1.0714754372859012,
+            -0.5883702784776688,
+            0.0
+          ],
+          [
+            1.2102362841647103,
+            0.5883702859282494,
+            1.3639999441802502
+          ]
+        ],
+        "historicalDecorativeEnvelope": [
+          [
+            -1.1699999570846558,
+            -0.6671577095985413,
+            0.0
+          ],
+          [
+            1.315898060798645,
+            0.6671577095985413,
+            1.3899999856948853
+          ]
+        ],
+        "maxLocalTransformError": 3.6637359812630166e-15,
+        "maxCosmeticSampleError": 1.640795197627165e-08,
+        "maxActualRootTransformError": 3.6637359812630166e-15,
+        "glbSha256": "9967c8487482604646e409d975a72b0bd8679392df554f942fc19945333b15f1",
+        "assertionCount": 48173,
+        "nativeImportPending": true
+      },
+      "freshGameReimport": {
+        "status": "PASS",
+        "actualNodes": 19,
+        "actualTriangles": 3204,
+        "largestMeshTriangles": 384,
+        "meshLeaves": 13,
+        "actualFirstKeyFrame": 1.0,
+        "maxIdleRootError": 0,
+        "max36FrameSampleError": 0,
+        "nativeImportPending": true
+      },
+      "freshLodReimport": {
+        "status": "PASS",
+        "actualNodes": 19,
+        "actualTriangles": 1608,
+        "largestMeshTriangles": 192,
+        "meshLeaves": 13,
+        "actualFirstKeyFrame": 1.0,
+        "maxIdleRootError": 0,
+        "max36FrameSampleError": 0,
+        "nativeImportPending": true
+      },
+      "sourceFiles": {
+        "TetherHarpoon.glb": {
+          "sha256": "7470cd8d0c30a1601efb9d86b44ffac236fa2589335f5ae2a845d80176e6a9e9",
+          "bytes": 100532
+        },
+        "TetherHarpoon_LOD1.glb": {
+          "sha256": "9967c8487482604646e409d975a72b0bd8679392df554f942fc19945333b15f1",
+          "bytes": 61156
+        },
+        "TetherHarpoon_Game.blend": {
+          "sha256": "8c40675f9b24c08ef3d8ff3255c6e3fc26702425d8fc963ef487cc47a69c952a",
+          "bytes": 846328
+        },
+        "TetherHarpoon_LOD1.blend": {
+          "sha256": "9aaf45e5ceff282cc3c76b841a19967532cd4d755d402a1a885b5d58036270e5",
+          "bytes": 764228
+        },
+        "TetherHarpoon_Master.blend": {
+          "sha256": "40885df877828a147f2a5c932948cda4df54dd189aa9e3d902f785b3c6d3502d",
+          "bytes": 904664
+        },
+        "TetherHarpoon_manifest.json": {
+          "sha256": "365577c3348a7f528855c484fefc004b40386ab3aeb57a8f03071714b0ca172f",
+          "bytes": 26014
+        },
+        "TetherHarpoon_LOD1_manifest.json": {
+          "sha256": "98e284fd495b9bfd8c426568db093831965add80b221d21e0c512f1cbfe612de",
+          "bytes": 25968
+        },
+        "TetherHarpoon_verification.json": {
+          "sha256": "b32a5eed25fcdd303b8f4098b16110b5ed6b5de6c1143d472c07233b54f5f8e8",
+          "bytes": 1074
+        },
+        "TetherHarpoon_LOD1_verification.json": {
+          "sha256": "86fb3fbd1502a09a11018058a7eb219b5bbf4d5930d054967221f6159eccad0f",
+          "bytes": 1074
+        }
+      }
+    },
+    "ArcLance": {
+      "exactNativeTemplatePath": "ReplicatedStorage.TempestTide.V12.Templates.Modules.ArcLance",
+      "assetId": null,
+      "style": "Original stylized solid colors and decorative soft highlights only",
+      "gameProof": {
+        "status": "PASS",
+        "itemId": "ArcLance",
+        "cosmeticOnly": true,
+        "gameEffectAliasNotAuthority": true,
+        "actualGltfNodes": 24,
+        "meshLeaves": 16,
+        "triangles": 1472,
+        "largestMeshTriangles": 324,
+        "textureMaps": 0,
+        "oneCoordinatedClip": true,
+        "animatedJoints": 1,
+        "actualAnimationChannels": 1,
+        "sampledFrames": 36,
+        "actualWorldVertexSamples": 70416,
+        "sourceBounds": [
+          [
+            -1.0499999523162842,
+            -0.7840146720409393,
+            0.0
+          ],
+          [
+            1.094999965163007,
+            0.7840146720409393,
+            1.5240000300109386
+          ]
+        ],
+        "historicalDecorativeEnvelope": [
+          [
+            -1.25,
+            -0.8600000143051147,
+            0.0
+          ],
+          [
+            1.2360000610351562,
+            0.8600000143051147,
+            1.5500000715255737
+          ]
+        ],
+        "maxLocalTransformError": 3.6637359812630166e-15,
+        "maxCosmeticSampleError": 4.9913730839484804e-09,
+        "maxActualRootTransformError": 3.6637359812630166e-15,
+        "glbSha256": "54386db38c480d878ade79b1041dc69d052add99753e728508a174842f118055",
+        "assertionCount": 71744,
+        "nativeImportPending": true
+      },
+      "lodProof": {
+        "status": "PASS",
+        "itemId": "ArcLance",
+        "cosmeticOnly": true,
+        "gameEffectAliasNotAuthority": true,
+        "actualGltfNodes": 24,
+        "meshLeaves": 16,
+        "triangles": 968,
+        "largestMeshTriangles": 144,
+        "textureMaps": 0,
+        "oneCoordinatedClip": true,
+        "animatedJoints": 1,
+        "actualAnimationChannels": 1,
+        "sampledFrames": 36,
+        "actualWorldVertexSamples": 54216,
+        "sourceBounds": [
+          [
+            -1.0499999523162842,
+            -0.7718653082847595,
+            0.0
+          ],
+          [
+            1.094999965163007,
+            0.7718653082847595,
+            1.5240000300109386
+          ]
+        ],
+        "historicalDecorativeEnvelope": [
+          [
+            -1.25,
+            -0.8600000143051147,
+            0.0
+          ],
+          [
+            1.2360000610351562,
+            0.8600000143051147,
+            1.5500000715255737
+          ]
+        ],
+        "maxLocalTransformError": 3.6637359812630166e-15,
+        "maxCosmeticSampleError": 4.9913730839484804e-09,
+        "maxActualRootTransformError": 3.6637359812630166e-15,
+        "glbSha256": "a3849d5fbb534e36c4c50dc35d83705b52cae78ca737191a5f74db5834e5c309",
+        "assertionCount": 55544,
+        "nativeImportPending": true
+      },
+      "freshGameReimport": {
+        "status": "PASS",
+        "actualNodes": 24,
+        "actualTriangles": 1472,
+        "largestMeshTriangles": 324,
+        "meshLeaves": 16,
+        "actualFirstKeyFrame": 1.0,
+        "maxIdleRootError": 0,
+        "max36FrameSampleError": 0,
+        "nativeImportPending": true
+      },
+      "freshLodReimport": {
+        "status": "PASS",
+        "actualNodes": 24,
+        "actualTriangles": 968,
+        "largestMeshTriangles": 144,
+        "meshLeaves": 16,
+        "actualFirstKeyFrame": 1.0,
+        "maxIdleRootError": 0,
+        "max36FrameSampleError": 0,
+        "nativeImportPending": true
+      },
+      "sourceFiles": {
+        "ArcLance.glb": {
+          "sha256": "54386db38c480d878ade79b1041dc69d052add99753e728508a174842f118055",
+          "bytes": 85088
+        },
+        "ArcLance_LOD1.glb": {
+          "sha256": "a3849d5fbb534e36c4c50dc35d83705b52cae78ca737191a5f74db5834e5c309",
+          "bytes": 70100
+        },
+        "ArcLance_Game.blend": {
+          "sha256": "0c094c5086547d31f9a6601a3997103621eaac85406e24939ec433d80b2757fb",
+          "bytes": 818532
+        },
+        "ArcLance_LOD1.blend": {
+          "sha256": "fe429bf0cc88f776016466d84735b9b17f05b4b59a450bc74353aaaab0df7189",
+          "bytes": 793388
+        },
+        "ArcLance_Master.blend": {
+          "sha256": "46a90eba15f26dad0ab7541667baff99ff367716c574ce4755c86fddbbf29fb4",
+          "bytes": 841592
+        },
+        "ArcLance_manifest.json": {
+          "sha256": "d542ab065bc3458aeaaea1311e480166b2929c3264eb3474fa8b68592ccd8742",
+          "bytes": 30388
+        },
+        "ArcLance_LOD1_manifest.json": {
+          "sha256": "cf4294b81f63b59eb19424902e1d2e304e4cfc316fe784f148b661eec41447d2",
+          "bytes": 30354
+        },
+        "ArcLance_verification.json": {
+          "sha256": "a356f5afe4b9b66473d46cf4090722b9ba44119522f560bfb49dee853ede3a9a",
+          "bytes": 1056
+        },
+        "ArcLance_LOD1_verification.json": {
+          "sha256": "4e91efd591623502ca05ae7896598a650176e86cdd53b97197a7ef8c583f00a6",
+          "bytes": 1055
+        }
+      }
+    }
+  },
+  "fitActual_game": {
+    "proof": "Actual_Equipment_Fit_AllRanks_game.json",
+    "sha256": "badbd37421c8737b0b91defcd4da74a9abee23ce7f3aa8eae54b6f5747ed7155",
+    "frames": {
+      "GUPPY_01": {
+        "actualFleetPoseCount": 223,
+        "moduleVsStaticComparisons": 288,
+        "moduleVsMovingComparisons": 64224,
+        "modulePairComparisons": 7776,
+        "minimumActualPairAabbGapStuds": 2.2400002479553223,
+        "legalPairCountsByRank": {
+          "1": 1,
+          "2": 3,
+          "3": 6
+        },
+        "legalPairs": 6,
+        "pass": true
+      },
+      "MANTA_02": {
+        "actualFleetPoseCount": 112,
+        "moduleVsStaticComparisons": 288,
+        "moduleVsMovingComparisons": 32256,
+        "modulePairComparisons": 16848,
+        "minimumActualPairAabbGapStuds": 1.4259853959083557,
+        "legalPairCountsByRank": {
+          "1": 6,
+          "2": 10,
+          "3": 13
+        },
+        "legalPairs": 13,
+        "pass": true
+      },
+      "TORTOISE_03": {
+        "actualFleetPoseCount": 112,
+        "moduleVsStaticComparisons": 288,
+        "moduleVsMovingComparisons": 32256,
+        "modulePairComparisons": 20736,
+        "minimumActualPairAabbGapStuds": 4.071970462799072,
+        "legalPairCountsByRank": {
+          "1": 13,
+          "2": 15,
+          "3": 16
+        },
+        "legalPairs": 16,
+        "pass": true
+      },
+      "KRAKEN_04": {
+        "actualFleetPoseCount": 112,
+        "moduleVsStaticComparisons": 288,
+        "moduleVsMovingComparisons": 32256,
+        "modulePairComparisons": 20736,
+        "minimumActualPairAabbGapStuds": 4.631970405578613,
+        "legalPairCountsByRank": {
+          "1": 16,
+          "2": 16,
+          "3": 16
+        },
+        "legalPairs": 16,
+        "pass": true
+      }
+    }
+  },
+  "fitActual_lod": {
+    "proof": "Actual_Equipment_Fit_AllRanks_lod.json",
+    "sha256": "670da7b2e925de90472dcf44cafd57f8f97f0898e7301b62e563ade5f1f80df0",
+    "frames": {
+      "GUPPY_01": {
+        "actualFleetPoseCount": 223,
+        "moduleVsStaticComparisons": 288,
+        "moduleVsMovingComparisons": 64224,
+        "modulePairComparisons": 7776,
+        "minimumActualPairAabbGapStuds": 2.257049083709717,
+        "legalPairCountsByRank": {
+          "1": 1,
+          "2": 3,
+          "3": 6
+        },
+        "legalPairs": 6,
+        "pass": true
+      },
+      "MANTA_02": {
+        "actualFleetPoseCount": 112,
+        "moduleVsStaticComparisons": 288,
+        "moduleVsMovingComparisons": 32256,
+        "modulePairComparisons": 16848,
+        "minimumActualPairAabbGapStuds": 1.4466592669487,
+        "legalPairCountsByRank": {
+          "1": 6,
+          "2": 10,
+          "3": 13
+        },
+        "legalPairs": 13,
+        "pass": true
+      },
+      "TORTOISE_03": {
+        "actualFleetPoseCount": 112,
+        "moduleVsStaticComparisons": 288,
+        "moduleVsMovingComparisons": 32256,
+        "modulePairComparisons": 20736,
+        "minimumActualPairAabbGapStuds": 4.096269130706787,
+        "legalPairCountsByRank": {
+          "1": 13,
+          "2": 15,
+          "3": 16
+        },
+        "legalPairs": 16,
+        "pass": true
+      },
+      "KRAKEN_04": {
+        "actualFleetPoseCount": 112,
+        "moduleVsStaticComparisons": 288,
+        "moduleVsMovingComparisons": 32256,
+        "modulePairComparisons": 20736,
+        "minimumActualPairAabbGapStuds": 4.656269073486328,
+        "legalPairCountsByRank": {
+          "1": 16,
+          "2": 16,
+          "3": 16
+        },
+        "legalPairs": 16,
+        "pass": true
+      }
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "Checks": 10770,
+  "AllAssets": {
+    "IslandResearchKiosk": {
+      "ApprovedOccupiedTriangleCount": 5106,
+      "ExactGeometryMaterialUVMultiset": true,
+      "CompleteGeometryBelow5_35TriangleCount": 10540,
+      "AllOriginalLowerGeometryRetained": true,
+      "NewLowerExteriorOnlyTriangles": 1264,
+      "NewLowerExteriorTriangleUniqueChecks": 1264,
+      "AdditionalShoulderComparedRays": 72,
+      "FormerlyClearShoulderRaysPreserved": 70,
+      "BoundsOld": [
+        [
+          -8.609999656677246,
+          -6.010000228881836,
+          -0.2800000011920929
+        ],
+        [
+          8.609999656677246,
+          6.22599983215332,
+          8.90999984741211
+        ]
+      ],
+      "BoundsNew": [
+        [
+          -8.609999656677246,
+          -6.010000228881836,
+          -0.2800000011920929
+        ],
+        [
+          8.610000610351562,
+          6.22599983215332,
+          8.90999984741211
+        ]
+      ],
+      "MaxBoundDeviation": 9.5367431640625e-07,
+      "ActualMarker": {
+        "IslandResearchKiosk": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "KioskInteract": [
+          0.0,
+          5.800000190734863,
+          0.0
+        ]
+      },
+      "ClearNPCAvatarAndVisitorRays": 364,
+      "ActualRoofCoverRays": 441,
+      "TotalTriangles": 20054,
+      "MaxMesh": 2448,
+      "OldDegenerateTriangleCount": 384,
+      "NewDegenerateTriangleCount": 384,
+      "OriginalSHA": "439eb5bcba07fcd23465493f6770cbd8807575de102fb8b0e51dab07e0a23459",
+      "NewSHA": "7ad02564bcbe41316e956847c6ae4551f48bf2f85cc4bc4aa046ca8ad998bf35"
+    },
+    "IslandResearchKiosk_LOD1": {
+      "ApprovedOccupiedTriangleCount": 2934,
+      "ExactGeometryMaterialUVMultiset": true,
+      "CompleteGeometryBelow5_35TriangleCount": 4640,
+      "AllOriginalLowerGeometryRetained": true,
+      "NewLowerExteriorOnlyTriangles": 544,
+      "NewLowerExteriorTriangleUniqueChecks": 544,
+      "AdditionalShoulderComparedRays": 72,
+      "FormerlyClearShoulderRaysPreserved": 70,
+      "BoundsOld": [
+        [
+          -8.609999656677246,
+          -6.010000228881836,
+          -0.2800000011920929
+        ],
+        [
+          8.609999656677246,
+          6.22599983215332,
+          8.90999984741211
+        ]
+      ],
+      "BoundsNew": [
+        [
+          -8.609999656677246,
+          -6.010000228881836,
+          -0.2800000011920929
+        ],
+        [
+          8.610000610351562,
+          6.22599983215332,
+          8.90999984741211
+        ]
+      ],
+      "MaxBoundDeviation": 9.5367431640625e-07,
+      "ActualMarker": {
+        "IslandResearchKiosk": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "KioskInteract": [
+          0.0,
+          5.800000190734863,
+          0.0
+        ]
+      },
+      "ClearNPCAvatarAndVisitorRays": 364,
+      "ActualRoofCoverRays": 441,
+      "TotalTriangles": 10182,
+      "MaxMesh": 1800,
+      "OldDegenerateTriangleCount": 256,
+      "NewDegenerateTriangleCount": 256,
+      "OriginalSHA": "defed648423963270e1b1272feeb8345cf3ac6d6e58efe12dc88f2d211f657be",
+      "NewSHA": "3c14fc39a2df0be08f244229e4bd67d148283685fcee094763fbba31292bdd78"
+    },
+    "IslandServiceKiosk": {
+      "ApprovedOccupiedTriangleCount": 4106,
+      "ExactGeometryMaterialUVMultiset": true,
+      "CompleteGeometryBelow5_35TriangleCount": 8024,
+      "AllOriginalLowerGeometryRetained": true,
+      "NewLowerExteriorOnlyTriangles": 3530,
+      "NewLowerExteriorTriangleUniqueChecks": 3530,
+      "AdditionalShoulderComparedRays": 72,
+      "FormerlyClearShoulderRaysPreserved": 62,
+      "BoundsOld": [
+        [
+          -8.524999618530273,
+          -6.025000095367432,
+          -0.2800000011920929
+        ],
+        [
+          8.524999618530273,
+          6.480000019073486,
+          8.014999389648438
+        ]
+      ],
+      "BoundsNew": [
+        [
+          -8.524999618530273,
+          -6.025000095367432,
+          -0.2800000011920929
+        ],
+        [
+          8.524999618530273,
+          6.480000019073486,
+          8.015000343322754
+        ]
+      ],
+      "MaxBoundDeviation": 9.5367431640625e-07,
+      "ActualMarker": {
+        "IslandServiceKiosk": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "KioskInteract": [
+          0.0,
+          5.800000190734863,
+          0.0
+        ]
+      },
+      "ClearNPCAvatarAndVisitorRays": 364,
+      "ActualRoofCoverRays": 546,
+      "TotalTriangles": 19064,
+      "MaxMesh": 3152,
+      "OldDegenerateTriangleCount": 168,
+      "NewDegenerateTriangleCount": 168,
+      "OriginalSHA": "2b7496b6e136b90833c40e434ed70ca4827be7c3e7f37234cb58bd5d2f71b62e",
+      "NewSHA": "3a7807413cb1fd58be5abc34ddb9728d6d88901233b030647e887dc152e407f4"
+    },
+    "IslandServiceKiosk_LOD1": {
+      "ApprovedOccupiedTriangleCount": 2246,
+      "ExactGeometryMaterialUVMultiset": true,
+      "CompleteGeometryBelow5_35TriangleCount": 3692,
+      "AllOriginalLowerGeometryRetained": true,
+      "NewLowerExteriorOnlyTriangles": 1690,
+      "NewLowerExteriorTriangleUniqueChecks": 1690,
+      "AdditionalShoulderComparedRays": 72,
+      "FormerlyClearShoulderRaysPreserved": 62,
+      "BoundsOld": [
+        [
+          -8.524999618530273,
+          -6.025000095367432,
+          -0.2800000011920929
+        ],
+        [
+          8.524999618530273,
+          6.480000019073486,
+          8.014999389648438
+        ]
+      ],
+      "BoundsNew": [
+        [
+          -8.524999618530273,
+          -6.025000095367432,
+          -0.2800000011920929
+        ],
+        [
+          8.524999618530273,
+          6.480000019073486,
+          8.015000343322754
+        ]
+      ],
+      "MaxBoundDeviation": 9.5367431640625e-07,
+      "ActualMarker": {
+        "IslandServiceKiosk": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "KioskInteract": [
+          0.0,
+          5.800000190734863,
+          0.0
+        ]
+      },
+      "ClearNPCAvatarAndVisitorRays": 364,
+      "ActualRoofCoverRays": 546,
+      "TotalTriangles": 10024,
+      "MaxMesh": 1856,
+      "OldDegenerateTriangleCount": 112,
+      "NewDegenerateTriangleCount": 112,
+      "OriginalSHA": "65d119d5de130e7b0c809b96724336f84c356ecdd6927af9610fb3af28b1a399",
+      "NewSHA": "1b95b5c85abe094a8cf7afb57cc0094d24d9ca455f7f7e4ca9576e3c9d40ba0e"
+    }
+  },
+  "Notes": "Actual fresh Blender reimport, exact previously approved baseline. No native collision/Studio edits."
+}

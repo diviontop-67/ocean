@@ -1,0 +1,59 @@
+{
+  "File": "TempestTide_Submarine_NativeImportTool.rbxmx",
+  "Bytes": 570885,
+  "SHA256": "1780432e14cfd406b3e0d585eba089b51693e2286f235cd2d75bfa2b2fbd5d8f",
+  "ModuleCount": 10,
+  "ExecutableScripts": 0,
+  "ModuleSources": [
+    {
+      "Name": "NativeSubmarineImportVerifier",
+      "SHA256": "10d48939d841614d515a3e4ff6dee564b0b8982edc0187146c56b56e427b271c",
+      "Bytes": 22800
+    },
+    {
+      "Name": "SubmarineImportIndex",
+      "SHA256": "f8c4e3a8642e5fb13e9603b75ab136b34259b45c29200f6f9912089a46474585",
+      "Bytes": 34942
+    },
+    {
+      "Name": "ImportContract_GUPPY_01_LOD1",
+      "SHA256": "90ddc52cf6427c9809dac3ed959dd7a86f95d1799ceb5eb452de4fc02cf99935",
+      "Bytes": 73208
+    },
+    {
+      "Name": "ImportContract_GUPPY_01_Near",
+      "SHA256": "4fc74f0e6412c907c1c7cd97f567844f9d18f550dad5c320e1faf1ea016c731b",
+      "Bytes": 73372
+    },
+    {
+      "Name": "ImportContract_KRAKEN_04_LOD1",
+      "SHA256": "4b76348129eafa3cbc3efaf82ded95871778eb6d648351e70e994e089930ecd9",
+      "Bytes": 62917
+    },
+    {
+      "Name": "ImportContract_KRAKEN_04_Near",
+      "SHA256": "c1a76844c3c9ed051c07fcb94cdd2a0682241cfb7a37b9e03f4bf3ab4c5fc9c1",
+      "Bytes": 62990
+    },
+    {
+      "Name": "ImportContract_MANTA_02_LOD1",
+      "SHA256": "7ac0812b0e4071c909531257fe05c1db1941142a3dc8dfbcfedac4a07d287c35",
+      "Bytes": 52676
+    },
+    {
+      "Name": "ImportContract_MANTA_02_Near",
+      "SHA256": "a1709a34b55a722c3f2f71f11b4b71aed0a9c3c51b14fd181bea8e436927a45a",
+      "Bytes": 52691
+    },
+    {
+      "Name": "ImportContract_TORTOISE_03_LOD1",
+      "SHA256": "0a21284d126d6397652b99b7448348bab92995711d84529c83588c81c8c8b350",
+      "Bytes": 66607
+    },
+    {
+      "Name": "ImportContract_TORTOISE_03_Near",
+      "SHA256": "8a5ea89cedf1470f9b423990bd60d666f6b948908bc07454c47e2c44cc6b45dc",
+      "Bytes": 66613
+    }
+  ]
+}

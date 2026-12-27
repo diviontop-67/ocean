@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "itemId": "ArcLance",
+  "cosmeticOnly": true,
+  "gameEffectAliasNotAuthority": true,
+  "actualGltfNodes": 24,
+  "meshLeaves": 16,
+  "triangles": 968,
+  "largestMeshTriangles": 144,
+  "textureMaps": 0,
+  "oneCoordinatedClip": true,
+  "animatedJoints": 1,
+  "actualAnimationChannels": 1,
+  "sampledFrames": 36,
+  "actualWorldVertexSamples": 54216,
+  "sourceBounds": [
+    [
+      -1.0499999523162842,
+      -0.7718653082847595,
+      0.0
+    ],
+    [
+      1.094999965163007,
+      0.7718653082847595,
+      1.5240000300109386
+    ]
+  ],
+  "historicalDecorativeEnvelope": [
+    [
+      -1.25,
+      -0.8600000143051147,
+      0.0
+    ],
+    [
+      1.2360000610351562,
+      0.8600000143051147,
+      1.5500000715255737
+    ]
+  ],
+  "maxLocalTransformError": 3.6637359812630166e-15,
+  "maxCosmeticSampleError": 4.9913730839484804e-09,
+  "maxActualRootTransformError": 3.6637359812630166e-15,
+  "glbSha256": "a3849d5fbb534e36c4c50dc35d83705b52cae78ca737191a5f74db5834e5c309",
+  "assertionCount": 55544,
+  "nativeImportPending": true
+}

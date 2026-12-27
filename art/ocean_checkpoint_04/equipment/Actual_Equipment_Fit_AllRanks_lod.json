@@ -1,0 +1,87 @@
+{
+  "style": "actual stylized inert decorative cosmetic meshes",
+  "mode": "lod",
+  "allNearOrFarActualBlendGeometryMatchesIndependentlyVerifiedGLB": true,
+  "assetPublished": false,
+  "eachModulePoseCount": 36,
+  "frames": {
+    "GUPPY_01": {
+      "staticBodyMeshes": 88,
+      "movingBodyMeshes": 49,
+      "moduleVsStaticComparisons": 288,
+      "moduleVsMovingComparisons": 64224,
+      "modulePairComparisons": 7776,
+      "actualStaticContacts": {},
+      "actualMovingContacts": {},
+      "actualPairContacts": {},
+      "minimumActualPairAabbGapStuds": 2.257049083709717,
+      "legalPairs": 6,
+      "legalPairCountsByRank": {
+        "1": 1,
+        "2": 3,
+        "3": 6
+      },
+      "actualFleetPoseCount": 223,
+      "pass": true
+    },
+    "MANTA_02": {
+      "staticBodyMeshes": 73,
+      "movingBodyMeshes": 31,
+      "moduleVsStaticComparisons": 288,
+      "moduleVsMovingComparisons": 32256,
+      "modulePairComparisons": 16848,
+      "actualStaticContacts": {},
+      "actualMovingContacts": {},
+      "actualPairContacts": {},
+      "minimumActualPairAabbGapStuds": 1.4466592669487,
+      "legalPairs": 13,
+      "legalPairCountsByRank": {
+        "1": 6,
+        "2": 10,
+        "3": 13
+      },
+      "actualFleetPoseCount": 112,
+      "pass": true
+    },
+    "TORTOISE_03": {
+      "staticBodyMeshes": 129,
+      "movingBodyMeshes": 12,
+      "moduleVsStaticComparisons": 288,
+      "moduleVsMovingComparisons": 32256,
+      "modulePairComparisons": 20736,
+      "actualStaticContacts": {},
+      "actualMovingContacts": {},
+      "actualPairContacts": {},
+      "minimumActualPairAabbGapStuds": 4.096269130706787,
+      "legalPairs": 16,
+      "legalPairCountsByRank": {
+        "1": 13,
+        "2": 15,
+        "3": 16
+      },
+      "actualFleetPoseCount": 112,
+      "pass": true
+    },
+    "KRAKEN_04": {
+      "staticBodyMeshes": 103,
+      "movingBodyMeshes": 22,
+      "moduleVsStaticComparisons": 288,
+      "moduleVsMovingComparisons": 32256,
+      "modulePairComparisons": 20736,
+      "actualStaticContacts": {},
+      "actualMovingContacts": {},
+      "actualPairContacts": {},
+      "minimumActualPairAabbGapStuds": 4.656269073486328,
+      "legalPairs": 16,
+      "legalPairCountsByRank": {
+        "1": 16,
+        "2": 16,
+        "3": 16
+      },
+      "actualFleetPoseCount": 112,
+      "pass": true
+    }
+  },
+  "capacityContract": "Exact GearCatalog.BaseCapacity and rank1\u20133 additive budget, maximum rank checked so every lower rank pair also covered. No gameplay edit.",
+  "notes": "Only actual old exact protective caps of the two installed slot frames excluded as existing native gear replaces these covers. Both models remain decorative, no authority."
+}

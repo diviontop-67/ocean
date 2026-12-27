@@ -1,0 +1,305 @@
+[
+  {
+    "Triangles": 2340,
+    "Meshes": 1,
+    "MeshNodes": 1,
+    "MaxIndividualMeshTriangles": 2340,
+    "MaxPrimitiveTriangles": 1370,
+    "UvSamples": 4368,
+    "LocalRobloxYUpBounds": [
+      [
+        -4.593597412109375,
+        0.0,
+        -4.296315670013428
+      ],
+      [
+        4.536192417144775,
+        1.5510965585708618,
+        4.142342567443848
+      ]
+    ],
+    "Sha256": "58afa247101efdb037ddc62e924f5f946815846a961ec0efdc55ffb5c565fc01",
+    "Materials": 5,
+    "Key": "Terrain_Scenic_SteppedPavement_A",
+    "LOD": 0,
+    "ActualFreshImportTriangles": 2340,
+    "ActualFreshImportBoundsBlender": [
+      [
+        -4.593597412109375,
+        -4.142342567443848,
+        0.0
+      ],
+      [
+        4.536192417144775,
+        4.296315670013428,
+        1.5510965585708618
+      ]
+    ],
+    "MaxAuthorBoundsDelta": 4.4142913813161044e-07,
+    "CollisionBinary": {
+      "Triangles": 1980,
+      "Meshes": 33,
+      "MeshNodes": 33,
+      "MaxIndividualMeshTriangles": 60,
+      "MaxPrimitiveTriangles": 60,
+      "UvSamples": 0,
+      "LocalRobloxYUpBounds": [
+        [
+          -4.593597412109375,
+          0.0,
+          -4.296315670013428
+        ],
+        [
+          4.383852481842041,
+          1.5510965585708618,
+          3.8481569290161133
+        ]
+      ],
+      "Sha256": "f1c0c17294a6bf7f01a4c8874de7ef19761f2b62e87f46253a6a482dc46e059f",
+      "Materials": 0
+    },
+    "CollisionImportMeshObjects": 33,
+    "MaxConvexSourcePlaneDelta": 3.725290298461914e-07,
+    "MaxConvexOutsideNearSample": 0.06435096263885498
+  },
+  {
+    "Triangles": 1452,
+    "Meshes": 1,
+    "MeshNodes": 1,
+    "MaxIndividualMeshTriangles": 1452,
+    "MaxPrimitiveTriangles": 936,
+    "UvSamples": 2640,
+    "LocalRobloxYUpBounds": [
+      [
+        -4.593597412109375,
+        0.0,
+        -4.296315670013428
+      ],
+      [
+        4.383852481842041,
+        1.5510965585708618,
+        3.8481569290161133
+      ]
+    ],
+    "Sha256": "934ba9c926f14a0a3fd47a4a2c65183140da671097f2042aa35106094fa31cc1",
+    "Materials": 5,
+    "Key": "Terrain_Scenic_SteppedPavement_A",
+    "LOD": 1,
+    "ActualFreshImportTriangles": 1452,
+    "ActualFreshImportBoundsBlender": [
+      [
+        -4.593597412109375,
+        -3.8481569290161133,
+        0.0
+      ],
+      [
+        4.383852481842041,
+        4.296315670013428,
+        1.5510965585708618
+      ]
+    ],
+    "MaxAuthorBoundsDelta": 4.818420409335999e-07
+  },
+  {
+    "Triangles": 1560,
+    "Meshes": 1,
+    "MeshNodes": 1,
+    "MaxIndividualMeshTriangles": 1560,
+    "MaxPrimitiveTriangles": 742,
+    "UvSamples": 2912,
+    "LocalRobloxYUpBounds": [
+      [
+        -4.939671039581299,
+        0.0,
+        -2.0887351036071777
+      ],
+      [
+        4.756319046020508,
+        3.151768684387207,
+        3.2789993286132812
+      ]
+    ],
+    "Sha256": "d9a7db1bfe35e5cd5503d41d3b4d7b04026b6770bf50fb44b5e2be1ecac6adc5",
+    "Materials": 5,
+    "Key": "Terrain_Scenic_CollapsedWall_A",
+    "LOD": 0,
+    "ActualFreshImportTriangles": 1560,
+    "ActualFreshImportBoundsBlender": [
+      [
+        -4.939671039581299,
+        -3.2789993286132812,
+        0.0
+      ],
+      [
+        4.756319046020508,
+        2.0887351036071777,
+        3.151768684387207
+      ]
+    ],
+    "MaxAuthorBoundsDelta": 3.286132810309539e-07,
+    "CollisionBinary": {
+      "Triangles": 1200,
+      "Meshes": 20,
+      "MeshNodes": 20,
+      "MaxIndividualMeshTriangles": 60,
+      "MaxPrimitiveTriangles": 60,
+      "UvSamples": 0,
+      "LocalRobloxYUpBounds": [
+        [
+          -4.939671039581299,
+          0.0,
+          -1.1187844276428223
+        ],
+        [
+          4.756319046020508,
+          3.151768684387207,
+          3.2789993286132812
+        ]
+      ],
+      "Sha256": "2bea86560955a4a7d55e7c07763d676171ae9dbefc3ed924859913984ca86f12",
+      "Materials": 0
+    },
+    "CollisionImportMeshObjects": 20,
+    "MaxConvexSourcePlaneDelta": 4.6168453991413116e-05,
+    "MaxConvexOutsideNearSample": 0.04727741330862045
+  },
+  {
+    "Triangles": 880,
+    "Meshes": 1,
+    "MeshNodes": 1,
+    "MaxIndividualMeshTriangles": 880,
+    "MaxPrimitiveTriangles": 534,
+    "UvSamples": 1600,
+    "LocalRobloxYUpBounds": [
+      [
+        -4.939671039581299,
+        0.0,
+        -1.1187844276428223
+      ],
+      [
+        4.756319046020508,
+        3.151768684387207,
+        3.2789993286132812
+      ]
+    ],
+    "Sha256": "1ccf07932d385045c1b51fed3bc6ed9c96fb52cd8604f6e367b438f5a15573c8",
+    "Materials": 5,
+    "Key": "Terrain_Scenic_CollapsedWall_A",
+    "LOD": 1,
+    "ActualFreshImportTriangles": 880,
+    "ActualFreshImportBoundsBlender": [
+      [
+        -4.939671039581299,
+        -3.2789993286132812,
+        0.0
+      ],
+      [
+        4.756319046020508,
+        1.1187844276428223,
+        3.151768684387207
+      ]
+    ],
+    "MaxAuthorBoundsDelta": 4.2764282226492867e-07
+  },
+  {
+    "Triangles": 1380,
+    "Meshes": 1,
+    "MeshNodes": 1,
+    "MaxIndividualMeshTriangles": 1380,
+    "MaxPrimitiveTriangles": 466,
+    "UvSamples": 2576,
+    "LocalRobloxYUpBounds": [
+      [
+        -4.417544841766357,
+        0.0,
+        -3.4637792110443115
+      ],
+      [
+        4.220041275024414,
+        3.549729824066162,
+        4.262259006500244
+      ]
+    ],
+    "Sha256": "d071ea1044b9ce85b0d82a5739224823bc47abfd4e0680e5b9fd3164866dde64",
+    "Materials": 5,
+    "Key": "Terrain_Scenic_FoundationPlinths_A",
+    "LOD": 0,
+    "ActualFreshImportTriangles": 1380,
+    "ActualFreshImportBoundsBlender": [
+      [
+        -4.417544841766357,
+        -4.262259006500244,
+        0.0
+      ],
+      [
+        4.220041275024414,
+        3.4637792110443115,
+        3.549729824066162
+      ]
+    ],
+    "MaxAuthorBoundsDelta": 2.7502441390936383e-07,
+    "CollisionBinary": {
+      "Triangles": 1020,
+      "Meshes": 17,
+      "MeshNodes": 17,
+      "MaxIndividualMeshTriangles": 60,
+      "MaxPrimitiveTriangles": 60,
+      "UvSamples": 0,
+      "LocalRobloxYUpBounds": [
+        [
+          -4.417544841766357,
+          0.0,
+          -3.4637792110443115
+        ],
+        [
+          4.072787284851074,
+          3.549729824066162,
+          4.262259006500244
+        ]
+      ],
+      "Sha256": "81096e672a58731b6a44286f3b0330ecd1874503f15d883c0dc2a30c92c49373",
+      "Materials": 0
+    },
+    "CollisionImportMeshObjects": 17,
+    "MaxConvexSourcePlaneDelta": 4.023313522338867e-07,
+    "MaxConvexOutsideNearSample": 0.05520628020167351
+  },
+  {
+    "Triangles": 748,
+    "Meshes": 1,
+    "MeshNodes": 1,
+    "MaxIndividualMeshTriangles": 748,
+    "MaxPrimitiveTriangles": 302,
+    "UvSamples": 1360,
+    "LocalRobloxYUpBounds": [
+      [
+        -4.417544841766357,
+        0.0,
+        -3.4637792110443115
+      ],
+      [
+        4.072787284851074,
+        3.549729824066162,
+        4.262259006500244
+      ]
+    ],
+    "Sha256": "dc7bb1f7a90951b133b00810c5ace6e30e11a727448f4d617d00e9ee21ed27e2",
+    "Materials": 5,
+    "Key": "Terrain_Scenic_FoundationPlinths_A",
+    "LOD": 1,
+    "ActualFreshImportTriangles": 748,
+    "ActualFreshImportBoundsBlender": [
+      [
+        -4.417544841766357,
+        -4.262259006500244,
+        0.0
+      ],
+      [
+        4.072787284851074,
+        3.4637792110443115,
+        3.549729824066162
+      ]
+    ],
+    "MaxAuthorBoundsDelta": 2.848510742836652e-07
+  }
+]

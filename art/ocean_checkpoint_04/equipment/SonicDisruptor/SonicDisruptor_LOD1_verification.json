@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "itemId": "SonicDisruptor",
+  "cosmeticOnly": true,
+  "gameEffectAliasNotAuthority": true,
+  "actualGltfNodes": 23,
+  "meshLeaves": 15,
+  "triangles": 1396,
+  "largestMeshTriangles": 192,
+  "textureMaps": 0,
+  "oneCoordinatedClip": true,
+  "animatedJoints": 3,
+  "actualAnimationChannels": 3,
+  "sampledFrames": 36,
+  "actualWorldVertexSamples": 46584,
+  "sourceBounds": [
+    [
+      -0.8249567067885399,
+      -0.7014754414558411,
+      0.0
+    ],
+    [
+      0.8679999284887553,
+      0.7014755010604858,
+      1.3439999632537365
+    ]
+  ],
+  "historicalDecorativeEnvelope": [
+    [
+      -0.925000011920929,
+      -0.8000000715255737,
+      0.0
+    ],
+    [
+      0.900621771812439,
+      0.800000011920929,
+      1.3700000047683716
+    ]
+  ],
+  "maxLocalTransformError": 3.6637359812630166e-15,
+  "maxCosmeticSampleError": 5.434030203588236e-08,
+  "maxActualRootTransformError": 3.6637359812630166e-15,
+  "glbSha256": "a045dec57e23e510191625cddf956fd9bb585d17a3108c1c517694ea96d68a84",
+  "assertionCount": 49623,
+  "nativeImportPending": true
+}
