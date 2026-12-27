@@ -19,7 +19,7 @@ local UIS={TouchEnabled=false,KeyboardEnabled=true}
 local services={ReplicatedStorage={WaitForChild=function()return ns end},RunService={},Workspace=ws,UserInputService=UIS,GuiService=guiService,Players={LocalPlayer=player}}
 local env={game={GetService=function(_,k)return services[k]end},require=function()return R end,Instance=rb.Instance,Vector3=V,Vector2=rb.Vector2,CFrame=CF,Color3=rb.Color3,UDim2=rb.UDim2,UDim=rb.UDim,Enum=rb.Enum}
 local FX=luau.load(fs.readFile('src/subcapture/CreatureReactionVfxClient.luau'),{environment=env})()
-local modules={VisualFrustum=require("../src/overhaul_world/VisualFrustum"),CaptureRules=require('../src/subcapture/CaptureRules'),CreatureCatalog=require('../src/subcapture/CreatureCatalog'),CreatureMotion=require('../src/subcapture/CreatureMotion'),CreatureVfxClient={},CreatureReactionVfxClient=FX,CreatureReactionVfxRules=R,CreatureVfxTiming=require('../src/subcapture/CreatureVfxTiming'),ArcadeControlRules=require('../src/subcapture/ArcadeControlRules'),SubmarinePodPresentation={}}
+local modules={AquariumCatalog=require("../src/aquarium/AquariumCatalog"),VisualFrustum=require("../src/overhaul_world/VisualFrustum"),CaptureRules=require('../src/subcapture/CaptureRules'),CreatureCatalog=require('../src/subcapture/CreatureCatalog'),CreatureMotion=require('../src/subcapture/CreatureMotion'),CreatureVfxClient={},CreatureReactionVfxClient=FX,CreatureReactionVfxRules=R,CreatureVfxTiming=require('../src/subcapture/CreatureVfxTiming'),ArcadeControlRules=require('../src/subcapture/ArcadeControlRules'),SubmarinePodPresentation={}}
 env.require=function(k)return assert(modules[k],k)end
 local Client=luau.load(fs.readFile('src/subcapture/SubCaptureClient.luau'),{environment=env})()
 local folder=rb.Instance.new('Folder');local model=rb.Instance.new('Model');model.Parent=folder
@@ -33,7 +33,7 @@ for i=1,12 do local p=rb.Instance.new('Part');p.Transparency=1;p.Parent=folder;t
 local function snap()c.State.ServerTime=now end
 local function frame(t)c.State.ServerTime=t;now=t;c:_draw()end
 local function state(at,orig,range,signals)
- return {ServerTime=now,Phase='IDLE',SessionId=trip,ExpeditionId=trip,WorldSessionId=worldId,FrameId=actor.FrameId,Sequence=0,SonarAt=at,SonarOrigin=orig,SonarRange=range,Sonar=signals,LureRecipes={PEBBLEFIN=true},LureReadyAt=0}
+ return {ServerTime=now,Phase='IDLE',SessionId=trip,ExpeditionId=trip,WorldSessionId=worldId,FrameId=actor.FrameId,Sequence=0,SensorAvailable=true,SonarAt=at,SonarOrigin=orig,SonarRange=range,Sonar=signals,LureRecipes={PEBBLEFIN=true},LureReadyAt=0}
 end
 local origin=V.new(0,-20,0);local at=now;cScanAt=at
 local near=assert(Cue.Echo(origin,origin+V.new(15,2,0),90,90,false,at,'Creature','Common','Calm','Small signal'))

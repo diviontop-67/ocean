@@ -5,6 +5,7 @@
 -- mis-mapped dependency fails instead of falling back to a relative require.
 local fs=require('@lune/fs');local serde=require('@lune/serde');local rb=require('@lune/roblox')
 local NativeRequire=require
+local DeviceRules=NativeRequire('../src/subcapture/CaptureRules')
 local Vector2,Vector3,CFrame,UDim,UDim2,Color3=rb.Vector2,rb.Vector3,rb.CFrame,rb.UDim,rb.UDim2,rb.Color3
 local Enum=rb.Enum
 local checks=0
@@ -17,7 +18,7 @@ local function signal()
  function s:Count()local n=0;for _,e in ipairs(self.Handlers)do if e.Live then n+=1 end end;return n end
  return s
 end
-local classes={Frame={GuiObject=true},ImageLabel={GuiObject=true},TextLabel={GuiObject=true},TextButton={GuiObject=true,GuiButton=true},TextBox={GuiObject=true},ScrollingFrame={GuiObject=true},ViewportFrame={GuiObject=true},CanvasGroup={GuiObject=true},Model={PVInstance=true},Part={PVInstance=true,BasePart=true},MeshPart={PVInstance=true,BasePart=true}}
+local classes={RemoteEvent={BaseRemoteEvent=true},UnreliableRemoteEvent={BaseRemoteEvent=true},Frame={GuiObject=true},ImageLabel={GuiObject=true},TextLabel={GuiObject=true},TextButton={GuiObject=true,GuiButton=true},TextBox={GuiObject=true},ScrollingFrame={GuiObject=true},ViewportFrame={GuiObject=true},CanvasGroup={GuiObject=true},Model={PVInstance=true},Part={PVInstance=true,BasePart=true},MeshPart={PVInstance=true,BasePart=true}}
 local signals={InputBegan=true,InputEnded=true,InputChanged=true,Activated=true,SelectionGained=true,SelectionLost=true,MouseEnter=true,MouseLeave=true,Changed=true,Destroying=true,ChildAdded=true,ChildRemoved=true,AncestryChanged=true}
 local function fixture(mode,allowed,place,universe,dimensions,passFixture,startup)
  local size=dimensions or (if mode=='Touch' then Vector2.new(390,844)else Vector2.new(1366,768))
@@ -34,6 +35,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture,startu
  function methods:GetAttributeChangedSignal(k)return self:GetPropertyChangedSignal('attr:'..k)end
  function methods:WaitForChild(n)return assert(self:FindFirstChild(n),'deployed missing '..self.Name..'.'..n)end
  function methods:Destroy()self.Destroying:Fire();for _,x in ipairs(table.clone(self._children))do x:Destroy()end;self.Parent=nil end
+ function methods:ClearAllChildren()for _,x in ipairs(self:GetChildren())do x:Destroy()end end
  function methods:Clone()local c=setmetatable({_children={},_attributes=table.clone(self._attributes),_props=table.clone(self._props),_signals={}},mt);c._props.Parent=nil;for _,d in ipairs(self._children)do d:Clone().Parent=c end;return c end
  function methods:GetBoundingBox()return CFrame.new(),Vector3.new(6.5,6,12)end
  function methods:GetPivot()return CFrame.new()end
@@ -67,12 +69,12 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture,startu
  local input={InputEnded=signal(),InputChanged=signal(),InputBegan=signal(),LastInputTypeChanged=signal(),WindowFocusReleased=signal(),WindowFocused=signal(),TextBoxFocused=signal(),TouchEnabled=mode=='Touch',KeyboardEnabled=mode=='Keyboard',GamepadEnabled=mode=='Gamepad'}
  function input:GetFocusedTextBox()return nil end;function input:GetLastInputType()return if mode=='Touch' then Enum.UserInputType.Touch elseif mode=='Gamepad' then Enum.UserInputType.Gamepad1 else Enum.UserInputType.Keyboard end
  function input:GetPropertyChangedSignal(k)return signal()end;function input:GetMouseLocation()return size*.5 end;function input:GetGamepadState()return self.PadState or {}end;function input:IsMouseButtonPressed()return self.MouseHeld==true end;function input:IsKeyDown(k)return self.KeysDown and self.KeysDown[k.Name]==true or false end
- local gui={SelectedObject=nil};function gui:GetGuiInset()return Vector2.new(4,36),Vector2.new(4,12)end;function gui:GetPropertyChangedSignal()return signal()end
+ local gui={SelectedObject=nil,TouchControlsEnabled=true};function gui:GetGuiInset()return Vector2.new(4,36),Vector2.new(4,12)end;function gui:GetPropertyChangedSignal()return signal()end
  local run={Heartbeat=signal(),RenderStepped=signal(),RenderBindings={}};function run:IsStudio()return true end;function run:BindToRenderStep(k,p,f)self.RenderBindings[k]=f end;function run:UnbindFromRenderStep(k)self.RenderBindings[k]=nil end
  local rs=instance('ReplicatedStorage');local tt=add(rs,'Folder','TempestTide');local v12=add(tt,'Folder','V12');local remotes=add(v12,'Folder','Remotes');local templates=add(v12,'Folder','Templates')
  if passFixture then for _,name in ipairs({'Creatures','Modules','Submarines'})do add(templates,'Folder',name)end end
  local remote={};for _,name in ipairs({'SubInput','SubRelease','SubAction','SubState','SubResult','SubCaptureRequest','SubCaptureState','SubCaptureResult','AquariumAction','AquariumOwnerState','AquariumOwnerResult','AquariumPlotsRequest','AquariumPlotsState','AquariumUnloadResult','ResearchState','WorldEventState','MerchantOpen','MerchantState','PassState','PassPromptRequest','PassPromptResult'})do
-  local r=add(remotes,'RemoteEvent',name);r.Messages={};r.OnClientEvent=signal();function r:FireServer(...)table.insert(self.Messages,table.pack(...))end;remote[name]=r
+  local r=add(remotes,if name=='SubInput'then 'UnreliableRemoteEvent'else 'RemoteEvent',name);r.Messages={};r.OnClientEvent=signal();function r:FireServer(...)table.insert(self.Messages,table.pack(...))end;remote[name]=r
  end
  local nonce=0;local services={Workspace=world,Players=players,ReplicatedStorage=rs,UserInputService=input,RunService=run,GuiService=gui,HttpService={GenerateGUID=function()nonce+=1;return 'client-entry-'..nonce end},TweenService={Create=function()return {Play=function()end,Cancel=function()end,Completed=signal()}end}}
  -- Private platform double: the configured ID below is fixture-only.
@@ -99,7 +101,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture,startu
    function o:SetSession(s)self.Session=s end;function o:Impact()return 0 end;function o:CurrentDescriptor()return nil end
    function o:ApplySnapshot(doc,sid)self.Event=doc;return true end
    function o:OnEventCue(...)end;function o:OnControlEffect(...)end;function o:OnVehicleState(state,callback)self.LastVehicle=state end
-   function o:OnCaptureView(view,state)self.LastCapture=view end;function o:OnOwnerReceipt(ack)self.LastOwnerAck=ack end;function o:OnUnloadReceipt(receipt)self.LastUnload=receipt end
+   function o:OnCaptureView(view,state)self.LastCapture=view end;function o:OnOwnerReceipt(ack)self.LastOwnerAck=ack end;function o:OnUnloadReceipt(receipt)self.LastUnload=receipt;self.UnloadCalls=(self.UnloadCalls or 0)+1 end
    function o:CrashBurst(...)end;function o:Burst(...)end
    function o:PlayCue(key,...)table.insert(cues,key);return true end
    return o
@@ -114,7 +116,18 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture,startu
  overrides.SubCaptureClient={ValidateTemplates=function(folder)return folder~=nil and not (startup and startup.PendingAssets)end,new=function(opts)
   local o={Options=opts,View={Phase='IDLE',Creatures={}},Requests={}};handles.Capture=o
   function o:GetView()return self.View end;function o:ObserveVehicle(s)self.Observed=s end
-  function o:Emit(v)self.View=v;self.Options.OnState(v)end
+  function o:Emit(v)
+   local actor=self.Options.VehicleState()
+   if actor and v.SessionId==actor.ExpeditionId then
+    if v.ActionScope==nil then v.ActionScope={OwnerUserId=actor.OwnerUserId,WorldSessionId=actor.WorldSessionId,VehicleId=actor.VehicleId,Generation=actor.Generation,ExpeditionId=actor.ExpeditionId,FrameId=actor.FrameId}end
+    if v.SensorAvailable==nil then v.SensorAvailable=true end
+    if v.ManualTargetVisible==nil then v.ManualTargetVisible=v.SelectedTarget~=nil end
+    if v.Phase=='AIM'and v.CaptureEnabled==true and v.Volume==nil then v.Volume=DeviceRules.ToWorld(actor.Pose,DeviceRules.DefaultAim(actor.FrameId),DeviceRules.Device(actor.FrameId),v.ActiveAbility,v.RoleScale)end
+   end
+   self.View=v;self.Options.OnState(v)
+  end
+  function o:GetSonarProjection()return self.SonarProjection end
+  function o:GetGuideVisibleTarget(id)return self.GuideTargets and self.GuideTargets[id]or nil end
   function o:Send(action,extra)table.insert(self.Requests,{Action=action,Extra=extra});return true,#self.Requests end
   function o:GetVisibleFocus(allowed)self.LastFocusAllowed=allowed;return nil end
   function o:AimDelta(...)self.LastAim=table.pack(...);return true end;function o:SelectAtScreenPoint(p,space)self.LastSelect=p;self.LastSelectSpace=space;return false end
@@ -141,12 +154,21 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture,startu
  local scriptNode=instance('LocalScript');scriptNode.Name='SubmarineClient';local scriptChunk=assert(loadstring(fs.readFile('src/submarine/SubmarineClient.client.luau'),'actual entry'))
  local startupWaits=0
  if startup and startup.MissingRemote then remote.SubState.Parent=nil end
+ local wrongKind=nil
+ if startup and startup.WrongRemoteName then
+  local name=startup.WrongRemoteName;local expected=remote[name];expected.Parent=nil
+  wrongKind=add(remotes,if expected:IsA('UnreliableRemoteEvent')then 'RemoteEvent'else 'UnreliableRemoteEvent',name)
+ end
  local function startupWait()
   assert(startup,'unexpected blocking wait')
   startupWaits+=1
   check(next(started)==nil and not handles.OverhaulUIController and pg.ScreenOrientation==Enum.ScreenOrientation.Sensor,'preflight wait acquires no UI, visuals or landscape preference')
   if startup.Cancel then scriptNode.Destroying:Fire();return end
   if startup.MissingRemote then remote.SubState.Parent=remotes;startup.MissingRemote=false end
+  if wrongKind and startupWaits>=81 then
+   check(pg:GetAttribute('TT_SubmarineClientError')=='ClientReplicaPending'and pg:GetAttribute('TT_SubmarineClientReady')==false,'wrong sibling remote class waits safely and reports replica status')
+   wrongKind:Destroy();wrongKind=nil;remote[startup.WrongRemoteName].Parent=remotes
+  end
   if startup.PendingAssets and startupWaits>=84 then
    check(pg:GetAttribute('TT_SubmarineClientError')=='ClientAssetsPending','bounded delayed asset status reaches local loader without false readiness')
    startup.PendingAssets=false
@@ -163,7 +185,7 @@ for _,row in ipairs({{false,123,456},{true,98704929584390,456},{true,123,1079140
 end
 local function state(revision,phase,expedition)
  local position=Vector3.new(185,-10,-48)
- return {WorldSessionId='ui-entry-world',OwnerUserId=7,Generation=2,VehicleId='sub-entry',InputEpoch=3,Revision=revision,ExpeditionId=expedition,Phase=phase,FrameId='GUPPY-01',Pose=CFrame.new(position),Position=position,DockPosition=position,DockId='Plot01',CanBoard=phase=='Docked',CanDock=false,Hull=100,HullMax=100,Shield=50,ShieldMax=50,RegionId='StormglassBasin',WaterType='Freshwater',DepthMeters=10,AutoStabilise=true}
+ return {WorldSessionId='ui-entry-world',OwnerUserId=7,Generation=2,VehicleId='sub-entry',InputEpoch=3,Revision=revision,ExpeditionId=expedition,Phase=phase,FrameId='GUPPY-01',Pose=CFrame.new(position),Position=position,DockPosition=position,DockId='Plot01',DockBusy=false,CanBoard=phase=='Docked',CanDock=false,Hull=100,HullMax=100,Shield=50,ShieldMax=50,RegionId='StormglassBasin',WaterType='Freshwater',DepthMeters=10,AutoStabilise=true}
 end
 local function key(k)return {UserInputType=Enum.UserInputType.Keyboard,KeyCode=Enum.KeyCode[k],Position=Vector3.zero}end
 do
@@ -305,7 +327,10 @@ for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do
  R.ResearchState.OnClientEvent:Fire(survey);local oldSurvey=table.clone(survey);oldSurvey.Revision=4;oldSurvey.Sites={{Id='PrivateMonster',Position=f.WorldConfig.MiremawAnchor,Available=true}};R.ResearchState.OnClientEvent:Fire(oldSurvey)
  local event={WorldSessionId='ui-entry-world',Revision=5,EventId='world-event-1',Kind='SiltBloom',Phase='Active',Center=Vector3.new(300,-15,100),Radius=35,RegionId='StormglassBasin',StartsAt=f.Now()-1,EndsAt=f.Now()+20}
  R.WorldEventState.OnClientEvent:Fire(event);local oldEvent=table.clone(event);oldEvent.Revision=4;oldEvent.Center=f.WorldConfig.MiremawAnchor;R.WorldEventState.OnClientEvent:Fire(oldEvent)
+ local coarse={At=f.Now(),Origin=flight:getState().Position,Range=90,EndsAt=f.Now()+5,Trip=exp,VehicleId='sub-entry',Generation=2,Owner=7,WorldSessionId='ui-entry-world',Rows={{Position=Vector3.new(205,-10,-48),SignalKind='Normal',ReturnAt=f.Now(),ExpiresAt=f.Now()+5}}}
+ capture.SonarProjection=coarse
  local navFlight=ui.Actions.getNavigationState();check(navFlight.Position==flight:getState().Position and navFlight.WorldSessionId=='ui-entry-world' and navFlight.ExpeditionId==exp,'chart uses actual accepted own vehicle in flight')
+ check(navFlight.OwnerUserId==7 and navFlight.Sonar==coarse and navFlight.Sonar.Rows[1].Id==nil,'central chart includes only exact locally projected anonymous sonar and own scope')
  check(navFlight.SurveySites==survey.Sites and navFlight.WorldEvent==event and navFlight.Creatures==nil and navFlight.OtherPlayers==nil,'chart exposes only accepted own survey/public event, not stale/private targets')
  local launched=ui.Actions.getWaypoint();check(launched and launched.Pending==false and launched.Position==target,'only next launch inherits explicit docked waypoint')
  check(ui.Actions.clearWaypoint()and ui.Actions.getWaypoint()==nil,'clear deletes only local chart destination')
@@ -316,13 +341,16 @@ for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do
  ui:open('More',true);check(flight.Context=='InteractionModal'and not flight.Enabled,'actual menu disables thrust');ui:open(nil,true);check(flight.Context~='InteractionModal'and flight.Enabled,'closing menu restores controls')
  -- Actual M/input/button→minimap→expanded chart path, not direct calls to
  -- mocked UI. The exact local nav callback is exercised by the chart button.
+ check(not ui.Widgets.More.Visible and not ui.Widgets.Wallet.Visible,'no persistent more dots or wallet at sea')
  if mode=='Keyboard'then
-  local m=key(p.ControlBindings.Map);f.Input.InputBegan:Fire(m,false);check(ui:isMapOpen(),'physical configured M opens chart/minimap')
+  check(ui.Layout.MapMini and ui.MapMiniView and ui.MapMiniView.Visible and ui.Model.Panel==nil and flight.Enabled,'accepted desktop mini shown by default without modal')
+  local m=key(p.ControlBindings.Map);f.Input.InputBegan:Fire(m,false);check(ui:isMapOpen()and ui.Model.Panel=='Map','physical configured M directly opens full chart')
   local panel,mini=ui.Model.Panel,ui.MapMiniOpen;f.Input.InputBegan:Fire(m,false);check(ui.Model.Panel==panel and ui.MapMiniOpen==mini,'held/repeated key does not toggle twice');f.Input.InputEnded:Fire(m)
  else
-  local b=ui.Buttons.Map
-  if b and b.Object.Visible then b.Object.Activated:Fire()
-  else ui.Buttons.More.Object.Activated:Fire();local map=ui.Body and ui.Body:FindFirstChild('Map',true);check(map and map:IsA('GuiButton'),'narrow phone chart accessible in real More navigation');map.Activated:Fire()end
+  if mode=='Touch'and ui.MapMiniView and ui.MapMiniView.Visible then ui.MapMiniView.Hit.Activated:Fire()
+  elseif mode=='Touch'then check(ui.Buttons.FlightMenu.Object.Visible,'narrow touch fallback is labeled MENU');ui.Buttons.FlightMenu.Object.Activated:Fire()
+  else local select={UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonSelect,Position=Vector3.zero};f.Input.InputBegan:Fire(select,false);f.Input.InputEnded:Fire(select)end
+  if ui.Model.Panel=='More'then local map=ui.Body and ui.Body:FindFirstChild('Map',true);check(map and map:IsA('GuiButton'),'chart accessible from real menu');map.Activated:Fire()end
   check(ui:isMapOpen(),'actual touch/pad chart affordance opens')
  end
  if ui.Model.Panel~='Map'then check(ui.MapMiniOpen and ui.MapMiniView and ui.MapMiniView.Visible and flight.Enabled,'minimap does not mask flight');ui.MapMiniView.Hit.Activated:Fire()end
@@ -353,7 +381,7 @@ for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do
  if mode=='Keyboard'then local m=key(p.ControlBindings.Map);f.Input.InputBegan:Fire(m,false);f.Input.InputEnded:Fire(m)
  elseif mode=='Gamepad'then f.Input.InputBegan:Fire({UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonB,Position=Vector3.zero},false)
  else ui.Close.Object.Activated:Fire()end
- check(not ui:isMapOpen()and ui.Model.Panel==nil and flight.Enabled,'actual control closes chart and restores input')
+ check(ui.Model.Panel==nil and ui.MapChart==nil and flight.Enabled and ((ui.Layout.VoyageHud and ui.Layout.MapMini~=nil and ui.MapMiniView and ui.MapMiniView.Visible)or not ui:isMapOpen()),'actual control closes expanded chart and restores input and eligible automatic mini')
  check(ui.Actions.getWaypoint()~=nil,'closing chart preserves local chosen pin')
  if mode=='Touch'then
   local stick=ui.Joysticks.LeftStick;check(stick and stick.Object.Visible,'real movement joystick visible')
@@ -417,7 +445,7 @@ f.Input.InputBegan:Fire(key('M'),false);f.Input.InputEnded:Fire(key('M'))
 check(not flight.Sources.Surge or not flight.Sources.Surge.Key_M,'confirmed Map key no longer generates Forward movement');check(#R.SubAction.Messages==beforeMap and #f.Handle.Capture.Requests==beforeCapture and #R.AquariumAction.Messages==beforeOwner,'map opening is local only, no gameplay or owner request')
 -- Ensure the actual Map controller shows either the explicitly requested
 -- compact map or the chart fallback, rather than accepting a silent dead key.
-local mapShown=ui:isMapOpen()
+local mapShown=ui:isMapOpen() and ui.Model.Panel=='Map'
 check(mapShown,'confirmed physical key actually opens map or chart');f.Input.InputBegan:Fire(key('M'),false);f.Input.InputEnded:Fire(key('M'))
 ui:open(nil,true);check(ui:open('Settings',true),'reopen settings with exact new map');local resetRow=ui.Body:FindFirstChild('Restore original keys',true);check(resetRow~=nil,'actual reset controls row');resetRow:FindFirstChild('Action',true).Activated:Fire();local reset=R.AquariumAction.Messages[#R.AquariumAction.Messages][1];check(reset.Action=='ResetControls','actual reset controls owner command');local ack=service:ApplyOwner(7,reset);check(ack.Ok);R.AquariumOwnerResult.OnClientEvent:Fire(ack);check(flight.Bindings.Map=='M'and flight.Bindings.Menu=='T'and flight.Bindings.Forward=='W','actual confirmed reset control map restored');rowButton('Map','M');rowButton('Menu','T');rowButton('Forward','W')
 f.Script.Destroying:Fire();check(not ui.Live and not flight.Started,'actual teardown')
@@ -435,12 +463,13 @@ for _,trial in ipairs({{Mode='Touch',W=320,H=590},{Mode='Touch',W=900,H=400},{Mo
  local exp='sub-entry:trip:1';local got,fish=RDomain.SecureSpecimen(raw,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',1000,nil,'ui-entry-world:7:2:trip:1');check(got,'actual unpaid starter profile catches')
  local p=RDomain.View(raw,1000);p.Generation=1;p.PlotId='Plot01';local v=state(1,'Flight',exp);v.DockId='Plot01'
  R.SubState.OnClientEvent:Fire(v);R.AquariumOwnerState.OnClientEvent:Fire(p)
- check(ui.Model.Private and ui.Model.Vehicle and ui.Model.Vehicle.Phase=='Flight','accepted actual starter owner state');check(not ui:isMapOpen() and ui.MapChart==nil,'chart initially hidden')
+ check(ui.Model.Private and ui.Model.Vehicle and ui.Model.Vehicle.Phase=='Flight','accepted actual starter owner state');check(ui.Model.Panel==nil and ui.MapChart==nil,'expanded chart initially hidden')
  local initialActions=#R.SubAction.Messages;local initialOwner=#R.AquariumAction.Messages;local initialCapture=#capture.Requests;local ownRoot=f.CarrierRoot.Position;local char=f.Root.Position
  if trial.Mode=='Touch'and trial.W==320 then
-  check(ui.Layout.Map==nil and ui.Layout.MapMini==nil,'narrow touch has no unsafe mini lane/direct clutter');check(ui.Buttons.More.Object.Size.Y.Offset>=44,'More remains clear thumb target');ui.Buttons.More.Object.Activated:Fire()
+  check(ui.Layout.Map==nil,'narrow touch has no unsafe direct map clutter');check(not ui.Widgets.More.Visible and not ui.Widgets.Wallet.Visible,'no persistent at-sea menu dots or wallet')
+  if ui.MapMiniView and ui.MapMiniView.Visible then ui.MapMiniView.Hit.Activated:Fire()else check(ui.Buttons.FlightMenu.Object.Visible and ui.Buttons.FlightMenu.Object.Size.Y.Offset>=44,'actual fallback MENU clear thumb target');ui.Buttons.FlightMenu.Object.Activated:Fire()end
  elseif trial.Mode=='Touch'then
-  check(ui.Layout.Map~=nil and ui.Layout.MapMini==nil,'compact landscape direct map but no unsafe mini lane');check(ui.Buttons.Map.Object.Size.X.Offset>=44 and ui.Buttons.Map.Object.Size.Y.Offset>=44,'direct map icon safe thumb target');ui.Buttons.Map.Object.Activated:Fire()
+  check(ui.Layout.MapMini~=nil and ui.MapMiniView and ui.MapMiniView.Visible and ui:isMapOpen(),'landscape touch minimap now visible by default');check(ui.MapMiniView.Hit.Size.X.Offset>=44 or ui.Layout.MapMini.W>=44,'minimap safe whole hit area');ui.MapMiniView.Hit.Activated:Fire()
  else
   f.Input.InputBegan:Fire(gamepad('ButtonSelect'),false);f.Input.InputEnded:Fire(gamepad('ButtonSelect'))
  end
@@ -489,7 +518,7 @@ for _,trial in ipairs({{Mode='Touch',W=320,H=590},{Mode='Touch',W=900,H=400},{Mo
  check(ui:open('Inventory',true),'actual sealed-cargo panel opened at sea');check(not ui.Model:canOwnerAction('Sell',{SpecimenId=fish.SpecimenId,Confirm=true})and viewportCount()<=1,'cargo read-only with bounded preview');ui:open(nil,true)
  -- During actual retriever busy state map must automatically close or stay
  -- unavailable. Existing map controls never interrupt active capture.
- if trial.Mode=='Touch'and ui.Layout.Map then ui.Buttons.Map.Object.Activated:Fire()else ui:open('Map',true)end;check(ui:isMapOpen(),'map can reopen once')
+ if trial.Mode=='Touch'and ui.MapMiniView and ui.MapMiniView.Visible then ui.MapMiniView.Hit.Activated:Fire()elseif trial.Mode=='Touch'and ui.Layout.Map then ui.Buttons.Map.Object.Activated:Fire()else ui:open('Map',true)end;check(ui:isMapOpen(),'map can reopen once')
  local cap=state(2,'Capture',exp);cap.DockId='Plot01';R.SubState.OnClientEvent:Fire(cap);capture:Emit({SessionId=exp,ExpeditionId=exp,ServerTime=f.Now(),Phase='RETRIEVING',Creatures={},Saving=true});check(not ui:isMapOpen()and not ui:open('Map',true),'retrieving blocks chart and clears local overlay')
  if trial.Mode=='Touch'and trial.H>trial.W then f.Gui.ScreenOrientation=Enum.ScreenOrientation.Portrait end -- another owner now has a newer preference
  f.Script.Destroying:Fire();check(not ui.Live and not flight.Started and f.Run.Heartbeat:Count()==0 and f.Run.RenderStepped:Count()==0,'real teardown releases all connections')
@@ -557,7 +586,8 @@ do
  check(ui:_openObjective(),'existing explicit return callback')
  local waypoint=ui.Actions.getWaypoint();check(waypoint and waypoint.Position==flight.DockPosition and #R.SubAction.Messages==subBefore and #R.AquariumAction.Messages==ownerBefore,'actual home berth route only, not teleport or purchase')
  check(not ui.Widgets.Objective.Visible and not ui.Root:FindFirstChild('HomeDock',true),'ordinary objective hidden; no additional permanent Home button')
- ui.Actions.clearWaypoint();ui.Buttons.More.Object.Activated:Fire();local home=ui.Body:FindFirstChild('HomeDock',true)
+ ui.Actions.clearWaypoint();check(not ui.Widgets.More.Visible and not ui.Widgets.Wallet.Visible,'desktop voyage has no persistent More or wallet')
+ local menu=key(dto.ControlBindings.Menu);f.Input.InputBegan:Fire(menu,false);f.Input.InputEnded:Fire(menu);local home=ui.Body:FindFirstChild('HomeDock',true)
  check(ui.Model.Panel=='More'and home and home:IsA('GuiButton')and home.Size.Y.Offset>=44,'one existing menu direct Home dock action for partial cargo')
  home.Activated:Fire();local direct=ui.Actions.getWaypoint();check(ui.Model.Panel==nil and direct and direct.Position==flight.DockPosition and #R.SubAction.Messages==subBefore and #R.AquariumAction.Messages==ownerBefore,'one actual More action closes menu and plots correct berth locally')
  f.Script.Destroying:Fire()
@@ -574,7 +604,9 @@ do
  check(ui.Model.Panel=='More'and not ui.Body:FindFirstChild('HomeDock',true),'docked menu has no redundant Home action');ui:open(nil,true)
  local v=state(2,'Flight','ui-entry-world:7:2:trip:42');v.Hull=15;v.Position=Vector3.new(300,-12,100);v.Pose=CFrame.new(v.Position);f.CarrierRoot.CFrame=v.Pose;R.SubState.OnClientEvent:Fire(v)
  local n=#R.SubAction.Messages;local own=#R.AquariumAction.Messages
- ui.Buttons.More.Object.Activated:Fire();local home=ui.Body:FindFirstChild('HomeDock',true);check(home and ui.Model.Panel=='More'and dto.PodCount==0,'low health / empty cargo same existing menu Home route')
+ check(not ui.Widgets.More.Visible and not ui.Widgets.Wallet.Visible and ui.MapMiniView and ui.MapMiniView.Visible,'mobile voyage uses actual mini rather than persistent dots/wallet')
+ ui.MapMiniView.Hit.Activated:Fire();check(ui.Model.Panel=='Map'and ui.ChartMenu.Object.Visible and ui.ChartMenu.Object.Size.Y.Offset>=44,'actual expanded chart header MENU route')
+ ui.ChartMenu.Object.Activated:Fire();local home=ui.Body:FindFirstChild('HomeDock',true);check(home and ui.Model.Panel=='More'and dto.PodCount==0,'low health / empty cargo chart MENU exposes Home route')
  home.Activated:Fire();local route=ui.Actions.getWaypoint();check(route and route.Position==v.DockPosition and ui.Model.Panel==nil and #R.SubAction.Messages==n and #R.AquariumAction.Messages==own,'actual landscape touch Home action uses accepted dock without authority mutation')
  f.Script.Destroying:Fire()
 end
@@ -592,7 +624,7 @@ do
   local view={SessionId=exp,ExpeditionId=exp,ServerTime=f.Now(),Phase='IDLE',Creatures={selected},SelectedTarget=selected,CanEnter=true,CanCatchNow=true,SonarReadyAt=f.Now()+10}
   capture:Emit(view);local b=ui.Buttons.Primary
   check(not ui.Widgets.Objective.Visible and not ui.Widgets.Target.Visible,'ordinary at-sea objective and target identity are not displayed')
-  check(b.Object.Visible and b.Enabled and not b.Text.Visible and b.Object.Size.X.Offset>=44 and b.Object.Size.Y.Offset>=44,'actual valid Deploy action is compact icon-only with usable area')
+  check(b.Object.Visible and b.Enabled and b.Object.Size.X.Offset>=44 and b.Object.Size.Y.Offset>=44,'actual valid Deploy contextual capture action has accessible usable area')
   local before=#capture.Requests
   if mode=='Keyboard'then local k=key(dto.ControlBindings.CaptureToggle);f.Input.InputBegan:Fire(k,false);f.Input.InputEnded:Fire(k)
   elseif mode=='Gamepad'then local k={UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonY,Position=Vector3.zero};f.Input.InputBegan:Fire(k,false);f.Input.InputEnded:Fire(k)
@@ -601,7 +633,7 @@ do
   R.SubState.OnClientEvent:Fire(state(2,'Capture',exp));local aim={SessionId=exp,ExpeditionId=exp,ServerTime=f.Now(),Phase='AIM',Creatures={selected},SelectedTarget=selected,Target=selected,CanEnter=true,CaptureEnabled=true,WindowActive=true,WindowDuration=6,CaptureDeadline=f.Now()+6,SonarReadyAt=f.Now()+10}
   capture:Emit(aim);local timer=f.Require('OverhaulUIModel').captureTimer(ui.Model.Capture,f.Now())
   check(timer and timer.Remaining==6 and not ui.Widgets.Target.Visible and not ui.Widgets.Objective.Visible,'real accepted capture timer remains while normal fish identity/countdown HUD stays hidden')
-  check(b.Object.Visible and not b.Text.Visible,'actual valid Grab remains icon-only')
+  check(b.Object.Visible and b.Enabled,'actual valid Grab remains contextual')
   local count=#capture.Requests
   if mode=='Keyboard'then local pointer={UserInputType=Enum.UserInputType.MouseButton1,KeyCode={Name='Unknown'},Position=Vector3.zero};f.Input.InputBegan:Fire(pointer,false);f.Input.InputEnded:Fire(pointer)
   elseif mode=='Gamepad'then local k={UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonA,Position=Vector3.zero};f.Input.InputBegan:Fire(k,false);f.Input.InputEnded:Fire(k)
@@ -681,7 +713,7 @@ do
   f.Input.InputEnded:Fire(hold);f.Input.InputBegan:Fire(hold,false);check(count('ChallengeHold',true)==heldCount+1,'new real press after focus release works')
   f.Input.InputEnded:Fire(hold)
   local beforeCancel=count('Cancel')
-  local cancel=if mode=='Keyboard'then key(dto.ControlBindings.CaptureToggle)else {UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonY,Position=Vector3.zero}
+  local cancel=if mode=='Keyboard'then key(dto.ControlBindings.CaptureCancel)else {UserInputType=Enum.UserInputType.Gamepad1,KeyCode=Enum.KeyCode.ButtonY,Position=Vector3.zero}
   f.Input.InputBegan:Fire(cancel,false);f.Input.InputEnded:Fire(cancel);check(count('Cancel')==beforeCancel+1,'actual mapped challenge cancel routes existing action')
   -- Exact visual-only providers are wired, even with these mock clients.
   local co=f.Handle.Camera.Options;check(co.SoftFocusEnabledProvider()==true and co.SoftFocusProvider(false)==nil and cap.LastFocusAllowed==false,'central exact focus allow flag forwarded')
@@ -771,6 +803,15 @@ do
  check(late.StartupWaits>=84 and late.Gui:GetAttribute('TT_SubmarineClientError')==nil and late.Gui:GetAttribute('TT_SubmarineClientReady')==false,'delayed exact assets/remotes recover without false Ready')
  check(late.Started.WorldAudio==1 and late.Started.WorldEventPresentation==1 and late.Handle.OverhaulUIController.Live,'late replica starts each actual owner once')
  late.Script.Destroying:Fire();check(late.Run.Heartbeat:Count()==0 and next(late.Run.RenderBindings)==nil,'late preflight teardown clears owners')
+ -- Actual native channel classes are distinct BaseRemoteEvent siblings.
+ -- Wrong kind in either direction must never bypass the startup gate.
+ for _,name in ipairs({'SubInput','SubState'})do
+  local corrected=fixture('Touch',true,nil,nil,Vector2.new(844,390),false,{WrongRemoteName=name})
+  local input,update=corrected.Remotes.SubInput,corrected.Remotes.SubState
+  check(input:IsA('UnreliableRemoteEvent')and not input:IsA('RemoteEvent')and update:IsA('RemoteEvent')and not update:IsA('UnreliableRemoteEvent'),'actual distinct input vs reliable channel classes')
+  check(corrected.StartupWaits==81 and corrected.Handle.OverhaulUIController.Live and corrected.Started.WorldAudio==1 and corrected.Gui:GetAttribute('TT_SubmarineClientError')==nil,'exact channel replacement recovers readiness path after wrong kind')
+  corrected.Script.Destroying:Fire()
+ end
  local canceled=fixture('Touch',true,nil,nil,nil,true,{MissingRemote=true,Cancel=true})
  check(canceled.StartupWaits==1 and next(canceled.Started)==nil and canceled.Gui.ScreenOrientation==Enum.ScreenOrientation.Sensor and #canceled.Remotes.AquariumPlotsRequest.Messages==0,'destroy during initial replica wait never acquires resources')
  local failed=fixture('Touch',true,nil,nil,nil,false,{FailStart='WorldAmbience'})
@@ -811,3 +852,209 @@ for _,mode in ipairs({'Keyboard','Gamepad','Touch'})do
  f.Script.Destroying:Fire();check(f.Run.Heartbeat:Count()==0 and next(f.Run.RenderBindings)==nil,'stream recovery teardown releases actual central owners')
 end
 print("V1.2 STREAM-SAFE ACTUAL CLIENT ENTRY cumulative",checks,"checks")
+
+-- Actual native-control ownership and hidden target route boundaries.
+do
+ local f=fixture('Touch',true,nil,nil,Vector2.new(844,390));local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local cap=f.Handle.Capture
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ local raw=P.New(7,1000);check(Rules.Milestone(raw,'Boarded',true,1000),'actual board proof');check(Rules.ApplyOwner(raw,'SkipTutorial',{},1000),'actual skip for isolated input')
+ local p=Rules.View(raw,1000);p.Generation=1;p.PlotId='Plot01';p.Revision=1
+ R.SubState.OnClientEvent:Fire(state(1,'Docked'));R.AquariumOwnerState.OnClientEvent:Fire(p);f.Tick(.26)
+ check(f.GuiService.TouchControlsEnabled==true,'standing avatar keeps native Roblox controls')
+ local trip='sub-entry:trip:touch-controls';R.SubState.OnClientEvent:Fire(state(2,'Flight',trip))
+ check(f.GuiService.TouchControlsEnabled==false,'accepted occupied carrier disables duplicate native touch controls')
+ local stick=ui.Joysticks.LeftStick;local layout=ui.Layout
+ check(stick and stick.Object.Visible and layout.VoyageHud and layout.LeftStick.Y>layout.Status.Y+layout.Status.H and layout.LeftStick.Y>=layout.Pods.Y+layout.Pods.H,'landscape left joystick physically below transparent raised status/cargo')
+ check(not ui.Widgets.Index.Visible and not ui.Widgets.Map.Visible and not ui.Widgets.Journal.Visible,'no redundant mobile left shortcut rail')
+ stick.Object._AbsolutePosition=Vector2.new(layout.LeftStick.X,layout.LeftStick.Y);stick.Object._AbsoluteSize=Vector2.new(layout.LeftStick.W,layout.LeftStick.H)
+ local center=stick.Object.AbsolutePosition+stick.Object.AbsoluteSize*.5
+ local touch={UserInputType=Enum.UserInputType.Touch,KeyCode={Name='Unknown'},Position=Vector3.new(center.X,center.Y,0)}
+ f.Input.InputBegan:Fire(touch,true);stick.Object.InputBegan:Fire(touch);f.Tick(.06)
+ check(R.SubInput.Messages[#R.SubInput.Messages][1].Surge==0 and R.SubInput.Messages[#R.SubInput.Messages][1].Strafe==0,'stationary actual thumbstick sends neutral')
+ touch.Position=touch.Position+Vector3.new(17,-17,0);f.Input.InputChanged:Fire(touch,false);f.Tick(.06)
+ local move=R.SubInput.Messages[#R.SubInput.Messages][1];check(move.Surge>.25 and move.Strafe>.25,'real landscape left joystick steers via normalized actual input packet')
+ f.Input.InputEnded:Fire(touch);f.Tick(.06);local neutral=R.SubInput.Messages[#R.SubInput.Messages][1];check(neutral.Surge==0 and neutral.Strafe==0,'actual landscape joystick release neutralizes input')
+
+ ui:open('More',true);check(f.GuiService.TouchControlsEnabled==false,'carrier modal never restores duplicate native stick')
+ ui:open(nil,true);f.Player.GameplayPaused=true;f.Tick(.26);check(f.GuiService.TouchControlsEnabled==false,'streamed occupied carrier keeps native movement disabled')
+ f.Player.GameplayPaused=false;f.Tick(.26)
+ local hidden={Id='hidden-fish',Position=Vector3.new(211,-10,-48),SpeciesId='PEBBLEFIN',CanCatchNow=true}
+ cap:Emit({SessionId=trip,ExpeditionId=trip,ServerTime=f.Now(),Phase='IDLE',Creatures={hidden},SonarReadyAt=f.Now()+6,ManualTargetVisible=false})
+ check(ui.Actions.guideTutorial('Creature',hidden.Id,hidden.Position,'SELECT FISH'),'pending tutorial identity only')
+ f.Tick(.26);local route=f.World:FindFirstChild('TT_V12LocalRoute')
+ check(not route.RouteMarker.Enabled and route.Position~=hidden.Position,'raw hidden registry never creates visible exact arrow')
+ -- Actual native visibility test belongs to capture module; this bridge
+ -- proves central uses only its explicit LOS/manual-selection projection.
+ local visiblePoint=Vector3.new(207,-11,-47);cap.GuideTargets={[hidden.Id]=visiblePoint}
+ f.Tick(.26);check(route.RouteMarker.Enabled and route.Position==visiblePoint,'explicit actual guide projection alone moves visible marker')
+ cap.GuideTargets=nil;f.Tick(.26);check(not route.RouteMarker.Enabled,'lost visible manual target immediately hides guide at next cadence')
+ ui.Actions.clearTutorialGuide()
+ R.SubState.OnClientEvent:Fire(state(3,'Capture',trip));check(f.GuiService.TouchControlsEnabled==false,'capture stays native-control-free')
+ R.SubState.OnClientEvent:Fire(state(4,'Docking',trip));check(f.GuiService.TouchControlsEnabled==false,'docking transition still occupied')
+ R.SubState.OnClientEvent:Fire(state(5,'Docked',trip));check(f.GuiService.TouchControlsEnabled==true,'real accepted docking restores original avatar controls')
+ f.GuiService.TouchControlsEnabled=false
+ R.SubState.OnClientEvent:Fire(state(6,'Flight','sub-entry:trip:touch-controls2'));check(f.GuiService.TouchControlsEnabled==false,'preexisting native-disabled preference respected')
+ R.SubState.OnClientEvent:Fire(state(7,'Crash','sub-entry:trip:touch-controls2'));check(f.GuiService.TouchControlsEnabled==false,'crash sinking never adds native stick')
+ R.SubState.OnClientEvent:Fire(state(8,'Recall','sub-entry:trip:touch-controls2'));check(f.GuiService.TouchControlsEnabled==false,'recall still occupied')
+ R.SubState.OnClientEvent:Fire(state(9,'Docked','sub-entry:trip:touch-controls2'));check(f.GuiService.TouchControlsEnabled==false,'prior disabled setting restored exactly on return')
+ f.GuiService.TouchControlsEnabled=true
+ R.SubState.OnClientEvent:Fire(state(10,'Flight','sub-entry:trip:touch-controls3'));check(f.GuiService.TouchControlsEnabled==false,'third actual trip acquires again')
+ f.Input.TouchEnabled=false;f.Tick(.26);check(f.GuiService.TouchControlsEnabled==true,'touch device availability transition restores prior native preference')
+ f.Input.TouchEnabled=true;f.Tick(.26);check(f.GuiService.TouchControlsEnabled==false,'touch device returns, active carrier reacquires')
+ f.Script.Destroying:Fire();check(f.GuiService.TouchControlsEnabled==true,'teardown restores previous native controls')
+end
+
+-- Both physical controls route through the actual Controller and deployed
+-- LocalScript. Native InputBegan is marked processed over the GUI; no
+-- overlapping free-screen selection or second manual gear packet.
+do
+ local f=fixture('Touch',true,nil,nil,Vector2.new(844,390));local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local cap=f.Handle.Capture
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ local raw=P.New(7,1000);Rules.Milestone(raw,'Boarded',true,1000);Rules.ApplyOwner(raw,'SkipTutorial',{},1000)
+ -- Advanced existing collector fixture: actual accepted gear inventory uses
+ -- the Tortoise's 8E capacity (starter GUPPY cannot equip 7E together).
+ local Gear=NativeRequire('../src/aquarium/GearCatalog')
+ raw.Tier=3;raw.Coins=5000;raw.ActiveFrame='TORTOISE-03';raw.OwnedFrames['TORTOISE-03']=P.Copy(raw.OwnedFrames['GUPPY-01']);raw.Gear.Loadouts['TORTOISE-03']={}
+ local purchased,item=Gear.Apply(raw,'BuyWeapon',{WeaponId='ArcLance'});check(purchased,'advanced fixture genuinely buys Arc item from actual gear rules')
+ check(Gear.Apply(raw,'RemoveWeapon',{FrameId='GUPPY-01',Slot=1})and Gear.Apply(raw,'EquipWeapon',{FrameId='TORTOISE-03',Slot=1,ItemId='Gear_7_1'})and Gear.Apply(raw,'EquipWeapon',{FrameId='TORTOISE-03',Slot=2,ItemId=item.ItemId})and Gear.Validate(raw,7),'actual distinct equipped gear fits certified collector energy')
+ local p=Rules.View(raw,1000);p.Generation=1;p.PlotId='Plot01';p.Revision=1
+ f.Carrier:SetAttribute('TT_V12FrameId','TORTOISE-03')
+ local trip='sub-entry:trip:attack';local function collector(rev,phase)local v=state(rev,phase,trip);v.FrameId='TORTOISE-03';return v end
+ R.SubState.OnClientEvent:Fire(collector(1,'Flight'));R.AquariumOwnerState.OnClientEvent:Fire(p)
+ local hostile={Id='manual-target',SpeciesId='DARTFIN',State='CRUISE',Guard=60,GuardMax=60,Stagger=0,StaggerThreshold=45,Length=3.6,CanCatchNow=false,Position=Vector3.new(185,-10.45,-59)}
+ local slots={{Slot=1,ItemId='Gear_7_1',WeaponId='BubbleRepeater',Intent='Tap',Phase='Ready',ReadyAt=f.Now()-1,CanUseSelected=true},
+  {Slot=2,ItemId='Gear_7_2',WeaponId='ArcLance',Intent='Hold',Phase='Ready',ReadyAt=f.Now()-1,CanUseSelected=true}}
+ local function view(phase,target,manual,enabled)
+  return {SessionId=trip,ExpeditionId=trip,ServerTime=f.Now(),Phase=phase,Creatures={target},SelectedTarget=target,Target=if phase=='AIM'then target else nil,
+   CanEnter=true,ManualTargetVisible=manual,CanCatchNow=target.CanCatchNow,CaptureEnabled=enabled,WindowActive=phase=='AIM',WindowDuration=9,CaptureDeadline=f.Now()+9,SonarReadyAt=f.Now()+8,Control={Slots=slots}}
+ end
+ local function pointer()return {UserInputType=Enum.UserInputType.Touch,KeyCode={Name='Unknown'},Position=Vector3.new(735,285,0)}end
+ local function count(action,intent)local n=0;for _,request in ipairs(cap.Requests)do if request.Action==action and (not intent or request.Extra.Intent==intent)then n+=1 end end;return n end
+ cap:Emit(view('IDLE',hostile,false,false));check(not ui:attackAction()and count('Control')==0,'server registry alone never enables touch attack without manual visibility')
+ cap:Emit(view('IDLE',hostile,true,false))
+ local attack=ui.Buttons.Weapon1;local attack2=ui.Buttons.Weapon2
+ check(ui.Layout.DirectAttacks and attack.Object.Visible and attack.Enabled and attack2.Object.Visible and attack2.Enabled and attack.Object.Size.X.Offset>=56 and not ui.Widgets.Attack.Visible,'actual two distinct direct gadget controls, no duplicate generic Attack')
+ check(attack.Icon:GetAttribute('TT_HudIconArtKey')=='AttackFist' and attack2.Icon:GetAttribute('TT_HudIconArtKey')=='AttackFist' and attack.Text.Text~='BUB','both exact slot controls have fist artwork, no legacy BUB')
+ local tap=pointer();f.Input.InputBegan:Fire(tap,true);attack.Object.InputBegan:Fire(tap);attack.Object.InputBegan:Fire(tap);f.Input.InputEnded:Fire(tap);attack.Object.Activated:Fire(tap)
+ check(count('Control','Tap')==1 and cap.Requests[#cap.Requests].Extra.Slot==1 and cap.Requests[#cap.Requests].Extra.TargetId==hostile.Id and cap.LastSelect==nil,'one deliberate touch Tap exact accepted selected slot/target, no free selection')
+ local hold=pointer();local other=pointer();f.Input.InputBegan:Fire(hold,true);attack2.Object.InputBegan:Fire(hold);attack2.Object.InputBegan:Fire(hold)
+ check(count('Control','Hold')==1 and cap.Requests[#cap.Requests].Extra.Slot==2,'one actual Arc hold, duplicate press does not retrigger')
+ f.Input.InputBegan:Fire(other,true);attack2.Object.InputBegan:Fire(other);f.Input.InputEnded:Fire(other);check(count('Control','Release')==0 and count('Control','Hold')==1,'a second physical pointer cannot release or duplicate the first Arc')
+ f.Tick(.15);check(count('Control','Hold')==2,'real held Arc refresh through actual UI heartbeat')
+ f.Input.InputEnded:Fire(hold);attack2.Object.Activated:Fire(hold);check(count('Control','Release')==1 and count('Control','Tap')==1 and count('Control','Hold')==2,'matching pointer releases once; trailing Activated never fires extra Tap/Hold')
+ -- Actual accepted visible exposed target now supports contextual capture.
+ local exposed=table.clone(hostile);exposed.State='STUNNED';exposed.CanCatchNow=true;exposed.StunnedUntil=f.Now()+4
+ for _,slot in ipairs(slots)do slot.CanUseSelected=false end
+ f.Tick(.26);cap:Emit(view('IDLE',exposed,true,false))
+ local primary=ui.Buttons.Primary;check(primary.Object.Visible and primary.Enabled,'actual capture contextual button offered for exposed manual target')
+ local press=pointer();f.Input.InputBegan:Fire(press,true);primary.Object.InputBegan:Fire(press);f.Input.InputEnded:Fire(press);primary.Object.Activated:Fire(press)
+ check(count('Enter')==1 and count('Control')==4 and cap.Requests[#cap.Requests].Extra.TargetId==hostile.Id,'separate touch Capture enters exact manual target; no automatic Arc or duplicate attack')
+ R.SubState.OnClientEvent:Fire(collector(2,'Capture'));cap:Emit(view('AIM',exposed,true,true))
+ local grab=pointer();f.Input.InputBegan:Fire(grab,true);primary.Object.InputBegan:Fire(grab);f.Input.InputEnded:Fire(grab);primary.Object.Activated:Fire(grab)
+ check(count('Grab')==1 and count('Control')==4,'actual validated capture button invokes Grab only')
+ f.CarrierRoot.Parent=nil;f.Tick(.26);check(not ui.Actions.capture('Control',{TargetId=hostile.Id,Slot=2,Intent='Hold'}) and count('Control')==4,'streamed-out carrier cannot issue stale gear request')
+ f.Script.Destroying:Fire()
+end
+
+do
+ local f=fixture('Touch',true,nil,nil,Vector2.new(844,390));local R=f.Remotes;local audio=f.Handle.WorldAudio
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules')
+ local vehicleId='ui-entry-world:7:2';local trip=vehicleId..':trip:1';f.Carrier:SetAttribute('TT_V12VehicleId',vehicleId)
+ local function scoped(rev,phase,busy,exp)local st=state(rev,phase,exp or trip);st.VehicleId=vehicleId;st.DockBusy=busy;return st end
+ local raw=P.New(7,1000);Rules.Milestone(raw,'Boarded',true,1000)
+ local caught,fish=Rules.SecureSpecimen(raw,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',1000,nil,trip);check(caught,'actual durable fixture catch')
+ Rules.ApplyOwner(raw,'SkipTutorial',{},1000)
+ local function dto(rev)local out=Rules.View(raw,1000);out.Generation=1;out.PlotId='Plot01';out.Revision=rev;return out end
+ R.SubState.OnClientEvent:Fire(scoped(1,'Docking',true));R.AquariumOwnerState.OnClientEvent:Fire(dto(10))
+ local ok,result=Rules.Unload(raw,1002,trip);check(ok and result.UnloadedIds[1]==fish.SpecimenId,'actual fixture bank receipt')
+ result.ReceiptId=vehicleId..':dock:1';result.Revision=11;result.WorldSessionId='ui-entry-world';result.OwnerUserId=7;result.VehicleId=vehicleId;result.VehicleGeneration=2;result.PlotId='Plot01';result.PlotGeneration=1;result.ReturnReason='Return'
+ R.AquariumUnloadResult.OnClientEvent:Fire(result);check(audio.UnloadCalls==nil,'receipt before independent dock and owner state never plays')
+ R.SubState.OnClientEvent:Fire(scoped(2,'Docked',true));R.AquariumOwnerState.OnClientEvent:Fire(dto(11))
+ check(audio.UnloadCalls==nil,'banked owner data but DockBusy still cannot promote result')
+ R.SubState.OnClientEvent:Fire(scoped(3,'Docked',false));check(audio.UnloadCalls==1 and audio.LastUnload.ReceiptId==result.ReceiptId and audio.LastUnload.FishCount==fish.Count,'actual exact receipt promotion gives one sound only after real confirmed profile and completed dock')
+ R.AquariumUnloadResult.OnClientEvent:Fire(result);check(audio.UnloadCalls==1,'duplicate actual delivery no repeated sound')
+ local stale=table.clone(result);stale.PlotGeneration=2;stale.ReceiptId=vehicleId..':dock:2';stale.Revision=12
+ R.AquariumUnloadResult.OnClientEvent:Fire(stale);check(audio.UnloadCalls==1,'foreign plot generation denied before promotion')
+ R.SubState.OnClientEvent:Fire(scoped(4,'Flight',false,vehicleId..':trip:2'));R.AquariumUnloadResult.OnClientEvent:Fire(result)
+ check(audio.UnloadCalls==1,'old exact trip result cannot replay in new voyage')
+ f.Script.Destroying:Fire()
+end
+print("V1.2 WAVE1 ACTUAL CLIENT ENTRY cumulative",checks,"checks")
+
+-- Approved desktop defaults and physical edge ownership: no implicit
+-- selected-slot fallback, repeated key, cross-phase or remap activation.
+do
+ local f=fixture('Keyboard',true,nil,nil,Vector2.new(1366,768));local R=f.Remotes;local ui=f.Handle.OverhaulUIController;local cap=f.Handle.Capture;local flight=f.Handle.SubmarineClientController
+ local P=NativeRequire('../src/aquarium/AquariumProfile');local Rules=NativeRequire('../src/aquarium/AquariumRules');local Gear=NativeRequire('../src/aquarium/GearCatalog')
+ local raw=P.New(7,1000);Rules.Milestone(raw,'Boarded',true,1000);Rules.ApplyOwner(raw,'SkipTutorial',{},1000)
+ raw.Tier=3;raw.Coins=5000;raw.ActiveFrame='TORTOISE-03';raw.OwnedFrames['TORTOISE-03']=P.Copy(raw.OwnedFrames['GUPPY-01']);raw.Gear.Loadouts['TORTOISE-03']={}
+ local purchased,item=Gear.Apply(raw,'BuyWeapon',{WeaponId='ArcLance'});check(purchased,'actual advanced gear purchase')
+ check(Gear.Apply(raw,'RemoveWeapon',{FrameId='GUPPY-01',Slot=1})and Gear.Apply(raw,'EquipWeapon',{FrameId='TORTOISE-03',Slot=1,ItemId='Gear_7_1'})and Gear.Apply(raw,'EquipWeapon',{FrameId='TORTOISE-03',Slot=2,ItemId=item.ItemId})and Gear.Validate(raw,7),'real 8E equipped left/right inventory')
+ local p=Rules.View(raw,1000);p.Generation=1;p.PlotId='Plot01';p.Revision=1
+ f.Carrier:SetAttribute('TT_V12FrameId','TORTOISE-03')
+ local trip='sub-entry:trip:keyboard';local function collector(rev,phase,exp)local v=state(rev,phase,exp or trip);v.FrameId='TORTOISE-03';return v end
+ R.SubState.OnClientEvent:Fire(collector(1,'Flight'));R.AquariumOwnerState.OnClientEvent:Fire(p)
+ check(flight.Bindings.Forward=='W'and flight.Bindings.StrafeLeft=='A'and flight.Bindings.Reverse=='S'and flight.Bindings.StrafeRight=='D'and flight.Bindings.GadgetLeft=='J'and flight.Bindings.GadgetRight=='K'and flight.Bindings.CaptureToggle=='Q'and flight.Bindings.CaptureCancel=='LeftShift'and flight.Bindings.Sonar=='R'and flight.Bindings.RollLeft=='Z'and flight.Bindings.RollRight=='C','exact accepted 18-key canonical map')
+ local target={Id='manual-keyboard-target',SpeciesId='DARTFIN',State='CRUISE',Guard=60,GuardMax=60,Stagger=0,StaggerThreshold=45,Length=3.6,CanCatchNow=false,Position=Vector3.new(185,-10.45,-59)}
+ local left={Slot=1,ItemId='Gear_7_1',WeaponId='BubbleRepeater',Intent='Tap',Phase='Ready',ReadyAt=f.Now()-1,CanUseSelected=true}
+ local right={Slot=2,ItemId=item.ItemId,WeaponId='ArcLance',Intent='Hold',Phase='Ready',ReadyAt=f.Now()-1,CanUseSelected=true}
+ local function emit(phase,selected,slots,ready,enabled)
+  cap:Emit({SessionId=trip,ExpeditionId=trip,ServerTime=f.Now(),Phase=phase,Creatures={selected},SelectedTarget=selected,Target=if phase=='AIM'then selected else nil,
+   CanEnter=true,ManualTargetVisible=true,CanCatchNow=selected.CanCatchNow,CaptureEnabled=enabled,WindowActive=phase=='AIM',WindowDuration=9,CaptureDeadline=f.Now()+9,SonarReadyAt=ready or f.Now()-1,Control={Slots=slots}})
+ end
+ local function press(name,processed)
+  f.Input.KeysDown=f.Input.KeysDown or {};f.Input.KeysDown[name]=true
+  f.Input.InputBegan:Fire(key(name),processed==true)
+ end
+ local function up(name)f.Input.KeysDown[name]=false;f.Input.InputEnded:Fire(key(name))end
+ local function tap(name)press(name);up(name)end
+ local function count(action,intent,slot)local n=0;for _,request in ipairs(cap.Requests)do if request.Action==action and (not intent or request.Extra.Intent==intent)and (not slot or request.Extra.Slot==slot)then n+=1 end end;return n end
+ emit('IDLE',target,{left})
+ tap('K');check(count('Control')==0,'empty right slot never falls through to equipped left')
+ press('J');press('J');up('J');check(count('Control','Tap',1)==1 and count('Control')==1,'one physical J uses exact left Tap; repeat does not fire')
+ emit('IDLE',target,{left,right})
+ press('K');press('K');check(count('Control','Hold',2)==1,'physical K exact right Arc Hold; repeat does not fire')
+ f.Tick(.15);check(count('Control','Hold',2)==2,'actual right Arc heartbeat pinned slot')
+ up('K');check(count('Control','Release',2)==1 and count('Control','Tap',1)==1,'matching K physical release exact right only')
+ -- Old pointer/command held across a modal or acceptance change cannot
+ -- become another tool action until a deliberate new physical edge.
+ ui:open('More',true);press('J',true);ui:open(nil,true);press('J');check(count('Control','Tap',1)==1,'processed key stays consumed across modal close');up('J')
+ emit('IDLE',target,{left,right})
+ tap('R');check(count('Sonar')==1,'R invokes exact available accepted sonar')
+ emit('IDLE',target,{left,right},f.Now()+5);tap('R');check(count('Sonar')==1,'cooling R cannot dispatch redundant sonar')
+ tap('LeftShift');check(count('Cancel')==0 and count('Enter')==0,'cancel key cannot enter from ordinary Flight')
+ local exposed=table.clone(target);exposed.State='STUNNED';exposed.CanCatchNow=true;exposed.StunnedUntil=f.Now()+4
+ left.CanUseSelected=false;right.CanUseSelected=false
+ emit('IDLE',exposed,{left,right})
+ press('Q');check(count('Enter')==1 and (not flight.Sources.Roll or next(flight.Sources.Roll)==nil),'Q invokes real capture with no legacy roll axis')
+ R.SubState.OnClientEvent:Fire(collector(2,'Capture'));emit('AIM',exposed,{left,right},nil,true)
+ press('Q');check(count('Grab')==0,'held Q across Enter→AIM cannot auto Grab');up('Q')
+ tap('Q');check(count('Grab')==1,'fresh Q in actual eligible AIM invokes Grab only')
+ tap('LeftShift');check(count('Cancel')==1,'Shift dedicated cancel sends existing Cancel')
+ press('Z');f.Tick(.06);check(R.SubInput.Messages[#R.SubInput.Messages][1].Roll==-1,'Z actual left roll');up('Z')
+ press('C');f.Tick(.06);check(R.SubInput.Messages[#R.SubInput.Messages][1].Roll==1,'C actual right roll');up('C')
+ press('W');f.Tick(.06);check(R.SubInput.Messages[#R.SubInput.Messages][1].Surge==1,'WASD still actual movement');up('W')
+ -- Exact accepted durable remap atomically swaps W and J; a held key
+ -- cannot auto activate new direct action until physical release.
+ R.SubState.OnClientEvent:Fire(collector(3,'Flight'));left.CanUseSelected=true;right.CanUseSelected=true;emit('IDLE',target,{left,right})
+ local revised=table.clone(p);revised.Revision=2;revised.ControlBindings=table.clone(p.ControlBindings);revised.ControlBindings.GadgetLeft='W';revised.ControlBindings.Forward='J'
+ press('W');R.AquariumOwnerState.OnClientEvent:Fire(revised)
+ press('W');check(count('Control','Tap',1)==1,'accepted remap while physical key held never auto triggers gadget');up('W')
+ emit('IDLE',target,{left,right});tap('W');check(count('Control','Tap',1)==2,'new confirmed W gadget binding exact left activation')
+ press('J');f.Tick(.06);check(R.SubInput.Messages[#R.SubInput.Messages][1].Surge==1 and count('Control','Tap',1)==2,'old J now genuine mapped Forward only');up('J')
+ -- Confirm direct desktop widgets do not duplicate controls or use the
+ -- generic selected-slot fallback. Mouse uses the very same slot router.
+ emit('IDLE',target,{left})
+ local a,b=ui.Buttons.Weapon1,ui.Buttons.Weapon2
+ check(a.Object.Visible and a.Enabled and b.Object.Visible and not b.Enabled and b.Text.Text=='EMPTY 2'and not ui.Widgets.Attack.Visible and a.Text.Text~='BUB','actual direct slot widgets show truthful ready/empty, no extra ATTACK/BUB')
+ check(a.Icon:GetAttribute('TT_HudIconArtKey')=='AttackFist' and b.Icon:GetAttribute('TT_HudIconArtKey')=='AttackFist','actual desktop fist art bound to both independent slots')
+ local function mouse()return {UserInputType=Enum.UserInputType.MouseButton1,KeyCode={Name='Unknown'},Position=Vector3.new(1250,650,0)}end
+ local function click(button)local event=mouse();f.Input.InputBegan:Fire(event,true);button.Object.InputBegan:Fire(event);f.Input.InputEnded:Fire(event);button.Object.Activated:Fire(event)end
+ local tapBefore=count('Control','Tap',1);local otherBefore=count('Control')
+ click(b);check(count('Control')==otherBefore,'actual click empty right never triggers installed left')
+ click(a);check(count('Control','Tap',1)==tapBefore+1,'actual click left fires left once')
+ emit('IDLE',target,{left,right});check(b.Enabled and b.Text.Text=='HOLD 2','actual right Arc shows accepted hold')
+ local hold=mouse();local h=count('Control','Hold',2);local r=count('Control','Release',2);f.Input.InputBegan:Fire(hold,true);b.Object.InputBegan:Fire(hold);b.Object.InputBegan:Fire(hold);check(count('Control','Hold',2)==h+1,'specific pointer starts exact right hold once');f.Input.InputEnded:Fire(hold);b.Object.Activated:Fire(hold);check(count('Control','Release',2)==r+1,'specific pointer releases exact right once')
+ f.Script.Destroying:Fire()
+end
+print("V1.2 DESKTOP KEYBOARD actual entry cumulative",checks,"checks")

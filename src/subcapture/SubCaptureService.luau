@@ -739,7 +739,7 @@ end
 function Service:Snapshot(uid)
 	local a=self.O.Vehicle:GetState(uid)
 	local s=self:_merc(uid,a)
-	if not s then return {Phase="IDLE",ServerTime=self.O.Now(),CaptureEnabled=false,Reason="NotInFlight"} end
+	if not s then return {Phase="IDLE",ServerTime=self.O.Now(),CaptureEnabled=false,SensorAvailable=false,Reason="NotInFlight"} end
 	local now=self.O.Now();local d=device(s)
 	local e=self.O.Encounter:Get(s.TargetId)
 	local target=self.O.Encounter:CanSee(uid,e) and Rules.Snapshot(e) or nil
@@ -783,7 +783,7 @@ function Service:Snapshot(uid)
 	if sensorOwner then lureRecipes,lureReadyAt,lure=self:_lureView(uid,a,s,now) end
 	return {SessionId=s.SessionId,ExpeditionId=s.ExpeditionId,ServerTime=now,Phase=s.Phase,FrameId=s.FrameId,Target=target,Volume=volume,
 		Creatures=creatures,CaptureEnabled=enabled,Reason=reason,
-		PhaseStartedAt=s.PhaseStartedAt,PhaseEndsAt=s.PhaseEndsAt,Challenge=Skill.Snapshot(s.Challenge,now),Result=s.Result,Sonar=sonar,SonarReadyAt=if sensorOwner then s.NextSonarAt else 0,SonarAt=if sensorOwner then s.SonarAt else nil,SonarOrigin=if sensorOwner then s.SonarOrigin else nil,SonarRange=if sensorOwner then s.SonarRangeEffective else nil,
+		PhaseStartedAt=s.PhaseStartedAt,PhaseEndsAt=s.PhaseEndsAt,Challenge=Skill.Snapshot(s.Challenge,now),Result=s.Result,Sonar=sonar,SensorAvailable=sensorOwner~=nil,SonarReadyAt=if sensorOwner then s.NextSonarAt else 0,SonarAt=if sensorOwner then s.SonarAt else nil,SonarOrigin=if sensorOwner then s.SonarOrigin else nil,SonarRange=if sensorOwner then s.SonarRangeEffective else nil,
 		LureRecipes=lureRecipes,LureReadyAt=lureReadyAt,Lure=lure,
 		PodCount=owner and owner.PodCount or 0,PodCapacity=owner and owner.PodCapacity or d.Capacity,LargePodCount=owner and owner.LargePodCount or 0,LargePodCapacity=owner and owner.LargePodCapacity or d.LargeCapacity or 0,PodMassKg=owner and owner.PodMassKg,PodMassCapacityKg=owner and owner.PodMassCapacityKg,LargePodMassKg=owner and owner.LargePodMassKg,LargePodMassCapacityKg=owner and owner.LargePodMassCapacityKg,PodFishCount=owner and owner.PodFishCount,LargePodFishCount=owner and owner.LargePodFishCount,CargoOverLimit=owner and owner.CargoOverLimit==true,CapacityDetail=s.CapacityDetail,
 		Saving=s.Saving==true,Sequence=s.Sequence,LocalAim=s.Aim,BossMode=s.BossMode,Tether=Boss.Snapshot(s.Tether),ActiveAbility=activeAbility,RoleScale=s.RoleScale,AbilityEndsAt=a.AbilityEndsAt,AbilityReadyAt=a.AbilityReadyAt,Control=self.Control:Snapshot(uid,a,s.SessionId,owner,s.PlotGeneration),NearbyControlEffects=self.Control:NearbyEffects(uid,a.Pose.Position,a.WaterType),Hold=self.O.Encounter.HoldFor and self.O.Encounter:HoldFor(uid) or nil,MantaTiming=mantaTiming,CaptureDeadline=s.CaptureDeadline,CaptureRemaining=s.CaptureDeadline and math.max(0,s.CaptureDeadline-now) or nil,WindowStartedAt=s.WindowStartedAt,WindowDuration=s.CaptureDeadline and s.WindowStartedAt and s.CaptureDeadline-s.WindowStartedAt or nil,WindowActive=s.CaptureDeadline~=nil and now<s.CaptureDeadline and (s.Phase=="AIM" or s.Phase=="DEPLOY" or s.Phase=="MISSED")}

@@ -18,6 +18,8 @@ U.MerchantNames={};for _,id in ipairs(Merchant.Ids)do U.MerchantNames[id]=Mercha
 U.WeaponOrder={"BubbleRepeater","SonicDisruptor","TetherHarpoon","ArcLance"}
 local terminal={Docked=true,Docking=true,Recall=true,Crash=true};local phases={Docked=true,Docking=true,Recall=true,Crash=true,Flight=true,Capture=true}
 local activeCapture={AIM=true,DEPLOY=true,CHALLENGE=true,RETRIEVING=true,TETHER=true}
+local gadgetPhases={Ready=true,Cooling=true,Charge=true,Channel=true,Overheat=true}
+local frameAbilities={["GUPPY-01"]="SteadyGrip",["MANTA-02"]="FlashSnap",["TORTOISE-03"]="WideSweep",["KRAKEN-04"]="AnchorLock"}
 function U.new(userId)
  return setmetatable({UserId=userId,SessionId=nil,Vehicle=nil,Capture=nil,Private=nil,PublicPlots=nil,ViewedPlot=nil,Weapon=nil,Panel=nil,Pending=nil,LastReceipt=nil,SelectedFrame="GUPPY-01",SelectedSlot=1,SelectedSpecimen=nil,Selection=nil,Context={},Research=nil,WorldEvent=nil,SelectedWeaponSlot=1},U)
 end
@@ -49,7 +51,7 @@ function U:capture(s)
  local v=self.Vehicle
  if type(s)~="table" or not nonempty(self.SessionId) or not v or terminal[v.Phase] or s.SessionId~=(if nonempty(v.ExpeditionId) then v.ExpeditionId else tostring(v.WorldSessionId)..":"..tostring(v.Generation)..":"..tostring(v.VehicleId)) or not finite(s.ServerTime) or type(s.Phase)~="string" then return false end
  if s.ExpeditionId and s.ExpeditionId~=v.ExpeditionId then return false end
- if self.Capture and s.ServerTime<self.Capture.ServerTime then return false end
+ if self.Capture and (s.ServerTime<self.Capture.ServerTime or finite(s.Sequence)and finite(self.Capture.Sequence)and s.Sequence<self.Capture.Sequence)then return false end
  local oldChallenge=self.Capture and U.challengeView(self.Capture,self.Capture.ServerTime)
  if s.Phase=='CHALLENGE' then
   local view=U.challengeView(s,s.ServerTime);if not view or view.Id==self.LastRetiredChallengeId then return false end
@@ -59,7 +61,7 @@ function U:capture(s)
  self.Capture=s;self.Selection=nil;self.Weapon=if type(s.Control)=="table" then s.Control else nil
  if self.Weapon and not self:controlSlot(self.SelectedWeaponSlot) then self.SelectedWeaponSlot=if self:controlSlot(1) then 1 elseif self:controlSlot(2) then 2 else 1 end
  if type(s.SelectedTarget)=="table" and type(s.Creatures)=="table" then
-  for _,t in ipairs(s.Creatures)do if t.Id==s.SelectedTarget.Id then self.Selection={Target=t,CanEnter=s.CanEnter==true and not (finite(t.CaptureCooldownUntil) and t.CaptureCooldownUntil>s.ServerTime),CanCatchNow=if type(t.CanCatchNow)=="boolean" then t.CanCatchNow elseif type(s.CanCatchNow)=="boolean" then s.CanCatchNow else nil};break end end
+  for _,t in ipairs(s.Creatures)do if t.Id==s.SelectedTarget.Id then self.Selection={Target=t,CanEnter=s.CanEnter==true and t.Claimed~=true and not (finite(t.CaptureCooldownUntil) and t.CaptureCooldownUntil>s.ServerTime),CanCatchNow=if type(t.CanCatchNow)=="boolean" then t.CanCatchNow else nil};break end end
  end
  return true
 end
@@ -322,19 +324,110 @@ function U:cycleFrame(delta)
  self.SelectedFrame=U.FrameOrder[((index-1+(if delta<0 then -1 else 1))%#U.FrameOrder)+1];self.SelectedSlot=1;return self.SelectedFrame
 end
 function U:controlSlot(slot)
- local w=self.Weapon;if not w or type(w.Slots)~="table" then return nil end
- for k,entry in pairs(w.Slots)do if type(entry)=="table" and (entry.Slot==slot or (entry.Slot==nil and k==slot)) and nonempty(entry.ItemId) and nonempty(entry.WeaponId) then return entry end end
+ if slot~=1 and slot~=2 then return nil end
+ local w=self.Weapon;if not w or type(w.Slots)~="table"then return nil end
+ for _,entry in pairs(w.Slots)do if type(entry)=="table"and entry.Slot==slot and nonempty(entry.ItemId)and table.find(U.WeaponOrder,entry.WeaponId)then return entry end end
  return nil
 end
-function U:controlAction(target,now)
- if not target or not nonempty(target.Id) or not finite(now) then return nil end
- local slot=self:controlSlot(self.SelectedWeaponSlot);if not slot then slot=self:controlSlot(1) or self:controlSlot(2)end
+-- The capture adapter stamps this read-only projection only from an exact
+-- same-expedition accepted snapshot and the actual local carrier. A raw old
+-- composite or stale/mismatched scope cannot advertise any available tool.
+function U:actionScope(now)
+ local v,c=self.Vehicle,self.Capture;local scope=c and c.ActionScope
+ if self.Panel or not v or not c or type(scope)~="table"or not finite(now)or not finite(c.ServerTime)or now-c.ServerTime>.75 or now-c.ServerTime<-.20
+  or not (v.Phase=="Flight"or v.Phase=="Capture")or v.CrashRecoveryPending==true or c.Saving==true
+  or not finite(v.Hull)or v.Hull<=0 or not nonempty(v.ExpeditionId)or not nonempty(v.VehicleId)
+  or v.OwnerUserId~=self.UserId or scope.OwnerUserId~=self.UserId or scope.WorldSessionId~=self.SessionId or v.WorldSessionId~=self.SessionId
+  or scope.VehicleId~=v.VehicleId or scope.Generation~=v.Generation or scope.ExpeditionId~=v.ExpeditionId or scope.FrameId~=v.FrameId
+  or not finite(v.Generation)or v.Generation<1 or v.Generation%1~=0 or c.SessionId~=v.ExpeditionId or c.ExpeditionId~=v.ExpeditionId then return nil end
+ return c,v
+end
+local function exactManualTarget(self,c)
+ local selection=self.Selection;local target=if c.Phase=="AIM"then c.Target else selection and selection.Target
+ if c.ManualTargetVisible~=true or type(target)~="table"or not nonempty(target.Id)or target.Claimed==true
+  or not selection or not selection.Target or selection.Target.Id~=target.Id then return nil end
+ return target
+end
+-- Independent large Attack control, not a second targeting or action owner.
+-- An installed real slot may be presented disabled with its exact reason;
+-- absent/unknown gear never creates a fake weapon/fuel/cooldown. Arc uses
+-- the same existing controller-owned hold/release lease as keyboard/gamepad.
+function U:attackPresentation(now,requestedSlot)
+ local c,v=self:actionScope(now)
+ if not c or type(c.Hold)=="table"or not(c.Phase=="IDLE"and v.Phase=="Flight"or c.Phase=="AIM"and v.Phase=="Capture")then return nil end
+ -- A deliberate left/right physical activation names exactly one slot.
+ -- Only the general Attack control may fall back to the equipped slot;
+ -- an empty or invalid explicit slot never fires the other gadget.
+ local slot
+ if requestedSlot~=nil then slot=self:controlSlot(requestedSlot)
+ else slot=self:controlSlot(self.SelectedWeaponSlot)or self:controlSlot(1)or self:controlSlot(2)end
  if not slot then return nil end
- local v=self.Vehicle;local inRange=true
- if type(slot.CanUseSelected)=="boolean" then inRange=slot.CanUseSelected elseif finite(slot.Range) and v and typeof(v.Position)=="Vector3" and typeof(target.Position)=="Vector3" then local pos=target.AnchorPoint or target.Position;inRange=(v.Position-pos).Magnitude<=slot.Range end
- local active=slot.Phase=="Channel"
- local ready=slot.Phase=="Ready" and finite(slot.ReadyAt) and now>=slot.ReadyAt
- return {Label=if slot.WeaponId=="ArcLance" then "HOLD ARC" else "DISRUPT",Action="Capture:Control",TargetId=target.Id,Slot=slot.Slot or self.SelectedWeaponSlot,WeaponId=slot.WeaponId,Enabled=inRange and (ready or (active and slot.WeaponId=="ArcLance")),Reason=if not inRange then (slot.ContextReason or "OutsideReach") elseif ready or active then "Control gear ready" else "Gear cooling"}
+ local target=exactManualTarget(self,c)
+ local arc=slot.WeaponId=="ArcLance";local intent=if arc then "Hold"else "Tap"
+ local phase=if gadgetPhases[slot.Phase]then slot.Phase else nil
+ local readyAt=if finite(slot.ReadyAt)and slot.ReadyAt>=0 then slot.ReadyAt else nil
+ local remaining=readyAt and math.max(0,readyAt-now)or nil
+ local ready=phase=="Ready"and readyAt~=nil and now>=readyAt
+ local channel=arc and phase=="Channel"and target~=nil and slot.TargetId==target.Id
+ local expires=c.Phase=="AIM"and finite(c.CaptureDeadline)and now>=c.CaptureDeadline
+ local actualIntent=slot.Intent==intent
+ local enabled=target~=nil and slot.CanUseSelected==true and actualIntent and not expires and(ready or channel)
+ local reason=if expires then "CaptureWindowExpired"elseif not target then "SelectTargetFirst"elseif slot.CanUseSelected~=true then slot.ContextReason or "TargetNotVisible"elseif not actualIntent or not phase or not readyAt then "GearUnavailable"elseif not(ready or channel)then slot.Reason or "Cooling"else "Control gear ready"
+ local heat=if finite(slot.Heat)and slot.Heat>=0 and slot.Heat<=1 then slot.Heat else nil
+ local burst=if slot.WeaponId=="BubbleRepeater"and finite(slot.BurstRemaining)and slot.BurstRemaining%1==0 and slot.BurstRemaining>=0 and slot.BurstRemaining<=3 then slot.BurstRemaining else nil
+ return {Label=if arc then "HOLD ARC"else "ATTACK",Action="Capture:Control",TargetId=target and target.Id,Slot=slot.Slot,WeaponId=slot.WeaponId,
+  Enabled=enabled==true,Reason=reason,Intent=intent,Phase=phase,ReadyAt=readyAt,Remaining=remaining,Heat=heat,BurstRemaining=burst}
+end
+function U:controlAction(target,now)
+ if not target or not nonempty(target.Id)then return nil end
+ local attack=self:attackPresentation(now)
+ if attack and attack.TargetId==target.Id then return attack end
+ return nil
+end
+local function validVolume(volume)
+ local function vec(v)return typeof(v)=="Vector3"and finite(v.X)and finite(v.Y)and finite(v.Z)end
+ return type(volume)=="table"and volume.Kind=="Ellipsoid"and typeof(volume.Pose)=="CFrame"and vec(volume.Pose.Position)and vec(volume.Center)and vec(volume.Radius)
+  and volume.Radius.X>0 and volume.Radius.Y>0 and volume.Radius.Z>0 and finite(volume.Reach)and volume.Reach>0
+end
+-- The independent Capture action is contextual: an actual manual visible
+-- target, exact local reach/one-specimen capacity precheck and accepted
+-- guard/recovery eligibility to enter; actual AIM state and server-approved
+-- volume/window to attempt close. Server still decides true closure + skill.
+function U:capturePresentation(now)
+ local c,v=self:actionScope(now)
+ if not c or type(c.Hold)=="table"then return nil end
+ local target=exactManualTarget(self,c)
+ if not target or target.CaptureCooldownUntil and finite(target.CaptureCooldownUntil)and target.CaptureCooldownUntil>now then return nil end
+ if target.SpeciesId=="GLOWGILL"and v.SearchLightBright==true then return nil end
+ if c.Phase=="IDLE"and v.Phase=="Flight"then
+  if not self.Selection.CanEnter or self.Selection.CanCatchNow~=true then return nil end
+  return {Label="CAPTURE",Action="Capture:Enter",Enabled=true,TargetId=target.Id,Reason="Line up capture tool"}
+ elseif c.Phase=="AIM"and v.Phase=="Capture"and c.CaptureEnabled==true and validVolume(c.Volume)then
+  if target.SpeciesId=="MIREMAW"then
+   if v.FrameId~="KRAKEN-04"or(c.BossMode~="Tether"and c.BossMode~="Containment")then return nil end
+  elseif c.WindowActive~=true or not finite(c.CaptureDeadline)or now>=c.CaptureDeadline then return nil end
+  return {Label=if c.BossMode=="Containment"then "CONTAIN"elseif c.BossMode=="Tether"then "TETHER"elseif v.FrameId=="TORTOISE-03"then "NET"else "GRAB",
+   Action="Capture:Grab",Enabled=true,TargetId=target.Id,Reason=c.Reason}
+ end
+ return nil
+end
+function U:sonarPresentation(now)
+ local c,v=self:actionScope(now)
+ if not c or c.Phase~="IDLE"or v.Phase~="Flight"or type(c.Hold)=="table"or c.SensorAvailable~=true
+  or typeof(v.Position)~="Vector3"or not finite(v.Position.Y)or v.Position.Y>=0 or(v.WaterType~="Freshwater"and v.WaterType~="Saltwater")
+  or not finite(c.SonarReadyAt)or c.SonarReadyAt<0 then return nil end
+ local remaining=math.max(0,c.SonarReadyAt-now)
+ return {Label="SCAN",Action="Capture:Sonar",Enabled=remaining<=0,ReadyAt=c.SonarReadyAt,Remaining=remaining,Reason=if remaining>0 then "SonarCooling"else "Scan nearby signals"}
+end
+function U:abilityPresentation(now)
+ local c,v=self:actionScope(now)
+ if not c or c.Phase=="CHALLENGE"or c.Phase=="DEPLOY"or c.Phase=="RETRIEVING"or c.Phase=="MISSED"
+  or not frameAbilities[v.FrameId]or frameAbilities[v.FrameId]~=v.Ability or (v.FrameId~="KRAKEN-04"and v.Phase~="Capture")
+  or not finite(v.AbilityReadyAt)or v.AbilityReadyAt<0 or not finite(v.AbilityEndsAt)or v.AbilityEndsAt<0 or type(v.AbilityReady)~="boolean"then return nil end
+ local active=if v.ActiveAbility==v.Ability and now<v.AbilityEndsAt then v.Ability else nil
+ return {Label=v.Ability,Action="UseAbility",Ability=v.Ability,ActiveAbility=active,ReadyAt=v.AbilityReadyAt,EndsAt=v.AbilityEndsAt,
+  Remaining=math.max(0,v.AbilityReadyAt-now),ActiveRemaining=if active then math.max(0,v.AbilityEndsAt-now)else 0,
+  Enabled=v.AbilityReady==true and now>=v.AbilityReadyAt and active==nil}
 end
 function U:tutorial()
  local p=self.Private;local t=p and p.Tutorial
@@ -358,6 +451,14 @@ function U:guidance(input,now,catalog,touchSteer)
  local t=self:tutorial();local v=self.Vehicle;local p=self.Private;local c=self.Capture;local mode=self:mode();local ctx=self.Context
  if not t or not v or self.Panel or mode=="Visit" or mode=="Crash" or mode=="Recovery" or v.Phase=="Recall" or v.Phase=="Docking" then return nil end
  local step=t.Id;local earnAgain=(step=="Income" or step=="Upgrade") and t.Target=="BoardingPoint";local exhibitAgain=step=="Income" and t.Target=="OwnAquarium";if c and type(c.Hold)=="table" then return nil end;local a=self:primary(now);local key=if input=="Touch" then "TAP" elseif input=="Gamepad" then "PRESS A" else "CLICK";local bindings=p and p.ControlBindings or {};local function press(action,fallback)return "PRESS "..string.upper(bindings[action] or fallback)end;local southpaw=p and p.Preferences and p.Preferences.GamepadPreset=="Southpaw"
+  local function directGadget(a)
+  local slot=a.Slot
+  if slot~=1 and slot~=2 then return nil end
+  local widget=if slot==1 then "Weapon1"else "Weapon2"
+  if input=="Touch"then return uiGuide(widget,if a.Intent=="Hold"then "HOLD"else "TAP")end
+  local action=if slot==1 then "GadgetLeft"else "GadgetRight";local fallback=if slot==1 then "J"else "K"
+  return uiGuide(widget,(if a.Intent=="Hold"then "HOLD "else "PRESS ")..string.upper(bindings[action] or fallback))
+ end
  if (step=="Board" or earnAgain) and v.Phase=="Docked" then
   if v.CanBoard then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key) end
   if v.BoardReason=="EquippedVisualUnavailable"then if self:nearMerchant("GearDealer")then return uiGuide("Primary",key)end;return worldGuide("Merchant","CHECK GEAR","GearDealer")end
@@ -367,7 +468,7 @@ function U:guidance(input,now,catalog,touchSteer)
   if input=="Touch" then return uiGuide("LeftStick","MOVE") end
   return worldGuide("Move",if input=="Gamepad" then (if southpaw then "RIGHT STICK" else "LEFT STICK") else press("Forward","W"))
  elseif step=="Sonar" and v.Phase=="Flight" then
-  if c and finite(c.SonarReadyAt) and now>=c.SonarReadyAt then return uiGuide(if a.Action=="Capture:Sonar" then "Primary" else "Sonar",if input=="Keyboard" then press("Sonar","R") elseif input=="Gamepad" then "D-PAD UP" else "TAP SCAN")end
+  local sonar=self:sonarPresentation(now);if sonar and sonar.Enabled then return uiGuide(if a.Action=="Capture:Sonar" and input~="Touch"then "Primary"else "Sonar",if input=="Keyboard"then press("Sonar","R")elseif input=="Gamepad"then "D-PAD UP"else "TAP SCAN")end
  elseif (step=="Capture" or earnAgain) and (v.Phase=="Flight" or v.Phase=="Capture") and c then
   if earnAgain and v.Phase=="Flight" and ((c.PodCount or 0)>0 or (p.PodCount or 0)>0) then if v.CanDock then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end;return worldGuide("Home","GO TO DOCK")end
   if c.Phase=='CHALLENGE' then
@@ -377,22 +478,30 @@ function U:guidance(input,now,catalog,touchSteer)
    -- Tutorial only: demonstrate the actual tool controls when lining up,
    -- without exposing the fish identity, rarity or capture deadline.
    if c.Reason=="WindowClosing" or (finite(c.CaptureDeadline) and now>=c.CaptureDeadline) then return nil end
-   if a.Enabled then return uiGuide("Primary",if a.Action=="Capture:Control" then "USE CONTROL" elseif input=="Keyboard" then "CLICK" elseif input=="Gamepad" then "PRESS A" else "TAP")end
+   if a.Enabled then
+    if (input=="Keyboard"or input=="Touch")and a.Action=="Capture:Control"then return directGadget(a)end
+    return uiGuide(if input=="Touch"and a.Action=="Capture:Grab"then "Capture"else "Primary",if a.Action=="Capture:Control"then "USE CONTROL"elseif input=="Keyboard"then (if a.Action=="Capture:Grab"then press("CaptureToggle","Q")elseif a.Action=="SearchLight"then press("SearchLight","L")else "CLICK")elseif input=="Gamepad"then "PRESS A"else "TAP")
+   end
    local target=c.Target
-   if a.Action=="Capture:Grab" and type(target)=="table" and nonempty(target.Id) and target.Claimed~=true and typeof(target.Position)=="Vector3" and c.Reason~="CargoWeightFull" and c.Reason~="CargoFull" and c.Reason~="PodsFull" and c.Reason~="ContainmentFull" then
+   if a.Action=="Capture:Grab"and self:actionScope(now)and c.ManualTargetVisible==true and type(target)=="table"and nonempty(target.Id)and target.Claimed~=true and c.Reason~="CargoWeightFull"and c.Reason~="CargoFull"and c.Reason~="PodsFull"and c.Reason~="ContainmentFull"then
     if input=="Touch" then return uiGuide(if touchSteer then "AimToggle" else "RightStick",if touchSteer then "SWITCH TO AIM" else "LINE UP NET")end
-    return worldGuide("Creature","LINE UP NET",target.Id,target.Position)
+    return worldGuide("Creature","LINE UP NET",target.Id)
    end
    return nil
   end
   if c.Phase~="IDLE" then return nil end
   local selected=self.Selection
-  if selected and selected.CanEnter then return uiGuide("Primary",if a.Action=="Capture:Control" then "USE CONTROL" elseif a.Action=="SearchLight" then "DIM LIGHT" elseif input=="Keyboard" then press("CaptureToggle","Shift") elseif input=="Gamepad" then "PRESS Y" else "TAP")end
-  local candidate=selected and selected.Target or nil
-  if not candidate then for _,creature in ipairs(c.Creatures or {})do if creature.SpeciesId=="PEBBLEFIN" and creature.Claimed~=true then candidate=creature;break end end end
-  if not candidate and earnAgain then for _,creature in ipairs(c.Creatures or {})do if creature.CanCatchNow==true and creature.Claimed~=true then candidate=creature;break end end end
-  if candidate and nonempty(candidate.Id) and typeof(candidate.Position)=="Vector3" then return worldGuide("Creature",if selected then "SWIM CLOSER" elseif input=="Gamepad" then "AIM + X" else "SELECT FISH",candidate.Id,candidate.Position)end
-  if c and finite(c.SonarReadyAt) and now>=c.SonarReadyAt then return uiGuide(if a.Action=="Capture:Sonar" then "Primary" else "Sonar",if input=="Keyboard" then press("Sonar","R") elseif input=="Gamepad" then "D-PAD UP" else "TAP SCAN")end
+  local cap=self:capturePresentation(now);local attack=self:attackPresentation(now)
+  if cap and cap.Enabled then return uiGuide(if input=="Touch"then "Capture"else "Primary",if input=="Keyboard"then press("CaptureToggle","Q")elseif input=="Gamepad"then "PRESS Y"else "TAP")end
+  if attack and attack.Enabled then if input=="Keyboard"or input=="Touch"then return directGadget(attack)end;return uiGuide("Primary","USE CONTROL")end
+  if selected and selected.Target and c.ManualTargetVisible==true and self:actionScope(now)and nonempty(selected.Target.Id)then
+   return worldGuide("Creature","SWIM CLOSER",selected.Target.Id)
+  end
+  local scan=self:sonarPresentation(now)
+  if scan and scan.Enabled then return uiGuide(if input=="Touch"then "Sonar"else "Primary",if input=="Keyboard"then press("Sonar","R")elseif input=="Gamepad"then "D-PAD UP"else "TAP SCAN")end
+  -- Unselected/occluded registry entries are NOT world targets. General
+  -- sailing/look-around guidance only, without an exact fish coordinate.
+  return if input=="Touch"then uiGuide("RightStick","LOOK FOR FISH")else worldGuide("Move","LOOK FOR FISH")
  elseif step=="Return" and v.Phase=="Flight" then
   if v.CanDock then return uiGuide("Primary",if input=="Keyboard" then press("Ability","F") else key)end
   return worldGuide("Home","GO TO DOCK")
@@ -462,9 +571,10 @@ function U:primary(now)
  if c and c.Phase=="MISSED" then return {Label=if c.Reason=="CaptureWindowExpired" then "GOT AWAY" else "TRY AGAIN…",Enabled=false,Reason=c.Reason}end
  if c and c.Phase=="TETHER" and type(c.Tether)=="table" then return {Label="HOLD PULL",Action="Capture:Reel",Enabled=true}end
  if c and c.Phase=="AIM" then
-  if c.Target and c.Target.SpeciesId=="GLOWGILL" and v.SearchLightBright==true then return {Label="DIM LIGHT",Action="SearchLight",Value=false,Enabled=true}end
-  if c.CaptureEnabled~=true then local control=self:controlAction(c.Target,now);if control and control.Enabled then return control end end
-  return {Label=if c.BossMode=="Containment" then "DEPLOY CONTAINMENT" elseif v.FrameId=="KRAKEN-04" then "FIRE TETHER" elseif v.FrameId=="TORTOISE-03" then "DEPLOY NET" else "GRAB",Action="Capture:Grab",Enabled=c.CaptureEnabled==true,Reason=c.Reason,TargetId=c.Target and c.Target.Id}
+  if self:actionScope(now)and c.ManualTargetVisible==true and c.Target and c.Target.SpeciesId=="GLOWGILL"and v.SearchLightBright==true then return {Label="DIM LIGHT",Action="SearchLight",Value=false,Enabled=true}end
+  local cap=self:capturePresentation(now);if cap then return cap end
+  local attack=self:attackPresentation(now);if attack and attack.Enabled then return attack end
+  return {Label="GRAB",Action="Capture:Grab",Enabled=false,Reason=c.Reason or "TargetNotVisible",TargetId=c.Target and c.Target.Id}
  end
  local pods=if c and finite(c.PodCount) then c.PodCount elseif p and finite(p.PodCount) then p.PodCount else nil
  local capacity=if c and finite(c.PodCapacity) then c.PodCapacity elseif p and finite(p.PodCapacity) then p.PodCapacity else nil
@@ -475,13 +585,13 @@ function U:primary(now)
  if v.CanDock==true or self.Context.CanDock==true then return {Label="DOCK",Action="Dock",Enabled=true} end
  local selected=self.Selection
  local t=c and c.Target or (selected and selected.Target)
- if t and t.SpeciesId=="GLOWGILL" and v.SearchLightBright==true then return {Label="DIM LIGHT",Action="SearchLight",Value=false,Enabled=true,Reason="Glowgill avoids bright light"}end
- local exposed=t and finite(t.StunnedUntil) and finite(now) and t.StunnedUntil>now
- if t and selected and selected.CanCatchNow==false then local control=self:controlAction(t,now);if control and control.Enabled then return control end end
- if t and selected and selected.CanEnter then return {Label="DEPLOY ARM",Action="Capture:Enter",Enabled=true,TargetId=t.Id,Reason=if exposed then "Exposed · Capture now" else c.Reason} end
- if mode=="Combat" and t then local control=self:controlAction(t,now);if control then return control end end
- local site=self:nearResearch()
- return {Label=if site and self.Research.NeedsSonar then "SURVEY SCAN" else "SCAN",Action="Capture:Sonar",Enabled=c~=nil and finite(c.SonarReadyAt) and finite(now) and now>=c.SonarReadyAt,Reason=if t then "Select a compatible target in view" else "Reveal nearby creatures"}
+ if self:actionScope(now)and c.ManualTargetVisible==true and t and t.SpeciesId=="GLOWGILL"and v.SearchLightBright==true then return {Label="DIM LIGHT",Action="SearchLight",Value=false,Enabled=true,Reason="Dim the light and slow down"}end
+ local captureAction=self:capturePresentation(now);if captureAction then return captureAction end
+ local attack=self:attackPresentation(now)
+ if attack and attack.TargetId and(attack.Enabled or mode=="Combat")then return attack end
+ local sonar=self:sonarPresentation(now);local site=self:nearResearch()
+ if sonar then if site and self.Research.NeedsSonar then sonar.Label="SURVEY SCAN"end;return sonar end
+ return {Label="SCAN",Action="Capture:Sonar",Enabled=false,Reason="SonarUnavailable"}
 end
 function U.energy(capacity,slots,selectedSlot,proposedCost)
  if not finite(capacity) or capacity<0 or type(slots)~="table" or (proposedCost~=nil and (not finite(proposedCost) or proposedCost<0 or proposedCost>100 or (selectedSlot~=1 and selectedSlot~=2))) then return {Ready=false,Label="Energy unavailable",Enabled=false} end
@@ -510,7 +620,7 @@ function U.target(s,now,selected)
  local t=if type(s)=="table" then s.Target or selected else nil;if type(t)~="table" or not nonempty(t.Id) then return nil end
  local max=number(t.GuardMax,0,0,1e6);local guard=number(t.Guard,0,0,max);local threshold=number(t.StaggerThreshold,0,0,1e6);local stagger=number(t.Stagger,0,0,threshold)
  local stun=if finite(t.StunnedUntil) and finite(now) then math.max(0,t.StunnedUntil-now) else 0
- return {Id=t.Id,SpeciesId=t.SpeciesId,CaptureCooldownUntil=t.CaptureCooldownUntil,CanCatchNow=t.CanCatchNow,Name=safeString(t.Name or t.SpeciesId,"Creature",48),Rarity=safeString(t.Rarity,"Undiscovered",20),Guard=guard,GuardMax=max,GuardRatio=if max>0 then guard/max else 0,StaggerThreshold=threshold,StaggerRatio=if threshold>0 then stagger/threshold else 0,Exposed=stun>0,StunSeconds=stun,State=safeString(t.State,"In view",24),Telegraph=t.Telegraph,Reason=s.Reason}
+ return {Id=t.Id,SpeciesId=t.SpeciesId,CaptureCooldownUntil=t.CaptureCooldownUntil,CanCatchNow=t.CanCatchNow,Guard=guard,GuardMax=max,GuardRatio=if max>0 then guard/max else 0,StaggerThreshold=threshold,StaggerRatio=if threshold>0 then stagger/threshold else 0,Exposed=stun>0,StunSeconds=stun,State=safeString(t.State,"In view",24),Telegraph=t.Telegraph,Reason=s.Reason}
 end
 function U.specimens(profile)
  local out={};if type(profile)~="table" or type(profile.Specimens)~="table" then return out end

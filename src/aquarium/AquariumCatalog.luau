@@ -151,13 +151,16 @@ function C.NewPreferences(legacy)
  end
  return out
 end
--- Shared symbolic PC action map; touch/gamepad use the same actions. The
--- legacy shape is intentionally exact: only a complete, unique old 14-action
--- map is eligible for migration. Never replace malformed/custom saved controls
--- with defaults. The new 15-action map makes Map an ordinary remappable action.
+-- Shared, remappable desktop action map. Historical shapes are exact:
+-- old 14 actions and the prior 15-action Map release only. Never discard
+-- a customized binding to make room for a newly preferred default.
 local legacyBindingDefaults:{[string]:string}={Forward='W',Reverse='S',StrafeLeft='A',StrafeRight='D',Rise='Space',Dive='LeftControl',RollLeft='Q',RollRight='E',ReLevel='X',SearchLight='L',CaptureToggle='LeftShift',Sonar='R',Ability='F',Menu='M'}
-C.BindingDefaults=table.clone(legacyBindingDefaults)
-C.BindingDefaults.Menu='T';C.BindingDefaults.Map='M'
+local previousBindingDefaults:{[string]:string}=table.clone(legacyBindingDefaults)
+previousBindingDefaults.Menu='T';previousBindingDefaults.Map='M'
+C.BindingDefaults=table.clone(previousBindingDefaults)
+C.BindingDefaults.RollLeft='Z';C.BindingDefaults.RollRight='C'
+C.BindingDefaults.CaptureToggle='Q';C.BindingDefaults.CaptureCancel='LeftShift'
+C.BindingDefaults.GadgetLeft='J';C.BindingDefaults.GadgetRight='K'
 C.AllowedBindingKeys={Space=true,LeftControl=true,RightControl=true,LeftShift=true,RightShift=true,Up=true,Down=true,Left=true,Right=true}
 for i=65,90 do C.AllowedBindingKeys[string.char(i)]=true end
 function C.NewBindings()local b={};for action,key in pairs(C.BindingDefaults)do b[action]=key end;return b end
@@ -167,26 +170,35 @@ local function validBindingShape(bindings:any,expected:{[string]:string}):boolea
  for action in pairs(bindings)do if not expected[action]then return false end end;return true
 end
 function C.ValidBindings(bindings):boolean return validBindingShape(bindings,C.BindingDefaults) end
--- Deterministic, additive, pure migration: preserve all custom assignments.
--- Legacy Menu=M is the old default and may move to T (or a free letter if T
--- is already in use). A custom non-Menu action on M always wins over the new
--- default Map binding. There are 26 allowable letters and only 14 old keys,
--- so a validated old map always has a free letter; no reserved key is needed.
+local bindingOrder={'Forward','Reverse','StrafeLeft','StrafeRight','Rise','Dive','RollLeft','RollRight','ReLevel','SearchLight','CaptureToggle','CaptureCancel','GadgetLeft','GadgetRight','Sonar','Ability','Map','Menu'}
 function C.ReconcileBindings(bindings:any):({[string]:string}?,string?)
  if bindings==nil then return C.NewBindings(),nil end
  if C.ValidBindings(bindings)then return table.clone(bindings),nil end
- if not validBindingShape(bindings,legacyBindingDefaults)then return nil,'InvalidControlBindings'end
+ local expected:{[string]:string}
+ if validBindingShape(bindings,previousBindingDefaults)then expected=previousBindingDefaults
+ elseif validBindingShape(bindings,legacyBindingDefaults)then expected=legacyBindingDefaults
+ else return nil,'InvalidControlBindings'end
  local out:{[string]:string}={};local used:{[string]:boolean}={}
+ -- Preserve every historical nondefault assignment, and every unchanged
+ -- default. Free only the exact defaults superseded by Q/Z/C/J/K/Shift/M/T.
  for action,key in pairs(bindings)do
-  if action~='Menu'or key~='M'then out[action]=key;used[key]=true end
+  if key~=expected[action] or key==C.BindingDefaults[action]then out[action]=key;used[key]=true end
  end
- local function take(preferred:string):string?
-  if not used[preferred]then used[preferred]=true;return preferred end
-  for i=65,90 do local key=string.char(i);if not used[key]then used[key]=true;return key end end
-  return nil
+ -- Reserve every available new preferred key before allocating any
+ -- fallback. A colliding custom binding is never stolen, nor can a
+ -- fallback unnecessarily occupy a different action's desired default.
+ for _,action in ipairs(bindingOrder)do
+  local preferred=C.BindingDefaults[action]
+  if out[action]==nil and not used[preferred]then out[action]=preferred;used[preferred]=true end
  end
- if out.Menu==nil then local key=take(C.BindingDefaults.Menu);if not key then return nil,'InvalidControlBindings'end;out.Menu=key end
- local mapKey=take(C.BindingDefaults.Map);if not mapKey then return nil,'InvalidControlBindings'end;out.Map=mapKey
+ for _,action in ipairs(bindingOrder)do
+  if out[action]==nil then
+   -- All supported historical maps have fewer than 26 assigned letters.
+   -- Deterministic alphabetical fallback is always a legal free letter.
+   for i=65,90 do local key=string.char(i);if not used[key]then out[action]=key;used[key]=true;break end end
+   if out[action]==nil then return nil,'InvalidControlBindings'end
+  end
+ end
  if not C.ValidBindings(out)then return nil,'InvalidControlBindings'end
  return out,nil
 end

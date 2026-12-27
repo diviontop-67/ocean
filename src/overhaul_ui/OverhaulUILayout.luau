@@ -17,13 +17,105 @@ function L.safe(width,height,insets)
  return rect(x0,y0,w-x0-x1,h-y0-y1)
 end
 local function flight(mode)return mode=="Flight" or mode=="Combat" or mode=="Capture" or mode=="Boss" end
+-- Open-ocean HUD. The transparent instrument lane and independent touch
+-- controls leave the central sea clear. All coordinates are already in the
+-- ScreenGui's CoreUISafeInsets space; do not subtract the top bar twice.
+local function voyageHud(m,opts)
+ local s=m.Safe;local x,y,w,h=s.X,s.Y,s.W,s.H;local right,bottom=x+w,y+h
+ if m.Portrait or w<540 or h<240 then return nil end
+ local p=if h<330 then 8 else 12;local gap=if h<330 then 6 else 8;local bx,by=right-p,bottom-p;local giant=opts.GiantCargo==true
+ local groupH=if giant then 120 else 104;local podsH=if giant then 48 else 32
+ local function shortcuts(hasMap,size)
+  local i=0;local wide=math.max(60,size);if hasMap then m.Map=rect(x+p,y+p,wide,size);i+=1 end
+  m.Journal=rect(x+p,y+p+i*(size+gap),wide,size);i+=1
+  m.Index=rect(x+p,y+p+i*(size+gap),wide,size);i+=1
+  m.Cargo=rect(x+p,y+p+i*(size+gap),wide,size)
+ end
+ local targetL,targetR=x+p+54+gap,right-p-54;local noticeY=y+p+52
+ if m.Touch then
+  local joy=math.clamp(math.floor(h*.28+.5),76,104);local attack=math.clamp(math.floor(h*.25+.5),72,88);local catch=math.clamp(math.floor(attack*.78+.5),56,68)
+  local k=if h>=330 and w>=760 then 48 else 46
+  m.LeftStick=rect(x+p,by-joy,joy,joy);m.RightStick=rect(bx-joy,by-joy,joy,joy)
+  m.DirectAttacks=true;m.Weapon2=rect(m.RightStick.X-gap-attack,by-attack,attack,attack)
+  m.Weapon1=rect(m.Weapon2.X-gap-attack,by-attack,attack,attack);m.Primary=rect(m.Weapon1.X-gap-catch,by-catch,catch,catch);m.Secondary=rect(m.Primary.X-gap-44,by-44,44,44)
+  local axisX=bx-(4*k+3*gap);local axisY=by-math.max(joy,attack,catch)-gap-k
+  for i,id in ipairs({'RollLeft','RollRight','Rise','Dive'})do m[id]=rect(axisX+(i-1)*(k+gap),axisY,k,k)end
+  -- The right-hand action cluster sits left of the real movement buttons.
+  -- Less-frequent scan/ability remain above the two independent attacks.
+  local gearX=axisX-gap-(2*k+gap);local gearY=axisY-k-gap
+  for i,id in ipairs({'Sonar','Ability'})do m[id]=rect(gearX+(i-1)*(k+gap),gearY,k,k)end
+  m.AimToggle=m.Sonar
+  local mapD=math.min(math.clamp(math.floor(h*.36+.5),92,128),axisY-y-p-gap)
+  if mapD>=72 and opts.Challenge~=true then m.MapMini=rect(bx-mapD,y+p,mapD,mapD)end
+  -- When an ordinary flight has no available map, a labeled touch-only
+  -- fallback opens the existing menu; it never appears beside a live mini.
+  m.FlightMenu=rect(bx-78,y+p,78,44)
+  -- The mobile left rail is intentionally empty. Chart, journal, collection
+  -- and cargo remain available in More; the actual local mini opens Chart.
+  -- The transparent instruments are anchored to the freed upper-left
+  -- safe inset, independent of the joystick's height. Preserve a clear
+  -- central world and keep both status rows away from the left thumb.
+  local sx=x+p;local sy=y+p;local sw=math.min(188,gearX-gap-sx)
+  if sy+groupH>m.LeftStick.Y-gap or sw<132 then return nil end
+  m.Status=rect(sx,sy,sw,62);m.Pods=rect(sx,sy+groupH-podsH,sw,podsH)
+  noticeY=y+p;targetL=sx+sw+gap;targetR=if m.MapMini then m.MapMini.X-gap else m.FlightMenu.X-gap
+  if targetR-targetL<132 then noticeY=m.Pods.Y+m.Pods.H+gap;targetL=sx;targetR=gearX-gap;if noticeY+62>m.LeftStick.Y-gap then return nil end end
+  if opts.Challenge==true then
+   -- Skill HUD uses the largest centered unobstructed upper lane. No extra
+   -- map or gear control during actual CHALLENGE. The two action controls
+   -- align on the same baseline within reach of the right thumb.
+   m.MapMini=nil;m.FlightMenu=nil
+   local gh=58;local gy=y+p;local gl=x+p;local gr=bx
+   if gy+gh>m.Status.Y-gap then gl=math.max(gl,m.Status.X+m.Status.W+gap)end
+   if gy+gh>axisY-gap then gr=math.min(gr,axisX-gap)end
+   local mid=x+w*.5;local symmetric=2*math.min(mid-gl,gr-mid)
+   local gw=math.min(360,gr-gl);if symmetric>=220 then gw=math.min(gw,symmetric)end
+   if gw<180 then return nil end
+   m.Challenge=rect(math.clamp(mid-gw*.5,gl,gr-gw),gy,gw,gh)
+   local al=m.Status.X+m.Status.W+gap;local ar=m.RightStick.X-gap;local aw=ar-al;local cancel=if aw>=240 then 70 else 58;local hold=math.min(176,aw-cancel-gap)
+   if hold<44 then return nil end
+   local left=math.floor(ar-hold-gap-cancel);m.Secondary=rect(left,by-54,cancel,54);m.Primary=rect(left+cancel+gap,by-54,hold,54)
+   m.Attack=nil
+  end
+ else
+  local size=if w>=1000 and h>=500 then 54 else 44;local k=if w>=1000 and h>=500 then 66 elseif w>=700 and h>=300 then 54 else 44;m.UniformActions=true
+  shortcuts(false,size);if h<390 then for i,key in ipairs({'Journal','Index','Cargo'})do m[key]=rect(x+p+(i-1)*(60+gap),y+p,60,size)end end
+  local d=math.clamp(math.floor(h*.22),100,160)
+  local sw=math.min(232,math.floor(w*.28));m.Status=rect(x+p,by-groupH,sw,62);m.Pods=rect(x+p,by-podsH-4,sw,podsH)
+  m.DirectAttacks=true;m.Weapon2=rect(bx-k,by-k,k,k);m.Weapon1=rect(m.Weapon2.X-gap-k,by-k,k,k);m.Primary=rect(m.Weapon1.X-gap-k,by-k,k,k);m.Secondary=rect(m.Primary.X-gap-k,by-k,k,k)
+  local row=2*k+gap;local gx=bx-row;local gy=by-2*k-gap;m.DesktopGearRow={Right=bx,Y=gy,Size=k,Gap=gap}
+  d=math.min(d,gy-(y+p)-gap);if d>=72 and opts.Challenge~=true then m.MapMini=rect(bx-d,y+p,d,d)end
+  for i,id in ipairs({'Sonar','Ability'})do m[id]=rect(gx+(i-1)*(k+gap),gy,k,k)end
+  targetL=x+p+math.max(60,size)+gap;targetR=if m.MapMini then m.MapMini.X-gap else bx-54
+  if h<390 then targetR=math.min(targetR,gx-gap)end
+  if opts.Challenge==true then
+   local left=m.Status.X+m.Status.W+gap;local available=bx-left;local gw=math.min(360,available);local cx=math.clamp(x+w*.5,left+gw*.5,bx-gw*.5);local py=by-54
+   m.Challenge=rect(cx-gw*.5,math.max(y+p+52,py-68),gw,58);local cancel=if available>=246 then 74 else 44;local hold=math.min(176,available-cancel-gap);local ax=math.floor(cx-(cancel+gap+hold)*.5+.5);m.Secondary=rect(ax,py+5,cancel,44);m.Primary=rect(ax+cancel+gap,py,hold,54);m.Attack=nil
+  end
+ end
+ local tw=math.min(if m.Touch then 280 else 360,targetR-targetL)
+ if tw<132 then return nil end
+ local tx=math.clamp(x+(w-tw)*.5,targetL,targetR-tw);m.Target=rect(tx,noticeY,tw,62);m.Notice=rect(tx,noticeY,tw,56);m.Tutorial=m.Notice;m.ObjectiveDetail=m.Target
+ m.Reticle=rect(x+w*.5-44,y+h*.43-44,88,88);m.VoyageHud=true;return m
+end
+-- Empty/unavailable slots do not leave ornamental holes in a desktop
+-- toolbar. Keep the actual equipped order and align the row to the right.
+-- The packed lane is a subset of the already collision-checked four cells.
+function L.packDesktopGear(m,visible)
+ local row=m and m.DesktopGearRow;if not row or m.Challenge then return {}end
+ local keys={};for _,key in ipairs({'Sonar','Ability'})do if visible[key]==true then table.insert(keys,key)end end
+ local out={};local left=row.Right-#keys*row.Size-math.max(0,#keys-1)*row.Gap
+ for i,key in ipairs(keys)do out[key]=rect(left+(i-1)*(row.Size+row.Gap),row.Y,row.Size,row.Size)end
+ return out
+end
 function L.layout(width,height,insets,input,mode,opts)
  local s=L.safe(width,height,insets);local x,y,w,h=s.X,s.Y,s.W,s.H;local right,bottom=x+w,y+h
  local p=if w<500 then 8 else 12;local gap=if w<500 then 4 else 8
  local compact=w<760;local portrait=h>w*1.1;local touch=input=="Touch";opts=opts or {}
- local m={Safe=s,Compact=compact,Portrait=portrait,Touch=touch,Mode=mode}
+ local m={Safe=s,Compact=compact,Portrait=portrait,Touch=touch,Mode=mode,GiantCargo=opts.GiantCargo==true}
  if mode=="Crash" then local cw=math.min(540,w-2*p);m.Crash=rect(x+(w-cw)/2,y+h*.24,cw,92);return m end
  if mode=="Recovery" then local cw=math.min(440,w-2*p);local ch=math.min(230,h-2*p);m.Recovery=rect(x+(w-cw)/2,y+(h-ch)/2,cw,ch);return m end
+ if flight(mode) then local modern=voyageHud(table.clone(m),opts);if modern then return modern end end
  local topY=y+p;local available=w-2*p;local oneRow=w>=570
  if oneRow then
   -- One small top rail. Map has its own icon at desktop/tablet widths;
@@ -88,7 +180,7 @@ function L.layout(width,height,insets,input,mode,opts)
    if w>1060 then m.LeftHint=rect(sx+sw+gap,bottom-p-44,math.min(310,math.floor(w*.29)),44)end
   end
   m.Reticle=rect(x+w*.5-44,y+h*.43-44,88,88)
-  if touch and (mode=="Capture" or mode=="Boss") then m.AimToggle=m.Sonar end
+  if touch then m.FlightMenu=table.clone(m.More);if mode=='Capture'or mode=='Boss'then m.AimToggle=m.Sonar end end
  else
   local dockW=math.min(516,w-2*p);local dockY=bottom-p-(if touch and portrait then 172 else 68)
   m.Management=rect(x+(w-dockW)/2,dockY,dockW,68);local cellW=math.floor((dockW-12-3*4)/4)
@@ -124,7 +216,7 @@ function L.layout(width,height,insets,input,mode,opts)
   -- touch lane if two true hit targets cannot fit between the sticks.
   if actionsW>available and touch and portrait then m.Primary=rect(laneL,py,math.max(44,math.floor(available)),54)
   else m.Primary=rect(actionX+cancelW+gap,py,holdW,54);m.Secondary=rect(actionX,py+5,cancelW,44) end
-  m.Challenge=rect(gaugeX,gaugeY,gaugeW,84)
+  m.Challenge=rect(gaugeX,gaugeY,gaugeW,58)
  end
  -- Optional mini-map lane: never reserved by default or overlap normal
  -- primary controls. Chart remains available when no lane fits.
@@ -147,6 +239,10 @@ function L.tutorialPointer(layout,target,visible,targetRect)
  local r=targetRect or layout[target] or (layout.Tabs and layout.Tabs[target]);local safe=layout.Safe;if not r or not safe then return nil end
  local aw,ah=82,34;local cx=r.X+r.W*.5;local cy=r.Y+r.H*.5
  local candidates={{X=cx-aw*.5,Y=r.Y-ah-6,W=aw,H=ah,Direction="Down"},{X=cx-aw*.5,Y=r.Y+r.H+6,W=aw,H=ah,Direction="Up"},{X=r.X-aw-6,Y=cy-ah*.5,W=aw,H=ah,Direction="Right"},{X=r.X+r.W+6,Y=cy-ah*.5,W=aw,H=ah,Direction="Left"}}
+ -- Direct attack buttons now fill the immediate left-of-stick lane. The
+ -- actual movement/aim thumb is still highlighted; put its one text/arrow
+ -- in the free lane immediately above the neighboring movement row.
+ if target=='RightStick' and layout.Touch and layout.RollRight then table.insert(candidates,{X=cx-aw*.5,Y=layout.RollRight.Y-ah-6,W=aw,H=ah,Direction='Down'})end
  for _,candidate in ipairs(candidates)do candidate.X=math.floor(candidate.X+.5);candidate.Y=math.floor(candidate.Y+.5);local fits=L.inside(candidate,safe)
   if fits then for key,yes in pairs(visible or {})do if yes and key~=target then local other=layout[key] or (layout.Tabs and layout.Tabs[key]);if other and L.overlap(candidate,other) then fits=false;break end end end end
   if fits then return candidate end
@@ -171,7 +267,7 @@ function L.modal(width,height,insets,kind,opts)
   -- No giant empty sidebar or stretched geography.
   local ratio=math.clamp(finite(opts.MapAspect,1.065),.5,2.5)
   local canvasH=math.max(1,math.min(h-104,(w-44)/ratio))
-  w=math.min(w,math.max(196,math.floor(canvasH*ratio+44+.5)))
+  w=math.min(w,math.max(if opts.ChartMenu==true then 300 else 196,math.floor(canvasH*ratio+44+.5)))
   h=math.min(h,math.max(180,math.floor(canvasH+104+.5)))
  end
  local dealer=kind=='Hangar' or kind=='FrameEngineer' or kind=='Utility' or kind=='Gear'
@@ -183,6 +279,7 @@ function L.modal(width,height,insets,kind,opts)
  local header=if compactLandscape then 54 elseif h<330 then 50 else 58;local bodyH=h-header-(if compactLandscape then 6 else 12)
  local wide=w>=820 and h>=420 or compactLandscape
  local out={Panel=rect(x,y,w,h),Title=rect(54,6,w-118,44),Close=rect(w-58,6,44,44),Body=rect(if compactLandscape then 8 else 14,header,w-(if compactLandscape then 16 else 28),bodyH),Wide=wide,Compact=not wide,CompactLandscape=compactLandscape,Safe=s}
+ if kind=='Map' and opts.ChartMenu==true then out.ChartMenu=rect(w-136,6,70,44);out.Title=rect(54,6,math.max(26,w-196),44)end
  if kind=="Hangar" or kind=="FrameEngineer" or kind=="Utility" or kind=="Gear" then
   if wide then
    local railW=if compactLandscape then math.clamp(math.floor(w*.10),60,88) elseif w>=1000 then 98 else 74;local rightW=if compactLandscape then math.clamp(math.floor(w*.32),198,320) else math.max(270,math.floor(w*.30));local margin=if compactLandscape then 8 else 14;local laneGap=if compactLandscape then 8 else 10;local previewX=margin+railW+laneGap

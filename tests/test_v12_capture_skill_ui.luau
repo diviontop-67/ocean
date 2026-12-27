@@ -9,7 +9,7 @@ for _,s in ipairs(dims)do for _,input in ipairs({'Keyboard','Gamepad','Touch'})d
  local tag=string.format('%sx%s %s',s[1],s[2],input)
  ck(m.Challenge and L.inside(m.Challenge,m.Safe) and not m.MapMini,'safe skill-only gauge '..tag);ck(normal.Challenge==nil,'normal no skill clutter')
  ck(m.Primary.W>=44 and m.Primary.H>=44 and m.Secondary.W>=44 and m.Secondary.H>=44,'real hold/cancel targets '..tag)
- local visible={'Wallet','Index','More','Region','Status','Pods','Primary','Secondary','Challenge'};if input=='Touch'then for _,k in ipairs({'LeftStick','RightStick','Rise','Dive','RollLeft','RollRight'})do table.insert(visible,k)end end
+ local visible={'Status','Pods','Primary','Secondary','Challenge'};if not m.Touch and m.Index then table.insert(visible,'Index')end;if m.VoyageHud then ck(m.Wallet==nil and m.More==nil and m.Challenge.H<=62,'no voyage money/menu/timer card '..tag)end;if input=='Touch'then for _,k in ipairs({'LeftStick','RightStick','Rise','Dive','RollLeft','RollRight'})do table.insert(visible,k)end end
  for i,key in ipairs(visible)do local r=m[key];ck(r and L.inside(r,m.Safe),key..' safely fits '..tag)
   for j=i+1,#visible do local other=visible[j];ck(not L.overlap(r,m[other]),key..' overlaps '..other..' '..tag)end
  end

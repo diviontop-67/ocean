@@ -136,7 +136,7 @@ capture. All gameplay effects are fictional, not literal hardware guidance.
 One local player's flight controller (no per-other-player connection):
 setHeldAxis(axis,value,source?), invoke(action,value), setInputEnabled(bool),
 getState(), lifecycle subscription. Desktop W/S, A/D, Space/L Ctrl,
-vehicle-look mouse yaw/pitch, Q/E roll, X Re-Level; gamepad sticks,
+vehicle-look mouse yaw/pitch, Z/C roll, X Re-Level, Q contextual capture/net, LeftShift cancel, J/K explicit left/right equipped gadget Tap/Hold/Release, R sonar, F ability/dock, L light, M chart, T menu. These are default keys; saved custom bindings and deterministic conflict-free migration stay authoritative. Empty slots, stale held keys and unavailable capture/sonar never fall through into another action. Gamepad sticks,
 triggers/shoulders and touch regions supplied by UI. Capture context
 separates small flight correction from tool aim, firing/grab primary
 action owned by respective UI/capture domain, no simultaneous trigger

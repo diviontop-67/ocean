@@ -112,6 +112,7 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
  local buildCalls,dataCalls=0,0
  local damageHook,encounterInstance,encounterOptions,motionInstance,metricsInstance,passInstance,aquariumInstance,captureInstance,researchInstance
  local privateBuilds,cosmeticRefreshes,plotUpdates=0,0,0
+ local afterUnload
  -- Explicit test-only positive account IDs and in-memory platform responses
  -- exercise private settled-status publication; the actual QA bootstrap's
  -- platform guard still prevents any real lookup or accepted native prompt.
@@ -188,6 +189,12 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
   local a=Aquarium.new(opts);aquariumInstance=a
   local read=a.GetOwnerState
   function a:GetOwnerState(uid)privateBuilds+=1;return read(self,uid)end
+  local realUnload=a.Unload
+  function a:Unload(...)
+   local ok,result=realUnload(self,...)
+   if ok and afterUnload then local hook=afterUnload;afterUnload=nil;hook(result)end
+   return ok,result
+  end
   return a
  end}
  local CosmeticFixture={SetPods=function(root,profile)cosmeticRefreshes+=1;return Cosmetic.SetPods(root,profile)end,SetControlVisual=Cosmetic.SetControlVisual,ValidateTemplates=Cosmetic.ValidateTemplates,new=Cosmetic.new}
@@ -227,6 +234,7 @@ local function fixture(qa,acceptedCount,withTemplates,passFixture)
   Step=step,Now=function()return t end,Damage=function(...)return damageHook(...)end,Encounter=encounterInstance,EncounterOptions=encounterOptions,Motion=motionInstance,Aquarium=aquariumInstance,Capture=captureInstance,Research=researchInstance,
   Counts=function()return privateBuilds,cosmeticRefreshes,plotUpdates end,
   SetMerchantObstruction=function(blocked)merchantObstructed=blocked==true end,
+  AfterNextUnload=function(fn)afterUnload=fn end,
   LoseCaptureResponse=function(uid)failAfter["User_"..uid]=true end,
   LoseCrashChoiceResponse=function(uid,mode)loseDecision["User_"..uid]=mode end,
   SetOutage=function(uid,on)outage["User_"..uid]=if on then true else nil end,
@@ -527,6 +535,11 @@ for i=1,100 do boot.Step(.10);if latest(R.SubState,p).Phase=="Docked"and not lat
 check(latest(R.SubState,p).Phase=="Docked"and not latest(R.SubState,p).DockBusy and latest(R.AquariumOwnerState,p).PodCount==0,"exact receipt reconciles then one normal durable unload")
 local owner=latest(R.AquariumOwnerState,p)
 check(owner.Specimens[specimenId].Location=="Stored","same durable specimen ID survives return")
+local delivery=latest(R.AquariumUnloadResult,p);local acceptedDock=latest(R.SubState,p)
+check(delivery and delivery.WorldSessionId==acceptedDock.WorldSessionId and delivery.OwnerUserId==firstUid and delivery.VehicleId==acceptedDock.VehicleId and delivery.VehicleGeneration==acceptedDock.Generation and delivery.PlotId==owner.PlotId and delivery.PlotGeneration==owner.Generation and delivery.ExpeditionId==acceptedDock.ExpeditionId and delivery.ReturnReason=="Return","actual normal returned receipt exact owner/world/vehicle/plot/trip delivery scope")
+check(delivery.Count==1 and delivery.FishCount==specimen.Count and delivery.MassKg==specimen.MassGrams/1000 and delivery.UnloadedIds[1]==specimenId and delivery.Revision<=owner.Revision and not delivery.Empty,"actual return summary uses distinct specimen count/fish count/mass with confirmed durable revision")
+check(latest(R.AquariumUnloadResult,q)==nil,"no other owner receives private catch delivery")
+
 local plot=actualWorld.Plots:FindFirstChild(owner.PlotId)
 local tankId=nil;for id in pairs(owner.Aquarium.Tanks)do if AqCatalog.Compatible(specimen.SpeciesId,specimen.SizeClass,id)then tankId=id;break end end
 check(tankId~=nil,"actual compatible own tank available")
@@ -941,6 +954,45 @@ do
  for i,pp in ipairs(f.Players.Players)do
   local st=latest(remote.SubState,pp);check(st and st.OwnerUserId==1000100+i and st.Phase=="Docked","actual fresh owner occupies reusable native plot after terminal loss")
  end
+ f.Services.Close()
+end
+-- Actual successful durable transaction, deliberately interrupted between
+-- its return and delivery by removing/re-admitting the same account. No
+-- fake receipt/grant or stale completion into a replacement carrier.
+for _,child in ipairs(nativeWorldRoot:GetChildren())do child:Destroy()end
+do
+ local f=fixture(true,1,false);check(f.Ok,tostring(f.Error));local rr=f.RS.TempestTide.V12.Remotes
+ local pp=f.Players.Players[1];local old=latest(rr.SubState,pp);local uid=old.OwnerUserId
+ local replacement;local committed
+ f.AfterNextUnload(function(raw)
+  committed=raw
+  f.Players.PlayerRemoving:Fire(pp);rawset(pp,"_parent",nil);table.remove(f.Players.Players,1)
+  replacement=tree("Player","RejoinedBeforeDelivery");replacement.UserId=pp.UserId;rawset(replacement,"_parent",f.Players)
+  replacement.Character=pp.Character;replacement.AvatarRoot=pp.AvatarRoot;replacement.CharacterAdded=signal()
+  replacement:SetAttribute("VoyageMode","Game");replacement:SetAttribute("VoyageSessionId","AcceptedFixture")
+  table.insert(f.Players.Players,replacement)
+ end)
+ check(f.Motion:RecoverDockPods(uid,old.Generation),"actual scoped empty initial recovery transaction accepted")
+ check(committed and committed.Empty and committed.Count==0 and committed.ReceiptId and f.Durable(uid).Data.Receipts["server:"..committed.ReceiptId],"old recovery actually confirmed durable before replacement")
+ for _=1,10 do f.Step(1)end
+ local new=latest(rr.SubState,replacement)
+ check(new and new.Generation~=old.Generation and new.VehicleId~=old.VehicleId and new.Phase=="Docked","same uid genuine new carrier after old completion")
+ check(latest(rr.AquariumUnloadResult,pp)==nil and latest(rr.AquariumUnloadResult,replacement)==nil,"old receipt never delivered to disconnected or replacement owner")
+ check(f.Motion:RecoverDockPods(uid,new.Generation),"actual fresh recovery transaction")
+ local fresh=latest(rr.AquariumUnloadResult,replacement);local prof=latest(rr.AquariumOwnerState,replacement)
+ check(fresh and fresh.Empty and fresh.VehicleGeneration==new.Generation and fresh.VehicleId==new.VehicleId and fresh.PlotGeneration==prof.Generation and fresh.ReturnReason=="RecoveredPods"and fresh.ExpeditionId==nil,"new same-account empty recovery exact own scope only")
+ local oldReceipt;local seenBefore=#(rr.AquariumUnloadResult.Messages[replacement]or{})
+ f.AfterNextUnload(function(raw)
+  oldReceipt=raw.ReceiptId
+  -- Genuine exact alternate completion followed by another trusted recovery
+  -- starts a new dock serial while the earlier result is still in flight.
+  check(f.Motion:CompleteDockTransaction(uid,new.Generation,oldReceipt,true),"alternate actual matching transaction completion")
+  check(f.Motion:RecoverDockPods(uid,new.Generation),"actual newer receipt same vehicle/trip")
+ end)
+ check(f.Motion:RecoverDockPods(uid,new.Generation),"old same-identity receipt task accepted")
+ local latestDelivery=latest(rr.AquariumUnloadResult,replacement)
+ check(latestDelivery and latestDelivery.ReceiptId~=oldReceipt and #rr.AquariumUnloadResult.Messages[replacement]==seenBefore+1,"stale exact dock serial blocked after real CompleteDockTransaction returns false, only new receipt sent")
+
  f.Services.Close()
 end
 print(string.format("V1.2 ACTUAL BOOTSTRAP: %d checks; exact guards, QA native world, genuine first loop, crash/escrow/rejoin/Recover, six concurrent owners + stale rejection",checks))

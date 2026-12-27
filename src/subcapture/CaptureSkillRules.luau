@@ -7,14 +7,21 @@ local STEP=1/60
 local MAX_STEPS=15 -- no progress for skipped time during a server hitch
 local HOLD_LEASE=.42
 local TAU=math.pi*2
+local Catalog=if script and script.Parent then require(script.Parent:WaitForChild("CreatureCatalog"))else require("./CreatureCatalog")
+local DurationByRarity=table.freeze({Common=10,Uncommon=12.5,Rare=15})
 local Profiles={
-	PEBBLEFIN={Duration=7.6,Width=.43,Speed=.60,Period=4.7,Amplitude=.35,Ripple=.018,Second=2,Need=.62,Drain=.22},
-	DARTFIN={Duration=8.8,Width=.38,Speed=.70,Period=3.9,Amplitude=.32,Ripple=.035,Second=3,Need=.60,Drain=.24},
-	BRISTLEBACK={Duration=10.2,Width=.37,Speed=.61,Period=5.0,Amplitude=.35,Ripple=.045,Second=2,Need=.64,Drain=.28},
-	NEEDLEFIN={Duration=10.0,Width=.37,Speed=.65,Period=4.6,Amplitude=.35,Ripple=.018,Second=3,Need=.64,Drain=.27},
-	ANCHORJAW={Duration=11.0,Width=.36,Speed=.59,Period=5.5,Amplitude=.36,Ripple=.045,Second=2,Need=.65,Drain=.30},
-	GLOWGILL={Duration=10.6,Width=.35,Speed=.67,Period=4.4,Amplitude=.34,Ripple=.035,Second=2,Need=.64,Drain=.28},
+ PEBBLEFIN={Width=.36,Speed=.62,Period=4.9,Amplitude=.35,Ripple=.018,Second=2,Need=.56,Drain=.22},
+ DARTFIN={Width=.34,Speed=.65,Period=4.2,Amplitude=.32,Ripple=.030,Second=3,Need=.60,Drain=.24},
+ BRISTLEBACK={Width=.30,Speed=.59,Period=5.1,Amplitude=.33,Ripple=.040,Second=2,Need=.63,Drain=.28},
+ NEEDLEFIN={Width=.30,Speed=.60,Period=4.9,Amplitude=.32,Ripple=.017,Second=3,Need=.63,Drain=.27},
+ ANCHORJAW={Width=.30,Speed=.56,Period=5.4,Amplitude=.34,Ripple=.040,Second=2,Need=.64,Drain=.30},
+ GLOWGILL={Width=.30,Speed=.59,Period=5.0,Amplitude=.32,Ripple=.027,Second=2,Need=.62,Drain=.28},
 }
+-- Ordinary difficulty uses the canonical creature rarity, never a client
+-- value. Boss containment remains its distinct authoritative mechanic.
+for id,p in pairs(Profiles)do
+ local species=assert(Catalog.Get(id));p.Duration=assert(DurationByRarity[species.Rarity]);table.freeze(p)
+end
 local function finite(x) return type(x)=="number" and x==x and math.abs(x)<1e13 end
 local function validId(x) return type(x)=="string" and #x>0 and #x<=128 end
 local function phase(seed,stream)

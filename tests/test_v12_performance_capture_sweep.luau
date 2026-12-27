@@ -52,7 +52,7 @@ local counters={Field=0,Pod=0,Motion=0,Writes=0}
 local motion={Apply=function(...)
  counters.Motion+=1;local yes,writes=Motion.Apply(...);counters.Writes+=writes;return yes,writes
 end,Reset=Motion.Reset}
-modules={VisualFrustum=Frustum,CaptureRules=Capture,CreatureCatalog=Catalog,CreatureMotion=motion,CreatureVfxClient={},CreatureReactionVfxClient={},
+modules={AquariumCatalog=require("../src/aquarium/AquariumCatalog"),VisualFrustum=Frustum,CaptureRules=Capture,CreatureCatalog=Catalog,CreatureMotion=motion,CreatureVfxClient={},CreatureReactionVfxClient={},
  CreatureReactionVfxRules=Reaction,CreatureVfxTiming=Timing,ArcadeControlRules=require("../src/subcapture/ArcadeControlRules"),SubmarinePodPresentation=Pods}
 services={ReplicatedStorage={WaitForChild=function()return namespace end},RunService={},Workspace=ws,UserInputService=ui,VRService=vr,GuiService={ReducedMotionEnabled=false},Players={LocalPlayer=player}}
 local Client=luau.load(src,{environment={game={GetService=function(_,name)return services[name]end},require=function(name)return assert(modules[name],name)end,

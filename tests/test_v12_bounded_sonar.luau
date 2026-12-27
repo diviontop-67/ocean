@@ -98,6 +98,7 @@ local function req(action,extra,session,who)
 end
 check(req("Sonar") and #proof==1)
 local view=svc:Snapshot(uid)
+check(view.SensorAvailable==true and view.SonarReadyAt==now+Cue.Cooldown,"actual authenticated sensor availability independent of cooldown")
 check(#view.Sonar==8 and view.Sonar[1].SignalKind=="Research" and view.Sonar[2].SignalKind=="Research","genuine special priority, same mobile/desktop cap")
 check(proof[1].Count==6 and proof[1].ObservedZones.Rootmaze==true and not proof[1].ObservedZones.SunlitShelf and proof[1].HasPebblefin==false,
  "only actual final accepted displayed contacts; hidden/locked/claimed/foreign/over-cap never prove research")
@@ -126,7 +127,7 @@ a.Generation=2;admission.Generation=4
 check(not req("Sonar")and#proof==pre and svc:Snapshot(uid).SonarAt==nil,"revoked plot lease no scan/snapshot")
 admission.Generation=3;plotGeneration=4
 check(not req("Sonar"),"wrong actual vehicle plot generation")
-plotGeneration=3;a.Hull=0;check(not req("Sonar"),"dead hull no sonar")
+plotGeneration=3;a.Hull=0;check(not req("Sonar"),"dead hull no sonar");local dead=svc:Snapshot(uid);check(dead.SensorAvailable==false and (dead.SonarReadyAt==0 or dead.SonarReadyAt==nil),"dead owner cannot advertise sensor readiness")
 a.Hull=100;a.WorldSessionId="wrong";check(not req("Sonar"),"wrong actual world identity")
 a.WorldSessionId="actual-local-sonar";a.VehicleId="wrong";check(not req("Sonar"),"same expedition text not same actor")
 a.VehicleId="sub-701";a.OwnerUserId=702;check(not req("Sonar"),"wrong actual owner denied")
@@ -137,5 +138,6 @@ check(not req("Sonar",nil,a.ExpeditionId,uid+1),"other owner cannot reuse trip")
 a.SonarRange=0/0;check(not req("Sonar"),"bad accepted actor range fails closed")
 a.SonarRange=116;local s=svc.Sessions[uid];s.Phase="CHALLENGE";check(not req("Sonar")and#proof==pre,"active stabilization disallows a new sonar scan")
 s.Phase="IDLE";a.ExpeditionId="sub-701:trip:2";a.Phase="Flight";blockAll=false
-seq=0;check(req("Sonar")and svc:Snapshot(uid).ExpeditionId==a.ExpeditionId,"new genuine current trip owns its own scan")
+seq=0;check(req("Sonar")and svc:Snapshot(uid).ExpeditionId==a.ExpeditionId and svc:Snapshot(uid).SensorAvailable==true,"new genuine current trip owns its own scan")
+a.Phase="Docked";check(svc:Snapshot(uid).SensorAvailable==false,"nonflight explicit false sensor availability")
 print(("V12 anonymous bounded sonar + actual registry/lease/proof: %d checks"):format(n))

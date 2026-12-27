@@ -1,0 +1,369 @@
+{
+  "BasePerformanceCommit": "f3547661a60c2e1bd92b932cc5d6ca78899ea092",
+  "HistoricalPerformanceManifestSHA256": "dbaaa10652715f4df168c9c4ea7ef957262bdd69350ca32a6c36afca4d7a987d",
+  "Scope": "User-approved direction for exploration HUD, actual keyboard/touch controls, original HUD icon art, transparent status, minimap, skill and dock result presentation. All 442 prior media assets preserved; native Studio and device testing pending.",
+  "BaseAssetTree": {
+    "Files": 442,
+    "Bytes": 288250723,
+    "SHA256": "596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070"
+  },
+  "BaseSourceTree": {
+    "Files": 107,
+    "Bytes": 2734730,
+    "SHA256": "5b77344ecec0f167f5d338d0cac73a34fb36e01566f811eaae8d6e3466166def"
+  },
+  "Files": [
+    {
+      "Path": "docs/overhaul/HUD_DOCK_RECEIPT_PRESENTATION.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 4389,
+      "SHA256": "825b6442b1cea7b6d8c7651dbafffd15bd87c12f27edb3b3be0d0087431efa82",
+      "Reason": "HUD scope, controls and source-backed audit evidence; native Studio verification limits."
+    },
+    {
+      "Path": "docs/overhaul/HUD_SCOPE_AND_PLAYER_REVIEW.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12115,
+      "SHA256": "f00d63feeef0b0be950138187142ee1245805725c28e20949b85791b2aa01211",
+      "Reason": "HUD scope, controls and source-backed audit evidence; native Studio verification limits."
+    },
+    {
+      "Path": "docs/overhaul/HUD_WAVE1_RUNTIME_QA.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6402,
+      "SHA256": "499897ecc1fe96b09a85a35467ac6dea3894ff46216abe8f476b63b006549e43",
+      "Reason": "HUD scope, controls and source-backed audit evidence; native Studio verification limits."
+    },
+    {
+      "Path": "docs/overhaul/RUNTIME_CONTRACT.md",
+      "BaseBytes": 10823,
+      "BaseSHA256": "574c189323d1b4e3b6ef3dba71226dceffc477c0aa92ae5a5c72cb55c80e6294",
+      "Bytes": 11183,
+      "SHA256": "2b8deda6722ff2163adb81b516c4ab99dd24303eb38a5d5b551479525adb8a3d",
+      "Reason": "HUD scope, controls and source-backed audit evidence; native Studio verification limits."
+    },
+    {
+      "Path": "src/aquarium/AquariumCatalog.luau",
+      "BaseBytes": 18110,
+      "BaseSHA256": "877a4b44dcc19d3586cba12baaa24f948a8fab3327e4e808bf6f669e2c490f00",
+      "Bytes": 18804,
+      "SHA256": "1f97b4891ef9d46265ba1479107454d6e2c00c1467652935dd432ee6e74e2a15",
+      "Reason": "Safe keyboard preference defaults and legacy custom-binding migration; no economy changes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulDockReceiptRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 15147,
+      "SHA256": "5ae338e1d42bc24fe6871ec96bdac9ff9ba0f55a96e6239d71996718cde2b9ca",
+      "Reason": "Reference-led exploration HUD, original flight icon shapes, responsive and truthful real controls, exact dock receipt and sonar map presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulDockReceiptView.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6817,
+      "SHA256": "8cc6f991bf5029998f969cd2ed2582ee32d6552cb5157519e2112ef0912d9f3c",
+      "Reason": "Reference-led exploration HUD, original flight icon shapes, responsive and truthful real controls, exact dock receipt and sonar map presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 137767,
+      "BaseSHA256": "d08dc13c92a0dbd99147778eafe62414c472e0d0a2c1c2d610a46888f9d8595f",
+      "Bytes": 151334,
+      "SHA256": "48f7ed5fe341962ee169489182142f6469c3623ba0af9ff2c4a3b2532ce940e5",
+      "Reason": "Reference-led exploration HUD, original flight icon shapes, responsive and truthful real controls, exact dock receipt and sonar map presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIHudComponents.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 24539,
+      "SHA256": "cf783d7561655c1c4225fba55ba8313aaccefeb510b92c78f3abde3580b62c00",
+      "Reason": "Reference-led exploration HUD, original flight icon shapes, responsive and truthful real controls, exact dock receipt and sonar map presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIHudIconArt.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 14021,
+      "SHA256": "cf814549fdb7db91ed7072eaf6edd447649827a6907dc4c6e74fe13a685f1f0b",
+      "Reason": "Reference-led exploration HUD, original flight icon shapes, responsive and truthful real controls, exact dock receipt and sonar map presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUILayout.luau",
+      "BaseBytes": 16654,
+      "BaseSHA256": "1a4877ea269bedac0cfc1d850428183b8c55cc5e79fdf590be5ec0cbd14600fe",
+      "Bytes": 24139,
+      "SHA256": "71cb0a58cff939a47f9763a6848fd5d1e6c307ff30257b1691046b2aff1860c4",
+      "Reason": "Reference-led exploration HUD, original flight icon shapes, responsive and truthful real controls, exact dock receipt and sonar map presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMiniMapRules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 15978,
+      "SHA256": "75c6118be883784ab3714e7c0a381a973395d31a4fd75ccc0cce82035afab62c",
+      "Reason": "Reference-led exploration HUD, original flight icon shapes, responsive and truthful real controls, exact dock receipt and sonar map presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIMiniMapView.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 16559,
+      "SHA256": "b67933ac8f5b35b5ba25805195bcc74f2da6b4a5c94b91e956bd05be82af8702",
+      "Reason": "Reference-led exploration HUD, original flight icon shapes, responsive and truthful real controls, exact dock receipt and sonar map presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIModel.luau",
+      "BaseBytes": 53179,
+      "BaseSHA256": "15d155e0be43686617fd113de9cb34464a6208127032a11df6f9705e0b17b342",
+      "Bytes": 60301,
+      "SHA256": "a20a4248c2cece19e62b7f2409d0bd310930ea06c9cde5524314eb80f351b359",
+      "Reason": "Reference-led exploration HUD, original flight icon shapes, responsive and truthful real controls, exact dock receipt and sonar map presentation."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIViews.luau",
+      "BaseBytes": 94406,
+      "BaseSHA256": "00b4baf3ef236c22a42603a411697d16ee6175db96f68294d3ac7a10a3455e00",
+      "Bytes": 94704,
+      "SHA256": "7756d14804e56439ee9c6cda970041af92c01ecedbabc33bd4bded76532df1c0",
+      "Reason": "Reference-led exploration HUD, original flight icon shapes, responsive and truthful real controls, exact dock receipt and sonar map presentation."
+    },
+    {
+      "Path": "src/subcapture/CaptureSkillRules.luau",
+      "BaseBytes": 4376,
+      "BaseSHA256": "7d5102d794a198117eb20f38a35a3a28f3dd2c055a8c77f74ac5d29747b2a7bb",
+      "Bytes": 4787,
+      "SHA256": "9da0c47de1a9a83f52deb930c9eb4b5a1a436e027d7f18c3c3352f593c36f9e8",
+      "Reason": "Exact gameplay-state/UI projection, sonar availability and capture semantics; no new capture authority."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureClient.luau",
+      "BaseBytes": 53658,
+      "BaseSHA256": "02e98022c5bf239f81ee7d4b872cef7d7e244b876bf5f137dcaf1af0a996160b",
+      "Bytes": 60902,
+      "SHA256": "003cb3eca2d7d72af7b87f7c76c0ea96e78b8e2e97a52078467b90ee4518941e",
+      "Reason": "Exact gameplay-state/UI projection, sonar availability and capture semantics; no new capture authority."
+    },
+    {
+      "Path": "src/subcapture/SubCaptureService.luau",
+      "BaseBytes": 52272,
+      "BaseSHA256": "50b4853b3690c2f92114c737ba222680ba076ca4bbcc04a6f4455ebe0a09965c",
+      "Bytes": 52327,
+      "SHA256": "58a10cca73874bc6a15c251a296308e325027433f6dc19bb7abb78268d213243",
+      "Reason": "Exact gameplay-state/UI projection, sonar availability and capture semantics; no new capture authority."
+    },
+    {
+      "Path": "src/submarine/SubmarineBootstrap.server.luau",
+      "BaseBytes": 63168,
+      "BaseSHA256": "eb964afedf35422e7801ea00bdea7078e0bf4d179f92693c80716927d6dfb3e0",
+      "Bytes": 64866,
+      "SHA256": "d42c6364ad535dd0a18a8202cfeccce0121a197c8483e2d05531e2191787b09d",
+      "Reason": "Genuine keyboard and touch control routing, matched capture and dock scope; no new reward authority."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 54651,
+      "BaseSHA256": "da207a61bdbd64751a464ed0ef877ec3abe8225bd8e4d9e383af3e64072da47a",
+      "Bytes": 56368,
+      "SHA256": "18b5b729cb73890de565058ad2508d70fa0421fbb3415eebceb2d1645a125212",
+      "Reason": "Genuine keyboard and touch control routing, matched capture and dock scope; no new reward authority."
+    },
+    {
+      "Path": "src/submarine/SubmarineClientController.luau",
+      "BaseBytes": 27493,
+      "BaseSHA256": "d9232c8c6a9feeae8202bfe55e4bb1c3600a0767e5c3991a53b13156c92b9435",
+      "Bytes": 30637,
+      "SHA256": "9064cee73c376bf6f24119376aff3663f128956ba5321849e86c5f2420b14824",
+      "Reason": "Genuine keyboard and touch control routing, matched capture and dock scope; no new reward authority."
+    },
+    {
+      "Path": "tests/test_aquarium_v12_map_binding_migration.luau",
+      "BaseBytes": 16021,
+      "BaseSHA256": "d6e857fb92cb4349817e5d675c745b4cb6e4e7a211fcb57dd4a0b159740559aa",
+      "Bytes": 18631,
+      "SHA256": "7b4b8eb82b17984831b2fcf4b6cb471ed1ea79a73d55bb950a61cfae90b736a0",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_overhaul_v12_ui.luau",
+      "BaseBytes": 32467,
+      "BaseSHA256": "7bf35240f5d511db8786955bbd1234c4e2d4db15d1ef6ea0b4f16bbb7e2088e9",
+      "Bytes": 38789,
+      "SHA256": "bb2676a0106cddad377e8a4757d994e4a3690846438b6ab34d500fdadab9c1c6",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_submarine_v12_bootstrap_integration.luau",
+      "BaseBytes": 72867,
+      "BaseSHA256": "b4ab2746c298b099e16205354319d6cbe261c2138f4e49d3181b3294c6bede69",
+      "Bytes": 77298,
+      "SHA256": "d03e51b67a86d75a29f14c5626b849a43dbe33724efd00455f6972f350277475",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 17967,
+      "BaseSHA256": "f08dccbabe259c976dfbdc1361790051ac055d3c686c43076ae05cb637994b94",
+      "Bytes": 19350,
+      "SHA256": "bc71d0460524a3171644260c49fa3201000d5553ef1f9ac47a7e06a1882d4c0e",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_bounded_sonar.luau",
+      "BaseBytes": 9850,
+      "BaseSHA256": "e63ac982fc3824259681ccf5570f7553b9f459f30d5dbd9e677ac2b05dc98a2f",
+      "Bytes": 10311,
+      "SHA256": "5857eef81ae3d8d0bc1ee7fa5078c256044eed77c9b236d20f10a31388dc2d4b",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_capture_client_boundaries.luau",
+      "BaseBytes": 10672,
+      "BaseSHA256": "39df10c858a0c4ea48e938b2fca11a18273c5317d812d85b9f435045a07cd638",
+      "Bytes": 10731,
+      "SHA256": "ae2a37538ed29c4ae4da4cc8af556376ad5d8478e5ae74474932df23a39db38d",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_capture_skill_rules.luau",
+      "BaseBytes": 2853,
+      "BaseSHA256": "08589b561ada94575df48112c8e4a6d9a139a8473ced2ef942c041b32fb419d2",
+      "Bytes": 5147,
+      "SHA256": "c0fa506033bf111c96790d6e15092c88521eb7dd17c8fa2509ac1650da8c0127",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_capture_skill_ui.luau",
+      "BaseBytes": 3741,
+      "BaseSHA256": "cc4699ccb464ce654ef527bdc47b8f0a7a2e9f4a371641ec1cbcc7252ff29370",
+      "Bytes": 3892,
+      "SHA256": "eb5a0c6699559a29d22e00cca34554a058e1681b1a283600fa91655cb577ceac",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": 101509,
+      "BaseSHA256": "fe51fb37febde1f54e684be423508ed40f5f7efa18012589ea39fa2bdf71b88a",
+      "Bytes": 129962,
+      "SHA256": "0eace6b9801d2f93475197d6e27999ef7ab9d20df4d3f1671a584328f9448a0e",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_creature_visual_performance.luau",
+      "BaseBytes": 21697,
+      "BaseSHA256": "f5874fe3dd5010b8fbf9ee32b99ef122e8acb11d0e7769be519977525ae78725",
+      "Bytes": 21756,
+      "SHA256": "3f81d7121af517e8a38467c8f1c1b900c9fe3ad69bf210ffe3fbeef4c89b6ff4",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_dock_receipt_presentation.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 13800,
+      "SHA256": "9d2cc7635dde49cac7f05edf7a2fc4f08abe0cc557762bb37594367a381c1532",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_ecology_client_presentation.luau",
+      "BaseBytes": 15417,
+      "BaseSHA256": "a3d2a6e44c82ab757b8f7f1c0b4df539e5df5655098d682a3eaf9f5e3c8ea8b4",
+      "Bytes": 15497,
+      "SHA256": "adb9f9b5c4b74907dc59cf9fe204c63b9a31148a1876f5195e8ab8d9afd8710d",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_flight_hud_icon_art.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3155,
+      "SHA256": "d04f589ae77c1e88d6540fc0a1055e8442ed27f2d4e835af9aafdfc7e0155cb0",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_hud_capture_contract.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 21756,
+      "SHA256": "f798e5017748b8d0573a882f98f918062326909be79be0d8131549d9e58ab9af",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_hud_components.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 16943,
+      "SHA256": "c605c36a1fee43cb73e3039db0f2946f9e85ae49d5d59f5756246983e46ea81e",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_performance_capture_sweep.luau",
+      "BaseBytes": 16456,
+      "BaseSHA256": "39dab6b73c074b20ded73f30c09bc6caf5dcb3439351d5bd4dcc64bc30a86909",
+      "Bytes": 16515,
+      "SHA256": "06319ee0e43fcbcff2e6b2ab191a5cd11e47a85c9a24b325074ab4727aec2024",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_primary_sonar_cue.luau",
+      "BaseBytes": 3127,
+      "BaseSHA256": "fa6082d97ab36ed6e0258660479bb143957bbb3f3eea0a81b181e260731deb96",
+      "Bytes": 3450,
+      "SHA256": "8e1009f6a399ff8951138830eb82be53c5c139a742eb427d72629180960d9b58",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_ui_minimap_rules.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8012,
+      "SHA256": "651da586c8e8f9a69039cbde533ae4742c22e3bdbc1f81a066a57b6256162074",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_ui_minimap_view.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 13219,
+      "SHA256": "e264ada6bb0ed7b42e8cc64f32778f499418975f1507f2aa65647de8209c674a",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 46326,
+      "BaseSHA256": "3e11347ddad8a7f1ff0c515e20e4a13b7aead5caac867fbbe19adf96334f99d7",
+      "Bytes": 52330,
+      "SHA256": "aefbac609b0d91d59b157ba1e4f40a3011d267c55ec86487babbd771187e3c18",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tests/test_v12_winning_transfer_focus.luau",
+      "BaseBytes": 14627,
+      "BaseSHA256": "2a3771ab783cfcb50834c41a6e809409b960b8ccc4555c7ccf2f34c4c1272848",
+      "Bytes": 14686,
+      "SHA256": "78e357a2edbc633577fde539a50f2d23b66bfd527ead7bb641bacaa637a95243",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tools/overhaul_ui_fixture/render_fixture.luau",
+      "BaseBytes": 141059,
+      "BaseSHA256": "6757226be90a950f44e6feba85a03650ef63165955bbc9963eaf08f7b32e6694",
+      "Bytes": 152184,
+      "SHA256": "60cfea959657db080962ce2d7d1c1d8a9c5d11248fbb605b946b47521a8dd99c",
+      "Reason": "Actual widget/action regression and exact historical source/media preservation."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 19496,
+      "BaseSHA256": "d06efc6abe9fda7d0b8c9e4498876577d946c130e2d7fa451d021790da46425c",
+      "Bytes": 20620,
+      "SHA256": "23311fe84e193a82a2ad024f1352779a05210533e6938b65bcd84664aca71c2f",
+      "Reason": "Explicit native deployment mapping for new HUD components."
+    }
+  ]
+}

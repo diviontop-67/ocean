@@ -438,7 +438,105 @@ EXPECTED_NEW_PERF_SOURCE = {
     'src/overhaul_world/VisualFrustum.luau',
     # FINAL_PERF_NEW_SOURCE
 }
-performance = json.loads(read_path('docs/overhaul/PERFORMANCE_SUCCESSOR_MANIFEST.json'))
+# HUD Wave 1 successor: reference-led actual exploration controls, instruments,
+# minimap, and authenticated dock result presentation. No new art or economy.
+HUD_BASE = 'f3547661a60c2e1bd92b932cc5d6ca78899ea092'
+HISTORICAL_PERF_SHA = 'dbaaa10652715f4df168c9c4ea7ef957262bdd69350ca32a6c36afca4d7a987d'
+HUD_BASE_SOURCE = {'Files':107,'Bytes':2734730,'SHA256':'5b77344ecec0f167f5d338d0cac73a34fb36e01566f811eaae8d6e3466166def'}
+HUD_BASE_ASSETS = {'Files':442,'Bytes':288250723,'SHA256':'596c40242a07cba21b37f267723fb889f40a222695647bbae5960d127211d070'}
+EXPECTED_HUD1_PATHS = {
+    'docs/overhaul/HUD_DOCK_RECEIPT_PRESENTATION.md',
+    'docs/overhaul/HUD_SCOPE_AND_PLAYER_REVIEW.md',
+    'docs/overhaul/HUD_WAVE1_RUNTIME_QA.md',
+    'docs/overhaul/RUNTIME_CONTRACT.md',
+    'src/aquarium/AquariumCatalog.luau',
+    'src/overhaul_ui/OverhaulDockReceiptRules.luau',
+    'src/overhaul_ui/OverhaulDockReceiptView.luau',
+    'src/overhaul_ui/OverhaulUIController.luau',
+    'src/overhaul_ui/OverhaulUIHudComponents.luau',
+    'src/overhaul_ui/OverhaulUIHudIconArt.luau',
+    'src/overhaul_ui/OverhaulUILayout.luau',
+    'src/overhaul_ui/OverhaulUIMiniMapRules.luau',
+    'src/overhaul_ui/OverhaulUIMiniMapView.luau',
+    'src/overhaul_ui/OverhaulUIModel.luau',
+    'src/overhaul_ui/OverhaulUIViews.luau',
+    'src/subcapture/CaptureSkillRules.luau',
+    'src/subcapture/SubCaptureClient.luau',
+    'src/subcapture/SubCaptureService.luau',
+    'src/submarine/SubmarineBootstrap.server.luau',
+    'src/submarine/SubmarineClient.client.luau',
+    'src/submarine/SubmarineClientController.luau',
+    'tests/test_aquarium_v12_map_binding_migration.luau',
+    'tests/test_overhaul_v12_ui.luau',
+    'tests/test_submarine_v12_bootstrap_integration.luau',
+    'tests/test_v12_audio_selection.py',
+    'tests/test_v12_bounded_sonar.luau',
+    'tests/test_v12_capture_client_boundaries.luau',
+    'tests/test_v12_capture_skill_rules.luau',
+    'tests/test_v12_capture_skill_ui.luau',
+    'tests/test_v12_client_ui_entry.luau',
+    'tests/test_v12_creature_visual_performance.luau',
+    'tests/test_v12_dock_receipt_presentation.luau',
+    'tests/test_v12_ecology_client_presentation.luau',
+    'tests/test_v12_flight_hud_icon_art.luau',
+    'tests/test_v12_hud_capture_contract.luau',
+    'tests/test_v12_hud_components.luau',
+    'tests/test_v12_performance_capture_sweep.luau',
+    'tests/test_v12_primary_sonar_cue.luau',
+    'tests/test_v12_ui_minimap_rules.luau',
+    'tests/test_v12_ui_minimap_view.luau',
+    'tests/test_v12_ui_selection.py',
+    'tests/test_v12_winning_transfer_focus.luau',
+    'tools/overhaul_ui_fixture/render_fixture.luau',
+    'tools/v12_deployment_manifest.json',
+    # FINAL_HUD1_PATHS
+}
+EXPECTED_NEW_HUD1_SOURCE = {
+    'src/overhaul_ui/OverhaulDockReceiptRules.luau',
+    'src/overhaul_ui/OverhaulDockReceiptView.luau',
+    'src/overhaul_ui/OverhaulUIHudComponents.luau',
+    'src/overhaul_ui/OverhaulUIHudIconArt.luau',
+    'src/overhaul_ui/OverhaulUIMiniMapRules.luau',
+    'src/overhaul_ui/OverhaulUIMiniMapView.luau',
+    # FINAL_HUD1_NEW_SOURCE
+}
+hud1 = json.loads(read_path('docs/overhaul/HUD_WAVE1_SUCCESSOR_MANIFEST.json'))
+def exact_hud1(doc, override=None):
+    assert set(doc)=={'BasePerformanceCommit','HistoricalPerformanceManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
+    assert doc['BasePerformanceCommit']==HUD_BASE and doc['HistoricalPerformanceManifestSHA256']==HISTORICAL_PERF_SHA
+    assert doc['BaseAssetTree']==HUD_BASE_ASSETS and doc['BaseSourceTree']==HUD_BASE_SOURCE and doc['Scope']
+    changes={r['Path']:r for r in doc['Files']}
+    assert set(changes)==EXPECTED_HUD1_PATHS and len(changes)==len(doc['Files'])
+    assert {p for p,r in changes.items() if p.startswith('src/') and r['BaseSHA256'] is None}==EXPECTED_NEW_HUD1_SOURCE
+    for path,r in changes.items():
+        assert not path.startswith('assets/') and set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
+        assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None) and r['BaseSHA256']!=r['SHA256']
+        data=override[path] if override and path in override else read_path(path)
+        assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+    return changes
+hud1_changes=exact_hud1(hud1)
+def hud1_current(path, old):
+    if path not in hud1_changes:return old
+    row=hud1_changes[path]
+    assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+    return row
+
+def hud1_base_bytes(path):
+    if path in hud1_changes:
+        row=hud1_changes[path];assert row['BaseSHA256'] is not None,path
+        return row['BaseSHA256'],row['BaseBytes']
+    data=read_path(path);return digest(data),len(data)
+
+def hud1_predecessor_tree(paths):
+    h=hashlib.sha256();count=total=0
+    for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
+        path=p.relative_to(ROOT).as_posix()
+        if path in EXPECTED_NEW_HUD1_SOURCE:continue
+        sha,n=hud1_base_bytes(path)
+        h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
+    return count,total,h.hexdigest()
+assert hud1_predecessor_tree([p for p in (ROOT/'src').rglob('*') if p.is_file()])==(HUD_BASE_SOURCE['Files'],HUD_BASE_SOURCE['Bytes'],HUD_BASE_SOURCE['SHA256'])
+performance = load_exact('PERFORMANCE_SUCCESSOR_MANIFEST.json', HISTORICAL_PERF_SHA)
 def exact_performance(doc, override=None):
     assert set(doc)=={'BaseAuditCommit','HistoricalAuditManifestSHA256','Scope','BaseAssetTree','BaseSourceTree','Files'}
     assert doc['BaseAuditCommit']==PERF_BASE and doc['HistoricalAuditManifestSHA256']==HISTORICAL_AUDIT_SHA
@@ -450,26 +548,27 @@ def exact_performance(doc, override=None):
         assert not path.startswith('assets/') and set(r)=={'Path','BaseBytes','BaseSHA256','Bytes','SHA256','Reason'} and r['Reason']
         assert (r['BaseBytes'] is None)==(r['BaseSHA256'] is None) and r['BaseSHA256']!=r['SHA256']
         data=override[path] if override and path in override else read_path(path)
-        assert digest(data)==r['SHA256'] and len(data)==r['Bytes'],path
+        expected=hud1_current(path,r);assert digest(data)==expected['SHA256'] and len(data)==expected['Bytes'],path
     return changes
 perf_changes=exact_performance(performance)
 def perf_current(path, old):
-    if path not in perf_changes:return old
-    row=perf_changes[path]
-    assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
-    return row
+    if path in perf_changes:
+        row=perf_changes[path]
+        assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
+        old=row
+    return hud1_current(path,old)
 
 def perf_base_bytes(path):
     if path in perf_changes:
         row=perf_changes[path];assert row['BaseSHA256'] is not None,path
         return row['BaseSHA256'],row['BaseBytes']
-    data=read_path(path);return digest(data),len(data)
+    return hud1_base_bytes(path)
 
 def perf_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_PERF_SOURCE:continue
+        if path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE:continue
         sha,n=perf_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -512,7 +611,7 @@ def audit_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE:continue
         sha,n=audit_base_bytes(path)
         h.update(path.encode()+b'\0'+sha.encode()+b'\n');count+=1;total+=n
     return count,total,h.hexdigest()
@@ -542,7 +641,7 @@ def ecology_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE:continue
         if path in ecology_changes:
             row=ecology_changes[path]
             if row['BaseSHA256'] is None:
@@ -580,7 +679,7 @@ def combat_predecessor_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE:continue
         if path in combat_changes:
             row=combat_changes[path]
             if row['BaseSHA256'] is None:
@@ -633,7 +732,7 @@ def reconstructed_source_tree(paths):
     h=hashlib.sha256();count=total=0
     for p in sorted(paths,key=lambda item:item.relative_to(ROOT).as_posix()):
         path=p.relative_to(ROOT).as_posix()
-        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE:continue
+        if path in EXPECTED_NEW_AUDIT_SOURCE or path in EXPECTED_NEW_PERF_SOURCE or path in EXPECTED_NEW_HUD1_SOURCE:continue
         if path in ret_changes:
             row=ret_changes[path]
             if row['BaseSHA256'] is None:
@@ -764,6 +863,12 @@ wrong=copy.deepcopy(refinement);wrong['Files'].append({'Path':'src/submarine/Sub
 must_fail(lambda:exact_refinement(wrong))
 wrong=copy.deepcopy(refinement);wrong['AddedCollectionArt'].append({'Path':next(p.relative_to(ROOT).as_posix() for p in original_assets if p.suffix=='.wav')})
 must_fail(lambda:exact_refinement(wrong))
+hud_path=next(p for p in hud1_changes if p.startswith('src/'))
+must_fail(lambda:exact_hud1(hud1,{hud_path:read_path(hud_path)+b'\n'}))
+wrong=copy.deepcopy(hud1);wrong['Files'].append({'Path':pass_path})
+must_fail(lambda:exact_hud1(wrong))
+wrong=copy.deepcopy(hud1);wrong['Files'].append({'Path':'src/aquarium/PassEntitlementService.luau'})
+must_fail(lambda:exact_hud1(wrong))
 perf_path=next(p for p in perf_changes if p.startswith('src/'))
 must_fail(lambda:exact_performance(performance,{perf_path:read_path(perf_path)+b'\n'}))
 wrong=copy.deepcopy(performance);wrong['Files'].append({'Path':pass_path})
@@ -823,3 +928,5 @@ print(f'PASS full UI refinement: {len(refined)} exact checkpoint source/test del
 print(f'PASS exact audit successor: {len(audit_changes)} reviewed changes; all 442 assets and 105 exact predecessor source files preserved')
 
 print(f'PASS exact performance successor: {len(perf_changes)} reviewed changes; all 442 assets and 106 exact predecessor source files preserved')
+
+print(f'PASS exact HUD wave 1 successor: {len(hud1_changes)} reviewed changes; all 442 assets and 107 exact predecessor source files preserved')

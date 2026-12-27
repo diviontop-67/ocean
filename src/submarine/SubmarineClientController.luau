@@ -8,11 +8,13 @@ local Config=sibling("SubmarineConfig")
 local Camera=sibling("SubmarineCameraController")
 local Client={};Client.__index=Client
 local ACTIVE={Flight=true,Capture=true}
+local OCCUPIED={Flight=true,Capture=true,Docking=true,Crash=true,Recall=true}
 local AXES={"Surge","Strafe","Heave","Yaw","Pitch","Roll","Brake"}
 local AXIS={};for _,a in ipairs(AXES)do AXIS[a]=true end
 local BindingCatalog=if script and script.Parent then require(game:GetService("ReplicatedStorage"):WaitForChild("AquariumShared"):WaitForChild("AquariumCatalog"))else require("../aquarium/AquariumCatalog")
 local DEFAULT_KEYS=BindingCatalog.BindingDefaults
 local VALID_KEY=BindingCatalog.AllowedBindingKeys
+local KEY_COMMAND={CaptureToggle="CaptureKey",CaptureCancel="CaptureCancel",GadgetLeft="GadgetBegin",GadgetRight="GadgetBegin",Sonar="SonarKey"}
 local MOTION_ACTION={Forward={"Surge",1},Reverse={"Surge",-1},StrafeLeft={"Strafe",-1},StrafeRight={"Strafe",1},Rise={"Heave",1},Dive={"Heave",-1},RollLeft={"Roll",-1},RollRight={"Roll",1}}
 -- Real physical edge identity, deliberately independent of capture phase.
 -- A grab button held across the authoritative skill transition is not a
@@ -38,10 +40,11 @@ function Client.new(opts)
 	self.Player=assert(opts.Player);self.World=assert(opts.World);self.Remotes=assert(opts.Remotes)
 	self.Input=opts.UserInputService or game:GetService("UserInputService")
 	self.Run=opts.RunService or game:GetService("RunService")
+	self.Gui=opts.GuiService;self.TouchControlsOwned=false;self.PreviousTouchControls=nil
 	self.StateChanged=opts.StateChanged;self.ResultChanged=opts.ResultChanged
 	self.PrimaryAction=opts.PrimaryAction;self.CaptureAction=opts.CaptureAction;self.ReleaseAction=opts.ReleaseAction;self.AimDelta=opts.AimDelta;self.Settings=opts.Settings or {}
 	self.MapAction=opts.MapAction;self.MapModalOpen=opts.MapModalOpen;self.MapHeld={};self.RuntimeCurrent=opts.RuntimeCurrent
-	self.PrimaryHeld={};self.StreamedKeys={};self.StreamBlocked=false;self.ActiveRoot=nil;self.PadNeedsNeutral=false
+	self.PrimaryHeld={};self.CommandHeld={};self.StreamedKeys={};self.StreamBlocked=false;self.ActiveRoot=nil;self.PadNeedsNeutral=false
 	self.Camera=Camera.new({World=self.World,Player=self.Player,Settings=self.Settings,
 		SoftFocusProvider=opts.SoftFocusProvider,SoftFocusEnabledProvider=function()return self:_active()==true end})
 	self.Connection={};self.Sources={};self.State=nil;self.Sequence=0;self.RequestId=0
@@ -94,7 +97,7 @@ function Client:_latchStreamKeys()
 		local ok,down=pcall(function()return self.Input:IsKeyDown(Enum.KeyCode[name])end)
 		if ok then self.StreamedKeys[name]=if down then true else nil end
 	end
-	self:_latchPrimaryKeys()
+	self:_latchPrimaryKeys();self:_latchCommandKeys()
 end
 function Client:_refreshCarrier()
 	local s=self.State
@@ -122,6 +125,28 @@ function Client:_active()
 	return self:hasActiveCarrier() and self.Enabled and self.Focused
 		and self.Context~="InteractionModal"and self.World:GetAttribute("StormMenuActive")~=true
 		and self.Input:GetFocusedTextBox()==nil
+end
+-- Roblox's default thumbstick/jump are for the standing avatar, never
+-- the occupied carrier. Acquire only the local custom-controls interval;
+-- a title, docked avatar, or unrelated later owner retains its preference.
+function Client:_restoreTouchControls()
+	if not self.TouchControlsOwned then return end
+	self.TouchControlsOwned=false
+	local previous=self.PreviousTouchControls;self.PreviousTouchControls=nil
+	pcall(function()
+		if self.Gui.TouchControlsEnabled==false and type(previous)=="boolean"then self.Gui.TouchControlsEnabled=previous end
+	end)
+end
+function Client:_syncTouchControls()
+	local state=self.State
+	local occupied=self.Started and self.Input.TouchEnabled==true and state and OCCUPIED[state.Phase]==true
+		and self.World:GetAttribute("StormMenuActive")~=true and (not self.RuntimeCurrent or self.RuntimeCurrent())
+	if not occupied then self:_restoreTouchControls();return end
+	if self.TouchControlsOwned or not self.Gui then return end
+	local ok,previous=pcall(function()return self.Gui.TouchControlsEnabled end)
+	if not ok or type(previous)~="boolean"then return end
+	local acquired=pcall(function()self.Gui.TouchControlsEnabled=false end)
+	if acquired then self.TouchControlsOwned=true;self.PreviousTouchControls=previous end
 end
 function Client:_suppressSoftFocus()
 	if type(self.Camera.SuppressSoftFocus)=="function"then self.Camera:SuppressSoftFocus()end
@@ -218,7 +243,7 @@ function Client:_acceptState(state)
 		if old==nil or state.Generation~=old.Generation then self.RequestId=0;self.Model=nil;self.Root=nil;self.ActiveRoot=nil end
 		if self.Context~="InteractionModal"then self.Context=if state.Phase=="Capture"then "Capture"else "Flight"end
 	end
-	self:_refreshCarrier()
+	self:_refreshCarrier();self:_syncTouchControls()
 	if not ACTIVE[state.Phase]and state.Phase~="Docking"and state.Phase~="Crash"then self.Camera:release()end
 	if self.StateChanged then pcall(self.StateChanged,state)end
 end
@@ -239,12 +264,27 @@ function Client:setControlBindings(map,preset)
 	self.Bindings=clean;self.KeyActions=keys;self.GamepadPreset=preset
 	-- A saved remap may arrive while its new key is physically held for
 	-- the binding dialog. Wait for release before the first map toggle.
-	self:_latchMappedKey()
+	self:_latchMappedKey();self:_latchCommandKeys()
 	self:_clear(true);return true
 end
 function Client:_latchMappedKey()
 	local name=self.Bindings.Map
 	if name then local ok,down=pcall(function()return self.Input:IsKeyDown(Enum.KeyCode[name])end);if ok and down then self.MapHeld[name]=true end end
+end
+function Client:_latchCommandKeys()
+	-- A physically held key across focus loss, remap or streaming recovery
+	-- cannot become a fresh discrete action under a new semantic binding.
+	for name in pairs(self.CommandHeld)do
+		local ok,down=pcall(function()return self.Input:IsKeyDown(Enum.KeyCode[name])end)
+		if ok and not down then self.CommandHeld[name]=nil end
+	end
+	for action in pairs(KEY_COMMAND)do
+		local name=self.Bindings[action]
+		if name and not self.CommandHeld[name]then
+			local ok,down=pcall(function()return self.Input:IsKeyDown(Enum.KeyCode[name])end)
+			if ok and down then self.CommandHeld[name]={}end
+		end
+	end
 end
 function Client:isBindingAction(action)return DEFAULT_KEYS[action]~=nil end
 function Client:isBindingKey(key)return VALID_KEY[key]==true end
@@ -270,6 +310,18 @@ function Client:_began(input,processed)
 	end
 	local axis,value,logical=self:_motionKey(k)
 	if kind==Enum.UserInputType.Keyboard and (self.StreamedKeys[k.Name]or self.StreamBlocked)then self.StreamedKeys[k.Name]=true;return end
+	if kind==Enum.UserInputType.Keyboard and (self.CommandHeld[k.Name]or KEY_COMMAND[logical])then
+		if self.CommandHeld[k.Name]then return end
+		local edge={};self.CommandHeld[k.Name]=edge
+		if processed or not self:_active()or not self.CaptureAction then return end
+		local command=KEY_COMMAND[logical]
+		if command=="GadgetBegin"then
+			edge.Slot=if logical=="GadgetLeft"then 1 else 2
+			edge.Source="Key:Gadget:"..k.Name
+			self.CaptureAction(command,{Slot=edge.Slot,Source=edge.Source})
+		else self.CaptureAction(command)end
+		return
+	end
 	-- The sole keyboard map route uses the confirmed symbolic binding.
 	-- Latch across UI open/close callbacks: _clear() neutralizes flight, but
 	-- must not turn a held key into a second open/close until InputEnded.
@@ -304,8 +356,8 @@ function Client:_began(input,processed)
 	if axis then self:setHeldAxis(axis,value,"Key_"..k.Name);return end
 	if logical=="ReLevel"then self:invoke("ReLevel");return end
 	if logical=="SearchLight"then self:invoke("SearchLight",self.State.SearchLightBright~=true);return end
-	if logical=="CaptureToggle"or k==Enum.KeyCode.ButtonY then if self.CaptureAction then self.CaptureAction("Toggle")end;return end
-	if logical=="Sonar"or k==Enum.KeyCode.DPadUp then if self.CaptureAction then self.CaptureAction("Sonar")end;return end
+	if k==Enum.KeyCode.ButtonY then if self.CaptureAction then self.CaptureAction("Toggle")end;return end
+	if k==Enum.KeyCode.DPadUp then if self.CaptureAction then self.CaptureAction("Sonar")end;return end
 	if logical=="Ability"or k==Enum.KeyCode.DPadDown then
 		if self.State.CanDock and self.Context~="Capture"and self.PrimaryAction and self.PrimaryAction()then return end
 		if self.CaptureAction then self.CaptureAction("Ability")end;return
@@ -332,7 +384,14 @@ end
 function Client:_ended(input)
 	local primary=primarySource(input)
 	if primary then self.PrimaryHeld[primary]=nil end
-	if input.UserInputType==Enum.UserInputType.Keyboard then self.StreamedKeys[input.KeyCode.Name]=nil end
+	if input.UserInputType==Enum.UserInputType.Keyboard then
+		local name=input.KeyCode.Name;self.StreamedKeys[name]=nil
+		local edge=self.CommandHeld[name];self.CommandHeld[name]=nil
+		if edge then
+			if edge.Slot and self.CaptureAction then self.CaptureAction("GadgetEnd",{Slot=edge.Slot,Source=edge.Source})end
+			return
+		end
+	end
 	if input.UserInputType==Enum.UserInputType.Keyboard and self.MapHeld[input.KeyCode.Name]then self.MapHeld[input.KeyCode.Name]=nil;return end
 	local touch=self.Touches[input]
 	if touch then
@@ -419,6 +478,7 @@ function Client:_gamepad(dt)
 	end
 end
 function Client:_send(dt)
+	self:_syncTouchControls()
 	-- The missing-root transition already neutralized exactly once.
 	-- Do not reallocate empty touch/axis tables on every paused frame.
 	if not self:_refreshCarrier()then return end
@@ -447,7 +507,7 @@ function Client:_send(dt)
 	self.Remotes.SubInput:FireServer(q)
 end
 function Client:start()
-	if self.Started then return end;self.Started=true;self:_latchPrimaryKeys()
+	if self.Started then return end;self.Started=true;self:_latchPrimaryKeys();self:_latchCommandKeys()
 	local function add(signal,fn)self.Connection[#self.Connection+1]=signal:Connect(fn)end
 	add(self.Remotes.SubState.OnClientEvent,function(state)self:_acceptState(state)end)
 	add(self.Remotes.SubResult.OnClientEvent,function(r)
@@ -462,7 +522,7 @@ function Client:start()
 		self.Focused=true;self.MapHeld={};self:_clear(false)
 		-- Focus loss can swallow InputEnded. Suppress an already-held map
 		-- key on re-entry, without blocking the next deliberate press.
-		self:_latchMappedKey();self:_latchPrimaryKeys()
+		self:_latchMappedKey();self:_latchPrimaryKeys();self:_latchCommandKeys()
 	end)
 	add(self.Input.TextBoxFocused,function()self:_suppressSoftFocus();self:_clear(true)end)
 	add(self.Player.CharacterRemoving,function()self:_clear(true);self.Camera:release()end)
@@ -476,7 +536,7 @@ function Client:start()
 end
 function Client:destroy()
 	if not self.Started then return end
-	self:_clear(true);self.MapHeld={};self.Started=false
+	self:_clear(true);self.MapHeld={};self.CommandHeld={};self.Started=false;self:_restoreTouchControls()
 	for _,c in ipairs(self.Connection)do c:Disconnect()end;self.Connection={}
 	if self.RenderName then self.Run:UnbindFromRenderStep(self.RenderName)end
 	self.Camera:destroy()

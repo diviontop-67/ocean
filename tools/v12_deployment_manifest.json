@@ -473,6 +473,36 @@
       "class": "ModuleScript"
     },
     {
+      "source": "src/overhaul_ui/OverhaulUIHudComponents.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIHudComponents",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUIHudIconArt.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIHudIconArt",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulDockReceiptRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulDockReceiptRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUIMiniMapRules.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIMiniMapRules",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulDockReceiptView.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulDockReceiptView",
+      "class": "ModuleScript"
+    },
+    {
+      "source": "src/overhaul_ui/OverhaulUIMiniMapView.luau",
+      "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIMiniMapView",
+      "class": "ModuleScript"
+    },
+    {
       "source": "src/overhaul_ui/OverhaulUIController.luau",
       "destination": "game.ReplicatedStorage.OverhaulUI.OverhaulUIController",
       "class": "ModuleScript"

@@ -1,5 +1,5 @@
 --!nonstrict
--- Exact prior 14-action profile inputs, additive 15-action migration and
+-- Exact historical 14/15-action profile inputs, current 18-action migration and
 -- actual owner transaction/save/rejoin. Offline memory backend only.
 local C=require('../src/aquarium/AquariumCatalog')
 local P=require('../src/aquarium/AquariumProfile')
@@ -19,32 +19,52 @@ local function count(x)local k=0;for _ in pairs(x)do k+=1 end;return k end
 -- Frozen literal of the existing pre-map defaults, not guessed from the new
 -- table. This tests old custom maps and missing old profile data separately.
 local oldDefault={Forward='W',Reverse='S',StrafeLeft='A',StrafeRight='D',Rise='Space',Dive='LeftControl',RollLeft='Q',RollRight='E',ReLevel='X',SearchLight='L',CaptureToggle='LeftShift',Sonar='R',Ability='F',Menu='M'}
-local actions={};for a in pairs(oldDefault)do table.insert(actions,a)end;table.sort(actions)
-local function migrated(old)
- local original=P.Copy(old);local out,why=C.ReconcileBindings(old);chk(out,tostring(why));eq(count(out),15);chk(C.ValidBindings(out));chk(same(old,original),'migration preserves input table')
+local previousDefault=P.Copy(oldDefault);previousDefault.Menu='T';previousDefault.Map='M'
+local function actionNames(keys)local actions={};for a in pairs(keys)do table.insert(actions,a)end;table.sort(actions);return actions end
+local actions=actionNames(oldDefault)
+local function migrated(old,expected)
+ local original=P.Copy(old);local out,why=C.ReconcileBindings(old);chk(out,tostring(why));eq(count(out),18);chk(C.ValidBindings(out));chk(same(old,original),'migration preserves input table')
  local repeated=C.ReconcileBindings(out);chk(same(out,repeated)and out~=repeated,'already-migrated table is copied identically')
- if old then for a,k in pairs(old)do if a~='Menu'or k~='M'then eq(out[a],k,'exact custom '..a)end end end
+ if old then
+  expected=expected or oldDefault
+  for a,k in pairs(old)do if k~=expected[a] or k==C.BindingDefaults[a]then eq(out[a],k,'exact unchanged/custom '..a)end end
+ end
  return out
 end
-local fresh=migrated(nil);eq(fresh.Map,'M');eq(fresh.Menu,'T');chk(same(fresh,C.NewBindings()));eq(count(oldDefault),14);chk(not C.ValidBindings(oldDefault),'old table requires reconciliation')
+local fresh=migrated(nil);eq(fresh.Map,'M');eq(fresh.Menu,'T');eq(fresh.CaptureToggle,'Q');eq(fresh.CaptureCancel,'LeftShift');eq(fresh.GadgetLeft,'J');eq(fresh.GadgetRight,'K');eq(fresh.RollLeft,'Z');eq(fresh.RollRight,'C');eq(fresh.Sonar,'R');chk(same(fresh,C.NewBindings()));eq(count(oldDefault),14);eq(count(previousDefault),15);chk(not C.ValidBindings(oldDefault)and not C.ValidBindings(previousDefault),'both exact historical maps require reconciliation')
 local default=migrated(oldDefault);eq(default.Map,'M');eq(default.Menu,'T');chk(same(default,fresh))
-local custom=P.Copy(oldDefault);custom.Menu='K';custom.Sonar='I';local m=migrated(custom);eq(m.Map,'M');eq(m.Menu,'K');eq(m.Sonar,'I')
-custom=P.Copy(oldDefault);custom.Forward='T';m=migrated(custom);eq(m.Forward,'T');eq(m.Menu,'B','first free alphabetical fallback');eq(m.Map,'M')
--- Every non-Menu semantic action can legally own M due to a historical
--- atomic swap. Never steal it for Map, even when the user chose a movement key.
+chk(same(migrated(previousDefault,previousDefault),fresh),'prior published 15-key defaults migrate exactly')
+local custom=P.Copy(oldDefault);custom.Menu='K';custom.Sonar='I';local m=migrated(custom);eq(m.Map,'M');eq(m.Menu,'K');eq(m.Sonar,'I');chk(m.GadgetRight~='K');eq(m.GadgetLeft,'J')
+custom=P.Copy(oldDefault);custom.Forward='T';m=migrated(custom);eq(m.Forward,'T');eq(m.Menu,'B','first free alphabetical fallback after all available defaults reserved');eq(m.Map,'M')
+-- Every old non-Menu action can own M due to an historical atomic swap.
 for _,a in ipairs(actions)do if a~='Menu'then
- custom=P.Copy(oldDefault);custom.Menu=custom[a];custom[a]='M';m=migrated(custom);eq(m[a],'M');eq(m.Menu,custom.Menu);eq(m.Map,'B')
+ custom=P.Copy(oldDefault);custom.Menu=custom[a];custom[a]='M';m=migrated(custom);eq(m[a],'M');eq(m.Menu,custom.Menu);chk(m.Map~='M')
 end end
--- Deterministic broad sampled collision coverage with valid arbitrary old
--- letter/control assignments, including maps in which T or M are occupied.
+-- All newly requested key collisions preserve the genuine custom action,
+-- while another available new desired default never gets stolen by fallback.
+for _,key in ipairs({'Q','J','K','Z','C','LeftShift','M','T'})do
+ custom=P.Copy(previousDefault)
+ local original=custom.Forward;local occupied=nil
+ for action,k in pairs(custom)do if k==key then occupied=action;break end end
+ custom.Forward=key;if occupied and occupied~='Forward'then custom[occupied]=original end
+ m=migrated(custom,previousDefault);eq(m.Forward,key)
+ for action,preferred in pairs(C.BindingDefaults)do
+  if action~='Forward'and preferred~=key and (not custom[action]or custom[action]==previousDefault[action])then
+   local customOwner=false;for oldAction,k in pairs(custom)do if oldAction~=action and k==preferred and k~=previousDefault[oldAction]then customOwner=true end end
+   if not customOwner then eq(m[action],preferred,'available default not consumed by collision fallback')end
+  end
+ end
+end
+-- Broad exact old14 and old15 collision coverage, deterministic including
+-- arbitrary allowed control/letter remaps. New full maps are immutable-on-read.
 local available={};for k in pairs(C.AllowedBindingKeys)do table.insert(available,k)end;table.sort(available)
 local x=1234567;local function pick(max)x=(x*48271)%2147483647;return x%max+1 end
-for i=1,300 do
- local keys=table.clone(available);custom={};for _,a in ipairs(actions)do custom[a]=table.remove(keys,pick(#keys))end
- m=migrated(custom);local occupied={};for a,key in pairs(m)do chk(not occupied[key],'no duplicate '..a);occupied[key]=true end
- if custom.Menu=='M'then eq(m.Map,'M');chk(m.Menu~='M') else
-  local ownsM=false;for _,key in pairs(custom)do if key=='M'then ownsM=true end end
-  if not ownsM then eq(m.Map,'M')else chk(m.Map~='M')end
+for _,expected in ipairs({oldDefault,previousDefault})do
+ local names=actionNames(expected)
+ for _=1,300 do
+  local keys=table.clone(available);custom={};for _,a in ipairs(names)do custom[a]=table.remove(keys,pick(#keys))end
+  m=migrated(custom,expected);local occupied={};for a,key in pairs(m)do chk(not occupied[key],'no duplicate '..a);occupied[key]=true end
+  local again=C.ReconcileBindings(custom);chk(same(m,again),'deterministic historical reconciliation')
  end
 end
 -- Malformed shapes, duplicates, future/unknown actions and unallowed key
@@ -54,7 +74,8 @@ local function badMap(base,action,key)local z=P.Copy(base);z[action]=key;table.i
 badMap(oldDefault,'Forward',nil);badMap(oldDefault,'Forward','S');badMap(oldDefault,'Forward','Escape');badMap(oldDefault,'Forward',22);badMap(oldDefault,'Unknown','P');badMap(oldDefault,'Map','W');badMap(fresh,'Map','T');badMap(fresh,'Menu','Escape');badMap(fresh,'Sonar',nil);badMap(fresh,'Extra','Z');badMap(fresh,83,'Y')
 -- Explicit Map removal from the fresh mapping forms a valid old custom Menu
 -- binding, so it is handled additively rather than replacing the custom T.
-local oldCustomT=P.Copy(fresh);oldCustomT.Map=nil;m=migrated(oldCustomT);eq(m.Menu,'T');eq(m.Map,'M')
+local oldCustomT=P.Copy(previousDefault);oldCustomT.Map=nil;m=migrated(oldCustomT);eq(m.Menu,'T');eq(m.Map,'M')
+local partialNew=P.Copy(fresh);partialNew.GadgetRight=nil;table.insert(invalid,partialNew)
 for _,v in ipairs(invalid)do local out,reason=C.ReconcileBindings(v);eq(out,nil);eq(reason,'InvalidControlBindings')end
 -- Profile reconcile itself must not mutate economy, fish, trophies, gear,
 -- receipts, migration archives, or any comfort settings. Actual V1 migration
@@ -113,9 +134,14 @@ local after=store:Get(uid);local writes=db.Writes;local replay=service:ApplyOwne
 local reverse=commit('map-swap-back','RemapControl',{Action='Forward',Key='M'});eq(reverse.Result.SwappedAction,'Map');eq(reverse.State.ControlBindings.Forward,'M');eq(reverse.State.ControlBindings.Map,before.ControlBindings.Map);eq(reverse.State.ControlBindings.Menu,'K');eq(reverse.State.Preferences.GamepadPreset,'Southpaw');eq(reverse.State.Preferences.MusicVolume,.35)
 for _,bad in ipairs({{Action='Map',Key='Escape'},{Action='Map',Key='RightAlt'},{Action='FakeMap',Key='P'},{Action='Map',Key=3}})do local writesBefore=db.Writes;local r=service:ApplyOwner(uid,op('invalid-map', 'RemapControl',bad));eq(r.Ok,false);eq(r.Reason,'InvalidBinding');eq(db.Writes,writesBefore)end
 local remapped=commit('map-custom','RemapControl',{Action='Map',Key='Z'});eq(remapped.State.ControlBindings.Map,'Z');chk(service:Release(uid,gen));service,store=setup('map-rejoin');admitted,ad=service:Admit(uid);chk(admitted);gen=ad.Generation;eq(legacyReads,readersBefore);eq(state().ControlBindings.Map,'Z');eq(state().ControlBindings.Menu,'K');eq(state().ControlBindings.Forward,'M');eq(state().ControlBindings.Sonar,'I');eq(state().Preferences.GamepadPreset,'Southpaw');eq(state().Specimens[exhibit].Location,'Exhibited');eq(state().Specimens[lost].Location,'Stored');eq(state().Coins,recovered.State.Coins)
-local unchangedEconomy=store:Get(uid);local reset=commit('reset-map','ResetControls',{});eq(reset.State.ControlBindings.Map,'M');eq(reset.State.ControlBindings.Menu,'T');chk(same(reset.State.ControlBindings,C.NewBindings()));for _,field in ipairs({'Coins','Specimens','FishIndex','Aquarium','Gear','OwnedFrames','Preferences','Migration','FinalizedExpeditions','Quests','Milestones'})do chk(same(store:Get(uid)[field],unchangedEconomy[field]),'remap/reset never alters '..field)end
+-- Real atomic direct-gadget and capture binding swaps are durable too.
+local chosen=state().ControlBindings;local leftKey=chosen.GadgetLeft
+local directSwap=commit('swap-gadget-right','RemapControl',{Action='GadgetRight',Key=leftKey});eq(directSwap.Result.SwappedAction,'GadgetLeft');eq(directSwap.State.ControlBindings.GadgetRight,leftKey);chk(C.ValidBindings(directSwap.State.ControlBindings))
+local beforeReset=store:Get(uid);chk(service:Release(uid,gen));service,store=setup('direct-gadget-rejoin');admitted,ad=service:Admit(uid);chk(admitted);gen=ad.Generation
+chk(same(state().ControlBindings,beforeReset.ControlBindings),'custom direct slots durable across real rejoin')
+local unchangedEconomy=store:Get(uid);local reset=commit('reset-map','ResetControls',{});eq(reset.State.ControlBindings.Map,'M');eq(reset.State.ControlBindings.Menu,'T');eq(reset.State.ControlBindings.GadgetLeft,'J');eq(reset.State.ControlBindings.GadgetRight,'K');eq(reset.State.ControlBindings.CaptureToggle,'Q');eq(reset.State.ControlBindings.CaptureCancel,'LeftShift');chk(same(reset.State.ControlBindings,C.NewBindings()));for _,field in ipairs({'Coins','Specimens','FishIndex','Aquarium','Gear','OwnedFrames','Preferences','Migration','FinalizedExpeditions','Quests','Milestones'})do chk(same(store:Get(uid)[field],unchangedEconomy[field]),'remap/reset never alters '..field)end
 chk(service:Release(uid,gen));service,store=setup('map-reset-rejoin');admitted,ad=service:Admit(uid);chk(admitted);gen=ad.Generation;chk(same(state().ControlBindings,C.NewBindings()));eq(state().Coins,unchangedEconomy.Coins)
 -- Existing malformed persisted controls are rejected with no storage write,
 -- starter regrant or speculative replacement; confirmed valid account stays.
 local invalidUID=814;local malformed=P.New(invalidUID,now,{Version=1,Status='Complete'});malformed.Coins=1099;malformed.ControlBindings=P.Copy(oldDefault);malformed.ControlBindings.Forward='S';db.Rows['User_'..invalidUID]={Data=P.Copy(malformed)};writes=db.Writes;local invalidAd,invalidWhy=service:Admit(invalidUID);eq(invalidAd,false);eq(invalidWhy,'InvalidControlBindings');eq(db.Writes,writes);chk(same(db.Rows['User_'..invalidUID].Data,malformed));eq(service:GetOwnerState(invalidUID),nil)
-print('Actual map control/profile migration, atomic durable swaps, crash safety, and rejoin: '..n..' checks passed')
+print('Actual map/direct gadget control migration, atomic durable swaps, crash safety, and rejoin: '..n..' checks passed')

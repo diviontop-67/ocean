@@ -11,6 +11,7 @@ local function ownerKey() local p=Players.LocalPlayer;return p and (p:GetAttribu
 local shared=RS:WaitForChild("SubcaptureShared")
 local Capture=require(shared:WaitForChild("CaptureRules"))
 local Catalog=require(shared:WaitForChild("CreatureCatalog"))
+local AquariumCatalog=require(RS:WaitForChild("AquariumShared"):WaitForChild("AquariumCatalog"))
 local Motion=require(shared:WaitForChild("CreatureMotion"))
 local ControlVfx=require(shared:WaitForChild("CreatureVfxClient"))
 local EncounterVfx=require(shared:WaitForChild("CreatureReactionVfxClient"))
@@ -199,7 +200,7 @@ function Client.new(opts)
 	local self=setmetatable({},Client)
 	self.O=opts;self.Links={};self.Visuals={};self.PodVisuals={};self.RemoteRoots={};self.SonarBlips={};self.Sequence=0;self.Selected=nil;self.State={Phase="IDLE",ServerTime=0}
 	self.LocalAim=nil;self.LastAimSend=0;self.LastAim=nil
-	self.SelectionSerial=0;self.ExplicitSelection=nil
+	self.SelectionSerial=0;self.ExplicitSelection=nil;self.ManualSelection=nil
 	self.LastClaimMarker=nil;self.PendingCaptureCue=nil;self.ReceiptCue=nil;self.SeenCaptureReceipts={}
 	self.Folder=Instance.new("Folder");self.Folder.Name="TT_V12_CreaturePresentation";self.Folder.Parent=opts.Parent or Workspace
 	self.Volume=makePart(self.Folder,"ExactCaptureVolume",Vector3.one,CFrame.new(),Color3.fromRGB(70,218,206),Enum.PartType.Ball)
@@ -239,7 +240,7 @@ function Client:_matches(s,a)
 end
 function Client:_clearSession()
 	self.State={Phase="IDLE",ServerTime=0,CaptureEnabled=false}
-	self.Sequence=0;self.Selected=nil;self.ExplicitSelection=nil;self.LocalAim=nil;self.LastAim=nil;self.LastAimSend=0;self.LastError=nil
+	self.Sequence=0;self.Selected=nil;self.ExplicitSelection=nil;self.ManualSelection=nil;self.LocalAim=nil;self.LastAim=nil;self.LastAimSend=0;self.LastError=nil
 	self.LastBossMode=nil;self.LastAckSequence=0;self.LastSonarAt=nil;self.SonarScan=nil;self.LastSonarRigAt=nil;self.NextSonarRigTry=nil;self.LastRequestErrorSequence=nil
 	self.LastClaimMarker=nil;self.PendingCaptureCue=nil;self.ReceiptCue=nil;self.SeenCaptureReceipts={}
 	if self.EncounterVfx then self.EncounterVfx:Clear() end
@@ -279,6 +280,7 @@ function Client:_accept(s)
 	self.LastBossMode=s.BossMode
 	if s.Target then
 		if self.ExplicitSelection and self.ExplicitSelection.Id~=s.Target.Id then self.ExplicitSelection=nil end
+  if self.ManualSelection and self.ManualSelection.Id~=s.Target.Id then self.ManualSelection=nil end
 		self.Selected=s.Target.Id
 	end
 	local observed={}
@@ -299,6 +301,10 @@ function Client:_accept(s)
 		local selected=self.Visuals[self.ExplicitSelection.Id]
 		if self.Selected~=self.ExplicitSelection.Id or not selected or selected.Snapshot.Claimed==true then self.ExplicitSelection=nil end
 	end
+ if self.ManualSelection then
+  local selected=self.Visuals[self.ManualSelection.Id]
+  if self.Selected~=self.ManualSelection.Id or not selected or selected.Snapshot.Claimed==true then self.ManualSelection=nil end
+ end
 	self.LastError=nil;self.LastRequestErrorSequence=nil;self:_syncPods();self:_syncSonar(s)
 	-- A visible pod celebration is strictly downstream of a confirmed durable
 	-- receipt and the exact chamber used by an actual local retrieval. No
@@ -319,12 +325,12 @@ function Client:_syncSonar(s)
  local now=Workspace:GetServerTimeNow()
  local actor=self:_activeActor();local scan=EncounterVisualRules.SonarWindow(s,now)
  if not self:_matches(s,actor)or now-s.ServerTime<-.20 or now-s.ServerTime>.70 then return end
- if not scan or scan.At>s.ServerTime+.10 then
+ if s.SensorAvailable~=true or not scan or scan.At>s.ServerTime+.10 then
   self.SonarScan=nil;for _,x in ipairs(self.SonarBlips)do x.Part:Destroy()end;table.clear(self.SonarBlips)
   return
  end
  if self.LastSonarAt and scan.At<=self.LastSonarAt then return end
- scan.Trip=actor.ExpeditionId;scan.VehicleId=actor.VehicleId;scan.Generation=actor.Generation;scan.Owner=actor.OwnerUserId
+ scan.Trip=actor.ExpeditionId;scan.VehicleId=actor.VehicleId;scan.Generation=actor.Generation;scan.Owner=actor.OwnerUserId;scan.WorldSessionId=actor.WorldSessionId;scan.FrameId=actor.FrameId;scan.Rows={};scan.AudioHints={}
  self.LastSonarAt=scan.At;self.SonarScan=scan;self.NextSonarRigTry=nil
  for _,x in ipairs(self.SonarBlips) do x.Part:Destroy() end
  table.clear(self.SonarBlips)
@@ -338,8 +344,10 @@ function Client:_syncSonar(s)
   if echo and now<echo.ExpiresAt then
    local special=echo.SignalKind=="Research"or echo.SignalKind=="Event"
    if special then if specials>=2 then continue end;specials+=1 end
+   local threat=if special then (if echo.SignalKind=="Research"then "Research"else "Event")elseif ({Calm=true,Defensive=true,Elusive=true,Giant=true})[echo.Threat]then echo.Threat else "Signal"
+   local size=if special then "Echo"elseif ({["Small signal"]=true,["Medium signal"]=true,["Large signal"]=true,["Giant signal"]=true})[echo.SizeHint]then echo.SizeHint else "Unknown"
    local color=echo.SignalKind=="Research"and Color3.fromRGB(239,219,144)or echo.SignalKind=="Event"and Color3.fromRGB(159,171,244)
-    or echo.Threat=="Giant"and Color3.fromRGB(235,180,244)or echo.Threat=="Defensive"and Color3.fromRGB(255,190,92)or Color3.fromRGB(100,226,218)
+    or threat=="Giant"and Color3.fromRGB(235,180,244)or threat=="Defensive"and Color3.fromRGB(255,190,92)or Color3.fromRGB(100,226,218)
    local pose=CFrame.new(echo.Position)*(special and CFrame.Angles(0,0,math.pi/4)or CFrame.new())
    local part=makePart(self.Folder,"ApproximateSonarSignal",Vector3.one*(special and .48 or .32),pose,color,special and Enum.PartType.Block or Enum.PartType.Ball)
    part.Material=Enum.Material.Neon;part.Transparency=1
@@ -347,12 +355,37 @@ function Client:_syncSonar(s)
    if #self.SonarBlips<(mobile and 2 or 4)then
     gui=Instance.new("BillboardGui");gui.Name="SonarClue";gui.Adornee=part;gui.Size=UDim2.fromOffset(114,37);gui.StudsOffset=Vector3.new(0,.85,0);gui.AlwaysOnTop=false;gui.MaxDistance=135;gui.Enabled=false;gui.Parent=part
     label=Instance.new("TextLabel");label.Size=UDim2.fromScale(1,1);label.BackgroundColor3=Color3.fromRGB(17,43,58);label.BackgroundTransparency=.22;label.TextColor3=Color3.fromRGB(238,251,250);label.Font=Enum.Font.GothamMedium;label.TextSize=11
-    label.Text=tostring(echo.Threat or "Signal").." · ~"..tostring(math.floor(echo.Distance)).."m\n"..tostring(echo.SizeHint or "Unknown")
+    label.Text=threat.." · ~"..tostring(math.floor(echo.Distance)).."m\n"..size
     label.Parent=gui;local round=Instance.new("UICorner");round.CornerRadius=UDim.new(0,7);round.Parent=label
    end
    table.insert(self.SonarBlips,{Part=part,Label=label,Gui=gui,ReturnAt=echo.ReturnAt,ExpiresAt=echo.ExpiresAt})
+   table.insert(scan.Rows,{Position=echo.Position,SignalKind=echo.SignalKind,ReturnAt=echo.ReturnAt,ExpiresAt=echo.ExpiresAt})
+   -- Keep existing generic accepted sonar cue semantics for audio without
+   -- forwarding original Hint/Rarity or any contact coordinate to the HUD.
+   table.insert(scan.AudioHints,{SignalKind=echo.SignalKind,Threat=threat,SizeHint=size})
   end
  end
+end
+-- A detached, owner-only projection of the very same accepted world blips.
+-- Never read the distance-visible creature registry, raw sonar Hint/Rarity,
+-- target identity, or an exact physical contact position. Pending returns
+-- stay absent from map output until their original accepted return time.
+function Client:_currentSonar(a,now)
+ local s=self.State;local scan=self.SonarScan
+ if not a or not self:_matches(s,a)or s.SensorAvailable~=true or type(scan)~="table"or type(now)~="number"or now~=now or math.abs(now)>1e12
+  or scan.Trip~=a.ExpeditionId or scan.VehicleId~=a.VehicleId or scan.Generation~=a.Generation or scan.Owner~=a.OwnerUserId
+  or scan.WorldSessionId~=a.WorldSessionId or scan.FrameId~=a.FrameId or s.SonarAt~=scan.At or now<scan.At-.10 or now>=scan.EndsAt then return nil end
+ return scan
+end
+function Client:GetSonarProjection()
+ local now=Workspace:GetServerTimeNow();local scan=self:_currentSonar(self:_activeActor(),now)
+ if not scan then return nil end
+ local rows={}
+ for _,r in ipairs(scan.Rows or {})do
+  if now>=r.ReturnAt and now<r.ExpiresAt then rows[#rows+1]={Position=r.Position,SignalKind=r.SignalKind,ReturnAt=r.ReturnAt,ExpiresAt=r.ExpiresAt} end
+ end
+ return {At=scan.At,Origin=scan.Origin,Range=scan.Range,EndsAt=scan.EndsAt,Trip=scan.Trip,VehicleId=scan.VehicleId,
+  Generation=scan.Generation,Owner=scan.Owner,WorldSessionId=scan.WorldSessionId,Rows=rows}
 end
 local function appendPodRows(rows,root,uid)
  if not root then return end
@@ -424,26 +457,50 @@ local function canEnterTarget(view,target,actor)
  local limit=d.Reach+d.Radius.Magnitude+4
  return (point-actor.Pose.Position).Magnitude<=limit,limit
 end
+local function massFits(view,target,actor)
+ if not target or not actor or view.CargoOverLimit==true or target.WaterType~=actor.WaterType then return false end
+ local boss=target.SpeciesId=="MIREMAW"
+ if boss and actor.FrameId~="KRAKEN-04"then return false end
+ local mass=AquariumCatalog.SpecimenMassGrams(target.SpeciesId,target.SizeClass,1,nil)
+ local used=if boss then view.LargePodMassKg else view.PodMassKg
+ local cap=if boss then view.LargePodMassCapacityKg else view.PodMassCapacityKg
+ if not mass or type(used)~="number"or used~=used or used<0 or used>1e9 or type(cap)~="number"or cap~=cap or cap<=0 or cap>1e9 then return false end
+ -- The server's canonical mass is integer grams. DTO kg is a display
+ -- representation of the same exact count, never a new client estimate.
+ return math.floor(used*1000+.5)+mass<=math.floor(cap*1000+.5)
+end
 function Client:GetView()
 	local view=table.clone(self.State)
+ local actor=self:_activeActor()
+ -- UI/audio state never receives raw accepted sonar rows carrying Hint.
+ -- The timed chart provider has a separate strictly anonymous coordinate
+ -- projection; audio only needs the already accepted generic cue classes.
+ view.Sonar={}
+ local scan=self:_currentSonar(actor,Workspace:GetServerTimeNow())
+ if scan then for _,hint in ipairs(scan.AudioHints or {})do view.Sonar[#view.Sonar+1]=table.clone(hint)end end
+ if actor and self:_matches(view,actor)then
+  view.ActionScope={OwnerUserId=actor.OwnerUserId,WorldSessionId=actor.WorldSessionId,VehicleId=actor.VehicleId,Generation=actor.Generation,ExpeditionId=actor.ExpeditionId,FrameId=actor.FrameId}
+ end
 	local x=self.Selected and self.Visuals[self.Selected]
 	view.SelectedTarget=x and x.Snapshot or nil
-	view.CanEnter=canEnterTarget(view,view.SelectedTarget,self.O.VehicleState and self.O.VehicleState())
-	if view.Control and view.Control.Slots then
+ local target=view.Target or view.SelectedTarget
+ local visible=target and self:GetGuideVisibleTarget(target.Id)~=nil or false
+ view.ManualTargetVisible=visible
+ view.CanEnter=visible and canEnterTarget(view,view.SelectedTarget,actor)and massFits(view,view.SelectedTarget,actor)or false
+	if type(view.Control)=="table"and type(view.Control.Slots)=="table"then
 		view.Control=table.clone(view.Control);view.Control.Slots={}
-		local target=view.Target or view.SelectedTarget
-		local actor=self.O.VehicleState and self.O.VehicleState()
 		for _,slot in ipairs(self.State.Control.Slots) do
+   if type(slot)~="table"then continue end
 			local copy=table.clone(slot);local definition=ArcadeRules.Get(copy.WeaponId)
 			copy.CanUseSelected=false
-			if definition and target and actor and actor.Pose and not target.Claimed then
+			if definition and target and actor and actor.Pose and visible and not target.Claimed then
 				local offset=actor.Pose:PointToObjectSpace(target.AnchorPoint or target.Position)
 				local dist=offset.Magnitude
 				if dist>definition.Range or dist<.05 then copy.ContextReason="OutOfRange"
 				elseif -offset.Z/dist<definition.Front then copy.ContextReason="FaceTarget"
 				elseif target.State=="STUNNED" or target.State=="RESTRAINED" then copy.ContextReason="AlreadyExposed"
 				else copy.CanUseSelected=true end
-			else copy.ContextReason="SelectTargetFirst" end
+			else copy.ContextReason=if target then "TargetNotVisible" else "SelectTargetFirst" end
 			table.insert(view.Control.Slots,copy)
 		end
 	end
@@ -458,14 +515,15 @@ function Client:SelectTarget(id,explicit)
 	if not self:_matches(self.State,actor) or self.State.Phase~="IDLE" then return false end
 	local x=self.Visuals[id]
 	if not x or x.Snapshot.Claimed then return false end
-	self.Selected=id;self.ExplicitSelection=nil
+	self.Selected=id;self.ExplicitSelection=nil;self.ManualSelection=nil
 	-- Only the explicit successful screen/controller pick can stamp this
 	-- provenance. An automatically replicated Target must never soft-focus.
 	if explicit==true and actor and type(actor.VehicleId)=="string"and #actor.VehicleId>0
 		and type(actor.Generation)=="number"and actor.Generation>=1 and actor.Generation%1==0 then
 		self.SelectionSerial=(self.SelectionSerial or 0)+1
-		self.ExplicitSelection={Id=id,Serial=self.SelectionSerial,VehicleId=actor.VehicleId,Generation=actor.Generation,
+		local token={Id=id,Serial=self.SelectionSerial,VehicleId=actor.VehicleId,Generation=actor.Generation,
 			ExpeditionId=actor.ExpeditionId,WorldSessionId=actor.WorldSessionId,FrameId=actor.FrameId}
+  self.ExplicitSelection=token;self.ManualSelection=token
 	end
 	self:_publish();return true
 end
@@ -611,6 +669,36 @@ function Client:GetVisibleFocus(allowed)
  return {Id=token.Id,SelectionSerial=token.Serial,WorldSessionId=token.WorldSessionId,ExpeditionId=token.ExpeditionId,
   VehicleId=token.VehicleId,Generation=token.Generation,FrameId=token.FrameId,Position=pos,ServerTime=x.LastSeen,
   RangeLimit=limit,Eligible=true,Visible=true}
+end
+-- Exact manually selected *currently displayed* fish only. Read-only;
+-- disabling soft focus never invalidates the separate manual pick. No
+-- automatic target, no offscreen edge/through-rock world guide, and no
+-- raw distance-visible registry location. AIM may use the same manual ID.
+function Client:GetGuideVisibleTarget(id)
+ local token=self.ManualSelection;local a=self:_activeActor();local s=self.State
+ if type(id)~="string"or not token or token.Id~=id or self.Selected~=id or not a or typeof(a.Pose)~="CFrame"or not Capture.FiniteVector(a.Pose.Position)or not self:_matches(s,a)
+  or a.VehicleId~=token.VehicleId or a.Generation~=token.Generation or a.ExpeditionId~=token.ExpeditionId
+  or a.WorldSessionId~=token.WorldSessionId or a.FrameId~=token.FrameId
+  or not(s.Phase=="IDLE"and a.Phase=="Flight"or s.Phase=="AIM"and a.Phase=="Capture"and s.Target and s.Target.Id==id)then return nil end
+ local x=self.Visuals[id];local e=x and x.Snapshot
+ if not x or not e or e.Id~=id or e.Claimed==true or e.State=="CAPTURED"or e.State=="QUARANTINED"
+  or e.WaterType~=a.WaterType or not x.Model or x.Model.Parent~=self.Folder or not(x.Template or self.O.AllowFallback==true)then return nil end
+ local now=Workspace:GetServerTimeNow()
+ if type(now)~="number"or now~=now or math.abs(now)>1e12 or type(x.LastSeen)~="number"or x.LastSeen~=x.LastSeen or type(s.ServerTime)~="number"or s.ServerTime~=s.ServerTime
+  or now-x.LastSeen>.45 or now-x.LastSeen<-.20 or now-s.ServerTime>.45 or now-s.ServerTime<-.20 then return nil end
+ local root=self.O.GetVehicleRoot and self.O.GetVehicleRoot();local cam=Workspace.CurrentCamera
+ if not root or not root.Parent or not root:IsA("BasePart")or root.Name~="SubRoot"or not cam
+  or root.Parent:GetAttribute("TT_V12VehicleId")~=a.VehicleId or root.Parent:GetAttribute("TT_V12OwnerUserId")~=a.OwnerUserId then return nil end
+ local present=false
+ for _,p in ipairs(x.Parts or {})do if p.Parent and p.Transparency<.98 and p.LocalTransparencyModifier<.98 then present=true;break end end
+ if not present then return nil end
+ local ok,pivot=pcall(function()return x.Model:GetPivot()end);local pos=ok and typeof(pivot)=="CFrame"and pivot.Position or nil
+ if not Capture.FiniteVector(pos)or (pos-a.Pose.Position).Magnitude>115 then return nil end
+ local projection,onScreen=cam:WorldToViewportPoint(pos)
+ if not onScreen or not Capture.FiniteVector(projection)or projection.Z<=0 then return nil end
+ local contact=e.AnchorPoint or e.Position
+ if not Capture.FiniteVector(contact)or not clearVisualLine(cam.CFrame.Position,pos)or not clearVisualLine(root.CFrame.Position,contact)then return nil end
+ return pos
 end
 local function claimRootMatches(root,window,actor,localOwnerId)
  if not root or not root.Parent or not root:IsA("BasePart")or root.Name~="SubRoot"then return false end
@@ -766,8 +854,8 @@ function Client:_draw()
 	self.EncounterVfx:Update(reactionRows,now,reduced)
 	clearSegments(self.SonarRing)
 	local scan=self.SonarScan
-	if scan and (not actor or not self:_matches(self.State,actor)or scan.Trip~=actor.ExpeditionId or scan.VehicleId~=actor.VehicleId
-		or scan.Generation~=actor.Generation or scan.Owner~=actor.OwnerUserId)then
+	if scan and (not actor or not self:_matches(self.State,actor)or self.State.SensorAvailable~=true or scan.Trip~=actor.ExpeditionId or scan.VehicleId~=actor.VehicleId
+		or scan.Generation~=actor.Generation or scan.Owner~=actor.OwnerUserId or scan.WorldSessionId~=actor.WorldSessionId or scan.FrameId~=actor.FrameId)then
 		self.SonarScan=nil;scan=nil;for _,x in ipairs(self.SonarBlips)do x.Part:Destroy()end;table.clear(self.SonarBlips)
 	end
 	if scan and now<scan.At+.95 then

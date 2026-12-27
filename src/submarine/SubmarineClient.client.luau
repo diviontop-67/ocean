@@ -6,6 +6,7 @@ local Players=game:GetService("Players")
 local RS=game:GetService("ReplicatedStorage")
 local UIS=game:GetService("UserInputService")
 local Run=game:GetService("RunService")
+local Gui=game:GetService("GuiService")
 local player=Players.LocalPlayer
 -- Runtime readiness is authoritative; replica readiness is a separate
 -- local condition. Wait without acquiring visual/input owners, and cancel
@@ -51,7 +52,10 @@ local remotes=replica(function()
 	local folder=namespace:FindFirstChild("Remotes")
 	if not folder or not folder:IsA("Folder")then return nil end
 	for _,name in ipairs(remoteNames)do
-		local node=folder:FindFirstChild(name);if not node or not node:IsA("RemoteEvent")then return nil end
+		-- Mirror the server's exact channel kinds. RemoteEvent and
+		-- UnreliableRemoteEvent are sibling classes, not interchangeable.
+		local class=if name=="SubInput"then "UnreliableRemoteEvent"else "RemoteEvent"
+		local node=folder:FindFirstChild(name);if not node or not node:IsA(class)then return nil end
 		R[name]=node
 	end
 	return folder
@@ -175,7 +179,21 @@ local function captureAction(action,extra)
 		-- Always clear the original physical input identity, even if an
 		-- accepted phase update, modal or death has already changed lanes.
 		if ui then ui:challengeIntent(false,source);ui:tetherIntent("Pull",false,source);ui:controlIntent(false,source)end;return true
+	elseif action=="GadgetEnd"then
+		-- Release is tied to the original physical source, never the
+		-- currently selected slot or a changed capture phase.
+		return ui and type(extra)=="table"and (extra.Slot==1 or extra.Slot==2)and type(extra.Source)=="string"and ui:gadgetIntent(extra.Slot,false,extra.Source)or false
 	elseif not flight or not flight:hasActiveCarrier()then return false
+	elseif action=="GadgetBegin"then
+		if view.Phase~="IDLE"and view.Phase~="AIM"then return false end
+		return ui and type(extra)=="table"and (extra.Slot==1 or extra.Slot==2)and type(extra.Source)=="string"and ui:gadgetIntent(extra.Slot,true,extra.Source)or false
+	elseif action=="CaptureKey"then
+		return (view.Phase=="IDLE"or view.Phase=="AIM")and ui and ui:captureAction()or false
+	elseif action=="CaptureCancel"then return ui and ui:cancelCapture()or false
+	elseif action=="SonarKey"then
+		local sensor=ui and ui.Model:sonarPresentation(ui:now())
+		return view.Phase=="IDLE"and view.SensorAvailable==true and sensor and sensor.Enabled and capture:Send("Sonar",{})or false
+	elseif action=="Sonar"and view.SensorAvailable~=true then return false
 	elseif view.Phase=="CHALLENGE"then
 		-- No target/aim/gear/tether/sonar action may fall through into this
 		-- accepted phase. A fresh hold uses the current exact challenge ID.
@@ -197,7 +215,7 @@ local function captureAction(action,extra)
 	elseif action=="Toggle"then return ui and ui:captureToggle()or false
 	elseif action=="PrimaryBegin"then
 		if ui and ui:tetherIntent("Pull",true,source)then return true end
-		if ui and ui:controlIntent(true,source)then return true end
+		if ui and ui.Model:primary(ui:now()).Action=="Capture:Control"and ui:controlIntent(true,source)then return true end
 		return ui and ui:primaryAction()or false
 	elseif action=="EaseBegin"or action=="EaseEnd"then
 		return ui and ui:tetherIntent("Ease",action=="EaseBegin",source)or false
@@ -255,6 +273,8 @@ local function getNavigationState()
 	local state=navigationState();local nav=Navigation.NavigationState(state,resolveWaypoint(state))
 	if not nav then return nil end
 	nav.Now=Workspace:GetServerTimeNow()
+	nav.OwnerUserId=state.OwnerUserId
+	if flight and flight:hasActiveCarrier()and capture then nav.Sonar=capture:GetSonarProjection()end
 	local research=ui and ui.Model.Research
 	nav.SurveySites=research and research.Sites or nil
 	nav.WorldEvent=ui and ui.Model.WorldEvent or nil
@@ -349,8 +369,14 @@ local function guideTutorial(kind,id,_position,label)
 		pos=state.Position+state.Pose.LookVector*20
 		if not WorldConfig.CanOccupy(state.FrameId,pos)then local zone=WorldConfig.GetZone("SunlitShelf");pos=zone and zone.Center end
 	elseif kind=="Creature"then
-		local view=capture and capture:GetView()
-		if view then for _,e in ipairs(view.Creatures or {})do if e.Id==id and not e.Claimed then pos=e.Position;break end end end
+		-- A tutorial arrow never leaks an exact unselected/occluded fish.
+		-- Retain only the requested identity so a later deliberate visible
+		-- selection can be guided. Until then, the generic tutorial text
+		-- remains; no guessed bearing or raw registry position.
+		if type(id)~="string"or #id==0 or #id>128 then return false end
+		pos=capture and capture:GetGuideVisibleTarget(id)
+		tutorialRoute={Name=if type(label)=="string"then label:sub(1,32)else "LOOK HERE",Position=pos,Kind=kind,Id=id}
+		return true
 	elseif kind=="Home"then pos=state.DockPosition
 	elseif kind=="Merchant"or kind=="UtilityDealer"or kind=="OwnAquariumContractor"or kind=="BuildTerminal"then
 		local mid=if kind=="Merchant"then id elseif kind=="UtilityDealer"then "UtilityDealer"else "AquariumContractor"
@@ -562,7 +588,7 @@ local actions={
 	setHeldAxis=function(axis,value,source)return flight and flight:setHeldAxis(axis,value,source)end,
 	setInputEnabled=function(enabled)if flight then flight:setInputEnabled(enabled)end end,
 	setContext=function(ctx)if ctx~="InteractionModal"then rebindAction=nil;clearPassPending()end;if flight then flight:setContext(ctx)end end,
-	capture=captureAction,aimDelta=aim,useAbility=function()return flight and flight:invoke("UseAbility")end,owner=function(cmd)R.AquariumAction:FireServer(cmd)end,
+	capture=captureAction,onUnloadReceipt=function(receipt)audio:OnUnloadReceipt(receipt)end,aimDelta=aim,useAbility=function()return flight and flight:invoke("UseAbility")end,owner=function(cmd)R.AquariumAction:FireServer(cmd)end,
 	openMerchant=openMerchant,refreshPassQuote=refreshPassQuote,requestPass=requestPass,requestPlots=function()R.AquariumPlotsRequest:FireServer()end,visit=visit,guideStation=guideStation,guideSite=guideSite,guideTutorial=guideTutorial,clearTutorialGuide=clearTutorialGuide,setPreference=setPreference,
 	setWaypoint=setWaypoint,clearWaypoint=clearWaypoint,getWaypoint=getWaypoint,getNavigationState=getNavigationState,
 	captureBinding=function(action)
@@ -602,7 +628,7 @@ local actions={
 	end,
 }
 flight=Controller.new({Player=player,World=Workspace,Remotes=R,Settings=settings,RuntimeCurrent=live,
-	CaptureAction=captureAction,AimDelta=aim,SoftFocusProvider=function(allowed)return capture and capture:GetVisibleFocus(allowed)end,ReleaseAction=function()if ui then ui:_releaseAll()end end,PrimaryAction=function()if ui then return ui:contextAction()end;return false end,
+	GuiService=Gui,CaptureAction=captureAction,AimDelta=aim,SoftFocusProvider=function(allowed)return capture and capture:GetVisibleFocus(allowed)end,ReleaseAction=function()if ui then ui:_releaseAll()end end,PrimaryAction=function()if ui then return ui:contextAction()end;return false end,
 	MapAction=function()if ui then return ui:toggleMap()end;return false end,
 	MapModalOpen=function()return ui~=nil and ui.Model.Panel=="Map"end,
 	StateChanged=function(state)
@@ -665,7 +691,7 @@ capture=Capture.new({RequestRemote=R.SubCaptureRequest,StateRemote=R.SubCaptureS
 		local scanAt,origin,range=view.SonarAt,view.SonarOrigin,view.SonarRange
 		local scanNow=Workspace:GetServerTimeNow()
 		local function scanFinite(n)return type(n)=="number" and n==n and math.abs(n)<1e12 end
-		if view.ExpeditionId==state.ExpeditionId and scanFinite(scanAt) and scanAt>=0 and scanFinite(view.ServerTime)
+		if view.SensorAvailable==true and view.ExpeditionId==state.ExpeditionId and scanFinite(scanAt) and scanAt>=0 and scanFinite(view.ServerTime)
 			and scanNow-view.ServerTime>=-.2 and scanNow-view.ServerTime<=.70 and scanNow-scanAt>=-.1 and scanNow-scanAt<=.80
 			and (lastSonarAt==nil or scanAt>lastSonarAt) and typeof(origin)=="Vector3" and scanFinite(origin.X) and scanFinite(origin.Y) and scanFinite(origin.Z)
 			and scanFinite(range) and range>=30 and range<=150 then
@@ -705,12 +731,11 @@ connect(UIS.InputBegan,function(input)
 	if ui then ui:owner("RemapControl",{Action=action,Key=name})end
 end)
 connect(R.AquariumOwnerResult.OnClientEvent,function(ack)if ui:applyOwnerReceipt(ack)then syncAcceptedProfile();audio:OnOwnerReceipt(ack)end end)
-local unloadSeen={}
 connect(R.AquariumUnloadResult.OnClientEvent,function(receipt)
-	if type(receipt)=="table"and type(receipt.ReceiptId)=="string"and not unloadSeen[receipt.ReceiptId]then
-		unloadSeen[receipt.ReceiptId]=true;audio:OnUnloadReceipt(receipt)
-		if receipt.BossReward==true then ui:notify("MIREMAW SECURED",tostring(receipt.CoinsAwarded or 0).." Coins • "..tostring(receipt.TrophyTitle or "Apex trophy"),"success",{Icon="Award",Major=true})end
-	end
+	-- Actual dock/profile/receipt events can arrive in either order.
+	-- Controller promotes once from the exact accepted scope; only that
+	-- promotion calls the original audio hook. No receipt-only trust.
+	if ui then ui:applyUnloadReceipt(receipt)end
 end)
 connect(R.PassState.OnClientEvent,applyPassState)
 connect(R.PassPromptResult.OnClientEvent,applyPassPromptResult)
@@ -783,9 +808,9 @@ connect(Run.Heartbeat,function(dt)
 	if not s or (s.Phase~="Flight"and s.Phase~="Capture"and s.Phase~="Docked")or s.CrashRecoveryPending==true or Workspace:GetAttribute("TT_V12WorldSessionId")~=sid or Workspace:GetAttribute("TT_SubmarineRuntimeReady")~=true then route=nil end
 	local camera=Workspace.CurrentCamera
 	if route and route.Kind=="Creature"then
-		local found=false;local view=capture:GetView()
-		for _,e in ipairs(view.Creatures or {})do if e.Id==route.Id and not e.Claimed then route.Position=e.Position;found=true;break end end
-		if not found then route=nil end
+		local position=capture:GetGuideVisibleTarget(route.Id)
+		route.Position=position
+		if typeof(position)~="Vector3"then route=nil end
 	end
 	local target=route and (routeView and routeView.Next or route.Position)
 	local pos=if s and s.Phase~="Docked"then s.Position else root and root.Position

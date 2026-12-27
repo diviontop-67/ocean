@@ -34,7 +34,7 @@ function ws:Raycast(origin,direction,params)
  if block=="Any"or block=="Actor"and (origin-camera.CFrame.Position).Magnitude>.1 then return {Distance=.2,Instance=world}end
  return nil
 end
-local modules={VisualFrustum=require("../src/overhaul_world/VisualFrustum"),CaptureRules=Capture,CreatureCatalog=Catalog,CreatureMotion=motion,CreatureVfxClient={},CreatureReactionVfxClient={},CreatureReactionVfxRules=Reaction,CreatureVfxTiming=Timing,ArcadeControlRules=require("../src/subcapture/ArcadeControlRules"),SubmarinePodPresentation=Pods}
+local modules={AquariumCatalog=require("../src/aquarium/AquariumCatalog"),VisualFrustum=require("../src/overhaul_world/VisualFrustum"),CaptureRules=Capture,CreatureCatalog=Catalog,CreatureMotion=motion,CreatureVfxClient={},CreatureReactionVfxClient={},CreatureReactionVfxRules=Reaction,CreatureVfxTiming=Timing,ArcadeControlRules=require("../src/subcapture/ArcadeControlRules"),SubmarinePodPresentation=Pods}
 local services={ReplicatedStorage={WaitForChild=function()return namespace end},RunService={},Workspace=ws,UserInputService={},GuiService={ReducedMotionEnabled=false},Players={LocalPlayer=player}}
 local Client=luau.load(fs.readFile("src/subcapture/SubCaptureClient.luau"),{environment={
  game={GetService=function(_,name)return services[name]end},require=function(name)return assert(modules[name],name)end,

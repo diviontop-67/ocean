@@ -786,7 +786,9 @@ end
 local function settings(s,body)
  header(body,'Controls & comfort','Free six-axis flight. Capture aim and vehicle motion are separate contexts.')
  local binds=s.Model.Private and s.Model.Private.ControlBindings or s.Catalog.BindingDefaults or {};local function key(action)return binds[action] or '—'end
- note(body,'Keyboard',string.format('%s/%s/%s/%s move · %s/%s depth · %s/%s roll · RMB steer · %s capture · Alt+wheel reach · %s scan · %s interact · %s level · %s map · %s menu',key('Forward'),key('Reverse'),key('StrafeLeft'),key('StrafeRight'),key('Rise'),key('Dive'),key('RollLeft'),key('RollRight'),key('CaptureToggle'),key('Sonar'),key('Ability'),key('ReLevel'),key('Map'),key('Menu')))
+ note(body,'Keyboard · Pilot',string.format('%s/%s/%s/%s move · %s/%s depth · %s/%s roll · RMB steer · %s level',key('Forward'),key('Reverse'),key('StrafeLeft'),key('StrafeRight'),key('Rise'),key('Dive'),key('RollLeft'),key('RollRight'),key('ReLevel')))
+ note(body,'Keyboard · Capture',string.format('%s capture · %s cancel · %s/%s left/right equipped gadget · %s scan · Alt+wheel reach',key('CaptureToggle'),key('CaptureCancel'),key('GadgetLeft'),key('GadgetRight'),key('Sonar')))
+ note(body,'Keyboard · Interaction',string.format('%s interact/ability · %s map · %s menu · %s light',key('Ability'),key('Map'),key('Menu'),key('SearchLight')))
  note(body,'Touch','Left thumb moves the vehicle. Right thumb looks or aims in capture. Hold RISE/DIVE and roll to change attitude. In AIM, FAR/NEAR change capture reach.')
  note(body,'Gamepad','Sticks move/look · triggers depth · shoulders roll · X select · Y capture · A action · D-pad ↑ scan, ↓ ability · shoulders select gear in AIM. Hold L2 + aim stick to change reach. Press steer-stick to steer.')
  if type(s.Settings)=='table' and s.Model.Private and type(s.Model.Private.Preferences)=='table' then
@@ -805,7 +807,7 @@ local function settings(s,body)
   if prefs.GamepadPreset then row(body,'Gamepad sticks','Southpaw swaps movement and steering/aim sticks.',if prefs.GamepadPreset=='Southpaw' then 'SOUTHPAW' else 'STANDARD',can,function()s:changeSetting('GamepadPreset',if prefs.GamepadPreset=='Southpaw' then 'Standard' else 'Southpaw')end,'paper')end
   if type(s.Actions.captureBinding)=='function' and type(s.Model.Private.ControlBindings)=='table' then
    local canKeyboard=game:GetService('UserInputService').KeyboardEnabled==true;header(body,'Advanced keyboard controls',if canKeyboard then 'Select Change, then press a key. An occupied key swaps actions.' else 'Connect a keyboard to change keys. Other controls still work.')
-   for _,action in ipairs({'Forward','Reverse','StrafeLeft','StrafeRight','Rise','Dive','RollLeft','RollRight','ReLevel','SearchLight','CaptureToggle','Sonar','Ability','Map','Menu'})do
+   for _,action in ipairs({'Forward','Reverse','StrafeLeft','StrafeRight','Rise','Dive','RollLeft','RollRight','ReLevel','SearchLight','CaptureToggle','CaptureCancel','GadgetLeft','GadgetRight','Sonar','Ability','Map','Menu'})do
     row(body,pretty(action),key(action),'CHANGE',canKeyboard and realOwner(s,'RemapControl'),function()if s.Actions.captureBinding(action)==true then s:refreshModal()end end,'paper')
    end
    row(body,'Restore original keys','Reverts the saved keyboard map.','RESET KEYS',realOwner(s,'ResetControls'),owner(s,'ResetControls',{}),'paper')

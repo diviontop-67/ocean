@@ -555,24 +555,52 @@ local function onDock(uid,gen,plotGen,receipt,reason,expeditionId,crashSeq)
 		if not record or record.Generation~=gen or record.PlotGeneration~=plotGen or record.ExpeditionId~=expeditionId then return false end
 		record.DockReceipt=receipt;settleCrash(record);return true
 	end
+	local originPlayer=currentPlayer(uid)
+	local originState=vehicle:GetState(uid)
+	local originPlot=aquarium:GetBoardingProof(uid)
+	if not originPlayer or not originState or not originPlot or originState.Generation~=gen or originPlot.Generation~=plotGen
+		or originState.DockId~=originPlot.PlotId or originState.ExpeditionId~=expeditionId then return false end
+	local vehicleId,plotId=originState.VehicleId,originPlot.PlotId
+	local function currentDock()
+		if currentPlayer(uid)~=originPlayer or not store:HasActiveLease(uid)then return nil end
+		local state=vehicle:GetState(uid);local a=aquarium:GetAdmission(uid)
+		if not state or not a or state.OwnerUserId~=uid or state.WorldSessionId~=sid or state.VehicleId~=vehicleId
+			or state.Generation~=gen or state.Phase~="Docked"or state.ExpeditionId~=expeditionId or state.DockId~=plotId
+			or a.PlotId~=plotId or a.Generation~=plotGen or vehicle:GetPlotGeneration(uid,gen)~=plotGen then return nil end
+		return state
+	end
 	task.spawn(function()
 		if capture then capture:FlushGearUse(uid)end
-		while currentPlayer(uid)and isDocked(uid,plotGen)do
-			local state=vehicle:GetState(uid)
-			if not state or state.Generation~=gen then return end
+		while currentDock()do
 			-- Voluntary and nondeath emergency returns unload only actual
 			-- current expedition cargo; nil is initial legacy-pod recovery.
-            -- The retrieved specimen's immutable write may finish after the
-            -- hull docks (including a lost-after-write datastore response).
-            -- Never finalize this expedition or open Board until it settles.
-            if capture and capture:HasPendingCapture(uid,expeditionId) then
-                task.wait(.2);continue
-            end
-            local ok,result=aquarium:Unload(uid,plotGen,receipt,expeditionId)
-			if ok then vehicle:CompleteDockTransaction(uid,gen,receipt,true);local confirmed=aquarium:GetOwnerState(uid);pcall(function()metrics:Unloaded(uid,result,confirmed)end);send(R.AquariumUnloadResult,uid,result);profileChanged(uid,confirmed);return end
-			vehicle:CompleteDockTransaction(uid,gen,receipt,false)
+			-- Retain the immutable retrieved claim until actually settled.
+			if capture and capture:HasPendingCapture(uid,expeditionId) then
+				task.wait(.2);continue
+			end
+			local ok,result=aquarium:Unload(uid,plotGen,receipt,expeditionId)
+			if ok then
+				-- Unload can yield/reconcile a durable commit. The old task
+				-- must never publish that receipt or a new profile to a
+				-- replacement connection/carrier. Economy is already durable.
+				if not currentDock()or not vehicle:CompleteDockTransaction(uid,gen,receipt,true)then return end
+				local confirmed=aquarium:GetOwnerState(uid)
+				if not currentDock()or not confirmed or confirmed.OwnerUserId~=uid or confirmed.PlotId~=plotId or confirmed.Generation~=plotGen then return end
+				pcall(function()metrics:Unloaded(uid,result,confirmed)end)
+				if type(result)=="table"and result.ReceiptId==receipt and result.ExpeditionId==expeditionId
+					and (reason=="Return"or reason=="EmergencyRecall"or reason=="RecoveredPods")
+					and (expeditionId~=nil or reason=="RecoveredPods")then
+					local delivery=table.clone(result)
+					delivery.WorldSessionId=sid;delivery.OwnerUserId=uid;delivery.VehicleId=vehicleId;delivery.VehicleGeneration=gen
+					delivery.PlotId=plotId;delivery.PlotGeneration=plotGen;delivery.ReturnReason=reason
+					if type(result.UnloadedIds)=="table"then delivery.UnloadedIds=table.clone(result.UnloadedIds)end
+					pcall(function()R.AquariumUnloadResult:FireClient(originPlayer,delivery)end)
+				end
+				profileChanged(uid,confirmed);return
+			end
+			if not currentDock()or not vehicle:CompleteDockTransaction(uid,gen,receipt,false)then return end
 			if result~="SavePending"and result~="ProfileBusy"and result~="ProfileUnavailable"then
-				local p=getPlayer(uid);if p then p:SetAttribute("TT_V12AdmissionError",tostring(result))end
+				originPlayer:SetAttribute("TT_V12AdmissionError",tostring(result))
 			end
 			task.wait(2)
 		end

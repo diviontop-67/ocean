@@ -42,18 +42,20 @@ for _,size in ipairs({{844,390},{720,320},{640,360},{932,430}})do
 end
 local portrait=L.modal(390,844,{},'Hangar',{Touch=true});check(not portrait.Wide and not portrait.CompactLandscape,'temporary portrait still safe compact fallback')
 print('layout bounds',n)
+local rb=require('@lune/roblox');local V3,CF=rb.Vector3,rb.CFrame;local Capture=require('../src/subcapture/CaptureRules')
+local function actionScope(v)return {OwnerUserId=v.OwnerUserId,WorldSessionId=v.WorldSessionId,VehicleId=v.VehicleId,Generation=v.Generation,ExpeditionId=v.ExpeditionId,FrameId=v.FrameId}end
 local m=U.new(7);check(m:setSession('session'),'session');local function vehicle(rev,phase,gen)
- return {OwnerUserId=7,WorldSessionId='session',Generation=gen or 2,VehicleId='sub-7',Revision=rev,Phase=phase,FrameId='GUPPY-01',CanBoard=phase=='Docked',CanDock=false,Hull=100,HullMax=100,Shield=50,ShieldMax=50}
+ return {OwnerUserId=7,WorldSessionId='session',Generation=gen or 2,VehicleId='sub-7',Revision=rev,Phase=phase,FrameId='GUPPY-01',CanBoard=phase=='Docked',CanDock=false,Hull=100,HullMax=100,Shield=50,ShieldMax=50,Position=V3.new(0,-10,0),Pose=CF.new(0,-10,0),WaterType='Freshwater',ExpeditionId=if phase=='Docked'then nil else 'session:2:sub-7:trip:1'}
 end
 check(m:vehicle(vehicle(1,'Docked')),'vehicle');check(m:primary(1).Action=='Board','board');check(not m:vehicle(vehicle(0,'Flight')),'stale vehicle')
 check(m:vehicle(vehicle(2,'Flight')),'flight')
-local target={Id='fish1',SpeciesId='PEBBLEFIN',State='CRUISE',Guard=0,GuardMax=0,Stagger=0,StaggerThreshold=1,Name='Pebblefin'}
-local cap={SessionId='session:2:sub-7',ServerTime=4,Phase='IDLE',Creatures={target},PodCount=0,PodCapacity=3,SonarReadyAt=1,SelectedTarget=target,CanEnter=true}
+local target={Id='fish1',SpeciesId='PEBBLEFIN',State='CRUISE',Guard=0,GuardMax=0,Stagger=0,StaggerThreshold=1,Name='Pebblefin',CanCatchNow=true,Position=V3.new(0,-10,-10),WaterType='Freshwater',SizeClass='Standard'}
+local cap={SessionId=m.Vehicle.ExpeditionId,ExpeditionId=m.Vehicle.ExpeditionId,ActionScope=actionScope(m.Vehicle),ServerTime=4,Phase='IDLE',Creatures={target},PodCount=0,PodCapacity=3,SensorAvailable=true,SonarReadyAt=1,SelectedTarget=target,ManualTargetVisible=true,CanEnter=true}
 check(m:capture(cap),'composite actual capture session');check(m:primary(4).Action=='Capture:Enter','explicit selection enter')
 local bad=table.clone(cap);bad.SessionId='session';check(not m:capture(bad),'raw session rejected');bad=table.clone(cap);bad.ServerTime=3;check(not m:capture(bad),'stale capture')
-local aim=table.clone(cap);aim.Phase='AIM';aim.Target=target;aim.CaptureEnabled=true;aim.ServerTime=5;check(m:capture(aim),'aim');check(m:primary(5).Action=='Capture:Grab','grab')
+check(m:vehicle(vehicle(3,'Capture')),'actual vehicle enters capture');local aim=table.clone(cap);aim.Phase='AIM';aim.Target=target;aim.CaptureEnabled=true;aim.ServerTime=5;aim.WindowActive=true;aim.CaptureDeadline=12;aim.WindowDuration=8;aim.Volume=Capture.ToWorld(m.Vehicle.Pose,Capture.DefaultAim('GUPPY-01'),Capture.Device('GUPPY-01'));check(m:capture(aim),'aim');check(m:primary(5).Action=='Capture:Grab'and m:primary(5).Enabled,'grab')
 local pending=table.clone(aim);pending.Saving=true;pending.ServerTime=6;check(m:capture(pending),'saving');check(not m:primary(6).Enabled,'no capture while saving')
-check(m:vehicle(vehicle(3,'Docked')),'dock');check(m.Capture==nil,'dock clears capture');check(not m:capture(aim),'late old capture')
+check(m:vehicle(vehicle(4,'Docked')),'dock');check(m.Capture==nil,'dock clears capture');check(not m:capture(aim),'late old capture')
 local profile=Profile.New(7,100);profile.PlotId='Plot01';profile.Generation=1
 local state=R.View(profile,100);state.PlotId='Plot01';state.Generation=1
 check(m:profile(state),'actual private DTO');check(m:viewPlot({PlotId='Plot02',OwnerUserId=8,Generation=1,Occupied=true,Name='Neighbor',Coins=900,Tanks={Tank={Specimen={SpeciesId='PEBBLEFIN',Count=1,Featured=true,Id='PRIVATE'}}}}),'public');check(m:mode()=='Visit','visit mode');check(not m:canOwnerAction('Sell'),'visitor cannot sell');check(m.ViewedPlot.Coins==nil and m.ViewedPlot.Tanks.Tank.Specimen.Id==nil,'public fields allowlisted')
@@ -63,11 +65,10 @@ check(not U.energy(4,{{EnergyCost=2},{EnergyCost=3}},1).Valid,'over budget');che
 check(m:setSession('next'),'rollover');check(m.Vehicle==nil and m.Private==nil and m.ViewedPlot==nil,'clear stale')
 -- Canonical FTUE progression: same durable rules used by server, no manual
 -- step advancement. Every device receives exactly one real world/UI guide.
-local rb=require('@lune/roblox');local V3=rb.Vector3
 local tutorialProfile=Profile.New(13,500);local guideModel=U.new(13);guideModel.Catalog=C;guideModel:setSession('guideWorld');local revision=0;local now=550
 local function profileView()local view=R.View(tutorialProfile,now);view.Generation=1;view.PlotId='Plot01';check(guideModel:profile(view),'tutorial profile');return view end
 local function vstate(phase,canBoard,canDock)
- revision+=1;local v={OwnerUserId=13,WorldSessionId='guideWorld',VehicleId='guideSub',Generation=1,Revision=revision,FrameId='GUPPY-01',Phase=phase,CanBoard=canBoard==true,CanDock=canDock==true,Position=V3.new(10,-10,10)};check(guideModel:vehicle(v),'tutorial vehicle');return v
+ revision+=1;local v={OwnerUserId=13,WorldSessionId='guideWorld',VehicleId='guideSub',Generation=1,Revision=revision,FrameId='GUPPY-01',Phase=phase,CanBoard=canBoard==true,CanDock=canDock==true,Position=V3.new(10,-10,10),Pose=CF.new(10,-10,10),Hull=100,WaterType='Freshwater',ExpeditionId=if phase=='Docked'then nil else 'guideWorld:1:guideSub:trip:1'};check(guideModel:vehicle(v),'tutorial vehicle');return v
 end
 local function step(id,expectedKind,expectedTarget)
  local t=guideModel:tutorial();check(t and t.Id==id,'Expected tutorial '..id)
@@ -76,13 +77,13 @@ end
 profileView();vstate('Docked',false);step('Board','World','Board');vstate('Docked',true);step('Board','UI','Primary')
 check(R.Milestone(tutorialProfile,'Boarded',true,now),'board proof');profileView();vstate('Flight');step('Move',{Keyboard='World',Gamepad='World',Touch='UI'},{Keyboard='Move',Gamepad='Move',Touch='LeftStick'})
 check(R.Milestone(tutorialProfile,'Moved',true,now),'move proof');profileView();local selected={Id='pebble',SpeciesId='PEBBLEFIN',Claimed=false,CanCatchNow=true,Position=V3.new(20,-10,10),Name='Pebblefin'}
-local function cs(phase,chosen,pods,enabled)
- now+=1;local s={SessionId='guideWorld:1:guideSub',ServerTime=now,Phase=phase,Creatures={selected},SelectedTarget=chosen and selected or nil,CanEnter=chosen,Target=phase=='AIM' and selected or nil,PodCount=pods or 0,PodCapacity=3,SonarReadyAt=500,CaptureEnabled=enabled==true};check(guideModel:capture(s),'tutorial capture snapshot')
+local function cs(phase,chosen,pods,enabled,sonarReady)
+ now+=1;local v=guideModel.Vehicle;local s={SessionId=v.ExpeditionId,ExpeditionId=v.ExpeditionId,ActionScope=actionScope(v),ServerTime=now,Phase=phase,Creatures={selected},SelectedTarget=chosen and selected or nil,ManualTargetVisible=chosen,CanEnter=chosen,Target=phase=='AIM' and selected or nil,PodCount=pods or 0,PodCapacity=3,SensorAvailable=true,SonarReadyAt=sonarReady or 500,CaptureEnabled=enabled==true,WindowActive=phase=='AIM',CaptureDeadline=if phase=='AIM'then now+8 else nil,WindowDuration=if phase=='AIM'then 8 else nil,Volume=if phase=='AIM'then Capture.ToWorld(v.Pose,Capture.DefaultAim('GUPPY-01'),Capture.Device('GUPPY-01'))else nil};check(guideModel:capture(s),'tutorial capture snapshot')
 end
-cs('IDLE',false);step('Sonar','UI','Primary');check(R.Milestone(tutorialProfile,'Sonar','PEBBLEFIN',now),'sonar proof');profileView();step('Capture','World','Creature');cs('IDLE',true);step('Capture','UI','Primary');vstate('Capture');cs('AIM',true,0,false);step('Capture',{Keyboard='World',Gamepad='World',Touch='UI'},{Keyboard='Creature',Gamepad='Creature',Touch='RightStick'})
+cs('IDLE',false);step('Sonar','UI',{Keyboard='Primary',Gamepad='Primary',Touch='Sonar'});check(R.Milestone(tutorialProfile,'Sonar','PEBBLEFIN',now),'sonar proof');profileView();cs('IDLE',false,nil,nil,now+5);step('Capture',{Keyboard='World',Gamepad='World',Touch='UI'},{Keyboard='Move',Gamepad='Move',Touch='RightStick'});check(guideModel:guidance('Keyboard',now,C).TargetId==nil,'no hidden registry fish guidance');cs('IDLE',true);step('Capture','UI',{Keyboard='Primary',Gamepad='Primary',Touch='Capture'});vstate('Capture');cs('AIM',true,0,false);step('Capture',{Keyboard='World',Gamepad='World',Touch='UI'},{Keyboard='Creature',Gamepad='Creature',Touch='RightStick'})
 check(guideModel:guidance('Touch',now,C,true).Widget=='AimToggle','switch steer to aim first');check(guideModel:guidance('Keyboard',now,C).Text=='LINE UP NET','one exact concise aim instruction')
 local invalidDeadline=table.clone(guideModel.Capture);invalidDeadline.ServerTime=now+.1;invalidDeadline.CaptureDeadline=now-.1;check(guideModel:capture(invalidDeadline),'expired aim snapshot');check(guideModel:guidance('Keyboard',now,C)==nil and guideModel:guidance('Touch',now,C)==nil,'expired aim instructions suppressed')
-cs('AIM',true,0,true);step('Capture','UI','Primary')
+cs('AIM',true,0,true);step('Capture','UI',{Keyboard='Primary',Gamepad='Primary',Touch='Capture'})
 local okCatch,receipt=R.SecureSpecimen(tutorialProfile,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',now);check(okCatch,'capture proof');profileView();vstate('Flight');cs('IDLE',false,1);step('Return','World','Home');check(guideModel:primary(now).Action=='PlotHome','first single specimen return primary');vstate('Flight',false,true);step('Return','UI','Primary')
 check(R.Unload(tutorialProfile,now),'unloaded proof');profileView();vstate('Docked');step('Choose','World','OwnAquarium');guideModel:viewPlot({PlotId='Plot01',Generation=1,OwnerUserId=13,Occupied=true});guideModel:setContext({OwnPlot=true});step('Choose','World','Tank');guideModel:setContext({OwnPlot=true,NearTankId='TankStarterA',NearRegister=true,NearBuild=true});step('Choose','UI','Primary');check(guideModel:primary(now).Action=='Panel:Animals','near tank wins tutorial over overlapping register/build')
 check(R.ApplyOwner(tutorialProfile,'Exhibit',{SpecimenId=receipt.SpecimenId,TankId='TankStarterA'},now),'exhibit proof');now+=300;profileView();step('Income','UI','Primary');check(guideModel:primary(now).Action=='Owner:CollectIncome','register action exact')
@@ -114,7 +115,7 @@ garage:setContext({OwnPlot=true,NearExpansionRoomId='ReefWing',NearExpansionTank
 local wrong=merchantDto(99,'AquariumContractor');wrong.WorldSessionId='wrong';check(not garage:merchantState(wrong,100),'wrong world fails');wrong=merchantDto(99,'AquariumContractor');wrong.Generation=2;check(not garage:merchantState(wrong,100),'wrong generation fails');wrong=merchantDto(99,'AquariumContractor');wrong.PlotId='Plot02';check(not garage:merchantState(wrong,100),'same generation wrong physical plot fails');check(not garage:merchantState(merchantDto(1,'FrameDealer'),100),'stale prior dealer fails')
 garage:setContext({OwnPlot=true,NearMerchantId='AquariumContractor'});garage:setMerchantClock(201);check(not garage:canOwnerAction('BuyRoom',{}),'expired lease fails closed');revMerchant+=1;garage:merchantState(merchantDto(revMerchant,'AquariumContractor',250),202);check(garage:canOwnerAction('BuyRoom',{}),'actual refreshed lease');garage:vehicle(vehicle(2,'Flight'));check(not garage:canOwnerAction('BuyRoom',{}) and not garage:open('Build'),'undocked invalidates route');garage:vehicle(vehicle(3,'Docked'));check(not garage:canOwnerAction('BuyRoom',{}),'old lease cannot revive on return')
 for _,size in ipairs({{390,844},{844,390},{1366,768}})do local l=L.layout(size[1],size[2],{},'Touch','Crash');check(L.inside(l.Crash,l.Safe) and l.Primary==nil,'crash caption safe alone')end
-local trip=U.new(7);trip:setSession('session');local actualTrip=vehicle(21,'Flight');actualTrip.ExpeditionId='actual-trip-A';trip:vehicle(actualTrip);local present=table.clone(cap);present.SessionId='actual-trip-A';present.ExpeditionId='actual-trip-A';check(trip:capture(present),'canonical accepted expedition ID');local nextTrip=vehicle(22,'Flight');nextTrip.ExpeditionId='actual-trip-B';check(trip:vehicle(nextTrip) and not trip:capture(present) and trip.Capture==nil,'new trip clears old capture even on same vehicle generation')
+local trip=U.new(7);trip:setSession('session');local actualTrip=vehicle(21,'Flight');actualTrip.ExpeditionId='actual-trip-A';trip:vehicle(actualTrip);local present=table.clone(cap);present.SessionId='actual-trip-A';present.ExpeditionId='actual-trip-A';present.ActionScope=actionScope(actualTrip);check(trip:capture(present),'canonical accepted expedition ID');local nextTrip=vehicle(22,'Flight');nextTrip.ExpeditionId='actual-trip-B';check(trip:vehicle(nextTrip) and not trip:capture(present) and trip.Capture==nil,'new trip clears old capture even on same vehicle generation')
 check(U.exactCoins(1234567890)=='1,234,567,890' and U.coins(1234567890)=='1.2B','exact confirmation vs compact wallet');-- Real durable crash escrow, exact quoted 10% and no optimistic mutation.
 local cp=Profile.New(7,100);cp.Coins=153;local exp='session:7:2:trip:1'
 check(R.SecureSpecimen(cp,'PEBBLEFIN','Standard','GUPPY-01',1,'Perfect',101,nil,exp),'actual sealed expedition fish')
@@ -178,4 +179,29 @@ nav:vehicle(vehicle(100,'Docked'));check(nav:mapAvailable() and nav:open('Map'),
 nav:vehicle(vehicle(101,'Flight'));check(nav:mapAvailable(),'flight map available')
 local captureMap=table.clone(aim);captureMap.ServerTime=108;captureMap.WindowActive=true;captureMap.CaptureDeadline=116;check(nav:capture(captureMap) and not nav:mapAvailable() and not nav:open('Map'),'timed capture cannot accidentally open map')
 local terminalMap=vehicle(102,'Crash');terminalMap.Hull=0;check(nav:vehicle(terminalMap) and not nav:mapAvailable(),'crash map blocked')
+-- Actual supported landscape core HUD geometry incl largest text/cargo,
+-- notch and ordinary/skill visibility sets. Check true action lanes, not
+-- hidden alternate controls such as Sonar vs AimToggle.
+do
+ local cases={{844,390,{Left=4,Right=4,Top=36,Bottom=12}},{720,320,{Left=4,Right=4,Top=36,Bottom=12}},{640,360,{Left=4,Right=4,Top=36,Bottom=12}},{640,360,{Left=40,Right=44,Top=36,Bottom=20}},{932,430,{Left=4,Right=4,Top=36,Bottom=12}},{1024,600,{Left=4,Right=4,Top=36,Bottom=12}}}
+ local function noOverlap(m,keys,label)
+  for i,k in ipairs(keys)do local a=m[k];if a then check(L.inside(a,m.Safe),label..' '..k..' inside');for j=i+1,#keys do local b=m[keys[j]];if b then check(not L.overlap(a,b),label..' '..k..' overlaps '..keys[j])end end end end
+ end
+ for _,case in ipairs(cases)do for _,giant in ipairs({false,true})do
+  local m=L.layout(case[1],case[2],case[3],'Touch','Flight',{GiantCargo=giant});local label=case[1]..'x'..case[2]..' giant='..tostring(giant)
+  check(m.VoyageHud and m.MapMini and m.MapMini.W>=72 and m.Map==nil,label..' visible single mini');check(m.Objective==nil and m.Region==nil,label..' no voyage banner')
+  check(m.DirectAttacks and not m.Attack and m.Weapon1.W>=72 and m.Weapon1.H>=72 and m.Weapon2.W>=72 and m.Weapon2.H>=72 and m.Primary.W>=56 and m.Primary.H>=56,label..' two large direct slot controls');check(m.Weapon2.X+m.Weapon2.W<=m.RightStick.X and m.Weapon1.X+m.Weapon1.W<=m.Weapon2.X and m.Primary.X+m.Primary.W<=m.Weapon1.X and m.Secondary.X>=m.LeftStick.X+m.LeftStick.W,label..' adjacent right-thumb action lane')
+  check(m.Status.W>=132 and m.Pods.H>=(if giant then 48 else 32),label..' transparent readable instrument geometry')
+  for _,key in ipairs({'Map','Journal','Index','Cargo','Wallet','More'})do check(m[key]==nil,label..' mobile rail and voyage clutter removed '..key)end;check(m.Status.X==m.LeftStick.X and m.Status.Y==m.Safe.Y+(if m.Safe.H<330 then 8 else 12) and m.Pods.Y+m.Pods.H<=m.LeftStick.Y,label..' upper-left safe survival group clear of left thumb');for _,key in ipairs({'FlightMenu','Secondary','Sonar','Weapon1','Weapon2','Ability','Rise','Dive','RollLeft','RollRight'})do check(m[key].W>=44 and m[key].H>=44,label..' '..key..' hit')end
+  noOverlap(m,{'Journal','Index','Cargo','More','Wallet','MapMini','Target','Status','Pods','Primary','Attack','Secondary','Sonar','Weapon1','Weapon2','Ability','LeftStick','RightStick','Rise','Dive','RollLeft','RollRight'},label)
+  local skill=L.layout(case[1],case[2],case[3],'Touch','Capture',{Challenge=true,GiantCargo=giant});check(skill.Challenge and skill.Challenge.H>=52 and skill.Challenge.H<=62 and skill.MapMini==nil and skill.Attack==nil and not skill.FlightMenu,label..' actual skill lane');check(skill.Secondary.W>=56 and skill.Primary.W>=44 and skill.Primary.H>=44 and skill.Primary.H==skill.Secondary.H and skill.Primary.Y==skill.Secondary.Y,label..' aligned full cancel and hold')
+  noOverlap(skill,{'Journal','Index','Cargo','More','Wallet','Status','Pods','LeftStick','RightStick','Rise','Dive','RollLeft','RollRight','Primary','Secondary','Challenge'},label..' skill')
+ end end
+ for _,input in ipairs({'Keyboard','Gamepad'})do for _,size in ipairs({{640,360},{720,320},{1366,768},{1920,1080}})do
+  local m=L.layout(size[1],size[2],{Left=4,Right=4,Top=36,Bottom=12},input,'Flight');check(m.VoyageHud and m.UniformActions and m.DirectAttacks and m.Weapon1.W>=44 and m.MapMini and m.Region==nil and m.Objective==nil and m.Attack==nil and m.More==nil and m.Wallet==nil and m.Map==nil,'desktop uniform contextual actions and automatic mini lane')
+  for _,id in ipairs({'Primary','Secondary','Sonar','Weapon1','Weapon2','Ability'})do check(m[id].W==m.Weapon1.W and m[id].H==m.Weapon1.H and m[id].W==m[id].H,input..' uniform square '..id)end
+  noOverlap(m,{'Map','Journal','Index','Cargo','More','Wallet','MapMini','Target','Status','Pods','Primary','Attack','Secondary','Sonar','Weapon1','Weapon2','Ability'},input..' modern')
+  local packed=L.packDesktopGear(m,{Sonar=true,Ability=true});check(packed.Sonar.X+packed.Sonar.W+m.DesktopGearRow.Gap==packed.Ability.X and packed.Ability.X+packed.Ability.W==m.DesktopGearRow.Right and packed.Weapon1==nil,'only actual secondary tools packed adjacent');check(L.inside(packed.Sonar,m.Safe) and L.inside(packed.Ability,m.Safe),'packed desktop safe');local chart=L.modal(size[1],size[2],{},'Map',{ChartMenu=true});check(chart.ChartMenu.W>=44 and not L.overlap(chart.Title,chart.ChartMenu)and not L.overlap(chart.Close,chart.ChartMenu),'actual chart header Menu no overlap')
+ end end
+end
 print('overhaul UI checks',n)
