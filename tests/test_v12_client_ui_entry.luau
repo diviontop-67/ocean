@@ -107,7 +107,7 @@ local function fixture(mode,allowed,place,universe,dimensions,passFixture,startu
    return o
   end;return V
  end
- local overrides={};for _,n in ipairs({'VisitorPresentation','WorldVisualLOD','AquariumExhibitPresentation','WorldEventPresentation','AmbientSchoolPresentation','WorldAudio','WorldMusic','WorldAmbience','WorldSurfacePresentation'})do overrides[n]=visual(n)end
+ local overrides={};for _,n in ipairs({'VisitorPresentation','WorldVisualLOD','AquariumExhibitPresentation','WorldEventPresentation','AmbientSchoolPresentation','OceanDecorativePresentation','WorldAudio','WorldMusic','WorldAmbience','WorldSurfacePresentation'})do overrides[n]=visual(n)end
  overrides.SubmarineCameraController={new=function(opts)local c={Options=opts,Suppressions=0,release=function()end,destroy=function()end,update=function()end,orbitBy=function()end,zoomBy=function()end};function c:SuppressSoftFocus()self.Suppressions+=1 end;handles.Camera=c;return c end}
  overrides.SubmarineRigClient={new=function()local o={};handles.Rig=o;function o:GetCaptureMarkers(root,id,uid)self.MarkerRequest={Root=root,VehicleId=id,OwnerUserId=uid};return nil end;function o:AcceptSonar(root,actor,at)self.SonarRequest={Root=root,Actor=actor,At=at};return true end;function o:Destroy()o.Dead=true end;return o end}
  overrides.SubmarineHangarPreview={Attach=function()return false end};overrides.SubmarinePodPresentation={MarkerPose=function()return nil end};overrides.SubmarineModuleRig={FindOrigin=function()return nil end}
@@ -318,7 +318,7 @@ for _,mode in ipairs({'Keyboard','Touch','Gamepad'})do
  check(f.Gui:GetAttribute('TT_SubmarineClientReady')==false and #R.AquariumPlotsRequest.Messages==1,'startup requests actual owner state, no premature Ready')
  check(f.Gui.ScreenOrientation==(if mode=='Touch'then Enum.ScreenOrientation.LandscapeSensor else Enum.ScreenOrientation.Sensor),'actual accepted gameplay requests landscape only on touch-capable devices')
  if mode=='Touch'then check(f.Gui.CurrentScreenOrientation==Enum.ScreenOrientation.Portrait,'orientation preference does not pretend actual device rotation or overwrite readonly reported state')end
- for _,k in ipairs({'WorldAudio','WorldMusic','WorldAmbience','WorldSurfacePresentation','VisitorPresentation','WorldVisualLOD','AquariumExhibitPresentation','AmbientSchoolPresentation','WorldEventPresentation'})do check(f.Started[k]==1,'one presentation start '..k)end
+ for _,k in ipairs({'WorldAudio','WorldMusic','WorldAmbience','WorldSurfacePresentation','VisitorPresentation','WorldVisualLOD','AquariumExhibitPresentation','AmbientSchoolPresentation','OceanDecorativePresentation','WorldEventPresentation'})do check(f.Started[k]==1,'one presentation start '..k)end
  local raw=NativeRequire('../src/aquarium/AquariumProfile').New(7,500);raw.Generation=1;raw.PlotId='Plot01';raw.Preferences.ReducedMotion=true
  local p=NativeRequire('../src/aquarium/AquariumRules').View(raw,1000);p.Generation=1;p.PlotId='Plot01';p.Revision=10
  R.SubState.OnClientEvent:Fire(state(1,'Docked'))

@@ -76,6 +76,7 @@ local WorldVisualLOD=mod("OverhaulWorldShared","WorldVisualLOD")
 local ExhibitPresentation=mod("OverhaulWorldShared","AquariumExhibitPresentation")
 local EventPresentation=mod("OverhaulWorldShared","WorldEventPresentation")
 local AmbientSchool=mod("OverhaulWorldShared","AmbientSchoolPresentation")
+local OceanDecorative=mod("OverhaulWorldShared","OceanDecorativePresentation")
 local WorldAudio=mod("OverhaulWorldShared","WorldAudio")
 local WorldMusic=mod("OverhaulWorldShared","WorldMusic")
 local WorldAmbience=mod("OverhaulWorldShared","WorldAmbience")
@@ -164,11 +165,15 @@ ambience=ownVisual(WorldAmbience.new({mobile=mobile,reducedMotion=function()retu
 
 ownVisual(VisitorPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
 		onReaction=function(position)audio:PlayCue("Aquarium.VisitorReact",position,nil,.5)end}))
-	ownVisual(WorldVisualLOD.new({mobile=mobile}))
+	local worldLOD=ownVisual(WorldVisualLOD.new({mobile=mobile}))
 	ownVisual(ExhibitPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
 		onUpgrade=function(position,rid)ambience:Burst("RoomUnlock",position)end,
 		onTreat=function(position)ambience:Burst("Treat",position);audio:PlayCue("Aquarium.Treat",position,nil,.6)end}))
-	ownVisual(AmbientSchool.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,actorPositionProvider=function()local state=flight and flight:getState();return state and state.Position end}))
+	local function actorPosition()local state=flight and flight:getState();return state and state.Position end
+ local ambientSchools=ownVisual(AmbientSchool.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,actorPositionProvider=actorPosition}))
+ ownVisual(OceanDecorative.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,actorPositionProvider=actorPosition,
+  schoolCount=function()return ambientSchools.visibleCount end,
+  visibleArtProvider=function(source)return worldLOD:GetVisibleArt(source)end}))
 visuals[4],visuals[5]=visuals[5],visuals[4]
 for _,visual in ipairs(visuals)do if not live()then cleanup();return end;visual:Start()end
 local function captureAction(action,extra)

@@ -65,6 +65,7 @@ lod.partSignals=true
 for _=1,18 do lod:Update(.2)end
 eq(lod.entries[far].State,"Hidden");eq(old.LocalTransparencyModifier,1)
 eq(lod.entries[building].State,"LOD1");eq(lod.entries[near].State,"Detailed")
+eq(lod:GetVisibleArt(far),nil);eq(lod:GetVisibleArt(building),lod.entries[building].Clone);eq(lod:GetVisibleArt(near),near)
 local stable=lod:Measure();local stableClone=lod.entries[building].Clone;local calls=cloneCount
 decisions=0
 for i=1,50 do cam.CFrame=r.CFrame.Angles(0,i*.4,0)+v(0,4,0);lod:Update(.2)end
@@ -86,7 +87,7 @@ eq(missed.LocalTransparencyModifier,1,"bounded staggered reconciliation")
 -- Replaced optional source under a stationary camera invalidates cached policy.
 variant:Destroy();local replacement=r.Instance.new("MeshPart");replacement.Name="AquariumRoom_ApexHall_LOD1";replacement.Size=v(1,1,1);replacement.Parent=empty
 for _=1,18 do lod:Update(.2)end
-chk(lod.entries[building].Clone~=stableClone);eq(lod.entries[building].CloneSource,replacement)
+chk(lod.entries[building].Clone~=stableClone);eq(lod.entries[building].CloneSource,replacement);eq(lod:GetVisibleArt(building),lod.entries[building].Clone)
 lod.entries[building].Clone:Destroy()
 for _=1,24 do lod:Update(.2)end
 chk(lod.entries[building].Clone~=nil and lod.entries[building].Clone.Parent~=nil,"lost clone recovered at bounded retry without camera motion")
@@ -94,7 +95,7 @@ cam.CFrame=r.CFrame.new(300,3,0)
 for _=1,10 do lod:Update(.2)end
 chk(math.abs(old.LocalTransparencyModifier-.2)<1e-5 and math.abs(missed.LocalTransparencyModifier-.45)<1e-5,"near source visible, original modifier exact")
 chk(lod.entries[building].State~="Hidden","no structural silhouette removal")
-lod:Stop();eq(next(lod.entries),nil);eq(next(lod.partOwners),nil);chk(math.abs(npart.LocalTransparencyModifier-.2)<1e-5)
+lod:Stop();eq(lod:GetVisibleArt(building),nil);eq(next(lod.entries),nil);eq(next(lod.partOwners),nil);chk(math.abs(npart.LocalTransparencyModifier-.2)<1e-5)
 
 -- Genuine-shaped native R15 fixture, identical route and clocks for two
 -- presentations: real conservative frustum vs unsupported-projection fail-open.

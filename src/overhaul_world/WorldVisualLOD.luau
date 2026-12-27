@@ -241,6 +241,15 @@ function LOD:Start()
 	local run=game:GetService("RunService")
 	self.connections[#self.connections+1]=run.Heartbeat:Connect(function(dt) self:Update(dt) end)
 end
+-- Read-only display evidence for optional local glow. Never change LOD
+-- policy or register a hidden/rejected visual as a valid light anchor.
+function LOD:GetVisibleArt(source)
+ local e=self.entries[source]
+ if not e or not source.Parent then return nil end
+ if e.State=="Detailed"then return source end
+ if e.State=="LOD1"and e.Clone and e.Clone.Parent then return e.Clone end
+ return nil
+end
 function LOD:Measure() return table.clone(self.measure) end
 function LOD:Stop()
 	self.running=false

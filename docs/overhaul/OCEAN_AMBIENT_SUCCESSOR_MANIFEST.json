@@ -1,0 +1,108 @@
+{
+  "BaseCommit": "ac078a11b2d0d491677f84aab02426d2b9e0571c",
+  "HistoricalStyleBManifestSHA256": "c59aa60a1ca5b55d62afc4cc362a0a6d46cec3716120b20b9b1dd213b023496f",
+  "Scope": "Optional genuine imported client-only decorative ocean life and lights, absent/unverified art fails closed, no server/reward/entitlement changes; preserve source and 483 assets and immutable staged GLBs.",
+  "BaseSourceTree": {
+    "Files": 128,
+    "Bytes": 3510537,
+    "SHA256": "0f0d5dc65e96cf857ad9f270afb1d726bce060b2985d5be39414ca216b797d55"
+  },
+  "Files": [
+    {
+      "Path": "docs/V12_OCEAN_DECORATIVE_IMPORT.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 8600,
+      "SHA256": "889472eb0f48428c0d844b5b60d5bb73a3c79460c9dc873520b8f5671aa20c91",
+      "Reason": "Local-only cosmetic authored jellyfish/verified crystal glow; exact isolated source and regressions"
+    },
+    {
+      "Path": "src/overhaul_world/OceanDecorativePresentation.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 20074,
+      "SHA256": "7478ce8c8499339f7d1ad599b9126cdfb3cf4d2e2fc88d8a50491bb09cd3159d",
+      "Reason": "Local-only cosmetic authored jellyfish/verified crystal glow; exact isolated source and regressions"
+    },
+    {
+      "Path": "src/overhaul_world/WorldVisualLOD.luau",
+      "BaseBytes": 12517,
+      "BaseSHA256": "30ebf0e463ebc22891101e09c25be59bc7c6ee4532d7d791084da7a80f0bbc59",
+      "Bytes": 12913,
+      "SHA256": "82ad553ad452dbabbe07b2cadbb93913b74c3ffe940e458c32b8f1831003d626",
+      "Reason": "Local-only cosmetic authored jellyfish/verified crystal glow; exact isolated source and regressions"
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 60424,
+      "BaseSHA256": "6169a78325f50aa988c8ce35b7f93ab814a45abb89e2e7574aa903bf6a9852a2",
+      "Bytes": 60866,
+      "SHA256": "1312ff470684ca56ecb0bf03b5bc6d44daad0210e6f66b50c0ff0ae31b9fa01f",
+      "Reason": "Local-only cosmetic authored jellyfish/verified crystal glow; exact isolated source and regressions"
+    },
+    {
+      "Path": "tests/fixtures/v12_jellyfish_authored_rig.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 13924,
+      "SHA256": "53a6ee69cc69b12d27f406759ec8d57f56f418149575dfd3b175959a2af60381",
+      "Reason": "Local-only cosmetic authored jellyfish/verified crystal glow; exact isolated source and regressions"
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseBytes": 23753,
+      "BaseSHA256": "a3578ce824b65b17360653694d78b19822aa8f40e714fea6104c145e47fae8e2",
+      "Bytes": 25039,
+      "SHA256": "ccfd5d71a7c6ad8b72cebb52f110d8a00303a855b7026a6d449f8e5ec785e189",
+      "Reason": "Exact predecessor provenance and staged ocean art checkpoint verification"
+    },
+    {
+      "Path": "tests/test_v12_client_ui_entry.luau",
+      "BaseBytes": 142551,
+      "BaseSHA256": "290a45e2b7783ec93405753052088c65a2681582160ba12f25a0b7e58453c681",
+      "Bytes": 142611,
+      "SHA256": "64f8c0c8daf1b2be4ab7dc33a139f1a1c2157fa6b37625ca7be89b7b325eae85",
+      "Reason": "Local-only cosmetic authored jellyfish/verified crystal glow; exact isolated source and regressions"
+    },
+    {
+      "Path": "tests/test_v12_ocean_checkpoint_integrity.py",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 1647,
+      "SHA256": "1f3a86bf6ab3250dae56a52dd9f73dc6b78d8a9e1e8dc96724ed6bb2afd92367",
+      "Reason": "Exact predecessor provenance and staged ocean art checkpoint verification"
+    },
+    {
+      "Path": "tests/test_v12_ocean_decorative_presentation.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12740,
+      "SHA256": "b0be0d17544d9421594ae51b29bdf98923d40b5797b70b63a9b2ecc7ee327b8d",
+      "Reason": "Local-only cosmetic authored jellyfish/verified crystal glow; exact isolated source and regressions"
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseBytes": 72083,
+      "BaseSHA256": "c31c691313f38526ee45b226a46a5d839a0421f3f5e4be5617cddd0bf7bcbb05",
+      "Bytes": 76141,
+      "SHA256": "7b41733c01352c5b743aa389190bb929f744ee57d3518663eb4ad289d1195f79",
+      "Reason": "Exact predecessor provenance and staged ocean art checkpoint verification"
+    },
+    {
+      "Path": "tests/test_v12_world_performance.luau",
+      "BaseBytes": 11598,
+      "BaseSHA256": "3df7066b58e8278e71e8f2705c44681345be85d41f8db4acacd0a92bd9dca255",
+      "Bytes": 11818,
+      "SHA256": "80a9c1a698422aae624ac5f24bb31d0c7955b05d6b45efae33a8d143a3ad791b",
+      "Reason": "Local-only cosmetic authored jellyfish/verified crystal glow; exact isolated source and regressions"
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 23321,
+      "BaseSHA256": "421d9f560fb7ac100215daad7111543f064805441376624e83a34ddd8707068d",
+      "Bytes": 23530,
+      "SHA256": "b214e25023012c17704561af46cfb070647547d77d485cef101d2fc8016f7221",
+      "Reason": "Local-only cosmetic authored jellyfish/verified crystal glow; exact isolated source and regressions"
+    }
+  ]
+}

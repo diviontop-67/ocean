@@ -298,6 +298,11 @@
       "class": "ModuleScript"
     },
     {
+      "source": "src/overhaul_world/OceanDecorativePresentation.luau",
+      "destination": "game.ReplicatedStorage.OverhaulWorldShared.OceanDecorativePresentation",
+      "class": "ModuleScript"
+    },
+    {
       "source": "src/overhaul_world/WorldAmbience.luau",
       "destination": "game.ReplicatedStorage.OverhaulWorldShared.WorldAmbience",
       "class": "ModuleScript"
