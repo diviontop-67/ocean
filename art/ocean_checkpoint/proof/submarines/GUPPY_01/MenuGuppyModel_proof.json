@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "sameActualNodes": 250,
+  "meshLeaves": 208,
+  "staticAnimations": 0,
+  "sourceNearSha256": "931b0824402c5c183c267dcfeaca4552300b2c2e0a020285a35d39f85f13d199",
+  "sha256": "464410a0a7f192bc470a3d904d448344c7814f1f10a3b11213291ad191f0b150",
+  "embeddedImages": 33,
+  "assetId": null,
+  "nativePublished": false
+}

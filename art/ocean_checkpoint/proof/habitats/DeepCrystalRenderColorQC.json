@@ -1,0 +1,16 @@
+[
+  {
+    "Key": "Habitat_GrottoGlow_A",
+    "BrightPixels": 126341,
+    "SaturatedBrightPixels": 126341,
+    "WhiteClippedPixels": 0,
+    "Note": "actual Blender PNG sample, only descriptive; native display/Studio still separate"
+  },
+  {
+    "Key": "Habitat_GrottoGarden_A",
+    "BrightPixels": 12661,
+    "SaturatedBrightPixels": 12661,
+    "WhiteClippedPixels": 0,
+    "Note": "actual Blender PNG sample, only descriptive; native display/Studio still separate"
+  }
+]

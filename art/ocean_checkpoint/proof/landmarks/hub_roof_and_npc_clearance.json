@@ -1,0 +1,51 @@
+{
+  "Checks": 1911,
+  "Assets": {
+    "AquaForgeHangar": {
+      "ClearRays": 893,
+      "CompleteRoofRays": 285,
+      "ExactMarkers": {
+        "HangarInteract": [
+          -9.6,
+          4.5,
+          0
+        ],
+        "RepairInteract": [
+          9.6,
+          4.5,
+          0
+        ],
+        "LaunchApproach": [
+          0,
+          -11.2,
+          0
+        ]
+      },
+      "SHA256": "cfdde6eb8423a2203d445f4f17127d09857ec0a2efa0673a0edb57fe24e30e86"
+    },
+    "IslandResearchKiosk": {
+      "ClearRays": 364,
+      "CompleteRoofRays": 0,
+      "ExactMarkers": {
+        "KioskInteract": [
+          0,
+          5.8,
+          0
+        ]
+      },
+      "SHA256": "054f88453d91217d3c978c6e8f6c768dad46a1854c18d369aaf2eaad6f11a6ad"
+    },
+    "IslandServiceKiosk": {
+      "ClearRays": 364,
+      "CompleteRoofRays": 0,
+      "ExactMarkers": {
+        "KioskInteract": [
+          0,
+          5.8,
+          0
+        ]
+      },
+      "SHA256": "6690e7e83cd9a4923a8d0be79ae79cad51f8e82dd161b9b9755a01a29bfc5589"
+    }
+  }
+}

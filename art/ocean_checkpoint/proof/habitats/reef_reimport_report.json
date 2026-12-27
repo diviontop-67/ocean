@@ -1,0 +1,142 @@
+[
+  {
+    "Key": "Habitat_ReefGarden_A",
+    "Triangles": 20922,
+    "Meshes": 3,
+    "BoundsDelta": 3.8764953611547526e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_ReefGarden_A_LOD1",
+    "Triangles": 6846,
+    "Meshes": 2,
+    "BoundsDelta": 4.337387085051603e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_ReefGarden_B",
+    "Triangles": 25160,
+    "Meshes": 3,
+    "BoundsDelta": 3.753967285469173e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_ReefGarden_B_LOD1",
+    "Triangles": 7316,
+    "Meshes": 2,
+    "BoundsDelta": 2.9324340822256545e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_ReefHead_A",
+    "Triangles": 19400,
+    "Meshes": 3,
+    "BoundsDelta": 4.96688842765991e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_ReefHead_A_LOD1",
+    "Triangles": 5750,
+    "Meshes": 2,
+    "BoundsDelta": 4.071655273385488e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_SeaKelp_A",
+    "Triangles": 4846,
+    "Meshes": 1,
+    "BoundsDelta": 1.715469360341615e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_SeaKelp_A_LOD1",
+    "Triangles": 2116,
+    "Meshes": 1,
+    "BoundsDelta": 4.006805419898285e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_FreshReeds_A",
+    "Triangles": 5032,
+    "Meshes": 1,
+    "BoundsDelta": 4.5605468750320455e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_FreshReeds_A_LOD1",
+    "Triangles": 2254,
+    "Meshes": 1,
+    "BoundsDelta": 4.5605468750320455e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_ShelfGarden_A",
+    "Triangles": 6736,
+    "Meshes": 1,
+    "BoundsDelta": 4.719085693327685e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_ShelfGarden_A_LOD1",
+    "Triangles": 2528,
+    "Meshes": 1,
+    "BoundsDelta": 3.945083618006606e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_ShelfGarden_B",
+    "Triangles": 7656,
+    "Meshes": 1,
+    "BoundsDelta": 4.481353759633322e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_ShelfGarden_B_LOD1",
+    "Triangles": 3432,
+    "Meshes": 1,
+    "BoundsDelta": 4.322814941337683e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_RootBed_A",
+    "Triangles": 8712,
+    "Meshes": 1,
+    "BoundsDelta": 4.909362793181771e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_RootBed_A_LOD1",
+    "Triangles": 2880,
+    "Meshes": 1,
+    "BoundsDelta": 2.955474853294504e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_GrottoGarden_A",
+    "Triangles": 15020,
+    "Meshes": 3,
+    "BoundsDelta": 4.928359985445496e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_GrottoGarden_A_LOD1",
+    "Triangles": 5342,
+    "Meshes": 3,
+    "BoundsDelta": 4.684505462648758e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_GrottoGlow_A",
+    "Triangles": 1492,
+    "Meshes": 3,
+    "BoundsDelta": 4.219093322710421e-06,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_GrottoGlow_A_LOD1",
+    "Triangles": 794,
+    "Meshes": 3,
+    "BoundsDelta": 3.7841796873827604e-06,
+    "Pass": true
+  }
+]

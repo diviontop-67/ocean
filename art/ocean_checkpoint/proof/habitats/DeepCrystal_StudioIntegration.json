@@ -1,0 +1,20 @@
+{
+  "Scope": "Art-only material revision on existing GrottoGarden_A/GrottoGlow_A near and LOD, no new asset IDs or server changes",
+  "Textures": {
+    "ColorMapContent": "textures/DeepAtlas_BaseColor.png",
+    "EmissiveMaskContent": "textures/DeepAtlas_RobloxEmissiveMask.png",
+    "NormalMapContent": "textures/ReefAtlas_Normal.png",
+    "RoughnessMapContent": "textures/ReefAtlas_RobloxRoughness.png",
+    "MetalnessMapContent": "textures/ReefAtlas_RobloxMetalness.png"
+  },
+  "ActualGLBEmission": {"DeepAtlas_CrystalBlue": 1.65, "DeepAtlas_Luminous": 1.4},
+  "NativeImportCheck": "EmissiveMaskContent and PBR map assignment are Plugin Security according to Creator Hub: assign during authorized Studio import/setup, not ordinary LocalScripts. Verify true imported texture content and EmissiveStrength/EmissiveTint readback; do not invent IDs or claim GLB RGB emission automatically matches Roblox.",
+  "NativeTuningRecommendationOnly": {
+    "InitialEmissiveStrength": [1.1, 1.8],
+    "Tint": "neutral on exact saturated base map; calibrate off-white clipping in actual underwater camera",
+    "OptionalLocalPointLights": {"MobileCap":2,"DesktopCap":4,"MaxRangeStuds":12,"BrightnessStartRange":[0.4,0.9],"CreatePolicy":"reuse bounded owned pool at genuine current visible near crystal mesh anchors; disable far or unsupported; no global lighting or physics change"},
+    "Bloom": "Use existing accepted optics/bloom settings only, moderate threshold and cyan/blue localized accents. No screenwide glow. Native Studio render and frame cost verification pending."
+  },
+  "OfficialSources":["https://create.roblox.com/docs/reference/engine/classes/SurfaceAppearance","https://create.roblox.com/docs/art/modeling/surface-appearance","https://create.roblox.com/docs/art/modeling/texture-specifications","https://create.roblox.com/docs/studio/importer"],
+  "PublishedIds": null
+}

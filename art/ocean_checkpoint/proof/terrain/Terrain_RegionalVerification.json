@@ -1,0 +1,94 @@
+{
+  "Assets": [
+    {
+      "File": "Sunlit_and_Apron.glb",
+      "SHA256": "6ff91e81313f987f74e9f94d957cf313c3614fabfd2de57a11551cdcf7f8d691",
+      "Bytes": 24390632,
+      "Meshes": 166,
+      "Triangles": 254102,
+      "MaxIndividualMesh": 3028,
+      "MaxPrimitive": 2366,
+      "VertexChecks": 499429,
+      "CanonicalBedSurfaceChecks": 58058
+    },
+    {
+      "File": "Rootmaze.glb",
+      "SHA256": "ef0605be6cb8aa19412dc91b7612a6614400b52b87f401debb55b2c580f9d821",
+      "Bytes": 21146100,
+      "Meshes": 143,
+      "Triangles": 198120,
+      "MaxIndividualMesh": 2960,
+      "MaxPrimitive": 1826,
+      "VertexChecks": 410933,
+      "CanonicalBedSurfaceChecks": 44806
+    },
+    {
+      "File": "DeepGrotto.glb",
+      "SHA256": "7c79b53deb8fa36247b4b67a3a095df83ae9fa119e293636cd70338b78300e5f",
+      "Bytes": 34533548,
+      "Meshes": 227,
+      "Triangles": 377508,
+      "MaxIndividualMesh": 3028,
+      "MaxPrimitive": 2090,
+      "VertexChecks": 790194,
+      "CanonicalBedSurfaceChecks": 56698
+    },
+    {
+      "File": "SaltglassReach.glb",
+      "SHA256": "e19ee12c82c7dd5b077e1257052e3d3c93d945240e7cca4c875e0d6967897cef",
+      "Bytes": 25514688,
+      "Meshes": 136,
+      "Triangles": 225912,
+      "MaxIndividualMesh": 4896,
+      "MaxPrimitive": 4896,
+      "VertexChecks": 459869,
+      "CanonicalBedSurfaceChecks": 30098
+    },
+    {
+      "File": "Sunlit_and_Apron_LOD1.glb",
+      "SHA256": "198b00c547a71840d59f68dcc16b8ec5025b5e61314c6c3aca7d010ac5aea6ec",
+      "Bytes": 14510520,
+      "Meshes": 121,
+      "Triangles": 105098,
+      "MaxIndividualMesh": 2876,
+      "MaxPrimitive": 2366,
+      "VertexChecks": 221260,
+      "CanonicalBedSurfaceChecks": 24714
+    },
+    {
+      "File": "Rootmaze_LOD1.glb",
+      "SHA256": "760f6160e224bd5abf0ea5dd8fc7082d8a875e81cf4d7d35b87dd298c149fe23",
+      "Bytes": 11941928,
+      "Meshes": 85,
+      "Triangles": 60104,
+      "MaxIndividualMesh": 1704,
+      "MaxPrimitive": 1051,
+      "VertexChecks": 152570,
+      "CanonicalBedSurfaceChecks": 7488
+    },
+    {
+      "File": "DeepGrotto_LOD1.glb",
+      "SHA256": "6818a93db9e496d1c9e4191acb74251e749503c62fb0b8b3929fdc05e1147c11",
+      "Bytes": 19022952,
+      "Meshes": 132,
+      "Triangles": 130246,
+      "MaxIndividualMesh": 2422,
+      "MaxPrimitive": 1760,
+      "VertexChecks": 357448,
+      "CanonicalBedSurfaceChecks": 8640
+    },
+    {
+      "File": "SaltglassReach_LOD1.glb",
+      "SHA256": "47455dffc3d9aafdb248c7f3d3be40c1f08b26ac4a58ba810ed5bab17e0dd1c0",
+      "Bytes": 16225856,
+      "Meshes": 109,
+      "Triangles": 82558,
+      "MaxIndividualMesh": 4896,
+      "MaxPrimitive": 4896,
+      "VertexChecks": 198062,
+      "CanonicalBedSurfaceChecks": 10476
+    }
+  ],
+  "ExactPartition": true,
+  "StrictPerMeshCap": 20000
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "Master": "Full_OceanTerrain",
+    "Meshes": 2524,
+    "ChangedGeometryPivots": 0
+  },
+  {
+    "Master": "Full_OceanTerrain_LOD1",
+    "Meshes": 2524,
+    "ChangedGeometryPivots": 0
+  }
+]

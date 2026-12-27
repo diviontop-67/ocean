@@ -1,0 +1,9 @@
+{
+  "ProposedProxyMeshes": 1850,
+  "ClosedNondegeneratePositiveVolume": true,
+  "MinimumVolume": 0.6189023478264141,
+  "BoulderExistingNativeBoxSamplePoints": 819,
+  "PointsInsideVisualUnion": 732,
+  "MaxOutsideVisualDistance": 0.794609010219574,
+  "Scope": "Existing native box unchanged and only approximate organic silhouette; exact live collision and new interior proposal admission must be verified at integration."
+}

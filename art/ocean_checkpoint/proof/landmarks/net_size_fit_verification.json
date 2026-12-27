@@ -1,0 +1,151 @@
+{
+  "Checks": 12063,
+  "CanonicalSourceSHA256": "384c5ff6bf60be0e3463355c93a77a842574c2ce3047a92479a9e3c0e01e830a",
+  "AllLegalOrdinaryCombinations": {
+    "PEBBLEFIN_Small": {
+      "CanonicalLength": 2.573,
+      "CanonicalRadius": 0.6224999999999999,
+      "VisualNetScale": [
+        1.4102222222222223,
+        0.7064332351437671,
+        0.7064332351437671
+      ],
+      "InternalCenterShift": 0,
+      "MinRadialFitMargin": 0.09999911962309815,
+      "AxialClearanceTotal": 0.6000000000000001
+    },
+    "PEBBLEFIN_Standard": {
+      "CanonicalLength": 3.1,
+      "CanonicalRadius": 0.75,
+      "VisualNetScale": [
+        1.6444444444444446,
+        0.8378693219665596,
+        0.8378693219665596
+      ],
+      "InternalCenterShift": 0.29504577209439115,
+      "MinRadialFitMargin": 0.09998483752705623,
+      "AxialClearanceTotal": 0.6000000000000001
+    },
+    "PEBBLEFIN_Large": {
+      "CanonicalLength": 3.658,
+      "CanonicalRadius": 0.885,
+      "VisualNetScale": [
+        1.8924444444444444,
+        0.9774116127691864,
+        0.9774116127691864
+      ],
+      "InternalCenterShift": 0.7169769174957041,
+      "MinRadialFitMargin": 0.09999999999999998,
+      "AxialClearanceTotal": 0.6000000000000001
+    },
+    "DARTFIN_Small": {
+      "CanonicalLength": 2.988,
+      "CanonicalRadius": 0.5146,
+      "VisualNetScale": [
+        1.5946666666666667,
+        0.67,
+        0.67
+      ],
+      "InternalCenterShift": 0.20542666666666673,
+      "MinRadialFitMargin": 0.15053301575322864,
+      "AxialClearanceTotal": 0.6000000000000001
+    },
+    "DARTFIN_Standard": {
+      "CanonicalLength": 3.6,
+      "CanonicalRadius": 0.62,
+      "VisualNetScale": [
+        1.8666666666666667,
+        0.7194333958169769,
+        0.7194333958169769
+      ],
+      "InternalCenterShift": 0.5916666666666668,
+      "MinRadialFitMargin": 0.09999877354743314,
+      "AxialClearanceTotal": 0.6000000000000001
+    },
+    "DARTFIN_Large": {
+      "CanonicalLength": 4.248,
+      "CanonicalRadius": 0.7315999999999999,
+      "VisualNetScale": [
+        2.1546666666666665,
+        0.835372344926003,
+        0.835372344926003
+      ],
+      "InternalCenterShift": 1.018312839129668,
+      "MinRadialFitMargin": 0.09999999999999998,
+      "AxialClearanceTotal": 0.5999999999999996
+    },
+    "BRISTLEBACK_Small": {
+      "CanonicalLength": 3.4029999999999996,
+      "CanonicalRadius": 0.9959999999999999,
+      "VisualNetScale": [
+        1.7791111111111109,
+        1.0808552273798189,
+        1.0808552273798189
+      ],
+      "InternalCenterShift": 0.6077653914676868,
+      "MinRadialFitMargin": 0.09999999999999998,
+      "AxialClearanceTotal": 0.5999999999999996
+    },
+    "BRISTLEBACK_Standard": {
+      "CanonicalLength": 4.1,
+      "CanonicalRadius": 1.2,
+      "VisualNetScale": [
+        2.0888888888888886,
+        1.2915674241208268,
+        1.2915674241208268
+      ],
+      "InternalCenterShift": 1.153005934282635,
+      "MinRadialFitMargin": 0.09998568976603472,
+      "AxialClearanceTotal": 0.5999999999999996
+    },
+    "BRISTLEBACK_Large": {
+      "CanonicalLength": 4.837999999999999,
+      "CanonicalRadius": 1.416,
+      "VisualNetScale": [
+        2.4168888888888884,
+        1.5151744701042629,
+        1.5151744701042629
+      ],
+      "InternalCenterShift": 1.730569457274353,
+      "MinRadialFitMargin": 0.09999696620457255,
+      "AxialClearanceTotal": 0.5999999999999996
+    },
+    "ANCHORJAW_Small": {
+      "CanonicalLength": 3.735,
+      "CanonicalRadius": 0.913,
+      "VisualNetScale": [
+        1.9266666666666667,
+        1.0058031154659588,
+        1.0058031154659588
+      ],
+      "InternalCenterShift": 0.7797682243996462,
+      "MinRadialFitMargin": 0.10000000000000009,
+      "AxialClearanceTotal": 0.6000000000000001
+    },
+    "ANCHORJAW_Standard": {
+      "CanonicalLength": 4.5,
+      "CanonicalRadius": 1.1,
+      "VisualNetScale": [
+        2.2666666666666666,
+        1.1994491106384075,
+        1.1994491106384075
+      ],
+      "InternalCenterShift": 1.3593912219858704,
+      "MinRadialFitMargin": 0.09998177550763121,
+      "AxialClearanceTotal": 0.5999999999999996
+    },
+    "ANCHORJAW_Large": {
+      "CanonicalLength": 5.31,
+      "CanonicalRadius": 1.298,
+      "VisualNetScale": [
+        2.6266666666666665,
+        1.4048420091295186,
+        1.4048420091295186
+      ],
+      "InternalCenterShift": 1.9732876712314256,
+      "MinRadialFitMargin": 0.10000000000000009,
+      "AxialClearanceTotal": 0.5999999999999996
+    }
+  },
+  "InvalidCasesRejected": 7
+}

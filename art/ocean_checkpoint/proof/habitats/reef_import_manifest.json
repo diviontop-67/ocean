@@ -1,0 +1,1929 @@
+{
+  "CanonicalCommit": "334ec9b",
+  "Assets": [
+    {
+      "Key": "Habitat_ReefGarden_A",
+      "Path": "models/Habitat_ReefGarden_A.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_ReefGarden_A",
+      "BoundsRobloxYUp": [
+        [
+          -3.97815,
+          -0.2,
+          -3.12355
+        ],
+        [
+          3.46547,
+          5.12975,
+          3.86121
+        ]
+      ],
+      "HorizontalRadius": 4.05324,
+      "Triangles": 20922,
+      "Meshes": 3,
+      "PerMeshTriangles": [
+        15000,
+        5698,
+        224
+      ],
+      "Bytes": 4030696,
+      "SHA256": "dabb066beca8747002c35bd7e44414ded76086220675a963f5d99581ae34e129",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        },
+        {
+          "Name": "ReefAtlas_Emissive",
+          "Mime": "image/png",
+          "Bytes": 182896,
+          "SHA256": "3a97a800f9f5645bfdb981dc0fe68be3e65ae60e4191e1c05f710c318a4f553f"
+        }
+      ],
+      "UVVertices": 16356,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_ReefGarden_A_LOD1",
+      "Path": "models/Habitat_ReefGarden_A_LOD1.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_ReefGarden_A_LOD1",
+      "BoundsRobloxYUp": [
+        [
+          -3.97815,
+          -0.2,
+          -3.11216
+        ],
+        [
+          3.35354,
+          5.1245,
+          3.86292
+        ]
+      ],
+      "HorizontalRadius": 4.05324,
+      "Triangles": 6846,
+      "Meshes": 2,
+      "PerMeshTriangles": [
+        6814,
+        32
+      ],
+      "Bytes": 3620880,
+      "SHA256": "2ab78a9c2cde111c5cf09635ba27eb4bb4a3b3fd304b2969fc0e0345c0020848",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        },
+        {
+          "Name": "ReefAtlas_Emissive",
+          "Mime": "image/png",
+          "Bytes": 182896,
+          "SHA256": "3a97a800f9f5645bfdb981dc0fe68be3e65ae60e4191e1c05f710c318a4f553f"
+        }
+      ],
+      "UVVertices": 6215,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_ReefGarden_B",
+      "Path": "models/Habitat_ReefGarden_B.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_ReefGarden_B",
+      "BoundsRobloxYUp": [
+        [
+          -3.82263,
+          -0.2,
+          -2.79685
+        ],
+        [
+          3.68326,
+          4.24232,
+          2.91094
+        ]
+      ],
+      "HorizontalRadius": 3.94615,
+      "Triangles": 25160,
+      "Meshes": 3,
+      "PerMeshTriangles": [
+        14956,
+        10124,
+        80
+      ],
+      "Bytes": 4087248,
+      "SHA256": "78d72311d1266d88750852b9f8c13fafd97213632130fde1eb9f232f5be320dd",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        },
+        {
+          "Name": "ReefAtlas_Emissive",
+          "Mime": "image/png",
+          "Bytes": 182896,
+          "SHA256": "3a97a800f9f5645bfdb981dc0fe68be3e65ae60e4191e1c05f710c318a4f553f"
+        }
+      ],
+      "UVVertices": 17329,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_ReefGarden_B_LOD1",
+      "Path": "models/Habitat_ReefGarden_B_LOD1.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_ReefGarden_B_LOD1",
+      "BoundsRobloxYUp": [
+        [
+          -3.82263,
+          -0.2,
+          -2.79685
+        ],
+        [
+          3.65743,
+          4.23912,
+          2.82789
+        ]
+      ],
+      "HorizontalRadius": 3.94615,
+      "Triangles": 7316,
+      "Meshes": 2,
+      "PerMeshTriangles": [
+        7284,
+        32
+      ],
+      "Bytes": 3608788,
+      "SHA256": "2571cedab207b0f10746a4f0d3fa884f2970ef33afe73618cda191f9aa208b38",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        },
+        {
+          "Name": "ReefAtlas_Emissive",
+          "Mime": "image/png",
+          "Bytes": 182896,
+          "SHA256": "3a97a800f9f5645bfdb981dc0fe68be3e65ae60e4191e1c05f710c318a4f553f"
+        }
+      ],
+      "UVVertices": 5749,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_ReefHead_A",
+      "Path": "models/Habitat_ReefHead_A.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_ReefHead_A",
+      "BoundsRobloxYUp": [
+        [
+          -3.90005,
+          -0.2,
+          -2.39658
+        ],
+        [
+          3.67366,
+          3.49508,
+          2.27858
+        ]
+      ],
+      "HorizontalRadius": 3.9534,
+      "Triangles": 19400,
+      "Meshes": 3,
+      "PerMeshTriangles": [
+        15000,
+        4320,
+        80
+      ],
+      "Bytes": 3917796,
+      "SHA256": "c058a9af2f17a9fb674cffac7e4f02f1a08cf61dee1367ceee94e37a6b342c8d",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        },
+        {
+          "Name": "ReefAtlas_Emissive",
+          "Mime": "image/png",
+          "Bytes": 182896,
+          "SHA256": "3a97a800f9f5645bfdb981dc0fe68be3e65ae60e4191e1c05f710c318a4f553f"
+        }
+      ],
+      "UVVertices": 13114,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_ReefHead_A_LOD1",
+      "Path": "models/Habitat_ReefHead_A_LOD1.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_ReefHead_A_LOD1",
+      "BoundsRobloxYUp": [
+        [
+          -3.85977,
+          -0.2,
+          -2.32294
+        ],
+        [
+          3.69154,
+          3.46633,
+          2.27231
+        ]
+      ],
+      "HorizontalRadius": 3.87711,
+      "Triangles": 5750,
+      "Meshes": 2,
+      "PerMeshTriangles": [
+        5718,
+        32
+      ],
+      "Bytes": 3553664,
+      "SHA256": "5b4d378addfc1abcc50d9d9c22c164449b09ec8966d2854f7d8205d20d1540d0",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        },
+        {
+          "Name": "ReefAtlas_Emissive",
+          "Mime": "image/png",
+          "Bytes": 182896,
+          "SHA256": "3a97a800f9f5645bfdb981dc0fe68be3e65ae60e4191e1c05f710c318a4f553f"
+        }
+      ],
+      "UVVertices": 4320,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_SeaKelp_A",
+      "Path": "models/Habitat_SeaKelp_A.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_SeaKelp_A",
+      "BoundsRobloxYUp": [
+        [
+          -2.96042,
+          -0.15684,
+          -2.65382
+        ],
+        [
+          2.63462,
+          5.19,
+          2.62995
+        ]
+      ],
+      "HorizontalRadius": 3.1063,
+      "Triangles": 4846,
+      "Meshes": 1,
+      "PerMeshTriangles": [
+        4846
+      ],
+      "Bytes": 3340580,
+      "SHA256": "ba021b085cf0048c152749e4eaaa164dc2c6cdd6c7e12a1d3d76932f2f026f96",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        }
+      ],
+      "UVVertices": 3588,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_SeaKelp_A_LOD1",
+      "Path": "models/Habitat_SeaKelp_A_LOD1.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_SeaKelp_A_LOD1",
+      "BoundsRobloxYUp": [
+        [
+          -2.95906,
+          -0.15684,
+          -2.65382
+        ],
+        [
+          2.63462,
+          5.19,
+          2.62468
+        ]
+      ],
+      "HorizontalRadius": 3.1063,
+      "Triangles": 2116,
+      "Meshes": 1,
+      "PerMeshTriangles": [
+        2116
+      ],
+      "Bytes": 3262664,
+      "SHA256": "7d1c16cadeed9b532c73ba636426f0c2a817c55c0610a9b70759ded1813080ee",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        }
+      ],
+      "UVVertices": 1665,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_FreshReeds_A",
+      "Path": "models/Habitat_FreshReeds_A.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_FreshReeds_A",
+      "BoundsRobloxYUp": [
+        [
+          -2.37083,
+          -0.12,
+          -1.53983
+        ],
+        [
+          2.67649,
+          3.28194,
+          1.96498
+        ]
+      ],
+      "HorizontalRadius": 2.84275,
+      "Triangles": 5032,
+      "Meshes": 1,
+      "PerMeshTriangles": [
+        5032
+      ],
+      "Bytes": 3379940,
+      "SHA256": "1fb346fe61865f445e772ccac32fb53c51aa01baff12aa896fd07e9046c99a6d",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        }
+      ],
+      "UVVertices": 4783,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_FreshReeds_A_LOD1",
+      "Path": "models/Habitat_FreshReeds_A_LOD1.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_FreshReeds_A_LOD1",
+      "BoundsRobloxYUp": [
+        [
+          -2.37901,
+          -0.12,
+          -1.53983
+        ],
+        [
+          2.67649,
+          3.28194,
+          1.96498
+        ]
+      ],
+      "HorizontalRadius": 2.84275,
+      "Triangles": 2254,
+      "Meshes": 1,
+      "PerMeshTriangles": [
+        2254
+      ],
+      "Bytes": 3285292,
+      "SHA256": "f95aff5d8af53c86f329107aec35123623cc0d1e120b0f14d3d1ea4815d9baae",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        }
+      ],
+      "UVVertices": 2346,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_ShelfGarden_A",
+      "Path": "models/Habitat_ShelfGarden_A.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_ShelfGarden_A",
+      "BoundsRobloxYUp": [
+        [
+          -3.42982,
+          -0.18,
+          -2.54182
+        ],
+        [
+          3.50412,
+          2.64063,
+          2.55046
+        ]
+      ],
+      "HorizontalRadius": 3.58242,
+      "Triangles": 6736,
+      "Meshes": 1,
+      "PerMeshTriangles": [
+        6736
+      ],
+      "Bytes": 3461368,
+      "SHA256": "d589f2624058a79de134579c00bc2bcc8ed144869e600c49c02b7a52a111d881",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        }
+      ],
+      "UVVertices": 7008,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_ShelfGarden_A_LOD1",
+      "Path": "models/Habitat_ShelfGarden_A_LOD1.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_ShelfGarden_A_LOD1",
+      "BoundsRobloxYUp": [
+        [
+          -3.3532,
+          -0.18,
+          -2.38811
+        ],
+        [
+          3.41897,
+          2.61174,
+          2.55046
+        ]
+      ],
+      "HorizontalRadius": 3.43741,
+      "Triangles": 2528,
+      "Meshes": 1,
+      "PerMeshTriangles": [
+        2528
+      ],
+      "Bytes": 3307100,
+      "SHA256": "e9250f9f935125e585dbdfebd2ab3ca14f82dafb7b84b8e662cdeed5fffaf64a",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        }
+      ],
+      "UVVertices": 2976,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_ShelfGarden_B",
+      "Path": "models/Habitat_ShelfGarden_B.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_ShelfGarden_B",
+      "BoundsRobloxYUp": [
+        [
+          -3.96986,
+          -0.18,
+          -2.41271
+        ],
+        [
+          3.94859,
+          1.99577,
+          1.88097
+        ]
+      ],
+      "HorizontalRadius": 4.01616,
+      "Triangles": 7656,
+      "Meshes": 1,
+      "PerMeshTriangles": [
+        7656
+      ],
+      "Bytes": 3491080,
+      "SHA256": "e1b61bf96078b62930b3cc06e3dcf5112a904ba1f13d211b7d941172f1805702",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        }
+      ],
+      "UVVertices": 7764,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_ShelfGarden_B_LOD1",
+      "Path": "models/Habitat_ShelfGarden_B_LOD1.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_ShelfGarden_B_LOD1",
+      "BoundsRobloxYUp": [
+        [
+          -3.90308,
+          -0.18,
+          -2.40842
+        ],
+        [
+          3.94857,
+          1.94595,
+          1.86059
+        ]
+      ],
+      "HorizontalRadius": 3.99823,
+      "Triangles": 3432,
+      "Meshes": 1,
+      "PerMeshTriangles": [
+        3432
+      ],
+      "Bytes": 3335660,
+      "SHA256": "7a0cd406b7a77bfa0e925b8c2d7d82e9268a0f1cd650fbb4a5afd279182870be",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        }
+      ],
+      "UVVertices": 3699,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_RootBed_A",
+      "Path": "models/Habitat_RootBed_A.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_RootBed_A",
+      "BoundsRobloxYUp": [
+        [
+          -3.45516,
+          -0.16,
+          -3.08535
+        ],
+        [
+          3.62488,
+          2.69607,
+          2.75758
+        ]
+      ],
+      "HorizontalRadius": 3.91371,
+      "Triangles": 8712,
+      "Meshes": 1,
+      "PerMeshTriangles": [
+        8712
+      ],
+      "Bytes": 3523236,
+      "SHA256": "4bfee5100bd5ec972286fcffca6879226b9c14d3596796a2e54fa128757644f5",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        }
+      ],
+      "UVVertices": 8571,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_RootBed_A_LOD1",
+      "Path": "models/Habitat_RootBed_A_LOD1.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_RootBed_A_LOD1",
+      "BoundsRobloxYUp": [
+        [
+          -3.54372,
+          -0.16,
+          -3.07989
+        ],
+        [
+          3.62427,
+          2.70604,
+          2.7243
+        ]
+      ],
+      "HorizontalRadius": 3.91391,
+      "Triangles": 2880,
+      "Meshes": 1,
+      "PerMeshTriangles": [
+        2880
+      ],
+      "Bytes": 3305556,
+      "SHA256": "23eca14486f29fb441ef7dba35a75f1f9cc002e6a716e0177f019e40ddd6262d",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        }
+      ],
+      "UVVertices": 2862,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_GrottoGarden_A",
+      "Path": "models/Habitat_GrottoGarden_A.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_GrottoGarden_A",
+      "BoundsRobloxYUp": [
+        [
+          -2.93486,
+          -0.15376,
+          -2.15701
+        ],
+        [
+          3.01333,
+          3.82,
+          1.96727
+        ]
+      ],
+      "HorizontalRadius": 3.03564,
+      "Triangles": 15020,
+      "Meshes": 3,
+      "PerMeshTriangles": [
+        12052,
+        2856,
+        112
+      ],
+      "Bytes": 4922532,
+      "SHA256": "18a8036818eefaba2382de9536fd573bef443a0a8876f9a1bb3a98407437b352",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        },
+        {
+          "Name": "DeepAtlas_Emissive",
+          "Mime": "image/png",
+          "Bytes": 71503,
+          "SHA256": "3f9901b924cfcd21632fc0e4505873876d30ac8be73f8b77d30ee6aaddf2fe4c"
+        },
+        {
+          "Name": "DeepAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1213854,
+          "SHA256": "c2edf3ebf99ad1e3ad14425cd0794a648b2218dc8782d9d4cee447b52a174536"
+        }
+      ],
+      "UVVertices": 10858,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_GrottoGarden_A_LOD1",
+      "Path": "models/Habitat_GrottoGarden_A_LOD1.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_GrottoGarden_A_LOD1",
+      "BoundsRobloxYUp": [
+        [
+          -2.85608,
+          -0.15381,
+          -2.15691
+        ],
+        [
+          3.065,
+          3.82,
+          1.91768
+        ]
+      ],
+      "HorizontalRadius": 3.08763,
+      "Triangles": 5342,
+      "Meshes": 3,
+      "PerMeshTriangles": [
+        4084,
+        1166,
+        92
+      ],
+      "Bytes": 4653592,
+      "SHA256": "38e63fcda0f1bd5066603d9736a56cd6e116727118dd4131d78958ad3b32380a",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        },
+        {
+          "Name": "DeepAtlas_Emissive",
+          "Mime": "image/png",
+          "Bytes": 71503,
+          "SHA256": "3f9901b924cfcd21632fc0e4505873876d30ac8be73f8b77d30ee6aaddf2fe4c"
+        },
+        {
+          "Name": "DeepAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1213854,
+          "SHA256": "c2edf3ebf99ad1e3ad14425cd0794a648b2218dc8782d9d4cee447b52a174536"
+        }
+      ],
+      "UVVertices": 4268,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_GrottoGlow_A",
+      "Path": "models/Habitat_GrottoGlow_A.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_GrottoGlow_A",
+      "BoundsRobloxYUp": [
+        [
+          -2.68666,
+          -0.17973,
+          -1.90296
+        ],
+        [
+          2.73613,
+          3.78,
+          1.81271
+        ]
+      ],
+      "HorizontalRadius": 2.86212,
+      "Triangles": 1492,
+      "Meshes": 3,
+      "PerMeshTriangles": [
+        708,
+        504,
+        280
+      ],
+      "Bytes": 4584904,
+      "SHA256": "ebbb0f96d62f2598ed3c262dde6a53e60a20d8bf07798daffe9879ad1321479a",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        },
+        {
+          "Name": "DeepAtlas_Emissive",
+          "Mime": "image/png",
+          "Bytes": 71503,
+          "SHA256": "3f9901b924cfcd21632fc0e4505873876d30ac8be73f8b77d30ee6aaddf2fe4c"
+        },
+        {
+          "Name": "DeepAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1213854,
+          "SHA256": "c2edf3ebf99ad1e3ad14425cd0794a648b2218dc8782d9d4cee447b52a174536"
+        }
+      ],
+      "UVVertices": 2844,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    },
+    {
+      "Key": "Habitat_GrottoGlow_A_LOD1",
+      "Path": "models/Habitat_GrottoGlow_A_LOD1.glb",
+      "Destination": "ReplicatedStorage.TempestTide.V12.Templates.World.Habitat_GrottoGlow_A_LOD1",
+      "BoundsRobloxYUp": [
+        [
+          -2.493,
+          -0.17974,
+          -1.85693
+        ],
+        [
+          2.69422,
+          3.78,
+          1.77116
+        ]
+      ],
+      "HorizontalRadius": 2.74446,
+      "Triangles": 794,
+      "Meshes": 3,
+      "PerMeshTriangles": [
+        288,
+        322,
+        184
+      ],
+      "Bytes": 4538672,
+      "SHA256": "52aedd62d05bbeddeb9deb1b74faa92cedd7b4299788bd2befe62156d94b4e08",
+      "EmbeddedImages": [
+        {
+          "Name": "ReefAtlas_Normal",
+          "Mime": "image/png",
+          "Bytes": 1274398,
+          "SHA256": "98e66ed858545dedf4ab084943a32812037b19d24c8187db49cfb7121719833b"
+        },
+        {
+          "Name": "ReefAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1286879,
+          "SHA256": "96ff99f6938e7d03e6b8bfbb581eb7dd2a659f4e314f9b79467cbbaa68a9f32c"
+        },
+        {
+          "Name": "ReefAtlas_Roughness",
+          "Mime": "image/png",
+          "Bytes": 633574,
+          "SHA256": "608a28aed3351736e4cf5d2d5b3d51fd3211ed6b9308f996449e19534b936d3d"
+        },
+        {
+          "Name": "DeepAtlas_Emissive",
+          "Mime": "image/png",
+          "Bytes": 71503,
+          "SHA256": "3f9901b924cfcd21632fc0e4505873876d30ac8be73f8b77d30ee6aaddf2fe4c"
+        },
+        {
+          "Name": "DeepAtlas_BaseColor",
+          "Mime": "image/png",
+          "Bytes": 1213854,
+          "SHA256": "c2edf3ebf99ad1e3ad14425cd0794a648b2218dc8782d9d4cee447b52a174536"
+        }
+      ],
+      "UVVertices": 1530,
+      "DegenerateTriangles": 0,
+      "DoubleSidedRequired": true,
+      "GroundOrigin": [
+        0,
+        0,
+        0
+      ],
+      "PublishedId": null,
+      "LocalOnly": true
+    }
+  ],
+  "ActualPlacements": [
+    {
+      "Id": "ShelfPlantA",
+      "ZoneId": "SunlitShelf",
+      "Key": "Habitat_FreshReeds_A",
+      "Position": [
+        53.58,
+        -27.0,
+        199.95
+      ],
+      "Yaw": 0.0,
+      "Scale": 1.0,
+      "AvoidRadius": 5.0,
+      "VisualHeight": null,
+      "Decorative": false
+    },
+    {
+      "Id": "GrottoPlantsA",
+      "ZoneId": "DeepGrotto",
+      "Key": "Habitat_GrottoGlow_A",
+      "Position": [
+        -162.7,
+        -125.0,
+        423.85
+      ],
+      "Yaw": 0.0,
+      "Scale": 1.8,
+      "AvoidRadius": 8.0,
+      "VisualHeight": null,
+      "Decorative": false
+    },
+    {
+      "Id": "ReefClusterA",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefHead_A",
+      "Position": [
+        216.0,
+        -48.0,
+        -218.0
+      ],
+      "Yaw": 25.0,
+      "Scale": 1.3,
+      "AvoidRadius": 9.0,
+      "VisualHeight": null,
+      "Decorative": false
+    },
+    {
+      "Id": "ReefClusterB",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefHead_A",
+      "Position": [
+        356.0,
+        -48.0,
+        -284.0
+      ],
+      "Yaw": 65.0,
+      "Scale": 1.8,
+      "AvoidRadius": 12.0,
+      "VisualHeight": null,
+      "Decorative": false
+    },
+    {
+      "Id": "ReefKelp",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_SeaKelp_A",
+      "Position": [
+        234.0,
+        -48.0,
+        -320.0
+      ],
+      "Yaw": 20.0,
+      "Scale": 1.3,
+      "AvoidRadius": 7.0,
+      "VisualHeight": null,
+      "Decorative": false
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_01",
+      "ZoneId": "SunlitShelf",
+      "Key": "Habitat_ShelfGarden_A",
+      "Position": [
+        169.61,
+        -27.0,
+        105.98
+      ],
+      "Yaw": 8.0,
+      "Scale": 1.0,
+      "AvoidRadius": 5.1,
+      "VisualHeight": 4.0,
+      "Decorative": true
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_02",
+      "ZoneId": "SunlitShelf",
+      "Key": "Habitat_ShelfGarden_A",
+      "Position": [
+        142.7,
+        -27.0,
+        170.06
+      ],
+      "Yaw": 21.0,
+      "Scale": 1.15,
+      "AvoidRadius": 5.86,
+      "VisualHeight": 4.6,
+      "Decorative": true
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_03",
+      "ZoneId": "SunlitShelf",
+      "Key": "Habitat_ShelfGarden_A",
+      "Position": [
+        236.71,
+        -27.0,
+        50.31
+      ],
+      "Yaw": 45.0,
+      "Scale": 0.82,
+      "AvoidRadius": 4.18,
+      "VisualHeight": 3.28,
+      "Decorative": true
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_04",
+      "ZoneId": "SunlitShelf",
+      "Key": "Habitat_ShelfGarden_A",
+      "Position": [
+        164.55,
+        -27.0,
+        196.11
+      ],
+      "Yaw": 66.0,
+      "Scale": 1.25,
+      "AvoidRadius": 6.38,
+      "VisualHeight": 5.0,
+      "Decorative": true
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_05",
+      "ZoneId": "SunlitShelf",
+      "Key": "Habitat_ShelfGarden_A",
+      "Position": [
+        -4.42,
+        -27.0,
+        252.96
+      ],
+      "Yaw": 12.0,
+      "Scale": 0.95,
+      "AvoidRadius": 4.84,
+      "VisualHeight": 3.8,
+      "Decorative": true
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_06",
+      "ZoneId": "SunlitShelf",
+      "Key": "Habitat_ShelfGarden_A",
+      "Position": [
+        -169.82,
+        -27.0,
+        182.11
+      ],
+      "Yaw": 80.0,
+      "Scale": 0.9,
+      "AvoidRadius": 4.59,
+      "VisualHeight": 3.6,
+      "Decorative": true
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_07",
+      "ZoneId": "SunlitShelf",
+      "Key": "Habitat_ShelfGarden_A",
+      "Position": [
+        -175.72,
+        -27.0,
+        105.58
+      ],
+      "Yaw": 122.0,
+      "Scale": 0.83,
+      "AvoidRadius": 4.23,
+      "VisualHeight": 3.32,
+      "Decorative": true
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_B_01",
+      "ZoneId": "SunlitShelf",
+      "Key": "Habitat_ShelfGarden_B",
+      "Position": [
+        -105.63,
+        -27.0,
+        198.66
+      ],
+      "Yaw": 90.0,
+      "Scale": 1.1,
+      "AvoidRadius": 5.61,
+      "VisualHeight": 4.4,
+      "Decorative": true
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_B_02",
+      "ZoneId": "SunlitShelf",
+      "Key": "Habitat_ShelfGarden_B",
+      "Position": [
+        127.71,
+        -27.0,
+        204.38
+      ],
+      "Yaw": 33.0,
+      "Scale": 1.0,
+      "AvoidRadius": 5.1,
+      "VisualHeight": 4.0,
+      "Decorative": true
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_B_03",
+      "ZoneId": "SunlitShelf",
+      "Key": "Habitat_ShelfGarden_B",
+      "Position": [
+        -249.55,
+        -27.0,
+        35.07
+      ],
+      "Yaw": 45.0,
+      "Scale": 0.9,
+      "AvoidRadius": 4.59,
+      "VisualHeight": 3.6,
+      "Decorative": true
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_B_04",
+      "ZoneId": "SunlitShelf",
+      "Key": "Habitat_ShelfGarden_B",
+      "Position": [
+        -18.3,
+        -27.0,
+        209.2
+      ],
+      "Yaw": 8.0,
+      "Scale": 0.88,
+      "AvoidRadius": 4.49,
+      "VisualHeight": 3.52,
+      "Decorative": true
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_01",
+      "ZoneId": "Rootmaze",
+      "Key": "Habitat_RootBed_A",
+      "Position": [
+        258.85,
+        -55.0,
+        181.25
+      ],
+      "Yaw": 12.0,
+      "Scale": 1.05,
+      "AvoidRadius": 5.46,
+      "VisualHeight": 3.99,
+      "Decorative": true
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_02",
+      "ZoneId": "Rootmaze",
+      "Key": "Habitat_RootBed_A",
+      "Position": [
+        317.22,
+        -55.0,
+        90.96
+      ],
+      "Yaw": 40.0,
+      "Scale": 1.2,
+      "AvoidRadius": 6.24,
+      "VisualHeight": 4.56,
+      "Decorative": true
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_03",
+      "ZoneId": "Rootmaze",
+      "Key": "Habitat_RootBed_A",
+      "Position": [
+        67.99,
+        -55.0,
+        319.85
+      ],
+      "Yaw": 52.0,
+      "Scale": 1.0,
+      "AvoidRadius": 5.2,
+      "VisualHeight": 3.8,
+      "Decorative": true
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_04",
+      "ZoneId": "Rootmaze",
+      "Key": "Habitat_RootBed_A",
+      "Position": [
+        50.1,
+        -55.0,
+        356.5
+      ],
+      "Yaw": 85.0,
+      "Scale": 1.1,
+      "AvoidRadius": 5.72,
+      "VisualHeight": 4.18,
+      "Decorative": true
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_05",
+      "ZoneId": "Rootmaze",
+      "Key": "Habitat_RootBed_A",
+      "Position": [
+        -108.16,
+        -55.0,
+        332.87
+      ],
+      "Yaw": 6.0,
+      "Scale": 1.15,
+      "AvoidRadius": 5.98,
+      "VisualHeight": 4.37,
+      "Decorative": true
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_06",
+      "ZoneId": "Rootmaze",
+      "Key": "Habitat_RootBed_A",
+      "Position": [
+        -308.63,
+        -55.0,
+        200.43
+      ],
+      "Yaw": 120.0,
+      "Scale": 1.3,
+      "AvoidRadius": 6.76,
+      "VisualHeight": 4.94,
+      "Decorative": true
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_07",
+      "ZoneId": "Rootmaze",
+      "Key": "Habitat_RootBed_A",
+      "Position": [
+        -325.72,
+        -55.0,
+        69.23
+      ],
+      "Yaw": 55.0,
+      "Scale": 1.1,
+      "AvoidRadius": 5.72,
+      "VisualHeight": 4.18,
+      "Decorative": true
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_08",
+      "ZoneId": "Rootmaze",
+      "Key": "Habitat_RootBed_A",
+      "Position": [
+        -210.78,
+        -55.0,
+        234.09
+      ],
+      "Yaw": 130.0,
+      "Scale": 0.9,
+      "AvoidRadius": 4.68,
+      "VisualHeight": 3.42,
+      "Decorative": true
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_01",
+      "ZoneId": "DeepGrotto",
+      "Key": "Habitat_GrottoGarden_A",
+      "Position": [
+        296.54,
+        -125.0,
+        341.13
+      ],
+      "Yaw": 10.0,
+      "Scale": 1.4,
+      "AvoidRadius": 5.6,
+      "VisualHeight": 5.46,
+      "Decorative": true
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_02",
+      "ZoneId": "DeepGrotto",
+      "Key": "Habitat_GrottoGarden_A",
+      "Position": [
+        245.0,
+        -125.0,
+        424.35
+      ],
+      "Yaw": 54.0,
+      "Scale": 1.5,
+      "AvoidRadius": 6.0,
+      "VisualHeight": 5.85,
+      "Decorative": true
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_03",
+      "ZoneId": "DeepGrotto",
+      "Key": "Habitat_GrottoGarden_A",
+      "Position": [
+        19.19,
+        -125.0,
+        549.66
+      ],
+      "Yaw": 120.0,
+      "Scale": 1.7,
+      "AvoidRadius": 6.8,
+      "VisualHeight": 6.63,
+      "Decorative": true
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_04",
+      "ZoneId": "DeepGrotto",
+      "Key": "Habitat_GrottoGarden_A",
+      "Position": [
+        -481.25,
+        -125.0,
+        224.41
+      ],
+      "Yaw": 30.0,
+      "Scale": 2.0,
+      "AvoidRadius": 8.0,
+      "VisualHeight": 7.8,
+      "Decorative": true
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_05",
+      "ZoneId": "DeepGrotto",
+      "Key": "Habitat_GrottoGarden_A",
+      "Position": [
+        -488.14,
+        -125.0,
+        42.71
+      ],
+      "Yaw": 82.0,
+      "Scale": 1.8,
+      "AvoidRadius": 7.2,
+      "VisualHeight": 7.02,
+      "Decorative": true
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_06",
+      "ZoneId": "DeepGrotto",
+      "Key": "Habitat_GrottoGarden_A",
+      "Position": [
+        -311.15,
+        -125.0,
+        345.56
+      ],
+      "Yaw": 42.0,
+      "Scale": 1.6,
+      "AvoidRadius": 6.4,
+      "VisualHeight": 6.24,
+      "Decorative": true
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_07",
+      "ZoneId": "DeepGrotto",
+      "Key": "Habitat_GrottoGarden_A",
+      "Position": [
+        -212.56,
+        -125.0,
+        500.75
+      ],
+      "Yaw": 28.0,
+      "Scale": 1.65,
+      "AvoidRadius": 6.6,
+      "VisualHeight": 6.43,
+      "Decorative": true
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_08",
+      "ZoneId": "DeepGrotto",
+      "Key": "Habitat_GrottoGarden_A",
+      "Position": [
+        381.84,
+        -125.0,
+        381.84
+      ],
+      "Yaw": 80.0,
+      "Scale": 1.4,
+      "AvoidRadius": 5.6,
+      "VisualHeight": 5.46,
+      "Decorative": true
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_09",
+      "ZoneId": "DeepGrotto",
+      "Key": "Habitat_GrottoGarden_A",
+      "Position": [
+        31.39,
+        -125.0,
+        448.9
+      ],
+      "Yaw": 33.0,
+      "Scale": 1.9,
+      "AvoidRadius": 7.6,
+      "VisualHeight": 7.41,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_01",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_A",
+      "Position": [
+        197.0,
+        -48.0,
+        -185.0
+      ],
+      "Yaw": 35.0,
+      "Scale": 1.25,
+      "AvoidRadius": 6.5,
+      "VisualHeight": 7.38,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_02",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_A",
+      "Position": [
+        218.0,
+        -48.0,
+        -278.0
+      ],
+      "Yaw": 50.0,
+      "Scale": 1.4,
+      "AvoidRadius": 7.28,
+      "VisualHeight": 8.26,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_03",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_A",
+      "Position": [
+        239.0,
+        -48.0,
+        -338.0
+      ],
+      "Yaw": 60.0,
+      "Scale": 1.2,
+      "AvoidRadius": 6.24,
+      "VisualHeight": 7.08,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_04",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_A",
+      "Position": [
+        274.0,
+        -48.0,
+        -331.0
+      ],
+      "Yaw": 81.0,
+      "Scale": 1.0,
+      "AvoidRadius": 5.2,
+      "VisualHeight": 5.9,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_05",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_A",
+      "Position": [
+        323.0,
+        -48.0,
+        -340.0
+      ],
+      "Yaw": 112.0,
+      "Scale": 1.4,
+      "AvoidRadius": 7.28,
+      "VisualHeight": 8.26,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_06",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_A",
+      "Position": [
+        381.0,
+        -48.0,
+        -287.0
+      ],
+      "Yaw": 10.0,
+      "Scale": 1.35,
+      "AvoidRadius": 7.02,
+      "VisualHeight": 7.97,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_07",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_A",
+      "Position": [
+        372.0,
+        -48.0,
+        -190.0
+      ],
+      "Yaw": 45.0,
+      "Scale": 1.15,
+      "AvoidRadius": 5.98,
+      "VisualHeight": 6.79,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_01",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_B",
+      "Position": [
+        197.0,
+        -48.0,
+        -236.0
+      ],
+      "Yaw": 32.0,
+      "Scale": 1.1,
+      "AvoidRadius": 5.72,
+      "VisualHeight": 6.49,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_02",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_B",
+      "Position": [
+        225.0,
+        -48.0,
+        -190.0
+      ],
+      "Yaw": 58.0,
+      "Scale": 1.1,
+      "AvoidRadius": 5.72,
+      "VisualHeight": 6.49,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_03",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_B",
+      "Position": [
+        260.0,
+        -48.0,
+        -304.0
+      ],
+      "Yaw": 25.0,
+      "Scale": 1.45,
+      "AvoidRadius": 7.54,
+      "VisualHeight": 8.55,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_04",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_B",
+      "Position": [
+        314.0,
+        -48.0,
+        -307.0
+      ],
+      "Yaw": 80.0,
+      "Scale": 1.13,
+      "AvoidRadius": 5.88,
+      "VisualHeight": 6.67,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_05",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_B",
+      "Position": [
+        361.0,
+        -48.0,
+        -251.0
+      ],
+      "Yaw": 43.0,
+      "Scale": 1.15,
+      "AvoidRadius": 5.98,
+      "VisualHeight": 6.79,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_06",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_B",
+      "Position": [
+        383.0,
+        -48.0,
+        -340.0
+      ],
+      "Yaw": 100.0,
+      "Scale": 1.1,
+      "AvoidRadius": 5.72,
+      "VisualHeight": 6.49,
+      "Decorative": true
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_07",
+      "ZoneId": "SaltglassReach",
+      "Key": "Habitat_ReefGarden_B",
+      "Position": [
+        304.0,
+        -48.0,
+        -183.0
+      ],
+      "Yaw": 90.0,
+      "Scale": 1.14,
+      "AvoidRadius": 5.93,
+      "VisualHeight": 6.73,
+      "Decorative": true
+    }
+  ],
+  "PlacementTriangleTotals": {
+    "Near": {
+      "NewAllPlacementsTriangles": 655396,
+      "PredecessorAllPlacementsTriangles": 437464
+    },
+    "LOD1": {
+      "NewAllPlacementsTriangles": 218340,
+      "PredecessorAllPlacementsTriangles": 166316
+    }
+  },
+  "Notes": [
+    "Ground-origin GLB, X/Z horizontal and +Y up; local no published asset IDs.",
+    "Use shared actual texture resources where supported; all GLBs have embedded PBR images.",
+    "DoubleSided true required for imported foliage surfaces; validate native rendering before release.",
+    "All decorative assets stay within original authored avoidance and visual-height bounds; no collision authority changed."
+  ]
+}

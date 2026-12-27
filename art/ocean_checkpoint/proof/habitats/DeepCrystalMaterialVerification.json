@@ -1,0 +1,46 @@
+[
+  {
+    "Key": "Habitat_GrottoGarden_A",
+    "GeometryBuffersByteIdentical": true,
+    "NodesByteIdentical": true,
+    "EmissiveStrengths": [
+      1.399999976158142,
+      1.649999976158142
+    ],
+    "EmbeddedImageCount": 5,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_GrottoGarden_A_LOD1",
+    "GeometryBuffersByteIdentical": true,
+    "NodesByteIdentical": true,
+    "EmissiveStrengths": [
+      1.399999976158142,
+      1.649999976158142
+    ],
+    "EmbeddedImageCount": 5,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_GrottoGlow_A",
+    "GeometryBuffersByteIdentical": true,
+    "NodesByteIdentical": true,
+    "EmissiveStrengths": [
+      1.649999976158142,
+      1.399999976158142
+    ],
+    "EmbeddedImageCount": 5,
+    "Pass": true
+  },
+  {
+    "Key": "Habitat_GrottoGlow_A_LOD1",
+    "GeometryBuffersByteIdentical": true,
+    "NodesByteIdentical": true,
+    "EmissiveStrengths": [
+      1.649999976158142,
+      1.399999976158142
+    ],
+    "EmbeddedImageCount": 5,
+    "Pass": true
+  }
+]

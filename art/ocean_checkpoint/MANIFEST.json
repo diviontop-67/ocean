@@ -1,0 +1,1258 @@
+{
+  "format": 1,
+  "baseCodeCommit": "598ff9ebfed9cac480086bcf21548f49ec2c9c83",
+  "scope": "Add-only authored ocean checkpoint, not runtime import, no published IDs, explicit previous review snapshots for models being revised. Original protected assets and code untouched.",
+  "files": [
+    {
+      "path": "ambient/Ambient_Jellyfish_A.glb",
+      "bytes": 194356,
+      "sha256": "043cd65f18160e792dea8a6bb81c833e587359124062f36cd4ca1c15ef15f941",
+      "status": "validated decorative-only animated creature; native import pending",
+      "triangles": 3770,
+      "maxMeshTriangles": 3770,
+      "meshes": 1
+    },
+    {
+      "path": "ambient/Ambient_Jellyfish_A_LOD1.glb",
+      "bytes": 121024,
+      "sha256": "e9d4eab220fa7ba00bfb9fd83f410473c404af125b7efa9e72b9483281d38699",
+      "status": "validated decorative-only animated creature; native import pending",
+      "triangles": 1694,
+      "maxMeshTriangles": 1694,
+      "meshes": 1
+    },
+    {
+      "path": "capture/GUPPY_InternalCapture_ANCHORJAW_Large.glb",
+      "bytes": 459848,
+      "sha256": "8ac64e8d96c47649add479732ef4ffbe1bde11d78bab074cce3732dc6c574485",
+      "status": "validated adaptive internal net art; native visual adapter pending",
+      "triangles": 11776,
+      "maxMeshTriangles": 3756,
+      "meshes": 43
+    },
+    {
+      "path": "capture/GUPPY_InternalCapture_BRISTLEBACK_Large.glb",
+      "bytes": 459848,
+      "sha256": "e29e78cab3b1c1ed5f0f8dd0da152fea1b7c5fb7cc7caca8131c416e89789346",
+      "status": "validated adaptive internal net art; native visual adapter pending",
+      "triangles": 11776,
+      "maxMeshTriangles": 3756,
+      "meshes": 43
+    },
+    {
+      "path": "capture/GUPPY_InternalCapture_PEBBLEFIN_Small.glb",
+      "bytes": 458148,
+      "sha256": "18a0a84ef4713aae2327f9fa7502428d514edef61665d242cde2163bc4a35ccc",
+      "status": "validated adaptive internal net art; native visual adapter pending",
+      "triangles": 11776,
+      "maxMeshTriangles": 3756,
+      "meshes": 43
+    },
+    {
+      "path": "creatures/Creature_Miremaw_A/Creature_Miremaw_A.glb",
+      "bytes": 2370312,
+      "sha256": "ef303829e64e33fe45d8228acafc092cdc46c1bc1e88cff6dd36120ae1186ea6",
+      "status": "validated prior review snapshot; redesign of eyes/rear pending; not final",
+      "triangles": 13600,
+      "maxMeshTriangles": 10060,
+      "meshes": 2
+    },
+    {
+      "path": "creatures/Creature_Miremaw_A/Creature_Miremaw_A_LOD1.glb",
+      "bytes": 1454536,
+      "sha256": "6ca41acac4c5d49c1bbf39cef8cc58395a7df9167bfa1bece8b8a9d1df45b1dc",
+      "status": "validated prior review snapshot; redesign of eyes/rear pending; not final",
+      "triangles": 7152,
+      "maxMeshTriangles": 5672,
+      "meshes": 2
+    },
+    {
+      "path": "creatures/Creature_Miremaw_A/Creature_Miremaw_A_LOD2.glb",
+      "bytes": 1019596,
+      "sha256": "a68d0b186502e03e4ba7698824df388ad9656881c54fd5389994371f84432b9a",
+      "status": "validated prior review snapshot; redesign of eyes/rear pending; not final",
+      "triangles": 4076,
+      "maxMeshTriangles": 3432,
+      "meshes": 2
+    },
+    {
+      "path": "creatures/Fish_Anchorjaw_A/Fish_Anchorjaw_A.glb",
+      "bytes": 802508,
+      "sha256": "57e7968142210f4a9dcaf7821dd2f84eb816aec50880a85344b3319e76a42d89",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 4352,
+      "maxMeshTriangles": 4352,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD1.glb",
+      "bytes": 522524,
+      "sha256": "1c242b65c4550a89c52e84e3a52be9157167f164ef919e979e7af23ea5b923ea",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 2512,
+      "maxMeshTriangles": 2512,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD2.glb",
+      "bytes": 417228,
+      "sha256": "7d0b0236cb8b91fadb5455ee6ba60e2cc29eb29536702ffd7d4445d5448bc7cd",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 1744,
+      "maxMeshTriangles": 1744,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Bristleback_A/Fish_Bristleback_A.glb",
+      "bytes": 594116,
+      "sha256": "d3b0995b257bfea2eb1aa3d368744952984f04020140d9409d2e6d4688fa5deb",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 3000,
+      "maxMeshTriangles": 3000,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Bristleback_A/Fish_Bristleback_A_LOD1.glb",
+      "bytes": 469820,
+      "sha256": "3a686adb0ba9b8e71923ef55c365f072ddd552e998b3e37ae19fb7764cfb5787",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 2120,
+      "maxMeshTriangles": 2120,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Bristleback_A/Fish_Bristleback_A_LOD2.glb",
+      "bytes": 411656,
+      "sha256": "ea384079830af7bfbae5ead561f47fcace1c431283784ab969baa5f0b3a9b45c",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 1648,
+      "maxMeshTriangles": 1648,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Dartfin_A/Fish_Dartfin_A.glb",
+      "bytes": 456704,
+      "sha256": "4d1107e54e926fa480176eca9abdc183f231f824f7f252e57b3163442ecfecfe",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 2276,
+      "maxMeshTriangles": 2276,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Dartfin_A/Fish_Dartfin_A_LOD1.glb",
+      "bytes": 333540,
+      "sha256": "df624bdcfdaed7eed99cc97ecfc233045c6ccb97a2c1f3bd07bdc6c2811011f3",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 1412,
+      "maxMeshTriangles": 1412,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Dartfin_A/Fish_Dartfin_A_LOD2.glb",
+      "bytes": 271908,
+      "sha256": "df7803f8f6167256bb50691b4071878acf2ae30bad067c8219a4fe76515e0c03",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 916,
+      "maxMeshTriangles": 916,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Glowgill_A/Fish_Glowgill_A.glb",
+      "bytes": 523144,
+      "sha256": "6753bdb338d8465fcd6432285bc33ef508bf776c7c45c412af6e716e6ed31529",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 2276,
+      "maxMeshTriangles": 2276,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Glowgill_A/Fish_Glowgill_A_LOD1.glb",
+      "bytes": 399304,
+      "sha256": "0223641590252ea7d0501e415e8ac98291794e0f03e5ec263bf566b1fd9b2cbd",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 1412,
+      "maxMeshTriangles": 1412,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Glowgill_A/Fish_Glowgill_A_LOD2.glb",
+      "bytes": 337564,
+      "sha256": "ab2782ab1072f843476ea7b2bb792ef64e01abe24d509675ad982a85e78c462f",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 916,
+      "maxMeshTriangles": 916,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Needlefin_A/Fish_Needlefin_A.glb",
+      "bytes": 459784,
+      "sha256": "d4fce479fc47a9020c7500fd24134a4a5786cbbd7c1f2d9f7eee74bfd5f92609",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 2276,
+      "maxMeshTriangles": 2276,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Needlefin_A/Fish_Needlefin_A_LOD1.glb",
+      "bytes": 335580,
+      "sha256": "be22ed1fb746ac32437607affda38a7feef10cc30bad61026035bf77ae007c6e",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 1412,
+      "maxMeshTriangles": 1412,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Needlefin_A/Fish_Needlefin_A_LOD2.glb",
+      "bytes": 274360,
+      "sha256": "ee8161498f57e8012440b2ec6ca56ddd9f0ab9b55c24294b66b0126247af165e",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 916,
+      "maxMeshTriangles": 916,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Pebblefin_A/Fish_Pebblefin_A.glb",
+      "bytes": 451704,
+      "sha256": "f4ecce4b7798fb5c8611481772f48147df212d89830a452a009c7677a3177fd2",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 2156,
+      "maxMeshTriangles": 2156,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD1.glb",
+      "bytes": 333828,
+      "sha256": "af70541bb1b04e82fdb5e8d5bd3f2a752e7a431042066e875d3ce5efdec53e5c",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 1324,
+      "maxMeshTriangles": 1324,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD2.glb",
+      "bytes": 286240,
+      "sha256": "f5940d2430668abffb912800a2847b48f8883a17d4e9ee4e9626dcd776bbda94",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 916,
+      "maxMeshTriangles": 916,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A.glb",
+      "bytes": 552244,
+      "sha256": "53e4db53200307f5c63cb3ae2cc12d193aec014497d619f6f8a20af081c3330e",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 2252,
+      "maxMeshTriangles": 2252,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_LOD1.glb",
+      "bytes": 428612,
+      "sha256": "25799f53ef4a9ee0f2d416b96e93d6f7a98bff8776a529e7b691fd501a165dbe",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 1388,
+      "maxMeshTriangles": 1388,
+      "meshes": 1
+    },
+    {
+      "path": "creatures/Fish_ZebraAngelfish_A/Fish_ZebraAngelfish_A_LOD2.glb",
+      "bytes": 361172,
+      "sha256": "f77cceffcb135021bf6a064868236ad15c30e5ae833b34b062891b1c5fd641cb",
+      "status": "validated low-poly model checkpoint; latest smaller-eye revision pending, not native imported",
+      "triangles": 852,
+      "maxMeshTriangles": 852,
+      "meshes": 1
+    },
+    {
+      "path": "habitats/Habitat_FreshReeds_A.glb",
+      "bytes": 3379940,
+      "sha256": "1fb346fe61865f445e772ccac32fb53c51aa01baff12aa896fd07e9046c99a6d",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 5032,
+      "maxMeshTriangles": 5032,
+      "meshes": 1
+    },
+    {
+      "path": "habitats/Habitat_FreshReeds_A_LOD1.glb",
+      "bytes": 3285292,
+      "sha256": "f95aff5d8af53c86f329107aec35123623cc0d1e120b0f14d3d1ea4815d9baae",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 2254,
+      "maxMeshTriangles": 2254,
+      "meshes": 1
+    },
+    {
+      "path": "habitats/Habitat_GrottoGarden_A.glb",
+      "bytes": 4922532,
+      "sha256": "18a8036818eefaba2382de9536fd573bef443a0a8876f9a1bb3a98407437b352",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 15020,
+      "maxMeshTriangles": 12052,
+      "meshes": 3
+    },
+    {
+      "path": "habitats/Habitat_GrottoGarden_A_LOD1.glb",
+      "bytes": 4653592,
+      "sha256": "38e63fcda0f1bd5066603d9736a56cd6e116727118dd4131d78958ad3b32380a",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 5342,
+      "maxMeshTriangles": 4084,
+      "meshes": 3
+    },
+    {
+      "path": "habitats/Habitat_GrottoGlow_A.glb",
+      "bytes": 4584904,
+      "sha256": "ebbb0f96d62f2598ed3c262dde6a53e60a20d8bf07798daffe9879ad1321479a",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 1492,
+      "maxMeshTriangles": 708,
+      "meshes": 3
+    },
+    {
+      "path": "habitats/Habitat_GrottoGlow_A_LOD1.glb",
+      "bytes": 4538672,
+      "sha256": "52aedd62d05bbeddeb9deb1b74faa92cedd7b4299788bd2befe62156d94b4e08",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 794,
+      "maxMeshTriangles": 322,
+      "meshes": 3
+    },
+    {
+      "path": "habitats/Habitat_ReefGarden_A.glb",
+      "bytes": 4030696,
+      "sha256": "dabb066beca8747002c35bd7e44414ded76086220675a963f5d99581ae34e129",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 20922,
+      "maxMeshTriangles": 15000,
+      "meshes": 3
+    },
+    {
+      "path": "habitats/Habitat_ReefGarden_A_LOD1.glb",
+      "bytes": 3620880,
+      "sha256": "2ab78a9c2cde111c5cf09635ba27eb4bb4a3b3fd304b2969fc0e0345c0020848",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 6846,
+      "maxMeshTriangles": 6814,
+      "meshes": 2
+    },
+    {
+      "path": "habitats/Habitat_ReefGarden_B.glb",
+      "bytes": 4087248,
+      "sha256": "78d72311d1266d88750852b9f8c13fafd97213632130fde1eb9f232f5be320dd",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 25160,
+      "maxMeshTriangles": 14956,
+      "meshes": 3
+    },
+    {
+      "path": "habitats/Habitat_ReefGarden_B_LOD1.glb",
+      "bytes": 3608788,
+      "sha256": "2571cedab207b0f10746a4f0d3fa884f2970ef33afe73618cda191f9aa208b38",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 7316,
+      "maxMeshTriangles": 7284,
+      "meshes": 2
+    },
+    {
+      "path": "habitats/Habitat_ReefHead_A.glb",
+      "bytes": 3917796,
+      "sha256": "c058a9af2f17a9fb674cffac7e4f02f1a08cf61dee1367ceee94e37a6b342c8d",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 19400,
+      "maxMeshTriangles": 15000,
+      "meshes": 3
+    },
+    {
+      "path": "habitats/Habitat_ReefHead_A_LOD1.glb",
+      "bytes": 3553664,
+      "sha256": "5b4d378addfc1abcc50d9d9c22c164449b09ec8966d2854f7d8205d20d1540d0",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 5750,
+      "maxMeshTriangles": 5718,
+      "meshes": 2
+    },
+    {
+      "path": "habitats/Habitat_RootBed_A.glb",
+      "bytes": 3523236,
+      "sha256": "4bfee5100bd5ec972286fcffca6879226b9c14d3596796a2e54fa128757644f5",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 8712,
+      "maxMeshTriangles": 8712,
+      "meshes": 1
+    },
+    {
+      "path": "habitats/Habitat_RootBed_A_LOD1.glb",
+      "bytes": 3305556,
+      "sha256": "23eca14486f29fb441ef7dba35a75f1f9cc002e6a716e0177f019e40ddd6262d",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 2880,
+      "maxMeshTriangles": 2880,
+      "meshes": 1
+    },
+    {
+      "path": "habitats/Habitat_SeaKelp_A.glb",
+      "bytes": 3340580,
+      "sha256": "ba021b085cf0048c152749e4eaaa164dc2c6cdd6c7e12a1d3d76932f2f026f96",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 4846,
+      "maxMeshTriangles": 4846,
+      "meshes": 1
+    },
+    {
+      "path": "habitats/Habitat_SeaKelp_A_LOD1.glb",
+      "bytes": 3262664,
+      "sha256": "7d1c16cadeed9b532c73ba636426f0c2a817c55c0610a9b70759ded1813080ee",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 2116,
+      "maxMeshTriangles": 2116,
+      "meshes": 1
+    },
+    {
+      "path": "habitats/Habitat_ShelfGarden_A.glb",
+      "bytes": 3461368,
+      "sha256": "d589f2624058a79de134579c00bc2bcc8ed144869e600c49c02b7a52a111d881",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 6736,
+      "maxMeshTriangles": 6736,
+      "meshes": 1
+    },
+    {
+      "path": "habitats/Habitat_ShelfGarden_A_LOD1.glb",
+      "bytes": 3307100,
+      "sha256": "e9250f9f935125e585dbdfebd2ab3ca14f82dafb7b84b8e662cdeed5fffaf64a",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 2528,
+      "maxMeshTriangles": 2528,
+      "meshes": 1
+    },
+    {
+      "path": "habitats/Habitat_ShelfGarden_B.glb",
+      "bytes": 3491080,
+      "sha256": "e1b61bf96078b62930b3cc06e3dcf5112a904ba1f13d211b7d941172f1805702",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 7656,
+      "maxMeshTriangles": 7656,
+      "meshes": 1
+    },
+    {
+      "path": "habitats/Habitat_ShelfGarden_B_LOD1.glb",
+      "bytes": 3335660,
+      "sha256": "7a0cd406b7a77bfa0e925b8c2d7d82e9268a0f1cd650fbb4a5afd279182870be",
+      "status": "validated authored ocean model; native import pending",
+      "triangles": 3432,
+      "maxMeshTriangles": 3432,
+      "meshes": 1
+    },
+    {
+      "path": "landmarks/AquaForgeHangar.glb",
+      "bytes": 1013304,
+      "sha256": "cfdde6eb8423a2203d445f4f17127d09857ec0a2efa0673a0edb57fe24e30e86",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 16800,
+      "maxMeshTriangles": 4720,
+      "meshes": 10
+    },
+    {
+      "path": "landmarks/AquaForgeHangar_LOD1.glb",
+      "bytes": 569748,
+      "sha256": "b00fd013580fe0c0f70f425c20d0b7499eb002ad1c5064a690a734d40c2c0e2d",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 9992,
+      "maxMeshTriangles": 4720,
+      "meshes": 10
+    },
+    {
+      "path": "landmarks/Distant_Leviathan_Fossil_A.glb",
+      "bytes": 3448212,
+      "sha256": "4f2c78938a8840abf8a4643901cfc6cb70bdce6cccd91b98b6ce9e229c0d26fc",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 10416,
+      "maxMeshTriangles": 9470,
+      "meshes": 2
+    },
+    {
+      "path": "landmarks/Distant_Leviathan_Fossil_A_LOD1.glb",
+      "bytes": 3212424,
+      "sha256": "b43128cb7e8bce75bbdcc3c14ea4254f40963224fb123d6a703a0dd39196f59d",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 4198,
+      "maxMeshTriangles": 4198,
+      "meshes": 1
+    },
+    {
+      "path": "landmarks/Habitat_FreshBoulder_A.glb",
+      "bytes": 5048612,
+      "sha256": "a0383b9ac13708de76d04def39cac0bf6974993483f7ab23dcb234ad8a30b964",
+      "status": "validated canonical boulder",
+      "triangles": 960,
+      "maxMeshTriangles": 960,
+      "meshes": 1
+    },
+    {
+      "path": "landmarks/Habitat_FreshBoulder_A_LOD1.glb",
+      "bytes": 5048628,
+      "sha256": "067c26ef4737a0536eab7ef1f736b6304e4856fe3bfba4abdbf177a8a59796cd",
+      "status": "validated canonical boulder",
+      "triangles": 960,
+      "maxMeshTriangles": 960,
+      "meshes": 1
+    },
+    {
+      "path": "landmarks/Habitat_FreshLog_A.glb",
+      "bytes": 3144428,
+      "sha256": "39f6e0cc73e9ea9f80082eac080d6e1a980584fa4e3c1dad7ae9a7a11a9f4693",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 3252,
+      "maxMeshTriangles": 3252,
+      "meshes": 1
+    },
+    {
+      "path": "landmarks/Habitat_FreshLog_A_LOD1.glb",
+      "bytes": 3100128,
+      "sha256": "c7c15f66f568956caf3a3d1fcb1c0bc60f8b7896c43222e13357f4183b8179ad",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 1980,
+      "maxMeshTriangles": 1980,
+      "meshes": 1
+    },
+    {
+      "path": "landmarks/Habitat_FreshRootArch_A.glb",
+      "bytes": 6439140,
+      "sha256": "e8cc2b241c459d11fdb8862f7c71382c306aa26a6db7aaf6a302503abc7066da",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 14810,
+      "maxMeshTriangles": 8460,
+      "meshes": 2
+    },
+    {
+      "path": "landmarks/Habitat_FreshRootArch_A_LOD1.glb",
+      "bytes": 5762768,
+      "sha256": "436abf6f9d6b39fffd95744e59a584a89616985ce900e65faa7c4e8a334db213",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 5036,
+      "maxMeshTriangles": 2678,
+      "meshes": 2
+    },
+    {
+      "path": "landmarks/Habitat_GrottoArch_A.glb",
+      "bytes": 3215228,
+      "sha256": "f3086cc9b72dc43b711d22efd6bd24312b2cfcbe0c1b414e0c8ce04b1f9eb194",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 8460,
+      "maxMeshTriangles": 8460,
+      "meshes": 1
+    },
+    {
+      "path": "landmarks/Habitat_GrottoArch_A_LOD1.glb",
+      "bytes": 2658680,
+      "sha256": "7cb43653ba0fbcce682846a9f22cac0b3b2f43ccab08bc2f5781e4bfda765b3c",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 2678,
+      "maxMeshTriangles": 2678,
+      "meshes": 1
+    },
+    {
+      "path": "landmarks/Habitat_ResearchMarker_A.glb",
+      "bytes": 3102780,
+      "sha256": "1caa1f9f54cafe675dedab0112a909a8edde33c921c85487bae7faf9151d13f5",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 1240,
+      "maxMeshTriangles": 1088,
+      "meshes": 2
+    },
+    {
+      "path": "landmarks/Habitat_ResearchMarker_A_LOD1.glb",
+      "bytes": 3069500,
+      "sha256": "a36189f4d3593d7653f86d49f976ac1c16c618d0ac65aef99ad801d3e3e7e78d",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 728,
+      "maxMeshTriangles": 640,
+      "meshes": 2
+    },
+    {
+      "path": "landmarks/Habitat_RootOverhang_A.glb",
+      "bytes": 6438156,
+      "sha256": "eb0726962a48f3a7afd3e78a189da91420cfe8a88f6ec2722c0d5ebc2d78bd26",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 14810,
+      "maxMeshTriangles": 8460,
+      "meshes": 2
+    },
+    {
+      "path": "landmarks/Habitat_RootOverhang_A_LOD1.glb",
+      "bytes": 5763532,
+      "sha256": "21d9fe88ef4d2a0269d6545d2dc243fdcda49bc783c46fec636bdf730a44908d",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 5036,
+      "maxMeshTriangles": 2678,
+      "meshes": 2
+    },
+    {
+      "path": "landmarks/Habitat_SeaArch_A.glb",
+      "bytes": 3205048,
+      "sha256": "e30066168ea727c2fa0abfa2fd396e770868ac5152f3f19f60a560bad93e1aef",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 8460,
+      "maxMeshTriangles": 8460,
+      "meshes": 1
+    },
+    {
+      "path": "landmarks/Habitat_SeaArch_A_LOD1.glb",
+      "bytes": 2653736,
+      "sha256": "a53cdacaf3e97aaa3a5827b7e60b56f00e0244efe2b8b26edb9b6aad8893571a",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 2678,
+      "maxMeshTriangles": 2678,
+      "meshes": 1
+    },
+    {
+      "path": "landmarks/HarborBuoy_A.glb",
+      "bytes": 17408,
+      "sha256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 312,
+      "maxMeshTriangles": 104,
+      "meshes": 5
+    },
+    {
+      "path": "landmarks/HarborBuoy_A_LOD1.glb",
+      "bytes": 14036,
+      "sha256": "91760a1e6db60c40be7f6478532f74ae51a2b229a22bfa3cfd1d95db471ac5ca",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 216,
+      "maxMeshTriangles": 72,
+      "meshes": 5
+    },
+    {
+      "path": "landmarks/IslandResearchKiosk.glb",
+      "bytes": 683968,
+      "sha256": "054f88453d91217d3c978c6e8f6c768dad46a1854c18d369aaf2eaad6f11a6ad",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 11474,
+      "maxMeshTriangles": 2192,
+      "meshes": 9
+    },
+    {
+      "path": "landmarks/IslandResearchKiosk_LOD1.glb",
+      "bytes": 378360,
+      "sha256": "8411579e303f23cf4b328d0d895fa3b1886607fd258a7f84e086d4e4c4de2140",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 6834,
+      "maxMeshTriangles": 1800,
+      "meshes": 9
+    },
+    {
+      "path": "landmarks/IslandServiceKiosk.glb",
+      "bytes": 575620,
+      "sha256": "6690e7e83cd9a4923a8d0be79ae79cad51f8e82dd161b9b9755a01a29bfc5589",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 9432,
+      "maxMeshTriangles": 1856,
+      "meshes": 10
+    },
+    {
+      "path": "landmarks/IslandServiceKiosk_LOD1.glb",
+      "bytes": 319904,
+      "sha256": "3bf0bf9ad68b5d6a02c9e27365d4095133c011528ded0764437399965b392d6e",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 5560,
+      "maxMeshTriangles": 1856,
+      "meshes": 10
+    },
+    {
+      "path": "landmarks/LaunchDockSegment.glb",
+      "bytes": 204068,
+      "sha256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 3276,
+      "maxMeshTriangles": 864,
+      "meshes": 6
+    },
+    {
+      "path": "landmarks/LaunchDockSegment_LOD1.glb",
+      "bytes": 74612,
+      "sha256": "c190f6806400a39a3cf0c97fff0e4cab08560bf9c74952ae0f23683c51bf8a13",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 1036,
+      "maxMeshTriangles": 264,
+      "meshes": 6
+    },
+    {
+      "path": "landmarks/SaltglassGateArch.glb",
+      "bytes": 3824932,
+      "sha256": "1a8d57e9d85f0f120229087dff1eed9fc76c0ecca7043228d12b8fcbe753cfb3",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 14404,
+      "maxMeshTriangles": 6688,
+      "meshes": 3
+    },
+    {
+      "path": "landmarks/SaltglassGateArch_LOD1.glb",
+      "bytes": 3459228,
+      "sha256": "e7a9ca8951c3e04bbad0e1453ba62ff9d0b4a5d7243e1bc214268ef591bc023e",
+      "status": "validated authored ocean landmark/hub artwork, native import pending",
+      "triangles": 8580,
+      "maxMeshTriangles": 6688,
+      "meshes": 3
+    },
+    {
+      "path": "proof/creatures/CREATURE_ART_MANIFEST.json",
+      "bytes": 74040,
+      "sha256": "8800920c34214a595d474fade6322555337c2ebaebc3a93576888c7d7847ffab",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/habitats/DeepCrystalMaterialVerification.json",
+      "bytes": 1004,
+      "sha256": "04e162c7ed209dc6d1ce26c4c04e138340d8c4d38d5fb7321f05166653d600b2",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/habitats/DeepCrystalRenderColorQC.json",
+      "bytes": 470,
+      "sha256": "747d382940de26585c064b0c7b4902f454c3f49632ab9e4b20acff26bd162f3e",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/habitats/DeepCrystal_StudioIntegration.json",
+      "bytes": 1878,
+      "sha256": "8d5cde999c0c30a5d6b8e298f32c94373df15e9142ef72964681bd31c5bf0a43",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/habitats/README.md",
+      "bytes": 8795,
+      "sha256": "d9e5a5fb3d24067e2153faa870b3d19d030b97916ad534d2c55ec02db0985695",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/habitats/reef_import_manifest.json",
+      "bytes": 48534,
+      "sha256": "63753c1db1f1e3dd2c39ab10293167b095a1cb5c2b58808037bb23d4cc50af08",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/habitats/reef_reimport_report.json",
+      "bytes": 2911,
+      "sha256": "29825dc915da60b4a4a8b0460d30c742db225b9d2dabb351ff18e7dd112b3bd6",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/landmarks/ART_HANDOFF.md",
+      "bytes": 5113,
+      "sha256": "ac09604f6dade6e81d08dc17bc627ee33857e065b3c7181b8bcbac255d9594cb",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/landmarks/hub_roof_and_npc_clearance.json",
+      "bytes": 1047,
+      "sha256": "c4d549e90a08083a7a7a50e525abcff2579bbfdd33ca0919a82dbf6494de5260",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/landmarks/net_size_fit_verification.json",
+      "bytes": 4519,
+      "sha256": "00dbe4a7115c44df0e002f1801e29d00f0436cf7704fef9cb7b6dcca247cec2e",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/landmarks/selected_art_handoff_manifest.json",
+      "bytes": 29473,
+      "sha256": "76ff2746e26583acad5d5b362223d1eea5fcd7d90286727cb47a9509c836187f",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/landmarks/static_art_binary_verification.json",
+      "bytes": 26747,
+      "sha256": "ced5a8182f4c462d21613d2b80b74bc2fd05635f301a610aaca26d587038ddad",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/GUPPY_01/GUPPY_01_LOD1_proof.json",
+      "bytes": 1312,
+      "sha256": "1ed29c4cccafea6f421ab3f9a1439e760c933cb4e083cfa46e54d1f035d33dca",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/GUPPY_01/GUPPY_01_LOD1_reimport.json",
+      "bytes": 396,
+      "sha256": "fa6c4d2c9b9822169efc342ab6e38cb40cac298a80a9f7fc99a2c2a82fc498b9",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/GUPPY_01/GUPPY_01_LOD1_rig.json",
+      "bytes": 4012479,
+      "sha256": "658d13f6381e2e7990afb5385a36012ee7b014df0c29084da2fa22eefa8dcea6",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/GUPPY_01/GUPPY_01_proof.json",
+      "bytes": 1307,
+      "sha256": "596cc136423aed37231ca94b4b5bb12c3994335522a8da2779eee7f496bd25ef",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/GUPPY_01/GUPPY_01_reimport.json",
+      "bytes": 391,
+      "sha256": "b1144ad848c4ed1175c06a3c24692b6c041076c628238d561f0384a5fa76ba23",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/GUPPY_01/GUPPY_01_rig.json",
+      "bytes": 4162287,
+      "sha256": "0d1d0451f50533003e6bc4c4af17b6a3ff089c1856daa3de635c7c4ce9c0a93b",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/GUPPY_01/MenuGuppyModel_proof.json",
+      "bytes": 335,
+      "sha256": "e6c5d50485b6d261c5c53504c88b27e6aab5ca8311def60606c6584b83edd459",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/KRAKEN_04/KRAKEN_04_LOD1_proof.json",
+      "bytes": 1430,
+      "sha256": "654c2943bd59b254e626ba8cfd17d77c379bc67d0425a6ca331ae7ebb14308ae",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/KRAKEN_04/KRAKEN_04_LOD1_reimport.json",
+      "bytes": 390,
+      "sha256": "c1057511d397887b701cdbe69c8f9a417bcaf59e5d20b71cb75196c92da9678c",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/KRAKEN_04/KRAKEN_04_LOD1_rig.json",
+      "bytes": 1077147,
+      "sha256": "c2f3d15b418d16bfce3f2e8b7d2043cc65e2c8788ad749a3ded3a87155f0b31c",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/KRAKEN_04/KRAKEN_04_proof.json",
+      "bytes": 1425,
+      "sha256": "8906bced2377175c1dbd9d509e749ca4b268b4bd9298263bdfab1c98869b8118",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/KRAKEN_04/KRAKEN_04_reimport.json",
+      "bytes": 385,
+      "sha256": "d692e20606b49bd118bed55a5cf118c6e626802eb3a7b192bef7da2d3e09aefc",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/KRAKEN_04/KRAKEN_04_rig.json",
+      "bytes": 1178272,
+      "sha256": "7d4919b3d55c56efcd9e33ddec9f6c4dc2ebb4397008155fff708937db326e0d",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/MANTA_02/MANTA_02_LOD1_proof.json",
+      "bytes": 1271,
+      "sha256": "63fae2d77ea4c1bdeeadf95c7ce90e463534f61a3bfbdea64e77bb36b981ce96",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/MANTA_02/MANTA_02_LOD1_reimport.json",
+      "bytes": 392,
+      "sha256": "d71900663ae275ed6214134a36ebc585f95c40af765913ee95fcc790eb2aa697",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/MANTA_02/MANTA_02_LOD1_rig.json",
+      "bytes": 1173201,
+      "sha256": "c437748baa5d680cf04668fbb355107d4880f7f3f6c86ee56903ea634192d044",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/MANTA_02/MANTA_02_proof.json",
+      "bytes": 1266,
+      "sha256": "3f6a35f71e69ae34d0c3a90f2ed8bf02272010df24b8bd330543d1e936da3206",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/MANTA_02/MANTA_02_reimport.json",
+      "bytes": 387,
+      "sha256": "a9f461070798931fdcf5105a00ee790b7ffaf6aedaa043de2b0a3f121f2a16d2",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/MANTA_02/MANTA_02_rig.json",
+      "bytes": 1173576,
+      "sha256": "5a30c52146ff3df9174e6c18c991bec26ca38a03b24fe92bf391ec5c1af46822",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/TORTOISE_03/TORTOISE_03_LOD1_proof.json",
+      "bytes": 1500,
+      "sha256": "0271bc4ed6ca50c83cb62df3ac0a08041b4a97403bc9ab4ee6dad0e075ada6ba",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/TORTOISE_03/TORTOISE_03_LOD1_reimport.json",
+      "bytes": 394,
+      "sha256": "dafe54abe55866883297e77303e87e0f13b5b27f1fd5aa1e700a558bec674de2",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/TORTOISE_03/TORTOISE_03_LOD1_rig.json",
+      "bytes": 1065234,
+      "sha256": "7e845d6f634884331d30dd6efc7a0bfb7ea6e3feb8c4088cb3de87374ddb3ef6",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/TORTOISE_03/TORTOISE_03_proof.json",
+      "bytes": 1495,
+      "sha256": "cd352a76487fe75b264b1bf31ae30a8d93b3358c5a04324a9bd7d41399025e98",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/TORTOISE_03/TORTOISE_03_reimport.json",
+      "bytes": 390,
+      "sha256": "226af02a0dde550a8be61bc6c63cefcb6c109d519b351f789bc04c9c235d4db9",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/submarines/TORTOISE_03/TORTOISE_03_rig.json",
+      "bytes": 1141436,
+      "sha256": "90c6abf1f02fbd0084147efd13619a3248e36d2c53767926a47c216737012971",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/terrain/Boulder_CollisionCandidate.json",
+      "bytes": 1205,
+      "sha256": "1caf14d9c7a6087df4d7ffa34e39ba4dc01b36af331ffbbee02048b53de9fe88",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/terrain/MaterialStyleGeometryProof.json",
+      "bytes": 197,
+      "sha256": "8dafe9de128eedbd9edf688fbdf99698891b09011e8db8a2b1e732be67843b06",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/terrain/Terrain_BinaryVerification_AllLODs.json",
+      "bytes": 2641407,
+      "sha256": "176b8dcb1710161053fa8ece85f3c5243423b75452581709580bad7df5b4ac78",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/terrain/Terrain_CollisionCandidateVerification.json",
+      "bytes": 422,
+      "sha256": "17c627ad89bc5aceebc875918605ea7434875a03b27655e695f016637754d762",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/terrain/Terrain_Handoff.md",
+      "bytes": 7766,
+      "sha256": "c150670af489c5158a44ec6738572a25b0ff0068010cde79cf1e6d905fceef61",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/terrain/Terrain_LOD_Validation.json",
+      "bytes": 259988,
+      "sha256": "0a8630db6b6e2f626e3817f1aab8753d46cc88fdb39bcbe8ac621b866d2f5d7a",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "proof/terrain/Terrain_RegionalVerification.json",
+      "bytes": 2778,
+      "sha256": "a254c43f1ea3ad1d101ba66ea1cf8d402d314120af30e4b6da2c12318eaf5c80",
+      "status": "validation/documentation only",
+      "triangles": null,
+      "maxMeshTriangles": null,
+      "meshes": null
+    },
+    {
+      "path": "review_snapshot/submarines/GUPPY_01/GUPPY_01.glb",
+      "bytes": 5923096,
+      "sha256": "931b0824402c5c183c267dcfeaca4552300b2c2e0a020285a35d39f85f13d199",
+      "status": "previous verified complete model, stylization/shape/front glass and slots rework pending; review only",
+      "triangles": 83598,
+      "maxMeshTriangles": 5794,
+      "meshes": 208
+    },
+    {
+      "path": "review_snapshot/submarines/GUPPY_01/GUPPY_01_LOD1.glb",
+      "bytes": 5104344,
+      "sha256": "f6931f4de85fdbe2e15f84c05cf889cfa4d9f8ff603b8e15a9dfc235b4c395dc",
+      "status": "previous verified complete model, stylization/shape/front glass and slots rework pending; review only",
+      "triangles": 50400,
+      "maxMeshTriangles": 4352,
+      "meshes": 194
+    },
+    {
+      "path": "review_snapshot/submarines/GUPPY_01/MenuGuppyModel.glb",
+      "bytes": 5867952,
+      "sha256": "464410a0a7f192bc470a3d904d448344c7814f1f10a3b11213291ad191f0b150",
+      "status": "previous verified complete model, stylization/shape/front glass and slots rework pending; review only",
+      "triangles": 83598,
+      "maxMeshTriangles": 5794,
+      "meshes": 208
+    },
+    {
+      "path": "review_snapshot/submarines/KRAKEN_04/KRAKEN_04.glb",
+      "bytes": 5928900,
+      "sha256": "3f612dab7a0d806946a1e26d11d08b1efb989fde07b56cdbf8980d41718a6bdc",
+      "status": "previous verified complete model, stylization/shape/front glass and slots rework pending; review only",
+      "triangles": 91604,
+      "maxMeshTriangles": 5184,
+      "meshes": 208
+    },
+    {
+      "path": "review_snapshot/submarines/KRAKEN_04/KRAKEN_04_LOD1.glb",
+      "bytes": 4874524,
+      "sha256": "6861f6120843846508256c422fe8560690e458faa6b3a2a2c7d0ce9187d82384",
+      "status": "previous verified complete model, stylization/shape/front glass and slots rework pending; review only",
+      "triangles": 49304,
+      "maxMeshTriangles": 5184,
+      "meshes": 180
+    },
+    {
+      "path": "review_snapshot/submarines/MANTA_02/MANTA_02.glb",
+      "bytes": 5057748,
+      "sha256": "33735aa4ad52e021c843d3a91b280efe0b21f9e9166bf4da8295b602521a8e3d",
+      "status": "previous verified complete model, stylization/shape/front glass and slots rework pending; review only",
+      "triangles": 68702,
+      "maxMeshTriangles": 4352,
+      "meshes": 160
+    },
+    {
+      "path": "review_snapshot/submarines/MANTA_02/MANTA_02_LOD1.glb",
+      "bytes": 4536304,
+      "sha256": "3425d2aebd4ef8df6416583746923521c34bb4a614d90f82cddbc8a2c65553e9",
+      "status": "previous verified complete model, stylization/shape/front glass and slots rework pending; review only",
+      "triangles": 47114,
+      "maxMeshTriangles": 4352,
+      "meshes": 160
+    },
+    {
+      "path": "review_snapshot/submarines/TORTOISE_03/TORTOISE_03.glb",
+      "bytes": 6104812,
+      "sha256": "4db4a92da888d808dc6081adf99ba8f5bcfeb14a0dbaedc79ec116510bff4298",
+      "status": "previous verified complete model, stylization/shape/front glass and slots rework pending; review only",
+      "triangles": 101960,
+      "maxMeshTriangles": 6040,
+      "meshes": 239
+    },
+    {
+      "path": "review_snapshot/submarines/TORTOISE_03/TORTOISE_03_LOD1.glb",
+      "bytes": 4934932,
+      "sha256": "42f9476e405e7348ed96812a351f6f0c9a019c2577beb293728a2c947f27a587",
+      "status": "previous verified complete model, stylization/shape/front glass and slots rework pending; review only",
+      "triangles": 56156,
+      "maxMeshTriangles": 4352,
+      "meshes": 218
+    },
+    {
+      "path": "terrain/proposed_collision/ProposedTerrainCollisionOnly.glb",
+      "bytes": 19957816,
+      "sha256": "2750e07790e79ef745675b16f4ddd387f19e80bbf19484d8d83438389d7021a3",
+      "status": "candidate collision proof only; DO NOT enable before integration",
+      "triangles": 240354,
+      "maxMeshTriangles": 230,
+      "meshes": 1850
+    },
+    {
+      "path": "terrain/regions/LOD1/DeepGrotto_LOD1.glb",
+      "bytes": 19022952,
+      "sha256": "6818a93db9e496d1c9e4191acb74251e749503c62fb0b8b3929fdc05e1147c11",
+      "status": "validated authored terrain; collision & import integration pending",
+      "triangles": 130246,
+      "maxMeshTriangles": 2422,
+      "meshes": 132
+    },
+    {
+      "path": "terrain/regions/LOD1/Rootmaze_LOD1.glb",
+      "bytes": 11941928,
+      "sha256": "760f6160e224bd5abf0ea5dd8fc7082d8a875e81cf4d7d35b87dd298c149fe23",
+      "status": "validated authored terrain; collision & import integration pending",
+      "triangles": 60104,
+      "maxMeshTriangles": 1704,
+      "meshes": 85
+    },
+    {
+      "path": "terrain/regions/LOD1/SaltglassReach_LOD1.glb",
+      "bytes": 16225856,
+      "sha256": "47455dffc3d9aafdb248c7f3d3be40c1f08b26ac4a58ba810ed5bab17e0dd1c0",
+      "status": "validated authored terrain; collision & import integration pending",
+      "triangles": 82558,
+      "maxMeshTriangles": 4896,
+      "meshes": 109
+    },
+    {
+      "path": "terrain/regions/LOD1/Sunlit_and_Apron_LOD1.glb",
+      "bytes": 14510520,
+      "sha256": "198b00c547a71840d59f68dcc16b8ec5025b5e61314c6c3aca7d010ac5aea6ec",
+      "status": "validated authored terrain; collision & import integration pending",
+      "triangles": 105098,
+      "maxMeshTriangles": 2876,
+      "meshes": 121
+    },
+    {
+      "path": "terrain/regions/Near/DeepGrotto.glb",
+      "bytes": 34533548,
+      "sha256": "7c79b53deb8fa36247b4b67a3a095df83ae9fa119e293636cd70338b78300e5f",
+      "status": "validated authored terrain; collision & import integration pending",
+      "triangles": 377508,
+      "maxMeshTriangles": 3028,
+      "meshes": 227
+    },
+    {
+      "path": "terrain/regions/Near/Rootmaze.glb",
+      "bytes": 21146100,
+      "sha256": "ef0605be6cb8aa19412dc91b7612a6614400b52b87f401debb55b2c580f9d821",
+      "status": "validated authored terrain; collision & import integration pending",
+      "triangles": 198120,
+      "maxMeshTriangles": 2960,
+      "meshes": 143
+    },
+    {
+      "path": "terrain/regions/Near/SaltglassReach.glb",
+      "bytes": 25514688,
+      "sha256": "e19ee12c82c7dd5b077e1257052e3d3c93d945240e7cca4c875e0d6967897cef",
+      "status": "validated authored terrain; collision & import integration pending",
+      "triangles": 225912,
+      "maxMeshTriangles": 4896,
+      "meshes": 136
+    },
+    {
+      "path": "terrain/regions/Near/Sunlit_and_Apron.glb",
+      "bytes": 24390632,
+      "sha256": "6ff91e81313f987f74e9f94d957cf313c3614fabfd2de57a11551cdcf7f8d691",
+      "status": "validated authored terrain; collision & import integration pending",
+      "triangles": 254102,
+      "maxMeshTriangles": 3028,
+      "meshes": 166
+    }
+  ]
+}

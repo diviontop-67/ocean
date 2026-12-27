@@ -1,0 +1,40 @@
+{
+  "Components": [
+    {
+      "Name": "Boulder_CollisionCandidate_01_01",
+      "Vertices": 96,
+      "Triangles": 188,
+      "ExteriorFaceCenterSamples": 1,
+      "MaxSampleOutsideVisualUnion": 0.014452475123107433
+    },
+    {
+      "Name": "Boulder_CollisionCandidate_02_01",
+      "Vertices": 32,
+      "Triangles": 60,
+      "ExteriorFaceCenterSamples": 52,
+      "MaxSampleOutsideVisualUnion": 0.568467915058136
+    },
+    {
+      "Name": "Boulder_CollisionCandidate_02_02",
+      "Vertices": 42,
+      "Triangles": 80,
+      "ExteriorFaceCenterSamples": 53,
+      "MaxSampleOutsideVisualUnion": 0.7194315791130066
+    },
+    {
+      "Name": "Boulder_CollisionCandidate_02_03",
+      "Vertices": 50,
+      "Triangles": 96,
+      "ExteriorFaceCenterSamples": 80,
+      "MaxSampleOutsideVisualUnion": 0.6415103673934937
+    },
+    {
+      "Name": "Boulder_CollisionCandidate_03_01",
+      "Vertices": 86,
+      "Triangles": 168,
+      "ExteriorFaceCenterSamples": 18,
+      "MaxSampleOutsideVisualUnion": 0.15467137098312378
+    }
+  ],
+  "Scope": "Optional exact local-source convex hulls, not native-tested and not enabling/replacing runtime box now. Pivot origin, same canonical site yaw/scale."
+}
