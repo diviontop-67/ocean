@@ -1,0 +1,1101 @@
+{
+  "Models": {
+    "Landmark_BrokenPedestal_A": {
+      "Key": "Landmark_BrokenPedestal_A",
+      "Triangles": 4472,
+      "MeshMax": 2544,
+      "PrimitiveMax": 2544,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 164
+        },
+        {
+          "Name": "Structure",
+          "Triangles": 1464
+        },
+        {
+          "Name": "Ecology",
+          "Triangles": 2544
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 300
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas_Normal",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "347d0930d3ec83431b17fd3b49509c464311d514eb598501adb3e4b50c7aa774"
+        },
+        {
+          "Name": "ArchitectureAtlas_BaseColor",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "7fc5105511c7270fa8c2e8412c5be7d7bd61ce7cda9c5b1262d7b7112cb5b93e"
+        },
+        {
+          "Name": "ArchitectureAtlas_Roughness",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "0898ec262ef06a9dede65eaca4fa120e9d47144d65b41abe1c0e3f62a2666e33"
+        }
+      ],
+      "Minimum": [
+        -3.6961522102355957,
+        -0.11820013076066971,
+        -2.4009931087493896
+      ],
+      "Maximum": [
+        3.852020263671875,
+        2.1045944690704346,
+        2.833514451980591
+      ],
+      "Radius": 3.9198014736175537,
+      "Height": 2.1045944690704346,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "8161aa8f9d31857ffe285f39c4fa4cb4e989e76649c7a17c9e6c10e86594c494",
+      "Bytes": 1153668,
+      "ComponentCount": 51,
+      "Zone": "SunlitShelf"
+    },
+    "Landmark_BrokenPedestal_A_LOD1": {
+      "Key": "Landmark_BrokenPedestal_A_LOD1",
+      "Triangles": 2032,
+      "MeshMax": 1080,
+      "PrimitiveMax": 1080,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 68
+        },
+        {
+          "Name": "Structure",
+          "Triangles": 1080
+        },
+        {
+          "Name": "Ecology",
+          "Triangles": 704
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 180
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas512_Normal",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "7c45bcd94fea60c29d41ee4cc576ff1e801b59a0c16ef651246082c2f8479a4d"
+        },
+        {
+          "Name": "ArchitectureAtlas512_BaseColor",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c1fbdcfe0ab1bbe913e8e29fd0bb15061d24122a1ba3e3e8b7335b47f17ac094"
+        },
+        {
+          "Name": "ArchitectureAtlas512_Roughness",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c2b35f2b15185e2383af5e14766c522c54a5809c73140e71dfe692be23cc8fc3"
+        }
+      ],
+      "Minimum": [
+        -3.713106155395508,
+        -0.11807810515165329,
+        -2.337263584136963
+      ],
+      "Maximum": [
+        3.8513946533203125,
+        2.1045944690704346,
+        2.6627097129821777
+      ],
+      "Radius": 3.9191677570343018,
+      "Height": 2.1045944690704346,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "c118c6c8c235eebe5dfa9d6ef3879059df533875f200f61d3c0849649a8ac5e8",
+      "Bytes": 495408,
+      "ComponentCount": 37,
+      "Zone": "SunlitShelf"
+    },
+    "Landmark_DeepGeode_A": {
+      "Key": "Landmark_DeepGeode_A",
+      "Triangles": 9242,
+      "MeshMax": 6292,
+      "PrimitiveMax": 6292,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 492
+        },
+        {
+          "Name": "GeodeShell",
+          "Triangles": 6292
+        },
+        {
+          "Name": "Crystal",
+          "Triangles": 1802
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 656
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas_Normal",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "347d0930d3ec83431b17fd3b49509c464311d514eb598501adb3e4b50c7aa774"
+        },
+        {
+          "Name": "ArchitectureAtlas_BaseColor",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "7fc5105511c7270fa8c2e8412c5be7d7bd61ce7cda9c5b1262d7b7112cb5b93e"
+        },
+        {
+          "Name": "ArchitectureAtlas_Roughness",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "0898ec262ef06a9dede65eaca4fa120e9d47144d65b41abe1c0e3f62a2666e33"
+        },
+        {
+          "Name": "ArchitectureAtlas_Emissive",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "7df2454e450d5e52bf7448b7481f13ded03b7132aa34d8910483b3916434709e"
+        }
+      ],
+      "Minimum": [
+        -7.678157329559326,
+        -0.22262334823608398,
+        -3.8876492977142334
+      ],
+      "Maximum": [
+        8.228602409362793,
+        9.253082275390625,
+        3.5873239040374756
+      ],
+      "Radius": 8.233128547668457,
+      "Height": 9.253082275390625,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "e5903637a5c466b429a1772aa2ee07e5824e4061bce1beb8cd58b11a4419169b",
+      "Bytes": 1593572,
+      "ComponentCount": 97,
+      "Zone": "DeepGrotto"
+    },
+    "Landmark_DeepGeode_A_LOD1": {
+      "Key": "Landmark_DeepGeode_A_LOD1",
+      "Triangles": 3888,
+      "MeshMax": 2460,
+      "PrimitiveMax": 2460,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 204
+        },
+        {
+          "Name": "GeodeShell",
+          "Triangles": 2460
+        },
+        {
+          "Name": "Crystal",
+          "Triangles": 952
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 272
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas512_Normal",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "7c45bcd94fea60c29d41ee4cc576ff1e801b59a0c16ef651246082c2f8479a4d"
+        },
+        {
+          "Name": "ArchitectureAtlas512_BaseColor",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c1fbdcfe0ab1bbe913e8e29fd0bb15061d24122a1ba3e3e8b7335b47f17ac094"
+        },
+        {
+          "Name": "ArchitectureAtlas512_Roughness",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c2b35f2b15185e2383af5e14766c522c54a5809c73140e71dfe692be23cc8fc3"
+        },
+        {
+          "Name": "ArchitectureAtlas512_Emissive",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "6fe5aa534986d821d20073bcb7e63419132826dcc568c5459ed51dedc79be4be"
+        }
+      ],
+      "Minimum": [
+        -7.6567511558532715,
+        -0.2207675576210022,
+        -3.6591460704803467
+      ],
+      "Maximum": [
+        8.265457153320312,
+        9.25255298614502,
+        3.552964687347412
+      ],
+      "Radius": 8.276808738708496,
+      "Height": 9.25255298614502,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "8d232743712484a1c6c4681026a3953c443e796c1a724e85829d5a9f7cd1cfdc",
+      "Bytes": 673192,
+      "ComponentCount": 76,
+      "Zone": "DeepGrotto"
+    },
+    "Landmark_FallenStela_A": {
+      "Key": "Landmark_FallenStela_A",
+      "Triangles": 3090,
+      "MeshMax": 2016,
+      "PrimitiveMax": 2016,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 164
+        },
+        {
+          "Name": "Structure",
+          "Triangles": 300
+        },
+        {
+          "Name": "CarvedRelief",
+          "Triangles": 310
+        },
+        {
+          "Name": "Ecology",
+          "Triangles": 2016
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 300
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas_Normal",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "347d0930d3ec83431b17fd3b49509c464311d514eb598501adb3e4b50c7aa774"
+        },
+        {
+          "Name": "ArchitectureAtlas_BaseColor",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "7fc5105511c7270fa8c2e8412c5be7d7bd61ce7cda9c5b1262d7b7112cb5b93e"
+        },
+        {
+          "Name": "ArchitectureAtlas_Roughness",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "0898ec262ef06a9dede65eaca4fa120e9d47144d65b41abe1c0e3f62a2666e33"
+        }
+      ],
+      "Minimum": [
+        -3.5031049251556396,
+        -0.2678256630897522,
+        -2.7187845706939697
+      ],
+      "Maximum": [
+        4.149367809295654,
+        3.755772829055786,
+        2.7234742641448975
+      ],
+      "Radius": 4.152531147003174,
+      "Height": 3.755772829055786,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "5a7ad682f26443969f378155aa960a2a8cc82195fa5fc9023dae7cab6c6c341f",
+      "Bytes": 1067476,
+      "ComponentCount": 40,
+      "Zone": "SunlitShelf"
+    },
+    "Landmark_FallenStela_A_LOD1": {
+      "Key": "Landmark_FallenStela_A_LOD1",
+      "Triangles": 1446,
+      "MeshMax": 588,
+      "PrimitiveMax": 588,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 68
+        },
+        {
+          "Name": "Structure",
+          "Triangles": 300
+        },
+        {
+          "Name": "CarvedRelief",
+          "Triangles": 310
+        },
+        {
+          "Name": "Ecology",
+          "Triangles": 588
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 180
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas512_Normal",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "7c45bcd94fea60c29d41ee4cc576ff1e801b59a0c16ef651246082c2f8479a4d"
+        },
+        {
+          "Name": "ArchitectureAtlas512_BaseColor",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c1fbdcfe0ab1bbe913e8e29fd0bb15061d24122a1ba3e3e8b7335b47f17ac094"
+        },
+        {
+          "Name": "ArchitectureAtlas512_Roughness",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c2b35f2b15185e2383af5e14766c522c54a5809c73140e71dfe692be23cc8fc3"
+        }
+      ],
+      "Minimum": [
+        -3.2602572441101074,
+        -0.2992425560951233,
+        -2.6648826599121094
+      ],
+      "Maximum": [
+        4.086519241333008,
+        3.7655489444732666,
+        2.5718154907226562
+      ],
+      "Radius": 4.160754203796387,
+      "Height": 3.7655489444732666,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "ef5f756c4dab96e3bf871e31b0eb11117bdff2ef247d4bd7322d96392153e7be",
+      "Bytes": 458540,
+      "ComponentCount": 29,
+      "Zone": "SunlitShelf"
+    },
+    "Landmark_RootmazeMonolith_A": {
+      "Key": "Landmark_RootmazeMonolith_A",
+      "Triangles": 6086,
+      "MeshMax": 4504,
+      "PrimitiveMax": 4504,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 328
+        },
+        {
+          "Name": "Structure",
+          "Triangles": 420
+        },
+        {
+          "Name": "CarvedRelief",
+          "Triangles": 354
+        },
+        {
+          "Name": "Ecology",
+          "Triangles": 4504
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 480
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas_Normal",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "347d0930d3ec83431b17fd3b49509c464311d514eb598501adb3e4b50c7aa774"
+        },
+        {
+          "Name": "ArchitectureAtlas_BaseColor",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "7fc5105511c7270fa8c2e8412c5be7d7bd61ce7cda9c5b1262d7b7112cb5b93e"
+        },
+        {
+          "Name": "ArchitectureAtlas_Roughness",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "0898ec262ef06a9dede65eaca4fa120e9d47144d65b41abe1c0e3f62a2666e33"
+        }
+      ],
+      "Minimum": [
+        -5.536587238311768,
+        -0.23239582777023315,
+        -3.4466793537139893
+      ],
+      "Maximum": [
+        4.769309043884277,
+        8.96647834777832,
+        2.940455198287964
+      ],
+      "Radius": 5.609873294830322,
+      "Height": 8.96647834777832,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "b5845924cbe48c6af3f57152c7843160992856e6edaffaad5cf510a6a8b095c1",
+      "Bytes": 1227116,
+      "ComponentCount": 77,
+      "Zone": "Rootmaze"
+    },
+    "Landmark_RootmazeMonolith_A_LOD1": {
+      "Key": "Landmark_RootmazeMonolith_A_LOD1",
+      "Triangles": 2664,
+      "MeshMax": 1544,
+      "PrimitiveMax": 1544,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 136
+        },
+        {
+          "Name": "Structure",
+          "Triangles": 420
+        },
+        {
+          "Name": "CarvedRelief",
+          "Triangles": 324
+        },
+        {
+          "Name": "Ecology",
+          "Triangles": 1544
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 240
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas512_Normal",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "7c45bcd94fea60c29d41ee4cc576ff1e801b59a0c16ef651246082c2f8479a4d"
+        },
+        {
+          "Name": "ArchitectureAtlas512_BaseColor",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c1fbdcfe0ab1bbe913e8e29fd0bb15061d24122a1ba3e3e8b7335b47f17ac094"
+        },
+        {
+          "Name": "ArchitectureAtlas512_Roughness",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c2b35f2b15185e2383af5e14766c522c54a5809c73140e71dfe692be23cc8fc3"
+        }
+      ],
+      "Minimum": [
+        -5.536535739898682,
+        -0.2566035985946655,
+        -3.4549062252044678
+      ],
+      "Maximum": [
+        4.7531514167785645,
+        8.96647834777832,
+        3.0155904293060303
+      ],
+      "Radius": 5.609873294830322,
+      "Height": 8.96647834777832,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "b927d6e865ee29b025bdbee619171913991da804951d6d93115ae2f12be2db62",
+      "Bytes": 517392,
+      "ComponentCount": 55,
+      "Zone": "Rootmaze"
+    },
+    "Landmark_SaltglassShrine_A": {
+      "Key": "Landmark_SaltglassShrine_A",
+      "Triangles": 11966,
+      "MeshMax": 6924,
+      "PrimitiveMax": 6924,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 492
+        },
+        {
+          "Name": "Structure",
+          "Triangles": 6924
+        },
+        {
+          "Name": "Ecology",
+          "Triangles": 3650
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 900
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas_Normal",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "347d0930d3ec83431b17fd3b49509c464311d514eb598501adb3e4b50c7aa774"
+        },
+        {
+          "Name": "ArchitectureAtlas_BaseColor",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "7fc5105511c7270fa8c2e8412c5be7d7bd61ce7cda9c5b1262d7b7112cb5b93e"
+        },
+        {
+          "Name": "ArchitectureAtlas_Roughness",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "0898ec262ef06a9dede65eaca4fa120e9d47144d65b41abe1c0e3f62a2666e33"
+        }
+      ],
+      "Minimum": [
+        -6.87467098236084,
+        -0.19196172058582306,
+        -5.293881893157959
+      ],
+      "Maximum": [
+        7.243442535400391,
+        7.732156276702881,
+        4.346901893615723
+      ],
+      "Radius": 7.442010879516602,
+      "Height": 7.732156276702881,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "ad45743b86dae301131966b755e4084621105243585bd36e2256b97f66f4a31a",
+      "Bytes": 1551384,
+      "ComponentCount": 181,
+      "Zone": "SaltglassReach"
+    },
+    "Landmark_SaltglassShrine_A_LOD1": {
+      "Key": "Landmark_SaltglassShrine_A_LOD1",
+      "Triangles": 7836,
+      "MeshMax": 5932,
+      "PrimitiveMax": 5932,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 204
+        },
+        {
+          "Name": "Structure",
+          "Triangles": 5932
+        },
+        {
+          "Name": "Ecology",
+          "Triangles": 1280
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 420
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas512_Normal",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "7c45bcd94fea60c29d41ee4cc576ff1e801b59a0c16ef651246082c2f8479a4d"
+        },
+        {
+          "Name": "ArchitectureAtlas512_BaseColor",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c1fbdcfe0ab1bbe913e8e29fd0bb15061d24122a1ba3e3e8b7335b47f17ac094"
+        },
+        {
+          "Name": "ArchitectureAtlas512_Roughness",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c2b35f2b15185e2383af5e14766c522c54a5809c73140e71dfe692be23cc8fc3"
+        }
+      ],
+      "Minimum": [
+        -6.87467098236084,
+        -0.19095812737941742,
+        -5.057246208190918
+      ],
+      "Maximum": [
+        7.492727279663086,
+        7.732489109039307,
+        4.054450988769531
+      ],
+      "Radius": 7.548981189727783,
+      "Height": 7.732489109039307,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "cbd4818d3399078dbac137c9d886aa7c74e6b1626ee0ad4359616a951c4244d6",
+      "Bytes": 843776,
+      "ComponentCount": 128,
+      "Zone": "SaltglassReach"
+    },
+    "Landmark_SunkenSkiff_A": {
+      "Key": "Landmark_SunkenSkiff_A",
+      "Triangles": 10924,
+      "MeshMax": 5648,
+      "PrimitiveMax": 5648,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 984
+        },
+        {
+          "Name": "Timber",
+          "Triangles": 2088
+        },
+        {
+          "Name": "Planking",
+          "Triangles": 1904
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 300
+        },
+        {
+          "Name": "Ecology",
+          "Triangles": 5648
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas_Normal",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "347d0930d3ec83431b17fd3b49509c464311d514eb598501adb3e4b50c7aa774"
+        },
+        {
+          "Name": "ArchitectureAtlas_BaseColor",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "7fc5105511c7270fa8c2e8412c5be7d7bd61ce7cda9c5b1262d7b7112cb5b93e"
+        },
+        {
+          "Name": "ArchitectureAtlas_Roughness",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "0898ec262ef06a9dede65eaca4fa120e9d47144d65b41abe1c0e3f62a2666e33"
+        }
+      ],
+      "Minimum": [
+        -6.913955211639404,
+        -0.18898427486419678,
+        -3.6232638359069824
+      ],
+      "Maximum": [
+        7.567230701446533,
+        3.220367908477783,
+        3.8064069747924805
+      ],
+      "Radius": 7.575860500335693,
+      "Height": 3.220367908477783,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "e32742a6d01dee8738028c9d92a93edaafb7e1ee5c69e2d5d263d5bf771026c1",
+      "Bytes": 1513028,
+      "ComponentCount": 159,
+      "Zone": "SaltglassReach"
+    },
+    "Landmark_SunkenSkiff_A_LOD1": {
+      "Key": "Landmark_SunkenSkiff_A_LOD1",
+      "Triangles": 4600,
+      "MeshMax": 1444,
+      "PrimitiveMax": 1444,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 408
+        },
+        {
+          "Name": "Timber",
+          "Triangles": 1440
+        },
+        {
+          "Name": "Planking",
+          "Triangles": 1008
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 300
+        },
+        {
+          "Name": "Ecology",
+          "Triangles": 1444
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas512_Normal",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "7c45bcd94fea60c29d41ee4cc576ff1e801b59a0c16ef651246082c2f8479a4d"
+        },
+        {
+          "Name": "ArchitectureAtlas512_BaseColor",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c1fbdcfe0ab1bbe913e8e29fd0bb15061d24122a1ba3e3e8b7335b47f17ac094"
+        },
+        {
+          "Name": "ArchitectureAtlas512_Roughness",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c2b35f2b15185e2383af5e14766c522c54a5809c73140e71dfe692be23cc8fc3"
+        }
+      ],
+      "Minimum": [
+        -6.913657188415527,
+        -0.18929429352283478,
+        -3.6232011318206787
+      ],
+      "Maximum": [
+        7.6066694259643555,
+        3.220367908477783,
+        3.8064069747924805
+      ],
+      "Radius": 7.609323978424072,
+      "Height": 3.220367908477783,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "36e47251fe4a47f3fd89994e2fce1e2796778af3a93f80d669b6f86940a70170",
+      "Bytes": 647708,
+      "ComponentCount": 104,
+      "Zone": "SaltglassReach"
+    },
+    "Landmark_SunkenTerrace_A": {
+      "Key": "Landmark_SunkenTerrace_A",
+      "Triangles": 14852,
+      "MeshMax": 8316,
+      "PrimitiveMax": 8316,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 492
+        },
+        {
+          "Name": "Structure",
+          "Triangles": 8316
+        },
+        {
+          "Name": "CarvedRelief",
+          "Triangles": 104
+        },
+        {
+          "Name": "Ecology",
+          "Triangles": 5040
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 900
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas_Normal",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "347d0930d3ec83431b17fd3b49509c464311d514eb598501adb3e4b50c7aa774"
+        },
+        {
+          "Name": "ArchitectureAtlas_BaseColor",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "7fc5105511c7270fa8c2e8412c5be7d7bd61ce7cda9c5b1262d7b7112cb5b93e"
+        },
+        {
+          "Name": "ArchitectureAtlas_Roughness",
+          "Size": [
+            1024,
+            1024
+          ],
+          "Mime": "image/png",
+          "SHA256": "0898ec262ef06a9dede65eaca4fa120e9d47144d65b41abe1c0e3f62a2666e33"
+        }
+      ],
+      "Minimum": [
+        -8.580541610717773,
+        -0.2549700140953064,
+        -9.038185119628906
+      ],
+      "Maximum": [
+        8.573223114013672,
+        3.2991271018981934,
+        4.977252960205078
+      ],
+      "Radius": 9.067079544067383,
+      "Height": 3.2991271018981934,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "f7eaf64e1a0c417f072f589acec91426b57082d9d62d83d7fe9b3368ef3e6783",
+      "Bytes": 1778984,
+      "ComponentCount": 193,
+      "Zone": "SunlitShelf"
+    },
+    "Landmark_SunkenTerrace_A_LOD1": {
+      "Key": "Landmark_SunkenTerrace_A_LOD1",
+      "Triangles": 7996,
+      "MeshMax": 5692,
+      "PrimitiveMax": 5692,
+      "Meshes": [
+        {
+          "Name": "Foundation",
+          "Triangles": 204
+        },
+        {
+          "Name": "Structure",
+          "Triangles": 5692
+        },
+        {
+          "Name": "CarvedRelief",
+          "Triangles": 104
+        },
+        {
+          "Name": "Ecology",
+          "Triangles": 1576
+        },
+        {
+          "Name": "Rubble",
+          "Triangles": 420
+        }
+      ],
+      "ImageMaps": [
+        {
+          "Name": "ArchitectureAtlas512_Normal",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "7c45bcd94fea60c29d41ee4cc576ff1e801b59a0c16ef651246082c2f8479a4d"
+        },
+        {
+          "Name": "ArchitectureAtlas512_BaseColor",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c1fbdcfe0ab1bbe913e8e29fd0bb15061d24122a1ba3e3e8b7335b47f17ac094"
+        },
+        {
+          "Name": "ArchitectureAtlas512_Roughness",
+          "Size": [
+            512,
+            512
+          ],
+          "Mime": "image/png",
+          "SHA256": "c2b35f2b15185e2383af5e14766c522c54a5809c73140e71dfe692be23cc8fc3"
+        }
+      ],
+      "Minimum": [
+        -8.579879760742188,
+        -0.26558199524879456,
+        -9.038119316101074
+      ],
+      "Maximum": [
+        8.555522918701172,
+        3.2988104820251465,
+        5.191644668579102
+      ],
+      "Radius": 9.059001922607422,
+      "Height": 3.2988104820251465,
+      "ZeroDegenerateTriangles": 0,
+      "SHA256": "4f70074f462ed43d764768dd708810a7e4eaa37e0e9ce8efe2607b970da0728d",
+      "Bytes": 869572,
+      "ComponentCount": 159,
+      "Zone": "SunlitShelf"
+    }
+  },
+  "LODPairs": [
+    {
+      "Key": "Landmark_BrokenPedestal_A",
+      "Near": 4472,
+      "LOD1": 2032,
+      "MaxMeshNear": 2544,
+      "MaxMeshLOD1": 1080,
+      "ReductionPct": 54.56171735241503,
+      "MaxBoundsAxisDelta": 0.17080473899841309
+    },
+    {
+      "Key": "Landmark_DeepGeode_A",
+      "Near": 9242,
+      "LOD1": 3888,
+      "MaxMeshNear": 6292,
+      "MaxMeshLOD1": 2460,
+      "ReductionPct": 57.93118372646613,
+      "MaxBoundsAxisDelta": 0.22850322723388672
+    },
+    {
+      "Key": "Landmark_FallenStela_A",
+      "Near": 3090,
+      "LOD1": 1446,
+      "MaxMeshNear": 2016,
+      "MaxMeshLOD1": 588,
+      "ReductionPct": 53.20388349514563,
+      "MaxBoundsAxisDelta": 0.24284768104553223
+    },
+    {
+      "Key": "Landmark_RootmazeMonolith_A",
+      "Near": 6086,
+      "LOD1": 2664,
+      "MaxMeshNear": 4504,
+      "MaxMeshLOD1": 1544,
+      "ReductionPct": 56.22740716398291,
+      "MaxBoundsAxisDelta": 0.0751352310180664
+    },
+    {
+      "Key": "Landmark_SaltglassShrine_A",
+      "Near": 11966,
+      "LOD1": 7836,
+      "MaxMeshNear": 6924,
+      "MaxMeshLOD1": 5932,
+      "ReductionPct": 34.514457629951536,
+      "MaxBoundsAxisDelta": 0.2924509048461914
+    },
+    {
+      "Key": "Landmark_SunkenSkiff_A",
+      "Near": 10924,
+      "LOD1": 4600,
+      "MaxMeshNear": 5648,
+      "MaxMeshLOD1": 1444,
+      "ReductionPct": 57.89088246063713,
+      "MaxBoundsAxisDelta": 0.039438724517822266
+    },
+    {
+      "Key": "Landmark_SunkenTerrace_A",
+      "Near": 14852,
+      "LOD1": 7996,
+      "MaxMeshNear": 8316,
+      "MaxMeshLOD1": 5692,
+      "ReductionPct": 46.1621330460544,
+      "MaxBoundsAxisDelta": 0.21439170837402344
+    }
+  ],
+  "Validated": 14,
+  "NoPublishedIds": true
+}

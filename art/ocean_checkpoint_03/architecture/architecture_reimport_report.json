@@ -1,0 +1,100 @@
+{
+  "Landmark_BrokenPedestal_A": {
+    "Triangles": 4472,
+    "MaxMeshTriangles": 2544,
+    "MeshCount": 4,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_BrokenPedestal_A_LOD1": {
+    "Triangles": 2032,
+    "MaxMeshTriangles": 1080,
+    "MeshCount": 4,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_DeepGeode_A": {
+    "Triangles": 9242,
+    "MaxMeshTriangles": 6292,
+    "MeshCount": 4,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_DeepGeode_A_LOD1": {
+    "Triangles": 3888,
+    "MaxMeshTriangles": 2460,
+    "MeshCount": 4,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_FallenStela_A": {
+    "Triangles": 3090,
+    "MaxMeshTriangles": 2016,
+    "MeshCount": 5,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_FallenStela_A_LOD1": {
+    "Triangles": 1446,
+    "MaxMeshTriangles": 588,
+    "MeshCount": 5,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_RootmazeMonolith_A": {
+    "Triangles": 6086,
+    "MaxMeshTriangles": 4504,
+    "MeshCount": 5,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_RootmazeMonolith_A_LOD1": {
+    "Triangles": 2664,
+    "MaxMeshTriangles": 1544,
+    "MeshCount": 5,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_SaltglassShrine_A": {
+    "Triangles": 11966,
+    "MaxMeshTriangles": 6924,
+    "MeshCount": 4,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_SaltglassShrine_A_LOD1": {
+    "Triangles": 7836,
+    "MaxMeshTriangles": 5932,
+    "MeshCount": 4,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_SunkenSkiff_A": {
+    "Triangles": 10924,
+    "MaxMeshTriangles": 5648,
+    "MeshCount": 5,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_SunkenSkiff_A_LOD1": {
+    "Triangles": 4600,
+    "MaxMeshTriangles": 1444,
+    "MeshCount": 5,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_SunkenTerrace_A": {
+    "Triangles": 14852,
+    "MaxMeshTriangles": 8316,
+    "MeshCount": 5,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  },
+  "Landmark_SunkenTerrace_A_LOD1": {
+    "Triangles": 7996,
+    "MaxMeshTriangles": 5692,
+    "MeshCount": 5,
+    "MaximumBoundDeviationStuds": 0.0,
+    "BlenderVersion": "4.3.2"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "Authority": "No live or physical changes. Any actual solid requires independent source convex geometry and native vehicle fit.",
+  "Checks": 2775,
+  "Results": [
+    {
+      "ActualMaxHeight": 3.299127101898194,
+      "EventFootprintOverlaps": {},
+      "Key": "Landmark_SunkenTerrace_A",
+      "Position": [
+        -28,
+        -26.96,
+        190
+      ],
+      "ProtectedFishOrJellyVerticalOverlaps": {},
+      "ReserveRadius": 9.35,
+      "Result": "Source geometry/candidate reserve passed; no physical/native admission.",
+      "VerticalLayerPreviewOnly": true,
+      "Yaw": 19
+    },
+    {
+      "ActualMaxHeight": 8.96647834777832,
+      "EventFootprintOverlaps": {},
+      "Key": "Landmark_RootmazeMonolith_A",
+      "Position": [
+        204,
+        -54.96,
+        311
+      ],
+      "ProtectedFishOrJellyVerticalOverlaps": {},
+      "ReserveRadius": 7.5,
+      "Result": "Source geometry/candidate reserve passed; no physical/native admission.",
+      "VerticalLayerPreviewOnly": false,
+      "Yaw": -165
+    },
+    {
+      "ActualMaxHeight": 7.732489109039307,
+      "EventFootprintOverlaps": {},
+      "Key": "Landmark_SaltglassShrine_A",
+      "Position": [
+        245,
+        -47.96,
+        -262
+      ],
+      "ProtectedFishOrJellyVerticalOverlaps": [
+        "SaltNeedle01"
+      ],
+      "ReserveRadius": 9.5,
+      "Result": "Source geometry/candidate reserve passed; no physical/native admission.",
+      "VerticalLayerPreviewOnly": true,
+      "Yaw": -54
+    },
+    {
+      "ActualMaxHeight": 3.220367908477783,
+      "EventFootprintOverlaps": {},
+      "Key": "Landmark_SunkenSkiff_A",
+      "Position": [
+        216,
+        -47.96,
+        -246
+      ],
+      "ProtectedFishOrJellyVerticalOverlaps": [
+        "SaltNeedle01"
+      ],
+      "ReserveRadius": 9,
+      "Result": "Source geometry/candidate reserve passed; no physical/native admission.",
+      "VerticalLayerPreviewOnly": true,
+      "Yaw": 90
+    },
+    {
+      "ActualMaxHeight": 9.253082275390623,
+      "EventFootprintOverlaps": {},
+      "Key": "Landmark_DeepGeode_A",
+      "Position": [
+        -184,
+        -124.96,
+        412
+      ],
+      "ProtectedFishOrJellyVerticalOverlaps": {},
+      "ReserveRadius": 9,
+      "Result": "Source geometry/candidate reserve passed; no physical/native admission.",
+      "VerticalLayerPreviewOnly": false,
+      "Yaw": 30
+    },
+    {
+      "ActualMaxHeight": 3.7655489444732666,
+      "EventFootprintOverlaps": {},
+      "Key": "Landmark_FallenStela_A",
+      "Position": [
+        -124,
+        -26.96,
+        144
+      ],
+      "ProtectedFishOrJellyVerticalOverlaps": {},
+      "ReserveRadius": 5.5,
+      "Result": "Source geometry/candidate reserve passed; no physical/native admission.",
+      "VerticalLayerPreviewOnly": false,
+      "Yaw": 123
+    },
+    {
+      "ActualMaxHeight": 2.1045944690704346,
+      "EventFootprintOverlaps": {},
+      "Key": "Landmark_BrokenPedestal_A",
+      "Position": [
+        45,
+        -26.96,
+        184
+      ],
+      "ProtectedFishOrJellyVerticalOverlaps": {},
+      "ReserveRadius": 5.5,
+      "Result": "Source geometry/candidate reserve passed; no physical/native admission.",
+      "VerticalLayerPreviewOnly": false,
+      "Yaw": 94
+    }
+  ],
+  "SourceCommit": "334ec9bc2c0b815fe2ed2ac3c9e9ac89ce85fc56"
+}

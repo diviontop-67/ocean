@@ -1,0 +1,607 @@
+{
+  "scope": "Additive verified art-only checkpoint. No native activation or gameplay modifications.",
+  "baseCheckpoint": "0caf7b5d5ac856d73d4dfa5d9363f7c7d6fcc6c7",
+  "completedModelFamilies": [
+    "IslandBench_A",
+    "IslandLamp_A",
+    "IslandPalm_A",
+    "IslandShrub_A",
+    "Landmark_BrokenPedestal_A",
+    "Landmark_DeepGeode_A",
+    "Landmark_FallenStela_A",
+    "Landmark_RootmazeMonolith_A",
+    "Landmark_SaltglassShrine_A",
+    "Landmark_SunkenSkiff_A",
+    "Landmark_SunkenTerrace_A",
+    "StormglassIslandBase"
+  ],
+  "files": [
+    {
+      "path": "architecture/CANONICAL_FILES.txt",
+      "bytes": 2996,
+      "sha256": "97c33f4b39dce0e07f7b7ac328ad356d9336d14408588e37fb5e5edc06ad1d49"
+    },
+    {
+      "path": "architecture/README.md",
+      "bytes": 7895,
+      "sha256": "74b9134a698462576b91ad1033d6d00ce250c035854bbf3d27f32a72442d68f5"
+    },
+    {
+      "path": "architecture/SHA256SUMS.txt",
+      "bytes": 8078,
+      "sha256": "6979e221dae78a946b4df23721438a0a4aaba5a10d86b0811d68b7de4507573d"
+    },
+    {
+      "path": "architecture/architecture_binary_report.json",
+      "bytes": 27963,
+      "sha256": "a31a054c98d585a771f38b374566e2d753db4dfb0374fdf58358082fed8c55d0"
+    },
+    {
+      "path": "architecture/architecture_placement_candidates.json",
+      "bytes": 689483,
+      "sha256": "fbbd6b6c134a63f18579e0359e465d2d8801145231d152fac7e389f0b3a7609e"
+    },
+    {
+      "path": "architecture/architecture_placement_source_validation.json",
+      "bytes": 3304,
+      "sha256": "a0c86f3a28f5ffb517888f20a5d3a8d97af4ee7c2f4fa5a1f74840bf4b47554d"
+    },
+    {
+      "path": "architecture/architecture_reimport_report.json",
+      "bytes": 2542,
+      "sha256": "c594fdee9e939a3b782d03252fc74efabedc479cdb0f7f097c29a0654c467986"
+    },
+    {
+      "path": "architecture/models/Landmark_BrokenPedestal_A.blend",
+      "bytes": 1517848,
+      "sha256": "75943622735d5e6ad2e31fc3c6d7f27e8f3668d4122dd89dd3275e64014c6f80"
+    },
+    {
+      "path": "architecture/models/Landmark_BrokenPedestal_A.glb",
+      "bytes": 1153668,
+      "sha256": "8161aa8f9d31857ffe285f39c4fa4cb4e989e76649c7a17c9e6c10e86594c494",
+      "triangles": 4472,
+      "maxIndividualMeshTriangles": 2544,
+      "meshes": 4
+    },
+    {
+      "path": "architecture/models/Landmark_BrokenPedestal_A.json",
+      "bytes": 18637,
+      "sha256": "6bcc4c420a3748391578e92d855716d28426ea259cc8ce12d7e32c3f8395d49c"
+    },
+    {
+      "path": "architecture/models/Landmark_BrokenPedestal_A_LOD1.blend",
+      "bytes": 936092,
+      "sha256": "555944a80de8378c0bd13718bcfeb9ec219ef747047ca28ad617b6650e8a3c8f"
+    },
+    {
+      "path": "architecture/models/Landmark_BrokenPedestal_A_LOD1.glb",
+      "bytes": 495408,
+      "sha256": "c118c6c8c235eebe5dfa9d6ef3879059df533875f200f61d3c0849649a8ac5e8",
+      "triangles": 2032,
+      "maxIndividualMeshTriangles": 1080,
+      "meshes": 4
+    },
+    {
+      "path": "architecture/models/Landmark_BrokenPedestal_A_LOD1.json",
+      "bytes": 14013,
+      "sha256": "e4ae49554e399a1be0e7461b04d6ab57e3ff54fca322637ac961599f2853f51c"
+    },
+    {
+      "path": "architecture/models/Landmark_DeepGeode_A.blend",
+      "bytes": 1795000,
+      "sha256": "173ef96dbf4149085219ca4133ea011b6c85ec9535a7262bdbe13a5a522c6858"
+    },
+    {
+      "path": "architecture/models/Landmark_DeepGeode_A.glb",
+      "bytes": 1593572,
+      "sha256": "e5903637a5c466b429a1772aa2ee07e5824e4061bce1beb8cd58b11a4419169b",
+      "triangles": 9242,
+      "maxIndividualMeshTriangles": 6292,
+      "meshes": 4
+    },
+    {
+      "path": "architecture/models/Landmark_DeepGeode_A.json",
+      "bytes": 34172,
+      "sha256": "2264e569a4bbf863eb30f0a2d239cdd38a78d0a201d26f63b37254e711624b7d"
+    },
+    {
+      "path": "architecture/models/Landmark_DeepGeode_A_LOD1.blend",
+      "bytes": 1070164,
+      "sha256": "635c81a93cadb9e30d9566721be7058a187b3ddc95b7c7dda7c741d7b7e117e9"
+    },
+    {
+      "path": "architecture/models/Landmark_DeepGeode_A_LOD1.glb",
+      "bytes": 673192,
+      "sha256": "8d232743712484a1c6c4681026a3953c443e796c1a724e85829d5a9f7cd1cfdc",
+      "triangles": 3888,
+      "maxIndividualMeshTriangles": 2460,
+      "meshes": 4
+    },
+    {
+      "path": "architecture/models/Landmark_DeepGeode_A_LOD1.json",
+      "bytes": 27096,
+      "sha256": "c41a5e297c7366183f817bb64bc02ff13535df52ee3cdc6d57be2954a57f3c1e"
+    },
+    {
+      "path": "architecture/models/Landmark_FallenStela_A.blend",
+      "bytes": 1458272,
+      "sha256": "ee7c9515e457316592589f6b85263f9a790349a846603026fd20f39d80dd400c"
+    },
+    {
+      "path": "architecture/models/Landmark_FallenStela_A.glb",
+      "bytes": 1067476,
+      "sha256": "5a7ad682f26443969f378155aa960a2a8cc82195fa5fc9023dae7cab6c6c341f",
+      "triangles": 3090,
+      "maxIndividualMeshTriangles": 2016,
+      "meshes": 5
+    },
+    {
+      "path": "architecture/models/Landmark_FallenStela_A.json",
+      "bytes": 15112,
+      "sha256": "8b718ae88db151f649bdc35952028dbead00eb30b9765c7eaa6e3bcd2024f72b"
+    },
+    {
+      "path": "architecture/models/Landmark_FallenStela_A_LOD1.blend",
+      "bytes": 913964,
+      "sha256": "8f284c94339a2e9820cdd615e0f2ae209daa493a26fc08e953ba242993580895"
+    },
+    {
+      "path": "architecture/models/Landmark_FallenStela_A_LOD1.glb",
+      "bytes": 458540,
+      "sha256": "ef5f756c4dab96e3bf871e31b0eb11117bdff2ef247d4bd7322d96392153e7be",
+      "triangles": 1446,
+      "maxIndividualMeshTriangles": 588,
+      "meshes": 5
+    },
+    {
+      "path": "architecture/models/Landmark_FallenStela_A_LOD1.json",
+      "bytes": 11469,
+      "sha256": "d12ce371f6f4c5e5831742bae9df35a771e0e785b609131cd522feeb628921b3"
+    },
+    {
+      "path": "architecture/models/Landmark_RootmazeMonolith_A.blend",
+      "bytes": 1606904,
+      "sha256": "2d3fd0528bce8f51bb5823c101d0f6b228634fb39443c6ddc93b56590a53db47"
+    },
+    {
+      "path": "architecture/models/Landmark_RootmazeMonolith_A.glb",
+      "bytes": 1227116,
+      "sha256": "b5845924cbe48c6af3f57152c7843160992856e6edaffaad5cf510a6a8b095c1",
+      "triangles": 6086,
+      "maxIndividualMeshTriangles": 4504,
+      "meshes": 5
+    },
+    {
+      "path": "architecture/models/Landmark_RootmazeMonolith_A.json",
+      "bytes": 27355,
+      "sha256": "cd09cf846414027e2ec92f0983aac4261d17c3f2ab6dcb83e05d0e637ded38d7"
+    },
+    {
+      "path": "architecture/models/Landmark_RootmazeMonolith_A_LOD1.blend",
+      "bytes": 974492,
+      "sha256": "4fc37e0ab866dd77800b19cea8008eac7d67e7d7460d9a50c7e337bbcca8bece"
+    },
+    {
+      "path": "architecture/models/Landmark_RootmazeMonolith_A_LOD1.glb",
+      "bytes": 517392,
+      "sha256": "b927d6e865ee29b025bdbee619171913991da804951d6d93115ae2f12be2db62",
+      "triangles": 2664,
+      "maxIndividualMeshTriangles": 1544,
+      "meshes": 5
+    },
+    {
+      "path": "architecture/models/Landmark_RootmazeMonolith_A_LOD1.json",
+      "bytes": 20087,
+      "sha256": "e93a236901bf1122424bd0ca286a8da5ff06524c9108d38d3c17d47248ac2a5d"
+    },
+    {
+      "path": "architecture/models/Landmark_SaltglassShrine_A.blend",
+      "bytes": 1879332,
+      "sha256": "14bd30fe7a1925733d57e2fe181a6e6c58736be4a7c266b3445f2752632840d5"
+    },
+    {
+      "path": "architecture/models/Landmark_SaltglassShrine_A.glb",
+      "bytes": 1551384,
+      "sha256": "ad45743b86dae301131966b755e4084621105243585bd36e2256b97f66f4a31a",
+      "triangles": 11966,
+      "maxIndividualMeshTriangles": 6924,
+      "meshes": 4
+    },
+    {
+      "path": "architecture/models/Landmark_SaltglassShrine_A.json",
+      "bytes": 62110,
+      "sha256": "2d318dd077239478ae238e093bbc7186b405236c34f1cce1f64dda26d2885a37"
+    },
+    {
+      "path": "architecture/models/Landmark_SaltglassShrine_A_LOD1.blend",
+      "bytes": 1214540,
+      "sha256": "15e572f35c2e015b7ffa67d2d942d8b55eb757c54eb91ae349558094cb76f87a"
+    },
+    {
+      "path": "architecture/models/Landmark_SaltglassShrine_A_LOD1.glb",
+      "bytes": 843776,
+      "sha256": "cbd4818d3399078dbac137c9d886aa7c74e6b1626ee0ad4359616a951c4244d6",
+      "triangles": 7836,
+      "maxIndividualMeshTriangles": 5932,
+      "meshes": 4
+    },
+    {
+      "path": "architecture/models/Landmark_SaltglassShrine_A_LOD1.json",
+      "bytes": 44554,
+      "sha256": "21e73b54ab363531e585d569e1e9d9aea52a4812f2f5011ccbfc61e098bc54e5"
+    },
+    {
+      "path": "architecture/models/Landmark_SunkenSkiff_A.blend",
+      "bytes": 1851664,
+      "sha256": "24bd07f0bc6f39a254ae27ca9419c522df69cccf2b1f7bb4f82faf78f6e99459"
+    },
+    {
+      "path": "architecture/models/Landmark_SunkenSkiff_A.glb",
+      "bytes": 1513028,
+      "sha256": "e32742a6d01dee8738028c9d92a93edaafb7e1ee5c69e2d5d263d5bf771026c1",
+      "triangles": 10924,
+      "maxIndividualMeshTriangles": 5648,
+      "meshes": 5
+    },
+    {
+      "path": "architecture/models/Landmark_SunkenSkiff_A.json",
+      "bytes": 54645,
+      "sha256": "134949d9ec17da2a61b8d605c3a88de62ee6f837550241e4af85627e9ce2e40f"
+    },
+    {
+      "path": "architecture/models/Landmark_SunkenSkiff_A_LOD1.blend",
+      "bytes": 1073304,
+      "sha256": "fe8128dcee37bae2b8b36c20fa091f10a2a0adfe5239e8766364f05feeab2e75"
+    },
+    {
+      "path": "architecture/models/Landmark_SunkenSkiff_A_LOD1.glb",
+      "bytes": 647708,
+      "sha256": "36e47251fe4a47f3fd89994e2fce1e2796778af3a93f80d669b6f86940a70170",
+      "triangles": 4600,
+      "maxIndividualMeshTriangles": 1444,
+      "meshes": 5
+    },
+    {
+      "path": "architecture/models/Landmark_SunkenSkiff_A_LOD1.json",
+      "bytes": 36348,
+      "sha256": "1b3489f508d5f208306e25776ac57b37d2ab98ebfd5e1a59c706ac88f124753a"
+    },
+    {
+      "path": "architecture/models/Landmark_SunkenTerrace_A.blend",
+      "bytes": 2026348,
+      "sha256": "9c06315b0f55e2b4ffc4978ed651b2d6ae071008fc3777a40ea45c0cdca0d8d2"
+    },
+    {
+      "path": "architecture/models/Landmark_SunkenTerrace_A.glb",
+      "bytes": 1778984,
+      "sha256": "f7eaf64e1a0c417f072f589acec91426b57082d9d62d83d7fe9b3368ef3e6783",
+      "triangles": 14852,
+      "maxIndividualMeshTriangles": 8316,
+      "meshes": 5
+    },
+    {
+      "path": "architecture/models/Landmark_SunkenTerrace_A.json",
+      "bytes": 66327,
+      "sha256": "bacd45a57ee4d33c171adfd018d3457eb7b2f0622bec9b213e6c61de32d1a5a6"
+    },
+    {
+      "path": "architecture/models/Landmark_SunkenTerrace_A_LOD1.blend",
+      "bytes": 1232312,
+      "sha256": "66e5a2eb67874205c544d3b7e327370f724bad756af05986566339bb5a01697d"
+    },
+    {
+      "path": "architecture/models/Landmark_SunkenTerrace_A_LOD1.glb",
+      "bytes": 869572,
+      "sha256": "4f70074f462ed43d764768dd708810a7e4eaa37e0e9ce8efe2607b970da0728d",
+      "triangles": 7996,
+      "maxIndividualMeshTriangles": 5692,
+      "meshes": 5
+    },
+    {
+      "path": "architecture/models/Landmark_SunkenTerrace_A_LOD1.json",
+      "bytes": 55053,
+      "sha256": "ea721203334721628d9024ddb5c1807627f5d25a021ecfdaabbb71ef4c807e8c"
+    },
+    {
+      "path": "architecture/previews/Final_Architecture_Hero_Atlas.jpg",
+      "bytes": 259429,
+      "sha256": "02f62554853ed080617ae6d199b482a2d4aed50e478d8d3c9f0c6db5bdeceefd"
+    },
+    {
+      "path": "architecture/previews/Landmark_BrokenPedestal_A_Hero.png",
+      "bytes": 1589524,
+      "sha256": "84fc29b6f36556158b67f1b2e2300584c66476fec87e0e208985f59e2bd480da"
+    },
+    {
+      "path": "architecture/previews/Landmark_DeepGeode_A_Hero.png",
+      "bytes": 1609854,
+      "sha256": "256f22a8035bd62315131881327b31c70ad6b03bc16f7c318c5f8b1009678b6d"
+    },
+    {
+      "path": "architecture/previews/Landmark_FallenStela_A_Hero.png",
+      "bytes": 1625651,
+      "sha256": "0143ac62424a70b49d891d263d9efa20b4417e860cfbf4028575df82256c3e9e"
+    },
+    {
+      "path": "architecture/previews/Landmark_RootmazeMonolith_A_Hero.png",
+      "bytes": 1643702,
+      "sha256": "474fb25f2e06442b8b9693c9b7253f386045c1b5f3bdb515b15b2e01c002cc90"
+    },
+    {
+      "path": "architecture/previews/Landmark_SaltglassShrine_A_Hero.png",
+      "bytes": 1727548,
+      "sha256": "ac4741a6963685dbba3ed99ee7d34ed61e1805bec6178ed29cde70e78e130cc5"
+    },
+    {
+      "path": "architecture/previews/Landmark_SunkenSkiff_A_Hero.png",
+      "bytes": 1778260,
+      "sha256": "e32eecae160b0ea0870f1ea8a62e82f620111e42350ad3da424b8fc18d8fefda"
+    },
+    {
+      "path": "architecture/previews/Landmark_SunkenTerrace_A_Hero.png",
+      "bytes": 1818784,
+      "sha256": "27e5d11a56ae4fd2140da0553f0dc88560979613cdddf4d3be6ccf31fa6e474e"
+    },
+    {
+      "path": "architecture/source/build_architecture.py",
+      "bytes": 39896,
+      "sha256": "03a1025e5472eb860935b3bfcfce7e243b2158c2da77ce4163380881321792a0"
+    },
+    {
+      "path": "architecture/source/build_architecture_atlas.py",
+      "bytes": 3355,
+      "sha256": "2f1c198c84385ef1f0490e3284cc1b73b882d0542fd0eb6ac7f71f1e006892ae"
+    },
+    {
+      "path": "architecture/source/build_placement_manifest.py",
+      "bytes": 2909,
+      "sha256": "3b76c5992f3acac058437565a2a35952321d39b3259b6db97b108522a6b76fbf"
+    },
+    {
+      "path": "architecture/source/package_final.py",
+      "bytes": 2321,
+      "sha256": "2d04e58b8832febf242bb3e57a5d285c5c62865e81fbc2942bc28bdbc4dc7549"
+    },
+    {
+      "path": "architecture/source/reimport_architecture.py",
+      "bytes": 1368,
+      "sha256": "b83857674a85941d81ce3b1517daef19e57d96d11ef309bddfc3e8aa8cbc1e6a"
+    },
+    {
+      "path": "architecture/source/validate_placement_candidates.luau",
+      "bytes": 4278,
+      "sha256": "201c7718ca375fdebb16a7426292d4ff4c470429214cc734fb11f851fb803435"
+    },
+    {
+      "path": "architecture/source/verify_architecture.py",
+      "bytes": 5161,
+      "sha256": "8c2b42779867d373cdc2d18f08d6a514204287469e84ce5fc52c9b2bd96e59be"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas512_BaseColor.png",
+      "bytes": 62012,
+      "sha256": "c1fbdcfe0ab1bbe913e8e29fd0bb15061d24122a1ba3e3e8b7335b47f17ac094"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas512_Emissive.png",
+      "bytes": 41985,
+      "sha256": "6fe5aa534986d821d20073bcb7e63419132826dcc568c5459ed51dedc79be4be"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas512_Metalness.png",
+      "bytes": 334,
+      "sha256": "f5df0628643ba99754cee39c30291c6fca5a9fe242838fbbb57dc7926aec76de"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas512_Normal.png",
+      "bytes": 201511,
+      "sha256": "7c45bcd94fea60c29d41ee4cc576ff1e801b59a0c16ef651246082c2f8479a4d"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas512_ORM.png",
+      "bytes": 57947,
+      "sha256": "9825ae099943a4f7b72a320b880ee37d30112629e56b78adb5d02a1e4f84e851"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas512_RobloxEmissiveMask.png",
+      "bytes": 16856,
+      "sha256": "37760cb0a8d9fc3553457c640907b3e6fcc129394b525e4d9dad0f6363081f92"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas512_Roughness.png",
+      "bytes": 46566,
+      "sha256": "0a5bdf68c49b621e51a2f3d042dd172122192d54c393499e91e38cf22f950703"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas_BaseColor.png",
+      "bytes": 127474,
+      "sha256": "7fc5105511c7270fa8c2e8412c5be7d7bd61ce7cda9c5b1262d7b7112cb5b93e"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas_Emissive.png",
+      "bytes": 87307,
+      "sha256": "7df2454e450d5e52bf7448b7481f13ded03b7132aa34d8910483b3916434709e"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas_Metalness.png",
+      "bytes": 1097,
+      "sha256": "1eb50a3ee3fcac0adc60c0e90baa6d051c642f3a930330ac9aec9dd92996f3f7"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas_Normal.png",
+      "bytes": 489025,
+      "sha256": "347d0930d3ec83431b17fd3b49509c464311d514eb598501adb3e4b50c7aa774"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas_ORM.png",
+      "bytes": 136810,
+      "sha256": "5c3e64dc8a2c0d4c33b3fe947da782a10c1578fc47d8ece6a056d37e6152fe25"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas_RobloxEmissiveMask.png",
+      "bytes": 35632,
+      "sha256": "cb437b5ef9a33b9c4ed488c0709a8ffb211626cecc0c6b37c3a12bf1b21e65bc"
+    },
+    {
+      "path": "architecture/textures/ArchitectureAtlas_Roughness.png",
+      "bytes": 110535,
+      "sha256": "cabd1f8f07089a408bba26dc261a91cc137e0342c18fa075e3c664578d63785f"
+    },
+    {
+      "path": "architecture/textures/AtlasLayout.json",
+      "bytes": 823,
+      "sha256": "3cd5ff039aaaa06dde18937445f234826862a19e30e9c8dc937372a5da3df2b4"
+    },
+    {
+      "path": "island/ISLAND_ART_MANIFEST.json",
+      "bytes": 4963,
+      "sha256": "53354f578dc5951d60468ab6f47ab91d7e4896f8e5a1cfa3dd56a0cd15069ca8"
+    },
+    {
+      "path": "island/ISLAND_ART_REIMPORT_PROOF.json",
+      "bytes": 4460,
+      "sha256": "bc6bc38ad9294ddfefe5ed6605c6ab312eb0003bb93749fb889eb2470cc7a260"
+    },
+    {
+      "path": "island/models/IslandBench_A.blend",
+      "bytes": 119815,
+      "sha256": "790ab78c9385497b9e93735679960749fb746f7597b2de86b89b2716e0866481"
+    },
+    {
+      "path": "island/models/IslandBench_A.glb",
+      "bytes": 75568,
+      "sha256": "0273bbe32825458100433eb5f32520b5b67ff96bb3fc63fd4b450e29c2d2e027",
+      "triangles": 968,
+      "maxIndividualMeshTriangles": 352,
+      "meshes": 4
+    },
+    {
+      "path": "island/models/IslandBench_A_LOD1.blend",
+      "bytes": 113531,
+      "sha256": "885a3f868526451a1f0ce876bafa7d41055c8241e40a2470db4dd456c3346f2b"
+    },
+    {
+      "path": "island/models/IslandBench_A_LOD1.glb",
+      "bytes": 22184,
+      "sha256": "e648a8efc4e95f2ba88d5dae8dcf2dcd344d9d636007c965d406741c7052f39f",
+      "triangles": 264,
+      "maxIndividualMeshTriangles": 96,
+      "meshes": 4
+    },
+    {
+      "path": "island/models/IslandLamp_A.blend",
+      "bytes": 122926,
+      "sha256": "4f5ec28f652ff864b3fb6c1d5fc52332372fdbe7d6269b841933cc6c6f2a71b9"
+    },
+    {
+      "path": "island/models/IslandLamp_A.glb",
+      "bytes": 54092,
+      "sha256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "triangles": 640,
+      "maxIndividualMeshTriangles": 292,
+      "meshes": 7
+    },
+    {
+      "path": "island/models/IslandLamp_A_LOD1.blend",
+      "bytes": 116308,
+      "sha256": "09bc6ec82914eab7f916f3c64e2a73b1e102ce70d151e2a6e54577b9fa68d1ba"
+    },
+    {
+      "path": "island/models/IslandLamp_A_LOD1.glb",
+      "bytes": 22192,
+      "sha256": "30f19656b5b62969f82d44472fe720dfede09395e41ae399ea86a5b8f326dfee",
+      "triangles": 224,
+      "maxIndividualMeshTriangles": 100,
+      "meshes": 7
+    },
+    {
+      "path": "island/models/IslandPalm_A.blend",
+      "bytes": 126033,
+      "sha256": "ebbb98a5611875a7eb205d37e4fbfc1b17ba0b5eac012d3552ab260259551cda"
+    },
+    {
+      "path": "island/models/IslandPalm_A.glb",
+      "bytes": 107220,
+      "sha256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "triangles": 1828,
+      "maxIndividualMeshTriangles": 640,
+      "meshes": 5
+    },
+    {
+      "path": "island/models/IslandPalm_A_LOD1.blend",
+      "bytes": 118710,
+      "sha256": "bef4cba0768040c4eaeacd2e62a9b79831dba9ba0ecdbeacbd975b7310c06b52"
+    },
+    {
+      "path": "island/models/IslandPalm_A_LOD1.glb",
+      "bytes": 66352,
+      "sha256": "be54202810f6f62a515438e3ab4d7cc5c08fc50a5f33db2f6be1610c074e8452",
+      "triangles": 1068,
+      "maxIndividualMeshTriangles": 400,
+      "meshes": 5
+    },
+    {
+      "path": "island/models/IslandShrub_A.blend",
+      "bytes": 126252,
+      "sha256": "6067bc817694ffe67f15c4db39430d5a2a4f348d388e997e248839ec9a956c0d"
+    },
+    {
+      "path": "island/models/IslandShrub_A.glb",
+      "bytes": 121824,
+      "sha256": "7c3f241189ff11c571756f93991195050020593e97f3a7eb45a030e786d9d11e",
+      "triangles": 1140,
+      "maxIndividualMeshTriangles": 400,
+      "meshes": 5
+    },
+    {
+      "path": "island/models/IslandShrub_A_LOD1.blend",
+      "bytes": 119970,
+      "sha256": "d886027fe3b3d564f91b7e557cf1b14fed109cbbd4b725090e0e38c1a0f1fbcf"
+    },
+    {
+      "path": "island/models/IslandShrub_A_LOD1.glb",
+      "bytes": 72868,
+      "sha256": "da4b13b6783e41199c23e5fdb06d7d971cc6532ae272c04ad17121bf8c0690bb",
+      "triangles": 660,
+      "maxIndividualMeshTriangles": 400,
+      "meshes": 5
+    },
+    {
+      "path": "island/models/StormglassIslandBase.blend",
+      "bytes": 191953,
+      "sha256": "dab9b581a7b51b690a2bb0773f70696ae9e4d82b065b7e2bc2742edd68fecbf9"
+    },
+    {
+      "path": "island/models/StormglassIslandBase.glb",
+      "bytes": 532744,
+      "sha256": "0e6c4230fce8335e08e883f723e3844876e9191cab68ef1da7d510604e7140f4",
+      "triangles": 7592,
+      "maxIndividualMeshTriangles": 2340,
+      "meshes": 8
+    },
+    {
+      "path": "island/source/build_shared_island.py",
+      "bytes": 15726,
+      "sha256": "e9b818a8958f12bf38bd10a4b6ca1b5e4c32d534be1a21a722904e588d80c34c"
+    },
+    {
+      "path": "island/source/check_canonical.luau",
+      "bytes": 689,
+      "sha256": "b2266efcc697be2eae7cac7a884be2d9a6793bff34326e6c3b77679563ca31c8"
+    },
+    {
+      "path": "island/source/land_vertex_points.json",
+      "bytes": 625815,
+      "sha256": "17a37e74fa8986127d1840cf1a9184cdf251c79e4363d86c2165d1a0542321f1"
+    },
+    {
+      "path": "island/source/verify_import.py",
+      "bytes": 2958,
+      "sha256": "910d378b07d229ef30a183bd2d6d8dd7c503a8eebf14ef9e4ab6db58fb8ff65a"
+    }
+  ],
+  "nativeVerified": false,
+  "glbCount": 23,
+  "maxIndividualMeshTriangles": 8316
+}

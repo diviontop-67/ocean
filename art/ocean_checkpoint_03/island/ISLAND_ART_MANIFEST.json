@@ -1,0 +1,195 @@
+{
+  "CanonicalCommit": "0caf7b5",
+  "Scope": "Shared island common infrastructure only, no aquarium plot art; native import pending",
+  "Assets": {
+    "StormglassIslandBase": {
+      "Meshes": 8,
+      "Triangles": 7592,
+      "MaxIndividualMeshTriangles": 2340,
+      "BoundsBlender": [
+        [
+          -130.83042907714844,
+          -106.70439910888672,
+          -4.199999809265137
+        ],
+        [
+          131.1433563232422,
+          104.67242431640625,
+          1.4200000762939453
+        ]
+      ],
+      "File": "StormglassIslandBase.glb",
+      "SHA256": "0e6c4230fce8335e08e883f723e3844876e9191cab68ef1da7d510604e7140f4",
+      "Bytes": 532744,
+      "NativeVerified": false
+    },
+    "IslandPalm_A": {
+      "Meshes": 5,
+      "Triangles": 1828,
+      "MaxIndividualMeshTriangles": 640,
+      "BoundsBlender": [
+        [
+          -3.2404026985168457,
+          -4.146380424499512,
+          0.0
+        ],
+        [
+          5.393482685089111,
+          4.894876480102539,
+          9.444457054138184
+        ]
+      ],
+      "File": "IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "Bytes": 107220,
+      "NativeVerified": false
+    },
+    "IslandPalm_A_LOD1": {
+      "Meshes": 5,
+      "Triangles": 1068,
+      "MaxIndividualMeshTriangles": 400,
+      "BoundsBlender": [
+        [
+          -3.2404026985168457,
+          -4.146380424499512,
+          0.0
+        ],
+        [
+          5.393482685089111,
+          4.894876480102539,
+          9.453554153442383
+        ]
+      ],
+      "File": "IslandPalm_A_LOD1.glb",
+      "SHA256": "be54202810f6f62a515438e3ab4d7cc5c08fc50a5f33db2f6be1610c074e8452",
+      "Bytes": 66352,
+      "NativeVerified": false
+    },
+    "IslandShrub_A": {
+      "Meshes": 5,
+      "Triangles": 1140,
+      "MaxIndividualMeshTriangles": 400,
+      "BoundsBlender": [
+        [
+          -1.5163904428482056,
+          -1.4568127393722534,
+          -0.029868483543395996
+        ],
+        [
+          1.6149520874023438,
+          1.6287108659744263,
+          1.9200000762939453
+        ]
+      ],
+      "File": "IslandShrub_A.glb",
+      "SHA256": "7c3f241189ff11c571756f93991195050020593e97f3a7eb45a030e786d9d11e",
+      "Bytes": 121824,
+      "NativeVerified": false
+    },
+    "IslandShrub_A_LOD1": {
+      "Meshes": 5,
+      "Triangles": 660,
+      "MaxIndividualMeshTriangles": 400,
+      "BoundsBlender": [
+        [
+          -1.5163904428482056,
+          -1.4568127393722534,
+          -0.029868483543395996
+        ],
+        [
+          1.6149520874023438,
+          1.6287108659744263,
+          1.9200000762939453
+        ]
+      ],
+      "File": "IslandShrub_A_LOD1.glb",
+      "SHA256": "da4b13b6783e41199c23e5fdb06d7d971cc6532ae272c04ad17121bf8c0690bb",
+      "Bytes": 72868,
+      "NativeVerified": false
+    },
+    "IslandBench_A": {
+      "Meshes": 4,
+      "Triangles": 968,
+      "MaxIndividualMeshTriangles": 352,
+      "BoundsBlender": [
+        [
+          -2.549999952316284,
+          -0.8100000619888306,
+          0.0
+        ],
+        [
+          2.549999952316284,
+          0.7450000047683716,
+          2.130000114440918
+        ]
+      ],
+      "File": "IslandBench_A.glb",
+      "SHA256": "0273bbe32825458100433eb5f32520b5b67ff96bb3fc63fd4b450e29c2d2e027",
+      "Bytes": 75568,
+      "NativeVerified": false
+    },
+    "IslandBench_A_LOD1": {
+      "Meshes": 4,
+      "Triangles": 264,
+      "MaxIndividualMeshTriangles": 96,
+      "BoundsBlender": [
+        [
+          -2.549999952316284,
+          -0.8100000619888306,
+          0.0
+        ],
+        [
+          2.549999952316284,
+          0.7450000047683716,
+          2.130000114440918
+        ]
+      ],
+      "File": "IslandBench_A_LOD1.glb",
+      "SHA256": "e648a8efc4e95f2ba88d5dae8dcf2dcd344d9d636007c965d406741c7052f39f",
+      "Bytes": 22184,
+      "NativeVerified": false
+    },
+    "IslandLamp_A": {
+      "Meshes": 7,
+      "Triangles": 640,
+      "MaxIndividualMeshTriangles": 292,
+      "BoundsBlender": [
+        [
+          -0.5699999928474426,
+          -0.5350000262260437,
+          0.0
+        ],
+        [
+          0.5699999928474426,
+          1.559999942779541,
+          5.210000038146973
+        ]
+      ],
+      "File": "IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "Bytes": 54092,
+      "NativeVerified": false
+    },
+    "IslandLamp_A_LOD1": {
+      "Meshes": 7,
+      "Triangles": 224,
+      "MaxIndividualMeshTriangles": 100,
+      "BoundsBlender": [
+        [
+          -0.5699999928474426,
+          -0.5350000262260437,
+          0.0
+        ],
+        [
+          0.5699999928474426,
+          1.559999942779541,
+          5.210000038146973
+        ]
+      ],
+      "File": "IslandLamp_A_LOD1.glb",
+      "SHA256": "30f19656b5b62969f82d44472fe720dfede09395e41ae399ea86a5b8f326dfee",
+      "Bytes": 22192,
+      "NativeVerified": false
+    }
+  }
+}
