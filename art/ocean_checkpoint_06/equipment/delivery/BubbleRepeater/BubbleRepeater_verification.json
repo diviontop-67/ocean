@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "itemId": "BubbleRepeater",
+  "cosmeticOnly": true,
+  "gameEffectAliasNotAuthority": true,
+  "actualGltfNodes": 22,
+  "meshLeaves": 16,
+  "triangles": 644,
+  "largestMeshTriangles": 84,
+  "textureMaps": 0,
+  "oneCoordinatedClip": true,
+  "animatedJoints": 1,
+  "actualAnimationChannels": 1,
+  "sampledFrames": 36,
+  "actualWorldVertexSamples": 46584,
+  "sourceBounds": [
+    [
+      -0.9099999840612761,
+      -0.5099999904632568,
+      0.0
+    ],
+    [
+      0.898499988950789,
+      0.5099999904632568,
+      1.5289999842643738
+    ]
+  ],
+  "historicalDecorativeEnvelope": [
+    [
+      -1.3400003910064697,
+      -0.5600000023841858,
+      0.0
+    ],
+    [
+      1.1260000467300415,
+      0.5600000023841858,
+      1.9399999380111694
+    ]
+  ],
+  "maxLocalTransformError": 6.673884223040716e-09,
+  "maxCosmeticSampleError": 2.7550592821001807e-08,
+  "maxActualRootTransformError": 6.673884223040716e-09,
+  "glbSha256": "9c23f05371564f15a347b9df9e125753cef2388ee9b520b523bbbe7e982a14d7",
+  "assertionCount": 47864,
+  "nativeImportPending": true
+}

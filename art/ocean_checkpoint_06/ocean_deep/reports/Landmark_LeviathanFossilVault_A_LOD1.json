@@ -1,0 +1,22 @@
+{
+  "Name": "Landmark_LeviathanFossilVault_A_LOD1",
+  "BoundsBlender": [
+    [
+      -15.552742958068848,
+      15.033079147338867
+    ],
+    [
+      -8.461737632751465,
+      8.4002046585083
+    ],
+    [
+      0.0,
+      19.80332374572754
+    ]
+  ],
+  "MeshCount": 7,
+  "TotalTriangles": 4202,
+  "MaxIndividualMeshTriangles": 2046,
+  "NativeVerified": false,
+  "Scope": "decorative source only, floor origin"
+}

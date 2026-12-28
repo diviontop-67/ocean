@@ -1,0 +1,141 @@
+{
+  "scope": "Actual fresh Blender GLB reimport; no Roblox native test, no collision authority",
+  "models": [
+    {
+      "file": "Landmark_LeviathanFossilVault_A.glb",
+      "sha256": "b8ed314ecfa1b2c6bf369d41b5e04132504b9896917d3771696b7549e45e9a01",
+      "bytes": 494652,
+      "actualBoundsBlender": [
+        [
+          -15.552742958068848,
+          15.03754997253418
+        ],
+        [
+          -8.648574829101562,
+          8.461076736450195
+        ],
+        [
+          0.0,
+          19.86614990234375
+        ]
+      ],
+      "actualRobloxBounds": [
+        [
+          -15.552742958068848,
+          15.03754997253418
+        ],
+        [
+          0.0,
+          19.86614990234375
+        ],
+        [
+          -8.461076736450195,
+          8.648574829101562
+        ]
+      ],
+      "actualHorizontalVertexRadius": 16.536521110307454,
+      "importedMeshCount": 7,
+      "maxTriangles": 4756,
+      "totalTriangles": 9460,
+      "meshTriangles": [
+        {
+          "mesh": "ArtGroup_Bleached_ancient_ivory",
+          "triangles": 4756
+        },
+        {
+          "mesh": "ArtGroup_Blue-grey_seabed_stone",
+          "triangles": 259
+        },
+        {
+          "mesh": "ArtGroup_Muted_rose_coral",
+          "triangles": 840
+        },
+        {
+          "mesh": "ArtGroup_Ochre_erosion",
+          "triangles": 552
+        },
+        {
+          "mesh": "ArtGroup_Ochre_sea_fans",
+          "triangles": 1120
+        },
+        {
+          "mesh": "ArtGroup_Slate_planes",
+          "triangles": 217
+        },
+        {
+          "mesh": "ArtGroup_Warm_worn_bone",
+          "triangles": 1716
+        }
+      ],
+      "NativeVerified": false
+    },
+    {
+      "file": "Landmark_LeviathanFossilVault_A_LOD1.glb",
+      "sha256": "e2d2e6bf4f47ae6de5831a95061406f28b4b60010568f7d783e7a3a68e8313c8",
+      "bytes": 225596,
+      "actualBoundsBlender": [
+        [
+          -15.552742958068848,
+          15.033079147338867
+        ],
+        [
+          -8.461737632751465,
+          8.4002046585083
+        ],
+        [
+          0.0,
+          19.80332374572754
+        ]
+      ],
+      "actualRobloxBounds": [
+        [
+          -15.552742958068848,
+          15.033079147338867
+        ],
+        [
+          0.0,
+          19.80332374572754
+        ],
+        [
+          -8.4002046585083,
+          8.461737632751465
+        ]
+      ],
+      "actualHorizontalVertexRadius": 16.537061955254007,
+      "importedMeshCount": 7,
+      "maxTriangles": 2046,
+      "totalTriangles": 4202,
+      "meshTriangles": [
+        {
+          "mesh": "ArtGroup_Bleached_ancient_ivory",
+          "triangles": 2046
+        },
+        {
+          "mesh": "ArtGroup_Blue-grey_seabed_stone",
+          "triangles": 168
+        },
+        {
+          "mesh": "ArtGroup_Muted_rose_coral",
+          "triangles": 342
+        },
+        {
+          "mesh": "ArtGroup_Ochre_erosion",
+          "triangles": 297
+        },
+        {
+          "mesh": "ArtGroup_Ochre_sea_fans",
+          "triangles": 456
+        },
+        {
+          "mesh": "ArtGroup_Slate_planes",
+          "triangles": 140
+        },
+        {
+          "mesh": "ArtGroup_Warm_worn_bone",
+          "triangles": 753
+        }
+      ],
+      "NativeVerified": false
+    }
+  ]
+}

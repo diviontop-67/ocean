@@ -1,0 +1,346 @@
+{
+  "Scope": "Four original refined giant stylized Ocean environment art families. Actual final raw near/LOD and real fresh-import Blender imagery, not native game.",
+  "VerificationChecks": 235,
+  "FreshVerificationSHA256": "6fb86dd6c6ca9bcf86a7a08bfabc3b5a0817e27889b8c1d8ccce3776a8bbe490",
+  "ModelSourceSHA256": "9e8363027c39adda42225ff7e82114933ab9365cf67a78c0cb59ad59a68e745c",
+  "ActualContact": "preview/Majestic_Ocean_4_Model_Actual_Contact.png",
+  "ActualContactSHA256": "57fe5cd74eaa4981cdb02df6b4520ca103e4c2dec8b94fb0cfdbe789a9a11e5f",
+  "Models": [
+    {
+      "Key": "Landmark_SunkenCrownTower_A",
+      "OriginalActualArtImage": "preview/Landmark_SunkenCrownTower_A_Actual.png",
+      "ImageSHA256": "f336d68a0fa2ec88c116166c7ce429ecb359c577172646fd8887aa6299b636dd",
+      "ImageDimensions": [
+        768,
+        768
+      ],
+      "Near": {
+        "Key": "Landmark_SunkenCrownTower_A",
+        "BoundsBlender": [
+          [
+            -6.384109973907471,
+            -5.224999904632568,
+            0.0
+          ],
+          [
+            6.205498218536377,
+            4.845818996429443,
+            13.721724510192871
+          ]
+        ],
+        "HorizontalRadius": 6.384109973907471,
+        "Height": 13.721724510192871,
+        "MaxTop": 13.721724510192871,
+        "FacesTriangles": 2320,
+        "MaxMeshTriangles": 2320,
+        "MeshCount": 1,
+        "EditableSourceMeshCount": 64,
+        "SHA256": "6c229bb0d560c1ec5cf0e1bbced280b1407eaa915631cd9dfc32592460e105bb",
+        "Path": "models/Landmark_SunkenCrownTower_A.glb",
+        "Authority": "Decorative source proposal only. No native collision, spawn or interaction."
+      },
+      "LOD1": {
+        "Key": "Landmark_SunkenCrownTower_A_LOD1",
+        "BoundsBlender": [
+          [
+            -6.278873920440674,
+            -5.224999904632568,
+            0.0
+          ],
+          [
+            6.205498218536377,
+            5.095195770263672,
+            13.721724510192871
+          ]
+        ],
+        "HorizontalRadius": 6.278873920440674,
+        "Height": 13.721724510192871,
+        "MaxTop": 13.721724510192871,
+        "FacesTriangles": 1656,
+        "MaxMeshTriangles": 1656,
+        "MeshCount": 1,
+        "EditableSourceMeshCount": 48,
+        "SHA256": "0a3fb277c0773fa5de44953cf927ae9f769a5ebb50380b4d9d89be30693edc80",
+        "Path": "models/Landmark_SunkenCrownTower_A_LOD1.glb",
+        "Authority": "Decorative source proposal only. No native collision, spawn or interaction."
+      },
+      "FreshReimportProof": {
+        "Key": "Landmark_SunkenCrownTower_A",
+        "SHA256": "6c229bb0d560c1ec5cf0e1bbced280b1407eaa915631cd9dfc32592460e105bb",
+        "Triangles": 2320,
+        "MaxIndividualMeshTriangles": 2320,
+        "PrimitiveCount": 7,
+        "ActualReimportBoundsBlender": [
+          [
+            -6.384109973907471,
+            -5.224999904632568,
+            0.0
+          ],
+          [
+            6.205498218536377,
+            4.845818996429443,
+            13.721724510192871
+          ]
+        ],
+        "ActualHorizontalRadius": 6.384109973907471,
+        "ActualMaterials": 7,
+        "UVLayerCount": 1,
+        "ActualMeshCount": 1,
+        "Status": "PASS"
+      },
+      "Authority": "Original actual art model only. World source placements/native physics not claimed."
+    },
+    {
+      "Key": "Landmark_PetrifiedRootSpire_A",
+      "OriginalActualArtImage": "preview/Landmark_PetrifiedRootSpire_A_Actual.png",
+      "ImageSHA256": "7603e5d6c24290015cee38c599f42adef5f7ca2bc38c49733cd5aca5d2739197",
+      "ImageDimensions": [
+        768,
+        768
+      ],
+      "Near": {
+        "Key": "Landmark_PetrifiedRootSpire_A",
+        "BoundsBlender": [
+          [
+            -8.064373970031738,
+            -7.956847190856934,
+            -0.03999999910593033
+          ],
+          [
+            8.406412124633789,
+            8.447834014892578,
+            21.113412857055664
+          ]
+        ],
+        "HorizontalRadius": 8.645445450073858,
+        "Height": 21.153412856161594,
+        "MaxTop": 21.113412857055664,
+        "FacesTriangles": 4968,
+        "MaxMeshTriangles": 4968,
+        "MeshCount": 1,
+        "EditableSourceMeshCount": 58,
+        "SHA256": "357b26e68f7fda5aef3d79893daef94d2e7247f11292182d5fa0516415afa6fd",
+        "Path": "models/Landmark_PetrifiedRootSpire_A.glb",
+        "Authority": "Decorative source proposal only. No native collision, spawn or interaction."
+      },
+      "LOD1": {
+        "Key": "Landmark_PetrifiedRootSpire_A_LOD1",
+        "BoundsBlender": [
+          [
+            -6.999755859375,
+            -7.150619983673096,
+            -0.03999999910593033
+          ],
+          [
+            7.630715847015381,
+            7.855451583862305,
+            20.687740325927734
+          ]
+        ],
+        "HorizontalRadius": 8.460342766244114,
+        "Height": 20.727740325033665,
+        "MaxTop": 20.687740325927734,
+        "FacesTriangles": 2188,
+        "MaxMeshTriangles": 2188,
+        "MeshCount": 1,
+        "EditableSourceMeshCount": 30,
+        "SHA256": "da8494cffe2cfe30be57647abccfc9573aa960570f441428593ef58a4c6c5f4a",
+        "Path": "models/Landmark_PetrifiedRootSpire_A_LOD1.glb",
+        "Authority": "Decorative source proposal only. No native collision, spawn or interaction."
+      },
+      "FreshReimportProof": {
+        "Key": "Landmark_PetrifiedRootSpire_A",
+        "SHA256": "357b26e68f7fda5aef3d79893daef94d2e7247f11292182d5fa0516415afa6fd",
+        "Triangles": 4968,
+        "MaxIndividualMeshTriangles": 4968,
+        "PrimitiveCount": 10,
+        "ActualReimportBoundsBlender": [
+          [
+            -8.064373970031738,
+            -7.956847190856934,
+            -0.03999999910593033
+          ],
+          [
+            8.406412124633789,
+            8.447834014892578,
+            21.113412857055664
+          ]
+        ],
+        "ActualHorizontalRadius": 8.645445450073858,
+        "ActualMaterials": 10,
+        "UVLayerCount": 1,
+        "ActualMeshCount": 1,
+        "Status": "PASS"
+      },
+      "Authority": "Original actual art model only. World source placements/native physics not claimed."
+    },
+    {
+      "Key": "Landmark_AncientWreckBow_A",
+      "OriginalActualArtImage": "preview/Landmark_AncientWreckBow_A_Actual.png",
+      "ImageSHA256": "b3bfbcf821e00ccf47424b118644741b9c65e2f0561c7714b634286a66172145",
+      "ImageDimensions": [
+        768,
+        768
+      ],
+      "Near": {
+        "Key": "Landmark_AncientWreckBow_A",
+        "BoundsBlender": [
+          [
+            -7.933091640472412,
+            -3.427042007446289,
+            -0.3337633013725281
+          ],
+          [
+            8.531915664672852,
+            3.5340192317962646,
+            9.868621826171875
+          ]
+        ],
+        "HorizontalRadius": 8.532052044450593,
+        "Height": 10.202385127544403,
+        "MaxTop": 9.868621826171875,
+        "FacesTriangles": 3126,
+        "MaxMeshTriangles": 3126,
+        "MeshCount": 1,
+        "EditableSourceMeshCount": 62,
+        "SHA256": "596e4580aef26f681c5774000451100610e3a6515e97ebddd610d19858fd1094",
+        "Path": "models/Landmark_AncientWreckBow_A.glb",
+        "Authority": "Decorative source proposal only. No native collision, spawn or interaction."
+      },
+      "LOD1": {
+        "Key": "Landmark_AncientWreckBow_A_LOD1",
+        "BoundsBlender": [
+          [
+            -7.863092422485352,
+            -3.427042007446289,
+            -0.2594777047634125
+          ],
+          [
+            8.503761291503906,
+            3.52011775970459,
+            9.868621826171875
+          ]
+        ],
+        "HorizontalRadius": 8.508771211059655,
+        "Height": 10.128099530935287,
+        "MaxTop": 9.868621826171875,
+        "FacesTriangles": 1818,
+        "MaxMeshTriangles": 1818,
+        "MeshCount": 1,
+        "EditableSourceMeshCount": 40,
+        "SHA256": "ebc4a2d6ccc16688d76610f8c75f94d335693764bbd41677fe1061abe6c36601",
+        "Path": "models/Landmark_AncientWreckBow_A_LOD1.glb",
+        "Authority": "Decorative source proposal only. No native collision, spawn or interaction."
+      },
+      "FreshReimportProof": {
+        "Key": "Landmark_AncientWreckBow_A",
+        "SHA256": "596e4580aef26f681c5774000451100610e3a6515e97ebddd610d19858fd1094",
+        "Triangles": 3126,
+        "MaxIndividualMeshTriangles": 3126,
+        "PrimitiveCount": 10,
+        "ActualReimportBoundsBlender": [
+          [
+            -7.933091640472412,
+            -3.427042007446289,
+            -0.3337633013725281
+          ],
+          [
+            8.531915664672852,
+            3.5340192317962646,
+            9.868621826171875
+          ]
+        ],
+        "ActualHorizontalRadius": 8.532052044450593,
+        "ActualMaterials": 10,
+        "UVLayerCount": 1,
+        "ActualMeshCount": 1,
+        "Status": "PASS"
+      },
+      "Authority": "Original actual art model only. World source placements/native physics not claimed."
+    },
+    {
+      "Key": "Habitat_GiantFanGrove_A",
+      "OriginalActualArtImage": "preview/Habitat_GiantFanGrove_A_Actual.png",
+      "ImageSHA256": "630aac729688db3cec2f55058e4a6ca8b450421adbc98ddfffb0de048af7c6ed",
+      "ImageDimensions": [
+        768,
+        768
+      ],
+      "Near": {
+        "Key": "Habitat_GiantFanGrove_A",
+        "BoundsBlender": [
+          [
+            -4.581894874572754,
+            -4.571381568908691,
+            0.0
+          ],
+          [
+            4.1221513748168945,
+            3.9535176753997803,
+            9.817410469055176
+          ]
+        ],
+        "HorizontalRadius": 4.864398225050551,
+        "Height": 9.817410469055176,
+        "MaxTop": 9.817410469055176,
+        "FacesTriangles": 5136,
+        "MaxMeshTriangles": 5136,
+        "MeshCount": 1,
+        "EditableSourceMeshCount": 111,
+        "SHA256": "f61d08d4d6bb9537ab604501c3ac524f7293b16d0179454d6ec3debf0f68e83e",
+        "Path": "models/Habitat_GiantFanGrove_A.glb",
+        "Authority": "Decorative source proposal only. No native collision, spawn or interaction."
+      },
+      "LOD1": {
+        "Key": "Habitat_GiantFanGrove_A_LOD1",
+        "BoundsBlender": [
+          [
+            -4.560225009918213,
+            -4.571381568908691,
+            0.0
+          ],
+          [
+            4.1221513748168945,
+            3.9072303771972656,
+            9.320490837097168
+          ]
+        ],
+        "HorizontalRadius": 4.866790760163026,
+        "Height": 9.320490837097168,
+        "MaxTop": 9.320490837097168,
+        "FacesTriangles": 2032,
+        "MaxMeshTriangles": 2032,
+        "MeshCount": 1,
+        "EditableSourceMeshCount": 46,
+        "SHA256": "3a257dae91450cb9f178e74164a1dc54b6594c7061baa748365ea27b966d8ee8",
+        "Path": "models/Habitat_GiantFanGrove_A_LOD1.glb",
+        "Authority": "Decorative source proposal only. No native collision, spawn or interaction."
+      },
+      "FreshReimportProof": {
+        "Key": "Habitat_GiantFanGrove_A",
+        "SHA256": "f61d08d4d6bb9537ab604501c3ac524f7293b16d0179454d6ec3debf0f68e83e",
+        "Triangles": 5136,
+        "MaxIndividualMeshTriangles": 5136,
+        "PrimitiveCount": 10,
+        "ActualReimportBoundsBlender": [
+          [
+            -4.581894874572754,
+            -4.571381568908691,
+            0.0
+          ],
+          [
+            4.1221513748168945,
+            3.9535176753997803,
+            9.817410469055176
+          ]
+        ],
+        "ActualHorizontalRadius": 4.864398225050551,
+        "ActualMaterials": 10,
+        "UVLayerCount": 1,
+        "ActualMeshCount": 1,
+        "Status": "PASS"
+      },
+      "Authority": "Original actual art model only. World source placements/native physics not claimed."
+    }
+  ]
+}

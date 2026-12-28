@@ -1,0 +1,22 @@
+{
+  "Name": "Habitat_ThermalChimneyGarden_A_LOD1",
+  "BoundsBlender": [
+    [
+      -10.31490707397461,
+      11.581106185913086
+    ],
+    [
+      -10.487502098083496,
+      8.608997344970703
+    ],
+    [
+      0.0,
+      25.813491821289062
+    ]
+  ],
+  "MeshCount": 7,
+  "TotalTriangles": 2648,
+  "MaxIndividualMeshTriangles": 570,
+  "NativeVerified": false,
+  "Scope": "decorative source only, floor origin"
+}

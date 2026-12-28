@@ -1,0 +1,218 @@
+{
+  "Key": "Decor_ReefCoral_LOD1",
+  "SHA256": "d9cf63038a3c9a21126bb8f0f66e62c0f8aec956fe57666411b64dbaa897bdc3",
+  "Bytes": 117184,
+  "BoundsBlender": [
+    [
+      -0.7740790247917175,
+      -0.6700000166893005,
+      -0.019999999552965164
+    ],
+    [
+      0.7473139762878418,
+      0.6700000166893005,
+      2.304861307144165
+    ]
+  ],
+  "BoundsRoblox": [
+    [
+      -0.7740790247917175,
+      -0.019999999552965164,
+      -0.6700000166893005
+    ],
+    [
+      0.7473139762878418,
+      2.304861307144165,
+      0.6700000166893005
+    ]
+  ],
+  "Radius": 0.7764008864379045,
+  "Triangles": 1524,
+  "MaxLeafTriangles": 456,
+  "MeshCount": 7,
+  "ActualBinaryLeaves": [
+    {
+      "Name": "Decor_ReefCoral_LOD1_OakBase",
+      "Triangles": 116
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_Pedestal",
+      "Triangles": 116
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_StoneTop",
+      "Triangles": 92
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_coral1",
+      "Triangles": 228
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_coral2",
+      "Triangles": 456
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_coral3",
+      "Triangles": 456
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_Stones",
+      "Triangles": 60
+    }
+  ],
+  "ActualReimportLeaves": [
+    {
+      "Name": "Decor_ReefCoral_LOD1_OakBase",
+      "Triangles": 116,
+      "VertexCount": 216,
+      "Material": "Oak_Endgrain_Deep",
+      "ActualPBRBase": [
+        0.14000000059604645,
+        0.05400000140070915,
+        0.024000000208616257,
+        1.0
+      ],
+      "ActualRoughness": 0.6000000238418579,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_Pedestal",
+      "Triangles": 116,
+      "VertexCount": 216,
+      "Material": "Muted_SeaTeal_Ceramic",
+      "ActualPBRBase": [
+        0.06199999898672104,
+        0.23499999940395355,
+        0.23199999332427979,
+        1.0
+      ],
+      "ActualRoughness": 0.5199999809265137,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_StoneTop",
+      "Triangles": 92,
+      "VertexCount": 168,
+      "Material": "Warm_Porcelain_Stone",
+      "ActualPBRBase": [
+        0.7300000190734863,
+        0.5899999737739563,
+        0.4000000059604645,
+        1.0
+      ],
+      "ActualRoughness": 0.6499999761581421,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_coral1",
+      "Triangles": 228,
+      "VertexCount": 504,
+      "Material": "Sculpture_BurntCoral",
+      "ActualPBRBase": [
+        0.5600000023841858,
+        0.10000000149011612,
+        0.0820000022649765,
+        1.0
+      ],
+      "ActualRoughness": 0.5600000023841858,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_coral2",
+      "Triangles": 456,
+      "VertexCount": 1008,
+      "Material": "Sculpture_PeachTerracotta",
+      "ActualPBRBase": [
+        0.8199999928474426,
+        0.28999999165534973,
+        0.14000000059604645,
+        1.0
+      ],
+      "ActualRoughness": 0.6399999856948853,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_coral3",
+      "Triangles": 456,
+      "VertexCount": 1008,
+      "Material": "Sculpture_PaleShell",
+      "ActualPBRBase": [
+        0.8500000238418579,
+        0.5600000023841858,
+        0.3100000023841858,
+        1.0
+      ],
+      "ActualRoughness": 0.6399999856948853,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_Stones",
+      "Triangles": 60,
+      "VertexCount": 180,
+      "Material": "Coastal_Sandstone",
+      "ActualPBRBase": [
+        0.5099999904632568,
+        0.42500001192092896,
+        0.3100000023841858,
+        1.0
+      ],
+      "ActualRoughness": 0.7799999713897705,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    }
+  ],
+  "ZeroDegenerateTriangles": true,
+  "NativeVerified": false,
+  "SourceOnly": true,
+  "ActualRender": {
+    "File": "Decor_ReefCoral_LOD1_Actual_Render.png",
+    "SHA256": "e8faa325f5fbb33ec42b3a2c9c31e2d57bd1b7c1d3c3602669cdeddf60614201",
+    "Resolution": [
+      800,
+      640
+    ],
+    "Renderer": "Blender 4.3.2 EEVEE Next",
+    "Scene": "Actual clean GLB reimport and soft studio neutral floor; not a completed room or Studio session."
+  }
+}

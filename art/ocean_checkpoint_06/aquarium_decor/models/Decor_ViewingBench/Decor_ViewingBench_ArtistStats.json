@@ -1,0 +1,69 @@
+{
+  "BoundsBlender": [
+    [
+      -0.8899999856948853,
+      -0.3952362835407257,
+      -0.020000001415610313
+    ],
+    [
+      0.8899999856948853,
+      0.32499998807907104,
+      1.2799999713897705
+    ]
+  ],
+  "BoundsRoblox": [
+    [
+      -0.8899999856948853,
+      -0.020000001415610313,
+      -0.32499998807907104
+    ],
+    [
+      0.8899999856948853,
+      1.2799999713897705,
+      0.3952362835407257
+    ]
+  ],
+  "HorizontalVertexRadius": 0.940487091136076,
+  "TotalTriangles": 2004,
+  "LargestLeafTriangles": 696,
+  "Leaves": [
+    {
+      "Name": "Decor_ViewingBench_OakWarm",
+      "Triangles": 324,
+      "VertexCount": 168,
+      "Material": "Oak_Warm_OldHoney"
+    },
+    {
+      "Name": "Decor_ViewingBench_OakAmber",
+      "Triangles": 432,
+      "VertexCount": 224,
+      "Material": "Oak_Handfinished_Amber"
+    },
+    {
+      "Name": "Decor_ViewingBench_Frame",
+      "Triangles": 696,
+      "VertexCount": 362,
+      "Material": "Deep_Seagreen_Patina"
+    },
+    {
+      "Name": "Decor_ViewingBench_Pads",
+      "Triangles": 432,
+      "VertexCount": 224,
+      "Material": "Oak_Endgrain_Deep"
+    },
+    {
+      "Name": "Decor_ViewingBench_BrassPins",
+      "Triangles": 120,
+      "VertexCount": 72,
+      "Material": "Antique_Burnished_Brass"
+    }
+  ],
+  "Key": "Decor_ViewingBench",
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "SHA256": "e32b6a45ce7614f5d62abfefeb0e5365b9a6315bd42b9c10ee98f316b997104f",
+  "Bytes": 145060,
+  "SourceSocketFloorContactY": -0.02,
+  "CanonicalModelKey": "Decor_ViewingBench",
+  "BlenderVersion": "4.3.2"
+}

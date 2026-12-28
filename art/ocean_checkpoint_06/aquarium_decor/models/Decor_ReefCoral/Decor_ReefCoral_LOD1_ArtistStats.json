@@ -1,0 +1,81 @@
+{
+  "BoundsBlender": [
+    [
+      -0.7740790247917175,
+      -0.6700000166893005,
+      -0.019999999552965164
+    ],
+    [
+      0.7473139762878418,
+      0.6700000166893005,
+      2.304861307144165
+    ]
+  ],
+  "BoundsRoblox": [
+    [
+      -0.7740790247917175,
+      -0.019999999552965164,
+      -0.6700000166893005
+    ],
+    [
+      0.7473139762878418,
+      2.304861307144165,
+      0.6700000166893005
+    ]
+  ],
+  "HorizontalVertexRadius": 0.7764008864379045,
+  "TotalTriangles": 1524,
+  "LargestLeafTriangles": 456,
+  "Leaves": [
+    {
+      "Name": "Decor_ReefCoral_LOD1_OakBase",
+      "Triangles": 116,
+      "VertexCount": 60,
+      "Material": "Oak_Endgrain_Deep"
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_Pedestal",
+      "Triangles": 116,
+      "VertexCount": 60,
+      "Material": "Muted_SeaTeal_Ceramic"
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_StoneTop",
+      "Triangles": 92,
+      "VertexCount": 48,
+      "Material": "Warm_Porcelain_Stone"
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_coral1",
+      "Triangles": 228,
+      "VertexCount": 126,
+      "Material": "Sculpture_BurntCoral"
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_coral2",
+      "Triangles": 456,
+      "VertexCount": 252,
+      "Material": "Sculpture_PeachTerracotta"
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_coral3",
+      "Triangles": 456,
+      "VertexCount": 252,
+      "Material": "Sculpture_PaleShell"
+    },
+    {
+      "Name": "Decor_ReefCoral_LOD1_Stones",
+      "Triangles": 60,
+      "VertexCount": 36,
+      "Material": "Coastal_Sandstone"
+    }
+  ],
+  "Key": "Decor_ReefCoral_LOD1",
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "SHA256": "d9cf63038a3c9a21126bb8f0f66e62c0f8aec956fe57666411b64dbaa897bdc3",
+  "Bytes": 117184,
+  "SourceSocketFloorContactY": -0.02,
+  "CanonicalModelKey": "Decor_ReefCoral",
+  "BlenderVersion": "4.3.2"
+}

@@ -1,0 +1,75 @@
+{
+  "BoundsBlender": [
+    [
+      -0.6000000238418579,
+      -0.6000000238418579,
+      -0.019999999552965164
+    ],
+    [
+      0.6000000238418579,
+      0.6000000238418579,
+      2.2749998569488525
+    ]
+  ],
+  "BoundsRoblox": [
+    [
+      -0.6000000238418579,
+      -0.019999999552965164,
+      -0.6000000238418579
+    ],
+    [
+      0.6000000238418579,
+      2.2749998569488525,
+      0.6000000238418579
+    ]
+  ],
+  "HorizontalVertexRadius": 0.6055633514300611,
+  "TotalTriangles": 2124,
+  "LargestLeafTriangles": 660,
+  "Leaves": [
+    {
+      "Name": "Decor_GlowLamp_Base",
+      "Triangles": 284,
+      "VertexCount": 144,
+      "Material": "Oak_Endgrain_Deep"
+    },
+    {
+      "Name": "Decor_GlowLamp_OakStem",
+      "Triangles": 236,
+      "VertexCount": 120,
+      "Material": "Oak_Handfinished_Amber"
+    },
+    {
+      "Name": "Decor_GlowLamp_Brass",
+      "Triangles": 660,
+      "VertexCount": 342,
+      "Material": "Antique_Burnished_Brass"
+    },
+    {
+      "Name": "Decor_GlowLamp_Frame",
+      "Triangles": 472,
+      "VertexCount": 240,
+      "Material": "Deep_Seagreen_Patina"
+    },
+    {
+      "Name": "Decor_GlowLamp_FrostedGlobe",
+      "Triangles": 284,
+      "VertexCount": 144,
+      "Material": "Frosted_Aqua_Light"
+    },
+    {
+      "Name": "Decor_GlowLamp_Diffuser",
+      "Triangles": 188,
+      "VertexCount": 96,
+      "Material": "Pearl_SeaGlass"
+    }
+  ],
+  "Key": "Decor_GlowLamp",
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "SHA256": "1e178d2fed35e0dbc5d1b05d4b958d0abeaa90ec3bc95fde438a698c11b2291d",
+  "Bytes": 125476,
+  "SourceSocketFloorContactY": -0.02,
+  "CanonicalModelKey": "Decor_GlowLamp",
+  "BlenderVersion": "4.3.2"
+}

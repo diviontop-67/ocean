@@ -1,0 +1,1622 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "Rows": [
+    {
+      "Key": "Decor_GlowLamp",
+      "SHA256": "1e178d2fed35e0dbc5d1b05d4b958d0abeaa90ec3bc95fde438a698c11b2291d",
+      "Bytes": 125476,
+      "BoundsBlender": [
+        [
+          -0.6000000238418579,
+          -0.6000000238418579,
+          -0.019999999552965164
+        ],
+        [
+          0.6000000238418579,
+          0.6000000238418579,
+          2.2749998569488525
+        ]
+      ],
+      "BoundsRoblox": [
+        [
+          -0.6000000238418579,
+          -0.019999999552965164,
+          -0.6000000238418579
+        ],
+        [
+          0.6000000238418579,
+          2.2749998569488525,
+          0.6000000238418579
+        ]
+      ],
+      "Radius": 0.6055633514300611,
+      "Triangles": 2124,
+      "MaxLeafTriangles": 660,
+      "MeshCount": 6,
+      "ActualBinaryLeaves": [
+        {
+          "Name": "Decor_GlowLamp_Base",
+          "Triangles": 284
+        },
+        {
+          "Name": "Decor_GlowLamp_OakStem",
+          "Triangles": 236
+        },
+        {
+          "Name": "Decor_GlowLamp_Brass",
+          "Triangles": 660
+        },
+        {
+          "Name": "Decor_GlowLamp_Frame",
+          "Triangles": 472
+        },
+        {
+          "Name": "Decor_GlowLamp_FrostedGlobe",
+          "Triangles": 284
+        },
+        {
+          "Name": "Decor_GlowLamp_Diffuser",
+          "Triangles": 188
+        }
+      ],
+      "ActualReimportLeaves": [
+        {
+          "Name": "Decor_GlowLamp_Base",
+          "Triangles": 284,
+          "VertexCount": 528,
+          "Material": "Oak_Endgrain_Deep",
+          "ActualPBRBase": [
+            0.14000000059604645,
+            0.05400000140070915,
+            0.024000000208616257,
+            1.0
+          ],
+          "ActualRoughness": 0.6000000238418579,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_GlowLamp_OakStem",
+          "Triangles": 236,
+          "VertexCount": 432,
+          "Material": "Oak_Handfinished_Amber",
+          "ActualPBRBase": [
+            0.3700000047683716,
+            0.15600000321865082,
+            0.06700000166893005,
+            1.0
+          ],
+          "ActualRoughness": 0.550000011920929,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_GlowLamp_Brass",
+          "Triangles": 660,
+          "VertexCount": 1320,
+          "Material": "Antique_Burnished_Brass",
+          "ActualPBRBase": [
+            0.4000000059604645,
+            0.23999999463558197,
+            0.07800000160932541,
+            1.0
+          ],
+          "ActualRoughness": 0.4399999976158142,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_GlowLamp_Frame",
+          "Triangles": 472,
+          "VertexCount": 864,
+          "Material": "Deep_Seagreen_Patina",
+          "ActualPBRBase": [
+            0.032999999821186066,
+            0.12800000607967377,
+            0.13199999928474426,
+            1.0
+          ],
+          "ActualRoughness": 0.5199999809265137,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_GlowLamp_FrostedGlobe",
+          "Triangles": 284,
+          "VertexCount": 528,
+          "Material": "Frosted_Aqua_Light",
+          "ActualPBRBase": [
+            0.2199999988079071,
+            0.75,
+            0.699999988079071,
+            1.0
+          ],
+          "ActualRoughness": 0.2800000011920929,
+          "ActualEmission": [
+            0.10440000146627426,
+            0.46399998664855957,
+            0.41179996728897095,
+            1.0
+          ],
+          "EmissionStrength": 1.0
+        },
+        {
+          "Name": "Decor_GlowLamp_Diffuser",
+          "Triangles": 188,
+          "VertexCount": 336,
+          "Material": "Pearl_SeaGlass",
+          "ActualPBRBase": [
+            0.6200000047683716,
+            0.9100000262260437,
+            0.8199999928474426,
+            1.0
+          ],
+          "ActualRoughness": 0.27000001072883606,
+          "ActualEmission": [
+            0.09119999408721924,
+            0.20399999618530273,
+            0.15599998831748962,
+            1.0
+          ],
+          "EmissionStrength": 1.0
+        }
+      ],
+      "ZeroDegenerateTriangles": true,
+      "NativeVerified": false,
+      "SourceOnly": true
+    },
+    {
+      "Key": "Decor_GlowLamp_LOD1",
+      "SHA256": "7b87e78e094db69beb18cad294b63267e9621dbda7c45553c7c80d94f792ac5c",
+      "Bytes": 67412,
+      "BoundsBlender": [
+        [
+          -0.6000000238418579,
+          -0.6000000238418579,
+          -0.019999999552965164
+        ],
+        [
+          0.6000000238418579,
+          0.6000000238418579,
+          2.2749998569488525
+        ]
+      ],
+      "BoundsRoblox": [
+        [
+          -0.6000000238418579,
+          -0.019999999552965164,
+          -0.6000000238418579
+        ],
+        [
+          0.6000000238418579,
+          2.2749998569488525,
+          0.6000000238418579
+        ]
+      ],
+      "Radius": 0.6044949011119239,
+      "Triangles": 1080,
+      "MaxLeafTriangles": 360,
+      "MeshCount": 6,
+      "ActualBinaryLeaves": [
+        {
+          "Name": "Decor_GlowLamp_LOD1_Base",
+          "Triangles": 140
+        },
+        {
+          "Name": "Decor_GlowLamp_LOD1_OakStem",
+          "Triangles": 116
+        },
+        {
+          "Name": "Decor_GlowLamp_LOD1_Brass",
+          "Triangles": 360
+        },
+        {
+          "Name": "Decor_GlowLamp_LOD1_Frame",
+          "Triangles": 232
+        },
+        {
+          "Name": "Decor_GlowLamp_LOD1_FrostedGlobe",
+          "Triangles": 140
+        },
+        {
+          "Name": "Decor_GlowLamp_LOD1_Diffuser",
+          "Triangles": 92
+        }
+      ],
+      "ActualReimportLeaves": [
+        {
+          "Name": "Decor_GlowLamp_LOD1_Base",
+          "Triangles": 140,
+          "VertexCount": 264,
+          "Material": "Oak_Endgrain_Deep",
+          "ActualPBRBase": [
+            0.14000000059604645,
+            0.05400000140070915,
+            0.024000000208616257,
+            1.0
+          ],
+          "ActualRoughness": 0.6000000238418579,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_GlowLamp_LOD1_OakStem",
+          "Triangles": 116,
+          "VertexCount": 216,
+          "Material": "Oak_Handfinished_Amber",
+          "ActualPBRBase": [
+            0.3700000047683716,
+            0.15600000321865082,
+            0.06700000166893005,
+            1.0
+          ],
+          "ActualRoughness": 0.550000011920929,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_GlowLamp_LOD1_Brass",
+          "Triangles": 360,
+          "VertexCount": 708,
+          "Material": "Antique_Burnished_Brass",
+          "ActualPBRBase": [
+            0.4000000059604645,
+            0.23999999463558197,
+            0.07800000160932541,
+            1.0
+          ],
+          "ActualRoughness": 0.4399999976158142,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_GlowLamp_LOD1_Frame",
+          "Triangles": 232,
+          "VertexCount": 432,
+          "Material": "Deep_Seagreen_Patina",
+          "ActualPBRBase": [
+            0.032999999821186066,
+            0.12800000607967377,
+            0.13199999928474426,
+            1.0
+          ],
+          "ActualRoughness": 0.5199999809265137,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_GlowLamp_LOD1_FrostedGlobe",
+          "Triangles": 140,
+          "VertexCount": 264,
+          "Material": "Frosted_Aqua_Light",
+          "ActualPBRBase": [
+            0.2199999988079071,
+            0.75,
+            0.699999988079071,
+            1.0
+          ],
+          "ActualRoughness": 0.2800000011920929,
+          "ActualEmission": [
+            0.10440000146627426,
+            0.46399998664855957,
+            0.41179996728897095,
+            1.0
+          ],
+          "EmissionStrength": 1.0
+        },
+        {
+          "Name": "Decor_GlowLamp_LOD1_Diffuser",
+          "Triangles": 92,
+          "VertexCount": 168,
+          "Material": "Pearl_SeaGlass",
+          "ActualPBRBase": [
+            0.6200000047683716,
+            0.9100000262260437,
+            0.8199999928474426,
+            1.0
+          ],
+          "ActualRoughness": 0.27000001072883606,
+          "ActualEmission": [
+            0.09119999408721924,
+            0.20399999618530273,
+            0.15599998831748962,
+            1.0
+          ],
+          "EmissionStrength": 1.0
+        }
+      ],
+      "ZeroDegenerateTriangles": true,
+      "NativeVerified": false,
+      "SourceOnly": true
+    },
+    {
+      "Key": "Decor_ReefCoral",
+      "SHA256": "7eed13ae0e7f8f2ef16b4f0fc3c73914cbe8c2d3467e10cb612061d6af9af506",
+      "Bytes": 329572,
+      "BoundsBlender": [
+        [
+          -0.7742301225662231,
+          -0.6700000166893005,
+          -0.019999999552965164
+        ],
+        [
+          0.7483442425727844,
+          0.6700000166893005,
+          2.304861307144165
+        ]
+      ],
+      "BoundsRoblox": [
+        [
+          -0.7742301225662231,
+          -0.019999999552965164,
+          -0.6700000166893005
+        ],
+        [
+          0.7483442425727844,
+          2.304861307144165,
+          0.6700000166893005
+        ]
+      ],
+      "Radius": 0.7768241016194427,
+      "Triangles": 4290,
+      "MaxLeafTriangles": 1428,
+      "MeshCount": 7,
+      "ActualBinaryLeaves": [
+        {
+          "Name": "Decor_ReefCoral_OakBase",
+          "Triangles": 236
+        },
+        {
+          "Name": "Decor_ReefCoral_Pedestal",
+          "Triangles": 236
+        },
+        {
+          "Name": "Decor_ReefCoral_StoneTop",
+          "Triangles": 188
+        },
+        {
+          "Name": "Decor_ReefCoral_coral1",
+          "Triangles": 714
+        },
+        {
+          "Name": "Decor_ReefCoral_coral2",
+          "Triangles": 1428
+        },
+        {
+          "Name": "Decor_ReefCoral_coral3",
+          "Triangles": 1428
+        },
+        {
+          "Name": "Decor_ReefCoral_Stones",
+          "Triangles": 60
+        }
+      ],
+      "ActualReimportLeaves": [
+        {
+          "Name": "Decor_ReefCoral_OakBase",
+          "Triangles": 236,
+          "VertexCount": 432,
+          "Material": "Oak_Endgrain_Deep",
+          "ActualPBRBase": [
+            0.14000000059604645,
+            0.05400000140070915,
+            0.024000000208616257,
+            1.0
+          ],
+          "ActualRoughness": 0.6000000238418579,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ReefCoral_Pedestal",
+          "Triangles": 236,
+          "VertexCount": 432,
+          "Material": "Muted_SeaTeal_Ceramic",
+          "ActualPBRBase": [
+            0.06199999898672104,
+            0.23499999940395355,
+            0.23199999332427979,
+            1.0
+          ],
+          "ActualRoughness": 0.5199999809265137,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ReefCoral_StoneTop",
+          "Triangles": 188,
+          "VertexCount": 336,
+          "Material": "Warm_Porcelain_Stone",
+          "ActualPBRBase": [
+            0.7300000190734863,
+            0.5899999737739563,
+            0.4000000059604645,
+            1.0
+          ],
+          "ActualRoughness": 0.6499999761581421,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ReefCoral_coral1",
+          "Triangles": 714,
+          "VertexCount": 1638,
+          "Material": "Sculpture_BurntCoral",
+          "ActualPBRBase": [
+            0.5600000023841858,
+            0.10000000149011612,
+            0.0820000022649765,
+            1.0
+          ],
+          "ActualRoughness": 0.5600000023841858,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ReefCoral_coral2",
+          "Triangles": 1428,
+          "VertexCount": 3276,
+          "Material": "Sculpture_PeachTerracotta",
+          "ActualPBRBase": [
+            0.8199999928474426,
+            0.28999999165534973,
+            0.14000000059604645,
+            1.0
+          ],
+          "ActualRoughness": 0.6399999856948853,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ReefCoral_coral3",
+          "Triangles": 1428,
+          "VertexCount": 3276,
+          "Material": "Sculpture_PaleShell",
+          "ActualPBRBase": [
+            0.8500000238418579,
+            0.5600000023841858,
+            0.3100000023841858,
+            1.0
+          ],
+          "ActualRoughness": 0.6399999856948853,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ReefCoral_Stones",
+          "Triangles": 60,
+          "VertexCount": 180,
+          "Material": "Coastal_Sandstone",
+          "ActualPBRBase": [
+            0.5099999904632568,
+            0.42500001192092896,
+            0.3100000023841858,
+            1.0
+          ],
+          "ActualRoughness": 0.7799999713897705,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        }
+      ],
+      "ZeroDegenerateTriangles": true,
+      "NativeVerified": false,
+      "SourceOnly": true
+    },
+    {
+      "Key": "Decor_ReefCoral_LOD1",
+      "SHA256": "d9cf63038a3c9a21126bb8f0f66e62c0f8aec956fe57666411b64dbaa897bdc3",
+      "Bytes": 117184,
+      "BoundsBlender": [
+        [
+          -0.7740790247917175,
+          -0.6700000166893005,
+          -0.019999999552965164
+        ],
+        [
+          0.7473139762878418,
+          0.6700000166893005,
+          2.304861307144165
+        ]
+      ],
+      "BoundsRoblox": [
+        [
+          -0.7740790247917175,
+          -0.019999999552965164,
+          -0.6700000166893005
+        ],
+        [
+          0.7473139762878418,
+          2.304861307144165,
+          0.6700000166893005
+        ]
+      ],
+      "Radius": 0.7764008864379045,
+      "Triangles": 1524,
+      "MaxLeafTriangles": 456,
+      "MeshCount": 7,
+      "ActualBinaryLeaves": [
+        {
+          "Name": "Decor_ReefCoral_LOD1_OakBase",
+          "Triangles": 116
+        },
+        {
+          "Name": "Decor_ReefCoral_LOD1_Pedestal",
+          "Triangles": 116
+        },
+        {
+          "Name": "Decor_ReefCoral_LOD1_StoneTop",
+          "Triangles": 92
+        },
+        {
+          "Name": "Decor_ReefCoral_LOD1_coral1",
+          "Triangles": 228
+        },
+        {
+          "Name": "Decor_ReefCoral_LOD1_coral2",
+          "Triangles": 456
+        },
+        {
+          "Name": "Decor_ReefCoral_LOD1_coral3",
+          "Triangles": 456
+        },
+        {
+          "Name": "Decor_ReefCoral_LOD1_Stones",
+          "Triangles": 60
+        }
+      ],
+      "ActualReimportLeaves": [
+        {
+          "Name": "Decor_ReefCoral_LOD1_OakBase",
+          "Triangles": 116,
+          "VertexCount": 216,
+          "Material": "Oak_Endgrain_Deep",
+          "ActualPBRBase": [
+            0.14000000059604645,
+            0.05400000140070915,
+            0.024000000208616257,
+            1.0
+          ],
+          "ActualRoughness": 0.6000000238418579,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ReefCoral_LOD1_Pedestal",
+          "Triangles": 116,
+          "VertexCount": 216,
+          "Material": "Muted_SeaTeal_Ceramic",
+          "ActualPBRBase": [
+            0.06199999898672104,
+            0.23499999940395355,
+            0.23199999332427979,
+            1.0
+          ],
+          "ActualRoughness": 0.5199999809265137,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ReefCoral_LOD1_StoneTop",
+          "Triangles": 92,
+          "VertexCount": 168,
+          "Material": "Warm_Porcelain_Stone",
+          "ActualPBRBase": [
+            0.7300000190734863,
+            0.5899999737739563,
+            0.4000000059604645,
+            1.0
+          ],
+          "ActualRoughness": 0.6499999761581421,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ReefCoral_LOD1_coral1",
+          "Triangles": 228,
+          "VertexCount": 504,
+          "Material": "Sculpture_BurntCoral",
+          "ActualPBRBase": [
+            0.5600000023841858,
+            0.10000000149011612,
+            0.0820000022649765,
+            1.0
+          ],
+          "ActualRoughness": 0.5600000023841858,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ReefCoral_LOD1_coral2",
+          "Triangles": 456,
+          "VertexCount": 1008,
+          "Material": "Sculpture_PeachTerracotta",
+          "ActualPBRBase": [
+            0.8199999928474426,
+            0.28999999165534973,
+            0.14000000059604645,
+            1.0
+          ],
+          "ActualRoughness": 0.6399999856948853,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ReefCoral_LOD1_coral3",
+          "Triangles": 456,
+          "VertexCount": 1008,
+          "Material": "Sculpture_PaleShell",
+          "ActualPBRBase": [
+            0.8500000238418579,
+            0.5600000023841858,
+            0.3100000023841858,
+            1.0
+          ],
+          "ActualRoughness": 0.6399999856948853,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ReefCoral_LOD1_Stones",
+          "Triangles": 60,
+          "VertexCount": 180,
+          "Material": "Coastal_Sandstone",
+          "ActualPBRBase": [
+            0.5099999904632568,
+            0.42500001192092896,
+            0.3100000023841858,
+            1.0
+          ],
+          "ActualRoughness": 0.7799999713897705,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        }
+      ],
+      "ZeroDegenerateTriangles": true,
+      "NativeVerified": false,
+      "SourceOnly": true
+    },
+    {
+      "Key": "Decor_RiverPlant",
+      "SHA256": "6f2eaeced7ce75079744d1fb2ae457a7e21bfc6334359043f95a1286b23419d9",
+      "Bytes": 194772,
+      "BoundsBlender": [
+        [
+          -0.7780491709709167,
+          -0.6899999976158142,
+          -0.019999999552965164
+        ],
+        [
+          0.8177147507667542,
+          0.6899999976158142,
+          2.6442580223083496
+        ]
+      ],
+      "BoundsRoblox": [
+        [
+          -0.7780491709709167,
+          -0.019999999552965164,
+          -0.6899999976158142
+        ],
+        [
+          0.8177147507667542,
+          2.6442580223083496,
+          0.6899999976158142
+        ]
+      ],
+      "Radius": 0.870620968573922,
+      "Triangles": 3514,
+      "MaxLeafTriangles": 790,
+      "MeshCount": 9,
+      "ActualBinaryLeaves": [
+        {
+          "Name": "Decor_RiverPlant_Pot",
+          "Triangles": 524
+        },
+        {
+          "Name": "Decor_RiverPlant_Foot",
+          "Triangles": 188
+        },
+        {
+          "Name": "Decor_RiverPlant_Rim",
+          "Triangles": 284
+        },
+        {
+          "Name": "Decor_RiverPlant_Soil",
+          "Triangles": 140
+        },
+        {
+          "Name": "Decor_RiverPlant_Stems",
+          "Triangles": 790
+        },
+        {
+          "Name": "Decor_RiverPlant_leaf1",
+          "Triangles": 696
+        },
+        {
+          "Name": "Decor_RiverPlant_leaf2",
+          "Triangles": 464
+        },
+        {
+          "Name": "Decor_RiverPlant_leaf3",
+          "Triangles": 348
+        },
+        {
+          "Name": "Decor_RiverPlant_Stones",
+          "Triangles": 80
+        }
+      ],
+      "ActualReimportLeaves": [
+        {
+          "Name": "Decor_RiverPlant_Pot",
+          "Triangles": 524,
+          "VertexCount": 960,
+          "Material": "Muted_SeaTeal_Ceramic",
+          "ActualPBRBase": [
+            0.06199999898672104,
+            0.23499999940395355,
+            0.23199999332427979,
+            1.0
+          ],
+          "ActualRoughness": 0.5199999809265137,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_Foot",
+          "Triangles": 188,
+          "VertexCount": 336,
+          "Material": "Deep_Seagreen_Patina",
+          "ActualPBRBase": [
+            0.032999999821186066,
+            0.12800000607967377,
+            0.13199999928474426,
+            1.0
+          ],
+          "ActualRoughness": 0.5199999809265137,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_Rim",
+          "Triangles": 284,
+          "VertexCount": 528,
+          "Material": "Warm_Porcelain_Stone",
+          "ActualPBRBase": [
+            0.7300000190734863,
+            0.5899999737739563,
+            0.4000000059604645,
+            1.0
+          ],
+          "ActualRoughness": 0.6499999761581421,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_Soil",
+          "Triangles": 140,
+          "VertexCount": 240,
+          "Material": "Riverbed_Soil",
+          "ActualPBRBase": [
+            0.11699999868869781,
+            0.06800000369548798,
+            0.03400000184774399,
+            1.0
+          ],
+          "ActualRoughness": 0.8799999952316284,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_Stems",
+          "Triangles": 790,
+          "VertexCount": 1530,
+          "Material": "Stem_Olive",
+          "ActualPBRBase": [
+            0.11999999731779099,
+            0.25999999046325684,
+            0.06400000303983688,
+            1.0
+          ],
+          "ActualRoughness": 0.699999988079071,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_leaf1",
+          "Triangles": 696,
+          "VertexCount": 1372,
+          "Material": "Leaf_Fern_Emerald",
+          "ActualPBRBase": [
+            0.0949999988079071,
+            0.3400000035762787,
+            0.12999999523162842,
+            1.0
+          ],
+          "ActualRoughness": 0.6499999761581421,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_leaf2",
+          "Triangles": 464,
+          "VertexCount": 912,
+          "Material": "Leaf_Sunlit_Moss",
+          "ActualPBRBase": [
+            0.25,
+            0.44999998807907104,
+            0.10000000149011612,
+            1.0
+          ],
+          "ActualRoughness": 0.6200000047683716,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_leaf3",
+          "Triangles": 348,
+          "VertexCount": 684,
+          "Material": "Leaf_Deep_Jade",
+          "ActualPBRBase": [
+            0.041999999433755875,
+            0.23800000548362732,
+            0.15399999916553497,
+            1.0
+          ],
+          "ActualRoughness": 0.6399999856948853,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_Stones",
+          "Triangles": 80,
+          "VertexCount": 240,
+          "Material": "Coastal_Sandstone",
+          "ActualPBRBase": [
+            0.5099999904632568,
+            0.42500001192092896,
+            0.3100000023841858,
+            1.0
+          ],
+          "ActualRoughness": 0.7799999713897705,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        }
+      ],
+      "ZeroDegenerateTriangles": true,
+      "NativeVerified": false,
+      "SourceOnly": true
+    },
+    {
+      "Key": "Decor_RiverPlant_LOD1",
+      "SHA256": "b87f730b10cec8615debd6258430f520690ec01b8cb147d7cc7e6dbfe23828f8",
+      "Bytes": 106184,
+      "BoundsBlender": [
+        [
+          -0.7775481939315796,
+          -0.6899999976158142,
+          -0.019999999552965164
+        ],
+        [
+          0.8165053129196167,
+          0.6899999976158142,
+          2.643521547317505
+        ]
+      ],
+      "BoundsRoblox": [
+        [
+          -0.7775481939315796,
+          -0.019999999552965164,
+          -0.6899999976158142
+        ],
+        [
+          0.8165053129196167,
+          2.643521547317505,
+          0.6899999976158142
+        ]
+      ],
+      "Radius": 0.870029717461091,
+      "Triangles": 1804,
+      "MaxLeafTriangles": 408,
+      "MeshCount": 9,
+      "ActualBinaryLeaves": [
+        {
+          "Name": "Decor_RiverPlant_LOD1_Pot",
+          "Triangles": 260
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_Foot",
+          "Triangles": 92
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_Rim",
+          "Triangles": 140
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_Soil",
+          "Triangles": 68
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_Stems",
+          "Triangles": 280
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_leaf1",
+          "Triangles": 408
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_leaf2",
+          "Triangles": 272
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_leaf3",
+          "Triangles": 204
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_Stones",
+          "Triangles": 80
+        }
+      ],
+      "ActualReimportLeaves": [
+        {
+          "Name": "Decor_RiverPlant_LOD1_Pot",
+          "Triangles": 260,
+          "VertexCount": 480,
+          "Material": "Muted_SeaTeal_Ceramic",
+          "ActualPBRBase": [
+            0.06199999898672104,
+            0.23499999940395355,
+            0.23199999332427979,
+            1.0
+          ],
+          "ActualRoughness": 0.5199999809265137,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_Foot",
+          "Triangles": 92,
+          "VertexCount": 168,
+          "Material": "Deep_Seagreen_Patina",
+          "ActualPBRBase": [
+            0.032999999821186066,
+            0.12800000607967377,
+            0.13199999928474426,
+            1.0
+          ],
+          "ActualRoughness": 0.5199999809265137,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_Rim",
+          "Triangles": 140,
+          "VertexCount": 264,
+          "Material": "Warm_Porcelain_Stone",
+          "ActualPBRBase": [
+            0.7300000190734863,
+            0.5899999737739563,
+            0.4000000059604645,
+            1.0
+          ],
+          "ActualRoughness": 0.6499999761581421,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_Soil",
+          "Triangles": 68,
+          "VertexCount": 120,
+          "Material": "Riverbed_Soil",
+          "ActualPBRBase": [
+            0.11699999868869781,
+            0.06800000369548798,
+            0.03400000184774399,
+            1.0
+          ],
+          "ActualRoughness": 0.8799999952316284,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_Stems",
+          "Triangles": 280,
+          "VertexCount": 540,
+          "Material": "Stem_Olive",
+          "ActualPBRBase": [
+            0.11999999731779099,
+            0.25999999046325684,
+            0.06400000303983688,
+            1.0
+          ],
+          "ActualRoughness": 0.699999988079071,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_leaf1",
+          "Triangles": 408,
+          "VertexCount": 796,
+          "Material": "Leaf_Fern_Emerald",
+          "ActualPBRBase": [
+            0.0949999988079071,
+            0.3400000035762787,
+            0.12999999523162842,
+            1.0
+          ],
+          "ActualRoughness": 0.6499999761581421,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_leaf2",
+          "Triangles": 272,
+          "VertexCount": 532,
+          "Material": "Leaf_Sunlit_Moss",
+          "ActualPBRBase": [
+            0.25,
+            0.44999998807907104,
+            0.10000000149011612,
+            1.0
+          ],
+          "ActualRoughness": 0.6200000047683716,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_leaf3",
+          "Triangles": 204,
+          "VertexCount": 396,
+          "Material": "Leaf_Deep_Jade",
+          "ActualPBRBase": [
+            0.041999999433755875,
+            0.23800000548362732,
+            0.15399999916553497,
+            1.0
+          ],
+          "ActualRoughness": 0.6399999856948853,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_RiverPlant_LOD1_Stones",
+          "Triangles": 80,
+          "VertexCount": 240,
+          "Material": "Coastal_Sandstone",
+          "ActualPBRBase": [
+            0.5099999904632568,
+            0.42500001192092896,
+            0.3100000023841858,
+            1.0
+          ],
+          "ActualRoughness": 0.7799999713897705,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        }
+      ],
+      "ZeroDegenerateTriangles": true,
+      "NativeVerified": false,
+      "SourceOnly": true
+    },
+    {
+      "Key": "Decor_ViewingBench",
+      "SHA256": "e32b6a45ce7614f5d62abfefeb0e5365b9a6315bd42b9c10ee98f316b997104f",
+      "Bytes": 145060,
+      "BoundsBlender": [
+        [
+          -0.8899999856948853,
+          -0.3952362835407257,
+          -0.020000001415610313
+        ],
+        [
+          0.8899999856948853,
+          0.32499998807907104,
+          1.2799999713897705
+        ]
+      ],
+      "BoundsRoblox": [
+        [
+          -0.8899999856948853,
+          -0.020000001415610313,
+          -0.32499998807907104
+        ],
+        [
+          0.8899999856948853,
+          1.2799999713897705,
+          0.3952362835407257
+        ]
+      ],
+      "Radius": 0.940487091136076,
+      "Triangles": 2004,
+      "MaxLeafTriangles": 696,
+      "MeshCount": 5,
+      "ActualBinaryLeaves": [
+        {
+          "Name": "Decor_ViewingBench_OakWarm",
+          "Triangles": 324
+        },
+        {
+          "Name": "Decor_ViewingBench_OakAmber",
+          "Triangles": 432
+        },
+        {
+          "Name": "Decor_ViewingBench_Frame",
+          "Triangles": 696
+        },
+        {
+          "Name": "Decor_ViewingBench_Pads",
+          "Triangles": 432
+        },
+        {
+          "Name": "Decor_ViewingBench_BrassPins",
+          "Triangles": 120
+        }
+      ],
+      "ActualReimportLeaves": [
+        {
+          "Name": "Decor_ViewingBench_OakWarm",
+          "Triangles": 324,
+          "VertexCount": 648,
+          "Material": "Oak_Warm_OldHoney",
+          "ActualPBRBase": [
+            0.28999999165534973,
+            0.10700000077486038,
+            0.03999999910593033,
+            1.0
+          ],
+          "ActualRoughness": 0.5899999737739563,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ViewingBench_OakAmber",
+          "Triangles": 432,
+          "VertexCount": 864,
+          "Material": "Oak_Handfinished_Amber",
+          "ActualPBRBase": [
+            0.3700000047683716,
+            0.15600000321865082,
+            0.06700000166893005,
+            1.0
+          ],
+          "ActualRoughness": 0.550000011920929,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ViewingBench_Frame",
+          "Triangles": 696,
+          "VertexCount": 1332,
+          "Material": "Deep_Seagreen_Patina",
+          "ActualPBRBase": [
+            0.032999999821186066,
+            0.12800000607967377,
+            0.13199999928474426,
+            1.0
+          ],
+          "ActualRoughness": 0.5199999809265137,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ViewingBench_Pads",
+          "Triangles": 432,
+          "VertexCount": 864,
+          "Material": "Oak_Endgrain_Deep",
+          "ActualPBRBase": [
+            0.14000000059604645,
+            0.05400000140070915,
+            0.024000000208616257,
+            1.0
+          ],
+          "ActualRoughness": 0.6000000238418579,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ViewingBench_BrassPins",
+          "Triangles": 120,
+          "VertexCount": 360,
+          "Material": "Antique_Burnished_Brass",
+          "ActualPBRBase": [
+            0.4000000059604645,
+            0.23999999463558197,
+            0.07800000160932541,
+            1.0
+          ],
+          "ActualRoughness": 0.4399999976158142,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        }
+      ],
+      "ZeroDegenerateTriangles": true,
+      "NativeVerified": false,
+      "SourceOnly": true
+    },
+    {
+      "Key": "Decor_ViewingBench_LOD1",
+      "SHA256": "39e32e7bb6b2705b9cd67d2d6a404017bc81aa0a72177f14e131555f72470536",
+      "Bytes": 82808,
+      "BoundsBlender": [
+        [
+          -0.8899999856948853,
+          -0.38978010416030884,
+          -0.020000001415610313
+        ],
+        [
+          0.8899999856948853,
+          0.32499998807907104,
+          1.2799999713897705
+        ]
+      ],
+      "BoundsRoblox": [
+        [
+          -0.8899999856948853,
+          -0.020000001415610313,
+          -0.32499998807907104
+        ],
+        [
+          0.8899999856948853,
+          1.2799999713897705,
+          0.38978010416030884
+        ]
+      ],
+      "Radius": 0.940487091136076,
+      "Triangles": 1032,
+      "MaxLeafTriangles": 428,
+      "MeshCount": 5,
+      "ActualBinaryLeaves": [
+        {
+          "Name": "Decor_ViewingBench_LOD1_OakWarm",
+          "Triangles": 132
+        },
+        {
+          "Name": "Decor_ViewingBench_LOD1_OakAmber",
+          "Triangles": 176
+        },
+        {
+          "Name": "Decor_ViewingBench_LOD1_Frame",
+          "Triangles": 428
+        },
+        {
+          "Name": "Decor_ViewingBench_LOD1_Pads",
+          "Triangles": 176
+        },
+        {
+          "Name": "Decor_ViewingBench_LOD1_BrassPins",
+          "Triangles": 120
+        }
+      ],
+      "ActualReimportLeaves": [
+        {
+          "Name": "Decor_ViewingBench_LOD1_OakWarm",
+          "Triangles": 132,
+          "VertexCount": 288,
+          "Material": "Oak_Warm_OldHoney",
+          "ActualPBRBase": [
+            0.28999999165534973,
+            0.10700000077486038,
+            0.03999999910593033,
+            1.0
+          ],
+          "ActualRoughness": 0.5899999737739563,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ViewingBench_LOD1_OakAmber",
+          "Triangles": 176,
+          "VertexCount": 384,
+          "Material": "Oak_Handfinished_Amber",
+          "ActualPBRBase": [
+            0.3700000047683716,
+            0.15600000321865082,
+            0.06700000166893005,
+            1.0
+          ],
+          "ActualRoughness": 0.550000011920929,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ViewingBench_LOD1_Frame",
+          "Triangles": 428,
+          "VertexCount": 840,
+          "Material": "Deep_Seagreen_Patina",
+          "ActualPBRBase": [
+            0.032999999821186066,
+            0.12800000607967377,
+            0.13199999928474426,
+            1.0
+          ],
+          "ActualRoughness": 0.5199999809265137,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ViewingBench_LOD1_Pads",
+          "Triangles": 176,
+          "VertexCount": 384,
+          "Material": "Oak_Endgrain_Deep",
+          "ActualPBRBase": [
+            0.14000000059604645,
+            0.05400000140070915,
+            0.024000000208616257,
+            1.0
+          ],
+          "ActualRoughness": 0.6000000238418579,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        },
+        {
+          "Name": "Decor_ViewingBench_LOD1_BrassPins",
+          "Triangles": 120,
+          "VertexCount": 360,
+          "Material": "Antique_Burnished_Brass",
+          "ActualPBRBase": [
+            0.4000000059604645,
+            0.23999999463558197,
+            0.07800000160932541,
+            1.0
+          ],
+          "ActualRoughness": 0.4399999976158142,
+          "ActualEmission": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "EmissionStrength": 0.0
+        }
+      ],
+      "ZeroDegenerateTriangles": true,
+      "NativeVerified": false,
+      "SourceOnly": true
+    }
+  ]
+}

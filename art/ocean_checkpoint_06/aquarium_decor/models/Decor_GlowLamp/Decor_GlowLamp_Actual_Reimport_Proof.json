@@ -1,0 +1,194 @@
+{
+  "Key": "Decor_GlowLamp",
+  "SHA256": "1e178d2fed35e0dbc5d1b05d4b958d0abeaa90ec3bc95fde438a698c11b2291d",
+  "Bytes": 125476,
+  "BoundsBlender": [
+    [
+      -0.6000000238418579,
+      -0.6000000238418579,
+      -0.019999999552965164
+    ],
+    [
+      0.6000000238418579,
+      0.6000000238418579,
+      2.2749998569488525
+    ]
+  ],
+  "BoundsRoblox": [
+    [
+      -0.6000000238418579,
+      -0.019999999552965164,
+      -0.6000000238418579
+    ],
+    [
+      0.6000000238418579,
+      2.2749998569488525,
+      0.6000000238418579
+    ]
+  ],
+  "Radius": 0.6055633514300611,
+  "Triangles": 2124,
+  "MaxLeafTriangles": 660,
+  "MeshCount": 6,
+  "ActualBinaryLeaves": [
+    {
+      "Name": "Decor_GlowLamp_Base",
+      "Triangles": 284
+    },
+    {
+      "Name": "Decor_GlowLamp_OakStem",
+      "Triangles": 236
+    },
+    {
+      "Name": "Decor_GlowLamp_Brass",
+      "Triangles": 660
+    },
+    {
+      "Name": "Decor_GlowLamp_Frame",
+      "Triangles": 472
+    },
+    {
+      "Name": "Decor_GlowLamp_FrostedGlobe",
+      "Triangles": 284
+    },
+    {
+      "Name": "Decor_GlowLamp_Diffuser",
+      "Triangles": 188
+    }
+  ],
+  "ActualReimportLeaves": [
+    {
+      "Name": "Decor_GlowLamp_Base",
+      "Triangles": 284,
+      "VertexCount": 528,
+      "Material": "Oak_Endgrain_Deep",
+      "ActualPBRBase": [
+        0.14000000059604645,
+        0.05400000140070915,
+        0.024000000208616257,
+        1.0
+      ],
+      "ActualRoughness": 0.6000000238418579,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_GlowLamp_OakStem",
+      "Triangles": 236,
+      "VertexCount": 432,
+      "Material": "Oak_Handfinished_Amber",
+      "ActualPBRBase": [
+        0.3700000047683716,
+        0.15600000321865082,
+        0.06700000166893005,
+        1.0
+      ],
+      "ActualRoughness": 0.550000011920929,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_GlowLamp_Brass",
+      "Triangles": 660,
+      "VertexCount": 1320,
+      "Material": "Antique_Burnished_Brass",
+      "ActualPBRBase": [
+        0.4000000059604645,
+        0.23999999463558197,
+        0.07800000160932541,
+        1.0
+      ],
+      "ActualRoughness": 0.4399999976158142,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_GlowLamp_Frame",
+      "Triangles": 472,
+      "VertexCount": 864,
+      "Material": "Deep_Seagreen_Patina",
+      "ActualPBRBase": [
+        0.032999999821186066,
+        0.12800000607967377,
+        0.13199999928474426,
+        1.0
+      ],
+      "ActualRoughness": 0.5199999809265137,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_GlowLamp_FrostedGlobe",
+      "Triangles": 284,
+      "VertexCount": 528,
+      "Material": "Frosted_Aqua_Light",
+      "ActualPBRBase": [
+        0.2199999988079071,
+        0.75,
+        0.699999988079071,
+        1.0
+      ],
+      "ActualRoughness": 0.2800000011920929,
+      "ActualEmission": [
+        0.10440000146627426,
+        0.46399998664855957,
+        0.41179996728897095,
+        1.0
+      ],
+      "EmissionStrength": 1.0
+    },
+    {
+      "Name": "Decor_GlowLamp_Diffuser",
+      "Triangles": 188,
+      "VertexCount": 336,
+      "Material": "Pearl_SeaGlass",
+      "ActualPBRBase": [
+        0.6200000047683716,
+        0.9100000262260437,
+        0.8199999928474426,
+        1.0
+      ],
+      "ActualRoughness": 0.27000001072883606,
+      "ActualEmission": [
+        0.09119999408721924,
+        0.20399999618530273,
+        0.15599998831748962,
+        1.0
+      ],
+      "EmissionStrength": 1.0
+    }
+  ],
+  "ZeroDegenerateTriangles": true,
+  "NativeVerified": false,
+  "SourceOnly": true,
+  "ActualRender": {
+    "File": "Decor_GlowLamp_Actual_Render.png",
+    "SHA256": "bce33f60672d7e9f20aa56137eb9b5eb4632fe4baef1107eaff992e81c5307a2",
+    "Resolution": [
+      1200,
+      960
+    ],
+    "Renderer": "Blender 4.3.2 EEVEE Next",
+    "Scene": "Actual clean GLB reimport and soft studio neutral floor; not a completed room or Studio session."
+  }
+}

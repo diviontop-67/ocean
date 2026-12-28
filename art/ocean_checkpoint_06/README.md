@@ -1,0 +1,5 @@
+# Ocean and aquarium authored checkpoint 06
+
+Fourteen original new or revised visually reviewed model families: four collectible aquarium decorations and six large distinct ocean landmark/habitat models (drowned shrine, petrified root spire, wreck bow, giant fan grove, leviathan fossil vault, thermal chimney garden). Four revised original strictly nonfunctional fantasy cosmetic game-equipment forms are included as a separate visual edition. Twenty-eight self-contained near/LOD1 GLBs, authentic actual rendered previews, editable Blender sources, exact reimport and geometry evidence. All meshes remain below 20,000 triangles. The new ocean art is not yet native imported or active; the prospective larger source site/route placement proof is separate and still underway. Two same-ID decor socket relocation proposals must be applied and verified separately before native activation; current code remains unchanged. These are art source models, not in-game Roblox Studio screenshots.
+
+The equipment art changes only visible cosmetic meshes; prior source and art remain intact, no functionality or real-world mechanism.

@@ -1,0 +1,141 @@
+{
+  "scope": "Actual fresh Blender GLB reimport; no Roblox native test, no collision authority",
+  "models": [
+    {
+      "file": "Habitat_ThermalChimneyGarden_A.glb",
+      "sha256": "d16ac1c4d078ceb91ceede75270bf782b5c8e09e2d4d887ada50f35910379cdc",
+      "bytes": 347000,
+      "actualBoundsBlender": [
+        [
+          -10.326532363891602,
+          11.29842758178711
+        ],
+        [
+          -10.276174545288086,
+          8.52879524230957
+        ],
+        [
+          0.0,
+          26.14749526977539
+        ]
+      ],
+      "actualRobloxBounds": [
+        [
+          -10.326532363891602,
+          11.29842758178711
+        ],
+        [
+          0.0,
+          26.14749526977539
+        ],
+        [
+          -8.52879524230957,
+          10.276174545288086
+        ]
+      ],
+      "actualHorizontalVertexRadius": 11.435087056184438,
+      "importedMeshCount": 7,
+      "maxTriangles": 1527,
+      "totalTriangles": 6590,
+      "meshTriangles": [
+        {
+          "mesh": "ArtGroup_Faceted_basalt",
+          "triangles": 1028
+        },
+        {
+          "mesh": "ArtGroup_Glowing_teal_mineral",
+          "triangles": 266
+        },
+        {
+          "mesh": "ArtGroup_Golden_sulphur_crystal",
+          "triangles": 336
+        },
+        {
+          "mesh": "ArtGroup_Magenta_tubeworm_fan",
+          "triangles": 1400
+        },
+        {
+          "mesh": "ArtGroup_Obsidian_blue-black",
+          "triangles": 1291
+        },
+        {
+          "mesh": "ArtGroup_Rust_mineral",
+          "triangles": 742
+        },
+        {
+          "mesh": "ArtGroup_Weathered_slate",
+          "triangles": 1527
+        }
+      ],
+      "NativeVerified": false
+    },
+    {
+      "file": "Habitat_ThermalChimneyGarden_A_LOD1.glb",
+      "sha256": "14c506f3dd5f297314b880df4ac8390793f54026d415d7d002f7fb8880f80dc6",
+      "bytes": 145168,
+      "actualBoundsBlender": [
+        [
+          -10.31490707397461,
+          11.581106185913086
+        ],
+        [
+          -10.487502098083496,
+          8.608997344970703
+        ],
+        [
+          0.0,
+          25.813491821289062
+        ]
+      ],
+      "actualRobloxBounds": [
+        [
+          -10.31490707397461,
+          11.581106185913086
+        ],
+        [
+          0.0,
+          25.813491821289062
+        ],
+        [
+          -8.608997344970703,
+          10.487502098083496
+        ]
+      ],
+      "actualHorizontalVertexRadius": 11.89362400101926,
+      "importedMeshCount": 7,
+      "maxTriangles": 570,
+      "totalTriangles": 2648,
+      "meshTriangles": [
+        {
+          "mesh": "ArtGroup_Faceted_basalt",
+          "triangles": 438
+        },
+        {
+          "mesh": "ArtGroup_Glowing_teal_mineral",
+          "triangles": 91
+        },
+        {
+          "mesh": "ArtGroup_Golden_sulphur_crystal",
+          "triangles": 133
+        },
+        {
+          "mesh": "ArtGroup_Magenta_tubeworm_fan",
+          "triangles": 570
+        },
+        {
+          "mesh": "ArtGroup_Obsidian_blue-black",
+          "triangles": 541
+        },
+        {
+          "mesh": "ArtGroup_Rust_mineral",
+          "triangles": 310
+        },
+        {
+          "mesh": "ArtGroup_Weathered_slate",
+          "triangles": 565
+        }
+      ],
+      "NativeVerified": false
+    }
+  ]
+}

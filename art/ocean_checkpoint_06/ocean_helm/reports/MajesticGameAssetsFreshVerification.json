@@ -1,0 +1,198 @@
+{
+  "Checks": 235,
+  "Assets": [
+    {
+      "Key": "Habitat_GiantFanGrove_A",
+      "SHA256": "f61d08d4d6bb9537ab604501c3ac524f7293b16d0179454d6ec3debf0f68e83e",
+      "Triangles": 5136,
+      "MaxIndividualMeshTriangles": 5136,
+      "PrimitiveCount": 10,
+      "ActualReimportBoundsBlender": [
+        [
+          -4.581894874572754,
+          -4.571381568908691,
+          0.0
+        ],
+        [
+          4.1221513748168945,
+          3.9535176753997803,
+          9.817410469055176
+        ]
+      ],
+      "ActualHorizontalRadius": 4.864398225050551,
+      "ActualMaterials": 10,
+      "UVLayerCount": 1,
+      "ActualMeshCount": 1,
+      "Status": "PASS"
+    },
+    {
+      "Key": "Habitat_GiantFanGrove_A_LOD1",
+      "SHA256": "3a257dae91450cb9f178e74164a1dc54b6594c7061baa748365ea27b966d8ee8",
+      "Triangles": 2032,
+      "MaxIndividualMeshTriangles": 2032,
+      "PrimitiveCount": 10,
+      "ActualReimportBoundsBlender": [
+        [
+          -4.560225009918213,
+          -4.571381568908691,
+          0.0
+        ],
+        [
+          4.1221513748168945,
+          3.9072303771972656,
+          9.320490837097168
+        ]
+      ],
+      "ActualHorizontalRadius": 4.866790760163026,
+      "ActualMaterials": 10,
+      "UVLayerCount": 1,
+      "ActualMeshCount": 1,
+      "Status": "PASS"
+    },
+    {
+      "Key": "Landmark_AncientWreckBow_A",
+      "SHA256": "596e4580aef26f681c5774000451100610e3a6515e97ebddd610d19858fd1094",
+      "Triangles": 3126,
+      "MaxIndividualMeshTriangles": 3126,
+      "PrimitiveCount": 10,
+      "ActualReimportBoundsBlender": [
+        [
+          -7.933091640472412,
+          -3.427042007446289,
+          -0.3337633013725281
+        ],
+        [
+          8.531915664672852,
+          3.5340192317962646,
+          9.868621826171875
+        ]
+      ],
+      "ActualHorizontalRadius": 8.532052044450593,
+      "ActualMaterials": 10,
+      "UVLayerCount": 1,
+      "ActualMeshCount": 1,
+      "Status": "PASS"
+    },
+    {
+      "Key": "Landmark_AncientWreckBow_A_LOD1",
+      "SHA256": "ebc4a2d6ccc16688d76610f8c75f94d335693764bbd41677fe1061abe6c36601",
+      "Triangles": 1818,
+      "MaxIndividualMeshTriangles": 1818,
+      "PrimitiveCount": 10,
+      "ActualReimportBoundsBlender": [
+        [
+          -7.863092422485352,
+          -3.427042007446289,
+          -0.2594777047634125
+        ],
+        [
+          8.503761291503906,
+          3.52011775970459,
+          9.868621826171875
+        ]
+      ],
+      "ActualHorizontalRadius": 8.508771211059655,
+      "ActualMaterials": 10,
+      "UVLayerCount": 1,
+      "ActualMeshCount": 1,
+      "Status": "PASS"
+    },
+    {
+      "Key": "Landmark_PetrifiedRootSpire_A",
+      "SHA256": "357b26e68f7fda5aef3d79893daef94d2e7247f11292182d5fa0516415afa6fd",
+      "Triangles": 4968,
+      "MaxIndividualMeshTriangles": 4968,
+      "PrimitiveCount": 10,
+      "ActualReimportBoundsBlender": [
+        [
+          -8.064373970031738,
+          -7.956847190856934,
+          -0.03999999910593033
+        ],
+        [
+          8.406412124633789,
+          8.447834014892578,
+          21.113412857055664
+        ]
+      ],
+      "ActualHorizontalRadius": 8.645445450073858,
+      "ActualMaterials": 10,
+      "UVLayerCount": 1,
+      "ActualMeshCount": 1,
+      "Status": "PASS"
+    },
+    {
+      "Key": "Landmark_PetrifiedRootSpire_A_LOD1",
+      "SHA256": "da8494cffe2cfe30be57647abccfc9573aa960570f441428593ef58a4c6c5f4a",
+      "Triangles": 2188,
+      "MaxIndividualMeshTriangles": 2188,
+      "PrimitiveCount": 10,
+      "ActualReimportBoundsBlender": [
+        [
+          -6.999755859375,
+          -7.150619983673096,
+          -0.03999999910593033
+        ],
+        [
+          7.630715847015381,
+          7.855451583862305,
+          20.687740325927734
+        ]
+      ],
+      "ActualHorizontalRadius": 8.460342766244114,
+      "ActualMaterials": 10,
+      "UVLayerCount": 1,
+      "ActualMeshCount": 1,
+      "Status": "PASS"
+    },
+    {
+      "Key": "Landmark_SunkenCrownTower_A",
+      "SHA256": "6c229bb0d560c1ec5cf0e1bbced280b1407eaa915631cd9dfc32592460e105bb",
+      "Triangles": 2320,
+      "MaxIndividualMeshTriangles": 2320,
+      "PrimitiveCount": 7,
+      "ActualReimportBoundsBlender": [
+        [
+          -6.384109973907471,
+          -5.224999904632568,
+          0.0
+        ],
+        [
+          6.205498218536377,
+          4.845818996429443,
+          13.721724510192871
+        ]
+      ],
+      "ActualHorizontalRadius": 6.384109973907471,
+      "ActualMaterials": 7,
+      "UVLayerCount": 1,
+      "ActualMeshCount": 1,
+      "Status": "PASS"
+    },
+    {
+      "Key": "Landmark_SunkenCrownTower_A_LOD1",
+      "SHA256": "0a3fb277c0773fa5de44953cf927ae9f769a5ebb50380b4d9d89be30693edc80",
+      "Triangles": 1656,
+      "MaxIndividualMeshTriangles": 1656,
+      "PrimitiveCount": 6,
+      "ActualReimportBoundsBlender": [
+        [
+          -6.278873920440674,
+          -5.224999904632568,
+          0.0
+        ],
+        [
+          6.205498218536377,
+          5.095195770263672,
+          13.721724510192871
+        ]
+      ],
+      "ActualHorizontalRadius": 6.278873920440674,
+      "ActualMaterials": 6,
+      "UVLayerCount": 1,
+      "ActualMeshCount": 1,
+      "Status": "PASS"
+    }
+  ],
+  "Authority": "Actual binary/reimport only, no native physics/placement approval."
+}

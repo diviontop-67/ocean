@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "actualNodes": 19,
+  "actualTriangles": 540,
+  "largestMeshTriangles": 84,
+  "meshLeaves": 13,
+  "actualFirstKeyFrame": 1.0,
+  "maxIdleRootError": 1.4901161193847656e-08,
+  "max36FrameSampleError": 0,
+  "nativeImportPending": true
+}

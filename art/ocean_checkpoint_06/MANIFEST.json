@@ -1,0 +1,1077 @@
+{
+  "baseCheckpoint": "9ff4b32de22fa4ecd05135e731912da3abc527af",
+  "scope": "Additive source-only original larger ocean/decor art and revised purely cosmetic fantasy game art; no native activation",
+  "completedModelFamilies": [
+    "Decor_GlowLamp",
+    "Decor_ReefCoral",
+    "Decor_RiverPlant",
+    "Decor_ViewingBench",
+    "Landmark_SunkenCrownTower_A",
+    "Landmark_PetrifiedRootSpire_A",
+    "Landmark_AncientWreckBow_A",
+    "Habitat_GiantFanGrove_A",
+    "Landmark_LeviathanFossilVault_A",
+    "Habitat_ThermalChimneyGarden_A",
+    "BubbleRepeater",
+    "SonicDisruptor",
+    "TetherHarpoon",
+    "ArcLance"
+  ],
+  "glbCount": 28,
+  "maxIndividualMeshTriangles": 5136,
+  "models": [
+    {
+      "path": "aquarium_decor/models/Decor_GlowLamp/Decor_GlowLamp.glb",
+      "triangles": 2124,
+      "maxMeshTriangles": 660,
+      "meshCount": 6,
+      "sha256": "1e178d2fed35e0dbc5d1b05d4b958d0abeaa90ec3bc95fde438a698c11b2291d"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_GlowLamp/Decor_GlowLamp_LOD1.glb",
+      "triangles": 1080,
+      "maxMeshTriangles": 360,
+      "meshCount": 6,
+      "sha256": "7b87e78e094db69beb18cad294b63267e9621dbda7c45553c7c80d94f792ac5c"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral.glb",
+      "triangles": 4290,
+      "maxMeshTriangles": 1428,
+      "meshCount": 7,
+      "sha256": "7eed13ae0e7f8f2ef16b4f0fc3c73914cbe8c2d3467e10cb612061d6af9af506"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral_LOD1.glb",
+      "triangles": 1524,
+      "maxMeshTriangles": 456,
+      "meshCount": 7,
+      "sha256": "d9cf63038a3c9a21126bb8f0f66e62c0f8aec956fe57666411b64dbaa897bdc3"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant.glb",
+      "triangles": 3514,
+      "maxMeshTriangles": 790,
+      "meshCount": 9,
+      "sha256": "6f2eaeced7ce75079744d1fb2ae457a7e21bfc6334359043f95a1286b23419d9"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant_LOD1.glb",
+      "triangles": 1804,
+      "maxMeshTriangles": 408,
+      "meshCount": 9,
+      "sha256": "b87f730b10cec8615debd6258430f520690ec01b8cb147d7cc7e6dbfe23828f8"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ViewingBench/Decor_ViewingBench.glb",
+      "triangles": 2004,
+      "maxMeshTriangles": 696,
+      "meshCount": 5,
+      "sha256": "e32b6a45ce7614f5d62abfefeb0e5365b9a6315bd42b9c10ee98f316b997104f"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ViewingBench/Decor_ViewingBench_LOD1.glb",
+      "triangles": 1032,
+      "maxMeshTriangles": 428,
+      "meshCount": 5,
+      "sha256": "39e32e7bb6b2705b9cd67d2d6a404017bc81aa0a72177f14e131555f72470536"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance.glb",
+      "triangles": 1024,
+      "maxMeshTriangles": 164,
+      "meshCount": 14,
+      "sha256": "9ea681fc733aaf249a7ed18f8040bf48db7303b112bed24baad2548a4d7bd87b"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance_LOD1.glb",
+      "triangles": 644,
+      "maxMeshTriangles": 100,
+      "meshCount": 11,
+      "sha256": "1f200975b105d0ab27c4c72fd0a360a0ee81c28b57d7fc7bcd676db27c0847f6"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater.glb",
+      "triangles": 644,
+      "maxMeshTriangles": 84,
+      "meshCount": 16,
+      "sha256": "9c23f05371564f15a347b9df9e125753cef2388ee9b520b523bbbe7e982a14d7"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater_LOD1.glb",
+      "triangles": 540,
+      "maxMeshTriangles": 84,
+      "meshCount": 13,
+      "sha256": "5b62dd1a621bdbc5102b049eb30f26ebbed9e1b9aaf912cd2b238fe54e4acbdf"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor.glb",
+      "triangles": 676,
+      "maxMeshTriangles": 84,
+      "meshCount": 15,
+      "sha256": "22202021f46e35ffcc1e54a6cd375be80e670046a5bebe10d340851b65d5e38c"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor_LOD1.glb",
+      "triangles": 588,
+      "maxMeshTriangles": 84,
+      "meshCount": 13,
+      "sha256": "da163e9473e8835b709810e0ca6ae79e5653dac53b0bfd8861d85b064967dc1a"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon.glb",
+      "triangles": 436,
+      "maxMeshTriangles": 84,
+      "meshCount": 9,
+      "sha256": "5ef373b0310c20db503203ba98409d15f34d9b131184ec805e92b8789004421b"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon_LOD1.glb",
+      "triangles": 392,
+      "maxMeshTriangles": 84,
+      "meshCount": 8,
+      "sha256": "0042fb101568c9cb47b758ae0d0f40c67f9e62542162351bb8ff9ee2e314367d"
+    },
+    {
+      "path": "ocean_deep/models/Habitat_ThermalChimneyGarden_A.glb",
+      "triangles": 6590,
+      "maxMeshTriangles": 1527,
+      "meshCount": 7,
+      "sha256": "d16ac1c4d078ceb91ceede75270bf782b5c8e09e2d4d887ada50f35910379cdc"
+    },
+    {
+      "path": "ocean_deep/models/Habitat_ThermalChimneyGarden_A_LOD1.glb",
+      "triangles": 2648,
+      "maxMeshTriangles": 570,
+      "meshCount": 7,
+      "sha256": "14c506f3dd5f297314b880df4ac8390793f54026d415d7d002f7fb8880f80dc6"
+    },
+    {
+      "path": "ocean_deep/models/Landmark_LeviathanFossilVault_A.glb",
+      "triangles": 9460,
+      "maxMeshTriangles": 4756,
+      "meshCount": 7,
+      "sha256": "b8ed314ecfa1b2c6bf369d41b5e04132504b9896917d3771696b7549e45e9a01"
+    },
+    {
+      "path": "ocean_deep/models/Landmark_LeviathanFossilVault_A_LOD1.glb",
+      "triangles": 4202,
+      "maxMeshTriangles": 2046,
+      "meshCount": 7,
+      "sha256": "e2d2e6bf4f47ae6de5831a95061406f28b4b60010568f7d783e7a3a68e8313c8"
+    },
+    {
+      "path": "ocean_helm/models/Habitat_GiantFanGrove_A.glb",
+      "triangles": 5136,
+      "maxMeshTriangles": 5136,
+      "meshCount": 1,
+      "sha256": "f61d08d4d6bb9537ab604501c3ac524f7293b16d0179454d6ec3debf0f68e83e"
+    },
+    {
+      "path": "ocean_helm/models/Habitat_GiantFanGrove_A_LOD1.glb",
+      "triangles": 2032,
+      "maxMeshTriangles": 2032,
+      "meshCount": 1,
+      "sha256": "3a257dae91450cb9f178e74164a1dc54b6594c7061baa748365ea27b966d8ee8"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_AncientWreckBow_A.glb",
+      "triangles": 3126,
+      "maxMeshTriangles": 3126,
+      "meshCount": 1,
+      "sha256": "596e4580aef26f681c5774000451100610e3a6515e97ebddd610d19858fd1094"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_AncientWreckBow_A_LOD1.glb",
+      "triangles": 1818,
+      "maxMeshTriangles": 1818,
+      "meshCount": 1,
+      "sha256": "ebc4a2d6ccc16688d76610f8c75f94d335693764bbd41677fe1061abe6c36601"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_PetrifiedRootSpire_A.glb",
+      "triangles": 4968,
+      "maxMeshTriangles": 4968,
+      "meshCount": 1,
+      "sha256": "357b26e68f7fda5aef3d79893daef94d2e7247f11292182d5fa0516415afa6fd"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_PetrifiedRootSpire_A_LOD1.glb",
+      "triangles": 2188,
+      "maxMeshTriangles": 2188,
+      "meshCount": 1,
+      "sha256": "da8494cffe2cfe30be57647abccfc9573aa960570f441428593ef58a4c6c5f4a"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_SunkenCrownTower_A.glb",
+      "triangles": 2320,
+      "maxMeshTriangles": 2320,
+      "meshCount": 1,
+      "sha256": "6c229bb0d560c1ec5cf0e1bbced280b1407eaa915631cd9dfc32592460e105bb"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_SunkenCrownTower_A_LOD1.glb",
+      "triangles": 1656,
+      "maxMeshTriangles": 1656,
+      "meshCount": 1,
+      "sha256": "0a3fb277c0773fa5de44953cf927ae9f769a5ebb50380b4d9d89be30693edc80"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1123,
+      "sha256": "ae943df30674a41d4aeacfb19b58b6f9c44c42291ec6c5a8a804e5baeded9f67"
+    },
+    {
+      "path": "aquarium_decor/ACTUAL_DECOR_FULL_SOCKET_FIT.json",
+      "bytes": 1947726,
+      "sha256": "203bca363fed2da128153bc990175f0c0913ca0e54ef39fc0f50b3b05e3210f2"
+    },
+    {
+      "path": "aquarium_decor/ACTUAL_DECOR_ORGANIC_ATTACHMENT_PROOF.json",
+      "bytes": 7515,
+      "sha256": "9666a872382a06acb695f93827e30c2ad9c28d0c019a5c252ef2108f56ebd1f9"
+    },
+    {
+      "path": "aquarium_decor/ACTUAL_DECOR_REIMPORT_GEOMETRY.json",
+      "bytes": 41056,
+      "sha256": "0fd83b1aac94ce509458b68de9fc9446459b5b058203346f61ad6a537727fe8a"
+    },
+    {
+      "path": "aquarium_decor/ACTUAL_DECOR_SOCKET_SOURCE_PROOF.json",
+      "bytes": 95768,
+      "sha256": "d56a132715d934a65a025c9d524b601298cb4606e62b32382af030e4d3d0da8c"
+    },
+    {
+      "path": "aquarium_decor/AquariumDecor_Actual_Contact.jpg",
+      "bytes": 566781,
+      "sha256": "729a02b4e322078d5b4eb887c6a1e763b47d0fa44525008f14277813cf4c6814"
+    },
+    {
+      "path": "aquarium_decor/DECOR_ART_MANIFEST.json",
+      "bytes": 54785,
+      "sha256": "56d26c8910a7327b6a3e8779aa610c07efd4d9ea0b8c6d46e940687ca22dd177"
+    },
+    {
+      "path": "aquarium_decor/README.md",
+      "bytes": 3567,
+      "sha256": "ba887a20bb30748dfae21e9ee7be42f2353be1f79dbabb610eda8707048605c4"
+    },
+    {
+      "path": "aquarium_decor/WorldArtBounds_replacement_fragment.luau",
+      "bytes": 1763,
+      "sha256": "ca8c81b78fdc9755d85f514a9ed4ce7c424880ac8a3adeb9c0176364ba048318"
+    },
+    {
+      "path": "aquarium_decor/audit_actual_decor_socket_constraints.luau",
+      "bytes": 17971,
+      "sha256": "5faa27536b03c397b71de564320380da151bda9aa6830984cd07a4dc98aa3188"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_GlowLamp/Decor_GlowLamp.blend",
+      "bytes": 649376,
+      "sha256": "3b589784349f104b9c85e2e402373a17a95807faff8709a6f8cfc383b896e74c"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_GlowLamp/Decor_GlowLamp.glb",
+      "bytes": 125476,
+      "sha256": "1e178d2fed35e0dbc5d1b05d4b958d0abeaa90ec3bc95fde438a698c11b2291d"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_GlowLamp/Decor_GlowLamp_Actual_Reimport_Proof.json",
+      "bytes": 4310,
+      "sha256": "1ef2d33a86576c99c37ad8065de93d1e5383bcba82e98b48e5db55788165bed4"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_GlowLamp/Decor_GlowLamp_Actual_Render.png",
+      "bytes": 1216429,
+      "sha256": "bce33f60672d7e9f20aa56137eb9b5eb4632fe4baef1107eaff992e81c5307a2"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_GlowLamp/Decor_GlowLamp_ArtistStats.json",
+      "bytes": 1684,
+      "sha256": "32b5d665c5854deb1fe90a4fd7d9bb84a97bf9ca72f4980bb599ac171e0186a8"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_GlowLamp/Decor_GlowLamp_LOD1.glb",
+      "bytes": 67412,
+      "sha256": "7b87e78e094db69beb18cad294b63267e9621dbda7c45553c7c80d94f792ac5c"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_GlowLamp/Decor_GlowLamp_LOD1_Actual_Reimport_Proof.json",
+      "bytes": 4375,
+      "sha256": "5fa6966e92150ace136f2f724fe73bf1811788057f0cd7f4dff703cf8c070017"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_GlowLamp/Decor_GlowLamp_LOD1_Actual_Render.png",
+      "bytes": 586517,
+      "sha256": "90d782ef82d608325f3fdae49e6367a9666386cb04f1df33244d5c36af11464d"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_GlowLamp/Decor_GlowLamp_LOD1_ArtistStats.json",
+      "bytes": 1714,
+      "sha256": "b63b6412c616ccb40a8f98c65cc15fcb4f982df9df2504493a29922cf1225af1"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral.blend",
+      "bytes": 835152,
+      "sha256": "d3f719293150a4d6a7585ba9fc225d340df1ea668e5ac70abae72053d49971ec"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral.glb",
+      "bytes": 329572,
+      "sha256": "7eed13ae0e7f8f2ef16b4f0fc3c73914cbe8c2d3467e10cb612061d6af9af506"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral_Actual_GeometryPreview.png",
+      "bytes": 874892,
+      "sha256": "c9c0dbfe9952017dc647d1ffb9c5866d4ac8f6d8595133913276a31dff0d497d"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral_Actual_GeometryPreview_Proof.json",
+      "bytes": 287,
+      "sha256": "0104c84be847dd163ad4d1e87f4f6555e80063540aa847be34bc719b94f39702"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral_Actual_Reimport_Proof.json",
+      "bytes": 4762,
+      "sha256": "2ed8c02a73bc3f1c4fe938af1e541e0ba5bf4e09d2664acb3c674ecb6c88f22c"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral_Actual_Render.png",
+      "bytes": 899860,
+      "sha256": "f8fdf3d5325e3f004a564552168c152ba37186c1ecf9aea044a31373bed41539"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral_ArtistStats.json",
+      "bytes": 1840,
+      "sha256": "1a1a77bb43316ddf2f7a5ea1b2664d480bc0c27994af5f3775108e4312e9e8f0"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral_LOD1.glb",
+      "bytes": 117184,
+      "sha256": "d9cf63038a3c9a21126bb8f0f66e62c0f8aec956fe57666411b64dbaa897bdc3"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral_LOD1_Actual_GeometryPreview.png",
+      "bytes": 862873,
+      "sha256": "9581325027ae0778f89a74c7fb26f74b161ef64bcb21deec6dbe4b5acb739a4e"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral_LOD1_Actual_GeometryPreview_Proof.json",
+      "bytes": 287,
+      "sha256": "1c482cb45e66fd9a390d64f1700247f3201e806e5721ebac30a8fcde91b801b0"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral_LOD1_Actual_Reimport_Proof.json",
+      "bytes": 4833,
+      "sha256": "75645142188edcf766f631de9ddb01f1b084b582298ff4135d0b1fd1ff409c61"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral_LOD1_Actual_Render.png",
+      "bytes": 596697,
+      "sha256": "e8faa325f5fbb33ec42b3a2c9c31e2d57bd1b7c1d3c3602669cdeddf60614201"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ReefCoral/Decor_ReefCoral_LOD1_ArtistStats.json",
+      "bytes": 1874,
+      "sha256": "d3e9972aea85212912faf1f4b12f3e2044d4bb7e80d40f41b47ff0884c0d5bb8"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant.blend",
+      "bytes": 776952,
+      "sha256": "e56e403119babeac312fc341835722301d27db9ed43633c2b99c70b5e92b2176"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant.glb",
+      "bytes": 194772,
+      "sha256": "6f2eaeced7ce75079744d1fb2ae457a7e21bfc6334359043f95a1286b23419d9"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant_Actual_GeometryPreview.png",
+      "bytes": 838429,
+      "sha256": "9ffae0815bbb960e41ac2ed2db7f7799e57188a86ae776a5d916231346c391ce"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant_Actual_GeometryPreview_Proof.json",
+      "bytes": 287,
+      "sha256": "5f9b4ba2e778881d26b39b96ad74fa5f316b0ae9f74586dd732b8d69a453d626"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant_Actual_Reimport_Proof.json",
+      "bytes": 5727,
+      "sha256": "541679f3a0718a8c6ad6c13e86cbedfaf2b8e96852c8d1954bf4e669c3cdda88"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant_Actual_Render.png",
+      "bytes": 904469,
+      "sha256": "92e149c44d78eb49da487729f3e9a5041808f8972c948591bb0574d0446a91fd"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant_ArtistStats.json",
+      "bytes": 2086,
+      "sha256": "6295ad513f8ee94f6d97ce8ee826438d25282abc6127fb96d9af3a5d3381b2d2"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant_LOD1.glb",
+      "bytes": 106184,
+      "sha256": "b87f730b10cec8615debd6258430f520690ec01b8cb147d7cc7e6dbfe23828f8"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant_LOD1_Actual_GeometryPreview.png",
+      "bytes": 834319,
+      "sha256": "da167d2ac259990410cf2ff7cdda50171fdcef876b10f7ef356f4eaba60d356b"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant_LOD1_Actual_GeometryPreview_Proof.json",
+      "bytes": 287,
+      "sha256": "41ef40b09dabddd9399f3efef8e88ac2f60321652649ec9bb8dbd3d5a9336ab2"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant_LOD1_Actual_Reimport_Proof.json",
+      "bytes": 5818,
+      "sha256": "23fe2300f5383476e586df514da2bbd7d4c19c533aca9dd2e23024f702e0fca6"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant_LOD1_Actual_Render.png",
+      "bytes": 602953,
+      "sha256": "1b7b6bc700cf3de4fcf3a3a5794c88d72ec5a78b2d6d0fc745385bd01192f54c"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_RiverPlant/Decor_RiverPlant_LOD1_ArtistStats.json",
+      "bytes": 2131,
+      "sha256": "7a66ce72aae5ff8a673d07feb579e041927c26713842f300c98bfc9b197995de"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ViewingBench/Decor_ViewingBench.blend",
+      "bytes": 641684,
+      "sha256": "eb102eb47159cbc7b89f5caa6327128c46ab35b2e7d27277515bb359fc23edee"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ViewingBench/Decor_ViewingBench.glb",
+      "bytes": 145060,
+      "sha256": "e32b6a45ce7614f5d62abfefeb0e5365b9a6315bd42b9c10ee98f316b997104f"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ViewingBench/Decor_ViewingBench_Actual_Reimport_Proof.json",
+      "bytes": 3771,
+      "sha256": "4a20d312b9f40a63fa1831208b686c5d7a474ae5233637be4ea3715603f18fdb"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ViewingBench/Decor_ViewingBench_Actual_Render.png",
+      "bytes": 1001081,
+      "sha256": "c666c9a91f7a08a35c95ec7d8555b8ae55dc1be84e5c212831f5fe36dcc59a5c"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ViewingBench/Decor_ViewingBench_ArtistStats.json",
+      "bytes": 1573,
+      "sha256": "8963612c55e7f95a25497ac570ecdd30859a20ac2684dc3fa1a3bfccc5585a19"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ViewingBench/Decor_ViewingBench_LOD1.glb",
+      "bytes": 82808,
+      "sha256": "39e32e7bb6b2705b9cd67d2d6a404017bc81aa0a72177f14e131555f72470536"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ViewingBench/Decor_ViewingBench_LOD1_Actual_Reimport_Proof.json",
+      "bytes": 3830,
+      "sha256": "a0677e566a0b237800de45e3e2eef3c01b747ef128adf9e03917418d522aec4c"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ViewingBench/Decor_ViewingBench_LOD1_Actual_Render.png",
+      "bytes": 665791,
+      "sha256": "4518aced344ba81c62d40cbfc4840c74749554e3dea49e5a03e49fb6400bd2a8"
+    },
+    {
+      "path": "aquarium_decor/models/Decor_ViewingBench/Decor_ViewingBench_LOD1_ArtistStats.json",
+      "bytes": 1601,
+      "sha256": "e9ac77f687d29eb7fe58d57709c8959bb4f12e745d4909d2df2f5028fc1dbb34"
+    },
+    {
+      "path": "aquarium_decor/source/build_aquarium_decor.py",
+      "bytes": 16111,
+      "sha256": "e4b265eae60aac770819fec6aa7b4a6f9c71033f9bacadde746334cd61e31109"
+    },
+    {
+      "path": "aquarium_decor/source/finalize_decor_handoff.py",
+      "bytes": 5921,
+      "sha256": "985aa8d584151f62135b99c3b6c615170666469fd482e82a8c00568f3f2bf62b"
+    },
+    {
+      "path": "aquarium_decor/source/pack_verified_decor.py",
+      "bytes": 1322,
+      "sha256": "e89f6df9dc0de10e656e2133b7557b760ac8c87e0de701be76cb4dc6d9621edb"
+    },
+    {
+      "path": "aquarium_decor/source/render_decor_geometry_preview.py",
+      "bytes": 2320,
+      "sha256": "72a84fbeb423cba09fe17f58eb59d9a748666cb45d61ba30a0391567292d40e2"
+    },
+    {
+      "path": "aquarium_decor/source/verify_decor_socket_fit.py",
+      "bytes": 3075,
+      "sha256": "f3a76c3c4625f595fc67d8c19086678778fc3dbb9f6f4b74d0251ce5b34b96c0"
+    },
+    {
+      "path": "aquarium_decor/source/verify_geometry_only.py",
+      "bytes": 613,
+      "sha256": "4c2637f712e5c77cc433770e71f86326edd81ef913e0f2760d9edee48d943b2d"
+    },
+    {
+      "path": "aquarium_decor/source/verify_organic_attachment.py",
+      "bytes": 3168,
+      "sha256": "e5139959db47f08bc9f425e0db42e7b5cc678b37ae622ae7baafab53de9a0e1a"
+    },
+    {
+      "path": "aquarium_decor/source/verify_render_aquarium_decor.py",
+      "bytes": 7268,
+      "sha256": "aec6643cb3b1efffc879753ea731116f84cbcb31b79c8fcdb31c73dc49f1fbb1"
+    },
+    {
+      "path": "equipment/delivery/Actual_Equipment_Fit_AllRanks_game.json",
+      "bytes": 2718,
+      "sha256": "d13d015dd72778800874354f538d8e321934e5cf1bc962489572e86dfbd6ff44"
+    },
+    {
+      "path": "equipment/delivery/Actual_Equipment_Fit_AllRanks_lod1.json",
+      "bytes": 2717,
+      "sha256": "867c3b5f610081107d9fd5b5be160f17ba8a968416bcbc4977c7f36ca3f67393"
+    },
+    {
+      "path": "equipment/delivery/Actual_Geometric_Identity_Silhouettes.png",
+      "bytes": 21553,
+      "sha256": "6a764f50ac5c614aa4652907ef347f412716a9fd21b0f7e284ac179b087b25df"
+    },
+    {
+      "path": "equipment/delivery/Actual_Geometric_Silhouette_Identity_Proof.json",
+      "bytes": 1629,
+      "sha256": "00ac3630b19a038b3ad39526a3b93ecee8b2aa763d11252c0c957fa94140ef13"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance.glb",
+      "bytes": 77896,
+      "sha256": "9ea681fc733aaf249a7ed18f8040bf48db7303b112bed24baad2548a4d7bd87b"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance_Actual_Render.png",
+      "bytes": 261946,
+      "sha256": "b282fda0a36e79abe3500b87049ce3ff44a365fea9540498e4ab40f8f4125053"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance_Game.blend",
+      "bytes": 715540,
+      "sha256": "56d94c19946ebf1ba5dc010ec431723337ecd8c51836ec309ffde1147971c737"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance_LOD1.blend",
+      "bytes": 680772,
+      "sha256": "a60d230a76b7f36f9fe86435ccba04869bbe2cbb3c93d02bed15f3886f23a0bd"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance_LOD1.glb",
+      "bytes": 52832,
+      "sha256": "1f200975b105d0ab27c4c72fd0a360a0ee81c28b57d7fc7bcd676db27c0847f6"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance_LOD1_manifest.json",
+      "bytes": 25230,
+      "sha256": "da56cc7cece13530720d10b5315ae6299f2b591c2923e2d35b164b06bce81a30"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance_LOD1_reimport.json",
+      "bytes": 257,
+      "sha256": "69c45496f0322342a717986684b9ec57595fc044cbc1b7b313f13ac2181eddea"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance_LOD1_verification.json",
+      "bytes": 1054,
+      "sha256": "c5b2c599d24cbb18f9cfa3d478609a41a5a7f6dac11caea4d6893957feaaa101"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance_manifest.json",
+      "bytes": 28509,
+      "sha256": "031efe67e08610b06225fe050458b467da5846c3fede1ca20a4bd2a0d47ef3c5"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance_reimport.json",
+      "bytes": 258,
+      "sha256": "622a778b5d746e5754244e67578374746533970c641396a2338826da276abb22"
+    },
+    {
+      "path": "equipment/delivery/ArcLance/ArcLance_verification.json",
+      "bytes": 1054,
+      "sha256": "0f29b3da998a8006508f4bde33e3b7e65783f91366d0e348828b678efc783d28"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater.glb",
+      "bytes": 60052,
+      "sha256": "9c23f05371564f15a347b9df9e125753cef2388ee9b520b523bbbe7e982a14d7"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater_Actual_Render.png",
+      "bytes": 249210,
+      "sha256": "0930614129bc8cbf747425dfdc4bc05907a555b1f3cd33f2422065a2ce5a41c9"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater_Game.blend",
+      "bytes": 704692,
+      "sha256": "ca627ff1279709dc52b0f9e581be9171191bffb8c860501890af8a54fd8bd1ec"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater_LOD1.blend",
+      "bytes": 683908,
+      "sha256": "4b2269d1b64a0e8777387d80e67f295bde69612202789ae83eeb14c3f4a1b6f3"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater_LOD1.glb",
+      "bytes": 50156,
+      "sha256": "5b62dd1a621bdbc5102b049eb30f26ebbed9e1b9aaf912cd2b238fe54e4acbdf"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater_LOD1_manifest.json",
+      "bytes": 26068,
+      "sha256": "387c722a554e8132573f2632a21d7bacf984ba8787b7ad889818b5c9147a0875"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater_LOD1_reimport.json",
+      "bytes": 256,
+      "sha256": "7d24e78c74e3758c8c637da55405b0ae267317184883fcd04e0385620df22ad7"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater_LOD1_verification.json",
+      "bytes": 1072,
+      "sha256": "86c4bf56cba85c59dca88d08a20fed537228b6686784411f002c9777395f81c3"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater_manifest.json",
+      "bytes": 29362,
+      "sha256": "a5bb4246e6b1b5aa65dee68d2e0f48fa911b4acb24741f48df59632ba8a971ec"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater_reimport.json",
+      "bytes": 256,
+      "sha256": "bb41eca2c6f1661f54cd435eee6d0eb8f04f2a3d34bd4d55e92fbcfcaaab9bbe"
+    },
+    {
+      "path": "equipment/delivery/BubbleRepeater/BubbleRepeater_verification.json",
+      "bytes": 1072,
+      "sha256": "d9a106275de7c845cc92056d5e56ff9f69ae694172b73c728cddaa2ae0f7cf51"
+    },
+    {
+      "path": "equipment/delivery/MATURE_IDENTITY_ART_CANDIDATE_MANIFEST.json",
+      "bytes": 7281,
+      "sha256": "31b6a2d9541c6855f49924ac5808f915492155f6b754291bec96700a2406f54f"
+    },
+    {
+      "path": "equipment/delivery/Mature_Identity_Actual_Model_Contact.jpg",
+      "bytes": 221638,
+      "sha256": "3b8109b12f031a141a6ad7713f5ecdaab8c79e08d6c7f658be7883bf6d2a3f18"
+    },
+    {
+      "path": "equipment/delivery/Mature_Identity_Actual_Mounted_Contact.jpg",
+      "bytes": 210593,
+      "sha256": "a679603913ffabb13e716d037bf3282381899d19386ee58aa8b14cb3d3ca6917"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor.glb",
+      "bytes": 62060,
+      "sha256": "22202021f46e35ffcc1e54a6cd375be80e670046a5bebe10d340851b65d5e38c"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor_Actual_Render.png",
+      "bytes": 269524,
+      "sha256": "0bc40aa8788e166c921a03a5def7ed0006b89a735551a156333816ea9745c301"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor_Game.blend",
+      "bytes": 744480,
+      "sha256": "2cd00af18081993101f231609b2e7e5c95a8762790119bf92418a1bd3e4a0ca2"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor_LOD1.blend",
+      "bytes": 729400,
+      "sha256": "cc5ed1e51a38b2b6c44e4d8230e772e21f7bcb31e63dbeff626529a8f2042652"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor_LOD1.glb",
+      "bytes": 54100,
+      "sha256": "da163e9473e8835b709810e0ca6ae79e5653dac53b0bfd8861d85b064967dc1a"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor_LOD1_manifest.json",
+      "bytes": 42794,
+      "sha256": "8b2e8f167a19827da30ee78f0925c900ba5734e093d53aa051316f63c7aca6ad"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor_LOD1_reimport.json",
+      "bytes": 235,
+      "sha256": "0917d4a28800806430e778dd585be6c6d59ca5fecdf0623a63a19c9c74c55241"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor_LOD1_verification.json",
+      "bytes": 1033,
+      "sha256": "0166c2b3a3848757cd29e9d8a154562aa51051dea36ad4785d01a4254d5e7bf6"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor_manifest.json",
+      "bytes": 45004,
+      "sha256": "b8ea8e68e9749c4142b3c600d812f924d93b8fd85b92a4ec2b5b410f39eaf73f"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor_reimport.json",
+      "bytes": 235,
+      "sha256": "f5290f5841a9f55d13e4cdd7d897b0ba31362636d69e02c6c523350e97ff6fbe"
+    },
+    {
+      "path": "equipment/delivery/SonicDisruptor/SonicDisruptor_verification.json",
+      "bytes": 1033,
+      "sha256": "4d8bfb8dfbfd4ff50e99c56a725089835acf75d41e60faf5d7fe0ee11d2664c2"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon.glb",
+      "bytes": 39964,
+      "sha256": "5ef373b0310c20db503203ba98409d15f34d9b131184ec805e92b8789004421b"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon_Actual_Render.png",
+      "bytes": 229923,
+      "sha256": "308aa07337f279fac1fd326fe31a1f8ff3a903c33602620d2a343c77edf002a7"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon_Game.blend",
+      "bytes": 611896,
+      "sha256": "b284362a42f88ef53dffe03f1430bfd090061aa4d8374fdc47d32323cac1ac66"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon_LOD1.blend",
+      "bytes": 604352,
+      "sha256": "4c7c87e7447cab27e7432be8d7bb49c40800994377617d71828f122be811fe47"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon_LOD1.glb",
+      "bytes": 35800,
+      "sha256": "0042fb101568c9cb47b758ae0d0f40c67f9e62542162351bb8ff9ee2e314367d"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon_LOD1_manifest.json",
+      "bytes": 20525,
+      "sha256": "d402921d9f24d8a88c1d0ca3a159bb6262782f323ae6d73d7ea601d031df4f0b"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon_LOD1_reimport.json",
+      "bytes": 234,
+      "sha256": "2540d22ea4c5507e625837bf4377e30ce0fbea2930e4ed7d990ae35bfdb3f7d7"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon_LOD1_verification.json",
+      "bytes": 1068,
+      "sha256": "b22c0a2c66953db26c4c2644eb4e158cd52e63cd5e8bfa65c81b21018c05ca61"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon_manifest.json",
+      "bytes": 21642,
+      "sha256": "fa31656f91de5e7ce6118037c1021f788cca3d12b11deb197fb06b190b2a49ac"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon_reimport.json",
+      "bytes": 234,
+      "sha256": "ddcb68840f275fdb9c8d941d244b71590950ba6d1a69b02f0d6a833bfa0fb319"
+    },
+    {
+      "path": "equipment/delivery/TetherHarpoon/TetherHarpoon_verification.json",
+      "bytes": 1068,
+      "sha256": "4a49a8e53be4cb373dee178984fb95f1584c2f8ced2178557c1ba6c1ea633cd7"
+    },
+    {
+      "path": "equipment/source/assemble_loaded_preview.py",
+      "bytes": 1584,
+      "sha256": "f4851ffdfbe1bcc9f2a6320a102a689da5eea05d3cc0ecdfe53274313302d70e"
+    },
+    {
+      "path": "equipment/source/build_equipment.py",
+      "bytes": 23756,
+      "sha256": "a5d57ffffae02244f8a68468f95765a82f28e419385f3fe4957f9413df7f6463"
+    },
+    {
+      "path": "equipment/source/check_thumb_silhouettes.py",
+      "bytes": 3355,
+      "sha256": "aa35916f8bea991eaf138b21cc5dc3685acd676ceb3b53131f61bd4a0a6c5d40"
+    },
+    {
+      "path": "equipment/source/compose_loaded_contact.py",
+      "bytes": 1186,
+      "sha256": "95cecadda0d8ca837d1069b12c581956bd9d2470222999df8a3e3a31022009e2"
+    },
+    {
+      "path": "equipment/source/denoise_render.py",
+      "bytes": 1178,
+      "sha256": "dc1bbd53d1243f5a88d3004f0a96af501a594033bfb14aa497266d531af04570"
+    },
+    {
+      "path": "equipment/source/fit_actual_equipment.py",
+      "bytes": 6003,
+      "sha256": "bde89cc09b3a683cfbc95fa3a8352b7bfa9997d440b4182a678f3efd62e60231"
+    },
+    {
+      "path": "equipment/source/generate_equipment_packet.py",
+      "bytes": 3884,
+      "sha256": "88010a17167ce75a42eda93d5ecc856e1b6fba0389d9689a931a81bf6918274d"
+    },
+    {
+      "path": "equipment/source/reimport_equipment.py",
+      "bytes": 2076,
+      "sha256": "ef62ae74af4be2f66d3f2729b42c9d0ac96f2dcc50db68a69a820e8efe7caa36"
+    },
+    {
+      "path": "equipment/source/render_equipment.py",
+      "bytes": 3107,
+      "sha256": "838db087fd03b083bb614f0d75d4cacc89deb3bd98e16cc70c489fe284497199"
+    },
+    {
+      "path": "equipment/source/render_identity_contact_scene.py",
+      "bytes": 2527,
+      "sha256": "31e2c0ff97df61eb4210f5116ac1931ec07c8df74696ccc681b201e2c0376af9"
+    },
+    {
+      "path": "equipment/source/render_loaded_preview.py",
+      "bytes": 3822,
+      "sha256": "92234a559922b3b13c4ea4eedf0acb81555cfcfbd84113ddc74a43ee61a1fc97"
+    },
+    {
+      "path": "equipment/source/validate_equipment.py",
+      "bytes": 6793,
+      "sha256": "1d935ce1a4e51fa978c0e4211dc2d87a0b09a92485f505023bcc76e8996f9325"
+    },
+    {
+      "path": "ocean_deep/models/Habitat_ThermalChimneyGarden_A.blend",
+      "bytes": 923616,
+      "sha256": "343db8a3486cb8673ab3cf4bd6252be384dac0d6f21b9657d6ce69b644c34dbf"
+    },
+    {
+      "path": "ocean_deep/models/Habitat_ThermalChimneyGarden_A.glb",
+      "bytes": 347000,
+      "sha256": "d16ac1c4d078ceb91ceede75270bf782b5c8e09e2d4d887ada50f35910379cdc"
+    },
+    {
+      "path": "ocean_deep/models/Habitat_ThermalChimneyGarden_A_LOD1.blend",
+      "bytes": 740256,
+      "sha256": "ea630cfc3426e4be173384360c7018b68029fbc48edacd48a6e37cd776861812"
+    },
+    {
+      "path": "ocean_deep/models/Habitat_ThermalChimneyGarden_A_LOD1.glb",
+      "bytes": 145168,
+      "sha256": "14c506f3dd5f297314b880df4ac8390793f54026d415d7d002f7fb8880f80dc6"
+    },
+    {
+      "path": "ocean_deep/models/Landmark_LeviathanFossilVault_A.blend",
+      "bytes": 991660,
+      "sha256": "3aa8c7cccdd31461fb696c178929413941fc4c8d0bf6ede29c1444307bb449b2"
+    },
+    {
+      "path": "ocean_deep/models/Landmark_LeviathanFossilVault_A.glb",
+      "bytes": 494652,
+      "sha256": "b8ed314ecfa1b2c6bf369d41b5e04132504b9896917d3771696b7549e45e9a01"
+    },
+    {
+      "path": "ocean_deep/models/Landmark_LeviathanFossilVault_A_LOD1.blend",
+      "bytes": 790256,
+      "sha256": "304d67d2fe24dab494894f8ebb95e58f7305c738b92e878d5f57f6a52c51d091"
+    },
+    {
+      "path": "ocean_deep/models/Landmark_LeviathanFossilVault_A_LOD1.glb",
+      "bytes": 225596,
+      "sha256": "e2d2e6bf4f47ae6de5831a95061406f28b4b60010568f7d783e7a3a68e8313c8"
+    },
+    {
+      "path": "ocean_deep/previews/Habitat_ThermalChimneyGarden_A_Hero.png",
+      "bytes": 682787,
+      "sha256": "5cb841d65fdeb9cf50f41e1aa1ec9be4ec1cf1311b07220cd26faf4c05ecdb63"
+    },
+    {
+      "path": "ocean_deep/previews/Landmark_LeviathanFossilVault_A_Hero.png",
+      "bytes": 838489,
+      "sha256": "8fe38c90610c4f58d71b77139b9756f68d79afb9a77c0dda6ab42812f40a3b24"
+    },
+    {
+      "path": "ocean_deep/previews/Majestic_Deep_2_Actual_Contact.jpg",
+      "bytes": 189171,
+      "sha256": "4f5ec3612e2d53d828422b1f9e44feb9ae330b498ee875489e8b5ae88bda6f59"
+    },
+    {
+      "path": "ocean_deep/reports/FRESH_GLTF_IMPORT_PROOF_Habitat_Thermal.json",
+      "bytes": 3284,
+      "sha256": "9504f0c97ff5e785b4eaa591d376b0ab3bc4ddd8674bdbd200f00ccbb939bc1b"
+    },
+    {
+      "path": "ocean_deep/reports/FRESH_GLTF_IMPORT_PROOF_Landmark_.json",
+      "bytes": 3265,
+      "sha256": "82476bbe1d060dc2d012e692b0e9f6e113513fd2f3c86f75545b27a845f73f6b"
+    },
+    {
+      "path": "ocean_deep/reports/Habitat_ThermalChimneyGarden_A.json",
+      "bytes": 407,
+      "sha256": "24abd486b6edc1216c4665278449931deada2cd5adc9dbc13cde046a61d86e67"
+    },
+    {
+      "path": "ocean_deep/reports/Habitat_ThermalChimneyGarden_A_LOD1.json",
+      "bytes": 413,
+      "sha256": "d35473387c4d0e71af82252f58e323924af663bda3b9f4c30686175abe6e9bed"
+    },
+    {
+      "path": "ocean_deep/reports/Landmark_LeviathanFossilVault_A.json",
+      "bytes": 408,
+      "sha256": "6c66b2c1816c6e2a5d2d11cf098a72b3ae5cf0328554f37921c4e549e78c6a54"
+    },
+    {
+      "path": "ocean_deep/reports/Landmark_LeviathanFossilVault_A_LOD1.json",
+      "bytes": 412,
+      "sha256": "bc2cce7d54c8e379216566c78f0e42eeaa658347e88cadd5ec8a4d2ced7edaae"
+    },
+    {
+      "path": "ocean_deep/source/build_majestic_landmarks.py",
+      "bytes": 14261,
+      "sha256": "ec724e155178dd3d5060a8c19b3709c09c5fb63f019ee3592342daac8997a134"
+    },
+    {
+      "path": "ocean_deep/source/rebuild_fossil_only.py",
+      "bytes": 220,
+      "sha256": "7199ba876f2e837deb898d3811fc5d60b3fa859126ed0d6c1e0b38ce7ff30d88"
+    },
+    {
+      "path": "ocean_deep/source/rebuild_vent_only.py",
+      "bytes": 215,
+      "sha256": "54d00e8a5e6cf9c386dd4f64fb68d83ebb91674915bcc7cc59dddafd9cd8534b"
+    },
+    {
+      "path": "ocean_deep/source/verify_render_actual_glbs.py",
+      "bytes": 2093,
+      "sha256": "68cf48367f52781715e3ee0a31c70f0a73d6375c1c217083bb8cd316eefb0f7e"
+    },
+    {
+      "path": "ocean_helm/models/Habitat_GiantFanGrove_A.blend",
+      "bytes": 1426480,
+      "sha256": "7b49565483d8c80939f62e4da94365a948bb4fffbf8c962cd3ef2417c7f95cd1"
+    },
+    {
+      "path": "ocean_helm/models/Habitat_GiantFanGrove_A.glb",
+      "bytes": 359480,
+      "sha256": "f61d08d4d6bb9537ab604501c3ac524f7293b16d0179454d6ec3debf0f68e83e"
+    },
+    {
+      "path": "ocean_helm/models/Habitat_GiantFanGrove_A_LOD1.blend",
+      "bytes": 955888,
+      "sha256": "ebbad230b1170c11c3518595bbb4ffbb6a05b09c09e9f8786326f705bd3cd122"
+    },
+    {
+      "path": "ocean_helm/models/Habitat_GiantFanGrove_A_LOD1.glb",
+      "bytes": 148376,
+      "sha256": "3a257dae91450cb9f178e74164a1dc54b6594c7061baa748365ea27b966d8ee8"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_AncientWreckBow_A.blend",
+      "bytes": 1086940,
+      "sha256": "867ae1252d9136143e63fc56a6a1f79d189ef604e7185f074e082edc37b6a872"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_AncientWreckBow_A.glb",
+      "bytes": 218372,
+      "sha256": "596e4580aef26f681c5774000451100610e3a6515e97ebddd610d19858fd1094"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_AncientWreckBow_A_LOD1.blend",
+      "bytes": 915432,
+      "sha256": "f467827fed613c71fcc54e16323a0e357f541b25d6830fe2fa8960e198a3fd9c"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_AncientWreckBow_A_LOD1.glb",
+      "bytes": 132232,
+      "sha256": "ebc4a2d6ccc16688d76610f8c75f94d335693764bbd41677fe1061abe6c36601"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_PetrifiedRootSpire_A.blend",
+      "bytes": 1157032,
+      "sha256": "9bf8347400fbee966b4b70e6dd13fd3d44249d8503da580a75efd1170a1d48e5"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_PetrifiedRootSpire_A.glb",
+      "bytes": 340952,
+      "sha256": "357b26e68f7fda5aef3d79893daef94d2e7247f11292182d5fa0516415afa6fd"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_PetrifiedRootSpire_A_LOD1.blend",
+      "bytes": 885332,
+      "sha256": "010787945440a76999d1014d8258efd154b9bb1ef7fde448b1b34a8e9cd84c9b"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_PetrifiedRootSpire_A_LOD1.glb",
+      "bytes": 158096,
+      "sha256": "da8494cffe2cfe30be57647abccfc9573aa960570f441428593ef58a4c6c5f4a"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_SunkenCrownTower_A.blend",
+      "bytes": 981664,
+      "sha256": "11d1fbd69331154d11b2fe9e6f81e5c35463e928db790fb32db1e81b85107f53"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_SunkenCrownTower_A.glb",
+      "bytes": 161344,
+      "sha256": "6c229bb0d560c1ec5cf0e1bbced280b1407eaa915631cd9dfc32592460e105bb"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_SunkenCrownTower_A_LOD1.blend",
+      "bytes": 849756,
+      "sha256": "718d2f65402c595eac0d5b71b5c47523d70a72a7e793aaf7bb990de8ea48754e"
+    },
+    {
+      "path": "ocean_helm/models/Landmark_SunkenCrownTower_A_LOD1.glb",
+      "bytes": 116644,
+      "sha256": "0a3fb277c0773fa5de44953cf927ae9f769a5ebb50380b4d9d89be30693edc80"
+    },
+    {
+      "path": "ocean_helm/preview/Habitat_GiantFanGrove_A_Actual.png",
+      "bytes": 1286980,
+      "sha256": "630aac729688db3cec2f55058e4a6ca8b450421adbc98ddfffb0de048af7c6ed"
+    },
+    {
+      "path": "ocean_helm/preview/Landmark_AncientWreckBow_A_Actual.png",
+      "bytes": 1097008,
+      "sha256": "b3bfbcf821e00ccf47424b118644741b9c65e2f0561c7714b634286a66172145"
+    },
+    {
+      "path": "ocean_helm/preview/Landmark_PetrifiedRootSpire_A_Actual.png",
+      "bytes": 1082298,
+      "sha256": "7603e5d6c24290015cee38c599f42adef5f7ca2bc38c49733cd5aca5d2739197"
+    },
+    {
+      "path": "ocean_helm/preview/Landmark_SunkenCrownTower_A_Actual.png",
+      "bytes": 1174385,
+      "sha256": "f336d68a0fa2ec88c116166c7ce429ecb359c577172646fd8887aa6299b636dd"
+    },
+    {
+      "path": "ocean_helm/preview/Majestic_Ocean_4_Model_Actual_Contact.png",
+      "bytes": 3677214,
+      "sha256": "57fe5cd74eaa4981cdb02df6b4520ca103e4c2dec8b94fb0cfdbe789a9a11e5f"
+    },
+    {
+      "path": "ocean_helm/reports/MajesticEnvironment_FinalModelManifest.json",
+      "bytes": 11708,
+      "sha256": "394a6815d857187bc2ef15b237784de3e42c06f53511c9184dd87c8972a0a41f"
+    },
+    {
+      "path": "ocean_helm/reports/MajesticGameAssetsFreshVerification.json",
+      "bytes": 5331,
+      "sha256": "6fb86dd6c6ca9bcf86a7a08bfabc3b5a0817e27889b8c1d8ccce3776a8bbe490"
+    },
+    {
+      "path": "ocean_helm/source/build_majestic_environment.py",
+      "bytes": 30048,
+      "sha256": "9e8363027c39adda42225ff7e82114933ab9365cf67a78c0cb59ad59a68e745c"
+    },
+    {
+      "path": "ocean_helm/source/verify_game_assets.py",
+      "bytes": 2654,
+      "sha256": "271ab3036060d6ab0051928944d15eb1747aecd0957ba9d45e799f5d487eb948"
+    }
+  ]
+}

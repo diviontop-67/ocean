@@ -1,0 +1,93 @@
+{
+  "BoundsBlender": [
+    [
+      -0.7775481939315796,
+      -0.6899999976158142,
+      -0.019999999552965164
+    ],
+    [
+      0.8165053129196167,
+      0.6899999976158142,
+      2.643521547317505
+    ]
+  ],
+  "BoundsRoblox": [
+    [
+      -0.7775481939315796,
+      -0.019999999552965164,
+      -0.6899999976158142
+    ],
+    [
+      0.8165053129196167,
+      2.643521547317505,
+      0.6899999976158142
+    ]
+  ],
+  "HorizontalVertexRadius": 0.870029717461091,
+  "TotalTriangles": 1804,
+  "LargestLeafTriangles": 408,
+  "Leaves": [
+    {
+      "Name": "Decor_RiverPlant_LOD1_Pot",
+      "Triangles": 260,
+      "VertexCount": 132,
+      "Material": "Muted_SeaTeal_Ceramic"
+    },
+    {
+      "Name": "Decor_RiverPlant_LOD1_Foot",
+      "Triangles": 92,
+      "VertexCount": 48,
+      "Material": "Deep_Seagreen_Patina"
+    },
+    {
+      "Name": "Decor_RiverPlant_LOD1_Rim",
+      "Triangles": 140,
+      "VertexCount": 72,
+      "Material": "Warm_Porcelain_Stone"
+    },
+    {
+      "Name": "Decor_RiverPlant_LOD1_Soil",
+      "Triangles": 68,
+      "VertexCount": 36,
+      "Material": "Riverbed_Soil"
+    },
+    {
+      "Name": "Decor_RiverPlant_LOD1_Stems",
+      "Triangles": 280,
+      "VertexCount": 150,
+      "Material": "Stem_Olive"
+    },
+    {
+      "Name": "Decor_RiverPlant_LOD1_leaf1",
+      "Triangles": 408,
+      "VertexCount": 216,
+      "Material": "Leaf_Fern_Emerald"
+    },
+    {
+      "Name": "Decor_RiverPlant_LOD1_leaf2",
+      "Triangles": 272,
+      "VertexCount": 144,
+      "Material": "Leaf_Sunlit_Moss"
+    },
+    {
+      "Name": "Decor_RiverPlant_LOD1_leaf3",
+      "Triangles": 204,
+      "VertexCount": 108,
+      "Material": "Leaf_Deep_Jade"
+    },
+    {
+      "Name": "Decor_RiverPlant_LOD1_Stones",
+      "Triangles": 80,
+      "VertexCount": 48,
+      "Material": "Coastal_Sandstone"
+    }
+  ],
+  "Key": "Decor_RiverPlant_LOD1",
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "SHA256": "b87f730b10cec8615debd6258430f520690ec01b8cb147d7cc7e6dbfe23828f8",
+  "Bytes": 106184,
+  "SourceSocketFloorContactY": -0.02,
+  "CanonicalModelKey": "Decor_RiverPlant",
+  "BlenderVersion": "4.3.2"
+}

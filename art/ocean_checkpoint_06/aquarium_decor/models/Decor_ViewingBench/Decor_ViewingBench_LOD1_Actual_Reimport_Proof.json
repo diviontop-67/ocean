@@ -1,0 +1,170 @@
+{
+  "Key": "Decor_ViewingBench_LOD1",
+  "SHA256": "39e32e7bb6b2705b9cd67d2d6a404017bc81aa0a72177f14e131555f72470536",
+  "Bytes": 82808,
+  "BoundsBlender": [
+    [
+      -0.8899999856948853,
+      -0.38978010416030884,
+      -0.020000001415610313
+    ],
+    [
+      0.8899999856948853,
+      0.32499998807907104,
+      1.2799999713897705
+    ]
+  ],
+  "BoundsRoblox": [
+    [
+      -0.8899999856948853,
+      -0.020000001415610313,
+      -0.32499998807907104
+    ],
+    [
+      0.8899999856948853,
+      1.2799999713897705,
+      0.38978010416030884
+    ]
+  ],
+  "Radius": 0.940487091136076,
+  "Triangles": 1032,
+  "MaxLeafTriangles": 428,
+  "MeshCount": 5,
+  "ActualBinaryLeaves": [
+    {
+      "Name": "Decor_ViewingBench_LOD1_OakWarm",
+      "Triangles": 132
+    },
+    {
+      "Name": "Decor_ViewingBench_LOD1_OakAmber",
+      "Triangles": 176
+    },
+    {
+      "Name": "Decor_ViewingBench_LOD1_Frame",
+      "Triangles": 428
+    },
+    {
+      "Name": "Decor_ViewingBench_LOD1_Pads",
+      "Triangles": 176
+    },
+    {
+      "Name": "Decor_ViewingBench_LOD1_BrassPins",
+      "Triangles": 120
+    }
+  ],
+  "ActualReimportLeaves": [
+    {
+      "Name": "Decor_ViewingBench_LOD1_OakWarm",
+      "Triangles": 132,
+      "VertexCount": 288,
+      "Material": "Oak_Warm_OldHoney",
+      "ActualPBRBase": [
+        0.28999999165534973,
+        0.10700000077486038,
+        0.03999999910593033,
+        1.0
+      ],
+      "ActualRoughness": 0.5899999737739563,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_ViewingBench_LOD1_OakAmber",
+      "Triangles": 176,
+      "VertexCount": 384,
+      "Material": "Oak_Handfinished_Amber",
+      "ActualPBRBase": [
+        0.3700000047683716,
+        0.15600000321865082,
+        0.06700000166893005,
+        1.0
+      ],
+      "ActualRoughness": 0.550000011920929,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_ViewingBench_LOD1_Frame",
+      "Triangles": 428,
+      "VertexCount": 840,
+      "Material": "Deep_Seagreen_Patina",
+      "ActualPBRBase": [
+        0.032999999821186066,
+        0.12800000607967377,
+        0.13199999928474426,
+        1.0
+      ],
+      "ActualRoughness": 0.5199999809265137,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_ViewingBench_LOD1_Pads",
+      "Triangles": 176,
+      "VertexCount": 384,
+      "Material": "Oak_Endgrain_Deep",
+      "ActualPBRBase": [
+        0.14000000059604645,
+        0.05400000140070915,
+        0.024000000208616257,
+        1.0
+      ],
+      "ActualRoughness": 0.6000000238418579,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    },
+    {
+      "Name": "Decor_ViewingBench_LOD1_BrassPins",
+      "Triangles": 120,
+      "VertexCount": 360,
+      "Material": "Antique_Burnished_Brass",
+      "ActualPBRBase": [
+        0.4000000059604645,
+        0.23999999463558197,
+        0.07800000160932541,
+        1.0
+      ],
+      "ActualRoughness": 0.4399999976158142,
+      "ActualEmission": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "EmissionStrength": 0.0
+    }
+  ],
+  "ZeroDegenerateTriangles": true,
+  "NativeVerified": false,
+  "SourceOnly": true,
+  "ActualRender": {
+    "File": "Decor_ViewingBench_LOD1_Actual_Render.png",
+    "SHA256": "4518aced344ba81c62d40cbfc4840c74749554e3dea49e5a03e49fb6400bd2a8",
+    "Resolution": [
+      800,
+      640
+    ],
+    "Renderer": "Blender 4.3.2 EEVEE Next",
+    "Scene": "Actual clean GLB reimport and soft studio neutral floor; not a completed room or Studio session."
+  }
+}
