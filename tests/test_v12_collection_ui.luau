@@ -215,10 +215,52 @@ shot('collection_public_visit_landscape',844,390);shot('collection_public_visit_
 check(#widgets('CollectionImage_PEBBLEFIN')==1 and #widgets('CollectionImage_DARTFIN')==1 and #widgets('CollectionImage_MIREMAW')==0 and textContains('Featured')and textContains('READ ONLY'),'public only actual displayed species/art')
 check(not textContains('PRIVATE')and not textContains('9876543')and not textContains('444444')and not textContains('Coins/s')and not textContains('Sale:')and #widgets('IncomeEstimateBadge')==0,'public gallery never reads own or foreign private income/IDs')
 for _,w in ipairs(s.Body:GetDescendants())do check(not w:IsA('GuiButton')and not w:IsA('ViewportFrame'),'public static artworks only, no mutation or repeated model')end
+-- Same actual tank, two independent catches, both public visual rows.
+check(Rules.ApplyOwner(neighbor,'Exhibit',{SpecimenId=nB.SpecimenId,TankId='TankStarterA'},now+8));neighbor.Revision+=1
+local multiPublic=Rules.PublicPlotView(neighbor,now+100,now+100);multiPublic.PlotId='Plot02';multiPublic.Generation=1;multiPublic.Occupied=true
+check(model:viewPlot(multiPublic),'two actual independent public displays in one tank')
+shot('collection_public_multi_tank',844,390);check(#widgets('CollectionImage_PEBBLEFIN')==1 and #widgets('CollectionImage_DARTFIN')==1 and textContains('READ ONLY'),'both public fish, separate cards')
+checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
 s.RealModal=false;check(model:viewPlot({PlotId='Plot01',OwnerUserId=7,Generation=1,Occupied=true}),'back own plot')
+do
+ local own=Profile.New(7,now);own.Generation=1;own.PlotId='Plot01';own.Tutorial.Skipped=true
+ local newTrip='fixture:7:2:trip:61'
+ local got1,y1=Rules.SecureSpecimen(own,'PEBBLEFIN','Small','GUPPY-01',1,'Secure',now+2,nil,newTrip)
+ local got2,y2=Rules.SecureSpecimen(own,'DARTFIN','Small','GUPPY-01',1,'Perfect',now+3,nil,newTrip)
+ local got3,y3=Rules.SecureSpecimen(own,'PEBBLEFIN','Standard','GUPPY-01',1,'Secure',now+4,nil,newTrip)
+ check(got1 and got2 and got3 and Rules.Unload(own,now+5,newTrip),'real independent catches')
+ check(Rules.ApplyOwner(own,'Exhibit',{SpecimenId=y1.SpecimenId,TankId='TankStarterA'},now+6))
+ check(Rules.ApplyOwner(own,'Exhibit',{SpecimenId=y2.SpecimenId,TankId='TankStarterA'},now+7))
+ own.Revision=model.Private.Revision+1;check(model:profile(view(own)),'accepted multi owner profile')
+ model:setContext({OwnPlot=true,NearTankId='TankStarterA'})
+ s.Panel='Animals';s.Model.SelectedSpecimen=nil;s.ShowFullAnimals=true;s.AnimalFilter='Exhibited';s.AnimalTankFilter='TankStarterA';s.AnimalAcceptTank=nil
+ s.AnimalWater='All';s.AnimalSpecies='All';s.AnimalRarity='All';s.RealModal=true
+ shot('collection_owner_multi_tank_landscape',844,390);check(textContains('2 fish · 2 / 8 space')and #widgets('Details')==2,'real exact count and space in current tank')
+ checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
+ click('TankAddFish');check(#widgets('Details')==1 and s.AnimalAcceptTank=='TankStarterA','actual only compatible stored fish')
+ click('Details',y3.SpecimenId);local earlier=#s.Commands;click('ExhibitHere')
+ check(#s.Commands==earlier+1 and s.Commands[#s.Commands].Action=='Exhibit'and s.Commands[#s.Commands].Data.SpecimenId==y3.SpecimenId and s.Commands[#s.Commands].Data.TankId=='TankStarterA','exact independently caught fish callback')
+ check(Rules.ApplyOwner(own,'Exhibit',{SpecimenId=y3.SpecimenId,TankId='TankStarterA'},now+8));own.Revision+=1
+ check(model:profile(view(own)));s:refreshModal();click('TankViewFish')
+ shot('collection_owner_multi_tank_640',640,360);check(textContains('3 fish · 3 / 8 space')and #widgets('Details')==3,'all three actual displayed fish independently manageable')
+ checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
+ check(not button('FilterMenu_AnimalWater')and not textContains('entries ·'),'contextual tank images take precedence over redundant filters')
+ click('TankAllFish');check(s.AnimalTankFilter==nil and s.AnimalAcceptTank==nil and s.AnimalFilter=='All'and button('FilterMenu_AnimalWater')~=nil,'clear actual full collection escape')
+ -- Actual full independently caught eight-slot tank: truthful explicit
+ -- full marker and unavailable add action, not fabricated inventory.
+ for i=1,5 do
+  local got,receipt=Rules.SecureSpecimen(own,'PEBBLEFIN','Small','GUPPY-01',1,'Secure',now+9,nil,nil)
+  check(got and Rules.Unload(own,now+9,nil));check(Rules.ApplyOwner(own,'Exhibit',{SpecimenId=receipt.SpecimenId,TankId='TankStarterA'},now+9))
+ end
+ own.Revision+=1;check(model:profile(view(own)));s:refreshModal();click('TankViewFish')
+ shot('collection_owner_multi_tank_full_640',640,360)
+ check(textContains('8 fish · 8 / 8 space · FULL')and textContains('TANK FULL')and not button('TankAddFish').Active,'full weighted tank explicitly disabled')
+ checkBounds(s.Body,s.Body.Size.X.Offset,s.Body.Size.Y.Offset)
+ s.RealModal=false;s.Model.SelectedSpecimen=nil;s.AnimalTankFilter=nil;s.AnimalAcceptTank=nil
+end
 
 -- Native cargo buttons cannot mutate owner data even with a forged action call.
-local full=Profile.New(7,now);full.Generation=1;full.PlotId='Plot01';full.Tutorial.Skipped=true;local ok2,r2=Rules.SecureSpecimen(full,'PEBBLEFIN','Standard','GUPPY-01',1,'Perfect',now+2,nil,trip);check(ok2 and r2.SpecimenId,'new real cargo render')
+local full=Profile.New(7,now);full.Generation=1;full.PlotId='Plot01';full.Tutorial.Skipped=true;full.Revision=model.Private.Revision+1;local ok2,r2=Rules.SecureSpecimen(full,'PEBBLEFIN','Standard','GUPPY-01',1,'Perfect',now+2,nil,trip);check(ok2 and r2.SpecimenId,'new real cargo render')
 vehicle.Phase='Flight';vehicle.Revision=2;model:vehicle(vehicle);model:profile(view(full));local cv=Rules.CaptureView(full);cv.SessionId=trip;cv.ExpeditionId=trip;cv.Phase='IDLE';cv.ServerTime=now+2;model:capture(cv);s.Panel='Inventory';s:refreshModal()
 check(textContains('1 / 3 pods') and textContains('2 / 18 kg') and textContains('1 fish in ordinary pods')and textContains('READ ONLY'),'native separate live cargo limits')
 for _,o in ipairs(s.Body:GetDescendants())do check(not o:IsA('GuiButton'),'cargo no mutating or fake controls')end

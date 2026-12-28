@@ -24,8 +24,8 @@ local function priorPublic(p,ad,now)
   AccreditationName=p.Aquarium.AccreditationView.Name,TrophyTitle=if p.Trophies.MiremawKeeper then C.MiremawTrophyTitle else nil}
  local featured=p.Aquarium.FeaturedSpecimenId and p.Specimens[p.Aquarium.FeaturedSpecimenId];if featured then public.Featured={SpeciesId=featured.SpeciesId,SizeClass=featured.SizeClass,Rarity=featured.Rarity,Name=C.Species[featured.SpeciesId].Name}end
  for id,t in pairs(p.Aquarium.Tanks)do
-  local specimen=t.SpecimenId and p.Specimens[t.SpecimenId];local row={RoomId=t.RoomId,WaterType=t.WaterType,SizeClass=t.SizeClass}
-  if specimen then row.Specimen={SpeciesId=specimen.SpeciesId,SizeClass=specimen.SizeClass,Count=specimen.Count,Quality=specimen.Quality,Featured=p.Aquarium.FeaturedSpecimenId==specimen.Id,TreatActive=(p.Aquarium.TreatUntil[specimen.Id]or 0)>now,TreatEndsAt=p.Aquarium.TreatUntil[specimen.Id]}end
+  local specimen=t.SpecimenId and p.Specimens[t.SpecimenId];local row={RoomId=t.RoomId,WaterType=t.WaterType,SizeClass=t.SizeClass,Capacity=C.TankCapacity(id),FishCount=specimen and specimen.Count or 0,UsedUnits=specimen and C.SpecimenSize(specimen.SpeciesId,specimen.SizeClass)*specimen.Count or 0}
+  if specimen then row.Specimen={SpeciesId=specimen.SpeciesId,SizeClass=specimen.SizeClass,Count=specimen.Count,SchoolSizes=specimen.SchoolSizes,Quality=specimen.Quality,Featured=p.Aquarium.FeaturedSpecimenId==specimen.Id,TreatActive=(p.Aquarium.TreatUntil[specimen.Id]or 0)>now,TreatEndsAt=p.Aquarium.TreatUntil[specimen.Id]}end
   public.Tanks[id]=row
  end
  return public

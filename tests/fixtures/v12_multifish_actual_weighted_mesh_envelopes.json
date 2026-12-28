@@ -1,0 +1,1590 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "NewSpeciesEnabled": false,
+  "MotionSHA256": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "ProofSHA256": {
+    "EXHIBIT_ORDINARY_CONTINUITY.json": "87933ef85a5300f4317f41189a5833d9ece73b61786a2193fd2a4011bb2196c7",
+    "EXHIBIT_SUPPLEMENT_RESULT.json": "f449246b73471276a1bb92010a10ea3c635feb5d4d720c039a2a3596f8018777",
+    "StarterFish29IndependentRawSnapshotAndNameRegistry.json": "b17f242459fa138f42728a29399e1f917758cf2742328acd714b026bca119995",
+    "ACTUAL_RESERVED29_RAW_CONTINUOUS_FALLBACK_CELL_ENVELOPES.json": "a00a34eb485213a181c2246f6ae7d0757a7e72b66251d4d67a300b2c7e18e0e0"
+  },
+  "Rows": [
+    {
+      "Key": "Fish_Anchorjaw_A",
+      "Species": "ANCHORJAW",
+      "RawSHA256": "ad25ed0b837b031574e687a7b609707f9e8719c77d9e9f6c00280fe17f145a7c",
+      "RestSize": [
+        4.497240781784058,
+        1.8878483772277832,
+        1.9689738750457764
+      ],
+      "Radius": 2.702117147990694,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 2.4542183433904805,
+      "VerticalHalf": 1.13059692394374
+    },
+    {
+      "Key": "Fish_Anchorjaw_A_LOD1",
+      "Species": "ANCHORJAW",
+      "RawSHA256": "da014f3e66b480d85a66f99d5aa349a32e4daddc854c07dd943cf6b55f48ea29",
+      "RestSize": [
+        4.49399995803833,
+        1.8886421918869019,
+        1.9689738750457764
+      ],
+      "Radius": 2.6995168889013232,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 2.4516408947831274,
+      "VerticalHalf": 1.129977148658532
+    },
+    {
+      "Key": "Fish_Anchorjaw_A_LOD2",
+      "Species": "ANCHORJAW",
+      "RawSHA256": "4974eab2bdfda6688587e31c733e8130ea4b22bb97fbd2d822b31adea8bdbd80",
+      "RestSize": [
+        4.5,
+        1.8886421918869019,
+        1.9689738750457764
+      ],
+      "Radius": 2.703997356004059,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 2.4559385332017487,
+      "VerticalHalf": 1.1313565408003723
+    },
+    {
+      "Key": "Fish_Bristleback_A",
+      "Species": "BRISTLEBACK",
+      "RawSHA256": "56f5dba01c420428c52b85f1d73faa98953131b9d98128880c166dd69d85cc13",
+      "RestSize": [
+        4.1000001430511475,
+        2.256148099899292,
+        1.9373080730438232
+      ],
+      "Radius": 2.4896499674405876,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 2.1461865885458162,
+      "VerticalHalf": 1.2618399611373035
+    },
+    {
+      "Key": "Fish_Bristleback_A_LOD1",
+      "Species": "BRISTLEBACK",
+      "RawSHA256": "ee2ee3e0c9458f2fd3b28f1513d00f3af942fd48c0943acd9fcae12de28a02b0",
+      "RestSize": [
+        4.1000001430511475,
+        2.256148099899292,
+        1.9373080730438232
+      ],
+      "Radius": 2.4896394352449054,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 2.1461743708290757,
+      "VerticalHalf": 1.2618399611373035
+    },
+    {
+      "Key": "Fish_Bristleback_A_LOD2",
+      "Species": "BRISTLEBACK",
+      "RawSHA256": "f10488a624f5a2cbcc854eb9db5bb6d5ece40614ed4ae118b98dbfb73956035d",
+      "RestSize": [
+        4.1000001430511475,
+        2.256148099899292,
+        1.9373080730438232
+      ],
+      "Radius": 2.4896608892040373,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 2.1461992581559723,
+      "VerticalHalf": 1.2618399611373035
+    },
+    {
+      "Key": "Fish_Dartfin_A",
+      "Species": "DARTFIN",
+      "RawSHA256": "c1631170fbb1434135c32f74eb000106e4125e39ea4dcc801da997b1e36d553a",
+      "RestSize": [
+        3.5999999046325684,
+        1.1699999570846558,
+        1.2072766423225403
+      ],
+      "Radius": 2.0752390584559293,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 1.9432742295908687,
+      "VerticalHalf": 0.7282186610826912
+    },
+    {
+      "Key": "Fish_Dartfin_A_LOD1",
+      "Species": "DARTFIN",
+      "RawSHA256": "53e68e8cfcc869aec4aac1067c8821902b2fb303651e35cf6fd9790e3ac21198",
+      "RestSize": [
+        3.5999999046325684,
+        1.1699999570846558,
+        1.2072766423225403
+      ],
+      "Radius": 2.0750111005796077,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 1.9430964095712817,
+      "VerticalHalf": 0.7280435499609818
+    },
+    {
+      "Key": "Fish_Dartfin_A_LOD2",
+      "Species": "DARTFIN",
+      "RawSHA256": "9def3b44eba76348742af7e57dc760e052eee9c1f91efb22d540f400cf606a2d",
+      "RestSize": [
+        3.5999999046325684,
+        1.1699999570846558,
+        1.2072766423225403
+      ],
+      "Radius": 2.0740203455352337,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 1.9423282077743014,
+      "VerticalHalf": 0.7272699134285437
+    },
+    {
+      "Key": "Fish_Glowgill_A",
+      "Species": "GLOWGILL",
+      "RawSHA256": "7be75d6e3957d8114da57dd6fd91d491f99cb241609a747a862070a0dec25d25",
+      "RestSize": [
+        3.7979514598846436,
+        1.7061998844146729,
+        1.2482206225395203
+      ],
+      "Radius": 2.2773671241759446,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 2.0460294444362135,
+      "VerticalHalf": 1.0000822620052068
+    },
+    {
+      "Key": "Fish_Glowgill_A_LOD1",
+      "Species": "GLOWGILL",
+      "RawSHA256": "976d42a4963c497e367f5076cfaaf1d43c8df552c217a4e6af3122b14d6417d2",
+      "RestSize": [
+        3.7726906538009644,
+        1.6844302415847778,
+        1.2482206225395203
+      ],
+      "Radius": 2.261819299097333,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 2.0338285993697762,
+      "VerticalHalf": 0.9896301178494551
+    },
+    {
+      "Key": "Fish_Glowgill_A_LOD2",
+      "Species": "GLOWGILL",
+      "RawSHA256": "d945a4362f5ce4c1abb0b4de06e36758cc0ede4fafcf3c4df65e4f27dcc378bd",
+      "RestSize": [
+        3.7800660133361816,
+        1.6603870391845703,
+        1.2482206225395203
+      ],
+      "Radius": 2.2616161029901782,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 2.0387999805957717,
+      "VerticalHalf": 0.9788779476661843
+    },
+    {
+      "Key": "Fish_Needlefin_A",
+      "Species": "NEEDLEFIN",
+      "RawSHA256": "205a1ebb4719eec67898c2f3998c5c58e9e68a54783a6c305a33717af12ab2c1",
+      "RestSize": [
+        4.79182243347168,
+        1.3324444890022278,
+        0.7029397189617157
+      ],
+      "Radius": 2.6856203203820925,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 2.5555118789880376,
+      "VerticalHalf": 0.8257817760160624
+    },
+    {
+      "Key": "Fish_Needlefin_A_LOD1",
+      "Species": "NEEDLEFIN",
+      "RawSHA256": "fb75b8cc62cb15666f741d8e373aba50d5e1eec0067c9a562a769147825888a8",
+      "RestSize": [
+        4.798272132873535,
+        1.341158390045166,
+        0.7029397189617157
+      ],
+      "Radius": 2.6907220168076873,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 2.5592851444501803,
+      "VerticalHalf": 0.8306891844307647
+    },
+    {
+      "Key": "Fish_Needlefin_A_LOD2",
+      "Species": "NEEDLEFIN",
+      "RawSHA256": "2fdfccd2fe6475fe751716dc3f128d8ad543142ab7f93f7aeb226eb3db4057e4",
+      "RestSize": [
+        4.790922164916992,
+        1.358225166797638,
+        0.7029397189617157
+      ],
+      "Radius": 2.6911199326403916,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 2.556596037441289,
+      "VerticalHalf": 0.8402042568292092
+    },
+    {
+      "Key": "Fish_Pebblefin_A",
+      "Species": "PEBBLEFIN",
+      "RawSHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+      "RestSize": [
+        3.100000262260437,
+        1.3916704058647156,
+        1.1057692766189575
+      ],
+      "Radius": 1.8786523518598741,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 1.6853744828222217,
+      "VerticalHalf": 0.8299683800003259
+    },
+    {
+      "Key": "Fish_Pebblefin_A_LOD1",
+      "Species": "PEBBLEFIN",
+      "RawSHA256": "95356113ebcefe365b9065cf0cce72af7c1cd935e128a688a4119ca0626526b6",
+      "RestSize": [
+        3.100000262260437,
+        1.3919000029563904,
+        1.1057692766189575
+      ],
+      "Radius": 1.878743151311926,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 1.685384654168054,
+      "VerticalHalf": 0.8301532365149794
+    },
+    {
+      "Key": "Fish_Pebblefin_A_LOD2",
+      "Species": "PEBBLEFIN",
+      "RawSHA256": "f2d0cc77119abd7807be591e6c17a929d95eb740ae203c1b1e7f3bdf5726aa2e",
+      "RestSize": [
+        3.100000262260437,
+        1.374072551727295,
+        1.1057692766189575
+      ],
+      "Radius": 1.8724031678329327,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 1.683610483581469,
+      "VerticalHalf": 0.8193591169233269
+    },
+    {
+      "Key": "Fish_ZebraAngelfish_A",
+      "Species": "ZEBRAANGELFISH",
+      "RawSHA256": "804cce5dadde805cd9ccf14a161026b55ca39bf08c5dd5fd688de9ab515cb404",
+      "RestSize": [
+        3.4000000953674316,
+        4.268701553344727,
+        0.7616908848285675
+      ],
+      "Radius": 2.770024025348321,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 1.7278095606077801,
+      "VerticalHalf": 2.165111365098633
+    },
+    {
+      "Key": "Fish_ZebraAngelfish_A_LOD1",
+      "Species": "ZEBRAANGELFISH",
+      "RawSHA256": "b1022d6799decd67d236c599bd598b856829de77e854e823f43abf4e2c5e6f91",
+      "RestSize": [
+        3.4000000953674316,
+        4.268701553344727,
+        0.7616908848285675
+      ],
+      "Radius": 2.7698474043413217,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 1.7276767636822898,
+      "VerticalHalf": 2.1649913726314587
+    },
+    {
+      "Key": "Fish_ZebraAngelfish_A_LOD2",
+      "Species": "ZEBRAANGELFISH",
+      "RawSHA256": "44fcdfb73b8537942af6e0ef14bf77244eb668e983ed8fdf3e910e14a13a5969",
+      "RestSize": [
+        3.4000000953674316,
+        4.268964767456055,
+        0.7616908848285675
+      ],
+      "Radius": 2.7699878508447897,
+      "Proof": "ContinuousCurrentSource",
+      "HorizontalRadius": 1.7277893803025668,
+      "VerticalHalf": 2.1650811881177594
+    },
+    {
+      "Key": "Fish_NeonTetra_A",
+      "Species": "NEON_TETRA",
+      "RawSHA256": "646a0cc127148ca28d450be2626344ae4f0f072ae759619274983e4bddd2efab",
+      "RestSize": [
+        2.550000021904699,
+        0.8695500020623504,
+        0.5771089283681234
+      ],
+      "Radius": 1.403047714079449,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.3327384139949792,
+      "VerticalHalf": 0.4923496062580417
+    },
+    {
+      "Key": "Fish_NeonTetra_A_LOD1",
+      "Species": "NEON_TETRA",
+      "RawSHA256": "19c71ad4f1f90aa3be8b1cbd4a15f736cf2898a79ddaf239ce8bed2841425df4",
+      "RestSize": [
+        2.548349211564604,
+        0.869550001486573,
+        0.5771089283681234
+      ],
+      "Radius": 1.40397839876269,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.3318682427853048,
+      "VerticalHalf": 0.4923125663221437
+    },
+    {
+      "Key": "Fish_NeonTetra_A_LOD2",
+      "Species": "NEON_TETRA",
+      "RawSHA256": "3b270da1b069721c46f52b9104e39dacb673b74d9eef1e6bfd04c8973ceb976e",
+      "RestSize": [
+        2.550000021904699,
+        0.8410553742707261,
+        0.5771089283681234
+      ],
+      "Radius": 1.3648005149331894,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.331963857450174,
+      "VerticalHalf": 0.4773078696774446
+    },
+    {
+      "Key": "Fish_FancyGuppy_A",
+      "Species": "FANCY_GUPPY",
+      "RawSHA256": "f18d2a305be458110df55fcd64a77d8c4a11291c84daaaa995c347f5a0df8c72",
+      "RestSize": [
+        2.8499999046325684,
+        1.8402984142303467,
+        0.6555000044343888
+      ],
+      "Radius": 1.7531575734456282,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.5212192719120072,
+      "VerticalHalf": 1.0161750960541736
+    },
+    {
+      "Key": "Fish_FancyGuppy_A_LOD1",
+      "Species": "FANCY_GUPPY",
+      "RawSHA256": "27196cb20718b9070daa6527c1242149d7d7e6abfd4b19698df7c31260a45fcc",
+      "RestSize": [
+        2.8499999046325684,
+        1.8331242799758911,
+        0.6555000044343888
+      ],
+      "Radius": 1.7535811579758744,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.521378829699524,
+      "VerticalHalf": 1.0127475867144626
+    },
+    {
+      "Key": "Fish_FancyGuppy_A_LOD2",
+      "Species": "FANCY_GUPPY",
+      "RawSHA256": "737df67391e2a5dc4fe2126210ae29cb0e2a7899fe18c68b9efa7214c9d2a4bd",
+      "RestSize": [
+        2.8499999046325684,
+        1.8439499735832214,
+        0.6555000044343888
+      ],
+      "Radius": 1.7437879314610756,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.5199008443861777,
+      "VerticalHalf": 1.0166824482047814
+    },
+    {
+      "Key": "Fish_ZebraDanio_A",
+      "Species": "ZEBRA_DANIO",
+      "RawSHA256": "d2a1c1f693622828ec58b7d78f8e9b5bcbfb1772ebf6dd80ac810c33501b46aa",
+      "RestSize": [
+        3.0942594179069403,
+        1.0168000284609482,
+        0.6926309993162052
+      ],
+      "Radius": 1.6840396687721344,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.6175835094262885,
+      "VerticalHalf": 0.5787003049021758
+    },
+    {
+      "Key": "Fish_ZebraDanio_A_LOD1",
+      "Species": "ZEBRA_DANIO",
+      "RawSHA256": "7b0acb60b26ec492959cd19c4c1b46510bb520a705ab7c9351d1c3a7966bc2e1",
+      "RestSize": [
+        3.0942594179069403,
+        1.0168000281315082,
+        0.6926309993162052
+      ],
+      "Radius": 1.6837195934171172,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.6172634337231864,
+      "VerticalHalf": 0.5783781929977032
+    },
+    {
+      "Key": "Fish_ZebraDanio_A_LOD2",
+      "Species": "ZEBRA_DANIO",
+      "RawSHA256": "30b2d028b7bc1b77eed11c862817d88e87223191c214dd724f2c297f4a6b69ab",
+      "RestSize": [
+        3.100000060796716,
+        1.016800020512667,
+        0.6926309993162052
+      ],
+      "Radius": 1.6947782962647224,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.6206160637971871,
+      "VerticalHalf": 0.5788528422417205
+    },
+    {
+      "Key": "Fish_SunsetPlaty_A",
+      "Species": "SUNSET_PLATY",
+      "RawSHA256": "2be5ad4298445ed65c3e34e08d6ce1c77a378eaff32aa8b0ef4ac98c961caf5f",
+      "RestSize": [
+        2.950000047683716,
+        1.3755259643712616,
+        0.837405144035676
+      ],
+      "Radius": 1.6324978496731175,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.5497131901927077,
+      "VerticalHalf": 0.7706357153226937
+    },
+    {
+      "Key": "Fish_SunsetPlaty_A_LOD1",
+      "Species": "SUNSET_PLATY",
+      "RawSHA256": "36d03af6940185bb1857763c1257b8d999f2cff8d42c4b67784fe8d4792d2b61",
+      "RestSize": [
+        2.950000047683716,
+        1.3755259648258367,
+        0.837405144035676
+      ],
+      "Radius": 1.6319983240749503,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.5492000656680305,
+      "VerticalHalf": 0.7701361898670972
+    },
+    {
+      "Key": "Fish_SunsetPlaty_A_LOD2",
+      "Species": "SUNSET_PLATY",
+      "RawSHA256": "970d300b275f4a672d7d9b4d5c5ded7fedd899b01670a4e7c0f17f06e7f99bca",
+      "RestSize": [
+        2.950000047683716,
+        1.3755259609377664,
+        0.837405144035676
+      ],
+      "Radius": 1.6244940433910537,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.548988038125005,
+      "VerticalHalf": 0.7698960369931056
+    },
+    {
+      "Key": "Fish_SailfinMolly_A",
+      "Species": "SAILFIN_MOLLY",
+      "RawSHA256": "33745b2905077c1bcf4e40d2a5047c50cc8c79ccb51670dd66cc44a61f4a7807",
+      "RestSize": [
+        3.4500004073443975,
+        1.8691885578756908,
+        0.8961878028979515
+      ],
+      "Radius": 2.010650320134044,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.8077272402985358,
+      "VerticalHalf": 1.0168607518837514
+    },
+    {
+      "Key": "Fish_SailfinMolly_A_LOD1",
+      "Species": "SAILFIN_MOLLY",
+      "RawSHA256": "994e1f9c2eebd959d1db8ecf39284847af8a41b240152bac44fce54e93e82245",
+      "RestSize": [
+        3.45000040722579,
+        1.8668323260069908,
+        0.8961878028979515
+      ],
+      "Radius": 2.0112795956795595,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.8074567680246125,
+      "VerticalHalf": 1.0154348427969788
+    },
+    {
+      "Key": "Fish_SailfinMolly_A_LOD2",
+      "Species": "SAILFIN_MOLLY",
+      "RawSHA256": "0422e1ce427c47909f28c7d6fbc89fa116b1544866f4131c6860c14ab34e0070",
+      "RestSize": [
+        3.450000407465339,
+        1.8605644167311346,
+        0.8961878028979515
+      ],
+      "Radius": 2.0101474922352667,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.8083413698865018,
+      "VerticalHalf": 1.0131356334943038
+    },
+    {
+      "Key": "Fish_TigerBarb_A",
+      "Species": "TIGER_BARB",
+      "RawSHA256": "f1ff8bcc1df909be9e8a80ce91ef34d88adae4bbcd2d998e1432aecaae9950de",
+      "RestSize": [
+        3.2000002286434013,
+        1.551187880809017,
+        1.00347652919605
+      ],
+      "Radius": 1.808819313272228,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.6781550775873515,
+      "VerticalHalf": 0.8619478360479743
+    },
+    {
+      "Key": "Fish_TigerBarb_A_LOD1",
+      "Species": "TIGER_BARB",
+      "RawSHA256": "bc5eecbed65f3869e8876ca66a6b88cbf98caee64fdc7340d4debbc3b05b0b31",
+      "RestSize": [
+        3.1986879727058097,
+        1.5511878823560474,
+        1.00347652919605
+      ],
+      "Radius": 1.812527789837662,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.6775834885659402,
+      "VerticalHalf": 0.8620442650339362
+    },
+    {
+      "Key": "Fish_TigerBarb_A_LOD2",
+      "Species": "TIGER_BARB",
+      "RawSHA256": "e1b623a9f69d0978e320c997c428589d3dba26887a3c1257e3e535023243ef58",
+      "RestSize": [
+        3.2000002286434013,
+        1.5511878701910198,
+        1.00347652919605
+      ],
+      "Radius": 1.7597069937597443,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.676129680110434,
+      "VerticalHalf": 0.8599097471959098
+    },
+    {
+      "Key": "Fish_BronzeCorydoras_A",
+      "Species": "BRONZE_CORYDORAS",
+      "RawSHA256": "178c3a7a9a233a90f6aadfbb65fb9af3daa034138726b785b75b2ebc2b32a489",
+      "RestSize": [
+        3.2490372150562203,
+        1.5066658769890604,
+        1.6370300424408324
+      ],
+      "Radius": 1.8295070948947747,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.699443829591753,
+      "VerticalHalf": 0.8258473366294296
+    },
+    {
+      "Key": "Fish_BronzeCorydoras_A_LOD1",
+      "Species": "BRONZE_CORYDORAS",
+      "RawSHA256": "38efee09f17e53f4b5a185af9a4936087733ab42743a1be573f2a94127e03167",
+      "RestSize": [
+        3.2490372150562203,
+        1.4897173572115392,
+        1.6370300424408324
+      ],
+      "Radius": 1.8258586197632263,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.699115298025493,
+      "VerticalHalf": 0.8170468286331306
+    },
+    {
+      "Key": "Fish_BronzeCorydoras_A_LOD2",
+      "Species": "BRONZE_CORYDORAS",
+      "RawSHA256": "44d9b0da4b64ac88b32fa1c9d671f272d82a45e660ca5b378cec0d343d084aeb",
+      "RestSize": [
+        3.250000187754609,
+        1.5069622312526172,
+        1.6370300424408324
+      ],
+      "Radius": 1.8379823308142997,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.7000809584921244,
+      "VerticalHalf": 0.8261523410949506
+    },
+    {
+      "Key": "Fish_HoneyGourami_A",
+      "Species": "HONEY_GOURAMI",
+      "RawSHA256": "2699d40665625554bad5d5645627d6ed75019ca9d362f65d933fab5359922fe1",
+      "RestSize": [
+        2.90000017833709,
+        1.6583190298602233,
+        0.7079618712814442
+      ],
+      "Radius": 1.5991839901182376,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.5174658267999348,
+      "VerticalHalf": 0.9009570820957971
+    },
+    {
+      "Key": "Fish_HoneyGourami_A_LOD1",
+      "Species": "HONEY_GOURAMI",
+      "RawSHA256": "132b4a2057b33d9ac59334cb03b04f7125ef966bb602f97f13b9ddda9ded50cf",
+      "RestSize": [
+        2.90000017833709,
+        1.6563795527938328,
+        0.7079618712814442
+      ],
+      "Radius": 1.598894626667724,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.5168289281122065,
+      "VerticalHalf": 0.899361303156881
+    },
+    {
+      "Key": "Fish_HoneyGourami_A_LOD2",
+      "Species": "HONEY_GOURAMI",
+      "RawSHA256": "30af202b6364239536b2bb8744ce35fd8b5eae627fafc48880c4c5862b3448ac",
+      "RestSize": [
+        2.90000017833709,
+        1.6526431321566624,
+        0.7079618712814442
+      ],
+      "Radius": 1.592495238614691,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.517837265893123,
+      "VerticalHalf": 0.898420709894541
+    },
+    {
+      "Key": "Fish_CrownfanBetta_A",
+      "Species": "CROWNFAN_BETTA",
+      "RawSHA256": "b62363529310cc62b18f5c7be9fd8de4d0fdc23f433734071ec514a4257b9438",
+      "RestSize": [
+        3.4500004065398793,
+        2.628899931907654,
+        0.7934343765438204
+      ],
+      "Radius": 2.1871643187919,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.8484703133331657,
+      "VerticalHalf": 1.437589916611434
+    },
+    {
+      "Key": "Fish_CrownfanBetta_A_LOD1",
+      "Species": "CROWNFAN_BETTA",
+      "RawSHA256": "a69ad1c5df22ef25eda503158a070248c0e66207e93596c61b989156d2ca1dec",
+      "RestSize": [
+        3.450000406441032,
+        2.6150999069213867,
+        0.7934343765438204
+      ],
+      "Radius": 2.1722275034158125,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.8466931055236873,
+      "VerticalHalf": 1.4289287180443238
+    },
+    {
+      "Key": "Fish_CrownfanBetta_A_LOD2",
+      "Species": "CROWNFAN_BETTA",
+      "RawSHA256": "00a3a006e573aeaaa5fad5f76e32ff4887fde4bb5b961e4b0a6ad36f8e6bbde2",
+      "RestSize": [
+        3.4500004066406387,
+        2.5430333614349365,
+        0.7934343765438204
+      ],
+      "Radius": 2.1217575039787238,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.8411892475511251,
+      "VerticalHalf": 1.387358823995204
+    },
+    {
+      "Key": "Fish_BoesemanRainbowfish_A",
+      "Species": "BOESEMAN_RAINBOWFISH",
+      "RawSHA256": "1abb014acd721bfc26c1d4ca36470021cac8c0d8e3c3ba09119b54b10e4f409a",
+      "RestSize": [
+        3.693422422911042,
+        1.7574999462501002,
+        0.9845317222880792
+      ],
+      "Radius": 2.030059780360102,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.9335109649314008,
+      "VerticalHalf": 0.9653787519011016
+    },
+    {
+      "Key": "Fish_BoesemanRainbowfish_A_LOD1",
+      "Species": "BOESEMAN_RAINBOWFISH",
+      "RawSHA256": "0b00cf747e489ea7834b3630449ea2ea361684e80bc62c27638161813dc8d2b9",
+      "RestSize": [
+        3.693422422911042,
+        1.7418585553178736,
+        0.9845317222880792
+      ],
+      "Radius": 2.0307527711409494,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.9329410102321263,
+      "VerticalHalf": 0.9569922517663543
+    },
+    {
+      "Key": "Fish_BoesemanRainbowfish_A_LOD2",
+      "Species": "BOESEMAN_RAINBOWFISH",
+      "RawSHA256": "7efd108033c52674ce2927439976a753134fdb3daecef055556b0d9ac104ad3c",
+      "RestSize": [
+        3.700000272691235,
+        1.7574999462501002,
+        0.9845317222880792
+      ],
+      "Radius": 2.0444761058308885,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.9369160713424025,
+      "VerticalHalf": 0.9654883550233812
+    },
+    {
+      "Key": "Fish_RubyDiscus_A",
+      "Species": "RUBY_DISCUS",
+      "RawSHA256": "142f4afef1387d51ca46f27664da248299729635f0f55be093421e069ce18e2d",
+      "RestSize": [
+        3.299999952316284,
+        2.5000016018295668,
+        0.8240207641040814
+      ],
+      "Radius": 1.7542502363302979,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.720704489026413,
+      "VerticalHalf": 1.3205212719693804
+    },
+    {
+      "Key": "Fish_RubyDiscus_A_LOD1",
+      "Species": "RUBY_DISCUS",
+      "RawSHA256": "9ffc48f42ca4e72d602d32042382abdf80c213b2180eb51cbcd680e8f02631cf",
+      "RestSize": [
+        3.299999952316284,
+        2.4965688502681953,
+        0.8240207641040814
+      ],
+      "Radius": 1.752958305774047,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.719812630860405,
+      "VerticalHalf": 1.3179250723480533
+    },
+    {
+      "Key": "Fish_RubyDiscus_A_LOD2",
+      "Species": "RUBY_DISCUS",
+      "RawSHA256": "8d3d6eb7976f56c32d0d4da459046218e73c3fd848210e8f3bde4f7cfaad4de0",
+      "RestSize": [
+        3.299999952316284,
+        2.4887930664147904,
+        0.8240207641040814
+      ],
+      "Radius": 1.752781473110819,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.7208746978226894,
+      "VerticalHalf": 1.3150876709405372
+    },
+    {
+      "Key": "Fish_HarlequinRasbora_A",
+      "Species": "HARLEQUIN_RASBORA",
+      "RawSHA256": "e680621e232e426ef1779cdf5a3eae0bd223c44c07805d2e3933950cc1e3f53d",
+      "RestSize": [
+        2.450000112205741,
+        0.9728924463178532,
+        0.6684717210887585
+      ],
+      "Radius": 1.3392263494314776,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.279748468565671,
+      "VerticalHalf": 0.5467146250905366
+    },
+    {
+      "Key": "Fish_HarlequinRasbora_A_LOD1",
+      "Species": "HARLEQUIN_RASBORA",
+      "RawSHA256": "11a56e8f8868de161a0781c527a1ae1ac10e580901781f2f381c52558ef0b696",
+      "RestSize": [
+        2.450000112205741,
+        0.9728924460691213,
+        0.6684717210887585
+      ],
+      "Radius": 1.333638573406773,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.2798256313416436,
+      "VerticalHalf": 0.5468081347346916
+    },
+    {
+      "Key": "Fish_HarlequinRasbora_A_LOD2",
+      "Species": "HARLEQUIN_RASBORA",
+      "RawSHA256": "03557129a59ef174b5de2f10a2d67022312989c6f0989623236bf33226292fc4",
+      "RestSize": [
+        2.450000112205741,
+        0.9668360797827358,
+        0.6684717210887585
+      ],
+      "Radius": 1.3389315910505106,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.2786292255210123,
+      "VerticalHalf": 0.5425500061913707
+    },
+    {
+      "Key": "Fish_CherryBarb_A",
+      "Species": "CHERRY_BARB",
+      "RawSHA256": "c510d3bb54e1b9b160a80a18d851b6bf327dfcc01b24b5d9199a8e9387a7e3eb",
+      "RestSize": [
+        2.3486947656500794,
+        0.6941148395814627,
+        0.5774832578813762
+      ],
+      "Radius": 1.2513974823007417,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.2224098359248283,
+      "VerticalHalf": 0.3948966378587994
+    },
+    {
+      "Key": "Fish_CherryBarb_A_LOD1",
+      "Species": "CHERRY_BARB",
+      "RawSHA256": "d018d04603427e677ba88911de9d44c678ea1abed9bb4bd9738989360e383b4f",
+      "RestSize": [
+        2.348694765576034,
+        0.6897079109284976,
+        0.5774832578813762
+      ],
+      "Radius": 1.2516183132839644,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.222133929236751,
+      "VerticalHalf": 0.39452179857930364
+    },
+    {
+      "Key": "Fish_CherryBarb_A_LOD2",
+      "Species": "CHERRY_BARB",
+      "RawSHA256": "9e3916031e4465318d184d63f0df182c1213fe15ce461bcb911e70c071daeec6",
+      "RestSize": [
+        2.3500002267333233,
+        0.6941148379600175,
+        0.5774832578813762
+      ],
+      "Radius": 1.2577383223699452,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.2228543738589508,
+      "VerticalHalf": 0.39467289545586637
+    },
+    {
+      "Key": "Fish_KuhliLoach_A",
+      "Species": "KUHLI_LOACH",
+      "RawSHA256": "8539ee64155544fdabf6f0f97b8368c8a52d3a8568c2c298d0c34834d5d60f28",
+      "RestSize": [
+        2.9200001543998653,
+        0.4912588084920206,
+        0.5915535742489269
+      ],
+      "Radius": 1.5081265965897728,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.507957769335724,
+      "VerticalHalf": 0.295236592600222
+    },
+    {
+      "Key": "Fish_KuhliLoach_A_LOD1",
+      "Species": "KUHLI_LOACH",
+      "RawSHA256": "ab115d73810f8518c690ba922e74b061a7c03c71b24a8b13b3d81d99dc5da1f1",
+      "RestSize": [
+        2.9200001543998653,
+        0.49125880947340195,
+        0.5915535742489269
+      ],
+      "Radius": 1.5080632082558159,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.5079131598467101,
+      "VerticalHalf": 0.2951732047708068
+    },
+    {
+      "Key": "Fish_KuhliLoach_A_LOD2",
+      "Species": "KUHLI_LOACH",
+      "RawSHA256": "1e789763c6ca56174884dae5ac5c7c767273c30bd1ef290af25fa23fb5d21942",
+      "RestSize": [
+        2.9200001543998653,
+        0.49104856664397445,
+        0.5915535742489269
+      ],
+      "Radius": 1.5080046866230248,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.5078123418718192,
+      "VerticalHalf": 0.2950063472962203
+    },
+    {
+      "Key": "Fish_BristlenosePleco_A",
+      "Species": "BRISTLENOSE_PLECO",
+      "RawSHA256": "2648d723d149fd5d262ded7299b104b8026f9098c84d20cc21df2ff38545aa4e",
+      "RestSize": [
+        2.6600001609921415,
+        0.9895199794056302,
+        1.5439809378603246
+      ],
+      "Radius": 1.4568717519658203,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.3896993348470206,
+      "VerticalHalf": 0.5518841961629657
+    },
+    {
+      "Key": "Fish_BristlenosePleco_A_LOD1",
+      "Species": "BRISTLENOSE_PLECO",
+      "RawSHA256": "0b4ef04b32adb81226a7bef6ec5c8d5ebb2f75714ea820d62797823bd1c1d121",
+      "RestSize": [
+        2.6600001609921415,
+        0.9871158969612704,
+        1.5439809378603246
+      ],
+      "Radius": 1.4520533880303832,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.3899302681186716,
+      "VerticalHalf": 0.5510449288725723
+    },
+    {
+      "Key": "Fish_BristlenosePleco_A_LOD2",
+      "Species": "BRISTLENOSE_PLECO",
+      "RawSHA256": "2c4bd60ab1b4fff8938486754d560507eb642096f0f7c959c5d3f7296f89ab6b",
+      "RestSize": [
+        2.6600001609921415,
+        0.9895199794056302,
+        1.5439809378603246
+      ],
+      "Radius": 1.4590787952315627,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.3896678726071032,
+      "VerticalHalf": 0.5517182846022365
+    },
+    {
+      "Key": "Fish_GreenSwordtail_A",
+      "Species": "GREEN_SWORDTAIL",
+      "RawSHA256": "a0734f821dc3084ef8fec6cd2634a2960a9b7103856ca64a986afacac5a130d9",
+      "RestSize": [
+        2.77000010335444,
+        0.9792690734254381,
+        0.5492309503459611
+      ],
+      "Radius": 1.530878811901409,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4526828253675932,
+      "VerticalHalf": 0.5570408814464329
+    },
+    {
+      "Key": "Fish_GreenSwordtail_A_LOD1",
+      "Species": "GREEN_SWORDTAIL",
+      "RawSHA256": "c958e55b5f138cbefc47a3e2acdbdf8930b6c78e022e7be2fcc28beac6ae81e8",
+      "RestSize": [
+        2.77000010335444,
+        0.969610798507732,
+        0.5492309503459611
+      ],
+      "Radius": 1.53244463125489,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4526671668003597,
+      "VerticalHalf": 0.5522136142795436
+    },
+    {
+      "Key": "Fish_GreenSwordtail_A_LOD2",
+      "Species": "GREEN_SWORDTAIL",
+      "RawSHA256": "fa8a035f5b7cb7652b65a0b5b7bfeeab840659f47d57303e29d4900ada6228b3",
+      "RestSize": [
+        2.756633045711083,
+        0.9812873164998552,
+        0.5492309503459611
+      ],
+      "Radius": 1.5315190623589694,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4469702740687342,
+      "VerticalHalf": 0.5590032727709253
+    },
+    {
+      "Key": "Fish_MarbledHatchetfish_A",
+      "Species": "MARBLED_HATCHETFISH",
+      "RawSHA256": "8f618d38087fb6ec86f8a9f5866c1ed14258388c4fc58aa3d343c493db4e88ae",
+      "RestSize": [
+        2.280000289188263,
+        0.8734462336716406,
+        1.127134071626207
+      ],
+      "Radius": 1.2533070776806952,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.1899451614788348,
+      "VerticalHalf": 0.48642764513586845
+    },
+    {
+      "Key": "Fish_MarbledHatchetfish_A_LOD1",
+      "Species": "MARBLED_HATCHETFISH",
+      "RawSHA256": "f3db3d15d8edb1a676f2117a1a8da6948afd112da09d6fea6f46768d15d3328b",
+      "RestSize": [
+        2.2800002891145303,
+        0.8753574558988143,
+        1.127134071626207
+      ],
+      "Radius": 1.2487862340363793,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.1897394618460142,
+      "VerticalHalf": 0.487189281999264
+    },
+    {
+      "Key": "Fish_MarbledHatchetfish_A_LOD2",
+      "Species": "MARBLED_HATCHETFISH",
+      "RawSHA256": "ed3b124d59ae747edbed440015a97fa17c53d297cf778bb9a204fbd9a9a3fe71",
+      "RestSize": [
+        2.280000289254927,
+        0.862976265761126,
+        1.127134071626207
+      ],
+      "Radius": 1.2568980082383638,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.189304954510999,
+      "VerticalHalf": 0.48055174793412575
+    },
+    {
+      "Key": "Fish_IndianGlassfish_A",
+      "Species": "INDIAN_GLASSFISH",
+      "RawSHA256": "336b31b36d7e59100bc07cf5735520eee7c93d46e2429276434b20a5457e5288",
+      "RestSize": [
+        2.4700001496910957,
+        1.2251200564387328,
+        0.5710211384731423
+      ],
+      "Radius": 1.3382241959454584,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.2885579737944297,
+      "VerticalHalf": 0.6659133179316432
+    },
+    {
+      "Key": "Fish_IndianGlassfish_A_LOD1",
+      "Species": "INDIAN_GLASSFISH",
+      "RawSHA256": "41d74f0e57fe41ad2e9f6ea5e2356cbf096047b117a02412aa002af4b83df87c",
+      "RestSize": [
+        2.4700001496910957,
+        1.2179692886183346,
+        0.5710211384731423
+      ],
+      "Radius": 1.3393033291196272,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.288635795925085,
+      "VerticalHalf": 0.66242964068451
+    },
+    {
+      "Key": "Fish_IndianGlassfish_A_LOD2",
+      "Species": "INDIAN_GLASSFISH",
+      "RawSHA256": "5387a1f2cba5df5551e46fa7a808da89c4f0de0881f266867704b99fb4a20be0",
+      "RestSize": [
+        2.4700001496910957,
+        1.2251200564387328,
+        0.5710211384731423
+      ],
+      "Radius": 1.3381517944739918,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.2877528856978613,
+      "VerticalHalf": 0.6650964753635302
+    },
+    {
+      "Key": "Fish_PeaPuffer_A",
+      "Species": "PEAPUFFER",
+      "RawSHA256": "47763e8eda78a6f2372c5ff92a9be3965bfc47ac9bfcedd678c6044078045f86",
+      "RestSize": [
+        2.450000112205741,
+        1.1809000106973955,
+        1.6072000627997847
+      ],
+      "Radius": 1.27591873026583,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.2745406562026214,
+      "VerticalHalf": 0.639078365633494
+    },
+    {
+      "Key": "Fish_PeaPuffer_A_LOD1",
+      "Species": "PEAPUFFER",
+      "RawSHA256": "666b7fca3f7998d50c5e0412b2115e26e4155273379dd83460d61818a3c83b3d",
+      "RestSize": [
+        2.449727838172178,
+        1.1809000104463558,
+        1.6072000627997847
+      ],
+      "Radius": 1.2746949168349304,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.27389516519909,
+      "VerticalHalf": 0.6385397809481004
+    },
+    {
+      "Key": "Fish_PeaPuffer_A_LOD2",
+      "Species": "PEAPUFFER",
+      "RawSHA256": "11fee5cf0c155ca0bbdeb8aaa6856a20840eeaf53b1c7ce159a3b177b7f8e996",
+      "RestSize": [
+        2.450000112205741,
+        1.1776143059228565,
+        1.6032857097416713
+      ],
+      "Radius": 1.2751113824026494,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.2740311932985975,
+      "VerticalHalf": 0.6368954019447944
+    },
+    {
+      "Key": "Fish_FreshwaterButterflyfish_A",
+      "Species": "BUTTERFLYFISH",
+      "RawSHA256": "c6582c7ae5e6a99b7ff680786dd22e97d7e6403b209cbc32f16f7519bc794fa7",
+      "RestSize": [
+        2.799846642961879,
+        1.1439465846244454,
+        2.63199991681174
+      ],
+      "Radius": 1.4788441010509144,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4636759596698385,
+      "VerticalHalf": 0.6420699215136261
+    },
+    {
+      "Key": "Fish_FreshwaterButterflyfish_A_LOD1",
+      "Species": "BUTTERFLYFISH",
+      "RawSHA256": "7086d5b61b1a195c3abecdcccf8df6b7f39bccd6c1ff51444e2849e9edb21735",
+      "RestSize": [
+        2.79918956131871,
+        1.1439465846244454,
+        2.63199991681174
+      ],
+      "Radius": 1.4763809446162404,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4595857443891256,
+      "VerticalHalf": 0.6409977666558727
+    },
+    {
+      "Key": "Fish_FreshwaterButterflyfish_A_LOD2",
+      "Species": "BUTTERFLYFISH",
+      "RawSHA256": "4ad2d3d5aeb250b1f6a7505b42d925de7d6bc474f52721053a6c5842b87daf92",
+      "RestSize": [
+        2.7938872510127384,
+        1.1441858376595173,
+        2.6319999194556822
+      ],
+      "Radius": 1.4788895976901748,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4569363186900197,
+      "VerticalHalf": 0.6410734033204235
+    },
+    {
+      "Key": "Fish_DwarfPencilfish_A",
+      "Species": "PENCILFISH",
+      "RawSHA256": "054344b3c5ca547d6cfc29d341938a3c09650360703ff3382cbc0d8ab06d7ef0",
+      "RestSize": [
+        2.8200001062392994,
+        0.6285984613953156,
+        0.6204000103423952
+      ],
+      "Radius": 1.482103066777165,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.462026431443398,
+      "VerticalHalf": 0.36619400261451096
+    },
+    {
+      "Key": "Fish_DwarfPencilfish_A_LOD1",
+      "Species": "PENCILFISH",
+      "RawSHA256": "4efe35b83b69f1d279692e88d004e4fbd34cfbf9bbfefdaac2e7115785d30d4a",
+      "RestSize": [
+        2.8200001062392994,
+        0.6288599762954242,
+        0.6204000111407164
+      ],
+      "Radius": 1.4798572128733911,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4621250440166866,
+      "VerticalHalf": 0.3664238292911049
+    },
+    {
+      "Key": "Fish_DwarfPencilfish_A_LOD2",
+      "Species": "PENCILFISH",
+      "RawSHA256": "a8541116d5d120a06d3abd04ba9b265b49120dda00f75cbb5717a0fce7dfdaaa",
+      "RestSize": [
+        2.8143601952051975,
+        0.6235459054105386,
+        0.6204000090321031
+      ],
+      "Radius": 1.482209266684763,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4590265039906238,
+      "VerticalHalf": 0.36528701961861126
+    },
+    {
+      "Key": "Fish_PeacockGudgeon_A",
+      "Species": "PEACOCKGUDGEON",
+      "RawSHA256": "88337e7f9d7abf1dccb080abe0d4190b8bf3c1a6f2a6f0c191aa3e00ff13ecc7",
+      "RestSize": [
+        2.8200001062392994,
+        0.9624886093106358,
+        1.325400085449927
+      ],
+      "Radius": 1.497657762351131,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4695597902790862,
+      "VerticalHalf": 0.5439647054227437
+    },
+    {
+      "Key": "Fish_PeacockGudgeon_A_LOD1",
+      "Species": "PEACOCKGUDGEON",
+      "RawSHA256": "55ef8e4b7bf6de7f038c405258ffe30e2f979f179ee76112bc63fe4f00199578",
+      "RestSize": [
+        2.8200001062392994,
+        0.9624886067313085,
+        1.325400085449927
+      ],
+      "Radius": 1.4979995641179484,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4699423974528165,
+      "VerticalHalf": 0.5443065517853323
+    },
+    {
+      "Key": "Fish_PeacockGudgeon_A_LOD2",
+      "Species": "PEACOCKGUDGEON",
+      "RawSHA256": "7829691a76f5f5d4022fc84d6a897ecfd3142f6e302368881897407cf44eec27",
+      "RestSize": [
+        2.8200001062392994,
+        0.9624886072701233,
+        1.3254000887841135
+      ],
+      "Radius": 1.4916629602675704,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4699423974635208,
+      "VerticalHalf": 0.5443065520547398
+    },
+    {
+      "Key": "Fish_SparklingGourami_A",
+      "Species": "SPARKLINGGOURAMI",
+      "RawSHA256": "0b795d09d3dd16abba4ea7d263f93154d73e51d282f95f638b9b34f9890330c1",
+      "RestSize": [
+        2.8000000653266754,
+        1.2061539378738853,
+        0.9626574506390893
+      ],
+      "Radius": 1.5055897368273126,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4622772686577858,
+      "VerticalHalf": 0.6710866933181105
+    },
+    {
+      "Key": "Fish_SparklingGourami_A_LOD1",
+      "Species": "SPARKLINGGOURAMI",
+      "RawSHA256": "b8f9fa5d517d6d29b55b19290982e0754b153110654a056a2fbec6fd9d9d5285",
+      "RestSize": [
+        2.8000000653266754,
+        1.2061539358075457,
+        0.963199972041442
+      ],
+      "Radius": 1.5061169336484022,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4628112312822157,
+      "VerticalHalf": 0.671613888762305
+    },
+    {
+      "Key": "Fish_SparklingGourami_A_LOD2",
+      "Species": "SPARKLINGGOURAMI",
+      "RawSHA256": "5b4fab8e4fea9011346b2f3b53238a53ab5b74aab8dd173ec6adea541f3a4ceb",
+      "RestSize": [
+        2.8000000653266754,
+        1.2064871248393056,
+        0.9471510042901263
+      ],
+      "Radius": 1.4969516681285162,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4628112313169468,
+      "VerticalHalf": 0.6717202149687888
+    },
+    {
+      "Key": "Fish_BlackSkirtTetra_A",
+      "Species": "BLACKSKIRTTETRA",
+      "RawSHA256": "7f3203263f94a3cfd5a4bd8f8d098e90fd6affb817b383b323002dc666aed023",
+      "RestSize": [
+        2.798476928143299,
+        2.0015851913293417,
+        0.9553184967910355
+      ],
+      "Radius": 1.5400824012802121,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4666209780597257,
+      "VerticalHalf": 1.0677416388143948
+    },
+    {
+      "Key": "Fish_BlackSkirtTetra_A_LOD1",
+      "Species": "BLACKSKIRTTETRA",
+      "RawSHA256": "a7c9ad84154565d1685e29fadb4ca64b77378272e8386949edfb9b1bfede0ab6",
+      "RestSize": [
+        2.8000000653266754,
+        1.9919424692633707,
+        0.9575999873506251
+      ],
+      "Radius": 1.5371813309892282,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.467793172557001,
+      "VerticalHalf": 1.0633143622619123
+    },
+    {
+      "Key": "Fish_BlackSkirtTetra_A_LOD2",
+      "Species": "BLACKSKIRTTETRA",
+      "RawSHA256": "a0028d170155575e2a7b88b6b15483965228fa2475541f5f8a49b8594700e828",
+      "RestSize": [
+        2.8000000653266754,
+        1.9825225498337955,
+        0.9375020085018801
+      ],
+      "Radius": 1.5351391888944121,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.4671770713701775,
+      "VerticalHalf": 1.057987078432063
+    },
+    {
+      "Key": "Fish_GlassCatfish_A",
+      "Species": "GLASS_CATFISH",
+      "RawSHA256": "18d4d4089099e56bcfbaefd37ad249f50c5e47d351dfc918db190d725010156d",
+      "RestSize": [
+        2.8990335101505047,
+        0.771399974822998,
+        1.1298176949290246
+      ],
+      "Radius": 1.5629234673616395,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.512913499070294,
+      "VerticalHalf": 0.4489008680784954
+    },
+    {
+      "Key": "Fish_GlassCatfish_A_LOD1",
+      "Species": "GLASS_CATFISH",
+      "RawSHA256": "e4737bc46427c717abce7bc1f65f5c8f25df5dd0cd4ae5addab2c9406ed92595",
+      "RestSize": [
+        2.90000017833709,
+        0.771399974822998,
+        1.1289186780770821
+      ],
+      "Radius": 1.5604674509823149,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.513208114086638,
+      "VerticalHalf": 0.44865564814620806
+    },
+    {
+      "Key": "Fish_GlassCatfish_A_LOD2",
+      "Species": "GLASS_CATFISH",
+      "RawSHA256": "e3c2a60ccb27dbf6c94d5db1fab3720f02b7e3e79e364696e598462d6e5a835d",
+      "RestSize": [
+        2.90000017833709,
+        0.771399974822998,
+        1.1298176949290246
+      ],
+      "Radius": 1.5609635109879838,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.5129669655021236,
+      "VerticalHalf": 0.44847003341830893
+    },
+    {
+      "Key": "Fish_DwarfAnchorCatfish_A",
+      "Species": "DWARF_ANCHOR_CATFISH",
+      "RawSHA256": "3f7cc498d0238fc3dc65e307dd9cf5372a457f22bcc212afbd79f6350a56f3de",
+      "RestSize": [
+        1.899999976158142,
+        0.6004000322427155,
+        1.3983999878791553
+      ],
+      "Radius": 1.0216456356766785,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 0.992017758427694,
+      "VerticalHalf": 0.34132702305781915
+    },
+    {
+      "Key": "Fish_DwarfAnchorCatfish_A_LOD1",
+      "Species": "DWARF_ANCHOR_CATFISH",
+      "RawSHA256": "b05c066c091ed76ca5a784ee6057c1a8f181012ec942054be725771be72dece2",
+      "RestSize": [
+        1.899999976158142,
+        0.6004000313839463,
+        1.398399979552
+      ],
+      "Radius": 1.0212037784131427,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 0.9916259832997538,
+      "VerticalHalf": 0.3409530386347635
+    },
+    {
+      "Key": "Fish_DwarfAnchorCatfish_A_LOD2",
+      "Species": "DWARF_ANCHOR_CATFISH",
+      "RawSHA256": "8bcdd787601ef57aef4ec0e9c3ffc236f4e8879ffe2019485fcc441d3b96e673",
+      "RestSize": [
+        1.899999976158142,
+        0.6004000309048783,
+        1.3983999723628036
+      ],
+      "Radius": 1.0206026096357634,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 0.9916088190233305,
+      "VerticalHalf": 0.34097814024637024
+    },
+    {
+      "Key": "Fish_HillstreamLoach_A",
+      "Species": "HILLSTREAM_LOACH",
+      "RawSHA256": "3e308def44402d02dc1a3787b7b363c053f6cfe7603d2e01a77384449e700864",
+      "RestSize": [
+        2.5000000208616253,
+        0.6375000323880542,
+        1.6230339393056785
+      ],
+      "Radius": 1.3378115759596498,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.3028763701178705,
+      "VerticalHalf": 0.3701128378109002
+    },
+    {
+      "Key": "Fish_HillstreamLoach_A_LOD1",
+      "Species": "HILLSTREAM_LOACH",
+      "RawSHA256": "08f12a6103795401ca7e9aed4c3b8f3304ea1aa8cd624cbff62aba3b43c77e2a",
+      "RestSize": [
+        2.5000000208616253,
+        0.6375000316509225,
+        1.624999933060935
+      ],
+      "Radius": 1.3381148132726355,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.3023339806093168,
+      "VerticalHalf": 0.36960067539526875
+    },
+    {
+      "Key": "Fish_HillstreamLoach_A_LOD2",
+      "Species": "HILLSTREAM_LOACH",
+      "RawSHA256": "c07387b81be279733e5c491a61fb5e21a778700e05c0e75aa922c873e6c12bac",
+      "RestSize": [
+        2.5000000208616253,
+        0.6375000323880542,
+        1.624999936353002
+      ],
+      "Radius": 1.3388974989770874,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.3023429783235103,
+      "VerticalHalf": 0.36968152615943733
+    },
+    {
+      "Key": "Fish_RanchuGoldfish_A",
+      "Species": "RANCHU_GOLDFISH",
+      "RawSHA256": "48f4d293d5b92fa2a34991b9036dd3eead9a959ce45559a77a9b0fff478bc9c5",
+      "RestSize": [
+        2.5999999840259416,
+        1.324144022184279,
+        1.4586761267095347
+      ],
+      "Radius": 1.6495721945392219,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.6258036160251221,
+      "VerticalHalf": 0.7505727419713784
+    },
+    {
+      "Key": "Fish_RanchuGoldfish_A_LOD1",
+      "Species": "RANCHU_GOLDFISH",
+      "RawSHA256": "c65c670797505a1490d94c8f6831086837c8ed9b32b55e73dfb30aac444adeef",
+      "RestSize": [
+        2.5999999840259416,
+        1.3241782352503801,
+        1.4586761211216692
+      ],
+      "Radius": 1.648661907785781,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.6176250379096921,
+      "VerticalHalf": 0.7505260012565327
+    },
+    {
+      "Key": "Fish_RanchuGoldfish_A_LOD2",
+      "Species": "RANCHU_GOLDFISH",
+      "RawSHA256": "b63bb054a71c884316bc86d065bb1eeda093eb44a017eb250b91a02de511dab4",
+      "RestSize": [
+        2.5999999840259416,
+        1.324144022184279,
+        1.4586761211216692
+      ],
+      "Radius": 1.6497969832686337,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.6158373642031703,
+      "VerticalHalf": 0.7505847491796257
+    },
+    {
+      "Key": "Fish_JuvenileKoi_A",
+      "Species": "JUVENILE_KOI",
+      "RawSHA256": "c58b893bb71b2edde65ed225ecaf82796a45f95ee1d2372b712ad6c53f753885",
+      "RestSize": [
+        3.0000000327825482,
+        1.1730203112368782,
+        1.2042845557527835
+      ],
+      "Radius": 1.6608280036000398,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.571477980035754,
+      "VerticalHalf": 0.666652289338427
+    },
+    {
+      "Key": "Fish_JuvenileKoi_A_LOD1",
+      "Species": "JUVENILE_KOI",
+      "RawSHA256": "b7d07ce41c4d7a98f237dc3812cfd8efee95a67beb421214ba8694a79c0f0334",
+      "RestSize": [
+        3.0000000327825482,
+        1.1730203107730721,
+        1.204284553833395
+      ],
+      "Radius": 1.6600289288282564,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.570854916132473,
+      "VerticalHalf": 0.6660423058682421
+    },
+    {
+      "Key": "Fish_JuvenileKoi_A_LOD2",
+      "Species": "JUVENILE_KOI",
+      "RawSHA256": "f956decee1c39e46751520e9d827c8b069b17c333a99b9a2e055815f92d9918f",
+      "RestSize": [
+        3.0000000327825482,
+        1.1730203112368782,
+        1.204284553833395
+      ],
+      "Radius": 1.6611629026331816,
+      "Proof": "ReservedContinuousCurrentFallbackRawWeighted",
+      "HorizontalRadius": 1.5707432669599573,
+      "VerticalHalf": 0.6659618361175645
+    }
+  ],
+  "UnifiedExpandedApex": {
+    "ActualSourceArtManifestSHA256": "58700a13a0fbf23af66ad59635e9d1b1761fe4422e8a058e51b9a6dd5d8a2606",
+    "ActualSourceReimportGeometryProofSHA256": "3f38597841b1f41f1a5e41e5602039266cbca692b4888188708112a3864a8e2c",
+    "NativeVerified": false,
+    "WetSizeXYZ": [
+      20.0,
+      11.0,
+      28.8
+    ],
+    "WetOriginPlotXYZ": [
+      0,
+      13.17,
+      13
+    ],
+    "PriorWetSizeXYZ": [
+      18.9,
+      9.5,
+      27.4
+    ],
+    "ContinuousGiantVariants": [
+      {
+        "Key": "Creature_Miremaw_A",
+        "RawSHA256": "cc1836e083371841044bc790507a942659dc66064bbb69d1e38e1621b1bb7a31",
+        "RestSize": [
+          60.040008544921875,
+          18.537793159484863,
+          20.479999542236328
+        ],
+        "CertifiedYawSupportXZ": [
+          13.731852132291412,
+          31.557787461844338
+        ],
+        "CertifiedVerticalHalf": 10.72226157855799
+      },
+      {
+        "Key": "Creature_Miremaw_A_LOD1",
+        "RawSHA256": "51150ceed1a3900276f23c62e36cee8bacb24fa36d43a0b2325b19dfa04606d0",
+        "RestSize": [
+          60.04000282287598,
+          18.51027202606201,
+          20.479999542236328
+        ],
+        "CertifiedYawSupportXZ": [
+          13.77156463202973,
+          31.556424801519356
+        ],
+        "CertifiedVerticalHalf": 10.7078208697705
+      },
+      {
+        "Key": "Creature_Miremaw_A_LOD2",
+        "RawSHA256": "87750aa124cb0f4499359dc27a095e918a21300f6ec22fa93be8a864cb168174",
+        "RestSize": [
+          59.952714920043945,
+          18.51027202606201,
+          20.479999542236328
+        ],
+        "CertifiedYawSupportXZ": [
+          13.774193957184279,
+          31.515470087814236
+        ],
+        "CertifiedVerticalHalf": 10.70916538245502
+      }
+    ]
+  }
+}

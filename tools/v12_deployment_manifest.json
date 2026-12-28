@@ -323,6 +323,11 @@
       "class": "ModuleScript"
     },
     {
+      "source": "src/aquarium/AquariumTankOccupancy.luau",
+      "destination": "game.ReplicatedStorage.AquariumShared.AquariumTankOccupancy",
+      "class": "ModuleScript"
+    },
+    {
       "source": "src/aquarium/AquariumCatalog.luau",
       "destination": "game.ReplicatedStorage.AquariumShared.AquariumCatalog",
       "class": "ModuleScript"

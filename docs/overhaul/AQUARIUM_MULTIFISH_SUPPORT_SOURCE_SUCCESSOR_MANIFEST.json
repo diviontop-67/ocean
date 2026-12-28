@@ -1,0 +1,301 @@
+{
+  "BaseCommit": "7a85eafbd4aa8e50d27073702ee7de20982c5172",
+  "HistoricalConstructionSuccessorSHA256": "9b093e580b1be3a7f27a325d331eb52ed095b372a02dc842775c029983ed80d8",
+  "IsolatedTransferManifestSHA256": "e52735c129d02f5d0bcb0f5441b9807ae8b4d4f71d9c5f94af82d7587d0402d8",
+  "Scope": "Exact frozen multi-fish/paid support source-only successor; preserve prior assets, art, paid records and source history. Native receipts and real Studio activation pending.",
+  "BaseSourceTree": {
+    "Files": 170,
+    "Bytes": 6250921,
+    "SHA256": "8f9ab2751038f1039648e325ceecfe065e958ce843965b53ac4223e1b319f494"
+  },
+  "CurrentSourceTree": {
+    "Files": 171,
+    "Bytes": 6312693,
+    "SHA256": "6fa708bb92c42b2f65c460ac02f63e48cdbb4b8d8f6ff6439be4616c245ba3b0"
+  },
+  "BaseAssetTree": {
+    "Files": 488,
+    "Bytes": 289012964,
+    "SHA256": "0ee9eb08abeb941d86850ee2bf471b4c5b6b0b6123fcbe72058530d033181d1c"
+  },
+  "BaseArtTree": {
+    "Files": 1888,
+    "Bytes": 890609824,
+    "SHA256": "c2c7f8f61d896e5e13a17decf5ed401fd372ebc49dc5e1aec9d907db292b0f95"
+  },
+  "BaseExtraMediaTree": {
+    "Files": 49,
+    "Bytes": 23928225,
+    "SHA256": "8cddbfb40d6df43e42025959088e57277fa72006b47b69bb7e77fb1a1cbcb32d"
+  },
+  "ExactPreimageWitnessSHA256": "0ce24315baa3bbac321ce67c684adcc640dbb59301104f67495f239f560b518c",
+  "ExactTransferWitnessSHA256": "d6321fa47fb4ad4e80bd0f29dda6f1a525c4da5706672781698d568a2571bb43",
+  "NativeEnabled": false,
+  "NativeStudioVerified": false,
+  "Files": [
+    {
+      "Path": "docs/overhaul/GRANULAR_CONSTRUCTION_GLASS_SUPPORT_SUCCESSOR.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 3742,
+      "SHA256": "6502a32988b4424ad2ea1ffc8f651d58af7cb83f92c0c75e2a383c5d05833f09",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "docs/overhaul/MULTIFISH_GLASS_SUPPORT_HANDOFF.md",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 9086,
+      "SHA256": "219006f0c66b9cf00d31dedc4e96ff6f249c6d84795f1ee3a526baf653de8ea6",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/aquarium/AquariumCatalog.luau",
+      "BaseBytes": 19538,
+      "BaseSHA256": "5ecb4fce6a0ea41f066d00d9144800f73b8b5b739c7aa6ab9c678909f79eb822",
+      "Bytes": 19776,
+      "SHA256": "a211853584bebc32f2657846df7741f6c083e1d2ea2a22c6ca06dd8bf4a5f6d2",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/aquarium/AquariumConstructionDomain.luau",
+      "BaseBytes": 21815,
+      "BaseSHA256": "7df9309a0fd1c2d1d21261f5b551846cbd4d43e1bbb3e11357112b48559dd2b7",
+      "Bytes": 24692,
+      "SHA256": "73e398ad97e8437c7e931795050cdc75f259f4a54833484417a4d0198087dcd8",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/aquarium/AquariumConstructionKitData.luau",
+      "BaseBytes": 275217,
+      "BaseSHA256": "c4dafe78d422b5d7771cbb6248cfaf0781b045a52047df41ff40e3e59d0642e2",
+      "Bytes": 300069,
+      "SHA256": "845ef49ec8a1f3a00133e93c6bda1fbad069fa539949c647d220cb8e7159d1bf",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/aquarium/AquariumProfile.luau",
+      "BaseBytes": 26922,
+      "BaseSHA256": "97219811eecff521c48c90ceb948ba476a638a80588cdfeab0099c202411dd0d",
+      "Bytes": 27277,
+      "SHA256": "b9ea73afbb0687ac1d312d8f082d29ed5a7dcc5264e054d764a6d133fd1bbeb0",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/aquarium/AquariumRules.luau",
+      "BaseBytes": 56722,
+      "BaseSHA256": "059acc42b81adf2a89244c2ddd6d05f693a3998fb7b035424293d18d0ae21cf7",
+      "Bytes": 57754,
+      "SHA256": "0f7d5554f27e4ff4bbd96310702d1e136ce800356d668d048882265dbce9eb63",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/aquarium/AquariumTankOccupancy.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 12063,
+      "SHA256": "a24812a16e74dd44859c93624d6f2c507ba190b5f6620ce6809a44d69a82d329",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/aquarium/LateAquariumGrowth.luau",
+      "BaseBytes": 4201,
+      "BaseSHA256": "4a616f2e59a16a2b9654560a6176b7cb18bcc6db62709892157f32994a32f462",
+      "Bytes": 4376,
+      "SHA256": "c0af27256b618f1e55eacd14d0668281fb2f22fafb11f79a0e648f0a33606b73",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/aquarium/ProfileStore.luau",
+      "BaseBytes": 24300,
+      "BaseSHA256": "4148175ab34fc9eaf8fd79333ee8882816832f9310f891ae6c3c3a10f95ee7c0",
+      "Bytes": 24155,
+      "SHA256": "4ff6ba3786ea1868398b68f7cd87ea6a4589b8ac7906b4ba1e600916a430d6a1",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUICollectionViewRules.luau",
+      "BaseBytes": 9708,
+      "BaseSHA256": "68972d3d487c15ac4fabb4a6e85c2e510b2328f360939899e91bdbd7b4a6d424",
+      "Bytes": 9854,
+      "SHA256": "7c22298923d7de20bcd6e8a62d1d68da5fd8d6d10764e921031216c89186ae46",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUICollectionViews.luau",
+      "BaseBytes": 66004,
+      "BaseSHA256": "a496afe509099ab65d518de61213334e96564e12b94a3c0240fbbaa988d49661",
+      "Bytes": 69413,
+      "SHA256": "31f2ba869313f1a6bb58bedadbe6754bf8dd03d0535cce5969d29384482b93d9",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIController.luau",
+      "BaseBytes": 157503,
+      "BaseSHA256": "1b2b5f951bc23fe2311eb616e1490368bd336e7a35d188392e911b4723fcb21e",
+      "Bytes": 157722,
+      "SHA256": "50711c55eaaee58c21a6e8b013e42d351c4c8c7634a20ca02de6f493d007e2eb",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIModel.luau",
+      "BaseBytes": 62131,
+      "BaseSHA256": "fca99eaab953e3ee4d09d9773f66c81d809a29368a554a98097f61a9f5e0c4a0",
+      "Bytes": 62604,
+      "SHA256": "5f6bc27034bf80e497f6e9b175c28623de947b8106aca8949babeda60a533c6c",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/overhaul_ui/OverhaulUIViews.luau",
+      "BaseBytes": 91591,
+      "BaseSHA256": "e0fb7949cdf138e118d06e8faf71a16704b03a2ecebd024bae7153038e948431",
+      "Bytes": 91863,
+      "SHA256": "9d9c4d367fea054e28b20b361700d25641287bec629cd50d7a3bef4da188109c",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/overhaul_world/AquariumExhibitPresentation.luau",
+      "BaseBytes": 11450,
+      "BaseSHA256": "c2abc62658b6725cbdbaa448044529d8d8e7d9d2c45b1f6ecb0fb17504d640c2",
+      "Bytes": 20856,
+      "SHA256": "0c4f38e03c7c40290856e1d0ac61d42de5294e993fe60ea61f07396ad60a1507",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/overhaul_world/AquariumExhibitRules.luau",
+      "BaseBytes": 3139,
+      "BaseSHA256": "08c4d7f1c213029c8b38a3c757a8f3fbfa043c76133ddefeeca02bafbd87152b",
+      "Bytes": 6187,
+      "SHA256": "7be475b955d4a7eca176272d65d19936e6d162b17340a46f1816d17dc0342819",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/overhaul_world/WorldBuilder.luau",
+      "BaseBytes": 62454,
+      "BaseSHA256": "8021a462faac7a2bb8281056223c872f485659d7daddc4517f91ba45a37d2f24",
+      "Bytes": 65724,
+      "SHA256": "fe2acc73a6e4172efdd236e8e014ce0d0c3a663f8e75d723baee19ce1de31901",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "src/submarine/SubmarineClient.client.luau",
+      "BaseBytes": 63233,
+      "BaseSHA256": "0d4e82254d2f6ca1027bf1c465bfd902b7c73cd0859101cd4bfcd904f5c735ba",
+      "Bytes": 63315,
+      "SHA256": "d91475312897edccc21fe88120a45b69ae74793664801aad498de5414c024048",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "tests/fixtures/v12_multifish_actual_weighted_mesh_envelopes.json",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 52834,
+      "SHA256": "f99eb87d72ebd9a7d4eb4e94431f334b59d653e1f41688ace07816f121a9140e",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "tests/test_aquarium_v12_foundation.luau",
+      "BaseBytes": 15192,
+      "BaseSHA256": "8e6783ca8288f123fa1a707b483a64407b17c4c313c6cb641e5323d5e1b3b622",
+      "Bytes": 15781,
+      "SHA256": "35cc73cb2e5a6f45ab99ad63df7c1027bd5b0af0e1a455cd78f278629220e373",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "tests/test_v12_audio_selection.py",
+      "BaseSHA256": "62d5d8c37449839f4392af80d08d730178577a5507bfc4e7d42dbeb76217d3f0",
+      "BaseBytes": 70290,
+      "SHA256": "4a1bf0a81e46d6918eeec87b047d254f54086b1b6ecc8faa0438e10a3ea16005",
+      "Bytes": 79230,
+      "Reason": "Exact source successor and historical byte-preservation guard with negative cases."
+    },
+    {
+      "Path": "tests/test_v12_audit_profile_efficiency.luau",
+      "BaseBytes": 12806,
+      "BaseSHA256": "92b1c96715b86ae43884e51e3812e0520e21ddc806dc57fa1617fd69bf850fb0",
+      "Bytes": 13007,
+      "SHA256": "1e8509862fa4a9b6577314fc88ff6094dddc258c4dd1586d452e1c4eaf9e9f6a",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "tests/test_v12_collection_ui.luau",
+      "BaseBytes": 42408,
+      "BaseSHA256": "cc6d3e3d3652341aaa78cd7ce35b26e858507c81769704b1197a85804bd0d047",
+      "Bytes": 46552,
+      "SHA256": "58652d03431ab5e69cfd8d7d53ec22055d89f7df93fe089dcc34a814e2f02999",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "tests/test_v12_collection_view_rules.luau",
+      "BaseBytes": 13959,
+      "BaseSHA256": "3e60b005743f2571aff692098a40b108d2950b986db8df3ff991ab461cfdee29",
+      "Bytes": 13977,
+      "SHA256": "532ec9885be110433893524f0069e62d0c1e60014c0c85b770c10ee5cbf81a14",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "tests/test_v12_glass_support_dag_successor.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 6725,
+      "SHA256": "02c24cbf472ffb3228c7e766bbbee897a56c4d1586a07fc9377952f0ea86a45a",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "tests/test_v12_granular_construction_authority.luau",
+      "BaseBytes": 15369,
+      "BaseSHA256": "0ebb7cae20d89b8bcc3f432224597b2053b19800b2415a0d141edb599d98ef60",
+      "Bytes": 16184,
+      "SHA256": "ceb1ac59a6840e2d9dfbb215564fbcf44967485e343ef2168813597b9e304548",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "tests/test_v12_granular_construction_world.luau",
+      "BaseBytes": 4380,
+      "BaseSHA256": "5a27b043a01780fec42da65b01bb81ab8c4f6f6806f190ef59c2aa79abc00efd",
+      "Bytes": 12702,
+      "SHA256": "9dedf34f632bf42d6f6a1897eca89a0e69837d5bdb754de53b667b584b7f4b34",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "tests/test_v12_multifish_occupancy.luau",
+      "BaseBytes": null,
+      "BaseSHA256": null,
+      "Bytes": 11112,
+      "SHA256": "905d350b84c70284bfcb5c1557f4fbb73c95efd598e462de5b42ed8c5c59c533",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "tests/test_v12_ui_selection.py",
+      "BaseSHA256": "742dac60a444e7f4bd47cb7f2c4dc95119446f254b3815bdb0da36ea38509216",
+      "BaseBytes": 139414,
+      "SHA256": "6c88b5feca2e5f14eba9278dbceabeee0ca8933eeb07c6f600ac3a57ce568b7b",
+      "Bytes": 148364,
+      "Reason": "Exact source successor and historical byte-preservation guard with negative cases."
+    },
+    {
+      "Path": "tests/test_v12_world_presentation_runtime.luau",
+      "BaseBytes": 55702,
+      "BaseSHA256": "91063b3a5d93b07d130ea2949b04b70932a2996fb13d817230d61293c52f1364",
+      "Bytes": 59767,
+      "SHA256": "dc049baf3d29095f4c72da945f40eb4508aad4e3571563fff06521fb503772f6",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "tools/generate_v12_construction_kit.py",
+      "BaseBytes": 5736,
+      "BaseSHA256": "2ef8fd501cbd3dd514e6f62db92b6985738596fa48fee628b95bd0ddd3f6d412",
+      "Bytes": 7275,
+      "SHA256": "c2ef57f245401791f7a4d8b8a2ca7b919d357e7650576bedf55631d42b5aae04",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    },
+    {
+      "Path": "tools/v12_deployment_manifest.json",
+      "BaseBytes": 31726,
+      "BaseSHA256": "52f8bada0a75bbf6bdc825656dd01f9402a53ac7040bcbfc22e874026045300a",
+      "Bytes": 31912,
+      "SHA256": "df429652c617716eb469409cad13f27ec899281812e08f53edde1def9aff3755",
+      "Reason": "Exact reviewed multi-fish occupancy, private/public presentation and glass-first paid support-order changes."
+    }
+  ]
+}

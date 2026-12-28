@@ -43,7 +43,7 @@ function runtime:IsPublicReady(uid,admission,rev)return self.Ready and self.Publ
 local ctx={OwnPlot=true,NearMerchantId='AquariumContractor',ActiveMerchantId='AquariumContractor',Docked=true,NearTankId=nil}
 local store=newStore(true)
 ck(not pcall(A.new,{Store=store,Clock=function()return at end,AuthorizeOwner=function()return true end,IsDocked=function()return true end,CanCapture=function()return true end}))
-local service=A.new({Store=store,Clock=function()return at end,AuthorizeOwner=function(_,action,payload)return Context.Authorize(ctx,action,payload,nil)end,IsDocked=function()return ctx.Docked end,CanCapture=function()return true end,ConstructionRuntime=runtime})
+local service=A.new({Store=store,Clock=function()return at end,AuthorizeOwner=function(user,action,payload)local id=payload.SpecimenId;local tank=id and store:ReadSpecimenTank(user,id);return Context.Authorize(ctx,action,payload,{Specimens=if tank then {[id]={TankId=tank}}else {}})end,IsDocked=function()return ctx.Docked end,CanCapture=function()return true end,ConstructionRuntime=runtime})
 local uid=101;local no,reason=service:Admit(uid);ck(not no);eq(reason,'ConstructionWorldUnavailable');eq(b.Writes,0)
 runtime.Ready=true
 local gens={}
@@ -92,6 +92,13 @@ local ok,secured=service:SecureSpecimen(uid,gens[uid],'test-fish-a','PEBBLEFIN',
 local banked,bank=service:Unload(uid,gens[uid],'test-bank-a',nil);ck(banked,tostring(bank))
 ctx.NearTankId='TankStarterA';local ex=service:ApplyOwner(uid,cmd(uid,'Exhibit',{SpecimenId=secured.SpecimenId,TankId='TankStarterA'}));ck(ex.Ok,tostring(ex.Reason));eq(R.Forecast(store:Get(uid),at).VisitorsPerMin,0);ctx.NearTankId=nil
 local ok2,fish2=service:SecureSpecimen(uid,gens[uid],'test-fish-b','PEBBLEFIN','Small','GUPPY-01',1,'Secure',nil,nil);ck(ok2,tostring(fish2));ck(service:Unload(uid,gens[uid],'test-bank-b',nil))
+ctx.NearTankId='TankStarterA'
+local secondExhibit=service:ApplyOwner(uid,cmd(uid,'Exhibit',{SpecimenId=fish2.SpecimenId,TankId='TankStarterA'}))
+ck(secondExhibit.Ok,tostring(secondExhibit.Reason));eq(#store:Get(uid).Aquarium.Tanks.TankStarterA.SpecimenIds,2)
+eq(R.Forecast(store:Get(uid),at).VisitorsPerMin,0);eq(service:GetPublicPlot('Plot01').Tanks.TankStarterA,nil)
+local internal=store:ReadConstructionWorldState(uid);eq(internal.Tanks.TankStarterA.FishCount,2);eq(#internal.Tanks.TankStarterA.Specimens,2)
+ck(service:ApplyOwner(uid,cmd(uid,'Store',{SpecimenId=fish2.SpecimenId})).Ok);eq(store:Get(uid).Aquarium.Tanks.TankStarterA.SpecimenId,secured.SpecimenId)
+ctx.NearTankId=nil
 local sale=service:ApplyOwner(uid,cmd(uid,'Sell',{SpecimenId=fish2.SpecimenId}));ck(sale.Ok,tostring(sale.Reason));eq(sale.Result.CoinsAwarded,36);eq(store:Get(uid).Coins,96)
 for _,key in ipairs(domain.PublicOrder)do if not domain:Decode(store:Get(uid).Aquarium.Construction.PurchasedBits)[key]then local r=service:ApplyOwner(uid,cmd(uid,'BuyConstructionPiece',{PieceId=key}));ck(r.Ok,key..' '..tostring(r.Reason))end end
 eq(store:Get(uid).Coins,6);eq(size(store:Get(uid).Aquarium.Rooms),0);eq(size(store:Get(uid).Aquarium.Construction.PublicRooms),0)

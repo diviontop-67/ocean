@@ -1041,6 +1041,56 @@ CONSTRUCTION_EXPECTED_PATHS=set(CONSTRUCTION_EXPECTED_PATHS)
 CONSTRUCTION_NEW_PATHS=set(CONSTRUCTION_NEW_PATHS)
 CONSTRUCTION_NEW_SOURCE=set(CONSTRUCTION_NEW_SOURCE)
 CONSTRUCTION_DOC=json.loads((ROOT/'docs/overhaul/GRANULAR_CONSTRUCTION_SOURCE_SUCCESSOR_MANIFEST.json').read_text())
+# Exact reviewed multi-fish and glass-support successor; source-only default off.
+MULTI_BASE='7a85eafbd4aa8e50d27073702ee7de20982c5172'
+MULTI_HISTORICAL_CONSTRUCTION_SHA='9b093e580b1be3a7f27a325d331eb52ed095b372a02dc842775c029983ed80d8'
+MULTI_ISOLATED_TRANSFER_SHA='e52735c129d02f5d0bcb0f5441b9807ae8b4d4f71d9c5f94af82d7587d0402d8'
+MULTI_PREIMAGE_WITNESS='0ce24315baa3bbac321ce67c684adcc640dbb59301104f67495f239f560b518c'
+MULTI_TRANSFER_WITNESS='d6321fa47fb4ad4e80bd0f29dda6f1a525c4da5706672781698d568a2571bb43'
+MULTI_BASE_SOURCE={'Files': 170, 'Bytes': 6250921, 'SHA256': '8f9ab2751038f1039648e325ceecfe065e958ce843965b53ac4223e1b319f494'}
+MULTI_POST_SOURCE={'Files': 171, 'Bytes': 6312693, 'SHA256': '6fa708bb92c42b2f65c460ac02f63e48cdbb4b8d8f6ff6439be4616c245ba3b0'}
+MULTI_BASE_ART={'Files': 1888, 'Bytes': 890609824, 'SHA256': 'c2c7f8f61d896e5e13a17decf5ed401fd372ebc49dc5e1aec9d907db292b0f95'}
+MULTI_BASE_ASSET={'Files': 488, 'Bytes': 289012964, 'SHA256': '0ee9eb08abeb941d86850ee2bf471b4c5b6b0b6123fcbe72058530d033181d1c'}
+MULTI_BASE_EXTRA={'Files': 49, 'Bytes': 23928225, 'SHA256': '8cddbfb40d6df43e42025959088e57277fa72006b47b69bb7e77fb1a1cbcb32d'}
+MULTI_EXPECTED_PATHS=['docs/overhaul/GRANULAR_CONSTRUCTION_GLASS_SUPPORT_SUCCESSOR.json', 'docs/overhaul/MULTIFISH_GLASS_SUPPORT_HANDOFF.md', 'src/aquarium/AquariumCatalog.luau', 'src/aquarium/AquariumConstructionDomain.luau', 'src/aquarium/AquariumConstructionKitData.luau', 'src/aquarium/AquariumProfile.luau', 'src/aquarium/AquariumRules.luau', 'src/aquarium/AquariumTankOccupancy.luau', 'src/aquarium/LateAquariumGrowth.luau', 'src/aquarium/ProfileStore.luau', 'src/overhaul_ui/OverhaulUICollectionViewRules.luau', 'src/overhaul_ui/OverhaulUICollectionViews.luau', 'src/overhaul_ui/OverhaulUIController.luau', 'src/overhaul_ui/OverhaulUIModel.luau', 'src/overhaul_ui/OverhaulUIViews.luau', 'src/overhaul_world/AquariumExhibitPresentation.luau', 'src/overhaul_world/AquariumExhibitRules.luau', 'src/overhaul_world/WorldBuilder.luau', 'src/submarine/SubmarineClient.client.luau', 'tests/fixtures/v12_multifish_actual_weighted_mesh_envelopes.json', 'tests/test_aquarium_v12_foundation.luau', 'tests/test_v12_audio_selection.py', 'tests/test_v12_audit_profile_efficiency.luau', 'tests/test_v12_collection_ui.luau', 'tests/test_v12_collection_view_rules.luau', 'tests/test_v12_glass_support_dag_successor.luau', 'tests/test_v12_granular_construction_authority.luau', 'tests/test_v12_granular_construction_world.luau', 'tests/test_v12_multifish_occupancy.luau', 'tests/test_v12_ui_selection.py', 'tests/test_v12_world_presentation_runtime.luau', 'tools/generate_v12_construction_kit.py', 'tools/v12_deployment_manifest.json']
+MULTI_NEW_PATHS=['docs/overhaul/GRANULAR_CONSTRUCTION_GLASS_SUPPORT_SUCCESSOR.json', 'docs/overhaul/MULTIFISH_GLASS_SUPPORT_HANDOFF.md', 'src/aquarium/AquariumTankOccupancy.luau', 'tests/fixtures/v12_multifish_actual_weighted_mesh_envelopes.json', 'tests/test_v12_glass_support_dag_successor.luau', 'tests/test_v12_multifish_occupancy.luau']
+MULTI_NEW_SOURCE=['src/aquarium/AquariumTankOccupancy.luau']
+MULTI_TEST_BASE={'tests/test_v12_audio_selection.py': {'SHA256': '62d5d8c37449839f4392af80d08d730178577a5507bfc4e7d42dbeb76217d3f0', 'Bytes': 70290}, 'tests/test_v12_ui_selection.py': {'SHA256': '742dac60a444e7f4bd47cb7f2c4dc95119446f254b3815bdb0da36ea38509216', 'Bytes': 139414}}
+MULTI_EXPECTED_PATHS=set(MULTI_EXPECTED_PATHS)
+MULTI_NEW_PATHS=set(MULTI_NEW_PATHS)
+MULTI_NEW_SOURCE=set(MULTI_NEW_SOURCE)
+MULTI_DOC=json.loads((ROOT/"docs/overhaul/AQUARIUM_MULTIFISH_SUPPORT_SOURCE_SUCCESSOR_MANIFEST.json").read_text())
+
+def exact_multifish(doc,override=None):
+    assert set(doc)=={'BaseCommit','HistoricalConstructionSuccessorSHA256','IsolatedTransferManifestSHA256','Scope','BaseSourceTree','CurrentSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','ExactPreimageWitnessSHA256','ExactTransferWitnessSHA256','NativeEnabled','NativeStudioVerified','Files'}
+    assert doc['BaseCommit']==MULTI_BASE and doc['HistoricalConstructionSuccessorSHA256']==MULTI_HISTORICAL_CONSTRUCTION_SHA and doc['IsolatedTransferManifestSHA256']==MULTI_ISOLATED_TRANSFER_SHA and doc['Scope']
+    assert digest((ROOT/'docs/overhaul/GRANULAR_CONSTRUCTION_SOURCE_SUCCESSOR_MANIFEST.json').read_bytes())==MULTI_HISTORICAL_CONSTRUCTION_SHA
+    assert doc['BaseSourceTree']==MULTI_BASE_SOURCE and doc['CurrentSourceTree']==MULTI_POST_SOURCE and doc['BaseAssetTree']==MULTI_BASE_ASSET and doc['BaseArtTree']==MULTI_BASE_ART and doc['BaseExtraMediaTree']==MULTI_BASE_EXTRA
+    assert doc['ExactPreimageWitnessSHA256']==MULTI_PREIMAGE_WITNESS and doc['ExactTransferWitnessSHA256']==MULTI_TRANSFER_WITNESS and doc['NativeEnabled'] is False and doc['NativeStudioVerified'] is False
+    rows={r['Path']:r for r in doc['Files']};assert len(rows)==len(doc['Files']) and set(rows)==MULTI_EXPECTED_PATHS
+    assert {p for p,r in rows.items()if r['BaseSHA256']is None}==MULTI_NEW_PATHS and {p for p in MULTI_NEW_PATHS if p.startswith('src/')}==MULTI_NEW_SOURCE
+    pre=hashlib.sha256();transfer=hashlib.sha256()
+    for p,r in sorted(rows.items()):
+        assert not p.startswith(('assets/','art/','archive/')) and set(r)=={'Path','BaseSHA256','BaseBytes','SHA256','Bytes','Reason'}and r['Reason']
+        assert Path(p).as_posix()==p and '..'not in Path(p).parts and '\\'not in p
+        assert (r['BaseSHA256'] is None)==(r['BaseBytes']is None) and r['SHA256']!=r['BaseSHA256']
+        prefix=p.encode()+b'\0'+(r['BaseSHA256']or '-').encode()+b'\0'+(str(r['BaseBytes'])if r['BaseBytes']is not None else '-').encode()
+        pre.update(prefix+b'\n')
+        if p in MULTI_TEST_BASE:assert (r['BaseSHA256'],r['BaseBytes'])==(MULTI_TEST_BASE[p]['SHA256'],MULTI_TEST_BASE[p]['Bytes'])
+        else:transfer.update(prefix+b'\0'+r['SHA256'].encode()+b'\0'+str(r['Bytes']).encode()+b'\n')
+        f=ROOT/p;assert f.is_file()and not f.is_symlink()and f.resolve().is_relative_to(ROOT)
+        actual=override[p]if override and p in override else f.read_bytes()
+        assert (digest(actual),len(actual))==(r['SHA256'],r['Bytes']),p
+    assert pre.hexdigest()==MULTI_PREIMAGE_WITNESS and transfer.hexdigest()==MULTI_TRANSFER_WITNESS
+    config=override['src/aquarium/AquariumConstructionNativeConfig.luau']if override and 'src/aquarium/AquariumConstructionNativeConfig.luau'in override else (ROOT/'src/aquarium/AquariumConstructionNativeConfig.luau').read_bytes()
+    assert b'return table.freeze({Enabled=false})'in config and b'Enabled=true'not in config
+    return rows
+MULTI_ROWS=exact_multifish(MULTI_DOC)
+def multi_current(path,old):
+    if path not in MULTI_ROWS:return old
+    row=MULTI_ROWS[path];assert (row['BaseSHA256'],row['BaseBytes'])==(old['SHA256'],old['Bytes']),path
+    return row
+
 
 def exact_construction(doc,override=None):
     assert set(doc)=={'BaseCommit','HistoricalArt09SuccessorSHA256','IsolatedTransferManifestSHA256','Scope','BaseSourceTree','CurrentSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','ExactPreimageWitnessSHA256','ExactTransferWitnessSHA256','NativeEnabled','NativeStudioVerified','Files'}
@@ -1064,20 +1114,21 @@ def exact_construction(doc,override=None):
             transfer.update(prefix+b'\0'+r['SHA256'].encode()+b'\0'+str(r['Bytes']).encode()+b'\n')
         f=ROOT/p;assert f.is_file() and not f.is_symlink() and f.resolve().is_relative_to(ROOT)
         data=override[p] if override and p in override else f.read_bytes()
-        assert (digest(data),len(data))==(r['SHA256'],r['Bytes']),p
+        expected=multi_current(p,r)
+        assert (digest(data),len(data))==(expected['SHA256'],expected['Bytes']),p
         if p=='src/aquarium/AquariumConstructionNativeConfig.luau':
             assert b'return table.freeze({Enabled=false})' in data and b'Enabled=true' not in data
     assert pre.hexdigest()==CONSTRUCTION_PREIMAGE_WITNESS and transfer.hexdigest()==CONSTRUCTION_TRANSFER_WITNESS
     return rows
 CONSTRUCTION_ROWS=exact_construction(CONSTRUCTION_DOC)
 def construction_current(path,old):
-    if path not in CONSTRUCTION_ROWS:return old
+    if path not in CONSTRUCTION_ROWS:return multi_current(path,old)
     row=CONSTRUCTION_ROWS[path];assert (row['BaseSHA256'],row['BaseBytes'])==(old['SHA256'],old['Bytes']),path
-    return row
+    return multi_current(path,row)
 def construction_prior_sources():
     # Only the exact four verified new source files are removed when
     # reconstructing older milestones. No unknown source/addition is ignored.
-    return [p for p in (ROOT/'src').rglob('*') if p.is_file() and p.relative_to(ROOT).as_posix() not in CONSTRUCTION_NEW_SOURCE]
+    return [p for p in (ROOT/'src').rglob('*') if p.is_file() and p.relative_to(ROOT).as_posix() not in CONSTRUCTION_NEW_SOURCE|MULTI_NEW_SOURCE]
 
 
 
@@ -1111,11 +1162,15 @@ def observe_art08():
 ART09_FULL_OBSERVED,ART_ALL_MODELS=observe_art08()
 ART09_MODELS={p:r for p,r in ART_ALL_MODELS.items() if p.startswith(ART09_PREFIX)}
 ART08_MODELS={p:r for p,r in ART_ALL_MODELS.items() if p.startswith(ART08_PREFIX)}
-def art09_tree(paths,construction_preimage=False):
+def art09_tree(paths,construction_preimage=False,multi_preimage=False):
     total=count=0;h=hashlib.sha256()
     for p in sorted(paths,key=lambda q:q.relative_to(ROOT).as_posix()):
         assert p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(ROOT)
         data=p.read_bytes();name=p.relative_to(ROOT).as_posix();sha,n=digest(data),len(data)
+        if (construction_preimage or multi_preimage)and name in MULTI_ROWS:
+            row=MULTI_ROWS[name];assert (sha,n)==(row['SHA256'],row['Bytes'])
+            if row['BaseSHA256'] is None:continue
+            sha,n=row['BaseSHA256'],row['BaseBytes']
         if construction_preimage and name in CONSTRUCTION_ROWS:
             row=CONSTRUCTION_ROWS[name];assert (sha,n)==(row['SHA256'],row['Bytes'])
             if row['BaseSHA256'] is None:continue
@@ -1125,7 +1180,8 @@ def art09_tree(paths,construction_preimage=False):
 def art09_visible(directory):
     return [p for p in (ROOT/directory).rglob('*') if p.is_file() and not ('__pycache__' in p.parts and p.suffix=='.pyc')]
 assert art09_tree(art09_visible('src'),True)==ART09_BASE_SOURCE==CONSTRUCTION_BASE_SOURCE
-assert art09_tree(art09_visible('src'))==CONSTRUCTION_POST_SOURCE
+assert art09_tree(art09_visible('src'),multi_preimage=True)==CONSTRUCTION_POST_SOURCE==MULTI_BASE_SOURCE
+assert art09_tree(art09_visible('src'))==MULTI_POST_SOURCE
 assert art09_tree(art09_visible('assets'))==ART09_BASE_ASSET==CONSTRUCTION_BASE_ASSET
 assert art09_tree(art09_visible('archive')+[ROOT/p for p in ('frame.glb','hut.glb','lighthouse.glb','titlemenuwoodenpier.zip')])==ART09_BASE_EXTRA==CONSTRUCTION_BASE_EXTRA
 def exact_art09(doc,observed=ART09_FULL_OBSERVED,verify_override=None):
@@ -1163,7 +1219,7 @@ ART09_ADDED,ART09_VERIFIER=exact_art09(ART09_DOC)
 con_art=hashlib.sha256();con_art_n=0
 for con_path,(con_sha,con_size) in sorted(ART09_FULL_OBSERVED.items()):
     con_art.update(con_path.encode()+b'\0'+con_sha.encode()+b'\n');con_art_n+=con_size
-assert {'Files':len(ART09_FULL_OBSERVED),'Bytes':con_art_n,'SHA256':con_art.hexdigest()}==CONSTRUCTION_BASE_ART
+assert {'Files':len(ART09_FULL_OBSERVED),'Bytes':con_art_n,'SHA256':con_art.hexdigest()}==CONSTRUCTION_BASE_ART==MULTI_BASE_ART
 
 # Only exact successor-verified additions are excluded from the historical
 # checkpoint08 witness; any unknown path fails exact_art09 before this.
@@ -1308,6 +1364,9 @@ def fixed_base_bytes(path):
         return row['BaseSHA256'],row['BaseBytes']
     if path in CONSTRUCTION_ROWS:
         row=CONSTRUCTION_ROWS[path];assert row['BaseSHA256'] is not None,path
+        return row['BaseSHA256'],row['BaseBytes']
+    if path in MULTI_ROWS:
+        row=MULTI_ROWS[path];assert row['BaseSHA256'] is not None,path
         return row['BaseSHA256'],row['BaseBytes']
     data=read_path(path);return digest(data),len(data)
 def fixed_predecessor_tree(paths):
@@ -1871,7 +1930,7 @@ original_assets = [p for p in prior_assets if p.relative_to(ROOT).as_posix() not
 assert tree_digest(original_assets) == (432, 286769926, ASSET_SHA), 'Original raw asset tree changed'
 assert len(assets) == 432 + len(EXPECTED_REFINEMENT_ASSET_ADDITIONS) + len(EXPECTED_PASS_ASSETS), 'Unexpected asset addition/removal'
 protected = [p for p in (ROOT / 'src').rglob('*.luau')
-             if p.relative_to(ROOT).as_posix() not in SOURCE_CHANGES and p.relative_to(ROOT).as_posix() not in CONSTRUCTION_NEW_SOURCE]
+             if p.relative_to(ROOT).as_posix() not in SOURCE_CHANGES and p.relative_to(ROOT).as_posix() not in CONSTRUCTION_NEW_SOURCE|MULTI_NEW_SOURCE]
 assert reconstructed_source_tree(protected) == (82, 1836462, PROTECTED_SOURCE_SHA), 'Unreviewed runtime/server authority change'
 
 rows = {r['Path']:r for r in ui['Files']}
@@ -2139,3 +2198,17 @@ con_cfg='src/aquarium/AquariumConstructionNativeConfig.luau';must_fail(lambda:ex
 con_path='src/aquarium/AquariumProfile.luau';must_fail(lambda:exact_construction(CONSTRUCTION_DOC,{con_path:(ROOT/con_path).read_bytes()+b'\n'}))
 con_test=next(iter(CONSTRUCTION_TEST_BASE));must_fail(lambda:exact_construction(CONSTRUCTION_DOC,{con_test:(ROOT/con_test).read_bytes()+b'\n'}))
 print('PASS exact granular construction source successor: 26 scoped source/test/tool/doc changes plus 2 verification deltas, 4 new source modules, all 1888 art and historical source preimages preserved; native configuration remains disabled, 11 exact negatives')
+
+# New exact multi-fish and support-specific tamper negatives.
+m=copy.deepcopy(MULTI_DOC);m['NativeEnabled']=True;must_fail(lambda:exact_multifish(m))
+m=copy.deepcopy(MULTI_DOC);m['HistoricalConstructionSuccessorSHA256']='0'*64;must_fail(lambda:exact_multifish(m))
+m=copy.deepcopy(MULTI_DOC);m['Files'].append(copy.deepcopy(m['Files'][0]));must_fail(lambda:exact_multifish(m))
+m=copy.deepcopy(MULTI_DOC);m['Files'].pop();must_fail(lambda:exact_multifish(m))
+m=copy.deepcopy(MULTI_DOC);m['Files'][0]['Path']='assets/unreviewed.glb';must_fail(lambda:exact_multifish(m))
+m=copy.deepcopy(MULTI_DOC);m['Files'][0]['Path']='art/unreviewed.glb';must_fail(lambda:exact_multifish(m))
+m=copy.deepcopy(MULTI_DOC);next(r for r in m['Files']if r['BaseSHA256'] is not None)['BaseSHA256']='0'*64;must_fail(lambda:exact_multifish(m))
+m=copy.deepcopy(MULTI_DOC);next(r for r in m['Files']if r['Path']=='src/aquarium/AquariumConstructionDomain.luau')['SHA256']='0'*64;must_fail(lambda:exact_multifish(m))
+q='src/aquarium/AquariumConstructionNativeConfig.luau';must_fail(lambda:exact_multifish(MULTI_DOC,{q:(ROOT/q).read_bytes().replace(b'Enabled=false',b'Enabled=true')}))
+q='src/aquarium/AquariumProfile.luau';must_fail(lambda:exact_multifish(MULTI_DOC,{q:(ROOT/q).read_bytes()+b'\n'}))
+q=next(iter(MULTI_TEST_BASE));must_fail(lambda:exact_multifish(MULTI_DOC,{q:(ROOT/q).read_bytes()+b'\n'}))
+print('PASS exact multi-fish/glass support source successor, historical construction/art/media preimages preserved, native disabled, 11 tamper negatives')

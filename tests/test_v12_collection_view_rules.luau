@@ -62,7 +62,7 @@ check(income.Text:find('Est. base income:',1,true)and income.Text:find('Coins/s'
 eq(tc(d,a,'TankStarterA').Status,'ManageHere');check(tc(d,a,'TankStarterA').ManageHere)
 eq(tc(d,a,nil).GuideTankId,'TankStarterA');eq(tc(d,a,nil).Status,'ApproachExhibit')
 eq(tc(d,a,'TankStarterB').Status,'ExhibitHere');eq(tc(d,a,'TankStarterB').ExhibitHereTankId,'TankStarterB','actual move to free tank')
-eq(tc(d,b,'TankStarterA').NearReason,'TankOccupied');eq(tc(d,b,'TankStarterA').GuideTankId,'TankStarterB')
+eq(tc(d,b,'TankStarterA').NearReason,nil);eq(tc(d,b,'TankStarterA').ExhibitHereTankId,'TankStarterA')
 eq(tc(d,b,'TankStarterB').ExhibitHereTankId,'TankStarterB')
 check(Rules.ApplyOwner(p,'Exhibit',{SpecimenId=b,TankId='TankStarterB'},now+4),'actual second exhibit');d=view()
 local oldIncome=inc(d,a);local pool=Rules.Forecast(p,now+100,true).CoinsPerMin
@@ -87,7 +87,7 @@ inconsistent(function(q)q.Aquarium.Tanks.TankStarterB.SpecimenId=a end)
 inconsistent(function(q)q.Specimens[a].Location='Stored'end)
 check(Rules.ApplyOwner(p,'Store',{SpecimenId=a},now+5),'actual owner store');d=view()
 eq(inc(d,a).Status,'NotDisplayed');eq(inc(d,a).Text,'Income: 0 Coins/s');eq(inc(d,a).Badge,nil)
-eq(tc(d,a,'TankStarterA').ExhibitHereTankId,'TankStarterA');eq(#tc(d,a,nil).AvailableTankIds,1)
+eq(tc(d,a,'TankStarterA').ExhibitHereTankId,'TankStarterA');eq(#tc(d,a,nil).AvailableTankIds,2)
 local staleRate=P.Copy(d);staleRate.Specimens[a].EstimatedCoinsPerMin=999;eq(inc(staleRate,a).PerSecond,0,'stored never earns stale rate')
 check(Rules.ApplyOwner(p,'Sell',{SpecimenId=a,Confirm=true},now+6),'actual sale');d=view()
 eq(inc(d,a).Status,'Unavailable');eq(tc(d,a,'TankStarterA').Status,'Unavailable','stale selected sold record does not remain actionable')
@@ -133,7 +133,7 @@ for speciesId,species in pairs(C.Species)do for _,size in ipairs(canonCats)do
    local ok,reason=C.Compatible(speciesId,best,tankId,tank.WaterType);out=R.TankContext(x,'matrix',matrixScope(tankId),C)
    eq(out.ExhibitHereTankId,if ok then tankId else nil);eq(out.NearReason,reason)
    if ok then
-    tank.SpecimenId='another';out=R.TankContext(x,'matrix',matrixScope(tankId),C);eq(out.ExhibitHereTankId,nil);eq(out.NearReason,'TankOccupied');tank.SpecimenId=nil
+    tank.SpecimenId='another';out=R.TankContext(x,'matrix',matrixScope(tankId),C);eq(out.ExhibitHereTankId,nil);eq(out.NearReason,'InvalidAssignment');tank.SpecimenId=nil
    end
   end
   cases+=1
@@ -153,7 +153,7 @@ local pub=Rules.PublicPlotView(guest,now+10,now+10);pub.PlotId=guest.PlotId;pub.
 pub.Coins=123456;pub.Tanks.TankStarterA.Specimen.Id=g1.SpecimenId;pub.Tanks.TankStarterA.Specimen.EstimatedCoinsPerMin=999
 local roster=R.PublicExhibits(pub,C);check(roster.Ready and #roster.Rows==1 and roster.EmptyTanks==1)
 local shown=roster.Rows[1];eq(shown.TankId,'TankStarterA');eq(shown.SpeciesId,'PEBBLEFIN');eq(shown.Count,1);check(shown.Featured)
-local allowed={TankId=true,SpeciesId=true,Name=true,Rarity=true,WaterType=true,SizeClass=true,Count=true,Quality=true,Featured=true}
+local allowed={TankId=true,DisplayIndex=true,SpeciesId=true,Name=true,Rarity=true,WaterType=true,SizeClass=true,Count=true,Quality=true,Featured=true}
 for k in pairs(shown)do check(allowed[k]==true,'strict public row allowlist')end
 check(shown.Id==nil and shown.EstimatedCoinsPerMin==nil and shown.SaleCoins==nil,'no private record fields')
 check(not R.PublicExhibits({Occupied=false},C).Ready)

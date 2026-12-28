@@ -11,6 +11,7 @@ M.SourceSHA256=Kit.EditionSHA256
 M.SupportDependencySHA256=Kit.SupportDependencySHA256
 M.CatalogVersion=Kit.Version..'@'..Kit.EditionSHA256
 M.SchemaVersion=4
+M.PriorCatalogVersion='Unified68x70_GranularDesignV2@8b29ff30d14f62c3cb3232b8b64bd3dbe6de097d6418bc64b95b3fa5e6bc7c7c'
 local rooms={'StarterHall','ReefWing','RiverGallery','BrineGallery','DeepDome','ApexHall'}
 local allowedRoom={};for _,id in ipairs(rooms)do allowedRoom[id]=true end
 local ingress={StarterHall='Entry',ReefWing='Starter_Reef',RiverGallery='Reef_River',BrineGallery='Starter_Brine',DeepDome='Brine_Deep',ApexHall='Starter_Apex'}
@@ -51,7 +52,7 @@ function M.new(opts)
  -- budgets are provisional; explicit exact server pricing approval and a
  -- separate verified native world runtime are required before production.
  assert(type(opts)=='table'and opts.PricingApprovalSHA256==Kit.EditionSHA256,'ConstructionPricingApprovalRequired')
- assert(Kit.SourceSHA256=='909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604'and Kit.EditionSHA256=='8b29ff30d14f62c3cb3232b8b64bd3dbe6de097d6418bc64b95b3fa5e6bc7c7c' and Kit.SupportDependencySHA256=='ada26c19012b05ccea60dc3277d8f1632f9c3200bc8a40c6a8432570fd3d5b9e'and Kit.ExactLayoutSHA256=='76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879'and C.SchemaVersion==3 and C.StartCoins==150)
+ assert(Kit.SourceSHA256=='909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604'and Kit.EditionSHA256=='8f8c019e49eb1458316e1ca3eee775b2d0e85d8e33ed2e3ab22bce6f6c06a12b' and Kit.GlassSupportReorderSHA256=='4b06b6cc4b76eea4447ed409279ba2cd460fe25819191b0030d8feb507ebb13e' and Kit.SupportDependencySHA256=='ada26c19012b05ccea60dc3277d8f1632f9c3200bc8a40c6a8432570fd3d5b9e'and Kit.ExactLayoutSHA256=='76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879'and C.SchemaVersion==3 and C.StartCoins==150)
  local self=setmetatable({Rows={},Keys=sorted(Kit.Rows),Index={},Prices={},Groups={},Budgets={},RoomSafe=copy(Kit.RoomSafe),TankRequired=copy(Kit.TankRequired),TankAll=copy(Kit.TankAll),ApexDry=copy(Kit.ApexDry),Portal=copy(Kit.Portal),Core=copy(Kit.Core),PublicCore=copy(Kit.PublicCore),FullOrder=copy(Kit.FullOrder),CoreOrder=copy(Kit.CoreOrder),PublicOrder=copy(Kit.PublicOrder),ApexCreditsMax=0,RoomCompleteRequired={}},M)
  assert(#self.Keys==884 and #self.Core==27 and #self.PublicCore==74 and #self.FullOrder==884)
  self.HexLength=math.ceil(#self.Keys/4);self.TankKeys=sorted(C.Tanks);self.PortalKeys=sorted(self.Portal)
@@ -106,8 +107,42 @@ function M:Encode(owned)
  for key,v in pairs(owned)do local i=self.Index[key];if not i or v~=true then return nil end;local j=math.floor((i-1)/4)+1;digits[j]=bit32.bor(digits[j],2^((i-1)%4))end
  local out=table.create(self.HexLength);for j,n in ipairs(digits)do out[j]=string.format('%x',n)end;return table.concat(out)
 end
+-- A never-published earlier staged V4 may still contain a paid rim before
+-- its now-required clear panes. Keep every paid bit/receipt/economy field;
+-- expose only dependency-complete paid pieces for native installation.
+-- A pending existing purchase is NOT a new offer, free support, or refund.
+function M:EffectiveOwned(p,owned)
+ local c=p.Aquarium.Construction
+ local b=owned or self:Decode(c.PurchasedBits);if not b then return nil end
+ if c.PriorEditionPurchasedBits==nil then return b end
+ local ready={}
+ -- FullOrder is deterministic but an any-of alternative may appear later.
+ -- Close over the actually bought dependencies; bounded finite fixed point.
+ for _=1,#self.Keys do
+  local changed=false
+  for _,key in ipairs(self.FullOrder)do if b[key]and not ready[key]and paidFor(self.Rows[key],ready)then ready[key]=true;changed=true end end
+  if not changed then break end
+ end
+ return ready
+end
+local function oldPaid(row,b)
+ local allPrior=Kit.PriorGlassRequirements[row.Id]or row.RequiresAll
+ if not all(allPrior,b)then return false end
+ for _,group in ipairs(row.RequiresAnyGroups)do local found=false;for _,key in ipairs(group)do if b[key]then found=true;break end end;if not found then return false end end
+ return true
+end
+function M:UpgradePriorEdition(p)
+ local c=p.Aquarium.Construction
+ if type(c)~='table'or c.CatalogVersion~=M.PriorCatalogVersion or c.PriorEditionPurchasedBits~=nil then return false,'InvalidPriorConstructionEdition'end
+ local b=self:Decode(c.PurchasedBits);if not b then return false,'InvalidPurchasedBits'end
+ for key in pairs(b)do if not oldPaid(self.Rows[key],b)or not occupiedRoom(p,self.Rows[key])then return false,'InvalidPriorPurchasedDependency'end end
+ c.PriorEditionPurchasedBits=c.PurchasedBits;c.CatalogVersion=M.CatalogVersion
+ local ready=self:EffectiveOwned(p,b);if size(ready)==size(b)then c.PriorEditionPurchasedBits=nil end
+ return true
+end
 function M:Candidate(p,owned)
  local b=owned or self:Decode(p.Aquarium.Construction.PurchasedBits);if not b then return nil end
+ if p and p.Aquarium.Construction.PriorEditionPurchasedBits then b=self:EffectiveOwned(p,b)end
  local tanks={};for tid,req in pairs(self.TankRequired)do local yes=all(req,b);if tid=='TankStarterA'then yes=yes and all(self.Core,b)end;if tid=='TankApexA'then yes=yes and all(self.ApexDry,b)end;if yes then tanks[tid]=true end end
  local complete={};for _,rid in ipairs(rooms)do if all(self.RoomCompleteRequired[rid],b)and all(C.Rooms[rid].Tanks,tanks)then complete[rid]=true end end
  local pub=copy(complete);if all(self.PublicCore,b)and tanks.TankStarterA then pub.StarterHall=true end
@@ -123,7 +158,7 @@ function M:Quote(p,key,choice,owned)
  local a=p.Aquarium;local c=a.Construction;if type(c)~='table'or c.CatalogVersion~=M.CatalogVersion then return nil,'GranularConstructionUnavailable'end
  local b=owned or self:Decode(c.PurchasedBits);if not b then return nil,'InvalidPurchasedBits'end
  if b[key]then return nil,'PieceOwned'end
- if not paidFor(r,b)then return nil,'MissingPiecePrerequisite'end
+ if not paidFor(r,self:EffectiveOwned(p,b))then return nil,'MissingPiecePrerequisite'end
  if not occupiedRoom(p,r)then return nil,'RoomEntitlementRequired'end
  if r.TankId=='TankStarterC'and (not a.Tanks.TankStarterA or a.Level<C.OptionalTanks.TankStarterC.Level)then return nil,'PrivateStarterRequired'end
  local locked=c.DeepWaterChoice
@@ -139,17 +174,23 @@ function M:Purchase(p,key,choice)
  local a=p.Aquarium;local c=a.Construction;local b=self:Decode(c.PurchasedBits);if not b then return false,'InvalidPurchasedBits'end
  local q,why=self:Quote(p,key,choice,b);if not q then return false,why end
  b[key]=true;local bits=self:Encode(b);if not bits then return false,'InvalidPurchasedBits'end
- c.PurchasedBits=bits;if q.WaterChoice then c.DeepWaterChoice=q.WaterChoice end
+ c.PurchasedBits=bits;if c.PriorEditionPurchasedBits and size(self:EffectiveOwned(p,b))==size(b)then c.PriorEditionPurchasedBits=nil end;if q.WaterChoice then c.DeepWaterChoice=q.WaterChoice end
  if q.Currency=='Coins'then p.Coins-=q.Cost end
  return true,{Action='BuyConstructionPiece',PieceId=key,CoinsSpent=if q.Currency=='Coins'then q.Cost else 0,BossCreditsSpent=if q.Currency=='ApexConstructionCredit'then 1 else 0,CatalogVersion=M.CatalogVersion}
 end
-local fields={Version=true,CatalogVersion=true,PurchasedBits=true,MigrationKind=true,DeepWaterChoice=true,PublicRooms=true,PublicTanks=true}
+local fields={Version=true,CatalogVersion=true,PurchasedBits=true,MigrationKind=true,DeepWaterChoice=true,PublicRooms=true,PublicTanks=true,PriorEditionPurchasedBits=true}
 function M:ValidateAquarium(p)
  local a=p.Aquarium;local c=a.Construction
- if not only(c,fields,7)or c.Version~=1 or c.CatalogVersion~=M.CatalogVersion or(c.MigrationKind~='Fresh'and c.MigrationKind~='Schema3')or(c.DeepWaterChoice~=nil and not water(c.DeepWaterChoice))then return false,'InvalidConstructionSchema'end
+ if not only(c,fields,8)or c.Version~=1 or c.CatalogVersion~=M.CatalogVersion or(c.MigrationKind~='Fresh'and c.MigrationKind~='Schema3')or(c.DeepWaterChoice~=nil and not water(c.DeepWaterChoice))then return false,'InvalidConstructionSchema'end
  if not trueMap(c.PublicRooms,allowedRoom,6)or not trueMap(c.PublicTanks,C.Tanks,10)or not trueMap(a.Rooms,allowedRoom,6)or type(a.Tanks)~='table'or size(a.Tanks)>10 then return false,'InvalidCommissionedMaps'end
  local b=self:Decode(c.PurchasedBits);if not b then return false,'InvalidPurchasedBits'end
- for key in pairs(b)do if not paidFor(self.Rows[key],b)then return false,'InvalidPurchasedDependency'end;if not occupiedRoom(p,self.Rows[key])then return false,'InvalidPurchasedEntitlement'end end
+ local prior={}
+ if c.PriorEditionPurchasedBits~=nil then
+  prior=self:Decode(c.PriorEditionPurchasedBits);if not prior then return false,'InvalidPriorPurchasedBits'end
+  for key in pairs(prior)do if not b[key]or not oldPaid(self.Rows[key],prior)then return false,'InvalidPriorPurchasedDependency'end end
+ end
+ local ready=self:EffectiveOwned(p,b)
+ for key in pairs(b)do if (not paidFor(self.Rows[key],b)or not ready[key])and not prior[key]then return false,'InvalidPurchasedDependency'end;if not occupiedRoom(p,self.Rows[key])then return false,'InvalidPurchasedEntitlement'end end
  local v=self:Candidate(p,b)
  for rid in pairs(a.Rooms)do if not v.Complete[rid]or not c.PublicRooms[rid]then return false,'UnprovenRoomCompletion'end;for _,tid in ipairs(C.Rooms[rid].Tanks)do if not a.Tanks[tid]or not c.PublicTanks[tid]then return false,'MissingCompletedRoomTank'end end end
  for rid in pairs(c.PublicRooms)do if not v.Public[rid]or(rid~='StarterHall'and not a.Rooms[rid])or(rid=='StarterHall'and(not a.Tanks.TankStarterA or not c.PublicTanks.TankStarterA))then return false,'UnprovenPublicRoom'end end
@@ -193,7 +234,7 @@ function M:Commission(p,proof)
  if not self:ValidateProofShape(proof)or proof.OwnerUserId~=p.OwnerUserId or proof.Revision~=p.Revision then return false,'StaleInstalledRevision'end
  local a=p.Aquarium;local c=a.Construction;local b=self:Decode(c.PurchasedBits);if not b then return false,'InvalidPurchasedBits'end
  local candidate=self:Candidate(p,b);local ta,pu,co,pt=proof.PrivateTanks,proof.PublicRooms,proof.CompleteRooms,proof.PublicTanks
- if not self:VerifiedPublicConnectivity(proof,c.PurchasedBits)then return false,'NoVerifiedPublicRoute'end
+ if not self:VerifiedPublicConnectivity(proof,self:Encode(self:EffectiveOwned(p,b)))then return false,'NoVerifiedPublicRoute'end
  local tanks=copy(a.Tanks);local completed=copy(a.Rooms);local publicRooms=copy(c.PublicRooms);local publicTanks=copy(c.PublicTanks)
  local newTanks,newRooms,newPub,newPubTanks={},{},{},{}
  for tid in pairs(ta)do if not candidate.Tanks[tid]then return false,'TankNotPaidReady'end;if not tanks[tid]then tanks[tid]=copy(C.Tanks[tid]);if tid=='TankDeepA'then tanks[tid].WaterType=c.DeepWaterChoice end;newTanks[tid]=true end end
@@ -209,11 +250,12 @@ function M:Commission(p,proof)
 end
 function M:OwnerView(p)
  local a=p.Aquarium;local c=a.Construction;local b=self:Decode(c.PurchasedBits);if not b then return nil end
- local out={CatalogVersion=M.CatalogVersion,PurchasedCount=size(b),TotalPieces=#self.Keys,PrivateCoreCount=0,PublicCoreCount=0,PrivateStarter=a.Tanks.TankStarterA~=nil,PublicStarter=c.PublicRooms.StarterHall==true,ApexConstructionCredits=self:RemainingApexCredits(p,b),Next={}}
+ local ready=self:EffectiveOwned(p,b)
+ local out={CatalogVersion=M.CatalogVersion,PendingSupportCount=size(b)-size(ready),PurchasedCount=size(b),TotalPieces=#self.Keys,PrivateCoreCount=0,PublicCoreCount=0,PrivateStarter=a.Tanks.TankStarterA~=nil,PublicStarter=c.PublicRooms.StarterHall==true,ApexConstructionCredits=self:RemainingApexCredits(p,b),Next={}}
  for _,k in ipairs(self.Core)do if b[k]then out.PrivateCoreCount+=1 end end;for _,k in ipairs(self.PublicCore)do if b[k]then out.PublicCoreCount+=1 end end
  local order=if not all(self.Core,b)then self.CoreOrder elseif not all(self.PublicCore,b)then self.PublicOrder else self.FullOrder
  for _,k in ipairs(order)do
-  if not b[k]then local r=self.Rows[k];if paidFor(r,b)and occupiedRoom(p,r)then
+  if not b[k]then local r=self.Rows[k];if paidFor(r,ready)and occupiedRoom(p,r)then
    local q,why=self:Quote(p,k,nil,b);if q or why=='WaterChoiceRequired'or why=='InsufficientCoins'then
     local price=self.Prices[k];out.Next[#out.Next+1]={PieceId=k,Category=r.Category,RoomIds=copy(r.Rooms),Currency=if r.Apex and roomEntitled(p,'ApexHall')then 'ApexConstructionCredit'else 'Coins',Cost=if r.Apex and roomEntitled(p,'ApexHall')then 1 else price.Coins,CanBuy=q~=nil,WaterChoiceRequired=why=='WaterChoiceRequired'}
     if #out.Next>=12 then break end

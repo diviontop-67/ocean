@@ -46,10 +46,10 @@ end
 local function ownedTank(a,catalog,tankId)
  if not id(tankId)then return nil end
  local t=dict(a.Tanks)[tankId];local d=dict(catalog.Tanks)[tankId]
- if type(t)~='table'or type(d)~='table'or not id(d.RoomId)or dict(a.Rooms)[d.RoomId]~=true
+ if type(t)~='table'or type(d)~='table'or not id(d.RoomId)or (a.Construction==nil and dict(a.Rooms)[d.RoomId]~=true)
   or t.RoomId~=d.RoomId or t.SizeClass~=d.SizeClass then return nil end
  local validWater=if d.SelectableWater==true then t.WaterType=='Freshwater'or t.WaterType=='Saltwater'else t.WaterType==d.WaterType
- if not validWater or(t.SpecimenId~=nil and not id(t.SpecimenId))then return nil end
+ if not validWater or not catalog.Occupancy.ReadIds(t)then return nil end
  return t
 end
 local function exactAssignment(s,a,catalog,best)
@@ -59,7 +59,7 @@ local function exactAssignment(s,a,catalog,best)
  local count=0;local assigned=nil
  for tankId in pairs(dict(catalog.Tanks))do
   local raw=dict(a.Tanks)[tankId]
-  if type(raw)=='table'and raw.SpecimenId==s.Id then count+=1;assigned=tankId end
+  if type(raw)=='table'and catalog.Occupancy.Contains(raw,s.Id)then count+=1;assigned=tankId end
  end
  if s.Location~='Exhibited'then return count==0 and s.TankId==nil,nil end
  if count~=1 or assigned~=s.TankId then return false,nil end
@@ -114,11 +114,11 @@ function R.TankContext(profile,specimenId,scope,catalog)
   if not t then continue end
   local fit,why=catalog.Compatible(s.SpeciesId,best,tankId,t.WaterType)
   if fit then out.CompatibleTankCount+=1 end
-  local occupied=t.SpecimenId~=nil and t.SpecimenId~=s.Id
+  local accept,reason=catalog.Occupancy.CanAccept(tankId,t,profile.Specimens,s,catalog)
   if tankId==near then
-   out.NearTankId=tankId;out.NearReason=if occupied then 'TankOccupied'elseif not fit then why else nil
+   out.NearTankId=tankId;out.NearReason=if not fit then why elseif not accept then reason else nil
   end
-  if fit and not occupied and tankId~=current then table.insert(out.AvailableTankIds,tankId)end
+  if fit and accept and tankId~=current then table.insert(out.AvailableTankIds,tankId)end
  end
  table.sort(out.AvailableTankIds)
  if id(near)and not out.NearTankId then out.NearReason='TankUnavailable'end
@@ -145,16 +145,18 @@ function R.PublicExhibits(plot,catalog)
   if type(t)~='table'or type(d)~='table'or t.RoomId~=d.RoomId or t.SizeClass~=d.SizeClass or dict(plot.Rooms)[d.RoomId]~=true then continue end
   local water=if d.SelectableWater==true then t.WaterType=='Freshwater'or t.WaterType=='Saltwater'else t.WaterType==d.WaterType
   if not water then continue end
-  if t.Specimen==nil then out.EmptyTanks+=1;continue end
-  local sp=t.Specimen
-  if type(sp)~='table'or not id(sp.SpeciesId)or not integer(sp.Count,1,7)or not dict(catalog.SizeOrder)[sp.SizeClass]then continue end
-  local known=dict(catalog.Species)[sp.SpeciesId]
-  if type(known)~='table'or known.Water~=t.WaterType or known.Apex==true and sp.Count~=1 or not catalog.Compatible(sp.SpeciesId,sp.SizeClass,tankId,t.WaterType)then continue end
-  table.insert(out.Rows,{TankId=tankId,SpeciesId=sp.SpeciesId,Name=known.Name,Rarity=known.Rarity,
-   WaterType=t.WaterType,SizeClass=sp.SizeClass,Count=sp.Count,
-   Quality=if sp.Quality=='Secure'or sp.Quality=='Perfect'then sp.Quality else nil,Featured=sp.Featured==true})
+  local entries=if type(t.Specimens)=='table'and t.Specimen==nil then t.Specimens elseif type(t.Specimen)=='table'and t.Specimens==nil then {t.Specimen}else nil
+  if t.Specimen==nil and t.Specimens==nil then out.EmptyTanks+=1;continue end
+  local plan=entries and catalog.Occupancy.PlanEntries(tankId,t.WaterType,entries,catalog)
+  if not plan then continue end
+  for index,sp in ipairs(entries)do
+   local known=dict(catalog.Species)[sp.SpeciesId]
+   table.insert(out.Rows,{TankId=tankId,DisplayIndex=index,SpeciesId=sp.SpeciesId,Name=known.Name,Rarity=known.Rarity,
+    WaterType=t.WaterType,SizeClass=sp.SizeClass,Count=sp.Count,
+    Quality=if sp.Quality=='Secure'or sp.Quality=='Perfect'then sp.Quality else nil,Featured=sp.Featured==true})
+  end
  end
- table.sort(out.Rows,function(a,b)if a.Featured~=b.Featured then return a.Featured end;return a.TankId<b.TankId end)
+ table.sort(out.Rows,function(a,b)if a.Featured~=b.Featured then return a.Featured end;return if a.TankId==b.TankId then a.DisplayIndex<b.DisplayIndex else a.TankId<b.TankId end)
  return out
 end
 return R

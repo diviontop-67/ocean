@@ -92,7 +92,7 @@ local function waterAt(x,z,kind)
  end
  return nil
 end
-local d1={PlotId="Plot01",Generation=1,Revision=1,Occupied=true,OwnerUserId=1001,Name="First Aquarium",Rooms={StarterHall=true},Tanks={TankStarterA={Specimen={SpeciesId="PEBBLEFIN",SizeClass="Standard",Count=1}}},VisibleVisitorTarget=8,VisitorsPerMin=16,Decorations={}}
+local d1:any={PlotId="Plot01",Generation=1,Revision=1,Occupied=true,OwnerUserId=1001,Name="First Aquarium",Rooms={StarterHall=true},Tanks={TankStarterA={Specimen={SpeciesId="PEBBLEFIN",SizeClass="Standard",Count=1}}},VisibleVisitorTarget=8,VisitorsPerMin=16,Decorations={}}
 local d2={PlotId="Plot02",Generation=1,Revision=1,Occupied=true,OwnerUserId=1002,Name="Second Aquarium",Rooms={StarterHall=true},Tanks={TankStarterB={Specimen={SpeciesId="DARTFIN",SizeClass="Standard",Count=1}}},VisibleVisitorTarget=8,VisitorsPerMin=16,Decorations={}}
 chk(B.SetPlotState(world,d1));chk(B.SetPlotState(world,d2));positions(world)
 local expansion=world.Plots.Plot01.Rooms.ReefWing:FindFirstChild("ExpansionPad")
@@ -211,12 +211,64 @@ local moves={Bounds=function(m)
 end,Scale=function(m,s)for _,p in ipairs(m:GetDescendants())do if p:IsA("BasePart")then p.Size*=s end end end,
 	GetPivot=function(m)return r.CFrame.new()end,Pivot=function(m,cf)pivotCalls+=1;m:SetAttribute("FixturePose",cf)end}
 cam.CFrame=r.CFrame.new(W.PlotCenters.Plot01.Position+v(0,4,0))
-local exhibit=Exhibit.new({mobile=false,now=function()return now end,worldProvider=function()return world end,templatesProvider=function()return creatureFolder end,cameraProvider=function()return cam end,modelOps=moves,motion={Bind=function(m)return {m=m}end,Apply=function()motionCalls+=1 end,Reset=function()end}})
+local exhibit=Exhibit.new({mobile=false,Catalog=Catalog,now=function()return now end,worldProvider=function()return world end,templatesProvider=function()return creatureFolder end,cameraProvider=function()return cam end,modelOps=moves,motion={Bind=function(m)return {m=m}end,Apply=function()motionCalls+=1 end,Reset=function()end}})
 exhibit.running=true
 for i=1,14 do now+=.055;exhibit:Update(.055)end
 chk(pivotCalls>0 and motionCalls>0,"actual existing specimen reaches motion adapter")
 local count=0;for _ in pairs(exhibit.entries)do count+=1 end;chk(count>=1 and count<=12,"bounded actual nearby exhibit clones")
-d1.Revision=3;d1.Tanks={};chk(B.SetPlotState(world,d1));positions(world)
+local multiTank=world.Plots.Plot01.Rooms.StarterHall.TankStarterA
+d1.Revision=3
+d1.Tanks.TankStarterA={FishCount=3,Capacity=8,UsedUnits=4,Specimens={{SpeciesId="PEBBLEFIN",SizeClass="Small",Count=2},{SpeciesId="DARTFIN",SizeClass="Large",Count=1,Featured=true}}}
+chk(B.SetPlotState(world,d1));positions(world)
+for i=1,14 do now+=.055;exhibit:Update(.055)end
+local multi=exhibit.entries[multiTank];chk(multi~=nil);eq(#multi.Fish,3)
+local first,last=nil,nil
+for _,f in ipairs(multi.Fish)do
+ if f.Species=="PEBBLEFIN"then first=f elseif f.Species=="DARTFIN"then last=f end
+ chk(f.Fit.BoundRadius and f.Fit.BoundRadius>0,"actual fish mesh cell fit")
+ local pose=f.Model:GetAttribute("FixturePose");chk(pose~=nil,"actual contained pose")
+end
+chk(first and last and first.CellCenter~=last.CellCenter,"independent species receive disjoint cells")
+eq(multiTank:GetAttribute("SpecimenSpeciesId"),"DARTFIN","featured legacy visitor cue references actual entry")
+d1.Revision=4;d1.Tanks.TankStarterA.Specimens[1].TreatEndsAt=math.floor(now+20);d1.Tanks.TankStarterA.Specimens[1].TreatActive=true
+chk(B.SetPlotState(world,d1));positions(world);exhibit:Update(.055)
+eq(exhibit.entries[multiTank],multi,"treat update does not rebuild actual fish")
+-- An exact actual late registry source may arrive without occupancy or
+-- revision change. Never permanently omit another real displayed species.
+local late=creatureFolder:FindFirstChild('Fish_Dartfin_A');late.Parent=nil
+for _=1,13 do exhibit:Update(.055)end
+eq(#exhibit.entries[multiTank].Fish,2,'only available real mesh members')
+late.Parent=creatureFolder
+for _=1,13 do exhibit:Update(.055)end
+eq(#exhibit.entries[multiTank].Fish,3,'late source restores exact real independent fish')
+-- Crowded nearby aquarium snapshots, native-shaped actual model instancing.
+-- The closest real multi-occupied tank reserves two visible members and
+-- farther real tanks fill remaining global mobile/desktop clone budget.
+for _,key in ipairs({'Fish_Needlefin_A','Fish_Anchorjaw_A','Creature_Miremaw_A'})do local part=r.Instance.new("MeshPart");part.Name=key;part.Size=v(5,2,1.5);part.Parent=creatureFolder end
+local function crowded(rowseed)
+ local dto:any={PlotId=rowseed.PlotId,Generation=rowseed.Generation,Revision=rowseed.Revision+1,Occupied=true,OwnerUserId=rowseed.OwnerUserId,Name=rowseed.Name,Rooms={},Tanks={},Decorations={}}
+ for rid in pairs(Catalog.Rooms)do dto.Rooms[rid]=true end
+ for id,t in pairs(Catalog.Tanks)do
+  local species=if t.ApexOnly then 'MIREMAW'elseif t.DeepOnly then 'ANCHORJAW'elseif t.WaterType=='Saltwater'then 'NEEDLEFIN'else 'PEBBLEFIN'
+  local count=if t.ApexOnly then 1 else 2
+  local rows={};for _=1,count do rows[#rows+1]={SpeciesId=species,SizeClass='Small',Count=1}end
+  chk(Catalog.Occupancy.PlanEntries(id,t.WaterType,rows,Catalog)~=nil,'compatible actual roster fixture')
+  dto.Tanks[id]={RoomId=t.RoomId,WaterType=t.WaterType,SizeClass=t.SizeClass,FishCount=count,Capacity=Catalog.TankCapacity(id),UsedUnits=count,Specimen=if count==1 then rows[1]else nil,Specimens=if count>1 then rows else nil}
+ end
+ chk(B.SetPlotState(world,dto));return dto
+end
+local c1,c2=crowded(d1),crowded(d2);positions(world)
+cam.CFrame=r.CFrame.new(multiTank.FishBounds.Position)
+for _,mobile in ipairs({true,false})do
+ local crowdedView=Exhibit.new({mobile=mobile,Catalog=Catalog,now=function()return now end,worldProvider=function()return world end,templatesProvider=function()return creatureFolder end,cameraProvider=function()return cam end,modelOps=moves,motion={Bind=function(m)return {m=m}end,Apply=function()end,Reset=function()end}})
+ crowdedView.running=true;crowdedView:Update(.10)
+ local visible=0;for _,e in pairs(crowdedView.entries)do visible+=#e.Fish end
+ eq(visible,if mobile then 6 else 12,'bounded actual global clone budget fully used')
+ chk(crowdedView.entries[multiTank] and #crowdedView.entries[multiTank].Fish>=2,'nearest actual tank has visibly multiple fish under crowd pressure')
+ crowdedView:Stop()
+end
+d2.Revision=c2.Revision+1;chk(B.SetPlotState(world,d2))
+d1.Revision=c1.Revision+1;d1.Tanks={};chk(B.SetPlotState(world,d1));positions(world)
 for i=1,13 do now+=.055;exhibit:Update(.055)end
 local tank=world.Plots.Plot01.Rooms.StarterHall.TankStarterA;eq(exhibit.entries[tank],nil,"actual specimen storage removes local fish")
 exhibit:Stop();eq(next(exhibit.entries),nil,"specimen teardown")

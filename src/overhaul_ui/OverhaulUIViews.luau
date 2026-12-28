@@ -98,7 +98,7 @@ local function plots(s,body)
  local rows=s.Model.PublicPlots;if not rows then note(body,'Finding neighboring aquariums…');return end
  for _,p in ipairs(rows)do
   local mine=p.OwnerUserId==s.UserId;local name=if p.Occupied then p.Name else 'Available plot';local tanks=0;local featured=nil
-  for _,t in pairs(p.Tanks or {})do if t.Specimen then tanks+=1;if t.Specimen.Featured then featured=t.Specimen.SpeciesId end end end
+  for _,t in pairs(p.Tanks or {})do local entries=if t.Specimens then t.Specimens elseif t.Specimen then {t.Specimen}else {};for _,sp in ipairs(entries)do tanks+=1;if sp.Featured then featured=sp.SpeciesId end end end
   local detail=if p.Occupied then (if mine then 'YOUR AQUARIUM' else 'VISITOR ACCESS')..'  •  '..tanks..' exhibits'..(featured and ('  •  '..speciesName(s,featured)) or '') elseif p.Loading then 'Opening soon' else 'Unoccupied'
   local v=s.Model.Vehicle;local atHarbor=v and v.Phase=='Docked'and v.DockBusy~=true;local available=p.Occupied==true and p.Loading~=true and (mine or atHarbor)and type(s.Actions.visit)=='function';local action=if mine then 'FIND HOME'elseif not atHarbor and p.Occupied then 'DOCK TO VISIT'elseif p.Loading then 'LOADING'elseif not p.Occupied then 'AVAILABLE'else 'FIND PLOT'
   row(body,name,detail,action,available,function()s:visit(p.PlotId)end,if mine then 'primary' else 'paper')
@@ -161,13 +161,16 @@ end
 local function tankDetails(s,body,a,p,atContractor)
  header(body,'Installed tanks','Actual room, water, size and exhibit availability.')
  local ids=ordered(a.Tanks or {});if #ids==0 then note(body,'No tanks available','Unlock your first room at the contractor.')end
- for _,id in ipairs(ids)do local t=a.Tanks[id];local e=t.SpecimenId and p.Specimens and p.Specimens[t.SpecimenId];if e and(e.Location~='Exhibited'or e.TankId~=id)then e=nil end;local state=if e then speciesName(s,e.SpeciesId)..' · '..tostring(e.Count or 1)..' fish' elseif t.SpecimenId then 'Exhibit updating'else 'Empty tank'
+ for _,id in ipairs(ids)do
+  local t=a.Tanks[id];local plan=s.Catalog.Occupancy.Plan(id,t,p.Specimens,s.Catalog)
+  local state=if not plan then 'Exhibit updating'elseif plan.FishCount==0 then 'Empty tank'else tostring(plan.FishCount)..' fish · '..tostring(plan.UsedUnits)..'/'..tostring(plan.Capacity)..' space'
   local detail=pretty(t.RoomId)..' · '..tostring(t.WaterType)..' · '..tostring(t.SizeClass)..' · '..state
   if atContractor then row(body,pretty(id),detail,nil,false,nil)
-  else row(body,pretty(id),detail,if e then 'VIEW SPECIMEN'elseif t.SpecimenId then 'UPDATING'else 'CHOOSE FISH',not s.Model.Pending and s.Model.Context.OwnPlot==true and (e~=nil or not t.SpecimenId),function()
+  else row(body,pretty(id),detail,if not plan then 'UPDATING'elseif plan.FishCount>0 then 'VIEW TANK'else 'CHOOSE FISH',not s.Model.Pending and s.Model.Context.OwnPlot==true and plan~=nil,function()
     local ownerState=s.Model.Private;local current=ownerState and ownerState.Aquarium and ownerState.Aquarium.Tanks[id];if not current or not s.Model.Context.OwnPlot or s.Model:mode()~='Aquarium'then return end
-    local specimen=current.SpecimenId and ownerState.Specimens and ownerState.Specimens[current.SpecimenId];if current.SpecimenId and (not specimen or specimen.Location~='Exhibited'or specimen.TankId~=id)then return end
-    s.Model.SelectedSpecimen=current.SpecimenId;s.AnimalFilter=if current.SpecimenId then 'Exhibited'else 'Stored';s.ShowFullAnimals=true;s:open('Animals',true)
+    local actual=s.Catalog.Occupancy.Plan(id,current,ownerState.Specimens,s.Catalog);if not actual then return end
+    s.Model.SelectedSpecimen=if actual.EntryCount==1 then actual.Ids[1]else nil
+    s.AnimalFilter=if actual.EntryCount>0 then 'Exhibited'else 'Stored';s.AnimalTankFilter=if actual.EntryCount>0 then id else nil;s.AnimalAcceptTank=nil;s.ShowFullAnimals=true;s:open('Animals',true)
    end,'paper')end
  end
 end
@@ -207,6 +210,7 @@ local function granularBuild(s,body,a,p)
  if type(v)~='table'or type(v.Next)~='table'then note(body,'Construction unavailable','Your verified build catalogue is loading.');return end
  local phase=if not v.PrivateStarter then ('First tank · '..tostring(v.PrivateCoreCount)..' / 27 pieces')elseif not v.PublicStarter then ('Open to visitors · '..tostring(v.PublicCoreCount)..' / 74 pieces')else (tostring(v.PurchasedCount)..' / '..tostring(v.TotalPieces)..' pieces owned')
  header(body,'Build your aquarium',phase)
+ if type(v.PendingSupportCount)=='number'and v.PendingSupportCount>0 then note(body,'Already bought',tostring(v.PendingSupportCount)..' components await their supporting pieces. No second charge.')end
  if v.NativeReady~=true then note(body,'Construction not ready','Verified building assets are unavailable. No purchase will be taken.');return end
  local selected=nil;for _,row in ipairs(v.Next)do if type(row)=='table'and row.PieceId==s.ConstructionPieceId then selected=row;break end end
  if not selected then selected=v.Next[1];s.ConstructionPieceId=selected and selected.PieceId or nil end

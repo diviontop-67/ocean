@@ -333,7 +333,7 @@ local function buildTank(ctx,rm,tid,cf)
 
 	local t=Config.Tanks[tid];local tc=cf*CFrame.new(t.Position)*CFrame.Angles(0,math.rad(t.Yaw),0)
 	local tank=model(rm,tid,true);tank:SetAttribute("TankId",tid);tank:SetAttribute("RoomId",t.RoomId)
-	tank:SetAttribute("WaterType",t.WaterType);tank:SetAttribute("SizeClass",t.SizeClass);tank:SetAttribute("Capacity",t.Capacity);tank:SetAttribute("ApexOnly",t.ApexOnly==true);tank:SetAttribute("DeepOnly",t.DeepOnly==true);tank:SetAttribute("SelectableWater",t.SelectableWater==true)
+	tank:SetAttribute("WaterType",t.WaterType);tank:SetAttribute("SizeClass",t.SizeClass);tank:SetAttribute("Capacity",ctx.catalog and ctx.catalog.TankCapacity and ctx.catalog.TankCapacity(tid)or t.Capacity);tank:SetAttribute("ApexOnly",t.ApexOnly==true);tank:SetAttribute("DeepOnly",t.DeepOnly==true);tank:SetAttribute("SelectableWater",t.SelectableWater==true)
 	artOrFallback(ctx,tank,t.Template,tc,1,function(a) fallbackTank(a,t,tc) end)
 	local cfBody=tc*CFrame.new(0,t.Size.Y*.5,0)
 	proxy(tank,"TankCollision",cfBody,v(t.Size.X+.35,t.Size.Y,t.Size.Z+.30))
@@ -931,6 +931,38 @@ end
 local function setAttributeIfChanged(x,k,value)
  if x:GetAttribute(k)~=value then x:SetAttribute(k,value)end
 end
+-- Keep the legacy one-specimen fields for older presentation fixtures,
+-- visitor reactions and a bounded readable featured preview. Multi-fish
+-- renderers use the complete sanitized, server-derived roster.
+local function applyTankDisplay(tank,row,catalog)
+ local entries={}
+ if type(row)=="table"then
+  if type(row.Specimens)=="table"and row.Specimen==nil then entries=row.Specimens
+  elseif type(row.Specimen)=="table"and row.Specimens==nil then entries={row.Specimen}end
+ end
+ local occupancy=catalog and catalog.Occupancy
+ local roster=occupancy and occupancy.EncodeDisplay(entries)
+ local specimen=entries[1]
+ for _,entry in ipairs(entries)do if entry.Featured==true then specimen=entry;break end end
+ setAttributeIfChanged(tank,"TT_ExhibitRoster",roster)
+ setAttributeIfChanged(tank,"TankFishCount",type(row)=="table"and row.FishCount or nil)
+ setAttributeIfChanged(tank,"TankUsedUnits",type(row)=="table"and row.UsedUnits or nil)
+ setAttributeIfChanged(tank,"TankCapacity",type(row)=="table"and row.Capacity or nil)
+ setAttributeIfChanged(tank,"SpecimenSpeciesId",type(specimen)=="table"and tostring(specimen.SpeciesId)or nil)
+ setAttributeIfChanged(tank,"SpecimenSizeClass",type(specimen)=="table"and tostring(specimen.SizeClass or "Standard")or nil)
+ setAttributeIfChanged(tank,"SpecimenCount",type(specimen)=="table"and math.clamp(tonumber(specimen.Count)or 1,1,25)or nil)
+ setAttributeIfChanged(tank,"SpecimenFeatured",type(specimen)=="table"and specimen.Featured==true or false)
+ setAttributeIfChanged(tank,"TreatActive",type(specimen)=="table"and specimen.TreatActive==true or false)
+ setAttributeIfChanged(tank,"TreatEndsAt",type(specimen)=="table"and tonumber(specimen.TreatEndsAt)or nil)
+end
+-- A native callback receives detached immutable confirmed display state.
+-- In particular, accidental writes to a nested PublicTanks map cannot
+-- change the original durable server projection after a yielding callback.
+local function frozenDisplayCopy(value)
+ if type(value)~="table"then return value end
+ local out={};for k,v in pairs(value)do out[k]=frozenDisplayCopy(v)end
+ return table.freeze(out)
+end
 local function setPropertyIfChanged(x,k,value)
  if x[k]~=value then x[k]=value end
 end
@@ -986,7 +1018,6 @@ function Builder.SetPlotState(world,dto)
 						tank:Destroy();tank=nil;if not pad then optionalPad(ctx,rm,tid,roomCF) end
 					end
 				end
-				local specimen=type(t)=="table" and t.Specimen or nil
 				if tank then
 					if Config.Tanks[tid].SelectableWater==true and type(t)=="table" and (t.WaterType=="Freshwater" or t.WaterType=="Saltwater") then
 						setAttributeIfChanged(tank,"WaterType",t.WaterType)
@@ -994,12 +1025,7 @@ function Builder.SetPlotState(world,dto)
 						if plaque then setPropertyIfChanged(plaque,"Color",rgb(t.WaterType=="Saltwater" and "Blue" or "DeepTeal")) end
 						if txt and txt:IsA("TextLabel") then setPropertyIfChanged(txt,"Text","DEEP "..string.upper(t.WaterType)) end
 					end
-					setAttributeIfChanged(tank,"SpecimenSpeciesId",type(specimen)=="table" and tostring(specimen.SpeciesId) or nil)
-					setAttributeIfChanged(tank,"SpecimenSizeClass",type(specimen)=="table" and tostring(specimen.SizeClass or "Standard") or nil)
-					setAttributeIfChanged(tank,"SpecimenCount",type(specimen)=="table" and math.clamp(tonumber(specimen.Count) or 1,1,25) or nil)
-					setAttributeIfChanged(tank,"SpecimenFeatured",type(specimen)=="table" and specimen.Featured==true or false)
-					setAttributeIfChanged(tank,"TreatActive",type(specimen)=="table" and specimen.TreatActive==true or false)
-					setAttributeIfChanged(tank,"TreatEndsAt",type(specimen)=="table" and tonumber(specimen.TreatEndsAt) or nil)
+					applyTankDisplay(tank,t,ctx.catalog)
 				end
 			end
 		end
@@ -1073,7 +1099,33 @@ function Builder.SetConstructionPlotState(world,dto,state)
  if not occupied then
   local ok=runtime:ClearPlot(plot,gen);if not ok then return false,"ConstructionClearFailed"end
  else
-  local ok,why=runtime:InstallPlot(plot,entry.cf,state);if not ok then return false,why end
+  if type(state.Tanks)~="table"or type(state.PrivateTanks)~="table"or type(state.PublicTanks)~="table"then return false,"InvalidConstructionTankState"end
+  -- The native geometry adapter receives only public fish details. Private
+  -- first-tank fish remain in the exact owner-only accepted profile; neither
+  -- nonowner Workspace inspection nor adapter callbacks get their roster.
+  local presentation=table.clone(state);presentation.Tanks={}
+  for id,row in pairs(state.Tanks)do if type(row)=="table"then
+   if state.PublicTanks[id]==true and state.PrivateTanks[id]==true then presentation.Tanks[id]=row
+   elseif state.PrivateTanks[id]==true then presentation.Tanks[id]={RoomId=row.RoomId,WaterType=row.WaterType,SizeClass=row.SizeClass}end
+  end end
+  local ok,why=runtime:InstallPlot(plot,entry.cf,frozenDisplayCopy(presentation));if not ok then return false,why end
+  local rooms=plot:FindFirstChild("Rooms")
+  if rooms then for _,room in ipairs(rooms:GetChildren())do
+   for _,tank in ipairs(room:GetChildren())do
+    local id=tank:GetAttribute("TankId")
+    if tank:IsA("Model")and type(id)=="string"and Config.Tanks[id]then
+     local matched=tank.Name==id and Config.Tanks[id].RoomId==room.Name
+     local row=matched and state.PrivateTanks[id]==true and state.Tanks[id]or nil
+     setAttributeIfChanged(tank,"TT_ConstructionPrivateTank",row~=nil)
+     setAttributeIfChanged(tank,"TT_ConstructionPrivateGeneration",gen)
+     setAttributeIfChanged(tank,"TT_ConstructionPrivateRevision",rev)
+     if row then setAttributeIfChanged(tank,"WaterType",row.WaterType)end
+     local public=state.PublicTanks[id]==true and tank:GetAttribute("TT_ConstructionPublicTank")==true
+      and tank:GetAttribute("TT_ConstructionPublicGeneration")==gen and tank:GetAttribute("TT_ConstructionPublicRevision")==rev
+     applyTankDisplay(tank,if public then row else nil,ctx.catalog)
+    end
+   end
+  end end
  end
  entry.generation=gen;entry.revision=rev
  setAttributeIfChanged(plot,"OwnerUserId",occupied and state.OwnerUserId or 0)

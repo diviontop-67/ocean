@@ -81,12 +81,11 @@ function S:ReadConstructionWorldState(uid)
  local e=self.Entries[uid];if not self:ReadConstructionEnabled(uid)then return nil end
  local p=e.Data;local a=p.Aquarium;local c=a.Construction;local tanks={};local private={}
  for id,t in pairs(a.Tanks)do
-  private[id]=true;local specimen=t.SpecimenId and p.Specimens[t.SpecimenId]
-  local row={RoomId=t.RoomId,WaterType=t.WaterType,SizeClass=t.SizeClass}
-  if specimen then row.Specimen={SpeciesId=specimen.SpeciesId,SizeClass=specimen.SizeClass,Count=specimen.Count,Quality=specimen.Quality,Featured=a.FeaturedSpecimenId==specimen.Id,TreatEndsAt=a.TreatUntil[specimen.Id]}end
-  tanks[id]=row
+  private[id]=true;tanks[id]=R.ExhibitTankView(p,id,self:_now())
  end
- return {OwnerUserId=uid,Revision=p.Revision,CatalogVersion=c.CatalogVersion,PurchasedBits=c.PurchasedBits,DeepWaterChoice=c.DeepWaterChoice,PrivateTanks=private,CompleteRooms=P.Copy(a.Rooms),PublicRooms=P.Copy(c.PublicRooms),PublicTanks=P.Copy(c.PublicTanks),Tanks=tanks,Decorations=P.Copy(a.Decorations)}
+ local effective=if c.PriorEditionPurchasedBits then self.ConstructionDomain:Encode(self.ConstructionDomain:EffectiveOwned(p))else c.PurchasedBits
+ if not effective then return nil end
+ return {OwnerUserId=uid,Revision=p.Revision,CatalogVersion=c.CatalogVersion,PurchasedBits=effective,DeepWaterChoice=c.DeepWaterChoice,PrivateTanks=private,CompleteRooms=P.Copy(a.Rooms),PublicRooms=P.Copy(c.PublicRooms),PublicTanks=P.Copy(c.PublicTanks),Tanks=tanks,Decorations=P.Copy(a.Decorations)}
 end
 function S:ReadSpecimenTank(uid,id)
  local e=self.Entries[uid];if not self:HasActiveLease(uid)or not P.Id(id)then return nil end

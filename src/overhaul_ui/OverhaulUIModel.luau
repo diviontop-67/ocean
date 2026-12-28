@@ -150,7 +150,19 @@ function U.publicPlot(s)
  if type(s)~="table" or not (type(s.PlotId)=="string" or finite(s.PlotId)) then return nil end
  local row={PlotId=s.PlotId,OwnerUserId=if s.Occupied==true and finite(s.OwnerUserId) then s.OwnerUserId else nil,Generation=if finite(s.Generation) then s.Generation else nil,Revision=if finite(s.Revision) then s.Revision else nil,Prestige=if finite(s.Prestige) then s.Prestige else nil,VisibleVisitorTarget=if finite(s.VisibleVisitorTarget) then s.VisibleVisitorTarget else nil,Accreditation=if finite(s.Accreditation) then s.Accreditation else nil,AccreditationName=if type(s.AccreditationName)=="string" then safeString(s.AccreditationName,"",64) else nil,TrophyTitle=if type(s.TrophyTitle)=="string" then safeString(s.TrophyTitle,"",40) else nil,Occupied=s.Occupied==true,Loading=s.Loading==true,VisitorsPerMin=if finite(s.VisitorsPerMin) then s.VisitorsPerMin else nil,Name=safeString(s.Name or s.AquariumName,"Available plot",48),OwnerName=safeString(s.OwnerName or s.DisplayName,"Collector",32),Level=if finite(s.Level) then s.Level else nil,Position=s.Position}
  if type(s.Rooms)=="table" then row.Rooms={};for id,yes in pairs(s.Rooms)do if nonempty(id) and yes==true then row.Rooms[id]=true end end end
- if type(s.Tanks)=="table" then row.Tanks={};for id,v in pairs(s.Tanks)do if nonempty(id) and type(v)=="table" then row.Tanks[id]={RoomId=v.RoomId,WaterType=v.WaterType,SizeClass=v.SizeClass,Specimen=if type(v.Specimen)=="table" then {SpeciesId=v.Specimen.SpeciesId,SizeClass=v.Specimen.SizeClass,Count=v.Specimen.Count,Quality=v.Specimen.Quality,Featured=v.Specimen.Featured==true} else nil} end end end
+ if type(s.Tanks)=="table"then
+  row.Tanks={}
+  local function publicFish(v)return {SpeciesId=v.SpeciesId,SizeClass=v.SizeClass,Count=v.Count,SchoolSizes=v.SchoolSizes,Quality=v.Quality,Featured=v.Featured==true}end
+  for id,v in pairs(s.Tanks)do if nonempty(id)and type(v)=="table"then
+   local t={RoomId=v.RoomId,WaterType=v.WaterType,SizeClass=v.SizeClass,FishCount=v.FishCount,Capacity=v.Capacity,UsedUnits=v.UsedUnits}
+   if type(v.Specimen)=="table"and v.Specimens==nil then t.Specimen=publicFish(v.Specimen)
+   elseif v.Specimen==nil and type(v.Specimens)=="table"and #v.Specimens>=2 and #v.Specimens<=24 then
+    local count=0;local ok=true;for k,x in pairs(v.Specimens)do count+=1;if type(k)~="number"or k%1~=0 or k<1 or k>#v.Specimens or type(x)~="table"then ok=false;break end end
+    if ok and count==#v.Specimens then t.Specimens={};for i,x in ipairs(v.Specimens)do t.Specimens[i]=publicFish(x)end end
+   end
+   row.Tanks[id]=t
+  end end
+ end
  if type(s.Featured)=="table" then row.Featured={SpeciesId=s.Featured.SpeciesId,SizeClass=s.Featured.SizeClass,Rarity=s.Featured.Rarity,Name=s.Featured.Name} end
  return row
 end
@@ -464,7 +476,10 @@ function U:firstCompatibleTank(catalog)
  local ids={};for id in pairs(a.Tanks or {})do table.insert(ids,id)end;table.sort(ids)
  local specimens=U.specimens(p)
  for _,id in ipairs(ids)do local tank=a.Tanks[id]
-  if not tank.SpecimenId then for _,item in ipairs(specimens)do if item.Location=="Stored" and catalog.Compatible(item.SpeciesId,if type(catalog.SchoolBestSize)=="function" then catalog.SchoolBestSize(item.SizeClass,item.Count,item.SchoolSizes) else item.SizeClass,id,tank.WaterType) then return id,item.Id end end end
+  for _,item in ipairs(specimens)do
+   local original=p.Specimens[item.Id]
+   if item.Location=="Stored"and original and catalog.Occupancy and catalog.Occupancy.CanAccept(id,tank,p.Specimens,original,catalog)then return id,item.Id end
+  end
  end
  return nil
 end

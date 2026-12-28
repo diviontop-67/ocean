@@ -2,6 +2,8 @@
 -- Optional earned post-core aquarium accreditation. This deliberately leaves
 -- all original first-session and six-room progression prices/rates unchanged.
 -- Currency is imaginary Coins only. One explicit purchased rank at a time.
+local diskRequire=require
+local O=if script and script.Parent then require(script.Parent.AquariumTankOccupancy)else diskRequire('./AquariumTankOccupancy')
 local G={}
 G.MaxCoins=1000000000000
 G.BaseTicket=3
@@ -54,10 +56,12 @@ function G.View(p)
  -- Physical tank assignment and current exact banked/exhibited record matter;
  -- never count captured-in-voyage fish, duplicate rows or client-supplied stats.
  for tankId,tank in pairs(a.Tanks)do
-  local s=tank.SpecimenId and p.Specimens[tank.SpecimenId]
+  for _,sid in ipairs(O.ReadIds(tank)or {})do
+  local s=p.Specimens[sid]
   if s and s.Location=="Exhibited" and s.TankId==tankId and type(s.SpeciesId)=="string"then
    if not variety[s.SpeciesId]then variety[s.SpeciesId]=true;diversity+=1 end
    if s.SpeciesId=="MIREMAW"and a.Rooms.ApexHall==true and p.Milestones.MiremawRewardBanked==true then apex=true end
+  end
   end
  end
  need("SpeciesOnDisplay",diversity,nextTier.Diversity)

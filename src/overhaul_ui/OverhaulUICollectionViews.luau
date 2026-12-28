@@ -45,7 +45,7 @@ function V.indexRows(profile,cat)
    -- stock. FishIndex still retains the real lifetime discovery.
    if s.Location=='Stored'or s.Location=='Exhibited'or s.Location=='Pod'then held[s.SpeciesId]=(held[s.SpeciesId]or 0)+s.Count end
    local tank=s.TankId and tanks[s.TankId]
-   if s.Location=='Exhibited' and type(tank)=='table' and tank.SpecimenId==id then displayed[s.SpeciesId]=(displayed[s.SpeciesId]or 0)+s.Count end
+   if s.Location=='Exhibited' and type(tank)=='table' and cat.Occupancy.Contains(tank,id)then displayed[s.SpeciesId]=(displayed[s.SpeciesId]or 0)+s.Count end
   end
  end
  local rows,discovered,apex={},0,false
@@ -83,7 +83,10 @@ function V.specimenRows(profile,cat,filters)
  local rows={};local f=dict(filters)
  for id,s in pairs(dict(dict(profile).Specimens)) do
   local e=rowOf(id,s,cat);local benefit=type(profile)=='table' and profile.MoneyBenefit;if e and benefit and benefit.Status~='Disabled' and e.SalePreviewCoins==nil then e.SaleBaseOnly=true end
-  if e and matches(e.Location,f.Location) and matches(e.WaterType,f.Water) and matches(e.Rarity,f.Rarity) and matches(e.SpeciesId,f.Species) then table.insert(rows,e)end
+  if e and matches(e.Location,f.Location)and matches(e.WaterType,f.Water)and matches(e.Rarity,f.Rarity)and matches(e.SpeciesId,f.Species)and matches(e.TankId,f.TankId)then
+   local tank=f.AcceptTankId and dict(dict(profile).Aquarium).Tanks and dict(profile.Aquarium.Tanks)[f.AcceptTankId]
+   if not f.AcceptTankId or tank and s.Location=='Stored'and cat.Occupancy.CanAccept(f.AcceptTankId,tank,profile.Specimens,s,cat)then table.insert(rows,e)end
+  end
  end
  table.sort(rows,function(a,b)
   if a.Location~=b.Location then return a.Location<b.Location end
@@ -419,7 +422,7 @@ end
 local function ensureScope(s)
  local p=s.Model.Private;local scope=tostring(s.Model.SessionId)..'/'..tostring(p and p.Generation)..'/'..tostring(p and p.PlotId)
  if s.CollectionScope and s.CollectionScope~=scope then
-  s.IndexSelectedSpecies=nil;s.IndexFilter='All';s.IndexGalleryScroll=nil;s.AnimalGalleryScroll=nil;s.AnimalFilter='All';s.AnimalWater='All';s.AnimalRarity='All';s.AnimalSpecies='All';s.AnimalFilterMenu=nil;s.AnimalPage=1;s.ShowFullAnimals=false;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil
+  s.IndexSelectedSpecies=nil;s.IndexFilter='All';s.IndexGalleryScroll=nil;s.AnimalGalleryScroll=nil;s.AnimalFilter='All';s.AnimalTankFilter=nil;s.AnimalAcceptTank=nil;s.AnimalWater='All';s.AnimalRarity='All';s.AnimalSpecies='All';s.AnimalFilterMenu=nil;s.AnimalPage=1;s.ShowFullAnimals=false;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil
  end
  s.CollectionScope=scope
 end
@@ -622,7 +625,7 @@ local function summaryCard(s,parent,item,actions)
  end
  return o
 end
-local function filterModel(s)return {Location=s.AnimalFilter,Water=s.AnimalWater,Rarity=s.AnimalRarity,Species=s.AnimalSpecies}end
+local function filterModel(s)return {Location=s.AnimalFilter,Water=s.AnimalWater,Rarity=s.AnimalRarity,Species=s.AnimalSpecies,TankId=s.AnimalTankFilter,AcceptTankId=s.AnimalAcceptTank}end
 local function resetPage(s)s.AnimalPage=1;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end
 local function choiceRow(s,parent,key,labelText,values)
  local extra=T.textExtra();local n=#values;local rows=math.ceil(n/2);local f=card(parent,'Filter_'..key,34+extra+rows*(48+extra))
@@ -636,7 +639,7 @@ local function renderFilters(s,body,allRows)
  local function narrowText(b,size)local l=b:FindFirstChild('ButtonText');if l then l.TextSize=size;l.Position=UDim2.fromOffset(2,3);l.Size=UDim2.new(1,-4,1,-6)end end
  local locations={{'All','ALL'},{'Stored','STORE'},{'Exhibited','TANKS'},{'Pod','PODS'}}
  local current=s.AnimalFilter or 'All';local step=if wide then 1/7 else .25
- for i,o in ipairs(locations)do local id,text=table.unpack(o);local b=button(p,'Location_'..id,text,true,redraw(s,function()s.AnimalFilter=id;resetPage(s)end,true),if current==id then 'primary'else 'dark',(i-1)*step,7,step,44+extra,if i==1 then 9 else 3,-10);narrowText(b,if compact then 11 else 12) end
+ for i,o in ipairs(locations)do local id,text=table.unpack(o);local b=button(p,'Location_'..id,text,true,redraw(s,function()s.AnimalFilter=id;s.AnimalTankFilter=nil;s.AnimalAcceptTank=nil;resetPage(s)end,true),if current==id then 'primary'else 'dark',(i-1)*step,7,step,44+extra,if i==1 then 9 else 3,-10);narrowText(b,if compact then 11 else 12) end
  local function field(key,caption)
   local v=s[key];if not named(v)or v=='All'then return caption end
   local d=key=='AnimalSpecies' and species(s.Catalog,v);return if d then d.Name else v
@@ -667,7 +670,7 @@ end
 local tankReason={
  LargerTankRequired='This tank is too small for the largest fish.',
  IncompatibleWater='This tank has different water.',
- TankOccupied='This tank is occupied.',
+ TankOccupied='This tank is occupied.',TankFull='This tank is full.',TankLayoutFull='Not enough clear space for this size.',
  DeepSpeciesRequired='This tank is for deep-water species.',
  ApexOnly='This tank is for the giant exhibit.',
  ApexTankRequired='This fish needs the giant exhibit.',
@@ -738,7 +741,7 @@ local function inspect(s,body,e)
  elseif ctx.Status=='ReadOnly'then note(body,'CollectionReadOnly','Read only','Visit your own aquarium to manage this specimen.')
  elseif ctx.Status=='NoCompatibleTank'then
   local anyFit=ctx.CompatibleTankCount>0
-  note(body,'NoCompatibleTank',if anyFit then 'Compatible tanks occupied'else 'No compatible tank',if anyFit then 'Store a displayed fish or expand your aquarium.'else 'Expand your aquarium for this fish’s water and largest size.')
+  note(body,'NoCompatibleTank',if anyFit then 'Compatible tanks full'else 'No compatible tank',if anyFit then 'Store a displayed fish or expand your aquarium.'else 'Expand your aquarium for this fish’s water and largest size.')
  elseif ctx.GuideTankId then note(body,'ApproachTank',if ctx.Status=='ApproachExhibit'then 'Manage current exhibit'else 'Compatible tank available',pretty(ctx.GuideTankId)..(if ctx.NearReason and tankReason[ctx.NearReason]then ' · '..tankReason[ctx.NearReason]else ' · Approach this tank.'))
  elseif ctx.ManageHere then note(body,'CurrentExhibit','On display',pretty(ctx.CurrentTankId))
  elseif ctx.ExhibitHereTankId then note(body,'ExhibitOptions','Compatible tank nearby',pretty(ctx.ExhibitHereTankId))end
@@ -755,7 +758,7 @@ function V.animals(s,body)
  local tutorial=s.Model:tutorial();local near=s.Model.Context.NearTankId
  if tutorial and (tutorial.Id=='Choose'or (tutorial.Id=='Income'and tutorial.Target=='OwnAquarium'))and near and not s.ShowFullAnimals then
   local tank=dict(a.Tanks)[near];local selected=nil
-  if tank and not tank.SpecimenId then for _,e in ipairs(allRows)do if e.Location=='Stored' and tankContext(s,e).ExhibitHereTankId==near then selected=e;break end end end
+  if tank then for _,e in ipairs(allRows)do if e.Location=='Stored' and tankContext(s,e).ExhibitHereTankId==near then selected=e;break end end end
   if selected then
    local f=card(body,'TutorialSpecimen',154+extra*2,true);heroArt(s,f,selected,12,12,68,68)
    label(f,'Title','Exhibit your '..selected.Name,19,0,6,1,42+extra,{Bold=true,Color=P.HudText,Offset=91,Width=-103,Wrap=true})
@@ -764,16 +767,47 @@ function V.animals(s,body)
    local b=card(body,'FullCollection',62);button(b,'AllFish','VIEW COLLECTION',true,redraw(s,function()s.ShowFullAnimals=true end,true),'dark',nil,8,nil,44);return
   end
  end
+ local nearTank=near and dict(a.Tanks)[near]
+ local plan=nearTank and s.Model.Context.OwnPlot==true and s.Model:mode()=='Aquarium'and s.Catalog.Occupancy.Plan(near,nearTank,p.Specimens,s.Catalog)
+ if s.AnimalAcceptTank and s.AnimalAcceptTank~=near then s.AnimalAcceptTank=nil end
+ if s.AnimalTankFilter and (not a.Tanks[s.AnimalTankFilter]or s.AnimalTankFilter~=near)then s.AnimalTankFilter=nil end
+ local contextual=plan and (s.AnimalTankFilter==near or s.AnimalAcceptTank==near)
+ if plan then
+  local wide=body.Size.X.Offset>=520
+  local height=if wide then 82+extra*2 else 110+extra*3
+  local compact=card(body,'ActualTankOccupancy',height)
+  local space=exact(plan.FishCount)..' fish · '..exact(plan.UsedUnits)..' / '..exact(plan.Capacity)..' space'..(if plan.FreeUnits==0 then ' · FULL'else '')
+  if wide then
+   label(compact,'TankTitle',pretty(near),17,0,3,.46,27+extra,{Bold=true,Color=P.HudText,Wrap=true})
+   label(compact,'TankSpace',space,14,.46,3,.54,27+extra,{Bold=true,Color=if plan.FreeUnits==0 then P.Gold else P.Mint,X=Enum.TextXAlignment.Right,Offset=2,Width=-12,Wrap=true})
+  else
+   simple(compact,'TankTitle',pretty(near),17,3,23+extra,true,P.HudText)
+   simple(compact,'TankSpace',space,14,27+extra,25+extra,true,if plan.FreeUnits==0 then P.Gold else P.Mint)
+  end
+  local canAdd=false
+  if plan.FreeUnits>0 then
+   for _,entry in ipairs(allRows)do if entry.Location=='Stored'and p.Specimens[entry.Id] and s.Catalog.Occupancy.CanAccept(near,nearTank,p.Specimens,p.Specimens[entry.Id],s.Catalog)then canAdd=true;break end end
+  end
+  local y=if wide then 32+extra else 55+extra*2
+  button(compact,'TankAddFish',if plan.FreeUnits==0 then 'TANK FULL'else 'ADD FISH',canAdd,redraw(s,function()s.AnimalFilter='Stored';s.AnimalSpecies='All';s.AnimalWater='All';s.AnimalRarity='All';s.AnimalTankFilter=nil;s.AnimalAcceptTank=near;s.AnimalPage=1;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end,true),'gold',0,y,1/3,44+extra,9,-13)
+  button(compact,'TankViewFish','TANK FISH',plan.EntryCount>0,redraw(s,function()s.AnimalFilter='Exhibited';s.AnimalSpecies='All';s.AnimalWater='All';s.AnimalRarity='All';s.AnimalTankFilter=near;s.AnimalAcceptTank=nil;s.AnimalPage=1;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end,true),'dark',1/3,y,1/3,44+extra,4,-8)
+  button(compact,'TankAllFish','ALL FISH',true,redraw(s,function()s.ShowFullAnimals=true;s.AnimalFilter='All';s.AnimalSpecies='All';s.AnimalWater='All';s.AnimalRarity='All';s.AnimalTankFilter=nil;s.AnimalAcceptTank=nil;s.AnimalPage=1;s.Model.SelectedSpecimen=nil;s.SaleConfirm=nil end,true),'dark',2/3,y,1/3,44+extra,4,-13)
+ end
  resetIfStale(s,allRows)
  local rows=V.specimenRows(p,s.Catalog,filterModel(s));local result=V.page(rows,s.AnimalPage,s.Model.SelectedSpecimen)
  s.AnimalPage=result.Page;s.Model.SelectedSpecimen=result.Selected
  if not result.Selected then s.SaleConfirm=nil end
  if result.Hero then inspect(s,body,result.Hero);return end
- local wide=body.Size.X.Offset>=520;local top=card(body,'CollectionSummary',if wide then 37+extra else 72+extra*2)
- local fish=0;for _,entry in ipairs(allRows)do fish+=entry.Count end
- label(top,'CollectionCount',exact(#allRows)..' entries · '..exact(fish)..' fish',19,0,4,if wide then .48 else 1,31+extra,{Bold=true,Color=P.HudText,Wrap=true})
- label(top,'AquariumIncome',V.poolRateText(V.income(p,nil,s.Catalog).PoolCoinsPerMin),13,if wide then .48 else 0,if wide then 4 else 34+extra,if wide then .52 else 1,31+extra,{Bold=true,Color=P.Mint,Offset=if wide then 2 else 12,Width=if wide then -10 else -24,Wrap=true})
- renderFilters(s,body,allRows)
+ -- A chosen tank already filters the list by real compatible/current
+ -- occupancy. Keep generic collection summary/filters in ALL FISH, not
+ -- above the actual fish pictures in a short landscape tank panel.
+ if not contextual then
+  local wide=body.Size.X.Offset>=520;local top=card(body,'CollectionSummary',if wide then 37+extra else 72+extra*2)
+  local fish=0;for _,entry in ipairs(allRows)do fish+=entry.Count end
+  label(top,'CollectionCount',exact(#allRows)..' entries · '..exact(fish)..' fish',19,0,4,if wide then .48 else 1,31+extra,{Bold=true,Color=P.HudText,Wrap=true})
+  label(top,'AquariumIncome',V.poolRateText(V.income(p,nil,s.Catalog).PoolCoinsPerMin),13,if wide then .48 else 0,if wide then 4 else 34+extra,if wide then .52 else 1,31+extra,{Bold=true,Color=P.Mint,Offset=if wide then 2 else 12,Width=if wide then -10 else -24,Wrap=true})
+  renderFilters(s,body,allRows)
+ end
  galleryRows(body,result.Items,'SpecimenGallery',function(row,e,layout,col)
   galleryTile(s,row,e.Id,e,layout,col,'Details',openGallery(s,'AnimalGalleryScroll',function()s.Model.SelectedSpecimen=e.Id;s.SaleConfirm=nil end),false)
  end)
@@ -795,7 +829,7 @@ function V.visit(s,body)
  simple(info,'PublicStats',(visitor or 'Public exhibits')..(if facts then ' · '..facts else ''),13,60+2*extra,20,false,P.HudMuted,true)
  if type(p.TrophyTitle)=='string'and p.TrophyTitle~=''then note(body,'PublicTrophy',p.TrophyTitle,'Owner trophy')end
  galleryRows(body,data.Rows,'VisitGallery',function(row,item,layout,col)
-  galleryTile(s,row,'PublicTank_'..item.TankId,item,layout,col,'PublicExhibit',nil,false,true)
+  galleryTile(s,row,'PublicTank_'..item.TankId..(if item.DisplayIndex>1 then '_'..item.DisplayIndex else ''),item,layout,col,'PublicExhibit',nil,false,true)
  end)
  if #data.Rows==0 then note(body,'NoPublicExhibits','No fish on display yet','Browse again after the owner exhibits their collection.')end
 end

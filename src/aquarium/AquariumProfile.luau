@@ -204,10 +204,12 @@ function P.Validate(p:any,uid:number,construction:any?): (boolean,string?)
 	for id,t in pairs(a.Tanks) do
 		local canonical=C.Tanks[id]; if not canonical or (not granular and not a.Rooms[canonical.RoomId]) or type(t)~='table' then return false,'InvalidTank' end
 		if t.RoomId~=canonical.RoomId or (if canonical.SelectableWater then t.WaterType~='Freshwater' and t.WaterType~='Saltwater' else t.WaterType~=canonical.WaterType) or t.SizeClass~=canonical.SizeClass then return false,'ModifiedTankCatalog' end
-		if t.SpecimenId~=nil then
-			local s=p.Specimens[t.SpecimenId]
-			if not s or assigned[t.SpecimenId] or s.Location~='Exhibited' or s.TankId~=id or not C.Compatible(s.SpeciesId,C.SchoolBestSize(s.SizeClass,s.Count,s.SchoolSizes) or s.SizeClass,id,t.WaterType) then return false,'InvalidAssignment' end
-			assigned[t.SpecimenId]=true
+		local plan=C.Occupancy.Plan(id,t,p.Specimens,C)
+		if not plan then return false,'InvalidAssignment'end
+		for _,sid in ipairs(plan.Ids)do
+			local s=p.Specimens[sid]
+			if not s or assigned[sid]or s.Location~='Exhibited'or s.TankId~=id then return false,'InvalidAssignment'end
+			assigned[sid]=true
 		end
 	end
 	if count(p.Specimens)>C.SpecimenCap then return false,'TooManySpecimens' end
@@ -271,7 +273,13 @@ function P.Reconcile(raw:any,uid:number,now:number,construction:any?): (any,stri
  if type(raw)~='table' or raw.OwnerUserId~=uid then return nil,'SchemaOrOwnerMismatch' end
  -- Existing V4 is never projected into old free-room schema or repaired with
  -- fictitious owned parts. A disabled server refuses that profile safely.
- if raw.SchemaVersion==C.ConstructionSchemaVersion then local ok,why=P.Validate(raw,uid,construction);if not ok then return nil,why end;return P.Copy(raw),nil end
+ if raw.SchemaVersion==C.ConstructionSchemaVersion then
+  local v=raw
+  if construction and type(raw.Aquarium)=='table'and type(raw.Aquarium.Construction)=='table'and raw.Aquarium.Construction.CatalogVersion==construction.PriorCatalogVersion then
+   v=P.Copy(raw);local called,ok,why=pcall(construction.UpgradePriorEdition,construction,v);if not called then return nil,'InvalidPriorConstructionEdition'end;if not ok then return nil,why end
+  end
+  local ok,why=P.Validate(v,uid,construction);if not ok then return nil,why end;return P.Copy(v),nil
+ end
  if type(raw.Aquarium)=='table'and raw.Aquarium.Construction~=nil then return nil,'UnexpectedOldConstructionState'end
  -- One copy, then ordered deterministic additive migration. Never rerun the
  -- starter grant on V2, nor overwrite a newer schema during rollback.

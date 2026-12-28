@@ -12,6 +12,9 @@ C.OfflineCapSeconds = 6 * 3600
 C.VisibleVisitorCap = 8
 C.SpecimenCap = 1000 -- explicit storage safety limit; never delete a catch
 local Creature = if script and script.Parent then require(game:GetService('ReplicatedStorage'):WaitForChild('SubcaptureShared'):WaitForChild('CreatureCatalog')) else require('../subcapture/CreatureCatalog')
+local Occupancy=if script and script.Parent then require(script.Parent.AquariumTankOccupancy)else require('./AquariumTankOccupancy')
+C.Occupancy=Occupancy
+function C.TankCapacity(tankId:string):number return Occupancy.Capacity(tankId)end
 C.SizeOrder = { Small = 1, Standard = 2, Large = 3 }
 C.SizeValue = {}
 C.SizeAppeal = {}

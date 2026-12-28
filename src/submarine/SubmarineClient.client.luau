@@ -168,7 +168,7 @@ ambience=ownVisual(WorldAmbience.new({mobile=mobile,reducedMotion=function()retu
 ownVisual(VisitorPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
 		onReaction=function(position)audio:PlayCue("Aquarium.VisitorReact",position,nil,.5)end}))
 	local worldLOD=ownVisual(WorldVisualLOD.new({mobile=mobile}))
-	ownVisual(ExhibitPresentation.new({mobile=mobile,reducedMotion=function()return settings.ReducedMotion==true end,
+	ownVisual(ExhibitPresentation.new({mobile=mobile,Catalog=Catalog,OwnerUserId=uid,ownerProfileProvider=function()return profile end,reducedMotion=function()return settings.ReducedMotion==true end,
 		onUpgrade=function(position,rid)ambience:Burst("RoomUnlock",position)end,
 		onTreat=function(position)ambience:Burst("Treat",position);audio:PlayCue("Aquarium.Treat",position,nil,.6)end}))
 	local function actorPosition()local state=flight and flight:getState();return state and state.Position end
