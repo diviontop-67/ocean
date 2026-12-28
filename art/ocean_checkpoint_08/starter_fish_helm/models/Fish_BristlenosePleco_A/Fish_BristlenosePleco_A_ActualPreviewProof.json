@@ -1,0 +1,10 @@
+{
+  "Family": "BRISTLENOSE_PLECO",
+  "ActualNearGLB": "models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A.glb",
+  "ExactNearGLBSHA256": "2648d723d149fd5d262ded7299b104b8026f9098c84d20cc21df2ff38545aa4e",
+  "ImagePath": "models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_Beauty.png",
+  "ImageSHA256": "f48bfbae59da115ec33d44e9680eb683f79271481df762e08958f55e086952eb",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

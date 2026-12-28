@@ -1,0 +1,137 @@
+{
+  "file": "Fish_HarlequinRasbora_A.glb",
+  "sha256": "e680621e232e426ef1779cdf5a3eae0bd223c44c07805d2e3933950cc1e3f53d",
+  "triangles": 2564,
+  "largest_mesh": 2564,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 5813,
+  "max_influences": 3,
+  "max_weight_error": 1.0337680578231812e-07,
+  "degenerate_faces": 0,
+  "uv_loops": 7692,
+  "rest_dims_Blender_X_Y_Z": [
+    2.450000047683716,
+    0.6684717833995819,
+    0.9728924632072449
+  ],
+  "rest_min": [
+    -1.225000023841858,
+    -0.33423590660095215,
+    -0.4069424867630005
+  ],
+  "rest_max": [
+    1.225000023841858,
+    0.33423587679862976,
+    0.5659499764442444
+  ],
+  "actual_runtime_normalize": 0.9999999805372592,
+  "max_animated_radius": 1.2609706757564112,
+  "canonical_radius_limit": 1.3156842326333473,
+  "max_animated_vertical_half": 0.5659813174718483,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_HarlequinRasbora_A_Active_Fish_HarlequinRasbora_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        11.199999809265137
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.7471992403745379,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.2534409146755805,
+      "pose_vertical_half_studs": 0.565915513945297
+    },
+    {
+      "clip": "Fish_HarlequinRasbora_A_Cruise_Fish_HarlequinRasbora_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        12.80000114440918
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.497523219947658,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.2577950379554936,
+      "pose_vertical_half_studs": 0.5659262427811478
+    },
+    {
+      "clip": "Fish_HarlequinRasbora_A_Escape_Fish_HarlequinRasbora_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        10.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.8127328902415053,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.2516770128149521,
+      "pose_vertical_half_studs": 0.565877724601245
+    },
+    {
+      "clip": "Fish_HarlequinRasbora_A_Recovery_Fish_HarlequinRasbora_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.799999237060547
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.27072024012605356,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.2601587914256123,
+      "pose_vertical_half_studs": 0.5659688004966892
+    },
+    {
+      "clip": "Fish_HarlequinRasbora_A_Restraint_Fish_HarlequinRasbora_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        15.199999809265137
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.6319554462842311,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.2557545417781153,
+      "pose_vertical_half_studs": 0.5659123548991855
+    },
+    {
+      "clip": "Fish_HarlequinRasbora_A_Stunned_Fish_HarlequinRasbora_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.0679163589287715,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.2609706757564112,
+      "pose_vertical_half_studs": 0.5659813174718483
+    },
+    {
+      "clip": "Fish_HarlequinRasbora_A_Tell_Fish_HarlequinRasbora_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.4041987831511822,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.258911046780283,
+      "pose_vertical_half_studs": 0.5659235605721852
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

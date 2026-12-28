@@ -1,0 +1,62 @@
+{
+  "file": "Fish_FreshwaterButterflyfish_A.glb",
+  "sha256": "c6582c7ae5e6a99b7ff680786dd22e97d7e6403b209cbc32f16f7519bc794fa7",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 392,
+  "sharedSkullEyePositions": 56,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 28,
+      "visibility": {
+        "outward": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 184,
+          "sampled": 196,
+          "fraction": 0.9387755102040817
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 28,
+      "visibility": {
+        "outward": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 185,
+          "sampled": 196,
+          "fraction": 0.9438775510204082
+        }
+      }
+    }
+  ]
+}

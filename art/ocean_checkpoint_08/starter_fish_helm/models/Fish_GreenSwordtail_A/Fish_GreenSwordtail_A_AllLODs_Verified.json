@@ -1,0 +1,433 @@
+{
+  "species": "GREEN_SWORDTAIL",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_GreenSwordtail_A.glb",
+      "sha256": "a0734f821dc3084ef8fec6cd2634a2960a9b7103856ca64a986afacac5a130d9",
+      "triangles": 2564,
+      "largest_mesh": 2564,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 5814,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 7692,
+      "rest_dims_Blender_X_Y_Z": [
+        2.7700002193450928,
+        0.5492309033870697,
+        0.9792691767215729
+      ],
+      "rest_min": [
+        -1.385000228881836,
+        -0.27461546659469604,
+        -0.49451908469200134
+      ],
+      "rest_max": [
+        1.3849999904632568,
+        0.27461543679237366,
+        0.48475009202957153
+      ],
+      "actual_runtime_normalize": 0.9999999208140522,
+      "max_animated_radius": 1.464888640651276,
+      "canonical_radius_limit": 1.4939293825345294,
+      "max_animated_vertical_half": 0.49451904553303894,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_GreenSwordtail_A_Active_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            10.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8769215243851761,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4560387362320828,
+          "pose_vertical_half_studs": 0.49451904553303894
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Cruise_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5827518689273534,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4613413225757415,
+          "pose_vertical_half_studs": 0.49451904553303894
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Escape_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            9.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9228797953087403,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4554039279160116,
+          "pose_vertical_half_studs": 0.49451904553303894
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Recovery_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.3138986440452523,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4639843565230204,
+          "pose_vertical_half_studs": 0.49451904553303894
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Restraint_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7260244821294758,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4591158317661306,
+          "pose_vertical_half_studs": 0.49451904553303894
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Stunned_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.07876499517108691,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.464888640651276,
+          "pose_vertical_half_studs": 0.49451904553303894
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Tell_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.4685349779330171,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4625974291969814,
+          "pose_vertical_half_studs": 0.49451904553303894
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_GreenSwordtail_A_LOD1.glb",
+      "sha256": "c958e55b5f138cbefc47a3e2acdbdf8930b6c78e022e7be2fcc28beac6ae81e8",
+      "triangles": 1788,
+      "largest_mesh": 1788,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 3570,
+      "max_influences": 3,
+      "max_weight_error": 4.423782229423523e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 5364,
+      "rest_dims_Blender_X_Y_Z": [
+        2.7700002193450928,
+        0.5492309033870697,
+        0.9696108996868134
+      ],
+      "rest_min": [
+        -1.385000228881836,
+        -0.27461546659469604,
+        -0.4848608076572418
+      ],
+      "rest_max": [
+        1.3849999904632568,
+        0.27461543679237366,
+        0.48475009202957153
+      ],
+      "actual_runtime_normalize": 0.9999999208140522,
+      "max_animated_radius": 1.464888640651276,
+      "canonical_radius_limit": 1.4939293825345294,
+      "max_animated_vertical_half": 0.4848607692630792,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_GreenSwordtail_A_Active_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            10.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8769215243851761,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4560387362320828,
+          "pose_vertical_half_studs": 0.4848607692630792
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Cruise_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5827518689273534,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4613413225757415,
+          "pose_vertical_half_studs": 0.4848607692630792
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Escape_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            9.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9228797953087403,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4554039279160116,
+          "pose_vertical_half_studs": 0.4848607692630792
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Recovery_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.3138986440452523,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4639843565230204,
+          "pose_vertical_half_studs": 0.4848607692630792
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Restraint_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7260244821294758,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4591158317661306,
+          "pose_vertical_half_studs": 0.4848607692630792
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Stunned_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.07876499517108691,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.464888640651276,
+          "pose_vertical_half_studs": 0.4848607692630792
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Tell_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.4685349779330171,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4625974291969814,
+          "pose_vertical_half_studs": 0.4848607692630792
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_GreenSwordtail_A_LOD2.glb",
+      "sha256": "fa8a035f5b7cb7652b65a0b5b7bfeeab840659f47d57303e29d4900ada6228b3",
+      "triangles": 1324,
+      "largest_mesh": 1324,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 2493,
+      "max_influences": 3,
+      "max_weight_error": 4.353933036327362e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 3972,
+      "rest_dims_Blender_X_Y_Z": [
+        2.756633162498474,
+        0.5492309033870697,
+        0.98128741979599
+      ],
+      "rest_min": [
+        -1.3716331720352173,
+        -0.27461546659469604,
+        -0.49653732776641846
+      ],
+      "rest_max": [
+        1.3849999904632568,
+        0.27461543679237366,
+        0.48475009202957153
+      ],
+      "actual_runtime_normalize": 1.0048489721749596,
+      "max_animated_radius": 1.4657851780389743,
+      "canonical_radius_limit": 1.4939293825345294,
+      "max_animated_vertical_half": 0.4989450234525866,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_GreenSwordtail_A_Active_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            10.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8722946799364686,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4576579185006842,
+          "pose_vertical_half_studs": 0.4989450234525866
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Cruise_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5797233590799038,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4625342212939685,
+          "pose_vertical_half_studs": 0.4989450234525866
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Escape_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            9.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9179955921663847,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.457071889550113,
+          "pose_vertical_half_studs": 0.4989450234525866
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Recovery_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.3122803965090772,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4649611754748242,
+          "pose_vertical_half_studs": 0.4989450234525866
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Restraint_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7222268628472769,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604887748258726,
+          "pose_vertical_half_studs": 0.4989450234525866
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Stunned_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.07836014539203463,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4657851780389743,
+          "pose_vertical_half_studs": 0.4989450234525866
+        },
+        {
+          "clip": "Fish_GreenSwordtail_A_Tell_Fish_GreenSwordtail_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.4661098294724222,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4636886607423352,
+          "pose_vertical_half_studs": 0.4989450234525866
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.008747412823140621,
+      "lod_to_near_p95": 0.0048048775643110275,
+      "max_error": 0.018298016861081123,
+      "p95_fraction_length": 0.0031579107664767587
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.014665439305827019,
+      "lod_to_near_p95": 0.004083495121449232,
+      "max_error": 0.028059618547558784,
+      "p95_fraction_length": 0.00529438242087618
+    }
+  ]
+}

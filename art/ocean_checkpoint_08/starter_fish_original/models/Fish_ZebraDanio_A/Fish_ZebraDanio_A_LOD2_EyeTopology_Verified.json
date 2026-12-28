@@ -1,0 +1,62 @@
+{
+  "file": "Fish_ZebraDanio_A_LOD2.glb",
+  "sha256": "30b2d028b7bc1b77eed11c862817d88e87223191c214dd724f2c297f4a6b69ab",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 280,
+  "sharedSkullEyePositions": 40,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 20,
+      "visibility": {
+        "outward": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 116,
+          "sampled": 140,
+          "fraction": 0.8285714285714286
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 20,
+      "visibility": {
+        "outward": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 140,
+          "sampled": 140,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 118,
+          "sampled": 140,
+          "fraction": 0.8428571428571429
+        }
+      }
+    }
+  ]
+}

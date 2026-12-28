@@ -1,0 +1,75 @@
+{
+  "triangles": 3536,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 12,
+  "images": 2,
+  "animations": [
+    "Fish_PeaPuffer_A_Active",
+    "Fish_PeaPuffer_A_Cruise",
+    "Fish_PeaPuffer_A_Escape",
+    "Fish_PeaPuffer_A_Recovery",
+    "Fish_PeaPuffer_A_Restraint",
+    "Fish_PeaPuffer_A_Stunned",
+    "Fish_PeaPuffer_A_Tell"
+  ],
+  "bytes": 473760,
+  "sha256": "47763e8eda78a6f2372c5ff92a9be3965bfc47ac9bfcedd678c6044078045f86",
+  "variant": "Fish_PeaPuffer_A",
+  "restBounds": {
+    "min": [
+      -1.225000023841858,
+      -0.803600013256073,
+      -0.5806499719619751
+    ],
+    "max": [
+      1.225000023841858,
+      0.803600013256073,
+      0.6002500057220459
+    ],
+    "dimensions": [
+      2.450000047683716,
+      1.607200026512146,
+      1.180899977684021
+    ]
+  },
+  "periods": {
+    "Fish_PeaPuffer_A_Cruise": 0.6666666666666666,
+    "Fish_PeaPuffer_A_Tell": 1.1333333333333333,
+    "Fish_PeaPuffer_A_Active": 0.6,
+    "Fish_PeaPuffer_A_Escape": 0.5333333333333333,
+    "Fish_PeaPuffer_A_Recovery": 0.9333333333333333,
+    "Fish_PeaPuffer_A_Stunned": 1.1333333333333333,
+    "Fish_PeaPuffer_A_Restraint": 0.8333333333333334
+  },
+  "sourceMethod": "Pea puffer (FishBase 25293; IUCN-linked freshwater dwarf puffer study PMID39344425); globular yellow-olive body, true absent pelvic fins, rear dorsal/anal and rounded caudal.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        0.859626054763794,
+        0.45206916332244873,
+        0.16982701420783997
+      ],
+      "outwardNormal": [
+        0.4351907968521118,
+        0.8093788623809814,
+        0.3943536877632141
+      ],
+      "sharedBoundaryVertexCount": 32
+    },
+    {
+      "surfacePoint": [
+        0.859626054763794,
+        -0.45206916332244873,
+        0.16982701420783997
+      ],
+      "outwardNormal": [
+        0.4351907968521118,
+        -0.8093788623809814,
+        0.3943536877632141
+      ],
+      "sharedBoundaryVertexCount": 32
+    }
+  ]
+}

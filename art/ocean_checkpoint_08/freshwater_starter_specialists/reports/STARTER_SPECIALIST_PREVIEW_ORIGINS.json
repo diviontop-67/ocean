@@ -1,0 +1,91 @@
+{
+  "Source": "Actual fresh near GLB imports; normalized art review scale, not gameplay size",
+  "NativeStudio": false,
+  "Camera": {
+    "RenderWidth": 1600,
+    "RenderHeight": 1140,
+    "OrthographicWidth": 11.9
+  },
+  "Rows": [
+    {
+      "VisualAsset": "Fish_GlassCatfish_A",
+      "NearGLBSHA256": "18d4d4089099e56bcfbaefd37ad249f50c5e47d351dfc918db190d725010156d",
+      "ScientificReference": "Kryptopterus vitreolus",
+      "PresentationScale": 1.396551724137931,
+      "AngleXYZ_Radians": [
+        0.02,
+        0.0,
+        -0.12
+      ],
+      "GridCenterXY": [
+        -3.0,
+        2.73
+      ],
+      "NativeStudio": false
+    },
+    {
+      "VisualAsset": "Fish_DwarfAnchorCatfish_A",
+      "NearGLBSHA256": "3f7cc498d0238fc3dc65e307dd9cf5372a457f22bcc212afbd79f6350a56f3de",
+      "ScientificReference": "Hara jerdoni (Erethistes jerdoni)",
+      "PresentationScale": 2.1315789473684212,
+      "AngleXYZ_Radians": [
+        0.64,
+        0.03,
+        -0.25
+      ],
+      "GridCenterXY": [
+        3.0,
+        2.73
+      ],
+      "NativeStudio": false
+    },
+    {
+      "VisualAsset": "Fish_HillstreamLoach_A",
+      "NearGLBSHA256": "3e308def44402d02dc1a3787b7b363c053f6cfe7603d2e01a77384449e700864",
+      "ScientificReference": "Sewellia lineolata",
+      "PresentationScale": 1.6199999999999999,
+      "AngleXYZ_Radians": [
+        1.18,
+        0.03,
+        -0.09
+      ],
+      "GridCenterXY": [
+        -3.0,
+        -0.05
+      ],
+      "NativeStudio": false
+    },
+    {
+      "VisualAsset": "Fish_RanchuGoldfish_A",
+      "NearGLBSHA256": "48f4d293d5b92fa2a34991b9036dd3eead9a959ce45559a77a9b0fff478bc9c5",
+      "ScientificReference": "Carassius auratus (Ranchu-inspired juvenile)",
+      "PresentationScale": 1.5576923076923075,
+      "AngleXYZ_Radians": [
+        0.4,
+        0.04,
+        0.22
+      ],
+      "GridCenterXY": [
+        3.0,
+        -0.05
+      ],
+      "NativeStudio": false
+    },
+    {
+      "VisualAsset": "Fish_JuvenileKoi_A",
+      "NearGLBSHA256": "c58b893bb71b2edde65ed225ecaf82796a45f95ee1d2372b712ad6c53f753885",
+      "ScientificReference": "Cyprinus rubrofuscus (ornamental koi)",
+      "PresentationScale": 1.3499999999999999,
+      "AngleXYZ_Radians": [
+        0.63,
+        0.05,
+        -0.2
+      ],
+      "GridCenterXY": [
+        0.0,
+        -2.84
+      ],
+      "NativeStudio": false
+    }
+  ]
+}

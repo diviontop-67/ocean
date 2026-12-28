@@ -1,0 +1,433 @@
+{
+  "species": "KUHLI_LOACH",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_KuhliLoach_A.glb",
+      "sha256": "8539ee64155544fdabf6f0f97b8368c8a52d3a8568c2c298d0c34834d5d60f28",
+      "triangles": 3068,
+      "largest_mesh": 3068,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 7269,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 9204,
+      "rest_dims_Blender_X_Y_Z": [
+        2.920000195503235,
+        0.5915535390377045,
+        0.491258829832077
+      ],
+      "rest_min": [
+        -1.4600001573562622,
+        -0.2957767844200134,
+        -0.25473883748054504
+      ],
+      "rest_max": [
+        1.4600000381469727,
+        0.29577675461769104,
+        0.23651999235153198
+      ],
+      "actual_runtime_normalize": 0.9999999330468419,
+      "max_animated_radius": 1.4604933369882318,
+      "canonical_radius_limit": 1.4866068747318504,
+      "max_animated_vertical_half": 0.26071153325712376,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_KuhliLoach_A_Active_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.698229418398121,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2596480672562437
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Cruise_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.184217073552336,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2579051083504183
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Escape_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.80000114440918
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.8022793341624062,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.26071153325712376
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Recovery_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.6468163097050494,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2562462515927401
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Restraint_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.4327181705310585,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2587778096984671
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Stunned_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.1638652152011665,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.25516743739685793
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Tell_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9543954666159159,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2571437782736757
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_KuhliLoach_A_LOD1.glb",
+      "sha256": "ab115d73810f8518c690ba922e74b061a7c03c71b24a8b13b3d81d99dc5da1f1",
+      "triangles": 2156,
+      "largest_mesh": 2156,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 4700,
+      "max_influences": 3,
+      "max_weight_error": 4.470348358154297e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 6468,
+      "rest_dims_Blender_X_Y_Z": [
+        2.920000195503235,
+        0.5915535390377045,
+        0.491258829832077
+      ],
+      "rest_min": [
+        -1.4600001573562622,
+        -0.2957767844200134,
+        -0.25473883748054504
+      ],
+      "rest_max": [
+        1.4600000381469727,
+        0.29577675461769104,
+        0.23651999235153198
+      ],
+      "actual_runtime_normalize": 0.9999999330468419,
+      "max_animated_radius": 1.4604933369882318,
+      "canonical_radius_limit": 1.4866068747318504,
+      "max_animated_vertical_half": 0.26071153325712376,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_KuhliLoach_A_Active_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.698229418398121,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2596480672562437
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Cruise_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.184217073552336,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2579051083504183
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Escape_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.80000114440918
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.8022793341624062,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.26071153325712376
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Recovery_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.6468163097050494,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2562462515927401
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Restraint_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.4327181705310585,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2587778096984671
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Stunned_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.1638652152011665,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.25516743739685793
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Tell_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9543954666159159,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2571437782736757
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_KuhliLoach_A_LOD2.glb",
+      "sha256": "1e789763c6ca56174884dae5ac5c7c767273c30bd1ef290af25fa23fb5d21942",
+      "triangles": 1440,
+      "largest_mesh": 1440,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 3038,
+      "max_influences": 3,
+      "max_weight_error": 4.330649971961975e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 4320,
+      "rest_dims_Blender_X_Y_Z": [
+        2.920000195503235,
+        0.5915535390377045,
+        0.49104858934879303
+      ],
+      "rest_min": [
+        -1.4600001573562622,
+        -0.2957767844200134,
+        -0.25473883748054504
+      ],
+      "rest_max": [
+        1.4600000381469727,
+        0.29577675461769104,
+        0.23630975186824799
+      ],
+      "actual_runtime_normalize": 0.9999999330468419,
+      "max_animated_radius": 1.4604933369882318,
+      "canonical_radius_limit": 1.4866068747318504,
+      "max_animated_vertical_half": 0.26071153325712376,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_KuhliLoach_A_Active_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.698229418398121,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2596480672562437
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Cruise_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.184217073552336,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2579051083504183
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Escape_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.80000114440918
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.8022793341624062,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.26071153325712376
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Recovery_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.6468163097050494,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2562462515927401
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Restraint_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 1.4327181705310585,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2587778096984671
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Stunned_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.1638652152011665,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.25516743739685793
+        },
+        {
+          "clip": "Fish_KuhliLoach_A_Tell_Fish_KuhliLoach_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9543954666159159,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.4604933369882318,
+          "pose_vertical_half_studs": 0.2571437782736757
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.007771354168653488,
+      "lod_to_near_p95": 0.004417667631059885,
+      "max_error": 0.027310427278280258,
+      "p95_fraction_length": 0.00266142266049777
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.010280861146748027,
+      "lod_to_near_p95": 0.003349308157339692,
+      "max_error": 0.0584728978574276,
+      "p95_fraction_length": 0.003520842858475352
+    }
+  ]
+}

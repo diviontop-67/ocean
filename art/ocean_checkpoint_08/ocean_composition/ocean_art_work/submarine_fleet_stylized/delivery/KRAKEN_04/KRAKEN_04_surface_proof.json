@@ -1,0 +1,80 @@
+{
+  "Game": {
+    "actualMasterTriangles": 35826,
+    "actualOptimizedTriangles": 23014,
+    "reductionPercent": 35.76173728577011,
+    "largestIndividualTriangles": 1504,
+    "pressureHullSamples": 5158,
+    "maxBidirectionalStudDistance": 0.0524168461561203,
+    "p95BidirectionalStudDistance": 0.03632751852273941,
+    "p99BidirectionalStudDistance": 0.04912448674440384,
+    "gameArtWorldBoundsSource": [
+      [
+        -9.5,
+        -5.692500114440918,
+        -3.500882148742676
+      ],
+      [
+        11.84027099609375,
+        5.692500114440918,
+        6.375000476837158
+      ]
+    ],
+    "masterArtWorldBoundsSource": [
+      [
+        -9.5,
+        -5.692500114440918,
+        -3.479675531387329
+      ],
+      [
+        11.84490966796875,
+        5.692500114440918,
+        6.375000476837158
+      ]
+    ],
+    "exactAuthoritativeBodyProxyRuntime": [
+      12.0,
+      8.0,
+      20.0
+    ]
+  },
+  "LOD1": {
+    "actualMasterTriangles": 35826,
+    "actualOptimizedTriangles": 14238,
+    "reductionPercent": 60.25791324736225,
+    "largestIndividualTriangles": 756,
+    "pressureHullSamples": 4282,
+    "maxBidirectionalStudDistance": 0.13043275475502014,
+    "p95BidirectionalStudDistance": 0.09335862100124359,
+    "p99BidirectionalStudDistance": 0.12283723801374435,
+    "gameArtWorldBoundsSource": [
+      [
+        -9.5,
+        -5.692500114440918,
+        -3.500882148742676
+      ],
+      [
+        11.825409889221191,
+        5.692500114440918,
+        6.375000476837158
+      ]
+    ],
+    "masterArtWorldBoundsSource": [
+      [
+        -9.5,
+        -5.692500114440918,
+        -3.479675531387329
+      ],
+      [
+        11.84490966796875,
+        5.692500114440918,
+        6.375000476837158
+      ]
+    ],
+    "exactAuthoritativeBodyProxyRuntime": [
+      12.0,
+      8.0,
+      20.0
+    ]
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "species": "CHERRY_BARB",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_CherryBarb_A.glb",
+      "sha256": "c510d3bb54e1b9b160a80a18d851b6bf327dfcc01b24b5d9199a8e9387a7e3eb",
+      "triangles": 2564,
+      "largest_mesh": 2564,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 5789,
+      "max_influences": 3,
+      "max_weight_error": 8.009374141693115e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 7692,
+      "rest_dims_Blender_X_Y_Z": [
+        2.3486948013305664,
+        0.5774833559989929,
+        0.6941148638725281
+      ],
+      "rest_min": [
+        -1.1736947298049927,
+        -0.2887416481971741,
+        -0.2969647943973541
+      ],
+      "rest_max": [
+        1.1750000715255737,
+        0.28874170780181885,
+        0.39715006947517395
+      ],
+      "actual_runtime_normalize": 1.000555712333801,
+      "max_animated_radius": 1.1935651459857277,
+      "canonical_radius_limit": 1.2512094149262145,
+      "max_animated_vertical_half": 0.39741970345564065,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_CherryBarb_A_Active_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            10.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.6655748318399936,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1865638973012418,
+          "pose_vertical_half_studs": 0.3973213011387514
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Cruise_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            11.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.43455085607832666,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1908323681928425,
+          "pose_vertical_half_studs": 0.3973826684018296
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Escape_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            9.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7009366992968474,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.186063422431087,
+          "pose_vertical_half_studs": 0.3973504043694435
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Recovery_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.23541628549452812,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1928333541183955,
+          "pose_vertical_half_studs": 0.39741970345564065
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Restraint_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5545294373908513,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1890082256509633,
+          "pose_vertical_half_studs": 0.3973327515901713
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Stunned_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.05823214823096676,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1935651459857277,
+          "pose_vertical_half_studs": 0.39741037014497815
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Tell_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.34702770420746043,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.191906553803621,
+          "pose_vertical_half_studs": 0.3974097141295322
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_CherryBarb_A_LOD1.glb",
+      "sha256": "d018d04603427e677ba88911de9d44c678ea1abed9bb4bd9738989360e383b4f",
+      "triangles": 1788,
+      "largest_mesh": 1788,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 3574,
+      "max_influences": 3,
+      "max_weight_error": 5.21540641784668e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 5364,
+      "rest_dims_Blender_X_Y_Z": [
+        2.3486948013305664,
+        0.5774833559989929,
+        0.6897079050540924
+      ],
+      "rest_min": [
+        -1.1736947298049927,
+        -0.2887416481971741,
+        -0.29255786538124084
+      ],
+      "rest_max": [
+        1.1750000715255737,
+        0.28874170780181885,
+        0.39715003967285156
+      ],
+      "actual_runtime_normalize": 1.000555712333801,
+      "max_animated_radius": 1.1935651459857277,
+      "canonical_radius_limit": 1.2512094149262145,
+      "max_animated_vertical_half": 0.39741758631488333,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_CherryBarb_A_Active_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            10.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.6655748318399936,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1865638973012418,
+          "pose_vertical_half_studs": 0.3973226728074111
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Cruise_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            11.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.43455085607832666,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1908323681928425,
+          "pose_vertical_half_studs": 0.3973789112224575
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Escape_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            9.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7009366992968474,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.186063422431087,
+          "pose_vertical_half_studs": 0.39735112002265727
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Recovery_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.23541628549452812,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1928333541183955,
+          "pose_vertical_half_studs": 0.39741758631488333
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Restraint_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5545294373908513,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1890082256509633,
+          "pose_vertical_half_studs": 0.3973338847077597
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Stunned_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.05823214823096676,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1935651459857277,
+          "pose_vertical_half_studs": 0.3974092072085058
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Tell_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.34702770420746043,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.191906553803621,
+          "pose_vertical_half_studs": 0.3974067620600255
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_CherryBarb_A_LOD2.glb",
+      "sha256": "9e3916031e4465318d184d63f0df182c1213fe15ce461bcb911e70c071daeec6",
+      "triangles": 1140,
+      "largest_mesh": 1140,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 2428,
+      "max_influences": 3,
+      "max_weight_error": 4.423782229423523e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 3420,
+      "rest_dims_Blender_X_Y_Z": [
+        2.350000262260437,
+        0.5774833559989929,
+        0.6941148340702057
+      ],
+      "rest_min": [
+        -1.1750001907348633,
+        -0.2887416481971741,
+        -0.2969647943973541
+      ],
+      "rest_max": [
+        1.1750000715255737,
+        0.28874170780181885,
+        0.39715003967285156
+      ],
+      "actual_runtime_normalize": 0.9999998883998266,
+      "max_animated_radius": 1.1995635972340963,
+      "canonical_radius_limit": 1.2512094149262145,
+      "max_animated_vertical_half": 0.39719481803870715,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_CherryBarb_A_Active_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            10.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.6659670802519536,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1925110175422489,
+          "pose_vertical_half_studs": 0.39709337094462094
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Cruise_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            11.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.43480340100859044,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1968097926673227,
+          "pose_vertical_half_studs": 0.39715461471029284
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Escape_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            9.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.70135092244377,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1920072827428194,
+          "pose_vertical_half_studs": 0.39712600448399354
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Recovery_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.23555215674082766,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.19882565626953,
+          "pose_vertical_half_studs": 0.39719481803870715
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Restraint_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5548537927849455,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.194972735333226,
+          "pose_vertical_half_studs": 0.39710606673254123
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Stunned_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.05826567006770157,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1995635972340963,
+          "pose_vertical_half_studs": 0.3971873674589417
+        },
+        {
+          "clip": "Fish_CherryBarb_A_Tell_Fish_CherryBarb_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            18.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.3472286743880723,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.1978919906993144,
+          "pose_vertical_half_studs": 0.3971832249365921
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.008832443878054578,
+      "lod_to_near_p95": 0.004495197907090187,
+      "max_error": 0.012199277058243752,
+      "p95_fraction_length": 0.003758486756618969
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.014815732836723328,
+      "lod_to_near_p95": 0.004125914257019768,
+      "max_error": 0.0193313118070364,
+      "p95_fraction_length": 0.006304567164563118
+    }
+  ]
+}

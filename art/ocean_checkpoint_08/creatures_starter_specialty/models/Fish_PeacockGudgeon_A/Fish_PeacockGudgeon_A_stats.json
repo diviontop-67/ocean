@@ -1,0 +1,75 @@
+{
+  "triangles": 3924,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_PeacockGudgeon_A_Active",
+    "Fish_PeacockGudgeon_A_Cruise",
+    "Fish_PeacockGudgeon_A_Escape",
+    "Fish_PeacockGudgeon_A_Recovery",
+    "Fish_PeacockGudgeon_A_Restraint",
+    "Fish_PeacockGudgeon_A_Stunned",
+    "Fish_PeacockGudgeon_A_Tell"
+  ],
+  "bytes": 589992,
+  "sha256": "88337e7f9d7abf1dccb080abe0d4190b8bf3c1a6f2a6f0c191aa3e00ff13ecc7",
+  "variant": "Fish_PeacockGudgeon_A",
+  "restBounds": {
+    "min": [
+      -1.409999966621399,
+      -0.6626999974250793,
+      -0.4436085522174835
+    ],
+    "max": [
+      1.409999966621399,
+      0.6626999974250793,
+      0.5188800096511841
+    ],
+    "dimensions": [
+      2.819999933242798,
+      1.3253999948501587,
+      0.9624885618686676
+    ]
+  },
+  "periods": {
+    "Fish_PeacockGudgeon_A_Cruise": 0.7333333333333333,
+    "Fish_PeacockGudgeon_A_Tell": 1.2,
+    "Fish_PeacockGudgeon_A_Active": 0.6333333333333333,
+    "Fish_PeacockGudgeon_A_Escape": 0.5666666666666667,
+    "Fish_PeacockGudgeon_A_Recovery": 1.0,
+    "Fish_PeacockGudgeon_A_Stunned": 1.2,
+    "Fish_PeacockGudgeon_A_Restraint": 0.8666666666666667
+  },
+  "sourceMethod": "FishBase Tateurndina ocellicauda and ANGFA species history, aquarium curator color record; two visibly separated dorsals, large blunt head, red bars, tail-base ocellus, rounded yellow-edged fin.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.0318299531936646,
+        0.33898022770881653,
+        0.11369241029024124
+      ],
+      "outwardNormal": [
+        0.21307016909122467,
+        0.7733620405197144,
+        0.5970864295959473
+      ],
+      "sharedBoundaryVertexCount": 24
+    },
+    {
+      "surfacePoint": [
+        1.0318299531936646,
+        -0.33898022770881653,
+        0.11369241029024124
+      ],
+      "outwardNormal": [
+        0.21307016909122467,
+        -0.7733620405197144,
+        0.5970864295959473
+      ],
+      "sharedBoundaryVertexCount": 24
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "file": "Fish_TigerBarb_A_LOD2.glb",
+  "sha256": "e1b623a9f69d0978e320c997c428589d3dba26887a3c1257e3e535023243ef58",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 168,
+  "sharedSkullEyePositions": 24,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 78,
+          "sampled": 84,
+          "fraction": 0.9285714285714286
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 12,
+      "visibility": {
+        "outward": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 84,
+          "sampled": 84,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 78,
+          "sampled": 84,
+          "fraction": 0.9285714285714286
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ProposedSpeciesId": "BOESEMAN_RAINBOWFISH",
+  "Variant": "Fish_BoesemanRainbowfish_A_LOD2.glb",
+  "SHA256": "7efd108033c52674ce2927439976a753134fdb3daecef055556b0d9ac104ad3c",
+  "CurrentMotionSourceSHA256": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "CurrentFitSourceSHA256": "08c4d7f1c213029c8b38a3c757a8f3fbfa043c76133ddefeeca02bafbd87152b",
+  "ActualSourceFallbackProfile": "PEBBLEFIN (unintegrated new IDs; no proposed live stats)",
+  "CurrentSourceSampleSHA256": "de3f03c03617f3d6bea2442b6b9ff036aa08cf8d1c10b349d8c63d758c11cfcb",
+  "ActualWeightedPoses": 512,
+  "ActualExhibitWeightedPoses": 192,
+  "RecognizedActualMotionBones": 12,
+  "ActualRestDimsRobloxXYZ": [
+    3.7000001668930054,
+    1.7574999928474426,
+    0.984531819820404
+  ],
+  "ActualMaxAllStateHorizontalRadius": 1.8827752746856035,
+  "ActualMaxAllStateHalfHeight": 0.8788236081600189,
+  "ActualMaxAllStateSphereRadius": 1.98857686507193,
+  "ArtistProposedEnvelopeLimit": 2.079663434308542,
+  "WorstState": "ACTIVE",
+  "ActualExhibitHorizontalRadius": 1.8502077372500905,
+  "ActualExhibitHalfHeight": 0.8788235485553741,
+  "StarterTankCases": {
+    "Large": {
+      "ExactActualLuauFit": {
+        "Boss": false,
+        "HalfX": 3.6,
+        "HalfY": 2,
+        "HalfZ": 2.1,
+        "Height": 1.276799978349016,
+        "Length": 2.688,
+        "RadiusX": 1.8592335614450808,
+        "RadiusY": 0.36,
+        "RadiusZ": 0.3592335614450811,
+        "Scale": 0.7264864771238988,
+        "Width": 0.7152490100957379
+      },
+      "SampledPoseIndependentOrbitMarginWithExtraReserveXYZ": [
+        0.3766155375727209,
+        0.9815465761964828,
+        0.3766155375727205
+      ]
+    },
+    "Small": {
+      "ExactActualLuauFit": {
+        "Boss": false,
+        "HalfX": 3.6,
+        "HalfY": 2,
+        "HalfZ": 2.1,
+        "Height": 0.9336599841677177,
+        "Length": 1.9655999999999998,
+        "RadiusX": 2.233002041806716,
+        "RadiusY": 0.36,
+        "RadiusZ": 0.7330020418067157,
+        "Scale": 0.5312432363968509,
+        "Width": 0.5230258386325083
+      },
+      "SampledPoseIndependentOrbitMarginWithExtraReserveXYZ": [
+        0.3640876118500519,
+        1.1531309338436782,
+        0.3640876118500519
+      ]
+    },
+    "Standard": {
+      "ExactActualLuauFit": {
+        "Boss": false,
+        "HalfX": 3.6,
+        "HalfY": 2,
+        "HalfZ": 2.1,
+        "Height": 1.1969999797022024,
+        "Length": 2.52,
+        "RadiusX": 1.9461564638547633,
+        "RadiusY": 0.36,
+        "RadiusZ": 0.4461564638547636,
+        "Scale": 0.6810810723036551,
+        "Width": 0.6705459469647543
+      },
+      "SampledPoseIndependentOrbitMarginWithExtraReserveXYZ": [
+        0.3737020664744257,
+        1.0214499151842027,
+        0.3737020664744253
+      ]
+    }
+  }
+}

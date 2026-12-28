@@ -1,0 +1,62 @@
+{
+  "file": "Fish_SunsetPlaty_A_LOD1.glb",
+  "sha256": "36d03af6940185bb1857763c1257b8d999f2cff8d42c4b67784fe8d4792d2b61",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 224,
+  "sharedSkullEyePositions": 32,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 16,
+      "visibility": {
+        "outward": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 107,
+          "sampled": 112,
+          "fraction": 0.9553571428571429
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 16,
+      "visibility": {
+        "outward": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 112,
+          "sampled": 112,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 106,
+          "sampled": 112,
+          "fraction": 0.9464285714285714
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "Checks": 16526,
+  "ExactOrientedPlacements": [
+    {
+      "AuthorityPolicy": "Art-only exact oriented candidate; no active physics, route or gameplay.",
+      "ExactIndependentSourceProof": "ocean_import_readiness/SeaStackSeamountIndependentOrientedSourceProof.json",
+      "FootprintMode": "Separate actual oriented full raw source independent proof; no point-disk substitution. Broad disk used only for adding conservatively separated new neighbor candidates.",
+      "Height": 16.959999084472656,
+      "Id": "MajesticOriented_Ridge",
+      "IndependentProofSHA256": "cd584f92852e307aa990326da003cea19fce70a2faf92d9ac2a854829a3fa1c1",
+      "MinY": -0.059749048203229904,
+      "Position": [
+        40,
+        -26.96,
+        183
+      ],
+      "PreviousOptionalArtReplaced": [
+        "Court_07_Part1"
+      ],
+      "Radius": 17.76909969708823,
+      "Role": "OrientedHeroSolidScenicCandidate",
+      "Scale": 1,
+      "Template": "Habitat_SeaStackRidge_A",
+      "YawDeg": -165,
+      "Zone": "SunlitShelf"
+    }
+  ],
+  "IndependentlyValidatedExactOrientedPlacements": 1,
+  "MinimumFullProtectedRouteClearance": 0.9297577949519109,
+  "MinimumStage1TerrainReserveClearance": 0.41722904952418105,
+  "NativeAuthority": false,
+  "NewMajesticPlacements": 31,
+  "Proof": [
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 15.55,
+      "Id": "MajesticFixed_01",
+      "Position": [
+        167,
+        -26.96,
+        95
+      ],
+      "Radius": 5.54861,
+      "Scale": 1,
+      "Template": "Habitat_GiantKelpHoldfastGrove_A",
+      "YawDeg": 23,
+      "Zone": "SunlitShelf"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 8.54028,
+      "Id": "MajesticFixed_02",
+      "Position": [
+        322,
+        -47.96,
+        -256
+      ],
+      "Radius": 6.890820000000001,
+      "Scale": 1.2,
+      "Template": "Habitat_PlateCoralShelf_A",
+      "YawDeg": -38,
+      "Zone": "SaltglassReach"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 17.8825,
+      "Id": "MajesticFixed_03",
+      "Position": [
+        305,
+        -47.96,
+        -253
+      ],
+      "Radius": 6.3629014999999995,
+      "Scale": 1.15,
+      "Template": "Habitat_GiantKelpHoldfastGrove_A",
+      "YawDeg": 71,
+      "Zone": "SaltglassReach"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 31.39931869506836,
+      "Id": "MajesticFixed_04",
+      "Position": [
+        -57,
+        -124.96,
+        552
+      ],
+      "Radius": 19.11654482093699,
+      "Scale": 1,
+      "Template": "Habitat_SeamountGrotto_A",
+      "YawDeg": -50,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 17.838241863250733,
+      "Id": "MajesticHero_05",
+      "Position": [
+        -28,
+        -26.96,
+        190
+      ],
+      "Radius": 8.41934296607971,
+      "Scale": 1.3,
+      "Template": "Landmark_SunkenCrownTower_A",
+      "YawDeg": 247,
+      "Zone": "SunlitShelf"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 30.61444864273071,
+      "Id": "MajesticHero_06",
+      "Position": [
+        281,
+        -54.96,
+        199
+      ],
+      "Radius": 12.655895902607092,
+      "Scale": 1.45,
+      "Template": "Landmark_PetrifiedRootSpire_A",
+      "YawDeg": 247,
+      "Zone": "Rootmaze"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 22.250087890625004,
+      "Id": "MajesticHero_07",
+      "Position": [
+        341,
+        -124.96,
+        438
+      ],
+      "Radius": 18.64150938988449,
+      "Scale": 1.12,
+      "Template": "Landmark_LeviathanFossilVault_A",
+      "YawDeg": 337,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 32.68436908721924,
+      "Id": "MajesticHero_08",
+      "Position": [
+        534,
+        -124.96,
+        151
+      ],
+      "Radius": 14.987030001274077,
+      "Scale": 1.25,
+      "Template": "Habitat_ThermalChimneyGarden_A",
+      "YawDeg": 247,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 10.362052917480469,
+      "Id": "MajesticHero_09",
+      "Position": [
+        334,
+        -47.96,
+        -301
+      ],
+      "Radius": 9.078654646673122,
+      "Scale": 1.05,
+      "Template": "Landmark_AncientWreckBow_A",
+      "YawDeg": 67,
+      "Zone": "SaltglassReach"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 2.750281105041504,
+      "Id": "MajesticHero_10",
+      "Position": [
+        304,
+        -47.96,
+        -211
+      ],
+      "Radius": 9.003824241457739,
+      "Scale": 1.12,
+      "Template": "Habitat_BrineRimPool_A",
+      "YawDeg": 67,
+      "Zone": "SaltglassReach"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 17.23980317115784,
+      "Id": "MajesticHero_11",
+      "Position": [
+        331,
+        -124.96,
+        304
+      ],
+      "Radius": 13.20452192830748,
+      "Scale": 1.35,
+      "Template": "Terrain_PillowBasaltDome_A",
+      "YawDeg": 67,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 16.689597797393798,
+      "Id": "MajesticHero_12",
+      "Position": [
+        177,
+        -26.96,
+        73
+      ],
+      "Radius": 8.393544292277143,
+      "Scale": 1.7,
+      "Template": "Habitat_GiantFanGrove_A",
+      "YawDeg": 337,
+      "Zone": "SunlitShelf"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 13.548026447296142,
+      "Id": "MajesticHero_13",
+      "Position": [
+        -65,
+        -26.96,
+        180
+      ],
+      "Radius": 6.836171249024975,
+      "Scale": 1.38,
+      "Template": "Habitat_GiantFanGrove_A",
+      "YawDeg": 206.8,
+      "Zone": "SunlitShelf"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 14.235245180130004,
+      "Id": "MajesticHero_14",
+      "Position": [
+        270,
+        -54.96,
+        177
+      ],
+      "Radius": 7.176846602236387,
+      "Scale": 1.45,
+      "Template": "Habitat_GiantFanGrove_A",
+      "YawDeg": 310.4,
+      "Zone": "Rootmaze"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 17.049374389648438,
+      "Id": "MajesticBackdrop_15",
+      "Position": [
+        263,
+        -124.96,
+        470
+      ],
+      "Radius": 9.068325371745292,
+      "Scale": 1.6,
+      "Template": "Habitat_GlassSpongeBasketColony",
+      "YawDeg": 35,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 14.432376956939695,
+      "Id": "MajesticBackdrop_16",
+      "Position": [
+        510,
+        -124.96,
+        147
+      ],
+      "Radius": 7.0657883874428595,
+      "Scale": 1.45,
+      "Template": "Habitat_DeepTubewormField",
+      "YawDeg": 145,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 10.772475,
+      "Id": "MajesticNature_17",
+      "Position": [
+        157,
+        -26.96,
+        109
+      ],
+      "Radius": 8.631803999999999,
+      "Scale": 2.1,
+      "Template": "Habitat_ReefGarden_A",
+      "YawDeg": 284,
+      "Zone": "SunlitShelf"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 6.235686,
+      "Id": "MajesticNature_18",
+      "Position": [
+        235,
+        -26.96,
+        83
+      ],
+      "Radius": 5.521225,
+      "Scale": 1.9,
+      "Template": "Habitat_FreshReeds_A",
+      "YawDeg": 36,
+      "Zone": "SunlitShelf"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 5.481,
+      "Id": "MajesticNature_19",
+      "Position": [
+        -19,
+        -26.96,
+        232
+      ],
+      "Radius": 4.270074,
+      "Scale": 1.45,
+      "Template": "Habitat_GrottoGlow_A",
+      "YawDeg": 297,
+      "Zone": "SunlitShelf"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 7.576911999999999,
+      "Id": "MajesticNature_20",
+      "Position": [
+        302,
+        -54.96,
+        152
+      ],
+      "Radius": 11.078948,
+      "Scale": 2.8,
+      "Template": "Habitat_RootBed_A",
+      "YawDeg": 310,
+      "Zone": "Rootmaze"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 9.84582,
+      "Id": "MajesticNature_21",
+      "Position": [
+        223,
+        -54.96,
+        238
+      ],
+      "Radius": 8.648249999999999,
+      "Scale": 3,
+      "Template": "Habitat_FreshReeds_A",
+      "YawDeg": 245,
+      "Zone": "Rootmaze"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 8.693999999999999,
+      "Id": "MajesticNature_22",
+      "Position": [
+        286,
+        -54.96,
+        178
+      ],
+      "Radius": 6.702876,
+      "Scale": 2.3,
+      "Template": "Habitat_GrottoGlow_A",
+      "YawDeg": 284,
+      "Zone": "Rootmaze"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 8.48464,
+      "Id": "MajesticNature_23",
+      "Position": [
+        315,
+        -47.96,
+        -321
+      ],
+      "Radius": 8.0123,
+      "Scale": 2,
+      "Template": "Habitat_ReefGarden_B",
+      "YawDeg": 48,
+      "Zone": "SaltglassReach"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 18.144,
+      "Id": "MajesticNature_24",
+      "Position": [
+        285,
+        -124.96,
+        485
+      ],
+      "Radius": 13.858175999999998,
+      "Scale": 4.8,
+      "Template": "Habitat_GrottoGlow_A",
+      "YawDeg": 222.7,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 8.022,
+      "Id": "MajesticNature_25",
+      "Position": [
+        356,
+        -124.96,
+        415
+      ],
+      "Radius": 6.604023,
+      "Scale": 2.1,
+      "Template": "Habitat_GrottoGarden_A",
+      "YawDeg": 333,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 11.46,
+      "Id": "MajesticNature_26",
+      "Position": [
+        534,
+        -124.96,
+        177
+      ],
+      "Radius": 9.382889999999998,
+      "Scale": 3,
+      "Template": "Habitat_GrottoGarden_A",
+      "YawDeg": 261,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 19.656,
+      "Id": "MajesticNature_27",
+      "Position": [
+        548,
+        -124.96,
+        123
+      ],
+      "Radius": 15.003024,
+      "Scale": 5.2,
+      "Template": "Habitat_GrottoGlow_A",
+      "YawDeg": 293,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 5.63589004278183,
+      "Id": "MajesticNature_28",
+      "Position": [
+        167,
+        -26.96,
+        84
+      ],
+      "Radius": 4.655927053786491,
+      "Scale": 1.55,
+      "Template": "Habitat_SpongeChimneys_A",
+      "YawDeg": 239,
+      "Zone": "SunlitShelf"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 3.5648505,
+      "Id": "MajesticNature_29",
+      "Position": [
+        -63,
+        -26.96,
+        220
+      ],
+      "Radius": 4.956267,
+      "Scale": 1.35,
+      "Template": "Habitat_ShelfGarden_A",
+      "YawDeg": 1,
+      "Zone": "SunlitShelf"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 5.63589004278183,
+      "Id": "MajesticNature_30",
+      "Position": [
+        -40,
+        -26.96,
+        183
+      ],
+      "Radius": 4.655927053786491,
+      "Scale": 1.55,
+      "Template": "Habitat_SpongeChimneys_A",
+      "YawDeg": 41,
+      "Zone": "SunlitShelf"
+    },
+    {
+      "Authority": "Source only; no active physics, rewards or creature.",
+      "Height": 47.28000068664551,
+      "Id": "MajesticCrystal_Crown",
+      "Position": [
+        -204,
+        -124.96,
+        471
+      ],
+      "Radius": 11.584813003503218,
+      "Scale": 1.5,
+      "Template": "Habitat_ColossalCrystalCrown_A",
+      "YawDeg": 82,
+      "Zone": "DeepGrotto"
+    }
+  ],
+  "RemovedOnlyPriorOptionalArt": 10,
+  "Status": "Actual canonical source conservative footprint proof. Exact real mesh imports and native parity additionally required."
+}

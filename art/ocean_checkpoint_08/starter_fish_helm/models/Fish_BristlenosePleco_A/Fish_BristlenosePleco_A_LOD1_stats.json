@@ -1,0 +1,75 @@
+{
+  "triangles": 1788,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_BristlenosePleco_A_Active",
+    "Fish_BristlenosePleco_A_Cruise",
+    "Fish_BristlenosePleco_A_Escape",
+    "Fish_BristlenosePleco_A_Recovery",
+    "Fish_BristlenosePleco_A_Restraint",
+    "Fish_BristlenosePleco_A_Stunned",
+    "Fish_BristlenosePleco_A_Tell"
+  ],
+  "bytes": 433132,
+  "sha256": "0b4ef04b32adb81226a7bef6ec5c8d5ebb2f75714ea820d62797823bd1c1d121",
+  "variant": "Fish_BristlenosePleco_A_LOD1",
+  "restBounds": {
+    "min": [
+      -1.3300000429153442,
+      -0.7719904780387878,
+      -0.3617599904537201
+    ],
+    "max": [
+      1.3300000429153442,
+      0.7719904780387878,
+      0.6253558993339539
+    ],
+    "dimensions": [
+      2.6600000858306885,
+      1.5439809560775757,
+      0.987115889787674
+    ]
+  },
+  "periods": {
+    "Fish_BristlenosePleco_A_Cruise": 0.7333333333333333,
+    "Fish_BristlenosePleco_A_Tell": 1.2333333333333334,
+    "Fish_BristlenosePleco_A_Active": 0.6333333333333333,
+    "Fish_BristlenosePleco_A_Escape": 0.6,
+    "Fish_BristlenosePleco_A_Recovery": 1.0333333333333334,
+    "Fish_BristlenosePleco_A_Stunned": 1.2333333333333334,
+    "Fish_BristlenosePleco_A_Restraint": 0.9
+  },
+  "sourceMethod": "Ancistrus cirrhosus styled bristlenose Loricariidae; FishBase freshwater demersal field guide and real photo flattened head, broad sucker-mouth underside, patterned dorsal, small anchored snout bristles. Original olive-sand palette and silhouette.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        0.9317488670349121,
+        0.3721008598804474,
+        0.14033056795597076
+      ],
+      "outwardNormal": [
+        0.16791367530822754,
+        0.634844183921814,
+        0.7541735172271729
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        0.9317488670349121,
+        -0.3721008598804474,
+        0.14033056795597076
+      ],
+      "outwardNormal": [
+        0.16791367530822754,
+        -0.634844183921814,
+        0.7541735172271729
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ]
+}

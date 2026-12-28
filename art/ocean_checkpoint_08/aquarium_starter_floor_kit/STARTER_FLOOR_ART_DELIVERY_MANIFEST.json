@@ -1,0 +1,188 @@
+{
+  "Schema": "TempestTideStarterFloorArtDeliveryV1",
+  "Scope": "Source-only actual separately paid Starter Hall floor and foundation; no Roblox import or activation, no prices or gameplay",
+  "PaidPieceCount": 30,
+  "FoundationSlabs": 6,
+  "IndividualPanels": 24,
+  "ReusableAssetFamilies": 8,
+  "GLBVariants": 16,
+  "EditableBlenderMasters": 8,
+  "ActualGeometryChecks": 119906,
+  "MaxActualMeshTriangles": 342,
+  "AssignedGeometrySHA256": "40fad62aa232d5e58f08c556528665a74cbe319a121e9b19e9133555a21e9ce7",
+  "ExactSourcePlanSHA256ForRoute": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "BindingSHA256": "e99b1571452b2f9f1c7065b571f3622762ac14961088b856722f5878a9c0776e",
+  "NativeStudioTested": false,
+  "Files": [
+    {
+      "Path": "README.md",
+      "Bytes": 2100,
+      "SHA256": "776912c1d951bc7d036968ae059909816d7ed1359581941c264457a0a4f79e22"
+    },
+    {
+      "Path": "models/StarterFloorTile_Cream.blend",
+      "Bytes": 497556,
+      "SHA256": "077f570be560a820873e1e1c4b860f08d08f3047a9479706bc483de4b0b3d761"
+    },
+    {
+      "Path": "models/StarterFloorTile_Cream.glb",
+      "Bytes": 5556,
+      "SHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673"
+    },
+    {
+      "Path": "models/StarterFloorTile_Cream_LOD1.glb",
+      "Bytes": 5564,
+      "SHA256": "8a72545b3b1914887015eca08961bd87436327125d0395d31d443b76aadc42c5"
+    },
+    {
+      "Path": "models/StarterFloorTile_EntryLeft.blend",
+      "Bytes": 558784,
+      "SHA256": "0dcb4b0c939da9906861ee5a853846d24c1e393b2737daf66c912a196bb35b51"
+    },
+    {
+      "Path": "models/StarterFloorTile_EntryLeft.glb",
+      "Bytes": 18832,
+      "SHA256": "937e68d60ecb8567f246cd113be448be50b4dba90e34a80c3bdb1af8095cd2cb"
+    },
+    {
+      "Path": "models/StarterFloorTile_EntryLeft_LOD1.glb",
+      "Bytes": 15092,
+      "SHA256": "29a1963a31433487eddeece6a78873f89273521864dda75af9ba8c54ee6b6b68"
+    },
+    {
+      "Path": "models/StarterFloorTile_EntryRight.blend",
+      "Bytes": 558784,
+      "SHA256": "857b0b5831fb78dafacd0ce1a34c48b280d4485150f3a868e4d8b474c20fbebb"
+    },
+    {
+      "Path": "models/StarterFloorTile_EntryRight.glb",
+      "Bytes": 18836,
+      "SHA256": "466dbd4629b06349095686bde6b377da700e6d3de7c26e5f15883b32053a7a1c"
+    },
+    {
+      "Path": "models/StarterFloorTile_EntryRight_LOD1.glb",
+      "Bytes": 15096,
+      "SHA256": "101150f3fad4fa0a6eae3fb346c98888822e29556ffe0b0c824507d64eb093e1"
+    },
+    {
+      "Path": "models/StarterFloorTile_Ivory.blend",
+      "Bytes": 497556,
+      "SHA256": "958352259865b1314073bf9f90dbb2b57fbf65356734280968ccd82c872a1ddd"
+    },
+    {
+      "Path": "models/StarterFloorTile_Ivory.glb",
+      "Bytes": 5556,
+      "SHA256": "d33289de39a0140cd1d398a9ccdd953346f60493203d765595a2c0432ad1acc5"
+    },
+    {
+      "Path": "models/StarterFloorTile_Ivory_LOD1.glb",
+      "Bytes": 5564,
+      "SHA256": "58fa8edd9cb5cbf881343ea90240dc140d68e0d0f472805211dd54c74c0ada58"
+    },
+    {
+      "Path": "models/StarterFloorTile_Pearl.blend",
+      "Bytes": 497556,
+      "SHA256": "cd64c04cc78b8141ee333c9927c69815b110511be2d63d9f42872f8445f2fefb"
+    },
+    {
+      "Path": "models/StarterFloorTile_Pearl.glb",
+      "Bytes": 5552,
+      "SHA256": "51d90b728b8429f7e02ffc1c084a89113daaea6178a482b4c0212590226ff561"
+    },
+    {
+      "Path": "models/StarterFloorTile_Pearl_LOD1.glb",
+      "Bytes": 5564,
+      "SHA256": "f4870f5a223c0f0ae47d23cb394f4e1d05d187df393216f9ad297a6592e97559"
+    },
+    {
+      "Path": "models/StarterFloorTile_SpineLeft.blend",
+      "Bytes": 546448,
+      "SHA256": "24d42679bb91dafc279062a1a92e8a6fd373e7765a3898c7d952011687991880"
+    },
+    {
+      "Path": "models/StarterFloorTile_SpineLeft.glb",
+      "Bytes": 9124,
+      "SHA256": "749467ba498ee8a7dfb24c13e6f8f7cf3fe5f7b29520a699e803217bce071721"
+    },
+    {
+      "Path": "models/StarterFloorTile_SpineLeft_LOD1.glb",
+      "Bytes": 7728,
+      "SHA256": "1a7f82a8c7d3d547daf42fcfd32da1765f4eaf5adf957d1f113c7ffac5834dad"
+    },
+    {
+      "Path": "models/StarterFloorTile_SpineRight.blend",
+      "Bytes": 546448,
+      "SHA256": "b5979b629f2bc47d321b8f6fd7d3409de89282d014c2bb9116f19768da15253c"
+    },
+    {
+      "Path": "models/StarterFloorTile_SpineRight.glb",
+      "Bytes": 9124,
+      "SHA256": "fe47be31d4f808a40e369e59b015a1dd37c6b2be2ac2f1f29757eab206dce1e8"
+    },
+    {
+      "Path": "models/StarterFloorTile_SpineRight_LOD1.glb",
+      "Bytes": 7728,
+      "SHA256": "fd897b527f3e90a18e0ace818255797c02072fb61f1026c1d25d11f7739c8dc9"
+    },
+    {
+      "Path": "models/StarterFoundation_Slab.blend",
+      "Bytes": 524520,
+      "SHA256": "12123228a218909798e99c38a6bfab5c9dc84ded1de5abf2ce5660fe209df52e"
+    },
+    {
+      "Path": "models/StarterFoundation_Slab.glb",
+      "Bytes": 10020,
+      "SHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1"
+    },
+    {
+      "Path": "models/StarterFoundation_Slab_LOD1.glb",
+      "Bytes": 4364,
+      "SHA256": "aef00c0256f31c2fe9306f1352683498efea5aee79cea987e300811fbac5e1da"
+    },
+    {
+      "Path": "previews/StarterFloor_Actual_CompleteStarter_Bright.png",
+      "Bytes": 1078705,
+      "SHA256": "d2286c9fb09a34d449348d6736ac7a91bdfb5f6bee645b8bb7efc9e2614f9292"
+    },
+    {
+      "Path": "previews/StarterFloor_Actual_PartialPurchase.png",
+      "Bytes": 956260,
+      "SHA256": "37cc91de466da09c98e76854274d918b47655d34c8fcea9e576c03462aa98f26"
+    },
+    {
+      "Path": "previews/StarterFloor_Actual_SeparatePieces.png",
+      "Bytes": 980365,
+      "SHA256": "cfb3c9e832a4466c1c48e8ebd3120c9653752141be4b3819808ced1474cf6bb7"
+    },
+    {
+      "Path": "reports/STARTER_FLOOR_ACTUAL_GEOMETRY_PROOF.json",
+      "Bytes": 14302,
+      "SHA256": "be5fb8d0034ba54e8fb6e5f966ceee3c16b191ce0ecc37d0b6316e163ea6bfc8"
+    },
+    {
+      "Path": "reports/STARTER_FLOOR_ART_BINDING_CANDIDATE.json",
+      "Bytes": 36330,
+      "SHA256": "e99b1571452b2f9f1c7065b571f3622762ac14961088b856722f5878a9c0776e"
+    },
+    {
+      "Path": "source/build_starter_floor_kit.py",
+      "Bytes": 11007,
+      "SHA256": "f5945527b434931dbe48bb32434cbeba99ccca1c4f8ee3d6e49efc7cee52a547"
+    },
+    {
+      "Path": "source/render_starter_floor_actual.py",
+      "Bytes": 4743,
+      "SHA256": "df9236b9fea4cb71a0facc1ea91764e3b543a67b986ac2ae83b363f59431d8cb"
+    },
+    {
+      "Path": "source/render_starter_floor_final.py",
+      "Bytes": 3414,
+      "SHA256": "adc35c611f52a6c9ef64b5cb1523bbb54a6259790567263de47acd776706411d"
+    },
+    {
+      "Path": "source/verify_starter_floor_kit.py",
+      "Bytes": 10745,
+      "SHA256": "663e70b98a00ae464f1a14540652921363d9e7ca76eb70c200aea40d59a86506"
+    }
+  ]
+}

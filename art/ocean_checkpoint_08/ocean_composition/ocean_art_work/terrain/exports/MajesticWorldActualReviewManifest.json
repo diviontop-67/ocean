@@ -1,0 +1,113 @@
+{
+  "WholeArtPlacementSHA256": "19bf35d218ba0f7ccb79561cd40434cb60b6177b63797fb077b174c20b2539da",
+  "ExactSourceAssemblyProof": "ocean_art_work/terrain/exports/MajesticActualSceneAssemblyProof.json",
+  "BenthicSourceProofSHA256": "f5caba67ed41de8b65929f57a9916b0d4350736a670fff1c1abb007c6d1ed622",
+  "ActualCameraPlanSHA256": "e89e2d26d7746b41d08fb362d03e8f85126cf1a234a87711014c303433fea0a2",
+  "ActualOriginalAmbientAndOpticsSHA256": [
+    "c85dfb3e3edc0ef72f8ca3743eae631c054ff66846bb27e70f09013327f31ea0",
+    "4a33c56abd0972f5c0cbccadd21191e6f71ff65754b4288f80df5b26147d02e5"
+  ],
+  "NativeVerified": false,
+  "NoLiveBehaviorChange": true,
+  "Views": [
+    {
+      "Name": "Deep_ColossalCrystalCrown",
+      "ActualPNG": "ocean_art_work/terrain/preview/Ocean_Majestic_Deep_ColossalCrystalCrown_Final_Actual.png",
+      "ImageSHA256": "1c34c68f1469ecb71ad00001265e074d57597d46373ded09715efb1980d6ebc2",
+      "Dimensions": [
+        1152,
+        648
+      ],
+      "SourceActor": [
+        -218.235,
+        -113,
+        417.8741
+      ],
+      "SourceCamera": [
+        -221.8585,
+        -110.75,
+        404.3511
+      ],
+      "ActualTarget": [
+        -204,
+        -100.37439964294433,
+        471
+      ],
+      "SourceLocalApproach": {
+        "Points": [
+          [
+            -223.16707208718697,
+            -113,
+            417.1695046103086
+          ],
+          [
+            -218.23504748063863,
+            -113,
+            417.8740795541012
+          ]
+        ],
+        "Route": "West expedition descent",
+        "RouteDistance": 4.982097206098895
+      },
+      "ActualSourceSurfaceRayProof": {
+        "Score": 25.258283568393036,
+        "Primary": {
+          "Id": "MajesticCrystal_Crown",
+          "Index": 0,
+          "Samples": 34,
+          "InFrame": 34,
+          "Visible": 34,
+          "ScreenBox": [
+            0.42520669197565947,
+            0.06936653853657482,
+            0.5795453484139734,
+            0.6847475303514562
+          ],
+          "Area": 0.0949770754743859,
+          "Width": 0.15433865643831401,
+          "Height": 0.6153809918148814,
+          "CenterX": 0.5023760201948164,
+          "CenterY": 0.3770570344440155
+        },
+        "ActualVisibleFocus": [
+          {
+            "Id": "MajesticCrystal_Crown",
+            "Index": 0,
+            "Samples": 34,
+            "InFrame": 34,
+            "Visible": 34,
+            "ScreenBox": [
+              0.42520669197565947,
+              0.06936653853657482,
+              0.5795453484139734,
+              0.6847475303514562
+            ],
+            "Area": 0.0949770754743859,
+            "Width": 0.15433865643831401,
+            "Height": 0.6153809918148814,
+            "CenterX": 0.5023760201948164,
+            "CenterY": 0.3770570344440155
+          }
+        ],
+        "LowerRealRayKinds": {
+          "OtherActualArt": 21,
+          "MajesticArt": 4,
+          "PlainBed": 3
+        },
+        "UpperRealRayKinds": {
+          "OtherActualArt": 25,
+          "MajesticArt": 3
+        },
+        "ActualBackgroundObjects": 5
+      },
+      "ExistingActualSourceSchoolGroups": [],
+      "OriginalActualVisualFishCount": 0,
+      "OptionalExactSourceSchoolGroups": [],
+      "OptionalActualSourceSchool": null,
+      "OptionalActualVisualFishCount": 0,
+      "ActualClippedSourceOptics": 0,
+      "Full": true,
+      "Note": "Actual Blender source art preview, not Roblox Studio or live state."
+    }
+  ]
+}

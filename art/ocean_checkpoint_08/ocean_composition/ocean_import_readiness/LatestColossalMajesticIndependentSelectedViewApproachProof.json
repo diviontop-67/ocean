@@ -1,0 +1,394 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "ExactWholePlanSHA256": "19bf35d218ba0f7ccb79561cd40434cb60b6177b63797fb077b174c20b2539da",
+  "ExactViewSHA256": "e89e2d26d7746b41d08fb362d03e8f85126cf1a234a87711014c303433fea0a2",
+  "ActualCanonicalViewSHA256": "71b79c61a093d77a47325e39315122a6a851dc54392a62777433af5cd75557c9",
+  "ActualGeometrySHA256": "6a9d7db77317a0fd2c6110173c77d447cd07f62f1900a2405682da1093e4aef5",
+  "Checks": 44,
+  "Findings": [],
+  "Views": [
+    {
+      "Id": "Sunlit_CrownMajestic",
+      "Actor": [
+        -2.0192,
+        -18,
+        175
+      ],
+      "Frame": "GUPPY-01",
+      "ActorFullHullClear": true,
+      "Edges": [
+        {
+          "Stage1Legal": true,
+          "ArtHullHits": [],
+          "From": [
+            0,
+            -18,
+            175
+          ],
+          "To": [
+            -2.019237995147705,
+            -18,
+            175
+          ]
+        }
+      ],
+      "ActorCameraActualSourceClear": true,
+      "IndependentCurrentArtPrimaryRayPoint": [
+        -27.036150380709987,
+        -20.8673335647583,
+        193.80232244509023
+      ],
+      "IndependentCentroidSamples": 1,
+      "AuthorFullActualSceneVisibleSamples": 34,
+      "Primary": "MajesticHero_05"
+    },
+    {
+      "Id": "Sunlit_GroveMajestic",
+      "Actor": [
+        210.7052,
+        -18,
+        74.1649
+      ],
+      "Frame": "GUPPY-01",
+      "ActorFullHullClear": true,
+      "Edges": [
+        {
+          "Stage1Legal": true,
+          "ArtHullHits": [],
+          "From": [
+            208.1979217529297,
+            -18,
+            74.79169464111328
+          ],
+          "To": [
+            210.70518493652344,
+            -18,
+            74.16487884521484
+          ]
+        }
+      ],
+      "ActorCameraActualSourceClear": true,
+      "IndependentCurrentArtPrimaryRayPoint": [
+        175.42285345283463,
+        -22.249723976453147,
+        67.62485605443705
+      ],
+      "IndependentCentroidSamples": 2,
+      "AuthorFullActualSceneVisibleSamples": 34,
+      "Primary": "MajesticHero_12"
+    },
+    {
+      "Id": "Sunlit_SeaStackMajestic",
+      "Actor": [
+        -0.5689,
+        -20,
+        172.1296
+      ],
+      "Frame": "GUPPY-01",
+      "ActorFullHullClear": true,
+      "Edges": [
+        {
+          "Stage1Legal": true,
+          "ArtHullHits": [],
+          "From": [
+            0,
+            -20,
+            172.1295928955078
+          ],
+          "To": [
+            -0.5688847303390503,
+            -20,
+            172.1295928955078
+          ]
+        }
+      ],
+      "ActorCameraActualSourceClear": true,
+      "IndependentCurrentArtPrimaryRayPoint": [
+        32.003846784255764,
+        -21.568160495758057,
+        182.41108897216256
+      ],
+      "IndependentCentroidSamples": 7,
+      "AuthorFullActualSceneVisibleSamples": 53,
+      "Primary": "MajesticOriented_Ridge"
+    },
+    {
+      "Id": "Root_ColossalSpire",
+      "Actor": [
+        245.2607,
+        -42,
+        208.5763
+      ],
+      "Frame": "TORTOISE-03",
+      "ActorFullHullClear": true,
+      "Edges": [
+        {
+          "Stage1Legal": true,
+          "ArtHullHits": [],
+          "From": [
+            249.8772735595703,
+            -42,
+            206.90281677246094
+          ],
+          "To": [
+            245.2607421875,
+            -42,
+            208.57630920410156
+          ]
+        }
+      ],
+      "ActorCameraActualSourceClear": true,
+      "IndependentCurrentArtPrimaryRayPoint": [
+        273.32738420833346,
+        -54.14010832816363,
+        195.43571066041258
+      ],
+      "IndependentCentroidSamples": 6,
+      "AuthorFullActualSceneVisibleSamples": 34,
+      "Primary": "MajesticHero_06"
+    },
+    {
+      "Id": "Salt_WreckAndCoral",
+      "Actor": [
+        273.7037,
+        -35,
+        -267.059
+      ],
+      "Frame": "MANTA-02",
+      "ActorFullHullClear": true,
+      "Edges": [
+        {
+          "Stage1Legal": true,
+          "ArtHullHits": [],
+          "From": [
+            275.4012145996094,
+            -35,
+            -266.64501953125
+          ],
+          "To": [
+            273.7037048339844,
+            -35,
+            -267.0590515136719
+          ]
+        }
+      ],
+      "ActorCameraActualSourceClear": true,
+      "IndependentCurrentArtPrimaryRayPoint": [
+        330.03517474480276,
+        -46.41250113010407,
+        -298.79962794638095
+      ],
+      "IndependentCentroidSamples": 5,
+      "AuthorFullActualSceneVisibleSamples": 34,
+      "Primary": "MajesticHero_09"
+    },
+    {
+      "Id": "Deep_FossilVault",
+      "Actor": [
+        307.225,
+        -116,
+        457.5
+      ],
+      "Frame": "KRAKEN-04",
+      "ActorFullHullClear": true,
+      "Edges": [
+        {
+          "Stage1Legal": true,
+          "ArtHullHits": [],
+          "From": [
+            305.3522033691406,
+            -116,
+            458.1589660644531
+          ],
+          "To": [
+            307.2250061035156,
+            -116,
+            457.5
+          ]
+        }
+      ],
+      "ActorCameraActualSourceClear": true,
+      "IndependentCurrentArtPrimaryRayPoint": [
+        338.44160404622886,
+        -122.96350477218627,
+        446.45107813277156
+      ],
+      "IndependentCentroidSamples": 1,
+      "AuthorFullActualSceneVisibleSamples": 54,
+      "Primary": "MajesticHero_07"
+    },
+    {
+      "Id": "Deep_ThermalDistrict",
+      "Actor": [
+        504.3015,
+        -109,
+        180.6985
+      ],
+      "Frame": "KRAKEN-04",
+      "ActorFullHullClear": true,
+      "Edges": [
+        {
+          "Stage1Legal": true,
+          "ArtHullHits": [],
+          "From": [
+            495.8703308105469,
+            -109,
+            189.43626403808594
+          ],
+          "To": [
+            504.301513671875,
+            -109,
+            180.698486328125
+          ]
+        }
+      ],
+      "ActorCameraActualSourceClear": true,
+      "IndependentCurrentArtPrimaryRayPoint": [
+        529.5825803020991,
+        -123.73292548616726,
+        160.85995574479335
+      ],
+      "IndependentCentroidSamples": 1,
+      "AuthorFullActualSceneVisibleSamples": 54,
+      "Primary": "MajesticHero_08"
+    },
+    {
+      "Id": "Deep_SeamountGrotto",
+      "Actor": [
+        -15,
+        -101,
+        552
+      ],
+      "Frame": "KRAKEN-04",
+      "ActorFullHullClear": true,
+      "Edges": [
+        {
+          "Stage1Legal": true,
+          "ArtHullHits": [],
+          "From": [
+            47.3540153503418,
+            -101,
+            522.9014892578125
+          ],
+          "To": [
+            -15,
+            -101,
+            552
+          ]
+        }
+      ],
+      "ActorCameraActualSourceClear": true,
+      "IndependentCurrentArtPrimaryRayPoint": [
+        -47.52414699402849,
+        -96.91428148905436,
+        549.7767262346939
+      ],
+      "IndependentCentroidSamples": 3,
+      "AuthorFullActualSceneVisibleSamples": 54,
+      "Primary": "MajesticFixed_04"
+    },
+    {
+      "Id": "Deep_PillowBasalt",
+      "Actor": [
+        289.2807,
+        -105,
+        345.7193
+      ],
+      "Frame": "KRAKEN-04",
+      "ActorFullHullClear": true,
+      "Edges": [
+        {
+          "Stage1Legal": true,
+          "ArtHullHits": [],
+          "From": [
+            279.6099853515625,
+            -105,
+            345.71929931640625
+          ],
+          "To": [
+            289.28070068359375,
+            -105,
+            345.71929931640625
+          ]
+        }
+      ],
+      "ActorCameraActualSourceClear": true,
+      "IndependentCurrentArtPrimaryRayPoint": [
+        327.6398188773975,
+        -120.09952269554138,
+        312.2461615992121
+      ],
+      "IndependentCentroidSamples": 11,
+      "AuthorFullActualSceneVisibleSamples": 54,
+      "Primary": "MajesticHero_11"
+    },
+    {
+      "Id": "Deep_ColossalCrystalCrown",
+      "Actor": [
+        -218.235,
+        -113,
+        417.8741
+      ],
+      "Frame": "KRAKEN-04",
+      "ActorFullHullClear": true,
+      "Edges": [
+        {
+          "Stage1Legal": true,
+          "ArtHullHits": [],
+          "From": [
+            -223.1670684814453,
+            -113,
+            417.16949462890625
+          ],
+          "To": [
+            -218.23504638671875,
+            -113,
+            417.87408447265625
+          ]
+        }
+      ],
+      "ActorCameraActualSourceClear": true,
+      "IndependentCurrentArtPrimaryRayPoint": [
+        -205.35163817715681,
+        -121.2202732181549,
+        462.1622758446902
+      ],
+      "IndependentCentroidSamples": 6,
+      "AuthorFullActualSceneVisibleSamples": 34,
+      "Primary": "MajesticCrystal_Crown"
+    },
+    {
+      "Id": "Sunlit_LivingShelf_ActualSchool",
+      "Actor": [
+        200,
+        -15,
+        40
+      ],
+      "Frame": "GUPPY-01",
+      "ActorFullHullClear": true,
+      "Edges": [
+        {
+          "Stage1Legal": true,
+          "ArtHullHits": [],
+          "From": [
+            213.27413940429688,
+            -15,
+            47.65815734863281
+          ],
+          "To": [
+            200,
+            -15,
+            40
+          ]
+        }
+      ],
+      "ActorCameraActualSourceClear": true,
+      "IndependentCurrentArtPrimaryRayPoint": null,
+      "IndependentCentroidSamples": 0,
+      "AuthorFullActualSceneVisibleSamples": null,
+      "Primary": "Sunlit_LivingShelf"
+    }
+  ],
+  "Passed": true
+}

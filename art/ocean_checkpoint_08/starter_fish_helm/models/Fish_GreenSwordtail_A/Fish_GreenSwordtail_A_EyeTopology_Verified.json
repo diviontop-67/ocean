@@ -1,0 +1,62 @@
+{
+  "file": "Fish_GreenSwordtail_A.glb",
+  "sha256": "a0734f821dc3084ef8fec6cd2634a2960a9b7103856ca64a986afacac5a130d9",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 336,
+  "sharedSkullEyePositions": 48,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 24,
+      "visibility": {
+        "outward": {
+          "visible": 168,
+          "sampled": 168,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 168,
+          "sampled": 168,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 168,
+          "sampled": 168,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 161,
+          "sampled": 168,
+          "fraction": 0.9583333333333334
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 24,
+      "visibility": {
+        "outward": {
+          "visible": 168,
+          "sampled": 168,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 168,
+          "sampled": 168,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 168,
+          "sampled": 168,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 161,
+          "sampled": 168,
+          "fraction": 0.9583333333333334
+        }
+      }
+    }
+  ]
+}

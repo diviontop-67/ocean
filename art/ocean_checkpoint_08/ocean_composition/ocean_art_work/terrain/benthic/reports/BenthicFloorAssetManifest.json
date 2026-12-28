@@ -1,0 +1,1106 @@
+{
+  "SourcePlanSHA256": "59aea344a9d2d28d3628c84fc2120f81cc3ee2ec381e44a30b2801ba11a5de90",
+  "Scope": "Original flat visual-only regional ground dressing. Actual raw near/LOD binary + fresh Blender reimport, not native deployment. Canonical source floor/route proof separate.",
+  "Assets": [
+    {
+      "Key": "BenthicFloor_SunlitShelf",
+      "Zone": "SunlitShelf",
+      "LOD": 0,
+      "Path": "models/BenthicFloor_SunlitShelf.glb",
+      "SHA256": "ae32bda30f22c48ddf042af14e272784675ad0c1feaacd3bf5e9839b830ee188",
+      "Triangles": 19573,
+      "MaxIndividualMeshTriangles": 4532,
+      "Meshes": 10,
+      "PatchCount": 68,
+      "TileRows": [
+        {
+          "Name": "Benthic_SunlitShelf_Tile_-3_0",
+          "TileOriginRobloxXZ": [
+            -300.0,
+            60.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 563,
+          "Vertices": 412
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_-2_0",
+          "TileOriginRobloxXZ": [
+            -180.0,
+            60.0
+          ],
+          "PatchCount": 4,
+          "Triangles": 1124,
+          "Vertices": 824
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_-2_1",
+          "TileOriginRobloxXZ": [
+            -180.0,
+            180.0
+          ],
+          "PatchCount": 12,
+          "Triangles": 3506,
+          "Vertices": 2600
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_-1_1",
+          "TileOriginRobloxXZ": [
+            -60.0,
+            180.0
+          ],
+          "PatchCount": 12,
+          "Triangles": 3398,
+          "Vertices": 2497
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_-1_2",
+          "TileOriginRobloxXZ": [
+            -60.0,
+            300.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 563,
+          "Vertices": 412
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_0_1",
+          "TileOriginRobloxXZ": [
+            60.0,
+            180.0
+          ],
+          "PatchCount": 5,
+          "Triangles": 1490,
+          "Vertices": 1114
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_0_2",
+          "TileOriginRobloxXZ": [
+            60.0,
+            300.0
+          ],
+          "PatchCount": 3,
+          "Triangles": 860,
+          "Vertices": 637
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_1_0",
+          "TileOriginRobloxXZ": [
+            180.0,
+            60.0
+          ],
+          "PatchCount": 16,
+          "Triangles": 4532,
+          "Vertices": 3321
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_1_1",
+          "TileOriginRobloxXZ": [
+            180.0,
+            180.0
+          ],
+          "PatchCount": 9,
+          "Triangles": 2679,
+          "Vertices": 2003
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_2_0",
+          "TileOriginRobloxXZ": [
+            300.0,
+            60.0
+          ],
+          "PatchCount": 3,
+          "Triangles": 858,
+          "Vertices": 637
+        }
+      ],
+      "FreshReimportActualMeshTriangles": 19573,
+      "FreshReimportActualSamples": 34030
+    },
+    {
+      "Key": "BenthicFloor_SunlitShelf_LOD1",
+      "Zone": "SunlitShelf",
+      "LOD": 1,
+      "Path": "models/BenthicFloor_SunlitShelf_LOD1.glb",
+      "SHA256": "77185a1848f3afd418e51d3337fd947638ca44b2c96537a8f06dfa53b1b10678",
+      "Triangles": 6582,
+      "MaxIndividualMeshTriangles": 1531,
+      "Meshes": 10,
+      "PatchCount": 68,
+      "TileRows": [
+        {
+          "Name": "Benthic_SunlitShelf_Tile_-3_0",
+          "TileOriginRobloxXZ": [
+            -300.0,
+            60.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 193,
+          "Vertices": 146
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_-2_0",
+          "TileOriginRobloxXZ": [
+            -180.0,
+            60.0
+          ],
+          "PatchCount": 4,
+          "Triangles": 382,
+          "Vertices": 292
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_-2_1",
+          "TileOriginRobloxXZ": [
+            -180.0,
+            180.0
+          ],
+          "PatchCount": 12,
+          "Triangles": 1175,
+          "Vertices": 900
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_-1_1",
+          "TileOriginRobloxXZ": [
+            -60.0,
+            180.0
+          ],
+          "PatchCount": 12,
+          "Triangles": 1147,
+          "Vertices": 879
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_-1_2",
+          "TileOriginRobloxXZ": [
+            -60.0,
+            300.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 191,
+          "Vertices": 146
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_0_1",
+          "TileOriginRobloxXZ": [
+            60.0,
+            180.0
+          ],
+          "PatchCount": 5,
+          "Triangles": 495,
+          "Vertices": 383
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_0_2",
+          "TileOriginRobloxXZ": [
+            60.0,
+            300.0
+          ],
+          "PatchCount": 3,
+          "Triangles": 289,
+          "Vertices": 222
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_1_0",
+          "TileOriginRobloxXZ": [
+            180.0,
+            60.0
+          ],
+          "PatchCount": 16,
+          "Triangles": 1531,
+          "Vertices": 1171
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_1_1",
+          "TileOriginRobloxXZ": [
+            180.0,
+            180.0
+          ],
+          "PatchCount": 9,
+          "Triangles": 890,
+          "Vertices": 690
+        },
+        {
+          "Name": "Benthic_SunlitShelf_Tile_2_0",
+          "TileOriginRobloxXZ": [
+            300.0,
+            60.0
+          ],
+          "PatchCount": 3,
+          "Triangles": 289,
+          "Vertices": 222
+        }
+      ],
+      "FreshReimportActualMeshTriangles": 6582,
+      "FreshReimportActualSamples": 11633
+    },
+    {
+      "Key": "BenthicFloor_Rootmaze",
+      "Zone": "Rootmaze",
+      "LOD": 0,
+      "Path": "models/BenthicFloor_Rootmaze.glb",
+      "SHA256": "586ec55277f975d8cd9338caf7e02338637d9b25bdfb88a08481b539399a25c9",
+      "Triangles": 20562,
+      "MaxIndividualMeshTriangles": 4541,
+      "Meshes": 13,
+      "PatchCount": 69,
+      "TileRows": [
+        {
+          "Name": "Benthic_Rootmaze_Tile_-3_0",
+          "TileOriginRobloxXZ": [
+            -300.0,
+            60.0
+          ],
+          "PatchCount": 3,
+          "Triangles": 919,
+          "Vertices": 700
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_-3_1",
+          "TileOriginRobloxXZ": [
+            -300.0,
+            180.0
+          ],
+          "PatchCount": 3,
+          "Triangles": 888,
+          "Vertices": 662
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_-2_1",
+          "TileOriginRobloxXZ": [
+            -180.0,
+            180.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 262,
+          "Vertices": 185
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_-2_2",
+          "TileOriginRobloxXZ": [
+            -180.0,
+            300.0
+          ],
+          "PatchCount": 12,
+          "Triangles": 3463,
+          "Vertices": 2560
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_-1_2",
+          "TileOriginRobloxXZ": [
+            -60.0,
+            300.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 624,
+          "Vertices": 475
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_-1_3",
+          "TileOriginRobloxXZ": [
+            -60.0,
+            420.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 268,
+          "Vertices": 187
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_0_2",
+          "TileOriginRobloxXZ": [
+            60.0,
+            300.0
+          ],
+          "PatchCount": 11,
+          "Triangles": 3325,
+          "Vertices": 2497
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_0_3",
+          "TileOriginRobloxXZ": [
+            60.0,
+            420.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 362,
+          "Vertices": 290
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_1_1",
+          "TileOriginRobloxXZ": [
+            180.0,
+            180.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 559,
+          "Vertices": 410
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_1_2",
+          "TileOriginRobloxXZ": [
+            180.0,
+            300.0
+          ],
+          "PatchCount": 7,
+          "Triangles": 2085,
+          "Vertices": 1551
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_2_0",
+          "TileOriginRobloxXZ": [
+            300.0,
+            60.0
+          ],
+          "PatchCount": 8,
+          "Triangles": 2370,
+          "Vertices": 1774
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_2_1",
+          "TileOriginRobloxXZ": [
+            300.0,
+            180.0
+          ],
+          "PatchCount": 15,
+          "Triangles": 4541,
+          "Vertices": 3426
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_2_2",
+          "TileOriginRobloxXZ": [
+            300.0,
+            300.0
+          ],
+          "PatchCount": 3,
+          "Triangles": 896,
+          "Vertices": 664
+        }
+      ],
+      "FreshReimportActualMeshTriangles": 20562,
+      "FreshReimportActualSamples": 35943
+    },
+    {
+      "Key": "BenthicFloor_Rootmaze_LOD1",
+      "Zone": "Rootmaze",
+      "LOD": 1,
+      "Path": "models/BenthicFloor_Rootmaze_LOD1.glb",
+      "SHA256": "1372e66cdcb62e736ea06653c7fc2f3f0b80f0a6ed2f7092fe1e2d1de43db2c0",
+      "Triangles": 6780,
+      "MaxIndividualMeshTriangles": 1486,
+      "Meshes": 13,
+      "PatchCount": 69,
+      "TileRows": [
+        {
+          "Name": "Benthic_Rootmaze_Tile_-3_0",
+          "TileOriginRobloxXZ": [
+            -300.0,
+            60.0
+          ],
+          "PatchCount": 3,
+          "Triangles": 297,
+          "Vertices": 231
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_-3_1",
+          "TileOriginRobloxXZ": [
+            -300.0,
+            180.0
+          ],
+          "PatchCount": 3,
+          "Triangles": 294,
+          "Vertices": 225
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_-2_1",
+          "TileOriginRobloxXZ": [
+            -180.0,
+            180.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 88,
+          "Vertices": 64
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_-2_2",
+          "TileOriginRobloxXZ": [
+            -180.0,
+            300.0
+          ],
+          "PatchCount": 12,
+          "Triangles": 1159,
+          "Vertices": 888
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_-1_2",
+          "TileOriginRobloxXZ": [
+            -60.0,
+            300.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 201,
+          "Vertices": 155
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_-1_3",
+          "TileOriginRobloxXZ": [
+            -60.0,
+            420.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 93,
+          "Vertices": 70
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_0_2",
+          "TileOriginRobloxXZ": [
+            60.0,
+            300.0
+          ],
+          "PatchCount": 11,
+          "Triangles": 1087,
+          "Vertices": 830
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_0_3",
+          "TileOriginRobloxXZ": [
+            60.0,
+            420.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 113,
+          "Vertices": 91
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_1_1",
+          "TileOriginRobloxXZ": [
+            180.0,
+            180.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 186,
+          "Vertices": 140
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_1_2",
+          "TileOriginRobloxXZ": [
+            180.0,
+            300.0
+          ],
+          "PatchCount": 7,
+          "Triangles": 693,
+          "Vertices": 532
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_2_0",
+          "TileOriginRobloxXZ": [
+            300.0,
+            60.0
+          ],
+          "PatchCount": 8,
+          "Triangles": 782,
+          "Vertices": 602
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_2_1",
+          "TileOriginRobloxXZ": [
+            300.0,
+            180.0
+          ],
+          "PatchCount": 15,
+          "Triangles": 1486,
+          "Vertices": 1149
+        },
+        {
+          "Name": "Benthic_Rootmaze_Tile_2_2",
+          "TileOriginRobloxXZ": [
+            300.0,
+            300.0
+          ],
+          "PatchCount": 3,
+          "Triangles": 301,
+          "Vertices": 231
+        }
+      ],
+      "FreshReimportActualMeshTriangles": 6780,
+      "FreshReimportActualSamples": 11988
+    },
+    {
+      "Key": "BenthicFloor_DeepGrotto",
+      "Zone": "DeepGrotto",
+      "LOD": 0,
+      "Path": "models/BenthicFloor_DeepGrotto.glb",
+      "SHA256": "2a3074b45cbcd8d6c4b98e768911af7d1cb782811841ef7bf8b8d42b27d95671",
+      "Triangles": 29104,
+      "MaxIndividualMeshTriangles": 6002,
+      "Meshes": 20,
+      "PatchCount": 100,
+      "TileRows": [
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-5_0",
+          "TileOriginRobloxXZ": [
+            -540.0,
+            60.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 264,
+          "Vertices": 187
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-5_1",
+          "TileOriginRobloxXZ": [
+            -540.0,
+            180.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 297,
+          "Vertices": 225
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-4_0",
+          "TileOriginRobloxXZ": [
+            -420.0,
+            60.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 297,
+          "Vertices": 225
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-4_1",
+          "TileOriginRobloxXZ": [
+            -420.0,
+            180.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 266,
+          "Vertices": 187
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-3_2",
+          "TileOriginRobloxXZ": [
+            -300.0,
+            300.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 563,
+          "Vertices": 412
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-3_3",
+          "TileOriginRobloxXZ": [
+            -300.0,
+            420.0
+          ],
+          "PatchCount": 4,
+          "Triangles": 1116,
+          "Vertices": 822
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-3_4",
+          "TileOriginRobloxXZ": [
+            -300.0,
+            540.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 362,
+          "Vertices": 290
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-2_3",
+          "TileOriginRobloxXZ": [
+            -180.0,
+            420.0
+          ],
+          "PatchCount": 13,
+          "Triangles": 3662,
+          "Vertices": 2684
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-2_4",
+          "TileOriginRobloxXZ": [
+            -180.0,
+            540.0
+          ],
+          "PatchCount": 4,
+          "Triangles": 1189,
+          "Vertices": 887
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_0_3",
+          "TileOriginRobloxXZ": [
+            60.0,
+            420.0
+          ],
+          "PatchCount": 6,
+          "Triangles": 1715,
+          "Vertices": 1259
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_0_4",
+          "TileOriginRobloxXZ": [
+            60.0,
+            540.0
+          ],
+          "PatchCount": 10,
+          "Triangles": 2878,
+          "Vertices": 2123
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_1_3",
+          "TileOriginRobloxXZ": [
+            180.0,
+            420.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 563,
+          "Vertices": 412
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_2_2",
+          "TileOriginRobloxXZ": [
+            300.0,
+            300.0
+          ],
+          "PatchCount": 8,
+          "Triangles": 2317,
+          "Vertices": 1711
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_2_3",
+          "TileOriginRobloxXZ": [
+            300.0,
+            420.0
+          ],
+          "PatchCount": 20,
+          "Triangles": 6002,
+          "Vertices": 4500
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_2_4",
+          "TileOriginRobloxXZ": [
+            300.0,
+            540.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 264,
+          "Vertices": 185
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_3_0",
+          "TileOriginRobloxXZ": [
+            420.0,
+            60.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 264,
+          "Vertices": 187
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_3_1",
+          "TileOriginRobloxXZ": [
+            420.0,
+            180.0
+          ],
+          "PatchCount": 10,
+          "Triangles": 2906,
+          "Vertices": 2150
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_3_3",
+          "TileOriginRobloxXZ": [
+            420.0,
+            420.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 561,
+          "Vertices": 412
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_4_0",
+          "TileOriginRobloxXZ": [
+            540.0,
+            60.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 360,
+          "Vertices": 290
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_4_1",
+          "TileOriginRobloxXZ": [
+            540.0,
+            180.0
+          ],
+          "PatchCount": 11,
+          "Triangles": 3258,
+          "Vertices": 2432
+        }
+      ],
+      "FreshReimportActualMeshTriangles": 29104,
+      "FreshReimportActualSamples": 50684
+    },
+    {
+      "Key": "BenthicFloor_DeepGrotto_LOD1",
+      "Zone": "DeepGrotto",
+      "LOD": 1,
+      "Path": "models/BenthicFloor_DeepGrotto_LOD1.glb",
+      "SHA256": "77cb2639670c33ec498f7aaf1ba95ae63a2d18b114159403e38a42546161fd8d",
+      "Triangles": 9693,
+      "MaxIndividualMeshTriangles": 1973,
+      "Meshes": 20,
+      "PatchCount": 100,
+      "TileRows": [
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-5_0",
+          "TileOriginRobloxXZ": [
+            -540.0,
+            60.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 91,
+          "Vertices": 70
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-5_1",
+          "TileOriginRobloxXZ": [
+            -540.0,
+            180.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 98,
+          "Vertices": 76
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-4_0",
+          "TileOriginRobloxXZ": [
+            -420.0,
+            60.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 98,
+          "Vertices": 76
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-4_1",
+          "TileOriginRobloxXZ": [
+            -420.0,
+            180.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 93,
+          "Vertices": 70
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-3_2",
+          "TileOriginRobloxXZ": [
+            -300.0,
+            300.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 191,
+          "Vertices": 146
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-3_3",
+          "TileOriginRobloxXZ": [
+            -300.0,
+            420.0
+          ],
+          "PatchCount": 4,
+          "Triangles": 373,
+          "Vertices": 286
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-3_4",
+          "TileOriginRobloxXZ": [
+            -300.0,
+            540.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 113,
+          "Vertices": 91
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-2_3",
+          "TileOriginRobloxXZ": [
+            -180.0,
+            420.0
+          ],
+          "PatchCount": 13,
+          "Triangles": 1242,
+          "Vertices": 949
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_-2_4",
+          "TileOriginRobloxXZ": [
+            -180.0,
+            540.0
+          ],
+          "PatchCount": 4,
+          "Triangles": 392,
+          "Vertices": 301
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_0_3",
+          "TileOriginRobloxXZ": [
+            60.0,
+            420.0
+          ],
+          "PatchCount": 6,
+          "Triangles": 571,
+          "Vertices": 435
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_0_4",
+          "TileOriginRobloxXZ": [
+            60.0,
+            540.0
+          ],
+          "PatchCount": 10,
+          "Triangles": 967,
+          "Vertices": 739
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_1_3",
+          "TileOriginRobloxXZ": [
+            180.0,
+            420.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 191,
+          "Vertices": 146
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_2_2",
+          "TileOriginRobloxXZ": [
+            300.0,
+            300.0
+          ],
+          "PatchCount": 8,
+          "Triangles": 776,
+          "Vertices": 593
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_2_3",
+          "TileOriginRobloxXZ": [
+            300.0,
+            420.0
+          ],
+          "PatchCount": 20,
+          "Triangles": 1973,
+          "Vertices": 1520
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_2_4",
+          "TileOriginRobloxXZ": [
+            300.0,
+            540.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 90,
+          "Vertices": 64
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_3_0",
+          "TileOriginRobloxXZ": [
+            420.0,
+            60.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 93,
+          "Vertices": 70
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_3_1",
+          "TileOriginRobloxXZ": [
+            420.0,
+            180.0
+          ],
+          "PatchCount": 10,
+          "Triangles": 971,
+          "Vertices": 748
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_3_3",
+          "TileOriginRobloxXZ": [
+            420.0,
+            420.0
+          ],
+          "PatchCount": 2,
+          "Triangles": 189,
+          "Vertices": 146
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_4_0",
+          "TileOriginRobloxXZ": [
+            540.0,
+            60.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 113,
+          "Vertices": 91
+        },
+        {
+          "Name": "Benthic_DeepGrotto_Tile_4_1",
+          "TileOriginRobloxXZ": [
+            540.0,
+            180.0
+          ],
+          "PatchCount": 11,
+          "Triangles": 1068,
+          "Vertices": 815
+        }
+      ],
+      "FreshReimportActualMeshTriangles": 9693,
+      "FreshReimportActualSamples": 17125
+    },
+    {
+      "Key": "BenthicFloor_SaltglassReach",
+      "Zone": "SaltglassReach",
+      "LOD": 0,
+      "Path": "models/BenthicFloor_SaltglassReach.glb",
+      "SHA256": "d5a6108e22613670eceedd4c758487380ccd6de9875c04de3a465562a5086f47",
+      "Triangles": 17010,
+      "MaxIndividualMeshTriangles": 8630,
+      "Meshes": 6,
+      "PatchCount": 57,
+      "TileRows": [
+        {
+          "Name": "Benthic_SaltglassReach_Tile_1_-3",
+          "TileOriginRobloxXZ": [
+            180.0,
+            -300.0
+          ],
+          "PatchCount": 4,
+          "Triangles": 1287,
+          "Vertices": 990
+        },
+        {
+          "Name": "Benthic_SaltglassReach_Tile_1_-2",
+          "TileOriginRobloxXZ": [
+            180.0,
+            -180.0
+          ],
+          "PatchCount": 4,
+          "Triangles": 1224,
+          "Vertices": 927
+        },
+        {
+          "Name": "Benthic_SaltglassReach_Tile_2_-3",
+          "TileOriginRobloxXZ": [
+            300.0,
+            -300.0
+          ],
+          "PatchCount": 29,
+          "Triangles": 8630,
+          "Vertices": 6461
+        },
+        {
+          "Name": "Benthic_SaltglassReach_Tile_2_-2",
+          "TileOriginRobloxXZ": [
+            300.0,
+            -180.0
+          ],
+          "PatchCount": 14,
+          "Triangles": 3999,
+          "Vertices": 2928
+        },
+        {
+          "Name": "Benthic_SaltglassReach_Tile_3_-3",
+          "TileOriginRobloxXZ": [
+            420.0,
+            -300.0
+          ],
+          "PatchCount": 5,
+          "Triangles": 1510,
+          "Vertices": 1135
+        },
+        {
+          "Name": "Benthic_SaltglassReach_Tile_3_-2",
+          "TileOriginRobloxXZ": [
+            420.0,
+            -180.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 360,
+          "Vertices": 290
+        }
+      ],
+      "FreshReimportActualMeshTriangles": 17010,
+      "FreshReimportActualSamples": 29741
+    },
+    {
+      "Key": "BenthicFloor_SaltglassReach_LOD1",
+      "Zone": "SaltglassReach",
+      "LOD": 1,
+      "Path": "models/BenthicFloor_SaltglassReach_LOD1.glb",
+      "SHA256": "6a40429fc53e609de861fbb8a2b365658c65a92c5e62dee8f35149aa3719aa73",
+      "Triangles": 5603,
+      "MaxIndividualMeshTriangles": 2846,
+      "Meshes": 6,
+      "PatchCount": 57,
+      "TileRows": [
+        {
+          "Name": "Benthic_SaltglassReach_Tile_1_-3",
+          "TileOriginRobloxXZ": [
+            180.0,
+            -300.0
+          ],
+          "PatchCount": 4,
+          "Triangles": 414,
+          "Vertices": 322
+        },
+        {
+          "Name": "Benthic_SaltglassReach_Tile_1_-2",
+          "TileOriginRobloxXZ": [
+            180.0,
+            -180.0
+          ],
+          "PatchCount": 4,
+          "Triangles": 404,
+          "Vertices": 313
+        },
+        {
+          "Name": "Benthic_SaltglassReach_Tile_2_-3",
+          "TileOriginRobloxXZ": [
+            300.0,
+            -300.0
+          ],
+          "PatchCount": 29,
+          "Triangles": 2846,
+          "Vertices": 2192
+        },
+        {
+          "Name": "Benthic_SaltglassReach_Tile_2_-2",
+          "TileOriginRobloxXZ": [
+            300.0,
+            -180.0
+          ],
+          "PatchCount": 14,
+          "Triangles": 1338,
+          "Vertices": 1010
+        },
+        {
+          "Name": "Benthic_SaltglassReach_Tile_3_-3",
+          "TileOriginRobloxXZ": [
+            420.0,
+            -300.0
+          ],
+          "PatchCount": 5,
+          "Triangles": 490,
+          "Vertices": 374
+        },
+        {
+          "Name": "Benthic_SaltglassReach_Tile_3_-2",
+          "TileOriginRobloxXZ": [
+            420.0,
+            -180.0
+          ],
+          "PatchCount": 1,
+          "Triangles": 111,
+          "Vertices": 91
+        }
+      ],
+      "FreshReimportActualMeshTriangles": 5603,
+      "FreshReimportActualSamples": 9905
+    }
+  ]
+}

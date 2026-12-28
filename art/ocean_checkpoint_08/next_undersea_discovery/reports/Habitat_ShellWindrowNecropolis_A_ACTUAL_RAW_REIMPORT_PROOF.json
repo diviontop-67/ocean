@@ -1,0 +1,215 @@
+{
+  "Family": "Habitat_ShellWindrowNecropolis_A",
+  "DistinctOriginalFamilyCount": 1,
+  "ActualVariantCount": 2,
+  "SourceOnly": true,
+  "NearLODReductionFraction": 0.6693889045339341,
+  "Rows": [
+    {
+      "Key": "Habitat_ShellWindrowNecropolis_A",
+      "RawPath": "models/Habitat_ShellWindrowNecropolis_A.glb",
+      "RawSHA256": "63de690a91e4c68ddf99356aa3417bc882f6e0fb0cb7b968d27228dda7b8ea3d",
+      "RawBytes": 1025604,
+      "ActualMeshLeaves": 7,
+      "ActualTriangles": 14204,
+      "MaxIndividualMeshTriangles": 5312,
+      "ActualImportedBlenderBounds": [
+        [
+          -9.993304252624512,
+          -3.0584352016448975,
+          -0.03999999910593033
+        ],
+        [
+          9.911051750183105,
+          2.543426275253296,
+          6.689791202545166
+        ]
+      ],
+      "ActualImportedRobloxBounds": [
+        [
+          -9.993304252624512,
+          -0.03999999910593033,
+          -2.543426275253296
+        ],
+        [
+          9.911051750183105,
+          6.689791202545166,
+          3.0584352016448975
+        ]
+      ],
+      "ActualHorizontalVertexRadius": 10.091979643028086,
+      "ActualGeometryRows": [
+        {
+          "Name": "Ancient_Scallop_Fan_Half",
+          "ActualTriangles": 2156,
+          "UVLayers": 1,
+          "ActualMaterials": 7,
+          "ActualRawVertices": 4270,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        },
+        {
+          "Name": "Fossil_Coiled_Gastropod_OpenMouth",
+          "ActualTriangles": 5312,
+          "UVLayers": 1,
+          "ActualMaterials": 8,
+          "ActualRawVertices": 10580,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        },
+        {
+          "Name": "Broken_Turret_Shell_Whorled",
+          "ActualTriangles": 2820,
+          "UVLayers": 1,
+          "ActualMaterials": 6,
+          "ActualRawVertices": 5600,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        },
+        {
+          "Name": "Irregular_Ancient_Shell_Derived_Bed",
+          "ActualTriangles": 288,
+          "UVLayers": 1,
+          "ActualMaterials": 2,
+          "ActualRawVertices": 720,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        },
+        {
+          "Name": "Distinct_Fractured_Shell_Shards",
+          "ActualTriangles": 2772,
+          "UVLayers": 1,
+          "ActualMaterials": 7,
+          "ActualRawVertices": 5400,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        },
+        {
+          "Name": "Warm_Coralline_Encrustation",
+          "ActualTriangles": 576,
+          "UVLayers": 1,
+          "ActualMaterials": 4,
+          "ActualRawVertices": 1161,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        },
+        {
+          "Name": "Dark_Organic_Algal_Accents",
+          "ActualTriangles": 280,
+          "UVLayers": 1,
+          "ActualMaterials": 2,
+          "ActualRawVertices": 700,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        }
+      ],
+      "FreshGLTFImportPASS": true,
+      "NativeVerified": false,
+      "RealUVAndSolidMaterials": true,
+      "NativeCollisionOrAuthorityActivated": false
+    },
+    {
+      "Key": "Habitat_ShellWindrowNecropolis_A_LOD1",
+      "RawPath": "models/Habitat_ShellWindrowNecropolis_A_LOD1.glb",
+      "RawSHA256": "804f1b92be7e880d6fba3b6cf72b491cad21eb6fcd2c2270299efce4b8f2d5b1",
+      "RawBytes": 360020,
+      "ActualMeshLeaves": 7,
+      "ActualTriangles": 4696,
+      "MaxIndividualMeshTriangles": 1440,
+      "ActualImportedBlenderBounds": [
+        [
+          -10.242011070251465,
+          -3.252786874771118,
+          -0.03999999910593033
+        ],
+        [
+          9.925067901611328,
+          2.7570836544036865,
+          6.74853515625
+        ]
+      ],
+      "ActualImportedRobloxBounds": [
+        [
+          -10.242011070251465,
+          -0.03999999910593033,
+          -2.7570836544036865
+        ],
+        [
+          9.925067901611328,
+          6.74853515625,
+          3.252786874771118
+        ]
+      ],
+      "ActualHorizontalVertexRadius": 10.405211591414217,
+      "ActualGeometryRows": [
+        {
+          "Name": "Ancient_Scallop_Fan_Half_LOD1",
+          "ActualTriangles": 572,
+          "UVLayers": 1,
+          "ActualMaterials": 7,
+          "ActualRawVertices": 1126,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        },
+        {
+          "Name": "Fossil_Coiled_Gastropod_OpenMouth_LOD1",
+          "ActualTriangles": 1440,
+          "UVLayers": 1,
+          "ActualMaterials": 8,
+          "ActualRawVertices": 2848,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        },
+        {
+          "Name": "Broken_Turret_Shell_Whorled_LOD1",
+          "ActualTriangles": 828,
+          "UVLayers": 1,
+          "ActualMaterials": 6,
+          "ActualRawVertices": 1630,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        },
+        {
+          "Name": "Irregular_Ancient_Shell_Derived_Bed_LOD1",
+          "ActualTriangles": 180,
+          "UVLayers": 1,
+          "ActualMaterials": 2,
+          "ActualRawVertices": 450,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        },
+        {
+          "Name": "Distinct_Fractured_Shell_Shards_LOD1",
+          "ActualTriangles": 1116,
+          "UVLayers": 1,
+          "ActualMaterials": 6,
+          "ActualRawVertices": 2164,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        },
+        {
+          "Name": "Warm_Coralline_Encrustation_LOD1",
+          "ActualTriangles": 360,
+          "UVLayers": 1,
+          "ActualMaterials": 4,
+          "ActualRawVertices": 729,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        },
+        {
+          "Name": "Dark_Organic_Algal_Accents_LOD1",
+          "ActualTriangles": 200,
+          "UVLayers": 1,
+          "ActualMaterials": 2,
+          "ActualRawVertices": 500,
+          "WeldedNonManifoldEdges": 0,
+          "ZeroAreaFaces": 0
+        }
+      ],
+      "FreshGLTFImportPASS": true,
+      "NativeVerified": false,
+      "RealUVAndSolidMaterials": true,
+      "NativeCollisionOrAuthorityActivated": false
+    }
+  ]
+}

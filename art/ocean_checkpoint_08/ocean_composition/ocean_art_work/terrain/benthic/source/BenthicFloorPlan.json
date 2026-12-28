@@ -1,0 +1,5894 @@
+{
+  "Scope": "Actual original broad visual-only benthic floor cover. No native collision, loot, vegetation interaction, spawn or terrain change. Plan uses canonical true supported constant floor, exact zone, existing route/habitat/model source anchors. Floor collision margin .25 unchanged.",
+  "SourceCommit": "334ec9bc2c0b815fe2ed2ac3c9e9ac89ce85fc56",
+  "Counts": {
+    "SunlitShelf": 68,
+    "Rootmaze": 69,
+    "DeepGrotto": 100,
+    "SaltglassReach": 57
+  },
+  "Patches": [
+    {
+      "Id": "BenthicPatch_0001",
+      "Zone": "SunlitShelf",
+      "Position": [
+        229.252,
+        -27.0,
+        47.484
+      ],
+      "Radius": 11.128,
+      "AxisRatio": 0.7230451391039797,
+      "YawWorldDeg": 182.75131216274488,
+      "Kind": "AlgaeVeil",
+      "Seed": 1968153048,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0002",
+      "Zone": "SunlitShelf",
+      "Position": [
+        205.891,
+        -27.0,
+        31.859
+      ],
+      "Radius": 8.091,
+      "AxisRatio": 0.7219211276782614,
+      "YawWorldDeg": 177.06213774282062,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1439178735,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0003",
+      "Zone": "SunlitShelf",
+      "Position": [
+        217.305,
+        -27.0,
+        40.672
+      ],
+      "Radius": 3.603,
+      "AxisRatio": 0.46835069503677507,
+      "YawWorldDeg": 169.12106877784538,
+      "Kind": "MineralRibbon",
+      "Seed": 1597160317,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0004",
+      "Zone": "SunlitShelf",
+      "Position": [
+        194.622,
+        -27.0,
+        49.671
+      ],
+      "Radius": 11.292,
+      "AxisRatio": 0.693611370475337,
+      "YawWorldDeg": 129.79860155021208,
+      "Kind": "ShellMineralBed",
+      "Seed": 890154287,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0005",
+      "Zone": "SunlitShelf",
+      "Position": [
+        220.692,
+        -27.0,
+        64.312
+      ],
+      "Radius": 8.068,
+      "AxisRatio": 0.8044800645988256,
+      "YawWorldDeg": 140.3459104479728,
+      "Kind": "MineralRibbon",
+      "Seed": 1201260366,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0006",
+      "Zone": "SunlitShelf",
+      "Position": [
+        195.066,
+        -27.0,
+        69.932
+      ],
+      "Radius": 8.874,
+      "AxisRatio": 0.5266331502009299,
+      "YawWorldDeg": 137.531114397702,
+      "Kind": "ShellMineralBed",
+      "Seed": 1737997710,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0007",
+      "Zone": "SunlitShelf",
+      "Position": [
+        201.526,
+        -27.0,
+        90.459
+      ],
+      "Radius": 8.479,
+      "AxisRatio": 0.6898424254341944,
+      "YawWorldDeg": 72.872615457066,
+      "Kind": "ShellMineralBed",
+      "Seed": 932816562,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0008",
+      "Zone": "SunlitShelf",
+      "Position": [
+        224.735,
+        -27.0,
+        85.435
+      ],
+      "Radius": 6.794,
+      "AxisRatio": 0.6489616329183265,
+      "YawWorldDeg": 75.09939999049503,
+      "Kind": "MineralRibbon",
+      "Seed": 1418896312,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0009",
+      "Zone": "SunlitShelf",
+      "Position": [
+        224.731,
+        -27.0,
+        100.265
+      ],
+      "Radius": 10.758,
+      "AxisRatio": 0.5358500474066628,
+      "YawWorldDeg": 117.20148099916436,
+      "Kind": "MineralRibbon",
+      "Seed": 1792779174,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0010",
+      "Zone": "SunlitShelf",
+      "Position": [
+        204.77,
+        -27.0,
+        107.181
+      ],
+      "Radius": 7.246,
+      "AxisRatio": 0.5561618507628948,
+      "YawWorldDeg": 87.77885075572847,
+      "Kind": "ShellMineralBed",
+      "Seed": 40661087,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0011",
+      "Zone": "SunlitShelf",
+      "Position": [
+        206.812,
+        -27.0,
+        118.797
+      ],
+      "Radius": 7.084,
+      "AxisRatio": 0.6802747150716709,
+      "YawWorldDeg": 102.51464925448163,
+      "Kind": "ShellMineralBed",
+      "Seed": 1479163381,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0012",
+      "Zone": "SunlitShelf",
+      "Position": [
+        230.745,
+        -27.0,
+        115.235
+      ],
+      "Radius": 9.771,
+      "AxisRatio": 0.6547681671281921,
+      "YawWorldDeg": 96.28011685223494,
+      "Kind": "MineralRibbon",
+      "Seed": 657681400,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0013",
+      "Zone": "SunlitShelf",
+      "Position": [
+        209.841,
+        -27.0,
+        143.921
+      ],
+      "Radius": 11.039,
+      "AxisRatio": 0.7182178131643433,
+      "YawWorldDeg": 69.02457787497192,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1057899020,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0014",
+      "Zone": "Rootmaze",
+      "Position": [
+        254.297,
+        -55.0,
+        185.038
+      ],
+      "Radius": 7.622,
+      "AxisRatio": 0.5844844865905605,
+      "YawWorldDeg": 55.21446838289146,
+      "Kind": "AlgaeVeil",
+      "Seed": 500080843,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0015",
+      "Zone": "Rootmaze",
+      "Position": [
+        242.627,
+        -55.0,
+        186.903
+      ],
+      "Radius": 5.483,
+      "AxisRatio": 0.41897570155114683,
+      "YawWorldDeg": 38.949396743795745,
+      "Kind": "MineralRibbon",
+      "Seed": 556103010,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0016",
+      "Zone": "Rootmaze",
+      "Position": [
+        237.055,
+        -55.0,
+        204.604
+      ],
+      "Radius": 6.553,
+      "AxisRatio": 0.6008758942975627,
+      "YawWorldDeg": 43.2705161114269,
+      "Kind": "AlgaeVeil",
+      "Seed": 648171064,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0017",
+      "Zone": "Rootmaze",
+      "Position": [
+        253.141,
+        -55.0,
+        196.103
+      ],
+      "Radius": 7.165,
+      "AxisRatio": 0.7579695973629182,
+      "YawWorldDeg": 32.394154362126436,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 2053239822,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0018",
+      "Zone": "Rootmaze",
+      "Position": [
+        240.348,
+        -55.0,
+        220.699
+      ],
+      "Radius": 11.13,
+      "AxisRatio": 0.7238892032117781,
+      "YawWorldDeg": 132.6487005519735,
+      "Kind": "ShellMineralBed",
+      "Seed": 355905328,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0019",
+      "Zone": "Rootmaze",
+      "Position": [
+        265.831,
+        -55.0,
+        217.533
+      ],
+      "Radius": 7.541,
+      "AxisRatio": 0.7554716795863827,
+      "YawWorldDeg": 129.63347412419355,
+      "Kind": "MineralRibbon",
+      "Seed": 2035762311,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0020",
+      "Zone": "Rootmaze",
+      "Position": [
+        237.9,
+        -55.0,
+        238.602
+      ],
+      "Radius": 7.71,
+      "AxisRatio": 0.7367919334007001,
+      "YawWorldDeg": 49.08470208060858,
+      "Kind": "ShellMineralBed",
+      "Seed": 1209985109,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0021",
+      "Zone": "Rootmaze",
+      "Position": [
+        260.872,
+        -55.0,
+        242.898
+      ],
+      "Radius": 6.242,
+      "AxisRatio": 0.7139835531129202,
+      "YawWorldDeg": 67.42646242764332,
+      "Kind": "MineralRibbon",
+      "Seed": 414835628,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0022",
+      "Zone": "Rootmaze",
+      "Position": [
+        232.507,
+        -55.0,
+        260.746
+      ],
+      "Radius": 6.795,
+      "AxisRatio": 0.7892406378628788,
+      "YawWorldDeg": 107.37444845811982,
+      "Kind": "MineralRibbon",
+      "Seed": 583085708,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0023",
+      "Zone": "Rootmaze",
+      "Position": [
+        246.828,
+        -55.0,
+        260.06
+      ],
+      "Radius": 6.272,
+      "AxisRatio": 0.6081585421156758,
+      "YawWorldDeg": 121.55685204644577,
+      "Kind": "MineralRibbon",
+      "Seed": 1548196342,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0024",
+      "Zone": "Rootmaze",
+      "Position": [
+        237.972,
+        -55.0,
+        285.795
+      ],
+      "Radius": 8.032,
+      "AxisRatio": 0.5791969898046502,
+      "YawWorldDeg": 88.4409396222518,
+      "Kind": "MineralRibbon",
+      "Seed": 1206677365,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0025",
+      "Zone": "DeepGrotto",
+      "Position": [
+        294.08,
+        -125.0,
+        338.786
+      ],
+      "Radius": 8.072,
+      "AxisRatio": 0.8920391060531301,
+      "YawWorldDeg": 47.18792533881268,
+      "Kind": "MineralRibbon",
+      "Seed": 372295412,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0026",
+      "Zone": "DeepGrotto",
+      "Position": [
+        271.752,
+        -125.0,
+        342.656
+      ],
+      "Radius": 6.875,
+      "AxisRatio": 0.5217137186927056,
+      "YawWorldDeg": 70.71908110815514,
+      "Kind": "ShellMineralBed",
+      "Seed": 1902587296,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0027",
+      "Zone": "DeepGrotto",
+      "Position": [
+        265.3,
+        -125.0,
+        353.544
+      ],
+      "Radius": 6.735,
+      "AxisRatio": 0.6501210030575789,
+      "YawWorldDeg": 37.144689393218314,
+      "Kind": "MineralRibbon",
+      "Seed": 1762378117,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0028",
+      "Zone": "DeepGrotto",
+      "Position": [
+        290.83,
+        -125.0,
+        355.988
+      ],
+      "Radius": 11.231,
+      "AxisRatio": 0.7785133273664633,
+      "YawWorldDeg": 30.90739286621299,
+      "Kind": "ShellMineralBed",
+      "Seed": 398012475,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0029",
+      "Zone": "DeepGrotto",
+      "Position": [
+        265.936,
+        -125.0,
+        367.572
+      ],
+      "Radius": 6.805,
+      "AxisRatio": 0.6466883082212753,
+      "YawWorldDeg": 81.18734009869868,
+      "Kind": "AlgaeVeil",
+      "Seed": 966472496,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0030",
+      "Zone": "DeepGrotto",
+      "Position": [
+        294.002,
+        -125.0,
+        370.089
+      ],
+      "Radius": 8.721,
+      "AxisRatio": 0.6056166540013913,
+      "YawWorldDeg": 55.933963888693214,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 172796872,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0031",
+      "Zone": "DeepGrotto",
+      "Position": [
+        293.759,
+        -125.0,
+        383.835
+      ],
+      "Radius": 6.552,
+      "AxisRatio": 0.8605144677608163,
+      "YawWorldDeg": 112.56111563321,
+      "Kind": "AlgaeVeil",
+      "Seed": 218477443,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0032",
+      "Zone": "DeepGrotto",
+      "Position": [
+        265.276,
+        -125.0,
+        381.158
+      ],
+      "Radius": 9.165,
+      "AxisRatio": 0.6238809597366419,
+      "YawWorldDeg": 129.6094189082337,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1373443418,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0033",
+      "Zone": "DeepGrotto",
+      "Position": [
+        279.61,
+        -125.0,
+        383.258
+      ],
+      "Radius": 5.948,
+      "AxisRatio": 0.4575603361226431,
+      "YawWorldDeg": 115.09360280340765,
+      "Kind": "MineralRibbon",
+      "Seed": 1594611995,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0034",
+      "Zone": "DeepGrotto",
+      "Position": [
+        267.954,
+        -125.0,
+        396.336
+      ],
+      "Radius": 10.183,
+      "AxisRatio": 0.6644202651989164,
+      "YawWorldDeg": 86.49107653740319,
+      "Kind": "ShellMineralBed",
+      "Seed": 1876061062,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0035",
+      "Zone": "DeepGrotto",
+      "Position": [
+        276.163,
+        -125.0,
+        416.918
+      ],
+      "Radius": 8.355,
+      "AxisRatio": 0.6997883023696692,
+      "YawWorldDeg": 77.75934602316607,
+      "Kind": "AlgaeVeil",
+      "Seed": 1723064830,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0036",
+      "Zone": "DeepGrotto",
+      "Position": [
+        301.097,
+        -125.0,
+        408.644
+      ],
+      "Radius": 7.994,
+      "AxisRatio": 0.6854220816683106,
+      "YawWorldDeg": 57.450281592423934,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 445820033,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0037",
+      "Zone": "DeepGrotto",
+      "Position": [
+        310.136,
+        -125.0,
+        428.602
+      ],
+      "Radius": 9.377,
+      "AxisRatio": 0.52964803072225,
+      "YawWorldDeg": 112.7849879989493,
+      "Kind": "MineralRibbon",
+      "Seed": 978526339,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0038",
+      "Zone": "DeepGrotto",
+      "Position": [
+        285.152,
+        -125.0,
+        437.046
+      ],
+      "Radius": 10.788,
+      "AxisRatio": 0.5710769616450521,
+      "YawWorldDeg": 122.65890366225324,
+      "Kind": "ShellMineralBed",
+      "Seed": 1710408247,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0039",
+      "Zone": "DeepGrotto",
+      "Position": [
+        291.115,
+        -125.0,
+        451.589
+      ],
+      "Radius": 7.623,
+      "AxisRatio": 0.5442723247700847,
+      "YawWorldDeg": 60.530371945621646,
+      "Kind": "MineralRibbon",
+      "Seed": 1474370773,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0040",
+      "Zone": "DeepGrotto",
+      "Position": [
+        316.539,
+        -125.0,
+        443.712
+      ],
+      "Radius": 8.882,
+      "AxisRatio": 0.764682593216111,
+      "YawWorldDeg": 61.80768149461885,
+      "Kind": "ShellMineralBed",
+      "Seed": 767383228,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0041",
+      "Zone": "DeepGrotto",
+      "Position": [
+        301.592,
+        -125.0,
+        447.474
+      ],
+      "Radius": 4.095,
+      "AxisRatio": 0.45871775584619956,
+      "YawWorldDeg": 68.96622101558692,
+      "Kind": "MineralRibbon",
+      "Seed": 443030380,
+      "SourceAnchor": "East expedition descent",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0042",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -134.022,
+        -27.0,
+        137.222
+      ],
+      "Radius": 6.947,
+      "AxisRatio": 0.5890269135635143,
+      "YawWorldDeg": 116.5461128051221,
+      "Kind": "ShellMineralBed",
+      "Seed": 2031318022,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0043",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -160.811,
+        -27.0,
+        128.57
+      ],
+      "Radius": 10.042,
+      "AxisRatio": 0.5421914706685463,
+      "YawWorldDeg": 113.82187046762076,
+      "Kind": "MineralRibbon",
+      "Seed": 2042383675,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0044",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -147.052,
+        -27.0,
+        132.073
+      ],
+      "Radius": 4.766,
+      "AxisRatio": 0.4130800484703282,
+      "YawWorldDeg": 108.93378808257702,
+      "Kind": "MineralRibbon",
+      "Seed": 1596750582,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0045",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -163.544,
+        -27.0,
+        150.755
+      ],
+      "Radius": 7.778,
+      "AxisRatio": 0.6364767010360664,
+      "YawWorldDeg": 78.14651941726989,
+      "Kind": "ShellMineralBed",
+      "Seed": 1474863112,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0046",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -142.193,
+        -27.0,
+        155.181
+      ],
+      "Radius": 10.173,
+      "AxisRatio": 0.7470468693801889,
+      "YawWorldDeg": 85.41133952765173,
+      "Kind": "MineralRibbon",
+      "Seed": 170581486,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0047",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -150.481,
+        -27.0,
+        177.44
+      ],
+      "Radius": 8.94,
+      "AxisRatio": 0.8589491135759771,
+      "YawWorldDeg": 90.34832473352691,
+      "Kind": "AlgaeVeil",
+      "Seed": 1870674063,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0048",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -172.947,
+        -27.0,
+        168.777
+      ],
+      "Radius": 7.925,
+      "AxisRatio": 0.9056589075013058,
+      "YawWorldDeg": 65.13273657468588,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 2183438,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0049",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -160.783,
+        -27.0,
+        172.716
+      ],
+      "Radius": 5.177,
+      "AxisRatio": 0.6195324723446864,
+      "YawWorldDeg": 70.95322105112706,
+      "Kind": "MineralRibbon",
+      "Seed": 1205277241,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0050",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -180.927,
+        -27.0,
+        186.918
+      ],
+      "Radius": 6.446,
+      "AxisRatio": 0.6225529435730264,
+      "YawWorldDeg": 99.49042812620786,
+      "Kind": "ShellMineralBed",
+      "Seed": 670881077,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0051",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -152.491,
+        -27.0,
+        194.293
+      ],
+      "Radius": 6.619,
+      "AxisRatio": 0.8170459779001089,
+      "YawWorldDeg": 113.65641863766929,
+      "Kind": "MineralRibbon",
+      "Seed": 647116959,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0052",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -157.283,
+        -27.0,
+        210.381
+      ],
+      "Radius": 6.499,
+      "AxisRatio": 0.7534959183809016,
+      "YawWorldDeg": 118.7605717812325,
+      "Kind": "ShellMineralBed",
+      "Seed": 740947397,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0053",
+      "Zone": "Rootmaze",
+      "Position": [
+        -198.271,
+        -55.0,
+        245.507
+      ],
+      "Radius": 10.575,
+      "AxisRatio": 0.5381376122970842,
+      "YawWorldDeg": 68.30648067363416,
+      "Kind": "AlgaeVeil",
+      "Seed": 1041225076,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0054",
+      "Zone": "Rootmaze",
+      "Position": [
+        -173.954,
+        -55.0,
+        253.486
+      ],
+      "Radius": 6.244,
+      "AxisRatio": 0.7504189313929119,
+      "YawWorldDeg": 78.9180419894379,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1464000085,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0055",
+      "Zone": "Rootmaze",
+      "Position": [
+        -181.362,
+        -55.0,
+        268.276
+      ],
+      "Radius": 9.958,
+      "AxisRatio": 0.5259145664073493,
+      "YawWorldDeg": 148.73448419062225,
+      "Kind": "MineralRibbon",
+      "Seed": 965992652,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0056",
+      "Zone": "Rootmaze",
+      "Position": [
+        -198.72,
+        -55.0,
+        260.373
+      ],
+      "Radius": 8.298,
+      "AxisRatio": 0.8705631230657582,
+      "YawWorldDeg": 167.11897226669075,
+      "Kind": "ShellMineralBed",
+      "Seed": 377956826,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0057",
+      "Zone": "Rootmaze",
+      "Position": [
+        -207.065,
+        -55.0,
+        273.504
+      ],
+      "Radius": 6.597,
+      "AxisRatio": 0.531750192571868,
+      "YawWorldDeg": 72.37869823807353,
+      "Kind": "MineralRibbon",
+      "Seed": 1044296664,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0058",
+      "Zone": "Rootmaze",
+      "Position": [
+        -194.996,
+        -55.0,
+        276.238
+      ],
+      "Radius": 3.929,
+      "AxisRatio": 0.5997674980243202,
+      "YawWorldDeg": 72.64532794813746,
+      "Kind": "MineralRibbon",
+      "Seed": 1615091886,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0059",
+      "Zone": "Rootmaze",
+      "Position": [
+        -186.155,
+        -55.0,
+        299.12
+      ],
+      "Radius": 6.579,
+      "AxisRatio": 0.814481786733002,
+      "YawWorldDeg": 146.18890966606395,
+      "Kind": "ShellMineralBed",
+      "Seed": 66679388,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0060",
+      "Zone": "Rootmaze",
+      "Position": [
+        -214.492,
+        -55.0,
+        288.072
+      ],
+      "Radius": 8.695,
+      "AxisRatio": 0.6438039030906941,
+      "YawWorldDeg": 132.26351406740105,
+      "Kind": "MineralRibbon",
+      "Seed": 560929800,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0061",
+      "Zone": "Rootmaze",
+      "Position": [
+        -193.136,
+        -55.0,
+        309.485
+      ],
+      "Radius": 8.338,
+      "AxisRatio": 0.608647379032834,
+      "YawWorldDeg": 82.74731481261283,
+      "Kind": "AlgaeVeil",
+      "Seed": 1406439365,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0062",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -209.625,
+        -125.0,
+        394.175
+      ],
+      "Radius": 9.677,
+      "AxisRatio": 0.9047503815114101,
+      "YawWorldDeg": 87.85387667874124,
+      "Kind": "MineralRibbon",
+      "Seed": 1770243948,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0063",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -232.254,
+        -125.0,
+        387.837
+      ],
+      "Radius": 10.3,
+      "AxisRatio": 0.8114543183811362,
+      "YawWorldDeg": 81.33026116069412,
+      "Kind": "ShellMineralBed",
+      "Seed": 221603344,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0064",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -233.513,
+        -125.0,
+        401.813
+      ],
+      "Radius": 8.315,
+      "AxisRatio": 0.6725710025963885,
+      "YawWorldDeg": 65.47860437392168,
+      "Kind": "MineralRibbon",
+      "Seed": 517514827,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0065",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -208.44,
+        -125.0,
+        409.686
+      ],
+      "Radius": 8.879,
+      "AxisRatio": 0.6478714005811854,
+      "YawWorldDeg": 70.63136847968461,
+      "Kind": "ShellMineralBed",
+      "Seed": 622084751,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0066",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -221.56,
+        -125.0,
+        405.923
+      ],
+      "Radius": 4.235,
+      "AxisRatio": 0.3774836345907751,
+      "YawWorldDeg": 72.635788608729,
+      "Kind": "MineralRibbon",
+      "Seed": 918720709,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0067",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -212.438,
+        -125.0,
+        422.963
+      ],
+      "Radius": 10.236,
+      "AxisRatio": 0.5516795758080351,
+      "YawWorldDeg": 104.96320466198121,
+      "Kind": "ShellMineralBed",
+      "Seed": 801357165,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0068",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -234.607,
+        -125.0,
+        416.874
+      ],
+      "Radius": 9.632,
+      "AxisRatio": 0.5911623663204397,
+      "YawWorldDeg": 89.15829298475983,
+      "Kind": "MineralRibbon",
+      "Seed": 912443086,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0069",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -223.723,
+        -125.0,
+        421.061
+      ],
+      "Radius": 4.856,
+      "AxisRatio": 0.5733774125446398,
+      "YawWorldDeg": 99.62949555013387,
+      "Kind": "MineralRibbon",
+      "Seed": 86410122,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0070",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -239.546,
+        -125.0,
+        437.754
+      ],
+      "Radius": 10.159,
+      "AxisRatio": 0.8757708895840959,
+      "YawWorldDeg": 123.59146215058479,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 660008304,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0071",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -214.177,
+        -125.0,
+        443.349
+      ],
+      "Radius": 8.059,
+      "AxisRatio": 0.5655358304752096,
+      "YawWorldDeg": 127.66622265895515,
+      "Kind": "AlgaeVeil",
+      "Seed": 1909994731,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0072",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -220.614,
+        -125.0,
+        463.696
+      ],
+      "Radius": 7.786,
+      "AxisRatio": 0.5399270647014554,
+      "YawWorldDeg": 81.40517082455536,
+      "Kind": "MineralRibbon",
+      "Seed": 1107828450,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0073",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -243.97,
+        -125.0,
+        454.023
+      ],
+      "Radius": 11.057,
+      "AxisRatio": 0.6930998128160522,
+      "YawWorldDeg": 87.80127513260578,
+      "Kind": "ShellMineralBed",
+      "Seed": 217810559,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0074",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -226.325,
+        -125.0,
+        483.286
+      ],
+      "Radius": 6.703,
+      "AxisRatio": 0.8460514787552942,
+      "YawWorldDeg": 132.57020843849256,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 40693057,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0075",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -248.692,
+        -125.0,
+        477.465
+      ],
+      "Radius": 8.822,
+      "AxisRatio": 0.6747178334413927,
+      "YawWorldDeg": 128.36812992583717,
+      "Kind": "AlgaeVeil",
+      "Seed": 1999739528,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0076",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -253.027,
+        -125.0,
+        493.071
+      ],
+      "Radius": 9.666,
+      "AxisRatio": 0.8462028905712647,
+      "YawWorldDeg": 169.07311471510616,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 2058193976,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0077",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -231.087,
+        -125.0,
+        501.342
+      ],
+      "Radius": 7.141,
+      "AxisRatio": 0.7075968699641058,
+      "YawWorldDeg": 168.6610866152023,
+      "Kind": "AlgaeVeil",
+      "Seed": 1026391783,
+      "SourceAnchor": "West expedition descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0078",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -14.211,
+        -27.0,
+        190.208
+      ],
+      "Radius": 7.524,
+      "AxisRatio": 0.5314911225914646,
+      "YawWorldDeg": 92.04646210057591,
+      "Kind": "MineralRibbon",
+      "Seed": 1178689966,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0079",
+      "Zone": "SunlitShelf",
+      "Position": [
+        11.759,
+        -27.0,
+        213.626
+      ],
+      "Radius": 10.774,
+      "AxisRatio": 0.7937999326189094,
+      "YawWorldDeg": 126.09410003099174,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1822507543,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0080",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -13.798,
+        -27.0,
+        214.732
+      ],
+      "Radius": 11.017,
+      "AxisRatio": 0.6109476589328495,
+      "YawWorldDeg": 142.84435932174281,
+      "Kind": "AlgaeVeil",
+      "Seed": 967109205,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0081",
+      "Zone": "SunlitShelf",
+      "Position": [
+        0.0,
+        -27.0,
+        211.811
+      ],
+      "Radius": 3.874,
+      "AxisRatio": 0.5239935914321616,
+      "YawWorldDeg": 139.024462111936,
+      "Kind": "MineralRibbon",
+      "Seed": 1105753189,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0082",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -12.62,
+        -27.0,
+        229.066
+      ],
+      "Radius": 8.232,
+      "AxisRatio": 0.7027742578569782,
+      "YawWorldDeg": 111.37495159528494,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1449342423,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0083",
+      "Zone": "SunlitShelf",
+      "Position": [
+        17.924,
+        -27.0,
+        244.361
+      ],
+      "Radius": 7.734,
+      "AxisRatio": 0.7725220681445271,
+      "YawWorldDeg": 103.74652787474625,
+      "Kind": "ShellMineralBed",
+      "Seed": 480978701,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0084",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -5.412,
+        -27.0,
+        249.835
+      ],
+      "Radius": 10.97,
+      "AxisRatio": 0.8031492097261175,
+      "YawWorldDeg": 123.332708827131,
+      "Kind": "MineralRibbon",
+      "Seed": 160561991,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0085",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -7.834,
+        -27.0,
+        261.741
+      ],
+      "Radius": 4.464,
+      "AxisRatio": 0.5530097661009884,
+      "YawWorldDeg": 134.0177118684337,
+      "Kind": "ShellMineralBed",
+      "Seed": 1383149034,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0086",
+      "Zone": "SunlitShelf",
+      "Position": [
+        22.295,
+        -27.0,
+        253.801
+      ],
+      "Radius": 6.257,
+      "AxisRatio": 0.7961867334381443,
+      "YawWorldDeg": 125.61271586097838,
+      "Kind": "MineralRibbon",
+      "Seed": 1385845135,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0087",
+      "Zone": "Rootmaze",
+      "Position": [
+        35.289,
+        -55.0,
+        306.944
+      ],
+      "Radius": 8.504,
+      "AxisRatio": 0.7603750275779876,
+      "YawWorldDeg": 21.04327139313274,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 2014881,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0088",
+      "Zone": "Rootmaze",
+      "Position": [
+        4.175,
+        -55.0,
+        323.912
+      ],
+      "Radius": 7.314,
+      "AxisRatio": 0.6304720084391042,
+      "YawWorldDeg": 107.21026717786052,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1630396533,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0089",
+      "Zone": "Rootmaze",
+      "Position": [
+        28.763,
+        -55.0,
+        320.573
+      ],
+      "Radius": 9.532,
+      "AxisRatio": 0.6945431459491029,
+      "YawWorldDeg": 142.64102098843983,
+      "Kind": "AlgaeVeil",
+      "Seed": 569344245,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0090",
+      "Zone": "Rootmaze",
+      "Position": [
+        31.614,
+        -55.0,
+        339.416
+      ],
+      "Radius": 6.964,
+      "AxisRatio": 0.6166569047575718,
+      "YawWorldDeg": 59.11198853785683,
+      "Kind": "MineralRibbon",
+      "Seed": 201620452,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0091",
+      "Zone": "Rootmaze",
+      "Position": [
+        3.585,
+        -55.0,
+        337.332
+      ],
+      "Radius": 7.327,
+      "AxisRatio": 0.5462284073938868,
+      "YawWorldDeg": 52.88484100592152,
+      "Kind": "ShellMineralBed",
+      "Seed": 1298872854,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0092",
+      "Zone": "Rootmaze",
+      "Position": [
+        2.83,
+        -55.0,
+        354.351
+      ],
+      "Radius": 9.133,
+      "AxisRatio": 0.6414141737409274,
+      "YawWorldDeg": 89.6230011646506,
+      "Kind": "AlgaeVeil",
+      "Seed": 1395483629,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0093",
+      "Zone": "Rootmaze",
+      "Position": [
+        24.668,
+        -55.0,
+        360.07
+      ],
+      "Radius": 7.713,
+      "AxisRatio": 0.850258072122722,
+      "YawWorldDeg": 85.3236205309912,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 581700348,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0094",
+      "Zone": "Rootmaze",
+      "Position": [
+        -1.532,
+        -55.0,
+        372.319
+      ],
+      "Radius": 6.85,
+      "AxisRatio": 0.8141456857251421,
+      "YawWorldDeg": 114.78013935352266,
+      "Kind": "MineralRibbon",
+      "Seed": 1150144185,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0095",
+      "Zone": "DeepGrotto",
+      "Position": [
+        10.524,
+        -125.0,
+        441.425
+      ],
+      "Radius": 6.323,
+      "AxisRatio": 0.7556163918663255,
+      "YawWorldDeg": 48.40260042713871,
+      "Kind": "AlgaeVeil",
+      "Seed": 989870717,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0096",
+      "Zone": "DeepGrotto",
+      "Position": [
+        13.726,
+        -125.0,
+        453.186
+      ],
+      "Radius": 9.811,
+      "AxisRatio": 0.5958288402494669,
+      "YawWorldDeg": 27.675557283518366,
+      "Kind": "MineralRibbon",
+      "Seed": 1768359785,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0097",
+      "Zone": "DeepGrotto",
+      "Position": [
+        37.664,
+        -125.0,
+        449.635
+      ],
+      "Radius": 10.14,
+      "AxisRatio": 0.5281007952038801,
+      "YawWorldDeg": 47.23836217657731,
+      "Kind": "ShellMineralBed",
+      "Seed": 1204195628,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0098",
+      "Zone": "DeepGrotto",
+      "Position": [
+        43.229,
+        -125.0,
+        471.31
+      ],
+      "Radius": 6.871,
+      "AxisRatio": 0.8000853944643669,
+      "YawWorldDeg": 132.6575662135145,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 2034488742,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0099",
+      "Zone": "DeepGrotto",
+      "Position": [
+        16.197,
+        -125.0,
+        474.989
+      ],
+      "Radius": 9.872,
+      "AxisRatio": 0.6056890364158194,
+      "YawWorldDeg": 108.07398694602048,
+      "Kind": "AlgaeVeil",
+      "Seed": 40706915,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0100",
+      "Zone": "DeepGrotto",
+      "Position": [
+        22.855,
+        -125.0,
+        502.957
+      ],
+      "Radius": 7.323,
+      "AxisRatio": 0.5402776150810963,
+      "YawWorldDeg": 60.88352469675175,
+      "Kind": "AlgaeVeil",
+      "Seed": 995939627,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0101",
+      "Zone": "DeepGrotto",
+      "Position": [
+        50.305,
+        -125.0,
+        494.837
+      ],
+      "Radius": 8.154,
+      "AxisRatio": 0.7702966326574079,
+      "YawWorldDeg": 49.450793934208825,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1093444629,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0102",
+      "Zone": "DeepGrotto",
+      "Position": [
+        52.324,
+        -125.0,
+        509.39
+      ],
+      "Radius": 7.871,
+      "AxisRatio": 0.9067062292786697,
+      "YawWorldDeg": 0.9806722070069362,
+      "Kind": "MineralRibbon",
+      "Seed": 252480726,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0103",
+      "Zone": "DeepGrotto",
+      "Position": [
+        33.95,
+        -125.0,
+        515.773
+      ],
+      "Radius": 10.913,
+      "AxisRatio": 0.5955960297022685,
+      "YawWorldDeg": 24.550462519359737,
+      "Kind": "ShellMineralBed",
+      "Seed": 1074819631,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0104",
+      "Zone": "DeepGrotto",
+      "Position": [
+        61.547,
+        -125.0,
+        524.121
+      ],
+      "Radius": 9.293,
+      "AxisRatio": 0.602188051561596,
+      "YawWorldDeg": 114.96608095567852,
+      "Kind": "MineralRibbon",
+      "Seed": 1244552774,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0105",
+      "Zone": "DeepGrotto",
+      "Position": [
+        43.022,
+        -125.0,
+        532.13
+      ],
+      "Radius": 8.127,
+      "AxisRatio": 0.5223523866436736,
+      "YawWorldDeg": 99.53825078986968,
+      "Kind": "ShellMineralBed",
+      "Seed": 1547059146,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0106",
+      "Zone": "DeepGrotto",
+      "Position": [
+        50.19,
+        -125.0,
+        550.542
+      ],
+      "Radius": 7.763,
+      "AxisRatio": 0.8089065286668089,
+      "YawWorldDeg": 22.827592374679078,
+      "Kind": "ShellMineralBed",
+      "Seed": 1614643627,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0107",
+      "Zone": "DeepGrotto",
+      "Position": [
+        72.815,
+        -125.0,
+        541.606
+      ],
+      "Radius": 10.74,
+      "AxisRatio": 0.7449942639464534,
+      "YawWorldDeg": 49.06648379336442,
+      "Kind": "MineralRibbon",
+      "Seed": 1191557359,
+      "SourceAnchor": "Southern central descent",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0108",
+      "Zone": "Rootmaze",
+      "Position": [
+        317.827,
+        -55.0,
+        38.442
+      ],
+      "Radius": 8.619,
+      "AxisRatio": 0.6477178172589005,
+      "YawWorldDeg": 63.37274128501432,
+      "Kind": "ShellMineralBed",
+      "Seed": 533131717,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0109",
+      "Zone": "Rootmaze",
+      "Position": [
+        334.634,
+        -55.0,
+        56.112
+      ],
+      "Radius": 7.373,
+      "AxisRatio": 0.5222850464738779,
+      "YawWorldDeg": 76.38184444339893,
+      "Kind": "MineralRibbon",
+      "Seed": 445617415,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0110",
+      "Zone": "Rootmaze",
+      "Position": [
+        320.681,
+        -55.0,
+        73.263
+      ],
+      "Radius": 10.786,
+      "AxisRatio": 0.7146430932633442,
+      "YawWorldDeg": 64.89679406673636,
+      "Kind": "ShellMineralBed",
+      "Seed": 1391537616,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0111",
+      "Zone": "Rootmaze",
+      "Position": [
+        339.247,
+        -55.0,
+        80.377
+      ],
+      "Radius": 10.176,
+      "AxisRatio": 0.5644453167733472,
+      "YawWorldDeg": 33.97793735708741,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1663026420,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0112",
+      "Zone": "Rootmaze",
+      "Position": [
+        346.784,
+        -55.0,
+        60.389
+      ],
+      "Radius": 7.64,
+      "AxisRatio": 0.8562560790623599,
+      "YawWorldDeg": 49.5650775621806,
+      "Kind": "AlgaeVeil",
+      "Seed": 1939813406,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0113",
+      "Zone": "Rootmaze",
+      "Position": [
+        355.828,
+        -55.0,
+        91.283
+      ],
+      "Radius": 9.424,
+      "AxisRatio": 0.8698000165046378,
+      "YawWorldDeg": -33.22642980240626,
+      "Kind": "MineralRibbon",
+      "Seed": 1982216630,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0114",
+      "Zone": "DeepGrotto",
+      "Position": [
+        430.58,
+        -125.0,
+        114.712
+      ],
+      "Radius": 6.927,
+      "AxisRatio": 0.7210039079483794,
+      "YawWorldDeg": 0.8439005536097763,
+      "Kind": "MineralRibbon",
+      "Seed": 1296217674,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0115",
+      "Zone": "DeepGrotto",
+      "Position": [
+        440.509,
+        -125.0,
+        122.437
+      ],
+      "Radius": 8.456,
+      "AxisRatio": 0.882196584410571,
+      "YawWorldDeg": 72.31740927646835,
+      "Kind": "AlgaeVeil",
+      "Seed": 394913145,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0116",
+      "Zone": "DeepGrotto",
+      "Position": [
+        424.483,
+        -125.0,
+        143.72
+      ],
+      "Radius": 8.069,
+      "AxisRatio": 0.6776956309074441,
+      "YawWorldDeg": 83.69545040903608,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 521410441,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0117",
+      "Zone": "DeepGrotto",
+      "Position": [
+        432.438,
+        -125.0,
+        132.644
+      ],
+      "Radius": 4.844,
+      "AxisRatio": 0.4212938787039937,
+      "YawWorldDeg": 71.06565130687014,
+      "Kind": "MineralRibbon",
+      "Seed": 2000345153,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0118",
+      "Zone": "DeepGrotto",
+      "Position": [
+        457.025,
+        -125.0,
+        135.166
+      ],
+      "Radius": 9.955,
+      "AxisRatio": 0.7108847523037783,
+      "YawWorldDeg": 31.68241599813366,
+      "Kind": "ShellMineralBed",
+      "Seed": 1192922334,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0119",
+      "Zone": "DeepGrotto",
+      "Position": [
+        442.096,
+        -125.0,
+        155.741
+      ],
+      "Radius": 6.724,
+      "AxisRatio": 0.7499643179049144,
+      "YawWorldDeg": 49.300512419251376,
+      "Kind": "MineralRibbon",
+      "Seed": 1293374598,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0120",
+      "Zone": "DeepGrotto",
+      "Position": [
+        450.258,
+        -125.0,
+        146.353
+      ],
+      "Radius": 4.552,
+      "AxisRatio": 0.584942015478834,
+      "YawWorldDeg": 40.8469145580009,
+      "Kind": "MineralRibbon",
+      "Seed": 22814314,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0121",
+      "Zone": "DeepGrotto",
+      "Position": [
+        452.177,
+        -125.0,
+        164.37
+      ],
+      "Radius": 9.828,
+      "AxisRatio": 0.5531475537323607,
+      "YawWorldDeg": -1.8003204669004695,
+      "Kind": "MineralRibbon",
+      "Seed": 1918515413,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0122",
+      "Zone": "DeepGrotto",
+      "Position": [
+        470.062,
+        -125.0,
+        146.85
+      ],
+      "Radius": 8.742,
+      "AxisRatio": 0.6408627863145464,
+      "YawWorldDeg": 24.37461045699063,
+      "Kind": "ShellMineralBed",
+      "Seed": 964096405,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0123",
+      "Zone": "DeepGrotto",
+      "Position": [
+        484.387,
+        -125.0,
+        153.681
+      ],
+      "Radius": 6.992,
+      "AxisRatio": 0.6924596697516091,
+      "YawWorldDeg": 83.60481967057723,
+      "Kind": "AlgaeVeil",
+      "Seed": 1879446548,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0124",
+      "Zone": "DeepGrotto",
+      "Position": [
+        461.768,
+        -125.0,
+        173.385
+      ],
+      "Radius": 7.819,
+      "AxisRatio": 0.6627584455060291,
+      "YawWorldDeg": 78.5899253459099,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1699830347,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0125",
+      "Zone": "DeepGrotto",
+      "Position": [
+        477.24,
+        -125.0,
+        186.866
+      ],
+      "Radius": 7.516,
+      "AxisRatio": 0.8808021148942857,
+      "YawWorldDeg": 47.96907686659051,
+      "Kind": "MineralRibbon",
+      "Seed": 764622271,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0126",
+      "Zone": "DeepGrotto",
+      "Position": [
+        492.173,
+        -125.0,
+        171.087
+      ],
+      "Radius": 7.445,
+      "AxisRatio": 0.6393642424731798,
+      "YawWorldDeg": 22.403427637579263,
+      "Kind": "ShellMineralBed",
+      "Seed": 1501170962,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0127",
+      "Zone": "DeepGrotto",
+      "Position": [
+        502.072,
+        -125.0,
+        182.735
+      ],
+      "Radius": 10.022,
+      "AxisRatio": 0.7976822745771504,
+      "YawWorldDeg": 96.68268146507894,
+      "Kind": "AlgaeVeil",
+      "Seed": 2079985299,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0128",
+      "Zone": "DeepGrotto",
+      "Position": [
+        485.667,
+        -125.0,
+        197.289
+      ],
+      "Radius": 6.999,
+      "AxisRatio": 0.8446314631892291,
+      "YawWorldDeg": 93.61193632880232,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 135960331,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0129",
+      "Zone": "DeepGrotto",
+      "Position": [
+        497.681,
+        -125.0,
+        211.458
+      ],
+      "Radius": 6.771,
+      "AxisRatio": 0.6896371620007966,
+      "YawWorldDeg": 88.31434738635467,
+      "Kind": "ShellMineralBed",
+      "Seed": 1825296880,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0130",
+      "Zone": "DeepGrotto",
+      "Position": [
+        518.409,
+        -125.0,
+        190.721
+      ],
+      "Radius": 7.265,
+      "AxisRatio": 0.6148690926688737,
+      "YawWorldDeg": 89.58720743604216,
+      "Kind": "MineralRibbon",
+      "Seed": 1172683387,
+      "SourceAnchor": "Southeast coast cruise",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0131",
+      "Zone": "SaltglassReach",
+      "Position": [
+        222.729,
+        -48.0,
+        -193.023
+      ],
+      "Radius": 10.892,
+      "AxisRatio": 0.7022064320912559,
+      "YawWorldDeg": -160.3942905106427,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1926698177,
+      "SourceAnchor": "North gate transit",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0132",
+      "Zone": "SaltglassReach",
+      "Position": [
+        246.544,
+        -48.0,
+        -191.992
+      ],
+      "Radius": 10.791,
+      "AxisRatio": 0.5952170476493299,
+      "YawWorldDeg": -137.1889408361679,
+      "Kind": "AlgaeVeil",
+      "Seed": 562819465,
+      "SourceAnchor": "North gate transit",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0133",
+      "Zone": "SaltglassReach",
+      "Position": [
+        235.682,
+        -48.0,
+        -216.705
+      ],
+      "Radius": 8.315,
+      "AxisRatio": 0.7001752958604803,
+      "YawWorldDeg": -0.8709687533778236,
+      "Kind": "ShellMineralBed",
+      "Seed": 1236671484,
+      "SourceAnchor": "North gate transit",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0134",
+      "Zone": "SaltglassReach",
+      "Position": [
+        255.745,
+        -48.0,
+        -227.584
+      ],
+      "Radius": 7.374,
+      "AxisRatio": 0.7955295845234929,
+      "YawWorldDeg": -72.34364186402303,
+      "Kind": "MineralRibbon",
+      "Seed": 473194208,
+      "SourceAnchor": "North gate transit",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0135",
+      "Zone": "SaltglassReach",
+      "Position": [
+        268.553,
+        -48.0,
+        -206.448
+      ],
+      "Radius": 6.297,
+      "AxisRatio": 0.8395600662648889,
+      "YawWorldDeg": -56.91957108575543,
+      "Kind": "ShellMineralBed",
+      "Seed": 374035211,
+      "SourceAnchor": "North gate transit",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0136",
+      "Zone": "SaltglassReach",
+      "Position": [
+        250.665,
+        -48.0,
+        -235.818
+      ],
+      "Radius": 4.67,
+      "AxisRatio": 0.6002475120035503,
+      "YawWorldDeg": -123.38114316476761,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 2088426225,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0137",
+      "Zone": "SaltglassReach",
+      "Position": [
+        275.962,
+        -48.0,
+        -226.373
+      ],
+      "Radius": 7.955,
+      "AxisRatio": 0.5828101269919057,
+      "YawWorldDeg": -137.02687641843502,
+      "Kind": "AlgaeVeil",
+      "Seed": 330408463,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0138",
+      "Zone": "SaltglassReach",
+      "Position": [
+        258.623,
+        -48.0,
+        -254.617
+      ],
+      "Radius": 10.381,
+      "AxisRatio": 0.8350205452807393,
+      "YawWorldDeg": -131.72163162432264,
+      "Kind": "MineralRibbon",
+      "Seed": 1869837575,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0139",
+      "Zone": "SaltglassReach",
+      "Position": [
+        285.406,
+        -48.0,
+        -250.665
+      ],
+      "Radius": 9.129,
+      "AxisRatio": 0.5465092378128343,
+      "YawWorldDeg": -112.26452541898519,
+      "Kind": "ShellMineralBed",
+      "Seed": 1012301863,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0140",
+      "Zone": "SaltglassReach",
+      "Position": [
+        290.893,
+        -48.0,
+        -266.218
+      ],
+      "Radius": 10.652,
+      "AxisRatio": 0.5647828555244896,
+      "YawWorldDeg": -65.63510189844446,
+      "Kind": "AlgaeVeil",
+      "Seed": 1835121185,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0141",
+      "Zone": "SaltglassReach",
+      "Position": [
+        261.914,
+        -48.0,
+        -272.046
+      ],
+      "Radius": 7.645,
+      "AxisRatio": 0.7109078748616249,
+      "YawWorldDeg": -78.47366946289971,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 205397329,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0142",
+      "Zone": "SaltglassReach",
+      "Position": [
+        291.551,
+        -48.0,
+        -281.652
+      ],
+      "Radius": 8.982,
+      "AxisRatio": 0.6922272482426333,
+      "YawWorldDeg": -123.1854945108165,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1896069210,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0143",
+      "Zone": "SaltglassReach",
+      "Position": [
+        268.769,
+        -48.0,
+        -284.229
+      ],
+      "Radius": 8.787,
+      "AxisRatio": 0.6006796533262817,
+      "YawWorldDeg": -120.66355689306974,
+      "Kind": "AlgaeVeil",
+      "Seed": 1865744337,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0144",
+      "Zone": "SaltglassReach",
+      "Position": [
+        279.471,
+        -48.0,
+        -283.33
+      ],
+      "Radius": 5.907,
+      "AxisRatio": 0.39343001080608664,
+      "YawWorldDeg": -115.58902873159602,
+      "Kind": "MineralRibbon",
+      "Seed": 659397862,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0145",
+      "Zone": "SaltglassReach",
+      "Position": [
+        298.965,
+        -48.0,
+        -292.107
+      ],
+      "Radius": 7.617,
+      "AxisRatio": 0.9061823342837607,
+      "YawWorldDeg": -43.79944170067201,
+      "Kind": "ShellMineralBed",
+      "Seed": 1158088137,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0146",
+      "Zone": "SaltglassReach",
+      "Position": [
+        271.642,
+        -48.0,
+        -304.486
+      ],
+      "Radius": 10.68,
+      "AxisRatio": 0.791447784947138,
+      "YawWorldDeg": -48.13601901179264,
+      "Kind": "MineralRibbon",
+      "Seed": 1450599811,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0147",
+      "Zone": "SaltglassReach",
+      "Position": [
+        283.234,
+        -48.0,
+        -298.76
+      ],
+      "Radius": 4.186,
+      "AxisRatio": 0.5274070479914754,
+      "YawWorldDeg": -37.31140132521328,
+      "Kind": "MineralRibbon",
+      "Seed": 1724418142,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": true,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0148",
+      "Zone": "SaltglassReach",
+      "Position": [
+        270.722,
+        -48.0,
+        -315.963
+      ],
+      "Radius": 5.1,
+      "AxisRatio": 0.7920981862529884,
+      "YawWorldDeg": -116.63421830714101,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 600766098,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0149",
+      "Zone": "SaltglassReach",
+      "Position": [
+        300.289,
+        -48.0,
+        -318.03
+      ],
+      "Radius": 7.619,
+      "AxisRatio": 0.5684744335121973,
+      "YawWorldDeg": -137.75781811627238,
+      "Kind": "AlgaeVeil",
+      "Seed": 1096618395,
+      "SourceAnchor": "Salt center circulation",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0150",
+      "Zone": "SunlitShelf",
+      "Position": [
+        182.873,
+        -27.0,
+        144.976
+      ],
+      "Radius": 10.456,
+      "AxisRatio": 0.6628431789973923,
+      "YawWorldDeg": 258.28201791126224,
+      "Kind": "ShellMineralBed",
+      "Seed": 1774321739,
+      "SourceAnchor": "ShelfRockArch",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0151",
+      "Zone": "SunlitShelf",
+      "Position": [
+        162.944,
+        -27.0,
+        164.54
+      ],
+      "Radius": 10.513,
+      "AxisRatio": 0.5284955319843156,
+      "YawWorldDeg": 171.21894726577864,
+      "Kind": "MineralRibbon",
+      "Seed": 1867606827,
+      "SourceAnchor": "ShelfRockArch",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0152",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -59.321,
+        -27.0,
+        199.414
+      ],
+      "Radius": 9.507,
+      "AxisRatio": 0.857596991367807,
+      "YawWorldDeg": 337.8779795205224,
+      "Kind": "MineralRibbon",
+      "Seed": 1154223221,
+      "SourceAnchor": "ShelfLogA",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0153",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -83.865,
+        -27.0,
+        195.392
+      ],
+      "Radius": 7.436,
+      "AxisRatio": 0.8466690474869836,
+      "YawWorldDeg": 240.24916745394202,
+      "Kind": "ShellMineralBed",
+      "Seed": 1798739484,
+      "SourceAnchor": "ShelfLogA",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0154",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -224.152,
+        -27.0,
+        106.841
+      ],
+      "Radius": 8.552,
+      "AxisRatio": 0.8513211017956448,
+      "YawWorldDeg": 272.00106273440474,
+      "Kind": "ShellMineralBed",
+      "Seed": 1351611975,
+      "SourceAnchor": "ShelfRockA",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0155",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -207.319,
+        -27.0,
+        118.643
+      ],
+      "Radius": 8.701,
+      "AxisRatio": 0.7852278951739927,
+      "YawWorldDeg": 334.39535551277953,
+      "Kind": "MineralRibbon",
+      "Seed": 188744074,
+      "SourceAnchor": "ShelfRockA",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0156",
+      "Zone": "SunlitShelf",
+      "Position": [
+        54.168,
+        -27.0,
+        214.07
+      ],
+      "Radius": 9.228,
+      "AxisRatio": 0.8211858204313418,
+      "YawWorldDeg": 76.73303692570855,
+      "Kind": "MineralRibbon",
+      "Seed": 1345821358,
+      "SourceAnchor": "ShelfPlantA",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0157",
+      "Zone": "SunlitShelf",
+      "Position": [
+        66.065,
+        -27.0,
+        203.06
+      ],
+      "Radius": 10.349,
+      "AxisRatio": 0.4558319359857277,
+      "YawWorldDeg": 397.86132132294586,
+      "Kind": "ShellMineralBed",
+      "Seed": 1911082369,
+      "SourceAnchor": "ShelfPlantA",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0158",
+      "Zone": "Rootmaze",
+      "Position": [
+        192.54,
+        -55.0,
+        288.577
+      ],
+      "Radius": 7.944,
+      "AxisRatio": 0.7712001553008858,
+      "YawWorldDeg": 291.18621277583475,
+      "Kind": "ShellMineralBed",
+      "Seed": 1329795721,
+      "SourceAnchor": "RootArchMain",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0159",
+      "Zone": "Rootmaze",
+      "Position": [
+        149.314,
+        -55.0,
+        299.088
+      ],
+      "Radius": 8.372,
+      "AxisRatio": 0.7781791586797813,
+      "YawWorldDeg": 172.9644035827248,
+      "Kind": "MineralRibbon",
+      "Seed": 2134702914,
+      "SourceAnchor": "RootArchMain",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0160",
+      "Zone": "Rootmaze",
+      "Position": [
+        -203.367,
+        -55.0,
+        296.316
+      ],
+      "Radius": 7.969,
+      "AxisRatio": 0.632719192465685,
+      "YawWorldDeg": 81.93432346562915,
+      "Kind": "MineralRibbon",
+      "Seed": 647245698,
+      "SourceAnchor": "RootArchWest",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0161",
+      "Zone": "Rootmaze",
+      "Position": [
+        -218.883,
+        -55.0,
+        270.732
+      ],
+      "Radius": 6.065,
+      "AxisRatio": 0.7575142565890511,
+      "YawWorldDeg": 225.55507053591458,
+      "Kind": "ShellMineralBed",
+      "Seed": 1723275153,
+      "SourceAnchor": "RootArchWest",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0162",
+      "Zone": "Rootmaze",
+      "Position": [
+        305.831,
+        -55.0,
+        199.408
+      ],
+      "Radius": 6.171,
+      "AxisRatio": 0.5228730787998791,
+      "YawWorldDeg": 134.88644749578276,
+      "Kind": "ShellMineralBed",
+      "Seed": 832910912,
+      "SourceAnchor": "RootLog",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0163",
+      "Zone": "Rootmaze",
+      "Position": [
+        290.09,
+        -55.0,
+        180.411
+      ],
+      "Radius": 8.952,
+      "AxisRatio": 0.7412054464181077,
+      "YawWorldDeg": 186.1611755422959,
+      "Kind": "MineralRibbon",
+      "Seed": 34877147,
+      "SourceAnchor": "RootLog",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0164",
+      "Zone": "Rootmaze",
+      "Position": [
+        -329.642,
+        -55.0,
+        138.474
+      ],
+      "Radius": 5.955,
+      "AxisRatio": 0.7499980561543325,
+      "YawWorldDeg": 121.06725355480106,
+      "Kind": "MineralRibbon",
+      "Seed": 1788020144,
+      "SourceAnchor": "RootBoulder",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0165",
+      "Zone": "Rootmaze",
+      "Position": [
+        -318.872,
+        -55.0,
+        104.562
+      ],
+      "Radius": 9.306,
+      "AxisRatio": 0.7150948631494057,
+      "YawWorldDeg": 256.91081218101556,
+      "Kind": "ShellMineralBed",
+      "Seed": 1138384295,
+      "SourceAnchor": "RootBoulder",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0166",
+      "Zone": "DeepGrotto",
+      "Position": [
+        140.445,
+        -125.0,
+        427.205
+      ],
+      "Radius": 9.654,
+      "AxisRatio": 0.6677692630026962,
+      "YawWorldDeg": 245.7193209629424,
+      "Kind": "ShellMineralBed",
+      "Seed": 1658741080,
+      "SourceAnchor": "GrottoDoor",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0167",
+      "Zone": "DeepGrotto",
+      "Position": [
+        158.36,
+        -125.0,
+        420.313
+      ],
+      "Radius": 6.39,
+      "AxisRatio": 0.7064290550536226,
+      "YawWorldDeg": 255.33315166474,
+      "Kind": "MineralRibbon",
+      "Seed": 634787115,
+      "SourceAnchor": "GrottoDoor",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0168",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -340.868,
+        -125.0,
+        365.484
+      ],
+      "Radius": 8.833,
+      "AxisRatio": 0.662329641880613,
+      "YawWorldDeg": 261.4743811744326,
+      "Kind": "MineralRibbon",
+      "Seed": 2046797801,
+      "SourceAnchor": "GrottoRocks",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0169",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -323.866,
+        -125.0,
+        387.484
+      ],
+      "Radius": 7.265,
+      "AxisRatio": 0.5922075009495164,
+      "YawWorldDeg": 363.35460679874535,
+      "Kind": "ShellMineralBed",
+      "Seed": 151671868,
+      "SourceAnchor": "GrottoRocks",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0170",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -146.927,
+        -125.0,
+        419.934
+      ],
+      "Radius": 10.185,
+      "AxisRatio": 0.5865170182312013,
+      "YawWorldDeg": 355.05966926586586,
+      "Kind": "ShellMineralBed",
+      "Seed": 489837580,
+      "SourceAnchor": "GrottoPlantsA",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0171",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -164.397,
+        -125.0,
+        439.468
+      ],
+      "Radius": 7.106,
+      "AxisRatio": 0.6498844092948439,
+      "YawWorldDeg": 119.73470730358983,
+      "Kind": "MineralRibbon",
+      "Seed": 1509611366,
+      "SourceAnchor": "GrottoPlantsA",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0172",
+      "Zone": "SaltglassReach",
+      "Position": [
+        261.291,
+        -48.00000000000001,
+        -328.589
+      ],
+      "Radius": 10.66,
+      "AxisRatio": 0.8093643285543379,
+      "YawWorldDeg": 182.98943997426946,
+      "Kind": "MineralRibbon",
+      "Seed": 315294052,
+      "SourceAnchor": "ReefArch",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0173",
+      "Zone": "SaltglassReach",
+      "Position": [
+        306.843,
+        -48.0,
+        -304.411
+      ],
+      "Radius": 9.604,
+      "AxisRatio": 0.8545001513648595,
+      "YawWorldDeg": 391.39378046809514,
+      "Kind": "ShellMineralBed",
+      "Seed": 1112956589,
+      "SourceAnchor": "ReefArch",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0174",
+      "Zone": "SaltglassReach",
+      "Position": [
+        211.416,
+        -48.0,
+        -233.443
+      ],
+      "Radius": 7.772,
+      "AxisRatio": 0.5303376252942528,
+      "YawWorldDeg": 235.4029698519804,
+      "Kind": "ShellMineralBed",
+      "Seed": 110256974,
+      "SourceAnchor": "ReefClusterA",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0175",
+      "Zone": "SaltglassReach",
+      "Position": [
+        207.213,
+        -48.00000000000001,
+        -203.954
+      ],
+      "Radius": 10.444,
+      "AxisRatio": 0.5837473836390891,
+      "YawWorldDeg": 470.512191743623,
+      "Kind": "MineralRibbon",
+      "Seed": 1537068753,
+      "SourceAnchor": "ReefClusterA",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0176",
+      "Zone": "SaltglassReach",
+      "Position": [
+        351.642,
+        -48.0,
+        -304.515
+      ],
+      "Radius": 10.239,
+      "AxisRatio": 0.594512316853253,
+      "YawWorldDeg": 258.0426239153033,
+      "Kind": "MineralRibbon",
+      "Seed": 132757784,
+      "SourceAnchor": "ReefClusterB",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0177",
+      "Zone": "SaltglassReach",
+      "Position": [
+        338.515,
+        -48.0,
+        -289.787
+      ],
+      "Radius": 9.117,
+      "AxisRatio": 0.6820790066506883,
+      "YawWorldDeg": 180.43390774192937,
+      "Kind": "ShellMineralBed",
+      "Seed": 1923500541,
+      "SourceAnchor": "ReefClusterB",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0178",
+      "Zone": "SaltglassReach",
+      "Position": [
+        224.888,
+        -48.0,
+        -330.83
+      ],
+      "Radius": 9.706,
+      "AxisRatio": 0.6715909737282869,
+      "YawWorldDeg": 254.99303749468913,
+      "Kind": "ShellMineralBed",
+      "Seed": 1268011761,
+      "SourceAnchor": "ReefKelp",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0179",
+      "Zone": "SaltglassReach",
+      "Position": [
+        245.503,
+        -48.00000000000001,
+        -330.396
+      ],
+      "Radius": 10.428,
+      "AxisRatio": 0.5597415409540123,
+      "YawWorldDeg": 323.5404988595572,
+      "Kind": "MineralRibbon",
+      "Seed": 1535659625,
+      "SourceAnchor": "ReefKelp",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0180",
+      "Zone": "SaltglassReach",
+      "Position": [
+        340.04,
+        -48.0,
+        -210.611
+      ],
+      "Radius": 9.018,
+      "AxisRatio": 0.45116138175834014,
+      "YawWorldDeg": 364.0039077225436,
+      "Kind": "MineralRibbon",
+      "Seed": 722855585,
+      "SourceAnchor": "ResearchMarker",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0181",
+      "Zone": "SaltglassReach",
+      "Position": [
+        314.642,
+        -48.0,
+        -217.543
+      ],
+      "Radius": 7.747,
+      "AxisRatio": 0.5051079349010349,
+      "YawWorldDeg": 252.91214906495784,
+      "Kind": "ShellMineralBed",
+      "Seed": 186439198,
+      "SourceAnchor": "ResearchMarker",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0182",
+      "Zone": "SunlitShelf",
+      "Position": [
+        173.759,
+        -27.0,
+        92.496
+      ],
+      "Radius": 8.909,
+      "AxisRatio": 0.5889932562891903,
+      "YawWorldDeg": 300.1223681734652,
+      "Kind": "ShellMineralBed",
+      "Seed": 902955417,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_A_01",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0183",
+      "Zone": "SunlitShelf",
+      "Position": [
+        162.147,
+        -27.0,
+        112.748
+      ],
+      "Radius": 6.751,
+      "AxisRatio": 0.5332138967295224,
+      "YawWorldDeg": 129.89160598011995,
+      "Kind": "MineralRibbon",
+      "Seed": 1827684780,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_A_01",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0184",
+      "Zone": "SunlitShelf",
+      "Position": [
+        136.137,
+        -27.0,
+        181.208
+      ],
+      "Radius": 8.906,
+      "AxisRatio": 0.7981028659036452,
+      "YawWorldDeg": 139.355407944753,
+      "Kind": "MineralRibbon",
+      "Seed": 909551850,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_A_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0185",
+      "Zone": "SunlitShelf",
+      "Position": [
+        131.696,
+        -27.0,
+        163.805
+      ],
+      "Radius": 7.925,
+      "AxisRatio": 0.7034951074549738,
+      "YawWorldDeg": 561.4299500171694,
+      "Kind": "ShellMineralBed",
+      "Seed": 676203215,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_A_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0186",
+      "Zone": "SunlitShelf",
+      "Position": [
+        245.125,
+        -27.0,
+        46.193
+      ],
+      "Radius": 6.904,
+      "AxisRatio": 0.7323573825794415,
+      "YawWorldDeg": 341.5664107817145,
+      "Kind": "ShellMineralBed",
+      "Seed": 1977130146,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_A_03",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0187",
+      "Zone": "SunlitShelf",
+      "Position": [
+        240.326,
+        -27.0,
+        62.283
+      ],
+      "Radius": 7.218,
+      "AxisRatio": 0.8148001627610266,
+      "YawWorldDeg": 434.71819929701957,
+      "Kind": "MineralRibbon",
+      "Seed": 1123739108,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_A_03",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0188",
+      "Zone": "SunlitShelf",
+      "Position": [
+        152.899,
+        -27.0,
+        206.63
+      ],
+      "Radius": 10.183,
+      "AxisRatio": 0.46469509908436235,
+      "YawWorldDeg": 500.801538282619,
+      "Kind": "MineralRibbon",
+      "Seed": 2051372677,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_A_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0189",
+      "Zone": "SunlitShelf",
+      "Position": [
+        151.233,
+        -27.0,
+        191.817
+      ],
+      "Radius": 9.642,
+      "AxisRatio": 0.7835296779350388,
+      "YawWorldDeg": 207.28521771812828,
+      "Kind": "ShellMineralBed",
+      "Seed": 283749424,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_A_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0190",
+      "Zone": "SunlitShelf",
+      "Position": [
+        4.178,
+        -27.0,
+        261.514
+      ],
+      "Radius": 8.19,
+      "AxisRatio": 0.5061577854259645,
+      "YawWorldDeg": 401.27788966117674,
+      "Kind": "ShellMineralBed",
+      "Seed": 2084546733,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_A_05",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0191",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -161.991,
+        -27.0,
+        189.532
+      ],
+      "Radius": 7.869,
+      "AxisRatio": 0.6002541831053324,
+      "YawWorldDeg": 427.3801051031808,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1282137215,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_A_06",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0192",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -164.192,
+        -27.0,
+        111.613
+      ],
+      "Radius": 9.681,
+      "AxisRatio": 0.7009062717614505,
+      "YawWorldDeg": 396.1700990906592,
+      "Kind": "MineralRibbon",
+      "Seed": 344334559,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_A_07",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0193",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -188.329,
+        -27.0,
+        105.558
+      ],
+      "Radius": 9.144,
+      "AxisRatio": 0.6917769286275349,
+      "YawWorldDeg": 181.51111749718132,
+      "Kind": "ShellMineralBed",
+      "Seed": 892877887,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_A_07",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0194",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -103.514,
+        -27.0,
+        185.805
+      ],
+      "Radius": 8.229,
+      "AxisRatio": 0.8761778802423853,
+      "YawWorldDeg": 291.14606140244655,
+      "Kind": "ShellMineralBed",
+      "Seed": 1467714031,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_B_01",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0195",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -108.447,
+        -27.0,
+        211.327
+      ],
+      "Radius": 8.537,
+      "AxisRatio": 0.5932439677485439,
+      "YawWorldDeg": 122.64392415033393,
+      "Kind": "MineralRibbon",
+      "Seed": 497425807,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_B_01",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0196",
+      "Zone": "SunlitShelf",
+      "Position": [
+        127.773,
+        -27.0,
+        214.333
+      ],
+      "Radius": 6.337,
+      "AxisRatio": 0.6224694956169106,
+      "YawWorldDeg": 80.07370033530167,
+      "Kind": "MineralRibbon",
+      "Seed": 481120493,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_B_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0197",
+      "Zone": "SunlitShelf",
+      "Position": [
+        115.991,
+        -27.0,
+        208.895
+      ],
+      "Radius": 8.425,
+      "AxisRatio": 0.45670320532863234,
+      "YawWorldDeg": 142.93120167326634,
+      "Kind": "ShellMineralBed",
+      "Seed": 1498882520,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_B_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0198",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -247.408,
+        -27.0,
+        21.781
+      ],
+      "Radius": 9.733,
+      "AxisRatio": 0.45329079214004675,
+      "YawWorldDeg": 299.25454247836524,
+      "Kind": "ShellMineralBed",
+      "Seed": 2011396189,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_B_03",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0199",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -243.691,
+        -27.0,
+        44.345
+      ],
+      "Radius": 7.039,
+      "AxisRatio": 0.7779789141979752,
+      "YawWorldDeg": 439.8339798256588,
+      "Kind": "MineralRibbon",
+      "Seed": 1889840525,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_B_03",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0200",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -28.835,
+        -27.0,
+        205.213
+      ],
+      "Radius": 9.491,
+      "AxisRatio": 0.6437830672097964,
+      "YawWorldDeg": 195.69997891493566,
+      "Kind": "MineralRibbon",
+      "Seed": 644653954,
+      "SourceAnchor": "SunlitShelf_ShelfGarden_B_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0201",
+      "Zone": "Rootmaze",
+      "Position": [
+        263.357,
+        -55.0,
+        167.547
+      ],
+      "Radius": 8.328,
+      "AxisRatio": 0.7951237884818652,
+      "YawWorldDeg": 272.27497183702394,
+      "Kind": "AlgaeVeil",
+      "Seed": 1673884554,
+      "SourceAnchor": "Rootmaze_RootBed_A_01",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0202",
+      "Zone": "Rootmaze",
+      "Position": [
+        267.971,
+        -55.0,
+        188.433
+      ],
+      "Radius": 7.853,
+      "AxisRatio": 0.5536330936852647,
+      "YawWorldDeg": 394.15404527806686,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 475135594,
+      "SourceAnchor": "Rootmaze_RootBed_A_01",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0203",
+      "Zone": "Rootmaze",
+      "Position": [
+        328.384,
+        -55.0,
+        99.713
+      ],
+      "Radius": 9.366,
+      "AxisRatio": 0.49127905666191674,
+      "YawWorldDeg": 395.8741170004256,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1186850272,
+      "SourceAnchor": "Rootmaze_RootBed_A_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0204",
+      "Zone": "Rootmaze",
+      "Position": [
+        304.777,
+        -55.0,
+        90.771
+      ],
+      "Radius": 7.688,
+      "AxisRatio": 0.7572479413868047,
+      "YawWorldDeg": 198.2347095281732,
+      "Kind": "AlgaeVeil",
+      "Seed": 1860383756,
+      "SourceAnchor": "Rootmaze_RootBed_A_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0205",
+      "Zone": "Rootmaze",
+      "Position": [
+        68.398,
+        -55.0,
+        309.262
+      ],
+      "Radius": 7.484,
+      "AxisRatio": 0.48353295237128874,
+      "YawWorldDeg": 289.2428179747217,
+      "Kind": "AlgaeVeil",
+      "Seed": 989914648,
+      "SourceAnchor": "Rootmaze_RootBed_A_03",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0206",
+      "Zone": "Rootmaze",
+      "Position": [
+        55.092,
+        -55.0,
+        317.006
+      ],
+      "Radius": 10.546,
+      "AxisRatio": 0.7000964507764285,
+      "YawWorldDeg": 178.62324365377202,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 697152307,
+      "SourceAnchor": "Rootmaze_RootBed_A_03",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0207",
+      "Zone": "Rootmaze",
+      "Position": [
+        38.757,
+        -55.0,
+        352.426
+      ],
+      "Radius": 5.993,
+      "AxisRatio": 0.8359986071799235,
+      "YawWorldDeg": 184.28271875840906,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 2102014120,
+      "SourceAnchor": "Rootmaze_RootBed_A_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0208",
+      "Zone": "Rootmaze",
+      "Position": [
+        57.699,
+        -55.0,
+        344.617
+      ],
+      "Radius": 9.673,
+      "AxisRatio": 0.7560237938657572,
+      "YawWorldDeg": 321.23480406940644,
+      "Kind": "AlgaeVeil",
+      "Seed": 1439480566,
+      "SourceAnchor": "Rootmaze_RootBed_A_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0209",
+      "Zone": "Rootmaze",
+      "Position": [
+        -95.334,
+        -55.0,
+        331.605
+      ],
+      "Radius": 9.635,
+      "AxisRatio": 0.7919996671697092,
+      "YawWorldDeg": 333.3385627384562,
+      "Kind": "AlgaeVeil",
+      "Seed": 62671103,
+      "SourceAnchor": "Rootmaze_RootBed_A_05",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0210",
+      "Zone": "Rootmaze",
+      "Position": [
+        -110.404,
+        -55.0,
+        347.341
+      ],
+      "Radius": 9.03,
+      "AxisRatio": 0.7361743558668465,
+      "YawWorldDeg": 91.50580829390104,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 869208451,
+      "SourceAnchor": "Rootmaze_RootBed_A_05",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0211",
+      "Zone": "Rootmaze",
+      "Position": [
+        -317.799,
+        -55.0,
+        188.511
+      ],
+      "Radius": 8.33,
+      "AxisRatio": 0.7673824836134782,
+      "YawWorldDeg": 205.43820313775578,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1979344963,
+      "SourceAnchor": "Rootmaze_RootBed_A_06",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0212",
+      "Zone": "Rootmaze",
+      "Position": [
+        -306.617,
+        -55.0,
+        187.075
+      ],
+      "Radius": 7.218,
+      "AxisRatio": 0.7804297506431555,
+      "YawWorldDeg": 255.83799930169846,
+      "Kind": "AlgaeVeil",
+      "Seed": 772256206,
+      "SourceAnchor": "Rootmaze_RootBed_A_06",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0213",
+      "Zone": "Rootmaze",
+      "Position": [
+        -334.93,
+        -55.0,
+        58.24
+      ],
+      "Radius": 9.313,
+      "AxisRatio": 0.6062356314943304,
+      "YawWorldDeg": 236.0495170611195,
+      "Kind": "AlgaeVeil",
+      "Seed": 888471521,
+      "SourceAnchor": "Rootmaze_RootBed_A_07",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0214",
+      "Zone": "Rootmaze",
+      "Position": [
+        -315.018,
+        -55.0,
+        63.369
+      ],
+      "Radius": 6.953,
+      "AxisRatio": 0.45244124098276056,
+      "YawWorldDeg": 343.3021954576086,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 535787450,
+      "SourceAnchor": "Rootmaze_RootBed_A_07",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0215",
+      "Zone": "Rootmaze",
+      "Position": [
+        -218.328,
+        -55.0,
+        242.602
+      ],
+      "Radius": 9.137,
+      "AxisRatio": 0.6270693522915923,
+      "YawWorldDeg": 106.97346769662411,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1201775406,
+      "SourceAnchor": "Rootmaze_RootBed_A_08",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0216",
+      "Zone": "Rootmaze",
+      "Position": [
+        -219.068,
+        -55.0,
+        225.989
+      ],
+      "Radius": 9.414,
+      "AxisRatio": 0.4759223545654172,
+      "YawWorldDeg": 245.53989223132652,
+      "Kind": "AlgaeVeil",
+      "Seed": 983947934,
+      "SourceAnchor": "Rootmaze_RootBed_A_08",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0217",
+      "Zone": "Rootmaze",
+      "Position": [
+        108.075,
+        -55.0,
+        306.123
+      ],
+      "Radius": 9.588,
+      "AxisRatio": 0.658421084705349,
+      "YawWorldDeg": 114.62323026913472,
+      "Kind": "AlgaeVeil",
+      "Seed": 1873167936,
+      "SourceAnchor": "Rootmaze_RootOverhang_A_01",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0218",
+      "Zone": "Rootmaze",
+      "Position": [
+        133.056,
+        -55.0,
+        286.323
+      ],
+      "Radius": 6.652,
+      "AxisRatio": 0.8538680029389685,
+      "YawWorldDeg": 342.4750228558693,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 2039290406,
+      "SourceAnchor": "Rootmaze_RootOverhang_A_01",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0219",
+      "Zone": "Rootmaze",
+      "Position": [
+        270.616,
+        -55.0,
+        250.556
+      ],
+      "Radius": 6.733,
+      "AxisRatio": 0.8489262841418117,
+      "YawWorldDeg": 328.402429016873,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1612345734,
+      "SourceAnchor": "Rootmaze_RootOverhang_A_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0220",
+      "Zone": "DeepGrotto",
+      "Position": [
+        306.301,
+        -125.0,
+        349.051
+      ],
+      "Radius": 7.773,
+      "AxisRatio": 0.52279082304656,
+      "YawWorldDeg": 13.04523288006527,
+      "Kind": "MineralRibbon",
+      "Seed": 1853082529,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_01",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0221",
+      "Zone": "DeepGrotto",
+      "Position": [
+        302.882,
+        -125.0,
+        328.036
+      ],
+      "Radius": 8.995,
+      "AxisRatio": 0.8508899232355619,
+      "YawWorldDeg": 672.664372666529,
+      "Kind": "ShellMineralBed",
+      "Seed": 850618506,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_01",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0222",
+      "Zone": "DeepGrotto",
+      "Position": [
+        256.613,
+        -125.0,
+        428.792
+      ],
+      "Radius": 7.497,
+      "AxisRatio": 0.5597062636599278,
+      "YawWorldDeg": 19.242941545847675,
+      "Kind": "ShellMineralBed",
+      "Seed": 711993733,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0223",
+      "Zone": "DeepGrotto",
+      "Position": [
+        244.855,
+        -125.0,
+        434.808
+      ],
+      "Radius": 5.87,
+      "AxisRatio": 0.769190966573702,
+      "YawWorldDeg": 426.7987689955964,
+      "Kind": "MineralRibbon",
+      "Seed": 1195679887,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0224",
+      "Zone": "DeepGrotto",
+      "Position": [
+        19.239,
+        -125.0,
+        535.837
+      ],
+      "Radius": 8.89,
+      "AxisRatio": 0.7216622129996668,
+      "YawWorldDeg": 275.7402084621402,
+      "Kind": "MineralRibbon",
+      "Seed": 170600929,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_03",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0225",
+      "Zone": "DeepGrotto",
+      "Position": [
+        25.695,
+        -125.0,
+        564.675
+      ],
+      "Radius": 10.475,
+      "AxisRatio": 0.6454163278805362,
+      "YawWorldDeg": 399.58595964444726,
+      "Kind": "ShellMineralBed",
+      "Seed": 967619296,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_03",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0226",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -490.108,
+        -125.0,
+        214.176
+      ],
+      "Radius": 7.013,
+      "AxisRatio": 0.4672579626076702,
+      "YawWorldDeg": 243.21258647383928,
+      "Kind": "ShellMineralBed",
+      "Seed": 1309354091,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0227",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -479.899,
+        -125.0,
+        239.091
+      ],
+      "Radius": 8.367,
+      "AxisRatio": 0.7676979398149851,
+      "YawWorldDeg": 100.72527697046604,
+      "Kind": "MineralRibbon",
+      "Seed": 677928336,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0228",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -503.141,
+        -125.0,
+        38.231
+      ],
+      "Radius": 8.688,
+      "AxisRatio": 0.6547363497981964,
+      "YawWorldDeg": 212.48433995077946,
+      "Kind": "MineralRibbon",
+      "Seed": 1067534354,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_05",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0229",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -477.2,
+        -125.0,
+        34.926
+      ],
+      "Radius": 8.05,
+      "AxisRatio": 0.472017500294794,
+      "YawWorldDeg": 307.5196229940142,
+      "Kind": "ShellMineralBed",
+      "Seed": 1324287636,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_05",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0230",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -298.799,
+        -125.0,
+        351.227
+      ],
+      "Radius": 9.897,
+      "AxisRatio": 0.7895765548305554,
+      "YawWorldDeg": 2.7655910701083855,
+      "Kind": "ShellMineralBed",
+      "Seed": 993728184,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_06",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0231",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -317.834,
+        -125.0,
+        355.385
+      ],
+      "Radius": 6.487,
+      "AxisRatio": 0.5306960261861666,
+      "YawWorldDeg": 135.9341279047115,
+      "Kind": "MineralRibbon",
+      "Seed": 1818593956,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_06",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0232",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -200.093,
+        -125.0,
+        506.781
+      ],
+      "Radius": 9.531,
+      "AxisRatio": 0.6894598574363757,
+      "YawWorldDeg": 32.89719292912701,
+      "Kind": "MineralRibbon",
+      "Seed": 1918466879,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_07",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0233",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -208.572,
+        -125.0,
+        484.705
+      ],
+      "Radius": 10.789,
+      "AxisRatio": 0.6236306268404228,
+      "YawWorldDeg": 310.1172001177411,
+      "Kind": "ShellMineralBed",
+      "Seed": 2063469268,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_07",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0234",
+      "Zone": "DeepGrotto",
+      "Position": [
+        374.515,
+        -125.0,
+        390.714
+      ],
+      "Radius": 5.886,
+      "AxisRatio": 0.833857175058736,
+      "YawWorldDeg": 130.45062617274982,
+      "Kind": "ShellMineralBed",
+      "Seed": 84286377,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_08",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0235",
+      "Zone": "DeepGrotto",
+      "Position": [
+        380.155,
+        -125.0,
+        369.603
+      ],
+      "Radius": 6.268,
+      "AxisRatio": 0.6262713591442515,
+      "YawWorldDeg": 240.7259153857279,
+      "Kind": "MineralRibbon",
+      "Seed": 48379754,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_08",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0236",
+      "Zone": "DeepGrotto",
+      "Position": [
+        23.731,
+        -125.0,
+        462.848
+      ],
+      "Radius": 7.681,
+      "AxisRatio": 0.8060187531016381,
+      "YawWorldDeg": 498.60090633966513,
+      "Kind": "MineralRibbon",
+      "Seed": 925701198,
+      "SourceAnchor": "DeepGrotto_GrottoGarden_A_09",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0237",
+      "Zone": "SaltglassReach",
+      "Position": [
+        231.385,
+        -48.0,
+        -272.142
+      ],
+      "Radius": 6.092,
+      "AxisRatio": 0.5118271402493579,
+      "YawWorldDeg": 5.3503145818166935,
+      "Kind": "AlgaeVeil",
+      "Seed": 671268143,
+      "SourceAnchor": "SaltglassReach_ReefGarden_A_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0238",
+      "Zone": "SaltglassReach",
+      "Position": [
+        225.803,
+        -48.0,
+        -289.419
+      ],
+      "Radius": 8.269,
+      "AxisRatio": 0.7060315164425216,
+      "YawWorldDeg": 328.96308616815605,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1811732371,
+      "SourceAnchor": "SaltglassReach_ReefGarden_A_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0239",
+      "Zone": "SaltglassReach",
+      "Position": [
+        287.332,
+        -48.0,
+        -327.084
+      ],
+      "Radius": 8.247,
+      "AxisRatio": 0.6307183006718912,
+      "YawWorldDeg": 365.20705714963145,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 62286054,
+      "SourceAnchor": "SaltglassReach_ReefGarden_A_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0240",
+      "Zone": "SaltglassReach",
+      "Position": [
+        279.435,
+        -48.0,
+        -319.816
+      ],
+      "Radius": 6.019,
+      "AxisRatio": 0.7212687638802879,
+      "YawWorldDeg": 440.5648306573267,
+      "Kind": "AlgaeVeil",
+      "Seed": 640968139,
+      "SourceAnchor": "SaltglassReach_ReefGarden_A_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0241",
+      "Zone": "SaltglassReach",
+      "Position": [
+        334.995,
+        -48.0,
+        -334.088
+      ],
+      "Radius": 7.64,
+      "AxisRatio": 0.656118103171446,
+      "YawWorldDeg": 398.0539565353935,
+      "Kind": "AlgaeVeil",
+      "Seed": 996891571,
+      "SourceAnchor": "SaltglassReach_ReefGarden_A_05",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0242",
+      "Zone": "SaltglassReach",
+      "Position": [
+        317.928,
+        -48.00000000000001,
+        -325.24
+      ],
+      "Radius": 8.419,
+      "AxisRatio": 0.7490823589538251,
+      "YawWorldDeg": 485.02716767057575,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1776622586,
+      "SourceAnchor": "SaltglassReach_ReefGarden_A_05",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0243",
+      "Zone": "SaltglassReach",
+      "Position": [
+        364.868,
+        -48.0,
+        -286.423
+      ],
+      "Radius": 10.364,
+      "AxisRatio": 0.5179565376344741,
+      "YawWorldDeg": 194.84882491005413,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1049077310,
+      "SourceAnchor": "SaltglassReach_ReefGarden_A_06",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0244",
+      "Zone": "SaltglassReach",
+      "Position": [
+        374.238,
+        -48.0,
+        -298.019
+      ],
+      "Radius": 8.354,
+      "AxisRatio": 0.514553117913492,
+      "YawWorldDeg": 618.183102755317,
+      "Kind": "AlgaeVeil",
+      "Seed": 1480723195,
+      "SourceAnchor": "SaltglassReach_ReefGarden_A_06",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0245",
+      "Zone": "SaltglassReach",
+      "Position": [
+        358.755,
+        -48.0,
+        -195.785
+      ],
+      "Radius": 10.374,
+      "AxisRatio": 0.4651461040018622,
+      "YawWorldDeg": 203.67338602608874,
+      "Kind": "AlgaeVeil",
+      "Seed": 1286079481,
+      "SourceAnchor": "SaltglassReach_ReefGarden_A_07",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0246",
+      "Zone": "SaltglassReach",
+      "Position": [
+        370.419,
+        -48.0,
+        -204.625
+      ],
+      "Radius": 7.896,
+      "AxisRatio": 0.8220426708661298,
+      "YawWorldDeg": 611.7319609481276,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1123624297,
+      "SourceAnchor": "SaltglassReach_ReefGarden_A_07",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0247",
+      "Zone": "SaltglassReach",
+      "Position": [
+        197.123,
+        -48.0,
+        -250.07
+      ],
+      "Radius": 9.302,
+      "AxisRatio": 0.5072357204725941,
+      "YawWorldDeg": 252.3500897792862,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1615345638,
+      "SourceAnchor": "SaltglassReach_ReefGarden_B_01",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0248",
+      "Zone": "SaltglassReach",
+      "Position": [
+        246.803,
+        -48.0,
+        -293.978
+      ],
+      "Radius": 8.49,
+      "AxisRatio": 0.7848059897607164,
+      "YawWorldDeg": 165.51873896567412,
+      "Kind": "MineralRibbon",
+      "Seed": 1629211701,
+      "SourceAnchor": "SaltglassReach_ReefGarden_B_03",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0249",
+      "Zone": "SaltglassReach",
+      "Position": [
+        326.121,
+        -48.0,
+        -311.961
+      ],
+      "Radius": 8.436,
+      "AxisRatio": 0.6027090608337407,
+      "YawWorldDeg": 336.4588961217417,
+      "Kind": "AlgaeVeil",
+      "Seed": 247036529,
+      "SourceAnchor": "SaltglassReach_ReefGarden_B_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0250",
+      "Zone": "SaltglassReach",
+      "Position": [
+        318.98,
+        -48.00000000000001,
+        -294.529
+      ],
+      "Radius": 10.156,
+      "AxisRatio": 0.5944593690180909,
+      "YawWorldDeg": 422.8393518854089,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 945970829,
+      "SourceAnchor": "SaltglassReach_ReefGarden_B_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0251",
+      "Zone": "SaltglassReach",
+      "Position": [
+        362.331,
+        -48.0,
+        -263.712
+      ],
+      "Radius": 7.008,
+      "AxisRatio": 0.5626592211831467,
+      "YawWorldDeg": 266.5900997371511,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 587872391,
+      "SourceAnchor": "SaltglassReach_ReefGarden_B_05",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0252",
+      "Zone": "SaltglassReach",
+      "Position": [
+        370.877,
+        -48.0,
+        -256.201
+      ],
+      "Radius": 7.067,
+      "AxisRatio": 0.6294515448017595,
+      "YawWorldDeg": 325.090518316385,
+      "Kind": "AlgaeVeil",
+      "Seed": 596015307,
+      "SourceAnchor": "SaltglassReach_ReefGarden_B_05",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0253",
+      "Zone": "SaltglassReach",
+      "Position": [
+        375.091,
+        -47.99999999999999,
+        -329.058
+      ],
+      "Radius": 7.639,
+      "AxisRatio": 0.8556128765747026,
+      "YawWorldDeg": 495.7485867838454,
+      "Kind": "AlgaeVeil",
+      "Seed": 1572907867,
+      "SourceAnchor": "SaltglassReach_ReefGarden_B_06",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0254",
+      "Zone": "SaltglassReach",
+      "Position": [
+        292.77,
+        -48.0,
+        -185.096
+      ],
+      "Radius": 6.609,
+      "AxisRatio": 0.5899180736590574,
+      "YawWorldDeg": 187.6773975920674,
+      "Kind": "ShellMineralBed",
+      "Seed": 816102331,
+      "SourceAnchor": "SaltglassReach_ReefGarden_B_07",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0255",
+      "Zone": "SaltglassReach",
+      "Position": [
+        305.64,
+        -48.0,
+        -195.516
+      ],
+      "Radius": 7.013,
+      "AxisRatio": 0.7257380414854162,
+      "YawWorldDeg": 636.0506387222509,
+      "Kind": "MineralRibbon",
+      "Seed": 998272638,
+      "SourceAnchor": "SaltglassReach_ReefGarden_B_07",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0256",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -43.678,
+        -27.0,
+        193.723
+      ],
+      "Radius": 9.045,
+      "AxisRatio": 0.7574917746276562,
+      "YawWorldDeg": 515.9295496169616,
+      "Kind": "MineralRibbon",
+      "Seed": 963409060,
+      "SourceAnchor": "MajesticHero_01",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0257",
+      "Zone": "Rootmaze",
+      "Position": [
+        297.095,
+        -55.0,
+        190.26
+      ],
+      "Radius": 6.497,
+      "AxisRatio": 0.5694185514498448,
+      "YawWorldDeg": 330.14428235073126,
+      "Kind": "AlgaeVeil",
+      "Seed": 1163934783,
+      "SourceAnchor": "MajesticHero_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0258",
+      "Zone": "Rootmaze",
+      "Position": [
+        287.478,
+        -55.0,
+        220.649
+      ],
+      "Radius": 9.234,
+      "AxisRatio": 0.707474103877937,
+      "YawWorldDeg": 441.2866187718063,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 164356851,
+      "SourceAnchor": "MajesticHero_02",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0259",
+      "Zone": "DeepGrotto",
+      "Position": [
+        324.163,
+        -125.0,
+        459.187
+      ],
+      "Radius": 6.412,
+      "AxisRatio": 0.7160861530720234,
+      "YawWorldDeg": 128.60060580397922,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 260370016,
+      "SourceAnchor": "MajesticHero_03",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0260",
+      "Zone": "DeepGrotto",
+      "Position": [
+        323.476,
+        -125.0,
+        416.33
+      ],
+      "Radius": 7.815,
+      "AxisRatio": 0.6390221932464276,
+      "YawWorldDeg": 218.44885346221199,
+      "Kind": "AlgaeVeil",
+      "Seed": 573911010,
+      "SourceAnchor": "MajesticHero_03",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0261",
+      "Zone": "DeepGrotto",
+      "Position": [
+        543.07,
+        -125.0,
+        129.829
+      ],
+      "Radius": 7.837,
+      "AxisRatio": 0.48216244749168347,
+      "YawWorldDeg": 321.37440125223975,
+      "Kind": "AlgaeVeil",
+      "Seed": 1892831217,
+      "SourceAnchor": "MajesticHero_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0262",
+      "Zone": "DeepGrotto",
+      "Position": [
+        541.112,
+        -125.0,
+        171.14
+      ],
+      "Radius": 9.115,
+      "AxisRatio": 0.6728476801428002,
+      "YawWorldDeg": 432.55208270004016,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1120619113,
+      "SourceAnchor": "MajesticHero_04",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0263",
+      "Zone": "SaltglassReach",
+      "Position": [
+        290.724,
+        -48.0,
+        -199.399
+      ],
+      "Radius": 10.73,
+      "AxisRatio": 0.8312074782769596,
+      "YawWorldDeg": 166.6321257416796,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 499390966,
+      "SourceAnchor": "MajesticHero_06",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0264",
+      "Zone": "SaltglassReach",
+      "Position": [
+        317.259,
+        -48.0,
+        -198.716
+      ],
+      "Radius": 9.481,
+      "AxisRatio": 0.4584168041393197,
+      "YawWorldDeg": 374.47991279322366,
+      "Kind": "AlgaeVeil",
+      "Seed": 2007814402,
+      "SourceAnchor": "MajesticHero_06",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0265",
+      "Zone": "DeepGrotto",
+      "Position": [
+        351.275,
+        -125.0,
+        307.637
+      ],
+      "Radius": 6.646,
+      "AxisRatio": 0.7861084376959468,
+      "YawWorldDeg": -1.2110345281553325,
+      "Kind": "AlgaeVeil",
+      "Seed": 146825699,
+      "SourceAnchor": "MajesticHero_07",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0266",
+      "Zone": "DeepGrotto",
+      "Position": [
+        337.262,
+        -125.0,
+        283.882
+      ],
+      "Radius": 10.002,
+      "AxisRatio": 0.6903665282068061,
+      "YawWorldDeg": 294.62124687291174,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 540475188,
+      "SourceAnchor": "MajesticHero_07",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0267",
+      "Zone": "SunlitShelf",
+      "Position": [
+        181.755,
+        -27.0,
+        58.763
+      ],
+      "Radius": 6.203,
+      "AxisRatio": 0.46168126419155575,
+      "YawWorldDeg": 275.4238420119825,
+      "Kind": "MineralRibbon",
+      "Seed": 1510044453,
+      "SourceAnchor": "MajesticHero_08",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0268",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -51.606,
+        -27.0,
+        184.482
+      ],
+      "Radius": 6.347,
+      "AxisRatio": 0.601048099072677,
+      "YawWorldDeg": 28.01283412889172,
+      "Kind": "MineralRibbon",
+      "Seed": 1102938793,
+      "SourceAnchor": "MajesticHero_09",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0269",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -78.174,
+        -27.0,
+        181.22
+      ],
+      "Radius": 7.454,
+      "AxisRatio": 0.6890550651103375,
+      "YawWorldDeg": 200.26849290188534,
+      "Kind": "ShellMineralBed",
+      "Seed": 2135253788,
+      "SourceAnchor": "MajesticHero_09",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0270",
+      "Zone": "Rootmaze",
+      "Position": [
+        288.656,
+        -55.0,
+        163.761
+      ],
+      "Radius": 9.39,
+      "AxisRatio": 0.47361490577491805,
+      "YawWorldDeg": 322.5108002642718,
+      "Kind": "ShellMineralBed",
+      "Seed": 1680559251,
+      "SourceAnchor": "MajesticHero_10",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0271",
+      "Zone": "SunlitShelf",
+      "Position": [
+        154.746,
+        -27.0,
+        124.673
+      ],
+      "Radius": 9.107,
+      "AxisRatio": 0.6369216228605643,
+      "YawWorldDeg": 477.34698936912633,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 910963776,
+      "SourceAnchor": "MajesticNature_11",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0272",
+      "Zone": "SunlitShelf",
+      "Position": [
+        232.131,
+        -27.0,
+        71.719
+      ],
+      "Radius": 6.712,
+      "AxisRatio": 0.6801114847708963,
+      "YawWorldDeg": 233.82804886339574,
+      "Kind": "MineralRibbon",
+      "Seed": 1681953545,
+      "SourceAnchor": "MajesticNature_12",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0273",
+      "Zone": "SunlitShelf",
+      "Position": [
+        247.933,
+        -27.0,
+        77.018
+      ],
+      "Radius": 8.594,
+      "AxisRatio": 0.6880398864174575,
+      "YawWorldDeg": 319.52222942346935,
+      "Kind": "ShellMineralBed",
+      "Seed": 553666399,
+      "SourceAnchor": "MajesticNature_12",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0274",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -31.197,
+        -27.0,
+        232.885
+      ],
+      "Radius": 10.78,
+      "AxisRatio": 0.7963422551346317,
+      "YawWorldDeg": 199.1124528983678,
+      "Kind": "ShellMineralBed",
+      "Seed": 1514042557,
+      "SourceAnchor": "MajesticNature_13",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0275",
+      "Zone": "Rootmaze",
+      "Position": [
+        285.524,
+        -55.0,
+        142.21
+      ],
+      "Radius": 7.786,
+      "AxisRatio": 0.7777289971246425,
+      "YawWorldDeg": 211.90721704842085,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1404879058,
+      "SourceAnchor": "MajesticNature_14",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0276",
+      "Zone": "Rootmaze",
+      "Position": [
+        295.859,
+        -55.0,
+        135.468
+      ],
+      "Radius": 5.974,
+      "AxisRatio": 0.5393232165811045,
+      "YawWorldDeg": 233.28059558648042,
+      "Kind": "AlgaeVeil",
+      "Seed": 1949036197,
+      "SourceAnchor": "MajesticNature_14",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0277",
+      "Zone": "Rootmaze",
+      "Position": [
+        213.682,
+        -55.0,
+        251.153
+      ],
+      "Radius": 6.95,
+      "AxisRatio": 0.6476800473240455,
+      "YawWorldDeg": 493.62267607522983,
+      "Kind": "AlgaeVeil",
+      "Seed": 843565141,
+      "SourceAnchor": "MajesticNature_15",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0278",
+      "Zone": "Rootmaze",
+      "Position": [
+        225.73,
+        -55.0,
+        253.085
+      ],
+      "Radius": 6.274,
+      "AxisRatio": 0.6293970865492504,
+      "YawWorldDeg": 418.24797212884334,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1420731860,
+      "SourceAnchor": "MajesticNature_15",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0279",
+      "Zone": "Rootmaze",
+      "Position": [
+        286.254,
+        -55.0,
+        197.165
+      ],
+      "Radius": 10.662,
+      "AxisRatio": 0.8319897533887985,
+      "YawWorldDeg": 218.2087080298789,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 2073363265,
+      "SourceAnchor": "MajesticNature_16",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0280",
+      "Zone": "SaltglassReach",
+      "Position": [
+        317.758,
+        -48.0,
+        -237.578
+      ],
+      "Radius": 6.631,
+      "AxisRatio": 0.4505771591768875,
+      "YawWorldDeg": 99.12189555871599,
+      "Kind": "MineralRibbon",
+      "Seed": 159841035,
+      "SourceAnchor": "MajesticNature_17",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0281",
+      "Zone": "SaltglassReach",
+      "Position": [
+        338.662,
+        -48.0,
+        -253.67
+      ],
+      "Radius": 7.444,
+      "AxisRatio": 0.4547916856994875,
+      "YawWorldDeg": 354.72287587018747,
+      "Kind": "ShellMineralBed",
+      "Seed": 272479731,
+      "SourceAnchor": "MajesticNature_17",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0282",
+      "Zone": "SaltglassReach",
+      "Position": [
+        307.233,
+        -48.00000000000001,
+        -331.135
+      ],
+      "Radius": 6.375,
+      "AxisRatio": 0.6971417218814954,
+      "YawWorldDeg": 220.14240677745298,
+      "Kind": "ShellMineralBed",
+      "Seed": 977282877,
+      "SourceAnchor": "MajesticNature_18",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0283",
+      "Zone": "SaltglassReach",
+      "Position": [
+        348.971,
+        -48.0,
+        -267.048
+      ],
+      "Radius": 5.858,
+      "AxisRatio": 0.6705520162444147,
+      "YawWorldDeg": 273.9518838002929,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 964338441,
+      "SourceAnchor": "MajesticNature_19",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0284",
+      "Zone": "SaltglassReach",
+      "Position": [
+        347.849,
+        -48.0,
+        -238.176
+      ],
+      "Radius": 6.961,
+      "AxisRatio": 0.6869378639219045,
+      "YawWorldDeg": 57.81293463159227,
+      "Kind": "AlgaeVeil",
+      "Seed": 188697346,
+      "SourceAnchor": "MajesticNature_19",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0285",
+      "Zone": "SaltglassReach",
+      "Position": [
+        298.461,
+        -48.0,
+        -240.899
+      ],
+      "Radius": 5.92,
+      "AxisRatio": 0.5327345652983015,
+      "YawWorldDeg": 68.18967867154382,
+      "Kind": "AlgaeVeil",
+      "Seed": 423705144,
+      "SourceAnchor": "MajesticNature_20",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0286",
+      "Zone": "SaltglassReach",
+      "Position": [
+        305.481,
+        -48.0,
+        -265.842
+      ],
+      "Radius": 7.078,
+      "AxisRatio": 0.8188203261627038,
+      "YawWorldDeg": 274.5719286022061,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1285582920,
+      "SourceAnchor": "MajesticNature_20",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0287",
+      "Zone": "DeepGrotto",
+      "Position": [
+        285.855,
+        -125.0,
+        471.917
+      ],
+      "Radius": 10.464,
+      "AxisRatio": 0.6530251607884867,
+      "YawWorldDeg": 220.78523269909027,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 250767895,
+      "SourceAnchor": "MajesticNature_21",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0288",
+      "Zone": "DeepGrotto",
+      "Position": [
+        283.261,
+        -125.0,
+        494.508
+      ],
+      "Radius": 6.336,
+      "AxisRatio": 0.5512932164151156,
+      "YawWorldDeg": 527.1816995084113,
+      "Kind": "AlgaeVeil",
+      "Seed": 1663236907,
+      "SourceAnchor": "MajesticNature_21",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0289",
+      "Zone": "DeepGrotto",
+      "Position": [
+        357.917,
+        -125.0,
+        428.229
+      ],
+      "Radius": 8.456,
+      "AxisRatio": 0.7279848634495533,
+      "YawWorldDeg": 238.72220513621582,
+      "Kind": "AlgaeVeil",
+      "Seed": 1580995049,
+      "SourceAnchor": "MajesticNature_22",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0290",
+      "Zone": "DeepGrotto",
+      "Position": [
+        350.067,
+        -125.0,
+        443.615
+      ],
+      "Radius": 5.887,
+      "AxisRatio": 0.7211777655239032,
+      "YawWorldDeg": 512.863295943616,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 733878015,
+      "SourceAnchor": "MajesticNature_22",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0291",
+      "Zone": "DeepGrotto",
+      "Position": [
+        516.011,
+        -125.0,
+        175.957
+      ],
+      "Radius": 9.72,
+      "AxisRatio": 0.7829660434422268,
+      "YawWorldDeg": 166.7937357594322,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 1040542626,
+      "SourceAnchor": "MajesticNature_23",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0292",
+      "Zone": "DeepGrotto",
+      "Position": [
+        529.456,
+        -125.0,
+        160.648
+      ],
+      "Radius": 10.655,
+      "AxisRatio": 0.5957620926180489,
+      "YawWorldDeg": 592.885211287692,
+      "Kind": "AlgaeVeil",
+      "Seed": 2109995684,
+      "SourceAnchor": "MajesticNature_23",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0293",
+      "Zone": "DeepGrotto",
+      "Position": [
+        546.063,
+        -125.0,
+        144.723
+      ],
+      "Radius": 6.888,
+      "AxisRatio": 0.6316408200734871,
+      "YawWorldDeg": 476.44087833718027,
+      "Kind": "AlgaeVeil",
+      "Seed": 1482761097,
+      "SourceAnchor": "MajesticNature_24",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    },
+    {
+      "Id": "BenthicPatch_0294",
+      "Zone": "DeepGrotto",
+      "Position": [
+        546.792,
+        -125.0,
+        115.651
+      ],
+      "Radius": 6.897,
+      "AxisRatio": 0.6057711515181522,
+      "YawWorldDeg": 262.198567732825,
+      "Kind": "CreepingSeaFlower",
+      "Seed": 896791783,
+      "SourceAnchor": "MajesticNature_24",
+      "ChannelAccent": false,
+      "VisualOnly": true,
+      "Collider": false,
+      "MaxFloorOffset": 0.098,
+      "MinFloorOffset": 0.023
+    }
+  ],
+  "MaxVisualOffsetStuds": 0.098,
+  "MinVisualOffsetStuds": 0.023
+}

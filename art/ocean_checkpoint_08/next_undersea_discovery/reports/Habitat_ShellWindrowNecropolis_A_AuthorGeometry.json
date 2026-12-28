@@ -1,0 +1,91 @@
+{
+  "Key": "Habitat_ShellWindrowNecropolis_A",
+  "NearOrLOD": "Near",
+  "ActualSourceBlenderBounds": [
+    [
+      -9.993304252624512,
+      -3.0584352016448975,
+      -0.03999999910593033
+    ],
+    [
+      9.911051750183105,
+      2.543426275253296,
+      6.689791202545166
+    ]
+  ],
+  "ActualRobloxBounds": [
+    [
+      -9.993304252624512,
+      -0.03999999910593033,
+      -2.543426275253296
+    ],
+    [
+      9.911051750183105,
+      6.689791202545166,
+      3.0584352016448975
+    ]
+  ],
+  "ActualHorizontalVertexRadius": 10.091979643028086,
+  "ActualWorldLocalEnvelopeLWH": [
+    19.904356002807617,
+    5.601861476898193,
+    6.729791201651096
+  ],
+  "ActualSourceMeshRows": [
+    {
+      "Name": "Ancient_Scallop_Fan_Half",
+      "Triangles": 2156,
+      "ActualVertices": 1080,
+      "NonManifoldEdges": 0
+    },
+    {
+      "Name": "Fossil_Coiled_Gastropod_OpenMouth",
+      "Triangles": 5312,
+      "ActualVertices": 2656,
+      "NonManifoldEdges": 0
+    },
+    {
+      "Name": "Broken_Turret_Shell_Whorled",
+      "Triangles": 2820,
+      "ActualVertices": 1410,
+      "NonManifoldEdges": 0
+    },
+    {
+      "Name": "Irregular_Ancient_Shell_Derived_Bed",
+      "Triangles": 288,
+      "ActualVertices": 162,
+      "NonManifoldEdges": 0
+    },
+    {
+      "Name": "Distinct_Fractured_Shell_Shards",
+      "Triangles": 2772,
+      "ActualVertices": 1404,
+      "NonManifoldEdges": 0
+    },
+    {
+      "Name": "Warm_Coralline_Encrustation",
+      "Triangles": 576,
+      "ActualVertices": 306,
+      "NonManifoldEdges": 0
+    },
+    {
+      "Name": "Dark_Organic_Algal_Accents",
+      "Triangles": 280,
+      "ActualVertices": 160,
+      "NonManifoldEdges": 0
+    }
+  ],
+  "ActualTriangles": 14204,
+  "LargestActualMeshTriangles": 5312,
+  "RawGLBPath": "models/Habitat_ShellWindrowNecropolis_A.glb",
+  "RawGLBSHA256": "63de690a91e4c68ddf99356aa3417bc882f6e0fb0cb7b968d27228dda7b8ea3d",
+  "EditableBlendPath": "models/Habitat_ShellWindrowNecropolis_A.blend",
+  "NoNativeAuthority": true,
+  "NoExternalTextureMaps": true,
+  "DistinctActualShellForms": [
+    "Ribbed eroded fan shell",
+    "Coiled gastropod hollow aperture",
+    "Broken tapered turret shell plus authentic shell shards"
+  ],
+  "NativeVerified": false
+}

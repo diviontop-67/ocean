@@ -1,0 +1,62 @@
+{
+  "file": "Fish_SparklingGourami_A.glb",
+  "sha256": "0b795d09d3dd16abba4ea7d263f93154d73e51d282f95f638b9b34f9890330c1",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 392,
+  "sharedSkullEyePositions": 56,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 28,
+      "visibility": {
+        "outward": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 179,
+          "sampled": 196,
+          "fraction": 0.9132653061224489
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 28,
+      "visibility": {
+        "outward": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 180,
+          "sampled": 196,
+          "fraction": 0.9183673469387755
+        }
+      }
+    }
+  ]
+}

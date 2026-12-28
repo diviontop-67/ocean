@@ -1,0 +1,137 @@
+{
+  "file": "Fish_BlackSkirtTetra_A.glb",
+  "sha256": "7f3203263f94a3cfd5a4bd8f8d098e90fd6affb817b383b323002dc666aed023",
+  "triangles": 4012,
+  "largest_mesh": 4012,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 7303,
+  "max_influences": 3,
+  "max_weight_error": 8.940696716308594e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 12036,
+  "rest_dims_Blender_X_Y_Z": [
+    2.7984769344329834,
+    0.9553185999393463,
+    2.001585006713867
+  ],
+  "rest_min": [
+    -1.3984769582748413,
+    -0.4776592552661896,
+    -0.9795851707458496
+  ],
+  "rest_max": [
+    1.399999976158142,
+    0.47765934467315674,
+    1.0219998359680176
+  ],
+  "actual_runtime_normalize": 1.0005442480330198,
+  "max_animated_radius": 1.4660858121865985,
+  "canonical_radius_limit": 1.8054362353736007,
+  "max_animated_vertical_half": 1.02258038929896,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_BlackSkirtTetra_A_Active_Fish_BlackSkirtTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5927591536120338,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4581556341279738,
+      "pose_vertical_half_studs": 1.0224910529464
+    },
+    {
+      "clip": "Fish_BlackSkirtTetra_A_Cruise_Fish_BlackSkirtTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        17.600000381469727
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.38597010060315645,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4630170322465612,
+      "pose_vertical_half_studs": 1.0225314868896815
+    },
+    {
+      "clip": "Fish_BlackSkirtTetra_A_Escape_Fish_BlackSkirtTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        14.40000057220459
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.6365537724829687,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.456917559548646,
+      "pose_vertical_half_studs": 1.0224887867371895
+    },
+    {
+      "clip": "Fish_BlackSkirtTetra_A_Recovery_Fish_BlackSkirtTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        24.799999237060547
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.20802739737301024,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4652429523005128,
+      "pose_vertical_half_studs": 1.0225438914032545
+    },
+    {
+      "clip": "Fish_BlackSkirtTetra_A_Restraint_Fish_BlackSkirtTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        21.599998474121094
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.4882464122766474,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4608849935576869,
+      "pose_vertical_half_studs": 1.0225232569720224
+    },
+    {
+      "clip": "Fish_BlackSkirtTetra_A_Stunned_Fish_BlackSkirtTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        29.600000381469727
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.05266929938694532,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4660858121865985,
+      "pose_vertical_half_studs": 1.02258038929896
+    },
+    {
+      "clip": "Fish_BlackSkirtTetra_A_Tell_Fish_BlackSkirtTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        29.600000381469727
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.314758248051471,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4640427607345672,
+      "pose_vertical_half_studs": 1.0225314868896815
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

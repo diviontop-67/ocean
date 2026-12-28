@@ -1,0 +1,75 @@
+{
+  "triangles": 1392,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_IndianGlassfish_A_Active",
+    "Fish_IndianGlassfish_A_Cruise",
+    "Fish_IndianGlassfish_A_Escape",
+    "Fish_IndianGlassfish_A_Recovery",
+    "Fish_IndianGlassfish_A_Restraint",
+    "Fish_IndianGlassfish_A_Stunned",
+    "Fish_IndianGlassfish_A_Tell"
+  ],
+  "bytes": 333832,
+  "sha256": "5387a1f2cba5df5551e46fa7a808da89c4f0de0881f266867704b99fb4a20be0",
+  "variant": "Fish_IndianGlassfish_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.2350000143051147,
+      -0.2855105698108673,
+      -0.5285800099372864
+    ],
+    "max": [
+      1.2350000143051147,
+      0.2855105698108673,
+      0.6965399980545044
+    ],
+    "dimensions": [
+      2.4700000286102295,
+      0.5710211396217346,
+      1.2251200079917908
+    ]
+  },
+  "periods": {
+    "Fish_IndianGlassfish_A_Cruise": 0.5666666666666667,
+    "Fish_IndianGlassfish_A_Tell": 0.9666666666666667,
+    "Fish_IndianGlassfish_A_Active": 0.5,
+    "Fish_IndianGlassfish_A_Escape": 0.4666666666666667,
+    "Fish_IndianGlassfish_A_Recovery": 0.8,
+    "Fish_IndianGlassfish_A_Stunned": 0.9666666666666667,
+    "Fish_IndianGlassfish_A_Restraint": 0.7
+  },
+  "sourceMethod": "Parambassis ranga freshwater/brackish glassfish, FishBase habitat and real near-transparent profile photograph; narrow pale silver diamond, distinct paired dorsal silhouettes, pale teal edges, subtle intentional translucent skin with actual body/eye topology. Native alpha parity pending, no live spawn.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        0.9653285145759583,
+        0.1296931654214859,
+        0.1481780707836151
+      ],
+      "outwardNormal": [
+        0.2843545079231262,
+        0.9100852012634277,
+        0.3014754056930542
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        0.9653285145759583,
+        -0.1296931654214859,
+        0.1481780707836151
+      ],
+      "outwardNormal": [
+        0.2843545079231262,
+        -0.9100852012634277,
+        0.3014754056930542
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ]
+}

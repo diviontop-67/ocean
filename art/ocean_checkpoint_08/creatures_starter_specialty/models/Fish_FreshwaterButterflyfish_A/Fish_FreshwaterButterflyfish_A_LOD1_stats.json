@@ -1,0 +1,75 @@
+{
+  "triangles": 2348,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_FreshwaterButterflyfish_A_Active",
+    "Fish_FreshwaterButterflyfish_A_Cruise",
+    "Fish_FreshwaterButterflyfish_A_Escape",
+    "Fish_FreshwaterButterflyfish_A_Recovery",
+    "Fish_FreshwaterButterflyfish_A_Restraint",
+    "Fish_FreshwaterButterflyfish_A_Stunned",
+    "Fish_FreshwaterButterflyfish_A_Tell"
+  ],
+  "bytes": 419116,
+  "sha256": "7086d5b61b1a195c3abecdcccf8df6b7f39bccd6c1ff51444e2849e9edb21735",
+  "variant": "Fish_FreshwaterButterflyfish_A_LOD1",
+  "restBounds": {
+    "min": [
+      -1.3991894721984863,
+      -1.315999984741211,
+      -0.6875466108322144
+    ],
+    "max": [
+      1.399999976158142,
+      1.315999984741211,
+      0.4564000070095062
+    ],
+    "dimensions": [
+      2.7991894483566284,
+      2.631999969482422,
+      1.1439466178417206
+    ]
+  },
+  "periods": {
+    "Fish_FreshwaterButterflyfish_A_Cruise": 0.8666666666666667,
+    "Fish_FreshwaterButterflyfish_A_Tell": 1.4666666666666666,
+    "Fish_FreshwaterButterflyfish_A_Active": 0.7666666666666667,
+    "Fish_FreshwaterButterflyfish_A_Escape": 0.7,
+    "Fish_FreshwaterButterflyfish_A_Recovery": 1.2333333333333334,
+    "Fish_FreshwaterButterflyfish_A_Stunned": 1.4666666666666666,
+    "Fish_FreshwaterButterflyfish_A_Restraint": 1.0666666666666667
+  },
+  "sourceMethod": "Georgia Aquarium African Butterfly, anatomy PMC3049028 and FishBase; dorsoventrally compressed surface feeder, upward-oriented mouth, enormous butterfly pectoral fins and four distinct long pelvic rays each side.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.088468313217163,
+        0.32556912302970886,
+        0.15131187438964844
+      ],
+      "outwardNormal": [
+        0.40822833776474,
+        0.7283607125282288,
+        0.550309419631958
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        1.088468313217163,
+        -0.32556912302970886,
+        0.15131187438964844
+      ],
+      "outwardNormal": [
+        0.40822833776474,
+        -0.7283607125282288,
+        0.550309419631958
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ]
+}

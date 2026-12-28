@@ -1,0 +1,3009 @@
+{
+  "DeepSurveyPoint": {
+    "X": 279.61,
+    "Y": -48,
+    "Z": 333.23
+  },
+  "EventSites": {
+    "SiltBloom": [
+      {
+        "C": {
+          "X": 202,
+          "Y": -31,
+          "Z": 407
+        },
+        "R": 66,
+        "W": "Freshwater"
+      },
+      {
+        "C": {
+          "X": -240,
+          "Y": -28,
+          "Z": 375
+        },
+        "R": 58,
+        "W": "Freshwater"
+      },
+      {
+        "C": {
+          "X": 315,
+          "Y": -23,
+          "Z": -287
+        },
+        "R": 45,
+        "W": "Saltwater"
+      }
+    ],
+    "Stormfront": [
+      {
+        "C": {
+          "X": 315,
+          "Y": -16,
+          "Z": 246
+        },
+        "R": 88,
+        "W": "Freshwater"
+      },
+      {
+        "C": {
+          "X": -280,
+          "Y": -25,
+          "Z": 285
+        },
+        "R": 84,
+        "W": "Freshwater"
+      },
+      {
+        "C": {
+          "X": 315,
+          "Y": -17,
+          "Z": -287
+        },
+        "R": 60,
+        "W": "Saltwater"
+      }
+    ],
+    "Whirlpool": [
+      {
+        "C": {
+          "X": 240,
+          "Y": -27,
+          "Z": 380
+        },
+        "R": 56,
+        "W": "Freshwater"
+      },
+      {
+        "C": {
+          "X": -355,
+          "Y": -25,
+          "Z": 290
+        },
+        "R": 52,
+        "W": "Freshwater"
+      },
+      {
+        "C": {
+          "X": 325,
+          "Y": -18,
+          "Z": -261
+        },
+        "R": 46,
+        "W": "Saltwater"
+      }
+    ]
+  },
+  "Gate": {
+    "ArtFloorY": -25,
+    "ArtScale": 1.3,
+    "BoundaryZ": -145,
+    "Center": {
+      "X": 235,
+      "Y": -14,
+      "Z": -145
+    },
+    "From": "StormglassBasin",
+    "HalfLength": 5,
+    "Id": "SaltglassGate",
+    "MaxX": 251,
+    "MaxY": -4.4,
+    "MinX": 219,
+    "MinY": -24,
+    "To": "SaltglassReach",
+    "WallSpans": [
+      {
+        "MaxX": 219,
+        "MinX": -165
+      },
+      {
+        "MaxX": 415,
+        "MinX": 251
+      }
+    ]
+  },
+  "HabitatSites": [
+    {
+      "AvoidRadius": 9,
+      "Id": "ShelfRockArch",
+      "Position": {
+        "X": 180.58,
+        "Y": -27,
+        "Z": 162.6
+      },
+      "Scale": 0.66,
+      "Template": "Habitat_FreshRootArch_A",
+      "Yaw": 24,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 8,
+      "Id": "ShelfLogA",
+      "Position": {
+        "X": -74.9,
+        "Y": -27,
+        "Z": 205.79
+      },
+      "Scale": 1,
+      "Template": "Habitat_FreshLog_A",
+      "Yaw": 27,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 8,
+      "Id": "ShelfRockA",
+      "Position": {
+        "X": -222.15,
+        "Y": -27,
+        "Z": 123.14
+      },
+      "Scale": 1,
+      "Template": "Habitat_FreshBoulder_A",
+      "Yaw": 22,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 5,
+      "Id": "ShelfPlantA",
+      "Position": {
+        "X": 53.58,
+        "Y": -27,
+        "Z": 199.95
+      },
+      "Scale": 1,
+      "Template": "Habitat_FreshReeds_A",
+      "Yaw": 0,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 17,
+      "Id": "RootArchMain",
+      "Position": {
+        "X": 175,
+        "Y": -55,
+        "Z": 303.11
+      },
+      "Scale": 1.55,
+      "Template": "Habitat_FreshRootArch_A",
+      "Yaw": 0,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 12,
+      "Id": "RootArchWest",
+      "Position": {
+        "X": -200.43,
+        "Y": -55,
+        "Z": 275.87
+      },
+      "Scale": 1.1,
+      "Template": "Habitat_FreshRootArch_A",
+      "Yaw": 90,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 14,
+      "Id": "RootLog",
+      "Position": {
+        "X": 311.77,
+        "Y": -55,
+        "Z": 180
+      },
+      "Scale": 1.6,
+      "Template": "Habitat_FreshLog_A",
+      "Yaw": 30,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 12,
+      "Id": "RootBoulder",
+      "Position": {
+        "X": -321.15,
+        "Y": -55,
+        "Z": 123.28
+      },
+      "Scale": 2,
+      "Template": "Habitat_FreshBoulder_A",
+      "Yaw": 52,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 23,
+      "Id": "GrottoDoor",
+      "Position": {
+        "X": 163.49,
+        "Y": -125,
+        "Z": 449.17
+      },
+      "Scale": 2,
+      "Template": "Habitat_GrottoArch_A",
+      "Yaw": 0,
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "AvoidRadius": 16,
+      "Id": "GrottoRocks",
+      "Position": {
+        "X": -347.95,
+        "Y": -125,
+        "Z": 386.44
+      },
+      "Scale": 2.4,
+      "Template": "Habitat_FreshBoulder_A",
+      "Yaw": 40,
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "AvoidRadius": 8,
+      "Id": "GrottoPlantsA",
+      "Position": {
+        "X": -162.7,
+        "Y": -125,
+        "Z": 423.85
+      },
+      "Scale": 1.8,
+      "Template": "Habitat_GrottoGlow_A",
+      "Yaw": 0,
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "AvoidRadius": 17,
+      "Id": "ReefArch",
+      "Position": {
+        "X": 285,
+        "Y": -48,
+        "Z": -318
+      },
+      "Scale": 1.6,
+      "Template": "Habitat_SeaArch_A",
+      "Yaw": 0,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 9,
+      "Id": "ReefClusterA",
+      "Position": {
+        "X": 216,
+        "Y": -48,
+        "Z": -218
+      },
+      "Scale": 1.3,
+      "Template": "Habitat_ReefHead_A",
+      "Yaw": 25,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 12,
+      "Id": "ReefClusterB",
+      "Position": {
+        "X": 356,
+        "Y": -48,
+        "Z": -284
+      },
+      "Scale": 1.8,
+      "Template": "Habitat_ReefHead_A",
+      "Yaw": 65,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 7,
+      "Id": "ReefKelp",
+      "Position": {
+        "X": 234,
+        "Y": -48,
+        "Z": -320
+      },
+      "Scale": 1.3,
+      "Template": "Habitat_SeaKelp_A",
+      "Yaw": 20,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 7,
+      "Id": "ResearchMarker",
+      "Position": {
+        "X": 325,
+        "Y": -48,
+        "Z": -207
+      },
+      "Scale": 1,
+      "Template": "Habitat_ResearchMarker_A",
+      "Yaw": 30,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 5.1,
+      "Decorative": true,
+      "Id": "SunlitShelf_ShelfGarden_A_01",
+      "Position": {
+        "X": 169.61,
+        "Y": -27,
+        "Z": 105.98
+      },
+      "Scale": 1,
+      "Template": "Habitat_ShelfGarden_A",
+      "VisualHeight": 4,
+      "Yaw": 8,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 5.86,
+      "Decorative": true,
+      "Id": "SunlitShelf_ShelfGarden_A_02",
+      "Position": {
+        "X": 142.7,
+        "Y": -27,
+        "Z": 170.06
+      },
+      "Scale": 1.15,
+      "Template": "Habitat_ShelfGarden_A",
+      "VisualHeight": 4.6,
+      "Yaw": 21,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 4.18,
+      "Decorative": true,
+      "Id": "SunlitShelf_ShelfGarden_A_03",
+      "Position": {
+        "X": 236.71,
+        "Y": -27,
+        "Z": 50.31
+      },
+      "Scale": 0.82,
+      "Template": "Habitat_ShelfGarden_A",
+      "VisualHeight": 3.28,
+      "Yaw": 45,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 6.38,
+      "Decorative": true,
+      "Id": "SunlitShelf_ShelfGarden_A_04",
+      "Position": {
+        "X": 164.55,
+        "Y": -27,
+        "Z": 196.11
+      },
+      "Scale": 1.25,
+      "Template": "Habitat_ShelfGarden_A",
+      "VisualHeight": 5,
+      "Yaw": 66,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 4.84,
+      "Decorative": true,
+      "Id": "SunlitShelf_ShelfGarden_A_05",
+      "Position": {
+        "X": -4.42,
+        "Y": -27,
+        "Z": 252.96
+      },
+      "Scale": 0.95,
+      "Template": "Habitat_ShelfGarden_A",
+      "VisualHeight": 3.8,
+      "Yaw": 12,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 4.59,
+      "Decorative": true,
+      "Id": "SunlitShelf_ShelfGarden_A_06",
+      "Position": {
+        "X": -169.82,
+        "Y": -27,
+        "Z": 182.11
+      },
+      "Scale": 0.9,
+      "Template": "Habitat_ShelfGarden_A",
+      "VisualHeight": 3.6,
+      "Yaw": 80,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 4.23,
+      "Decorative": true,
+      "Id": "SunlitShelf_ShelfGarden_A_07",
+      "Position": {
+        "X": -175.72,
+        "Y": -27,
+        "Z": 105.58
+      },
+      "Scale": 0.83,
+      "Template": "Habitat_ShelfGarden_A",
+      "VisualHeight": 3.32,
+      "Yaw": 122,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 5.61,
+      "Decorative": true,
+      "Id": "SunlitShelf_ShelfGarden_B_01",
+      "Position": {
+        "X": -105.63,
+        "Y": -27,
+        "Z": 198.66
+      },
+      "Scale": 1.1,
+      "Template": "Habitat_ShelfGarden_B",
+      "VisualHeight": 4.4,
+      "Yaw": 90,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 5.1,
+      "Decorative": true,
+      "Id": "SunlitShelf_ShelfGarden_B_02",
+      "Position": {
+        "X": 127.71,
+        "Y": -27,
+        "Z": 204.38
+      },
+      "Scale": 1,
+      "Template": "Habitat_ShelfGarden_B",
+      "VisualHeight": 4,
+      "Yaw": 33,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 4.59,
+      "Decorative": true,
+      "Id": "SunlitShelf_ShelfGarden_B_03",
+      "Position": {
+        "X": -249.55,
+        "Y": -27,
+        "Z": 35.07
+      },
+      "Scale": 0.9,
+      "Template": "Habitat_ShelfGarden_B",
+      "VisualHeight": 3.6,
+      "Yaw": 45,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 4.49,
+      "Decorative": true,
+      "Id": "SunlitShelf_ShelfGarden_B_04",
+      "Position": {
+        "X": -18.3,
+        "Y": -27,
+        "Z": 209.2
+      },
+      "Scale": 0.88,
+      "Template": "Habitat_ShelfGarden_B",
+      "VisualHeight": 3.52,
+      "Yaw": 8,
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "AvoidRadius": 5.46,
+      "Decorative": true,
+      "Id": "Rootmaze_RootBed_A_01",
+      "Position": {
+        "X": 258.85,
+        "Y": -55,
+        "Z": 181.25
+      },
+      "Scale": 1.05,
+      "Template": "Habitat_RootBed_A",
+      "VisualHeight": 3.99,
+      "Yaw": 12,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 6.24,
+      "Decorative": true,
+      "Id": "Rootmaze_RootBed_A_02",
+      "Position": {
+        "X": 317.22,
+        "Y": -55,
+        "Z": 90.96
+      },
+      "Scale": 1.2,
+      "Template": "Habitat_RootBed_A",
+      "VisualHeight": 4.56,
+      "Yaw": 40,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 5.2,
+      "Decorative": true,
+      "Id": "Rootmaze_RootBed_A_03",
+      "Position": {
+        "X": 67.99,
+        "Y": -55,
+        "Z": 319.85
+      },
+      "Scale": 1,
+      "Template": "Habitat_RootBed_A",
+      "VisualHeight": 3.8,
+      "Yaw": 52,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 5.72,
+      "Decorative": true,
+      "Id": "Rootmaze_RootBed_A_04",
+      "Position": {
+        "X": 50.1,
+        "Y": -55,
+        "Z": 356.5
+      },
+      "Scale": 1.1,
+      "Template": "Habitat_RootBed_A",
+      "VisualHeight": 4.18,
+      "Yaw": 85,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 5.98,
+      "Decorative": true,
+      "Id": "Rootmaze_RootBed_A_05",
+      "Position": {
+        "X": -108.16,
+        "Y": -55,
+        "Z": 332.87
+      },
+      "Scale": 1.15,
+      "Template": "Habitat_RootBed_A",
+      "VisualHeight": 4.37,
+      "Yaw": 6,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 6.76,
+      "Decorative": true,
+      "Id": "Rootmaze_RootBed_A_06",
+      "Position": {
+        "X": -308.63,
+        "Y": -55,
+        "Z": 200.43
+      },
+      "Scale": 1.3,
+      "Template": "Habitat_RootBed_A",
+      "VisualHeight": 4.94,
+      "Yaw": 120,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 5.72,
+      "Decorative": true,
+      "Id": "Rootmaze_RootBed_A_07",
+      "Position": {
+        "X": -325.72,
+        "Y": -55,
+        "Z": 69.23
+      },
+      "Scale": 1.1,
+      "Template": "Habitat_RootBed_A",
+      "VisualHeight": 4.18,
+      "Yaw": 55,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 4.68,
+      "Decorative": true,
+      "Id": "Rootmaze_RootBed_A_08",
+      "Position": {
+        "X": -210.78,
+        "Y": -55,
+        "Z": 234.09
+      },
+      "Scale": 0.9,
+      "Template": "Habitat_RootBed_A",
+      "VisualHeight": 3.42,
+      "Yaw": 130,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 9.45,
+      "Decorative": false,
+      "Id": "Rootmaze_RootOverhang_A_01",
+      "Position": {
+        "X": 118.75,
+        "Y": -55,
+        "Z": 293.92
+      },
+      "Scale": 0.9,
+      "Template": "Habitat_RootOverhang_A",
+      "VisualHeight": 7.65,
+      "Yaw": 28,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 9.35,
+      "Decorative": false,
+      "Id": "Rootmaze_RootOverhang_A_02",
+      "Position": {
+        "X": 261.63,
+        "Y": -55,
+        "Z": 261.63
+      },
+      "Scale": 0.89,
+      "Template": "Habitat_RootOverhang_A",
+      "VisualHeight": 7.57,
+      "Yaw": 100,
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "AvoidRadius": 5.6,
+      "Decorative": true,
+      "Id": "DeepGrotto_GrottoGarden_A_01",
+      "Position": {
+        "X": 296.54,
+        "Y": -125,
+        "Z": 341.13
+      },
+      "Scale": 1.4,
+      "Template": "Habitat_GrottoGarden_A",
+      "VisualHeight": 5.46,
+      "Yaw": 10,
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "AvoidRadius": 6,
+      "Decorative": true,
+      "Id": "DeepGrotto_GrottoGarden_A_02",
+      "Position": {
+        "X": 245,
+        "Y": -125,
+        "Z": 424.35
+      },
+      "Scale": 1.5,
+      "Template": "Habitat_GrottoGarden_A",
+      "VisualHeight": 5.85,
+      "Yaw": 54,
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "AvoidRadius": 6.8,
+      "Decorative": true,
+      "Id": "DeepGrotto_GrottoGarden_A_03",
+      "Position": {
+        "X": 19.19,
+        "Y": -125,
+        "Z": 549.66
+      },
+      "Scale": 1.7,
+      "Template": "Habitat_GrottoGarden_A",
+      "VisualHeight": 6.63,
+      "Yaw": 120,
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "AvoidRadius": 8,
+      "Decorative": true,
+      "Id": "DeepGrotto_GrottoGarden_A_04",
+      "Position": {
+        "X": -481.25,
+        "Y": -125,
+        "Z": 224.41
+      },
+      "Scale": 2,
+      "Template": "Habitat_GrottoGarden_A",
+      "VisualHeight": 7.8,
+      "Yaw": 30,
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "AvoidRadius": 7.2,
+      "Decorative": true,
+      "Id": "DeepGrotto_GrottoGarden_A_05",
+      "Position": {
+        "X": -488.14,
+        "Y": -125,
+        "Z": 42.71
+      },
+      "Scale": 1.8,
+      "Template": "Habitat_GrottoGarden_A",
+      "VisualHeight": 7.02,
+      "Yaw": 82,
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "AvoidRadius": 6.4,
+      "Decorative": true,
+      "Id": "DeepGrotto_GrottoGarden_A_06",
+      "Position": {
+        "X": -311.15,
+        "Y": -125,
+        "Z": 345.56
+      },
+      "Scale": 1.6,
+      "Template": "Habitat_GrottoGarden_A",
+      "VisualHeight": 6.24,
+      "Yaw": 42,
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "AvoidRadius": 6.6,
+      "Decorative": true,
+      "Id": "DeepGrotto_GrottoGarden_A_07",
+      "Position": {
+        "X": -212.56,
+        "Y": -125,
+        "Z": 500.75
+      },
+      "Scale": 1.65,
+      "Template": "Habitat_GrottoGarden_A",
+      "VisualHeight": 6.43,
+      "Yaw": 28,
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "AvoidRadius": 5.6,
+      "Decorative": true,
+      "Id": "DeepGrotto_GrottoGarden_A_08",
+      "Position": {
+        "X": 381.84,
+        "Y": -125,
+        "Z": 381.84
+      },
+      "Scale": 1.4,
+      "Template": "Habitat_GrottoGarden_A",
+      "VisualHeight": 5.46,
+      "Yaw": 80,
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "AvoidRadius": 7.6,
+      "Decorative": true,
+      "Id": "DeepGrotto_GrottoGarden_A_09",
+      "Position": {
+        "X": 31.39,
+        "Y": -125,
+        "Z": 448.9
+      },
+      "Scale": 1.9,
+      "Template": "Habitat_GrottoGarden_A",
+      "VisualHeight": 7.41,
+      "Yaw": 33,
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "AvoidRadius": 6.5,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_A_01",
+      "Position": {
+        "X": 197,
+        "Y": -48,
+        "Z": -185
+      },
+      "Scale": 1.25,
+      "Template": "Habitat_ReefGarden_A",
+      "VisualHeight": 7.38,
+      "Yaw": 35,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 7.28,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_A_02",
+      "Position": {
+        "X": 218,
+        "Y": -48,
+        "Z": -278
+      },
+      "Scale": 1.4,
+      "Template": "Habitat_ReefGarden_A",
+      "VisualHeight": 8.26,
+      "Yaw": 50,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 6.24,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_A_03",
+      "Position": {
+        "X": 239,
+        "Y": -48,
+        "Z": -338
+      },
+      "Scale": 1.2,
+      "Template": "Habitat_ReefGarden_A",
+      "VisualHeight": 7.08,
+      "Yaw": 60,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 5.2,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_A_04",
+      "Position": {
+        "X": 274,
+        "Y": -48,
+        "Z": -331
+      },
+      "Scale": 1,
+      "Template": "Habitat_ReefGarden_A",
+      "VisualHeight": 5.9,
+      "Yaw": 81,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 7.28,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_A_05",
+      "Position": {
+        "X": 323,
+        "Y": -48,
+        "Z": -340
+      },
+      "Scale": 1.4,
+      "Template": "Habitat_ReefGarden_A",
+      "VisualHeight": 8.26,
+      "Yaw": 112,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 7.02,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_A_06",
+      "Position": {
+        "X": 381,
+        "Y": -48,
+        "Z": -287
+      },
+      "Scale": 1.35,
+      "Template": "Habitat_ReefGarden_A",
+      "VisualHeight": 7.97,
+      "Yaw": 10,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 5.98,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_A_07",
+      "Position": {
+        "X": 372,
+        "Y": -48,
+        "Z": -190
+      },
+      "Scale": 1.15,
+      "Template": "Habitat_ReefGarden_A",
+      "VisualHeight": 6.79,
+      "Yaw": 45,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 5.72,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_B_01",
+      "Position": {
+        "X": 197,
+        "Y": -48,
+        "Z": -236
+      },
+      "Scale": 1.1,
+      "Template": "Habitat_ReefGarden_B",
+      "VisualHeight": 6.49,
+      "Yaw": 32,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 5.72,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_B_02",
+      "Position": {
+        "X": 225,
+        "Y": -48,
+        "Z": -190
+      },
+      "Scale": 1.1,
+      "Template": "Habitat_ReefGarden_B",
+      "VisualHeight": 6.49,
+      "Yaw": 58,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 7.54,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_B_03",
+      "Position": {
+        "X": 260,
+        "Y": -48,
+        "Z": -304
+      },
+      "Scale": 1.45,
+      "Template": "Habitat_ReefGarden_B",
+      "VisualHeight": 8.55,
+      "Yaw": 25,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 5.88,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_B_04",
+      "Position": {
+        "X": 314,
+        "Y": -48,
+        "Z": -307
+      },
+      "Scale": 1.13,
+      "Template": "Habitat_ReefGarden_B",
+      "VisualHeight": 6.67,
+      "Yaw": 80,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 5.98,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_B_05",
+      "Position": {
+        "X": 361,
+        "Y": -48,
+        "Z": -251
+      },
+      "Scale": 1.15,
+      "Template": "Habitat_ReefGarden_B",
+      "VisualHeight": 6.79,
+      "Yaw": 43,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 5.72,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_B_06",
+      "Position": {
+        "X": 383,
+        "Y": -48,
+        "Z": -340
+      },
+      "Scale": 1.1,
+      "Template": "Habitat_ReefGarden_B",
+      "VisualHeight": 6.49,
+      "Yaw": 100,
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "AvoidRadius": 5.93,
+      "Decorative": true,
+      "Id": "SaltglassReach_ReefGarden_B_07",
+      "Position": {
+        "X": 304,
+        "Y": -48,
+        "Z": -183
+      },
+      "Scale": 1.14,
+      "Template": "Habitat_ReefGarden_B",
+      "VisualHeight": 6.73,
+      "Yaw": 90,
+      "ZoneId": "SaltglassReach"
+    }
+  ],
+  "Island": {
+    "Center": {
+      "X": 0,
+      "Y": 3,
+      "Z": 0
+    },
+    "FloorY": 3,
+    "HalfExtents": {
+      "X": 136,
+      "Y": 3,
+      "Z": 110
+    },
+    "PromenadeWidth": 26.3
+  },
+  "IslandCollisionFootprint": {
+    "MaxX": 125,
+    "MaxZ": 101,
+    "MinX": -125,
+    "MinZ": -101
+  },
+  "Launches": {
+    "Plot01": {
+      "Forward": {
+        "X": 1,
+        "Y": 0,
+        "Z": 0
+      },
+      "Position": {
+        "X": 185,
+        "Y": -10,
+        "Z": -48
+      }
+    },
+    "Plot02": {
+      "Forward": {
+        "X": 1,
+        "Y": 0,
+        "Z": 0
+      },
+      "Position": {
+        "X": 220,
+        "Y": -10,
+        "Z": -48
+      }
+    },
+    "Plot03": {
+      "Forward": {
+        "X": 1,
+        "Y": 0,
+        "Z": 0
+      },
+      "Position": {
+        "X": 255,
+        "Y": -10,
+        "Z": -48
+      }
+    },
+    "Plot04": {
+      "Forward": {
+        "X": 1,
+        "Y": 0,
+        "Z": 0
+      },
+      "Position": {
+        "X": 185,
+        "Y": -10,
+        "Z": 36
+      }
+    },
+    "Plot05": {
+      "Forward": {
+        "X": 1,
+        "Y": 0,
+        "Z": 0
+      },
+      "Position": {
+        "X": 220,
+        "Y": -10,
+        "Z": 36
+      }
+    },
+    "Plot06": {
+      "Forward": {
+        "X": 1,
+        "Y": 0,
+        "Z": 0
+      },
+      "Position": {
+        "X": 255,
+        "Y": -10,
+        "Z": 36
+      }
+    }
+  },
+  "MiremawArena": {
+    "Center": {
+      "X": 461.33,
+      "Y": -78.5,
+      "Z": 205.4
+    },
+    "HalfExtents": {
+      "X": 38,
+      "Y": 13,
+      "Z": 38
+    },
+    "MaxCenterOffset": {
+      "X": 6,
+      "Y": 2.5,
+      "Z": 6
+    },
+    "MaxEncounterHalfHeight": 10.3,
+    "MaxEncounterLength": 60,
+    "MinBodyClearY": -92.3
+  },
+  "Radial": {
+    "Bands": [
+      {
+        "Center": {
+          "X": 0,
+          "Y": -14,
+          "Z": 142.5
+        },
+        "FloorY": -27,
+        "HalfExtents": {
+          "X": 285,
+          "Y": 11,
+          "Z": 142.5
+        },
+        "Id": "SunlitShelf",
+        "InnerRadius": 180,
+        "MaxY": -3,
+        "MinY": -25,
+        "Name": "Sunlit Shelf",
+        "OuterRadius": 285,
+        "Palette": "Sunlit",
+        "ReferencePosition": {
+          "X": 205,
+          "Y": -14,
+          "Z": 62
+        },
+        "Shape": "SouthRing",
+        "Species": [
+          "Pebblefin",
+          "Dartfin"
+        ],
+        "WaterType": "Freshwater"
+      },
+      {
+        "Center": {
+          "X": 0,
+          "Y": -35,
+          "Z": 202.5
+        },
+        "FloorY": -55,
+        "HalfExtents": {
+          "X": 405,
+          "Y": 17,
+          "Z": 202.5
+        },
+        "Id": "Rootmaze",
+        "InnerRadius": 285,
+        "MaxY": -18,
+        "MinY": -52,
+        "Name": "Rootmaze",
+        "OuterRadius": 405,
+        "Palette": "Roots",
+        "ReferencePosition": {
+          "X": 175,
+          "Y": -35,
+          "Z": 303.1
+        },
+        "Shape": "SouthRing",
+        "Species": [
+          "Dartfin",
+          "Bristleback",
+          "Anchorjaw"
+        ],
+        "WaterType": "Freshwater"
+      },
+      {
+        "Center": {
+          "X": 0,
+          "Y": -83,
+          "Z": 290
+        },
+        "DeepPressureBelowY": -64,
+        "FloorY": -125,
+        "HalfExtents": {
+          "X": 580,
+          "Y": 35,
+          "Z": 290
+        },
+        "Id": "DeepGrotto",
+        "InnerRadius": 405,
+        "MaxY": -48,
+        "MinY": -118,
+        "Name": "Deep Grotto",
+        "OuterRadius": 580,
+        "Palette": "Grotto",
+        "ReferencePosition": {
+          "X": 150,
+          "Y": -83,
+          "Z": 480
+        },
+        "Shape": "SouthRing",
+        "Species": [
+          "Anchorjaw"
+        ],
+        "WaterType": "Freshwater"
+      }
+    ],
+    "Center": {
+      "X": 0,
+      "Y": 0,
+      "Z": 0
+    },
+    "FloorCollisionMargin": 0.25,
+    "FloorKnots": [
+      {
+        "Radius": 0,
+        "Y": -27
+      },
+      {
+        "Radius": 270,
+        "Y": -27
+      },
+      {
+        "Radius": 300,
+        "Y": -55
+      },
+      {
+        "Radius": 380,
+        "Y": -55
+      },
+      {
+        "Radius": 430,
+        "Y": -125
+      },
+      {
+        "Radius": 580,
+        "Y": -125
+      }
+    ],
+    "InnerRadius": 180,
+    "NorthApron": {
+      "MaxX": 415,
+      "MaxZ": 0,
+      "MinX": -165,
+      "MinZ": -145
+    },
+    "NorthFloorCells": [
+      {
+        "A": {
+          "X": -165,
+          "Y": -25,
+          "Z": -145
+        },
+        "AC": true,
+        "B": {
+          "X": 0,
+          "Y": -25,
+          "Z": -145
+        },
+        "C": {
+          "X": 0,
+          "Y": -27,
+          "Z": -100
+        },
+        "D": {
+          "X": -165,
+          "Y": -27,
+          "Z": -100
+        },
+        "MaxX": 0,
+        "MaxZ": -100,
+        "MinX": -165,
+        "MinZ": -145
+      },
+      {
+        "A": {
+          "X": -165,
+          "Y": -27,
+          "Z": -100
+        },
+        "AC": true,
+        "B": {
+          "X": 0,
+          "Y": -27,
+          "Z": -100
+        },
+        "C": {
+          "X": 0,
+          "Y": -27,
+          "Z": 0
+        },
+        "D": {
+          "X": -165,
+          "Y": -27,
+          "Z": 0
+        },
+        "MaxX": 0,
+        "MaxZ": 0,
+        "MinX": -165,
+        "MinZ": -100
+      },
+      {
+        "A": {
+          "X": 0,
+          "Y": -25,
+          "Z": -145
+        },
+        "AC": true,
+        "B": {
+          "X": 270,
+          "Y": -25,
+          "Z": -145
+        },
+        "C": {
+          "X": 270,
+          "Y": -27,
+          "Z": -100
+        },
+        "D": {
+          "X": 0,
+          "Y": -27,
+          "Z": -100
+        },
+        "MaxX": 270,
+        "MaxZ": -100,
+        "MinX": 0,
+        "MinZ": -145
+      },
+      {
+        "A": {
+          "X": 0,
+          "Y": -27,
+          "Z": -100
+        },
+        "AC": true,
+        "B": {
+          "X": 270,
+          "Y": -27,
+          "Z": -100
+        },
+        "C": {
+          "X": 270,
+          "Y": -27,
+          "Z": 0
+        },
+        "D": {
+          "X": 0,
+          "Y": -27,
+          "Z": 0
+        },
+        "MaxX": 270,
+        "MaxZ": 0,
+        "MinX": 0,
+        "MinZ": -100
+      },
+      {
+        "A": {
+          "X": 270,
+          "Y": -25,
+          "Z": -145
+        },
+        "AC": true,
+        "B": {
+          "X": 300,
+          "Y": -25,
+          "Z": -145
+        },
+        "C": {
+          "X": 300,
+          "Y": -55,
+          "Z": -100
+        },
+        "D": {
+          "X": 270,
+          "Y": -27,
+          "Z": -100
+        },
+        "MaxX": 300,
+        "MaxZ": -100,
+        "MinX": 270,
+        "MinZ": -145
+      },
+      {
+        "A": {
+          "X": 270,
+          "Y": -27,
+          "Z": -100
+        },
+        "AC": true,
+        "B": {
+          "X": 300,
+          "Y": -55,
+          "Z": -100
+        },
+        "C": {
+          "X": 300,
+          "Y": -55,
+          "Z": 0
+        },
+        "D": {
+          "X": 270,
+          "Y": -27,
+          "Z": 0
+        },
+        "MaxX": 300,
+        "MaxZ": 0,
+        "MinX": 270,
+        "MinZ": -100
+      },
+      {
+        "A": {
+          "X": 300,
+          "Y": -25,
+          "Z": -145
+        },
+        "AC": true,
+        "B": {
+          "X": 380,
+          "Y": -25,
+          "Z": -145
+        },
+        "C": {
+          "X": 380,
+          "Y": -55,
+          "Z": -100
+        },
+        "D": {
+          "X": 300,
+          "Y": -55,
+          "Z": -100
+        },
+        "MaxX": 380,
+        "MaxZ": -100,
+        "MinX": 300,
+        "MinZ": -145
+      },
+      {
+        "A": {
+          "X": 300,
+          "Y": -55,
+          "Z": -100
+        },
+        "AC": true,
+        "B": {
+          "X": 380,
+          "Y": -55,
+          "Z": -100
+        },
+        "C": {
+          "X": 380,
+          "Y": -55,
+          "Z": 0
+        },
+        "D": {
+          "X": 300,
+          "Y": -55,
+          "Z": 0
+        },
+        "MaxX": 380,
+        "MaxZ": 0,
+        "MinX": 300,
+        "MinZ": -100
+      },
+      {
+        "A": {
+          "X": 380,
+          "Y": -25,
+          "Z": -145
+        },
+        "AC": true,
+        "B": {
+          "X": 415,
+          "Y": -25,
+          "Z": -145
+        },
+        "C": {
+          "X": 415,
+          "Y": -104,
+          "Z": -100
+        },
+        "D": {
+          "X": 380,
+          "Y": -55,
+          "Z": -100
+        },
+        "MaxX": 415,
+        "MaxZ": -100,
+        "MinX": 380,
+        "MinZ": -145
+      },
+      {
+        "A": {
+          "X": 380,
+          "Y": -55,
+          "Z": -100
+        },
+        "AC": true,
+        "B": {
+          "X": 415,
+          "Y": -104,
+          "Z": -100
+        },
+        "C": {
+          "X": 415,
+          "Y": -104,
+          "Z": 0
+        },
+        "D": {
+          "X": 380,
+          "Y": -55,
+          "Z": 0
+        },
+        "MaxX": 415,
+        "MaxZ": 0,
+        "MinX": 380,
+        "MinZ": -100
+      }
+    ],
+    "NorthFloorRamp": {
+      "EndY": -25,
+      "EndZ": -145,
+      "StartZ": -100
+    },
+    "OuterRadius": 580,
+    "SaltFloorCells": [
+      {
+        "A": {
+          "X": 155,
+          "Y": -85,
+          "Z": -365
+        },
+        "AC": true,
+        "B": {
+          "X": 164,
+          "Y": -85,
+          "Z": -365
+        },
+        "C": {
+          "X": 164,
+          "Y": -85,
+          "Z": -363
+        },
+        "D": {
+          "X": 155,
+          "Y": -85,
+          "Z": -363
+        },
+        "MaxX": 164,
+        "MaxZ": -363,
+        "MinX": 155,
+        "MinZ": -365
+      },
+      {
+        "A": {
+          "X": 155,
+          "Y": -85,
+          "Z": -363
+        },
+        "AC": true,
+        "B": {
+          "X": 164,
+          "Y": -85,
+          "Z": -363
+        },
+        "C": {
+          "X": 164,
+          "Y": -85,
+          "Z": -345
+        },
+        "D": {
+          "X": 155,
+          "Y": -85,
+          "Z": -345
+        },
+        "MaxX": 164,
+        "MaxZ": -345,
+        "MinX": 155,
+        "MinZ": -363
+      },
+      {
+        "A": {
+          "X": 155,
+          "Y": -85,
+          "Z": -345
+        },
+        "AC": true,
+        "B": {
+          "X": 164,
+          "Y": -85,
+          "Z": -345
+        },
+        "C": {
+          "X": 164,
+          "Y": -85,
+          "Z": -175
+        },
+        "D": {
+          "X": 155,
+          "Y": -85,
+          "Z": -175
+        },
+        "MaxX": 164,
+        "MaxZ": -175,
+        "MinX": 155,
+        "MinZ": -345
+      },
+      {
+        "A": {
+          "X": 155,
+          "Y": -85,
+          "Z": -175
+        },
+        "AC": true,
+        "B": {
+          "X": 164,
+          "Y": -85,
+          "Z": -175
+        },
+        "C": {
+          "X": 164,
+          "Y": -25,
+          "Z": -145
+        },
+        "D": {
+          "X": 155,
+          "Y": -25,
+          "Z": -145
+        },
+        "MaxX": 164,
+        "MaxZ": -145,
+        "MinX": 155,
+        "MinZ": -175
+      },
+      {
+        "A": {
+          "X": 164,
+          "Y": -85,
+          "Z": -365
+        },
+        "AC": true,
+        "B": {
+          "X": 182,
+          "Y": -85,
+          "Z": -365
+        },
+        "C": {
+          "X": 182,
+          "Y": -85,
+          "Z": -363
+        },
+        "D": {
+          "X": 164,
+          "Y": -85,
+          "Z": -363
+        },
+        "MaxX": 182,
+        "MaxZ": -363,
+        "MinX": 164,
+        "MinZ": -365
+      },
+      {
+        "A": {
+          "X": 164,
+          "Y": -85,
+          "Z": -363
+        },
+        "AC": false,
+        "B": {
+          "X": 182,
+          "Y": -85,
+          "Z": -363
+        },
+        "C": {
+          "X": 182,
+          "Y": -48,
+          "Z": -345
+        },
+        "D": {
+          "X": 164,
+          "Y": -85,
+          "Z": -345
+        },
+        "MaxX": 182,
+        "MaxZ": -345,
+        "MinX": 164,
+        "MinZ": -363
+      },
+      {
+        "A": {
+          "X": 164,
+          "Y": -85,
+          "Z": -345
+        },
+        "AC": true,
+        "B": {
+          "X": 182,
+          "Y": -48,
+          "Z": -345
+        },
+        "C": {
+          "X": 182,
+          "Y": -48,
+          "Z": -175
+        },
+        "D": {
+          "X": 164,
+          "Y": -85,
+          "Z": -175
+        },
+        "MaxX": 182,
+        "MaxZ": -175,
+        "MinX": 164,
+        "MinZ": -345
+      },
+      {
+        "A": {
+          "X": 164,
+          "Y": -85,
+          "Z": -175
+        },
+        "AC": true,
+        "B": {
+          "X": 182,
+          "Y": -48,
+          "Z": -175
+        },
+        "C": {
+          "X": 182,
+          "Y": -25,
+          "Z": -145
+        },
+        "D": {
+          "X": 164,
+          "Y": -25,
+          "Z": -145
+        },
+        "MaxX": 182,
+        "MaxZ": -145,
+        "MinX": 164,
+        "MinZ": -175
+      },
+      {
+        "A": {
+          "X": 182,
+          "Y": -85,
+          "Z": -365
+        },
+        "AC": true,
+        "B": {
+          "X": 388,
+          "Y": -85,
+          "Z": -365
+        },
+        "C": {
+          "X": 388,
+          "Y": -85,
+          "Z": -363
+        },
+        "D": {
+          "X": 182,
+          "Y": -85,
+          "Z": -363
+        },
+        "MaxX": 388,
+        "MaxZ": -363,
+        "MinX": 182,
+        "MinZ": -365
+      },
+      {
+        "A": {
+          "X": 182,
+          "Y": -85,
+          "Z": -363
+        },
+        "AC": true,
+        "B": {
+          "X": 388,
+          "Y": -85,
+          "Z": -363
+        },
+        "C": {
+          "X": 388,
+          "Y": -48,
+          "Z": -345
+        },
+        "D": {
+          "X": 182,
+          "Y": -48,
+          "Z": -345
+        },
+        "MaxX": 388,
+        "MaxZ": -345,
+        "MinX": 182,
+        "MinZ": -363
+      },
+      {
+        "A": {
+          "X": 182,
+          "Y": -48,
+          "Z": -345
+        },
+        "AC": true,
+        "B": {
+          "X": 388,
+          "Y": -48,
+          "Z": -345
+        },
+        "C": {
+          "X": 388,
+          "Y": -48,
+          "Z": -175
+        },
+        "D": {
+          "X": 182,
+          "Y": -48,
+          "Z": -175
+        },
+        "MaxX": 388,
+        "MaxZ": -175,
+        "MinX": 182,
+        "MinZ": -345
+      },
+      {
+        "A": {
+          "X": 182,
+          "Y": -48,
+          "Z": -175
+        },
+        "AC": true,
+        "B": {
+          "X": 388,
+          "Y": -48,
+          "Z": -175
+        },
+        "C": {
+          "X": 388,
+          "Y": -25,
+          "Z": -145
+        },
+        "D": {
+          "X": 182,
+          "Y": -25,
+          "Z": -145
+        },
+        "MaxX": 388,
+        "MaxZ": -145,
+        "MinX": 182,
+        "MinZ": -175
+      },
+      {
+        "A": {
+          "X": 388,
+          "Y": -85,
+          "Z": -365
+        },
+        "AC": true,
+        "B": {
+          "X": 406,
+          "Y": -85,
+          "Z": -365
+        },
+        "C": {
+          "X": 406,
+          "Y": -85,
+          "Z": -363
+        },
+        "D": {
+          "X": 388,
+          "Y": -85,
+          "Z": -363
+        },
+        "MaxX": 406,
+        "MaxZ": -363,
+        "MinX": 388,
+        "MinZ": -365
+      },
+      {
+        "A": {
+          "X": 388,
+          "Y": -85,
+          "Z": -363
+        },
+        "AC": true,
+        "B": {
+          "X": 406,
+          "Y": -85,
+          "Z": -363
+        },
+        "C": {
+          "X": 406,
+          "Y": -85,
+          "Z": -345
+        },
+        "D": {
+          "X": 388,
+          "Y": -48,
+          "Z": -345
+        },
+        "MaxX": 406,
+        "MaxZ": -345,
+        "MinX": 388,
+        "MinZ": -363
+      },
+      {
+        "A": {
+          "X": 388,
+          "Y": -48,
+          "Z": -345
+        },
+        "AC": true,
+        "B": {
+          "X": 406,
+          "Y": -85,
+          "Z": -345
+        },
+        "C": {
+          "X": 406,
+          "Y": -85,
+          "Z": -175
+        },
+        "D": {
+          "X": 388,
+          "Y": -48,
+          "Z": -175
+        },
+        "MaxX": 406,
+        "MaxZ": -175,
+        "MinX": 388,
+        "MinZ": -345
+      },
+      {
+        "A": {
+          "X": 388,
+          "Y": -48,
+          "Z": -175
+        },
+        "AC": false,
+        "B": {
+          "X": 406,
+          "Y": -85,
+          "Z": -175
+        },
+        "C": {
+          "X": 406,
+          "Y": -25,
+          "Z": -145
+        },
+        "D": {
+          "X": 388,
+          "Y": -25,
+          "Z": -145
+        },
+        "MaxX": 406,
+        "MaxZ": -145,
+        "MinX": 388,
+        "MinZ": -175
+      },
+      {
+        "A": {
+          "X": 406,
+          "Y": -85,
+          "Z": -365
+        },
+        "AC": true,
+        "B": {
+          "X": 415,
+          "Y": -85,
+          "Z": -365
+        },
+        "C": {
+          "X": 415,
+          "Y": -85,
+          "Z": -363
+        },
+        "D": {
+          "X": 406,
+          "Y": -85,
+          "Z": -363
+        },
+        "MaxX": 415,
+        "MaxZ": -363,
+        "MinX": 406,
+        "MinZ": -365
+      },
+      {
+        "A": {
+          "X": 406,
+          "Y": -85,
+          "Z": -363
+        },
+        "AC": true,
+        "B": {
+          "X": 415,
+          "Y": -85,
+          "Z": -363
+        },
+        "C": {
+          "X": 415,
+          "Y": -85,
+          "Z": -345
+        },
+        "D": {
+          "X": 406,
+          "Y": -85,
+          "Z": -345
+        },
+        "MaxX": 415,
+        "MaxZ": -345,
+        "MinX": 406,
+        "MinZ": -363
+      },
+      {
+        "A": {
+          "X": 406,
+          "Y": -85,
+          "Z": -345
+        },
+        "AC": true,
+        "B": {
+          "X": 415,
+          "Y": -85,
+          "Z": -345
+        },
+        "C": {
+          "X": 415,
+          "Y": -85,
+          "Z": -175
+        },
+        "D": {
+          "X": 406,
+          "Y": -85,
+          "Z": -175
+        },
+        "MaxX": 415,
+        "MaxZ": -175,
+        "MinX": 406,
+        "MinZ": -345
+      },
+      {
+        "A": {
+          "X": 406,
+          "Y": -85,
+          "Z": -175
+        },
+        "AC": true,
+        "B": {
+          "X": 415,
+          "Y": -85,
+          "Z": -175
+        },
+        "C": {
+          "X": 415,
+          "Y": -25,
+          "Z": -145
+        },
+        "D": {
+          "X": 406,
+          "Y": -25,
+          "Z": -145
+        },
+        "MaxX": 415,
+        "MaxZ": -145,
+        "MinX": 406,
+        "MinZ": -175
+      }
+    ],
+    "SaltFloorRamp": {
+      "EndZ": -175,
+      "StartZ": -145,
+      "Y0": -25,
+      "Y1": -48
+    },
+    "SaltReef": {
+      "FloorY": -48,
+      "MaxX": 388,
+      "MaxZ": -175,
+      "MinX": 182,
+      "MinZ": -345,
+      "OuterFloorY": -85,
+      "Ramp": 18
+    },
+    "Segments": 64,
+    "SouthMinZ": 0
+  },
+  "Regions": {
+    "Freshwater": {
+      "Id": "StormglassBasin",
+      "MaxX": 580,
+      "MaxY": 0,
+      "MaxZ": 580,
+      "MinX": -580,
+      "MinY": -145,
+      "MinZ": -145,
+      "ReferencePosition": {
+        "X": 205,
+        "Y": -14,
+        "Z": 62
+      },
+      "Shape": "SouthDiscAndApron",
+      "WaterType": "Freshwater"
+    },
+    "Saltwater": {
+      "Id": "SaltglassReach",
+      "MaxX": 415,
+      "MaxY": 0,
+      "MaxZ": -145,
+      "MinX": 155,
+      "MinY": -85,
+      "MinZ": -365,
+      "ReferencePosition": {
+        "X": 285,
+        "Y": -24,
+        "Z": -260
+      },
+      "Shape": "Box",
+      "WaterType": "Saltwater"
+    }
+  },
+  "SaltLaunches": {
+    "Plot01": {
+      "Forward": {
+        "X": 0,
+        "Y": 0,
+        "Z": -1
+      },
+      "Position": {
+        "X": 198,
+        "Y": -10,
+        "Z": -181
+      }
+    },
+    "Plot02": {
+      "Forward": {
+        "X": 0,
+        "Y": 0,
+        "Z": -1
+      },
+      "Position": {
+        "X": 235,
+        "Y": -10,
+        "Z": -181
+      }
+    },
+    "Plot03": {
+      "Forward": {
+        "X": 0,
+        "Y": 0,
+        "Z": -1
+      },
+      "Position": {
+        "X": 272,
+        "Y": -10,
+        "Z": -181
+      }
+    },
+    "Plot04": {
+      "Forward": {
+        "X": 0,
+        "Y": 0,
+        "Z": -1
+      },
+      "Position": {
+        "X": 198,
+        "Y": -10,
+        "Z": -218
+      }
+    },
+    "Plot05": {
+      "Forward": {
+        "X": 0,
+        "Y": 0,
+        "Z": -1
+      },
+      "Position": {
+        "X": 235,
+        "Y": -10,
+        "Z": -218
+      }
+    },
+    "Plot06": {
+      "Forward": {
+        "X": 0,
+        "Y": 0,
+        "Z": -1
+      },
+      "Position": {
+        "X": 272,
+        "Y": -10,
+        "Z": -218
+      }
+    }
+  },
+  "SaltSurveyPoint": {
+    "X": 265,
+    "Y": -15,
+    "Z": -222
+  },
+  "ShorePolygon": [
+    {
+      "X": 131.08449103448277,
+      "Y": 0,
+      "Z": 0
+    },
+    {
+      "X": 131.14335155467037,
+      "Y": 0,
+      "Z": -34.868338346975996
+    },
+    {
+      "X": 129.68601072460956,
+      "Y": 0,
+      "Z": -48.31751223426302
+    },
+    {
+      "X": 127.61375668440287,
+      "Y": 0,
+      "Z": -58.22132850131261
+    },
+    {
+      "X": 125.42273602368049,
+      "Y": 0,
+      "Z": -66.45041816425966
+    },
+    {
+      "X": 122.71635221113708,
+      "Y": 0,
+      "Z": -73.48106763456335
+    },
+    {
+      "X": 118.84031614139394,
+      "Y": 0,
+      "Z": -79.20744727714914
+    },
+    {
+      "X": 113.82925151854265,
+      "Y": 0,
+      "Z": -83.7357274736731
+    },
+    {
+      "X": 108.49888173003187,
+      "Y": 0,
+      "Z": -87.756448458114
+    },
+    {
+      "X": 103.52443197037854,
+      "Y": 0,
+      "Z": -92.06477418805366
+    },
+    {
+      "X": 98.53593483306211,
+      "Y": 0,
+      "Z": -96.71636738444383
+    },
+    {
+      "X": 92.26089115597108,
+      "Y": 0,
+      "Z": -100.79806108983135
+    },
+    {
+      "X": 83.58128532793693,
+      "Y": 0,
+      "Z": -103.20367234393589
+    },
+    {
+      "X": 72.33102020540912,
+      "Y": 0,
+      "Z": -103.71642218671762
+    },
+    {
+      "X": 58.822689732890815,
+      "Y": 0,
+      "Z": -103.28589059449445
+    },
+    {
+      "X": 41.93298920494851,
+      "Y": 0,
+      "Z": -103.17593253152155
+    },
+    {
+      "X": 2.119676176068405e-6,
+      "Y": 0,
+      "Z": -103.84186620689655
+    },
+    {
+      "X": -42.53451859726595,
+      "Y": 0,
+      "Z": -104.65599291295868
+    },
+    {
+      "X": -59.61233939095278,
+      "Y": 0,
+      "Z": -104.67242474587255
+    },
+    {
+      "X": -72.21831127600065,
+      "Y": 0,
+      "Z": -103.55480733774213
+    },
+    {
+      "X": -82.36819568081108,
+      "Y": 0,
+      "Z": -101.70578551467042
+    },
+    {
+      "X": -91.13960322921886,
+      "Y": 0,
+      "Z": -99.57301711373331
+    },
+    {
+      "X": -98.84194681520036,
+      "Y": 0,
+      "Z": -97.01672854038831
+    },
+    {
+      "X": -105.12362286495039,
+      "Y": 0,
+      "Z": -93.48694232546954
+    },
+    {
+      "X": -109.74401529818171,
+      "Y": 0,
+      "Z": -88.76354178529401
+    },
+    {
+      "X": -113.29542998718604,
+      "Y": 0,
+      "Z": -83.34303461421092
+    },
+    {
+      "X": -116.97142354672137,
+      "Y": 0,
+      "Z": -77.96182444084619
+    },
+    {
+      "X": -121.4727248550935,
+      "Y": 0,
+      "Z": -72.7363986135644
+    },
+    {
+      "X": -126.18951753524819,
+      "Y": 0,
+      "Z": -66.85666788978533
+    },
+    {
+      "X": -129.6404317838977,
+      "Y": 0,
+      "Z": -59.14596013820526
+    },
+    {
+      "X": -130.83042305793083,
+      "Y": 0,
+      "Z": -48.74388942488937
+    },
+    {
+      "X": -130.16535618197673,
+      "Y": 0,
+      "Z": -34.60830935463598
+    },
+    {
+      "X": -129.00378482758623,
+      "Y": 0,
+      "Z": -2.402710453172648e-6
+    },
+    {
+      "X": -128.34129043748933,
+      "Y": 0,
+      "Z": 34.12332753289715
+    },
+    {
+      "X": -127.98994990346334,
+      "Y": 0,
+      "Z": 47.68560568537699
+    },
+    {
+      "X": -127.03707707439847,
+      "Y": 0,
+      "Z": 57.958229491563124
+    },
+    {
+      "X": -124.96689167459756,
+      "Y": 0,
+      "Z": 66.2089065486252
+    },
+    {
+      "X": -122.14914068025229,
+      "Y": 0,
+      "Z": 73.14142822943877
+    },
+    {
+      "X": -119.19777343050414,
+      "Y": 0,
+      "Z": 79.44569369301477
+    },
+    {
+      "X": -116.0233596080183,
+      "Y": 0,
+      "Z": 85.34976986240113
+    },
+    {
+      "X": -111.73131445291109,
+      "Y": 0,
+      "Z": 90.37091610161924
+    },
+    {
+      "X": -105.52826911389732,
+      "Y": 0,
+      "Z": 93.84679617664541
+    },
+    {
+      "X": -97.61688130593258,
+      "Y": 0,
+      "Z": 95.81428512657092
+    },
+    {
+      "X": -89.01832595875503,
+      "Y": 0,
+      "Z": 97.25545185701786
+    },
+    {
+      "X": -80.43592739275806,
+      "Y": 0,
+      "Z": 99.31987840043566
+    },
+    {
+      "X": -71.30991292084403,
+      "Y": 0,
+      "Z": 102.25224272508233
+    },
+    {
+      "X": -59.872562307202244,
+      "Y": 0,
+      "Z": 105.1293463144027
+    },
+    {
+      "X": -43.367035417338286,
+      "Y": 0,
+      "Z": 106.70439682805588
+    },
+    {
+      "X": -3.684419511963468e-6,
+      "Y": 0,
+      "Z": 106.5255627586207
+    },
+    {
+      "X": 42.76492776449357,
+      "Y": 0,
+      "Z": 105.22291363917604
+    },
+    {
+      "X": 59.0831459441445,
+      "Y": 0,
+      "Z": 103.74322180227095
+    },
+    {
+      "X": 71.42247139837926,
+      "Y": 0,
+      "Z": 102.41364183909441
+    },
+    {
+      "X": 81.64732073500011,
+      "Y": 0,
+      "Z": 100.81567068314409
+    },
+    {
+      "X": 90.13912100094352,
+      "Y": 0,
+      "Z": 98.47995734050285
+    },
+    {
+      "X": 97.31061171565389,
+      "Y": 0,
+      "Z": 95.5136711194855
+    },
+    {
+      "X": 103.92666592184426,
+      "Y": 0,
+      "Z": 92.42248277150239
+    },
+    {
+      "X": 110.48484664773383,
+      "Y": 0,
+      "Z": 89.36274361213768
+    },
+    {
+      "X": 116.55710189557371,
+      "Y": 0,
+      "Z": 85.74240442808343
+    },
+    {
+      "X": 121.06431391983737,
+      "Y": 0,
+      "Z": 80.68974884365596
+    },
+    {
+      "X": 123.39096684461711,
+      "Y": 0,
+      "Z": 73.8850187186432
+    },
+    {
+      "X": 124.20055447178457,
+      "Y": 0,
+      "Z": 65.80289222302376
+    },
+    {
+      "X": 125.00895445284459,
+      "Y": 0,
+      "Z": 57.032937450498586
+    },
+    {
+      "X": 126.84383627922922,
+      "Y": 0,
+      "Z": 47.25859463961063
+    },
+    {
+      "X": 129.3204315233371,
+      "Y": 0,
+      "Z": 34.383661146961686
+    }
+  ],
+  "SpawnSites": [
+    {
+      "Id": "ShelfPebble01",
+      "Position": {
+        "X": 203.7,
+        "Y": -11,
+        "Z": 60.1
+      },
+      "SafeRadius": 5,
+      "SchoolId": "ShelfSchoolA",
+      "SpeciesId": "Pebblefin",
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "Id": "ShelfPebble02",
+      "Position": {
+        "X": 208.3,
+        "Y": -12,
+        "Z": 60.4
+      },
+      "SafeRadius": 5,
+      "SchoolId": "ShelfSchoolA",
+      "SpeciesId": "Pebblefin",
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "Id": "ShelfPebble03",
+      "Position": {
+        "X": 204.8,
+        "Y": -10.5,
+        "Z": 64
+      },
+      "SafeRadius": 5,
+      "SchoolId": "ShelfSchoolA",
+      "SpeciesId": "Pebblefin",
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "Id": "ShelfPebble04",
+      "Position": {
+        "X": 207.8,
+        "Y": -12.5,
+        "Z": 64.4
+      },
+      "SafeRadius": 5,
+      "SchoolId": "ShelfSchoolA",
+      "SpeciesId": "Pebblefin",
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "Id": "ShelfPebble05",
+      "Position": {
+        "X": 43.88,
+        "Y": -11,
+        "Z": 235.65
+      },
+      "SafeRadius": 5,
+      "SchoolId": "ShelfSchoolB",
+      "SpeciesId": "Pebblefin",
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "Id": "ShelfPebble06",
+      "Position": {
+        "X": 48.48,
+        "Y": -12,
+        "Z": 235.95
+      },
+      "SafeRadius": 5,
+      "SchoolId": "ShelfSchoolB",
+      "SpeciesId": "Pebblefin",
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "Id": "ShelfPebble07",
+      "Position": {
+        "X": 44.98,
+        "Y": -10.5,
+        "Z": 239.55
+      },
+      "SafeRadius": 5,
+      "SchoolId": "ShelfSchoolB",
+      "SpeciesId": "Pebblefin",
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "Id": "ShelfPebble08",
+      "Position": {
+        "X": 47.98,
+        "Y": -12.5,
+        "Z": 239.95
+      },
+      "SafeRadius": 5,
+      "SchoolId": "ShelfSchoolB",
+      "SpeciesId": "Pebblefin",
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "Id": "ShelfDart01",
+      "Position": {
+        "X": 251.31,
+        "Y": -13,
+        "Z": 62.66
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Dartfin",
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "Id": "ShelfDart02",
+      "Position": {
+        "X": 226.53,
+        "Y": -17,
+        "Z": 125.57
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Dartfin",
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "Id": "ShelfDart03",
+      "Position": {
+        "X": -203.65,
+        "Y": -12,
+        "Z": 153.46
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Dartfin",
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "Id": "ShelfDart04",
+      "Position": {
+        "X": -38.55,
+        "Y": -17,
+        "Z": 218.63
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Dartfin",
+      "ZoneId": "SunlitShelf"
+    },
+    {
+      "Id": "RootDart01",
+      "Position": {
+        "X": 289.28,
+        "Y": -25,
+        "Z": 116.88
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Dartfin",
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "Id": "RootDart02",
+      "Position": {
+        "X": -30.07,
+        "Y": -27,
+        "Z": 343.69
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Dartfin",
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "Id": "RootDart03",
+      "Position": {
+        "X": -278.68,
+        "Y": -28,
+        "Z": 250.92
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Dartfin",
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "Id": "RootBristle01",
+      "Position": {
+        "X": 201.94,
+        "Y": -38,
+        "Z": 258.47
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Bristleback",
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "Id": "RootBristle02",
+      "Position": {
+        "X": -25.18,
+        "Y": -42,
+        "Z": 360.12
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Bristleback",
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "Id": "RootBristle03",
+      "Position": {
+        "X": -351.45,
+        "Y": -34,
+        "Z": 127.92
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Bristleback",
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "Id": "RootAnchor01",
+      "Position": {
+        "X": 321.06,
+        "Y": -43,
+        "Z": 92.06
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Anchorjaw",
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "Id": "RootAnchor02",
+      "Position": {
+        "X": -150.49,
+        "Y": -43,
+        "Z": 338.01
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Anchorjaw",
+      "ZoneId": "Rootmaze"
+    },
+    {
+      "Id": "GrottoAnchor01",
+      "Position": {
+        "X": 307.8,
+        "Y": -75,
+        "Z": 341.85
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Anchorjaw",
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "Id": "GrottoAnchor02",
+      "Position": {
+        "X": 124.59,
+        "Y": -87,
+        "Z": 499.7
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Anchorjaw",
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "Id": "GrottoAnchor03",
+      "Position": {
+        "X": -237.08,
+        "Y": -99,
+        "Z": 445.89
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Anchorjaw",
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "Id": "GrottoAnchor04",
+      "Position": {
+        "X": -476.67,
+        "Y": -96,
+        "Z": 264.22
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Anchorjaw",
+      "ZoneId": "DeepGrotto"
+    },
+    {
+      "Id": "SaltNeedle01",
+      "Position": {
+        "X": 222,
+        "Y": -15,
+        "Z": -257
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Needlefin",
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "Id": "SaltNeedle02",
+      "Position": {
+        "X": 268,
+        "Y": -16,
+        "Z": -241
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Needlefin",
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "Id": "SaltNeedle03",
+      "Position": {
+        "X": 340,
+        "Y": -19,
+        "Z": -236
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Needlefin",
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "Id": "SaltNeedle04",
+      "Position": {
+        "X": 371,
+        "Y": -18,
+        "Z": -321
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Needlefin",
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "Id": "SaltGlow01",
+      "Position": {
+        "X": 243,
+        "Y": -29,
+        "Z": -292
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Glowgill",
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "Id": "SaltGlow02",
+      "Position": {
+        "X": 307,
+        "Y": -33,
+        "Z": -279
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Glowgill",
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "Id": "SaltGlow03",
+      "Position": {
+        "X": 343,
+        "Y": -31,
+        "Z": -329
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Glowgill",
+      "ZoneId": "SaltglassReach"
+    },
+    {
+      "Id": "SaltGlow04",
+      "Position": {
+        "X": 204,
+        "Y": -24,
+        "Z": -300
+      },
+      "SafeRadius": 5,
+      "SpeciesId": "Glowgill",
+      "ZoneId": "SaltglassReach"
+    }
+  ],
+  "Version": 2,
+  "Zones": [
+    {
+      "Center": {
+        "X": 0,
+        "Y": -14,
+        "Z": 142.5
+      },
+      "FloorY": -27,
+      "HalfExtents": {
+        "X": 285,
+        "Y": 11,
+        "Z": 142.5
+      },
+      "Id": "SunlitShelf",
+      "InnerRadius": 180,
+      "MaxY": -3,
+      "MinY": -25,
+      "Name": "Sunlit Shelf",
+      "OuterRadius": 285,
+      "Palette": "Sunlit",
+      "ReferencePosition": {
+        "X": 205,
+        "Y": -14,
+        "Z": 62
+      },
+      "Shape": "SouthRing",
+      "Species": [
+        "Pebblefin",
+        "Dartfin"
+      ],
+      "WaterType": "Freshwater"
+    },
+    {
+      "Center": {
+        "X": 0,
+        "Y": -35,
+        "Z": 202.5
+      },
+      "FloorY": -55,
+      "HalfExtents": {
+        "X": 405,
+        "Y": 17,
+        "Z": 202.5
+      },
+      "Id": "Rootmaze",
+      "InnerRadius": 285,
+      "MaxY": -18,
+      "MinY": -52,
+      "Name": "Rootmaze",
+      "OuterRadius": 405,
+      "Palette": "Roots",
+      "ReferencePosition": {
+        "X": 175,
+        "Y": -35,
+        "Z": 303.1
+      },
+      "Shape": "SouthRing",
+      "Species": [
+        "Dartfin",
+        "Bristleback",
+        "Anchorjaw"
+      ],
+      "WaterType": "Freshwater"
+    },
+    {
+      "Center": {
+        "X": 0,
+        "Y": -83,
+        "Z": 290
+      },
+      "DeepPressureBelowY": -64,
+      "FloorY": -125,
+      "HalfExtents": {
+        "X": 580,
+        "Y": 35,
+        "Z": 290
+      },
+      "Id": "DeepGrotto",
+      "InnerRadius": 405,
+      "MaxY": -48,
+      "MinY": -118,
+      "Name": "Deep Grotto",
+      "OuterRadius": 580,
+      "Palette": "Grotto",
+      "ReferencePosition": {
+        "X": 150,
+        "Y": -83,
+        "Z": 480
+      },
+      "Shape": "SouthRing",
+      "Species": [
+        "Anchorjaw"
+      ],
+      "WaterType": "Freshwater"
+    },
+    {
+      "Center": {
+        "X": 285,
+        "Y": -24,
+        "Z": -260
+      },
+      "FloorY": -48,
+      "HalfExtents": {
+        "X": 103,
+        "Y": 21,
+        "Z": 85
+      },
+      "Id": "SaltglassReach",
+      "MaxX": 388,
+      "MaxY": -3,
+      "MaxZ": -175,
+      "MinX": 182,
+      "MinY": -45,
+      "MinZ": -345,
+      "Name": "Saltglass Reach",
+      "Palette": "Reef",
+      "ReferencePosition": {
+        "X": 285,
+        "Y": -24,
+        "Z": -260
+      },
+      "Shape": "Box",
+      "Species": [
+        "Needlefin",
+        "Glowgill"
+      ],
+      "WaterType": "Saltwater"
+    }
+  ]
+}

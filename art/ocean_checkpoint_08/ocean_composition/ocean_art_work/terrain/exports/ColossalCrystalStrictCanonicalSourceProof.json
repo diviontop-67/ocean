@@ -1,0 +1,56 @@
+{
+  "ActualRows": [
+    {
+      "ActualPosition": [
+        285,
+        -124.96,
+        485
+      ],
+      "Height": 18.144,
+      "Id": "MajesticNature_24",
+      "MinStrictProtectedPointGap": 48.79457687282648,
+      "MinStrictRouteGap": 2.791479434629018,
+      "MinStrictStage1TerrainGap": 35.11712374037323,
+      "NativeVerified": false,
+      "Radius": 13.858175999999998,
+      "Scale": 4.8,
+      "Template": "Habitat_GrottoGlow_A"
+    },
+    {
+      "ActualPosition": [
+        548,
+        -124.96,
+        123
+      ],
+      "Height": 19.656,
+      "Id": "MajesticNature_27",
+      "MinStrictProtectedPointGap": 37.84552606263003,
+      "MinStrictRouteGap": 53.003021139734585,
+      "MinStrictStage1TerrainGap": 7.118946381720516,
+      "NativeVerified": false,
+      "Radius": 15.003024,
+      "Scale": 5.2,
+      "Template": "Habitat_GrottoGlow_A"
+    },
+    {
+      "ActualPosition": [
+        -204,
+        -124.96,
+        471
+      ],
+      "Height": 47.28000068664551,
+      "Id": "MajesticCrystal_Crown",
+      "MinStrictProtectedPointGap": 8.772191050506917,
+      "MinStrictRouteGap": 2.2475602142493294,
+      "MinStrictStage1TerrainGap": 3.0942304379687684,
+      "NativeVerified": false,
+      "Radius": 11.584813003503218,
+      "Scale": 1.5,
+      "Template": "Habitat_ColossalCrystalCrown_A"
+    }
+  ],
+  "Checks": 1612,
+  "NativeVerified": false,
+  "NoActiveColliderOrResource": true,
+  "OriginalWholeSourceValidatorStillRequired": true
+}

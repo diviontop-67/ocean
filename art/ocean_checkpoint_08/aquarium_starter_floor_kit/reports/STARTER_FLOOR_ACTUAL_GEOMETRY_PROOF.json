@@ -1,0 +1,496 @@
+{
+  "Schema": "StarterFloorArtActualFreshGeometryProofV1",
+  "BindingSHA256": "e99b1571452b2f9f1c7065b571f3622762ac14961088b856722f5878a9c0776e",
+  "AssignedGeometrySHA256": "40fad62aa232d5e58f08c556528665a74cbe319a121e9b19e9133555a21e9ce7",
+  "ExactSourcePlanSHA256ForRoute": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "Checks": 119906,
+  "FreshImportedRawMeshes": {
+    "StarterFoundation_Slab": {
+      "ActualSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "ActualTriangles": 132,
+      "ActualMaxMeshTriangles": 132,
+      "WeldedVertices": 68,
+      "ManifoldEdges": 198,
+      "PositiveSignedVolume": 34.7194139091298,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -5.0,
+          -0.20000000298023224,
+          -7.25
+        ],
+        [
+          5.0,
+          0.03999999910593033,
+          7.25
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 3.957748413094264e-07,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_FoundationSkirt",
+        "MarineFloor_FoundationEdge",
+        "MarineFloor_LimestoneRim",
+        "MarineFloor_Limestone"
+      ]
+    },
+    "StarterFoundation_Slab_LOD1": {
+      "ActualSHA256": "aef00c0256f31c2fe9306f1352683498efea5aee79cea987e300811fbac5e1da",
+      "ActualTriangles": 20,
+      "ActualMaxMeshTriangles": 20,
+      "WeldedVertices": 12,
+      "ManifoldEdges": 30,
+      "PositiveSignedVolume": 34.71208731333414,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -5.0,
+          -0.20000000298023224,
+          -7.25
+        ],
+        [
+          5.0,
+          0.03999999910593033,
+          7.25
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 2.7656555175864517e-07,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_FoundationSkirt.001",
+        "MarineFloor_FoundationEdge.001",
+        "MarineFloor_Limestone.001"
+      ]
+    },
+    "StarterFloorTile_Cream": {
+      "ActualSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "ActualTriangles": 60,
+      "ActualMaxMeshTriangles": 60,
+      "WeldedVertices": 32,
+      "ManifoldEdges": 90,
+      "PositiveSignedVolume": 2.175000178239619,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 3.337860107477386e-07,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Cream",
+        "MarineFloor_FoundationSkirt.002"
+      ]
+    },
+    "StarterFloorTile_Cream_LOD1": {
+      "ActualSHA256": "8a72545b3b1914887015eca08961bd87436327125d0395d31d443b76aadc42c5",
+      "ActualTriangles": 60,
+      "ActualMaxMeshTriangles": 60,
+      "WeldedVertices": 32,
+      "ManifoldEdges": 90,
+      "PositiveSignedVolume": 2.175000108778477,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 2.6226043700616763e-07,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.001",
+        "MarineFloor_Cream.001",
+        "MarineFloor_FoundationSkirt.003"
+      ]
+    },
+    "StarterFloorTile_Ivory": {
+      "ActualSHA256": "d33289de39a0140cd1d398a9ccdd953346f60493203d765595a2c0432ad1acc5",
+      "ActualTriangles": 60,
+      "ActualMaxMeshTriangles": 60,
+      "WeldedVertices": 32,
+      "ManifoldEdges": 90,
+      "PositiveSignedVolume": 2.175000178239619,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 3.337860107477386e-07,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.002",
+        "MarineFloor_Ivory",
+        "MarineFloor_FoundationSkirt.004"
+      ]
+    },
+    "StarterFloorTile_Ivory_LOD1": {
+      "ActualSHA256": "58fa8edd9cb5cbf881343ea90240dc140d68e0d0f472805211dd54c74c0ada58",
+      "ActualTriangles": 60,
+      "ActualMaxMeshTriangles": 60,
+      "WeldedVertices": 32,
+      "ManifoldEdges": 90,
+      "PositiveSignedVolume": 2.175000108778477,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 2.6226043700616763e-07,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.003",
+        "MarineFloor_Ivory.001",
+        "MarineFloor_FoundationSkirt.005"
+      ]
+    },
+    "StarterFloorTile_Pearl": {
+      "ActualSHA256": "51d90b728b8429f7e02ffc1c084a89113daaea6178a482b4c0212590226ff561",
+      "ActualTriangles": 60,
+      "ActualMaxMeshTriangles": 60,
+      "WeldedVertices": 32,
+      "ManifoldEdges": 90,
+      "PositiveSignedVolume": 2.175000178239619,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 3.337860107477386e-07,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.004",
+        "MarineFloor_Pearl",
+        "MarineFloor_FoundationSkirt.006"
+      ]
+    },
+    "StarterFloorTile_Pearl_LOD1": {
+      "ActualSHA256": "f4870f5a223c0f0ae47d23cb394f4e1d05d187df393216f9ad297a6592e97559",
+      "ActualTriangles": 60,
+      "ActualMaxMeshTriangles": 60,
+      "WeldedVertices": 32,
+      "ManifoldEdges": 90,
+      "PositiveSignedVolume": 2.175000108778477,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 2.6226043700616763e-07,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.005",
+        "MarineFloor_Pearl.001",
+        "MarineFloor_FoundationSkirt.007"
+      ]
+    },
+    "StarterFloorTile_SpineLeft": {
+      "ActualSHA256": "749467ba498ee8a7dfb24c13e6f8f7cf3fe5f7b29520a699e803217bce071721",
+      "ActualTriangles": 108,
+      "ActualMaxMeshTriangles": 108,
+      "WeldedVertices": 56,
+      "ManifoldEdges": 162,
+      "PositiveSignedVolume": 2.175000138930046,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 2.6226043700616763e-07,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.006",
+        "MarineFloor_Cream.002",
+        "MarineFloor_OceanDeep",
+        "MarineFloor_OceanBlue",
+        "MarineFloor_FoundationSkirt.008"
+      ]
+    },
+    "StarterFloorTile_SpineLeft_LOD1": {
+      "ActualSHA256": "1a7f82a8c7d3d547daf42fcfd32da1765f4eaf5adf957d1f113c7ffac5834dad",
+      "ActualTriangles": 92,
+      "ActualMaxMeshTriangles": 92,
+      "WeldedVertices": 48,
+      "ManifoldEdges": 138,
+      "PositiveSignedVolume": 2.175000044167972,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 3.337860107477386e-07,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.007",
+        "MarineFloor_Cream.003",
+        "MarineFloor_OceanBlue.001",
+        "MarineFloor_FoundationSkirt.009"
+      ]
+    },
+    "StarterFloorTile_SpineRight": {
+      "ActualSHA256": "fe47be31d4f808a40e369e59b015a1dd37c6b2be2ac2f1f29757eab206dce1e8",
+      "ActualTriangles": 108,
+      "ActualMaxMeshTriangles": 108,
+      "WeldedVertices": 56,
+      "ManifoldEdges": 162,
+      "PositiveSignedVolume": 2.1750001324107875,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 2.6226043700616763e-07,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.008",
+        "MarineFloor_Cream.004",
+        "MarineFloor_OceanDeep.001",
+        "MarineFloor_OceanBlue.002",
+        "MarineFloor_FoundationSkirt.010"
+      ]
+    },
+    "StarterFloorTile_SpineRight_LOD1": {
+      "ActualSHA256": "fd897b527f3e90a18e0ace818255797c02072fb61f1026c1d25d11f7739c8dc9",
+      "ActualTriangles": 92,
+      "ActualMaxMeshTriangles": 92,
+      "WeldedVertices": 48,
+      "ManifoldEdges": 138,
+      "PositiveSignedVolume": 2.175000056042335,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 3.814697265569489e-07,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.009",
+        "MarineFloor_Cream.005",
+        "MarineFloor_OceanBlue.003",
+        "MarineFloor_FoundationSkirt.011"
+      ]
+    },
+    "StarterFloorTile_EntryLeft": {
+      "ActualSHA256": "937e68d60ecb8567f246cd113be448be50b4dba90e34a80c3bdb1af8095cd2cb",
+      "ActualTriangles": 342,
+      "ActualMaxMeshTriangles": 342,
+      "WeldedVertices": 173,
+      "ManifoldEdges": 513,
+      "PositiveSignedVolume": 2.142690134826504,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 1.0094642639152385e-05,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.010",
+        "MarineFloor_Cream.006",
+        "MarineFloor_OceanDeep.002",
+        "MarineFloor_OceanBlue.004",
+        "MarineFloor_FoundationSkirt.012"
+      ]
+    },
+    "StarterFloorTile_EntryLeft_LOD1": {
+      "ActualSHA256": "29a1963a31433487eddeece6a78873f89273521864dda75af9ba8c54ee6b6b68",
+      "ActualTriangles": 270,
+      "ActualMaxMeshTriangles": 270,
+      "WeldedVertices": 137,
+      "ManifoldEdges": 405,
+      "PositiveSignedVolume": 2.1426934584257324,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 1.0213851928703166e-05,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.011",
+        "MarineFloor_Cream.007",
+        "MarineFloor_OceanBlue.005",
+        "MarineFloor_FoundationSkirt.013"
+      ]
+    },
+    "StarterFloorTile_EntryRight": {
+      "ActualSHA256": "466dbd4629b06349095686bde6b377da700e6d3de7c26e5f15883b32053a7a1c",
+      "ActualTriangles": 342,
+      "ActualMaxMeshTriangles": 342,
+      "WeldedVertices": 173,
+      "ManifoldEdges": 513,
+      "PositiveSignedVolume": 2.1425121984502753,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 1.2240409851066447e-05,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.012",
+        "MarineFloor_Cream.008",
+        "MarineFloor_OceanDeep.003",
+        "MarineFloor_OceanBlue.006",
+        "MarineFloor_FoundationSkirt.014"
+      ]
+    },
+    "StarterFloorTile_EntryRight_LOD1": {
+      "ActualSHA256": "101150f3fad4fa0a6eae3fb346c98888822e29556ffe0b0c824507d64eb093e1",
+      "ActualTriangles": 270,
+      "ActualMaxMeshTriangles": 270,
+      "WeldedVertices": 137,
+      "ManifoldEdges": 405,
+      "PositiveSignedVolume": 2.142506731955411,
+      "ActualBoundsRobloxXYZ": [
+        [
+          -2.5,
+          0.03999999910593033,
+          -3.625
+        ],
+        [
+          2.5,
+          0.10000000149011612,
+          3.625
+        ]
+      ],
+      "ActualTopSupportRays": 441,
+      "MaximumTopDatumError": 1.2001991271964885e-05,
+      "NoTextureFile": true,
+      "Materials": [
+        "MarineFloor_Joint.013",
+        "MarineFloor_Cream.009",
+        "MarineFloor_OceanBlue.007",
+        "MarineFloor_FoundationSkirt.015"
+      ]
+    }
+  },
+  "Phases": [
+    {
+      "Tier": "Near",
+      "ActualCompleteFoundationAndTileSupportRays": 14157,
+      "ActualAdjacentSeamPairs": 948,
+      "MaximumCompleteDatumError": 1.1644363403312541e-05,
+      "FirstTankAThreeBayActualDryFootSupportRays": 1821,
+      "FirstRegisterFourBayActualDryFootSupportRays": 1245,
+      "MaximumPartialDatumError": 9.737014770500041e-06,
+      "UnbuiltPanelNegativePassed": true
+    },
+    {
+      "Tier": "LOD1",
+      "ActualCompleteFoundationAndTileSupportRays": 14157,
+      "ActualAdjacentSeamPairs": 948,
+      "MaximumCompleteDatumError": 1.152515411376176e-05,
+      "FirstTankAThreeBayActualDryFootSupportRays": 1821,
+      "FirstRegisterFourBayActualDryFootSupportRays": 1245,
+      "MaximumPartialDatumError": 9.498596191398478e-06,
+      "UnbuiltPanelNegativePassed": true
+    }
+  ],
+  "UniqueTemplateFamilies": 8,
+  "ExactPurchasablePieceCount": 30,
+  "NativeStudioTested": false,
+  "Scope": "Actual raw GLBs and source-based dry foot support at authored transformed positions. Does not certify Roblox imported collider, active purchase state, actual models of walls/tanks or visitor runtime."
+}

@@ -1,0 +1,91 @@
+{
+  "Key": "Habitat_ShellWindrowNecropolis_A_LOD1",
+  "NearOrLOD": "LOD1",
+  "ActualSourceBlenderBounds": [
+    [
+      -10.242011070251465,
+      -3.252786874771118,
+      -0.03999999910593033
+    ],
+    [
+      9.925067901611328,
+      2.7570836544036865,
+      6.74853515625
+    ]
+  ],
+  "ActualRobloxBounds": [
+    [
+      -10.242011070251465,
+      -0.03999999910593033,
+      -2.7570836544036865
+    ],
+    [
+      9.925067901611328,
+      6.74853515625,
+      3.252786874771118
+    ]
+  ],
+  "ActualHorizontalVertexRadius": 10.405211591414217,
+  "ActualWorldLocalEnvelopeLWH": [
+    20.167078971862793,
+    6.009870529174805,
+    6.78853515535593
+  ],
+  "ActualSourceMeshRows": [
+    {
+      "Name": "Ancient_Scallop_Fan_Half_LOD1",
+      "Triangles": 572,
+      "ActualVertices": 288,
+      "NonManifoldEdges": 0
+    },
+    {
+      "Name": "Fossil_Coiled_Gastropod_OpenMouth_LOD1",
+      "Triangles": 1440,
+      "ActualVertices": 720,
+      "NonManifoldEdges": 0
+    },
+    {
+      "Name": "Broken_Turret_Shell_Whorled_LOD1",
+      "Triangles": 828,
+      "ActualVertices": 414,
+      "NonManifoldEdges": 0
+    },
+    {
+      "Name": "Irregular_Ancient_Shell_Derived_Bed_LOD1",
+      "Triangles": 180,
+      "ActualVertices": 108,
+      "NonManifoldEdges": 0
+    },
+    {
+      "Name": "Distinct_Fractured_Shell_Shards_LOD1",
+      "Triangles": 1116,
+      "ActualVertices": 576,
+      "NonManifoldEdges": 0
+    },
+    {
+      "Name": "Warm_Coralline_Encrustation_LOD1",
+      "Triangles": 360,
+      "ActualVertices": 198,
+      "NonManifoldEdges": 0
+    },
+    {
+      "Name": "Dark_Organic_Algal_Accents_LOD1",
+      "Triangles": 200,
+      "ActualVertices": 120,
+      "NonManifoldEdges": 0
+    }
+  ],
+  "ActualTriangles": 4696,
+  "LargestActualMeshTriangles": 1440,
+  "RawGLBPath": "models/Habitat_ShellWindrowNecropolis_A_LOD1.glb",
+  "RawGLBSHA256": "804f1b92be7e880d6fba3b6cf72b491cad21eb6fcd2c2270299efce4b8f2d5b1",
+  "EditableBlendPath": "models/Habitat_ShellWindrowNecropolis_A_LOD1.blend",
+  "NoNativeAuthority": true,
+  "NoExternalTextureMaps": true,
+  "DistinctActualShellForms": [
+    "Ribbed eroded fan shell",
+    "Coiled gastropod hollow aperture",
+    "Broken tapered turret shell plus authentic shell shards"
+  ],
+  "NativeVerified": false
+}

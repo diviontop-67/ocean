@@ -1,0 +1,62 @@
+{
+  "file": "Fish_BlackSkirtTetra_A.glb",
+  "sha256": "7f3203263f94a3cfd5a4bd8f8d098e90fd6affb817b383b323002dc666aed023",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 392,
+  "sharedSkullEyePositions": 56,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 28,
+      "visibility": {
+        "outward": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 186,
+          "sampled": 196,
+          "fraction": 0.9489795918367347
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 28,
+      "visibility": {
+        "outward": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 196,
+          "sampled": 196,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 184,
+          "sampled": 196,
+          "fraction": 0.9387755102040817
+        }
+      }
+    }
+  ]
+}

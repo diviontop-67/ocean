@@ -1,0 +1,1144 @@
+{
+  "Schema": "TempestTideStarterVisibleFloorKitV1",
+  "Status": "Original actual source art; separate planned paid PieceIds; no runtime/native activation or prices",
+  "ExactPlanSHA256AtAuthorTime": "76acccfe5f6b9dd0954e4091b9864b72554daeba46b87db50a2b1c1c24e33879",
+  "ExactPurchaseKitSHA256AtAuthorTime": "909f62b205223d3e58fff00efe606811cd6a839f8da880a0935d31d42935f604",
+  "ExactAssignedGeometrySHA256": "40fad62aa232d5e58f08c556528665a74cbe319a121e9b19e9133555a21e9ce7",
+  "UniqueReusableTemplateFamilies": 8,
+  "ExactPaidPieceCount": 30,
+  "FoundationPieceCount": 6,
+  "IndividualTilePieceCount": 24,
+  "Palette": {
+    "Limestone": "#D9DACE",
+    "LimestoneRim": "#C9CFC8",
+    "FoundationEdge": "#B6C2BD",
+    "FoundationSkirt": "#A7B8B6",
+    "Cream": "#E3E5DB",
+    "Ivory": "#E9E9DF",
+    "Pearl": "#DCE1D8",
+    "Joint": "#B9C4C3",
+    "OceanBlue": "#2A7FA9",
+    "OceanDeep": "#296485"
+  },
+  "RawMeshes": {
+    "StarterFoundation_Slab": {
+      "AssetKey": "StarterFoundation_Slab",
+      "Path": "models/StarterFoundation_Slab.glb",
+      "SHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "Bytes": 10020,
+      "AuthorTriangles": 132,
+      "Vertices": 68,
+      "Materials": [
+        "MarineFloor_FoundationSkirt",
+        "MarineFloor_FoundationEdge",
+        "MarineFloor_LimestoneRim",
+        "MarineFloor_Limestone"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFoundation_Slab_LOD1": {
+      "AssetKey": "StarterFoundation_Slab_LOD1",
+      "Path": "models/StarterFoundation_Slab_LOD1.glb",
+      "SHA256": "aef00c0256f31c2fe9306f1352683498efea5aee79cea987e300811fbac5e1da",
+      "Bytes": 4364,
+      "AuthorTriangles": 20,
+      "Vertices": 12,
+      "Materials": [
+        "MarineFloor_FoundationSkirt",
+        "MarineFloor_FoundationEdge",
+        "MarineFloor_Limestone"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_Cream": {
+      "AssetKey": "StarterFloorTile_Cream",
+      "Path": "models/StarterFloorTile_Cream.glb",
+      "SHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "Bytes": 5556,
+      "AuthorTriangles": 60,
+      "Vertices": 32,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Cream",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_Cream_LOD1": {
+      "AssetKey": "StarterFloorTile_Cream_LOD1",
+      "Path": "models/StarterFloorTile_Cream_LOD1.glb",
+      "SHA256": "8a72545b3b1914887015eca08961bd87436327125d0395d31d443b76aadc42c5",
+      "Bytes": 5564,
+      "AuthorTriangles": 60,
+      "Vertices": 32,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Cream",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_Ivory": {
+      "AssetKey": "StarterFloorTile_Ivory",
+      "Path": "models/StarterFloorTile_Ivory.glb",
+      "SHA256": "d33289de39a0140cd1d398a9ccdd953346f60493203d765595a2c0432ad1acc5",
+      "Bytes": 5556,
+      "AuthorTriangles": 60,
+      "Vertices": 32,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Ivory",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_Ivory_LOD1": {
+      "AssetKey": "StarterFloorTile_Ivory_LOD1",
+      "Path": "models/StarterFloorTile_Ivory_LOD1.glb",
+      "SHA256": "58fa8edd9cb5cbf881343ea90240dc140d68e0d0f472805211dd54c74c0ada58",
+      "Bytes": 5564,
+      "AuthorTriangles": 60,
+      "Vertices": 32,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Ivory",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_Pearl": {
+      "AssetKey": "StarterFloorTile_Pearl",
+      "Path": "models/StarterFloorTile_Pearl.glb",
+      "SHA256": "51d90b728b8429f7e02ffc1c084a89113daaea6178a482b4c0212590226ff561",
+      "Bytes": 5552,
+      "AuthorTriangles": 60,
+      "Vertices": 32,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Pearl",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_Pearl_LOD1": {
+      "AssetKey": "StarterFloorTile_Pearl_LOD1",
+      "Path": "models/StarterFloorTile_Pearl_LOD1.glb",
+      "SHA256": "f4870f5a223c0f0ae47d23cb394f4e1d05d187df393216f9ad297a6592e97559",
+      "Bytes": 5564,
+      "AuthorTriangles": 60,
+      "Vertices": 32,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Pearl",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_SpineLeft": {
+      "AssetKey": "StarterFloorTile_SpineLeft",
+      "Path": "models/StarterFloorTile_SpineLeft.glb",
+      "SHA256": "749467ba498ee8a7dfb24c13e6f8f7cf3fe5f7b29520a699e803217bce071721",
+      "Bytes": 9124,
+      "AuthorTriangles": 108,
+      "Vertices": 56,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Cream",
+        "MarineFloor_OceanDeep",
+        "MarineFloor_OceanBlue",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_SpineLeft_LOD1": {
+      "AssetKey": "StarterFloorTile_SpineLeft_LOD1",
+      "Path": "models/StarterFloorTile_SpineLeft_LOD1.glb",
+      "SHA256": "1a7f82a8c7d3d547daf42fcfd32da1765f4eaf5adf957d1f113c7ffac5834dad",
+      "Bytes": 7728,
+      "AuthorTriangles": 92,
+      "Vertices": 48,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Cream",
+        "MarineFloor_OceanBlue",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_SpineRight": {
+      "AssetKey": "StarterFloorTile_SpineRight",
+      "Path": "models/StarterFloorTile_SpineRight.glb",
+      "SHA256": "fe47be31d4f808a40e369e59b015a1dd37c6b2be2ac2f1f29757eab206dce1e8",
+      "Bytes": 9124,
+      "AuthorTriangles": 108,
+      "Vertices": 56,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Cream",
+        "MarineFloor_OceanDeep",
+        "MarineFloor_OceanBlue",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_SpineRight_LOD1": {
+      "AssetKey": "StarterFloorTile_SpineRight_LOD1",
+      "Path": "models/StarterFloorTile_SpineRight_LOD1.glb",
+      "SHA256": "fd897b527f3e90a18e0ace818255797c02072fb61f1026c1d25d11f7739c8dc9",
+      "Bytes": 7728,
+      "AuthorTriangles": 92,
+      "Vertices": 48,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Cream",
+        "MarineFloor_OceanBlue",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_EntryLeft": {
+      "AssetKey": "StarterFloorTile_EntryLeft",
+      "Path": "models/StarterFloorTile_EntryLeft.glb",
+      "SHA256": "937e68d60ecb8567f246cd113be448be50b4dba90e34a80c3bdb1af8095cd2cb",
+      "Bytes": 18832,
+      "AuthorTriangles": 342,
+      "Vertices": 173,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Cream",
+        "MarineFloor_OceanDeep",
+        "MarineFloor_OceanBlue",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_EntryLeft_LOD1": {
+      "AssetKey": "StarterFloorTile_EntryLeft_LOD1",
+      "Path": "models/StarterFloorTile_EntryLeft_LOD1.glb",
+      "SHA256": "29a1963a31433487eddeece6a78873f89273521864dda75af9ba8c54ee6b6b68",
+      "Bytes": 15092,
+      "AuthorTriangles": 270,
+      "Vertices": 137,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Cream",
+        "MarineFloor_OceanBlue",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_EntryRight": {
+      "AssetKey": "StarterFloorTile_EntryRight",
+      "Path": "models/StarterFloorTile_EntryRight.glb",
+      "SHA256": "466dbd4629b06349095686bde6b377da700e6d3de7c26e5f15883b32053a7a1c",
+      "Bytes": 18836,
+      "AuthorTriangles": 342,
+      "Vertices": 173,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Cream",
+        "MarineFloor_OceanDeep",
+        "MarineFloor_OceanBlue",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    },
+    "StarterFloorTile_EntryRight_LOD1": {
+      "AssetKey": "StarterFloorTile_EntryRight_LOD1",
+      "Path": "models/StarterFloorTile_EntryRight_LOD1.glb",
+      "SHA256": "101150f3fad4fa0a6eae3fb346c98888822e29556ffe0b0c824507d64eb093e1",
+      "Bytes": 15096,
+      "AuthorTriangles": 270,
+      "Vertices": 137,
+      "Materials": [
+        "MarineFloor_Joint",
+        "MarineFloor_Cream",
+        "MarineFloor_OceanBlue",
+        "MarineFloor_FoundationSkirt"
+      ],
+      "NativeAssetId": null
+    }
+  },
+  "Pieces": [
+    {
+      "PieceId": "StarterHall:Bay:01_01:FloorTile:01",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:01_01:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -15.0,
+        -34.0,
+        -10.0,
+        -26.75
+      ],
+      "PlacementPlotLocalXYZ": [
+        -12.5,
+        0,
+        -30.375
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Cream",
+      "LOD1AssetKey": "StarterFloorTile_Cream_LOD1",
+      "NearSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "LOD1SHA256": "8a72545b3b1914887015eca08961bd87436327125d0395d31d443b76aadc42c5",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_01:FloorTile:02",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:01_01:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -10.0,
+        -34.0,
+        -5.0,
+        -26.75
+      ],
+      "PlacementPlotLocalXYZ": [
+        -7.5,
+        0,
+        -30.375
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Ivory",
+      "LOD1AssetKey": "StarterFloorTile_Ivory_LOD1",
+      "NearSHA256": "d33289de39a0140cd1d398a9ccdd953346f60493203d765595a2c0432ad1acc5",
+      "LOD1SHA256": "58fa8edd9cb5cbf881343ea90240dc140d68e0d0f472805211dd54c74c0ada58",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_01:FloorTile:03",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:01_01:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -15.0,
+        -26.75,
+        -10.0,
+        -19.5
+      ],
+      "PlacementPlotLocalXYZ": [
+        -12.5,
+        0,
+        -23.125
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Pearl",
+      "LOD1AssetKey": "StarterFloorTile_Pearl_LOD1",
+      "NearSHA256": "51d90b728b8429f7e02ffc1c084a89113daaea6178a482b4c0212590226ff561",
+      "LOD1SHA256": "f4870f5a223c0f0ae47d23cb394f4e1d05d187df393216f9ad297a6592e97559",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_01:FloorTile:04",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:01_01:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -10.0,
+        -26.75,
+        -5.0,
+        -19.5
+      ],
+      "PlacementPlotLocalXYZ": [
+        -7.5,
+        0,
+        -23.125
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Cream",
+      "LOD1AssetKey": "StarterFloorTile_Cream_LOD1",
+      "NearSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "LOD1SHA256": "8a72545b3b1914887015eca08961bd87436327125d0395d31d443b76aadc42c5",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_01:Foundation",
+      "Category": "FoundationSlab",
+      "RequiresAll": [],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -15.0,
+        -34.0,
+        -5.0,
+        -19.5
+      ],
+      "PlacementPlotLocalXYZ": [
+        -10.0,
+        0,
+        -26.75
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFoundation_Slab",
+      "LOD1AssetKey": "StarterFoundation_Slab_LOD1",
+      "NearSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "LOD1SHA256": "aef00c0256f31c2fe9306f1352683498efea5aee79cea987e300811fbac5e1da",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:FloorTile:01",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:01_02:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -5.0,
+        -34.0,
+        0.0,
+        -26.75
+      ],
+      "PlacementPlotLocalXYZ": [
+        -2.5,
+        0,
+        -30.375
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_EntryLeft",
+      "LOD1AssetKey": "StarterFloorTile_EntryLeft_LOD1",
+      "NearSHA256": "937e68d60ecb8567f246cd113be448be50b4dba90e34a80c3bdb1af8095cd2cb",
+      "LOD1SHA256": "29a1963a31433487eddeece6a78873f89273521864dda75af9ba8c54ee6b6b68",
+      "IntegralThresholdRamp": {
+        "WorldPlotZ": [
+          -34,
+          -33.76
+        ],
+        "TopY": [
+          0.04,
+          0.1
+        ],
+        "FullSlopeThroughDoorAbsolutePlotXMax": 4,
+        "LateralBlendToCoplanarAtAbsolutePlotX": 5
+      },
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:FloorTile:02",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:01_02:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        0.0,
+        -34.0,
+        5.0,
+        -26.75
+      ],
+      "PlacementPlotLocalXYZ": [
+        2.5,
+        0,
+        -30.375
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_EntryRight",
+      "LOD1AssetKey": "StarterFloorTile_EntryRight_LOD1",
+      "NearSHA256": "466dbd4629b06349095686bde6b377da700e6d3de7c26e5f15883b32053a7a1c",
+      "LOD1SHA256": "101150f3fad4fa0a6eae3fb346c98888822e29556ffe0b0c824507d64eb093e1",
+      "IntegralThresholdRamp": {
+        "WorldPlotZ": [
+          -34,
+          -33.76
+        ],
+        "TopY": [
+          0.04,
+          0.1
+        ],
+        "FullSlopeThroughDoorAbsolutePlotXMax": 4,
+        "LateralBlendToCoplanarAtAbsolutePlotX": 5
+      },
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:FloorTile:03",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:01_02:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -5.0,
+        -26.75,
+        0.0,
+        -19.5
+      ],
+      "PlacementPlotLocalXYZ": [
+        -2.5,
+        0,
+        -23.125
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_SpineLeft",
+      "LOD1AssetKey": "StarterFloorTile_SpineLeft_LOD1",
+      "NearSHA256": "749467ba498ee8a7dfb24c13e6f8f7cf3fe5f7b29520a699e803217bce071721",
+      "LOD1SHA256": "1a7f82a8c7d3d547daf42fcfd32da1765f4eaf5adf957d1f113c7ffac5834dad",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:FloorTile:04",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:01_02:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        0.0,
+        -26.75,
+        5.0,
+        -19.5
+      ],
+      "PlacementPlotLocalXYZ": [
+        2.5,
+        0,
+        -23.125
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_SpineRight",
+      "LOD1AssetKey": "StarterFloorTile_SpineRight_LOD1",
+      "NearSHA256": "fe47be31d4f808a40e369e59b015a1dd37c6b2be2ac2f1f29757eab206dce1e8",
+      "LOD1SHA256": "fd897b527f3e90a18e0ace818255797c02072fb61f1026c1d25d11f7739c8dc9",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_02:Foundation",
+      "Category": "FoundationSlab",
+      "RequiresAll": [],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -5.0,
+        -34.0,
+        5.0,
+        -19.5
+      ],
+      "PlacementPlotLocalXYZ": [
+        0.0,
+        0,
+        -26.75
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFoundation_Slab",
+      "LOD1AssetKey": "StarterFoundation_Slab_LOD1",
+      "NearSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "LOD1SHA256": "aef00c0256f31c2fe9306f1352683498efea5aee79cea987e300811fbac5e1da",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_03:FloorTile:01",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:01_03:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        5.0,
+        -34.0,
+        10.0,
+        -26.75
+      ],
+      "PlacementPlotLocalXYZ": [
+        7.5,
+        0,
+        -30.375
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Cream",
+      "LOD1AssetKey": "StarterFloorTile_Cream_LOD1",
+      "NearSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "LOD1SHA256": "8a72545b3b1914887015eca08961bd87436327125d0395d31d443b76aadc42c5",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_03:FloorTile:02",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:01_03:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        10.0,
+        -34.0,
+        15.0,
+        -26.75
+      ],
+      "PlacementPlotLocalXYZ": [
+        12.5,
+        0,
+        -30.375
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Ivory",
+      "LOD1AssetKey": "StarterFloorTile_Ivory_LOD1",
+      "NearSHA256": "d33289de39a0140cd1d398a9ccdd953346f60493203d765595a2c0432ad1acc5",
+      "LOD1SHA256": "58fa8edd9cb5cbf881343ea90240dc140d68e0d0f472805211dd54c74c0ada58",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_03:FloorTile:03",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:01_03:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        5.0,
+        -26.75,
+        10.0,
+        -19.5
+      ],
+      "PlacementPlotLocalXYZ": [
+        7.5,
+        0,
+        -23.125
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Pearl",
+      "LOD1AssetKey": "StarterFloorTile_Pearl_LOD1",
+      "NearSHA256": "51d90b728b8429f7e02ffc1c084a89113daaea6178a482b4c0212590226ff561",
+      "LOD1SHA256": "f4870f5a223c0f0ae47d23cb394f4e1d05d187df393216f9ad297a6592e97559",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_03:FloorTile:04",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:01_03:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        10.0,
+        -26.75,
+        15.0,
+        -19.5
+      ],
+      "PlacementPlotLocalXYZ": [
+        12.5,
+        0,
+        -23.125
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Cream",
+      "LOD1AssetKey": "StarterFloorTile_Cream_LOD1",
+      "NearSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "LOD1SHA256": "8a72545b3b1914887015eca08961bd87436327125d0395d31d443b76aadc42c5",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:01_03:Foundation",
+      "Category": "FoundationSlab",
+      "RequiresAll": [],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        5.0,
+        -34.0,
+        15.0,
+        -19.5
+      ],
+      "PlacementPlotLocalXYZ": [
+        10.0,
+        0,
+        -26.75
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFoundation_Slab",
+      "LOD1AssetKey": "StarterFoundation_Slab_LOD1",
+      "NearSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "LOD1SHA256": "aef00c0256f31c2fe9306f1352683498efea5aee79cea987e300811fbac5e1da",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:FloorTile:01",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:02_01:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -15.0,
+        -19.5,
+        -10.0,
+        -12.25
+      ],
+      "PlacementPlotLocalXYZ": [
+        -12.5,
+        0,
+        -15.875
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Cream",
+      "LOD1AssetKey": "StarterFloorTile_Cream_LOD1",
+      "NearSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "LOD1SHA256": "8a72545b3b1914887015eca08961bd87436327125d0395d31d443b76aadc42c5",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:FloorTile:02",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:02_01:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -10.0,
+        -19.5,
+        -5.0,
+        -12.25
+      ],
+      "PlacementPlotLocalXYZ": [
+        -7.5,
+        0,
+        -15.875
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Ivory",
+      "LOD1AssetKey": "StarterFloorTile_Ivory_LOD1",
+      "NearSHA256": "d33289de39a0140cd1d398a9ccdd953346f60493203d765595a2c0432ad1acc5",
+      "LOD1SHA256": "58fa8edd9cb5cbf881343ea90240dc140d68e0d0f472805211dd54c74c0ada58",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:FloorTile:03",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:02_01:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -15.0,
+        -12.25,
+        -10.0,
+        -5.0
+      ],
+      "PlacementPlotLocalXYZ": [
+        -12.5,
+        0,
+        -8.625
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Pearl",
+      "LOD1AssetKey": "StarterFloorTile_Pearl_LOD1",
+      "NearSHA256": "51d90b728b8429f7e02ffc1c084a89113daaea6178a482b4c0212590226ff561",
+      "LOD1SHA256": "f4870f5a223c0f0ae47d23cb394f4e1d05d187df393216f9ad297a6592e97559",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:FloorTile:04",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:02_01:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -10.0,
+        -12.25,
+        -5.0,
+        -5.0
+      ],
+      "PlacementPlotLocalXYZ": [
+        -7.5,
+        0,
+        -8.625
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Cream",
+      "LOD1AssetKey": "StarterFloorTile_Cream_LOD1",
+      "NearSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "LOD1SHA256": "8a72545b3b1914887015eca08961bd87436327125d0395d31d443b76aadc42c5",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_01:Foundation",
+      "Category": "FoundationSlab",
+      "RequiresAll": [],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -15.0,
+        -19.5,
+        -5.0,
+        -5.0
+      ],
+      "PlacementPlotLocalXYZ": [
+        -10.0,
+        0,
+        -12.25
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFoundation_Slab",
+      "LOD1AssetKey": "StarterFoundation_Slab_LOD1",
+      "NearSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "LOD1SHA256": "aef00c0256f31c2fe9306f1352683498efea5aee79cea987e300811fbac5e1da",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:FloorTile:01",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:02_02:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -5.0,
+        -19.5,
+        0.0,
+        -12.25
+      ],
+      "PlacementPlotLocalXYZ": [
+        -2.5,
+        0,
+        -15.875
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_SpineLeft",
+      "LOD1AssetKey": "StarterFloorTile_SpineLeft_LOD1",
+      "NearSHA256": "749467ba498ee8a7dfb24c13e6f8f7cf3fe5f7b29520a699e803217bce071721",
+      "LOD1SHA256": "1a7f82a8c7d3d547daf42fcfd32da1765f4eaf5adf957d1f113c7ffac5834dad",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:FloorTile:02",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:02_02:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        0.0,
+        -19.5,
+        5.0,
+        -12.25
+      ],
+      "PlacementPlotLocalXYZ": [
+        2.5,
+        0,
+        -15.875
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_SpineRight",
+      "LOD1AssetKey": "StarterFloorTile_SpineRight_LOD1",
+      "NearSHA256": "fe47be31d4f808a40e369e59b015a1dd37c6b2be2ac2f1f29757eab206dce1e8",
+      "LOD1SHA256": "fd897b527f3e90a18e0ace818255797c02072fb61f1026c1d25d11f7739c8dc9",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:FloorTile:03",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:02_02:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -5.0,
+        -12.25,
+        0.0,
+        -5.0
+      ],
+      "PlacementPlotLocalXYZ": [
+        -2.5,
+        0,
+        -8.625
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_SpineLeft",
+      "LOD1AssetKey": "StarterFloorTile_SpineLeft_LOD1",
+      "NearSHA256": "749467ba498ee8a7dfb24c13e6f8f7cf3fe5f7b29520a699e803217bce071721",
+      "LOD1SHA256": "1a7f82a8c7d3d547daf42fcfd32da1765f4eaf5adf957d1f113c7ffac5834dad",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:FloorTile:04",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:02_02:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        0.0,
+        -12.25,
+        5.0,
+        -5.0
+      ],
+      "PlacementPlotLocalXYZ": [
+        2.5,
+        0,
+        -8.625
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_SpineRight",
+      "LOD1AssetKey": "StarterFloorTile_SpineRight_LOD1",
+      "NearSHA256": "fe47be31d4f808a40e369e59b015a1dd37c6b2be2ac2f1f29757eab206dce1e8",
+      "LOD1SHA256": "fd897b527f3e90a18e0ace818255797c02072fb61f1026c1d25d11f7739c8dc9",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_02:Foundation",
+      "Category": "FoundationSlab",
+      "RequiresAll": [],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        -5.0,
+        -19.5,
+        5.0,
+        -5.0
+      ],
+      "PlacementPlotLocalXYZ": [
+        0.0,
+        0,
+        -12.25
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFoundation_Slab",
+      "LOD1AssetKey": "StarterFoundation_Slab_LOD1",
+      "NearSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "LOD1SHA256": "aef00c0256f31c2fe9306f1352683498efea5aee79cea987e300811fbac5e1da",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_03:FloorTile:01",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:02_03:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        5.0,
+        -19.5,
+        10.0,
+        -12.25
+      ],
+      "PlacementPlotLocalXYZ": [
+        7.5,
+        0,
+        -15.875
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Cream",
+      "LOD1AssetKey": "StarterFloorTile_Cream_LOD1",
+      "NearSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "LOD1SHA256": "8a72545b3b1914887015eca08961bd87436327125d0395d31d443b76aadc42c5",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_03:FloorTile:02",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:02_03:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        10.0,
+        -19.5,
+        15.0,
+        -12.25
+      ],
+      "PlacementPlotLocalXYZ": [
+        12.5,
+        0,
+        -15.875
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Ivory",
+      "LOD1AssetKey": "StarterFloorTile_Ivory_LOD1",
+      "NearSHA256": "d33289de39a0140cd1d398a9ccdd953346f60493203d765595a2c0432ad1acc5",
+      "LOD1SHA256": "58fa8edd9cb5cbf881343ea90240dc140d68e0d0f472805211dd54c74c0ada58",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_03:FloorTile:03",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:02_03:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        5.0,
+        -12.25,
+        10.0,
+        -5.0
+      ],
+      "PlacementPlotLocalXYZ": [
+        7.5,
+        0,
+        -8.625
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Pearl",
+      "LOD1AssetKey": "StarterFloorTile_Pearl_LOD1",
+      "NearSHA256": "51d90b728b8429f7e02ffc1c084a89113daaea6178a482b4c0212590226ff561",
+      "LOD1SHA256": "f4870f5a223c0f0ae47d23cb394f4e1d05d187df393216f9ad297a6592e97559",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_03:FloorTile:04",
+      "Category": "IndividualFloorTile",
+      "RequiresAll": [
+        "StarterHall:Bay:02_03:Foundation"
+      ],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        10.0,
+        -12.25,
+        15.0,
+        -5.0
+      ],
+      "PlacementPlotLocalXYZ": [
+        12.5,
+        0,
+        -8.625
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFloorTile_Cream",
+      "LOD1AssetKey": "StarterFloorTile_Cream_LOD1",
+      "NearSHA256": "b76712350d37575654dafc579ab72b95b15acf43f52fb296c1c3f53c48f39673",
+      "LOD1SHA256": "8a72545b3b1914887015eca08961bd87436327125d0395d31d443b76aadc42c5",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    },
+    {
+      "PieceId": "StarterHall:Bay:02_03:Foundation",
+      "Category": "FoundationSlab",
+      "RequiresAll": [],
+      "RoomId": "StarterHall",
+      "RectXZ": [
+        5.0,
+        -19.5,
+        15.0,
+        -5.0
+      ],
+      "PlacementPlotLocalXYZ": [
+        10.0,
+        0,
+        -12.25
+      ],
+      "YawDegrees": 0,
+      "Scale": 1.0,
+      "PieceOriginConvention": "Center of exact XZ panel, plot floor Y=0; no recenter by bounds. Blender X,-Z,Y",
+      "NearAssetKey": "StarterFoundation_Slab",
+      "LOD1AssetKey": "StarterFoundation_Slab_LOD1",
+      "NearSHA256": "925d68bfb0032eaa8a394191c698bb86e13e5e44adbcac97078ab19593aecfa1",
+      "LOD1SHA256": "aef00c0256f31c2fe9306f1352683498efea5aee79cea987e300811fbac5e1da",
+      "IntegralThresholdRamp": null,
+      "ActualNativeAssetId": null,
+      "PriceCoins": null
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "StandaloneReviewNotWholeBuilding": true,
+  "SourceTankSHA256": "0a25a630a810af216c2a0207eb8d4d3c80f333c100c9fa03b277c0ee01373590",
+  "RenderSHA256": "96c33d5ef7583965bf2411c3bf11e6a31779426c85308e90edf1392b60c830d2",
+  "ActualResolution": [
+    1050,
+    850
+  ],
+  "View": "Hero",
+  "InstalledActualComponentSubsets": {
+    "Full31": [
+      "Exhibit:TankStarterA:BasePlate",
+      "Exhibit:TankStarterA:Pedestal",
+      "Exhibit:TankStarterA:ServicePanel",
+      "Exhibit:TankStarterA:LifeSupport",
+      "Exhibit:TankStarterA:LowerFrame",
+      "Exhibit:TankStarterA:LowerAccent",
+      "Exhibit:TankStarterA:Glass:01",
+      "Exhibit:TankStarterA:Glass:02",
+      "Exhibit:TankStarterA:Glass:03",
+      "Exhibit:TankStarterA:Glass:04",
+      "Exhibit:TankStarterA:Glass:05",
+      "Exhibit:TankStarterA:Glass:06",
+      "Exhibit:TankStarterA:Glass:07",
+      "Exhibit:TankStarterA:Glass:08",
+      "Exhibit:TankStarterA:Support:01",
+      "Exhibit:TankStarterA:Support:02",
+      "Exhibit:TankStarterA:Support:03",
+      "Exhibit:TankStarterA:Support:04",
+      "Exhibit:TankStarterA:UpperFrame",
+      "Exhibit:TankStarterA:UpperLip",
+      "Exhibit:TankStarterA:Light:01",
+      "Exhibit:TankStarterA:Light:02",
+      "Exhibit:TankStarterA:Light:03",
+      "Exhibit:TankStarterA:Light:04",
+      "Exhibit:TankStarterA:WaterFill",
+      "Exhibit:TankStarterA:Substrate",
+      "Exhibit:TankStarterA:HabitatStone:01",
+      "Exhibit:TankStarterA:HabitatStone:02",
+      "Exhibit:TankStarterA:HabitatPlant:01",
+      "Exhibit:TankStarterA:HabitatPlant:02",
+      "Exhibit:TankStarterA:Nameplate"
+    ]
+  },
+  "SeparateActualFish": {
+    "SourceSHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+    "Species": "PEBBLEFIN",
+    "SizeClass": "Standard",
+    "ActualWeightedSourceSampleIndex": 96,
+    "ActualOrbitPhase": 4.71238898038469,
+    "Scale": 0.8129031513781785,
+    "BoundsBlender": [
+      [
+        -1.2514890847026408,
+        -0.030817563293382477,
+        2.9462477772102744
+      ],
+      [
+        1.260000013612924,
+        0.855637783354382,
+        4.077585099511126
+      ]
+    ],
+    "SeparatePreviewOnly": true
+  },
+  "RenderOnlyLightFloorAndBackdrop": true,
+  "NoBakedSpecimenOrGameplay": true
+}

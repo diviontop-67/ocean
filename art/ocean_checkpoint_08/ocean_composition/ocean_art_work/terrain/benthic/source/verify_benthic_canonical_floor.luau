@@ -1,0 +1,15 @@
+-- Exact canonical FloorAt/ZoneFootprintAt on every actual imported vertex
+-- and triangle centroid, proving low-profile visual geometry below the
+-- existing whole-hull floor clearance margin. No gameplay modification.
+local W=require("../../../../ocean_v12_ambient_integrated/src/overhaul_world/WorldConfig")
+local fs=require("@lune/fs");local serde=require("@lune/serde")
+local base="ocean_art_work/terrain/benthic/";local D=serde.decode("json",fs.readFile(base.."source/BenthicFloorPlan.json"));local F=serde.decode("json",fs.readFile(base.."reports/BenthicFloorAssetManifest.json"));local A=serde.decode("json",fs.readFile(base.."reports/BenthicActualFloorSamples.json"));local count=0;local by={};local lo=math.huge;local hi=0;local patchChecks=0
+assert(W.Radial.FloorCollisionMargin==.25)
+for _,p in ipairs(D.Patches)do local x,y,z=p.Position[1],p.Position[2],p.Position[3];assert(W.ZoneContainsDisk(p.Zone,{X=x,Y=y,Z=z},p.Radius),p.Id.." exact whole true zone disk");patchChecks+=1;local bed=W.FloorAt(x,z);assert(bed~=nil and math.abs(bed-y)<.0001,p.Id.." exact source bed");patchChecks+=1
+ for j=0,39 do local a=j*math.pi/20;local q=W.FloorAt(x+p.Radius*math.cos(a),z+p.Radius*math.sin(a));assert(q~=nil and math.abs(q-bed)<.0002,p.Id.." complete flat true source bed");patchChecks+=1 end
+end
+for _,q in ipairs(A)do local minY,maxY=math.huge,0;local a=0
+ for _,p in ipairs(q.SamplesRobloxXYZ)do local x,y,z=p[1],p[2],p[3];local floor=W.FloorAt(x,z);assert(floor~=nil and not W.IsLand(x,z),q.Key.." actual wet bed");local zone=W.ZoneFootprintAt(x,z);assert(zone and zone.Id==q.Zone,q.Key.." true canonical zone");local delta=y-floor;assert(delta>=.0199 and delta<=.1001,q.Key.." actual floor height "..tostring(delta));assert(delta<W.Radial.FloorCollisionMargin-.14,q.Key.." below all accepted whole-hull visual clearance");minY=math.min(minY,delta);maxY=math.max(maxY,delta);a+=1;count+=4 end
+ lo=math.min(lo,minY);hi=math.max(hi,maxY);table.insert(by,{Key=q.Key,ActualVertexAndTriangleCentroidSamples=a,MinimumActualFloorOffset=minY,MaximumActualFloorOffset=maxY,SHA256=q.SHA256,TrueCanonicalZone=q.Zone})
+end
+local out={CanonicalSourceCommit=D.SourceCommit,CheckedActualImportedSamples=math.floor(count/4),Checks=count+patchChecks,SourcePatchCount=#D.Patches,MinimumActualVisualOffsetAboveFloor=lo,MaximumActualVisualOffsetAboveFloor=hi,ExistingCanonicalFloorCollisionMargin=W.Radial.FloorCollisionMargin,MinimumClearanceBelowAcceptedWholeHullFloorMargin=W.Radial.FloorCollisionMargin-hi,Rows=by,NativeVerified=false,VisualOnly=true,NoCollider=true,NoGameplayAuthority=true,Status="All actual imported vertices and actual triangle centers sit on the correct canonical constant water floor, safely below the unchanged full hull floor margin. Native art-only import remains separate."};fs.writeFile(base.."reports/BenthicCanonicalFloorValidation.json",serde.encode("json",out,true));print("ACTUAL BENTHIC FLOOR PASS",out.Checks,out.CheckedActualImportedSamples,"actual samples",out.SourcePatchCount,"true patches",lo,hi,"under whole hull margin",out.MinimumClearanceBelowAcceptedWholeHullFloorMargin)

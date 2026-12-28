@@ -1,0 +1,76 @@
+{
+  "triangles": 1240,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_CrownfanBetta_A_Active",
+    "Fish_CrownfanBetta_A_Cruise",
+    "Fish_CrownfanBetta_A_Escape",
+    "Fish_CrownfanBetta_A_Recovery",
+    "Fish_CrownfanBetta_A_Restraint",
+    "Fish_CrownfanBetta_A_Stunned",
+    "Fish_CrownfanBetta_A_Tell"
+  ],
+  "bytes": 275520,
+  "sha256": "00a3a006e573aeaaa5fad5f76e32ff4887fde4bb5b961e4b0a6ad36f8e6bbde2",
+  "variant": "Fish_CrownfanBetta_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.725000023841858,
+      -0.3967171609401703,
+      -1.2868499755859375
+    ],
+    "max": [
+      1.725000023841858,
+      0.3967171609401703,
+      1.256183385848999
+    ],
+    "dimensions": [
+      3.450000047683716,
+      0.7934343218803406,
+      2.5430333614349365
+    ]
+  },
+  "periods": {
+    "Fish_CrownfanBetta_A_Cruise": 0.8,
+    "Fish_CrownfanBetta_A_Tell": 1.3333333333333333,
+    "Fish_CrownfanBetta_A_Active": 0.7,
+    "Fish_CrownfanBetta_A_Escape": 0.6333333333333333,
+    "Fish_CrownfanBetta_A_Recovery": 1.1,
+    "Fish_CrownfanBetta_A_Stunned": 1.3333333333333333,
+    "Fish_CrownfanBetta_A_Restraint": 0.9666666666666667
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.30284583568573,
+        0.19806720316410065,
+        0.14241676032543182
+      ],
+      "outwardNormal": [
+        0.21442410349845886,
+        0.8770949840545654,
+        0.42979854345321655
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.30284583568573,
+        -0.19806720316410065,
+        0.14241676032543182
+      ],
+      "outwardNormal": [
+        0.21442410349845886,
+        -0.8770949840545654,
+        0.42979854345321655
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ],
+  "originalReference": "University of Michigan Museum Animal Diversity Web Betta splendens; ornamental enlarged fan dorsal caudal anal, original ruby-purple/ivory band https://animaldiversity.org/accounts/Betta_splendens/",
+  "noPBRScaleTexture": true
+}

@@ -1,0 +1,137 @@
+{
+  "file": "Fish_HillstreamLoach_A_LOD2.glb",
+  "sha256": "c07387b81be279733e5c491a61fb5e21a778700e05c0e75aa922c873e6c12bac",
+  "triangles": 1552,
+  "largest_mesh": 1552,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 3540,
+  "max_influences": 3,
+  "max_weight_error": 9.033828973770142e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 4656,
+  "rest_dims_Blender_X_Y_Z": [
+    2.5,
+    1.625,
+    0.6375000476837158
+  ],
+  "rest_min": [
+    -1.25,
+    -0.8125,
+    -0.27250000834465027
+  ],
+  "rest_max": [
+    1.25,
+    0.8125,
+    0.36500003933906555
+  ],
+  "actual_runtime_normalize": 1.0,
+  "max_animated_radius": 1.2779595396546648,
+  "canonical_radius_limit": 1.6324827717314507,
+  "max_animated_vertical_half": 0.3650023937225342,
+  "embedded_images": 1,
+  "animations": [
+    {
+      "clip": "Fish_HillstreamLoach_A_Active_Fish_HillstreamLoach_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        27.200000762939453
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.38547538784123575,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.2750192111747134,
+      "pose_vertical_half_studs": 0.3650020658969879
+    },
+    {
+      "clip": "Fish_HillstreamLoach_A_Cruise_Fish_HillstreamLoach_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        31.19999885559082
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.25330531643631765,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.2767686412558599,
+      "pose_vertical_half_studs": 0.3650023937225342
+    },
+    {
+      "clip": "Fish_HillstreamLoach_A_Escape_Fish_HillstreamLoach_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        24.799999237060547
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.4134535788010975,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.2745870495427143,
+      "pose_vertical_half_studs": 0.36500197649002075
+    },
+    {
+      "clip": "Fish_HillstreamLoach_A_Recovery_Fish_HillstreamLoach_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        42.400001525878906
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.1359313367698004,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.277652115774608,
+      "pose_vertical_half_studs": 0.36500194668769836
+    },
+    {
+      "clip": "Fish_HillstreamLoach_A_Restraint_Fish_HillstreamLoach_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        37.60000228881836
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.3199291403314975,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.2759855353661882,
+      "pose_vertical_half_studs": 0.36500218510627747
+    },
+    {
+      "clip": "Fish_HillstreamLoach_A_Stunned_Fish_HillstreamLoach_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        51.20000457763672
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.03395078661256241,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.2779595396546648,
+      "pose_vertical_half_studs": 0.3650023937225342
+    },
+    {
+      "clip": "Fish_HillstreamLoach_A_Tell_Fish_HillstreamLoach_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        51.20000457763672
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.2032790707186346,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.277203133138704,
+      "pose_vertical_half_studs": 0.3650023341178894
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

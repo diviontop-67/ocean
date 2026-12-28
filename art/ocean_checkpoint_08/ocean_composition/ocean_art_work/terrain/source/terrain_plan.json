@@ -1,0 +1,7581 @@
+{
+  "SourceCommit": "334ec9bc2c0b815fe2ed2ac3c9e9ac89ce85fc56",
+  "AxisConvention": "Blender (X,-Z,Y); GLB Y-up coordinates (X,Y,Z); 1 unit=1 stud",
+  "ProtectedPoints": [
+    {
+      "Name": "ShelfPebble01",
+      "X": 203.7,
+      "Y": -11.0,
+      "Z": 60.1,
+      "Radius": 18.5
+    },
+    {
+      "Name": "ShelfPebble02",
+      "X": 208.3,
+      "Y": -12.0,
+      "Z": 60.4,
+      "Radius": 18.5
+    },
+    {
+      "Name": "ShelfPebble03",
+      "X": 204.8,
+      "Y": -10.5,
+      "Z": 64.0,
+      "Radius": 18.5
+    },
+    {
+      "Name": "ShelfPebble04",
+      "X": 207.8,
+      "Y": -12.5,
+      "Z": 64.4,
+      "Radius": 18.5
+    },
+    {
+      "Name": "ShelfPebble05",
+      "X": 43.88,
+      "Y": -11.0,
+      "Z": 235.65,
+      "Radius": 18.5
+    },
+    {
+      "Name": "ShelfPebble06",
+      "X": 48.48,
+      "Y": -12.0,
+      "Z": 235.95,
+      "Radius": 18.5
+    },
+    {
+      "Name": "ShelfPebble07",
+      "X": 44.98,
+      "Y": -10.5,
+      "Z": 239.55,
+      "Radius": 18.5
+    },
+    {
+      "Name": "ShelfPebble08",
+      "X": 47.98,
+      "Y": -12.5,
+      "Z": 239.95,
+      "Radius": 18.5
+    },
+    {
+      "Name": "ShelfDart01",
+      "X": 251.31,
+      "Y": -13.0,
+      "Z": 62.66,
+      "Radius": 18.5
+    },
+    {
+      "Name": "ShelfDart02",
+      "X": 226.53,
+      "Y": -17.0,
+      "Z": 125.57,
+      "Radius": 18.5
+    },
+    {
+      "Name": "ShelfDart03",
+      "X": -203.65,
+      "Y": -12.0,
+      "Z": 153.46,
+      "Radius": 18.5
+    },
+    {
+      "Name": "ShelfDart04",
+      "X": -38.55,
+      "Y": -17.0,
+      "Z": 218.63,
+      "Radius": 18.5
+    },
+    {
+      "Name": "RootDart01",
+      "X": 289.28,
+      "Y": -25.0,
+      "Z": 116.88,
+      "Radius": 18.5
+    },
+    {
+      "Name": "RootDart02",
+      "X": -30.07,
+      "Y": -27.0,
+      "Z": 343.69,
+      "Radius": 18.5
+    },
+    {
+      "Name": "RootDart03",
+      "X": -278.68,
+      "Y": -28.0,
+      "Z": 250.92,
+      "Radius": 18.5
+    },
+    {
+      "Name": "RootBristle01",
+      "X": 201.94,
+      "Y": -38.0,
+      "Z": 258.47,
+      "Radius": 18.5
+    },
+    {
+      "Name": "RootBristle02",
+      "X": -25.18,
+      "Y": -42.0,
+      "Z": 360.12,
+      "Radius": 18.5
+    },
+    {
+      "Name": "RootBristle03",
+      "X": -351.45,
+      "Y": -34.0,
+      "Z": 127.92,
+      "Radius": 18.5
+    },
+    {
+      "Name": "RootAnchor01",
+      "X": 321.06,
+      "Y": -43.0,
+      "Z": 92.06,
+      "Radius": 18.5
+    },
+    {
+      "Name": "RootAnchor02",
+      "X": -150.49,
+      "Y": -43.0,
+      "Z": 338.01,
+      "Radius": 18.5
+    },
+    {
+      "Name": "GrottoAnchor01",
+      "X": 307.8,
+      "Y": -75.0,
+      "Z": 341.85,
+      "Radius": 18.5
+    },
+    {
+      "Name": "GrottoAnchor02",
+      "X": 124.59,
+      "Y": -87.0,
+      "Z": 499.7,
+      "Radius": 18.5
+    },
+    {
+      "Name": "GrottoAnchor03",
+      "X": -237.08,
+      "Y": -99.0,
+      "Z": 445.89,
+      "Radius": 18.5
+    },
+    {
+      "Name": "GrottoAnchor04",
+      "X": -476.67,
+      "Y": -96.0,
+      "Z": 264.22,
+      "Radius": 18.5
+    },
+    {
+      "Name": "SaltNeedle01",
+      "X": 222.0,
+      "Y": -15.0,
+      "Z": -257.0,
+      "Radius": 18.5
+    },
+    {
+      "Name": "SaltNeedle02",
+      "X": 268.0,
+      "Y": -16.0,
+      "Z": -241.0,
+      "Radius": 18.5
+    },
+    {
+      "Name": "SaltNeedle03",
+      "X": 340.0,
+      "Y": -19.0,
+      "Z": -236.0,
+      "Radius": 18.5
+    },
+    {
+      "Name": "SaltNeedle04",
+      "X": 371.0,
+      "Y": -18.0,
+      "Z": -321.0,
+      "Radius": 18.5
+    },
+    {
+      "Name": "SaltGlow01",
+      "X": 243.0,
+      "Y": -29.0,
+      "Z": -292.0,
+      "Radius": 18.5
+    },
+    {
+      "Name": "SaltGlow02",
+      "X": 307.0,
+      "Y": -33.0,
+      "Z": -279.0,
+      "Radius": 18.5
+    },
+    {
+      "Name": "SaltGlow03",
+      "X": 343.0,
+      "Y": -31.0,
+      "Z": -329.0,
+      "Radius": 18.5
+    },
+    {
+      "Name": "SaltGlow04",
+      "X": 204.0,
+      "Y": -24.0,
+      "Z": -300.0,
+      "Radius": 18.5
+    },
+    {
+      "Name": "ShelfRockArch",
+      "X": 180.58,
+      "Y": -27.0,
+      "Z": 162.6,
+      "Radius": 13.0
+    },
+    {
+      "Name": "ShelfLogA",
+      "X": -74.9,
+      "Y": -27.0,
+      "Z": 205.79,
+      "Radius": 12.0
+    },
+    {
+      "Name": "ShelfRockA",
+      "X": -222.15,
+      "Y": -27.0,
+      "Z": 123.14,
+      "Radius": 12.0
+    },
+    {
+      "Name": "ShelfPlantA",
+      "X": 53.58,
+      "Y": -27.0,
+      "Z": 199.95,
+      "Radius": 9.0
+    },
+    {
+      "Name": "RootArchMain",
+      "X": 175.0,
+      "Y": -55.0,
+      "Z": 303.11,
+      "Radius": 21.0
+    },
+    {
+      "Name": "RootArchWest",
+      "X": -200.43,
+      "Y": -55.0,
+      "Z": 275.87,
+      "Radius": 16.0
+    },
+    {
+      "Name": "RootLog",
+      "X": 311.77,
+      "Y": -55.0,
+      "Z": 180.0,
+      "Radius": 18.0
+    },
+    {
+      "Name": "RootBoulder",
+      "X": -321.15,
+      "Y": -55.0,
+      "Z": 123.28,
+      "Radius": 16.0
+    },
+    {
+      "Name": "GrottoDoor",
+      "X": 163.49,
+      "Y": -125.0,
+      "Z": 449.17,
+      "Radius": 27.0
+    },
+    {
+      "Name": "GrottoRocks",
+      "X": -347.95,
+      "Y": -125.0,
+      "Z": 386.44,
+      "Radius": 20.0
+    },
+    {
+      "Name": "GrottoPlantsA",
+      "X": -162.7,
+      "Y": -125.0,
+      "Z": 423.85,
+      "Radius": 12.0
+    },
+    {
+      "Name": "ReefArch",
+      "X": 285.0,
+      "Y": -48.0,
+      "Z": -318.0,
+      "Radius": 21.0
+    },
+    {
+      "Name": "ReefClusterA",
+      "X": 216.0,
+      "Y": -48.0,
+      "Z": -218.0,
+      "Radius": 13.0
+    },
+    {
+      "Name": "ReefClusterB",
+      "X": 356.0,
+      "Y": -48.0,
+      "Z": -284.0,
+      "Radius": 16.0
+    },
+    {
+      "Name": "ReefKelp",
+      "X": 234.0,
+      "Y": -48.0,
+      "Z": -320.0,
+      "Radius": 11.0
+    },
+    {
+      "Name": "ResearchMarker",
+      "X": 325.0,
+      "Y": -48.0,
+      "Z": -207.0,
+      "Radius": 11.0
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_01",
+      "X": 169.61,
+      "Y": -27.0,
+      "Z": 105.98,
+      "Radius": 9.1
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_02",
+      "X": 142.7,
+      "Y": -27.0,
+      "Z": 170.06,
+      "Radius": 9.86
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_03",
+      "X": 236.71,
+      "Y": -27.0,
+      "Z": 50.31,
+      "Radius": 8.18
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_04",
+      "X": 164.55,
+      "Y": -27.0,
+      "Z": 196.11,
+      "Radius": 10.379999999999999
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_05",
+      "X": -4.42,
+      "Y": -27.0,
+      "Z": 252.96,
+      "Radius": 8.84
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_06",
+      "X": -169.82,
+      "Y": -27.0,
+      "Z": 182.11,
+      "Radius": 8.59
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_A_07",
+      "X": -175.72,
+      "Y": -27.0,
+      "Z": 105.58,
+      "Radius": 8.23
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_B_01",
+      "X": -105.63,
+      "Y": -27.0,
+      "Z": 198.66,
+      "Radius": 9.61
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_B_02",
+      "X": 127.71,
+      "Y": -27.0,
+      "Z": 204.38,
+      "Radius": 9.1
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_B_03",
+      "X": -249.55,
+      "Y": -27.0,
+      "Z": 35.07,
+      "Radius": 8.59
+    },
+    {
+      "Name": "SunlitShelf_ShelfGarden_B_04",
+      "X": -18.3,
+      "Y": -27.0,
+      "Z": 209.2,
+      "Radius": 8.49
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_01",
+      "X": 258.85,
+      "Y": -55.0,
+      "Z": 181.25,
+      "Radius": 9.46
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_02",
+      "X": 317.22,
+      "Y": -55.0,
+      "Z": 90.96,
+      "Radius": 10.24
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_03",
+      "X": 67.99,
+      "Y": -55.0,
+      "Z": 319.85,
+      "Radius": 9.2
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_04",
+      "X": 50.1,
+      "Y": -55.0,
+      "Z": 356.5,
+      "Radius": 9.719999999999999
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_05",
+      "X": -108.16,
+      "Y": -55.0,
+      "Z": 332.87,
+      "Radius": 9.98
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_06",
+      "X": -308.63,
+      "Y": -55.0,
+      "Z": 200.43,
+      "Radius": 10.76
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_07",
+      "X": -325.72,
+      "Y": -55.0,
+      "Z": 69.23,
+      "Radius": 9.719999999999999
+    },
+    {
+      "Name": "Rootmaze_RootBed_A_08",
+      "X": -210.78,
+      "Y": -55.0,
+      "Z": 234.09,
+      "Radius": 8.68
+    },
+    {
+      "Name": "Rootmaze_RootOverhang_A_01",
+      "X": 118.75,
+      "Y": -55.0,
+      "Z": 293.92,
+      "Radius": 13.45
+    },
+    {
+      "Name": "Rootmaze_RootOverhang_A_02",
+      "X": 261.63,
+      "Y": -55.0,
+      "Z": 261.63,
+      "Radius": 13.35
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_01",
+      "X": 296.54,
+      "Y": -125.0,
+      "Z": 341.13,
+      "Radius": 9.6
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_02",
+      "X": 245.0,
+      "Y": -125.0,
+      "Z": 424.35,
+      "Radius": 10.0
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_03",
+      "X": 19.19,
+      "Y": -125.0,
+      "Z": 549.66,
+      "Radius": 10.8
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_04",
+      "X": -481.25,
+      "Y": -125.0,
+      "Z": 224.41,
+      "Radius": 12.0
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_05",
+      "X": -488.14,
+      "Y": -125.0,
+      "Z": 42.71,
+      "Radius": 11.2
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_06",
+      "X": -311.15,
+      "Y": -125.0,
+      "Z": 345.56,
+      "Radius": 10.4
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_07",
+      "X": -212.56,
+      "Y": -125.0,
+      "Z": 500.75,
+      "Radius": 10.6
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_08",
+      "X": 381.84,
+      "Y": -125.0,
+      "Z": 381.84,
+      "Radius": 9.6
+    },
+    {
+      "Name": "DeepGrotto_GrottoGarden_A_09",
+      "X": 31.39,
+      "Y": -125.0,
+      "Z": 448.9,
+      "Radius": 11.6
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_01",
+      "X": 197.0,
+      "Y": -48.0,
+      "Z": -185.0,
+      "Radius": 10.5
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_02",
+      "X": 218.0,
+      "Y": -48.0,
+      "Z": -278.0,
+      "Radius": 11.280000000000001
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_03",
+      "X": 239.0,
+      "Y": -48.0,
+      "Z": -338.0,
+      "Radius": 10.24
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_04",
+      "X": 274.0,
+      "Y": -48.0,
+      "Z": -331.0,
+      "Radius": 9.2
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_05",
+      "X": 323.0,
+      "Y": -48.0,
+      "Z": -340.0,
+      "Radius": 11.280000000000001
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_06",
+      "X": 381.0,
+      "Y": -48.0,
+      "Z": -287.0,
+      "Radius": 11.02
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_A_07",
+      "X": 372.0,
+      "Y": -48.0,
+      "Z": -190.0,
+      "Radius": 9.98
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_01",
+      "X": 197.0,
+      "Y": -48.0,
+      "Z": -236.0,
+      "Radius": 9.719999999999999
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_02",
+      "X": 225.0,
+      "Y": -48.0,
+      "Z": -190.0,
+      "Radius": 9.719999999999999
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_03",
+      "X": 260.0,
+      "Y": -48.0,
+      "Z": -304.0,
+      "Radius": 11.54
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_04",
+      "X": 314.0,
+      "Y": -48.0,
+      "Z": -307.0,
+      "Radius": 9.879999999999999
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_05",
+      "X": 361.0,
+      "Y": -48.0,
+      "Z": -251.0,
+      "Radius": 9.98
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_06",
+      "X": 383.0,
+      "Y": -48.0,
+      "Z": -340.0,
+      "Radius": 9.719999999999999
+    },
+    {
+      "Name": "SaltglassReach_ReefGarden_B_07",
+      "X": 304.0,
+      "Y": -48.0,
+      "Z": -183.0,
+      "Radius": 9.93
+    },
+    {
+      "Name": "Launches_Plot01",
+      "X": 185.0,
+      "Y": -10.0,
+      "Z": -48.0,
+      "Radius": 22
+    },
+    {
+      "Name": "Launches_Plot02",
+      "X": 220.0,
+      "Y": -10.0,
+      "Z": -48.0,
+      "Radius": 22
+    },
+    {
+      "Name": "Launches_Plot03",
+      "X": 255.0,
+      "Y": -10.0,
+      "Z": -48.0,
+      "Radius": 22
+    },
+    {
+      "Name": "Launches_Plot04",
+      "X": 185.0,
+      "Y": -10.0,
+      "Z": 36.0,
+      "Radius": 22
+    },
+    {
+      "Name": "Launches_Plot05",
+      "X": 220.0,
+      "Y": -10.0,
+      "Z": 36.0,
+      "Radius": 22
+    },
+    {
+      "Name": "Launches_Plot06",
+      "X": 255.0,
+      "Y": -10.0,
+      "Z": 36.0,
+      "Radius": 22
+    },
+    {
+      "Name": "SaltLaunches_Plot01",
+      "X": 198.0,
+      "Y": -10.0,
+      "Z": -181.0,
+      "Radius": 22
+    },
+    {
+      "Name": "SaltLaunches_Plot02",
+      "X": 235.0,
+      "Y": -10.0,
+      "Z": -181.0,
+      "Radius": 22
+    },
+    {
+      "Name": "SaltLaunches_Plot03",
+      "X": 272.0,
+      "Y": -10.0,
+      "Z": -181.0,
+      "Radius": 22
+    },
+    {
+      "Name": "SaltLaunches_Plot04",
+      "X": 198.0,
+      "Y": -10.0,
+      "Z": -218.0,
+      "Radius": 22
+    },
+    {
+      "Name": "SaltLaunches_Plot05",
+      "X": 235.0,
+      "Y": -10.0,
+      "Z": -218.0,
+      "Radius": 22
+    },
+    {
+      "Name": "SaltLaunches_Plot06",
+      "X": 272.0,
+      "Y": -10.0,
+      "Z": -218.0,
+      "Radius": 22
+    },
+    {
+      "Name": "Deep survey",
+      "X": 279.61,
+      "Y": -48.0,
+      "Z": 333.23,
+      "Radius": 26
+    },
+    {
+      "Name": "Salt survey",
+      "X": 265.0,
+      "Y": -15.0,
+      "Z": -222.0,
+      "Radius": 24
+    },
+    {
+      "Name": "Miremaw protected arena",
+      "X": 461.33,
+      "Y": -78.5,
+      "Z": 205.4,
+      "Radius": 66.74011537017762
+    }
+  ],
+  "ProtectedCorridors": [
+    {
+      "Name": "East expedition descent",
+      "Points": [
+        [
+          220,
+          36
+        ],
+        [
+          205,
+          62
+        ],
+        [
+          222,
+          130
+        ],
+        [
+          251,
+          210
+        ],
+        [
+          246,
+          270
+        ],
+        [
+          279.61,
+          333.23
+        ],
+        [
+          279.61,
+          385
+        ],
+        [
+          306,
+          460
+        ]
+      ],
+      "HalfWidth": 16
+    },
+    {
+      "Name": "West expedition descent",
+      "Points": [
+        [
+          -145,
+          126
+        ],
+        [
+          -170,
+          200
+        ],
+        [
+          -190,
+          260
+        ],
+        [
+          -210,
+          325
+        ],
+        [
+          -225,
+          430
+        ],
+        [
+          -245,
+          515
+        ]
+      ],
+      "HalfWidth": 16
+    },
+    {
+      "Name": "Southern central descent",
+      "Points": [
+        [
+          0,
+          135
+        ],
+        [
+          0,
+          220
+        ],
+        [
+          20,
+          292
+        ],
+        [
+          12,
+          390
+        ],
+        [
+          32,
+          490
+        ],
+        [
+          60,
+          550
+        ]
+      ],
+      "HalfWidth": 16
+    },
+    {
+      "Name": "Southeast coast cruise",
+      "Points": [
+        [
+          258,
+          15
+        ],
+        [
+          320,
+          60
+        ],
+        [
+          390,
+          100
+        ],
+        [
+          455,
+          150
+        ],
+        [
+          512,
+          205
+        ]
+      ],
+      "HalfWidth": 16
+    },
+    {
+      "Name": "North gate transit",
+      "Points": [
+        [
+          235,
+          -96
+        ],
+        [
+          235,
+          -126
+        ],
+        [
+          235,
+          -145
+        ],
+        [
+          235,
+          -164
+        ],
+        [
+          235,
+          -205
+        ],
+        [
+          265,
+          -222
+        ]
+      ],
+      "HalfWidth": 18
+    },
+    {
+      "Name": "Salt center circulation",
+      "Points": [
+        [
+          235,
+          -205
+        ],
+        [
+          265,
+          -222
+        ],
+        [
+          275,
+          -265
+        ],
+        [
+          285,
+          -306
+        ],
+        [
+          285,
+          -333
+        ]
+      ],
+      "HalfWidth": 16
+    }
+  ],
+  "Formations": [
+    {
+      "Name": "Rootmaze_Mesa_01",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        287.0,
+        -55.0,
+        236.0
+      ],
+      "HalfAxes": [
+        18.0,
+        12.0
+      ],
+      "Height": 33.0,
+      "YawDeg": 55,
+      "Seed": 9006,
+      "ClearanceRadius": 19.08,
+      "MaxY": -22.0,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_02",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        164.0,
+        -55.0,
+        258.0
+      ],
+      "HalfAxes": [
+        16.0,
+        11.0
+      ],
+      "Height": 33.0,
+      "YawDeg": 35,
+      "Seed": 9007,
+      "ClearanceRadius": 16.96,
+      "MaxY": -22.0,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_03",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        142.0,
+        -55.0,
+        326.0
+      ],
+      "HalfAxes": [
+        16.0,
+        12.0
+      ],
+      "Height": 33.0,
+      "YawDeg": 11,
+      "Seed": 9010,
+      "ClearanceRadius": 16.96,
+      "MaxY": -22.0,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_01",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        220.0,
+        -125.0,
+        451.0
+      ],
+      "HalfAxes": [
+        23.0,
+        13.0
+      ],
+      "Height": 70.0,
+      "YawDeg": 30,
+      "Seed": 9011,
+      "ClearanceRadius": 24.38,
+      "MaxY": -55.0,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_02",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        348.0,
+        -125.0,
+        340.0
+      ],
+      "HalfAxes": [
+        20.0,
+        13.0
+      ],
+      "Height": 68.0,
+      "YawDeg": 50,
+      "Seed": 9012,
+      "ClearanceRadius": 21.2,
+      "MaxY": -57.0,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_01",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -243.51066,
+        -27.0,
+        83.7643
+      ],
+      "HalfAxes": [
+        13.41011,
+        8.70318
+      ],
+      "Height": 9.5,
+      "YawDeg": 288.898,
+      "Seed": 1927708528,
+      "ClearanceRadius": 14.21472,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_02",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -67.186,
+        -27.0,
+        251.02464
+      ],
+      "HalfAxes": [
+        15.7051,
+        9.56802
+      ],
+      "Height": 7.7459,
+      "YawDeg": 204.38,
+      "Seed": 1523062736,
+      "ClearanceRadius": 16.6474,
+      "MaxY": -19.2541,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_03",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -26.25304,
+        -27.0,
+        246.53372
+      ],
+      "HalfAxes": [
+        8.93619,
+        9.41504
+      ],
+      "Height": 9.5,
+      "YawDeg": 208.361,
+      "Seed": 86243876,
+      "ClearanceRadius": 9.97994,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_04",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -188.45206,
+        -27.0,
+        66.86018
+      ],
+      "HalfAxes": [
+        14.35613,
+        9.95083
+      ],
+      "Height": 9.5,
+      "YawDeg": 272.321,
+      "Seed": 49807500,
+      "ClearanceRadius": 15.2175,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_05",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        104.72834,
+        -27.0,
+        179.0513
+      ],
+      "HalfAxes": [
+        12.99104,
+        5.11845
+      ],
+      "Height": 6.4613,
+      "YawDeg": 125.705,
+      "Seed": 173385438,
+      "ClearanceRadius": 13.7705,
+      "MaxY": -20.5387,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_06",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -132.70467,
+        -27.0,
+        207.98121
+      ],
+      "HalfAxes": [
+        8.24565,
+        9.98731
+      ],
+      "Height": 9.5,
+      "YawDeg": 226.04,
+      "Seed": 1926344028,
+      "ClearanceRadius": 10.58655,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_07",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        150.12227,
+        -27.0,
+        217.2878
+      ],
+      "HalfAxes": [
+        11.58784,
+        8.4833
+      ],
+      "Height": 9.5,
+      "YawDeg": 135.71,
+      "Seed": 753845331,
+      "ClearanceRadius": 12.28311,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_08",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -210.61142,
+        -27.0,
+        92.10402
+      ],
+      "HalfAxes": [
+        12.06113,
+        8.1504
+      ],
+      "Height": 5.3212,
+      "YawDeg": 194.501,
+      "Seed": 1475287884,
+      "ClearanceRadius": 12.7848,
+      "MaxY": -21.6788,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_09",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -107.29844,
+        -27.0,
+        223.68641
+      ],
+      "HalfAxes": [
+        14.42961,
+        6.03613
+      ],
+      "Height": 9.5,
+      "YawDeg": 190.929,
+      "Seed": 477067600,
+      "ClearanceRadius": 15.29539,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_10",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        83.7718,
+        -27.0,
+        239.07604
+      ],
+      "HalfAxes": [
+        13.29708,
+        8.28475
+      ],
+      "Height": 9.5,
+      "YawDeg": 142.315,
+      "Seed": 2019519973,
+      "ClearanceRadius": 14.0949,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_11",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        243.40975,
+        -27.0,
+        97.32621
+      ],
+      "HalfAxes": [
+        7.7404,
+        9.43217
+      ],
+      "Height": 7.7416,
+      "YawDeg": 97.462,
+      "Seed": 1618717663,
+      "ClearanceRadius": 9.9981,
+      "MaxY": -19.2584,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_12",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        152.55954,
+        -27.0,
+        146.42408
+      ],
+      "HalfAxes": [
+        8.42016,
+        5.01336
+      ],
+      "Height": 8.1368,
+      "YawDeg": 145.48,
+      "Seed": 1272892241,
+      "ClearanceRadius": 8.92537,
+      "MaxY": -18.8632,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_13",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -223.43323,
+        -27.0,
+        48.9991
+      ],
+      "HalfAxes": [
+        10.5764,
+        8.95254
+      ],
+      "Height": 8.1878,
+      "YawDeg": 246.688,
+      "Seed": 1717922228,
+      "ClearanceRadius": 11.21099,
+      "MaxY": -18.8122,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_14",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        67.92818,
+        -27.0,
+        212.95177
+      ],
+      "HalfAxes": [
+        8.18464,
+        8.80467
+      ],
+      "Height": 9.5,
+      "YawDeg": 112.592,
+      "Seed": 516225635,
+      "ClearanceRadius": 9.33295,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_15",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -200.557,
+        -27.0,
+        21.14997
+      ],
+      "HalfAxes": [
+        7.60053,
+        5.4675
+      ],
+      "Height": 9.5,
+      "YawDeg": 259.617,
+      "Seed": 764825005,
+      "ClearanceRadius": 8.05656,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_16",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -124.24923,
+        -27.0,
+        170.90272
+      ],
+      "HalfAxes": [
+        15.79985,
+        7.89385
+      ],
+      "Height": 9.5,
+      "YawDeg": 189.079,
+      "Seed": 2123005522,
+      "ClearanceRadius": 16.74784,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_17",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        187.93688,
+        -27.0,
+        132.31802
+      ],
+      "HalfAxes": [
+        7.58433,
+        8.09918
+      ],
+      "Height": 9.5,
+      "YawDeg": 140.492,
+      "Seed": 1868666616,
+      "ClearanceRadius": 8.58513,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_18",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        114.99704,
+        -27.0,
+        222.3233
+      ],
+      "HalfAxes": [
+        9.12778,
+        8.72501
+      ],
+      "Height": 9.1316,
+      "YawDeg": 186.174,
+      "Seed": 525726278,
+      "ClearanceRadius": 9.67545,
+      "MaxY": -17.8684,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_19",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        181.2369,
+        -27.0,
+        89.75019
+      ],
+      "HalfAxes": [
+        7.84044,
+        7.28915
+      ],
+      "Height": 7.7999,
+      "YawDeg": 114.414,
+      "Seed": 979444958,
+      "ClearanceRadius": 8.31086,
+      "MaxY": -19.2001,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_20",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -174.04446,
+        -27.0,
+        131.60468
+      ],
+      "HalfAxes": [
+        8.50107,
+        5.10131
+      ],
+      "Height": 6.7709,
+      "YawDeg": 244.048,
+      "Seed": 275926787,
+      "ClearanceRadius": 9.01113,
+      "MaxY": -20.2291,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_21",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -190.62684,
+        -27.0,
+        116.53
+      ],
+      "HalfAxes": [
+        8.65147,
+        6.02113
+      ],
+      "Height": 9.5,
+      "YawDeg": 194.697,
+      "Seed": 745138409,
+      "ClearanceRadius": 9.17056,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_22",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        122.19429,
+        -27.0,
+        157.87647
+      ],
+      "HalfAxes": [
+        7.24779,
+        5.55438
+      ],
+      "Height": 8.1477,
+      "YawDeg": 182.595,
+      "Seed": 819027708,
+      "ClearanceRadius": 7.68265,
+      "MaxY": -18.8523,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_23",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -52.02167,
+        -27.0,
+        192.01405
+      ],
+      "HalfAxes": [
+        9.31367,
+        9.38925
+      ],
+      "Height": 9.5,
+      "YawDeg": 207.611,
+      "Seed": 1732282052,
+      "ClearanceRadius": 9.95261,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_24",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        77.60085,
+        -27.0,
+        185.6349
+      ],
+      "HalfAxes": [
+        9.80804,
+        5.73679
+      ],
+      "Height": 9.5,
+      "YawDeg": 161.149,
+      "Seed": 1161991951,
+      "ClearanceRadius": 10.39652,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_25",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -88.76444,
+        -27.0,
+        178.17564
+      ],
+      "HalfAxes": [
+        14.69599,
+        6.05619
+      ],
+      "Height": 5.2765,
+      "YawDeg": 185.031,
+      "Seed": 1064538353,
+      "ClearanceRadius": 15.57775,
+      "MaxY": -21.7235,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_26",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        32.58443,
+        -27.0,
+        199.13646
+      ],
+      "HalfAxes": [
+        7.22749,
+        7.19588
+      ],
+      "Height": 5.6697,
+      "YawDeg": 163.32,
+      "Seed": 86242044,
+      "ClearanceRadius": 7.66114,
+      "MaxY": -21.3303,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_27",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        188.04921,
+        -27.0,
+        187.7239
+      ],
+      "HalfAxes": [
+        7.49206,
+        9.37267
+      ],
+      "Height": 9.5,
+      "YawDeg": 174.953,
+      "Seed": 1417323307,
+      "ClearanceRadius": 9.93503,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_Mesa_28",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -229.50576,
+        -27.0,
+        21.215
+      ],
+      "HalfAxes": [
+        12.52596,
+        6.16794
+      ],
+      "Height": 9.0218,
+      "YawDeg": 287.789,
+      "Seed": 920794304,
+      "ClearanceRadius": 13.27752,
+      "MaxY": -17.9782,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_04",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -61.51369,
+        -55.0,
+        306.98139
+      ],
+      "HalfAxes": [
+        23.51449,
+        8.32073
+      ],
+      "Height": 37.5,
+      "YawDeg": 169.641,
+      "Seed": 2052815329,
+      "ClearanceRadius": 24.92536,
+      "MaxY": -17.5,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_05",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -360.88209,
+        -55.0,
+        32.71092
+      ],
+      "HalfAxes": [
+        23.41179,
+        6.62575
+      ],
+      "Height": 37.5,
+      "YawDeg": 306.457,
+      "Seed": 752727451,
+      "ClearanceRadius": 24.8165,
+      "MaxY": -17.5,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_06",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -255.3148,
+        -55.0,
+        214.70757
+      ],
+      "HalfAxes": [
+        18.50042,
+        12.65882
+      ],
+      "Height": 35.2106,
+      "YawDeg": 271.539,
+      "Seed": 807906468,
+      "ClearanceRadius": 19.61045,
+      "MaxY": -19.7894,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_07",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -13.99715,
+        -55.0,
+        307.27807
+      ],
+      "HalfAxes": [
+        14.61449,
+        11.98791
+      ],
+      "Height": 23.5204,
+      "YawDeg": 132.922,
+      "Seed": 770010235,
+      "ClearanceRadius": 15.49136,
+      "MaxY": -31.4796,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_08",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -313.71139,
+        -55.0,
+        174.19057
+      ],
+      "HalfAxes": [
+        13.09137,
+        10.76928
+      ],
+      "Height": 35.0531,
+      "YawDeg": 239.636,
+      "Seed": 601830786,
+      "ClearanceRadius": 13.87685,
+      "MaxY": -19.9469,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_09",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -235.66252,
+        -55.0,
+        267.36862
+      ],
+      "HalfAxes": [
+        13.11469,
+        16.64156
+      ],
+      "Height": 37.5,
+      "YawDeg": 241.7,
+      "Seed": 319892312,
+      "ClearanceRadius": 17.64006,
+      "MaxY": -17.5,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_10",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        272.35335,
+        -55.0,
+        152.63515
+      ],
+      "HalfAxes": [
+        15.10685,
+        11.63739
+      ],
+      "Height": 29.3881,
+      "YawDeg": 82.201,
+      "Seed": 1980727073,
+      "ClearanceRadius": 16.01326,
+      "MaxY": -25.6119,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_11",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -275.95049,
+        -55.0,
+        138.22973
+      ],
+      "HalfAxes": [
+        10.08309,
+        6.6887
+      ],
+      "Height": 22.8761,
+      "YawDeg": 255.541,
+      "Seed": 1955345533,
+      "ClearanceRadius": 10.68808,
+      "MaxY": -32.1239,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_12",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -110.55606,
+        -55.0,
+        295.47218
+      ],
+      "HalfAxes": [
+        17.35427,
+        9.75225
+      ],
+      "Height": 37.5,
+      "YawDeg": 240.586,
+      "Seed": 2105316797,
+      "ClearanceRadius": 18.39553,
+      "MaxY": -17.5,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_13",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        221.77028,
+        -55.0,
+        292.05169
+      ],
+      "HalfAxes": [
+        11.76435,
+        6.89642
+      ],
+      "Height": 24.8678,
+      "YawDeg": 140.692,
+      "Seed": 1428570714,
+      "ClearanceRadius": 12.47021,
+      "MaxY": -30.1322,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_14",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -296.13762,
+        -55.0,
+        97.88739
+      ],
+      "HalfAxes": [
+        12.36254,
+        14.1953
+      ],
+      "Height": 37.5,
+      "YawDeg": 236.654,
+      "Seed": 1827307220,
+      "ClearanceRadius": 15.04702,
+      "MaxY": -17.5,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_15",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        337.35866,
+        -55.0,
+        142.8242
+      ],
+      "HalfAxes": [
+        23.20833,
+        8.09124
+      ],
+      "Height": 31.3087,
+      "YawDeg": 132.718,
+      "Seed": 1456180345,
+      "ClearanceRadius": 24.60083,
+      "MaxY": -23.6913,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_16",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -145.85263,
+        -55.0,
+        270.6085
+      ],
+      "HalfAxes": [
+        17.98977,
+        6.37132
+      ],
+      "Height": 18.6917,
+      "YawDeg": 195.24,
+      "Seed": 1933785254,
+      "ClearanceRadius": 19.06915,
+      "MaxY": -36.3083,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_17",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        89.51338,
+        -55.0,
+        335.06243
+      ],
+      "HalfAxes": [
+        15.14628,
+        11.83352
+      ],
+      "Height": 23.719,
+      "YawDeg": 194.816,
+      "Seed": 1232555282,
+      "ClearanceRadius": 16.05506,
+      "MaxY": -31.281,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_18",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -71.29262,
+        -55.0,
+        360.50742
+      ],
+      "HalfAxes": [
+        12.18721,
+        13.77123
+      ],
+      "Height": 37.5,
+      "YawDeg": 234.784,
+      "Seed": 106656521,
+      "ClearanceRadius": 14.59751,
+      "MaxY": -17.5,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_19",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        374.34385,
+        -55.0,
+        45.68488
+      ],
+      "HalfAxes": [
+        15.37176,
+        6.16767
+      ],
+      "Height": 36.4204,
+      "YawDeg": 47.7,
+      "Seed": 1160720382,
+      "ClearanceRadius": 16.29407,
+      "MaxY": -18.5796,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_20",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -303.10463,
+        -55.0,
+        51.1755
+      ],
+      "HalfAxes": [
+        10.8105,
+        12.73728
+      ],
+      "Height": 25.0993,
+      "YawDeg": 278.676,
+      "Seed": 959083957,
+      "ClearanceRadius": 13.50151,
+      "MaxY": -29.9007,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_21",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -371.06935,
+        -57.53706,
+        89.93377
+      ],
+      "HalfAxes": [
+        17.12146,
+        7.46675
+      ],
+      "Height": 21.2994,
+      "YawDeg": 227.628,
+      "Seed": 2029440357,
+      "ClearanceRadius": 18.14875,
+      "MaxY": -36.2376,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_22",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        332.36532,
+        -55.0,
+        29.46546
+      ],
+      "HalfAxes": [
+        14.98037,
+        10.20166
+      ],
+      "Height": 23.2387,
+      "YawDeg": 112.881,
+      "Seed": 429299732,
+      "ClearanceRadius": 15.87919,
+      "MaxY": -31.7613,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_23",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -258.31808,
+        -55.0,
+        174.03316
+      ],
+      "HalfAxes": [
+        12.23711,
+        7.09307
+      ],
+      "Height": 24.4877,
+      "YawDeg": 239.771,
+      "Seed": 1666393940,
+      "ClearanceRadius": 12.97133,
+      "MaxY": -30.5123,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_24",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        94.02702,
+        -55.0,
+        367.79203
+      ],
+      "HalfAxes": [
+        11.8846,
+        11.63957
+      ],
+      "Height": 31.5449,
+      "YawDeg": 137.791,
+      "Seed": 2020902486,
+      "ClearanceRadius": 12.59768,
+      "MaxY": -23.4551,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_25",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        88.02043,
+        -55.0,
+        297.84239
+      ],
+      "HalfAxes": [
+        11.76766,
+        7.19417
+      ],
+      "Height": 37.5,
+      "YawDeg": 153.015,
+      "Seed": 978813606,
+      "ClearanceRadius": 12.47372,
+      "MaxY": -17.5,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_26",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        60.30067,
+        -55.0,
+        300.88415
+      ],
+      "HalfAxes": [
+        10.34628,
+        6.96236
+      ],
+      "Height": 33.8536,
+      "YawDeg": 137.03,
+      "Seed": 1322687114,
+      "ClearanceRadius": 10.96706,
+      "MaxY": -21.1464,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_27",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        213.8096,
+        -55.0,
+        217.63583
+      ],
+      "HalfAxes": [
+        11.93617,
+        8.23972
+      ],
+      "Height": 32.6821,
+      "YawDeg": 101.2,
+      "Seed": 1636957744,
+      "ClearanceRadius": 12.65234,
+      "MaxY": -22.3179,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_28",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -108.8251,
+        -56.46381,
+        365.17507
+      ],
+      "HalfAxes": [
+        12.45784,
+        15.26685
+      ],
+      "Height": 20.3383,
+      "YawDeg": 187.171,
+      "Seed": 905083650,
+      "ClearanceRadius": 16.18286,
+      "MaxY": -36.1255,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_Mesa_29",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        120.01324,
+        -55.0,
+        349.70136
+      ],
+      "HalfAxes": [
+        11.52323,
+        9.4275
+      ],
+      "Height": 35.2271,
+      "YawDeg": 168.168,
+      "Seed": 1973160723,
+      "ClearanceRadius": 12.21463,
+      "MaxY": -19.7729,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_03",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -148.75441,
+        -125.0,
+        473.91289
+      ],
+      "HalfAxes": [
+        22.85156,
+        14.27865
+      ],
+      "Height": 60.5467,
+      "YawDeg": 181.011,
+      "Seed": 1492271327,
+      "ClearanceRadius": 24.22265,
+      "MaxY": -64.4533,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_04",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        362.44783,
+        -125.0,
+        274.74314
+      ],
+      "HalfAxes": [
+        20.09759,
+        15.21285
+      ],
+      "Height": 58.4304,
+      "YawDeg": 130.51,
+      "Seed": 104810327,
+      "ClearanceRadius": 21.30345,
+      "MaxY": -66.5696,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_05",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -102.66095,
+        -125.0,
+        523.23468
+      ],
+      "HalfAxes": [
+        18.62242,
+        14.59361
+      ],
+      "Height": 87.9209,
+      "YawDeg": 179.207,
+      "Seed": 1453879865,
+      "ClearanceRadius": 19.73976,
+      "MaxY": -37.0791,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_06",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        475.28834,
+        -125.0,
+        59.6974
+      ],
+      "HalfAxes": [
+        15.38652,
+        16.19721
+      ],
+      "Height": 52.1284,
+      "YawDeg": 125.131,
+      "Seed": 1953786976,
+      "ClearanceRadius": 17.16904,
+      "MaxY": -72.8716,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_07",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -258.82672,
+        -125.0,
+        399.19923
+      ],
+      "HalfAxes": [
+        19.8878,
+        14.92749
+      ],
+      "Height": 59.5116,
+      "YawDeg": 205.187,
+      "Seed": 711684955,
+      "ClearanceRadius": 21.08107,
+      "MaxY": -65.4884,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_08",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -380.44819,
+        -125.0,
+        276.65995
+      ],
+      "HalfAxes": [
+        21.35461,
+        21.38935
+      ],
+      "Height": 39.6697,
+      "YawDeg": 246.073,
+      "Seed": 2058006309,
+      "ClearanceRadius": 22.67271,
+      "MaxY": -85.3303,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_09",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -74.3493,
+        -125.0,
+        443.09177
+      ],
+      "HalfAxes": [
+        26.34089,
+        10.5892
+      ],
+      "Height": 54.911,
+      "YawDeg": 209.016,
+      "Seed": 1750655662,
+      "ClearanceRadius": 27.92135,
+      "MaxY": -70.089,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_10",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -462.87632,
+        -125.0,
+        104.88045
+      ],
+      "HalfAxes": [
+        25.87619,
+        12.42796
+      ],
+      "Height": 33.4728,
+      "YawDeg": 221.392,
+      "Seed": 799039786,
+      "ClearanceRadius": 27.42877,
+      "MaxY": -91.5272,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_11",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -34.18506,
+        -125.0,
+        498.58256
+      ],
+      "HalfAxes": [
+        25.04609,
+        11.79993
+      ],
+      "Height": 67.9344,
+      "YawDeg": 181.919,
+      "Seed": 334623068,
+      "ClearanceRadius": 26.54886,
+      "MaxY": -57.0656,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_12",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -525.88662,
+        -125.0,
+        132.78168
+      ],
+      "HalfAxes": [
+        14.25173,
+        15.03086
+      ],
+      "Height": 89.2972,
+      "YawDeg": 286.794,
+      "Seed": 1648269069,
+      "ClearanceRadius": 15.93271,
+      "MaxY": -35.7028,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_13",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -400.68983,
+        -125.0,
+        370.69196
+      ],
+      "HalfAxes": [
+        20.62211,
+        11.85074
+      ],
+      "Height": 77.2627,
+      "YawDeg": 241.75,
+      "Seed": 316150997,
+      "ClearanceRadius": 21.85944,
+      "MaxY": -47.7373,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_14",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        442.11116,
+        -125.0,
+        80.98681
+      ],
+      "HalfAxes": [
+        16.80525,
+        14.14521
+      ],
+      "Height": 39.1117,
+      "YawDeg": 101.34,
+      "Seed": 1471587252,
+      "ClearanceRadius": 17.81357,
+      "MaxY": -85.8883,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_15",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -495.5487,
+        -125.0,
+        180.89054
+      ],
+      "HalfAxes": [
+        23.48346,
+        17.49281
+      ],
+      "Height": 58.3932,
+      "YawDeg": 275.923,
+      "Seed": 879694019,
+      "ClearanceRadius": 24.89246,
+      "MaxY": -66.6068,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_16",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        469.69381,
+        -125.0,
+        116.5945
+      ],
+      "HalfAxes": [
+        16.49716,
+        15.6561
+      ],
+      "Height": 40.4732,
+      "YawDeg": 83.695,
+      "Seed": 2081469420,
+      "ClearanceRadius": 17.48699,
+      "MaxY": -84.5268,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_17",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -306.77019,
+        -125.0,
+        425.04675
+      ],
+      "HalfAxes": [
+        19.47046,
+        14.73276
+      ],
+      "Height": 50.2816,
+      "YawDeg": 182.94,
+      "Seed": 834523416,
+      "ClearanceRadius": 20.63869,
+      "MaxY": -74.7184,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_18",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -280.3837,
+        -125.0,
+        461.64668
+      ],
+      "HalfAxes": [
+        15.60559,
+        17.30153
+      ],
+      "Height": 88.3687,
+      "YawDeg": 247.561,
+      "Seed": 1950697868,
+      "ClearanceRadius": 18.33963,
+      "MaxY": -36.6313,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_19",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -406.45779,
+        -125.0,
+        201.54615
+      ],
+      "HalfAxes": [
+        21.27073,
+        18.26741
+      ],
+      "Height": 45.6341,
+      "YawDeg": 261.242,
+      "Seed": 2846785,
+      "ClearanceRadius": 22.54698,
+      "MaxY": -79.3659,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_20",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        97.21145,
+        -125.0,
+        454.46912
+      ],
+      "HalfAxes": [
+        22.67559,
+        20.05588
+      ],
+      "Height": 63.8281,
+      "YawDeg": 141.589,
+      "Seed": 1482439062,
+      "ClearanceRadius": 24.03612,
+      "MaxY": -61.1719,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_21",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        331.72278,
+        -125.0,
+        392.52905
+      ],
+      "HalfAxes": [
+        24.40817,
+        13.65539
+      ],
+      "Height": 31.6869,
+      "YawDeg": 141.202,
+      "Seed": 1216815408,
+      "ClearanceRadius": 25.87266,
+      "MaxY": -93.3131,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_22",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        414.09837,
+        -125.0,
+        308.79556
+      ],
+      "HalfAxes": [
+        33.63844,
+        18.61652
+      ],
+      "Height": 67.4296,
+      "YawDeg": 153.576,
+      "Seed": 2097768014,
+      "ClearanceRadius": 35.65675,
+      "MaxY": -57.5704,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_23",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -433.25475,
+        -125.0,
+        287.75261
+      ],
+      "HalfAxes": [
+        24.33143,
+        13.98315
+      ],
+      "Height": 85.2356,
+      "YawDeg": 261.716,
+      "Seed": 1379937916,
+      "ClearanceRadius": 25.79132,
+      "MaxY": -39.7644,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_24",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        190.377,
+        -125.0,
+        494.22931
+      ],
+      "HalfAxes": [
+        16.71513,
+        20.87491
+      ],
+      "Height": 78.415,
+      "YawDeg": 156.408,
+      "Seed": 1563026345,
+      "ClearanceRadius": 22.1274,
+      "MaxY": -46.585,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_25",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        509.64145,
+        -125.0,
+        120.42309
+      ],
+      "HalfAxes": [
+        15.39909,
+        12.19729
+      ],
+      "Height": 70.2908,
+      "YawDeg": 131.822,
+      "Seed": 1114362202,
+      "ClearanceRadius": 16.32304,
+      "MaxY": -54.7092,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_26",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -327.78641,
+        -125.0,
+        293.09902
+      ],
+      "HalfAxes": [
+        17.9438,
+        16.77254
+      ],
+      "Height": 39.4008,
+      "YawDeg": 240.719,
+      "Seed": 1100808143,
+      "ClearanceRadius": 19.02043,
+      "MaxY": -85.5992,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_27",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -22.60051,
+        -125.0,
+        449.15832
+      ],
+      "HalfAxes": [
+        19.07658,
+        18.88677
+      ],
+      "Height": 85.158,
+      "YawDeg": 142.292,
+      "Seed": 2032472397,
+      "ClearanceRadius": 20.22117,
+      "MaxY": -39.842,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_28",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -411.67868,
+        -125.0,
+        152.08787
+      ],
+      "HalfAxes": [
+        20.80471,
+        21.68085
+      ],
+      "Height": 83.7126,
+      "YawDeg": 290.377,
+      "Seed": 1465715877,
+      "ClearanceRadius": 22.9817,
+      "MaxY": -41.2874,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_29",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        236.04922,
+        -125.0,
+        370.24738
+      ],
+      "HalfAxes": [
+        22.30785,
+        15.03401
+      ],
+      "Height": 41.9191,
+      "YawDeg": 181.616,
+      "Seed": 115741026,
+      "ClearanceRadius": 23.64632,
+      "MaxY": -83.0809,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_30",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        539.38558,
+        -125.0,
+        69.91934
+      ],
+      "HalfAxes": [
+        21.72696,
+        16.08161
+      ],
+      "Height": 84.7013,
+      "YawDeg": 123.552,
+      "Seed": 620532844,
+      "ClearanceRadius": 23.03058,
+      "MaxY": -40.2987,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_31",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -450.04717,
+        -125.0,
+        207.05339
+      ],
+      "HalfAxes": [
+        15.42534,
+        14.46034
+      ],
+      "Height": 60.6478,
+      "YawDeg": 239.802,
+      "Seed": 1156204801,
+      "ClearanceRadius": 16.35086,
+      "MaxY": -64.3522,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_32",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        56.89221,
+        -125.0,
+        427.62776
+      ],
+      "HalfAxes": [
+        14.67035,
+        12.45842
+      ],
+      "Height": 33.1566,
+      "YawDeg": 155.546,
+      "Seed": 1649953988,
+      "ClearanceRadius": 15.55057,
+      "MaxY": -91.8434,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_33",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -192.86948,
+        -125.0,
+        440.62748
+      ],
+      "HalfAxes": [
+        16.66861,
+        14.69058
+      ],
+      "Height": 77.3609,
+      "YawDeg": 239.408,
+      "Seed": 2136878258,
+      "ClearanceRadius": 17.66873,
+      "MaxY": -47.6391,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_34",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -177.253,
+        -125.0,
+        515.94316
+      ],
+      "HalfAxes": [
+        19.85489,
+        14.47135
+      ],
+      "Height": 68.3781,
+      "YawDeg": 181.962,
+      "Seed": 364734544,
+      "ClearanceRadius": 21.04618,
+      "MaxY": -56.6219,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_35",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -515.46945,
+        -125.0,
+        65.58142
+      ],
+      "HalfAxes": [
+        14.28279,
+        13.45471
+      ],
+      "Height": 62.3971,
+      "YawDeg": 225.749,
+      "Seed": 1036987425,
+      "ClearanceRadius": 15.13976,
+      "MaxY": -62.6029,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_36",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        101.97921,
+        -125.0,
+        537.90185
+      ],
+      "HalfAxes": [
+        16.43496,
+        12.79344
+      ],
+      "Height": 61.8355,
+      "YawDeg": 120.507,
+      "Seed": 2139744417,
+      "ClearanceRadius": 17.42106,
+      "MaxY": -63.1645,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_37",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -455.20636,
+        -125.0,
+        44.27609
+      ],
+      "HalfAxes": [
+        16.08539,
+        12.29586
+      ],
+      "Height": 57.2104,
+      "YawDeg": 303.787,
+      "Seed": 932382723,
+      "ClearanceRadius": 17.05052,
+      "MaxY": -67.7896,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_38",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -335.99236,
+        -125.0,
+        332.7267
+      ],
+      "HalfAxes": [
+        16.46328,
+        10.11718
+      ],
+      "Height": 44.1581,
+      "YawDeg": 210.554,
+      "Seed": 472705419,
+      "ClearanceRadius": 17.45107,
+      "MaxY": -80.8419,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_39",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -383.17475,
+        -125.0,
+        324.95867
+      ],
+      "HalfAxes": [
+        20.95127,
+        12.05496
+      ],
+      "Height": 38.3312,
+      "YawDeg": 217.523,
+      "Seed": 136752730,
+      "ClearanceRadius": 22.20835,
+      "MaxY": -86.6688,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_40",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        190.91924,
+        -125.0,
+        396.41936
+      ],
+      "HalfAxes": [
+        16.83762,
+        16.34322
+      ],
+      "Height": 34.0055,
+      "YawDeg": 109.75,
+      "Seed": 787010431,
+      "ClearanceRadius": 17.84788,
+      "MaxY": -90.9945,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_41",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -263.63124,
+        -125.0,
+        356.31807
+      ],
+      "HalfAxes": [
+        15.9004,
+        9.55926
+      ],
+      "Height": 41.2213,
+      "YawDeg": 192.952,
+      "Seed": 82491205,
+      "ClearanceRadius": 16.85442,
+      "MaxY": -83.7787,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_42",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -457.36028,
+        -125.0,
+        153.41118
+      ],
+      "HalfAxes": [
+        17.11763,
+        10.31245
+      ],
+      "Height": 91.0,
+      "YawDeg": 256.876,
+      "Seed": 1122621959,
+      "ClearanceRadius": 18.14469,
+      "MaxY": -34,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_43",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        77.44918,
+        -125.0,
+        498.7955
+      ],
+      "HalfAxes": [
+        20.15803,
+        15.8417
+      ],
+      "Height": 42.8815,
+      "YawDeg": 145.718,
+      "Seed": 351817695,
+      "ClearanceRadius": 21.36751,
+      "MaxY": -82.1185,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_Mesa_44",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        -121.07713,
+        -125.0,
+        423.3792
+      ],
+      "HalfAxes": [
+        16.02869,
+        14.36758
+      ],
+      "Height": 68.5473,
+      "YawDeg": 174.394,
+      "Seed": 800055635,
+      "ClearanceRadius": 16.99041,
+      "MaxY": -56.4527,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_01",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        384.18524,
+        -48.0,
+        -208.48689
+      ],
+      "HalfAxes": [
+        8.00851,
+        8.89661
+      ],
+      "Height": 19.7724,
+      "YawDeg": 79.801,
+      "Seed": 284800897,
+      "ClearanceRadius": 9.4304,
+      "MaxY": -28.2276,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_02",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        209.10735,
+        -48.0,
+        -339.67662
+      ],
+      "HalfAxes": [
+        6.41977,
+        9.91845
+      ],
+      "Height": 30.3277,
+      "YawDeg": 163.026,
+      "Seed": 287244491,
+      "ClearanceRadius": 10.51356,
+      "MaxY": -17.6723,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_03",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        374.16543,
+        -48.0,
+        -228.99191
+      ],
+      "HalfAxes": [
+        7.91492,
+        7.49403
+      ],
+      "Height": 18.5942,
+      "YawDeg": 51.969,
+      "Seed": 1279488224,
+      "ClearanceRadius": 8.38981,
+      "MaxY": -29.4058,
+      "HabitatMembership": "SaltglassReach",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_04",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        176.43251,
+        -59.44428,
+        -300.77805
+      ],
+      "HalfAxes": [
+        6.18512,
+        7.2408
+      ],
+      "Height": 17.2932,
+      "YawDeg": 92.581,
+      "Seed": 1561144079,
+      "ClearanceRadius": 7.67524,
+      "MaxY": -42.1511,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_05",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        331.97408,
+        -48.0,
+        -183.6195
+      ],
+      "HalfAxes": [
+        6.836,
+        6.32951
+      ],
+      "Height": 26.9705,
+      "YawDeg": 98.93,
+      "Seed": 751581613,
+      "ClearanceRadius": 7.24616,
+      "MaxY": -21.0295,
+      "HabitatMembership": "SaltglassReach",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_06",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        168.58455,
+        -75.5762,
+        -201.12225
+      ],
+      "HalfAxes": [
+        9.33084,
+        6.52535
+      ],
+      "Height": 36.2787,
+      "YawDeg": 76.587,
+      "Seed": 2090292210,
+      "ClearanceRadius": 9.89069,
+      "MaxY": -39.2975,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_07",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        401.01063,
+        -74.74406,
+        -257.85369
+      ],
+      "HalfAxes": [
+        6.81552,
+        9.01485
+      ],
+      "Height": 24.5991,
+      "YawDeg": 0.366,
+      "Seed": 1378546078,
+      "ClearanceRadius": 9.55574,
+      "MaxY": -50.1449,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_08",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        317.3933,
+        -43.82406,
+        -169.55312
+      ],
+      "HalfAxes": [
+        8.25308,
+        7.80513
+      ],
+      "Height": 26.3241,
+      "YawDeg": 96.377,
+      "Seed": 1596635324,
+      "ClearanceRadius": 8.74826,
+      "MaxY": -17.5,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_09",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        303.44169,
+        -48.0,
+        -235.35644
+      ],
+      "HalfAxes": [
+        7.84195,
+        8.87837
+      ],
+      "Height": 17.4145,
+      "YawDeg": 131.563,
+      "Seed": 1869688080,
+      "ClearanceRadius": 9.41107,
+      "MaxY": -30.5855,
+      "HabitatMembership": "SaltglassReach",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_10",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        172.83979,
+        -66.82931,
+        -255.6647
+      ],
+      "HalfAxes": [
+        13.69701,
+        6.72923
+      ],
+      "Height": 31.3338,
+      "YawDeg": 10.777,
+      "Seed": 2138258684,
+      "ClearanceRadius": 14.51883,
+      "MaxY": -35.4955,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_11",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        188.21202,
+        -48.0,
+        -324.29689
+      ],
+      "HalfAxes": [
+        6.27392,
+        9.70158
+      ],
+      "Height": 30.5,
+      "YawDeg": 66.576,
+      "Seed": 586947372,
+      "ClearanceRadius": 10.28367,
+      "MaxY": -17.5,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_12",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        402.32351,
+        -77.44276,
+        -217.96663
+      ],
+      "HalfAxes": [
+        6.86366,
+        5.27143
+      ],
+      "Height": 20.8663,
+      "YawDeg": 133.029,
+      "Seed": 1517139870,
+      "ClearanceRadius": 7.27548,
+      "MaxY": -56.5765,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_13",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        353.98516,
+        -41.15699,
+        -166.07434
+      ],
+      "HalfAxes": [
+        9.72121,
+        8.29823
+      ],
+      "Height": 23.657,
+      "YawDeg": 161.236,
+      "Seed": 1129983048,
+      "ClearanceRadius": 10.30449,
+      "MaxY": -17.5,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_14",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        385.13759,
+        -45.67849,
+        -171.97194
+      ],
+      "HalfAxes": [
+        11.50395,
+        8.47675
+      ],
+      "Height": 28.1785,
+      "YawDeg": 63.535,
+      "Seed": 1975108267,
+      "ClearanceRadius": 12.19418,
+      "MaxY": -17.5,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_15",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        350.33561,
+        -48.0,
+        -189.07593
+      ],
+      "HalfAxes": [
+        7.20739,
+        5.50416
+      ],
+      "Height": 30.5,
+      "YawDeg": 170.695,
+      "Seed": 1327911309,
+      "ClearanceRadius": 7.63984,
+      "MaxY": -17.5,
+      "HabitatMembership": "SaltglassReach",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_16",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        335.23394,
+        -48.0,
+        -264.12571
+      ],
+      "HalfAxes": [
+        6.65163,
+        6.5206
+      ],
+      "Height": 17.2711,
+      "YawDeg": 20.954,
+      "Seed": 515586915,
+      "ClearanceRadius": 7.05072,
+      "MaxY": -30.7289,
+      "HabitatMembership": "SaltglassReach",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_17",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        401.15308,
+        -75.03689,
+        -332.56819
+      ],
+      "HalfAxes": [
+        6.35206,
+        7.85572
+      ],
+      "Height": 30.2347,
+      "YawDeg": 146.107,
+      "Seed": 1297154181,
+      "ClearanceRadius": 8.32706,
+      "MaxY": -44.8022,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_Mesa_18",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "Mesa",
+      "Position": [
+        352.95722,
+        -48.0,
+        -206.64372
+      ],
+      "HalfAxes": [
+        6.5773,
+        5.02878
+      ],
+      "Height": 23.5325,
+      "YawDeg": 17.215,
+      "Seed": 584602887,
+      "ClearanceRadius": 6.97194,
+      "MaxY": -24.4675,
+      "HabitatMembership": "SaltglassReach",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_29",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        173.48821,
+        -27.0,
+        132.57143
+      ],
+      "HalfAxes": [
+        15.6597,
+        7.20638
+      ],
+      "Height": 9.5,
+      "YawDeg": 91.127,
+      "Seed": 1723362508,
+      "ClearanceRadius": 16.59928,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_30",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        308.48898,
+        -55.0,
+        220.57143
+      ],
+      "HalfAxes": [
+        12.98811,
+        5.87849
+      ],
+      "Height": 20.2906,
+      "YawDeg": 78.95,
+      "Seed": 2140648933,
+      "ClearanceRadius": 13.76739,
+      "MaxY": -34.7094,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_31",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        304.87205,
+        -59.10765,
+        231.71429
+      ],
+      "HalfAxes": [
+        15.16201,
+        6.40476
+      ],
+      "Height": 15.8605,
+      "YawDeg": 83.097,
+      "Seed": 1205902726,
+      "ClearanceRadius": 16.07173,
+      "MaxY": -43.2471,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_32",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        300.48821,
+        -63.90166,
+        242.85714
+      ],
+      "HalfAxes": [
+        9.29491,
+        6.02052
+      ],
+      "Height": 19.3387,
+      "YawDeg": 76.11,
+      "Seed": 514097088,
+      "ClearanceRadius": 9.8526,
+      "MaxY": -44.563,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_45",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        219.62262,
+        -120.91527,
+        366.28571
+      ],
+      "HalfAxes": [
+        11.97663,
+        7.69653
+      ],
+      "Height": 12.3968,
+      "YawDeg": 89.913,
+      "Seed": 1562610142,
+      "ClearanceRadius": 12.69522,
+      "MaxY": -108.5184,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_46",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        219.85039,
+        -125.0,
+        379.85714
+      ],
+      "HalfAxes": [
+        12.22734,
+        6.14614
+      ],
+      "Height": 12.1301,
+      "YawDeg": 103.351,
+      "Seed": 1952349997,
+      "ClearanceRadius": 12.96098,
+      "MaxY": -112.8699,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_47",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        218.12716,
+        -125.0,
+        393.42857
+      ],
+      "HalfAxes": [
+        12.77009,
+        7.79256
+      ],
+      "Height": 22.5799,
+      "YawDeg": 73.485,
+      "Seed": 229933131,
+      "ClearanceRadius": 13.53629,
+      "MaxY": -102.4201,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_48",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        214.79426,
+        -125.0,
+        407.0
+      ],
+      "HalfAxes": [
+        13.09619,
+        7.05065
+      ],
+      "Height": 19.8683,
+      "YawDeg": 83.05,
+      "Seed": 1521213440,
+      "ClearanceRadius": 13.88196,
+      "MaxY": -105.1317,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_49",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        210.51179,
+        -125.0,
+        420.57143
+      ],
+      "HalfAxes": [
+        12.56671,
+        8.98905
+      ],
+      "Height": 15.7755,
+      "YawDeg": 72.395,
+      "Seed": 1257264547,
+      "ClearanceRadius": 13.32071,
+      "MaxY": -109.2245,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_50",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        206.12795,
+        -125.0,
+        434.14286
+      ],
+      "HalfAxes": [
+        15.95867,
+        5.26233
+      ],
+      "Height": 10.1845,
+      "YawDeg": 101.529,
+      "Seed": 807153455,
+      "ClearanceRadius": 16.91619,
+      "MaxY": -114.8155,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_51",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        200.14961,
+        -125.0,
+        474.85714
+      ],
+      "HalfAxes": [
+        10.11782,
+        5.08264
+      ],
+      "Height": 22.9021,
+      "YawDeg": 92.248,
+      "Seed": 1934457482,
+      "ClearanceRadius": 10.72489,
+      "MaxY": -102.0979,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_52",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        201.87284,
+        -125.0,
+        488.42857
+      ],
+      "HalfAxes": [
+        12.92161,
+        8.05949
+      ],
+      "Height": 10.8409,
+      "YawDeg": 82.918,
+      "Seed": 632549024,
+      "ClearanceRadius": 13.6969,
+      "MaxY": -114.1591,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_53",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        205.20574,
+        -125.0,
+        502.0
+      ],
+      "HalfAxes": [
+        12.21079,
+        6.59358
+      ],
+      "Height": 20.5219,
+      "YawDeg": 90.504,
+      "Seed": 1591716443,
+      "ClearanceRadius": 12.94344,
+      "MaxY": -104.4781,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_54",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        385.79426,
+        -125.0,
+        312.0
+      ],
+      "HalfAxes": [
+        13.67655,
+        8.23405
+      ],
+      "Height": 9.753,
+      "YawDeg": 97.412,
+      "Seed": 85285089,
+      "ClearanceRadius": 14.49715,
+      "MaxY": -115.247,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_55",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        389.12716,
+        -125.0,
+        325.57143
+      ],
+      "HalfAxes": [
+        13.12997,
+        5.8525
+      ],
+      "Height": 10.2263,
+      "YawDeg": 103.682,
+      "Seed": 1588538254,
+      "ClearanceRadius": 13.91777,
+      "MaxY": -114.7737,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_56",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        390.85039,
+        -125.0,
+        339.14286
+      ],
+      "HalfAxes": [
+        12.09269,
+        8.3011
+      ],
+      "Height": 12.917,
+      "YawDeg": 75.815,
+      "Seed": 2107909165,
+      "ClearanceRadius": 12.81825,
+      "MaxY": -112.083,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_57",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        390.62262,
+        -125.0,
+        352.71429
+      ],
+      "HalfAxes": [
+        9.25228,
+        7.41661
+      ],
+      "Height": 19.0527,
+      "YawDeg": 74.854,
+      "Seed": 799270509,
+      "ClearanceRadius": 9.80742,
+      "MaxY": -105.9473,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_58",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        376.20574,
+        -125.0,
+        407.0
+      ],
+      "HalfAxes": [
+        13.01355,
+        8.77144
+      ],
+      "Height": 21.667,
+      "YawDeg": 90.575,
+      "Seed": 1869099030,
+      "ClearanceRadius": 13.79436,
+      "MaxY": -103.333,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_59",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        372.87284,
+        -125.0,
+        420.57143
+      ],
+      "HalfAxes": [
+        9.91568,
+        7.53144
+      ],
+      "Height": 20.7033,
+      "YawDeg": 76.424,
+      "Seed": 272239998,
+      "ClearanceRadius": 10.51063,
+      "MaxY": -104.2967,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_19",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        195.20574,
+        -48.0,
+        -340.0
+      ],
+      "HalfAxes": [
+        11.26454,
+        5.80792
+      ],
+      "Height": 16.6187,
+      "YawDeg": 72.91,
+      "Seed": 2014472670,
+      "ClearanceRadius": 11.94041,
+      "MaxY": -31.3813,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_20",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        382.87284,
+        -48.0,
+        -260.0
+      ],
+      "HalfAxes": [
+        12.6649,
+        8.35605
+      ],
+      "Height": 22.3749,
+      "YawDeg": 78.182,
+      "Seed": 42282864,
+      "ClearanceRadius": 13.42479,
+      "MaxY": -25.6251,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_21",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        383.51102,
+        -48.0,
+        -230.0
+      ],
+      "HalfAxes": [
+        9.39452,
+        5.98527
+      ],
+      "Height": 21.7677,
+      "YawDeg": 102.979,
+      "Seed": 635602752,
+      "ClearanceRadius": 9.95819,
+      "MaxY": -26.2323,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_22",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        387.12795,
+        -48.0,
+        -220.0
+      ],
+      "HalfAxes": [
+        11.46956,
+        5.57299
+      ],
+      "Height": 9.8155,
+      "YawDeg": 83.592,
+      "Seed": 96863838,
+      "ClearanceRadius": 12.15773,
+      "MaxY": -38.1845,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_23",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        391.51179,
+        -55.21867,
+        -210.0
+      ],
+      "HalfAxes": [
+        13.97771,
+        8.81748
+      ],
+      "Height": 11.6044,
+      "YawDeg": 82.593,
+      "Seed": 813676246,
+      "ClearanceRadius": 14.81637,
+      "MaxY": -43.6143,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_24",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        395.79426,
+        -64.02152,
+        -200.0
+      ],
+      "HalfAxes": [
+        11.48882,
+        7.89816
+      ],
+      "Height": 21.2543,
+      "YawDeg": 102.221,
+      "Seed": 1465638379,
+      "ClearanceRadius": 12.17815,
+      "MaxY": -42.7673,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_30",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -221.74873,
+        -27.0,
+        14.17371
+      ],
+      "HalfAxes": [
+        10.35133,
+        7.45322
+      ],
+      "Height": 6.2754,
+      "YawDeg": 418.827,
+      "Seed": 905185389,
+      "ClearanceRadius": 10.97241,
+      "MaxY": -20.7246,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_31",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -251.97315,
+        -27.0,
+        74.53234
+      ],
+      "HalfAxes": [
+        16.83644,
+        9.24518
+      ],
+      "Height": 9.5,
+      "YawDeg": 313.079,
+      "Seed": 1585787962,
+      "ClearanceRadius": 17.84663,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_32",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        117.97081,
+        -27.0,
+        170.71858
+      ],
+      "HalfAxes": [
+        11.00599,
+        9.70335
+      ],
+      "Height": 7.213,
+      "YawDeg": 413.975,
+      "Seed": 1743220813,
+      "ClearanceRadius": 11.66635,
+      "MaxY": -19.787,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_33",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -74.3327,
+        -27.0,
+        232.04327
+      ],
+      "HalfAxes": [
+        10.19631,
+        9.09088
+      ],
+      "Height": 6.8759,
+      "YawDeg": 356.515,
+      "Seed": 1519544033,
+      "ClearanceRadius": 10.80808,
+      "MaxY": -20.1241,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_34",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        77.30897,
+        -27.6537,
+        259.42634
+      ],
+      "HalfAxes": [
+        8.55539,
+        7.52577
+      ],
+      "Height": 6.4641,
+      "YawDeg": 199.514,
+      "Seed": 1134823226,
+      "ClearanceRadius": 9.06872,
+      "MaxY": -21.1896,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_35",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -213.38889,
+        -27.0,
+        73.98709
+      ],
+      "HalfAxes": [
+        12.41532,
+        7.58665
+      ],
+      "Height": 8.1411,
+      "YawDeg": 344.205,
+      "Seed": 1835579494,
+      "ClearanceRadius": 13.16024,
+      "MaxY": -18.8589,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_36",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        191.84976,
+        -27.0,
+        137.92329
+      ],
+      "HalfAxes": [
+        11.26099,
+        6.69753
+      ],
+      "Height": 9.3825,
+      "YawDeg": 132.237,
+      "Seed": 110948069,
+      "ClearanceRadius": 11.93665,
+      "MaxY": -17.6175,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_37",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        76.00405,
+        -27.0,
+        209.98202
+      ],
+      "HalfAxes": [
+        10.51461,
+        7.17863
+      ],
+      "Height": 9.5,
+      "YawDeg": 418.251,
+      "Seed": 2085147407,
+      "ClearanceRadius": 11.14548,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_38",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        91.28776,
+        -27.0,
+        181.28631
+      ],
+      "HalfAxes": [
+        12.66171,
+        7.03167
+      ],
+      "Height": 5.4072,
+      "YawDeg": 245.591,
+      "Seed": 1203487211,
+      "ClearanceRadius": 13.42141,
+      "MaxY": -21.5928,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_39",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -211.10844,
+        -27.0,
+        42.60115
+      ],
+      "HalfAxes": [
+        15.56125,
+        5.57512
+      ],
+      "Height": 8.0354,
+      "YawDeg": 403.74,
+      "Seed": 959824317,
+      "ClearanceRadius": 16.49493,
+      "MaxY": -18.9646,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_40",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -128.34233,
+        -27.0,
+        214.15945
+      ],
+      "HalfAxes": [
+        12.22357,
+        7.83787
+      ],
+      "Height": 5.5945,
+      "YawDeg": 162.411,
+      "Seed": 975456664,
+      "ClearanceRadius": 12.95699,
+      "MaxY": -21.4055,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_41",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        85.81094,
+        -27.0,
+        228.02344
+      ],
+      "HalfAxes": [
+        9.19857,
+        5.99328
+      ],
+      "Height": 9.5,
+      "YawDeg": 381.521,
+      "Seed": 1400256469,
+      "ClearanceRadius": 9.75048,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_42",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -199.28712,
+        -27.0,
+        84.86135
+      ],
+      "HalfAxes": [
+        10.89012,
+        5.81411
+      ],
+      "Height": 9.5,
+      "YawDeg": 429.6,
+      "Seed": 821147540,
+      "ClearanceRadius": 11.54352,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_43",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -225.27799,
+        -27.0,
+        76.36243
+      ],
+      "HalfAxes": [
+        13.87102,
+        8.98403
+      ],
+      "Height": 7.157,
+      "YawDeg": 414.627,
+      "Seed": 1377983854,
+      "ClearanceRadius": 14.70328,
+      "MaxY": -19.843,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_44",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        156.0736,
+        -27.0,
+        138.14794
+      ],
+      "HalfAxes": [
+        9.76257,
+        5.83984
+      ],
+      "Height": 9.5,
+      "YawDeg": 364.692,
+      "Seed": 1899924887,
+      "ClearanceRadius": 10.34832,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_45",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -203.10672,
+        -27.0,
+        14.79158
+      ],
+      "HalfAxes": [
+        10.26719,
+        9.29004
+      ],
+      "Height": 7.5018,
+      "YawDeg": 328.739,
+      "Seed": 690884196,
+      "ClearanceRadius": 10.88323,
+      "MaxY": -19.4982,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_46",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -178.23161,
+        -27.0,
+        139.22409
+      ],
+      "HalfAxes": [
+        9.09177,
+        9.96795
+      ],
+      "Height": 6.9272,
+      "YawDeg": 214.503,
+      "Seed": 1565141719,
+      "ClearanceRadius": 10.56602,
+      "MaxY": -20.0728,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_47",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -221.88566,
+        -27.0,
+        59.81051
+      ],
+      "HalfAxes": [
+        11.87132,
+        9.13711
+      ],
+      "Height": 9.5,
+      "YawDeg": 178.688,
+      "Seed": 493698201,
+      "ClearanceRadius": 12.5836,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_48",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -181.17008,
+        -27.0,
+        129.01512
+      ],
+      "HalfAxes": [
+        12.4098,
+        8.2385
+      ],
+      "Height": 9.2903,
+      "YawDeg": 281.91,
+      "Seed": 1186408704,
+      "ClearanceRadius": 13.15438,
+      "MaxY": -17.7097,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_49",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -141.25467,
+        -27.0,
+        215.04686
+      ],
+      "HalfAxes": [
+        11.51523,
+        7.85553
+      ],
+      "Height": 9.5,
+      "YawDeg": 236.995,
+      "Seed": 1620271554,
+      "ClearanceRadius": 12.20614,
+      "MaxY": -17.5,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_50",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -52.69509,
+        -27.0,
+        252.66219
+      ],
+      "HalfAxes": [
+        11.50378,
+        4.92985
+      ],
+      "Height": 9.3813,
+      "YawDeg": 87.11,
+      "Seed": 1948393257,
+      "ClearanceRadius": 12.194,
+      "MaxY": -17.6187,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_51",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -211.09862,
+        -27.0,
+        49.25102
+      ],
+      "HalfAxes": [
+        13.06942,
+        8.21165
+      ],
+      "Height": 5.8618,
+      "YawDeg": 73.881,
+      "Seed": 833612219,
+      "ClearanceRadius": 13.85358,
+      "MaxY": -21.1382,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SunlitShelf_BedrockBank_52",
+      "Zone": "SunlitShelf",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -136.28512,
+        -27.0,
+        199.34386
+      ],
+      "HalfAxes": [
+        10.66203,
+        8.4968
+      ],
+      "Height": 7.4863,
+      "YawDeg": 350.848,
+      "Seed": 942490425,
+      "ClearanceRadius": 11.30175,
+      "MaxY": -19.5137,
+      "HabitatMembership": "SunlitShelf",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_33",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -363.286,
+        -55.0,
+        76.79001
+      ],
+      "HalfAxes": [
+        12.80811,
+        7.04941
+      ],
+      "Height": 19.7681,
+      "YawDeg": 384.863,
+      "Seed": 1918399958,
+      "ClearanceRadius": 13.57659,
+      "MaxY": -35.2319,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_34",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -268.34947,
+        -55.0,
+        164.81805
+      ],
+      "HalfAxes": [
+        17.58614,
+        5.99688
+      ],
+      "Height": 18.2087,
+      "YawDeg": 294.115,
+      "Seed": 1302620240,
+      "ClearanceRadius": 18.64131,
+      "MaxY": -36.7913,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_35",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -80.37384,
+        -55.0,
+        366.85443
+      ],
+      "HalfAxes": [
+        15.45506,
+        7.28144
+      ],
+      "Height": 17.9527,
+      "YawDeg": 250.288,
+      "Seed": 1697364757,
+      "ClearanceRadius": 16.38237,
+      "MaxY": -37.0473,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_36",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -290.06865,
+        -55.0,
+        142.62071
+      ],
+      "HalfAxes": [
+        13.09946,
+        8.70821
+      ],
+      "Height": 14.5057,
+      "YawDeg": 260.158,
+      "Seed": 1157981006,
+      "ClearanceRadius": 13.88543,
+      "MaxY": -40.4943,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_37",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -270.26251,
+        -55.0,
+        147.17083
+      ],
+      "HalfAxes": [
+        17.38791,
+        5.85924
+      ],
+      "Height": 10.6478,
+      "YawDeg": 141.576,
+      "Seed": 610630406,
+      "ClearanceRadius": 18.43118,
+      "MaxY": -44.3522,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_38",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -258.44683,
+        -55.0,
+        187.94016
+      ],
+      "HalfAxes": [
+        21.65209,
+        6.50521
+      ],
+      "Height": 8.7533,
+      "YawDeg": 178.598,
+      "Seed": 1980657613,
+      "ClearanceRadius": 22.95122,
+      "MaxY": -46.2467,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_39",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -238.94082,
+        -55.0,
+        206.68871
+      ],
+      "HalfAxes": [
+        15.69329,
+        4.97901
+      ],
+      "Height": 16.292,
+      "YawDeg": 406.401,
+      "Seed": 1186744681,
+      "ClearanceRadius": 16.63489,
+      "MaxY": -38.708,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_40",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -82.17092,
+        -55.0,
+        305.99876
+      ],
+      "HalfAxes": [
+        18.12907,
+        9.44549
+      ],
+      "Height": 13.6141,
+      "YawDeg": 284.495,
+      "Seed": 1424747000,
+      "ClearanceRadius": 19.21681,
+      "MaxY": -41.3859,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_41",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        103.88435,
+        -55.0,
+        329.65622
+      ],
+      "HalfAxes": [
+        16.95935,
+        8.23765
+      ],
+      "Height": 8.7379,
+      "YawDeg": 428.127,
+      "Seed": 1870157536,
+      "ClearanceRadius": 17.97691,
+      "MaxY": -46.2621,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_42",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -72.62546,
+        -55.0,
+        343.31876
+      ],
+      "HalfAxes": [
+        15.39482,
+        4.36515
+      ],
+      "Height": 19.3075,
+      "YawDeg": 345.58,
+      "Seed": 1156831260,
+      "ClearanceRadius": 16.3185,
+      "MaxY": -35.6925,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_43",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        138.95902,
+        -55.0,
+        344.52421
+      ],
+      "HalfAxes": [
+        17.9872,
+        9.77392
+      ],
+      "Height": 17.2834,
+      "YawDeg": 180.864,
+      "Seed": 71939735,
+      "ClearanceRadius": 19.06643,
+      "MaxY": -37.7166,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_44",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -241.67993,
+        -55.0,
+        281.0569
+      ],
+      "HalfAxes": [
+        15.29052,
+        4.30062
+      ],
+      "Height": 15.2316,
+      "YawDeg": 220.327,
+      "Seed": 923898327,
+      "ClearanceRadius": 16.20795,
+      "MaxY": -39.7684,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_45",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        354.40329,
+        -55.0,
+        126.59441
+      ],
+      "HalfAxes": [
+        17.17008,
+        7.16281
+      ],
+      "Height": 19.7281,
+      "YawDeg": 398.415,
+      "Seed": 690037328,
+      "ClearanceRadius": 18.20029,
+      "MaxY": -35.2719,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_46",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -115.51961,
+        -55.0,
+        283.13646
+      ],
+      "HalfAxes": [
+        15.98509,
+        6.90162
+      ],
+      "Height": 15.0847,
+      "YawDeg": 335.614,
+      "Seed": 301320484,
+      "ClearanceRadius": 16.9442,
+      "MaxY": -39.9153,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_47",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -301.11337,
+        -55.0,
+        159.23536
+      ],
+      "HalfAxes": [
+        12.00791,
+        4.52766
+      ],
+      "Height": 19.9294,
+      "YawDeg": 382.847,
+      "Seed": 241889256,
+      "ClearanceRadius": 12.72839,
+      "MaxY": -35.0706,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_48",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        354.67134,
+        -55.0,
+        36.28016
+      ],
+      "HalfAxes": [
+        17.45627,
+        8.13527
+      ],
+      "Height": 10.0386,
+      "YawDeg": 115.377,
+      "Seed": 1105817359,
+      "ClearanceRadius": 18.50365,
+      "MaxY": -44.9614,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_49",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -252.1262,
+        -55.0,
+        183.31749
+      ],
+      "HalfAxes": [
+        11.81023,
+        6.49743
+      ],
+      "Height": 15.1014,
+      "YawDeg": 164.939,
+      "Seed": 1663863079,
+      "ClearanceRadius": 12.51884,
+      "MaxY": -39.8986,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_50",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        124.21925,
+        -55.0,
+        329.09449
+      ],
+      "HalfAxes": [
+        14.89195,
+        6.3094
+      ],
+      "Height": 8.8644,
+      "YawDeg": 241.489,
+      "Seed": 1708218141,
+      "ClearanceRadius": 15.78547,
+      "MaxY": -46.1356,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_51",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        110.12281,
+        -55.0,
+        362.79848
+      ],
+      "HalfAxes": [
+        16.89816,
+        4.99939
+      ],
+      "Height": 13.382,
+      "YawDeg": 423.006,
+      "Seed": 201677523,
+      "ClearanceRadius": 17.91205,
+      "MaxY": -41.618,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_52",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -247.43596,
+        -55.0,
+        248.03868
+      ],
+      "HalfAxes": [
+        11.26154,
+        9.23025
+      ],
+      "Height": 14.8195,
+      "YawDeg": 342.58,
+      "Seed": 293923214,
+      "ClearanceRadius": 11.93724,
+      "MaxY": -40.1805,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_53",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -319.58215,
+        -55.0,
+        165.89668
+      ],
+      "HalfAxes": [
+        20.29703,
+        8.36083
+      ],
+      "Height": 10.0545,
+      "YawDeg": 338.103,
+      "Seed": 979498,
+      "ClearanceRadius": 21.51485,
+      "MaxY": -44.9455,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_54",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -242.86827,
+        -55.0,
+        222.64704
+      ],
+      "HalfAxes": [
+        14.56153,
+        8.53019
+      ],
+      "Height": 8.0431,
+      "YawDeg": 129.869,
+      "Seed": 1976648471,
+      "ClearanceRadius": 15.43522,
+      "MaxY": -46.9569,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_55",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        107.15035,
+        -55.0,
+        349.72379
+      ],
+      "HalfAxes": [
+        16.99937,
+        5.00083
+      ],
+      "Height": 14.2885,
+      "YawDeg": 148.107,
+      "Seed": 1304872153,
+      "ClearanceRadius": 18.01933,
+      "MaxY": -40.7115,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_56",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -375.03709,
+        -55.0,
+        48.40136
+      ],
+      "HalfAxes": [
+        16.81039,
+        8.64092
+      ],
+      "Height": 18.1127,
+      "YawDeg": 229.75,
+      "Seed": 638466220,
+      "ClearanceRadius": 17.81902,
+      "MaxY": -36.8873,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_57",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -225.11171,
+        -55.0,
+        255.00378
+      ],
+      "HalfAxes": [
+        12.01911,
+        7.97317
+      ],
+      "Height": 19.9379,
+      "YawDeg": 399.154,
+      "Seed": 569418160,
+      "ClearanceRadius": 12.74026,
+      "MaxY": -35.0621,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_58",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -129.06546,
+        -55.0,
+        303.77431
+      ],
+      "HalfAxes": [
+        19.31042,
+        6.00575
+      ],
+      "Height": 11.695,
+      "YawDeg": 241.527,
+      "Seed": 1929672408,
+      "ClearanceRadius": 20.46905,
+      "MaxY": -43.305,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_59",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -308.95487,
+        -55.0,
+        161.99447
+      ],
+      "HalfAxes": [
+        16.51735,
+        9.10022
+      ],
+      "Height": 15.6326,
+      "YawDeg": 368.362,
+      "Seed": 1968293979,
+      "ClearanceRadius": 17.50839,
+      "MaxY": -39.3674,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_60",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        366.76199,
+        -55.0,
+        27.92658
+      ],
+      "HalfAxes": [
+        21.58639,
+        5.68557
+      ],
+      "Height": 19.917,
+      "YawDeg": 345.329,
+      "Seed": 300152155,
+      "ClearanceRadius": 22.88157,
+      "MaxY": -35.083,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "Rootmaze_BedrockBank_61",
+      "Zone": "Rootmaze",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -234.8535,
+        -55.0,
+        286.10256
+      ],
+      "HalfAxes": [
+        13.81199,
+        7.1346
+      ],
+      "Height": 17.6388,
+      "YawDeg": 169.45,
+      "Seed": 1072626829,
+      "ClearanceRadius": 14.64071,
+      "MaxY": -37.3612,
+      "HabitatMembership": "Rootmaze",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_60",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -49.45562,
+        -125.0,
+        510.01685
+      ],
+      "HalfAxes": [
+        16.55944,
+        4.35459
+      ],
+      "Height": 22.5296,
+      "YawDeg": 224.9,
+      "Seed": 1982850648,
+      "ClearanceRadius": 17.55301,
+      "MaxY": -102.4704,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_61",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -398.80133,
+        -125.0,
+        341.30484
+      ],
+      "HalfAxes": [
+        21.84189,
+        8.89606
+      ],
+      "Height": 24.9312,
+      "YawDeg": 378.307,
+      "Seed": 263285495,
+      "ClearanceRadius": 23.1524,
+      "MaxY": -100.0688,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_62",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -336.90751,
+        -125.0,
+        307.77956
+      ],
+      "HalfAxes": [
+        15.42041,
+        6.73133
+      ],
+      "Height": 25.2596,
+      "YawDeg": 221.217,
+      "Seed": 853745227,
+      "ClearanceRadius": 16.34563,
+      "MaxY": -99.7404,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_63",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -307.33311,
+        -125.0,
+        467.91493
+      ],
+      "HalfAxes": [
+        14.97037,
+        6.44085
+      ],
+      "Height": 17.5447,
+      "YawDeg": 269.509,
+      "Seed": 632349341,
+      "ClearanceRadius": 15.86859,
+      "MaxY": -107.4553,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_64",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -431.48887,
+        -125.0,
+        311.27763
+      ],
+      "HalfAxes": [
+        18.38318,
+        4.20331
+      ],
+      "Height": 17.1094,
+      "YawDeg": 162.827,
+      "Seed": 1163133047,
+      "ClearanceRadius": 19.48617,
+      "MaxY": -107.8906,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_65",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -16.89231,
+        -125.0,
+        482.82834
+      ],
+      "HalfAxes": [
+        18.70382,
+        9.27179
+      ],
+      "Height": 26.5778,
+      "YawDeg": 394.548,
+      "Seed": 738607094,
+      "ClearanceRadius": 19.82605,
+      "MaxY": -98.4222,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_66",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        170.98833,
+        -125.0,
+        512.08074
+      ],
+      "HalfAxes": [
+        17.52955,
+        8.70558
+      ],
+      "Height": 15.4764,
+      "YawDeg": 223.696,
+      "Seed": 1456346298,
+      "ClearanceRadius": 18.58132,
+      "MaxY": -109.5236,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_67",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        185.14359,
+        -125.0,
+        519.45373
+      ],
+      "HalfAxes": [
+        19.05531,
+        5.77587
+      ],
+      "Height": 22.0172,
+      "YawDeg": 188.792,
+      "Seed": 401405117,
+      "ClearanceRadius": 20.19863,
+      "MaxY": -102.9828,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_68",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -414.15926,
+        -125.0,
+        281.99408
+      ],
+      "HalfAxes": [
+        22.64407,
+        5.58506
+      ],
+      "Height": 25.9289,
+      "YawDeg": 242.904,
+      "Seed": 741936255,
+      "ClearanceRadius": 24.00271,
+      "MaxY": -99.0711,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_69",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -54.74389,
+        -125.0,
+        501.44066
+      ],
+      "HalfAxes": [
+        20.4476,
+        8.63133
+      ],
+      "Height": 24.8935,
+      "YawDeg": 250.407,
+      "Seed": 389130106,
+      "ClearanceRadius": 21.67446,
+      "MaxY": -100.1065,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_70",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -418.30747,
+        -125.0,
+        220.55326
+      ],
+      "HalfAxes": [
+        17.74535,
+        4.25748
+      ],
+      "Height": 27.7047,
+      "YawDeg": 208.188,
+      "Seed": 917194780,
+      "ClearanceRadius": 18.81007,
+      "MaxY": -97.2953,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_71",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        462.17333,
+        -125.0,
+        65.93548
+      ],
+      "HalfAxes": [
+        16.65178,
+        7.676
+      ],
+      "Height": 22.7294,
+      "YawDeg": 232.354,
+      "Seed": 182401361,
+      "ClearanceRadius": 17.65089,
+      "MaxY": -102.2706,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_72",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -276.71879,
+        -125.0,
+        364.96662
+      ],
+      "HalfAxes": [
+        21.0152,
+        8.64485
+      ],
+      "Height": 15.4463,
+      "YawDeg": 255.549,
+      "Seed": 698135742,
+      "ClearanceRadius": 22.27611,
+      "MaxY": -109.5537,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_73",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        469.13313,
+        -125.0,
+        98.84707
+      ],
+      "HalfAxes": [
+        22.05735,
+        5.8334
+      ],
+      "Height": 16.5484,
+      "YawDeg": 357.664,
+      "Seed": 523135590,
+      "ClearanceRadius": 23.38079,
+      "MaxY": -108.4516,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_74",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -493.46748,
+        -125.0,
+        68.48982
+      ],
+      "HalfAxes": [
+        14.19206,
+        4.65242
+      ],
+      "Height": 25.156,
+      "YawDeg": 81.051,
+      "Seed": 836595276,
+      "ClearanceRadius": 15.04359,
+      "MaxY": -99.844,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_75",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        119.39643,
+        -125.0,
+        539.01528
+      ],
+      "HalfAxes": [
+        15.41148,
+        8.3728
+      ],
+      "Height": 24.3306,
+      "YawDeg": 109.161,
+      "Seed": 509170915,
+      "ClearanceRadius": 16.33617,
+      "MaxY": -100.6694,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_76",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        474.56926,
+        -125.0,
+        80.60565
+      ],
+      "HalfAxes": [
+        16.51231,
+        6.35203
+      ],
+      "Height": 13.6118,
+      "YawDeg": 172.081,
+      "Seed": 887051163,
+      "ClearanceRadius": 17.50305,
+      "MaxY": -111.3882,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_77",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -404.00767,
+        -125.0,
+        318.63835
+      ],
+      "HalfAxes": [
+        19.80199,
+        9.3886
+      ],
+      "Height": 24.978,
+      "YawDeg": 287.721,
+      "Seed": 1878737863,
+      "ClearanceRadius": 20.99011,
+      "MaxY": -100.022,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_78",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -465.24109,
+        -125.0,
+        174.28818
+      ],
+      "HalfAxes": [
+        21.87065,
+        8.82427
+      ],
+      "Height": 26.8546,
+      "YawDeg": 219.323,
+      "Seed": 130016849,
+      "ClearanceRadius": 23.18289,
+      "MaxY": -98.1454,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_79",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -518.67587,
+        -125.0,
+        111.69792
+      ],
+      "HalfAxes": [
+        21.50375,
+        6.12007
+      ],
+      "Height": 20.7606,
+      "YawDeg": 363.343,
+      "Seed": 22811770,
+      "ClearanceRadius": 22.79397,
+      "MaxY": -104.2394,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "DeepGrotto_BedrockBank_80",
+      "Zone": "DeepGrotto",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        -19.63155,
+        -125.0,
+        523.41316
+      ],
+      "HalfAxes": [
+        20.02997,
+        9.28281
+      ],
+      "Height": 18.5882,
+      "YawDeg": 150.974,
+      "Seed": 1912217285,
+      "ClearanceRadius": 21.23177,
+      "MaxY": -106.4118,
+      "HabitatMembership": "DeepGrotto",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_25",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        363.86164,
+        -40.36236,
+        -165.03786
+      ],
+      "HalfAxes": [
+        14.03178,
+        6.73762
+      ],
+      "Height": 17.0457,
+      "YawDeg": 88.196,
+      "Seed": 1907551332,
+      "ClearanceRadius": 14.87369,
+      "MaxY": -23.3166,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_26",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        338.55572,
+        -48.0,
+        -179.1602
+      ],
+      "HalfAxes": [
+        13.50767,
+        5.66435
+      ],
+      "Height": 11.5059,
+      "YawDeg": 111.166,
+      "Seed": 739887680,
+      "ClearanceRadius": 14.31813,
+      "MaxY": -36.4941,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_27",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        180.40252,
+        -51.28371,
+        -263.5917
+      ],
+      "HalfAxes": [
+        20.42269,
+        7.15624
+      ],
+      "Height": 18.964,
+      "YawDeg": 392.879,
+      "Seed": 1158538801,
+      "ClearanceRadius": 21.64805,
+      "MaxY": -32.3197,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_28",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        351.39654,
+        -48.0,
+        -178.29476
+      ],
+      "HalfAxes": [
+        11.66603,
+        8.33111
+      ],
+      "Height": 13.2022,
+      "YawDeg": 161.639,
+      "Seed": 387764118,
+      "ClearanceRadius": 12.36599,
+      "MaxY": -34.7978,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_29",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        214.82297,
+        -48.0,
+        -344.36693
+      ],
+      "HalfAxes": [
+        13.01015,
+        7.10833
+      ],
+      "Height": 10.5195,
+      "YawDeg": 416.978,
+      "Seed": 1329029013,
+      "ClearanceRadius": 13.79076,
+      "MaxY": -37.4805,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_30",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        377.881,
+        -48.0,
+        -217.59795
+      ],
+      "HalfAxes": [
+        11.4091,
+        9.83063
+      ],
+      "Height": 13.2504,
+      "YawDeg": 335.884,
+      "Seed": 640129742,
+      "ClearanceRadius": 12.09364,
+      "MaxY": -34.7496,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_31",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        344.31476,
+        -38.70437,
+        -162.87527
+      ],
+      "HalfAxes": [
+        14.22299,
+        9.66422
+      ],
+      "Height": 16.6376,
+      "YawDeg": 251.501,
+      "Seed": 1476995513,
+      "ClearanceRadius": 15.07637,
+      "MaxY": -22.0667,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_32",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        350.73807,
+        -48.0,
+        -201.13205
+      ],
+      "HalfAxes": [
+        12.06599,
+        7.88807
+      ],
+      "Height": 13.2848,
+      "YawDeg": 200.939,
+      "Seed": 1094810418,
+      "ClearanceRadius": 12.78995,
+      "MaxY": -34.7152,
+      "HabitatMembership": "SaltglassReach",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_33",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        183.08102,
+        -48.0,
+        -331.94717
+      ],
+      "HalfAxes": [
+        15.38432,
+        6.14925
+      ],
+      "Height": 14.1069,
+      "YawDeg": 324.268,
+      "Seed": 1781102286,
+      "ClearanceRadius": 16.30738,
+      "MaxY": -33.8931,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_34",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        397.00549,
+        -66.51129,
+        -214.88263
+      ],
+      "HalfAxes": [
+        11.98901,
+        7.2361
+      ],
+      "Height": 14.1365,
+      "YawDeg": 220.903,
+      "Seed": 1404502556,
+      "ClearanceRadius": 12.70835,
+      "MaxY": -52.3748,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_35",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        399.44672,
+        -70.61485,
+        -173.80715
+      ],
+      "HalfAxes": [
+        11.21191,
+        8.81324
+      ],
+      "Height": 12.4238,
+      "YawDeg": 424.912,
+      "Seed": 385659548,
+      "ClearanceRadius": 11.88463,
+      "MaxY": -58.1911,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "SaltglassReach_BedrockBank_36",
+      "Zone": "SaltglassReach",
+      "Kind": "ProposedInterior",
+      "Shape": "TerracedBank",
+      "Position": [
+        391.74236,
+        -55.69262,
+        -254.92577
+      ],
+      "HalfAxes": [
+        18.14046,
+        5.3657
+      ],
+      "Height": 16.4225,
+      "YawDeg": 249.141,
+      "Seed": 51146563,
+      "ClearanceRadius": 19.22889,
+      "MaxY": -39.2702,
+      "HabitatMembership": "SaltwaterApron",
+      "CollisionPolicy": "Requires registered geometric exclusion + visible matched proxy before runtime enabling"
+    },
+    {
+      "Name": "OuterDeep_Cliff_01",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        633.08376,
+        -133.0,
+        24.87393
+      ],
+      "HalfAxes": [
+        44.61391,
+        24.09001
+      ],
+      "Height": 103.9527,
+      "YawDeg": 91.413,
+      "Seed": 1438448269,
+      "ClearanceRadius": 47.29075,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_02",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        624.71135,
+        -133.0,
+        73.93946
+      ],
+      "HalfAxes": [
+        43.09591,
+        27.46992
+      ],
+      "Height": 80.8588,
+      "YawDeg": 89.137,
+      "Seed": 533898911,
+      "ClearanceRadius": 45.68167,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_03",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        617.67991,
+        -133.0,
+        122.86417
+      ],
+      "HalfAxes": [
+        43.04585,
+        32.06457
+      ],
+      "Height": 103.6627,
+      "YawDeg": 112.571,
+      "Seed": 2049639340,
+      "ClearanceRadius": 45.6286,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_04",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        604.09568,
+        -133.0,
+        170.3726
+      ],
+      "HalfAxes": [
+        39.17362,
+        31.97969
+      ],
+      "Height": 109.3905,
+      "YawDeg": 100.167,
+      "Seed": 1884181254,
+      "ClearanceRadius": 41.52404,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_05",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        589.00953,
+        -133.0,
+        217.29709
+      ],
+      "HalfAxes": [
+        40.33737,
+        23.23124
+      ],
+      "Height": 67.0524,
+      "YawDeg": 102.969,
+      "Seed": 1147000166,
+      "ClearanceRadius": 42.75761,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_06",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        569.06417,
+        -133.0,
+        262.34218
+      ],
+      "HalfAxes": [
+        38.56504,
+        26.82298
+      ],
+      "Height": 105.8767,
+      "YawDeg": 118.771,
+      "Seed": 1033496920,
+      "ClearanceRadius": 40.87894,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_07",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        551.15593,
+        -133.0,
+        308.66215
+      ],
+      "HalfAxes": [
+        42.84613,
+        24.96071
+      ],
+      "Height": 83.2586,
+      "YawDeg": 118.009,
+      "Seed": 737086935,
+      "ClearanceRadius": 45.4169,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_08",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        525.86723,
+        -133.0,
+        351.37325
+      ],
+      "HalfAxes": [
+        45.34299,
+        27.85283
+      ],
+      "Height": 59.6004,
+      "YawDeg": 128.059,
+      "Seed": 1681272538,
+      "ClearanceRadius": 48.06357,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_09",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        491.87518,
+        -133.0,
+        387.76312
+      ],
+      "HalfAxes": [
+        39.05926,
+        30.61073
+      ],
+      "Height": 84.2579,
+      "YawDeg": 119.06,
+      "Seed": 2020603917,
+      "ClearanceRadius": 41.40282,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_10",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        460.87337,
+        -133.0,
+        426.02696
+      ],
+      "HalfAxes": [
+        38.9153,
+        27.93655
+      ],
+      "Height": 81.1714,
+      "YawDeg": 140.02,
+      "Seed": 1169500659,
+      "ClearanceRadius": 41.25022,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_11",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        428.7826,
+        -133.0,
+        463.85441
+      ],
+      "HalfAxes": [
+        45.36146,
+        29.46592
+      ],
+      "Height": 78.0105,
+      "YawDeg": 129.932,
+      "Seed": 389430422,
+      "ClearanceRadius": 48.08315,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_12",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        386.26528,
+        -133.0,
+        489.97517
+      ],
+      "HalfAxes": [
+        38.26267,
+        23.73781
+      ],
+      "Height": 89.7286,
+      "YawDeg": 146.004,
+      "Seed": 1852046318,
+      "ClearanceRadius": 40.55843,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_13",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        349.23589,
+        -133.0,
+        522.66845
+      ],
+      "HalfAxes": [
+        40.04994,
+        30.96177
+      ],
+      "Height": 74.6025,
+      "YawDeg": 137.761,
+      "Seed": 1226411756,
+      "ClearanceRadius": 42.45294,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_14",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        305.58626,
+        -133.0,
+        545.66354
+      ],
+      "HalfAxes": [
+        39.70757,
+        23.4408
+      ],
+      "Height": 64.5334,
+      "YawDeg": 153.076,
+      "Seed": 108111248,
+      "ClearanceRadius": 42.09003,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_15",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        265.00942,
+        -133.0,
+        574.84986
+      ],
+      "HalfAxes": [
+        44.65907,
+        23.20442
+      ],
+      "Height": 108.164,
+      "YawDeg": 149.405,
+      "Seed": 1702824836,
+      "ClearanceRadius": 47.33861,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_16",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        218.62746,
+        -133.0,
+        592.61565
+      ],
+      "HalfAxes": [
+        44.88048,
+        25.10481
+      ],
+      "Height": 78.5765,
+      "YawDeg": 148.432,
+      "Seed": 2144758225,
+      "ClearanceRadius": 47.57331,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_17",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        172.139,
+        -133.0,
+        610.35887
+      ],
+      "HalfAxes": [
+        45.63189,
+        28.77377
+      ],
+      "Height": 99.3783,
+      "YawDeg": 175.013,
+      "Seed": 1932895277,
+      "ClearanceRadius": 48.3698,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_18",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        123.78192,
+        -133.0,
+        622.29371
+      ],
+      "HalfAxes": [
+        45.83526,
+        30.04547
+      ],
+      "Height": 104.2969,
+      "YawDeg": 168.183,
+      "Seed": 1248323949,
+      "ClearanceRadius": 48.58538,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_19",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        74.23938,
+        -133.0,
+        627.24532
+      ],
+      "HalfAxes": [
+        44.03211,
+        26.59045
+      ],
+      "Height": 88.5274,
+      "YawDeg": 168.877,
+      "Seed": 1036159885,
+      "ClearanceRadius": 46.67403,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_20",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        24.56219,
+        -133.0,
+        625.14958
+      ],
+      "HalfAxes": [
+        36.46408,
+        26.40548
+      ],
+      "Height": 59.2983,
+      "YawDeg": 186.423,
+      "Seed": 1352630361,
+      "ClearanceRadius": 38.65193,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_21",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -24.82545,
+        -133.0,
+        631.84979
+      ],
+      "HalfAxes": [
+        45.86579,
+        28.38619
+      ],
+      "Height": 95.3076,
+      "YawDeg": 175.883,
+      "Seed": 1269839655,
+      "ClearanceRadius": 48.61773,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_22",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -73.39941,
+        -133.0,
+        620.14851
+      ],
+      "HalfAxes": [
+        36.88088,
+        32.76061
+      ],
+      "Height": 105.441,
+      "YawDeg": 188.074,
+      "Seed": 70586825,
+      "ClearanceRadius": 39.09373,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_23",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -121.6833,
+        -133.0,
+        611.74325
+      ],
+      "HalfAxes": [
+        38.25045,
+        22.68243
+      ],
+      "Height": 91.0301,
+      "YawDeg": 195.068,
+      "Seed": 1719717986,
+      "ClearanceRadius": 40.54547,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_24",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -170.0763,
+        -133.0,
+        603.04507
+      ],
+      "HalfAxes": [
+        39.05604,
+        22.19236
+      ],
+      "Height": 76.2282,
+      "YawDeg": 193.708,
+      "Seed": 5294556,
+      "ClearanceRadius": 41.39941,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_25",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -215.78889,
+        -133.0,
+        584.92139
+      ],
+      "HalfAxes": [
+        35.66365,
+        22.25585
+      ],
+      "Height": 105.9528,
+      "YawDeg": 207.649,
+      "Seed": 836028227,
+      "ClearanceRadius": 37.80347,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_26",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -262.01936,
+        -133.0,
+        568.36394
+      ],
+      "HalfAxes": [
+        37.5396,
+        28.00131
+      ],
+      "Height": 116.2313,
+      "YawDeg": 202.761,
+      "Seed": 1238998044,
+      "ClearanceRadius": 39.79198,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_27",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -304.86062,
+        -133.0,
+        544.3678
+      ],
+      "HalfAxes": [
+        37.77946,
+        31.71001
+      ],
+      "Height": 60.8661,
+      "YawDeg": 220.061,
+      "Seed": 204522792,
+      "ClearanceRadius": 40.04623,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_28",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -349.29273,
+        -133.0,
+        522.75352
+      ],
+      "HalfAxes": [
+        41.92125,
+        24.36826
+      ],
+      "Height": 104.6877,
+      "YawDeg": 220.032,
+      "Seed": 2037103328,
+      "ClearanceRadius": 44.43653,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_29",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -389.52388,
+        -133.0,
+        494.10868
+      ],
+      "HalfAxes": [
+        41.04536,
+        29.69059
+      ],
+      "Height": 63.1949,
+      "YawDeg": 206.572,
+      "Seed": 1649894906,
+      "ClearanceRadius": 43.50808,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_30",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -429.22857,
+        -133.0,
+        464.33685
+      ],
+      "HalfAxes": [
+        43.63181,
+        24.76218
+      ],
+      "Height": 91.05,
+      "YawDeg": 226.146,
+      "Seed": 2022842121,
+      "ClearanceRadius": 46.24972,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_31",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -458.63891,
+        -133.0,
+        423.96145
+      ],
+      "HalfAxes": [
+        35.68829,
+        28.75664
+      ],
+      "Height": 85.7909,
+      "YawDeg": 231.696,
+      "Seed": 1923218268,
+      "ClearanceRadius": 37.82959,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_32",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -495.54996,
+        -133.0,
+        390.66009
+      ],
+      "HalfAxes": [
+        44.97088,
+        23.95103
+      ],
+      "Height": 73.1164,
+      "YawDeg": 220.331,
+      "Seed": 1751064195,
+      "ClearanceRadius": 47.66914,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_33",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -524.9448,
+        -133.0,
+        350.7569
+      ],
+      "HalfAxes": [
+        45.19088,
+        24.86224
+      ],
+      "Height": 95.9667,
+      "YawDeg": 238.494,
+      "Seed": 2122717135,
+      "ClearanceRadius": 47.90234,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_34",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -543.32493,
+        -133.0,
+        304.27658
+      ],
+      "HalfAxes": [
+        36.60697,
+        26.98872
+      ],
+      "Height": 112.1344,
+      "YawDeg": 249.255,
+      "Seed": 1112597848,
+      "ClearanceRadius": 38.80339,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_35",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -568.36101,
+        -133.0,
+        262.01801
+      ],
+      "HalfAxes": [
+        39.66264,
+        24.97101
+      ],
+      "Height": 64.0828,
+      "YawDeg": 247.346,
+      "Seed": 640076701,
+      "ClearanceRadius": 42.0424,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_36",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -588.11104,
+        -133.0,
+        216.96562
+      ],
+      "HalfAxes": [
+        39.65548,
+        26.74502
+      ],
+      "Height": 106.5838,
+      "YawDeg": 240.721,
+      "Seed": 709528113,
+      "ClearanceRadius": 42.03481,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_37",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -601.8182,
+        -133.0,
+        169.73029
+      ],
+      "HalfAxes": [
+        36.59442,
+        23.50502
+      ],
+      "Height": 71.3428,
+      "YawDeg": 248.686,
+      "Seed": 2133936015,
+      "ClearanceRadius": 38.79009,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_38",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -620.68233,
+        -133.0,
+        123.46139
+      ],
+      "HalfAxes": [
+        43.47396,
+        26.27065
+      ],
+      "Height": 99.0486,
+      "YawDeg": 253.481,
+      "Seed": 2126685563,
+      "ClearanceRadius": 46.0824,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_39",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -626.20861,
+        -133.0,
+        74.11667
+      ],
+      "HalfAxes": [
+        44.30528,
+        24.24458
+      ],
+      "Height": 95.6061,
+      "YawDeg": 253.388,
+      "Seed": 1260894544,
+      "ClearanceRadius": 46.9636,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "OuterDeep_Cliff_40",
+      "Zone": "DeepGrotto",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -625.80017,
+        -133.0,
+        24.58776
+      ],
+      "HalfAxes": [
+        39.44991,
+        25.32109
+      ],
+      "Height": 111.8768,
+      "YawDeg": 278.423,
+      "Seed": 1004213784,
+      "ClearanceRadius": 41.8169,
+      "CollisionPolicy": "Outside canonical admitted freshwater radius; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_West_01",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        134.21671,
+        -90.0,
+        -165.78329
+      ],
+      "HalfAxes": [
+        17.72008,
+        12.76107
+      ],
+      "Height": 80.3941,
+      "YawDeg": 99.615,
+      "Seed": 1391322339,
+      "ClearanceRadius": 18.78329,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_West_02",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        136.75257,
+        -90.0,
+        -183.63689
+      ],
+      "HalfAxes": [
+        15.32776,
+        12.19916
+      ],
+      "Height": 68.9315,
+      "YawDeg": 104.205,
+      "Seed": 559386214,
+      "ClearanceRadius": 16.24743,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_West_03",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        134.24125,
+        -90.0,
+        -205.42153
+      ],
+      "HalfAxes": [
+        17.69693,
+        12.95237
+      ],
+      "Height": 71.9309,
+      "YawDeg": 92.069,
+      "Seed": 265104735,
+      "ClearanceRadius": 18.75875,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_West_04",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        134.66218,
+        -90.0,
+        -225.11261
+      ],
+      "HalfAxes": [
+        17.29983,
+        11.26431
+      ],
+      "Height": 78.9805,
+      "YawDeg": 80.824,
+      "Seed": 502443107,
+      "ClearanceRadius": 18.33782,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_West_05",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        138.17643,
+        -90.0,
+        -244.64706
+      ],
+      "HalfAxes": [
+        13.9845,
+        10.94978
+      ],
+      "Height": 69.367,
+      "YawDeg": 85.716,
+      "Seed": 1466987358,
+      "ClearanceRadius": 14.82357,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_West_06",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        138.43056,
+        -90.0,
+        -265.38117
+      ],
+      "HalfAxes": [
+        13.74476,
+        10.68432
+      ],
+      "Height": 80.9374,
+      "YawDeg": 79.026,
+      "Seed": 1202955587,
+      "ClearanceRadius": 14.56944,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_West_07",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        134.94782,
+        -90.0,
+        -284.98261
+      ],
+      "HalfAxes": [
+        17.03036,
+        12.76469
+      ],
+      "Height": 77.0553,
+      "YawDeg": 92.459,
+      "Seed": 256645787,
+      "ClearanceRadius": 18.05218,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_West_08",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        132.81087,
+        -90.0,
+        -303.78382
+      ],
+      "HalfAxes": [
+        19.04635,
+        14.15376
+      ],
+      "Height": 76.9162,
+      "YawDeg": 104.445,
+      "Seed": 1772444993,
+      "ClearanceRadius": 20.18913,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_West_09",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        136.6782,
+        -90.0,
+        -326.30526
+      ],
+      "HalfAxes": [
+        15.39793,
+        11.88058
+      ],
+      "Height": 75.1897,
+      "YawDeg": 85.718,
+      "Seed": 1484165109,
+      "ClearanceRadius": 16.3218,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_West_10",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        131.89965,
+        -90.0,
+        -341.89965
+      ],
+      "HalfAxes": [
+        19.90599,
+        10.1864
+      ],
+      "Height": 78.833,
+      "YawDeg": 82.496,
+      "Seed": 1197147916,
+      "ClearanceRadius": 21.10035,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_East_01",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        434.80767,
+        -90.0,
+        -164.80767
+      ],
+      "HalfAxes": [
+        16.79969,
+        14.1044
+      ],
+      "Height": 74.5834,
+      "YawDeg": 96.997,
+      "Seed": 668273101,
+      "ClearanceRadius": 17.80767,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_East_02",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        434.30452,
+        -90.0,
+        -184.45907
+      ],
+      "HalfAxes": [
+        16.32502,
+        12.88089
+      ],
+      "Height": 67.966,
+      "YawDeg": 83.702,
+      "Seed": 1579842270,
+      "ClearanceRadius": 17.30452,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_East_03",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        436.14672,
+        -90.0,
+        -205.63707
+      ],
+      "HalfAxes": [
+        18.06294,
+        13.6617
+      ],
+      "Height": 72.5653,
+      "YawDeg": 91.205,
+      "Seed": 1031804147,
+      "ClearanceRadius": 19.14672,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_East_04",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        438.10889,
+        -90.0,
+        -226.0363
+      ],
+      "HalfAxes": [
+        19.91405,
+        10.52362
+      ],
+      "Height": 69.2267,
+      "YawDeg": 82.739,
+      "Seed": 1992732972,
+      "ClearanceRadius": 21.10889,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_East_05",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        433.0533,
+        -90.0,
+        -244.7837
+      ],
+      "HalfAxes": [
+        15.14462,
+        12.46745
+      ],
+      "Height": 80.2956,
+      "YawDeg": 75.854,
+      "Seed": 1341166983,
+      "ClearanceRadius": 16.0533,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_East_06",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        438.33694,
+        -90.0,
+        -264.62923
+      ],
+      "HalfAxes": [
+        20.12919,
+        11.85419
+      ],
+      "Height": 79.4707,
+      "YawDeg": 78.786,
+      "Seed": 1127804524,
+      "ClearanceRadius": 21.33694,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_East_07",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        432.90645,
+        -90.0,
+        -285.69785
+      ],
+      "HalfAxes": [
+        15.00609,
+        12.5474
+      ],
+      "Height": 76.8842,
+      "YawDeg": 82.344,
+      "Seed": 706588551,
+      "ClearanceRadius": 15.90645,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_East_08",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        435.45107,
+        -90.0,
+        -304.74941
+      ],
+      "HalfAxes": [
+        17.40667,
+        14.13594
+      ],
+      "Height": 66.7672,
+      "YawDeg": 95.852,
+      "Seed": 722162351,
+      "ClearanceRadius": 18.45107,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_East_09",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        432.79976,
+        -90.0,
+        -326.71129
+      ],
+      "HalfAxes": [
+        14.17165,
+        14.90544
+      ],
+      "Height": 76.4329,
+      "YawDeg": 102.654,
+      "Seed": 310975558,
+      "ClearanceRadius": 15.79976,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_East_10",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        431.55128,
+        -90.0,
+        -348.44872
+      ],
+      "HalfAxes": [
+        13.72762,
+        10.73678
+      ],
+      "Height": 80.8123,
+      "YawDeg": 98.183,
+      "Seed": 2052274640,
+      "ClearanceRadius": 14.55128,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_North_01",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        155.0,
+        -90.0,
+        -383.28137
+      ],
+      "HalfAxes": [
+        15.35978,
+        12.01031
+      ],
+      "Height": 76.0952,
+      "YawDeg": -13.25,
+      "Seed": 1392749668,
+      "ClearanceRadius": 16.28137,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_North_02",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        181.0,
+        -90.0,
+        -381.19407
+      ],
+      "HalfAxes": [
+        13.39064,
+        10.86095
+      ],
+      "Height": 65.4787,
+      "YawDeg": 6.774,
+      "Seed": 897019746,
+      "ClearanceRadius": 14.19407,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_North_03",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        207.0,
+        -90.0,
+        -383.38423
+      ],
+      "HalfAxes": [
+        15.45682,
+        10.73634
+      ],
+      "Height": 70.8693,
+      "YawDeg": -9.379,
+      "Seed": 1188136028,
+      "ClearanceRadius": 16.38423,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_North_04",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        233.0,
+        -90.0,
+        -387.29838
+      ],
+      "HalfAxes": [
+        19.14941,
+        11.54756
+      ],
+      "Height": 82.961,
+      "YawDeg": -13.489,
+      "Seed": 1805610013,
+      "ClearanceRadius": 20.29838,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_North_05",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        259.0,
+        -90.0,
+        -389.17573
+      ],
+      "HalfAxes": [
+        20.9205,
+        10.91578
+      ],
+      "Height": 65.246,
+      "YawDeg": 0.912,
+      "Seed": 2035801088,
+      "ClearanceRadius": 22.17573,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_North_06",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        285.0,
+        -90.0,
+        -387.72456
+      ],
+      "HalfAxes": [
+        19.55147,
+        12.92583
+      ],
+      "Height": 74.4202,
+      "YawDeg": -4.216,
+      "Seed": 1052434751,
+      "ClearanceRadius": 20.72456,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_North_07",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        311.0,
+        -90.0,
+        -387.04629
+      ],
+      "HalfAxes": [
+        18.91159,
+        11.27548
+      ],
+      "Height": 69.4534,
+      "YawDeg": 10.377,
+      "Seed": 1332423604,
+      "ClearanceRadius": 20.04629,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_North_08",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        337.0,
+        -90.0,
+        -387.68175
+      ],
+      "HalfAxes": [
+        19.51109,
+        10.71361
+      ],
+      "Height": 81.9673,
+      "YawDeg": -3.24,
+      "Seed": 1506682295,
+      "ClearanceRadius": 20.68175,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_North_09",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        363.0,
+        -90.0,
+        -385.30498
+      ],
+      "HalfAxes": [
+        17.26885,
+        14.97071
+      ],
+      "Height": 73.5497,
+      "YawDeg": 2.365,
+      "Seed": 1213032904,
+      "ClearanceRadius": 18.30498,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_North_10",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        389.0,
+        -90.0,
+        -387.20439
+      ],
+      "HalfAxes": [
+        19.06075,
+        12.5905
+      ],
+      "Height": 82.9027,
+      "YawDeg": 9.152,
+      "Seed": 1546246411,
+      "ClearanceRadius": 20.20439,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "SaltCove_North_11",
+      "Zone": "SaltglassReach",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        415.0,
+        -90.0,
+        -388.80593
+      ],
+      "HalfAxes": [
+        20.57164,
+        13.51675
+      ],
+      "Height": 66.4116,
+      "YawDeg": 10.807,
+      "Seed": 1866046776,
+      "ClearanceRadius": 21.80593,
+      "CollisionPolicy": "Entire conservative disk outside canonical salt rectangle; no collision proxy"
+    },
+    {
+      "Name": "NorthApron_West_01",
+      "Zone": "SunlitShelf",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -179.94146,
+        -34.0,
+        -124.0
+      ],
+      "HalfAxes": [
+        12.20892,
+        9.31535
+      ],
+      "Height": 30.5496,
+      "YawDeg": 87.55,
+      "Seed": 323338345,
+      "ClearanceRadius": 12.94146,
+      "CollisionPolicy": "Wholly outside canonical north apron/south disc; no collision proxy"
+    },
+    {
+      "Name": "NorthApron_West_02",
+      "Zone": "SunlitShelf",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -183.91691,
+        -34.0,
+        -105.0
+      ],
+      "HalfAxes": [
+        15.95935,
+        11.70692
+      ],
+      "Height": 25.9522,
+      "YawDeg": 99.437,
+      "Seed": 2143369449,
+      "ClearanceRadius": 16.91691,
+      "CollisionPolicy": "Wholly outside canonical north apron/south disc; no collision proxy"
+    },
+    {
+      "Name": "NorthApron_West_03",
+      "Zone": "SunlitShelf",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -181.10837,
+        -34.0,
+        -86.0
+      ],
+      "HalfAxes": [
+        13.30978,
+        10.70105
+      ],
+      "Height": 27.4167,
+      "YawDeg": 100.448,
+      "Seed": 1091444275,
+      "ClearanceRadius": 14.10837,
+      "CollisionPolicy": "Wholly outside canonical north apron/south disc; no collision proxy"
+    },
+    {
+      "Name": "NorthApron_West_04",
+      "Zone": "SunlitShelf",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -182.41913,
+        -34.0,
+        -67.0
+      ],
+      "HalfAxes": [
+        14.54635,
+        8.78957
+      ],
+      "Height": 24.6013,
+      "YawDeg": 101.614,
+      "Seed": 667580127,
+      "ClearanceRadius": 15.41913,
+      "CollisionPolicy": "Wholly outside canonical north apron/south disc; no collision proxy"
+    },
+    {
+      "Name": "NorthApron_West_05",
+      "Zone": "SunlitShelf",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -181.39052,
+        -34.0,
+        -48.0
+      ],
+      "HalfAxes": [
+        13.57596,
+        9.54543
+      ],
+      "Height": 28.1776,
+      "YawDeg": 86.179,
+      "Seed": 901000582,
+      "ClearanceRadius": 14.39052,
+      "CollisionPolicy": "Wholly outside canonical north apron/south disc; no collision proxy"
+    },
+    {
+      "Name": "NorthApron_West_06",
+      "Zone": "SunlitShelf",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        -179.31678,
+        -34.0,
+        -29.0
+      ],
+      "HalfAxes": [
+        11.61961,
+        10.67105
+      ],
+      "Height": 23.2569,
+      "YawDeg": 77.261,
+      "Seed": 1386431530,
+      "ClearanceRadius": 12.31678,
+      "CollisionPolicy": "Wholly outside canonical north apron/south disc; no collision proxy"
+    },
+    {
+      "Name": "NorthApron_East_01",
+      "Zone": "SunlitShelf",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        432.38616,
+        -34.0,
+        -124.0
+      ],
+      "HalfAxes": [
+        14.51524,
+        8.26711
+      ],
+      "Height": 30.03,
+      "YawDeg": 84.12,
+      "Seed": 903330927,
+      "ClearanceRadius": 15.38616,
+      "CollisionPolicy": "Wholly outside canonical north apron/south disc; no collision proxy"
+    },
+    {
+      "Name": "NorthApron_East_02",
+      "Zone": "SunlitShelf",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        431.26512,
+        -34.0,
+        -105.0
+      ],
+      "HalfAxes": [
+        13.45766,
+        9.66988
+      ],
+      "Height": 26.0575,
+      "YawDeg": 102.512,
+      "Seed": 1372572374,
+      "ClearanceRadius": 14.26512,
+      "CollisionPolicy": "Wholly outside canonical north apron/south disc; no collision proxy"
+    },
+    {
+      "Name": "NorthApron_East_03",
+      "Zone": "SunlitShelf",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        433.68801,
+        -34.0,
+        -86.0
+      ],
+      "HalfAxes": [
+        15.7434,
+        8.52882
+      ],
+      "Height": 22.4051,
+      "YawDeg": 85.535,
+      "Seed": 2144821807,
+      "ClearanceRadius": 16.68801,
+      "CollisionPolicy": "Wholly outside canonical north apron/south disc; no collision proxy"
+    },
+    {
+      "Name": "NorthApron_East_04",
+      "Zone": "SunlitShelf",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        428.81909,
+        -34.0,
+        -67.0
+      ],
+      "HalfAxes": [
+        11.15008,
+        9.33084
+      ],
+      "Height": 28.0234,
+      "YawDeg": 85.018,
+      "Seed": 569639627,
+      "ClearanceRadius": 11.81909,
+      "CollisionPolicy": "Wholly outside canonical north apron/south disc; no collision proxy"
+    },
+    {
+      "Name": "NorthApron_East_05",
+      "Zone": "SunlitShelf",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        429.27048,
+        -34.0,
+        -48.0
+      ],
+      "HalfAxes": [
+        11.15093,
+        11.57592
+      ],
+      "Height": 27.5939,
+      "YawDeg": 83.773,
+      "Seed": 1870384529,
+      "ClearanceRadius": 12.27048,
+      "CollisionPolicy": "Wholly outside canonical north apron/south disc; no collision proxy"
+    },
+    {
+      "Name": "NorthApron_East_06",
+      "Zone": "SunlitShelf",
+      "Kind": "ExteriorBoundary",
+      "Position": [
+        431.52478,
+        -34.0,
+        -29.0
+      ],
+      "HalfAxes": [
+        13.70262,
+        9.71166
+      ],
+      "Height": 26.934,
+      "YawDeg": 82.446,
+      "Seed": 1694080161,
+      "ClearanceRadius": 14.52478,
+      "CollisionPolicy": "Wholly outside canonical north apron/south disc; no collision proxy"
+    }
+  ],
+  "GateWallVisuals": [
+    {
+      "Name": "GateRidge_1",
+      "Span": [
+        -165,
+        219
+      ],
+      "Z": -145,
+      "MinY": -84,
+      "MaxY": -0.14,
+      "HalfThickness": 4.5,
+      "Seed": 48
+    },
+    {
+      "Name": "GateRidge_2",
+      "Span": [
+        251,
+        415
+      ],
+      "Z": -145,
+      "MinY": -84,
+      "MaxY": -0.14,
+      "HalfThickness": 4.5,
+      "Seed": 49
+    }
+  ],
+  "RuntimeNote": "Only exterior/boundary and exact existing replacements are authority-compatible without additional gameplay work. Interior formations are art placements and cannot be enabled as obstacles until map and physical collision contracts consume explicit conservative envelopes. All keep universal shallow \u221210 cruise clear."
+}

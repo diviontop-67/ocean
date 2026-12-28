@@ -1,0 +1,75 @@
+{
+  "triangles": 2564,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_HarlequinRasbora_A_Active",
+    "Fish_HarlequinRasbora_A_Cruise",
+    "Fish_HarlequinRasbora_A_Escape",
+    "Fish_HarlequinRasbora_A_Recovery",
+    "Fish_HarlequinRasbora_A_Restraint",
+    "Fish_HarlequinRasbora_A_Stunned",
+    "Fish_HarlequinRasbora_A_Tell"
+  ],
+  "bytes": 481636,
+  "sha256": "e680621e232e426ef1779cdf5a3eae0bd223c44c07805d2e3933950cc1e3f53d",
+  "variant": "Fish_HarlequinRasbora_A",
+  "restBounds": {
+    "min": [
+      -1.225000023841858,
+      -0.33423587679862976,
+      -0.4069424867630005
+    ],
+    "max": [
+      1.225000023841858,
+      0.33423587679862976,
+      0.5659499764442444
+    ],
+    "dimensions": [
+      2.450000047683716,
+      0.6684717535972595,
+      0.9728924632072449
+    ]
+  },
+  "periods": {
+    "Fish_HarlequinRasbora_A_Cruise": 0.5,
+    "Fish_HarlequinRasbora_A_Tell": 0.8,
+    "Fish_HarlequinRasbora_A_Active": 0.43333333333333335,
+    "Fish_HarlequinRasbora_A_Escape": 0.4,
+    "Fish_HarlequinRasbora_A_Recovery": 0.6666666666666666,
+    "Fish_HarlequinRasbora_A_Stunned": 0.8,
+    "Fish_HarlequinRasbora_A_Restraint": 0.6
+  },
+  "sourceMethod": "Trigonostigma heteromorpha, FishBase diagnostic axine wedge and real photo Trhet_u0.jpg; copper-salmon body, charcoal posterior triangle, orange dorsal, compact deep diamond and fork. Original stylized geometry.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        0.9240484237670898,
+        0.19126926362514496,
+        0.11420794576406479
+      ],
+      "outwardNormal": [
+        0.2500252425670624,
+        0.8733657002449036,
+        0.41799482703208923
+      ],
+      "sharedBoundaryVertexCount": 24
+    },
+    {
+      "surfacePoint": [
+        0.9240484237670898,
+        -0.19126926362514496,
+        0.11420794576406479
+      ],
+      "outwardNormal": [
+        0.2500252425670624,
+        -0.8733657002449036,
+        0.41799482703208923
+      ],
+      "sharedBoundaryVertexCount": 24
+    }
+  ]
+}

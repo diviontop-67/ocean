@@ -1,0 +1,66 @@
+[
+  {
+    "File": "Sunlit_and_Apron.glb",
+    "LOD": "Near",
+    "ActualReimportMeshes": 166,
+    "Triangles": 254102,
+    "LargestMesh": 3028,
+    "MaxWorldBoundsError": 3.814697265625e-06
+  },
+  {
+    "File": "Rootmaze.glb",
+    "LOD": "Near",
+    "ActualReimportMeshes": 143,
+    "Triangles": 198120,
+    "LargestMesh": 2960,
+    "MaxWorldBoundsError": 1.9073486328125e-06
+  },
+  {
+    "File": "DeepGrotto.glb",
+    "LOD": "Near",
+    "ActualReimportMeshes": 227,
+    "Triangles": 377508,
+    "LargestMesh": 3028,
+    "MaxWorldBoundsError": 1.9073486328125e-06
+  },
+  {
+    "File": "SaltglassReach.glb",
+    "LOD": "Near",
+    "ActualReimportMeshes": 136,
+    "Triangles": 225912,
+    "LargestMesh": 4896,
+    "MaxWorldBoundsError": 0
+  },
+  {
+    "File": "Sunlit_and_Apron_LOD1.glb",
+    "LOD": "LOD1",
+    "ActualReimportMeshes": 121,
+    "Triangles": 105098,
+    "LargestMesh": 2876,
+    "MaxWorldBoundsError": 1.52587890625e-05
+  },
+  {
+    "File": "Rootmaze_LOD1.glb",
+    "LOD": "LOD1",
+    "ActualReimportMeshes": 85,
+    "Triangles": 60104,
+    "LargestMesh": 1704,
+    "MaxWorldBoundsError": 1.52587890625e-05
+  },
+  {
+    "File": "DeepGrotto_LOD1.glb",
+    "LOD": "LOD1",
+    "ActualReimportMeshes": 132,
+    "Triangles": 130246,
+    "LargestMesh": 2422,
+    "MaxWorldBoundsError": 3.0517578125e-05
+  },
+  {
+    "File": "SaltglassReach_LOD1.glb",
+    "LOD": "LOD1",
+    "ActualReimportMeshes": 109,
+    "Triangles": 82558,
+    "LargestMesh": 4896,
+    "MaxWorldBoundsError": 1.52587890625e-05
+  }
+]

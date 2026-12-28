@@ -1,0 +1,231 @@
+{
+  "Checks": 2637,
+  "CurrentGuppyDevice": {
+    "Kind": "Claw",
+    "Radius": [
+      1.7999999523162842,
+      1.7999999523162842,
+      2.200000047683716
+    ]
+  },
+  "NativeVerified": false,
+  "Rows": [
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.2512576030472613,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.3235159807205159,
+      "Model": "Fish_PeaPuffer_A",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.2269192963161393,
+      "RawSHA256": "47763e8eda78a6f2372c5ff92a9be3965bfc47ac9bfcedd678c6044078045f86",
+      "ScaledActualSampledEnclosingSphere": 1.4764839715957683,
+      "SpeciesArtOnly": "PEAPUFFER",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.250790535549539,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.32406712036782825,
+      "Model": "Fish_PeaPuffer_A_LOD1",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.2270556617724742,
+      "RawSHA256": "666b7fca3f7998d50c5e0412b2115e26e4155273379dd83460d61818a3c83b3d",
+      "ScaledActualSampledEnclosingSphere": 1.475932831948456,
+      "SpeciesArtOnly": "PEAPUFFER",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.250639268645096,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.324245615315071,
+      "Model": "Fish_PeaPuffer_A_LOD2",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.2269192963161393,
+      "RawSHA256": "11fee5cf0c155ca0bbdeb8aaa6856a20840eeaf53b1c7ce159a3b177b7f8e996",
+      "ScaledActualSampledEnclosingSphere": 1.4757543370012132,
+      "SpeciesArtOnly": "PEAPUFFER",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.428179676066133,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.11474793455824739,
+      "Model": "Fish_FreshwaterButterflyfish_A",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.4109765319804413,
+      "RawSHA256": "c6582c7ae5e6a99b7ff680786dd22e97d7e6403b209cbc32f16f7519bc794fa7",
+      "ScaledActualSampledEnclosingSphere": 1.6852520177580368,
+      "SpeciesArtOnly": "BUTTERFLYFISH",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.4280261304223183,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.11492911841794862,
+      "Model": "Fish_FreshwaterButterflyfish_A_LOD1",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.4024456143045274,
+      "RawSHA256": "7086d5b61b1a195c3abecdcccf8df6b7f39bccd6c1ff51444e2849e9edb21735",
+      "ScaledActualSampledEnclosingSphere": 1.6850708338983356,
+      "SpeciesArtOnly": "BUTTERFLYFISH",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.4275981406124203,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.11543414639362837,
+      "Model": "Fish_FreshwaterButterflyfish_A_LOD2",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.4051072111069376,
+      "RawSHA256": "4ad2d3d5aeb250b1f6a7505b42d925de7d6bc474f52721053a6c5842b87daf92",
+      "ScaledActualSampledEnclosingSphere": 1.6845658059226558,
+      "SpeciesArtOnly": "BUTTERFLYFISH",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.4492646929148842,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.08986761467672078,
+      "Model": "Fish_DwarfPencilfish_A",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.4209893652135115,
+      "RawSHA256": "054344b3c5ca547d6cfc29d341938a3c09650360703ff3382cbc0d8ab06d7ef0",
+      "ScaledActualSampledEnclosingSphere": 1.7101323376395634,
+      "SpeciesArtOnly": "PENCILFISH",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.4463066976330976,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.09335804910922918,
+      "Model": "Fish_DwarfPencilfish_A_LOD1",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.417942826073194,
+      "RawSHA256": "4efe35b83b69f1d279692e88d004e4fbd34cfbf9bbfefdaac2e7115785d30d4a",
+      "ScaledActualSampledEnclosingSphere": 1.706641903207055,
+      "SpeciesArtOnly": "PENCILFISH",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.4492050618102543,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.08993797938018422,
+      "Model": "Fish_DwarfPencilfish_A_LOD2",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.4207843497272523,
+      "RawSHA256": "a8541116d5d120a06d3abd04ba9b265b49120dda00f75cbb5717a0fce7dfdaaa",
+      "ScaledActualSampledEnclosingSphere": 1.7100619729361,
+      "SpeciesArtOnly": "PENCILFISH",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.4631596723900406,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.0734715388960363,
+      "Model": "Fish_PeacockGudgeon_A",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.435194948484111,
+      "RawSHA256": "88337e7f9d7abf1dccb080abe0d4190b8bf3c1a6f2a6f0c191aa3e00ff13ecc7",
+      "ScaledActualSampledEnclosingSphere": 1.7265284134202479,
+      "SpeciesArtOnly": "PEACOCKGUDGEON",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.4631596723900406,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.0734715388960363,
+      "Model": "Fish_PeacockGudgeon_A_LOD1",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.435194948484111,
+      "RawSHA256": "55ef8e4b7bf6de7f038c405258ffe30e2f979f179ee76112bc63fe4f00199578",
+      "ScaledActualSampledEnclosingSphere": 1.7265284134202479,
+      "SpeciesArtOnly": "PEACOCKGUDGEON",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.4571750165358064,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.0805334328040328,
+      "Model": "Fish_PeacockGudgeon_A_LOD2",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.4290931887256015,
+      "RawSHA256": "7829691a76f5f5d4022fc84d6a897ecfd3142f6e302368881897407cf44eec27",
+      "ScaledActualSampledEnclosingSphere": 1.7194665195122514,
+      "SpeciesArtOnly": "PEACOCKGUDGEON",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.4628501733163255,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.07383674780302019,
+      "Model": "Fish_SparklingGourami_A",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.4352795241896756,
+      "RawSHA256": "0b795d09d3dd16abba4ea7d263f93154d73e51d282f95f638b9b34f9890330c1",
+      "ScaledActualSampledEnclosingSphere": 1.726163204513264,
+      "SpeciesArtOnly": "SPARKLINGGOURAMI",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.4628501733163255,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.07383674780302019,
+      "Model": "Fish_SparklingGourami_A_LOD1",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.4352795241896756,
+      "RawSHA256": "b8f9fa5d517d6d29b55b19290982e0754b153110654a056a2fbec6fd9d9d5285",
+      "ScaledActualSampledEnclosingSphere": 1.726163204513264,
+      "SpeciesArtOnly": "SPARKLINGGOURAMI",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.4543796696395803,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.08383194214157941,
+      "Model": "Fish_SparklingGourami_A_LOD2",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.426645333097008,
+      "RawSHA256": "5b4fab8e4fea9011346b2f3b53238a53ab5b74aab8dd173ec6adea541f3a4ceb",
+      "ScaledActualSampledEnclosingSphere": 1.7161680101747048,
+      "SpeciesArtOnly": "SPARKLINGGOURAMI",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.4931884106592663,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.038037627738350066,
+      "Model": "Fish_BlackSkirtTetra_A",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.4660858121865985,
+      "RawSHA256": "7f3203263f94a3cfd5a4bd8f8d098e90fd6affb817b383b323002dc666aed023",
+      "ScaledActualSampledEnclosingSphere": 1.7619623245779341,
+      "SpeciesArtOnly": "BLACKSKIRTTETRA",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.491896480504889,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.03956210532051507,
+      "Model": "Fish_BlackSkirtTetra_A_LOD1",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.464866138377799,
+      "RawSHA256": "a7c9ad84154565d1685e29fadb4ca64b77378272e8386949edfb9b1bfede0ab6",
+      "ScaledActualSampledEnclosingSphere": 1.760437846995769,
+      "SpeciesArtOnly": "BLACKSKIRTTETRA",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    },
+    {
+      "ActualCurrentFallbackMotionMaxRadius": 1.491896480504889,
+      "LargestExistingVisualScale": 1.18,
+      "MeasuredExtraVisualClearance": 0.03956210532051507,
+      "Model": "Fish_BlackSkirtTetra_A_LOD2",
+      "NoActiveCatalogOrCaptureClaim": true,
+      "OriginalSourceAuthoredMotionMaxRadius": 1.464866138377799,
+      "RawSHA256": "a0028d170155575e2a7b88b6b15483965228fa2475541f5f8a49b8594700e828",
+      "ScaledActualSampledEnclosingSphere": 1.760437846995769,
+      "SpeciesArtOnly": "BLACKSKIRTTETRA",
+      "TrueCurrentSmallestGuppyVolumeRadius": 1.7999999523162842
+    }
+  ],
+  "Scope": "Real current capture geometry sample benchmark only, candidate art unintegrated. No eligibility, stats, gameplay, capture, native import, or catalogue implementation inferred."
+}

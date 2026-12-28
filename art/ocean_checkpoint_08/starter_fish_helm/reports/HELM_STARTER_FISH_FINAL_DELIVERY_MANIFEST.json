@@ -1,0 +1,1629 @@
+{
+  "Scope": "Seven different original freshwater starter fish source art candidates only. Actual clean skin/weight/eye/UV/triangles, true seven artist clips and exact current source fallback geometry benchmark and actual GUPPY device visual ellipsoid fit. No catalog/species activation, native model IDs, capture mechanic, fish economic or spawn state changed. Source-based Blender previews not Studio; visual alpha native parity pending.",
+  "ActualArtSourceReferenceAxis": "Blender +X nose,+Z up; GLB +X nose,+Y up; centered visual studs. Candidate visual length/radius not live gameplay stats.",
+  "ActualOriginalApprovedArtistWorkflowSHA256": "761a4506797774c85fdb32f37c723e3440c33babbc574ba6b84dbf30b0e30eb2",
+  "OriginalExistingRuntimeSourceSHA256": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "ActualDistinctArtFamilyCount": 7,
+  "ActualRawGLBVariantCount": 21,
+  "ActualClipLoopCount": 147,
+  "ActualArtImportedFallbackPoses": 6720,
+  "ActualFullBlenderArmatureCrossCheckedPoses": 210,
+  "LargestActualAllVertexIndependentBlenderEvaluationError": 4.716682036030107e-07,
+  "LargestPerMeshTriangles": 3068,
+  "RawGLBBytesTotal": 8629096,
+  "ActualMinimumGuppyLargestSizeVisualClearance": 0.03878031769503565,
+  "ActualNativeStudioVerified": false,
+  "ActualNativeCatalogSpeciesEnabled": false,
+  "ActualContactSheet": {
+    "PathRelativeOceanArtWork": "starter_fish_helm/reports/StarterFreshwaterFish_Seven_Actual_Contact.png",
+    "SHA256": "3113a52babce0a0abc46d7c138bd4adffaf39183feef953c85f735a78791d0c8",
+    "Bytes": 421361
+  },
+  "ActualContactProof": {
+    "PathRelativeOceanArtWork": "starter_fish_helm/reports/StarterFreshwaterFish_Seven_Actual_ContactProof.json",
+    "SHA256": "f631876720053f6df3f16c419d417acde14d2cf38bf818ec300923289a5787dd",
+    "Bytes": 3341
+  },
+  "ActualFamilies": [
+    {
+      "ProposedArtFamilyName": "HARLEQUIN_RASBORA",
+      "DisplayName": "Rasbora",
+      "ActualVisualAssetKey": "Fish_HarlequinRasbora_A",
+      "ReferenceNotes": "Trigonostigma heteromorpha, FishBase diagnostic axine wedge and real photo Trhet_u0.jpg; copper-salmon body, charcoal posterior triangle, orange dorsal, compact deep diamond and fork. Original stylized geometry.",
+      "ProposedVisualOnlyLengthStuds": 2.45,
+      "ActualVariantCount": 3,
+      "NativeVerified": false,
+      "CatalogSpeciesEnabled": false,
+      "ActualIndependentLODSurfaceProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_AllLODs_Verified.json",
+        "SHA256": "72ec2272513ac64729f16a57a23cb2d749f8e836bd04110022a84205aa94f02c",
+        "Bytes": 13778
+      },
+      "ActualOriginalEditableNearBlend": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A.blend",
+        "SHA256": "9389aa64e5de214382a1a7039acb95a5fa17967fda20b687e2fe171cdc0fa265",
+        "Bytes": 1305005
+      },
+      "ActualOriginalTextureSources": [
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/textures/Fish_HarlequinRasbora_A_BaseColor.png",
+          "SHA256": "bdb5edb77c47559128a15c68ce393780f663cd2bb0a2cf8fa93ec167247c1f0e",
+          "Bytes": 46615
+        },
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/textures/Fish_HarlequinRasbora_A_ORM.png",
+          "SHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+          "Bytes": 14725
+        }
+      ],
+      "ActualSourceArtistManifest": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_manifest.json",
+        "SHA256": "d82fcc05660f843eaabf450dcde6c4cfacd7eb13f113ed2bb9b5b0c5520157f6",
+        "Bytes": 7688
+      },
+      "ActualFreshRawGLBRender": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_Beauty.png",
+        "SHA256": "86dfd80001571365f753f647bb658645a5edba9287157c661c04ef2622becc71",
+        "Bytes": 684924
+      },
+      "ActualPreviewProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_ActualPreviewProof.json",
+        "SHA256": "b3b6f5fa2e868837cbaa4b41425cdea2d57715a3d8671616f62bf59bdb7de220",
+        "Bytes": 468
+      },
+      "ActualVariants": [
+        {
+          "ModelKey": "Fish_HarlequinRasbora_A",
+          "LOD": 0,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A.glb",
+            "SHA256": "e680621e232e426ef1779cdf5a3eae0bd223c44c07805d2e3933950cc1e3f53d",
+            "Bytes": 481636
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 2564,
+          "MaxIndividualMeshTriangles": 2564,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.450000047683716,
+            0.6684717833995819,
+            0.9728924632072449
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.2609706757564112,
+          "ActualFallbackSkin320PoseRadius": 1.2850664563428884,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 2.9838970555762985e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.2836215338316759,
+          "IntegratedEyeSharedPositions": 48,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_Verification.json",
+            "SHA256": "13e7325e854459e86f64799912173dd8633644d89ec6ad03ce447b7f6858223f",
+            "Bytes": 3858
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_EyeTopology_Verified.json",
+            "SHA256": "451a33ea69b8b59df61c2228d827420f027723fc13007185b6d6e7b19483977b",
+            "Bytes": 1356
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_RuntimeMotion_Verified.json",
+            "SHA256": "2e1cff2aae7f070870d03392984e8403a8f20a2dffcaad4d3773a1874fd9280f",
+            "Bytes": 1272
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_stats.json",
+            "SHA256": "f0170bf69d29238288b60d8ef301d032b6af878aa577bba38bccc0a0baf7ee49",
+            "Bytes": 2056
+          }
+        },
+        {
+          "ModelKey": "Fish_HarlequinRasbora_A_LOD1",
+          "LOD": 1,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD1.glb",
+            "SHA256": "11a56e8f8868de161a0781c527a1ae1ac10e580901781f2f381c52558ef0b696",
+            "Bytes": 358784
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1700,
+          "MaxIndividualMeshTriangles": 1700,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.450000047683716,
+            0.6684717833995819,
+            0.9728924632072449
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.2562607390202112,
+          "ActualFallbackSkin320PoseRadius": 1.2803874862488167,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 2.8146208821103517e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.2891427185426805,
+          "IntegratedEyeSharedPositions": 40,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD1_Verification.json",
+            "SHA256": "4a49a515f5ca1f122264e855b388003ea55ae61794144428ec2673852d21ef83",
+            "Bytes": 3862
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "ff82ec5348a71ba5b637c3b6b8131928ae26038e328821bb2731d7be6ec15f8b",
+            "Bytes": 1347
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "620f02af6a6f8143ca6f4f26eb828b72b7077c8b19b7774f232048240405de14",
+            "Bytes": 1277
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD1_stats.json",
+            "SHA256": "776da3ea8d9a5240f8d0a748637da7675479e52cef1e67c43f2c235525eab981",
+            "Bytes": 2061
+          }
+        },
+        {
+          "ModelKey": "Fish_HarlequinRasbora_A_LOD2",
+          "LOD": 2,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD2.glb",
+            "SHA256": "03557129a59ef174b5de2f10a2d67022312989c6f0989623236bf33226292fc4",
+            "Bytes": 299656
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1232,
+          "MaxIndividualMeshTriangles": 1232,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.450000047683716,
+            0.6684717833995819,
+            0.9668360948562622
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.2643805712972978,
+          "ActualFallbackSkin320PoseRadius": 1.2883552691757958,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 2.8322558081358243e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.2797407346888452,
+          "IntegratedEyeSharedPositions": 32,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD2_Verification.json",
+            "SHA256": "29e2c519a94ed7b0d2d1618db6a18594df69efd90bd2a9dff2f8e515048fe411",
+            "Bytes": 3858
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "4befe30e57710d0c6ccbfaad2e3c8081048b9c8074b036635aa5afd3332f4e55",
+            "Bytes": 1361
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "066493fdd66a04f05f9ed147a37c64802a67c05d423dc4258d3b9fc0fdf030d9",
+            "Bytes": 1276
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD2_stats.json",
+            "SHA256": "d9d7f1c361c5407bec45a54cb952239ef410ae78a380d8b04d150c6775a6e3e9",
+            "Bytes": 2061
+          }
+        }
+      ]
+    },
+    {
+      "ProposedArtFamilyName": "CHERRY_BARB",
+      "DisplayName": "Cherry Barb",
+      "ActualVisualAssetKey": "Fish_CherryBarb_A",
+      "ReferenceNotes": "Puntius titteya (Cherry barb); FishBase species and real side photo morphology, slender ruby male coloration, charcoal broken lateral stripe and small round fins. Original stylized source art.",
+      "ProposedVisualOnlyLengthStuds": 2.35,
+      "ActualVariantCount": 3,
+      "NativeVerified": false,
+      "CatalogSpeciesEnabled": false,
+      "ActualIndependentLODSurfaceProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_AllLODs_Verified.json",
+        "SHA256": "da6793efac156d40652f1fc5c086b0d6f771d325b161c10fc2ee8979a7960cf2",
+        "Bytes": 13575
+      },
+      "ActualOriginalEditableNearBlend": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A.blend",
+        "SHA256": "9d4448570290d729153185fbc8724048048169c53041c90ef62e8801cfda3391",
+        "Bytes": 1303145
+      },
+      "ActualOriginalTextureSources": [
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/textures/Fish_CherryBarb_A_BaseColor.png",
+          "SHA256": "77100899d226d9396ec59bddb5de3f405f574c9727bc2d544a37be10ac0176a3",
+          "Bytes": 40662
+        },
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/textures/Fish_CherryBarb_A_ORM.png",
+          "SHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+          "Bytes": 14725
+        }
+      ],
+      "ActualSourceArtistManifest": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_manifest.json",
+        "SHA256": "7b49f343066408dd6559e8b61d1b43ebb71fb3dbb2257c0645fcebf88cb8aaba",
+        "Bytes": 7521
+      },
+      "ActualFreshRawGLBRender": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_Beauty.png",
+        "SHA256": "4363e5e0d177d41609f51bd84089788440ff091b01c3de252383f8e1e6fff211",
+        "Bytes": 650379
+      },
+      "ActualPreviewProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_ActualPreviewProof.json",
+        "SHA256": "2eb8ddd5c83a31f63f3c13d64770eb7a9c90890b716bbe927c606c2c9a4f8c13",
+        "Bytes": 438
+      },
+      "ActualVariants": [
+        {
+          "ModelKey": "Fish_CherryBarb_A",
+          "LOD": 0,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A.glb",
+            "SHA256": "c510d3bb54e1b9b160a80a18d851b6bf327dfcc01b24b5d9199a8e9387a7e3eb",
+            "Bytes": 472396
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 2564,
+          "MaxIndividualMeshTriangles": 2564,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.3486948013305664,
+            0.5774833559989929,
+            0.6941148638725281
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.1935651459857277,
+          "ActualFallbackSkin320PoseRadius": 1.21694986176354,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 3.4655036245064533e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.36399911543530705,
+          "IntegratedEyeSharedPositions": 48,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_Verification.json",
+            "SHA256": "1aa92423e4d277c3dafcb3dcc0df7e39e04b4b5d549849654e98e22912f4b8ff",
+            "Bytes": 3791
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_EyeTopology_Verified.json",
+            "SHA256": "5874382cc6289ffc5a748f65650660422958b3c428234239f54b09eb449f09b4",
+            "Bytes": 1350
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_RuntimeMotion_Verified.json",
+            "SHA256": "385fcbffa61e36aad1ac5c7b3cdb3e5e4144c9edd29bbeac3cd720f49a69a80c",
+            "Bytes": 1258
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_stats.json",
+            "SHA256": "9ad7183186c9e3adfb78cf91b3b5cf7d0fd7cedbfb8ea226a05d5fc4632c804b",
+            "Bytes": 2009
+          }
+        },
+        {
+          "ModelKey": "Fish_CherryBarb_A_LOD1",
+          "LOD": 1,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_LOD1.glb",
+            "SHA256": "d018d04603427e677ba88911de9d44c678ea1abed9bb4bd9738989360e383b4f",
+            "Bytes": 352572
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1788,
+          "MaxIndividualMeshTriangles": 1788,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.3486948013305664,
+            0.5774833559989929,
+            0.6897079050540924
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.1935651459857277,
+          "ActualFallbackSkin320PoseRadius": 1.21694986176354,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 3.232599573588517e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.36399911543530705,
+          "IntegratedEyeSharedPositions": 48,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_LOD1_Verification.json",
+            "SHA256": "05e8f1032448dc8acfd364ccb1f24d16901472cc2f1cef9af324ffc6600cdf1d",
+            "Bytes": 3796
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "de8e6799e6c192cf9d9b1f8d8d6c8a7b0da0a7e5252168c654d10af407f98fd0",
+            "Bytes": 1355
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "37013d86e8d57425ff7b97606ff0d122e7efc1550537fd1d4a47e809957b596c",
+            "Bytes": 1245
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_LOD1_stats.json",
+            "SHA256": "9eca33f2c6c7a74ebbd79425bc513aad6756351df7be90d227d12050cc3ac98d",
+            "Bytes": 2013
+          }
+        },
+        {
+          "ModelKey": "Fish_CherryBarb_A_LOD2",
+          "LOD": 2,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_LOD2.glb",
+            "SHA256": "9e3916031e4465318d184d63f0df182c1213fe15ce461bcb911e70c071daeec6",
+            "Bytes": 289088
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1140,
+          "MaxIndividualMeshTriangles": 1140,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.350000262260437,
+            0.5774833559989929,
+            0.6941148340702057
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.1995635972340963,
+          "ActualFallbackSkin320PoseRadius": 1.22279842738823,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 3.8860078620784973e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.3570978079981728,
+          "IntegratedEyeSharedPositions": 24,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_LOD2_Verification.json",
+            "SHA256": "51dc1de754c5f73866e46f0933ccc6a8475ee848a7b4970dbafd4eb3a8a36c27",
+            "Bytes": 3795
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "bb5ec0e2c6430e98b47de07d27479cf977327836a490d8437a71f1b11f382034",
+            "Bytes": 1339
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "a11081d5bb9141f5f307ff222e7f193ad361f46f1e5b4f12981ca7d03bfa78c9",
+            "Bytes": 1245
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_LOD2_stats.json",
+            "SHA256": "fa35b6fee10da2585e2a9700984c20622869f6ff810c76014f001d46d9d41765",
+            "Bytes": 2014
+          }
+        }
+      ]
+    },
+    {
+      "ProposedArtFamilyName": "KUHLI_LOACH",
+      "DisplayName": "Kuhli Loach",
+      "ActualVisualAssetKey": "Fish_KuhliLoach_A",
+      "ReferenceNotes": "Pangio kuhlii, FishBase elongated head/body and 6\u201310 dark bars, real reference photo; orange-gold narrow saddles, dark coffee body bands, small rounded caudal and tiny connected mouth barbels. Original nonboss starter visual.",
+      "ProposedVisualOnlyLengthStuds": 2.92,
+      "ActualVariantCount": 3,
+      "NativeVerified": false,
+      "CatalogSpeciesEnabled": false,
+      "ActualIndependentLODSurfaceProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_AllLODs_Verified.json",
+        "SHA256": "9ab0517e15c507f1ed4c92f8fb8a78ad09c408034c0641af92fd0a1061cf9bdc",
+        "Bytes": 13607
+      },
+      "ActualOriginalEditableNearBlend": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A.blend",
+        "SHA256": "0ad05c2c6d79e562fa3d36cb8bf6dc6e172d6341309b94bf28c6af9d3b5d9719",
+        "Bytes": 1417677
+      },
+      "ActualOriginalTextureSources": [
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/textures/Fish_KuhliLoach_A_BaseColor.png",
+          "SHA256": "8eeb85218735504d6cb60b9f2393f09a99935a86fff1cb54799f28b33e880be1",
+          "Bytes": 65565
+        },
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/textures/Fish_KuhliLoach_A_ORM.png",
+          "SHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+          "Bytes": 14725
+        }
+      ],
+      "ActualSourceArtistManifest": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_manifest.json",
+        "SHA256": "105e72cfa27fa63d56c9c5064794b23259a8e6f67d86fa117784d9d94e9b89c7",
+        "Bytes": 7539
+      },
+      "ActualFreshRawGLBRender": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_Beauty.png",
+        "SHA256": "880cd7b43f96084f9412ba04d60026c7a449746fd441d80da9974de2208bf5dc",
+        "Bytes": 611354
+      },
+      "ActualPreviewProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_ActualPreviewProof.json",
+        "SHA256": "2e7f553ff741904856d98a1072e0bd2698f16f5eab0008d7b5196443d5083729",
+        "Bytes": 438
+      },
+      "ActualVariants": [
+        {
+          "ModelKey": "Fish_KuhliLoach_A",
+          "LOD": 0,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A.glb",
+            "SHA256": "8539ee64155544fdabf6f0f97b8368c8a52d3a8568c2c298d0c34834d5d60f28",
+            "Bytes": 585072
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 3068,
+          "MaxIndividualMeshTriangles": 3068,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.920000195503235,
+            0.5915535390377045,
+            0.491258829832077
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.4604933369882318,
+          "ActualFallbackSkin320PoseRadius": 1.4895934901495302,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 4.427125122527916e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.04227963393983858,
+          "IntegratedEyeSharedPositions": 48,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_Verification.json",
+            "SHA256": "46a467ffaf9a9b2bb1ff3ad330519d1450a1f80f09d16dea655be887bee6a875",
+            "Bytes": 3801
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_EyeTopology_Verified.json",
+            "SHA256": "389f7be463297cc5c099b90b4022aa6671a2fa2e7f315242988935ed805c66fb",
+            "Bytes": 1350
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_RuntimeMotion_Verified.json",
+            "SHA256": "3b7aaecdb263464ea8ecba43cb8f867d699aa55e74caad212ec82d17ce734df9",
+            "Bytes": 1241
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_stats.json",
+            "SHA256": "58708d02e970a0eee9219912764386837d8f4b88f7559426a5b6b4474eb74720",
+            "Bytes": 2002
+          }
+        },
+        {
+          "ModelKey": "Fish_KuhliLoach_A_LOD1",
+          "LOD": 1,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_LOD1.glb",
+            "SHA256": "ab115d73810f8518c690ba922e74b061a7c03c71b24a8b13b3d81d99dc5da1f1",
+            "Bytes": 446020
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 2156,
+          "MaxIndividualMeshTriangles": 2156,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.920000195503235,
+            0.5915535390377045,
+            0.491258829832077
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.4604933369882318,
+          "ActualFallbackSkin320PoseRadius": 1.4896331928719324,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 4.716682036030107e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.042232784727403994,
+          "IntegratedEyeSharedPositions": 48,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_LOD1_Verification.json",
+            "SHA256": "3f3d8e3277a1f7bb81ecdb04a1398fdab7a7c521f52b22c77d777208431c2252",
+            "Bytes": 3806
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "1258d14b0ba91a799a8508e63d41465ec4b34a947bb4ceefc9255557bd4317be",
+            "Bytes": 1355
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "0def45329ae39d3b34cb24e3d69caeb207ce6c4ed16999d22f381c995abb305d",
+            "Bytes": 1246
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_LOD1_stats.json",
+            "SHA256": "4af5fc56058af732fdd2de64727d032dad4cbdc31a7e0ebfb8322435bfdf6aa7",
+            "Bytes": 2007
+          }
+        },
+        {
+          "ModelKey": "Fish_KuhliLoach_A_LOD2",
+          "LOD": 2,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_LOD2.glb",
+            "SHA256": "1e789763c6ca56174884dae5ac5c7c767273c30bd1ef290af25fa23fb5d21942",
+            "Bytes": 355300
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1440,
+          "MaxIndividualMeshTriangles": 1440,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.920000195503235,
+            0.5915535390377045,
+            0.49104858934879303
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.4604933369882318,
+          "ActualFallbackSkin320PoseRadius": 1.489690497149562,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 4.409852974570626e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.04216516567980122,
+          "IntegratedEyeSharedPositions": 32,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_LOD2_Verification.json",
+            "SHA256": "9341a1e74375ec8b9297a2fa75e49393a82679515647706fbbd974578c222d49",
+            "Bytes": 3808
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "82eb9341dfd8b2fb59bd269b897600d9e7ba1f5db33b26ed2c4342c6ade07d00",
+            "Bytes": 1353
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "56f9c97d28c86cc479dbc9ec3b524560690eadc550df89b8bb3a27b312a0ea84",
+            "Bytes": 1245
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_LOD2_stats.json",
+            "SHA256": "9e1b0d49c810525576161d154f463e69da895fb324afbbf53230800135a64537",
+            "Bytes": 2007
+          }
+        }
+      ]
+    },
+    {
+      "ProposedArtFamilyName": "BRISTLENOSE_PLECO",
+      "DisplayName": "Pleco",
+      "ActualVisualAssetKey": "Fish_BristlenosePleco_A",
+      "ReferenceNotes": "Ancistrus cirrhosus styled bristlenose Loricariidae; FishBase freshwater demersal field guide and real photo flattened head, broad sucker-mouth underside, patterned dorsal, small anchored snout bristles. Original olive-sand palette and silhouette.",
+      "ProposedVisualOnlyLengthStuds": 2.66,
+      "ActualVariantCount": 3,
+      "NativeVerified": false,
+      "CatalogSpeciesEnabled": false,
+      "ActualIndependentLODSurfaceProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_AllLODs_Verified.json",
+        "SHA256": "933b838b92e65db729438c77d165018593f76b4b938dc8683d221848bad2d6ba",
+        "Bytes": 13827
+      },
+      "ActualOriginalEditableNearBlend": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A.blend",
+        "SHA256": "4f26f2b81d0a93fa13fb3973094fc994e6668b5df007ea83087d87430e3afeb1",
+        "Bytes": 1477237
+      },
+      "ActualOriginalTextureSources": [
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/textures/Fish_BristlenosePleco_A_BaseColor.png",
+          "SHA256": "057074ea5ee2496fac35051567350cde4b962f91eb282e0821906ade4d83276c",
+          "Bytes": 85013
+        },
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/textures/Fish_BristlenosePleco_A_ORM.png",
+          "SHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+          "Bytes": 14725
+        }
+      ],
+      "ActualSourceArtistManifest": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_manifest.json",
+        "SHA256": "5033a01924c402cb48403acd240ab67854525c0f9e158478d80c63b2662094da",
+        "Bytes": 7953
+      },
+      "ActualFreshRawGLBRender": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_Beauty.png",
+        "SHA256": "f48bfbae59da115ec33d44e9680eb683f79271481df762e08958f55e086952eb",
+        "Bytes": 670829
+      },
+      "ActualPreviewProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_ActualPreviewProof.json",
+        "SHA256": "e1f2db22381eda697124fd6bf6fb359fc96cdcbc49f5df695046b7696b8adf40",
+        "Bytes": 468
+      },
+      "ActualVariants": [
+        {
+          "ModelKey": "Fish_BristlenosePleco_A",
+          "LOD": 0,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A.glb",
+            "SHA256": "2648d723d149fd5d262ded7299b104b8026f9098c84d20cc21df2ff38545aa4e",
+            "Bytes": 596612
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 2932,
+          "MaxIndividualMeshTriangles": 2932,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.6600000858306885,
+            1.543980896472931,
+            0.9895199835300446
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.360280712154235,
+          "ActualFallbackSkin320PoseRadius": 1.3865916709195896,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 4.0412182599541157e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.1638217806311686,
+          "IntegratedEyeSharedPositions": 40,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_Verification.json",
+            "SHA256": "a4e7e718b4b3fd31294054afa690ed360dbb73649d96668d0a4118a40bc85bcd",
+            "Bytes": 3874
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_EyeTopology_Verified.json",
+            "SHA256": "eda47d1f95821c744333d908b40003dfd77fccf4e343d6261efa97ae76b43e0b",
+            "Bytes": 1356
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_RuntimeMotion_Verified.json",
+            "SHA256": "51a5a37b01328362f46f0db65f1febaf2478feba9c2224f95e6dfda1075aad1f",
+            "Bytes": 1254
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_stats.json",
+            "SHA256": "d28e3fda25bdb3c02647c53af3447279f5f854da8586add495650bf83746349d",
+            "Bytes": 2133
+          }
+        },
+        {
+          "ModelKey": "Fish_BristlenosePleco_A_LOD1",
+          "LOD": 1,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_LOD1.glb",
+            "SHA256": "0b4ef04b32adb81226a7bef6ec5c8d5ebb2f75714ea820d62797823bd1c1d121",
+            "Bytes": 433132
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1788,
+          "MaxIndividualMeshTriangles": 1788,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.6600000858306885,
+            1.543980896472931,
+            0.987115889787674
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.3576023744733159,
+          "ActualFallbackSkin320PoseRadius": 1.383886706038947,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 4.0412182599541157e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.16701363919032675,
+          "IntegratedEyeSharedPositions": 32,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_LOD1_Verification.json",
+            "SHA256": "60ef0065a00a9a7aa8e1ab3601f6df39d13aa5486a44dec24379c6bcbec2cb05",
+            "Bytes": 3879
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "d4c89e82159813b1d594a9a0f3ca9c1a641242354845baf4b65fd6acc5393095",
+            "Bytes": 1361
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "80207627e3e0efd4b8b584a75559aab201ab064f29996ecd1505e8c0272e2b2a",
+            "Bytes": 1258
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_LOD1_stats.json",
+            "SHA256": "faa4d94e3332ff29ee0baa77528faa88322935041d0a6b80f560c119b8ff1116",
+            "Bytes": 2137
+          }
+        },
+        {
+          "ModelKey": "Fish_BristlenosePleco_A_LOD2",
+          "LOD": 2,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_LOD2.glb",
+            "SHA256": "2c4bd60ab1b4fff8938486754d560507eb642096f0f7c959c5d3f7296f89ab6b",
+            "Bytes": 376740
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1412,
+          "MaxIndividualMeshTriangles": 1412,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.6600000858306885,
+            1.543980896472931,
+            0.9895199835300446
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.3657318613432163,
+          "ActualFallbackSkin320PoseRadius": 1.391862681827395,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 4.0412182599541157e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.15760198775995815,
+          "IntegratedEyeSharedPositions": 32,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_LOD2_Verification.json",
+            "SHA256": "b1096db49f58e0e55f5b9c988b71e4bd56a6fd8f83ed1e546449cf2694c9800d",
+            "Bytes": 3879
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "546a56edbaba2a01dc865b252674c37d78cc32c7191f49584ddf7dbfebdc7607",
+            "Bytes": 1361
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "7c7ce897cdd5428e9ad18d6b1fce48ef6d4c0e8b1a5fb65ce2b3dcdb672aa6f3",
+            "Bytes": 1258
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_LOD2_stats.json",
+            "SHA256": "a0a8842d5b5bc596ce111855af46741631b5c12506e6caad322ab889f754bb62",
+            "Bytes": 2138
+          }
+        }
+      ]
+    },
+    {
+      "ProposedArtFamilyName": "GREEN_SWORDTAIL",
+      "DisplayName": "Swordtail",
+      "ActualVisualAssetKey": "Fish_GreenSwordtail_A",
+      "ReferenceNotes": "Xiphophorus hellerii wild-type male; FishBase morphology exact long lower caudal appendage, olive-green body and red lateral stripe; original blade silhouette and gold-black edge. Not a weapon or game attack.",
+      "ProposedVisualOnlyLengthStuds": 2.77,
+      "ActualVariantCount": 3,
+      "NativeVerified": false,
+      "CatalogSpeciesEnabled": false,
+      "ActualIndependentLODSurfaceProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_AllLODs_Verified.json",
+        "SHA256": "a4c3c626822e9d6928ebead02f74096d592cd415895e71b246e7a1a2098f927c",
+        "Bytes": 13670
+      },
+      "ActualOriginalEditableNearBlend": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A.blend",
+        "SHA256": "3706bc96c5c439a25c95ab1dc1dd85ba53d63b019aca445f709f0ee183bd0643",
+        "Bytes": 1282493
+      },
+      "ActualOriginalTextureSources": [
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/textures/Fish_GreenSwordtail_A_BaseColor.png",
+          "SHA256": "968fe0b3dd428a996d5fc7dca1eb677bb0f8ca79b98bdcde0acc3a81f97ecea8",
+          "Bytes": 40645
+        },
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/textures/Fish_GreenSwordtail_A_ORM.png",
+          "SHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+          "Bytes": 14725
+        }
+      ],
+      "ActualSourceArtistManifest": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_manifest.json",
+        "SHA256": "3b703c672b7c1364573f4c4d0b57267a369e358b9e5726d71d244b55e55f4917",
+        "Bytes": 7687
+      },
+      "ActualFreshRawGLBRender": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_Beauty.png",
+        "SHA256": "fe512a4aa0cb010f47451b0ea6a9002cb7b104a8692290a6640f7f6a7636fd61",
+        "Bytes": 647284
+      },
+      "ActualPreviewProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_ActualPreviewProof.json",
+        "SHA256": "f1792e4d9b299980aa16c054f8d13bc355582710d8ca898cde4092826c52c30d",
+        "Bytes": 458
+      },
+      "ActualVariants": [
+        {
+          "ModelKey": "Fish_GreenSwordtail_A",
+          "LOD": 0,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A.glb",
+            "SHA256": "a0734f821dc3084ef8fec6cd2634a2960a9b7103856ca64a986afacac5a130d9",
+            "Bytes": 474780
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 2564,
+          "MaxIndividualMeshTriangles": 2564,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.7700002193450928,
+            0.5492309033870697,
+            0.9792691767215729
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.464888640651276,
+          "ActualFallbackSkin320PoseRadius": 1.4913493427228097,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 3.136373164351452e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.04020772790336902,
+          "IntegratedEyeSharedPositions": 48,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_Verification.json",
+            "SHA256": "ba7ed5684e30f336078027e8862c7df82fb55edbd95c1d87dff62ac9218fc804",
+            "Bytes": 3826
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_EyeTopology_Verified.json",
+            "SHA256": "8b8b07ba63bea1e9d193e279c2b2966a7cdb10e26222a0f928f69b3ae0d2db02",
+            "Bytes": 1354
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_RuntimeMotion_Verified.json",
+            "SHA256": "bcf4878f821ea48e17051bb29af90161b947cd92957d039997d2816dba7963f2",
+            "Bytes": 1250
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_stats.json",
+            "SHA256": "6e97526ace46fcfa8d5ebec591174b20bff9ef6884d878bb4aa57efdfa137ce2",
+            "Bytes": 2058
+          }
+        },
+        {
+          "ModelKey": "Fish_GreenSwordtail_A_LOD1",
+          "LOD": 1,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_LOD1.glb",
+            "SHA256": "c958e55b5f138cbefc47a3e2acdbdf8930b6c78e022e7be2fcc28beac6ae81e8",
+            "Bytes": 353444
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1788,
+          "MaxIndividualMeshTriangles": 1788,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.7700002193450928,
+            0.5492309033870697,
+            0.9696108996868134
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.464888640651276,
+          "ActualFallbackSkin320PoseRadius": 1.4913493427228097,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 3.136373164351452e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.04020772790336902,
+          "IntegratedEyeSharedPositions": 48,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_LOD1_Verification.json",
+            "SHA256": "8352906f41061e46b170417592a6b96fa9dbd83dfd4a8e2b837e365e8d0a9262",
+            "Bytes": 3822
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "c73b3821aac4b7d4fc0b648e8717eb04e7849af55fa82ace90cac8a5c2574630",
+            "Bytes": 1359
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "4556542f2a4dbc52c5682f5b42c20e0d45a63ab5b8ba8247c517101ca479dbe1",
+            "Bytes": 1254
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_LOD1_stats.json",
+            "SHA256": "86a657df82659f8c41d11cc4fcd95277988641df889c6d0cfbf0c61ba34c8f26",
+            "Bytes": 2062
+          }
+        },
+        {
+          "ModelKey": "Fish_GreenSwordtail_A_LOD2",
+          "LOD": 2,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_LOD2.glb",
+            "SHA256": "fa8a035f5b7cb7652b65a0b5b7bfeeab840659f47d57303e29d4900ada6228b3",
+            "Bytes": 294652
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1324,
+          "MaxIndividualMeshTriangles": 1324,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.756633162498474,
+            0.5492309033870697,
+            0.98128741979599
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.4657851780389743,
+          "ActualFallbackSkin320PoseRadius": 1.4925590123908887,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 3.068337030585072e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.03878031769503565,
+          "IntegratedEyeSharedPositions": 40,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_LOD2_Verification.json",
+            "SHA256": "94d8ab0183058225a7727168ab66c91aad0e9bf16cfee52f18dba5ff96066b26",
+            "Bytes": 3822
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "2533ed93cd6c348d2b03be892771a5c24f4852e2a35b47ac08bdd36137d8be59",
+            "Bytes": 1359
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "b22734517e9e7493c4cfaae2175bc954a7163652c6b7a044d02841e468a9e72e",
+            "Bytes": 1254
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_LOD2_stats.json",
+            "SHA256": "0ccf7f6d01ebe225cca7c8b9cc3f150ddf186d6fa6a15c8d2bb8a57b2c260162",
+            "Bytes": 2062
+          }
+        }
+      ]
+    },
+    {
+      "ProposedArtFamilyName": "MARBLED_HATCHETFISH",
+      "DisplayName": "Hatchetfish",
+      "ActualVisualAssetKey": "Fish_MarbledHatchetfish_A",
+      "ReferenceNotes": "Carnegiella strigata marbled freshwater hatchetfish, FishBase and real profile photo: straight upper spine, conspicuous deep anterior ventral keel, long wing-like high pectorals, silver-cream/dark marble bands. Original stylized source art.",
+      "ProposedVisualOnlyLengthStuds": 2.28,
+      "ActualVariantCount": 3,
+      "NativeVerified": false,
+      "CatalogSpeciesEnabled": false,
+      "ActualIndependentLODSurfaceProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_AllLODs_Verified.json",
+        "SHA256": "158b0c4926be37e600b997b733a9e209231571bb4a02cd719b0d93bc7bd385c2",
+        "Bytes": 13909
+      },
+      "ActualOriginalEditableNearBlend": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A.blend",
+        "SHA256": "278e05ca27bfe1741f4862baa70f187a51384e45d8cb95a7a0ae44ecb0d5f726",
+        "Bytes": 1332577
+      },
+      "ActualOriginalTextureSources": [
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/textures/Fish_MarbledHatchetfish_A_BaseColor.png",
+          "SHA256": "f4b0b4e2743024e9b49b54c399b5100ca4c77e3b6808a0a6ddbf421ff0e893c6",
+          "Bytes": 63160
+        },
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/textures/Fish_MarbledHatchetfish_A_ORM.png",
+          "SHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+          "Bytes": 14725
+        }
+      ],
+      "ActualSourceArtistManifest": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_manifest.json",
+        "SHA256": "34108ccfbcfaa888a1d8099eb8704ddd14a7920b918f126e8ccc3be9c910623f",
+        "Bytes": 8013
+      },
+      "ActualFreshRawGLBRender": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_Beauty.png",
+        "SHA256": "b7f204b3aa817e38930d190bfde6f7f055ea4b03e6acc349678d00b788af7c03",
+        "Bytes": 691104
+      },
+      "ActualPreviewProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_ActualPreviewProof.json",
+        "SHA256": "9ae6012c16d5cebb999614e0705b329739d2705198d866a47cc507eb68c3d444",
+        "Bytes": 478
+      },
+      "ActualVariants": [
+        {
+          "ModelKey": "Fish_MarbledHatchetfish_A",
+          "LOD": 0,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A.glb",
+            "SHA256": "8f618d38087fb6ec86f8a9f5866c1ed14258388c4fc58aa3d343c493db4e88ae",
+            "Bytes": 502736
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 2652,
+          "MaxIndividualMeshTriangles": 2652,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.280000329017639,
+            1.1271341443061829,
+            0.8734462559223175
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.168250497478021,
+          "ActualFallbackSkin320PoseRadius": 1.190773042799786,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 2.9338389776632087e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.3948877618125368,
+          "IntegratedEyeSharedPositions": 56,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_Verification.json",
+            "SHA256": "a47dd715c01ca1b66f2f69341ff6f2197c0ce39ddedd8ae317aa9f311738370b",
+            "Bytes": 3898
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_EyeTopology_Verified.json",
+            "SHA256": "bbd3998f954363601990eae6ada8fb4365c4d4dce698995b1d31b8c67689947e",
+            "Bytes": 1358
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_RuntimeMotion_Verified.json",
+            "SHA256": "912a79f6b17180cc868d9b60e187b7fa937cde88c478447333cdcf9532ee9e22",
+            "Bytes": 1257
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_stats.json",
+            "SHA256": "a7687cfcebab239c043824c56fa3aac5f03da1dd5ef38627ccf907eb750f235a",
+            "Bytes": 2154
+          }
+        },
+        {
+          "ModelKey": "Fish_MarbledHatchetfish_A_LOD1",
+          "LOD": 1,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_LOD1.glb",
+            "SHA256": "f3db3d15d8edb1a676f2117a1a8da6948afd112da09d6fea6f46768d15d3328b",
+            "Bytes": 379044
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1700,
+          "MaxIndividualMeshTriangles": 1700,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.280000329017639,
+            1.1271341443061829,
+            0.8753574788570404
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.1677432280763709,
+          "ActualFallbackSkin320PoseRadius": 1.1902178931997325,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 2.705814535682509e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.3955428383405999,
+          "IntegratedEyeSharedPositions": 40,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_LOD1_Verification.json",
+            "SHA256": "96cde9e6789ac933c1742075237135d277e4497fe1a6dd33cd6c652cca596dd2",
+            "Bytes": 3905
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "c71a6dae264fc2b60f1671f623fb0bca32a1fcc09eab69105760ec86b7d11a48",
+            "Bytes": 1349
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "074505e3c5ad851ce3a2aabd60bda8bd74979ee05d1202bc634c0f98666ffe85",
+            "Bytes": 1262
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_LOD1_stats.json",
+            "SHA256": "0b599a63ba0e3bd45fa22643ac8c226400c6b2b3e76cc2e3e996d7d14be94d5d",
+            "Bytes": 2158
+          }
+        },
+        {
+          "ModelKey": "Fish_MarbledHatchetfish_A_LOD2",
+          "LOD": 2,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_LOD2.glb",
+            "SHA256": "ed3b124d59ae747edbed440015a97fa17c53d297cf778bb9a204fbd9a9a3fe71",
+            "Bytes": 319868
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1232,
+          "MaxIndividualMeshTriangles": 1232,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.280000329017639,
+            1.1271341443061829,
+            0.8629762828350067
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.174141463319439,
+          "ActualFallbackSkin320PoseRadius": 1.1964959517108698,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 2.8623798336023204e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.38813472929745796,
+          "IntegratedEyeSharedPositions": 32,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "OPAQUE",
+            "NativeMaterialParityVerified": false
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_LOD2_Verification.json",
+            "SHA256": "fba1f0cecb482e1e83af8c312ed3c79f4d38a428b473593972bf9472673b827e",
+            "Bytes": 3905
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "92c8b0d5d379e7dba1e226c61410caeb27402818ea5840f11ffd8c6daaccc695",
+            "Bytes": 1351
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "e191d34fc14af22bd79ef8bebb8b2ffd161067a5541bd5477a572a9d6d09623e",
+            "Bytes": 1263
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_LOD2_stats.json",
+            "SHA256": "7a79c94d1928f4b5878b1e64c0e14e3fd4d56be1f35aef71185c644c97046026",
+            "Bytes": 2160
+          }
+        }
+      ]
+    },
+    {
+      "ProposedArtFamilyName": "INDIAN_GLASSFISH",
+      "DisplayName": "Glassfish",
+      "ActualVisualAssetKey": "Fish_IndianGlassfish_A",
+      "ReferenceNotes": "Parambassis ranga freshwater/brackish glassfish, FishBase habitat and real near-transparent profile photograph; narrow pale silver diamond, distinct paired dorsal silhouettes, pale teal edges, subtle intentional translucent skin with actual body/eye topology. Native alpha parity pending, no live spawn.",
+      "ProposedVisualOnlyLengthStuds": 2.47,
+      "ActualVariantCount": 3,
+      "NativeVerified": false,
+      "CatalogSpeciesEnabled": false,
+      "ActualIndependentLODSurfaceProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_AllLODs_Verified.json",
+        "SHA256": "0655f1d0009637e3235296f2a2049393c292c550f723f3b111348e73379ca4bf",
+        "Bytes": 13656
+      },
+      "ActualOriginalEditableNearBlend": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A.blend",
+        "SHA256": "78a9662ef9c90dad1a9f2df0c92b3d42f986fadd009ad247691618cc32f55617",
+        "Bytes": 1368857
+      },
+      "ActualOriginalTextureSources": [
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/textures/Fish_IndianGlassfish_A_BaseColor.png",
+          "SHA256": "ddeaccd0e441b535a1409ab866e9b8ebacfac63679646ac42b30aaaeddd561e4",
+          "Bytes": 64339
+        },
+        {
+          "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/textures/Fish_IndianGlassfish_A_ORM.png",
+          "SHA256": "86f37677634c1dffcb90fb716e1e6eba9bbbf218a30c930568cb94e2cf8fa2fe",
+          "Bytes": 14725
+        }
+      ],
+      "ActualSourceArtistManifest": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_manifest.json",
+        "SHA256": "a83b035ad6c79f1995741fcc7e634a259042144aa6ebb2e623a096b2da01f981",
+        "Bytes": 8081
+      },
+      "ActualFreshRawGLBRender": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_Beauty.png",
+        "SHA256": "8497a41b0465a7bfaf51492015d9c38c7560b54d464c8a397f0dfa638e427e4d",
+        "Bytes": 704369
+      },
+      "ActualPreviewProof": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_ActualPreviewProof.json",
+        "SHA256": "c08e55ed2767da87a817bd493cd683b10e627509d07df2622d7dbecbeb5a6174",
+        "Bytes": 463
+      },
+      "ActualVariants": [
+        {
+          "ModelKey": "Fish_IndianGlassfish_A",
+          "LOD": 0,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A.glb",
+            "SHA256": "336b31b36d7e59100bc07cf5735520eee7c93d46e2429276434b20a5457e5288",
+            "Bytes": 527896
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 2736,
+          "MaxIndividualMeshTriangles": 2736,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.470000147819519,
+            0.5710211396217346,
+            1.225119948387146
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.2654241966232638,
+          "ActualFallbackSkin320PoseRadius": 1.289753963094311,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 4.159019345658341e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.27809027586499746,
+          "IntegratedEyeSharedPositions": 48,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "BLEND",
+            "NativeMaterialParityVerified": false,
+            "ActualEmbeddedRGBAAlphaRange8bit": [
+              133,
+              255
+            ],
+            "ActualAlphaModeIsNotRuntimeProof": true
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_Verification.json",
+            "SHA256": "5d1751d05e04b35cd11ad9ac457cc3e6bff0e5ea4d549c04af2228700b5eef77",
+            "Bytes": 3815
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_EyeTopology_Verified.json",
+            "SHA256": "81b7f58d7ab442b6931a4c211ba44d77811af4fd26f658bc90142a73e1b154ab",
+            "Bytes": 1355
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_RuntimeMotion_Verified.json",
+            "SHA256": "2fa7c2334e62a4e712a2588c35c488cdaa3dda6d3a846e11aefc030de10d44ef",
+            "Bytes": 1250
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_stats.json",
+            "SHA256": "4e1402de7fb72c2ce73fee10d3cdbda0365e36c515707ddd35b97d5d81998744",
+            "Bytes": 2157
+          }
+        },
+        {
+          "ModelKey": "Fish_IndianGlassfish_A_LOD1",
+          "LOD": 1,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_LOD1.glb",
+            "SHA256": "41d74f0e57fe41ad2e9f6ea5e2356cbf096047b117a02412aa002af4b83df87c",
+            "Bytes": 395836
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1880,
+          "MaxIndividualMeshTriangles": 1880,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.470000147819519,
+            0.5710211396217346,
+            1.2179691791534424
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.2654241966232638,
+          "ActualFallbackSkin320PoseRadius": 1.289753963094311,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 3.773592320343273e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.27809027586499746,
+          "IntegratedEyeSharedPositions": 48,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "BLEND",
+            "NativeMaterialParityVerified": false,
+            "ActualEmbeddedRGBAAlphaRange8bit": [
+              133,
+              255
+            ],
+            "ActualAlphaModeIsNotRuntimeProof": true
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_LOD1_Verification.json",
+            "SHA256": "04d4122c2a870d2bfc6c1385954b53fc92f29f3dc6750c52c849309b0e85b6e8",
+            "Bytes": 3822
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_LOD1_EyeTopology_Verified.json",
+            "SHA256": "847e0dadf41a85c14bb0a3be9efbd2d06ee4048b94661b77e24fd5de4fcf5152",
+            "Bytes": 1360
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_LOD1_RuntimeMotion_Verified.json",
+            "SHA256": "18708e5adc2efb73c449826989b25ec0faefe97ef6f1c9a3cb48e14d17a437ae",
+            "Bytes": 1254
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_LOD1_stats.json",
+            "SHA256": "213da44b70014d80908db2c4c3d9a47604935be9907787db1bfd7cf798724c3c",
+            "Bytes": 2162
+          }
+        },
+        {
+          "ModelKey": "Fish_IndianGlassfish_A_LOD2",
+          "LOD": 2,
+          "RawGLB": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_LOD2.glb",
+            "SHA256": "5387a1f2cba5df5551e46fa7a808da89c4f0de0881f266867704b99fb4a20be0",
+            "Bytes": 333832
+          },
+          "ActualMeshLeaves": 1,
+          "ActualTriangles": 1392,
+          "MaxIndividualMeshTriangles": 1392,
+          "ActualBoneCount": 14,
+          "ActualRecognizedMotionBoneCount": 12,
+          "ActualRestDimsBlenderXYZ": [
+            2.470000147819519,
+            0.5710211396217346,
+            1.225119948387146
+          ],
+          "ActualMaxAuthoredAnimatedRadius": 1.2639890935719982,
+          "ActualFallbackSkin320PoseRadius": 1.2883908082770472,
+          "ActualFallbackPoses": 320,
+          "ActualBlenderFullyEvaluatedCrossChecks": 10,
+          "ActualFullVertexMatrixEvaluationMaxError": 3.794821684947859e-07,
+          "MaxActualAuthoredClipLoopClosure": 0.0,
+          "TrueLargestSourceGuppyVisualClearance": 0.27969879854936863,
+          "IntegratedEyeSharedPositions": 40,
+          "ActualEyeVisibilitySideFractions": [
+            1.0,
+            1.0
+          ],
+          "ActualRawGLTFAlpha": {
+            "Mode": "BLEND",
+            "NativeMaterialParityVerified": false,
+            "ActualEmbeddedRGBAAlphaRange8bit": [
+              133,
+              255
+            ],
+            "ActualAlphaModeIsNotRuntimeProof": true
+          },
+          "ActualCleanReimportProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_LOD2_Verification.json",
+            "SHA256": "93c1387134ae484a3dc184a056614d3413721631ec28d8964615a3ea353c4e71",
+            "Bytes": 3820
+          },
+          "ActualEyeTopologyProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_LOD2_EyeTopology_Verified.json",
+            "SHA256": "1c4a28af409554444191e339bdf93237d7fc3ad9704bb95c7d25e546d6b09ae5",
+            "Bytes": 1360
+          },
+          "ActualRuntimeFallbackMotionProof": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_LOD2_RuntimeMotion_Verified.json",
+            "SHA256": "ebc5f264947bb04f4c984475e9a13434a1e6fe61e13bb5c2f95e1c5df4be59de",
+            "Bytes": 1256
+          },
+          "ActualAuthoredStats": {
+            "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_LOD2_stats.json",
+            "SHA256": "6c3d5bceada47dbf228c1f2f50946ab011dae9a79c512f9b61144efd52862ec2",
+            "Bytes": 2162
+          }
+        }
+      ]
+    }
+  ],
+  "ExactSourceAndProofFiles": [
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/source/starter_specs.py",
+      "SHA256": "c34908619a781ee5e9543f65e2daf877f8c5ba47c7f2a03ece4cdb9bc93ae420",
+      "Bytes": 8503
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/source/make_starter_derivative.py",
+      "SHA256": "98a88fb6262bcdf7ff2af3b8ab130721004c995cdb1685d4693951257f05bd68",
+      "Bytes": 9638
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/source/build_creatures.py",
+      "SHA256": "33830c2439d4109a053a8a5815b8a56b93b397aeada6b49479350d224df09885",
+      "Bytes": 67589
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/source/verify_creatures.py",
+      "SHA256": "47a6df80465b5e5c17b1fc2fd3534e532269027af88ff46482df1171f363eb56",
+      "Bytes": 8986
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/source/verify_eye_topology.py",
+      "SHA256": "db4609debdb9bcd15661d32d6a9055d9eed25eebade9230f889159a0abce49a8",
+      "Bytes": 4043
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/source/verify_native_motion.py",
+      "SHA256": "f59d3b1461bf2956f2166beee24d21b8679060df383a1d521e7da71749dc27cf",
+      "Bytes": 5257
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/source/verify_starter_runtime_skin_fast.py",
+      "SHA256": "0a7a7757127d4b1e1e32f96df450ec8398900a8e8990f0377caa6d9a5f2603ca",
+      "Bytes": 5917
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/source/verify_prospective_guppy_visual_envelope.luau",
+      "SHA256": "48af02ae0f7ed08cbff8a654d6e0b6d8746837704a27684a552891e18c7ad5d9",
+      "Bytes": 3681
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/source/render_actual_raw_starter_previews.py",
+      "SHA256": "8981d5aee1adbaceea9e53cefcf58173347855643bb12aba2bd761775b477132",
+      "Bytes": 1681
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/source/create_final_starter_contact_and_manifest.py",
+      "SHA256": "793ff525e6b895275e13b7c179afaa92ee78cc50b00c6862681ed31313474448",
+      "Bytes": 8928
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/STARTER_FISH_MORPHOLOGY_SOURCE_NOTES.md",
+      "SHA256": "d49790e87b57b94f30c3de07fb956d965a14c80814b56391373f8bd36683dfa5",
+      "Bytes": 5465
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/reports/STARTER_GUPPY_VISUAL_GEOMETRY_SOURCE_PROOF.json",
+      "SHA256": "83f5eeef9959a7d795dcf80436054de8eda30dcf342a03bdb086daaaeb965774",
+      "Bytes": 12937
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/reports/StarterFreshwaterFish_Seven_Actual_ContactProof.json",
+      "SHA256": "f631876720053f6df3f16c419d417acde14d2cf38bf818ec300923289a5787dd",
+      "Bytes": 3341
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_RuntimeMotion_FullBlenderReference.json",
+      "SHA256": "6a21370eb40f0b9debb78f91e69939cf76780b6290dc63f3642902d7e5769af7",
+      "Bytes": 744
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD1_RuntimeMotion_FullBlenderReference.json",
+      "SHA256": "7116362751bfb98b2948a6b48128a18515b3f28407a822edd0ca2569daf5c853",
+      "Bytes": 760
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD2_RuntimeMotion_FullBlenderReference.json",
+      "SHA256": "918165f103107c4c4f8e45212a39afb5a3b94925ef89d77508c0f62aa18f2904",
+      "Bytes": 761
+    },
+    {
+      "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_RuntimeMotion_FullBlenderReference.json",
+      "SHA256": "c7843db83e52cd204ee98339e3a54f9b8df545a91cea3dda6dd441478f0ba68d",
+      "Bytes": 755
+    }
+  ]
+}

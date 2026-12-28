@@ -1,0 +1,137 @@
+{
+  "file": "Fish_NeonTetra_A_LOD2.glb",
+  "sha256": "3b270da1b069721c46f52b9104e39dacb673b74d9eef1e6bfd04c8973ceb976e",
+  "triangles": 1392,
+  "largest_mesh": 1392,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 2667,
+  "max_influences": 3,
+  "max_weight_error": 4.377216100692749e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 4176,
+  "rest_dims_Blender_X_Y_Z": [
+    2.549999952316284,
+    0.5771089792251587,
+    0.8410553634166718
+  ],
+  "rest_min": [
+    -1.274999976158142,
+    -0.28855451941490173,
+    -0.36006417870521545
+  ],
+  "rest_max": [
+    1.274999976158142,
+    0.28855445981025696,
+    0.4809911847114563
+  ],
+  "actual_runtime_normalize": 1.0000000186994966,
+  "max_animated_radius": 1.3226115606027784,
+  "canonical_radius_limit": 1.3885694076998816,
+  "max_animated_vertical_half": 0.4810133666340204,
+  "embedded_images": 1,
+  "animations": [
+    {
+      "clip": "Fish_NeonTetra_A_Active_Fish_NeonTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        9.600000381469727
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.871733511529761,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.3118280963033522,
+      "pose_vertical_half_studs": 0.48097828929991415
+    },
+    {
+      "clip": "Fish_NeonTetra_A_Cruise_Fish_NeonTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        10.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5926661055142521,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.317726148997286,
+      "pose_vertical_half_studs": 0.4809711665447303
+    },
+    {
+      "clip": "Fish_NeonTetra_A_Escape_Fish_NeonTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        8.800000190734863
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.9517099573042548,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.3095611178193403,
+      "pose_vertical_half_studs": 0.4809781998929453
+    },
+    {
+      "clip": "Fish_NeonTetra_A_Recovery_Fish_NeonTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        14.40000057220459
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.31720166730339805,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.3213719849699208,
+      "pose_vertical_half_studs": 0.4810088664832557
+    },
+    {
+      "clip": "Fish_NeonTetra_A_Restraint_Fish_NeonTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        12.80000114440918
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.7354416454718521,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.3149462456655596,
+      "pose_vertical_half_studs": 0.480972954684107
+    },
+    {
+      "clip": "Fish_NeonTetra_A_Stunned_Fish_NeonTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        17.600000381469727
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.07898882373174,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.3226115606027784,
+      "pose_vertical_half_studs": 0.4810133666340204
+    },
+    {
+      "clip": "Fish_NeonTetra_A_Tell_Fish_NeonTetra_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        17.600000381469727
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.46919540410153204,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.3198198493552906,
+      "pose_vertical_half_studs": 0.480989196950112
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

@@ -1,0 +1,237 @@
+{
+  "species": "INDIAN_GLASSFISH",
+  "axis": "Blender +X nose,+Z up; GLB +X nose,+Y up",
+  "canonicalLength": 2.47,
+  "canonicalRadius": 0.56,
+  "ProposedVisualOnlyEnvelopeNotCatalogStats": true,
+  "NativeGlassAlphaParityPending": true,
+  "originalReference": "Parambassis ranga freshwater/brackish glassfish, FishBase habitat and real near-transparent profile photograph; narrow pale silver diamond, distinct paired dorsal silhouettes, pale teal edges, subtle intentional translucent skin with actual body/eye topology. Native alpha parity pending, no live spawn.",
+  "variants": [
+    {
+      "triangles": 2736,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 2,
+      "animations": [
+        "Fish_IndianGlassfish_A_Active",
+        "Fish_IndianGlassfish_A_Cruise",
+        "Fish_IndianGlassfish_A_Escape",
+        "Fish_IndianGlassfish_A_Recovery",
+        "Fish_IndianGlassfish_A_Restraint",
+        "Fish_IndianGlassfish_A_Stunned",
+        "Fish_IndianGlassfish_A_Tell"
+      ],
+      "bytes": 527896,
+      "sha256": "336b31b36d7e59100bc07cf5735520eee7c93d46e2429276434b20a5457e5288",
+      "variant": "Fish_IndianGlassfish_A",
+      "restBounds": {
+        "min": [
+          -1.2350000143051147,
+          -0.2855105698108673,
+          -0.5285800099372864
+        ],
+        "max": [
+          1.2350000143051147,
+          0.2855105698108673,
+          0.6965399980545044
+        ],
+        "dimensions": [
+          2.4700000286102295,
+          0.5710211396217346,
+          1.2251200079917908
+        ]
+      },
+      "periods": {
+        "Fish_IndianGlassfish_A_Cruise": 0.5666666666666667,
+        "Fish_IndianGlassfish_A_Tell": 0.9666666666666667,
+        "Fish_IndianGlassfish_A_Active": 0.5,
+        "Fish_IndianGlassfish_A_Escape": 0.4666666666666667,
+        "Fish_IndianGlassfish_A_Recovery": 0.8,
+        "Fish_IndianGlassfish_A_Stunned": 0.9666666666666667,
+        "Fish_IndianGlassfish_A_Restraint": 0.7
+      },
+      "sourceMethod": "Parambassis ranga freshwater/brackish glassfish, FishBase habitat and real near-transparent profile photograph; narrow pale silver diamond, distinct paired dorsal silhouettes, pale teal edges, subtle intentional translucent skin with actual body/eye topology. Native alpha parity pending, no live spawn.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            0.9653285145759583,
+            0.1296931654214859,
+            0.1481780707836151
+          ],
+          "outwardNormal": [
+            0.2843545079231262,
+            0.9100852012634277,
+            0.3014754056930542
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            0.9653285145759583,
+            -0.1296931654214859,
+            0.1481780707836151
+          ],
+          "outwardNormal": [
+            0.2843545079231262,
+            -0.9100852012634277,
+            0.3014754056930542
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ]
+    },
+    {
+      "triangles": 1880,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 2,
+      "animations": [
+        "Fish_IndianGlassfish_A_Active",
+        "Fish_IndianGlassfish_A_Cruise",
+        "Fish_IndianGlassfish_A_Escape",
+        "Fish_IndianGlassfish_A_Recovery",
+        "Fish_IndianGlassfish_A_Restraint",
+        "Fish_IndianGlassfish_A_Stunned",
+        "Fish_IndianGlassfish_A_Tell"
+      ],
+      "bytes": 395836,
+      "sha256": "41d74f0e57fe41ad2e9f6ea5e2356cbf096047b117a02412aa002af4b83df87c",
+      "variant": "Fish_IndianGlassfish_A_LOD1",
+      "restBounds": {
+        "min": [
+          -1.2350000143051147,
+          -0.2855105698108673,
+          -0.5214292407035828
+        ],
+        "max": [
+          1.2350000143051147,
+          0.2855105698108673,
+          0.6965399980545044
+        ],
+        "dimensions": [
+          2.4700000286102295,
+          0.5710211396217346,
+          1.2179692387580872
+        ]
+      },
+      "periods": {
+        "Fish_IndianGlassfish_A_Cruise": 0.5666666666666667,
+        "Fish_IndianGlassfish_A_Tell": 0.9666666666666667,
+        "Fish_IndianGlassfish_A_Active": 0.5,
+        "Fish_IndianGlassfish_A_Escape": 0.4666666666666667,
+        "Fish_IndianGlassfish_A_Recovery": 0.8,
+        "Fish_IndianGlassfish_A_Stunned": 0.9666666666666667,
+        "Fish_IndianGlassfish_A_Restraint": 0.7
+      },
+      "sourceMethod": "Parambassis ranga freshwater/brackish glassfish, FishBase habitat and real near-transparent profile photograph; narrow pale silver diamond, distinct paired dorsal silhouettes, pale teal edges, subtle intentional translucent skin with actual body/eye topology. Native alpha parity pending, no live spawn.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            0.9653285145759583,
+            0.1296931654214859,
+            0.1481780707836151
+          ],
+          "outwardNormal": [
+            0.2843545079231262,
+            0.9100852012634277,
+            0.3014754056930542
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            0.9653285145759583,
+            -0.1296931654214859,
+            0.1481780707836151
+          ],
+          "outwardNormal": [
+            0.2843545079231262,
+            -0.9100852012634277,
+            0.3014754056930542
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ]
+    },
+    {
+      "triangles": 1392,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 2,
+      "animations": [
+        "Fish_IndianGlassfish_A_Active",
+        "Fish_IndianGlassfish_A_Cruise",
+        "Fish_IndianGlassfish_A_Escape",
+        "Fish_IndianGlassfish_A_Recovery",
+        "Fish_IndianGlassfish_A_Restraint",
+        "Fish_IndianGlassfish_A_Stunned",
+        "Fish_IndianGlassfish_A_Tell"
+      ],
+      "bytes": 333832,
+      "sha256": "5387a1f2cba5df5551e46fa7a808da89c4f0de0881f266867704b99fb4a20be0",
+      "variant": "Fish_IndianGlassfish_A_LOD2",
+      "restBounds": {
+        "min": [
+          -1.2350000143051147,
+          -0.2855105698108673,
+          -0.5285800099372864
+        ],
+        "max": [
+          1.2350000143051147,
+          0.2855105698108673,
+          0.6965399980545044
+        ],
+        "dimensions": [
+          2.4700000286102295,
+          0.5710211396217346,
+          1.2251200079917908
+        ]
+      },
+      "periods": {
+        "Fish_IndianGlassfish_A_Cruise": 0.5666666666666667,
+        "Fish_IndianGlassfish_A_Tell": 0.9666666666666667,
+        "Fish_IndianGlassfish_A_Active": 0.5,
+        "Fish_IndianGlassfish_A_Escape": 0.4666666666666667,
+        "Fish_IndianGlassfish_A_Recovery": 0.8,
+        "Fish_IndianGlassfish_A_Stunned": 0.9666666666666667,
+        "Fish_IndianGlassfish_A_Restraint": 0.7
+      },
+      "sourceMethod": "Parambassis ranga freshwater/brackish glassfish, FishBase habitat and real near-transparent profile photograph; narrow pale silver diamond, distinct paired dorsal silhouettes, pale teal edges, subtle intentional translucent skin with actual body/eye topology. Native alpha parity pending, no live spawn.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            0.9653285145759583,
+            0.1296931654214859,
+            0.1481780707836151
+          ],
+          "outwardNormal": [
+            0.2843545079231262,
+            0.9100852012634277,
+            0.3014754056930542
+          ],
+          "sharedBoundaryVertexCount": 20
+        },
+        {
+          "surfacePoint": [
+            0.9653285145759583,
+            -0.1296931654214859,
+            0.1481780707836151
+          ],
+          "outwardNormal": [
+            0.2843545079231262,
+            -0.9100852012634277,
+            0.3014754056930542
+          ],
+          "sharedBoundaryVertexCount": 20
+        }
+      ]
+    }
+  ],
+  "note": "Local source only; actual Blender reimport/skin/animation test and Studio validation pending."
+}

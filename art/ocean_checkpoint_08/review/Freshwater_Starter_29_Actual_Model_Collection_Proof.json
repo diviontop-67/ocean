@@ -1,0 +1,683 @@
+{
+  "sourceOnly": true,
+  "nativeVerified": false,
+  "sourcePixelsOnly": true,
+  "checks": 378,
+  "familyCount": 29,
+  "actualSourceRasterCount": 19,
+  "artistManifestSHA256": {
+    "starter_fish_original": "82d949085bc3911b7087c24ed8ddd3be769535a62b744355012abc89eece785d",
+    "starter_fish_helm": "b79b322f3370a9375ac353913729243675ac2fb9826826e91fbe8ebc30ab1175",
+    "creatures_starter_specialty": "cf31b1df0087746a6890c0c520a4f7c9b3a15850dd084ac0a50cb82cc7468c9f",
+    "freshwater_starter_specialists": "69b935415f2a38ac37c5dc62a951667e1eb857843761bc7daf9276c36e55c620"
+  },
+  "rawProofSHA256": "a8dfd07ac2d5be01bcfe4acacc8f341bed2d918216ee764177878323dd4066db",
+  "imageSHA256": "7f7ce0cf8caf4149d8a6f9e288117e72047fe5d954cf0559d17746c9f27a40cc",
+  "orderedEntries": [
+    {
+      "name": "Neon Tetra",
+      "artist": "starter_fish_original",
+      "key": "Fish_NeonTetra_A",
+      "nearRawGLBSHA256": "646a0cc127148ca28d450be2626344ae4f0f072ae759619274983e4bddd2efab",
+      "sourceRaster": "starter_fish_original/preview/StarterFish_AllEleven_ACTUAL.png",
+      "sourceRasterSHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+      "actualMeshProjectedBox": [
+        125,
+        246,
+        378,
+        332
+      ],
+      "sourceCropLTRB": [
+        110,
+        231,
+        393,
+        347
+      ],
+      "pasteLTRB": [
+        47,
+        190,
+        513,
+        381
+      ]
+    },
+    {
+      "name": "Zebra Danio",
+      "artist": "starter_fish_original",
+      "key": "Fish_ZebraDanio_A",
+      "nearRawGLBSHA256": "d2a1c1f693622828ec58b7d78f8e9b5bcbfb1772ebf6dd80ac810c33501b46aa",
+      "sourceRaster": "starter_fish_original/preview/StarterFish_AllEleven_ACTUAL.png",
+      "sourceRasterSHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+      "actualMeshProjectedBox": [
+        962,
+        240,
+        1269,
+        340
+      ],
+      "sourceCropLTRB": [
+        947,
+        225,
+        1284,
+        355
+      ],
+      "pasteLTRB": [
+        557,
+        196,
+        1023,
+        376
+      ]
+    },
+    {
+      "name": "Pencilfish",
+      "artist": "creatures_starter_specialty",
+      "key": "Fish_DwarfPencilfish_A",
+      "nearRawGLBSHA256": "054344b3c5ca547d6cfc29d341938a3c09650360703ff3382cbc0d8ab06d7ef0",
+      "sourceRaster": "creatures_starter_specialty/models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_Beauty.png",
+      "sourceRasterSHA256": "b63fb660d664b41512aa53194279afd9a20c8a3febc3326cee66e2302a50fb9f",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        116,
+        241,
+        1030,
+        526
+      ],
+      "pasteLTRB": [
+        1067,
+        213,
+        1533,
+        358
+      ]
+    },
+    {
+      "name": "Cherry Barb",
+      "artist": "starter_fish_helm",
+      "key": "Fish_CherryBarb_A",
+      "nearRawGLBSHA256": "c510d3bb54e1b9b160a80a18d851b6bf327dfcc01b24b5d9199a8e9387a7e3eb",
+      "sourceRaster": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_Beauty.png",
+      "sourceRasterSHA256": "4363e5e0d177d41609f51bd84089788440ff091b01c3de252383f8e1e6fff211",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        50,
+        141,
+        853,
+        447
+      ],
+      "pasteLTRB": [
+        1577,
+        197,
+        2043,
+        375
+      ]
+    },
+    {
+      "name": "Rasbora",
+      "artist": "starter_fish_helm",
+      "key": "Fish_HarlequinRasbora_A",
+      "nearRawGLBSHA256": "e680621e232e426ef1779cdf5a3eae0bd223c44c07805d2e3933950cc1e3f53d",
+      "sourceRaster": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_Beauty.png",
+      "sourceRasterSHA256": "86dfd80001571365f753f647bb658645a5edba9287157c661c04ef2622becc71",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        49,
+        99,
+        853,
+        482
+      ],
+      "pasteLTRB": [
+        2087,
+        175,
+        2553,
+        397
+      ]
+    },
+    {
+      "name": "Platy",
+      "artist": "starter_fish_original",
+      "key": "Fish_SunsetPlaty_A",
+      "nearRawGLBSHA256": "2be5ad4298445ed65c3e34e08d6ce1c77a378eaff32aa8b0ef4ac98c961caf5f",
+      "sourceRaster": "starter_fish_original/preview/StarterFish_AllEleven_ACTUAL.png",
+      "sourceRasterSHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+      "actualMeshProjectedBox": [
+        1401,
+        222,
+        1694,
+        360
+      ],
+      "sourceCropLTRB": [
+        1386,
+        207,
+        1709,
+        375
+      ],
+      "pasteLTRB": [
+        47,
+        525,
+        513,
+        767
+      ]
+    },
+    {
+      "name": "Tiger Barb",
+      "artist": "starter_fish_original",
+      "key": "Fish_TigerBarb_A",
+      "nearRawGLBSHA256": "f1ff8bcc1df909be9e8a80ce91ef34d88adae4bbcd2d998e1432aecaae9950de",
+      "sourceRaster": "starter_fish_original/preview/StarterFish_AllEleven_ACTUAL.png",
+      "sourceRasterSHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+      "actualMeshProjectedBox": [
+        525,
+        580,
+        842,
+        735
+      ],
+      "sourceCropLTRB": [
+        510,
+        565,
+        857,
+        750
+      ],
+      "pasteLTRB": [
+        557,
+        522,
+        1023,
+        770
+      ]
+    },
+    {
+      "name": "Guppy",
+      "artist": "starter_fish_original",
+      "key": "Fish_FancyGuppy_A",
+      "nearRawGLBSHA256": "f18d2a305be458110df55fcd64a77d8c4a11291c84daaaa995c347f5a0df8c72",
+      "sourceRaster": "starter_fish_original/preview/StarterFish_AllEleven_ACTUAL.png",
+      "sourceRasterSHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+      "actualMeshProjectedBox": [
+        542,
+        198,
+        825,
+        381
+      ],
+      "sourceCropLTRB": [
+        527,
+        183,
+        840,
+        396
+      ],
+      "pasteLTRB": [
+        1109,
+        516,
+        1491,
+        776
+      ]
+    },
+    {
+      "name": "Swordtail",
+      "artist": "starter_fish_helm",
+      "key": "Fish_GreenSwordtail_A",
+      "nearRawGLBSHA256": "a0734f821dc3084ef8fec6cd2634a2960a9b7103856ca64a986afacac5a130d9",
+      "sourceRaster": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_Beauty.png",
+      "sourceRasterSHA256": "fe512a4aa0cb010f47451b0ea6a9002cb7b104a8692290a6640f7f6a7636fd61",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        50,
+        140,
+        853,
+        457
+      ],
+      "pasteLTRB": [
+        1577,
+        554,
+        2043,
+        738
+      ]
+    },
+    {
+      "name": "Molly",
+      "artist": "starter_fish_original",
+      "key": "Fish_SailfinMolly_A",
+      "nearRawGLBSHA256": "33745b2905077c1bcf4e40d2a5047c50cc8c79ccb51670dd66cc44a61f4a7807",
+      "sourceRaster": "starter_fish_original/preview/StarterFish_AllEleven_ACTUAL.png",
+      "sourceRasterSHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+      "actualMeshProjectedBox": [
+        80,
+        563,
+        423,
+        749
+      ],
+      "sourceCropLTRB": [
+        65,
+        548,
+        438,
+        764
+      ],
+      "pasteLTRB": [
+        2095,
+        516,
+        2544,
+        776
+      ]
+    },
+    {
+      "name": "Rainbowfish",
+      "artist": "starter_fish_original",
+      "key": "Fish_BoesemanRainbowfish_A",
+      "nearRawGLBSHA256": "1abb014acd721bfc26c1d4ca36470021cac8c0d8e3c3ba09119b54b10e4f409a",
+      "sourceRaster": "starter_fish_original/preview/StarterFish_AllEleven_ACTUAL.png",
+      "sourceRasterSHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+      "actualMeshProjectedBox": [
+        500,
+        936,
+        867,
+        1110
+      ],
+      "sourceCropLTRB": [
+        485,
+        921,
+        882,
+        1125
+      ],
+      "pasteLTRB": [
+        47,
+        886,
+        513,
+        1125
+      ]
+    },
+    {
+      "name": "Honey Gourami",
+      "artist": "starter_fish_original",
+      "key": "Fish_HoneyGourami_A",
+      "nearRawGLBSHA256": "2699d40665625554bad5d5645627d6ed75019ca9d362f65d933fab5359922fe1",
+      "sourceRaster": "starter_fish_original/preview/StarterFish_AllEleven_ACTUAL.png",
+      "sourceRasterSHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+      "actualMeshProjectedBox": [
+        1404,
+        575,
+        1692,
+        741
+      ],
+      "sourceCropLTRB": [
+        1389,
+        560,
+        1707,
+        756
+      ],
+      "pasteLTRB": [
+        579,
+        876,
+        1001,
+        1136
+      ]
+    },
+    {
+      "name": "Sparkling Gourami",
+      "artist": "creatures_starter_specialty",
+      "key": "Fish_SparklingGourami_A",
+      "nearRawGLBSHA256": "0b795d09d3dd16abba4ea7d263f93154d73e51d282f95f638b9b34f9890330c1",
+      "sourceRaster": "creatures_starter_specialty/models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_Beauty.png",
+      "sourceRasterSHA256": "4ee1eb2d40835153efb096df3734837d9b01a90fc5df4161bab6795d7f89ef59",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        108,
+        187,
+        1031,
+        657
+      ],
+      "pasteLTRB": [
+        1067,
+        887,
+        1533,
+        1124
+      ]
+    },
+    {
+      "name": "Betta",
+      "artist": "starter_fish_original",
+      "key": "Fish_CrownfanBetta_A",
+      "nearRawGLBSHA256": "b62363529310cc62b18f5c7be9fd8de4d0fdc23f433734071ec514a4257b9438",
+      "sourceRaster": "starter_fish_original/preview/StarterFish_AllEleven_ACTUAL.png",
+      "sourceRasterSHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+      "actualMeshProjectedBox": [
+        80,
+        892,
+        423,
+        1153
+      ],
+      "sourceCropLTRB": [
+        65,
+        877,
+        438,
+        1168
+      ],
+      "pasteLTRB": [
+        1643,
+        876,
+        1976,
+        1136
+      ]
+    },
+    {
+      "name": "Discus",
+      "artist": "starter_fish_original",
+      "key": "Fish_RubyDiscus_A",
+      "nearRawGLBSHA256": "142f4afef1387d51ca46f27664da248299729635f0f55be093421e069ce18e2d",
+      "sourceRaster": "starter_fish_original/preview/StarterFish_AllEleven_ACTUAL.png",
+      "sourceRasterSHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+      "actualMeshProjectedBox": [
+        952,
+        900,
+        1279,
+        1148
+      ],
+      "sourceCropLTRB": [
+        937,
+        885,
+        1294,
+        1163
+      ],
+      "pasteLTRB": [
+        2153,
+        876,
+        2487,
+        1136
+      ]
+    },
+    {
+      "name": "Black Skirt Tetra",
+      "artist": "creatures_starter_specialty",
+      "key": "Fish_BlackSkirtTetra_A",
+      "nearRawGLBSHA256": "7f3203263f94a3cfd5a4bd8f8d098e90fd6affb817b383b323002dc666aed023",
+      "sourceRaster": "creatures_starter_specialty/models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_Beauty.png",
+      "sourceRasterSHA256": "5c06ad55df1dcbcf8a021ce6001feef94e9bf047aa7e63acf13d8afc707a0f5d",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        109,
+        46,
+        1031,
+        746
+      ],
+      "pasteLTRB": [
+        109,
+        1236,
+        451,
+        1496
+      ]
+    },
+    {
+      "name": "Glassfish",
+      "artist": "starter_fish_helm",
+      "key": "Fish_IndianGlassfish_A",
+      "nearRawGLBSHA256": "336b31b36d7e59100bc07cf5735520eee7c93d46e2429276434b20a5457e5288",
+      "sourceRaster": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_Beauty.png",
+      "sourceRasterSHA256": "8497a41b0465a7bfaf51492015d9c38c7560b54d464c8a397f0dfa638e427e4d",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        49,
+        65,
+        853,
+        504
+      ],
+      "pasteLTRB": [
+        557,
+        1239,
+        1023,
+        1493
+      ]
+    },
+    {
+      "name": "Glass Catfish",
+      "artist": "freshwater_starter_specialists",
+      "key": "Fish_GlassCatfish_A",
+      "nearRawGLBSHA256": "18d4d4089099e56bcfbaefd37ad249f50c5e47d351dfc918db190d725010156d",
+      "sourceRaster": "freshwater_starter_specialists/previews/Actual_GlassCatfish.png",
+      "sourceRasterSHA256": "2b10609f0b898ee065e5f47bad78b0d4f880e190d8a4124093b5258cf0b794ba",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        78,
+        101,
+        682,
+        310
+      ],
+      "pasteLTRB": [
+        1067,
+        1285,
+        1533,
+        1446
+      ]
+    },
+    {
+      "name": "Hatchetfish",
+      "artist": "starter_fish_helm",
+      "key": "Fish_MarbledHatchetfish_A",
+      "nearRawGLBSHA256": "8f618d38087fb6ec86f8a9f5866c1ed14258388c4fc58aa3d343c493db4e88ae",
+      "sourceRaster": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_Beauty.png",
+      "sourceRasterSHA256": "b7f204b3aa817e38930d190bfde6f7f055ea4b03e6acc349678d00b788af7c03",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        49,
+        146,
+        853,
+        535
+      ],
+      "pasteLTRB": [
+        1577,
+        1253,
+        2043,
+        1478
+      ]
+    },
+    {
+      "name": "Butterflyfish",
+      "artist": "creatures_starter_specialty",
+      "key": "Fish_FreshwaterButterflyfish_A",
+      "nearRawGLBSHA256": "c6582c7ae5e6a99b7ff680786dd22e97d7e6403b209cbc32f16f7519bc794fa7",
+      "sourceRaster": "creatures_starter_specialty/models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_Beauty.png",
+      "sourceRasterSHA256": "e05b424821c00c9321e4007d46ea63ac002c7fe3451592b5a1fc042bd6a95300",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        181,
+        140,
+        965,
+        782
+      ],
+      "pasteLTRB": [
+        2161,
+        1236,
+        2479,
+        1496
+      ]
+    },
+    {
+      "name": "Pufferfish",
+      "artist": "creatures_starter_specialty",
+      "key": "Fish_PeaPuffer_A",
+      "nearRawGLBSHA256": "47763e8eda78a6f2372c5ff92a9be3965bfc47ac9bfcedd678c6044078045f86",
+      "sourceRaster": "creatures_starter_specialty/models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_Beauty.png",
+      "sourceRasterSHA256": "b9aadceeb1b9f8cfde3f3be411fbb962f5ae2c56b8059c09305210df27aba653",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        103,
+        143,
+        1033,
+        649
+      ],
+      "pasteLTRB": [
+        47,
+        1599,
+        513,
+        1853
+      ]
+    },
+    {
+      "name": "Goldfish",
+      "artist": "freshwater_starter_specialists",
+      "key": "Fish_RanchuGoldfish_A",
+      "nearRawGLBSHA256": "48f4d293d5b92fa2a34991b9036dd3eead9a959ce45559a77a9b0fff478bc9c5",
+      "sourceRaster": "freshwater_starter_specialists/previews/Actual_Goldfish.png",
+      "sourceRasterSHA256": "730d3d1ef8d8170e2d77a565a98675b6e8bb8c9380e5f9910ef25121271d8c50",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        53,
+        24,
+        680,
+        400
+      ],
+      "pasteLTRB": [
+        573,
+        1596,
+        1007,
+        1856
+      ]
+    },
+    {
+      "name": "Koi",
+      "artist": "freshwater_starter_specialists",
+      "key": "Fish_JuvenileKoi_A",
+      "nearRawGLBSHA256": "c58b893bb71b2edde65ed225ecaf82796a45f95ee1d2372b712ad6c53f753885",
+      "sourceRaster": "freshwater_starter_specialists/previews/Actual_Koi.png",
+      "sourceRasterSHA256": "cf94f90c84cd127c32a0f4db8208766e4eab5bf7a604e42b05b9f7d515811003",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        76,
+        63,
+        679,
+        340
+      ],
+      "pasteLTRB": [
+        1067,
+        1619,
+        1533,
+        1833
+      ]
+    },
+    {
+      "name": "Gudgeon",
+      "artist": "creatures_starter_specialty",
+      "key": "Fish_PeacockGudgeon_A",
+      "nearRawGLBSHA256": "88337e7f9d7abf1dccb080abe0d4190b8bf3c1a6f2a6f0c191aa3e00ff13ecc7",
+      "sourceRaster": "creatures_starter_specialty/models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_Beauty.png",
+      "sourceRasterSHA256": "8cd4371139f9bae486c8a782ad7811c2ba0f7d8efde93bd2fcb7eb6340d1e6c3",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        111,
+        200,
+        1033,
+        593
+      ],
+      "pasteLTRB": [
+        1577,
+        1626,
+        2043,
+        1825
+      ]
+    },
+    {
+      "name": "Corydoras",
+      "artist": "starter_fish_original",
+      "key": "Fish_BronzeCorydoras_A",
+      "nearRawGLBSHA256": "178c3a7a9a233a90f6aadfbb65fb9af3daa034138726b785b75b2ebc2b32a489",
+      "sourceRaster": "starter_fish_original/preview/StarterFish_AllEleven_ACTUAL.png",
+      "sourceRasterSHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+      "actualMeshProjectedBox": [
+        954,
+        582,
+        1277,
+        734
+      ],
+      "sourceCropLTRB": [
+        939,
+        567,
+        1292,
+        749
+      ],
+      "pasteLTRB": [
+        2087,
+        1606,
+        2553,
+        1846
+      ]
+    },
+    {
+      "name": "Kuhli Loach",
+      "artist": "starter_fish_helm",
+      "key": "Fish_KuhliLoach_A",
+      "nearRawGLBSHA256": "8539ee64155544fdabf6f0f97b8368c8a52d3a8568c2c298d0c34834d5d60f28",
+      "sourceRaster": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_Beauty.png",
+      "sourceRasterSHA256": "880cd7b43f96084f9412ba04d60026c7a449746fd441d80da9974de2208bf5dc",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        49,
+        195,
+        853,
+        412
+      ],
+      "pasteLTRB": [
+        47,
+        2023,
+        513,
+        2149
+      ]
+    },
+    {
+      "name": "Pleco",
+      "artist": "starter_fish_helm",
+      "key": "Fish_BristlenosePleco_A",
+      "nearRawGLBSHA256": "2648d723d149fd5d262ded7299b104b8026f9098c84d20cc21df2ff38545aa4e",
+      "sourceRaster": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_Beauty.png",
+      "sourceRasterSHA256": "f48bfbae59da115ec33d44e9680eb683f79271481df762e08958f55e086952eb",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        49,
+        97,
+        857,
+        439
+      ],
+      "pasteLTRB": [
+        557,
+        1987,
+        1023,
+        2184
+      ]
+    },
+    {
+      "name": "Anchor Catfish",
+      "artist": "freshwater_starter_specialists",
+      "key": "Fish_DwarfAnchorCatfish_A",
+      "nearRawGLBSHA256": "3f7cc498d0238fc3dc65e307dd9cf5372a457f22bcc212afbd79f6350a56f3de",
+      "sourceRaster": "freshwater_starter_specialists/previews/Actual_AnchorCatfish.png",
+      "sourceRasterSHA256": "6c0a888d1c20fcfbc2a5d43f23b2ef7adbd0611130ea4e43e51aaf05c1b9ba10",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        78,
+        34,
+        678,
+        400
+      ],
+      "pasteLTRB": [
+        1087,
+        1956,
+        1513,
+        2216
+      ]
+    },
+    {
+      "name": "Hillstream Loach",
+      "artist": "freshwater_starter_specialists",
+      "key": "Fish_HillstreamLoach_A",
+      "nearRawGLBSHA256": "3e308def44402d02dc1a3787b7b363c053f6cfe7603d2e01a77384449e700864",
+      "sourceRaster": "freshwater_starter_specialists/previews/Actual_HillstreamLoach.png",
+      "sourceRasterSHA256": "968e4c50aa1c5dc11a5b6d5387345ab65a8e20c857c565a7e961c1abf8ce5c56",
+      "actualMeshProjectedBox": null,
+      "sourceCropLTRB": [
+        75,
+        0,
+        683,
+        400
+      ],
+      "pasteLTRB": [
+        1612,
+        1956,
+        2007,
+        2216
+      ]
+    }
+  ],
+  "note": "Source pixel cropping and interpolation only; normalized presentation, no current species or capture/loot policy."
+}

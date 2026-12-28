@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 import copy
+import struct, re
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -992,6 +993,116 @@ EXPECTED_FIXED_PATHS={
     'tests/test_v12_stylized_module_art.luau',
 }
 EXPECTED_FIXED_NEW_PATHS={'docs/overhaul/FIXED_FRAME_LOADOUTS.md'}
+
+# Selected original art checkpoint08 is add-only. The fixed-release ledger
+# and every earlier source/art manifest remain historical immutable bytes.
+ART08_BASE='30ac5a28356bad03c5175f6623a4b68ee63fbfa1'
+ART08_FIXED_SHA='3cd35f5c42ceea5b3a8326ca90fa40b4215e79f19dd31367a4937db0cbfeb021'
+ART08_PREFIX='art/ocean_checkpoint_08/'
+ART08_WITNESS='869b7ec8427e540092e643906b618b5d067df6aa1163f6527dc47c4ecdabcbf1'
+ART08_CHECKPOINT_SHA='3d067327aaf8cb699e05aacebea3e2ca50c92dafd53d9af312d81aab956bbecd'
+ART08_COUNT=838
+ART08_BYTES=167826330
+ART08_TEST_BASE={'tests/test_v12_audio_selection.py': {'SHA256': '03622fdbdcdbc6bae9905e52b6033dac6a59cb29795bc3425572a4442a4d0fb3', 'Bytes': 36543}, 'tests/test_v12_ui_selection.py': {'SHA256': 'afe8d3068331b081c06c689500b89bd2f3250e16e35d6791ab2520452b8f68d5', 'Bytes': 106156}}
+ART08_DOCUMENT=ROOT/'docs/overhaul/ART_CHECKPOINT_08_SUCCESSOR_MANIFEST.json'
+ART08_DOC=json.loads(ART08_DOCUMENT.read_text())
+
+def observe_art08():
+    # Inspect actual bytes once. No phantom paths, symlinks or generated cache
+    # exceptions inside the new checkpoint; previous tree policy preserved.
+    observed={};models={}
+    private=re.compile(rb'/workspace/|/home/agent/|libfile_[A-Za-z0-9_-]+|[Ss]entinel_[A-Za-z0-9_]+|sandbox:/|ccarenv_|[.]codex/|personal-root:v[0-9]+|file_000[0-9A-Za-z]{8,}|chatgpt[.]com/(?:c|share)/|(?:ghp_|github_pat_)[A-Za-z0-9_]{10,}')
+    for f in (ROOT/'art').rglob('*'):
+        relative=f.relative_to(ROOT).as_posix()
+        if relative.startswith(ART08_PREFIX):assert not f.is_symlink(),relative
+        if not f.is_file() or ('__pycache__' in f.parts and f.suffix=='.pyc' and not relative.startswith(ART08_PREFIX)):continue
+        assert not f.is_symlink() and f.resolve().is_relative_to(ROOT),relative
+        data=f.read_bytes();observed[relative]=(digest(data),len(data))
+        if relative.startswith(ART08_PREFIX):
+            assert not private.search(data),relative
+            if f.suffix=='.glb':
+                assert data[:4]==b'glTF' and struct.unpack_from('<I',data,4)[0]==2 and struct.unpack_from('<I',data,8)[0]==len(data)
+                n=struct.unpack_from('<I',data,12)[0];assert data[16:20]==b'JSON';g=json.loads(data[20:20+n]);acc=g['accessors'];triangles=[]
+                for mesh in g['meshes']:
+                    total=0
+                    for primitive in mesh['primitives']:
+                        assert primitive.get('mode',4)==4
+                        count=acc[primitive['indices']]['count'] if 'indices' in primitive else acc[primitive['attributes']['POSITION']]['count']
+                        assert count%3==0;total+=count//3
+                    triangles.append(total)
+                assert triangles and max(triangles)<20000,relative
+                models[relative]={'Triangles':sum(triangles),'MaxIndividualMeshTriangles':max(triangles),'MeshCount':len(triangles)}
+    return observed,models
+ART08_OBSERVED,ART08_MODELS=observe_art08()
+
+def exact_art08(doc,observed=ART08_OBSERVED,verify_override=None):
+    assert set(doc)=={'BaseCommit','HistoricalFixedSuccessorSHA256','Scope','BaseSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','ExactAddedArtWitnessSHA256','ExactAddedFileCount','ExactAddedBytes','CheckpointManifestSHA256','AddedArtFiles','VerificationDeltas','NativeStudioVerified','GameplayActivated'}
+    assert doc['BaseCommit']==ART08_BASE and doc['HistoricalFixedSuccessorSHA256']==ART08_FIXED_SHA and doc['Scope']
+    assert digest((ROOT/'docs/overhaul/FIXED_FRAME_LOADOUT_SUCCESSOR_MANIFEST.json').read_bytes())==ART08_FIXED_SHA
+    assert doc['BaseSourceTree']==FIXED_BASESOURCETREE and doc['BaseAssetTree']==FIXED_BASEASSETTREE and doc['BaseArtTree']==FIXED_BASEARTTREE and doc['BaseExtraMediaTree']==FIXED_BASEEXTRAMEDIATREE
+    assert doc['NativeStudioVerified'] is False and doc['GameplayActivated'] is False
+    assert doc['ExactAddedArtWitnessSHA256']==ART08_WITNESS and doc['CheckpointManifestSHA256']==ART08_CHECKPOINT_SHA and doc['ExactAddedFileCount']==ART08_COUNT and doc['ExactAddedBytes']==ART08_BYTES
+    assert all(set(r)=={'Path','SHA256','Bytes'} for r in doc['AddedArtFiles'])
+    added={r['Path']:r for r in doc['AddedArtFiles']};assert len(added)==len(doc['AddedArtFiles'])==ART08_COUNT
+    assert set(added)=={p for p in observed if p.startswith(ART08_PREFIX)}
+    witness=hashlib.sha256();size=0
+    for path,row in sorted(added.items()):
+        assert path.startswith(ART08_PREFIX) and Path(path).as_posix()==path and '..' not in Path(path).parts and '\\' not in path
+        assert observed.get(path)==(row['SHA256'],row['Bytes']),path
+        witness.update(path.encode()+b'\0'+row['SHA256'].encode()+b'\0'+str(row['Bytes']).encode()+b'\n');size+=row['Bytes']
+    assert witness.hexdigest()==ART08_WITNESS and size==ART08_BYTES
+    assert added[ART08_PREFIX+'MANIFEST.json']['SHA256']==ART08_CHECKPOINT_SHA
+    # Reconstruct the exact 1,035 old art files, including bytes and original
+    # path/hash witness. Removing a prior file or masquerading as an add fails.
+    old=hashlib.sha256();count=total=0
+    for path,(h,n) in sorted(observed.items()):
+        if path in added:continue
+        old.update(path.encode()+b'\0'+h.encode()+b'\n');count+=1;total+=n
+    assert {'Files':count,'Bytes':total,'SHA256':old.hexdigest()}==FIXED_BASEARTTREE
+    changes=doc['VerificationDeltas'];assert all(set(r)=={'Path','BaseSHA256','BaseBytes','SHA256','Bytes','Reason'} for r in changes)
+    by={r['Path']:r for r in changes};assert len(by)==len(changes)==2 and set(by)==set(ART08_TEST_BASE)
+    for p,row in by.items():
+        assert (row['BaseSHA256'],row['BaseBytes'])==(ART08_TEST_BASE[p]['SHA256'],ART08_TEST_BASE[p]['Bytes']) and row['Reason'] and row['SHA256']!=row['BaseSHA256']
+        data=verify_override[p] if verify_override and p in verify_override else (ROOT/p).read_bytes()
+        assert (digest(data),len(data))==(row['SHA256'],row['Bytes']),p
+    return added,by
+ART08_ADDED,ART08_VERIFIER=exact_art08(ART08_DOC)
+art08_checkpoint=json.loads((ROOT/(ART08_PREFIX+'MANIFEST.json')).read_text())
+assert art08_checkpoint['DistinctModelFamiliesOrSystems']==35 and art08_checkpoint['StarterFishFamilies']==29 and art08_checkpoint['ActualStarterFishNearLODCount']==87 and art08_checkpoint['NativeStudioVerified'] is False and art08_checkpoint['GameplayActivated'] is False
+assert len(ART08_MODELS)==art08_checkpoint['ActualNewRawGLBCount']==172 and max(v['MaxIndividualMeshTriangles'] for v in ART08_MODELS.values())==art08_checkpoint['MaxIndividualNewMeshTriangles']==8630
+assert {m['Path']:{k:m[k] for k in ('Triangles','MaxIndividualMeshTriangles','MeshCount')} for m in art08_checkpoint['Models']}==ART08_MODELS
+# Exact original-source aliases and metadata-only derivatives are also
+# independently reconciled to their actual physical Git-ready art files.
+art08_files={r['Path']:r for r in art08_checkpoint['Files']};assert len(art08_files)==len(art08_checkpoint['Files'])==ART08_COUNT-1 and set(art08_files)==set(ART08_ADDED)-{ART08_PREFIX+'MANIFEST.json'}
+for p,r in art08_files.items():
+    assert (r['SHA256'],r['Bytes'])==(ART08_ADDED[p]['SHA256'],ART08_ADDED[p]['Bytes']) and r['NativeVerified'] is False,p
+    if p in ART08_MODELS:assert r['OriginalSourceSHA256']==r['SHA256'] and r['OriginalSourceBytes']==r['Bytes'],p
+assert sum('RepoSafeMetadataDerivative' in r for r in art08_files.values())==41 and art08_checkpoint['EditableMasterReimportsPreserved']==29
+# The only non-privacy source derivatives are two exact trailing-whitespace
+# cleanups. Reinsert removed bytes to recover original source hash and AST.
+import ast
+art08_whitespace={p:r['SourceWhitespaceOnlyDerivative'] for p,r in art08_files.items() if 'SourceWhitespaceOnlyDerivative' in r}
+assert art08_checkpoint['SourceWhitespaceOnlyDerivatives']==len(art08_whitespace)==2
+expected_whitespace={'art/ocean_checkpoint_08/aquarium_exhibits_modern/starter_a_clear_revision/source/render_starter_a.py':(90,'    '),'art/ocean_checkpoint_08/creatures_starter_specialty/source/raw_gate.py':(45,' ')}
+assert set(art08_whitespace)==set(expected_whitespace)
+for p,d in art08_whitespace.items():
+    n,ws=expected_whitespace[p];assert (d['Line'],d['RemovedTrailingWhitespace'])==(n,ws) and d['Kind']=='SingleLineTrailingASCIIWhitespaceRemoval' and d['BehaviorASTUnchanged'] is True
+    normalized=(ROOT/p).read_bytes();lines=normalized.splitlines(keepends=True);line=lines[n-1];assert line.endswith(b'\n') and line[:-1]==line[:-1].rstrip(b' \t')
+    lines[n-1]=line[:-1]+ws.encode()+b'\n';original=b''.join(lines);r=art08_files[p]
+    assert (digest(original),len(original))==(r['OriginalSourceSHA256'],r['OriginalSourceBytes']),p
+    before=ast.dump(ast.parse(original),include_attributes=False);after=ast.dump(ast.parse(normalized),include_attributes=False)
+    assert before==after and digest(before.encode())==d['BehaviorASTSHA256'],p
+assert len(art08_checkpoint['LogicalSourceAliases'])==1001
+for alias in art08_checkpoint['LogicalSourceAliases']:
+    p=alias['ExactRepoContentPath'];assert p.startswith('art/') and Path(p).as_posix()==p and '..' not in Path(p).parts
+    assert ART08_OBSERVED[p]==(alias['RepoContentSHA256'],alias['RepoContentBytes']),p
+    if alias['SHA256']!=alias['RepoContentSHA256']:assert p in art08_files and ('RepoSafeMetadataDerivative' in art08_files[p] or p in art08_whitespace) and (alias['SHA256'],alias['Bytes'])==(art08_files[p]['OriginalSourceSHA256'],art08_files[p]['OriginalSourceBytes']),p
+
+def art08_current(path,old):
+    if path not in ART08_VERIFIER:return old
+    row=ART08_VERIFIER[path];assert (row['BaseSHA256'],row['BaseBytes'])==(old['SHA256'],old['Bytes']),path
+    return row
+
 def exact_fixed(doc,override=None):
     assert set(doc)=={'BaseCommit','HistoricalGuardManifestSHA256','Scope','BaseFileWitnessSHA256','BaseSourceTree','BaseAssetTree','BaseArtTree','BaseExtraMediaTree','Files'}
     assert doc['BaseCommit']==FIXED_BASE and doc['HistoricalGuardManifestSHA256']==HISTORICAL_GUARD_SHA and doc['Scope']
@@ -1012,7 +1123,7 @@ def exact_fixed(doc,override=None):
         source=ROOT/path
         assert source.is_file() and source.resolve().is_relative_to(ROOT)
         data=override[path] if override and path in override else source.read_bytes()
-        assert digest(data)==row['SHA256'] and len(data)==row['Bytes'],path
+        expected=art08_current(path,row);assert digest(data)==expected['SHA256'] and len(data)==expected['Bytes'],path
     assert preimages.hexdigest()==FIXED_BASE_FILE_WITNESS
     return rows
 fixed=json.loads(read_path('docs/overhaul/FIXED_FRAME_LOADOUT_SUCCESSOR_MANIFEST.json'))
@@ -1021,7 +1132,7 @@ def fixed_current(path,old):
     if path not in fixed_changes:return old
     row=fixed_changes[path]
     assert row['BaseSHA256']==old['SHA256'] and row['BaseBytes']==old['Bytes'],path
-    return row
+    return art08_current(path,row)
 def fixed_base_bytes(path):
     if path in fixed_changes:
         row=fixed_changes[path];assert row['BaseSHA256'] is not None,path
@@ -1039,7 +1150,8 @@ assert fixed_predecessor_tree([p for p in (ROOT/'src').rglob('*')if p.is_file()]
 def visible_files(directory):
     return [p for p in (ROOT/directory).rglob('*') if p.is_file() and not ('__pycache__' in p.parts and p.suffix=='.pyc')]
 assert tree_digest(visible_files('assets'))==tuple(FIXED_BASEASSETTREE[k]for k in ('Files','Bytes','SHA256'))
-assert tree_digest(visible_files('art'))==tuple(FIXED_BASEARTTREE[k]for k in ('Files','Bytes','SHA256'))
+# Exact old 1035-file art tree reconstructed from actual bytes in exact_art08.
+assert len(ART08_OBSERVED)-len(ART08_ADDED)==FIXED_BASEARTTREE['Files']
 assert tree_digest(visible_files('archive')+[ROOT/name for name in ('frame.glb','hut.glb','lighthouse.glb','titlemenuwoodenpier.zip')])==tuple(FIXED_BASEEXTRAMEDIATREE[k]for k in ('Files','Bytes','SHA256'))
 guard=json.loads(read_path('docs/overhaul/OCEAN_PRIVATE_NATIVE_GUARD_SUCCESSOR_MANIFEST.json'))
 assert digest(read_path('docs/overhaul/OCEAN_ART_ADMISSION_SUCCESSOR_MANIFEST.json'))==HISTORICAL_ADMISSION_SHA
@@ -1804,3 +1916,21 @@ print(f'PASS exact authored art-admission successor: {len(admission_changes)} re
 print(f'PASS exact private native guard successor: {len(guard_changes)} source/test/doc paths, all 166 prior sources and 488 existing assets preserved')
 
 print(f'PASS exact fixed-frame loadouts successor: {len(fixed_changes)} reviewed paths, all 166 predecessor sources, 488 assets, 1035 art files and 49 extra archive/media files preserved')
+
+
+# New artifact-specific negatives exercise exact immutable predecessor and
+# additions without mutating any real files.
+old_art_path=next(p for p in ART08_OBSERVED if p not in ART08_ADDED)
+new_art_path=next(iter(ART08_ADDED))
+wrong_observed=dict(ART08_OBSERVED);wrong_observed[old_art_path]=('0'*64,wrong_observed[old_art_path][1]);must_fail(lambda:exact_art08(ART08_DOC,wrong_observed))
+wrong_observed=dict(ART08_OBSERVED);wrong_observed.pop(old_art_path);must_fail(lambda:exact_art08(ART08_DOC,wrong_observed))
+wrong_observed=dict(ART08_OBSERVED);wrong_observed[ART08_PREFIX+'unexpected.png']=('0'*64,1);must_fail(lambda:exact_art08(ART08_DOC,wrong_observed))
+wrong_observed=dict(ART08_OBSERVED);wrong_observed[new_art_path]=('0'*64,wrong_observed[new_art_path][1]);must_fail(lambda:exact_art08(ART08_DOC,wrong_observed))
+wrong_art=copy.deepcopy(ART08_DOC);wrong_art['AddedArtFiles'].append(copy.deepcopy(wrong_art['AddedArtFiles'][0]));must_fail(lambda:exact_art08(wrong_art))
+wrong_art=copy.deepcopy(ART08_DOC);wrong_art['AddedArtFiles'][0]['Path']=old_art_path;must_fail(lambda:exact_art08(wrong_art))
+wrong_art=copy.deepcopy(ART08_DOC);wrong_art['AddedArtFiles'][0]['Path']=ART08_PREFIX+'../forged.glb';must_fail(lambda:exact_art08(wrong_art))
+wrong_art=copy.deepcopy(ART08_DOC);wrong_art['AddedArtFiles'][0]['Path']='assets/unauthorized.glb';must_fail(lambda:exact_art08(wrong_art))
+wrong_art=copy.deepcopy(ART08_DOC);wrong_art['VerificationDeltas'][0]['BaseSHA256']='0'*64;must_fail(lambda:exact_art08(wrong_art))
+wrong_art=copy.deepcopy(ART08_DOC);wrong_art['NativeStudioVerified']=True;must_fail(lambda:exact_art08(wrong_art))
+new_verifier=next(iter(ART08_VERIFIER));must_fail(lambda:exact_art08(ART08_DOC,verify_override={new_verifier:(ROOT/new_verifier).read_bytes()+b'\n'}))
+print(f'PASS exact art checkpoint08: {len(ART08_ADDED)} approved add-only files, 172 actual GLBs under 20k, 35 families/systems incl 29 fish; all original 1035 art files preserved, no native activation; exact tamper negatives passed')

@@ -1,0 +1,5230 @@
+{
+  "Scope": "Whole repeatable final underwater art composition only. Current actual canonical geography untouched, no new active runtime colliders/school or gameplay state. Native Studio import/performance/physics proof still required.",
+  "CanonicalSourceCommit": "334ec9bc2c0b815fe2ed2ac3c9e9ac89ce85fc56",
+  "WorldAxis": "Roblox XYZ in studs, Blender (X,-Z,Y), GLB native Y-up. Actual source world transforms in each row.",
+  "TerrainRegionalVisualOnlyFiles": [
+    {
+      "PathRelativeOceanArtWork": "terrain/exports/regional_import/LOD1/DeepGrotto_LOD1.glb",
+      "FileName": "DeepGrotto_LOD1.glb",
+      "SHA256": "6818a93db9e496d1c9e4191acb74251e749503c62fb0b8b3929fdc05e1147c11",
+      "Bytes": 19022952
+    },
+    {
+      "PathRelativeOceanArtWork": "terrain/exports/regional_import/LOD1/Rootmaze_LOD1.glb",
+      "FileName": "Rootmaze_LOD1.glb",
+      "SHA256": "760f6160e224bd5abf0ea5dd8fc7082d8a875e81cf4d7d35b87dd298c149fe23",
+      "Bytes": 11941928
+    },
+    {
+      "PathRelativeOceanArtWork": "terrain/exports/regional_import/LOD1/SaltglassReach_LOD1.glb",
+      "FileName": "SaltglassReach_LOD1.glb",
+      "SHA256": "47455dffc3d9aafdb248c7f3d3be40c1f08b26ac4a58ba810ed5bab17e0dd1c0",
+      "Bytes": 16225856
+    },
+    {
+      "PathRelativeOceanArtWork": "terrain/exports/regional_import/LOD1/Sunlit_and_Apron_LOD1.glb",
+      "FileName": "Sunlit_and_Apron_LOD1.glb",
+      "SHA256": "198b00c547a71840d59f68dcc16b8ec5025b5e61314c6c3aca7d010ac5aea6ec",
+      "Bytes": 14510520
+    },
+    {
+      "PathRelativeOceanArtWork": "terrain/exports/regional_import/Near/DeepGrotto.glb",
+      "FileName": "DeepGrotto.glb",
+      "SHA256": "7c79b53deb8fa36247b4b67a3a095df83ae9fa119e293636cd70338b78300e5f",
+      "Bytes": 34533548
+    },
+    {
+      "PathRelativeOceanArtWork": "terrain/exports/regional_import/Near/Rootmaze.glb",
+      "FileName": "Rootmaze.glb",
+      "SHA256": "ef0605be6cb8aa19412dc91b7612a6614400b52b87f401debb55b2c580f9d821",
+      "Bytes": 21146100
+    },
+    {
+      "PathRelativeOceanArtWork": "terrain/exports/regional_import/Near/SaltglassReach.glb",
+      "FileName": "SaltglassReach.glb",
+      "SHA256": "e19ee12c82c7dd5b077e1257052e3d3c93d945240e7cca4c875e0d6967897cef",
+      "Bytes": 25514688
+    },
+    {
+      "PathRelativeOceanArtWork": "terrain/exports/regional_import/Near/Sunlit_and_Apron.glb",
+      "FileName": "Sunlit_and_Apron.glb",
+      "SHA256": "6ff91e81313f987f74e9f94d957cf313c3614fabfd2de57a11551cdcf7f8d691",
+      "Bytes": 24390632
+    }
+  ],
+  "TerrainAuthorityPolicy": "Keep authoritative source real floor, land and salinity gate collision. Near/LOD actual visual bed/formation source archive; interior proposed geometry must match exact admitted shared physical/nav/creature checks before activation.",
+  "AssetByLogicalKey": {
+    "Habitat_FreshRootArch_A": {
+      "NearLogicalKey": "Habitat_FreshRootArch_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Habitat_FreshRootArch_A.glb",
+        "FileName": "Habitat_FreshRootArch_A.glb",
+        "SHA256": "e8cc2b241c459d11fdb8862f7c71382c306aa26a6db7aaf6a302503abc7066da",
+        "Bytes": 6439140
+      },
+      "LOD1LogicalKey": "Habitat_FreshRootArch_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Habitat_FreshRootArch_A_LOD1.glb",
+        "FileName": "Habitat_FreshRootArch_A_LOD1.glb",
+        "SHA256": "436abf6f9d6b39fffd95744e59a584a89616985ce900e65faa7c4e8a334db213",
+        "Bytes": 5762768
+      }
+    },
+    "Habitat_FreshLog_A": {
+      "NearLogicalKey": "Habitat_FreshLog_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Habitat_FreshLog_A.glb",
+        "FileName": "Habitat_FreshLog_A.glb",
+        "SHA256": "39f6e0cc73e9ea9f80082eac080d6e1a980584fa4e3c1dad7ae9a7a11a9f4693",
+        "Bytes": 3144428
+      },
+      "LOD1LogicalKey": "Habitat_FreshLog_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Habitat_FreshLog_A_LOD1.glb",
+        "FileName": "Habitat_FreshLog_A_LOD1.glb",
+        "SHA256": "c7c15f66f568956caf3a3d1fcb1c0bc60f8b7896c43222e13357f4183b8179ad",
+        "Bytes": 3100128
+      }
+    },
+    "Habitat_FreshBoulder_A": {
+      "NearLogicalKey": "Habitat_FreshBoulder_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "terrain/exports/Habitat_FreshBoulder_A.glb",
+        "FileName": "Habitat_FreshBoulder_A.glb",
+        "SHA256": "a0383b9ac13708de76d04def39cac0bf6974993483f7ab23dcb234ad8a30b964",
+        "Bytes": 5048612
+      },
+      "LOD1LogicalKey": "Habitat_FreshBoulder_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "terrain/exports/Habitat_FreshBoulder_A_LOD1.glb",
+        "FileName": "Habitat_FreshBoulder_A_LOD1.glb",
+        "SHA256": "067c26ef4737a0536eab7ef1f736b6304e4856fe3bfba4abdbf177a8a59796cd",
+        "Bytes": 5048628
+      }
+    },
+    "Habitat_FreshReeds_A": {
+      "NearLogicalKey": "Habitat_FreshReeds_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_FreshReeds_A.glb",
+        "FileName": "Habitat_FreshReeds_A.glb",
+        "SHA256": "1fb346fe61865f445e772ccac32fb53c51aa01baff12aa896fd07e9046c99a6d",
+        "Bytes": 3379940
+      },
+      "LOD1LogicalKey": "Habitat_FreshReeds_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_FreshReeds_A_LOD1.glb",
+        "FileName": "Habitat_FreshReeds_A_LOD1.glb",
+        "SHA256": "f95aff5d8af53c86f329107aec35123623cc0d1e120b0f14d3d1ea4815d9baae",
+        "Bytes": 3285292
+      }
+    },
+    "Habitat_GrottoArch_A": {
+      "NearLogicalKey": "Habitat_GrottoArch_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Habitat_GrottoArch_A.glb",
+        "FileName": "Habitat_GrottoArch_A.glb",
+        "SHA256": "f3086cc9b72dc43b711d22efd6bd24312b2cfcbe0c1b414e0c8ce04b1f9eb194",
+        "Bytes": 3215228
+      },
+      "LOD1LogicalKey": "Habitat_GrottoArch_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Habitat_GrottoArch_A_LOD1.glb",
+        "FileName": "Habitat_GrottoArch_A_LOD1.glb",
+        "SHA256": "7cb43653ba0fbcce682846a9f22cac0b3b2f43ccab08bc2f5781e4bfda765b3c",
+        "Bytes": 2658680
+      }
+    },
+    "Habitat_GrottoGlow_A": {
+      "NearLogicalKey": "Habitat_GrottoGlow_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_GrottoGlow_A.glb",
+        "FileName": "Habitat_GrottoGlow_A.glb",
+        "SHA256": "ebbb0f96d62f2598ed3c262dde6a53e60a20d8bf07798daffe9879ad1321479a",
+        "Bytes": 4584904
+      },
+      "LOD1LogicalKey": "Habitat_GrottoGlow_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_GrottoGlow_A_LOD1.glb",
+        "FileName": "Habitat_GrottoGlow_A_LOD1.glb",
+        "SHA256": "52aedd62d05bbeddeb9deb1b74faa92cedd7b4299788bd2befe62156d94b4e08",
+        "Bytes": 4538672
+      }
+    },
+    "Habitat_SeaArch_A": {
+      "NearLogicalKey": "Habitat_SeaArch_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Habitat_SeaArch_A.glb",
+        "FileName": "Habitat_SeaArch_A.glb",
+        "SHA256": "e30066168ea727c2fa0abfa2fd396e770868ac5152f3f19f60a560bad93e1aef",
+        "Bytes": 3205048
+      },
+      "LOD1LogicalKey": "Habitat_SeaArch_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Habitat_SeaArch_A_LOD1.glb",
+        "FileName": "Habitat_SeaArch_A_LOD1.glb",
+        "SHA256": "a53cdacaf3e97aaa3a5827b7e60b56f00e0244efe2b8b26edb9b6aad8893571a",
+        "Bytes": 2653736
+      }
+    },
+    "Habitat_ReefHead_A": {
+      "NearLogicalKey": "Habitat_ReefHead_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_ReefHead_A.glb",
+        "FileName": "Habitat_ReefHead_A.glb",
+        "SHA256": "c058a9af2f17a9fb674cffac7e4f02f1a08cf61dee1367ceee94e37a6b342c8d",
+        "Bytes": 3917796
+      },
+      "LOD1LogicalKey": "Habitat_ReefHead_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_ReefHead_A_LOD1.glb",
+        "FileName": "Habitat_ReefHead_A_LOD1.glb",
+        "SHA256": "5b4d378addfc1abcc50d9d9c22c164449b09ec8966d2854f7d8205d20d1540d0",
+        "Bytes": 3553664
+      }
+    },
+    "Habitat_SeaKelp_A": {
+      "NearLogicalKey": "Habitat_SeaKelp_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_SeaKelp_A.glb",
+        "FileName": "Habitat_SeaKelp_A.glb",
+        "SHA256": "ba021b085cf0048c152749e4eaaa164dc2c6cdd6c7e12a1d3d76932f2f026f96",
+        "Bytes": 3340580
+      },
+      "LOD1LogicalKey": "Habitat_SeaKelp_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_SeaKelp_A_LOD1.glb",
+        "FileName": "Habitat_SeaKelp_A_LOD1.glb",
+        "SHA256": "7d1c16cadeed9b532c73ba636426f0c2a817c55c0610a9b70759ded1813080ee",
+        "Bytes": 3262664
+      }
+    },
+    "Habitat_ResearchMarker_A": {
+      "NearLogicalKey": "Habitat_ResearchMarker_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Habitat_ResearchMarker_A.glb",
+        "FileName": "Habitat_ResearchMarker_A.glb",
+        "SHA256": "1caa1f9f54cafe675dedab0112a909a8edde33c921c85487bae7faf9151d13f5",
+        "Bytes": 3102780
+      },
+      "LOD1LogicalKey": "Habitat_ResearchMarker_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Habitat_ResearchMarker_A_LOD1.glb",
+        "FileName": "Habitat_ResearchMarker_A_LOD1.glb",
+        "SHA256": "a36189f4d3593d7653f86d49f976ac1c16c618d0ac65aef99ad801d3e3e7e78d",
+        "Bytes": 3069500
+      }
+    },
+    "Habitat_ShelfGarden_A": {
+      "NearLogicalKey": "Habitat_ShelfGarden_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_ShelfGarden_A.glb",
+        "FileName": "Habitat_ShelfGarden_A.glb",
+        "SHA256": "d589f2624058a79de134579c00bc2bcc8ed144869e600c49c02b7a52a111d881",
+        "Bytes": 3461368
+      },
+      "LOD1LogicalKey": "Habitat_ShelfGarden_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_ShelfGarden_A_LOD1.glb",
+        "FileName": "Habitat_ShelfGarden_A_LOD1.glb",
+        "SHA256": "e9250f9f935125e585dbdfebd2ab3ca14f82dafb7b84b8e662cdeed5fffaf64a",
+        "Bytes": 3307100
+      }
+    },
+    "Habitat_ShelfGarden_B": {
+      "NearLogicalKey": "Habitat_ShelfGarden_B",
+      "Near": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_ShelfGarden_B.glb",
+        "FileName": "Habitat_ShelfGarden_B.glb",
+        "SHA256": "e1b61bf96078b62930b3cc06e3dcf5112a904ba1f13d211b7d941172f1805702",
+        "Bytes": 3491080
+      },
+      "LOD1LogicalKey": "Habitat_ShelfGarden_B_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_ShelfGarden_B_LOD1.glb",
+        "FileName": "Habitat_ShelfGarden_B_LOD1.glb",
+        "SHA256": "7a0cd406b7a77bfa0e925b8c2d7d82e9268a0f1cd650fbb4a5afd279182870be",
+        "Bytes": 3335660
+      }
+    },
+    "Habitat_RootBed_A": {
+      "NearLogicalKey": "Habitat_RootBed_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_RootBed_A.glb",
+        "FileName": "Habitat_RootBed_A.glb",
+        "SHA256": "4bfee5100bd5ec972286fcffca6879226b9c14d3596796a2e54fa128757644f5",
+        "Bytes": 3523236
+      },
+      "LOD1LogicalKey": "Habitat_RootBed_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_RootBed_A_LOD1.glb",
+        "FileName": "Habitat_RootBed_A_LOD1.glb",
+        "SHA256": "23eca14486f29fb441ef7dba35a75f1f9cc002e6a716e0177f019e40ddd6262d",
+        "Bytes": 3305556
+      }
+    },
+    "Habitat_RootOverhang_A": {
+      "NearLogicalKey": "Habitat_RootOverhang_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Habitat_RootOverhang_A.glb",
+        "FileName": "Habitat_RootOverhang_A.glb",
+        "SHA256": "eb0726962a48f3a7afd3e78a189da91420cfe8a88f6ec2722c0d5ebc2d78bd26",
+        "Bytes": 6438156
+      },
+      "LOD1LogicalKey": "Habitat_RootOverhang_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Habitat_RootOverhang_A_LOD1.glb",
+        "FileName": "Habitat_RootOverhang_A_LOD1.glb",
+        "SHA256": "21d9fe88ef4d2a0269d6545d2dc243fdcda49bc783c46fec636bdf730a44908d",
+        "Bytes": 5763532
+      }
+    },
+    "Habitat_GrottoGarden_A": {
+      "NearLogicalKey": "Habitat_GrottoGarden_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_GrottoGarden_A.glb",
+        "FileName": "Habitat_GrottoGarden_A.glb",
+        "SHA256": "18a8036818eefaba2382de9536fd573bef443a0a8876f9a1bb3a98407437b352",
+        "Bytes": 4922532
+      },
+      "LOD1LogicalKey": "Habitat_GrottoGarden_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_GrottoGarden_A_LOD1.glb",
+        "FileName": "Habitat_GrottoGarden_A_LOD1.glb",
+        "SHA256": "38e63fcda0f1bd5066603d9736a56cd6e116727118dd4131d78958ad3b32380a",
+        "Bytes": 4653592
+      }
+    },
+    "Habitat_ReefGarden_A": {
+      "NearLogicalKey": "Habitat_ReefGarden_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_ReefGarden_A.glb",
+        "FileName": "Habitat_ReefGarden_A.glb",
+        "SHA256": "dabb066beca8747002c35bd7e44414ded76086220675a963f5d99581ae34e129",
+        "Bytes": 4030696
+      },
+      "LOD1LogicalKey": "Habitat_ReefGarden_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_ReefGarden_A_LOD1.glb",
+        "FileName": "Habitat_ReefGarden_A_LOD1.glb",
+        "SHA256": "2ab78a9c2cde111c5cf09635ba27eb4bb4a3b3fd304b2969fc0e0345c0020848",
+        "Bytes": 3620880
+      }
+    },
+    "Habitat_ReefGarden_B": {
+      "NearLogicalKey": "Habitat_ReefGarden_B",
+      "Near": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_ReefGarden_B.glb",
+        "FileName": "Habitat_ReefGarden_B.glb",
+        "SHA256": "78d72311d1266d88750852b9f8c13fafd97213632130fde1eb9f232f5be320dd",
+        "Bytes": 4087248
+      },
+      "LOD1LogicalKey": "Habitat_ReefGarden_B_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/models/Habitat_ReefGarden_B_LOD1.glb",
+        "FileName": "Habitat_ReefGarden_B_LOD1.glb",
+        "SHA256": "2571cedab207b0f10746a4f0d3fa884f2970ef33afe73618cda191f9aa208b38",
+        "Bytes": 3608788
+      }
+    },
+    "SaltglassGateArch": {
+      "NearLogicalKey": "SaltglassGateArch",
+      "Near": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/SaltglassGateArch.glb",
+        "FileName": "SaltglassGateArch.glb",
+        "SHA256": "1a8d57e9d85f0f120229087dff1eed9fc76c0ecca7043228d12b8fcbe753cfb3",
+        "Bytes": 3824932
+      },
+      "LOD1LogicalKey": "SaltglassGateArch_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/SaltglassGateArch_LOD1.glb",
+        "FileName": "SaltglassGateArch_LOD1.glb",
+        "SHA256": "e7a9ca8951c3e04bbad0e1453ba62ff9d0b4a5d7243e1bc214268ef591bc023e",
+        "Bytes": 3459228
+      }
+    },
+    "Distant_Leviathan_Fossil_A": {
+      "NearLogicalKey": "Distant_Leviathan_Fossil_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Distant_Leviathan_Fossil_A.glb",
+        "FileName": "Distant_Leviathan_Fossil_A.glb",
+        "SHA256": "4f2c78938a8840abf8a4643901cfc6cb70bdce6cccd91b98b6ce9e229c0d26fc",
+        "Bytes": 3448212
+      },
+      "LOD1LogicalKey": "Distant_Leviathan_Fossil_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "landmarks_and_capture/assets/Distant_Leviathan_Fossil_A_LOD1.glb",
+        "FileName": "Distant_Leviathan_Fossil_A_LOD1.glb",
+        "SHA256": "b43128cb7e8bce75bbdcc3c14ea4254f40963224fb123d6a703a0dd39196f59d",
+        "Bytes": 3212424
+      }
+    },
+    "Ambient_Jellyfish_A": {
+      "NearLogicalKey": "Ambient_Jellyfish_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/optional_jellyfish/Ambient_Jellyfish_A.glb",
+        "FileName": "Ambient_Jellyfish_A.glb",
+        "SHA256": "043cd65f18160e792dea8a6bb81c833e587359124062f36cd4ca1c15ef15f941",
+        "Bytes": 194356
+      },
+      "LOD1LogicalKey": "Ambient_Jellyfish_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "reef_and_lighting/optional_jellyfish/Ambient_Jellyfish_A_LOD1.glb",
+        "FileName": "Ambient_Jellyfish_A_LOD1.glb",
+        "SHA256": "e9d4eab220fa7ba00bfb9fd83f410473c404af125b7efa9e72b9483281d38699",
+        "Bytes": 121024
+      }
+    },
+    "MANTA_02": {
+      "NearLogicalKey": "MANTA_02",
+      "Near": {
+        "PathRelativeOceanArtWork": "submarine_fleet_stylized/delivery/MANTA_02/MANTA_02.glb",
+        "FileName": "MANTA_02.glb",
+        "SHA256": "f054c5ca1fec687f24a8ee807b250711454a8314e005ece8aa0450934d00795a",
+        "Bytes": 607996
+      },
+      "LOD1LogicalKey": "MANTA_02_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "submarine_fleet_stylized/delivery/MANTA_02/MANTA_02_LOD1.glb",
+        "FileName": "MANTA_02_LOD1.glb",
+        "SHA256": "d5f637d0e45812369fbdd27da1e5c700e27ca181fe2d4ab438fc525ca7082f46",
+        "Bytes": 466764
+      }
+    },
+    "GUPPY_01": {
+      "NearLogicalKey": "GUPPY_01",
+      "Near": {
+        "PathRelativeOceanArtWork": "submarine_fleet_stylized/delivery/GUPPY_01/GUPPY_01.glb",
+        "FileName": "GUPPY_01.glb",
+        "SHA256": "3d016a6da4442bc7d18645cfec730e9a7989b316eb0229c7d2373724d9bec7a1",
+        "Bytes": 1337884
+      },
+      "LOD1LogicalKey": "GUPPY_01_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "submarine_fleet_stylized/delivery/GUPPY_01/GUPPY_01_LOD1.glb",
+        "FileName": "GUPPY_01_LOD1.glb",
+        "SHA256": "0a51d98481a9827701830c3e1d5a654c3e81a0b6e985da4300233357955cca34",
+        "Bytes": 1223940
+      }
+    },
+    "Landmark_SunkenTerrace_A": {
+      "NearLogicalKey": "Landmark_SunkenTerrace_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_SunkenTerrace_A.glb",
+        "FileName": "Landmark_SunkenTerrace_A.glb",
+        "SHA256": "f7eaf64e1a0c417f072f589acec91426b57082d9d62d83d7fe9b3368ef3e6783",
+        "Bytes": 1778984
+      },
+      "LOD1LogicalKey": "Landmark_SunkenTerrace_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_SunkenTerrace_A_LOD1.glb",
+        "FileName": "Landmark_SunkenTerrace_A_LOD1.glb",
+        "SHA256": "4f70074f462ed43d764768dd708810a7e4eaa37e0e9ce8efe2607b970da0728d",
+        "Bytes": 869572
+      }
+    },
+    "Landmark_RootmazeMonolith_A": {
+      "NearLogicalKey": "Landmark_RootmazeMonolith_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_RootmazeMonolith_A.glb",
+        "FileName": "Landmark_RootmazeMonolith_A.glb",
+        "SHA256": "b5845924cbe48c6af3f57152c7843160992856e6edaffaad5cf510a6a8b095c1",
+        "Bytes": 1227116
+      },
+      "LOD1LogicalKey": "Landmark_RootmazeMonolith_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_RootmazeMonolith_A_LOD1.glb",
+        "FileName": "Landmark_RootmazeMonolith_A_LOD1.glb",
+        "SHA256": "b927d6e865ee29b025bdbee619171913991da804951d6d93115ae2f12be2db62",
+        "Bytes": 517392
+      }
+    },
+    "Landmark_SaltglassShrine_A": {
+      "NearLogicalKey": "Landmark_SaltglassShrine_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_SaltglassShrine_A.glb",
+        "FileName": "Landmark_SaltglassShrine_A.glb",
+        "SHA256": "ad45743b86dae301131966b755e4084621105243585bd36e2256b97f66f4a31a",
+        "Bytes": 1551384
+      },
+      "LOD1LogicalKey": "Landmark_SaltglassShrine_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_SaltglassShrine_A_LOD1.glb",
+        "FileName": "Landmark_SaltglassShrine_A_LOD1.glb",
+        "SHA256": "cbd4818d3399078dbac137c9d886aa7c74e6b1626ee0ad4359616a951c4244d6",
+        "Bytes": 843776
+      }
+    },
+    "Landmark_SunkenSkiff_A": {
+      "NearLogicalKey": "Landmark_SunkenSkiff_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_SunkenSkiff_A.glb",
+        "FileName": "Landmark_SunkenSkiff_A.glb",
+        "SHA256": "e32742a6d01dee8738028c9d92a93edaafb7e1ee5c69e2d5d263d5bf771026c1",
+        "Bytes": 1513028
+      },
+      "LOD1LogicalKey": "Landmark_SunkenSkiff_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_SunkenSkiff_A_LOD1.glb",
+        "FileName": "Landmark_SunkenSkiff_A_LOD1.glb",
+        "SHA256": "36e47251fe4a47f3fd89994e2fce1e2796778af3a93f80d669b6f86940a70170",
+        "Bytes": 647708
+      }
+    },
+    "Landmark_DeepGeode_A": {
+      "NearLogicalKey": "Landmark_DeepGeode_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_DeepGeode_A.glb",
+        "FileName": "Landmark_DeepGeode_A.glb",
+        "SHA256": "e5903637a5c466b429a1772aa2ee07e5824e4061bce1beb8cd58b11a4419169b",
+        "Bytes": 1593572
+      },
+      "LOD1LogicalKey": "Landmark_DeepGeode_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_DeepGeode_A_LOD1.glb",
+        "FileName": "Landmark_DeepGeode_A_LOD1.glb",
+        "SHA256": "8d232743712484a1c6c4681026a3953c443e796c1a724e85829d5a9f7cd1cfdc",
+        "Bytes": 673192
+      }
+    },
+    "Landmark_FallenStela_A": {
+      "NearLogicalKey": "Landmark_FallenStela_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_FallenStela_A.glb",
+        "FileName": "Landmark_FallenStela_A.glb",
+        "SHA256": "5a7ad682f26443969f378155aa960a2a8cc82195fa5fc9023dae7cab6c6c341f",
+        "Bytes": 1067476
+      },
+      "LOD1LogicalKey": "Landmark_FallenStela_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_FallenStela_A_LOD1.glb",
+        "FileName": "Landmark_FallenStela_A_LOD1.glb",
+        "SHA256": "ef5f756c4dab96e3bf871e31b0eb11117bdff2ef247d4bd7322d96392153e7be",
+        "Bytes": 458540
+      }
+    },
+    "Landmark_BrokenPedestal_A": {
+      "NearLogicalKey": "Landmark_BrokenPedestal_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_BrokenPedestal_A.glb",
+        "FileName": "Landmark_BrokenPedestal_A.glb",
+        "SHA256": "8161aa8f9d31857ffe285f39c4fa4cb4e989e76649c7a17c9e6c10e86594c494",
+        "Bytes": 1153668
+      },
+      "LOD1LogicalKey": "Landmark_BrokenPedestal_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "undersea_architecture/models/Landmark_BrokenPedestal_A_LOD1.glb",
+        "FileName": "Landmark_BrokenPedestal_A_LOD1.glb",
+        "SHA256": "c118c6c8c235eebe5dfa9d6ef3879059df533875f200f61d3c0849649a8ac5e8",
+        "Bytes": 495408
+      }
+    },
+    "Terrain_Scenic_SteppedPavement_A": {
+      "NearLogicalKey": "Terrain_Scenic_SteppedPavement_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "terrain/scenic_kit/models/Terrain_Scenic_SteppedPavement_A.glb",
+        "FileName": "Terrain_Scenic_SteppedPavement_A.glb",
+        "SHA256": "58afa247101efdb037ddc62e924f5f946815846a961ec0efdc55ffb5c565fc01",
+        "Bytes": 158856
+      },
+      "LOD1LogicalKey": "Terrain_Scenic_SteppedPavement_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "terrain/scenic_kit/models/Terrain_Scenic_SteppedPavement_A_LOD1.glb",
+        "FileName": "Terrain_Scenic_SteppedPavement_A_LOD1.glb",
+        "SHA256": "934ba9c926f14a0a3fd47a4a2c65183140da671097f2042aa35106094fa31cc1",
+        "Bytes": 98244
+      }
+    },
+    "Terrain_Scenic_CollapsedWall_A": {
+      "NearLogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "terrain/scenic_kit/models/Terrain_Scenic_CollapsedWall_A.glb",
+        "FileName": "Terrain_Scenic_CollapsedWall_A.glb",
+        "SHA256": "d9a7db1bfe35e5cd5503d41d3b4d7b04026b6770bf50fb44b5e2be1ecac6adc5",
+        "Bytes": 107608
+      },
+      "LOD1LogicalKey": "Terrain_Scenic_CollapsedWall_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "terrain/scenic_kit/models/Terrain_Scenic_CollapsedWall_A_LOD1.glb",
+        "FileName": "Terrain_Scenic_CollapsedWall_A_LOD1.glb",
+        "SHA256": "1ccf07932d385045c1b51fed3bc6ed9c96fb52cd8604f6e367b438f5a15573c8",
+        "Bytes": 61536
+      }
+    },
+    "Terrain_Scenic_FoundationPlinths_A": {
+      "NearLogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "terrain/scenic_kit/models/Terrain_Scenic_FoundationPlinths_A.glb",
+        "FileName": "Terrain_Scenic_FoundationPlinths_A.glb",
+        "SHA256": "d071ea1044b9ce85b0d82a5739224823bc47abfd4e0680e5b9fd3164866dde64",
+        "Bytes": 95784
+      },
+      "LOD1LogicalKey": "Terrain_Scenic_FoundationPlinths_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "terrain/scenic_kit/models/Terrain_Scenic_FoundationPlinths_A_LOD1.glb",
+        "FileName": "Terrain_Scenic_FoundationPlinths_A_LOD1.glb",
+        "SHA256": "dc7bb1f7a90951b133b00810c5ace6e30e11a727448f4d617d00e9ee21ed27e2",
+        "Bytes": 53084
+      }
+    },
+    "Fish_Pebblefin_A": {
+      "NearLogicalKey": "Fish_Pebblefin_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Pebblefin_A/Fish_Pebblefin_A.glb",
+        "FileName": "Fish_Pebblefin_A.glb",
+        "SHA256": "bdc425e71d718888678464f2140f7894ac55c7838f046b6eeb0e489ed80b933f",
+        "Bytes": 460564
+      },
+      "LOD1LogicalKey": "Fish_Pebblefin_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD1.glb",
+        "FileName": "Fish_Pebblefin_A_LOD1.glb",
+        "SHA256": "95356113ebcefe365b9065cf0cce72af7c1cd935e128a688a4119ca0626526b6",
+        "Bytes": 341796
+      },
+      "LOD2LogicalKey": "Fish_Pebblefin_A_LOD2",
+      "LOD2": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD2.glb",
+        "FileName": "Fish_Pebblefin_A_LOD2.glb",
+        "SHA256": "f2d0cc77119abd7807be591e6c17a929d95eb740ae203c1b1e7f3bdf5726aa2e",
+        "Bytes": 293824
+      }
+    },
+    "Fish_Dartfin_A": {
+      "NearLogicalKey": "Fish_Dartfin_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Dartfin_A/Fish_Dartfin_A.glb",
+        "FileName": "Fish_Dartfin_A.glb",
+        "SHA256": "c1631170fbb1434135c32f74eb000106e4125e39ea4dcc801da997b1e36d553a",
+        "Bytes": 463132
+      },
+      "LOD1LogicalKey": "Fish_Dartfin_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Dartfin_A/Fish_Dartfin_A_LOD1.glb",
+        "FileName": "Fish_Dartfin_A_LOD1.glb",
+        "SHA256": "53e68e8cfcc869aec4aac1067c8821902b2fb303651e35cf6fd9790e3ac21198",
+        "Bytes": 343044
+      },
+      "LOD2LogicalKey": "Fish_Dartfin_A_LOD2",
+      "LOD2": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Dartfin_A/Fish_Dartfin_A_LOD2.glb",
+        "FileName": "Fish_Dartfin_A_LOD2.glb",
+        "SHA256": "9def3b44eba76348742af7e57dc760e052eee9c1f91efb22d540f400cf606a2d",
+        "Bytes": 282632
+      }
+    },
+    "Fish_Bristleback_A": {
+      "NearLogicalKey": "Fish_Bristleback_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Bristleback_A/Fish_Bristleback_A.glb",
+        "FileName": "Fish_Bristleback_A.glb",
+        "SHA256": "56f5dba01c420428c52b85f1d73faa98953131b9d98128880c166dd69d85cc13",
+        "Bytes": 600940
+      },
+      "LOD1LogicalKey": "Fish_Bristleback_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Bristleback_A/Fish_Bristleback_A_LOD1.glb",
+        "FileName": "Fish_Bristleback_A_LOD1.glb",
+        "SHA256": "ee2ee3e0c9458f2fd3b28f1513d00f3af942fd48c0943acd9fcae12de28a02b0",
+        "Bytes": 477576
+      },
+      "LOD2LogicalKey": "Fish_Bristleback_A_LOD2",
+      "LOD2": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Bristleback_A/Fish_Bristleback_A_LOD2.glb",
+        "FileName": "Fish_Bristleback_A_LOD2.glb",
+        "SHA256": "f10488a624f5a2cbcc854eb9db5bb6d5ece40614ed4ae118b98dbfb73956035d",
+        "Bytes": 419240
+      }
+    },
+    "Fish_Anchorjaw_A": {
+      "NearLogicalKey": "Fish_Anchorjaw_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Anchorjaw_A/Fish_Anchorjaw_A.glb",
+        "FileName": "Fish_Anchorjaw_A.glb",
+        "SHA256": "ad25ed0b837b031574e687a7b609707f9e8719c77d9e9f6c00280fe17f145a7c",
+        "Bytes": 777956
+      },
+      "LOD1LogicalKey": "Fish_Anchorjaw_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD1.glb",
+        "FileName": "Fish_Anchorjaw_A_LOD1.glb",
+        "SHA256": "da014f3e66b480d85a66f99d5aa349a32e4daddc854c07dd943cf6b55f48ea29",
+        "Bytes": 508316
+      },
+      "LOD2LogicalKey": "Fish_Anchorjaw_A_LOD2",
+      "LOD2": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Anchorjaw_A/Fish_Anchorjaw_A_LOD2.glb",
+        "FileName": "Fish_Anchorjaw_A_LOD2.glb",
+        "SHA256": "4974eab2bdfda6688587e31c733e8130ea4b22bb97fbd2d822b31adea8bdbd80",
+        "Bytes": 405372
+      }
+    },
+    "Fish_Needlefin_A": {
+      "NearLogicalKey": "Fish_Needlefin_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Needlefin_A/Fish_Needlefin_A.glb",
+        "FileName": "Fish_Needlefin_A.glb",
+        "SHA256": "205a1ebb4719eec67898c2f3998c5c58e9e68a54783a6c305a33717af12ab2c1",
+        "Bytes": 464608
+      },
+      "LOD1LogicalKey": "Fish_Needlefin_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Needlefin_A/Fish_Needlefin_A_LOD1.glb",
+        "FileName": "Fish_Needlefin_A_LOD1.glb",
+        "SHA256": "fb75b8cc62cb15666f741d8e373aba50d5e1eec0067c9a562a769147825888a8",
+        "Bytes": 341056
+      },
+      "LOD2LogicalKey": "Fish_Needlefin_A_LOD2",
+      "LOD2": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Needlefin_A/Fish_Needlefin_A_LOD2.glb",
+        "FileName": "Fish_Needlefin_A_LOD2.glb",
+        "SHA256": "2fdfccd2fe6475fe751716dc3f128d8ad543142ab7f93f7aeb226eb3db4057e4",
+        "Bytes": 286780
+      }
+    },
+    "Fish_Glowgill_A": {
+      "NearLogicalKey": "Fish_Glowgill_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Glowgill_A/Fish_Glowgill_A.glb",
+        "FileName": "Fish_Glowgill_A.glb",
+        "SHA256": "7be75d6e3957d8114da57dd6fd91d491f99cb241609a747a862070a0dec25d25",
+        "Bytes": 529864
+      },
+      "LOD1LogicalKey": "Fish_Glowgill_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Glowgill_A/Fish_Glowgill_A_LOD1.glb",
+        "FileName": "Fish_Glowgill_A_LOD1.glb",
+        "SHA256": "976d42a4963c497e367f5076cfaaf1d43c8df552c217a4e6af3122b14d6417d2",
+        "Bytes": 404640
+      },
+      "LOD2LogicalKey": "Fish_Glowgill_A_LOD2",
+      "LOD2": {
+        "PathRelativeOceanArtWork": "creatures/models/Fish_Glowgill_A/Fish_Glowgill_A_LOD2.glb",
+        "FileName": "Fish_Glowgill_A_LOD2.glb",
+        "SHA256": "d945a4362f5ce4c1abb0b4de06e36758cc0ede4fafcf3c4df65e4f27dcc378bd",
+        "Bytes": 347416
+      }
+    },
+    "Habitat_GiantClam_A": {
+      "NearLogicalKey": "Habitat_GiantClam_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "ocean_fauna_props/models/Habitat_GiantClam_A.glb",
+        "FileName": "Habitat_GiantClam_A.glb",
+        "SHA256": "8d5a4b158813718db706fedd911cd637100b15d38e321b5a4c7462174adf4322",
+        "Bytes": 430176
+      },
+      "LOD1LogicalKey": "Habitat_GiantClam_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "ocean_fauna_props/models/Habitat_GiantClam_A_LOD1.glb",
+        "FileName": "Habitat_GiantClam_A_LOD1.glb",
+        "SHA256": "b1ebabf9e08540291910510be4b94a3f5f0c5334421ce741104b2fe79ab6810b",
+        "Bytes": 169588
+      }
+    },
+    "Habitat_SpongeChimneys_A": {
+      "NearLogicalKey": "Habitat_SpongeChimneys_A",
+      "Near": {
+        "PathRelativeOceanArtWork": "ocean_fauna_props/models/Habitat_SpongeChimneys_A.glb",
+        "FileName": "Habitat_SpongeChimneys_A.glb",
+        "SHA256": "4c122dbb4a325bc39e063f0623853827c0c6035be6fb3a9c8f3f013188cf5847",
+        "Bytes": 252564
+      },
+      "LOD1LogicalKey": "Habitat_SpongeChimneys_A_LOD1",
+      "LOD1": {
+        "PathRelativeOceanArtWork": "ocean_fauna_props/models/Habitat_SpongeChimneys_A_LOD1.glb",
+        "FileName": "Habitat_SpongeChimneys_A_LOD1.glb",
+        "SHA256": "6f273cf87618d24629ec872825c8febef392135a63067dff7db9a9c8a2813f08",
+        "Bytes": 102140
+      }
+    }
+  },
+  "WorldArtPlacements": [
+    {
+      "Id": "ShelfRockArch",
+      "LogicalKey": "Habitat_FreshRootArch_A",
+      "WorldPositionRoblox": [
+        180.58,
+        -27,
+        162.6
+      ],
+      "YawDeg": 24,
+      "Scale": 0.66,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "ShelfLogA",
+      "LogicalKey": "Habitat_FreshLog_A",
+      "WorldPositionRoblox": [
+        -74.9,
+        -27,
+        205.79
+      ],
+      "YawDeg": 27,
+      "Scale": 1,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "ShelfRockA",
+      "LogicalKey": "Habitat_FreshBoulder_A",
+      "WorldPositionRoblox": [
+        -222.15,
+        -27,
+        123.14
+      ],
+      "YawDeg": 22,
+      "Scale": 1,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "ShelfPlantA",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        53.58,
+        -27,
+        199.95
+      ],
+      "YawDeg": 0,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "RootArchMain",
+      "LogicalKey": "Habitat_FreshRootArch_A",
+      "WorldPositionRoblox": [
+        175,
+        -55,
+        303.11
+      ],
+      "YawDeg": 0,
+      "Scale": 1.55,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "RootArchWest",
+      "LogicalKey": "Habitat_FreshRootArch_A",
+      "WorldPositionRoblox": [
+        -200.43,
+        -55,
+        275.87
+      ],
+      "YawDeg": 90,
+      "Scale": 1.1,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "RootLog",
+      "LogicalKey": "Habitat_FreshLog_A",
+      "WorldPositionRoblox": [
+        311.77,
+        -55,
+        180
+      ],
+      "YawDeg": 30,
+      "Scale": 1.6,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "RootBoulder",
+      "LogicalKey": "Habitat_FreshBoulder_A",
+      "WorldPositionRoblox": [
+        -321.15,
+        -55,
+        123.28
+      ],
+      "YawDeg": 52,
+      "Scale": 2,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "GrottoDoor",
+      "LogicalKey": "Habitat_GrottoArch_A",
+      "WorldPositionRoblox": [
+        163.49,
+        -125,
+        449.17
+      ],
+      "YawDeg": 0,
+      "Scale": 2,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "GrottoRocks",
+      "LogicalKey": "Habitat_FreshBoulder_A",
+      "WorldPositionRoblox": [
+        -347.95,
+        -125,
+        386.44
+      ],
+      "YawDeg": 40,
+      "Scale": 2.4,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "GrottoPlantsA",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        -162.7,
+        -125,
+        423.85
+      ],
+      "YawDeg": 0,
+      "Scale": 1.8,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "ReefArch",
+      "LogicalKey": "Habitat_SeaArch_A",
+      "WorldPositionRoblox": [
+        285,
+        -48,
+        -318
+      ],
+      "YawDeg": 0,
+      "Scale": 1.6,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "ReefClusterA",
+      "LogicalKey": "Habitat_ReefHead_A",
+      "WorldPositionRoblox": [
+        216,
+        -48,
+        -218
+      ],
+      "YawDeg": 25,
+      "Scale": 1.3,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "ReefClusterB",
+      "LogicalKey": "Habitat_ReefHead_A",
+      "WorldPositionRoblox": [
+        356,
+        -48,
+        -284
+      ],
+      "YawDeg": 65,
+      "Scale": 1.8,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "ReefKelp",
+      "LogicalKey": "Habitat_SeaKelp_A",
+      "WorldPositionRoblox": [
+        234,
+        -48,
+        -320
+      ],
+      "YawDeg": 20,
+      "Scale": 1.3,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "ResearchMarker",
+      "LogicalKey": "Habitat_ResearchMarker_A",
+      "WorldPositionRoblox": [
+        325,
+        -48,
+        -207
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_01",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        169.61,
+        -27,
+        105.98
+      ],
+      "YawDeg": 8,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_02",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        142.7,
+        -27,
+        170.06
+      ],
+      "YawDeg": 21,
+      "Scale": 1.15,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_03",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        236.71,
+        -27,
+        50.31
+      ],
+      "YawDeg": 45,
+      "Scale": 0.82,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_04",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        164.55,
+        -27,
+        196.11
+      ],
+      "YawDeg": 66,
+      "Scale": 1.25,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_05",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        -4.42,
+        -27,
+        252.96
+      ],
+      "YawDeg": 12,
+      "Scale": 0.95,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_06",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        -169.82,
+        -27,
+        182.11
+      ],
+      "YawDeg": 80,
+      "Scale": 0.9,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_A_07",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        -175.72,
+        -27,
+        105.58
+      ],
+      "YawDeg": 122,
+      "Scale": 0.83,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_B_01",
+      "LogicalKey": "Habitat_ShelfGarden_B",
+      "WorldPositionRoblox": [
+        -105.63,
+        -27,
+        198.66
+      ],
+      "YawDeg": 90,
+      "Scale": 1.1,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_B_02",
+      "LogicalKey": "Habitat_ShelfGarden_B",
+      "WorldPositionRoblox": [
+        127.71,
+        -27,
+        204.38
+      ],
+      "YawDeg": 33,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_B_03",
+      "LogicalKey": "Habitat_ShelfGarden_B",
+      "WorldPositionRoblox": [
+        -249.55,
+        -27,
+        35.07
+      ],
+      "YawDeg": 45,
+      "Scale": 0.9,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SunlitShelf_ShelfGarden_B_04",
+      "LogicalKey": "Habitat_ShelfGarden_B",
+      "WorldPositionRoblox": [
+        -18.3,
+        -27,
+        209.2
+      ],
+      "YawDeg": 8,
+      "Scale": 0.88,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_01",
+      "LogicalKey": "Habitat_RootBed_A",
+      "WorldPositionRoblox": [
+        258.85,
+        -55,
+        181.25
+      ],
+      "YawDeg": 12,
+      "Scale": 1.05,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_02",
+      "LogicalKey": "Habitat_RootBed_A",
+      "WorldPositionRoblox": [
+        317.22,
+        -55,
+        90.96
+      ],
+      "YawDeg": 40,
+      "Scale": 1.2,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_03",
+      "LogicalKey": "Habitat_RootBed_A",
+      "WorldPositionRoblox": [
+        67.99,
+        -55,
+        319.85
+      ],
+      "YawDeg": 52,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_04",
+      "LogicalKey": "Habitat_RootBed_A",
+      "WorldPositionRoblox": [
+        50.1,
+        -55,
+        356.5
+      ],
+      "YawDeg": 85,
+      "Scale": 1.1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_05",
+      "LogicalKey": "Habitat_RootBed_A",
+      "WorldPositionRoblox": [
+        -108.16,
+        -55,
+        332.87
+      ],
+      "YawDeg": 6,
+      "Scale": 1.15,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_06",
+      "LogicalKey": "Habitat_RootBed_A",
+      "WorldPositionRoblox": [
+        -308.63,
+        -55,
+        200.43
+      ],
+      "YawDeg": 120,
+      "Scale": 1.3,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_07",
+      "LogicalKey": "Habitat_RootBed_A",
+      "WorldPositionRoblox": [
+        -325.72,
+        -55,
+        69.23
+      ],
+      "YawDeg": 55,
+      "Scale": 1.1,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "Rootmaze_RootBed_A_08",
+      "LogicalKey": "Habitat_RootBed_A",
+      "WorldPositionRoblox": [
+        -210.78,
+        -55,
+        234.09
+      ],
+      "YawDeg": 130,
+      "Scale": 0.9,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "Rootmaze_RootOverhang_A_01",
+      "LogicalKey": "Habitat_RootOverhang_A",
+      "WorldPositionRoblox": [
+        118.75,
+        -55,
+        293.92
+      ],
+      "YawDeg": 28,
+      "Scale": 0.9,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "Rootmaze_RootOverhang_A_02",
+      "LogicalKey": "Habitat_RootOverhang_A",
+      "WorldPositionRoblox": [
+        261.63,
+        -55,
+        261.63
+      ],
+      "YawDeg": 100,
+      "Scale": 0.89,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_01",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        296.54,
+        -125,
+        341.13
+      ],
+      "YawDeg": 10,
+      "Scale": 1.4,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_02",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        245,
+        -125,
+        424.35
+      ],
+      "YawDeg": 54,
+      "Scale": 1.5,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_03",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        19.19,
+        -125,
+        549.66
+      ],
+      "YawDeg": 120,
+      "Scale": 1.7,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_04",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        -481.25,
+        -125,
+        224.41
+      ],
+      "YawDeg": 30,
+      "Scale": 2,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_05",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        -488.14,
+        -125,
+        42.71
+      ],
+      "YawDeg": 82,
+      "Scale": 1.8,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_06",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        -311.15,
+        -125,
+        345.56
+      ],
+      "YawDeg": 42,
+      "Scale": 1.6,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_07",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        -212.56,
+        -125,
+        500.75
+      ],
+      "YawDeg": 28,
+      "Scale": 1.65,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_08",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        381.84,
+        -125,
+        381.84
+      ],
+      "YawDeg": 80,
+      "Scale": 1.4,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "DeepGrotto_GrottoGarden_A_09",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        31.39,
+        -125,
+        448.9
+      ],
+      "YawDeg": 33,
+      "Scale": 1.9,
+      "PreviewLOD": 1,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_01",
+      "LogicalKey": "Habitat_ReefGarden_A",
+      "WorldPositionRoblox": [
+        197,
+        -48,
+        -185
+      ],
+      "YawDeg": 35,
+      "Scale": 1.25,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_02",
+      "LogicalKey": "Habitat_ReefGarden_A",
+      "WorldPositionRoblox": [
+        218,
+        -48,
+        -278
+      ],
+      "YawDeg": 50,
+      "Scale": 1.4,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_03",
+      "LogicalKey": "Habitat_ReefGarden_A",
+      "WorldPositionRoblox": [
+        239,
+        -48,
+        -338
+      ],
+      "YawDeg": 60,
+      "Scale": 1.2,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_04",
+      "LogicalKey": "Habitat_ReefGarden_A",
+      "WorldPositionRoblox": [
+        274,
+        -48,
+        -331
+      ],
+      "YawDeg": 81,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_05",
+      "LogicalKey": "Habitat_ReefGarden_A",
+      "WorldPositionRoblox": [
+        323,
+        -48,
+        -340
+      ],
+      "YawDeg": 112,
+      "Scale": 1.4,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_06",
+      "LogicalKey": "Habitat_ReefGarden_A",
+      "WorldPositionRoblox": [
+        381,
+        -48,
+        -287
+      ],
+      "YawDeg": 10,
+      "Scale": 1.35,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_A_07",
+      "LogicalKey": "Habitat_ReefGarden_A",
+      "WorldPositionRoblox": [
+        372,
+        -48,
+        -190
+      ],
+      "YawDeg": 45,
+      "Scale": 1.15,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_01",
+      "LogicalKey": "Habitat_ReefGarden_B",
+      "WorldPositionRoblox": [
+        197,
+        -48,
+        -236
+      ],
+      "YawDeg": 32,
+      "Scale": 1.1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_02",
+      "LogicalKey": "Habitat_ReefGarden_B",
+      "WorldPositionRoblox": [
+        225,
+        -48,
+        -190
+      ],
+      "YawDeg": 58,
+      "Scale": 1.1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_03",
+      "LogicalKey": "Habitat_ReefGarden_B",
+      "WorldPositionRoblox": [
+        260,
+        -48,
+        -304
+      ],
+      "YawDeg": 25,
+      "Scale": 1.45,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_04",
+      "LogicalKey": "Habitat_ReefGarden_B",
+      "WorldPositionRoblox": [
+        314,
+        -48,
+        -307
+      ],
+      "YawDeg": 80,
+      "Scale": 1.13,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_05",
+      "LogicalKey": "Habitat_ReefGarden_B",
+      "WorldPositionRoblox": [
+        361,
+        -48,
+        -251
+      ],
+      "YawDeg": 43,
+      "Scale": 1.15,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_06",
+      "LogicalKey": "Habitat_ReefGarden_B",
+      "WorldPositionRoblox": [
+        383,
+        -48,
+        -340
+      ],
+      "YawDeg": 100,
+      "Scale": 1.1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassReach_ReefGarden_B_07",
+      "LogicalKey": "Habitat_ReefGarden_B",
+      "WorldPositionRoblox": [
+        304,
+        -48,
+        -183
+      ],
+      "YawDeg": 90,
+      "Scale": 1.14,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalExistingSite",
+      "AuthorityPolicy": "Existing canonical authored habitat visual replacement only; existing source collision proxy/authority remains exact; native import acceptance required."
+    },
+    {
+      "Id": "SaltglassGate",
+      "LogicalKey": "SaltglassGateArch",
+      "WorldPositionRoblox": [
+        235,
+        -25,
+        -145
+      ],
+      "YawDeg": 0,
+      "Scale": 1.3,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalGate",
+      "AuthorityPolicy": "Existing canonical gate art, retain actual source gate aperture, wall and physical proxy; no new authority."
+    },
+    {
+      "Id": "OptionalExteriorFossil",
+      "LogicalKey": "Distant_Leviathan_Fossil_A",
+      "WorldPositionRoblox": [
+        -460,
+        -125,
+        460
+      ],
+      "YawDeg": -45,
+      "Scale": 2,
+      "PreviewLOD": 1,
+      "OriginalKind": "ExteriorVisualOnlyCandidate",
+      "AuthorityPolicy": "Exterior-only visual art proposal, no active collider/route/interaction."
+    },
+    {
+      "Id": "JellyReefSouth",
+      "LogicalKey": "Ambient_Jellyfish_A",
+      "WorldPositionRoblox": [
+        251.17871896914355,
+        -21.397913937784214,
+        -288.2497581629143
+      ],
+      "YawDeg": 107.05443036206304,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CertifiedAmbientDecorationCandidatePose",
+      "AuthorityPolicy": "Existing optional exact source-certified marine decorative rest snapshot, no capture/target/reward or physical authority; runtime gates/caps and native approved art apply."
+    },
+    {
+      "Id": "JellyReefWest",
+      "LogicalKey": "Ambient_Jellyfish_A",
+      "WorldPositionRoblox": [
+        205.79555395032293,
+        -17.485251765540966,
+        -261.32181077790915
+      ],
+      "YawDeg": 24.514484509183255,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CertifiedAmbientDecorationCandidatePose",
+      "AuthorityPolicy": "Existing optional exact source-certified marine decorative rest snapshot, no capture/target/reward or physical authority; runtime gates/caps and native approved art apply."
+    },
+    {
+      "Id": "JellyReefMiddle",
+      "LogicalKey": "Ambient_Jellyfish_A",
+      "WorldPositionRoblox": [
+        304.56896256925444,
+        -20.12169121643967,
+        -272.73876276231636
+      ],
+      "YawDeg": 167.38269255543705,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CertifiedAmbientDecorationCandidatePose",
+      "AuthorityPolicy": "Existing optional exact source-certified marine decorative rest snapshot, no capture/target/reward or physical authority; runtime gates/caps and native approved art apply."
+    },
+    {
+      "Id": "JellyReefNorth",
+      "LogicalKey": "Ambient_Jellyfish_A",
+      "WorldPositionRoblox": [
+        264.7339541635705,
+        -19.128713265941233,
+        -208.52792561288604
+      ],
+      "YawDeg": 319.59150015935717,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CertifiedAmbientDecorationCandidatePose",
+      "AuthorityPolicy": "Existing optional exact source-certified marine decorative rest snapshot, no capture/target/reward or physical authority; runtime gates/caps and native approved art apply."
+    },
+    {
+      "Id": "Court_01_Part1",
+      "LogicalKey": "Landmark_SunkenTerrace_A",
+      "WorldPositionRoblox": [
+        -28,
+        -26.96,
+        190
+      ],
+      "YawDeg": 19,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_02_Part1",
+      "LogicalKey": "Landmark_RootmazeMonolith_A",
+      "WorldPositionRoblox": [
+        204,
+        -54.96,
+        311
+      ],
+      "YawDeg": -164.6,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_03_Part1",
+      "LogicalKey": "Landmark_SaltglassShrine_A",
+      "WorldPositionRoblox": [
+        245,
+        -47.96,
+        -262
+      ],
+      "YawDeg": -54.5,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_04_Part1",
+      "LogicalKey": "Landmark_SunkenSkiff_A",
+      "WorldPositionRoblox": [
+        216,
+        -47.96,
+        -246
+      ],
+      "YawDeg": 90.0,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_05_Part1",
+      "LogicalKey": "Landmark_DeepGeode_A",
+      "WorldPositionRoblox": [
+        -184,
+        -124.96,
+        412
+      ],
+      "YawDeg": 29.7,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_06_Part1",
+      "LogicalKey": "Landmark_FallenStela_A",
+      "WorldPositionRoblox": [
+        -124,
+        -26.96,
+        144
+      ],
+      "YawDeg": 123.2,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_07_Part1",
+      "LogicalKey": "Landmark_BrokenPedestal_A",
+      "WorldPositionRoblox": [
+        45,
+        -26.96,
+        184
+      ],
+      "YawDeg": 94.1,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_08_Part1",
+      "LogicalKey": "Terrain_Scenic_SteppedPavement_A",
+      "WorldPositionRoblox": [
+        193,
+        -26.96,
+        111
+      ],
+      "YawDeg": -18.4,
+      "Scale": 0.91,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_09_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        -173.4,
+        -54.96,
+        296
+      ],
+      "YawDeg": -116.0,
+      "Scale": 0.96,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_09_Part2",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        -162.6,
+        -54.96,
+        296
+      ],
+      "YawDeg": -203.0,
+      "Scale": 0.97,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_10_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        53,
+        -54.96,
+        334
+      ],
+      "YawDeg": -31.0,
+      "Scale": 1.12,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_11_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        278,
+        -54.96,
+        208
+      ],
+      "YawDeg": 105.5,
+      "Scale": 1.06,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_12_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        243.3505,
+        -124.96,
+        493.49
+      ],
+      "YawDeg": -109.5,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_12_Part2",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        231.0344,
+        -124.96,
+        497.6207
+      ],
+      "YawDeg": -174.5,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_12_Part3",
+      "LogicalKey": "Terrain_Scenic_SteppedPavement_A",
+      "WorldPositionRoblox": [
+        233.6151,
+        -124.96,
+        484.8893
+      ],
+      "YawDeg": -77.5,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_13_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        52.5,
+        -124.96,
+        462
+      ],
+      "YawDeg": 153.3,
+      "Scale": 1.0,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_13_Part2",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        63.5,
+        -124.96,
+        462
+      ],
+      "YawDeg": 243.3,
+      "Scale": 0.93,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_14_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        -314.5,
+        -124.96,
+        371
+      ],
+      "YawDeg": -9.5,
+      "Scale": 1.02,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_14_Part2",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        -306.8,
+        -124.96,
+        371
+      ],
+      "YawDeg": 15.5,
+      "Scale": 0.65,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_MineralAccent",
+      "AuthorityPolicy": "ProposedScenicCourt_MineralAccent"
+    },
+    {
+      "Id": "Court_15_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        332,
+        -47.96,
+        -290
+      ],
+      "YawDeg": 14.0,
+      "Scale": 0.94,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_16_Part1",
+      "LogicalKey": "Terrain_Scenic_SteppedPavement_A",
+      "WorldPositionRoblox": [
+        298,
+        -47.96,
+        -201
+      ],
+      "YawDeg": 71.6,
+      "Scale": 0.91,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_17_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        536,
+        -124.96,
+        195
+      ],
+      "YawDeg": -183.9,
+      "Scale": 1.1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_18_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        99,
+        -124.96,
+        562
+      ],
+      "YawDeg": -169.4,
+      "Scale": 0.92,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_19_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        527,
+        -124.96,
+        166
+      ],
+      "YawDeg": 171.2,
+      "Scale": 0.92,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_20_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        -223,
+        -124.96,
+        523
+      ],
+      "YawDeg": -104.1,
+      "Scale": 0.83,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_21_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        284,
+        -124.96,
+        488
+      ],
+      "YawDeg": -85.1,
+      "Scale": 0.83,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_22_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        256,
+        -124.96,
+        407
+      ],
+      "YawDeg": -75.2,
+      "Scale": 1.1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_23_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        34,
+        -124.96,
+        565
+      ],
+      "YawDeg": -92.5,
+      "Scale": 1.1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_24_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        -187,
+        -26.96,
+        177
+      ],
+      "YawDeg": -64.5,
+      "Scale": 1.04,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_25_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        282,
+        -124.96,
+        462
+      ],
+      "YawDeg": -77.9,
+      "Scale": 0.83,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_26_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        -179,
+        -54.96,
+        326
+      ],
+      "YawDeg": -94.2,
+      "Scale": 1.1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_27_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        -256,
+        -124.96,
+        438
+      ],
+      "YawDeg": -60.3,
+      "Scale": 1.04,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_28_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        310,
+        -54.96,
+        115
+      ],
+      "YawDeg": -77.3,
+      "Scale": 0.92,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "Court_29_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        43,
+        -54.96,
+        373
+      ],
+      "YawDeg": -115.6,
+      "Scale": 0.83,
+      "PreviewLOD": 0,
+      "OriginalKind": "ProposedScenicCourt_Architecture",
+      "AuthorityPolicy": "ProposedScenicCourt_Architecture"
+    },
+    {
+      "Id": "ShelfPebble01",
+      "LogicalKey": "Fish_Pebblefin_A",
+      "WorldPositionRoblox": [
+        203.7,
+        -11,
+        60.1
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "ShelfPebble02",
+      "LogicalKey": "Fish_Pebblefin_A",
+      "WorldPositionRoblox": [
+        208.3,
+        -12,
+        60.4
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "ShelfPebble03",
+      "LogicalKey": "Fish_Pebblefin_A",
+      "WorldPositionRoblox": [
+        204.8,
+        -10.5,
+        64
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "ShelfPebble04",
+      "LogicalKey": "Fish_Pebblefin_A",
+      "WorldPositionRoblox": [
+        207.8,
+        -12.5,
+        64.4
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "ShelfPebble05",
+      "LogicalKey": "Fish_Pebblefin_A",
+      "WorldPositionRoblox": [
+        43.88,
+        -11,
+        235.65
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "ShelfPebble06",
+      "LogicalKey": "Fish_Pebblefin_A",
+      "WorldPositionRoblox": [
+        48.48,
+        -12,
+        235.95
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "ShelfPebble07",
+      "LogicalKey": "Fish_Pebblefin_A",
+      "WorldPositionRoblox": [
+        44.98,
+        -10.5,
+        239.55
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "ShelfPebble08",
+      "LogicalKey": "Fish_Pebblefin_A",
+      "WorldPositionRoblox": [
+        47.98,
+        -12.5,
+        239.95
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "ShelfDart01",
+      "LogicalKey": "Fish_Dartfin_A",
+      "WorldPositionRoblox": [
+        251.31,
+        -13,
+        62.66
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "ShelfDart02",
+      "LogicalKey": "Fish_Dartfin_A",
+      "WorldPositionRoblox": [
+        226.53,
+        -17,
+        125.57
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "ShelfDart03",
+      "LogicalKey": "Fish_Dartfin_A",
+      "WorldPositionRoblox": [
+        -203.65,
+        -12,
+        153.46
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "ShelfDart04",
+      "LogicalKey": "Fish_Dartfin_A",
+      "WorldPositionRoblox": [
+        -38.55,
+        -17,
+        218.63
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "RootDart01",
+      "LogicalKey": "Fish_Dartfin_A",
+      "WorldPositionRoblox": [
+        289.28,
+        -25,
+        116.88
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "RootDart02",
+      "LogicalKey": "Fish_Dartfin_A",
+      "WorldPositionRoblox": [
+        -30.07,
+        -27,
+        343.69
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "RootDart03",
+      "LogicalKey": "Fish_Dartfin_A",
+      "WorldPositionRoblox": [
+        -278.68,
+        -28,
+        250.92
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "RootBristle01",
+      "LogicalKey": "Fish_Bristleback_A",
+      "WorldPositionRoblox": [
+        201.94,
+        -38,
+        258.47
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "RootBristle02",
+      "LogicalKey": "Fish_Bristleback_A",
+      "WorldPositionRoblox": [
+        -25.18,
+        -42,
+        360.12
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "RootBristle03",
+      "LogicalKey": "Fish_Bristleback_A",
+      "WorldPositionRoblox": [
+        -351.45,
+        -34,
+        127.92
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "RootAnchor01",
+      "LogicalKey": "Fish_Anchorjaw_A",
+      "WorldPositionRoblox": [
+        321.06,
+        -43,
+        92.06
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "RootAnchor02",
+      "LogicalKey": "Fish_Anchorjaw_A",
+      "WorldPositionRoblox": [
+        -150.49,
+        -43,
+        338.01
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "GrottoAnchor01",
+      "LogicalKey": "Fish_Anchorjaw_A",
+      "WorldPositionRoblox": [
+        307.8,
+        -75,
+        341.85
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "GrottoAnchor02",
+      "LogicalKey": "Fish_Anchorjaw_A",
+      "WorldPositionRoblox": [
+        124.59,
+        -87,
+        499.7
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "GrottoAnchor03",
+      "LogicalKey": "Fish_Anchorjaw_A",
+      "WorldPositionRoblox": [
+        -237.08,
+        -99,
+        445.89
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "GrottoAnchor04",
+      "LogicalKey": "Fish_Anchorjaw_A",
+      "WorldPositionRoblox": [
+        -476.67,
+        -96,
+        264.22
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "SaltNeedle01",
+      "LogicalKey": "Fish_Needlefin_A",
+      "WorldPositionRoblox": [
+        222,
+        -15,
+        -257
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "SaltNeedle02",
+      "LogicalKey": "Fish_Needlefin_A",
+      "WorldPositionRoblox": [
+        268,
+        -16,
+        -241
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "SaltNeedle03",
+      "LogicalKey": "Fish_Needlefin_A",
+      "WorldPositionRoblox": [
+        340,
+        -19,
+        -236
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "SaltNeedle04",
+      "LogicalKey": "Fish_Needlefin_A",
+      "WorldPositionRoblox": [
+        371,
+        -18,
+        -321
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "SaltGlow01",
+      "LogicalKey": "Fish_Glowgill_A",
+      "WorldPositionRoblox": [
+        243,
+        -29,
+        -292
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "SaltGlow02",
+      "LogicalKey": "Fish_Glowgill_A",
+      "WorldPositionRoblox": [
+        307,
+        -33,
+        -279
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "SaltGlow03",
+      "LogicalKey": "Fish_Glowgill_A",
+      "WorldPositionRoblox": [
+        343,
+        -31,
+        -329
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "SaltGlow04",
+      "LogicalKey": "Fish_Glowgill_A",
+      "WorldPositionRoblox": [
+        204,
+        -24,
+        -300
+      ],
+      "YawDeg": 30,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "CanonicalSpawnScalePreview",
+      "AuthorityPolicy": "Only actual canonical source ordinary encounter spawn-scale visual preview; dynamic encounter state/authority remains server source, never place static capture actors."
+    },
+    {
+      "Id": "Court_01_Part1",
+      "LogicalKey": "Landmark_SunkenTerrace_A",
+      "WorldPositionRoblox": [
+        -28,
+        -26.96,
+        190
+      ],
+      "YawDeg": 19,
+      "Scale": 1,
+      "Zone": "SunlitShelf",
+      "CourtId": "Court_01",
+      "RadiusReserve": 9.187079405651717,
+      "HeightAboveBed": 3.2991271018981934,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_02_Part1",
+      "LogicalKey": "Landmark_RootmazeMonolith_A",
+      "WorldPositionRoblox": [
+        204,
+        -54.96,
+        311
+      ],
+      "YawDeg": -164.6,
+      "Scale": 1,
+      "Zone": "Rootmaze",
+      "CourtId": "Court_02",
+      "RadiusReserve": 5.729873457494839,
+      "HeightAboveBed": 8.96647834777832,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_03_Part1",
+      "LogicalKey": "Landmark_SaltglassShrine_A",
+      "WorldPositionRoblox": [
+        245,
+        -47.96,
+        -262
+      ],
+      "YawDeg": -54.5,
+      "Scale": 1,
+      "Zone": "SaltglassReach",
+      "CourtId": "Court_03",
+      "RadiusReserve": 7.668981154396494,
+      "HeightAboveBed": 7.732489109039307,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_04_Part1",
+      "LogicalKey": "Landmark_SunkenSkiff_A",
+      "WorldPositionRoblox": [
+        216,
+        -47.96,
+        -246
+      ],
+      "YawDeg": 90.0,
+      "Scale": 1,
+      "Zone": "SaltglassReach",
+      "CourtId": "Court_04",
+      "RadiusReserve": 7.729324096431961,
+      "HeightAboveBed": 3.220367908477783,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_05_Part1",
+      "LogicalKey": "Landmark_DeepGeode_A",
+      "WorldPositionRoblox": [
+        -184,
+        -124.96,
+        412
+      ],
+      "YawDeg": 29.7,
+      "Scale": 1,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_05",
+      "RadiusReserve": 8.396808809791294,
+      "HeightAboveBed": 9.253082275390625,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_06_Part1",
+      "LogicalKey": "Landmark_FallenStela_A",
+      "WorldPositionRoblox": [
+        -124,
+        -26.96,
+        144
+      ],
+      "YawDeg": 123.2,
+      "Scale": 1,
+      "Zone": "SunlitShelf",
+      "CourtId": "Court_06",
+      "RadiusReserve": 4.280754109231779,
+      "HeightAboveBed": 3.7655489444732666,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_07_Part1",
+      "LogicalKey": "Landmark_BrokenPedestal_A",
+      "WorldPositionRoblox": [
+        45,
+        -26.96,
+        184
+      ],
+      "YawDeg": 94.1,
+      "Scale": 1,
+      "Zone": "SunlitShelf",
+      "CourtId": "Court_07",
+      "RadiusReserve": 4.0398015793726865,
+      "HeightAboveBed": 2.1045944690704346,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_08_Part1",
+      "LogicalKey": "Terrain_Scenic_SteppedPavement_A",
+      "WorldPositionRoblox": [
+        193,
+        -26.96,
+        111
+      ],
+      "YawDeg": -18.4,
+      "Scale": 0.91,
+      "Zone": "SunlitShelf",
+      "CourtId": "Court_08",
+      "RadiusReserve": 5.384164776096431,
+      "HeightAboveBed": 1.41149827,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_09_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        -173.4,
+        -54.96,
+        296
+      ],
+      "YawDeg": -116.0,
+      "Scale": 0.96,
+      "Zone": "Rootmaze",
+      "CourtId": "Court_09",
+      "RadiusReserve": 4.998712302622133,
+      "HeightAboveBed": 3.0256982399999997,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_09_Part2",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        -162.6,
+        -54.96,
+        296
+      ],
+      "YawDeg": -203.0,
+      "Scale": 0.97,
+      "Zone": "Rootmaze",
+      "CourtId": "Court_09",
+      "RadiusReserve": 4.5653284321121355,
+      "HeightAboveBed": 3.4432381,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_10_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        53,
+        -54.96,
+        334
+      ],
+      "YawDeg": -31.0,
+      "Scale": 1.12,
+      "Zone": "Rootmaze",
+      "CourtId": "Court_10",
+      "RadiusReserve": 5.2527503546037035,
+      "HeightAboveBed": 3.9756976,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_11_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        278,
+        -54.96,
+        208
+      ],
+      "YawDeg": 105.5,
+      "Scale": 1.06,
+      "Zone": "Rootmaze",
+      "CourtId": "Court_11",
+      "RadiusReserve": 5.506911500811938,
+      "HeightAboveBed": 3.34087514,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_12_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        243.3505,
+        -124.96,
+        493.49
+      ],
+      "YawDeg": -109.5,
+      "Scale": 1,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_12",
+      "RadiusReserve": 4.702812816610449,
+      "HeightAboveBed": 3.54973,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_12_Part2",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        231.0344,
+        -124.96,
+        497.6207
+      ],
+      "YawDeg": -174.5,
+      "Scale": 1,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_12",
+      "RadiusReserve": 5.201991981898055,
+      "HeightAboveBed": 3.151769,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_12_Part3",
+      "LogicalKey": "Terrain_Scenic_SteppedPavement_A",
+      "WorldPositionRoblox": [
+        233.6151,
+        -124.96,
+        484.8893
+      ],
+      "YawDeg": -77.5,
+      "Scale": 1,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_12",
+      "RadiusReserve": 5.904796457248825,
+      "HeightAboveBed": 1.551097,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_13_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        52.5,
+        -124.96,
+        462
+      ],
+      "YawDeg": 153.3,
+      "Scale": 1.0,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_13",
+      "RadiusReserve": 4.702812816610449,
+      "HeightAboveBed": 3.54973,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_13_Part2",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        63.5,
+        -124.96,
+        462
+      ],
+      "YawDeg": 243.3,
+      "Scale": 0.93,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_13",
+      "RadiusReserve": 4.846252543165192,
+      "HeightAboveBed": 2.93114517,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_14_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        -314.5,
+        -124.96,
+        371
+      ],
+      "YawDeg": -9.5,
+      "Scale": 1.02,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_14",
+      "RadiusReserve": 4.7944690729426584,
+      "HeightAboveBed": 3.6207246,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_14_Part2",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        -306.8,
+        -124.96,
+        371
+      ],
+      "YawDeg": 15.5,
+      "Scale": 0.65,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_14",
+      "RadiusReserve": 1.980378,
+      "HeightAboveBed": 2.457,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_15_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        332,
+        -47.96,
+        -290
+      ],
+      "YawDeg": 14.0,
+      "Scale": 0.94,
+      "Zone": "SaltglassReach",
+      "CourtId": "Court_15",
+      "RadiusReserve": 4.8970724629841715,
+      "HeightAboveBed": 2.9626628599999996,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_16_Part1",
+      "LogicalKey": "Terrain_Scenic_SteppedPavement_A",
+      "WorldPositionRoblox": [
+        298,
+        -47.96,
+        -201
+      ],
+      "YawDeg": 71.6,
+      "Scale": 0.91,
+      "Zone": "SaltglassReach",
+      "CourtId": "Court_16",
+      "RadiusReserve": 5.384164776096431,
+      "HeightAboveBed": 1.41149827,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_17_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        536,
+        -124.96,
+        195
+      ],
+      "YawDeg": -183.9,
+      "Scale": 1.1,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_17",
+      "RadiusReserve": 5.161094098271494,
+      "HeightAboveBed": 3.904703,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_18_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        99,
+        -124.96,
+        562
+      ],
+      "YawDeg": -169.4,
+      "Scale": 0.92,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_18",
+      "RadiusReserve": 4.336187791281613,
+      "HeightAboveBed": 3.2657516,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_19_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        527,
+        -124.96,
+        166
+      ],
+      "YawDeg": 171.2,
+      "Scale": 0.92,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_19",
+      "RadiusReserve": 4.795432623346211,
+      "HeightAboveBed": 2.89962748,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_20_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        -223,
+        -124.96,
+        523
+      ],
+      "YawDeg": -104.1,
+      "Scale": 0.83,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_20",
+      "RadiusReserve": 4.3380533449753855,
+      "HeightAboveBed": 2.6159682699999998,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_21_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        284,
+        -124.96,
+        488
+      ],
+      "YawDeg": -85.1,
+      "Scale": 0.83,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_21",
+      "RadiusReserve": 3.923734637786673,
+      "HeightAboveBed": 2.9462759,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_22_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        256,
+        -124.96,
+        407
+      ],
+      "YawDeg": -75.2,
+      "Scale": 1.1,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_22",
+      "RadiusReserve": 5.710191180087861,
+      "HeightAboveBed": 3.4669459000000002,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_23_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        34,
+        -124.96,
+        565
+      ],
+      "YawDeg": -92.5,
+      "Scale": 1.1,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_23",
+      "RadiusReserve": 5.161094098271494,
+      "HeightAboveBed": 3.904703,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_24_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        -187,
+        -26.96,
+        177
+      ],
+      "YawDeg": -64.5,
+      "Scale": 1.04,
+      "Zone": "SunlitShelf",
+      "CourtId": "Court_24",
+      "RadiusReserve": 4.886125329274868,
+      "HeightAboveBed": 3.6917192,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_25_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        282,
+        -124.96,
+        462
+      ],
+      "YawDeg": -77.9,
+      "Scale": 0.83,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_25",
+      "RadiusReserve": 4.3380533449753855,
+      "HeightAboveBed": 2.6159682699999998,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_26_Part1",
+      "LogicalKey": "Terrain_Scenic_CollapsedWall_A",
+      "WorldPositionRoblox": [
+        -179,
+        -54.96,
+        326
+      ],
+      "YawDeg": -94.2,
+      "Scale": 1.1,
+      "Zone": "Rootmaze",
+      "CourtId": "Court_26",
+      "RadiusReserve": 5.710191180087861,
+      "HeightAboveBed": 3.4669459000000002,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_27_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        -256,
+        -124.96,
+        438
+      ],
+      "YawDeg": -60.3,
+      "Scale": 1.04,
+      "Zone": "DeepGrotto",
+      "CourtId": "Court_27",
+      "RadiusReserve": 4.886125329274868,
+      "HeightAboveBed": 3.6917192,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_28_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        310,
+        -54.96,
+        115
+      ],
+      "YawDeg": -77.3,
+      "Scale": 0.92,
+      "Zone": "Rootmaze",
+      "CourtId": "Court_28",
+      "RadiusReserve": 4.336187791281613,
+      "HeightAboveBed": 3.2657516,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "Court_29_Part1",
+      "LogicalKey": "Terrain_Scenic_FoundationPlinths_A",
+      "WorldPositionRoblox": [
+        43,
+        -54.96,
+        373
+      ],
+      "YawDeg": -115.6,
+      "Scale": 0.83,
+      "Zone": "Rootmaze",
+      "CourtId": "Court_29",
+      "RadiusReserve": 3.923734637786673,
+      "HeightAboveBed": 2.9462759,
+      "AuthorityPolicy": "Proposed scenery visual candidate; solid architecture is not active collision until exact source admission + real native geometry/physics/navigation/creature parity. Natural mineral accent is visual-only, never a collectible."
+    },
+    {
+      "Id": "NaturalGroup_01_Part1",
+      "LogicalKey": "Habitat_ShelfGarden_B",
+      "WorldPositionRoblox": [
+        234.3453,
+        -26.96,
+        57.4967
+      ],
+      "YawDeg": 480.2,
+      "Scale": 0.505,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_01",
+      "ActualSourceRadiusReserve": 2.1281608000000003,
+      "HeightAboveBed": 1.0078638500000001,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_02_Part1",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        175.4002,
+        -26.96,
+        63.2151
+      ],
+      "YawDeg": 69.6,
+      "Scale": 0.85,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_02",
+      "ActualSourceRadiusReserve": 3.145057,
+      "HeightAboveBed": 2.2445354999999996,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_02_Part2",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        180.4532,
+        -26.96,
+        64.8141
+      ],
+      "YawDeg": 132.6,
+      "Scale": 0.6,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_02",
+      "ActualSourceRadiusReserve": 1.8056500000000002,
+      "HeightAboveBed": 1.969164,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_03_Part1",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        -117.6975,
+        -26.96,
+        150.5896
+      ],
+      "YawDeg": 406.3,
+      "Scale": 0.82,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_03",
+      "ActualSourceRadiusReserve": 3.0375844,
+      "HeightAboveBed": 2.1653165999999997,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_03_Part2",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        -122.8832,
+        -26.96,
+        151.7495
+      ],
+      "YawDeg": 460.8,
+      "Scale": 0.58,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_03",
+      "ActualSourceRadiusReserve": 1.748795,
+      "HeightAboveBed": 1.9035251999999998,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_04_Part1",
+      "LogicalKey": "Habitat_RootBed_A",
+      "WorldPositionRoblox": [
+        -171.7853,
+        -54.96,
+        286.0217
+      ],
+      "YawDeg": 279.2,
+      "Scale": 0.82,
+      "Zone": "Rootmaze",
+      "NaturalGroupId": "NaturalGroup_04",
+      "ActualSourceRadiusReserve": 3.3094061999999997,
+      "HeightAboveBed": 2.2189528,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_04_Part2",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        -167.3861,
+        -54.96,
+        289.9261
+      ],
+      "YawDeg": 333.7,
+      "Scale": 0.58,
+      "Zone": "Rootmaze",
+      "NaturalGroupId": "NaturalGroup_04",
+      "ActualSourceRadiusReserve": 1.748795,
+      "HeightAboveBed": 1.9035251999999998,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_05_Part1",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        -173.6217,
+        -124.96,
+        402.1991
+      ],
+      "YawDeg": 88.7,
+      "Scale": 1.11,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_05",
+      "ActualSourceRadiusReserve": 3.2769532000000003,
+      "HeightAboveBed": 4.1958,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_05_Part2",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        -176.7695,
+        -124.96,
+        397.0183
+      ],
+      "YawDeg": 241.7,
+      "Scale": 0.68,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_05",
+      "ActualSourceRadiusReserve": 2.1995884,
+      "HeightAboveBed": 2.5976,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_05_Part3",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        -170.7088,
+        -124.96,
+        396.8826
+      ],
+      "YawDeg": 34.7,
+      "Scale": 0.74,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_05",
+      "ActualSourceRadiusReserve": 2.2179688,
+      "HeightAboveBed": 2.7971999999999997,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_06_Part1",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        -150.0753,
+        -124.96,
+        414.1438
+      ],
+      "YawDeg": 79.7,
+      "Scale": 1.02,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_06",
+      "ActualSourceRadiusReserve": 3.2493826,
+      "HeightAboveBed": 3.8964,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_06_Part2",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        -153.9948,
+        -124.96,
+        409.5191
+      ],
+      "YawDeg": 232.7,
+      "Scale": 0.68,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_06",
+      "ActualSourceRadiusReserve": 2.0462416,
+      "HeightAboveBed": 2.5704000000000002,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_06_Part3",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        -148.03,
+        -124.96,
+        408.4371
+      ],
+      "YawDeg": 25.7,
+      "Scale": 0.74,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_06",
+      "ActualSourceRadiusReserve": 2.3848462,
+      "HeightAboveBed": 2.8268,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_07_Part1",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        264.3832,
+        -124.96,
+        420.5687
+      ],
+      "YawDeg": 61.3,
+      "Scale": 1.11,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_07",
+      "ActualSourceRadiusReserve": 3.2769532000000003,
+      "HeightAboveBed": 4.1958,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_07_Part2",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        259.2008,
+        -124.96,
+        417.4234
+      ],
+      "YawDeg": 214.3,
+      "Scale": 0.68,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_07",
+      "ActualSourceRadiusReserve": 2.1995884,
+      "HeightAboveBed": 2.5976,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_07_Part3",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        264.5159,
+        -124.96,
+        414.5079
+      ],
+      "YawDeg": 7.3,
+      "Scale": 0.74,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_07",
+      "ActualSourceRadiusReserve": 2.2179688,
+      "HeightAboveBed": 2.7971999999999997,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_08_Part1",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        267.5221,
+        -124.96,
+        448.3391
+      ],
+      "YawDeg": 148.3,
+      "Scale": 1.11,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_08",
+      "ActualSourceRadiusReserve": 3.2769532000000003,
+      "HeightAboveBed": 4.1958,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_08_Part2",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        270.3962,
+        -124.96,
+        443.0015
+      ],
+      "YawDeg": 301.3,
+      "Scale": 0.68,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_08",
+      "ActualSourceRadiusReserve": 2.1995884,
+      "HeightAboveBed": 2.5976,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_08_Part3",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        273.5816,
+        -124.96,
+        448.1594
+      ],
+      "YawDeg": 94.3,
+      "Scale": 0.74,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_08",
+      "ActualSourceRadiusReserve": 2.2179688,
+      "HeightAboveBed": 2.7971999999999997,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_09_Part1",
+      "LogicalKey": "Habitat_ReefGarden_A",
+      "WorldPositionRoblox": [
+        204.0135,
+        -47.96,
+        -244.6972
+      ],
+      "YawDeg": -21.1,
+      "Scale": 0.6,
+      "Zone": "SaltglassReach",
+      "NaturalGroupId": "NaturalGroup_09",
+      "ActualSourceRadiusReserve": 2.5319439999999998,
+      "HeightAboveBed": 3.0778499999999998,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_10_Part1",
+      "LogicalKey": "Habitat_ReefGarden_A",
+      "WorldPositionRoblox": [
+        243.1554,
+        -47.96,
+        -274.76
+      ],
+      "YawDeg": 261.8,
+      "Scale": 0.82,
+      "Zone": "SaltglassReach",
+      "NaturalGroupId": "NaturalGroup_10",
+      "ActualSourceRadiusReserve": 3.4236568,
+      "HeightAboveBed": 4.206395,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_10_Part2",
+      "LogicalKey": "Habitat_GiantClam_A",
+      "WorldPositionRoblox": [
+        250.2802,
+        -47.96,
+        -272.2312
+      ],
+      "YawDeg": 316.3,
+      "Scale": 0.58,
+      "Zone": "SaltglassReach",
+      "NaturalGroupId": "NaturalGroup_10",
+      "ActualSourceRadiusReserve": 2.044423053235465,
+      "HeightAboveBed": 2.3232933425903317,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_11_Part1",
+      "LogicalKey": "Habitat_ReefGarden_A",
+      "WorldPositionRoblox": [
+        367.0077,
+        -47.96,
+        -241.3468
+      ],
+      "YawDeg": 100.1,
+      "Scale": 0.6,
+      "Zone": "SaltglassReach",
+      "NaturalGroupId": "NaturalGroup_11",
+      "ActualSourceRadiusReserve": 2.5319439999999998,
+      "HeightAboveBed": 3.0778499999999998,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_11_Part2",
+      "LogicalKey": "Habitat_GiantClam_A",
+      "WorldPositionRoblox": [
+        355.7795,
+        -47.96,
+        -241.739
+      ],
+      "YawDeg": 161.4,
+      "Scale": 0.505,
+      "Zone": "SaltglassReach",
+      "NaturalGroupId": "NaturalGroup_11",
+      "ActualSourceRadiusReserve": 1.792989037730879,
+      "HeightAboveBed": 2.022867479324341,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_12_Part1",
+      "LogicalKey": "Habitat_SpongeChimneys_A",
+      "WorldPositionRoblox": [
+        197.0,
+        -47.96,
+        -243.4234
+      ],
+      "YawDeg": 270.0,
+      "Scale": 0.78,
+      "Zone": "SaltglassReach",
+      "NaturalGroupId": "NaturalGroup_12",
+      "ActualSourceRadiusReserve": 2.3825955496473954,
+      "HeightAboveBed": 2.8361253118515015,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_13_Part1",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        183.6369,
+        -19.8334,
+        89.7502
+      ],
+      "YawDeg": 169,
+      "Scale": 0.7176,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_13",
+      "ActualSourceRadiusReserve": 2.650744592,
+      "HeightAboveBed": 1.894916088,
+      "MeasuredSupportFormation": "SunlitShelf_Mesa_19",
+      "MeasuredActualSupportHeightSpanStuds": 0.5690498352050781,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_13_Part2",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        179.1369,
+        -19.2595,
+        89.7502
+      ],
+      "YawDeg": 230,
+      "Scale": 0.5148,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_13",
+      "ActualSourceRadiusReserve": 1.5434477000000002,
+      "HeightAboveBed": 1.6895427120000002,
+      "MeasuredSupportFormation": "SunlitShelf_Mesa_19",
+      "MeasuredActualSupportHeightSpanStuds": 0.06370735168457031,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_13_Part3",
+      "LogicalKey": "Habitat_ShelfGarden_B",
+      "WorldPositionRoblox": [
+        181.2369,
+        -19.2373,
+        85.5502
+      ],
+      "YawDeg": 318,
+      "Scale": 0.3712,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_13",
+      "ActualSourceRadiusReserve": 1.570798592,
+      "HeightAboveBed": 0.740829824,
+      "MeasuredSupportFormation": "SunlitShelf_Mesa_19",
+      "MeasuredActualSupportHeightSpanStuds": 0.04219818115234375,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_14_Part1",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        -173.4316,
+        -20.6138,
+        139.2241
+      ],
+      "YawDeg": 341,
+      "Scale": 0.7176,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_14",
+      "ActualSourceRadiusReserve": 2.650744592,
+      "HeightAboveBed": 1.894916088,
+      "MeasuredSupportFormation": "SunlitShelf_BedrockBank_46",
+      "MeasuredActualSupportHeightSpanStuds": 0.27063560485839844,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_14_Part2",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        -176.1316,
+        -20.8715,
+        143.4241
+      ],
+      "YawDeg": 59,
+      "Scale": 0.66,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_14",
+      "ActualSourceRadiusReserve": 1.9562150000000003,
+      "HeightAboveBed": 2.1660804000000002,
+      "MeasuredSupportFormation": "SunlitShelf_BedrockBank_46",
+      "MeasuredActualSupportHeightSpanStuds": 0.4473552703857422,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_15_Part1",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        -178.7701,
+        -19.0703,
+        131.4151
+      ],
+      "YawDeg": 278,
+      "Scale": 0.5888,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_15",
+      "ActualSourceRadiusReserve": 2.189328896,
+      "HeightAboveBed": 1.554802944,
+      "MeasuredSupportFormation": "SunlitShelf_BedrockBank_48",
+      "MeasuredActualSupportHeightSpanStuds": 0.6557693481445312,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_15_Part2",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        -179.0701,
+        -18.893,
+        135.3151
+      ],
+      "YawDeg": 7,
+      "Scale": 0.42240000000000005,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_15",
+      "ActualSourceRadiusReserve": 1.2807776000000002,
+      "HeightAboveBed": 1.3862914560000001,
+      "MeasuredSupportFormation": "SunlitShelf_BedrockBank_48",
+      "MeasuredActualSupportHeightSpanStuds": 0.48273658752441406,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_15_Part3",
+      "LogicalKey": "Habitat_ShelfGarden_B",
+      "WorldPositionRoblox": [
+        -183.2701,
+        -18.7158,
+        135.3151
+      ],
+      "YawDeg": 68,
+      "Scale": 0.58,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_15",
+      "ActualSourceRadiusReserve": 2.4093728,
+      "HeightAboveBed": 1.1575465999999999,
+      "MeasuredSupportFormation": "SunlitShelf_BedrockBank_48",
+      "MeasuredActualSupportHeightSpanStuds": 0.654571533203125,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_16_Part1",
+      "LogicalKey": "Habitat_RootBed_A",
+      "WorldPositionRoblox": [
+        -157.4026,
+        -44.0087,
+        267.3085
+      ],
+      "YawDeg": 171,
+      "Scale": 0.4416,
+      "Zone": "Rootmaze",
+      "NaturalGroupId": "NaturalGroup_16",
+      "ActualSourceRadiusReserve": 1.808382656,
+      "HeightAboveBed": 1.1949872639999999,
+      "MeasuredSupportFormation": "Rootmaze_Mesa_16",
+      "MeasuredActualSupportHeightSpanStuds": 0.6434745788574219,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_16_Part2",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        -160.7026,
+        -44.2589,
+        267.3085
+      ],
+      "YawDeg": 232,
+      "Scale": 0.3136,
+      "Zone": "Rootmaze",
+      "NaturalGroupId": "NaturalGroup_16",
+      "ActualSourceRadiusReserve": 0.9714864,
+      "HeightAboveBed": 1.029216384,
+      "MeasuredSupportFormation": "Rootmaze_Mesa_16",
+      "MeasuredActualSupportHeightSpanStuds": 0.4806327819824219,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_16_Part3",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        -154.1026,
+        -42.4709,
+        265.6585
+      ],
+      "YawDeg": 356,
+      "Scale": 0.256,
+      "Zone": "Rootmaze",
+      "NaturalGroupId": "NaturalGroup_16",
+      "ActualSourceRadiusReserve": 0.99709952,
+      "HeightAboveBed": 0.6760012799999999,
+      "MeasuredSupportFormation": "Rootmaze_Mesa_16",
+      "MeasuredActualSupportHeightSpanStuds": 0.6532402038574219,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_17_Part1",
+      "LogicalKey": "Habitat_RootBed_A",
+      "WorldPositionRoblox": [
+        -127.4155,
+        -44.4261,
+        307.0743
+      ],
+      "YawDeg": 65,
+      "Scale": 0.5382,
+      "Zone": "Rootmaze",
+      "NaturalGroupId": "NaturalGroup_17",
+      "ActualSourceRadiusReserve": 2.186466362,
+      "HeightAboveBed": 1.456390728,
+      "MeasuredSupportFormation": "Rootmaze_BedrockBank_58",
+      "MeasuredActualSupportHeightSpanStuds": 0.280517578125,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_17_Part2",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        -125.7655,
+        -44.066,
+        312.0243
+      ],
+      "YawDeg": 168,
+      "Scale": 0.49,
+      "Zone": "Rootmaze",
+      "NaturalGroupId": "NaturalGroup_17",
+      "ActualSourceRadiusReserve": 1.4729475,
+      "HeightAboveBed": 1.6081506,
+      "MeasuredSupportFormation": "Rootmaze_BedrockBank_58",
+      "MeasuredActualSupportHeightSpanStuds": 0.17233657836914062,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_17_Part3",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        -124.1155,
+        -43.9368,
+        315.3243
+      ],
+      "YawDeg": 268,
+      "Scale": 0.4,
+      "Zone": "Rootmaze",
+      "NaturalGroupId": "NaturalGroup_17",
+      "ActualSourceRadiusReserve": 1.512968,
+      "HeightAboveBed": 1.056252,
+      "MeasuredSupportFormation": "Rootmaze_BedrockBank_58",
+      "MeasuredActualSupportHeightSpanStuds": 0.21371841430664062,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_18_Part1",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        -218.1348,
+        -124.96,
+        530.0733
+      ],
+      "YawDeg": 415.5,
+      "Scale": 0.82,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_18",
+      "ActualSourceRadiusReserve": 2.4469384,
+      "HeightAboveBed": 3.0995999999999997,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_18_Part2",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        -223.1404,
+        -124.96,
+        531.0277
+      ],
+      "YawDeg": 470.0,
+      "Scale": 0.58,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_18",
+      "ActualSourceRadiusReserve": 1.8908254,
+      "HeightAboveBed": 2.2156,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_19_Part1",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        -9.1778,
+        -26.96,
+        261.4221
+      ],
+      "YawDeg": 124.3,
+      "Scale": 0.6699999999999999,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_19",
+      "ActualSourceRadiusReserve": 2.0046424999999997,
+      "HeightAboveBed": 2.1988998,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_19_Part2",
+      "LogicalKey": "Habitat_ShelfGarden_B",
+      "WorldPositionRoblox": [
+        -14.1103,
+        -26.96,
+        252.8495
+      ],
+      "YawDeg": 185.7,
+      "Scale": 0.47,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_19",
+      "ActualSourceRadiusReserve": 1.9875952000000001,
+      "HeightAboveBed": 0.9380119,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_20_Part1",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        78.025,
+        -124.96,
+        566.7892
+      ],
+      "YawDeg": 94.5,
+      "Scale": 1.02,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_20",
+      "ActualSourceRadiusReserve": 3.2493826,
+      "HeightAboveBed": 3.8964,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_20_Part2",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        75.4158,
+        -124.96,
+        561.3173
+      ],
+      "YawDeg": 247.5,
+      "Scale": 0.68,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_20",
+      "ActualSourceRadiusReserve": 2.0462416,
+      "HeightAboveBed": 2.5704000000000002,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_20_Part3",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        81.4592,
+        -124.96,
+        561.7936
+      ],
+      "YawDeg": 40.5,
+      "Scale": 0.74,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_20",
+      "ActualSourceRadiusReserve": 2.3848462,
+      "HeightAboveBed": 2.8268,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_21_Part1",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        494.1942,
+        -124.96,
+        143.7434
+      ],
+      "YawDeg": 62.1,
+      "Scale": 0.8769000000000001,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_21",
+      "ActualSourceRadiusReserve": 2.6097930280000003,
+      "HeightAboveBed": 3.3146820000000004,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_21_Part2",
+      "LogicalKey": "Habitat_GrottoGarden_A",
+      "WorldPositionRoblox": [
+        490.1368,
+        -124.96,
+        141.1991
+      ],
+      "YawDeg": 215.1,
+      "Scale": 0.5372,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_21",
+      "ActualSourceRadiusReserve": 1.758674836,
+      "HeightAboveBed": 2.052104,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_21_Part3",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        494.369,
+        -124.96,
+        138.9575
+      ],
+      "YawDeg": 8.1,
+      "Scale": 0.5846,
+      "Zone": "DeepGrotto",
+      "NaturalGroupId": "NaturalGroup_21",
+      "ActualSourceRadiusReserve": 1.7731953520000001,
+      "HeightAboveBed": 2.209788,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_22_Part1",
+      "LogicalKey": "Habitat_ReefGarden_B",
+      "WorldPositionRoblox": [
+        206.3,
+        -47.96,
+        -256.5
+      ],
+      "YawDeg": 354,
+      "Scale": 1.14,
+      "Zone": "SaltglassReach",
+      "NaturalGroupId": "NaturalGroup_22",
+      "ActualSourceRadiusReserve": 4.598610999999999,
+      "HeightAboveBed": 4.8362448,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_23_Part1",
+      "LogicalKey": "Habitat_ReefGarden_B",
+      "WorldPositionRoblox": [
+        342.0,
+        -47.96,
+        -232.6
+      ],
+      "YawDeg": 247,
+      "Scale": 1.14,
+      "Zone": "SaltglassReach",
+      "NaturalGroupId": "NaturalGroup_23",
+      "ActualSourceRadiusReserve": 4.598610999999999,
+      "HeightAboveBed": 4.8362448,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_24_Part1",
+      "LogicalKey": "Habitat_SeaKelp_A",
+      "WorldPositionRoblox": [
+        200.6,
+        -47.959999999999994,
+        -249.5
+      ],
+      "YawDeg": 354,
+      "Scale": 0.78,
+      "Zone": "SaltglassReach",
+      "NaturalGroupId": "NaturalGroup_24",
+      "ActualSourceRadiusReserve": 2.522914,
+      "HeightAboveBed": 4.0482000000000005,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_25_Part1",
+      "LogicalKey": "Habitat_SeaKelp_A",
+      "WorldPositionRoblox": [
+        341.1,
+        -47.96,
+        -243.3
+      ],
+      "YawDeg": 259,
+      "Scale": 1.14,
+      "Zone": "SaltglassReach",
+      "NaturalGroupId": "NaturalGroup_25",
+      "ActualSourceRadiusReserve": 3.6411819999999997,
+      "HeightAboveBed": 5.9166,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_26_Part1",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        -171.51,
+        -54.96,
+        271.78
+      ],
+      "YawDeg": 92,
+      "Scale": 1.55,
+      "Zone": "Rootmaze",
+      "NaturalGroupId": "NaturalGroup_26",
+      "ActualSourceRadiusReserve": 4.5062625,
+      "HeightAboveBed": 5.087007,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_26_Part2",
+      "LogicalKey": "Habitat_RootBed_A",
+      "WorldPositionRoblox": [
+        -167.2,
+        -54.96,
+        279.25
+      ],
+      "YawDeg": 11,
+      "Scale": 0.88,
+      "Zone": "Rootmaze",
+      "NaturalGroupId": "NaturalGroup_26",
+      "ActualSourceRadiusReserve": 3.5442408000000003,
+      "HeightAboveBed": 2.3813152,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_27_Part1",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        -22,
+        -26.96,
+        202
+      ],
+      "YawDeg": 38,
+      "Scale": 1.2,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_27",
+      "ActualSourceRadiusReserve": 3.5313000000000003,
+      "HeightAboveBed": 3.938328,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_28_Part1",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        -40,
+        -26.96,
+        197
+      ],
+      "YawDeg": -48,
+      "Scale": 0.9,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_28",
+      "ActualSourceRadiusReserve": 2.678475,
+      "HeightAboveBed": 2.953746,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_28_Part2",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        -41,
+        -26.96,
+        182
+      ],
+      "YawDeg": 64,
+      "Scale": 1.5,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_28",
+      "ActualSourceRadiusReserve": 4.384125,
+      "HeightAboveBed": 4.92291,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_29_Part1",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        -180,
+        -54.96,
+        304
+      ],
+      "YawDeg": -35,
+      "Scale": 1.65,
+      "Zone": "Rootmaze",
+      "NaturalGroupId": "NaturalGroup_29",
+      "ActualSourceRadiusReserve": 4.8105375,
+      "HeightAboveBed": 5.415201,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_29_Part2",
+      "LogicalKey": "Habitat_GrottoGlow_A",
+      "WorldPositionRoblox": [
+        -175,
+        -54.96,
+        280
+      ],
+      "YawDeg": 82,
+      "Scale": 1.05,
+      "Zone": "Rootmaze",
+      "NaturalGroupId": "NaturalGroup_29",
+      "ActualSourceRadiusReserve": 3.125226,
+      "HeightAboveBed": 3.969,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_30_Part1",
+      "LogicalKey": "Habitat_ShelfGarden_A",
+      "WorldPositionRoblox": [
+        170,
+        -26.96,
+        178
+      ],
+      "YawDeg": 88,
+      "Scale": 1.28,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_30",
+      "ActualSourceRadiusReserve": 4.6854976,
+      "HeightAboveBed": 3.3800063999999996,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_30_Part2",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        197,
+        -26.96,
+        162
+      ],
+      "YawDeg": 143,
+      "Scale": 0.9,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_30",
+      "ActualSourceRadiusReserve": 2.658475,
+      "HeightAboveBed": 2.953746,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    },
+    {
+      "Id": "NaturalGroup_31_Part1",
+      "LogicalKey": "Habitat_FreshReeds_A",
+      "WorldPositionRoblox": [
+        153,
+        -26.96,
+        171
+      ],
+      "YawDeg": -22,
+      "Scale": 1.65,
+      "Zone": "SunlitShelf",
+      "NaturalGroupId": "NaturalGroup_31",
+      "ActualSourceRadiusReserve": 4.790537499999999,
+      "HeightAboveBed": 5.415201,
+      "MeasuredSupportFormation": null,
+      "MeasuredActualSupportHeightSpanStuds": null,
+      "AuthorityPolicy": "New grouped natural art visual-only proposal, no new creature/target/reward/spawn or collider. Only explicit native/source admission allowed later. Source and actual support proof included."
+    }
+  ],
+  "PreviewOnlyCarrierExhibits": [
+    {
+      "Id": "MANTA_Saltwater_Preview",
+      "LogicalKey": "MANTA_02",
+      "WorldPositionRoblox": [
+        272,
+        -35,
+        -269
+      ],
+      "YawDeg": 34,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ActualCurrentCarrierScalePreview",
+      "AuthorityPolicy": "Actual validated fleet scale exhibit at source-admitted water pose, not a live player or static world object."
+    },
+    {
+      "Id": "GUPPY_Freshwater_Preview",
+      "LogicalKey": "GUPPY_01",
+      "WorldPositionRoblox": [
+        -5,
+        -13,
+        168
+      ],
+      "YawDeg": -104,
+      "Scale": 1,
+      "PreviewLOD": 0,
+      "OriginalKind": "ActualCurrentCarrierScalePreview",
+      "AuthorityPolicy": "Actual validated fleet scale exhibit at source-admitted water pose, not a live player or static world object."
+    }
+  ],
+  "OptionalNewDecorativeSchoolSourceSites": [
+    {
+      "ActualEnvelopeHalf": [
+        17.00945281982422,
+        0,
+        17.50945281982422
+      ],
+      "ActualLOD2Scale": 0.2222222281091009,
+      "DepthMax": 32,
+      "DepthMin": 23,
+      "Floor": -55,
+      "Half": [
+        6.5,
+        2.5,
+        7
+      ],
+      "Home": [
+        360,
+        -27,
+        100
+      ],
+      "Id": "ProposedRootDecorSchoolA",
+      "Key": "Fish_Dartfin_A",
+      "MaxY": -21.251496317601415,
+      "MinY": -33.748503682398585,
+      "Scale": 0.4,
+      "Seed": 65381,
+      "SnapshotEligible": true,
+      "SnapshotFish": [
+        {
+          "Id": "ProposedRootDecorSchoolA_1",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            352.7223205566406,
+            -28.113466262817383,
+            104.43134307861328
+          ],
+          "Right": [
+            0.045198019593954086,
+            -0.05125536024570465,
+            0.9976623058319092
+          ],
+          "Scale": 0.2222222281091009,
+          "Template": "Fish_Dartfin_A",
+          "Up": [
+            0.0023196875117719173,
+            0.9986856579780579,
+            0.05120284482836723
+          ],
+          "Z": [
+            -0.998975396156311,
+            -2.2404429422806516e-09,
+            0.045257508754730225
+          ]
+        },
+        {
+          "Id": "ProposedRootDecorSchoolA_2",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            362.1637268066406,
+            -27.700519561767578,
+            98.51058959960938
+          ],
+          "Right": [
+            0.04514564573764801,
+            -0.07026602327823639,
+            0.9965061545372009
+          ],
+          "Scale": 0.2222222281091009,
+          "Template": "Fish_Dartfin_A",
+          "Up": [
+            0.003180062398314476,
+            0.9975283145904541,
+            0.07019402831792831
+          ],
+          "Z": [
+            -0.998975396156311,
+            -3.071425336287348e-09,
+            0.04525751248002052
+          ]
+        },
+        {
+          "Id": "ProposedRootDecorSchoolA_3",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            356.0725402832031,
+            -27.83932876586914,
+            88.63985443115234
+          ],
+          "Right": [
+            0.0452544130384922,
+            -0.011698849499225616,
+            0.9989070296287537
+          ],
+          "Scale": 0.2222222281091009,
+          "Template": "Fish_Dartfin_A",
+          "Up": [
+            0.0005294602597132325,
+            0.9999316334724426,
+            0.01168686244636774
+          ],
+          "Z": [
+            -0.998975396156311,
+            -5.113729439898407e-10,
+            0.045257508754730225
+          ]
+        },
+        {
+          "Id": "ProposedRootDecorSchoolA_4",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            350.7198486328125,
+            -27.899188995361328,
+            100.38697052001953
+          ],
+          "Right": [
+            0.045223020017147064,
+            -0.039030734449625015,
+            0.998214066028595
+          ],
+          "Scale": 0.2222222281091009,
+          "Template": "Fish_Dartfin_A",
+          "Up": [
+            0.001766432193107903,
+            0.9992380142211914,
+            0.03899074345827103
+          ],
+          "Z": [
+            -0.9989752769470215,
+            -1.7060876045249529e-09,
+            0.045257505029439926
+          ]
+        },
+        {
+          "Id": "ProposedRootDecorSchoolA_5",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            361.73321533203125,
+            -27.068492889404297,
+            104.50527954101562
+          ],
+          "Right": [
+            0.045132506638765335,
+            0.0742722675204277,
+            0.9962161779403687
+          ],
+          "Scale": 0.2222222281091009,
+          "Template": "Fish_Dartfin_A",
+          "Up": [
+            -0.0033613743726164103,
+            0.997238039970398,
+            -0.07419616729021072
+          ],
+          "Z": [
+            -0.998975396156311,
+            3.2465439225859427e-09,
+            0.045257508754730225
+          ]
+        },
+        {
+          "Id": "ProposedRootDecorSchoolA_6",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            359.4502868652344,
+            -26.21968650817871,
+            93.40008544921875
+          ],
+          "Right": [
+            0.045150887221097946,
+            -0.0686015710234642,
+            0.99662184715271
+          ],
+          "Scale": 0.2222222281091009,
+          "Template": "Fish_Dartfin_A",
+          "Up": [
+            0.0031047333031892776,
+            0.9976441264152527,
+            0.06853128224611282
+          ],
+          "Z": [
+            -0.998975396156311,
+            -2.998669978993007e-09,
+            0.04525751248002052
+          ]
+        }
+      ],
+      "Species": "Mackerel",
+      "View": "Rootmaze_LivingDescent",
+      "VisualRadius": 10.580298650490004,
+      "Water": "Freshwater",
+      "Zone": "Rootmaze",
+      "NearLogicalKey": "Fish_Dartfin_A",
+      "LOD1LogicalKey": "Fish_Dartfin_A_LOD1",
+      "LOD2LogicalKey": "Fish_Dartfin_A_LOD2",
+      "AuthorityPolicy": "OPTIONAL original source-derived background decorative tiny fish school only; not activated, no encounter or capture. Existing native group/member caps unchanged, source and actual terrain admission review required."
+    },
+    {
+      "ActualEnvelopeHalf": [
+        14.796713829040527,
+        0,
+        15.796713829040527
+      ],
+      "ActualLOD2Scale": 0.20105468987014993,
+      "DepthMax": 104,
+      "DepthMin": 92,
+      "Floor": -125,
+      "Half": [
+        6,
+        2.5,
+        7
+      ],
+      "Home": [
+        -156,
+        -96,
+        429
+      ],
+      "Id": "ProposedDeepGlowSchoolWest",
+      "Key": "Fish_Glowgill_A",
+      "MaxY": -90.16280467908422,
+      "MinY": -105.83719532091578,
+      "Scale": 0.38,
+      "Seed": 72842,
+      "SnapshotEligible": true,
+      "SnapshotFish": [
+        {
+          "Id": "ProposedDeepGlowSchoolWest_1",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            -162.82618713378906,
+            -95.32319641113281,
+            431.2414245605469
+          ],
+          "Right": [
+            -0.9973975419998169,
+            0.013968020677566528,
+            -0.07073260843753815
+          ],
+          "Scale": 0.20105468987014993,
+          "Template": "Fish_Glowgill_A",
+          "Up": [
+            0.01393302995711565,
+            0.9999025464057922,
+            0.0009880916913971305
+          ],
+          "Z": [
+            0.0707395076751709,
+            6.105616012774817e-10,
+            -0.9974948167800903
+          ]
+        },
+        {
+          "Id": "ProposedDeepGlowSchoolWest_2",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            -154.3828887939453,
+            -94.76263427734375,
+            424.9805603027344
+          ],
+          "Right": [
+            -0.9928654432296753,
+            0.09623073041439056,
+            -0.07041120529174805
+          ],
+          "Scale": 0.20105468987014993,
+          "Template": "Fish_Glowgill_A",
+          "Up": [
+            0.0959896668791771,
+            0.9953591227531433,
+            0.006807319819927216
+          ],
+          "Z": [
+            0.0707395076751709,
+            4.206378800830635e-09,
+            -0.9974948167800903
+          ]
+        },
+        {
+          "Id": "ProposedDeepGlowSchoolWest_3",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            -160.82077026367188,
+            -95.63043212890625,
+            423.7186584472656
+          ],
+          "Right": [
+            -0.9974939823150635,
+            -0.0012588455574586987,
+            -0.07073944807052612
+          ],
+          "Scale": 0.20105468987014993,
+          "Template": "Fish_Glowgill_A",
+          "Up": [
+            -0.0012556920992210507,
+            0.9999992847442627,
+            -8.905018330551684e-05
+          ],
+          "Z": [
+            0.0707395151257515,
+            -5.502588662498198e-11,
+            -0.9974949359893799
+          ]
+        },
+        {
+          "Id": "ProposedDeepGlowSchoolWest_4",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            -151.62754821777344,
+            -95.8029556274414,
+            422.7542419433594
+          ],
+          "Right": [
+            -0.9963698387145996,
+            0.047477394342422485,
+            -0.07065972685813904
+          ],
+          "Scale": 0.20105468987014993,
+          "Template": "Fish_Glowgill_A",
+          "Up": [
+            0.04735846444964409,
+            0.9988723993301392,
+            0.0033585303463041782
+          ],
+          "Z": [
+            0.0707395151257515,
+            2.0753028184827826e-09,
+            -0.9974948763847351
+          ]
+        },
+        {
+          "Id": "ProposedDeepGlowSchoolWest_5",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            -163.7382354736328,
+            -96.16693878173828,
+            427.4067687988281
+          ],
+          "Right": [
+            -0.9973437786102295,
+            0.017399966716766357,
+            -0.07072880119085312
+          ],
+          "Scale": 0.20105468987014993,
+          "Template": "Fish_Glowgill_A",
+          "Up": [
+            0.017356377094984055,
+            0.9998486638069153,
+            0.0012308659497648478
+          ],
+          "Z": [
+            0.0707395151257515,
+            7.605767127216723e-10,
+            -0.9974948763847351
+          ]
+        },
+        {
+          "Id": "ProposedDeepGlowSchoolWest_6",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            -159.6698760986328,
+            -96.19800567626953,
+            421.8426208496094
+          ],
+          "Right": [
+            -0.99635910987854,
+            0.047705501317977905,
+            -0.07065896689891815
+          ],
+          "Scale": 0.20105468987014993,
+          "Template": "Fish_Glowgill_A",
+          "Up": [
+            0.04758599027991295,
+            0.9988614320755005,
+            0.003374665742740035
+          ],
+          "Z": [
+            0.0707395076751709,
+            2.085273731466941e-09,
+            -0.9974948167800903
+          ]
+        }
+      ],
+      "Species": "ReefFish",
+      "View": "DeepGrotto_GlowingGeode",
+      "VisualRadius": 8.869759212767706,
+      "Water": "Freshwater",
+      "Zone": "DeepGrotto",
+      "NearLogicalKey": "Fish_Glowgill_A",
+      "LOD1LogicalKey": "Fish_Glowgill_A_LOD1",
+      "LOD2LogicalKey": "Fish_Glowgill_A_LOD2",
+      "AuthorityPolicy": "OPTIONAL original source-derived background decorative tiny fish school only; not activated, no encounter or capture. Existing native group/member caps unchanged, source and actual terrain admission review required."
+    },
+    {
+      "ActualEnvelopeHalf": [
+        15.819497108459473,
+        0,
+        16.819496154785156
+      ],
+      "ActualLOD2Scale": 0.20105468987014993,
+      "DepthMax": 104,
+      "DepthMin": 92,
+      "Floor": -125,
+      "Half": [
+        6,
+        2.5,
+        7
+      ],
+      "Home": [
+        235,
+        -96,
+        496
+      ],
+      "Id": "ProposedDeepGlowSchoolEast",
+      "Key": "Fish_Glowgill_A",
+      "MaxY": -90.16355620630318,
+      "MinY": -105.83644379369682,
+      "Scale": 0.38,
+      "Seed": 81922,
+      "SnapshotEligible": true,
+      "SnapshotFish": [
+        {
+          "Id": "ProposedDeepGlowSchoolEast_1",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            229.24559020996094,
+            -95.67579650878906,
+            491.0975341796875
+          ],
+          "Right": [
+            0.7397266030311584,
+            0.028689781203866005,
+            0.6722956299781799
+          ],
+          "Scale": 0.20105468987014993,
+          "Template": "Fish_Glowgill_A",
+          "Up": [
+            -0.021231332793831825,
+            0.9995883703231812,
+            -0.019295956939458847
+          ],
+          "Z": [
+            -0.6725724339485168,
+            1.2540701810337396e-09,
+            0.7400311827659607
+          ]
+        },
+        {
+          "Id": "ProposedDeepGlowSchoolEast_2",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            241.53025817871094,
+            -96.82543182373047,
+            499.4136657714844
+          ],
+          "Right": [
+            0.7389727234840393,
+            0.05346616357564926,
+            0.6716105341911316
+          ],
+          "Scale": 0.20105468987014993,
+          "Template": "Fish_Glowgill_A",
+          "Up": [
+            -0.03956662863492966,
+            0.9985697269439697,
+            -0.0359598733484745
+          ],
+          "Z": [
+            -0.6725724935531616,
+            2.337080307057704e-09,
+            0.7400311827659607
+          ]
+        },
+        {
+          "Id": "ProposedDeepGlowSchoolEast_3",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            230.04150390625,
+            -95.99810028076172,
+            493.6683349609375
+          ],
+          "Right": [
+            0.7399935722351074,
+            -0.010085481218993664,
+            0.6725382804870605
+          ],
+          "Scale": 0.20105468987014993,
+          "Template": "Fish_Glowgill_A",
+          "Up": [
+            0.007463571149855852,
+            0.9999492168426514,
+            0.006783217657357454
+          ],
+          "Z": [
+            -0.6725724935531616,
+            -4.4085038397589926e-10,
+            0.7400312423706055
+          ]
+        },
+        {
+          "Id": "ProposedDeepGlowSchoolEast_4",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            237.66102600097656,
+            -95.0747299194336,
+            502.8721618652344
+          ],
+          "Right": [
+            0.7359931468963623,
+            -0.10432349145412445,
+            0.6689025163650513
+          ],
+          "Scale": 0.20105468987014993,
+          "Template": "Fish_Glowgill_A",
+          "Up": [
+            0.07720264792442322,
+            0.9945434927940369,
+            0.07016512006521225
+          ],
+          "Z": [
+            -0.6725724339485168,
+            -4.56012472227485e-09,
+            0.7400311827659607
+          ]
+        },
+        {
+          "Id": "ProposedDeepGlowSchoolEast_5",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            239.6168212890625,
+            -97.2503433227539,
+            500.68988037109375
+          ],
+          "Right": [
+            0.7384393215179443,
+            0.06555496901273727,
+            0.6711257100105286
+          ],
+          "Scale": 0.20105468987014993,
+          "Template": "Fish_Glowgill_A",
+          "Up": [
+            -0.04851272702217102,
+            0.9978489875793457,
+            -0.04409047216176987
+          ],
+          "Z": [
+            -0.6725724935531616,
+            2.8654987271892196e-09,
+            0.7400312423706055
+          ]
+        },
+        {
+          "Id": "ProposedDeepGlowSchoolEast_6",
+          "Kind": "ProposedNewBackgroundSchoolVisualOnly",
+          "LOD": 2,
+          "Position": [
+            232.97166442871094,
+            -96.967529296875,
+            489.84765625
+          ],
+          "Right": [
+            0.7398022413253784,
+            -0.024871595203876495,
+            0.672364354133606
+          ],
+          "Scale": 0.20105468987014993,
+          "Template": "Fish_Glowgill_A",
+          "Up": [
+            0.01840575784444809,
+            0.9996906518936157,
+            0.016727952286601067
+          ],
+          "Z": [
+            -0.6725724339485168,
+            -1.0871719080540743e-09,
+            0.7400311827659607
+          ]
+        }
+      ],
+      "Species": "ReefFish",
+      "View": "DeepGrotto_AncientShoulder",
+      "VisualRadius": 9.894828095126082,
+      "Water": "Freshwater",
+      "Zone": "DeepGrotto",
+      "NearLogicalKey": "Fish_Glowgill_A",
+      "LOD1LogicalKey": "Fish_Glowgill_A_LOD1",
+      "LOD2LogicalKey": "Fish_Glowgill_A_LOD2",
+      "AuthorityPolicy": "OPTIONAL original source-derived background decorative tiny fish school only; not activated, no encounter or capture. Existing native group/member caps unchanged, source and actual terrain admission review required."
+    }
+  ],
+  "SchoolSourcePolicyChecks": [
+    {
+      "CurrentLiveUnchanged": true,
+      "Envelope": {
+        "arrHigh": [
+          297.0569763183594,
+          -5.636842727661133,
+          -250.94302368164062
+        ],
+        "arrLow": [
+          258.9430236816406,
+          -21.363157272338867,
+          -287.0569763183594
+        ]
+      },
+      "Id": "ReefBackgroundSchoolA",
+      "NewVisualAABBHits": {},
+      "Optional": false,
+      "Status": "ExistingEnvelopeSourceClear",
+      "TerrainConvexHits": {}
+    },
+    {
+      "CurrentLiveUnchanged": true,
+      "Envelope": {
+        "arrHigh": [
+          -112.42169189453125,
+          -5.942126750946045,
+          207.57830810546875
+        ],
+        "arrLow": [
+          -147.57830810546875,
+          -20.057872772216797,
+          172.42169189453125
+        ]
+      },
+      "Id": "ShelfBackgroundSchoolB",
+      "NewVisualAABBHits": {},
+      "Optional": false,
+      "Status": "SuppressOnlyAfterMatchingTerrainAdmission",
+      "TerrainConvexHits": [
+        "SunlitShelf_BedrockBank_52",
+        "SunlitShelf_Mesa_06",
+        "SunlitShelf_Mesa_16"
+      ]
+    },
+    {
+      "CurrentLiveUnchanged": true,
+      "Envelope": {
+        "arrHigh": [
+          218.5947723388672,
+          -5.239059925079346,
+          123.59477233886719
+        ],
+        "arrLow": [
+          183.4052276611328,
+          -16.760940551757812,
+          84.40522766113281
+        ]
+      },
+      "Id": "ShelfBackgroundSchoolA",
+      "NewVisualAABBHits": {},
+      "Optional": false,
+      "Status": "ExistingEnvelopeSourceClear",
+      "TerrainConvexHits": {}
+    },
+    {
+      "CurrentLiveUnchanged": true,
+      "Envelope": {
+        "arrHigh": [
+          322.6796875,
+          -19.472305297851562,
+          134.6796875
+        ],
+        "arrLow": [
+          285.3203125,
+          -36.52769470214844,
+          97.32030487060547
+        ]
+      },
+      "Id": "RootBackgroundSchoolA",
+      "NewVisualAABBHits": {},
+      "Optional": false,
+      "Status": "ExistingEnvelopeSourceClear",
+      "TerrainConvexHits": {}
+    },
+    {
+      "CurrentLiveUnchanged": true,
+      "Envelope": {
+        "arrHigh": [
+          367.8485412597656,
+          -7.449760913848877,
+          -287.1514587402344
+        ],
+        "arrLow": [
+          334.1514587402344,
+          -21.55023956298828,
+          -324.8485412597656
+        ]
+      },
+      "Id": "ReefBackgroundSchoolB",
+      "NewVisualAABBHits": {},
+      "Optional": false,
+      "Status": "ExistingEnvelopeSourceClear",
+      "TerrainConvexHits": {}
+    },
+    {
+      "CurrentLiveUnchanged": true,
+      "Envelope": {
+        "arrHigh": [
+          377.00946044921875,
+          -21.251497268676758,
+          117.50945281982422
+        ],
+        "arrLow": [
+          342.99053955078125,
+          -33.748504638671875,
+          82.49054718017578
+        ]
+      },
+      "Id": "ProposedRootDecorSchoolA",
+      "NewVisualAABBHits": {},
+      "Optional": true,
+      "Status": "OptionalSourceClear_NativePending",
+      "TerrainConvexHits": {}
+    },
+    {
+      "CurrentLiveUnchanged": true,
+      "Envelope": {
+        "arrHigh": [
+          -141.2032928466797,
+          -90.16280364990234,
+          444.7967224121094
+        ],
+        "arrLow": [
+          -170.7967071533203,
+          -105.83719635009766,
+          413.2032775878906
+        ]
+      },
+      "Id": "ProposedDeepGlowSchoolWest",
+      "NewVisualAABBHits": {},
+      "Optional": true,
+      "Status": "OptionalSourceClear_NativePending",
+      "TerrainConvexHits": {}
+    },
+    {
+      "CurrentLiveUnchanged": true,
+      "Envelope": {
+        "arrHigh": [
+          250.8195037841797,
+          -90.16355895996094,
+          512.8195190429688
+        ],
+        "arrLow": [
+          219.1804962158203,
+          -105.83644104003906,
+          479.1805114746094
+        ]
+      },
+      "Id": "ProposedDeepGlowSchoolEast",
+      "NewVisualAABBHits": {},
+      "Optional": true,
+      "Status": "OptionalSourceClear_NativePending",
+      "TerrainConvexHits": {}
+    }
+  ],
+  "ProofAndSourcePlanFiles": [
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/canonical_world.json",
+      "SHA256": "0bf7541d990749a7a0290f186a0bd0ff55dcb072b4c28cc4b60934619dd5e3cc",
+      "Bytes": 56527
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/terrain_plan.json",
+      "SHA256": "13997358e986d638334063b54de4aefe413082188431d4b9c45424690e0fee13",
+      "Bytes": 187135
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/scenic_composition_final.json",
+      "SHA256": "4f54ed1095a95bc1b143aed6e4d1bd90d193b56ebb111bd075ae1f7e6dfa7860",
+      "Bytes": 32680
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/natural_clusters_final.json",
+      "SHA256": "6ddaadeba9a788b9322198d6cf4e7403e4a749e602a5ef102c7af1abcf605f43",
+      "Bytes": 64955
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/OptionalNewAmbientSchoolSites.json",
+      "SHA256": "8ff1ca400fafc0624b8ffb63d9645fa50c25b464666efc9c82ff9e23f0d737ea",
+      "Bytes": 16021
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/actual_ambient_school_snapshots.json",
+      "SHA256": "4f63a9a8c7ef38c4b04ec9a287979580301c4b920319f5a68dd61370351332b1",
+      "Bytes": 39519
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/actual_ambient_final_render_snapshots.json",
+      "SHA256": "cb47ae9dab651c97e71523bb8ad143e92ca17ed3061779db0d2e1b7b56483de8",
+      "Bytes": 29038
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/rich_render_views_final.json",
+      "SHA256": "45f691c8d32dc2f3a18aa860d221634bb07f9ee14407aa3f96e799d4a78e2526",
+      "Bytes": 7530
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/FinalReviewOpticalRayPaths.json",
+      "SHA256": "62751d435d184b8cd7b8e855b16bfcdf4e3baaef73df7f7e4208b81de0b7b88a",
+      "Bytes": 23626
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/larger_landmark_nature_trial_options.json",
+      "SHA256": "ec50ea94ac7d98ae796bb00691be16ba86d36fec4932d3fea56ba65962ac4fcd",
+      "Bytes": 3971
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/larger_landmark_nature_trial_ray_proof.json",
+      "SHA256": "9a97555a758c242e410ffa252a2d06833535dff9aa2c4f0bebdb3a8e9a37f994",
+      "Bytes": 5513
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/RootLargeGroupActualVerticalApproach.json",
+      "SHA256": "df91d683bc34a00eb00e2ac53bb4006b9f59e17eab84533ca8ed70f5b7cc3691",
+      "Bytes": 414
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/add_final_landmark_nature_groups.py",
+      "SHA256": "4ef6813d47db41c5c3744c268dff30f491ec254e8a6f459d824356d5327e5925",
+      "Bytes": 2788
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/render_rich_habitat_views.py",
+      "SHA256": "ba6a5604b73c05dc8bad930dfd1ad4f0d7476af22d4e21d2c35fcf90a7a1017c",
+      "Bytes": 15155
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/source/render_final_rich_views.py",
+      "SHA256": "85a4c2f046a0b8d14756a50e155a59d855a2412c34cff32d7ec2e556e14c05c9",
+      "Bytes": 15066
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/exports/Terrain_BinaryVerification_AllLODs.json",
+      "SHA256": "176b8dcb1710161053fa8ece85f3c5243423b75452581709580bad7df5b4ac78",
+      "Bytes": 2641407
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/exports/Terrain_RegionalVerification.json",
+      "SHA256": "a254c43f1ea3ad1d101ba66ea1cf8d402d314120af30e4b6da2c12318eaf5c80",
+      "Bytes": 2778
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/exports/Terrain_RegionalReimportVerification.json",
+      "SHA256": "e79749c4aa0e0735631353211ed71de5519b240c401951f5498720fa1f788c79",
+      "Bytes": 1511
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/exports/FinalScenicCompositionSourceValidation.json",
+      "SHA256": "eb0fafd6c52f2dfeb9b18946bf10d2c6e60ca6af3cdb3786f10f144641377e25",
+      "Bytes": 9647
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/exports/FinalNaturalClusterSourceValidation.json",
+      "SHA256": "a17dff9471799646382dea2f0046ed71ef62629a402fd3ee03f5bca4def61f3f",
+      "Bytes": 20721
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/exports/PlayerVistaDensity_Comparison.json",
+      "SHA256": "f0fddbfd6a21ab6b5a881399402d7cc4e77b13004ec484574af402074a5172c2",
+      "Bytes": 3178
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/exports/AmbientSchoolTerrainConflictReview.json",
+      "SHA256": "5b8845416b1028a5a6069b92131b923772434c903804c66112fbab9b307d08e4",
+      "Bytes": 5368
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/exports/ScenicCompositionVisualBudget.json",
+      "SHA256": "8eb51dc32bdcddbe22eb81a5d5e8e682275e1b5efb472244b83908420d6f8f59",
+      "Bytes": 14261
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/exports/FinalLandmarkNatureActualAssemblyProof.json",
+      "SHA256": "db12d243ac93ae2bddd7d5900748cd83df6e9829b8ece609d3d8df2d87bc14b4",
+      "Bytes": 4286
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/exports/Rich_Final_ReviewManifest_PreSunlitRootAddition.json",
+      "SHA256": "b9f9cb69c2509824a19eb53df7a6da5ace89d291115a4fdb7c3f6c355801b02b",
+      "Bytes": 42315
+    },
+    {
+      "PathRelativeWorkspace": "ocean_import_readiness/FinalFoliageCompositionIndependentSourceValidation.json",
+      "SHA256": "5bbe8e9c35284e03401eb8311bf70a9851ba54ebb9186c95153aecd292677b14",
+      "Bytes": 69591
+    },
+    {
+      "PathRelativeWorkspace": "ocean_import_readiness/FinalFoliageCompositionActualGeometryProbe.json",
+      "SHA256": "9830a0a1e65c1d075c6e647d4f240fcd5f9b25bd35409773977bd68164adaa56",
+      "Bytes": 138584
+    },
+    {
+      "PathRelativeWorkspace": "ocean_import_readiness/FinalFoliageCompositionActualViewApproachProof.json",
+      "SHA256": "428a4f3d2250d1cea7caff165d94d9d8a6c819a3b0b40e42c8569292de8aa771",
+      "Bytes": 4442
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/exports/regional_import/LOD1/Regional_Import_Manifest.json",
+      "SHA256": "c38e3478ed6104bbf7b3f7f28a96d89c5b6eb198f0ce03be88a3abad298ec825",
+      "Bytes": 15058
+    },
+    {
+      "PathRelativeWorkspace": "ocean_art_work/terrain/exports/regional_import/Near/Regional_Import_Manifest.json",
+      "SHA256": "b3aaa871a2dc955709ac1dcc255aa6750bbf1cd621ebee3ad80e38ee058e1dad",
+      "Bytes": 23102
+    }
+  ],
+  "Counts": {
+    "WorldArtAndCanonicalVisualRows": 229,
+    "NewScenicArtProposals": 34,
+    "NewNaturalArtProposals": 63,
+    "ActualNewArtPlacementHandoff": 97,
+    "DistinctVisualAssetKeys": 40,
+    "RegionalTerrainVisualPacks": 8,
+    "OptionalDecorativeSchoolSourceSites": 3
+  }
+}

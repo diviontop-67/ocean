@@ -1,0 +1,88 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ProposedSpeciesId": "ZEBRA_DANIO",
+  "Variant": "Fish_ZebraDanio_A.glb",
+  "SHA256": "d2a1c1f693622828ec58b7d78f8e9b5bcbfb1772ebf6dd80ac810c33501b46aa",
+  "CurrentMotionSourceSHA256": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "CurrentFitSourceSHA256": "08c4d7f1c213029c8b38a3c757a8f3fbfa043c76133ddefeeca02bafbd87152b",
+  "ActualSourceFallbackProfile": "PEBBLEFIN (unintegrated new IDs; no proposed live stats)",
+  "CurrentSourceSampleSHA256": "de3f03c03617f3d6bea2442b6b9ff036aa08cf8d1c10b349d8c63d758c11cfcb",
+  "ActualWeightedPoses": 512,
+  "ActualExhibitWeightedPoses": 192,
+  "RecognizedActualMotionBones": 12,
+  "ActualRestDimsRobloxXYZ": [
+    3.0942596197128296,
+    1.0167999267578125,
+    0.6926309764385223
+  ],
+  "ActualMaxAllStateHorizontalRadius": 1.574607397345197,
+  "ActualMaxAllStateHalfHeight": 0.5084511637687683,
+  "ActualMaxAllStateSphereRadius": 1.6399587364082524,
+  "ArtistProposedEnvelopeLimit": 1.6694010902116962,
+  "WorstState": "ACTIVE",
+  "ActualExhibitHorizontalRadius": 1.5473029111598748,
+  "ActualExhibitHalfHeight": 0.5084511637687683,
+  "StarterTankCases": {
+    "Large": {
+      "ExactActualLuauFit": {
+        "Boss": false,
+        "HalfX": 3.6,
+        "HalfY": 2,
+        "HalfZ": 2.1,
+        "Height": 0.883299727606096,
+        "Length": 2.688,
+        "RadiusX": 1.8727402429729154,
+        "RadiusY": 0.36,
+        "RadiusZ": 0.3727402429729155,
+        "Scale": 0.8687054872670182,
+        "Width": 0.6016924075515802
+      },
+      "SampledPoseIndependentOrbitMarginWithExtraReserveXYZ": [
+        0.3631092276382697,
+        1.1783056840267698,
+        0.3631092276382697
+      ]
+    },
+    "Small": {
+      "ExactActualLuauFit": {
+        "Boss": false,
+        "HalfX": 3.6,
+        "HalfY": 2,
+        "HalfZ": 2.1,
+        "Height": 0.6459129258119576,
+        "Length": 1.9655999999999998,
+        "RadiusX": 2.242878802673945,
+        "RadiusY": 0.36,
+        "RadiusZ": 0.7428788026739447,
+        "Scale": 0.635240887564007,
+        "Width": 0.4399875730220929
+      },
+      "SampledPoseIndependentOrbitMarginWithExtraReserveXYZ": [
+        0.3542111227104845,
+        1.2970110314445755,
+        0.3542111227104845
+      ]
+    },
+    "Standard": {
+      "ExactActualLuauFit": {
+        "Boss": false,
+        "HalfX": 3.6,
+        "HalfY": 2,
+        "HalfZ": 2.1,
+        "Height": 0.8280934946307148,
+        "Length": 2.52,
+        "RadiusX": 1.9588189777871081,
+        "RadiusY": 0.36,
+        "RadiusZ": 0.45881897778710823,
+        "Scale": 0.8144113943128295,
+        "Width": 0.5640866320796063
+      },
+      "SampledPoseIndependentOrbitMarginWithExtraReserveXYZ": [
+        0.36103990091087823,
+        1.2059115787750967,
+        0.36103990091087823
+      ]
+    }
+  }
+}

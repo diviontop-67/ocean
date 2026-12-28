@@ -1,0 +1,78 @@
+{
+  "triangles": 4336,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 18,
+  "images": 1,
+  "animations": [
+    "Fish_DwarfAnchorCatfish_A_Active",
+    "Fish_DwarfAnchorCatfish_A_Cruise",
+    "Fish_DwarfAnchorCatfish_A_Escape",
+    "Fish_DwarfAnchorCatfish_A_Recovery",
+    "Fish_DwarfAnchorCatfish_A_Restraint",
+    "Fish_DwarfAnchorCatfish_A_Stunned",
+    "Fish_DwarfAnchorCatfish_A_Tell"
+  ],
+  "bytes": 906912,
+  "sha256": "3f7cc498d0238fc3dc65e307dd9cf5372a457f22bcc212afbd79f6350a56f3de",
+  "variant": "Fish_DwarfAnchorCatfish_A",
+  "restBounds": {
+    "min": [
+      -0.949999988079071,
+      -0.6991999745368958,
+      -0.20520000159740448
+    ],
+    "max": [
+      0.949999988079071,
+      0.6991999745368958,
+      0.3952000141143799
+    ],
+    "dimensions": [
+      1.899999976158142,
+      1.3983999490737915,
+      0.6004000157117844
+    ]
+  },
+  "periods": {
+    "Fish_DwarfAnchorCatfish_A_Cruise": 1.1666666666666667,
+    "Fish_DwarfAnchorCatfish_A_Tell": 1.9333333333333333,
+    "Fish_DwarfAnchorCatfish_A_Active": 1.0,
+    "Fish_DwarfAnchorCatfish_A_Escape": 0.9333333333333333,
+    "Fish_DwarfAnchorCatfish_A_Recovery": 1.6,
+    "Fish_DwarfAnchorCatfish_A_Stunned": 1.9333333333333333,
+    "Fish_DwarfAnchorCatfish_A_Restraint": 1.4
+  },
+  "sourceMethod": "Ng & Kottelat 2007 taxonomic review: very small river catfish, conspicuously long pectoral rays/spines, mottled chestnut, pale chevron body bar. Original stylized flattened broad triangular head and fin-girdle silhouette.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        0.6528350114822388,
+        0.2597559690475464,
+        0.06414934247732162
+      ],
+      "outwardNormal": [
+        0.12358517944812775,
+        0.8111829161643982,
+        0.5715846419334412
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        0.6528350114822388,
+        -0.2597559690475464,
+        0.06414934247732162
+      ],
+      "outwardNormal": [
+        0.12358517944812775,
+        -0.8111829161643982,
+        0.5715846419334412
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ],
+  "AuthenticSourceBaseColorSHA256": "a8ea4e211fcadc161c16252a0024d025f921f86063f05d5cab97aed2f6f95035",
+  "authoritativeGameplayId": null,
+  "NativeRobloxAssetId": null
+}

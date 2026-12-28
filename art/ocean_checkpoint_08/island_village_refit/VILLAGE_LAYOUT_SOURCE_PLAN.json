@@ -1,0 +1,1292 @@
+{
+  "Schema": "TempestTideHomelyIslandPlanV1",
+  "Status": "Actual source-safe visual candidate, no activation/native authority",
+  "SourceWorldConfigSHA256": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+  "SourceWorldBuilderSHA256": "e7cd5d064e736a83607f1e25feb20a88e380df941df847cf62aab7be20329a8b",
+  "PriorIslandSHA256": "0e6c4230fce8335e08e883f723e3844876e9191cab68ef1da7d510604e7140f4",
+  "GroundY": 3,
+  "CanonicalNativeCoreXZ": [
+    -125,
+    -101,
+    125,
+    101
+  ],
+  "CanonicalVoid": "Existing analytic 64-point ShorePolygon union native rectangle; preserve exact footprint and actual floor support",
+  "Plots": [
+    {
+      "Id": "Plot01",
+      "Center": [
+        -78,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "XZ": [
+        -114,
+        17,
+        -42,
+        99
+      ],
+      "Entrance": [
+        -78,
+        17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot02",
+      "Center": [
+        0,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "XZ": [
+        -36,
+        17,
+        36,
+        99
+      ],
+      "Entrance": [
+        0,
+        17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot03",
+      "Center": [
+        78,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0,
+      "XZ": [
+        42,
+        17,
+        114,
+        99
+      ],
+      "Entrance": [
+        78,
+        17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot04",
+      "Center": [
+        -78,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "XZ": [
+        -114,
+        -99,
+        -42,
+        -17
+      ],
+      "Entrance": [
+        -78,
+        -17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot05",
+      "Center": [
+        0,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "XZ": [
+        -36,
+        -99,
+        36,
+        -17
+      ],
+      "Entrance": [
+        0,
+        -17.799999999999997
+      ]
+    },
+    {
+      "Id": "Plot06",
+      "Center": [
+        78,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180,
+      "XZ": [
+        42,
+        -99,
+        114,
+        -17
+      ],
+      "Entrance": [
+        78,
+        -17.799999999999997
+      ]
+    }
+  ],
+  "Merchants": [
+    {
+      "Id": "FrameDealer",
+      "Interact": [
+        -88,
+        -6
+      ],
+      "Stand": [
+        -88,
+        -10
+      ]
+    },
+    {
+      "Id": "FrameEngineer",
+      "Interact": [
+        -29,
+        6
+      ],
+      "Stand": [
+        -29,
+        10
+      ]
+    },
+    {
+      "Id": "UtilityDealer",
+      "Interact": [
+        29,
+        -6
+      ],
+      "Stand": [
+        29,
+        -10
+      ]
+    },
+    {
+      "Id": "GearDealer",
+      "Interact": [
+        88,
+        6
+      ],
+      "Stand": [
+        88,
+        10
+      ]
+    }
+  ],
+  "ShopCenters": [
+    [
+      "IslandResearchKiosk",
+      -120,
+      -9,
+      -90
+    ],
+    [
+      "IslandServiceKiosk",
+      -120,
+      9,
+      -90
+    ]
+  ],
+  "ShopReservedXZ": [
+    -126,
+    -17,
+    -108,
+    17
+  ],
+  "HarborReservedXZ": [
+    105,
+    -12,
+    169,
+    12
+  ],
+  "Routes": [
+    {
+      "Id": "PromenadeToBoard",
+      "Points": [
+        [
+          -115,
+          0
+        ],
+        [
+          125,
+          0
+        ],
+        [
+          133,
+          0
+        ]
+      ],
+      "HalfWidth": 3.0
+    },
+    {
+      "Id": "Plot01_Entrance",
+      "Points": [
+        [
+          -78,
+          0
+        ],
+        [
+          -78,
+          17.799999999999997
+        ]
+      ],
+      "HalfWidth": 1.35
+    },
+    {
+      "Id": "Plot02_Entrance",
+      "Points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          17.799999999999997
+        ]
+      ],
+      "HalfWidth": 1.35
+    },
+    {
+      "Id": "Plot03_Entrance",
+      "Points": [
+        [
+          78,
+          0
+        ],
+        [
+          78,
+          17.799999999999997
+        ]
+      ],
+      "HalfWidth": 1.35
+    },
+    {
+      "Id": "Plot04_Entrance",
+      "Points": [
+        [
+          -78,
+          0
+        ],
+        [
+          -78,
+          -17.799999999999997
+        ]
+      ],
+      "HalfWidth": 1.35
+    },
+    {
+      "Id": "Plot05_Entrance",
+      "Points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -17.799999999999997
+        ]
+      ],
+      "HalfWidth": 1.35
+    },
+    {
+      "Id": "Plot06_Entrance",
+      "Points": [
+        [
+          78,
+          0
+        ],
+        [
+          78,
+          -17.799999999999997
+        ]
+      ],
+      "HalfWidth": 1.35
+    },
+    {
+      "Id": "FrameDealer_Approach",
+      "Points": [
+        [
+          -88,
+          0
+        ],
+        [
+          -88,
+          -6
+        ]
+      ],
+      "HalfWidth": 1.25
+    },
+    {
+      "Id": "FrameEngineer_Approach",
+      "Points": [
+        [
+          -29,
+          0
+        ],
+        [
+          -29,
+          6
+        ]
+      ],
+      "HalfWidth": 1.25
+    },
+    {
+      "Id": "UtilityDealer_Approach",
+      "Points": [
+        [
+          29,
+          0
+        ],
+        [
+          29,
+          -6
+        ]
+      ],
+      "HalfWidth": 1.25
+    },
+    {
+      "Id": "GearDealer_Approach",
+      "Points": [
+        [
+          88,
+          0
+        ],
+        [
+          88,
+          6
+        ]
+      ],
+      "HalfWidth": 1.25
+    },
+    {
+      "Id": "SharedShopApproach-1",
+      "Points": [
+        [
+          -104,
+          0
+        ],
+        [
+          -108,
+          -9
+        ],
+        [
+          -109,
+          -9
+        ]
+      ],
+      "HalfWidth": 1.2
+    },
+    {
+      "Id": "InterPlotWalk-38.7_-1",
+      "Points": [
+        [
+          -38.7,
+          -17
+        ],
+        [
+          -38.7,
+          -98
+        ]
+      ],
+      "HalfWidth": 1.05
+    },
+    {
+      "Id": "InterPlotWalk38.7_-1",
+      "Points": [
+        [
+          38.7,
+          -17
+        ],
+        [
+          38.7,
+          -98
+        ]
+      ],
+      "HalfWidth": 1.05
+    },
+    {
+      "Id": "SharedShopApproach1",
+      "Points": [
+        [
+          -104,
+          0
+        ],
+        [
+          -108,
+          9
+        ],
+        [
+          -109,
+          9
+        ]
+      ],
+      "HalfWidth": 1.2
+    },
+    {
+      "Id": "InterPlotWalk-38.7_1",
+      "Points": [
+        [
+          -38.7,
+          17
+        ],
+        [
+          -38.7,
+          98
+        ]
+      ],
+      "HalfWidth": 1.05
+    },
+    {
+      "Id": "InterPlotWalk38.7_1",
+      "Points": [
+        [
+          38.7,
+          17
+        ],
+        [
+          38.7,
+          98
+        ]
+      ],
+      "HalfWidth": 1.05
+    }
+  ],
+  "DecorativeProps": [
+    {
+      "Id": "AmberGatheringGarden",
+      "Kind": "GatheringNook",
+      "X": -52,
+      "Z": -9.85,
+      "HalfExtent": [
+        3.9,
+        3.5
+      ],
+      "HeightMax": 9.0,
+      "Color": "AmberMaple",
+      "NearestConservativeRouteReserve": 3.35,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "RedGatheringGarden",
+      "Kind": "GatheringNook",
+      "X": 52,
+      "Z": 9.85,
+      "HalfExtent": [
+        3.9,
+        3.5
+      ],
+      "HeightMax": 8.7,
+      "Color": "RedMaple",
+      "NearestConservativeRouteReserve": 3.35,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "NookShadeGreenW",
+      "Kind": "CoastalTree",
+      "X": -72,
+      "Z": 10.5,
+      "HalfExtent": [
+        3.7,
+        3.7
+      ],
+      "HeightMax": 7.5,
+      "Color": "GreenMaple",
+      "NearestConservativeRouteReserve": 0.95,
+      "NearestRoute": "Plot01_Entrance"
+    },
+    {
+      "Id": "NookShadeAmber",
+      "Kind": "CoastalTree",
+      "X": -15,
+      "Z": -10.3,
+      "HalfExtent": [
+        3.7,
+        3.7
+      ],
+      "HeightMax": 7.3,
+      "Color": "AmberMaple",
+      "NearestConservativeRouteReserve": 3.6,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "NookShadeGreenE",
+      "Kind": "CoastalTree",
+      "X": 15,
+      "Z": 10.3,
+      "HalfExtent": [
+        3.7,
+        3.7
+      ],
+      "HeightMax": 7.8,
+      "Color": "GreenMaple",
+      "NearestConservativeRouteReserve": 3.6,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "NookShadeRed",
+      "Kind": "CoastalTree",
+      "X": 72,
+      "Z": -10.5,
+      "HalfExtent": [
+        3.7,
+        3.7
+      ],
+      "HeightMax": 7.4,
+      "Color": "RedMaple",
+      "NearestConservativeRouteReserve": 0.95,
+      "NearestRoute": "Plot06_Entrance"
+    },
+    {
+      "Id": "PromenadeFlowerRibbon_0",
+      "Kind": "FlowerBed",
+      "X": -95,
+      "Z": 8.9,
+      "HalfExtent": [
+        2.7,
+        0.82
+      ],
+      "HeightMax": 1.15,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 5.08,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "PromenadeFlowerRibbon_1",
+      "Kind": "FlowerBed",
+      "X": -63,
+      "Z": -9.0,
+      "HalfExtent": [
+        2.7,
+        0.82
+      ],
+      "HeightMax": 1.15,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 5.18,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "PromenadeFlowerRibbon_2",
+      "Kind": "FlowerBed",
+      "X": -37,
+      "Z": -9.0,
+      "HalfExtent": [
+        2.7,
+        0.82
+      ],
+      "HeightMax": 1.15,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 5.18,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "PromenadeFlowerRibbon_3",
+      "Kind": "FlowerBed",
+      "X": -6,
+      "Z": -9.0,
+      "HalfExtent": [
+        2.7,
+        0.82
+      ],
+      "HeightMax": 1.15,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 1.95,
+      "NearestRoute": "Plot05_Entrance"
+    },
+    {
+      "Id": "PromenadeFlowerRibbon_4",
+      "Kind": "FlowerBed",
+      "X": 95,
+      "Z": -8.9,
+      "HalfExtent": [
+        2.7,
+        0.82
+      ],
+      "HeightMax": 1.15,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 5.08,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "PromenadeFlowerRibbon_5",
+      "Kind": "FlowerBed",
+      "X": 63,
+      "Z": 9.0,
+      "HalfExtent": [
+        2.7,
+        0.82
+      ],
+      "HeightMax": 1.15,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 5.18,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "PromenadeFlowerRibbon_6",
+      "Kind": "FlowerBed",
+      "X": 37,
+      "Z": 9.0,
+      "HalfExtent": [
+        2.7,
+        0.82
+      ],
+      "HeightMax": 1.15,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 5.18,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "PromenadeFlowerRibbon_7",
+      "Kind": "FlowerBed",
+      "X": 6,
+      "Z": 9.0,
+      "HalfExtent": [
+        2.7,
+        0.82
+      ],
+      "HeightMax": 1.15,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 1.95,
+      "NearestRoute": "Plot02_Entrance"
+    },
+    {
+      "Id": "CoastalTree_-1_0",
+      "Kind": "CoastalTree",
+      "X": -120.0,
+      "Z": -72,
+      "HalfExtent": [
+        3.7,
+        3.7
+      ],
+      "HeightMax": 8.7,
+      "Color": "GreenMaple",
+      "NearestConservativeRouteReserve": 58.5476,
+      "NearestRoute": "SharedShopApproach-1"
+    },
+    {
+      "Id": "CoastalTree_-1_1",
+      "Kind": "CoastalTree",
+      "X": -120.0,
+      "Z": -37,
+      "HalfExtent": [
+        3.7,
+        3.7
+      ],
+      "HeightMax": 8.7,
+      "Color": "AmberMaple",
+      "NearestConservativeRouteReserve": 24.1728,
+      "NearestRoute": "SharedShopApproach-1"
+    },
+    {
+      "Id": "CoastalTree_-1_2",
+      "Kind": "CoastalTree",
+      "X": -120.0,
+      "Z": 37,
+      "HalfExtent": [
+        3.7,
+        3.7
+      ],
+      "HeightMax": 8.7,
+      "Color": "GreenMaple",
+      "NearestConservativeRouteReserve": 24.1728,
+      "NearestRoute": "SharedShopApproach1"
+    },
+    {
+      "Id": "CoastalTree_-1_3",
+      "Kind": "CoastalTree",
+      "X": -120.0,
+      "Z": 72,
+      "HalfExtent": [
+        3.7,
+        3.7
+      ],
+      "HeightMax": 8.7,
+      "Color": "RedMaple",
+      "NearestConservativeRouteReserve": 58.5476,
+      "NearestRoute": "SharedShopApproach1"
+    },
+    {
+      "Id": "CoastalTree_1_0",
+      "Kind": "CoastalTree",
+      "X": 120.0,
+      "Z": -72,
+      "HalfExtent": [
+        3.7,
+        3.7
+      ],
+      "HeightMax": 8.7,
+      "Color": "AmberMaple",
+      "NearestConservativeRouteReserve": 62.0309,
+      "NearestRoute": "Plot06_Entrance"
+    },
+    {
+      "Id": "CoastalTree_1_1",
+      "Kind": "CoastalTree",
+      "X": 120.0,
+      "Z": -37,
+      "HalfExtent": [
+        3.7,
+        3.7
+      ],
+      "HeightMax": 8.7,
+      "Color": "GreenMaple",
+      "NearestConservativeRouteReserve": 30.3,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "CoastalTree_1_2",
+      "Kind": "CoastalTree",
+      "X": 120.0,
+      "Z": 37,
+      "HalfExtent": [
+        3.7,
+        3.7
+      ],
+      "HeightMax": 8.7,
+      "Color": "RedMaple",
+      "NearestConservativeRouteReserve": 30.3,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "CoastalTree_1_3",
+      "Kind": "CoastalTree",
+      "X": 120.0,
+      "Z": 72,
+      "HalfExtent": [
+        3.7,
+        3.7
+      ],
+      "HeightMax": 8.7,
+      "Color": "GreenMaple",
+      "NearestConservativeRouteReserve": 62.0309,
+      "NearestRoute": "Plot03_Entrance"
+    },
+    {
+      "Id": "PromenadeFlowerbed_-1_0",
+      "Kind": "FlowerBed",
+      "X": -97,
+      "Z": -14.8,
+      "HalfExtent": [
+        2.7,
+        0.72
+      ],
+      "HeightMax": 1.25,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 8.5312,
+      "NearestRoute": "SharedShopApproach-1"
+    },
+    {
+      "Id": "PromenadeFlowerbed_-1_2",
+      "Kind": "FlowerBed",
+      "X": -15,
+      "Z": -14.8,
+      "HalfExtent": [
+        2.7,
+        0.72
+      ],
+      "HeightMax": 1.25,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 10.95,
+      "NearestRoute": "Plot05_Entrance"
+    },
+    {
+      "Id": "PromenadeFlowerbed_-1_3",
+      "Kind": "FlowerBed",
+      "X": 15,
+      "Z": -14.8,
+      "HalfExtent": [
+        2.7,
+        0.72
+      ],
+      "HeightMax": 1.25,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 10.95,
+      "NearestRoute": "Plot05_Entrance"
+    },
+    {
+      "Id": "PromenadeFlowerbed_-1_4",
+      "Kind": "FlowerBed",
+      "X": 51,
+      "Z": -14.8,
+      "HalfExtent": [
+        2.7,
+        0.72
+      ],
+      "HeightMax": 1.25,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 8.6634,
+      "NearestRoute": "InterPlotWalk38.7_-1"
+    },
+    {
+      "Id": "PromenadeFlowerbed_-1_5",
+      "Kind": "FlowerBed",
+      "X": 97,
+      "Z": -14.8,
+      "HalfExtent": [
+        2.7,
+        0.72
+      ],
+      "HeightMax": 1.25,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 11.08,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "PromenadeFlowerbed_1_0",
+      "Kind": "FlowerBed",
+      "X": -97,
+      "Z": 14.8,
+      "HalfExtent": [
+        2.7,
+        0.72
+      ],
+      "HeightMax": 1.25,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 8.5312,
+      "NearestRoute": "SharedShopApproach1"
+    },
+    {
+      "Id": "PromenadeFlowerbed_1_1",
+      "Kind": "FlowerBed",
+      "X": -51,
+      "Z": 14.8,
+      "HalfExtent": [
+        2.7,
+        0.72
+      ],
+      "HeightMax": 1.25,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 8.6634,
+      "NearestRoute": "InterPlotWalk-38.7_1"
+    },
+    {
+      "Id": "PromenadeFlowerbed_1_2",
+      "Kind": "FlowerBed",
+      "X": -15,
+      "Z": 14.8,
+      "HalfExtent": [
+        2.7,
+        0.72
+      ],
+      "HeightMax": 1.25,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 10.95,
+      "NearestRoute": "Plot02_Entrance"
+    },
+    {
+      "Id": "PromenadeFlowerbed_1_3",
+      "Kind": "FlowerBed",
+      "X": 15,
+      "Z": 14.8,
+      "HalfExtent": [
+        2.7,
+        0.72
+      ],
+      "HeightMax": 1.25,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 10.95,
+      "NearestRoute": "Plot02_Entrance"
+    },
+    {
+      "Id": "PromenadeFlowerbed_1_5",
+      "Kind": "FlowerBed",
+      "X": 97,
+      "Z": 14.8,
+      "HalfExtent": [
+        2.7,
+        0.72
+      ],
+      "HeightMax": 1.25,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 8.9958,
+      "NearestRoute": "GearDealer_Approach"
+    },
+    {
+      "Id": "PlotBoundaryGarden_-41.22_-1_0",
+      "Kind": "SlimGarden",
+      "X": -41.22,
+      "Z": -28,
+      "HalfExtent": [
+        0.62,
+        3.65
+      ],
+      "HeightMax": 1.2,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 0.85,
+      "NearestRoute": "InterPlotWalk-38.7_-1"
+    },
+    {
+      "Id": "PlotBoundaryGarden_-41.22_-1_1",
+      "Kind": "SlimGarden",
+      "X": -41.22,
+      "Z": -52,
+      "HalfExtent": [
+        0.62,
+        3.65
+      ],
+      "HeightMax": 1.2,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 0.85,
+      "NearestRoute": "InterPlotWalk-38.7_-1"
+    },
+    {
+      "Id": "PlotBoundaryGarden_-41.22_-1_2",
+      "Kind": "SlimGarden",
+      "X": -41.22,
+      "Z": -80,
+      "HalfExtent": [
+        0.62,
+        3.65
+      ],
+      "HeightMax": 1.2,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 0.85,
+      "NearestRoute": "InterPlotWalk-38.7_-1"
+    },
+    {
+      "Id": "PlotBoundaryGarden_41.22_-1_0",
+      "Kind": "SlimGarden",
+      "X": 41.22,
+      "Z": -28,
+      "HalfExtent": [
+        0.62,
+        3.65
+      ],
+      "HeightMax": 1.2,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 0.85,
+      "NearestRoute": "InterPlotWalk38.7_-1"
+    },
+    {
+      "Id": "PlotBoundaryGarden_41.22_-1_1",
+      "Kind": "SlimGarden",
+      "X": 41.22,
+      "Z": -52,
+      "HalfExtent": [
+        0.62,
+        3.65
+      ],
+      "HeightMax": 1.2,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 0.85,
+      "NearestRoute": "InterPlotWalk38.7_-1"
+    },
+    {
+      "Id": "PlotBoundaryGarden_41.22_-1_2",
+      "Kind": "SlimGarden",
+      "X": 41.22,
+      "Z": -80,
+      "HalfExtent": [
+        0.62,
+        3.65
+      ],
+      "HeightMax": 1.2,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 0.85,
+      "NearestRoute": "InterPlotWalk38.7_-1"
+    },
+    {
+      "Id": "PlotBoundaryGarden_-41.22_1_0",
+      "Kind": "SlimGarden",
+      "X": -41.22,
+      "Z": 28,
+      "HalfExtent": [
+        0.62,
+        3.65
+      ],
+      "HeightMax": 1.2,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 0.85,
+      "NearestRoute": "InterPlotWalk-38.7_1"
+    },
+    {
+      "Id": "PlotBoundaryGarden_-41.22_1_1",
+      "Kind": "SlimGarden",
+      "X": -41.22,
+      "Z": 52,
+      "HalfExtent": [
+        0.62,
+        3.65
+      ],
+      "HeightMax": 1.2,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 0.85,
+      "NearestRoute": "InterPlotWalk-38.7_1"
+    },
+    {
+      "Id": "PlotBoundaryGarden_-41.22_1_2",
+      "Kind": "SlimGarden",
+      "X": -41.22,
+      "Z": 80,
+      "HalfExtent": [
+        0.62,
+        3.65
+      ],
+      "HeightMax": 1.2,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 0.85,
+      "NearestRoute": "InterPlotWalk-38.7_1"
+    },
+    {
+      "Id": "PlotBoundaryGarden_41.22_1_0",
+      "Kind": "SlimGarden",
+      "X": 41.22,
+      "Z": 28,
+      "HalfExtent": [
+        0.62,
+        3.65
+      ],
+      "HeightMax": 1.2,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 0.85,
+      "NearestRoute": "InterPlotWalk38.7_1"
+    },
+    {
+      "Id": "PlotBoundaryGarden_41.22_1_1",
+      "Kind": "SlimGarden",
+      "X": 41.22,
+      "Z": 52,
+      "HalfExtent": [
+        0.62,
+        3.65
+      ],
+      "HeightMax": 1.2,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 0.85,
+      "NearestRoute": "InterPlotWalk38.7_1"
+    },
+    {
+      "Id": "PlotBoundaryGarden_41.22_1_2",
+      "Kind": "SlimGarden",
+      "X": 41.22,
+      "Z": 80,
+      "HalfExtent": [
+        0.62,
+        3.65
+      ],
+      "HeightMax": 1.2,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 0.85,
+      "NearestRoute": "InterPlotWalk38.7_1"
+    },
+    {
+      "Id": "WestTimberGardenPergola",
+      "Kind": "PergolaWest",
+      "X": -38.5,
+      "Z": 10.8,
+      "HalfExtent": [
+        3.15,
+        2.75
+      ],
+      "HeightMax": 7.7,
+      "Color": "TimberGable",
+      "NearestConservativeRouteReserve": 2.4,
+      "NearestRoute": "InterPlotWalk-38.7_1"
+    },
+    {
+      "Id": "EastCanvasGardenPergola",
+      "Kind": "PergolaEast",
+      "X": 37.5,
+      "Z": -10.9,
+      "HalfExtent": [
+        3.15,
+        2.65
+      ],
+      "HeightMax": 7.3,
+      "Color": "CanvasAwning",
+      "NearestConservativeRouteReserve": 2.4,
+      "NearestRoute": "InterPlotWalk38.7_-1"
+    },
+    {
+      "Id": "WildflowerBank_0",
+      "Kind": "WildflowerBank",
+      "X": -83,
+      "Z": 13.9,
+      "HalfExtent": [
+        2.0,
+        1.1
+      ],
+      "HeightMax": 1.55,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 1.65,
+      "NearestRoute": "Plot01_Entrance"
+    },
+    {
+      "Id": "WildflowerBank_1",
+      "Kind": "WildflowerBank",
+      "X": -35,
+      "Z": -14.6,
+      "HalfExtent": [
+        2.1,
+        1.1
+      ],
+      "HeightMax": 1.55,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 1.0116,
+      "NearestRoute": "InterPlotWalk-38.7_-1"
+    },
+    {
+      "Id": "WildflowerBank_2",
+      "Kind": "WildflowerBank",
+      "X": -9,
+      "Z": 13.8,
+      "HalfExtent": [
+        2.1,
+        1.12
+      ],
+      "HeightMax": 1.55,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 5.55,
+      "NearestRoute": "Plot02_Entrance"
+    },
+    {
+      "Id": "WildflowerBank_3",
+      "Kind": "WildflowerBank",
+      "X": 9,
+      "Z": -14.0,
+      "HalfExtent": [
+        2.0,
+        1.1
+      ],
+      "HeightMax": 1.55,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 5.65,
+      "NearestRoute": "Plot05_Entrance"
+    },
+    {
+      "Id": "WildflowerBank_4",
+      "Kind": "WildflowerBank",
+      "X": 83,
+      "Z": -13.9,
+      "HalfExtent": [
+        2.0,
+        1.12
+      ],
+      "HeightMax": 1.55,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 1.65,
+      "NearestRoute": "Plot06_Entrance"
+    },
+    {
+      "Id": "WildflowerBank_5",
+      "Kind": "WildflowerBank",
+      "X": 45,
+      "Z": -14.5,
+      "HalfExtent": [
+        2.1,
+        1.1
+      ],
+      "HeightMax": 1.55,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 3.3772,
+      "NearestRoute": "InterPlotWalk38.7_-1"
+    },
+    {
+      "Id": "WildflowerBank_6",
+      "Kind": "WildflowerBank",
+      "X": -118,
+      "Z": 23,
+      "HalfExtent": [
+        1.65,
+        1.35
+      ],
+      "HeightMax": 1.55,
+      "Color": "Ochre",
+      "NearestConservativeRouteReserve": 13.4303,
+      "NearestRoute": "SharedShopApproach1"
+    },
+    {
+      "Id": "WildflowerBank_7",
+      "Kind": "WildflowerBank",
+      "X": 118,
+      "Z": -23,
+      "HalfExtent": [
+        1.65,
+        1.35
+      ],
+      "HeightMax": 1.55,
+      "Color": "Coral",
+      "NearestConservativeRouteReserve": 18.65,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "StringPost_-20_-1",
+      "Kind": "StringPost",
+      "X": -20,
+      "Z": -8.8,
+      "HalfExtent": [
+        0.45,
+        0.45
+      ],
+      "HeightMax": 8.35,
+      "Color": "OceanBlue",
+      "NearestConservativeRouteReserve": 5.35,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "StringPost_-20_1",
+      "Kind": "StringPost",
+      "X": -20,
+      "Z": 8.8,
+      "HalfExtent": [
+        0.45,
+        0.45
+      ],
+      "HeightMax": 8.35,
+      "Color": "OceanBlue",
+      "NearestConservativeRouteReserve": 5.35,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "StringPost_58_-1",
+      "Kind": "StringPost",
+      "X": 58,
+      "Z": -8.8,
+      "HalfExtent": [
+        0.45,
+        0.45
+      ],
+      "HeightMax": 8.35,
+      "Color": "OceanBlue",
+      "NearestConservativeRouteReserve": 5.35,
+      "NearestRoute": "PromenadeToBoard"
+    },
+    {
+      "Id": "StringPost_58_1",
+      "Kind": "StringPost",
+      "X": 58,
+      "Z": 8.8,
+      "HalfExtent": [
+        0.45,
+        0.45
+      ],
+      "HeightMax": 8.35,
+      "Color": "OceanBlue",
+      "NearestConservativeRouteReserve": 5.35,
+      "NearestRoute": "PromenadeToBoard"
+    }
+  ],
+  "OverheadDecorativeStrings": [
+    {
+      "X": -20,
+      "FromZ": -8.8,
+      "ToZ": 8.8,
+      "EndpointY": 8.12,
+      "MinStringY": 7.36,
+      "MinDecorationY": 6.9,
+      "Kind": "Pennant"
+    },
+    {
+      "X": 58,
+      "FromZ": -8.8,
+      "ToZ": 8.8,
+      "EndpointY": 8.12,
+      "MinStringY": 7.36,
+      "MinDecorationY": 6.9,
+      "Kind": "Lantern"
+    }
+  ],
+  "PathDesign": "Warm sandstone curving broad center promenade plus low flush timber harbor boardwalk, 6 exact plot branches and 4 actual merchant turnout branches; no new gameplay or collision. Curved flower beds, cozy village tree benches, outside plot/merchant reserves.",
+  "ActualOldLandscape": "Preserve original canonical 14 palms/shrub pairs,12 lamps,2 benches, approved compact shops and AquaPort; do not duplicate or move.",
+  "VisualPalette": "Warm cream/sand limestones, honey weathered timber, olive/lime grass, muted terracotta-amber flower and red/gold maples. New low-poly common island art only."
+}

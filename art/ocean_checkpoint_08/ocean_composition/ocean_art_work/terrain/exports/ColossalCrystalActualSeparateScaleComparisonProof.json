@@ -1,0 +1,97 @@
+{
+  "ActualExactModelRows": [
+    {
+      "RawGLBSHA256": "cdecf56083e25aabd2d4cb25fd13903d026bc23bff24a7dfa46b1563eb988c96",
+      "Scale": 1.5,
+      "RawFile": "ocean_art_work/majestic_crystals/models/Habitat_ColossalCrystalCrown_A.glb",
+      "ActualWorldBounds": [
+        [
+          -23.558645248413086,
+          -9.005939483642578,
+          0.0
+        ],
+        [
+          -2.739323139190674,
+          10.122505187988281,
+          47.279998779296875
+        ]
+      ],
+      "ActualMeshLeaves": 1,
+      "Triangles": 1342,
+      "MaxMeshTriangles": 1342,
+      "DisplayTransform": [
+        1.4488887786865234,
+        0.38822847604751587,
+        0.0,
+        -13.0,
+        -0.38822847604751587,
+        1.4488887786865234,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "RawGLBSHA256": "6983404a9d0f19e0e7cee396d4e531f260e55d0abf4ee353a44e9b4763e68aa9",
+      "Scale": 1.0,
+      "RawFile": "ocean_art_work/submarine_fleet_stylized/delivery/KRAKEN_04/KRAKEN_04.glb",
+      "ActualWorldBounds": [
+        [
+          1.9727553129196167,
+          -5.34665060043335,
+          1.3991179466247559
+        ],
+        [
+          23.531105041503906,
+          7.128153324127197,
+          11.27500057220459
+        ]
+      ],
+      "ActualMeshLeaves": 127,
+      "Triangles": 23014,
+      "MaxMeshTriangles": 1504,
+      "DisplayTransform": [
+        0.9702957272529602,
+        0.24192194640636444,
+        0.0,
+        12.0,
+        -0.24192194640636444,
+        0.9702957272529602,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        4.900000095367432,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "CrystalInstalledScale": 1.5,
+  "CrystalActualInstalledHeightStuds": 47.28000068664551,
+  "KRAKENScale": 1.0,
+  "KRAKENActualCanonicalRuntimeBody": [
+    12,
+    8,
+    20
+  ],
+  "ImagePath": "ocean_art_work/terrain/preview/ColossalCrystal_Actual_Orthographic_SourceScale_Comparison.png",
+  "ImageSHA256": "0882afdf482eabf83cdc331c6c8795db9aa0f8ac7ba4acae387ec47286f14cfb",
+  "ActualOrthographicSourceModelScaleComparisonOnly": true,
+  "NativeVerified": false,
+  "NotWorldPlacement": true,
+  "Dimensions": [
+    1152,
+    800
+  ]
+}

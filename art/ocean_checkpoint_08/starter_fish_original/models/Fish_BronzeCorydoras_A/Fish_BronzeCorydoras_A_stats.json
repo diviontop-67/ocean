@@ -1,0 +1,76 @@
+{
+  "triangles": 2720,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 18,
+  "images": 1,
+  "animations": [
+    "Fish_BronzeCorydoras_A_Active",
+    "Fish_BronzeCorydoras_A_Cruise",
+    "Fish_BronzeCorydoras_A_Escape",
+    "Fish_BronzeCorydoras_A_Recovery",
+    "Fish_BronzeCorydoras_A_Restraint",
+    "Fish_BronzeCorydoras_A_Stunned",
+    "Fish_BronzeCorydoras_A_Tell"
+  ],
+  "bytes": 525044,
+  "sha256": "178c3a7a9a233a90f6aadfbb65fb9af3daa034138726b785b75b2ebc2b32a489",
+  "variant": "Fish_BronzeCorydoras_A",
+  "restBounds": {
+    "min": [
+      -1.6240370273590088,
+      -0.8185150027275085,
+      -0.5154158473014832
+    ],
+    "max": [
+      1.625,
+      0.8185150027275085,
+      0.9912499785423279
+    ],
+    "dimensions": [
+      3.249037027359009,
+      1.637030005455017,
+      1.506665825843811
+    ]
+  },
+  "periods": {
+    "Fish_BronzeCorydoras_A_Cruise": 0.7,
+    "Fish_BronzeCorydoras_A_Tell": 1.1333333333333333,
+    "Fish_BronzeCorydoras_A_Active": 0.6,
+    "Fish_BronzeCorydoras_A_Escape": 0.5666666666666667,
+    "Fish_BronzeCorydoras_A_Recovery": 0.9666666666666667,
+    "Fish_BronzeCorydoras_A_Stunned": 1.1333333333333333,
+    "Fish_BronzeCorydoras_A_Restraint": 0.8333333333333334
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.142701268196106,
+        0.400699645280838,
+        0.151207834482193
+      ],
+      "outwardNormal": [
+        0.2029276192188263,
+        0.8711953163146973,
+        0.4470336437225342
+      ],
+      "sharedBoundaryVertexCount": 24
+    },
+    {
+      "surfacePoint": [
+        1.142701268196106,
+        -0.400699645280838,
+        0.151207834482193
+      ],
+      "outwardNormal": [
+        0.2029276192188263,
+        -0.8711953163146973,
+        0.4470336437225342
+      ],
+      "sharedBoundaryVertexCount": 24
+    }
+  ],
+  "originalReference": "FishBase Osteogaster aenea, bronze cory rounded snout, bottom body with barbels, pale abdomen, blue-grey back https://www.fishbase.se/summary/Corydoras-aeneus",
+  "noPBRScaleTexture": true
+}

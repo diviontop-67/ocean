@@ -1,0 +1,248 @@
+{
+  "SourceVisualKey": "Fish_GlassCatfish_A",
+  "CommonName": "Glass Catfish",
+  "ScientificReference": "Kryptopterus vitreolus",
+  "SourceReferenceURL": "https://pubmed.ncbi.nlm.nih.gov/26131513/",
+  "Morphology": "Ng & Kottelat 2013, original type description: transparent trunk, nuchal depression, long maxillary barbels, extremely long anal fin. Original stylized semi-transparent pigment and visible internal axial silhouette.",
+  "ReferenceUsed": "anatomy only; no borrowed image or mesh",
+  "Axis": "Blender +X nose +Z up; GLB +X nose +Y up",
+  "ProposedArtistLengthStuds": 2.9,
+  "NoGameplaySchemaChange": true,
+  "NoNativeAssetIds": true,
+  "Variants": [
+    {
+      "triangles": 4908,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 16,
+      "images": 1,
+      "animations": [
+        "Fish_GlassCatfish_A_Active",
+        "Fish_GlassCatfish_A_Cruise",
+        "Fish_GlassCatfish_A_Escape",
+        "Fish_GlassCatfish_A_Recovery",
+        "Fish_GlassCatfish_A_Restraint",
+        "Fish_GlassCatfish_A_Stunned",
+        "Fish_GlassCatfish_A_Tell"
+      ],
+      "bytes": 825900,
+      "sha256": "18d4d4089099e56bcfbaefd37ad249f50c5e47d351dfc918db190d725010156d",
+      "variant": "Fish_GlassCatfish_A",
+      "restBounds": {
+        "min": [
+          -1.4490333795547485,
+          -0.5649088025093079,
+          -0.385699987411499
+        ],
+        "max": [
+          1.4500000476837158,
+          0.5649088025093079,
+          0.385699987411499
+        ],
+        "dimensions": [
+          2.8990334272384644,
+          1.1298176050186157,
+          0.771399974822998
+        ]
+      },
+      "periods": {
+        "Fish_GlassCatfish_A_Cruise": 0.6666666666666666,
+        "Fish_GlassCatfish_A_Tell": 1.1,
+        "Fish_GlassCatfish_A_Active": 0.5666666666666667,
+        "Fish_GlassCatfish_A_Escape": 0.5333333333333333,
+        "Fish_GlassCatfish_A_Recovery": 0.9333333333333333,
+        "Fish_GlassCatfish_A_Stunned": 1.1,
+        "Fish_GlassCatfish_A_Restraint": 0.8
+      },
+      "sourceMethod": "Ng & Kottelat 2013, original type description: transparent trunk, nuchal depression, long maxillary barbels, extremely long anal fin. Original stylized semi-transparent pigment and visible internal axial silhouette.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.059346079826355,
+            0.14983320236206055,
+            0.10504528880119324
+          ],
+          "outwardNormal": [
+            0.04247085005044937,
+            0.8820953965187073,
+            0.4691523015499115
+          ],
+          "sharedBoundaryVertexCount": 32
+        },
+        {
+          "surfacePoint": [
+            1.059346079826355,
+            -0.14983320236206055,
+            0.10504528880119324
+          ],
+          "outwardNormal": [
+            0.04247085005044937,
+            -0.8820953965187073,
+            0.4691523015499115
+          ],
+          "sharedBoundaryVertexCount": 32
+        }
+      ],
+      "AuthenticSourceBaseColorSHA256": "96be577552f6fa4a65cc05b796032eea413f82cea6418caaf9c098926ed3a7fc",
+      "authoritativeGameplayId": null,
+      "NativeRobloxAssetId": null
+    },
+    {
+      "triangles": 3070,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 16,
+      "images": 1,
+      "animations": [
+        "Fish_GlassCatfish_A_Active",
+        "Fish_GlassCatfish_A_Cruise",
+        "Fish_GlassCatfish_A_Escape",
+        "Fish_GlassCatfish_A_Recovery",
+        "Fish_GlassCatfish_A_Restraint",
+        "Fish_GlassCatfish_A_Stunned",
+        "Fish_GlassCatfish_A_Tell"
+      ],
+      "bytes": 571980,
+      "sha256": "e4737bc46427c717abce7bc1f65f5c8f25df5dd0cd4ae5addab2c9406ed92595",
+      "variant": "Fish_GlassCatfish_A_LOD1",
+      "restBounds": {
+        "min": [
+          -1.4500000476837158,
+          -0.5640097856521606,
+          -0.385699987411499
+        ],
+        "max": [
+          1.4500000476837158,
+          0.5649088025093079,
+          0.385699987411499
+        ],
+        "dimensions": [
+          2.9000000953674316,
+          1.1289185881614685,
+          0.771399974822998
+        ]
+      },
+      "periods": {
+        "Fish_GlassCatfish_A_Cruise": 0.6666666666666666,
+        "Fish_GlassCatfish_A_Tell": 1.1,
+        "Fish_GlassCatfish_A_Active": 0.5666666666666667,
+        "Fish_GlassCatfish_A_Escape": 0.5333333333333333,
+        "Fish_GlassCatfish_A_Recovery": 0.9333333333333333,
+        "Fish_GlassCatfish_A_Stunned": 1.1,
+        "Fish_GlassCatfish_A_Restraint": 0.8
+      },
+      "sourceMethod": "Ng & Kottelat 2013, original type description: transparent trunk, nuchal depression, long maxillary barbels, extremely long anal fin. Original stylized semi-transparent pigment and visible internal axial silhouette.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.059346079826355,
+            0.14983320236206055,
+            0.10504528880119324
+          ],
+          "outwardNormal": [
+            0.04247085005044937,
+            0.8820953965187073,
+            0.4691523015499115
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            1.059346079826355,
+            -0.14983320236206055,
+            0.10504528880119324
+          ],
+          "outwardNormal": [
+            0.04247085005044937,
+            -0.8820953965187073,
+            0.4691523015499115
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ],
+      "AuthenticSourceBaseColorSHA256": "96be577552f6fa4a65cc05b796032eea413f82cea6418caaf9c098926ed3a7fc",
+      "authoritativeGameplayId": null,
+      "NativeRobloxAssetId": null
+    },
+    {
+      "triangles": 2112,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 16,
+      "images": 1,
+      "animations": [
+        "Fish_GlassCatfish_A_Active",
+        "Fish_GlassCatfish_A_Cruise",
+        "Fish_GlassCatfish_A_Escape",
+        "Fish_GlassCatfish_A_Recovery",
+        "Fish_GlassCatfish_A_Restraint",
+        "Fish_GlassCatfish_A_Stunned",
+        "Fish_GlassCatfish_A_Tell"
+      ],
+      "bytes": 429680,
+      "sha256": "e3c2a60ccb27dbf6c94d5db1fab3720f02b7e3e79e364696e598462d6e5a835d",
+      "variant": "Fish_GlassCatfish_A_LOD2",
+      "restBounds": {
+        "min": [
+          -1.4500000476837158,
+          -0.5649088025093079,
+          -0.385699987411499
+        ],
+        "max": [
+          1.4500000476837158,
+          0.5649088025093079,
+          0.385699987411499
+        ],
+        "dimensions": [
+          2.9000000953674316,
+          1.1298176050186157,
+          0.771399974822998
+        ]
+      },
+      "periods": {
+        "Fish_GlassCatfish_A_Cruise": 0.6666666666666666,
+        "Fish_GlassCatfish_A_Tell": 1.1,
+        "Fish_GlassCatfish_A_Active": 0.5666666666666667,
+        "Fish_GlassCatfish_A_Escape": 0.5333333333333333,
+        "Fish_GlassCatfish_A_Recovery": 0.9333333333333333,
+        "Fish_GlassCatfish_A_Stunned": 1.1,
+        "Fish_GlassCatfish_A_Restraint": 0.8
+      },
+      "sourceMethod": "Ng & Kottelat 2013, original type description: transparent trunk, nuchal depression, long maxillary barbels, extremely long anal fin. Original stylized semi-transparent pigment and visible internal axial silhouette.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            1.059346079826355,
+            0.14983320236206055,
+            0.10504528880119324
+          ],
+          "outwardNormal": [
+            0.04247085005044937,
+            0.8820953965187073,
+            0.4691523015499115
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            1.059346079826355,
+            -0.14983320236206055,
+            0.10504528880119324
+          ],
+          "outwardNormal": [
+            0.04247085005044937,
+            -0.8820953965187073,
+            0.4691523015499115
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ],
+      "AuthenticSourceBaseColorSHA256": "96be577552f6fa4a65cc05b796032eea413f82cea6418caaf9c098926ed3a7fc",
+      "authoritativeGameplayId": null,
+      "NativeRobloxAssetId": null
+    }
+  ]
+}

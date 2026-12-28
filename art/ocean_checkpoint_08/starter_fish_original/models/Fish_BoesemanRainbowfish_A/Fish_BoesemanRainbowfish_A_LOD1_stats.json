@@ -1,0 +1,76 @@
+{
+  "triangles": 1556,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_BoesemanRainbowfish_A_Active",
+    "Fish_BoesemanRainbowfish_A_Cruise",
+    "Fish_BoesemanRainbowfish_A_Escape",
+    "Fish_BoesemanRainbowfish_A_Recovery",
+    "Fish_BoesemanRainbowfish_A_Restraint",
+    "Fish_BoesemanRainbowfish_A_Stunned",
+    "Fish_BoesemanRainbowfish_A_Tell"
+  ],
+  "bytes": 319284,
+  "sha256": "0b00cf747e489ea7834b3630449ea2ea361684e80bc62c27638161813dc8d2b9",
+  "variant": "Fish_BoesemanRainbowfish_A_LOD1",
+  "restBounds": {
+    "min": [
+      -1.8434221744537354,
+      -0.49226588010787964,
+      -0.8280341029167175
+    ],
+    "max": [
+      1.850000023841858,
+      0.49226588010787964,
+      0.9138244986534119
+    ],
+    "dimensions": [
+      3.6934221982955933,
+      0.9845317602157593,
+      1.7418586015701294
+    ]
+  },
+  "periods": {
+    "Fish_BoesemanRainbowfish_A_Cruise": 0.43333333333333335,
+    "Fish_BoesemanRainbowfish_A_Tell": 0.7333333333333333,
+    "Fish_BoesemanRainbowfish_A_Active": 0.4,
+    "Fish_BoesemanRainbowfish_A_Escape": 0.36666666666666664,
+    "Fish_BoesemanRainbowfish_A_Recovery": 0.6333333333333333,
+    "Fish_BoesemanRainbowfish_A_Stunned": 0.7333333333333333,
+    "Fish_BoesemanRainbowfish_A_Restraint": 0.5333333333333333
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.3550294637680054,
+        0.2279316484928131,
+        0.1533993035554886
+      ],
+      "outwardNormal": [
+        0.2732143700122833,
+        0.9132876396179199,
+        0.3020921051502228
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.3550294637680054,
+        -0.2279316484928131,
+        0.1533993035554886
+      ],
+      "outwardNormal": [
+        0.2732143700122833,
+        -0.9132876396179199,
+        0.3020921051502228
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ],
+  "originalReference": "FishBase Melanotaenia boesemani freshwater lake rainbowfish with two dorsal fins and distinct blue-violet front/orange rear https://www.fishbase.se/physiology/Melanotaenia_boesemani",
+  "noPBRScaleTexture": true
+}

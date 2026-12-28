@@ -1,0 +1,137 @@
+{
+  "file": "Fish_GlassCatfish_A.glb",
+  "sha256": "18d4d4089099e56bcfbaefd37ad249f50c5e47d351dfc918db190d725010156d",
+  "triangles": 4908,
+  "largest_mesh": 4908,
+  "mesh_count": 1,
+  "bone_count": 16,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 11677,
+  "max_influences": 3,
+  "max_weight_error": 6.146728992462158e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 14724,
+  "rest_dims_Blender_X_Y_Z": [
+    2.899033546447754,
+    1.1298176050186157,
+    0.771399974822998
+  ],
+  "rest_min": [
+    -1.449033498764038,
+    -0.5649088621139526,
+    -0.385699987411499
+  ],
+  "rest_max": [
+    1.4500000476837158,
+    0.5649087429046631,
+    0.385699987411499
+  ],
+  "actual_runtime_normalize": 1.0003333709447517,
+  "max_animated_radius": 1.4995073353124244,
+  "canonical_radius_limit": 1.6324827717314507,
+  "max_animated_vertical_half": 0.38582856858069314,
+  "embedded_images": 1,
+  "animations": [
+    {
+      "clip": "Fish_GlassCatfish_A_Active_Fish_GlassCatfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        14.40000057220459
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.948685599345992,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.487515585873753,
+      "pose_vertical_half_studs": 0.38582856858069314
+    },
+    {
+      "clip": "Fish_GlassCatfish_A_Cruise_Fish_GlassCatfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.799999237060547
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.6365088760345106,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4945942259422673,
+      "pose_vertical_half_studs": 0.38582856858069314
+    },
+    {
+      "clip": "Fish_GlassCatfish_A_Escape_Fish_GlassCatfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        13.600000381469727
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.0251327289733485,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.48555546462978,
+      "pose_vertical_half_studs": 0.38582856858069314
+    },
+    {
+      "clip": "Fish_GlassCatfish_A_Recovery_Fish_GlassCatfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        23.19999885559082
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.34314862153087633,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4981944453911513,
+      "pose_vertical_half_studs": 0.38582856858069314
+    },
+    {
+      "clip": "Fish_GlassCatfish_A_Restraint_Fish_GlassCatfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.7989229381024094,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4911026662124192,
+      "pose_vertical_half_studs": 0.38582856858069314
+    },
+    {
+      "clip": "Fish_GlassCatfish_A_Stunned_Fish_GlassCatfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        27.200000762939453
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.08554386990248523,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4995073353124244,
+      "pose_vertical_half_studs": 0.38582856858069314
+    },
+    {
+      "clip": "Fish_GlassCatfish_A_Tell_Fish_GlassCatfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        27.200000762939453
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5085468226414688,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4963245105702672,
+      "pose_vertical_half_studs": 0.38582856858069314
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

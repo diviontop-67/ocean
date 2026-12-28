@@ -1,0 +1,2553 @@
+{
+  "Checks": 31084,
+  "ExactRetainedLifecycle": true,
+  "GeometryStats": {
+    "Cells": 268,
+    "ComponentTests": 200,
+    "DecodedBytes": 870,
+    "DecodedComponents": 2,
+    "FormationTests": 1198,
+    "Indeterminate": 0,
+    "Queries": 80,
+    "SupportCalls": 120
+  },
+  "NativeVerified": false,
+  "Note": "Only explicit optional site rows injected in isolated source evaluation; actual original _scan/_school/Update + exact source LOD2 bounds. No native upload, no runtime change.",
+  "Rows": [
+    {
+      "ActualFrames": 300,
+      "ActualMaxFish": 18,
+      "ActualMaxGroups": 3,
+      "ActualPivotWrites": 918,
+      "ActualVisibleFrames": 300,
+      "AtSourceSnapshots": [
+        {
+          "ActorDistance": 75.48773956298828,
+          "At": 1004.4999999999959,
+          "CameraDistance": 86.91767120361328,
+          "ClearVisible": 6,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -204.4656524658203,
+                -36.33424377441406,
+                241.05441284179688
+              ],
+              "Right": [
+                -0.6144866943359375,
+                -0.0152740478515625,
+                -0.7887725830078125
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.0093841552734375,
+                0.9998779296875,
+                -0.012054443359375
+              ],
+              "Z": [
+                0.7888641357421875,
+                -0.0,
+                -0.61456298828125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -206.4889373779297,
+                -35.53199768066406,
+                233.7564239501953
+              ],
+              "Right": [
+                -0.611541748046875,
+                -0.0989532470703125,
+                -0.7849884033203125
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.0608062744140625,
+                0.995086669921875,
+                -0.0780487060546875
+              ],
+              "Z": [
+                0.7888641357421875,
+                -0.0,
+                -0.61456298828125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -205.35877990722656,
+                -35.81605529785156,
+                224.86001586914062
+              ],
+              "Right": [
+                -0.6142425537109375,
+                0.0322113037109375,
+                -0.7884521484375
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.0197906494140625,
+                0.999481201171875,
+                0.0254058837890625
+              ],
+              "Z": [
+                0.7888641357421875,
+                0,
+                -0.61456298828125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -207.96707153320312,
+                -38.18431091308594,
+                232.20904541015625
+              ],
+              "Right": [
+                -0.6143035888671875,
+                0.028900146484375,
+                -0.788543701171875
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.01776123046875,
+                0.9995880126953125,
+                0.022796630859375
+              ],
+              "Z": [
+                0.7888641357421875,
+                0,
+                -0.61456298828125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_5",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -203.0406494140625,
+                -36.75213623046875,
+                231.08689880371094
+              ],
+              "Right": [
+                -0.6136322021484375,
+                0.05487060546875,
+                -0.7876739501953125
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.033721923828125,
+                0.9984893798828125,
+                0.0432891845703125
+              ],
+              "Z": [
+                0.7888641357421875,
+                0,
+                -0.61456298828125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_6",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -209.74058532714844,
+                -37.080596923828125,
+                226.85340881347656
+              ],
+              "Right": [
+                -0.613433837890625,
+                -0.0608367919921875,
+                -0.7873992919921875
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.037384033203125,
+                0.9981536865234375,
+                -0.0479888916015625
+              ],
+              "Z": [
+                0.7888641357421875,
+                -0.0,
+                -0.61456298828125
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Rootmaze_AncientWestArch",
+            "ProposedDeepGlowSchoolWest",
+            "ShelfBackgroundSchoolB"
+          ]
+        },
+        {
+          "ActorDistance": 76.98123168945312,
+          "At": 1008.9999999999918,
+          "CameraDistance": 88.34077453613281,
+          "ClearVisible": 6,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -206.9318084716797,
+                -36.41943359375,
+                222.25401306152344
+              ],
+              "Right": [
+                0.5981597900390625,
+                -0.023345947265625,
+                0.8010406494140625
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.01397705078125,
+                0.999725341796875,
+                0.018707275390625
+              ],
+              "Z": [
+                -0.8012542724609375,
+                -0.0,
+                0.59832763671875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -205.87062072753906,
+                -35.54734802246094,
+                230.42276000976562
+              ],
+              "Right": [
+                0.595184326171875,
+                -0.1023406982421875,
+                0.7970428466796875
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.0612335205078125,
+                0.9947509765625,
+                0.082000732421875
+              ],
+              "Z": [
+                -0.8012542724609375,
+                -0.0,
+                0.59832763671875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -207.03726196289062,
+                -35.875274658203125,
+                239.0452423095703
+              ],
+              "Right": [
+                0.59808349609375,
+                0.0287322998046875,
+                0.8009185791015625
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.0171966552734375,
+                0.9995880126953125,
+                -0.0230255126953125
+              ],
+              "Z": [
+                -0.8012542724609375,
+                0,
+                0.59832763671875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -203.65606689453125,
+                -38.237213134765625,
+                231.3057403564453
+              ],
+              "Right": [
+                0.5979461669921875,
+                0.035888671875,
+                0.8007354736328125
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.021484375,
+                0.999359130859375,
+                -0.0287628173828125
+              ],
+              "Z": [
+                -0.8012542724609375,
+                0,
+                0.59832763671875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_5",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -208.09463500976562,
+                -36.804473876953125,
+                231.94825744628906
+              ],
+              "Right": [
+                0.597320556640625,
+                0.0580596923828125,
+                0.799896240234375
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.0347442626953125,
+                0.9983062744140625,
+                -0.0465240478515625
+              ],
+              "Z": [
+                -0.8012542724609375,
+                0,
+                0.59832763671875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_6",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -202.775146484375,
+                -37.12342834472656,
+                237.3134002685547
+              ],
+              "Right": [
+                0.5973052978515625,
+                -0.05841064453125,
+                0.7998809814453125
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.034942626953125,
+                0.998291015625,
+                0.0467987060546875
+              ],
+              "Z": [
+                -0.8012542724609375,
+                -0.0,
+                0.59832763671875
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Rootmaze_AncientWestArch",
+            "ProposedDeepGlowSchoolWest",
+            "ShelfBackgroundSchoolB"
+          ]
+        }
+      ],
+      "Id": "IndependentSchool_Rootmaze_AncientWestArch",
+      "MinimumWholeRigidSnapshotVisible": 6,
+      "Mode": "Desktop",
+      "View": "Rootmaze_AncientWestArch"
+    },
+    {
+      "ActualFrames": 300,
+      "ActualMaxFish": 4,
+      "ActualMaxGroups": 1,
+      "ActualPivotWrites": 404,
+      "ActualVisibleFrames": 300,
+      "AtSourceSnapshots": [
+        {
+          "ActorDistance": 75.48773956298828,
+          "At": 1004.4999999999959,
+          "CameraDistance": 86.91767120361328,
+          "ClearVisible": 4,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -204.50259399414062,
+                -36.37884521484375,
+                241.1208953857422
+              ],
+              "Right": [
+                -0.605987548828125,
+                -0.021240234375,
+                -0.7951812744140625
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.01287841796875,
+                0.9997711181640625,
+                -0.0168914794921875
+              ],
+              "Z": [
+                0.7953643798828125,
+                -0.0,
+                -0.6061248779296875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -206.53810119628906,
+                -35.52447509765625,
+                233.70184326171875
+              ],
+              "Right": [
+                -0.602996826171875,
+                -0.101593017578125,
+                -0.7912445068359375
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.06158447265625,
+                0.9948272705078125,
+                -0.080810546875
+              ],
+              "Z": [
+                0.7953643798828125,
+                -0.0,
+                -0.6061248779296875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -205.2567138671875,
+                -35.840911865234375,
+                224.8795166015625
+              ],
+              "Right": [
+                -0.605865478515625,
+                0.0297088623046875,
+                -0.795013427734375
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.01800537109375,
+                0.9995574951171875,
+                0.02362060546875
+              ],
+              "Z": [
+                0.7953643798828125,
+                0,
+                -0.6061248779296875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -207.9513397216797,
+                -38.20515441894531,
+                232.19366455078125
+              ],
+              "Right": [
+                -0.60577392578125,
+                0.034088134765625,
+                -0.7949066162109375
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.020660400390625,
+                0.999420166015625,
+                0.0271148681640625
+              ],
+              "Z": [
+                0.7953643798828125,
+                0,
+                -0.6061248779296875
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Rootmaze_AncientWestArch"
+          ]
+        },
+        {
+          "ActorDistance": 76.98123168945312,
+          "At": 1008.9999999999918,
+          "CameraDistance": 88.34077453613281,
+          "ClearVisible": 4,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -206.9318084716797,
+                -36.41943359375,
+                222.25401306152344
+              ],
+              "Right": [
+                0.5981597900390625,
+                -0.023345947265625,
+                0.8010406494140625
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.01397705078125,
+                0.999725341796875,
+                0.018707275390625
+              ],
+              "Z": [
+                -0.8012542724609375,
+                -0.0,
+                0.59832763671875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -205.87062072753906,
+                -35.54734802246094,
+                230.42276000976562
+              ],
+              "Right": [
+                0.595184326171875,
+                -0.1023406982421875,
+                0.7970428466796875
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.0612335205078125,
+                0.9947509765625,
+                0.082000732421875
+              ],
+              "Z": [
+                -0.8012542724609375,
+                -0.0,
+                0.59832763671875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -207.03726196289062,
+                -35.875274658203125,
+                239.0452423095703
+              ],
+              "Right": [
+                0.59808349609375,
+                0.0287322998046875,
+                0.8009185791015625
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.0171966552734375,
+                0.9995880126953125,
+                -0.0230255126953125
+              ],
+              "Z": [
+                -0.8012542724609375,
+                0,
+                0.59832763671875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientWestArch_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -203.65606689453125,
+                -38.237213134765625,
+                231.3057403564453
+              ],
+              "Right": [
+                0.5979461669921875,
+                0.035888671875,
+                0.8007354736328125
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.021484375,
+                0.999359130859375,
+                -0.0287628173828125
+              ],
+              "Z": [
+                -0.8012542724609375,
+                0,
+                0.59832763671875
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Rootmaze_AncientWestArch"
+          ]
+        }
+      ],
+      "Id": "IndependentSchool_Rootmaze_AncientWestArch",
+      "MinimumWholeRigidSnapshotVisible": 4,
+      "Mode": "Mobile",
+      "View": "Rootmaze_AncientWestArch"
+    },
+    {
+      "ActualFrames": 300,
+      "ActualMaxFish": 18,
+      "ActualMaxGroups": 3,
+      "ActualPivotWrites": 2718,
+      "ActualVisibleFrames": 300,
+      "AtSourceSnapshots": [
+        {
+          "ActorDistance": 75.53855895996094,
+          "At": 1004.4999999999959,
+          "CameraDistance": 89.42201232910156,
+          "ClearVisible": 6,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                242.86216735839844,
+                -9.494049072265625,
+                96.43952941894531
+              ],
+              "Right": [
+                -0.99273681640625,
+                0.065887451171875,
+                -0.1007080078125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.0655517578125,
+                0.997833251953125,
+                0.00665283203125
+              ],
+              "Z": [
+                0.100921630859375,
+                0,
+                -0.9948883056640625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                250.26919555664062,
+                -9.14154052734375,
+                96.03660583496094
+              ],
+              "Right": [
+                -0.9948883056640625,
+                -0.0047607421875,
+                -0.100921630859375
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.004730224609375,
+                0.9999847412109375,
+                -0.0004730224609375
+              ],
+              "Z": [
+                0.100921630859375,
+                -0.0,
+                -0.9948883056640625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                252.85073852539062,
+                -11.199874877929688,
+                101.59243774414062
+              ],
+              "Right": [
+                -0.9943084716796875,
+                -0.0344085693359375,
+                -0.100860595703125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.0342254638671875,
+                0.9994049072265625,
+                -0.00347900390625
+              ],
+              "Z": [
+                0.100921630859375,
+                -0.0,
+                -0.9948883056640625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                248.4588623046875,
+                -10.500289916992188,
+                97.53594970703125
+              ],
+              "Right": [
+                -0.9907989501953125,
+                -0.0906982421875,
+                -0.1005096435546875
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.0902252197265625,
+                0.995880126953125,
+                -0.0091552734375
+              ],
+              "Z": [
+                0.100921630859375,
+                -0.0,
+                -0.9948883056640625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_5",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                242.2848358154297,
+                -9.47705078125,
+                98.23698425292969
+              ],
+              "Right": [
+                -0.9948883056640625,
+                0.0045013427734375,
+                -0.100921630859375
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.004486083984375,
+                0.9999847412109375,
+                0.000457763671875
+              ],
+              "Z": [
+                0.100921630859375,
+                0,
+                -0.9948883056640625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_6",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                245.4942626953125,
+                -10.839599609375,
+                93.75529479980469
+              ],
+              "Right": [
+                -0.9945526123046875,
+                0.0260467529296875,
+                -0.10089111328125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.025909423828125,
+                0.999664306640625,
+                0.00262451171875
+              ],
+              "Z": [
+                0.100921630859375,
+                0,
+                -0.9948883056640625
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Sunlit_ArchGarden",
+            "IndependentSchool_Sunlit_LivingShelf",
+            "RootBackgroundSchoolA"
+          ]
+        },
+        {
+          "ActorDistance": 76.84809112548828,
+          "At": 1008.9999999999918,
+          "CameraDistance": 90.69223022460938,
+          "ClearVisible": 6,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                249.1636199951172,
+                -10.105880737304688,
+                103.56111145019531
+              ],
+              "Right": [
+                0.9082794189453125,
+                -0.0634613037109375,
+                0.4135284423828125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.0577545166015625,
+                0.99798583984375,
+                0.0262908935546875
+              ],
+              "Z": [
+                -0.41436767578125,
+                -0.0,
+                0.9101104736328125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                242.74818420410156,
+                -9.479782104492188,
+                101.66368103027344
+              ],
+              "Right": [
+                0.91009521484375,
+                0.0052947998046875,
+                0.4143524169921875
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.00482177734375,
+                0.9999847412109375,
+                -0.002197265625
+              ],
+              "Z": [
+                -0.41436767578125,
+                0,
+                0.9101104736328125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                245.0223388671875,
+                -10.495193481445312,
+                95.589111328125
+              ],
+              "Right": [
+                0.9091339111328125,
+                0.0464324951171875,
+                0.413909912109375
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.0422515869140625,
+                0.9989166259765625,
+                -0.0192413330078125
+              ],
+              "Z": [
+                -0.41436767578125,
+                0,
+                0.9101104736328125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                244.02919006347656,
+                -11.160842895507812,
+                100.831298828125
+              ],
+              "Right": [
+                0.9046478271484375,
+                0.10943603515625,
+                0.411865234375
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.099609375,
+                0.993988037109375,
+                -0.04534912109375
+              ],
+              "Z": [
+                -0.41436767578125,
+                0,
+                0.9101104736328125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_5",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                250.7525177001953,
+                -9.926773071289062,
+                102.02565002441406
+              ],
+              "Right": [
+                0.9101104736328125,
+                -0.0037384033203125,
+                0.4143524169921875
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.0034027099609375,
+                1,
+                0.001556396484375
+              ],
+              "Z": [
+                -0.41436767578125,
+                -0.0,
+                0.9101104736328125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_6",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                247.83309936523438,
+                -10.674392700195312,
+                105.6397705078125
+              ],
+              "Right": [
+                0.9101104736328125,
+                0.00286865234375,
+                0.4143524169921875
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.0026092529296875,
+                1,
+                -0.001190185546875
+              ],
+              "Z": [
+                -0.41436767578125,
+                0,
+                0.9101104736328125
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Sunlit_ArchGarden",
+            "IndependentSchool_Sunlit_LivingShelf",
+            "RootBackgroundSchoolA"
+          ]
+        }
+      ],
+      "Id": "IndependentSchool_Sunlit_LivingShelf",
+      "MinimumWholeRigidSnapshotVisible": 6,
+      "Mode": "Desktop",
+      "View": "Sunlit_LivingShelf"
+    },
+    {
+      "ActualFrames": 300,
+      "ActualMaxFish": 4,
+      "ActualMaxGroups": 1,
+      "ActualPivotWrites": 404,
+      "ActualVisibleFrames": 300,
+      "AtSourceSnapshots": [
+        {
+          "ActorDistance": 75.53855895996094,
+          "At": 1004.4999999999959,
+          "CameraDistance": 89.42201232910156,
+          "ClearVisible": 4,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                242.77255249023438,
+                -9.4970703125,
+                96.58493041992188
+              ],
+              "Right": [
+                -0.9955902099609375,
+                0.065399169921875,
+                -0.06719970703125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.0652618408203125,
+                0.99786376953125,
+                0.0044097900390625
+              ],
+              "Z": [
+                0.067352294921875,
+                0,
+                -0.9977264404296875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                250.17214965820312,
+                -9.148529052734375,
+                95.93043518066406
+              ],
+              "Right": [
+                -0.9977264404296875,
+                -0.0045928955078125,
+                -0.0673370361328125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.00457763671875,
+                0.9999847412109375,
+                -0.00030517578125
+              ],
+              "Z": [
+                0.067352294921875,
+                -0.0,
+                -0.9977264404296875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                252.8639373779297,
+                -11.17755126953125,
+                101.39509582519531
+              ],
+              "Right": [
+                -0.9972381591796875,
+                -0.0316162109375,
+                -0.0673065185546875
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.03155517578125,
+                0.9994964599609375,
+                -0.00213623046875
+              ],
+              "Z": [
+                0.067352294921875,
+                -0.0,
+                -0.9977264404296875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                248.4409637451172,
+                -10.517990112304688,
+                97.48995971679688
+              ],
+              "Right": [
+                -0.994049072265625,
+                -0.0858306884765625,
+                -0.0670928955078125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.08563232421875,
+                0.996307373046875,
+                -0.0057830810546875
+              ],
+              "Z": [
+                0.067352294921875,
+                -0.0,
+                -0.9977264404296875
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Sunlit_LivingShelf"
+          ]
+        },
+        {
+          "ActorDistance": 76.84809112548828,
+          "At": 1008.9999999999918,
+          "CameraDistance": 90.69223022460938,
+          "ClearVisible": 4,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                249.1636199951172,
+                -10.105880737304688,
+                103.56111145019531
+              ],
+              "Right": [
+                0.9082794189453125,
+                -0.0634613037109375,
+                0.4135284423828125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.0577545166015625,
+                0.99798583984375,
+                0.0262908935546875
+              ],
+              "Z": [
+                -0.41436767578125,
+                -0.0,
+                0.9101104736328125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                242.74818420410156,
+                -9.479782104492188,
+                101.66368103027344
+              ],
+              "Right": [
+                0.91009521484375,
+                0.0052947998046875,
+                0.4143524169921875
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.00482177734375,
+                0.9999847412109375,
+                -0.002197265625
+              ],
+              "Z": [
+                -0.41436767578125,
+                0,
+                0.9101104736328125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                245.0223388671875,
+                -10.495193481445312,
+                95.589111328125
+              ],
+              "Right": [
+                0.9091339111328125,
+                0.0464324951171875,
+                0.413909912109375
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.0422515869140625,
+                0.9989166259765625,
+                -0.0192413330078125
+              ],
+              "Z": [
+                -0.41436767578125,
+                0,
+                0.9101104736328125
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_LivingShelf_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                244.02919006347656,
+                -11.160842895507812,
+                100.831298828125
+              ],
+              "Right": [
+                0.9046478271484375,
+                0.10943603515625,
+                0.411865234375
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.099609375,
+                0.993988037109375,
+                -0.04534912109375
+              ],
+              "Z": [
+                -0.41436767578125,
+                0,
+                0.9101104736328125
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Sunlit_LivingShelf"
+          ]
+        }
+      ],
+      "Id": "IndependentSchool_Sunlit_LivingShelf",
+      "MinimumWholeRigidSnapshotVisible": 4,
+      "Mode": "Mobile",
+      "View": "Sunlit_LivingShelf"
+    },
+    {
+      "ActualFrames": 300,
+      "ActualMaxFish": 18,
+      "ActualMaxGroups": 3,
+      "ActualPivotWrites": 918,
+      "ActualVisibleFrames": 300,
+      "AtSourceSnapshots": [
+        {
+          "ActorDistance": 82.87872314453125,
+          "At": 1004.4999999999959,
+          "CameraDistance": 90.48589324951172,
+          "ClearVisible": 6,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                205.38536071777344,
+                -11.984542846679688,
+                160.7515106201172
+              ],
+              "Right": [
+                -0.1248931884765625,
+                -0.0164031982421875,
+                0.992034912109375
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.002044677734375,
+                0.9998626708984375,
+                0.0162811279296875
+              ],
+              "Z": [
+                -0.9921722412109375,
+                -0.0,
+                -0.124908447265625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                212.40725708007812,
+                -12.1370849609375,
+                165.02256774902344
+              ],
+              "Right": [
+                -0.124847412109375,
+                -0.0296173095703125,
+                0.991729736328125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.003692626953125,
+                0.9995574951171875,
+                0.029388427734375
+              ],
+              "Z": [
+                -0.9921722412109375,
+                -0.0,
+                -0.124908447265625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                206.63580322265625,
+                -12.766372680664062,
+                156.30479431152344
+              ],
+              "Right": [
+                -0.124237060546875,
+                -0.1032867431640625,
+                0.9868621826171875
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.012908935546875,
+                0.9946441650390625,
+                0.10247802734375
+              ],
+              "Z": [
+                -0.9921722412109375,
+                -0.0,
+                -0.124908447265625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                203.1670684814453,
+                -11.49053955078125,
+                160.7855987548828
+              ],
+              "Right": [
+                -0.124267578125,
+                0.1005706787109375,
+                0.9871368408203125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.0125579833984375,
+                0.99493408203125,
+                -0.0997772216796875
+              ],
+              "Z": [
+                -0.9921722412109375,
+                0,
+                -0.124908447265625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_5",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                205.9466552734375,
+                -12.2470703125,
+                156.37449645996094
+              ],
+              "Right": [
+                -0.1244964599609375,
+                -0.0804443359375,
+                0.98895263671875
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.0100555419921875,
+                0.99676513671875,
+                0.0798187255859375
+              ],
+              "Z": [
+                -0.9921722412109375,
+                -0.0,
+                -0.124908447265625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_6",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                212.02720642089844,
+                -13.3128662109375,
+                158.55857849121094
+              ],
+              "Right": [
+                -0.1244964599609375,
+                -0.081634521484375,
+                0.988861083984375
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.01019287109375,
+                0.9966583251953125,
+                0.08099365234375
+              ],
+              "Z": [
+                -0.9921722412109375,
+                -0.0,
+                -0.124908447265625
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Sunlit_ArchGarden",
+            "IndependentSchool_Sunlit_LivingShelf",
+            "RootBackgroundSchoolA"
+          ]
+        },
+        {
+          "ActorDistance": 81.76371765136719,
+          "At": 1008.9999999999918,
+          "CameraDistance": 89.41161346435547,
+          "ClearVisible": 6,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                207.0557403564453,
+                -11.651260375976562,
+                161.55062866210938
+              ],
+              "Right": [
+                -0.5459136962890625,
+                0.027435302734375,
+                -0.83740234375
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.014984130859375,
+                0.9996185302734375,
+                0.022979736328125
+              ],
+              "Z": [
+                0.83770751953125,
+                0,
+                -0.546112060546875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                200.27615356445312,
+                -12.416488647460938,
+                163.83949279785156
+              ],
+              "Right": [
+                -0.5460968017578125,
+                0.0082244873046875,
+                -0.837677001953125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.0045013427734375,
+                0.999969482421875,
+                0.00689697265625
+              ],
+              "Z": [
+                0.83770751953125,
+                0,
+                -0.546112060546875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                210.75888061523438,
+                -13.192169189453125,
+                166.91957092285156
+              ],
+              "Right": [
+                -0.543975830078125,
+                0.0884857177734375,
+                -0.8344268798828125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.0483245849609375,
+                0.9960784912109375,
+                0.0741119384765625
+              ],
+              "Z": [
+                0.83770751953125,
+                0,
+                -0.546112060546875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                211.83688354492188,
+                -12.491653442382812,
+                162.1586151123047
+              ],
+              "Right": [
+                -0.543212890625,
+                -0.1028289794921875,
+                -0.8332672119140625
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.05615234375,
+                0.9947052001953125,
+                -0.086151123046875
+              ],
+              "Z": [
+                0.83770751953125,
+                -0.0,
+                -0.546112060546875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_5",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                209.2611541748047,
+                -11.7535400390625,
+                164.88873291015625
+              ],
+              "Right": [
+                -0.5446014404296875,
+                0.074462890625,
+                -0.83538818359375
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.0406646728515625,
+                0.997222900390625,
+                0.0623779296875
+              ],
+              "Z": [
+                0.83770751953125,
+                0,
+                -0.546112060546875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_6",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                205.2862548828125,
+                -13.773422241210938,
+                168.72857666015625
+              ],
+              "Right": [
+                -0.5445098876953125,
+                0.0767669677734375,
+                -0.835235595703125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.0419158935546875,
+                0.9970550537109375,
+                0.064300537109375
+              ],
+              "Z": [
+                0.83770751953125,
+                0,
+                -0.546112060546875
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Sunlit_ArchGarden",
+            "IndependentSchool_Sunlit_LivingShelf",
+            "RootBackgroundSchoolA"
+          ]
+        }
+      ],
+      "Id": "IndependentSchool_Sunlit_ArchGarden",
+      "MinimumWholeRigidSnapshotVisible": 6,
+      "Mode": "Desktop",
+      "View": "Sunlit_ArchGarden"
+    },
+    {
+      "ActualFrames": 300,
+      "ActualMaxFish": 8,
+      "ActualMaxGroups": 2,
+      "ActualPivotWrites": 808,
+      "ActualVisibleFrames": 300,
+      "AtSourceSnapshots": [
+        {
+          "ActorDistance": 82.87872314453125,
+          "At": 1004.4999999999959,
+          "CameraDistance": 90.48589324951172,
+          "ClearVisible": 4,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                205.47023010253906,
+                -11.962997436523438,
+                160.71563720703125
+              ],
+              "Right": [
+                -0.1805419921875,
+                -0.014068603515625,
+                0.9834747314453125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.0025482177734375,
+                0.999908447265625,
+                0.0138397216796875
+              ],
+              "Z": [
+                -0.9835662841796875,
+                -0.0,
+                -0.1805572509765625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                212.24417114257812,
+                -12.11669921875,
+                165.37286376953125
+              ],
+              "Right": [
+                -0.180450439453125,
+                -0.03326416015625,
+                0.9830169677734375
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.006011962890625,
+                0.99945068359375,
+                0.03271484375
+              ],
+              "Z": [
+                -0.9835662841796875,
+                -0.0,
+                -0.1805572509765625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                206.97569274902344,
+                -12.763702392578125,
+                156.2982940673828
+              ],
+              "Right": [
+                -0.1795654296875,
+                -0.104644775390625,
+                0.9781646728515625
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.018890380859375,
+                0.9945068359375,
+                0.1029205322265625
+              ],
+              "Z": [
+                -0.9835662841796875,
+                -0.0,
+                -0.1805572509765625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                203.264892578125,
+                -11.49896240234375,
+                160.5485382080078
+              ],
+              "Right": [
+                -0.1796722412109375,
+                0.098724365234375,
+                0.978759765625
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.017822265625,
+                0.9951171875,
+                -0.0970916748046875
+              ],
+              "Z": [
+                -0.9835662841796875,
+                0,
+                -0.1805572509765625
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Sunlit_ArchGarden",
+            "IndependentSchool_Sunlit_LivingShelf"
+          ]
+        },
+        {
+          "ActorDistance": 81.76371765136719,
+          "At": 1008.9999999999918,
+          "CameraDistance": 89.41161346435547,
+          "ClearVisible": 4,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                207.0557403564453,
+                -11.651260375976562,
+                161.55062866210938
+              ],
+              "Right": [
+                -0.5459136962890625,
+                0.027435302734375,
+                -0.83740234375
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.014984130859375,
+                0.9996185302734375,
+                0.022979736328125
+              ],
+              "Z": [
+                0.83770751953125,
+                0,
+                -0.546112060546875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                200.27615356445312,
+                -12.416488647460938,
+                163.83949279785156
+              ],
+              "Right": [
+                -0.5460968017578125,
+                0.0082244873046875,
+                -0.837677001953125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.0045013427734375,
+                0.999969482421875,
+                0.00689697265625
+              ],
+              "Z": [
+                0.83770751953125,
+                0,
+                -0.546112060546875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                210.75888061523438,
+                -13.192169189453125,
+                166.91957092285156
+              ],
+              "Right": [
+                -0.543975830078125,
+                0.0884857177734375,
+                -0.8344268798828125
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                0.0483245849609375,
+                0.9960784912109375,
+                0.0741119384765625
+              ],
+              "Z": [
+                0.83770751953125,
+                0,
+                -0.546112060546875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Sunlit_ArchGarden_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                211.83688354492188,
+                -12.491653442382812,
+                162.1586151123047
+              ],
+              "Right": [
+                -0.543212890625,
+                -0.1028289794921875,
+                -0.8332672119140625
+              ],
+              "Scale": 0.3225806054662144,
+              "Template": "Fish_Pebblefin_A",
+              "Up": [
+                -0.05615234375,
+                0.9947052001953125,
+                -0.086151123046875
+              ],
+              "Z": [
+                0.83770751953125,
+                -0.0,
+                -0.546112060546875
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Sunlit_ArchGarden",
+            "IndependentSchool_Sunlit_LivingShelf"
+          ]
+        }
+      ],
+      "Id": "IndependentSchool_Sunlit_ArchGarden",
+      "MinimumWholeRigidSnapshotVisible": 4,
+      "Mode": "Mobile",
+      "View": "Sunlit_ArchGarden"
+    },
+    {
+      "ActualFrames": 300,
+      "ActualMaxFish": 6,
+      "ActualMaxGroups": 1,
+      "ActualPivotWrites": 906,
+      "ActualVisibleFrames": 300,
+      "AtSourceSnapshots": [
+        {
+          "ActorDistance": 76.87142944335938,
+          "At": 1004.4999999999959,
+          "CameraDistance": 76.87142944335938,
+          "ClearVisible": 6,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -184.12220764160156,
+                -40.75830078125,
+                311.965576171875
+              ],
+              "Right": [
+                -0.9786834716796875,
+                0.0374603271484375,
+                -0.2019195556640625
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.03668212890625,
+                0.999298095703125,
+                0.007568359375
+              ],
+              "Z": [
+                0.202056884765625,
+                0,
+                -0.9793701171875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -179.85098266601562,
+                -41.599151611328125,
+                309.107666015625
+              ],
+              "Right": [
+                -0.9792327880859375,
+                0.016571044921875,
+                -0.2020263671875
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.0162353515625,
+                0.9998626708984375,
+                0.00335693359375
+              ],
+              "Z": [
+                0.202056884765625,
+                0,
+                -0.9793701171875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -182.8736572265625,
+                -40.08778381347656,
+                308.56988525390625
+              ],
+              "Right": [
+                -0.9791717529296875,
+                -0.0205841064453125,
+                -0.2020111083984375
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.020172119140625,
+                0.999786376953125,
+                -0.0041656494140625
+              ],
+              "Z": [
+                0.202056884765625,
+                -0.0,
+                -0.9793701171875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -189.92178344726562,
+                -42.07249450683594,
+                311.0742492675781
+              ],
+              "Right": [
+                -0.9793701171875,
+                0.004730224609375,
+                -0.202056884765625
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.0046234130859375,
+                0.9999847412109375,
+                0.0009613037109375
+              ],
+              "Z": [
+                0.202056884765625,
+                0,
+                -0.9793701171875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_5",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -173.19534301757812,
+                -41.852813720703125,
+                305.65350341796875
+              ],
+              "Right": [
+                -0.9793243408203125,
+                -0.0102081298828125,
+                -0.2020416259765625
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.0099945068359375,
+                0.9999542236328125,
+                -0.0020599365234375
+              ],
+              "Z": [
+                0.202056884765625,
+                -0.0,
+                -0.9793701171875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_6",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -189.3736572265625,
+                -39.71142578125,
+                312.96075439453125
+              ],
+              "Right": [
+                -0.979339599609375,
+                0.007598876953125,
+                -0.202056884765625
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.0074462890625,
+                0.999969482421875,
+                0.0015411376953125
+              ],
+              "Z": [
+                0.202056884765625,
+                0,
+                -0.9793701171875
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Rootmaze_AncientCourt"
+          ]
+        },
+        {
+          "ActorDistance": 78.87415313720703,
+          "At": 1008.9999999999918,
+          "CameraDistance": 78.87415313720703,
+          "ClearVisible": 6,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -173.77040100097656,
+                -40.71331787109375,
+                310.5965270996094
+              ],
+              "Right": [
+                0.90264892578125,
+                0.039154052734375,
+                0.4286041259765625
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.035369873046875,
+                0.999237060546875,
+                -0.01678466796875
+              ],
+              "Z": [
+                -0.428924560546875,
+                0,
+                0.9033355712890625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -178.66192626953125,
+                -41.510894775390625,
+                312.7515869140625
+              ],
+              "Right": [
+                0.9033050537109375,
+                0.009033203125,
+                0.4289093017578125
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.0081634521484375,
+                0.9999542236328125,
+                -0.003875732421875
+              ],
+              "Z": [
+                -0.428924560546875,
+                0,
+                0.9033355712890625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -175.99221801757812,
+                -40.001068115234375,
+                314.27490234375
+              ],
+              "Right": [
+                0.9029693603515625,
+                -0.0284576416015625,
+                0.4287567138671875
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.0257110595703125,
+                0.9995880126953125,
+                0.01220703125
+              ],
+              "Z": [
+                -0.428924560546875,
+                -0.0,
+                0.9033355712890625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -168.68399047851562,
+                -42.0247802734375,
+                313.5627746582031
+              ],
+              "Right": [
+                0.9033355712890625,
+                0.00457763671875,
+                0.428924560546875
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.0041351318359375,
+                0.9999847412109375,
+                -0.0019683837890625
+              ],
+              "Z": [
+                -0.428924560546875,
+                0,
+                0.9033355712890625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_5",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -185.77178955078125,
+                -41.82844543457031,
+                313.77276611328125
+              ],
+              "Right": [
+                0.903289794921875,
+                -0.011077880859375,
+                0.42889404296875
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.010009765625,
+                0.99993896484375,
+                0.0047454833984375
+              ],
+              "Z": [
+                -0.428924560546875,
+                -0.0,
+                0.9033355712890625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_6",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -168.84927368164062,
+                -39.63401794433594,
+                311.9486083984375
+              ],
+              "Right": [
+                0.9033050537109375,
+                0.008148193359375,
+                0.4289093017578125
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.007354736328125,
+                0.999969482421875,
+                -0.0034942626953125
+              ],
+              "Z": [
+                -0.428924560546875,
+                0,
+                0.9033355712890625
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Rootmaze_AncientCourt"
+          ]
+        }
+      ],
+      "Id": "IndependentSchool_Rootmaze_AncientCourt",
+      "MinimumWholeRigidSnapshotVisible": 6,
+      "Mode": "Desktop",
+      "View": "Rootmaze_AncientCourt"
+    },
+    {
+      "ActualFrames": 300,
+      "ActualMaxFish": 4,
+      "ActualMaxGroups": 1,
+      "ActualPivotWrites": 404,
+      "ActualVisibleFrames": 300,
+      "AtSourceSnapshots": [
+        {
+          "ActorDistance": 76.87142944335938,
+          "At": 1004.4999999999959,
+          "CameraDistance": 76.87142944335938,
+          "ClearVisible": 4,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -184.1059112548828,
+                -40.76786804199219,
+                312.0416259765625
+              ],
+              "Right": [
+                -0.9828338623046875,
+                0.03875732421875,
+                -0.1804046630859375
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.038116455078125,
+                0.9992523193359375,
+                0.0070037841796875
+              ],
+              "Z": [
+                0.1805419921875,
+                0,
+                -0.9835662841796875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -179.980712890625,
+                -41.57667541503906,
+                309.0831604003906
+              ],
+              "Right": [
+                -0.9835052490234375,
+                0.0110626220703125,
+                -0.1805267333984375
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.0108795166015625,
+                0.99993896484375,
+                0.0019989013671875
+              ],
+              "Z": [
+                0.1805419921875,
+                0,
+                -0.9835662841796875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -183.01206970214844,
+                -40.06617736816406,
+                308.61138916015625
+              ],
+              "Right": [
+                -0.9832305908203125,
+                -0.0264129638671875,
+                -0.18048095703125
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.025970458984375,
+                0.9996490478515625,
+                -0.0047760009765625
+              ],
+              "Z": [
+                0.1805419921875,
+                -0.0,
+                -0.9835662841796875
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -189.9301300048828,
+                -42.07942199707031,
+                311.2756042480469
+              ],
+              "Right": [
+                -0.983551025390625,
+                0.0046234130859375,
+                -0.1805419921875
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.004547119140625,
+                0.9999847412109375,
+                0.0008392333984375
+              ],
+              "Z": [
+                0.1805419921875,
+                0,
+                -0.9835662841796875
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Rootmaze_AncientCourt"
+          ]
+        },
+        {
+          "ActorDistance": 78.87415313720703,
+          "At": 1008.9999999999918,
+          "CameraDistance": 78.87415313720703,
+          "ClearVisible": 4,
+          "Fish": [
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_1",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -173.77040100097656,
+                -40.71331787109375,
+                310.5965270996094
+              ],
+              "Right": [
+                0.90264892578125,
+                0.039154052734375,
+                0.4286041259765625
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.035369873046875,
+                0.999237060546875,
+                -0.01678466796875
+              ],
+              "Z": [
+                -0.428924560546875,
+                0,
+                0.9033355712890625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_2",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -178.66192626953125,
+                -41.510894775390625,
+                312.7515869140625
+              ],
+              "Right": [
+                0.9033050537109375,
+                0.009033203125,
+                0.4289093017578125
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.0081634521484375,
+                0.9999542236328125,
+                -0.003875732421875
+              ],
+              "Z": [
+                -0.428924560546875,
+                0,
+                0.9033355712890625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_3",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -175.99221801757812,
+                -40.001068115234375,
+                314.27490234375
+              ],
+              "Right": [
+                0.9029693603515625,
+                -0.0284576416015625,
+                0.4287567138671875
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                0.0257110595703125,
+                0.9995880126953125,
+                0.01220703125
+              ],
+              "Z": [
+                -0.428924560546875,
+                -0.0,
+                0.9033355712890625
+              ]
+            },
+            {
+              "FullRigidCorridorClear": true,
+              "Id": "IndependentSchool_Rootmaze_AncientCourt_4",
+              "Kind": "ActualOptionalSourceSchoolSnapshot",
+              "LOD": 2,
+              "Position": [
+                -168.68399047851562,
+                -42.0247802734375,
+                313.5627746582031
+              ],
+              "Right": [
+                0.9033355712890625,
+                0.00457763671875,
+                0.428924560546875
+              ],
+              "Scale": 0.25000000662273847,
+              "Template": "Fish_Dartfin_A",
+              "Up": [
+                -0.0041351318359375,
+                0.9999847412109375,
+                -0.0019683837890625
+              ],
+              "Z": [
+                -0.428924560546875,
+                0,
+                0.9033355712890625
+              ]
+            }
+          ],
+          "VisibleSourceGroupIds": [
+            "IndependentSchool_Rootmaze_AncientCourt"
+          ]
+        }
+      ],
+      "Id": "IndependentSchool_Rootmaze_AncientCourt",
+      "MinimumWholeRigidSnapshotVisible": 4,
+      "Mode": "Mobile",
+      "View": "Rootmaze_AncientCourt"
+    }
+  ],
+  "SourceOnly": true
+}

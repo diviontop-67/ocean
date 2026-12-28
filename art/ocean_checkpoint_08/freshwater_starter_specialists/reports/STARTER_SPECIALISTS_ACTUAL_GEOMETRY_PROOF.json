@@ -1,0 +1,3255 @@
+{
+  "Schema": "StarterSpecialistNativeCandidateArtProofV1",
+  "Species": [
+    {
+      "SpeciesKey": "GlassCatfish",
+      "SourceVisualKey": "Fish_GlassCatfish_A",
+      "NativeStudioVerified": false,
+      "Variants": [
+        {
+          "SourceKey": "Fish_GlassCatfish_A",
+          "Tier": 0,
+          "ActualReimport": {
+            "file": "Fish_GlassCatfish_A.glb",
+            "sha256": "18d4d4089099e56bcfbaefd37ad249f50c5e47d351dfc918db190d725010156d",
+            "triangles": 4908,
+            "largest_mesh": 4908,
+            "mesh_count": 1,
+            "bone_count": 16,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Dorsal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 12,
+            "weights_vertices": 11677,
+            "max_influences": 3,
+            "max_weight_error": 6.146728992462158e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 14724,
+            "rest_dims_Blender_X_Y_Z": [
+              2.899033546447754,
+              1.1298176050186157,
+              0.771399974822998
+            ],
+            "rest_min": [
+              -1.449033498764038,
+              -0.5649088621139526,
+              -0.385699987411499
+            ],
+            "rest_max": [
+              1.4500000476837158,
+              0.5649087429046631,
+              0.385699987411499
+            ],
+            "actual_runtime_normalize": 1.0003333709447517,
+            "max_animated_radius": 1.4995073353124244,
+            "canonical_radius_limit": 1.6324827717314507,
+            "max_animated_vertical_half": 0.38582856858069314,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_GlassCatfish_A_Active_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  14.40000057220459
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.948685599345992,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.487515585873753,
+                "pose_vertical_half_studs": 0.38582856858069314
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Cruise_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  16.799999237060547
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.6365088760345106,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4945942259422673,
+                "pose_vertical_half_studs": 0.38582856858069314
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Escape_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  13.600000381469727
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 1.0251327289733485,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.48555546462978,
+                "pose_vertical_half_studs": 0.38582856858069314
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Recovery_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  23.19999885559082
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.34314862153087633,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4981944453911513,
+                "pose_vertical_half_studs": 0.38582856858069314
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Restraint_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  20.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.7989229381024094,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4911026662124192,
+                "pose_vertical_half_studs": 0.38582856858069314
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Stunned_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  27.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.08554386990248523,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4995073353124244,
+                "pose_vertical_half_studs": 0.38582856858069314
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Tell_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  27.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.5085468226414688,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4963245105702672,
+                "pose_vertical_half_studs": 0.38582856858069314
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "BLEND",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 16
+          },
+          "IntegratedEye": {
+            "file": "Fish_GlassCatfish_A.glb",
+            "sha256": "18d4d4089099e56bcfbaefd37ad249f50c5e47d351dfc918db190d725010156d",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 448,
+            "sharedSkullEyePositions": 64,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 32,
+                "visibility": {
+                  "outward": {
+                    "visible": 224,
+                    "sampled": 224,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 224,
+                    "sampled": 224,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 224,
+                    "sampled": 224,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 174,
+                    "sampled": 224,
+                    "fraction": 0.7767857142857143
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 32,
+                "visibility": {
+                  "outward": {
+                    "visible": 224,
+                    "sampled": 224,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 224,
+                    "sampled": 224,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 224,
+                    "sampled": 224,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 170,
+                    "sampled": 224,
+                    "fraction": 0.7589285714285714
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "SourceKey": "Fish_GlassCatfish_A",
+          "Tier": 1,
+          "ActualReimport": {
+            "file": "Fish_GlassCatfish_A_LOD1.glb",
+            "sha256": "e4737bc46427c717abce7bc1f65f5c8f25df5dd0cd4ae5addab2c9406ed92595",
+            "triangles": 3070,
+            "largest_mesh": 3070,
+            "mesh_count": 1,
+            "bone_count": 16,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Dorsal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 12,
+            "weights_vertices": 7006,
+            "max_influences": 3,
+            "max_weight_error": 8.195638656616211e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 9210,
+            "rest_dims_Blender_X_Y_Z": [
+              2.900000214576721,
+              1.1289185881614685,
+              0.771399974822998
+            ],
+            "rest_min": [
+              -1.4500001668930054,
+              -0.5640098452568054,
+              -0.385699987411499
+            ],
+            "rest_max": [
+              1.4500000476837158,
+              0.5649087429046631,
+              0.385699987411499
+            ],
+            "actual_runtime_normalize": 0.9999999260080327,
+            "max_animated_radius": 1.4972088715254095,
+            "canonical_radius_limit": 1.6324827717314507,
+            "max_animated_vertical_half": 0.3856999588727982,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_GlassCatfish_A_Active_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  14.40000057220459
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.9490248742126509,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.485123169436339,
+                "pose_vertical_half_studs": 0.3856999588727982
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Cruise_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  16.799999237060547
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.6367328330709577,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.492256444415007,
+                "pose_vertical_half_studs": 0.3856999588727982
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Escape_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  13.600000381469727
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 1.0255012661558507,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4831480159582566,
+                "pose_vertical_half_studs": 0.3856999588727982
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Recovery_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  23.19999885559082
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.34326829091484007,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4958852273778351,
+                "pose_vertical_half_studs": 0.3856999588727982
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Restraint_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  20.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.7992061846203348,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.488737953931476,
+                "pose_vertical_half_studs": 0.3856999588727982
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Stunned_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  27.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.08557354781197118,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4972088715254095,
+                "pose_vertical_half_studs": 0.3856999588727982
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Tell_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  27.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.5087246529410581,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4940005908543195,
+                "pose_vertical_half_studs": 0.3856999588727982
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "BLEND",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 16
+          },
+          "IntegratedEye": {
+            "file": "Fish_GlassCatfish_A_LOD1.glb",
+            "sha256": "e4737bc46427c717abce7bc1f65f5c8f25df5dd0cd4ae5addab2c9406ed92595",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 336,
+            "sharedSkullEyePositions": 48,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 24,
+                "visibility": {
+                  "outward": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 129,
+                    "sampled": 168,
+                    "fraction": 0.7678571428571429
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 24,
+                "visibility": {
+                  "outward": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 129,
+                    "sampled": 168,
+                    "fraction": 0.7678571428571429
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "SourceKey": "Fish_GlassCatfish_A",
+          "Tier": 2,
+          "ActualReimport": {
+            "file": "Fish_GlassCatfish_A_LOD2.glb",
+            "sha256": "e3c2a60ccb27dbf6c94d5db1fab3720f02b7e3e79e364696e598462d6e5a835d",
+            "triangles": 2112,
+            "largest_mesh": 2112,
+            "mesh_count": 1,
+            "bone_count": 16,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Dorsal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 12,
+            "weights_vertices": 4380,
+            "max_influences": 3,
+            "max_weight_error": 4.377216100692749e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 6336,
+            "rest_dims_Blender_X_Y_Z": [
+              2.900000214576721,
+              1.1298176050186157,
+              0.771399974822998
+            ],
+            "rest_min": [
+              -1.4500001668930054,
+              -0.5649088621139526,
+              -0.385699987411499
+            ],
+            "rest_max": [
+              1.4500000476837158,
+              0.5649087429046631,
+              0.385699987411499
+            ],
+            "actual_runtime_normalize": 0.9999999260080327,
+            "max_animated_radius": 1.4979444496941985,
+            "canonical_radius_limit": 1.6324827717314507,
+            "max_animated_vertical_half": 0.3856999588727982,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_GlassCatfish_A_Active_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  14.40000057220459
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.9490248742126509,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4858647306507753,
+                "pose_vertical_half_studs": 0.3856999588727982
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Cruise_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  16.799999237060547
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.6367328330709577,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4929944625796114,
+                "pose_vertical_half_studs": 0.3856999588727982
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Escape_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  13.600000381469727
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 1.0255012661558507,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4838905642385416,
+                "pose_vertical_half_studs": 0.3856999588727982
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Recovery_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  23.19999885559082
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.34326829091484007,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4966214561078905,
+                "pose_vertical_half_studs": 0.3856999588727982
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Restraint_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  20.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.7992061846203348,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4894777154665129,
+                "pose_vertical_half_studs": 0.3856999588727982
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Stunned_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  27.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.08557354781197118,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4979444496941985,
+                "pose_vertical_half_studs": 0.3856999588727982
+              },
+              {
+                "clip": "Fish_GlassCatfish_A_Tell_Fish_GlassCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  27.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.5087246529410581,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4947377478569008,
+                "pose_vertical_half_studs": 0.3856999588727982
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "BLEND",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 16
+          },
+          "IntegratedEye": {
+            "file": "Fish_GlassCatfish_A_LOD2.glb",
+            "sha256": "e3c2a60ccb27dbf6c94d5db1fab3720f02b7e3e79e364696e598462d6e5a835d",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 336,
+            "sharedSkullEyePositions": 48,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 24,
+                "visibility": {
+                  "outward": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 128,
+                    "sampled": 168,
+                    "fraction": 0.7619047619047619
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 24,
+                "visibility": {
+                  "outward": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 129,
+                    "sampled": 168,
+                    "fraction": 0.7678571428571429
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "BidirectionalActualLODSurface": [
+        {
+          "Tier": 1,
+          "NearToFarP95": 0.022424878925084754,
+          "FarToNearP95": 0.00968296080827713,
+          "P95FractionLength": 0.007732716870718881,
+          "MaximumDeviation": 0.0640326738357544
+        },
+        {
+          "Tier": 2,
+          "NearToFarP95": 0.02684335596859455,
+          "FarToNearP95": 0.00648588128387928,
+          "P95FractionLength": 0.00925632964434295,
+          "MaximumDeviation": 0.06130669638514519
+        }
+      ]
+    },
+    {
+      "SpeciesKey": "DwarfAnchorCatfish",
+      "SourceVisualKey": "Fish_DwarfAnchorCatfish_A",
+      "NativeStudioVerified": false,
+      "Variants": [
+        {
+          "SourceKey": "Fish_DwarfAnchorCatfish_A",
+          "Tier": 0,
+          "ActualReimport": {
+            "file": "Fish_DwarfAnchorCatfish_A.glb",
+            "sha256": "3f7cc498d0238fc3dc65e307dd9cf5372a457f22bcc212afbd79f6350a56f3de",
+            "triangles": 4336,
+            "largest_mesh": 4336,
+            "mesh_count": 1,
+            "bone_count": 18,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Dorsal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 12,
+            "weights_vertices": 10986,
+            "max_influences": 3,
+            "max_weight_error": 8.952338248491287e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 13008,
+            "rest_dims_Blender_X_Y_Z": [
+              1.899999976158142,
+              1.398400068283081,
+              0.6004001051187515
+            ],
+            "rest_min": [
+              -0.949999988079071,
+              -0.6992000341415405,
+              -0.20520000159740448
+            ],
+            "rest_max": [
+              0.949999988079071,
+              0.6992000341415405,
+              0.39520010352134705
+            ],
+            "actual_runtime_normalize": 1.0000000125483464,
+            "max_animated_radius": 0.9755008648709033,
+            "canonical_radius_limit": 1.2747548783981961,
+            "max_animated_vertical_half": 0.3952010621547832,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Active_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  24.799999237060547
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4313390894804855,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9728627778037571,
+                "pose_vertical_half_studs": 0.3951982309341208
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Cruise_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  28.80000114440918
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.28528663766794304,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.974412179568008,
+                "pose_vertical_half_studs": 0.3952002872943914
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Escape_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  23.19999885559082
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4688254875135001,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9724029101853082,
+                "pose_vertical_half_studs": 0.3951978137016022
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Recovery_Fish_DwarfAnchorCatfish_A_Ri",
+                "frames": [
+                  0.8000000715255737,
+                  39.20000076293945
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.15381513278558417,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.975215885357317,
+                "pose_vertical_half_studs": 0.39520103235246046
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Restraint_Fish_DwarfAnchorCatfish_A_R",
+                "frames": [
+                  0.8000000715255737,
+                  34.39999771118164
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.3600196722313086,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9736957673010513,
+                "pose_vertical_half_studs": 0.39519835014341187
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Stunned_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  47.20000076293945
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.038411634302487646,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9755008648709033,
+                "pose_vertical_half_studs": 0.3952010621547832
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Tell_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  47.20000076293945
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.2294887368454313,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9748139555455321,
+                "pose_vertical_half_studs": 0.3952004959106507
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "OPAQUE",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 18
+          },
+          "IntegratedEye": {
+            "file": "Fish_DwarfAnchorCatfish_A.glb",
+            "sha256": "3f7cc498d0238fc3dc65e307dd9cf5372a457f22bcc212afbd79f6350a56f3de",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 280,
+            "sharedSkullEyePositions": 40,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 20,
+                "visibility": {
+                  "outward": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 137,
+                    "sampled": 140,
+                    "fraction": 0.9785714285714285
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 20,
+                "visibility": {
+                  "outward": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 135,
+                    "sampled": 140,
+                    "fraction": 0.9642857142857143
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "SourceKey": "Fish_DwarfAnchorCatfish_A",
+          "Tier": 1,
+          "ActualReimport": {
+            "file": "Fish_DwarfAnchorCatfish_A_LOD1.glb",
+            "sha256": "b05c066c091ed76ca5a784ee6057c1a8f181012ec942054be725771be72dece2",
+            "triangles": 2756,
+            "largest_mesh": 2756,
+            "mesh_count": 1,
+            "bone_count": 18,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Dorsal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 12,
+            "weights_vertices": 6702,
+            "max_influences": 3,
+            "max_weight_error": 8.940696716308594e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 8268,
+            "rest_dims_Blender_X_Y_Z": [
+              1.899999976158142,
+              1.398400068283081,
+              0.6004001051187515
+            ],
+            "rest_min": [
+              -0.949999988079071,
+              -0.6992000341415405,
+              -0.20520000159740448
+            ],
+            "rest_max": [
+              0.949999988079071,
+              0.6992000341415405,
+              0.39520010352134705
+            ],
+            "actual_runtime_normalize": 1.0000000125483464,
+            "max_animated_radius": 0.9756970791971112,
+            "canonical_radius_limit": 1.2747548783981961,
+            "max_animated_vertical_half": 0.3952010621547832,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Active_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  24.799999237060547
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4313390894804855,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9730011008189003,
+                "pose_vertical_half_studs": 0.3951982309341208
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Cruise_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  28.80000114440918
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.28528663766794304,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9745836567636705,
+                "pose_vertical_half_studs": 0.3952002872943914
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Escape_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  23.19999885559082
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4688254875135001,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9725314905369901,
+                "pose_vertical_half_studs": 0.3951978137016022
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Recovery_Fish_DwarfAnchorCatfish_A_Ri",
+                "frames": [
+                  0.8000000715255737,
+                  39.20000076293945
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.15381513278558417,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9754051885926441,
+                "pose_vertical_half_studs": 0.39520103235246046
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Restraint_Fish_DwarfAnchorCatfish_A_R",
+                "frames": [
+                  0.8000000715255737,
+                  34.39999771118164
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.3600196722313086,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9738517860698072,
+                "pose_vertical_half_studs": 0.39519835014341187
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Stunned_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  47.20000076293945
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.038411634302487646,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9756970791971112,
+                "pose_vertical_half_studs": 0.3952010621547832
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Tell_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  47.20000076293945
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.2294887368454313,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9749942747737617,
+                "pose_vertical_half_studs": 0.3952004959106507
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "OPAQUE",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 18
+          },
+          "IntegratedEye": {
+            "file": "Fish_DwarfAnchorCatfish_A_LOD1.glb",
+            "sha256": "b05c066c091ed76ca5a784ee6057c1a8f181012ec942054be725771be72dece2",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 224,
+            "sharedSkullEyePositions": 32,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 16,
+                "visibility": {
+                  "outward": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 108,
+                    "sampled": 112,
+                    "fraction": 0.9642857142857143
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 16,
+                "visibility": {
+                  "outward": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 109,
+                    "sampled": 112,
+                    "fraction": 0.9732142857142857
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "SourceKey": "Fish_DwarfAnchorCatfish_A",
+          "Tier": 2,
+          "ActualReimport": {
+            "file": "Fish_DwarfAnchorCatfish_A_LOD2.glb",
+            "sha256": "8bcdd787601ef57aef4ec0e9c3ffc236f4e8879ffe2019485fcc441d3b96e673",
+            "triangles": 1828,
+            "largest_mesh": 1828,
+            "mesh_count": 1,
+            "bone_count": 18,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Dorsal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 12,
+            "weights_vertices": 4080,
+            "max_influences": 3,
+            "max_weight_error": 4.284083843231201e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 5484,
+            "rest_dims_Blender_X_Y_Z": [
+              1.899999976158142,
+              1.398400068283081,
+              0.6004001051187515
+            ],
+            "rest_min": [
+              -0.949999988079071,
+              -0.6992000341415405,
+              -0.20520000159740448
+            ],
+            "rest_max": [
+              0.949999988079071,
+              0.6992000341415405,
+              0.39520010352134705
+            ],
+            "actual_runtime_normalize": 1.0000000125483464,
+            "max_animated_radius": 0.9762330403018223,
+            "canonical_radius_limit": 1.2747548783981961,
+            "max_animated_vertical_half": 0.3952010621547832,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Active_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  24.799999237060547
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4313390894804855,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9735385461387532,
+                "pose_vertical_half_studs": 0.3951982309341208
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Cruise_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  28.80000114440918
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.28528663766794304,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9751202298455373,
+                "pose_vertical_half_studs": 0.3952002872943914
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Escape_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  23.19999885559082
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4688254875135001,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9730691952319038,
+                "pose_vertical_half_studs": 0.3951978137016022
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Recovery_Fish_DwarfAnchorCatfish_A_Ri",
+                "frames": [
+                  0.8000000715255737,
+                  39.20000076293945
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.15381513278558417,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9759413099959532,
+                "pose_vertical_half_studs": 0.39520103235246046
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Restraint_Fish_DwarfAnchorCatfish_A_R",
+                "frames": [
+                  0.8000000715255737,
+                  34.39999771118164
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.3600196722313086,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.974388762175816,
+                "pose_vertical_half_studs": 0.39519835014341187
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Stunned_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  47.20000076293945
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.038411634302487646,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9762330403018223,
+                "pose_vertical_half_studs": 0.3952010621547832
+              },
+              {
+                "clip": "Fish_DwarfAnchorCatfish_A_Tell_Fish_DwarfAnchorCatfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  47.20000076293945
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.2294887368454313,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 0.9755306220025997,
+                "pose_vertical_half_studs": 0.3952004959106507
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "OPAQUE",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 18
+          },
+          "IntegratedEye": {
+            "file": "Fish_DwarfAnchorCatfish_A_LOD2.glb",
+            "sha256": "8bcdd787601ef57aef4ec0e9c3ffc236f4e8879ffe2019485fcc441d3b96e673",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 224,
+            "sharedSkullEyePositions": 32,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 16,
+                "visibility": {
+                  "outward": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 108,
+                    "sampled": 112,
+                    "fraction": 0.9642857142857143
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 16,
+                "visibility": {
+                  "outward": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 107,
+                    "sampled": 112,
+                    "fraction": 0.9553571428571429
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "BidirectionalActualLODSurface": [
+        {
+          "Tier": 1,
+          "NearToFarP95": 0.004248833283782005,
+          "FarToNearP95": 0.002442936645820737,
+          "P95FractionLength": 0.0022362280440957924,
+          "MaximumDeviation": 0.011621672660112381
+        },
+        {
+          "Tier": 2,
+          "NearToFarP95": 0.007734725368209183,
+          "FarToNearP95": 0.002009771764278412,
+          "P95FractionLength": 0.004070908088531149,
+          "MaximumDeviation": 0.01654181070625782
+        }
+      ]
+    },
+    {
+      "SpeciesKey": "HillstreamLoach",
+      "SourceVisualKey": "Fish_HillstreamLoach_A",
+      "NativeStudioVerified": false,
+      "Variants": [
+        {
+          "SourceKey": "Fish_HillstreamLoach_A",
+          "Tier": 0,
+          "ActualReimport": {
+            "file": "Fish_HillstreamLoach_A.glb",
+            "sha256": "3e308def44402d02dc1a3787b7b363c053f6cfe7603d2e01a77384449e700864",
+            "triangles": 4440,
+            "largest_mesh": 4440,
+            "mesh_count": 1,
+            "bone_count": 14,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Dorsal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 12,
+            "weights_vertices": 11090,
+            "max_influences": 3,
+            "max_weight_error": 9.033828973770142e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 13320,
+            "rest_dims_Blender_X_Y_Z": [
+              2.5,
+              1.6230340600013733,
+              0.6375000476837158
+            ],
+            "rest_min": [
+              -1.25,
+              -0.811517059803009,
+              -0.27250000834465027
+            ],
+            "rest_max": [
+              1.25,
+              0.8115170001983643,
+              0.36500003933906555
+            ],
+            "actual_runtime_normalize": 1.0,
+            "max_animated_radius": 1.2766672523989488,
+            "canonical_radius_limit": 1.6324827717314507,
+            "max_animated_vertical_half": 0.3650023937225342,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_HillstreamLoach_A_Active_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  27.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.38547538784123575,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2737871854663434,
+                "pose_vertical_half_studs": 0.3650020658969879
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Cruise_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  31.19999885559082
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.25330531643631765,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2755015465741408,
+                "pose_vertical_half_studs": 0.3650023937225342
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Escape_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  24.799999237060547
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4134535788010975,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2733636059185163,
+                "pose_vertical_half_studs": 0.36500197649002075
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Recovery_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  42.400001525878906
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.1359313367698004,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2763668345829677,
+                "pose_vertical_half_studs": 0.36500194668769836
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Restraint_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  37.60000228881836
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.3199291403314975,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2747342859270345,
+                "pose_vertical_half_studs": 0.36500218510627747
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Stunned_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  51.20000457763672
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.03395078661256241,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2766672523989488,
+                "pose_vertical_half_studs": 0.3650023937225342
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Tell_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  51.20000457763672
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.2032790707186346,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2759270995292582,
+                "pose_vertical_half_studs": 0.3650023341178894
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "OPAQUE",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 14
+          },
+          "IntegratedEye": {
+            "file": "Fish_HillstreamLoach_A.glb",
+            "sha256": "3e308def44402d02dc1a3787b7b363c053f6cfe7603d2e01a77384449e700864",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 336,
+            "sharedSkullEyePositions": 48,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 24,
+                "visibility": {
+                  "outward": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 164,
+                    "sampled": 168,
+                    "fraction": 0.9761904761904762
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 24,
+                "visibility": {
+                  "outward": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 163,
+                    "sampled": 168,
+                    "fraction": 0.9702380952380952
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "SourceKey": "Fish_HillstreamLoach_A",
+          "Tier": 1,
+          "ActualReimport": {
+            "file": "Fish_HillstreamLoach_A_LOD1.glb",
+            "sha256": "08f12a6103795401ca7e9aed4c3b8f3304ea1aa8cd624cbff62aba3b43c77e2a",
+            "triangles": 2608,
+            "largest_mesh": 2608,
+            "mesh_count": 1,
+            "bone_count": 14,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Dorsal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 12,
+            "weights_vertices": 6284,
+            "max_influences": 3,
+            "max_weight_error": 7.450580596923828e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 7824,
+            "rest_dims_Blender_X_Y_Z": [
+              2.5,
+              1.625,
+              0.6375000476837158
+            ],
+            "rest_min": [
+              -1.25,
+              -0.8125,
+              -0.27250000834465027
+            ],
+            "rest_max": [
+              1.25,
+              0.8125,
+              0.36500003933906555
+            ],
+            "actual_runtime_normalize": 1.0,
+            "max_animated_radius": 1.2773505482968122,
+            "canonical_radius_limit": 1.6324827717314507,
+            "max_animated_vertical_half": 0.3650023937225342,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_HillstreamLoach_A_Active_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  27.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.38547538784123575,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.274408814746819,
+                "pose_vertical_half_studs": 0.3650020658969879
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Cruise_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  31.19999885559082
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.25330531643631765,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2761590815937245,
+                "pose_vertical_half_studs": 0.3650023937225342
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Escape_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  24.799999237060547
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4134535788010975,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.273976446054559,
+                "pose_vertical_half_studs": 0.36500197649002075
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Recovery_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  42.400001525878906
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.1359313367698004,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2770429778136425,
+                "pose_vertical_half_studs": 0.36500194668769836
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Restraint_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  37.60000228881836
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.3199291403314975,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2753756014223971,
+                "pose_vertical_half_studs": 0.36500218510627747
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Stunned_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  51.20000457763672
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.03395078661256241,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2773505482968122,
+                "pose_vertical_half_studs": 0.3650023937225342
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Tell_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  51.20000457763672
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.2032790707186346,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2765937809417394,
+                "pose_vertical_half_studs": 0.3650023341178894
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "OPAQUE",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 14
+          },
+          "IntegratedEye": {
+            "file": "Fish_HillstreamLoach_A_LOD1.glb",
+            "sha256": "08f12a6103795401ca7e9aed4c3b8f3304ea1aa8cd624cbff62aba3b43c77e2a",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 224,
+            "sharedSkullEyePositions": 32,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 16,
+                "visibility": {
+                  "outward": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 109,
+                    "sampled": 112,
+                    "fraction": 0.9732142857142857
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 16,
+                "visibility": {
+                  "outward": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 112,
+                    "sampled": 112,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 107,
+                    "sampled": 112,
+                    "fraction": 0.9553571428571429
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "SourceKey": "Fish_HillstreamLoach_A",
+          "Tier": 2,
+          "ActualReimport": {
+            "file": "Fish_HillstreamLoach_A_LOD2.glb",
+            "sha256": "c07387b81be279733e5c491a61fb5e21a778700e05c0e75aa922c873e6c12bac",
+            "triangles": 1552,
+            "largest_mesh": 1552,
+            "mesh_count": 1,
+            "bone_count": 14,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Dorsal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 12,
+            "weights_vertices": 3540,
+            "max_influences": 3,
+            "max_weight_error": 9.033828973770142e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 4656,
+            "rest_dims_Blender_X_Y_Z": [
+              2.5,
+              1.625,
+              0.6375000476837158
+            ],
+            "rest_min": [
+              -1.25,
+              -0.8125,
+              -0.27250000834465027
+            ],
+            "rest_max": [
+              1.25,
+              0.8125,
+              0.36500003933906555
+            ],
+            "actual_runtime_normalize": 1.0,
+            "max_animated_radius": 1.2779595396546648,
+            "canonical_radius_limit": 1.6324827717314507,
+            "max_animated_vertical_half": 0.3650023937225342,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_HillstreamLoach_A_Active_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  27.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.38547538784123575,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2750192111747134,
+                "pose_vertical_half_studs": 0.3650020658969879
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Cruise_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  31.19999885559082
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.25330531643631765,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2767686412558599,
+                "pose_vertical_half_studs": 0.3650023937225342
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Escape_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  24.799999237060547
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4134535788010975,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2745870495427143,
+                "pose_vertical_half_studs": 0.36500197649002075
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Recovery_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  42.400001525878906
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.1359313367698004,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.277652115774608,
+                "pose_vertical_half_studs": 0.36500194668769836
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Restraint_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  37.60000228881836
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.3199291403314975,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2759855353661882,
+                "pose_vertical_half_studs": 0.36500218510627747
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Stunned_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  51.20000457763672
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.03395078661256241,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.2779595396546648,
+                "pose_vertical_half_studs": 0.3650023937225342
+              },
+              {
+                "clip": "Fish_HillstreamLoach_A_Tell_Fish_HillstreamLoach_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  51.20000457763672
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.2032790707186346,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.277203133138704,
+                "pose_vertical_half_studs": 0.3650023341178894
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "OPAQUE",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 14
+          },
+          "IntegratedEye": {
+            "file": "Fish_HillstreamLoach_A_LOD2.glb",
+            "sha256": "c07387b81be279733e5c491a61fb5e21a778700e05c0e75aa922c873e6c12bac",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 168,
+            "sharedSkullEyePositions": 24,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 12,
+                "visibility": {
+                  "outward": {
+                    "visible": 84,
+                    "sampled": 84,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 84,
+                    "sampled": 84,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 84,
+                    "sampled": 84,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 80,
+                    "sampled": 84,
+                    "fraction": 0.9523809523809523
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 12,
+                "visibility": {
+                  "outward": {
+                    "visible": 84,
+                    "sampled": 84,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 84,
+                    "sampled": 84,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 84,
+                    "sampled": 84,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 79,
+                    "sampled": 84,
+                    "fraction": 0.9404761904761905
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "BidirectionalActualLODSurface": [
+        {
+          "Tier": 1,
+          "NearToFarP95": 0.005240257363766432,
+          "FarToNearP95": 0.0026497510261833668,
+          "P95FractionLength": 0.0020961029455065726,
+          "MaximumDeviation": 0.024154309183359146
+        },
+        {
+          "Tier": 2,
+          "NearToFarP95": 0.011140764690935612,
+          "FarToNearP95": 0.00254765163408588,
+          "P95FractionLength": 0.004456305876374245,
+          "MaximumDeviation": 0.02471771091222763
+        }
+      ]
+    },
+    {
+      "SpeciesKey": "RanchuGoldfish",
+      "SourceVisualKey": "Fish_RanchuGoldfish_A",
+      "NativeStudioVerified": false,
+      "Variants": [
+        {
+          "SourceKey": "Fish_RanchuGoldfish_A",
+          "Tier": 0,
+          "ActualReimport": {
+            "file": "Fish_RanchuGoldfish_A.glb",
+            "sha256": "48f4d293d5b92fa2a34991b9036dd3eead9a959ce45559a77a9b0fff478bc9c5",
+            "triangles": 4144,
+            "largest_mesh": 4144,
+            "mesh_count": 1,
+            "bone_count": 13,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 11,
+            "weights_vertices": 10046,
+            "max_influences": 3,
+            "max_weight_error": 6.426125764846802e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 12432,
+            "rest_dims_Blender_X_Y_Z": [
+              2.6000001430511475,
+              1.4586761593818665,
+              1.3241439461708069
+            ],
+            "rest_min": [
+              -1.3000001907348633,
+              -0.7293380498886108,
+              -0.7340806722640991
+            ],
+            "rest_max": [
+              1.2999999523162842,
+              0.7293381094932556,
+              0.5900632739067078
+            ],
+            "actual_runtime_normalize": 0.999999944980331,
+            "max_animated_radius": 1.6115507117955676,
+            "canonical_radius_limit": 1.6710774967068405,
+            "max_animated_vertical_half": 0.776002364378579,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_RanchuGoldfish_A_Active_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  26.400001525878906
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4918252243370487,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.60365249082248,
+                "pose_vertical_half_studs": 0.7700664573412791
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Cruise_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  29.600000381469727
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.3197560460764537,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5570640052065092,
+                "pose_vertical_half_studs": 0.7603483973824943
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Escape_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  24.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.5288522889099012,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.6115507117955676,
+                "pose_vertical_half_studs": 0.776002364378579
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Recovery_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  40.80000305175781
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.17024768291657175,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5127021473226308,
+                "pose_vertical_half_studs": 0.7482357805562507
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Restraint_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  36.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.40814151787767033,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5808803383296757,
+                "pose_vertical_half_studs": 0.7660437400867165
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Stunned_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  48.79999923706055
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.0423319298360333,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4698632442858428,
+                "pose_vertical_half_studs": 0.7377295684229648
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Tell_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  48.79999923706055
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.25659256647364365,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5392188329634995,
+                "pose_vertical_half_studs": 0.7553031028984271
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "OPAQUE",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 13
+          },
+          "IntegratedEye": {
+            "file": "Fish_RanchuGoldfish_A.glb",
+            "sha256": "48f4d293d5b92fa2a34991b9036dd3eead9a959ce45559a77a9b0fff478bc9c5",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 392,
+            "sharedSkullEyePositions": 56,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 28,
+                "visibility": {
+                  "outward": {
+                    "visible": 196,
+                    "sampled": 196,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 196,
+                    "sampled": 196,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 196,
+                    "sampled": 196,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 195,
+                    "sampled": 196,
+                    "fraction": 0.9948979591836735
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 28,
+                "visibility": {
+                  "outward": {
+                    "visible": 196,
+                    "sampled": 196,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 196,
+                    "sampled": 196,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 196,
+                    "sampled": 196,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 195,
+                    "sampled": 196,
+                    "fraction": 0.9948979591836735
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "SourceKey": "Fish_RanchuGoldfish_A",
+          "Tier": 1,
+          "ActualReimport": {
+            "file": "Fish_RanchuGoldfish_A_LOD1.glb",
+            "sha256": "c65c670797505a1490d94c8f6831086837c8ed9b32b55e73dfb30aac444adeef",
+            "triangles": 2552,
+            "largest_mesh": 2552,
+            "mesh_count": 1,
+            "bone_count": 13,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 11,
+            "weights_vertices": 5930,
+            "max_influences": 3,
+            "max_weight_error": 7.238122634589672e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 7656,
+            "rest_dims_Blender_X_Y_Z": [
+              2.6000001430511475,
+              1.4586761593818665,
+              1.324178159236908
+            ],
+            "rest_min": [
+              -1.3000001907348633,
+              -0.7293380498886108,
+              -0.7340806722640991
+            ],
+            "rest_max": [
+              1.2999999523162842,
+              0.7293381094932556,
+              0.5900974869728088
+            ],
+            "actual_runtime_normalize": 0.999999944980331,
+            "max_animated_radius": 1.6107596663669825,
+            "canonical_radius_limit": 1.6710774967068405,
+            "max_animated_vertical_half": 0.776002364378579,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_RanchuGoldfish_A_Active_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  26.400001525878906
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4879471699800193,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.6030880220301407,
+                "pose_vertical_half_studs": 0.7700664573412791
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Cruise_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  29.600000381469727
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.3172589706555701,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5577894637076712,
+                "pose_vertical_half_studs": 0.7603483973824943
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Escape_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  24.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.5246769041811428,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.6107596663669825,
+                "pose_vertical_half_studs": 0.776002364378579
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Recovery_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  40.80000305175781
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.16892824361675124,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5146084889019245,
+                "pose_vertical_half_studs": 0.7482357805562507
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Restraint_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  36.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4049281932654322,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5809549472636792,
+                "pose_vertical_half_studs": 0.7660437400867165
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Stunned_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  48.79999923706055
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.04200649918820147,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4728868407746638,
+                "pose_vertical_half_studs": 0.7377295684229648
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Tell_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  48.79999923706055
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.2545920693765336,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5404233771211862,
+                "pose_vertical_half_studs": 0.7553031028984271
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "OPAQUE",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 13
+          },
+          "IntegratedEye": {
+            "file": "Fish_RanchuGoldfish_A_LOD1.glb",
+            "sha256": "c65c670797505a1490d94c8f6831086837c8ed9b32b55e73dfb30aac444adeef",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 280,
+            "sharedSkullEyePositions": 40,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 20,
+                "visibility": {
+                  "outward": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 138,
+                    "sampled": 140,
+                    "fraction": 0.9857142857142858
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 20,
+                "visibility": {
+                  "outward": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 139,
+                    "sampled": 140,
+                    "fraction": 0.9928571428571429
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "SourceKey": "Fish_RanchuGoldfish_A",
+          "Tier": 2,
+          "ActualReimport": {
+            "file": "Fish_RanchuGoldfish_A_LOD2.glb",
+            "sha256": "b63bb054a71c884316bc86d065bb1eeda093eb44a017eb250b91a02de511dab4",
+            "triangles": 1776,
+            "largest_mesh": 1776,
+            "mesh_count": 1,
+            "bone_count": 13,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 11,
+            "weights_vertices": 3738,
+            "max_influences": 3,
+            "max_weight_error": 4.284083843231201e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 5328,
+            "rest_dims_Blender_X_Y_Z": [
+              2.6000001430511475,
+              1.4586761593818665,
+              1.3241439461708069
+            ],
+            "rest_min": [
+              -1.3000001907348633,
+              -0.7293380498886108,
+              -0.7340806722640991
+            ],
+            "rest_max": [
+              1.2999999523162842,
+              0.7293381094932556,
+              0.5900632739067078
+            ],
+            "actual_runtime_normalize": 0.999999944980331,
+            "max_animated_radius": 1.610273870873783,
+            "canonical_radius_limit": 1.6710774967068405,
+            "max_animated_vertical_half": 0.776002364378579,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_RanchuGoldfish_A_Active_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  26.400001525878906
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.48734754994035945,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.602656858723283,
+                "pose_vertical_half_studs": 0.7700664573412791
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Cruise_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  29.600000381469727
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.31668825441193504,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5576695758963583,
+                "pose_vertical_half_studs": 0.7603483973824943
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Escape_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  24.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.5240915697007946,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.610273870873783,
+                "pose_vertical_half_studs": 0.776002364378579
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Recovery_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  40.80000305175781
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.1686045840368423,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5147722854298635,
+                "pose_vertical_half_studs": 0.7482357805562507
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Restraint_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  36.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4043356445896314,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5806781489214055,
+                "pose_vertical_half_studs": 0.7660437400867165
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Stunned_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  48.79999923706055
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.041926672586804166,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.4733180565257478,
+                "pose_vertical_half_studs": 0.7377295684229648
+              },
+              {
+                "clip": "Fish_RanchuGoldfish_A_Tell_Fish_RanchuGoldfish_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  48.79999923706055
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.2541011295734095,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5404186224971312,
+                "pose_vertical_half_studs": 0.7553031028984271
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "OPAQUE",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 13
+          },
+          "IntegratedEye": {
+            "file": "Fish_RanchuGoldfish_A_LOD2.glb",
+            "sha256": "b63bb054a71c884316bc86d065bb1eeda093eb44a017eb250b91a02de511dab4",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 280,
+            "sharedSkullEyePositions": 40,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 20,
+                "visibility": {
+                  "outward": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 139,
+                    "sampled": 140,
+                    "fraction": 0.9928571428571429
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 20,
+                "visibility": {
+                  "outward": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 138,
+                    "sampled": 140,
+                    "fraction": 0.9857142857142858
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "BidirectionalActualLODSurface": [
+        {
+          "Tier": 1,
+          "NearToFarP95": 0.012425956316292286,
+          "FarToNearP95": 0.007384192664176226,
+          "P95FractionLength": 0.004779213967804725,
+          "MaximumDeviation": 0.01663411222398281
+        },
+        {
+          "Tier": 2,
+          "NearToFarP95": 0.024041403084993362,
+          "FarToNearP95": 0.006386421155184507,
+          "P95FractionLength": 0.009246693494228216,
+          "MaximumDeviation": 0.03259507566690445
+        }
+      ]
+    },
+    {
+      "SpeciesKey": "JuvenileKoi",
+      "SourceVisualKey": "Fish_JuvenileKoi_A",
+      "NativeStudioVerified": false,
+      "Variants": [
+        {
+          "SourceKey": "Fish_JuvenileKoi_A",
+          "Tier": 0,
+          "ActualReimport": {
+            "file": "Fish_JuvenileKoi_A.glb",
+            "sha256": "c58b893bb71b2edde65ed225ecaf82796a45f95ee1d2372b712ad6c53f753885",
+            "triangles": 4184,
+            "largest_mesh": 4184,
+            "mesh_count": 1,
+            "bone_count": 18,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Dorsal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 12,
+            "weights_vertices": 10136,
+            "max_influences": 3,
+            "max_weight_error": 5.960464477539063e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 12552,
+            "rest_dims_Blender_X_Y_Z": [
+              3.0000001192092896,
+              1.20428466796875,
+              1.173020362854004
+            ],
+            "rest_min": [
+              -1.5000001192092896,
+              -0.602142333984375,
+              -0.51002037525177
+            ],
+            "rest_max": [
+              1.5,
+              0.602142333984375,
+              0.6629999876022339
+            ],
+            "actual_runtime_normalize": 0.9999999602635717,
+            "max_animated_radius": 1.5729156653982028,
+            "canonical_radius_limit": 1.7596590578859304,
+            "max_animated_vertical_half": 0.6630021666287516,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_JuvenileKoi_A_Active_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  19.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.877946879258018,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5675542461683905,
+                "pose_vertical_half_studs": 0.6629952524902323
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Cruise_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  22.399999618530273
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.5833041608691754,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5706716411029158,
+                "pose_vertical_half_studs": 0.6630012725591155
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Escape_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  17.600000381469727
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.9404787053989205,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.566727360316867,
+                "pose_vertical_half_studs": 0.6629949544670203
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Recovery_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  30.399999618530273
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.31505293512257804,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.572327860026136,
+                "pose_vertical_half_studs": 0.6630021666287516
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Restraint_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  27.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.7363816674587254,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5690854278048645,
+                "pose_vertical_half_studs": 0.6629972194434317
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Stunned_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  36.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.07942225521500515,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5729156653982028,
+                "pose_vertical_half_studs": 0.6630020474194667
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Tell_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  36.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4732207266088385,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5714580485044867,
+                "pose_vertical_half_studs": 0.6630007361173338
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "OPAQUE",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 18
+          },
+          "IntegratedEye": {
+            "file": "Fish_JuvenileKoi_A.glb",
+            "sha256": "c58b893bb71b2edde65ed225ecaf82796a45f95ee1d2372b712ad6c53f753885",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 392,
+            "sharedSkullEyePositions": 56,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 28,
+                "visibility": {
+                  "outward": {
+                    "visible": 196,
+                    "sampled": 196,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 196,
+                    "sampled": 196,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 196,
+                    "sampled": 196,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 189,
+                    "sampled": 196,
+                    "fraction": 0.9642857142857143
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 28,
+                "visibility": {
+                  "outward": {
+                    "visible": 196,
+                    "sampled": 196,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 196,
+                    "sampled": 196,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 196,
+                    "sampled": 196,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 189,
+                    "sampled": 196,
+                    "fraction": 0.9642857142857143
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "SourceKey": "Fish_JuvenileKoi_A",
+          "Tier": 1,
+          "ActualReimport": {
+            "file": "Fish_JuvenileKoi_A_LOD1.glb",
+            "sha256": "b7d07ce41c4d7a98f237dc3812cfd8efee95a67beb421214ba8694a79c0f0334",
+            "triangles": 2676,
+            "largest_mesh": 2676,
+            "mesh_count": 1,
+            "bone_count": 18,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Dorsal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 12,
+            "weights_vertices": 6062,
+            "max_influences": 3,
+            "max_weight_error": 8.940696716308594e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 8028,
+            "rest_dims_Blender_X_Y_Z": [
+              3.0000001192092896,
+              1.20428466796875,
+              1.1730203032493591
+            ],
+            "rest_min": [
+              -1.5000001192092896,
+              -0.602142333984375,
+              -0.51002037525177
+            ],
+            "rest_max": [
+              1.5,
+              0.602142333984375,
+              0.6629999279975891
+            ],
+            "actual_runtime_normalize": 0.9999999602635717,
+            "max_animated_radius": 1.5724599789011502,
+            "canonical_radius_limit": 1.7596590578859304,
+            "max_animated_vertical_half": 0.6630021070241091,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_JuvenileKoi_A_Active_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  19.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.877946879258018,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5668985899606247,
+                "pose_vertical_half_studs": 0.6629951332809475
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Cruise_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  22.399999618530273
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.5833041608691754,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5701296787726193,
+                "pose_vertical_half_studs": 0.663001212954473
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Escape_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  17.600000381469727
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.9404787053989205,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5660427788775781,
+                "pose_vertical_half_studs": 0.6629948948623778
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Recovery_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  30.399999618530273
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.31505293512257804,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5718480692314336,
+                "pose_vertical_half_studs": 0.6630021070241091
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Restraint_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  27.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.7363816674587254,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5684853406262163,
+                "pose_vertical_half_studs": 0.6629971598387894
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Stunned_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  36.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.07942225521500515,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5724599789011502,
+                "pose_vertical_half_studs": 0.6630020474194667
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Tell_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  36.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4732207266088385,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5709451055956158,
+                "pose_vertical_half_studs": 0.6630007361173338
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "OPAQUE",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 18
+          },
+          "IntegratedEye": {
+            "file": "Fish_JuvenileKoi_A_LOD1.glb",
+            "sha256": "b7d07ce41c4d7a98f237dc3812cfd8efee95a67beb421214ba8694a79c0f0334",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 336,
+            "sharedSkullEyePositions": 48,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 24,
+                "visibility": {
+                  "outward": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 163,
+                    "sampled": 168,
+                    "fraction": 0.9702380952380952
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 24,
+                "visibility": {
+                  "outward": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 168,
+                    "sampled": 168,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 162,
+                    "sampled": 168,
+                    "fraction": 0.9642857142857143
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "SourceKey": "Fish_JuvenileKoi_A",
+          "Tier": 2,
+          "ActualReimport": {
+            "file": "Fish_JuvenileKoi_A_LOD2.glb",
+            "sha256": "f956decee1c39e46751520e9d827c8b069b17c333a99b9a2e055815f92d9918f",
+            "triangles": 1800,
+            "largest_mesh": 1800,
+            "mesh_count": 1,
+            "bone_count": 18,
+            "motion_bones": [
+              "Spine_02",
+              "Spine_03",
+              "Spine_04",
+              "Tail_01",
+              "Tail_02",
+              "Tail_03",
+              "Anal",
+              "Dorsal",
+              "Pelvic_L",
+              "Pelvic_R",
+              "Pectoral_L",
+              "Pectoral_R"
+            ],
+            "max_duplicate_motion_entries": 12,
+            "weights_vertices": 3808,
+            "max_influences": 3,
+            "max_weight_error": 5.21540641784668e-08,
+            "degenerate_faces": 0,
+            "uv_loops": 5400,
+            "rest_dims_Blender_X_Y_Z": [
+              3.0000001192092896,
+              1.20428466796875,
+              1.173020362854004
+            ],
+            "rest_min": [
+              -1.5000001192092896,
+              -0.602142333984375,
+              -0.51002037525177
+            ],
+            "rest_max": [
+              1.5,
+              0.602142333984375,
+              0.6629999876022339
+            ],
+            "actual_runtime_normalize": 0.9999999602635717,
+            "max_animated_radius": 1.5737690724518154,
+            "canonical_radius_limit": 1.7596590578859304,
+            "max_animated_vertical_half": 0.6630021666287516,
+            "embedded_images": 1,
+            "animations": [
+              {
+                "clip": "Fish_JuvenileKoi_A_Active_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  19.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.877946879258018,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5682123259879817,
+                "pose_vertical_half_studs": 0.6629952524902323
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Cruise_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  22.399999618530273
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.5833041608691754,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.571440713588219,
+                "pose_vertical_half_studs": 0.6630012725591155
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Escape_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  17.600000381469727
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.9404787053989205,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5673572322334972,
+                "pose_vertical_half_studs": 0.6629949544670203
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Recovery_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  30.399999618530273
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.31505293512257804,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5731576719790765,
+                "pose_vertical_half_studs": 0.6630021666287516
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Restraint_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  27.200000762939453
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.7363816674587254,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5697977487305106,
+                "pose_vertical_half_studs": 0.6629972194434317
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Stunned_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  36.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.07942225521500515,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5737690724518154,
+                "pose_vertical_half_studs": 0.6630020474194667
+              },
+              {
+                "clip": "Fish_JuvenileKoi_A_Tell_Fish_JuvenileKoi_A_Rig",
+                "frames": [
+                  0.8000000715255737,
+                  36.0
+                ],
+                "samples": 13,
+                "max_vertex_motion_studs": 0.4732207266088385,
+                "endpoint_delta_studs": 0.0,
+                "pose_radius_studs": 1.5722554604627272,
+                "pose_vertical_half_studs": 0.6630007361173338
+              }
+            ],
+            "plateAnchorMaxError": {},
+            "nativeStudioVerified": false,
+            "cleanBlenderReimport": true
+          },
+          "Anatomy": {
+            "ColorAtlasImages": 1,
+            "ActualAlphaMode": "OPAQUE",
+            "TrueMorphologyProof": true,
+            "ActualBoneCount": 18
+          },
+          "IntegratedEye": {
+            "file": "Fish_JuvenileKoi_A_LOD2.glb",
+            "sha256": "f956decee1c39e46751520e9d827c8b069b17c333a99b9a2e055815f92d9918f",
+            "actualSkinnedMeshes": 1,
+            "atlasEyeTriangles": 280,
+            "sharedSkullEyePositions": 40,
+            "nativeStudioVerified": false,
+            "eyes": [
+              {
+                "side": 1,
+                "sourceBoundaryCount": 20,
+                "visibility": {
+                  "outward": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 133,
+                    "sampled": 140,
+                    "fraction": 0.95
+                  }
+                }
+              },
+              {
+                "side": -1,
+                "sourceBoundaryCount": 20,
+                "visibility": {
+                  "outward": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "threeQuarter": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "side": {
+                    "visible": 140,
+                    "sampled": 140,
+                    "fraction": 1.0
+                  },
+                  "front": {
+                    "visible": 134,
+                    "sampled": 140,
+                    "fraction": 0.9571428571428572
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "BidirectionalActualLODSurface": [
+        {
+          "Tier": 1,
+          "NearToFarP95": 0.008880034787580371,
+          "FarToNearP95": 0.005190110299736261,
+          "P95FractionLength": 0.0029600115958601236,
+          "MaximumDeviation": 0.013994132168591022
+        },
+        {
+          "Tier": 2,
+          "NearToFarP95": 0.01739225909113884,
+          "FarToNearP95": 0.004281152971088886,
+          "P95FractionLength": 0.00579741969704628,
+          "MaximumDeviation": 0.024400094524025917
+        }
+      ]
+    }
+  ],
+  "GLBs": 15,
+  "NativeStudioVerified": false,
+  "GameplayBindingsChanged": false
+}

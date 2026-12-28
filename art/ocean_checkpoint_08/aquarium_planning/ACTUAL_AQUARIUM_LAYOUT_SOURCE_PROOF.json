@@ -1,0 +1,3994 @@
+{
+  "ActualStates": 36,
+  "Badge": {
+    "Current": {
+      "MaxX": 7.160011291503906,
+      "MaxY": 3.8799936771392822,
+      "MaxZ": -39.43999481201172,
+      "MinX": -7.159996032714844,
+      "MinY": 2.8400003910064697,
+      "MinZ": -39.68000030517578,
+      "Name": "PlotBadge"
+    },
+    "ProposedBottomY": 6.48,
+    "ProposedCenterY": 7,
+    "RecommendedAboveAvatarTop": 6.38
+  },
+  "BadgeProposedRouteCrossings": 0,
+  "BadgeRouteCrossings": 1512,
+  "CanonicalFullRoutes": {
+    "TankApexA": [
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -5
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -2.399993896484375
+      ],
+      [
+        0,
+        0.299999475479126,
+        2
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -2.399993896484375
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -5
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ]
+    ],
+    "TankBrineA": [
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        14.900001525878906,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        16.300003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        24,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        24,
+        0.299999475479126,
+        -16.599990844726562
+      ],
+      [
+        24,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        16.300003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        14.900001525878906,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ]
+    ],
+    "TankBrineB": [
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        14.900001525878906,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        16.300003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        24,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        24,
+        0.299999475479126,
+        -21.399993896484375
+      ],
+      [
+        24,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        16.300003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        14.900001525878906,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ]
+    ],
+    "TankDeepA": [
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        14.900001525878906,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        16.300003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        16.799999237060547,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        16.799999237060547,
+        0.16000008583068848,
+        -6.400001525878906
+      ],
+      [
+        24,
+        0.16000008583068848,
+        -6.400001525878906
+      ],
+      [
+        24,
+        0.16000008583068848,
+        -5.200000762939453
+      ],
+      [
+        22.5,
+        0.16000008583068848,
+        -2
+      ],
+      [
+        22.5,
+        0.299999475479126,
+        11.600006103515625
+      ],
+      [
+        22.5,
+        0.16000008583068848,
+        -2
+      ],
+      [
+        24,
+        0.16000008583068848,
+        -5.200000762939453
+      ],
+      [
+        24,
+        0.16000008583068848,
+        -6.400001525878906
+      ],
+      [
+        16.799999237060547,
+        0.16000008583068848,
+        -6.400001525878906
+      ],
+      [
+        16.799999237060547,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        16.300003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        14.900001525878906,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ]
+    ],
+    "TankReefA": [
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -14.900001525878906,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -16.300003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -24,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -24,
+        0.299999475479126,
+        -16.599990844726562
+      ],
+      [
+        -24,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -16.300003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -14.900001525878906,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ]
+    ],
+    "TankReefB": [
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -14.900001525878906,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -16.300003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -24,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -24,
+        0.299999475479126,
+        -21.399993896484375
+      ],
+      [
+        -24,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -16.300003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -14.900001525878906,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ]
+    ],
+    "TankRiverA": [
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -14.900001525878906,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -16.300003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -16.800003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -16.800003051757812,
+        0.16000008583068848,
+        -6.400001525878906
+      ],
+      [
+        -24,
+        0.16000008583068848,
+        -6.400001525878906
+      ],
+      [
+        -24,
+        0.16000008583068848,
+        -5.200000762939453
+      ],
+      [
+        -22.5,
+        0.16000008583068848,
+        -2
+      ],
+      [
+        -22.5,
+        0.299999475479126,
+        11.850006103515625
+      ],
+      [
+        -22.5,
+        0.16000008583068848,
+        -2
+      ],
+      [
+        -24,
+        0.16000008583068848,
+        -5.200000762939453
+      ],
+      [
+        -24,
+        0.16000008583068848,
+        -6.400001525878906
+      ],
+      [
+        -16.800003051757812,
+        0.16000008583068848,
+        -6.400001525878906
+      ],
+      [
+        -16.800003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -16.300003051757812,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -14.900001525878906,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ]
+    ],
+    "TankStarterA": [
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -4.20001220703125,
+        0.299999475479126,
+        -12.800003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ]
+    ],
+    "TankStarterB": [
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        4.1999969482421875,
+        0.299999475479126,
+        -12.800003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ]
+    ],
+    "TankStarterC": [
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        -4.20001220703125,
+        0.299999475479126,
+        -25.599990844726562
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -19
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -27.300003051757812
+      ],
+      [
+        0,
+        0.16000008583068848,
+        -31.199996948242188
+      ],
+      [
+        0,
+        0.18000435829162598,
+        -40.19999694824219
+      ]
+    ]
+  },
+  "Checks": 57057,
+  "DecorOriginalMin": {
+    "Decor_ApexHall_01": {
+      "Distance": 6.935414428653028,
+      "Route": "Plot04/TankRiverA"
+    },
+    "Decor_ApexHall_02": {
+      "Distance": 6.935416298756943,
+      "Route": "Plot01/TankDeepA"
+    },
+    "Decor_ApexHall_03": {
+      "Distance": 24.75322538687167,
+      "Route": "Plot05/TankRiverA"
+    },
+    "Decor_ApexHall_04": {
+      "Distance": 24.97217917335315,
+      "Route": "Plot01/TankDeepA"
+    },
+    "Decor_BrineGallery_01": {
+      "Distance": 12.499998092651367,
+      "Route": "Plot05/TankDeepA"
+    },
+    "Decor_BrineGallery_02": {
+      "Distance": 12.580146452350657,
+      "Route": "Plot04/TankBrineB"
+    },
+    "Decor_BrineGallery_03": {
+      "Distance": 0.2999992370605469,
+      "Route": "Plot01/TankDeepA"
+    },
+    "Decor_BrineGallery_04": {
+      "Distance": 7.500666565840218,
+      "Route": "Plot04/TankDeepA"
+    },
+    "Decor_DeepDome_01": {
+      "Distance": 4.393175876056028,
+      "Route": "Plot05/TankDeepA"
+    },
+    "Decor_DeepDome_02": {
+      "Distance": 7.690253740546844,
+      "Route": "Plot01/TankDeepA"
+    },
+    "Decor_DeepDome_03": {
+      "Distance": 23.677198581463408,
+      "Route": "Plot01/TankDeepA"
+    },
+    "Decor_DeepDome_04": {
+      "Distance": 23.67719785645635,
+      "Route": "Plot05/TankDeepA"
+    },
+    "Decor_ReefWing_01": {
+      "Distance": 12.580145315232452,
+      "Route": "Plot05/TankReefB"
+    },
+    "Decor_ReefWing_02": {
+      "Distance": 12.499998092651367,
+      "Route": "Plot04/TankReefA"
+    },
+    "Decor_ReefWing_03": {
+      "Distance": 7.500666616696582,
+      "Route": "Plot01/TankRiverA"
+    },
+    "Decor_ReefWing_04": {
+      "Distance": 0.2999992370605469,
+      "Route": "Plot02/TankRiverA"
+    },
+    "Decor_RiverGallery_01": {
+      "Distance": 7.690252897274104,
+      "Route": "Plot06/TankRiverA"
+    },
+    "Decor_RiverGallery_02": {
+      "Distance": 4.393174095994671,
+      "Route": "Plot04/TankRiverA"
+    },
+    "Decor_RiverGallery_03": {
+      "Distance": 23.446156096849023,
+      "Route": "Plot01/TankRiverA"
+    },
+    "Decor_RiverGallery_04": {
+      "Distance": 23.446154998621967,
+      "Route": "Plot05/TankRiverA"
+    },
+    "Decor_StarterHall_01": {
+      "Distance": 11.013622518575717,
+      "Route": "Plot01/TankStarterC"
+    },
+    "Decor_StarterHall_02": {
+      "Distance": 12.499998092651367,
+      "Route": "Plot05/TankBrineA"
+    },
+    "Decor_StarterHall_03": {
+      "Distance": 3.2999954223632812,
+      "Route": "Plot04/TankRiverA"
+    },
+    "Decor_StarterHall_04": {
+      "Distance": 3.299999237060547,
+      "Route": "Plot01/TankDeepA"
+    }
+  },
+  "DecorProposedMin": {
+    "Decor_ApexHall_01": {
+      "Distance": 6.935414428653028,
+      "Route": "Plot04/TankRiverA"
+    },
+    "Decor_ApexHall_02": {
+      "Distance": 6.935416298756943,
+      "Route": "Plot01/TankDeepA"
+    },
+    "Decor_ApexHall_03": {
+      "Distance": 24.75322538687167,
+      "Route": "Plot05/TankRiverA"
+    },
+    "Decor_ApexHall_04": {
+      "Distance": 24.97217917335315,
+      "Route": "Plot01/TankDeepA"
+    },
+    "Decor_BrineGallery_01": {
+      "Distance": 12.499998092651367,
+      "Route": "Plot05/TankDeepA"
+    },
+    "Decor_BrineGallery_02": {
+      "Distance": 12.580146452350657,
+      "Route": "Plot04/TankBrineB"
+    },
+    "Decor_BrineGallery_03": {
+      "Distance": 7.499992370605469,
+      "Route": "Plot04/TankBrineA"
+    },
+    "Decor_BrineGallery_04": {
+      "Distance": 7.500666565840218,
+      "Route": "Plot04/TankDeepA"
+    },
+    "Decor_DeepDome_01": {
+      "Distance": 4.393175876056028,
+      "Route": "Plot05/TankDeepA"
+    },
+    "Decor_DeepDome_02": {
+      "Distance": 7.690253740546844,
+      "Route": "Plot01/TankDeepA"
+    },
+    "Decor_DeepDome_03": {
+      "Distance": 23.677198581463408,
+      "Route": "Plot01/TankDeepA"
+    },
+    "Decor_DeepDome_04": {
+      "Distance": 23.67719785645635,
+      "Route": "Plot05/TankDeepA"
+    },
+    "Decor_ReefWing_01": {
+      "Distance": 12.580145315232452,
+      "Route": "Plot05/TankReefB"
+    },
+    "Decor_ReefWing_02": {
+      "Distance": 12.499998092651367,
+      "Route": "Plot04/TankReefA"
+    },
+    "Decor_ReefWing_03": {
+      "Distance": 7.500666616696582,
+      "Route": "Plot01/TankRiverA"
+    },
+    "Decor_ReefWing_04": {
+      "Distance": 7.5,
+      "Route": "Plot01/TankReefA"
+    },
+    "Decor_RiverGallery_01": {
+      "Distance": 7.690252897274104,
+      "Route": "Plot06/TankRiverA"
+    },
+    "Decor_RiverGallery_02": {
+      "Distance": 4.393174095994671,
+      "Route": "Plot04/TankRiverA"
+    },
+    "Decor_RiverGallery_03": {
+      "Distance": 23.446156096849023,
+      "Route": "Plot01/TankRiverA"
+    },
+    "Decor_RiverGallery_04": {
+      "Distance": 23.446154998621967,
+      "Route": "Plot05/TankRiverA"
+    },
+    "Decor_StarterHall_01": {
+      "Distance": 11.013622518575717,
+      "Route": "Plot01/TankStarterC"
+    },
+    "Decor_StarterHall_02": {
+      "Distance": 12.499998092651367,
+      "Route": "Plot05/TankBrineA"
+    },
+    "Decor_StarterHall_03": {
+      "Distance": 3.2999954223632812,
+      "Route": "Plot04/TankRiverA"
+    },
+    "Decor_StarterHall_04": {
+      "Distance": 3.299999237060547,
+      "Route": "Plot01/TankDeepA"
+    }
+  },
+  "ExhibitCompatibility": [
+    {
+      "BodyDimensions": [
+        23.01600128173828,
+        7.106360084183755,
+        7.850893713817789
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.8668199579081226,
+      "MinRigidSampleMargin": 0.8668403299860938,
+      "Orbit": [
+        2.8,
+        0.33,
+        0.8076014196616998
+      ],
+      "Scale": 0.3833444281884249,
+      "SizeClass": "Large",
+      "Species": "MIREMAW",
+      "TankId": "TankApexA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        23.01600128173828,
+        7.106360084183755,
+        7.850893713817789
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.8668199579081226,
+      "MinRigidSampleMargin": 0.8668403299860938,
+      "Orbit": [
+        2.8,
+        0.33,
+        0.8076014196616998
+      ],
+      "Scale": 0.3833444281884249,
+      "SizeClass": "Small",
+      "Species": "MIREMAW",
+      "TankId": "TankApexA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        23.01600128173828,
+        7.106360084183755,
+        7.850893713817789
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.8668199579081226,
+      "MinRigidSampleMargin": 0.8668403299860938,
+      "Orbit": [
+        2.8,
+        0.33,
+        0.8076014196616998
+      ],
+      "Scale": 0.3833444281884249,
+      "SizeClass": "Standard",
+      "Species": "MIREMAW",
+      "TankId": "TankApexA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.3279998779296878,
+        1.4950778247250547,
+        1.0937680286210834
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5110485670570022,
+      "Orbit": [
+        2.6984357694293215,
+        0.36,
+        0.4984354833270267
+      ],
+      "Scale": 0.8762618251131546,
+      "SizeClass": "Large",
+      "Species": "GLOWGILL",
+      "TankId": "TankBrineA",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        2.433599910736084,
+        1.0932756593301962,
+        0.7998178709291671
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6256459641224894,
+      "Orbit": [
+        3.169168707655186,
+        0.36,
+        0.9691684215528912
+      ],
+      "Scale": 0.6407664596139943,
+      "SizeClass": "Small",
+      "Species": "GLOWGILL",
+      "TankId": "TankBrineA",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        3.119999885559082,
+        1.4016354606797388,
+        1.0254075268322655
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5455735402538706,
+      "Orbit": [
+        2.807908545760918,
+        0.36,
+        0.6079082596586233
+      ],
+      "Scale": 0.8214954610435824,
+      "SizeClass": "Standard",
+      "Species": "GLOWGILL",
+      "TankId": "TankBrineA",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        3.3279998779296878,
+        0.9254047612734767,
+        0.48820327350564174
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.6283054114728819,
+      "Orbit": [
+        2.7681912224092655,
+        0.36,
+        0.5681909363069709
+      ],
+      "Scale": 0.6945165277166894,
+      "SizeClass": "Large",
+      "Species": "NEEDLEFIN",
+      "TankId": "TankBrineA",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        2.433599910736084,
+        0.6767022316812298,
+        0.3569986437510005
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.7388341364599209,
+      "Orbit": [
+        3.2201773826467703,
+        0.36,
+        1.0201770965444754
+      ],
+      "Scale": 0.5078652108928291,
+      "SizeClass": "Small",
+      "Species": "NEEDLEFIN",
+      "TankId": "TankBrineA",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        3.119999885559082,
+        0.8675669636938843,
+        0.4576905689115391
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6646253418433565,
+      "Orbit": [
+        2.873304282929616,
+        0.36,
+        0.673303996827321
+      ],
+      "Scale": 0.6511092447343962,
+      "SizeClass": "Standard",
+      "Species": "NEEDLEFIN",
+      "TankId": "TankBrineA",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        3.3279998779296878,
+        1.4950778247250547,
+        1.0937680286210834
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5110485670570022,
+      "Orbit": [
+        2.6984357694293215,
+        0.36,
+        0.4984354833270267
+      ],
+      "Scale": 0.8762618251131546,
+      "SizeClass": "Large",
+      "Species": "GLOWGILL",
+      "TankId": "TankBrineB",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        2.433599910736084,
+        1.0932756593301962,
+        0.7998178709291671
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6256459641224894,
+      "Orbit": [
+        3.169168707655186,
+        0.36,
+        0.9691684215528912
+      ],
+      "Scale": 0.6407664596139943,
+      "SizeClass": "Small",
+      "Species": "GLOWGILL",
+      "TankId": "TankBrineB",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        3.119999885559082,
+        1.4016354606797388,
+        1.0254075268322655
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5455735402538706,
+      "Orbit": [
+        2.807908545760918,
+        0.36,
+        0.6079082596586233
+      ],
+      "Scale": 0.8214954610435824,
+      "SizeClass": "Standard",
+      "Species": "GLOWGILL",
+      "TankId": "TankBrineB",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        3.3279998779296878,
+        0.9254047612734767,
+        0.48820327350564174
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.6283054114728819,
+      "Orbit": [
+        2.7681912224092655,
+        0.36,
+        0.5681909363069709
+      ],
+      "Scale": 0.6945165277166894,
+      "SizeClass": "Large",
+      "Species": "NEEDLEFIN",
+      "TankId": "TankBrineB",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        2.433599910736084,
+        0.6767022316812298,
+        0.3569986437510005
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.7388341364599209,
+      "Orbit": [
+        3.2201773826467703,
+        0.36,
+        1.0201770965444754
+      ],
+      "Scale": 0.5078652108928291,
+      "SizeClass": "Small",
+      "Species": "NEEDLEFIN",
+      "TankId": "TankBrineB",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        3.119999885559082,
+        0.8675669636938843,
+        0.4576905689115391
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6646253418433565,
+      "Orbit": [
+        2.873304282929616,
+        0.36,
+        0.673303996827321
+      ],
+      "Scale": 0.6511092447343962,
+      "SizeClass": "Standard",
+      "Species": "NEEDLEFIN",
+      "TankId": "TankBrineB",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        5.247999877929687,
+        2.203001586796825,
+        2.2976699947995707
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6122530473326102,
+      "Orbit": [
+        3.4355284982071335,
+        0.36,
+        0.8855283074722703
+      ],
+      "Scale": 1.1669377760261814,
+      "SizeClass": "Large",
+      "Species": "ANCHORJAW",
+      "TankId": "TankDeepA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.837599910736084,
+        1.6109449103451783,
+        1.6801711836971862
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999964,
+      "MinRigidSampleMargin": 0.7780148419823234,
+      "Orbit": [
+        4.205355239943964,
+        0.36,
+        1.6553550492091005
+      ],
+      "Scale": 0.8533232487191452,
+      "SizeClass": "Small",
+      "Species": "ANCHORJAW",
+      "TankId": "TankDeepA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        4.919999885559082,
+        2.0653139876220235,
+        2.1540656201245976
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6627440349858924,
+      "Orbit": [
+        3.6145579730296524,
+        0.36,
+        1.0645577822947891
+      ],
+      "Scale": 1.0940041650245451,
+      "SizeClass": "Standard",
+      "Species": "ANCHORJAW",
+      "TankId": "TankDeepA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        5.247999877929687,
+        2.3576227552428533,
+        1.7247880682789236
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.7176781577007358,
+      "Orbit": [
+        3.5379177016277303,
+        0.36,
+        0.9879175108928672
+      ],
+      "Scale": 1.3817975119906052,
+      "SizeClass": "Large",
+      "Species": "GLOWGILL",
+      "TankId": "TankDeepA",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        3.8375999107360843,
+        1.7240116397713365,
+        1.261251274928963
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999964,
+      "MinRigidSampleMargin": 0.875001540570935,
+      "Orbit": [
+        4.280227344945275,
+        0.36,
+        1.7302271542104113
+      ],
+      "Scale": 1.0104394306431301,
+      "SizeClass": "Small",
+      "Species": "GLOWGILL",
+      "TankId": "TankDeepA",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        4.919999885559082,
+        2.2102713330401746,
+        1.6169888140114907
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999964,
+      "MinRigidSampleMargin": 0.7686153380158456,
+      "Orbit": [
+        3.7105478512364622,
+        0.36,
+        1.1605476605015985
+      ],
+      "Scale": 1.2954351674911924,
+      "SizeClass": "Standard",
+      "Species": "GLOWGILL",
+      "TankId": "TankDeepA",
+      "Water": "Saltwater"
+    },
+    {
+      "BodyDimensions": [
+        3.3279998779296878,
+        1.3970253777580157,
+        1.4570590015395057
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.4547530776415516,
+      "Orbit": [
+        2.633506031546117,
+        0.36,
+        0.43350574544382214
+      ],
+      "Scale": 0.7400093114519515,
+      "SizeClass": "Large",
+      "Species": "ANCHORJAW",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.433599910736084,
+        1.0215748074855489,
+        1.0654743948757632
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5689939177146226,
+      "Orbit": [
+        3.121688836828093,
+        0.36,
+        0.921688550725798
+      ],
+      "Scale": 0.5411318089992394,
+      "SizeClass": "Small",
+      "Species": "ANCHORJAW",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.119999885559082,
+        1.3097112916481397,
+        1.3659928139432864
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.4871247466476525,
+      "Orbit": [
+        2.747036916495414,
+        0.36,
+        0.547036630393119
+      ],
+      "Scale": 0.6937587294862044,
+      "SizeClass": "Standard",
+      "Species": "ANCHORJAW",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.3279998779296878,
+        1.8313318965135512,
+        1.5725271172121744
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.43913004589697735,
+      "Orbit": [
+        2.609590948075255,
+        0.36,
+        0.40959066197296023
+      ],
+      "Scale": 0.8117073061805192,
+      "SizeClass": "Large",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.433599910736084,
+        1.3391614493255342,
+        1.1499104544614023
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.5526829904293304,
+      "Orbit": [
+        3.104200932040025,
+        0.36,
+        0.9042006459377302
+      ],
+      "Scale": 0.5935609676445046,
+      "SizeClass": "Small",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.119999885559082,
+        1.7168736529814541,
+        1.4742441723864133
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.4707142161385214,
+      "Orbit": [
+        2.7246165257414807,
+        0.36,
+        0.5246162396391859
+      ],
+      "Scale": 0.7609755995442367,
+      "SizeClass": "Standard",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.3279998779296878,
+        1.0815999493069122,
+        1.1160602286324515
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.5072713428085409,
+      "Orbit": [
+        2.6949237236375505,
+        0.36,
+        0.4949234375352559
+      ],
+      "Scale": 0.9244444350254387,
+      "SizeClass": "Large",
+      "Species": "DARTFIN",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.433599910736084,
+        0.7909199629306793,
+        0.8161190421874801
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6219711263498993,
+      "Orbit": [
+        3.1666005241699535,
+        0.36,
+        0.9666002380676587
+      ],
+      "Scale": 0.6759999931123519,
+      "SizeClass": "Small",
+      "Species": "DARTFIN",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.119999885559082,
+        1.01399995247523,
+        1.0463064643429232
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.5418464289353055,
+      "Orbit": [
+        2.8046160028311324,
+        0.36,
+        0.6046157167288378
+      ],
+      "Scale": 0.8666666578363487,
+      "SizeClass": "Standard",
+      "Species": "DARTFIN",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.327999877929688,
+        1.4940254598317184,
+        1.1870967250937876
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.4958847897157084,
+      "Orbit": [
+        2.683309653159846,
+        0.36,
+        0.4833093670575511
+      ],
+      "Scale": 1.0735482981797975,
+      "SizeClass": "Large",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.433599910736084,
+        1.092506117501944,
+        0.868064480224832
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6102684450091431,
+      "Orbit": [
+        3.158107735133132,
+        0.36,
+        0.9581074490308371
+      ],
+      "Scale": 0.7850321930439768,
+      "SizeClass": "Small",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.1199998855590816,
+        1.4006488685922356,
+        1.1129031797754256
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5294568919173823,
+      "Orbit": [
+        2.793727811758285,
+        0.36,
+        0.5937275256559903
+      ],
+      "Scale": 1.0064515295435599,
+      "SizeClass": "Standard",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.9091992369847834,
+        2.3970001792907714,
+        0.4277116348366572
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.3500000000000002,
+      "MinRigidSampleMargin": 0.7040412075548368,
+      "Orbit": [
+        3.471739109903431,
+        0.36,
+        1.2717388238011362
+      ],
+      "Scale": 0.5615291715979966,
+      "SizeClass": "Large",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.9091992369847834,
+        2.3970001792907714,
+        0.4277116348366572
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.3500000000000002,
+      "MinRigidSampleMargin": 0.7040412075548368,
+      "Orbit": [
+        3.471739109903431,
+        0.36,
+        1.2717388238011362
+      ],
+      "Scale": 0.5615291715979966,
+      "SizeClass": "Small",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.9091992369847834,
+        2.3970001792907714,
+        0.4277116348366572
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.3500000000000002,
+      "MinRigidSampleMargin": 0.7040412075548368,
+      "Orbit": [
+        3.471739109903431,
+        0.36,
+        1.2717388238011362
+      ],
+      "Scale": 0.5615291715979966,
+      "SizeClass": "Standard",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankReefA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.3279998779296878,
+        1.3970253777580157,
+        1.4570590015395057
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.4547530776415516,
+      "Orbit": [
+        2.633506031546117,
+        0.36,
+        0.43350574544382214
+      ],
+      "Scale": 0.7400093114519515,
+      "SizeClass": "Large",
+      "Species": "ANCHORJAW",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.433599910736084,
+        1.0215748074855489,
+        1.0654743948757632
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5689939177146226,
+      "Orbit": [
+        3.121688836828093,
+        0.36,
+        0.921688550725798
+      ],
+      "Scale": 0.5411318089992394,
+      "SizeClass": "Small",
+      "Species": "ANCHORJAW",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.119999885559082,
+        1.3097112916481397,
+        1.3659928139432864
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.4871247466476525,
+      "Orbit": [
+        2.747036916495414,
+        0.36,
+        0.547036630393119
+      ],
+      "Scale": 0.6937587294862044,
+      "SizeClass": "Standard",
+      "Species": "ANCHORJAW",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.3279998779296878,
+        1.8313318965135512,
+        1.5725271172121744
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.43913004589697735,
+      "Orbit": [
+        2.609590948075255,
+        0.36,
+        0.40959066197296023
+      ],
+      "Scale": 0.8117073061805192,
+      "SizeClass": "Large",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.433599910736084,
+        1.3391614493255342,
+        1.1499104544614023
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.5526829904293304,
+      "Orbit": [
+        3.104200932040025,
+        0.36,
+        0.9042006459377302
+      ],
+      "Scale": 0.5935609676445046,
+      "SizeClass": "Small",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.119999885559082,
+        1.7168736529814541,
+        1.4742441723864133
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.4707142161385214,
+      "Orbit": [
+        2.7246165257414807,
+        0.36,
+        0.5246162396391859
+      ],
+      "Scale": 0.7609755995442367,
+      "SizeClass": "Standard",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.3279998779296878,
+        1.0815999493069122,
+        1.1160602286324515
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.5072713428085409,
+      "Orbit": [
+        2.6949237236375505,
+        0.36,
+        0.4949234375352559
+      ],
+      "Scale": 0.9244444350254387,
+      "SizeClass": "Large",
+      "Species": "DARTFIN",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.433599910736084,
+        0.7909199629306793,
+        0.8161190421874801
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6219711263498993,
+      "Orbit": [
+        3.1666005241699535,
+        0.36,
+        0.9666002380676587
+      ],
+      "Scale": 0.6759999931123519,
+      "SizeClass": "Small",
+      "Species": "DARTFIN",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.119999885559082,
+        1.01399995247523,
+        1.0463064643429232
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.5418464289353055,
+      "Orbit": [
+        2.8046160028311324,
+        0.36,
+        0.6046157167288378
+      ],
+      "Scale": 0.8666666578363487,
+      "SizeClass": "Standard",
+      "Species": "DARTFIN",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.327999877929688,
+        1.4940254598317184,
+        1.1870967250937876
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.4958847897157084,
+      "Orbit": [
+        2.683309653159846,
+        0.36,
+        0.4833093670575511
+      ],
+      "Scale": 1.0735482981797975,
+      "SizeClass": "Large",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.433599910736084,
+        1.092506117501944,
+        0.868064480224832
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6102684450091431,
+      "Orbit": [
+        3.158107735133132,
+        0.36,
+        0.9581074490308371
+      ],
+      "Scale": 0.7850321930439768,
+      "SizeClass": "Small",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.1199998855590816,
+        1.4006488685922356,
+        1.1129031797754256
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5294568919173823,
+      "Orbit": [
+        2.793727811758285,
+        0.36,
+        0.5937275256559903
+      ],
+      "Scale": 1.0064515295435599,
+      "SizeClass": "Standard",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.9091992369847834,
+        2.3970001792907714,
+        0.4277116348366572
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.3500000000000002,
+      "MinRigidSampleMargin": 0.7040412075548368,
+      "Orbit": [
+        3.471739109903431,
+        0.36,
+        1.2717388238011362
+      ],
+      "Scale": 0.5615291715979966,
+      "SizeClass": "Large",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.9091992369847834,
+        2.3970001792907714,
+        0.4277116348366572
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.3500000000000002,
+      "MinRigidSampleMargin": 0.7040412075548368,
+      "Orbit": [
+        3.471739109903431,
+        0.36,
+        1.2717388238011362
+      ],
+      "Scale": 0.5615291715979966,
+      "SizeClass": "Small",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.9091992369847834,
+        2.3970001792907714,
+        0.4277116348366572
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.3500000000000002,
+      "MinRigidSampleMargin": 0.7040412075548368,
+      "Orbit": [
+        3.471739109903431,
+        0.36,
+        1.2717388238011362
+      ],
+      "Scale": 0.5615291715979966,
+      "SizeClass": "Standard",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankReefB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        4.927999877929689,
+        2.0686722186236906,
+        2.1575681625895604
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5806717449157239,
+      "Orbit": [
+        3.410191595270588,
+        0.36,
+        0.8101912138008617
+      ],
+      "Scale": 1.0957830319304767,
+      "SizeClass": "Large",
+      "Species": "ANCHORJAW",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.6035999107360843,
+        1.5127165598685735,
+        1.577721718893616
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.7379000252458612,
+      "Orbit": [
+        4.13307768093161,
+        0.36,
+        1.5330772994618833
+      ],
+      "Scale": 0.801291342099161,
+      "SizeClass": "Small",
+      "Species": "ANCHORJAW",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        4.619999885559082,
+        1.9393802049597093,
+        2.0227201524277123
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6281933829863697,
+      "Orbit": [
+        3.5783046384475705,
+        0.36,
+        0.9783042569778441
+      ],
+      "Scale": 1.0272965924348216,
+      "SizeClass": "Standard",
+      "Species": "ANCHORJAW",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        4.8684305326942185,
+        2.6790001344680783,
+        2.3004024374207375
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5628310528943135,
+      "Orbit": [
+        3.407721176046997,
+        0.36,
+        0.8077207945772705
+      ],
+      "Scale": 1.1874221087647843,
+      "SizeClass": "Large",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.6035999107360843,
+        1.982989092809037,
+        1.702752039384416
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.7122349176261218,
+      "Orbit": [
+        4.107182129302426,
+        0.36,
+        1.5071817478326999
+      ],
+      "Scale": 0.8789268279407508,
+      "SizeClass": "Small",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        4.619999885559082,
+        2.542293708729534,
+        2.183015435108225
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6001178303584274,
+      "Orbit": [
+        3.5451052132819507,
+        0.36,
+        0.9451048318122243
+      ],
+      "Scale": 1.126829266590706,
+      "SizeClass": "Standard",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        4.927999877929688,
+        1.6015999440087214,
+        1.6526276659253836
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6710965975141963,
+      "Orbit": [
+        3.501137025027513,
+        0.36,
+        0.9011366435577864
+      ],
+      "Scale": 1.3688888912436405,
+      "SizeClass": "Large",
+      "Species": "DARTFIN",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.6035999107360843,
+        1.1711699590563776,
+        1.2084839807079366
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999964,
+      "MinRigidSampleMargin": 0.822334449746065,
+      "Orbit": [
+        4.199581526441361,
+        0.36,
+        1.599581144971634
+      ],
+      "Scale": 1.001000001721912,
+      "SizeClass": "Small",
+      "Species": "DARTFIN",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        4.619999885559082,
+        1.5014999475081763,
+        1.549338436805047
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.7184583870816632,
+      "Orbit": [
+        3.663565978844687,
+        0.36,
+        1.0635655973749603
+      ],
+      "Scale": 1.283333335540913,
+      "SizeClass": "Standard",
+      "Species": "DARTFIN",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        4.927999877929688,
+        2.212306957251068,
+        1.7578163253996708
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6508068880837912,
+      "Orbit": [
+        3.483939266615334,
+        0.36,
+        0.8839388851456077
+      ],
+      "Scale": 1.5896773066208145,
+      "SizeClass": "Large",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        3.6035999107360843,
+        1.6177494624898436,
+        1.2854031879485093
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3499999999999992,
+      "MinRigidSampleMargin": 0.8036878071222773,
+      "Orbit": [
+        4.187005665602456,
+        0.36,
+        1.5870052841327285
+      ],
+      "Scale": 1.1624515304664707,
+      "SizeClass": "Small",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        4.619999885559082,
+        2.074037772422876,
+        1.6479528050621912
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6989642843723285,
+      "Orbit": [
+        3.64744308033327,
+        0.36,
+        1.0474426988635432
+      ],
+      "Scale": 1.4903224749570134,
+      "SizeClass": "Standard",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.1338108594226086,
+        2.6790001344680783,
+        0.478030638938041
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.34999999999999964,
+      "MinRigidSampleMargin": 0.8854809936588527,
+      "Orbit": [
+        5.006649693250972,
+        0.36,
+        2.4066493117812446
+      ],
+      "Scale": 0.6275914116384786,
+      "SizeClass": "Large",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.1338108594226086,
+        2.6790001344680783,
+        0.478030638938041
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.34999999999999964,
+      "MinRigidSampleMargin": 0.8854809936588527,
+      "Orbit": [
+        5.006649693250972,
+        0.36,
+        2.4066493117812446
+      ],
+      "Scale": 0.6275914116384786,
+      "SizeClass": "Small",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.1338108594226086,
+        2.6790001344680783,
+        0.478030638938041
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.34999999999999964,
+      "MinRigidSampleMargin": 0.8854809936588527,
+      "Orbit": [
+        5.006649693250972,
+        0.36,
+        2.4066493117812446
+      ],
+      "Scale": 0.6275914116384786,
+      "SizeClass": "Standard",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankRiverA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.965599910736084,
+        0.8251181065323391,
+        0.8605754652686225
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5218047054679722,
+      "Orbit": [
+        2.1771332896499427,
+        0.36,
+        0.6771330512313637
+      ],
+      "Scale": 0.43706799575927086,
+      "SizeClass": "Small",
+      "Species": "ANCHORJAW",
+      "TankId": "TankStarterA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.519999885559082,
+        1.0578437263235116,
+        1.103301878549516
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.44893948779497705,
+      "Orbit": [
+        1.874529818177808,
+        0.36,
+        0.37452957975922907
+      ],
+      "Scale": 0.5603435843067575,
+      "SizeClass": "Standard",
+      "Species": "ANCHORJAW",
+      "TankId": "TankStarterA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.965599910736084,
+        1.0816303919321333,
+        0.9287738204921969
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5086354603014926,
+      "Orbit": [
+        2.1630084435983212,
+        0.36,
+        0.6630082051797422
+      ],
+      "Scale": 0.47941462352600617,
+      "SizeClass": "Small",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankStarterA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.519999885559082,
+        1.386705630682222,
+        1.1907356672976883
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.43584905286719544,
+      "Orbit": [
+        1.8564210411885496,
+        0.36,
+        0.35642080276997057
+      ],
+      "Scale": 0.6146341327256489,
+      "SizeClass": "Standard",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankStarterA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.6879998779296876,
+        0.8735999514261883,
+        0.9014332537152787
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.4615168260945519,
+      "Orbit": [
+        1.8324383935448227,
+        0.36,
+        0.33243815512624353
+      ],
+      "Scale": 0.7466666525381579,
+      "SizeClass": "Large",
+      "Species": "DARTFIN",
+      "TankId": "TankStarterA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.9655999107360838,
+        0.6388199644804001,
+        0.6591730667792975
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.5644083235712516,
+      "Orbit": [
+        2.2134081137246473,
+        0.36,
+        0.7134078753060685
+      ],
+      "Scale": 0.5459999896685279,
+      "SizeClass": "Small",
+      "Species": "DARTFIN",
+      "TankId": "TankStarterA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.519999885559082,
+        0.8189999544620515,
+        0.8450936753580738
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.492045806797339,
+      "Orbit": [
+        1.9210360028889677,
+        0.36,
+        0.42103576447038893
+      ],
+      "Scale": 0.699999986754523,
+      "SizeClass": "Standard",
+      "Species": "DARTFIN",
+      "TankId": "TankStarterA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.6879998779296876,
+        1.2067128608639783,
+        0.958808884971434
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.4522430199719003,
+      "Orbit": [
+        1.823057798240908,
+        0.36,
+        0.32305755982232875
+      ],
+      "Scale": 0.8670966948033905,
+      "SizeClass": "Large",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankStarterA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.965599910736084,
+        0.8824087795067841,
+        0.7011289971353611
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.5550918725232377,
+      "Orbit": [
+        2.2065485534086595,
+        0.36,
+        0.7065483149900808
+      ],
+      "Scale": 0.6340644580749792,
+      "SizeClass": "Small",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankStarterA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.519999885559082,
+        1.1312933070599795,
+        0.8988833296607194
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.48243939025333193,
+      "Orbit": [
+        1.9122416947915477,
+        0.36,
+        0.4122414563729687
+      ],
+      "Scale": 0.8129031513781785,
+      "SizeClass": "Standard",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankStarterA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.4974109650065908,
+        1.8799998879432678,
+        0.3354600606675237
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6341982738960965,
+      "Orbit": [
+        2.4827366533644186,
+        0.36,
+        0.9827364149458396
+      ],
+      "Scale": 0.4404149773545134,
+      "SizeClass": "Small",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankStarterA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.4974109650065908,
+        1.8799998879432678,
+        0.3354600606675237
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6341982738960965,
+      "Orbit": [
+        2.4827366533644186,
+        0.36,
+        0.9827364149458396
+      ],
+      "Scale": 0.4404149773545134,
+      "SizeClass": "Standard",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankStarterA",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.965599910736084,
+        0.8251181065323391,
+        0.8605754652686225
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5218047054679722,
+      "Orbit": [
+        2.1771332896499427,
+        0.36,
+        0.6771330512313637
+      ],
+      "Scale": 0.43706799575927086,
+      "SizeClass": "Small",
+      "Species": "ANCHORJAW",
+      "TankId": "TankStarterB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.519999885559082,
+        1.0578437263235116,
+        1.103301878549516
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.44893948779497705,
+      "Orbit": [
+        1.874529818177808,
+        0.36,
+        0.37452957975922907
+      ],
+      "Scale": 0.5603435843067575,
+      "SizeClass": "Standard",
+      "Species": "ANCHORJAW",
+      "TankId": "TankStarterB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.965599910736084,
+        1.0816303919321333,
+        0.9287738204921969
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5086354603014926,
+      "Orbit": [
+        2.1630084435983212,
+        0.36,
+        0.6630082051797422
+      ],
+      "Scale": 0.47941462352600617,
+      "SizeClass": "Small",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankStarterB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.519999885559082,
+        1.386705630682222,
+        1.1907356672976883
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.43584905286719544,
+      "Orbit": [
+        1.8564210411885496,
+        0.36,
+        0.35642080276997057
+      ],
+      "Scale": 0.6146341327256489,
+      "SizeClass": "Standard",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankStarterB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.6879998779296876,
+        0.8735999514261883,
+        0.9014332537152787
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.4615168260945519,
+      "Orbit": [
+        1.8324383935448227,
+        0.36,
+        0.33243815512624353
+      ],
+      "Scale": 0.7466666525381579,
+      "SizeClass": "Large",
+      "Species": "DARTFIN",
+      "TankId": "TankStarterB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.9655999107360838,
+        0.6388199644804001,
+        0.6591730667792975
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.5644083235712516,
+      "Orbit": [
+        2.2134081137246473,
+        0.36,
+        0.7134078753060685
+      ],
+      "Scale": 0.5459999896685279,
+      "SizeClass": "Small",
+      "Species": "DARTFIN",
+      "TankId": "TankStarterB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.519999885559082,
+        0.8189999544620515,
+        0.8450936753580738
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.492045806797339,
+      "Orbit": [
+        1.9210360028889677,
+        0.36,
+        0.42103576447038893
+      ],
+      "Scale": 0.699999986754523,
+      "SizeClass": "Standard",
+      "Species": "DARTFIN",
+      "TankId": "TankStarterB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.6879998779296876,
+        1.2067128608639783,
+        0.958808884971434
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.4522430199719003,
+      "Orbit": [
+        1.823057798240908,
+        0.36,
+        0.32305755982232875
+      ],
+      "Scale": 0.8670966948033905,
+      "SizeClass": "Large",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankStarterB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.965599910736084,
+        0.8824087795067841,
+        0.7011289971353611
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.5550918725232377,
+      "Orbit": [
+        2.2065485534086595,
+        0.36,
+        0.7065483149900808
+      ],
+      "Scale": 0.6340644580749792,
+      "SizeClass": "Small",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankStarterB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.519999885559082,
+        1.1312933070599795,
+        0.8988833296607194
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.48243939025333193,
+      "Orbit": [
+        1.9122416947915477,
+        0.36,
+        0.4122414563729687
+      ],
+      "Scale": 0.8129031513781785,
+      "SizeClass": "Standard",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankStarterB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.4974109650065908,
+        1.8799998879432678,
+        0.3354600606675237
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6341982738960965,
+      "Orbit": [
+        2.4827366533644186,
+        0.36,
+        0.9827364149458396
+      ],
+      "Scale": 0.4404149773545134,
+      "SizeClass": "Small",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankStarterB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.4974109650065908,
+        1.8799998879432678,
+        0.3354600606675237
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6341982738960965,
+      "Orbit": [
+        2.4827366533644186,
+        0.36,
+        0.9827364149458396
+      ],
+      "Scale": 0.4404149773545134,
+      "SizeClass": "Standard",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankStarterB",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.965599910736084,
+        0.8251181065323391,
+        0.8605754652686225
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5218047054679722,
+      "Orbit": [
+        2.1771332896499427,
+        0.36,
+        0.6771330512313637
+      ],
+      "Scale": 0.43706799575927086,
+      "SizeClass": "Small",
+      "Species": "ANCHORJAW",
+      "TankId": "TankStarterC",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.519999885559082,
+        1.0578437263235116,
+        1.103301878549516
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.44893948779497705,
+      "Orbit": [
+        1.874529818177808,
+        0.36,
+        0.37452957975922907
+      ],
+      "Scale": 0.5603435843067575,
+      "SizeClass": "Standard",
+      "Species": "ANCHORJAW",
+      "TankId": "TankStarterC",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.965599910736084,
+        1.0816303919321333,
+        0.9287738204921969
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.5086354603014926,
+      "Orbit": [
+        2.1630084435983212,
+        0.36,
+        0.6630082051797422
+      ],
+      "Scale": 0.47941462352600617,
+      "SizeClass": "Small",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankStarterC",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.519999885559082,
+        1.386705630682222,
+        1.1907356672976883
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.43584905286719544,
+      "Orbit": [
+        1.8564210411885496,
+        0.36,
+        0.35642080276997057
+      ],
+      "Scale": 0.6146341327256489,
+      "SizeClass": "Standard",
+      "Species": "BRISTLEBACK",
+      "TankId": "TankStarterC",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.6879998779296876,
+        0.8735999514261883,
+        0.9014332537152787
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.4615168260945519,
+      "Orbit": [
+        1.8324383935448227,
+        0.36,
+        0.33243815512624353
+      ],
+      "Scale": 0.7466666525381579,
+      "SizeClass": "Large",
+      "Species": "DARTFIN",
+      "TankId": "TankStarterC",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.9655999107360838,
+        0.6388199644804001,
+        0.6591730667792975
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.5644083235712516,
+      "Orbit": [
+        2.2134081137246473,
+        0.36,
+        0.7134078753060685
+      ],
+      "Scale": 0.5459999896685279,
+      "SizeClass": "Small",
+      "Species": "DARTFIN",
+      "TankId": "TankStarterC",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.519999885559082,
+        0.8189999544620515,
+        0.8450936753580738
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.492045806797339,
+      "Orbit": [
+        1.9210360028889677,
+        0.36,
+        0.42103576447038893
+      ],
+      "Scale": 0.699999986754523,
+      "SizeClass": "Standard",
+      "Species": "DARTFIN",
+      "TankId": "TankStarterC",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.6879998779296876,
+        1.2067128608639783,
+        0.958808884971434
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.4522430199719003,
+      "Orbit": [
+        1.823057798240908,
+        0.36,
+        0.32305755982232875
+      ],
+      "Scale": 0.8670966948033905,
+      "SizeClass": "Large",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankStarterC",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.965599910736084,
+        0.8824087795067841,
+        0.7011289971353611
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.34999999999999987,
+      "MinRigidSampleMargin": 0.5550918725232377,
+      "Orbit": [
+        2.2065485534086595,
+        0.36,
+        0.7065483149900808
+      ],
+      "Scale": 0.6340644580749792,
+      "SizeClass": "Small",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankStarterC",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        2.519999885559082,
+        1.1312933070599795,
+        0.8988833296607194
+      ],
+      "EncounterEnabled": true,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.48243939025333193,
+      "Orbit": [
+        1.9122416947915477,
+        0.36,
+        0.4122414563729687
+      ],
+      "Scale": 0.8129031513781785,
+      "SizeClass": "Standard",
+      "Species": "PEBBLEFIN",
+      "TankId": "TankStarterC",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.4974109650065908,
+        1.8799998879432678,
+        0.3354600606675237
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6341982738960965,
+      "Orbit": [
+        2.4827366533644186,
+        0.36,
+        0.9827364149458396
+      ],
+      "Scale": 0.4404149773545134,
+      "SizeClass": "Small",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankStarterC",
+      "Water": "Freshwater"
+    },
+    {
+      "BodyDimensions": [
+        1.4974109650065908,
+        1.8799998879432678,
+        0.3354600606675237
+      ],
+      "EncounterEnabled": false,
+      "MinContinuousRigidBound": 0.3500000000000001,
+      "MinRigidSampleMargin": 0.6341982738960965,
+      "Orbit": [
+        2.4827366533644186,
+        0.36,
+        0.9827364149458396
+      ],
+      "Scale": 0.4404149773545134,
+      "SizeClass": "Standard",
+      "Species": "ZEBRAANGELFISH",
+      "TankId": "TankStarterC",
+      "Water": "Freshwater"
+    }
+  ],
+  "FloorCollisionTopsLocal": {
+    "FloorCollision": 0.10000252723693848,
+    "PlotFloorCollision": 0.04000496864318848
+  },
+  "KnownDecorConflicts": {
+    "Decor_BrineGallery_03": {
+      "Distance": 0.2999992370605469,
+      "Route": "Plot01/TankDeepA"
+    },
+    "Decor_ReefWing_04": {
+      "Distance": 0.2999992370605469,
+      "Route": "Plot02/TankRiverA"
+    }
+  },
+  "MinPhysicalBlocker": "WallCollision:Collision",
+  "MinPhysicalHorizontalClearance": 1.075000286102295,
+  "MinPhysicalRoute": "Plot04/TankDeepA",
+  "NativeMinByTank": {
+    "TankApexA": {
+      "Distance": 1.949995994567871,
+      "Route": "Plot04/TankApexA"
+    },
+    "TankBrineA": {
+      "Distance": 1.9499893188476562,
+      "Route": "Plot01/TankBrineA"
+    },
+    "TankBrineB": {
+      "Distance": 1.950002670288086,
+      "Route": "Plot04/TankBrineB"
+    },
+    "TankDeepA": {
+      "Distance": 1.075000286102295,
+      "Route": "Plot04/TankDeepA"
+    },
+    "TankReefA": {
+      "Distance": 1.9499893188476562,
+      "Route": "Plot01/TankReefA"
+    },
+    "TankReefB": {
+      "Distance": 1.950002670288086,
+      "Route": "Plot05/TankReefB"
+    },
+    "TankRiverA": {
+      "Distance": 1.0750041007995605,
+      "Route": "Plot04/TankRiverA"
+    },
+    "TankStarterA": {
+      "Distance": 1.949988842010498,
+      "Route": "Plot06/TankStarterA"
+    },
+    "TankStarterB": {
+      "Distance": 1.949988842010498,
+      "Route": "Plot04/TankStarterB"
+    },
+    "TankStarterC": {
+      "Distance": 1.949988842010498,
+      "Route": "Plot06/TankStarterC"
+    }
+  },
+  "PhysicalBelowPoint9": 0,
+  "PlotFloorY": 3.34,
+  "PlotMarkerLocal": {
+    "AquariumContractor": [
+      10,
+      2.9999964237213135,
+      -36
+    ],
+    "BuildTerminal": [
+      -9.25,
+      0.18000435829162598,
+      -30.75
+    ],
+    "Entrance": [
+      0,
+      0.18000435829162598,
+      -40.19999694824219
+    ],
+    "PlotSpawn": [
+      0,
+      3.1600000858306885,
+      -36.09999084472656
+    ],
+    "Register": [
+      10.399993896484375,
+      0.18000435829162598,
+      -27.300003051757812
+    ],
+    "VisitExit": [
+      0,
+      0.18000435829162598,
+      -39.59999084472656
+    ]
+  },
+  "PlotSize": [
+    72,
+    12,
+    82
+  ],
+  "Plots": {
+    "Plot01": {
+      "Accent": "Teal",
+      "Position": [
+        -78,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0
+    },
+    "Plot02": {
+      "Accent": "Golden",
+      "Position": [
+        0,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0
+    },
+    "Plot03": {
+      "Accent": "Blue",
+      "Position": [
+        78,
+        3.3399999141693115,
+        58
+      ],
+      "Yaw": 0
+    },
+    "Plot04": {
+      "Accent": "Mint",
+      "Position": [
+        -78,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180
+    },
+    "Plot05": {
+      "Accent": "Coral",
+      "Position": [
+        0,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180
+    },
+    "Plot06": {
+      "Accent": "Violet",
+      "Position": [
+        78,
+        3.3399999141693115,
+        -58
+      ],
+      "Yaw": 180
+    }
+  },
+  "ProposedRelocation": {
+    "Decor_BrineGallery_03": {
+      "MinDistanceToActualVisitorRoute": 7.499992370605469,
+      "MinDistanceToNativeSolid": 1.17498779296875,
+      "PlotLocal": [
+        31.5,
+        0.11999999731779099,
+        -19
+      ],
+      "Radius": 1.15,
+      "RoomLocal": [
+        7.5,
+        0.11999999731779099,
+        0
+      ]
+    },
+    "Decor_ReefWing_04": {
+      "MinDistanceToActualVisitorRoute": 7.5,
+      "MinDistanceToNativeSolid": 1.1749839782714844,
+      "PlotLocal": [
+        -31.5,
+        0.11999999731779099,
+        -19
+      ],
+      "Radius": 1.15,
+      "RoomLocal": [
+        -7.5,
+        0.11999999731779099,
+        0
+      ]
+    }
+  },
+  "Rooms": {
+    "ApexHall": {
+      "Center": [
+        0,
+        0,
+        15
+      ],
+      "Doors": {
+        "Front": {
+          "ClearWidth": 5.6,
+          "PlotLocalCenter": [
+            0,
+            0,
+            -5
+          ],
+          "RecommendedYRange": [
+            0.1,
+            6.36
+          ],
+          "RoomLocalCenter": [
+            0,
+            0,
+            -20
+          ]
+        }
+      },
+      "Footprint": [
+        -12,
+        12,
+        -5,
+        35
+      ],
+      "NominalSize": [
+        24,
+        12,
+        40
+      ],
+      "Sockets": {
+        "Decor_ApexHall_01": {
+          "Position": [
+            -10.5,
+            0.11999999731779099,
+            -18.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_ApexHall_02": {
+          "Position": [
+            10.5,
+            0.11999999731779099,
+            -18.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_ApexHall_03": {
+          "Position": [
+            -10.5,
+            0.11999999731779099,
+            18.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_ApexHall_04": {
+          "Position": [
+            10.5,
+            0.11999999731779099,
+            18.5
+          ],
+          "Radius": 1.15
+        }
+      },
+      "Tanks": {
+        "TankApexA": {
+          "FishBoundsCenterY": 6.199999904632568,
+          "FishBoundsDimensions": [
+            18.89999923706055,
+            9.499999809265137,
+            27.400000762939452
+          ],
+          "FishBoundsMaxY": 10.949999809265137,
+          "FishBoundsMinY": 1.45,
+          "NativeCollisionSize": [
+            20.14999923706055,
+            11.199999809265137,
+            28.500000762939454
+          ],
+          "Position": [
+            0,
+            0.11999999731779099,
+            3.200000047683716
+          ],
+          "Size": [
+            19.799999237060547,
+            11.199999809265137,
+            28.200000762939453
+          ],
+          "Template": "AquariumTank_Apex",
+          "Yaw": 0
+        }
+      }
+    },
+    "BrineGallery": {
+      "Center": [
+        24,
+        0,
+        -19
+      ],
+      "Doors": {
+        "Back": {
+          "ClearWidth": 5.6,
+          "PlotLocalCenter": [
+            24,
+            0,
+            -5
+          ],
+          "RecommendedYRange": [
+            0.1,
+            6.36
+          ],
+          "RoomLocalCenter": [
+            0,
+            0,
+            14
+          ]
+        },
+        "Left": {
+          "ClearWidth": 5.6,
+          "PlotLocalCenter": [
+            15,
+            0,
+            -19
+          ],
+          "RecommendedYRange": [
+            0.1,
+            6.36
+          ],
+          "RoomLocalCenter": [
+            -9,
+            0,
+            -0.0
+          ]
+        }
+      },
+      "Footprint": [
+        15,
+        33,
+        -33,
+        -5
+      ],
+      "NominalSize": [
+        18,
+        8,
+        28
+      ],
+      "Sockets": {
+        "Decor_BrineGallery_01": {
+          "Position": [
+            -7.5,
+            0.11999999731779099,
+            -12.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_BrineGallery_02": {
+          "Position": [
+            7.5,
+            0.11999999731779099,
+            -12.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_BrineGallery_03": {
+          "Position": [
+            -7.5,
+            0.11999999731779099,
+            12.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_BrineGallery_04": {
+          "Position": [
+            7.5,
+            0.11999999731779099,
+            12.5
+          ],
+          "Radius": 1.15
+        }
+      },
+      "Tanks": {
+        "TankBrineA": {
+          "FishBoundsCenterY": 4.000000095367431,
+          "FishBoundsDimensions": [
+            9.6,
+            5.100000190734863,
+            5.2
+          ],
+          "FishBoundsMaxY": 6.550000190734863,
+          "FishBoundsMinY": 1.45,
+          "NativeCollisionSize": [
+            10.85,
+            6.800000190734863,
+            6.3
+          ],
+          "Position": [
+            0,
+            0.11999999731779099,
+            7.5
+          ],
+          "Size": [
+            10.5,
+            6.800000190734863,
+            6
+          ],
+          "Template": "AquariumTank_SaltReef",
+          "Yaw": 0
+        },
+        "TankBrineB": {
+          "FishBoundsCenterY": 4.000000095367431,
+          "FishBoundsDimensions": [
+            9.6,
+            5.100000190734863,
+            5.2
+          ],
+          "FishBoundsMaxY": 6.550000190734863,
+          "FishBoundsMinY": 1.45,
+          "NativeCollisionSize": [
+            10.85,
+            6.800000190734863,
+            6.3
+          ],
+          "Position": [
+            0,
+            0.11999999731779099,
+            -7.5
+          ],
+          "Size": [
+            10.5,
+            6.800000190734863,
+            6
+          ],
+          "Template": "AquariumTank_SaltReef",
+          "Yaw": 180
+        }
+      }
+    },
+    "DeepDome": {
+      "Center": [
+        22.5,
+        0,
+        15
+      ],
+      "Doors": {
+        "Front": {
+          "ClearWidth": 5.6,
+          "PlotLocalCenter": [
+            24,
+            0,
+            -5
+          ],
+          "RecommendedYRange": [
+            0.1,
+            6.36
+          ],
+          "RoomLocalCenter": [
+            1.5,
+            0,
+            -20
+          ]
+        }
+      },
+      "Footprint": [
+        12,
+        33,
+        -5,
+        35
+      ],
+      "NominalSize": [
+        21,
+        8,
+        40
+      ],
+      "Sockets": {
+        "Decor_DeepDome_01": {
+          "Position": [
+            -9,
+            0.11999999731779099,
+            -18.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_DeepDome_02": {
+          "Position": [
+            9,
+            0.11999999731779099,
+            -18.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_DeepDome_03": {
+          "Position": [
+            -9,
+            0.11999999731779099,
+            18.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_DeepDome_04": {
+          "Position": [
+            9,
+            0.11999999731779099,
+            18.5
+          ],
+          "Radius": 1.15
+        }
+      },
+      "Tanks": {
+        "TankDeepA": {
+          "FishBoundsCenterY": 5.049999809265136,
+          "FishBoundsDimensions": [
+            13.299999809265136,
+            7.199999618530273,
+            8.2
+          ],
+          "FishBoundsMaxY": 8.649999618530273,
+          "FishBoundsMinY": 1.45,
+          "NativeCollisionSize": [
+            14.549999809265136,
+            8.899999618530273,
+            9.3
+          ],
+          "Position": [
+            0,
+            0.11999999731779099,
+            3.200000047683716
+          ],
+          "Size": [
+            14.199999809265137,
+            8.899999618530273,
+            9
+          ],
+          "Template": "AquariumTank_DeepDome",
+          "Yaw": 0
+        }
+      }
+    },
+    "ReefWing": {
+      "Center": [
+        -24,
+        0,
+        -19
+      ],
+      "Doors": {
+        "Back": {
+          "ClearWidth": 5.6,
+          "PlotLocalCenter": [
+            -24,
+            0,
+            -5
+          ],
+          "RecommendedYRange": [
+            0.1,
+            6.36
+          ],
+          "RoomLocalCenter": [
+            0,
+            0,
+            14
+          ]
+        },
+        "Right": {
+          "ClearWidth": 5.6,
+          "PlotLocalCenter": [
+            -15,
+            0,
+            -19
+          ],
+          "RecommendedYRange": [
+            0.1,
+            6.36
+          ],
+          "RoomLocalCenter": [
+            9,
+            0,
+            -0.0
+          ]
+        }
+      },
+      "Footprint": [
+        -33,
+        -15,
+        -33,
+        -5
+      ],
+      "NominalSize": [
+        18,
+        8,
+        28
+      ],
+      "Sockets": {
+        "Decor_ReefWing_01": {
+          "Position": [
+            -7.5,
+            0.11999999731779099,
+            -12.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_ReefWing_02": {
+          "Position": [
+            7.5,
+            0.11999999731779099,
+            -12.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_ReefWing_03": {
+          "Position": [
+            -7.5,
+            0.11999999731779099,
+            12.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_ReefWing_04": {
+          "Position": [
+            7.5,
+            0.11999999731779099,
+            12.5
+          ],
+          "Radius": 1.15
+        }
+      },
+      "Tanks": {
+        "TankReefA": {
+          "FishBoundsCenterY": 4.000000095367431,
+          "FishBoundsDimensions": [
+            9.6,
+            5.100000190734863,
+            5.2
+          ],
+          "FishBoundsMaxY": 6.550000190734863,
+          "FishBoundsMinY": 1.45,
+          "NativeCollisionSize": [
+            10.85,
+            6.800000190734863,
+            6.3
+          ],
+          "Position": [
+            0,
+            0.11999999731779099,
+            7.5
+          ],
+          "Size": [
+            10.5,
+            6.800000190734863,
+            6
+          ],
+          "Template": "AquariumTank_MediumFresh",
+          "Yaw": 0
+        },
+        "TankReefB": {
+          "FishBoundsCenterY": 4.000000095367431,
+          "FishBoundsDimensions": [
+            9.6,
+            5.100000190734863,
+            5.2
+          ],
+          "FishBoundsMaxY": 6.550000190734863,
+          "FishBoundsMinY": 1.45,
+          "NativeCollisionSize": [
+            10.85,
+            6.800000190734863,
+            6.3
+          ],
+          "Position": [
+            0,
+            0.11999999731779099,
+            -7.5
+          ],
+          "Size": [
+            10.5,
+            6.800000190734863,
+            6
+          ],
+          "Template": "AquariumTank_MediumFresh",
+          "Yaw": 180
+        }
+      }
+    },
+    "RiverGallery": {
+      "Center": [
+        -22.5,
+        0,
+        15
+      ],
+      "Doors": {
+        "Front": {
+          "ClearWidth": 5.6,
+          "PlotLocalCenter": [
+            -24,
+            0,
+            -5
+          ],
+          "RecommendedYRange": [
+            0.1,
+            6.36
+          ],
+          "RoomLocalCenter": [
+            -1.5,
+            0,
+            -20
+          ]
+        }
+      },
+      "Footprint": [
+        -33,
+        -12,
+        -5,
+        35
+      ],
+      "NominalSize": [
+        21,
+        8,
+        40
+      ],
+      "Sockets": {
+        "Decor_RiverGallery_01": {
+          "Position": [
+            -9,
+            0.11999999731779099,
+            -18.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_RiverGallery_02": {
+          "Position": [
+            9,
+            0.11999999731779099,
+            -18.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_RiverGallery_03": {
+          "Position": [
+            -9,
+            0.11999999731779099,
+            18.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_RiverGallery_04": {
+          "Position": [
+            9,
+            0.11999999731779099,
+            18.5
+          ],
+          "Radius": 1.15
+        }
+      },
+      "Tanks": {
+        "TankRiverA": {
+          "FishBoundsCenterY": 4.3000000476837155,
+          "FishBoundsDimensions": [
+            12.900000190734863,
+            5.7000000953674315,
+            7.7
+          ],
+          "FishBoundsMaxY": 7.150000095367432,
+          "FishBoundsMinY": 1.45,
+          "NativeCollisionSize": [
+            14.150000190734863,
+            7.400000095367432,
+            8.8
+          ],
+          "Position": [
+            0,
+            0.11999999731779099,
+            3.200000047683716
+          ],
+          "Size": [
+            13.800000190734863,
+            7.400000095367432,
+            8.5
+          ],
+          "Template": "AquariumTank_RiverLong",
+          "Yaw": 0
+        }
+      }
+    },
+    "StarterHall": {
+      "Center": [
+        0,
+        0,
+        -19
+      ],
+      "Doors": {
+        "Back": {
+          "ClearWidth": 5.6,
+          "PlotLocalCenter": [
+            0,
+            0,
+            -5
+          ],
+          "RecommendedYRange": [
+            0.1,
+            6.36
+          ],
+          "RoomLocalCenter": [
+            0,
+            0,
+            14
+          ]
+        },
+        "Front": {
+          "ClearWidth": 5.6,
+          "PlotLocalCenter": [
+            0,
+            0,
+            -33
+          ],
+          "RecommendedYRange": [
+            0.1,
+            6.36
+          ],
+          "RoomLocalCenter": [
+            0,
+            0,
+            -14
+          ]
+        },
+        "Left": {
+          "ClearWidth": 5.6,
+          "PlotLocalCenter": [
+            -15,
+            0,
+            -19
+          ],
+          "RecommendedYRange": [
+            0.1,
+            6.36
+          ],
+          "RoomLocalCenter": [
+            -15,
+            0,
+            -0.0
+          ]
+        },
+        "Right": {
+          "ClearWidth": 5.6,
+          "PlotLocalCenter": [
+            15,
+            0,
+            -19
+          ],
+          "RecommendedYRange": [
+            0.1,
+            6.36
+          ],
+          "RoomLocalCenter": [
+            15,
+            0,
+            -0.0
+          ]
+        }
+      },
+      "Footprint": [
+        -15,
+        15,
+        -33,
+        -5
+      ],
+      "NominalSize": [
+        30,
+        8,
+        28
+      ],
+      "Sockets": {
+        "Decor_StarterHall_01": {
+          "Position": [
+            -13.5,
+            0.11999999731779099,
+            -12.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_StarterHall_02": {
+          "Position": [
+            13.5,
+            0.11999999731779099,
+            -12.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_StarterHall_03": {
+          "Position": [
+            -13.5,
+            0.11999999731779099,
+            12.5
+          ],
+          "Radius": 1.15
+        },
+        "Decor_StarterHall_04": {
+          "Position": [
+            13.5,
+            0.11999999731779099,
+            12.5
+          ],
+          "Radius": 1.15
+        }
+      },
+      "Tanks": {
+        "TankStarterA": {
+          "FishBoundsCenterY": 3.4499999046325684,
+          "FishBoundsDimensions": [
+            7.200000381469726,
+            3.9999998092651365,
+            4.2
+          ],
+          "FishBoundsMaxY": 5.449999809265137,
+          "FishBoundsMinY": 1.45,
+          "NativeCollisionSize": [
+            8.450000381469726,
+            5.699999809265137,
+            5.3
+          ],
+          "Position": [
+            -8.800000190734863,
+            0.11999999731779099,
+            6.199999809265137
+          ],
+          "Size": [
+            8.100000381469727,
+            5.699999809265137,
+            5
+          ],
+          "Template": "AquariumTank_SmallFresh",
+          "Yaw": -90
+        },
+        "TankStarterB": {
+          "FishBoundsCenterY": 3.4499999046325684,
+          "FishBoundsDimensions": [
+            7.200000381469726,
+            3.9999998092651365,
+            4.2
+          ],
+          "FishBoundsMaxY": 5.449999809265137,
+          "FishBoundsMinY": 1.45,
+          "NativeCollisionSize": [
+            8.450000381469726,
+            5.699999809265137,
+            5.3
+          ],
+          "Position": [
+            8.800000190734863,
+            0.11999999731779099,
+            6.199999809265137
+          ],
+          "Size": [
+            8.100000381469727,
+            5.699999809265137,
+            5
+          ],
+          "Template": "AquariumTank_SmallFresh",
+          "Yaw": 90
+        },
+        "TankStarterC": {
+          "FishBoundsCenterY": 3.4499999046325684,
+          "FishBoundsDimensions": [
+            7.200000381469726,
+            3.9999998092651365,
+            4.2
+          ],
+          "FishBoundsMaxY": 5.449999809265137,
+          "FishBoundsMinY": 1.45,
+          "NativeCollisionSize": [
+            8.450000381469726,
+            5.699999809265137,
+            5.3
+          ],
+          "Position": [
+            -8.800000190734863,
+            0.11999999731779099,
+            -6.599999904632568
+          ],
+          "Size": [
+            8.100000381469727,
+            5.699999809265137,
+            5
+          ],
+          "Template": "AquariumTank_SmallFresh",
+          "Yaw": -90
+        }
+      }
+    }
+  },
+  "RouteCount": 1512,
+  "SegmentCount": 19248,
+  "SourceScope": "Offline exact current builder/config/visitor route only. No actual art or Studio import."
+}

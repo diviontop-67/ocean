@@ -1,0 +1,75 @@
+{
+  "triangles": 1440,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_KuhliLoach_A_Active",
+    "Fish_KuhliLoach_A_Cruise",
+    "Fish_KuhliLoach_A_Escape",
+    "Fish_KuhliLoach_A_Recovery",
+    "Fish_KuhliLoach_A_Restraint",
+    "Fish_KuhliLoach_A_Stunned",
+    "Fish_KuhliLoach_A_Tell"
+  ],
+  "bytes": 355300,
+  "sha256": "1e789763c6ca56174884dae5ac5c7c767273c30bd1ef290af25fa23fb5d21942",
+  "variant": "Fish_KuhliLoach_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.4600000381469727,
+      -0.2957767844200134,
+      -0.2547387480735779
+    ],
+    "max": [
+      1.4600000381469727,
+      0.2957767844200134,
+      0.23630976676940918
+    ],
+    "dimensions": [
+      2.9200000762939453,
+      0.5915535688400269,
+      0.49104851484298706
+    ]
+  },
+  "periods": {
+    "Fish_KuhliLoach_A_Cruise": 0.6,
+    "Fish_KuhliLoach_A_Tell": 1.0,
+    "Fish_KuhliLoach_A_Active": 0.5333333333333333,
+    "Fish_KuhliLoach_A_Escape": 0.5,
+    "Fish_KuhliLoach_A_Recovery": 0.8333333333333334,
+    "Fish_KuhliLoach_A_Stunned": 1.0,
+    "Fish_KuhliLoach_A_Restraint": 0.7333333333333333
+  },
+  "sourceMethod": "Pangio kuhlii, FishBase elongated head/body and 6\u201310 dark bars, real reference photo; orange-gold narrow saddles, dark coffee body bands, small rounded caudal and tiny connected mouth barbels. Original nonboss starter visual.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.1983453035354614,
+        0.15142537653446198,
+        0.04077824950218201
+      ],
+      "outwardNormal": [
+        0.08115322142839432,
+        0.9100121259689331,
+        0.4065611660480499
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.1983453035354614,
+        -0.15142537653446198,
+        0.04077824950218201
+      ],
+      "outwardNormal": [
+        0.08115322142839432,
+        -0.9100121259689331,
+        0.4065611660480499
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ]
+}

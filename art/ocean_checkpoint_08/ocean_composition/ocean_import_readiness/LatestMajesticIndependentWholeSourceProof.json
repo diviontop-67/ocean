@@ -1,0 +1,3914 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "ActiveCollision": false,
+  "ExactWholePlanSHA256": "a40cd48e46e099f2c85c13b3aba6afa04b7d80ecdc64dc19f2d2327b9b3caefa",
+  "GeometrySHA256": "f2b08612b1a24c7cdfe420d790455c56964cf8616aa587be0d5a300301b7972c",
+  "CanonicalSHA256": "b107b79dfe038f3e853f2d4de27904e2e0ff15f3f8f8173810e1c504a32a291e",
+  "ExactActualComponentRefinementSHA256": "4aa721ee99221b69fedce6ef4c589c6542118bfc4d363c4a87009d8786a40a40",
+  "ActualModelVariantCount": 66,
+  "RetainedCount": 87,
+  "ExplicitSupersededCount": 10,
+  "NewCount": 31,
+  "Checks": 860,
+  "Findings": [],
+  "TerrainSeparations": [
+    {
+      "Id": "NaturalGroup_13_Part1",
+      "Formation": "SunlitShelf_Mesa_19",
+      "Component": "SunlitShelf_Mesa_19_Collision_01",
+      "WholeOBBSATGap": -0.7362867551326762,
+      "AxisCount": 850,
+      "NearestTestedLeafGap": -0.7362867551326762,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_ShelfGarden_A_Organics_1",
+        "LOD1/Habitat_ShelfGarden_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_13_Part2",
+      "Formation": "SunlitShelf_Mesa_19",
+      "Component": "SunlitShelf_Mesa_19_Collision_01",
+      "WholeOBBSATGap": -0.09499474861919799,
+      "AxisCount": 850,
+      "NearestTestedLeafGap": -0.09499474861919799,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_FreshReeds_A_Organics_1",
+        "LOD1/Habitat_FreshReeds_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_13_Part3",
+      "Formation": "SunlitShelf_Mesa_19",
+      "Component": "SunlitShelf_Mesa_19_Collision_01",
+      "WholeOBBSATGap": -0.07783475265503048,
+      "AxisCount": 850,
+      "NearestTestedLeafGap": -0.07783475265503048,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_ShelfGarden_B_Organics_1",
+        "LOD1/Habitat_ShelfGarden_B_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_14_Part1",
+      "Formation": "SunlitShelf_BedrockBank_46",
+      "Component": "SunlitShelf_BedrockBank_46_Collision_02",
+      "WholeOBBSATGap": -0.49715550513267637,
+      "AxisCount": 641,
+      "NearestTestedLeafGap": -0.49715550513267637,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_ShelfGarden_A_Organics_1",
+        "LOD1/Habitat_ShelfGarden_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_14_Part1",
+      "Formation": "SunlitShelf_BedrockBank_48",
+      "Component": "SunlitShelf_BedrockBank_48_Collision_01",
+      "WholeOBBSATGap": 1.9987044152107933,
+      "AxisCount": 751,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_14_Part1",
+      "Formation": "SunlitShelf_BedrockBank_48",
+      "Component": "SunlitShelf_BedrockBank_48_Collision_02",
+      "WholeOBBSATGap": 0.7436006460530997,
+      "AxisCount": 674,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_14_Part1",
+      "Formation": "SunlitShelf_Mesa_20",
+      "Component": "SunlitShelf_Mesa_20_Collision_01",
+      "WholeOBBSATGap": 0.30780964489977225,
+      "AxisCount": 916,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_14_Part2",
+      "Formation": "SunlitShelf_BedrockBank_46",
+      "Component": "SunlitShelf_BedrockBank_46_Collision_02",
+      "WholeOBBSATGap": -0.5648288312639047,
+      "AxisCount": 641,
+      "NearestTestedLeafGap": -0.5648288312639049,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_FreshReeds_A_Organics_1",
+        "LOD1/Habitat_FreshReeds_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_15_Part1",
+      "Formation": "SunlitShelf_BedrockBank_48",
+      "Component": "SunlitShelf_BedrockBank_48_Collision_02",
+      "WholeOBBSATGap": -0.9407660443617183,
+      "AxisCount": 674,
+      "NearestTestedLeafGap": -0.9407660443617183,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_ShelfGarden_A_Organics_1",
+        "LOD1/Habitat_ShelfGarden_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_15_Part2",
+      "Formation": "SunlitShelf_BedrockBank_48",
+      "Component": "SunlitShelf_BedrockBank_48_Collision_02",
+      "WholeOBBSATGap": -0.6000250075759187,
+      "AxisCount": 674,
+      "NearestTestedLeafGap": -0.6000250075759187,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_FreshReeds_A_Organics_1",
+        "LOD1/Habitat_FreshReeds_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_15_Part3",
+      "Formation": "SunlitShelf_BedrockBank_48",
+      "Component": "SunlitShelf_BedrockBank_48_Collision_02",
+      "WholeOBBSATGap": -0.8634500041484847,
+      "AxisCount": 674,
+      "NearestTestedLeafGap": -0.8634500041484849,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_ShelfGarden_B_Organics_1",
+        "LOD1/Habitat_ShelfGarden_B_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_16_Part1",
+      "Formation": "Rootmaze_Mesa_16",
+      "Component": "Rootmaze_Mesa_16_Collision_01",
+      "WholeOBBSATGap": -2.681086959279363,
+      "AxisCount": 740,
+      "NearestTestedLeafGap": -2.680408823012768,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_RootBed_A_Organics_1",
+        "LOD1/Habitat_RootBed_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_16_Part1",
+      "Formation": "Rootmaze_Mesa_16",
+      "Component": "Rootmaze_Mesa_16_Collision_03",
+      "WholeOBBSATGap": -0.7861610713272176,
+      "AxisCount": 817,
+      "NearestTestedLeafGap": -0.7861610713272176,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_RootBed_A_Organics_1",
+        "LOD1/Habitat_RootBed_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_16_Part2",
+      "Formation": "Rootmaze_Mesa_16",
+      "Component": "Rootmaze_Mesa_16_Collision_01",
+      "WholeOBBSATGap": 0.9628301557706884,
+      "AxisCount": 740,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_16_Part2",
+      "Formation": "Rootmaze_Mesa_16",
+      "Component": "Rootmaze_Mesa_16_Collision_03",
+      "WholeOBBSATGap": -0.7495733979091621,
+      "AxisCount": 817,
+      "NearestTestedLeafGap": -0.7495733979091621,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_FreshReeds_A_Organics_1",
+        "LOD1/Habitat_FreshReeds_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_16_Part3",
+      "Formation": "Rootmaze_Mesa_16",
+      "Component": "Rootmaze_Mesa_16_Collision_01",
+      "WholeOBBSATGap": -2.507613423329475,
+      "AxisCount": 740,
+      "NearestTestedLeafGap": -2.507613423329475,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_ShelfGarden_A_Organics_1",
+        "LOD1/Habitat_ShelfGarden_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_17_Part1",
+      "Formation": "Rootmaze_BedrockBank_58",
+      "Component": "Rootmaze_BedrockBank_58_Collision_02",
+      "WholeOBBSATGap": -0.47556931164646266,
+      "AxisCount": 619,
+      "NearestTestedLeafGap": -0.4748748582044071,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_RootBed_A_Organics_1",
+        "LOD1/Habitat_RootBed_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_17_Part2",
+      "Formation": "Rootmaze_BedrockBank_58",
+      "Component": "Rootmaze_BedrockBank_58_Collision_02",
+      "WholeOBBSATGap": -0.25989416218752404,
+      "AxisCount": 619,
+      "NearestTestedLeafGap": -0.25989416218752404,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_FreshReeds_A_Organics_1",
+        "LOD1/Habitat_FreshReeds_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_17_Part3",
+      "Formation": "Rootmaze_BedrockBank_58",
+      "Component": "Rootmaze_BedrockBank_58_Collision_02",
+      "WholeOBBSATGap": -0.2676351814191107,
+      "AxisCount": 619,
+      "NearestTestedLeafGap": -0.2676351814191107,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_ShelfGarden_A_Organics_1",
+        "LOD1/Habitat_ShelfGarden_A_LOD1_Organics_1"
+      ],
+      "ExactNamedHostAllowed": true,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_24_Part1",
+      "Formation": "SaltglassReach_BedrockBank_27",
+      "Component": "SaltglassReach_BedrockBank_27_Collision_01",
+      "WholeOBBSATGap": 1.4492195891642217,
+      "AxisCount": 784,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_26_Part2",
+      "Formation": "Rootmaze_Mesa_16",
+      "Component": "Rootmaze_Mesa_16_Collision_03",
+      "WholeOBBSATGap": 5.9523695108411045,
+      "AxisCount": 817,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_28_Part1",
+      "Formation": "SunlitShelf_Mesa_23",
+      "Component": "SunlitShelf_Mesa_23_Collision_01",
+      "WholeOBBSATGap": 0.6192434612776578,
+      "AxisCount": 1025,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "NaturalGroup_28_Part1",
+      "Formation": "SunlitShelf_Mesa_23",
+      "Component": "SunlitShelf_Mesa_23_Collision_02",
+      "WholeOBBSATGap": 0.6111216833768975,
+      "AxisCount": 1092,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticFixed_01",
+      "Formation": "SunlitShelf_Mesa_19",
+      "Component": "SunlitShelf_Mesa_19_Collision_04",
+      "WholeOBBSATGap": 2.013545121513066,
+      "AxisCount": 894,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticFixed_02",
+      "Formation": "SaltglassReach_Mesa_16",
+      "Component": "SaltglassReach_Mesa_16_Collision_01",
+      "WholeOBBSATGap": 3.183906352025394,
+      "AxisCount": 992,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticFixed_02",
+      "Formation": "SaltglassReach_Mesa_16",
+      "Component": "SaltglassReach_Mesa_16_Collision_02",
+      "WholeOBBSATGap": 2.503836330810712,
+      "AxisCount": 1037,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticFixed_02",
+      "Formation": "SaltglassReach_Mesa_16",
+      "Component": "SaltglassReach_Mesa_16_Collision_04",
+      "WholeOBBSATGap": 2.3464961872866965,
+      "AxisCount": 1059,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticFixed_04",
+      "Formation": "DeepGrotto_BedrockBank_80",
+      "Component": "DeepGrotto_BedrockBank_80_Collision_01",
+      "WholeOBBSATGap": 15.430790581196714,
+      "AxisCount": 696,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticFixed_04",
+      "Formation": "DeepGrotto_BedrockBank_80",
+      "Component": "DeepGrotto_BedrockBank_80_Collision_03",
+      "WholeOBBSATGap": 14.810355961939024,
+      "AxisCount": 729,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticHero_08",
+      "Formation": "DeepGrotto_Mesa_25",
+      "Component": "DeepGrotto_Mesa_25_Collision_01",
+      "WholeOBBSATGap": 11.181270943240904,
+      "AxisCount": 740,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticHero_08",
+      "Formation": "DeepGrotto_Mesa_25",
+      "Component": "DeepGrotto_Mesa_25_Collision_03",
+      "WholeOBBSATGap": 12.307718779777082,
+      "AxisCount": 784,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticHero_11",
+      "Formation": "DeepGrotto_Mesa_04",
+      "Component": "DeepGrotto_Mesa_04_Collision_01",
+      "WholeOBBSATGap": 7.540719674288345,
+      "AxisCount": 993,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticHero_11",
+      "Formation": "DeepGrotto_Mesa_04",
+      "Component": "DeepGrotto_Mesa_04_Collision_04",
+      "WholeOBBSATGap": 13.860904089812045,
+      "AxisCount": 762,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticHero_12",
+      "Formation": "SunlitShelf_Mesa_19",
+      "Component": "SunlitShelf_Mesa_19_Collision_01",
+      "WholeOBBSATGap": -1.078940646901751,
+      "AxisCount": 850,
+      "NearestTestedLeafGap": -1.078940646901751,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_GiantFanGrove_A",
+        "LOD1/Habitat_GiantFanGrove_A_LOD1"
+      ],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": true
+    },
+    {
+      "Id": "MajesticHero_12",
+      "Formation": "SunlitShelf_Mesa_19",
+      "Component": "SunlitShelf_Mesa_19_Collision_02",
+      "WholeOBBSATGap": -1.254619461474764,
+      "AxisCount": 916,
+      "NearestTestedLeafGap": -1.254619461474764,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_GiantFanGrove_A",
+        "LOD1/Habitat_GiantFanGrove_A_LOD1"
+      ],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": true
+    },
+    {
+      "Id": "MajesticHero_12",
+      "Formation": "SunlitShelf_Mesa_19",
+      "Component": "SunlitShelf_Mesa_19_Collision_04",
+      "WholeOBBSATGap": -0.4055489318260328,
+      "AxisCount": 894,
+      "NearestTestedLeafGap": -0.4055489318260337,
+      "ConservativeLeafIntersections": [
+        "Near/Habitat_GiantFanGrove_A",
+        "LOD1/Habitat_GiantFanGrove_A_LOD1"
+      ],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": true
+    },
+    {
+      "Id": "MajesticHero_13",
+      "Formation": "SunlitShelf_Mesa_23",
+      "Component": "SunlitShelf_Mesa_23_Collision_01",
+      "WholeOBBSATGap": 1.6273759243485033,
+      "AxisCount": 1025,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticHero_13",
+      "Formation": "SunlitShelf_Mesa_23",
+      "Component": "SunlitShelf_Mesa_23_Collision_03",
+      "WholeOBBSATGap": 1.7878309764504765,
+      "AxisCount": 1003,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticHero_13",
+      "Formation": "SunlitShelf_Mesa_23",
+      "Component": "SunlitShelf_Mesa_23_Collision_04",
+      "WholeOBBSATGap": 1.354997428308737,
+      "AxisCount": 916,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticHero_14",
+      "Formation": "Rootmaze_Mesa_10",
+      "Component": "Rootmaze_Mesa_10_Collision_03",
+      "WholeOBBSATGap": 1.0952818316764859,
+      "AxisCount": 959,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticNature_21",
+      "Formation": "Rootmaze_Mesa_27",
+      "Component": "Rootmaze_Mesa_27_Collision_03",
+      "WholeOBBSATGap": 1.1824938776441556,
+      "AxisCount": 872,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticNature_25",
+      "Formation": "DeepGrotto_BedrockBank_59",
+      "Component": "DeepGrotto_BedrockBank_59_Collision_04",
+      "WholeOBBSATGap": 1.726152078418572,
+      "AxisCount": 806,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticNature_25",
+      "Formation": "DeepGrotto_Mesa_21",
+      "Component": "DeepGrotto_Mesa_21_Collision_01",
+      "WholeOBBSATGap": 12.654334760988426,
+      "AxisCount": 740,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticNature_29",
+      "Formation": "SunlitShelf_BedrockBank_33",
+      "Component": "SunlitShelf_BedrockBank_33_Collision_01",
+      "WholeOBBSATGap": 0.9340428874181894,
+      "AxisCount": 883,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticNature_30",
+      "Formation": "SunlitShelf_Mesa_23",
+      "Component": "SunlitShelf_Mesa_23_Collision_01",
+      "WholeOBBSATGap": 2.088941460027316,
+      "AxisCount": 1025,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticNature_30",
+      "Formation": "SunlitShelf_Mesa_23",
+      "Component": "SunlitShelf_Mesa_23_Collision_02",
+      "WholeOBBSATGap": 3.5727352609578498,
+      "AxisCount": 1092,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticNature_30",
+      "Formation": "SunlitShelf_Mesa_23",
+      "Component": "SunlitShelf_Mesa_23_Collision_04",
+      "WholeOBBSATGap": 2.1032559176405994,
+      "AxisCount": 916,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    },
+    {
+      "Id": "MajesticOriented_Ridge",
+      "Formation": "SunlitShelf_Mesa_26",
+      "Component": "SunlitShelf_Mesa_26_Collision_04",
+      "WholeOBBSATGap": 1.4734894937762313,
+      "AxisCount": 894,
+      "NearestTestedLeafGap": null,
+      "ConservativeLeafIntersections": [],
+      "ExactNamedHostAllowed": false,
+      "RefinedActualFullComponentsSeparated": false
+    }
+  ],
+  "RouteChecks": [
+    {
+      "Id": "ArtistReserved:East expedition descent",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:East expedition descent",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:East expedition descent",
+      "Edge": 3,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:East expedition descent",
+      "Edge": 4,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:East expedition descent",
+      "Edge": 5,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:East expedition descent",
+      "Edge": 6,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:East expedition descent",
+      "Edge": 7,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:West expedition descent",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:West expedition descent",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:West expedition descent",
+      "Edge": 3,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:West expedition descent",
+      "Edge": 4,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:West expedition descent",
+      "Edge": 5,
+      "Stage1Legal": false,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Southern central descent",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Southern central descent",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Southern central descent",
+      "Edge": 3,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Southern central descent",
+      "Edge": 4,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Southern central descent",
+      "Edge": 5,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Southeast coast cruise",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Southeast coast cruise",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Southeast coast cruise",
+      "Edge": 3,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Southeast coast cruise",
+      "Edge": 4,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:North gate transit",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:North gate transit",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:North gate transit",
+      "Edge": 3,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:North gate transit",
+      "Edge": 4,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:North gate transit",
+      "Edge": 5,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Salt center circulation",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Salt center circulation",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Salt center circulation",
+      "Edge": 3,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ArtistReserved:Salt center circulation",
+      "Edge": 4,
+      "Stage1Legal": true,
+      "GeometryOnly": true,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot04:GUPPY-01:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot04:GUPPY-01:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot04:TORTOISE-03:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot04:TORTOISE-03:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot04:KRAKEN-04:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot04:KRAKEN-04:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot04:MANTA-02:Salt",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot04:MANTA-02:Salt",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot04:KRAKEN-04:Salt",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot04:KRAKEN-04:Salt",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot06:GUPPY-01:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot06:GUPPY-01:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot06:TORTOISE-03:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot06:TORTOISE-03:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot06:KRAKEN-04:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot06:KRAKEN-04:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot06:MANTA-02:Salt",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot06:MANTA-02:Salt",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot06:KRAKEN-04:Salt",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot06:KRAKEN-04:Salt",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot01:GUPPY-01:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot01:GUPPY-01:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot01:TORTOISE-03:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot01:TORTOISE-03:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot01:KRAKEN-04:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot01:KRAKEN-04:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot01:MANTA-02:Salt",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot01:MANTA-02:Salt",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot01:KRAKEN-04:Salt",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot01:KRAKEN-04:Salt",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot03:GUPPY-01:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot03:GUPPY-01:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot03:TORTOISE-03:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot03:TORTOISE-03:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot03:KRAKEN-04:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot03:KRAKEN-04:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot03:MANTA-02:Salt",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot03:MANTA-02:Salt",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot03:KRAKEN-04:Salt",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot03:KRAKEN-04:Salt",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot05:GUPPY-01:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot05:GUPPY-01:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot05:TORTOISE-03:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot05:TORTOISE-03:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot05:KRAKEN-04:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot05:KRAKEN-04:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot05:MANTA-02:Salt",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot05:MANTA-02:Salt",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot05:KRAKEN-04:Salt",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot05:KRAKEN-04:Salt",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot02:GUPPY-01:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot02:GUPPY-01:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot02:TORTOISE-03:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot02:TORTOISE-03:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot02:KRAKEN-04:Fresh",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot02:KRAKEN-04:Fresh",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot02:MANTA-02:Salt",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot02:MANTA-02:Salt",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot02:KRAKEN-04:Salt",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDock:Plot02:KRAKEN-04:Salt",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingKRAKENGate",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingRootmaze",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingRootmaze",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDeepGrottoApproach",
+      "Edge": 1,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDeepGrottoApproach",
+      "Edge": 2,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    },
+    {
+      "Id": "ExistingDeepGrottoApproach",
+      "Edge": 3,
+      "Stage1Legal": true,
+      "GeometryOnly": false,
+      "ConservativeVisualHits": []
+    }
+  ],
+  "SpawnCaptureChecks": [
+    {
+      "Id": "ShelfPebble01",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          217.4499969482422,
+          -11,
+          60.099998474121094
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "ShelfPebble02",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          222.0500030517578,
+          -12,
+          60.400001525878906
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "ShelfPebble03",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          218.5500030517578,
+          -10.5,
+          64
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "ShelfPebble04",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          221.5500030517578,
+          -12.5,
+          64.4000015258789
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "ShelfPebble05",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          57.630001068115234,
+          -11,
+          235.64999389648438
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "ShelfPebble06",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          62.22999954223633,
+          -12,
+          235.9499969482422
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "ShelfPebble07",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          58.72999954223633,
+          -10.5,
+          239.5500030517578
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "ShelfPebble08",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          61.72999954223633,
+          -12.5,
+          239.9499969482422
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "ShelfDart01",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          265.05999755859375,
+          -13,
+          62.65999984741211
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "ShelfDart02",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          240.27999877929688,
+          -17,
+          125.56999969482422
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "ShelfDart03",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          -189.89999389648438,
+          -12,
+          153.4600067138672
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "ShelfDart04",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 30,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          -24.799999237060547,
+          -17,
+          218.6300048828125
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "RootDart01",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          303.0299987792969,
+          -25,
+          116.87999725341797
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "RootDart02",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          -16.31999969482422,
+          -27,
+          343.69000244140625
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "RootDart03",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          -264.92999267578125,
+          -28,
+          250.9199981689453
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "RootBristle01",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          215.69000244140625,
+          -38,
+          258.4700012207031
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "RootBristle02",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          -11.430000305175781,
+          -42,
+          360.1199951171875
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "RootBristle03",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          -337.70001220703125,
+          -34,
+          127.91999816894531
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "RootAnchor01",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          334.80999755859375,
+          -43,
+          92.05999755859375
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "RootAnchor02",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          -136.74000549316406,
+          -43,
+          338.010009765625
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "GrottoAnchor01",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "KRAKEN-04",
+        "Half": [
+          11.86190414428711,
+          4.199999809265137,
+          11.86190414428711
+        ],
+        "Position": [
+          319.54998779296875,
+          -75,
+          341.8500061035156
+        ],
+        "Reach": 11.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "GrottoAnchor02",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "KRAKEN-04",
+        "Half": [
+          11.86190414428711,
+          4.199999809265137,
+          11.86190414428711
+        ],
+        "Position": [
+          136.33999633789062,
+          -87,
+          499.70001220703125
+        ],
+        "Reach": 11.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "GrottoAnchor03",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "KRAKEN-04",
+        "Half": [
+          11.86190414428711,
+          4.199999809265137,
+          11.86190414428711
+        ],
+        "Position": [
+          -225.3300018310547,
+          -99,
+          445.8900146484375
+        ],
+        "Reach": 11.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "GrottoAnchor04",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "KRAKEN-04",
+        "Half": [
+          11.86190414428711,
+          4.199999809265137,
+          11.86190414428711
+        ],
+        "Position": [
+          -464.9200134277344,
+          -96,
+          264.2200012207031
+        ],
+        "Reach": 11.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "SaltNeedle01",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "MANTA-02",
+        "Half": [
+          9.10224723815918,
+          2.5,
+          9.10224723815918
+        ],
+        "Position": [
+          233.75,
+          -15,
+          -257
+        ],
+        "Reach": 11.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "SaltNeedle02",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "MANTA-02",
+        "Half": [
+          9.10224723815918,
+          2.5,
+          9.10224723815918
+        ],
+        "Position": [
+          279.75,
+          -16,
+          -241
+        ],
+        "Reach": 11.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "SaltNeedle03",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "MANTA-02",
+        "Half": [
+          9.10224723815918,
+          2.5,
+          9.10224723815918
+        ],
+        "Position": [
+          351.75,
+          -19,
+          -236
+        ],
+        "Reach": 11.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "SaltNeedle04",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "MANTA-02",
+        "Half": [
+          9.10224723815918,
+          2.5,
+          9.10224723815918
+        ],
+        "Position": [
+          382.75,
+          -18,
+          -321
+        ],
+        "Reach": 11.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "SaltGlow01",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "MANTA-02",
+        "Half": [
+          9.10224723815918,
+          2.5,
+          9.10224723815918
+        ],
+        "Position": [
+          254.75,
+          -29,
+          -292
+        ],
+        "Reach": 11.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "SaltGlow02",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "MANTA-02",
+        "Half": [
+          9.10224723815918,
+          2.5,
+          9.10224723815918
+        ],
+        "Position": [
+          318.75,
+          -33,
+          -279
+        ],
+        "Reach": 11.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "SaltGlow03",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "MANTA-02",
+        "Half": [
+          9.10224723815918,
+          2.5,
+          9.10224723815918
+        ],
+        "Position": [
+          354.75,
+          -31,
+          -329
+        ],
+        "Reach": 11.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "SaltGlow04",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 31,
+      "ChosenExactSourceWitness": {
+        "Frame": "MANTA-02",
+        "Half": [
+          9.10224723815918,
+          2.5,
+          9.10224723815918
+        ],
+        "Position": [
+          215.75,
+          -24,
+          -300
+        ],
+        "Reach": 11.75
+      },
+      "WitnessesTested": 1
+    },
+    {
+      "Id": "ZebraRootEast01",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [
+        "MajesticHero_06/Near/Landmark_PetrifiedRootSpire_A"
+      ],
+      "WitnessesAvailable": 32,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          270.27728271484375,
+          -30,
+          175.27728271484375
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 21
+    },
+    {
+      "Id": "ZebraRootWest01",
+      "Stage1Safe": true,
+      "FullSpawnVisualHits": [],
+      "ResolvedActualComponentSeparations": [],
+      "WitnessesAvailable": 24,
+      "ChosenExactSourceWitness": {
+        "Frame": "GUPPY-01",
+        "Half": [
+          7.023672103881836,
+          3.200000047683716,
+          7.023672103881836
+        ],
+        "Position": [
+          -221.25,
+          -30,
+          235
+        ],
+        "Reach": 13.75
+      },
+      "WitnessesTested": 1
+    }
+  ],
+  "EventChecks": [
+    {
+      "Id": "Stormfront:1",
+      "CenterHits": [],
+      "ActualClearLoop": [
+        [
+          312,
+          -16,
+          243
+        ],
+        [
+          318,
+          -16,
+          243
+        ],
+        [
+          318,
+          -16,
+          249
+        ],
+        [
+          312,
+          -16,
+          249
+        ]
+      ]
+    },
+    {
+      "Id": "Stormfront:2",
+      "CenterHits": [],
+      "ActualClearLoop": [
+        [
+          -283,
+          -25,
+          282
+        ],
+        [
+          -277,
+          -25,
+          282
+        ],
+        [
+          -277,
+          -25,
+          288
+        ],
+        [
+          -283,
+          -25,
+          288
+        ]
+      ]
+    },
+    {
+      "Id": "Stormfront:3",
+      "CenterHits": [],
+      "ActualClearLoop": [
+        [
+          312,
+          -17,
+          -290
+        ],
+        [
+          318,
+          -17,
+          -290
+        ],
+        [
+          318,
+          -17,
+          -284
+        ],
+        [
+          312,
+          -17,
+          -284
+        ]
+      ]
+    },
+    {
+      "Id": "Whirlpool:1",
+      "CenterHits": [],
+      "ActualClearLoop": [
+        [
+          237,
+          -27,
+          377
+        ],
+        [
+          243,
+          -27,
+          377
+        ],
+        [
+          243,
+          -27,
+          383
+        ],
+        [
+          237,
+          -27,
+          383
+        ]
+      ]
+    },
+    {
+      "Id": "Whirlpool:2",
+      "CenterHits": [],
+      "ActualClearLoop": [
+        [
+          -358,
+          -25,
+          287
+        ],
+        [
+          -352,
+          -25,
+          287
+        ],
+        [
+          -352,
+          -25,
+          293
+        ],
+        [
+          -358,
+          -25,
+          293
+        ]
+      ]
+    },
+    {
+      "Id": "Whirlpool:3",
+      "CenterHits": [],
+      "ActualClearLoop": [
+        [
+          322,
+          -18,
+          -264
+        ],
+        [
+          328,
+          -18,
+          -264
+        ],
+        [
+          328,
+          -18,
+          -258
+        ],
+        [
+          322,
+          -18,
+          -258
+        ]
+      ]
+    },
+    {
+      "Id": "SiltBloom:1",
+      "CenterHits": [],
+      "ActualClearLoop": [
+        [
+          199,
+          -31,
+          404
+        ],
+        [
+          205,
+          -31,
+          404
+        ],
+        [
+          205,
+          -31,
+          410
+        ],
+        [
+          199,
+          -31,
+          410
+        ]
+      ]
+    },
+    {
+      "Id": "SiltBloom:2",
+      "CenterHits": [],
+      "ActualClearLoop": [
+        [
+          -243,
+          -28,
+          372
+        ],
+        [
+          -237,
+          -28,
+          372
+        ],
+        [
+          -237,
+          -28,
+          378
+        ],
+        [
+          -243,
+          -28,
+          378
+        ]
+      ]
+    },
+    {
+      "Id": "SiltBloom:3",
+      "CenterHits": [],
+      "ActualClearLoop": [
+        [
+          312,
+          -23,
+          -290
+        ],
+        [
+          318,
+          -23,
+          -290
+        ],
+        [
+          318,
+          -23,
+          -284
+        ],
+        [
+          312,
+          -23,
+          -284
+        ]
+      ]
+    }
+  ],
+  "SchoolChecks": [
+    {
+      "Id": "ReefBackgroundSchoolA",
+      "TerrainActualHits": [],
+      "ConservativeVisualHits": [],
+      "Status": "SourceClear_NativePending",
+      "CurrentLiveUnchanged": true
+    },
+    {
+      "Id": "ReefBackgroundSchoolB",
+      "TerrainActualHits": [],
+      "ConservativeVisualHits": [],
+      "Status": "SourceClear_NativePending",
+      "CurrentLiveUnchanged": true
+    },
+    {
+      "Id": "RootBackgroundSchoolA",
+      "TerrainActualHits": [],
+      "ConservativeVisualHits": [],
+      "Status": "SourceClear_NativePending",
+      "CurrentLiveUnchanged": true
+    },
+    {
+      "Id": "ShelfBackgroundSchoolA",
+      "TerrainActualHits": [],
+      "ConservativeVisualHits": [],
+      "Status": "SourceClear_NativePending",
+      "CurrentLiveUnchanged": true
+    },
+    {
+      "Id": "ShelfBackgroundSchoolB",
+      "TerrainActualHits": [
+        "SunlitShelf_BedrockBank_52",
+        "SunlitShelf_Mesa_06",
+        "SunlitShelf_Mesa_16"
+      ],
+      "ConservativeVisualHits": [],
+      "Status": "SuppressOnlyAfterMatchingTerrainAdmission",
+      "CurrentLiveUnchanged": true
+    },
+    {
+      "Id": "ProposedRootDecorSchoolA",
+      "TerrainActualHits": [],
+      "ConservativeVisualHits": [],
+      "Status": "SourceClear_NativePending",
+      "CurrentLiveUnchanged": true
+    },
+    {
+      "Id": "ProposedDeepGlowSchoolWest",
+      "TerrainActualHits": [],
+      "ConservativeVisualHits": [],
+      "Status": "SourceClear_NativePending",
+      "CurrentLiveUnchanged": true
+    },
+    {
+      "Id": "ProposedDeepGlowSchoolEast",
+      "TerrainActualHits": [],
+      "ConservativeVisualHits": [],
+      "Status": "SourceClear_NativePending",
+      "CurrentLiveUnchanged": true
+    },
+    {
+      "Id": "IndependentSchool_Rootmaze_AncientWestArch",
+      "TerrainActualHits": [],
+      "ConservativeVisualHits": [],
+      "Status": "SourceClear_NativePending",
+      "CurrentLiveUnchanged": true
+    },
+    {
+      "Id": "IndependentSchool_Sunlit_LivingShelf",
+      "TerrainActualHits": [],
+      "ConservativeVisualHits": [],
+      "Status": "SourceClear_NativePending",
+      "CurrentLiveUnchanged": true
+    },
+    {
+      "Id": "IndependentSchool_Sunlit_ArchGarden",
+      "TerrainActualHits": [],
+      "ConservativeVisualHits": [],
+      "Status": "SourceClear_NativePending",
+      "CurrentLiveUnchanged": true
+    },
+    {
+      "Id": "IndependentSchool_Rootmaze_AncientCourt",
+      "TerrainActualHits": [],
+      "ConservativeVisualHits": [],
+      "Status": "SourceClear_NativePending",
+      "CurrentLiveUnchanged": true
+    }
+  ],
+  "VisualNearFarPairUncertainties": [],
+  "FloorChecks": [
+    {
+      "Id": "Court_02_Part1",
+      "Samples": 95,
+      "WholeRadialMinMax": [
+        368.5495110971044,
+        375.23476472322875
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -55.216603598594666,
+        -45.99352165222168
+      ]
+    },
+    {
+      "Id": "Court_03_Part1",
+      "Samples": 184,
+      "WholeRadialMinMax": [
+        353.58529184915784,
+        364.5499512487254
+      ],
+      "ActualBedSpan": 1.4210854715202004e-14,
+      "ActualVerticalBounds": [
+        -48.151961720585824,
+        -40.227510890960694
+      ]
+    },
+    {
+      "Id": "Court_04_Part1",
+      "Samples": 148,
+      "WholeRadialMinMax": [
+        321.03439512297456,
+        333.7342126590866
+      ],
+      "ActualBedSpan": 1.4210854715202004e-14,
+      "ActualVerticalBounds": [
+        -48.149294293522836,
+        -44.73963209152222
+      ]
+    },
+    {
+      "Id": "Court_05_Part1",
+      "Samples": 154,
+      "WholeRadialMinMax": [
+        444.20534666705026,
+        457.2500757110936
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.18262334823608,
+        -115.70691772460937
+      ]
+    },
+    {
+      "Id": "Court_06_Part1",
+      "Samples": 68,
+      "WholeRadialMinMax": [
+        187.38304840779858,
+        193.08465619447318
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.259242556095124,
+        -23.194451055526734
+      ]
+    },
+    {
+      "Id": "Court_08_Part1",
+      "Samples": 98,
+      "WholeRadialMinMax": [
+        218.13852790869825,
+        226.75995317779783
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -26.96,
+        -25.548502131700516
+      ]
+    },
+    {
+      "Id": "Court_09_Part1",
+      "Samples": 69,
+      "WholeRadialMinMax": [
+        338.3623957021212,
+        347.6562280473256
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -54.96,
+        -51.93430206298828
+      ]
+    },
+    {
+      "Id": "Court_09_Part2",
+      "Samples": 81,
+      "WholeRadialMinMax": [
+        333.6272426896708,
+        341.1332955313008
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -54.96,
+        -51.51676207065582
+      ]
+    },
+    {
+      "Id": "Court_10_Part1",
+      "Samples": 111,
+      "WholeRadialMinMax": [
+        333.7561920580181,
+        342.3571791313718
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -54.96,
+        -50.9843025970459
+      ]
+    },
+    {
+      "Id": "Court_12_Part1",
+      "Samples": 93,
+      "WholeRadialMinMax": [
+        545.9103323925132,
+        554.3526133362702
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -121.41027017593383
+      ]
+    },
+    {
+      "Id": "Court_12_Part2",
+      "Samples": 74,
+      "WholeRadialMinMax": [
+        544.6407185150222,
+        550.6156103951545
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -121.80823131561279
+      ]
+    },
+    {
+      "Id": "Court_12_Part3",
+      "Samples": 107,
+      "WholeRadialMinMax": [
+        533.4144233416245,
+        542.8151718538429
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -123.40890344142913
+      ]
+    },
+    {
+      "Id": "Court_13_Part1",
+      "Samples": 93,
+      "WholeRadialMinMax": [
+        461.2047564170468,
+        468.64975980392245
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -121.41027017593383
+      ]
+    },
+    {
+      "Id": "Court_13_Part2",
+      "Samples": 60,
+      "WholeRadialMinMax": [
+        461.6858517593573,
+        469.6162972810532
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -122.02885512351989
+      ]
+    },
+    {
+      "Id": "Court_14_Part1",
+      "Samples": 93,
+      "WholeRadialMinMax": [
+        482.5654408926681,
+        490.4897437335163
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -121.3392755794525
+      ]
+    },
+    {
+      "Id": "Court_14_Part2",
+      "Samples": 25,
+      "WholeRadialMinMax": [
+        479.8196756011196,
+        482.95470136956175
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.07683019399643,
+        -122.50300001859664
+      ]
+    },
+    {
+      "Id": "Court_17_Part1",
+      "Samples": 101,
+      "WholeRadialMinMax": [
+        565.8681923302513,
+        575.4099436312189
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -121.05529719352721
+      ]
+    },
+    {
+      "Id": "Court_18_Part1",
+      "Samples": 81,
+      "WholeRadialMinMax": [
+        566.7341380498793,
+        573.8470256947825
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -121.69424856185913
+      ]
+    },
+    {
+      "Id": "Court_20_Part1",
+      "Samples": 57,
+      "WholeRadialMinMax": [
+        564.5201409853624,
+        572.6043322575814
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -122.34403199195862
+      ]
+    },
+    {
+      "Id": "Court_22_Part1",
+      "Samples": 80,
+      "WholeRadialMinMax": [
+        475.37600072690907,
+        485.5782854714155
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -121.49305444717406
+      ]
+    },
+    {
+      "Id": "Court_23_Part1",
+      "Samples": 101,
+      "WholeRadialMinMax": [
+        561.2483244123442,
+        570.6906363951194
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -121.05529719352721
+      ]
+    },
+    {
+      "Id": "Court_24_Part1",
+      "Samples": 93,
+      "WholeRadialMinMax": [
+        254.09549150977375,
+        261.7699483250233
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -26.96,
+        -23.26828098297119
+      ]
+    },
+    {
+      "Id": "Court_25_Part1",
+      "Samples": 57,
+      "WholeRadialMinMax": [
+        537.1640199034264,
+        544.7957790029535
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -122.34403199195862
+      ]
+    },
+    {
+      "Id": "Court_26_Part1",
+      "Samples": 80,
+      "WholeRadialMinMax": [
+        366.8858639323072,
+        377.49612919868173
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -54.96,
+        -51.493054447174075
+      ]
+    },
+    {
+      "Id": "Court_27_Part1",
+      "Samples": 93,
+      "WholeRadialMinMax": [
+        503.6778332590977,
+        511.276373437056
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -121.26828098297119
+      ]
+    },
+    {
+      "Id": "Court_28_Part1",
+      "Samples": 81,
+      "WholeRadialMinMax": [
+        326.87168419538403,
+        334.10457651121067
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -54.96,
+        -51.69424856185913
+      ]
+    },
+    {
+      "Id": "Court_29_Part1",
+      "Samples": 66,
+      "WholeRadialMinMax": [
+        371.84418524353237,
+        379.1213329191949
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -54.96,
+        -52.013724246025085
+      ]
+    },
+    {
+      "Id": "NaturalGroup_01_Part1",
+      "Samples": 36,
+      "WholeRadialMinMax": [
+        239.78727502935425,
+        242.9725483809391
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.050900003612043,
+        -25.952134355306626
+      ]
+    },
+    {
+      "Id": "NaturalGroup_03_Part1",
+      "Samples": 42,
+      "WholeRadialMinMax": [
+        188.28811711820188,
+        193.87248250439904
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.1076000058651,
+        -24.794684371948243
+      ]
+    },
+    {
+      "Id": "NaturalGroup_03_Part2",
+      "Samples": 27,
+      "WholeRadialMinMax": [
+        193.83905667789318,
+        196.32014993259895
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.02959999844432,
+        -25.056472597122195
+      ]
+    },
+    {
+      "Id": "NaturalGroup_04_Part1",
+      "Samples": 49,
+      "WholeRadialMinMax": [
+        330.4990562313576,
+        336.4959683439679
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -55.091199997067456,
+        -52.74104962348938
+      ]
+    },
+    {
+      "Id": "NaturalGroup_04_Part2",
+      "Samples": 27,
+      "WholeRadialMinMax": [
+        333.83171926372745,
+        335.92713666939534
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -55.02959999844432,
+        -53.056472597122195
+      ]
+    },
+    {
+      "Id": "NaturalGroup_05_Part1",
+      "Samples": 45,
+      "WholeRadialMinMax": [
+        435.19169050227833,
+        441.249002752372
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.1595100235939,
+        -120.76420003175735
+      ]
+    },
+    {
+      "Id": "NaturalGroup_05_Part2",
+      "Samples": 33,
+      "WholeRadialMinMax": [
+        432.6302002090123,
+        436.65239991548026
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.06458761453628,
+        -122.36240004539489
+      ]
+    },
+    {
+      "Id": "NaturalGroup_05_Part3",
+      "Samples": 29,
+      "WholeRadialMinMax": [
+        430.175234180488,
+        433.7997387587306
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.09300668239592,
+        -122.16280002117156
+      ]
+    },
+    {
+      "Id": "NaturalGroup_06_Part1",
+      "Samples": 46,
+      "WholeRadialMinMax": [
+        437.35116922594136,
+        443.539129475013
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.11688142180442,
+        -121.06360006809234
+      ]
+    },
+    {
+      "Id": "NaturalGroup_06_Part2",
+      "Samples": 25,
+      "WholeRadialMinMax": [
+        435.8541825859756,
+        439.3514391090997
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.08222235679627,
+        -122.38960001945495
+      ]
+    },
+    {
+      "Id": "NaturalGroup_06_Part3",
+      "Samples": 36,
+      "WholeRadialMinMax": [
+        432.5487173135195,
+        436.1172572431346
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.07381593346595,
+        -122.13320004940033
+      ]
+    },
+    {
+      "Id": "NaturalGroup_07_Part1",
+      "Samples": 45,
+      "WholeRadialMinMax": [
+        494.3629307653066,
+        499.21662562702346
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.1595100235939,
+        -120.76420003175735
+      ]
+    },
+    {
+      "Id": "NaturalGroup_07_Part2",
+      "Samples": 33,
+      "WholeRadialMinMax": [
+        489.99472220656617,
+        492.8394140957724
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.06458761453628,
+        -122.36240004539489
+      ]
+    },
+    {
+      "Id": "NaturalGroup_07_Part3",
+      "Samples": 29,
+      "WholeRadialMinMax": [
+        490.1150094130867,
+        493.2249079012406
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.09300668239592,
+        -122.16280002117156
+      ]
+    },
+    {
+      "Id": "NaturalGroup_08_Part1",
+      "Samples": 45,
+      "WholeRadialMinMax": [
+        519.30588482321,
+        525.2394300775761
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.1595100235939,
+        -120.76420003175735
+      ]
+    },
+    {
+      "Id": "NaturalGroup_08_Part2",
+      "Samples": 33,
+      "WholeRadialMinMax": [
+        517.0083587031232,
+        521.0871290557361
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.06458761453628,
+        -122.36240004539489
+      ]
+    },
+    {
+      "Id": "NaturalGroup_08_Part3",
+      "Samples": 29,
+      "WholeRadialMinMax": [
+        523.1462469933459,
+        526.8443205322762
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.09300668239592,
+        -122.16280002117156
+      ]
+    },
+    {
+      "Id": "NaturalGroup_09_Part1",
+      "Samples": 44,
+      "WholeRadialMinMax": [
+        316.22182673709113,
+        320.4256856721096
+      ],
+      "ActualBedSpan": 1.4210854715202004e-14,
+      "ActualVerticalBounds": [
+        -48.08000000178814,
+        -44.882150135040284
+      ]
+    },
+    {
+      "Id": "NaturalGroup_10_Part1",
+      "Samples": 62,
+      "WholeRadialMinMax": [
+        363.79383606482486,
+        370.20203606933336
+      ],
+      "ActualBedSpan": 7.105427357601002e-15,
+      "ActualVerticalBounds": [
+        -48.12400000244379,
+        -43.753605184555056
+      ]
+    },
+    {
+      "Id": "NaturalGroup_10_Part2",
+      "Samples": 43,
+      "WholeRadialMinMax": [
+        368.56842840925907,
+        371.17231803511055
+      ],
+      "ActualBedSpan": 1.4210854715202004e-14,
+      "ActualVerticalBounds": [
+        -48.006400007605556,
+        -45.63670665740967
+      ]
+    },
+    {
+      "Id": "NaturalGroup_11_Part1",
+      "Samples": 44,
+      "WholeRadialMinMax": [
+        437.07710354953826,
+        441.23506715965755
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -48.08000000178814,
+        -44.882150135040284
+      ]
+    },
+    {
+      "Id": "NaturalGroup_11_Part2",
+      "Samples": 35,
+      "WholeRadialMinMax": [
+        428.99524899845846,
+        431.2170658508011
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -48.00040000662208,
+        -45.93713252067566
+      ]
+    },
+    {
+      "Id": "NaturalGroup_12_Part1",
+      "Samples": 25,
+      "WholeRadialMinMax": [
+        311.7263421895726,
+        314.84043958642184
+      ],
+      "ActualBedSpan": 1.4210854715202004e-14,
+      "ActualVerticalBounds": [
+        -48.02240001022816,
+        -45.1238746881485
+      ]
+    },
+    {
+      "Id": "NaturalGroup_13_Part1",
+      "Samples": 39,
+      "WholeRadialMinMax": [
+        201.8286515526076,
+        206.90091103333074
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -19.962568005132677,
+        -17.938484762573243
+      ]
+    },
+    {
+      "Id": "NaturalGroup_13_Part2",
+      "Samples": 27,
+      "WholeRadialMinMax": [
+        199.31951828461584,
+        201.1126011213439
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -19.3212759986192,
+        -17.56995533275604
+      ]
+    },
+    {
+      "Id": "NaturalGroup_13_Part3",
+      "Samples": 31,
+      "WholeRadialMinMax": [
+        199.00243441422094,
+        201.76529734593163
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -19.30411600265503,
+        -18.496468856811525
+      ]
+    },
+    {
+      "Id": "NaturalGroup_14_Part1",
+      "Samples": 39,
+      "WholeRadialMinMax": [
+        220.47609434553002,
+        224.42194381768223
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -20.742968005132678,
+        -18.718884762573243
+      ]
+    },
+    {
+      "Id": "NaturalGroup_14_Part2",
+      "Samples": 27,
+      "WholeRadialMinMax": [
+        225.2643078115937,
+        228.69487860671188
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -20.950699998229744,
+        -18.705417093276978
+      ]
+    },
+    {
+      "Id": "NaturalGroup_15_Part1",
+      "Samples": 31,
+      "WholeRadialMinMax": [
+        220.29069271593133,
+        223.42641204849892
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -19.176284004211425,
+        -17.51549775390625
+      ]
+    },
+    {
+      "Id": "NaturalGroup_15_Part2",
+      "Samples": 23,
+      "WholeRadialMinMax": [
+        223.58799089641096,
+        225.24695781370113
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -18.943687998867034,
+        -17.506706939697267
+      ]
+    },
+    {
+      "Id": "NaturalGroup_15_Part3",
+      "Samples": 38,
+      "WholeRadialMinMax": [
+        225.67052416101384,
+        229.959889908972
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -18.820200004148486,
+        -17.558251338768006
+      ]
+    },
+    {
+      "Id": "NaturalGroup_16_Part1",
+      "Samples": 28,
+      "WholeRadialMinMax": [
+        308.74879011904864,
+        311.61919174374555
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -44.07935599842071,
+        -42.81371404113769
+      ]
+    },
+    {
+      "Id": "NaturalGroup_16_Part2",
+      "Samples": 22,
+      "WholeRadialMinMax": [
+        311.16846229394685,
+        312.69299785205334
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -44.29653199915886,
+        -43.22968242492676
+      ]
+    },
+    {
+      "Id": "NaturalGroup_16_Part3",
+      "Samples": 21,
+      "WholeRadialMinMax": [
+        306.4481211349881,
+        307.83116605191395
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -42.51698000183106,
+        -41.7948990234375
+      ]
+    },
+    {
+      "Id": "NaturalGroup_17_Part1",
+      "Samples": 31,
+      "WholeRadialMinMax": [
+        330.5089832601436,
+        334.37126390594443
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -44.512211998075244,
+        -42.96971086263657
+      ]
+    },
+    {
+      "Id": "NaturalGroup_17_Part2",
+      "Samples": 25,
+      "WholeRadialMinMax": [
+        335.43504436771286,
+        337.2832939181248
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -44.12479999868572,
+        -42.45784753894806
+      ]
+    },
+    {
+      "Id": "NaturalGroup_17_Part3",
+      "Samples": 25,
+      "WholeRadialMinMax": [
+        337.4865935940037,
+        340.2925739075833
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -44.00880000286102,
+        -42.88054847412109
+      ]
+    },
+    {
+      "Id": "NaturalGroup_18_Part1",
+      "Samples": 32,
+      "WholeRadialMinMax": [
+        570.9616723516201,
+        575.2242385374848
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.10738578319548,
+        -121.86040002346039
+      ]
+    },
+    {
+      "Id": "NaturalGroup_18_Part2",
+      "Samples": 29,
+      "WholeRadialMinMax": [
+        574.4504726208581,
+        577.4677108690529
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.04920708298683,
+        -122.74440003871918
+      ]
+    },
+    {
+      "Id": "NaturalGroup_19_Part1",
+      "Samples": 27,
+      "WholeRadialMinMax": [
+        259.758244066624,
+        263.0107592706001
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.040399998202922,
+        -24.761097655296325
+      ]
+    },
+    {
+      "Id": "NaturalGroup_19_Part2",
+      "Samples": 36,
+      "WholeRadialMinMax": [
+        252.34962645687085,
+        254.40188349460232
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.0446000033617,
+        -26.021986429691317
+      ]
+    },
+    {
+      "Id": "NaturalGroup_20_Part1",
+      "Samples": 46,
+      "WholeRadialMinMax": [
+        569.0359584026786,
+        575.0918696851619
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.11688142180442,
+        -121.06360006809234
+      ]
+    },
+    {
+      "Id": "NaturalGroup_20_Part2",
+      "Samples": 25,
+      "WholeRadialMinMax": [
+        564.7349857512763,
+        568.0949636148964
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.08222235679627,
+        -122.38960001945495
+      ]
+    },
+    {
+      "Id": "NaturalGroup_20_Part3",
+      "Samples": 36,
+      "WholeRadialMinMax": [
+        565.8939585912148,
+        569.3098222141984
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.07381593346595,
+        -122.13320004940033
+      ]
+    },
+    {
+      "Id": "NaturalGroup_21_Part1",
+      "Samples": 32,
+      "WholeRadialMinMax": [
+        513.0153414357977,
+        516.2776204274747
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.11761291863918,
+        -121.6453180250883
+      ]
+    },
+    {
+      "Id": "NaturalGroup_21_Part2",
+      "Samples": 27,
+      "WholeRadialMinMax": [
+        508.68225819836545,
+        511.33569638395034
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.04262421548366,
+        -122.90789603586197
+      ]
+    },
+    {
+      "Id": "NaturalGroup_21_Part3",
+      "Samples": 23,
+      "WholeRadialMinMax": [
+        511.8570953293154,
+        515.0301537268198
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.06507527909278,
+        -122.75021201672553
+      ]
+    },
+    {
+      "Id": "NaturalGroup_22_Part1",
+      "Samples": 92,
+      "WholeRadialMinMax": [
+        325.723303685499,
+        332.81882359823754
+      ],
+      "ActualBedSpan": 1.4210854715202004e-14,
+      "ActualVerticalBounds": [
+        -48.18800000339746,
+        -43.123759479522704
+      ]
+    },
+    {
+      "Id": "NaturalGroup_23_Part1",
+      "Samples": 92,
+      "WholeRadialMinMax": [
+        409.89764805846437,
+        417.9401160465627
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -48.18800000339746,
+        -43.123759479522704
+      ]
+    },
+    {
+      "Id": "NaturalGroup_24_Part1",
+      "Samples": 47,
+      "WholeRadialMinMax": [
+        318.2868100892798,
+        322.253404212832
+      ],
+      "ActualBedSpan": 1.4210854715202004e-14,
+      "ActualVerticalBounds": [
+        -48.08233495324849,
+        -43.91179995536804
+      ]
+    },
+    {
+      "Id": "NaturalGroup_25_Part1",
+      "Samples": 71,
+      "WholeRadialMinMax": [
+        415.75614403332435,
+        422.39919695562173
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -48.13879723936319,
+        -42.04339993476868
+      ]
+    },
+    {
+      "Id": "NaturalGroup_26_Part1",
+      "Samples": 66,
+      "WholeRadialMinMax": [
+        317.10861889265084,
+        324.73556843112465
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -55.14599999584258,
+        -49.87298711299896
+      ]
+    },
+    {
+      "Id": "NaturalGroup_26_Part2",
+      "Samples": 58,
+      "WholeRadialMinMax": [
+        322.4355156299301,
+        328.5394919613374
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -55.10079999685288,
+        -52.57868740081787
+      ]
+    },
+    {
+      "Id": "NaturalGroup_27_Part1",
+      "Samples": 45,
+      "WholeRadialMinMax": [
+        200.65172935914362,
+        205.23215492513773
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.10399999678135,
+        -23.021667442321778
+      ]
+    },
+    {
+      "Id": "NaturalGroup_28_Part1",
+      "Samples": 35,
+      "WholeRadialMinMax": [
+        199.4342627365499,
+        203.15263885872122
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.067999997586014,
+        -24.006250581741334
+      ]
+    },
+    {
+      "Id": "NaturalGroup_29_Part1",
+      "Samples": 66,
+      "WholeRadialMinMax": [
+        350.8650927921664,
+        356.5884296159841
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -55.15799999557436,
+        -49.544792733192445
+      ]
+    },
+    {
+      "Id": "NaturalGroup_29_Part2",
+      "Samples": 41,
+      "WholeRadialMinMax": [
+        327.49468559306,
+        333.18788426796584
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -55.14872569799423,
+        -50.991000030040745
+      ]
+    },
+    {
+      "Id": "NaturalGroup_30_Part1",
+      "Samples": 80,
+      "WholeRadialMinMax": [
+        242.3557024249905,
+        249.71312875909004
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.190400009155276,
+        -23.5799951171875
+      ]
+    },
+    {
+      "Id": "NaturalGroup_30_Part2",
+      "Samples": 35,
+      "WholeRadialMinMax": [
+        252.61284266095856,
+        257.2070263028868
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.067999997586014,
+        -24.006250581741334
+      ]
+    },
+    {
+      "Id": "NaturalGroup_31_Part1",
+      "Samples": 66,
+      "WholeRadialMinMax": [
+        225.6801265650364,
+        234.11701040159585
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.157999995574357,
+        -21.544792733192445
+      ]
+    },
+    {
+      "Id": "MajesticFixed_01",
+      "Samples": 129,
+      "WholeRadialMinMax": [
+        187.53166322506556,
+        196.744169485241
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.13896030843258,
+        -11.409999809265138
+      ]
+    },
+    {
+      "Id": "MajesticFixed_02",
+      "Samples": 153,
+      "WholeRadialMinMax": [
+        405.8058426266232,
+        416.2956784296579
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -48.16400000214577,
+        -39.41972175598145
+      ]
+    },
+    {
+      "Id": "MajesticFixed_03",
+      "Samples": 147,
+      "WholeRadialMinMax": [
+        390.8413692617346,
+        401.9226647242537
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -48.165804354697464,
+        -30.07749978065491
+      ]
+    },
+    {
+      "Id": "MajesticFixed_04",
+      "Samples": 1079,
+      "WholeRadialMinMax": [
+        537.3556095653837,
+        572.9159839149045
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.03500000298023,
+        -93.56068130493163
+      ]
+    },
+    {
+      "Id": "MajesticHero_05",
+      "Samples": 256,
+      "WholeRadialMinMax": [
+        184.03325557894814,
+        199.86850211761418
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -26.96,
+        -9.121758136749268
+      ]
+    },
+    {
+      "Id": "MajesticHero_06",
+      "Samples": 638,
+      "WholeRadialMinMax": [
+        332.16227649234526,
+        356.32748780548434
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -55.0179999987036,
+        -24.34555135726929
+      ]
+    },
+    {
+      "Id": "MajesticHero_07",
+      "Samples": 860,
+      "WholeRadialMinMax": [
+        538.4267676443228,
+        573.4480605492738
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -102.70991210937498
+      ]
+    },
+    {
+      "Id": "MajesticHero_08",
+      "Samples": 726,
+      "WholeRadialMinMax": [
+        541.7737109200029,
+        565.9659966066896
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -92.27563091278076
+      ]
+    },
+    {
+      "Id": "MajesticHero_09",
+      "Samples": 158,
+      "WholeRadialMinMax": [
+        441.0793259368961,
+        457.7396305087711
+      ],
+      "ActualBedSpan": 1.4210854715202004e-14,
+      "ActualVerticalBounds": [
+        -48.31045146644116,
+        -37.59794708251953
+      ]
+    },
+    {
+      "Id": "MajesticHero_10",
+      "Samples": 257,
+      "WholeRadialMinMax": [
+        361.33697148992104,
+        377.5153722347632
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -47.96,
+        -45.2097188949585
+      ]
+    },
+    {
+      "Id": "MajesticHero_11",
+      "Samples": 538,
+      "WholeRadialMinMax": [
+        438.6594236941658,
+        459.516371257798
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -124.96,
+        -107.72019682884215
+      ]
+    },
+    {
+      "Id": "MajesticHero_12",
+      "Samples": 263,
+      "WholeRadialMinMax": [
+        183.68953235014013,
+        198.5116849722309
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -26.96,
+        -10.270402202606203
+      ]
+    },
+    {
+      "Id": "MajesticHero_13",
+      "Samples": 175,
+      "WholeRadialMinMax": [
+        184.83402611921824,
+        197.62160563179566
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -26.96,
+        -13.41197355270386
+      ]
+    },
+    {
+      "Id": "MajesticHero_14",
+      "Samples": 186,
+      "WholeRadialMinMax": [
+        315.80670818223354,
+        329.1931092715863
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -54.96,
+        -40.72475481987
+      ]
+    },
+    {
+      "Id": "MajesticBackdrop_15",
+      "Samples": 222,
+      "WholeRadialMinMax": [
+        532.8502888945646,
+        544.1057439414773
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.05600000381469,
+        -107.91062561035156
+      ]
+    },
+    {
+      "Id": "MajesticBackdrop_16",
+      "Samples": 159,
+      "WholeRadialMinMax": [
+        524.0884586168359,
+        536.9190924681986
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.04700000345706,
+        -110.5276230430603
+      ]
+    },
+    {
+      "Id": "MajesticNature_17",
+      "Samples": 268,
+      "WholeRadialMinMax": [
+        184.2032912321249,
+        198.14615620648098
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.380000006258488,
+        -16.187525472640992
+      ]
+    },
+    {
+      "Id": "MajesticNature_18",
+      "Samples": 84,
+      "WholeRadialMinMax": [
+        245.9340371308661,
+        253.6323518220702
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.187999994903805,
+        -20.72430678367615
+      ]
+    },
+    {
+      "Id": "MajesticNature_19",
+      "Samples": 67,
+      "WholeRadialMinMax": [
+        228.71168117548194,
+        236.32086694791175
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.220621201992035,
+        -21.479000041484834
+      ]
+    },
+    {
+      "Id": "MajesticNature_20",
+      "Samples": 390,
+      "WholeRadialMinMax": [
+        328.69636261480343,
+        347.52155488033065
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -55.40799998998642,
+        -47.38309627532959
+      ]
+    },
+    {
+      "Id": "MajesticNature_21",
+      "Samples": 174,
+      "WholeRadialMinMax": [
+        320.2283684103574,
+        332.0686374573655
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -55.319999991953374,
+        -45.114168605804444
+      ]
+    },
+    {
+      "Id": "MajesticNature_22",
+      "Samples": 140,
+      "WholeRadialMinMax": [
+        331.4839533328252,
+        342.164431216828
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -55.373399147987364,
+        -46.26600006580353
+      ]
+    },
+    {
+      "Id": "MajesticNature_23",
+      "Samples": 216,
+      "WholeRadialMinMax": [
+        442.0874339885195,
+        457.06378988593286
+      ],
+      "ActualBedSpan": 1.4210854715202004e-14,
+      "ActualVerticalBounds": [
+        -48.360000005960465,
+        -39.47536750793457
+      ]
+    },
+    {
+      "Id": "MajesticNature_24",
+      "Samples": 238,
+      "WholeRadialMinMax": [
+        562.3652098007727,
+        574.5749932109579
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.53516403198242,
+        -112.86400009155273
+      ]
+    },
+    {
+      "Id": "MajesticNature_25",
+      "Samples": 135,
+      "WholeRadialMinMax": [
+        540.6508779064764,
+        553.0261263998826
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.28299116253852,
+        -116.93800014019011
+      ]
+    },
+    {
+      "Id": "MajesticNature_26",
+      "Samples": 252,
+      "WholeRadialMinMax": [
+        556.3887332464715,
+        569.3110150339196
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.4214159464836,
+        -113.5000002002716
+      ]
+    },
+    {
+      "Id": "MajesticNature_27",
+      "Samples": 238,
+      "WholeRadialMinMax": [
+        556.8386385439844,
+        573.1376805826147
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -125.53516403198242,
+        -112.86400009155273
+      ]
+    },
+    {
+      "Id": "MajesticNature_28",
+      "Samples": 61,
+      "WholeRadialMinMax": [
+        183.6498593549343,
+        189.7915295313058
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.084000020325185,
+        -21.32410995721817
+      ]
+    },
+    {
+      "Id": "MajesticNature_29",
+      "Samples": 95,
+      "WholeRadialMinMax": [
+        225.34516863382777,
+        232.45132326860494
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.203000009655952,
+        -23.395151100158692
+      ]
+    },
+    {
+      "Id": "MajesticNature_30",
+      "Samples": 61,
+      "WholeRadialMinMax": [
+        184.0616687047083,
+        190.2009288115056
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.084000020325185,
+        -21.32410995721817
+      ]
+    },
+    {
+      "Id": "MajesticOriented_Ridge",
+      "Samples": 400,
+      "WholeRadialMinMax": [
+        183.08672251451665,
+        192.23800260169878
+      ],
+      "ActualBedSpan": 0,
+      "ActualVerticalBounds": [
+        -27.01974904820323,
+        -10.000000915527345
+      ]
+    }
+  ],
+  "CurrentLiveSourceUnchanged": true,
+  "Boss": {
+    "Center": [
+      461.3299865722656,
+      -78.5,
+      205.39999389648438
+    ],
+    "Half": [
+      38,
+      13,
+      38
+    ],
+    "VisualHits": []
+  },
+  "Benthic": {
+    "ManifestSHA256": "0fa1d52ada79957741baf1355c997a8b82350f9ad74786b9d06e442e9f829f3c",
+    "ProofSHA256": "a3604f7e88668401640da34c2a47d45858d09089ea854f8f58df175d3bc7a503",
+    "RawFiles": 8,
+    "NearAndLODCountedPatches": 588,
+    "CanonicalPatches": 294,
+    "ExactImportedFloorSampleCount": 201049,
+    "VerifiedFloorMargin": 0.1527499999999904,
+    "NativeVerified": false,
+    "NoCollider": true
+  },
+  "Passed": true
+}

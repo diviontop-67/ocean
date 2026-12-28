@@ -1,0 +1,31 @@
+{
+  "OriginalFull320BlenderReferenceMaxRadiusDifferenceStuds": null,
+  "species": "MARBLED_HATCHETFISH",
+  "variant": "Fish_MarbledHatchetfish_A.glb",
+  "sha256": "8f618d38087fb6ec86f8a9f5866c1ed14258388c4fc58aa3d343c493db4e88ae",
+  "runtimeMotionSourceSha": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 1.190773042799786,
+  "limitRadius": 1.2836276718737407,
+  "maxSampledVertical": 0.5610861564624836,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "Unintegrated art candidate; exact existing PEBBLEFIN runtime fallback for geometry benchmark only, no profile or gameplay activation",
+  "ActualFreshBlenderFullEvaluationCrossChecks": 10,
+  "MaxAllVertexSkinMatrixVsActualBlenderDifferenceStuds": 2.9338389776632087e-07,
+  "ExactImportedVertexWeights": 5832,
+  "ActualImportedBoneCount": 14,
+  "SkinBenchmarkMethod": "Actual imported rest matrix/weights + exact fallback rotations, 320 independent full skin poses; actual Blender armature modifier full-mesh independently matches every state at one phase."
+}

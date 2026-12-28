@@ -1,0 +1,76 @@
+{
+  "triangles": 2236,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_HoneyGourami_A_Active",
+    "Fish_HoneyGourami_A_Cruise",
+    "Fish_HoneyGourami_A_Escape",
+    "Fish_HoneyGourami_A_Recovery",
+    "Fish_HoneyGourami_A_Restraint",
+    "Fish_HoneyGourami_A_Stunned",
+    "Fish_HoneyGourami_A_Tell"
+  ],
+  "bytes": 412712,
+  "sha256": "2699d40665625554bad5d5645627d6ed75019ca9d362f65d933fab5359922fe1",
+  "variant": "Fish_HoneyGourami_A",
+  "restBounds": {
+    "min": [
+      -1.4500000476837158,
+      -0.3539809584617615,
+      -0.9155015349388123
+    ],
+    "max": [
+      1.4500000476837158,
+      0.3539809584617615,
+      0.7428175806999207
+    ],
+    "dimensions": [
+      2.9000000953674316,
+      0.707961916923523,
+      1.658319115638733
+    ]
+  },
+  "periods": {
+    "Fish_HoneyGourami_A_Cruise": 0.6666666666666666,
+    "Fish_HoneyGourami_A_Tell": 1.1,
+    "Fish_HoneyGourami_A_Active": 0.5666666666666667,
+    "Fish_HoneyGourami_A_Escape": 0.5333333333333333,
+    "Fish_HoneyGourami_A_Recovery": 0.9333333333333333,
+    "Fish_HoneyGourami_A_Stunned": 1.1,
+    "Fish_HoneyGourami_A_Restraint": 0.8
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.0605603456497192,
+        0.17805825173854828,
+        0.12143662571907043
+      ],
+      "outwardNormal": [
+        0.23184318840503693,
+        0.9389772415161133,
+        0.2541070282459259
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        1.0605603456497192,
+        -0.17805825173854828,
+        0.12143662571907043
+      ],
+      "outwardNormal": [
+        0.23184318840503693,
+        -0.9389772415161133,
+        0.2541070282459259
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ],
+  "originalReference": "FishBase Trichogaster chuna freshwater gourami, long slender pelvic ray feelers; male honey-gold body and dark throat https://www.fishbase.se/summary/11201",
+  "noPBRScaleTexture": true
+}

@@ -1,0 +1,10 @@
+{
+  "Family": "GREEN_SWORDTAIL",
+  "ActualNearGLB": "models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A.glb",
+  "ExactNearGLBSHA256": "a0734f821dc3084ef8fec6cd2634a2960a9b7103856ca64a986afacac5a130d9",
+  "ImagePath": "models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_Beauty.png",
+  "ImageSHA256": "fe512a4aa0cb010f47451b0ea6a9002cb7b104a8692290a6640f7f6a7636fd61",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

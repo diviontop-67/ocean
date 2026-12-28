@@ -1,0 +1,10 @@
+{
+  "Family": "INDIAN_GLASSFISH",
+  "ActualNearGLB": "models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A.glb",
+  "ExactNearGLBSHA256": "336b31b36d7e59100bc07cf5735520eee7c93d46e2429276434b20a5457e5288",
+  "ImagePath": "models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_Beauty.png",
+  "ImageSHA256": "8497a41b0465a7bfaf51492015d9c38c7560b54d464c8a397f0dfa638e427e4d",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

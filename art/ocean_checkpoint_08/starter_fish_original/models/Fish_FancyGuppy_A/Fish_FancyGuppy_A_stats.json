@@ -1,0 +1,76 @@
+{
+  "triangles": 2396,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_FancyGuppy_A_Active",
+    "Fish_FancyGuppy_A_Cruise",
+    "Fish_FancyGuppy_A_Escape",
+    "Fish_FancyGuppy_A_Recovery",
+    "Fish_FancyGuppy_A_Restraint",
+    "Fish_FancyGuppy_A_Stunned",
+    "Fish_FancyGuppy_A_Tell"
+  ],
+  "bytes": 428096,
+  "sha256": "f18d2a305be458110df55fcd64a77d8c4a11291c84daaaa995c347f5a0df8c72",
+  "variant": "Fish_FancyGuppy_A",
+  "restBounds": {
+    "min": [
+      -1.4249999523162842,
+      -0.32774999737739563,
+      -0.9176999926567078
+    ],
+    "max": [
+      1.4249999523162842,
+      0.32774999737739563,
+      0.9225984215736389
+    ],
+    "dimensions": [
+      2.8499999046325684,
+      0.6554999947547913,
+      1.8402984142303467
+    ]
+  },
+  "periods": {
+    "Fish_FancyGuppy_A_Cruise": 0.5,
+    "Fish_FancyGuppy_A_Tell": 0.8666666666666667,
+    "Fish_FancyGuppy_A_Active": 0.43333333333333335,
+    "Fish_FancyGuppy_A_Escape": 0.4,
+    "Fish_FancyGuppy_A_Recovery": 0.7,
+    "Fish_FancyGuppy_A_Stunned": 0.8666666666666667,
+    "Fish_FancyGuppy_A_Restraint": 0.6333333333333333
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.0853694677352905,
+        0.16185659170150757,
+        0.09489981830120087
+      ],
+      "outwardNormal": [
+        0.21814532577991486,
+        0.8933473825454712,
+        0.3928651511669159
+      ],
+      "sharedBoundaryVertexCount": 24
+    },
+    {
+      "surfacePoint": [
+        1.0853694677352905,
+        -0.16185659170150757,
+        0.09489981830120087
+      ],
+      "outwardNormal": [
+        0.21814532577991486,
+        -0.8933473825454712,
+        0.3928651511669159
+      ],
+      "sharedBoundaryVertexCount": 24
+    }
+  ],
+  "originalReference": "FishBase Poecilia reticulata ornamental male small body with huge colored fan tail https://www.fishbase.se/Summary/Poecilia-reticulata",
+  "noPBRScaleTexture": true
+}

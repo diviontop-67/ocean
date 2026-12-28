@@ -1,0 +1,137 @@
+{
+  "file": "Fish_TigerBarb_A_LOD1.glb",
+  "sha256": "bc5eecbed65f3869e8876ca66a6b88cbf98caee64fdc7340d4debbc3b05b0b31",
+  "triangles": 1464,
+  "largest_mesh": 1464,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 3096,
+  "max_influences": 3,
+  "max_weight_error": 4.377216100692749e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 4392,
+  "rest_dims_Blender_X_Y_Z": [
+    3.19868803024292,
+    1.0034764409065247,
+    1.5511876940727234
+  ],
+  "rest_min": [
+    -1.598688006401062,
+    -0.5017381906509399,
+    -0.6615877747535706
+  ],
+  "rest_max": [
+    1.600000023841858,
+    0.5017382502555847,
+    0.8895999193191528
+  ],
+  "actual_runtime_normalize": 1.0004101587102825,
+  "max_animated_radius": 1.6935545001773724,
+  "canonical_radius_limit": 1.8607794065928396,
+  "max_animated_vertical_half": 0.8899973539590365,
+  "embedded_images": 1,
+  "animations": [
+    {
+      "clip": "Fish_TigerBarb_A_Active_Fish_TigerBarb_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        11.199999809265137
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.0608898549648518,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.687155847612735,
+      "pose_vertical_half_studs": 0.8899085662408405
+    },
+    {
+      "clip": "Fish_TigerBarb_A_Cruise_Fish_TigerBarb_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        12.80000114440918
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.7078718334918842,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6908878160677085,
+      "pose_vertical_half_studs": 0.889927110888496
+    },
+    {
+      "clip": "Fish_TigerBarb_A_Escape_Fish_TigerBarb_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        10.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 1.1530986612282985,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6856216414469365,
+      "pose_vertical_half_studs": 0.8898398138976036
+    },
+    {
+      "clip": "Fish_TigerBarb_A_Recovery_Fish_TigerBarb_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.799999237060547
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.3856035747306027,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6928894262388412,
+      "pose_vertical_half_studs": 0.8899559117399993
+    },
+    {
+      "clip": "Fish_TigerBarb_A_Restraint_Fish_TigerBarb_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        15.199999809265137
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.8982417446050023,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6891460029288254,
+      "pose_vertical_half_studs": 0.8899030803643637
+    },
+    {
+      "clip": "Fish_TigerBarb_A_Stunned_Fish_TigerBarb_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.09677805164282088,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6935545001773724,
+      "pose_vertical_half_studs": 0.8899973539590365
+    },
+    {
+      "clip": "Fish_TigerBarb_A_Tell_Fish_TigerBarb_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        20.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5754007784986287,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.6918373365978807,
+      "pose_vertical_half_studs": 0.8899226983356776
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

@@ -1,0 +1,10 @@
+{
+  "Family": "MARBLED_HATCHETFISH",
+  "ActualNearGLB": "models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A.glb",
+  "ExactNearGLBSHA256": "8f618d38087fb6ec86f8a9f5866c1ed14258388c4fc58aa3d343c493db4e88ae",
+  "ImagePath": "models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_Beauty.png",
+  "ImageSHA256": "b7f204b3aa817e38930d190bfde6f7f055ea4b03e6acc349678d00b788af7c03",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

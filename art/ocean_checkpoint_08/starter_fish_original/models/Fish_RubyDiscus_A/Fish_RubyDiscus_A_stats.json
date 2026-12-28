@@ -1,0 +1,76 @@
+{
+  "triangles": 2288,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_RubyDiscus_A_Active",
+    "Fish_RubyDiscus_A_Cruise",
+    "Fish_RubyDiscus_A_Escape",
+    "Fish_RubyDiscus_A_Recovery",
+    "Fish_RubyDiscus_A_Restraint",
+    "Fish_RubyDiscus_A_Stunned",
+    "Fish_RubyDiscus_A_Tell"
+  ],
+  "bytes": 458156,
+  "sha256": "142f4afef1387d51ca46f27664da248299729635f0f55be093421e069ce18e2d",
+  "variant": "Fish_RubyDiscus_A",
+  "restBounds": {
+    "min": [
+      -1.649999976158142,
+      -0.4120103716850281,
+      -1.253999948501587
+    ],
+    "max": [
+      1.649999976158142,
+      0.4120103716850281,
+      1.2460016012191772
+    ],
+    "dimensions": [
+      3.299999952316284,
+      0.8240207433700562,
+      2.500001549720764
+    ]
+  },
+  "periods": {
+    "Fish_RubyDiscus_A_Cruise": 0.8666666666666667,
+    "Fish_RubyDiscus_A_Tell": 1.4333333333333333,
+    "Fish_RubyDiscus_A_Active": 0.7666666666666667,
+    "Fish_RubyDiscus_A_Escape": 0.7,
+    "Fish_RubyDiscus_A_Recovery": 1.2,
+    "Fish_RubyDiscus_A_Stunned": 1.4333333333333333,
+    "Fish_RubyDiscus_A_Restraint": 1.0666666666666667
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.2333159446716309,
+        0.18919827044010162,
+        0.21800193190574646
+      ],
+      "outwardNormal": [
+        0.3579787015914917,
+        0.9233188033103943,
+        0.13904529809951782
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.2333159446716309,
+        -0.18919827044010162,
+        0.21800193190574646
+      ],
+      "outwardNormal": [
+        0.3579787015914917,
+        -0.9233188033103943,
+        0.13904529809951782
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ],
+  "originalReference": "FishBase Symphysodon aequifasciatus, highly laterally compressed round discus profile, broad close-fitting dorsal/anal, short tail https://www.fishbase.se/FieldGuide/FieldGuideSummary.php?GenusName=Symphysodon&SpeciesName=aequifasciatus",
+  "noPBRScaleTexture": true
+}

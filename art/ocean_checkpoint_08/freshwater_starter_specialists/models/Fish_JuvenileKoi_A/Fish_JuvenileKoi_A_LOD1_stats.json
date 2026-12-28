@@ -1,0 +1,78 @@
+{
+  "triangles": 2676,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 18,
+  "images": 1,
+  "animations": [
+    "Fish_JuvenileKoi_A_Active",
+    "Fish_JuvenileKoi_A_Cruise",
+    "Fish_JuvenileKoi_A_Escape",
+    "Fish_JuvenileKoi_A_Recovery",
+    "Fish_JuvenileKoi_A_Restraint",
+    "Fish_JuvenileKoi_A_Stunned",
+    "Fish_JuvenileKoi_A_Tell"
+  ],
+  "bytes": 541732,
+  "sha256": "b7d07ce41c4d7a98f237dc3812cfd8efee95a67beb421214ba8694a79c0f0334",
+  "variant": "Fish_JuvenileKoi_A_LOD1",
+  "restBounds": {
+    "min": [
+      -1.5,
+      -0.602142333984375,
+      -0.5100202560424805
+    ],
+    "max": [
+      1.5,
+      0.602142333984375,
+      0.6629999876022339
+    ],
+    "dimensions": [
+      3.0,
+      1.20428466796875,
+      1.1730202436447144
+    ]
+  },
+  "periods": {
+    "Fish_JuvenileKoi_A_Cruise": 0.9,
+    "Fish_JuvenileKoi_A_Tell": 1.4666666666666666,
+    "Fish_JuvenileKoi_A_Active": 0.7666666666666667,
+    "Fish_JuvenileKoi_A_Escape": 0.7,
+    "Fish_JuvenileKoi_A_Recovery": 1.2333333333333334,
+    "Fish_JuvenileKoi_A_Stunned": 1.4666666666666666,
+    "Fish_JuvenileKoi_A_Restraint": 1.1
+  },
+  "sourceMethod": "USGS Koi species profile: ornamental carp with bright gold/orange/white/black patterns, deep spindle body, paired mouth barbels and dorsal spine. Original asymmetrical red/black/cream juvenile sanke-inspired pigmentation.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.1203190088272095,
+        0.28641146421432495,
+        0.14347805082798004
+      ],
+      "outwardNormal": [
+        0.30934956669807434,
+        0.8178880214691162,
+        0.4851411283016205
+      ],
+      "sharedBoundaryVertexCount": 24
+    },
+    {
+      "surfacePoint": [
+        1.1203190088272095,
+        -0.28641146421432495,
+        0.14347805082798004
+      ],
+      "outwardNormal": [
+        0.30934956669807434,
+        -0.8178880214691162,
+        0.4851411283016205
+      ],
+      "sharedBoundaryVertexCount": 24
+    }
+  ],
+  "AuthenticSourceBaseColorSHA256": "85fbdc51df6afaca061c98440b8e9635fa8929db17fbf45abb0b963170f2b891",
+  "authoritativeGameplayId": null,
+  "NativeRobloxAssetId": null
+}

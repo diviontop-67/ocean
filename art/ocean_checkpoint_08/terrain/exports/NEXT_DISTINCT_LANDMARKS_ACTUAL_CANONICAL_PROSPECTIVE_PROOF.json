@@ -1,0 +1,130 @@
+{
+  "ActualRows": [
+    {
+      "ActualCanonicalFullDisk": true,
+      "Family": "Terrain_JointedBasaltEscarpment_A",
+      "Height": 28,
+      "Position": [
+        -8,
+        -124.96,
+        561
+      ],
+      "Radius": 15,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "ActualCanonicalFullDisk": true,
+      "Family": "Terrain_JointedBasaltEscarpment_A",
+      "Height": 28,
+      "Position": [
+        481,
+        -124.96,
+        288
+      ],
+      "Radius": 15,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "ActualCanonicalFullDisk": true,
+      "Family": "Terrain_JointedBasaltEscarpment_A",
+      "Height": 28,
+      "Position": [
+        445,
+        -124.96,
+        30
+      ],
+      "Radius": 15,
+      "Zone": "DeepGrotto"
+    },
+    {
+      "ActualCanonicalTiledCompleteOrientedCover": true,
+      "ExactCompleteSubcells": 176,
+      "Family": "Habitat_ShellWindrowNecropolis_A",
+      "LocalHalf": [
+        10.8,
+        3.6
+      ],
+      "Position": [
+        257,
+        -47.96,
+        -331
+      ],
+      "ReservedHeight": 7.5,
+      "YawDeg": -90,
+      "Zone": "SaltglassReach"
+    },
+    {
+      "ActualCanonicalTiledCompleteOrientedCover": true,
+      "ExactCompleteSubcells": 144,
+      "Family": "Landmark_DrownedStoneCauseway_A",
+      "LocalHalf": [
+        11.8,
+        3
+      ],
+      "Position": [
+        60,
+        -54.96,
+        368
+      ],
+      "ReservedHeight": 14.8,
+      "YawDeg": 30,
+      "Zone": "Rootmaze"
+    },
+    {
+      "ActualCanonicalTiledCompleteOrientedCover": true,
+      "ExactCompleteSubcells": 144,
+      "Family": "Landmark_DrownedStoneCauseway_A",
+      "LocalHalf": [
+        11.8,
+        3
+      ],
+      "Position": [
+        48,
+        -54.96,
+        324
+      ],
+      "ReservedHeight": 14.8,
+      "YawDeg": 60,
+      "Zone": "Rootmaze"
+    },
+    {
+      "ActualCanonicalTiledCompleteOrientedCover": true,
+      "ExactCompleteSubcells": 144,
+      "Family": "Landmark_DrownedStoneCauseway_A",
+      "LocalHalf": [
+        11.8,
+        3
+      ],
+      "Position": [
+        68,
+        -54.96,
+        344
+      ],
+      "ReservedHeight": 14.8,
+      "YawDeg": -90,
+      "Zone": "Rootmaze"
+    },
+    {
+      "ActualCanonicalTiledCompleteOrientedCover": true,
+      "ExactCompleteSubcells": 144,
+      "Family": "Landmark_DrownedStoneCauseway_A",
+      "LocalHalf": [
+        11.8,
+        3
+      ],
+      "Position": [
+        204,
+        -54.96,
+        292
+      ],
+      "ReservedHeight": 14.8,
+      "YawDeg": -90,
+      "Zone": "Rootmaze"
+    }
+  ],
+  "Checks": 4065,
+  "NativeVerified": false,
+  "NoCanonicalWorldChange": true,
+  "NoModeledGeometryYet": true,
+  "Scope": "Entire pre-model reserved actual source footprint+source floor, no raw geometry/narrow collision/natively installed art claim"
+}

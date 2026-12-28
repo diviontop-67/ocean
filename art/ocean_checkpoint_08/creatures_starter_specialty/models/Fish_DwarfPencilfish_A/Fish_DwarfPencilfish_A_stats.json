@@ -1,0 +1,75 @@
+{
+  "triangles": 3704,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_DwarfPencilfish_A_Active",
+    "Fish_DwarfPencilfish_A_Cruise",
+    "Fish_DwarfPencilfish_A_Escape",
+    "Fish_DwarfPencilfish_A_Recovery",
+    "Fish_DwarfPencilfish_A_Restraint",
+    "Fish_DwarfPencilfish_A_Stunned",
+    "Fish_DwarfPencilfish_A_Tell"
+  ],
+  "bytes": 502488,
+  "sha256": "054344b3c5ca547d6cfc29d341938a3c09650360703ff3382cbc0d8ab06d7ef0",
+  "variant": "Fish_DwarfPencilfish_A",
+  "restBounds": {
+    "min": [
+      -1.409999966621399,
+      -0.3102000057697296,
+      -0.25380000472068787
+    ],
+    "max": [
+      1.409999966621399,
+      0.3102000057697296,
+      0.3747984766960144
+    ],
+    "dimensions": [
+      2.819999933242798,
+      0.6204000115394592,
+      0.6285984814167023
+    ]
+  },
+  "periods": {
+    "Fish_DwarfPencilfish_A_Cruise": 0.5666666666666667,
+    "Fish_DwarfPencilfish_A_Tell": 0.9333333333333333,
+    "Fish_DwarfPencilfish_A_Active": 0.5,
+    "Fish_DwarfPencilfish_A_Escape": 0.43333333333333335,
+    "Fish_DwarfPencilfish_A_Recovery": 0.7666666666666667,
+    "Fish_DwarfPencilfish_A_Stunned": 0.9333333333333333,
+    "Fish_DwarfPencilfish_A_Restraint": 0.6666666666666666
+  },
+  "sourceMethod": "FishBase 11919 / Taiwan Fish Database / Weitzman 1966; small Nannostomus with three longitudinal dark stripes, compact dorsal, reddish fins, blunt mouth rather than a dagger beak.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.06731116771698,
+        0.13283240795135498,
+        0.04948610067367554
+      ],
+      "outwardNormal": [
+        0.07533024251461029,
+        0.9131202697753906,
+        0.40067020058631897
+      ],
+      "sharedBoundaryVertexCount": 28
+    },
+    {
+      "surfacePoint": [
+        1.06731116771698,
+        -0.13283240795135498,
+        0.04948610067367554
+      ],
+      "outwardNormal": [
+        0.07533024251461029,
+        -0.9131202697753906,
+        0.40067020058631897
+      ],
+      "sharedBoundaryVertexCount": 28
+    }
+  ]
+}

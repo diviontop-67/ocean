@@ -1,0 +1,76 @@
+{
+  "Schema": "HomelyIslandActualGLBAndRouteProofV1",
+  "Checks": 26649,
+  "PlanSHA256": "ce24b6ea5dfe9c39571c999d59ab614ff553f6d8526f11b1e663ebfdcdc0fdfb",
+  "NativeStudioTested": false,
+  "Models": {
+    "StormglassIslandBase": {
+      "SHA256": "7ceb7cb06456b5bb09fc360c76dfd127ee19f80c4d9f85669f9cf9d7c8ea0378",
+      "Bytes": 3211300,
+      "Triangles": 53064,
+      "Meshes": 51,
+      "MaxMeshTriangles": 4860,
+      "FreshBoundsRobloxXYZ": [
+        [
+          -130.83042907714844,
+          -4.199999809265137,
+          -104.67242431640625
+        ],
+        [
+          131.1433563232422,
+          8.582311630249023,
+          106.70439910888672
+        ]
+      ],
+      "ActualNativeCoreSupportRays": 12852,
+      "FloorVisualYRange": [
+        -1.4901161193847656e-08,
+        0.06000000238418579
+      ],
+      "PrivateAndHubReserveConflicts": [],
+      "ExactContinuousRouteSweeps": 20,
+      "RouteConflicts": [],
+      "ExistingNativeLandscapeReservations": 14,
+      "ActualOverheadStringMinimumY": [
+        6.970844268798828,
+        6.93334436416626
+      ],
+      "ActualPergolaRoofRays": 98,
+      "MinActualPergolaUndersideY": 6.601195335388184
+    },
+    "StormglassIslandBase_LOD1": {
+      "SHA256": "9879495c681380b3ed56ec258928bb876dca67b88d6afb032c9572225040d444",
+      "Bytes": 1388604,
+      "Triangles": 23325,
+      "Meshes": 49,
+      "MaxMeshTriangles": 1680,
+      "FreshBoundsRobloxXYZ": [
+        [
+          -130.83042907714844,
+          -4.199999809265137,
+          -104.67242431640625
+        ],
+        [
+          131.1433563232422,
+          8.375707626342773,
+          106.70439910888672
+        ]
+      ],
+      "ActualNativeCoreSupportRays": 12852,
+      "FloorVisualYRange": [
+        -1.4901161193847656e-08,
+        0.06000000238418579
+      ],
+      "PrivateAndHubReserveConflicts": [],
+      "ExactContinuousRouteSweeps": 20,
+      "RouteConflicts": [],
+      "ExistingNativeLandscapeReservations": 14,
+      "ActualOverheadStringMinimumY": [
+        6.980344295501709,
+        6.942844390869141
+      ],
+      "ActualPergolaRoofRays": 98,
+      "MinActualPergolaUndersideY": 6.602499961853027
+    }
+  }
+}

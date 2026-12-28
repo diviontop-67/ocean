@@ -1,0 +1,841 @@
+{
+  "checks": 5610,
+  "sourceOnly": true,
+  "nativeStudioVerified": false,
+  "rows": [
+    {
+      "key": "Fish_PeaPuffer_A",
+      "tiers": [
+        {
+          "file": "Fish_PeaPuffer_A.glb",
+          "sha256": "47763e8eda78a6f2372c5ff92a9be3965bfc47ac9bfcedd678c6044078045f86",
+          "bytes": 473760,
+          "triangles": 3536,
+          "maxMesh": 3536,
+          "vertices": 5830,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.225000023841858,
+              -0.5806499719619751,
+              -0.803600013256073
+            ],
+            [
+              1.225000023841858,
+              0.6002500057220459,
+              0.803600013256073
+            ]
+          ]
+        },
+        {
+          "file": "Fish_PeaPuffer_A_LOD1.glb",
+          "sha256": "666b7fca3f7998d50c5e0412b2115e26e4155273379dd83460d61818a3c83b3d",
+          "bytes": 323184,
+          "triangles": 1900,
+          "maxMesh": 1900,
+          "vertices": 3123,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.224727749824524,
+              -0.5806499719619751,
+              -0.803600013256073
+            ],
+            [
+              1.225000023841858,
+              0.6002500057220459,
+              0.803600013256073
+            ]
+          ]
+        },
+        {
+          "file": "Fish_PeaPuffer_A_LOD2.glb",
+          "sha256": "11fee5cf0c155ca0bbdeb8aaa6856a20840eeaf53b1c7ce159a3b177b7f8e996",
+          "bytes": 251016,
+          "triangles": 1156,
+          "maxMesh": 1156,
+          "vertices": 1821,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.225000023841858,
+              -0.5806499719619751,
+              -0.8016428351402283
+            ],
+            [
+              1.225000023841858,
+              0.5969642996788025,
+              0.8016428351402283
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "Fish_FreshwaterButterflyfish_A",
+      "tiers": [
+        {
+          "file": "Fish_FreshwaterButterflyfish_A.glb",
+          "sha256": "c6582c7ae5e6a99b7ff680786dd22e97d7e6403b209cbc32f16f7519bc794fa7",
+          "bytes": 565988,
+          "triangles": 3896,
+          "maxMesh": 3896,
+          "vertices": 7050,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pectoral_L",
+            "Pelvic_L",
+            "Pectoral_R",
+            "Pelvic_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.3998465538024902,
+              -0.6875466108322144,
+              -1.315999984741211
+            ],
+            [
+              1.399999976158142,
+              0.4564000070095062,
+              1.315999984741211
+            ]
+          ]
+        },
+        {
+          "file": "Fish_FreshwaterButterflyfish_A_LOD1.glb",
+          "sha256": "7086d5b61b1a195c3abecdcccf8df6b7f39bccd6c1ff51444e2849e9edb21735",
+          "bytes": 419116,
+          "triangles": 2348,
+          "maxMesh": 2348,
+          "vertices": 4404,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pectoral_L",
+            "Pelvic_L",
+            "Pectoral_R",
+            "Pelvic_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.3991894721984863,
+              -0.6875466108322144,
+              -1.315999984741211
+            ],
+            [
+              1.399999976158142,
+              0.4564000070095062,
+              1.315999984741211
+            ]
+          ]
+        },
+        {
+          "file": "Fish_FreshwaterButterflyfish_A_LOD2.glb",
+          "sha256": "4ad2d3d5aeb250b1f6a7505b42d925de7d6bc474f52721053a6c5842b87daf92",
+          "bytes": 323028,
+          "triangles": 1440,
+          "maxMesh": 1440,
+          "vertices": 2661,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pectoral_L",
+            "Pelvic_L",
+            "Pectoral_R",
+            "Pelvic_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.3938871622085571,
+              -0.6877858638763428,
+              -1.315999984741211
+            ],
+            [
+              1.399999976158142,
+              0.4564000070095062,
+              1.315999984741211
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "Fish_DwarfPencilfish_A",
+      "tiers": [
+        {
+          "file": "Fish_DwarfPencilfish_A.glb",
+          "sha256": "054344b3c5ca547d6cfc29d341938a3c09650360703ff3382cbc0d8ab06d7ef0",
+          "bytes": 502488,
+          "triangles": 3704,
+          "maxMesh": 3704,
+          "vertices": 6406,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.409999966621399,
+              -0.25380000472068787,
+              -0.3102000057697296
+            ],
+            [
+              1.409999966621399,
+              0.3747984766960144,
+              0.3102000057697296
+            ]
+          ]
+        },
+        {
+          "file": "Fish_DwarfPencilfish_A_LOD1.glb",
+          "sha256": "4efe35b83b69f1d279692e88d004e4fbd34cfbf9bbfefdaac2e7115785d30d4a",
+          "bytes": 343620,
+          "triangles": 2124,
+          "maxMesh": 2124,
+          "vertices": 3533,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.409999966621399,
+              -0.25380000472068787,
+              -0.3102000057697296
+            ],
+            [
+              1.409999966621399,
+              0.37505999207496643,
+              0.3102000057697296
+            ]
+          ]
+        },
+        {
+          "file": "Fish_DwarfPencilfish_A_LOD2.glb",
+          "sha256": "a8541116d5d120a06d3abd04ba9b265b49120dda00f75cbb5717a0fce7dfdaaa",
+          "bytes": 271132,
+          "triangles": 1380,
+          "maxMesh": 1380,
+          "vertices": 2225,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.404360055923462,
+              -0.2518485486507416,
+              -0.3102000057697296
+            ],
+            [
+              1.409999966621399,
+              0.3716973662376404,
+              0.3102000057697296
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "Fish_PeacockGudgeon_A",
+      "tiers": [
+        {
+          "file": "Fish_PeacockGudgeon_A.glb",
+          "sha256": "88337e7f9d7abf1dccb080abe0d4190b8bf3c1a6f2a6f0c191aa3e00ff13ecc7",
+          "bytes": 589992,
+          "triangles": 3924,
+          "maxMesh": 3924,
+          "vertices": 7222,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.409999966621399,
+              -0.4436085522174835,
+              -0.6626999974250793
+            ],
+            [
+              1.409999966621399,
+              0.5188800096511841,
+              0.6626999974250793
+            ]
+          ]
+        },
+        {
+          "file": "Fish_PeacockGudgeon_A_LOD1.glb",
+          "sha256": "55ef8e4b7bf6de7f038c405258ffe30e2f979f179ee76112bc63fe4f00199578",
+          "bytes": 404588,
+          "triangles": 2116,
+          "maxMesh": 2116,
+          "vertices": 3865,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.409999966621399,
+              -0.4436085522174835,
+              -0.6626999974250793
+            ],
+            [
+              1.409999966621399,
+              0.5188800096511841,
+              0.6626999974250793
+            ]
+          ]
+        },
+        {
+          "file": "Fish_PeacockGudgeon_A_LOD2.glb",
+          "sha256": "7829691a76f5f5d4022fc84d6a897ecfd3142f6e302368881897407cf44eec27",
+          "bytes": 323728,
+          "triangles": 1380,
+          "maxMesh": 1380,
+          "vertices": 2395,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.409999966621399,
+              -0.4436085522174835,
+              -0.6626999974250793
+            ],
+            [
+              1.409999966621399,
+              0.5188800096511841,
+              0.6626999974250793
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "Fish_SparklingGourami_A",
+      "tiers": [
+        {
+          "file": "Fish_SparklingGourami_A.glb",
+          "sha256": "0b795d09d3dd16abba4ea7d263f93154d73e51d282f95f638b9b34f9890330c1",
+          "bytes": 508248,
+          "triangles": 3560,
+          "maxMesh": 3560,
+          "vertices": 6063,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pectoral_L",
+            "Pelvic_L",
+            "Pectoral_R",
+            "Pelvic_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.399999976158142,
+              -0.6601539254188538,
+              -0.48132872581481934
+            ],
+            [
+              1.399999976158142,
+              0.5460000038146973,
+              0.48132872581481934
+            ]
+          ]
+        },
+        {
+          "file": "Fish_SparklingGourami_A_LOD1.glb",
+          "sha256": "b8f9fa5d517d6d29b55b19290982e0754b153110654a056a2fbec6fd9d9d5285",
+          "bytes": 358640,
+          "triangles": 1920,
+          "maxMesh": 1920,
+          "vertices": 3375,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pectoral_L",
+            "Pelvic_L",
+            "Pectoral_R",
+            "Pelvic_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.399999976158142,
+              -0.6601539254188538,
+              -0.48159998655319214
+            ],
+            [
+              1.399999976158142,
+              0.5460000038146973,
+              0.48159998655319214
+            ]
+          ]
+        },
+        {
+          "file": "Fish_SparklingGourami_A_LOD2.glb",
+          "sha256": "5b4fab8e4fea9011346b2f3b53238a53ab5b74aab8dd173ec6adea541f3a4ceb",
+          "bytes": 284676,
+          "triangles": 1224,
+          "maxMesh": 1224,
+          "vertices": 2033,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pectoral_L",
+            "Pelvic_L",
+            "Pectoral_R",
+            "Pelvic_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.399999976158142,
+              -0.6604871153831482,
+              -0.47357550263404846
+            ],
+            [
+              1.399999976158142,
+              0.5460000038146973,
+              0.47357550263404846
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "Fish_BlackSkirtTetra_A",
+      "tiers": [
+        {
+          "file": "Fish_BlackSkirtTetra_A.glb",
+          "sha256": "7f3203263f94a3cfd5a4bd8f8d098e90fd6affb817b383b323002dc666aed023",
+          "bytes": 589568,
+          "triangles": 4012,
+          "maxMesh": 4012,
+          "vertices": 7303,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.3984768390655518,
+              -0.9795851707458496,
+              -0.4776592552661896
+            ],
+            [
+              1.399999976158142,
+              1.0219999551773071,
+              0.4776592552661896
+            ]
+          ]
+        },
+        {
+          "file": "Fish_BlackSkirtTetra_A_LOD1.glb",
+          "sha256": "a7c9ad84154565d1685e29fadb4ca64b77378272e8386949edfb9b1bfede0ab6",
+          "bytes": 400564,
+          "triangles": 2116,
+          "maxMesh": 2116,
+          "vertices": 3887,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.399999976158142,
+              -0.9800000190734863,
+              -0.4787999987602234
+            ],
+            [
+              1.399999976158142,
+              1.0119423866271973,
+              0.4787999987602234
+            ]
+          ]
+        },
+        {
+          "file": "Fish_BlackSkirtTetra_A_LOD2.glb",
+          "sha256": "a0028d170155575e2a7b88b6b15483965228fa2475541f5f8a49b8594700e828",
+          "bytes": 316552,
+          "triangles": 1288,
+          "maxMesh": 1288,
+          "vertices": 2367,
+          "bones": [
+            "Head",
+            "Spine_01",
+            "Spine_02",
+            "Spine_03",
+            "Spine_04",
+            "Tail_01",
+            "Tail_02",
+            "Tail_03",
+            "Anal",
+            "Dorsal",
+            "Pelvic_L",
+            "Pelvic_R",
+            "Pectoral_L",
+            "Pectoral_R"
+          ],
+          "animations": [
+            "Active",
+            "Cruise",
+            "Escape",
+            "Recovery",
+            "Restraint",
+            "Stunned",
+            "Tell"
+          ],
+          "boundsGLB": [
+            [
+              -1.399999976158142,
+              -0.9800000190734863,
+              -0.4687510132789612
+            ],
+            [
+              1.399999976158142,
+              1.0025224685668945,
+              0.4687510132789612
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

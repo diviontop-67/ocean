@@ -1,0 +1,1120 @@
+{
+  "scope": "6 original visual-only freshwater starter candidates with distinct anatomy; no registered species/stats/spawns/runtime or native import",
+  "species": [
+    {
+      "label": "Pufferfish",
+      "scientific": "Carinotetraodon travancoricus",
+      "key": "Fish_PeaPuffer_A",
+      "editableBlend": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A.blend",
+      "editableSHA256": "5aa39fd0b223640b430e97aa627f46e589d5323a586b1d5b219658c5c1197c86",
+      "hero": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_Beauty.png",
+      "heroSHA256": "b9aadceeb1b9f8cfde3f3be411fbb962f5ae2c56b8059c09305210df27aba653",
+      "variants": [
+        {
+          "key": "Fish_PeaPuffer_A",
+          "file": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A.glb",
+          "sha256": "47763e8eda78a6f2372c5ff92a9be3965bfc47ac9bfcedd678c6044078045f86",
+          "triangles": 3536,
+          "maxMesh": 3536,
+          "restX_Y_Z": [
+            2.450000047683716,
+            1.6072001457214355,
+            1.1809000372886658
+          ],
+          "bones": 12,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 64,
+          "sampledGuppyVisualClearance": 0.3235159807205159,
+          "animations": 7,
+          "fallbackSamples": 320
+        },
+        {
+          "key": "Fish_PeaPuffer_A_LOD1",
+          "file": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD1.glb",
+          "sha256": "666b7fca3f7998d50c5e0412b2115e26e4155273379dd83460d61818a3c83b3d",
+          "triangles": 1900,
+          "maxMesh": 1900,
+          "restX_Y_Z": [
+            2.449727773666382,
+            1.6072001457214355,
+            1.1809000372886658
+          ],
+          "bones": 12,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 40,
+          "sampledGuppyVisualClearance": 0.32406712036782825,
+          "animations": 7,
+          "fallbackSamples": 320
+        },
+        {
+          "key": "Fish_PeaPuffer_A_LOD2",
+          "file": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD2.glb",
+          "sha256": "11fee5cf0c155ca0bbdeb8aaa6856a20840eeaf53b1c7ce159a3b177b7f8e996",
+          "triangles": 1156,
+          "maxMesh": 1156,
+          "restX_Y_Z": [
+            2.450000047683716,
+            1.603285789489746,
+            1.1776143312454224
+          ],
+          "bones": 12,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 32,
+          "sampledGuppyVisualClearance": 0.324245615315071,
+          "animations": 7,
+          "fallbackSamples": 320
+        }
+      ],
+      "sourceOnly": true
+    },
+    {
+      "label": "Butterflyfish",
+      "scientific": "Pantodon buchholzi",
+      "key": "Fish_FreshwaterButterflyfish_A",
+      "editableBlend": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A.blend",
+      "editableSHA256": "3ec7ef8a2118b8faab6e434afe5ffbeded355c0c72f45ef5bedb036bac8bbf2d",
+      "hero": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_Beauty.png",
+      "heroSHA256": "e05b424821c00c9321e4007d46ea63ac002c7fe3451592b5a1fc042bd6a95300",
+      "variants": [
+        {
+          "key": "Fish_FreshwaterButterflyfish_A",
+          "file": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A.glb",
+          "sha256": "c6582c7ae5e6a99b7ff680786dd22e97d7e6403b209cbc32f16f7519bc794fa7",
+          "triangles": 3896,
+          "maxMesh": 3896,
+          "restX_Y_Z": [
+            2.799846649169922,
+            2.631999969482422,
+            1.1439466178417206
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 56,
+          "sampledGuppyVisualClearance": 0.11474793455824739,
+          "animations": 7,
+          "fallbackSamples": 320
+        },
+        {
+          "key": "Fish_FreshwaterButterflyfish_A_LOD1",
+          "file": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD1.glb",
+          "sha256": "7086d5b61b1a195c3abecdcccf8df6b7f39bccd6c1ff51444e2849e9edb21735",
+          "triangles": 2348,
+          "maxMesh": 2348,
+          "restX_Y_Z": [
+            2.799189567565918,
+            2.631999969482422,
+            1.1439466178417206
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 40,
+          "sampledGuppyVisualClearance": 0.11492911841794862,
+          "animations": 7,
+          "fallbackSamples": 320
+        },
+        {
+          "key": "Fish_FreshwaterButterflyfish_A_LOD2",
+          "file": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD2.glb",
+          "sha256": "4ad2d3d5aeb250b1f6a7505b42d925de7d6bc474f52721053a6c5842b87daf92",
+          "triangles": 1440,
+          "maxMesh": 1440,
+          "restX_Y_Z": [
+            2.7938872575759888,
+            2.631999969482422,
+            1.144185870885849
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 32,
+          "sampledGuppyVisualClearance": 0.11543414639362837,
+          "animations": 7,
+          "fallbackSamples": 320
+        }
+      ],
+      "sourceOnly": true
+    },
+    {
+      "label": "Pencilfish",
+      "scientific": "Nannostomus marginatus",
+      "key": "Fish_DwarfPencilfish_A",
+      "editableBlend": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A.blend",
+      "editableSHA256": "c979ee5452a7d30e25486aaeafe8aed81c23d41bb40d359b14b99caef1fa3d9c",
+      "hero": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_Beauty.png",
+      "heroSHA256": "b63fb660d664b41512aa53194279afd9a20c8a3febc3326cee66e2302a50fb9f",
+      "variants": [
+        {
+          "key": "Fish_DwarfPencilfish_A",
+          "file": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A.glb",
+          "sha256": "054344b3c5ca547d6cfc29d341938a3c09650360703ff3382cbc0d8ab06d7ef0",
+          "triangles": 3704,
+          "maxMesh": 3704,
+          "restX_Y_Z": [
+            2.8200000524520874,
+            0.6204000413417816,
+            0.6285984516143799
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 56,
+          "sampledGuppyVisualClearance": 0.08986761467672078,
+          "animations": 7,
+          "fallbackSamples": 320
+        },
+        {
+          "key": "Fish_DwarfPencilfish_A_LOD1",
+          "file": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD1.glb",
+          "sha256": "4efe35b83b69f1d279692e88d004e4fbd34cfbf9bbfefdaac2e7115785d30d4a",
+          "triangles": 2124,
+          "maxMesh": 2124,
+          "restX_Y_Z": [
+            2.8200000524520874,
+            0.6204000413417816,
+            0.6288599669933319
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 48,
+          "sampledGuppyVisualClearance": 0.09335804910922918,
+          "animations": 7,
+          "fallbackSamples": 320
+        },
+        {
+          "key": "Fish_DwarfPencilfish_A_LOD2",
+          "file": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD2.glb",
+          "sha256": "a8541116d5d120a06d3abd04ba9b265b49120dda00f75cbb5717a0fce7dfdaaa",
+          "triangles": 1380,
+          "maxMesh": 1380,
+          "restX_Y_Z": [
+            2.8143601417541504,
+            0.6204000413417816,
+            0.623545914888382
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 40,
+          "sampledGuppyVisualClearance": 0.08993797938018422,
+          "animations": 7,
+          "fallbackSamples": 320
+        }
+      ],
+      "sourceOnly": true
+    },
+    {
+      "label": "Gudgeon",
+      "scientific": "Tateurndina ocellicauda",
+      "key": "Fish_PeacockGudgeon_A",
+      "editableBlend": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A.blend",
+      "editableSHA256": "611e183d5b75582bc0d1aafaab261cf1eab9c8e7befbad6ad1a80e4ff6b08013",
+      "hero": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_Beauty.png",
+      "heroSHA256": "8cd4371139f9bae486c8a782ad7811c2ba0f7d8efde93bd2fcb7eb6340d1e6c3",
+      "variants": [
+        {
+          "key": "Fish_PeacockGudgeon_A",
+          "file": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A.glb",
+          "sha256": "88337e7f9d7abf1dccb080abe0d4190b8bf3c1a6f2a6f0c191aa3e00ff13ecc7",
+          "triangles": 3924,
+          "maxMesh": 3924,
+          "restX_Y_Z": [
+            2.8200000524520874,
+            1.325399935245514,
+            0.9624886214733124
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 48,
+          "sampledGuppyVisualClearance": 0.0734715388960363,
+          "animations": 7,
+          "fallbackSamples": 320
+        },
+        {
+          "key": "Fish_PeacockGudgeon_A_LOD1",
+          "file": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD1.glb",
+          "sha256": "55ef8e4b7bf6de7f038c405258ffe30e2f979f179ee76112bc63fe4f00199578",
+          "triangles": 2116,
+          "maxMesh": 2116,
+          "restX_Y_Z": [
+            2.8200000524520874,
+            1.325399935245514,
+            0.9624886214733124
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 32,
+          "sampledGuppyVisualClearance": 0.0734715388960363,
+          "animations": 7,
+          "fallbackSamples": 320
+        },
+        {
+          "key": "Fish_PeacockGudgeon_A_LOD2",
+          "file": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD2.glb",
+          "sha256": "7829691a76f5f5d4022fc84d6a897ecfd3142f6e302368881897407cf44eec27",
+          "triangles": 1380,
+          "maxMesh": 1380,
+          "restX_Y_Z": [
+            2.8200000524520874,
+            1.3253998160362244,
+            0.9624886214733124
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 32,
+          "sampledGuppyVisualClearance": 0.0805334328040328,
+          "animations": 7,
+          "fallbackSamples": 320
+        }
+      ],
+      "sourceOnly": true
+    },
+    {
+      "label": "Sparkling Gourami",
+      "scientific": "Trichopsis pumila",
+      "key": "Fish_SparklingGourami_A",
+      "editableBlend": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A.blend",
+      "editableSHA256": "15350b45d85e8d1720d860c588cbed4336a78fd955d734e0788f4f2504c02d0a",
+      "hero": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_Beauty.png",
+      "heroSHA256": "4ee1eb2d40835153efb096df3734837d9b01a90fc5df4161bab6795d7f89ef59",
+      "variants": [
+        {
+          "key": "Fish_SparklingGourami_A",
+          "file": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A.glb",
+          "sha256": "0b795d09d3dd16abba4ea7d263f93154d73e51d282f95f638b9b34f9890330c1",
+          "triangles": 3560,
+          "maxMesh": 3560,
+          "restX_Y_Z": [
+            2.8000000715255737,
+            0.9626573622226715,
+            1.2061539888381958
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 56,
+          "sampledGuppyVisualClearance": 0.07383674780302019,
+          "animations": 7,
+          "fallbackSamples": 320
+        },
+        {
+          "key": "Fish_SparklingGourami_A_LOD1",
+          "file": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD1.glb",
+          "sha256": "b8f9fa5d517d6d29b55b19290982e0754b153110654a056a2fbec6fd9d9d5285",
+          "triangles": 1920,
+          "maxMesh": 1920,
+          "restX_Y_Z": [
+            2.8000000715255737,
+            0.9631998836994171,
+            1.2061539888381958
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 32,
+          "sampledGuppyVisualClearance": 0.07383674780302019,
+          "animations": 7,
+          "fallbackSamples": 320
+        },
+        {
+          "key": "Fish_SparklingGourami_A_LOD2",
+          "file": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD2.glb",
+          "sha256": "5b4fab8e4fea9011346b2f3b53238a53ab5b74aab8dd173ec6adea541f3a4ceb",
+          "triangles": 1224,
+          "maxMesh": 1224,
+          "restX_Y_Z": [
+            2.8000000715255737,
+            0.9471509158611298,
+            1.2064871788024902
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 32,
+          "sampledGuppyVisualClearance": 0.08383194214157941,
+          "animations": 7,
+          "fallbackSamples": 320
+        }
+      ],
+      "sourceOnly": true
+    },
+    {
+      "label": "Black Skirt Tetra",
+      "scientific": "Gymnocorymbus ternetzi",
+      "key": "Fish_BlackSkirtTetra_A",
+      "editableBlend": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A.blend",
+      "editableSHA256": "5b856a99eb62207f4331368586e2be04cea57d7f6367c36109c948a60ad40be0",
+      "hero": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_Beauty.png",
+      "heroSHA256": "5c06ad55df1dcbcf8a021ce6001feef94e9bf047aa7e63acf13d8afc707a0f5d",
+      "variants": [
+        {
+          "key": "Fish_BlackSkirtTetra_A",
+          "file": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A.glb",
+          "sha256": "7f3203263f94a3cfd5a4bd8f8d098e90fd6affb817b383b323002dc666aed023",
+          "triangles": 4012,
+          "maxMesh": 4012,
+          "restX_Y_Z": [
+            2.7984769344329834,
+            0.9553185999393463,
+            2.001585006713867
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 56,
+          "sampledGuppyVisualClearance": 0.038037627738350066,
+          "animations": 7,
+          "fallbackSamples": 320
+        },
+        {
+          "key": "Fish_BlackSkirtTetra_A_LOD1",
+          "file": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD1.glb",
+          "sha256": "a7c9ad84154565d1685e29fadb4ca64b77378272e8386949edfb9b1bfede0ab6",
+          "triangles": 2116,
+          "maxMesh": 2116,
+          "restX_Y_Z": [
+            2.8000000715255737,
+            0.9576000869274139,
+            1.991942286491394
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 32,
+          "sampledGuppyVisualClearance": 0.03956210532051507,
+          "animations": 7,
+          "fallbackSamples": 320
+        },
+        {
+          "key": "Fish_BlackSkirtTetra_A_LOD2",
+          "file": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD2.glb",
+          "sha256": "a0028d170155575e2a7b88b6b15483965228fa2475541f5f8a49b8594700e828",
+          "triangles": 1288,
+          "maxMesh": 1288,
+          "restX_Y_Z": [
+            2.8000000715255737,
+            0.9375021159648895,
+            1.9825223684310913
+          ],
+          "bones": 14,
+          "maxInfluences": 3,
+          "eyeSharedPositions": 24,
+          "sampledGuppyVisualClearance": 0.03956210532051507,
+          "animations": 7,
+          "fallbackSamples": 320
+        }
+      ],
+      "sourceOnly": true
+    }
+  ],
+  "modelCount": 6,
+  "GLBCount": 18,
+  "maxIndividualMesh": 4012,
+  "rawChecks": 5610,
+  "authoredClips": 126,
+  "authoredPoseSamples": 1638,
+  "existingFallbackSamples": 5760,
+  "guppyVisualChecks": 2637,
+  "smallestSampledGuppyClearanceStuds": 0.038037627738350066,
+  "nativeStudioVerified": false,
+  "contact": "reports/Freshwater_Specialty_Collection.png",
+  "contactSHA256": "f9545b8e080beab006cca82ac854c059eaae02199f2b5a44f08aeaee736b2ae5",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3014,
+      "sha256": "f6318a875df230ab9367fba09fdb43c4f95314fb96de8fc65987b383c4981ea6"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A.blend",
+      "bytes": 1543117,
+      "sha256": "5b856a99eb62207f4331368586e2be04cea57d7f6367c36109c948a60ad40be0"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A.glb",
+      "bytes": 589568,
+      "sha256": "7f3203263f94a3cfd5a4bd8f8d098e90fd6affb817b383b323002dc666aed023"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_AllLODs_Verified.json",
+      "bytes": 13784,
+      "sha256": "f3a3e0dd7512939c3d894210b66c3273727065d59d518856ebaa6327a891df62"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_Beauty.png",
+      "bytes": 1033987,
+      "sha256": "5c06ad55df1dcbcf8a021ce6001feef94e9bf047aa7e63acf13d8afc707a0f5d"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_EyeTopology_Verified.json",
+      "bytes": 1355,
+      "sha256": "77856321dc80cd6bddbe8d4f79e7c1df1d2f51beeb75722fd8c9e7292f32ea7b"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD1.glb",
+      "bytes": 400564,
+      "sha256": "a7c9ad84154565d1685e29fadb4ca64b77378272e8386949edfb9b1bfede0ab6"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD1_EyeTopology_Verified.json",
+      "bytes": 1360,
+      "sha256": "f63980c7b8bb3e2023b2229350111d79d222d6a7f2184c88228aa5453f06e401"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD1_RuntimeMotion_Verified.json",
+      "bytes": 758,
+      "sha256": "9bd613c50dfa53786109d68cba537a53b740d194e22760ec113dd58b483ab0f4"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD1_Verification.json",
+      "bytes": 3866,
+      "sha256": "0a3e1125da3b01f769254be5cd6c76acc740d6288e1b26bed39279a1851fb063"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD1_stats.json",
+      "bytes": 2033,
+      "sha256": "7d85ce9c5394f1e85792c41046942886ec0b45ea57c79d110dac62ae816ed2c9"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD2.glb",
+      "bytes": 316552,
+      "sha256": "a0028d170155575e2a7b88b6b15483965228fa2475541f5f8a49b8594700e828"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD2_EyeTopology_Verified.json",
+      "bytes": 1344,
+      "sha256": "eae401c676f809a0435febee1b6917fe1478c04379fab12f6dab2e2971f926e1"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD2_RuntimeMotion_Verified.json",
+      "bytes": 758,
+      "sha256": "28ff4840973b6a836d252a2027d63f3d5b2bf0162dc9a919fb6a21420653e07f"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD2_Verification.json",
+      "bytes": 3865,
+      "sha256": "45def3dbfa7b5123d0c220ecacafd1e046a69edac552270e4a48a1a482b47795"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD2_stats.json",
+      "bytes": 2033,
+      "sha256": "23b5395cfe3722c9063da5afd44ba6d8a8c890436815ce2cefbb939f002b78ce"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_RuntimeMotion_Verified.json",
+      "bytes": 751,
+      "sha256": "e99a64ac6baa8a9cac05071d71116abc46eb7fdc391a3ec072ffdb81c1ca3ea0"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_Verification.json",
+      "bytes": 3854,
+      "sha256": "9e3d11cbf4b52631a29ee0e2d18f77132bbcb72621bebf7bb549ff9b16f69c89"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_manifest.json",
+      "bytes": 7355,
+      "sha256": "9ca1584089535fee949ffb61cc54f1114b95a12d0a08816a6755fe6cc0723f40"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_stats.json",
+      "bytes": 2029,
+      "sha256": "4caba72e8c1c9611cd117aa70c9ec88ffaeabc205693248f896ae832a4c0f3b6"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/textures/Fish_BlackSkirtTetra_A_BaseColor.png",
+      "bytes": 68365,
+      "sha256": "7ca2655e20e940ab1d6f82319423ac525a73c11ff497831b1d717aea9bcf982c"
+    },
+    {
+      "path": "models/Fish_BlackSkirtTetra_A/textures/Fish_BlackSkirtTetra_A_ORM.png",
+      "bytes": 3374,
+      "sha256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A.blend",
+      "bytes": 1415301,
+      "sha256": "c979ee5452a7d30e25486aaeafe8aed81c23d41bb40d359b14b99caef1fa3d9c"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A.glb",
+      "bytes": 502488,
+      "sha256": "054344b3c5ca547d6cfc29d341938a3c09650360703ff3382cbc0d8ab06d7ef0"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_AllLODs_Verified.json",
+      "bytes": 13825,
+      "sha256": "3880abab21d9296284c65a35bccf809c103d2a9b5424374b935fa4230e7e5947"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_Beauty.png",
+      "bytes": 897168,
+      "sha256": "b63fb660d664b41512aa53194279afd9a20c8a3febc3326cee66e2302a50fb9f"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_EyeTopology_Verified.json",
+      "bytes": 1355,
+      "sha256": "db52e0cac86c1f00678a70f702e9d4f47f42d19294c517b472850319037003aa"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD1.glb",
+      "bytes": 343620,
+      "sha256": "4efe35b83b69f1d279692e88d004e4fbd34cfbf9bbfefdaac2e7115785d30d4a"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD1_EyeTopology_Verified.json",
+      "bytes": 1360,
+      "sha256": "21543804fafb01475c93a33bc5347b980aa5bb88554ea4c685bcf613867e2ebc"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD1_RuntimeMotion_Verified.json",
+      "bytes": 753,
+      "sha256": "2bde7c747e14ab88b27d7b6081bb65d01d9a4736343dc35a5b1bcaa722b8b6ce"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD1_Verification.json",
+      "bytes": 3879,
+      "sha256": "871e0f1cfcbf86d77449042f0faa973002a9ff4ae4d3fd21e48c50480dd0c7e5"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD1_stats.json",
+      "bytes": 2072,
+      "sha256": "84dba890cbcbcb43a09dddf33f089dd432cf338fa8fd9aee805a4d64ea8a1bc7"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD2.glb",
+      "bytes": 271132,
+      "sha256": "a8541116d5d120a06d3abd04ba9b265b49120dda00f75cbb5717a0fce7dfdaaa"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD2_EyeTopology_Verified.json",
+      "bytes": 1360,
+      "sha256": "99180599634f107d5e2f12f79cbe87c10c13d5edb2e1cf8463eff457a7d2f34a"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD2_RuntimeMotion_Verified.json",
+      "bytes": 754,
+      "sha256": "8bbdaa9eef95ebea53a1a87fab0dddc0bf910606aca740e1991efa9eabd73e78"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD2_Verification.json",
+      "bytes": 3878,
+      "sha256": "a4ca0d270825766eb7aa151df8a696828f4c6e6a088373814a22d18fd98d3ca7"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD2_stats.json",
+      "bytes": 2069,
+      "sha256": "acceefcdeaff5024a1e772e75d09113b27bfd773b9ff8e631b6921405ebcc457"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_RuntimeMotion_Verified.json",
+      "bytes": 748,
+      "sha256": "34a4b91a8147409c1a7452e763f5a40171b2b5b42b4f83d53d1e1d97cb64e855"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_Verification.json",
+      "bytes": 3873,
+      "sha256": "27fe7f14a98d436ee92baaccd10b36c57498cdfa0df3027f77acecafcc62874a"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_manifest.json",
+      "bytes": 7455,
+      "sha256": "cc4ca7ec70bb4e2d5bbfe31bb464b29cc87ab7a2aec835cf4e6118fdbc727a4d"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_stats.json",
+      "bytes": 2066,
+      "sha256": "72ecf023485e83a44f7810453984d6159bae58b3f4c94578ec5d087498ca3a1e"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/textures/Fish_DwarfPencilfish_A_BaseColor.png",
+      "bytes": 37737,
+      "sha256": "7361eeadc33156be167e616d1dba8345c6d5b9f93abe18484ffaef9467980a55"
+    },
+    {
+      "path": "models/Fish_DwarfPencilfish_A/textures/Fish_DwarfPencilfish_A_ORM.png",
+      "bytes": 3374,
+      "sha256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A.blend",
+      "bytes": 1526137,
+      "sha256": "3ec7ef8a2118b8faab6e434afe5ffbeded355c0c72f45ef5bedb036bac8bbf2d"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A.glb",
+      "bytes": 565988,
+      "sha256": "c6582c7ae5e6a99b7ff680786dd22e97d7e6403b209cbc32f16f7519bc794fa7"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_AllLODs_Verified.json",
+      "bytes": 13896,
+      "sha256": "30ee425022d8fe57ea59b6e083bb219f8b2a69c59951f214d43cdd6a100c52f2"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_Beauty.png",
+      "bytes": 1044357,
+      "sha256": "e05b424821c00c9321e4007d46ea63ac002c7fe3451592b5a1fc042bd6a95300"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_EyeTopology_Verified.json",
+      "bytes": 1363,
+      "sha256": "02056a3ec003e19a9b2e43c5f560796676991549886bd340d0bc79b6d54c8f45"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD1.glb",
+      "bytes": 419116,
+      "sha256": "7086d5b61b1a195c3abecdcccf8df6b7f39bccd6c1ff51444e2849e9edb21735"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD1_EyeTopology_Verified.json",
+      "bytes": 1368,
+      "sha256": "af9078bbf794a6e2d72a8cda1329a7dab8aa02e86ed2cd5d99359c901cbfcb36"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD1_RuntimeMotion_Verified.json",
+      "bytes": 763,
+      "sha256": "abff05b52c29f8ca4d689fd81708d163be839ecd284605c48622bdab66d5f8b2"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD1_Verification.json",
+      "bytes": 3901,
+      "sha256": "cb801d7600dda2b47fcee551b72db8905c7bc02947cc4b34c1218129f375385a"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD1_stats.json",
+      "bytes": 2213,
+      "sha256": "50474702bca1c2dc8ac5928e24a0bb6a3caaa6c6c98eac0264d13cce59499cb6"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD2.glb",
+      "bytes": 323028,
+      "sha256": "4ad2d3d5aeb250b1f6a7505b42d925de7d6bc474f52721053a6c5842b87daf92"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD2_EyeTopology_Verified.json",
+      "bytes": 1356,
+      "sha256": "70ff8a2568e386b97c925d720b12f3bc6b046013e709e4ab39c820a094c9e232"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD2_RuntimeMotion_Verified.json",
+      "bytes": 763,
+      "sha256": "bcdcba256345c7606edd4799dc6b21f6119023a2cf30121ecd42a236e8602cb5"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD2_Verification.json",
+      "bytes": 3902,
+      "sha256": "dfe1d9f72f38159742b4229c2fff63f288ecbe458532068e08f7aed5cd737116"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD2_stats.json",
+      "bytes": 2211,
+      "sha256": "ee4c32d9b5f36a62c84b80abb6e20f66ec6f73918fedf502927ae98f0cbb4276"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_RuntimeMotion_Verified.json",
+      "bytes": 757,
+      "sha256": "5d843392f5d266e9328a90d7eb9f66063e66280e1e3354e23ca94a7d3e9ab32f"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_Verification.json",
+      "bytes": 3896,
+      "sha256": "58ca0588f1362097cb4964ea4e72eb746fd60ca5d454f384e89e63e08563cbf8"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_manifest.json",
+      "bytes": 7912,
+      "sha256": "1fe4f1181888ea014b833574a404c37fa6069e56ba06343cbfb49bb5232e4ba7"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_stats.json",
+      "bytes": 2208,
+      "sha256": "0a527bb979bcc428495bbda12d5b2eb0aacf64b711e6a1b598b7ef47b947f1a4"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/textures/Fish_FreshwaterButterflyfish_A_BaseColor.png",
+      "bytes": 50507,
+      "sha256": "7126f5a0ba6deb2ea542ccc6d3e2197013794272bad173c1d4fcae6e6685f1a3"
+    },
+    {
+      "path": "models/Fish_FreshwaterButterflyfish_A/textures/Fish_FreshwaterButterflyfish_A_ORM.png",
+      "bytes": 3374,
+      "sha256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A.blend",
+      "bytes": 1366473,
+      "sha256": "5aa39fd0b223640b430e97aa627f46e589d5323a586b1d5b219658c5c1197c86"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A.glb",
+      "bytes": 473760,
+      "sha256": "47763e8eda78a6f2372c5ff92a9be3965bfc47ac9bfcedd678c6044078045f86"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_AllLODs_Verified.json",
+      "bytes": 13349,
+      "sha256": "b44e5bc0bfa79307207685dea210c1964563ce4f4739ec65458e1df1fbc54a54"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_Beauty.png",
+      "bytes": 1117867,
+      "sha256": "b9aadceeb1b9f8cfde3f3be411fbb962f5ae2c56b8059c09305210df27aba653"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_EyeTopology_Verified.json",
+      "bytes": 1319,
+      "sha256": "f55609885bf9f12045202b614119926ff982b9ed1294d24cdc727966b137af1d"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD1.glb",
+      "bytes": 323184,
+      "sha256": "666b7fca3f7998d50c5e0412b2115e26e4155273379dd83460d61818a3c83b3d"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD1_EyeTopology_Verified.json",
+      "bytes": 1354,
+      "sha256": "e8a9106a299ddc7de3ea72dd92718b9c4e834b5d66cc5250fe3e2d62156f6828"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD1_RuntimeMotion_Verified.json",
+      "bytes": 745,
+      "sha256": "eacb3a4074d5054cabae21ee39b195fbf0c744d3fe980b18c64a4bbf88a8dce0"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD1_Verification.json",
+      "bytes": 3727,
+      "sha256": "2fbdfd9ad1792f07f2c06ba658784e5c29154ee64c3fdf2741f8c724e0511e00"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD1_stats.json",
+      "bytes": 1968,
+      "sha256": "b2defa41a946bd197d0d047a0834f22b000f849d5cdd3eb1df79b0b87f4dfc44"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD2.glb",
+      "bytes": 251016,
+      "sha256": "11fee5cf0c155ca0bbdeb8aaa6856a20840eeaf53b1c7ce159a3b177b7f8e996"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD2_EyeTopology_Verified.json",
+      "bytes": 1339,
+      "sha256": "91626aa5bbb3c6185cc21044e175a15cbe3da5fc27982581a6d6a16fbfcd2c73"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD2_RuntimeMotion_Verified.json",
+      "bytes": 745,
+      "sha256": "9a21711e699e9aa20e8ac079b02c4934146181ccae7381f16ab8f60f67d6946b"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD2_Verification.json",
+      "bytes": 3729,
+      "sha256": "d60edee27a2ede32814e608f4c6cf2040bcb295472528ea3fc31ce3d67517cb0"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD2_stats.json",
+      "bytes": 1972,
+      "sha256": "2e30b8ed86703ee38113215766b8b1f7ccfd46183484a35538152dfa401ac968"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_RuntimeMotion_Verified.json",
+      "bytes": 740,
+      "sha256": "e761bf100a2243db18c61138030e7fbbf8f05024eed5e6e4fe2e42cef7add11f"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_Verification.json",
+      "bytes": 3725,
+      "sha256": "d872722ac3bbd97db4e705b6f8e36cc219e8693dbd21a82f7d7739c3b2467d53"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_manifest.json",
+      "bytes": 7152,
+      "sha256": "ea76ec8c7bfd8fbe6c1579901cf5576c31484577fb1ae105a7ac0be3fa0f166d"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_stats.json",
+      "bytes": 1963,
+      "sha256": "6fad50fbbac6ca197a6760920aae83082f360eec57ddd90869bbf95471d91a90"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/textures/Fish_PeaPuffer_A_BaseColor.png",
+      "bytes": 50136,
+      "sha256": "9b60f6fbf6d01558a1caff04f8e6a60bb73808c87a6ace5dc87c2c7835695a52"
+    },
+    {
+      "path": "models/Fish_PeaPuffer_A/textures/Fish_PeaPuffer_A_ORM.png",
+      "bytes": 3374,
+      "sha256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A.blend",
+      "bytes": 1538945,
+      "sha256": "611e183d5b75582bc0d1aafaab261cf1eab9c8e7befbad6ad1a80e4ff6b08013"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A.glb",
+      "bytes": 589992,
+      "sha256": "88337e7f9d7abf1dccb080abe0d4190b8bf3c1a6f2a6f0c191aa3e00ff13ecc7"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_AllLODs_Verified.json",
+      "bytes": 13740,
+      "sha256": "692fed22238a00aa35bde829b065d29f3e9d951a20c83c89c6268693b10419b2"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_Beauty.png",
+      "bytes": 1013289,
+      "sha256": "8cd4371139f9bae486c8a782ad7811c2ba0f7d8efde93bd2fcb7eb6340d1e6c3"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_EyeTopology_Verified.json",
+      "bytes": 1354,
+      "sha256": "baca7fdfa294aeb1fcbb11379d35b39ebe6f94b71ca3ddfae513d026736a77a6"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD1.glb",
+      "bytes": 404588,
+      "sha256": "55ef8e4b7bf6de7f038c405258ffe30e2f979f179ee76112bc63fe4f00199578"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD1_EyeTopology_Verified.json",
+      "bytes": 1358,
+      "sha256": "480d6c0404aecf26e01fac5fa7fa429873d88a39a7ee47deca6d98da8824e62d"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD1_RuntimeMotion_Verified.json",
+      "bytes": 756,
+      "sha256": "630b267fc984fb260079d7d7b967d905e59f1f31cbb96c346ed3a333c51d09fc"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD1_Verification.json",
+      "bytes": 3848,
+      "sha256": "aa842ec5997a6b0858d142da6a72179ae185244d077552b5f2544632db262c13"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD1_stats.json",
+      "bytes": 2041,
+      "sha256": "7f40e79e6fb2aabd1190dcd0466c78fca84946850aeac79150fe7a6f912b24e9"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD2.glb",
+      "bytes": 323728,
+      "sha256": "7829691a76f5f5d4022fc84d6a897ecfd3142f6e302368881897407cf44eec27"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD2_EyeTopology_Verified.json",
+      "bytes": 1359,
+      "sha256": "ca27b307a6cdf7f329ad2459d5848f2e6f8aa24636513f9e3a38c0373c210285"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD2_RuntimeMotion_Verified.json",
+      "bytes": 756,
+      "sha256": "2963c3fd745fed79e96c7943c12658e2735b54e87799126e285f4a5b3441d2b0"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD2_Verification.json",
+      "bytes": 3850,
+      "sha256": "309fc266cd5135616511416e2298e4b89f6dedf8548dcb4966cec60b53061e31"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD2_stats.json",
+      "bytes": 2041,
+      "sha256": "481ebac8a0866bda3623d1d3e3087e97293bf713fbceace9a72b2500703bc6a1"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_RuntimeMotion_Verified.json",
+      "bytes": 751,
+      "sha256": "072aa9abdabe23e484792c96be0d96292c6f4511e787a4482e3c9b6b50297dad"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_Verification.json",
+      "bytes": 3844,
+      "sha256": "00b81dfb3599982bc83522ff50af8d73e815bc993b0046dfa9bc7854e71f4ece"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_manifest.json",
+      "bytes": 7386,
+      "sha256": "a4d9259de3c98d8fe2a6a7adcccbeeb4dab51b7a79892e793363e501b4ff13b4"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_stats.json",
+      "bytes": 2036,
+      "sha256": "1e86a8f00efa2f96da6337e53b059ecbca85bdcfc739818a7046db18e18f8aed"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/textures/Fish_PeacockGudgeon_A_BaseColor.png",
+      "bytes": 73330,
+      "sha256": "9b3c8060fb0555939bf776e92c0729b24bd756718b6e9138aca418464cd51c59"
+    },
+    {
+      "path": "models/Fish_PeacockGudgeon_A/textures/Fish_PeacockGudgeon_A_ORM.png",
+      "bytes": 3374,
+      "sha256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A.blend",
+      "bytes": 1466145,
+      "sha256": "15350b45d85e8d1720d860c588cbed4336a78fd955d734e0788f4f2504c02d0a"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A.glb",
+      "bytes": 508248,
+      "sha256": "0b795d09d3dd16abba4ea7d263f93154d73e51d282f95f638b9b34f9890330c1"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_AllLODs_Verified.json",
+      "bytes": 13870,
+      "sha256": "1489b15b06fe921a8ecbc12dbe9f908eedcfc8958268d3f4faf378c77d891e87"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_Beauty.png",
+      "bytes": 1040521,
+      "sha256": "4ee1eb2d40835153efb096df3734837d9b01a90fc5df4161bab6795d7f89ef59"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_EyeTopology_Verified.json",
+      "bytes": 1356,
+      "sha256": "aa196cfc4e56a51d36ee0665f60a382b2f4da1500e33d54f50ce674503b1fb0f"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD1.glb",
+      "bytes": 358640,
+      "sha256": "b8f9fa5d517d6d29b55b19290982e0754b153110654a056a2fbec6fd9d9d5285"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD1_EyeTopology_Verified.json",
+      "bytes": 1361,
+      "sha256": "2e00acd8b02410e41dec8899406c100f1a27e1365220c5efbac569bed5f65270"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD1_RuntimeMotion_Verified.json",
+      "bytes": 760,
+      "sha256": "011df1b1b867ea137553fe54d5cddcdaf8442bcded66f5a98a705f44c97f6fd0"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD1_Verification.json",
+      "bytes": 3893,
+      "sha256": "c0965229544f97633b3a9ea898d80dfdf0a6dce73641558c17157a89b47ba486"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD1_stats.json",
+      "bytes": 2063,
+      "sha256": "0eff19bcf3d431f773564f44d723dd2480c918592b783c9ed8adc33171d63e3f"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD2.glb",
+      "bytes": 284676,
+      "sha256": "5b4fab8e4fea9011346b2f3b53238a53ab5b74aab8dd173ec6adea541f3a4ceb"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD2_EyeTopology_Verified.json",
+      "bytes": 1361,
+      "sha256": "3da12ffabe0f9adb44dddd3e0a794bdc2293ca5d2723b5675a60bc6da0a371cc"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD2_RuntimeMotion_Verified.json",
+      "bytes": 760,
+      "sha256": "3aeebe3695929b10d6d5fcc0fb00fd84338e5e99d86819ce59ab3eb727bc1494"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD2_Verification.json",
+      "bytes": 3889,
+      "sha256": "4aa65fd352aefa5d64abb228ec842c45a49c2b43e49569b05df38be70da0b49b"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD2_stats.json",
+      "bytes": 2064,
+      "sha256": "77b5933c74f03e032e2c0d2a445350beb4dc76b60e808f2cbd2b6df27a19ecca"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_RuntimeMotion_Verified.json",
+      "bytes": 755,
+      "sha256": "9f2f9f3492c565d08c581926c2c86b72025b298361c44a374d69b03bddc812f7"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_Verification.json",
+      "bytes": 3890,
+      "sha256": "21a1ef041fd7882fed769d5db3aa640f631bdb31e1349ed3d375d8306abf0621"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_manifest.json",
+      "bytes": 7440,
+      "sha256": "267a277f8a1738b8e9726c85f625540adcc8c299649aa248f91330240defeb68"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_stats.json",
+      "bytes": 2058,
+      "sha256": "1b328c337610a7acbcd83a6af24b95c4a42b97df96573e25943bdebea6731792"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/textures/Fish_SparklingGourami_A_BaseColor.png",
+      "bytes": 48070,
+      "sha256": "9f954be0afb59afa32b3646abc7327810c1a0e62c90f303feec56cbc1f140d25"
+    },
+    {
+      "path": "models/Fish_SparklingGourami_A/textures/Fish_SparklingGourami_A_ORM.png",
+      "bytes": 3374,
+      "sha256": "52ec27924947e0a5e78ac84b1f2e620c23be1b9984a94375e283f4e95324169a"
+    },
+    {
+      "path": "reports/Freshwater_Specialty_Collection.png",
+      "bytes": 510364,
+      "sha256": "f9545b8e080beab006cca82ac854c059eaae02199f2b5a44f08aeaee736b2ae5"
+    },
+    {
+      "path": "reports/GUPPY_VISUAL_GEOMETRY_SOURCE_PROOF.json",
+      "bytes": 11060,
+      "sha256": "f4123a5ba64cb618e191e53d8cf54ffe20b4750f8fa4c2a97e3da21e4c4522fc"
+    },
+    {
+      "path": "reports/RAW_GLTF_GATE.json",
+      "bytes": 20652,
+      "sha256": "bb30df9ae112e506556d56654814083077a8ec69c437ba6f57c293c92eb99f43"
+    },
+    {
+      "path": "reports/SPECIALTY_SPECIES_RESEARCH.md",
+      "bytes": 3965,
+      "sha256": "4d49618d5fe7f263ba3f0a2c5f5f54376477f1a57e2ecefab8c2dc5f83ea7c70"
+    },
+    {
+      "path": "source/build_creatures.py",
+      "bytes": 18603,
+      "sha256": "68059386368b68642419f03594f88f3b57313956697673d3cb9506575b5dd639"
+    },
+    {
+      "path": "source/finalize_delivery.py",
+      "bytes": 5392,
+      "sha256": "80105c4e4b0506d11c78d4c146e17a2bda81d9f945e2b60cdfa347212b8bf53d"
+    },
+    {
+      "path": "source/procedural_core.py",
+      "bytes": 71676,
+      "sha256": "761a4506797774c85fdb32f37c723e3440c33babbc574ba6b84dbf30b0e30eb2"
+    },
+    {
+      "path": "source/raw_gate.py",
+      "bytes": 4964,
+      "sha256": "c71ce834d007673fbf06b1c954d3489ea8ea603c5a5c5fe86f182311ae4247ae"
+    },
+    {
+      "path": "source/render_frozen.py",
+      "bytes": 479,
+      "sha256": "8171ff7e1046e6063848a72730f17bd90eb1821391f689aa3339e8261b81629e"
+    },
+    {
+      "path": "source/run_final_gate.sh",
+      "bytes": 1242,
+      "sha256": "c3d6ef8eceffc70e40a2064cba0d95826af3fd1b7492d12634df37a766ae9a8a"
+    },
+    {
+      "path": "source/verify_creatures.py",
+      "bytes": 8958,
+      "sha256": "0696ac7bae2764be381877cb9201bb0a8eef95af1ce407211e17f73da553389f"
+    },
+    {
+      "path": "source/verify_eye_topology.py",
+      "bytes": 4043,
+      "sha256": "db4609debdb9bcd15661d32d6a9055d9eed25eebade9230f889159a0abce49a8"
+    },
+    {
+      "path": "source/verify_guppy_visual_envelope.luau",
+      "bytes": 3438,
+      "sha256": "bea084f3ac7046c5320ab250e753b102fa1be08fa3d5d61ecbff33a3f3edccd9"
+    },
+    {
+      "path": "source/verify_native_motion.py",
+      "bytes": 5235,
+      "sha256": "0f0c3383f6be9e32b56de9f5a4b12678c7aa1e808febe55bbd01cd624ae989d4"
+    }
+  ]
+}

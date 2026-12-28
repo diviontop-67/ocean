@@ -1,0 +1,433 @@
+{
+  "species": "BRONZE_CORYDORAS",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_BronzeCorydoras_A.glb",
+      "sha256": "178c3a7a9a233a90f6aadfbb65fb9af3daa034138726b785b75b2ebc2b32a489",
+      "triangles": 2720,
+      "largest_mesh": 2720,
+      "mesh_count": 1,
+      "bone_count": 18,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 6186,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 8160,
+      "rest_dims_Blender_X_Y_Z": [
+        3.2490373849868774,
+        1.637030005455017,
+        1.5066660046577454
+      ],
+      "rest_min": [
+        -1.6240373849868774,
+        -0.8185151219367981,
+        -0.5154159665107727
+      ],
+      "rest_max": [
+        1.625,
+        0.818514883518219,
+        0.9912500381469727
+      ],
+      "actual_runtime_normalize": 1.0002962769888615,
+      "max_animated_radius": 1.6807121667457272,
+      "canonical_radius_limit": 1.8976366880939037,
+      "max_animated_vertical_half": 0.9915727587856583,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_BronzeCorydoras_A_Active_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8777090687446434,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6738623371953287,
+          "pose_vertical_half_studs": 0.9914554817131788
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Cruise_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5704928066133836,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6780585976788525,
+          "pose_vertical_half_studs": 0.9915089032977958
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Escape_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9352797671216522,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.672742795346338,
+          "pose_vertical_half_studs": 0.9914488040151016
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Recovery_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.30875144171259233,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6799917520139214,
+          "pose_vertical_half_studs": 0.9915241069853821
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Restraint_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7219959595553711,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6762465603047603,
+          "pose_vertical_half_studs": 0.9915031795565868
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Stunned_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.07740482016645739,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6807121667457272,
+          "pose_vertical_half_studs": 0.9915727587856583
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Tell_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.4616884755055708,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6789603834924327,
+          "pose_vertical_half_studs": 0.9915102149884895
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_BronzeCorydoras_A_LOD1.glb",
+      "sha256": "38efee09f17e53f4b5a185af9a4936087733ab42743a1be573f2a94127e03167",
+      "triangles": 1668,
+      "largest_mesh": 1668,
+      "mesh_count": 1,
+      "bone_count": 18,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 3654,
+      "max_influences": 3,
+      "max_weight_error": 4.423782229423523e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 5004,
+      "rest_dims_Blender_X_Y_Z": [
+        3.2490373849868774,
+        1.637030005455017,
+        1.4897174835205078
+      ],
+      "rest_min": [
+        -1.6240373849868774,
+        -0.8185151219367981,
+        -0.515712320804596
+      ],
+      "rest_max": [
+        1.625,
+        0.818514883518219,
+        0.9740051627159119
+      ],
+      "actual_runtime_normalize": 1.0002962769888615,
+      "max_animated_radius": 1.6807121667457272,
+      "canonical_radius_limit": 1.8976366880939037,
+      "max_animated_vertical_half": 0.9743248608754806,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_BronzeCorydoras_A_Active_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8777090687446434,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6738623371953287,
+          "pose_vertical_half_studs": 0.9742056758892648
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Cruise_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5704928066133836,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6780585976788525,
+          "pose_vertical_half_studs": 0.9742586204954476
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Escape_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9352797671216522,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.672742795346338,
+          "pose_vertical_half_studs": 0.9741989981911876
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Recovery_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.30875144171259233,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6799917520139214,
+          "pose_vertical_half_studs": 0.9742741819168595
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Restraint_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7219959595553711,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6762465603047603,
+          "pose_vertical_half_studs": 0.9742528967542388
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Stunned_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.07740482016645739,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6807121667457272,
+          "pose_vertical_half_studs": 0.9743248608754806
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Tell_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.4616884755055708,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6789603834924327,
+          "pose_vertical_half_studs": 0.9742599321861414
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_BronzeCorydoras_A_LOD2.glb",
+      "sha256": "44d9b0da4b64ac88b32fa1c9d671f272d82a45e660ca5b378cec0d343d084aeb",
+      "triangles": 1320,
+      "largest_mesh": 1320,
+      "mesh_count": 1,
+      "bone_count": 18,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 2918,
+      "max_influences": 3,
+      "max_weight_error": 4.317553248256445e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 3960,
+      "rest_dims_Blender_X_Y_Z": [
+        3.2500003576278687,
+        1.637030005455017,
+        1.5069623589515686
+      ],
+      "rest_min": [
+        -1.6250003576278687,
+        -0.8185151219367981,
+        -0.515712320804596
+      ],
+      "rest_max": [
+        1.625,
+        0.818514883518219,
+        0.9912500381469727
+      ],
+      "actual_runtime_normalize": 0.9999998899606679,
+      "max_animated_radius": 1.6906579896472358,
+      "canonical_radius_limit": 1.8976366880939037,
+      "max_animated_vertical_half": 0.991278956529292,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_BronzeCorydoras_A_Active_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8779958467218534,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6838171402127071,
+          "pose_vertical_half_studs": 0.99116171420592
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Cruise_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            17.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5706761846737533,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6880075160059238,
+          "pose_vertical_half_studs": 0.991215119961762
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Escape_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            14.40000057220459
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9355861454559942,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6826992460464416,
+          "pose_vertical_half_studs": 0.9911550384864398
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Recovery_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            24.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.3088505597184384,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6899381333959183,
+          "pose_vertical_half_studs": 0.9912303191445073
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Restraint_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7222296958156154,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6861979515003824,
+          "pose_vertical_half_studs": 0.9912093979164933
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Stunned_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.0774296880624868,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6906579896472358,
+          "pose_vertical_half_studs": 0.991278956529292
+        },
+        {
+          "clip": "Fish_BronzeCorydoras_A_Tell_Fish_BronzeCorydoras_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.46183745200242415,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6889081202803682,
+          "pose_vertical_half_studs": 0.9912164312638029
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.01767747662961483,
+      "lod_to_near_p95": 0.008137241005897522,
+      "max_error": 0.027832292020320892,
+      "p95_fraction_length": 0.0054392235783430245
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.025862456765025854,
+      "lod_to_near_p95": 0.007788609713315964,
+      "max_error": 0.04278845340013504,
+      "p95_fraction_length": 0.00795767900462334
+    }
+  ]
+}

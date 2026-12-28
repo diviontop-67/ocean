@@ -1,0 +1,1254 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "NoLiveSpeciesOrStats": true,
+  "Whole87ExactRawFilesSHA256": "b17f242459fa138f42728a29399e1f917758cf2742328acd714b026bca119995",
+  "CurrentMotionSourceSHA256": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "CurrentExhibitFitSourceSHA256": "08c4d7f1c213029c8b38a3c757a8f3fbfa043c76133ddefeeca02bafbd87152b",
+  "ActualIndependent54ProofSHA256": "be00632da255b3903371f3b63030c03b03e928593c94e4ce0a89881f4507891c",
+  "ActualExisting33ArtistProofManifestSHA256": "82d949085bc3911b7087c24ed8ddd3be769535a62b744355012abc89eece785d",
+  "ActualLuneFitProofSHA256": "2d61a81661c03db9bcd9391b7776713c1b875b48d2a57628d71d10e11d5e0656",
+  "NewSpeciesAllCount": 29,
+  "ActualFrozenVariantCount": 87,
+  "ActualWeightedRuntimePoseCount": 44544,
+  "ActualWeightedExhibitPoseCount": 16704,
+  "ExactAllSizeClassFitCases": 261,
+  "MinIndependentSampledStarterWetMarginWithExtra02": 0.2822132190608013,
+  "MaxSampledRawLargeSphere": 2.4763440958497167,
+  "AllFitProspectiveEcologyBodyRadius3p5": true,
+  "ExistingGameContactVolumeCenterOnly_NoAuthorityChange": true,
+  "PreviousVisualConservativeMinimumApertureBenchmark": 1.8,
+  "StrictUnsuitableRawAllRotationSphereCount_NoGameplayDenial": 12,
+  "PerFamily": {
+    "NEON_TETRA": {
+      "DisplayName": "Neon Tetra",
+      "SourceVisualKeys": [
+        "Fish_NeonTetra_A",
+        "Fish_NeonTetra_A_LOD1",
+        "Fish_NeonTetra_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.6139001933096924,
+      "MinStarterFitMargin": 0.3546954908600848,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "FANCY_GUPPY": {
+      "DisplayName": "Guppy",
+      "SourceVisualKeys": [
+        "Fish_FancyGuppy_A",
+        "Fish_FancyGuppy_A_LOD1",
+        "Fish_FancyGuppy_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.9845929010320995,
+      "MinStarterFitMargin": 0.3555332409553602,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": true
+    },
+    "ZEBRA_DANIO": {
+      "DisplayName": "Zebra Danio",
+      "SourceVisualKeys": [
+        "Fish_ZebraDanio_A",
+        "Fish_ZebraDanio_A_LOD1",
+        "Fish_ZebraDanio_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.9474705921053421,
+      "MinStarterFitMargin": 0.3541217947463813,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": true
+    },
+    "SUNSET_PLATY": {
+      "DisplayName": "Platy",
+      "SourceVisualKeys": [
+        "Fish_SunsetPlaty_A",
+        "Fish_SunsetPlaty_A_LOD1",
+        "Fish_SunsetPlaty_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.8699226883193851,
+      "MinStarterFitMargin": 0.3686330858203979,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": true
+    },
+    "SAILFIN_MOLLY": {
+      "DisplayName": "Molly",
+      "SourceVisualKeys": [
+        "Fish_SailfinMolly_A",
+        "Fish_SailfinMolly_A_LOD1",
+        "Fish_SailfinMolly_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 2.309887698143493,
+      "MinStarterFitMargin": 0.3623325390726241,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": true
+    },
+    "TIGER_BARB": {
+      "DisplayName": "Tiger Barb",
+      "SourceVisualKeys": [
+        "Fish_TigerBarb_A",
+        "Fish_TigerBarb_A_LOD1",
+        "Fish_TigerBarb_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 2.077392794364535,
+      "MinStarterFitMargin": 0.3770298164936333,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": true
+    },
+    "BRONZE_CORYDORAS": {
+      "DisplayName": "Corydoras",
+      "SourceVisualKeys": [
+        "Fish_BronzeCorydoras_A",
+        "Fish_BronzeCorydoras_A_LOD1",
+        "Fish_BronzeCorydoras_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 2.114177725643774,
+      "MinStarterFitMargin": 0.4461604248018931,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": true
+    },
+    "HONEY_GOURAMI": {
+      "DisplayName": "Honey Gourami",
+      "SourceVisualKeys": [
+        "Fish_HoneyGourami_A",
+        "Fish_HoneyGourami_A_LOD1",
+        "Fish_HoneyGourami_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.8376828499279945,
+      "MinStarterFitMargin": 0.35870239688735517,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": true
+    },
+    "CROWNFAN_BETTA": {
+      "DisplayName": "Betta",
+      "SourceVisualKeys": [
+        "Fish_CrownfanBetta_A",
+        "Fish_CrownfanBetta_A_LOD1",
+        "Fish_CrownfanBetta_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 2.4763440958497167,
+      "MinStarterFitMargin": 0.3554581049230292,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": true
+    },
+    "BOESEMAN_RAINBOWFISH": {
+      "DisplayName": "Rainbowfish",
+      "SourceVisualKeys": [
+        "Fish_BoesemanRainbowfish_A",
+        "Fish_BoesemanRainbowfish_A_LOD1",
+        "Fish_BoesemanRainbowfish_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 2.346520700784877,
+      "MinStarterFitMargin": 0.3640876118500519,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": true
+    },
+    "RUBY_DISCUS": {
+      "DisplayName": "Discus",
+      "SourceVisualKeys": [
+        "Fish_RubyDiscus_A",
+        "Fish_RubyDiscus_A_LOD1",
+        "Fish_RubyDiscus_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 2.0217990412233005,
+      "MinStarterFitMargin": 0.36001641744556656,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": true
+    },
+    "HARLEQUIN_RASBORA": {
+      "DisplayName": "Rasbora",
+      "SourceVisualKeys": [
+        "Fish_HarlequinRasbora_A",
+        "Fish_HarlequinRasbora_A_LOD1",
+        "Fish_HarlequinRasbora_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.541311364259423,
+      "MinStarterFitMargin": 0.36564127193994755,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "CHERRY_BARB": {
+      "DisplayName": "Cherry Barb",
+      "SourceVisualKeys": [
+        "Fish_CherryBarb_A",
+        "Fish_CherryBarb_A_LOD1",
+        "Fish_CherryBarb_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.4516825613967275,
+      "MinStarterFitMargin": 0.35900010801823434,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "KUHLI_LOACH": {
+      "DisplayName": "Kuhli Loach",
+      "SourceVisualKeys": [
+        "Fish_KuhliLoach_A",
+        "Fish_KuhliLoach_A_LOD1",
+        "Fish_KuhliLoach_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.7537709464331286,
+      "MinStarterFitMargin": 0.34967421768823737,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "BRISTLENOSE_PLECO": {
+      "DisplayName": "Pleco",
+      "SourceVisualKeys": [
+        "Fish_BristlenosePleco_A",
+        "Fish_BristlenosePleco_A_LOD1",
+        "Fish_BristlenosePleco_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.680714816230646,
+      "MinStarterFitMargin": 0.4815515876348835,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "GREEN_SWORDTAIL": {
+      "DisplayName": "Swordtail",
+      "SourceVisualKeys": [
+        "Fish_GreenSwordtail_A",
+        "Fish_GreenSwordtail_A_LOD1",
+        "Fish_GreenSwordtail_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.7559893481015694,
+      "MinStarterFitMargin": 0.3489042692447648,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "MARBLED_HATCHETFISH": {
+      "DisplayName": "Hatchetfish",
+      "SourceVisualKeys": [
+        "Fish_MarbledHatchetfish_A",
+        "Fish_MarbledHatchetfish_A_LOD1",
+        "Fish_MarbledHatchetfish_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.447639005203381,
+      "MinStarterFitMargin": 0.4432905019229,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "INDIAN_GLASSFISH": {
+      "DisplayName": "Glassfish",
+      "SourceVisualKeys": [
+        "Fish_IndianGlassfish_A",
+        "Fish_IndianGlassfish_A_LOD1",
+        "Fish_IndianGlassfish_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.5423106560798858,
+      "MinStarterFitMargin": 0.3557225452998787,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "PEAPUFFER": {
+      "DisplayName": "Pufferfish",
+      "SourceVisualKeys": [
+        "Fish_PeaPuffer_A",
+        "Fish_PeaPuffer_A_LOD1",
+        "Fish_PeaPuffer_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.4739164484851914,
+      "MinStarterFitMargin": 0.5209491685180502,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "BUTTERFLYFISH": {
+      "DisplayName": "Butterflyfish",
+      "SourceVisualKeys": [
+        "Fish_FreshwaterButterflyfish_A",
+        "Fish_FreshwaterButterflyfish_A_LOD1",
+        "Fish_FreshwaterButterflyfish_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.71029303548978,
+      "MinStarterFitMargin": 0.6774092940025611,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "PENCILFISH": {
+      "DisplayName": "Pencilfish",
+      "SourceVisualKeys": [
+        "Fish_DwarfPencilfish_A",
+        "Fish_DwarfPencilfish_A_LOD1",
+        "Fish_DwarfPencilfish_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.7168758934519786,
+      "MinStarterFitMargin": 0.35339241778787955,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "PEACOCKGUDGEON": {
+      "DisplayName": "Gudgeon",
+      "SourceVisualKeys": [
+        "Fish_PeacockGudgeon_A",
+        "Fish_PeacockGudgeon_A_LOD1",
+        "Fish_PeacockGudgeon_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.7271859175994961,
+      "MinStarterFitMargin": 0.4321863043369871,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "SPARKLINGGOURAMI": {
+      "DisplayName": "Sparkling Gourami",
+      "SourceVisualKeys": [
+        "Fish_SparklingGourami_A",
+        "Fish_SparklingGourami_A_LOD1",
+        "Fish_SparklingGourami_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.731554495200943,
+      "MinStarterFitMargin": 0.3845465813984492,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "BLACKSKIRTTETRA": {
+      "DisplayName": "Black Tetra",
+      "SourceVisualKeys": [
+        "Fish_BlackSkirtTetra_A",
+        "Fish_BlackSkirtTetra_A_LOD1",
+        "Fish_BlackSkirtTetra_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.7667785097884547,
+      "MinStarterFitMargin": 0.38329319524267425,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "GLASS_CATFISH": {
+      "DisplayName": "Glass Catfish",
+      "SourceVisualKeys": [
+        "Fish_GlassCatfish_A",
+        "Fish_GlassCatfish_A_LOD1",
+        "Fish_GlassCatfish_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.7987974580538215,
+      "MinStarterFitMargin": 0.4016983699251955,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "DWARF_ANCHOR_CATFISH": {
+      "DisplayName": "Anchor Catfish",
+      "SourceVisualKeys": [
+        "Fish_DwarfAnchorCatfish_A",
+        "Fish_DwarfAnchorCatfish_A_LOD1",
+        "Fish_DwarfAnchorCatfish_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.1772788217355719,
+      "MinStarterFitMargin": 0.5665715641505573,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "HILLSTREAM_LOACH": {
+      "DisplayName": "Hillstream Loach",
+      "SourceVisualKeys": [
+        "Fish_HillstreamLoach_A",
+        "Fish_HillstreamLoach_A_LOD1",
+        "Fish_HillstreamLoach_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.5449856798080535,
+      "MinStarterFitMargin": 0.5177590017377028,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": false
+    },
+    "RANCHU_GOLDFISH": {
+      "DisplayName": "Goldfish",
+      "SourceVisualKeys": [
+        "Fish_RanchuGoldfish_A",
+        "Fish_RanchuGoldfish_A_LOD1",
+        "Fish_RanchuGoldfish_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 2.083354374435638,
+      "MinStarterFitMargin": 0.2822132190608013,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": true
+    },
+    "JUVENILE_KOI": {
+      "DisplayName": "Koi",
+      "SourceVisualKeys": [
+        "Fish_JuvenileKoi_A",
+        "Fish_JuvenileKoi_A_LOD1",
+        "Fish_JuvenileKoi_A_LOD2"
+      ],
+      "MaxRawLargeSampledSphere": 1.9067874117655756,
+      "MinStarterFitMargin": 0.40579984389671797,
+      "StrictConservativeRawSphereExceedsMinOldGameAperture": true
+    }
+  },
+  "PerVariant": {
+    "Fish_HarlequinRasbora_A": {
+      "ArtistId": "HARLEQUIN_RASBORA",
+      "RawSHA256": "e680621e232e426ef1779cdf5a3eae0bd223c44c07805d2e3933950cc1e3f53d",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.5411826743738977,
+      "MinStarterMargin": 0.3656550653034155,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_HarlequinRasbora_A_LOD1": {
+      "ArtistId": "HARLEQUIN_RASBORA",
+      "RawSHA256": "11a56e8f8868de161a0781c527a1ae1ac10e580901781f2f381c52558ef0b696",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.5352155357018775,
+      "MinStarterMargin": 0.36566818025866055,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_HarlequinRasbora_A_LOD2": {
+      "ArtistId": "HARLEQUIN_RASBORA",
+      "RawSHA256": "03557129a59ef174b5de2f10a2d67022312989c6f0989623236bf33226292fc4",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.541311364259423,
+      "MinStarterMargin": 0.36564127193994755,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_CherryBarb_A": {
+      "ArtistId": "CHERRY_BARB",
+      "RawSHA256": "c510d3bb54e1b9b160a80a18d851b6bf327dfcc01b24b5d9199a8e9387a7e3eb",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.4444169117708672,
+      "MinStarterMargin": 0.359043447182923,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_CherryBarb_A_LOD1": {
+      "ArtistId": "CHERRY_BARB",
+      "RawSHA256": "d018d04603427e677ba88911de9d44c678ea1abed9bb4bd9738989360e383b4f",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.4446196479545723,
+      "MinStarterMargin": 0.3590544999557139,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_CherryBarb_A_LOD2": {
+      "ArtistId": "CHERRY_BARB",
+      "RawSHA256": "9e3916031e4465318d184d63f0df182c1213fe15ce461bcb911e70c071daeec6",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.4516825613967275,
+      "MinStarterMargin": 0.35900010801823434,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_KuhliLoach_A": {
+      "ArtistId": "KUHLI_LOACH",
+      "RawSHA256": "8539ee64155544fdabf6f0f97b8368c8a52d3a8568c2c298d0c34834d5d60f28",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7536233425490744,
+      "MinStarterMargin": 0.3496868586652727,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_KuhliLoach_A_LOD1": {
+      "ArtistId": "KUHLI_LOACH",
+      "RawSHA256": "ab115d73810f8518c690ba922e74b061a7c03c71b24a8b13b3d81d99dc5da1f1",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7536831785135023,
+      "MinStarterMargin": 0.34967421768823737,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_KuhliLoach_A_LOD2": {
+      "ArtistId": "KUHLI_LOACH",
+      "RawSHA256": "1e789763c6ca56174884dae5ac5c7c767273c30bd1ef290af25fa23fb5d21942",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7537709464331286,
+      "MinStarterMargin": 0.3497005256935204,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_BristlenosePleco_A": {
+      "ArtistId": "BRISTLENOSE_PLECO",
+      "RawSHA256": "2648d723d149fd5d262ded7299b104b8026f9098c84d20cc21df2ff38545aa4e",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.6790376418412427,
+      "MinStarterMargin": 0.4816509386497876,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_BristlenosePleco_A_LOD1": {
+      "ArtistId": "BRISTLENOSE_PLECO",
+      "RawSHA256": "0b4ef04b32adb81226a7bef6ec5c8d5ebb2f75714ea820d62797823bd1c1d121",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.6737268067446818,
+      "MinStarterMargin": 0.48174335770775945,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_BristlenosePleco_A_LOD2": {
+      "ArtistId": "BRISTLENOSE_PLECO",
+      "RawSHA256": "2c4bd60ab1b4fff8938486754d560507eb642096f0f7c959c5d3f7296f89ab6b",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.680714816230646,
+      "MinStarterMargin": 0.4815515876348835,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_GreenSwordtail_A": {
+      "ArtistId": "GREEN_SWORDTAIL",
+      "RawSHA256": "a0734f821dc3084ef8fec6cd2634a2960a9b7103856ca64a986afacac5a130d9",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.754170321149712,
+      "MinStarterMargin": 0.3489042692447648,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_GreenSwordtail_A_LOD1": {
+      "ArtistId": "GREEN_SWORDTAIL",
+      "RawSHA256": "c958e55b5f138cbefc47a3e2acdbdf8930b6c78e022e7be2fcc28beac6ae81e8",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7559893481015694,
+      "MinStarterMargin": 0.34891538062305283,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_GreenSwordtail_A_LOD2": {
+      "ArtistId": "GREEN_SWORDTAIL",
+      "RawSHA256": "fa8a035f5b7cb7652b65a0b5b7bfeeab840659f47d57303e29d4900ada6228b3",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7537369405395409,
+      "MinStarterMargin": 0.34907474356969104,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_MarbledHatchetfish_A": {
+      "ArtistId": "MARBLED_HATCHETFISH",
+      "RawSHA256": "8f618d38087fb6ec86f8a9f5866c1ed14258388c4fc58aa3d343c493db4e88ae",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.4434880212310492,
+      "MinStarterMargin": 0.4433011314510341,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_MarbledHatchetfish_A_LOD1": {
+      "ArtistId": "MARBLED_HATCHETFISH",
+      "RawSHA256": "f3db3d15d8edb1a676f2117a1a8da6948afd112da09d6fea6f46768d15d3328b",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.4390483948497252,
+      "MinStarterMargin": 0.44331261270377376,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_MarbledHatchetfish_A_LOD2": {
+      "ArtistId": "MARBLED_HATCHETFISH",
+      "RawSHA256": "ed3b124d59ae747edbed440015a97fa17c53d297cf778bb9a204fbd9a9a3fe71",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.447639005203381,
+      "MinStarterMargin": 0.4432905019229,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_IndianGlassfish_A": {
+      "ArtistId": "INDIAN_GLASSFISH",
+      "RawSHA256": "336b31b36d7e59100bc07cf5735520eee7c93d46e2429276434b20a5457e5288",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.5408317594544956,
+      "MinStarterMargin": 0.3557318993943055,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_IndianGlassfish_A_LOD1": {
+      "ArtistId": "INDIAN_GLASSFISH",
+      "RawSHA256": "41d74f0e57fe41ad2e9f6ea5e2356cbf096047b117a02412aa002af4b83df87c",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.5419809741987098,
+      "MinStarterMargin": 0.35574111619852755,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_IndianGlassfish_A_LOD2": {
+      "ArtistId": "INDIAN_GLASSFISH",
+      "RawSHA256": "5387a1f2cba5df5551e46fa7a808da89c4f0de0881f266867704b99fb4a20be0",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.5423106560798858,
+      "MinStarterMargin": 0.3557225452998787,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_PeaPuffer_A": {
+      "ArtistId": "PEAPUFFER",
+      "RawSHA256": "47763e8eda78a6f2372c5ff92a9be3965bfc47ac9bfcedd678c6044078045f86",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.4737486940079614,
+      "MinStarterMargin": 0.5218333463771643,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_PeaPuffer_A_LOD1": {
+      "ArtistId": "PEAPUFFER",
+      "RawSHA256": "666b7fca3f7998d50c5e0412b2115e26e4155273379dd83460d61818a3c83b3d",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.472836594327156,
+      "MinStarterMargin": 0.5218488457485044,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_PeaPuffer_A_LOD2": {
+      "ArtistId": "PEAPUFFER",
+      "RawSHA256": "11fee5cf0c155ca0bbdeb8aaa6856a20840eeaf53b1c7ce159a3b177b7f8e996",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.4739164484851914,
+      "MinStarterMargin": 0.5209491685180502,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_FreshwaterButterflyfish_A": {
+      "ArtistId": "BUTTERFLYFISH",
+      "RawSHA256": "c6582c7ae5e6a99b7ff680786dd22e97d7e6403b209cbc32f16f7519bc794fa7",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7083189894635653,
+      "MinStarterMargin": 0.6774092940025611,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_FreshwaterButterflyfish_A_LOD1": {
+      "ArtistId": "BUTTERFLYFISH",
+      "RawSHA256": "7086d5b61b1a195c3abecdcccf8df6b7f39bccd6c1ff51444e2849e9edb21735",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7078785678332213,
+      "MinStarterMargin": 0.6789251199154284,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_FreshwaterButterflyfish_A_LOD2": {
+      "ArtistId": "BUTTERFLYFISH",
+      "RawSHA256": "4ad2d3d5aeb250b1f6a7505b42d925de7d6bc474f52721053a6c5842b87daf92",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.71029303548978,
+      "MinStarterMargin": 0.6794068971967834,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_DwarfPencilfish_A": {
+      "ArtistId": "PENCILFISH",
+      "RawSHA256": "054344b3c5ca547d6cfc29d341938a3c09650360703ff3382cbc0d8ab06d7ef0",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7166235332216147,
+      "MinStarterMargin": 0.35339241778787955,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_DwarfPencilfish_A_LOD1": {
+      "ArtistId": "PENCILFISH",
+      "RawSHA256": "4efe35b83b69f1d279692e88d004e4fbd34cfbf9bbfefdaac2e7115785d30d4a",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7143424335263877,
+      "MinStarterMargin": 0.35339241778787955,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_DwarfPencilfish_A_LOD2": {
+      "ArtistId": "PENCILFISH",
+      "RawSHA256": "a8541116d5d120a06d3abd04ba9b265b49120dda00f75cbb5717a0fce7dfdaaa",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7168758934519786,
+      "MinStarterMargin": 0.3534860355532754,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_PeacockGudgeon_A": {
+      "ArtistId": "PEACOCKGUDGEON",
+      "RawSHA256": "88337e7f9d7abf1dccb080abe0d4190b8bf3c1a6f2a6f0c191aa3e00ff13ecc7",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7271859175994961,
+      "MinStarterMargin": 0.4322147635314947,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_PeacockGudgeon_A_LOD1": {
+      "ArtistId": "PEACOCKGUDGEON",
+      "RawSHA256": "55ef8e4b7bf6de7f038c405258ffe30e2f979f179ee76112bc63fe4f00199578",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7271859141324064,
+      "MinStarterMargin": 0.43218632109522404,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_PeacockGudgeon_A_LOD2": {
+      "ArtistId": "PEACOCKGUDGEON",
+      "RawSHA256": "7829691a76f5f5d4022fc84d6a897ecfd3142f6e302368881897407cf44eec27",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7198333771589578,
+      "MinStarterMargin": 0.4321863043369871,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_SparklingGourami_A": {
+      "ArtistId": "SPARKLINGGOURAMI",
+      "RawSHA256": "0b795d09d3dd16abba4ea7d263f93154d73e51d282f95f638b9b34f9890330c1",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.731554495200943,
+      "MinStarterMargin": 0.3863081545382543,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_SparklingGourami_A_LOD1": {
+      "ArtistId": "SPARKLINGGOURAMI",
+      "RawSHA256": "b8f9fa5d517d6d29b55b19290982e0754b153110654a056a2fbec6fd9d9d5285",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.731554495200943,
+      "MinStarterMargin": 0.3863653326807275,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_SparklingGourami_A_LOD2": {
+      "ArtistId": "SPARKLINGGOURAMI",
+      "RawSHA256": "5b4fab8e4fea9011346b2f3b53238a53ab5b74aab8dd173ec6adea541f3a4ceb",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7209166204404394,
+      "MinStarterMargin": 0.3845465813984492,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_BlackSkirtTetra_A": {
+      "ArtistId": "BLACKSKIRTTETRA",
+      "RawSHA256": "7f3203263f94a3cfd5a4bd8f8d098e90fd6affb817b383b323002dc666aed023",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7667785097884547,
+      "MinStarterMargin": 0.3853641493559601,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_BlackSkirtTetra_A_LOD1": {
+      "ArtistId": "BLACKSKIRTTETRA",
+      "RawSHA256": "a7c9ad84154565d1685e29fadb4ca64b77378272e8386949edfb9b1bfede0ab6",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7621259253326127,
+      "MinStarterMargin": 0.3855544908008085,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_BlackSkirtTetra_A_LOD2": {
+      "ArtistId": "BLACKSKIRTTETRA",
+      "RawSHA256": "a0028d170155575e2a7b88b6b15483965228fa2475541f5f8a49b8594700e828",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7604696637775645,
+      "MinStarterMargin": 0.38329319524267425,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_GlassCatfish_A": {
+      "ArtistId": "GLASS_CATFISH",
+      "RawSHA256": "18d4d4089099e56bcfbaefd37ad249f50c5e47d351dfc918db190d725010156d",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7987974580538215,
+      "MinStarterMargin": 0.4018756269076704,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_GlassCatfish_A_LOD1": {
+      "ArtistId": "GLASS_CATFISH",
+      "RawSHA256": "e4737bc46427c717abce7bc1f65f5c8f25df5dd0cd4ae5addab2c9406ed92595",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.795852628647427,
+      "MinStarterMargin": 0.4016983699251955,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_GlassCatfish_A_LOD2": {
+      "ArtistId": "GLASS_CATFISH",
+      "RawSHA256": "e3c2a60ccb27dbf6c94d5db1fab3720f02b7e3e79e364696e598462d6e5a835d",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.7970010903972071,
+      "MinStarterMargin": 0.40183761569287935,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_DwarfAnchorCatfish_A": {
+      "ArtistId": "DWARF_ANCHOR_CATFISH",
+      "RawSHA256": "3f7cc498d0238fc3dc65e307dd9cf5372a457f22bcc212afbd79f6350a56f3de",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.1770747572323905,
+      "MinStarterMargin": 0.5665715641505573,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_DwarfAnchorCatfish_A_LOD1": {
+      "ArtistId": "DWARF_ANCHOR_CATFISH",
+      "RawSHA256": "b05c066c091ed76ca5a784ee6057c1a8f181012ec942054be725771be72dece2",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.1772788217355719,
+      "MinStarterMargin": 0.5665899697688626,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_DwarfAnchorCatfish_A_LOD2": {
+      "ArtistId": "DWARF_ANCHOR_CATFISH",
+      "RawSHA256": "8bcdd787601ef57aef4ec0e9c3ffc236f4e8879ffe2019485fcc441d3b96e673",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.1766494014405353,
+      "MinStarterMargin": 0.5666336951206598,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_HillstreamLoach_A": {
+      "ArtistId": "HILLSTREAM_LOACH",
+      "RawSHA256": "3e308def44402d02dc1a3787b7b363c053f6cfe7603d2e01a77384449e700864",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.5435473786158742,
+      "MinStarterMargin": 0.5177590017377028,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_HillstreamLoach_A_LOD1": {
+      "ArtistId": "HILLSTREAM_LOACH",
+      "RawSHA256": "08f12a6103795401ca7e9aed4c3b8f3304ea1aa8cd624cbff62aba3b43c77e2a",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.544171020662663,
+      "MinStarterMargin": 0.5182037840322529,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_HillstreamLoach_A_LOD2": {
+      "ArtistId": "HILLSTREAM_LOACH",
+      "RawSHA256": "c07387b81be279733e5c491a61fb5e21a778700e05c0e75aa922c873e6c12bac",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.5449856798080535,
+      "MinStarterMargin": 0.5182602775531987,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_RanchuGoldfish_A": {
+      "ArtistId": "RANCHU_GOLDFISH",
+      "RawSHA256": "48f4d293d5b92fa2a34991b9036dd3eead9a959ce45559a77a9b0fff478bc9c5",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.083141511343829,
+      "MinStarterMargin": 0.2822132190608013,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_RanchuGoldfish_A_LOD1": {
+      "ArtistId": "RANCHU_GOLDFISH",
+      "RawSHA256": "c65c670797505a1490d94c8f6831086837c8ed9b32b55e73dfb30aac444adeef",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.083354374435638,
+      "MinStarterMargin": 0.29033883389926496,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_RanchuGoldfish_A_LOD2": {
+      "ArtistId": "RANCHU_GOLDFISH",
+      "RawSHA256": "b63bb054a71c884316bc86d065bb1eeda093eb44a017eb250b91a02de511dab4",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.0827204252181293,
+      "MinStarterMargin": 0.2923386012552569,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_JuvenileKoi_A": {
+      "ArtistId": "JUVENILE_KOI",
+      "RawSHA256": "c58b893bb71b2edde65ed225ecaf82796a45f95ee1d2372b712ad6c53f753885",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.9060250188495846,
+      "MinStarterMargin": 0.40579984389671797,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_JuvenileKoi_A_LOD1": {
+      "ArtistId": "JUVENILE_KOI",
+      "RawSHA256": "b7d07ce41c4d7a98f237dc3812cfd8efee95a67beb421214ba8694a79c0f0334",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.9053764574137833,
+      "MinStarterMargin": 0.40580841434168735,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_JuvenileKoi_A_LOD2": {
+      "ArtistId": "JUVENILE_KOI",
+      "RawSHA256": "f956decee1c39e46751520e9d827c8b069b17c333a99b9a2e055815f92d9918f",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.9067874117655756,
+      "MinStarterMargin": 0.40582884295030996,
+      "ActualProof": "IndependentFreshBlenderWeightedCurrentFallback512",
+      "NativeVerified": false
+    },
+    "Fish_BoesemanRainbowfish_A": {
+      "ArtistId": "BOESEMAN_RAINBOWFISH",
+      "RawSHA256": "1abb014acd721bfc26c1d4ca36470021cac8c0d8e3c3ba09119b54b10e4f409a",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.3303782807854634,
+      "MinStarterMargin": 0.3642078711764811,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "3027f02c5032e998dc4b8623e0363fea9cfb5be15f4824884498f80a2c4e3d28",
+      "NativeVerified": false
+    },
+    "Fish_BoesemanRainbowfish_A_LOD1": {
+      "ArtistId": "BOESEMAN_RAINBOWFISH",
+      "RawSHA256": "0b00cf747e489ea7834b3630449ea2ea361684e80bc62c27638161813dc8d2b9",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.331333948841311,
+      "MinStarterMargin": 0.3642078711764811,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "ede91f4593f3b25826739d6e7062d32bdba8a198a63ecebe2070ffecec2558b7",
+      "NativeVerified": false
+    },
+    "Fish_BoesemanRainbowfish_A_LOD2": {
+      "ArtistId": "BOESEMAN_RAINBOWFISH",
+      "RawSHA256": "7efd108033c52674ce2927439976a753134fdb3daecef055556b0d9ac104ad3c",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.346520700784877,
+      "MinStarterMargin": 0.3640876118500519,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "07bc21524ea22fdaa66fbc08af13d0c02b56580fada6b46ad21fe0a98e8fcc13",
+      "NativeVerified": false
+    },
+    "Fish_BronzeCorydoras_A": {
+      "ArtistId": "BRONZE_CORYDORAS",
+      "RawSHA256": "178c3a7a9a233a90f6aadfbb65fb9af3daa034138726b785b75b2ebc2b32a489",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.104501905899732,
+      "MinStarterMargin": 0.4462252828291028,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "fc425f83b60ff3f098bb8d2d99d21198b2b07b478cc2b50e800688a8a12c2573",
+      "NativeVerified": false
+    },
+    "Fish_BronzeCorydoras_A_LOD1": {
+      "ArtistId": "BRONZE_CORYDORAS",
+      "RawSHA256": "38efee09f17e53f4b5a185af9a4936087733ab42743a1be573f2a94127e03167",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.1006425889891993,
+      "MinStarterMargin": 0.4462252828291028,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "353730ca581ac6afaaeae9ea416dff934c1bf65400503811b728cfe41a496c97",
+      "NativeVerified": false
+    },
+    "Fish_BronzeCorydoras_A_LOD2": {
+      "ArtistId": "BRONZE_CORYDORAS",
+      "RawSHA256": "44d9b0da4b64ac88b32fa1c9d671f272d82a45e660ca5b378cec0d343d084aeb",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.114177725643774,
+      "MinStarterMargin": 0.4461604248018931,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "e4811879866edde6e73f4029bf17cfbecc57a2679758551a2c68ea9339878e9e",
+      "NativeVerified": false
+    },
+    "Fish_CrownfanBetta_A": {
+      "ArtistId": "CROWNFAN_BETTA",
+      "RawSHA256": "b62363529310cc62b18f5c7be9fd8de4d0fdc23f433734071ec514a4257b9438",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.4763440958497167,
+      "MinStarterMargin": 0.3554676432473435,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "acd1a0ca24b5a9935522dbefa52739a5bdf6b89c037960e765482a7a447b691f",
+      "NativeVerified": false
+    },
+    "Fish_CrownfanBetta_A_LOD1": {
+      "ArtistId": "CROWNFAN_BETTA",
+      "RawSHA256": "a69ad1c5df22ef25eda503158a070248c0e66207e93596c61b989156d2ca1dec",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.4618604039034238,
+      "MinStarterMargin": 0.35547677143832057,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "63eccee2423e23af11db60681a0af574926b13ad976b9d5dbc8fd00eb97bc15b",
+      "NativeVerified": false
+    },
+    "Fish_CrownfanBetta_A_LOD2": {
+      "ArtistId": "CROWNFAN_BETTA",
+      "RawSHA256": "00a3a006e573aeaaa5fad5f76e32ff4887fde4bb5b961e4b0a6ad36f8e6bbde2",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.4043874091770654,
+      "MinStarterMargin": 0.3554581049230292,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "12cde90f00f87bddb5736747d7f790ff08fe2f8c9adf8854e7f6a3200940ae3d",
+      "NativeVerified": false
+    },
+    "Fish_FancyGuppy_A": {
+      "ArtistId": "FANCY_GUPPY",
+      "RawSHA256": "f18d2a305be458110df55fcd64a77d8c4a11291c84daaaa995c347f5a0df8c72",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.9838181441286988,
+      "MinStarterMargin": 0.35553928596875706,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "c3bd9be5b6e3047b95e57e3f446399fdc36b8c6fc5485202e7040b190f1d6568",
+      "NativeVerified": false
+    },
+    "Fish_FancyGuppy_A_LOD1": {
+      "ArtistId": "FANCY_GUPPY",
+      "RawSHA256": "27196cb20718b9070daa6527c1242149d7d7e6abfd4b19698df7c31260a45fcc",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.9845929010320995,
+      "MinStarterMargin": 0.3555451572564299,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "3218ca179f3dd92f3318da1f519b2afb3830c5197c5410e03d603960226b5c07",
+      "NativeVerified": false
+    },
+    "Fish_FancyGuppy_A_LOD2": {
+      "ArtistId": "FANCY_GUPPY",
+      "RawSHA256": "737df67391e2a5dc4fe2126210ae29cb0e2a7899fe18c68b9efa7214c9d2a4bd",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.9725871207745864,
+      "MinStarterMargin": 0.3555332409553602,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "7db73f762ba413542292e5df386fe3a3247d4411c80ea594b7feec0a152b55f6",
+      "NativeVerified": false
+    },
+    "Fish_HoneyGourami_A": {
+      "ArtistId": "HONEY_GOURAMI",
+      "RawSHA256": "2699d40665625554bad5d5645627d6ed75019ca9d362f65d933fab5359922fe1",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.8372919824243987,
+      "MinStarterMargin": 0.35871019469243215,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "7a58c5a7a456cfce06c88fe4e5681a0f289beb4c94c0f0f7cfc47e2814230ac3",
+      "NativeVerified": false
+    },
+    "Fish_HoneyGourami_A_LOD1": {
+      "ArtistId": "HONEY_GOURAMI",
+      "RawSHA256": "132b4a2057b33d9ac59334cb03b04f7125ef966bb602f97f13b9ddda9ded50cf",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.8376828499279945,
+      "MinStarterMargin": 0.35871755435942576,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "55966aee9e135a70b32a9463d7948f3c3970fdab244ebb5482de3b565832e8c1",
+      "NativeVerified": false
+    },
+    "Fish_HoneyGourami_A_LOD2": {
+      "ArtistId": "HONEY_GOURAMI",
+      "RawSHA256": "30af202b6364239536b2bb8744ce35fd8b5eae627fafc48880c4c5862b3448ac",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.830482075823687,
+      "MinStarterMargin": 0.35870239688735517,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "8ef7d57d8780f8ec6318e3205953f48f667948ac8b083d082dac6053361749f2",
+      "NativeVerified": false
+    },
+    "Fish_NeonTetra_A": {
+      "ArtistId": "NEON_TETRA",
+      "RawSHA256": "646a0cc127148ca28d450be2626344ae4f0f072ae759619274983e4bddd2efab",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.6127866983003496,
+      "MinStarterMargin": 0.35470332536799376,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "3797365db899c06cca6bda302bfb26f3857c220b0011dd3526ee6ea45f639c07",
+      "NativeVerified": false
+    },
+    "Fish_NeonTetra_A_LOD1": {
+      "ArtistId": "NEON_TETRA",
+      "RawSHA256": "19c71ad4f1f90aa3be8b1cbd4a15f736cf2898a79ddaf239ce8bed2841425df4",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.6139001933096924,
+      "MinStarterMargin": 0.35474229486408826,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "148511b89e22ec56d4866802a9b0059ed0d348c9d286bd9fd81e0136fb6e9dd0",
+      "NativeVerified": false
+    },
+    "Fish_NeonTetra_A_LOD2": {
+      "ArtistId": "NEON_TETRA",
+      "RawSHA256": "3b270da1b069721c46f52b9104e39dacb673b74d9eef1e6bfd04c8973ceb976e",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.570749235622912,
+      "MinStarterMargin": 0.3546954908600848,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "8b98f115a668156b9a7804a54370a3677611cece3e95a5d573df8952af02cf26",
+      "NativeVerified": false
+    },
+    "Fish_RubyDiscus_A": {
+      "ArtistId": "RUBY_DISCUS",
+      "RawSHA256": "142f4afef1387d51ca46f27664da248299729635f0f55be093421e069ce18e2d",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.0217990412233005,
+      "MinStarterMargin": 0.36002417051890234,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "656abedc16fa2102770609a7360341aefaf498bedb55c7970978a9bbb5693368",
+      "NativeVerified": false
+    },
+    "Fish_RubyDiscus_A_LOD1": {
+      "ArtistId": "RUBY_DISCUS",
+      "RawSHA256": "9ffc48f42ca4e72d602d32042382abdf80c213b2180eb51cbcd680e8f02631cf",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.0213207397087496,
+      "MinStarterMargin": 0.3600315517511943,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "9c1d8bf038077f25e8d4829389d771a9f3201d2476fe0d66b1838135865127c6",
+      "NativeVerified": false
+    },
+    "Fish_RubyDiscus_A_LOD2": {
+      "ArtistId": "RUBY_DISCUS",
+      "RawSHA256": "8d3d6eb7976f56c32d0d4da459046218e73c3fd848210e8f3bde4f7cfaad4de0",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.0185570433163216,
+      "MinStarterMargin": 0.36001641744556656,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "500f958a9e0d79312aa08bdaf30f310036cbf929ae5d98ce28e4eb41bcae786a",
+      "NativeVerified": false
+    },
+    "Fish_SailfinMolly_A": {
+      "ArtistId": "SAILFIN_MOLLY",
+      "RawSHA256": "33745b2905077c1bcf4e40d2a5047c50cc8c79ccb51670dd66cc44a61f4a7807",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.3088681535543047,
+      "MinStarterMargin": 0.36234627610879,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "37dddc57c5cd3108717286941e2d62e659c488e72c3efcd97f0d60de041b0b5f",
+      "NativeVerified": false
+    },
+    "Fish_SailfinMolly_A_LOD1": {
+      "ArtistId": "SAILFIN_MOLLY",
+      "RawSHA256": "994e1f9c2eebd959d1db8ecf39284847af8a41b240152bac44fce54e93e82245",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.309887698143493,
+      "MinStarterMargin": 0.36235941817238526,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "31d4ce745788765b71cf04b2006d855dc2f88d5af44635cf1e87c7b5620276ac",
+      "NativeVerified": false
+    },
+    "Fish_SailfinMolly_A_LOD2": {
+      "ArtistId": "SAILFIN_MOLLY",
+      "RawSHA256": "0422e1ce427c47909f28c7d6fbc89fa116b1544866f4131c6860c14ab34e0070",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.3092029423712352,
+      "MinStarterMargin": 0.3623325390726241,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "6489624cb140d59aa6061eca5c4ef0ceb61a64f43e97291871737e448eab44b8",
+      "NativeVerified": false
+    },
+    "Fish_SunsetPlaty_A": {
+      "ArtistId": "SUNSET_PLATY",
+      "RawSHA256": "2be5ad4298445ed65c3e34e08d6ce1c77a378eaff32aa8b0ef4ac98c961caf5f",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.8699226883193851,
+      "MinStarterMargin": 0.36864276360831905,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "900fb25fca67adcec406b413045f142f55515cabf3acc3ca42d96894ee422abc",
+      "NativeVerified": false
+    },
+    "Fish_SunsetPlaty_A_LOD1": {
+      "ArtistId": "SUNSET_PLATY",
+      "RawSHA256": "36d03af6940185bb1857763c1257b8d999f2cff8d42c4b67784fe8d4792d2b61",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.8699226883193851,
+      "MinStarterMargin": 0.36865182459501267,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "97f11a5bb6f51958fcbacd0b18f5915dcc05697bdb66882ee090e7815fcf196f",
+      "NativeVerified": false
+    },
+    "Fish_SunsetPlaty_A_LOD2": {
+      "ArtistId": "SUNSET_PLATY",
+      "RawSHA256": "970d300b275f4a672d7d9b4d5c5ded7fedd899b01670a4e7c0f17f06e7f99bca",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.8636130561203816,
+      "MinStarterMargin": 0.3686330858203979,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "ff7a2cb7a0e6c5d195ee2ec66af37771e43eaf35472701c9c2dc6ee246a0155d",
+      "NativeVerified": false
+    },
+    "Fish_TigerBarb_A": {
+      "ArtistId": "TIGER_BARB",
+      "RawSHA256": "f1ff8bcc1df909be9e8a80ce91ef34d88adae4bbcd2d998e1432aecaae9950de",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.0732915596655053,
+      "MinStarterMargin": 0.37703760892565075,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "0ca98a5f88ab639446e8954d65da12a8179d54f9d20e148a80c0f3bab6a12c54",
+      "NativeVerified": false
+    },
+    "Fish_TigerBarb_A_LOD1": {
+      "ArtistId": "TIGER_BARB",
+      "RawSHA256": "bc5eecbed65f3869e8876ca66a6b88cbf98caee64fdc7340d4debbc3b05b0b31",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.077392794364535,
+      "MinStarterMargin": 0.3770826915621244,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "b29bab3d0e9e6bf1b0e8a8d8fe98f4181f975c1a1efb8cc1f85ceb8922cb516f",
+      "NativeVerified": false
+    },
+    "Fish_TigerBarb_A_LOD2": {
+      "ArtistId": "TIGER_BARB",
+      "RawSHA256": "e1b623a9f69d0978e320c997c428589d3dba26887a3c1257e3e535023243ef58",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 2.0228732871398822,
+      "MinStarterMargin": 0.3770298164936333,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "b07b4d0d2a9ba032b3b667cf6f0be35f039c0f91782caf579eda468ce42668ef",
+      "NativeVerified": false
+    },
+    "Fish_ZebraDanio_A": {
+      "ArtistId": "ZEBRA_DANIO",
+      "RawSHA256": "d2a1c1f693622828ec58b7d78f8e9b5bcbfb1772ebf6dd80ac810c33501b46aa",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.9351513089617378,
+      "MinStarterMargin": 0.3542111227104845,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "8d03534fca649c7d5a29085b47d8fd373c4fe11efd1197799d4092bde02da128",
+      "NativeVerified": false
+    },
+    "Fish_ZebraDanio_A_LOD1": {
+      "ArtistId": "ZEBRA_DANIO",
+      "RawSHA256": "7b0acb60b26ec492959cd19c4c1b46510bb520a705ab7c9351d1c3a7966bc2e1",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.9351513089617378,
+      "MinStarterMargin": 0.3542111227104845,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "188b7f5e1091253df9e703896f875c5496fb4bf9b64bbc708b94b07c7dbd3f56",
+      "NativeVerified": false
+    },
+    "Fish_ZebraDanio_A_LOD2": {
+      "ArtistId": "ZEBRA_DANIO",
+      "RawSHA256": "30b2d028b7bc1b77eed11c862817d88e87223191c214dd724f2c297f4a6b69ab",
+      "ActualWeightedPoses": 512,
+      "ActualWeightedExhibitPoses": 192,
+      "LargeSampledSphereRadiusAtRawArtistScale": 1.9474705921053421,
+      "MinStarterMargin": 0.3541217947463813,
+      "ActualProof": "FishingArtistExactActualFreshBlender512Proof",
+      "PoseProofSHA256": "8d65aed981ef31b9d803fd9c58a785abde00b4e48f6adeafea5ad47b0555dcc5",
+      "NativeVerified": false
+    }
+  },
+  "Limitations": [
+    "Exact current fallback motion (all new IDs unintegrated), not future per-species custom runtime profile. Re-certify actual continuous weighted pose and full collision native when final art imported.",
+    "Measured weighted sample and independently complete horizontal heading/orbit + .02 sampling reserve; not proof unsampled native interpolation. Existing Starter neutral wet 7.2\u00d74\u00d74.2 geometry preserved.",
+    "Actual source GUPPY authority is center-only; raw strict 1.8 all-rotation sphere is deliberately stronger visual benchmark, not game eligibility. Twelve new raw families exceed it; use final approved actual adaptive internal net appearance handoff, orientation, authored per-species measured actual visual fit. Do not change current gameplay radius or assert native fit.",
+    "No live new spawn, collection row, loot/rarity, HP/speed, progression benefit or asset IDs."
+  ]
+}

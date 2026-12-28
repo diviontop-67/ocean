@@ -1,0 +1,76 @@
+{
+  "triangles": 1324,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_ZebraDanio_A_Active",
+    "Fish_ZebraDanio_A_Cruise",
+    "Fish_ZebraDanio_A_Escape",
+    "Fish_ZebraDanio_A_Recovery",
+    "Fish_ZebraDanio_A_Restraint",
+    "Fish_ZebraDanio_A_Stunned",
+    "Fish_ZebraDanio_A_Tell"
+  ],
+  "bytes": 278800,
+  "sha256": "30b2d028b7bc1b77eed11c862817d88e87223191c214dd724f2c297f4a6b69ab",
+  "variant": "Fish_ZebraDanio_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.5499999523162842,
+      -0.34631553292274475,
+      -0.46810001134872437
+    ],
+    "max": [
+      1.5499999523162842,
+      0.34631553292274475,
+      0.5486999750137329
+    ],
+    "dimensions": [
+      3.0999999046325684,
+      0.6926310658454895,
+      1.0167999863624573
+    ]
+  },
+  "periods": {
+    "Fish_ZebraDanio_A_Cruise": 0.3333333333333333,
+    "Fish_ZebraDanio_A_Tell": 0.5333333333333333,
+    "Fish_ZebraDanio_A_Active": 0.3,
+    "Fish_ZebraDanio_A_Escape": 0.26666666666666666,
+    "Fish_ZebraDanio_A_Recovery": 0.4666666666666667,
+    "Fish_ZebraDanio_A_Stunned": 0.5333333333333333,
+    "Fish_ZebraDanio_A_Restraint": 0.4
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.1727575063705444,
+        0.1480443775653839,
+        0.08990687131881714
+      ],
+      "outwardNormal": [
+        0.17741012573242188,
+        0.8960624933242798,
+        0.4069366753101349
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        1.1727575063705444,
+        -0.1480443775653839,
+        0.08990687131881714
+      ],
+      "outwardNormal": [
+        0.17741012573242188,
+        -0.8960624933242798,
+        0.4069366753101349
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ],
+  "originalReference": "FishBase Danio rerio compressed fusiform body and five horizontal stripes https://www.fishbase.se/Summary/Danio-rerio",
+  "noPBRScaleTexture": true
+}

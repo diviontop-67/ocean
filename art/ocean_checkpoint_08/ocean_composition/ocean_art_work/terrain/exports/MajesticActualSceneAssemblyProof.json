@@ -1,0 +1,670 @@
+{
+  "WholeArtPlacementSHA256": "19bf35d218ba0f7ccb79561cd40434cb60b6177b63797fb077b174c20b2539da",
+  "CanonicalSourceProofSHA256": "da1b312150a49a4c70e72966a636df7f18e22d81790f0649a26e4cebfc724723",
+  "ActualNewNearGeometry": [
+    {
+      "Id": "MajesticFixed_01",
+      "Template": "Habitat_GiantKelpHoldfastGrove_A",
+      "WorldPosition": [
+        167,
+        -26.96,
+        95
+      ],
+      "Scale": 1.0,
+      "YawDeg": 23,
+      "ActualNearRadius": 5.428608030451073,
+      "ActualNearTop": 15.550001106262208,
+      "NearMeshCount": 2,
+      "ActualNearTriangles": 27040,
+      "MaxIndividualTriangles": 15000,
+      "SourceSHA256": "32231020c448062ca98244a3f245ad61643ee7bebe861bab521f1a01b09f5d87",
+      "LOD1SHA256": "670be1afbf89508d55ccfc8660ff3fc851c467364dcd8876d6316e5ea599707b"
+    },
+    {
+      "Id": "MajesticFixed_02",
+      "Template": "Habitat_PlateCoralShelf_A",
+      "WorldPosition": [
+        322,
+        -47.96,
+        -256
+      ],
+      "Scale": 1.2,
+      "YawDeg": -38,
+      "ActualNearRadius": 6.770830991367094,
+      "ActualNearTop": 8.540280303955079,
+      "NearMeshCount": 2,
+      "ActualNearTriangles": 20532,
+      "MaxIndividualTriangles": 15000,
+      "SourceSHA256": "4c69f2a24e7b0ae78fceb93263f8f66c9afa6a79e04b4a77e8b30c72fe1271fa",
+      "LOD1SHA256": "c6d0a8a20f5c529e035b2bf967db7488001a1cb5dd90996a83e056dc89be32a8"
+    },
+    {
+      "Id": "MajesticFixed_03",
+      "Template": "Habitat_GiantKelpHoldfastGrove_A",
+      "WorldPosition": [
+        305,
+        -47.96,
+        -253
+      ],
+      "Scale": 1.15,
+      "YawDeg": 71,
+      "ActualNearRadius": 6.242891795542681,
+      "ActualNearTop": 17.882500610351563,
+      "NearMeshCount": 2,
+      "ActualNearTriangles": 27040,
+      "MaxIndividualTriangles": 15000,
+      "SourceSHA256": "32231020c448062ca98244a3f245ad61643ee7bebe861bab521f1a01b09f5d87",
+      "LOD1SHA256": "670be1afbf89508d55ccfc8660ff3fc851c467364dcd8876d6316e5ea599707b"
+    },
+    {
+      "Id": "MajesticFixed_04",
+      "Template": "Habitat_SeamountGrotto_A",
+      "WorldPosition": [
+        -57,
+        -124.96,
+        552
+      ],
+      "Scale": 1,
+      "YawDeg": -50,
+      "ActualNearRadius": 18.61777094356691,
+      "ActualNearTop": 31.39931579589843,
+      "NearMeshCount": 21,
+      "ActualNearTriangles": 3312,
+      "MaxIndividualTriangles": 1824,
+      "SourceSHA256": "6e6928061a27e66c0536fd96df6c1237419a6d490b7895effd467232b6da29e8",
+      "LOD1SHA256": "a019ea42e6b82a2ecea176cee7947d993c3370d094cc6f9f7c84afc4ebd7cde3"
+    },
+    {
+      "Id": "MajesticHero_05",
+      "Template": "Landmark_SunkenCrownTower_A",
+      "WorldPosition": [
+        -28,
+        -26.96,
+        190
+      ],
+      "Scale": 1.3,
+      "YawDeg": 247.0,
+      "ActualNearRadius": 8.29934605357984,
+      "ActualNearTop": 17.838242492675782,
+      "NearMeshCount": 1,
+      "ActualNearTriangles": 2320,
+      "MaxIndividualTriangles": 2320,
+      "SourceSHA256": "6c229bb0d560c1ec5cf0e1bbced280b1407eaa915631cd9dfc32592460e105bb",
+      "LOD1SHA256": "0a3fb277c0773fa5de44953cf927ae9f769a5ebb50380b4d9d89be30693edc80"
+    },
+    {
+      "Id": "MajesticHero_06",
+      "Template": "Landmark_PetrifiedRootSpire_A",
+      "WorldPosition": [
+        281,
+        -54.96,
+        199
+      ],
+      "Scale": 1.45,
+      "YawDeg": 247.0,
+      "ActualNearRadius": 12.53590740505051,
+      "ActualNearTop": 30.61445137023926,
+      "NearMeshCount": 1,
+      "ActualNearTriangles": 4968,
+      "MaxIndividualTriangles": 4968,
+      "SourceSHA256": "357b26e68f7fda5aef3d79893daef94d2e7247f11292182d5fa0516415afa6fd",
+      "LOD1SHA256": "da8494cffe2cfe30be57647abccfc9573aa960570f441428593ef58a4c6c5f4a"
+    },
+    {
+      "Id": "MajesticHero_07",
+      "Template": "Landmark_LeviathanFossilVault_A",
+      "WorldPosition": [
+        341,
+        -124.96,
+        438
+      ],
+      "Scale": 1.12,
+      "YawDeg": 337.0,
+      "ActualNearRadius": 18.520908955328846,
+      "ActualNearTop": 22.25008483886718,
+      "NearMeshCount": 7,
+      "ActualNearTriangles": 9460,
+      "MaxIndividualTriangles": 4756,
+      "SourceSHA256": "b8ed314ecfa1b2c6bf369d41b5e04132504b9896917d3771696b7549e45e9a01",
+      "LOD1SHA256": "e2d2e6bf4f47ae6de5831a95061406f28b4b60010568f7d783e7a3a68e8313c8"
+    },
+    {
+      "Id": "MajesticHero_08",
+      "Template": "Habitat_ThermalChimneyGarden_A",
+      "WorldPosition": [
+        534,
+        -124.96,
+        151
+      ],
+      "Scale": 1.25,
+      "YawDeg": 247.0,
+      "ActualNearRadius": 14.293856941803048,
+      "ActualNearTop": 32.684365234374994,
+      "NearMeshCount": 7,
+      "ActualNearTriangles": 6590,
+      "MaxIndividualTriangles": 1527,
+      "SourceSHA256": "d16ac1c4d078ceb91ceede75270bf782b5c8e09e2d4d887ada50f35910379cdc",
+      "LOD1SHA256": "14c506f3dd5f297314b880df4ac8390793f54026d415d7d002f7fb8880f80dc6"
+    },
+    {
+      "Id": "MajesticHero_09",
+      "Template": "Landmark_AncientWreckBow_A",
+      "WorldPosition": [
+        334,
+        -47.96,
+        -301
+      ],
+      "Scale": 1.05,
+      "YawDeg": 67.0,
+      "ActualNearRadius": 8.958650633970342,
+      "ActualNearTop": 10.362053833007813,
+      "NearMeshCount": 1,
+      "ActualNearTriangles": 3126,
+      "MaxIndividualTriangles": 3126,
+      "SourceSHA256": "596e4580aef26f681c5774000451100610e3a6515e97ebddd610d19858fd1094",
+      "LOD1SHA256": "ebc4a2d6ccc16688d76610f8c75f94d335693764bbd41677fe1061abe6c36601"
+    },
+    {
+      "Id": "MajesticHero_10",
+      "Template": "Habitat_BrineRimPool_A",
+      "WorldPosition": [
+        304,
+        -47.96,
+        -211
+      ],
+      "Scale": 1.12,
+      "YawDeg": 67.0,
+      "ActualNearRadius": 8.883817469568324,
+      "ActualNearTop": 2.750283203125001,
+      "NearMeshCount": 7,
+      "ActualNearTriangles": 2558,
+      "MaxIndividualTriangles": 1400,
+      "SourceSHA256": "384b582b931eeb3bd3fed741f2d0dc668a7e00808fdc544db7299223a47e0267",
+      "LOD1SHA256": "802644d6b4edb3e254f67da674ec2ff90937c8d38d6b5546b7e2c6906e4203fc"
+    },
+    {
+      "Id": "MajesticHero_11",
+      "Template": "Terrain_PillowBasaltDome_A",
+      "WorldPosition": [
+        331,
+        -124.96,
+        304
+      ],
+      "Scale": 1.35,
+      "YawDeg": 67.0,
+      "ActualNearRadius": 13.084511941864408,
+      "ActualNearTop": 17.239800415039056,
+      "NearMeshCount": 6,
+      "ActualNearTriangles": 5996,
+      "MaxIndividualTriangles": 1892,
+      "SourceSHA256": "92edec9a3ecc5c4fa350410fa7d57c7f3b3a060178a2273cc8d4679711ff212f",
+      "LOD1SHA256": "2bfab8ab74a70a894b9abcbea9fff4c70ea0d3ff3de858cfc1105ead46768dab"
+    },
+    {
+      "Id": "MajesticHero_12",
+      "Template": "Habitat_GiantFanGrove_A",
+      "WorldPosition": [
+        177,
+        -26.96,
+        73
+      ],
+      "Scale": 1.7,
+      "YawDeg": 337.0,
+      "ActualNearRadius": 8.269476076989083,
+      "ActualNearTop": 16.68959899902344,
+      "NearMeshCount": 1,
+      "ActualNearTriangles": 5136,
+      "MaxIndividualTriangles": 5136,
+      "SourceSHA256": "f61d08d4d6bb9537ab604501c3ac524f7293b16d0179454d6ec3debf0f68e83e",
+      "LOD1SHA256": "3a257dae91450cb9f178e74164a1dc54b6594c7061baa748365ea27b966d8ee8"
+    },
+    {
+      "Id": "MajesticHero_13",
+      "Template": "Habitat_GiantFanGrove_A",
+      "WorldPosition": [
+        -65,
+        -26.96,
+        180
+      ],
+      "Scale": 1.38,
+      "YawDeg": 206.8,
+      "ActualNearRadius": 6.712869149158074,
+      "ActualNearTop": 13.548027000427247,
+      "NearMeshCount": 1,
+      "ActualNearTriangles": 5136,
+      "MaxIndividualTriangles": 5136,
+      "SourceSHA256": "f61d08d4d6bb9537ab604501c3ac524f7293b16d0179454d6ec3debf0f68e83e",
+      "LOD1SHA256": "3a257dae91450cb9f178e74164a1dc54b6594c7061baa748365ea27b966d8ee8"
+    },
+    {
+      "Id": "MajesticHero_14",
+      "Template": "Habitat_GiantFanGrove_A",
+      "WorldPosition": [
+        270,
+        -54.96,
+        177
+      ],
+      "Scale": 1.45,
+      "YawDeg": 310.4,
+      "ActualNearRadius": 7.053375008202936,
+      "ActualNearTop": 14.235245666503907,
+      "NearMeshCount": 1,
+      "ActualNearTriangles": 5136,
+      "MaxIndividualTriangles": 5136,
+      "SourceSHA256": "f61d08d4d6bb9537ab604501c3ac524f7293b16d0179454d6ec3debf0f68e83e",
+      "LOD1SHA256": "3a257dae91450cb9f178e74164a1dc54b6594c7061baa748365ea27b966d8ee8"
+    },
+    {
+      "Id": "MajesticBackdrop_15",
+      "Template": "Habitat_GlassSpongeBasketColony",
+      "WorldPosition": [
+        263,
+        -124.96,
+        470
+      ],
+      "Scale": 1.6,
+      "YawDeg": 35,
+      "ActualNearRadius": 8.948312732737351,
+      "ActualNearTop": 17.032761535644525,
+      "NearMeshCount": 8,
+      "ActualNearTriangles": 19850,
+      "MaxIndividualTriangles": 7560,
+      "SourceSHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+      "LOD1SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094"
+    },
+    {
+      "Id": "MajesticBackdrop_16",
+      "Template": "Habitat_DeepTubewormField",
+      "WorldPosition": [
+        510,
+        -124.96,
+        147
+      ],
+      "Scale": 1.45,
+      "YawDeg": 145,
+      "ActualNearRadius": 6.945799239079685,
+      "ActualNearTop": 14.432381591796869,
+      "NearMeshCount": 11,
+      "ActualNearTriangles": 21902,
+      "MaxIndividualTriangles": 4896,
+      "SourceSHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+      "LOD1SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a"
+    },
+    {
+      "Id": "MajesticNature_17",
+      "Template": "Habitat_ReefGarden_A",
+      "WorldPosition": [
+        157,
+        -26.96,
+        109
+      ],
+      "Scale": 2.1,
+      "YawDeg": 284,
+      "ActualNearRadius": 8.51180897880872,
+      "ActualNearTop": 10.772475204467774,
+      "NearMeshCount": 3,
+      "ActualNearTriangles": 20922,
+      "MaxIndividualTriangles": 15000,
+      "SourceSHA256": "dabb066beca8747002c35bd7e44414ded76086220675a963f5d99581ae34e129",
+      "LOD1SHA256": "2ab78a9c2cde111c5cf09635ba27eb4bb4a3b3fd304b2969fc0e0345c0020848"
+    },
+    {
+      "Id": "MajesticNature_18",
+      "Template": "Habitat_FreshReeds_A",
+      "WorldPosition": [
+        235,
+        -26.96,
+        83
+      ],
+      "Scale": 1.9,
+      "YawDeg": 36,
+      "ActualNearRadius": 5.401214005900781,
+      "ActualNearTop": 6.235693893432618,
+      "NearMeshCount": 1,
+      "ActualNearTriangles": 5032,
+      "MaxIndividualTriangles": 5032,
+      "SourceSHA256": "1fb346fe61865f445e772ccac32fb53c51aa01baff12aa896fd07e9046c99a6d",
+      "LOD1SHA256": "f95aff5d8af53c86f329107aec35123623cc0d1e120b0f14d3d1ea4815d9baae"
+    },
+    {
+      "Id": "MajesticNature_19",
+      "Template": "Habitat_GrottoGlow_A",
+      "WorldPosition": [
+        -19,
+        -26.96,
+        232
+      ],
+      "Scale": 1.45,
+      "YawDeg": 297,
+      "ActualNearRadius": 4.150074265312741,
+      "ActualNearTop": 5.4809999084472665,
+      "NearMeshCount": 3,
+      "ActualNearTriangles": 1492,
+      "MaxIndividualTriangles": 708,
+      "SourceSHA256": "ebbb0f96d62f2598ed3c262dde6a53e60a20d8bf07798daffe9879ad1321479a",
+      "LOD1SHA256": "52aedd62d05bbeddeb9deb1b74faa92cedd7b4299788bd2befe62156d94b4e08"
+    },
+    {
+      "Id": "MajesticNature_20",
+      "Template": "Habitat_RootBed_A",
+      "WorldPosition": [
+        302,
+        -54.96,
+        152
+      ],
+      "Scale": 2.8,
+      "YawDeg": 310,
+      "ActualNearRadius": 10.958384959002355,
+      "ActualNearTop": 7.549008331298829,
+      "NearMeshCount": 1,
+      "ActualNearTriangles": 8712,
+      "MaxIndividualTriangles": 8712,
+      "SourceSHA256": "4bfee5100bd5ec972286fcffca6879226b9c14d3596796a2e54fa128757644f5",
+      "LOD1SHA256": "23eca14486f29fb441ef7dba35a75f1f9cc002e6a716e0177f019e40ddd6262d"
+    },
+    {
+      "Id": "MajesticNature_21",
+      "Template": "Habitat_FreshReeds_A",
+      "WorldPosition": [
+        223,
+        -54.96,
+        238
+      ],
+      "Scale": 3,
+      "YawDeg": 245,
+      "ActualNearRadius": 8.528235656912623,
+      "ActualNearTop": 9.845833740234376,
+      "NearMeshCount": 1,
+      "ActualNearTriangles": 5032,
+      "MaxIndividualTriangles": 5032,
+      "SourceSHA256": "1fb346fe61865f445e772ccac32fb53c51aa01baff12aa896fd07e9046c99a6d",
+      "LOD1SHA256": "f95aff5d8af53c86f329107aec35123623cc0d1e120b0f14d3d1ea4815d9baae"
+    },
+    {
+      "Id": "MajesticNature_22",
+      "Template": "Habitat_GrottoGlow_A",
+      "WorldPosition": [
+        286,
+        -54.96,
+        178
+      ],
+      "Scale": 2.3,
+      "YawDeg": 284,
+      "ActualNearRadius": 6.582885688143539,
+      "ActualNearTop": 8.69400115966797,
+      "NearMeshCount": 3,
+      "ActualNearTriangles": 1492,
+      "MaxIndividualTriangles": 708,
+      "SourceSHA256": "ebbb0f96d62f2598ed3c262dde6a53e60a20d8bf07798daffe9879ad1321479a",
+      "LOD1SHA256": "52aedd62d05bbeddeb9deb1b74faa92cedd7b4299788bd2befe62156d94b4e08"
+    },
+    {
+      "Id": "MajesticNature_23",
+      "Template": "Habitat_ReefGarden_B",
+      "WorldPosition": [
+        315,
+        -47.96,
+        -321
+      ],
+      "Scale": 2.0,
+      "YawDeg": 48,
+      "ActualNearRadius": 7.892302409422874,
+      "ActualNearTop": 8.484635314941407,
+      "NearMeshCount": 3,
+      "ActualNearTriangles": 25160,
+      "MaxIndividualTriangles": 14956,
+      "SourceSHA256": "78d72311d1266d88750852b9f8c13fafd97213632130fde1eb9f232f5be320dd",
+      "LOD1SHA256": "2571cedab207b0f10746a4f0d3fa884f2970ef33afe73618cda191f9aa208b38"
+    },
+    {
+      "Id": "MajesticNature_24",
+      "Template": "Habitat_GrottoGlow_A",
+      "WorldPosition": [
+        285,
+        -124.96,
+        485
+      ],
+      "Scale": 4.8,
+      "YawDeg": 222.7,
+      "ActualNearRadius": 13.7381911157198,
+      "ActualNearTop": 18.14400573730468,
+      "NearMeshCount": 3,
+      "ActualNearTriangles": 1492,
+      "MaxIndividualTriangles": 708,
+      "SourceSHA256": "ebbb0f96d62f2598ed3c262dde6a53e60a20d8bf07798daffe9879ad1321479a",
+      "LOD1SHA256": "52aedd62d05bbeddeb9deb1b74faa92cedd7b4299788bd2befe62156d94b4e08"
+    },
+    {
+      "Id": "MajesticNature_25",
+      "Template": "Habitat_GrottoGarden_A",
+      "WorldPosition": [
+        356,
+        -124.96,
+        415
+      ],
+      "Scale": 2.1,
+      "YawDeg": 333,
+      "ActualNearRadius": 6.374861369337838,
+      "ActualNearTop": 8.021996459960931,
+      "NearMeshCount": 3,
+      "ActualNearTriangles": 15020,
+      "MaxIndividualTriangles": 12052,
+      "SourceSHA256": "18a8036818eefaba2382de9536fd573bef443a0a8876f9a1bb3a98407437b352",
+      "LOD1SHA256": "38e63fcda0f1bd5066603d9736a56cd6e116727118dd4131d78958ad3b32380a"
+    },
+    {
+      "Id": "MajesticNature_26",
+      "Template": "Habitat_GrottoGarden_A",
+      "WorldPosition": [
+        534,
+        -124.96,
+        177
+      ],
+      "Scale": 3.0,
+      "YawDeg": 261,
+      "ActualNearRadius": 9.106940893694198,
+      "ActualNearTop": 11.459999999999994,
+      "NearMeshCount": 3,
+      "ActualNearTriangles": 15020,
+      "MaxIndividualTriangles": 12052,
+      "SourceSHA256": "18a8036818eefaba2382de9536fd573bef443a0a8876f9a1bb3a98407437b352",
+      "LOD1SHA256": "38e63fcda0f1bd5066603d9736a56cd6e116727118dd4131d78958ad3b32380a"
+    },
+    {
+      "Id": "MajesticNature_27",
+      "Template": "Habitat_GrottoGlow_A",
+      "WorldPosition": [
+        548,
+        -124.96,
+        123
+      ],
+      "Scale": 5.2,
+      "YawDeg": 293.0,
+      "ActualNearRadius": 14.883028653206003,
+      "ActualNearTop": 19.655999145507806,
+      "NearMeshCount": 3,
+      "ActualNearTriangles": 1492,
+      "MaxIndividualTriangles": 708,
+      "SourceSHA256": "ebbb0f96d62f2598ed3c262dde6a53e60a20d8bf07798daffe9879ad1321479a",
+      "LOD1SHA256": "52aedd62d05bbeddeb9deb1b74faa92cedd7b4299788bd2befe62156d94b4e08"
+    },
+    {
+      "Id": "MajesticNature_28",
+      "Template": "Habitat_SpongeChimneys_A",
+      "WorldPosition": [
+        167,
+        -26.96,
+        84
+      ],
+      "Scale": 1.55,
+      "YawDeg": 239,
+      "ActualNearRadius": 3.365260360527019,
+      "ActualNearTop": 5.635891876220704,
+      "NearMeshCount": 10,
+      "ActualNearTriangles": 4076,
+      "MaxIndividualTriangles": 626,
+      "SourceSHA256": "4c122dbb4a325bc39e063f0623853827c0c6035be6fb3a9c8f3f013188cf5847",
+      "LOD1SHA256": "6f273cf87618d24629ec872825c8febef392135a63067dff7db9a9c8a2813f08"
+    },
+    {
+      "Id": "MajesticNature_29",
+      "Template": "Habitat_ShelfGarden_A",
+      "WorldPosition": [
+        -63,
+        -26.96,
+        220
+      ],
+      "Scale": 1.35,
+      "YawDeg": 1,
+      "ActualNearRadius": 4.836264090036748,
+      "ActualNearTop": 3.5648507690429696,
+      "NearMeshCount": 1,
+      "ActualNearTriangles": 6736,
+      "MaxIndividualTriangles": 6736,
+      "SourceSHA256": "d589f2624058a79de134579c00bc2bcc8ed144869e600c49c02b7a52a111d881",
+      "LOD1SHA256": "e9250f9f935125e585dbdfebd2ab3ca14f82dafb7b84b8e662cdeed5fffaf64a"
+    },
+    {
+      "Id": "MajesticNature_30",
+      "Template": "Habitat_SpongeChimneys_A",
+      "WorldPosition": [
+        -40,
+        -26.96,
+        183
+      ],
+      "Scale": 1.55,
+      "YawDeg": 41,
+      "ActualNearRadius": 3.3652495417707002,
+      "ActualNearTop": 5.635891876220704,
+      "NearMeshCount": 10,
+      "ActualNearTriangles": 4076,
+      "MaxIndividualTriangles": 626,
+      "SourceSHA256": "4c122dbb4a325bc39e063f0623853827c0c6035be6fb3a9c8f3f013188cf5847",
+      "LOD1SHA256": "6f273cf87618d24629ec872825c8febef392135a63067dff7db9a9c8a2813f08"
+    },
+    {
+      "Id": "MajesticCrystal_Crown",
+      "Template": "Habitat_ColossalCrystalCrown_A",
+      "WorldPosition": [
+        -204,
+        -124.96,
+        471
+      ],
+      "Scale": 1.5,
+      "YawDeg": 82.0,
+      "ActualNearRadius": 11.433794904193137,
+      "ActualNearTop": 47.27999969482421,
+      "NearMeshCount": 1,
+      "ActualNearTriangles": 1342,
+      "MaxIndividualTriangles": 1342,
+      "SourceSHA256": "cdecf56083e25aabd2d4cb25fd13903d026bc23bff24a7dfa46b1563eb988c96",
+      "LOD1SHA256": "7d60d7483c0d4415d7f621263f9b382b5c6f06e4d93f0549a2d4a566ec47fc84"
+    },
+    {
+      "Id": "MajesticOriented_Ridge",
+      "Template": "Habitat_SeaStackRidge_A",
+      "WorldPosition": [
+        40,
+        -26.96,
+        183
+      ],
+      "Scale": 1,
+      "YawDeg": -165,
+      "ActualNearRadius": 17.546322525181946,
+      "ActualNearTop": 16.96,
+      "NearMeshCount": 22,
+      "ActualNearTriangles": 5516,
+      "MaxIndividualTriangles": 896,
+      "SourceSHA256": "a69a7198dced79c2279bafcba2d9ef0a15959f20bb78042348b577a32c5eb149",
+      "LOD1SHA256": "57163da8c25cd8f14443692e959ca2d4000957d759db430e21de98b28f7d01af"
+    }
+  ],
+  "OldOptionalOnlyReplaced": [
+    {
+      "Id": "Court_01_Part1",
+      "ActualMeshes": 5
+    },
+    {
+      "Id": "Court_07_Part1",
+      "ActualMeshes": 4
+    },
+    {
+      "Id": "Court_11_Part1",
+      "ActualMeshes": 1
+    },
+    {
+      "Id": "Court_15_Part1",
+      "ActualMeshes": 1
+    },
+    {
+      "Id": "Court_16_Part1",
+      "ActualMeshes": 1
+    },
+    {
+      "Id": "Court_19_Part1",
+      "ActualMeshes": 1
+    },
+    {
+      "Id": "Court_21_Part1",
+      "ActualMeshes": 1
+    },
+    {
+      "Id": "NaturalGroup_02_Part1",
+      "ActualMeshes": 1
+    },
+    {
+      "Id": "NaturalGroup_02_Part2",
+      "ActualMeshes": 1
+    },
+    {
+      "Id": "NaturalGroup_28_Part2",
+      "ActualMeshes": 1
+    }
+  ],
+  "RetainedPriorOptionalArtCount": 87,
+  "NativeVerified": false,
+  "BenthicActualBedRaySupport": [
+    {
+      "Key": "BenthicFloor_SunlitShelf",
+      "SampledActualNearFloorSurface": 11344,
+      "VisibleAboveActualBed": 8856,
+      "UnderSmallActualVisualRelief": 1884,
+      "MissingTrueBedRay": 0,
+      "VisibleFraction": 0.7806770098730607,
+      "MinActualOffsetFromVisualBed": -0.0275115966796875,
+      "MaxActualOffsetFromVisualBed": 0.05712127685546875
+    },
+    {
+      "Key": "BenthicFloor_Rootmaze",
+      "SampledActualNearFloorSurface": 11981,
+      "VisibleAboveActualBed": 8625,
+      "UnderSmallActualVisualRelief": 2593,
+      "MissingTrueBedRay": 0,
+      "VisibleFraction": 0.7198898255571321,
+      "MinActualOffsetFromVisualBed": -0.0265655517578125,
+      "MaxActualOffsetFromVisualBed": 0.05218505859375
+    },
+    {
+      "Key": "BenthicFloor_DeepGrotto",
+      "SampledActualNearFloorSurface": 10137,
+      "VisibleAboveActualBed": 8358,
+      "UnderSmallActualVisualRelief": 1357,
+      "MissingTrueBedRay": 0,
+      "VisibleFraction": 0.8245042912104172,
+      "MinActualOffsetFromVisualBed": -0.0302581787109375,
+      "MaxActualOffsetFromVisualBed": 0.0580291748046875
+    },
+    {
+      "Key": "BenthicFloor_SaltglassReach",
+      "SampledActualNearFloorSurface": 14871,
+      "VisibleAboveActualBed": 12447,
+      "UnderSmallActualVisualRelief": 1662,
+      "MissingTrueBedRay": 0,
+      "VisibleFraction": 0.8369981843857172,
+      "MinActualOffsetFromVisualBed": -0.0253753662109375,
+      "MaxActualOffsetFromVisualBed": 0.055377960205078125
+    }
+  ],
+  "BenthicSourceProofSHA256": "f5caba67ed41de8b65929f57a9916b0d4350736a670fff1c1abb007c6d1ed622",
+  "BenthicRawSourceManifestSHA256": "d1cf21a4fe4b3e4a28500d0ea17273810de6d5f262c58c7a4720bade8852eede"
+}

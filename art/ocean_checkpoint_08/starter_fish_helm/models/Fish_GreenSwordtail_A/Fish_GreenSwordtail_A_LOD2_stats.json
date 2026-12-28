@@ -1,0 +1,75 @@
+{
+  "triangles": 1324,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_GreenSwordtail_A_Active",
+    "Fish_GreenSwordtail_A_Cruise",
+    "Fish_GreenSwordtail_A_Escape",
+    "Fish_GreenSwordtail_A_Recovery",
+    "Fish_GreenSwordtail_A_Restraint",
+    "Fish_GreenSwordtail_A_Stunned",
+    "Fish_GreenSwordtail_A_Tell"
+  ],
+  "bytes": 294652,
+  "sha256": "fa8a035f5b7cb7652b65a0b5b7bfeeab840659f47d57303e29d4900ada6228b3",
+  "variant": "Fish_GreenSwordtail_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.3716329336166382,
+      -0.27461546659469604,
+      -0.49653732776641846
+    ],
+    "max": [
+      1.3849999904632568,
+      0.27461546659469604,
+      0.48475000262260437
+    ],
+    "dimensions": [
+      2.756632924079895,
+      0.5492309331893921,
+      0.9812873303890228
+    ]
+  },
+  "periods": {
+    "Fish_GreenSwordtail_A_Cruise": 0.4666666666666667,
+    "Fish_GreenSwordtail_A_Tell": 0.8,
+    "Fish_GreenSwordtail_A_Active": 0.4,
+    "Fish_GreenSwordtail_A_Escape": 0.36666666666666664,
+    "Fish_GreenSwordtail_A_Recovery": 0.6666666666666666,
+    "Fish_GreenSwordtail_A_Stunned": 0.8,
+    "Fish_GreenSwordtail_A_Restraint": 0.5666666666666667
+  },
+  "sourceMethod": "Xiphophorus hellerii wild-type male; FishBase morphology exact long lower caudal appendage, olive-green body and red lateral stripe; original blade silhouette and gold-black edge. Not a weapon or game attack.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.0763365030288696,
+        0.14681373536586761,
+        0.09261040389537811
+      ],
+      "outwardNormal": [
+        0.31558921933174133,
+        0.8500192165374756,
+        0.4217473268508911
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        1.0763365030288696,
+        -0.14681373536586761,
+        0.09261040389537811
+      ],
+      "outwardNormal": [
+        0.31558921933174133,
+        -0.8500192165374756,
+        0.4217473268508911
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "triangles": 1224,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_SparklingGourami_A_Active",
+    "Fish_SparklingGourami_A_Cruise",
+    "Fish_SparklingGourami_A_Escape",
+    "Fish_SparklingGourami_A_Recovery",
+    "Fish_SparklingGourami_A_Restraint",
+    "Fish_SparklingGourami_A_Stunned",
+    "Fish_SparklingGourami_A_Tell"
+  ],
+  "bytes": 284676,
+  "sha256": "5b4fab8e4fea9011346b2f3b53238a53ab5b74aab8dd173ec6adea541f3a4ceb",
+  "variant": "Fish_SparklingGourami_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.399999976158142,
+      -0.47357550263404846,
+      -0.6604871153831482
+    ],
+    "max": [
+      1.399999976158142,
+      0.47357550263404846,
+      0.5460000038146973
+    ],
+    "dimensions": [
+      2.799999952316284,
+      0.9471510052680969,
+      1.2064871191978455
+    ]
+  },
+  "periods": {
+    "Fish_SparklingGourami_A_Cruise": 0.8333333333333334,
+    "Fish_SparklingGourami_A_Tell": 1.4,
+    "Fish_SparklingGourami_A_Active": 0.7333333333333333,
+    "Fish_SparklingGourami_A_Escape": 0.6666666666666666,
+    "Fish_SparklingGourami_A_Recovery": 1.1666666666666667,
+    "Fish_SparklingGourami_A_Stunned": 1.4,
+    "Fish_SparklingGourami_A_Restraint": 1.0
+  },
+  "sourceMethod": "FishBase 12082; Trichopsis pumila, tiny narrow bronze labyrinth fish, iridescent irregular turquoise flecks, long anal mantle, extended pelvic sensory rays; distinct from honey gourami.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        0.9989586472511292,
+        0.15694361925125122,
+        0.11337421834468842
+      ],
+      "outwardNormal": [
+        0.20474155247211456,
+        0.8917428851127625,
+        0.4035784602165222
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        0.9989586472511292,
+        -0.15694361925125122,
+        0.11337421834468842
+      ],
+      "outwardNormal": [
+        0.20474155247211456,
+        -0.8917428851127625,
+        0.4035784602165222
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ]
+}

@@ -1,0 +1,1048 @@
+{
+  "Note": "Exact retained source optical rule endpoints before actual Blender proposed scene geometry clipping; render only original runtime texture, not native verification.",
+  "RefractedSunDirection": [
+    -0.28537124395370483,
+    -0.9297128915786743,
+    0.2328028380870819
+  ],
+  "SourcePathCount": 48,
+  "SunDirectionWorld": [
+    0.38049495220184326,
+    0.8711331486701965,
+    -0.3104037642478943
+  ],
+  "Views": [
+    {
+      "Depth": 15.75,
+      "SourceRayPaths": [
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            6.2125139236450195,
+            -26.700000762939453,
+            172.81919860839844
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 1,
+          "SourceRayUnclipped": true,
+          "Top": [
+            14.484696388244629,
+            0.25,
+            166.0708465576172
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            20.052156448364258,
+            -26.700000762939453,
+            138.087890625
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 2,
+          "SourceRayUnclipped": true,
+          "Top": [
+            28.324338912963867,
+            0.25,
+            131.33953857421875
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            22.88583755493164,
+            -26.700000762939453,
+            168.334716796875
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 3,
+          "SourceRayUnclipped": true,
+          "Top": [
+            31.15802001953125,
+            0.25,
+            161.58636474609375
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 5.7,
+          "WidthTop": 0.85
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            2.2339634895324707,
+            -26.700000762939453,
+            159.27381896972656
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 4,
+          "SourceRayUnclipped": true,
+          "Top": [
+            10.506145477294922,
+            0.25,
+            152.5254669189453
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            38.1878547668457,
+            -26.700000762939453,
+            149.02114868164062
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 5,
+          "SourceRayUnclipped": true,
+          "Top": [
+            46.46003723144531,
+            0.25,
+            142.27279663085938
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            15.967849731445312,
+            -26.700000762939453,
+            169.7375946044922
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 6,
+          "SourceRayUnclipped": true,
+          "Top": [
+            24.240032196044922,
+            0.25,
+            162.98924255371094
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 5.7,
+          "WidthTop": 0.85
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            10.529916763305664,
+            -26.700000762939453,
+            147.8508758544922
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 7,
+          "SourceRayUnclipped": true,
+          "Top": [
+            18.802099227905273,
+            0.25,
+            141.10252380371094
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            40.606483459472656,
+            -26.700000762939453,
+            170.0589599609375
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 8,
+          "SourceRayUnclipped": true,
+          "Top": [
+            48.878665924072266,
+            0.25,
+            163.31060791015625
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        }
+      ],
+      "SourceTransmission": 0.4929169684131711,
+      "View": "Sunlit_CrownMajestic"
+    },
+    {
+      "Depth": 15.75,
+      "SourceRayPaths": [
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            204.21250915527344,
+            -26.700000762939453,
+            82.81920623779297
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 1,
+          "SourceRayUnclipped": true,
+          "Top": [
+            212.4846954345703,
+            0.25,
+            76.07084655761719
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            218.05215454101562,
+            -26.700000762939453,
+            48.08789825439453
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 2,
+          "SourceRayUnclipped": true,
+          "Top": [
+            226.3243408203125,
+            0.25,
+            41.33953857421875
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            220.88583374023438,
+            -26.700000762939453,
+            78.334716796875
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 3,
+          "SourceRayUnclipped": true,
+          "Top": [
+            229.15802001953125,
+            0.25,
+            71.58635711669922
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 5.7,
+          "WidthTop": 0.85
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            200.2339630126953,
+            -26.700000762939453,
+            69.27381134033203
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 4,
+          "SourceRayUnclipped": true,
+          "Top": [
+            208.5061492919922,
+            0.25,
+            62.52545166015625
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            236.18785095214844,
+            -26.700000762939453,
+            59.021148681640625
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 5,
+          "SourceRayUnclipped": true,
+          "Top": [
+            244.4600372314453,
+            0.25,
+            52.272789001464844
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            213.9678497314453,
+            -26.700000762939453,
+            79.73759460449219
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 6,
+          "SourceRayUnclipped": true,
+          "Top": [
+            222.2400360107422,
+            0.25,
+            72.9892349243164
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 5.7,
+          "WidthTop": 0.85
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            208.52992248535156,
+            -26.700000762939453,
+            57.85087203979492
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 7,
+          "SourceRayUnclipped": true,
+          "Top": [
+            216.80210876464844,
+            0.25,
+            51.10251235961914
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.19737927831287339,
+          "Bottom": [
+            238.60647583007812,
+            -26.700000762939453,
+            80.05896759033203
+          ],
+          "Brightness": 0.5443335747305369,
+          "EndOpacity": 0.07737927831287339,
+          "Id": 8,
+          "SourceRayUnclipped": true,
+          "Top": [
+            246.878662109375,
+            0.25,
+            73.31060791015625
+          ],
+          "Transmission": 0.4929169684131711,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        }
+      ],
+      "SourceTransmission": 0.4929169684131711,
+      "View": "Sunlit_GroveMajestic"
+    },
+    {
+      "Depth": 17.75,
+      "SourceRayPaths": [
+        {
+          "BodyOpacity": 0.18387611326859532,
+          "Bottom": [
+            -29.787487030029297,
+            -26.700000762939453,
+            172.81919860839844
+          ],
+          "Brightness": 0.5151375422023682,
+          "EndOpacity": 0.06387611326859532,
+          "Id": 1,
+          "SourceRayUnclipped": true,
+          "Top": [
+            -21.515304565429688,
+            0.25,
+            166.0708465576172
+          ],
+          "Transmission": 0.45642192775296025,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.18387611326859532,
+          "Bottom": [
+            -15.947844505310059,
+            -26.700000762939453,
+            138.087890625
+          ],
+          "Brightness": 0.5151375422023682,
+          "EndOpacity": 0.06387611326859532,
+          "Id": 2,
+          "SourceRayUnclipped": true,
+          "Top": [
+            -7.675662040710449,
+            0.25,
+            131.33953857421875
+          ],
+          "Transmission": 0.45642192775296025,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        },
+        {
+          "BodyOpacity": 0.18387611326859532,
+          "Bottom": [
+            -13.114163398742676,
+            -26.700000762939453,
+            168.334716796875
+          ],
+          "Brightness": 0.5151375422023682,
+          "EndOpacity": 0.06387611326859532,
+          "Id": 3,
+          "SourceRayUnclipped": true,
+          "Top": [
+            -4.841980934143066,
+            0.25,
+            161.58636474609375
+          ],
+          "Transmission": 0.45642192775296025,
+          "WidthBottom": 5.7,
+          "WidthTop": 0.85
+        },
+        {
+          "BodyOpacity": 0.18387611326859532,
+          "Bottom": [
+            -33.76603698730469,
+            -26.700000762939453,
+            159.27381896972656
+          ],
+          "Brightness": 0.5151375422023682,
+          "EndOpacity": 0.06387611326859532,
+          "Id": 4,
+          "SourceRayUnclipped": true,
+          "Top": [
+            -25.493854522705078,
+            0.25,
+            152.5254669189453
+          ],
+          "Transmission": 0.45642192775296025,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.18387611326859532,
+          "Bottom": [
+            2.1878533363342285,
+            -26.700000762939453,
+            149.02114868164062
+          ],
+          "Brightness": 0.5151375422023682,
+          "EndOpacity": 0.06387611326859532,
+          "Id": 5,
+          "SourceRayUnclipped": true,
+          "Top": [
+            10.46003532409668,
+            0.25,
+            142.27279663085938
+          ],
+          "Transmission": 0.45642192775296025,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        },
+        {
+          "BodyOpacity": 0.18387611326859532,
+          "Bottom": [
+            -20.032150268554688,
+            -26.700000762939453,
+            169.7375946044922
+          ],
+          "Brightness": 0.5151375422023682,
+          "EndOpacity": 0.06387611326859532,
+          "Id": 6,
+          "SourceRayUnclipped": true,
+          "Top": [
+            -11.759967803955078,
+            0.25,
+            162.98924255371094
+          ],
+          "Transmission": 0.45642192775296025,
+          "WidthBottom": 5.7,
+          "WidthTop": 0.85
+        },
+        {
+          "BodyOpacity": 0.18387611326859532,
+          "Bottom": [
+            -25.470083236694336,
+            -26.700000762939453,
+            147.8508758544922
+          ],
+          "Brightness": 0.5151375422023682,
+          "EndOpacity": 0.06387611326859532,
+          "Id": 7,
+          "SourceRayUnclipped": true,
+          "Top": [
+            -17.197900772094727,
+            0.25,
+            141.10252380371094
+          ],
+          "Transmission": 0.45642192775296025,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.18387611326859532,
+          "Bottom": [
+            4.606482982635498,
+            -26.700000762939453,
+            170.0589599609375
+          ],
+          "Brightness": 0.5151375422023682,
+          "EndOpacity": 0.06387611326859532,
+          "Id": 8,
+          "SourceRayUnclipped": true,
+          "Top": [
+            12.878665924072266,
+            0.25,
+            163.31060791015625
+          ],
+          "Transmission": 0.45642192775296025,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        }
+      ],
+      "SourceTransmission": 0.45642192775296025,
+      "View": "Sunlit_SeaStackMajestic"
+    },
+    {
+      "Depth": 39.75,
+      "SourceRayPaths": [
+        {
+          "BodyOpacity": 0.0874583230705186,
+          "Bottom": [
+            222.21250915527344,
+            -54,
+            226.81919860839844
+          ],
+          "Brightness": 0.3066666444767969,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 1,
+          "SourceRayUnclipped": true,
+          "Top": [
+            238.8643035888672,
+            0.25,
+            213.23483276367188
+          ],
+          "Transmission": 0.19583330559599615,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.0874583230705186,
+          "Bottom": [
+            236.05215454101562,
+            -54,
+            192.087890625
+          ],
+          "Brightness": 0.3066666444767969,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 2,
+          "SourceRayUnclipped": true,
+          "Top": [
+            252.70394897460938,
+            0.25,
+            178.50352478027344
+          ],
+          "Transmission": 0.19583330559599615,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        },
+        {
+          "BodyOpacity": 0.0874583230705186,
+          "Bottom": [
+            238.88583374023438,
+            -54,
+            222.334716796875
+          ],
+          "Brightness": 0.3066666444767969,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 3,
+          "SourceRayUnclipped": true,
+          "Top": [
+            255.53762817382812,
+            0.25,
+            208.75035095214844
+          ],
+          "Transmission": 0.19583330559599615,
+          "WidthBottom": 5.7,
+          "WidthTop": 0.85
+        },
+        {
+          "BodyOpacity": 0.0874583230705186,
+          "Bottom": [
+            218.2339630126953,
+            -54,
+            213.27381896972656
+          ],
+          "Brightness": 0.3066666444767969,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 4,
+          "SourceRayUnclipped": true,
+          "Top": [
+            234.88575744628906,
+            0.25,
+            199.689453125
+          ],
+          "Transmission": 0.19583330559599615,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.0874583230705186,
+          "Bottom": [
+            254.18785095214844,
+            -54,
+            203.02114868164062
+          ],
+          "Brightness": 0.3066666444767969,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 5,
+          "SourceRayUnclipped": true,
+          "Top": [
+            270.83966064453125,
+            0.25,
+            189.43678283691406
+          ],
+          "Transmission": 0.19583330559599615,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        },
+        {
+          "BodyOpacity": 0.0874583230705186,
+          "Bottom": [
+            231.9678497314453,
+            -54,
+            223.7375946044922
+          ],
+          "Brightness": 0.3066666444767969,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 6,
+          "SourceRayUnclipped": true,
+          "Top": [
+            248.61964416503906,
+            0.25,
+            210.15322875976562
+          ],
+          "Transmission": 0.19583330559599615,
+          "WidthBottom": 5.7,
+          "WidthTop": 0.85
+        },
+        {
+          "BodyOpacity": 0.0874583230705186,
+          "Bottom": [
+            226.52992248535156,
+            -54,
+            201.8508758544922
+          ],
+          "Brightness": 0.3066666444767969,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 7,
+          "SourceRayUnclipped": true,
+          "Top": [
+            243.1817169189453,
+            0.25,
+            188.26651000976562
+          ],
+          "Transmission": 0.19583330559599615,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.0874583230705186,
+          "Bottom": [
+            256.6064758300781,
+            -54,
+            224.0589599609375
+          ],
+          "Brightness": 0.3066666444767969,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 8,
+          "SourceRayUnclipped": true,
+          "Top": [
+            273.2582702636719,
+            0.25,
+            210.47459411621094
+          ],
+          "Transmission": 0.19583330559599615,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        }
+      ],
+      "SourceTransmission": 0.19583330559599615,
+      "View": "Root_ColossalSpire"
+    },
+    {
+      "Depth": 32.75,
+      "SourceRayPaths": [
+        {
+          "BodyOpacity": 0.10984484174375142,
+          "Bottom": [
+            240.21250915527344,
+            -47.70000076293945,
+            -259.1807861328125
+          ],
+          "Brightness": 0.3550699280945977,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 1,
+          "SourceRayUnclipped": true,
+          "Top": [
+            254.9305419921875,
+            0.25,
+            -271.1876220703125
+          ],
+          "Transmission": 0.2563374101182471,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.10984484174375142,
+          "Bottom": [
+            254.05215454101562,
+            -47.70000076293945,
+            -293.912109375
+          ],
+          "Brightness": 0.3550699280945977,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 2,
+          "SourceRayUnclipped": true,
+          "Top": [
+            268.77020263671875,
+            0.25,
+            -305.9189453125
+          ],
+          "Transmission": 0.2563374101182471,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        },
+        {
+          "BodyOpacity": 0.10984484174375142,
+          "Bottom": [
+            256.8858337402344,
+            -47.70000076293945,
+            -263.665283203125
+          ],
+          "Brightness": 0.3550699280945977,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 3,
+          "SourceRayUnclipped": true,
+          "Top": [
+            271.6038818359375,
+            0.25,
+            -275.672119140625
+          ],
+          "Transmission": 0.2563374101182471,
+          "WidthBottom": 5.7,
+          "WidthTop": 0.85
+        },
+        {
+          "BodyOpacity": 0.10984484174375142,
+          "Bottom": [
+            236.2339630126953,
+            -47.70000076293945,
+            -272.7261962890625
+          ],
+          "Brightness": 0.3550699280945977,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 4,
+          "SourceRayUnclipped": true,
+          "Top": [
+            250.95199584960938,
+            0.25,
+            -284.7330322265625
+          ],
+          "Transmission": 0.2563374101182471,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.10984484174375142,
+          "Bottom": [
+            272.1878662109375,
+            -47.70000076293945,
+            -282.9788513183594
+          ],
+          "Brightness": 0.3550699280945977,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 5,
+          "SourceRayUnclipped": true,
+          "Top": [
+            286.9059143066406,
+            0.25,
+            -294.98565673828125
+          ],
+          "Transmission": 0.2563374101182471,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        },
+        {
+          "BodyOpacity": 0.10984484174375142,
+          "Bottom": [
+            249.9678497314453,
+            -47.70000076293945,
+            -262.2624206542969
+          ],
+          "Brightness": 0.3550699280945977,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 6,
+          "SourceRayUnclipped": true,
+          "Top": [
+            264.6858825683594,
+            0.25,
+            -274.26922607421875
+          ],
+          "Transmission": 0.2563374101182471,
+          "WidthBottom": 5.7,
+          "WidthTop": 0.85
+        },
+        {
+          "BodyOpacity": 0.10984484174375142,
+          "Bottom": [
+            244.52992248535156,
+            -47.70000076293945,
+            -284.1491394042969
+          ],
+          "Brightness": 0.3550699280945977,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 7,
+          "SourceRayUnclipped": true,
+          "Top": [
+            259.2479553222656,
+            0.25,
+            -296.15594482421875
+          ],
+          "Transmission": 0.2563374101182471,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.10984484174375142,
+          "Bottom": [
+            274.6064758300781,
+            -47.70000076293945,
+            -261.9410400390625
+          ],
+          "Brightness": 0.3550699280945977,
+          "EndOpacity": 0.015000000000000013,
+          "Id": 8,
+          "SourceRayUnclipped": true,
+          "Top": [
+            289.32452392578125,
+            0.25,
+            -273.9478759765625
+          ],
+          "Transmission": 0.2563374101182471,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        }
+      ],
+      "SourceTransmission": 0.2563374101182471,
+      "View": "Salt_WreckAndCoral"
+    },
+    {
+      "Depth": 113.75,
+      "SourceRayPaths": {},
+      "SourceTransmission": 0.011371497093178314,
+      "View": "Deep_FossilVault"
+    },
+    {
+      "Depth": 106.75,
+      "SourceRayPaths": {},
+      "SourceTransmission": 0.014884802690539385,
+      "View": "Deep_ThermalDistrict"
+    },
+    {
+      "Depth": 98.75,
+      "SourceRayPaths": {},
+      "SourceTransmission": 0.020247534771890757,
+      "View": "Deep_SeamountGrotto"
+    },
+    {
+      "Depth": 102.75,
+      "SourceRayPaths": {},
+      "SourceTransmission": 0.017360315666756443,
+      "View": "Deep_PillowBasalt"
+    },
+    {
+      "Depth": 110.75,
+      "SourceRayPaths": {},
+      "SourceTransmission": 0.012762288162798344,
+      "View": "Deep_ColossalCrystalCrown"
+    },
+    {
+      "Depth": 18,
+      "SourceRayPaths": [
+        {
+          "BodyOpacity": 0.18226008629847867,
+          "Bottom": [
+            168.21250915527344,
+            -26.700000762939453,
+            46.8192024230957
+          ],
+          "Brightness": 0.5116434298345486,
+          "EndOpacity": 0.06226008629847868,
+          "Id": 1,
+          "SourceRayUnclipped": true,
+          "Top": [
+            176.4846954345703,
+            0.25,
+            40.07084274291992
+          ],
+          "Transmission": 0.45205428729318564,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.18226008629847867,
+          "Bottom": [
+            182.05215454101562,
+            -26.700000762939453,
+            12.087897300720215
+          ],
+          "Brightness": 0.5116434298345486,
+          "EndOpacity": 0.06226008629847868,
+          "Id": 2,
+          "SourceRayUnclipped": true,
+          "Top": [
+            190.3243408203125,
+            0.25,
+            5.339538097381592
+          ],
+          "Transmission": 0.45205428729318564,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        },
+        {
+          "BodyOpacity": 0.18226008629847867,
+          "Bottom": [
+            184.88583374023438,
+            -26.700000762939453,
+            42.334712982177734
+          ],
+          "Brightness": 0.5116434298345486,
+          "EndOpacity": 0.06226008629847868,
+          "Id": 3,
+          "SourceRayUnclipped": true,
+          "Top": [
+            193.15802001953125,
+            0.25,
+            35.58635330200195
+          ],
+          "Transmission": 0.45205428729318564,
+          "WidthBottom": 5.7,
+          "WidthTop": 0.85
+        },
+        {
+          "BodyOpacity": 0.18226008629847867,
+          "Bottom": [
+            164.2339630126953,
+            -26.700000762939453,
+            33.2738151550293
+          ],
+          "Brightness": 0.5116434298345486,
+          "EndOpacity": 0.06226008629847868,
+          "Id": 4,
+          "SourceRayUnclipped": true,
+          "Top": [
+            172.5061492919922,
+            0.25,
+            26.525455474853516
+          ],
+          "Transmission": 0.45205428729318564,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.18226008629847867,
+          "Bottom": [
+            200.18785095214844,
+            -26.700000762939453,
+            23.021148681640625
+          ],
+          "Brightness": 0.5116434298345486,
+          "EndOpacity": 0.06226008629847868,
+          "Id": 5,
+          "SourceRayUnclipped": true,
+          "Top": [
+            208.4600372314453,
+            0.25,
+            16.272789001464844
+          ],
+          "Transmission": 0.45205428729318564,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        },
+        {
+          "BodyOpacity": 0.18226008629847867,
+          "Bottom": [
+            177.9678497314453,
+            -26.700000762939453,
+            43.73759460449219
+          ],
+          "Brightness": 0.5116434298345486,
+          "EndOpacity": 0.06226008629847868,
+          "Id": 6,
+          "SourceRayUnclipped": true,
+          "Top": [
+            186.2400360107422,
+            0.25,
+            36.989234924316406
+          ],
+          "Transmission": 0.45205428729318564,
+          "WidthBottom": 5.7,
+          "WidthTop": 0.85
+        },
+        {
+          "BodyOpacity": 0.18226008629847867,
+          "Bottom": [
+            172.52992248535156,
+            -26.700000762939453,
+            21.85087013244629
+          ],
+          "Brightness": 0.5116434298345486,
+          "EndOpacity": 0.06226008629847868,
+          "Id": 7,
+          "SourceRayUnclipped": true,
+          "Top": [
+            180.80210876464844,
+            0.25,
+            15.102510452270508
+          ],
+          "Transmission": 0.45205428729318564,
+          "WidthBottom": 7,
+          "WidthTop": 1.14
+        },
+        {
+          "BodyOpacity": 0.18226008629847867,
+          "Bottom": [
+            202.60647583007812,
+            -26.700000762939453,
+            44.05896759033203
+          ],
+          "Brightness": 0.5116434298345486,
+          "EndOpacity": 0.06226008629847868,
+          "Id": 8,
+          "SourceRayUnclipped": true,
+          "Top": [
+            210.878662109375,
+            0.25,
+            37.31060791015625
+          ],
+          "Transmission": 0.45205428729318564,
+          "WidthBottom": 8.3,
+          "WidthTop": 1.43
+        }
+      ],
+      "SourceTransmission": 0.45205428729318564,
+      "View": "Sunlit_LivingShelf_ActualSchool"
+    }
+  ]
+}

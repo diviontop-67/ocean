@@ -1,0 +1,75 @@
+{
+  "ActualIndividualFreshGLBPreviews": [
+    {
+      "Family": "Fish_HarlequinRasbora_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_Beauty.png",
+        "SHA256": "86dfd80001571365f753f647bb658645a5edba9287157c661c04ef2622becc71",
+        "Bytes": 684924
+      },
+      "ActualRawGLBSHA256": "e680621e232e426ef1779cdf5a3eae0bd223c44c07805d2e3933950cc1e3f53d"
+    },
+    {
+      "Family": "Fish_CherryBarb_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_Beauty.png",
+        "SHA256": "4363e5e0d177d41609f51bd84089788440ff091b01c3de252383f8e1e6fff211",
+        "Bytes": 650379
+      },
+      "ActualRawGLBSHA256": "c510d3bb54e1b9b160a80a18d851b6bf327dfcc01b24b5d9199a8e9387a7e3eb"
+    },
+    {
+      "Family": "Fish_KuhliLoach_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_Beauty.png",
+        "SHA256": "880cd7b43f96084f9412ba04d60026c7a449746fd441d80da9974de2208bf5dc",
+        "Bytes": 611354
+      },
+      "ActualRawGLBSHA256": "8539ee64155544fdabf6f0f97b8368c8a52d3a8568c2c298d0c34834d5d60f28"
+    },
+    {
+      "Family": "Fish_BristlenosePleco_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_Beauty.png",
+        "SHA256": "f48bfbae59da115ec33d44e9680eb683f79271481df762e08958f55e086952eb",
+        "Bytes": 670829
+      },
+      "ActualRawGLBSHA256": "2648d723d149fd5d262ded7299b104b8026f9098c84d20cc21df2ff38545aa4e"
+    },
+    {
+      "Family": "Fish_GreenSwordtail_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_Beauty.png",
+        "SHA256": "fe512a4aa0cb010f47451b0ea6a9002cb7b104a8692290a6640f7f6a7636fd61",
+        "Bytes": 647284
+      },
+      "ActualRawGLBSHA256": "a0734f821dc3084ef8fec6cd2634a2960a9b7103856ca64a986afacac5a130d9"
+    },
+    {
+      "Family": "Fish_MarbledHatchetfish_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_Beauty.png",
+        "SHA256": "b7f204b3aa817e38930d190bfde6f7f055ea4b03e6acc349678d00b788af7c03",
+        "Bytes": 691104
+      },
+      "ActualRawGLBSHA256": "8f618d38087fb6ec86f8a9f5866c1ed14258388c4fc58aa3d343c493db4e88ae"
+    },
+    {
+      "Family": "Fish_IndianGlassfish_A",
+      "ActualIndividualImage": {
+        "PathRelativeOceanArtWork": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_Beauty.png",
+        "SHA256": "8497a41b0465a7bfaf51492015d9c38c7560b54d464c8a397f0dfa638e427e4d",
+        "Bytes": 704369
+      },
+      "ActualRawGLBSHA256": "336b31b36d7e59100bc07cf5735520eee7c93d46e2429276434b20a5457e5288"
+    }
+  ],
+  "ActualContactImage": {
+    "PathRelativeOceanArtWork": "starter_fish_helm/reports/StarterFreshwaterFish_Seven_Actual_Contact.png",
+    "SHA256": "3113a52babce0a0abc46d7c138bd4adffaf39183feef953c85f735a78791d0c8",
+    "Bytes": 421361
+  },
+  "ActualSourceOnlyContact": true,
+  "NativeVerified": false,
+  "EqualPresentationFramingNotWorldScale": true
+}

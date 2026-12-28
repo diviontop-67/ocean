@@ -1,0 +1,647 @@
+{
+  "SpeciesKey": "RanchuGoldfish",
+  "SourceVisualKey": "Fish_RanchuGoldfish_A",
+  "NativeStudioVerified": false,
+  "Variants": [
+    {
+      "SourceKey": "Fish_RanchuGoldfish_A",
+      "Tier": 0,
+      "ActualReimport": {
+        "file": "Fish_RanchuGoldfish_A.glb",
+        "sha256": "48f4d293d5b92fa2a34991b9036dd3eead9a959ce45559a77a9b0fff478bc9c5",
+        "triangles": 4144,
+        "largest_mesh": 4144,
+        "mesh_count": 1,
+        "bone_count": 13,
+        "motion_bones": [
+          "Spine_02",
+          "Spine_03",
+          "Spine_04",
+          "Tail_01",
+          "Tail_02",
+          "Tail_03",
+          "Anal",
+          "Pelvic_L",
+          "Pelvic_R",
+          "Pectoral_L",
+          "Pectoral_R"
+        ],
+        "max_duplicate_motion_entries": 11,
+        "weights_vertices": 10046,
+        "max_influences": 3,
+        "max_weight_error": 6.426125764846802e-08,
+        "degenerate_faces": 0,
+        "uv_loops": 12432,
+        "rest_dims_Blender_X_Y_Z": [
+          2.6000001430511475,
+          1.4586761593818665,
+          1.3241439461708069
+        ],
+        "rest_min": [
+          -1.3000001907348633,
+          -0.7293380498886108,
+          -0.7340806722640991
+        ],
+        "rest_max": [
+          1.2999999523162842,
+          0.7293381094932556,
+          0.5900632739067078
+        ],
+        "actual_runtime_normalize": 0.999999944980331,
+        "max_animated_radius": 1.6115507117955676,
+        "canonical_radius_limit": 1.6710774967068405,
+        "max_animated_vertical_half": 0.776002364378579,
+        "embedded_images": 1,
+        "animations": [
+          {
+            "clip": "Fish_RanchuGoldfish_A_Active_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              26.400001525878906
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.4918252243370487,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.60365249082248,
+            "pose_vertical_half_studs": 0.7700664573412791
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Cruise_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              29.600000381469727
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.3197560460764537,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.5570640052065092,
+            "pose_vertical_half_studs": 0.7603483973824943
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Escape_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              24.0
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.5288522889099012,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.6115507117955676,
+            "pose_vertical_half_studs": 0.776002364378579
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Recovery_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              40.80000305175781
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.17024768291657175,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.5127021473226308,
+            "pose_vertical_half_studs": 0.7482357805562507
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Restraint_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              36.0
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.40814151787767033,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.5808803383296757,
+            "pose_vertical_half_studs": 0.7660437400867165
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Stunned_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              48.79999923706055
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.0423319298360333,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.4698632442858428,
+            "pose_vertical_half_studs": 0.7377295684229648
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Tell_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              48.79999923706055
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.25659256647364365,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.5392188329634995,
+            "pose_vertical_half_studs": 0.7553031028984271
+          }
+        ],
+        "plateAnchorMaxError": {},
+        "nativeStudioVerified": false,
+        "cleanBlenderReimport": true
+      },
+      "Anatomy": {
+        "ColorAtlasImages": 1,
+        "ActualAlphaMode": "OPAQUE",
+        "TrueMorphologyProof": true,
+        "ActualBoneCount": 13
+      },
+      "IntegratedEye": {
+        "file": "Fish_RanchuGoldfish_A.glb",
+        "sha256": "48f4d293d5b92fa2a34991b9036dd3eead9a959ce45559a77a9b0fff478bc9c5",
+        "actualSkinnedMeshes": 1,
+        "atlasEyeTriangles": 392,
+        "sharedSkullEyePositions": 56,
+        "nativeStudioVerified": false,
+        "eyes": [
+          {
+            "side": 1,
+            "sourceBoundaryCount": 28,
+            "visibility": {
+              "outward": {
+                "visible": 196,
+                "sampled": 196,
+                "fraction": 1.0
+              },
+              "threeQuarter": {
+                "visible": 196,
+                "sampled": 196,
+                "fraction": 1.0
+              },
+              "side": {
+                "visible": 196,
+                "sampled": 196,
+                "fraction": 1.0
+              },
+              "front": {
+                "visible": 195,
+                "sampled": 196,
+                "fraction": 0.9948979591836735
+              }
+            }
+          },
+          {
+            "side": -1,
+            "sourceBoundaryCount": 28,
+            "visibility": {
+              "outward": {
+                "visible": 196,
+                "sampled": 196,
+                "fraction": 1.0
+              },
+              "threeQuarter": {
+                "visible": 196,
+                "sampled": 196,
+                "fraction": 1.0
+              },
+              "side": {
+                "visible": 196,
+                "sampled": 196,
+                "fraction": 1.0
+              },
+              "front": {
+                "visible": 195,
+                "sampled": 196,
+                "fraction": 0.9948979591836735
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "SourceKey": "Fish_RanchuGoldfish_A",
+      "Tier": 1,
+      "ActualReimport": {
+        "file": "Fish_RanchuGoldfish_A_LOD1.glb",
+        "sha256": "c65c670797505a1490d94c8f6831086837c8ed9b32b55e73dfb30aac444adeef",
+        "triangles": 2552,
+        "largest_mesh": 2552,
+        "mesh_count": 1,
+        "bone_count": 13,
+        "motion_bones": [
+          "Spine_02",
+          "Spine_03",
+          "Spine_04",
+          "Tail_01",
+          "Tail_02",
+          "Tail_03",
+          "Anal",
+          "Pelvic_L",
+          "Pelvic_R",
+          "Pectoral_L",
+          "Pectoral_R"
+        ],
+        "max_duplicate_motion_entries": 11,
+        "weights_vertices": 5930,
+        "max_influences": 3,
+        "max_weight_error": 7.238122634589672e-08,
+        "degenerate_faces": 0,
+        "uv_loops": 7656,
+        "rest_dims_Blender_X_Y_Z": [
+          2.6000001430511475,
+          1.4586761593818665,
+          1.324178159236908
+        ],
+        "rest_min": [
+          -1.3000001907348633,
+          -0.7293380498886108,
+          -0.7340806722640991
+        ],
+        "rest_max": [
+          1.2999999523162842,
+          0.7293381094932556,
+          0.5900974869728088
+        ],
+        "actual_runtime_normalize": 0.999999944980331,
+        "max_animated_radius": 1.6107596663669825,
+        "canonical_radius_limit": 1.6710774967068405,
+        "max_animated_vertical_half": 0.776002364378579,
+        "embedded_images": 1,
+        "animations": [
+          {
+            "clip": "Fish_RanchuGoldfish_A_Active_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              26.400001525878906
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.4879471699800193,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.6030880220301407,
+            "pose_vertical_half_studs": 0.7700664573412791
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Cruise_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              29.600000381469727
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.3172589706555701,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.5577894637076712,
+            "pose_vertical_half_studs": 0.7603483973824943
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Escape_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              24.0
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.5246769041811428,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.6107596663669825,
+            "pose_vertical_half_studs": 0.776002364378579
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Recovery_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              40.80000305175781
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.16892824361675124,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.5146084889019245,
+            "pose_vertical_half_studs": 0.7482357805562507
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Restraint_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              36.0
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.4049281932654322,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.5809549472636792,
+            "pose_vertical_half_studs": 0.7660437400867165
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Stunned_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              48.79999923706055
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.04200649918820147,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.4728868407746638,
+            "pose_vertical_half_studs": 0.7377295684229648
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Tell_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              48.79999923706055
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.2545920693765336,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.5404233771211862,
+            "pose_vertical_half_studs": 0.7553031028984271
+          }
+        ],
+        "plateAnchorMaxError": {},
+        "nativeStudioVerified": false,
+        "cleanBlenderReimport": true
+      },
+      "Anatomy": {
+        "ColorAtlasImages": 1,
+        "ActualAlphaMode": "OPAQUE",
+        "TrueMorphologyProof": true,
+        "ActualBoneCount": 13
+      },
+      "IntegratedEye": {
+        "file": "Fish_RanchuGoldfish_A_LOD1.glb",
+        "sha256": "c65c670797505a1490d94c8f6831086837c8ed9b32b55e73dfb30aac444adeef",
+        "actualSkinnedMeshes": 1,
+        "atlasEyeTriangles": 280,
+        "sharedSkullEyePositions": 40,
+        "nativeStudioVerified": false,
+        "eyes": [
+          {
+            "side": 1,
+            "sourceBoundaryCount": 20,
+            "visibility": {
+              "outward": {
+                "visible": 140,
+                "sampled": 140,
+                "fraction": 1.0
+              },
+              "threeQuarter": {
+                "visible": 140,
+                "sampled": 140,
+                "fraction": 1.0
+              },
+              "side": {
+                "visible": 140,
+                "sampled": 140,
+                "fraction": 1.0
+              },
+              "front": {
+                "visible": 138,
+                "sampled": 140,
+                "fraction": 0.9857142857142858
+              }
+            }
+          },
+          {
+            "side": -1,
+            "sourceBoundaryCount": 20,
+            "visibility": {
+              "outward": {
+                "visible": 140,
+                "sampled": 140,
+                "fraction": 1.0
+              },
+              "threeQuarter": {
+                "visible": 140,
+                "sampled": 140,
+                "fraction": 1.0
+              },
+              "side": {
+                "visible": 140,
+                "sampled": 140,
+                "fraction": 1.0
+              },
+              "front": {
+                "visible": 139,
+                "sampled": 140,
+                "fraction": 0.9928571428571429
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "SourceKey": "Fish_RanchuGoldfish_A",
+      "Tier": 2,
+      "ActualReimport": {
+        "file": "Fish_RanchuGoldfish_A_LOD2.glb",
+        "sha256": "b63bb054a71c884316bc86d065bb1eeda093eb44a017eb250b91a02de511dab4",
+        "triangles": 1776,
+        "largest_mesh": 1776,
+        "mesh_count": 1,
+        "bone_count": 13,
+        "motion_bones": [
+          "Spine_02",
+          "Spine_03",
+          "Spine_04",
+          "Tail_01",
+          "Tail_02",
+          "Tail_03",
+          "Anal",
+          "Pelvic_L",
+          "Pelvic_R",
+          "Pectoral_L",
+          "Pectoral_R"
+        ],
+        "max_duplicate_motion_entries": 11,
+        "weights_vertices": 3738,
+        "max_influences": 3,
+        "max_weight_error": 4.284083843231201e-08,
+        "degenerate_faces": 0,
+        "uv_loops": 5328,
+        "rest_dims_Blender_X_Y_Z": [
+          2.6000001430511475,
+          1.4586761593818665,
+          1.3241439461708069
+        ],
+        "rest_min": [
+          -1.3000001907348633,
+          -0.7293380498886108,
+          -0.7340806722640991
+        ],
+        "rest_max": [
+          1.2999999523162842,
+          0.7293381094932556,
+          0.5900632739067078
+        ],
+        "actual_runtime_normalize": 0.999999944980331,
+        "max_animated_radius": 1.610273870873783,
+        "canonical_radius_limit": 1.6710774967068405,
+        "max_animated_vertical_half": 0.776002364378579,
+        "embedded_images": 1,
+        "animations": [
+          {
+            "clip": "Fish_RanchuGoldfish_A_Active_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              26.400001525878906
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.48734754994035945,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.602656858723283,
+            "pose_vertical_half_studs": 0.7700664573412791
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Cruise_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              29.600000381469727
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.31668825441193504,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.5576695758963583,
+            "pose_vertical_half_studs": 0.7603483973824943
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Escape_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              24.0
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.5240915697007946,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.610273870873783,
+            "pose_vertical_half_studs": 0.776002364378579
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Recovery_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              40.80000305175781
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.1686045840368423,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.5147722854298635,
+            "pose_vertical_half_studs": 0.7482357805562507
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Restraint_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              36.0
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.4043356445896314,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.5806781489214055,
+            "pose_vertical_half_studs": 0.7660437400867165
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Stunned_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              48.79999923706055
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.041926672586804166,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.4733180565257478,
+            "pose_vertical_half_studs": 0.7377295684229648
+          },
+          {
+            "clip": "Fish_RanchuGoldfish_A_Tell_Fish_RanchuGoldfish_A_Rig",
+            "frames": [
+              0.8000000715255737,
+              48.79999923706055
+            ],
+            "samples": 13,
+            "max_vertex_motion_studs": 0.2541011295734095,
+            "endpoint_delta_studs": 0.0,
+            "pose_radius_studs": 1.5404186224971312,
+            "pose_vertical_half_studs": 0.7553031028984271
+          }
+        ],
+        "plateAnchorMaxError": {},
+        "nativeStudioVerified": false,
+        "cleanBlenderReimport": true
+      },
+      "Anatomy": {
+        "ColorAtlasImages": 1,
+        "ActualAlphaMode": "OPAQUE",
+        "TrueMorphologyProof": true,
+        "ActualBoneCount": 13
+      },
+      "IntegratedEye": {
+        "file": "Fish_RanchuGoldfish_A_LOD2.glb",
+        "sha256": "b63bb054a71c884316bc86d065bb1eeda093eb44a017eb250b91a02de511dab4",
+        "actualSkinnedMeshes": 1,
+        "atlasEyeTriangles": 280,
+        "sharedSkullEyePositions": 40,
+        "nativeStudioVerified": false,
+        "eyes": [
+          {
+            "side": 1,
+            "sourceBoundaryCount": 20,
+            "visibility": {
+              "outward": {
+                "visible": 140,
+                "sampled": 140,
+                "fraction": 1.0
+              },
+              "threeQuarter": {
+                "visible": 140,
+                "sampled": 140,
+                "fraction": 1.0
+              },
+              "side": {
+                "visible": 140,
+                "sampled": 140,
+                "fraction": 1.0
+              },
+              "front": {
+                "visible": 139,
+                "sampled": 140,
+                "fraction": 0.9928571428571429
+              }
+            }
+          },
+          {
+            "side": -1,
+            "sourceBoundaryCount": 20,
+            "visibility": {
+              "outward": {
+                "visible": 140,
+                "sampled": 140,
+                "fraction": 1.0
+              },
+              "threeQuarter": {
+                "visible": 140,
+                "sampled": 140,
+                "fraction": 1.0
+              },
+              "side": {
+                "visible": 140,
+                "sampled": 140,
+                "fraction": 1.0
+              },
+              "front": {
+                "visible": 138,
+                "sampled": 140,
+                "fraction": 0.9857142857142858
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "BidirectionalActualLODSurface": [
+    {
+      "Tier": 1,
+      "NearToFarP95": 0.012425956316292286,
+      "FarToNearP95": 0.007384192664176226,
+      "P95FractionLength": 0.004779213967804725,
+      "MaximumDeviation": 0.01663411222398281
+    },
+    {
+      "Tier": 2,
+      "NearToFarP95": 0.024041403084993362,
+      "FarToNearP95": 0.006386421155184507,
+      "P95FractionLength": 0.009246693494228216,
+      "MaximumDeviation": 0.03259507566690445
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "CanonicalSourceCommit": "334ec9bc2c0b815fe2ed2ac3c9e9ac89ce85fc56",
+  "CheckedActualImportedSamples": 201049,
+  "Checks": 816544,
+  "ExistingCanonicalFloorCollisionMargin": 0.25,
+  "MaximumActualVisualOffsetAboveFloor": 0.0972500000000096,
+  "MinimumActualVisualOffsetAboveFloor": 0.07750000000000057,
+  "MinimumClearanceBelowAcceptedWholeHullFloorMargin": 0.1527499999999904,
+  "NativeVerified": false,
+  "NoCollider": true,
+  "NoGameplayAuthority": true,
+  "Rows": [
+    {
+      "ActualVertexAndTriangleCentroidSamples": 34030,
+      "Key": "BenthicFloor_SunlitShelf",
+      "MaximumActualFloorOffset": 0.09724999999999895,
+      "MinimumActualFloorOffset": 0.07809999999999917,
+      "SHA256": "ae32bda30f22c48ddf042af14e272784675ad0c1feaacd3bf5e9839b830ee188",
+      "TrueCanonicalZone": "SunlitShelf"
+    },
+    {
+      "ActualVertexAndTriangleCentroidSamples": 11633,
+      "Key": "BenthicFloor_SunlitShelf_LOD1",
+      "MaximumActualFloorOffset": 0.09724999999999895,
+      "MinimumActualFloorOffset": 0.07811999999999841,
+      "SHA256": "77185a1848f3afd418e51d3337fd947638ca44b2c96537a8f06dfa53b1b10678",
+      "TrueCanonicalZone": "SunlitShelf"
+    },
+    {
+      "ActualVertexAndTriangleCentroidSamples": 35943,
+      "Key": "BenthicFloor_Rootmaze",
+      "MaximumActualFloorOffset": 0.0972500000000025,
+      "MinimumActualFloorOffset": 0.07777999999999707,
+      "SHA256": "586ec55277f975d8cd9338caf7e02338637d9b25bdfb88a08481b539399a25c9",
+      "TrueCanonicalZone": "Rootmaze"
+    },
+    {
+      "ActualVertexAndTriangleCentroidSamples": 11988,
+      "Key": "BenthicFloor_Rootmaze_LOD1",
+      "MaximumActualFloorOffset": 0.0972500000000025,
+      "MinimumActualFloorOffset": 0.07780000000000342,
+      "SHA256": "1372e66cdcb62e736ea06653c7fc2f3f0b80f0a6ed2f7092fe1e2d1de43db2c0",
+      "TrueCanonicalZone": "Rootmaze"
+    },
+    {
+      "ActualVertexAndTriangleCentroidSamples": 50684,
+      "Key": "BenthicFloor_DeepGrotto",
+      "MaximumActualFloorOffset": 0.0972500000000025,
+      "MinimumActualFloorOffset": 0.07750000000000057,
+      "SHA256": "2a3074b45cbcd8d6c4b98e768911af7d1cb782811841ef7bf8b8d42b27d95671",
+      "TrueCanonicalZone": "DeepGrotto"
+    },
+    {
+      "ActualVertexAndTriangleCentroidSamples": 17125,
+      "Key": "BenthicFloor_DeepGrotto_LOD1",
+      "MaximumActualFloorOffset": 0.0972500000000025,
+      "MinimumActualFloorOffset": 0.07751000000000374,
+      "SHA256": "77cb2639670c33ec498f7aaf1ba95ae63a2d18b114159403e38a42546161fd8d",
+      "TrueCanonicalZone": "DeepGrotto"
+    },
+    {
+      "ActualVertexAndTriangleCentroidSamples": 29741,
+      "Key": "BenthicFloor_SaltglassReach",
+      "MaximumActualFloorOffset": 0.0972500000000096,
+      "MinimumActualFloorOffset": 0.07773999999999859,
+      "SHA256": "d5a6108e22613670eceedd4c758487380ccd6de9875c04de3a465562a5086f47",
+      "TrueCanonicalZone": "SaltglassReach"
+    },
+    {
+      "ActualVertexAndTriangleCentroidSamples": 9905,
+      "Key": "BenthicFloor_SaltglassReach_LOD1",
+      "MaximumActualFloorOffset": 0.0972500000000096,
+      "MinimumActualFloorOffset": 0.07775999999999783,
+      "SHA256": "6a40429fc53e609de861fbb8a2b365658c65a92c5e62dee8f35149aa3719aa73",
+      "TrueCanonicalZone": "SaltglassReach"
+    }
+  ],
+  "SourcePatchCount": 294,
+  "Status": "All actual imported vertices and actual triangle centers sit on the correct canonical constant water floor, safely below the unchanged full hull floor margin. Native art-only import remains separate.",
+  "VisualOnly": true
+}

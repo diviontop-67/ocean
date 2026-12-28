@@ -1,0 +1,259 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "ActualNearGLBReimports": [
+    {
+      "ProposedSpeciesId": "NEON_TETRA",
+      "DisplayName": "Neon Tetra",
+      "ActualGLBSHA256": "646a0cc127148ca28d450be2626344ae4f0f072ae759619274983e4bddd2efab",
+      "ArtistLengthStuds": 2.55,
+      "MeasuredRestDimensions": [
+        2.549999952316284,
+        0.5771089792251587,
+        0.8695499897003174
+      ],
+      "PositionBlender": [
+        -6.525000095367432,
+        0.0,
+        3.880000114440918
+      ],
+      "ActualProjectedBoundsPixels": [
+        125,
+        246,
+        378,
+        332
+      ]
+    },
+    {
+      "ProposedSpeciesId": "FANCY_GUPPY",
+      "DisplayName": "Guppy",
+      "ActualGLBSHA256": "f18d2a305be458110df55fcd64a77d8c4a11291c84daaaa995c347f5a0df8c72",
+      "ArtistLengthStuds": 2.85,
+      "MeasuredRestDimensions": [
+        2.8499999046325684,
+        0.6554999947547913,
+        1.8402984142303467
+      ],
+      "PositionBlender": [
+        -2.174999952316284,
+        0.0,
+        3.880000114440918
+      ],
+      "ActualProjectedBoundsPixels": [
+        542,
+        198,
+        825,
+        381
+      ]
+    },
+    {
+      "ProposedSpeciesId": "ZEBRA_DANIO",
+      "DisplayName": "Zebra Danio",
+      "ActualGLBSHA256": "d2a1c1f693622828ec58b7d78f8e9b5bcbfb1772ebf6dd80ac810c33501b46aa",
+      "ArtistLengthStuds": 3.1,
+      "MeasuredRestDimensions": [
+        3.094259738922119,
+        0.6926310062408447,
+        1.0167999267578125
+      ],
+      "PositionBlender": [
+        2.174999952316284,
+        0.0,
+        3.880000114440918
+      ],
+      "ActualProjectedBoundsPixels": [
+        962,
+        240,
+        1269,
+        340
+      ]
+    },
+    {
+      "ProposedSpeciesId": "SUNSET_PLATY",
+      "DisplayName": "Platy",
+      "ActualGLBSHA256": "2be5ad4298445ed65c3e34e08d6ce1c77a378eaff32aa8b0ef4ac98c961caf5f",
+      "ArtistLengthStuds": 2.95,
+      "MeasuredRestDimensions": [
+        2.950000047683716,
+        0.8374050855636597,
+        1.3755261898040771
+      ],
+      "PositionBlender": [
+        6.525000095367432,
+        0.0,
+        3.880000114440918
+      ],
+      "ActualProjectedBoundsPixels": [
+        1401,
+        222,
+        1694,
+        360
+      ]
+    },
+    {
+      "ProposedSpeciesId": "SAILFIN_MOLLY",
+      "DisplayName": "Molly",
+      "ActualGLBSHA256": "33745b2905077c1bcf4e40d2a5047c50cc8c79ccb51670dd66cc44a61f4a7807",
+      "ArtistLengthStuds": 3.45,
+      "MeasuredRestDimensions": [
+        3.450000762939453,
+        0.8961879014968872,
+        1.8691885471343994
+      ],
+      "PositionBlender": [
+        -6.525000095367432,
+        0.0,
+        0.18000000715255737
+      ],
+      "ActualProjectedBoundsPixels": [
+        80,
+        563,
+        423,
+        749
+      ]
+    },
+    {
+      "ProposedSpeciesId": "TIGER_BARB",
+      "DisplayName": "Tiger Barb",
+      "ActualGLBSHA256": "f1ff8bcc1df909be9e8a80ce91ef34d88adae4bbcd2d998e1432aecaae9950de",
+      "ArtistLengthStuds": 3.2,
+      "MeasuredRestDimensions": [
+        3.200000286102295,
+        1.0034763813018799,
+        1.5511877536773682
+      ],
+      "PositionBlender": [
+        -2.174999952316284,
+        0.0,
+        0.18000000715255737
+      ],
+      "ActualProjectedBoundsPixels": [
+        525,
+        580,
+        842,
+        735
+      ]
+    },
+    {
+      "ProposedSpeciesId": "BRONZE_CORYDORAS",
+      "DisplayName": "Corydoras",
+      "ActualGLBSHA256": "178c3a7a9a233a90f6aadfbb65fb9af3daa034138726b785b75b2ebc2b32a489",
+      "ArtistLengthStuds": 3.25,
+      "MeasuredRestDimensions": [
+        3.249037265777588,
+        1.637030005455017,
+        1.5066659450531006
+      ],
+      "PositionBlender": [
+        2.174999952316284,
+        0.0,
+        0.18000000715255737
+      ],
+      "ActualProjectedBoundsPixels": [
+        954,
+        582,
+        1277,
+        734
+      ]
+    },
+    {
+      "ProposedSpeciesId": "HONEY_GOURAMI",
+      "DisplayName": "Honey Gourami",
+      "ActualGLBSHA256": "2699d40665625554bad5d5645627d6ed75019ca9d362f65d933fab5359922fe1",
+      "ArtistLengthStuds": 2.9,
+      "MeasuredRestDimensions": [
+        2.9000000953674316,
+        0.707961916923523,
+        1.6583192348480225
+      ],
+      "PositionBlender": [
+        6.525000095367432,
+        0.0,
+        0.18000000715255737
+      ],
+      "ActualProjectedBoundsPixels": [
+        1404,
+        575,
+        1692,
+        741
+      ]
+    },
+    {
+      "ProposedSpeciesId": "CROWNFAN_BETTA",
+      "DisplayName": "Betta",
+      "ActualGLBSHA256": "b62363529310cc62b18f5c7be9fd8de4d0fdc23f433734071ec514a4257b9438",
+      "ArtistLengthStuds": 3.45,
+      "MeasuredRestDimensions": [
+        3.450000762939453,
+        0.7934343814849854,
+        2.6289000511169434
+      ],
+      "PositionBlender": [
+        -6.525000095367432,
+        0.0,
+        -3.5199999809265137
+      ],
+      "ActualProjectedBoundsPixels": [
+        80,
+        892,
+        423,
+        1153
+      ]
+    },
+    {
+      "ProposedSpeciesId": "BOESEMAN_RAINBOWFISH",
+      "DisplayName": "Rainbowfish",
+      "ActualGLBSHA256": "1abb014acd721bfc26c1d4ca36470021cac8c0d8e3c3ba09119b54b10e4f409a",
+      "ArtistLengthStuds": 3.7,
+      "MeasuredRestDimensions": [
+        3.693422317504883,
+        0.9845318794250488,
+        1.7574999332427979
+      ],
+      "PositionBlender": [
+        -2.174999952316284,
+        0.0,
+        -3.5199999809265137
+      ],
+      "ActualProjectedBoundsPixels": [
+        500,
+        936,
+        867,
+        1110
+      ]
+    },
+    {
+      "ProposedSpeciesId": "RUBY_DISCUS",
+      "DisplayName": "Discus",
+      "ActualGLBSHA256": "142f4afef1387d51ca46f27664da248299729635f0f55be093421e069ce18e2d",
+      "ArtistLengthStuds": 3.3,
+      "MeasuredRestDimensions": [
+        3.299999952316284,
+        0.8240207433700562,
+        2.5000014305114746
+      ],
+      "PositionBlender": [
+        2.174999952316284,
+        0.0,
+        -3.5199999809265137
+      ],
+      "ActualProjectedBoundsPixels": [
+        952,
+        900,
+        1279,
+        1148
+      ]
+    }
+  ],
+  "Resolution": [
+    1800,
+    1350
+  ],
+  "SourceRenderSHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+  "Grid": [
+    4,
+    3
+  ],
+  "UniformWorldUnits": true,
+  "Stage": "Proposed new starter art, no live species activation"
+}

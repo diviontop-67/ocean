@@ -1,0 +1,322 @@
+{
+  "Schema": "TempestTideIslandCommonArtDeliveryV1",
+  "Status": "Complete offline authored art for independent common island; no native activation",
+  "SourceLayoutPlanSHA256": "ce24b6ea5dfe9c39571c999d59ab614ff553f6d8526f11b1e663ebfdcdc0fdfb",
+  "ActualGeometryProofSHA256": "5625d7dee24b9454a00cb9f54fbaaf3dbc6074d3a91244b5e5feb6fc8ef04089",
+  "AssemblyManifestSHA256": "de39258114624ea81751b6d00d95654239c99d16ff560b0a957b8d226507a188",
+  "ExactSourceWorldConfigSHA256": "156225ba679c65a46830b75d187660c3834f6c26b458eba5cef8fef8340a25b3",
+  "ExactSourceWorldBuilderSHA256": "e7cd5d064e736a83607f1e25feb20a88e380df941df847cf62aab7be20329a8b",
+  "SourceVisualFamily": "StormglassIslandBase",
+  "GeometryProof": {
+    "Schema": "HomelyIslandActualGLBAndRouteProofV1",
+    "Checks": 26649,
+    "PlanSHA256": "ce24b6ea5dfe9c39571c999d59ab614ff553f6d8526f11b1e663ebfdcdc0fdfb",
+    "NativeStudioTested": false,
+    "Models": {
+      "StormglassIslandBase": {
+        "SHA256": "7ceb7cb06456b5bb09fc360c76dfd127ee19f80c4d9f85669f9cf9d7c8ea0378",
+        "Bytes": 3211300,
+        "Triangles": 53064,
+        "Meshes": 51,
+        "MaxMeshTriangles": 4860,
+        "FreshBoundsRobloxXYZ": [
+          [
+            -130.83042907714844,
+            -4.199999809265137,
+            -104.67242431640625
+          ],
+          [
+            131.1433563232422,
+            8.582311630249023,
+            106.70439910888672
+          ]
+        ],
+        "ActualNativeCoreSupportRays": 12852,
+        "FloorVisualYRange": [
+          -1.4901161193847656e-08,
+          0.06000000238418579
+        ],
+        "PrivateAndHubReserveConflicts": [],
+        "ExactContinuousRouteSweeps": 20,
+        "RouteConflicts": [],
+        "ExistingNativeLandscapeReservations": 14,
+        "ActualOverheadStringMinimumY": [
+          6.970844268798828,
+          6.93334436416626
+        ],
+        "ActualPergolaRoofRays": 98,
+        "MinActualPergolaUndersideY": 6.601195335388184
+      },
+      "StormglassIslandBase_LOD1": {
+        "SHA256": "9879495c681380b3ed56ec258928bb876dca67b88d6afb032c9572225040d444",
+        "Bytes": 1388604,
+        "Triangles": 23325,
+        "Meshes": 49,
+        "MaxMeshTriangles": 1680,
+        "FreshBoundsRobloxXYZ": [
+          [
+            -130.83042907714844,
+            -4.199999809265137,
+            -104.67242431640625
+          ],
+          [
+            131.1433563232422,
+            8.375707626342773,
+            106.70439910888672
+          ]
+        ],
+        "ActualNativeCoreSupportRays": 12852,
+        "FloorVisualYRange": [
+          -1.4901161193847656e-08,
+          0.06000000238418579
+        ],
+        "PrivateAndHubReserveConflicts": [],
+        "ExactContinuousRouteSweeps": 20,
+        "RouteConflicts": [],
+        "ExistingNativeLandscapeReservations": 14,
+        "ActualOverheadStringMinimumY": [
+          6.980344295501709,
+          6.942844390869141
+        ],
+        "ActualPergolaRoofRays": 98,
+        "MinActualPergolaUndersideY": 6.602499961853027
+      }
+    }
+  },
+  "NoSupersededAquariumArchitecture": true,
+  "ReservedPrivatePlotCount": 6,
+  "Models": {
+    "StormglassIslandBase": {
+      "SHA256": "7ceb7cb06456b5bb09fc360c76dfd127ee19f80c4d9f85669f9cf9d7c8ea0378",
+      "Bytes": 3211300,
+      "Triangles": 53064,
+      "Meshes": 51,
+      "MaxMeshTriangles": 4860,
+      "FreshBoundsRobloxXYZ": [
+        [
+          -130.83042907714844,
+          -4.199999809265137,
+          -104.67242431640625
+        ],
+        [
+          131.1433563232422,
+          8.582311630249023,
+          106.70439910888672
+        ]
+      ],
+      "ActualNativeCoreSupportRays": 12852,
+      "FloorVisualYRange": [
+        -1.4901161193847656e-08,
+        0.06000000238418579
+      ],
+      "PrivateAndHubReserveConflicts": [],
+      "ExactContinuousRouteSweeps": 20,
+      "RouteConflicts": [],
+      "ExistingNativeLandscapeReservations": 14,
+      "ActualOverheadStringMinimumY": [
+        6.970844268798828,
+        6.93334436416626
+      ],
+      "ActualPergolaRoofRays": 98,
+      "MinActualPergolaUndersideY": 6.601195335388184
+    },
+    "StormglassIslandBase_LOD1": {
+      "SHA256": "9879495c681380b3ed56ec258928bb876dca67b88d6afb032c9572225040d444",
+      "Bytes": 1388604,
+      "Triangles": 23325,
+      "Meshes": 49,
+      "MaxMeshTriangles": 1680,
+      "FreshBoundsRobloxXYZ": [
+        [
+          -130.83042907714844,
+          -4.199999809265137,
+          -104.67242431640625
+        ],
+        [
+          131.1433563232422,
+          8.375707626342773,
+          106.70439910888672
+        ]
+      ],
+      "ActualNativeCoreSupportRays": 12852,
+      "FloorVisualYRange": [
+        -1.4901161193847656e-08,
+        0.06000000238418579
+      ],
+      "PrivateAndHubReserveConflicts": [],
+      "ExactContinuousRouteSweeps": 20,
+      "RouteConflicts": [],
+      "ExistingNativeLandscapeReservations": 14,
+      "ActualOverheadStringMinimumY": [
+        6.980344295501709,
+        6.942844390869141
+      ],
+      "ActualPergolaRoofRays": 98,
+      "MinActualPergolaUndersideY": 6.602499961853027
+    }
+  },
+  "ExternalCompanionDependencies": [
+    {
+      "PathRelativeToOceanArtWork": "aquarium_planning/ACTUAL_AQUARIUM_LAYOUT_SOURCE_PROOF.json",
+      "SHA256": "6ee579150af9ff9632b5850b781079def268c45889359da479d19c0f9cebb61d",
+      "Bytes": 90792
+    },
+    {
+      "PathRelativeToOceanArtWork": "aquarium_starter_plot/source/render_actual_bvh_preview.py",
+      "SHA256": "3b0702494d81e421ce2c0af8c77cb377fbbaec07c6ca705f986c872cf5aefe1e",
+      "Bytes": 4429
+    },
+    {
+      "PathRelativeToOceanArtWork": "island_shared/models/IslandBench_A.glb",
+      "SHA256": "0273bbe32825458100433eb5f32520b5b67ff96bb3fc63fd4b450e29c2d2e027",
+      "Bytes": 75568
+    },
+    {
+      "PathRelativeToOceanArtWork": "island_shared/models/IslandLamp_A.glb",
+      "SHA256": "94da874c129b51075375e1c3cf1e542337809f95d83bc4b7fc441b043033d9ba",
+      "Bytes": 54092
+    },
+    {
+      "PathRelativeToOceanArtWork": "island_shared/models/IslandPalm_A.glb",
+      "SHA256": "fdf1e9b544e1cd9c950b096aea776fe808b4c4346cfb3789cf3e05066fc735ab",
+      "Bytes": 107220
+    },
+    {
+      "PathRelativeToOceanArtWork": "island_shared/models/IslandShrub_A.glb",
+      "SHA256": "4f4e9926891367769bd76421fa70774eaa177367286406d7eb6c52e4d99b460d",
+      "Bytes": 131392
+    },
+    {
+      "PathRelativeToOceanArtWork": "island_shared/models/StormglassIslandBase.glb",
+      "SHA256": "0e6c4230fce8335e08e883f723e3844876e9191cab68ef1da7d510604e7140f4",
+      "Bytes": 532744
+    },
+    {
+      "PathRelativeToOceanArtWork": "island_shop_compact_revision/assets/IslandResearchKiosk.glb",
+      "SHA256": "8b50de5f867d624f956bb0e1c7f736380e6edbc2585e44bbf26c531061b674af",
+      "Bytes": 1644616
+    },
+    {
+      "PathRelativeToOceanArtWork": "island_shop_compact_revision/assets/IslandServiceKiosk.glb",
+      "SHA256": "dfc2d6df5472d4dd5aa768bab329391ba79af677264e1ce4e0ebefff84eade48",
+      "Bytes": 1591816
+    },
+    {
+      "PathRelativeToOceanArtWork": "landmarks_and_capture/assets/AquaForgeHangar.glb",
+      "SHA256": "14205ccff3144cc92fa9a774553b41ad0e8ef0bdba2f76c181c887ee8c2a87b9",
+      "Bytes": 1355032
+    },
+    {
+      "PathRelativeToOceanArtWork": "landmarks_and_capture/assets/HarborBuoy_A.glb",
+      "SHA256": "cf1d7039e39df3bdbb17958914a08f35cb47b38388033305fbe45896a6bfe1b0",
+      "Bytes": 17408
+    },
+    {
+      "PathRelativeToOceanArtWork": "landmarks_and_capture/assets/LaunchDockSegment.glb",
+      "SHA256": "4dcd0e102647a7e10c861e5fd7f29edf97e73865094cb2e28e96b59275faea8c",
+      "Bytes": 204068
+    }
+  ],
+  "Files": [
+    {
+      "Path": "COMMON_ISLAND_ART_DELIVERY.md",
+      "SHA256": "7dfd2d830b929a2f764286d6003f8ff1975bd8fe70a3af575e2a29fdd48cbbc3",
+      "Bytes": 2201
+    },
+    {
+      "Path": "VILLAGE_LAYOUT_SOURCE_PLAN.json",
+      "SHA256": "ce24b6ea5dfe9c39571c999d59ab614ff553f6d8526f11b1e663ebfdcdc0fdfb",
+      "Bytes": 25666
+    },
+    {
+      "Path": "models/StormglassIslandBase.glb",
+      "SHA256": "7ceb7cb06456b5bb09fc360c76dfd127ee19f80c4d9f85669f9cf9d7c8ea0378",
+      "Bytes": 3211300
+    },
+    {
+      "Path": "models/StormglassIslandBase_LOD1.glb",
+      "SHA256": "9879495c681380b3ed56ec258928bb876dca67b88d6afb032c9572225040d444",
+      "Bytes": 1388604
+    },
+    {
+      "Path": "models/StormglassIslandBase.blend",
+      "SHA256": "bac7aedf9b5057d1d4523e9430084c128e7947e429316a982dc6f5c94e3f60a7",
+      "Bytes": 884508
+    },
+    {
+      "Path": "models/StormglassIslandBase_LOD1.blend",
+      "SHA256": "10e3d731366d493c3ba3f91a77ec580fff5fc21408fd24786d4808812d5b211d",
+      "Bytes": 418794
+    },
+    {
+      "Path": "source/plan_village.py",
+      "SHA256": "b50f22fc2a6f07350332289b4efa341ba4c55a9444f3b59d7d22a9bf8b57e9d2",
+      "Bytes": 7534
+    },
+    {
+      "Path": "source/build_island_village.py",
+      "SHA256": "bb42b788ab6037a366c0476e65dd55469d68504e78ac7c2d78a5a26c95fcb8a2",
+      "Bytes": 25007
+    },
+    {
+      "Path": "source/village_mesh_lib.py",
+      "SHA256": "31a64da24ac90c6fcbf6fd4653e734282175b6758630927db64797b558faa429",
+      "Bytes": 4901
+    },
+    {
+      "Path": "source/verify_island_village.py",
+      "SHA256": "d5f825ef20cc206228637cc59185f4fea9140ff8f35e87424bc1b566caa4e18a",
+      "Bytes": 6810
+    },
+    {
+      "Path": "source/island_geometry_proof_lib.py",
+      "SHA256": "8540045f63bf87d0668cf993263a797a7a65bc3f504192b0849c9397b2c5ac76",
+      "Bytes": 2625
+    },
+    {
+      "Path": "source/render_common_island_only.py",
+      "SHA256": "eb8728092c78d023697090b530aa0cab6e02c05c5a16bc6c324afae3d3c5c580",
+      "Bytes": 9829
+    },
+    {
+      "Path": "reports/ISLAND_ACTUAL_FRESH_GEOMETRY_ROUTE_PROOF.json",
+      "SHA256": "5625d7dee24b9454a00cb9f54fbaaf3dbc6074d3a91244b5e5feb6fc8ef04089",
+      "Bytes": 2165
+    },
+    {
+      "Path": "reports/ACTUAL_COMMON_ISLAND_ASSEMBLY_SOURCE_MANIFEST.json",
+      "SHA256": "de39258114624ea81751b6d00d95654239c99d16ff560b0a957b8d226507a188",
+      "Bytes": 19413
+    },
+    {
+      "Path": "reports/StormglassIslandBase_authored.json",
+      "SHA256": "a3bad0ad68130da2ba000e35075af434fec8af4434eeac6f96f63d6a19b90168",
+      "Bytes": 15900
+    },
+    {
+      "Path": "reports/StormglassIslandBase_LOD1_authored.json",
+      "SHA256": "d13bbd48a01bf498c799ccf916046b24aa1f0409e0a47f4a432407b3e83ad728",
+      "Bytes": 15754
+    },
+    {
+      "Path": "previews/CommonIsland_FINAL_Actual_Source_Overview.png",
+      "SHA256": "d344d907cadd20637abafd1b3babf738db7d25910aa2daa53997be57ca3ae00e",
+      "Bytes": 47245
+    },
+    {
+      "Path": "previews/CommonIsland_FINAL_East_Shade_Garden.png",
+      "SHA256": "20b77b76427fd308e4dfb61a13af0c19f034ebd48e66d733d3573fef729d89f7",
+      "Bytes": 34931
+    },
+    {
+      "Path": "previews/CommonIsland_FINAL_Homely_Promenade.png",
+      "SHA256": "fb742c87e885b38a4da12e1aae09e68ca151711b579e740cf6cae3d778a5fe73",
+      "Bytes": 38588
+    },
+    {
+      "Path": "previews/CommonIsland_FINAL_West_Garden_Pergola.png",
+      "SHA256": "844a1ef158899bc4680489aafdfbe96f524c5a5a974f5acbc881c42045dd4a63",
+      "Bytes": 29909
+    }
+  ]
+}

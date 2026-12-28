@@ -1,0 +1,1128 @@
+{
+  "SourceOnly": true,
+  "NativeStudioVerified": false,
+  "FamilyCount": 11,
+  "ImportedGLBCount": 33,
+  "ArtSealSHA256": "82d949085bc3911b7087c24ed8ddd3be769535a62b744355012abc89eece785d",
+  "ExactAllowlist": [
+    {
+      "Path": "ACTUAL_CURRENT_FALLBACK_AND_TANK_FITS.json",
+      "SHA256": "de3f03c03617f3d6bea2442b6b9ff036aa08cf8d1c10b349d8c63d758c11cfcb",
+      "Bytes": 742500
+    },
+    {
+      "Path": "STARTER_FISH_ACTUAL_SEALED_MANIFEST.json",
+      "SHA256": "82d949085bc3911b7087c24ed8ddd3be769535a62b744355012abc89eece785d",
+      "Bytes": 47318
+    },
+    {
+      "Path": "STARTER_FISH_REFERENCE_DESIGN.md",
+      "SHA256": "f0c9759088dab56b47bbe10bca138229ad94e1261bd5d1ee4da231deb6b4261c",
+      "Bytes": 4786
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A.blend",
+      "SHA256": "d12eaf34a81caebff0d85ebc1d23c39c0dcfd28613c72832a622482bbb371518",
+      "Bytes": 1272528
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A.glb",
+      "SHA256": "1abb014acd721bfc26c1d4ca36470021cac8c0d8e3c3ba09119b54b10e4f409a",
+      "Bytes": 447300
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_AllLODs_Verified.json",
+      "SHA256": "3d7e655ee9fcb9f378da47805541f12225fb540a12a5de20a218c1357a3a636c",
+      "Bytes": 13910
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_ArtistManifest.json",
+      "SHA256": "6f56c2a4352daf22c4a41e69700776b56c49e602e9b8385a6c8cf33e2ab914be",
+      "Bytes": 8036
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_CurrentMotionFit_Verified.json",
+      "SHA256": "3027f02c5032e998dc4b8623e0363fea9cfb5be15f4824884498f80a2c4e3d28",
+      "Bytes": 2833
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_EyeTopology_Verified.json",
+      "SHA256": "7aa924181a1cdec214ca29c80b9f7cf32ea4b59c0521f79146b8b6fe82396732",
+      "Bytes": 1359
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_LOD1.glb",
+      "SHA256": "0b00cf747e489ea7834b3630449ea2ea361684e80bc62c27638161813dc8d2b9",
+      "Bytes": 319284
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_LOD1_CurrentMotionFit_Verified.json",
+      "SHA256": "ede91f4593f3b25826739d6e7062d32bdba8a198a63ecebe2070ffecec2558b7",
+      "Bytes": 2836
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "12097cea30c5f54ba3b376e390f710e893e5fd9c4b818bfdd93709ac347d6f0d",
+      "Bytes": 1364
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_LOD1_Verification.json",
+      "SHA256": "865c08fea7b382f558c4ceba8f58aa04879e2b075941ed29980fff9538cad819",
+      "Bytes": 3904
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_LOD1_stats.json",
+      "SHA256": "8d990ab5b7a3e918fcd8918010b37560b8bf775839a357cb1cc9ceacd7ffa417",
+      "Bytes": 2168
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_LOD2.glb",
+      "SHA256": "7efd108033c52674ce2927439976a753134fdb3daecef055556b0d9ac104ad3c",
+      "Bytes": 281188
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_LOD2_CurrentMotionFit_Verified.json",
+      "SHA256": "07bc21524ea22fdaa66fbc08af13d0c02b56580fada6b46ad21fe0a98e8fcc13",
+      "Bytes": 2848
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "ff58561293e23a73049785622fd3e6091787b804a21ea30ed02a402efa208c0d",
+      "Bytes": 1364
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_LOD2_Verification.json",
+      "SHA256": "5e785f76b51e38562de5dd87ed05c53cf5ba4309f7c74654f9b0536b1fa85040",
+      "Bytes": 3907
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_LOD2_stats.json",
+      "SHA256": "dbecd185b6cb978fe5cb0c6455db55ee6086d0fd843cda5f5a1fa8bf77b84cfe",
+      "Bytes": 2165
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_Verification.json",
+      "SHA256": "ae6294c5112f251448de79dcf4882bf2e1ef277154af65348a7a9287ff430b10",
+      "Bytes": 3897
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_stats.json",
+      "SHA256": "8cb43d58ce8a812680f3abfd6f6f46205f9d50712c342d77bbfcbe2eaec2b046",
+      "Bytes": 2162
+    },
+    {
+      "Path": "models/Fish_BoesemanRainbowfish_A/textures/Fish_BoesemanRainbowfish_A_BaseColor.png",
+      "SHA256": "0659aa662d8af7a9916b57115d216bd337e945fe821b2ee3d7a310b7fa714dc1",
+      "Bytes": 36374
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A.blend",
+      "SHA256": "b6944c6e81a7393206313a42e579cca13cb1769ce645c941b03f004fa02cc965",
+      "Bytes": 1526792
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A.glb",
+      "SHA256": "178c3a7a9a233a90f6aadfbb65fb9af3daa034138726b785b75b2ebc2b32a489",
+      "Bytes": 525044
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_AllLODs_Verified.json",
+      "SHA256": "effcebd6e37c65740618882b8064579c7f596fa874d40e75676c30669ea310a7",
+      "Bytes": 13655
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_ArtistManifest.json",
+      "SHA256": "f8f92790c7bc9c60720da2a2a152ba937ded4ce6b6e68e1330ae524c1a441068",
+      "Bytes": 7642
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_CurrentMotionFit_Verified.json",
+      "SHA256": "fc425f83b60ff3f098bb8d2d99d21198b2b07b478cc2b50e800688a8a12c2573",
+      "Bytes": 2827
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_EyeTopology_Verified.json",
+      "SHA256": "89898c2330b383a7f87011e79e75b173165585c92126e37098325f7a144b4636",
+      "Bytes": 1355
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_LOD1.glb",
+      "SHA256": "38efee09f17e53f4b5a185af9a4936087733ab42743a1be573f2a94127e03167",
+      "Bytes": 387076
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_LOD1_CurrentMotionFit_Verified.json",
+      "SHA256": "353730ca581ac6afaaeae9ea416dff934c1bf65400503811b728cfe41a496c97",
+      "Bytes": 2831
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "40963b22ab88cd2b74b79ffb5ab0ea1273fde13a2314893d7493aa5c4477f6d0",
+      "Bytes": 1360
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_LOD1_Verification.json",
+      "SHA256": "892708d6dd806f97b86b51ac916d24114675e55a45ac358c613bd127a69b4dd6",
+      "Bytes": 3822
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_LOD1_stats.json",
+      "SHA256": "f9521719d3cb6809edb7a2406666aa96c6f5994127bda00a0455d27b84532b27",
+      "Bytes": 2046
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_LOD2.glb",
+      "SHA256": "44d9b0da4b64ac88b32fa1c9d671f272d82a45e660ca5b378cec0d343d084aeb",
+      "Bytes": 346700
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_LOD2_CurrentMotionFit_Verified.json",
+      "SHA256": "e4811879866edde6e73f4029bf17cfbecc57a2679758551a2c68ea9339878e9e",
+      "Bytes": 2822
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "8b7e1a56004638d4296d5ef35ebc2909c28dc0ec25695abe0f3abc675e104058",
+      "Bytes": 1344
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_LOD2_Verification.json",
+      "SHA256": "02d227c117a0d295269027a1cb038fce55c9d7aace13bfcda39905ae3d24885a",
+      "Bytes": 3817
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_LOD2_stats.json",
+      "SHA256": "95f93cd3396298d80975c5373782e682041cc8a257297646ad45f748908113ec",
+      "Bytes": 2020
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_Verification.json",
+      "SHA256": "3ef77553a0617bb7edbc6ab3d999e044131d2598053a25baac8e4ca58344dd56",
+      "Bytes": 3818
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_stats.json",
+      "SHA256": "2be2a803ffa3d03703ca5698c76fce60b28dd52b4d86b4ac88050a208f11fd4e",
+      "Bytes": 2040
+    },
+    {
+      "Path": "models/Fish_BronzeCorydoras_A/textures/Fish_BronzeCorydoras_A_BaseColor.png",
+      "SHA256": "ea4159f473b16fe5bf756c71732e5db01c0acb0b90115b0d63107e3bf8a94a00",
+      "Bytes": 41996
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A.blend",
+      "SHA256": "4d8b4102de3cc6fa0a3d5a625f3a257ce81eda6c6d51585a56a5a8fc3827d992",
+      "Bytes": 1329220
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A.glb",
+      "SHA256": "b62363529310cc62b18f5c7be9fd8de4d0fdc23f433734071ec514a4257b9438",
+      "Bytes": 436764
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_AllLODs_Verified.json",
+      "SHA256": "9781319b103823fbfe4cef7feb18e432dc1059735d8189210ae564b4dfc68170",
+      "Bytes": 13607
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_ArtistManifest.json",
+      "SHA256": "64595ef0e1a0325c061e47291ea1b8ca3a04e9caddf57ba62d4624ef949d98f3",
+      "Bytes": 7734
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_CurrentMotionFit_Verified.json",
+      "SHA256": "acd1a0ca24b5a9935522dbefa52739a5bdf6b89c037960e765482a7a447b691f",
+      "Bytes": 2830
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_EyeTopology_Verified.json",
+      "SHA256": "9ea8754e27e01d470bcb398b0f2d848de43fabedc6176b50b93806ff1dfd0850",
+      "Bytes": 1353
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_LOD1.glb",
+      "SHA256": "a69ad1c5df22ef25eda503158a070248c0e66207e93596c61b989156d2ca1dec",
+      "Bytes": 316868
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_LOD1_CurrentMotionFit_Verified.json",
+      "SHA256": "63eccee2423e23af11db60681a0af574926b13ad976b9d5dbc8fd00eb97bc15b",
+      "Bytes": 2840
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "8f164e5e164f3530458595e0563f79dc44fb72d8b47c6f493559e4ccaf311cde",
+      "Bytes": 1358
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_LOD1_Verification.json",
+      "SHA256": "018bf9ae3f9d2b10ceac924fd1fb1b7cc68464575fb3a32ba5982e207cdbc775",
+      "Bytes": 3806
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_LOD1_stats.json",
+      "SHA256": "a5d78d88378d3568347d08c64ae96df49e233417f2ea7e9028a19e4d7458a807",
+      "Bytes": 2062
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_LOD2.glb",
+      "SHA256": "00a3a006e573aeaaa5fad5f76e32ff4887fde4bb5b961e4b0a6ad36f8e6bbde2",
+      "Bytes": 275520
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_LOD2_CurrentMotionFit_Verified.json",
+      "SHA256": "12cde90f00f87bddb5736747d7f790ff08fe2f8c9adf8854e7f6a3200940ae3d",
+      "Bytes": 2837
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "6d484e0086329be9dc03c0054fb78444cca0c68dfa1723b1feea263bb2c13f59",
+      "Bytes": 1357
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_LOD2_Verification.json",
+      "SHA256": "7ff0577d7d36d61105f52a89e326f2722ebc5ab88de5d7ad61371cb8727a0c12",
+      "Bytes": 3808
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_LOD2_stats.json",
+      "SHA256": "ba85fa6a951cda9bb090496a4374b483a507f3c189cac7027317b484f2f26568",
+      "Bytes": 2061
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_Verification.json",
+      "SHA256": "0ed246f8146511d852ca8a6943d8683e6e0df5019a36726f24c600984df0674e",
+      "Bytes": 3797
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_stats.json",
+      "SHA256": "8b0fa4525091c8976beef28985bef76c7e58b08d40522eb3af00095e6191d66d",
+      "Bytes": 2056
+    },
+    {
+      "Path": "models/Fish_CrownfanBetta_A/textures/Fish_CrownfanBetta_A_BaseColor.png",
+      "SHA256": "4eadcdec33f6e7bdebf7307abc85df1308ab011cdc93c20cddaf70734e7fb9b4",
+      "Bytes": 19455
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A.blend",
+      "SHA256": "c9a25716bb56136d497decf87bb87c19740513b5e999512ecf7e98cb3026f167",
+      "Bytes": 1266848
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A.glb",
+      "SHA256": "f18d2a305be458110df55fcd64a77d8c4a11291c84daaaa995c347f5a0df8c72",
+      "Bytes": 428096
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_AllLODs_Verified.json",
+      "SHA256": "09d421d4ef2a856663c29b9a81ada70cafb1a48c17d0d7257fbf6f485e22d2bf",
+      "Bytes": 13564
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_ArtistManifest.json",
+      "SHA256": "0397b679a7c6dd9e4e4e74fd696dcd75d95d11c757069324dbf78abc24282a48",
+      "Bytes": 7373
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_CurrentMotionFit_Verified.json",
+      "SHA256": "c3bd9be5b6e3047b95e57e3f446399fdc36b8c6fc5485202e7040b190f1d6568",
+      "Bytes": 2823
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_EyeTopology_Verified.json",
+      "SHA256": "d1d38a4fc251a3eb9ecaa10c6af5b4f414b1af13aa7219f681cccbb91d603817",
+      "Bytes": 1350
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_LOD1.glb",
+      "SHA256": "27196cb20718b9070daa6527c1242149d7d7e6abfd4b19698df7c31260a45fcc",
+      "Bytes": 311984
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_LOD1_CurrentMotionFit_Verified.json",
+      "SHA256": "3218ca179f3dd92f3318da1f519b2afb3830c5197c5410e03d603960226b5c07",
+      "Bytes": 2824
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "24bf009d7a038a34dccffbf7fb64911877f8953b49a08fcecfcc89f488812f2f",
+      "Bytes": 1355
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_LOD1_Verification.json",
+      "SHA256": "132e67fdb67446c24316c0e319761261798af3a6c879f7017b0bf1a29e4a4c3d",
+      "Bytes": 3791
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_LOD1_stats.json",
+      "SHA256": "47c01f24c768f2e697794e664134912ef6d8835c6b6260fd6d684cc9a648b6da",
+      "Bytes": 1962
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_LOD2.glb",
+      "SHA256": "737df67391e2a5dc4fe2126210ae29cb0e2a7899fe18c68b9efa7214c9d2a4bd",
+      "Bytes": 277412
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_LOD2_CurrentMotionFit_Verified.json",
+      "SHA256": "7db73f762ba413542292e5df386fe3a3247d4411c80ea594b7feec0a152b55f6",
+      "Bytes": 2828
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "3de96c9cafaf68b268e989117e23b0b15e47e710f7c50963bf1ee2738d2b2d3a",
+      "Bytes": 1355
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_LOD2_Verification.json",
+      "SHA256": "76ea7e533b0e8e7b4c2e7485ecacbe8c46986fda2f72feeb3eea529328f9fd7e",
+      "Bytes": 3792
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_LOD2_stats.json",
+      "SHA256": "29555e980837e0af95e2e018303f4db88c141c13544b954192c0ea5afdd93d37",
+      "Bytes": 1962
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_Verification.json",
+      "SHA256": "d3cd57c3b72655e5660a7b996260ccb0a049e0ec6a4abfede499a23b1559e818",
+      "Bytes": 3787
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_stats.json",
+      "SHA256": "8471f992aa164c9aed36e3ef3205027b45255ad04349cc61a5f84463b9a09d96",
+      "Bytes": 1957
+    },
+    {
+      "Path": "models/Fish_FancyGuppy_A/textures/Fish_FancyGuppy_A_BaseColor.png",
+      "SHA256": "a529e0f99d24c685c2aca8585ac3ff3c2ddfa095b1fc7bf9b9e2e63cf0fd4eea",
+      "Bytes": 34224
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A.blend",
+      "SHA256": "0c8ae8c9c07145698b09d71103f506fdbcd3583b25240167429b883c4fdb1663",
+      "Bytes": 1267088
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A.glb",
+      "SHA256": "2699d40665625554bad5d5645627d6ed75019ca9d362f65d933fab5359922fe1",
+      "Bytes": 412712
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_AllLODs_Verified.json",
+      "SHA256": "ec1ae59b7981837f1783d5a5ad4942fc3848a92206311c05c8b20cdfc4187146",
+      "Bytes": 13640
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_ArtistManifest.json",
+      "SHA256": "006d78f67d794f80333dc1dfd8d164537bd29f6ef6606e9034cda27dc469852a",
+      "Bytes": 7527
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_CurrentMotionFit_Verified.json",
+      "SHA256": "7a58c5a7a456cfce06c88fe4e5681a0f289beb4c94c0f0f7cfc47e2814230ac3",
+      "Bytes": 2822
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_EyeTopology_Verified.json",
+      "SHA256": "d0a2db520d340468c9633934a9fb519ae3ccdccda7d2af24392fb9730ea7c532",
+      "Bytes": 1352
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_LOD1.glb",
+      "SHA256": "132b4a2057b33d9ac59334cb03b04f7125ef966bb602f97f13b9ddda9ded50cf",
+      "Bytes": 297920
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_LOD1_CurrentMotionFit_Verified.json",
+      "SHA256": "55966aee9e135a70b32a9463d7948f3c3970fdab244ebb5482de3b565832e8c1",
+      "Bytes": 2827
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "3f1028da58c966aa097b678c5ecf3c3f0460fdffccec0b0c6d98d9cb4deef147",
+      "Bytes": 1357
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_LOD1_Verification.json",
+      "SHA256": "85ecd6e874af15de9b82f6550cd2e932565bab98abfd740b69142bf1c8a6c73d",
+      "Bytes": 3818
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_LOD1_stats.json",
+      "SHA256": "4106ed9dc5add6255118d6ee01d243c0a0d01c14dee64e80f4a86f771c2b0562",
+      "Bytes": 2009
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_LOD2.glb",
+      "SHA256": "30af202b6364239536b2bb8744ce35fd8b5eae627fafc48880c4c5862b3448ac",
+      "Bytes": 257200
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_LOD2_CurrentMotionFit_Verified.json",
+      "SHA256": "8ef7d57d8780f8ec6318e3205953f48f667948ac8b083d082dac6053361749f2",
+      "Bytes": 2823
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "6b75b653c89d4b495e05a2ddb7ffd77c898bbec2432697d4da2c8a666c4c7dc8",
+      "Bytes": 1341
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_LOD2_Verification.json",
+      "SHA256": "7357940375019ea306d5cfb354d32ee8530a622aa61f0ebe9f96dec5833bb54e",
+      "Bytes": 3816
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_LOD2_stats.json",
+      "SHA256": "c77f684115c5c0be21bb9751ddc8711c6a05b8029e88f2162721fe0afa089a38",
+      "Bytes": 2009
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_Verification.json",
+      "SHA256": "be2fb9c7be95dbb59e74f5dd9d4c8138d506a7767b739f23db39d8f7ac875721",
+      "Bytes": 3813
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_stats.json",
+      "SHA256": "6e1e2e459d1d679601b7d9b3146c234f579043c7b2bfcd9711c741138a7bd155",
+      "Bytes": 2003
+    },
+    {
+      "Path": "models/Fish_HoneyGourami_A/textures/Fish_HoneyGourami_A_BaseColor.png",
+      "SHA256": "3266ac5ed7eb15143f09bf525e985001c7f8741e91e05999f4a8c904b4dba807",
+      "Bytes": 22975
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A.blend",
+      "SHA256": "b3f0274e9f9fbc1cf1975e65ba8eb8d5fce3bde052c2781b738e82e8f2c7541d",
+      "Bytes": 1238312
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A.glb",
+      "SHA256": "646a0cc127148ca28d450be2626344ae4f0f072ae759619274983e4bddd2efab",
+      "Bytes": 436560
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_AllLODs_Verified.json",
+      "SHA256": "435479c9d6d55fd6d27dfd685cf181bc68951f9786d122c6f1bff22b6ad904c8",
+      "Bytes": 13542
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_ArtistManifest.json",
+      "SHA256": "92d94ba0a61af26a79286807d34df71244b79adbe30dbc17e3edf8b750963497",
+      "Bytes": 7280
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_CurrentMotionFit_Verified.json",
+      "SHA256": "3797365db899c06cca6bda302bfb26f3857c220b0011dd3526ee6ea45f639c07",
+      "Bytes": 2819
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_EyeTopology_Verified.json",
+      "SHA256": "e407f83c2db0d8d0cb543755080275c9cd2ca3079429ed6851ed74d310c9a05f",
+      "Bytes": 1336
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_LOD1.glb",
+      "SHA256": "19c71ad4f1f90aa3be8b1cbd4a15f736cf2898a79ddaf239ce8bed2841425df4",
+      "Bytes": 307816
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_LOD1_CurrentMotionFit_Verified.json",
+      "SHA256": "148511b89e22ec56d4866802a9b0059ed0d348c9d286bd9fd81e0136fb6e9dd0",
+      "Bytes": 2820
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "07072ebaba367a9fb479d6e81ffbd9e3b8ea4fdf9d6e7e75f6a605162c43a22b",
+      "Bytes": 1326
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_LOD1_Verification.json",
+      "SHA256": "3a5661d46acc9fe8985a50fd56f0970f4b7dfdbaa0757bb8e18f4ce68ae9c728",
+      "Bytes": 3788
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_LOD1_stats.json",
+      "SHA256": "d05838294a89dc44f49e70718ee68ed2c8b912d6b913826eaaef0aa591596da1",
+      "Bytes": 1934
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_LOD2.glb",
+      "SHA256": "3b270da1b069721c46f52b9104e39dacb673b74d9eef1e6bfd04c8973ceb976e",
+      "Bytes": 271936
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_LOD2_CurrentMotionFit_Verified.json",
+      "SHA256": "8b98f115a668156b9a7804a54370a3677611cece3e95a5d573df8952af02cf26",
+      "Bytes": 2823
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "9c305ed49cef02ba9fceb17afd994e99c932e360a699648886e56d93ba20d4b7",
+      "Bytes": 1354
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_LOD2_Verification.json",
+      "SHA256": "7f04ce8b3993d12a10fc781ced08aa2474d82fb6cc34dc32861a472fc180d209",
+      "Bytes": 3783
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_LOD2_stats.json",
+      "SHA256": "bc08628e4dee04bb6aee0fc2d57fecb773161220788cfe49c71bf9d2217c9537",
+      "Bytes": 1933
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_Verification.json",
+      "SHA256": "31be0f19fe1292396c7a358457ae3744f239e9cee6d1d0594ebb2d0f57c6ae66",
+      "Bytes": 3778
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/Fish_NeonTetra_A_stats.json",
+      "SHA256": "230219fba2945bda00778e36c5342756e6af1ac6b52f693e20cae5f55f018468",
+      "Bytes": 1928
+    },
+    {
+      "Path": "models/Fish_NeonTetra_A/textures/Fish_NeonTetra_A_BaseColor.png",
+      "SHA256": "627c495e504477a124db75ee23a68a8265e372113d88bd204b65cce519ae3603",
+      "Bytes": 26342
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A.blend",
+      "SHA256": "697968bb4c97571735cf06e223f1a7e08146ec678627b79bfaad5b40d65ac070",
+      "Bytes": 1333864
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A.glb",
+      "SHA256": "142f4afef1387d51ca46f27664da248299729635f0f55be093421e069ce18e2d",
+      "Bytes": 458156
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_AllLODs_Verified.json",
+      "SHA256": "7db1b6420021374be6413e95398b32fadfb4f3c310640baa8dcb3fc937754ef2",
+      "Bytes": 13593
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_ArtistManifest.json",
+      "SHA256": "cc1a4d0378ac60a80eb6c03d8f0624d05099e1b8c73bed1c70291b13cdb240d3",
+      "Bytes": 7809
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_CurrentMotionFit_Verified.json",
+      "SHA256": "656abedc16fa2102770609a7360341aefaf498bedb55c7970978a9bbb5693368",
+      "Bytes": 2816
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_EyeTopology_Verified.json",
+      "SHA256": "77260568d7ffcdde736678abcf918d4af401a7ee359d4dc7c2746bf9b1cc65fc",
+      "Bytes": 1350
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_LOD1.glb",
+      "SHA256": "9ffc48f42ca4e72d602d32042382abdf80c213b2180eb51cbcd680e8f02631cf",
+      "Bytes": 341852
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_LOD1_CurrentMotionFit_Verified.json",
+      "SHA256": "9c1d8bf038077f25e8d4829389d771a9f3201d2476fe0d66b1838135865127c6",
+      "Bytes": 2825
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "afe6508254979e9c51acbfe8a18b250f4d54b21afcecbeed4715af644564ec31",
+      "Bytes": 1355
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_LOD1_Verification.json",
+      "SHA256": "8c286200c89f8f0fe950365f13093255e703e960b62ee984215733b6117becc6",
+      "Bytes": 3803
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_LOD1_stats.json",
+      "SHA256": "45ed1c91328e8c74eea9ed4c7394684978393192168fe8dcb8fb0543925687f3",
+      "Bytes": 2069
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_LOD2.glb",
+      "SHA256": "8d3d6eb7976f56c32d0d4da459046218e73c3fd848210e8f3bde4f7cfaad4de0",
+      "Bytes": 304964
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_LOD2_CurrentMotionFit_Verified.json",
+      "SHA256": "500f958a9e0d79312aa08bdaf30f310036cbf929ae5d98ce28e4eb41bcae786a",
+      "Bytes": 2819
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "b4e5972421147b86a3cafdce02bcee6a25525bfc8796303b416fbbcce0ae8291",
+      "Bytes": 1339
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_LOD2_Verification.json",
+      "SHA256": "40e4d6979d1cc40edfb93fd8937797129b79d49ecff8102d0be228f1d873888b",
+      "Bytes": 3801
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_LOD2_stats.json",
+      "SHA256": "0ce4829c86606b357feaa45f3cbfa54831d7c47159f5f50f387a251bc3c7133e",
+      "Bytes": 2072
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_Verification.json",
+      "SHA256": "444d52687cfa413b4e45d91bef063ef3dc3731d9acdaac6ddb4bc25fee298bae",
+      "Bytes": 3796
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_stats.json",
+      "SHA256": "21e3b0a7be17559893e39c77e4cb4d8495f8934f9a0e657551a5d5c1bbc1e52b",
+      "Bytes": 2066
+    },
+    {
+      "Path": "models/Fish_RubyDiscus_A/textures/Fish_RubyDiscus_A_BaseColor.png",
+      "SHA256": "6d868a4807261036f8593db55b12f350226cbf85ce12fe72d1b4dbfbc41b1368",
+      "Bytes": 39172
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A.blend",
+      "SHA256": "468915b040fff0c991ed0422ed7b3c64a3650724b73c44872e3dc7fd3a2835f5",
+      "Bytes": 1306284
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A.glb",
+      "SHA256": "33745b2905077c1bcf4e40d2a5047c50cc8c79ccb51670dd66cc44a61f4a7807",
+      "Bytes": 431132
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_AllLODs_Verified.json",
+      "SHA256": "f16aeab5982c922b510f71c16b895a4647bb92e3e5b38be6f832cf53de2f87b0",
+      "Bytes": 13631
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_ArtistManifest.json",
+      "SHA256": "e46dbb1c8eb17358f38fc9d9649380128aa5994da483ad36c7263f23d178e284",
+      "Bytes": 7667
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_CurrentMotionFit_Verified.json",
+      "SHA256": "37dddc57c5cd3108717286941e2d62e659c488e72c3efcd97f0d60de041b0b5f",
+      "Bytes": 2826
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_EyeTopology_Verified.json",
+      "SHA256": "55d9b3ed8153067f635b318d0627d98310d8870c97bdae8f59f9e331b3b612fb",
+      "Bytes": 1352
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_LOD1.glb",
+      "SHA256": "994e1f9c2eebd959d1db8ecf39284847af8a41b240152bac44fce54e93e82245",
+      "Bytes": 314364
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_LOD1_CurrentMotionFit_Verified.json",
+      "SHA256": "31d4ce745788765b71cf04b2006d855dc2f88d5af44635cf1e87c7b5620276ac",
+      "Bytes": 2838
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "70707209057faf1be2d6d08aa16e42818da14eb6ff4d607b277e6bbf2c207d97",
+      "Bytes": 1357
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_LOD1_Verification.json",
+      "SHA256": "70afac619e5db9a2109d54ec9a7d5d5eb71995132037b5cb29afb28d91df6844",
+      "Bytes": 3814
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_LOD1_stats.json",
+      "SHA256": "db79df6e4efb8c365a726e8f53510c19016c2fdd89979b2cb9ba1369174f8630",
+      "Bytes": 2052
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_LOD2.glb",
+      "SHA256": "0422e1ce427c47909f28c7d6fbc89fa116b1544866f4131c6860c14ab34e0070",
+      "Bytes": 275748
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_LOD2_CurrentMotionFit_Verified.json",
+      "SHA256": "6489624cb140d59aa6061eca5c4ef0ceb61a64f43e97291871737e448eab44b8",
+      "Bytes": 2835
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "5f4a4e1cbf83d64223d059c9be40ab596fd9e46361fcdafc487475ec35e5e207",
+      "Bytes": 1355
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_LOD2_Verification.json",
+      "SHA256": "5a0c46acaaecc358b6a7f1baee87e71bb3901db0c1898a832756f93a0feb8dae",
+      "Bytes": 3811
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_LOD2_stats.json",
+      "SHA256": "95bd89e5314bf1e712d979bf5296c2459307d4de03be0251e30a746d6df07d7e",
+      "Bytes": 2052
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_Verification.json",
+      "SHA256": "c9a1c220be7de0828a344cca780524aa3a5c418418679b3f4ed13f155c253a18",
+      "Bytes": 3810
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_stats.json",
+      "SHA256": "09c6e7e130c59f333b24bdb1731b6f0d5eda8b78920af6e6e88b8eb7c848064b",
+      "Bytes": 2047
+    },
+    {
+      "Path": "models/Fish_SailfinMolly_A/textures/Fish_SailfinMolly_A_BaseColor.png",
+      "SHA256": "06c4f8629210dedac54691d4681461839a05a08c9a5b1d5379cf52be5b05e070",
+      "Bytes": 21532
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A.blend",
+      "SHA256": "91b020a4fb313540e7d01b5cc85e44c3cd4c6d4b7bb98a046f5e9e6e38ac7c2f",
+      "Bytes": 1260316
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A.glb",
+      "SHA256": "2be5ad4298445ed65c3e34e08d6ce1c77a378eaff32aa8b0ef4ac98c961caf5f",
+      "Bytes": 430028
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_AllLODs_Verified.json",
+      "SHA256": "2e89bfa670df543b6d8cf865b5ba69763bac42a1116b1fe50687b6125c756f03",
+      "Bytes": 13584
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_ArtistManifest.json",
+      "SHA256": "6ecf1b5257891f11716f412920e86606487a45d4fa05e82fb8496dec17efa385",
+      "Bytes": 7540
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_CurrentMotionFit_Verified.json",
+      "SHA256": "900fb25fca67adcec406b413045f142f55515cabf3acc3ca42d96894ee422abc",
+      "Bytes": 2819
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_EyeTopology_Verified.json",
+      "SHA256": "3fb256082053e81301949017a3af832294eef9c351f717bf97f755b00cdfde94",
+      "Bytes": 1351
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_LOD1.glb",
+      "SHA256": "36d03af6940185bb1857763c1257b8d999f2cff8d42c4b67784fe8d4792d2b61",
+      "Bytes": 313048
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_LOD1_CurrentMotionFit_Verified.json",
+      "SHA256": "97f11a5bb6f51958fcbacd0b18f5915dcc05697bdb66882ee090e7815fcf196f",
+      "Bytes": 2823
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "1c82f3d610b1bd025b97b9698292527593b42d94b2a186cc100ed1bddfeb8c14",
+      "Bytes": 1356
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_LOD1_Verification.json",
+      "SHA256": "f6f47de239bf9a973e7aa08d1b7ce290ed67040c63c9f7238f89f2794bae2fc1",
+      "Bytes": 3798
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_LOD1_stats.json",
+      "SHA256": "8a5bcaaf08887f7ab213556e4aa0081f6c47168449071f1bc9d123a0540b956a",
+      "Bytes": 2017
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_LOD2.glb",
+      "SHA256": "970d300b275f4a672d7d9b4d5c5ded7fedd899b01670a4e7c0f17f06e7f99bca",
+      "Bytes": 276676
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_LOD2_CurrentMotionFit_Verified.json",
+      "SHA256": "ff7a2cb7a0e6c5d195ee2ec66af37771e43eaf35472701c9c2dc6ee246a0155d",
+      "Bytes": 2822
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "f74ed55d1fea96884ac579076b780e2682630f2c57e3e1482e49d6e44d11cceb",
+      "Bytes": 1340
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_LOD2_Verification.json",
+      "SHA256": "46e8bde462e590e129f390e6a25e5d73012a1ef64710593e1ab38cd871923777",
+      "Bytes": 3798
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_LOD2_stats.json",
+      "SHA256": "a7b0217409c99ab89d022d655cb949c5a3e40fd0f14088d01fceb685c925222c",
+      "Bytes": 2017
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_Verification.json",
+      "SHA256": "354f43ea4cb342d94fb65a04789c4154eca820df86efad2f6b0d46bb863d79f3",
+      "Bytes": 3795
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_stats.json",
+      "SHA256": "d8e254e7446fa0b2281913833e0202bdc5ffb8dd76a47b7e4208535af617ab33",
+      "Bytes": 2012
+    },
+    {
+      "Path": "models/Fish_SunsetPlaty_A/textures/Fish_SunsetPlaty_A_BaseColor.png",
+      "SHA256": "eefb523f2f0dcf96ca4c368d27282808fb970f1f5201b1e2a52245679edfa3ba",
+      "Bytes": 37962
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A.blend",
+      "SHA256": "cd459dfddd325abc8a197db55b46b70c3b1ecd959c8d61addacb37e0572ef1fe",
+      "Bytes": 1281396
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A.glb",
+      "SHA256": "f1ff8bcc1df909be9e8a80ce91ef34d88adae4bbcd2d998e1432aecaae9950de",
+      "Bytes": 463240
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_AllLODs_Verified.json",
+      "SHA256": "9c0adcd598a06ffe2f8d03e23827da9293af85f4659aa7916ab1793728cb7ed2",
+      "Bytes": 13448
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_ArtistManifest.json",
+      "SHA256": "9502616c5f8d72b888b39d8c796111dbd0bdb45c6cbfd00c7b598b2b2947ea86",
+      "Bytes": 7226
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_CurrentMotionFit_Verified.json",
+      "SHA256": "0ca98a5f88ab639446e8954d65da12a8179d54f9d20e148a80c0f3bab6a12c54",
+      "Bytes": 2814
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_EyeTopology_Verified.json",
+      "SHA256": "435bfdd5c78b643131435e13bedf1203ec8660400604e670049942d831fe0f5d",
+      "Bytes": 1335
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_LOD1.glb",
+      "SHA256": "bc5eecbed65f3869e8876ca66a6b88cbf98caee64fdc7340d4debbc3b05b0b31",
+      "Bytes": 347932
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_LOD1_CurrentMotionFit_Verified.json",
+      "SHA256": "b29bab3d0e9e6bf1b0e8a8d8fe98f4181f975c1a1efb8cc1f85ceb8922cb516f",
+      "Bytes": 2818
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "b3219900c7ac17f57d618f63cfe5db1169b37511f284c1b5821ad22f2f1f396d",
+      "Bytes": 1342
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_LOD1_Verification.json",
+      "SHA256": "d0e0edaa041b4bd345d8003b0b3ca8ecf1e50c6cce4ee36c223e03b6864a9f5c",
+      "Bytes": 3756
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_LOD1_stats.json",
+      "SHA256": "afb4f18a74ab472f8ca7eee0bfdc23a7e5e501b90de37b42bfb11435ec3c96e2",
+      "Bytes": 1914
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_LOD2.glb",
+      "SHA256": "e1b623a9f69d0978e320c997c428589d3dba26887a3c1257e3e535023243ef58",
+      "Bytes": 311356
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_LOD2_CurrentMotionFit_Verified.json",
+      "SHA256": "b07b4d0d2a9ba032b3b667cf6f0be35f039c0f91782caf579eda468ce42668ef",
+      "Bytes": 2817
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "cc5bc29719cf3a194b2376f617a23c4c284b4f34ae1553b350f610461b65c6e5",
+      "Bytes": 1338
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_LOD2_Verification.json",
+      "SHA256": "166029151c005f0ecf9c75dadb26c9cb99a5533f00634beb175d7bd75e92a42a",
+      "Bytes": 3753
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_LOD2_stats.json",
+      "SHA256": "671d66c2f93b5ce067ddc7af03e9b37587dc78a655775afb4fc55c1bb4bba69e",
+      "Bytes": 1914
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_Verification.json",
+      "SHA256": "cec61c2175597806479f7dcba78d2d4b6614285514a53b6f6fe994d3656e0b34",
+      "Bytes": 3748
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/Fish_TigerBarb_A_stats.json",
+      "SHA256": "180fbc7df137d597be13d08b787039e7a06d4f696f12208a8ce982cd2718ae98",
+      "Bytes": 1909
+    },
+    {
+      "Path": "models/Fish_TigerBarb_A/textures/Fish_TigerBarb_A_BaseColor.png",
+      "SHA256": "d12079ac077668ff19bdb89599b43075d808f67213ff05b13f7ed636eb6c7273",
+      "Bytes": 75923
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A.blend",
+      "SHA256": "ffc5417a2e523923e72a91b748cecd987cec56e303923e54b5274469643cd6ab",
+      "Bytes": 1232900
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A.glb",
+      "SHA256": "d2a1c1f693622828ec58b7d78f8e9b5bcbfb1772ebf6dd80ac810c33501b46aa",
+      "Bytes": 427824
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_AllLODs_Verified.json",
+      "SHA256": "b73a9b5bb695b08dd5c45a61ac17a07f292231d765c96b7080eefcc6c630bad8",
+      "Bytes": 13505
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_ArtistManifest.json",
+      "SHA256": "084466ad0a734d50692f366a7f757c3bc7323dae9ddf084c69b56416f8e9bffc",
+      "Bytes": 7327
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_CurrentMotionFit_Verified.json",
+      "SHA256": "8d03534fca649c7d5a29085b47d8fd373c4fe11efd1197799d4092bde02da128",
+      "Bytes": 2830
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_EyeTopology_Verified.json",
+      "SHA256": "5fcaef839d75ba24cd72e5b31b1709278df7e4877c68aa08668ab025ed7748b3",
+      "Bytes": 1324
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_LOD1.glb",
+      "SHA256": "7b0acb60b26ec492959cd19c4c1b46510bb520a705ab7c9351d1c3a7966bc2e1",
+      "Bytes": 314784
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_LOD1_CurrentMotionFit_Verified.json",
+      "SHA256": "188b7f5e1091253df9e703896f875c5496fb4bf9b64bbc708b94b07c7dbd3f56",
+      "Bytes": 2835
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_LOD1_EyeTopology_Verified.json",
+      "SHA256": "5b2f289dbaebc51529e14b8a84c5d18127b7443d1e4c70efda8aabbebf6f9638",
+      "Bytes": 1342
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_LOD1_Verification.json",
+      "SHA256": "c42ff5f19311933855fb8a4ded4461a4eb85befc8e391df65f2e544aef9db118",
+      "Bytes": 3774
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_LOD1_stats.json",
+      "SHA256": "edcf3e24ae98ea00ed5bb332a8c994587e8c522ea84f1bdad79fa378f39d22ce",
+      "Bytes": 1958
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_LOD2.glb",
+      "SHA256": "30b2d028b7bc1b77eed11c862817d88e87223191c214dd724f2c297f4a6b69ab",
+      "Bytes": 278800
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_LOD2_CurrentMotionFit_Verified.json",
+      "SHA256": "8d65aed981ef31b9d803fd9c58a785abde00b4e48f6adeafea5ad47b0555dcc5",
+      "Bytes": 2825
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_LOD2_EyeTopology_Verified.json",
+      "SHA256": "c76e7f0f9a4db8d450a5fb2750c61d60c0d5aaa605b81c262d4501ca7476d5a0",
+      "Bytes": 1355
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_LOD2_Verification.json",
+      "SHA256": "f576a0a172206f7513843829bae04c9757b6bff7d9d04599fe60cc7124edb9d6",
+      "Bytes": 3769
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_LOD2_stats.json",
+      "SHA256": "f4dc63bd5db02eb959f6838cc413d942f6d1b6247178bc27abc9e36bb72c045e",
+      "Bytes": 1959
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_Verification.json",
+      "SHA256": "68c8fd9913ddc83123dfe2d8f786f9e19b6d35ff0d8dfaa3f65f493e08088aa9",
+      "Bytes": 3769
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_stats.json",
+      "SHA256": "9f9e93233ad98316c438c190ddd93a494ab3fc0b22c03fc3464bfed851202a91",
+      "Bytes": 1953
+    },
+    {
+      "Path": "models/Fish_ZebraDanio_A/textures/Fish_ZebraDanio_A_BaseColor.png",
+      "SHA256": "2e88bddf3fa55f4b654e676f57b5d154baa2c8d23ec029785dfe53ee8ec28a38",
+      "Bytes": 46964
+    },
+    {
+      "Path": "preview/StarterFish_AllEleven_ACTUAL.json",
+      "SHA256": "7a8c122b2b0a3123d8e612d07e93c0a725c55d95a82edf3b3f4bf74c5cfee18c",
+      "Bytes": 6326
+    },
+    {
+      "Path": "preview/StarterFish_AllEleven_ACTUAL.png",
+      "SHA256": "50c8b61f1907c5e5292e37d5603e75bb05daa98585aecb94cb8c458a4558cd6f",
+      "Bytes": 2698191
+    },
+    {
+      "Path": "preview/StarterFish_AllEleven_Review.png",
+      "SHA256": "c7b196d4a0a365d175fbd3c5c9eed41a18f6fe40ab7b9d46172e32af84e5f949",
+      "Bytes": 1832513
+    },
+    {
+      "Path": "source/build_starter_fish.py",
+      "SHA256": "f732a50c313203e97978fb35c0c27f7f20ba48570786118acae921c20b2479ad",
+      "Bytes": 24578
+    },
+    {
+      "Path": "source/render_starter_contact.py",
+      "SHA256": "f75e64fa3d19718ee37cfb9e37fc2b373b8d8a7b1ebb7cc44e44595935ee2bab",
+      "Bytes": 4321
+    },
+    {
+      "Path": "source/sample_current_runtime.luau",
+      "SHA256": "60a1dd4349f6aafa3bea6a52c49cb1266c037ffa9c9cf3e51c78d5bc60cf2756",
+      "Bytes": 3009
+    },
+    {
+      "Path": "source/seal_starter_models.py",
+      "SHA256": "f7a32670d5520e6281fc43282aaea39be26b2e679930e0b2389f812467127e3c",
+      "Bytes": 4805
+    },
+    {
+      "Path": "source/shared_authoring_primitives.py",
+      "SHA256": "761a4506797774c85fdb32f37c723e3440c33babbc574ba6b84dbf30b0e30eb2",
+      "Bytes": 71676
+    },
+    {
+      "Path": "source/shared_fresh_import_verifier.py",
+      "SHA256": "59e509c0c51c45b375deca7d15f877635c0b3db61682497f1be61f84f1ac9b8e",
+      "Bytes": 8989
+    },
+    {
+      "Path": "source/verify_actual_runtime_fit.py",
+      "SHA256": "c785ee67f46b8a94737c26a67b60c70534b2c85412971eb24db89c9360f2c108",
+      "Bytes": 4946
+    },
+    {
+      "Path": "source/verify_starter_eyes.py",
+      "SHA256": "db4609debdb9bcd15661d32d6a9055d9eed25eebade9230f889159a0abce49a8",
+      "Bytes": 4043
+    }
+  ],
+  "FileCount": 223,
+  "TotalBytes": 32366423,
+  "ExistingRepoUnmodified": true,
+  "NoExecutionLogsCachesOrObsoleteDrafts": true
+}

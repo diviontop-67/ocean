@@ -1,0 +1,78 @@
+{
+  "triangles": 2608,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_HillstreamLoach_A_Active",
+    "Fish_HillstreamLoach_A_Cruise",
+    "Fish_HillstreamLoach_A_Escape",
+    "Fish_HillstreamLoach_A_Recovery",
+    "Fish_HillstreamLoach_A_Restraint",
+    "Fish_HillstreamLoach_A_Stunned",
+    "Fish_HillstreamLoach_A_Tell"
+  ],
+  "bytes": 582644,
+  "sha256": "08f12a6103795401ca7e9aed4c3b8f3304ea1aa8cd624cbff62aba3b43c77e2a",
+  "variant": "Fish_HillstreamLoach_A_LOD1",
+  "restBounds": {
+    "min": [
+      -1.25,
+      -0.8125,
+      -0.27250000834465027
+    ],
+    "max": [
+      1.25,
+      0.8125,
+      0.36500000953674316
+    ],
+    "dimensions": [
+      2.5,
+      1.625,
+      0.6375000178813934
+    ]
+  },
+  "periods": {
+    "Fish_HillstreamLoach_A_Cruise": 1.2666666666666666,
+    "Fish_HillstreamLoach_A_Tell": 2.1,
+    "Fish_HillstreamLoach_A_Active": 1.1,
+    "Fish_HillstreamLoach_A_Escape": 1.0,
+    "Fish_HillstreamLoach_A_Recovery": 1.7333333333333334,
+    "Fish_HillstreamLoach_A_Stunned": 2.1,
+    "Fish_HillstreamLoach_A_Restraint": 1.5333333333333334
+  },
+  "sourceMethod": "Georgia Aquarium actual morphology and Mekong River Commission fisheries reference: dorsoventral depression, very broad rounded paired fins, dark yellow reticulation. Original adhesive-disc-like contour, not an added ray body.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        0.8990539908409119,
+        0.30896446108818054,
+        0.12357606738805771
+      ],
+      "outwardNormal": [
+        0.2549693286418915,
+        0.4538130760192871,
+        0.8538408279418945
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        0.8990539908409119,
+        -0.30896446108818054,
+        0.12357606738805771
+      ],
+      "outwardNormal": [
+        0.2549693286418915,
+        -0.4538130760192871,
+        0.8538408279418945
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ],
+  "AuthenticSourceBaseColorSHA256": "d5627880f42c22c8bc0b824c2b157d9e8f4fc9d57389909328518a5e61822589",
+  "authoritativeGameplayId": null,
+  "NativeRobloxAssetId": null
+}

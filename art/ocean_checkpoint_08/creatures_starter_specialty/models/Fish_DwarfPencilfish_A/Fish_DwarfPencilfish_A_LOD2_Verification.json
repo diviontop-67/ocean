@@ -1,0 +1,137 @@
+{
+  "file": "Fish_DwarfPencilfish_A_LOD2.glb",
+  "sha256": "a8541116d5d120a06d3abd04ba9b265b49120dda00f75cbb5717a0fce7dfdaaa",
+  "triangles": 1380,
+  "largest_mesh": 1380,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 2225,
+  "max_influences": 3,
+  "max_weight_error": 4.377216100692749e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 4140,
+  "rest_dims_Blender_X_Y_Z": [
+    2.8143601417541504,
+    0.6204000413417816,
+    0.623545914888382
+  ],
+  "rest_min": [
+    -1.4043601751327515,
+    -0.310200035572052,
+    -0.25184857845306396
+  ],
+  "rest_max": [
+    1.409999966621399,
+    0.3102000057697296,
+    0.371697336435318
+  ],
+  "actual_runtime_normalize": 1.0020039575469308,
+  "max_animated_radius": 1.4207843497272523,
+  "canonical_radius_limit": 1.5134728276384746,
+  "max_animated_vertical_half": 0.3725009706223555,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_DwarfPencilfish_A_Active_Fish_DwarfPencilfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        12.80000114440918
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.7671070038789781,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4131674091465327,
+      "pose_vertical_half_studs": 0.37239669236129735
+    },
+    {
+      "clip": "Fish_DwarfPencilfish_A_Cruise_Fish_DwarfPencilfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        14.40000057220459
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.513499278932955,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4154652921203896,
+      "pose_vertical_half_studs": 0.3724499662495355
+    },
+    {
+      "clip": "Fish_DwarfPencilfish_A_Escape_Fish_DwarfPencilfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        11.199999809265137
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.8207792451148399,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4131674091465327,
+      "pose_vertical_half_studs": 0.37240051470305435
+    },
+    {
+      "clip": "Fish_DwarfPencilfish_A_Recovery_Fish_DwarfPencilfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        19.200000762939453
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.27369867801063186,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4194510688984658,
+      "pose_vertical_half_studs": 0.3725009706223555
+    },
+    {
+      "clip": "Fish_DwarfPencilfish_A_Restraint_Fish_DwarfPencilfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.799999237060547
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.6458274063703471,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4131674091465327,
+      "pose_vertical_half_studs": 0.37242297096087673
+    },
+    {
+      "clip": "Fish_DwarfPencilfish_A_Stunned_Fish_DwarfPencilfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        23.19999885559082
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.06934587466751113,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4207843497272523,
+      "pose_vertical_half_studs": 0.37248956332117444
+    },
+    {
+      "clip": "Fish_DwarfPencilfish_A_Tell_Fish_DwarfPencilfish_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        23.19999885559082
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.4124179731694342,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4174359609421474,
+      "pose_vertical_half_studs": 0.3724791116054327
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

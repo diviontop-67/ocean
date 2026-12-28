@@ -1,0 +1,75 @@
+{
+  "triangles": 2116,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_BlackSkirtTetra_A_Active",
+    "Fish_BlackSkirtTetra_A_Cruise",
+    "Fish_BlackSkirtTetra_A_Escape",
+    "Fish_BlackSkirtTetra_A_Recovery",
+    "Fish_BlackSkirtTetra_A_Restraint",
+    "Fish_BlackSkirtTetra_A_Stunned",
+    "Fish_BlackSkirtTetra_A_Tell"
+  ],
+  "bytes": 400564,
+  "sha256": "a7c9ad84154565d1685e29fadb4ca64b77378272e8386949edfb9b1bfede0ab6",
+  "variant": "Fish_BlackSkirtTetra_A_LOD1",
+  "restBounds": {
+    "min": [
+      -1.399999976158142,
+      -0.4787999987602234,
+      -0.9800000190734863
+    ],
+    "max": [
+      1.399999976158142,
+      0.4787999987602234,
+      1.0119423866271973
+    ],
+    "dimensions": [
+      2.799999952316284,
+      0.9575999975204468,
+      1.9919424057006836
+    ]
+  },
+  "periods": {
+    "Fish_BlackSkirtTetra_A_Cruise": 0.7,
+    "Fish_BlackSkirtTetra_A_Tell": 1.2,
+    "Fish_BlackSkirtTetra_A_Active": 0.6333333333333333,
+    "Fish_BlackSkirtTetra_A_Escape": 0.5666666666666667,
+    "Fish_BlackSkirtTetra_A_Recovery": 1.0,
+    "Fish_BlackSkirtTetra_A_Stunned": 1.2,
+    "Fish_BlackSkirtTetra_A_Restraint": 0.8666666666666667
+  },
+  "sourceMethod": "FishBase Gymnocorymbus ternetzi; primary study PMID15220394 two black post-opercular bars, deep compressed charcoal/silver flank with distinct long dark anal skirt and small adipose fin.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.009652853012085,
+        0.21115820109844208,
+        0.15475839376449585
+      ],
+      "outwardNormal": [
+        0.28283384442329407,
+        0.9265657663345337,
+        0.24795348942279816
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.009652853012085,
+        -0.21115820109844208,
+        0.15475839376449585
+      ],
+      "outwardNormal": [
+        0.28283384442329407,
+        -0.9265657663345337,
+        0.24795348942279816
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ]
+}

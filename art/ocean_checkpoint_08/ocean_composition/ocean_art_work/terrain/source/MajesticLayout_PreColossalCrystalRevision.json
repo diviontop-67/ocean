@@ -1,0 +1,1349 @@
+{
+  "CanonicalSourceCommit": "334ec9bc2c0b815fe2ed2ac3c9e9ac89ce85fc56",
+  "PriorNaturalSHA256": "6ddaadeba9a788b9322198d6cf4e7403e4a749e602a5ef102c7af1abcf605f43",
+  "PriorScenicSHA256": "4f54ed1095a95bc1b143aed6e4d1bd90d193b56ebb111bd075ae1f7e6dfa7860",
+  "Assets": {
+    "Habitat_BrineRimPool_A": {
+      "Radius": 7.9319859298729805,
+      "Height": 2.4556081295013428,
+      "MinY": 0.0,
+      "Path": "majestic_landmarks/models/Habitat_BrineRimPool_A.glb",
+      "LOD1Path": "majestic_landmarks/models/Habitat_BrineRimPool_A_LOD1.glb",
+      "SHA256": "384b582b931eeb3bd3fed741f2d0dc668a7e00808fdc544db7299223a47e0267",
+      "LOD1SHA256": "802644d6b4edb3e254f67da674ec2ff90937c8d38d6b5546b7e2c6906e4203fc"
+    },
+    "Habitat_DeepTubewormField": {
+      "Radius": 4.790198887891627,
+      "Height": 9.953363418579102,
+      "MinY": -0.06000000238418579,
+      "Path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField.glb",
+      "LOD1Path": "habitat_backdrops/models/Habitat_DeepTubewormField/Habitat_DeepTubewormField_LOD1.glb",
+      "SHA256": "6b175cda5cb0c30de76164fb7d1f999be8b7c806e8627177ab905dd26197d01a",
+      "LOD1SHA256": "ef1945d171e20f6736eb0dcf1ae83171dad33bcd29aed8ee9ef9133c0fb6f30a"
+    },
+    "Habitat_FreshReeds_A": {
+      "Radius": 2.84275,
+      "Height": 3.28194,
+      "MinY": -0.12,
+      "SHA256": "1fb346fe61865f445e772ccac32fb53c51aa01baff12aa896fd07e9046c99a6d",
+      "Path": "reef_and_lighting/models/Habitat_FreshReeds_A.glb",
+      "LOD1SHA256": "f95aff5d8af53c86f329107aec35123623cc0d1e120b0f14d3d1ea4815d9baae"
+    },
+    "Habitat_GiantFanGrove_A": {
+      "Radius": 4.866790760163026,
+      "Height": 9.817410469055176,
+      "MinY": 0.0,
+      "Path": "majestic_environment/models/Habitat_GiantFanGrove_A.glb",
+      "LOD1Path": "majestic_environment/models/Habitat_GiantFanGrove_A_LOD1.glb",
+      "SHA256": "f61d08d4d6bb9537ab604501c3ac524f7293b16d0179454d6ec3debf0f68e83e",
+      "LOD1SHA256": "3a257dae91450cb9f178e74164a1dc54b6594c7061baa748365ea27b966d8ee8"
+    },
+    "Habitat_GiantKelpHoldfastGrove_A": {
+      "Radius": 5.42861,
+      "Height": 15.55,
+      "MinY": -0.17896,
+      "Path": "giant_grove_plate/assets/Habitat_GiantKelpHoldfastGrove_A.glb",
+      "LOD1Path": "giant_grove_plate/assets/Habitat_GiantKelpHoldfastGrove_A_LOD1.glb",
+      "SHA256": "32231020c448062ca98244a3f245ad61643ee7bebe861bab521f1a01b09f5d87",
+      "LOD1SHA256": "670be1afbf89508d55ccfc8660ff3fc851c467364dcd8876d6316e5ea599707b"
+    },
+    "Habitat_GlassSpongeBasketColony": {
+      "Radius": 5.592703357340808,
+      "Height": 10.655858993530273,
+      "MinY": -0.06000000238418579,
+      "Path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony.glb",
+      "LOD1Path": "habitat_backdrops/models/Habitat_GlassSpongeBasketColony/Habitat_GlassSpongeBasketColony_LOD1.glb",
+      "SHA256": "5380a7c2de6823f309e8efd0c9798112d495da35c4e5f198ad4d12e87cd907eb",
+      "LOD1SHA256": "bc04d20831363ed7e1dc76ba62490993d1f5dd343358306db58bda5f5039c094"
+    },
+    "Habitat_GrottoGarden_A": {
+      "Radius": 3.08763,
+      "Height": 3.82,
+      "MinY": -0.15381,
+      "Path": "reef_and_lighting/models/Habitat_GrottoGarden_A.glb",
+      "SHA256": "18a8036818eefaba2382de9536fd573bef443a0a8876f9a1bb3a98407437b352",
+      "LOD1Path": "reef_and_lighting/models/Habitat_GrottoGarden_A_LOD1.glb",
+      "LOD1SHA256": "38e63fcda0f1bd5066603d9736a56cd6e116727118dd4131d78958ad3b32380a"
+    },
+    "Habitat_GrottoGlow_A": {
+      "Radius": 2.86212,
+      "Height": 3.78,
+      "MinY": -0.17974,
+      "Path": "reef_and_lighting/models/Habitat_GrottoGlow_A.glb",
+      "SHA256": "ebbb0f96d62f2598ed3c262dde6a53e60a20d8bf07798daffe9879ad1321479a",
+      "LOD1Path": "reef_and_lighting/models/Habitat_GrottoGlow_A_LOD1.glb",
+      "LOD1SHA256": "52aedd62d05bbeddeb9deb1b74faa92cedd7b4299788bd2befe62156d94b4e08"
+    },
+    "Habitat_PlateCoralShelf_A": {
+      "Radius": 5.64235,
+      "Height": 7.1169,
+      "MinY": -0.17,
+      "Path": "giant_grove_plate/assets/Habitat_PlateCoralShelf_A.glb",
+      "LOD1Path": "giant_grove_plate/assets/Habitat_PlateCoralShelf_A_LOD1.glb",
+      "SHA256": "4c69f2a24e7b0ae78fceb93263f8f66c9afa6a79e04b4a77e8b30c72fe1271fa",
+      "LOD1SHA256": "c6d0a8a20f5c529e035b2bf967db7488001a1cb5dd90996a83e056dc89be32a8"
+    },
+    "Habitat_ReefGarden_A": {
+      "Radius": 4.05324,
+      "Height": 5.12975,
+      "MinY": -0.2,
+      "Path": "reef_and_lighting/models/Habitat_ReefGarden_A.glb",
+      "SHA256": "dabb066beca8747002c35bd7e44414ded76086220675a963f5d99581ae34e129",
+      "LOD1Path": "reef_and_lighting/models/Habitat_ReefGarden_A_LOD1.glb",
+      "LOD1SHA256": "2ab78a9c2cde111c5cf09635ba27eb4bb4a3b3fd304b2969fc0e0345c0020848"
+    },
+    "Habitat_ReefGarden_B": {
+      "Radius": 3.94615,
+      "Height": 4.24232,
+      "MinY": -0.2,
+      "SHA256": "78d72311d1266d88750852b9f8c13fafd97213632130fde1eb9f232f5be320dd",
+      "Path": "reef_and_lighting/models/Habitat_ReefGarden_B.glb",
+      "LOD1SHA256": "2571cedab207b0f10746a4f0d3fa884f2970ef33afe73618cda191f9aa208b38"
+    },
+    "Habitat_RootBed_A": {
+      "Radius": 3.91391,
+      "Height": 2.70604,
+      "MinY": -0.16,
+      "Path": "reef_and_lighting/models/Habitat_RootBed_A.glb",
+      "SHA256": "4bfee5100bd5ec972286fcffca6879226b9c14d3596796a2e54fa128757644f5",
+      "LOD1Path": "reef_and_lighting/models/Habitat_RootBed_A_LOD1.glb",
+      "LOD1SHA256": "23eca14486f29fb441ef7dba35a75f1f9cc002e6a716e0177f019e40ddd6262d"
+    },
+    "Habitat_SeaStackRidge_A": {
+      "Radius": 17.64909969708823,
+      "Height": 16.959999084472656,
+      "MinY": -0.059749048203229904,
+      "Path": "majestic_landmarks/models/Habitat_SeaStackRidge_A.glb",
+      "LOD1Path": "majestic_landmarks/models/Habitat_SeaStackRidge_A_LOD1.glb",
+      "SHA256": "a69a7198dced79c2279bafcba2d9ef0a15959f20bb78042348b577a32c5eb149",
+      "LOD1SHA256": "57163da8c25cd8f14443692e959ca2d4000957d759db430e21de98b28f7d01af"
+    },
+    "Habitat_SeamountGrotto_A": {
+      "Radius": 18.996544820936993,
+      "Height": 31.39931869506836,
+      "MinY": -0.07500000298023224,
+      "Path": "majestic_landmarks/models/Habitat_SeamountGrotto_A.glb",
+      "LOD1Path": "majestic_landmarks/models/Habitat_SeamountGrotto_A_LOD1.glb",
+      "SHA256": "6e6928061a27e66c0536fd96df6c1237419a6d490b7895effd467232b6da29e8",
+      "LOD1SHA256": "a019ea42e6b82a2ecea176cee7947d993c3370d094cc6f9f7c84afc4ebd7cde3"
+    },
+    "Habitat_ShelfGarden_A": {
+      "Radius": 3.58242,
+      "Height": 2.64063,
+      "MinY": -0.18,
+      "Path": "reef_and_lighting/models/Habitat_ShelfGarden_A.glb",
+      "SHA256": "d589f2624058a79de134579c00bc2bcc8ed144869e600c49c02b7a52a111d881",
+      "LOD1Path": "reef_and_lighting/models/Habitat_ShelfGarden_A_LOD1.glb",
+      "LOD1SHA256": "e9250f9f935125e585dbdfebd2ab3ca14f82dafb7b84b8e662cdeed5fffaf64a"
+    },
+    "Habitat_SpongeChimneys_A": {
+      "Radius": 2.926404550829994,
+      "Height": 3.6360580921173096,
+      "MinY": -0.08000001311302185,
+      "Path": "ocean_fauna_props/models/Habitat_SpongeChimneys_A.glb",
+      "SHA256": "4c122dbb4a325bc39e063f0623853827c0c6035be6fb3a9c8f3f013188cf5847",
+      "LOD1SHA256": "6f273cf87618d24629ec872825c8febef392135a63067dff7db9a9c8a2813f08"
+    },
+    "Habitat_ThermalChimneyGarden_A": {
+      "Radius": 11.89362400101926,
+      "Height": 26.14749526977539,
+      "MinY": 0.0,
+      "Path": "majestic_landmarks/models/Habitat_ThermalChimneyGarden_A.glb",
+      "LOD1Path": "majestic_landmarks/models/Habitat_ThermalChimneyGarden_A_LOD1.glb",
+      "SHA256": "d16ac1c4d078ceb91ceede75270bf782b5c8e09e2d4d887ada50f35910379cdc",
+      "LOD1SHA256": "14c506f3dd5f297314b880df4ac8390793f54026d415d7d002f7fb8880f80dc6"
+    },
+    "Landmark_AncientWreckBow_A": {
+      "Radius": 8.532052044450593,
+      "Height": 9.868621826171875,
+      "MinY": -0.3337633013725281,
+      "Path": "majestic_environment/models/Landmark_AncientWreckBow_A.glb",
+      "LOD1Path": "majestic_environment/models/Landmark_AncientWreckBow_A_LOD1.glb",
+      "SHA256": "596e4580aef26f681c5774000451100610e3a6515e97ebddd610d19858fd1094",
+      "LOD1SHA256": "ebc4a2d6ccc16688d76610f8c75f94d335693764bbd41677fe1061abe6c36601"
+    },
+    "Landmark_LeviathanFossilVault_A": {
+      "Radius": 16.537061955254007,
+      "Height": 19.86614990234375,
+      "MinY": 0.0,
+      "Path": "majestic_landmarks/models/Landmark_LeviathanFossilVault_A.glb",
+      "LOD1Path": "majestic_landmarks/models/Landmark_LeviathanFossilVault_A_LOD1.glb",
+      "SHA256": "b8ed314ecfa1b2c6bf369d41b5e04132504b9896917d3771696b7549e45e9a01",
+      "LOD1SHA256": "e2d2e6bf4f47ae6de5831a95061406f28b4b60010568f7d783e7a3a68e8313c8"
+    },
+    "Landmark_PetrifiedRootSpire_A": {
+      "Radius": 8.645445450073858,
+      "Height": 21.113412857055664,
+      "MinY": -0.03999999910593033,
+      "Path": "majestic_environment/models/Landmark_PetrifiedRootSpire_A.glb",
+      "LOD1Path": "majestic_environment/models/Landmark_PetrifiedRootSpire_A_LOD1.glb",
+      "SHA256": "357b26e68f7fda5aef3d79893daef94d2e7247f11292182d5fa0516415afa6fd",
+      "LOD1SHA256": "da8494cffe2cfe30be57647abccfc9573aa960570f441428593ef58a4c6c5f4a"
+    },
+    "Landmark_SunkenCrownTower_A": {
+      "Radius": 6.384109973907471,
+      "Height": 13.721724510192871,
+      "MinY": 0.0,
+      "Path": "majestic_environment/models/Landmark_SunkenCrownTower_A.glb",
+      "LOD1Path": "majestic_environment/models/Landmark_SunkenCrownTower_A_LOD1.glb",
+      "SHA256": "6c229bb0d560c1ec5cf0e1bbced280b1407eaa915631cd9dfc32592460e105bb",
+      "LOD1SHA256": "0a3fb277c0773fa5de44953cf927ae9f769a5ebb50380b4d9d89be30693edc80"
+    },
+    "Terrain_PillowBasaltDome_A": {
+      "Radius": 9.692238465412947,
+      "Height": 12.770224571228027,
+      "MinY": 0.0,
+      "Path": "majestic_landmarks/models/Terrain_PillowBasaltDome_A.glb",
+      "LOD1Path": "majestic_landmarks/models/Terrain_PillowBasaltDome_A_LOD1.glb",
+      "SHA256": "92edec9a3ecc5c4fa350410fa7d57c7f3b3a060178a2273cc8d4679711ff212f",
+      "LOD1SHA256": "2bfab8ab74a70a894b9abcbea9fff4c70ea0d3ff3de858cfc1105ead46768dab"
+    }
+  },
+  "NewMajesticPlacements": [
+    {
+      "Template": "Habitat_GiantKelpHoldfastGrove_A",
+      "Position": [
+        167,
+        -26.96,
+        95
+      ],
+      "Scale": 1.0,
+      "YawDeg": 23,
+      "Radius": 5.54861,
+      "Height": 15.55,
+      "MinY": -0.17896,
+      "Zone": "SunlitShelf",
+      "Id": "MajesticFixed_01",
+      "Role": "FixedLargeVisualCandidate",
+      "AuthorIntent": "GroveSunlit",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Source art-only candidate; no native collider, encounter or resource."
+    },
+    {
+      "Template": "Habitat_PlateCoralShelf_A",
+      "Position": [
+        322,
+        -47.96,
+        -256
+      ],
+      "Scale": 1.2,
+      "YawDeg": -38,
+      "Radius": 6.890820000000001,
+      "Height": 8.54028,
+      "MinY": -0.20400000000000001,
+      "Zone": "SaltglassReach",
+      "Id": "MajesticFixed_02",
+      "Role": "FixedLargeVisualCandidate",
+      "AuthorIntent": "PlateSalt",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Source art-only candidate; no native collider, encounter or resource."
+    },
+    {
+      "Template": "Habitat_GiantKelpHoldfastGrove_A",
+      "Position": [
+        305,
+        -47.96,
+        -253
+      ],
+      "Scale": 1.15,
+      "YawDeg": 71,
+      "Radius": 6.3629014999999995,
+      "Height": 17.8825,
+      "MinY": -0.205804,
+      "Zone": "SaltglassReach",
+      "Id": "MajesticFixed_03",
+      "Role": "FixedLargeVisualCandidate",
+      "AuthorIntent": "GroveSaltOptional",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Source art-only candidate; no native collider, encounter or resource."
+    },
+    {
+      "Template": "Habitat_SeamountGrotto_A",
+      "Position": [
+        -57,
+        -124.96,
+        552
+      ],
+      "Scale": 1,
+      "YawDeg": -50,
+      "Radius": 19.116544820936994,
+      "Height": 31.39931869506836,
+      "MinY": -0.07500000298023224,
+      "Zone": "DeepGrotto",
+      "Id": "MajesticFixed_04",
+      "Role": "FixedLargeVisualCandidate",
+      "AuthorIntent": "Independent deep oriented grotto",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Source art-only candidate; no native collider, encounter or resource."
+    },
+    {
+      "Template": "Landmark_SunkenCrownTower_A",
+      "Position": [
+        -28,
+        -26.96,
+        190
+      ],
+      "Scale": 1.3,
+      "YawDeg": 247.0,
+      "Radius": 8.41934296607971,
+      "Height": 17.838241863250733,
+      "MinY": 0.0,
+      "Zone": "SunlitShelf",
+      "DistanceToActualRoute": 28.0,
+      "Id": "MajesticHero_05",
+      "Role": "HeroSolidScenicCandidate",
+      "AuthorIntent": "Crown shrine visible along southern center descent",
+      "PreviousOptionalArtReplaced": [
+        "Court_01_Part1"
+      ],
+      "AuthorityPolicy": "Visual/physical candidate only; no active native collider or gameplay. Exact geometry admission required for any solid."
+    },
+    {
+      "Template": "Landmark_PetrifiedRootSpire_A",
+      "Position": [
+        281,
+        -54.96,
+        199
+      ],
+      "Scale": 1.45,
+      "YawDeg": 247.0,
+      "Radius": 12.655895902607092,
+      "Height": 30.61444864273071,
+      "MinY": -0.057999998703598975,
+      "Zone": "Rootmaze",
+      "DistanceToActualRoute": 31.952874514709887,
+      "Id": "MajesticHero_06",
+      "Role": "HeroSolidScenicCandidate",
+      "AuthorIntent": "Giant eastern petrified root spire",
+      "PreviousOptionalArtReplaced": [
+        "Court_11_Part1"
+      ],
+      "AuthorityPolicy": "Visual/physical candidate only; no active native collider or gameplay. Exact geometry admission required for any solid."
+    },
+    {
+      "Template": "Landmark_LeviathanFossilVault_A",
+      "Position": [
+        341,
+        -124.96,
+        438
+      ],
+      "Scale": 1.12,
+      "YawDeg": 337.0,
+      "Radius": 18.64150938988449,
+      "Height": 22.250087890625004,
+      "MinY": 0.0,
+      "Zone": "DeepGrotto",
+      "DistanceToActualRoute": 40.317990770254674,
+      "Id": "MajesticHero_07",
+      "Role": "HeroSolidScenicCandidate",
+      "AuthorIntent": "Deep giant fossil vault",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual/physical candidate only; no active native collider or gameplay. Exact geometry admission required for any solid."
+    },
+    {
+      "Template": "Habitat_ThermalChimneyGarden_A",
+      "Position": [
+        534,
+        -124.96,
+        151
+      ],
+      "Scale": 1.25,
+      "YawDeg": 247.0,
+      "Radius": 14.987030001274075,
+      "Height": 32.68436908721924,
+      "MinY": 0.0,
+      "Zone": "DeepGrotto",
+      "DistanceToActualRoute": 54.13554577084189,
+      "Id": "MajesticHero_08",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Deep chimney field giant silhouette",
+      "PreviousOptionalArtReplaced": [
+        "Court_19_Part1"
+      ],
+      "AuthorityPolicy": "Visual/physical candidate only; no active native collider or gameplay. Exact geometry admission required for any solid."
+    },
+    {
+      "Template": "Landmark_AncientWreckBow_A",
+      "Position": [
+        334,
+        -47.96,
+        -301
+      ],
+      "Scale": 1.05,
+      "YawDeg": 67.0,
+      "Radius": 9.078654646673122,
+      "Height": 10.362052917480469,
+      "MinY": -0.3504514664411545,
+      "Zone": "SaltglassReach",
+      "DistanceToActualRoute": 49.25444142409901,
+      "Id": "MajesticHero_09",
+      "Role": "HeroSolidScenicCandidate",
+      "AuthorIntent": "Large raised wreck bow and ribs",
+      "PreviousOptionalArtReplaced": [
+        "Court_15_Part1"
+      ],
+      "AuthorityPolicy": "Visual/physical candidate only; no active native collider or gameplay. Exact geometry admission required for any solid."
+    },
+    {
+      "Template": "Habitat_BrineRimPool_A",
+      "Position": [
+        304,
+        -47.96,
+        -211
+      ],
+      "Scale": 1.12,
+      "YawDeg": 67.0,
+      "Radius": 9.003824241457739,
+      "Height": 2.750281105041504,
+      "MinY": 0.0,
+      "Zone": "SaltglassReach",
+      "DistanceToActualRoute": 40.52159917870962,
+      "Id": "MajesticHero_10",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Large unusual Saltglass brine rim visual, no hazard",
+      "PreviousOptionalArtReplaced": [
+        "Court_16_Part1"
+      ],
+      "AuthorityPolicy": "Visual/physical candidate only; no active native collider or gameplay. Exact geometry admission required for any solid."
+    },
+    {
+      "Template": "Terrain_PillowBasaltDome_A",
+      "Position": [
+        331,
+        -124.96,
+        304
+      ],
+      "Scale": 1.35,
+      "YawDeg": 67.0,
+      "Radius": 13.204521928307479,
+      "Height": 17.23980317115784,
+      "MinY": 0.0,
+      "Zone": "DeepGrotto",
+      "DistanceToActualRoute": 59.09712294381136,
+      "Id": "MajesticHero_11",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Layered dark pillow basalt dome",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual/physical candidate only; no active native collider or gameplay. Exact geometry admission required for any solid."
+    },
+    {
+      "Template": "Habitat_GiantFanGrove_A",
+      "Position": [
+        177,
+        -26.96,
+        73
+      ],
+      "Scale": 1.7,
+      "YawDeg": 337.0,
+      "Radius": 8.393544292277143,
+      "Height": 16.689597797393798,
+      "MinY": 0.0,
+      "Zone": "SunlitShelf",
+      "DistanceToActualRoute": 29.831881879468956,
+      "Id": "MajesticHero_12",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Giant Sunlit LivingShelf fan canopy",
+      "PreviousOptionalArtReplaced": [
+        "NaturalGroup_02_Part1",
+        "NaturalGroup_02_Part2"
+      ],
+      "AuthorityPolicy": "Visual/physical candidate only; no active native collider or gameplay. Exact geometry admission required for any solid."
+    },
+    {
+      "Template": "Habitat_GiantFanGrove_A",
+      "Position": [
+        -65,
+        -26.96,
+        180
+      ],
+      "Scale": 1.38,
+      "YawDeg": 206.8,
+      "Radius": 6.836171249024975,
+      "Height": 13.548026447296142,
+      "MinY": 0.0,
+      "Zone": "SunlitShelf",
+      "DistanceToActualRoute": 65.0,
+      "Id": "MajesticHero_13",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Crown shrine giant living garden",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual/physical candidate only; no active native collider or gameplay. Exact geometry admission required for any solid."
+    },
+    {
+      "Template": "Habitat_GiantFanGrove_A",
+      "Position": [
+        270,
+        -54.96,
+        177
+      ],
+      "Scale": 1.45,
+      "YawDeg": 310.4,
+      "Radius": 7.176846602236387,
+      "Height": 14.235245180130004,
+      "MinY": 0.0,
+      "Zone": "Rootmaze",
+      "DistanceToActualRoute": 29.108962917593377,
+      "Id": "MajesticHero_14",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Rootspire taller green/lilac canopy",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual/physical candidate only; no active native collider or gameplay. Exact geometry admission required for any solid."
+    },
+    {
+      "Template": "Habitat_GlassSpongeBasketColony",
+      "Position": [
+        263,
+        -124.96,
+        470
+      ],
+      "Scale": 1.6,
+      "YawDeg": 35,
+      "Radius": 9.068325371745292,
+      "Height": 17.049374389648438,
+      "MinY": -0.09600000381469727,
+      "Zone": "DeepGrotto",
+      "Id": "MajesticBackdrop_15",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Independent source-certified distinct giant deep backdrop, exact source alternative.",
+      "PreviousOptionalArtReplaced": [],
+      "IndependentSourceProof": "ocean_art_work/habitat_backdrops/PROSPECTIVE_HABITAT_SITE_SOURCE_PROOF.json",
+      "IndependentProofSHA256": "cda788a98c844356bc01fecefcebac6f3efcc1611217cfb0ca36588cdafc8e1a",
+      "AuthorityPolicy": "Art-only, no active encounter/collider/reward."
+    },
+    {
+      "Template": "Habitat_DeepTubewormField",
+      "Position": [
+        510,
+        -124.96,
+        147
+      ],
+      "Scale": 1.45,
+      "YawDeg": 145,
+      "Radius": 7.0657883874428595,
+      "Height": 14.432376956939697,
+      "MinY": -0.08700000345706939,
+      "Zone": "DeepGrotto",
+      "Id": "MajesticBackdrop_16",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Independent source-certified distinct giant deep backdrop, exact source alternative.",
+      "PreviousOptionalArtReplaced": [],
+      "IndependentSourceProof": "ocean_art_work/habitat_backdrops/PROSPECTIVE_HABITAT_SITE_SOURCE_PROOF.json",
+      "IndependentProofSHA256": "cda788a98c844356bc01fecefcebac6f3efcc1611217cfb0ca36588cdafc8e1a",
+      "AuthorityPolicy": "Art-only, no active encounter/collider/reward."
+    },
+    {
+      "Template": "Habitat_ReefGarden_A",
+      "Position": [
+        157,
+        -26.96,
+        109
+      ],
+      "Scale": 2.1,
+      "YawDeg": 284,
+      "Radius": 8.631803999999999,
+      "Height": 10.772475,
+      "MinY": -0.42000000000000004,
+      "Zone": "SunlitShelf",
+      "DistanceToActualRoute": 57.96601438368358,
+      "Id": "MajesticNature_17",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Bright sculpted freshwater scenic reef accent near LivingShelf",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        235,
+        -26.96,
+        83
+      ],
+      "Scale": 1.9,
+      "YawDeg": 36,
+      "Radius": 5.521225,
+      "Height": 6.235686,
+      "MinY": -0.22799999999999998,
+      "Zone": "SunlitShelf",
+      "DistanceToActualRoute": 24.011026878596965,
+      "Id": "MajesticNature_18",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "High seagrass bank on opposite LivingShelf shoulder",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        -19,
+        -26.96,
+        232
+      ],
+      "Scale": 1.45,
+      "YawDeg": 297,
+      "Radius": 4.270074,
+      "Height": 5.481,
+      "MinY": -0.260623,
+      "Zone": "SunlitShelf",
+      "DistanceToActualRoute": 21.518566648402008,
+      "Id": "MajesticNature_19",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Blue mineral cliff accent around Crown",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_RootBed_A",
+      "Position": [
+        302,
+        -54.96,
+        152
+      ],
+      "Scale": 2.8,
+      "YawDeg": 310,
+      "Radius": 11.078947999999999,
+      "Height": 7.576911999999999,
+      "MinY": -0.44799999999999995,
+      "Zone": "Rootmaze",
+      "DistanceToActualRoute": 67.71330009332783,
+      "Id": "MajesticNature_20",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Giant gnarled living root cluster",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        223,
+        -54.96,
+        238
+      ],
+      "Scale": 3,
+      "YawDeg": 245,
+      "Radius": 8.648249999999999,
+      "Height": 9.84582,
+      "MinY": -0.36,
+      "Zone": "Rootmaze",
+      "DistanceToActualRoute": 25.578007794951912,
+      "Id": "MajesticNature_21",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Tall aquatic understory around Rootspire",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        286,
+        -54.96,
+        178
+      ],
+      "Scale": 2.3,
+      "YawDeg": 284,
+      "Radius": 6.702876,
+      "Height": 8.693999999999999,
+      "MinY": -0.413402,
+      "Zone": "Rootmaze",
+      "DistanceToActualRoute": 43.8103406365717,
+      "Id": "MajesticNature_22",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Distinct luminous Root mineral shoulder",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_ReefGarden_B",
+      "Position": [
+        315,
+        -47.96,
+        -321
+      ],
+      "Scale": 2.0,
+      "YawDeg": 48,
+      "Radius": 8.0123,
+      "Height": 8.48464,
+      "MinY": -0.4,
+      "Zone": "SaltglassReach",
+      "DistanceToActualRoute": 30.0,
+      "Id": "MajesticNature_23",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Large brain and table coral fan bank",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        295,
+        -124.96,
+        486
+      ],
+      "Scale": 3.2,
+      "YawDeg": 37,
+      "Radius": 9.278784,
+      "Height": 12.096,
+      "MinY": -0.575168,
+      "Zone": "DeepGrotto",
+      "DistanceToActualRoute": 28.231188426986208,
+      "Id": "MajesticNature_24",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Giant blue crystal crown around fossil vault",
+      "PreviousOptionalArtReplaced": [
+        "Court_21_Part1"
+      ],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_GrottoGarden_A",
+      "Position": [
+        356,
+        -124.96,
+        415
+      ],
+      "Scale": 2.1,
+      "YawDeg": 333,
+      "Radius": 6.604023,
+      "Height": 8.022,
+      "MinY": -0.32300100000000004,
+      "Zone": "DeepGrotto",
+      "DistanceToActualRoute": 62.10173988097973,
+      "Id": "MajesticNature_25",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Large luminous mineral garden behind rib canopy",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_GrottoGarden_A",
+      "Position": [
+        534,
+        -124.96,
+        177
+      ],
+      "Scale": 3.0,
+      "YawDeg": 261,
+      "Radius": 9.382889999999998,
+      "Height": 11.459999999999999,
+      "MinY": -0.46143,
+      "Zone": "DeepGrotto",
+      "DistanceToActualRoute": 35.42545275955745,
+      "Id": "MajesticNature_26",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Unique floating mushroom-like lower vent ecology",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        550,
+        -124.96,
+        131
+      ],
+      "Scale": 3.2,
+      "YawDeg": 147,
+      "Radius": 9.278784,
+      "Height": 12.096,
+      "MinY": -0.575168,
+      "Zone": "DeepGrotto",
+      "DistanceToActualRoute": 79.63783179162095,
+      "Id": "MajesticNature_27",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Deep vent crystal mineral skirt",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_SpongeChimneys_A",
+      "Position": [
+        167,
+        -26.96,
+        84
+      ],
+      "Scale": 1.55,
+      "YawDeg": 239,
+      "Radius": 4.655927053786491,
+      "Height": 5.63589004278183,
+      "MinY": -0.12400002032518387,
+      "Zone": "SunlitShelf",
+      "DistanceToActualRoute": 42.201198756321936,
+      "Id": "MajesticNature_28",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Distinct warm tall sponge patch near living shelf",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_ShelfGarden_A",
+      "Position": [
+        -63,
+        -26.96,
+        220
+      ],
+      "Scale": 1.35,
+      "YawDeg": 1,
+      "Radius": 4.956267,
+      "Height": 3.5648505,
+      "MinY": -0.243,
+      "Zone": "SunlitShelf",
+      "DistanceToActualRoute": 63.0,
+      "Id": "MajesticNature_29",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Broader giant leaf rosette near crown foreground",
+      "PreviousOptionalArtReplaced": [],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    },
+    {
+      "Template": "Habitat_SpongeChimneys_A",
+      "Position": [
+        -40,
+        -26.96,
+        183
+      ],
+      "Scale": 1.55,
+      "YawDeg": 41,
+      "Radius": 4.655927053786491,
+      "Height": 5.63589004278183,
+      "MinY": -0.12400002032518387,
+      "Zone": "SunlitShelf",
+      "DistanceToActualRoute": 40.0,
+      "Id": "MajesticNature_30",
+      "Role": "LargeVisualNatureCandidate",
+      "AuthorIntent": "Warm distinct sponge and strata shoulder around Crown",
+      "PreviousOptionalArtReplaced": [
+        "NaturalGroup_28_Part2"
+      ],
+      "AuthorityPolicy": "Visual-only candidate, no new active resources/collider/creature."
+    }
+  ],
+  "NewOrientedPlacements": [
+    {
+      "Id": "MajesticOriented_Ridge",
+      "Template": "Habitat_SeaStackRidge_A",
+      "Position": [
+        40,
+        -26.96,
+        183
+      ],
+      "Scale": 1,
+      "YawDeg": -165,
+      "Radius": 17.76909969708823,
+      "Height": 16.959999084472656,
+      "MinY": -0.059749048203229904,
+      "Zone": "SunlitShelf",
+      "Role": "OrientedHeroSolidScenicCandidate",
+      "FootprintMode": "Separate actual oriented full raw source independent proof; no point-disk substitution. Broad disk used only for adding conservatively separated new neighbor candidates.",
+      "ExactIndependentSourceProof": "ocean_import_readiness/SeaStackSeamountIndependentOrientedSourceProof.json",
+      "IndependentProofSHA256": "cd584f92852e307aa990326da003cea19fce70a2faf92d9ac2a854829a3fa1c1",
+      "PreviousOptionalArtReplaced": [
+        "Court_07_Part1"
+      ],
+      "AuthorityPolicy": "Art-only exact oriented candidate; no active physics, route or gameplay."
+    }
+  ],
+  "ReplacedPriorOptionalArt": [
+    {
+      "Id": "Court_01_Part1",
+      "Court": "Court_01",
+      "Zone": "SunlitShelf",
+      "Template": "Landmark_SunkenTerrace_A",
+      "Position": [
+        -28,
+        -26.96,
+        190
+      ],
+      "YawDeg": 19,
+      "Scale": 1,
+      "ModelRadius": 9.187079405651717,
+      "HeightAboveBed": 3.2991271018981934,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true,
+      "ReplacementReason": "MajesticHero_05"
+    },
+    {
+      "Id": "Court_07_Part1",
+      "Court": "Court_07",
+      "Zone": "SunlitShelf",
+      "Template": "Landmark_BrokenPedestal_A",
+      "Position": [
+        45,
+        -26.96,
+        184
+      ],
+      "YawDeg": 94.1,
+      "Scale": 1,
+      "ModelRadius": 4.0398015793726865,
+      "HeightAboveBed": 2.1045944690704346,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false,
+      "ReplacementReason": "MajesticOriented_Ridge"
+    },
+    {
+      "Id": "Court_11_Part1",
+      "Court": "Court_11",
+      "Zone": "Rootmaze",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        278,
+        -54.96,
+        208
+      ],
+      "YawDeg": 105.5,
+      "Scale": 1.06,
+      "ModelRadius": 5.506911500811938,
+      "HeightAboveBed": 3.34087514,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false,
+      "ReplacementReason": "MajesticHero_06"
+    },
+    {
+      "Id": "Court_15_Part1",
+      "Court": "Court_15",
+      "Zone": "SaltglassReach",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        332,
+        -47.96,
+        -290
+      ],
+      "YawDeg": 14.0,
+      "Scale": 0.94,
+      "ModelRadius": 4.8970724629841715,
+      "HeightAboveBed": 2.9626628599999996,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false,
+      "ReplacementReason": "MajesticHero_09"
+    },
+    {
+      "Id": "Court_16_Part1",
+      "Court": "Court_16",
+      "Zone": "SaltglassReach",
+      "Template": "Terrain_Scenic_SteppedPavement_A",
+      "Position": [
+        298,
+        -47.96,
+        -201
+      ],
+      "YawDeg": 71.6,
+      "Scale": 0.91,
+      "ModelRadius": 5.384164776096431,
+      "HeightAboveBed": 1.41149827,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false,
+      "ReplacementReason": "MajesticHero_10"
+    },
+    {
+      "Id": "Court_19_Part1",
+      "Court": "Court_19",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        527,
+        -124.96,
+        166
+      ],
+      "YawDeg": 171.2,
+      "Scale": 0.92,
+      "ModelRadius": 4.795432623346211,
+      "HeightAboveBed": 2.89962748,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true,
+      "ReplacementReason": "MajesticHero_08"
+    },
+    {
+      "Id": "Court_21_Part1",
+      "Court": "Court_21",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        284,
+        -124.96,
+        488
+      ],
+      "YawDeg": -85.1,
+      "Scale": 0.83,
+      "ModelRadius": 3.923734637786673,
+      "HeightAboveBed": 2.9462759,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true,
+      "ReplacementReason": "MajesticNature_24"
+    },
+    {
+      "Template": "Habitat_ShelfGarden_A",
+      "Position": [
+        175.4002,
+        -26.96,
+        63.2151
+      ],
+      "Scale": 0.85,
+      "YawDeg": 69.6,
+      "Radius": 3.145057,
+      "Height": 2.2445354999999996,
+      "Id": "NaturalGroup_02_Part1",
+      "ReplacementReason": "MajesticHero_12"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        180.4532,
+        -26.96,
+        64.8141
+      ],
+      "Scale": 0.6,
+      "YawDeg": 132.6,
+      "Radius": 1.8056500000000002,
+      "Height": 1.969164,
+      "Id": "NaturalGroup_02_Part2",
+      "ReplacementReason": "MajesticHero_12"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -41,
+        -26.96,
+        182
+      ],
+      "YawDeg": 64,
+      "Scale": 1.5,
+      "Radius": 4.384125,
+      "Height": 4.92291,
+      "View": "Sunlit_AncientTerrace",
+      "Zone": "SunlitShelf",
+      "Id": "NaturalGroup_28_Part2",
+      "ReplacementReason": "MajesticNature_30"
+    }
+  ],
+  "RetainedPriorOptionalArtIds": [
+    "NaturalGroup_01_Part1",
+    "NaturalGroup_03_Part1",
+    "NaturalGroup_03_Part2",
+    "NaturalGroup_04_Part1",
+    "NaturalGroup_04_Part2",
+    "NaturalGroup_05_Part1",
+    "NaturalGroup_05_Part2",
+    "NaturalGroup_05_Part3",
+    "NaturalGroup_06_Part1",
+    "NaturalGroup_06_Part2",
+    "NaturalGroup_06_Part3",
+    "NaturalGroup_07_Part1",
+    "NaturalGroup_07_Part2",
+    "NaturalGroup_07_Part3",
+    "NaturalGroup_08_Part1",
+    "NaturalGroup_08_Part2",
+    "NaturalGroup_08_Part3",
+    "NaturalGroup_09_Part1",
+    "NaturalGroup_10_Part1",
+    "NaturalGroup_10_Part2",
+    "NaturalGroup_11_Part1",
+    "NaturalGroup_11_Part2",
+    "NaturalGroup_12_Part1",
+    "NaturalGroup_13_Part1",
+    "NaturalGroup_13_Part2",
+    "NaturalGroup_13_Part3",
+    "NaturalGroup_14_Part1",
+    "NaturalGroup_14_Part2",
+    "NaturalGroup_15_Part1",
+    "NaturalGroup_15_Part2",
+    "NaturalGroup_15_Part3",
+    "NaturalGroup_16_Part1",
+    "NaturalGroup_16_Part2",
+    "NaturalGroup_16_Part3",
+    "NaturalGroup_17_Part1",
+    "NaturalGroup_17_Part2",
+    "NaturalGroup_17_Part3",
+    "NaturalGroup_18_Part1",
+    "NaturalGroup_18_Part2",
+    "NaturalGroup_19_Part1",
+    "NaturalGroup_19_Part2",
+    "NaturalGroup_20_Part1",
+    "NaturalGroup_20_Part2",
+    "NaturalGroup_20_Part3",
+    "NaturalGroup_21_Part1",
+    "NaturalGroup_21_Part2",
+    "NaturalGroup_21_Part3",
+    "NaturalGroup_22_Part1",
+    "NaturalGroup_23_Part1",
+    "NaturalGroup_24_Part1",
+    "NaturalGroup_25_Part1",
+    "NaturalGroup_26_Part1",
+    "NaturalGroup_26_Part2",
+    "NaturalGroup_27_Part1",
+    "NaturalGroup_28_Part1",
+    "NaturalGroup_29_Part1",
+    "NaturalGroup_29_Part2",
+    "NaturalGroup_30_Part1",
+    "NaturalGroup_30_Part2",
+    "NaturalGroup_31_Part1",
+    "Court_02_Part1",
+    "Court_03_Part1",
+    "Court_04_Part1",
+    "Court_05_Part1",
+    "Court_06_Part1",
+    "Court_08_Part1",
+    "Court_09_Part1",
+    "Court_09_Part2",
+    "Court_10_Part1",
+    "Court_12_Part1",
+    "Court_12_Part2",
+    "Court_12_Part3",
+    "Court_13_Part1",
+    "Court_13_Part2",
+    "Court_14_Part1",
+    "Court_14_Part2",
+    "Court_17_Part1",
+    "Court_18_Part1",
+    "Court_20_Part1",
+    "Court_22_Part1",
+    "Court_23_Part1",
+    "Court_24_Part1",
+    "Court_25_Part1",
+    "Court_26_Part1",
+    "Court_27_Part1",
+    "Court_28_Part1",
+    "Court_29_Part1"
+  ],
+  "ActualProtectedSchoolEnvelopes": [
+    {
+      "Id": "ReefBackgroundSchoolA",
+      "Half": [
+        19.056968688964844,
+        0,
+        18.056968688964844
+      ],
+      "Home": [
+        278,
+        -13,
+        -269
+      ],
+      "Key": "Fish_Glowgill_A",
+      "MaxY": -5.636842510252609,
+      "MinY": -21.36315748974739,
+      "Radius": 8.274716581095127,
+      "Scale": 0.2645456445659867
+    },
+    {
+      "Id": "ReefBackgroundSchoolB",
+      "Half": [
+        16.848541259765625,
+        0,
+        18.848541259765625
+      ],
+      "Home": [
+        351,
+        -14,
+        -306
+      ],
+      "Key": "Fish_Needlefin_A",
+      "MaxY": -7.4497607570455875,
+      "MinY": -21.55023924295441,
+      "Radius": 8.92989599699981,
+      "Scale": 0.2348190935428173
+    },
+    {
+      "Id": "RootBackgroundSchoolA",
+      "Half": [
+        18.6796932220459,
+        0,
+        18.6796932220459
+      ],
+      "Home": [
+        304,
+        -27,
+        116
+      ],
+      "Key": "Fish_Dartfin_A",
+      "MaxY": -19.47230619923328,
+      "MinY": -36.52769380076672,
+      "Radius": 9.911598550190917,
+      "Scale": 0.25000000662273847
+    },
+    {
+      "Id": "ShelfBackgroundSchoolA",
+      "Half": [
+        17.594776153564453,
+        0,
+        19.594776153564453
+      ],
+      "Home": [
+        201,
+        -11,
+        104
+      ],
+      "Key": "Fish_Pebblefin_A",
+      "MaxY": -5.2390598780027355,
+      "MinY": -16.760940121997265,
+      "Radius": 9.66409748917364,
+      "Scale": 0.3419354417941873
+    },
+    {
+      "Id": "ShelfBackgroundSchoolB",
+      "Half": [
+        17.57830810546875,
+        0,
+        17.57830810546875
+      ],
+      "Home": [
+        -130,
+        -12,
+        190
+      ],
+      "Key": "Fish_Pebblefin_A",
+      "MaxY": -5.942126565154759,
+      "MinY": -20.05787343484524,
+      "Radius": 8.677783499501878,
+      "Scale": 0.30967738124756583
+    },
+    {
+      "Id": "ProposedRootDecorSchoolA",
+      "Home": [
+        360,
+        -27,
+        100
+      ],
+      "Half": [
+        17.00945281982422,
+        0,
+        17.50945281982422
+      ],
+      "MinY": -33.748503682398585,
+      "MaxY": -21.251496317601415
+    },
+    {
+      "Id": "ProposedDeepGlowSchoolWest",
+      "Home": [
+        -156,
+        -96,
+        429
+      ],
+      "Half": [
+        14.796713829040527,
+        0,
+        15.796713829040527
+      ],
+      "MinY": -105.83719532091578,
+      "MaxY": -90.16280467908422
+    },
+    {
+      "Id": "ProposedDeepGlowSchoolEast",
+      "Home": [
+        235,
+        -96,
+        496
+      ],
+      "Half": [
+        15.819497108459473,
+        0,
+        16.819496154785156
+      ],
+      "MinY": -105.83644379369682,
+      "MaxY": -90.16355620630318
+    },
+    {
+      "Id": "IndependentSchool_Rootmaze_AncientWestArch",
+      "Home": [
+        -206,
+        -37,
+        232
+      ],
+      "Half": [
+        15.557979583740234,
+        0,
+        16.057979583740234
+      ],
+      "MinY": -42.92395071803825,
+      "MaxY": -32.07604928196175
+    },
+    {
+      "Id": "IndependentSchool_Sunlit_LivingShelf",
+      "Home": [
+        248,
+        -10,
+        100
+      ],
+      "Half": [
+        13.145411491394043,
+        0,
+        13.645411491394043
+      ],
+      "MinY": -15.865018968622316,
+      "MaxY": -6.134981031377683
+    },
+    {
+      "Id": "IndependentSchool_Sunlit_ArchGarden",
+      "Home": [
+        206,
+        -13,
+        162
+      ],
+      "Half": [
+        13.209249496459961,
+        0,
+        13.709249496459961
+      ],
+      "MinY": -19.04575429108285,
+      "MaxY": -8.954245708917151
+    },
+    {
+      "Id": "IndependentSchool_Rootmaze_AncientCourt",
+      "Home": [
+        -178,
+        -41,
+        312
+      ],
+      "Half": [
+        15.68828296661377,
+        0,
+        16.188283920288086
+      ],
+      "MinY": -47.00100262831489,
+      "MaxY": -35.99899737168511
+    }
+  ],
+  "Status": "Conservative true source proposal; exact raw GLB poly/physics source and native admission, terrain ray actual fit and actual player views still required.",
+  "ActualCombinedNearLODMetadataCorrection": {
+    "NoModelGeometryOrTransformChanged": true,
+    "Corrections": [
+      {
+        "Template": "Habitat_GrottoGlow_A",
+        "PriorConservativeBound": [
+          2.86212,
+          3.78,
+          -0.17973
+        ],
+        "ExactConservativeCombinedNearLODBound": [
+          2.86212,
+          3.78,
+          -0.17974
+        ]
+      },
+      {
+        "Template": "Habitat_GrottoGarden_A",
+        "PriorConservativeBound": [
+          3.03564,
+          3.82,
+          -0.15376
+        ],
+        "ExactConservativeCombinedNearLODBound": [
+          3.08763,
+          3.82,
+          -0.15381
+        ]
+      },
+      {
+        "Template": "Habitat_RootBed_A",
+        "PriorConservativeBound": [
+          3.91371,
+          2.69607,
+          -0.16
+        ],
+        "ExactConservativeCombinedNearLODBound": [
+          3.91391,
+          2.70604,
+          -0.16
+        ]
+      }
+    ],
+    "IndependentPreciseRawComponentClearanceProof": "ocean_import_readiness/LatestMajesticSpecificActualComponentProof.json",
+    "Purpose": "Use maximum measured near/LOD extent rather than shared scenic near-only metadata; prior OBB false warnings resolved by actual welded raw components."
+  }
+}

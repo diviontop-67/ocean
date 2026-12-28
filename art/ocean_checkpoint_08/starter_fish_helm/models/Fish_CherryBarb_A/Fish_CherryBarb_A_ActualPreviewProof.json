@@ -1,0 +1,10 @@
+{
+  "Family": "CHERRY_BARB",
+  "ActualNearGLB": "models/Fish_CherryBarb_A/Fish_CherryBarb_A.glb",
+  "ExactNearGLBSHA256": "c510d3bb54e1b9b160a80a18d851b6bf327dfcc01b24b5d9199a8e9387a7e3eb",
+  "ImagePath": "models/Fish_CherryBarb_A/Fish_CherryBarb_A_Beauty.png",
+  "ImageSHA256": "4363e5e0d177d41609f51bd84089788440ff091b01c3de252383f8e1e6fff211",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

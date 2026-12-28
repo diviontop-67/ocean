@@ -1,0 +1,1262 @@
+{
+  "SourceCommit": "334ec9bc2c0b815fe2ed2ac3c9e9ac89ce85fc56",
+  "AssetMetadata": {
+    "Landmark_DeepGeode_A": {
+      "Radius": 8.276808809791294,
+      "Height": 9.253082275390625,
+      "MinY": -0.22262334823608398,
+      "Path": "undersea_architecture/models/Landmark_DeepGeode_A.glb",
+      "SHA256": "e5903637a5c466b429a1772aa2ee07e5824e4061bce1beb8cd58b11a4419169b",
+      "LOD1Path": "undersea_architecture/models/Landmark_DeepGeode_A_LOD1.glb",
+      "LOD1SHA256": "8d232743712484a1c6c4681026a3953c443e796c1a724e85829d5a9f7cd1cfdc"
+    },
+    "Landmark_RootmazeMonolith_A": {
+      "Radius": 5.609873457494839,
+      "Height": 8.96647834777832,
+      "MinY": -0.2566035985946655,
+      "Path": "undersea_architecture/models/Landmark_RootmazeMonolith_A.glb",
+      "SHA256": "b5845924cbe48c6af3f57152c7843160992856e6edaffaad5cf510a6a8b095c1",
+      "LOD1Path": "undersea_architecture/models/Landmark_RootmazeMonolith_A_LOD1.glb",
+      "LOD1SHA256": "b927d6e865ee29b025bdbee619171913991da804951d6d93115ae2f12be2db62"
+    },
+    "Landmark_BrokenPedestal_A": {
+      "Radius": 3.9198015793726864,
+      "Height": 2.1045944690704346,
+      "MinY": -0.11820013076066971,
+      "Path": "undersea_architecture/models/Landmark_BrokenPedestal_A.glb",
+      "SHA256": "8161aa8f9d31857ffe285f39c4fa4cb4e989e76649c7a17c9e6c10e86594c494",
+      "LOD1Path": "undersea_architecture/models/Landmark_BrokenPedestal_A_LOD1.glb",
+      "LOD1SHA256": "c118c6c8c235eebe5dfa9d6ef3879059df533875f200f61d3c0849649a8ac5e8"
+    },
+    "Landmark_FallenStela_A": {
+      "Radius": 4.160754109231779,
+      "Height": 3.7655489444732666,
+      "MinY": -0.2992425560951233,
+      "Path": "undersea_architecture/models/Landmark_FallenStela_A.glb",
+      "SHA256": "5a7ad682f26443969f378155aa960a2a8cc82195fa5fc9023dae7cab6c6c341f",
+      "LOD1Path": "undersea_architecture/models/Landmark_FallenStela_A_LOD1.glb",
+      "LOD1SHA256": "ef5f756c4dab96e3bf871e31b0eb11117bdff2ef247d4bd7322d96392153e7be"
+    },
+    "Landmark_SaltglassShrine_A": {
+      "Radius": 7.548981154396494,
+      "Height": 7.732489109039307,
+      "MinY": -0.19196172058582306,
+      "Path": "undersea_architecture/models/Landmark_SaltglassShrine_A.glb",
+      "SHA256": "ad45743b86dae301131966b755e4084621105243585bd36e2256b97f66f4a31a",
+      "LOD1Path": "undersea_architecture/models/Landmark_SaltglassShrine_A_LOD1.glb",
+      "LOD1SHA256": "cbd4818d3399078dbac137c9d886aa7c74e6b1626ee0ad4359616a951c4244d6"
+    },
+    "Landmark_SunkenTerrace_A": {
+      "Radius": 9.067079405651718,
+      "Height": 3.2991271018981934,
+      "MinY": -0.26558199524879456,
+      "Path": "undersea_architecture/models/Landmark_SunkenTerrace_A.glb",
+      "SHA256": "f7eaf64e1a0c417f072f589acec91426b57082d9d62d83d7fe9b3368ef3e6783",
+      "LOD1Path": "undersea_architecture/models/Landmark_SunkenTerrace_A_LOD1.glb",
+      "LOD1SHA256": "4f70074f462ed43d764768dd708810a7e4eaa37e0e9ce8efe2607b970da0728d"
+    },
+    "Landmark_SunkenSkiff_A": {
+      "Radius": 7.609324096431961,
+      "Height": 3.220367908477783,
+      "MinY": -0.18929429352283478,
+      "Path": "undersea_architecture/models/Landmark_SunkenSkiff_A.glb",
+      "SHA256": "e32742a6d01dee8738028c9d92a93edaafb7e1ee5c69e2d5d263d5bf771026c1",
+      "LOD1Path": "undersea_architecture/models/Landmark_SunkenSkiff_A_LOD1.glb",
+      "LOD1SHA256": "36e47251fe4a47f3fd89994e2fce1e2796778af3a93f80d669b6f86940a70170"
+    },
+    "Terrain_Scenic_SteppedPavement_A": {
+      "Radius": 5.784796457248825,
+      "Height": 1.551097,
+      "MinY": 0.0,
+      "Path": "terrain/scenic_kit/models/Terrain_Scenic_SteppedPavement_A.glb",
+      "SHA256": "58afa247101efdb037ddc62e924f5f946815846a961ec0efdc55ffb5c565fc01",
+      "LOD1Path": "terrain/scenic_kit/models/Terrain_Scenic_SteppedPavement_A_LOD1.glb",
+      "LOD1SHA256": "934ba9c926f14a0a3fd47a4a2c65183140da671097f2042aa35106094fa31cc1"
+    },
+    "Terrain_Scenic_CollapsedWall_A": {
+      "Radius": 5.081991981898055,
+      "Height": 3.151769,
+      "MinY": 0.0,
+      "Path": "terrain/scenic_kit/models/Terrain_Scenic_CollapsedWall_A.glb",
+      "SHA256": "d9a7db1bfe35e5cd5503d41d3b4d7b04026b6770bf50fb44b5e2be1ecac6adc5",
+      "LOD1Path": "terrain/scenic_kit/models/Terrain_Scenic_CollapsedWall_A_LOD1.glb",
+      "LOD1SHA256": "1ccf07932d385045c1b51fed3bc6ed9c96fb52cd8604f6e367b438f5a15573c8"
+    },
+    "Terrain_Scenic_FoundationPlinths_A": {
+      "Radius": 4.582812816610449,
+      "Height": 3.54973,
+      "MinY": 0.0,
+      "Path": "terrain/scenic_kit/models/Terrain_Scenic_FoundationPlinths_A.glb",
+      "SHA256": "d071ea1044b9ce85b0d82a5739224823bc47abfd4e0680e5b9fd3164866dde64",
+      "LOD1Path": "terrain/scenic_kit/models/Terrain_Scenic_FoundationPlinths_A_LOD1.glb",
+      "LOD1SHA256": "dc7bb1f7a90951b133b00810c5ace6e30e11a727448f4d617d00e9ee21ed27e2"
+    },
+    "Habitat_ReefGarden_A": {
+      "Radius": 4.05324,
+      "Height": 5.12975,
+      "MinY": -0.2,
+      "Path": "reef_and_lighting/models/Habitat_ReefGarden_A.glb",
+      "SHA256": "dabb066beca8747002c35bd7e44414ded76086220675a963f5d99581ae34e129",
+      "LOD1Path": "reef_and_lighting/models/Habitat_ReefGarden_A_LOD1.glb",
+      "LOD1SHA256": "2ab78a9c2cde111c5cf09635ba27eb4bb4a3b3fd304b2969fc0e0345c0020848"
+    },
+    "Habitat_ShelfGarden_A": {
+      "Radius": 3.58242,
+      "Height": 2.64063,
+      "MinY": -0.18,
+      "Path": "reef_and_lighting/models/Habitat_ShelfGarden_A.glb",
+      "SHA256": "d589f2624058a79de134579c00bc2bcc8ed144869e600c49c02b7a52a111d881",
+      "LOD1Path": "reef_and_lighting/models/Habitat_ShelfGarden_A_LOD1.glb",
+      "LOD1SHA256": "e9250f9f935125e585dbdfebd2ab3ca14f82dafb7b84b8e662cdeed5fffaf64a"
+    },
+    "Habitat_RootBed_A": {
+      "Radius": 3.91371,
+      "Height": 2.69607,
+      "MinY": -0.16,
+      "Path": "reef_and_lighting/models/Habitat_RootBed_A.glb",
+      "SHA256": "4bfee5100bd5ec972286fcffca6879226b9c14d3596796a2e54fa128757644f5",
+      "LOD1Path": "reef_and_lighting/models/Habitat_RootBed_A_LOD1.glb",
+      "LOD1SHA256": "23eca14486f29fb441ef7dba35a75f1f9cc002e6a716e0177f019e40ddd6262d"
+    },
+    "Habitat_GrottoGarden_A": {
+      "Radius": 3.03564,
+      "Height": 3.82,
+      "MinY": -0.15376,
+      "Path": "reef_and_lighting/models/Habitat_GrottoGarden_A.glb",
+      "SHA256": "18a8036818eefaba2382de9536fd573bef443a0a8876f9a1bb3a98407437b352",
+      "LOD1Path": "reef_and_lighting/models/Habitat_GrottoGarden_A_LOD1.glb",
+      "LOD1SHA256": "38e63fcda0f1bd5066603d9736a56cd6e116727118dd4131d78958ad3b32380a"
+    },
+    "Habitat_GrottoGlow_A": {
+      "Radius": 2.86212,
+      "Height": 3.78,
+      "MinY": -0.17973,
+      "Path": "reef_and_lighting/models/Habitat_GrottoGlow_A.glb",
+      "SHA256": "ebbb0f96d62f2598ed3c262dde6a53e60a20d8bf07798daffe9879ad1321479a",
+      "LOD1Path": "reef_and_lighting/models/Habitat_GrottoGlow_A_LOD1.glb",
+      "LOD1SHA256": "52aedd62d05bbeddeb9deb1b74faa92cedd7b4299788bd2befe62156d94b4e08"
+    }
+  },
+  "Courts": [
+    {
+      "Id": "Court_01",
+      "Name": "Landmark_SunkenTerrace_A",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -28,
+        -26.96,
+        190
+      ],
+      "ReserveRadius": 9.35,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": 19,
+      "Parts": [
+        "Court_01_Part1"
+      ]
+    },
+    {
+      "Id": "Court_02",
+      "Name": "Landmark_RootmazeMonolith_A",
+      "Zone": "Rootmaze",
+      "Position": [
+        204,
+        -54.96,
+        311
+      ],
+      "ReserveRadius": 7.5,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": -164.6,
+      "Parts": [
+        "Court_02_Part1"
+      ]
+    },
+    {
+      "Id": "Court_03",
+      "Name": "Landmark_SaltglassShrine_A",
+      "Zone": "SaltglassReach",
+      "Position": [
+        245,
+        -47.959999999999994,
+        -262
+      ],
+      "ReserveRadius": 9.5,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -54.5,
+      "Parts": [
+        "Court_03_Part1"
+      ]
+    },
+    {
+      "Id": "Court_04",
+      "Name": "Landmark_SunkenSkiff_A",
+      "Zone": "SaltglassReach",
+      "Position": [
+        216,
+        -47.96,
+        -246
+      ],
+      "ReserveRadius": 9,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": 90.0,
+      "Parts": [
+        "Court_04_Part1"
+      ]
+    },
+    {
+      "Id": "Court_05",
+      "Name": "Landmark_DeepGeode_A",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -184,
+        -124.96,
+        412
+      ],
+      "ReserveRadius": 9,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": 29.7,
+      "Parts": [
+        "Court_05_Part1"
+      ]
+    },
+    {
+      "Id": "Court_06",
+      "Name": "West drowned terrace court",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -124,
+        -26.96,
+        144
+      ],
+      "ReserveRadius": 7,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": 123.2,
+      "Parts": [
+        "Court_06_Part1"
+      ]
+    },
+    {
+      "Id": "Court_07",
+      "Name": "Central garden colonnade",
+      "Zone": "SunlitShelf",
+      "Position": [
+        45,
+        -26.96,
+        184
+      ],
+      "ReserveRadius": 7,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": 94.1,
+      "Parts": [
+        "Court_07_Part1"
+      ]
+    },
+    {
+      "Id": "Court_08",
+      "Name": "Bright coastal approach remnants",
+      "Zone": "SunlitShelf",
+      "Position": [
+        193,
+        -26.96,
+        111
+      ],
+      "ReserveRadius": 6,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": -18.4,
+      "Parts": [
+        "Court_08_Part1"
+      ]
+    },
+    {
+      "Id": "Court_09",
+      "Name": "West root arch timber wreck",
+      "Zone": "Rootmaze",
+      "Position": [
+        -168,
+        -54.96,
+        296
+      ],
+      "ReserveRadius": 12,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": -148.0,
+      "Parts": [
+        "Court_09_Part1",
+        "Court_09_Part2"
+      ]
+    },
+    {
+      "Id": "Court_10",
+      "Name": "Root central broken passage",
+      "Zone": "Rootmaze",
+      "Position": [
+        53,
+        -54.96,
+        334
+      ],
+      "ReserveRadius": 8,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": -31.0,
+      "Parts": [
+        "Court_10_Part1"
+      ]
+    },
+    {
+      "Id": "Court_11",
+      "Name": "Root east submerged structure",
+      "Zone": "Rootmaze",
+      "Position": [
+        278,
+        -54.96,
+        208
+      ],
+      "ReserveRadius": 8,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": 105.5,
+      "Parts": [
+        "Court_11_Part1"
+      ]
+    },
+    {
+      "Id": "Court_12",
+      "Name": "East crystal gate sanctuary",
+      "Zone": "DeepGrotto",
+      "Position": [
+        236,
+        -124.96,
+        492
+      ],
+      "ReserveRadius": 16,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": -149.5,
+      "Parts": [
+        "Court_12_Part1",
+        "Court_12_Part2",
+        "Court_12_Part3"
+      ]
+    },
+    {
+      "Id": "Court_13",
+      "Name": "Central drowned rib memorial",
+      "Zone": "DeepGrotto",
+      "Position": [
+        58,
+        -124.96,
+        462
+      ],
+      "ReserveRadius": 12,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": 171.3,
+      "Parts": [
+        "Court_13_Part1",
+        "Court_13_Part2"
+      ]
+    },
+    {
+      "Id": "Court_14",
+      "Name": "Outer far crystals and fossils",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -312,
+        -124.96,
+        371
+      ],
+      "ReserveRadius": 9,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": -54.5,
+      "Parts": [
+        "Court_14_Part1",
+        "Court_14_Part2"
+      ]
+    },
+    {
+      "Id": "Court_15",
+      "Name": "East coral colonnade",
+      "Zone": "SaltglassReach",
+      "Position": [
+        332,
+        -47.96,
+        -290
+      ],
+      "ReserveRadius": 6,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": 14.0,
+      "Parts": [
+        "Court_15_Part1"
+      ]
+    },
+    {
+      "Id": "Court_16",
+      "Name": "Northern salt ruin court",
+      "Zone": "SaltglassReach",
+      "Position": [
+        298,
+        -47.96,
+        -201
+      ],
+      "ReserveRadius": 6,
+      "VerticalLayerPreviewOnly": false,
+      "YawDeg": 71.6,
+      "Parts": [
+        "Court_16_Part1"
+      ]
+    },
+    {
+      "Id": "Court_17",
+      "Name": "Voyage-view supporting ruin Option_115",
+      "Zone": "DeepGrotto",
+      "Position": [
+        536,
+        -124.96,
+        195
+      ],
+      "ReserveRadius": 5.391094098271494,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -183.9,
+      "Parts": [
+        "Court_17_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_43",
+        "RouteCamera_44"
+      ]
+    },
+    {
+      "Id": "Court_18",
+      "Name": "Voyage-view supporting ruin Option_096",
+      "Zone": "DeepGrotto",
+      "Position": [
+        99,
+        -124.96,
+        562
+      ],
+      "ReserveRadius": 4.566187791281613,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -169.4,
+      "Parts": [
+        "Court_18_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_34",
+        "RouteCamera_35"
+      ]
+    },
+    {
+      "Id": "Court_19",
+      "Name": "Voyage-view supporting ruin Option_109",
+      "Zone": "DeepGrotto",
+      "Position": [
+        527,
+        -124.96,
+        166
+      ],
+      "ReserveRadius": 5.0254326233462105,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": 171.2,
+      "Parts": [
+        "Court_19_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_42",
+        "RouteCamera_43"
+      ]
+    },
+    {
+      "Id": "Court_20",
+      "Name": "Voyage-view supporting ruin Option_079",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -223,
+        -124.96,
+        523
+      ],
+      "ReserveRadius": 4.568053344975385,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -104.1,
+      "Parts": [
+        "Court_20_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_22",
+        "RouteCamera_23"
+      ]
+    },
+    {
+      "Id": "Court_21",
+      "Name": "Voyage-view supporting ruin Option_057",
+      "Zone": "DeepGrotto",
+      "Position": [
+        284,
+        -124.96,
+        488
+      ],
+      "ReserveRadius": 4.153734637786672,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -85.1,
+      "Parts": [
+        "Court_21_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_11",
+        "RouteCamera_12"
+      ]
+    },
+    {
+      "Id": "Court_22",
+      "Name": "Voyage-view supporting ruin Option_007",
+      "Zone": "DeepGrotto",
+      "Position": [
+        256,
+        -124.96,
+        407
+      ],
+      "ReserveRadius": 5.940191180087861,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -75.2,
+      "Parts": [
+        "Court_22_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_9",
+        "RouteCamera_10"
+      ]
+    },
+    {
+      "Id": "Court_23",
+      "Name": "Voyage-view supporting ruin Option_092",
+      "Zone": "DeepGrotto",
+      "Position": [
+        34,
+        -124.96,
+        565
+      ],
+      "ReserveRadius": 5.391094098271494,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -92.5,
+      "Parts": [
+        "Court_23_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_33",
+        "RouteCamera_34"
+      ]
+    },
+    {
+      "Id": "Court_24",
+      "Name": "Voyage-view supporting ruin Option_060",
+      "Zone": "SunlitShelf",
+      "Position": [
+        -187,
+        -26.96,
+        177
+      ],
+      "ReserveRadius": 5.116125329274867,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -64.5,
+      "Parts": [
+        "Court_24_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_13",
+        "RouteCamera_14"
+      ]
+    },
+    {
+      "Id": "Court_25",
+      "Name": "Voyage-view supporting ruin Option_025",
+      "Zone": "DeepGrotto",
+      "Position": [
+        282,
+        -124.96,
+        462
+      ],
+      "ReserveRadius": 4.568053344975385,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -77.9,
+      "Parts": [
+        "Court_25_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_11",
+        "RouteCamera_12"
+      ]
+    },
+    {
+      "Id": "Court_26",
+      "Name": "Voyage-view supporting ruin Option_064",
+      "Zone": "Rootmaze",
+      "Position": [
+        -179,
+        -54.96,
+        326
+      ],
+      "ReserveRadius": 5.940191180087861,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -94.2,
+      "Parts": [
+        "Court_26_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_16",
+        "RouteCamera_17"
+      ]
+    },
+    {
+      "Id": "Court_27",
+      "Name": "Voyage-view supporting ruin Option_067",
+      "Zone": "DeepGrotto",
+      "Position": [
+        -256,
+        -124.96,
+        438
+      ],
+      "ReserveRadius": 5.116125329274867,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -60.3,
+      "Parts": [
+        "Court_27_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_20"
+      ]
+    },
+    {
+      "Id": "Court_28",
+      "Name": "Voyage-view supporting ruin Option_101",
+      "Zone": "Rootmaze",
+      "Position": [
+        310,
+        -54.96,
+        115
+      ],
+      "ReserveRadius": 4.566187791281613,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -77.3,
+      "Parts": [
+        "Court_28_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_37"
+      ]
+    },
+    {
+      "Id": "Court_29",
+      "Name": "Voyage-view supporting ruin Option_083",
+      "Zone": "Rootmaze",
+      "Position": [
+        43,
+        -54.96,
+        373
+      ],
+      "ReserveRadius": 4.153734637786672,
+      "VerticalLayerPreviewOnly": true,
+      "YawDeg": -115.6,
+      "Parts": [
+        "Court_29_Part1"
+      ],
+      "OpenRayCameraCoverage": [
+        "RouteCamera_29"
+      ]
+    }
+  ],
+  "Placements": [
+    {
+      "Id": "Court_01_Part1",
+      "Court": "Court_01",
+      "Zone": "SunlitShelf",
+      "Template": "Landmark_SunkenTerrace_A",
+      "Position": [
+        -28,
+        -26.96,
+        190
+      ],
+      "YawDeg": 19,
+      "Scale": 1,
+      "ModelRadius": 9.187079405651717,
+      "HeightAboveBed": 3.2991271018981934,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_02_Part1",
+      "Court": "Court_02",
+      "Zone": "Rootmaze",
+      "Template": "Landmark_RootmazeMonolith_A",
+      "Position": [
+        204,
+        -54.96,
+        311
+      ],
+      "YawDeg": -164.6,
+      "Scale": 1,
+      "ModelRadius": 5.729873457494839,
+      "HeightAboveBed": 8.96647834777832,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_03_Part1",
+      "Court": "Court_03",
+      "Zone": "SaltglassReach",
+      "Template": "Landmark_SaltglassShrine_A",
+      "Position": [
+        245,
+        -47.96,
+        -262
+      ],
+      "YawDeg": -54.5,
+      "Scale": 1,
+      "ModelRadius": 7.668981154396494,
+      "HeightAboveBed": 7.732489109039307,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_04_Part1",
+      "Court": "Court_04",
+      "Zone": "SaltglassReach",
+      "Template": "Landmark_SunkenSkiff_A",
+      "Position": [
+        216,
+        -47.96,
+        -246
+      ],
+      "YawDeg": 90.0,
+      "Scale": 1,
+      "ModelRadius": 7.729324096431961,
+      "HeightAboveBed": 3.220367908477783,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_05_Part1",
+      "Court": "Court_05",
+      "Zone": "DeepGrotto",
+      "Template": "Landmark_DeepGeode_A",
+      "Position": [
+        -184,
+        -124.96,
+        412
+      ],
+      "YawDeg": 29.7,
+      "Scale": 1,
+      "ModelRadius": 8.396808809791294,
+      "HeightAboveBed": 9.253082275390625,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_06_Part1",
+      "Court": "Court_06",
+      "Zone": "SunlitShelf",
+      "Template": "Landmark_FallenStela_A",
+      "Position": [
+        -124,
+        -26.96,
+        144
+      ],
+      "YawDeg": 123.2,
+      "Scale": 1,
+      "ModelRadius": 4.280754109231779,
+      "HeightAboveBed": 3.7655489444732666,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_07_Part1",
+      "Court": "Court_07",
+      "Zone": "SunlitShelf",
+      "Template": "Landmark_BrokenPedestal_A",
+      "Position": [
+        45,
+        -26.96,
+        184
+      ],
+      "YawDeg": 94.1,
+      "Scale": 1,
+      "ModelRadius": 4.0398015793726865,
+      "HeightAboveBed": 2.1045944690704346,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_08_Part1",
+      "Court": "Court_08",
+      "Zone": "SunlitShelf",
+      "Template": "Terrain_Scenic_SteppedPavement_A",
+      "Position": [
+        193,
+        -26.96,
+        111
+      ],
+      "YawDeg": -18.4,
+      "Scale": 0.91,
+      "ModelRadius": 5.384164776096431,
+      "HeightAboveBed": 1.41149827,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_09_Part1",
+      "Court": "Court_09",
+      "Zone": "Rootmaze",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        -173.4,
+        -54.96,
+        296
+      ],
+      "YawDeg": -116.0,
+      "Scale": 0.96,
+      "ModelRadius": 4.998712302622133,
+      "HeightAboveBed": 3.0256982399999997,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_09_Part2",
+      "Court": "Court_09",
+      "Zone": "Rootmaze",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        -162.6,
+        -54.96,
+        296
+      ],
+      "YawDeg": -203.0,
+      "Scale": 0.97,
+      "ModelRadius": 4.5653284321121355,
+      "HeightAboveBed": 3.4432381,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_10_Part1",
+      "Court": "Court_10",
+      "Zone": "Rootmaze",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        53,
+        -54.96,
+        334
+      ],
+      "YawDeg": -31.0,
+      "Scale": 1.12,
+      "ModelRadius": 5.2527503546037035,
+      "HeightAboveBed": 3.9756976,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_11_Part1",
+      "Court": "Court_11",
+      "Zone": "Rootmaze",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        278,
+        -54.96,
+        208
+      ],
+      "YawDeg": 105.5,
+      "Scale": 1.06,
+      "ModelRadius": 5.506911500811938,
+      "HeightAboveBed": 3.34087514,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_12_Part1",
+      "Court": "Court_12",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        243.3505,
+        -124.96,
+        493.49
+      ],
+      "YawDeg": -109.5,
+      "Scale": 1,
+      "ModelRadius": 4.702812816610449,
+      "HeightAboveBed": 3.54973,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_12_Part2",
+      "Court": "Court_12",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        231.0344,
+        -124.96,
+        497.6207
+      ],
+      "YawDeg": -174.5,
+      "Scale": 1,
+      "ModelRadius": 5.201991981898055,
+      "HeightAboveBed": 3.151769,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_12_Part3",
+      "Court": "Court_12",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_SteppedPavement_A",
+      "Position": [
+        233.6151,
+        -124.96,
+        484.8893
+      ],
+      "YawDeg": -77.5,
+      "Scale": 1,
+      "ModelRadius": 5.904796457248825,
+      "HeightAboveBed": 1.551097,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_13_Part1",
+      "Court": "Court_13",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        52.5,
+        -124.96,
+        462
+      ],
+      "YawDeg": 153.3,
+      "Scale": 1.0,
+      "ModelRadius": 4.702812816610449,
+      "HeightAboveBed": 3.54973,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_13_Part2",
+      "Court": "Court_13",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        63.5,
+        -124.96,
+        462
+      ],
+      "YawDeg": 243.3,
+      "Scale": 0.93,
+      "ModelRadius": 4.846252543165192,
+      "HeightAboveBed": 2.93114517,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_14_Part1",
+      "Court": "Court_14",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        -314.5,
+        -124.96,
+        371
+      ],
+      "YawDeg": -9.5,
+      "Scale": 1.02,
+      "ModelRadius": 4.7944690729426584,
+      "HeightAboveBed": 3.6207246,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_14_Part2",
+      "Court": "Court_14",
+      "Zone": "DeepGrotto",
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        -306.8,
+        -124.96,
+        371
+      ],
+      "YawDeg": 15.5,
+      "Scale": 0.65,
+      "ModelRadius": 1.980378,
+      "HeightAboveBed": 2.457,
+      "Role": "MineralAccent",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_15_Part1",
+      "Court": "Court_15",
+      "Zone": "SaltglassReach",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        332,
+        -47.96,
+        -290
+      ],
+      "YawDeg": 14.0,
+      "Scale": 0.94,
+      "ModelRadius": 4.8970724629841715,
+      "HeightAboveBed": 2.9626628599999996,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_16_Part1",
+      "Court": "Court_16",
+      "Zone": "SaltglassReach",
+      "Template": "Terrain_Scenic_SteppedPavement_A",
+      "Position": [
+        298,
+        -47.96,
+        -201
+      ],
+      "YawDeg": 71.6,
+      "Scale": 0.91,
+      "ModelRadius": 5.384164776096431,
+      "HeightAboveBed": 1.41149827,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": false
+    },
+    {
+      "Id": "Court_17_Part1",
+      "Court": "Court_17",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        536,
+        -124.96,
+        195
+      ],
+      "YawDeg": -183.9,
+      "Scale": 1.1,
+      "ModelRadius": 5.161094098271494,
+      "HeightAboveBed": 3.904703,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_18_Part1",
+      "Court": "Court_18",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        99,
+        -124.96,
+        562
+      ],
+      "YawDeg": -169.4,
+      "Scale": 0.92,
+      "ModelRadius": 4.336187791281613,
+      "HeightAboveBed": 3.2657516,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_19_Part1",
+      "Court": "Court_19",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        527,
+        -124.96,
+        166
+      ],
+      "YawDeg": 171.2,
+      "Scale": 0.92,
+      "ModelRadius": 4.795432623346211,
+      "HeightAboveBed": 2.89962748,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_20_Part1",
+      "Court": "Court_20",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        -223,
+        -124.96,
+        523
+      ],
+      "YawDeg": -104.1,
+      "Scale": 0.83,
+      "ModelRadius": 4.3380533449753855,
+      "HeightAboveBed": 2.6159682699999998,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_21_Part1",
+      "Court": "Court_21",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        284,
+        -124.96,
+        488
+      ],
+      "YawDeg": -85.1,
+      "Scale": 0.83,
+      "ModelRadius": 3.923734637786673,
+      "HeightAboveBed": 2.9462759,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_22_Part1",
+      "Court": "Court_22",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        256,
+        -124.96,
+        407
+      ],
+      "YawDeg": -75.2,
+      "Scale": 1.1,
+      "ModelRadius": 5.710191180087861,
+      "HeightAboveBed": 3.4669459000000002,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_23_Part1",
+      "Court": "Court_23",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        34,
+        -124.96,
+        565
+      ],
+      "YawDeg": -92.5,
+      "Scale": 1.1,
+      "ModelRadius": 5.161094098271494,
+      "HeightAboveBed": 3.904703,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_24_Part1",
+      "Court": "Court_24",
+      "Zone": "SunlitShelf",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        -187,
+        -26.96,
+        177
+      ],
+      "YawDeg": -64.5,
+      "Scale": 1.04,
+      "ModelRadius": 4.886125329274868,
+      "HeightAboveBed": 3.6917192,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_25_Part1",
+      "Court": "Court_25",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        282,
+        -124.96,
+        462
+      ],
+      "YawDeg": -77.9,
+      "Scale": 0.83,
+      "ModelRadius": 4.3380533449753855,
+      "HeightAboveBed": 2.6159682699999998,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_26_Part1",
+      "Court": "Court_26",
+      "Zone": "Rootmaze",
+      "Template": "Terrain_Scenic_CollapsedWall_A",
+      "Position": [
+        -179,
+        -54.96,
+        326
+      ],
+      "YawDeg": -94.2,
+      "Scale": 1.1,
+      "ModelRadius": 5.710191180087861,
+      "HeightAboveBed": 3.4669459000000002,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_27_Part1",
+      "Court": "Court_27",
+      "Zone": "DeepGrotto",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        -256,
+        -124.96,
+        438
+      ],
+      "YawDeg": -60.3,
+      "Scale": 1.04,
+      "ModelRadius": 4.886125329274868,
+      "HeightAboveBed": 3.6917192,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_28_Part1",
+      "Court": "Court_28",
+      "Zone": "Rootmaze",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        310,
+        -54.96,
+        115
+      ],
+      "YawDeg": -77.3,
+      "Scale": 0.92,
+      "ModelRadius": 4.336187791281613,
+      "HeightAboveBed": 3.2657516,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    },
+    {
+      "Id": "Court_29_Part1",
+      "Court": "Court_29",
+      "Zone": "Rootmaze",
+      "Template": "Terrain_Scenic_FoundationPlinths_A",
+      "Position": [
+        43,
+        -54.96,
+        373
+      ],
+      "YawDeg": -115.6,
+      "Scale": 0.83,
+      "ModelRadius": 3.923734637786673,
+      "HeightAboveBed": 2.9462759,
+      "Role": "Architecture",
+      "VerticalLayerPreviewOnly": true
+    }
+  ],
+  "Status": "Offline source-authored art preview. Actual collider/navigation/creature admission required, no live game mutations.",
+  "CandidateCount": 115,
+  "ActualClearRayEligibleCount": 110,
+  "ExtraSelectedCount": 13,
+  "PredictedSparseCameraRemaining": [
+    "RouteCamera_8",
+    "RouteCamera_18",
+    "RouteCamera_23",
+    "RouteCamera_26",
+    "RouteCamera_27",
+    "RouteCamera_30",
+    "RouteCamera_35",
+    "RouteCamera_36",
+    "RouteCamera_38",
+    "RouteCamera_39",
+    "RouteCamera_40",
+    "RouteCamera_41",
+    "RouteCamera_42",
+    "RouteCamera_44",
+    "RouteCamera_45"
+  ],
+  "PredictionCaveat": "Actual scene ray-tested preplacement empty sightlines only; final actual mesh-group visibility measured separately. Unchanged source gameplay/nav."
+}

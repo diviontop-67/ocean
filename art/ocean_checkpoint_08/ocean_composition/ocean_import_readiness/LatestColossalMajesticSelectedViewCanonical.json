@@ -1,0 +1,490 @@
+{
+  "ExactWholePlanSHA256": "19bf35d218ba0f7ccb79561cd40434cb60b6177b63797fb077b174c20b2539da",
+  "NativeVerified": false,
+  "SourceOnly": true,
+  "Views": [
+    {
+      "Actor": [
+        -2.0192,
+        -18,
+        175
+      ],
+      "ActorLegal": true,
+      "ActorReason": "StormglassBasin",
+      "Camera": [
+        10.1051,
+        -15.75,
+        168
+      ],
+      "CameraWaterSegmentLegal": true,
+      "Edges": [
+        {
+          "From": [
+            0,
+            -18,
+            175
+          ],
+          "Reason": "StormglassBasin",
+          "Stage1Legal": true,
+          "To": [
+            -2.019237995147705,
+            -18,
+            175
+          ]
+        }
+      ],
+      "Frame": "GUPPY-01",
+      "Half": [
+        7.023672103881836,
+        3.200000047683716,
+        7.023672103881836
+      ],
+      "Id": "Sunlit_CrownMajestic_61",
+      "Target": [
+        -28,
+        -17.2,
+        190
+      ],
+      "View": "Sunlit_CrownMajestic"
+    },
+    {
+      "Actor": [
+        210.7052,
+        -18,
+        74.1649
+      ],
+      "ActorLegal": true,
+      "ActorReason": "StormglassBasin",
+      "Camera": [
+        224.2281,
+        -15.75,
+        70.5414
+      ],
+      "CameraWaterSegmentLegal": true,
+      "Edges": [
+        {
+          "From": [
+            208.1979217529297,
+            -18,
+            74.79169464111328
+          ],
+          "Reason": "StormglassBasin",
+          "Stage1Legal": true,
+          "To": [
+            210.70518493652344,
+            -18,
+            74.16487884521484
+          ]
+        }
+      ],
+      "Frame": "GUPPY-01",
+      "Half": [
+        7.023672103881836,
+        3.200000047683716,
+        7.023672103881836
+      ],
+      "Id": "Sunlit_GroveMajestic_23",
+      "Target": [
+        174,
+        -18.5,
+        84
+      ],
+      "View": "Sunlit_GroveMajestic"
+    },
+    {
+      "Actor": [
+        -0.5689,
+        -20,
+        172.1296
+      ],
+      "ActorLegal": true,
+      "ActorReason": "StormglassBasin",
+      "Camera": [
+        -14.0918,
+        -17.75,
+        168.5061
+      ],
+      "CameraWaterSegmentLegal": true,
+      "Edges": [
+        {
+          "From": [
+            0,
+            -20,
+            172.1295928955078
+          ],
+          "Reason": "StormglassBasin",
+          "Stage1Legal": true,
+          "To": [
+            -0.5688847303390503,
+            -20,
+            172.1295928955078
+          ]
+        }
+      ],
+      "Frame": "GUPPY-01",
+      "Half": [
+        7.023672103881836,
+        3.200000047683716,
+        7.023672103881836
+      ],
+      "Id": "Sunlit_SeaStackMajestic_7",
+      "Target": [
+        40,
+        -18.7,
+        183
+      ],
+      "View": "Sunlit_SeaStackMajestic"
+    },
+    {
+      "Actor": [
+        245.2607,
+        -42,
+        208.5763
+      ],
+      "ActorLegal": true,
+      "ActorReason": "StormglassBasin",
+      "Camera": [
+        231.7378,
+        -39.75,
+        212.1998
+      ],
+      "CameraWaterSegmentLegal": true,
+      "Edges": [
+        {
+          "From": [
+            249.8772735595703,
+            -42,
+            206.90281677246094
+          ],
+          "Reason": "StormglassBasin",
+          "Stage1Legal": true,
+          "To": [
+            245.2607421875,
+            -42,
+            208.57630920410156
+          ]
+        }
+      ],
+      "Frame": "TORTOISE-03",
+      "Half": [
+        10.604326248168945,
+        4.199999809265137,
+        10.604326248168945
+      ],
+      "Id": "Root_ColossalSpire_71",
+      "Target": [
+        281,
+        -40.1,
+        199
+      ],
+      "View": "Root_ColossalSpire"
+    },
+    {
+      "Actor": [
+        273.7037,
+        -35,
+        -267.059
+      ],
+      "ActorLegal": true,
+      "ActorReason": "SaltglassReach",
+      "Camera": [
+        260.1807,
+        -32.75,
+        -263.4356
+      ],
+      "CameraWaterSegmentLegal": true,
+      "Edges": [
+        {
+          "From": [
+            275.4012145996094,
+            -35,
+            -266.64501953125
+          ],
+          "Reason": "SaltglassReach",
+          "Stage1Legal": true,
+          "To": [
+            273.7037048339844,
+            -35,
+            -267.0590515136719
+          ]
+        }
+      ],
+      "Frame": "MANTA-02",
+      "Half": [
+        9.10224723815918,
+        2.5,
+        9.10224723815918
+      ],
+      "Id": "Salt_WreckAndCoral_17",
+      "Target": [
+        322,
+        -38.8,
+        -280
+      ],
+      "View": "Salt_WreckAndCoral"
+    },
+    {
+      "Actor": [
+        307.225,
+        -116,
+        457.5
+      ],
+      "ActorLegal": true,
+      "ActorReason": "StormglassBasin",
+      "Camera": [
+        295.1007,
+        -113.75,
+        464.5
+      ],
+      "CameraWaterSegmentLegal": true,
+      "Edges": [
+        {
+          "From": [
+            305.3522033691406,
+            -116,
+            458.1589660644531
+          ],
+          "Reason": "StormglassBasin",
+          "Stage1Legal": true,
+          "To": [
+            307.2250061035156,
+            -116,
+            457.5
+          ]
+        }
+      ],
+      "Frame": "KRAKEN-04",
+      "Half": [
+        11.86190414428711,
+        4.199999809265137,
+        11.86190414428711
+      ],
+      "Id": "Deep_FossilVault_29",
+      "Target": [
+        341,
+        -113.8,
+        438
+      ],
+      "View": "Deep_FossilVault"
+    },
+    {
+      "Actor": [
+        504.3015,
+        -109,
+        180.6985
+      ],
+      "ActorLegal": true,
+      "ActorReason": "StormglassBasin",
+      "Camera": [
+        494.402,
+        -106.75,
+        190.598
+      ],
+      "CameraWaterSegmentLegal": true,
+      "Edges": [
+        {
+          "From": [
+            495.8703308105469,
+            -109,
+            189.43626403808594
+          ],
+          "Reason": "StormglassBasin",
+          "Stage1Legal": true,
+          "To": [
+            504.301513671875,
+            -109,
+            180.698486328125
+          ]
+        }
+      ],
+      "Frame": "KRAKEN-04",
+      "Half": [
+        11.86190414428711,
+        4.199999809265137,
+        11.86190414428711
+      ],
+      "Id": "Deep_ThermalDistrict_87",
+      "Target": [
+        534,
+        -110.3,
+        151
+      ],
+      "View": "Deep_ThermalDistrict"
+    },
+    {
+      "Actor": [
+        -15,
+        -101,
+        552
+      ],
+      "ActorLegal": true,
+      "ActorReason": "StormglassBasin",
+      "Camera": [
+        -1,
+        -98.75,
+        552
+      ],
+      "CameraWaterSegmentLegal": true,
+      "Edges": [
+        {
+          "From": [
+            47.3540153503418,
+            -101,
+            522.9014892578125
+          ],
+          "Reason": "StormglassBasin",
+          "Stage1Legal": true,
+          "To": [
+            -15,
+            -101,
+            552
+          ]
+        }
+      ],
+      "Frame": "KRAKEN-04",
+      "Half": [
+        11.86190414428711,
+        4.199999809265137,
+        11.86190414428711
+      ],
+      "Id": "Deep_SeamountGrotto_91",
+      "Target": [
+        -57,
+        -110,
+        552
+      ],
+      "View": "Deep_SeamountGrotto"
+    },
+    {
+      "Actor": [
+        289.2807,
+        -105,
+        345.7193
+      ],
+      "ActorLegal": true,
+      "ActorReason": "StormglassBasin",
+      "Camera": [
+        279.3812,
+        -102.75,
+        355.6188
+      ],
+      "CameraWaterSegmentLegal": true,
+      "Edges": [
+        {
+          "From": [
+            279.6099853515625,
+            -105,
+            345.71929931640625
+          ],
+          "Reason": "StormglassBasin",
+          "Stage1Legal": true,
+          "To": [
+            289.28070068359375,
+            -105,
+            345.71929931640625
+          ]
+        }
+      ],
+      "Frame": "KRAKEN-04",
+      "Half": [
+        11.86190414428711,
+        4.199999809265137,
+        11.86190414428711
+      ],
+      "Id": "Deep_PillowBasalt_43",
+      "Target": [
+        331,
+        -116,
+        304
+      ],
+      "View": "Deep_PillowBasalt"
+    },
+    {
+      "Actor": [
+        -218.235,
+        -113,
+        417.8741
+      ],
+      "ActorLegal": true,
+      "ActorReason": "StormglassBasin",
+      "Camera": [
+        -221.8585,
+        -110.75,
+        404.3511
+      ],
+      "CameraWaterSegmentLegal": true,
+      "Edges": [
+        {
+          "From": [
+            -223.1670684814453,
+            -113,
+            417.16949462890625
+          ],
+          "Reason": "StormglassBasin",
+          "Stage1Legal": true,
+          "To": [
+            -218.23504638671875,
+            -113,
+            417.87408447265625
+          ]
+        }
+      ],
+      "Frame": "KRAKEN-04",
+      "Half": [
+        11.86190414428711,
+        4.199999809265137,
+        11.86190414428711
+      ],
+      "Id": "Deep_ColossalCrystalCrown_95",
+      "Target": [
+        -204,
+        -100.37439964294433,
+        471
+      ],
+      "View": "Deep_ColossalCrystalCrown"
+    },
+    {
+      "Actor": [
+        200,
+        -15,
+        40
+      ],
+      "ActorLegal": true,
+      "ActorReason": "StormglassBasin",
+      "Camera": [
+        183,
+        -18,
+        37
+      ],
+      "CameraWaterSegmentLegal": true,
+      "Edges": [
+        {
+          "From": [
+            213.27413940429688,
+            -15,
+            47.65815734863281
+          ],
+          "Reason": "StormglassBasin",
+          "Stage1Legal": true,
+          "To": [
+            200,
+            -15,
+            40
+          ]
+        }
+      ],
+      "Frame": "GUPPY-01",
+      "Half": [
+        7.023672103881836,
+        3.200000047683716,
+        7.023672103881836
+      ],
+      "Target": [
+        198,
+        -17,
+        78
+      ],
+      "View": "Sunlit_LivingShelf_ActualSchool"
+    }
+  ]
+}

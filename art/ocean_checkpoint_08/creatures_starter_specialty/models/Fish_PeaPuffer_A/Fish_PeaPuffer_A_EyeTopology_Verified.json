@@ -1,0 +1,62 @@
+{
+  "file": "Fish_PeaPuffer_A.glb",
+  "sha256": "47763e8eda78a6f2372c5ff92a9be3965bfc47ac9bfcedd678c6044078045f86",
+  "actualSkinnedMeshes": 1,
+  "atlasEyeTriangles": 448,
+  "sharedSkullEyePositions": 64,
+  "nativeStudioVerified": false,
+  "eyes": [
+    {
+      "side": 1,
+      "sourceBoundaryCount": 32,
+      "visibility": {
+        "outward": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        }
+      }
+    },
+    {
+      "side": -1,
+      "sourceBoundaryCount": 32,
+      "visibility": {
+        "outward": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "threeQuarter": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "side": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        },
+        "front": {
+          "visible": 224,
+          "sampled": 224,
+          "fraction": 1.0
+        }
+      }
+    }
+  ]
+}

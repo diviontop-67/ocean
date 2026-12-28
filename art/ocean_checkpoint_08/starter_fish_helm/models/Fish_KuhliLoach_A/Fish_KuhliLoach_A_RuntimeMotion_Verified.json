@@ -1,0 +1,31 @@
+{
+  "OriginalFull320BlenderReferenceMaxRadiusDifferenceStuds": null,
+  "species": "KUHLI_LOACH",
+  "variant": "Fish_KuhliLoach_A.glb",
+  "sha256": "8539ee64155544fdabf6f0f97b8368c8a52d3a8568c2c298d0c34834d5d60f28",
+  "runtimeMotionSourceSha": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 1.4895934901495302,
+  "limitRadius": 1.4866068747318506,
+  "maxSampledVertical": 0.2686521552301703,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "Unintegrated art candidate; exact existing PEBBLEFIN runtime fallback for geometry benchmark only, no profile or gameplay activation",
+  "ActualFreshBlenderFullEvaluationCrossChecks": 10,
+  "MaxAllVertexSkinMatrixVsActualBlenderDifferenceStuds": 4.427125122527916e-07,
+  "ExactImportedVertexWeights": 7269,
+  "ActualImportedBoneCount": 14,
+  "SkinBenchmarkMethod": "Actual imported rest matrix/weights + exact fallback rotations, 320 independent full skin poses; actual Blender armature modifier full-mesh independently matches every state at one phase."
+}

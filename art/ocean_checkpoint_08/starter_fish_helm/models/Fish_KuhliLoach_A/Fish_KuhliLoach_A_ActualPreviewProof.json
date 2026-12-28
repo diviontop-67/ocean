@@ -1,0 +1,10 @@
+{
+  "Family": "KUHLI_LOACH",
+  "ActualNearGLB": "models/Fish_KuhliLoach_A/Fish_KuhliLoach_A.glb",
+  "ExactNearGLBSHA256": "8539ee64155544fdabf6f0f97b8368c8a52d3a8568c2c298d0c34834d5d60f28",
+  "ImagePath": "models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_Beauty.png",
+  "ImageSHA256": "880cd7b43f96084f9412ba04d60026c7a449746fd441d80da9974de2208bf5dc",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

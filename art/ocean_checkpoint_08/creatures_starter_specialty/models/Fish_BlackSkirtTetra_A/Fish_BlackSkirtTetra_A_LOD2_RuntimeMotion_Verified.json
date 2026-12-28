@@ -1,0 +1,26 @@
+{
+  "species": "BLACKSKIRTTETRA",
+  "variant": "Fish_BlackSkirtTetra_A_LOD2.glb",
+  "sha256": "a0028d170155575e2a7b88b6b15483965228fa2475541f5f8a49b8594700e828",
+  "runtimeMotionSourceSha": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 1.4918964805048893,
+  "limitRadius": 1.8054362353736007,
+  "maxSampledVertical": 1.0025441390477554,
+  "plateAnchorMaxError": 0.0,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "Unintegrated visual-only species; using existing runtime fallback for geometry benchmark only"
+}

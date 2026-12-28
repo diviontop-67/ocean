@@ -1,0 +1,75 @@
+{
+  "triangles": 1700,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 2,
+  "animations": [
+    "Fish_MarbledHatchetfish_A_Active",
+    "Fish_MarbledHatchetfish_A_Cruise",
+    "Fish_MarbledHatchetfish_A_Escape",
+    "Fish_MarbledHatchetfish_A_Recovery",
+    "Fish_MarbledHatchetfish_A_Restraint",
+    "Fish_MarbledHatchetfish_A_Stunned",
+    "Fish_MarbledHatchetfish_A_Tell"
+  ],
+  "bytes": 379044,
+  "sha256": "f3db3d15d8edb1a676f2117a1a8da6948afd112da09d6fea6f46768d15d3328b",
+  "variant": "Fish_MarbledHatchetfish_A_LOD1",
+  "restBounds": {
+    "min": [
+      -1.1399999856948853,
+      -0.563567042350769,
+      -0.5629974603652954
+    ],
+    "max": [
+      1.1399999856948853,
+      0.563567042350769,
+      0.3123599886894226
+    ],
+    "dimensions": [
+      2.2799999713897705,
+      1.127134084701538,
+      0.875357449054718
+    ]
+  },
+  "periods": {
+    "Fish_MarbledHatchetfish_A_Cruise": 0.5333333333333333,
+    "Fish_MarbledHatchetfish_A_Tell": 0.9,
+    "Fish_MarbledHatchetfish_A_Active": 0.4666666666666667,
+    "Fish_MarbledHatchetfish_A_Escape": 0.43333333333333335,
+    "Fish_MarbledHatchetfish_A_Recovery": 0.7666666666666667,
+    "Fish_MarbledHatchetfish_A_Stunned": 0.9,
+    "Fish_MarbledHatchetfish_A_Restraint": 0.6666666666666666
+  },
+  "sourceMethod": "Carnegiella strigata marbled freshwater hatchetfish, FishBase and real profile photo: straight upper spine, conspicuous deep anterior ventral keel, long wing-like high pectorals, silver-cream/dark marble bands. Original stylized source art.",
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        0.9364316463470459,
+        0.13381576538085938,
+        0.1064596101641655
+      ],
+      "outwardNormal": [
+        0.2885052263736725,
+        0.8174389600753784,
+        0.4985561668872833
+      ],
+      "sharedBoundaryVertexCount": 20
+    },
+    {
+      "surfacePoint": [
+        0.9364316463470459,
+        -0.13381576538085938,
+        0.1064596101641655
+      ],
+      "outwardNormal": [
+        0.2885052263736725,
+        -0.8174389600753784,
+        0.4985561668872833
+      ],
+      "sharedBoundaryVertexCount": 20
+    }
+  ]
+}

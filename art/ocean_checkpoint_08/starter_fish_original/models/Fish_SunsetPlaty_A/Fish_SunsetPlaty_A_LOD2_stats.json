@@ -1,0 +1,76 @@
+{
+  "triangles": 1140,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_SunsetPlaty_A_Active",
+    "Fish_SunsetPlaty_A_Cruise",
+    "Fish_SunsetPlaty_A_Escape",
+    "Fish_SunsetPlaty_A_Recovery",
+    "Fish_SunsetPlaty_A_Restraint",
+    "Fish_SunsetPlaty_A_Stunned",
+    "Fish_SunsetPlaty_A_Tell"
+  ],
+  "bytes": 276676,
+  "sha256": "970d300b275f4a672d7d9b4d5c5ded7fedd899b01670a4e7c0f17f06e7f99bca",
+  "variant": "Fish_SunsetPlaty_A_LOD2",
+  "restBounds": {
+    "min": [
+      -1.475000023841858,
+      -0.4187025725841522,
+      -0.6203259825706482
+    ],
+    "max": [
+      1.475000023841858,
+      0.4187025725841522,
+      0.7552000284194946
+    ],
+    "dimensions": [
+      2.950000047683716,
+      0.8374051451683044,
+      1.3755260109901428
+    ]
+  },
+  "periods": {
+    "Fish_SunsetPlaty_A_Cruise": 0.5666666666666667,
+    "Fish_SunsetPlaty_A_Tell": 0.9333333333333333,
+    "Fish_SunsetPlaty_A_Active": 0.4666666666666667,
+    "Fish_SunsetPlaty_A_Escape": 0.43333333333333335,
+    "Fish_SunsetPlaty_A_Recovery": 0.7666666666666667,
+    "Fish_SunsetPlaty_A_Stunned": 0.9333333333333333,
+    "Fish_SunsetPlaty_A_Restraint": 0.6666666666666666
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.0547455549240112,
+        0.22410166263580322,
+        0.12575897574424744
+      ],
+      "outwardNormal": [
+        0.28536251187324524,
+        0.9117634892463684,
+        0.29539069533348083
+      ],
+      "sharedBoundaryVertexCount": 12
+    },
+    {
+      "surfacePoint": [
+        1.0547455549240112,
+        -0.22410166263580322,
+        0.12575897574424744
+      ],
+      "outwardNormal": [
+        0.28536251187324524,
+        -0.9117634892463684,
+        0.29539069533348083
+      ],
+      "sharedBoundaryVertexCount": 12
+    }
+  ],
+  "originalReference": "FishBase Xiphophorus maculatus compact deep body no sword, diverse bred colors https://www.fishbase.se/summary/Xiphophorus-maculatus",
+  "noPBRScaleTexture": true
+}

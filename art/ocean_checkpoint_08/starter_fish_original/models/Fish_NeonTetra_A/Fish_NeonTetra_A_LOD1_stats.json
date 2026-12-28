@@ -1,0 +1,76 @@
+{
+  "triangles": 1556,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_NeonTetra_A_Active",
+    "Fish_NeonTetra_A_Cruise",
+    "Fish_NeonTetra_A_Escape",
+    "Fish_NeonTetra_A_Recovery",
+    "Fish_NeonTetra_A_Restraint",
+    "Fish_NeonTetra_A_Stunned",
+    "Fish_NeonTetra_A_Tell"
+  ],
+  "bytes": 307816,
+  "sha256": "19c71ad4f1f90aa3be8b1cbd4a15f736cf2898a79ddaf239ce8bed2841425df4",
+  "variant": "Fish_NeonTetra_A_LOD1",
+  "restBounds": {
+    "min": [
+      -1.2733491659164429,
+      -0.28855445981025696,
+      -0.36465001106262207
+    ],
+    "max": [
+      1.274999976158142,
+      0.28855445981025696,
+      0.5048999786376953
+    ],
+    "dimensions": [
+      2.548349142074585,
+      0.5771089196205139,
+      0.8695499897003174
+    ]
+  },
+  "periods": {
+    "Fish_NeonTetra_A_Cruise": 0.4,
+    "Fish_NeonTetra_A_Tell": 0.7,
+    "Fish_NeonTetra_A_Active": 0.36666666666666664,
+    "Fish_NeonTetra_A_Escape": 0.3333333333333333,
+    "Fish_NeonTetra_A_Recovery": 0.5666666666666667,
+    "Fish_NeonTetra_A_Stunned": 0.7,
+    "Fish_NeonTetra_A_Restraint": 0.5
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        0.9084740877151489,
+        0.15684252977371216,
+        0.08839070796966553
+      ],
+      "outwardNormal": [
+        0.15530860424041748,
+        0.9321327805519104,
+        0.3271203339099884
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        0.9084740877151489,
+        -0.15684252977371216,
+        0.08839070796966553
+      ],
+      "outwardNormal": [
+        0.15530860424041748,
+        -0.9321327805519104,
+        0.3271203339099884
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ],
+  "originalReference": "FishBase Paracheirodon innesi, exact neon stripe, red posterior lower half, narrow fork and adipose https://www.fishbase.se/summary/10691",
+  "noPBRScaleTexture": true
+}

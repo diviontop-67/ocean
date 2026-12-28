@@ -1,0 +1,137 @@
+{
+  "file": "Fish_JuvenileKoi_A_LOD2.glb",
+  "sha256": "f956decee1c39e46751520e9d827c8b069b17c333a99b9a2e055815f92d9918f",
+  "triangles": 1800,
+  "largest_mesh": 1800,
+  "mesh_count": 1,
+  "bone_count": 18,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 3808,
+  "max_influences": 3,
+  "max_weight_error": 5.21540641784668e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 5400,
+  "rest_dims_Blender_X_Y_Z": [
+    3.0000001192092896,
+    1.20428466796875,
+    1.173020362854004
+  ],
+  "rest_min": [
+    -1.5000001192092896,
+    -0.602142333984375,
+    -0.51002037525177
+  ],
+  "rest_max": [
+    1.5,
+    0.602142333984375,
+    0.6629999876022339
+  ],
+  "actual_runtime_normalize": 0.9999999602635717,
+  "max_animated_radius": 1.5737690724518154,
+  "canonical_radius_limit": 1.7596590578859304,
+  "max_animated_vertical_half": 0.6630021666287516,
+  "embedded_images": 1,
+  "animations": [
+    {
+      "clip": "Fish_JuvenileKoi_A_Active_Fish_JuvenileKoi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        19.200000762939453
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.877946879258018,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.5682123259879817,
+      "pose_vertical_half_studs": 0.6629952524902323
+    },
+    {
+      "clip": "Fish_JuvenileKoi_A_Cruise_Fish_JuvenileKoi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        22.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5833041608691754,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.571440713588219,
+      "pose_vertical_half_studs": 0.6630012725591155
+    },
+    {
+      "clip": "Fish_JuvenileKoi_A_Escape_Fish_JuvenileKoi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        17.600000381469727
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.9404787053989205,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.5673572322334972,
+      "pose_vertical_half_studs": 0.6629949544670203
+    },
+    {
+      "clip": "Fish_JuvenileKoi_A_Recovery_Fish_JuvenileKoi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        30.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.31505293512257804,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.5731576719790765,
+      "pose_vertical_half_studs": 0.6630021666287516
+    },
+    {
+      "clip": "Fish_JuvenileKoi_A_Restraint_Fish_JuvenileKoi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        27.200000762939453
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.7363816674587254,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.5697977487305106,
+      "pose_vertical_half_studs": 0.6629972194434317
+    },
+    {
+      "clip": "Fish_JuvenileKoi_A_Stunned_Fish_JuvenileKoi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        36.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.07942225521500515,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.5737690724518154,
+      "pose_vertical_half_studs": 0.6630020474194667
+    },
+    {
+      "clip": "Fish_JuvenileKoi_A_Tell_Fish_JuvenileKoi_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        36.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.4732207266088385,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.5722554604627272,
+      "pose_vertical_half_studs": 0.6630007361173338
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

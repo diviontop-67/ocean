@@ -1,0 +1,427 @@
+{
+  "species": "PEAPUFFER",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_PeaPuffer_A.glb",
+      "sha256": "47763e8eda78a6f2372c5ff92a9be3965bfc47ac9bfcedd678c6044078045f86",
+      "triangles": 3536,
+      "largest_mesh": 3536,
+      "mesh_count": 1,
+      "bone_count": 12,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 10,
+      "weights_vertices": 5830,
+      "max_influences": 3,
+      "max_weight_error": 6.332993507385254e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 10608,
+      "rest_dims_Blender_X_Y_Z": [
+        2.450000047683716,
+        1.6072001457214355,
+        1.1809000372886658
+      ],
+      "rest_min": [
+        -1.225000023841858,
+        -0.8036001324653625,
+        -0.5806500315666199
+      ],
+      "rest_max": [
+        1.225000023841858,
+        0.803600013256073,
+        0.6002500057220459
+      ],
+      "actual_runtime_normalize": 0.9999999805372592,
+      "max_animated_radius": 1.2269192963161393,
+      "canonical_radius_limit": 1.6199459867538795,
+      "max_animated_vertical_half": 0.6002780082220348,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_PeaPuffer_A_Active_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.40814742977145263,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.6000574114360145
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Cruise_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.2666778783054882,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.600210893393324
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Escape_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.43869914975646457,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.5999475004731879
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Recovery_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            23.19999885559082
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.14386856207186854,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.6002182843691323
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Restraint_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.33694493118943564,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.6001677396313465
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Stunned_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.03617791334637619,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.6002780082220348
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Tell_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.2162480905360327,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.6001831772340429
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_PeaPuffer_A_LOD1.glb",
+      "sha256": "666b7fca3f7998d50c5e0412b2115e26e4155273379dd83460d61818a3c83b3d",
+      "triangles": 1900,
+      "largest_mesh": 1900,
+      "mesh_count": 1,
+      "bone_count": 12,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 10,
+      "weights_vertices": 3123,
+      "max_influences": 3,
+      "max_weight_error": 4.284083843231201e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 5700,
+      "rest_dims_Blender_X_Y_Z": [
+        2.449727773666382,
+        1.6072001457214355,
+        1.1809000372886658
+      ],
+      "rest_min": [
+        -1.224727749824524,
+        -0.8036001324653625,
+        -0.5806500315666199
+      ],
+      "rest_max": [
+        1.225000023841858,
+        0.803600013256073,
+        0.6002500057220459
+      ],
+      "actual_runtime_normalize": 1.000111125136656,
+      "max_animated_radius": 1.2270556617724742,
+      "canonical_radius_limit": 1.6199459867538795,
+      "max_animated_vertical_half": 0.6003447258820838,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_PeaPuffer_A_Active_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.4080476030633915,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2270556617724742,
+          "pose_vertical_half_studs": 0.6001241045779216
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Cruise_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.2666125312351466,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2270556617724742,
+          "pose_vertical_half_studs": 0.600277603593922
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Escape_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.43859204815718317,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2270556617724742,
+          "pose_vertical_half_studs": 0.6000141813990848
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Recovery_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            23.19999885559082
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.14383335358294544,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2270556617724742,
+          "pose_vertical_half_studs": 0.6002849953911974
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Restraint_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.3368628805565368,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2270556617724742,
+          "pose_vertical_half_studs": 0.6002344450356369
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Stunned_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.03616901716838459,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2270556617724742,
+          "pose_vertical_half_studs": 0.6003447258820838
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Tell_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.21619495943148948,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2270556617724742,
+          "pose_vertical_half_studs": 0.6002498843541395
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_PeaPuffer_A_LOD2.glb",
+      "sha256": "11fee5cf0c155ca0bbdeb8aaa6856a20840eeaf53b1c7ce159a3b177b7f8e996",
+      "triangles": 1156,
+      "largest_mesh": 1156,
+      "mesh_count": 1,
+      "bone_count": 12,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 10,
+      "weights_vertices": 1821,
+      "max_influences": 3,
+      "max_weight_error": 4.377216100692749e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 3468,
+      "rest_dims_Blender_X_Y_Z": [
+        2.450000047683716,
+        1.603285789489746,
+        1.1776143312454224
+      ],
+      "rest_min": [
+        -1.225000023841858,
+        -0.8016429543495178,
+        -0.5806500315666199
+      ],
+      "rest_max": [
+        1.225000023841858,
+        0.8016428351402283,
+        0.5969642996788025
+      ],
+      "actual_runtime_normalize": 0.9999999805372592,
+      "max_animated_radius": 1.2269192963161393,
+      "canonical_radius_limit": 1.6199459867538795,
+      "max_animated_vertical_half": 0.5969937327541871,
+      "embedded_images": 2,
+      "animations": [
+        {
+          "clip": "Fish_PeaPuffer_A_Active_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            15.199999809265137
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.40814742977145263,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.5967705729684913
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Cruise_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            16.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.2666778783054882,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.5969245317629497
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Escape_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.43869914975646457,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.5966608408195955
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Recovery_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            23.19999885559082
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.14386856207186854,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.5969320419480452
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Restraint_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            20.799999237060547
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.33694493118943564,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.5968810203731105
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Stunned_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.03617791334637619,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.5969937327541871
+        },
+        {
+          "clip": "Fish_PeaPuffer_A_Tell_Fish_PeaPuffer_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            28.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.2162480905360327,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.2269192963161393,
+          "pose_vertical_half_studs": 0.596896577185094
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.006630996707826853,
+      "lod_to_near_p95": 0.002392844296991825,
+      "max_error": 0.020861219614744186,
+      "p95_fraction_length": 0.002706529268500756
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.01602926291525364,
+      "lod_to_near_p95": 0.0031468842644244432,
+      "max_error": 0.04755840077996254,
+      "p95_fraction_length": 0.006542556291940261
+    }
+  ]
+}

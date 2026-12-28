@@ -1,0 +1,2507 @@
+{
+  "AssetMetadata": {
+    "Habitat_ReefGarden_A": {
+      "Radius": 4.05324,
+      "Height": 5.12975,
+      "MinY": -0.2,
+      "SHA256": "dabb066beca8747002c35bd7e44414ded76086220675a963f5d99581ae34e129",
+      "Path": "reef_and_lighting/models/Habitat_ReefGarden_A.glb",
+      "LOD1SHA256": "2ab78a9c2cde111c5cf09635ba27eb4bb4a3b3fd304b2969fc0e0345c0020848"
+    },
+    "Habitat_ReefGarden_B": {
+      "Radius": 3.94615,
+      "Height": 4.24232,
+      "MinY": -0.2,
+      "SHA256": "78d72311d1266d88750852b9f8c13fafd97213632130fde1eb9f232f5be320dd",
+      "Path": "reef_and_lighting/models/Habitat_ReefGarden_B.glb",
+      "LOD1SHA256": "2571cedab207b0f10746a4f0d3fa884f2970ef33afe73618cda191f9aa208b38"
+    },
+    "Habitat_ReefHead_A": {
+      "Radius": 3.9534,
+      "Height": 3.49508,
+      "MinY": -0.2,
+      "SHA256": "c058a9af2f17a9fb674cffac7e4f02f1a08cf61dee1367ceee94e37a6b342c8d",
+      "Path": "reef_and_lighting/models/Habitat_ReefHead_A.glb",
+      "LOD1SHA256": "5b4d378addfc1abcc50d9d9c22c164449b09ec8966d2854f7d8205d20d1540d0"
+    },
+    "Habitat_SeaKelp_A": {
+      "Radius": 3.1063,
+      "Height": 5.19,
+      "MinY": -0.15684,
+      "SHA256": "ba021b085cf0048c152749e4eaaa164dc2c6cdd6c7e12a1d3d76932f2f026f96",
+      "Path": "reef_and_lighting/models/Habitat_SeaKelp_A.glb",
+      "LOD1SHA256": "7d1c16cadeed9b532c73ba636426f0c2a817c55c0610a9b70759ded1813080ee"
+    },
+    "Habitat_FreshReeds_A": {
+      "Radius": 2.84275,
+      "Height": 3.28194,
+      "MinY": -0.12,
+      "SHA256": "1fb346fe61865f445e772ccac32fb53c51aa01baff12aa896fd07e9046c99a6d",
+      "Path": "reef_and_lighting/models/Habitat_FreshReeds_A.glb",
+      "LOD1SHA256": "f95aff5d8af53c86f329107aec35123623cc0d1e120b0f14d3d1ea4815d9baae"
+    },
+    "Habitat_ShelfGarden_A": {
+      "Radius": 3.58242,
+      "Height": 2.64063,
+      "MinY": -0.18,
+      "SHA256": "d589f2624058a79de134579c00bc2bcc8ed144869e600c49c02b7a52a111d881",
+      "Path": "reef_and_lighting/models/Habitat_ShelfGarden_A.glb",
+      "LOD1SHA256": "e9250f9f935125e585dbdfebd2ab3ca14f82dafb7b84b8e662cdeed5fffaf64a"
+    },
+    "Habitat_ShelfGarden_B": {
+      "Radius": 4.01616,
+      "Height": 1.99577,
+      "MinY": -0.18,
+      "SHA256": "e1b61bf96078b62930b3cc06e3dcf5112a904ba1f13d211b7d941172f1805702",
+      "Path": "reef_and_lighting/models/Habitat_ShelfGarden_B.glb",
+      "LOD1SHA256": "7a0cd406b7a77bfa0e925b8c2d7d82e9268a0f1cd650fbb4a5afd279182870be"
+    },
+    "Habitat_RootBed_A": {
+      "Radius": 3.91391,
+      "Height": 2.70604,
+      "MinY": -0.16,
+      "SHA256": "4bfee5100bd5ec972286fcffca6879226b9c14d3596796a2e54fa128757644f5",
+      "Path": "reef_and_lighting/models/Habitat_RootBed_A.glb",
+      "LOD1SHA256": "23eca14486f29fb441ef7dba35a75f1f9cc002e6a716e0177f019e40ddd6262d"
+    },
+    "Habitat_GrottoGarden_A": {
+      "Radius": 3.08763,
+      "Height": 3.82,
+      "MinY": -0.15381,
+      "SHA256": "18a8036818eefaba2382de9536fd573bef443a0a8876f9a1bb3a98407437b352",
+      "Path": "reef_and_lighting/models/Habitat_GrottoGarden_A.glb",
+      "LOD1SHA256": "38e63fcda0f1bd5066603d9736a56cd6e116727118dd4131d78958ad3b32380a"
+    },
+    "Habitat_GrottoGlow_A": {
+      "Radius": 2.86212,
+      "Height": 3.78,
+      "MinY": -0.17974,
+      "SHA256": "ebbb0f96d62f2598ed3c262dde6a53e60a20d8bf07798daffe9879ad1321479a",
+      "Path": "reef_and_lighting/models/Habitat_GrottoGlow_A.glb",
+      "LOD1SHA256": "52aedd62d05bbeddeb9deb1b74faa92cedd7b4299788bd2befe62156d94b4e08"
+    },
+    "Habitat_GiantClam_A": {
+      "Radius": 3.3524535400611466,
+      "Height": 4.005678176879883,
+      "MinY": -0.08000001311302185,
+      "Path": "ocean_fauna_props/models/Habitat_GiantClam_A.glb",
+      "SHA256": "8d5a4b158813718db706fedd911cd637100b15d38e321b5a4c7462174adf4322",
+      "LOD1SHA256": "b1ebabf9e08540291910510be4b94a3f5f0c5334421ce741104b2fe79ab6810b"
+    },
+    "Habitat_SpongeChimneys_A": {
+      "Radius": 2.926404550829994,
+      "Height": 3.6360580921173096,
+      "MinY": -0.08000001311302185,
+      "Path": "ocean_fauna_props/models/Habitat_SpongeChimneys_A.glb",
+      "SHA256": "4c122dbb4a325bc39e063f0623853827c0c6035be6fb3a9c8f3f013188cf5847",
+      "LOD1SHA256": "6f273cf87618d24629ec872825c8febef392135a63067dff7db9a9c8a2813f08"
+    }
+  },
+  "Groups": [
+    {
+      "Id": "NaturalGroup_01",
+      "View": "Sunlit_East_LivingShelf",
+      "Zone": "SunlitShelf",
+      "Center": [
+        236.71,
+        -26.96,
+        50.31
+      ],
+      "ReserveRadius": 9.693903524941149,
+      "MaxHeight": 1.0078638500000001,
+      "Side": 1,
+      "DepthLayer": "Near",
+      "DistanceForward": 34.19858216050079,
+      "Lateral": 18.9091823781854,
+      "ScaleTier": 0.7,
+      "NearestExistingDecorativeSite": 0,
+      "ExistingDecorativeAnchor": "SunlitShelf_ShelfGarden_A_03",
+      "Parts": [
+        {
+          "Template": "Habitat_ShelfGarden_B",
+          "Position": [
+            234.3453,
+            -26.96,
+            57.4967
+          ],
+          "Scale": 0.505,
+          "YawDeg": 480.2,
+          "Radius": 2.1281608000000003,
+          "Height": 1.0078638500000001,
+          "Id": "NaturalGroup_01_Part1"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 1
+    },
+    {
+      "Id": "NaturalGroup_02",
+      "View": "Sunlit_East_LivingShelf",
+      "Zone": "SunlitShelf",
+      "Center": [
+        177.9267188580324,
+        -26.96,
+        64.01461288324208
+      ],
+      "ReserveRadius": 5.795060469896461,
+      "MaxHeight": 2.2445354999999996,
+      "Side": -1,
+      "DepthLayer": "Mid",
+      "DistanceForward": 65,
+      "Lateral": -33,
+      "ScaleTier": 0.85,
+      "NearestExistingDecorativeSite": 30,
+      "Parts": [
+        {
+          "Template": "Habitat_ShelfGarden_A",
+          "Position": [
+            175.4002,
+            -26.96,
+            63.2151
+          ],
+          "Scale": 0.85,
+          "YawDeg": 69.6,
+          "Radius": 3.145057,
+          "Height": 2.2445354999999996,
+          "Id": "NaturalGroup_02_Part1"
+        },
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            180.4532,
+            -26.96,
+            64.8141
+          ],
+          "Scale": 0.6,
+          "YawDeg": 132.6,
+          "Radius": 1.8056500000000002,
+          "Height": 1.969164,
+          "Id": "NaturalGroup_02_Part2"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 2
+    },
+    {
+      "Id": "NaturalGroup_03",
+      "View": "Sunlit_West_Gardens",
+      "Zone": "SunlitShelf",
+      "Center": [
+        -124,
+        -26.96,
+        144
+      ],
+      "ReserveRadius": 12.155935918229586,
+      "MaxHeight": 2.1653165999999997,
+      "Side": 1,
+      "DepthLayer": "Mid",
+      "DistanceForward": 44.82962897694073,
+      "Lateral": 18.20176820503536,
+      "ScaleTier": 0.82,
+      "NearestExistingDecorativeSite": 15,
+      "ExistingSolidAnchor": "Court_06_Part1",
+      "Parts": [
+        {
+          "Template": "Habitat_ShelfGarden_A",
+          "Position": [
+            -117.6975,
+            -26.96,
+            150.5896
+          ],
+          "Scale": 0.82,
+          "YawDeg": 406.3,
+          "Radius": 3.0375844,
+          "Height": 2.1653165999999997,
+          "Id": "NaturalGroup_03_Part1"
+        },
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            -122.8832,
+            -26.96,
+            151.7495
+          ],
+          "Scale": 0.58,
+          "YawDeg": 460.8,
+          "Radius": 1.748795,
+          "Height": 1.9035251999999998,
+          "Id": "NaturalGroup_03_Part2"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 2
+    },
+    {
+      "Id": "NaturalGroup_04",
+      "View": "Rootmaze_AncientCourt",
+      "Zone": "Rootmaze",
+      "Center": [
+        -173.4,
+        -54.96,
+        296
+      ],
+      "ReserveRadius": 13.41750824637843,
+      "MaxHeight": 2.2189528,
+      "Side": 1,
+      "DepthLayer": "Mid",
+      "DistanceForward": 62.28493975468786,
+      "Lateral": 4.646641771742494,
+      "ScaleTier": 0.82,
+      "NearestExistingDecorativeSite": 15,
+      "ExistingSolidAnchor": "Court_09_Part1",
+      "Parts": [
+        {
+          "Template": "Habitat_RootBed_A",
+          "Position": [
+            -171.7853,
+            -54.96,
+            286.0217
+          ],
+          "Scale": 0.82,
+          "YawDeg": 279.2,
+          "Radius": 3.3094061999999997,
+          "Height": 2.2189528,
+          "Id": "NaturalGroup_04_Part1"
+        },
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            -167.3861,
+            -54.96,
+            289.9261
+          ],
+          "Scale": 0.58,
+          "YawDeg": 333.7,
+          "Radius": 1.748795,
+          "Height": 1.9035251999999998,
+          "Id": "NaturalGroup_04_Part2"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 2
+    },
+    {
+      "Id": "NaturalGroup_05",
+      "View": "DeepGrotto_GlowingGeode",
+      "Zone": "DeepGrotto",
+      "Center": [
+        -173.7,
+        -124.96,
+        398.7
+      ],
+      "ReserveRadius": 6.7769532,
+      "MaxHeight": 4.1958,
+      "Side": 1,
+      "DepthLayer": "Near",
+      "DistanceForward": 28,
+      "Lateral": 20,
+      "ScaleTier": 1,
+      "NearestExistingDecorativeSite": 109.2,
+      "Parts": [
+        {
+          "Template": "Habitat_GrottoGlow_A",
+          "Position": [
+            -173.6217,
+            -124.96,
+            402.1991
+          ],
+          "Scale": 1.11,
+          "YawDeg": 88.7,
+          "Radius": 3.2769532000000003,
+          "Height": 4.1958,
+          "Id": "NaturalGroup_05_Part1"
+        },
+        {
+          "Template": "Habitat_GrottoGarden_A",
+          "Position": [
+            -176.7695,
+            -124.96,
+            397.0183
+          ],
+          "Scale": 0.68,
+          "YawDeg": 241.7,
+          "Radius": 2.1995884,
+          "Height": 2.5976,
+          "Id": "NaturalGroup_05_Part2"
+        },
+        {
+          "Template": "Habitat_GrottoGlow_A",
+          "Position": [
+            -170.7088,
+            -124.96,
+            396.8826
+          ],
+          "Scale": 0.74,
+          "YawDeg": 34.7,
+          "Radius": 2.2179688,
+          "Height": 2.7971999999999997,
+          "Id": "NaturalGroup_05_Part3"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 3
+    },
+    {
+      "Id": "NaturalGroup_06",
+      "View": "DeepGrotto_GlowingGeode",
+      "Zone": "DeepGrotto",
+      "Center": [
+        -150.7,
+        -124.96,
+        410.7
+      ],
+      "ReserveRadius": 6.749382600000001,
+      "MaxHeight": 3.8964,
+      "Side": 1,
+      "DepthLayer": "Mid",
+      "DistanceForward": 52,
+      "Lateral": 30,
+      "ScaleTier": 1,
+      "NearestExistingDecorativeSite": 109.3,
+      "Parts": [
+        {
+          "Template": "Habitat_GrottoGarden_A",
+          "Position": [
+            -150.0753,
+            -124.96,
+            414.1438
+          ],
+          "Scale": 1.02,
+          "YawDeg": 79.7,
+          "Radius": 3.2493826,
+          "Height": 3.8964,
+          "Id": "NaturalGroup_06_Part1"
+        },
+        {
+          "Template": "Habitat_GrottoGlow_A",
+          "Position": [
+            -153.9948,
+            -124.96,
+            409.5191
+          ],
+          "Scale": 0.68,
+          "YawDeg": 232.7,
+          "Radius": 2.0462416,
+          "Height": 2.5704000000000002,
+          "Id": "NaturalGroup_06_Part2"
+        },
+        {
+          "Template": "Habitat_GrottoGarden_A",
+          "Position": [
+            -148.03,
+            -124.96,
+            408.4371
+          ],
+          "Scale": 0.74,
+          "YawDeg": 25.7,
+          "Radius": 2.3848462,
+          "Height": 2.8268,
+          "Id": "NaturalGroup_06_Part3"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 3
+    },
+    {
+      "Id": "NaturalGroup_07",
+      "View": "DeepGrotto_AncientShoulder",
+      "Zone": "DeepGrotto",
+      "Center": [
+        262.7,
+        -124.96,
+        417.5
+      ],
+      "ReserveRadius": 6.7769532,
+      "MaxHeight": 4.1958,
+      "Side": -1,
+      "DepthLayer": "Near",
+      "DistanceForward": 28,
+      "Lateral": -11,
+      "ScaleTier": 1,
+      "NearestExistingDecorativeSite": 19.0,
+      "Parts": [
+        {
+          "Template": "Habitat_GrottoGlow_A",
+          "Position": [
+            264.3832,
+            -124.96,
+            420.5687
+          ],
+          "Scale": 1.11,
+          "YawDeg": 61.3,
+          "Radius": 3.2769532000000003,
+          "Height": 4.1958,
+          "Id": "NaturalGroup_07_Part1"
+        },
+        {
+          "Template": "Habitat_GrottoGarden_A",
+          "Position": [
+            259.2008,
+            -124.96,
+            417.4234
+          ],
+          "Scale": 0.68,
+          "YawDeg": 214.3,
+          "Radius": 2.1995884,
+          "Height": 2.5976,
+          "Id": "NaturalGroup_07_Part2"
+        },
+        {
+          "Template": "Habitat_GrottoGlow_A",
+          "Position": [
+            264.5159,
+            -124.96,
+            414.5079
+          ],
+          "Scale": 0.74,
+          "YawDeg": 7.3,
+          "Radius": 2.2179688,
+          "Height": 2.7971999999999997,
+          "Id": "NaturalGroup_07_Part3"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 3
+    },
+    {
+      "Id": "NaturalGroup_08",
+      "View": "DeepGrotto_AncientShoulder",
+      "Zone": "DeepGrotto",
+      "Center": [
+        270.5,
+        -124.96,
+        446.5
+      ],
+      "ReserveRadius": 6.7769532,
+      "MaxHeight": 4.1958,
+      "Side": 1,
+      "DepthLayer": "Mid",
+      "DistanceForward": 52,
+      "Lateral": 7,
+      "ScaleTier": 1,
+      "NearestExistingDecorativeSite": 33.8,
+      "Parts": [
+        {
+          "Template": "Habitat_GrottoGlow_A",
+          "Position": [
+            267.5221,
+            -124.96,
+            448.3391
+          ],
+          "Scale": 1.11,
+          "YawDeg": 148.3,
+          "Radius": 3.2769532000000003,
+          "Height": 4.1958,
+          "Id": "NaturalGroup_08_Part1"
+        },
+        {
+          "Template": "Habitat_GrottoGarden_A",
+          "Position": [
+            270.3962,
+            -124.96,
+            443.0015
+          ],
+          "Scale": 0.68,
+          "YawDeg": 301.3,
+          "Radius": 2.1995884,
+          "Height": 2.5976,
+          "Id": "NaturalGroup_08_Part2"
+        },
+        {
+          "Template": "Habitat_GrottoGlow_A",
+          "Position": [
+            273.5816,
+            -124.96,
+            448.1594
+          ],
+          "Scale": 0.74,
+          "YawDeg": 94.3,
+          "Radius": 2.2179688,
+          "Height": 2.7971999999999997,
+          "Id": "NaturalGroup_08_Part3"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 3
+    },
+    {
+      "Id": "NaturalGroup_09",
+      "View": "Saltglass_LivingReef",
+      "Zone": "SaltglassReach",
+      "Center": [
+        197,
+        -47.96,
+        -236
+      ],
+      "ReserveRadius": 13.704699707076033,
+      "MaxHeight": 3.0778499999999998,
+      "Side": 1,
+      "DepthLayer": "Near",
+      "DistanceForward": 24.275162834590553,
+      "Lateral": 16.14671698377455,
+      "ScaleTier": 0.7,
+      "NearestExistingDecorativeSite": 0,
+      "ExistingDecorativeAnchor": "SaltglassReach_ReefGarden_B_01",
+      "Parts": [
+        {
+          "Template": "Habitat_ReefGarden_A",
+          "Position": [
+            204.0135,
+            -47.96,
+            -244.6972
+          ],
+          "Scale": 0.6,
+          "YawDeg": -21.1,
+          "Radius": 2.5319439999999998,
+          "Height": 3.0778499999999998,
+          "Id": "NaturalGroup_09_Part1"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 1
+    },
+    {
+      "Id": "NaturalGroup_10",
+      "View": "Saltglass_LivingReef",
+      "Zone": "SaltglassReach",
+      "Center": [
+        245,
+        -47.959999999999994,
+        -262
+      ],
+      "ReserveRadius": 16.31629614033679,
+      "MaxHeight": 4.206395,
+      "Side": -1,
+      "DepthLayer": "Mid",
+      "DistanceForward": 74.88208323711063,
+      "Lateral": -4.32129726707538,
+      "ScaleTier": 0.82,
+      "NearestExistingDecorativeSite": 15,
+      "ExistingSolidAnchor": "Court_03_Part1",
+      "Parts": [
+        {
+          "Template": "Habitat_ReefGarden_A",
+          "Position": [
+            243.1554,
+            -47.96,
+            -274.76
+          ],
+          "Scale": 0.82,
+          "YawDeg": 261.8,
+          "Radius": 3.4236568,
+          "Height": 4.206395,
+          "Id": "NaturalGroup_10_Part1"
+        },
+        {
+          "Template": "Habitat_GiantClam_A",
+          "Position": [
+            250.2802,
+            -47.96,
+            -272.2312
+          ],
+          "Scale": 0.58,
+          "YawDeg": 316.3,
+          "Radius": 2.044423053235465,
+          "Height": 2.3232933425903317,
+          "Id": "NaturalGroup_10_Part2"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 2
+    },
+    {
+      "Id": "NaturalGroup_11",
+      "View": "Saltglass_EastGarden",
+      "Zone": "SaltglassReach",
+      "Center": [
+        361,
+        -47.96,
+        -251
+      ],
+      "ReserveRadius": 13.901936503515556,
+      "MaxHeight": 3.0778499999999998,
+      "Side": -1,
+      "DepthLayer": "Mid",
+      "DistanceForward": 65.29030715566414,
+      "Lateral": -33.75167835114323,
+      "ScaleTier": 0.7,
+      "NearestExistingDecorativeSite": 0,
+      "ExistingDecorativeAnchor": "SaltglassReach_ReefGarden_B_05",
+      "Parts": [
+        {
+          "Template": "Habitat_ReefGarden_A",
+          "Position": [
+            367.0077,
+            -47.96,
+            -241.3468
+          ],
+          "Scale": 0.6,
+          "YawDeg": 100.1,
+          "Radius": 2.5319439999999998,
+          "Height": 3.0778499999999998,
+          "Id": "NaturalGroup_11_Part1"
+        },
+        {
+          "Template": "Habitat_GiantClam_A",
+          "Position": [
+            355.7795,
+            -47.96,
+            -241.739
+          ],
+          "Scale": 0.505,
+          "YawDeg": 161.4,
+          "Radius": 1.792989037730879,
+          "Height": 2.022867479324341,
+          "Id": "NaturalGroup_11_Part2"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 2
+    },
+    {
+      "Id": "NaturalGroup_12",
+      "View": "Saltglass_LivingReef",
+      "Zone": "SaltglassReach",
+      "Center": [
+        197,
+        -47.96,
+        -236
+      ],
+      "ReserveRadius": 9.805956099294791,
+      "MaxHeight": 2.8361253118515015,
+      "Side": 1,
+      "DepthLayer": "Near",
+      "DistanceForward": 24.275162834590553,
+      "Lateral": 16.14671698377455,
+      "ScaleTier": 0.78,
+      "NearestExistingDecorativeSite": 0,
+      "ExistingDecorativeAnchor": "SaltglassReach_ReefGarden_B_01",
+      "PriorityUniqueFauna": true,
+      "Parts": [
+        {
+          "Template": "Habitat_SpongeChimneys_A",
+          "Position": [
+            197.0,
+            -47.96,
+            -243.4234
+          ],
+          "Scale": 0.78,
+          "YawDeg": 270.0,
+          "Radius": 2.3825955496473954,
+          "Height": 2.8361253118515015,
+          "Id": "NaturalGroup_12_Part1"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 1
+    },
+    {
+      "View": "Sunlit_East_LivingShelf",
+      "Zone": "SunlitShelf",
+      "Center": [
+        183.6369,
+        -19.8334,
+        89.7502
+      ],
+      "ReserveRadius": 6.408153240979135,
+      "Parts": [
+        {
+          "Template": "Habitat_ShelfGarden_A",
+          "Position": [
+            183.6369,
+            -19.8334,
+            89.7502
+          ],
+          "Scale": 0.7176,
+          "YawDeg": 169,
+          "Radius": 2.650744592,
+          "Height": 1.894916088,
+          "SupportFormation": "SunlitShelf_Mesa_19",
+          "ActualSupportHeightSpanStuds": 0.5690498352050781,
+          "Id": "NaturalGroup_13_Part1"
+        },
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            179.1369,
+            -19.2595,
+            89.7502
+          ],
+          "Scale": 0.5148,
+          "YawDeg": 230,
+          "Radius": 1.5434477000000002,
+          "Height": 1.6895427120000002,
+          "SupportFormation": "SunlitShelf_Mesa_19",
+          "ActualSupportHeightSpanStuds": 0.06370735168457031,
+          "Id": "NaturalGroup_13_Part2"
+        },
+        {
+          "Template": "Habitat_ShelfGarden_B",
+          "Position": [
+            181.2369,
+            -19.2373,
+            85.5502
+          ],
+          "Scale": 0.3712,
+          "YawDeg": 318,
+          "Radius": 1.570798592,
+          "Height": 0.740829824,
+          "SupportFormation": "SunlitShelf_Mesa_19",
+          "ActualSupportHeightSpanStuds": 0.04219818115234375,
+          "Id": "NaturalGroup_13_Part3"
+        }
+      ],
+      "SupportFormation": "SunlitShelf_Mesa_19",
+      "Id": "NaturalGroup_13",
+      "Kind": "ActualMeshSupportedTerraceClusterCandidate",
+      "ActualVisiblePartCount": 3
+    },
+    {
+      "View": "Sunlit_West_Gardens",
+      "Zone": "SunlitShelf",
+      "Center": [
+        -173.4316,
+        -20.6138,
+        139.2241
+      ],
+      "ReserveRadius": 6.94921009312798,
+      "Parts": [
+        {
+          "Template": "Habitat_ShelfGarden_A",
+          "Position": [
+            -173.4316,
+            -20.6138,
+            139.2241
+          ],
+          "Scale": 0.7176,
+          "YawDeg": 341,
+          "Radius": 2.650744592,
+          "Height": 1.894916088,
+          "SupportFormation": "SunlitShelf_BedrockBank_46",
+          "ActualSupportHeightSpanStuds": 0.27063560485839844,
+          "Id": "NaturalGroup_14_Part1"
+        },
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            -176.1316,
+            -20.8715,
+            143.4241
+          ],
+          "Scale": 0.66,
+          "YawDeg": 59,
+          "Radius": 1.9562150000000003,
+          "Height": 2.1660804000000002,
+          "SupportFormation": "SunlitShelf_BedrockBank_46",
+          "ActualSupportHeightSpanStuds": 0.4473552703857422,
+          "Id": "NaturalGroup_14_Part2"
+        }
+      ],
+      "SupportFormation": "SunlitShelf_BedrockBank_46",
+      "Id": "NaturalGroup_14",
+      "Kind": "ActualMeshSupportedTerraceClusterCandidate",
+      "ActualVisiblePartCount": 2
+    },
+    {
+      "View": "Sunlit_West_Gardens",
+      "Zone": "SunlitShelf",
+      "Center": [
+        -178.7701,
+        -19.0703,
+        131.4151
+      ],
+      "ReserveRadius": 8.364202772383766,
+      "Parts": [
+        {
+          "Template": "Habitat_ShelfGarden_A",
+          "Position": [
+            -178.7701,
+            -19.0703,
+            131.4151
+          ],
+          "Scale": 0.5888,
+          "YawDeg": 278,
+          "Radius": 2.189328896,
+          "Height": 1.554802944,
+          "SupportFormation": "SunlitShelf_BedrockBank_48",
+          "ActualSupportHeightSpanStuds": 0.6557693481445312,
+          "Id": "NaturalGroup_15_Part1"
+        },
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            -179.0701,
+            -18.893,
+            135.3151
+          ],
+          "Scale": 0.42240000000000005,
+          "YawDeg": 7,
+          "Radius": 1.2807776000000002,
+          "Height": 1.3862914560000001,
+          "SupportFormation": "SunlitShelf_BedrockBank_48",
+          "ActualSupportHeightSpanStuds": 0.48273658752441406,
+          "Id": "NaturalGroup_15_Part2"
+        },
+        {
+          "Template": "Habitat_ShelfGarden_B",
+          "Position": [
+            -183.2701,
+            -18.7158,
+            135.3151
+          ],
+          "Scale": 0.58,
+          "YawDeg": 68,
+          "Radius": 2.4093728,
+          "Height": 1.1575465999999999,
+          "SupportFormation": "SunlitShelf_BedrockBank_48",
+          "ActualSupportHeightSpanStuds": 0.654571533203125,
+          "Id": "NaturalGroup_15_Part3"
+        }
+      ],
+      "SupportFormation": "SunlitShelf_BedrockBank_48",
+      "Id": "NaturalGroup_15",
+      "Kind": "ActualMeshSupportedTerraceClusterCandidate",
+      "ActualVisiblePartCount": 3
+    },
+    {
+      "View": "Rootmaze_AncientCourt",
+      "Zone": "Rootmaze",
+      "Center": [
+        -157.4026,
+        -44.0087,
+        267.3085
+      ],
+      "ReserveRadius": 4.686611682874653,
+      "Parts": [
+        {
+          "Template": "Habitat_RootBed_A",
+          "Position": [
+            -157.4026,
+            -44.0087,
+            267.3085
+          ],
+          "Scale": 0.4416,
+          "YawDeg": 171,
+          "Radius": 1.808382656,
+          "Height": 1.1949872639999999,
+          "SupportFormation": "Rootmaze_Mesa_16",
+          "ActualSupportHeightSpanStuds": 0.6434745788574219,
+          "Id": "NaturalGroup_16_Part1"
+        },
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            -160.7026,
+            -44.2589,
+            267.3085
+          ],
+          "Scale": 0.3136,
+          "YawDeg": 232,
+          "Radius": 0.9714864,
+          "Height": 1.029216384,
+          "SupportFormation": "Rootmaze_Mesa_16",
+          "ActualSupportHeightSpanStuds": 0.4806327819824219,
+          "Id": "NaturalGroup_16_Part2"
+        },
+        {
+          "Template": "Habitat_ShelfGarden_A",
+          "Position": [
+            -154.1026,
+            -42.4709,
+            265.6585
+          ],
+          "Scale": 0.256,
+          "YawDeg": 356,
+          "Radius": 0.99709952,
+          "Height": 0.6760012799999999,
+          "SupportFormation": "Rootmaze_Mesa_16",
+          "ActualSupportHeightSpanStuds": 0.6532402038574219,
+          "Id": "NaturalGroup_16_Part3"
+        }
+      ],
+      "SupportFormation": "Rootmaze_Mesa_16",
+      "Id": "NaturalGroup_16",
+      "Kind": "ActualMeshSupportedTerraceClusterCandidate",
+      "ActualVisiblePartCount": 3
+    },
+    {
+      "View": "Rootmaze_AncientCourt",
+      "Zone": "Rootmaze",
+      "Center": [
+        -127.4155,
+        -44.4261,
+        307.0743
+      ],
+      "ReserveRadius": 10.398489931771932,
+      "Parts": [
+        {
+          "Template": "Habitat_RootBed_A",
+          "Position": [
+            -127.4155,
+            -44.4261,
+            307.0743
+          ],
+          "Scale": 0.5382,
+          "YawDeg": 65,
+          "Radius": 2.186466362,
+          "Height": 1.456390728,
+          "SupportFormation": "Rootmaze_BedrockBank_58",
+          "ActualSupportHeightSpanStuds": 0.280517578125,
+          "Id": "NaturalGroup_17_Part1"
+        },
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            -125.7655,
+            -44.066,
+            312.0243
+          ],
+          "Scale": 0.49,
+          "YawDeg": 168,
+          "Radius": 1.4729475,
+          "Height": 1.6081506,
+          "SupportFormation": "Rootmaze_BedrockBank_58",
+          "ActualSupportHeightSpanStuds": 0.17233657836914062,
+          "Id": "NaturalGroup_17_Part2"
+        },
+        {
+          "Template": "Habitat_ShelfGarden_A",
+          "Position": [
+            -124.1155,
+            -43.9368,
+            315.3243
+          ],
+          "Scale": 0.4,
+          "YawDeg": 268,
+          "Radius": 1.512968,
+          "Height": 1.056252,
+          "SupportFormation": "Rootmaze_BedrockBank_58",
+          "ActualSupportHeightSpanStuds": 0.21371841430664062,
+          "Id": "NaturalGroup_17_Part3"
+        }
+      ],
+      "SupportFormation": "Rootmaze_BedrockBank_58",
+      "Id": "NaturalGroup_17",
+      "Kind": "ActualMeshSupportedTerraceClusterCandidate",
+      "ActualVisiblePartCount": 3
+    },
+    {
+      "Id": "NaturalGroup_18",
+      "View": "RouteShoulder_RouteCamera_23",
+      "Zone": "DeepGrotto",
+      "Center": [
+        -223,
+        -124.96,
+        523
+      ],
+      "ReserveRadius": 11.031910381899541,
+      "MaxHeight": 3.0995999999999997,
+      "Side": 1,
+      "DepthLayer": "Near",
+      "DistanceForward": 25.49753925331244,
+      "Lateral": 23.24749237314306,
+      "ScaleTier": 0.82,
+      "NearestExistingDecorativeSite": 15,
+      "ExistingSolidAnchor": "Court_20_Part1",
+      "Parts": [
+        {
+          "Template": "Habitat_GrottoGlow_A",
+          "Position": [
+            -218.1348,
+            -124.96,
+            530.0733
+          ],
+          "Scale": 0.82,
+          "YawDeg": 415.5,
+          "Radius": 2.4469384,
+          "Height": 3.0995999999999997,
+          "Id": "NaturalGroup_18_Part1"
+        },
+        {
+          "Template": "Habitat_GrottoGarden_A",
+          "Position": [
+            -223.1404,
+            -124.96,
+            531.0277
+          ],
+          "Scale": 0.58,
+          "YawDeg": 470.0,
+          "Radius": 1.8908254,
+          "Height": 2.2156,
+          "Id": "NaturalGroup_18_Part2"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 2
+    },
+    {
+      "Id": "NaturalGroup_19",
+      "View": "RouteShoulder_RouteCamera_26",
+      "Zone": "SunlitShelf",
+      "Center": [
+        -4.42,
+        -26.96,
+        252.96
+      ],
+      "ReserveRadius": 11.712566956339773,
+      "MaxHeight": 2.1988998,
+      "Side": -1,
+      "DepthLayer": "Mid",
+      "DistanceForward": 41.96000000000001,
+      "Lateral": -4.42,
+      "ScaleTier": 0.7,
+      "NearestExistingDecorativeSite": 0,
+      "ExistingDecorativeAnchor": "SunlitShelf_ShelfGarden_A_05",
+      "Parts": [
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            -9.1778,
+            -26.96,
+            261.4221
+          ],
+          "Scale": 0.6699999999999999,
+          "YawDeg": 124.3,
+          "Radius": 2.0046424999999997,
+          "Height": 2.1988998,
+          "Id": "NaturalGroup_19_Part1"
+        },
+        {
+          "Template": "Habitat_ShelfGarden_B",
+          "Position": [
+            -14.1103,
+            -26.96,
+            252.8495
+          ],
+          "Scale": 0.47,
+          "YawDeg": 185.7,
+          "Radius": 1.9875952000000001,
+          "Height": 0.9380119,
+          "Id": "NaturalGroup_19_Part2"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 2
+    },
+    {
+      "Id": "NaturalGroup_20",
+      "View": "RouteShoulder_RouteCamera_35",
+      "Zone": "DeepGrotto",
+      "Center": [
+        78.3,
+        -124.96,
+        563.3
+      ],
+      "ReserveRadius": 6.749382600000001,
+      "MaxHeight": 3.8964,
+      "Side": 1,
+      "DepthLayer": "Near",
+      "DistanceForward": 28,
+      "Lateral": 11,
+      "ScaleTier": 1,
+      "NearestExistingDecorativeSite": 60.7,
+      "Parts": [
+        {
+          "Template": "Habitat_GrottoGarden_A",
+          "Position": [
+            78.025,
+            -124.96,
+            566.7892
+          ],
+          "Scale": 1.02,
+          "YawDeg": 94.5,
+          "Radius": 3.2493826,
+          "Height": 3.8964,
+          "Id": "NaturalGroup_20_Part1"
+        },
+        {
+          "Template": "Habitat_GrottoGlow_A",
+          "Position": [
+            75.4158,
+            -124.96,
+            561.3173
+          ],
+          "Scale": 0.68,
+          "YawDeg": 247.5,
+          "Radius": 2.0462416,
+          "Height": 2.5704000000000002,
+          "Id": "NaturalGroup_20_Part2"
+        },
+        {
+          "Template": "Habitat_GrottoGarden_A",
+          "Position": [
+            81.4592,
+            -124.96,
+            561.7936
+          ],
+          "Scale": 0.74,
+          "YawDeg": 40.5,
+          "Radius": 2.3848462,
+          "Height": 2.8268,
+          "Id": "NaturalGroup_20_Part3"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 3
+    },
+    {
+      "Id": "NaturalGroup_21",
+      "View": "RouteShoulder_RouteCamera_41",
+      "Zone": "DeepGrotto",
+      "Center": [
+        492.9,
+        -124.96,
+        141.3
+      ],
+      "ReserveRadius": 5.374793028000001,
+      "MaxHeight": 3.3146820000000004,
+      "Side": 1,
+      "DepthLayer": "Mid",
+      "DistanceForward": 74,
+      "Lateral": 30,
+      "ScaleTier": 0.79,
+      "NearestExistingDecorativeSite": 264.9,
+      "Parts": [
+        {
+          "Template": "Habitat_GrottoGlow_A",
+          "Position": [
+            494.1942,
+            -124.96,
+            143.7434
+          ],
+          "Scale": 0.8769000000000001,
+          "YawDeg": 62.1,
+          "Radius": 2.6097930280000003,
+          "Height": 3.3146820000000004,
+          "Id": "NaturalGroup_21_Part1"
+        },
+        {
+          "Template": "Habitat_GrottoGarden_A",
+          "Position": [
+            490.1368,
+            -124.96,
+            141.1991
+          ],
+          "Scale": 0.5372,
+          "YawDeg": 215.1,
+          "Radius": 1.758674836,
+          "Height": 2.052104,
+          "Id": "NaturalGroup_21_Part2"
+        },
+        {
+          "Template": "Habitat_GrottoGlow_A",
+          "Position": [
+            494.369,
+            -124.96,
+            138.9575
+          ],
+          "Scale": 0.5846,
+          "YawDeg": 8.1,
+          "Radius": 1.7731953520000001,
+          "Height": 2.209788,
+          "Id": "NaturalGroup_21_Part3"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 2
+    },
+    {
+      "Id": "NaturalGroup_22",
+      "View": "Saltglass_LivingReef",
+      "Zone": "SaltglassReach",
+      "Kind": "FloorClusterCandidate",
+      "ExistingDecorativeAnchor": "NaturalGroup_09_Part1",
+      "Center": [
+        206.3,
+        -47.96,
+        -256.5
+      ],
+      "ReserveRadius": 4.598610999999999,
+      "ActualVisiblePartCount": 1,
+      "Parts": [
+        {
+          "View": "Saltglass_LivingReef",
+          "Zone": "SaltglassReach",
+          "Anchor": "NaturalGroup_09_Part1",
+          "Forward": 46,
+          "Lateral": 22,
+          "Template": "Habitat_ReefGarden_B",
+          "Position": [
+            206.3,
+            -47.96,
+            -256.5
+          ],
+          "Scale": 1.14,
+          "YawDeg": 354,
+          "Radius": 4.598610999999999,
+          "Height": 4.8362448,
+          "Id": "NaturalGroup_22_Part1"
+        }
+      ]
+    },
+    {
+      "Id": "NaturalGroup_23",
+      "View": "Saltglass_EastGarden",
+      "Zone": "SaltglassReach",
+      "Kind": "FloorClusterCandidate",
+      "ExistingDecorativeAnchor": "NaturalGroup_11_Part2",
+      "Center": [
+        342.0,
+        -47.96,
+        -232.6
+      ],
+      "ReserveRadius": 4.598610999999999,
+      "ActualVisiblePartCount": 1,
+      "Parts": [
+        {
+          "View": "Saltglass_EastGarden",
+          "Zone": "SaltglassReach",
+          "Anchor": "NaturalGroup_11_Part2",
+          "Forward": 40,
+          "Lateral": -26,
+          "Template": "Habitat_ReefGarden_B",
+          "Position": [
+            342.0,
+            -47.96,
+            -232.6
+          ],
+          "Scale": 1.14,
+          "YawDeg": 247,
+          "Radius": 4.598610999999999,
+          "Height": 4.8362448,
+          "Id": "NaturalGroup_23_Part1"
+        }
+      ]
+    },
+    {
+      "Id": "NaturalGroup_24",
+      "View": "Saltglass_LivingReef",
+      "Zone": "SaltglassReach",
+      "Kind": "FloorClusterCandidate",
+      "ExistingDecorativeAnchor": "NaturalGroup_09_Part1",
+      "Center": [
+        200.6,
+        -47.959999999999994,
+        -249.5
+      ],
+      "ReserveRadius": 2.522914,
+      "ActualVisiblePartCount": 1,
+      "Parts": [
+        {
+          "View": "Saltglass_LivingReef",
+          "Zone": "SaltglassReach",
+          "Anchor": "NaturalGroup_09_Part1",
+          "Forward": 37,
+          "Lateral": 22,
+          "Template": "Habitat_SeaKelp_A",
+          "Position": [
+            200.6,
+            -47.959999999999994,
+            -249.5
+          ],
+          "Scale": 0.78,
+          "YawDeg": 354,
+          "Radius": 2.522914,
+          "Height": 4.0482000000000005,
+          "Id": "NaturalGroup_24_Part1"
+        }
+      ]
+    },
+    {
+      "Id": "NaturalGroup_25",
+      "View": "Saltglass_EastGarden",
+      "Zone": "SaltglassReach",
+      "Kind": "FloorClusterCandidate",
+      "ExistingDecorativeAnchor": "NaturalGroup_11_Part2",
+      "Center": [
+        341.1,
+        -47.96,
+        -243.3
+      ],
+      "ReserveRadius": 3.6411819999999997,
+      "ActualVisiblePartCount": 1,
+      "Parts": [
+        {
+          "View": "Saltglass_EastGarden",
+          "Zone": "SaltglassReach",
+          "Anchor": "NaturalGroup_11_Part2",
+          "Forward": 49,
+          "Lateral": -20,
+          "Template": "Habitat_SeaKelp_A",
+          "Position": [
+            341.1,
+            -47.96,
+            -243.3
+          ],
+          "Scale": 1.14,
+          "YawDeg": 259,
+          "Radius": 3.6411819999999997,
+          "Height": 5.9166,
+          "Id": "NaturalGroup_25_Part1"
+        }
+      ]
+    },
+    {
+      "Id": "NaturalGroup_26",
+      "AuthoredCohort": "RootArchShoulderLarge",
+      "View": "Rootmaze_AncientWestArch",
+      "Zone": "Rootmaze",
+      "Center": [
+        -169.355,
+        -54.96,
+        275.515
+      ],
+      "ReserveRadius": 8.818367554378906,
+      "MaxHeight": 5.087007,
+      "Parts": [
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            -171.51,
+            -54.96,
+            271.78
+          ],
+          "YawDeg": 92,
+          "Scale": 1.55,
+          "Radius": 4.5062625,
+          "Height": 5.087007,
+          "View": "Rootmaze_AncientWestArch",
+          "Zone": "Rootmaze",
+          "Id": "NaturalGroup_26_Part1"
+        },
+        {
+          "Template": "Habitat_RootBed_A",
+          "Position": [
+            -167.2,
+            -54.96,
+            279.25
+          ],
+          "YawDeg": 11,
+          "Scale": 0.88,
+          "Radius": 3.5442408000000003,
+          "Height": 2.3813152,
+          "View": "Rootmaze_AncientWestArch",
+          "Zone": "Rootmaze",
+          "Id": "NaturalGroup_26_Part2"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 2,
+      "PlacementPolicy": "Source-certified natural landmark cohort; decorative-only no active collider."
+    },
+    {
+      "Id": "NaturalGroup_27",
+      "AuthoredCohort": "TerraceNearExistingGardenLarge",
+      "View": "Sunlit_AncientTerrace",
+      "Zone": "SunlitShelf",
+      "Center": [
+        -22.0,
+        -26.96,
+        202.0
+      ],
+      "ReserveRadius": 3.5313000000000003,
+      "MaxHeight": 3.938328,
+      "Parts": [
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            -22,
+            -26.96,
+            202
+          ],
+          "YawDeg": 38,
+          "Scale": 1.2,
+          "Radius": 3.5313000000000003,
+          "Height": 3.938328,
+          "View": "Sunlit_AncientTerrace",
+          "Zone": "SunlitShelf",
+          "Id": "NaturalGroup_27_Part1"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 1,
+      "PlacementPolicy": "Source-certified natural landmark cohort; decorative-only no active collider."
+    },
+    {
+      "Id": "NaturalGroup_28",
+      "AuthoredCohort": "TerraceMidShoulderLarge",
+      "View": "Sunlit_AncientTerrace",
+      "Zone": "SunlitShelf",
+      "Center": [
+        -40.5,
+        -26.96,
+        189.5
+      ],
+      "ReserveRadius": 11.900773189186454,
+      "MaxHeight": 4.92291,
+      "Parts": [
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            -40,
+            -26.96,
+            197
+          ],
+          "YawDeg": -48,
+          "Scale": 0.9,
+          "Radius": 2.678475,
+          "Height": 2.953746,
+          "View": "Sunlit_AncientTerrace",
+          "Zone": "SunlitShelf",
+          "Id": "NaturalGroup_28_Part1"
+        },
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            -41,
+            -26.96,
+            182
+          ],
+          "YawDeg": 64,
+          "Scale": 1.5,
+          "Radius": 4.384125,
+          "Height": 4.92291,
+          "View": "Sunlit_AncientTerrace",
+          "Zone": "SunlitShelf",
+          "Id": "NaturalGroup_28_Part2"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 2,
+      "PlacementPolicy": "Source-certified natural landmark cohort; decorative-only no active collider."
+    },
+    {
+      "Id": "NaturalGroup_29",
+      "AuthoredCohort": "RootWestNearExistingOvergrowth",
+      "View": "Rootmaze_AncientWestArch",
+      "Zone": "Rootmaze",
+      "Center": [
+        -177.5,
+        -54.96,
+        292.0
+      ],
+      "ReserveRadius": 17.06818817213126,
+      "MaxHeight": 5.415201,
+      "Parts": [
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            -180,
+            -54.96,
+            304
+          ],
+          "YawDeg": -35,
+          "Scale": 1.65,
+          "Radius": 4.8105375,
+          "Height": 5.415201,
+          "View": "Rootmaze_AncientWestArch",
+          "Zone": "Rootmaze",
+          "Id": "NaturalGroup_29_Part1"
+        },
+        {
+          "Template": "Habitat_GrottoGlow_A",
+          "Position": [
+            -175,
+            -54.96,
+            280
+          ],
+          "YawDeg": 82,
+          "Scale": 1.05,
+          "Radius": 3.125226,
+          "Height": 3.969,
+          "View": "Rootmaze_AncientWestArch",
+          "Zone": "Rootmaze",
+          "Id": "NaturalGroup_29_Part2"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 2,
+      "PlacementPolicy": "Source-certified natural landmark cohort; decorative-only no active collider."
+    },
+    {
+      "Id": "NaturalGroup_30",
+      "AuthoredCohort": "TrueArchNearLeafGroup",
+      "View": "Sunlit_ArchGarden",
+      "Zone": "SunlitShelf",
+      "Center": [
+        183.5,
+        -26.96,
+        170.0
+      ],
+      "ReserveRadius": 20.377852426475215,
+      "MaxHeight": 3.3800063999999996,
+      "Parts": [
+        {
+          "Template": "Habitat_ShelfGarden_A",
+          "Position": [
+            170,
+            -26.96,
+            178
+          ],
+          "YawDeg": 88,
+          "Scale": 1.28,
+          "Radius": 4.6854976,
+          "Height": 3.3800063999999996,
+          "View": "Sunlit_ArchGarden",
+          "Zone": "SunlitShelf",
+          "Id": "NaturalGroup_30_Part1"
+        },
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            197,
+            -26.96,
+            162
+          ],
+          "YawDeg": 143,
+          "Scale": 0.9,
+          "Radius": 2.658475,
+          "Height": 2.953746,
+          "View": "Sunlit_ArchGarden",
+          "Zone": "SunlitShelf",
+          "Id": "NaturalGroup_30_Part2"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 2,
+      "PlacementPolicy": "Source-certified natural landmark cohort; decorative-only no active collider."
+    },
+    {
+      "Id": "NaturalGroup_31",
+      "AuthoredCohort": "TrueArchExistingGardenCohort",
+      "View": "Sunlit_ArchGarden",
+      "Zone": "SunlitShelf",
+      "Center": [
+        153.0,
+        -26.96,
+        171.0
+      ],
+      "ReserveRadius": 4.790537499999999,
+      "MaxHeight": 5.415201,
+      "Parts": [
+        {
+          "Template": "Habitat_FreshReeds_A",
+          "Position": [
+            153,
+            -26.96,
+            171
+          ],
+          "YawDeg": -22,
+          "Scale": 1.65,
+          "Radius": 4.790537499999999,
+          "Height": 5.415201,
+          "View": "Sunlit_ArchGarden",
+          "Zone": "SunlitShelf",
+          "Id": "NaturalGroup_31_Part1"
+        }
+      ],
+      "Kind": "FloorClusterCandidate",
+      "ActualVisiblePartCount": 1,
+      "PlacementPolicy": "Source-certified natural landmark cohort; decorative-only no active collider."
+    }
+  ],
+  "Placements": [
+    {
+      "Template": "Habitat_ShelfGarden_B",
+      "Position": [
+        234.3453,
+        -26.96,
+        57.4967
+      ],
+      "Scale": 0.505,
+      "YawDeg": 480.2,
+      "Radius": 2.1281608000000003,
+      "Height": 1.0078638500000001,
+      "Id": "NaturalGroup_01_Part1"
+    },
+    {
+      "Template": "Habitat_ShelfGarden_A",
+      "Position": [
+        175.4002,
+        -26.96,
+        63.2151
+      ],
+      "Scale": 0.85,
+      "YawDeg": 69.6,
+      "Radius": 3.145057,
+      "Height": 2.2445354999999996,
+      "Id": "NaturalGroup_02_Part1"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        180.4532,
+        -26.96,
+        64.8141
+      ],
+      "Scale": 0.6,
+      "YawDeg": 132.6,
+      "Radius": 1.8056500000000002,
+      "Height": 1.969164,
+      "Id": "NaturalGroup_02_Part2"
+    },
+    {
+      "Template": "Habitat_ShelfGarden_A",
+      "Position": [
+        -117.6975,
+        -26.96,
+        150.5896
+      ],
+      "Scale": 0.82,
+      "YawDeg": 406.3,
+      "Radius": 3.0375844,
+      "Height": 2.1653165999999997,
+      "Id": "NaturalGroup_03_Part1"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -122.8832,
+        -26.96,
+        151.7495
+      ],
+      "Scale": 0.58,
+      "YawDeg": 460.8,
+      "Radius": 1.748795,
+      "Height": 1.9035251999999998,
+      "Id": "NaturalGroup_03_Part2"
+    },
+    {
+      "Template": "Habitat_RootBed_A",
+      "Position": [
+        -171.7853,
+        -54.96,
+        286.0217
+      ],
+      "Scale": 0.82,
+      "YawDeg": 279.2,
+      "Radius": 3.3094061999999997,
+      "Height": 2.2189528,
+      "Id": "NaturalGroup_04_Part1"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -167.3861,
+        -54.96,
+        289.9261
+      ],
+      "Scale": 0.58,
+      "YawDeg": 333.7,
+      "Radius": 1.748795,
+      "Height": 1.9035251999999998,
+      "Id": "NaturalGroup_04_Part2"
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        -173.6217,
+        -124.96,
+        402.1991
+      ],
+      "Scale": 1.11,
+      "YawDeg": 88.7,
+      "Radius": 3.2769532000000003,
+      "Height": 4.1958,
+      "Id": "NaturalGroup_05_Part1"
+    },
+    {
+      "Template": "Habitat_GrottoGarden_A",
+      "Position": [
+        -176.7695,
+        -124.96,
+        397.0183
+      ],
+      "Scale": 0.68,
+      "YawDeg": 241.7,
+      "Radius": 2.1995884,
+      "Height": 2.5976,
+      "Id": "NaturalGroup_05_Part2"
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        -170.7088,
+        -124.96,
+        396.8826
+      ],
+      "Scale": 0.74,
+      "YawDeg": 34.7,
+      "Radius": 2.2179688,
+      "Height": 2.7971999999999997,
+      "Id": "NaturalGroup_05_Part3"
+    },
+    {
+      "Template": "Habitat_GrottoGarden_A",
+      "Position": [
+        -150.0753,
+        -124.96,
+        414.1438
+      ],
+      "Scale": 1.02,
+      "YawDeg": 79.7,
+      "Radius": 3.2493826,
+      "Height": 3.8964,
+      "Id": "NaturalGroup_06_Part1"
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        -153.9948,
+        -124.96,
+        409.5191
+      ],
+      "Scale": 0.68,
+      "YawDeg": 232.7,
+      "Radius": 2.0462416,
+      "Height": 2.5704000000000002,
+      "Id": "NaturalGroup_06_Part2"
+    },
+    {
+      "Template": "Habitat_GrottoGarden_A",
+      "Position": [
+        -148.03,
+        -124.96,
+        408.4371
+      ],
+      "Scale": 0.74,
+      "YawDeg": 25.7,
+      "Radius": 2.3848462,
+      "Height": 2.8268,
+      "Id": "NaturalGroup_06_Part3"
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        264.3832,
+        -124.96,
+        420.5687
+      ],
+      "Scale": 1.11,
+      "YawDeg": 61.3,
+      "Radius": 3.2769532000000003,
+      "Height": 4.1958,
+      "Id": "NaturalGroup_07_Part1"
+    },
+    {
+      "Template": "Habitat_GrottoGarden_A",
+      "Position": [
+        259.2008,
+        -124.96,
+        417.4234
+      ],
+      "Scale": 0.68,
+      "YawDeg": 214.3,
+      "Radius": 2.1995884,
+      "Height": 2.5976,
+      "Id": "NaturalGroup_07_Part2"
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        264.5159,
+        -124.96,
+        414.5079
+      ],
+      "Scale": 0.74,
+      "YawDeg": 7.3,
+      "Radius": 2.2179688,
+      "Height": 2.7971999999999997,
+      "Id": "NaturalGroup_07_Part3"
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        267.5221,
+        -124.96,
+        448.3391
+      ],
+      "Scale": 1.11,
+      "YawDeg": 148.3,
+      "Radius": 3.2769532000000003,
+      "Height": 4.1958,
+      "Id": "NaturalGroup_08_Part1"
+    },
+    {
+      "Template": "Habitat_GrottoGarden_A",
+      "Position": [
+        270.3962,
+        -124.96,
+        443.0015
+      ],
+      "Scale": 0.68,
+      "YawDeg": 301.3,
+      "Radius": 2.1995884,
+      "Height": 2.5976,
+      "Id": "NaturalGroup_08_Part2"
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        273.5816,
+        -124.96,
+        448.1594
+      ],
+      "Scale": 0.74,
+      "YawDeg": 94.3,
+      "Radius": 2.2179688,
+      "Height": 2.7971999999999997,
+      "Id": "NaturalGroup_08_Part3"
+    },
+    {
+      "Template": "Habitat_ReefGarden_A",
+      "Position": [
+        204.0135,
+        -47.96,
+        -244.6972
+      ],
+      "Scale": 0.6,
+      "YawDeg": -21.1,
+      "Radius": 2.5319439999999998,
+      "Height": 3.0778499999999998,
+      "Id": "NaturalGroup_09_Part1"
+    },
+    {
+      "Template": "Habitat_ReefGarden_A",
+      "Position": [
+        243.1554,
+        -47.96,
+        -274.76
+      ],
+      "Scale": 0.82,
+      "YawDeg": 261.8,
+      "Radius": 3.4236568,
+      "Height": 4.206395,
+      "Id": "NaturalGroup_10_Part1"
+    },
+    {
+      "Template": "Habitat_GiantClam_A",
+      "Position": [
+        250.2802,
+        -47.96,
+        -272.2312
+      ],
+      "Scale": 0.58,
+      "YawDeg": 316.3,
+      "Radius": 2.044423053235465,
+      "Height": 2.3232933425903317,
+      "Id": "NaturalGroup_10_Part2"
+    },
+    {
+      "Template": "Habitat_ReefGarden_A",
+      "Position": [
+        367.0077,
+        -47.96,
+        -241.3468
+      ],
+      "Scale": 0.6,
+      "YawDeg": 100.1,
+      "Radius": 2.5319439999999998,
+      "Height": 3.0778499999999998,
+      "Id": "NaturalGroup_11_Part1"
+    },
+    {
+      "Template": "Habitat_GiantClam_A",
+      "Position": [
+        355.7795,
+        -47.96,
+        -241.739
+      ],
+      "Scale": 0.505,
+      "YawDeg": 161.4,
+      "Radius": 1.792989037730879,
+      "Height": 2.022867479324341,
+      "Id": "NaturalGroup_11_Part2"
+    },
+    {
+      "Template": "Habitat_SpongeChimneys_A",
+      "Position": [
+        197.0,
+        -47.96,
+        -243.4234
+      ],
+      "Scale": 0.78,
+      "YawDeg": 270.0,
+      "Radius": 2.3825955496473954,
+      "Height": 2.8361253118515015,
+      "Id": "NaturalGroup_12_Part1"
+    },
+    {
+      "Template": "Habitat_ShelfGarden_A",
+      "Position": [
+        183.6369,
+        -19.8334,
+        89.7502
+      ],
+      "Scale": 0.7176,
+      "YawDeg": 169,
+      "Radius": 2.650744592,
+      "Height": 1.894916088,
+      "SupportFormation": "SunlitShelf_Mesa_19",
+      "ActualSupportHeightSpanStuds": 0.5690498352050781,
+      "Id": "NaturalGroup_13_Part1"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        179.1369,
+        -19.2595,
+        89.7502
+      ],
+      "Scale": 0.5148,
+      "YawDeg": 230,
+      "Radius": 1.5434477000000002,
+      "Height": 1.6895427120000002,
+      "SupportFormation": "SunlitShelf_Mesa_19",
+      "ActualSupportHeightSpanStuds": 0.06370735168457031,
+      "Id": "NaturalGroup_13_Part2"
+    },
+    {
+      "Template": "Habitat_ShelfGarden_B",
+      "Position": [
+        181.2369,
+        -19.2373,
+        85.5502
+      ],
+      "Scale": 0.3712,
+      "YawDeg": 318,
+      "Radius": 1.570798592,
+      "Height": 0.740829824,
+      "SupportFormation": "SunlitShelf_Mesa_19",
+      "ActualSupportHeightSpanStuds": 0.04219818115234375,
+      "Id": "NaturalGroup_13_Part3"
+    },
+    {
+      "Template": "Habitat_ShelfGarden_A",
+      "Position": [
+        -173.4316,
+        -20.6138,
+        139.2241
+      ],
+      "Scale": 0.7176,
+      "YawDeg": 341,
+      "Radius": 2.650744592,
+      "Height": 1.894916088,
+      "SupportFormation": "SunlitShelf_BedrockBank_46",
+      "ActualSupportHeightSpanStuds": 0.27063560485839844,
+      "Id": "NaturalGroup_14_Part1"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -176.1316,
+        -20.8715,
+        143.4241
+      ],
+      "Scale": 0.66,
+      "YawDeg": 59,
+      "Radius": 1.9562150000000003,
+      "Height": 2.1660804000000002,
+      "SupportFormation": "SunlitShelf_BedrockBank_46",
+      "ActualSupportHeightSpanStuds": 0.4473552703857422,
+      "Id": "NaturalGroup_14_Part2"
+    },
+    {
+      "Template": "Habitat_ShelfGarden_A",
+      "Position": [
+        -178.7701,
+        -19.0703,
+        131.4151
+      ],
+      "Scale": 0.5888,
+      "YawDeg": 278,
+      "Radius": 2.189328896,
+      "Height": 1.554802944,
+      "SupportFormation": "SunlitShelf_BedrockBank_48",
+      "ActualSupportHeightSpanStuds": 0.6557693481445312,
+      "Id": "NaturalGroup_15_Part1"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -179.0701,
+        -18.893,
+        135.3151
+      ],
+      "Scale": 0.42240000000000005,
+      "YawDeg": 7,
+      "Radius": 1.2807776000000002,
+      "Height": 1.3862914560000001,
+      "SupportFormation": "SunlitShelf_BedrockBank_48",
+      "ActualSupportHeightSpanStuds": 0.48273658752441406,
+      "Id": "NaturalGroup_15_Part2"
+    },
+    {
+      "Template": "Habitat_ShelfGarden_B",
+      "Position": [
+        -183.2701,
+        -18.7158,
+        135.3151
+      ],
+      "Scale": 0.58,
+      "YawDeg": 68,
+      "Radius": 2.4093728,
+      "Height": 1.1575465999999999,
+      "SupportFormation": "SunlitShelf_BedrockBank_48",
+      "ActualSupportHeightSpanStuds": 0.654571533203125,
+      "Id": "NaturalGroup_15_Part3"
+    },
+    {
+      "Template": "Habitat_RootBed_A",
+      "Position": [
+        -157.4026,
+        -44.0087,
+        267.3085
+      ],
+      "Scale": 0.4416,
+      "YawDeg": 171,
+      "Radius": 1.808382656,
+      "Height": 1.1949872639999999,
+      "SupportFormation": "Rootmaze_Mesa_16",
+      "ActualSupportHeightSpanStuds": 0.6434745788574219,
+      "Id": "NaturalGroup_16_Part1"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -160.7026,
+        -44.2589,
+        267.3085
+      ],
+      "Scale": 0.3136,
+      "YawDeg": 232,
+      "Radius": 0.9714864,
+      "Height": 1.029216384,
+      "SupportFormation": "Rootmaze_Mesa_16",
+      "ActualSupportHeightSpanStuds": 0.4806327819824219,
+      "Id": "NaturalGroup_16_Part2"
+    },
+    {
+      "Template": "Habitat_ShelfGarden_A",
+      "Position": [
+        -154.1026,
+        -42.4709,
+        265.6585
+      ],
+      "Scale": 0.256,
+      "YawDeg": 356,
+      "Radius": 0.99709952,
+      "Height": 0.6760012799999999,
+      "SupportFormation": "Rootmaze_Mesa_16",
+      "ActualSupportHeightSpanStuds": 0.6532402038574219,
+      "Id": "NaturalGroup_16_Part3"
+    },
+    {
+      "Template": "Habitat_RootBed_A",
+      "Position": [
+        -127.4155,
+        -44.4261,
+        307.0743
+      ],
+      "Scale": 0.5382,
+      "YawDeg": 65,
+      "Radius": 2.186466362,
+      "Height": 1.456390728,
+      "SupportFormation": "Rootmaze_BedrockBank_58",
+      "ActualSupportHeightSpanStuds": 0.280517578125,
+      "Id": "NaturalGroup_17_Part1"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -125.7655,
+        -44.066,
+        312.0243
+      ],
+      "Scale": 0.49,
+      "YawDeg": 168,
+      "Radius": 1.4729475,
+      "Height": 1.6081506,
+      "SupportFormation": "Rootmaze_BedrockBank_58",
+      "ActualSupportHeightSpanStuds": 0.17233657836914062,
+      "Id": "NaturalGroup_17_Part2"
+    },
+    {
+      "Template": "Habitat_ShelfGarden_A",
+      "Position": [
+        -124.1155,
+        -43.9368,
+        315.3243
+      ],
+      "Scale": 0.4,
+      "YawDeg": 268,
+      "Radius": 1.512968,
+      "Height": 1.056252,
+      "SupportFormation": "Rootmaze_BedrockBank_58",
+      "ActualSupportHeightSpanStuds": 0.21371841430664062,
+      "Id": "NaturalGroup_17_Part3"
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        -218.1348,
+        -124.96,
+        530.0733
+      ],
+      "Scale": 0.82,
+      "YawDeg": 415.5,
+      "Radius": 2.4469384,
+      "Height": 3.0995999999999997,
+      "Id": "NaturalGroup_18_Part1"
+    },
+    {
+      "Template": "Habitat_GrottoGarden_A",
+      "Position": [
+        -223.1404,
+        -124.96,
+        531.0277
+      ],
+      "Scale": 0.58,
+      "YawDeg": 470.0,
+      "Radius": 1.8908254,
+      "Height": 2.2156,
+      "Id": "NaturalGroup_18_Part2"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -9.1778,
+        -26.96,
+        261.4221
+      ],
+      "Scale": 0.6699999999999999,
+      "YawDeg": 124.3,
+      "Radius": 2.0046424999999997,
+      "Height": 2.1988998,
+      "Id": "NaturalGroup_19_Part1"
+    },
+    {
+      "Template": "Habitat_ShelfGarden_B",
+      "Position": [
+        -14.1103,
+        -26.96,
+        252.8495
+      ],
+      "Scale": 0.47,
+      "YawDeg": 185.7,
+      "Radius": 1.9875952000000001,
+      "Height": 0.9380119,
+      "Id": "NaturalGroup_19_Part2"
+    },
+    {
+      "Template": "Habitat_GrottoGarden_A",
+      "Position": [
+        78.025,
+        -124.96,
+        566.7892
+      ],
+      "Scale": 1.02,
+      "YawDeg": 94.5,
+      "Radius": 3.2493826,
+      "Height": 3.8964,
+      "Id": "NaturalGroup_20_Part1"
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        75.4158,
+        -124.96,
+        561.3173
+      ],
+      "Scale": 0.68,
+      "YawDeg": 247.5,
+      "Radius": 2.0462416,
+      "Height": 2.5704000000000002,
+      "Id": "NaturalGroup_20_Part2"
+    },
+    {
+      "Template": "Habitat_GrottoGarden_A",
+      "Position": [
+        81.4592,
+        -124.96,
+        561.7936
+      ],
+      "Scale": 0.74,
+      "YawDeg": 40.5,
+      "Radius": 2.3848462,
+      "Height": 2.8268,
+      "Id": "NaturalGroup_20_Part3"
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        494.1942,
+        -124.96,
+        143.7434
+      ],
+      "Scale": 0.8769000000000001,
+      "YawDeg": 62.1,
+      "Radius": 2.6097930280000003,
+      "Height": 3.3146820000000004,
+      "Id": "NaturalGroup_21_Part1"
+    },
+    {
+      "Template": "Habitat_GrottoGarden_A",
+      "Position": [
+        490.1368,
+        -124.96,
+        141.1991
+      ],
+      "Scale": 0.5372,
+      "YawDeg": 215.1,
+      "Radius": 1.758674836,
+      "Height": 2.052104,
+      "Id": "NaturalGroup_21_Part2"
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        494.369,
+        -124.96,
+        138.9575
+      ],
+      "Scale": 0.5846,
+      "YawDeg": 8.1,
+      "Radius": 1.7731953520000001,
+      "Height": 2.209788,
+      "Id": "NaturalGroup_21_Part3"
+    },
+    {
+      "View": "Saltglass_LivingReef",
+      "Zone": "SaltglassReach",
+      "Anchor": "NaturalGroup_09_Part1",
+      "Forward": 46,
+      "Lateral": 22,
+      "Template": "Habitat_ReefGarden_B",
+      "Position": [
+        206.3,
+        -47.96,
+        -256.5
+      ],
+      "Scale": 1.14,
+      "YawDeg": 354,
+      "Radius": 4.598610999999999,
+      "Height": 4.8362448,
+      "Id": "NaturalGroup_22_Part1"
+    },
+    {
+      "View": "Saltglass_EastGarden",
+      "Zone": "SaltglassReach",
+      "Anchor": "NaturalGroup_11_Part2",
+      "Forward": 40,
+      "Lateral": -26,
+      "Template": "Habitat_ReefGarden_B",
+      "Position": [
+        342.0,
+        -47.96,
+        -232.6
+      ],
+      "Scale": 1.14,
+      "YawDeg": 247,
+      "Radius": 4.598610999999999,
+      "Height": 4.8362448,
+      "Id": "NaturalGroup_23_Part1"
+    },
+    {
+      "View": "Saltglass_LivingReef",
+      "Zone": "SaltglassReach",
+      "Anchor": "NaturalGroup_09_Part1",
+      "Forward": 37,
+      "Lateral": 22,
+      "Template": "Habitat_SeaKelp_A",
+      "Position": [
+        200.6,
+        -47.959999999999994,
+        -249.5
+      ],
+      "Scale": 0.78,
+      "YawDeg": 354,
+      "Radius": 2.522914,
+      "Height": 4.0482000000000005,
+      "Id": "NaturalGroup_24_Part1"
+    },
+    {
+      "View": "Saltglass_EastGarden",
+      "Zone": "SaltglassReach",
+      "Anchor": "NaturalGroup_11_Part2",
+      "Forward": 49,
+      "Lateral": -20,
+      "Template": "Habitat_SeaKelp_A",
+      "Position": [
+        341.1,
+        -47.96,
+        -243.3
+      ],
+      "Scale": 1.14,
+      "YawDeg": 259,
+      "Radius": 3.6411819999999997,
+      "Height": 5.9166,
+      "Id": "NaturalGroup_25_Part1"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -171.51,
+        -54.96,
+        271.78
+      ],
+      "YawDeg": 92,
+      "Scale": 1.55,
+      "Radius": 4.5062625,
+      "Height": 5.087007,
+      "View": "Rootmaze_AncientWestArch",
+      "Zone": "Rootmaze",
+      "Id": "NaturalGroup_26_Part1"
+    },
+    {
+      "Template": "Habitat_RootBed_A",
+      "Position": [
+        -167.2,
+        -54.96,
+        279.25
+      ],
+      "YawDeg": 11,
+      "Scale": 0.88,
+      "Radius": 3.5442408000000003,
+      "Height": 2.3813152,
+      "View": "Rootmaze_AncientWestArch",
+      "Zone": "Rootmaze",
+      "Id": "NaturalGroup_26_Part2"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -22,
+        -26.96,
+        202
+      ],
+      "YawDeg": 38,
+      "Scale": 1.2,
+      "Radius": 3.5313000000000003,
+      "Height": 3.938328,
+      "View": "Sunlit_AncientTerrace",
+      "Zone": "SunlitShelf",
+      "Id": "NaturalGroup_27_Part1"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -40,
+        -26.96,
+        197
+      ],
+      "YawDeg": -48,
+      "Scale": 0.9,
+      "Radius": 2.678475,
+      "Height": 2.953746,
+      "View": "Sunlit_AncientTerrace",
+      "Zone": "SunlitShelf",
+      "Id": "NaturalGroup_28_Part1"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -41,
+        -26.96,
+        182
+      ],
+      "YawDeg": 64,
+      "Scale": 1.5,
+      "Radius": 4.384125,
+      "Height": 4.92291,
+      "View": "Sunlit_AncientTerrace",
+      "Zone": "SunlitShelf",
+      "Id": "NaturalGroup_28_Part2"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        -180,
+        -54.96,
+        304
+      ],
+      "YawDeg": -35,
+      "Scale": 1.65,
+      "Radius": 4.8105375,
+      "Height": 5.415201,
+      "View": "Rootmaze_AncientWestArch",
+      "Zone": "Rootmaze",
+      "Id": "NaturalGroup_29_Part1"
+    },
+    {
+      "Template": "Habitat_GrottoGlow_A",
+      "Position": [
+        -175,
+        -54.96,
+        280
+      ],
+      "YawDeg": 82,
+      "Scale": 1.05,
+      "Radius": 3.125226,
+      "Height": 3.969,
+      "View": "Rootmaze_AncientWestArch",
+      "Zone": "Rootmaze",
+      "Id": "NaturalGroup_29_Part2"
+    },
+    {
+      "Template": "Habitat_ShelfGarden_A",
+      "Position": [
+        170,
+        -26.96,
+        178
+      ],
+      "YawDeg": 88,
+      "Scale": 1.28,
+      "Radius": 4.6854976,
+      "Height": 3.3800063999999996,
+      "View": "Sunlit_ArchGarden",
+      "Zone": "SunlitShelf",
+      "Id": "NaturalGroup_30_Part1"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        197,
+        -26.96,
+        162
+      ],
+      "YawDeg": 143,
+      "Scale": 0.9,
+      "Radius": 2.658475,
+      "Height": 2.953746,
+      "View": "Sunlit_ArchGarden",
+      "Zone": "SunlitShelf",
+      "Id": "NaturalGroup_30_Part2"
+    },
+    {
+      "Template": "Habitat_FreshReeds_A",
+      "Position": [
+        153,
+        -26.96,
+        171
+      ],
+      "YawDeg": -22,
+      "Scale": 1.65,
+      "Radius": 4.790537499999999,
+      "Height": 5.415201,
+      "View": "Sunlit_ArchGarden",
+      "Zone": "SunlitShelf",
+      "Id": "NaturalGroup_31_Part1"
+    }
+  ],
+  "SourceCommit": "334ec9bc2c0b815fe2ed2ac3c9e9ac89ce85fc56",
+  "RemovedPriorPreviewOnlyScatters": 255,
+  "SchoolEnvelopeCount": 5,
+  "AdditionalRoutineRouteGroups": 4,
+  "Status": "Actual preview natural floor/model groups and full radial mesh-supported terrace art candidates. No live props/physics/creatures added. New source admission pending.",
+  "RemovedOptionalNonhostClearanceUncertainty": {
+    "Part": "NaturalGroup_14_Part3",
+    "Reason": "Independent actual Stage1 convex receiver review found a conservative real near/LOD leaf AABB overlap with nonhost BedrockBank_48. Actual intersection not established, optional third part omitted fail-safe; other group members remain unchanged."
+  },
+  "FinalLandmarkNatureCohorts": {
+    "ExactTrialInputSHA256": "ec50ea94ac7d98ae796bb00691be16ba86d36fec4932d3fea56ba65962ac4fcd",
+    "ActualVisibleParts": 10,
+    "NewGroups": 6,
+    "Status": "All chosen real final source transforms have independent raw GLB/GJK and representative view actual mesh-ray proof; no native activation."
+  }
+}

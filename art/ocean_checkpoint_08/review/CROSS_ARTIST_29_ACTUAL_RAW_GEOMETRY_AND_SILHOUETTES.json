@@ -1,0 +1,5755 @@
+{
+  "checks": 28825,
+  "sourceOnly": true,
+  "nativeVerified": false,
+  "families": [
+    {
+      "artist": "starter_fish_original",
+      "name": "Neon Tetra",
+      "key": "Fish_NeonTetra_A",
+      "tiers": [
+        {
+          "path": "starter_fish_original/models/Fish_NeonTetra_A/Fish_NeonTetra_A.glb",
+          "sha256": "646a0cc127148ca28d450be2626344ae4f0f072ae759619274983e4bddd2efab",
+          "triangles": 2544,
+          "maxIndividualMeshTriangles": 2544,
+          "actualDimsGLB_X_Y_Z": [
+            2.549999952316284,
+            0.8695499897003174,
+            0.5771089196205139
+          ],
+          "normalizedGeometryFingerprint": "512b381dd70b2a42dc0925ce31cec3a97150fffe97b3dc2f1670c2b1a0cb6596",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_NeonTetra_A/Fish_NeonTetra_A_LOD1.glb",
+          "sha256": "19c71ad4f1f90aa3be8b1cbd4a15f736cf2898a79ddaf239ce8bed2841425df4",
+          "triangles": 1556,
+          "maxIndividualMeshTriangles": 1556,
+          "actualDimsGLB_X_Y_Z": [
+            2.548349142074585,
+            0.8695499897003174,
+            0.5771089196205139
+          ],
+          "normalizedGeometryFingerprint": "fbcb9b1f359a8725907366300d17ce49ef7dc8e7a134f5a714845eaac48fc415",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_NeonTetra_A/Fish_NeonTetra_A_LOD2.glb",
+          "sha256": "3b270da1b069721c46f52b9104e39dacb673b74d9eef1e6bfd04c8973ceb976e",
+          "triangles": 1392,
+          "maxIndividualMeshTriangles": 1392,
+          "actualDimsGLB_X_Y_Z": [
+            2.549999952316284,
+            0.8410553932189941,
+            0.5771089196205139
+          ],
+          "normalizedGeometryFingerprint": "762cb38de30f0843b798d725d1738226a5d18a827bb63e052f295b07bb8de420",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_original",
+      "name": "Guppy",
+      "key": "Fish_FancyGuppy_A",
+      "tiers": [
+        {
+          "path": "starter_fish_original/models/Fish_FancyGuppy_A/Fish_FancyGuppy_A.glb",
+          "sha256": "f18d2a305be458110df55fcd64a77d8c4a11291c84daaaa995c347f5a0df8c72",
+          "triangles": 2396,
+          "maxIndividualMeshTriangles": 2396,
+          "actualDimsGLB_X_Y_Z": [
+            2.8499999046325684,
+            1.8402984142303467,
+            0.6554999947547913
+          ],
+          "normalizedGeometryFingerprint": "e7bd39084926aacbf84d0cf4c34eced1269b3dfd2b9f4044288ce0570571e5a2",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_LOD1.glb",
+          "sha256": "27196cb20718b9070daa6527c1242149d7d7e6abfd4b19698df7c31260a45fcc",
+          "triangles": 1572,
+          "maxIndividualMeshTriangles": 1572,
+          "actualDimsGLB_X_Y_Z": [
+            2.8499999046325684,
+            1.8331242799758911,
+            0.6554999947547913
+          ],
+          "normalizedGeometryFingerprint": "96763b14851e73983c75dca316e008592745b6cd6f32a87c36bcfa7681fd8877",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_FancyGuppy_A/Fish_FancyGuppy_A_LOD2.glb",
+          "sha256": "737df67391e2a5dc4fe2126210ae29cb0e2a7899fe18c68b9efa7214c9d2a4bd",
+          "triangles": 1340,
+          "maxIndividualMeshTriangles": 1340,
+          "actualDimsGLB_X_Y_Z": [
+            2.8499999046325684,
+            1.8439500331878662,
+            0.6554999947547913
+          ],
+          "normalizedGeometryFingerprint": "f78c3e5025499c6c599e99026bbdfcbaf68929e5dce3f9c36df46fcd8ffa07fe",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_original",
+      "name": "Zebra Danio",
+      "key": "Fish_ZebraDanio_A",
+      "tiers": [
+        {
+          "path": "starter_fish_original/models/Fish_ZebraDanio_A/Fish_ZebraDanio_A.glb",
+          "sha256": "d2a1c1f693622828ec58b7d78f8e9b5bcbfb1772ebf6dd80ac810c33501b46aa",
+          "triangles": 2372,
+          "maxIndividualMeshTriangles": 2372,
+          "actualDimsGLB_X_Y_Z": [
+            3.094259262084961,
+            1.0167999267578125,
+            0.6926310658454895
+          ],
+          "normalizedGeometryFingerprint": "198badc3f59c6a025f1c8d41a77f20d266af3e6c23c782cbd15dfac33d973e89",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_LOD1.glb",
+          "sha256": "7b0acb60b26ec492959cd19c4c1b46510bb520a705ab7c9351d1c3a7966bc2e1",
+          "triangles": 1644,
+          "maxIndividualMeshTriangles": 1644,
+          "actualDimsGLB_X_Y_Z": [
+            3.094259262084961,
+            1.0167999267578125,
+            0.6926310658454895
+          ],
+          "normalizedGeometryFingerprint": "7ba877cbda3857f2c9f5322f2a5ad636bf37d6c6ff46b4fd59156faf2abd751f",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_ZebraDanio_A/Fish_ZebraDanio_A_LOD2.glb",
+          "sha256": "30b2d028b7bc1b77eed11c862817d88e87223191c214dd724f2c297f4a6b69ab",
+          "triangles": 1324,
+          "maxIndividualMeshTriangles": 1324,
+          "actualDimsGLB_X_Y_Z": [
+            3.0999999046325684,
+            1.0167999267578125,
+            0.6926310658454895
+          ],
+          "normalizedGeometryFingerprint": "4fddb2d8466963e0105f2df41cff6fa90f22309f85ac810bcb954a19712246ee",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_original",
+      "name": "Platy",
+      "key": "Fish_SunsetPlaty_A",
+      "tiers": [
+        {
+          "path": "starter_fish_original/models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A.glb",
+          "sha256": "2be5ad4298445ed65c3e34e08d6ce1c77a378eaff32aa8b0ef4ac98c961caf5f",
+          "triangles": 2372,
+          "maxIndividualMeshTriangles": 2372,
+          "actualDimsGLB_X_Y_Z": [
+            2.950000047683716,
+            1.375525951385498,
+            0.8374051451683044
+          ],
+          "normalizedGeometryFingerprint": "1892a917ce51b8fdb5e9edffdf60411c633fc830c8267b32c34f6ca4de959b3e",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_LOD1.glb",
+          "sha256": "36d03af6940185bb1857763c1257b8d999f2cff8d42c4b67784fe8d4792d2b61",
+          "triangles": 1464,
+          "maxIndividualMeshTriangles": 1464,
+          "actualDimsGLB_X_Y_Z": [
+            2.950000047683716,
+            1.375525951385498,
+            0.8374051451683044
+          ],
+          "normalizedGeometryFingerprint": "dd751d15d49f2bd8393621dd40d2c5c8f6b862f9ba9060fb0b18bfe31b4f5c55",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_SunsetPlaty_A/Fish_SunsetPlaty_A_LOD2.glb",
+          "sha256": "970d300b275f4a672d7d9b4d5c5ded7fedd899b01670a4e7c0f17f06e7f99bca",
+          "triangles": 1140,
+          "maxIndividualMeshTriangles": 1140,
+          "actualDimsGLB_X_Y_Z": [
+            2.950000047683716,
+            1.375525951385498,
+            0.8374051451683044
+          ],
+          "normalizedGeometryFingerprint": "5d5b676e4d89dfc1e7a544448000b0739a40f2bc3a5f0dae4c871bde40d8e8e6",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_original",
+      "name": "Molly",
+      "key": "Fish_SailfinMolly_A",
+      "tiers": [
+        {
+          "path": "starter_fish_original/models/Fish_SailfinMolly_A/Fish_SailfinMolly_A.glb",
+          "sha256": "33745b2905077c1bcf4e40d2a5047c50cc8c79ccb51670dd66cc44a61f4a7807",
+          "triangles": 2468,
+          "maxIndividualMeshTriangles": 2468,
+          "actualDimsGLB_X_Y_Z": [
+            3.450000047683716,
+            1.8691885471343994,
+            0.8961877226829529
+          ],
+          "normalizedGeometryFingerprint": "a22fff7431896de87e52fcb5b7be0a1a02b34e6bd52688a9ab86174d701bfabf",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_LOD1.glb",
+          "sha256": "994e1f9c2eebd959d1db8ecf39284847af8a41b240152bac44fce54e93e82245",
+          "triangles": 1716,
+          "maxIndividualMeshTriangles": 1716,
+          "actualDimsGLB_X_Y_Z": [
+            3.450000047683716,
+            1.8668323755264282,
+            0.8961877226829529
+          ],
+          "normalizedGeometryFingerprint": "e8674eda112313b3e1669dd7f8e1d06475fb2553abf24dff83534ff70fe51b19",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_SailfinMolly_A/Fish_SailfinMolly_A_LOD2.glb",
+          "sha256": "0422e1ce427c47909f28c7d6fbc89fa116b1544866f4131c6860c14ab34e0070",
+          "triangles": 1304,
+          "maxIndividualMeshTriangles": 1304,
+          "actualDimsGLB_X_Y_Z": [
+            3.450000047683716,
+            1.8605644702911377,
+            0.8961877226829529
+          ],
+          "normalizedGeometryFingerprint": "e0a9a711cdec4b53f3ddbda1e03aeb33ff573ad731b3993da0d314944bfd8b78",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_original",
+      "name": "Tiger Barb",
+      "key": "Fish_TigerBarb_A",
+      "tiers": [
+        {
+          "path": "starter_fish_original/models/Fish_TigerBarb_A/Fish_TigerBarb_A.glb",
+          "sha256": "f1ff8bcc1df909be9e8a80ce91ef34d88adae4bbcd2d998e1432aecaae9950de",
+          "triangles": 2284,
+          "maxIndividualMeshTriangles": 2284,
+          "actualDimsGLB_X_Y_Z": [
+            3.200000047683716,
+            1.5511877536773682,
+            1.0034765005111694
+          ],
+          "normalizedGeometryFingerprint": "0818e04954d94820d59f1f4a4db2c33ae9e23f28d5c15eb5ec4161c9d89d8090",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_TigerBarb_A/Fish_TigerBarb_A_LOD1.glb",
+          "sha256": "bc5eecbed65f3869e8876ca66a6b88cbf98caee64fdc7340d4debbc3b05b0b31",
+          "triangles": 1464,
+          "maxIndividualMeshTriangles": 1464,
+          "actualDimsGLB_X_Y_Z": [
+            3.198687791824341,
+            1.5511877536773682,
+            1.0034765005111694
+          ],
+          "normalizedGeometryFingerprint": "bca585cd29f3d669df01bba0311c969de046a0aded7e70309ec62cf979475b29",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_TigerBarb_A/Fish_TigerBarb_A_LOD2.glb",
+          "sha256": "e1b623a9f69d0978e320c997c428589d3dba26887a3c1257e3e535023243ef58",
+          "triangles": 1140,
+          "maxIndividualMeshTriangles": 1140,
+          "actualDimsGLB_X_Y_Z": [
+            3.200000047683716,
+            1.5511877536773682,
+            1.0034765005111694
+          ],
+          "normalizedGeometryFingerprint": "c1c0d7ec359850a0623695a54a95e2350a7922f8f15e0c8c255be5fdd0a9c39a",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_original",
+      "name": "Corydoras",
+      "key": "Fish_BronzeCorydoras_A",
+      "tiers": [
+        {
+          "path": "starter_fish_original/models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A.glb",
+          "sha256": "178c3a7a9a233a90f6aadfbb65fb9af3daa034138726b785b75b2ebc2b32a489",
+          "triangles": 2720,
+          "maxIndividualMeshTriangles": 2720,
+          "actualDimsGLB_X_Y_Z": [
+            3.249037027359009,
+            1.506665825843811,
+            1.637030005455017
+          ],
+          "normalizedGeometryFingerprint": "bc73ee1202b05f3f8aa3c3d238dd5cc15938dc27919b8974bbfe8616066ab7c1",
+          "boneCount": 18,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_LOD1.glb",
+          "sha256": "38efee09f17e53f4b5a185af9a4936087733ab42743a1be573f2a94127e03167",
+          "triangles": 1668,
+          "maxIndividualMeshTriangles": 1668,
+          "actualDimsGLB_X_Y_Z": [
+            3.249037027359009,
+            1.4897172451019287,
+            1.637030005455017
+          ],
+          "normalizedGeometryFingerprint": "5c8e25b5e3660fa0d7c61cc5c6937e2fe883f2595e6fc3bc751bf63e0b780ff1",
+          "boneCount": 18,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_BronzeCorydoras_A/Fish_BronzeCorydoras_A_LOD2.glb",
+          "sha256": "44d9b0da4b64ac88b32fa1c9d671f272d82a45e660ca5b378cec0d343d084aeb",
+          "triangles": 1320,
+          "maxIndividualMeshTriangles": 1320,
+          "actualDimsGLB_X_Y_Z": [
+            3.25,
+            1.5069621801376343,
+            1.637030005455017
+          ],
+          "normalizedGeometryFingerprint": "bc4e85343b45ab235bb76a13f7dea94d5a7fd370f8eda4b4622360f6d18fdd36",
+          "boneCount": 18,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_original",
+      "name": "Honey Gourami",
+      "key": "Fish_HoneyGourami_A",
+      "tiers": [
+        {
+          "path": "starter_fish_original/models/Fish_HoneyGourami_A/Fish_HoneyGourami_A.glb",
+          "sha256": "2699d40665625554bad5d5645627d6ed75019ca9d362f65d933fab5359922fe1",
+          "triangles": 2236,
+          "maxIndividualMeshTriangles": 2236,
+          "actualDimsGLB_X_Y_Z": [
+            2.9000000953674316,
+            1.658319115638733,
+            0.707961916923523
+          ],
+          "normalizedGeometryFingerprint": "7276e790d5c156ca6e9d3de6fc1e2b267564de4e44a1a51a7ae0a1f6110a5729",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_LOD1.glb",
+          "sha256": "132b4a2057b33d9ac59334cb03b04f7125ef966bb602f97f13b9ddda9ded50cf",
+          "triangles": 1416,
+          "maxIndividualMeshTriangles": 1416,
+          "actualDimsGLB_X_Y_Z": [
+            2.9000000953674316,
+            1.6563796997070312,
+            0.707961916923523
+          ],
+          "normalizedGeometryFingerprint": "9e692fd02e294cdbafccde6484ee90ebdf5fe5bd4605092e963529169daba6fd",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_HoneyGourami_A/Fish_HoneyGourami_A_LOD2.glb",
+          "sha256": "30af202b6364239536b2bb8744ce35fd8b5eae627fafc48880c4c5862b3448ac",
+          "triangles": 1060,
+          "maxIndividualMeshTriangles": 1060,
+          "actualDimsGLB_X_Y_Z": [
+            2.9000000953674316,
+            1.6526432037353516,
+            0.707961916923523
+          ],
+          "normalizedGeometryFingerprint": "3ed00b60ed70d46df801d9458cff39dfdb1ecb169b1b26e75008e85db9fa32bd",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_original",
+      "name": "Betta",
+      "key": "Fish_CrownfanBetta_A",
+      "tiers": [
+        {
+          "path": "starter_fish_original/models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A.glb",
+          "sha256": "b62363529310cc62b18f5c7be9fd8de4d0fdc23f433734071ec514a4257b9438",
+          "triangles": 2444,
+          "maxIndividualMeshTriangles": 2444,
+          "actualDimsGLB_X_Y_Z": [
+            3.450000047683716,
+            2.6289000511169434,
+            0.7934343218803406
+          ],
+          "normalizedGeometryFingerprint": "8b1d27548f7cf4ea2e63737fcbe40e4b421ff413559b528d6cd603c5c4e9bcc3",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_LOD1.glb",
+          "sha256": "a69ad1c5df22ef25eda503158a070248c0e66207e93596c61b989156d2ca1dec",
+          "triangles": 1596,
+          "maxIndividualMeshTriangles": 1596,
+          "actualDimsGLB_X_Y_Z": [
+            3.450000047683716,
+            2.6150999069213867,
+            0.7934343218803406
+          ],
+          "normalizedGeometryFingerprint": "e1e52a046926c9f655f1e1faeca73489940f7070e2ef86258fdc1e512de225e5",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_CrownfanBetta_A/Fish_CrownfanBetta_A_LOD2.glb",
+          "sha256": "00a3a006e573aeaaa5fad5f76e32ff4887fde4bb5b961e4b0a6ad36f8e6bbde2",
+          "triangles": 1240,
+          "maxIndividualMeshTriangles": 1240,
+          "actualDimsGLB_X_Y_Z": [
+            3.450000047683716,
+            2.5430333614349365,
+            0.7934343218803406
+          ],
+          "normalizedGeometryFingerprint": "343d90523118a34d288631aa795fefaf7480bf562a48d02108869b529f4d5d92",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_original",
+      "name": "Rainbowfish",
+      "key": "Fish_BoesemanRainbowfish_A",
+      "tiers": [
+        {
+          "path": "starter_fish_original/models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A.glb",
+          "sha256": "1abb014acd721bfc26c1d4ca36470021cac8c0d8e3c3ba09119b54b10e4f409a",
+          "triangles": 2544,
+          "maxIndividualMeshTriangles": 2544,
+          "actualDimsGLB_X_Y_Z": [
+            3.693422317504883,
+            1.7574999332427979,
+            0.9845317602157593
+          ],
+          "normalizedGeometryFingerprint": "18c32dd5aad6d1c193d9b73f5a1575e980770d592424f3077651ee0ef76ced77",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_LOD1.glb",
+          "sha256": "0b00cf747e489ea7834b3630449ea2ea361684e80bc62c27638161813dc8d2b9",
+          "triangles": 1556,
+          "maxIndividualMeshTriangles": 1556,
+          "actualDimsGLB_X_Y_Z": [
+            3.693422317504883,
+            1.7418586015701294,
+            0.9845317602157593
+          ],
+          "normalizedGeometryFingerprint": "1cfe97079834d7f007168c5f8e72b03ad188b4aa11b507b970fee8e4b6c7e4bd",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_BoesemanRainbowfish_A/Fish_BoesemanRainbowfish_A_LOD2.glb",
+          "sha256": "7efd108033c52674ce2927439976a753134fdb3daecef055556b0d9ac104ad3c",
+          "triangles": 1300,
+          "maxIndividualMeshTriangles": 1300,
+          "actualDimsGLB_X_Y_Z": [
+            3.700000047683716,
+            1.7574999332427979,
+            0.9845317602157593
+          ],
+          "normalizedGeometryFingerprint": "45d1aad6e278c8445c7dc3694dcc340ef616fd3f6a75c5543984d3f4e60d93f8",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_original",
+      "name": "Discus",
+      "key": "Fish_RubyDiscus_A",
+      "tiers": [
+        {
+          "path": "starter_fish_original/models/Fish_RubyDiscus_A/Fish_RubyDiscus_A.glb",
+          "sha256": "142f4afef1387d51ca46f27664da248299729635f0f55be093421e069ce18e2d",
+          "triangles": 2288,
+          "maxIndividualMeshTriangles": 2288,
+          "actualDimsGLB_X_Y_Z": [
+            3.299999952316284,
+            2.5000014305114746,
+            0.8240207433700562
+          ],
+          "normalizedGeometryFingerprint": "739c7da6a5704ab030526fe870fa068c1ac3b797684ade9a3b63a99c89e71bac",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_LOD1.glb",
+          "sha256": "9ffc48f42ca4e72d602d32042382abdf80c213b2180eb51cbcd680e8f02631cf",
+          "triangles": 1536,
+          "maxIndividualMeshTriangles": 1536,
+          "actualDimsGLB_X_Y_Z": [
+            3.299999952316284,
+            2.4965686798095703,
+            0.8240207433700562
+          ],
+          "normalizedGeometryFingerprint": "e93afd64a8e30c983b2248eb675b974bf6f4e0ed6c29301c924ec833471a8582",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_original/models/Fish_RubyDiscus_A/Fish_RubyDiscus_A_LOD2.glb",
+          "sha256": "8d3d6eb7976f56c32d0d4da459046218e73c3fd848210e8f3bde4f7cfaad4de0",
+          "triangles": 1212,
+          "maxIndividualMeshTriangles": 1212,
+          "actualDimsGLB_X_Y_Z": [
+            3.299999952316284,
+            2.488792896270752,
+            0.8240207433700562
+          ],
+          "normalizedGeometryFingerprint": "b4c4f8e68e85ff9fb140ae0dd51f846552dbdc20f1425a15e743c82dd22cb544",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_helm",
+      "name": "Rasbora",
+      "key": "Fish_HarlequinRasbora_A",
+      "tiers": [
+        {
+          "path": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A.glb",
+          "sha256": "e680621e232e426ef1779cdf5a3eae0bd223c44c07805d2e3933950cc1e3f53d",
+          "triangles": 2564,
+          "maxIndividualMeshTriangles": 2564,
+          "actualDimsGLB_X_Y_Z": [
+            2.450000047683716,
+            0.9728924632072449,
+            0.6684717535972595
+          ],
+          "normalizedGeometryFingerprint": "d2fbdeaa5c03fa7a6ef7de17e1edfb4eb3232bcd98afee9c13f990210ec3d30e",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD1.glb",
+          "sha256": "11a56e8f8868de161a0781c527a1ae1ac10e580901781f2f381c52558ef0b696",
+          "triangles": 1700,
+          "maxIndividualMeshTriangles": 1700,
+          "actualDimsGLB_X_Y_Z": [
+            2.450000047683716,
+            0.9728924632072449,
+            0.6684717535972595
+          ],
+          "normalizedGeometryFingerprint": "d40f2351c439f1c75a2dc8e61c9f8c66e8b38b2b74a6cd23072d29514a148533",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_LOD2.glb",
+          "sha256": "03557129a59ef174b5de2f10a2d67022312989c6f0989623236bf33226292fc4",
+          "triangles": 1232,
+          "maxIndividualMeshTriangles": 1232,
+          "actualDimsGLB_X_Y_Z": [
+            2.450000047683716,
+            0.9668360948562622,
+            0.6684717535972595
+          ],
+          "normalizedGeometryFingerprint": "1a4702bba48f355f2581dda2bcbc4ffa6164973c0e47dd6528985f42a481f49d",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_helm",
+      "name": "Cherry Barb",
+      "key": "Fish_CherryBarb_A",
+      "tiers": [
+        {
+          "path": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A.glb",
+          "sha256": "c510d3bb54e1b9b160a80a18d851b6bf327dfcc01b24b5d9199a8e9387a7e3eb",
+          "triangles": 2564,
+          "maxIndividualMeshTriangles": 2564,
+          "actualDimsGLB_X_Y_Z": [
+            2.348694324493408,
+            0.6941148042678833,
+            0.5774832963943481
+          ],
+          "normalizedGeometryFingerprint": "6c35ea6022cac8690ab541be416ba16587436695e2666b0d566d3d14e6c31557",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_LOD1.glb",
+          "sha256": "d018d04603427e677ba88911de9d44c678ea1abed9bb4bd9738989360e383b4f",
+          "triangles": 1788,
+          "maxIndividualMeshTriangles": 1788,
+          "actualDimsGLB_X_Y_Z": [
+            2.348694324493408,
+            0.68970787525177,
+            0.5774832963943481
+          ],
+          "normalizedGeometryFingerprint": "ce3e394776bc8ee013f2d65a2157e7e31dfbf2f6e630ddc3f5bb785aec4bdb51",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_CherryBarb_A/Fish_CherryBarb_A_LOD2.glb",
+          "sha256": "9e3916031e4465318d184d63f0df182c1213fe15ce461bcb911e70c071daeec6",
+          "triangles": 1140,
+          "maxIndividualMeshTriangles": 1140,
+          "actualDimsGLB_X_Y_Z": [
+            2.3499999046325684,
+            0.6941148042678833,
+            0.5774832963943481
+          ],
+          "normalizedGeometryFingerprint": "618f34e67583cf53f72738e4638c4ff609cd008d7e8a79ac4b57bfda32ca0666",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_helm",
+      "name": "Kuhli Loach",
+      "key": "Fish_KuhliLoach_A",
+      "tiers": [
+        {
+          "path": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A.glb",
+          "sha256": "8539ee64155544fdabf6f0f97b8368c8a52d3a8568c2c298d0c34834d5d60f28",
+          "triangles": 3068,
+          "maxIndividualMeshTriangles": 3068,
+          "actualDimsGLB_X_Y_Z": [
+            2.9200000762939453,
+            0.49125874042510986,
+            0.5915535688400269
+          ],
+          "normalizedGeometryFingerprint": "13e2657cdba81c954be58db277ea4e704ce12bbeacffb65ab943048fc3b7aedf",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_LOD1.glb",
+          "sha256": "ab115d73810f8518c690ba922e74b061a7c03c71b24a8b13b3d81d99dc5da1f1",
+          "triangles": 2156,
+          "maxIndividualMeshTriangles": 2156,
+          "actualDimsGLB_X_Y_Z": [
+            2.9200000762939453,
+            0.49125874042510986,
+            0.5915535688400269
+          ],
+          "normalizedGeometryFingerprint": "3c11ca7456f081f003a625e59212e925f34efec28bb22b0372e7bc7a90b1061c",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_KuhliLoach_A/Fish_KuhliLoach_A_LOD2.glb",
+          "sha256": "1e789763c6ca56174884dae5ac5c7c767273c30bd1ef290af25fa23fb5d21942",
+          "triangles": 1440,
+          "maxIndividualMeshTriangles": 1440,
+          "actualDimsGLB_X_Y_Z": [
+            2.9200000762939453,
+            0.49104851484298706,
+            0.5915535688400269
+          ],
+          "normalizedGeometryFingerprint": "d72a16af689ac9ab48501de09327f551d2b7c2b491887b5702e76ef28307d0c4",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_helm",
+      "name": "Pleco",
+      "key": "Fish_BristlenosePleco_A",
+      "tiers": [
+        {
+          "path": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A.glb",
+          "sha256": "2648d723d149fd5d262ded7299b104b8026f9098c84d20cc21df2ff38545aa4e",
+          "triangles": 2932,
+          "maxIndividualMeshTriangles": 2932,
+          "actualDimsGLB_X_Y_Z": [
+            2.6600000858306885,
+            0.9895199537277222,
+            1.5439809560775757
+          ],
+          "normalizedGeometryFingerprint": "5422616a73221492245f5cc1b6381377ff4deddb68abb7a1c0834f23f9d5aae4",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_LOD1.glb",
+          "sha256": "0b4ef04b32adb81226a7bef6ec5c8d5ebb2f75714ea820d62797823bd1c1d121",
+          "triangles": 1788,
+          "maxIndividualMeshTriangles": 1788,
+          "actualDimsGLB_X_Y_Z": [
+            2.6600000858306885,
+            0.9871158599853516,
+            1.5439809560775757
+          ],
+          "normalizedGeometryFingerprint": "2e05b520c1bf7e9f1b73344b693df87060f77b3aa293383899fcd6254813d500",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_BristlenosePleco_A/Fish_BristlenosePleco_A_LOD2.glb",
+          "sha256": "2c4bd60ab1b4fff8938486754d560507eb642096f0f7c959c5d3f7296f89ab6b",
+          "triangles": 1412,
+          "maxIndividualMeshTriangles": 1412,
+          "actualDimsGLB_X_Y_Z": [
+            2.6600000858306885,
+            0.9895199537277222,
+            1.5439809560775757
+          ],
+          "normalizedGeometryFingerprint": "c99071a83d6f7c46e65273a36eddaa770c610a3ed70788c66780eb864a038e3a",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_helm",
+      "name": "Swordtail",
+      "key": "Fish_GreenSwordtail_A",
+      "tiers": [
+        {
+          "path": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A.glb",
+          "sha256": "a0734f821dc3084ef8fec6cd2634a2960a9b7103856ca64a986afacac5a130d9",
+          "triangles": 2564,
+          "maxIndividualMeshTriangles": 2564,
+          "actualDimsGLB_X_Y_Z": [
+            2.7699999809265137,
+            0.9792690873146057,
+            0.5492309331893921
+          ],
+          "normalizedGeometryFingerprint": "db1c8173b0496a808ac420e8eba8d1e7e7709c3f21503369e798b685484d8844",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_LOD1.glb",
+          "sha256": "c958e55b5f138cbefc47a3e2acdbdf8930b6c78e022e7be2fcc28beac6ae81e8",
+          "triangles": 1788,
+          "maxIndividualMeshTriangles": 1788,
+          "actualDimsGLB_X_Y_Z": [
+            2.7699999809265137,
+            0.9696108102798462,
+            0.5492309331893921
+          ],
+          "normalizedGeometryFingerprint": "ab0fa80d2094327251da16c82ce71a075887decfdf5ff2428088d64621195474",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_GreenSwordtail_A/Fish_GreenSwordtail_A_LOD2.glb",
+          "sha256": "fa8a035f5b7cb7652b65a0b5b7bfeeab840659f47d57303e29d4900ada6228b3",
+          "triangles": 1324,
+          "maxIndividualMeshTriangles": 1324,
+          "actualDimsGLB_X_Y_Z": [
+            2.7566328048706055,
+            0.9812873601913452,
+            0.5492309331893921
+          ],
+          "normalizedGeometryFingerprint": "93dbb9f9d06ce76f901aae18ba00946c7c7d72e33bb09b93835b103fb27e4d1d",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_helm",
+      "name": "Hatchetfish",
+      "key": "Fish_MarbledHatchetfish_A",
+      "tiers": [
+        {
+          "path": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A.glb",
+          "sha256": "8f618d38087fb6ec86f8a9f5866c1ed14258388c4fc58aa3d343c493db4e88ae",
+          "triangles": 2652,
+          "maxIndividualMeshTriangles": 2652,
+          "actualDimsGLB_X_Y_Z": [
+            2.2799999713897705,
+            0.8734462261199951,
+            1.127134084701538
+          ],
+          "normalizedGeometryFingerprint": "b1092893ed9584224b4d2f8c1396eacdd493dce150a8f3e60456ba292c89119f",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_LOD1.glb",
+          "sha256": "f3db3d15d8edb1a676f2117a1a8da6948afd112da09d6fea6f46768d15d3328b",
+          "triangles": 1700,
+          "maxIndividualMeshTriangles": 1700,
+          "actualDimsGLB_X_Y_Z": [
+            2.2799999713897705,
+            0.875357449054718,
+            1.127134084701538
+          ],
+          "normalizedGeometryFingerprint": "94729cdc2c59d97353fbadc539029aec0b4947300822ba432984e3f427ebae49",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_MarbledHatchetfish_A/Fish_MarbledHatchetfish_A_LOD2.glb",
+          "sha256": "ed3b124d59ae747edbed440015a97fa17c53d297cf778bb9a204fbd9a9a3fe71",
+          "triangles": 1232,
+          "maxIndividualMeshTriangles": 1232,
+          "actualDimsGLB_X_Y_Z": [
+            2.2799999713897705,
+            0.8629762530326843,
+            1.127134084701538
+          ],
+          "normalizedGeometryFingerprint": "6afef7aba938336ca8827685a738b1a76fa702b1211baa7c9e0ac0f380d446a1",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "starter_fish_helm",
+      "name": "Glassfish",
+      "key": "Fish_IndianGlassfish_A",
+      "tiers": [
+        {
+          "path": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A.glb",
+          "sha256": "336b31b36d7e59100bc07cf5735520eee7c93d46e2429276434b20a5457e5288",
+          "triangles": 2736,
+          "maxIndividualMeshTriangles": 2736,
+          "actualDimsGLB_X_Y_Z": [
+            2.4700000286102295,
+            1.2251200675964355,
+            0.5710211396217346
+          ],
+          "normalizedGeometryFingerprint": "6a3f1178bc0ec1cc8af7bd97361d7b3fff1e42c952dd8a0b879ea5fc423f26c8",
+          "boneCount": 14,
+          "alphaModes": [
+            "BLEND"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_LOD1.glb",
+          "sha256": "41d74f0e57fe41ad2e9f6ea5e2356cbf096047b117a02412aa002af4b83df87c",
+          "triangles": 1880,
+          "maxIndividualMeshTriangles": 1880,
+          "actualDimsGLB_X_Y_Z": [
+            2.4700000286102295,
+            1.2179691791534424,
+            0.5710211396217346
+          ],
+          "normalizedGeometryFingerprint": "9b70e5c7835d4dd406d4539f163de854bbba1a63fe22f78af05b5090a5490d1e",
+          "boneCount": 14,
+          "alphaModes": [
+            "BLEND"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "starter_fish_helm/models/Fish_IndianGlassfish_A/Fish_IndianGlassfish_A_LOD2.glb",
+          "sha256": "5387a1f2cba5df5551e46fa7a808da89c4f0de0881f266867704b99fb4a20be0",
+          "triangles": 1392,
+          "maxIndividualMeshTriangles": 1392,
+          "actualDimsGLB_X_Y_Z": [
+            2.4700000286102295,
+            1.2251200675964355,
+            0.5710211396217346
+          ],
+          "normalizedGeometryFingerprint": "11a4ef374a3d7656ce55700c68a4a2c10406bb36ffff0726f84e837d6aec14d0",
+          "boneCount": 14,
+          "alphaModes": [
+            "BLEND"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "creatures_starter_specialty",
+      "name": "Pufferfish",
+      "key": "Fish_PeaPuffer_A",
+      "tiers": [
+        {
+          "path": "creatures_starter_specialty/models/Fish_PeaPuffer_A/Fish_PeaPuffer_A.glb",
+          "sha256": "47763e8eda78a6f2372c5ff92a9be3965bfc47ac9bfcedd678c6044078045f86",
+          "triangles": 3536,
+          "maxIndividualMeshTriangles": 3536,
+          "actualDimsGLB_X_Y_Z": [
+            2.450000047683716,
+            1.180899977684021,
+            1.607200026512146
+          ],
+          "normalizedGeometryFingerprint": "76964f0327124a9c41b5783bbfe1a0f3f1b5745ad14052dcaa40b5f42b59072c",
+          "boneCount": 12,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "creatures_starter_specialty/models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD1.glb",
+          "sha256": "666b7fca3f7998d50c5e0412b2115e26e4155273379dd83460d61818a3c83b3d",
+          "triangles": 1900,
+          "maxIndividualMeshTriangles": 1900,
+          "actualDimsGLB_X_Y_Z": [
+            2.449727773666382,
+            1.180899977684021,
+            1.607200026512146
+          ],
+          "normalizedGeometryFingerprint": "d6ab63a8d27e2e4611275825f70971aa456f851495c930c1b1e57238c7a3b169",
+          "boneCount": 12,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "creatures_starter_specialty/models/Fish_PeaPuffer_A/Fish_PeaPuffer_A_LOD2.glb",
+          "sha256": "11fee5cf0c155ca0bbdeb8aaa6856a20840eeaf53b1c7ce159a3b177b7f8e996",
+          "triangles": 1156,
+          "maxIndividualMeshTriangles": 1156,
+          "actualDimsGLB_X_Y_Z": [
+            2.450000047683716,
+            1.1776142120361328,
+            1.6032856702804565
+          ],
+          "normalizedGeometryFingerprint": "c968e89b76cbdf6470bed53eec370ec2000dafe805902971a488e7982ed08aa6",
+          "boneCount": 12,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "creatures_starter_specialty",
+      "name": "Butterflyfish",
+      "key": "Fish_FreshwaterButterflyfish_A",
+      "tiers": [
+        {
+          "path": "creatures_starter_specialty/models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A.glb",
+          "sha256": "c6582c7ae5e6a99b7ff680786dd22e97d7e6403b209cbc32f16f7519bc794fa7",
+          "triangles": 3896,
+          "maxIndividualMeshTriangles": 3896,
+          "actualDimsGLB_X_Y_Z": [
+            2.799846649169922,
+            1.143946647644043,
+            2.631999969482422
+          ],
+          "normalizedGeometryFingerprint": "294ac2543cf01e4b5dacb32232f333c4e0f08cf66e9b8706cd9b6643a16f8bb7",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "creatures_starter_specialty/models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD1.glb",
+          "sha256": "7086d5b61b1a195c3abecdcccf8df6b7f39bccd6c1ff51444e2849e9edb21735",
+          "triangles": 2348,
+          "maxIndividualMeshTriangles": 2348,
+          "actualDimsGLB_X_Y_Z": [
+            2.799189567565918,
+            1.143946647644043,
+            2.631999969482422
+          ],
+          "normalizedGeometryFingerprint": "3b0fc644b8afe6d1e037467aacf32c627b38e3f69b13f4ddea1b4160e55725ba",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "creatures_starter_specialty/models/Fish_FreshwaterButterflyfish_A/Fish_FreshwaterButterflyfish_A_LOD2.glb",
+          "sha256": "4ad2d3d5aeb250b1f6a7505b42d925de7d6bc474f52721053a6c5842b87daf92",
+          "triangles": 1440,
+          "maxIndividualMeshTriangles": 1440,
+          "actualDimsGLB_X_Y_Z": [
+            2.793887138366699,
+            1.1441859006881714,
+            2.631999969482422
+          ],
+          "normalizedGeometryFingerprint": "819d3646d108bd5e964a8ccc3bd76fa5bfea9205aaa96947659aceed9d56bc49",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "creatures_starter_specialty",
+      "name": "Pencilfish",
+      "key": "Fish_DwarfPencilfish_A",
+      "tiers": [
+        {
+          "path": "creatures_starter_specialty/models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A.glb",
+          "sha256": "054344b3c5ca547d6cfc29d341938a3c09650360703ff3382cbc0d8ab06d7ef0",
+          "triangles": 3704,
+          "maxIndividualMeshTriangles": 3704,
+          "actualDimsGLB_X_Y_Z": [
+            2.819999933242798,
+            0.6285984516143799,
+            0.6204000115394592
+          ],
+          "normalizedGeometryFingerprint": "9e3982c73ae1c853ee4aa1e1a01dd2d847309b17b9b8164434c98aa3b49b475e",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "creatures_starter_specialty/models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD1.glb",
+          "sha256": "4efe35b83b69f1d279692e88d004e4fbd34cfbf9bbfefdaac2e7115785d30d4a",
+          "triangles": 2124,
+          "maxIndividualMeshTriangles": 2124,
+          "actualDimsGLB_X_Y_Z": [
+            2.819999933242798,
+            0.6288599967956543,
+            0.6204000115394592
+          ],
+          "normalizedGeometryFingerprint": "a528dcf57b26c1f6f8479e194a1c7f42f1d88e88571dfef602f877bd72ad1924",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "creatures_starter_specialty/models/Fish_DwarfPencilfish_A/Fish_DwarfPencilfish_A_LOD2.glb",
+          "sha256": "a8541116d5d120a06d3abd04ba9b265b49120dda00f75cbb5717a0fce7dfdaaa",
+          "triangles": 1380,
+          "maxIndividualMeshTriangles": 1380,
+          "actualDimsGLB_X_Y_Z": [
+            2.8143601417541504,
+            0.6235458850860596,
+            0.6204000115394592
+          ],
+          "normalizedGeometryFingerprint": "10b16f1a9a721d299156baa28ca7dd4507234b43347c0016471c6c32e0e70f14",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "creatures_starter_specialty",
+      "name": "Gudgeon",
+      "key": "Fish_PeacockGudgeon_A",
+      "tiers": [
+        {
+          "path": "creatures_starter_specialty/models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A.glb",
+          "sha256": "88337e7f9d7abf1dccb080abe0d4190b8bf3c1a6f2a6f0c191aa3e00ff13ecc7",
+          "triangles": 3924,
+          "maxIndividualMeshTriangles": 3924,
+          "actualDimsGLB_X_Y_Z": [
+            2.819999933242798,
+            0.9624885320663452,
+            1.3253999948501587
+          ],
+          "normalizedGeometryFingerprint": "767acfcf9c1d661e058ba45df37a675a6496061f11f599b3c5d355205e85693b",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "creatures_starter_specialty/models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD1.glb",
+          "sha256": "55ef8e4b7bf6de7f038c405258ffe30e2f979f179ee76112bc63fe4f00199578",
+          "triangles": 2116,
+          "maxIndividualMeshTriangles": 2116,
+          "actualDimsGLB_X_Y_Z": [
+            2.819999933242798,
+            0.9624885320663452,
+            1.3253999948501587
+          ],
+          "normalizedGeometryFingerprint": "eb751dc63268b1818359f47a231745b2821b9ac2cebcb34cf33ff3b1a0746d57",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "creatures_starter_specialty/models/Fish_PeacockGudgeon_A/Fish_PeacockGudgeon_A_LOD2.glb",
+          "sha256": "7829691a76f5f5d4022fc84d6a897ecfd3142f6e302368881897407cf44eec27",
+          "triangles": 1380,
+          "maxIndividualMeshTriangles": 1380,
+          "actualDimsGLB_X_Y_Z": [
+            2.819999933242798,
+            0.9624885320663452,
+            1.3253999948501587
+          ],
+          "normalizedGeometryFingerprint": "4362dbbddc438bac17bd5b7527b27a67a6701a9d82e592aff50b0c70d52d72df",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "creatures_starter_specialty",
+      "name": "Sparkling Gourami",
+      "key": "Fish_SparklingGourami_A",
+      "tiers": [
+        {
+          "path": "creatures_starter_specialty/models/Fish_SparklingGourami_A/Fish_SparklingGourami_A.glb",
+          "sha256": "0b795d09d3dd16abba4ea7d263f93154d73e51d282f95f638b9b34f9890330c1",
+          "triangles": 3560,
+          "maxIndividualMeshTriangles": 3560,
+          "actualDimsGLB_X_Y_Z": [
+            2.799999952316284,
+            1.2061538696289062,
+            0.9626574516296387
+          ],
+          "normalizedGeometryFingerprint": "6d50d3c707ce8977e15c14cd952b1426f111b950de52b09f2854cfd0a4e7aa81",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "creatures_starter_specialty/models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD1.glb",
+          "sha256": "b8f9fa5d517d6d29b55b19290982e0754b153110654a056a2fbec6fd9d9d5285",
+          "triangles": 1920,
+          "maxIndividualMeshTriangles": 1920,
+          "actualDimsGLB_X_Y_Z": [
+            2.799999952316284,
+            1.2061538696289062,
+            0.9631999731063843
+          ],
+          "normalizedGeometryFingerprint": "b3babda9f682a1545ef687d2a68407ea203a0c5b9bd0e412c59433d196eb04b6",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "creatures_starter_specialty/models/Fish_SparklingGourami_A/Fish_SparklingGourami_A_LOD2.glb",
+          "sha256": "5b4fab8e4fea9011346b2f3b53238a53ab5b74aab8dd173ec6adea541f3a4ceb",
+          "triangles": 1224,
+          "maxIndividualMeshTriangles": 1224,
+          "actualDimsGLB_X_Y_Z": [
+            2.799999952316284,
+            1.2064871788024902,
+            0.9471510052680969
+          ],
+          "normalizedGeometryFingerprint": "f7558c5a9ad74671c37b7ef3e5e91aec5154e5d5ce52b2ca00bc38f4be68d17e",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "creatures_starter_specialty",
+      "name": "Black Skirt Tetra",
+      "key": "Fish_BlackSkirtTetra_A",
+      "tiers": [
+        {
+          "path": "creatures_starter_specialty/models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A.glb",
+          "sha256": "7f3203263f94a3cfd5a4bd8f8d098e90fd6affb817b383b323002dc666aed023",
+          "triangles": 4012,
+          "maxIndividualMeshTriangles": 4012,
+          "actualDimsGLB_X_Y_Z": [
+            2.7984766960144043,
+            2.001585006713867,
+            0.9553185105323792
+          ],
+          "normalizedGeometryFingerprint": "9eaccd1bcd1a6b5a86424ea49555666be14d3399921cd6e52c02a932f7479b3b",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "creatures_starter_specialty/models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD1.glb",
+          "sha256": "a7c9ad84154565d1685e29fadb4ca64b77378272e8386949edfb9b1bfede0ab6",
+          "triangles": 2116,
+          "maxIndividualMeshTriangles": 2116,
+          "actualDimsGLB_X_Y_Z": [
+            2.799999952316284,
+            1.9919424057006836,
+            0.9575999975204468
+          ],
+          "normalizedGeometryFingerprint": "0c3cd701eef5e47f622150612135de323361c8f25c897e071b85b094614f3bd2",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "creatures_starter_specialty/models/Fish_BlackSkirtTetra_A/Fish_BlackSkirtTetra_A_LOD2.glb",
+          "sha256": "a0028d170155575e2a7b88b6b15483965228fa2475541f5f8a49b8594700e828",
+          "triangles": 1288,
+          "maxIndividualMeshTriangles": 1288,
+          "actualDimsGLB_X_Y_Z": [
+            2.799999952316284,
+            1.9825224876403809,
+            0.9375020265579224
+          ],
+          "normalizedGeometryFingerprint": "e917b5605fd6836098de8460a28c3d0062455f828655a03edfb7dec411d598bc",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "freshwater_starter_specialists",
+      "name": "Glass Catfish",
+      "key": "Fish_GlassCatfish_A",
+      "tiers": [
+        {
+          "path": "freshwater_starter_specialists/models/Fish_GlassCatfish_A/Fish_GlassCatfish_A.glb",
+          "sha256": "18d4d4089099e56bcfbaefd37ad249f50c5e47d351dfc918db190d725010156d",
+          "triangles": 4908,
+          "maxIndividualMeshTriangles": 4908,
+          "actualDimsGLB_X_Y_Z": [
+            2.899033546447754,
+            0.771399974822998,
+            1.1298176050186157
+          ],
+          "normalizedGeometryFingerprint": "c426e8ea570c4577219399deb8513c52ee857903f983eab9a1aa5c522d4773a8",
+          "boneCount": 16,
+          "alphaModes": [
+            "BLEND"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "freshwater_starter_specialists/models/Fish_GlassCatfish_A/Fish_GlassCatfish_A_LOD1.glb",
+          "sha256": "e4737bc46427c717abce7bc1f65f5c8f25df5dd0cd4ae5addab2c9406ed92595",
+          "triangles": 3070,
+          "maxIndividualMeshTriangles": 3070,
+          "actualDimsGLB_X_Y_Z": [
+            2.9000000953674316,
+            0.771399974822998,
+            1.1289186477661133
+          ],
+          "normalizedGeometryFingerprint": "e01720b1884679bce14dda123b84727355c9f528d46e334511202ecd6b12b03d",
+          "boneCount": 16,
+          "alphaModes": [
+            "BLEND"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "freshwater_starter_specialists/models/Fish_GlassCatfish_A/Fish_GlassCatfish_A_LOD2.glb",
+          "sha256": "e3c2a60ccb27dbf6c94d5db1fab3720f02b7e3e79e364696e598462d6e5a835d",
+          "triangles": 2112,
+          "maxIndividualMeshTriangles": 2112,
+          "actualDimsGLB_X_Y_Z": [
+            2.9000000953674316,
+            0.771399974822998,
+            1.1298176050186157
+          ],
+          "normalizedGeometryFingerprint": "aa4efe1520b7c98646374455cc486347988675b8ca322cfd025db8a918b1c0bc",
+          "boneCount": 16,
+          "alphaModes": [
+            "BLEND"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "freshwater_starter_specialists",
+      "name": "Anchor Catfish",
+      "key": "Fish_DwarfAnchorCatfish_A",
+      "tiers": [
+        {
+          "path": "freshwater_starter_specialists/models/Fish_DwarfAnchorCatfish_A/Fish_DwarfAnchorCatfish_A.glb",
+          "sha256": "3f7cc498d0238fc3dc65e307dd9cf5372a457f22bcc212afbd79f6350a56f3de",
+          "triangles": 4336,
+          "maxIndividualMeshTriangles": 4336,
+          "actualDimsGLB_X_Y_Z": [
+            1.899999976158142,
+            0.6004000306129456,
+            1.3983999490737915
+          ],
+          "normalizedGeometryFingerprint": "3e0d79eaf101cb77fa490a2c8ae55c44594ab15f4bf8aa755a74f4f211b764c5",
+          "boneCount": 18,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "freshwater_starter_specialists/models/Fish_DwarfAnchorCatfish_A/Fish_DwarfAnchorCatfish_A_LOD1.glb",
+          "sha256": "b05c066c091ed76ca5a784ee6057c1a8f181012ec942054be725771be72dece2",
+          "triangles": 2756,
+          "maxIndividualMeshTriangles": 2756,
+          "actualDimsGLB_X_Y_Z": [
+            1.899999976158142,
+            0.6004000306129456,
+            1.3983999490737915
+          ],
+          "normalizedGeometryFingerprint": "a52fdcd5a6507257a118000db2f324d52b774a64d193b93bd96710a48069cf18",
+          "boneCount": 18,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "freshwater_starter_specialists/models/Fish_DwarfAnchorCatfish_A/Fish_DwarfAnchorCatfish_A_LOD2.glb",
+          "sha256": "8bcdd787601ef57aef4ec0e9c3ffc236f4e8879ffe2019485fcc441d3b96e673",
+          "triangles": 1828,
+          "maxIndividualMeshTriangles": 1828,
+          "actualDimsGLB_X_Y_Z": [
+            1.899999976158142,
+            0.6004000306129456,
+            1.3983999490737915
+          ],
+          "normalizedGeometryFingerprint": "68962bab080db02d7d25baac6c84445a789c7c75ae641c2648d9f6975f840266",
+          "boneCount": 18,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "freshwater_starter_specialists",
+      "name": "Hillstream Loach",
+      "key": "Fish_HillstreamLoach_A",
+      "tiers": [
+        {
+          "path": "freshwater_starter_specialists/models/Fish_HillstreamLoach_A/Fish_HillstreamLoach_A.glb",
+          "sha256": "3e308def44402d02dc1a3787b7b363c053f6cfe7603d2e01a77384449e700864",
+          "triangles": 4440,
+          "maxIndividualMeshTriangles": 4440,
+          "actualDimsGLB_X_Y_Z": [
+            2.5,
+            0.6375000476837158,
+            1.6230340003967285
+          ],
+          "normalizedGeometryFingerprint": "a606ea336cd35cc5dcbd31f3aa8140c19d0b122f144c5738f31c7f8803bc7512",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "freshwater_starter_specialists/models/Fish_HillstreamLoach_A/Fish_HillstreamLoach_A_LOD1.glb",
+          "sha256": "08f12a6103795401ca7e9aed4c3b8f3304ea1aa8cd624cbff62aba3b43c77e2a",
+          "triangles": 2608,
+          "maxIndividualMeshTriangles": 2608,
+          "actualDimsGLB_X_Y_Z": [
+            2.5,
+            0.6375000476837158,
+            1.625
+          ],
+          "normalizedGeometryFingerprint": "5e6198b7869523e8df0080831f6e4a66d633fd44153eaed4f98846e7119e4094",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "freshwater_starter_specialists/models/Fish_HillstreamLoach_A/Fish_HillstreamLoach_A_LOD2.glb",
+          "sha256": "c07387b81be279733e5c491a61fb5e21a778700e05c0e75aa922c873e6c12bac",
+          "triangles": 1552,
+          "maxIndividualMeshTriangles": 1552,
+          "actualDimsGLB_X_Y_Z": [
+            2.5,
+            0.6375000476837158,
+            1.625
+          ],
+          "normalizedGeometryFingerprint": "b541d8d6748b3048c4e78c273678909ab35efb92576dead5ab530ce6de4bba85",
+          "boneCount": 14,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "freshwater_starter_specialists",
+      "name": "Goldfish",
+      "key": "Fish_RanchuGoldfish_A",
+      "tiers": [
+        {
+          "path": "freshwater_starter_specialists/models/Fish_RanchuGoldfish_A/Fish_RanchuGoldfish_A.glb",
+          "sha256": "48f4d293d5b92fa2a34991b9036dd3eead9a959ce45559a77a9b0fff478bc9c5",
+          "triangles": 4144,
+          "maxIndividualMeshTriangles": 4144,
+          "actualDimsGLB_X_Y_Z": [
+            2.5999999046325684,
+            1.3241440057754517,
+            1.4586760997772217
+          ],
+          "normalizedGeometryFingerprint": "058c5756f56e314446b5657f37b81be70fcfa7ee7c40260d6d806b86e5359cd1",
+          "boneCount": 13,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "freshwater_starter_specialists/models/Fish_RanchuGoldfish_A/Fish_RanchuGoldfish_A_LOD1.glb",
+          "sha256": "c65c670797505a1490d94c8f6831086837c8ed9b32b55e73dfb30aac444adeef",
+          "triangles": 2552,
+          "maxIndividualMeshTriangles": 2552,
+          "actualDimsGLB_X_Y_Z": [
+            2.5999999046325684,
+            1.3241782188415527,
+            1.4586760997772217
+          ],
+          "normalizedGeometryFingerprint": "bfa0cd145b12eed84fce3bbb10e841aebfe44e6372e0c59881fa250917baeeb0",
+          "boneCount": 13,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "freshwater_starter_specialists/models/Fish_RanchuGoldfish_A/Fish_RanchuGoldfish_A_LOD2.glb",
+          "sha256": "b63bb054a71c884316bc86d065bb1eeda093eb44a017eb250b91a02de511dab4",
+          "triangles": 1776,
+          "maxIndividualMeshTriangles": 1776,
+          "actualDimsGLB_X_Y_Z": [
+            2.5999999046325684,
+            1.3241440057754517,
+            1.4586760997772217
+          ],
+          "normalizedGeometryFingerprint": "dce21a51cbbde42d426756d658c763a21d63fea975102935009b503b0dce8f67",
+          "boneCount": 13,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    },
+    {
+      "artist": "freshwater_starter_specialists",
+      "name": "Koi",
+      "key": "Fish_JuvenileKoi_A",
+      "tiers": [
+        {
+          "path": "freshwater_starter_specialists/models/Fish_JuvenileKoi_A/Fish_JuvenileKoi_A.glb",
+          "sha256": "c58b893bb71b2edde65ed225ecaf82796a45f95ee1d2372b712ad6c53f753885",
+          "triangles": 4184,
+          "maxIndividualMeshTriangles": 4184,
+          "actualDimsGLB_X_Y_Z": [
+            3.0,
+            1.1730202436447144,
+            1.20428466796875
+          ],
+          "normalizedGeometryFingerprint": "32ca40da00b62be2cb9476a44868df7a8243e7351711666fd498dabb8debcb14",
+          "boneCount": 18,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "freshwater_starter_specialists/models/Fish_JuvenileKoi_A/Fish_JuvenileKoi_A_LOD1.glb",
+          "sha256": "b7d07ce41c4d7a98f237dc3812cfd8efee95a67beb421214ba8694a79c0f0334",
+          "triangles": 2676,
+          "maxIndividualMeshTriangles": 2676,
+          "actualDimsGLB_X_Y_Z": [
+            3.0,
+            1.1730202436447144,
+            1.20428466796875
+          ],
+          "normalizedGeometryFingerprint": "c1ad38e14bbd21400a402577c9ae9bac9e38178224b42ff44f5748331af784df",
+          "boneCount": 18,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        },
+        {
+          "path": "freshwater_starter_specialists/models/Fish_JuvenileKoi_A/Fish_JuvenileKoi_A_LOD2.glb",
+          "sha256": "f956decee1c39e46751520e9d827c8b069b17c333a99b9a2e055815f92d9918f",
+          "triangles": 1800,
+          "maxIndividualMeshTriangles": 1800,
+          "actualDimsGLB_X_Y_Z": [
+            3.0,
+            1.1730202436447144,
+            1.20428466796875
+          ],
+          "normalizedGeometryFingerprint": "d53e9f72dfee203f974de3597ec49a3d7d42e70f100848fb4fa1e864710202f5",
+          "boneCount": 18,
+          "alphaModes": [
+            "OPAQUE"
+          ],
+          "animationCount": 7
+        }
+      ]
+    }
+  ],
+  "totalGLBs": 87,
+  "nearDistinctNormalizedShapeFingerprints": 29,
+  "all406SimilarityPairs": [
+    {
+      "names": [
+        "Platy",
+        "Tiger Barb"
+      ],
+      "side": 0.796770995609687,
+      "top": 0.9298790454396861,
+      "front": 0.8453887884267631,
+      "mean": 0.8573462764920454
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Zebra Danio"
+      ],
+      "side": 0.7615555555555555,
+      "top": 0.9099671412924425,
+      "front": 0.7684887459807074,
+      "mean": 0.8133371476095684
+    },
+    {
+      "names": [
+        "Platy",
+        "Rasbora"
+      ],
+      "side": 0.735144312393888,
+      "top": 0.9151249594287569,
+      "front": 0.780715898097388,
+      "mean": 0.8103283899733443
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Rasbora"
+      ],
+      "side": 0.7871550750363079,
+      "top": 0.9096522586935326,
+      "front": 0.7321208384710234,
+      "mean": 0.8096427240669546
+    },
+    {
+      "names": [
+        "Platy",
+        "Rainbowfish"
+      ],
+      "side": 0.721351025331725,
+      "top": 0.8725441637774476,
+      "front": 0.7479198767334361,
+      "mean": 0.7806050219475362
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Rasbora"
+      ],
+      "side": 0.7108690684743697,
+      "top": 0.8668541184254053,
+      "front": 0.7596186584950629,
+      "mean": 0.779113948464946
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Rainbowfish"
+      ],
+      "side": 0.7069636135508156,
+      "top": 0.8857877341167829,
+      "front": 0.7313531353135313,
+      "mean": 0.7747014943270433
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Rainbowfish"
+      ],
+      "side": 0.7330294180497187,
+      "top": 0.8675376219613031,
+      "front": 0.7133947133947134,
+      "mean": 0.7713205844685783
+    },
+    {
+      "names": [
+        "Discus",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.7652094717668488,
+      "top": 0.8204667863554758,
+      "front": 0.7026972624798712,
+      "mean": 0.7627911735340653
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Cherry Barb"
+      ],
+      "side": 0.7800208840932823,
+      "top": 0.7750500090925623,
+      "front": 0.7223587223587223,
+      "mean": 0.7591432051815223
+    },
+    {
+      "names": [
+        "Pufferfish",
+        "Goldfish"
+      ],
+      "side": 0.738908233179827,
+      "top": 0.7705225128788386,
+      "front": 0.764909338643748,
+      "mean": 0.7581133615674712
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Sparkling Gourami"
+      ],
+      "side": 0.7716937688876098,
+      "top": 0.8389091485650864,
+      "front": 0.636482939632546,
+      "mean": 0.749028619028414
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.6573976037893564,
+      "top": 0.8554645231102179,
+      "front": 0.713193588162762,
+      "mean": 0.7420185716874453
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Cherry Barb"
+      ],
+      "side": 0.7444519166106254,
+      "top": 0.804494792618308,
+      "front": 0.672665916760405,
+      "mean": 0.7405375419964462
+    },
+    {
+      "names": [
+        "Platy",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.6764420485175202,
+      "top": 0.8530135301353013,
+      "front": 0.6589973359166869,
+      "mean": 0.7294843048565028
+    },
+    {
+      "names": [
+        "Gudgeon",
+        "Koi"
+      ],
+      "side": 0.7285750831414685,
+      "top": 0.8151961288994132,
+      "front": 0.6286407766990292,
+      "mean": 0.7241373295799702
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Glassfish"
+      ],
+      "side": 0.751884948338453,
+      "top": 0.7986540560203711,
+      "front": 0.6013355592654424,
+      "mean": 0.7172915212080889
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Glassfish"
+      ],
+      "side": 0.7814679030982675,
+      "top": 0.7297026394921483,
+      "front": 0.6391752577319587,
+      "mean": 0.7167819334407914
+    },
+    {
+      "names": [
+        "Guppy",
+        "Betta"
+      ],
+      "side": 0.6114595614241924,
+      "top": 0.8521939953810623,
+      "front": 0.6861569215392304,
+      "mean": 0.7166034927814952
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Sparkling Gourami"
+      ],
+      "side": 0.7396033269353807,
+      "top": 0.7672482791740035,
+      "front": 0.6424991647176745,
+      "mean": 0.7164502569423529
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.6447217205713348,
+      "top": 0.8555805725313606,
+      "front": 0.6474765407050469,
+      "mean": 0.715926277935914
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Glassfish"
+      ],
+      "side": 0.6191550610752353,
+      "top": 0.8939297124600639,
+      "front": 0.6122814881219184,
+      "mean": 0.708455420552406
+    },
+    {
+      "names": [
+        "Platy",
+        "Glassfish"
+      ],
+      "side": 0.7767656855414315,
+      "top": 0.7277860820461717,
+      "front": 0.6159397552557264,
+      "mean": 0.7068305076144433
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Glassfish"
+      ],
+      "side": 0.7378839590443687,
+      "top": 0.7482682885622571,
+      "front": 0.6296036478428622,
+      "mean": 0.7052519651498294
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Koi"
+      ],
+      "side": 0.8404409107336466,
+      "top": 0.6705103322297066,
+      "front": 0.6017039403620873,
+      "mean": 0.7042183944418134
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Pencilfish"
+      ],
+      "side": 0.6440923932760915,
+      "top": 0.8758002560819462,
+      "front": 0.5927357032457496,
+      "mean": 0.7042094508679292
+    },
+    {
+      "names": [
+        "Platy",
+        "Sparkling Gourami"
+      ],
+      "side": 0.6890629112924453,
+      "top": 0.8243711402319627,
+      "front": 0.5970104633781764,
+      "mean": 0.7034815049675281
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Glassfish"
+      ],
+      "side": 0.6742933236486895,
+      "top": 0.8752009646302251,
+      "front": 0.5539473684210526,
+      "mean": 0.7011472188999891
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Cherry Barb"
+      ],
+      "side": 0.6854607899255867,
+      "top": 0.8417032341947017,
+      "front": 0.5708707536118703,
+      "mean": 0.6993449259107196
+    },
+    {
+      "names": [
+        "Platy",
+        "Honey Gourami"
+      ],
+      "side": 0.6905816179990426,
+      "top": 0.7979326442147382,
+      "front": 0.6013726050900772,
+      "mean": 0.6966289557679527
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Koi"
+      ],
+      "side": 0.6618968121472295,
+      "top": 0.8189499094749547,
+      "front": 0.6069260175399146,
+      "mean": 0.6959242463873663
+    },
+    {
+      "names": [
+        "Pleco",
+        "Anchor Catfish"
+      ],
+      "side": 0.7235658371305059,
+      "top": 0.7503260952965549,
+      "front": 0.6134504695546804,
+      "mean": 0.6957808006605805
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Rasbora"
+      ],
+      "side": 0.7675255226057365,
+      "top": 0.7491075981642019,
+      "front": 0.5693950177935944,
+      "mean": 0.695342712854511
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.6895944476096753,
+      "top": 0.7926530612244898,
+      "front": 0.5873486533234494,
+      "mean": 0.6898653873858714
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Discus"
+      ],
+      "side": 0.6812862759782812,
+      "top": 0.8916953693073096,
+      "front": 0.4962640099626401,
+      "mean": 0.6897485517494103
+    },
+    {
+      "names": [
+        "Gudgeon",
+        "Sparkling Gourami"
+      ],
+      "side": 0.7182405413718855,
+      "top": 0.6932073774179037,
+      "front": 0.6339495798319328,
+      "mean": 0.6817991662072407
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Swordtail"
+      ],
+      "side": 0.5479510377860564,
+      "top": 0.8846153846153846,
+      "front": 0.5986842105263158,
+      "mean": 0.6770835443092523
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Pencilfish"
+      ],
+      "side": 0.7276977015971952,
+      "top": 0.7951633279191481,
+      "front": 0.505270092226614,
+      "mean": 0.6760437072476524
+    },
+    {
+      "names": [
+        "Platy",
+        "Koi"
+      ],
+      "side": 0.7317968291250734,
+      "top": 0.6767895878524945,
+      "front": 0.6130628401781296,
+      "mean": 0.6738830857185659
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Cherry Barb"
+      ],
+      "side": 0.572039603960396,
+      "top": 0.9065404173242153,
+      "front": 0.5336273428886439,
+      "mean": 0.6707357880577517
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Sparkling Gourami"
+      ],
+      "side": 0.6128638160258714,
+      "top": 0.7904662904662905,
+      "front": 0.6073089700996678,
+      "mean": 0.6702130255306099
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Honey Gourami"
+      ],
+      "side": 0.6036847126162652,
+      "top": 0.806326770991082,
+      "front": 0.5984848484848485,
+      "mean": 0.6694987773640652
+    },
+    {
+      "names": [
+        "Pleco",
+        "Gudgeon"
+      ],
+      "side": 0.643483709273183,
+      "top": 0.7606515137572467,
+      "front": 0.6029544769369912,
+      "mean": 0.6690298999891403
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Sparkling Gourami"
+      ],
+      "side": 0.5948960178442564,
+      "top": 0.8369118318867063,
+      "front": 0.575152041702867,
+      "mean": 0.6689866304779432
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Discus"
+      ],
+      "side": 0.5786434420409902,
+      "top": 0.8978738869707432,
+      "front": 0.5238593553788196,
+      "mean": 0.6667922281301842
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Koi"
+      ],
+      "side": 0.7565560821484992,
+      "top": 0.6711953419340108,
+      "front": 0.56689557186834,
+      "mean": 0.6648823319836167
+    },
+    {
+      "names": [
+        "Molly",
+        "Glassfish"
+      ],
+      "side": 0.6360230901498404,
+      "top": 0.807926267281106,
+      "front": 0.5469293163383546,
+      "mean": 0.6636262245897669
+    },
+    {
+      "names": [
+        "Guppy",
+        "Swordtail"
+      ],
+      "side": 0.46368381804623415,
+      "top": 0.8556554661618552,
+      "front": 0.6640292148508825,
+      "mean": 0.6611228330196574
+    },
+    {
+      "names": [
+        "Betta",
+        "Glassfish"
+      ],
+      "side": 0.5143279305095371,
+      "top": 0.8247683235046336,
+      "front": 0.6412998765939942,
+      "mean": 0.660132043536055
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.5550348675034867,
+      "top": 0.8454083987078911,
+      "front": 0.5766459627329192,
+      "mean": 0.6590297429814324
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Glassfish"
+      ],
+      "side": 0.5676107811786204,
+      "top": 0.8782366787930665,
+      "front": 0.5305940151853507,
+      "mean": 0.6588138250523459
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Gudgeon"
+      ],
+      "side": 0.7099889858510549,
+      "top": 0.658978397839784,
+      "front": 0.6028616852146264,
+      "mean": 0.6572763563018217
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Betta"
+      ],
+      "side": 0.3782874472823769,
+      "top": 0.859148844242817,
+      "front": 0.7291231732776617,
+      "mean": 0.6555198216009519
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Rasbora"
+      ],
+      "side": 0.5473879443585781,
+      "top": 0.8209436524100475,
+      "front": 0.5910084295972525,
+      "mean": 0.6531133421219594
+    },
+    {
+      "names": [
+        "Platy",
+        "Molly"
+      ],
+      "side": 0.6505848839323596,
+      "top": 0.8533574720210665,
+      "front": 0.45267857142857143,
+      "mean": 0.6522069757939991
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Betta"
+      ],
+      "side": 0.5795349654960221,
+      "top": 0.8429095354523227,
+      "front": 0.5315626077957917,
+      "mean": 0.6513357029147122
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Swordtail"
+      ],
+      "side": 0.5167337428510909,
+      "top": 0.8387524883875249,
+      "front": 0.5983397190293742,
+      "mean": 0.6512753167559967
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Guppy"
+      ],
+      "side": 0.5065499074469599,
+      "top": 0.7930434782608695,
+      "front": 0.6533555185801442,
+      "mean": 0.6509829680959912
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Pencilfish"
+      ],
+      "side": 0.6034582801439016,
+      "top": 0.8532778355879292,
+      "front": 0.49230769230769234,
+      "mean": 0.6496812693465077
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Rainbowfish"
+      ],
+      "side": 0.6255988502076014,
+      "top": 0.8128342245989305,
+      "front": 0.5027362276541408,
+      "mean": 0.6470564341535576
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Rasbora"
+      ],
+      "side": 0.7105176663927691,
+      "top": 0.6197378237237557,
+      "front": 0.6018759770713914,
+      "mean": 0.6440438223959721
+    },
+    {
+      "names": [
+        "Platy",
+        "Discus"
+      ],
+      "side": 0.5822254933529601,
+      "top": 0.8208707211698238,
+      "front": 0.526389444222311,
+      "mean": 0.643161886248365
+    },
+    {
+      "names": [
+        "Hatchetfish",
+        "Sparkling Gourami"
+      ],
+      "side": 0.6909287257019439,
+      "top": 0.6668692270296548,
+      "front": 0.5605077574047955,
+      "mean": 0.6394352367121314
+    },
+    {
+      "names": [
+        "Glassfish",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.67357910906298,
+      "top": 0.7231344496829784,
+      "front": 0.5204886739628404,
+      "mean": 0.639067410902933
+    },
+    {
+      "names": [
+        "Molly",
+        "Tiger Barb"
+      ],
+      "side": 0.6043772087544175,
+      "top": 0.8341239980369703,
+      "front": 0.47365304914150386,
+      "mean": 0.6373847519776306
+    },
+    {
+      "names": [
+        "Pleco",
+        "Koi"
+      ],
+      "side": 0.7311928318088482,
+      "top": 0.6788772177597316,
+      "front": 0.5013123359580053,
+      "mean": 0.637127461842195
+    },
+    {
+      "names": [
+        "Platy",
+        "Cherry Barb"
+      ],
+      "side": 0.552426246563127,
+      "top": 0.8557692307692307,
+      "front": 0.49950314673733026,
+      "mean": 0.6358995413565627
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Discus"
+      ],
+      "side": 0.5401109401948445,
+      "top": 0.8127284812229977,
+      "front": 0.5519871537535126,
+      "mean": 0.634942191723785
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Sparkling Gourami"
+      ],
+      "side": 0.5616287311963456,
+      "top": 0.8318124606670863,
+      "front": 0.5082417582417582,
+      "mean": 0.63389431670173
+    },
+    {
+      "names": [
+        "Molly",
+        "Rainbowfish"
+      ],
+      "side": 0.5986448541081675,
+      "top": 0.929443447037702,
+      "front": 0.3722340103061534,
+      "mean": 0.6334407704840076
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Swordtail"
+      ],
+      "side": 0.5209756097560976,
+      "top": 0.7341146310199597,
+      "front": 0.6447527141133896,
+      "mean": 0.633280984963149
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Koi"
+      ],
+      "side": 0.7282342121397916,
+      "top": 0.6181070898504395,
+      "front": 0.5500251382604324,
+      "mean": 0.6321221467502212
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Gudgeon"
+      ],
+      "side": 0.5744357473972186,
+      "top": 0.8180637426316315,
+      "front": 0.5007295719844358,
+      "mean": 0.6310763540044286
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Rasbora"
+      ],
+      "side": 0.6665429234338747,
+      "top": 0.7280910326086957,
+      "front": 0.49625836943678614,
+      "mean": 0.6302974418264521
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Cherry Barb"
+      ],
+      "side": 0.5670624097545324,
+      "top": 0.8495921696574225,
+      "front": 0.4726114649681529,
+      "mean": 0.6297553481267025
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Corydoras"
+      ],
+      "side": 0.7049981210071402,
+      "top": 0.6196868008948546,
+      "front": 0.5622685185185186,
+      "mean": 0.6289844801401712
+    },
+    {
+      "names": [
+        "Sparkling Gourami",
+        "Koi"
+      ],
+      "side": 0.6453191178618373,
+      "top": 0.6976823449216087,
+      "front": 0.542690985989955,
+      "mean": 0.6285641495911337
+    },
+    {
+      "names": [
+        "Discus",
+        "Glassfish"
+      ],
+      "side": 0.5877131182189658,
+      "top": 0.84134056567222,
+      "front": 0.4522990975504942,
+      "mean": 0.6271175938138933
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Hatchetfish"
+      ],
+      "side": 0.6512820512820513,
+      "top": 0.6396453451551615,
+      "front": 0.5890485226348604,
+      "mean": 0.626658639690691
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Glass Catfish"
+      ],
+      "side": 0.6548042704626335,
+      "top": 0.7359595959595959,
+      "front": 0.4854014598540146,
+      "mean": 0.6253884420920813
+    },
+    {
+      "names": [
+        "Guppy",
+        "Zebra Danio"
+      ],
+      "side": 0.5003582688449413,
+      "top": 0.731162196679438,
+      "front": 0.6409807355516638,
+      "mean": 0.6241670670253477
+    },
+    {
+      "names": [
+        "Glassfish",
+        "Sparkling Gourami"
+      ],
+      "side": 0.6635706229682213,
+      "top": 0.7032598274209012,
+      "front": 0.5052241321199865,
+      "mean": 0.624018194169703
+    },
+    {
+      "names": [
+        "Platy",
+        "Hatchetfish"
+      ],
+      "side": 0.6045751633986928,
+      "top": 0.6650995917357417,
+      "front": 0.5983543327333505,
+      "mean": 0.622676362622595
+    },
+    {
+      "names": [
+        "Betta",
+        "Rainbowfish"
+      ],
+      "side": 0.5407239819004525,
+      "top": 0.7562179956108266,
+      "front": 0.569391304347826,
+      "mean": 0.622111093953035
+    },
+    {
+      "names": [
+        "Platy",
+        "Corydoras"
+      ],
+      "side": 0.6452915411990146,
+      "top": 0.6257727563419314,
+      "front": 0.5940570333093698,
+      "mean": 0.6217071102834386
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Rainbowfish"
+      ],
+      "side": 0.6286800388223875,
+      "top": 0.7883305724277563,
+      "front": 0.4459904796777737,
+      "mean": 0.6210003636426392
+    },
+    {
+      "names": [
+        "Pencilfish",
+        "Glass Catfish"
+      ],
+      "side": 0.6574489648183003,
+      "top": 0.6977373815509572,
+      "front": 0.5046948356807511,
+      "mean": 0.6199603940166695
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Hatchetfish"
+      ],
+      "side": 0.6949229669115257,
+      "top": 0.6253772470804356,
+      "front": 0.5358090185676393,
+      "mean": 0.6187030775198669
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Glassfish"
+      ],
+      "side": 0.5635061233921281,
+      "top": 0.7764663805436338,
+      "front": 0.5149377593360995,
+      "mean": 0.6183034210906205
+    },
+    {
+      "names": [
+        "Sparkling Gourami",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.5746566006081577,
+      "top": 0.8105325095616358,
+      "front": 0.4694947569113441,
+      "mean": 0.6182279556937126
+    },
+    {
+      "names": [
+        "Molly",
+        "Honey Gourami"
+      ],
+      "side": 0.6009353078721746,
+      "top": 0.89668652271035,
+      "front": 0.3524590163934426,
+      "mean": 0.6166936156586558
+    },
+    {
+      "names": [
+        "Guppy",
+        "Cherry Barb"
+      ],
+      "side": 0.4912255362172312,
+      "top": 0.6848023213638013,
+      "front": 0.6721763085399449,
+      "mean": 0.6160680553736592
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Hatchetfish"
+      ],
+      "side": 0.56589251957872,
+      "top": 0.6961801163673159,
+      "front": 0.5853842290306379,
+      "mean": 0.6158189549922246
+    },
+    {
+      "names": [
+        "Platy",
+        "Gudgeon"
+      ],
+      "side": 0.6457146874780285,
+      "top": 0.6547406082289803,
+      "front": 0.5467224546722455,
+      "mean": 0.6157259167930847
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Tiger Barb"
+      ],
+      "side": 0.629572427247602,
+      "top": 0.746268656716418,
+      "front": 0.46474358974358976,
+      "mean": 0.6135282245692032
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Gudgeon"
+      ],
+      "side": 0.7181161647203442,
+      "top": 0.6058902877697842,
+      "front": 0.5147359206302888,
+      "mean": 0.6129141243734724
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Gudgeon"
+      ],
+      "side": 0.6895556837853434,
+      "top": 0.6149425287356322,
+      "front": 0.528522856063468,
+      "mean": 0.6110070228614811
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Pleco"
+      ],
+      "side": 0.6286547200548744,
+      "top": 0.7662548471458202,
+      "front": 0.43713646532438477,
+      "mean": 0.6106820108416932
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Honey Gourami"
+      ],
+      "side": 0.4782384421948546,
+      "top": 0.8982599795291709,
+      "front": 0.4479427549194991,
+      "mean": 0.6081470588811749
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Glass Catfish"
+      ],
+      "side": 0.650200100050025,
+      "top": 0.6483516483516484,
+      "front": 0.5156338828880046,
+      "mean": 0.604728543763226
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Betta"
+      ],
+      "side": 0.3708857753502731,
+      "top": 0.8182012847965738,
+      "front": 0.6192684183410613,
+      "mean": 0.6027851594959693
+    },
+    {
+      "names": [
+        "Platy",
+        "Betta"
+      ],
+      "side": 0.5753982787035341,
+      "top": 0.7043463611859838,
+      "front": 0.5201499531396439,
+      "mean": 0.599964864343054
+    },
+    {
+      "names": [
+        "Hatchetfish",
+        "Gudgeon"
+      ],
+      "side": 0.5920648016200405,
+      "top": 0.7109627620736414,
+      "front": 0.49504692387904065,
+      "mean": 0.5993581625242409
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Platy"
+      ],
+      "side": 0.5913011152416356,
+      "top": 0.733411528150134,
+      "front": 0.4728350345735924,
+      "mean": 0.5991825593217873
+    },
+    {
+      "names": [
+        "Molly",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.5857587314331594,
+      "top": 0.828731045490822,
+      "front": 0.3756932722449964,
+      "mean": 0.5967276830563258
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Hatchetfish"
+      ],
+      "side": 0.5441314893925132,
+      "top": 0.672990514228657,
+      "front": 0.5593775593775594,
+      "mean": 0.5921665209995766
+    },
+    {
+      "names": [
+        "Molly",
+        "Rasbora"
+      ],
+      "side": 0.5331417624521073,
+      "top": 0.8322432962720733,
+      "front": 0.4101159793814433,
+      "mean": 0.5918336793685413
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Gudgeon"
+      ],
+      "side": 0.6183032437986203,
+      "top": 0.6548126542517388,
+      "front": 0.5021299254526091,
+      "mean": 0.5917486078343228
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Glass Catfish"
+      ],
+      "side": 0.5089241447694596,
+      "top": 0.6870554765291608,
+      "front": 0.5766666666666667,
+      "mean": 0.590882095988429
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Glass Catfish"
+      ],
+      "side": 0.6084252522881952,
+      "top": 0.7209486166007905,
+      "front": 0.44070601213458355,
+      "mean": 0.5900266270078564
+    },
+    {
+      "names": [
+        "Betta",
+        "Swordtail"
+      ],
+      "side": 0.30756454062262717,
+      "top": 0.8990273274664197,
+      "front": 0.5618950585838003,
+      "mean": 0.5894956422242824
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Cherry Barb"
+      ],
+      "side": 0.4553600415557431,
+      "top": 0.8693367162015223,
+      "front": 0.44350580781414994,
+      "mean": 0.5894008551904718
+    },
+    {
+      "names": [
+        "Molly",
+        "Discus"
+      ],
+      "side": 0.5593833780160858,
+      "top": 0.8862395340371314,
+      "front": 0.3223308883455583,
+      "mean": 0.5893179334662585
+    },
+    {
+      "names": [
+        "Betta",
+        "Rasbora"
+      ],
+      "side": 0.4551180367640198,
+      "top": 0.7129724208375894,
+      "front": 0.5960482985729967,
+      "mean": 0.5880462520582019
+    },
+    {
+      "names": [
+        "Guppy",
+        "Glassfish"
+      ],
+      "side": 0.4728699806620407,
+      "top": 0.7383842611971536,
+      "front": 0.5519728468392023,
+      "mean": 0.5877423628994656
+    },
+    {
+      "names": [
+        "Hatchetfish",
+        "Koi"
+      ],
+      "side": 0.5905815939983659,
+      "top": 0.6489523231096265,
+      "front": 0.5198187995469988,
+      "mean": 0.5864509055516637
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Pencilfish"
+      ],
+      "side": 0.4630776560266794,
+      "top": 0.7960693153000845,
+      "front": 0.49735849056603776,
+      "mean": 0.5855018206309338
+    },
+    {
+      "names": [
+        "Discus",
+        "Rasbora"
+      ],
+      "side": 0.4634741784037559,
+      "top": 0.8269101876675603,
+      "front": 0.46366995073891626,
+      "mean": 0.5846847722700775
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Sparkling Gourami"
+      ],
+      "side": 0.5643747115828334,
+      "top": 0.7062610655078062,
+      "front": 0.480078125,
+      "mean": 0.5835713006968799
+    },
+    {
+      "names": [
+        "Guppy",
+        "Honey Gourami"
+      ],
+      "side": 0.503058596265293,
+      "top": 0.7391391391391391,
+      "front": 0.5069699192956714,
+      "mean": 0.5830558849000345
+    },
+    {
+      "names": [
+        "Betta",
+        "Discus"
+      ],
+      "side": 0.5914901664145235,
+      "top": 0.7742494226327945,
+      "front": 0.3823654995730145,
+      "mean": 0.5827016962067775
+    },
+    {
+      "names": [
+        "Betta",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.6174250323226426,
+      "top": 0.6832054839236168,
+      "front": 0.44673277396389527,
+      "mean": 0.5824544300700515
+    },
+    {
+      "names": [
+        "Black Skirt Tetra",
+        "Koi"
+      ],
+      "side": 0.5613378748115473,
+      "top": 0.6868412104726284,
+      "front": 0.49572301425661913,
+      "mean": 0.5813006998469316
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Koi"
+      ],
+      "side": 0.7044254583853317,
+      "top": 0.6171519563239308,
+      "front": 0.42036775106082036,
+      "mean": 0.5806483885900277
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Glassfish"
+      ],
+      "side": 0.4140688036382308,
+      "top": 0.8427795874049946,
+      "front": 0.47902869757174393,
+      "mean": 0.5786256962049897
+    },
+    {
+      "names": [
+        "Hatchetfish",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.5232025283118251,
+      "top": 0.7051698301698301,
+      "front": 0.5052384006841992,
+      "mean": 0.5778702530552848
+    },
+    {
+      "names": [
+        "Betta",
+        "Cherry Barb"
+      ],
+      "side": 0.35530996537494663,
+      "top": 0.7570570023675105,
+      "front": 0.6203079884504331,
+      "mean": 0.5775583187309634
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Pencilfish"
+      ],
+      "side": 0.5000721188518679,
+      "top": 0.7305627361304434,
+      "front": 0.5005464480874317,
+      "mean": 0.5770604343565809
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Honey Gourami"
+      ],
+      "side": 0.48927517218760247,
+      "top": 0.8670744138634047,
+      "front": 0.3723893805309734,
+      "mean": 0.5762463221939935
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Tiger Barb"
+      ],
+      "side": 0.5954450346048608,
+      "top": 0.7206354571573432,
+      "front": 0.4120667522464698,
+      "mean": 0.5760490813362246
+    },
+    {
+      "names": [
+        "Gudgeon",
+        "Anchor Catfish"
+      ],
+      "side": 0.5744457186544343,
+      "top": 0.6399755033300161,
+      "front": 0.5134248210023866,
+      "mean": 0.5759486809956124
+    },
+    {
+      "names": [
+        "Discus",
+        "Sparkling Gourami"
+      ],
+      "side": 0.559292697759274,
+      "top": 0.7814138204924543,
+      "front": 0.38687150837988826,
+      "mean": 0.5758593422105389
+    },
+    {
+      "names": [
+        "Molly",
+        "Betta"
+      ],
+      "side": 0.555694172161825,
+      "top": 0.764967562557924,
+      "front": 0.4041509433962264,
+      "mean": 0.5749375593719918
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Sparkling Gourami"
+      ],
+      "side": 0.5970469159323648,
+      "top": 0.6940226171243942,
+      "front": 0.43326732673267326,
+      "mean": 0.5747789532631441
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Betta"
+      ],
+      "side": 0.5034109514280517,
+      "top": 0.7070193285859614,
+      "front": 0.5108066971080669,
+      "mean": 0.5737456590406933
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Platy"
+      ],
+      "side": 0.5827977880735317,
+      "top": 0.7104163183414145,
+      "front": 0.42153947803105385,
+      "mean": 0.5715845281486667
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Pleco"
+      ],
+      "side": 0.7045244690674054,
+      "top": 0.5653439410109634,
+      "front": 0.44211386543176245,
+      "mean": 0.570660758503377
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Pleco"
+      ],
+      "side": 0.7504418912947415,
+      "top": 0.5208978328173375,
+      "front": 0.4392366923334449,
+      "mean": 0.5701921388151746
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Gudgeon"
+      ],
+      "side": 0.7217407865917531,
+      "top": 0.49785843101893595,
+      "front": 0.49010824934677116,
+      "mean": 0.5699024889858201
+    },
+    {
+      "names": [
+        "Glassfish",
+        "Koi"
+      ],
+      "side": 0.7275253473526099,
+      "top": 0.510903071126841,
+      "front": 0.4640726329442283,
+      "mean": 0.5675003504745597
+    },
+    {
+      "names": [
+        "Guppy",
+        "Platy"
+      ],
+      "side": 0.5926883530755818,
+      "top": 0.642376304274655,
+      "front": 0.4611666129552046,
+      "mean": 0.5654104234351471
+    },
+    {
+      "names": [
+        "Molly",
+        "Sparkling Gourami"
+      ],
+      "side": 0.545411597968584,
+      "top": 0.8418359187589957,
+      "front": 0.3022029165373875,
+      "mean": 0.5631501444216557
+    },
+    {
+      "names": [
+        "Guppy",
+        "Sparkling Gourami"
+      ],
+      "side": 0.5595289210574741,
+      "top": 0.6021436570148776,
+      "front": 0.5253565768621236,
+      "mean": 0.5623430516448251
+    },
+    {
+      "names": [
+        "Pufferfish",
+        "Koi"
+      ],
+      "side": 0.6108249022407051,
+      "top": 0.6400383565685623,
+      "front": 0.43333333333333335,
+      "mean": 0.5613988640475336
+    },
+    {
+      "names": [
+        "Betta",
+        "Sparkling Gourami"
+      ],
+      "side": 0.5307293340065177,
+      "top": 0.655706304868316,
+      "front": 0.4951734000715052,
+      "mean": 0.5605363463154464
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Swordtail"
+      ],
+      "side": 0.5146496815286624,
+      "top": 0.6829558998808105,
+      "front": 0.4834595456357114,
+      "mean": 0.5603550423483948
+    },
+    {
+      "names": [
+        "Molly",
+        "Cherry Barb"
+      ],
+      "side": 0.40463528330378834,
+      "top": 0.8993312214009151,
+      "front": 0.3747967479674797,
+      "mean": 0.5595877508907278
+    },
+    {
+      "names": [
+        "Guppy",
+        "Rainbowfish"
+      ],
+      "side": 0.5079713151188289,
+      "top": 0.6824385805277525,
+      "front": 0.4864864864864865,
+      "mean": 0.5589654607110227
+    },
+    {
+      "names": [
+        "Guppy",
+        "Rasbora"
+      ],
+      "side": 0.516459161723486,
+      "top": 0.6441884107082345,
+      "front": 0.5156073711921775,
+      "mean": 0.5587516478746327
+    },
+    {
+      "names": [
+        "Hatchetfish",
+        "Glassfish"
+      ],
+      "side": 0.5931639845724166,
+      "top": 0.5622641509433962,
+      "front": 0.5127478753541076,
+      "mean": 0.5560586702899735
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Rainbowfish"
+      ],
+      "side": 0.584361005856011,
+      "top": 0.5748477401431777,
+      "front": 0.5038204393505253,
+      "mean": 0.554343061783238
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Molly"
+      ],
+      "side": 0.41713028852374173,
+      "top": 0.8200485346275901,
+      "front": 0.4197952218430034,
+      "mean": 0.5523246816647784
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.41088085795676704,
+      "top": 0.8444267515923567,
+      "front": 0.3880674448767834,
+      "mean": 0.5477916848086357
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Koi"
+      ],
+      "side": 0.7423693246852346,
+      "top": 0.5042813106519008,
+      "front": 0.3924866834875245,
+      "mean": 0.5463791062748867
+    },
+    {
+      "names": [
+        "Glassfish",
+        "Gudgeon"
+      ],
+      "side": 0.6726539589442815,
+      "top": 0.5030405405405406,
+      "front": 0.4581511555277951,
+      "mean": 0.5446152183375391
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Swordtail"
+      ],
+      "side": 0.44715197171189175,
+      "top": 0.7363669859985261,
+      "front": 0.4474766355140187,
+      "mean": 0.5436651977414789
+    },
+    {
+      "names": [
+        "Pufferfish",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.7272961949506944,
+      "top": 0.45016648168701445,
+      "front": 0.4523334165210881,
+      "mean": 0.5432653643862656
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Gudgeon"
+      ],
+      "side": 0.5869883506270291,
+      "top": 0.5473399458972047,
+      "front": 0.4872167344567112,
+      "mean": 0.5405150103269817
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Swordtail"
+      ],
+      "side": 0.5187005187005187,
+      "top": 0.6641715557353833,
+      "front": 0.43705463182897863,
+      "mean": 0.5399755687549602
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Glass Catfish"
+      ],
+      "side": 0.5367383512544803,
+      "top": 0.6091562618236852,
+      "front": 0.47394957983193275,
+      "mean": 0.5399480643033661
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Pufferfish"
+      ],
+      "side": 0.5676365795724465,
+      "top": 0.6775807519682142,
+      "front": 0.3742942942942943,
+      "mean": 0.5398372086116517
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.5244969144083713,
+      "top": 0.6017625712804562,
+      "front": 0.49191778088205945,
+      "mean": 0.5393924221902956
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Swordtail"
+      ],
+      "side": 0.37257795457461823,
+      "top": 0.8214872637633525,
+      "front": 0.4216236438458661,
+      "mean": 0.538562954061279
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Koi"
+      ],
+      "side": 0.5666791417165669,
+      "top": 0.5544011873501541,
+      "front": 0.49179926560587517,
+      "mean": 0.537626531557532
+    },
+    {
+      "names": [
+        "Anchor Catfish",
+        "Koi"
+      ],
+      "side": 0.5853472882968601,
+      "top": 0.573158127860623,
+      "front": 0.45001198753296573,
+      "mean": 0.5361724678968163
+    },
+    {
+      "names": [
+        "Gudgeon",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.5153581755687708,
+      "top": 0.6894997746732763,
+      "front": 0.4007037607213547,
+      "mean": 0.5351872369878006
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Anchor Catfish"
+      ],
+      "side": 0.5491669684896776,
+      "top": 0.6310766477781091,
+      "front": 0.42265193370165743,
+      "mean": 0.5342985166564814
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Gudgeon"
+      ],
+      "side": 0.6565862708719852,
+      "top": 0.4848963029756537,
+      "front": 0.4604508979747803,
+      "mean": 0.5339778239408064
+    },
+    {
+      "names": [
+        "Guppy",
+        "Pencilfish"
+      ],
+      "side": 0.3964243498817967,
+      "top": 0.7356561652409764,
+      "front": 0.45616264294790343,
+      "mean": 0.5294143860235588
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Glassfish"
+      ],
+      "side": 0.6441593044453793,
+      "top": 0.4797340767746086,
+      "front": 0.45674653215636823,
+      "mean": 0.526879971125452
+    },
+    {
+      "names": [
+        "Pufferfish",
+        "Gudgeon"
+      ],
+      "side": 0.6198289953476676,
+      "top": 0.6403875798282317,
+      "front": 0.31408952187182093,
+      "mean": 0.5247686990159067
+    },
+    {
+      "names": [
+        "Goldfish",
+        "Koi"
+      ],
+      "side": 0.5828102666086632,
+      "top": 0.6218957416660452,
+      "front": 0.36958183207773776,
+      "mean": 0.5247626134508154
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Hatchetfish"
+      ],
+      "side": 0.47989439480097484,
+      "top": 0.6812288051067226,
+      "front": 0.4124690338563171,
+      "mean": 0.5245307445880049
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Sparkling Gourami"
+      ],
+      "side": 0.5031072152809577,
+      "top": 0.6289255330322445,
+      "front": 0.44084983099951713,
+      "mean": 0.5242941931042399
+    },
+    {
+      "names": [
+        "Guppy",
+        "Tiger Barb"
+      ],
+      "side": 0.4781790377602635,
+      "top": 0.6513605442176871,
+      "front": 0.44043545878693624,
+      "mean": 0.5233250135882956
+    },
+    {
+      "names": [
+        "Guppy",
+        "Glass Catfish"
+      ],
+      "side": 0.40606060606060607,
+      "top": 0.6518202155786048,
+      "front": 0.5084650112866818,
+      "mean": 0.5221152776419642
+    },
+    {
+      "names": [
+        "Platy",
+        "Pleco"
+      ],
+      "side": 0.5932402645113887,
+      "top": 0.5567843061832869,
+      "front": 0.41242387332521313,
+      "mean": 0.5208161480066296
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Molly"
+      ],
+      "side": 0.39689493010371707,
+      "top": 0.7922247023809523,
+      "front": 0.3730434782608696,
+      "mean": 0.5207210369151797
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Koi"
+      ],
+      "side": 0.7081597879591064,
+      "top": 0.4911519579860715,
+      "front": 0.36162361623616235,
+      "mean": 0.52031178739378
+    },
+    {
+      "names": [
+        "Molly",
+        "Corydoras"
+      ],
+      "side": 0.6283420685994825,
+      "top": 0.5690430314707772,
+      "front": 0.36042490118577075,
+      "mean": 0.5192700004186768
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Pencilfish"
+      ],
+      "side": 0.5195189462632432,
+      "top": 0.7230999501080991,
+      "front": 0.30729374252690317,
+      "mean": 0.5166375462994152
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.45123324698727335,
+      "top": 0.7206986614430297,
+      "front": 0.3769170782427866,
+      "mean": 0.5162829955576965
+    },
+    {
+      "names": [
+        "Glassfish",
+        "Pencilfish"
+      ],
+      "side": 0.4323656578134651,
+      "top": 0.7951131584217905,
+      "front": 0.3206176203451408,
+      "mean": 0.5160321455267988
+    },
+    {
+      "names": [
+        "Pleco",
+        "Hillstream Loach"
+      ],
+      "side": 0.5985541624308144,
+      "top": 0.5593570352179494,
+      "front": 0.3896321070234114,
+      "mean": 0.5158477682240584
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Cherry Barb"
+      ],
+      "side": 0.5506900664508434,
+      "top": 0.5798247488779654,
+      "front": 0.4160483649354218,
+      "mean": 0.5155210600880769
+    },
+    {
+      "names": [
+        "Anchor Catfish",
+        "Hillstream Loach"
+      ],
+      "side": 0.5948511246911975,
+      "top": 0.5573930963420917,
+      "front": 0.39306698002350177,
+      "mean": 0.5151037336855969
+    },
+    {
+      "names": [
+        "Hatchetfish",
+        "Goldfish"
+      ],
+      "side": 0.6739516026859242,
+      "top": 0.5234984037419259,
+      "front": 0.3475723879775405,
+      "mean": 0.5150074648017969
+    },
+    {
+      "names": [
+        "Platy",
+        "Pufferfish"
+      ],
+      "side": 0.7223044585232992,
+      "top": 0.4399257884972171,
+      "front": 0.3791124713083397,
+      "mean": 0.5137809061096187
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Pleco"
+      ],
+      "side": 0.6031545741324921,
+      "top": 0.5631961259079903,
+      "front": 0.3728458313926409,
+      "mean": 0.5130655104777078
+    },
+    {
+      "names": [
+        "Hatchetfish",
+        "Pufferfish"
+      ],
+      "side": 0.6420333190944041,
+      "top": 0.5322780655044131,
+      "front": 0.3633548067393459,
+      "mean": 0.512555397112721
+    },
+    {
+      "names": [
+        "Discus",
+        "Cherry Barb"
+      ],
+      "side": 0.35675598631698974,
+      "top": 0.8577754162238753,
+      "front": 0.32013769363166955,
+      "mean": 0.5115563653908449
+    },
+    {
+      "names": [
+        "Gudgeon",
+        "Hillstream Loach"
+      ],
+      "side": 0.5741199801685671,
+      "top": 0.48931396196780164,
+      "front": 0.46623296158612143,
+      "mean": 0.5098889679074967
+    },
+    {
+      "names": [
+        "Discus",
+        "Hatchetfish"
+      ],
+      "side": 0.49646971386101824,
+      "top": 0.6085286208221283,
+      "front": 0.4242810338551147,
+      "mean": 0.5097597895127538
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Swordtail"
+      ],
+      "side": 0.4587141506460763,
+      "top": 0.6822588875659126,
+      "front": 0.3873555840821566,
+      "mean": 0.5094428740980484
+    },
+    {
+      "names": [
+        "Platy",
+        "Swordtail"
+      ],
+      "side": 0.443516164184526,
+      "top": 0.6766194331983806,
+      "front": 0.4025887819449054,
+      "mean": 0.5075747931092707
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Hatchetfish"
+      ],
+      "side": 0.47400346620450606,
+      "top": 0.6509913573970514,
+      "front": 0.39638839550029603,
+      "mean": 0.5071277397006179
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Sparkling Gourami"
+      ],
+      "side": 0.4356488549618321,
+      "top": 0.6393310821675511,
+      "front": 0.44512443900448795,
+      "mean": 0.5067014587112904
+    },
+    {
+      "names": [
+        "Pleco",
+        "Sparkling Gourami"
+      ],
+      "side": 0.5221820329224183,
+      "top": 0.5641050028533384,
+      "front": 0.43088975937325125,
+      "mean": 0.5057255983830027
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Discus"
+      ],
+      "side": 0.37656864137898377,
+      "top": 0.8198805625120401,
+      "front": 0.3153114186851211,
+      "mean": 0.5039202075253817
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Pufferfish"
+      ],
+      "side": 0.6865535486225142,
+      "top": 0.4350114925483799,
+      "front": 0.38988663864475864,
+      "mean": 0.5038172266052175
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Anchor Catfish"
+      ],
+      "side": 0.6509757539917209,
+      "top": 0.42506725747744895,
+      "front": 0.43235605793006004,
+      "mean": 0.5027996897997433
+    },
+    {
+      "names": [
+        "Guppy",
+        "Molly"
+      ],
+      "side": 0.4376031957390146,
+      "top": 0.6740957252466204,
+      "front": 0.3957990115321252,
+      "mean": 0.5024993108392534
+    },
+    {
+      "names": [
+        "Discus",
+        "Pufferfish"
+      ],
+      "side": 0.7227091633466135,
+      "top": 0.3732838589981447,
+      "front": 0.4068621900124561,
+      "mean": 0.5009517374524047
+    },
+    {
+      "names": [
+        "Pleco",
+        "Pufferfish"
+      ],
+      "side": 0.48078344419807834,
+      "top": 0.7087322726945504,
+      "front": 0.3088144393620967,
+      "mean": 0.4994433854182418
+    },
+    {
+      "names": [
+        "Black Skirt Tetra",
+        "Goldfish"
+      ],
+      "side": 0.6885850361038562,
+      "top": 0.4391235599728936,
+      "front": 0.3705951240285319,
+      "mean": 0.4994345733684273
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Goldfish"
+      ],
+      "side": 0.5062187608973614,
+      "top": 0.6683364485981308,
+      "front": 0.3220692532332082,
+      "mean": 0.4988748209095668
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Pencilfish"
+      ],
+      "side": 0.4240755310778914,
+      "top": 0.7796549245147376,
+      "front": 0.2899586310643099,
+      "mean": 0.49789636221897965
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Kuhli Loach"
+      ],
+      "side": 0.4283909498104973,
+      "top": 0.6838671411625148,
+      "front": 0.381021897810219,
+      "mean": 0.49775999626107703
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Kuhli Loach"
+      ],
+      "side": 0.4428079344340183,
+      "top": 0.6711003627569528,
+      "front": 0.3767078724788549,
+      "mean": 0.49687205655660865
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Pleco"
+      ],
+      "side": 0.6847255124111649,
+      "top": 0.43046486697203,
+      "front": 0.3689132537891003,
+      "mean": 0.49470121105743176
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Glass Catfish"
+      ],
+      "side": 0.5051408987052551,
+      "top": 0.6151279199110122,
+      "front": 0.36350093109869647,
+      "mean": 0.4945899165716546
+    },
+    {
+      "names": [
+        "Molly",
+        "Koi"
+      ],
+      "side": 0.5185908747164104,
+      "top": 0.6088594588423336,
+      "front": 0.3545866935483871,
+      "mean": 0.49401234236904373
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Anchor Catfish"
+      ],
+      "side": 0.5867879368118717,
+      "top": 0.4641977270921084,
+      "front": 0.42938013020096233,
+      "mean": 0.49345526470164747
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Corydoras"
+      ],
+      "side": 0.6132758620689656,
+      "top": 0.47367292225201074,
+      "front": 0.392408519934462,
+      "mean": 0.4931191014184795
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.4407601646647493,
+      "top": 0.700815660685155,
+      "front": 0.3348086435824004,
+      "mean": 0.4921281563107682
+    },
+    {
+      "names": [
+        "Guppy",
+        "Gudgeon"
+      ],
+      "side": 0.5248156924697209,
+      "top": 0.4318079350766456,
+      "front": 0.5174092100336952,
+      "mean": 0.49134427919335394
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Kuhli Loach"
+      ],
+      "side": 0.40921741066458867,
+      "top": 0.7015572639463828,
+      "front": 0.36015831134564646,
+      "mean": 0.4903109953188727
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Pufferfish"
+      ],
+      "side": 0.7273791191869418,
+      "top": 0.39763226045135036,
+      "front": 0.340638216070742,
+      "mean": 0.4885498652363447
+    },
+    {
+      "names": [
+        "Platy",
+        "Goldfish"
+      ],
+      "side": 0.7116443274293921,
+      "top": 0.4319127999394444,
+      "front": 0.3196802102726974,
+      "mean": 0.48774577921384465
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Discus"
+      ],
+      "side": 0.36858335705474904,
+      "top": 0.8152110484341568,
+      "front": 0.27909995672868887,
+      "mean": 0.48763145407253156
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Hatchetfish"
+      ],
+      "side": 0.4968852203706588,
+      "top": 0.5764612745744822,
+      "front": 0.3890378313970807,
+      "mean": 0.4874614421140739
+    },
+    {
+      "names": [
+        "Gudgeon",
+        "Goldfish"
+      ],
+      "side": 0.5574447113903777,
+      "top": 0.6248699271592092,
+      "front": 0.2790491984521835,
+      "mean": 0.4871212790005901
+    },
+    {
+      "names": [
+        "Pleco",
+        "Hatchetfish"
+      ],
+      "side": 0.4654744909459764,
+      "top": 0.6754873340239194,
+      "front": 0.32039691289966926,
+      "mean": 0.48711957928985505
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Pencilfish"
+      ],
+      "side": 0.3604765979856494,
+      "top": 0.830362389813908,
+      "front": 0.26621417797888386,
+      "mean": 0.48568438859281376
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Pleco"
+      ],
+      "side": 0.5543339106860456,
+      "top": 0.5175718849840255,
+      "front": 0.3820766692053821,
+      "mean": 0.48466082162515106
+    },
+    {
+      "names": [
+        "Pencilfish",
+        "Sparkling Gourami"
+      ],
+      "side": 0.4424411647387316,
+      "top": 0.709982374619452,
+      "front": 0.29707112970711297,
+      "mean": 0.4831648896884322
+    },
+    {
+      "names": [
+        "Pufferfish",
+        "Sparkling Gourami"
+      ],
+      "side": 0.7005461165048543,
+      "top": 0.4474304226181711,
+      "front": 0.2985132017431428,
+      "mean": 0.48216324695538937
+    },
+    {
+      "names": [
+        "Betta",
+        "Pencilfish"
+      ],
+      "side": 0.2738366571699905,
+      "top": 0.7550566343042071,
+      "front": 0.416082029141932,
+      "mean": 0.4816584402053765
+    },
+    {
+      "names": [
+        "Sparkling Gourami",
+        "Glass Catfish"
+      ],
+      "side": 0.44461414790996784,
+      "top": 0.5871212121212122,
+      "front": 0.40760210270926,
+      "mean": 0.47977915424681333
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Pufferfish"
+      ],
+      "side": 0.7573339456914863,
+      "top": 0.3584556099006966,
+      "front": 0.3202439954250858,
+      "mean": 0.47867785033908955
+    },
+    {
+      "names": [
+        "Glassfish",
+        "Glass Catfish"
+      ],
+      "side": 0.412638835695136,
+      "top": 0.6903200925568839,
+      "front": 0.33211826650465776,
+      "mean": 0.4783590649188925
+    },
+    {
+      "names": [
+        "Molly",
+        "Hatchetfish"
+      ],
+      "side": 0.4672327964860908,
+      "top": 0.6158774023363899,
+      "front": 0.35154584221748403,
+      "mean": 0.4782186803466549
+    },
+    {
+      "names": [
+        "Pufferfish",
+        "Butterflyfish"
+      ],
+      "side": 0.5123674911660777,
+      "top": 0.5822351080653664,
+      "front": 0.3388607731237213,
+      "mean": 0.4778211241183885
+    },
+    {
+      "names": [
+        "Guppy",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.4500681422999201,
+      "top": 0.6090189106190399,
+      "front": 0.37419851243908697,
+      "mean": 0.477761855119349
+    },
+    {
+      "names": [
+        "Discus",
+        "Koi"
+      ],
+      "side": 0.46705462737000186,
+      "top": 0.5742664687749743,
+      "front": 0.39123737805921616,
+      "mean": 0.47751949140139743
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Pleco"
+      ],
+      "side": 0.6444150020383205,
+      "top": 0.4192573823214112,
+      "front": 0.36607442172309757,
+      "mean": 0.4765822686942764
+    },
+    {
+      "names": [
+        "Pleco",
+        "Goldfish"
+      ],
+      "side": 0.45488791453097016,
+      "top": 0.6723009422426814,
+      "front": 0.30241269141786936,
+      "mean": 0.47653384939717364
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Honey Gourami"
+      ],
+      "side": 0.4830887045309509,
+      "top": 0.5205876045464294,
+      "front": 0.4105120072496602,
+      "mean": 0.4713961054423468
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Glass Catfish"
+      ],
+      "side": 0.4396606914212548,
+      "top": 0.6465897522904649,
+      "front": 0.32648799164636266,
+      "mean": 0.47091281178602745
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Glass Catfish"
+      ],
+      "side": 0.3606698437913688,
+      "top": 0.6938888888888889,
+      "front": 0.3581547402833273,
+      "mean": 0.47090449098786163
+    },
+    {
+      "names": [
+        "Molly",
+        "Pencilfish"
+      ],
+      "side": 0.3178830158304266,
+      "top": 0.773383893102203,
+      "front": 0.32016008004002,
+      "mean": 0.4704756629908832
+    },
+    {
+      "names": [
+        "Gudgeon",
+        "Glass Catfish"
+      ],
+      "side": 0.5510909270411689,
+      "top": 0.45190822854621665,
+      "front": 0.407718761941154,
+      "mean": 0.4702393058428465
+    },
+    {
+      "names": [
+        "Molly",
+        "Gudgeon"
+      ],
+      "side": 0.5015071590052751,
+      "top": 0.5978627671541057,
+      "front": 0.30913418625409106,
+      "mean": 0.4695013708044906
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Gudgeon"
+      ],
+      "side": 0.49152695150531817,
+      "top": 0.45209648331830476,
+      "front": 0.46460696128275325,
+      "mean": 0.4694101320354587
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Hatchetfish"
+      ],
+      "side": 0.5044338875692795,
+      "top": 0.5571785761284379,
+      "front": 0.34561245882000596,
+      "mean": 0.46907497417257443
+    },
+    {
+      "names": [
+        "Betta",
+        "Gudgeon"
+      ],
+      "side": 0.45307534118526827,
+      "top": 0.47215960324616774,
+      "front": 0.480918608578183,
+      "mean": 0.46871785100320634
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Goldfish"
+      ],
+      "side": 0.7774631268436578,
+      "top": 0.3471991544617243,
+      "front": 0.27498080508939343,
+      "mean": 0.4665476954649252
+    },
+    {
+      "names": [
+        "Platy",
+        "Pencilfish"
+      ],
+      "side": 0.4313271028037383,
+      "top": 0.7117502054231717,
+      "front": 0.2558911384002655,
+      "mean": 0.4663228155423918
+    },
+    {
+      "names": [
+        "Guppy",
+        "Discus"
+      ],
+      "side": 0.39632052330335243,
+      "top": 0.6887745378311416,
+      "front": 0.31316802052159043,
+      "mean": 0.46608769388536153
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Goldfish"
+      ],
+      "side": 0.6459679855028693,
+      "top": 0.42550619522514355,
+      "front": 0.32551287647315585,
+      "mean": 0.46566235240038956
+    },
+    {
+      "names": [
+        "Hillstream Loach",
+        "Koi"
+      ],
+      "side": 0.5338044308632544,
+      "top": 0.4878995947771274,
+      "front": 0.37277537277537276,
+      "mean": 0.46482646613858486
+    },
+    {
+      "names": [
+        "Guppy",
+        "Hatchetfish"
+      ],
+      "side": 0.4971667898497167,
+      "top": 0.5082968272932431,
+      "front": 0.3857436198298621,
+      "mean": 0.4637357456576073
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Pencilfish"
+      ],
+      "side": 0.41737051792828683,
+      "top": 0.7232380319148937,
+      "front": 0.24630700064226077,
+      "mean": 0.4623051834951471
+    },
+    {
+      "names": [
+        "Discus",
+        "Goldfish"
+      ],
+      "side": 0.651760098365135,
+      "top": 0.36652510238131353,
+      "front": 0.36726726726726727,
+      "mean": 0.4618508226712386
+    },
+    {
+      "names": [
+        "Betta",
+        "Hatchetfish"
+      ],
+      "side": 0.43232314255243515,
+      "top": 0.5439336055855618,
+      "front": 0.4040544293251874,
+      "mean": 0.46010372582106146
+    },
+    {
+      "names": [
+        "Discus",
+        "Gudgeon"
+      ],
+      "side": 0.4744009489916963,
+      "top": 0.5669522091974752,
+      "front": 0.335698282300224,
+      "mean": 0.45901714682979855
+    },
+    {
+      "names": [
+        "Guppy",
+        "Koi"
+      ],
+      "side": 0.5439338842975207,
+      "top": 0.43737869619819614,
+      "front": 0.38818332413031476,
+      "mean": 0.45649863487534387
+    },
+    {
+      "names": [
+        "Hatchetfish",
+        "Butterflyfish"
+      ],
+      "side": 0.6093543625203947,
+      "top": 0.44060087378059726,
+      "front": 0.31902356902356904,
+      "mean": 0.45632626844152036
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Pufferfish"
+      ],
+      "side": 0.609759133627933,
+      "top": 0.43382243960278644,
+      "front": 0.3215842091771341,
+      "mean": 0.4550552608026179
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Anchor Catfish"
+      ],
+      "side": 0.640516948191815,
+      "top": 0.35192414947016176,
+      "front": 0.3720850480109739,
+      "mean": 0.45484204855765026
+    },
+    {
+      "names": [
+        "Betta",
+        "Glass Catfish"
+      ],
+      "side": 0.26765040804706774,
+      "top": 0.7041800643086816,
+      "front": 0.3918480778138027,
+      "mean": 0.454559516723184
+    },
+    {
+      "names": [
+        "Pleco",
+        "Glassfish"
+      ],
+      "side": 0.5874162715436141,
+      "top": 0.43583747442268345,
+      "front": 0.338591242861028,
+      "mean": 0.45394832960910847
+    },
+    {
+      "names": [
+        "Pufferfish",
+        "Hillstream Loach"
+      ],
+      "side": 0.3649949341438703,
+      "top": 0.7362202530234632,
+      "front": 0.25586942875078467,
+      "mean": 0.45236153863937273
+    },
+    {
+      "names": [
+        "Pencilfish",
+        "Gudgeon"
+      ],
+      "side": 0.5567253763652464,
+      "top": 0.5024741340530814,
+      "front": 0.29732914375490965,
+      "mean": 0.4521762180577458
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Discus"
+      ],
+      "side": 0.4362656278311288,
+      "top": 0.5379258624383972,
+      "front": 0.3772924308102701,
+      "mean": 0.4504946403599321
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Hillstream Loach"
+      ],
+      "side": 0.7104993597951345,
+      "top": 0.30710129371221967,
+      "front": 0.33058739255014324,
+      "mean": 0.4493960153524991
+    },
+    {
+      "names": [
+        "Betta",
+        "Koi"
+      ],
+      "side": 0.4542030872233587,
+      "top": 0.47825094188834344,
+      "front": 0.41350210970464135,
+      "mean": 0.44865204627211447
+    },
+    {
+      "names": [
+        "Butterflyfish",
+        "Goldfish"
+      ],
+      "side": 0.5184526728788622,
+      "top": 0.5236055931066509,
+      "front": 0.2944128787878788,
+      "mean": 0.44549038159113064
+    },
+    {
+      "names": [
+        "Butterflyfish",
+        "Hillstream Loach"
+      ],
+      "side": 0.46766026559663704,
+      "top": 0.5736754966887417,
+      "front": 0.29486450634830397,
+      "mean": 0.4454000895445609
+    },
+    {
+      "names": [
+        "Sparkling Gourami",
+        "Goldfish"
+      ],
+      "side": 0.6449859642835812,
+      "top": 0.43285255212614904,
+      "front": 0.2560503923085424,
+      "mean": 0.4446296362394242
+    },
+    {
+      "names": [
+        "Pleco",
+        "Pencilfish"
+      ],
+      "side": 0.6292615277938287,
+      "top": 0.4298594280174503,
+      "front": 0.2731829573934837,
+      "mean": 0.44410130440158757
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Hatchetfish"
+      ],
+      "side": 0.45047556575926534,
+      "top": 0.5305662378994829,
+      "front": 0.34922089825847846,
+      "mean": 0.4434209006390755
+    },
+    {
+      "names": [
+        "Glassfish",
+        "Pufferfish"
+      ],
+      "side": 0.7297559791186111,
+      "top": 0.3301222675064839,
+      "front": 0.26999744441604906,
+      "mean": 0.4432918970137147
+    },
+    {
+      "names": [
+        "Molly",
+        "Swordtail"
+      ],
+      "side": 0.2801935402789996,
+      "top": 0.7455632355688399,
+      "front": 0.30164765525982257,
+      "mean": 0.442468143702554
+    },
+    {
+      "names": [
+        "Platy",
+        "Glass Catfish"
+      ],
+      "side": 0.4166418576957428,
+      "top": 0.5969682762931708,
+      "front": 0.31098520616934217,
+      "mean": 0.4415317800527519
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Corydoras"
+      ],
+      "side": 0.5090582666884282,
+      "top": 0.46134048257372656,
+      "front": 0.35412087912087914,
+      "mean": 0.4415065427943447
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Goldfish"
+      ],
+      "side": 0.6490755699156345,
+      "top": 0.38681235870384323,
+      "front": 0.2885314531232786,
+      "mean": 0.4414731272475854
+    },
+    {
+      "names": [
+        "Pufferfish",
+        "Anchor Catfish"
+      ],
+      "side": 0.38345301280049954,
+      "top": 0.6582351067218859,
+      "front": 0.28181930846449377,
+      "mean": 0.44116914266229307
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Koi"
+      ],
+      "side": 0.5175478371270518,
+      "top": 0.45792898732732046,
+      "front": 0.34587966923296265,
+      "mean": 0.4404521645624449
+    },
+    {
+      "names": [
+        "Guppy",
+        "Kuhli Loach"
+      ],
+      "side": 0.3247722860982529,
+      "top": 0.6437180796731359,
+      "front": 0.3522292993630573,
+      "mean": 0.4402398883781487
+    },
+    {
+      "names": [
+        "Butterflyfish",
+        "Gudgeon"
+      ],
+      "side": 0.5373919874312647,
+      "top": 0.5009154804795937,
+      "front": 0.27723301836334463,
+      "mean": 0.43851349542473433
+    },
+    {
+      "names": [
+        "Sparkling Gourami",
+        "Anchor Catfish"
+      ],
+      "side": 0.42786372989863575,
+      "top": 0.46447275853982645,
+      "front": 0.4218978102189781,
+      "mean": 0.43807809955248006
+    },
+    {
+      "names": [
+        "Discus",
+        "Swordtail"
+      ],
+      "side": 0.2850476012693672,
+      "top": 0.7703152535735265,
+      "front": 0.2586281276962899,
+      "mean": 0.43799699417972787
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Glass Catfish"
+      ],
+      "side": 0.4183247753530167,
+      "top": 0.6061276058117498,
+      "front": 0.2883917775090689,
+      "mean": 0.4376147195579452
+    },
+    {
+      "names": [
+        "Platy",
+        "Anchor Catfish"
+      ],
+      "side": 0.45852364815087665,
+      "top": 0.4575642845874744,
+      "front": 0.3916311701327988,
+      "mean": 0.43590636762371665
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.3384504942293887,
+      "top": 0.6549640757674723,
+      "front": 0.3093077521389681,
+      "mean": 0.43424077404527633
+    },
+    {
+      "names": [
+        "Pleco",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.4341076736760982,
+      "top": 0.5567695961995249,
+      "front": 0.3094720189835871,
+      "mean": 0.4334497629530701
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Anchor Catfish"
+      ],
+      "side": 0.4685459468068164,
+      "top": 0.4616543738599413,
+      "front": 0.3669569424286405,
+      "mean": 0.43238575436513277
+    },
+    {
+      "names": [
+        "Butterflyfish",
+        "Koi"
+      ],
+      "side": 0.4912823609329006,
+      "top": 0.47765901524443666,
+      "front": 0.32470703125,
+      "mean": 0.43121613580911244
+    },
+    {
+      "names": [
+        "Pleco",
+        "Glass Catfish"
+      ],
+      "side": 0.5068404610578476,
+      "top": 0.40165671354267,
+      "front": 0.382373595505618,
+      "mean": 0.43029025670204524
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Betta"
+      ],
+      "side": 0.429009009009009,
+      "top": 0.4490671241689899,
+      "front": 0.4020934388562675,
+      "mean": 0.42672319067808884
+    },
+    {
+      "names": [
+        "Pleco",
+        "Swordtail"
+      ],
+      "side": 0.523378892200185,
+      "top": 0.39089757333593217,
+      "front": 0.36450511945392494,
+      "mean": 0.42626052833001404
+    },
+    {
+      "names": [
+        "Butterflyfish",
+        "Sparkling Gourami"
+      ],
+      "side": 0.6213145191236539,
+      "top": 0.3677621283255086,
+      "front": 0.2878815911193339,
+      "mean": 0.4256527461894988
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Anchor Catfish"
+      ],
+      "side": 0.555228116131849,
+      "top": 0.34276153294558204,
+      "front": 0.3755834829443447,
+      "mean": 0.42452437734059184
+    },
+    {
+      "names": [
+        "Butterflyfish",
+        "Anchor Catfish"
+      ],
+      "side": 0.3766278568348426,
+      "top": 0.6990421679710315,
+      "front": 0.19629753168779185,
+      "mean": 0.4239891854978886
+    },
+    {
+      "names": [
+        "Glass Catfish",
+        "Koi"
+      ],
+      "side": 0.5290949312301626,
+      "top": 0.43928532039263263,
+      "front": 0.3035814213766088,
+      "mean": 0.4239872243331347
+    },
+    {
+      "names": [
+        "Pencilfish",
+        "Anchor Catfish"
+      ],
+      "side": 0.621564201301288,
+      "top": 0.35294584722883915,
+      "front": 0.29577464788732394,
+      "mean": 0.4234282321391503
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Goldfish"
+      ],
+      "side": 0.5661483401209428,
+      "top": 0.4240845602114005,
+      "front": 0.27509663169519605,
+      "mean": 0.4217765106758464
+    },
+    {
+      "names": [
+        "Hatchetfish",
+        "Anchor Catfish"
+      ],
+      "side": 0.3656305712735447,
+      "top": 0.5968511450381679,
+      "front": 0.29573652154297314,
+      "mean": 0.41940607928489526
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Pleco"
+      ],
+      "side": 0.4446588645418327,
+      "top": 0.47324822142091416,
+      "front": 0.3376494023904382,
+      "mean": 0.4185188294510617
+    },
+    {
+      "names": [
+        "Glass Catfish",
+        "Anchor Catfish"
+      ],
+      "side": 0.5123719070232442,
+      "top": 0.3307522123893805,
+      "front": 0.40954198473282444,
+      "mean": 0.4175553680484831
+    },
+    {
+      "names": [
+        "Molly",
+        "Pleco"
+      ],
+      "side": 0.4884610224070844,
+      "top": 0.5047766090900319,
+      "front": 0.25858804436029215,
+      "mean": 0.4172752252858028
+    },
+    {
+      "names": [
+        "Guppy",
+        "Pleco"
+      ],
+      "side": 0.5127698603076055,
+      "top": 0.37335542344800704,
+      "front": 0.3648177496038035,
+      "mean": 0.41698101111980534
+    },
+    {
+      "names": [
+        "Pencilfish",
+        "Koi"
+      ],
+      "side": 0.5280641466208477,
+      "top": 0.5007363770250368,
+      "front": 0.21984602224123181,
+      "mean": 0.41621551529570544
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Hillstream Loach"
+      ],
+      "side": 0.42823773682844535,
+      "top": 0.5232695887629041,
+      "front": 0.2960497114957834,
+      "mean": 0.415852345695711
+    },
+    {
+      "names": [
+        "Molly",
+        "Pufferfish"
+      ],
+      "side": 0.6261471671154586,
+      "top": 0.39380465392026087,
+      "front": 0.2270016495368608,
+      "mean": 0.41565115685752674
+    },
+    {
+      "names": [
+        "Glass Catfish",
+        "Hillstream Loach"
+      ],
+      "side": 0.6631000578369,
+      "top": 0.24146699819168174,
+      "front": 0.3422738190552442,
+      "mean": 0.4156136250279419
+    },
+    {
+      "names": [
+        "Glassfish",
+        "Goldfish"
+      ],
+      "side": 0.6930375921672912,
+      "top": 0.32052930056710777,
+      "front": 0.22737258347978911,
+      "mean": 0.41364649207139603
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Glassfish"
+      ],
+      "side": 0.2941964285714286,
+      "top": 0.6923076923076923,
+      "front": 0.2529734675205855,
+      "mean": 0.4131591961332355
+    },
+    {
+      "names": [
+        "Guppy",
+        "Corydoras"
+      ],
+      "side": 0.4434133915574964,
+      "top": 0.4106798198584602,
+      "front": 0.38189608998393143,
+      "mean": 0.41199643379996265
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Anchor Catfish"
+      ],
+      "side": 0.4449495338623931,
+      "top": 0.4250019830253034,
+      "front": 0.3641133263378804,
+      "mean": 0.411354947741859
+    },
+    {
+      "names": [
+        "Pleco",
+        "Butterflyfish"
+      ],
+      "side": 0.44436351865339485,
+      "top": 0.5591948339054046,
+      "front": 0.22070441079657668,
+      "mean": 0.4080875877851254
+    },
+    {
+      "names": [
+        "Discus",
+        "Pencilfish"
+      ],
+      "side": 0.2743001093207852,
+      "top": 0.7774042950513539,
+      "front": 0.1668109043704024,
+      "mean": 0.40617176958084716
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Sparkling Gourami"
+      ],
+      "side": 0.3562269594486296,
+      "top": 0.5966528481498541,
+      "front": 0.2584800343495062,
+      "mean": 0.4037866139826633
+    },
+    {
+      "names": [
+        "Sparkling Gourami",
+        "Hillstream Loach"
+      ],
+      "side": 0.4519615692554043,
+      "top": 0.34441376978984733,
+      "front": 0.41474078700811995,
+      "mean": 0.4037053753511239
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Hillstream Loach"
+      ],
+      "side": 0.5353710111495579,
+      "top": 0.33222083946147757,
+      "front": 0.3426453819840365,
+      "mean": 0.40341241086502394
+    },
+    {
+      "names": [
+        "Hillstream Loach",
+        "Goldfish"
+      ],
+      "side": 0.35552553711565676,
+      "top": 0.6226784485951637,
+      "front": 0.22538436375531568,
+      "mean": 0.40119611648871206
+    },
+    {
+      "names": [
+        "Pencilfish",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.30325369990577017,
+      "top": 0.6971053894130818,
+      "front": 0.20093823299452698,
+      "mean": 0.40043244077112633
+    },
+    {
+      "names": [
+        "Anchor Catfish",
+        "Goldfish"
+      ],
+      "side": 0.3569371399949912,
+      "top": 0.5964495561945243,
+      "front": 0.24615219029168012,
+      "mean": 0.39984629549373185
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Kuhli Loach"
+      ],
+      "side": 0.2882329635499208,
+      "top": 0.6763999260765108,
+      "front": 0.23079891933616364,
+      "mean": 0.39847726965419844
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Swordtail"
+      ],
+      "side": 0.431869322443537,
+      "top": 0.43013404825737267,
+      "front": 0.32967936420937244,
+      "mean": 0.39722757830342736
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Kuhli Loach"
+      ],
+      "side": 0.3376223269300471,
+      "top": 0.6094447989789407,
+      "front": 0.23993622957353528,
+      "mean": 0.395667785160841
+    },
+    {
+      "names": [
+        "Glassfish",
+        "Anchor Catfish"
+      ],
+      "side": 0.4852679607145619,
+      "top": 0.35578913839783405,
+      "front": 0.34463926415636675,
+      "mean": 0.39523212108958755
+    },
+    {
+      "names": [
+        "Pencilfish",
+        "Hillstream Loach"
+      ],
+      "side": 0.7116745283018868,
+      "top": 0.24963355507949037,
+      "front": 0.2200328407224959,
+      "mean": 0.3937803080346243
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Kuhli Loach"
+      ],
+      "side": 0.32514665623777866,
+      "top": 0.6342498302783435,
+      "front": 0.21906542056074765,
+      "mean": 0.3928206356922899
+    },
+    {
+      "names": [
+        "Hatchetfish",
+        "Pencilfish"
+      ],
+      "side": 0.3732696510968995,
+      "top": 0.5762622950819672,
+      "front": 0.22164156163541346,
+      "mean": 0.39039116927142675
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Hillstream Loach"
+      ],
+      "side": 0.6382425888744537,
+      "top": 0.24985858128747596,
+      "front": 0.2818627450980392,
+      "mean": 0.38998797175332295
+    },
+    {
+      "names": [
+        "Molly",
+        "Glass Catfish"
+      ],
+      "side": 0.2563987138263666,
+      "top": 0.647945205479452,
+      "front": 0.2625418060200669,
+      "mean": 0.3889619084419618
+    },
+    {
+      "names": [
+        "Hatchetfish",
+        "Glass Catfish"
+      ],
+      "side": 0.39832406869659004,
+      "top": 0.5069471000637349,
+      "front": 0.25323741007194245,
+      "mean": 0.38616952627742246
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Hillstream Loach"
+      ],
+      "side": 0.6305100943734321,
+      "top": 0.24335332051137007,
+      "front": 0.2764168190127971,
+      "mean": 0.38342674463253307
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Butterflyfish"
+      ],
+      "side": 0.5112740351362567,
+      "top": 0.32732769044740023,
+      "front": 0.31133093525179856,
+      "mean": 0.3833108869451518
+    },
+    {
+      "names": [
+        "Betta",
+        "Pleco"
+      ],
+      "side": 0.38022277576726043,
+      "top": 0.4082448104473248,
+      "front": 0.3597185576077397,
+      "mean": 0.3827287146074416
+    },
+    {
+      "names": [
+        "Hatchetfish",
+        "Hillstream Loach"
+      ],
+      "side": 0.388884354851873,
+      "top": 0.42600972960742167,
+      "front": 0.3293972939729397,
+      "mean": 0.38143045947741144
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Anchor Catfish"
+      ],
+      "side": 0.45044843049327354,
+      "top": 0.3195761293920803,
+      "front": 0.37257769652650824,
+      "mean": 0.380867418803954
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Hillstream Loach"
+      ],
+      "side": 0.5594034378159757,
+      "top": 0.22689218237357167,
+      "front": 0.35583796664019063,
+      "mean": 0.3807111956099127
+    },
+    {
+      "names": [
+        "Black Skirt Tetra",
+        "Glass Catfish"
+      ],
+      "side": 0.31619797525309334,
+      "top": 0.5912910618792971,
+      "front": 0.22670272928448487,
+      "mean": 0.3780639221389584
+    },
+    {
+      "names": [
+        "Betta",
+        "Kuhli Loach"
+      ],
+      "side": 0.2144682059046177,
+      "top": 0.625531914893617,
+      "front": 0.2907465825446898,
+      "mean": 0.37691556778097485
+    },
+    {
+      "names": [
+        "Platy",
+        "Butterflyfish"
+      ],
+      "side": 0.46831708568496666,
+      "top": 0.35840386940749697,
+      "front": 0.2968617472434266,
+      "mean": 0.37452756744529675
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Butterflyfish"
+      ],
+      "side": 0.5517635843660629,
+      "top": 0.2935912938331318,
+      "front": 0.2779252965126571,
+      "mean": 0.3744267249039506
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Pencilfish"
+      ],
+      "side": 0.4348622253226369,
+      "top": 0.4704066425377901,
+      "front": 0.21187139323990106,
+      "mean": 0.37238008703344266
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Gudgeon"
+      ],
+      "side": 0.42483723642017296,
+      "top": 0.4539495611598711,
+      "front": 0.2377567140600316,
+      "mean": 0.3721811705466919
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Butterflyfish"
+      ],
+      "side": 0.3561312839787905,
+      "top": 0.52604873443861,
+      "front": 0.23263785394932937,
+      "mean": 0.3716059574555766
+    },
+    {
+      "names": [
+        "Molly",
+        "Goldfish"
+      ],
+      "side": 0.5456669498725574,
+      "top": 0.3824794386176715,
+      "front": 0.18584167029143106,
+      "mean": 0.37132935292721997
+    },
+    {
+      "names": [
+        "Black Skirt Tetra",
+        "Anchor Catfish"
+      ],
+      "side": 0.3367629162517978,
+      "top": 0.47430330780768926,
+      "front": 0.3003058103975535,
+      "mean": 0.37045734481901355
+    },
+    {
+      "names": [
+        "Discus",
+        "Pleco"
+      ],
+      "side": 0.3688088797686783,
+      "top": 0.48269174827887135,
+      "front": 0.25755517826825125,
+      "mean": 0.36968526877193364
+    },
+    {
+      "names": [
+        "Platy",
+        "Kuhli Loach"
+      ],
+      "side": 0.3026725573984211,
+      "top": 0.597574421168688,
+      "front": 0.19980086292731497,
+      "mean": 0.36668261383147466
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Glass Catfish"
+      ],
+      "side": 0.3849347568208778,
+      "top": 0.41981230448383733,
+      "front": 0.29276848354020507,
+      "mean": 0.36583851494830677
+    },
+    {
+      "names": [
+        "Discus",
+        "Glass Catfish"
+      ],
+      "side": 0.26846881086987506,
+      "top": 0.6323992994746059,
+      "front": 0.18904448105436572,
+      "mean": 0.3633041971329489
+    },
+    {
+      "names": [
+        "Platy",
+        "Hillstream Loach"
+      ],
+      "side": 0.4364384586606809,
+      "top": 0.3353320511370064,
+      "front": 0.31070889894419307,
+      "mean": 0.36082646958062675
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Kuhli Loach"
+      ],
+      "side": 0.28735098312432267,
+      "top": 0.6029855486739717,
+      "front": 0.1920359666024406,
+      "mean": 0.360790832800245
+    },
+    {
+      "names": [
+        "Rasbora",
+        "Butterflyfish"
+      ],
+      "side": 0.44717480871100646,
+      "top": 0.35507859733978236,
+      "front": 0.2765462996067215,
+      "mean": 0.35959990188583674
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Butterflyfish"
+      ],
+      "side": 0.4259798728813559,
+      "top": 0.35544135429262397,
+      "front": 0.2931351261065642,
+      "mean": 0.35818545109351474
+    },
+    {
+      "names": [
+        "Betta",
+        "Pufferfish"
+      ],
+      "side": 0.5457144058178149,
+      "top": 0.3108719851576994,
+      "front": 0.2163013353489544,
+      "mean": 0.3576292421081562
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Anchor Catfish"
+      ],
+      "side": 0.351997463538364,
+      "top": 0.38679094964945826,
+      "front": 0.32987551867219916,
+      "mean": 0.35622131062000717
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Pufferfish"
+      ],
+      "side": 0.4726673845569139,
+      "top": 0.39693079533716985,
+      "front": 0.19405280697257113,
+      "mean": 0.3545503289555516
+    },
+    {
+      "names": [
+        "Butterflyfish",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.4067805356313535,
+      "top": 0.36087426444097515,
+      "front": 0.2915967668140918,
+      "mean": 0.3530838556288068
+    },
+    {
+      "names": [
+        "Guppy",
+        "Anchor Catfish"
+      ],
+      "side": 0.38596739900779586,
+      "top": 0.3051306564690886,
+      "front": 0.36813742000673627,
+      "mean": 0.35307849182787354
+    },
+    {
+      "names": [
+        "Molly",
+        "Anchor Catfish"
+      ],
+      "side": 0.3843163995908626,
+      "top": 0.4124151003001106,
+      "front": 0.2550526615428409,
+      "mean": 0.35059472047793805
+    },
+    {
+      "names": [
+        "Betta",
+        "Goldfish"
+      ],
+      "side": 0.5542230597909885,
+      "top": 0.3108974358974359,
+      "front": 0.18459697595996954,
+      "mean": 0.34990582388279795
+    },
+    {
+      "names": [
+        "Tiger Barb",
+        "Hillstream Loach"
+      ],
+      "side": 0.41850850691683894,
+      "top": 0.33256024437153525,
+      "front": 0.28564512224642946,
+      "mean": 0.34557129117826785
+    },
+    {
+      "names": [
+        "Rainbowfish",
+        "Hillstream Loach"
+      ],
+      "side": 0.4257441294274719,
+      "top": 0.30625636384206356,
+      "front": 0.29877071084981294,
+      "mean": 0.34359040137311614
+    },
+    {
+      "names": [
+        "Molly",
+        "Kuhli Loach"
+      ],
+      "side": 0.18839182414192054,
+      "top": 0.6374549819927972,
+      "front": 0.19961146187469644,
+      "mean": 0.34181942266980475
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Butterflyfish"
+      ],
+      "side": 0.4767512338730626,
+      "top": 0.32796088373777615,
+      "front": 0.20865290068829892,
+      "mean": 0.33778833943304587
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Hatchetfish"
+      ],
+      "side": 0.3346280503250865,
+      "top": 0.49402187738488934,
+      "front": 0.18351477449455678,
+      "mean": 0.33738823406817753
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Pufferfish"
+      ],
+      "side": 0.4985494450050454,
+      "top": 0.3253333333333333,
+      "front": 0.18713150474237375,
+      "mean": 0.3370047610269175
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Hillstream Loach"
+      ],
+      "side": 0.5306002928257687,
+      "top": 0.22204856265699136,
+      "front": 0.2485523385300668,
+      "mean": 0.333733731337609
+    },
+    {
+      "names": [
+        "Cherry Barb",
+        "Goldfish"
+      ],
+      "side": 0.4460111788617886,
+      "top": 0.38415366146458585,
+      "front": 0.1675334734978422,
+      "mean": 0.3325661046080722
+    },
+    {
+      "names": [
+        "Guppy",
+        "Goldfish"
+      ],
+      "side": 0.5423056008700381,
+      "top": 0.28357753357753357,
+      "front": 0.16187960823153957,
+      "mean": 0.3292542475597037
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Black Skirt Tetra"
+      ],
+      "side": 0.23434566537824406,
+      "top": 0.593557336621455,
+      "front": 0.15208928107967817,
+      "mean": 0.32666409435979243
+    },
+    {
+      "names": [
+        "Betta",
+        "Anchor Catfish"
+      ],
+      "side": 0.28903794737088984,
+      "top": 0.33365200764818354,
+      "front": 0.35701050030883263,
+      "mean": 0.32656681844263535
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Koi"
+      ],
+      "side": 0.352582202386374,
+      "top": 0.44766793126534254,
+      "front": 0.17165668662674652,
+      "mean": 0.323968940092821
+    },
+    {
+      "names": [
+        "Discus",
+        "Kuhli Loach"
+      ],
+      "side": 0.21659947830211052,
+      "top": 0.6302239463939341,
+      "front": 0.12465016146393972,
+      "mean": 0.3238245287199948
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Pufferfish"
+      ],
+      "side": 0.48595416956000254,
+      "top": 0.3163272861902999,
+      "front": 0.1653422199436042,
+      "mean": 0.3225412252313022
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Goldfish"
+      ],
+      "side": 0.4876973221703841,
+      "top": 0.3161436672967864,
+      "front": 0.1615580391722917,
+      "mean": 0.32179967621315403
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Pleco"
+      ],
+      "side": 0.36425935687928307,
+      "top": 0.38024408848207475,
+      "front": 0.2161579892280072,
+      "mean": 0.320220478196455
+    },
+    {
+      "names": [
+        "Guppy",
+        "Hillstream Loach"
+      ],
+      "side": 0.42408534294944034,
+      "top": 0.2167100350718407,
+      "front": 0.31333803810868033,
+      "mean": 0.3180444720433205
+    },
+    {
+      "names": [
+        "Glassfish",
+        "Hillstream Loach"
+      ],
+      "side": 0.44076196376026017,
+      "top": 0.2531394954180337,
+      "front": 0.2555716353111433,
+      "mean": 0.31649103149647906
+    },
+    {
+      "names": [
+        "Honey Gourami",
+        "Hillstream Loach"
+      ],
+      "side": 0.3669107460914308,
+      "top": 0.2746917072066976,
+      "front": 0.3074822501365374,
+      "mean": 0.3163615678115553
+    },
+    {
+      "names": [
+        "Guppy",
+        "Pufferfish"
+      ],
+      "side": 0.46963521499898103,
+      "top": 0.28430426716141,
+      "front": 0.1870384517443341,
+      "mean": 0.31365931130157504
+    },
+    {
+      "names": [
+        "Discus",
+        "Anchor Catfish"
+      ],
+      "side": 0.293153780958659,
+      "top": 0.39753577106518284,
+      "front": 0.250087260034904,
+      "mean": 0.3135922706862486
+    },
+    {
+      "names": [
+        "Discus",
+        "Butterflyfish"
+      ],
+      "side": 0.39587996163157174,
+      "top": 0.3041112454655381,
+      "front": 0.23600908240950982,
+      "mean": 0.31200009650220656
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Goldfish"
+      ],
+      "side": 0.48461043142305216,
+      "top": 0.30636143850105774,
+      "front": 0.14274648666592896,
+      "mean": 0.31123945219667964
+    },
+    {
+      "names": [
+        "Zebra Danio",
+        "Butterflyfish"
+      ],
+      "side": 0.49371339993110575,
+      "top": 0.26009673518742443,
+      "front": 0.17220902612826602,
+      "mean": 0.30867305374893206
+    },
+    {
+      "names": [
+        "Glassfish",
+        "Butterflyfish"
+      ],
+      "side": 0.45726607422895976,
+      "top": 0.27055622732769047,
+      "front": 0.19635913750441852,
+      "mean": 0.30806047968702294
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Anchor Catfish"
+      ],
+      "side": 0.3728266269249876,
+      "top": 0.3087190695496058,
+      "front": 0.2369146005509642,
+      "mean": 0.3061534323418525
+    },
+    {
+      "names": [
+        "Neon Tetra",
+        "Butterflyfish"
+      ],
+      "side": 0.46221075412019313,
+      "top": 0.267049576783555,
+      "front": 0.17833655705996132,
+      "mean": 0.30253229598790315
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Butterflyfish"
+      ],
+      "side": 0.452749841442421,
+      "top": 0.24250302297460702,
+      "front": 0.203665568369028,
+      "mean": 0.299639477595352
+    },
+    {
+      "names": [
+        "Black Skirt Tetra",
+        "Hillstream Loach"
+      ],
+      "side": 0.3066090042137946,
+      "top": 0.3464192781988913,
+      "front": 0.2292345276872964,
+      "mean": 0.2940876033666608
+    },
+    {
+      "names": [
+        "Guppy",
+        "Butterflyfish"
+      ],
+      "side": 0.45428864920390344,
+      "top": 0.23162031438935912,
+      "front": 0.19151820294345467,
+      "mean": 0.2924757221789058
+    },
+    {
+      "names": [
+        "Corydoras",
+        "Kuhli Loach"
+      ],
+      "side": 0.2790133779264214,
+      "top": 0.4152816975018292,
+      "front": 0.16543006320417697,
+      "mean": 0.2865750462108092
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Goldfish"
+      ],
+      "side": 0.40254127966976266,
+      "top": 0.2978089930529048,
+      "front": 0.13422595994245878,
+      "mean": 0.2781920775550421
+    },
+    {
+      "names": [
+        "Betta",
+        "Butterflyfish"
+      ],
+      "side": 0.3651055850707621,
+      "top": 0.25326481257557437,
+      "front": 0.20808494783904619,
+      "mean": 0.27548511516179425
+    },
+    {
+      "names": [
+        "Swordtail",
+        "Pufferfish"
+      ],
+      "side": 0.3701534857917771,
+      "top": 0.2976623376623377,
+      "front": 0.15547295565239683,
+      "mean": 0.27442959303550385
+    },
+    {
+      "names": [
+        "Butterflyfish",
+        "Glass Catfish"
+      ],
+      "side": 0.40618060695780905,
+      "top": 0.24938523361122775,
+      "front": 0.1621458710066305,
+      "mean": 0.27257057052522243
+    },
+    {
+      "names": [
+        "Pufferfish",
+        "Glass Catfish"
+      ],
+      "side": 0.35255437531613554,
+      "top": 0.31279095544225227,
+      "front": 0.14765444757754423,
+      "mean": 0.2709999261119774
+    },
+    {
+      "names": [
+        "Butterflyfish",
+        "Pencilfish"
+      ],
+      "side": 0.41596522060863933,
+      "top": 0.26667068248900666,
+      "front": 0.1221183800623053,
+      "mean": 0.2682514277199837
+    },
+    {
+      "names": [
+        "Betta",
+        "Hillstream Loach"
+      ],
+      "side": 0.2756738800303721,
+      "top": 0.2369611947052834,
+      "front": 0.2804801010739103,
+      "mean": 0.26437172526985525
+    },
+    {
+      "names": [
+        "Glass Catfish",
+        "Goldfish"
+      ],
+      "side": 0.3571104043616538,
+      "top": 0.3026762156049755,
+      "front": 0.12747593227841097,
+      "mean": 0.26242085074834676
+    },
+    {
+      "names": [
+        "Pufferfish",
+        "Pencilfish"
+      ],
+      "side": 0.365813377374071,
+      "top": 0.3216834670002207,
+      "front": 0.098820815175596,
+      "mean": 0.26210588651662925
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Butterflyfish"
+      ],
+      "side": 0.4107676969092722,
+      "top": 0.2379219849695813,
+      "front": 0.1193327630453379,
+      "mean": 0.25600748164139714
+    },
+    {
+      "names": [
+        "Discus",
+        "Hillstream Loach"
+      ],
+      "side": 0.2763207905739263,
+      "top": 0.2845344495983709,
+      "front": 0.18888308067607598,
+      "mean": 0.24991277361612438
+    },
+    {
+      "names": [
+        "Pencilfish",
+        "Goldfish"
+      ],
+      "side": 0.34745817039553817,
+      "top": 0.3085504642108416,
+      "front": 0.08531592342591568,
+      "mean": 0.24710818601076515
+    },
+    {
+      "names": [
+        "Molly",
+        "Butterflyfish"
+      ],
+      "side": 0.32261164499717354,
+      "top": 0.3224304715840387,
+      "front": 0.08641149924786896,
+      "mean": 0.24381787194302706
+    },
+    {
+      "names": [
+        "Molly",
+        "Hillstream Loach"
+      ],
+      "side": 0.2917841453019474,
+      "top": 0.30167439755628467,
+      "front": 0.13754542913055634,
+      "mean": 0.24366799066292946
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Pufferfish"
+      ],
+      "side": 0.28385712482645464,
+      "top": 0.28654545454545455,
+      "front": 0.07715970264034863,
+      "mean": 0.21585409400408595
+    },
+    {
+      "names": [
+        "Kuhli Loach",
+        "Goldfish"
+      ],
+      "side": 0.2867508908325235,
+      "top": 0.2698553291998819,
+      "front": 0.06661502711076685,
+      "mean": 0.20774041571439075
+    }
+  ],
+  "largestIndividualMesh": 4908,
+  "note": "Silhouette overlap of actual raw triangles, translation/length normalized; a high value is a manual review cue, not proof of repeated art. Confirm biological shape/material identity from actual renders and source references."
+}

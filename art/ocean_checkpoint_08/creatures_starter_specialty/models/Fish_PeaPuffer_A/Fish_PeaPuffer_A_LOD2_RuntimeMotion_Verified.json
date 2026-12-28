@@ -1,0 +1,26 @@
+{
+  "species": "PEAPUFFER",
+  "variant": "Fish_PeaPuffer_A_LOD2.glb",
+  "sha256": "11fee5cf0c155ca0bbdeb8aaa6856a20840eeaf53b1c7ce159a3b177b7f8e996",
+  "runtimeMotionSourceSha": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 1.250639268645096,
+  "limitRadius": 1.6199459867538795,
+  "maxSampledVertical": 0.5969937327541871,
+  "plateAnchorMaxError": 0.0,
+  "recognizedBones": 10,
+  "nativeStudioVerified": false,
+  "profileNote": "Unintegrated visual-only species; using existing runtime fallback for geometry benchmark only"
+}

@@ -1,0 +1,248 @@
+{
+  "SourceVisualKey": "Fish_RanchuGoldfish_A",
+  "CommonName": "Goldfish",
+  "ScientificReference": "Carassius auratus (Ranchu-inspired juvenile)",
+  "SourceReferenceURL": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9675773/",
+  "Morphology": "Scientific Reports 2022, chordin and distinct dorsal-finless/twin-tail goldfish phenotypes; Aquaculture and Fisheries 2022 juvenile Ranchu dorsal development. Original warm cream/vermilion juvenile, full arched body, true paired flowing tail, no dorsal fin.",
+  "ReferenceUsed": "anatomy only; no borrowed image or mesh",
+  "Axis": "Blender +X nose +Z up; GLB +X nose +Y up",
+  "ProposedArtistLengthStuds": 2.6,
+  "NoGameplaySchemaChange": true,
+  "NoNativeAssetIds": true,
+  "Variants": [
+    {
+      "triangles": 4144,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 13,
+      "images": 1,
+      "animations": [
+        "Fish_RanchuGoldfish_A_Active",
+        "Fish_RanchuGoldfish_A_Cruise",
+        "Fish_RanchuGoldfish_A_Escape",
+        "Fish_RanchuGoldfish_A_Recovery",
+        "Fish_RanchuGoldfish_A_Restraint",
+        "Fish_RanchuGoldfish_A_Stunned",
+        "Fish_RanchuGoldfish_A_Tell"
+      ],
+      "bytes": 726044,
+      "sha256": "48f4d293d5b92fa2a34991b9036dd3eead9a959ce45559a77a9b0fff478bc9c5",
+      "variant": "Fish_RanchuGoldfish_A",
+      "restBounds": {
+        "min": [
+          -1.2999999523162842,
+          -0.7293380498886108,
+          -0.7340807318687439
+        ],
+        "max": [
+          1.2999999523162842,
+          0.7293380498886108,
+          0.5900632739067078
+        ],
+        "dimensions": [
+          2.5999999046325684,
+          1.4586760997772217,
+          1.3241440057754517
+        ]
+      },
+      "periods": {
+        "Fish_RanchuGoldfish_A_Cruise": 1.2,
+        "Fish_RanchuGoldfish_A_Tell": 2.0,
+        "Fish_RanchuGoldfish_A_Active": 1.0666666666666667,
+        "Fish_RanchuGoldfish_A_Escape": 0.9666666666666667,
+        "Fish_RanchuGoldfish_A_Recovery": 1.6666666666666667,
+        "Fish_RanchuGoldfish_A_Stunned": 2.0,
+        "Fish_RanchuGoldfish_A_Restraint": 1.4666666666666666
+      },
+      "sourceMethod": "Scientific Reports 2022, chordin and distinct dorsal-finless/twin-tail goldfish phenotypes; Aquaculture and Fisheries 2022 juvenile Ranchu dorsal development. Original warm cream/vermilion juvenile, full arched body, true paired flowing tail, no dorsal fin.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            0.9068307280540466,
+            0.4435211718082428,
+            0.14555689692497253
+          ],
+          "outwardNormal": [
+            0.4128493070602417,
+            0.8505510687828064,
+            0.3257579803466797
+          ],
+          "sharedBoundaryVertexCount": 28
+        },
+        {
+          "surfacePoint": [
+            0.9068307280540466,
+            -0.4435211718082428,
+            0.14555689692497253
+          ],
+          "outwardNormal": [
+            0.4128493070602417,
+            -0.8505510687828064,
+            0.3257579803466797
+          ],
+          "sharedBoundaryVertexCount": 28
+        }
+      ],
+      "AuthenticSourceBaseColorSHA256": "8d5efe4cee02bc70a528e3fb90e09f261a8810f4c570d2b38052876adfef855c",
+      "authoritativeGameplayId": null,
+      "NativeRobloxAssetId": null
+    },
+    {
+      "triangles": 2552,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 13,
+      "images": 1,
+      "animations": [
+        "Fish_RanchuGoldfish_A_Active",
+        "Fish_RanchuGoldfish_A_Cruise",
+        "Fish_RanchuGoldfish_A_Escape",
+        "Fish_RanchuGoldfish_A_Recovery",
+        "Fish_RanchuGoldfish_A_Restraint",
+        "Fish_RanchuGoldfish_A_Stunned",
+        "Fish_RanchuGoldfish_A_Tell"
+      ],
+      "bytes": 502460,
+      "sha256": "c65c670797505a1490d94c8f6831086837c8ed9b32b55e73dfb30aac444adeef",
+      "variant": "Fish_RanchuGoldfish_A_LOD1",
+      "restBounds": {
+        "min": [
+          -1.2999999523162842,
+          -0.7293380498886108,
+          -0.7340807318687439
+        ],
+        "max": [
+          1.2999999523162842,
+          0.7293380498886108,
+          0.5900974869728088
+        ],
+        "dimensions": [
+          2.5999999046325684,
+          1.4586760997772217,
+          1.3241782188415527
+        ]
+      },
+      "periods": {
+        "Fish_RanchuGoldfish_A_Cruise": 1.2,
+        "Fish_RanchuGoldfish_A_Tell": 2.0,
+        "Fish_RanchuGoldfish_A_Active": 1.0666666666666667,
+        "Fish_RanchuGoldfish_A_Escape": 0.9666666666666667,
+        "Fish_RanchuGoldfish_A_Recovery": 1.6666666666666667,
+        "Fish_RanchuGoldfish_A_Stunned": 2.0,
+        "Fish_RanchuGoldfish_A_Restraint": 1.4666666666666666
+      },
+      "sourceMethod": "Scientific Reports 2022, chordin and distinct dorsal-finless/twin-tail goldfish phenotypes; Aquaculture and Fisheries 2022 juvenile Ranchu dorsal development. Original warm cream/vermilion juvenile, full arched body, true paired flowing tail, no dorsal fin.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            0.9068307280540466,
+            0.4435211718082428,
+            0.14555689692497253
+          ],
+          "outwardNormal": [
+            0.4128493070602417,
+            0.8505510687828064,
+            0.3257579803466797
+          ],
+          "sharedBoundaryVertexCount": 20
+        },
+        {
+          "surfacePoint": [
+            0.9068307280540466,
+            -0.4435211718082428,
+            0.14555689692497253
+          ],
+          "outwardNormal": [
+            0.4128493070602417,
+            -0.8505510687828064,
+            0.3257579803466797
+          ],
+          "sharedBoundaryVertexCount": 20
+        }
+      ],
+      "AuthenticSourceBaseColorSHA256": "8d5efe4cee02bc70a528e3fb90e09f261a8810f4c570d2b38052876adfef855c",
+      "authoritativeGameplayId": null,
+      "NativeRobloxAssetId": null
+    },
+    {
+      "triangles": 1776,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 13,
+      "images": 1,
+      "animations": [
+        "Fish_RanchuGoldfish_A_Active",
+        "Fish_RanchuGoldfish_A_Cruise",
+        "Fish_RanchuGoldfish_A_Escape",
+        "Fish_RanchuGoldfish_A_Recovery",
+        "Fish_RanchuGoldfish_A_Restraint",
+        "Fish_RanchuGoldfish_A_Stunned",
+        "Fish_RanchuGoldfish_A_Tell"
+      ],
+      "bytes": 383816,
+      "sha256": "b63bb054a71c884316bc86d065bb1eeda093eb44a017eb250b91a02de511dab4",
+      "variant": "Fish_RanchuGoldfish_A_LOD2",
+      "restBounds": {
+        "min": [
+          -1.2999999523162842,
+          -0.7293380498886108,
+          -0.7340807318687439
+        ],
+        "max": [
+          1.2999999523162842,
+          0.7293380498886108,
+          0.5900632739067078
+        ],
+        "dimensions": [
+          2.5999999046325684,
+          1.4586760997772217,
+          1.3241440057754517
+        ]
+      },
+      "periods": {
+        "Fish_RanchuGoldfish_A_Cruise": 1.2,
+        "Fish_RanchuGoldfish_A_Tell": 2.0,
+        "Fish_RanchuGoldfish_A_Active": 1.0666666666666667,
+        "Fish_RanchuGoldfish_A_Escape": 0.9666666666666667,
+        "Fish_RanchuGoldfish_A_Recovery": 1.6666666666666667,
+        "Fish_RanchuGoldfish_A_Stunned": 2.0,
+        "Fish_RanchuGoldfish_A_Restraint": 1.4666666666666666
+      },
+      "sourceMethod": "Scientific Reports 2022, chordin and distinct dorsal-finless/twin-tail goldfish phenotypes; Aquaculture and Fisheries 2022 juvenile Ranchu dorsal development. Original warm cream/vermilion juvenile, full arched body, true paired flowing tail, no dorsal fin.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            0.9068307280540466,
+            0.4435211718082428,
+            0.14555689692497253
+          ],
+          "outwardNormal": [
+            0.4128493070602417,
+            0.8505510687828064,
+            0.3257579803466797
+          ],
+          "sharedBoundaryVertexCount": 20
+        },
+        {
+          "surfacePoint": [
+            0.9068307280540466,
+            -0.4435211718082428,
+            0.14555689692497253
+          ],
+          "outwardNormal": [
+            0.4128493070602417,
+            -0.8505510687828064,
+            0.3257579803466797
+          ],
+          "sharedBoundaryVertexCount": 20
+        }
+      ],
+      "AuthenticSourceBaseColorSHA256": "8d5efe4cee02bc70a528e3fb90e09f261a8810f4c570d2b38052876adfef855c",
+      "authoritativeGameplayId": null,
+      "NativeRobloxAssetId": null
+    }
+  ]
+}

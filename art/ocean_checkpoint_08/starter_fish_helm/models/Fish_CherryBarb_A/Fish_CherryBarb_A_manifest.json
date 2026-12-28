@@ -1,0 +1,237 @@
+{
+  "species": "CHERRY_BARB",
+  "axis": "Blender +X nose,+Z up; GLB +X nose,+Y up",
+  "canonicalLength": 2.35,
+  "canonicalRadius": 0.43,
+  "ProposedVisualOnlyEnvelopeNotCatalogStats": true,
+  "NativeGlassAlphaParityPending": false,
+  "originalReference": "Puntius titteya (Cherry barb); FishBase species and real side photo morphology, slender ruby male coloration, charcoal broken lateral stripe and small round fins. Original stylized source art.",
+  "variants": [
+    {
+      "triangles": 2564,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 2,
+      "animations": [
+        "Fish_CherryBarb_A_Active",
+        "Fish_CherryBarb_A_Cruise",
+        "Fish_CherryBarb_A_Escape",
+        "Fish_CherryBarb_A_Recovery",
+        "Fish_CherryBarb_A_Restraint",
+        "Fish_CherryBarb_A_Stunned",
+        "Fish_CherryBarb_A_Tell"
+      ],
+      "bytes": 472396,
+      "sha256": "c510d3bb54e1b9b160a80a18d851b6bf327dfcc01b24b5d9199a8e9387a7e3eb",
+      "variant": "Fish_CherryBarb_A",
+      "restBounds": {
+        "min": [
+          -1.1736944913864136,
+          -0.2887416481971741,
+          -0.2969647943973541
+        ],
+        "max": [
+          1.1749999523162842,
+          0.2887416481971741,
+          0.3971500098705292
+        ],
+        "dimensions": [
+          2.3486944437026978,
+          0.5774832963943481,
+          0.6941148042678833
+        ]
+      },
+      "periods": {
+        "Fish_CherryBarb_A_Cruise": 0.43333333333333335,
+        "Fish_CherryBarb_A_Tell": 0.7333333333333333,
+        "Fish_CherryBarb_A_Active": 0.4,
+        "Fish_CherryBarb_A_Escape": 0.36666666666666664,
+        "Fish_CherryBarb_A_Recovery": 0.6333333333333333,
+        "Fish_CherryBarb_A_Stunned": 0.7333333333333333,
+        "Fish_CherryBarb_A_Restraint": 0.5333333333333333
+      },
+      "sourceMethod": "Puntius titteya (Cherry barb); FishBase species and real side photo morphology, slender ruby male coloration, charcoal broken lateral stripe and small round fins. Original stylized source art.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            0.8901927471160889,
+            0.14280802011489868,
+            0.07982730865478516
+          ],
+          "outwardNormal": [
+            0.23655731976032257,
+            0.8207208514213562,
+            0.5200557708740234
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            0.8901927471160889,
+            -0.14280802011489868,
+            0.07982730865478516
+          ],
+          "outwardNormal": [
+            0.23655731976032257,
+            -0.8207208514213562,
+            0.5200557708740234
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ]
+    },
+    {
+      "triangles": 1788,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 2,
+      "animations": [
+        "Fish_CherryBarb_A_Active",
+        "Fish_CherryBarb_A_Cruise",
+        "Fish_CherryBarb_A_Escape",
+        "Fish_CherryBarb_A_Recovery",
+        "Fish_CherryBarb_A_Restraint",
+        "Fish_CherryBarb_A_Stunned",
+        "Fish_CherryBarb_A_Tell"
+      ],
+      "bytes": 352572,
+      "sha256": "d018d04603427e677ba88911de9d44c678ea1abed9bb4bd9738989360e383b4f",
+      "variant": "Fish_CherryBarb_A_LOD1",
+      "restBounds": {
+        "min": [
+          -1.1736944913864136,
+          -0.2887416481971741,
+          -0.29255786538124084
+        ],
+        "max": [
+          1.1749999523162842,
+          0.2887416481971741,
+          0.3971500098705292
+        ],
+        "dimensions": [
+          2.3486944437026978,
+          0.5774832963943481,
+          0.68970787525177
+        ]
+      },
+      "periods": {
+        "Fish_CherryBarb_A_Cruise": 0.43333333333333335,
+        "Fish_CherryBarb_A_Tell": 0.7333333333333333,
+        "Fish_CherryBarb_A_Active": 0.4,
+        "Fish_CherryBarb_A_Escape": 0.36666666666666664,
+        "Fish_CherryBarb_A_Recovery": 0.6333333333333333,
+        "Fish_CherryBarb_A_Stunned": 0.7333333333333333,
+        "Fish_CherryBarb_A_Restraint": 0.5333333333333333
+      },
+      "sourceMethod": "Puntius titteya (Cherry barb); FishBase species and real side photo morphology, slender ruby male coloration, charcoal broken lateral stripe and small round fins. Original stylized source art.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            0.8901927471160889,
+            0.14280802011489868,
+            0.07982730865478516
+          ],
+          "outwardNormal": [
+            0.23655731976032257,
+            0.8207208514213562,
+            0.5200557708740234
+          ],
+          "sharedBoundaryVertexCount": 24
+        },
+        {
+          "surfacePoint": [
+            0.8901927471160889,
+            -0.14280802011489868,
+            0.07982730865478516
+          ],
+          "outwardNormal": [
+            0.23655731976032257,
+            -0.8207208514213562,
+            0.5200557708740234
+          ],
+          "sharedBoundaryVertexCount": 24
+        }
+      ]
+    },
+    {
+      "triangles": 1140,
+      "meshPrimitives": 1,
+      "meshes": 1,
+      "skins": 1,
+      "bones": 14,
+      "images": 2,
+      "animations": [
+        "Fish_CherryBarb_A_Active",
+        "Fish_CherryBarb_A_Cruise",
+        "Fish_CherryBarb_A_Escape",
+        "Fish_CherryBarb_A_Recovery",
+        "Fish_CherryBarb_A_Restraint",
+        "Fish_CherryBarb_A_Stunned",
+        "Fish_CherryBarb_A_Tell"
+      ],
+      "bytes": 289088,
+      "sha256": "9e3916031e4465318d184d63f0df182c1213fe15ce461bcb911e70c071daeec6",
+      "variant": "Fish_CherryBarb_A_LOD2",
+      "restBounds": {
+        "min": [
+          -1.1749999523162842,
+          -0.2887416481971741,
+          -0.2969647943973541
+        ],
+        "max": [
+          1.1749999523162842,
+          0.2887416481971741,
+          0.3971500098705292
+        ],
+        "dimensions": [
+          2.3499999046325684,
+          0.5774832963943481,
+          0.6941148042678833
+        ]
+      },
+      "periods": {
+        "Fish_CherryBarb_A_Cruise": 0.43333333333333335,
+        "Fish_CherryBarb_A_Tell": 0.7333333333333333,
+        "Fish_CherryBarb_A_Active": 0.4,
+        "Fish_CherryBarb_A_Escape": 0.36666666666666664,
+        "Fish_CherryBarb_A_Recovery": 0.6333333333333333,
+        "Fish_CherryBarb_A_Stunned": 0.7333333333333333,
+        "Fish_CherryBarb_A_Restraint": 0.5333333333333333
+      },
+      "sourceMethod": "Puntius titteya (Cherry barb); FishBase species and real side photo morphology, slender ruby male coloration, charcoal broken lateral stripe and small round fins. Original stylized source art.",
+      "integratedEyeApertures": [
+        {
+          "surfacePoint": [
+            0.8901927471160889,
+            0.14280802011489868,
+            0.07982730865478516
+          ],
+          "outwardNormal": [
+            0.23655731976032257,
+            0.8207208514213562,
+            0.5200557708740234
+          ],
+          "sharedBoundaryVertexCount": 12
+        },
+        {
+          "surfacePoint": [
+            0.8901927471160889,
+            -0.14280802011489868,
+            0.07982730865478516
+          ],
+          "outwardNormal": [
+            0.23655731976032257,
+            -0.8207208514213562,
+            0.5200557708740234
+          ],
+          "sharedBoundaryVertexCount": 12
+        }
+      ]
+    }
+  ],
+  "note": "Local source only; actual Blender reimport/skin/animation test and Studio validation pending."
+}

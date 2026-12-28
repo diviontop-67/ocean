@@ -1,0 +1,89 @@
+{
+  "Before": {
+    "BenthicFloor_DeepGrotto.glb": {
+      "GeometrySHA256": "381c077f43d1c5079ae9bc4ac5d746844a69d63cbbb4bf891ba9121fcffd1952",
+      "ArtifactSHA256": "ed8800bb38431c14178fca5b06618338a2fc3ab7b7e7190b1ede968d677e91a9",
+      "RawBytes": 2976796
+    },
+    "BenthicFloor_DeepGrotto_LOD1.glb": {
+      "GeometrySHA256": "e92b548c742a7a6167443b001070f227406ecdac02dad2b35f2b9607e98ed5a8",
+      "ArtifactSHA256": "3adef2496daabd9b90ad787a0dbfe72bb1e0863164c80d5377cce9f944d7ecc2",
+      "RawBytes": 1080456
+    },
+    "BenthicFloor_Rootmaze.glb": {
+      "GeometrySHA256": "2948806f4532579228f9479728d4e3bc03a4854f35f5af481cafcc7a248cd917",
+      "ArtifactSHA256": "f6037c6ca4e0ec30b8f96f88bb89243b365c74fb67c60fdd67422fbfd721b641",
+      "RawBytes": 2117608
+    },
+    "BenthicFloor_Rootmaze_LOD1.glb": {
+      "GeometrySHA256": "60502f6f5e7b4769a109ef931718a94ba661d2bc72cda904ba290205826e17e0",
+      "ArtifactSHA256": "4e4b459de246c8bd744caaa73ab85704121a72d5a8f51ff66aeb6f0ee43fb3b7",
+      "RawBytes": 759464
+    },
+    "BenthicFloor_SaltglassReach.glb": {
+      "GeometrySHA256": "22f15c6e0383065b941ef354d54433c11dc6c6702578464b64c4c6204ec6ab84",
+      "ArtifactSHA256": "dc61eb004bd73b270cc9ab9bfc4b049ca5f7f046fc5c9cb41f6d92ac834f00a5",
+      "RawBytes": 1726408
+    },
+    "BenthicFloor_SaltglassReach_LOD1.glb": {
+      "GeometrySHA256": "155156f09e25e1a3f3163148fcc72dff7a9c87569e722e598dbbdb025a5ce81e",
+      "ArtifactSHA256": "4f5a3c993162c925c36b73232143febd16e46297dde4306358d7a3c973d69a67",
+      "RawBytes": 600100
+    },
+    "BenthicFloor_SunlitShelf.glb": {
+      "GeometrySHA256": "8c61e84fca06769cca7dd259381ceb277a1d3fd3c2a29f43f816f5bcc54bdaa9",
+      "ArtifactSHA256": "a24844fd0b617826ef931375b42ba3a07e7a68e8c5ca6e5b9e31b0e69251c2f5",
+      "RawBytes": 1948392
+    },
+    "BenthicFloor_SunlitShelf_LOD1.glb": {
+      "GeometrySHA256": "87f9b9e0f400fd2800d5aecc27575cbc0d525799791a745a0f1e43b1838d8bd5",
+      "ArtifactSHA256": "7561961cc4b84e22a51938f4cc0b7092b8c6a4ac3e051c06e2a12c390f9fa9b4",
+      "RawBytes": 705744
+    }
+  },
+  "After": {
+    "BenthicFloor_DeepGrotto.glb": {
+      "GeometrySHA256": "381c077f43d1c5079ae9bc4ac5d746844a69d63cbbb4bf891ba9121fcffd1952",
+      "ArtifactSHA256": "2a3074b45cbcd8d6c4b98e768911af7d1cb782811841ef7bf8b8d42b27d95671",
+      "RawBytes": 3456724
+    },
+    "BenthicFloor_DeepGrotto_LOD1.glb": {
+      "GeometrySHA256": "e92b548c742a7a6167443b001070f227406ecdac02dad2b35f2b9607e98ed5a8",
+      "ArtifactSHA256": "77cb2639670c33ec498f7aaf1ba95ae63a2d18b114159403e38a42546161fd8d",
+      "RawBytes": 1560628
+    },
+    "BenthicFloor_Rootmaze.glb": {
+      "GeometrySHA256": "2948806f4532579228f9479728d4e3bc03a4854f35f5af481cafcc7a248cd917",
+      "ArtifactSHA256": "586ec55277f975d8cd9338caf7e02338637d9b25bdfb88a08481b539399a25c9",
+      "RawBytes": 2590928
+    },
+    "BenthicFloor_Rootmaze_LOD1.glb": {
+      "GeometrySHA256": "60502f6f5e7b4769a109ef931718a94ba661d2bc72cda904ba290205826e17e0",
+      "ArtifactSHA256": "1372e66cdcb62e736ea06653c7fc2f3f0b80f0a6ed2f7092fe1e2d1de43db2c0",
+      "RawBytes": 1232788
+    },
+    "BenthicFloor_SaltglassReach.glb": {
+      "GeometrySHA256": "22f15c6e0383065b941ef354d54433c11dc6c6702578464b64c4c6204ec6ab84",
+      "ArtifactSHA256": "d5a6108e22613670eceedd4c758487380ccd6de9875c04de3a465562a5086f47",
+      "RawBytes": 2236840
+    },
+    "BenthicFloor_SaltglassReach_LOD1.glb": {
+      "GeometrySHA256": "155156f09e25e1a3f3163148fcc72dff7a9c87569e722e598dbbdb025a5ce81e",
+      "ArtifactSHA256": "6a40429fc53e609de861fbb8a2b365658c65a92c5e62dee8f35149aa3719aa73",
+      "RawBytes": 1110640
+    },
+    "BenthicFloor_SunlitShelf.glb": {
+      "GeometrySHA256": "8c61e84fca06769cca7dd259381ceb277a1d3fd3c2a29f43f816f5bcc54bdaa9",
+      "ArtifactSHA256": "ae32bda30f22c48ddf042af14e272784675ad0c1feaacd3bf5e9839b830ee188",
+      "RawBytes": 2450552
+    },
+    "BenthicFloor_SunlitShelf_LOD1.glb": {
+      "GeometrySHA256": "87f9b9e0f400fd2800d5aecc27575cbc0d525799791a745a0f1e43b1838d8bd5",
+      "ArtifactSHA256": "77185a1848f3afd418e51d3337fd947638ca44b2c96537a8f06dfa53b1b10678",
+      "RawBytes": 1207924
+    }
+  },
+  "AllNodeTransformsPositionsIndicesUVsNormalsIdentical": true,
+  "NativeVerified": false,
+  "Note": "Only actual spatial pigment material images changed."
+}

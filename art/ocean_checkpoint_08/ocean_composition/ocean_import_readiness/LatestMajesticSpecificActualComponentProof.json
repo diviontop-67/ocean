@@ -1,0 +1,108 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "ExactWholePlanSHA256": "a40cd48e46e099f2c85c13b3aba6afa04b7d80ecdc64dc19f2d2327b9b3caefa",
+  "ExactRootspireCorridorGap": [
+    3.487490482559526,
+    "East expedition descent",
+    3
+  ],
+  "Results": [
+    {
+      "Id": "MajesticHero_06",
+      "Tier": "Near",
+      "Target": "ZebraRootEast01",
+      "WeldedConnectedComponents": 58,
+      "BroadCandidates": 0,
+      "HullPossibleOverlap": 0,
+      "MinimumFacetSlack": null,
+      "ActualTriangleIntersections": [],
+      "PotentialSolidContainmentOnly": [],
+      "CertifiedFullComponentsSeparated": true
+    },
+    {
+      "Id": "MajesticHero_06",
+      "Tier": "LOD1",
+      "Target": "ZebraRootEast01",
+      "WeldedConnectedComponents": 30,
+      "BroadCandidates": 0,
+      "HullPossibleOverlap": 0,
+      "MinimumFacetSlack": null,
+      "ActualTriangleIntersections": [],
+      "PotentialSolidContainmentOnly": [],
+      "CertifiedFullComponentsSeparated": true
+    },
+    {
+      "Id": "MajesticHero_12",
+      "Tier": "Near",
+      "Target": "SunlitShelf_Mesa_19_Collision_01",
+      "WeldedConnectedComponents": 0,
+      "BroadCandidates": 0,
+      "HullPossibleOverlap": 0,
+      "MinimumFacetSlack": null,
+      "ActualTriangleIntersections": [],
+      "PotentialSolidContainmentOnly": [],
+      "CertifiedFullComponentsSeparated": true
+    },
+    {
+      "Id": "MajesticHero_12",
+      "Tier": "LOD1",
+      "Target": "SunlitShelf_Mesa_19_Collision_01",
+      "WeldedConnectedComponents": 0,
+      "BroadCandidates": 0,
+      "HullPossibleOverlap": 0,
+      "MinimumFacetSlack": null,
+      "ActualTriangleIntersections": [],
+      "PotentialSolidContainmentOnly": [],
+      "CertifiedFullComponentsSeparated": true
+    },
+    {
+      "Id": "MajesticHero_12",
+      "Tier": "Near",
+      "Target": "SunlitShelf_Mesa_19_Collision_02",
+      "WeldedConnectedComponents": 0,
+      "BroadCandidates": 0,
+      "HullPossibleOverlap": 0,
+      "MinimumFacetSlack": null,
+      "ActualTriangleIntersections": [],
+      "PotentialSolidContainmentOnly": [],
+      "CertifiedFullComponentsSeparated": true
+    },
+    {
+      "Id": "MajesticHero_12",
+      "Tier": "LOD1",
+      "Target": "SunlitShelf_Mesa_19_Collision_02",
+      "WeldedConnectedComponents": 0,
+      "BroadCandidates": 0,
+      "HullPossibleOverlap": 0,
+      "MinimumFacetSlack": null,
+      "ActualTriangleIntersections": [],
+      "PotentialSolidContainmentOnly": [],
+      "CertifiedFullComponentsSeparated": true
+    },
+    {
+      "Id": "MajesticHero_12",
+      "Tier": "Near",
+      "Target": "SunlitShelf_Mesa_19_Collision_04",
+      "WeldedConnectedComponents": 0,
+      "BroadCandidates": 0,
+      "HullPossibleOverlap": 0,
+      "MinimumFacetSlack": null,
+      "ActualTriangleIntersections": [],
+      "PotentialSolidContainmentOnly": [],
+      "CertifiedFullComponentsSeparated": true
+    },
+    {
+      "Id": "MajesticHero_12",
+      "Tier": "LOD1",
+      "Target": "SunlitShelf_Mesa_19_Collision_04",
+      "WeldedConnectedComponents": 0,
+      "BroadCandidates": 0,
+      "HullPossibleOverlap": 0,
+      "MinimumFacetSlack": null,
+      "ActualTriangleIntersections": [],
+      "PotentialSolidContainmentOnly": [],
+      "CertifiedFullComponentsSeparated": true
+    }
+  ]
+}

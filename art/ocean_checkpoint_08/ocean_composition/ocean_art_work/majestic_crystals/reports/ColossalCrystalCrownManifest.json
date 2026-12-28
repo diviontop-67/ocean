@@ -1,0 +1,59 @@
+{
+  "SourceOnly": true,
+  "NativeVerified": false,
+  "Assets": [
+    {
+      "Key": "Habitat_ColossalCrystalCrown_A",
+      "SHA256": "cdecf56083e25aabd2d4cb25fd13903d026bc23bff24a7dfa46b1563eb988c96",
+      "Path": "models/Habitat_ColossalCrystalCrown_A.glb",
+      "ActualSourceBoundsBlender": [
+        [
+          -7.09619665145874,
+          -5.830288410186768,
+          0.0
+        ],
+        [
+          6.310028553009033,
+          6.545766353607178,
+          31.520000457763672
+        ]
+      ],
+      "HorizontalRadius": 7.622532812892417,
+      "Height": 31.520000457763672,
+      "MinY": 0.0,
+      "Triangles": 1342,
+      "MaxIndividualMeshTriangles": 1342,
+      "EditableMeshComponents": 34,
+      "GameMeshCount": 1,
+      "NoNativeCollider": true,
+      "FreshReimportPASS": true
+    },
+    {
+      "Key": "Habitat_ColossalCrystalCrown_A_LOD1",
+      "SHA256": "7d60d7483c0d4415d7f621263f9b382b5c6f06e4d93f0549a2d4a566ec47fc84",
+      "Path": "models/Habitat_ColossalCrystalCrown_A_LOD1.glb",
+      "ActualSourceBoundsBlender": [
+        [
+          -6.711292743682861,
+          -5.596222877502441,
+          0.0
+        ],
+        [
+          6.300457954406738,
+          5.809574127197266,
+          31.520000457763672
+        ]
+      ],
+      "HorizontalRadius": 7.643208669002146,
+      "Height": 31.520000457763672,
+      "MinY": 0.0,
+      "Triangles": 608,
+      "MaxIndividualMeshTriangles": 608,
+      "EditableMeshComponents": 15,
+      "GameMeshCount": 1,
+      "NoNativeCollider": true,
+      "FreshReimportPASS": true
+    }
+  ],
+  "ActualChecks": "Exact raw SHA, strict individual triangles, real fresh GLB import, exact near/LOD bounds and UV."
+}

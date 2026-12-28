@@ -1,0 +1,433 @@
+{
+  "species": "ZEBRA_DANIO",
+  "sourceOnly": true,
+  "variants": [
+    {
+      "file": "Fish_ZebraDanio_A.glb",
+      "sha256": "d2a1c1f693622828ec58b7d78f8e9b5bcbfb1772ebf6dd80ac810c33501b46aa",
+      "triangles": 2372,
+      "largest_mesh": 2372,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 5240,
+      "max_influences": 3,
+      "max_weight_error": 8.940696716308594e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 7116,
+      "rest_dims_Blender_X_Y_Z": [
+        3.0942596197128296,
+        0.6926309764385223,
+        1.0167999565601349
+      ],
+      "rest_min": [
+        -1.5442596673965454,
+        -0.3463154733181,
+        -0.46810004115104675
+      ],
+      "rest_max": [
+        1.5499999523162842,
+        0.34631550312042236,
+        0.5486999154090881
+      ],
+      "actual_runtime_normalize": 1.001855170862393,
+      "max_animated_radius": 1.6067922036024762,
+      "canonical_radius_limit": 1.6694010902116962,
+      "max_animated_vertical_half": 0.5497636490793011,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_ZebraDanio_A_Active_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            8.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8524553484173297,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.5909123778913017,
+          "pose_vertical_half_studs": 0.5497118162669735
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Cruise_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            8.800000190734863
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5772958991446987,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.5997312280645704,
+          "pose_vertical_half_studs": 0.5497069196188042
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Escape_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            7.200000286102295
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9351427437971089,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.5886169988331502,
+          "pose_vertical_half_studs": 0.5496579531371123
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Recovery_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.31190262809551234,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6049025238864674,
+          "pose_vertical_half_studs": 0.5497636490793011
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Restraint_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            10.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7281676049584144,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.5947930445714815,
+          "pose_vertical_half_studs": 0.5496767634319085
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Stunned_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.0782087528774361,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6067922036024762,
+          "pose_vertical_half_studs": 0.5497574386962573
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Tell_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.46413578861627736,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6023164262052259,
+          "pose_vertical_half_studs": 0.5497383895405746
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_ZebraDanio_A_LOD1.glb",
+      "sha256": "7b0acb60b26ec492959cd19c4c1b46510bb520a705ab7c9351d1c3a7966bc2e1",
+      "triangles": 1644,
+      "largest_mesh": 1644,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 3150,
+      "max_influences": 3,
+      "max_weight_error": 4.330649971961975e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 4932,
+      "rest_dims_Blender_X_Y_Z": [
+        3.0942596197128296,
+        0.6926309764385223,
+        1.0167999565601349
+      ],
+      "rest_min": [
+        -1.5442596673965454,
+        -0.3463154733181,
+        -0.46810004115104675
+      ],
+      "rest_max": [
+        1.5499999523162842,
+        0.34631550312042236,
+        0.5486999154090881
+      ],
+      "actual_runtime_normalize": 1.001855170862393,
+      "max_animated_radius": 1.6067922036024762,
+      "canonical_radius_limit": 1.6694010902116962,
+      "max_animated_vertical_half": 0.5497658585424994,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_ZebraDanio_A_Active_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            8.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8524553484173297,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.5909123778913017,
+          "pose_vertical_half_studs": 0.5497121745583029
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Cruise_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            8.800000190734863
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5772958991446987,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.5997312280645704,
+          "pose_vertical_half_studs": 0.5497073376253553
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Escape_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            7.200000286102295
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9351427437971089,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.5886169988331502,
+          "pose_vertical_half_studs": 0.5496595654480948
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Recovery_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.31190262809551234,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6049025238864674,
+          "pose_vertical_half_studs": 0.5497658585424994
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Restraint_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            10.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7281676049584144,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.5947930445714815,
+          "pose_vertical_half_studs": 0.5496778980211185
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Stunned_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.0782087528774361,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6067922036024762,
+          "pose_vertical_half_studs": 0.5497585732854672
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Tell_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.46413578861627736,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6023164262052259,
+          "pose_vertical_half_studs": 0.5497416738777613
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    },
+    {
+      "file": "Fish_ZebraDanio_A_LOD2.glb",
+      "sha256": "30b2d028b7bc1b77eed11c862817d88e87223191c214dd724f2c297f4a6b69ab",
+      "triangles": 1324,
+      "largest_mesh": 1324,
+      "mesh_count": 1,
+      "bone_count": 14,
+      "motion_bones": [
+        "Spine_02",
+        "Spine_03",
+        "Spine_04",
+        "Tail_01",
+        "Tail_02",
+        "Tail_03",
+        "Anal",
+        "Dorsal",
+        "Pelvic_L",
+        "Pelvic_R",
+        "Pectoral_L",
+        "Pectoral_R"
+      ],
+      "max_duplicate_motion_entries": 12,
+      "weights_vertices": 2495,
+      "max_influences": 3,
+      "max_weight_error": 4.377216100692749e-08,
+      "degenerate_faces": 0,
+      "uv_loops": 3972,
+      "rest_dims_Blender_X_Y_Z": [
+        3.100000262260437,
+        0.6926309764385223,
+        1.0167999565601349
+      ],
+      "rest_min": [
+        -1.5500003099441528,
+        -0.3463154733181,
+        -0.46810004115104675
+      ],
+      "rest_max": [
+        1.5499999523162842,
+        0.34631550312042236,
+        0.5486999154090881
+      ],
+      "actual_runtime_normalize": 0.9999999153998662,
+      "max_animated_radius": 1.6169610468192963,
+      "canonical_radius_limit": 1.6694010902116962,
+      "max_animated_vertical_half": 0.548745585747677,
+      "embedded_images": 1,
+      "animations": [
+        {
+          "clip": "Fish_ZebraDanio_A_Active_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            8.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.8557707278031821,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6006528399080553,
+          "pose_vertical_half_studs": 0.5486925972229545
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Cruise_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            8.800000190734863
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.5781454045593424,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6097045473723475,
+          "pose_vertical_half_studs": 0.5486867559682607
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Escape_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            7.200000286102295
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.9365571979942429,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.598292068507894,
+          "pose_vertical_half_studs": 0.5486317408857873
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Recovery_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            12.0
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.3131410074377028,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6150169987218757,
+          "pose_vertical_half_studs": 0.548745585747677
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Restraint_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            10.399999618530273
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.7310644840684623,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6046347425043814,
+          "pose_vertical_half_studs": 0.548652304486495
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Stunned_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.0785194883086104,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6169610468192963,
+          "pose_vertical_half_studs": 0.5487393868651448
+        },
+        {
+          "clip": "Fish_ZebraDanio_A_Tell_Fish_ZebraDanio_A_Rig",
+          "frames": [
+            0.8000000715255737,
+            13.600000381469727
+          ],
+          "samples": 13,
+          "max_vertex_motion_studs": 0.46597621986082793,
+          "endpoint_delta_studs": 0.0,
+          "pose_radius_studs": 1.6123601939488212,
+          "pose_vertical_half_studs": 0.5487203729850699
+        }
+      ],
+      "plateAnchorMaxError": {},
+      "nativeStudioVerified": false,
+      "cleanBlenderReimport": true
+    }
+  ],
+  "bidirectionalRestSurfaceDeviation": [
+    {
+      "lod": 1,
+      "near_to_lod_p95": 0.010691814124584198,
+      "lod_to_near_p95": 0.00523023447021842,
+      "max_error": 0.017451846972107887,
+      "p95_fraction_length": 0.003448972298252967
+    },
+    {
+      "lod": 2,
+      "near_to_lod_p95": 0.018499545753002167,
+      "lod_to_near_p95": 0.00444072438403964,
+      "max_error": 0.02750438079237938,
+      "p95_fraction_length": 0.0059675954041942475
+    }
+  ]
+}

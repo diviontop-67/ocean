@@ -1,0 +1,137 @@
+{
+  "file": "Fish_BristlenosePleco_A_LOD2.glb",
+  "sha256": "2c4bd60ab1b4fff8938486754d560507eb642096f0f7c959c5d3f7296f89ab6b",
+  "triangles": 1412,
+  "largest_mesh": 1412,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pelvic_L",
+    "Pelvic_R",
+    "Pectoral_L",
+    "Pectoral_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 2947,
+  "max_influences": 3,
+  "max_weight_error": 4.193861968815327e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 4236,
+  "rest_dims_Blender_X_Y_Z": [
+    2.6600000858306885,
+    1.543980896472931,
+    0.9895199835300446
+  ],
+  "rest_min": [
+    -1.3300000429153442,
+    -0.7719904780387878,
+    -0.3617599904537201
+  ],
+  "rest_max": [
+    1.3300000429153442,
+    0.7719904184341431,
+    0.6277599930763245
+  ],
+  "actual_runtime_normalize": 0.999999967732825,
+  "max_animated_radius": 1.3657318613432163,
+  "canonical_radius_limit": 1.4590750494748377,
+  "max_animated_vertical_half": 0.6277719533534961,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_BristlenosePleco_A_Active_Fish_BristlenosePleco_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        16.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.6581508787037847,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.3616482136142134,
+      "pose_vertical_half_studs": 0.6277110970131441
+    },
+    {
+      "clip": "Fish_BristlenosePleco_A_Cruise_Fish_BristlenosePleco_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        18.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.4280925110509789,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.3641626786327126,
+      "pose_vertical_half_studs": 0.6277493035892123
+    },
+    {
+      "clip": "Fish_BristlenosePleco_A_Escape_Fish_BristlenosePleco_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        15.199999809265137
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.7121415608691041,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.3609805350255828,
+      "pose_vertical_half_studs": 0.6277069246881445
+    },
+    {
+      "clip": "Fish_BristlenosePleco_A_Recovery_Fish_BristlenosePleco_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        25.60000228881836
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.23251867352465547,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.365317757328101,
+      "pose_vertical_half_studs": 0.6277504956820694
+    },
+    {
+      "clip": "Fish_BristlenosePleco_A_Restraint_Fish_BristlenosePleco_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        22.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5451706793456089,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.3630652207011895,
+      "pose_vertical_half_studs": 0.6277363693817134
+    },
+    {
+      "clip": "Fish_BristlenosePleco_A_Stunned_Fish_BristlenosePleco_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        30.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.058387076347814884,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.3657318613432163,
+      "pose_vertical_half_studs": 0.6277719533534961
+    },
+    {
+      "clip": "Fish_BristlenosePleco_A_Tell_Fish_BristlenosePleco_A_Rig",
+      "frames": [
+        0.8000000715255737,
+        30.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.3485917514816334,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.364697042424571,
+      "pose_vertical_half_studs": 0.6277414953809988
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

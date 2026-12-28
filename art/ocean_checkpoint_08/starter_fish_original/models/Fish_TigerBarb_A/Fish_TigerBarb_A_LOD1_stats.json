@@ -1,0 +1,76 @@
+{
+  "triangles": 1464,
+  "meshPrimitives": 1,
+  "meshes": 1,
+  "skins": 1,
+  "bones": 14,
+  "images": 1,
+  "animations": [
+    "Fish_TigerBarb_A_Active",
+    "Fish_TigerBarb_A_Cruise",
+    "Fish_TigerBarb_A_Escape",
+    "Fish_TigerBarb_A_Recovery",
+    "Fish_TigerBarb_A_Restraint",
+    "Fish_TigerBarb_A_Stunned",
+    "Fish_TigerBarb_A_Tell"
+  ],
+  "bytes": 347932,
+  "sha256": "bc5eecbed65f3869e8876ca66a6b88cbf98caee64fdc7340d4debbc3b05b0b31",
+  "variant": "Fish_TigerBarb_A_LOD1",
+  "restBounds": {
+    "min": [
+      -1.598687767982483,
+      -0.5017382502555847,
+      -0.6615878343582153
+    ],
+    "max": [
+      1.600000023841858,
+      0.5017382502555847,
+      0.8895999789237976
+    ],
+    "dimensions": [
+      3.198687791824341,
+      1.0034765005111694,
+      1.551187813282013
+    ]
+  },
+  "periods": {
+    "Fish_TigerBarb_A_Cruise": 0.5,
+    "Fish_TigerBarb_A_Tell": 0.8,
+    "Fish_TigerBarb_A_Active": 0.43333333333333335,
+    "Fish_TigerBarb_A_Escape": 0.4,
+    "Fish_TigerBarb_A_Recovery": 0.6666666666666666,
+    "Fish_TigerBarb_A_Stunned": 0.8,
+    "Fish_TigerBarb_A_Restraint": 0.6
+  },
+  "integratedEyeApertures": [
+    {
+      "surfacePoint": [
+        1.1752595901489258,
+        0.23088553547859192,
+        0.144821435213089
+      ],
+      "outwardNormal": [
+        0.278671532869339,
+        0.9195095896720886,
+        0.27720823884010315
+      ],
+      "sharedBoundaryVertexCount": 16
+    },
+    {
+      "surfacePoint": [
+        1.1752595901489258,
+        -0.23088553547859192,
+        0.144821435213089
+      ],
+      "outwardNormal": [
+        0.278671532869339,
+        -0.9195095896720886,
+        0.27720823884010315
+      ],
+      "sharedBoundaryVertexCount": 16
+    }
+  ],
+  "originalReference": "FishBase Puntigrus tetrazona distinctive barred tiger pattern and compressed cyprinid shape https://www.fishbase.se/summary/Puntigrus-tetrazona",
+  "noPBRScaleTexture": true
+}

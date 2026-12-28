@@ -1,0 +1,137 @@
+{
+  "file": "Fish_FreshwaterButterflyfish_A_LOD2.glb",
+  "sha256": "4ad2d3d5aeb250b1f6a7505b42d925de7d6bc474f52721053a6c5842b87daf92",
+  "triangles": 1440,
+  "largest_mesh": 1440,
+  "mesh_count": 1,
+  "bone_count": 14,
+  "motion_bones": [
+    "Spine_02",
+    "Spine_03",
+    "Spine_04",
+    "Tail_01",
+    "Tail_02",
+    "Tail_03",
+    "Anal",
+    "Dorsal",
+    "Pectoral_L",
+    "Pelvic_L",
+    "Pectoral_R",
+    "Pelvic_R"
+  ],
+  "max_duplicate_motion_entries": 12,
+  "weights_vertices": 2661,
+  "max_influences": 3,
+  "max_weight_error": 8.754432201385498e-08,
+  "degenerate_faces": 0,
+  "uv_loops": 4320,
+  "rest_dims_Blender_X_Y_Z": [
+    2.7938872575759888,
+    2.631999969482422,
+    1.144185870885849
+  ],
+  "rest_min": [
+    -1.3938872814178467,
+    -1.315999984741211,
+    -0.6877858638763428
+  ],
+  "rest_max": [
+    1.399999976158142,
+    1.315999984741211,
+    0.4564000070095062
+  ],
+  "actual_runtime_normalize": 1.0021878987448172,
+  "max_animated_radius": 1.4051072111069376,
+  "canonical_radius_limit": 1.979898987322333,
+  "max_animated_vertical_half": 0.7222745145726863,
+  "embedded_images": 2,
+  "animations": [
+    {
+      "clip": "Fish_FreshwaterButterflyfish_A_Active_Fish_FreshwaterButterflyf",
+      "frames": [
+        0.8000000715255737,
+        19.200000762939453
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.5783017686855605,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4051072111069376,
+      "pose_vertical_half_studs": 0.7221590467138786
+    },
+    {
+      "clip": "Fish_FreshwaterButterflyfish_A_Cruise_Fish_FreshwaterButterflyf",
+      "frames": [
+        0.8000000715255737,
+        21.599998474121094
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.38257405660637733,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4051072111069376,
+      "pose_vertical_half_studs": 0.7134489590633544
+    },
+    {
+      "clip": "Fish_FreshwaterButterflyfish_A_Escape_Fish_FreshwaterButterflyf",
+      "frames": [
+        0.8000000715255737,
+        17.600000381469727
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.6249809478785492,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4051072111069376,
+      "pose_vertical_half_studs": 0.7222745145726863
+    },
+    {
+      "clip": "Fish_FreshwaterButterflyfish_A_Recovery_Fish_FreshwaterButterfl",
+      "frames": [
+        0.8000000715255737,
+        30.399999618530273
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.20748665844546074,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4051072111069376,
+      "pose_vertical_half_studs": 0.703448355312633
+    },
+    {
+      "clip": "Fish_FreshwaterButterflyfish_A_Restraint_Fish_FreshwaterButterf",
+      "frames": [
+        0.8000000715255737,
+        26.400001525878906
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.4845839402515788,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4051072111069376,
+      "pose_vertical_half_studs": 0.7176704353085369
+    },
+    {
+      "clip": "Fish_FreshwaterButterflyfish_A_Stunned_Fish_FreshwaterButterfly",
+      "frames": [
+        0.8000000715255737,
+        36.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.05211194731770649,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4051072111069376,
+      "pose_vertical_half_studs": 0.6929571475658499
+    },
+    {
+      "clip": "Fish_FreshwaterButterflyfish_A_Tell_Fish_FreshwaterButterflyfis",
+      "frames": [
+        0.8000000715255737,
+        36.0
+      ],
+      "samples": 13,
+      "max_vertex_motion_studs": 0.31076711828515796,
+      "endpoint_delta_studs": 0.0,
+      "pose_radius_studs": 1.4051072111069376,
+      "pose_vertical_half_studs": 0.7094733522992128
+    }
+  ],
+  "plateAnchorMaxError": {},
+  "nativeStudioVerified": false,
+  "cleanBlenderReimport": true
+}

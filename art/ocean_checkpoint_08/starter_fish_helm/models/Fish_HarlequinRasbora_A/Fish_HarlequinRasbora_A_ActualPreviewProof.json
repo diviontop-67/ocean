@@ -1,0 +1,10 @@
+{
+  "Family": "HARLEQUIN_RASBORA",
+  "ActualNearGLB": "models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A.glb",
+  "ExactNearGLBSHA256": "e680621e232e426ef1779cdf5a3eae0bd223c44c07805d2e3933950cc1e3f53d",
+  "ImagePath": "models/Fish_HarlequinRasbora_A/Fish_HarlequinRasbora_A_Beauty.png",
+  "ImageSHA256": "86dfd80001571365f753f647bb658645a5edba9287157c661c04ef2622becc71",
+  "ActualRawSkinCount": 1,
+  "ActualBlenderModelPreview": true,
+  "NativeVerified": false
+}

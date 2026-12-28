@@ -1,0 +1,1516 @@
+{
+  "WholeArtPlacementSHA256": "19bf35d218ba0f7ccb79561cd40434cb60b6177b63797fb077b174c20b2539da",
+  "ActualSceneAssemblyProofSHA256": "507bccee01034732a9ab18425bf78514e0fd62181a1a9d0ff01bafb85218801a",
+  "NativeVerified": false,
+  "Views": [
+    {
+      "Actor": [
+        -2.0192,
+        -18,
+        175
+      ],
+      "ActualCanonicalActorAndLocalApproach": true,
+      "Camera": [
+        10.1051,
+        -15.75,
+        168
+      ],
+      "CandidateId": "Sunlit_CrownMajestic_61",
+      "ExactProposedLocalApproach": {
+        "Points": [
+          [
+            0,
+            -18,
+            175
+          ],
+          [
+            -2.019237886466847,
+            -18,
+            175
+          ]
+        ],
+        "Route": "Southern central descent",
+        "RouteDistance": 2.019237886466847
+      },
+      "FocusActualIds": [
+        "MajesticHero_05",
+        "MajesticHero_13",
+        "MajesticNature_30",
+        "MajesticOriented_Ridge"
+      ],
+      "Frame": "GUPPY",
+      "Lens": 23,
+      "Name": "Sunlit_CrownMajestic",
+      "SourceOnly": true,
+      "Target": [
+        -28,
+        -17.2,
+        190
+      ],
+      "Zone": "SunlitShelf",
+      "ActualArtRayProof": {
+        "Score": 20.916141521710557,
+        "Primary": {
+          "Id": "MajesticHero_05",
+          "Index": 0,
+          "Samples": 34,
+          "InFrame": 34,
+          "Visible": 34,
+          "ScreenBox": [
+            0.41499136270806347,
+            0.26718611030900713,
+            0.5775833239656216,
+            0.6471328766660212
+          ],
+          "Area": 0.06177628991545411,
+          "Width": 0.16259196125755815,
+          "Height": 0.37994676635701397,
+          "CenterX": 0.49628734333684255,
+          "CenterY": 0.4571594934875141
+        },
+        "ActualVisibleFocus": [
+          {
+            "Id": "MajesticHero_05",
+            "Index": 0,
+            "Samples": 34,
+            "InFrame": 34,
+            "Visible": 34,
+            "ScreenBox": [
+              0.41499136270806347,
+              0.26718611030900713,
+              0.5775833239656216,
+              0.6471328766660212
+            ],
+            "Area": 0.06177628991545411,
+            "Width": 0.16259196125755815,
+            "Height": 0.37994676635701397,
+            "CenterX": 0.49628734333684255,
+            "CenterY": 0.4571594934875141
+          },
+          {
+            "Id": "MajesticHero_13",
+            "Index": 1,
+            "Samples": 34,
+            "InFrame": 34,
+            "Visible": 34,
+            "ScreenBox": [
+              0.7071446401696587,
+              0.35480751207385325,
+              0.7954161641221503,
+              0.5537894684790192
+            ],
+            "Area": 0.017564440530932243,
+            "Width": 0.0882715239524916,
+            "Height": 0.19898195640516592,
+            "CenterX": 0.7512804021459045,
+            "CenterY": 0.4542984902764362
+          },
+          {
+            "Id": "MajesticNature_30",
+            "Index": 2,
+            "Samples": 53,
+            "InFrame": 53,
+            "Visible": 52,
+            "ScreenBox": [
+              0.616227505383275,
+              0.27743255321415317,
+              0.6837160803742052,
+              0.40506764536612505
+            ],
+            "Area": 0.008613910488172631,
+            "Width": 0.06748857499093015,
+            "Height": 0.12763509215197183,
+            "CenterX": 0.6499717928787401,
+            "CenterY": 0.3412500992901391
+          }
+        ],
+        "LowerRealRayKinds": {
+          "PlainBed": 13,
+          "OtherActualArt": 8,
+          "MajesticArt": 5,
+          "ColoredGround": 2
+        },
+        "UpperRealRayKinds": {
+          "OpenWater": 6,
+          "MajesticArt": 2,
+          "OtherActualArt": 20
+        },
+        "ActualBackgroundObjects": 2
+      },
+      "ViewSource": "Actual canonical actor/full local approach, actual present real mesh ray-ranked art view; not literal Roblox camera screenshot.",
+      "ActualSourceLocalApproach": {
+        "Points": [
+          [
+            0,
+            -18,
+            175
+          ],
+          [
+            -2.019237886466847,
+            -18,
+            175
+          ]
+        ],
+        "Route": "Southern central descent",
+        "RouteDistance": 2.019237886466847
+      },
+      "ShowCarrier": false
+    },
+    {
+      "Actor": [
+        210.7052,
+        -18,
+        74.1649
+      ],
+      "ActualCanonicalActorAndLocalApproach": true,
+      "Camera": [
+        224.2281,
+        -15.75,
+        70.5414
+      ],
+      "CandidateId": "Sunlit_GroveMajestic_23",
+      "ExactProposedLocalApproach": {
+        "Points": [
+          [
+            208.1979227378471,
+            -18,
+            74.79169095138855
+          ],
+          [
+            210.7051813989846,
+            -18,
+            74.16487628610417
+          ]
+        ],
+        "Route": "East expedition descent",
+        "RouteDistance": 2.584423072653614
+      },
+      "FocusActualIds": [
+        "MajesticHero_12",
+        "MajesticFixed_01",
+        "MajesticNature_17",
+        "MajesticNature_28",
+        "MajesticNature_18"
+      ],
+      "Frame": "GUPPY",
+      "Lens": 23,
+      "Name": "Sunlit_GroveMajestic",
+      "SourceOnly": true,
+      "Target": [
+        174,
+        -18.5,
+        84
+      ],
+      "Zone": "SunlitShelf",
+      "ActualArtRayProof": {
+        "Score": 21.612367046954677,
+        "Primary": {
+          "Id": "MajesticHero_12",
+          "Index": 0,
+          "Samples": 34,
+          "InFrame": 34,
+          "Visible": 34,
+          "ScreenBox": [
+            0.5591491634706052,
+            0.27390094683854493,
+            0.7006664660456623,
+            0.6675132149926297
+          ],
+          "Area": 0.05570294644961612,
+          "Width": 0.14151730257505707,
+          "Height": 0.3936122681540848,
+          "CenterX": 0.6299078147581337,
+          "CenterY": 0.47070708091558733
+        },
+        "ActualVisibleFocus": [
+          {
+            "Id": "MajesticHero_12",
+            "Index": 0,
+            "Samples": 34,
+            "InFrame": 34,
+            "Visible": 34,
+            "ScreenBox": [
+              0.5591491634706052,
+              0.27390094683854493,
+              0.7006664660456623,
+              0.6675132149926297
+            ],
+            "Area": 0.05570294644961612,
+            "Width": 0.14151730257505707,
+            "Height": 0.3936122681540848,
+            "CenterX": 0.6299078147581337,
+            "CenterY": 0.47070708091558733
+          },
+          {
+            "Id": "MajesticFixed_01",
+            "Index": 1,
+            "Samples": 54,
+            "InFrame": 54,
+            "Visible": 20,
+            "ScreenBox": [
+              0.39332878342342764,
+              0.4956519212817686,
+              0.4321149001237472,
+              0.6382709491495699
+            ],
+            "Area": 0.005531638258566672,
+            "Width": 0.03878611670031956,
+            "Height": 0.14261902786780137,
+            "CenterX": 0.41272184177358745,
+            "CenterY": 0.5669614352156693
+          },
+          {
+            "Id": "MajesticNature_17",
+            "Index": 2,
+            "Samples": 53,
+            "InFrame": 53,
+            "Visible": 40,
+            "ScreenBox": [
+              0.28302653476290784,
+              0.4056876841023193,
+              0.3627203829150461,
+              0.5288422558166584
+            ],
+            "Area": 0.009814661737444162,
+            "Width": 0.07969384815213826,
+            "Height": 0.12315457171433909,
+            "CenterX": 0.322873458838977,
+            "CenterY": 0.46726496995948885
+          },
+          {
+            "Id": "MajesticNature_28",
+            "Index": 3,
+            "Samples": 53,
+            "InFrame": 53,
+            "Visible": 52,
+            "ScreenBox": [
+              0.49265089355861774,
+              0.33788326804441626,
+              0.5484164387299844,
+              0.43860583932283836
+            ],
+            "Area": 0.0056168490984030445,
+            "Width": 0.05576554517136664,
+            "Height": 0.1007225712784221,
+            "CenterX": 0.5205336661443011,
+            "CenterY": 0.3882445536836273
+          }
+        ],
+        "LowerRealRayKinds": {
+          "ColoredGround": 3,
+          "PlainBed": 14,
+          "OtherActualArt": 9,
+          "MajesticArt": 2
+        },
+        "UpperRealRayKinds": {
+          "OpenWater": 3,
+          "OtherActualArt": 24,
+          "MajesticArt": 1
+        },
+        "ActualBackgroundObjects": 5
+      },
+      "ViewSource": "Actual canonical actor/full local approach, actual present real mesh ray-ranked art view; not literal Roblox camera screenshot.",
+      "ActualSourceLocalApproach": {
+        "Points": [
+          [
+            208.1979227378471,
+            -18,
+            74.79169095138855
+          ],
+          [
+            210.7051813989846,
+            -18,
+            74.16487628610417
+          ]
+        ],
+        "Route": "East expedition descent",
+        "RouteDistance": 2.584423072653614
+      },
+      "ShowCarrier": false
+    },
+    {
+      "Actor": [
+        -0.5689,
+        -20,
+        172.1296
+      ],
+      "ActualCanonicalActorAndLocalApproach": true,
+      "Camera": [
+        -14.0918,
+        -17.75,
+        168.5061
+      ],
+      "CandidateId": "Sunlit_SeaStackMajestic_7",
+      "ExactProposedLocalApproach": {
+        "Points": [
+          [
+            0,
+            -20,
+            172.12960010569412
+          ],
+          [
+            -0.5688847041408707,
+            -20,
+            172.12960010569412
+          ]
+        ],
+        "Route": "Southern central descent",
+        "RouteDistance": 0.5688847041408707
+      },
+      "FocusActualIds": [
+        "MajesticOriented_Ridge",
+        "MajesticHero_05"
+      ],
+      "Frame": "GUPPY",
+      "Lens": 23,
+      "Name": "Sunlit_SeaStackMajestic",
+      "SourceOnly": true,
+      "Target": [
+        40,
+        -18.7,
+        183
+      ],
+      "Zone": "SunlitShelf",
+      "ActualArtRayProof": {
+        "Score": 14.874494061210239,
+        "Primary": {
+          "Id": "MajesticOriented_Ridge",
+          "Index": 0,
+          "Samples": 53,
+          "InFrame": 53,
+          "Visible": 53,
+          "ScreenBox": [
+            0.4039754474451748,
+            0.28459084327307266,
+            0.6530290511052995,
+            0.6664243556596502
+          ],
+          "Area": 0.09509701225808,
+          "Width": 0.24905360366012474,
+          "Height": 0.3818335123865775,
+          "CenterX": 0.5285022492752371,
+          "CenterY": 0.4755075994663614
+        },
+        "ActualVisibleFocus": [
+          {
+            "Id": "MajesticOriented_Ridge",
+            "Index": 0,
+            "Samples": 53,
+            "InFrame": 53,
+            "Visible": 53,
+            "ScreenBox": [
+              0.4039754474451748,
+              0.28459084327307266,
+              0.6530290511052995,
+              0.6664243556596502
+            ],
+            "Area": 0.09509701225808,
+            "Width": 0.24905360366012474,
+            "Height": 0.3818335123865775,
+            "CenterX": 0.5285022492752371,
+            "CenterY": 0.4755075994663614
+          }
+        ],
+        "LowerRealRayKinds": {
+          "PlainBed": 13,
+          "OtherActualArt": 11,
+          "MajesticArt": 4
+        },
+        "UpperRealRayKinds": {
+          "OpenWater": 1,
+          "OtherActualArt": 26,
+          "MajesticArt": 1
+        },
+        "ActualBackgroundObjects": 3
+      },
+      "ViewSource": "Actual canonical actor/full local approach, actual present real mesh ray-ranked art view; not literal Roblox camera screenshot.",
+      "ActualSourceLocalApproach": {
+        "Points": [
+          [
+            0,
+            -20,
+            172.12960010569412
+          ],
+          [
+            -0.5688847041408707,
+            -20,
+            172.12960010569412
+          ]
+        ],
+        "Route": "Southern central descent",
+        "RouteDistance": 0.5688847041408707
+      },
+      "ShowCarrier": false
+    },
+    {
+      "Actor": [
+        245.2607,
+        -42,
+        208.5763
+      ],
+      "ActualCanonicalActorAndLocalApproach": true,
+      "Camera": [
+        231.7378,
+        -39.75,
+        212.1998
+      ],
+      "CandidateId": "Root_ColossalSpire_71",
+      "ExactProposedLocalApproach": {
+        "Points": [
+          [
+            249.87727011392948,
+            -42,
+            206.90281410739172
+          ],
+          [
+            245.26074442730447,
+            -42,
+            208.57630466879328
+          ]
+        ],
+        "Route": "East expedition descent",
+        "RouteDistance": 4.910486745157617
+      },
+      "FocusActualIds": [
+        "MajesticHero_06",
+        "MajesticHero_14",
+        "MajesticNature_20",
+        "MajesticNature_22",
+        "MajesticNature_21"
+      ],
+      "Frame": "TORTOISE",
+      "Lens": 23,
+      "Name": "Root_ColossalSpire",
+      "SourceOnly": true,
+      "Target": [
+        281,
+        -40.1,
+        199
+      ],
+      "Zone": "Rootmaze",
+      "ActualArtRayProof": {
+        "Score": 32.56713461443252,
+        "Primary": {
+          "Id": "MajesticHero_06",
+          "Index": 0,
+          "Samples": 34,
+          "InFrame": 34,
+          "Visible": 34,
+          "ScreenBox": [
+            0.3663033116179537,
+            0.0899827678582305,
+            0.5869095821042973,
+            0.780110934269473
+          ],
+          "Area": 0.15224660094956294,
+          "Width": 0.22060627048634365,
+          "Height": 0.6901281664112424,
+          "CenterX": 0.4766064468611255,
+          "CenterY": 0.4350468510638517
+        },
+        "ActualVisibleFocus": [
+          {
+            "Id": "MajesticHero_06",
+            "Index": 0,
+            "Samples": 34,
+            "InFrame": 34,
+            "Visible": 34,
+            "ScreenBox": [
+              0.3663033116179537,
+              0.0899827678582305,
+              0.5869095821042973,
+              0.780110934269473
+            ],
+            "Area": 0.15224660094956294,
+            "Width": 0.22060627048634365,
+            "Height": 0.6901281664112424,
+            "CenterX": 0.4766064468611255,
+            "CenterY": 0.4350468510638517
+          },
+          {
+            "Id": "MajesticHero_14",
+            "Index": 1,
+            "Samples": 34,
+            "InFrame": 34,
+            "Visible": 34,
+            "ScreenBox": [
+              0.08606572124433576,
+              0.12692157288744654,
+              0.22671781433476906,
+              0.454615931587769
+            ],
+            "Area": 0.04609089744512759,
+            "Width": 0.1406520930904333,
+            "Height": 0.32769435870032243,
+            "CenterX": 0.15639176778955244,
+            "CenterY": 0.2907687522376078
+          },
+          {
+            "Id": "MajesticNature_20",
+            "Index": 2,
+            "Samples": 33,
+            "InFrame": 33,
+            "Visible": 20,
+            "ScreenBox": [
+              0.18066598428695407,
+              0.3046847907406583,
+              0.2599910495306139,
+              0.3978468786935035
+            ],
+            "Area": 0.007390088705095019,
+            "Width": 0.07932506524365981,
+            "Height": 0.0931620879528452,
+            "CenterX": 0.22032851690878397,
+            "CenterY": 0.3512658347170809
+          },
+          {
+            "Id": "MajesticNature_22",
+            "Index": 3,
+            "Samples": 54,
+            "InFrame": 54,
+            "Visible": 54,
+            "ScreenBox": [
+              0.24626595523611933,
+              0.22276656828368863,
+              0.3500266860428941,
+              0.3831676614636488
+            ],
+            "Area": 0.016643334650558245,
+            "Width": 0.10376073080677478,
+            "Height": 0.16040109317996015,
+            "CenterX": 0.29814632063950675,
+            "CenterY": 0.3029671148736687
+          }
+        ],
+        "LowerRealRayKinds": {
+          "OtherActualArt": 13,
+          "ColoredGround": 1,
+          "PlainBed": 6,
+          "MajesticArt": 7,
+          "OpenWater": 1
+        },
+        "UpperRealRayKinds": {
+          "OtherActualArt": 22,
+          "OpenWater": 4,
+          "MajesticArt": 2
+        },
+        "ActualBackgroundObjects": 4
+      },
+      "ViewSource": "Actual canonical actor/full local approach, actual present real mesh ray-ranked art view; not literal Roblox camera screenshot.",
+      "ActualSourceLocalApproach": {
+        "Points": [
+          [
+            249.87727011392948,
+            -42,
+            206.90281410739172
+          ],
+          [
+            245.26074442730447,
+            -42,
+            208.57630466879328
+          ]
+        ],
+        "Route": "East expedition descent",
+        "RouteDistance": 4.910486745157617
+      },
+      "ShowCarrier": false
+    },
+    {
+      "Actor": [
+        273.7037,
+        -35,
+        -267.059
+      ],
+      "ActualCanonicalActorAndLocalApproach": true,
+      "Camera": [
+        260.1807,
+        -32.75,
+        -263.4356
+      ],
+      "CandidateId": "Salt_WreckAndCoral_17",
+      "ExactProposedLocalApproach": {
+        "Points": [
+          [
+            275.40122428071476,
+            -35,
+            -266.6450195509305
+          ],
+          [
+            273.7037086855466,
+            -35,
+            -267.05904774487396
+          ]
+        ],
+        "Route": "Salt center circulation",
+        "RouteDistance": 1.7472774654356515
+      },
+      "FocusActualIds": [
+        "MajesticHero_09",
+        "MajesticFixed_02",
+        "MajesticFixed_03",
+        "MajesticNature_23",
+        "MajesticHero_10"
+      ],
+      "Frame": "MANTA",
+      "Lens": 23,
+      "Name": "Salt_WreckAndCoral",
+      "SourceOnly": true,
+      "Target": [
+        322,
+        -38.8,
+        -280
+      ],
+      "Zone": "SaltglassReach",
+      "ActualArtRayProof": {
+        "Score": 25.614194231299237,
+        "Primary": {
+          "Id": "MajesticHero_09",
+          "Index": 0,
+          "Samples": 34,
+          "InFrame": 34,
+          "Visible": 34,
+          "ScreenBox": [
+            0.32280839889217233,
+            0.3881884111531101,
+            0.4187881082355095,
+            0.5132432919544017
+          ],
+          "Area": 0.012002731111273634,
+          "Width": 0.09597970934333716,
+          "Height": 0.1250548808012915,
+          "CenterX": 0.3707982535638409,
+          "CenterY": 0.4507158515537559
+        },
+        "ActualVisibleFocus": [
+          {
+            "Id": "MajesticHero_09",
+            "Index": 0,
+            "Samples": 34,
+            "InFrame": 34,
+            "Visible": 34,
+            "ScreenBox": [
+              0.32280839889217233,
+              0.3881884111531101,
+              0.4187881082355095,
+              0.5132432919544017
+            ],
+            "Area": 0.012002731111273634,
+            "Width": 0.09597970934333716,
+            "Height": 0.1250548808012915,
+            "CenterX": 0.3707982535638409,
+            "CenterY": 0.4507158515537559
+          },
+          {
+            "Id": "MajesticFixed_02",
+            "Index": 1,
+            "Samples": 54,
+            "InFrame": 54,
+            "Visible": 48,
+            "ScreenBox": [
+              0.7008626280748518,
+              0.303215232164885,
+              0.8032352537404124,
+              0.4507843950384032
+            ],
+            "Area": 0.01510704267063083,
+            "Width": 0.10237262566556068,
+            "Height": 0.14756916287351815,
+            "CenterX": 0.7520489409076321,
+            "CenterY": 0.3769998136016441
+          },
+          {
+            "Id": "MajesticFixed_03",
+            "Index": 2,
+            "Samples": 54,
+            "InFrame": 54,
+            "Visible": 54,
+            "ScreenBox": [
+              0.7594038611589333,
+              0.17113016849504215,
+              0.925752842135126,
+              0.6760128614655003
+            ],
+            "Area": 0.08398672148815167,
+            "Width": 0.16634898097619266,
+            "Height": 0.5048826929704582,
+            "CenterX": 0.8425783516470295,
+            "CenterY": 0.42357151498027124
+          },
+          {
+            "Id": "MajesticNature_23",
+            "Index": 3,
+            "Samples": 54,
+            "InFrame": 54,
+            "Visible": 53,
+            "ScreenBox": [
+              0.05902736384181101,
+              0.3650648474137831,
+              0.16714698965962782,
+              0.4396359330517289
+            ],
+            "Area": 0.008062597876003072,
+            "Width": 0.10811962581781681,
+            "Height": 0.07457108563794579,
+            "CenterX": 0.11308717675071944,
+            "CenterY": 0.402350390232756
+          }
+        ],
+        "LowerRealRayKinds": {
+          "OtherActualArt": 5,
+          "PlainBed": 12,
+          "ColoredGround": 7,
+          "MajesticArt": 4
+        },
+        "UpperRealRayKinds": {
+          "OtherActualArt": 26,
+          "OpenWater": 2
+        },
+        "ActualBackgroundObjects": 10
+      },
+      "ViewSource": "Actual canonical actor/full local approach, actual present real mesh ray-ranked art view; not literal Roblox camera screenshot.",
+      "ActualSourceLocalApproach": {
+        "Points": [
+          [
+            275.40122428071476,
+            -35,
+            -266.6450195509305
+          ],
+          [
+            273.7037086855466,
+            -35,
+            -267.05904774487396
+          ]
+        ],
+        "Route": "Salt center circulation",
+        "RouteDistance": 1.7472774654356515
+      },
+      "ShowCarrier": false
+    },
+    {
+      "Actor": [
+        307.225,
+        -116,
+        457.5
+      ],
+      "ActualCanonicalActorAndLocalApproach": true,
+      "Camera": [
+        295.1007,
+        -113.75,
+        464.5
+      ],
+      "CandidateId": "Deep_FossilVault_29",
+      "ExactProposedLocalApproach": {
+        "Points": [
+          [
+            305.35220545454774,
+            -116,
+            458.1589772296734
+          ],
+          [
+            307.2250092524069,
+            -116,
+            457.5
+          ]
+        ],
+        "Route": "East expedition descent",
+        "RouteDistance": 1.9853576641259525
+      },
+      "FocusActualIds": [
+        "MajesticHero_07",
+        "MajesticNature_25",
+        "MajesticBackdrop_15",
+        "MajesticNature_24"
+      ],
+      "Frame": "KRAKEN",
+      "Lens": 23,
+      "Name": "Deep_FossilVault",
+      "SourceOnly": true,
+      "Target": [
+        341,
+        -113.8,
+        438
+      ],
+      "Zone": "DeepGrotto",
+      "ActualArtRayProof": {
+        "Score": 30.561536986582695,
+        "Primary": {
+          "Id": "MajesticHero_07",
+          "Index": 0,
+          "Samples": 54,
+          "InFrame": 54,
+          "Visible": 54,
+          "ScreenBox": [
+            0.30074733607178494,
+            0.20893034931576382,
+            0.7030492888118316,
+            0.6904540831281057
+          ],
+          "Area": 0.19371793840338355,
+          "Width": 0.4023019527400466,
+          "Height": 0.4815237338123419,
+          "CenterX": 0.5018983124418083,
+          "CenterY": 0.4496922162219348
+        },
+        "ActualVisibleFocus": [
+          {
+            "Id": "MajesticHero_07",
+            "Index": 0,
+            "Samples": 54,
+            "InFrame": 54,
+            "Visible": 54,
+            "ScreenBox": [
+              0.30074733607178494,
+              0.20893034931576382,
+              0.7030492888118316,
+              0.6904540831281057
+            ],
+            "Area": 0.19371793840338355,
+            "Width": 0.4023019527400466,
+            "Height": 0.4815237338123419,
+            "CenterX": 0.5018983124418083,
+            "CenterY": 0.4496922162219348
+          },
+          {
+            "Id": "MajesticNature_25",
+            "Index": 1,
+            "Samples": 53,
+            "InFrame": 53,
+            "Visible": 26,
+            "ScreenBox": [
+              0.3728447709520798,
+              0.33888043075231045,
+              0.434199073228639,
+              0.4386036248307235
+            ],
+            "Area": 0.006118446993470933,
+            "Width": 0.061354302276559206,
+            "Height": 0.09972319407841304,
+            "CenterX": 0.40352192209035936,
+            "CenterY": 0.388742027791517
+          }
+        ],
+        "LowerRealRayKinds": {
+          "ColoredGround": 4,
+          "OtherActualArt": 10,
+          "PlainBed": 11,
+          "MajesticArt": 3
+        },
+        "UpperRealRayKinds": {
+          "OtherActualArt": 18,
+          "MajesticArt": 4,
+          "OpenWater": 6
+        },
+        "ActualBackgroundObjects": 7
+      },
+      "ViewSource": "Actual canonical actor/full local approach, actual present real mesh ray-ranked art view; not literal Roblox camera screenshot.",
+      "ActualSourceLocalApproach": {
+        "Points": [
+          [
+            305.35220545454774,
+            -116,
+            458.1589772296734
+          ],
+          [
+            307.2250092524069,
+            -116,
+            457.5
+          ]
+        ],
+        "Route": "East expedition descent",
+        "RouteDistance": 1.9853576641259525
+      },
+      "ShowCarrier": false
+    },
+    {
+      "Actor": [
+        504.3015,
+        -109,
+        180.6985
+      ],
+      "ActualCanonicalActorAndLocalApproach": true,
+      "Camera": [
+        494.402,
+        -106.75,
+        190.598
+      ],
+      "CandidateId": "Deep_ThermalDistrict_87",
+      "ExactProposedLocalApproach": {
+        "Points": [
+          [
+            495.87031761741775,
+            -109,
+            189.43627138522763
+          ],
+          [
+            504.301515190165,
+            -109,
+            180.698484809835
+          ]
+        ],
+        "Route": "Southeast coast cruise",
+        "RouteDistance": 12.142240598333174
+      },
+      "FocusActualIds": [
+        "MajesticHero_08",
+        "MajesticBackdrop_16",
+        "MajesticNature_26",
+        "MajesticNature_27"
+      ],
+      "Frame": "KRAKEN",
+      "Lens": 23,
+      "Name": "Deep_ThermalDistrict",
+      "SourceOnly": true,
+      "Target": [
+        534,
+        -110.3,
+        151
+      ],
+      "Zone": "DeepGrotto",
+      "ActualArtRayProof": {
+        "Score": 39.25937133481111,
+        "Primary": {
+          "Id": "MajesticHero_08",
+          "Index": 0,
+          "Samples": 54,
+          "InFrame": 54,
+          "Visible": 54,
+          "ScreenBox": [
+            0.37244484023222574,
+            0.16027222783684703,
+            0.6070638437140182,
+            0.8431476669800102
+          ],
+          "Area": 0.16021555503396034,
+          "Width": 0.2346190034817925,
+          "Height": 0.6828754391431631,
+          "CenterX": 0.489754341973122,
+          "CenterY": 0.5017099474084286
+        },
+        "ActualVisibleFocus": [
+          {
+            "Id": "MajesticHero_08",
+            "Index": 0,
+            "Samples": 54,
+            "InFrame": 54,
+            "Visible": 54,
+            "ScreenBox": [
+              0.37244484023222574,
+              0.16027222783684703,
+              0.6070638437140182,
+              0.8431476669800102
+            ],
+            "Area": 0.16021555503396034,
+            "Width": 0.2346190034817925,
+            "Height": 0.6828754391431631,
+            "CenterX": 0.489754341973122,
+            "CenterY": 0.5017099474084286
+          },
+          {
+            "Id": "MajesticBackdrop_16",
+            "Index": 1,
+            "Samples": 54,
+            "InFrame": 54,
+            "Visible": 54,
+            "ScreenBox": [
+              0.09709496705777232,
+              0.03555591179374118,
+              0.3024399729585365,
+              0.4183608448834752
+            ],
+            "Area": 0.07860708124415305,
+            "Width": 0.20534500590076415,
+            "Height": 0.382804933089734,
+            "CenterX": 0.19976747000815442,
+            "CenterY": 0.2269583783386082
+          },
+          {
+            "Id": "MajesticNature_26",
+            "Index": 2,
+            "Samples": 53,
+            "InFrame": 52,
+            "Visible": 52,
+            "ScreenBox": [
+              0.6910291542989542,
+              0.025592065075434378,
+              0.952514685329324,
+              0.36754323102458425
+            ],
+            "Area": 0.08941528221466756,
+            "Width": 0.2614855310303698,
+            "Height": 0.34195116594914987,
+            "CenterX": 0.8217719198141391,
+            "CenterY": 0.1965676480500093
+          },
+          {
+            "Id": "MajesticNature_27",
+            "Index": 3,
+            "Samples": 54,
+            "InFrame": 54,
+            "Visible": 18,
+            "ScreenBox": [
+              0.3500076008019173,
+              0.3536345494621813,
+              0.4344453125576513,
+              0.5808321266399402
+            ],
+            "Area": 0.01918404353333674,
+            "Width": 0.08443771175573402,
+            "Height": 0.2271975771777589,
+            "CenterX": 0.3922264566797843,
+            "CenterY": 0.46723333805106076
+          }
+        ],
+        "LowerRealRayKinds": {
+          "PlainBed": 6,
+          "MajesticArt": 13,
+          "OtherActualArt": 9
+        },
+        "UpperRealRayKinds": {
+          "OtherActualArt": 22,
+          "MajesticArt": 3,
+          "OpenWater": 3
+        },
+        "ActualBackgroundObjects": 8
+      },
+      "ViewSource": "Actual canonical actor/full local approach, actual present real mesh ray-ranked art view; not literal Roblox camera screenshot.",
+      "ActualSourceLocalApproach": {
+        "Points": [
+          [
+            495.87031761741775,
+            -109,
+            189.43627138522763
+          ],
+          [
+            504.301515190165,
+            -109,
+            180.698484809835
+          ]
+        ],
+        "Route": "Southeast coast cruise",
+        "RouteDistance": 12.142240598333174
+      },
+      "ShowCarrier": false
+    },
+    {
+      "Actor": [
+        -15,
+        -101,
+        552
+      ],
+      "ActualCanonicalActorAndLocalApproach": true,
+      "Camera": [
+        -1,
+        -98.75,
+        552
+      ],
+      "CandidateId": "Deep_SeamountGrotto_91",
+      "ExactProposedLocalApproach": {
+        "Points": [
+          [
+            47.35401459854015,
+            -101,
+            522.9014598540145
+          ],
+          [
+            -15,
+            -101,
+            552
+          ]
+        ],
+        "Route": "Southern central descent",
+        "RouteDistance": 68.80950643030718
+      },
+      "FocusActualIds": [
+        "MajesticFixed_04"
+      ],
+      "Frame": "KRAKEN",
+      "Lens": 23,
+      "Name": "Deep_SeamountGrotto",
+      "SourceOnly": true,
+      "Target": [
+        -57,
+        -110,
+        552
+      ],
+      "Zone": "DeepGrotto",
+      "ActualArtRayProof": {
+        "Score": 32.14441949151711,
+        "Primary": {
+          "Id": "MajesticFixed_04",
+          "Index": 0,
+          "Samples": 54,
+          "InFrame": 54,
+          "Visible": 54,
+          "ScreenBox": [
+            0.3102531231755795,
+            0.051095413154902514,
+            0.6794427428983261,
+            0.6914545681119796
+          ],
+          "Area": 0.2364139529045826,
+          "Width": 0.36918961972274655,
+          "Height": 0.6403591549570771,
+          "CenterX": 0.49484793303695274,
+          "CenterY": 0.37127499063344105
+        },
+        "ActualVisibleFocus": [
+          {
+            "Id": "MajesticFixed_04",
+            "Index": 0,
+            "Samples": 54,
+            "InFrame": 54,
+            "Visible": 54,
+            "ScreenBox": [
+              0.3102531231755795,
+              0.051095413154902514,
+              0.6794427428983261,
+              0.6914545681119796
+            ],
+            "Area": 0.2364139529045826,
+            "Width": 0.36918961972274655,
+            "Height": 0.6403591549570771,
+            "CenterX": 0.49484793303695274,
+            "CenterY": 0.37127499063344105
+          }
+        ],
+        "LowerRealRayKinds": {
+          "OtherActualArt": 13,
+          "PlainBed": 7,
+          "MajesticArt": 8
+        },
+        "UpperRealRayKinds": {
+          "OtherActualArt": 22,
+          "MajesticArt": 6
+        },
+        "ActualBackgroundObjects": 8
+      },
+      "ViewSource": "Actual canonical actor/full local approach, actual present real mesh ray-ranked art view; not literal Roblox camera screenshot.",
+      "ActualSourceLocalApproach": {
+        "Points": [
+          [
+            47.35401459854015,
+            -101,
+            522.9014598540145
+          ],
+          [
+            -15,
+            -101,
+            552
+          ]
+        ],
+        "Route": "Southern central descent",
+        "RouteDistance": 68.80950643030718
+      },
+      "ShowCarrier": false
+    },
+    {
+      "Actor": [
+        289.2807,
+        -105,
+        345.7193
+      ],
+      "ActualCanonicalActorAndLocalApproach": true,
+      "Camera": [
+        279.3812,
+        -102.75,
+        355.6188
+      ],
+      "CandidateId": "Deep_PillowBasalt_43",
+      "ExactProposedLocalApproach": {
+        "Points": [
+          [
+            279.61,
+            -105,
+            345.7193000900063
+          ],
+          [
+            289.2806999099937,
+            -105,
+            345.7193000900063
+          ]
+        ],
+        "Route": "East expedition descent",
+        "RouteDistance": 9.670699909993688
+      },
+      "FocusActualIds": [
+        "MajesticHero_11"
+      ],
+      "Frame": "KRAKEN",
+      "Lens": 23,
+      "Name": "Deep_PillowBasalt",
+      "SourceOnly": true,
+      "Target": [
+        331,
+        -116,
+        304
+      ],
+      "Zone": "DeepGrotto",
+      "ActualArtRayProof": {
+        "Score": 12.911222482518086,
+        "Primary": {
+          "Id": "MajesticHero_11",
+          "Index": 0,
+          "Samples": 54,
+          "InFrame": 54,
+          "Visible": 54,
+          "ScreenBox": [
+            0.42526965942488226,
+            0.34552940953658656,
+            0.5715091057054883,
+            0.5749255384687868
+          ],
+          "Area": 0.03354676287395948,
+          "Width": 0.14623944628060603,
+          "Height": 0.2293961289322003,
+          "CenterX": 0.4983893825651853,
+          "CenterY": 0.4602274740026867
+        },
+        "ActualVisibleFocus": [
+          {
+            "Id": "MajesticHero_11",
+            "Index": 0,
+            "Samples": 54,
+            "InFrame": 54,
+            "Visible": 54,
+            "ScreenBox": [
+              0.42526965942488226,
+              0.34552940953658656,
+              0.5715091057054883,
+              0.5749255384687868
+            ],
+            "Area": 0.03354676287395948,
+            "Width": 0.14623944628060603,
+            "Height": 0.2293961289322003,
+            "CenterX": 0.4983893825651853,
+            "CenterY": 0.4602274740026867
+          }
+        ],
+        "LowerRealRayKinds": {
+          "OtherActualArt": 6,
+          "PlainBed": 20,
+          "ColoredGround": 1,
+          "MajesticArt": 1
+        },
+        "UpperRealRayKinds": {
+          "PlainBed": 9,
+          "MajesticArt": 1,
+          "OtherActualArt": 12,
+          "OpenWater": 6
+        },
+        "ActualBackgroundObjects": 7
+      },
+      "ViewSource": "Actual canonical actor/full local approach, actual present real mesh ray-ranked art view; not literal Roblox camera screenshot.",
+      "ActualSourceLocalApproach": {
+        "Points": [
+          [
+            279.61,
+            -105,
+            345.7193000900063
+          ],
+          [
+            289.2806999099937,
+            -105,
+            345.7193000900063
+          ]
+        ],
+        "Route": "East expedition descent",
+        "RouteDistance": 9.670699909993688
+      },
+      "ShowCarrier": false
+    },
+    {
+      "Actor": [
+        -218.235,
+        -113,
+        417.8741
+      ],
+      "ActualCanonicalActorAndLocalApproach": true,
+      "Camera": [
+        -221.8585,
+        -110.75,
+        404.3511
+      ],
+      "CandidateId": "Deep_ColossalCrystalCrown_95",
+      "ExactProposedLocalApproach": {
+        "Points": [
+          [
+            -223.16707208718697,
+            -113,
+            417.1695046103086
+          ],
+          [
+            -218.23504748063863,
+            -113,
+            417.8740795541012
+          ]
+        ],
+        "Route": "West expedition descent",
+        "RouteDistance": 4.982097206098895
+      },
+      "FocusActualIds": [
+        "MajesticCrystal_Crown"
+      ],
+      "Frame": "KRAKEN",
+      "Lens": 23,
+      "Name": "Deep_ColossalCrystalCrown",
+      "SourceOnly": true,
+      "Target": [
+        -204,
+        -100.37439964294433,
+        471
+      ],
+      "Zone": "DeepGrotto",
+      "ActualArtRayProof": {
+        "Score": 25.258283568393036,
+        "Primary": {
+          "Id": "MajesticCrystal_Crown",
+          "Index": 0,
+          "Samples": 34,
+          "InFrame": 34,
+          "Visible": 34,
+          "ScreenBox": [
+            0.42520669197565947,
+            0.06936653853657482,
+            0.5795453484139734,
+            0.6847475303514562
+          ],
+          "Area": 0.0949770754743859,
+          "Width": 0.15433865643831401,
+          "Height": 0.6153809918148814,
+          "CenterX": 0.5023760201948164,
+          "CenterY": 0.3770570344440155
+        },
+        "ActualVisibleFocus": [
+          {
+            "Id": "MajesticCrystal_Crown",
+            "Index": 0,
+            "Samples": 34,
+            "InFrame": 34,
+            "Visible": 34,
+            "ScreenBox": [
+              0.42520669197565947,
+              0.06936653853657482,
+              0.5795453484139734,
+              0.6847475303514562
+            ],
+            "Area": 0.0949770754743859,
+            "Width": 0.15433865643831401,
+            "Height": 0.6153809918148814,
+            "CenterX": 0.5023760201948164,
+            "CenterY": 0.3770570344440155
+          }
+        ],
+        "LowerRealRayKinds": {
+          "OtherActualArt": 21,
+          "MajesticArt": 4,
+          "PlainBed": 3
+        },
+        "UpperRealRayKinds": {
+          "OtherActualArt": 25,
+          "MajesticArt": 3
+        },
+        "ActualBackgroundObjects": 5
+      },
+      "ViewSource": "Actual canonical actor/full local approach, actual present real mesh ray-ranked art view; not literal Roblox camera screenshot.",
+      "ActualSourceLocalApproach": {
+        "Points": [
+          [
+            -223.16707208718697,
+            -113,
+            417.1695046103086
+          ],
+          [
+            -218.23504748063863,
+            -113,
+            417.8740795541012
+          ]
+        ],
+        "Route": "West expedition descent",
+        "RouteDistance": 4.982097206098895
+      },
+      "ShowCarrier": false
+    },
+    {
+      "Name": "Sunlit_LivingShelf_ActualSchool",
+      "Zone": "SunlitShelf",
+      "Camera": [
+        183,
+        -18,
+        37
+      ],
+      "Actor": [
+        200,
+        -15,
+        40
+      ],
+      "Target": [
+        198,
+        -17,
+        78
+      ],
+      "Frame": "GUPPY",
+      "Lens": 24,
+      "ShowCarrier": false,
+      "ViewSource": "Exact furnished source review actor/camera and separately independently simulated optional ambient school.",
+      "ExactOptionalIndependentSchoolView": "Sunlit_LivingShelf",
+      "ActualSourceLocalApproach": {
+        "Route": "East expedition descent",
+        "Points": [
+          [
+            213.27413940429688,
+            -15,
+            47.65815734863281
+          ],
+          [
+            200,
+            -15,
+            40
+          ]
+        ]
+      }
+    }
+  ],
+  "AmbientModelBounds": {
+    "Fish_Pebblefin_A": {
+      "SizeRoblox": [
+        3.100000262260437,
+        1.374072551727295,
+        1.1057692766189575
+      ],
+      "Length": 3.100000262260437,
+      "Sha256": "f2d0cc77119abd7807be591e6c17a929d95eb740ae203c1b1e7f3bdf5726aa2e",
+      "Path": "creatures/models/Fish_Pebblefin_A/Fish_Pebblefin_A_LOD2.glb"
+    },
+    "Fish_Dartfin_A": {
+      "SizeRoblox": [
+        3.5999999046325684,
+        1.1699999570846558,
+        1.207276701927185
+      ],
+      "Length": 3.5999999046325684,
+      "Sha256": "9def3b44eba76348742af7e57dc760e052eee9c1f91efb22d540f400cf606a2d",
+      "Path": "creatures/models/Fish_Dartfin_A/Fish_Dartfin_A_LOD2.glb"
+    },
+    "Fish_Glowgill_A": {
+      "SizeRoblox": [
+        3.7800660133361816,
+        1.6603870391845703,
+        1.2482205629348755
+      ],
+      "Length": 3.7800660133361816,
+      "Sha256": "d945a4362f5ce4c1abb0b4de06e36758cc0ede4fafcf3c4df65e4f27dcc378bd",
+      "Path": "creatures/models/Fish_Glowgill_A/Fish_Glowgill_A_LOD2.glb"
+    },
+    "Fish_Needlefin_A": {
+      "SizeRoblox": [
+        4.790922164916992,
+        1.358225166797638,
+        0.7029397189617157
+      ],
+      "Length": 4.790922164916992,
+      "Sha256": "2fdfccd2fe6475fe751716dc3f128d8ad543142ab7f93f7aeb226eb3db4057e4",
+      "Path": "creatures/models/Fish_Needlefin_A/Fish_Needlefin_A_LOD2.glb"
+    }
+  },
+  "SnapshotSeedTime": 1004.5
+}

@@ -1,0 +1,26 @@
+{
+  "species": "PENCILFISH",
+  "variant": "Fish_DwarfPencilfish_A_LOD1.glb",
+  "sha256": "4efe35b83b69f1d279692e88d004e4fbd34cfbf9bbfefdaac2e7115785d30d4a",
+  "runtimeMotionSourceSha": "c9ee877de0c80b6f7b79c56cd80028dbf223236bae05663195dbce5c373b1a7a",
+  "poses": 320,
+  "states": [
+    "CRUISE",
+    "EXHIBIT",
+    "POD",
+    "TELL",
+    "ACTIVE",
+    "ESCAPE",
+    "RECOVERY",
+    "STUNNED",
+    "HOLDING",
+    "CAPTURE"
+  ],
+  "maxSampledRadius": 1.4463066976330976,
+  "limitRadius": 1.5134728276384746,
+  "maxSampledVertical": 0.3751202155912643,
+  "plateAnchorMaxError": 0.0,
+  "recognizedBones": 12,
+  "nativeStudioVerified": false,
+  "profileNote": "Unintegrated visual-only species; using existing runtime fallback for geometry benchmark only"
+}
